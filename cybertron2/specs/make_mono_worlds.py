@@ -51,7 +51,7 @@ FOUNDERS = {
         "Highcairn": {"Smith": [("Ralph", "m", 35, "Edith"), ("Edith", "f", 32, "Ralph"), ("Hugh", "m", 18, None), ("Mabel", "f", 6, None)],
                       "Mason": [("Osbert", "m", 34, "Agnes"), ("Agnes", "f", 31, "Osbert"), ("Lettice", "f", 17, None), ("Wat", "m", 5, None)]},
         "Oakholt": {"Forester": [("Gilbert", "m", 33, "Avice"), ("Avice", "f", 31, "Gilbert"), ("Benet", "m", 19, None), ("Cecily", "f", 5, None)]},
-        "Upper Reach": {"Weir": [("Nicholas", "m", 34, "Isolda"), ("Isolda", "f", 32, "Nicholas"), ("Joan", "f", 18, None), ("Piers", "m", 6, None)]},
+        "Upper Reach": {"Fisher": [("Nicholas", "m", 34, "Isolda"), ("Isolda", "f", 32, "Nicholas"), ("Joan", "f", 18, None), ("Piers", "m", 6, None)]},
         "Millbridge": {"Miller": [("Geoffrey", "m", 36, "Emma"), ("Emma", "f", 33, "Geoffrey"), ("Alice", "f", 19, None), ("Roger", "m", 7, None)],
                        "Farmer": [("Henry", "m", 33, "Margery"), ("Margery", "f", 31, "Henry"), ("John", "m", 17, None), ("Rose", "f", 5, None)]},
         "Kingsmead": {"Hayward": [("Thomas", "m", 34, "Sabina"), ("Sabina", "f", 32, "Thomas"), ("Maud", "f", 18, None), ("Simon", "m", 6, None)]},
