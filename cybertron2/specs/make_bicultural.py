@@ -65,7 +65,8 @@ MM.CRAFTS[KEY] = {   # every niche craft known by two at least (the design, §4)
     "Osbert": {"quarry": "capable", "wall": "capable", "hearth": "capable", "oven": "capable", "millstones": "capable", "medium room": "capable",
                "hall": "rough", "vault": "rough", "standing stone": "rough"},
     "Lettice": {"quarry": "rough", "wall": "rough", "oven": "rough", "millstones": "rough", "hearth": "rough"},
-    "Gilbert": {"charcoal": "capable", "stalk": "capable", "hunting drive": "capable", "den work": "rough", "barrel": "capable", "chest": "capable"},
+    "Avice": {"smoke meat": "capable", "tend the smoke": "capable"},
+    "Gilbert": {"smoke meat": "capable", "tend the smoke": "capable", "charcoal": "capable", "stalk": "capable", "hunting drive": "capable", "den work": "rough", "barrel": "capable", "chest": "capable"},
     "Benet": {"charcoal": "rough", "stalk": "rough", "barrel": "rough", "chest": "rough"},
     "Nicholas": {"wicker trap": "capable", "trap in water": "capable", "hard cure fish": "capable", "boil salt": "capable", "brine pan": "rough"},
     "Joan": {"boil salt": "rough", "wicker trap": "rough", "hard cure fish": "rough", "brine pan": "rough"},
@@ -142,6 +143,21 @@ def holdings(world):
     house["Herders"].setdefault("fittings", {})["cellar"] = 1
     house["Herders"].setdefault("stock", {})["cat"] = 2
     house["Masons"].setdefault("stock", {})["stone"] = 12
+    house["Mouth"].setdefault("stock", {})["flax seed"] = 6                  # a strip's sowing: the nets' cord (gate M2)
+    for hh in ("Smiths", "Masons"):                                         # Highcairn's land feeds little in early spring: its stores
+        st = house[hh].setdefault("stock", {})                              # carry it to the summer's wild food and trade (design §6)
+        k = sum(1 for a in world["agents"].values() if a["household"] == hh)
+        st["grain"] = int(st.get("grain") or 0) + round(MM.FIRST * k * 0.8)
+        st["beans"] = int(st.get("beans") or 0) + round(MM.FIRST * k * 0.2)
+    herd = next(h for h in world["herds"].values() if h.get("holder") == "Herders")
+    herd.update({"cows": 6, "in_milk": 3, "young": 2, "bulls": 1})          # the valley's herd: milk enough for Kingsmead (design §6)
+    pars = world["nodes"]["Kingsmead"]["parcels"]
+    for pid, p in pars.items():
+        if p.get("cover") == "fen":
+            sz = int(p.get("size") or 1)
+            p.update({"cover": "meadow", "text": "wet meadow, lush in summer"})
+            p["state"] = _grass_like(pars, sz)
+            made.append(f"Kingsmead: {pid} fen made wet meadow (the herd's grazing)")
     bulls = [(h.get("holder"), int(h.get("bulls", 0))) for h in (world.get("herds") or {}).values() if int(h.get("bulls", 0))]
     if [x for x in bulls if x[0] != "Herders"]:
         raise MM.DesignRefused(f"a bull held beyond the Herders: {bulls}")
