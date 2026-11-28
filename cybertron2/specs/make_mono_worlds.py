@@ -47,15 +47,15 @@ MODELS = ["claude-haiku-5-5"]
 # --------------------------------------------------------------------------- the founders (monoculture_five_worlds.md §2 and §6)
 # (name, sex, age in days, partner); the first is the head
 FOUNDERS = {
-    "B1": {   # D5-16, the bicultural world's founders: partnered early adults, a youth and a child a household (docs/cybertron2/proposals/bicultural_world_1.md)
-        "Highcairn": {"Smiths": [("Ralph", "m", 30, "Edith"), ("Edith", "f", 28, "Ralph"), ("Hugh", "m", 18, None), ("Mabel", "f", 7, None)],
-                      "Masons": [("Osbert", "m", 32, "Agnes"), ("Agnes", "f", 29, "Osbert"), ("Lettice", "f", 17, None), ("Wat", "m", 8, None)]},
-        "Oakholt": {"Woodmen": [("Gilbert", "m", 31, "Avice"), ("Avice", "f", 27, "Gilbert"), ("Benet", "m", 19, None), ("Cecily", "f", 6, None)]},
-        "Upper Reach": {"Reach": [("Nicholas", "m", 29, "Isolda"), ("Isolda", "f", 27, "Nicholas"), ("Joan", "f", 18, None), ("Piers", "m", 9, None)]},
-        "Millbridge": {"Millers": [("Geoffrey", "m", 33, "Emma"), ("Emma", "f", 30, "Geoffrey"), ("Alice", "f", 19, None), ("Roger", "m", 8, None)],
-                       "Farmers": [("Henry", "m", 30, "Margery"), ("Margery", "f", 28, "Henry"), ("John", "m", 17, None), ("Rose", "f", 6, None)]},
-        "Kingsmead": {"Herders": [("Thomas", "m", 31, "Sabina"), ("Sabina", "f", 28, "Thomas"), ("Maud", "f", 18, None), ("Simon", "m", 7, None)]},
-        "Saltmouth": {"Mouth": [("Stephen", "m", 30, "Juliana"), ("Juliana", "f", 28, "Stephen"), ("Adam", "m", 18, None), ("Katherine", "f", 8, None)]}},
+    "B1": {   # D5-16, the bicultural world's founders: a partnered couple, a spouse's younger sibling (a youth) and the couple's child
+        "Highcairn": {"Smiths": [("Ralph", "m", 35, "Edith"), ("Edith", "f", 32, "Ralph"), ("Hugh", "m", 18, None), ("Mabel", "f", 6, None)],
+                      "Masons": [("Osbert", "m", 34, "Agnes"), ("Agnes", "f", 31, "Osbert"), ("Lettice", "f", 17, None), ("Wat", "m", 5, None)]},
+        "Oakholt": {"Woodmen": [("Gilbert", "m", 33, "Avice"), ("Avice", "f", 31, "Gilbert"), ("Benet", "m", 19, None), ("Cecily", "f", 5, None)]},
+        "Upper Reach": {"Reach": [("Nicholas", "m", 34, "Isolda"), ("Isolda", "f", 32, "Nicholas"), ("Joan", "f", 18, None), ("Piers", "m", 6, None)]},
+        "Millbridge": {"Millers": [("Geoffrey", "m", 36, "Emma"), ("Emma", "f", 33, "Geoffrey"), ("Alice", "f", 19, None), ("Roger", "m", 7, None)],
+                       "Farmers": [("Henry", "m", 33, "Margery"), ("Margery", "f", 31, "Henry"), ("John", "m", 17, None), ("Rose", "f", 5, None)]},
+        "Kingsmead": {"Herders": [("Thomas", "m", 34, "Sabina"), ("Sabina", "f", 32, "Thomas"), ("Maud", "f", 18, None), ("Simon", "m", 6, None)]},
+        "Saltmouth": {"Mouth": [("Stephen", "m", 35, "Juliana"), ("Juliana", "f", 32, "Stephen"), ("Adam", "m", 18, None), ("Katherine", "f", 6, None)]}},
     "M1": {"Fallowmere": {
         "Ashby": [("Robert", "m", 54, "Agnes"), ("Agnes", "f", 44, "Robert"), ("Walter", "m", 18, None), ("Joan", "f", 9, None),
                   ("Hugh", "m", 2, None)],
