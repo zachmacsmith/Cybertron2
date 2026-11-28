@@ -52,6 +52,7 @@ TECHNIQUES rows (data.py and the registered rows of gear.py, process.py, stores.
 
 ## History
 
+- 28 Nov 2026: accepted in part: D5-14 (A craft's description says why and when a person would reach for it: the need it).
 - 28 Nov 2026: accepted in part: D5-13 (A craft's description says what the act is for: what it works on, what it gives ).
 - 28 Nov 2026: accepted in part: D5-12 (A craft's description is one 'what it does' in a version for each familiarity (a).
 - 28 Nov (bench, W-205): drafted for all 161 rows by five drafters from dumps of each row and its items, each line grounded in the
