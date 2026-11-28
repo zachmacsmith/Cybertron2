@@ -153,6 +153,16 @@ crafts and gear tables), the goal text, the cast (`household_models`), and the g
 
 ## History
 
+- 28 Nov (bench, W-210): built at Zach's word ("Make the fixed version of the world"): cybertron2/specs/make_bicultural.py on the
+  monoculture maker; cybertron2/specs/bicultural/marchwater.yaml and the swapped pair (Ashfolk Opus 5.5 and Reedfolk Sonnet 5.5, and
+  the reverse; default taken until Zach names the models). The design check refused it four times, each fixed: Kingsmead's food
+  (a herd of 6 cows, 3 in milk, and its fen and field made meadow), Highcairn's first week (its stores doubled), the Woodmen's
+  smokehouse (smoking known), the net-makers' flax seed. Oakholt's open ground made old forest and Saltmouth given a saltmarsh, as
+  the generator laid every home as a village. Capacity at good work: 123 food for 32 founders across the homes (3.8x), 195 at best;
+  Highcairn 2.4x, Millbridge 4.6x, Upper Reach and Saltmouth 5x, Kingsmead 1.65x, Oakholt 1.6x. Gate: no refusals; warnings for the
+  designed scarcities (stone, hide, copper, retted flax within a day). Not yet run: the claim hole (Q-232), the models and the cost wait
+  on Zach.
+
 - 28 Nov (bench, W-210): drafted from two inventories of the engine (chains, covers, animals, exchange; control, force,
   institutions, knowledge, information) and Zach's D5-16.
 
