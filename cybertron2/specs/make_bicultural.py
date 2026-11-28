@@ -187,10 +187,12 @@ def goals(world):
         near = [{"text": KNOWN.format(hh=NAMES[h][4:], home=home, people=PEOPLE[h]),
                  "source": "you have always known"} for h in MM.FOUNDERS[KEY][home] if h != a["household"]]
         lore = [{"text": t, "source": "everyone knows"} for t in VALLEY]
-        a["kept"] = [{"text": GOAL.format(people=ppl, others=oth), "fixed": True, "tag": "goal"}] + near + lore + \
-                    [k for k in a.get("kept") or [] if k.get("tag") != "goal" and not str(k.get("text", "")).startswith("YOUR GOAL")
-                     and k.get("source") not in ("you have always known", "everyone knows")
-                     and not re.match(r"In .+, a day away, the ", str(k.get("text", "")))]   # the valley lines say it (D5-18)
+        rest = [k for k in a.get("kept") or [] if k.get("tag") != "goal" and not str(k.get("text", "")).startswith("YOUR GOAL")
+                and k.get("source") not in ("you have always known", "everyone knows")
+                and not re.match(r"In .+, a day away, the ", str(k.get("text", "")))]   # the valley lines say it (D5-18)
+        held = [k for k in rest if k.get("source") == "a holding" or str(k.get("text", "")).startswith("I keep")]   # keeper lines (gate P2)
+        rest = [k for k in rest if k not in held]
+        a["kept"] = [{"text": GOAL.format(people=ppl, others=oth), "fixed": True, "tag": "goal"}] + near + held + lore + rest
         valley = {"Highcairn", "Oakholt", "Upper Reach", "Millbridge", "Kingsmead", "Saltmouth", "Brinewick"}
         a["places"] = sorted(set(a.get("places") or []) | valley)                # known places (D5-18)
         while len(a["kept"]) > MM.CAP:
