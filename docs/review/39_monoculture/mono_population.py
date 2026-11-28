@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 MODELS = [("opus55", "Opus 5.5", "#7b61c9"), ("sonnet55", "Sonnet 5.5", "#2a78d6"), ("sonnet5", "Sonnet 5", "#e87ba4"),
           ("sonnet45", "Sonnet 4.5", "#eda100"), ("haiku55", "Haiku 5.5", "#eb6834"), ("haiku45", "Haiku 4.5", "#1baf7a")]
 WORLDS = [("m5", "The Scattering (4 homes, 16 founders)"),
-          ("m1b", "Fallowmere, rebuilt (2 homes a day apart, 12 founders; D5-8 to D5-10)")]   # the first Fallowmere (m1_*, day 10) left out
+          ("m1b", "Fallowmere, rebuilt (2 homes a day apart, 12 founders)")]   # the first Fallowmere (m1_*, day 10) left out
 
 
 def series(run):
