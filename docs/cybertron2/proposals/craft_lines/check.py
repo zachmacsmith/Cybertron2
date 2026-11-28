@@ -42,11 +42,11 @@ def main():
     for k, v in merged.items():
         if k not in TECHNIQUES or not v.get("shown", True):
             continue
-        need = ("does", "aware", "rough") if "does" in v else ("aware", "known") if TECHNIQUES[k].get("basic") else LEVELS
+        need = ("does", "aware", "rough") if "does" in v else ("aware", "known") if TECHNIQUES[k].get("basic") else ("aware", "rough", "known")
         for f in need:
             if not str(v.get(f) or "").strip():
                 problems.append(f"{k}: no {f}")
-        for f, n in LIMITS.items():
+        for f, n in (LIMITS.items() if "does" in v else ()):                    # the first draft only
             if words(v.get(f)) > n:
                 problems.append(f"{k}: {f} has {words(v.get(f))} words (limit {n})")
         soft = SOFT[bool(TECHNIQUES[k].get("basic"))]

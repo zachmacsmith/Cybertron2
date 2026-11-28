@@ -1,0 +1,183 @@
+{
+ "creel": {
+  "shown": true,
+  "aware": "a fish basket for the back",
+  "rough": "a creel carries more on the road, if in your hands as you set out",
+  "capable": "a creel carries more of any goods on a journey; only the best carrier you hold counts, so beside a pack basket it adds nothing",
+  "known": "a creel: you carry 5 kg more on the road; a pack basket's carry does not add to it",
+  "grounded_in": [
+   "cybertron2/engine/gear.py ITEMS['creel'] carry 5; LIVES creel rot (None, 4.0)",
+   "cybertron2/engine/world.py capacity: foot plus the best carry held (not added together)",
+   "cybertron2/engine/wild.py carry_of: on a hunt only the pack basket's carry and a led ox count"
+  ],
+  "doubts": "capable line: 'counts instead of it' means the best one held counts (world.capacity takes the max), so a creel with a pack basket adds nothing",
+  "trimmed": "existing does kept as the use without its number; cut 'wicker rots in time' for length; restored (bench, 28 Nov): the act word to follow (tend, move) or the carry figure the shorter version had lost"
+ },
+ "handcart": {
+  "shown": true,
+  "aware": "a hand cart for road loads",
+  "rough": "a handcart carries loads on the road, only where there is a track",
+  "capable": "a handcart carries far more on a journey along a track, its own weight costing you nothing; without a track it is no help",
+  "known": "a handcart: you carry 115 kg more, but only on a road with a track",
+  "grounded_in": [
+   "cybertron2/engine/data.py TECHNIQUES['handcart']: tools crude 1.0, copper 1.0, carpenter; knowledge.shortfall tool in hands",
+   "cybertron2/engine/data.py ITEMS['handcart']: weight 0, carry 115, track",
+   "cybertron2/engine/world.py capacity: a track carry counts only on a road with a track; verbs._travel refusal 'a cart needs a road with a track'",
+   "cybertron2/engine/wild.py carry_of (pack and ox only); livelihoods.py trader fits track"
+  ],
+  "doubts": "",
+  "trimmed": "existing does kept without its number; cut 'a carpenter's work', the tool (needs a tool, shown), 'a led pack ox instead' and 'the trader's tool' asides; restored (bench, 28 Nov): the act word to follow (tend, move) or the carry figure the shorter version had lost"
+ },
+ "pack": {
+  "shown": true,
+  "aware": "a back basket to carry more",
+  "rough": "",
+  "capable": "",
+  "known": "a pack basket: you carry 15 kg more on the road or home from a kill; a creel's does not add",
+  "grounded_in": [
+   "cybertron2/engine/verbs.py: _make (inputs taken before the try's roll; a failure spoils them; TRY odds by level)",
+   "cybertron2/engine/world.py: capacity (foot + the best carry held; a pack ox's if more)",
+   "cybertron2/engine/wild.py: carry_of (the pack on a hunt)",
+   "cybertron2/engine/gear.py: LIVES['pack'] count None, rot (None, 2.5), no mends; p_rot"
+  ],
+  "doubts": "",
+  "trimmed": "the existing does' '15 kg' dropped (a number); cut the failed try, mending, rot and the pack ox; restored (bench, 28 Nov): the act word to follow (tend, move) or the carry figure the shorter version had lost"
+ },
+ "gill net": {
+  "shown": true,
+  "aware": "a net set across open water",
+  "rough": "set a gill net across open water at dusk; take it up with tend; refused on land or ice",
+  "capable": "a gill net fishes by night until you take it up (tend): bigger fish as they run, the water's own, fewer as fished down",
+  "known": "set from your hands across open water at dusk, a gill net fishes by night until you take it up (tend): bigger fish as they run, the water's own, fewer as fished down, none once full; left standing it rots; floods tear it",
+  "grounded_in": [
+   "cybertron2/engine/placed.py: lay (in hand, water, ice), tend_one",
+   "cybertron2/engine/wild.py: _set_night (takes; open-water draw by S/K; cap SET_HOLD_KG), trap wreck (net torn only in flood)",
+   "cybertron2/engine/gear.py: LIVES['gill net'] (nights 285, rot (0.5, 5.0)), rot_night, p_rot",
+   "data.py TECHNIQUES['gill net'] needs swims, size medium"
+  ],
+  "doubts": "Whether the net comes home to dry is now the only defence against its wet rot (barking waits on tanning, D2-329).",
+  "trimmed": "existing does kept in known; known within the 45 for gill nets; restored (bench, 28 Nov): the act word to follow (tend, move) or the carry figure the shorter version had lost"
+ },
+ "set line": {
+  "shown": true,
+  "aware": "hooks left in water overnight",
+  "rough": "set a line of hooks in water at dusk; refused while ice holds the edges",
+  "capable": "a set line fishes by night until you take it up (tend): eels, small edge fish and some of the water's own, more with practice",
+  "known": "a set line, laid from your hands in water at dusk, fishes by night until taken up (tend): eels, small edge fish, the water's own; it wears out within a few settings, mended with hooks",
+  "grounded_in": [
+   "cybertron2/engine/placed.py: lay, tend_one",
+   "cybertron2/engine/wild.py: _set_night (skill in the take's chance; open-water draw), trap wreck (spate)",
+   "cybertron2/engine/gear.py: LIVES['set line'] (68 real nights, mend hooks)",
+   "data.py TECHNIQUES['set line'] needs small, takes eel, lamprey"
+  ],
+  "doubts": "Its does says 'baited hooks', but no bait is used or needed in the engine.",
+  "trimmed": "'baited' dropped from the existing does (doubts: no bait in the engine); 'bring it home before it breaks' advice cut to its fact; restored (bench, 28 Nov): the act word to follow (tend, move) or the carry figure the shorter version had lost"
+ },
+ "trap in water": {
+  "shown": true,
+  "aware": "wicker traps for eels and fish",
+  "rough": "set wicker traps in water; they fish by night: come back (tend) to take the catch",
+  "capable": "set traps fish by night until you tend them, best where a run passes, more in river than fen; spates tear them away; full, they take no more",
+  "known": "set wicker traps in water from your hands; they fish by night, best where a run passes; take the catch (tend) or it rots or another finds it; spates tear them, otters rob unwatched ones",
+  "grounded_in": [
+   "cybertron2/engine/placed.py: lay, tend_one",
+   "cybertron2/wild/water.py: run_reach (river 1, fen beside 0.5)",
+   "cybertron2/engine/wild.py: trap wreck (river rate, fen's own), _robbers (unwatched, holding a catch)",
+   "cybertron2/wild/methods.py: METHODS['guard the field'] covers include water",
+   "cybertron2/engine/wild.py: _set_night (WATER_WORKS trap hold)"
+  ],
+  "doubts": "",
+  "trimmed": "existing does kept in known; 'empty them often' advice cut to its fact (full, they take no more); 'each trap holds only so much' kept at capable; restored (bench, 28 Nov): the act word to follow (tend, move) or the carry figure the shorter version had lost"
+ },
+ "snare": {
+  "shown": true,
+  "aware": "nooses set on beast runs",
+  "rough": "",
+  "capable": "",
+  "known": "set snares on dry ground where beasts run; come back (tend) for the catch, or scavengers take it or it breaks free",
+  "grounded_in": [
+   "cybertron2/engine/placed.py: lay, tend_verb ('to': only snares)",
+   "cybertron2/engine/wild.py: _snare_untended (SNARE_NIGHT: freed, scavenged, scavenged_frost), _set_night",
+   "data.py TECHNIQUES['snare'] needs runs, water False, favours home form",
+   "cybertron2/engine/gear.py: worn_night (torn)"
+  ],
+  "doubts": "Its does says 'catches by night for a few nights'; placed snares stand until taken up and only thin by tearing, so 'a few nights' is loose but not wrong.",
+  "trimmed": "shortened the existing does ('a few nights' loose, doubts); cut hares' forms, moving the line and the frost; restored (bench, 28 Nov): the act word to follow (tend, move) or the carry figure the shorter version had lost"
+ },
+ "smoke fish": {
+  "shown": true,
+  "aware": "smoking fish on racks to keep",
+  "rough": "",
+  "capable": "",
+  "known": "hang fish on smokehouse racks: done after a night's fire, with firewood there; tend the fire daily, else it waits; take down with move",
+  "grounded_in": [
+   "cybertron2/engine/verbs.py: _load_lot (try's chance; fail spoils the lot)",
+   "cybertron2/engine/process.py: load, light, tend, night (lit only if tended and fuelled), decay, take_down",
+   "cybertron2/engine/stores.py: CURED (floor damp x3; basket half), SPACES bins, smoke loft; CONTAINERS chest, basket",
+   "data.py PHYSICS['smokehouse'] fire by structure"
+  ],
+  "doubts": "",
+  "trimmed": "shortened the existing does (its '1 night' dropped, a number); over by 1: tending, firewood, waiting and 'take down with move' are each a refusal or waste; cut floor keeping and fire; restored (bench, 28 Nov): the act word to follow (tend, move) or the carry figure the shorter version had lost"
+ },
+ "smoke meat": {
+  "shown": true,
+  "aware": "smoking meat on racks to keep",
+  "rough": "",
+  "capable": "",
+  "known": "hang meat on smokehouse racks: done after a night's fire, with firewood there; tend the fire daily, else it waits; take down with move",
+  "grounded_in": [
+   "cybertron2/engine/verbs.py: _load_lot (try's chance; fail spoils the lot)",
+   "cybertron2/engine/process.py: load, light, tend, night (lit only if tended and fuelled), decay, take_down",
+   "cybertron2/engine/stores.py: CURED (floor damp x3; basket half), SPACES bins, smoke loft; CONTAINERS chest, basket",
+   "data.py PHYSICS['smokehouse'] fire by structure"
+  ],
+  "doubts": "",
+  "trimmed": "as smoke fish; over by 1 for the same reason; restored (bench, 28 Nov): the act word to follow (tend, move) or the carry figure the shorter version had lost"
+ },
+ "hard cure fish": {
+  "shown": true,
+  "aware": "a slow smoke for salt fish",
+  "rough": "",
+  "capable": "",
+  "known": "hang salt fish in a timber or stone smokehouse: done after three nights' tended fire; take it down with move",
+  "grounded_in": [
+   "cybertron2/engine/process.py PROCESSES['hard cure']: salt fish to hard-cured fish, ratio 0.4, nights 3, structures timber, stone; refuse_load",
+   "cybertron2/engine/process.py night(): lit only if tended today and fuel there (store, then woodpile at the door); _count out; catch() by PHYSICS smokehouse fire",
+   "cybertron2/engine/process.py tend(); room(): one set of racks shared by keeping smoke and hard cure",
+   "cybertron2/engine/data.py ITEMS['hard-cured fish']: no cook"
+  ],
+  "doubts": "",
+  "trimmed": "rough and capable left empty: known is shown to everyone. from the existing does, shortened; cut the night count, a dead fire's lost night, the fire catching the house, no fire to eat, the shared racks, 'good for the road' (advice); restored (bench, 28 Nov): the act word to follow (tend, move) or the carry figure the shorter version had lost"
+ },
+ "hard cure meat": {
+  "shown": true,
+  "aware": "smoking salt meat into bacon",
+  "rough": "",
+  "capable": "",
+  "known": "hang salt meat in a timber or stone smokehouse: done after three nights' tended fire; take it down with move",
+  "grounded_in": [
+   "cybertron2/engine/process.py PROCESSES['hard cure']: salt meat to hard-cured meat, ratio 0.85; refuse_load; night(); tend()",
+   "cybertron2/engine/data.py ITEMS: hard-cured meat spoil 0.0085, no cook; salt meat spoil 0.0085, cook",
+   "cybertron2/engine/stores.py SALTED out of brine x1.5 (salt meat only)",
+   "cybertron2/engine/process.py fire_risk_words / PHYSICS smokehouse fire: stone lowest"
+  ],
+  "doubts": "",
+  "trimmed": "rough and capable left empty: known is shown to everyone. from the existing does, shortened; cut the night count, a dead fire's lost night, the fire catching the house, no fire to eat, brine, stone burning least; restored (bench, 28 Nov): the act word to follow (tend, move) or the carry figure the shorter version had lost"
+ },
+ "stalk": {
+  "shown": true,
+  "aware": "creeping up on deer",
+  "rough": "go quietly after a beast that keeps to its paths; bare-handed you seldom take one",
+  "capable": "stalk a beast on its paths and take it with a weapon: slow, so you meet fewer beasts than hunting at large but take far more",
+  "known": "stalk a beast that keeps to its paths, taking it with a weapon: fewer met than hunting at large, more taken; naming the beast meets it more, and knowing its kind steadies the shot",
+  "grounded_in": [
+   "cybertron2/wild/methods.py METHODS['stalk']: needs size medium/large, runs, home none; gear crude weapon 5.0; SWEEP stalk 0.4 (hunt the wild 1.0); TAKE_BASE stalk 0.06",
+   "cybertron2/engine/wild.py take_chance: take_base x skill x gear x (1 - flee) x familiarity; gear(): best weapon carried",
+   "cybertron2/engine/wild.py hunt: ground = sweep x units; pressure and wary raised on the ground hunted, lowering meetings (press, shy)",
+   "cybertron2/engine/wild.py hunt: 'looking for' focus 3.0 for the wanted kind, 0.4 for the rest; danger wound/kill (RESOURCES['wild boar'] danger); what cannot be carried is cut and left with the offal",
+   "cybertron2/wild/methods.py factor/raise_familiar: familiarity with a kind multiplies the take"
+  ],
+  "doubts": "the row's wear 0.3 (on every _take_row method) is never applied: wild.take/hunt do not wear the weapon, and verbs._technique wears only a `tools` row's tool or a 'chance' hunt's weapon, so a stalker's weapon never wears",
+  "trimmed": "casing slip fixed ('slow:' after a full stop); cut 'what you cannot carry is left' (general to the hunt); weapon wear not claimed (doubts); restored (bench, 28 Nov): the act word to follow (tend, move) or the carry figure the shorter version had lost"
+ }
+}

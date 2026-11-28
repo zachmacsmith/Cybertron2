@@ -15,20 +15,22 @@ L = json.load(open(os.path.join(HERE, "craft_lines.json")))
 by = {}
 for k, v in L.items():
     by.setdefault(SH.shape_of(k) if v.get("shown", True) else None, []).append(k)
-out = ["# The craft lines, by familiarity (W-205, draft for Zach)", "",
-       "Generated from craft_lines.json by render.py. **does** is what doing it does (new where marked); the four levels are what a person "
-       "at that familiarity is told beyond the generated recipe (inputs, units, odds and life are not repeated). Aware goes beyond "
-       "D2-352, which shows the name only. Each claim's grounding in the code is in the JSON (`grounded_in`).", ""]
+out = ["# The craft lines, by familiarity (D5-12, W-206; draft for Zach)", "",
+       "Generated from craft_lines.json by render.py. Each craft has one description in a version for each familiarity; a person is "
+       "shown their level's version in place of the others (D5-12), beside the generated recipe in brackets. Crafts everyone knows are "
+       "shown at known, so only their known version matters; empty versions fall back to the next one up. Grounding: `grounded_in` in "
+       "the JSON; what was cut and why: `trimmed`.", ""]
 for sh in [s for s in SH.SHAPES if s in by]:
     out += [f"## {sh} ({len(by[sh])})", ""]
     for k in sorted(by[sh]):
         v = L[k]
-        old = TECHNIQUES[k].get("does")
-        out.append(f"### {k}")
-        out.append(f"- **does**{' (new)' if v.get('does_is_new') else ''}: {v['does']}" +
-                   (f"  \n  *was:* {old}" if old and v.get("does_is_new") else ""))
+        out.append(f"### {k}" + (" (everyone knows)" if TECHNIQUES[k].get("basic") else ""))
         for f in ("aware", "rough", "capable", "known"):
-            out.append(f"- **{f}**: {v[f]}")
+            if str(v.get(f) or "").strip():
+                out.append(f"- **{f}**: {v[f]}")
+        old = TECHNIQUES[k].get("does")
+        if old:
+            out.append(f"- *the engine's line now:* {old}")
         out.append("")
 rest = sorted(by.get(None, []))
 out += [f"## Not shown as crafts ({len(rest)})", "", "Ways under other crafts, or rows with no shape: " + ", ".join(rest) + ".", ""]
