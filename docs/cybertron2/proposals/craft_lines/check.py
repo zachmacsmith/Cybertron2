@@ -17,8 +17,9 @@ sys.path.insert(0, os.path.abspath(os.path.join(HERE, "..", "..", "..", "..")))
 from cybertron2.engine.data import TECHNIQUES  # noqa: E402
 
 LIMITS = {"aware": 10, "rough": 25, "capable": 30, "known": 30}       # the first draft's (BRIEF.md): hard
-SOFT = {True: {"aware": 6, "known": 18},                                     # everyone knows (TRIAGE.md, D5-12, W-206)
-        False: {"aware": 6, "rough": 15, "capable": 25, "known": 35}}                # niche (known to 45 for the complex crafts)
+SOFT = {True: {"aware": 6, "known": 14},                                     # everyone knows: ceilings (CORE.md, D5-13, W-207)
+        False: {"aware": 6, "rough": 12, "capable": 16, "known": 20}}                # niche
+COMPLEX = {"weir", "millstones", "water wheel", "smelt", "gill net", "gill nets", "plough", "hard cure fish", "hard cure meat"}   # known to 30
 LEVELS = ("aware", "rough", "capable", "known")
 
 
@@ -49,7 +50,7 @@ def main():
         for f, n in (LIMITS.items() if "does" in v else ()):                    # the first draft only
             if words(v.get(f)) > n:
                 problems.append(f"{k}: {f} has {words(v.get(f))} words (limit {n})")
-        soft = SOFT[bool(TECHNIQUES[k].get("basic"))]
+        soft = dict(SOFT[bool(TECHNIQUES[k].get("basic"))], **({"known": 30} if k in COMPLEX else {}))
         for f, n in soft.items():
             if words(v.get(f)) > n:
                 over.append(f"{k}: {f} {words(v.get(f))} (soft {n})" + (f": {v['trimmed']}" if v.get("trimmed") else ""))
