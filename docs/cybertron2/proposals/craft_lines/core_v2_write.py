@@ -95,7 +95,7 @@ E = {  # everyone knows: (aware, known)
     "twist cord": ("cord by hand", "twist nettle and bast into cord for lines, snares and nets, where there is no flax"),
     "water mill": ("flour by river power", "grind grain to flour where a river turns the stones, no ox needed"),
     "weed": ("a cleaner crop", "weed a growing crop so it bears more at reaping"),
-    "woodshed": ("fuel off the floor", "a woodshed holds a winter's fuel off the house's floor"),
+    "woodshed": ("fuel off the floor", "a woodshed, fitted in a building, holds a winter's fuel off its floor"),
 }
 N = {  # niche: (aware, rough, capable, known)
     "anvil": ("a smith's anvil", "a smithy, for working copper", "an anvil and bellows by a hearth: a smithy, to smelt and work copper",

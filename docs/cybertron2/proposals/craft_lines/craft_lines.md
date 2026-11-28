@@ -698,7 +698,7 @@ Generated from craft_lines.json by render.py. Each craft has one description in 
 
 ### woodshed (everyone knows)
 - **aware**: fuel off the floor
-- **known**: a woodshed holds a winter's fuel off the house's floor
+- **known**: a woodshed, fitted in a building, holds a winter's fuel off its floor
 
 ## Not shown as crafts (23)
 

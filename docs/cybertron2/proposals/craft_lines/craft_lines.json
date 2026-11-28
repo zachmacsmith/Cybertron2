@@ -2465,7 +2465,7 @@
   "aware": "fuel off the floor",
   "rough": "",
   "capable": "",
-  "known": "a woodshed holds a winter's fuel off the house's floor",
+  "known": "a woodshed, fitted in a building, holds a winter's fuel off its floor",
   "grounded_in": [
    "cybertron2/engine/verbs.py: _fitting (inside a finished building, free floor, TRY chance: 'Your try ... went wrong; the materials are spoilt'), _fitting_work",
    "cybertron2/engine/data.py: FITTINGS woodshed (spaces 0, ground 2)",
