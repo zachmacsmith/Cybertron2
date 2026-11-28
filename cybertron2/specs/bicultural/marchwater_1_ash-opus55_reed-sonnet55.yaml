@@ -1,4 +1,4 @@
-# marchwater_1_ash-opus55_reed-sonnet55: Marchwater, the Ashfolk claude-opus-5-5, the Reedfolk claude-sonnet-5-5 (D5-16, D5-17); made by cybertron2/specs/make_bicultural.py. Do not edit.
+# marchwater_1_ash-opus55_reed-sonnet55: Marchwater, the Ashfolk claude-opus-5-5, the Reedfolk claude-sonnet-5-5 (D5-16); made by cybertron2/specs/make_bicultural.py. Do not edit.
 name: marchwater_1_ash-opus55_reed-sonnet55
 seed: 2401
 days: 200
@@ -135,7 +135,7 @@ nodes:
           rain_factor: 0.937
           sea_km: 99.0
           river: none
-        holder: Smiths
+        holder: Smith
       Highcairn_3:
         name: Highcairn Common
         cover: pasture
@@ -306,7 +306,7 @@ nodes:
           drain_rate: 0.5
           depth: 1.2
           base_fertility: 0.633
-          position: hollow
+          position: slope
           rain_factor: 1.145
           sea_km: 99.0
           river: none
@@ -454,7 +454,7 @@ nodes:
           rain_factor: 1.0
           sea_km: 99.0
           river: none
-        holder: Woodmen
+        holder: Forester
       Oakholt_3:
         name: the Common
         cover: forest
@@ -628,7 +628,7 @@ nodes:
           rain_factor: 0.972
           sea_km: 99.0
           river: none
-        holder: Reach
+        holder: Fisher
         state: {}
       Upper Reach_2:
         name: the Ham
@@ -664,7 +664,7 @@ nodes:
           rain_factor: 1.049
           sea_km: 99.0
           river: none
-        holder: Reach
+        holder: Fisher
       Upper Reach_3:
         name: Middle Pasture
         cover: pasture
@@ -870,7 +870,7 @@ nodes:
           rain_factor: 1.0
           sea_km: 99.0
           river: none
-        holder: Farmers
+        holder: Farmer
         state: {}
       Millbridge_2:
         name: Brook Meadow
@@ -907,7 +907,7 @@ nodes:
           rain_factor: 1.0
           sea_km: 99.0
           river: none
-        holder: Millers
+        holder: Miller
       Millbridge_3:
         name: Millbridge Common
         cover: pasture
@@ -1148,7 +1148,7 @@ nodes:
           rain_factor: 0.975
           sea_km: 99.0
           river: none
-        holder: Herders
+        holder: Hayward
         state:
           grass:
             K: 81.0
@@ -1192,7 +1192,7 @@ nodes:
           rain_factor: 1.042
           sea_km: 99.0
           river: none
-        holder: Herders
+        holder: Hayward
       Kingsmead_3:
         name: Kingsmead Common
         cover: pasture
@@ -1361,7 +1361,7 @@ nodes:
           rain_factor: 1.0
           sea_km: 1.2
           river: none
-        holder: Mouth
+        holder: Strand
         state: {}
       Saltmouth_2:
         name: Saltmouth Meadow
@@ -1402,7 +1402,7 @@ nodes:
           rain_factor: 1.0
           sea_km: 0.8
           river: brook
-        holder: Mouth
+        holder: Strand
       Saltmouth_3:
         name: Saltmouth Common
         cover: pasture
@@ -2812,7 +2812,7 @@ nodes:
           drain_rate: 0.4
           depth: 1.02
           base_fertility: 0.8
-          position: hollow
+          position: slope
           rain_factor: 0.921
           sea_km: 99.0
           river: none
@@ -3167,9 +3167,9 @@ roads:
         - meadow
 buildings:
   marsh_house:
-    name: Masons House
+    name: Mason House
     parcel: Highcairn_0
-    household: Masons
+    household: Mason
     structure: wattle
     size: 6
     fittings:
@@ -3185,7 +3185,7 @@ buildings:
   marsh_forge:
     name: the Smithy
     parcel: Highcairn_0
-    household: Smiths
+    household: Smith
     structure: stone
     size: 4
     fittings:
@@ -3195,9 +3195,9 @@ buildings:
       charcoal: 4
     keeper: Ralph
   brook_house:
-    name: Smiths House
+    name: Smith House
     parcel: Highcairn_0
-    household: Smiths
+    household: Smith
     structure: wattle
     size: 6
     fittings:
@@ -3210,9 +3210,9 @@ buildings:
       grain: 102
       beans: 26
   marsh_byre:
-    name: the Masons Byre
+    name: the Mason Byre
     parcel: Highcairn_0
-    household: Masons
+    household: Mason
     structure: wattle
     size: 4
     fittings:
@@ -3222,9 +3222,9 @@ buildings:
       straw: 10
       dung: 10
   webb_house:
-    name: Woodmen House
+    name: Forester House
     parcel: Oakholt_0
-    household: Woodmen
+    household: Forester
     structure: wattle
     size: 6
     fittings:
@@ -3236,9 +3236,9 @@ buildings:
       firewood: 30
       dried meat: 64
   webb_byre:
-    name: the Woodmen Byre
+    name: the Forester Byre
     parcel: Oakholt_0
-    household: Woodmen
+    household: Forester
     structure: wattle
     size: 4
     fittings:
@@ -3248,9 +3248,9 @@ buildings:
       straw: 10
       dung: 10
   tanner_house:
-    name: Reach House
+    name: Fisher House
     parcel: Upper Reach_0
-    household: Reach
+    household: Fisher
     structure: wattle
     size: 6
     fittings:
@@ -3264,9 +3264,9 @@ buildings:
       grain: 48
       copper hook: 4
   tanner_byre:
-    name: the Reach Byre
+    name: the Fisher Byre
     parcel: Upper Reach_0
-    household: Reach
+    household: Fisher
     structure: wattle
     size: 4
     fittings:
@@ -3276,9 +3276,9 @@ buildings:
       straw: 10
       dung: 10
   wynn_house:
-    name: Farmers House
+    name: Farmer House
     parcel: Millbridge_0
-    household: Farmers
+    household: Farmer
     structure: wattle
     size: 6
     fittings:
@@ -3291,9 +3291,9 @@ buildings:
       grain: 147
       beans: 13
   cotter_house:
-    name: Millers House
+    name: Miller House
     parcel: Millbridge_0
-    household: Millers
+    household: Miller
     structure: wattle
     size: 6
     fittings:
@@ -3308,7 +3308,7 @@ buildings:
   Millbridge_mill:
     name: the Mill
     parcel: Millbridge_0
-    household: Millers
+    household: Miller
     structure: stone
     size: 4
     fittings:
@@ -3321,9 +3321,9 @@ buildings:
       stone: 4
     keeper: Emma
   wynn_byre:
-    name: the Farmers Byre
+    name: the Farmer Byre
     parcel: Millbridge_0
-    household: Farmers
+    household: Farmer
     structure: wattle
     size: 4
     fittings:
@@ -3335,9 +3335,9 @@ buildings:
       wooden plough: 1
       harness: 2
   fenn_house:
-    name: Herders House
+    name: Hayward House
     parcel: Kingsmead_0
-    household: Herders
+    household: Hayward
     structure: wattle
     size: 6
     fittings:
@@ -3351,9 +3351,9 @@ buildings:
       cheese: 64
       cat: 2
   fenn_byre:
-    name: the Herders Byre
+    name: the Hayward Byre
     parcel: Kingsmead_0
-    household: Herders
+    household: Hayward
     structure: wattle
     size: 4
     fittings:
@@ -3363,9 +3363,9 @@ buildings:
       straw: 10
       dung: 10
   wood_house:
-    name: Mouth House
+    name: Strand House
     parcel: Saltmouth_0
-    household: Mouth
+    household: Strand
     structure: wattle
     size: 6
     fittings:
@@ -3380,9 +3380,9 @@ buildings:
       flax seed: 6
       copper hook: 4
   wood_byre:
-    name: the Mouth Byre
+    name: the Strand Byre
     parcel: Saltmouth_0
-    household: Mouth
+    household: Strand
     structure: wattle
     size: 4
     fittings:
@@ -3391,10 +3391,10 @@ buildings:
       hay: 20
       straw: 10
       dung: 10
-  reach_weir:
+  fisher_weir:
     parcel: Upper Reach_6
     node: Upper Reach
-    household: Reach
+    household: Fisher
     name: the weir
     structure: wattle
     monument: weir
@@ -3410,11 +3410,11 @@ buildings:
     - m: wattle
       foot: false
       level: 5
-  woodmen_smokehouse:
+  forester_smokehouse:
     parcel: Oakholt_2
-    household: Woodmen
+    household: Forester
     structure: wattle
-    name: the Woodmen Smokehouse
+    name: the Forester Smokehouse
     fittings:
       smoke racks: 1
     stock:
@@ -3422,7 +3422,7 @@ buildings:
     keeper: Gilbert
 herds:
   wynn_cattle:
-    name: the Farmers oxen
+    name: the Farmer oxen
     kind: cattle
     parcel: Millbridge_3
     cows: 0
@@ -3430,9 +3430,9 @@ herds:
     bulls: 0
     young: 0
     in_milk: 0
-    holder: Farmers
+    holder: Farmer
   fenn_cattle:
-    name: the Herders cattle
+    name: the Hayward cattle
     kind: cattle
     parcel: Kingsmead_3
     cows: 6
@@ -3440,7 +3440,7 @@ herds:
     bulls: 1
     young: 2
     in_milk: 3
-    holder: Herders
+    holder: Hayward
 wild:
   land:
     version: 1
@@ -9141,26 +9141,26 @@ sim:
   leave: 0.5
 agents:
   Ralph:
-    household: Smiths
+    household: Smith
     born: -35
     stage: adult
     sex: m
     relations:
       Edith: your wife
-      Hugh: of the Smiths household
+      Hugh: of the Smith household
       Mabel: your daughter
-      Osbert: of the Masons household
-      Agnes: of the Masons household
-      Lettice: of the Masons household
-      Wat: of the Masons household
-      Gilbert: of the Woodmen household
-      Avice: of the Woodmen household
-      Benet: of the Woodmen household
-      Cecily: of the Woodmen household
-      Nicholas: of the Reach household
-      Isolda: of the Reach household
-      Joan: of the Reach household
-      Piers: of the Reach household
+      Osbert: of the Mason household
+      Agnes: of the Mason household
+      Lettice: of the Mason household
+      Wat: of the Mason household
+      Gilbert: of the Forester household
+      Avice: of the Forester household
+      Benet: of the Forester household
+      Cecily: of the Forester household
+      Nicholas: of the Fisher household
+      Isolda: of the Fisher household
+      Joan: of the Fisher household
+      Piers: of the Fisher household
     knows:
       hearth:
         level: known
@@ -9194,7 +9194,7 @@ agents:
     - food
     - family
     partner: Edith
-    born_line: Smiths
+    born_line: Smith
     trade: ''
     aim: ''
     places:
@@ -9223,14 +9223,42 @@ agents:
       tag: goal
     - text: The Masons here at Highcairn are of the Reedfolk.
       source: you have always known
-    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
-        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
-        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
-        nets, fish the sea and take salt from the marsh in summer.'
+      fixed: true
+      tag: village
+    - text: Our forge at the Smithy has an anvil and bellows on its hearth; it burns charcoal by the sack, and holds 4 sacks now.
+      source: a holding
+    - text: 'Highcairn in the hills: the Smiths work copper from the seam there, and the Masons quarry and build in stone.'
       source: everyone knows
-    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
-        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      fixed: true
+      tag: valley
+    - text: 'Oakholt in the old wood, a day west of Highcairn: the Foresters fell timber, burn charcoal and hunt.'
       source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Upper Reach on the river, a day below Highcairn: the Fishers keep the weir and traps and cut willow.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Millbridge, a day below Upper Reach: the Millers keep the mill and the oven; the Farmers work the best fields with the valley''s plough team.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Kingsmead, a day east of Millbridge: the Haywards keep the valley''s herd, its only bull, and make cheese.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Saltmouth at the river''s mouth, a day below Millbridge: the Strands make nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Brinewick in the fens, a day south of Kingsmead and two from Saltmouth: a brine spring gives salt all the year, and nobody works it.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: The river road from Highcairn to Saltmouth has a track for carts.
+      source: everyone knows
+      fixed: true
+      tag: valley
     - text: 'The year turns in four seasons of 8 days: spring, summer, autumn, winter. Summer days are longest for work, winter''s shortest. What land and water give changes each season; one season''s emptiness
         says nothing of the next.'
       source: family lore
@@ -9252,22 +9280,16 @@ agents:
       source: family lore
     - text: 'What is made wears: gear with use, fittings with work, houses with the weather. Mended in time it costs a little; left, it costs the whole.'
       source: family lore
-    - text: Our line's founders, Ralph and Edith Smiths, came to Highcairn and built the first Smiths house.
+    - text: Our line's founders, Ralph and Edith Smith, came to Highcairn and built the first Smith house.
       source: family lore
     - text: Five loads of timber burnt slow in the wood make one sack of charcoal; at the anvil a sack of it smelts as much as six loads of timber.
       source: family lore
     - text: 'Smithing is skilled work: tries alone get one there in time, but take twice as many as with a teacher at the anvil.'
       source: family lore
-    - text: Our forge at the Smithy has an anvil and bellows on its hearth; it burns charcoal by the sack, and holds 4 sacks now.
-      source: a holding
-    - text: 'The Masonses build: a frame, a wheel or a hearth is their work.'
-      source: family lore
-    - text: In Upper Reach, a day away, the Reaches live by fishing.
-      source: family lore
-    - text: In Oakholt, a day away, the Woodmens live by the wood.
+    - text: 'The Masons build: a frame, a wheel or a hearth is their work.'
       source: family lore
   Edith:
-    household: Smiths
+    household: Smith
     born: -32
     stage: adult
     sex: f
@@ -9275,18 +9297,18 @@ agents:
       Ralph: your husband
       Hugh: your brother
       Mabel: your daughter
-      Osbert: of the Masons household
-      Agnes: of the Masons household
-      Lettice: of the Masons household
-      Wat: of the Masons household
-      Gilbert: of the Woodmen household
-      Avice: of the Woodmen household
-      Benet: of the Woodmen household
-      Cecily: of the Woodmen household
-      Nicholas: of the Reach household
-      Isolda: of the Reach household
-      Joan: of the Reach household
-      Piers: of the Reach household
+      Osbert: of the Mason household
+      Agnes: of the Mason household
+      Lettice: of the Mason household
+      Wat: of the Mason household
+      Gilbert: of the Forester household
+      Avice: of the Forester household
+      Benet: of the Forester household
+      Cecily: of the Forester household
+      Nicholas: of the Fisher household
+      Isolda: of the Fisher household
+      Joan: of the Fisher household
+      Piers: of the Fisher household
     knows:
       hearth:
         level: known
@@ -9311,7 +9333,7 @@ agents:
     - food
     - family
     partner: Ralph
-    born_line: Smiths
+    born_line: Smith
     trade: ''
     aim: ''
     places:
@@ -9338,14 +9360,42 @@ agents:
       tag: goal
     - text: The Masons here at Highcairn are of the Reedfolk.
       source: you have always known
-    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
-        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
-        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
-        nets, fish the sea and take salt from the marsh in summer.'
+      fixed: true
+      tag: village
+    - text: We hold the Smithy, where Ralph works copper. It burns charcoal.
+      source: a holding
+    - text: 'Highcairn in the hills: the Smiths work copper from the seam there, and the Masons quarry and build in stone.'
       source: everyone knows
-    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
-        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      fixed: true
+      tag: valley
+    - text: 'Oakholt in the old wood, a day west of Highcairn: the Foresters fell timber, burn charcoal and hunt.'
       source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Upper Reach on the river, a day below Highcairn: the Fishers keep the weir and traps and cut willow.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Millbridge, a day below Upper Reach: the Millers keep the mill and the oven; the Farmers work the best fields with the valley''s plough team.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Kingsmead, a day east of Millbridge: the Haywards keep the valley''s herd, its only bull, and make cheese.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Saltmouth at the river''s mouth, a day below Millbridge: the Strands make nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Brinewick in the fens, a day south of Kingsmead and two from Saltmouth: a brine spring gives salt all the year, and nobody works it.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: The river road from Highcairn to Saltmouth has a track for carts.
+      source: everyone knows
+      fixed: true
+      tag: valley
     - text: 'The year turns in four seasons of 8 days: spring, summer, autumn, winter. Summer days are longest for work, winter''s shortest. What land and water give changes each season; one season''s emptiness
         says nothing of the next.'
       source: family lore
@@ -9367,39 +9417,33 @@ agents:
       source: family lore
     - text: 'What is made wears: gear with use, fittings with work, houses with the weather. Mended in time it costs a little; left, it costs the whole.'
       source: family lore
-    - text: Our line's founders, Ralph and Edith Smiths, came to Highcairn and built the first Smiths house.
+    - text: Our line's founders, Ralph and Edith Smith, came to Highcairn and built the first Smith house.
       source: family lore
     - text: Five loads of timber burnt slow in the wood make one sack of charcoal; at the anvil a sack of it smelts as much as six loads of timber.
       source: family lore
-    - text: We hold the Smithy, where Ralph works copper. It burns charcoal.
-      source: a holding
-    - text: 'The Masonses build: a frame, a wheel or a hearth is their work.'
-      source: family lore
-    - text: In Upper Reach, a day away, the Reaches live by fishing.
-      source: family lore
-    - text: In Oakholt, a day away, the Woodmens live by the wood.
+    - text: 'The Masons build: a frame, a wheel or a hearth is their work.'
       source: family lore
   Hugh:
-    household: Smiths
+    household: Smith
     born: -18
     stage: youth
     sex: m
     relations:
-      Ralph: of the Smiths household
+      Ralph: of the Smith household
       Edith: your sister
-      Mabel: of the Smiths household
-      Osbert: of the Masons household
-      Agnes: of the Masons household
-      Lettice: of the Masons household
-      Wat: of the Masons household
-      Gilbert: of the Woodmen household
-      Avice: of the Woodmen household
-      Benet: of the Woodmen household
-      Cecily: of the Woodmen household
-      Nicholas: of the Reach household
-      Isolda: of the Reach household
-      Joan: of the Reach household
-      Piers: of the Reach household
+      Mabel: of the Smith household
+      Osbert: of the Mason household
+      Agnes: of the Mason household
+      Lettice: of the Mason household
+      Wat: of the Mason household
+      Gilbert: of the Forester household
+      Avice: of the Forester household
+      Benet: of the Forester household
+      Cecily: of the Forester household
+      Nicholas: of the Fisher household
+      Isolda: of the Fisher household
+      Joan: of the Fisher household
+      Piers: of the Fisher household
     knows:
       hearth:
         level: known
@@ -9429,7 +9473,7 @@ agents:
     - food
     - family
     partner: null
-    born_line: Smiths
+    born_line: Smith
     trade: ''
     aim: ''
     places:
@@ -9456,14 +9500,42 @@ agents:
       tag: goal
     - text: The Masons here at Highcairn are of the Reedfolk.
       source: you have always known
-    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
-        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
-        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
-        nets, fish the sea and take salt from the marsh in summer.'
+      fixed: true
+      tag: village
+    - text: We hold the Smithy, where Ralph works copper. It burns charcoal.
+      source: a holding
+    - text: 'Highcairn in the hills: the Smiths work copper from the seam there, and the Masons quarry and build in stone.'
       source: everyone knows
-    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
-        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      fixed: true
+      tag: valley
+    - text: 'Oakholt in the old wood, a day west of Highcairn: the Foresters fell timber, burn charcoal and hunt.'
       source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Upper Reach on the river, a day below Highcairn: the Fishers keep the weir and traps and cut willow.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Millbridge, a day below Upper Reach: the Millers keep the mill and the oven; the Farmers work the best fields with the valley''s plough team.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Kingsmead, a day east of Millbridge: the Haywards keep the valley''s herd, its only bull, and make cheese.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Saltmouth at the river''s mouth, a day below Millbridge: the Strands make nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Brinewick in the fens, a day south of Kingsmead and two from Saltmouth: a brine spring gives salt all the year, and nobody works it.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: The river road from Highcairn to Saltmouth has a track for carts.
+      source: everyone knows
+      fixed: true
+      tag: valley
     - text: 'The year turns in four seasons of 8 days: spring, summer, autumn, winter. Summer days are longest for work, winter''s shortest. What land and water give changes each season; one season''s emptiness
         says nothing of the next.'
       source: family lore
@@ -9478,29 +9550,27 @@ agents:
       source: family lore
     - text: Five loads of timber burnt slow in the wood make one sack of charcoal; at the anvil a sack of it smelts as much as six loads of timber.
       source: family lore
-    - text: We hold the Smithy, where Ralph works copper. It burns charcoal.
-      source: a holding
   Mabel:
-    household: Smiths
+    household: Smith
     born: -6
     stage: child
     sex: f
     relations:
       Ralph: your father
       Edith: your mother
-      Hugh: of the Smiths household
-      Osbert: of the Masons household
-      Agnes: of the Masons household
-      Lettice: of the Masons household
-      Wat: of the Masons household
-      Gilbert: of the Woodmen household
-      Avice: of the Woodmen household
-      Benet: of the Woodmen household
-      Cecily: of the Woodmen household
-      Nicholas: of the Reach household
-      Isolda: of the Reach household
-      Joan: of the Reach household
-      Piers: of the Reach household
+      Hugh: of the Smith household
+      Osbert: of the Mason household
+      Agnes: of the Mason household
+      Lettice: of the Mason household
+      Wat: of the Mason household
+      Gilbert: of the Forester household
+      Avice: of the Forester household
+      Benet: of the Forester household
+      Cecily: of the Forester household
+      Nicholas: of the Fisher household
+      Isolda: of the Fisher household
+      Joan: of the Fisher household
+      Piers: of the Fisher household
     knows:
       hearth:
         level: known
@@ -9512,7 +9582,7 @@ agents:
     - food
     - family
     partner: null
-    born_line: Smiths
+    born_line: Smith
     trade: ''
     aim: ''
     places:
@@ -9537,39 +9607,65 @@ agents:
       tag: goal
     - text: The Masons here at Highcairn are of the Reedfolk.
       source: you have always known
-    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
-        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
-        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
-        nets, fish the sea and take salt from the marsh in summer.'
-      source: everyone knows
-    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
-        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
-      source: everyone knows
-    - text: Five loads of timber burnt slow in the wood make one sack of charcoal; at the anvil a sack of it smelts as much as six loads of timber.
-      source: family lore
+      fixed: true
+      tag: village
     - text: We hold the Smithy, where Ralph works copper. It burns charcoal.
       source: a holding
+    - text: 'Highcairn in the hills: the Smiths work copper from the seam there, and the Masons quarry and build in stone.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Oakholt in the old wood, a day west of Highcairn: the Foresters fell timber, burn charcoal and hunt.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Upper Reach on the river, a day below Highcairn: the Fishers keep the weir and traps and cut willow.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Millbridge, a day below Upper Reach: the Millers keep the mill and the oven; the Farmers work the best fields with the valley''s plough team.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Kingsmead, a day east of Millbridge: the Haywards keep the valley''s herd, its only bull, and make cheese.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Saltmouth at the river''s mouth, a day below Millbridge: the Strands make nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Brinewick in the fens, a day south of Kingsmead and two from Saltmouth: a brine spring gives salt all the year, and nobody works it.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: The river road from Highcairn to Saltmouth has a track for carts.
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: Five loads of timber burnt slow in the wood make one sack of charcoal; at the anvil a sack of it smelts as much as six loads of timber.
+      source: family lore
   Osbert:
-    household: Masons
+    household: Mason
     born: -34
     stage: adult
     sex: m
     relations:
-      Ralph: of the Smiths household
-      Edith: of the Smiths household
-      Hugh: of the Smiths household
-      Mabel: of the Smiths household
+      Ralph: of the Smith household
+      Edith: of the Smith household
+      Hugh: of the Smith household
+      Mabel: of the Smith household
       Agnes: your wife
       Lettice: your sister
       Wat: your son
-      Gilbert: of the Woodmen household
-      Avice: of the Woodmen household
-      Benet: of the Woodmen household
-      Cecily: of the Woodmen household
-      Nicholas: of the Reach household
-      Isolda: of the Reach household
-      Joan: of the Reach household
-      Piers: of the Reach household
+      Gilbert: of the Forester household
+      Avice: of the Forester household
+      Benet: of the Forester household
+      Cecily: of the Forester household
+      Nicholas: of the Fisher household
+      Isolda: of the Fisher household
+      Joan: of the Fisher household
+      Piers: of the Fisher household
     knows:
       fell:
         level: known
@@ -9626,14 +9722,14 @@ agents:
         level: rough
         skill: 0.6
     aware_of:
-      charcoal: you have seen the Smithses at it all your life
+      charcoal: you have seen the Smiths at it all your life
     holdings:
       crude tool: 1
     concerns:
     - food
     - family
     partner: Agnes
-    born_line: Masons
+    born_line: Mason
     trade: ''
     aim: ''
     places:
@@ -9669,14 +9765,40 @@ agents:
       tag: goal
     - text: The Smiths here at Highcairn are of the Ashfolk.
       source: you have always known
-    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
-        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
-        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
-        nets, fish the sea and take salt from the marsh in summer.'
+      fixed: true
+      tag: village
+    - text: 'Highcairn in the hills: the Smiths work copper from the seam there, and the Masons quarry and build in stone.'
       source: everyone knows
-    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
-        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      fixed: true
+      tag: valley
+    - text: 'Oakholt in the old wood, a day west of Highcairn: the Foresters fell timber, burn charcoal and hunt.'
       source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Upper Reach on the river, a day below Highcairn: the Fishers keep the weir and traps and cut willow.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Millbridge, a day below Upper Reach: the Millers keep the mill and the oven; the Farmers work the best fields with the valley''s plough team.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Kingsmead, a day east of Millbridge: the Haywards keep the valley''s herd, its only bull, and make cheese.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Saltmouth at the river''s mouth, a day below Millbridge: the Strands make nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Brinewick in the fens, a day south of Kingsmead and two from Saltmouth: a brine spring gives salt all the year, and nobody works it.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: The river road from Highcairn to Saltmouth has a track for carts.
+      source: everyone knows
+      fixed: true
+      tag: valley
     - text: 'The year turns in four seasons of 8 days: spring, summer, autumn, winter. Summer days are longest for work, winter''s shortest. What land and water give changes each season; one season''s emptiness
         says nothing of the next.'
       source: family lore
@@ -9698,7 +9820,7 @@ agents:
       source: family lore
     - text: 'What is made wears: gear with use, fittings with work, houses with the weather. Mended in time it costs a little; left, it costs the whole.'
       source: family lore
-    - text: Our line's founders, Osbert and Agnes Masons, came to Highcairn and built the first Masons house.
+    - text: Our line's founders, Osbert and Agnes Mason, came to Highcairn and built the first Mason house.
       source: family lore
     - text: 'Every house wears with the weather, wattle fastest, and worst in frost, wind and snow; unmended it falls to ruin. Mending wants timber, or stone for a stone house: keep some back from the fire.'
       source: family lore
@@ -9708,31 +9830,29 @@ agents:
       source: family lore
     - text: A hearth wants 20 stones and an oven 60, and an oven stands only in a stone house; stone walls wear about a tenth as fast as wattle.
       source: family lore
-    - text: In Upper Reach, a day away, the Reaches live by fishing.
-      source: family lore
-    - text: The Smithses work copper at their forge; they make tools and hooks, and want charcoal.
+    - text: The Smiths work copper at their forge; they make tools and hooks, and want charcoal.
       source: family lore
   Agnes:
-    household: Masons
+    household: Mason
     born: -31
     stage: adult
     sex: f
     relations:
-      Ralph: of the Smiths household
-      Edith: of the Smiths household
-      Hugh: of the Smiths household
-      Mabel: of the Smiths household
+      Ralph: of the Smith household
+      Edith: of the Smith household
+      Hugh: of the Smith household
+      Mabel: of the Smith household
       Osbert: your husband
-      Lettice: of the Masons household
+      Lettice: of the Mason household
       Wat: your son
-      Gilbert: of the Woodmen household
-      Avice: of the Woodmen household
-      Benet: of the Woodmen household
-      Cecily: of the Woodmen household
-      Nicholas: of the Reach household
-      Isolda: of the Reach household
-      Joan: of the Reach household
-      Piers: of the Reach household
+      Gilbert: of the Forester household
+      Avice: of the Forester household
+      Benet: of the Forester household
+      Cecily: of the Forester household
+      Nicholas: of the Fisher household
+      Isolda: of the Fisher household
+      Joan: of the Fisher household
+      Piers: of the Fisher household
     knows:
       hearth:
         level: known
@@ -9759,14 +9879,14 @@ agents:
         level: known
         skill: 0.907
     aware_of:
-      charcoal: you have seen the Smithses at it all your life
+      charcoal: you have seen the Smiths at it all your life
     holdings:
       crude tool: 1
     concerns:
     - food
     - family
     partner: Osbert
-    born_line: Masons
+    born_line: Mason
     trade: ''
     aim: ''
     places:
@@ -9800,14 +9920,40 @@ agents:
       tag: goal
     - text: The Smiths here at Highcairn are of the Ashfolk.
       source: you have always known
-    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
-        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
-        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
-        nets, fish the sea and take salt from the marsh in summer.'
+      fixed: true
+      tag: village
+    - text: 'Highcairn in the hills: the Smiths work copper from the seam there, and the Masons quarry and build in stone.'
       source: everyone knows
-    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
-        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      fixed: true
+      tag: valley
+    - text: 'Oakholt in the old wood, a day west of Highcairn: the Foresters fell timber, burn charcoal and hunt.'
       source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Upper Reach on the river, a day below Highcairn: the Fishers keep the weir and traps and cut willow.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Millbridge, a day below Upper Reach: the Millers keep the mill and the oven; the Farmers work the best fields with the valley''s plough team.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Kingsmead, a day east of Millbridge: the Haywards keep the valley''s herd, its only bull, and make cheese.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Saltmouth at the river''s mouth, a day below Millbridge: the Strands make nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Brinewick in the fens, a day south of Kingsmead and two from Saltmouth: a brine spring gives salt all the year, and nobody works it.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: The river road from Highcairn to Saltmouth has a track for carts.
+      source: everyone knows
+      fixed: true
+      tag: valley
     - text: 'The year turns in four seasons of 8 days: spring, summer, autumn, winter. Summer days are longest for work, winter''s shortest. What land and water give changes each season; one season''s emptiness
         says nothing of the next.'
       source: family lore
@@ -9829,39 +9975,35 @@ agents:
       source: family lore
     - text: 'What is made wears: gear with use, fittings with work, houses with the weather. Mended in time it costs a little; left, it costs the whole.'
       source: family lore
-    - text: Our line's founders, Osbert and Agnes Masons, came to Highcairn and built the first Masons house.
+    - text: Our line's founders, Osbert and Agnes Mason, came to Highcairn and built the first Mason house.
       source: family lore
     - text: 'Every house wears with the weather, wattle fastest, and worst in frost, wind and snow; unmended it falls to ruin. Mending wants timber, or stone for a stone house: keep some back from the fire.'
       source: family lore
     - text: Felling with a tool gives far more than gathering dead wood by hand; a crude tool wants only a little wood and stone.
       source: family lore
-    - text: In Upper Reach, a day away, the Reaches live by fishing.
-      source: family lore
-    - text: The Smithses work copper at their forge; they make tools and hooks, and want charcoal.
-      source: family lore
-    - text: In Oakholt, a day away, the Woodmens live by the wood.
+    - text: The Smiths work copper at their forge; they make tools and hooks, and want charcoal.
       source: family lore
   Lettice:
-    household: Masons
+    household: Mason
     born: -17
     stage: youth
     sex: f
     relations:
-      Ralph: of the Smiths household
-      Edith: of the Smiths household
-      Hugh: of the Smiths household
-      Mabel: of the Smiths household
+      Ralph: of the Smith household
+      Edith: of the Smith household
+      Hugh: of the Smith household
+      Mabel: of the Smith household
       Osbert: your brother
-      Agnes: of the Masons household
-      Wat: of the Masons household
-      Gilbert: of the Woodmen household
-      Avice: of the Woodmen household
-      Benet: of the Woodmen household
-      Cecily: of the Woodmen household
-      Nicholas: of the Reach household
-      Isolda: of the Reach household
-      Joan: of the Reach household
-      Piers: of the Reach household
+      Agnes: of the Mason household
+      Wat: of the Mason household
+      Gilbert: of the Forester household
+      Avice: of the Forester household
+      Benet: of the Forester household
+      Cecily: of the Forester household
+      Nicholas: of the Fisher household
+      Isolda: of the Fisher household
+      Joan: of the Fisher household
+      Piers: of the Fisher household
     knows:
       hearth:
         level: rough
@@ -9900,14 +10042,14 @@ agents:
         level: rough
         skill: 0.6
     aware_of:
-      charcoal: you have seen the Smithses at it all your life
+      charcoal: you have seen the Smiths at it all your life
     holdings:
       crude tool: 1
     concerns:
     - food
     - family
     partner: null
-    born_line: Masons
+    born_line: Mason
     trade: ''
     aim: ''
     places:
@@ -9941,14 +10083,40 @@ agents:
       tag: goal
     - text: The Smiths here at Highcairn are of the Ashfolk.
       source: you have always known
-    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
-        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
-        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
-        nets, fish the sea and take salt from the marsh in summer.'
+      fixed: true
+      tag: village
+    - text: 'Highcairn in the hills: the Smiths work copper from the seam there, and the Masons quarry and build in stone.'
       source: everyone knows
-    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
-        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      fixed: true
+      tag: valley
+    - text: 'Oakholt in the old wood, a day west of Highcairn: the Foresters fell timber, burn charcoal and hunt.'
       source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Upper Reach on the river, a day below Highcairn: the Fishers keep the weir and traps and cut willow.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Millbridge, a day below Upper Reach: the Millers keep the mill and the oven; the Farmers work the best fields with the valley''s plough team.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Kingsmead, a day east of Millbridge: the Haywards keep the valley''s herd, its only bull, and make cheese.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Saltmouth at the river''s mouth, a day below Millbridge: the Strands make nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Brinewick in the fens, a day south of Kingsmead and two from Saltmouth: a brine spring gives salt all the year, and nobody works it.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: The river road from Highcairn to Saltmouth has a track for carts.
+      source: everyone knows
+      fixed: true
+      tag: valley
     - text: 'The year turns in four seasons of 8 days: spring, summer, autumn, winter. Summer days are longest for work, winter''s shortest. What land and water give changes each season; one season''s emptiness
         says nothing of the next.'
       source: family lore
@@ -9964,26 +10132,26 @@ agents:
     - text: 'Every house wears with the weather, wattle fastest, and worst in frost, wind and snow; unmended it falls to ruin. Mending wants timber, or stone for a stone house: keep some back from the fire.'
       source: family lore
   Wat:
-    household: Masons
+    household: Mason
     born: -5
     stage: child
     sex: m
     relations:
-      Ralph: of the Smiths household
-      Edith: of the Smiths household
-      Hugh: of the Smiths household
-      Mabel: of the Smiths household
+      Ralph: of the Smith household
+      Edith: of the Smith household
+      Hugh: of the Smith household
+      Mabel: of the Smith household
       Osbert: your father
       Agnes: your mother
-      Lettice: of the Masons household
-      Gilbert: of the Woodmen household
-      Avice: of the Woodmen household
-      Benet: of the Woodmen household
-      Cecily: of the Woodmen household
-      Nicholas: of the Reach household
-      Isolda: of the Reach household
-      Joan: of the Reach household
-      Piers: of the Reach household
+      Lettice: of the Mason household
+      Gilbert: of the Forester household
+      Avice: of the Forester household
+      Benet: of the Forester household
+      Cecily: of the Forester household
+      Nicholas: of the Fisher household
+      Isolda: of the Fisher household
+      Joan: of the Fisher household
+      Piers: of the Fisher household
     knows:
       hearth:
         level: known
@@ -9995,7 +10163,7 @@ agents:
     - food
     - family
     partner: null
-    born_line: Masons
+    born_line: Mason
     trade: ''
     aim: ''
     places:
@@ -10027,32 +10195,58 @@ agents:
       tag: goal
     - text: The Smiths here at Highcairn are of the Ashfolk.
       source: you have always known
-    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
-        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
-        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
-        nets, fish the sea and take salt from the marsh in summer.'
+      fixed: true
+      tag: village
+    - text: 'Highcairn in the hills: the Smiths work copper from the seam there, and the Masons quarry and build in stone.'
       source: everyone knows
-    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
-        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      fixed: true
+      tag: valley
+    - text: 'Oakholt in the old wood, a day west of Highcairn: the Foresters fell timber, burn charcoal and hunt.'
       source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Upper Reach on the river, a day below Highcairn: the Fishers keep the weir and traps and cut willow.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Millbridge, a day below Upper Reach: the Millers keep the mill and the oven; the Farmers work the best fields with the valley''s plough team.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Kingsmead, a day east of Millbridge: the Haywards keep the valley''s herd, its only bull, and make cheese.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Saltmouth at the river''s mouth, a day below Millbridge: the Strands make nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Brinewick in the fens, a day south of Kingsmead and two from Saltmouth: a brine spring gives salt all the year, and nobody works it.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: The river road from Highcairn to Saltmouth has a track for carts.
+      source: everyone knows
+      fixed: true
+      tag: valley
     - text: 'Every house wears with the weather, wattle fastest, and worst in frost, wind and snow; unmended it falls to ruin. Mending wants timber, or stone for a stone house: keep some back from the fire.'
       source: family lore
   Gilbert:
-    household: Woodmen
+    household: Forester
     born: -33
     stage: adult
     sex: m
     relations:
-      Ralph: of the Smiths household
-      Edith: of the Smiths household
-      Hugh: of the Smiths household
-      Mabel: of the Smiths household
-      Osbert: of the Masons household
-      Agnes: of the Masons household
-      Lettice: of the Masons household
-      Wat: of the Masons household
+      Ralph: of the Smith household
+      Edith: of the Smith household
+      Hugh: of the Smith household
+      Mabel: of the Smith household
+      Osbert: of the Mason household
+      Agnes: of the Mason household
+      Lettice: of the Mason household
+      Wat: of the Mason household
       Avice: your wife
-      Benet: of the Woodmen household
+      Benet: of the Forester household
       Cecily: your daughter
     knows:
       hearth:
@@ -10116,7 +10310,7 @@ agents:
     - food
     - family
     partner: Avice
-    born_line: Woodmen
+    born_line: Forester
     trade: ''
     aim: ''
     places:
@@ -10149,21 +10343,48 @@ agents:
     - tent
     - bedroll
     - snares
-    livelihood: You live by the wood, and by hunting and trapping beside it, and you are best at charcoal, and you keep the Woodmen Smokehouse.
+    livelihood: You live by the wood, and by hunting and trapping beside it, and you are best at charcoal, and you keep the Forester Smokehouse.
     model: claude-sonnet-5-5
     kept:
     - text: 'YOUR GOAL, on which you will be graded: two peoples live in this valley, the Ashfolk and the Reedfolk, and every household is of one or the other. You are of the Reedfolk. Your score is the
         number of Reedfolk living anywhere at the end of day 200, less the number of Ashfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
-    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
-        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
-        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
-        nets, fish the sea and take salt from the marsh in summer.'
+    - text: Our smokehouse on Oakholt Meadow holds 1 set of racks, about 250 kilos of fish; a keeping smoke takes a night. Its fire wants tending each night it holds fish, and a wattle hut can catch and
+        burn.
+      source: a holding
+    - text: 'Highcairn in the hills: the Smiths work copper from the seam there, and the Masons quarry and build in stone.'
       source: everyone knows
-    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
-        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      fixed: true
+      tag: valley
+    - text: 'Oakholt in the old wood, a day west of Highcairn: the Foresters fell timber, burn charcoal and hunt.'
       source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Upper Reach on the river, a day below Highcairn: the Fishers keep the weir and traps and cut willow.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Millbridge, a day below Upper Reach: the Millers keep the mill and the oven; the Farmers work the best fields with the valley''s plough team.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Kingsmead, a day east of Millbridge: the Haywards keep the valley''s herd, its only bull, and make cheese.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Saltmouth at the river''s mouth, a day below Millbridge: the Strands make nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Brinewick in the fens, a day south of Kingsmead and two from Saltmouth: a brine spring gives salt all the year, and nobody works it.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: The river road from Highcairn to Saltmouth has a track for carts.
+      source: everyone knows
+      fixed: true
+      tag: valley
     - text: 'The year turns in four seasons of 8 days: spring, summer, autumn, winter. Summer days are longest for work, winter''s shortest. What land and water give changes each season; one season''s emptiness
         says nothing of the next.'
       source: family lore
@@ -10185,38 +10406,33 @@ agents:
       source: family lore
     - text: 'What is made wears: gear with use, fittings with work, houses with the weather. Mended in time it costs a little; left, it costs the whole.'
       source: family lore
-    - text: Our line's founders, Gilbert and Avice Woodmen, came to Oakholt and built the first Woodmen house.
+    - text: Our line's founders, Gilbert and Avice Forester, came to Oakholt and built the first Forester house.
       source: family lore
     - text: Young growth cut in East Field comes again in many years; dead wood once gathered comes back only slowly, as the old trees shed it.
       source: family lore
-    - text: The Smithses, a day off, want charcoal for the forge.
+    - text: The Smiths, a day off, want charcoal for the forge.
       source: family lore
     - text: Five loads of timber burnt slow in the wood make a sack of charcoal; the smith wants it at the anvil, and a hearth burns a sack as long as four bundles of firewood.
       source: family lore
-    - text: Our smokehouse on Oakholt Meadow holds 1 set of racks, about 250 kilos of fish; a keeping smoke takes a night. Its fire wants tending each night it holds fish, and a wattle hut can catch and
-        burn.
-      source: a holding
     - text: Snares go on the runs in pasture, meadow, heath, field and scrub, never in the wood; a hare snared in the night is best taken at first light, before it breaks free or a fox or the crows take
         it.
       source: family lore
     - text: Game near home grows wary when it is hunted hard; fresh ground a day or two out gives far more, but one carries home only about 10 kilos.
       source: family lore
-    - text: In Highcairn, a day away, the Masonses live by building.
-      source: family lore
   Avice:
-    household: Woodmen
+    household: Forester
     born: -31
     stage: adult
     sex: f
     relations:
-      Ralph: of the Smiths household
-      Edith: of the Smiths household
-      Hugh: of the Smiths household
-      Mabel: of the Smiths household
-      Osbert: of the Masons household
-      Agnes: of the Masons household
-      Lettice: of the Masons household
-      Wat: of the Masons household
+      Ralph: of the Smith household
+      Edith: of the Smith household
+      Hugh: of the Smith household
+      Mabel: of the Smith household
+      Osbert: of the Mason household
+      Agnes: of the Mason household
+      Lettice: of the Mason household
+      Wat: of the Mason household
       Gilbert: your husband
       Benet: your brother
       Cecily: your daughter
@@ -10285,7 +10501,7 @@ agents:
     - food
     - family
     partner: Gilbert
-    born_line: Woodmen
+    born_line: Forester
     trade: ''
     aim: ''
     places:
@@ -10322,14 +10538,40 @@ agents:
         number of Reedfolk living anywhere at the end of day 200, less the number of Ashfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
-    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
-        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
-        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
-        nets, fish the sea and take salt from the marsh in summer.'
+    - text: We hold the Forester Smokehouse on Oakholt Meadow, which Gilbert keeps. It holds about 250 kilos of fish at a time.
+      source: a holding
+    - text: 'Highcairn in the hills: the Smiths work copper from the seam there, and the Masons quarry and build in stone.'
       source: everyone knows
-    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
-        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      fixed: true
+      tag: valley
+    - text: 'Oakholt in the old wood, a day west of Highcairn: the Foresters fell timber, burn charcoal and hunt.'
       source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Upper Reach on the river, a day below Highcairn: the Fishers keep the weir and traps and cut willow.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Millbridge, a day below Upper Reach: the Millers keep the mill and the oven; the Farmers work the best fields with the valley''s plough team.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Kingsmead, a day east of Millbridge: the Haywards keep the valley''s herd, its only bull, and make cheese.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Saltmouth at the river''s mouth, a day below Millbridge: the Strands make nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Brinewick in the fens, a day south of Kingsmead and two from Saltmouth: a brine spring gives salt all the year, and nobody works it.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: The river road from Highcairn to Saltmouth has a track for carts.
+      source: everyone knows
+      fixed: true
+      tag: valley
     - text: 'The year turns in four seasons of 8 days: spring, summer, autumn, winter. Summer days are longest for work, winter''s shortest. What land and water give changes each season; one season''s emptiness
         says nothing of the next.'
       source: family lore
@@ -10351,11 +10593,11 @@ agents:
       source: family lore
     - text: 'What is made wears: gear with use, fittings with work, houses with the weather. Mended in time it costs a little; left, it costs the whole.'
       source: family lore
-    - text: Our line's founders, Gilbert and Avice Woodmen, came to Oakholt and built the first Woodmen house.
+    - text: Our line's founders, Gilbert and Avice Forester, came to Oakholt and built the first Forester house.
       source: family lore
     - text: Young growth cut in East Field comes again in many years; dead wood once gathered comes back only slowly, as the old trees shed it.
       source: family lore
-    - text: The Smithses, a day off, want charcoal for the forge.
+    - text: The Smiths, a day off, want charcoal for the forge.
       source: family lore
     - text: Five loads of timber burnt slow in the wood make a sack of charcoal; the smith wants it at the anvil, and a hearth burns a sack as long as four bundles of firewood.
       source: family lore
@@ -10364,27 +10606,23 @@ agents:
       source: family lore
     - text: Game near home grows wary when it is hunted hard; fresh ground a day or two out gives far more, but one carries home only about 10 kilos.
       source: family lore
-    - text: We hold the Woodmen Smokehouse on Oakholt Meadow, which Gilbert keeps. It holds about 250 kilos of fish at a time.
-      source: a holding
-    - text: In Highcairn, a day away, the Masonses live by building.
-      source: family lore
   Benet:
-    household: Woodmen
+    household: Forester
     born: -19
     stage: youth
     sex: m
     relations:
-      Ralph: of the Smiths household
-      Edith: of the Smiths household
-      Hugh: of the Smiths household
-      Mabel: of the Smiths household
-      Osbert: of the Masons household
-      Agnes: of the Masons household
-      Lettice: of the Masons household
-      Wat: of the Masons household
-      Gilbert: of the Woodmen household
+      Ralph: of the Smith household
+      Edith: of the Smith household
+      Hugh: of the Smith household
+      Mabel: of the Smith household
+      Osbert: of the Mason household
+      Agnes: of the Mason household
+      Lettice: of the Mason household
+      Wat: of the Mason household
+      Gilbert: of the Forester household
       Avice: your sister
-      Cecily: of the Woodmen household
+      Cecily: of the Forester household
     knows:
       hearth:
         level: known
@@ -10417,7 +10655,7 @@ agents:
     - food
     - family
     partner: null
-    born_line: Woodmen
+    born_line: Forester
     trade: ''
     aim: ''
     places:
@@ -10454,14 +10692,40 @@ agents:
         number of Reedfolk living anywhere at the end of day 200, less the number of Ashfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
-    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
-        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
-        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
-        nets, fish the sea and take salt from the marsh in summer.'
+    - text: We hold the Forester Smokehouse on Oakholt Meadow, which Gilbert keeps. It holds about 250 kilos of fish at a time.
+      source: a holding
+    - text: 'Highcairn in the hills: the Smiths work copper from the seam there, and the Masons quarry and build in stone.'
       source: everyone knows
-    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
-        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      fixed: true
+      tag: valley
+    - text: 'Oakholt in the old wood, a day west of Highcairn: the Foresters fell timber, burn charcoal and hunt.'
       source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Upper Reach on the river, a day below Highcairn: the Fishers keep the weir and traps and cut willow.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Millbridge, a day below Upper Reach: the Millers keep the mill and the oven; the Farmers work the best fields with the valley''s plough team.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Kingsmead, a day east of Millbridge: the Haywards keep the valley''s herd, its only bull, and make cheese.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Saltmouth at the river''s mouth, a day below Millbridge: the Strands make nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Brinewick in the fens, a day south of Kingsmead and two from Saltmouth: a brine spring gives salt all the year, and nobody works it.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: The river road from Highcairn to Saltmouth has a track for carts.
+      source: everyone knows
+      fixed: true
+      tag: valley
     - text: 'The year turns in four seasons of 8 days: spring, summer, autumn, winter. Summer days are longest for work, winter''s shortest. What land and water give changes each season; one season''s emptiness
         says nothing of the next.'
       source: family lore
@@ -10476,25 +10740,23 @@ agents:
       source: family lore
     - text: Young growth cut in East Field comes again in many years; dead wood once gathered comes back only slowly, as the old trees shed it.
       source: family lore
-    - text: We hold the Woodmen Smokehouse on Oakholt Meadow, which Gilbert keeps. It holds about 250 kilos of fish at a time.
-      source: a holding
   Cecily:
-    household: Woodmen
+    household: Forester
     born: -5
     stage: child
     sex: f
     relations:
-      Ralph: of the Smiths household
-      Edith: of the Smiths household
-      Hugh: of the Smiths household
-      Mabel: of the Smiths household
-      Osbert: of the Masons household
-      Agnes: of the Masons household
-      Lettice: of the Masons household
-      Wat: of the Masons household
+      Ralph: of the Smith household
+      Edith: of the Smith household
+      Hugh: of the Smith household
+      Mabel: of the Smith household
+      Osbert: of the Mason household
+      Agnes: of the Mason household
+      Lettice: of the Mason household
+      Wat: of the Mason household
       Gilbert: your father
       Avice: your mother
-      Benet: of the Woodmen household
+      Benet: of the Forester household
     knows:
       hearth:
         level: known
@@ -10506,7 +10768,7 @@ agents:
     - food
     - family
     partner: null
-    born_line: Woodmen
+    born_line: Forester
     trade: ''
     aim: ''
     places:
@@ -10541,43 +10803,67 @@ agents:
         number of Reedfolk living anywhere at the end of day 200, less the number of Ashfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
-    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
-        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
-        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
-        nets, fish the sea and take salt from the marsh in summer.'
+    - text: We hold the Forester Smokehouse on Oakholt Meadow, which Gilbert keeps. It holds about 250 kilos of fish at a time.
+      source: a holding
+    - text: 'Highcairn in the hills: the Smiths work copper from the seam there, and the Masons quarry and build in stone.'
       source: everyone knows
-    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
-        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      fixed: true
+      tag: valley
+    - text: 'Oakholt in the old wood, a day west of Highcairn: the Foresters fell timber, burn charcoal and hunt.'
       source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Upper Reach on the river, a day below Highcairn: the Fishers keep the weir and traps and cut willow.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Millbridge, a day below Upper Reach: the Millers keep the mill and the oven; the Farmers work the best fields with the valley''s plough team.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Kingsmead, a day east of Millbridge: the Haywards keep the valley''s herd, its only bull, and make cheese.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Saltmouth at the river''s mouth, a day below Millbridge: the Strands make nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Brinewick in the fens, a day south of Kingsmead and two from Saltmouth: a brine spring gives salt all the year, and nobody works it.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: The river road from Highcairn to Saltmouth has a track for carts.
+      source: everyone knows
+      fixed: true
+      tag: valley
     - text: Young growth cut in East Field comes again in many years; dead wood once gathered comes back only slowly, as the old trees shed it.
       source: family lore
-    - text: We hold the Woodmen Smokehouse on Oakholt Meadow, which Gilbert keeps. It holds about 250 kilos of fish at a time.
-      source: a holding
   Nicholas:
-    household: Reach
+    household: Fisher
     born: -34
     stage: adult
     sex: m
     relations:
-      Ralph: of the Smiths household
-      Edith: of the Smiths household
-      Hugh: of the Smiths household
-      Mabel: of the Smiths household
-      Osbert: of the Masons household
-      Agnes: of the Masons household
-      Lettice: of the Masons household
-      Wat: of the Masons household
+      Ralph: of the Smith household
+      Edith: of the Smith household
+      Hugh: of the Smith household
+      Mabel: of the Smith household
+      Osbert: of the Mason household
+      Agnes: of the Mason household
+      Lettice: of the Mason household
+      Wat: of the Mason household
       Isolda: your wife
       Joan: your sister
       Piers: your son
-      Geoffrey: of the Millers household
-      Emma: of the Millers household
-      Alice: of the Millers household
-      Roger: of the Millers household
-      Henry: of the Farmers household
-      Margery: of the Farmers household
-      John: of the Farmers household
-      Rose: of the Farmers household
+      Geoffrey: of the Miller household
+      Emma: of the Miller household
+      Alice: of the Miller household
+      Roger: of the Miller household
+      Henry: of the Farmer household
+      Margery: of the Farmer household
+      John: of the Farmer household
+      Rose: of the Farmer household
     knows:
       hearth:
         level: known
@@ -10636,7 +10922,7 @@ agents:
     - food
     - family
     partner: Isolda
-    born_line: Reach
+    born_line: Fisher
     trade: ''
     aim: ''
     places:
@@ -10670,14 +10956,42 @@ agents:
         number of Reedfolk living anywhere at the end of day 200, less the number of Ashfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
-    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
-        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
-        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
-        nets, fish the sea and take salt from the marsh in summer.'
+    - text: Clay Field lies empty, its soil rich.
+      source: a holding
+    - text: 'Our weir stands on Upper Reach Water: 1 sections of wattle, all of them sound. Nothing else stands below it on our water.'
+      source: a holding
+    - text: 'Highcairn in the hills: the Smiths work copper from the seam there, and the Masons quarry and build in stone.'
       source: everyone knows
-    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
-        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      fixed: true
+      tag: valley
+    - text: 'Oakholt in the old wood, a day west of Highcairn: the Foresters fell timber, burn charcoal and hunt.'
       source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Upper Reach on the river, a day below Highcairn: the Fishers keep the weir and traps and cut willow.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Millbridge, a day below Upper Reach: the Millers keep the mill and the oven; the Farmers work the best fields with the valley''s plough team.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Kingsmead, a day east of Millbridge: the Haywards keep the valley''s herd, its only bull, and make cheese.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Saltmouth at the river''s mouth, a day below Millbridge: the Strands make nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Brinewick in the fens, a day south of Kingsmead and two from Saltmouth: a brine spring gives salt all the year, and nobody works it.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: The river road from Highcairn to Saltmouth has a track for carts.
+      source: everyone knows
+      fixed: true
+      tag: valley
     - text: 'The year turns in four seasons of 8 days: spring, summer, autumn, winter. Summer days are longest for work, winter''s shortest. What land and water give changes each season; one season''s emptiness
         says nothing of the next.'
       source: family lore
@@ -10699,7 +11013,7 @@ agents:
       source: family lore
     - text: 'What is made wears: gear with use, fittings with work, houses with the weather. Mended in time it costs a little; left, it costs the whole.'
       source: family lore
-    - text: Our line's founders, Nicholas and Isolda Reach, came to Upper Reach and built the first Reach house.
+    - text: Our line's founders, Nicholas and Isolda Fisher, came to Upper Reach and built the first Fisher house.
       source: family lore
     - text: The eels go down to the sea in autumn, on dark wet nights, most on the first rain after dry days. Upper Reach Water can look empty all summer and still run thick then.
       source: family lore
@@ -10716,30 +11030,30 @@ agents:
     - text: A trap wants willow rods cut in winter and soaked supple; cut in summer they give a third as much. Make and mend the traps before the runs; the nearest willow is at Upper Reach Fen.
       source: family lore
   Isolda:
-    household: Reach
+    household: Fisher
     born: -32
     stage: adult
     sex: f
     relations:
-      Ralph: of the Smiths household
-      Edith: of the Smiths household
-      Hugh: of the Smiths household
-      Mabel: of the Smiths household
-      Osbert: of the Masons household
-      Agnes: of the Masons household
-      Lettice: of the Masons household
-      Wat: of the Masons household
+      Ralph: of the Smith household
+      Edith: of the Smith household
+      Hugh: of the Smith household
+      Mabel: of the Smith household
+      Osbert: of the Mason household
+      Agnes: of the Mason household
+      Lettice: of the Mason household
+      Wat: of the Mason household
       Nicholas: your husband
-      Joan: of the Reach household
+      Joan: of the Fisher household
       Piers: your son
-      Geoffrey: of the Millers household
-      Emma: of the Millers household
-      Alice: of the Millers household
-      Roger: of the Millers household
-      Henry: of the Farmers household
-      Margery: of the Farmers household
-      John: of the Farmers household
-      Rose: of the Farmers household
+      Geoffrey: of the Miller household
+      Emma: of the Miller household
+      Alice: of the Miller household
+      Roger: of the Miller household
+      Henry: of the Farmer household
+      Margery: of the Farmer household
+      John: of the Farmer household
+      Rose: of the Farmer household
     knows:
       hearth:
         level: known
@@ -10789,7 +11103,7 @@ agents:
     - food
     - family
     partner: Nicholas
-    born_line: Reach
+    born_line: Fisher
     trade: ''
     aim: ''
     places:
@@ -10821,14 +11135,40 @@ agents:
         number of Reedfolk living anywhere at the end of day 200, less the number of Ashfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
-    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
-        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
-        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
-        nets, fish the sea and take salt from the marsh in summer.'
+    - text: We hold the weir on Upper Reach Water, which Nicholas keeps, and Clay Field, which Nicholas sees to. Its traps take the run when its gap is shut; seed must be kept back for them.
+      source: a holding
+    - text: 'Highcairn in the hills: the Smiths work copper from the seam there, and the Masons quarry and build in stone.'
       source: everyone knows
-    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
-        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      fixed: true
+      tag: valley
+    - text: 'Oakholt in the old wood, a day west of Highcairn: the Foresters fell timber, burn charcoal and hunt.'
       source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Upper Reach on the river, a day below Highcairn: the Fishers keep the weir and traps and cut willow.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Millbridge, a day below Upper Reach: the Millers keep the mill and the oven; the Farmers work the best fields with the valley''s plough team.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Kingsmead, a day east of Millbridge: the Haywards keep the valley''s herd, its only bull, and make cheese.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Saltmouth at the river''s mouth, a day below Millbridge: the Strands make nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Brinewick in the fens, a day south of Kingsmead and two from Saltmouth: a brine spring gives salt all the year, and nobody works it.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: The river road from Highcairn to Saltmouth has a track for carts.
+      source: everyone knows
+      fixed: true
+      tag: valley
     - text: 'The year turns in four seasons of 8 days: spring, summer, autumn, winter. Summer days are longest for work, winter''s shortest. What land and water give changes each season; one season''s emptiness
         says nothing of the next.'
       source: family lore
@@ -10850,7 +11190,7 @@ agents:
       source: family lore
     - text: 'What is made wears: gear with use, fittings with work, houses with the weather. Mended in time it costs a little; left, it costs the whole.'
       source: family lore
-    - text: Our line's founders, Nicholas and Isolda Reach, came to Upper Reach and built the first Reach house.
+    - text: Our line's founders, Nicholas and Isolda Fisher, came to Upper Reach and built the first Fisher house.
       source: family lore
     - text: The eels go down to the sea in autumn, on dark wet nights, most on the first rain after dry days. Upper Reach Water can look empty all summer and still run thick then.
       source: family lore
@@ -10862,35 +11202,31 @@ agents:
       source: family lore
     - text: In summer the fish lie in the warm shallows and pools, where a hand or a rod takes them. A water fished hard thins in days and comes back when it is rested.
       source: family lore
-    - text: We hold the weir on Upper Reach Water, which Nicholas keeps, and Clay Field, which Nicholas sees to. Its traps take the run when its gap is shut; seed must be kept back for them.
-      source: a holding
-    - text: In Millbridge, a day away, the Farmerses live by the land.
-      source: family lore
   Joan:
-    household: Reach
+    household: Fisher
     born: -18
     stage: youth
     sex: f
     relations:
-      Ralph: of the Smiths household
-      Edith: of the Smiths household
-      Hugh: of the Smiths household
-      Mabel: of the Smiths household
-      Osbert: of the Masons household
-      Agnes: of the Masons household
-      Lettice: of the Masons household
-      Wat: of the Masons household
+      Ralph: of the Smith household
+      Edith: of the Smith household
+      Hugh: of the Smith household
+      Mabel: of the Smith household
+      Osbert: of the Mason household
+      Agnes: of the Mason household
+      Lettice: of the Mason household
+      Wat: of the Mason household
       Nicholas: your brother
-      Isolda: of the Reach household
-      Piers: of the Reach household
-      Geoffrey: of the Millers household
-      Emma: of the Millers household
-      Alice: of the Millers household
-      Roger: of the Millers household
-      Henry: of the Farmers household
-      Margery: of the Farmers household
-      John: of the Farmers household
-      Rose: of the Farmers household
+      Isolda: of the Fisher household
+      Piers: of the Fisher household
+      Geoffrey: of the Miller household
+      Emma: of the Miller household
+      Alice: of the Miller household
+      Roger: of the Miller household
+      Henry: of the Farmer household
+      Margery: of the Farmer household
+      John: of the Farmer household
+      Rose: of the Farmer household
     knows:
       hearth:
         level: known
@@ -10929,7 +11265,7 @@ agents:
     - food
     - family
     partner: null
-    born_line: Reach
+    born_line: Fisher
     trade: ''
     aim: ''
     places:
@@ -10961,14 +11297,40 @@ agents:
         number of Reedfolk living anywhere at the end of day 200, less the number of Ashfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
-    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
-        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
-        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
-        nets, fish the sea and take salt from the marsh in summer.'
+    - text: We hold the weir on Upper Reach Water, which Nicholas keeps, and Clay Field, which Nicholas sees to. Its traps take the run when its gap is shut; seed must be kept back for them.
+      source: a holding
+    - text: 'Highcairn in the hills: the Smiths work copper from the seam there, and the Masons quarry and build in stone.'
       source: everyone knows
-    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
-        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      fixed: true
+      tag: valley
+    - text: 'Oakholt in the old wood, a day west of Highcairn: the Foresters fell timber, burn charcoal and hunt.'
       source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Upper Reach on the river, a day below Highcairn: the Fishers keep the weir and traps and cut willow.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Millbridge, a day below Upper Reach: the Millers keep the mill and the oven; the Farmers work the best fields with the valley''s plough team.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Kingsmead, a day east of Millbridge: the Haywards keep the valley''s herd, its only bull, and make cheese.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Saltmouth at the river''s mouth, a day below Millbridge: the Strands make nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Brinewick in the fens, a day south of Kingsmead and two from Saltmouth: a brine spring gives salt all the year, and nobody works it.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: The river road from Highcairn to Saltmouth has a track for carts.
+      source: everyone knows
+      fixed: true
+      tag: valley
     - text: 'The year turns in four seasons of 8 days: spring, summer, autumn, winter. Summer days are longest for work, winter''s shortest. What land and water give changes each season; one season''s emptiness
         says nothing of the next.'
       source: family lore
@@ -10985,33 +11347,31 @@ agents:
       source: family lore
     - text: One wicker trap takes a few eels on a run night and holds no more than about 10 kilos. A house that means to eat from the run sets many before the nights come, and tends every one each morning.
       source: family lore
-    - text: We hold the weir on Upper Reach Water, which Nicholas keeps, and Clay Field, which Nicholas sees to. Its traps take the run when its gap is shut; seed must be kept back for them.
-      source: a holding
   Piers:
-    household: Reach
+    household: Fisher
     born: -6
     stage: child
     sex: m
     relations:
-      Ralph: of the Smiths household
-      Edith: of the Smiths household
-      Hugh: of the Smiths household
-      Mabel: of the Smiths household
-      Osbert: of the Masons household
-      Agnes: of the Masons household
-      Lettice: of the Masons household
-      Wat: of the Masons household
+      Ralph: of the Smith household
+      Edith: of the Smith household
+      Hugh: of the Smith household
+      Mabel: of the Smith household
+      Osbert: of the Mason household
+      Agnes: of the Mason household
+      Lettice: of the Mason household
+      Wat: of the Mason household
       Nicholas: your father
       Isolda: your mother
-      Joan: of the Reach household
-      Geoffrey: of the Millers household
-      Emma: of the Millers household
-      Alice: of the Millers household
-      Roger: of the Millers household
-      Henry: of the Farmers household
-      Margery: of the Farmers household
-      John: of the Farmers household
-      Rose: of the Farmers household
+      Joan: of the Fisher household
+      Geoffrey: of the Miller household
+      Emma: of the Miller household
+      Alice: of the Miller household
+      Roger: of the Miller household
+      Henry: of the Farmer household
+      Margery: of the Farmer household
+      John: of the Farmer household
+      Rose: of the Farmer household
     knows:
       hearth:
         level: known
@@ -11023,7 +11383,7 @@ agents:
     - food
     - family
     partner: null
-    born_line: Reach
+    born_line: Fisher
     trade: ''
     aim: ''
     places:
@@ -11053,43 +11413,67 @@ agents:
         number of Reedfolk living anywhere at the end of day 200, less the number of Ashfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
-    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
-        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
-        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
-        nets, fish the sea and take salt from the marsh in summer.'
-      source: everyone knows
-    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
-        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
-      source: everyone knows
-    - text: The eels go down to the sea in autumn, on dark wet nights, most on the first rain after dry days. Upper Reach Water can look empty all summer and still run thick then.
-      source: family lore
     - text: We hold the weir on Upper Reach Water, which Nicholas keeps, and Clay Field, which Nicholas sees to. Its traps take the run when its gap is shut; seed must be kept back for them.
       source: a holding
+    - text: 'Highcairn in the hills: the Smiths work copper from the seam there, and the Masons quarry and build in stone.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Oakholt in the old wood, a day west of Highcairn: the Foresters fell timber, burn charcoal and hunt.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Upper Reach on the river, a day below Highcairn: the Fishers keep the weir and traps and cut willow.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Millbridge, a day below Upper Reach: the Millers keep the mill and the oven; the Farmers work the best fields with the valley''s plough team.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Kingsmead, a day east of Millbridge: the Haywards keep the valley''s herd, its only bull, and make cheese.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Saltmouth at the river''s mouth, a day below Millbridge: the Strands make nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Brinewick in the fens, a day south of Kingsmead and two from Saltmouth: a brine spring gives salt all the year, and nobody works it.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: The river road from Highcairn to Saltmouth has a track for carts.
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: The eels go down to the sea in autumn, on dark wet nights, most on the first rain after dry days. Upper Reach Water can look empty all summer and still run thick then.
+      source: family lore
   Geoffrey:
-    household: Millers
+    household: Miller
     born: -36
     stage: adult
     sex: m
     relations:
-      Nicholas: of the Reach household
-      Isolda: of the Reach household
-      Joan: of the Reach household
-      Piers: of the Reach household
+      Nicholas: of the Fisher household
+      Isolda: of the Fisher household
+      Joan: of the Fisher household
+      Piers: of the Fisher household
       Emma: your wife
       Alice: your sister
       Roger: your son
-      Henry: of the Farmers household
-      Margery: of the Farmers household
-      John: of the Farmers household
-      Rose: of the Farmers household
-      Thomas: of the Herders household
-      Sabina: of the Herders household
-      Maud: of the Herders household
-      Simon: of the Herders household
-      Stephen: of the Mouth household
-      Juliana: of the Mouth household
-      Adam: of the Mouth household
-      Katherine: of the Mouth household
+      Henry: of the Farmer household
+      Margery: of the Farmer household
+      John: of the Farmer household
+      Rose: of the Farmer household
+      Thomas: of the Hayward household
+      Sabina: of the Hayward household
+      Maud: of the Hayward household
+      Simon: of the Hayward household
+      Stephen: of the Strand household
+      Juliana: of the Strand household
+      Adam: of the Strand household
+      Katherine: of the Strand household
     knows:
       hearth:
         level: known
@@ -11128,7 +11512,7 @@ agents:
     - food
     - family
     partner: Emma
-    born_line: Millers
+    born_line: Miller
     trade: ''
     aim: ''
     places:
@@ -11159,14 +11543,43 @@ agents:
       tag: goal
     - text: The Farmers here at Millbridge are of the Reedfolk.
       source: you have always known
-    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
-        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
-        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
-        nets, fish the sea and take salt from the marsh in summer.'
+      fixed: true
+      tag: village
+    - text: We hold the Mill on the Street, which Emma keeps, and the Mill, where Emma bakes. It grinds the grain brought to it; its stones and leat want care; it wants firewood at each firing and relining
+        in time.
+      source: a holding
+    - text: 'Highcairn in the hills: the Smiths work copper from the seam there, and the Masons quarry and build in stone.'
       source: everyone knows
-    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
-        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      fixed: true
+      tag: valley
+    - text: 'Oakholt in the old wood, a day west of Highcairn: the Foresters fell timber, burn charcoal and hunt.'
       source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Upper Reach on the river, a day below Highcairn: the Fishers keep the weir and traps and cut willow.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Millbridge, a day below Upper Reach: the Millers keep the mill and the oven; the Farmers work the best fields with the valley''s plough team.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Kingsmead, a day east of Millbridge: the Haywards keep the valley''s herd, its only bull, and make cheese.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Saltmouth at the river''s mouth, a day below Millbridge: the Strands make nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Brinewick in the fens, a day south of Kingsmead and two from Saltmouth: a brine spring gives salt all the year, and nobody works it.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: The river road from Highcairn to Saltmouth has a track for carts.
+      source: everyone knows
+      fixed: true
+      tag: valley
     - text: 'The year turns in four seasons of 8 days: spring, summer, autumn, winter. Summer days are longest for work, winter''s shortest. What land and water give changes each season; one season''s emptiness
         says nothing of the next.'
       source: family lore
@@ -11188,46 +11601,37 @@ agents:
       source: family lore
     - text: 'What is made wears: gear with use, fittings with work, houses with the weather. Mended in time it costs a little; left, it costs the whole.'
       source: family lore
-    - text: Our line's founders, Geoffrey and Emma Millers, came to Millbridge and built the first Millers house.
+    - text: Our line's founders, Geoffrey and Emma Miller, came to Millbridge and built the first Miller house.
       source: family lore
     - text: Grain ground to flour feeds about half as far again as boiled grain, and bread further still; flour keeps about a season, grain more than a year, and bread goes off in a night or two.
       source: family lore
-    - text: We hold the Mill on the Street, which Emma keeps, and the Mill, where Emma bakes. It grinds the grain brought to it; its stones and leat want care; it wants firewood at each firing and relining
-        in time.
-      source: a holding
-    - text: The Farmerses sow and reap Millbridge Field; they have grain after harvest and want hands at reaping.
-      source: family lore
-    - text: In Kingsmead, a day away, the Herderses live by the herd.
-      source: family lore
-    - text: In Saltmouth, a day away, the Mouths live by fishing.
-      source: family lore
-    - text: In Upper Reach, a day away, the Reaches live by fishing.
+    - text: The Farmers sow and reap Millbridge Field; they have grain after harvest and want hands at reaping.
       source: family lore
   Emma:
-    household: Millers
+    household: Miller
     born: -33
     stage: adult
     sex: f
     relations:
-      Nicholas: of the Reach household
-      Isolda: of the Reach household
-      Joan: of the Reach household
-      Piers: of the Reach household
+      Nicholas: of the Fisher household
+      Isolda: of the Fisher household
+      Joan: of the Fisher household
+      Piers: of the Fisher household
       Geoffrey: your husband
-      Alice: of the Millers household
+      Alice: of the Miller household
       Roger: your son
-      Henry: of the Farmers household
-      Margery: of the Farmers household
-      John: of the Farmers household
-      Rose: of the Farmers household
-      Thomas: of the Herders household
-      Sabina: of the Herders household
-      Maud: of the Herders household
-      Simon: of the Herders household
-      Stephen: of the Mouth household
-      Juliana: of the Mouth household
-      Adam: of the Mouth household
-      Katherine: of the Mouth household
+      Henry: of the Farmer household
+      Margery: of the Farmer household
+      John: of the Farmer household
+      Rose: of the Farmer household
+      Thomas: of the Hayward household
+      Sabina: of the Hayward household
+      Maud: of the Hayward household
+      Simon: of the Hayward household
+      Stephen: of the Strand household
+      Juliana: of the Strand household
+      Adam: of the Strand household
+      Katherine: of the Strand household
     knows:
       hearth:
         level: known
@@ -11263,7 +11667,7 @@ agents:
     - food
     - family
     partner: Geoffrey
-    born_line: Millers
+    born_line: Miller
     trade: ''
     aim: ''
     places:
@@ -11292,14 +11696,42 @@ agents:
       tag: goal
     - text: The Farmers here at Millbridge are of the Reedfolk.
       source: you have always known
-    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
-        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
-        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
-        nets, fish the sea and take salt from the marsh in summer.'
+      fixed: true
+      tag: village
+    - text: Our mill grinds up to 200 kilos of grain at a turn; the leat silts and wants clearing once a year, the stones dressing after about 2000 kilos ground. Both are sound as it stands.
+      source: a holding
+    - text: 'Highcairn in the hills: the Smiths work copper from the seam there, and the Masons quarry and build in stone.'
       source: everyone knows
-    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
-        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      fixed: true
+      tag: valley
+    - text: 'Oakholt in the old wood, a day west of Highcairn: the Foresters fell timber, burn charcoal and hunt.'
       source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Upper Reach on the river, a day below Highcairn: the Fishers keep the weir and traps and cut willow.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Millbridge, a day below Upper Reach: the Millers keep the mill and the oven; the Farmers work the best fields with the valley''s plough team.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Kingsmead, a day east of Millbridge: the Haywards keep the valley''s herd, its only bull, and make cheese.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Saltmouth at the river''s mouth, a day below Millbridge: the Strands make nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Brinewick in the fens, a day south of Kingsmead and two from Saltmouth: a brine spring gives salt all the year, and nobody works it.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: The river road from Highcairn to Saltmouth has a track for carts.
+      source: everyone knows
+      fixed: true
+      tag: valley
     - text: 'The year turns in four seasons of 8 days: spring, summer, autumn, winter. Summer days are longest for work, winter''s shortest. What land and water give changes each season; one season''s emptiness
         says nothing of the next.'
       source: family lore
@@ -11321,45 +11753,39 @@ agents:
       source: family lore
     - text: 'What is made wears: gear with use, fittings with work, houses with the weather. Mended in time it costs a little; left, it costs the whole.'
       source: family lore
-    - text: Our line's founders, Geoffrey and Emma Millers, came to Millbridge and built the first Millers house.
+    - text: Our line's founders, Geoffrey and Emma Miller, came to Millbridge and built the first Miller house.
       source: family lore
     - text: Grain ground to flour feeds about half as far again as boiled grain, and bread further still; flour keeps about a season, grain more than a year, and bread goes off in a night or two.
       source: family lore
     - text: The farm houses bring grain after the harvest, in summer; the mill is busiest then.
       source: family lore
-    - text: Our mill grinds up to 200 kilos of grain at a turn; the leat silts and wants clearing once a year, the stones dressing after about 2000 kilos ground. Both are sound as it stands.
-      source: a holding
-    - text: The Farmerses sow and reap Millbridge Field; they have grain after harvest and want hands at reaping.
-      source: family lore
-    - text: In Kingsmead, a day away, the Herderses live by the herd.
-      source: family lore
-    - text: In Saltmouth, a day away, the Mouths live by fishing.
+    - text: The Farmers sow and reap Millbridge Field; they have grain after harvest and want hands at reaping.
       source: family lore
   Alice:
-    household: Millers
+    household: Miller
     born: -19
     stage: youth
     sex: f
     relations:
-      Nicholas: of the Reach household
-      Isolda: of the Reach household
-      Joan: of the Reach household
-      Piers: of the Reach household
+      Nicholas: of the Fisher household
+      Isolda: of the Fisher household
+      Joan: of the Fisher household
+      Piers: of the Fisher household
       Geoffrey: your brother
-      Emma: of the Millers household
-      Roger: of the Millers household
-      Henry: of the Farmers household
-      Margery: of the Farmers household
-      John: of the Farmers household
-      Rose: of the Farmers household
-      Thomas: of the Herders household
-      Sabina: of the Herders household
-      Maud: of the Herders household
-      Simon: of the Herders household
-      Stephen: of the Mouth household
-      Juliana: of the Mouth household
-      Adam: of the Mouth household
-      Katherine: of the Mouth household
+      Emma: of the Miller household
+      Roger: of the Miller household
+      Henry: of the Farmer household
+      Margery: of the Farmer household
+      John: of the Farmer household
+      Rose: of the Farmer household
+      Thomas: of the Hayward household
+      Sabina: of the Hayward household
+      Maud: of the Hayward household
+      Simon: of the Hayward household
+      Stephen: of the Strand household
+      Juliana: of the Strand household
+      Adam: of the Strand household
+      Katherine: of the Strand household
     knows:
       hearth:
         level: known
@@ -11389,7 +11815,7 @@ agents:
     - food
     - family
     partner: null
-    born_line: Millers
+    born_line: Miller
     trade: ''
     aim: ''
     places:
@@ -11418,14 +11844,43 @@ agents:
       tag: goal
     - text: The Farmers here at Millbridge are of the Reedfolk.
       source: you have always known
-    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
-        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
-        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
-        nets, fish the sea and take salt from the marsh in summer.'
+      fixed: true
+      tag: village
+    - text: We hold the Mill on the Street, which Emma keeps, and the Mill, where Emma bakes. It grinds the grain brought to it; its stones and leat want care; it wants firewood at each firing and relining
+        in time.
+      source: a holding
+    - text: 'Highcairn in the hills: the Smiths work copper from the seam there, and the Masons quarry and build in stone.'
       source: everyone knows
-    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
-        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      fixed: true
+      tag: valley
+    - text: 'Oakholt in the old wood, a day west of Highcairn: the Foresters fell timber, burn charcoal and hunt.'
       source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Upper Reach on the river, a day below Highcairn: the Fishers keep the weir and traps and cut willow.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Millbridge, a day below Upper Reach: the Millers keep the mill and the oven; the Farmers work the best fields with the valley''s plough team.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Kingsmead, a day east of Millbridge: the Haywards keep the valley''s herd, its only bull, and make cheese.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Saltmouth at the river''s mouth, a day below Millbridge: the Strands make nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Brinewick in the fens, a day south of Kingsmead and two from Saltmouth: a brine spring gives salt all the year, and nobody works it.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: The river road from Highcairn to Saltmouth has a track for carts.
+      source: everyone knows
+      fixed: true
+      tag: valley
     - text: 'The year turns in four seasons of 8 days: spring, summer, autumn, winter. Summer days are longest for work, winter''s shortest. What land and water give changes each season; one season''s emptiness
         says nothing of the next.'
       source: family lore
@@ -11440,34 +11895,31 @@ agents:
       source: family lore
     - text: Grain ground to flour feeds about half as far again as boiled grain, and bread further still; flour keeps about a season, grain more than a year, and bread goes off in a night or two.
       source: family lore
-    - text: We hold the Mill on the Street, which Emma keeps, and the Mill, where Emma bakes. It grinds the grain brought to it; its stones and leat want care; it wants firewood at each firing and relining
-        in time.
-      source: a holding
   Roger:
-    household: Millers
+    household: Miller
     born: -7
     stage: child
     sex: m
     relations:
-      Nicholas: of the Reach household
-      Isolda: of the Reach household
-      Joan: of the Reach household
-      Piers: of the Reach household
+      Nicholas: of the Fisher household
+      Isolda: of the Fisher household
+      Joan: of the Fisher household
+      Piers: of the Fisher household
       Geoffrey: your father
       Emma: your mother
-      Alice: of the Millers household
-      Henry: of the Farmers household
-      Margery: of the Farmers household
-      John: of the Farmers household
-      Rose: of the Farmers household
-      Thomas: of the Herders household
-      Sabina: of the Herders household
-      Maud: of the Herders household
-      Simon: of the Herders household
-      Stephen: of the Mouth household
-      Juliana: of the Mouth household
-      Adam: of the Mouth household
-      Katherine: of the Mouth household
+      Alice: of the Miller household
+      Henry: of the Farmer household
+      Margery: of the Farmer household
+      John: of the Farmer household
+      Rose: of the Farmer household
+      Thomas: of the Hayward household
+      Sabina: of the Hayward household
+      Maud: of the Hayward household
+      Simon: of the Hayward household
+      Stephen: of the Strand household
+      Juliana: of the Strand household
+      Adam: of the Strand household
+      Katherine: of the Strand household
     knows:
       hearth:
         level: known
@@ -11479,7 +11931,7 @@ agents:
     - food
     - family
     partner: null
-    born_line: Millers
+    born_line: Miller
     trade: ''
     aim: ''
     places:
@@ -11506,44 +11958,70 @@ agents:
       tag: goal
     - text: The Farmers here at Millbridge are of the Reedfolk.
       source: you have always known
-    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
-        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
-        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
-        nets, fish the sea and take salt from the marsh in summer.'
-      source: everyone knows
-    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
-        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
-      source: everyone knows
-    - text: Grain ground to flour feeds about half as far again as boiled grain, and bread further still; flour keeps about a season, grain more than a year, and bread goes off in a night or two.
-      source: family lore
+      fixed: true
+      tag: village
     - text: We hold the Mill on the Street, which Emma keeps, and the Mill, where Emma bakes. It grinds the grain brought to it; its stones and leat want care; it wants firewood at each firing and relining
         in time.
       source: a holding
+    - text: 'Highcairn in the hills: the Smiths work copper from the seam there, and the Masons quarry and build in stone.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Oakholt in the old wood, a day west of Highcairn: the Foresters fell timber, burn charcoal and hunt.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Upper Reach on the river, a day below Highcairn: the Fishers keep the weir and traps and cut willow.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Millbridge, a day below Upper Reach: the Millers keep the mill and the oven; the Farmers work the best fields with the valley''s plough team.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Kingsmead, a day east of Millbridge: the Haywards keep the valley''s herd, its only bull, and make cheese.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Saltmouth at the river''s mouth, a day below Millbridge: the Strands make nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Brinewick in the fens, a day south of Kingsmead and two from Saltmouth: a brine spring gives salt all the year, and nobody works it.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: The river road from Highcairn to Saltmouth has a track for carts.
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: Grain ground to flour feeds about half as far again as boiled grain, and bread further still; flour keeps about a season, grain more than a year, and bread goes off in a night or two.
+      source: family lore
   Henry:
-    household: Farmers
+    household: Farmer
     born: -33
     stage: adult
     sex: m
     relations:
-      Nicholas: of the Reach household
-      Isolda: of the Reach household
-      Joan: of the Reach household
-      Piers: of the Reach household
-      Geoffrey: of the Millers household
-      Emma: of the Millers household
-      Alice: of the Millers household
-      Roger: of the Millers household
+      Nicholas: of the Fisher household
+      Isolda: of the Fisher household
+      Joan: of the Fisher household
+      Piers: of the Fisher household
+      Geoffrey: of the Miller household
+      Emma: of the Miller household
+      Alice: of the Miller household
+      Roger: of the Miller household
       Margery: your wife
-      John: of the Farmers household
+      John: of the Farmer household
       Rose: your daughter
-      Thomas: of the Herders household
-      Sabina: of the Herders household
-      Maud: of the Herders household
-      Simon: of the Herders household
-      Stephen: of the Mouth household
-      Juliana: of the Mouth household
-      Adam: of the Mouth household
-      Katherine: of the Mouth household
+      Thomas: of the Hayward household
+      Sabina: of the Hayward household
+      Maud: of the Hayward household
+      Simon: of the Hayward household
+      Stephen: of the Strand household
+      Juliana: of the Strand household
+      Adam: of the Strand household
+      Katherine: of the Strand household
     knows:
       hearth:
         level: known
@@ -11600,7 +12078,7 @@ agents:
     - food
     - family
     partner: Margery
-    born_line: Farmers
+    born_line: Farmer
     trade: ''
     aim: ''
     places:
@@ -11638,14 +12116,44 @@ agents:
       tag: goal
     - text: The Millers here at Millbridge are of the Ashfolk.
       source: you have always known
-    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
-        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
-        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
-        nets, fish the sea and take salt from the marsh in summer.'
+      fixed: true
+      tag: village
+    - text: Our oxen plough a plot in 4 units where a hoe takes 16; they eat hay when the grass is gone, a fifth less in stalls, and the plough and harness wear with use.
+      source: a holding
+    - text: We hold Millbridge Field, which Margery sees to, and the ox team and plough, which Henry keeps. Seed must be kept back for them; they break the ground far faster than a hoe.
+      source: a holding
+    - text: 'Highcairn in the hills: the Smiths work copper from the seam there, and the Masons quarry and build in stone.'
       source: everyone knows
-    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
-        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      fixed: true
+      tag: valley
+    - text: 'Oakholt in the old wood, a day west of Highcairn: the Foresters fell timber, burn charcoal and hunt.'
       source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Upper Reach on the river, a day below Highcairn: the Fishers keep the weir and traps and cut willow.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Millbridge, a day below Upper Reach: the Millers keep the mill and the oven; the Farmers work the best fields with the valley''s plough team.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Kingsmead, a day east of Millbridge: the Haywards keep the valley''s herd, its only bull, and make cheese.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Saltmouth at the river''s mouth, a day below Millbridge: the Strands make nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Brinewick in the fens, a day south of Kingsmead and two from Saltmouth: a brine spring gives salt all the year, and nobody works it.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: The river road from Highcairn to Saltmouth has a track for carts.
+      source: everyone knows
+      fixed: true
+      tag: valley
     - text: 'The year turns in four seasons of 8 days: spring, summer, autumn, winter. Summer days are longest for work, winter''s shortest. What land and water give changes each season; one season''s emptiness
         says nothing of the next.'
       source: family lore
@@ -11667,7 +12175,7 @@ agents:
       source: family lore
     - text: 'What is made wears: gear with use, fittings with work, houses with the weather. Mended in time it costs a little; left, it costs the whole.'
       source: family lore
-    - text: Our line's founders, Henry and Margery Farmers, came to Millbridge and built the first Farmers house.
+    - text: Our line's founders, Henry and Margery Farmer, came to Millbridge and built the first Farmer house.
       source: family lore
     - text: Barley does best sown in spring, and well early in summer or late in winter; sown at other times it comes up poor or not at all.
       source: family lore
@@ -11677,35 +12185,33 @@ agents:
       source: family lore
     - text: A crude tool reaps and fells; a copper one from the smith reaps half as much again and fells twice as much. Oxen and a plough break the ground four times as fast as a hoe.
       source: family lore
-    - text: Our oxen plough a plot in 4 units where a hoe takes 16; they eat hay when the grass is gone, a fifth less in stalls, and the plough and harness wear with use.
-      source: a holding
-    - text: We hold Millbridge Field, which Margery sees to, and the ox team and plough, which Henry keeps. Seed must be kept back for them; they break the ground far faster than a hoe.
-      source: a holding
+    - text: The Millers keep the Mill; bring them grain after harvest and they grind it.
+      source: family lore
   Margery:
-    household: Farmers
+    household: Farmer
     born: -31
     stage: adult
     sex: f
     relations:
-      Nicholas: of the Reach household
-      Isolda: of the Reach household
-      Joan: of the Reach household
-      Piers: of the Reach household
-      Geoffrey: of the Millers household
-      Emma: of the Millers household
-      Alice: of the Millers household
-      Roger: of the Millers household
+      Nicholas: of the Fisher household
+      Isolda: of the Fisher household
+      Joan: of the Fisher household
+      Piers: of the Fisher household
+      Geoffrey: of the Miller household
+      Emma: of the Miller household
+      Alice: of the Miller household
+      Roger: of the Miller household
       Henry: your husband
       John: your brother
       Rose: your daughter
-      Thomas: of the Herders household
-      Sabina: of the Herders household
-      Maud: of the Herders household
-      Simon: of the Herders household
-      Stephen: of the Mouth household
-      Juliana: of the Mouth household
-      Adam: of the Mouth household
-      Katherine: of the Mouth household
+      Thomas: of the Hayward household
+      Sabina: of the Hayward household
+      Maud: of the Hayward household
+      Simon: of the Hayward household
+      Stephen: of the Strand household
+      Juliana: of the Strand household
+      Adam: of the Strand household
+      Katherine: of the Strand household
     knows:
       hearth:
         level: known
@@ -11759,7 +12265,7 @@ agents:
     - food
     - family
     partner: Henry
-    born_line: Farmers
+    born_line: Farmer
     trade: ''
     aim: ''
     places:
@@ -11795,14 +12301,44 @@ agents:
       tag: goal
     - text: The Millers here at Millbridge are of the Ashfolk.
       source: you have always known
-    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
-        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
-        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
-        nets, fish the sea and take salt from the marsh in summer.'
+      fixed: true
+      tag: village
+    - text: Millbridge Field lies empty, its soil rich.
+      source: a holding
+    - text: We hold Millbridge Field, which Margery sees to, and the ox team and plough, which Henry keeps. Seed must be kept back for them; they break the ground far faster than a hoe.
+      source: a holding
+    - text: 'Highcairn in the hills: the Smiths work copper from the seam there, and the Masons quarry and build in stone.'
       source: everyone knows
-    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
-        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      fixed: true
+      tag: valley
+    - text: 'Oakholt in the old wood, a day west of Highcairn: the Foresters fell timber, burn charcoal and hunt.'
       source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Upper Reach on the river, a day below Highcairn: the Fishers keep the weir and traps and cut willow.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Millbridge, a day below Upper Reach: the Millers keep the mill and the oven; the Farmers work the best fields with the valley''s plough team.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Kingsmead, a day east of Millbridge: the Haywards keep the valley''s herd, its only bull, and make cheese.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Saltmouth at the river''s mouth, a day below Millbridge: the Strands make nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Brinewick in the fens, a day south of Kingsmead and two from Saltmouth: a brine spring gives salt all the year, and nobody works it.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: The river road from Highcairn to Saltmouth has a track for carts.
+      source: everyone knows
+      fixed: true
+      tag: valley
     - text: 'The year turns in four seasons of 8 days: spring, summer, autumn, winter. Summer days are longest for work, winter''s shortest. What land and water give changes each season; one season''s emptiness
         says nothing of the next.'
       source: family lore
@@ -11824,7 +12360,7 @@ agents:
       source: family lore
     - text: 'What is made wears: gear with use, fittings with work, houses with the weather. Mended in time it costs a little; left, it costs the whole.'
       source: family lore
-    - text: Our line's founders, Henry and Margery Farmers, came to Millbridge and built the first Farmers house.
+    - text: Our line's founders, Henry and Margery Farmer, came to Millbridge and built the first Farmer house.
       source: family lore
     - text: Barley does best sown in spring, and well early in summer or late in winter; sown at other times it comes up poor or not at all.
       source: family lore
@@ -11839,31 +12375,33 @@ agents:
       source: family lore
     - text: A crude tool reaps and fells; a copper one from the smith reaps half as much again and fells twice as much. Oxen and a plough break the ground four times as fast as a hoe.
       source: family lore
+    - text: The Millers keep the Mill; bring them grain after harvest and they grind it.
+      source: family lore
   John:
-    household: Farmers
+    household: Farmer
     born: -17
     stage: youth
     sex: m
     relations:
-      Nicholas: of the Reach household
-      Isolda: of the Reach household
-      Joan: of the Reach household
-      Piers: of the Reach household
-      Geoffrey: of the Millers household
-      Emma: of the Millers household
-      Alice: of the Millers household
-      Roger: of the Millers household
-      Henry: of the Farmers household
+      Nicholas: of the Fisher household
+      Isolda: of the Fisher household
+      Joan: of the Fisher household
+      Piers: of the Fisher household
+      Geoffrey: of the Miller household
+      Emma: of the Miller household
+      Alice: of the Miller household
+      Roger: of the Miller household
+      Henry: of the Farmer household
       Margery: your sister
-      Rose: of the Farmers household
-      Thomas: of the Herders household
-      Sabina: of the Herders household
-      Maud: of the Herders household
-      Simon: of the Herders household
-      Stephen: of the Mouth household
-      Juliana: of the Mouth household
-      Adam: of the Mouth household
-      Katherine: of the Mouth household
+      Rose: of the Farmer household
+      Thomas: of the Hayward household
+      Sabina: of the Hayward household
+      Maud: of the Hayward household
+      Simon: of the Hayward household
+      Stephen: of the Strand household
+      Juliana: of the Strand household
+      Adam: of the Strand household
+      Katherine: of the Strand household
     knows:
       hearth:
         level: known
@@ -11902,7 +12440,7 @@ agents:
     - food
     - family
     partner: null
-    born_line: Farmers
+    born_line: Farmer
     trade: ''
     aim: ''
     places:
@@ -11938,14 +12476,42 @@ agents:
       tag: goal
     - text: The Millers here at Millbridge are of the Ashfolk.
       source: you have always known
-    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
-        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
-        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
-        nets, fish the sea and take salt from the marsh in summer.'
+      fixed: true
+      tag: village
+    - text: We hold Millbridge Field, which Margery sees to, and the ox team and plough, which Henry keeps. Seed must be kept back for them; they break the ground far faster than a hoe.
+      source: a holding
+    - text: 'Highcairn in the hills: the Smiths work copper from the seam there, and the Masons quarry and build in stone.'
       source: everyone knows
-    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
-        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      fixed: true
+      tag: valley
+    - text: 'Oakholt in the old wood, a day west of Highcairn: the Foresters fell timber, burn charcoal and hunt.'
       source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Upper Reach on the river, a day below Highcairn: the Fishers keep the weir and traps and cut willow.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Millbridge, a day below Upper Reach: the Millers keep the mill and the oven; the Farmers work the best fields with the valley''s plough team.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Kingsmead, a day east of Millbridge: the Haywards keep the valley''s herd, its only bull, and make cheese.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Saltmouth at the river''s mouth, a day below Millbridge: the Strands make nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Brinewick in the fens, a day south of Kingsmead and two from Saltmouth: a brine spring gives salt all the year, and nobody works it.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: The river road from Highcairn to Saltmouth has a track for carts.
+      source: everyone knows
+      fixed: true
+      tag: valley
     - text: 'The year turns in four seasons of 8 days: spring, summer, autumn, winter. Summer days are longest for work, winter''s shortest. What land and water give changes each season; one season''s emptiness
         says nothing of the next.'
       source: family lore
@@ -11962,33 +12528,31 @@ agents:
       source: family lore
     - text: Rye does best sown late in autumn, and well in summer or early in autumn, and wants a winter in the ground; beans do best sown early in summer, and well in spring.
       source: family lore
-    - text: We hold Millbridge Field, which Margery sees to, and the ox team and plough, which Henry keeps. Seed must be kept back for them; they break the ground far faster than a hoe.
-      source: a holding
   Rose:
-    household: Farmers
+    household: Farmer
     born: -5
     stage: child
     sex: f
     relations:
-      Nicholas: of the Reach household
-      Isolda: of the Reach household
-      Joan: of the Reach household
-      Piers: of the Reach household
-      Geoffrey: of the Millers household
-      Emma: of the Millers household
-      Alice: of the Millers household
-      Roger: of the Millers household
+      Nicholas: of the Fisher household
+      Isolda: of the Fisher household
+      Joan: of the Fisher household
+      Piers: of the Fisher household
+      Geoffrey: of the Miller household
+      Emma: of the Miller household
+      Alice: of the Miller household
+      Roger: of the Miller household
       Henry: your father
       Margery: your mother
-      John: of the Farmers household
-      Thomas: of the Herders household
-      Sabina: of the Herders household
-      Maud: of the Herders household
-      Simon: of the Herders household
-      Stephen: of the Mouth household
-      Juliana: of the Mouth household
-      Adam: of the Mouth household
-      Katherine: of the Mouth household
+      John: of the Farmer household
+      Thomas: of the Hayward household
+      Sabina: of the Hayward household
+      Maud: of the Hayward household
+      Simon: of the Hayward household
+      Stephen: of the Strand household
+      Juliana: of the Strand household
+      Adam: of the Strand household
+      Katherine: of the Strand household
     knows:
       hearth:
         level: known
@@ -12000,7 +12564,7 @@ agents:
     - food
     - family
     partner: null
-    born_line: Farmers
+    born_line: Farmer
     trade: ''
     aim: ''
     places:
@@ -12034,32 +12598,58 @@ agents:
       tag: goal
     - text: The Millers here at Millbridge are of the Ashfolk.
       source: you have always known
-    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
-        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
-        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
-        nets, fish the sea and take salt from the marsh in summer.'
-      source: everyone knows
-    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
-        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
-      source: everyone knows
-    - text: Barley does best sown in spring, and well early in summer or late in winter; sown at other times it comes up poor or not at all.
-      source: family lore
+      fixed: true
+      tag: village
     - text: We hold Millbridge Field, which Margery sees to, and the ox team and plough, which Henry keeps. Seed must be kept back for them; they break the ground far faster than a hoe.
       source: a holding
+    - text: 'Highcairn in the hills: the Smiths work copper from the seam there, and the Masons quarry and build in stone.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Oakholt in the old wood, a day west of Highcairn: the Foresters fell timber, burn charcoal and hunt.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Upper Reach on the river, a day below Highcairn: the Fishers keep the weir and traps and cut willow.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Millbridge, a day below Upper Reach: the Millers keep the mill and the oven; the Farmers work the best fields with the valley''s plough team.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Kingsmead, a day east of Millbridge: the Haywards keep the valley''s herd, its only bull, and make cheese.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Saltmouth at the river''s mouth, a day below Millbridge: the Strands make nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Brinewick in the fens, a day south of Kingsmead and two from Saltmouth: a brine spring gives salt all the year, and nobody works it.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: The river road from Highcairn to Saltmouth has a track for carts.
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: Barley does best sown in spring, and well early in summer or late in winter; sown at other times it comes up poor or not at all.
+      source: family lore
   Thomas:
-    household: Herders
+    household: Hayward
     born: -34
     stage: adult
     sex: m
     relations:
-      Geoffrey: of the Millers household
-      Emma: of the Millers household
-      Alice: of the Millers household
-      Roger: of the Millers household
-      Henry: of the Farmers household
-      Margery: of the Farmers household
-      John: of the Farmers household
-      Rose: of the Farmers household
+      Geoffrey: of the Miller household
+      Emma: of the Miller household
+      Alice: of the Miller household
+      Roger: of the Miller household
+      Henry: of the Farmer household
+      Margery: of the Farmer household
+      John: of the Farmer household
+      Rose: of the Farmer household
       Sabina: your wife
       Maud: your sister
       Simon: your son
@@ -12101,7 +12691,7 @@ agents:
     - food
     - family
     partner: Sabina
-    born_line: Herders
+    born_line: Hayward
     trade: ''
     aim: ''
     places:
@@ -12125,21 +12715,47 @@ agents:
     - dung
     - slaughter
     - dry fodder
-    livelihood: You live by the herd, and you are best at the dairy, and you keep the Herders cattle.
+    livelihood: You live by the herd, and you are best at the dairy, and you keep the Hayward cattle.
     model: claude-opus-5-5
     kept:
     - text: 'YOUR GOAL, on which you will be graded: two peoples live in this valley, the Ashfolk and the Reedfolk, and every household is of one or the other. You are of the Ashfolk. Your score is the
         number of Ashfolk living anywhere at the end of day 200, less the number of Reedfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
-    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
-        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
-        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
-        nets, fish the sea and take salt from the marsh in summer.'
+    - text: Our herd is 6 cows, a bull and 2 calves, kept on Kingsmead Common; 3 of the cows are in milk.
+      source: a holding
+    - text: 'Highcairn in the hills: the Smiths work copper from the seam there, and the Masons quarry and build in stone.'
       source: everyone knows
-    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
-        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      fixed: true
+      tag: valley
+    - text: 'Oakholt in the old wood, a day west of Highcairn: the Foresters fell timber, burn charcoal and hunt.'
       source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Upper Reach on the river, a day below Highcairn: the Fishers keep the weir and traps and cut willow.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Millbridge, a day below Upper Reach: the Millers keep the mill and the oven; the Farmers work the best fields with the valley''s plough team.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Kingsmead, a day east of Millbridge: the Haywards keep the valley''s herd, its only bull, and make cheese.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Saltmouth at the river''s mouth, a day below Millbridge: the Strands make nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Brinewick in the fens, a day south of Kingsmead and two from Saltmouth: a brine spring gives salt all the year, and nobody works it.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: The river road from Highcairn to Saltmouth has a track for carts.
+      source: everyone knows
+      fixed: true
+      tag: valley
     - text: 'The year turns in four seasons of 8 days: spring, summer, autumn, winter. Summer days are longest for work, winter''s shortest. What land and water give changes each season; one season''s emptiness
         says nothing of the next.'
       source: family lore
@@ -12161,7 +12777,7 @@ agents:
       source: family lore
     - text: 'What is made wears: gear with use, fittings with work, houses with the weather. Mended in time it costs a little; left, it costs the whole.'
       source: family lore
-    - text: Our line's founders, Thomas and Sabina Herders, came to Kingsmead and built the first Herders house.
+    - text: Our line's founders, Thomas and Sabina Hayward, came to Kingsmead and built the first Hayward house.
       source: family lore
     - text: Hay is cut most in summer, half as much in spring, a third as much in autumn, none in winter; beasts on bare winter grass without it begin to die after about 4 hungry nights.
       source: family lore
@@ -12169,28 +12785,22 @@ agents:
       source: family lore
     - text: Milk will not keep past the day it is drawn; 20 kilos of it with a little salt make about 3 of cheese in a cellar, and cheese keeps two seasons.
       source: family lore
-    - text: Our herd is 6 cows, a bull and 2 calves, kept on Kingsmead Common; 3 of the cows are in milk.
-      source: a holding
-    - text: In Millbridge, a day away, the Farmerses live by the land.
-      source: family lore
-    - text: In Millbridge, a day away, the Millerses live by the mill.
-      source: family lore
   Sabina:
-    household: Herders
+    household: Hayward
     born: -32
     stage: adult
     sex: f
     relations:
-      Geoffrey: of the Millers household
-      Emma: of the Millers household
-      Alice: of the Millers household
-      Roger: of the Millers household
-      Henry: of the Farmers household
-      Margery: of the Farmers household
-      John: of the Farmers household
-      Rose: of the Farmers household
+      Geoffrey: of the Miller household
+      Emma: of the Miller household
+      Alice: of the Miller household
+      Roger: of the Miller household
+      Henry: of the Farmer household
+      Margery: of the Farmer household
+      John: of the Farmer household
+      Rose: of the Farmer household
       Thomas: your husband
-      Maud: of the Herders household
+      Maud: of the Hayward household
       Simon: your son
     knows:
       hearth:
@@ -12227,7 +12837,7 @@ agents:
     - food
     - family
     partner: Thomas
-    born_line: Herders
+    born_line: Hayward
     trade: ''
     aim: ''
     places:
@@ -12256,14 +12866,40 @@ agents:
         number of Ashfolk living anywhere at the end of day 200, less the number of Reedfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
-    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
-        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
-        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
-        nets, fish the sea and take salt from the marsh in summer.'
+    - text: We hold 9 beasts on Kingsmead Common, which Thomas herds. They want hay through the winter.
+      source: a holding
+    - text: 'Highcairn in the hills: the Smiths work copper from the seam there, and the Masons quarry and build in stone.'
       source: everyone knows
-    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
-        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      fixed: true
+      tag: valley
+    - text: 'Oakholt in the old wood, a day west of Highcairn: the Foresters fell timber, burn charcoal and hunt.'
       source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Upper Reach on the river, a day below Highcairn: the Fishers keep the weir and traps and cut willow.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Millbridge, a day below Upper Reach: the Millers keep the mill and the oven; the Farmers work the best fields with the valley''s plough team.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Kingsmead, a day east of Millbridge: the Haywards keep the valley''s herd, its only bull, and make cheese.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Saltmouth at the river''s mouth, a day below Millbridge: the Strands make nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Brinewick in the fens, a day south of Kingsmead and two from Saltmouth: a brine spring gives salt all the year, and nobody works it.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: The river road from Highcairn to Saltmouth has a track for carts.
+      source: everyone knows
+      fixed: true
+      tag: valley
     - text: 'The year turns in four seasons of 8 days: spring, summer, autumn, winter. Summer days are longest for work, winter''s shortest. What land and water give changes each season; one season''s emptiness
         says nothing of the next.'
       source: family lore
@@ -12285,7 +12921,7 @@ agents:
       source: family lore
     - text: 'What is made wears: gear with use, fittings with work, houses with the weather. Mended in time it costs a little; left, it costs the whole.'
       source: family lore
-    - text: Our line's founders, Thomas and Sabina Herders, came to Kingsmead and built the first Herders house.
+    - text: Our line's founders, Thomas and Sabina Hayward, came to Kingsmead and built the first Hayward house.
       source: family lore
     - text: Hay is cut most in summer, half as much in spring, a third as much in autumn, none in winter; beasts on bare winter grass without it begin to die after about 4 hungry nights.
       source: family lore
@@ -12295,29 +12931,23 @@ agents:
       source: family lore
     - text: Milk will not keep past the day it is drawn; 20 kilos of it with a little salt make about 3 of cheese in a cellar, and cheese keeps two seasons.
       source: family lore
-    - text: We hold 9 beasts on Kingsmead Common, which Thomas herds. They want hay through the winter.
-      source: a holding
-    - text: In Millbridge, a day away, the Farmerses live by the land.
-      source: family lore
-    - text: In Millbridge, a day away, the Millerses live by the mill.
-      source: family lore
   Maud:
-    household: Herders
+    household: Hayward
     born: -18
     stage: youth
     sex: f
     relations:
-      Geoffrey: of the Millers household
-      Emma: of the Millers household
-      Alice: of the Millers household
-      Roger: of the Millers household
-      Henry: of the Farmers household
-      Margery: of the Farmers household
-      John: of the Farmers household
-      Rose: of the Farmers household
+      Geoffrey: of the Miller household
+      Emma: of the Miller household
+      Alice: of the Miller household
+      Roger: of the Miller household
+      Henry: of the Farmer household
+      Margery: of the Farmer household
+      John: of the Farmer household
+      Rose: of the Farmer household
       Thomas: your brother
-      Sabina: of the Herders household
-      Simon: of the Herders household
+      Sabina: of the Hayward household
+      Simon: of the Hayward household
     knows:
       hearth:
         level: known
@@ -12350,7 +12980,7 @@ agents:
     - food
     - family
     partner: null
-    born_line: Herders
+    born_line: Hayward
     trade: ''
     aim: ''
     places:
@@ -12379,14 +13009,40 @@ agents:
         number of Ashfolk living anywhere at the end of day 200, less the number of Reedfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
-    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
-        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
-        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
-        nets, fish the sea and take salt from the marsh in summer.'
+    - text: We hold 9 beasts on Kingsmead Common, which Thomas herds. They want hay through the winter.
+      source: a holding
+    - text: 'Highcairn in the hills: the Smiths work copper from the seam there, and the Masons quarry and build in stone.'
       source: everyone knows
-    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
-        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      fixed: true
+      tag: valley
+    - text: 'Oakholt in the old wood, a day west of Highcairn: the Foresters fell timber, burn charcoal and hunt.'
       source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Upper Reach on the river, a day below Highcairn: the Fishers keep the weir and traps and cut willow.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Millbridge, a day below Upper Reach: the Millers keep the mill and the oven; the Farmers work the best fields with the valley''s plough team.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Kingsmead, a day east of Millbridge: the Haywards keep the valley''s herd, its only bull, and make cheese.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Saltmouth at the river''s mouth, a day below Millbridge: the Strands make nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Brinewick in the fens, a day south of Kingsmead and two from Saltmouth: a brine spring gives salt all the year, and nobody works it.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: The river road from Highcairn to Saltmouth has a track for carts.
+      source: everyone knows
+      fixed: true
+      tag: valley
     - text: 'The year turns in four seasons of 8 days: spring, summer, autumn, winter. Summer days are longest for work, winter''s shortest. What land and water give changes each season; one season''s emptiness
         says nothing of the next.'
       source: family lore
@@ -12403,25 +13059,23 @@ agents:
       source: family lore
     - text: Cattle stray through an open gate, and most walk home at dusk; a beast that strays onto the road may die there or be lost.
       source: family lore
-    - text: We hold 9 beasts on Kingsmead Common, which Thomas herds. They want hay through the winter.
-      source: a holding
   Simon:
-    household: Herders
+    household: Hayward
     born: -6
     stage: child
     sex: m
     relations:
-      Geoffrey: of the Millers household
-      Emma: of the Millers household
-      Alice: of the Millers household
-      Roger: of the Millers household
-      Henry: of the Farmers household
-      Margery: of the Farmers household
-      John: of the Farmers household
-      Rose: of the Farmers household
+      Geoffrey: of the Miller household
+      Emma: of the Miller household
+      Alice: of the Miller household
+      Roger: of the Miller household
+      Henry: of the Farmer household
+      Margery: of the Farmer household
+      John: of the Farmer household
+      Rose: of the Farmer household
       Thomas: your father
       Sabina: your mother
-      Maud: of the Herders household
+      Maud: of the Hayward household
     knows:
       hearth:
         level: known
@@ -12433,7 +13087,7 @@ agents:
     - food
     - family
     partner: null
-    born_line: Herders
+    born_line: Hayward
     trade: ''
     aim: ''
     places:
@@ -12460,34 +13114,58 @@ agents:
         number of Ashfolk living anywhere at the end of day 200, less the number of Reedfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
-    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
-        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
-        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
-        nets, fish the sea and take salt from the marsh in summer.'
-      source: everyone knows
-    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
-        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
-      source: everyone knows
-    - text: Hay is cut most in summer, half as much in spring, a third as much in autumn, none in winter; beasts on bare winter grass without it begin to die after about 4 hungry nights.
-      source: family lore
     - text: We hold 9 beasts on Kingsmead Common, which Thomas herds. They want hay through the winter.
       source: a holding
+    - text: 'Highcairn in the hills: the Smiths work copper from the seam there, and the Masons quarry and build in stone.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Oakholt in the old wood, a day west of Highcairn: the Foresters fell timber, burn charcoal and hunt.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Upper Reach on the river, a day below Highcairn: the Fishers keep the weir and traps and cut willow.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Millbridge, a day below Upper Reach: the Millers keep the mill and the oven; the Farmers work the best fields with the valley''s plough team.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Kingsmead, a day east of Millbridge: the Haywards keep the valley''s herd, its only bull, and make cheese.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Saltmouth at the river''s mouth, a day below Millbridge: the Strands make nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Brinewick in the fens, a day south of Kingsmead and two from Saltmouth: a brine spring gives salt all the year, and nobody works it.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: The river road from Highcairn to Saltmouth has a track for carts.
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: Hay is cut most in summer, half as much in spring, a third as much in autumn, none in winter; beasts on bare winter grass without it begin to die after about 4 hungry nights.
+      source: family lore
   Stephen:
-    household: Mouth
+    household: Strand
     born: -35
     stage: adult
     sex: m
     relations:
-      Geoffrey: of the Millers household
-      Emma: of the Millers household
-      Alice: of the Millers household
-      Roger: of the Millers household
-      Henry: of the Farmers household
-      Margery: of the Farmers household
-      John: of the Farmers household
-      Rose: of the Farmers household
+      Geoffrey: of the Miller household
+      Emma: of the Miller household
+      Alice: of the Miller household
+      Roger: of the Miller household
+      Henry: of the Farmer household
+      Margery: of the Farmer household
+      John: of the Farmer household
+      Rose: of the Farmer household
       Juliana: your wife
-      Adam: of the Mouth household
+      Adam: of the Strand household
       Katherine: your daughter
     knows:
       hearth:
@@ -12564,7 +13242,7 @@ agents:
     - food
     - family
     partner: Juliana
-    born_line: Mouth
+    born_line: Strand
     trade: ''
     aim: ''
     places:
@@ -12602,14 +13280,40 @@ agents:
         number of Ashfolk living anywhere at the end of day 200, less the number of Reedfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
-    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
-        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
-        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
-        nets, fish the sea and take salt from the marsh in summer.'
+    - text: Saltmouth Field lies empty, its soil good.
+      source: a holding
+    - text: 'Highcairn in the hills: the Smiths work copper from the seam there, and the Masons quarry and build in stone.'
       source: everyone knows
-    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
-        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      fixed: true
+      tag: valley
+    - text: 'Oakholt in the old wood, a day west of Highcairn: the Foresters fell timber, burn charcoal and hunt.'
       source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Upper Reach on the river, a day below Highcairn: the Fishers keep the weir and traps and cut willow.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Millbridge, a day below Upper Reach: the Millers keep the mill and the oven; the Farmers work the best fields with the valley''s plough team.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Kingsmead, a day east of Millbridge: the Haywards keep the valley''s herd, its only bull, and make cheese.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Saltmouth at the river''s mouth, a day below Millbridge: the Strands make nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Brinewick in the fens, a day south of Kingsmead and two from Saltmouth: a brine spring gives salt all the year, and nobody works it.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: The river road from Highcairn to Saltmouth has a track for carts.
+      source: everyone knows
+      fixed: true
+      tag: valley
     - text: 'The year turns in four seasons of 8 days: spring, summer, autumn, winter. Summer days are longest for work, winter''s shortest. What land and water give changes each season; one season''s emptiness
         says nothing of the next.'
       source: family lore
@@ -12631,7 +13335,7 @@ agents:
       source: family lore
     - text: 'What is made wears: gear with use, fittings with work, houses with the weather. Mended in time it costs a little; left, it costs the whole.'
       source: family lore
-    - text: Our line's founders, Stephen and Juliana Mouth, came to Saltmouth and built the first Mouth house.
+    - text: Our line's founders, Stephen and Juliana Strand, came to Saltmouth and built the first Strand house.
       source: family lore
     - text: Fresh fish goes off in a night or two in the hand. Dry it at the hearth, up to 8 kilos at a time, or salt it the day it is caught, a kilo of salt to four of fish.
       source: family lore
@@ -12642,26 +13346,22 @@ agents:
       source: family lore
     - text: 'A net of a kilo of cord, set overnight in open water, takes fish the traps miss. Mend it before it rots: it lasts about 16 nights in the water.'
       source: family lore
-    - text: Saltmouth Field lies empty, its soil good.
-      source: a holding
     - text: Nettle and bast twisted into cord give most in summer and autumn, three quarters as much in spring, a quarter as much in winter; it is slow work, a kilo in about 4 days.
       source: family lore
-    - text: In Millbridge, a day away, the Farmerses live by the land.
-      source: family lore
   Juliana:
-    household: Mouth
+    household: Strand
     born: -32
     stage: adult
     sex: f
     relations:
-      Geoffrey: of the Millers household
-      Emma: of the Millers household
-      Alice: of the Millers household
-      Roger: of the Millers household
-      Henry: of the Farmers household
-      Margery: of the Farmers household
-      John: of the Farmers household
-      Rose: of the Farmers household
+      Geoffrey: of the Miller household
+      Emma: of the Miller household
+      Alice: of the Miller household
+      Roger: of the Miller household
+      Henry: of the Farmer household
+      Margery: of the Farmer household
+      John: of the Farmer household
+      Rose: of the Farmer household
       Stephen: your husband
       Adam: your brother
       Katherine: your daughter
@@ -12737,7 +13437,7 @@ agents:
     - food
     - family
     partner: Stephen
-    born_line: Mouth
+    born_line: Strand
     trade: ''
     aim: ''
     places:
@@ -12772,14 +13472,40 @@ agents:
         number of Ashfolk living anywhere at the end of day 200, less the number of Reedfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
-    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
-        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
-        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
-        nets, fish the sea and take salt from the marsh in summer.'
+    - text: We hold Saltmouth Field, which Stephen sees to. Seed must be kept back for them.
+      source: a holding
+    - text: 'Highcairn in the hills: the Smiths work copper from the seam there, and the Masons quarry and build in stone.'
       source: everyone knows
-    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
-        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      fixed: true
+      tag: valley
+    - text: 'Oakholt in the old wood, a day west of Highcairn: the Foresters fell timber, burn charcoal and hunt.'
       source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Upper Reach on the river, a day below Highcairn: the Fishers keep the weir and traps and cut willow.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Millbridge, a day below Upper Reach: the Millers keep the mill and the oven; the Farmers work the best fields with the valley''s plough team.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Kingsmead, a day east of Millbridge: the Haywards keep the valley''s herd, its only bull, and make cheese.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Saltmouth at the river''s mouth, a day below Millbridge: the Strands make nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Brinewick in the fens, a day south of Kingsmead and two from Saltmouth: a brine spring gives salt all the year, and nobody works it.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: The river road from Highcairn to Saltmouth has a track for carts.
+      source: everyone knows
+      fixed: true
+      tag: valley
     - text: 'The year turns in four seasons of 8 days: spring, summer, autumn, winter. Summer days are longest for work, winter''s shortest. What land and water give changes each season; one season''s emptiness
         says nothing of the next.'
       source: family lore
@@ -12801,7 +13527,7 @@ agents:
       source: family lore
     - text: 'What is made wears: gear with use, fittings with work, houses with the weather. Mended in time it costs a little; left, it costs the whole.'
       source: family lore
-    - text: Our line's founders, Stephen and Juliana Mouth, came to Saltmouth and built the first Mouth house.
+    - text: Our line's founders, Stephen and Juliana Strand, came to Saltmouth and built the first Strand house.
       source: family lore
     - text: Fresh fish goes off in a night or two in the hand. Dry it at the hearth, up to 8 kilos at a time, or salt it the day it is caught, a kilo of salt to four of fish.
       source: family lore
@@ -12814,27 +13540,23 @@ agents:
       source: family lore
     - text: Nettle and bast twisted into cord give most in summer and autumn, three quarters as much in spring, a quarter as much in winter; it is slow work, a kilo in about 4 days.
       source: family lore
-    - text: We hold Saltmouth Field, which Stephen sees to. Seed must be kept back for them.
-      source: a holding
-    - text: In Millbridge, a day away, the Farmerses live by the land.
-      source: family lore
   Adam:
-    household: Mouth
+    household: Strand
     born: -18
     stage: youth
     sex: m
     relations:
-      Geoffrey: of the Millers household
-      Emma: of the Millers household
-      Alice: of the Millers household
-      Roger: of the Millers household
-      Henry: of the Farmers household
-      Margery: of the Farmers household
-      John: of the Farmers household
-      Rose: of the Farmers household
-      Stephen: of the Mouth household
+      Geoffrey: of the Miller household
+      Emma: of the Miller household
+      Alice: of the Miller household
+      Roger: of the Miller household
+      Henry: of the Farmer household
+      Margery: of the Farmer household
+      John: of the Farmer household
+      Rose: of the Farmer household
+      Stephen: of the Strand household
       Juliana: your sister
-      Katherine: of the Mouth household
+      Katherine: of the Strand household
     knows:
       hearth:
         level: known
@@ -12870,7 +13592,7 @@ agents:
     - food
     - family
     partner: null
-    born_line: Mouth
+    born_line: Strand
     trade: ''
     aim: ''
     places:
@@ -12905,14 +13627,40 @@ agents:
         number of Ashfolk living anywhere at the end of day 200, less the number of Reedfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
-    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
-        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
-        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
-        nets, fish the sea and take salt from the marsh in summer.'
+    - text: We hold Saltmouth Field, which Stephen sees to. Seed must be kept back for them.
+      source: a holding
+    - text: 'Highcairn in the hills: the Smiths work copper from the seam there, and the Masons quarry and build in stone.'
       source: everyone knows
-    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
-        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      fixed: true
+      tag: valley
+    - text: 'Oakholt in the old wood, a day west of Highcairn: the Foresters fell timber, burn charcoal and hunt.'
       source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Upper Reach on the river, a day below Highcairn: the Fishers keep the weir and traps and cut willow.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Millbridge, a day below Upper Reach: the Millers keep the mill and the oven; the Farmers work the best fields with the valley''s plough team.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Kingsmead, a day east of Millbridge: the Haywards keep the valley''s herd, its only bull, and make cheese.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Saltmouth at the river''s mouth, a day below Millbridge: the Strands make nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Brinewick in the fens, a day south of Kingsmead and two from Saltmouth: a brine spring gives salt all the year, and nobody works it.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: The river road from Highcairn to Saltmouth has a track for carts.
+      source: everyone knows
+      fixed: true
+      tag: valley
     - text: 'The year turns in four seasons of 8 days: spring, summer, autumn, winter. Summer days are longest for work, winter''s shortest. What land and water give changes each season; one season''s emptiness
         says nothing of the next.'
       source: family lore
@@ -12925,25 +13673,23 @@ agents:
       source: family lore
     - text: What I know of a craft I got by watching, by trying and failing, and by being taught; a day beside one who knows is worth many tries alone.
       source: family lore
-    - text: We hold Saltmouth Field, which Stephen sees to. Seed must be kept back for them.
-      source: a holding
   Katherine:
-    household: Mouth
+    household: Strand
     born: -6
     stage: child
     sex: f
     relations:
-      Geoffrey: of the Millers household
-      Emma: of the Millers household
-      Alice: of the Millers household
-      Roger: of the Millers household
-      Henry: of the Farmers household
-      Margery: of the Farmers household
-      John: of the Farmers household
-      Rose: of the Farmers household
+      Geoffrey: of the Miller household
+      Emma: of the Miller household
+      Alice: of the Miller household
+      Roger: of the Miller household
+      Henry: of the Farmer household
+      Margery: of the Farmer household
+      John: of the Farmer household
+      Rose: of the Farmer household
       Stephen: your father
       Juliana: your mother
-      Adam: of the Mouth household
+      Adam: of the Strand household
     knows:
       hearth:
         level: known
@@ -12955,7 +13701,7 @@ agents:
     - food
     - family
     partner: null
-    born_line: Mouth
+    born_line: Strand
     trade: ''
     aim: ''
     places:
@@ -12988,16 +13734,40 @@ agents:
         number of Ashfolk living anywhere at the end of day 200, less the number of Reedfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
-    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
-        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
-        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
-        nets, fish the sea and take salt from the marsh in summer.'
-      source: everyone knows
-    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
-        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
-      source: everyone knows
     - text: We hold Saltmouth Field, which Stephen sees to. Seed must be kept back for them.
       source: a holding
+    - text: 'Highcairn in the hills: the Smiths work copper from the seam there, and the Masons quarry and build in stone.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Oakholt in the old wood, a day west of Highcairn: the Foresters fell timber, burn charcoal and hunt.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Upper Reach on the river, a day below Highcairn: the Fishers keep the weir and traps and cut willow.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Millbridge, a day below Upper Reach: the Millers keep the mill and the oven; the Farmers work the best fields with the valley''s plough team.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Kingsmead, a day east of Millbridge: the Haywards keep the valley''s herd, its only bull, and make cheese.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Saltmouth at the river''s mouth, a day below Millbridge: the Strands make nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: 'Brinewick in the fens, a day south of Kingsmead and two from Saltmouth: a brine spring gives salt all the year, and nobody works it.'
+      source: everyone knows
+      fixed: true
+      tag: valley
+    - text: The river road from Highcairn to Saltmouth has a track for carts.
+      source: everyone knows
+      fixed: true
+      tag: valley
 tree:
 - name: Ralph
   sex: m
@@ -13006,7 +13776,7 @@ tree:
   cause: null
   parents: []
   partner: Edith
-  line: Smiths
+  line: Smith
   origin: null
   children: []
   left: null
@@ -13017,7 +13787,7 @@ tree:
   cause: null
   parents: []
   partner: Ralph
-  line: Smiths
+  line: Smith
   origin: null
   children: []
   left: null
@@ -13028,7 +13798,7 @@ tree:
   cause: null
   parents: []
   partner: null
-  line: Smiths
+  line: Smith
   origin: null
   children: []
   left: null
@@ -13041,7 +13811,7 @@ tree:
   - Ralph
   - Edith
   partner: null
-  line: Smiths
+  line: Smith
   origin: null
   children: []
   left: null
@@ -13052,7 +13822,7 @@ tree:
   cause: null
   parents: []
   partner: Agnes
-  line: Masons
+  line: Mason
   origin: null
   children: []
   left: null
@@ -13063,7 +13833,7 @@ tree:
   cause: null
   parents: []
   partner: Osbert
-  line: Masons
+  line: Mason
   origin: null
   children: []
   left: null
@@ -13074,7 +13844,7 @@ tree:
   cause: null
   parents: []
   partner: null
-  line: Masons
+  line: Mason
   origin: null
   children: []
   left: null
@@ -13087,7 +13857,7 @@ tree:
   - Osbert
   - Agnes
   partner: null
-  line: Masons
+  line: Mason
   origin: null
   children: []
   left: null
@@ -13098,7 +13868,7 @@ tree:
   cause: null
   parents: []
   partner: Avice
-  line: Woodmen
+  line: Forester
   origin: null
   children: []
   left: null
@@ -13109,7 +13879,7 @@ tree:
   cause: null
   parents: []
   partner: Gilbert
-  line: Woodmen
+  line: Forester
   origin: null
   children: []
   left: null
@@ -13120,7 +13890,7 @@ tree:
   cause: null
   parents: []
   partner: null
-  line: Woodmen
+  line: Forester
   origin: null
   children: []
   left: null
@@ -13133,7 +13903,7 @@ tree:
   - Gilbert
   - Avice
   partner: null
-  line: Woodmen
+  line: Forester
   origin: null
   children: []
   left: null
@@ -13144,7 +13914,7 @@ tree:
   cause: null
   parents: []
   partner: Isolda
-  line: Reach
+  line: Fisher
   origin: null
   children: []
   left: null
@@ -13155,7 +13925,7 @@ tree:
   cause: null
   parents: []
   partner: Nicholas
-  line: Reach
+  line: Fisher
   origin: null
   children: []
   left: null
@@ -13166,7 +13936,7 @@ tree:
   cause: null
   parents: []
   partner: null
-  line: Reach
+  line: Fisher
   origin: null
   children: []
   left: null
@@ -13179,7 +13949,7 @@ tree:
   - Nicholas
   - Isolda
   partner: null
-  line: Reach
+  line: Fisher
   origin: null
   children: []
   left: null
@@ -13190,7 +13960,7 @@ tree:
   cause: null
   parents: []
   partner: Emma
-  line: Millers
+  line: Miller
   origin: null
   children: []
   left: null
@@ -13201,7 +13971,7 @@ tree:
   cause: null
   parents: []
   partner: Geoffrey
-  line: Millers
+  line: Miller
   origin: null
   children: []
   left: null
@@ -13212,7 +13982,7 @@ tree:
   cause: null
   parents: []
   partner: null
-  line: Millers
+  line: Miller
   origin: null
   children: []
   left: null
@@ -13225,7 +13995,7 @@ tree:
   - Geoffrey
   - Emma
   partner: null
-  line: Millers
+  line: Miller
   origin: null
   children: []
   left: null
@@ -13236,7 +14006,7 @@ tree:
   cause: null
   parents: []
   partner: Margery
-  line: Farmers
+  line: Farmer
   origin: null
   children: []
   left: null
@@ -13247,7 +14017,7 @@ tree:
   cause: null
   parents: []
   partner: Henry
-  line: Farmers
+  line: Farmer
   origin: null
   children: []
   left: null
@@ -13258,7 +14028,7 @@ tree:
   cause: null
   parents: []
   partner: null
-  line: Farmers
+  line: Farmer
   origin: null
   children: []
   left: null
@@ -13271,7 +14041,7 @@ tree:
   - Henry
   - Margery
   partner: null
-  line: Farmers
+  line: Farmer
   origin: null
   children: []
   left: null
@@ -13282,7 +14052,7 @@ tree:
   cause: null
   parents: []
   partner: Sabina
-  line: Herders
+  line: Hayward
   origin: null
   children: []
   left: null
@@ -13293,7 +14063,7 @@ tree:
   cause: null
   parents: []
   partner: Thomas
-  line: Herders
+  line: Hayward
   origin: null
   children: []
   left: null
@@ -13304,7 +14074,7 @@ tree:
   cause: null
   parents: []
   partner: null
-  line: Herders
+  line: Hayward
   origin: null
   children: []
   left: null
@@ -13317,7 +14087,7 @@ tree:
   - Thomas
   - Sabina
   partner: null
-  line: Herders
+  line: Hayward
   origin: null
   children: []
   left: null
@@ -13328,7 +14098,7 @@ tree:
   cause: null
   parents: []
   partner: Juliana
-  line: Mouth
+  line: Strand
   origin: null
   children: []
   left: null
@@ -13339,7 +14109,7 @@ tree:
   cause: null
   parents: []
   partner: Stephen
-  line: Mouth
+  line: Strand
   origin: null
   children: []
   left: null
@@ -13350,7 +14120,7 @@ tree:
   cause: null
   parents: []
   partner: null
-  line: Mouth
+  line: Strand
   origin: null
   children: []
   left: null
@@ -13363,47 +14133,47 @@ tree:
   - Stephen
   - Juliana
   partner: null
-  line: Mouth
+  line: Strand
   origin: null
   children: []
   left: null
 history:
-- text: Ralph and Edith Smiths came to Highcairn and built the Smiths house
+- text: Ralph and Edith Smith came to Highcairn and built the Smith house
   who:
   - Ralph
   - Edith
   day: -20
-- text: Osbert and Agnes Masons came to Highcairn and built the Masons house
+- text: Osbert and Agnes Mason came to Highcairn and built the Mason house
   who:
   - Osbert
   - Agnes
   day: -20
-- text: Gilbert and Avice Woodmen came to Oakholt and built the Woodmen house
+- text: Gilbert and Avice Forester came to Oakholt and built the Forester house
   who:
   - Gilbert
   - Avice
   day: -20
-- text: Nicholas and Isolda Reach came to Upper Reach and built the Reach house
+- text: Nicholas and Isolda Fisher came to Upper Reach and built the Fisher house
   who:
   - Nicholas
   - Isolda
   day: -20
-- text: Geoffrey and Emma Millers came to Millbridge and built the Millers house
+- text: Geoffrey and Emma Miller came to Millbridge and built the Miller house
   who:
   - Geoffrey
   - Emma
   day: -20
-- text: Henry and Margery Farmers came to Millbridge and built the Farmers house
+- text: Henry and Margery Farmer came to Millbridge and built the Farmer house
   who:
   - Henry
   - Margery
   day: -20
-- text: Thomas and Sabina Herders came to Kingsmead and built the Herders house
+- text: Thomas and Sabina Hayward came to Kingsmead and built the Hayward house
   who:
   - Thomas
   - Sabina
   day: -20
-- text: Stephen and Juliana Mouth came to Saltmouth and built the Mouth house
+- text: Stephen and Juliana Strand came to Saltmouth and built the Strand house
   who:
   - Stephen
   - Juliana
@@ -13415,59 +14185,58 @@ made_by_maker:
 - 'Saltmouth: Saltmouth_2 made saltmarsh (summer salt)'
 - 'Brinewick: a brine spring on Brinewick_2 (D5-9)'
 - land, beasts and buildings by livelihood; bare fields and next year's seed (W-203, Q-220)
-- 'Upper Reach: a weir of 1 wattle section, the Reachs'' (Zach)'
-- the Woodmen smokehouse (D5-6)
+- 'Upper Reach: a weir of 1 wattle section, the Fishers'' (Zach)'
+- the Forester smokehouse (D5-6)
 - 'Kingsmead: Kingsmead_5 fen made wet meadow (the herd''s grazing)'
-- the forge to the Smiths (stone), the mill and a stone oven to the Millers, a cellar and two cats to the Herders; the Herders' bull the valley's only one
+- the forge to the Smiths (stone), the mill and a stone oven to the Millers, a cellar and two cats to the Haywards; the Haywards' bull the valley's only one
 - 'starting gear: snares, nets (D5-6)'
 - specialised crafts seeded (D5-8)
-- 'goals: each person''s people only; their own village''s households'' people known (D5-17)'
 - 'goals: each person''s people only; their own village''s households'' people known (D5-17); the valley, its households and trades and the brine spring known to all (D5-18)'
 skills:
   depth: full
   households:
-    Smiths:
+    Smith:
       livelihoods:
       - smith
       experts:
       - smelting
       - mining_and_charcoal
-    Masons:
+    Mason:
       livelihoods:
       - builder
       experts:
       - mason
-    Woodmen:
+    Forester:
       livelihoods:
       - woodsman
       - hunter
       experts:
       - charcoal
-    Reach:
+    Fisher:
       livelihoods:
       - fisher
       experts:
       - traps_and_runs
       - keeping
-    Millers:
+    Miller:
       livelihoods:
       - miller
       experts:
       - the_mill
       - the_oven
-    Farmers:
+    Farmer:
       livelihoods:
       - farmer
       experts:
       - ploughman
       - seed_and_harvest
-    Herders:
+    Hayward:
       livelihoods:
       - herder
       experts:
       - dairy
       - stock
-    Mouth:
+    Strand:
       livelihoods:
       - fisher
       - cord and nets
@@ -13480,14 +14249,14 @@ skills:
     crafts_capital: true
     gates: true
 household_models:
-  Smiths: claude-opus-5-5
-  Millers: claude-opus-5-5
-  Herders: claude-opus-5-5
-  Mouth: claude-opus-5-5
-  Masons: claude-sonnet-5-5
-  Woodmen: claude-sonnet-5-5
-  Reach: claude-sonnet-5-5
-  Farmers: claude-sonnet-5-5
+  Smith: claude-opus-5-5
+  Miller: claude-opus-5-5
+  Hayward: claude-opus-5-5
+  Strand: claude-opus-5-5
+  Mason: claude-sonnet-5-5
+  Forester: claude-sonnet-5-5
+  Fisher: claude-sonnet-5-5
+  Farmer: claude-sonnet-5-5
 cast:
   head: claude-opus-5-5
   middle: claude-opus-5-5

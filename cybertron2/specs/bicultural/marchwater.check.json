@@ -7,123 +7,9 @@
  "refused": [
   "laid rivers run where laid"
  ],
- "design": [
-  "gate P5: Agnes: 23 seeded lines, over the cap of 20",
-  "gate P5: Avice: 25 seeded lines, over the cap of 20",
-  "gate P5: Edith: 23 seeded lines, over the cap of 20",
-  "gate P5: Emma: 24 seeded lines, over the cap of 20",
-  "gate P5: Geoffrey: 23 seeded lines, over the cap of 20",
-  "gate P5: Gilbert: 25 seeded lines, over the cap of 20",
-  "gate P5: Henry: 27 seeded lines, over the cap of 20",
-  "gate P5: Isolda: 25 seeded lines, over the cap of 20",
-  "gate P5: Juliana: 25 seeded lines, over the cap of 20",
-  "gate P5: Margery: 29 seeded lines, over the cap of 20",
-  "gate P5: Nicholas: 28 seeded lines, over the cap of 20",
-  "gate P5: Osbert: 25 seeded lines, over the cap of 20",
-  "gate P5: Ralph: 24 seeded lines, over the cap of 20",
-  "gate P5: Sabina: 24 seeded lines, over the cap of 20",
-  "gate P5: Stephen: 25 seeded lines, over the cap of 20",
-  "gate P5: Thomas: 23 seeded lines, over the cap of 20"
- ],
+ "design": [],
  "gate": {
-  "refuse": [
-   {
-    "check": "P5",
-    "level": "refuse",
-    "who": "Agnes",
-    "text": "Agnes: 23 seeded lines, over the cap of 20"
-   },
-   {
-    "check": "P5",
-    "level": "refuse",
-    "who": "Avice",
-    "text": "Avice: 25 seeded lines, over the cap of 20"
-   },
-   {
-    "check": "P5",
-    "level": "refuse",
-    "who": "Edith",
-    "text": "Edith: 23 seeded lines, over the cap of 20"
-   },
-   {
-    "check": "P5",
-    "level": "refuse",
-    "who": "Emma",
-    "text": "Emma: 24 seeded lines, over the cap of 20"
-   },
-   {
-    "check": "P5",
-    "level": "refuse",
-    "who": "Geoffrey",
-    "text": "Geoffrey: 23 seeded lines, over the cap of 20"
-   },
-   {
-    "check": "P5",
-    "level": "refuse",
-    "who": "Gilbert",
-    "text": "Gilbert: 25 seeded lines, over the cap of 20"
-   },
-   {
-    "check": "P5",
-    "level": "refuse",
-    "who": "Henry",
-    "text": "Henry: 27 seeded lines, over the cap of 20"
-   },
-   {
-    "check": "P5",
-    "level": "refuse",
-    "who": "Isolda",
-    "text": "Isolda: 25 seeded lines, over the cap of 20"
-   },
-   {
-    "check": "P5",
-    "level": "refuse",
-    "who": "Juliana",
-    "text": "Juliana: 25 seeded lines, over the cap of 20"
-   },
-   {
-    "check": "P5",
-    "level": "refuse",
-    "who": "Margery",
-    "text": "Margery: 29 seeded lines, over the cap of 20"
-   },
-   {
-    "check": "P5",
-    "level": "refuse",
-    "who": "Nicholas",
-    "text": "Nicholas: 28 seeded lines, over the cap of 20"
-   },
-   {
-    "check": "P5",
-    "level": "refuse",
-    "who": "Osbert",
-    "text": "Osbert: 25 seeded lines, over the cap of 20"
-   },
-   {
-    "check": "P5",
-    "level": "refuse",
-    "who": "Ralph",
-    "text": "Ralph: 24 seeded lines, over the cap of 20"
-   },
-   {
-    "check": "P5",
-    "level": "refuse",
-    "who": "Sabina",
-    "text": "Sabina: 24 seeded lines, over the cap of 20"
-   },
-   {
-    "check": "P5",
-    "level": "refuse",
-    "who": "Stephen",
-    "text": "Stephen: 25 seeded lines, over the cap of 20"
-   },
-   {
-    "check": "P5",
-    "level": "refuse",
-    "who": "Thomas",
-    "text": "Thomas: 23 seeded lines, over the cap of 20"
-   }
-  ],
+  "refuse": [],
   "warn": [
    {
     "check": "P11",
@@ -194,7 +80,7 @@
     "text": "weed: shut everywhere in the dry probe"
    }
   ],
-  "verdict": "refuse",
+  "verdict": "pass",
   "probe": {
    "works": {
     "Highcairn": [

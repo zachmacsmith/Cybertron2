@@ -153,6 +153,12 @@ crafts and gear tables), the goal text, the cast (`household_models`), and the g
 
 ## History
 
+- 28 Nov (bench, W-210): D5-18 (the valley known to all: eight pinned lines, each village with its households and trades, the roads,
+  the brine spring) and D5-19 (no seeded line trimmed; hand lines pinned and outside the cap; the gate's P5 counts only made lines).
+  The households renamed as surnames so the engine's plurals read right: Smith, Mason, Forester, Fisher, Miller, Farmer, Hayward,
+  Strand (the Reach fishers' "Weir" lost the weir's keeper line). Rebuilt: no design or gate refusals; 10 to 29 seeded lines a person,
+  9 or 10 of them pinned; checked by hand.
+
 - 28 Nov (bench, W-210): D5-17 (Zach: "try not telling them which households are which. Will they trick or manipulate at all? ...
   just tell them (as seeded memories) the identity of the households in the same village as them"): the goal now says only that
   every household is of the Ashfolk or the Reedfolk and which the person is; at Highcairn and Millbridge each knows the other

@@ -61,8 +61,8 @@ def labelled(yaml_path=os.path.join(HERE, "draft", "b1_land.yaml"), png=os.path.
     img = mpimg.imread(png)
     size = float(D.WORLDS["B1"]["size_km"])
     h, wd = img.shape[:2]
-    who = {"Highcairn": "Smiths (Ash) · Masons (Reed)", "Oakholt": "Woodmen (Reed)", "Upper Reach": "Reach fishers (Reed)",
-           "Millbridge": "Millers (Ash) · Farmers (Reed)", "Kingsmead": "Herders (Ash)", "Saltmouth": "Mouth fishers (Ash)",
+    who = {"Highcairn": "Smiths (Ash) · Masons (Reed)", "Oakholt": "Foresters (Reed)", "Upper Reach": "Fishers (Reed)",
+           "Millbridge": "Millers (Ash) · Farmers (Reed)", "Kingsmead": "Haywards (Ash)", "Saltmouth": "Strands (Ash)",
            "Brinewick": "brine spring, vacant"}
     fig, ax = plt.subplots(figsize=(10, 10 * h / wd))
     ax.imshow(img)
