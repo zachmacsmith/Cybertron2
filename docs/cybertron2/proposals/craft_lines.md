@@ -1,6 +1,6 @@
 # Each craft's lines by familiarity
 
-**Status:** discussion
+**Status:** partly accepted: D5-12 (one description in a version for each level, 28 Nov); the rest discussion
 **Owner:** bench (the lines); 37.2 (the renderer and TECHNIQUES, where they would go)
 
 ## Summary
@@ -52,6 +52,7 @@ TECHNIQUES rows (data.py and the registered rows of gear.py, process.py, stores.
 
 ## History
 
+- 28 Nov 2026: accepted in part: D5-12 (A craft's description is one 'what it does' in a version for each familiarity (a).
 - 28 Nov (bench, W-205): drafted for all 161 rows by five drafters from dumps of each row and its items, each line grounded in the
   handlers; merged and checked (161 of 161, no problems); the suspected faults collated for Zach, sent to no one.
 
