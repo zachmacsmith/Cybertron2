@@ -16,7 +16,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.abspath(os.path.join(HERE, "..", "..", "..", "..")))
 from cybertron2.engine.data import TECHNIQUES  # noqa: E402
 
-LIMITS = {"aware": 10, "rough": 25, "capable": 30, "known": 30}
+LIMITS = {"aware": 10, "rough": 25, "capable": 30, "known": 30}       # the first draft's (BRIEF.md): hard
+SOFT = {True: {"does": 18, "aware": 6, "rough": 12, "capable": 12, "known": 12},       # everyone knows (TRIAGE.md, W-206)
+        False: {"does": 25, "aware": 8, "rough": 18, "capable": 22, "known": 25}}      # niche
 LEVELS = ("aware", "rough", "capable", "known")
 
 
@@ -25,11 +27,14 @@ def words(s) -> int:
 
 
 def main():
-    merged, dupes = {}, []
+    merged, dupes, over = {}, [], []
     for p in sorted(glob.glob(os.path.join(HERE, "part_*.json"))):
         for k, v in json.load(open(p)).items():
             if k in merged:
                 dupes.append(k)
+            merged[k] = v
+    for p in sorted(glob.glob(os.path.join(HERE, "triage_*.json"))):           # the triage (W-206) over the first draft
+        for k, v in json.load(open(p)).items():
             merged[k] = v
     missing = [k for k in TECHNIQUES if k not in merged]
     extra = [k for k in merged if k not in TECHNIQUES]
@@ -37,12 +42,16 @@ def main():
     for k, v in merged.items():
         if k not in TECHNIQUES or not v.get("shown", True):
             continue
-        for f in ("does",) + LEVELS:
+        for f in ("does", "aware", "rough"):
             if not str(v.get(f) or "").strip():
                 problems.append(f"{k}: no {f}")
         for f, n in LIMITS.items():
             if words(v.get(f)) > n:
                 problems.append(f"{k}: {f} has {words(v.get(f))} words (limit {n})")
+        soft = SOFT[bool(TECHNIQUES[k].get("basic"))]
+        for f, n in soft.items():
+            if words(v.get(f)) > n:
+                over.append(f"{k}: {f} {words(v.get(f))} (soft {n})" + (f": {v['trimmed']}" if v.get("trimmed") else ""))
         for f in ("does",) + LEVELS:
             if "—" in str(v.get(f) or ""):
                 problems.append(f"{k}: em dash in {f}")
@@ -58,6 +67,13 @@ def main():
     json.dump(dict(sorted(merged.items())), open(os.path.join(HERE, "craft_lines.json"), "w"), indent=1, ensure_ascii=False)
     print(f"crafts {len(merged)} of {len(TECHNIQUES)}; shown {len(shown)}; new does {len(new)}; with doubts {len(doubts)}")
     print(f"missing {missing}\nextra {extra}\nduplicates {dupes}")
+    for basic in (True, False):
+        ks = [k for k in shown if bool(TECHNIQUES[k].get("basic")) == basic]
+        print(("everyone knows" if basic else "niche") + f" ({len(ks)}): words " +
+              ", ".join(f"{f} {sum(words(merged[k].get(f)) for k in ks)}" for f in ("does",) + LEVELS))
+    print(f"over a soft limit ({len(over)}):")
+    for o in over:
+        print("  " + o)
     print(f"problems ({len(problems)}):")
     for p in problems:
         print("  " + p)
