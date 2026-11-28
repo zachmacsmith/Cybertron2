@@ -1,0 +1,374 @@
+{
+ "seed": 2401,
+ "pins": {},
+ "targets": {
+  "Highcairn": {
+   "households": 2,
+   "people": 8,
+   "food": 0.85,
+   "heat": 0.3,
+   "mine_copper": 2,
+   "mine_stone": 2,
+   "plots_wanted": 6,
+   "fields": 6,
+   "wood_wanted": 1,
+   "woods": 1,
+   "waste": 3
+  },
+  "Oakholt": {
+   "households": 1,
+   "people": 4,
+   "food": 0.85,
+   "heat": 0.3,
+   "plots_wanted": 3,
+   "fields": 3,
+   "wood_wanted": 1,
+   "woods": 1,
+   "waste": 0
+  },
+  "Upper Reach": {
+   "households": 1,
+   "people": 4,
+   "food": 0.85,
+   "heat": 0.3,
+   "plots_wanted": 3,
+   "fields": 3,
+   "wood_wanted": 1,
+   "woods": 1,
+   "waste": 2
+  },
+  "Millbridge": {
+   "households": 2,
+   "people": 8,
+   "food": 0.85,
+   "heat": 0.3,
+   "plots_wanted": 6,
+   "fields": 6,
+   "wood_wanted": 1,
+   "woods": 1,
+   "waste": 3
+  },
+  "Kingsmead": {
+   "households": 1,
+   "people": 4,
+   "food": 0.85,
+   "heat": 0.3,
+   "plots_wanted": 3,
+   "fields": 3,
+   "wood_wanted": 1,
+   "woods": 1,
+   "waste": 2
+  },
+  "Saltmouth": {
+   "households": 1,
+   "people": 4,
+   "food": 0.85,
+   "heat": 0.3,
+   "plots_wanted": 3,
+   "fields": 3,
+   "wood_wanted": 1,
+   "woods": 1,
+   "waste": 2
+  }
+ },
+ "checks": {
+  "rivers run downhill": {
+   "kind": "physics",
+   "ok": true,
+   "detail": "0 river cells drain uphill"
+  },
+  "laid rivers run where laid": {
+   "kind": "physics",
+   "ok": false,
+   "detail": "1 laid"
+  },
+  "every pin met": {
+   "kind": "physics",
+   "ok": true,
+   "detail": "a pin not met is refused when it is placed"
+  },
+  "settlements placed": {
+   "kind": "design",
+   "ok": true,
+   "detail": "11 of 11 at 7.0 km apart"
+  },
+  "capacity": {
+   "kind": "design",
+   "ok": true,
+   "detail": {
+    "Highcairn": 0.87,
+    "Oakholt": 0.83,
+    "Upper Reach": 0.83,
+    "Millbridge": 0.87,
+    "Kingsmead": 0.83,
+    "Saltmouth": 0.83
+   }
+  },
+  "dependence": {
+   "kind": "design",
+   "ok": false,
+   "detail": {
+    "Highcairn": [],
+    "Oakholt": [
+     "stone",
+     "metal"
+    ],
+    "Upper Reach": [
+     "stone",
+     "metal"
+    ],
+    "Millbridge": [
+     "stone",
+     "metal"
+    ],
+    "Kingsmead": [
+     "stone",
+     "metal"
+    ],
+    "Saltmouth": [
+     "stone",
+     "metal"
+    ]
+   }
+  },
+  "reachable by land": {
+   "kind": "design",
+   "ok": true,
+   "detail": []
+  },
+  "chokepoint": {
+   "kind": "design",
+   "ok": true,
+   "detail": [
+    "Highcairn-Upper Reach: pass",
+    "Highcairn-Oakholt: pass"
+   ]
+  },
+  "roads about a day": {
+   "kind": "design",
+   "ok": true,
+   "detail": {
+    "1": 12
+   }
+  },
+  "parcels per node": {
+   "kind": "design",
+   "ok": true,
+   "detail": {
+    "Highcairn": 10,
+    "Oakholt": 6,
+    "Upper Reach": 7,
+    "Millbridge": 9,
+    "Kingsmead": 6,
+    "Saltmouth": 8,
+    "Brinewick": 11,
+    "Broadvale": 7,
+    "Westfield": 6,
+    "Longmere": 6,
+    "Southdown": 6
+   }
+  },
+  "access gates": {
+   "kind": "design",
+   "ok": true,
+   "detail": "the bot dry run checks them once the people exist (scenario_design)"
+  },
+  "makes its own landscape": {
+   "kind": "design",
+   "ok": true,
+   "detail": "no promise for this configuration"
+  },
+  "lakes where lakes belong": {
+   "kind": "design",
+   "ok": true,
+   "detail": "3 lakes; 0 outside fen or upland systems (0.0 a 1,000 km2)"
+  },
+  "wood share by how long settled": {
+   "kind": "design",
+   "ok": true,
+   "detail": "0.60 of the land in wood (settled: frontier, 0.60)"
+  }
+ },
+ "generated": [],
+ "deviations": [
+  "cells on a jittered square grid, not Poisson-disc points with Delaunay neighbours (scipy not installed)",
+  "cells saved as .npz, not parquet (pyarrow not installed)",
+  "people: generate.py once for the region as it stands (no kin between villages yet: 37.4's, later)"
+ ],
+ "descriptions": {
+  "model": null,
+  "written": 0,
+  "failed": 0
+ },
+ "nodes": {
+  "Highcairn": {
+   "name": "Highcairn",
+   "kind": "village",
+   "site_km": [
+    24.48,
+    56.35
+   ],
+   "parcels": 10
+  },
+  "Oakholt": {
+   "name": "Oakholt",
+   "kind": "village",
+   "site_km": [
+    12.0,
+    61.21
+   ],
+   "parcels": 6
+  },
+  "Upper Reach": {
+   "name": "Upper Reach",
+   "kind": "village",
+   "site_km": [
+    31.91,
+    42.34
+   ],
+   "parcels": 7
+  },
+  "Millbridge": {
+   "name": "Millbridge",
+   "kind": "village",
+   "site_km": [
+    31.34,
+    26.99
+   ],
+   "parcels": 9
+  },
+  "Kingsmead": {
+   "name": "Kingsmead",
+   "kind": "village",
+   "site_km": [
+    48.17,
+    25.54
+   ],
+   "parcels": 6
+  },
+  "Saltmouth": {
+   "name": "Saltmouth",
+   "kind": "village",
+   "site_km": [
+    22.35,
+    9.27
+   ],
+   "parcels": 8
+  },
+  "Brinewick": {
+   "name": "Brinewick",
+   "kind": "vacant",
+   "site_km": [
+    58.62,
+    13.6
+   ],
+   "parcels": 11
+  },
+  "Broadvale": {
+   "name": "Broadvale",
+   "kind": "vacant",
+   "site_km": [
+    12.9,
+    22.91
+   ],
+   "parcels": 7
+  },
+  "Westfield": {
+   "name": "Westfield",
+   "kind": "vacant",
+   "site_km": [
+    7.0,
+    44.44
+   ],
+   "parcels": 6
+  },
+  "Longmere": {
+   "name": "Longmere",
+   "kind": "vacant",
+   "site_km": [
+    49.19,
+    47.71
+   ],
+   "parcels": 6
+  },
+  "Southdown": {
+   "name": "Southdown",
+   "kind": "vacant",
+   "site_km": [
+    65.28,
+    32.57
+   ],
+   "parcels": 6
+  },
+  "t1": {
+   "name": "Thornley",
+   "kind": "stop",
+   "site_km": [
+    38.53,
+    21.89
+   ],
+   "parcels": 1
+  }
+ },
+ "anchors": {
+  "coast_0": [
+   36.5,
+   6.5
+  ],
+  "river_1.source": [
+   26.0,
+   57.1
+  ],
+  "river_1.mouth": [
+   22.6,
+   8.0
+  ],
+  "river_1.point_1": [
+   29.9,
+   42.6
+  ],
+  "river_1.point_2": [
+   29.6,
+   24.6
+  ],
+  "oldwood_2_0": [
+   11.3,
+   59.9
+  ],
+  "massif_3_0": [
+   26.0,
+   57.1
+  ],
+  "fen_4_0": [
+   29.9,
+   42.6
+  ],
+  "fen_4_1": [
+   58.1,
+   14.0
+  ],
+  "ore_Highcairn": [
+   26.0,
+   57.1
+  ],
+  "coast_Saltmouth": [
+   22.6,
+   8.0
+  ],
+  "hollow_Longmere": [
+   47.6,
+   45.4
+  ],
+  "mere_Longmere": [
+   47.6,
+   45.4
+  ],
+  "down_Southdown": [
+   65.1,
+   29.6
+  ]
+ },
+ "refused": [
+  "laid rivers run where laid"
+ ]
+}

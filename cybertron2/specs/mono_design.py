@@ -220,6 +220,34 @@ TREE_BY_DESIGN = {   # where a branch is left without a way round, and why
 # lays out at a vacant place (settle.py: 12 cells of about 2 ha each a household, nearest first, within field_km 2.5 km): it becomes
 # the place's parcels, and no field can ever be made outside them. The first draft copied the peoples worlds' 1 to 4. Now by land and
 # soil, with each world's deepest lush land larger, and each home with room to grow at home: a household of room is about 27 ha.
+
+WORLDS["B1"] = {    # the first bicultural world (D5-16; docs/cybertron2/proposals/bicultural_world_1.md), as designed: land first
+    "title": "Marchwater: the first bicultural world, a river valley of two peoples",
+    "groups": {"A": "Highcairn: the Smiths (Ash) and the Masons (Reed)", "B": "Oakholt: the Woodmen (Reed)",
+               "C": "Upper Reach: the Reach fishers (Reed)", "D": "Millbridge: the Millers (Ash) and the Farmers (Reed)",
+               "E": "Kingsmead: the Herders (Ash)", "F": "Saltmouth: the Mouth fishers (Ash)"},
+    "summary": "A big river from the copper and stone of the hills to the sea; the mill's hatches, the runs' order, the only bull, the "
+               "quarry, the seam and an unclaimed brine spring are the chokepoints between two peoples of four households each.",
+    "shore": {"south": ["Saltmouth"]},
+    "places": [
+        M("Highcairn", 0, 3, "rock hills", "poor", ["seam", "quarry", "grass"], "home:A", room=2),
+        M("Oakholt", -1.15, 3, "old forest", "fair", ["wood", "game"], "home:B", room=1, note="wolves, boar, a bear"),
+        M("Upper Reach", 0, 2, "fen", "fair", ["fish", "runs", "grass", "withies"], "home:C", room=1),
+        M("Millbridge", 0, 1, "rich vale", "rich", ["grass", "fish", "runs", "mill site"], "home:D", room=2),
+        M("Kingsmead", 1.15, 1, "rich vale", "rich", ["grass"], "home:E", room=2),
+        M("Saltmouth", 0, 0, "coast", "fair", ["salt", "fish", "runs"], "home:F", room=1),
+        M("Brinewick", 1.15, 0, "fen", "fair", ["fish", "grass"], room=1, known=True, note="a brine spring: salt all year"),
+        M("Broadvale", -1.15, 1, "rich vale", "rich", ["grass"], room=4, known=True),
+        M("Westfield", -1.15, 2, "farmland", "fair", ["grass", "wood"], room=3, known=True),
+        M("Longmere", 1.15, 2, "lake", "fair", ["fish", "grass"], room=2, known=True),
+        M("Southdown", 2.3, 1, "chalk down", "poor", ["grass"], room=2, known=True),
+    ],
+    "roads": [R("Highcairn", "Upper Reach", 1, True), R("Upper Reach", "Millbridge", 1), R("Millbridge", "Saltmouth", 1),
+              R("Highcairn", "Oakholt", 1, True), R("Millbridge", "Kingsmead", 1), R("Kingsmead", "Brinewick", 1),
+              R("Saltmouth", "Brinewick", 2), R("Millbridge", "Broadvale", 1), R("Oakholt", "Westfield", 1),
+              R("Upper Reach", "Longmere", 1), R("Kingsmead", "Southdown", 1)],
+}
+
 ROOM_BY_LAND = {("rich vale", "rich"): 8, ("rich vale", "fair"): 6, ("farmland", "rich"): 6, ("farmland", "fair"): 5,
                 ("farmland", "poor"): 3, ("forest", "fair"): 3, ("old forest", "fair"): 2, ("lake", "fair"): 3, ("lake", "poor"): 2,
                 ("lake", "rich"): 4, ("fen", "fair"): 2, ("coast", "fair"): 3, ("coast", "poor"): 1, ("chalk down", "poor"): 2,
@@ -254,6 +282,8 @@ FEATURES = {
            ("oldwood", ["Birkdale"])],
     "M4": [("river", ["Springhead", "Oldbury", "Fernbrook", "Marsh End"]), ("river", ["Oakley", "Westcot"]),
            ("massif", ["Oldbury Down", "Chalkpit", "Longdown", "Highdown"]), ("fen", ["Fernbrook", "Marsh End"])],
+    "B1": [("coast", "south"), ("river", ["Highcairn", "Upper Reach", "Millbridge", "Saltmouth"]), ("oldwood", ["Oakholt"]),
+           ("massif", ["Highcairn"]), ("fen", ["Upper Reach", "Brinewick"])],
     "M5": [("coast", "west"), ("massif", ["Highcairn", "Coppermount", "Stonefell", "Highmoor"]),
            ("river", ["Highmoor", "Highcairn", "Tarn", "Threeways", "Border Wood"]), ("river", ["Millbrook", "Lowbury", "Wheatley", "Southmere"]),
            ("oldwood", ["Deepwood"]), ("fen", ["Southmere"])],
