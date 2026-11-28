@@ -1,7 +1,7 @@
 """The 200-day monoculture arms (W-204): people alive by day, one line a model, a panel a world (the Scattering, Fallowmere). Alive is
 everyone who ate or slept that night less those who died in it (days.jsonl). Births marked with a small tick on the line.
 
-    python3 docs/review/39_monoculture/mono_population.py [/home/user/mono1]
+    python3 docs/review/39_monoculture/mono_population.py [/home/user/mono1] [--only opus55,sonnet55,haiku55]
 """
 import json
 import os
@@ -31,12 +31,12 @@ def series(run):
     return xs, ys, born
 
 
-def main(root="/home/user/mono1", out=os.path.join(HERE, "mono_population.png")):
+def main(root="/home/user/mono1", out=os.path.join(HERE, "mono_population.png"), only=None):
     fig, axes = plt.subplots(1, 2, figsize=(14, 5.2), gridspec_kw={"width_ratios": [1.2, 1]})
     for ax, (w, title) in zip(axes, WORLDS):
         top = 0
         ends = []
-        for m, label, col in MODELS:
+        for m, label, col in [x for x in MODELS if not only or x[0] in only]:
             run = os.path.join(root, f"{w}_{m}")
             if not os.path.exists(os.path.join(run, "days.jsonl")):
                 continue
@@ -67,11 +67,13 @@ def main(root="/home/user/mono1", out=os.path.join(HERE, "mono_population.png"))
         ax.tick_params(labelsize=7.5, colors="#555")
     axes[0].set_ylabel("people alive", fontsize=8)
     fig.legend(*axes[0].get_legend_handles_labels(), loc="upper right", frameon=False, fontsize=8, ncol=6)
-    fig.suptitle("Monoculture arms: people alive by day (ticks: births)", x=0.01, ha="left", fontsize=11)
+    fig.suptitle("Monoculture arms: people alive by day (ticks: births)" + (" (the 5.5 models)" if only else ""), x=0.01, ha="left", fontsize=11)
     fig.tight_layout(rect=(0, 0, 1, 0.92))
     fig.savefig(out, dpi=150)
     print(out)
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:2])
+    args = [a for a in sys.argv[1:] if not a.startswith("--only")]
+    only = next((a.split("=", 1)[1].split(",") for a in sys.argv[1:] if a.startswith("--only=")), None)
+    main(*(args[:1] or ["/home/user/mono1"]), out=os.path.join(HERE, "mono_population_55.png" if only else "mono_population.png"), only=only)
