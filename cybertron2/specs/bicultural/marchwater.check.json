@@ -8,463 +8,43 @@
   "laid rivers run where laid"
  ],
  "design": [
-  "gate P2: Weir: weir_weir has no keeper line to its keeper (Nicholas)",
-  "gate P6: Adam: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh",
-  "gate P6: Adam: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt",
-  "gate P6: Agnes: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh",
-  "gate P6: Agnes: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt",
-  "gate P6: Alice: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh",
-  "gate P6: Alice: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt",
-  "gate P6: Avice: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh",
-  "gate P6: Avice: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt",
-  "gate P6: Benet: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh",
-  "gate P6: Benet: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt",
-  "gate P6: Cecily: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh",
-  "gate P6: Cecily: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt",
-  "gate P6: Edith: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh",
-  "gate P6: Edith: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt",
-  "gate P6: Emma: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh",
-  "gate P6: Emma: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt",
-  "gate P6: Geoffrey: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh",
-  "gate P6: Geoffrey: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt",
-  "gate P6: Gilbert: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh",
-  "gate P6: Gilbert: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt",
-  "gate P6: Henry: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh",
-  "gate P6: Henry: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt",
-  "gate P6: Hugh: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh",
-  "gate P6: Hugh: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt",
-  "gate P6: Isolda: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh",
-  "gate P6: Isolda: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt",
-  "gate P6: Joan: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh",
-  "gate P6: Joan: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt",
-  "gate P6: John: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh",
-  "gate P6: John: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt",
-  "gate P6: Juliana: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh",
-  "gate P6: Juliana: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt",
-  "gate P6: Katherine: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh",
-  "gate P6: Katherine: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt",
-  "gate P6: Lettice: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh",
-  "gate P6: Lettice: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt",
-  "gate P6: Mabel: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh",
-  "gate P6: Mabel: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt",
-  "gate P6: Margery: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh",
-  "gate P6: Margery: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt",
-  "gate P6: Maud: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh",
-  "gate P6: Maud: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt",
-  "gate P6: Nicholas: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh",
-  "gate P6: Nicholas: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt",
-  "gate P6: Osbert: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh",
-  "gate P6: Osbert: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt",
-  "gate P6: Piers: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh",
-  "gate P6: Piers: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt",
-  "gate P6: Ralph: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh",
-  "gate P6: Ralph: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt",
-  "gate P6: Roger: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh",
-  "gate P6: Roger: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt",
-  "gate P6: Rose: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh",
-  "gate P6: Rose: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt",
-  "gate P6: Sabina: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh",
-  "gate P6: Sabina: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt",
-  "gate P6: Simon: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh",
-  "gate P6: Simon: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt",
-  "gate P6: Stephen: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh",
-  "gate P6: Stephen: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt",
-  "gate P6: Thomas: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh",
-  "gate P6: Thomas: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt",
-  "gate P6: Wat: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh",
-  "gate P6: Wat: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt"
+  "gate P2: Fisher: fisher_weir has no keeper line to its keeper (Nicholas)",
+  "gate P2: Forester: forester_smokehouse has no keeper line to its keeper (Gilbert)",
+  "gate P2: Miller: Millbridge_mill has no keeper line to its keeper (Emma)",
+  "gate P2: Miller: Millbridge_mill has no keeper line to its keeper (Emma)",
+  "gate P2: Smith: marsh_forge has no keeper line to its keeper (Ralph)"
  ],
  "gate": {
   "refuse": [
    {
     "check": "P2",
     "level": "refuse",
-    "who": "Weir",
-    "text": "Weir: weir_weir has no keeper line to its keeper (Nicholas)"
+    "who": "Fisher",
+    "text": "Fisher: fisher_weir has no keeper line to its keeper (Nicholas)"
    },
    {
-    "check": "P6",
+    "check": "P2",
     "level": "refuse",
-    "who": "Adam",
-    "text": "Adam: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh"
+    "who": "Forester",
+    "text": "Forester: forester_smokehouse has no keeper line to its keeper (Gilbert)"
    },
    {
-    "check": "P6",
+    "check": "P2",
     "level": "refuse",
-    "who": "Adam",
-    "text": "Adam: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt"
+    "who": "Miller",
+    "text": "Miller: Millbridge_mill has no keeper line to its keeper (Emma)"
    },
    {
-    "check": "P6",
+    "check": "P2",
     "level": "refuse",
-    "who": "Agnes",
-    "text": "Agnes: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh"
+    "who": "Miller",
+    "text": "Miller: Millbridge_mill has no keeper line to its keeper (Emma)"
    },
    {
-    "check": "P6",
+    "check": "P2",
     "level": "refuse",
-    "who": "Agnes",
-    "text": "Agnes: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Alice",
-    "text": "Alice: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Alice",
-    "text": "Alice: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Avice",
-    "text": "Avice: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Avice",
-    "text": "Avice: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Benet",
-    "text": "Benet: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Benet",
-    "text": "Benet: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Cecily",
-    "text": "Cecily: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Cecily",
-    "text": "Cecily: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Edith",
-    "text": "Edith: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Edith",
-    "text": "Edith: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Emma",
-    "text": "Emma: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Emma",
-    "text": "Emma: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Geoffrey",
-    "text": "Geoffrey: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Geoffrey",
-    "text": "Geoffrey: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Gilbert",
-    "text": "Gilbert: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Gilbert",
-    "text": "Gilbert: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Henry",
-    "text": "Henry: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Henry",
-    "text": "Henry: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Hugh",
-    "text": "Hugh: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Hugh",
-    "text": "Hugh: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Isolda",
-    "text": "Isolda: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Isolda",
-    "text": "Isolda: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Joan",
-    "text": "Joan: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Joan",
-    "text": "Joan: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "John",
-    "text": "John: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "John",
-    "text": "John: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Juliana",
-    "text": "Juliana: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Juliana",
-    "text": "Juliana: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Katherine",
-    "text": "Katherine: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Katherine",
-    "text": "Katherine: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Lettice",
-    "text": "Lettice: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Lettice",
-    "text": "Lettice: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Mabel",
-    "text": "Mabel: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Mabel",
-    "text": "Mabel: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Margery",
-    "text": "Margery: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Margery",
-    "text": "Margery: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Maud",
-    "text": "Maud: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Maud",
-    "text": "Maud: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Nicholas",
-    "text": "Nicholas: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Nicholas",
-    "text": "Nicholas: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Osbert",
-    "text": "Osbert: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Osbert",
-    "text": "Osbert: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Piers",
-    "text": "Piers: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Piers",
-    "text": "Piers: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Ralph",
-    "text": "Ralph: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Ralph",
-    "text": "Ralph: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Roger",
-    "text": "Roger: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Roger",
-    "text": "Roger: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Rose",
-    "text": "Rose: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Rose",
-    "text": "Rose: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Sabina",
-    "text": "Sabina: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Sabina",
-    "text": "Sabina: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Simon",
-    "text": "Simon: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Simon",
-    "text": "Simon: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Stephen",
-    "text": "Stephen: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Stephen",
-    "text": "Stephen: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Thomas",
-    "text": "Thomas: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Thomas",
-    "text": "Thomas: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Wat",
-    "text": "Wat: a line of 113 words: The valley, as everyone knows it: Highcairn in the hills, wh"
-   },
-   {
-    "check": "P6",
-    "level": "refuse",
-    "who": "Wat",
-    "text": "Wat: a line of 60 words: The river road runs Highcairn, Upper Reach, Millbridge, Salt"
+    "who": "Smith",
+    "text": "Smith: marsh_forge has no keeper line to its keeper (Ralph)"
    }
   ],
   "warn": [
@@ -896,6 +476,33 @@
     },
     "second_hands": []
    },
+   "Fisher": {
+    "livelihoods": [
+     "fisher"
+    ],
+    "experts": {
+     "traps_and_runs": "Nicholas"
+    },
+    "bands": {
+     "Nicholas": "expert",
+     "Isolda": "capable",
+     "Joan": "broad"
+    },
+    "apprentices": {},
+    "keepers": {
+     "field:Upper Reach_1": "Nicholas",
+     "fisher_weir": "Nicholas"
+    },
+    "holds": {
+     "weir": [
+      "fisher_weir"
+     ],
+     "fields": [
+      "field:Upper Reach_1"
+     ]
+    },
+    "second_hands": []
+   },
    "Forester": {
     "livelihoods": [
      "woodsman",
@@ -1038,47 +645,20 @@
      "Juliana",
      "Stephen"
     ]
-   },
-   "Weir": {
-    "livelihoods": [
-     "fisher"
-    ],
-    "experts": {
-     "traps_and_runs": "Nicholas"
-    },
-    "bands": {
-     "Nicholas": "expert",
-     "Isolda": "capable",
-     "Joan": "broad"
-    },
-    "apprentices": {},
-    "keepers": {
-     "field:Upper Reach_1": "Nicholas",
-     "weir_weir": "Nicholas"
-    },
-    "holds": {
-     "weir": [
-      "weir_weir"
-     ],
-     "fields": [
-      "field:Upper Reach_1"
-     ]
-    },
-    "second_hands": []
    }
   },
   "people": {},
   "skipped": [
    "Farmer: Margery raised to capable to keep the fields (u11 \u00a72.3)",
+   "Fisher: Isolda raised to capable to keep the fields (u11 \u00a72.3)",
+   "Fisher: fields field:Upper Reach_1 kept by Nicholas, its only able hand",
+   "Fisher: weir fisher_weir kept by Nicholas, its only able hand",
    "Forester: Avice raised to capable to keep the smokehouse (u11 \u00a72.3)",
    "Forester: smokehouse forester_smokehouse kept by Gilbert, its only able hand",
    "Hayward: Sabina raised to capable to keep the herd (u11 \u00a72.3)",
    "Miller: Emma raised to capable to keep the oven (u11 \u00a72.3)",
    "Strand: Juliana raised to capable to keep the fields (u11 \u00a72.3)",
-   "Strand: fields field:Saltmouth_1 kept by Stephen, its only able hand",
-   "Weir: Isolda raised to capable to keep the fields (u11 \u00a72.3)",
-   "Weir: fields field:Upper Reach_1 kept by Nicholas, its only able hand",
-   "Weir: weir weir_weir kept by Nicholas, its only able hand"
+   "Strand: fields field:Saltmouth_1 kept by Stephen, its only able hand"
   ],
   "refused": [],
   "capital": {},
@@ -1130,9 +710,9 @@
      "PE1",
      "BU1",
      "BU2",
+     "NV-fisher:Fisher",
      "NV-woodsman:Forester",
-     "NB-smith:Smith",
-     "NV-fisher:Weir"
+     "NB-smith:Smith"
     ]
    },
    "Alice": {
@@ -1247,9 +827,9 @@
      "PE1",
      "SM1",
      "HL",
+     "NV-fisher:Fisher",
      "NV-woodsman:Forester",
-     "NB-builder:Mason",
-     "NV-fisher:Weir"
+     "NB-builder:Mason"
     ]
    },
    "Emma": {
@@ -1279,9 +859,9 @@
      "MI2",
      "MI3",
      "NB-farmer:Farmer",
+     "NV-fisher:Fisher",
      "NV-herder:Hayward",
-     "NV-fisher:Strand",
-     "NV-fisher:Weir"
+     "NV-fisher:Strand"
     ]
    },
    "Geoffrey": {
@@ -1311,9 +891,9 @@
      "MI1",
      "HL",
      "NB-farmer:Farmer",
+     "NV-fisher:Fisher",
      "NV-herder:Hayward",
-     "NV-fisher:Strand",
-     "NV-fisher:Weir"
+     "NV-fisher:Strand"
     ]
    },
    "Gilbert": {
@@ -1378,10 +958,10 @@
      "FA6",
      "FA7",
      "HL",
+     "NV-fisher:Fisher",
      "NV-herder:Hayward",
      "NB-miller:Miller",
-     "NV-fisher:Strand",
-     "NV-fisher:Weir"
+     "NV-fisher:Strand"
     ]
    },
    "Hugh": {
@@ -1687,9 +1267,9 @@
      "BU2",
      "BU7",
      "BU8",
+     "NV-fisher:Fisher",
      "NV-woodsman:Forester",
-     "NB-smith:Smith",
-     "NV-fisher:Weir"
+     "NB-smith:Smith"
     ]
    },
    "Piers": {
@@ -1732,9 +1312,9 @@
      "SM1",
      "SM3",
      "SM4",
+     "NV-fisher:Fisher",
      "NV-woodsman:Forester",
-     "NB-builder:Mason",
-     "NV-fisher:Weir"
+     "NB-builder:Mason"
     ]
    },
    "Roger": {
