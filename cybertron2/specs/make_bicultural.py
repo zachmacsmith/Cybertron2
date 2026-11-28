@@ -36,12 +36,12 @@ MM.SIBLINGS[KEY] = [("Edith", "Hugh"), ("Osbert", "Lettice"), ("Avice", "Benet")
 MM.SKILLS[KEY] = {
     "Smiths": {"livelihoods": ["smith"], "experts": ["smelting", "mining_and_charcoal"]},
     "Masons": {"livelihoods": ["builder"], "experts": ["mason"]},
-    "Woodmen": {"livelihoods": ["woodsman", "hunter"], "experts": ["charcoal", "stalking"]},
+    "Woodmen": {"livelihoods": ["woodsman", "hunter"], "experts": ["charcoal"]},              # stalking seeded by name (CRAFTS)
     "Reach": {"livelihoods": ["fisher"], "experts": ["traps_and_runs", "keeping"]},
     "Millers": {"livelihoods": ["miller"], "experts": ["the_mill", "the_oven"]},
     "Farmers": {"livelihoods": ["farmer"], "experts": ["ploughman", "seed_and_harvest"]},
     "Herders": {"livelihoods": ["herder"], "experts": ["dairy", "stock"]},
-    "Mouth": {"livelihoods": ["fisher", "cord and nets"], "experts": ["nets", "flax_and_linen"]},
+    "Mouth": {"livelihoods": ["fisher", "cord and nets"], "experts": ["weir_and_nets", "hand_rod_dressing"]},   # flax by name
 }
 MM.FOOD.update({"Woodmen": "dried meat", "Herders": "cheese", "Reach": "smoked fish", "Mouth": "smoked fish"})
 MM.WEIR[KEY] = {"household": "Reach", "home": "Upper Reach", "sections": ["wattle"], "knows": "capable"}
