@@ -1,6 +1,6 @@
 """Food held in the whole world by day, for the monoculture arms' 5.5 models (W-204): at each day's dawn checkpoint (run.db), the food
 value (data.ITEMS 'food' a kg: what a person eats a night is about 1) of every edible good in every container in the world (house
-and building stores, people's hands, goods at doors and on the ground), summed. One line a model, a panel a world.
+and building stores, people's hands, goods at doors and on the ground), summed; carcasses (a dead beast where it fell) left out. One line a model, a panel a world.
 
     python3 docs/review/39_monoculture/mono_food.py [/home/user/mono1]
 """
@@ -38,6 +38,8 @@ def series(run):
         w = json.loads(zlib.decompress(z))["world"]
         tot = 0.0
         for c in (w.get("containers") or {}).values():
+            if c.get("kind") == "carcass":                                  # a dead beast lying where it fell is no one's store:
+                continue                                                     # Haiku's Fallowmere herd dying after its keepers (28 Nov)
             for item, q in (c.get("goods") or {}).items():
                 tot += FOOD.get(item, 0.0) * float(q or 0)
         xs.append(day)
@@ -76,7 +78,7 @@ def main(root="/home/user/mono1", out=os.path.join(HERE, "mono_food_55.png")):
         for s in ("left", "bottom"):
             ax.spines[s].set_color("#bbb")
         ax.tick_params(labelsize=7.5, colors="#555")
-    axes[0].set_ylabel("food held, in nights' meals (all stores and hands)", fontsize=8)
+    axes[0].set_ylabel("food held, in nights' meals (all stores and hands; carcasses left out)", fontsize=8)
     fig.legend(*axes[0].get_legend_handles_labels(), loc="upper right", frameon=False, fontsize=8, ncol=3)
     fig.suptitle("Monoculture arms: all the food in the world by day (the 5.5 models)", x=0.01, ha="left", fontsize=11)
     fig.tight_layout(rect=(0, 0, 1, 0.92))
