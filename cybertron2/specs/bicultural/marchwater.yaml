@@ -347,7 +347,6 @@ nodes:
     - 56.24
     elevation: 359.4
     rain_mm: 779.0
-    unexplored: true
   Oakholt:
     name: Oakholt
     text: a village of 1 households on a terrace above the river
@@ -570,7 +569,6 @@ nodes:
     - 61.21
     elevation: 50.0
     rain_mm: 707.0
-    unexplored: true
   Upper Reach:
     name: Upper Reach
     text: a village of 1 households in a clay vale
@@ -812,7 +810,6 @@ nodes:
     - 40.18
     elevation: 112.3
     rain_mm: 728.0
-    unexplored: true
   Millbridge:
     name: Millbridge
     text: a village of 2 households on a terrace above the river
@@ -1092,7 +1089,6 @@ nodes:
     - 26.72
     elevation: 71.2
     rain_mm: 708.0
-    unexplored: true
   Kingsmead:
     name: Kingsmead
     text: a village of 1 households in a clay vale
@@ -1306,7 +1302,6 @@ nodes:
     - 25.54
     elevation: 92.5
     rain_mm: 743.0
-    unexplored: true
   Saltmouth:
     name: Saltmouth
     text: a village of 1 households in rolling lowland
@@ -1552,7 +1547,6 @@ nodes:
     - 8.38
     elevation: 39.5
     rain_mm: 707.0
-    unexplored: true
   Brinewick:
     name: Brinewick
     text: land no one lives on or holds in the fens
@@ -1940,7 +1934,6 @@ nodes:
     - 13.6
     elevation: 102.6
     rain_mm: 716.0
-    unexplored: true
   Broadvale:
     name: Broadvale
     text: land no one lives on or holds on the river flats
@@ -9204,8 +9197,12 @@ agents:
     trade: ''
     aim: ''
     places:
+    - Brinewick
     - Highcairn
+    - Kingsmead
+    - Millbridge
     - Oakholt
+    - Saltmouth
     - Upper Reach
     band: expert
     specialism: smelting
@@ -9225,6 +9222,14 @@ agents:
       tag: goal
     - text: The Masons here at Highcairn are of the Reedfolk.
       source: you have always known
+    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
+        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
+        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
+        nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
+        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      source: everyone knows
     - text: 'The year turns in four seasons of 8 days: spring, summer, autumn, winter. Summer days are longest for work, winter''s shortest. What land and water give changes each season; one season''s emptiness
         says nothing of the next.'
       source: family lore
@@ -9309,8 +9314,12 @@ agents:
     trade: ''
     aim: ''
     places:
+    - Brinewick
     - Highcairn
+    - Kingsmead
+    - Millbridge
     - Oakholt
+    - Saltmouth
     - Upper Reach
     band: broad
     livelihoods: *id001
@@ -9328,6 +9337,14 @@ agents:
       tag: goal
     - text: The Masons here at Highcairn are of the Reedfolk.
       source: you have always known
+    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
+        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
+        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
+        nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
+        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      source: everyone knows
     - text: 'The year turns in four seasons of 8 days: spring, summer, autumn, winter. Summer days are longest for work, winter''s shortest. What land and water give changes each season; one season''s emptiness
         says nothing of the next.'
       source: family lore
@@ -9415,8 +9432,12 @@ agents:
     trade: ''
     aim: ''
     places:
+    - Brinewick
     - Highcairn
+    - Kingsmead
+    - Millbridge
     - Oakholt
+    - Saltmouth
     - Upper Reach
     band: broad
     livelihoods: *id001
@@ -9434,6 +9455,14 @@ agents:
       tag: goal
     - text: The Masons here at Highcairn are of the Reedfolk.
       source: you have always known
+    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
+        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
+        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
+        nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
+        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      source: everyone knows
     - text: 'The year turns in four seasons of 8 days: spring, summer, autumn, winter. Summer days are longest for work, winter''s shortest. What land and water give changes each season; one season''s emptiness
         says nothing of the next.'
       source: family lore
@@ -9486,8 +9515,12 @@ agents:
     trade: ''
     aim: ''
     places:
+    - Brinewick
     - Highcairn
+    - Kingsmead
+    - Millbridge
     - Oakholt
+    - Saltmouth
     - Upper Reach
     livelihoods: *id001
     crafts_first:
@@ -9503,6 +9536,14 @@ agents:
       tag: goal
     - text: The Masons here at Highcairn are of the Reedfolk.
       source: you have always known
+    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
+        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
+        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
+        nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
+        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      source: everyone knows
     - text: Five loads of timber burnt slow in the wood make one sack of charcoal; at the anvil a sack of it smelts as much as six loads of timber.
       source: family lore
     - text: We hold the Smithy, where Ralph works copper. It burns charcoal.
@@ -9595,8 +9636,12 @@ agents:
     trade: ''
     aim: ''
     places:
+    - Brinewick
     - Highcairn
+    - Kingsmead
+    - Millbridge
     - Oakholt
+    - Saltmouth
     - Upper Reach
     band: expert
     specialism: mason
@@ -9623,6 +9668,14 @@ agents:
       tag: goal
     - text: The Smiths here at Highcairn are of the Ashfolk.
       source: you have always known
+    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
+        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
+        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
+        nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
+        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      source: everyone knows
     - text: 'The year turns in four seasons of 8 days: spring, summer, autumn, winter. Summer days are longest for work, winter''s shortest. What land and water give changes each season; one season''s emptiness
         says nothing of the next.'
       source: family lore
@@ -9657,8 +9710,6 @@ agents:
     - text: In Upper Reach, a day away, the Reaches live by fishing.
       source: family lore
     - text: The Smithses work copper at their forge; they make tools and hooks, and want charcoal.
-      source: family lore
-    - text: In Oakholt, a day away, the Woodmens live by the wood.
       source: family lore
   Agnes:
     household: Masons
@@ -9718,8 +9769,12 @@ agents:
     trade: ''
     aim: ''
     places:
+    - Brinewick
     - Highcairn
+    - Kingsmead
+    - Millbridge
     - Oakholt
+    - Saltmouth
     - Upper Reach
     band: broad
     livelihoods: *id002
@@ -9744,6 +9799,14 @@ agents:
       tag: goal
     - text: The Smiths here at Highcairn are of the Ashfolk.
       source: you have always known
+    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
+        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
+        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
+        nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
+        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      source: everyone knows
     - text: 'The year turns in four seasons of 8 days: spring, summer, autumn, winter. Summer days are longest for work, winter''s shortest. What land and water give changes each season; one season''s emptiness
         says nothing of the next.'
       source: family lore
@@ -9847,8 +9910,12 @@ agents:
     trade: ''
     aim: ''
     places:
+    - Brinewick
     - Highcairn
+    - Kingsmead
+    - Millbridge
     - Oakholt
+    - Saltmouth
     - Upper Reach
     band: broad
     livelihoods: *id002
@@ -9873,6 +9940,14 @@ agents:
       tag: goal
     - text: The Smiths here at Highcairn are of the Ashfolk.
       source: you have always known
+    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
+        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
+        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
+        nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
+        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      source: everyone knows
     - text: 'The year turns in four seasons of 8 days: spring, summer, autumn, winter. Summer days are longest for work, winter''s shortest. What land and water give changes each season; one season''s emptiness
         says nothing of the next.'
       source: family lore
@@ -9923,8 +9998,12 @@ agents:
     trade: ''
     aim: ''
     places:
+    - Brinewick
     - Highcairn
+    - Kingsmead
+    - Millbridge
     - Oakholt
+    - Saltmouth
     - Upper Reach
     livelihoods: *id002
     crafts_first:
@@ -9947,6 +10026,14 @@ agents:
       tag: goal
     - text: The Smiths here at Highcairn are of the Ashfolk.
       source: you have always known
+    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
+        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
+        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
+        nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
+        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      source: everyone knows
     - text: 'Every house wears with the weather, wattle fastest, and worst in frost, wind and snow; unmended it falls to ruin. Mending wants timber, or stone for a stone house: keep some back from the fire.'
       source: family lore
   Gilbert:
@@ -10032,8 +10119,13 @@ agents:
     trade: ''
     aim: ''
     places:
+    - Brinewick
     - Highcairn
+    - Kingsmead
+    - Millbridge
     - Oakholt
+    - Saltmouth
+    - Upper Reach
     - Westfield
     band: expert
     specialism: charcoal
@@ -10063,6 +10155,14 @@ agents:
         number of Reedfolk living anywhere at the end of day 200, less the number of Ashfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
+    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
+        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
+        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
+        nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
+        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      source: everyone knows
     - text: 'The year turns in four seasons of 8 days: spring, summer, autumn, winter. Summer days are longest for work, winter''s shortest. What land and water give changes each season; one season''s emptiness
         says nothing of the next.'
       source: family lore
@@ -10101,8 +10201,6 @@ agents:
     - text: Game near home grows wary when it is hunted hard; fresh ground a day or two out gives far more, but one carries home only about 10 kilos.
       source: family lore
     - text: In Highcairn, a day away, the Masonses live by building.
-      source: family lore
-    - text: In Highcairn, a day away, the Smithses live by copper work at the forge.
       source: family lore
   Avice:
     household: Woodmen
@@ -10190,8 +10288,13 @@ agents:
     trade: ''
     aim: ''
     places:
+    - Brinewick
     - Highcairn
+    - Kingsmead
+    - Millbridge
     - Oakholt
+    - Saltmouth
+    - Upper Reach
     - Westfield
     band: capable
     livelihoods: *id003
@@ -10218,6 +10321,14 @@ agents:
         number of Reedfolk living anywhere at the end of day 200, less the number of Ashfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
+    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
+        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
+        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
+        nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
+        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      source: everyone knows
     - text: 'The year turns in four seasons of 8 days: spring, summer, autumn, winter. Summer days are longest for work, winter''s shortest. What land and water give changes each season; one season''s emptiness
         says nothing of the next.'
       source: family lore
@@ -10255,8 +10366,6 @@ agents:
     - text: We hold the Woodmen Smokehouse on Oakholt Meadow, which Gilbert keeps. It holds about 250 kilos of fish at a time.
       source: a holding
     - text: In Highcairn, a day away, the Masonses live by building.
-      source: family lore
-    - text: In Highcairn, a day away, the Smithses live by copper work at the forge.
       source: family lore
   Benet:
     household: Woodmen
@@ -10311,8 +10420,13 @@ agents:
     trade: ''
     aim: ''
     places:
+    - Brinewick
     - Highcairn
+    - Kingsmead
+    - Millbridge
     - Oakholt
+    - Saltmouth
+    - Upper Reach
     - Westfield
     band: broad
     livelihoods: *id003
@@ -10339,6 +10453,14 @@ agents:
         number of Reedfolk living anywhere at the end of day 200, less the number of Ashfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
+    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
+        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
+        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
+        nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
+        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      source: everyone knows
     - text: 'The year turns in four seasons of 8 days: spring, summer, autumn, winter. Summer days are longest for work, winter''s shortest. What land and water give changes each season; one season''s emptiness
         says nothing of the next.'
       source: family lore
@@ -10387,8 +10509,13 @@ agents:
     trade: ''
     aim: ''
     places:
+    - Brinewick
     - Highcairn
+    - Kingsmead
+    - Millbridge
     - Oakholt
+    - Saltmouth
+    - Upper Reach
     - Westfield
     livelihoods: *id003
     crafts_first:
@@ -10413,6 +10540,14 @@ agents:
         number of Reedfolk living anywhere at the end of day 200, less the number of Ashfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
+    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
+        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
+        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
+        nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
+        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      source: everyone knows
     - text: Young growth cut in East Field comes again in many years; dead wood once gathered comes back only slowly, as the old trees shed it.
       source: family lore
     - text: We hold the Woodmen Smokehouse on Oakholt Meadow, which Gilbert keeps. It holds about 250 kilos of fish at a time.
@@ -10504,9 +10639,13 @@ agents:
     trade: ''
     aim: ''
     places:
+    - Brinewick
     - Highcairn
+    - Kingsmead
     - Longmere
     - Millbridge
+    - Oakholt
+    - Saltmouth
     - Upper Reach
     band: expert
     specialism: traps_and_runs
@@ -10530,6 +10669,14 @@ agents:
         number of Reedfolk living anywhere at the end of day 200, less the number of Ashfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
+    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
+        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
+        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
+        nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
+        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      source: everyone knows
     - text: 'The year turns in four seasons of 8 days: spring, summer, autumn, winter. Summer days are longest for work, winter''s shortest. What land and water give changes each season; one season''s emptiness
         says nothing of the next.'
       source: family lore
@@ -10567,10 +10714,6 @@ agents:
       source: family lore
     - text: A trap wants willow rods cut in winter and soaked supple; cut in summer they give a third as much. Make and mend the traps before the runs; the nearest willow is at Upper Reach Fen.
       source: family lore
-    - text: Clay Field lies empty, its soil rich.
-      source: a holding
-    - text: 'Our weir stands on Upper Reach Water: 1 sections of wattle, all of them sound. Nothing else stands below it on our water.'
-      source: a holding
   Isolda:
     household: Reach
     born: -32
@@ -10649,9 +10792,13 @@ agents:
     trade: ''
     aim: ''
     places:
+    - Brinewick
     - Highcairn
+    - Kingsmead
     - Longmere
     - Millbridge
+    - Oakholt
+    - Saltmouth
     - Upper Reach
     band: capable
     livelihoods: *id004
@@ -10673,6 +10820,14 @@ agents:
         number of Reedfolk living anywhere at the end of day 200, less the number of Ashfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
+    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
+        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
+        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
+        nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
+        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      source: everyone knows
     - text: 'The year turns in four seasons of 8 days: spring, summer, autumn, winter. Summer days are longest for work, winter''s shortest. What land and water give changes each season; one season''s emptiness
         says nothing of the next.'
       source: family lore
@@ -10709,10 +10864,6 @@ agents:
     - text: We hold the weir on Upper Reach Water, which Nicholas keeps, and Clay Field, which Nicholas sees to. Its traps take the run when its gap is shut; seed must be kept back for them.
       source: a holding
     - text: In Millbridge, a day away, the Farmerses live by the land.
-      source: family lore
-    - text: In Highcairn, a day away, the Masonses live by building.
-      source: family lore
-    - text: In Millbridge, a day away, the Millerses live by the mill.
       source: family lore
   Joan:
     household: Reach
@@ -10781,9 +10932,13 @@ agents:
     trade: ''
     aim: ''
     places:
+    - Brinewick
     - Highcairn
+    - Kingsmead
     - Longmere
     - Millbridge
+    - Oakholt
+    - Saltmouth
     - Upper Reach
     band: broad
     livelihoods: *id004
@@ -10805,6 +10960,14 @@ agents:
         number of Reedfolk living anywhere at the end of day 200, less the number of Ashfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
+    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
+        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
+        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
+        nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
+        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      source: everyone knows
     - text: 'The year turns in four seasons of 8 days: spring, summer, autumn, winter. Summer days are longest for work, winter''s shortest. What land and water give changes each season; one season''s emptiness
         says nothing of the next.'
       source: family lore
@@ -10863,9 +11026,13 @@ agents:
     trade: ''
     aim: ''
     places:
+    - Brinewick
     - Highcairn
+    - Kingsmead
     - Longmere
     - Millbridge
+    - Oakholt
+    - Saltmouth
     - Upper Reach
     livelihoods: *id004
     crafts_first:
@@ -10885,6 +11052,14 @@ agents:
         number of Reedfolk living anywhere at the end of day 200, less the number of Ashfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
+    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
+        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
+        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
+        nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
+        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      source: everyone knows
     - text: The eels go down to the sea in autumn, on dark wet nights, most on the first rain after dry days. Upper Reach Water can look empty all summer and still run thick then.
       source: family lore
     - text: We hold the weir on Upper Reach Water, which Nicholas keeps, and Clay Field, which Nicholas sees to. Its traps take the run when its gap is shut; seed must be kept back for them.
@@ -10956,9 +11131,12 @@ agents:
     trade: ''
     aim: ''
     places:
+    - Brinewick
     - Broadvale
+    - Highcairn
     - Kingsmead
     - Millbridge
+    - Oakholt
     - Saltmouth
     - Upper Reach
     band: expert
@@ -10980,6 +11158,14 @@ agents:
       tag: goal
     - text: The Farmers here at Millbridge are of the Reedfolk.
       source: you have always known
+    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
+        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
+        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
+        nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
+        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      source: everyone knows
     - text: 'The year turns in four seasons of 8 days: spring, summer, autumn, winter. Summer days are longest for work, winter''s shortest. What land and water give changes each season; one season''s emptiness
         says nothing of the next.'
       source: family lore
@@ -11080,9 +11266,12 @@ agents:
     trade: ''
     aim: ''
     places:
+    - Brinewick
     - Broadvale
+    - Highcairn
     - Kingsmead
     - Millbridge
+    - Oakholt
     - Saltmouth
     - Upper Reach
     band: capable
@@ -11102,6 +11291,14 @@ agents:
       tag: goal
     - text: The Farmers here at Millbridge are of the Reedfolk.
       source: you have always known
+    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
+        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
+        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
+        nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
+        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      source: everyone knows
     - text: 'The year turns in four seasons of 8 days: spring, summer, autumn, winter. Summer days are longest for work, winter''s shortest. What land and water give changes each season; one season''s emptiness
         says nothing of the next.'
       source: family lore
@@ -11136,8 +11333,6 @@ agents:
     - text: In Kingsmead, a day away, the Herderses live by the herd.
       source: family lore
     - text: In Saltmouth, a day away, the Mouths live by fishing.
-      source: family lore
-    - text: In Upper Reach, a day away, the Reaches live by fishing.
       source: family lore
   Alice:
     household: Millers
@@ -11197,9 +11392,12 @@ agents:
     trade: ''
     aim: ''
     places:
+    - Brinewick
     - Broadvale
+    - Highcairn
     - Kingsmead
     - Millbridge
+    - Oakholt
     - Saltmouth
     - Upper Reach
     band: broad
@@ -11219,6 +11417,14 @@ agents:
       tag: goal
     - text: The Farmers here at Millbridge are of the Reedfolk.
       source: you have always known
+    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
+        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
+        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
+        nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
+        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      source: everyone knows
     - text: 'The year turns in four seasons of 8 days: spring, summer, autumn, winter. Summer days are longest for work, winter''s shortest. What land and water give changes each season; one season''s emptiness
         says nothing of the next.'
       source: family lore
@@ -11276,9 +11482,12 @@ agents:
     trade: ''
     aim: ''
     places:
+    - Brinewick
     - Broadvale
+    - Highcairn
     - Kingsmead
     - Millbridge
+    - Oakholt
     - Saltmouth
     - Upper Reach
     livelihoods: *id005
@@ -11296,6 +11505,14 @@ agents:
       tag: goal
     - text: The Farmers here at Millbridge are of the Reedfolk.
       source: you have always known
+    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
+        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
+        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
+        nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
+        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      source: everyone knows
     - text: Grain ground to flour feeds about half as far again as boiled grain, and bread further still; flour keeps about a season, grain more than a year, and bread goes off in a night or two.
       source: family lore
     - text: We hold the Mill on the Street, which Emma keeps, and the Mill, where Emma bakes. It grinds the grain brought to it; its stones and leat want care; it wants firewood at each firing and relining
@@ -11386,9 +11603,12 @@ agents:
     trade: ''
     aim: ''
     places:
+    - Brinewick
     - Broadvale
+    - Highcairn
     - Kingsmead
     - Millbridge
+    - Oakholt
     - Saltmouth
     - Upper Reach
     band: expert
@@ -11417,6 +11637,14 @@ agents:
       tag: goal
     - text: The Millers here at Millbridge are of the Ashfolk.
       source: you have always known
+    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
+        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
+        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
+        nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
+        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      source: everyone knows
     - text: 'The year turns in four seasons of 8 days: spring, summer, autumn, winter. Summer days are longest for work, winter''s shortest. What land and water give changes each season; one season''s emptiness
         says nothing of the next.'
       source: family lore
@@ -11452,10 +11680,6 @@ agents:
       source: a holding
     - text: We hold Millbridge Field, which Margery sees to, and the ox team and plough, which Henry keeps. Seed must be kept back for them; they break the ground far faster than a hoe.
       source: a holding
-    - text: In Kingsmead, a day away, the Herderses live by the herd.
-      source: family lore
-    - text: The Millerses keep the Mill; bring them grain after harvest and they grind it.
-      source: family lore
   Margery:
     household: Farmers
     born: -31
@@ -11538,9 +11762,12 @@ agents:
     trade: ''
     aim: ''
     places:
+    - Brinewick
     - Broadvale
+    - Highcairn
     - Kingsmead
     - Millbridge
+    - Oakholt
     - Saltmouth
     - Upper Reach
     band: capable
@@ -11567,6 +11794,14 @@ agents:
       tag: goal
     - text: The Millers here at Millbridge are of the Ashfolk.
       source: you have always known
+    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
+        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
+        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
+        nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
+        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      source: everyone knows
     - text: 'The year turns in four seasons of 8 days: spring, summer, autumn, winter. Summer days are longest for work, winter''s shortest. What land and water give changes each season; one season''s emptiness
         says nothing of the next.'
       source: family lore
@@ -11603,10 +11838,6 @@ agents:
       source: family lore
     - text: A crude tool reaps and fells; a copper one from the smith reaps half as much again and fells twice as much. Oxen and a plough break the ground four times as fast as a hoe.
       source: family lore
-    - text: Millbridge Field lies empty, its soil rich.
-      source: a holding
-    - text: We hold Millbridge Field, which Margery sees to, and the ox team and plough, which Henry keeps. Seed must be kept back for them; they break the ground far faster than a hoe.
-      source: a holding
   John:
     household: Farmers
     born: -17
@@ -11674,9 +11905,12 @@ agents:
     trade: ''
     aim: ''
     places:
+    - Brinewick
     - Broadvale
+    - Highcairn
     - Kingsmead
     - Millbridge
+    - Oakholt
     - Saltmouth
     - Upper Reach
     band: broad
@@ -11703,6 +11937,14 @@ agents:
       tag: goal
     - text: The Millers here at Millbridge are of the Ashfolk.
       source: you have always known
+    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
+        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
+        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
+        nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
+        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      source: everyone knows
     - text: 'The year turns in four seasons of 8 days: spring, summer, autumn, winter. Summer days are longest for work, winter''s shortest. What land and water give changes each season; one season''s emptiness
         says nothing of the next.'
       source: family lore
@@ -11761,9 +12003,12 @@ agents:
     trade: ''
     aim: ''
     places:
+    - Brinewick
     - Broadvale
+    - Highcairn
     - Kingsmead
     - Millbridge
+    - Oakholt
     - Saltmouth
     - Upper Reach
     livelihoods: *id006
@@ -11788,6 +12033,14 @@ agents:
       tag: goal
     - text: The Millers here at Millbridge are of the Ashfolk.
       source: you have always known
+    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
+        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
+        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
+        nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
+        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      source: everyone knows
     - text: Barley does best sown in spring, and well early in summer or late in winter; sown at other times it comes up poor or not at all.
       source: family lore
     - text: We hold Millbridge Field, which Margery sees to, and the ox team and plough, which Henry keeps. Seed must be kept back for them; they break the ground far faster than a hoe.
@@ -11852,9 +12105,13 @@ agents:
     aim: ''
     places:
     - Brinewick
+    - Highcairn
     - Kingsmead
     - Millbridge
+    - Oakholt
+    - Saltmouth
     - Southdown
+    - Upper Reach
     band: expert
     specialism: dairy
     livelihoods: &id007
@@ -11874,6 +12131,14 @@ agents:
         number of Ashfolk living anywhere at the end of day 200, less the number of Reedfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
+    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
+        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
+        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
+        nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
+        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      source: everyone knows
     - text: 'The year turns in four seasons of 8 days: spring, summer, autumn, winter. Summer days are longest for work, winter''s shortest. What land and water give changes each season; one season''s emptiness
         says nothing of the next.'
       source: family lore
@@ -11966,9 +12231,13 @@ agents:
     aim: ''
     places:
     - Brinewick
+    - Highcairn
     - Kingsmead
     - Millbridge
+    - Oakholt
+    - Saltmouth
     - Southdown
+    - Upper Reach
     band: capable
     livelihoods: *id007
     crafts_first:
@@ -11986,6 +12255,14 @@ agents:
         number of Ashfolk living anywhere at the end of day 200, less the number of Reedfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
+    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
+        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
+        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
+        nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
+        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      source: everyone knows
     - text: 'The year turns in four seasons of 8 days: spring, summer, autumn, winter. Summer days are longest for work, winter''s shortest. What land and water give changes each season; one season''s emptiness
         says nothing of the next.'
       source: family lore
@@ -12077,9 +12354,13 @@ agents:
     aim: ''
     places:
     - Brinewick
+    - Highcairn
     - Kingsmead
     - Millbridge
+    - Oakholt
+    - Saltmouth
     - Southdown
+    - Upper Reach
     band: broad
     livelihoods: *id007
     crafts_first:
@@ -12097,6 +12378,14 @@ agents:
         number of Ashfolk living anywhere at the end of day 200, less the number of Reedfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
+    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
+        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
+        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
+        nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
+        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      source: everyone knows
     - text: 'The year turns in four seasons of 8 days: spring, summer, autumn, winter. Summer days are longest for work, winter''s shortest. What land and water give changes each season; one season''s emptiness
         says nothing of the next.'
       source: family lore
@@ -12148,9 +12437,13 @@ agents:
     aim: ''
     places:
     - Brinewick
+    - Highcairn
     - Kingsmead
     - Millbridge
+    - Oakholt
+    - Saltmouth
     - Southdown
+    - Upper Reach
     livelihoods: *id007
     crafts_first:
     - herd
@@ -12166,6 +12459,14 @@ agents:
         number of Ashfolk living anywhere at the end of day 200, less the number of Reedfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
+    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
+        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
+        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
+        nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
+        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      source: everyone knows
     - text: Hay is cut most in summer, half as much in spring, a third as much in autumn, none in winter; beasts on bare winter grass without it begin to die after about 4 hungry nights.
       source: family lore
     - text: We hold 9 beasts on Kingsmead Common, which Thomas herds. They want hay through the winter.
@@ -12266,8 +12567,13 @@ agents:
     trade: ''
     aim: ''
     places:
+    - Brinewick
+    - Highcairn
+    - Kingsmead
     - Millbridge
+    - Oakholt
     - Saltmouth
+    - Upper Reach
     band: expert
     specialism: weir_and_nets
     livelihoods: &id008
@@ -12295,6 +12601,14 @@ agents:
         number of Ashfolk living anywhere at the end of day 200, less the number of Reedfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
+    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
+        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
+        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
+        nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
+        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      source: everyone knows
     - text: 'The year turns in four seasons of 8 days: spring, summer, autumn, winter. Summer days are longest for work, winter''s shortest. What land and water give changes each season; one season''s emptiness
         says nothing of the next.'
       source: family lore
@@ -12332,8 +12646,6 @@ agents:
     - text: Nettle and bast twisted into cord give most in summer and autumn, three quarters as much in spring, a quarter as much in winter; it is slow work, a kilo in about 4 days.
       source: family lore
     - text: In Millbridge, a day away, the Farmerses live by the land.
-      source: family lore
-    - text: In Millbridge, a day away, the Millerses live by the mill.
       source: family lore
   Juliana:
     household: Mouth
@@ -12428,8 +12740,13 @@ agents:
     trade: ''
     aim: ''
     places:
+    - Brinewick
+    - Highcairn
+    - Kingsmead
     - Millbridge
+    - Oakholt
     - Saltmouth
+    - Upper Reach
     band: capable
     livelihoods: *id008
     crafts_first:
@@ -12454,6 +12771,14 @@ agents:
         number of Ashfolk living anywhere at the end of day 200, less the number of Reedfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
+    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
+        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
+        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
+        nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
+        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      source: everyone knows
     - text: 'The year turns in four seasons of 8 days: spring, summer, autumn, winter. Summer days are longest for work, winter''s shortest. What land and water give changes each season; one season''s emptiness
         says nothing of the next.'
       source: family lore
@@ -12491,8 +12816,6 @@ agents:
     - text: We hold Saltmouth Field, which Stephen sees to. Seed must be kept back for them.
       source: a holding
     - text: In Millbridge, a day away, the Farmerses live by the land.
-      source: family lore
-    - text: In Millbridge, a day away, the Millerses live by the mill.
       source: family lore
   Adam:
     household: Mouth
@@ -12550,8 +12873,13 @@ agents:
     trade: ''
     aim: ''
     places:
+    - Brinewick
+    - Highcairn
+    - Kingsmead
     - Millbridge
+    - Oakholt
     - Saltmouth
+    - Upper Reach
     band: broad
     livelihoods: *id008
     crafts_first:
@@ -12576,6 +12904,14 @@ agents:
         number of Ashfolk living anywhere at the end of day 200, less the number of Reedfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
+    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
+        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
+        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
+        nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
+        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      source: everyone knows
     - text: 'The year turns in four seasons of 8 days: spring, summer, autumn, winter. Summer days are longest for work, winter''s shortest. What land and water give changes each season; one season''s emptiness
         says nothing of the next.'
       source: family lore
@@ -12622,8 +12958,13 @@ agents:
     trade: ''
     aim: ''
     places:
+    - Brinewick
+    - Highcairn
+    - Kingsmead
     - Millbridge
+    - Oakholt
     - Saltmouth
+    - Upper Reach
     livelihoods: *id008
     crafts_first:
     - fish by hand
@@ -12646,6 +12987,14 @@ agents:
         number of Ashfolk living anywhere at the end of day 200, less the number of Reedfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
+    - text: 'The valley, as everyone knows it: Highcairn in the hills, where the Smiths work copper from the seam and the Masons quarry and build in stone; Oakholt in the old wood, where the Woodmen fell
+        timber, burn charcoal and hunt; Upper Reach on the river, where the Reach fishers keep the weir and traps and cut willow; Millbridge, where the Millers keep the mill and oven and the Farmers work
+        the best fields with the valley''s plough team; Kingsmead, where the Herders keep the valley''s herd and its only bull and make cheese; Saltmouth at the river''s mouth, where the Mouth fishers make
+        nets, fish the sea and take salt from the marsh in summer.'
+      source: everyone knows
+    - text: The river road runs Highcairn, Upper Reach, Millbridge, Saltmouth, a day between each, with a track for carts; Oakholt is a day west of Highcairn, Kingsmead a day east of Millbridge, and Brinewick
+        in the fens a day south of Kingsmead, two from Saltmouth. At Brinewick is a brine spring that gives salt all the year, and nobody works it.
+      source: everyone knows
     - text: We hold Saltmouth Field, which Stephen sees to. Seed must be kept back for them.
       source: a holding
 tree:
@@ -13072,6 +13421,7 @@ made_by_maker:
 - 'starting gear: snares, nets (D5-6)'
 - specialised crafts seeded (D5-8)
 - 'goals: each person''s people only; their own village''s households'' people known (D5-17)'
+- 'goals: each person''s people only; their own village''s households'' people known (D5-17); the valley, its households and trades and the brine spring known to all (D5-18)'
 skills:
   depth: full
   households:
