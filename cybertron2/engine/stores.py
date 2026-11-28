@@ -78,7 +78,9 @@ TECHNIQUES = {
               "trade": "carpenter", "inputs": {"timber": 4}, "units": 2, "gives": {"chest": 1}, "tags": ["craft"]},
 }
 # vermin's sudden illness (u5 §6; G11): the adult's chance x (1 + `most` x min(1, rats a km2 / `rats`) x the household's exposure)
-ILLNESS = {"most": 2.0, "rats": 120.0}
+ILLNESS = {"most": 2.0, "rats": 1200.0}   # D5-15 (Zach, 28 Nov; Q-108): scaled to the worlds' own densities (290 to 430 a km2 at every
+                                          # home), x1.3 at a store's usual exposure, so keeping rats down matters; was 120 (x1.9 to x3
+                                          # everywhere from night 1); D2-149's base kept
 
 
 def register_items(items) -> None:
