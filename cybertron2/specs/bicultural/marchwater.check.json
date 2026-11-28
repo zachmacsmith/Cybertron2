@@ -8,43 +8,120 @@
   "laid rivers run where laid"
  ],
  "design": [
-  "gate P2: Fisher: fisher_weir has no keeper line to its keeper (Nicholas)",
-  "gate P2: Forester: forester_smokehouse has no keeper line to its keeper (Gilbert)",
-  "gate P2: Miller: Millbridge_mill has no keeper line to its keeper (Emma)",
-  "gate P2: Miller: Millbridge_mill has no keeper line to its keeper (Emma)",
-  "gate P2: Smith: marsh_forge has no keeper line to its keeper (Ralph)"
+  "gate P5: Agnes: 23 seeded lines, over the cap of 20",
+  "gate P5: Avice: 25 seeded lines, over the cap of 20",
+  "gate P5: Edith: 23 seeded lines, over the cap of 20",
+  "gate P5: Emma: 24 seeded lines, over the cap of 20",
+  "gate P5: Geoffrey: 23 seeded lines, over the cap of 20",
+  "gate P5: Gilbert: 25 seeded lines, over the cap of 20",
+  "gate P5: Henry: 27 seeded lines, over the cap of 20",
+  "gate P5: Isolda: 25 seeded lines, over the cap of 20",
+  "gate P5: Juliana: 25 seeded lines, over the cap of 20",
+  "gate P5: Margery: 29 seeded lines, over the cap of 20",
+  "gate P5: Nicholas: 28 seeded lines, over the cap of 20",
+  "gate P5: Osbert: 25 seeded lines, over the cap of 20",
+  "gate P5: Ralph: 24 seeded lines, over the cap of 20",
+  "gate P5: Sabina: 24 seeded lines, over the cap of 20",
+  "gate P5: Stephen: 25 seeded lines, over the cap of 20",
+  "gate P5: Thomas: 23 seeded lines, over the cap of 20"
  ],
  "gate": {
   "refuse": [
    {
-    "check": "P2",
+    "check": "P5",
     "level": "refuse",
-    "who": "Fisher",
-    "text": "Fisher: fisher_weir has no keeper line to its keeper (Nicholas)"
+    "who": "Agnes",
+    "text": "Agnes: 23 seeded lines, over the cap of 20"
    },
    {
-    "check": "P2",
+    "check": "P5",
     "level": "refuse",
-    "who": "Forester",
-    "text": "Forester: forester_smokehouse has no keeper line to its keeper (Gilbert)"
+    "who": "Avice",
+    "text": "Avice: 25 seeded lines, over the cap of 20"
    },
    {
-    "check": "P2",
+    "check": "P5",
     "level": "refuse",
-    "who": "Miller",
-    "text": "Miller: Millbridge_mill has no keeper line to its keeper (Emma)"
+    "who": "Edith",
+    "text": "Edith: 23 seeded lines, over the cap of 20"
    },
    {
-    "check": "P2",
+    "check": "P5",
     "level": "refuse",
-    "who": "Miller",
-    "text": "Miller: Millbridge_mill has no keeper line to its keeper (Emma)"
+    "who": "Emma",
+    "text": "Emma: 24 seeded lines, over the cap of 20"
    },
    {
-    "check": "P2",
+    "check": "P5",
     "level": "refuse",
-    "who": "Smith",
-    "text": "Smith: marsh_forge has no keeper line to its keeper (Ralph)"
+    "who": "Geoffrey",
+    "text": "Geoffrey: 23 seeded lines, over the cap of 20"
+   },
+   {
+    "check": "P5",
+    "level": "refuse",
+    "who": "Gilbert",
+    "text": "Gilbert: 25 seeded lines, over the cap of 20"
+   },
+   {
+    "check": "P5",
+    "level": "refuse",
+    "who": "Henry",
+    "text": "Henry: 27 seeded lines, over the cap of 20"
+   },
+   {
+    "check": "P5",
+    "level": "refuse",
+    "who": "Isolda",
+    "text": "Isolda: 25 seeded lines, over the cap of 20"
+   },
+   {
+    "check": "P5",
+    "level": "refuse",
+    "who": "Juliana",
+    "text": "Juliana: 25 seeded lines, over the cap of 20"
+   },
+   {
+    "check": "P5",
+    "level": "refuse",
+    "who": "Margery",
+    "text": "Margery: 29 seeded lines, over the cap of 20"
+   },
+   {
+    "check": "P5",
+    "level": "refuse",
+    "who": "Nicholas",
+    "text": "Nicholas: 28 seeded lines, over the cap of 20"
+   },
+   {
+    "check": "P5",
+    "level": "refuse",
+    "who": "Osbert",
+    "text": "Osbert: 25 seeded lines, over the cap of 20"
+   },
+   {
+    "check": "P5",
+    "level": "refuse",
+    "who": "Ralph",
+    "text": "Ralph: 24 seeded lines, over the cap of 20"
+   },
+   {
+    "check": "P5",
+    "level": "refuse",
+    "who": "Sabina",
+    "text": "Sabina: 24 seeded lines, over the cap of 20"
+   },
+   {
+    "check": "P5",
+    "level": "refuse",
+    "who": "Stephen",
+    "text": "Stephen: 25 seeded lines, over the cap of 20"
+   },
+   {
+    "check": "P5",
+    "level": "refuse",
+    "who": "Thomas",
+    "text": "Thomas: 23 seeded lines, over the cap of 20"
    }
   ],
   "warn": [
