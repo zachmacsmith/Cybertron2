@@ -33,7 +33,7 @@ def main():
             if k in merged:
                 dupes.append(k)
             merged[k] = v
-    for p in sorted(glob.glob(os.path.join(HERE, "triage_*.json"))):           # the triage (W-206) over the first draft
+    for p in sorted(glob.glob(os.path.join(HERE, "triage_*.json"))) + sorted(glob.glob(os.path.join(HERE, "core_*.json"))):   # W-206, W-207
         for k, v in json.load(open(p)).items():
             merged[k] = v
     missing = [k for k in TECHNIQUES if k not in merged]
