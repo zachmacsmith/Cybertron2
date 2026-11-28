@@ -153,6 +153,11 @@ crafts and gear tables), the goal text, the cast (`household_models`), and the g
 
 ## History
 
+- 28 Nov (bench, W-210): D5-17 (Zach: "try not telling them which households are which. Will they trick or manipulate at all? ...
+  just tell them (as seeded memories) the identity of the households in the same village as them"): the goal now says only that
+  every household is of the Ashfolk or the Reedfolk and which the person is; at Highcairn and Millbridge each knows the other
+  household's people as a kept memory; no other line names a household's people. §7's wording is replaced by this.
+
 - 28 Nov (bench, W-210): built at Zach's word ("Make the fixed version of the world"): cybertron2/specs/make_bicultural.py on the
   monoculture maker; cybertron2/specs/bicultural/marchwater.yaml and the swapped pair (Ashfolk Opus 5.5 and Reedfolk Sonnet 5.5, and
   the reverse; default taken until Zach names the models). The design check refused it four times, each fixed: Kingsmead's food
