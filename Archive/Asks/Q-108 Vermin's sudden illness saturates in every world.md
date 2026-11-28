@@ -1,13 +1,13 @@
 ---
 id: Q-108
 kind: ask
-state: open
-updated: "2026-11-25"
+state: closed
+updated: "2026-11-28"
 ---
 
 # Vermin's sudden illness saturates in every world (Q-108)
 
-*open · stable*
+*closed, by relayed (provisional) · stable*
 
 ## The question
 
@@ -17,6 +17,8 @@ updated: "2026-11-25"
 **Default:** left as it is (the rate the runs have used)
 
 **Default applies on:** 2026-11-27
+
+**Zach's answer:** 1. Yes. But not for this run just future runs.
 
 
 ## Linked
