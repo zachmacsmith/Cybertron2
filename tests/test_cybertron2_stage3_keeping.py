@@ -325,7 +325,7 @@ def test_vermins_illness_factor_by_rats_and_the_households_exposure(monkeypatch)
     w = world(VALLEY)
     name = "Odo"
     assert SR.illness(w, name) == 1.0                                          # no rats
-    monkeypatch.setattr(SR, "rats_at", lambda w_, node: 120.0)
+    monkeypatch.setattr(SR, "rats_at", lambda w_, node: float(SR.ILLNESS["rats"]))   # at the saturation (D5-15: 1200)
     monkeypatch.setattr(SR, "household_exposure", lambda w_, hh: 1.0)
     assert SR.illness(w, name) == pytest.approx(3.0)
     monkeypatch.setattr(SR, "household_exposure", lambda w_, hh: 0.2)
