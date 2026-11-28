@@ -17,8 +17,8 @@ sys.path.insert(0, os.path.abspath(os.path.join(HERE, "..", "..", "..", "..")))
 from cybertron2.engine.data import TECHNIQUES  # noqa: E402
 
 LIMITS = {"aware": 10, "rough": 25, "capable": 30, "known": 30}       # the first draft's (BRIEF.md): hard
-SOFT = {True: {"does": 18, "aware": 6, "rough": 12, "capable": 12, "known": 12},       # everyone knows (TRIAGE.md, W-206)
-        False: {"does": 25, "aware": 8, "rough": 18, "capable": 22, "known": 25}}      # niche
+SOFT = {True: {"aware": 6, "known": 18},                                     # everyone knows (TRIAGE.md, D5-12, W-206)
+        False: {"aware": 6, "rough": 15, "capable": 25, "known": 35}}                # niche (known to 45 for the complex crafts)
 LEVELS = ("aware", "rough", "capable", "known")
 
 
@@ -42,7 +42,8 @@ def main():
     for k, v in merged.items():
         if k not in TECHNIQUES or not v.get("shown", True):
             continue
-        for f in ("does", "aware", "rough"):
+        need = ("does", "aware", "rough") if "does" in v else ("aware", "known") if TECHNIQUES[k].get("basic") else LEVELS
+        for f in need:
             if not str(v.get(f) or "").strip():
                 problems.append(f"{k}: no {f}")
         for f, n in LIMITS.items():
@@ -56,7 +57,7 @@ def main():
             if "—" in str(v.get(f) or ""):
                 problems.append(f"{k}: em dash in {f}")
         old = TECHNIQUES[k].get("does")
-        if old and not v.get("does_is_new") and v.get("does") != old:
+        if "does" in v and old and not v.get("does_is_new") and v.get("does") != old:
             problems.append(f"{k}: existing does changed without does_is_new")
         for f in LEVELS:
             if re.search(r"\d", str(v.get(f) or "")):
