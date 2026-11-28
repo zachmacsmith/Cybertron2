@@ -60,6 +60,13 @@ Before adding or changing what people can sense in cybertron2 (signs, bundles, n
 what senses are for, what makes a good sign (grounded in state, worth acting on, a change not a standing fact, a bundle across
 senses, never an act or feeling the person did not choose), the checklist, and the measured evidence.
 
+## Crafts are written to a guide
+
+Before writing or changing what a person is told about a craft, technique, made thing or building (a TECHNIQUES row's
+description), read `docs/cybertron2/guides/crafts.md` (D5-12, D5-14): each description says why and when to reach for it, the need
+it answers and its edge over the alternative, plus only what doing it needs; one version for each familiarity, pointing more
+directly as it rises; no conditions, losses or consequences; ceilings, not targets.
+
 ## cybertron2: where design work goes
 
 Everything about cybertron2 (code, spec, proposals, notes) lives on `main` in this repository.
