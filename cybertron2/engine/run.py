@@ -160,6 +160,10 @@ def _week_stop(spec):
     used = wins.get("seven_day")
     if used is not None and used >= level:
         return f"the subscription's weekly window is {used:.0%} used (stop at {level:.0%})"
+    f = os.environ.get("CYBERTRON2_FIVE_STOP") or (spec.get("llm") or {}).get("five_stop")   # the 5-hour window, off unless set
+    five = wins.get("five_hour")                                                            # (Zach, 28 Nov: stop at 90%)
+    if f not in (None, "") and five is not None and five >= float(f):
+        return f"the subscription's 5-hour window is {five:.0%} used (stop at {float(f):.0%})"
     return None
 
 
