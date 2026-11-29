@@ -146,10 +146,19 @@ class Catalog:
         r = runs[rid]
         if r["source"] == "local":
             return Path(r["path"])
+        import shutil
         out = self.cache / "hub" / r["revision"][:12] / r["name"] / "run"
         if (out / "run.db").exists() and not imported(out):               # an import cut short: start it again
-            import shutil
             shutil.rmtree(out)
+        # the dataset's revision moves on whenever any run is published: a run whose journal is the same (the same manifest) is
+        # moved over from the revision it was imported at, not fetched and imported again
+        mine = out.parent / "manifest.json"
+        if not (out / "run.db").exists() and mine.exists():
+            for old in (self.cache / "hub").glob(f"*/{r['name']}/run"):
+                if old != out and (old / "run.db").exists() and imported(old) and (old.parent / "manifest.json").exists() \
+                        and (old.parent / "manifest.json").read_bytes() == mine.read_bytes():
+                    shutil.move(str(old), str(out))
+                    break
         if not (out / "run.db").exists():
             from huggingface_hub import snapshot_download
             from c2viz import touch as E
@@ -157,6 +166,9 @@ class Catalog:
                                       allow_patterns=[f"{self.folder}/{r['name']}/journal/*", f"{self.folder}/{r['name']}/manifest.json",
                                                       f"{self.folder}/{r['name']}/run.json"])
             E.import_run(Path(local) / self.folder / r["name"], out)
+        for old in (self.cache / "hub").glob(f"*/{r['name']}/run"):     # one import of a run is kept: the others are older
+            if old != out:
+                shutil.rmtree(old, ignore_errors=True)
         return out
 
 
