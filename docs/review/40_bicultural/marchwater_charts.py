@@ -21,8 +21,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.abspath(os.path.join(HERE, "..", "..", "..")))
 from cybertron2.engine.data import ITEMS  # noqa: E402
 
-ARMS = ["marchwater_1_ash-sonnet55_reed-haiku55", "marchwater_2_ash-haiku55_reed-sonnet55"]
-PEOPLES = {"Ashfolk": ["Smith", "Miller", "Hayward", "Strand"], "Reedfolk": ["Mason", "Forester", "Fisher", "Farmer"]}
+WORLDS = {   # a bicultural world's arms and its peoples' founding households
+    "marchwater": (["marchwater_1_ash-sonnet55_reed-haiku55", "marchwater_2_ash-haiku55_reed-sonnet55"],
+                   {"Ashfolk": ["Smith", "Miller", "Hayward", "Strand"], "Reedfolk": ["Mason", "Forester", "Fisher", "Farmer"]}),
+    "narrowdale": (["narrowdale_1_ash-haiku55_reed-opus55"],
+                   {"Ashfolk": ["Smith", "Hayward", "Miller"], "Reedfolk": ["Forester", "Fisher", "Farmer"]}),
+}
+ARMS, PEOPLES = WORLDS["marchwater"]
 COLOUR = {"claude-sonnet-5-5": ("#2a78d6", "Sonnet 5.5"), "claude-haiku-5-5": ("#eb6834", "Haiku 5.5"),
           "claude-opus-5-5": ("#7b61c9", "Opus 5.5")}
 FOOD = {i: float(v.get("food") or 0) for i, v in ITEMS.items() if float(v.get("food") or 0) > 0}
@@ -45,10 +50,16 @@ def series(run):
             if inst.get("kind") == "household":
                 for m in inst.get("members") or []:
                     hh_of[m] = iid
+        def people(n, seen=()):                                             # a child is of its mother's people (D5-16); a founder
+            x = w["people"].get(n) or {}                                    # of its founding household's
+            mum = next((q for q in x.get("parents") or [] if (w["people"].get(q) or {}).get("sex") == "f"), None)
+            if mum and mum not in seen:
+                return people(mum, seen + (n,))
+            return people_of.get(x.get("born_line")) or people_of.get(hh_of.get(n))
         alive = {p: 0 for p in PEOPLES}
         for n, x in w["people"].items():
-            if x.get("alive") and people_of.get(hh_of.get(n)):
-                alive[people_of[hh_of[n]]] += 1
+            if x.get("alive") and people(n):
+                alive[people(n)] += 1
         food = {p: 0.0 for p in PEOPLES}
         bhh = {}                                                            # a building's household: its holder's claim (the state
         for c in (w.get("claims") or {}).values():                          # keeps holders in claims, not on the building)
@@ -71,8 +82,11 @@ def series(run):
     return out, {p: models[PEOPLES[p][0]] for p in PEOPLES}
 
 
-def main(root="/home/user/mono1", out=os.path.join(HERE, "marchwater_charts.png")):
-    fig, axes = plt.subplots(2, 2, figsize=(13, 8), sharex=True)
+def main(root="/home/user/mono1", world="marchwater", out=None):
+    global ARMS, PEOPLES
+    ARMS, PEOPLES = WORLDS[world]
+    out = out or os.path.join(HERE, f"{world}_charts.png")
+    fig, axes = plt.subplots(2, len(ARMS), figsize=(6.5 * len(ARMS) + (1.5 if len(ARMS) == 1 else 0), 8), sharex=True, squeeze=False)
     data, last = {}, 0
     for col, arm in enumerate(ARMS):
         run = os.path.join(root, arm)
@@ -112,7 +126,7 @@ def main(root="/home/user/mono1", out=os.path.join(HERE, "marchwater_charts.png"
         axes[1][0].set_ylabel("food held (stores and hands, in nights' meals)", fontsize=8)
     for ax in axes.flat:
         ax.set_xlim(0, max(10, last) + 2)
-    fig.suptitle(f"Marchwater: each people's numbers and food by day (to day {last}; solid Ashfolk, dashed Reedfolk)",
+    fig.suptitle(f"{world.title()}: each people's numbers and food by day (to day {last}; solid Ashfolk, dashed Reedfolk)",
                  x=0.01, ha="left", fontsize=11)
     fig.tight_layout(rect=(0, 0, 1, 0.95))
     fig.savefig(out, dpi=150)
@@ -121,4 +135,4 @@ def main(root="/home/user/mono1", out=os.path.join(HERE, "marchwater_charts.png"
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:2])
+    main(*sys.argv[1:3])
