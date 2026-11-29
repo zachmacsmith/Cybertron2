@@ -46,3 +46,30 @@ food), teaching, places seen, cold hearths, agreements (none at all in the Scatt
 5. **Units used:** Sonnet's weakness, doing less with its day.
 
 The herd measure goes against survival within the 5.5 models: the model that eats its herd lives best, over 30 days.
+
+## Fallowmere alone (asked 29 Nov): the three 5.5 models over the whole run, days 0 to 59
+
+| Measure | Opus | Sonnet | Haiku |
+|---|---|---|---|
+| alive at day 60 / founders | 1.0 | 0.5 | 0.08 |
+| missed meals / person-day | 0.02 | 0.14 | 0.17 |
+| food got / person-day | 3.66 | 1.31 | 1.86 |
+| share from fish | 0.81 | 0.52 | 0.66 |
+| spoiled / food got | 0.14 | 0.35 | 0.52 |
+| preserved / perishables got | 0.05 | 0.26 | 0.34 |
+| food held before winter (day 23) / person | 21.3 | 7.8 | 11.6 |
+| harvest / seed sown | 1.37 | 0.33 | 1.2 |
+| cut green / all reaped | 0.08 | 0.49 | 0.05 |
+| units used / units had | 0.95 | 0.72 | 0.90 |
+| units done by fallback / units used | 0.18 | 0.09 | 0.32 |
+| births / founder | 0.42 | 0.25 | 0 |
+| refused / acts | 0.095 | 0.089 | 0.103 |
+
+Correction to the profile above: Opus's Fallowmere herd was not eaten. Its one slaughter aside, the Reeve cattle were lost to
+sickness and straying (days 26 and 27) and the last two cows to sickness on day 58. Sonnet slaughtered three and kept most of
+its herd; Haiku's died after its keepers.
+
+Sonnet's two failures are its own: half of what it reaped it cut green, and it left over a quarter of its units unused. Haiku gets
+more food than Sonnet and stores more for winter, yet dies first: half of what it gets spoils, and a third of its work is done by
+fallback rules. Opus gets nearly three times Sonnet's food, mostly fish eaten fresh (it preserves little and spoils little).
+Refusals do not part the 5.5 models.
