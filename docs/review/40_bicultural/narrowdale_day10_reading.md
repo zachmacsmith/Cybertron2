@@ -80,3 +80,22 @@ Paused at day 20 as asked; $46.95 for the 20 days; no errors.
   Foresters smoked them. Reed food rose 36 on the last night. The Ashfolk live on acorn meal, milk and the wild; the Haywards'
   cheese is nearly gone with no salt to make more (Thomas: "there is no salt to make more, so winter food must come from the
   woods"). Nobody has gone to Brinewick or Saltmouth. At 24 food for 14 people, the Ashfolk are a few nights from hunger.
+
+## The capital and the dependencies, days 0 to 19 (asked 29 Nov)
+
+- **Copper.** The Smiths (Ash, Haiku) mined 21 times and tried 21 smelts: 5 copper, 13 smelts failed with the ore spoilt (Edith knows
+  smelting roughly), the rest refused for want of ore in hand. The seam is down from 60 to 13.5 ore by day 19: about three
+  quarters of the valley's copper is gone for 5 copper and 2 copper tools. Both tools went to the Foresters (Reed), each for one
+  charcoal (charcoal is 5 timber; a tool is about 5 ore, a smelt's fuel and the copper).
+- **Charcoal.** The Foresters made 11; two went to the Smiths for the two tools.
+- **The mill.** Used once, day 0, the Millers' own 51 grain. The oven never.
+- **The plough team.** Only the Farmers (30 ploughings, 19 sowings turned under before the fix). Never lent.
+- **The herd and the bull.** 24 milkings, 2 calves born (young 2 to 4). One try at cheese, refused for no salt (day 0); none after.
+  The cats were never offered, though three Reed households asked the Millers and Smiths for one.
+- **Salt.** Nobody went to Brinewick or Saltmouth, and nobody built a pan.
+- **The weir and the eel run.** The Fishers tended traps and the weir 66 times and smoked 44.5 fish; the eel run fed the three
+  Reed households. The mill's hatches were never set.
+- **Stone.** Nobody quarried.
+- **Between households:** the Millers paid the Farmers 0.5 to 0.6 meat a time from the snares on their field (six times) and 3
+  green grain; the Fishers paid the Millers withies, rods and fish for bed and hearth, and gave the Farmers fish; the Haywards
+  stored about 100 hay in the Fisher Byre under the Fishers' grant. Teaching only within the Fishers.
