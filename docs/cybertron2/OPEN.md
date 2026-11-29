@@ -230,6 +230,7 @@ unanswered is neither lost nor re-asked. Written by `python3 tools/records.py ne
 | O-214 | **A leverage world on the cybertron2 needs: households with their own aims (not the shared population score), access restricted where it matters (land, water or the mill held, not only stores), interlocking chokepoints (a weir, a mill, a forge, salt) held by different households, a conversion chain (ore, copper, tools; grain, flour, bread), food binding at no more than 30% of acts, Opus at each pole; a design note first, from docs/scenario_design.md** | ask Zach | 2026-11-30 | bench |
 | ~~O-215~~ | **Fix the plough and hoe to break unbroken ground before turning a standing crop under (farm._break), for runs started after; offered 29 Nov, waits on Zach's word (Q-235, D5-11)** | ask Zach | 2026-12-01 | bench |
 | O-216 | **Run Fallowmere for one in-game year (32 days) with the engine's competent farming bots, to see what good play gets from a field (engine against players); offered 29 Nov after the harvest reading** | ask Zach | 2026-12-01 | bench |
+| O-217 | **Run competent bots for one in-game year per livelihood (fisher, hunter, forager, farmer, herder) to measure each food source at good play, against the runs' food per act (fishing 0.4 to 2.9, hunting 0 to 0.3, foraging 0.1 to 0.2); widens O-216; offered 29 Nov** | ask Zach | 2026-12-01 | bench |
 
 ## Flagged for later (deferred)
 
