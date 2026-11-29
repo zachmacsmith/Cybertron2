@@ -41,4 +41,4 @@ checkout the runs ran from. Within each world the three arms ran in lockstep, so
   resumes: the arrival view no longer counts the arriver as someone about the place (d72ac82b, one line of text). Haiku had it
   from day 30, Opus and Sonnet most likely from day 40. The Scattering arms also lack the kept-back meal line that Fallowmere's have.
 
-Both differ from the heads arms and the controls (29 Nov) by everything from D5-11 to D5-26, the plough fix (D5-24) the largest for food.
+Both differ from the heads arms and the controls (29 Nov) by every engine change made since, of which the plough fix (D5-24) is the largest for food.
