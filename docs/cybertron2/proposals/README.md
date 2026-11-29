@@ -469,3 +469,4 @@ Newest first. Ideas decided or rejected in conversation before 23 Oct are backfi
 | 22 Nov | a grammar of acting: few verbs, the thing as target, techniques as the how | exploration | [verb_grammar.md](verb_grammar.md) |
 | 28 Nov | a rule's floor holds even when its people starve; the hungry meal line names the rule | accepted: D6-1 (retrospective to ecc4efde) | [stable_engine_for_runs.md](stable_engine_for_runs.md) |
 | 28 Nov | each craft's description as one 'what it does' in a version for each familiarity, shown in place of the others | accepted in part: D5-12 | [craft_lines.md](craft_lines.md) |
+| 29 Nov | Narrowdale, the second bicultural world: a run-born child given its mother's goal, and played by its mother's model in a world of peoples | accepted in part: D5-22, D5-23 | [bicultural_world_2.md](bicultural_world_2.md) |

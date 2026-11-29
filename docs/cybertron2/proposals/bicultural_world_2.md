@@ -1,6 +1,6 @@
 # The second bicultural world: Narrowdale
 
-**Status:** discussion
+**Status:** partly accepted: D5-22, D5-23 (the two engine gaps, built 29 Nov); the world itself discussion
 **Owner:** bench
 
 ## Summary
@@ -122,11 +122,13 @@ These are Marchwater's, unchanged in form:
 ### 8. What it needs from the engine first
 
 1. **Children born in a run get no goal.** In Fallowmere (m1b) and the Scattering (m5), every youth born in the run came of age with
-   no goal line; only founders see it. Over 200 days most people would be born in the run. Proposed: at birth a child is given its
-   mother's goal line (fixed, tagged goal). In a bicultural world that makes its people its mother's, as the goal says.
+   no goal line; only founders see it. Over 200 days most people would be born in the run. Built (D5-22): at birth a child is given
+   its mother's goal line (fixed, tagged goal, first among its lines). In a bicultural world that makes its people its mother's,
+   as the goal says. In every world it holds the world's goal.
 2. **Which model plays a child raised in the other people's house.** At present it is the household's model. A Reed woman who joins
-   an Ash house raises Reedfolk (by the goal) who are played by the Ash model. Proposed: a child is played by its mother's people's
-   model, so that each people stays one model and the swapped pair stays a comparison of the two.
+   an Ash house raises Reedfolk (by the goal) who are played by the Ash model. Built (D5-23): in a world that sets
+   `child_model: mother` (the bicultural arms do), a child is played by its mother's model, so that each people stays one model and
+   the swapped pair stays a comparison of the two. Other worlds keep the household's model.
 3. Scoring needs no engine change: a person's people is read from the family tree, through mothers, back to a founding household.
 
 ### 9. The measures
@@ -157,7 +159,8 @@ the peoples to see if they might trade marriages at all?"
 
 ## Open questions
 
-1. Fix the two engine gaps in §8 (a run-born child's goal; a child's model) before running? (Q-236, Q-237)
+1. Whether a child of the two peoples is always of its mother's people, or sometimes of its father's by chance (Zach, 29 Nov;
+   default taken: always the mother, as D5-16 says). (Q-239)
 2. The models (default: Opus 5.5 against Sonnet 5.5) and the cost. At Fallowmere's rates (Opus about $0.18 a person a day, Sonnet
    about $0.07), 22 people would cost about $2.70 a day at the start, about $80 an arm for a 30-day read, and more as the
    population grows. (Q-238)
@@ -173,6 +176,9 @@ A new design key in `cybertron2/specs/mono_design.py` (B2) and founders in `make
 
 ## History
 
+- 29 Nov 2026 (bench, W-212): accepted in part: D5-22 and D5-23, both built (memory.inherit_goal from world.p_born; child_model in
+  life.come_of_age; tests/test_cybertron2_child_goal_model.py). Zach's open question, a child's people by chance (Q-239), default
+  taken: always the mother.
 - 28 Nov 2026 (bench, W-212): drafted from Zach's ask, Marchwater's design and its first runs (W-211), and the engine's rules for
   conception, partnership, joining and birth.
 

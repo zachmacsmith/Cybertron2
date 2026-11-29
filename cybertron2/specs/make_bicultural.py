@@ -226,6 +226,7 @@ def arm(world, model_ash, model_reed, tag):
     short = {m: m.replace("claude-", "").replace("-", "") for m in (model_ash, model_reed)}
     w["name"] = f"marchwater_{tag}_ash-{short[model_ash]}_reed-{short[model_reed]}"
     w["household_models"] = {h: (model_ash if PEOPLE[h] == "Ashfolk" else model_reed) for h in PEOPLE}
+    w["child_model"] = "mother"                                            # a child is played by its mother's people's model (D5-23)
     w["cast"] = {"head": model_ash, "middle": model_ash, "rest": model_reed, "youth": model_reed}   # unused: every household is named
     for a in w["agents"].values():
         if a["stage"] in ("youth", "adult", "elder"):

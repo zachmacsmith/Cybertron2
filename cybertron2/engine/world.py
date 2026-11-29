@@ -1009,6 +1009,8 @@ def p_born(w, mother, father=None):
     from cybertron2.engine.data import LIFE
     KN.seed(w, name, {"knows": {t: {"level": "known", "skill": LIFE["child_skill"]} for t in LIFE["children_work"]}})
     PC.seed(w, name, {})
+    from cybertron2.engine import memory as MEM
+    MEM.inherit_goal(w, name, mother)                                           # its mother's goal, kept for good (D5-22)
     w.s["mind"][name]["places"] = copy.deepcopy(w.s["mind"][mother]["places"])   # it grows up knowing the places its mother knows
     sib = [x for x, y in w.s["people"].items() if x != name and y["alive"] and set(y.get("parents") or []) & {mother}]
     kin = {mother: ("your mother", "your son" if sex == "m" else "your daughter")}

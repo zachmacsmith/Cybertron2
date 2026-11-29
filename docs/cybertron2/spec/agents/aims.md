@@ -12,10 +12,12 @@
 - D5-8: The monoculture worlds give an autumn fish run to every stretch of river, however the generator cuts it into parcels; and Fallowmere seeds five people with crafts nobody there knew: Roger (Colle) trap in water and wicker trap at capable, gill nets rough; Geoffrey (Colle) millstones and water wheel at capable; Walter (Ashby) wooden plough and harness at capable, select seed rough; Simon (Reeve) quarry and stalk at capable; Alice (Reeve) oven, basket and sack at capable (the people and crafts chosen by bench at Zach's word)
 - D5-9: Fallowmere's world has salt and copper within reach: a brine spring at Greenhythe (2 days) and a copper seam at Stonebarrow (3 days, beside the quarry); and two people know how to work them roughly: Maud (Reeve) salt boiling and the brine pan, Simon (Reeve) mining and smelting (places and people chosen by bench)
 - D5-10: Fallowmere's builders and woodsmen (Colle) start at The Ford, a day downriver, as the river household (builders, woodsmen and fishers, with the weir), not a third household in the village; homes a day apart know each other; the population stays 12; and Simon (Reeve) knows the anvil and copper tools roughly, beside mining and smelting
+- D5-22: A child born in a run is given its mother's goal line at birth, kept for good and first among its lines: its people, line or world are its mother's
+- D5-23: In a world that sets `child_model: mother` (the bicultural worlds), a child is played on coming of age by its mother's model, whatever household raised it; elsewhere by its household's
 
 ## Mechanics
 
 No aim, goal or "what you want" line appears in any prompt. A world file may still carry aims as data (the generator writes them),
 unshown.
 
-*Current as of 26 Nov 2026: D5-8.*
+*Current as of 29 Nov 2026: D5-23.*
