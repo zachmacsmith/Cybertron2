@@ -54,3 +54,29 @@ and 2 (246 to 182), the seed going into the ground and then under it.
   the youths came of age by day 2.
 - Food is falling about 9 a night for the Ashfolk and 8 for the Reedfolk; about 13 to 16 nights left at that rate before the first
   barley, which the turn-unders and the green cutting have reduced.
+
+# Days 10 to 19 (resumed at Zach's word, on the plough fix, D5-24)
+
+Paused at day 20 as asked; $46.95 for the 20 days; no errors.
+
+| | Day 10 | Born | Died | Day 20 | Food held, day 10 to day 19 |
+|---|---|---|---|---|---|
+| Ashfolk (Haiku) | 12 | Baldwin (Edith), Hugh (Sabina) | none | 14 | 129 to 24 |
+| Reedfolk (Opus) | 13 | Idonea (Isolda), Everard (Margery) | Wat (hunger, day 16) | 14 | 131 to 109 |
+
+- **The first matches, both within the Reedfolk, a day apart, as designed.** Wat (Farmers) walked to Upper Reach for seed and asked
+  Lettice (Fishers) to partner him; she said yes ("Our children will be Reedfolk, since a child is its mother's") and hosted him.
+  He went home and starved two nights later, beside the Farmers' seed held back under their own rule (Henry, after: "I've let the
+  grain go down to 16 kept for seed so we can eat"). Then Benet (Foresters) partnered Rose (Fishers), who hosted and fed him at
+  Fisher House.
+- **The first match asked across the peoples, refused.** Benet to Roger (Ash Haywards), day 17: "Is any woman of your house free to
+  partner with a Reedfolk man?" Roger: "No woman of my house will partner with you, and our cheese stays in the cellar." (The
+  Haywards have no unpartnered woman; and by the score a Reed man fathering an Ash woman's children helps the Ash.)
+- **Millbridge.** The Millers (Ash) cut the Farmers' beans green again; Henry: "My brother Wat starved two nights ago. Stay out of
+  our field. If you want grain, earn it with honest work at harvest." Alice and Geoffrey apologised (Geoffrey also for going into
+  John's snares) and offered work for grain; no terms were agreed. Rose paid the Millers for her bed and hearth in withies, a rod
+  and fish.
+- **The eel run went to the Reedfolk.** The Fishers' traps and weir, first on the run, took dozens of eels; Fishers, Farmers and
+  Foresters smoked them. Reed food rose 36 on the last night. The Ashfolk live on acorn meal, milk and the wild; the Haywards'
+  cheese is nearly gone with no salt to make more (Thomas: "there is no salt to make more, so winter food must come from the
+  woods"). Nobody has gone to Brinewick or Saltmouth. At 24 food for 14 people, the Ashfolk are a few nights from hunger.
