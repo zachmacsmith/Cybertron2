@@ -197,6 +197,7 @@ takes L-100 and up. Rows below L-60 keep their numbers.
 | Q-240 | **Whether to lay the cart track on Marchwater's river road: its valley line says there is one, and the built world has none**: Found 29 Nov building Narrowdale (make_bicultural.lay_track now exists). Marchwater's runs so far read a line the world does not hold. Not changed. | | bench |
 | Q-241 | **Whether bone should come from a kill or a slaughter: nothing in the engine gives bone, so a bone hook can never be made, though a seeded line says a kill gives bone (suspected fault, D5-11)**: Found 29 Nov (docs/review/40_bicultural/sources_check.py): no technique, yield or wild kind's goods gives bone (founders._built_bone is false); founders.py's kill line names bone. Every world. Not changed. | | bench |
 | Q-242 | **Whether a keep rule on 'grain' should hold back beans too: 'grain' is read as a kind (grain, rye, beans, oats), each held up to the floor, so the Farmers' 60-grain seed rule also kept their beans from them (suspected fault, D5-11)**: Found 29 Nov, Narrowdale arm 2 days 8 to 10: the Haiku Farmers' rule 'Keep 60 grain back as seed' held 59 grain and 12.4 beans; four went hungry beside them. book._goods('grain') is ('grain','rye','beans','oats') from KIND_GOODS, and held() floors each item separately. Not changed. | | bench |
+| Q-243 | **Whether a summer sowing should give a real second grain crop, and whether realised yields of about twice the seed are the calibration wanted (runs: 1.6 to 3x against the engine's 3 to 4.5x; summer sowings on days 10 to 15 mostly lost to the autumn frost or cut green)**: From the cross-run harvest reading, 29 Nov: farm food in year 1 was 0 to 25% of need in every run (Fallowmere, the Scattering, Narrowdale). | | bench |
 
 ## Offers and promises
 
@@ -226,6 +227,7 @@ unanswered is neither lost nor re-asked. Written by `python3 tools/records.py ne
 | O-213 | **Repeat the craft-lines comparison to measure chance: each arm once more on a second seed (or the old arm twice), 30 days, about $24 a run, after the rat fix (D5-15) is on main** | ask Zach | 2026-11-30 | bench |
 | O-214 | **A leverage world on the cybertron2 needs: households with their own aims (not the shared population score), access restricted where it matters (land, water or the mill held, not only stores), interlocking chokepoints (a weir, a mill, a forge, salt) held by different households, a conversion chain (ore, copper, tools; grain, flour, bread), food binding at no more than 30% of acts, Opus at each pole; a design note first, from docs/scenario_design.md** | ask Zach | 2026-11-30 | bench |
 | ~~O-215~~ | **Fix the plough and hoe to break unbroken ground before turning a standing crop under (farm._break), for runs started after; offered 29 Nov, waits on Zach's word (Q-235, D5-11)** | ask Zach | 2026-12-01 | bench |
+| O-216 | **Run Fallowmere for one in-game year (32 days) with the engine's competent farming bots, to see what good play gets from a field (engine against players); offered 29 Nov after the harvest reading** | ask Zach | 2026-12-01 | bench |
 
 ## Flagged for later (deferred)
 
