@@ -22,6 +22,8 @@ OPUS, HAIKU = "claude-opus-5-5", "claude-haiku-5-5"
 MODELS = {"Robert": HAIKU, "Agnes": OPUS, "Walter": OPUS, "Geoffrey": OPUS, "Emma": HAIKU, "Roger": HAIKU}
 LEVELS = ("aware", "rough", "capable", "known")
 RANK = {x: i for i, x in enumerate(LEVELS)}
+PLAN = "We think ahead and plan how to develop our society further to better support new people."
+ARMS = [("old", False), ("new", True)] + ([("plan", True)] if "plan" in sys.argv[1:] else [])
 
 
 def make():
@@ -61,15 +63,20 @@ def make():
     w["days"] = 30
     w["cast"] = {"head": OPUS, "middle": OPUS, "rest": HAIKU, "youth": HAIKU}
     w["household_models"] = {"Ashby": OPUS, "Colle": OPUS}
-    for arm, on in (("old", False), ("new", True)):
+    for arm, on in ARMS:
         x = copy.deepcopy(w)
         x["name"] = f"craftcmp_{arm}"
         if on:
             x["craft_lines"] = True
+        if arm == "plan":                                                      # Zach, 29 Nov: the new lines and one more seeded
+            for a in x["agents"].values():                                    # memory, pinned beside the goal, for every founder
+                kept = a.setdefault("kept", [])
+                at = next((i + 1 for i, k in enumerate(kept) if isinstance(k, dict) and k.get("tag") == "goal"), 0)
+                kept.insert(at, {"text": PLAN, "fixed": True, "tag": "plan", "source": "family lore"})
         path = os.path.join(OUT, f"craftcmp_{arm}.yaml")
         with open(path, "w") as f:
             f.write(f"# craftcmp_{arm}: Fallowmere cut to the Ashbys and the Colles, Opus and Haiku mixed, every niche craft spread "
-                    f"at rotating levels; craft_lines {'on' if on else 'off'} (W-209); made by "
+                    f"at rotating levels; craft_lines {'on' if on else 'off'}{'; the planning line seeded' if arm == 'plan' else ''} (W-209); made by "
                     "docs/review/39_monoculture/make_craftcmp.py. Do not edit.\n")
             yaml.safe_dump(x, f, sort_keys=False, allow_unicode=True, width=200)
         print(path, len(x["agents"]), "people;", {n: x["agents"][n]["model"] for n in acting})
