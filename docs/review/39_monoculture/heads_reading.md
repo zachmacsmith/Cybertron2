@@ -29,3 +29,16 @@ Fallowmere, day 1 in the 5.5 arms and day 44 in the heads arm.
   spike (Fallowmere about 400, the Scattering about 380, against Opus's 240 and 290) is that.
 - **So the comparison that answers the question is not yet run:** an all-Haiku arm (and, for the ceiling, an all-Opus arm) on the
   current engine. All-Haiku costs about $2 a world for these spans.
+
+## Which engine each 5.5 arm ran on (asked 29 Nov)
+
+No run records its engine commit; this is from the run log's start and resume times against when each engine commit reached the
+checkout the runs ran from. Within each world the three arms ran in lockstep, so each started and resumed on the same code:
+
+- **Fallowmere (m1b):** all three started 26 Nov 23:53, after the rebuild (D5-8 to D5-10) and the kept-back meal line (ecc4efde),
+  and ran to day 60 by 27 Nov 03:10 with no engine change between. The same engine throughout.
+- **The Scattering (m5):** all three ran days 0 to 30 on 25 and 26 Nov on the same engine. One change came between their later
+  resumes: the arrival view no longer counts the arriver as someone about the place (d72ac82b, one line of text). Haiku had it
+  from day 30, Opus and Sonnet most likely from day 40. The Scattering arms also lack the kept-back meal line that Fallowmere's have.
+
+Both differ from the heads arms and the controls (29 Nov) by everything from D5-11 to D5-26, the plough fix (D5-24) the largest for food.
