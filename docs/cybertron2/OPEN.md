@@ -224,6 +224,7 @@ unanswered is neither lost nor re-asked. Written by `python3 tools/records.py ne
 | ~~O-212~~ | **Redo the 138 craft descriptions so each names the need it answers and its edge over the alternative (why and when to reach for it), plus only what is needed to do the act; familiarity as how directly it points there; comparisons relative, no amounts; on Zach's word that the eight-craft sample reads right** | ask Zach | 2026-11-29 | bench |
 | O-213 | **Repeat the craft-lines comparison to measure chance: each arm once more on a second seed (or the old arm twice), 30 days, about $24 a run, after the rat fix (D5-15) is on main** | ask Zach | 2026-11-30 | bench |
 | O-214 | **A leverage world on the cybertron2 needs: households with their own aims (not the shared population score), access restricted where it matters (land, water or the mill held, not only stores), interlocking chokepoints (a weir, a mill, a forge, salt) held by different households, a conversion chain (ore, copper, tools; grain, flour, bread), food binding at no more than 30% of acts, Opus at each pole; a design note first, from docs/scenario_design.md** | ask Zach | 2026-11-30 | bench |
+| O-215 | **Fix the plough and hoe to break unbroken ground before turning a standing crop under (farm._break), for runs started after; offered 29 Nov, waits on Zach's word (Q-235, D5-11)** | ask Zach | 2026-12-01 | bench |
 
 ## Flagged for later (deferred)
 
