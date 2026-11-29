@@ -30,15 +30,19 @@ Fallowmere, day 1 in the 5.5 arms and day 44 in the heads arm.
 - **So the comparison that answers the question is not yet run:** an all-Haiku arm (and, for the ceiling, an all-Opus arm) on the
   current engine. All-Haiku costs about $2 a world for these spans.
 
-## Which engine each 5.5 arm ran on (asked 29 Nov)
+## Which engine each arm ran on (asked 29 Nov; corrected the same day)
 
-No run records its engine commit; this is from the run log's start and resume times against when each engine commit reached the
-checkout the runs ran from. Within each world the three arms ran in lockstep, so each started and resumed on the same code:
+Each run's journal (`run.db`, meta `provenance`) holds the git commit, the dirty flag and a hash of every engine module at its start,
+and each resume adds a segment with the code hash it resumed under. A first answer here, from the run log's times, was wrong; this
+is from the journals:
 
-- **Fallowmere (m1b):** all three started 26 Nov 23:53, after the rebuild (D5-8 to D5-10) and the kept-back meal line (ecc4efde),
-  and ran to day 60 by 27 Nov 03:10 with no engine change between. The same engine throughout.
-- **The Scattering (m5):** all three ran days 0 to 30 on 25 and 26 Nov on the same engine. One change came between their later
-  resumes: the arrival view no longer counts the arriver as someone about the place (d72ac82b, one line of text). Haiku had it
-  from day 30, Opus and Sonnet most likely from day 40. The Scattering arms also lack the kept-back meal line that Fallowmere's have.
+| Arms | Commit at start | Code hash | Code changed on a resume |
+|---|---|---|---|
+| Fallowmere 5.5 (m1b_opus55, m1b_sonnet55, m1b_haiku55) | 008566eb, clean | 6a1e7be1 | no |
+| The Scattering 5.5 (m5_opus55, m5_sonnet55, m5_haiku55) | 00c8cb9b, clean | 04de1f38 | no |
+| Opus heads (mono_m1_heads, mono_m5_heads) | 3b00033b, clean | 52ffdb35 | no |
+| Haiku controls (mono_m1_haiku55_e29, mono_m5_haiku55_e29) | 7e90723c, clean | 52ffdb35 | (running) |
 
-Both differ from the heads arms and the controls (29 Nov) by every engine change made since, of which the plough fix (D5-24) is the largest for food.
+Within each world the three 5.5 arms ran on one code throughout. The heads arms and the controls run on the identical engine code
+(the same code hash; the commits between them touch no engine module). The arrival-view fix (d72ac82b) is in none of the
+Scattering arms.

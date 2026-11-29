@@ -1,8 +1,8 @@
 """The Opus-heads arms (W-216: each household head on Opus 5.5, everyone else on Haiku 5.5, the seat passing with the headship,
 D5-26) beside the three 5.5 monoculture arms, in Fallowmere and the Scattering: people alive by day (ticks: births) and all the
 food held in the world by day (carcasses left out). The series are mono_population.py's and mono_food.py's. The heads arms ran
-on the engine of 29 Nov (D5-20 to D5-26, the plough fix among them); the 5.5 arms on that of 25 and 26 Nov (the Scattering) and 26
-and 27 Nov (Fallowmere).
+on the engine of 29 Nov (D5-20 to D5-26, the plough fix among them); the 5.5 arms on 00c8cb9b (the Scattering) and 008566eb (Fallowmere),
+as their journals' provenance records.
 
     python3 docs/review/39_monoculture/heads_vs_55.py [/home/user/mono1]
 """
