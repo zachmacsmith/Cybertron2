@@ -530,6 +530,7 @@ and correct them in place.**
 | D5-23 | 29 Nov | **In a world that sets child_model: mother (the bicultural worlds), a child is played on coming of age by its mother's model, whatever household raised it; elsewhere by its household's, as before (life.come_of_age).** | conversation (29 Nov: "Fix both engine gaps. The only uncertainty I have: should a cross model child always be the mother to allow determinatic trade and strategy or sometimes randomly between them?") | |
 | D5-24 | 29 Nov | **A plough or hoe breaks a field's unbroken ground first; a standing crop is turned under only when no unbroken ground is left beside it (farm._break). Built by bench.** | conversation (29 Nov: "Fix the ploughing fault") | |
 | D5-25 | 29 Nov | **A thing with no owner's name is never matched by a word: take's 'from' reaches a set trap only by its place, its tag or its setter's name, so a take from a building never empties another's trap (things.find). Built by bench.** | conversation (29 Nov: "definitely fix the engine fault ... Fix the owner test") | |
+| D5-26 | 29 Nov | **A world may set seat_models {head, rest}: each dawn, after the day's succession, a household's head is played by the head model and every other grown member by the rest model, so the seat passes with the headship (life.seat_models). Built by bench.** | conversation (29 Nov: "The seat could pass with the headship. and let's do both. First make the engine support this") | |
 
 ## Directions (Zach's stated aims recorded in the notes; designs follow them; checked by 37.2, 22 Oct)
 

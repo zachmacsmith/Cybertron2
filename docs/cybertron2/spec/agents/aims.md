@@ -14,10 +14,11 @@
 - D5-10: Fallowmere's builders and woodsmen (Colle) start at The Ford, a day downriver, as the river household (builders, woodsmen and fishers, with the weir), not a third household in the village; homes a day apart know each other; the population stays 12; and Simon (Reeve) knows the anvil and copper tools roughly, beside mining and smelting
 - D5-22: A child born in a run is given its mother's goal line at birth, kept for good and first among its lines: its people, line or world are its mother's
 - D5-23: In a world that sets `child_model: mother` (the bicultural worlds), a child is played on coming of age by its mother's model, whatever household raised it; elsewhere by its household's
+- D5-26: A world may set `seat_models` {head, rest}: each dawn, after the day's succession, a household's head is played by the head model and every other grown member by the rest model; the seat passes with the headship
 
 ## Mechanics
 
 No aim, goal or "what you want" line appears in any prompt. A world file may still carry aims as data (the generator writes them),
 unshown.
 
-*Current as of 29 Nov 2026: D5-23.*
+*Current as of 29 Nov 2026: D5-26.*
