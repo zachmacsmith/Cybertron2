@@ -165,19 +165,29 @@ def main(argv=None) -> None:
         built.append(r["name"])
         print(f"  {r['name']}: {idx['days']} days in {time.time() - t:.0f}s", flush=True)
         catalog[r["name"]] = ({k: r.get(k) for k in SUMMARY} | {"id": rid, "days": idx["days"], "thumb": idx["thumb"], "strip": strip, "played": idx["played"]})
+        if not (a.no_upload or a.local):                                    # each run up as soon as it is built, with the list
+            write_catalog(out, repo, folder, key, catalog)
+            try:
+                upload(repo, folder, out, f"viewer files for {r['name']} (c2viz {key})", [f"{folder}/{r['name']}/viewer/**", "viewer/catalog.json"])
+            except Exception as e:                                          # noqa: BLE001 (tried again with the rest at the end)
+                print(f"  {r['name']}: upload failed, left for the end: {e}", flush=True)
     if built or not a.only:
-        dump(out / "viewer" / "catalog.json", {"repo": repo, "folder": folder, "code_key": key, "built": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-                                               "runs": sorted(catalog.values(), key=lambda x: x["name"])})
-    print(f"built {len(built)} run(s) in {out}", flush=True)
+        write_catalog(out, repo, folder, key, catalog)
+    print(f"built {len(built)} run(s) in {out}", flush=True)   # each uploaded as it was built; the end sends anything that failed
     if a.no_upload or a.local or (a.only and not built):
         return
     upload(repo, folder, out, f"viewer files for {len(built)} run(s) (c2viz {key})")
 
 
-def upload(repo: str, folder: str, out: Path, message: str) -> None:
-    """Every viewer file under `out` to the dataset, in one commit."""
+def write_catalog(out: Path, repo: str, folder: str, key: str, catalog: dict) -> None:
+    dump(out / "viewer" / "catalog.json", {"repo": repo, "folder": folder, "code_key": key, "built": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                                           "runs": sorted(catalog.values(), key=lambda x: x["name"])})
+
+
+def upload(repo: str, folder: str, out: Path, message: str, patterns: list | None = None) -> None:
+    """Viewer files under `out` to the dataset, in one commit: every one, or those matching `patterns`."""
     from huggingface_hub import HfApi
-    HfApi().upload_folder(repo_id=repo, repo_type="dataset", folder_path=str(out), allow_patterns=[f"{folder}/*/viewer/**", "viewer/**"],
+    HfApi().upload_folder(repo_id=repo, repo_type="dataset", folder_path=str(out), allow_patterns=patterns or [f"{folder}/*/viewer/**", "viewer/**"],
                           commit_message=message)
     print(f"uploaded to {repo}", flush=True)
 
