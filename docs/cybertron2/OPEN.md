@@ -235,7 +235,7 @@ unanswered is neither lost nor re-asked. Written by `python3 tools/records.py ne
 | O-217 | **Run competent bots for one in-game year per livelihood (fisher, hunter, forager, farmer, herder) to measure each food source at good play, against the runs' food per act (fishing 0.4 to 2.9, hunting 0 to 0.3, foraging 0.1 to 0.2); widens O-216; offered 29 Nov** | ask Zach | 2026-12-01 | bench |
 | ~~O-218~~ | **Publish the finished runs not yet on Hugging Face (craftcmp_old, craftcmp_new, craftcmp_plan, the two Marchwater arms, the two Narrowdale arms; the Opus-heads arms once paused), each staged and privacy-scanned first, the Narrowdale notes saying days 20 on ran with the take fault (D5-25)** | ask Zach | 2026-12-01 | bench |
 | O-219 | **Delete the two bot runs published by mistake after Zach said bot runs are not published (bot_test10 whole; m1_bot8 possibly partial): my queued job was not stopped** | ask Zach | 2026-12-01 | bench |
-| O-220 | **Run all-Haiku 5.5 controls of Fallowmere (60 days) and the Scattering (50 days) on the current engine, about $2 each, so the Opus-heads arms can be read without the plough-fix confound (D5-24); optionally all-Opus controls too, about $115 to $130 each** | ask Zach | 2026-12-01 | bench |
+| ~~O-220~~ | **Run all-Haiku 5.5 controls of Fallowmere (60 days) and the Scattering (50 days) on the current engine, about $2 each, so the Opus-heads arms can be read without the plough-fix confound (D5-24); optionally all-Opus controls too, about $115 to $130 each** | ask Zach | 2026-12-01 | bench |
 
 ## Flagged for later (deferred)
 
