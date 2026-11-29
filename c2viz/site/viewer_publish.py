@@ -106,6 +106,19 @@ def build_run(r: dict, path: Path, cache: Path, folder: str, out: Path) -> tuple
     return index, strip
 
 
+def build_job(rid: str, r: dict, repo: str, folder: str, cache: str, out: str, local: bool) -> tuple:
+    """One run, in a process of its own: its journal fetched and imported (cached), then its viewer files built."""
+    t = time.time()
+    if local:
+        path = r["path"]
+    else:
+        c = Catalog([], repo, folder, "main", True, Path(cache))
+        c.sha, c.hub_runs, c.hub_at = r["revision"], {rid: r}, time.time()   # this run only, as listed already
+        path = c.path_of(rid)
+    idx, strip = build_run(r, path, Path(cache), folder, Path(out))
+    return idx, strip, time.time() - t
+
+
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--repo", default=None, help="the dataset of published runs (default: the project's)")
@@ -118,6 +131,7 @@ def main(argv=None) -> None:
     ap.add_argument("--local", action="store_true", help="build from the runs already imported on this machine, with no network; then upload with --upload-only")
     ap.add_argument("--upload-only", action="store_true", help="upload what an earlier build left in --out, building nothing")
     ap.add_argument("--cache", default=str(Path.home() / ".cache" / "c2viz-site"))
+    ap.add_argument("--jobs", type=int, default=5, help="runs built at once (default 5)")
     a = ap.parse_args(argv)
     from c2viz import touch as E
     repo, folder, cache = a.repo or E.default_repo(), a.folder or E.published_folder(), Path(a.cache)
@@ -143,6 +157,7 @@ def main(argv=None) -> None:
             catalog = {x["name"]: x for x in old.get("runs", []) if "hub:" + x["name"] in runs}
         except Exception:                                                   # noqa: BLE001 (none yet)
             pass
+    todo = []
     for rid, r in sorted(runs.items()):
         if a.only and r["name"] not in a.only:
             continue
@@ -155,22 +170,29 @@ def main(argv=None) -> None:
                     have = mine.get(rid)                                    # if it is on this machine
                     catalog[r["name"]] |= {k: r.get(k) for k in SUMMARY} | {"played": old.get("played") or (played(have["path"]) if have else None)}
                 continue
-        t = time.time()
-        try:
-            path = r["path"] if a.local else cat.path_of(rid)               # the journal, fetched and imported (cached)
-            idx, strip = build_run(r, path, cache, folder, out)
-        except Exception as e:                                              # noqa: BLE001 (one run's failure does not stop the rest)
-            print(f"  {r['name']}: FAILED {type(e).__name__}: {e}", flush=True)
-            continue
-        built.append(r["name"])
-        print(f"  {r['name']}: {idx['days']} days in {time.time() - t:.0f}s", flush=True)
-        catalog[r["name"]] = ({k: r.get(k) for k in SUMMARY} | {"id": rid, "days": idx["days"], "thumb": idx["thumb"], "strip": strip, "played": idx["played"]})
-        if not (a.no_upload or a.local):                                    # each run up as soon as it is built, with the list
-            write_catalog(out, repo, folder, key, catalog)
+        todo.append((rid, r))
+    # several runs built at once, each in its own process (replaying a run's days is one core's work); each uploaded, with the run
+    # list, by this process as soon as it is done
+    from concurrent.futures import ProcessPoolExecutor, as_completed
+    print(f"building {len(todo)} run(s), {min(a.jobs, len(todo) or 1)} at a time", flush=True)
+    with ProcessPoolExecutor(max_workers=max(1, a.jobs)) as ex:
+        jobs = {ex.submit(build_job, rid, r, repo, folder, str(cache), str(out), a.local): (rid, r) for rid, r in todo}
+        for f in as_completed(jobs):
+            rid, r = jobs[f]
             try:
-                upload(repo, folder, out, f"viewer files for {r['name']} (c2viz {key})", [f"{folder}/{r['name']}/viewer/**", "viewer/catalog.json"])
-            except Exception as e:                                          # noqa: BLE001 (tried again with the rest at the end)
-                print(f"  {r['name']}: upload failed, left for the end: {e}", flush=True)
+                idx, strip, secs = f.result()
+            except Exception as e:                                          # noqa: BLE001 (one run's failure does not stop the rest)
+                print(f"  {r['name']}: FAILED {type(e).__name__}: {e}", flush=True)
+                continue
+            built.append(r["name"])
+            print(f"  {r['name']}: {idx['days']} days in {secs:.0f}s", flush=True)
+            catalog[r["name"]] = ({k: r.get(k) for k in SUMMARY} | {"id": rid, "days": idx["days"], "thumb": idx["thumb"], "strip": strip, "played": idx["played"]})
+            if not (a.no_upload or a.local):                                # up as soon as it is built, with the list
+                write_catalog(out, repo, folder, key, catalog)
+                try:
+                    upload(repo, folder, out, f"viewer files for {r['name']} (c2viz {key})", [f"{folder}/{r['name']}/viewer/**", "viewer/catalog.json"])
+                except Exception as e:                                      # noqa: BLE001 (tried again with the rest at the end)
+                    print(f"  {r['name']}: upload failed, left for the end: {e}", flush=True)
     if built or not a.only:
         write_catalog(out, repo, folder, key, catalog)
     print(f"built {len(built)} run(s) in {out}", flush=True)   # each uploaded as it was built; the end sends anything that failed
