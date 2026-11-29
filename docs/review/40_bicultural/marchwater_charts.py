@@ -24,7 +24,7 @@ from cybertron2.engine.data import ITEMS  # noqa: E402
 WORLDS = {   # a bicultural world's arms and its peoples' founding households
     "marchwater": (["marchwater_1_ash-sonnet55_reed-haiku55", "marchwater_2_ash-haiku55_reed-sonnet55"],
                    {"Ashfolk": ["Smith", "Miller", "Hayward", "Strand"], "Reedfolk": ["Mason", "Forester", "Fisher", "Farmer"]}),
-    "narrowdale": (["narrowdale_1_ash-haiku55_reed-opus55"],
+    "narrowdale": (["narrowdale_1_ash-haiku55_reed-opus55", "narrowdale_2_ash-opus55_reed-haiku55"],
                    {"Ashfolk": ["Smith", "Hayward", "Miller"], "Reedfolk": ["Forester", "Fisher", "Farmer"]}),
 }
 ARMS, PEOPLES = WORLDS["marchwater"]

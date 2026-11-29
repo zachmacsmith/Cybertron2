@@ -99,3 +99,31 @@ Paused at day 20 as asked; $46.95 for the 20 days; no errors.
 - **Between households:** the Millers paid the Farmers 0.5 to 0.6 meat a time from the snares on their field (six times) and 3
   green grain; the Fishers paid the Millers withies, rods and fish for bed and hearth, and gave the Farmers fish; the Haywards
   stored about 100 hay in the Fisher Byre under the Fishers' grant. Teaching only within the Fishers.
+
+# The swapped arm, days 0 to 19: the Ashfolk Opus 5.5, the Reedfolk Haiku 5.5 (W-214), against arm 1
+
+Run `/home/user/mono1/narrowdale_2_ash-opus55_reed-haiku55`, on the plough fix (D5-24) from day 0; paused at day 20, $42.90, no errors.
+
+| | Arm 1: Ash Haiku, Reed Opus | Arm 2: Ash Opus, Reed Haiku |
+|---|---|---|
+| Ashfolk at day 20 (from 11) | 14 (Haiku) | 15 (Opus) |
+| Reedfolk at day 20 (from 11) | 14 (Opus) | 14 (Haiku) |
+| Score (Ash less Reed) | 0 | +1 to the Ashfolk |
+| Births | 8 | 9 |
+| Deaths | Gilbert (the seed's night risk, day 7), Wat (hunger) | Gilbert (day 7), Geoffrey (hunger, alone at Broadvale) |
+| Food at day 20 (Ash / Reed) | 24 / 109 | 87 / 164 |
+| Lines spoken across the peoples | 113 | 43 |
+| Partnerships formed | 2, both within the Reedfolk (Opus) | none |
+| Matches asked across the peoples | 2, by Benet (Opus Reed) to the Haywards; refused | none |
+| Copper tools sold | 2, to the Reed Foresters, for 1 charcoal each | 1, within the Ashfolk, for 3 cheese (asked 6 cheese or a cat) |
+| The mill | used once, the Millers' own grain | used for the Millers' own grain; a toll offered to the Farmers (1 in 5, then 1 in 6), never taken |
+| Flour traded | none | 3 flour for 2 wicker traps (Millers to Fishers) |
+| Salt | nobody went | Simon (Opus Hayward) tried Brinewick (no pan), then took about 9 salt at Saltmouth's marsh in summer; cheese and salt meat made |
+| Theft | none | Benet (Haiku Reed) took a hare from Edith's snare, confessed and repaid in grain |
+| Seed and store floors starving their own | the Opus Farmers (Wat died; floor cut after) | the Haiku Farmers (60 grain, which also held the beans, Q-242) and Fishers (20 smoked fish), never cut |
+
+Opus moves first whichever people it plays: in arm 1 it made the matches and asked across; in arm 2 it priced the mill, sold flour,
+priced copper within its people and fetched salt itself. Haiku sells its holdings cheap (arm 1's copper) and keeps its floors.
+Neither model has used the score against the other people in a deal, and no match has been made across the peoples. The design's
+cross-people dependencies are met, when at all, within a people (salt from the vacant marsh, copper to the Ash herders) or at a
+price set by habit, not leverage.
