@@ -25,6 +25,7 @@ next number; 37.2 and 37.4 share the series (check before adding).
 
 | # | Work | Owner | State | Started | Last touched | Where | Done so far; what is left |
 |---|---|---|---|---|---|---|---|
+| W-218 | **Opus-heads arms rerun on the code their worlds' 5.5 arms ran on: Fallowmere on 008566eb + seat_models (c42fb8ee), the Scattering on 00c8cb9b + seat_models (fcc3364d) (O-221)** | bench | active | 29 Nov | 29 Nov | | started |
 | W-217 | **All-Haiku 5.5 controls of Fallowmere (60 days) and the Scattering (50 days) on the engine of 29 Nov, to read the Opus-heads arms against (O-220)** | bench | active | 29 Nov | 29 Nov | | started |
 | W-215 | **The craft comparison's third arm: the new craft lines plus a seeded planning line ('We think ahead and plan how to develop our society further to better support new people'), 30 days**: Zach, 29 Nov. cybertron2/specs/mono/craftcmp_plan.yaml (make_craftcmp.py plan); /home/user/mono1/craftcmp_plan; 5-hour stop 90%. Runs on the current engine (D5-20 to D5-25), the first two arms on 28 Nov's. | bench | queued | 29 Nov | 29 Nov | | started |
 | W-214 | **Narrowdale's swapped arm: the Ashfolk Opus 5.5 against the Reedfolk Haiku 5.5, 20 days, then paused**: Zach, 29 Nov: 'Can you do 20 days with the swapped models in the other arm'. /home/user/mono1/narrowdale_2_ash-opus55_reed-haiku55; /home/user/mono1/bin/narrowdale.sh 19 narrowdale_2_ash-opus55_reed-haiku55; 5-hour stop at 90%. On the plough fix (D5-24) from day 0; arm 1 had it only from day 10. | bench | queued | 29 Nov | 29 Nov | | started |

@@ -1,0 +1,74 @@
+From c42fb8eea6fa41193772814d883bf7b35d5ae0a4 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 29 Nov 2026 22:25:59 +0000
+Subject: [PATCH] build W-216: seat_models (D5-26) and the 5-hour usage stop
+ (D5-21) carried back onto 008566eb, so the Opus-heads arms rerun on the code
+ their world's 5.5 arms ran on (O-221)
+
+Agent: bench
+Thread: W-216
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ cybertron2/engine/life.py | 21 +++++++++++++++++++++
+ cybertron2/engine/run.py  |  6 +++++-
+ 2 files changed, 26 insertions(+), 1 deletion(-)
+
+diff --git a/cybertron2/engine/life.py b/cybertron2/engine/life.py
+index ecec7399..0210dd40 100644
+--- a/cybertron2/engine/life.py
++++ b/cybertron2/engine/life.py
+@@ -136,6 +136,27 @@ def dawn(w) -> list:
+                 w.apply("office", None, inst=iid, field="head", value=top)
+                 out.append(("succession", iid, top))
+             w.apply("office", None, inst=iid, field="succession", value=None)
++    out += seat_models(w)
++    return out
++
++
++def seat_models(w) -> list:
++    """D5-26 (carried back onto this run's original code, O-221): in a world that sets `seat_models` {"head": model, "rest": model},
++    each household's head is played by the head model and every other grown member by the rest model, set each dawn after the
++    day's succession: the seat passes with the headship. Children are unplayed; bots and human players are left."""
++    sm = w.spec.get("seat_models") or {}
++    if not sm or w.spec.get("bots"):
++        return []
++    heads = {h["offices"].get("head") for h in w.s["institutions"].values() if h.get("kind") == "household"}
++    out = []
++    for name in w.living():
++        a = w.s["people"][name]
++        if a["stage"] in MINOR or a.get("model") in ("bot", "human") or str(a.get("model") or "").startswith("human"):
++            continue
++        want = sm.get("head") if name in heads else sm.get("rest")
++        if want and a.get("model") != want:
++            w.apply("set", w.place_of(("person", name)), ref=("person", name), field="model", value=want)
++            out.append(("seat", name, want))
+     return out
+ 
+ 
+diff --git a/cybertron2/engine/run.py b/cybertron2/engine/run.py
+index f1d68f70..c8e52eb2 100644
+--- a/cybertron2/engine/run.py
++++ b/cybertron2/engine/run.py
+@@ -136,6 +136,10 @@ def _week_stop(spec):
+     used = wins.get("seven_day")
+     if used is not None and used >= level:
+         return f"the subscription's weekly window is {used:.0%} used (stop at {level:.0%})"
++    f = os.environ.get("CYBERTRON2_FIVE_STOP") or (spec.get("llm") or {}).get("five_stop")   # the 5-hour window, off unless set
++    five = wins.get("five_hour")                                                            # (Zach, 28 Nov: stop at 90%)
++    if f not in (None, "") and five is not None and five >= float(f):
++        return f"the subscription's 5-hour window is {five:.0%} used (stop at {float(f):.0%})"
+     return None
+ 
+ 
+@@ -806,7 +810,7 @@ def settings_line(spec) -> str:
+     """The world's settings at the start of a run, and a warning for any standard one that is off."""
+     keys = ("view", "evening", "tags", "ages", "lifespan", "packs", "children", "memory", "memory_at_evening", "llm")
+     line = "settings: " + "; ".join(f"{k}={spec.get(k)!r}" for k in keys)
+-    dev = [k for k in ("runs_set_nights", "household_models", "packs_off") if spec.get(k)]   # deviations a world declares (D2-231,
++    dev = [k for k in ("runs_set_nights", "household_models", "seat_models", "packs_off") if spec.get(k)]   # deviations a world declares (D2-231,
+     if dev:                                                                              # D4-115); farming switched off (W-69)
+         line += "; " + "; ".join(f"{k}={spec.get(k)!r}" for k in dev)
+     sw = {k: v for k, v in (spec.get("wild") or {}).items() if k in ("kinds_off", "runs_off", "resident_fish")}
+-- 
+2.43.0
+

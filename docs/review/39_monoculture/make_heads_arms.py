@@ -49,8 +49,23 @@ def control(src, name):
     print(path)
 
 
+def renamed(src, name, why):
+    """A copy of an arm's spec under a new name, the world and its models unchanged."""
+    x = yaml.safe_load(open(os.path.join(OUT, src)))
+    x["name"] = name
+    path = os.path.join(OUT, f"{name}.yaml")
+    with open(path, "w") as f:
+        f.write(f"# {name}: {src[:-5]} unchanged, {why}; made by docs/review/39_monoculture/make_heads_arms.py. Do not edit.\n")
+        yaml.safe_dump(x, f, sort_keys=False, allow_unicode=True, width=200)
+    print(path)
+
+
 if __name__ == "__main__":
     make("mono_m1_opus55.yaml", "mono_m1_heads")
     make("mono_m5_opus55.yaml", "mono_m5_heads")
     control("mono_m1_haiku55.yaml", "mono_m1_haiku55_e29")
     control("mono_m5_haiku55.yaml", "mono_m5_haiku55_e29")
+    renamed("mono_m1_heads.yaml", "mono_m1_heads_orig", "run on the code Fallowmere's 5.5 arms ran on (008566eb) with seat_models carried "
+            "back (c42fb8ee, O-221)")
+    renamed("mono_m5_heads.yaml", "mono_m5_heads_orig", "run on the code the Scattering's 5.5 arms ran on (00c8cb9b) with seat_models "
+            "carried back (fcc3364d, O-221)")
