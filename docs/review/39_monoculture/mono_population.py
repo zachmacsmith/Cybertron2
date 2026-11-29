@@ -14,8 +14,9 @@ import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.ticker import MaxNLocator  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-MODELS = [("opus55", "Opus 5.5", "#7b61c9"), ("sonnet55", "Sonnet 5.5", "#2a78d6"), ("sonnet5", "Sonnet 5", "#e87ba4"),
-          ("sonnet45", "Sonnet 4.5", "#eda100"), ("haiku55", "Haiku 5.5", "#eb6834"), ("haiku45", "Haiku 4.5", "#1baf7a")]
+MODELS = [("opus55", "Opus 5.5", "#1baf7a"), ("sonnet55", "Sonnet 5.5", "#eb6834"), ("sonnet5", "Sonnet 5", "#e87ba4"),
+          ("sonnet45", "Sonnet 4.5", "#eda100"), ("haiku55", "Haiku 5.5", "#2a78d6"), ("haiku45", "Haiku 4.5", "#7b61c9")]
+# the 5.5 models in the house colours (Haiku blue, Sonnet orange, Opus green), as the goal-wording charts (Zach, 29 Nov)
 WORLDS = [("m5", "The Scattering (4 homes, 16 founders)"),
           ("m1b", "Fallowmere, rebuilt (2 homes a day apart, 12 founders)")]   # the first Fallowmere (m1_*, day 10) left out
 

@@ -20,7 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.abspath(os.path.join(HERE, "..", "..", "..")))
 from cybertron2.engine.data import ITEMS  # noqa: E402
 
-MODELS = [("opus55", "Opus 5.5", "#7b61c9"), ("sonnet55", "Sonnet 5.5", "#2a78d6"), ("haiku55", "Haiku 5.5", "#eb6834")]
+MODELS = [("opus55", "Opus 5.5", "#1baf7a"), ("sonnet55", "Sonnet 5.5", "#eb6834"), ("haiku55", "Haiku 5.5", "#2a78d6")]   # house colours
 WORLDS = [("m5", "The Scattering (4 homes, 16 founders)"), ("m1b", "Fallowmere, rebuilt (2 homes a day apart, 12 founders)")]
 FOOD = {i: float(v.get("food") or 0) for i, v in ITEMS.items() if float(v.get("food") or 0) > 0}
 
