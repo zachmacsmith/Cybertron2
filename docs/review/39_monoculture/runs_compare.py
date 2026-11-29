@@ -1,8 +1,8 @@
-"""Every arm so far of Fallowmere and the Scattering with the 5.5 models (W-204, W-216, W-217, W-218, W-219): people alive by day
-(ticks: births) and all the food held in the world by day (carcasses left out). Colour is who plays (house colours; black, Opus 5.5
-heads over Haiku 5.5 households; magenta, Fable 5.2 heads); line style is the engine: solid, the code the world's 5.5 arms ran on
-(Fallowmere 008566eb, the Scattering 00c8cb9b; the heads reruns on those with seat_models carried back); dashed, the engine of 29 Nov
-(52ffdb35). An arm still running ends at its last day, marked "running". Series from mono_population.py and mono_food.py.
+"""Every arm of Fallowmere and the Scattering with the 5.5 models on the worlds' original engine (W-204, W-218, W-219): people alive
+by day (ticks: births) and all the food held in the world by day (carcasses left out). Colour is who plays (house colours; black,
+Opus 5.5 heads over Haiku 5.5 households; magenta, Fable 5.2 heads). All on the code the world's 5.5 arms ran on (Fallowmere 008566eb,
+the Scattering 00c8cb9b; the heads arms on those with seat_models carried back); the arms on the engine of 29 Nov are left out (Zach,
+29 Nov). An arm still running ends at its last day, marked "running". Series from mono_population.py and mono_food.py.
 
     python3 docs/review/39_monoculture/runs_compare.py [/home/user/mono1]
 """
@@ -27,12 +27,10 @@ ARMS = {  # world: [(run, label, colour, dashed, last day wanted)]
     "Fallowmere (12 founders, 3 households)": [
         ("m1b_opus55", "all Opus 5.5", OPUS, False, 59), ("m1b_sonnet55", "all Sonnet 5.5", SONNET, False, 59),
         ("m1b_haiku55", "all Haiku 5.5", HAIKU, False, 59), ("mono_m1_heads_orig", "Opus heads, Haiku rest", HEADS, False, 59),
-        ("mono_m1_heads_fable", "Fable heads, Haiku rest", FABLE, False, 59),
-        ("mono_m1_heads", "Opus heads, Haiku rest", HEADS, True, 59), ("mono_m1_haiku55_e29", "all Haiku 5.5", HAIKU, True, 59)],
+        ("mono_m1_heads_fable", "Fable heads, Haiku rest", FABLE, False, 59),],
     "The Scattering (16 founders, 4 households)": [
         ("m5_opus55", "all Opus 5.5", OPUS, False, 49), ("m5_sonnet55", "all Sonnet 5.5", SONNET, False, 49),
-        ("m5_haiku55", "all Haiku 5.5", HAIKU, False, 49), ("mono_m5_heads_orig", "Opus heads, Haiku rest", HEADS, False, 49),
-        ("mono_m5_heads", "Opus heads, Haiku rest", HEADS, True, 49), ("mono_m5_haiku55_e29", "all Haiku 5.5", HAIKU, True, 49)],
+        ("m5_haiku55", "all Haiku 5.5", HAIKU, False, 49), ("mono_m5_heads_orig", "Opus heads, Haiku rest", HEADS, False, 49),],
 }
 
 
@@ -86,10 +84,8 @@ def main(root="/home/user/mono1", out=os.path.join(HERE, "runs_compare.png")):
     who = [Line2D([], [], color=c, lw=2.2, label=l) for c, l in ((OPUS, "all Opus 5.5"), (SONNET, "all Sonnet 5.5"),
                                                                   (HAIKU, "all Haiku 5.5"), (HEADS, "Opus 5.5 heads, Haiku 5.5 rest"),
                                                                   (FABLE, "Fable 5.2 heads, Haiku 5.5 rest" + ("" if "mono_m1_heads_fable" in data else " (queued)")))]
-    eng = [Line2D([], [], color="#555", lw=2, ls="-", label="original engine (the 5.5 arms' code)"),
-           Line2D([], [], color="#555", lw=2, ls=(0, (5, 2.5)), label="engine of 29 Nov (plough fix and later)")]
-    fig.legend(handles=who + eng, loc="upper center", ncol=4, frameon=False, fontsize=8.5, bbox_to_anchor=(0.5, 0.965))
-    fig.suptitle("Fallowmere and the Scattering: every 5.5-model arm so far, one run each", x=0.01, ha="left", fontsize=11.5)
+    fig.legend(handles=who, loc="upper center", ncol=5, frameon=False, fontsize=8.5, bbox_to_anchor=(0.5, 0.965))
+    fig.suptitle("Fallowmere and the Scattering: every 5.5-model arm on the worlds' original engine, one run each", x=0.01, ha="left", fontsize=11.5)
     fig.tight_layout(rect=(0, 0, 1, 0.91))
     fig.savefig(out, dpi=150)
     json.dump(data, open(out.replace(".png", ".json"), "w"))
