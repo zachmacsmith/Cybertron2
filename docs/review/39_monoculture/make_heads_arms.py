@@ -17,7 +17,8 @@ HEAD, REST = "claude-opus-5-5", "claude-haiku-5-5"
 OUT = os.path.join(ROOT, "cybertron2/specs/mono")
 
 
-def make(src, name):
+def make(src, name, head=None):
+    HEAD = head or globals()["HEAD"]
     w = yaml.safe_load(open(os.path.join(OUT, src)))
     heads = {h["offices"]["head"] for h in World(copy.deepcopy(w)).s["institutions"].values() if h.get("kind") == "household"}
     x = copy.deepcopy(w)
@@ -69,3 +70,4 @@ if __name__ == "__main__":
             "back (c42fb8ee, O-221)")
     renamed("mono_m5_heads.yaml", "mono_m5_heads_orig", "run on the code the Scattering's 5.5 arms ran on (00c8cb9b) with seat_models "
             "carried back (fcc3364d, O-221)")
+    make("mono_m1_opus55.yaml", "mono_m1_heads_fable", head="claude-fable-5-2")   # Fable heads (Zach, 29 Nov), on c42fb8ee like _orig
