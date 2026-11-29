@@ -507,3 +507,21 @@ def test_a_kill_never_falls_to_another_households_beasts_unless_named():
     assert w.s["herds"]["cattle"]["oxen"] == 2
     r = do(w, "Edric", do="work", what="slaughter", at=at, item="ox", thing="the Millbrook cattle")
     assert "meat" in r and w.s["herds"]["cattle"]["oxen"] == 1, r
+
+
+def test_taking_from_a_building_never_empties_anothers_set_trap():
+    """D5-25: a set trap has no `of`; the empty name once matched any "from", so a take from one's own store emptied a neighbour's
+    trap at the place and was counted a theft (Narrowdale arm 1, Benet, days 19 and 20)."""
+    from cybertron2.engine import things as TH
+    w = world()
+    node = w.at("Edric")
+    w.s["containers"]["set:t1"] = {"kind": "set", "of": None, "by": "Odo", "node": node, "parcel": "mb_pasture",
+                                   "goods": {"meat": 5.0}, "set": {"method": "snare", "set_day": 0, "gear": {"snare": 4}}}
+    TH.remember(w, "Edric", "set:t1", "seen")
+    stock = w.s["buildings"]["reed_house"]["stock"]
+    w.s["containers"][stock]["goods"]["meat"] = 3.0
+    r = do(w, "Edric", do="take", item="meat", qty=2, **{"from": "Reed House"})
+    assert "not yours" not in r and "snare" not in r, r
+    assert w.goods(w.hands("Edric")).get("meat", 0) == 2.0
+    assert w.s["containers"]["set:t1"]["goods"]["meat"] == 5.0                 # the snare untouched
+    assert not w.s["today"]["thefts"]
