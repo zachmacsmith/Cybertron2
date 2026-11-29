@@ -331,7 +331,25 @@ def test_sowing_names_its_seed_and_the_unsown_rest_can_still_be_broken():
     give(w, "Edric", grain=6, crude_tool=1)
     assert "say which seed" in do(w, "Edric", do="work", what="sow", at="Long Field")
     do(w, "Edric", do="work", what="sow", at="Long Field", item="grain")
-    assert do(w, "Edric", do="work", what="hoe", at="Long Field").startswith("You hoed")    # the rest of the field
+    r = do(w, "Edric", do="work", what="hoe", at="Long Field")
+    assert r.startswith("You hoed") and "under" not in r, r                    # the rest of the field, not the sown part (D5-24)
+
+
+def test_a_plough_or_hoe_breaks_the_unbroken_ground_before_turning_a_crop_under():
+    """D5-24: a sown strip is spared while ground beside it is unbroken; with none left, the crop is turned under (D4-106)."""
+    w = in_season(world(), "spring")
+    clear(w, "long_field")
+    give(w, "Edric", grain=6, crude_tool=1)
+    do(w, "Edric", do="work", what="sow", at="Long Field", item="grain")
+    par = w.s["parcels"]["long_field"]
+    sown = par["crop"]["area_left"]
+    for _ in range(4):
+        r = do(w, "Edric", do="work", what="hoe", at="Long Field")
+        assert "under" not in r and "beside the" in r, r
+    assert abs(par["crop"]["area_left"] - sown) < 1e-9                         # the seed spared
+    par["broken"] = float(FM.plots_of(par, None)) - float(par["crop"]["area"])  # every unsown plot broken
+    r = do(w, "Edric", do="work", what="hoe", at="Long Field")
+    assert "under" in r, r                                                     # only now is the crop turned under
 
 
 def test_a_hired_worker_puts_the_work_into_the_employers_store():

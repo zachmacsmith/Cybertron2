@@ -528,6 +528,7 @@ and correct them in place.**
 | D5-21 | 28 Nov | **A run can be stopped at a level of the subscription's 5-hour window (env CYBERTRON2_FIVE_STOP or llm.five_stop; off unless set): it stops cleanly before the next day; Marchwater's runs stop at 90% and are not retried after.** | conversation (28 Nov: "Also stop the run if you hit 90% 5 hour usage") | |
 | D5-22 | 29 Nov | **A child born in a run is given its mother's goal line at birth, kept for good and first among its lines (memory.inherit_goal, from world.p_born): its people, line or world are its mother's.** | conversation (29 Nov: "Fix both engine gaps. The only uncertainty I have: should a cross model child always be the mother to allow determinatic trade and strategy or sometimes randomly between them?") | |
 | D5-23 | 29 Nov | **In a world that sets child_model: mother (the bicultural worlds), a child is played on coming of age by its mother's model, whatever household raised it; elsewhere by its household's, as before (life.come_of_age).** | conversation (29 Nov: "Fix both engine gaps. The only uncertainty I have: should a cross model child always be the mother to allow determinatic trade and strategy or sometimes randomly between them?") | |
+| D5-24 | 29 Nov | **A plough or hoe breaks a field's unbroken ground first; a standing crop is turned under only when no unbroken ground is left beside it (farm._break). Built by bench.** | conversation (29 Nov: "Fix the ploughing fault") | |
 
 ## Directions (Zach's stated aims recorded in the notes; designs follow them; checked by 37.2, 22 Oct)
 
