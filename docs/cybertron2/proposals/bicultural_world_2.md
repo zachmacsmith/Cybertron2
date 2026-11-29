@@ -41,8 +41,8 @@ track.
 
 ### 3. The households and the founders
 
-There are six partnered couples, all in their early thirties or late twenties. Beside them are ten unpartnered young people: seven
-are adults of 25 or 26 and three are youths who come of age within three days. There are no children and no elders. Lifespan is
+There are six partnered couples, all in their early thirties or late twenties. Beside them are ten unpartnered young people: five
+are adults of 25 or 26 and five are youths of 22 or 23, who come of age within two days. There are no children and no elders. Lifespan is
 64 days, so a woman can have children from day 24 to day 64. Within a household, the young are siblings of one of the couple, so
 no two unrelated unpartnered people share a house.
 
@@ -176,6 +176,19 @@ A new design key in `cybertron2/specs/mono_design.py` (B2) and founders in `make
 
 ## History
 
+- 29 Nov 2026 (bench, W-212): built (Zach: "Can you check if the smaller world is ready to run and compare to the larger version"):
+  `cybertron2/specs/make_narrowdale.py`, design key B2 in `mono_design.py`, on `make_bicultural.py` (now taking a world name, its
+  land and holdings steps, and a road check). Seed 2501 laid Upper Reach to Brinewick as two days through a waypoint; the road check
+  refused it, and seed 2503 builds with every road as designed. Changes from §2 and §5 as built:
+  - Upper Reach's field became the Haywards' hay meadow, and the Fishers keep no field. The fen stays fen for the Fishers' willow.
+  - Highcairn was given four plots of wood for the Foresters.
+  - The generator laid Saltmouth with no saltmarsh, so one was made there. Its valley line no longer promises sea fish.
+  - The river road has a cart track. Marchwater's has none, though its valley line says it does.
+
+  No design or gate refusals. Capacity at good work: Highcairn 14.7 food for 6 people (2.45 times), Upper Reach 12.0 for 8 (1.5
+  times, the tightest: the herd and the river, and grain from Millbridge), Millbridge 42.0 for 8 (5.25 times), 77.7 for 22 across
+  the valley (3.5 times). Each person has 17 to 29 seeded lines, 10 of them pinned. Eight days with bots ran clean; one founder died
+  of the adult night risk.
 - 29 Nov 2026 (bench, W-212): accepted in part: D5-22 and D5-23, both built (memory.inherit_goal from world.p_born; child_model in
   life.come_of_age; tests/test_cybertron2_child_goal_model.py). Zach's open question, a child's people by chance (Q-239), default
   taken: always the mother.

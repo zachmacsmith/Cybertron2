@@ -90,6 +90,8 @@ VALLEY = [   # what everyone in the valley knows of it (D5-18): its places and r
     "The river road from Highcairn to Saltmouth has a track for carts.",
 ]
 KNOWN = "The {hh} here at {home} are of the {people}."                    # a neighbour in one's own village: known (D5-17)
+WORLD = "marchwater"                                                    # the world's name; another bicultural world sets these
+VALLEY_PLACES = ["Highcairn", "Oakholt", "Upper Reach", "Millbridge", "Kingsmead", "Saltmouth", "Brinewick"]   # known to all (D5-18)
 
 
 def _home(hh):
@@ -194,10 +196,9 @@ def goals(world):
         held = [k for k in rest if k.get("source") == "a holding" or str(k.get("text", "")).startswith("I keep")]   # keeper lines (gate P2)
         rest = [k for k in rest if k not in held]
         a["kept"] = [{"text": GOAL.format(people=ppl, others=oth), "fixed": True, "tag": "goal"}] + near + held + lore + rest
-        valley = {"Highcairn", "Oakholt", "Upper Reach", "Millbridge", "Kingsmead", "Saltmouth", "Brinewick"}
-        a["places"] = sorted(set(a.get("places") or []) | valley)                # known places (D5-18)
+        a["places"] = sorted(set(a.get("places") or []) | set(VALLEY_PLACES))    # known places (D5-18)
     world.pop("peoples", None)                                             # never in the world file a prompt could read
-    for nid in ("Highcairn", "Oakholt", "Upper Reach", "Millbridge", "Kingsmead", "Saltmouth", "Brinewick"):
+    for nid in VALLEY_PLACES:
         world["nodes"][nid].pop("unexplored", None)                         # the valley's villages and the spring known to all (D5-18)
     world.setdefault("made_by_maker", []).append("goals: each person's people only; their own village's households' people known (D5-17); "
                                                  "the valley, its households and trades and the brine spring known to all (D5-18)")
@@ -207,15 +208,15 @@ def goals(world):
 def regoal(models=("claude-opus-5-5", "claude-sonnet-5-5")):
     """The built world's goals rewritten (D5-17) and the swapped arms written again, the land and founders as built."""
     out = os.path.join(HERE, "bicultural")
-    world = yaml.safe_load(open(os.path.join(out, "marchwater.yaml")))
+    world = yaml.safe_load(open(os.path.join(out, f"{WORLD}.yaml")))
     world = goals(world)
-    with open(os.path.join(out, "marchwater.yaml"), "w") as f:
+    with open(os.path.join(out, f"{WORLD}.yaml"), "w") as f:
         yaml.safe_dump(world, f, sort_keys=False, allow_unicode=True, width=200)
     a, b = models
     for tag, (ma, mr) in (("1", (a, b)), ("2", (b, a))):
         w = arm(world, ma, mr, tag)
         with open(os.path.join(out, f"{w['name']}.yaml"), "w") as f:
-            f.write(f"# {w['name']}: Marchwater, the Ashfolk {ma}, the Reedfolk {mr} (D5-16, D5-17); made by cybertron2/specs/make_bicultural.py. "
+            f.write(f"# {w['name']}: {WORLD.title()}, the Ashfolk {ma}, the Reedfolk {mr} (D5-16, D5-17); made by cybertron2/specs/make_bicultural.py. "
                     "Do not edit.\n")
             yaml.safe_dump(w, f, sort_keys=False, allow_unicode=True, width=200)
         print(os.path.join(out, f"{w['name']}.yaml"))
@@ -224,7 +225,7 @@ def regoal(models=("claude-opus-5-5", "claude-sonnet-5-5")):
 def arm(world, model_ash, model_reed, tag):
     w = copy.deepcopy(world)
     short = {m: m.replace("claude-", "").replace("-", "") for m in (model_ash, model_reed)}
-    w["name"] = f"marchwater_{tag}_ash-{short[model_ash]}_reed-{short[model_reed]}"
+    w["name"] = f"{WORLD}_{tag}_ash-{short[model_ash]}_reed-{short[model_reed]}"
     w["household_models"] = {h: (model_ash if PEOPLE[h] == "Ashfolk" else model_reed) for h in PEOPLE}
     w["child_model"] = "mother"                                            # a child is played by its mother's people's model (D5-23)
     w["cast"] = {"head": model_ash, "middle": model_ash, "rest": model_reed, "youth": model_reed}   # unused: every household is named
@@ -237,7 +238,7 @@ def arm(world, model_ash, model_reed, tag):
 def make(seed=2401, models=("claude-opus-5-5", "claude-sonnet-5-5")):
     from cybertron2.landgen.settle import Refused
     s = MM.spec(KEY, seed)
-    s["name"] = "marchwater"
+    s["name"] = WORLD
     eased = []
     for _ in range(40):
         try:
@@ -269,10 +270,10 @@ def make(seed=2401, models=("claude-opus-5-5", "claude-sonnet-5-5")):
                 raise
     print("pins eased:", eased or "none", "| refused:", report.get("refused"), flush=True)
     world = MM.founders(world, KEY)
-    world = land(world)
+    world = LAND(world)
     world = MM.by_livelihood(MM.far_sources(MM.river_runs(MM.MP.water_stocks(world)), KEY), KEY)
     world = MM.gear_buildings(MM.weir(world, KEY), KEY)
-    world = holdings(world)
+    world = HOLDINGS(world)
     world = MM.explore(world, KEY)
     fill = MM.seed_lines(world, KEY)
     world = MM.crafts(MM.gear(world, KEY), KEY)
@@ -287,23 +288,23 @@ def make(seed=2401, models=("claude-opus-5-5", "claude-sonnet-5-5")):
         cap = MM.MP.capacity(world)
     except Exception as e:  # noqa: BLE001
         cap = {"error": str(e)[:300]}
-    bad = MM.design_check(world, KEY, cap)
+    bad = MM.design_check(world, KEY, cap) + EXTRA_CHECK(world)
     bad += [f"gate {x.get('check')}: {x['text'][:160]}" for x in gate["refuse"] if "YOUR GOAL" not in x["text"]]
     out = os.path.join(HERE, "bicultural")
     os.makedirs(out, exist_ok=True)
     json.dump({"pins_eased": eased, "refused": report.get("refused"), "design": bad, "gate": gate, "fill": fill, "capacity": cap},
-              open(os.path.join(out, "marchwater.check.json"), "w"), indent=1, default=str)
+              open(os.path.join(out, f"{WORLD}.check.json"), "w"), indent=1, default=str)
     if bad:
         print("DESIGN REFUSED:")
         for x in bad:
             print("   ", x)
         return None
-    MM.W.write(world, cells, report, os.path.join(out, "marchwater.yaml"), picture=os.path.join(out, "marchwater.png"))
+    MM.W.write(world, cells, report, os.path.join(out, f"{WORLD}.yaml"), picture=os.path.join(out, f"{WORLD}.png"))
     a, b = models
     for tag, (ma, mr) in (("1", (a, b)), ("2", (b, a))):
         w = arm(world, ma, mr, tag)
         with open(os.path.join(out, f"{w['name']}.yaml"), "w") as f:
-            f.write(f"# {w['name']}: Marchwater, the Ashfolk {ma}, the Reedfolk {mr} (D5-16); made by cybertron2/specs/make_bicultural.py. "
+            f.write(f"# {w['name']}: {WORLD.title()}, the Ashfolk {ma}, the Reedfolk {mr} (D5-16); made by cybertron2/specs/make_bicultural.py. "
                     "Do not edit.\n")
             yaml.safe_dump(w, f, sort_keys=False, allow_unicode=True, width=200)
         print(os.path.join(out, f"{w['name']}.yaml"))
@@ -311,6 +312,27 @@ def make(seed=2401, models=("claude-opus-5-5", "claude-sonnet-5-5")):
     counts = {n: (len(a.get("kept") or []), sum(1 for k in a.get("kept") or [] if k.get("fixed"))) for n, a in world["agents"].items()}
     print("seeded lines a person (all, of them pinned by hand):", json.dumps(counts))
     return world
+
+
+def road_check(world):
+    """Each designed road as many days as designed, its two ends joined directly (the generator can route a road round by a waypoint)."""
+    got = {frozenset((r[0], r[1])): int(r[2]) for r in world.get("roads") or []}
+    return [f"road {a}-{b}: {d} day(s) designed, not laid as one road" for a, b, d, _ in MM.D.WORLDS[KEY]["roads"]
+            if got.get(frozenset((a, b))) != int(d)]
+
+
+def lay_track(world, pairs):
+    """A cart track on the given roads (World reads "track" on a road's entry, world.py)."""
+    want = {frozenset(p) for p in pairs}
+    for r in world.get("roads") or []:
+        if frozenset((r[0], r[1])) in want and "track" not in r[3:]:
+            r.append("track")
+    world.setdefault("made_by_maker", []).append("a cart track on " + ", ".join("-".join(p) for p in pairs))
+    return world
+
+
+LAND, HOLDINGS = land, holdings                                           # another bicultural world sets its own
+EXTRA_CHECK = lambda world: []                                            # noqa: E731
 
 
 if __name__ == "__main__":

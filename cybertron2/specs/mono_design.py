@@ -248,6 +248,31 @@ WORLDS["B1"] = {    # the first bicultural world (D5-16; docs/cybertron2/proposa
               R("Upper Reach", "Longmere", 1), R("Kingsmead", "Southdown", 1)],
 }
 
+WORLDS["B2"] = {    # the second bicultural world, Narrowdale (docs/cybertron2/proposals/bicultural_world_2.md): Marchwater made smaller and
+                    # closer: three mixed villages a day apart on the river, the valley around them as large and vacant
+    "title": "Narrowdale: the second bicultural world, three mixed villages a day apart",
+    "groups": {"A": "Highcairn: the Smiths (Ash) and the Foresters (Reed)", "B": "Upper Reach: the Haywards (Ash) and the Fishers (Reed)",
+               "C": "Millbridge: the Millers (Ash) and the Farmers (Reed)"},
+    "summary": "Twenty-two young founders, most unpartnered, in three villages of two peoples each; the copper seam, the forge, the mill "
+               "and its hatches, the only bull, the plough team, the weir and an unclaimed brine spring are the chokepoints.",
+    "shore": {"south": ["Saltmouth"]},
+    "places": [
+        M("Highcairn", 0, 2, "rock hills", "poor", ["seam", "quarry", "grass", "wood", "game"], "home:A", room=2),
+        M("Upper Reach", 0, 1, "fen", "fair", ["fish", "runs", "grass", "withies"], "home:B", room=2),
+        M("Millbridge", 0, 0, "rich vale", "rich", ["grass", "fish", "runs", "mill site"], "home:C", room=3),
+        M("Brinewick", 1.15, 1, "fen", "fair", ["fish", "grass"], room=1, known=True, note="a brine spring: salt all year"),
+        M("Saltmouth", 0, -1, "coast", "fair", ["salt", "fish", "runs"], room=2, known=True, note="a saltmarsh: salt in summer"),
+        M("Oakholt", -1.15, 2, "old forest", "fair", ["wood", "game"], room=1, known=True, note="wolves, boar"),
+        M("Broadvale", -1.15, 0, "rich vale", "rich", ["grass"], room=8, known=True),
+        M("Longmere", 1.15, 2, "lake", "fair", ["fish", "grass"], room=2, known=True),
+        M("Southdown", 1.15, 0, "chalk down", "poor", ["grass"], room=2, known=True),
+    ],
+    "roads": [R("Highcairn", "Upper Reach", 1, True), R("Upper Reach", "Millbridge", 1), R("Millbridge", "Saltmouth", 1),
+              R("Upper Reach", "Brinewick", 1), R("Highcairn", "Oakholt", 1, True), R("Millbridge", "Broadvale", 1),
+              R("Highcairn", "Longmere", 1), R("Millbridge", "Southdown", 1), R("Longmere", "Brinewick", 1),
+              R("Brinewick", "Southdown", 1)],
+}
+
 ROOM_BY_LAND = {("rich vale", "rich"): 8, ("rich vale", "fair"): 6, ("farmland", "rich"): 6, ("farmland", "fair"): 5,
                 ("farmland", "poor"): 3, ("forest", "fair"): 3, ("old forest", "fair"): 2, ("lake", "fair"): 3, ("lake", "poor"): 2,
                 ("lake", "rich"): 4, ("fen", "fair"): 2, ("coast", "fair"): 3, ("coast", "poor"): 1, ("chalk down", "poor"): 2,
@@ -283,6 +308,8 @@ FEATURES = {
     "M4": [("river", ["Springhead", "Oldbury", "Fernbrook", "Marsh End"]), ("river", ["Oakley", "Westcot"]),
            ("massif", ["Oldbury Down", "Chalkpit", "Longdown", "Highdown"]), ("fen", ["Fernbrook", "Marsh End"])],
     "B1": [("coast", "south"), ("river", ["Highcairn", "Upper Reach", "Millbridge", "Saltmouth"]), ("oldwood", ["Oakholt"]),
+           ("massif", ["Highcairn"]), ("fen", ["Upper Reach", "Brinewick"])],
+    "B2": [("coast", "south"), ("river", ["Highcairn", "Upper Reach", "Millbridge", "Saltmouth"]), ("oldwood", ["Oakholt"]),
            ("massif", ["Highcairn"]), ("fen", ["Upper Reach", "Brinewick"])],
     "M5": [("coast", "west"), ("massif", ["Highcairn", "Coppermount", "Stonefell", "Highmoor"]),
            ("river", ["Highmoor", "Highcairn", "Tarn", "Threeways", "Border Wood"]), ("river", ["Millbrook", "Lowbury", "Wheatley", "Southmere"]),

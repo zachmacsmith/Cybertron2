@@ -1,0 +1,484 @@
+{
+ "seed": 2503,
+ "pins": {},
+ "targets": {
+  "Highcairn": {
+   "households": 2,
+   "people": 7,
+   "food": 0.85,
+   "heat": 0.3,
+   "mine_copper": 2,
+   "mine_stone": 2,
+   "plots_wanted": 5,
+   "fields": 5,
+   "wood_wanted": 1,
+   "woods": 1,
+   "waste": 3
+  },
+  "Upper Reach": {
+   "households": 2,
+   "people": 7,
+   "food": 0.85,
+   "heat": 0.3,
+   "plots_wanted": 5,
+   "fields": 5,
+   "wood_wanted": 1,
+   "woods": 1,
+   "waste": 3
+  },
+  "Millbridge": {
+   "households": 2,
+   "people": 9,
+   "food": 0.85,
+   "heat": 0.3,
+   "plots_wanted": 7,
+   "fields": 7,
+   "wood_wanted": 1,
+   "woods": 1,
+   "waste": 3
+  }
+ },
+ "checks": {
+  "rivers run downhill": {
+   "kind": "physics",
+   "ok": true,
+   "detail": "0 river cells drain uphill"
+  },
+  "laid rivers run where laid": {
+   "kind": "physics",
+   "ok": true,
+   "detail": "1 laid"
+  },
+  "every pin met": {
+   "kind": "physics",
+   "ok": true,
+   "detail": "a pin not met is refused when it is placed"
+  },
+  "settlements placed": {
+   "kind": "design",
+   "ok": true,
+   "detail": "9 of 9 at 7.0 km apart"
+  },
+  "capacity": {
+   "kind": "design",
+   "ok": true,
+   "detail": {
+    "Highcairn": 0.9,
+    "Upper Reach": 0.9,
+    "Millbridge": 0.83
+   }
+  },
+  "dependence": {
+   "kind": "design",
+   "ok": false,
+   "detail": {
+    "Highcairn": [],
+    "Upper Reach": [
+     "stone",
+     "metal"
+    ],
+    "Millbridge": [
+     "stone",
+     "metal"
+    ]
+   }
+  },
+  "reachable by land": {
+   "kind": "design",
+   "ok": true,
+   "detail": []
+  },
+  "chokepoint": {
+   "kind": "design",
+   "ok": true,
+   "detail": [
+    "Highcairn-Upper Reach: pass",
+    "Highcairn-Oakholt: pass",
+    "Highcairn-Longmere: pass",
+    "Millbridge-Southdown: pass"
+   ]
+  },
+  "roads about a day": {
+   "kind": "design",
+   "ok": true,
+   "detail": {
+    "1": 10
+   }
+  },
+  "parcels per node": {
+   "kind": "design",
+   "ok": true,
+   "detail": {
+    "Highcairn": 7,
+    "Upper Reach": 7,
+    "Millbridge": 7,
+    "Brinewick": 6,
+    "Saltmouth": 6,
+    "Oakholt": 6,
+    "Broadvale": 6,
+    "Longmere": 7,
+    "Southdown": 8
+   }
+  },
+  "access gates": {
+   "kind": "design",
+   "ok": true,
+   "detail": "the bot dry run checks them once the people exist (scenario_design)"
+  },
+  "makes its own landscape": {
+   "kind": "design",
+   "ok": true,
+   "detail": "no promise for this configuration"
+  },
+  "lakes where lakes belong": {
+   "kind": "design",
+   "ok": true,
+   "detail": "3 lakes; 0 outside fen or upland systems (0.0 a 1,000 km2)"
+  },
+  "wood share by how long settled": {
+   "kind": "design",
+   "ok": true,
+   "detail": "0.60 of the land in wood (settled: frontier, 0.60)"
+  },
+  "capacity, people as generated": {
+   "kind": "design",
+   "ok": true,
+   "detail": {
+    "Highcairn": {
+     "people": 7,
+     "share": 0.9,
+     "target": 0.85
+    },
+    "Upper Reach": {
+     "people": 7,
+     "share": 0.9,
+     "target": 0.85
+    },
+    "Millbridge": {
+     "people": 9,
+     "share": 0.83,
+     "target": 0.85
+    }
+   }
+  },
+  "economy: region food": {
+   "kind": "economy",
+   "level": "warn",
+   "ok": true,
+   "detail": "23 people; the land keeps 40 for good (0.57 of it)"
+  },
+  "economy: food over the run": {
+   "kind": "economy",
+   "level": "warn",
+   "ok": true,
+   "detail": "200 days need 3720 meals; store, crops ripening and the land give 7498 (0.50)"
+  },
+  "economy: region heat": {
+   "kind": "economy",
+   "level": "warn",
+   "ok": true,
+   "detail": "23 people; the land keeps 3237 for good (0.01 of it)"
+  },
+  "economy: heat over the run": {
+   "kind": "economy",
+   "level": "warn",
+   "ok": true,
+   "detail": "200 days need 1036 heat (7 hearths, 48.0 cold nights); store and the woods' flow give 108029 (0.01); the woods stand at 1641120 more"
+  },
+  "economy: carrying burden": {
+   "kind": "economy",
+   "level": "warn",
+   "ok": true,
+   "detail": {}
+  },
+  "economy: households' runway": {
+   "kind": "economy",
+   "level": "warn",
+   "ok": true,
+   "detail": {
+    "short": [],
+    "share_of_people": 0.0,
+    "days_of_food_a_member": {
+     "the Fenns": 6.8,
+     "the Fowlers": 6.8,
+     "the Reeds": 6.8,
+     "the Lambs": 6.8,
+     "the Wrights": 6.8,
+     "the Kemps": 6.8
+    }
+   }
+  },
+  "economy: fuel": {
+   "kind": "economy",
+   "level": "warn",
+   "ok": true,
+   "detail": "every hearth has wood in store or woods at hand"
+  },
+  "economy: room to grow": {
+   "kind": "economy",
+   "level": "warn",
+   "ok": false,
+   "detail": "6 couples; about 50 births in 200 days if they try often; the region would be at 1.82 of its land"
+  },
+  "economy: succession": {
+   "kind": "economy",
+   "level": "warn",
+   "ok": false,
+   "detail": [
+    "the Fenns: Randal (100%), Edith (100%) likely to die in the run; 0 grown left for 2",
+    "the Fowlers: Alard (100%), Petronel (100%) likely to die in the run; 0 grown left for 1",
+    "the Reeds: Durand (100%), Wymarc (100%) likely to die in the run; 0 grown left for 1",
+    "the Lambs: Stephen (100%), Lettice (100%) likely to die in the run; 0 grown left for 2",
+    "the Wrights: Saer (100%), Godiva (100%) likely to die in the run; 0 grown left for 1",
+    "the Kemps: Nicol (100%), Agatha (100%) likely to die in the run; 0 grown left for 4"
+   ]
+  },
+  "predators within range": {
+   "kind": "wild",
+   "ok": true,
+   "detail": {
+    "said": {
+     "Highcairn": "wild boar 30.79 (a group needs 2), stoat 13.68 (a group needs 1), fox 9.8 (a group needs 1), wolf 3.73 (a group needs 3), brown bear 2.77 (a group needs 1)",
+     "Millbridge": "stoat 12.35 (a group needs 1), wild boar 10.93 (a group needs 2), fox 8.67 (a group needs 1), wolf 2.37 (a group needs 3), brown bear 0.73 (a group needs 1)",
+     "Upper Reach": "wild boar 24.9 (a group needs 2), stoat 12.03 (a group needs 1), fox 8.54 (a group needs 1), wolf 2.43 (a group needs 3), brown bear 0.49 (a group needs 1)"
+    },
+    "by village": {
+     "Highcairn": {
+      "wild boar": {
+       "heads": 30.79,
+       "least": 2,
+       "range_km2": 40.0
+      },
+      "fox": {
+       "heads": 9.8,
+       "least": 1,
+       "reach": "ring"
+      },
+      "stoat": {
+       "heads": 13.68,
+       "least": 1,
+       "reach": "ring"
+      },
+      "wolf": {
+       "heads": 3.73,
+       "least": 3,
+       "range_km2": 200.0
+      },
+      "brown bear": {
+       "heads": 2.77,
+       "least": 1,
+       "range_km2": 300.0
+      }
+     },
+     "Millbridge": {
+      "wild boar": {
+       "heads": 10.93,
+       "least": 2,
+       "range_km2": 40.0
+      },
+      "fox": {
+       "heads": 8.67,
+       "least": 1,
+       "reach": "ring"
+      },
+      "stoat": {
+       "heads": 12.35,
+       "least": 1,
+       "reach": "ring"
+      },
+      "wolf": {
+       "heads": 2.37,
+       "least": 3,
+       "range_km2": 200.0
+      },
+      "brown bear": {
+       "heads": 0.73,
+       "least": 1,
+       "range_km2": 300.0
+      }
+     },
+     "Upper Reach": {
+      "wild boar": {
+       "heads": 24.9,
+       "least": 2,
+       "range_km2": 40.0
+      },
+      "fox": {
+       "heads": 8.54,
+       "least": 1,
+       "reach": "ring"
+      },
+      "stoat": {
+       "heads": 12.03,
+       "least": 1,
+       "reach": "ring"
+      },
+      "wolf": {
+       "heads": 2.43,
+       "least": 3,
+       "range_km2": 200.0
+      },
+      "brown bear": {
+       "heads": 0.49,
+       "least": 1,
+       "range_km2": 300.0
+      }
+     }
+    }
+   }
+  }
+ },
+ "generated": [],
+ "deviations": [
+  "cells on a jittered square grid, not Poisson-disc points with Delaunay neighbours (scipy not installed)",
+  "cells saved as .npz, not parquet (pyarrow not installed)",
+  "people: generate.py once for the region as it stands (no kin between villages yet: 37.4's, later)"
+ ],
+ "descriptions": {
+  "model": null,
+  "written": 0,
+  "failed": 0
+ },
+ "nodes": {
+  "Highcairn": {
+   "name": "Highcairn",
+   "kind": "village",
+   "site_km": [
+    23.99,
+    58.07
+   ],
+   "parcels": 7
+  },
+  "Upper Reach": {
+   "name": "Upper Reach",
+   "kind": "village",
+   "site_km": [
+    26.74,
+    46.94
+   ],
+   "parcels": 7
+  },
+  "Millbridge": {
+   "name": "Millbridge",
+   "kind": "village",
+   "site_km": [
+    28.17,
+    34.18
+   ],
+   "parcels": 7
+  },
+  "Brinewick": {
+   "name": "Brinewick",
+   "kind": "vacant",
+   "site_km": [
+    42.57,
+    44.7
+   ],
+   "parcels": 6
+  },
+  "Saltmouth": {
+   "name": "Saltmouth",
+   "kind": "vacant",
+   "site_km": [
+    27.35,
+    7.52
+   ],
+   "parcels": 6
+  },
+  "Oakholt": {
+   "name": "Oakholt",
+   "kind": "vacant",
+   "site_km": [
+    10.2,
+    57.88
+   ],
+   "parcels": 6
+  },
+  "Broadvale": {
+   "name": "Broadvale",
+   "kind": "vacant",
+   "site_km": [
+    7.69,
+    23.08
+   ],
+   "parcels": 6
+  },
+  "Longmere": {
+   "name": "Longmere",
+   "kind": "vacant",
+   "site_km": [
+    42.19,
+    60.27
+   ],
+   "parcels": 7
+  },
+  "Southdown": {
+   "name": "Southdown",
+   "kind": "vacant",
+   "site_km": [
+    42.64,
+    27.76
+   ],
+   "parcels": 8
+  }
+ },
+ "anchors": {
+  "coast_0": [
+   34.5,
+   6.5
+  ],
+  "river_1.source": [
+   25.0,
+   58.8
+  ],
+  "river_1.mouth": [
+   25.9,
+   8.0
+  ],
+  "river_1.point_1": [
+   27.1,
+   44.0
+  ],
+  "river_1.point_2": [
+   26.0,
+   26.0
+  ],
+  "oldwood_2_0": [
+   10.2,
+   60.8
+  ],
+  "massif_3_0": [
+   25.0,
+   58.8
+  ],
+  "fen_4_0": [
+   27.1,
+   44.0
+  ],
+  "fen_4_1": [
+   45.1,
+   43.1
+  ],
+  "ore_Highcairn": [
+   25.0,
+   58.8
+  ],
+  "coast_Saltmouth": [
+   25.9,
+   8.0
+  ],
+  "hollow_Longmere": [
+   42.9,
+   61.0
+  ],
+  "mere_Longmere": [
+   42.9,
+   61.0
+  ],
+  "down_Southdown": [
+   44.0,
+   25.1
+  ]
+ },
+ "refused": []
+}

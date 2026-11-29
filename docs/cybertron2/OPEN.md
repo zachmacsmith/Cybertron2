@@ -194,6 +194,7 @@ takes L-100 and up. Rows below L-60 keep their numbers.
 | ~~Q-237~~ | **(Closed 29 Nov: D5-23.)** **Whether a child raised in the other people's household is played by its mother's people's model or the household's (bicultural worlds)**: bicultural_world_2.md §8.2; now the household's model (life.come_of_age). | | bench |
 | Q-238 | **Which models for Narrowdale's swapped pair (default Opus 5.5 against Sonnet 5.5), and the cost of a 30-day read (about $80 an arm)** | | bench |
 | Q-239 | **Whether a child of parents of two peoples is always of its mother's people (deterministic, as D5-16 says) or sometimes of its father's by chance**: Zach's uncertainty, 29 Nov. Default taken: always the mother (D5-16's goal text and D5-23 as built). Chance would make every cross match worth half a child to each side, removing the leverage the design tests; a deterministic rule keeps the trade legible. | | bench |
+| Q-240 | **Whether to lay the cart track on Marchwater's river road: its valley line says there is one, and the built world has none**: Found 29 Nov building Narrowdale (make_bicultural.lay_track now exists). Marchwater's runs so far read a line the world does not hold. Not changed. | | bench |
 
 ## Offers and promises
 
