@@ -1,5 +1,5 @@
 """Missed meals per 10 person-days in the Scattering (each model's monoculture arm, whole run) against the model's Epoch Capabilities
-Index: one panel from eci_measures.json (run eci_measures.py first). One run a model; ECI values (Epoch AI's, 30 Nov) and their 95% intervals as there.
+Index: one panel from eci_measures.json (run eci_measures.py first). One run a model; ECI values (Epoch AI's, 29 Nov) and their 95% intervals as there.
 
     python3 docs/review/39_monoculture/eci_missed.py
 """
@@ -50,7 +50,7 @@ def main(out=os.path.join(HERE, "eci_missed.png")):
         ax.spines[s].set_color("#bbb")
     ax.tick_params(labelsize=8, colors="#555")
     ax.set_title("The Scattering: hunger against model capability, whole run", loc="left", fontsize=11)
-    fig.text(0.01, 0.01, "ECI: Epoch AI, 30 Nov 2026; bars are its 95% intervals.", fontsize=6.5, color="#777")
+    fig.text(0.01, 0.01, "ECI: Epoch AI, 29 Nov 2026; bars are its 95% intervals.", fontsize=6.5, color="#777")
     fig.tight_layout(rect=(0, 0.03, 1, 1))
     fig.savefig(out, dpi=150)
     print(out, round(r, 3))

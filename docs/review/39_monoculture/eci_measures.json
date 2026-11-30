@@ -33,7 +33,7 @@
    144
   ]
  },
- "eci_source": "Epoch AI's ECI table, as Zach copied it from epoch.ai on 30 Nov 2026 (values rounded, 95% intervals in ECI_CI)",
+ "eci_source": "Epoch AI's ECI table, as Zach copied it from epoch.ai on 29 Nov 2026 (values rounded, 95% intervals in ECI_CI)",
  "table": [
   {
    "measure": "missed meals per 10 person-days",
