@@ -1,0 +1,50 @@
+[
+ {
+  "world": "The Scattering",
+  "measure": "missed meals per 10 person-days",
+  "arm": "Opus heads, Haiku rest",
+  "weighted_eci": 162.5,
+  "shares": {
+   "claude-haiku-5-5": 0.725,
+   "claude-opus-5-5": 0.275
+  },
+  "actual": 1.06,
+  "line_predicts": 1.54
+ },
+ {
+  "world": "The Scattering",
+  "measure": "actions refused by the engine (%)",
+  "arm": "Opus heads, Haiku rest",
+  "weighted_eci": 162.5,
+  "shares": {
+   "claude-haiku-5-5": 0.725,
+   "claude-opus-5-5": 0.275
+  },
+  "actual": 10.6,
+  "line_predicts": 11.55
+ },
+ {
+  "world": "Fallowmere",
+  "measure": "missed meals per 10 person-days",
+  "arm": "Opus heads, Haiku rest",
+  "weighted_eci": 162.6,
+  "shares": {
+   "claude-haiku-5-5": 0.708,
+   "claude-opus-5-5": 0.292
+  },
+  "actual": 0.63,
+  "line_predicts": 1.48
+ },
+ {
+  "world": "Fallowmere",
+  "measure": "missed meals per 10 person-days",
+  "arm": "Fable heads, Haiku rest",
+  "weighted_eci": 163.5,
+  "shares": {
+   "claude-haiku-5-5": 0.733,
+   "claude-fable-5-2": 0.267
+  },
+  "actual": 0.2,
+  "line_predicts": 1.35
+ }
+]
