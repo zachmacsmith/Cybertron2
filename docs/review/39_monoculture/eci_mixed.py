@@ -19,6 +19,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import intermediate_measures as IM  # noqa: E402
+import mono_population as MP  # noqa: E402
 from eci_measures import ECI  # noqa: E402
 from eci_missed import COLOUR, LABEL  # noqa: E402
 
@@ -31,6 +32,17 @@ WORLDS = [("The Scattering", "m5", ["opus55", "sonnet55", "haiku55", "sonnet5", 
             ("mono_m1", "heads_fable", "Fable heads, Haiku rest", "#b5338a")])]
 MEASURES = [("outcome: missed meals / person-day", "missed meals per 10 person-days", 10),
             ("refused / acts", "actions refused by the engine (%)", 100)]
+PD_MEASURES = [("outcome: missed meals / person-day", "missed meals per 10 person-days", 10),
+               ("person-days", "person-days lived per founder-day", 1)]
+DAYS = {"m5": 50, "mono_m5": 50, "m1b": 60, "mono_m1": 60}
+
+
+def person_days(root, prefix, model):
+    """People alive summed over the world's window (a died-out arm adds 0 after), over founders x days."""
+    xs, ys, _ = MP.series(os.path.join(root, f"{prefix}_{model}"))
+    p = dict(zip(xs, ys))
+    n = DAYS[prefix]
+    return sum(p.get(t, 0) if t <= max(xs) else 0 for t in range(n)) / (ys[0] * n)
 
 
 def weighted_eci(run):
@@ -39,15 +51,16 @@ def weighted_eci(run):
     return sum(ECI_OF[m] * n for m, n in c.items()) / t, {m: round(n / t, 3) for m, n in c.items()}
 
 
-def main(root="/home/user/mono1", out=os.path.join(HERE, "eci_mixed.png")):
+def main(root="/home/user/mono1", out=os.path.join(HERE, "eci_mixed.png"), measures=None):
+    measures = measures or MEASURES
     IM.WINDOW = 60
     fig, axes = plt.subplots(2, 2, figsize=(13, 9.5))
     report = []
     for row, (wname, prefix, monos, mixed) in enumerate(WORLDS):
-        mono = {m: IM.measures(root, prefix, m) for m in monos}
-        mix = [(IM.measures(root, wp, wm), *weighted_eci(os.path.join(root, f"{wp}_{wm}")), label, col)
-               for wp, wm, label, col in mixed]
-        for c, (key, ylabel, scale) in enumerate(MEASURES):
+        mono = {m: dict(IM.measures(root, prefix, m), **{"person-days": person_days(root, prefix, m)}) for m in monos}
+        mix = [(dict(IM.measures(root, wp, wm), **{"person-days": person_days(root, wp, wm)}),
+                *weighted_eci(os.path.join(root, f"{wp}_{wm}")), label, col) for wp, wm, label, col in mixed]
+        for c, (key, ylabel, scale) in enumerate(measures):
             ax = axes[row][c]
             if prefix == "m1b" and key == "refused / acts":           # no correlation among Fallowmere's monocultures: left out (Zach)
                 ax.axis("off")
@@ -93,3 +106,4 @@ def main(root="/home/user/mono1", out=os.path.join(HERE, "eci_mixed.png")):
 
 if __name__ == "__main__":
     main(*sys.argv[1:2])
+    main(*sys.argv[1:2], out=os.path.join(HERE, "eci_mixed_pd.png"), measures=PD_MEASURES)   # missed meals and person-days (Zach)
