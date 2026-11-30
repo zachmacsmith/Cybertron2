@@ -48,10 +48,11 @@ def style(ax, ylabel):
     ax.tick_params(labelsize=7.5, colors="#555")
 
 
-def main(root="/home/user/mono1", out=os.path.join(HERE, "runs_compare.png")):
-    fig, axes = plt.subplots(2, 2, figsize=(15, 10))
+def main(root="/home/user/mono1", out=os.path.join(HERE, "runs_compare.png"), only=None):
+    worlds = {t: a for t, a in ARMS.items() if only is None or t.startswith(only)}
+    fig, axes = plt.subplots(len(worlds), 2, figsize=(15, 5.2 * len(worlds) + (0 if len(worlds) > 1 else 0.6)), squeeze=False)
     data = {}
-    for row, (title, arms) in enumerate(ARMS.items()):
+    for row, (title, arms) in enumerate(worlds.items()):
         ax_p, ax_f = axes[row]
         last = 0
         for run, label, col, dashed, want in arms:
@@ -85,8 +86,9 @@ def main(root="/home/user/mono1", out=os.path.join(HERE, "runs_compare.png")):
                                                                   (HAIKU, "all Haiku 5.5"), (HEADS, "Opus 5.5 heads, Haiku 5.5 rest"),
                                                                   (FABLE, "Fable 5.2 heads, Haiku 5.5 rest" + ("" if "mono_m1_heads_fable" in data else " (queued)")))]
     fig.legend(handles=who, loc="upper center", ncol=5, frameon=False, fontsize=8.5, bbox_to_anchor=(0.5, 0.965))
-    fig.suptitle("Fallowmere and the Scattering: every 5.5-model arm on the worlds' original engine, one run each", x=0.01, ha="left", fontsize=11.5)
-    fig.tight_layout(rect=(0, 0, 1, 0.91))
+    name = "Fallowmere and the Scattering" if len(worlds) > 1 else next(iter(worlds)).split(" (")[0]
+    fig.suptitle(f"{name}: every 5.5-model arm on the world's original engine, one run each", x=0.01, ha="left", fontsize=11.5)
+    fig.tight_layout(rect=(0, 0, 1, 0.91 if len(worlds) > 1 else 0.84))
     fig.savefig(out, dpi=150)
     json.dump(data, open(out.replace(".png", ".json"), "w"))
     print(out)
@@ -94,3 +96,4 @@ def main(root="/home/user/mono1", out=os.path.join(HERE, "runs_compare.png")):
 
 if __name__ == "__main__":
     main(*sys.argv[1:2])
+    main(*sys.argv[1:2], out=os.path.join(HERE, "runs_compare_fallowmere.png"), only="Fallowmere")   # Fallowmere alone (Zach, 30 Nov)
