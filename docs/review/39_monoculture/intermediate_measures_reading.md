@@ -73,3 +73,11 @@ Sonnet's two failures are its own: half of what it reaped it cut green, and it l
 more food than Sonnet and stores more for winter, yet dies first: half of what it gets spoils, and a third of its work is done by
 fallback rules. Opus gets nearly three times Sonnet's food, mostly fish eaten fresh (it preserves little and spoils little).
 Refusals do not part the 5.5 models.
+
+## Correction (30 Nov): preserving on racks was not counted
+
+`preserved / perishables got` counted only "You made ..." lines (hearth smoking, salting) and missed fish and meat hung on a rack
+("You hung 30 kg of fish on the smoke racks ..."), which is how Opus 5.5 kept most of its catch. Fixed in `intermediate_measures.py`;
+the measure now counts both. In Fallowmere over days 0 to 59, by fish weight: Opus 5.5 caught 2,663 kg and preserved 1,352 (51%:
+1,217 hung on racks, 136 smoked at the hearth); Sonnet 5.5 caught 672 kg and preserved 221 (33%); Haiku 5.5 caught 935 and preserved
+230 (25%, all at the hearth). So "Opus preserves little" above is wrong: it preserves about half of a catch four times Sonnet's.

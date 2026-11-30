@@ -112,6 +112,10 @@ def measures(root, world, model):
             if m:
                 sown += float(m.group(1)) * F[m.group(2)]
                 continue
+            m = re.match(r"You hung ([\d.]+) kg of ([a-z][a-z -]*?) on ", r)          # set to dry or smoke on a rack (30 Nov: was missed)
+            if m:
+                made_keep += float(m.group(1)) * F.get(m.group(2).strip(), F.get(m.group(2).strip().split()[0], 0))
+                continue
             m = re.match(r"You made ([\d.]+) ([a-z][a-z -]*?)(?: at |\.| \()", r)
             if m and m.group(2).strip() in KEEP:
                 made_keep += float(m.group(1)) * F.get(m.group(2).strip(), 0)
