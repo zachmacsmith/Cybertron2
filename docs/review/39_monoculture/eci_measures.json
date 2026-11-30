@@ -1,0 +1,193 @@
+{
+ "eci": {
+  "opus55": 168.5,
+  "sonnet55": 166.6,
+  "haiku55": 160.4,
+  "sonnet5": 156.9,
+  "sonnet45": 147.6,
+  "haiku45": 142.7
+ },
+ "eci_source": "Opus 5.5, Sonnet 5.5, Haiku 5.5, Sonnet 5: benchleader.com's Epoch ECI table of 9 Nov 2026; Sonnet 4.5: siliconreport.com (Epoch's own model page says 148); Haiku 4.5: ai.info's table of 25 Nov 2026",
+ "table": [
+  {
+   "measure": "missed meals per 10 person-days",
+   "better": "lower",
+   "rho full": -1.0,
+   "r full": -0.94,
+   "rho days 0-29": -0.94,
+   "values full": {
+    "opus55": 1.01,
+    "sonnet55": 1.51,
+    "haiku55": 1.8,
+    "sonnet5": 1.88,
+    "sonnet45": 2.08,
+    "haiku45": 2.47
+   }
+  },
+  {
+   "measure": "actions refused by the engine (%)",
+   "better": "lower",
+   "rho full": -1.0,
+   "r full": -0.95,
+   "rho days 0-29": -1.0,
+   "values full": {
+    "opus55": 8.3,
+    "sonnet55": 9.9,
+    "haiku55": 10.6,
+    "sonnet5": 16.2,
+    "sonnet45": 18.2,
+    "haiku45": 27.6
+   }
+  },
+  {
+   "measure": "births per founder",
+   "better": "higher",
+   "rho full": 0.81,
+   "r full": 0.8,
+   "rho days 0-29": 0.7,
+   "values full": {
+    "opus55": 0.62,
+    "sonnet55": 0.56,
+    "haiku55": 0.25,
+    "sonnet5": 0.25,
+    "sonnet45": 0.31,
+    "haiku45": 0.19
+   }
+  },
+  {
+   "measure": "food spoiled, share of food gathered (%)",
+   "better": "lower",
+   "rho full": -0.77,
+   "r full": -0.84,
+   "rho days 0-29": -0.94,
+   "values full": {
+    "opus55": 33.0,
+    "sonnet55": 32.0,
+    "haiku55": 74.0,
+    "sonnet5": 52.0,
+    "sonnet45": 65.0,
+    "haiku45": 86.0
+   }
+  },
+  {
+   "measure": "harvest per seed sown",
+   "better": "higher",
+   "rho full": 0.66,
+   "r full": 0.59,
+   "rho days 0-29": 0.43,
+   "values full": {
+    "opus55": 1.87,
+    "sonnet55": 1.11,
+    "haiku55": 0.8,
+    "sonnet5": 0.46,
+    "sonnet45": 1.44,
+    "haiku45": 0.0
+   }
+  },
+  {
+   "measure": "share of food from fish (%)",
+   "better": "higher",
+   "rho full": 0.66,
+   "r full": 0.75,
+   "rho days 0-29": 0.7,
+   "values full": {
+    "opus55": 36.0,
+    "sonnet55": 48.0,
+    "haiku55": 13.0,
+    "sonnet5": 31.0,
+    "sonnet45": 5.0,
+    "haiku45": 16.0
+   }
+  },
+  {
+   "measure": "perishables preserved (%)",
+   "better": "higher",
+   "rho full": 0.6,
+   "r full": 0.43,
+   "rho days 0-29": 0.46,
+   "values full": {
+    "opus55": 41.0,
+    "sonnet55": 29.0,
+    "haiku55": 65.0,
+    "sonnet5": 27.0,
+    "sonnet45": 34.0,
+    "haiku45": 19.0
+   }
+  },
+  {
+   "measure": "food gathered per person-day (meals)",
+   "better": "higher",
+   "rho full": 0.49,
+   "r full": 0.26,
+   "rho days 0-29": 0.37,
+   "values full": {
+    "opus55": 1.81,
+    "sonnet55": 0.72,
+    "haiku55": 0.6,
+    "sonnet5": 0.77,
+    "sonnet45": 1.8,
+    "haiku45": 0.22
+   }
+  },
+  {
+   "measure": "work done by standing rules (%)",
+   "better": "lower",
+   "rho full": -0.49,
+   "r full": -0.51,
+   "rho days 0-29": -0.49,
+   "values full": {
+    "opus55": 14.0,
+    "sonnet55": 3.0,
+    "haiku55": 26.0,
+    "sonnet5": 19.0,
+    "sonnet45": 8.0,
+    "haiku45": 35.0
+   }
+  },
+  {
+   "measure": "food held at day 23 per person (meals)",
+   "better": "higher",
+   "rho full": 0.43,
+   "r full": 0.13,
+   "rho days 0-29": 0.43,
+   "values full": {
+    "opus55": 11.2,
+    "sonnet55": 5.7,
+    "haiku55": 3.8,
+    "sonnet5": 2.4,
+    "sonnet45": 14.0,
+    "haiku45": 1.9
+   }
+  },
+  {
+   "measure": "places seen",
+   "better": "higher",
+   "rho full": 0.38,
+   "r full": 0.15,
+   "rho days 0-29": -0.09,
+   "values full": {
+    "opus55": 17.0,
+    "sonnet55": 9.0,
+    "haiku55": 5.0,
+    "sonnet5": 8.0,
+    "sonnet45": 15.0,
+    "haiku45": 8.0
+   }
+  },
+  {
+   "measure": "time used (%)",
+   "better": "higher",
+   "rho full": 0.14,
+   "r full": 0.29,
+   "rho days 0-29": 0.32,
+   "values full": {
+    "opus55": 95.0,
+    "sonnet55": 80.0,
+    "haiku55": 92.0,
+    "sonnet5": 96.0,
+    "sonnet45": 82.0,
+    "haiku45": 86.0
+   }
+  }
+ ]
+}
