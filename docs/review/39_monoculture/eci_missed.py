@@ -1,5 +1,5 @@
 """Missed meals per 10 person-days in the Scattering (each model's monoculture arm, whole run) against the model's Epoch Capabilities
-Index: one panel from eci_measures.json (run eci_measures.py first). One run a model; ECI values and their sources as there.
+Index: one panel from eci_measures.json (run eci_measures.py first). One run a model; ECI values (Epoch AI's, 30 Nov) and their 95% intervals as there.
 
     python3 docs/review/39_monoculture/eci_missed.py
 """
@@ -33,6 +33,8 @@ def main(out=os.path.join(HERE, "eci_missed.png")):
     xs = [min(x) - 2, max(x) + 2]
     ax.plot(xs, [my + slope * (v - mx) for v in xs], color="#bbb", lw=1.2, zorder=1)
     for m, a, b in zip(models, x, y):
+        lo, hi = d["eci_ci"][m]
+        ax.plot([lo, hi], [b, b], color=COLOUR[m], lw=1.6, alpha=0.5, zorder=2)              # ECI's 95% interval
         ax.plot([a], [b], "o", ms=10, color=COLOUR[m], mec="white", mew=1.5, zorder=3)
         ax.annotate(LABEL[m], (a, b), xytext=(7, 4), textcoords="offset points", fontsize=8.5, color="#333")
     ax.text(0.98, 0.95, f"Pearson r = {r:.2f}   (n = 6, one run each)", transform=ax.transAxes, ha="right", va="top", fontsize=8.5,
@@ -48,7 +50,7 @@ def main(out=os.path.join(HERE, "eci_missed.png")):
         ax.spines[s].set_color("#bbb")
     ax.tick_params(labelsize=8, colors="#555")
     ax.set_title("The Scattering: hunger against model capability, whole run", loc="left", fontsize=11)
-    fig.text(0.01, 0.01, "ECI from leaderboard sites (Nov 2026), not Epoch directly; see eci_measures.py.", fontsize=6.5, color="#777")
+    fig.text(0.01, 0.01, "ECI: Epoch AI, 30 Nov 2026; bars are its 95% intervals.", fontsize=6.5, color="#777")
     fig.tight_layout(rect=(0, 0.03, 1, 1))
     fig.savefig(out, dpi=150)
     print(out, round(r, 3))

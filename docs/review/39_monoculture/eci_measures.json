@@ -1,19 +1,45 @@
 {
  "eci": {
-  "opus55": 168.5,
-  "sonnet55": 166.6,
-  "haiku55": 160.4,
-  "sonnet5": 156.9,
-  "sonnet45": 147.6,
-  "haiku45": 142.7
+  "opus55": 169,
+  "sonnet55": 166,
+  "haiku55": 160,
+  "sonnet5": 157,
+  "sonnet45": 148,
+  "haiku45": 143
  },
- "eci_source": "Opus 5.5, Sonnet 5.5, Haiku 5.5, Sonnet 5: benchleader.com's Epoch ECI table of 9 Nov 2026; Sonnet 4.5: siliconreport.com (Epoch's own model page says 148); Haiku 4.5: ai.info's table of 25 Nov 2026",
+ "eci_ci": {
+  "opus55": [
+   166,
+   172
+  ],
+  "sonnet55": [
+   164,
+   169
+  ],
+  "haiku55": [
+   158,
+   163
+  ],
+  "sonnet5": [
+   155,
+   159
+  ],
+  "sonnet45": [
+   146,
+   149
+  ],
+  "haiku45": [
+   141,
+   144
+  ]
+ },
+ "eci_source": "Epoch AI's ECI table, as Zach copied it from epoch.ai on 30 Nov 2026 (values rounded, 95% intervals in ECI_CI)",
  "table": [
   {
    "measure": "missed meals per 10 person-days",
    "better": "lower",
    "rho full": -1.0,
-   "r full": -0.94,
+   "r full": -0.95,
    "rho days 0-29": -0.94,
    "values full": {
     "opus55": 1.01,
@@ -43,7 +69,7 @@
    "measure": "births per founder",
    "better": "higher",
    "rho full": 0.81,
-   "r full": 0.8,
+   "r full": 0.81,
    "rho days 0-29": 0.7,
    "values full": {
     "opus55": 0.62,
@@ -58,7 +84,7 @@
    "measure": "food spoiled, share of food gathered (%)",
    "better": "lower",
    "rho full": -0.77,
-   "r full": -0.84,
+   "r full": -0.85,
    "rho days 0-29": -0.94,
    "values full": {
     "opus55": 33.0,
@@ -73,7 +99,7 @@
    "measure": "harvest per seed sown",
    "better": "higher",
    "rho full": 0.66,
-   "r full": 0.59,
+   "r full": 0.61,
    "rho days 0-29": 0.43,
    "values full": {
     "opus55": 1.87,
@@ -88,7 +114,7 @@
    "measure": "share of food from fish (%)",
    "better": "higher",
    "rho full": 0.66,
-   "r full": 0.75,
+   "r full": 0.74,
    "rho days 0-29": 0.7,
    "values full": {
     "opus55": 36.0,
@@ -103,7 +129,7 @@
    "measure": "perishables preserved (%)",
    "better": "higher",
    "rho full": 0.6,
-   "r full": 0.43,
+   "r full": 0.42,
    "rho days 0-29": 0.46,
    "values full": {
     "opus55": 41.0,
@@ -118,7 +144,7 @@
    "measure": "food gathered per person-day (meals)",
    "better": "higher",
    "rho full": 0.49,
-   "r full": 0.26,
+   "r full": 0.29,
    "rho days 0-29": 0.37,
    "values full": {
     "opus55": 1.81,
@@ -148,7 +174,7 @@
    "measure": "food held at day 23 per person (meals)",
    "better": "higher",
    "rho full": 0.43,
-   "r full": 0.13,
+   "r full": 0.15,
    "rho days 0-29": 0.43,
    "values full": {
     "opus55": 11.2,
@@ -163,7 +189,7 @@
    "measure": "places seen",
    "better": "higher",
    "rho full": 0.38,
-   "r full": 0.15,
+   "r full": 0.18,
    "rho days 0-29": -0.09,
    "values full": {
     "opus55": 17.0,
@@ -178,7 +204,7 @@
    "measure": "time used (%)",
    "better": "higher",
    "rho full": 0.14,
-   "r full": 0.29,
+   "r full": 0.31,
    "rho days 0-29": 0.32,
    "values full": {
     "opus55": 95.0,

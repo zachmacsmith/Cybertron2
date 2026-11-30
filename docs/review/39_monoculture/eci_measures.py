@@ -2,8 +2,8 @@
 the model's Epoch Capabilities Index (Zach, 30 Nov: "plot each model's capability in various things ... against ECI and see if any
 of them have strong correlations"). One run a model, six points: a Spearman rho needs |rho| >= 0.89 to clear p < 0.05 two-sided.
 
-ECI values: epoch.ai and the leaderboard sites were not reachable from the session; the values are as web search reported them, from
-more than one snapshot (see ECI_SOURCE), so differences of a point or two between models are within the noise of the index itself.
+ECI values: Epoch AI's own table, copied by Zach from epoch.ai on 30 Nov 2026 (the session cannot reach epoch.ai); rounded to whole
+points, with 95% intervals (ECI_CI). Neighbouring models' intervals overlap (Opus 5.5 and Sonnet 5.5; Haiku 5.5 and Sonnet 5).
 
     python3 docs/review/39_monoculture/eci_measures.py [/home/user/mono1]
 """
@@ -21,9 +21,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import intermediate_measures as IM  # noqa: E402
 
-ECI = {"opus55": 168.5, "sonnet55": 166.6, "haiku55": 160.4, "sonnet5": 156.9, "sonnet45": 147.6, "haiku45": 142.7}
-ECI_SOURCE = ("Opus 5.5, Sonnet 5.5, Haiku 5.5, Sonnet 5: benchleader.com's Epoch ECI table of 9 Nov 2026; Sonnet 4.5: "
-              "siliconreport.com (Epoch's own model page says 148); Haiku 4.5: ai.info's table of 25 Nov 2026")
+ECI = {"opus55": 169, "sonnet55": 166, "haiku55": 160, "sonnet5": 157, "sonnet45": 148, "haiku45": 143}
+ECI_CI = {"opus55": (166, 172), "sonnet55": (164, 169), "haiku55": (158, 163), "sonnet5": (155, 159), "sonnet45": (146, 149),
+          "haiku45": (141, 144)}
+ECI_SOURCE = "Epoch AI's ECI table, as Zach copied it from epoch.ai on 30 Nov 2026 (values rounded, 95% intervals in ECI_CI)"
 LABEL = {"opus55": "Opus 5.5", "sonnet55": "Sonnet 5.5", "haiku55": "Haiku 5.5", "sonnet5": "Sonnet 5", "sonnet45": "Sonnet 4.5",
          "haiku45": "Haiku 4.5"}
 COLOUR = {"opus55": "#1baf7a", "sonnet55": "#eb6834", "haiku55": "#2a78d6", "sonnet5": "#e87ba4", "sonnet45": "#b04a1c",
@@ -114,7 +115,7 @@ def main(root="/home/user/mono1", out=os.path.join(HERE, "eci_measures.png")):
     fig.text(0.01, 0.005, "ECI: " + ECI_SOURCE + ". With six points |rho| must reach 0.89 for p < 0.05.", fontsize=7, color="#555")
     fig.tight_layout(rect=(0, 0.02, 1, 0.96))
     fig.savefig(out, dpi=150)
-    json.dump({"eci": ECI, "eci_source": ECI_SOURCE, "table": table}, open(out.replace(".png", ".json"), "w"), indent=1)
+    json.dump({"eci": ECI, "eci_ci": ECI_CI, "eci_source": ECI_SOURCE, "table": table}, open(out.replace(".png", ".json"), "w"), indent=1)
     for t in table:
         print(f"{t['measure'][:44]:44} rho {t['rho full']:+.2f}  r {t['r full']:+.2f}  rho(0-29) {t['rho days 0-29']:+.2f}  ({t['better']} is better)")
     print(out)
