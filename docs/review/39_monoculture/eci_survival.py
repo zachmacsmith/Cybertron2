@@ -3,7 +3,7 @@ survival order? Does that match?"). Left: person-days lived over days 0 to 49 (e
 a survival measure without the cutoff of the end count. Right: alive at the end of the run. ECI and its 95% intervals from
 eci_measures.json (Epoch AI, 29 Nov 2026). One run a model.
 
-    python3 docs/review/39_monoculture/eci_survival.py [/home/user/mono1]
+    python3 docs/review/39_monoculture/eci_survival.py [/home/user/mono1]   (also writes eci_person_days.png, the left panel alone)
 """
 import json
 import math
@@ -26,7 +26,7 @@ def pearson(a, b):
     return sum((x - ma) * (y - mb) for x, y in zip(a, b)) / math.sqrt(sum((x - ma) ** 2 for x in a) * sum((y - mb) ** 2 for y in b))
 
 
-def main(root="/home/user/mono1", out=os.path.join(HERE, "eci_survival.png")):
+def main(root="/home/user/mono1", out=os.path.join(HERE, "eci_survival.png"), end_panel=True):
     d = json.load(open(os.path.join(HERE, "eci_measures.json")))
     models = list(d["eci"])
     pdays, end, note = {}, {}, {}
@@ -36,10 +36,13 @@ def main(root="/home/user/mono1", out=os.path.join(HERE, "eci_survival.png")):
         pdays[m] = sum(p.get(t, 0) for t in range(50))
         end[m] = ys[-1]
         note[m] = f"{ys[-1]:.0f} alive at day {xs[-1]}" if ys[-1] else f"died out, day {xs[-1]}"
-    fig, axes = plt.subplots(1, 2, figsize=(13, 5))
+    fig, axes = plt.subplots(1, 2, figsize=(13, 5)) if end_panel else plt.subplots(1, 1, figsize=(7.5, 5))
+    axes = list(axes) if end_panel else [axes]
     x = [d["eci"][m] for m in models]
-    for ax, vals, ylabel, title in ((axes[0], pdays, "person-days lived, days 0 to 49", "Person-days lived (no cutoff)"),
-                                    (axes[1], end, "people alive at the end of the run", "Alive at the end")):
+    panels = [(axes[0], pdays, "person-days lived, days 0 to 49", "Person-days lived (no cutoff)")]
+    if end_panel:
+        panels.append((axes[1], end, "people alive at the end of the run", "Alive at the end"))
+    for ax, vals, ylabel, title in panels:
         y = [vals[m] for m in models]
         mx, my = sum(x) / len(x), sum(y) / len(y)
         slope = sum((a - mx) * (b - my) for a, b in zip(x, y)) / sum((a - mx) ** 2 for a in x)
@@ -62,12 +65,16 @@ def main(root="/home/user/mono1", out=os.path.join(HERE, "eci_survival.png")):
         for s in ("left", "bottom"):
             ax.spines[s].set_color("#bbb")
         ax.tick_params(labelsize=8, colors="#555")
-    fig.suptitle("The Scattering: survival against model capability", x=0.01, ha="left", fontsize=11)
+    if end_panel:
+        fig.suptitle("The Scattering: survival against model capability", x=0.01, ha="left", fontsize=11)
+    else:
+        axes[0].set_title("The Scattering: person-days lived against model capability (days 0 to 49)", loc="left", fontsize=11)
     fig.text(0.01, 0.01, "ECI: Epoch AI, 29 Nov 2026; bars are its 95% intervals.", fontsize=6.5, color="#777")
-    fig.tight_layout(rect=(0, 0.03, 1, 0.95))
+    fig.tight_layout(rect=(0, 0.03, 1, 0.95 if end_panel else 1))
     fig.savefig(out, dpi=150)
     print(out)
 
 
 if __name__ == "__main__":
     main(*sys.argv[1:2])
+    main(*sys.argv[1:2], out=os.path.join(HERE, "eci_person_days.png"), end_panel=False)   # the person-days panel alone (Zach)
