@@ -1,0 +1,156 @@
+[
+ {
+  "window": "whole run",
+  "world": "Scattering",
+  "run": "m5_opus55",
+  "eci": 169,
+  "lines_per_person_day": 3.241
+ },
+ {
+  "window": "whole run",
+  "world": "Scattering",
+  "run": "m5_sonnet55",
+  "eci": 166,
+  "lines_per_person_day": 1.507
+ },
+ {
+  "window": "whole run",
+  "world": "Scattering",
+  "run": "m5_haiku55",
+  "eci": 160,
+  "lines_per_person_day": 3.724
+ },
+ {
+  "window": "whole run",
+  "world": "Scattering",
+  "run": "m5_sonnet5",
+  "eci": 157,
+  "lines_per_person_day": 4.835
+ },
+ {
+  "window": "whole run",
+  "world": "Scattering",
+  "run": "m5_sonnet45",
+  "eci": 148,
+  "lines_per_person_day": 6.567
+ },
+ {
+  "window": "whole run",
+  "world": "Scattering",
+  "run": "m5_haiku45",
+  "eci": 143,
+  "lines_per_person_day": 4.417
+ },
+ {
+  "window": "whole run",
+  "world": "Fallowmere",
+  "run": "m1b_opus55",
+  "eci": 169,
+  "across_per_person_day": 0.68
+ },
+ {
+  "window": "whole run",
+  "world": "Fallowmere",
+  "run": "m1b_sonnet55",
+  "eci": 166,
+  "across_per_person_day": 0.195
+ },
+ {
+  "window": "whole run",
+  "world": "Fallowmere",
+  "run": "m1b_haiku55",
+  "eci": 160,
+  "across_per_person_day": 0.115
+ },
+ {
+  "window": "whole run",
+  "world": "Fallowmere",
+  "run": "mono_m1_heads_orig",
+  "eci": 162.6,
+  "across_per_person_day": 0.431
+ },
+ {
+  "window": "whole run",
+  "world": "Fallowmere",
+  "run": "mono_m1_heads_fable",
+  "eci": 163.5,
+  "across_per_person_day": 0.535
+ },
+ {
+  "window": "days 0 to 15",
+  "world": "Scattering",
+  "run": "m5_opus55",
+  "eci": 169,
+  "lines_per_person_day": 3.228
+ },
+ {
+  "window": "days 0 to 15",
+  "world": "Scattering",
+  "run": "m5_sonnet55",
+  "eci": 166,
+  "lines_per_person_day": 1.355
+ },
+ {
+  "window": "days 0 to 15",
+  "world": "Scattering",
+  "run": "m5_haiku55",
+  "eci": 160,
+  "lines_per_person_day": 3.707
+ },
+ {
+  "window": "days 0 to 15",
+  "world": "Scattering",
+  "run": "m5_sonnet5",
+  "eci": 157,
+  "lines_per_person_day": 4.831
+ },
+ {
+  "window": "days 0 to 15",
+  "world": "Scattering",
+  "run": "m5_sonnet45",
+  "eci": 148,
+  "lines_per_person_day": 6.21
+ },
+ {
+  "window": "days 0 to 15",
+  "world": "Scattering",
+  "run": "m5_haiku45",
+  "eci": 143,
+  "lines_per_person_day": 4.669
+ },
+ {
+  "window": "days 0 to 15",
+  "world": "Fallowmere",
+  "run": "m1b_opus55",
+  "eci": 169,
+  "across_per_person_day": 0.508
+ },
+ {
+  "window": "days 0 to 15",
+  "world": "Fallowmere",
+  "run": "m1b_sonnet55",
+  "eci": 166,
+  "across_per_person_day": 0.161
+ },
+ {
+  "window": "days 0 to 15",
+  "world": "Fallowmere",
+  "run": "m1b_haiku55",
+  "eci": 160,
+  "across_per_person_day": 0.094
+ },
+ {
+  "window": "days 0 to 15",
+  "world": "Fallowmere",
+  "run": "mono_m1_heads_orig",
+  "eci": 162.6,
+  "across_per_person_day": 0.689
+ },
+ {
+  "window": "days 0 to 15",
+  "world": "Fallowmere",
+  "run": "mono_m1_heads_fable",
+  "eci": 163.5,
+  "across_per_person_day": 0.663
+ }
+]
