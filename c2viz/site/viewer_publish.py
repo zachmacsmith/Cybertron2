@@ -186,7 +186,7 @@ def main(argv=None) -> None:
         todo.append((rid, r))
     # several runs built at once, each in its own process (replaying a run's days is one core's work); each uploaded, with the run
     # list, by this process as soon as it is done
-    from concurrent.futures import ProcessPoolExecutor, as_completed
+    from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor, as_completed
     print(f"building {len(todo)} run(s), {min(a.jobs, len(todo) or 1)} at a time", flush=True)
     with ProcessPoolExecutor(max_workers=max(1, a.jobs)) as ex:
         jobs = {ex.submit(build_job, rid, r, repo, folder, str(cache), str(out), a.local, a.lean): (rid, r) for rid, r in todo}
@@ -202,10 +202,14 @@ def main(argv=None) -> None:
             catalog[r["name"]] = ({k: r.get(k) for k in SUMMARY} | {"id": rid, "days": idx["days"], "thumb": idx["thumb"], "strip": strip, "played": idx["played"]})
             if not (a.no_upload or a.local):                                # up as soon as it is built, with the list
                 write_catalog(out, repo, folder, key, catalog)
+                # on a thread with a time limit: a hung connection must not hold up every run built after it (it is sent again at the end)
+                up = ThreadPoolExecutor(1)
+                fut = up.submit(upload, repo, folder, out, f"viewer files for {r['name']} (c2viz {key})", [f"{folder}/{r['name']}/viewer/**", "viewer/catalog.json"])
                 try:
-                    upload(repo, folder, out, f"viewer files for {r['name']} (c2viz {key})", [f"{folder}/{r['name']}/viewer/**", "viewer/catalog.json"])
-                except Exception as e:                                      # noqa: BLE001 (tried again with the rest at the end)
-                    print(f"  {r['name']}: upload failed, left for the end: {e}", flush=True)
+                    fut.result(timeout=300)
+                except Exception as e:                                      # noqa: BLE001 (a failure or a hang: tried again at the end)
+                    print(f"  {r['name']}: upload failed or hung, left for the end: {type(e).__name__} {e}", flush=True)
+                up.shutdown(wait=False)
     if built or not a.only:
         write_catalog(out, repo, folder, key, catalog)
     print(f"built {len(built)} run(s) in {out}", flush=True)   # each uploaded as it was built; the end sends anything that failed
