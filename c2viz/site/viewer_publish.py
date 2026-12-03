@@ -14,7 +14,8 @@ saved as plain JSON the browser reads directly:
 
     <folder>/<run>/viewer/index.json     what was built, from which revision of the journal, by which c2viz code (code_key)
     <folder>/<run>/viewer/head.json      the world: places, parcels, roads, every building it ever had
-    <folder>/<run>/viewer/day/<d>.json   day d (from 0), with `words`: what people said that day (each reply's say and tell)
+    <folder>/<run>/viewer/day/<d>.json   day d (from 0), with `words`: what people said that day (each reply's say and tell), and
+                                         `minds`: each person's plan, evening and diary that day
     <folder>/<run>/viewer/thumb.jpg      the runs page's small map of day 1, when one has been drawn (by the site, in a browser)
     viewer/catalog.json                  every run with viewer files: its summary and its days in brief (the runs page's list)
 
@@ -25,12 +26,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import sys
 import time
 from pathlib import Path
 
-from c2viz.site.server import Builder, Catalog, code_key, day_talk, played
+from c2viz.site.server import Builder, Catalog, cast_of, code_key, day_minds, day_talk, played
 
 
 SUMMARY = ("name", "title", "planned_days", "seed", "people", "places", "generated", "models", "exported")
@@ -87,11 +89,13 @@ def build_run(r: dict, path: Path, cache: Path, folder: str, out: Path) -> tuple
     RM = RunModel(path)
     head = RM.head()
     head["meta"]["days"] = len(RM.days)
+    head["meta"]["cast"] = cast_of(path)
     dump(dest / "head.json", head)
     strip, alive0 = [], None
     for d in RM.days:
         day = RM.day(d)
         day["words"] = day_talk(path, d)
+        day["minds"] = day_minds(path, d)
         dump(dest / "day" / f"{d}.json", day)
         alive = sum(1 for p in (day.get("people") or {}).values() if p.get("alive", True))
         strip.append({"alive": alive, "season": (day.get("calendar") or {}).get("season"), "died": max(0, (alive0 if alive0 is not None else alive) - alive)})
@@ -106,7 +110,7 @@ def build_run(r: dict, path: Path, cache: Path, folder: str, out: Path) -> tuple
     return index, strip
 
 
-def build_job(rid: str, r: dict, repo: str, folder: str, cache: str, out: str, local: bool) -> tuple:
+def build_job(rid: str, r: dict, repo: str, folder: str, cache: str, out: str, local: bool, lean: bool = False) -> tuple:
     """One run, in a process of its own: its journal fetched and imported (cached), then its viewer files built."""
     t = time.time()
     if local:
@@ -116,6 +120,15 @@ def build_job(rid: str, r: dict, repo: str, folder: str, cache: str, out: str, l
         c.sha, c.hub_runs, c.hub_at = r["revision"], {rid: r}, time.time()   # this run only, as listed already
         path = c.path_of(rid)
     idx, strip = build_run(r, path, Path(cache), folder, Path(out))
+    if lean and not local:                                                  # the run's journal is not kept: its import and download
+        shutil.rmtree(path, ignore_errors=True)
+        snap = Path.home() / ".cache" / "huggingface" / "hub" / f"datasets--{repo.replace('/', '--')}" / "snapshots"
+        for d in snap.glob(f"*/{folder}/{r['name']}"):
+            for f in d.rglob("*"):
+                if f.is_symlink():                                          # the blob it points to, then the link
+                    Path(os.path.realpath(f)).unlink(missing_ok=True)
+                    f.unlink(missing_ok=True)
+            shutil.rmtree(d, ignore_errors=True)
     return idx, strip, time.time() - t
 
 
@@ -132,6 +145,7 @@ def main(argv=None) -> None:
     ap.add_argument("--upload-only", action="store_true", help="upload what an earlier build left in --out, building nothing")
     ap.add_argument("--cache", default=str(Path.home() / ".cache" / "c2viz-site"))
     ap.add_argument("--jobs", type=int, default=5, help="runs built at once (default 5)")
+    ap.add_argument("--lean", action="store_true", help="delete each run's downloaded and imported journal once it is built (saves disk on a big rebuild)")
     a = ap.parse_args(argv)
     from c2viz import touch as E
     repo, folder, cache = a.repo or E.default_repo(), a.folder or E.published_folder(), Path(a.cache)
@@ -176,7 +190,7 @@ def main(argv=None) -> None:
     from concurrent.futures import ProcessPoolExecutor, as_completed
     print(f"building {len(todo)} run(s), {min(a.jobs, len(todo) or 1)} at a time", flush=True)
     with ProcessPoolExecutor(max_workers=max(1, a.jobs)) as ex:
-        jobs = {ex.submit(build_job, rid, r, repo, folder, str(cache), str(out), a.local): (rid, r) for rid, r in todo}
+        jobs = {ex.submit(build_job, rid, r, repo, folder, str(cache), str(out), a.local, a.lean): (rid, r) for rid, r in todo}
         for f in as_completed(jobs):
             rid, r = jobs[f]
             try:

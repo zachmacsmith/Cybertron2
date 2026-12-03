@@ -233,6 +233,43 @@ def day_talk(run: Path, day: int) -> list:
     return out
 
 
+def day_minds(run: Path, day: int) -> dict:
+    """Each person's own account of a day, from the journal's committed replies: the morning's plan (the decision's why), the
+    evening's (its why), and the diary kept that night (the memory reply). The words are the model's own."""
+    import sqlite3
+    con = sqlite3.connect(f"file:{run / 'run.db'}?mode=ro", uri=True)
+    try:
+        rows = con.execute(
+            "SELECT r.step, r.agent, p.parsed FROM requests r JOIN responses p ON p.key = r.key "
+            "JOIN steps s ON s.step = r.step AND s.attempt = r.attempt AND s.status = 'committed' "
+            "WHERE r.step IN (?, ?, ?) ORDER BY s.started, r.rowid", (f"d{day}.decide", f"d{day}.evening", f"d{day}.memory")).fetchall()
+    finally:
+        con.close()
+    out = {}
+    for step, agent, parsed in rows:
+        try:
+            j = json.loads(parsed or "{}")
+        except ValueError:
+            continue
+        if not isinstance(j, dict) or not agent:
+            continue
+        m, part = out.setdefault(agent, {}), step.split(".")[1]
+        if part == "memory":
+            text = j.get("memory") or j.get("why")
+            if isinstance(text, str) and text.strip():
+                m["diary"] = text.strip()
+        elif isinstance(j.get("why"), str) and j["why"].strip():
+            m["plan" if part == "decide" else "evening"] = j["why"].strip()
+    return out
+
+
+def cast_of(run: Path) -> dict:
+    """Who each person is at the start, from the world's spec: their livelihood, aim, trade and concerns (as their prompt has them)."""
+    spec = json.loads(local_spec_text(run) or "{}")
+    keep = ("livelihood", "aim", "trade", "concerns", "born", "partner")
+    return {n: {k: a[k] for k in keep if a.get(k) not in (None, "", [], {})} for n, a in (spec.get("agents") or {}).items()}
+
+
 def local_spec_text(run: Path) -> str:
     import sqlite3
     con = sqlite3.connect(f"file:{run / 'run.db'}?mode=ro", uri=True)
@@ -461,6 +498,10 @@ def handler(site: Site):
                         if not f.exists():
                             return self.json({"error": "not drawn yet"}, 404)
                         return self.send(200, f.read_bytes(), TYPES[f.suffix], cache="max-age=86400")   # a day: a redrawn map shows tomorrow
+                    if what == "minds" and len(parts) > 4:                    # a day's plans, evenings and diaries, from the journal
+                        return self.send(200, json.dumps(day_minds(site.builder(rid).path, int(parts[4]))).encode(), cache=True)
+                    if what == "cast":                                        # who each person is at the start
+                        return self.send(200, json.dumps(cast_of(site.builder(rid).path)).encode(), cache=True)
                     if what == "talk" and len(parts) > 4:                     # a day's words, read straight from the journal
                         return self.send(200, json.dumps(day_talk(site.builder(rid).path, int(parts[4]))).encode(), cache=True)
                     if what == "status":

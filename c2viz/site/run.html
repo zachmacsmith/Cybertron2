@@ -80,6 +80,19 @@
   .talk .m.priv .to { font-style: italic; color: var(--rim); }
   .talk .m p { margin: 1px 0 0; font: 14px/1.45 "Source Serif 4", Georgia, serif; color: #222; }
   .talk .none { color: var(--muted); padding: 8px 0 2px; }
+  /* a person, close up: who they are, their day, and their own account of it (a card at the map's top right) */
+  .card-p { position: fixed; right: 16px; width: min(340px, calc(100vw - 32px)); max-height: 58vh; overflow-y: auto; z-index: 5;
+    background: rgba(255,255,255,.97); border: 1px solid var(--border); border-radius: 6px; box-shadow: 0 6px 24px rgba(0,0,0,.12);
+    padding: 12px 14px 14px; font: 13.5px/1.45 "IBM Plex Sans", sans-serif; }
+  .card-p .x { position: absolute; top: 6px; right: 8px; border: 0; background: none; color: var(--muted); font-size: 18px; cursor: pointer; }
+  .card-p h3 { margin: 0 22px 2px 0; font: 600 18px "Source Serif 4", Georgia, serif; } .card-p h3 small { font: 400 13px "IBM Plex Sans", sans-serif; color: var(--muted); }
+  .card-p .sub { color: var(--muted); font-size: 12.5px; } .card-p .told { font: italic 13.5px/1.45 "Source Serif 4", Georgia, serif; color: #444; margin: 6px 0 0; }
+  .card-p .k { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 12px 0 3px; }
+  .card-p .chips span { display: inline-block; font-size: 12px; padding: 1px 7px; border-radius: 10px; background: var(--surface); margin: 2px 4px 0 0; }
+  .card-p .chips span.bad { background: #f7e3ea; color: var(--rim); }
+  .card-p p.own { margin: 0; font: 14px/1.5 "Source Serif 4", Georgia, serif; color: #222; }
+  .card-p ul { margin: 0; padding-left: 16px; } .card-p li { margin: 1px 0; }
+  .talk .m .who { cursor: pointer; } .talk .m .who:hover { text-decoration: underline; }
   .talk.shut { width: auto; } .talk.shut .tb { display: none; } .talk.shut .th { border-bottom: 0; }
 </style>
 </head>
@@ -104,6 +117,7 @@
 </div>
 <div class="map loading" id="map"><div class="loader" id="loader"><div class="px3"><i></i><i></i><i></i></div><span id="loadmsg">Fetching the run</span></div><div class="stage" id="stage"><canvas id="cv"></canvas></div></div>
 <div class="tip" id="tip"></div>
+<div class="card-p" id="pcard" hidden><button class="x" id="pcardx" aria-label="Close" title="Close">×</button><div id="pcardb"></div></div>
 <div class="talk" id="talk" hidden><div class="th"><span id="talkday">What they said</span><small id="talkn"></small><button id="talkx" aria-label="Hide the messages" title="Hide">–</button></div><div class="tb" id="talkb"></div></div>
 <script>
 "use strict";
@@ -206,7 +220,7 @@ addEventListener("mousemove", (e) => { if (!drag) return; const dx = e.clientX -
 addEventListener("mouseup", () => { setTimeout(() => { drag = null; map.classList.remove("drag"); }, 0); });
 cv.addEventListener("mousemove", (e) => { const h = at(e); if (h) { tip.style.display = "block"; tip.innerHTML = ""; tip.textContent = h.label + (h.info ? " — " + h.info : ""); tip.style.left = e.clientX + 14 + "px"; tip.style.top = e.clientY + 12 + "px"; } else tip.style.display = "none"; });
 cv.addEventListener("mouseleave", () => (tip.style.display = "none"));
-cv.addEventListener("click", (e) => { if (drag && drag.moved) return; const h = at(e); if (!h) return; if (h.kind === "node") { S.node = h.id; render(); } else if (h.kind === "exit") { S.node = h.to; render(); } });
+cv.addEventListener("click", (e) => { if (drag && drag.moved) return; const h = at(e); if (!h) return; if (h.kind === "node") { S.node = h.id; render(); } else if (h.kind === "exit") { S.node = h.to; render(); } else if (h.kind === "person") person(h.id); });
 const setDay = (i) => { S.day = Math.max(0, Math.min(V.days.length - 1, i)); render(); };
 function play(on) { S.playing = on; $("#play").textContent = on ? "❚❚" : "▶"; clearTimeout(S.timer); const t = () => { if (!S.playing) return; if (dragging()) { S.timer = setTimeout(t, 150); return; }   // the next day waits for a drag to end
   if (S.day >= V.days.length - 1) return play(false); setDay(S.day + 1); S.timer = setTimeout(t, 900); }; if (on) S.timer = setTimeout(t, 900); }
@@ -238,7 +252,7 @@ function playDay(on) { S.dayAnim = on ? { last: performance.now() } : null; $("#
   requestAnimationFrame(step); }
 $("#dayplay").onclick = () => playDay(!S.dayAnim);
 $("#clock").oninput = (e) => { playDay(false); S.t = +e.target.value / 100; render(); };
-document.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") setDay(S.day + 1); else if (e.key === "ArrowLeft") setDay(S.day - 1); else if (e.key === "Escape") { S.node = null; render(); } else if (e.key === " ") { e.preventDefault(); play(!S.playing); }
+document.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") setDay(S.day + 1); else if (e.key === "ArrowLeft") setDay(S.day - 1); else if (e.key === "Escape") { if (P.name) person(null); else { S.node = null; render(); } } else if (e.key === " ") { e.preventDefault(); play(!S.playing); }
   else if (e.key === "+" || e.key === "=" || e.key === "-") { const k = S.node ? "zoom" : "zoomW", z0 = S[k], cx = (map.scrollLeft + map.clientWidth / 2) / z0, cy = (map.scrollTop + map.clientHeight / 2) / z0;
     S[k] = Math.max(0.5, Math.min(10, z0 + (e.key === "-" ? -0.5 : 0.5))); render(); map.scrollLeft = cx * S[k] - map.clientWidth / 2; map.scrollTop = cy * S[k] - map.clientHeight / 2; } });
 render();
@@ -279,7 +293,7 @@ function words() {
     const m = list[i];
     if (!i || list[i - 1].p !== m.p) { const h = document.createElement("div"); h.className = "ph"; h.textContent = PHASE[m.p] || m.p; talkB.append(h); }
     const e = document.createElement("div"); e.className = "m" + (m.private ? " priv" : "");
-    const who = document.createElement("span"); who.className = "who"; who.textContent = m.from;
+    const who = document.createElement("span"); who.className = "who"; who.textContent = m.from; who.onclick = () => person(m.from);
     const to = document.createElement("span"); to.className = "to"; to.textContent = m.private ? ` to ${m.to}, privately` : ` to ${m.to || "everyone"}`;
     const t = document.createElement("p"); t.textContent = m.text;
     e.append(who, to, t); talkB.append(e);
@@ -289,7 +303,55 @@ function words() {
 }
 $("#talkx").onclick = () => { T.shut = !T.shut; talkEl.classList.toggle("shut", T.shut); $("#talkx").textContent = T.shut ? "+" : "–";
   $("#talkx").title = T.shut ? "Show" : "Hide"; $("#talkx").setAttribute("aria-label", T.shut ? "Show the messages" : "Hide the messages"); };
-const _render = render; render = function () { _render(); words(); };
+// the person card: who they are (the world's spec: household, model, what their prompt tells them of their living), their day
+// (where, how they are, what they did and carry), and their own account of it (the morning's plan, the evening's, the night's
+// diary), from the journal; it follows the day shown
+const P = { name: null, cast: null, minds: {} }, card = $("#pcard"), cardB = $("#pcardb");
+const castOf = () => P.cast = P.cast || (SERVER ? fetch(api("cast")).then((r) => (r.ok ? r.json() : {})).catch(() => ({})) : Promise.resolve(V.meta.cast || {}));
+const mindsOf = (d) => P.minds[d] = P.minds[d] || (SERVER ? fetch(api("minds/" + d)).then((r) => (r.ok ? r.json() : {})).catch(() => ({})) : Promise.resolve(V.days[d]?.minds || {}));
+const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const modelName = (m) => String(m || "").replace(/^claude-/, "").replace(/-(\d+)-(\d+)$/, " $1.$2").replace(/-(\d+)$/, " $1").replace(/^\w/, (c) => c.toUpperCase());
+const place = (id) => (ST.nodes[id] || {}).name || id;
+function person(name) {
+  P.name = name; P.day = null; card.hidden = !name;
+  if (name) { card.style.top = Math.max(12, map.getBoundingClientRect().top + 12) + "px"; fillCard(); }
+}
+$("#pcardx").onclick = () => person(null);
+async function fillCard() {
+  const name = P.name, d = S.day; if (!name) return; P.day = d;
+  const day = V.days[d] || {}, q = (day.people || {})[name], who = (V.meta.people || {})[name] || {};
+  const [cast, minds] = await Promise.all([castOf(), mindsOf(d)]); if (P.name !== name || S.day !== d) return;
+  const c = cast[name] || {}, m = minds[name] || {};
+  let h = `<h3>${esc(name)} <small>${esc(who.household || q?.household || "")}${who.household || q?.household ? " household" : ""}</small></h3>`;
+  h += `<div class="sub">${esc([q?.stage, q?.sex === "f" ? "woman" : q?.sex === "m" ? "man" : ""].filter(Boolean).join(" "))}${who.model ? " · played by " + esc(modelName(who.model)) : ""}</div>`;
+  if (c.livelihood || c.aim) h += `<p class="told">${esc(c.aim || c.livelihood)}</p>`;
+  h += `<div class="k">Day ${d + 1}</div>`;
+  if (!q) h += `<div class="sub">Not in the world on this day.</div>`;
+  else {
+    const chips = [];
+    chips.push(`<span>${q.alive ? (q.at ? "at " + esc(place(q.at)) : "on the road") : "dead"}</span>`);
+    if (!q.alive && q.cause) chips.push(`<span class="bad">${esc(q.cause)}</span>`);
+    if (q.hunger > 0 || q.missed > 0) chips.push(`<span class="bad">hungry${q.missed ? ` · ${q.missed} missed meal${q.missed > 1 ? "s" : ""}` : ""}</span>`);
+    if (q.wounded) chips.push(`<span class="bad">wounded</span>`);
+    if (q.pregnant) chips.push(`<span>with child</span>`);
+    h += `<div class="chips">${chips.join("")}</div>`;
+    const did = {};
+    for (const a of day.acts || []) if (a.actor === name) {
+      const t = `${a.verb}${a.tech ? " " + a.tech : ""}${a.item ? " " + a.item : ""}${a.for && a.for !== name ? " for " + a.for : ""}`;
+      did[t] = (did[t] || 0) + 1; }
+    const dl = Object.entries(did);
+    if (dl.length) h += `<div class="k">Did</div><ul>${dl.slice(0, 6).map(([t, n]) => `<li>${esc(t)}${n > 1 ? ` <span class="sub">×${n}</span>` : ""}</li>`).join("")}</ul>`;
+    const goods = Object.entries(q.carried || {}).filter(([, v]) => v >= 0.05).sort((a, b) => b[1] - a[1]);
+    if (goods.length) h += `<div class="k">Carrying</div><div class="sub">${goods.slice(0, 5).map(([g, v]) => `${esc(g)} ${v >= 10 ? Math.round(v) : Math.round(v * 10) / 10}`).join(" · ")}</div>`;
+  }
+  if (m.plan) h += `<div class="k">The morning's plan</div><p class="own">${esc(m.plan)}</p>`;
+  if (m.evening) h += `<div class="k">The evening</div><p class="own">${esc(m.evening)}</p>`;
+  if (m.diary) h += `<div class="k">Diary, that night</div><p class="own">${esc(m.diary)}</p>`;
+  const kept = SERVER || "minds" in day;                                // a run's files built before the cards have no plans or diaries
+  if (!m.plan && !m.evening && !m.diary && q && kept) h += `<div class="k">In their own words</div><div class="sub">${who.model ? "Nothing kept for this day." : "Played by the engine's script: no words of their own."}</div>`;
+  cardB.innerHTML = h;
+}
+const _render = render; render = function () { _render(); words(); if (P.name && P.day !== S.day) fillCard(); };   // once a day, not every frame
 render();
 // the rest of the days, in order; the slider grows as they come, and a day asked for in the link is shown when it arrives
 (async () => {
