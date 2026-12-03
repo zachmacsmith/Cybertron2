@@ -239,6 +239,7 @@ unanswered is neither lost nor re-asked. Written by `python3 tools/records.py ne
 | O-219 | **Delete the two bot runs published by mistake after Zach said bot runs are not published (bot_test10 whole; m1_bot8 possibly partial): my queued job was not stopped** | ask Zach | 2026-12-01 | bench |
 | ~~O-220~~ | **Run all-Haiku 5.5 controls of Fallowmere (60 days) and the Scattering (50 days) on the current engine, about $2 each, so the Opus-heads arms can be read without the plough-fix confound (D5-24); optionally all-Opus controls too, about $115 to $130 each** | ask Zach | 2026-12-01 | bench |
 | ~~O-221~~ | **Rerun the Opus-heads arms on the code their worlds' 5.5 arms ran on (Fallowmere 008566eb, the Scattering 00c8cb9b), with only seat_models (D5-26) carried back as one commit on a branch from each, about $70 for both** | ask Zach | 2026-12-01 | bench |
+| O-222 | **Write up a proposal: a seeded storytelling custom (on some evenings the old tales and the year's lessons are told by the hearth), as a two-arm experiment (custom against none) on one world, measured by how much seeded lore the run-born generation carries** | ask Zach | 2026-12-05 | bench |
 
 ## Flagged for later (deferred)
 
