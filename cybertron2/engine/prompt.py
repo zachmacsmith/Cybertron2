@@ -954,7 +954,7 @@ def _memory_sections(mind) -> list:
     L = ["## What you remember\n" + "\n".join(f"- {x}" for x in mem)] if mem else []
     kept = (mind.store.get("kept") or {}).get("lines") or []                  # kept for good, word for word (D4-64)
     if kept:
-        L.append("## Kept for good\n" + "\n".join(f"- {x['text']}" for x in kept))
+        L.append("## Your long-term memories\n" + "\n".join(f"- {x['text']}" for x in kept))
     if rewrite:
         text = (mind.store.get("memory") or {}).get("text")
         if text:

@@ -471,3 +471,4 @@ Newest first. Ideas decided or rejected in conversation before 23 Oct are backfi
 | 28 Nov | each craft's description as one 'what it does' in a version for each familiarity, shown in place of the others | accepted in part: D5-12 | [craft_lines.md](craft_lines.md) |
 | 29 Nov | Narrowdale, the second bicultural world: a run-born child given its mother's goal, and played by its mother's model in a world of peoples | accepted in part: D5-22, D5-23 | [bicultural_world_2.md](bicultural_world_2.md) |
 | 29 Nov | seat models: a household's head on one model, the rest on another, passing with the headship | retrospective, accepted: D5-26 | [seat_models.md](seat_models.md) |
+| 3 Dec | the kept lines shown as "Your long-term memories" (was "Kept for good") | retrospective, accepted: D5-28 | [long_term_memories_heading.md](long_term_memories_heading.md) |
