@@ -7,7 +7,7 @@ updated: "2026-11-24"
 
 # Priority thread b (W-112)
 
-*active · 37.2 · touched 24 Nov (5 days ago)*
+*active · 37.2 · touched 24 Nov (9 days ago)*
 
 > **Next:** a new session takes it (proposals/architecture_overhaul.md, Start here): finish surveys A and B, then the target architecture
 

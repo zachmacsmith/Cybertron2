@@ -1,6 +1,6 @@
 # Cybertron 2
 
-*The records, rebuilt from main after every push (last 2026-11-29). Read only: ask a session to change anything.*
+*The records, rebuilt from main after every push (last 2026-12-03). Read only: ask a session to change anything.*
 
 [The desk](https://claude.ai/artifact/MAn9WhTy6gGjpjcL3duoVm): the same, as a page, refreshed weekly.
 
@@ -119,22 +119,8 @@
 ## Queued and paused (21)
 [[W-12 Forays trips out into the land and back, with what is found and told|W-12]] Forays: trips out into the land and back, with what is found and told, [[W-13 Brookend survival world, rerun p2|W-13]] Brookend survival world, rerun p2, [[W-16 The engine overhaul|W-16]] The engine overhaul, [[W-58 The runs world with a model to each household|W-58]] The runs world with a model to each household, [[W-67 Extending the wildlife economy|W-67]] Extending the wildlife economy, [[W-68 Writing 37.2's decisions into the spec (about 52 missing)|W-68]] Writing 37.2's decisions into the spec (about 52 missing), [[W-70 Verbs and livelihood archetypes, before the engine rework|W-70]] Verbs and livelihood archetypes, before the engine rework, [[W-76 The timber economy|W-76]] The timber economy, [[W-86 Households generalised into institutions and laws|W-86]] Households generalised into institutions and laws, [[W-87 Health, fatigue and illness|W-87]] Health, fatigue and illness, [[W-88 The coast and the sea|W-88]] The coast and the sea, [[W-89 Trade between villages markets, carriage, what flows where|W-89]] Trade between villages: markets, carriage, what flows where, [[W-90 Textiles and clothing|W-90]] Textiles and clothing, [[W-91 Pottery and clay crocks, ovens, daub, bricks|W-91]] Pottery and clay: crocks, ovens, daub, bricks, [[W-92 Boats, barrels and the cooper|W-92]] Boats, barrels and the cooper, [[W-93 Demography and growth|W-93]] Demography and growth, [[W-94 Timed actions|W-94]] Timed actions, [[W-95 Stone and quarrying|W-95]] Stone and quarrying, [[W-96 Space unified everywhere|W-96]] Space unified everywhere, [[W-106 Stage 5 of the wave, works|W-106]] Stage 5 of the wave, works, [[W-107 Stage 5b of the wave, the gaps closed|W-107]] Stage 5b of the wave, the gaps closed
 
-## Decided this week (96)
+## Decided this week (1)
 - [[D6-1 A household's or a person's rules hold as written, a keep floor…|A household's or a person's rules hold as written, a keep floor… (D6-1)]]
-- [[D2-357 D2-306 as meant|D2-306 as meant (D2-357)]]
-- [[D2-356 A technique's name, what it does, what it needs and its working hints…|A technique's name, what it does, what it needs and its working hints… (D2-356)]]
-- [[D2-355 Tests a change runs only the tests of the modules it touches|Tests: a change runs only the tests of the modules it touches (D2-355)]]
-- [[D2-354 The architecture is a healthy balance, not a strict one|The architecture is a healthy balance, not a strict one (D2-354)]]
-- [[D2-353 Everything new in the engine is built within the agreed architecture…|Everything new in the engine is built within the agreed architecture… (D2-353)]]
-- [[D2-352 Familiarity and the interface|Familiarity and the interface (D2-352)]]
-- [[D2-351 What a person is shown follows what they have learnt|What a person is shown follows what they have learnt (D2-351)]]
-- [[D2-350 Every act and every technique a person can take is registered with…|Every act and every technique a person can take is registered with… (D2-350)]]
-- [[D2-349 Founders' seeded lines about other households follow where they live…|Founders' seeded lines about other households follow where they live… (D2-349)]]
-- [[D2-348 A water-only village is made able to last the year by|A water-only village is made able to last the year by (D2-348)]]
-- [[D2-347 A water-only village should be able to last the year|A water-only village should be able to last the year (D2-347)]]
-- [[D2-346 The signs design|The signs design (D2-346)]]
-- [[D2-345 Zach's go for stage 5|Zach's go for stage 5 (D2-345)]]
-- [[D2-344 No worked example of a conditional rule is added to the rules block|No worked example of a conditional rule is added to the rules block (D2-344)]]
 
 ## The world, by area
 - **agents**: [[agents - actions|actions]], [[agents - aims|aims]], [[agents - models|models]], [[agents - modifiers|modifiers]], [[agents - standing_orders|standing_orders]], [[agents - work|work]]
