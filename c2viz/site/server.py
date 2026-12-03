@@ -46,6 +46,7 @@ class Catalog:
     def __init__(self, roots, repo, folder, revision, hub, cache):
         self.roots, self.repo, self.folder, self.revision, self.hub, self.cache = [Path(r) for r in roots], repo, folder, revision, hub, cache
         self.sha, self.hub_runs, self.hub_error, self.hub_at = None, {}, None, 0.0
+        self.hf_cache = None                                                # where journals are downloaded (None: Hugging Face's own cache)
         self.lock = threading.Lock()
 
     def local(self) -> dict:
@@ -162,7 +163,7 @@ class Catalog:
         if not (out / "run.db").exists():
             from huggingface_hub import snapshot_download
             from c2viz import touch as E
-            local = snapshot_download(repo_id=self.repo, repo_type="dataset", revision=r["revision"],
+            local = snapshot_download(repo_id=self.repo, repo_type="dataset", revision=r["revision"], cache_dir=self.hf_cache,
                                       allow_patterns=[f"{self.folder}/{r['name']}/journal/*", f"{self.folder}/{r['name']}/manifest.json",
                                                       f"{self.folder}/{r['name']}/run.json"])
             E.import_run(Path(local) / self.folder / r["name"], out)

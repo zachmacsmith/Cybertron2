@@ -118,17 +118,14 @@ def build_job(rid: str, r: dict, repo: str, folder: str, cache: str, out: str, l
     else:
         c = Catalog([], repo, folder, "main", True, Path(cache))
         c.sha, c.hub_runs, c.hub_at = r["revision"], {rid: r}, time.time()   # this run only, as listed already
+        if lean:                                                            # downloaded to a folder of its own, shared with no other run
+            dl = Path(cache) / "downloads" / r["name"]
+            c.hf_cache = str(dl)
         path = c.path_of(rid)
     idx, strip = build_run(r, path, Path(cache), folder, Path(out))
-    if lean and not local:                                                  # the run's journal is not kept: its import and download
+    if lean and not local:                                                  # the run's journal is not kept: its import and its download
         shutil.rmtree(path, ignore_errors=True)
-        snap = Path.home() / ".cache" / "huggingface" / "hub" / f"datasets--{repo.replace('/', '--')}" / "snapshots"
-        for d in snap.glob(f"*/{folder}/{r['name']}"):
-            for f in d.rglob("*"):
-                if f.is_symlink():                                          # the blob it points to, then the link
-                    Path(os.path.realpath(f)).unlink(missing_ok=True)
-                    f.unlink(missing_ok=True)
-            shutil.rmtree(d, ignore_errors=True)
+        shutil.rmtree(dl, ignore_errors=True)
     return idx, strip, time.time() - t
 
 
@@ -145,6 +142,7 @@ def main(argv=None) -> None:
     ap.add_argument("--upload-only", action="store_true", help="upload what an earlier build left in --out, building nothing")
     ap.add_argument("--cache", default=str(Path.home() / ".cache" / "c2viz-site"))
     ap.add_argument("--jobs", type=int, default=5, help="runs built at once (default 5)")
+    ap.add_argument("--stale-before", default=None, help="also rebuild runs whose viewer files were built before this time (ISO, UTC)")
     ap.add_argument("--lean", action="store_true", help="delete each run's downloaded and imported journal once it is built (saves disk on a big rebuild)")
     a = ap.parse_args(argv)
     from c2viz import touch as E
@@ -178,7 +176,8 @@ def main(argv=None) -> None:
         if not a.local and not a.force:
             old = published_index(repo, folder, r["name"], cat.sha)
             republished = bool(r.get("exported") and old and old.get("built") and r["exported"] > old["built"])   # run replaced since
-            if old and not republished and (old.get("code_key") == key or not a.refresh):  # built already (by this code, or an older one unless --refresh)
+            stale = bool(a.stale_before and (old or {}).get("built", "") < a.stale_before)   # built before a given time: rebuilt
+            if old and not republished and not stale and (old.get("code_key") == key or not a.refresh):  # built already (by this code, or an older one unless --refresh)
                 print(f"  {r['name']}: up to date" if old.get("code_key") == key else f"  {r['name']}: built (older c2viz {old.get('code_key')}; --refresh rebuilds)", flush=True)
                 if r["name"] in catalog:                                    # its summary and dates, fresh; the journal's own date
                     have = mine.get(rid)                                    # if it is on this machine
