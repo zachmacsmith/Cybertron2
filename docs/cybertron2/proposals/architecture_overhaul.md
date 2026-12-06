@@ -182,6 +182,21 @@ The whole engine; `feature_packages.md` (to be revised or replaced by this); `sp
   - promotions are left to content work.
 
   The first step is revised to stored bot-played replays and prompt snapshots, as test code needing no freeze (offer OA-1).
+- **6 Dec 2026 (later): a second read, of the history, Zach's concerns and the deferred work** (target.md §16). The read covered all
+  2,330 commits, the documentation, and Zach's quoted concerns. It found that what holds is what is checked mechanically when it is
+  written, while rules in prose do not hold. No CI runs a test. Changes taken:
+  - enforcement (a CI job) comes first, with OA-1 (ask QA-9, against D2-355);
+  - the fixtures cover several worlds;
+  - the settings-path freeze comes before the registries;
+  - the cheap half of the decision trace is restored;
+  - no hand-kept lists;
+  - names are unique by construction;
+  - `data.py` is split early.
+
+  Seven deferred threads were built in the architecture on paper. Five need a missing kind: versioned state fragments, a world-file
+  schema, named predicates, an engine-side model call, and units and clocks in every check. Institutions are not shown to fit and
+  are named as an open boundary. Corrected: the content freeze held (148 engine lines since 25 Nov). The target is to be rewritten
+  as one document.
 
 ## Sources
 

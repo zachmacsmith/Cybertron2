@@ -478,7 +478,7 @@ own architecture, then read this draft. Its report is summarised here. Its main 
 - `Here`'s private world (`._w`) is reached from 73 places outside `here.py`;
 - 1,034 imports in `engine/` sit inside functions;
 - `wild/areas.py:20`, `:140` import the generator (a fourth backward import, besides §13's three);
-- `data.py` defines `MODIFIERS` twice (`:813`, `:1277`);
+- `data.py` defines `MODIFIERS` twice (`:813`, `:1277`; not a merge artefact: packages A and B, built in parallel on 23 Oct, each added it, ff52fb35 and a1db4346);
 - c2viz rebuilds a `World` from the spec and a checkpoint (`c2viz/touch.py:44-47`, `:72-74`) and uses `Here`.
 
 One claim was wrong: the change log does have readers (`views.py:115`, `c2viz/source.py:40`, `c2viz/timeline.py:64`). What has none
@@ -528,7 +528,7 @@ same four breaking shapes (§1.2) independently.
     with separately calibrated numbers. Merging them for uniformity alone is most of the 35 to 52 days. estimate.md already paced
     them by content. The reviewer goes further: none is done unless content touches it. Taken.
 11. **The riskiest assumption is that the preconditions will be granted.** Every phase waits on a content freeze (Q-101) and a tag
-    (Q-110). Twelve days on, phase 0 has not landed and the engine has grown by 1,369 lines. The first step must need neither.
+    (Q-110). Twelve days on, phase 0 has not landed. (First written here as "the engine has grown by 1,369 lines": wrong. That growth was on 24 Nov itself, after this draft's base commit; since 25 Nov the engine has gained 148 lines, so the freeze held. Corrected in §16.) The first step must need neither.
 
 **Where this draft keeps its own position:**
 - **Shared mechanisms stay a named part.** The reviewer folds them into the world rules. The difference is small: a mechanism is
@@ -589,6 +589,75 @@ checkpoint-plus-changes property test. This is test code, not engine code: it ne
 and every later step rests on it (offer OA-1). The first structural change after it is the yield-kind registry with result objects
 (`verbs.py`'s switch), since every new act edits that hub and the change can be shown to be byte-identical.
 
+## 16. A second read: the history, Zach's concerns, and the deferred work in this architecture (6 Dec)
+
+At Zach's ask, a second reviewer read three things:
+- the whole history (2,330 commits since 4 Oct);
+- the documentation and process;
+- Zach's recurring concerns, quoted from the decision rows and audits.
+
+It then sketched seven of the largest deferred threads in §15's architecture. Checked in the code and history:
+- the engine gained 148 lines after 24 Nov;
+- the only CI job (`.github/workflows/records.yml`) runs the records check and no test, and says "a direct push to main cannot be refused";
+- `livelihoods.fill` is called only from `make_eelmouth.py:86`;
+- `landgen/write.py:84` writes `river` only as river, brook or none;
+- `signs.py:2476` skips the generic run rows for the three kinds `wild/river.py` names.
+
+**What the history shows.** The spine was set in the first days and held. Since then, everything has attached at the joins.
+- **A few hub files take every thread's edits.** Between 20 and 24 Nov, `verbs.py` was changed under eight threads. Since the
+  split, the most-changed files are `data.py` (75 commits) and `verbs.py` (69).
+- **The unit of the history is the work package, not the feature.** Tests are named after briefs, and 39 of 158 proposals are
+  "retrospective".
+- **Each wave had one test world.**
+- **Several engines live behind settings.** A line was built into a prompt path that no live world takes.
+- **Redesign by replacement.** Almost nothing is reverted, so old paths stay.
+
+On process, what holds is what is checked mechanically at the moment of writing: ids, items, the chokepoint. What is written as a
+rule holds until the next hand-over. Zach's words show this most often:
+- "I shouldn't have to tell you again every single time" (D2-353, 24 Nov);
+- "I seem to keep aiming for supposedly general architectures and then they break and you build around them" (24 Nov);
+- "If we build a type of action and don't describe it then it pretty much doesn't exist!" (D2-350);
+- and, against over-correcting, "or be too rigid that the only way to keep building quickly is turn back to ad hoc fixes" (D2-354).
+
+**What it changes in §15:**
+
+1. **Enforcement comes first, not fixtures alone.** Load checks stop a world from building, so they enforce themselves. Counters
+   and replays do not: nothing runs them, since no CI runs a test. So the first step (OA-1) becomes the stored replays plus a CI
+   job on every push. The job runs the replays, the prompt snapshots, the four counters and the load check, on several worlds.
+   That conflicts with D2-355 ("Only run relevant module tests"), which is about what sessions run, not CI. The question is
+   asked as QA-9.
+2. **The fixtures cover more than one world:** Eelmouth, an old world, and a generated one (estimate.md phase 0 had this; §15 lost
+   it). A suite on Eelmouth alone would enshrine the fitted world.
+3. **The settings-path freeze (QA-6) comes before any registry work.** Otherwise every snapshot and counter is multiplied by the
+   paths. A line built into a dead path is the history's own example.
+4. **The cheap half of the decision trace is restored** (§15 item 9 had deferred all of it). Keep `decided: [...]` on
+   registrations and the query "live decisions nothing cites". The audits found 40 of 74 design gaps built nowhere, and 47 of 79
+   untracked. Hashes and the changelog stay deferred.
+5. **No hand-kept list.** The list of local mechanisms (§4) is generated from manifests, not kept beside the guard. A one-module
+   feature declares its public names, and the import test checks them; that is the promotion signal where there is no `local/`.
+6. **Names unique by construction:** state keys, sign names and predicates are namespaced by feature, as DV-1 did for ids. §14
+   item 3 only detected a clash.
+7. **Splitting `data.py`'s rows into per-feature files comes early.** It is the most-edited file, the change is byte-identical, and
+   (inferred) it removes as much merge traffic as the yield-kind registry.
+8. **Say which steps go ahead on defaults.** Zach's queue is the slowest part (54 open asks). Each step in §8 states whether it
+   waits on him.
+
+**Missing kinds, found by building the deferred threads in this architecture:**
+
+| Thread | What it stresses | Verdict | What it needs added |
+|---|---|---|---|
+| Works (stage 5, W-106) | promotion | works with changes | versioned state fragments with migration as a seed step; a parts registry |
+| Waters made general (W-108) | builders | works | **a world-file schema** naming the stage that writes each field and the rule that reads it (the fisher's lore reads `river_class`, which nothing writes); sign rows derived from another registry's rows; a named calibration lever |
+| Signs (W-103) | minds | works | where the sign and prompt-line registries live (the kernel: minds sit below the world rules, so they cannot import features); queries declared by the owning feature; the instrument's version per run, definite |
+| Environment and weather (W-49, W-51) | coupling | works with changes | others write a feature's state only through its primitives; **named predicates** kept as a registry (only the combinators are cut); rules that draw, in a distribution form (as `outcomes.py`); a static layer (the kept land) |
+| Forays (W-12) | the day, players | works with changes | **an engine-side model call that is not a player** (recorded, costed, with a deterministic stand-in); acts in two steps; the result object carries the route for minds |
+| Institutions and trade (W-86, W-89; L-106) | outside the five parts | not shown to fit | named as an open boundary now, so claims and the place gateway are not fixed to households; the household book's grammar kept as a mechanism |
+| Space and the grid (W-96, W-25) | row schemas | works if units and clocks stay | units and clocks required in every registry's check (§15 item 6's "plain registries" must not drop them) |
+
+**The document itself.** This target now contradicts itself: §1 to §9 state the design that §15 and §16 revise (QA-8 still says
+"readers read the journal only"; §1 cites `verbs._technique` at its 24 Nov lines). It is rewritten as one current document before
+Zach is asked to approve it, with this history kept in the proposal.
+
 ## 9. Open questions for Zach
 
 1. **The shape (QA-1).** Is the target right: one registry form, three layers, the lifecycle with promotion at the second user, folders
@@ -621,4 +690,4 @@ and every later step rests on it (offer OA-1). The first structural change after
 - The interface rebuild's registry is now on main (`engine/iface.py`, with a load-time `check`). It is the nearest model of the
   registry form and should be read in full before step 1 is briefed; §13 and §14 read only its outline.
 
-*Current as of 6 Dec 2026 (c39909b9): §13, §14 and §15 added.*
+*Current as of 6 Dec 2026 (e135dde4): §13 to §16 added; to be rewritten as one document.*

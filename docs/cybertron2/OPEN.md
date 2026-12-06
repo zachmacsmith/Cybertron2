@@ -163,6 +163,7 @@ takes L-100 and up. Rows below L-60 keep their numbers.
 | QA-6 | **Whether worlds off the standard settings (old prompt, no evening, no tags) still run on the new engine, or freeze at a commit under the replay policy, so the migration covers one engine (target.md §14 item 1)** | | arch |
 | QA-7 | **Whether each feature declares the state keys it writes and reads, today's included, as a fragment the core assembles (target.md §14 item 2)** | | arch |
 | QA-8 | **Whether the systems around the engine (generator, capacity model, gate, bots, viewer) follow four contracts: builders write a world file, analyses call the engine's own functions, players share one view and parse, readers read the journal only; the start checks move to a runner and the named-branch guard covers all of cybertron2 (target.md §13)** | | arch |
+| QA-9 | **Whether a CI job on every push runs a small set of stored bot-played replays (Eelmouth, an old world, a generated one), the prompt snapshots, the four counters and the load check, while sessions still run only the touched modules' tests (D2-355) (target.md §16 item 1)** | | arch |
 
 ## Offers and promises
 
