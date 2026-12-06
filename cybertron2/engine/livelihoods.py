@@ -62,7 +62,7 @@ ROWS = {
                "depends": {"needs": ["salt", "hay"], "gives": ["milk", "cheese"]}, "neighbour_line": "NB-HE"},
     "hunter": {"status": "built", "fits": {"covers": ["forest", "scrub", "heath"]}, "words": {"lives": "hunting and trapping"},
                "broad": ["hunt the wild", "snare", "dry meat", "crude weapon"], "capable": ["stalk", "den work", "salt meat", "tent", "bedroll", "snares"],
-               "specialisms": {"stalking": {"words": "stalking and drives", "crafts": ["stalk", "drive"], "lines": ["HU5", "HU6"]},
+               "specialisms": {"stalking": {"words": "stalking and drives", "crafts": ["stalk", "hunting drive"], "lines": ["HU5", "HU6"]},
                                "snares": {"words": "snares and small game", "crafts": ["snare", "snares"], "lines": ["HU7"]},
                                "dressing": {"words": "dressing the kill", "crafts": [], "lines": ["HU8"], "built": False}},   # u3's dressing
                "lines": {"broad": ["HU1", "HU2"], "capable": ["HU3", "HU4"], "youth": ["HU1"], "second": ["HU1", "HU2"]},
@@ -365,13 +365,13 @@ def fill(world: dict, skills: dict | None = None, seed=None, lines=True) -> dict
                     for t in r["capable"]:
                         k[t] = level_for(t, b, "capable")
                 for s, who in experts.items():
-                    if who == n:
-                        for t in r["specialisms"][s]["crafts"]:
+                    if who == n and s in r["specialisms"]:                 # a specialism is its own living's (two core livings:
+                        for t in r["specialisms"][s]["crafts"]:          # a wright is the builder's, not the woodsman's; W-107)
                             k[t] = "known"
-                if n in helps:
+                if n in helps and helps[n] in r["specialisms"]:
                     for t in r["specialisms"][helps[n]]["crafts"]:
                         k.setdefault(t, "rough")
-                if n in appr:
+                if n in appr and appr[n] in r["specialisms"]:
                     for t in r["specialisms"][appr[n]]["crafts"]:
                         k.setdefault(t, "rough")
             for lv in second:
@@ -464,19 +464,24 @@ def fill(world: dict, skills: dict | None = None, seed=None, lines=True) -> dict
                 mid += 1
             else:
                 a["model"] = cast["rest"]
-    # neighbours (u11 §3.3): aware of each other household's broad band
+    # neighbours (u11 §3.3): aware of each other household's broad band, in one's own village (D2-349's rule, W-111: "seen them at
+    # it all your life" is false of a household in another village)
+    from cybertron2.engine import founders as FD
+    from cybertron2.engine.world import plural
+    home = {hh: FD._hh_node(FD.Ctx(world, ms[0], report, report["households"].get(hh) or {}), hh)
+            for hh, ms in hhs.items() if ms}
     for n, a in agents.items():
         if a.get("stage") not in ("youth", "adult", "elder") or not a.get("household"):
             continue
         for hh, rep in report["households"].items():
-            if hh == a["household"]:
+            if hh == a["household"] or home.get(hh) != home.get(a["household"]):
                 continue
             for lv in rep["livelihoods"][:1]:
                 for t in ROWS[lv]["broad"]:
                     if t in TECHNIQUES and t not in (a.get("knows") or {}):
                         if (TECHNIQUES[t].get("basic")):
                             continue                                             # everyone's crafts need no seeing
-                        a.setdefault("aware_of", {})[t] = f"you have seen the {hh}s at it all your life"
+                        a.setdefault("aware_of", {})[t] = f"you have seen the {plural(hh)} at it all your life"
     if lines:
         from cybertron2.engine import founders as FD
         report["lines"] = FD.seed_world(world, report, seed)

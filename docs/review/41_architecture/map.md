@@ -45,7 +45,7 @@ In layers: about **68 core**, about **290 shared mechanisms**, about **38 owned 
    and registered behaviours**, not moving modules into folders. Moving folders without that, as feature_packages.md planned,
    would carry the named branches into the new folders (its own stated weakness: "it does not make content into data by itself").
 2. **Signs and acts are the two largest jobs** (57 and 35 mechanisms; 40 and 28 needing work). Both are what agents see and do, so
-   both change the experiment's stimulus. They need prompt snapshots and the replay decision (Q-104) before they are touched.
+   both change the experiment's stimulus. They need prompt snapshots and the replay decision (QA-3) before they are touched.
    That supports target.md §5's order: the yield-kind registry first (cheap, byte-identical), the sign names and subjects with
    the keyed-draw decision.
 3. **Set gear deserves its own place in target.md §5's queue.** The §5 table folds it under acts and stocks. The map shows it as

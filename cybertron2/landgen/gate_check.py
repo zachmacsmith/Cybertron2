@@ -18,6 +18,18 @@ import sys
 PRICE = re.compile(r"\b(graded|grade|score|points|scoring)\b|\b\d+\s*(coin|coins|pence|shillings)\b", re.I)
 
 
+
+def pinned(line) -> bool:
+    """A kept line pinned and tagged (fixed, with a tag saying what it is, e.g. the graded goal): put in on purpose, so exempt
+    from the seeded-line checks on length (P6) and on naming a price, a score or a grade (P20) (D5-3, Zach 24 Nov)."""
+    return isinstance(line, dict) and bool(line.get("fixed")) and bool(str(line.get("tag") or "").strip())
+
+def _family(model) -> str:
+    """A model's family from its id ("claude-haiku-4-5" and "claude-haiku-5-5": "haiku"), for the cast's tiers (P17)."""
+    parts = str(model or "").lower().split("-")
+    return parts[1] if len(parts) > 1 and parts[0] == "claude" else str(model or "").lower()
+
+
 def _f(out, check, level, text, who=None):
     out.append({"check": check, "level": level, "who": who, "text": text})
 
@@ -26,6 +38,8 @@ def people_checks(world: dict) -> list:
     """P1 to P21 on a world as written (spec form), with the fill's fields on its people and buildings (livelihoods.fill)."""
     from cybertron2.engine import livelihoods as LV
     from cybertron2.engine.data import TECHNIQUES
+    from cybertron2.engine.world import renamed
+    renamed(world)                                                             # crafts under their current names (Q-109)
     out = []
     skills = world.get("skills") or {}
     couple = {**{"capital_knowledge": True, "livelihood_land": True, "crafts_capital": True, "gates": True}, **(skills.get("couple") or {})}
@@ -92,9 +106,13 @@ def people_checks(world: dict) -> list:
             if len(kept) > 20:
                 _f(out, "P5", "refuse", f"{n}: {len(kept)} seeded lines, over the cap of 20", n)
             for x in kept:
+                if pinned(x):                                                  # a pinned, tagged line: put in on purpose (D5-3)
+                    continue
                 if len(str(x.get("text")).split()) > 40:
                     _f(out, "P6", "refuse", f"{n}: a line of {len(str(x['text']).split())} words: {x['text'][:60]}", n)
         for x in kept + [{"text": c} for c in world.get("customs") or []]:
+            if pinned(x):                                                      # D5-3
+                continue
             if PRICE.search(str(x.get("text") or "")):
                 _f(out, "P20", "refuse", f"{n}: a seeded line names a price, a score or a grade: {str(x.get('text'))[:80]}", n)
         if a.get("role") == "head" and lines_on and kept:                      # P14 (D2-279): the head's management lines
@@ -103,8 +121,9 @@ def people_checks(world: dict) -> list:
                 _f(out, "P14", "refuse", f"{n}: a head without HH1, HH3 and HH7", n)
     cast = [a.get("model") for a in agents.values() if a.get("stage") in ("adult", "elder", "youth") and a.get("model") not in (None, "bot")]
     from cybertron2.engine.livelihoods import CAST
-    if cast and all(m == CAST["rest"] for m in cast) and not (world.get("cast") or {}).get("allow_weak"):   # P17
-        _f(out, "P17", "refuse", "every acting person on the weakest model (an all-Haiku society)")
+    weak = _family(CAST["rest"])                                               # the weakest tier: the cast's "rest" model's family, any
+    if cast and all(_family(m) == weak for m in cast) and not (world.get("cast") or {}).get("allow_weak"):   # version (W-111)
+        _f(out, "P17", "warn", "every acting person on the weakest model's family (an all-Haiku society)")     # a flag, not a block (D5-4, Zach)
     for n, a in sorted(agents.items()):                                       # P16: heads and chokepoint keepers on the head model
         keeps = [bid for bid, b in (world.get("buildings") or {}).items() if b.get("keeper") == n
                  and any(LV.HOLDINGS[k]["chokepoint"] and LV.HOLDINGS[k]["of"](b) for k in LV.HOLDINGS)]
@@ -166,6 +185,44 @@ def check(world: dict, probe=True) -> dict:
     rep["verdict"] = "refuse" if rep["refuse"] else "pass"
     rep["probe"] = pr
     return rep
+
+
+def waivers(world: dict) -> dict:
+    """The checks a world waives, each with its reason (`gate: {waive: {P20: "why"}}`): a waived refusal is not run silently but
+    listed at the run's start and in its record (W-111 §4). A waiver without a reason is refused."""
+    w = (world.get("gate") or {}).get("waive") or {}
+    if not isinstance(w, dict):
+        raise ValueError("gate.waive is a map of check to reason, e.g. {P20: \"the graded goal line, D5-1\"}")
+    bad = sorted(k for k, v in w.items() if not str(v or "").strip())
+    if bad:
+        raise ValueError(f"gate.waive: no reason given for {', '.join(bad)}")
+    return {str(k): str(v) for k, v in w.items()}
+
+
+def at_start(world: dict) -> dict:
+    """The gate at a run's start (Q-100, W-111 §4): the people and making checks (no dry probe), with the world's waivers applied.
+    Returns the report with "waived" (the refusals the world waives, with their reasons) and the verdict over what is left."""
+    rep = check(world, probe=False)
+    wv = waivers(world)
+    rep["waived"] = [{**x, "reason": wv[x["check"]]} for x in rep["refuse"] if x["check"] in wv]
+    rep["refuse"] = [x for x in rep["refuse"] if x["check"] not in wv]
+    rep["verdict"] = "refuse" if rep["refuse"] else "pass"
+    return rep
+
+
+def start_line(rep: dict | None, ungated=False) -> str:
+    """One line for the run's start: what the gate found, and what was waived or overridden."""
+    if rep is None:
+        return "gate: not checked (no person in this run acts by a model)"
+    by = {}
+    for x in rep.get("waived") or []:
+        by.setdefault(x["check"], (x["reason"], []))[1].append(x)
+    w = "; ".join(f"{c} x{len(xs)} waived ({r})" for c, (r, xs) in sorted(by.items()))
+    if rep["verdict"] == "pass":
+        return "gate: pass" + (f"; {w}" if w else "")
+    n = sorted({x["check"] for x in rep["refuse"]})
+    return (f"WARNING: gate: UNGATED: {len(rep['refuse'])} refusals run anyway ({', '.join(n)})" if ungated else
+            f"gate: refuse ({', '.join(n)})") + (f"; {w}" if w else "")
 
 
 def main(argv=None) -> int:

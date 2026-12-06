@@ -14,7 +14,8 @@ saved as plain JSON the browser reads directly:
 
     <folder>/<run>/viewer/index.json     what was built, from which revision of the journal, by which c2viz code (code_key)
     <folder>/<run>/viewer/head.json      the world: places, parcels, roads, every building it ever had
-    <folder>/<run>/viewer/day/<d>.json   day d (from 0), with `words`: what people said that day (each reply's say and tell)
+    <folder>/<run>/viewer/day/<d>.json   day d (from 0), with `words`: what people said that day (each reply's say and tell), and
+                                         `minds`: each person's plan, evening and diary that day
     <folder>/<run>/viewer/thumb.jpg      the runs page's small map of day 1, when one has been drawn (by the site, in a browser)
     viewer/catalog.json                  every run with viewer files: its summary and its days in brief (the runs page's list)
 
@@ -25,12 +26,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import sys
 import time
 from pathlib import Path
 
-from c2viz.site.server import Builder, Catalog, code_key, day_talk, played
+from c2viz.site.server import Builder, Catalog, cast_of, code_key, day_minds, day_talk, played
 
 
 SUMMARY = ("name", "title", "planned_days", "seed", "people", "places", "generated", "models", "exported")
@@ -87,11 +89,13 @@ def build_run(r: dict, path: Path, cache: Path, folder: str, out: Path) -> tuple
     RM = RunModel(path)
     head = RM.head()
     head["meta"]["days"] = len(RM.days)
+    head["meta"]["cast"] = cast_of(path)
     dump(dest / "head.json", head)
     strip, alive0 = [], None
     for d in RM.days:
         day = RM.day(d)
         day["words"] = day_talk(path, d)
+        day["minds"] = day_minds(path, d)
         dump(dest / "day" / f"{d}.json", day)
         alive = sum(1 for p in (day.get("people") or {}).values() if p.get("alive", True))
         strip.append({"alive": alive, "season": (day.get("calendar") or {}).get("season"), "died": max(0, (alive0 if alive0 is not None else alive) - alive)})
@@ -106,6 +110,25 @@ def build_run(r: dict, path: Path, cache: Path, folder: str, out: Path) -> tuple
     return index, strip
 
 
+def build_job(rid: str, r: dict, repo: str, folder: str, cache: str, out: str, local: bool, lean: bool = False) -> tuple:
+    """One run, in a process of its own: its journal fetched and imported (cached), then its viewer files built."""
+    t = time.time()
+    if local:
+        path = r["path"]
+    else:
+        c = Catalog([], repo, folder, "main", True, Path(cache))
+        c.sha, c.hub_runs, c.hub_at = r["revision"], {rid: r}, time.time()   # this run only, as listed already
+        if lean:                                                            # downloaded to a folder of its own, shared with no other run
+            dl = Path(cache) / "downloads" / r["name"]
+            c.hf_cache = str(dl)
+        path = c.path_of(rid)
+    idx, strip = build_run(r, path, Path(cache), folder, Path(out))
+    if lean and not local:                                                  # the run's journal is not kept: its import and its download
+        shutil.rmtree(path, ignore_errors=True)
+        shutil.rmtree(dl, ignore_errors=True)
+    return idx, strip, time.time() - t
+
+
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--repo", default=None, help="the dataset of published runs (default: the project's)")
@@ -118,6 +141,9 @@ def main(argv=None) -> None:
     ap.add_argument("--local", action="store_true", help="build from the runs already imported on this machine, with no network; then upload with --upload-only")
     ap.add_argument("--upload-only", action="store_true", help="upload what an earlier build left in --out, building nothing")
     ap.add_argument("--cache", default=str(Path.home() / ".cache" / "c2viz-site"))
+    ap.add_argument("--jobs", type=int, default=5, help="runs built at once (default 5)")
+    ap.add_argument("--stale-before", default=None, help="also rebuild runs whose viewer files were built before this time (ISO, UTC)")
+    ap.add_argument("--lean", action="store_true", help="delete each run's downloaded and imported journal once it is built (saves disk on a big rebuild)")
     a = ap.parse_args(argv)
     from c2viz import touch as E
     repo, folder, cache = a.repo or E.default_repo(), a.folder or E.published_folder(), Path(a.cache)
@@ -143,41 +169,64 @@ def main(argv=None) -> None:
             catalog = {x["name"]: x for x in old.get("runs", []) if "hub:" + x["name"] in runs}
         except Exception:                                                   # noqa: BLE001 (none yet)
             pass
+    todo = []
     for rid, r in sorted(runs.items()):
         if a.only and r["name"] not in a.only:
             continue
         if not a.local and not a.force:
             old = published_index(repo, folder, r["name"], cat.sha)
             republished = bool(r.get("exported") and old and old.get("built") and r["exported"] > old["built"])   # run replaced since
-            if old and not republished and (old.get("code_key") == key or not a.refresh):  # built already (by this code, or an older one unless --refresh)
+            stale = bool(a.stale_before and (old or {}).get("built", "") < a.stale_before)   # built before a given time: rebuilt
+            if old and not republished and not stale and (old.get("code_key") == key or not a.refresh):  # built already (by this code, or an older one unless --refresh)
                 print(f"  {r['name']}: up to date" if old.get("code_key") == key else f"  {r['name']}: built (older c2viz {old.get('code_key')}; --refresh rebuilds)", flush=True)
                 if r["name"] in catalog:                                    # its summary and dates, fresh; the journal's own date
                     have = mine.get(rid)                                    # if it is on this machine
                     catalog[r["name"]] |= {k: r.get(k) for k in SUMMARY} | {"played": old.get("played") or (played(have["path"]) if have else None)}
                 continue
-        t = time.time()
-        try:
-            path = r["path"] if a.local else cat.path_of(rid)               # the journal, fetched and imported (cached)
-            idx, strip = build_run(r, path, cache, folder, out)
-        except Exception as e:                                              # noqa: BLE001 (one run's failure does not stop the rest)
-            print(f"  {r['name']}: FAILED {type(e).__name__}: {e}", flush=True)
-            continue
-        built.append(r["name"])
-        print(f"  {r['name']}: {idx['days']} days in {time.time() - t:.0f}s", flush=True)
-        catalog[r["name"]] = ({k: r.get(k) for k in SUMMARY} | {"id": rid, "days": idx["days"], "thumb": idx["thumb"], "strip": strip, "played": idx["played"]})
+        todo.append((rid, r))
+    # several runs built at once, each in its own process (replaying a run's days is one core's work); each uploaded, with the run
+    # list, by this process as soon as it is done
+    from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor, as_completed
+    print(f"building {len(todo)} run(s), {min(a.jobs, len(todo) or 1)} at a time", flush=True)
+    with ProcessPoolExecutor(max_workers=max(1, a.jobs)) as ex:
+        jobs = {ex.submit(build_job, rid, r, repo, folder, str(cache), str(out), a.local, a.lean): (rid, r) for rid, r in todo}
+        for f in as_completed(jobs):
+            rid, r = jobs[f]
+            try:
+                idx, strip, secs = f.result()
+            except Exception as e:                                          # noqa: BLE001 (one run's failure does not stop the rest)
+                print(f"  {r['name']}: FAILED {type(e).__name__}: {e}", flush=True)
+                continue
+            built.append(r["name"])
+            print(f"  {r['name']}: {idx['days']} days in {secs:.0f}s", flush=True)
+            catalog[r["name"]] = ({k: r.get(k) for k in SUMMARY} | {"id": rid, "days": idx["days"], "thumb": idx["thumb"], "strip": strip, "played": idx["played"]})
+            if not (a.no_upload or a.local):                                # up as soon as it is built, with the list
+                write_catalog(out, repo, folder, key, catalog)
+                # on a thread with a time limit: a hung connection must not hold up every run built after it (it is sent again at the end)
+                up = ThreadPoolExecutor(1)
+                fut = up.submit(upload, repo, folder, out, f"viewer files for {r['name']} (c2viz {key})", [f"{folder}/{r['name']}/viewer/**", "viewer/catalog.json"])
+                try:
+                    fut.result(timeout=300)
+                except Exception as e:                                      # noqa: BLE001 (a failure or a hang: tried again at the end)
+                    print(f"  {r['name']}: upload failed or hung, left for the end: {type(e).__name__} {e}", flush=True)
+                up.shutdown(wait=False)
     if built or not a.only:
-        dump(out / "viewer" / "catalog.json", {"repo": repo, "folder": folder, "code_key": key, "built": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-                                               "runs": sorted(catalog.values(), key=lambda x: x["name"])})
-    print(f"built {len(built)} run(s) in {out}", flush=True)
+        write_catalog(out, repo, folder, key, catalog)
+    print(f"built {len(built)} run(s) in {out}", flush=True)   # each uploaded as it was built; the end sends anything that failed
     if a.no_upload or a.local or (a.only and not built):
         return
     upload(repo, folder, out, f"viewer files for {len(built)} run(s) (c2viz {key})")
 
 
-def upload(repo: str, folder: str, out: Path, message: str) -> None:
-    """Every viewer file under `out` to the dataset, in one commit."""
+def write_catalog(out: Path, repo: str, folder: str, key: str, catalog: dict) -> None:
+    dump(out / "viewer" / "catalog.json", {"repo": repo, "folder": folder, "code_key": key, "built": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                                           "runs": sorted(catalog.values(), key=lambda x: x["name"])})
+
+
+def upload(repo: str, folder: str, out: Path, message: str, patterns: list | None = None) -> None:
+    """Viewer files under `out` to the dataset, in one commit: every one, or those matching `patterns`."""
     from huggingface_hub import HfApi
-    HfApi().upload_folder(repo_id=repo, repo_type="dataset", folder_path=str(out), allow_patterns=[f"{folder}/*/viewer/**", "viewer/**"],
+    HfApi().upload_folder(repo_id=repo, repo_type="dataset", folder_path=str(out), allow_patterns=patterns or [f"{folder}/*/viewer/**", "viewer/**"],
                           commit_message=message)
     print(f"uploaded to {repo}", flush=True)
 

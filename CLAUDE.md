@@ -22,6 +22,12 @@ unfinished work goes."
 `docs/cybertron2/items/`; a hand edit to a view is taken in at the next render, but write with the tool. Status answers come
 from `records status`; commits from `records commit` (typed subjects and trailers, D2-235).
 
+**Ids carry their session** (DV-1, Zach 6 Dec: "Make that a rule that everyone knows"): every new record id is its kind letter,
+the code of the session that made it, and a number: `W2-4` (37.2), `Q4-12` (37.4), `OV-1` (c2viz), `D2-n` as decisions always
+were. Codes: 37.1 `1`, 37.2 `2`, 37.4 `4`, c2viz `V`, site `E`, stable `S`, lead `Z`, arch `A`; a new session gets one in `tools/records.py`
+(`SESSIONS`) before it records anything. Each session numbers only its own series, so ids never clash, whatever branch each is on.
+Ids made before 6 Dec keep their bare form (`W-107`). `records new` and `records decide` do this; never write an id by hand.
+
 **How Zach is told about things** (D2-254): always name a question, proposal, thread or decision by a short plain description
 of what it actually is, with its id in brackets after it ("whether a village can live off the runs alone (Q-66)"), never a bare
 id. Zach's rules about the process and its mechanisms are all in `docs/cybertron2/spec/process/how_we_work.md` (D2-253): add

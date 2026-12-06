@@ -1,0 +1,15 @@
+---
+id: QA-2
+kind: ask
+title: Whether a condition another system reads (the book reading signs, the founders' lines, pulses, landmark trouble) must be written in one condition grammar of registered predicates, with lambdas kept only for a package's own rows (target.md §2)
+owner: arch
+state: open
+created: "2026-12-06"
+seq: 124
+parent: ["W-112"]
+default: the map and migration plan assume the grammar for shared conditions
+default_on: "2026-12-10"
+recommend: "yes"
+table: asks
+---
+****

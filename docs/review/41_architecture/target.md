@@ -248,7 +248,7 @@ Three rules make it hold:
 1. **A package imports only the core, the shared mechanisms, and the packages it declares.** A test enforces it (feature_packages P1).
 2. **Nothing outside a package imports its `local/`.** A second package that wants a local mechanism fails that test. That
    failure is the promotion signal (§4), made mechanical.
-3. **Rows never hold code beyond a behaviour's name and parameters**, except a package's own sign and line conditions where Q-103
+3. **Rows never hold code beyond a behaviour's name and parameters**, except a package's own sign and line conditions where QA-2
    allows lambdas.
 
 The shared mechanisms have the same layout under `cybertron2/mechanisms/<name>/`, without `with_*`. The core has its own folders
@@ -330,14 +330,14 @@ load check), at about 1 to 2 more builder-days for the generator and the trace c
 
 ## 9. Open questions for Zach
 
-1. **The shape.** Is the target right: one registry form, three layers, the lifecycle with promotion at the second user, folders
+1. **The shape (QA-1).** Is the target right: one registry form, three layers, the lifecycle with promotion at the second user, folders
    moved when touched? *Recommend: yes.* If not, say which part feels wrong.
-2. **Conditions.** Should a condition another system reads be written in the one grammar, with lambdas kept only for a package's
+2. **Conditions (QA-2).** Should a condition another system reads be written in the one grammar, with lambdas kept only for a package's
    own rows (§2)? *Recommend: yes.* The alternative is lambdas everywhere: more fluid, but nothing can read them and the load check
    cannot see inside them.
-3. **Replay.** When a mechanism is promoted, may old runs stop replaying under the new code, provided each such run is recorded with
+3. **Replay (QA-3).** When a mechanism is promoted, may old runs stop replaying under the new code, provided each such run is recorded with
    the last commit that replays it? *Recommend: yes, with that record.* The alternative keeps every old path alive.
-4. **Content against the core.** Should new content wait only for the promotion it needs (works before stage 5), or for all of
+4. **Content against the core (QA-4).** Should new content wait only for the promotion it needs (works before stage 5), or for all of
    steps 1 to 4 in §8? *Recommend: only for the promotion it needs, plus steps 1 and 2 first,* since they are cheap and stop the
    growth.
 5. **How strict D2-354 is.** Is §6's table of what systems own right? In particular: does the generator keep its catalogue by

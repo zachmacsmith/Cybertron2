@@ -179,7 +179,7 @@ def check_proposals(today, days):
 def check_open(today, days):
     text = read(os.path.join(C2, "OPEN.md"))
     found = []
-    for c in table_rows(text, r"^(?:~~)?[A-Z]+-[A-Z0-9-]+"):
+    for c in table_rows(text, r"^(?:~~)?[A-Z]+[0-9]?-[A-Z0-9-]+"):
         struck = c[0].startswith("~~")
         body = " | ".join(c[1:])
         if not struck and re.search(r"\*\*\(?(Closed|Done)\b|~~[^~]{3,}~~\s*\*\*Done", body):
@@ -303,7 +303,7 @@ def asks_and_deferred(today):
     """(open asks [(id, text)], open deferred [cells])."""
     text = read(os.path.join(C2, "OPEN.md"))
     asks, deferred = [], []
-    for c in table_rows(section(text, "Conflicts between documents") + section(text, "Open questions"), r"^[A-Z]+-[A-Z0-9-]+"):
+    for c in table_rows(section(text, "Conflicts between documents") + section(text, "Open questions"), r"^[A-Z]+[0-9]?-[A-Z0-9-]+"):
         body = " | ".join(c)
         if c[0].startswith("~~") or re.search(r"\(Closed\b|\*\*Done\b|\(Deferred\b", body):
             continue

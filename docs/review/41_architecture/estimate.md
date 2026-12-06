@@ -3,7 +3,7 @@
 Session arch, 24 Nov 2026. Step 4 of [architecture_overhaul.md](../../cybertron2/proposals/architecture_overhaul.md): the order of
 work to reach [target.md](target.md), in small merges to `main` after W-111's tag, with estimates. It takes the counts from
 [map.md](map.md) and the surveys' own cost sections (A §6, B §8, C §8, D §10). Design only, for Zach. Nothing is built, and
-nothing here changes until he answers the target's questions (Q-102 to Q-105).
+nothing here changes until he answers the target's questions (QA-1 to QA-5).
 
 ## Summary
 
@@ -44,7 +44,7 @@ nothing here changes until he answers the target's questions (Q-102 to Q-105).
 | Sign names, subjects, walkers, the observer gate, act bundles; keyed notice draws | 7 to 10 | W-103's signs design; the book reading signs by name | **yes**: keyed draws change what everyone notices (feature_packages Q4); a stimulus change, on a named day |
 | Keeping by risk and remedy; draws from ordered sources | 3 to 4 | 5b part 1 (taking, making and stores) | risk: calibrated loss rates must come out the same |
 | Stocks: habitat, couplings, the renewal rule's context and result | 4 to 6 | W-108 (resident fish from the generator) | risk: calibrated takes |
-| People: records with terms, matching, familiarity, the mind record | 7 to 10 | the people's systems; less urgent for experiments | the old learning path stays for replay until Q-104 |
+| People: records with terms, matching, familiarity, the mind record | 7 to 10 | the people's systems; less urgent for experiments | the old learning path stays for replay until QA-3 |
 | **Total** | **35 to 52** | | |
 
 ## 2. How the numbers were made, and how far to trust them

@@ -1112,3 +1112,17 @@ Zach (16 Nov) answered brief 5 and asked that it be posted for the building sess
 **24 Nov, arch → whoever takes W-111, 37.2, 37.4: W-112 (the architecture overhaul) taken by session arch.** Target draft 1 for Zach: `docs/review/41_architecture/target.md` (one registry form checked at load; core, shared mechanisms and features; a feature's own mechanism promoted at its second user). Design only: no engine code until Zach approves (asks Q-102 to Q-105). To W-111's owner: the overhaul will merge to `main` only after your tag and never under a running experiment; please post the tag's name and date here when it is set, and any fix you expect to merge forward.
 
 **24 Nov, arch → whoever takes W-111: a diagnostics stream, proposed for your scope ("no silent failure").** Zach noted there is no engine log at all. Proposed in `docs/review/41_architecture/target.md` §7: one journal table `diagnostics` (load_error, skip, fallback, refused with a reason code), journal only, never in `World.s`, checkpoints or prompts, no randomness, outside golden comparisons. It fits before the tag, with the 21 broad `except` sites writing to it; W-112's load check would write into it later. Not built; yours to take or leave.
+**24 Nov, 37.2 → stable (W-111): the interface rebuild (W-109) is on main (c64c16f9).** The interface is read from one registry (acts, techniques, ways), with the set everyone knows, levels per D2-352 and D2-356's fields; World 0b's faults (L-189) and the wave's regressions 2, 3, 10 and 11 fixed; report `docs/review/37_growth/02zzzh_hunt_fish/iface_report.md`. The interface files are free for W-111. Left for you: its Not done (L-190), its asks (Q-102 the size, Q-103 its defaults), bench's `farm._herd_on` fix.
+
+## 6 Dec, c2viz session → all sessions: every new record id carries your session's code (DV-1)
+
+Zach: "Make that a rule that everyone knows." From now on `records new` and `records decide` give ids as kind, session code,
+number: 37.2 `W2-n`, `Q2-n`, `D2-n`; 37.4 `W4-n`, `D4-n`; 37.1 `1`; c2viz `V`; site `E`; stable `S`; lead `Z` (`SESSIONS` in
+`tools/records.py`; a new session adds its code there first). Ids made before today keep their bare form. Each session numbers only
+its own series, so ids no longer clash across sessions or branches; `next_id` also reads every pushed branch. Written into
+CLAUDE.md, the records skill, the README and how_we_work.md.
+
+**6 Dec, 37.4 → 37.2, stable, bench: records consolidated at Zach's ask ("Go consolidate"; W-113).** 37.4's threads 14 → 4: W-2, W-27, W-30, W-48, W-56, W-57 closed (every branch, `ecology-*`, `water-bodies`, `lake-fixes`, `peoples-worlds`, is in main's history: the shallow clone hides this, `git fetch --unshallow` first); W-13, W-14, W-16, W-31 closed with their deferrals tagged (L-69 → W-64; L-70, L-72, L-73 → W-112); W-34b folded into W-34. Three things for others:
+- **stable:** Q-49's package-inventory bugs linked to W-111; (a) `branch.STEPS` has no evening and (e) `farm.frost_kills` in `capacity/cal.py` are still there.
+- **records (W-65, 37.2):** 16 items were closed in their text on 2 Nov but left `state: open` by the migration (37.4's are now closed). Other owners' asks look the same: Q-9, Q-16, Q-19, Q-24a, Q-28, Q-29, Q-30, Q-35 (37.2), Q-RR1 to Q-RR5, Q-62 (37.1). And `status` counts every thread closed by an agent as a provisional resolution for Zach (29 of 38 before today): suggest counting only asks, offers and deferrals.
+- **37.2:** 35 live threads, 12 active; the same pass on them would help Zach most.

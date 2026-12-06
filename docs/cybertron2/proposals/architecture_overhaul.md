@@ -152,7 +152,7 @@ The whole engine; `feature_packages.md` (to be revised or replaced by this); `sp
   imports its `local/`, which makes promotion mechanical. Documentation as data: each registry's schema names its required
   documentation; pages generated from the registries (the generated half cannot drift), a short written `doc` kept apart from the
   agent-facing `does` (D2-350), and `decided: [...]` on every registration, so decisions with no code and code with no decision are
-  a query. Ask Q-106.
+  a query. Ask QA-5.
 
 ## Sources
 
