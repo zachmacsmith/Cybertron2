@@ -41,25 +41,14 @@
 - [[Q-28 The economy check counts crops that winter will clear|The economy check counts crops that winter will clear (Q-28)]] (open)
 - [[Q-24a Q-24 settled in part by Zach|Q-24 settled in part by Zach (Q-24a)]] (open)
 - [[Q-19 Overlapping fuse events in more depth|Overlapping fuse events in more depth (Q-19)]] (open)
-- [[Q-18 D2-74 amends D4-35|D2-74 amends D4-35 (Q-18)]] (open)
-- [[Q-17 Edge terrain data|Edge terrain data (Q-17)]] (open)
 - [[Q-16 Disease mortality, the units of the sick, immunity, nursing, a healer|Disease: mortality, the units of the sick, immunity, nursing, a healer (Q-16)]] (open)
-- [[Q-10 The first LLM world for M1|The first LLM world for M1 (Q-10)]] (open)
 - [[Q-9 37.2's open decisions in 02f §6, 02g §7, 02h §9, 02i §8, 02j, 02k|37.2's open decisions in 02f §6, 02g §7, 02h §9, 02i §8, 02j, 02k (Q-9)]] (open)
-- [[Q-8 Which signs, incidents and eras first|Which signs, incidents and eras first (Q-8)]] (open)
-- [[Q-7 First land kinds|First land kinds (Q-7)]] (open)
-- [[Q-6 Settlement limit a hard cap or a crowding cost|Settlement limit: a hard cap or a crowding cost (Q-6)]] (open)
-- [[Q-5 Rounds a youth lasts; lifespans in rounds|Rounds a youth lasts; lifespans in rounds (Q-5)]] (open)
-- [[Q-4 Year length in days; season lengths|Year length in days; season lengths (Q-4)]] (open)
-- [[Q-3 Talk-step waves (one or two)|Talk-step waves (one or two) (Q-3)]] (open)
-- [[Q-2 (Deferred 2 Nov, D4-97|(Deferred 2 Nov, D4-97 (Q-2)]] (open)
-- [[Q-1 Work units a day and the cost table (by experiment)|Work units a day and the cost table (by experiment) (Q-1)]] (open)
 - [[Q-RR1 Checkpoint at every step, or every day plus the step's changes|Checkpoint at every step, or every day plus the step's changes (Q-RR1)]] (open)
 - [[Q-RR2 On resume, restore each agent's running conversation exactly|On resume, restore each agent's running conversation exactly (Q-RR2)]] (open)
 - [[Q-RR3 The human player's first interface|The human player's first interface (Q-RR3)]] (open)
 - [[Q-RR5 A replay test with shuffled completion order of model calls|A replay test with shuffled completion order of model calls (Q-RR5)]] (open)
 
-## Closed (65)
+## Closed (76)
 - [[Q-111 Whether a household's keep floor yields when its people are starving|Whether a household's keep floor yields when its people are starving (Q-111)]]
 - [[Q-108 Vermin's sudden illness saturates in every world|Vermin's sudden illness saturates in every world (Q-108)]]
 - [[Q-107 Which worlds the stable engine's acceptance and the comparative runs…|Which worlds the stable engine's acceptance and the comparative runs… (Q-107)]]
@@ -116,10 +105,21 @@
 - [[Q-22 Built for Package D|Built for Package D (Q-22)]]
 - [[Q-21 Built for Package C|Built for Package C (Q-21)]]
 - [[Q-20 Built for Package A and B|Built for Package A and B (Q-20)]]
+- [[Q-18 D2-74 amends D4-35|D2-74 amends D4-35 (Q-18)]]
+- [[Q-17 (Closed 2 Nov|(Closed 2 Nov (Q-17)]]
 - [[Q-14 (Closed 2 Nov|(Closed 2 Nov (Q-14)]]
 - [[Q-13 D4-37 (whoever is owed may release a debt|D4-37 (whoever is owed may release a debt (Q-13)]]
 - [[Q-12 Decisions made with 37.2 that belong in 37.4's spec areas and are not…|Decisions made with 37.2 that belong in 37.4's spec areas and are not… (Q-12)]]
 - [[Q-11 Who holds a plot|Who holds a plot (Q-11)]]
+- [[Q-10 (Closed 2 Nov|(Closed 2 Nov (Q-10)]]
+- [[Q-8 (Closed 2 Nov|(Closed 2 Nov (Q-8)]]
+- [[Q-7 (Closed 2 Nov|(Closed 2 Nov (Q-7)]]
+- [[Q-6 (Closed 2 Nov|(Closed 2 Nov (Q-6)]]
+- [[Q-5 (Closed 2 Nov|(Closed 2 Nov (Q-5)]]
+- [[Q-4 (Closed 2 Nov|(Closed 2 Nov (Q-4)]]
+- [[Q-3 (Closed 2 Nov|(Closed 2 Nov (Q-3)]]
+- [[Q-2 (Deferred 2 Nov, D4-97|(Deferred 2 Nov, D4-97 (Q-2)]]
+- [[Q-1 (Closed 2 Nov|(Closed 2 Nov (Q-1)]]
 - [[Q-K1 Kept for good|Kept for good (Q-K1)]]
 - [[Q-K2 Kept for good for weak models on D4-28's queue (Haiku)|Kept for good for weak models on D4-28's queue (Haiku) (Q-K2)]]
 - [[Q-K3 Whether the memory request asks outright when a place opens|Whether the memory request asks outright when a place opens (Q-K3)]]

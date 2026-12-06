@@ -21,9 +21,9 @@ outside raiders as scripted incidents
 
 ## Mentioned by
 - [[D4-109 The weather scheduler|The weather scheduler (D4-109)]]
-- [[Q-8 Which signs, incidents and eras first|Which signs, incidents and eras first (Q-8)]]
+- [[Q-8 (Closed 2 Nov|(Closed 2 Nov (Q-8)]]
 - [[L-22 Raiders and other outside agents arriving with goals|Raiders and other outside agents arriving with goals (L-22)]]
-- [[C-8 Environment design for the old engine|Environment design for the old engine (C-8)]]
+- [[C-8 (Closed 2 Nov|(Closed 2 Nov (C-8)]]
 - [[Proposal the environment over time (one scheduler for eras, years…|Proposal: the environment over time (one scheduler for eras, years…]]
 - [[Proposal what can happen (eras, weather, hazards that spread, and…|Proposal: what can happen (eras, weather, hazards that spread, and…]]
 - [[Proposal living populations on the land (a generalised ecology layer)|Proposal: living populations on the land (a generalised ecology layer)]]

@@ -1,18 +1,18 @@
 ---
-id: Q-7
+id: Q-5
 kind: ask
-state: open
-updated: "2026-11-20"
+state: closed
+updated: "2026-12-06"
 ---
 
-# First land kinds (Q-7)
+# (Closed 2 Nov (Q-5)
 
-*open · 37.4*
+*closed, by agent (provisional) · 37.4 (37.1)*
 
 ## The question
-First land kinds (proposed: river valley, woodland, hills, crossroads)
+Rounds a youth lasts; lifespans in rounds
 
-**Where:** 38.04 §7
+**Where:** 38.09 §4
 
 
 ## Mentioned by

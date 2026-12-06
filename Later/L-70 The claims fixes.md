@@ -2,7 +2,7 @@
 id: L-70
 kind: deferred
 state: open
-updated: "2026-11-22"
+updated: "2026-12-06"
 ---
 
 # The claims fixes (L-70)
@@ -22,6 +22,7 @@ updated: "2026-11-22"
 ## Linked
 - bears on: [[W-14 Claims and ownership by physics, part 2|Claims and ownership by physics, part 2 (W-14)]]
 - bears on: [[W-86 Households generalised into institutions and laws|Households generalised into institutions and laws (W-86)]]
+- bears on: [[W-112 Priority thread b|Priority thread b (W-112)]]
 
 
 ## Mentioned by

@@ -21,7 +21,7 @@ devlog #15, 09 §3b
 
 ## Mentioned by
 - [[D2-153 The lifespan is a world setting that scales every part of a life|The lifespan is a world setting that scales every part of a life (D2-153)]]
-- [[C-9 Ages calendar years|Ages: calendar years (C-9)]]
+- [[C-9 (Closed 2 Nov|(Closed 2 Nov (C-9)]]
 - [[Proposal attacks, buildings and walls|Proposal: attacks, buildings and walls]]
 - [[Proposal children as a choice, counted in days (costs, care, growing…|Proposal: children as a choice, counted in days (costs, care, growing…]]
 - [[Proposal hiring (work for someone else)|Proposal: hiring (work for someone else)]]

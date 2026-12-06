@@ -1,13 +1,13 @@
 ---
 id: Q-3
 kind: ask
-state: open
-updated: "2026-11-20"
+state: closed
+updated: "2026-12-06"
 ---
 
-# Talk-step waves (one or two) (Q-3)
+# (Closed 2 Nov (Q-3)
 
-*open · 37.4*
+*closed, by agent (provisional) · 37.4*
 
 ## The question
 Talk-step waves (one or two)

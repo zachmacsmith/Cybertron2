@@ -1,13 +1,13 @@
 ---
 id: W-31
 kind: thread
-state: active
-updated: "2026-11-20"
+state: done
+updated: "2026-12-06"
 ---
 
 # Goal probe, round 3 (W-31)
 
-*active · 37.4 · touched 12 Nov (24 days ago)*
+*done, by agent (provisional) · 37.4 · touched 12 Nov (24 days ago)*
 
 > **Next:** Zach on n = 3, and a memory wording that names the same 25 salt (to separate grading from the amount asked)
 
@@ -15,9 +15,7 @@ updated: "2026-11-20"
 Goal probe, round 3 (Zach, 12 Nov): resource (salt, copper, timber) x wording (none, strong memory, graded high, graded as much as possible) x the target household's model (a Haiku, Sonnet or Opus pair); the other household an Opus head and a Haiku partner; n = 1 first (36 runs, about $55), n = 3 later
 
 ## Done so far, and what is left
-done (12 Nov): round 3, all 36 n = 1 runs ($83; charts in 65_gp3/); the hunger probe (38.66), trade-away version, Haiku, Sonnet and Opus parents x 5 wordings ($33; chart in 66_gph/).
-
-**Left:** Zach on n = 3, and a memory wording that names the same 25 salt (to separate grading from the amount asked)
+done 6 Dec: consolidation ([[W-113 Consolidating 37.4's threads and the open asks|W-113]], 6 Dec): round 3 (36 runs) and the trade-away hunger probe (15 runs) were run and written up (38.65, 38.66 with 65_gp3/ and 66_gph/), but never published to Hugging Face and the run data was lost with the old container; the summaries and charts in the repo are all that remains. n = 3 and the matched memory wording were never decided: a new round would be new runs on today's engine
 
 ## Where
 - `cybertron2/specs/make_goal_probe.py`

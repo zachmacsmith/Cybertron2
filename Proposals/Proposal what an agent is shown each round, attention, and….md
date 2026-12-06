@@ -322,7 +322,7 @@ wrong fact on purpose; false beliefs come only from what people say, rumour and 
 3. The chance of noticing being watched.
    [built: perceive.py, [[D4-75 Every perceived line about the world comes from the one noticing rule|D4-75]]: own 0.3 (data.py `felt_watched`), x2 when mutual; the value is not in noticing.md's table]
 4. Which observation facts come first (buildings' condition, people's state, signs, crops, tracks).
-   [decided: [[D4-48 A state shows itself as a bundle of signs, not one line|D4-48]], [[D4-59 Every newer system shows itself through signs|D4-59]], [[D4-74 Events and their aftermath show themselves as bundles|D4-74]] (all of these as bundles, signs.py); OPEN [[Q-8 Which signs, incidents and eras first|Q-8]] closed 2 Nov]
+   [decided: [[D4-48 A state shows itself as a bundle of signs, not one line|D4-48]], [[D4-59 Every newer system shows itself through signs|D4-59]], [[D4-74 Events and their aftermath show themselves as bundles|D4-74]] (all of these as bundles, signs.py); OPEN [[Q-8 (Closed 2 Nov|Q-8]] closed 2 Nov]
 5. Templates only for the first runs, the narrator as an experiment?
    [built: templates only in every run so far (signs.py); still open (5 Nov): the narrator experiment, never run]
 

@@ -1,18 +1,18 @@
 ---
-id: Q-5
+id: Q-4
 kind: ask
-state: open
-updated: "2026-11-20"
+state: closed
+updated: "2026-12-06"
 ---
 
-# Rounds a youth lasts; lifespans in rounds (Q-5)
+# (Closed 2 Nov (Q-4)
 
-*open · 37.4 (37.1)*
+*closed, by agent (provisional) · 37.4*
 
 ## The question
-Rounds a youth lasts; lifespans in rounds
+Year length in days; season lengths
 
-**Where:** 38.09 §4
+**Where:** 38.05, [[D4-13 A round is a day|D4-13]]
 
 
 ## Mentioned by

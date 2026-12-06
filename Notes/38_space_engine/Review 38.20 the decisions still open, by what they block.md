@@ -50,7 +50,7 @@ institutions when they join.
 | C1 | **Skill by practice** | a continuous curve, 0.5 novice to 2.0 master, rising with practice and decaying unused (02c §5; knowledge.md, economy_plan E2) | the engine raises skill only on non-basic crafts; nobody gets better at farming or felling |
 | C2 | Does it apply to basic work (farming, felling, foraging)? | yes in 02d's model, where it carries most of the village's gain | |
 | C3 | The automation rule | transfers and standing offers free; routine work spends units; decisions never automated | standing orders ([[D4-16 Routine work runs on standing orders the agent sets|D4-16]]) are decided, not built |
-| C4 | Units a day and the cost table (OPEN [[Q-1 Work units a day and the cost table (by experiment)|Q-1]]) | summer 7, autumn 6, winter 5, spring 6 (calibrate) | settled by experiment ([[D4-17 Units a day and the action cost table are settled by experiment|D4-17]]) |
+| C4 | Units a day and the cost table (OPEN [[Q-1 (Closed 2 Nov|Q-1]]) | summer 7, autumn 6, winter 5, spring 6 (calibrate) | settled by experiment ([[D4-17 Units a day and the action cost table are settled by experiment|D4-17]]) |
 | C5 | Overexertion and working late ([[Q-2 (Deferred 2 Nov, D4-97|Q-2]]) | x1.5 food, x2, then exhaustion | |
 | C6 | The levers for a 2-2.5x organised advantage (02d §5b) | master skill 3, metal x1.5, crude x0.7, porridge 0.8, mill 1.6, forest halved | written for one node; with the mill serving several nodes (your answer, 23 Oct) the mill levers may not be needed |
 
@@ -85,7 +85,7 @@ institutions when they join.
 | F2 | Beds as a soft limit | yes: over them is "poorly housed" |
 | F3 | Lodging for single agents | a spare bed for rent, or a lodging house |
 | F4 | Deforestation | a managed woodlot (coppice) under rules on felling, with the forest's regrowth |
-| F5 | Parts | the cost curve's exponent; x0.8 for adjoining rooms; upkeep per fitting and room; fire spreading from forges and kilns; lots = slots (OPEN [[C-2 Building limits slots by land kind|C-2]]: proposed yes) |
+| F5 | Parts | the cost curve's exponent; x0.8 for adjoining rooms; upkeep per fitting and room; fire spreading from forges and kilns; lots = slots (OPEN [[C-2 (Closed 2 Nov|C-2]]: proposed yes) |
 
 ## G. Households (owner 37.4; proposals/households.md)
 
@@ -135,7 +135,7 @@ institutions when they join.
 | # | Question |
 |---|---|
 | J1 | Conception and birth: who, how often, what it costs a household (food, the mother's work) |
-| J2 | How long a youth lasts and lifespans in rounds (OPEN [[Q-5 Rounds a youth lasts; lifespans in rounds|Q-5]]) |
+| J2 | How long a youth lasts and lifespans in rounds (OPEN [[Q-5 (Closed 2 Nov|Q-5]]) |
 | J3 | Death by age and illness in a run |
 | J4 | Inheritance: of claims (whole plots, eldest first: holding.md), of goods, of the head's office |
 | J5 | Children's menial tasks ([[D4-19 Short childhoods counted in rounds|D4-19]]): which, and what they yield |
@@ -154,11 +154,11 @@ institutions when they join.
 
 | # | Question | Proposed answer |
 |---|---|---|
-| L1 | Year length and season lengths (OPEN [[Q-4 Year length in days; season lengths|Q-4]]) | a world setting, 16-60 days; seasons equal |
-| L2 | Which signs, incidents and eras first ([[Q-8 Which signs, incidents and eras first|Q-8]]) | |
+| L1 | Year length and season lengths (OPEN [[Q-4 (Closed 2 Nov|Q-4]]) | a world setting, 16-60 days; seasons equal |
+| L2 | Which signs, incidents and eras first ([[Q-8 (Closed 2 Nov|Q-8]]) | |
 | L3 | The climate axes and eras by land kind (38.04 §3) | |
-| L4 | First land kinds ([[Q-7 First land kinds|Q-7]]) | river valley, woodland, hills, crossroads |
-| L5 | A node's population limit: a hard cap or a crowding cost ([[Q-6 Settlement limit a hard cap or a crowding cost|Q-6]]) | |
+| L4 | First land kinds ([[Q-7 (Closed 2 Nov|Q-7]]) | river valley, woodland, hills, crossroads |
+| L5 | A node's population limit: a hard cap or a crowding cost ([[Q-6 (Closed 2 Nov|Q-6]]) | |
 | L6 | Clearing and draining to make new fields (holding.md: "clearing and draining add plots") | the mechanism, its work and what it costs the forest |
 
 ## M. Information economics (owner 37.2, mechanism 37.4)

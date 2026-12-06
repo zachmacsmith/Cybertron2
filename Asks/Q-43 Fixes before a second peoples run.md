@@ -23,6 +23,7 @@ updated: "2026-11-22"
 
 ## Mentioned by
 - [[Q-44 Brief 4c before the build|Brief 4c before the build (Q-44)]]
+- [[W-34 Worlds for the peoples benchmark|Worlds for the peoples benchmark (W-34)]]
 - [[W-63 The audit of work started and left, and the triage of open asks and…|The audit of work started and left, and the triage of open asks and… (W-63)]]
 - [[L-136 News of a famine does not travel|News of a famine does not travel (L-136)]]
 - [[Hunting that pays a beginner, snares that are lifted, and predators…|Hunting that pays a beginner, snares that are lifted, and predators…]]

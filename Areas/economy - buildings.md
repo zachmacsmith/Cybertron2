@@ -32,6 +32,3 @@
 - [[H-5 Shelter houses with upkeep and rare breaks|Shelter: houses with upkeep and rare breaks (H-5)]]
 
 *Replaced: [[D2-176 (Replaced by D4-84.)|D2-176]]*
-
-## Open here
-- [[C-2 Building limits slots by land kind|Building limits: slots by land kind (C-2)]] (open)

@@ -160,7 +160,7 @@ terms in agreements). That is the old engine's lesson (review 15 §2.7) carried 
 3. ~~Weeding as one stage on a curve or several tends.~~ Decided: one stage on a saturating curve ([[D4-38 The farming stages' work and returns are 02l §2's|D4-38]]); built (farming `weed_max`,
    `weed_tau`).
 4. ~~How lots, plots and pasture share a node's land (asked of 37.4 on the board, 23 Oct).~~ Decided: [[D4-23 Holding is a recognised claim|D4-23]], [[D2-154 One unit of space at every level|D2-154]], [[D2-163 Land is held in plot shares within a parcel|D2-163]], [[D2-164 Space inside a parcel is a count, not positions|D2-164]],
-   [[D2-172 A field carries one crop for each holding on it|D2-172]] (plot shares, built: 38.52), [[D2-175 Land use in rings round a settlement|D2-175]] (land use in rings); OPEN [[C-2 Building limits slots by land kind|C-2]] closed.
+   [[D2-172 A field carries one crop for each holding on it|D2-172]] (plot shares, built: 38.52), [[D2-175 Land use in rings round a settlement|D2-175]] (land use in rings); OPEN [[C-2 (Closed 2 Nov|C-2]] closed.
 5. ~~Sowing per unit of seed, and broadcasting against dibbling.~~ Decided: [[D2-54 Sowing takes work per unit of seed|D2-54]]; dibbling taught, known by at least one person in
    the world ([[D2-129 Dibbling at least one person in the whole world knows it by default|D2-129]]); built (`method: dibble`).
 

@@ -1,13 +1,13 @@
 ---
 id: W-2
 kind: thread
-state: active
-updated: "2026-11-20"
+state: done
+updated: "2026-12-06"
 ---
 
 # Build briefs 2 and 3, the 20 dry test arms, the spring live run (W-2)
 
-*active · 37.4 · touched 9 Nov (27 days ago)*
+*done, by agent (provisional) · 37.4 · touched 9 Nov (27 days ago)*
 
 > **Next:** Zach's answers to [[Q-37 Brief 2 as built, and what its gate found|Q-37]] and [[Q-38 Brief 3 as built, and its gate|Q-38]]; merging to `ecology` (Zach's go); the late-summer live run (needs Zach's go); brief 3's own live run if he allows one
 
@@ -15,9 +15,7 @@ updated: "2026-11-20"
 Build briefs 2 and 3, the 20 dry test arms, the spring live run (wild_raiders_and_works.md, carcass_and_decay.md, 02zy)
 
 ## Done so far, and what is left
-brief 2 built and gated, 61 dry arms read, the spring live run done ($9.87); brief 3 built and gated (503 tests).
-
-**Left:** Zach's answers to [[Q-37 Brief 2 as built, and what its gate found|Q-37]] and [[Q-38 Brief 3 as built, and its gate|Q-38]]; merging to `ecology` (Zach's go); the late-summer live run (needs Zach's go); brief 3's own live run if he allows one
+done 6 Dec: consolidation ([[W-113 Consolidating 37.4's threads and the open asks|W-113]], 6 Dec): built, gated and merged to main (ecology-raiders and ecology-carcass are in main's history); [[Q-37 Brief 2 as built, and what its gate found|Q-37]] and [[Q-38 Brief 3 as built, and its gate|Q-38]] answered 20 Nov; the extra live runs were conditional and are overtaken by the live-run threads ([[W-101 Live run 1 two sets of small runs|W-101]])
 
 ## Where
 - branches `ecology-raiders` (`f290e2c`) and `ecology-carcass` (`cc4d342`, from it)

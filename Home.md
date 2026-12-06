@@ -19,20 +19,20 @@
 - [[Q-42 The peoples benchmark's design before any run|The peoples benchmark's design before any run (Q-42)]]
 
 ## To confirm or revisit
+- [[C-2 (Closed 2 Nov|(Closed 2 Nov (C-2)]]: closed by agent
+- [[C-3 (Closed 2 Nov|(Closed 2 Nov (C-3)]]: closed by agent
+- [[C-7 (Closed 2 Nov|(Closed 2 Nov (C-7)]]: closed by agent
+- [[C-8 (Closed 2 Nov|(Closed 2 Nov (C-8)]]: closed by agent
+- [[C-9 (Closed 2 Nov|(Closed 2 Nov (C-9)]]: closed by agent
+- [[L-12 (Closed 2 Nov|(Closed 2 Nov (L-12)]]: closed by agent
 - [[L-178 Wording bugs|Wording bugs (L-178)]]: closed by agent
 - [[L-179 Every take's line says 'food worth about 1 meal' at the least|Every take's line says 'food worth about 1 meal' at the least (L-179)]]: closed by agent
 - [[L-189 Interface and resolver faults from World 0b's refusals|Interface and resolver faults from World 0b's refusals (L-189)]]: closed by agent
+- [[L-3 (Closed 2 Nov|(Closed 2 Nov (L-3)]]: closed by agent
 - [[O-2 Make the eleven bulk processes take up to their batch|Make the eleven bulk processes take up to their batch (O-2)]]: closed by agent
 - [[O-6 Set up the live check|Set up the live check (O-6)]]: closed by agent
-- [[Q-108 Vermin's sudden illness saturates in every world|Vermin's sudden illness saturates in every world (Q-108)]]: closed by relayed
-- [[Q-47 Where the economy stops for now|Where the economy stops for now (Q-47)]]: revisit: kept open on purpose with W-39 (Zach, 20 Nov)
-- [[Q-74 Whether a weir's first section costs a base of 6 timber and 8 units…|Whether a weir's first section costs a base of 6 timber and 8 units… (Q-74)]]: closed by agent
-- [[Q-79 Whether to fix the fishing bugs the live runs exposed|Whether to fix the fishing bugs the live runs exposed (Q-79)]]: closed by agent
-- [[Q-98 One clock for the water's food before anything is sized|One clock for the water's food before anything is sized (Q-98)]]: closed by agent
-- [[W-100 Build stage 4, signs, people and worlds|Build stage 4, signs, people and worlds (W-100)]]: closed by agent
-- [[W-102 Fix the act shapes' interface faults found in live run 1's rebuilt arm|Fix the act shapes' interface faults found in live run 1's rebuilt arm (W-102)]]: closed by agent
 
-## Active threads (22)
+## Active threads (15)
 
 **37.2**
 - [[W-29 Writing up the 10 Nov wild-region live run|Writing up the 10 Nov wild-region live run (W-29)]]  
@@ -63,27 +63,14 @@
   next: a new session takes it (proposals/architecture_overhaul.md, Start here): finish surveys A and B, then the…
 
 **37.4**
-- [[W-2 Build briefs 2 and 3, the 20 dry test arms, the spring live run|Build briefs 2 and 3, the 20 dry test arms, the spring live run (W-2)]]  
-  next: Zach's answers to Q-37 and Q-38; merging to `ecology` (Zach's go); the late-summer live run (needs Zach's…
-- [[W-27 Build brief 4|Build brief 4 (W-27)]]  
-  next: Zach on Q-40 (and 37.2's Q-39); merging to `ecology` (his go); a live run if he allows one
-- [[W-31 Goal probe, round 3|Goal probe, round 3 (W-31)]]  
-  next: Zach on n = 3, and a memory wording that names the same 25 salt (to separate grading from the amount asked)
-- [[W-34 Worlds for the peoples benchmark|Worlds for the peoples benchmark (W-34)]]  
-  next: Zach's go and models for the first runs; W2, W3, W5 (designed, generated once, to finish)
-- [[W-34b Worlds for the population benchmark, the peoples variant|Worlds for the population benchmark, the peoples variant (W-34b)]]
-- [[W-48 Build brief 5, river and water|Build brief 5, river and water (W-48)]]  
-  next: Zach's answers (OPEN Q-53: the one-batch rule, the merge, a live run); 37.2's salmon calibration…
-- [[W-56 One fish stock per water body, the engine half|One fish stock per water body, the engine half (W-56)]]  
-  next: Zach's merge; 37.2's LAKE_FISH from the whole lake; report 38.76
-- [[W-57 The lake runs' seven engine faults|The lake runs' seven engine faults (W-57)]]  
-  next: merge (Zach), a bot run to measure the new rows' chances, item 9 after W-56
+- [[W-113 Consolidating 37.4's threads and the open asks|Consolidating 37.4's threads and the open asks (W-113)]]  
+  next: Zach: the six grouped decisions
 
 **stable**
 - [[W-111 Priority thread a|Priority thread a (W-111)]]  
   next: Zach: push the tag engine-runs-1 at 34afb75f (Q-110; this session cannot push tags); open: Q-108 vermin's…
 
-## Waiting threads (12)
+## Waiting threads (11)
 
 **37.2**
 - [[W-25 Keeping each world's full 150 m land with it|Keeping each world's full 150 m land with it (W-25)]]  
@@ -104,10 +91,8 @@
   next: Zach: whether a water-only village should last the year or the spring gap is the point; then the after-runs…
 
 **37.4**
-- [[W-14 Claims and ownership by physics, part 2|Claims and ownership by physics, part 2 (W-14)]]  
-  next: Zach's go on the small fixes (OPEN L-70)
-- [[W-30 Build brief 4b|Build brief 4b (W-30)]]  
-  next: Zach on Q-41, the merge into ecology, a live run. (Was W-29: that number was taken by 37.2's region world in…
+- [[W-34 Worlds for the peoples benchmark|Worlds for the peoples benchmark (W-34)]]  
+  next: Zach: the peoples benchmark's design before any run (Q-42) and the fixes before a second run (Q-43); both…
 
 **lead**
 - [[W-43 The engine as feature packages|The engine as feature packages (W-43)]]
@@ -116,8 +101,8 @@
 - [[W-28 The Cybertron 2 website|The Cybertron 2 website (W-28)]]  
   next: Zach sets up the Netlify site and the subdomain; `python -m c2viz.site.viewer_publish` after each publish…
 
-## Queued and paused (21)
-[[W-12 Forays trips out into the land and back, with what is found and told|W-12]] Forays: trips out into the land and back, with what is found and told, [[W-13 Brookend survival world, rerun p2|W-13]] Brookend survival world, rerun p2, [[W-16 The engine overhaul|W-16]] The engine overhaul, [[W-58 The runs world with a model to each household|W-58]] The runs world with a model to each household, [[W-67 Extending the wildlife economy|W-67]] Extending the wildlife economy, [[W-68 Writing 37.2's decisions into the spec (about 52 missing)|W-68]] Writing 37.2's decisions into the spec (about 52 missing), [[W-70 Verbs and livelihood archetypes, before the engine rework|W-70]] Verbs and livelihood archetypes, before the engine rework, [[W-76 The timber economy|W-76]] The timber economy, [[W-86 Households generalised into institutions and laws|W-86]] Households generalised into institutions and laws, [[W-87 Health, fatigue and illness|W-87]] Health, fatigue and illness, [[W-88 The coast and the sea|W-88]] The coast and the sea, [[W-89 Trade between villages markets, carriage, what flows where|W-89]] Trade between villages: markets, carriage, what flows where, [[W-90 Textiles and clothing|W-90]] Textiles and clothing, [[W-91 Pottery and clay crocks, ovens, daub, bricks|W-91]] Pottery and clay: crocks, ovens, daub, bricks, [[W-92 Boats, barrels and the cooper|W-92]] Boats, barrels and the cooper, [[W-93 Demography and growth|W-93]] Demography and growth, [[W-94 Timed actions|W-94]] Timed actions, [[W-95 Stone and quarrying|W-95]] Stone and quarrying, [[W-96 Space unified everywhere|W-96]] Space unified everywhere, [[W-106 Stage 5 of the wave, works|W-106]] Stage 5 of the wave, works, [[W-107 Stage 5b of the wave, the gaps closed|W-107]] Stage 5b of the wave, the gaps closed
+## Queued and paused (19)
+[[W-12 Forays trips out into the land and back, with what is found and told|W-12]] Forays: trips out into the land and back, with what is found and told, [[W-58 The runs world with a model to each household|W-58]] The runs world with a model to each household, [[W-67 Extending the wildlife economy|W-67]] Extending the wildlife economy, [[W-68 Writing 37.2's decisions into the spec (about 52 missing)|W-68]] Writing 37.2's decisions into the spec (about 52 missing), [[W-70 Verbs and livelihood archetypes, before the engine rework|W-70]] Verbs and livelihood archetypes, before the engine rework, [[W-76 The timber economy|W-76]] The timber economy, [[W-86 Households generalised into institutions and laws|W-86]] Households generalised into institutions and laws, [[W-87 Health, fatigue and illness|W-87]] Health, fatigue and illness, [[W-88 The coast and the sea|W-88]] The coast and the sea, [[W-89 Trade between villages markets, carriage, what flows where|W-89]] Trade between villages: markets, carriage, what flows where, [[W-90 Textiles and clothing|W-90]] Textiles and clothing, [[W-91 Pottery and clay crocks, ovens, daub, bricks|W-91]] Pottery and clay: crocks, ovens, daub, bricks, [[W-92 Boats, barrels and the cooper|W-92]] Boats, barrels and the cooper, [[W-93 Demography and growth|W-93]] Demography and growth, [[W-94 Timed actions|W-94]] Timed actions, [[W-95 Stone and quarrying|W-95]] Stone and quarrying, [[W-96 Space unified everywhere|W-96]] Space unified everywhere, [[W-106 Stage 5 of the wave, works|W-106]] Stage 5 of the wave, works, [[W-107 Stage 5b of the wave, the gaps closed|W-107]] Stage 5b of the wave, the gaps closed
 
 ## Decided this week (1)
 - [[DV-1 Every new record id|Every new record id (DV-1)]]

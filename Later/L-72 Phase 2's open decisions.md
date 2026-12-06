@@ -2,7 +2,7 @@
 id: L-72
 kind: deferred
 state: open
-updated: "2026-11-22"
+updated: "2026-12-06"
 ---
 
 # Phase 2's open decisions (L-72)
@@ -21,6 +21,7 @@ updated: "2026-11-22"
 
 ## Linked
 - bears on: [[W-16 The engine overhaul|The engine overhaul (W-16)]]
+- bears on: [[W-112 Priority thread b|Priority thread b (W-112)]]
 
 
 ## Mentioned by

@@ -20,7 +20,7 @@ automatic births
 
 
 ## Mentioned by
-- [[L-12 Children and life (we'll come back to this)|Children and life ("we'll come back to this") (L-12)]]
+- [[L-12 (Closed 2 Nov|(Closed 2 Nov (L-12)]]
 - [[Proposal children as a choice, counted in days (costs, care, growing…|Proposal: children as a choice, counted in days (costs, care, growing…]]
 - [[A benchmark by living descendants, on a ladder of worlds|A benchmark by living descendants, on a ladder of worlds]]
 - [[Proposal fertility and replacement|Proposal: fertility and replacement]]

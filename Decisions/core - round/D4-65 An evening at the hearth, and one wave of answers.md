@@ -20,8 +20,8 @@ conversation ("I do think having an evening at the building or camp where people
 
 
 ## Mentioned by
-- [[Q-3 Talk-step waves (one or two)|Talk-step waves (one or two) (Q-3)]]
-- [[C-3 Speech at a node one talk step|Speech at a node: one talk step (C-3)]]
+- [[Q-3 (Closed 2 Nov|(Closed 2 Nov (Q-3)]]
+- [[C-3 (Closed 2 Nov|(Closed 2 Nov (C-3)]]
 - [[Proposal the economics of information|Proposal: the economics of information]]
 - [[When people talk, and what it costs by reach, with an evening at the…|When people talk, and what it costs: by reach, with an evening at the…]]
 - [[Standing rules how a household eats, and what it keeps back|Standing rules: how a household eats, and what it keeps back]]

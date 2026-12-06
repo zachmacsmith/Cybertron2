@@ -44,6 +44,3 @@
 - [[D4-112 The land's base fertility, multiplicative|The land's base fertility, multiplicative (D4-112)]]
 - [[D4-117 A youth's model is its household's|A youth's model is its household's (D4-117)]]
 - [[D4-122 Fish on the hearth rack|Fish on the hearth rack (D4-122)]]
-
-## Open here
-- [[W-57 The lake runs' seven engine faults|The lake runs' seven engine faults (W-57)]] (active)

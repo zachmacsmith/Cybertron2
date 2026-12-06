@@ -1,6 +1,8 @@
 # All deferred
 
 ## Open
+- [[L-194 Signs that cross an edge to the next place|Signs that cross an edge to the next place (L-194)]] (open)
+- [[L-193 Overexertion costs|Overexertion costs (L-193)]] (open)
 - [[L-192 Fishing at a home feeds little|Fishing at a home feeds little (L-192)]] (open)
 - [[L-191 The shallows' richness|The shallows' richness (L-191)]] (open)
 - [[L-190 The interface rebuild's Not done|The interface rebuild's Not done (L-190)]] (open)
@@ -142,7 +144,6 @@
 - [[L-15 Hiding in a building|Hiding in a building (L-15)]] (open)
 - [[L-14 Clothing|Clothing (L-14)]] (open)
 - [[L-13 Economy options kept out of the first worlds|Economy options kept out of the first worlds (L-13)]] (open)
-- [[L-12 Children and life (we'll come back to this)|Children and life ("we'll come back to this") (L-12)]] (open)
 - [[L-11 Fences, hedges and walls for herds|Fences, hedges and walls for herds (L-11)]] (open)
 - [[L-10 Irrigation|Irrigation (L-10)]] (open)
 - [[L-9 Disease (mortality, the sick, immunity, nursing, a healer)|Disease (mortality, the sick, immunity, nursing, a healer) (L-9)]] (open)
@@ -151,14 +152,15 @@
 - [[L-6 Overlapping fuse events in depth|Overlapping fuse events in depth (L-6)]] (open)
 - [[L-5 Building on landmarks|Building on landmarks (L-5)]] (open)
 - [[L-4 Wind direction|Wind direction (L-4)]] (open)
-- [[L-3 Smell, simple own salience and short reach|Smell, simple: own salience and short reach (L-3)]] (open)
 - [[L-2 Scavengers, with wild animals that attack herds and hunters and are…|Scavengers, with wild animals that attack herds and hunters and are… (L-2)]] (open)
 - [[L-1 Signs of slow change on long journeys|Signs of slow change on long journeys (L-1)]] (open)
 
-## Closed (6)
+## Closed (8)
 - [[L-189 Interface and resolver faults from World 0b's refusals|Interface and resolver faults from World 0b's refusals (L-189)]]
 - [[L-179 Every take's line says 'food worth about 1 meal' at the least|Every take's line says 'food worth about 1 meal' at the least (L-179)]]
 - [[L-178 Wording bugs|Wording bugs (L-178)]]
 - [[L-175 Teaching, partnerships and joins settled before the evening, so a…|Teaching, partnerships and joins settled before the evening, so a… (L-175)]]
 - [[L-148 The wild's clock|The wild's clock (L-148)]]
 - [[L-137 Stores may be too strong against preserving|Stores may be too strong against preserving (L-137)]]
+- [[L-12 (Closed 2 Nov|(Closed 2 Nov (L-12)]]
+- [[L-3 (Closed 2 Nov|(Closed 2 Nov (L-3)]]

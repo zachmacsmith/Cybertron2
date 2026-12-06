@@ -32,4 +32,5 @@ started
 - [[L-166 Herding for as long as it takes|Herding for as long as it takes (L-166)]]
 - [[L-168 Strength as an aptitude|Strength as an aptitude (L-168)]]
 - [[L-169 Shoes, with clothing in general, and their health effects|Shoes, with clothing in general, and their health effects (L-169)]]
+- [[L-193 Overexertion costs|Overexertion costs (L-193)]]
 - *and 1 index or audit notes*

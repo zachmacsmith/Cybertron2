@@ -27,4 +27,3 @@
 
 ## Open here
 - [[L-1 Signs of slow change on long journeys|Signs of slow change on long journeys (L-1)]] (open)
-- [[L-3 Smell, simple own salience and short reach|Smell, simple: own salience and short reach (L-3)]] (open)

@@ -185,7 +185,7 @@ Things they notice, as signs in their daily notice ("a pack lies under the hazel
 ## Open
 
 - Signs of slow change on long journeys (OPEN [[L-1 Signs of slow change on long journeys|L-1]]).
-- Smell (OPEN [[L-3 Smell, simple own salience and short reach|L-3]]).
+- Smell (OPEN [[L-3 (Closed 2 Nov|L-3]]).
 
 ## Sources
 

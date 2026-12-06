@@ -21,7 +21,7 @@ there. Light enters only for what happens at night, since the day's notices are 
 - [[D2-99 Visibility per place and sense|D2-99]]: visibility per place and sense (sight, sound) multiplies every sign; set by cover, changed by the land's state and by rain,
   snow and fog; light only for night events, the watch and working late.
 - [[D2-100 Loud things mask quieter ones|D2-100]]: loud things mask quieter sounds near them and carry further.
-- [[D2-101 Smell later, and simple|D2-101]]: smell later, simple: its own salience and a short reach, no multipliers, no wind direction (OPEN [[L-3 Smell, simple own salience and short reach|L-3]], [[L-4 Wind direction|L-4]]).
+- [[D2-101 Smell later, and simple|D2-101]]: smell later, simple: its own salience and a short reach, no multipliers, no wind direction (OPEN [[L-3 (Closed 2 Nov|L-3]], [[L-4 Wind direction|L-4]]).
 - [[D2-102 A thing's conspicuousness is its own|D2-102]]: a thing's conspicuousness is its own x the place's sight (information/noticing.md).
 - [[D2-103 Visibility is computed, not stored|D2-103]]: visibility is computed each day from the environment, not stored.
 
@@ -86,7 +86,7 @@ Nothing of the numbers: only what they notice, and the weather and land as signs
 
 ## Open
 
-- Smell (OPEN [[L-3 Smell, simple own salience and short reach|L-3]]); wind direction (OPEN [[L-4 Wind direction|L-4]]).
+- Smell (OPEN [[L-3 (Closed 2 Nov|L-3]]); wind direction (OPEN [[L-4 Wind direction|L-4]]).
 
 ## Sources
 

@@ -1,13 +1,13 @@
 ---
 id: C-7
 kind: conflict
-state: open
-updated: "2026-11-20"
+state: closed
+updated: "2026-12-06"
 ---
 
-# The handoff README's next steps and document list (C-7)
+# (Closed 2 Nov (C-7)
 
-*open · 37.4*
+*closed, by agent (provisional) · 37.4*
 
 ## The conflict
 The handoff README's next steps and document list

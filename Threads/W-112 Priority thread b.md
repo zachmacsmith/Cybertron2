@@ -26,9 +26,14 @@ started
 
 
 ## Mentioned by
+- [[W-14 Claims and ownership by physics, part 2|Claims and ownership by physics, part 2 (W-14)]]
+- [[W-16 The engine overhaul|The engine overhaul (W-16)]]
 - [[W-103 Signs and what people can know of the state of things|Signs and what people can know of the state of things (W-103)]]
 - [[W-108 The waters calibrated across many generated environments|The waters calibrated across many generated environments (W-108)]]
 - [[W-110 The engine's design patterns surveyed against the whole engine and…|The engine's design patterns surveyed against the whole engine and… (W-110)]]
+- [[L-70 The claims fixes|The claims fixes (L-70)]]
+- [[L-72 Phase 2's open decisions|Phase 2's open decisions (L-72)]]
+- [[L-73 Phase 3's rest|Phase 3's rest (L-73)]]
 - [[L-190 The interface rebuild's Not done|The interface rebuild's Not done (L-190)]]
 - [[L-191 The shallows' richness|The shallows' richness (L-191)]]
 - [[L-192 Fishing at a home feeds little|Fishing at a home feeds little (L-192)]]

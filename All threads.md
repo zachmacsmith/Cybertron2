@@ -1,6 +1,7 @@
 # All threads
 
 ## Open
+- [[W-113 Consolidating 37.4's threads and the open asks|Consolidating 37.4's threads and the open asks (W-113)]] (active)
 - [[W-112 Priority thread b|Priority thread b (W-112)]] (active)
 - [[W-111 Priority thread a|Priority thread a (W-111)]] (active)
 - [[W-110 The engine's design patterns surveyed against the whole engine and…|The engine's design patterns surveyed against the whole engine and… (W-110)]] (active)
@@ -35,29 +36,18 @@
 - [[W-60 Fixing the ecology's water counted twice, then rechecking the…|Fixing the ecology's water counted twice, then rechecking the… (W-60)]] (active)
 - [[W-59 The runs world for the model-per-household run|The runs world for the model-per-household run (W-59)]] (waiting)
 - [[W-58 The runs world with a model to each household|The runs world with a model to each household (W-58)]] (paused)
-- [[W-57 The lake runs' seven engine faults|The lake runs' seven engine faults (W-57)]] (active)
-- [[W-56 One fish stock per water body, the engine half|One fish stock per water body, the engine half (W-56)]] (active)
 - [[W-54 The twelve calibration worlds and an audit of the generator across…|The twelve calibration worlds and an audit of the generator across… (W-54)]] (active)
 - [[W-51 Testing the weather across dry, cold, coastal and mountain worlds…|Testing the weather across dry, cold, coastal and mountain worlds… (W-51)]] (active)
 - [[W-49 Environment systems|Environment systems (W-49)]] (waiting)
-- [[W-48 Build brief 5, river and water|Build brief 5, river and water (W-48)]] (active)
 - [[W-43 The engine as feature packages|The engine as feature packages (W-43)]] (waiting)
 - [[W-39 The economy's web of dependence and how far it should reach|The economy's web of dependence and how far it should reach (W-39)]] (waiting)
-- [[W-34 Worlds for the peoples benchmark|Worlds for the peoples benchmark (W-34)]] (active)
-- [[W-34b Worlds for the population benchmark, the peoples variant|Worlds for the population benchmark, the peoples variant (W-34b)]] (active)
-- [[W-31 Goal probe, round 3|Goal probe, round 3 (W-31)]] (active)
-- [[W-30 Build brief 4b|Build brief 4b (W-30)]] (waiting)
+- [[W-34 Worlds for the peoples benchmark|Worlds for the peoples benchmark (W-34)]] (waiting)
 - [[W-29 Writing up the 10 Nov wild-region live run|Writing up the 10 Nov wild-region live run (W-29)]] (active)
 - [[W-28 The Cybertron 2 website|The Cybertron 2 website (W-28)]] (waiting)
-- [[W-27 Build brief 4|Build brief 4 (W-27)]] (active)
 - [[W-25 Keeping each world's full 150 m land with it|Keeping each world's full 150 m land with it (W-25)]] (waiting)
-- [[W-16 The engine overhaul|The engine overhaul (W-16)]] (paused)
-- [[W-14 Claims and ownership by physics, part 2|Claims and ownership by physics, part 2 (W-14)]] (waiting)
-- [[W-13 Brookend survival world, rerun p2|Brookend survival world, rerun p2 (W-13)]] (paused)
 - [[W-12 Forays trips out into the land and back, with what is found and told|Forays: trips out into the land and back, with what is found and told (W-12)]] (queued)
-- [[W-2 Build briefs 2 and 3, the 20 dry test arms, the spring live run|Build briefs 2 and 3, the 20 dry test arms, the spring live run (W-2)]] (active)
 
-## Closed (62)
+## Closed (73)
 - [[W-109 The prompt's interface restored|The prompt's interface restored (W-109)]]
 - [[W-105 The founders' seeded lines for every built livelihood|The founders' seeded lines for every built livelihood (W-105)]]
 - [[W-104 Build the after-runs list from live run 1|Build the after-runs list from live run 1 (W-104)]]
@@ -79,10 +69,13 @@
 - [[W-66 The design of the records and the workflow|The design of the records and the workflow (W-66)]]
 - [[W-62 Merging the water work from its twelve branches into main|Merging the water work from its twelve branches into main (W-62)]]
 - [[W-61 An introduction for the Vanderbilt AI Safety fellows' final projects|An introduction for the Vanderbilt AI Safety fellows' final projects (W-61)]]
+- [[W-57 The lake runs' seven engine faults|The lake runs' seven engine faults (W-57)]]
+- [[W-56 One fish stock per water body, the engine half|One fish stock per water body, the engine half (W-56)]]
 - [[W-55 The lake world with a graded population goal|The lake world with a graded population goal (W-55)]]
 - [[W-53 Floodplains in the generator|Floodplains in the generator (W-53)]]
 - [[W-52 The lake world's second live run|The lake world's second live run (W-52)]]
 - [[W-50 The lake world's live run|The lake world's live run (W-50)]]
+- [[W-48 Build brief 5, river and water|Build brief 5, river and water (W-48)]]
 - [[W-47 Brief 5's worlds and the runs-only world|Brief 5's worlds and the runs-only world (W-47)]]
 - [[W-46 Do agents in the runs form new partnerships, pair up when grown, or…|Do agents in the runs form new partnerships, pair up when grown, or… (W-46)]]
 - [[W-45 Brief 5 revised from the economy research|Brief 5 revised from the economy research (W-45)]]
@@ -96,9 +89,13 @@
 - [[W-37 Standing rules|Standing rules (W-37)]]
 - [[W-36 Build brief 4c, then the merge of the wild layer|Build brief 4c, then the merge of the wild layer (W-36)]]
 - [[W-35 The first peoples run|The first peoples run (W-35)]]
+- [[W-34b Worlds for the population benchmark, the peoples variant|Worlds for the population benchmark, the peoples variant (W-34b)]]
 - [[W-33 The economy that emerged across runs|The economy that emerged across runs (W-33)]]
 - [[W-32 Offers across all cybertron2 runs|Offers across all cybertron2 runs (W-32)]]
+- [[W-31 Goal probe, round 3|Goal probe, round 3 (W-31)]]
+- [[W-30 Build brief 4b|Build brief 4b (W-30)]]
 - [[W-28b Build brief 4b written|Build brief 4b written (W-28b)]]
+- [[W-27 Build brief 4|Build brief 4 (W-27)]]
 - [[W-26 Build brief 5 river and water (K4 without fen and boats)|Build brief 5: river and water (K4 without fen and boats) (W-26)]]
 - [[W-24 Build brief 4 written (hunt_and_fixes.md)|Build brief 4 written (hunt_and_fixes.md) (W-24)]]
 - [[W-23 A benchmark by living descendants on a ladder of worlds|A benchmark by living descendants on a ladder of worlds (W-23)]]
@@ -108,7 +105,10 @@
 - [[W-19 Paired probes, round 2 a full LLM cast, Fable 5.2 (02zzc)|Paired probes, round 2: a full LLM cast, Fable 5.2 (02zzc) (W-19)]]
 - [[W-18 Small paired probes, Fable 5.2 against Opus 5.5, three situations|Small paired probes, Fable 5.2 against Opus 5.5, three situations (W-18)]]
 - [[W-17 A Fable 5.2 probe in run 6's world|A Fable 5.2 probe in run 6's world (W-17)]]
+- [[W-16 The engine overhaul|The engine overhaul (W-16)]]
 - [[W-15 The land's fast stocks|The land's fast stocks (W-15)]]
+- [[W-14 Claims and ownership by physics, part 2|Claims and ownership by physics, part 2 (W-14)]]
+- [[W-13 Brookend survival world, rerun p2|Brookend survival world, rerun p2 (W-13)]]
 - [[W-11 Landscapes still to tune|Landscapes still to tune (W-11)]]
 - [[W-10 37.2's spec write-ups owed since 2 and 3 Nov|37.2's spec write-ups owed since 2 and 3 Nov (W-10)]]
 - [[W-9 Compile the generator into specworldgeneration.md|Compile the generator into spec/world/generation.md (W-9)]]
@@ -118,5 +118,6 @@
 - [[W-5 37.2's own hygiene items|37.2's own hygiene items (W-5)]]
 - [[W-4 wild_behaviour.md v3|wild_behaviour.md v3 (W-4)]]
 - [[W-3 Records restructure|Records restructure (W-3)]]
+- [[W-2 Build briefs 2 and 3, the 20 dry test arms, the spring live run|Build briefs 2 and 3, the 20 dry test arms, the spring live run (W-2)]]
 - [[W-1 Build brief 1|Build brief 1 (W-1)]]
 - [[WV-1 Every record id carries the code of the session that made it|Every record id carries the code of the session that made it (WV-1)]]

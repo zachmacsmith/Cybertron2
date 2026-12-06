@@ -18,7 +18,7 @@ conversation ("Get the agent to add bundles for the 18 it ranked"; the four kind
 
 ## Mentioned by
 - [[D4-81 Who stole is known only to those who saw it|Who stole is known only to those who saw it (D4-81)]]
-- [[Q-8 Which signs, incidents and eras first|Which signs, incidents and eras first (Q-8)]]
+- [[Q-8 (Closed 2 Nov|(Closed 2 Nov (Q-8)]]
 - [[Every perceived line by the one noticing rule|Every perceived line by the one noticing rule]]
 - [[An attack on a house to hurt sets on the people inside|An attack on a house to hurt sets on the people inside]]
 - [[River signs the water as people sense it|River signs: the water as people sense it]]

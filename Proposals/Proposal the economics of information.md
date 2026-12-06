@@ -11,10 +11,10 @@ updated: "2026-11-05"
 
 
 **Status:** partly accepted (swept 5 Nov): [[D2-7 Speech at a node|D2-7]], [[D2-8 Wide reach costs more|D2-8]]; documents as goods on parchment ([[D2-24 The first-world goods include copper, salt, documents, hides and…|D2-24]]), each somewhere ([[D4-35 Everything happens in a place|D4-35]]). Built: speech
-at a node ([[D4-25 Who hears and who is woken|D4-25]], [[D4-30 Speaking in a building is one general action for any building|D4-30]], [[D4-65 An evening at the hearth, and one wave of answers|D4-65]]; OPEN [[C-3 Speech at a node one talk step|C-3]] closed); lines written on buildings ([[D2-169 Buildings carry what their people write|D2-169]], [[D2-170 A line costs its own engraving|D2-170]]). Not built: parchment, documents,
+at a node ([[D4-25 Who hears and who is woken|D4-25]], [[D4-30 Speaking in a building is one general action for any building|D4-30]], [[D4-65 An evening at the hearth, and one wave of answers|D4-65]]; OPEN [[C-3 (Closed 2 Nov|C-3]] closed); lines written on buildings ([[D2-169 Buildings carry what their people write|D2-169]], [[D2-170 A line costs its own engraving|D2-170]]). Not built: parchment, documents,
 letters, boards, shelves, scribes. Still open: 5 questions (in Open questions); large worlds superseded by the generator. **Owner:**
 37.2 for the economics (materials, scribes, the price of a page, libraries and archives as buildings); 37.4 owns spec/information
-(channels, letters, speech: OPEN [[C-3 Speech at a node one talk step|C-3]], [[C-4 Letters and channels|C-4]]); laws are in [law.md](law.md). **Affects:** spec/economy/goods.md, buildings.md;
+(channels, letters, speech: OPEN [[C-3 (Closed 2 Nov|C-3]], [[C-4 Letters and channels|C-4]]); laws are in [law.md](law.md). **Affects:** spec/economy/goods.md, buildings.md;
 information/letters_and_documents.md and speech (37.4's).
 
 ## Summary
@@ -44,7 +44,7 @@ by practice and teaching; reading aloud for others is a service.
 A document has text, author, round, node, seal, copy-of (with copier and round) and condition. Acts: write, read, copy, seal, give,
 carry, store, post. Copies carry their provenance (cybertron 1's `documents.py`).
 
-### Speech at a node ([[D2-7 Speech at a node|D2-7]]; mechanism 37.4's, OPEN [[C-3 Speech at a node one talk step|C-3]], closed 2 Nov: [[D4-25 Who hears and who is woken|D4-25]], [[D4-30 Speaking in a building is one general action for any building|D4-30]], [[D4-65 An evening at the hearth, and one wave of answers|D4-65]]; built)
+### Speech at a node ([[D2-7 Speech at a node|D2-7]]; mechanism 37.4's, OPEN [[C-3 (Closed 2 Nov|C-3]], closed 2 Nov: [[D4-25 Who hears and who is woken|D4-25]], [[D4-30 Speaking in a building is one general action for any building|D4-30]], [[D4-65 An evening at the hearth, and one wave of answers|D4-65]]; built)
 
 The square (everyone at the node); rooms (everyone at the node with access to the building, several in a day); private messages to
 anyone at the node. Buildings become access to information.
@@ -112,10 +112,10 @@ As of 5 Nov:
 - 22 Oct: Zach: widespread channels should cost more; rumour first, then letters and centralised, delivered papers. 02h §4b; [[D2-8 Wide reach costs more|D2-8]].
 - 22 Oct: Zach: telling merchants against giving them documents; the lawyer's and historian's archives. 02h §6b.
 - 22-23 Oct: 02j costed the page: the scribe's time dominates; the press is the jump.
-- 5 Nov: Swept against DECISIONS, the spec and what is built (37.2): speech decided and built ([[C-3 Speech at a node one talk step|C-3]] closed); large worlds superseded
+- 5 Nov: Swept against DECISIONS, the spec and what is built (37.2): speech decided and built ([[C-3 (Closed 2 Nov|C-3]] closed); large worlds superseded
   by the generator; documents, channels, archives, shelves and wax tablets still open, and no writing material is built.
 
 ## Sources
 
 [02h](../../review/37_growth/02h_information_in_space.md), [02j](../../review/37_growth/02j_end_uses.md) (writing ladder),
-[02i §3-§4](../../review/37_growth/02i_buildings.md); [[D2-7 Speech at a node|D2-7]], [[D2-8 Wide reach costs more|D2-8]], [[D4-9 Transport and communication between nodes are delayed and carried|D4-9]]; OPEN [[C-3 Speech at a node one talk step|C-3]], [[C-4 Letters and channels|C-4]].
+[02i §3-§4](../../review/37_growth/02i_buildings.md); [[D2-7 Speech at a node|D2-7]], [[D2-8 Wide reach costs more|D2-8]], [[D4-9 Transport and communication between nodes are delayed and carried|D4-9]]; OPEN [[C-3 (Closed 2 Nov|C-3]], [[C-4 Letters and channels|C-4]].

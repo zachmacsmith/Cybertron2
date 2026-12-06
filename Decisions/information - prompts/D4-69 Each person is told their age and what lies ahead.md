@@ -17,7 +17,7 @@ conversation ("build all five", after the c3 finding that the couple did not kno
 
 
 ## Mentioned by
-- [[C-9 Ages calendar years|Ages: calendar years (C-9)]]
+- [[C-9 (Closed 2 Nov|(Closed 2 Nov (C-9)]]
 - [[Each person told their age and what lies ahead|Each person told their age and what lies ahead]]
 - [[Proposal what an agent is shown each round, attention, and…|Proposal: what an agent is shown each round, attention, and…]]
 - [[Prompts|Prompts]]

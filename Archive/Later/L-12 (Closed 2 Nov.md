@@ -1,13 +1,13 @@
 ---
 id: L-12
 kind: deferred
-state: open
-updated: "2026-11-20"
+state: closed
+updated: "2026-12-06"
 ---
 
-# Children and life ("we'll come back to this") (L-12)
+# (Closed 2 Nov (L-12)
 
-*open · 37.4 with 37.1*
+*closed, by agent (provisional) · 37.4 with 37.1*
 
 ## Later
 Children and life ("we'll come back to this")

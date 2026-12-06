@@ -33,6 +33,7 @@ the old ladder, an oven anywhere, a common coppice, no fuel line, babies' risk b
 - [[Q-2 (Deferred 2 Nov, D4-97|(Deferred 2 Nov, D4-97 (Q-2)]]
 - [[L-60 Should the store line give food in meals and fuel in nights, or leave…|Should the store line give food in meals and fuel in nights, or leave… (L-60)]]
 - [[L-61 D4-97's parts in 37.2's files|D4-97's parts in 37.2's files (L-61)]]
+- [[L-193 Overexertion costs|Overexertion costs (L-193)]]
 - [[What an agent is shown the world and its rules, not choices made for…|What an agent is shown: the world and its rules, not choices made for…]]
 - [[What can happen to buildings and fittings, by weather and use…|What can happen to buildings and fittings, by weather and use…]]
 - [[Proposal buildings from parts|Proposal: buildings from parts]]

@@ -17,7 +17,7 @@ wear; to 3 Nov). Built with the building package (02zh; review 38.45): rooms, st
 vault, wear by structure. Superseded: the structure table and the cost curve below (by [[D2-154 One unit of space at every level|D2-154]]'s rooms and [[D2-168 Wear varies by structure and repair by size|D2-168]]). Not built:
 benches, shelves and a lock (a barred door stands in), room bookings. Still open: 3 questions, all waiting on later systems (documents,
 OPEN [[L-48 What can happen to buildings and fittings, by weather and use|L-48]]; listed in Open questions). **Owner:** 37.2.
-**Affects:** spec/economy/buildings.md; world/ (lots, with 37.4: OPEN [[C-2 Building limits slots by land kind|C-2]]); information/ (rooms as speech scopes); conflict/defence.md
+**Affects:** spec/economy/buildings.md; world/ (lots, with 37.4: OPEN [[C-2 (Closed 2 Nov|C-2]]); information/ (rooms as speech scopes); conflict/defence.md
 (walls).
 
 ## Summary
@@ -99,8 +99,8 @@ From 02i §8:
   (spec information/letters_and_documents.md).
 - fire spreading from forges and kilns to neighbouring rooms; — still open, flagged for later: OPEN [[L-48 What can happen to buildings and fittings, by weather and use|L-48]] (house fires from hearths
   and ovens) and [[L-21 Fire house fire and wildfire in the scheduler, spreading along the…|L-21]]; 02zh left fire spreading out.
-- whether lots are 37.4's slots by land kind (OPEN [[C-2 Building limits slots by land kind|C-2]]: proposed yes); — decided: [[D2-154 One unit of space at every level|D2-154]] and [[D2-164 Space inside a parcel is a count, not positions|D2-164]] (ground in spaces by cover;
-  [[C-2 Building limits slots by land kind|C-2]] closed 2 Nov).
+- whether lots are 37.4's slots by land kind (OPEN [[C-2 (Closed 2 Nov|C-2]]: proposed yes); — decided: [[D2-154 One unit of space at every level|D2-154]] and [[D2-164 Space inside a parcel is a count, not positions|D2-164]] (ground in spaces by cover;
+  [[C-2 (Closed 2 Nov|C-2]] closed 2 Nov).
 - upkeep per fitting and per room. — Per building decided: [[D2-168 Wear varies by structure and repair by size|D2-168]] (wear by structure, repair by size; built). Per fitting still
   open: the mills' and ovens' upkeep goes with the risks ([[D4-97 Decisions on 38.51's list|D4-97]] (2), OPEN [[L-48 What can happen to buildings and fittings, by weather and use|L-48]]).
 

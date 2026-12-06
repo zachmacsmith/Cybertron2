@@ -1,16 +1,16 @@
 ---
 id: Q-6
 kind: ask
-state: open
-updated: "2026-11-20"
+state: closed
+updated: "2026-12-06"
 ---
 
-# Settlement limit: a hard cap or a crowding cost (Q-6)
+# (Closed 2 Nov (Q-6)
 
-*open · 37.4*
+*closed, by agent (provisional) · 37.4*
 
 ## The question
-Settlement limit: a hard cap or a crowding cost
+**(Closed 2 Nov: settled by [[D2-154 One unit of space at every level|D2-154]]: ground in spaces by cover; building is limited by free ground, clearing makes more.)** Settlement limit: a hard cap or a crowding cost
 
 **Where:** 38.04 §7
 

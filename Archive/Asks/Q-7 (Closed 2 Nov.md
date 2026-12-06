@@ -1,18 +1,18 @@
 ---
-id: Q-4
+id: Q-7
 kind: ask
-state: open
-updated: "2026-11-20"
+state: closed
+updated: "2026-12-06"
 ---
 
-# Year length in days; season lengths (Q-4)
+# (Closed 2 Nov (Q-7)
 
-*open · 37.4*
+*closed, by agent (provisional) · 37.4*
 
 ## The question
-Year length in days; season lengths
+First land kinds (proposed: river valley, woodland, hills, crossroads)
 
-**Where:** 38.05, [[D4-13 A round is a day|D4-13]]
+**Where:** 38.04 §7
 
 
 ## Mentioned by

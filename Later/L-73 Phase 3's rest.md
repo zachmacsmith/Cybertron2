@@ -2,7 +2,7 @@
 id: L-73
 kind: deferred
 state: open
-updated: "2026-11-22"
+updated: "2026-12-06"
 ---
 
 # Phase 3's rest (L-73)
@@ -22,6 +22,7 @@ updated: "2026-11-22"
 ## Linked
 - bears on: [[W-16 The engine overhaul|The engine overhaul (W-16)]]
 - bears on: [[W-49 Environment systems|Environment systems (W-49)]]
+- bears on: [[W-112 Priority thread b|Priority thread b (W-112)]]
 
 
 ## Mentioned by

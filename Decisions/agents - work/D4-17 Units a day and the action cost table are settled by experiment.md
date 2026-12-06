@@ -17,7 +17,7 @@ devlog #13, 06 §6
 
 
 ## Mentioned by
-- [[Q-1 Work units a day and the cost table (by experiment)|Work units a day and the cost table (by experiment) (Q-1)]]
+- [[Q-1 (Closed 2 Nov|(Closed 2 Nov (Q-1)]]
 - [[Economic calibration one time scale, and mechanics that make…|Economic calibration: one time scale, and mechanics that make…]]
 - [[Proposal the environment over time (one scheduler for eras, years…|Proposal: the environment over time (one scheduler for eras, years…]]
 - [[Proposal exchange and money|Proposal: exchange and money]]

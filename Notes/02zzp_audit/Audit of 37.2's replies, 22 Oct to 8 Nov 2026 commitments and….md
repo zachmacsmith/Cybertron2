@@ -81,7 +81,7 @@ nor recorded when it was left) · **superseded**.
 | S1 | 22 Oct 19:47 | economy design (02a to 02e) | building cybertron2 phase 0 and two LLM runs | Zach's idea of a new engine | resumed: handed to 37.4 (Post 3), back on the economy 21:22; worklog records it |
 | S2 | 22 Oct 20:44 | perception design | implementing it in cybertron2, run 2 | Zach | completed; then handed over |
 | S3 | 23 Oct 07:56 | economy: ditches, terraces, camps ([[D2-66 Field works in the first worlds, before weather exists|D2-66]] to [[D2-68 Camps and portable shelter|D2-68]]) | the environment scheduler and catalogue | Zach: take over 37.4's environment work | economy items posted to 37.4 as ready to build; built later |
-| S4 | 23 Oct 08:20 | children review | hidden variables of the land | Zach ("we'll come back to this") | resumed 24 Oct at Zach's ask; Package D built; [[L-12 Children and life (we'll come back to this)|L-12]] |
+| S4 | 23 Oct 08:20 | children review | hidden variables of the land | Zach ("we'll come back to this") | resumed 24 Oct at Zach's ask; Package D built; [[L-12 (Closed 2 Nov|L-12]] |
 | S5 | 24 Oct 05:04 | region world, children | buildings, then Package E | Zach | E deferred at his word, recorded; rebuilt as 02zh on 1 Nov |
 | S6 | 24 Oct 05:27 | buildings integration | forests, fuel, warmth (Package F) | Zach | F built; integration questions kept in a proposal, revisited 1 Nov |
 | S7 | 24 Oct 05:00 to 06:11 | region_c1 transport re-check offered | buildings, forests, then the takeover benchmark | Zach's new questions | **lost**: the re-check never ran (C20); the run failed as predicted (38.26) |

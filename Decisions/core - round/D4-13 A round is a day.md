@@ -17,7 +17,7 @@ conversation; 05 §1
 
 
 ## Mentioned by
-- [[Q-4 Year length in days; season lengths|Year length in days; season lengths (Q-4)]]
+- [[Q-4 (Closed 2 Nov|(Closed 2 Nov (Q-4)]]
 - [[Proposal the environment over time (one scheduler for eras, years…|Proposal: the environment over time (one scheduler for eras, years…]]
 - [[Proposal recipes for the first worlds|Proposal: recipes for the first worlds]]
 - [[Proposal shelter|Proposal: shelter]]

@@ -18,7 +18,7 @@ generator lays stretches and landmarks from the land (landgen/roads.py). Later: 
 Still open: 1 question (where the line falls between automatic and a call, built with the proposed thresholds; listed in Open
 questions). **Owner:** 37.2 (author); edges, places and travel
 are 37.4's (world/edges.md, layout.md, place.md), so this goes to them. **Affects:** spec/world/edges.md, generation.md;
-spec/environment/ (risks of things on roads); road_encounters.md, journeys.md, things_in_places.md, hidden_ways.md; OPEN [[Q-17 Edge terrain data|Q-17]]
+spec/environment/ (risks of things on roads); road_encounters.md, journeys.md, things_in_places.md, hidden_ways.md; OPEN [[Q-17 (Closed 2 Nov|Q-17]]
 (edge terrain), which this would replace.
 
 ## Summary
@@ -143,7 +143,7 @@ landmarks in all.
 
 ## Alternatives considered
 
-- **One number per edge** (road_encounters.md's terrain table, OPEN [[Q-17 Edge terrain data|Q-17]]): simple, but nothing on the road has a place, and no
+- **One number per edge** (road_encounters.md's terrain table, OPEN [[Q-17 (Closed 2 Nov|Q-17]]): simple, but nothing on the road has a place, and no
   challenge depends on what is there.
 - **Waypoint nodes for every landmark** ([[D4-10 Both kinds of distance|D4-10]] allows real waypoints): a pass as a node gives full turns there, at the cost of a
   call each day; kept for places that deserve it (a town at a bridge), not every ford.
@@ -156,7 +156,7 @@ landmarks in all.
    the agent, or both), and the 0.1 chance. — still open: experience is decided ([[D2-106 Experience lowers the chance of things going wrong on the road|D2-106]]) and the rest built as §3's one shape
    (roads.py, data.ROADS), but Zach has not confirmed it.
 4. ~~Building on landmarks~~ later, flagged ([[D2-108 Building on landmarks later|D2-108]], OPEN [[L-5 Building on landmarks|L-5]]).
-5. ~~OPEN [[Q-17 Edge terrain data|Q-17]]~~ the edge's terrain is its stretches' default ([[D2-104 Roads have stretches|D2-104]]).
+5. ~~OPEN [[Q-17 (Closed 2 Nov|Q-17]]~~ the edge's terrain is its stretches' default ([[D2-104 Roads have stretches|D2-104]]).
 6. ~~Waiting it out~~ decided: [[D2-113 Travellers can wait out a block|D2-113]].
 
 ## History
@@ -185,4 +185,4 @@ landmarks in all.
 
 [things_in_places.md](things_in_places.md), [road_encounters.md](road_encounters.md), [journeys.md](journeys.md),
 [hidden_ways.md](hidden_ways.md), [layout.md](layout.md), [gates.md](gates.md), [environment.md](environment.md) §11-12,
-[environment_state.md](environment_state.md); [[D2-9 Buildings are made from parts|D2-9]], [[D2-51 A node raid can include orders to burn|D2-51]], [[D2-69 The scheduler's layers|D2-69]], [[D2-71 Risks attach to things|D2-71]], [[D2-72 Fires spread with the node's conditions, and between nodes|D2-72]], [[D4-10 Both kinds of distance|D4-10]], [[D4-12 A night out costs 1.5 food|D4-12]]; OPEN [[Q-17 Edge terrain data|Q-17]].
+[environment_state.md](environment_state.md); [[D2-9 Buildings are made from parts|D2-9]], [[D2-51 A node raid can include orders to burn|D2-51]], [[D2-69 The scheduler's layers|D2-69]], [[D2-71 Risks attach to things|D2-71]], [[D2-72 Fires spread with the node's conditions, and between nodes|D2-72]], [[D4-10 Both kinds of distance|D4-10]], [[D4-12 A night out costs 1.5 food|D4-12]]; OPEN [[Q-17 (Closed 2 Nov|Q-17]].

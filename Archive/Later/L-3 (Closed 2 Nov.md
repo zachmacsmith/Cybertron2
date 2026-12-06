@@ -1,13 +1,13 @@
 ---
 id: L-3
 kind: deferred
-state: open
-updated: "2026-11-20"
+state: closed
+updated: "2026-12-06"
 ---
 
-# Smell, simple: own salience and short reach (L-3)
+# (Closed 2 Nov (L-3)
 
-*open · 37.4*
+*closed, by agent (provisional) · 37.4*
 
 ## Later
 Smell, simple: own salience and short reach

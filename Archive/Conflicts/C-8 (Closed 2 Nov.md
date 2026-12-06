@@ -1,13 +1,13 @@
 ---
 id: C-8
 kind: conflict
-state: open
-updated: "2026-11-20"
+state: closed
+updated: "2026-12-06"
 ---
 
-# Environment design for the old engine (C-8)
+# (Closed 2 Nov (C-8)
 
-*open · 37.4*
+*closed, by agent (provisional) · 37.4*
 
 ## The conflict
 Environment design for the old engine (calendar, micro-events, foresight)

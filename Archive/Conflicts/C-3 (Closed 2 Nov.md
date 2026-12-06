@@ -1,16 +1,16 @@
 ---
 id: C-3
 kind: conflict
-state: open
-updated: "2026-11-20"
+state: closed
+updated: "2026-12-06"
 ---
 
-# Speech at a node: one talk step (C-3)
+# (Closed 2 Nov (C-3)
 
-*open · 37.4*
+*closed, by agent (provisional) · 37.4*
 
 ## The conflict
-Speech at a node: one talk step
+**(Closed 2 Nov: settled by [[D4-25 Who hears and who is woken|D4-25]], [[D4-65 An evening at the hearth, and one wave of answers|D4-65]] and [[D4-66 The evening settles the night|D4-66]]: the talk step's scopes and the evening at the hearth (spec agents/speech.md).)** Speech at a node: one talk step
 
 **Proposed resolution:** the talk step delivers in 02h's three scopes
 

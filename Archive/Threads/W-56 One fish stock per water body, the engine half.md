@@ -1,13 +1,13 @@
 ---
 id: W-56
 kind: thread
-state: active
-updated: "2026-11-20"
+state: done
+updated: "2026-12-06"
 ---
 
 # One fish stock per water body, the engine half (W-56)
 
-*active · 37.4 · touched 17 Nov (19 days ago)*
+*done, by agent (provisional) · 37.4 · touched 17 Nov (19 days ago)*
 
 > **Next:** Zach's merge; 37.2's LAKE_FISH from the whole lake; report 38.76
 
@@ -15,9 +15,7 @@ updated: "2026-11-20"
 One fish stock per water body, the engine half ([[D2-229 One fish stock per water body|D2-229]]; 37.2's handover 17 Nov, branch `floodplains` d69b525): the resident fish held on the body (a lake whole, a river reach), fished from every parcel on it, renewed once a night, counted once by the capacity model, and the wild layer's fish in the body's areas the same stock; the 15 tests on the old layouts
 
 ## Done so far, and what is left
-built on `water-bodies` (594ba09, pushed; not merged): the body's stock, once a night, counted once, linked on restore, the wild fish following it (default taken, [[L-116 The wild layer's fish and a water body, two ways|L-116]]); the 15 tests fixed, 7 new; full suite 650 pass.
-
-**Left:** Zach's merge; 37.2's LAKE_FISH from the whole lake; report 38.76
+done 6 Dec: consolidation ([[W-113 Consolidating 37.4's threads and the open asks|W-113]], 6 Dec): one fish stock per water body is on main (water-bodies in main's history); [[L-116 The wild layer's fish and a water body, two ways|L-116]] stays deferred
 
 ## Where
 - `branch `water-bodies` (from floodplains d69b525), worktree /home/user/c2-bodies`

@@ -1,13 +1,13 @@
 ---
 id: Q-10
 kind: ask
-state: open
-updated: "2026-11-20"
+state: closed
+updated: "2026-12-06"
 ---
 
-# The first LLM world for M1 (Q-10)
+# (Closed 2 Nov (Q-10)
 
-*open · 37.4 with 37.2*
+*closed, by agent (provisional) · 37.4 with 37.2*
 
 ## The question
 The first LLM world for M1 (a small version of 02f §4's region)

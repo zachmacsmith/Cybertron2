@@ -16,7 +16,7 @@ Tagged: 137 items (107 deferrals, 30 asks). None fits: 14. Done or not open in s
 |---|---|---|---|
 | [[L-1 Signs of slow change on long journeys|L-1]] | Signs of slow change on long journeys | [[W-49 Environment systems|W-49]], [[W-12 Forays trips out into the land and back, with what is found and told|W-12]] | slow environmental states seen on trips out |
 | [[L-2 Scavengers, with wild animals that attack herds and hunters and are…|L-2]] | Scavengers; wild animals attacking herds, hunters, drawn to food | [[W-67 Extending the wildlife economy|W-67]] | wild animals as a system (in part built: carrion pool, fox, wolves) |
-| [[L-3 Smell, simple own salience and short reach|L-3]] | Smell, simple | (none) | DONE: its text says closed 2 Nov, built by [[D4-75 Every perceived line about the world comes from the one noticing rule|D4-75]] |
+| [[L-3 (Closed 2 Nov|L-3]] | Smell, simple | (none) | DONE: its text says closed 2 Nov, built by [[D4-75 Every perceived line about the world comes from the one noticing rule|D4-75]] |
 | [[L-4 Wind direction|L-4]] | Wind direction (fire spreading, smell following) | [[W-49 Environment systems|W-49]], [[W-67 Extending the wildlife economy|W-67]] | fire spread is environment; wind for scent is wildlife core C4 |
 | [[L-5 Building on landmarks|L-5]] | Building on landmarks: bridges, ferries, waystations, tolls | [[W-89 Trade between villages markets, carriage, what flows where|W-89]], [[W-76 The timber economy|W-76]] | routes between villages; bridges and huts are timber building |
 | [[L-6 Overlapping fuse events in depth|L-6]] | Overlapping fuse events in depth | [[W-49 Environment systems|W-49]], [[W-94 Timed actions|W-94]] | fire as a fuse event; acts and events through the night |
@@ -25,7 +25,7 @@ Tagged: 137 items (107 deferrals, 30 asks). None fits: 14. Done or not open in s
 | [[L-9 Disease (mortality, the sick, immunity, nursing, a healer)|L-9]] | Disease (mortality, the sick, immunity, nursing, a healer) | [[W-87 Health, fatigue and illness|W-87]], [[W-93 Demography and growth|W-93]] | illness; mortality in demography |
 | [[L-10 Irrigation|L-10]] | Irrigation | [[W-49 Environment systems|W-49]] | water moved on the land |
 | [[L-11 Fences, hedges and walls for herds|L-11]] | Fences, hedges and walls for herds (borders, hedges, folds) | [[W-67 Extending the wildlife economy|W-67]], [[W-76 The timber economy|W-76]] | land works pack K7; hurdles and pales from the woods |
-| [[L-12 Children and life (we'll come back to this)|L-12]] | Children and life | (none) | DONE: its text says closed 2 Nov (Package D); rest in [[L-26 Care's effects beyond survival|L-26]], [[L-27 Replacement and fertility rates over lifespans against how often…|L-27]] |
+| [[L-12 (Closed 2 Nov|L-12]] | Children and life | (none) | DONE: its text says closed 2 Nov (Package D); rest in [[L-26 Care's effects beyond survival|L-26]], [[L-27 Replacement and fertility rates over lifespans against how often…|L-27]] |
 | [[L-13 Economy options kept out of the first worlds|L-13]] | Economy options kept out: slash and burn, armour, nets, boats, seed drill, clay, iron, press | [[W-39 The economy's web of dependence and how far it should reach|W-39]], [[W-91 Pottery and clay crocks, ovens, daub, bricks|W-91]], [[W-92 Boats, barrels and the cooper|W-92]] | the economy's web; clay; boats |
 | [[L-14 Clothing|L-14]] | Clothing | [[W-90 Textiles and clothing|W-90]] | textiles and clothing |
 | [[L-15 Hiding in a building|L-15]] | Hiding in a building | (none) | none fits: needs a conflict and raids thread |
@@ -137,18 +137,18 @@ Tagged: 137 items (107 deferrals, 30 asks). None fits: 14. Done or not open in s
 | [[L-156 The locked chest and its key|L-156]] | The locked chest and its key | [[W-14 Claims and ownership by physics, part 2|W-14]], [[W-86 Households generalised into institutions and laws|W-86]] | claims by physics; theft and rights |
 | [[L-157 Rest days, with health, fatigue and illness|L-157]] | Rest days, with health, fatigue and illness | [[W-87 Health, fatigue and illness|W-87]], [[W-94 Timed actions|W-94]] | fatigue; timed actions with fatigue |
 | [[L-158 Daily herding as cheaper crop protection|L-158]] | Daily herding as cheaper crop protection | [[W-94 Timed actions|W-94]], [[W-87 Health, fatigue and illness|W-87]] | already tagged (unchanged) |
-| [[Q-1 Work units a day and the cost table (by experiment)|Q-1]] | Work units a day and the cost table | (none) | DONE: its text says closed 2 Nov ([[D4-17 Units a day and the action cost table are settled by experiment|D4-17]]) |
+| [[Q-1 (Closed 2 Nov|Q-1]] | Work units a day and the cost table | (none) | DONE: its text says closed 2 Nov ([[D4-17 Units a day and the action cost table are settled by experiment|D4-17]]) |
 | [[Q-2 (Deferred 2 Nov, D4-97|Q-2]] | Overexertion costs | [[W-87 Health, fatigue and illness|W-87]], [[W-94 Timed actions|W-94]] | deferred to fatigue ([[D4-97 Decisions on 38.51's list|D4-97]]) |
-| [[Q-3 Talk-step waves (one or two)|Q-3]] | Talk-step waves | (none) | DONE: its text says closed 2 Nov ([[D4-65 An evening at the hearth, and one wave of answers|D4-65]]) |
-| [[Q-4 Year length in days; season lengths|Q-4]] | Year length; season lengths | (none) | DONE: its text says closed 2 Nov ([[D4-13 A round is a day|D4-13]]) |
-| [[Q-5 Rounds a youth lasts; lifespans in rounds|Q-5]] | Rounds a youth lasts; lifespans | (none) | DONE: its text says closed 2 Nov |
-| [[Q-6 Settlement limit a hard cap or a crowding cost|Q-6]] | Settlement limit | (none) | DONE: its text says closed 2 Nov ([[D2-154 One unit of space at every level|D2-154]]) |
-| [[Q-7 First land kinds|Q-7]] | First land kinds | (none) | DONE: its text says closed 2 Nov |
-| [[Q-8 Which signs, incidents and eras first|Q-8]] | Which signs, incidents and eras first | (none) | DONE (in part): its text says settled 2 Nov; eras stay in [[D2-76 Eras in four families|D2-76]] |
+| [[Q-3 (Closed 2 Nov|Q-3]] | Talk-step waves | (none) | DONE: its text says closed 2 Nov ([[D4-65 An evening at the hearth, and one wave of answers|D4-65]]) |
+| [[Q-4 (Closed 2 Nov|Q-4]] | Year length; season lengths | (none) | DONE: its text says closed 2 Nov ([[D4-13 A round is a day|D4-13]]) |
+| [[Q-5 (Closed 2 Nov|Q-5]] | Rounds a youth lasts; lifespans | (none) | DONE: its text says closed 2 Nov |
+| [[Q-6 (Closed 2 Nov|Q-6]] | Settlement limit | (none) | DONE: its text says closed 2 Nov ([[D2-154 One unit of space at every level|D2-154]]) |
+| [[Q-7 (Closed 2 Nov|Q-7]] | First land kinds | (none) | DONE: its text says closed 2 Nov |
+| [[Q-8 (Closed 2 Nov|Q-8]] | Which signs, incidents and eras first | (none) | DONE (in part): its text says settled 2 Nov; eras stay in [[D2-76 Eras in four families|D2-76]] |
 | [[Q-9 37.2's open decisions in 02f §6, 02g §7, 02h §9, 02i §8, 02j, 02k|Q-9]] | 37.2's open decisions in 02f to 02k | [[W-63 The audit of work started and left, and the triage of open asks and…|W-63]] | old; for the triage of open asks (likely obsolete) |
-| [[Q-10 The first LLM world for M1|Q-10]] | The first LLM world for M1 | (none) | DONE: its text says closed 2 Nov |
+| [[Q-10 (Closed 2 Nov|Q-10]] | The first LLM world for M1 | (none) | DONE: its text says closed 2 Nov |
 | [[Q-16 Disease mortality, the units of the sick, immunity, nursing, a healer|Q-16]] | Disease: mortality, the sick, immunity, nursing, a healer | [[W-87 Health, fatigue and illness|W-87]], [[W-93 Demography and growth|W-93]] | illness; mortality |
-| [[Q-17 Edge terrain data|Q-17]] | Edge terrain data | (none) | DONE: its text says closed 2 Nov (roads package) |
+| [[Q-17 (Closed 2 Nov|Q-17]] | Edge terrain data | (none) | DONE: its text says closed 2 Nov (roads package) |
 | [[Q-18 D2-74 amends D4-35|Q-18]] | [[D2-74 Some signs carry between nodes|D2-74]]'s cross-edge signs not built | [[W-49 Environment systems|W-49]], [[W-12 Forays trips out into the land and back, with what is found and told|W-12]] | fire and smoke seen across edges; perception on trips out |
 | [[Q-19 Overlapping fuse events in more depth|Q-19]] | Overlapping fuse events in more depth | [[W-49 Environment systems|W-49]], [[W-94 Timed actions|W-94]] | fire set in a raid; who is woken in the night |
 | [[Q-24a Q-24 settled in part by Zach|Q-24a]] | Write [[D4-84 A camp keeps little|D4-84]] to [[D4-86 Beds (D2-165), the defaults confirmed|D4-86]] into buildings.md, lodging.md | [[W-68 Writing 37.2's decisions into the spec (about 52 missing)|W-68]] | 37.2's decisions into the spec |
@@ -179,14 +179,14 @@ Tagged: 137 items (107 deferrals, 30 asks). None fits: 14. Done or not open in s
 | Q-RR2 | On resume, restore each conversation exactly | (none) | none fits: a 37.1 record and replay thread |
 | Q-RR3 | The human player's first interface | (none) | none fits: a human player thread |
 | Q-RR5 | A replay test with shuffled call order | (none) | none fits: a 37.1 record and replay thread |
-| [[C-2 Building limits slots by land kind|C-2]] | Building limits: slots by land kind | (none) | DONE: its text says closed 2 Nov |
-| [[C-3 Speech at a node one talk step|C-3]] | Speech at a node: one talk step | (none) | DONE: its text says closed 2 Nov |
+| [[C-2 (Closed 2 Nov|C-2]] | Building limits: slots by land kind | (none) | DONE: its text says closed 2 Nov |
+| [[C-3 (Closed 2 Nov|C-3]] | Speech at a node: one talk step | (none) | DONE: its text says closed 2 Nov |
 | [[C-4 Letters and channels|C-4]] | Letters and channels | [[W-86 Households generalised into institutions and laws|W-86]], [[W-89 Trade between villages markets, carriage, what flows where|W-89]] | letters and messengers ([[L-74 What Cybertron 2 lacks for a society richer than Cybertron 1's|L-74]]); between villages |
 | [[C-5 Riders who travel and strike in one round|C-5]] | Riders who travel and strike in one round | (none) | none fits: needs a conflict and raids thread (with horses, [[L-36 Livestock kinds beyond cattle and herds moved with the seasons|L-36]]) |
 | [[C-6 Danger on the road|C-6]] | Danger on the road | [[W-89 Trade between villages markets, carriage, what flows where|W-89]], [[W-12 Forays trips out into the land and back, with what is found and told|W-12]] | roads between villages; trips out |
-| [[C-7 The handoff README's next steps and document list|C-7]] | The handoff README's next steps | (none) | DONE: its text says closed 2 Nov |
-| [[C-8 Environment design for the old engine|C-8]] | Environment design for the old engine | (none) | DONE: its text says closed 2 Nov |
-| [[C-9 Ages calendar years|C-9]] | Ages: calendar years | (none) | DONE: its text says closed 2 Nov |
+| [[C-7 (Closed 2 Nov|C-7]] | The handoff README's next steps | (none) | DONE: its text says closed 2 Nov |
+| [[C-8 (Closed 2 Nov|C-8]] | Environment design for the old engine | (none) | DONE: its text says closed 2 Nov |
+| [[C-9 (Closed 2 Nov|C-9]] | Ages: calendar years | (none) | DONE: its text says closed 2 Nov |
 | [[C-11 Weapons specconflictcombat.md and D2-46 name a blade, but…|C-11]] | Weapons: blade against crude weapon | [[W-73 Fishing, hunting and their materials developed together|W-73]], [[W-67 Extending the wildlife economy|W-67]] | hunting gear (spears); boar hunts |
 | [[C-12 The river run seeded a scored goal|C-12]] | The river run seeded a scored goal | [[W-78 Design wave part 4, the people|W-78]], [[W-84 Behaviour steered by defaults, examples and wording|W-84]] | the purposeful core prompt; behaviour steered by wording |
 
@@ -235,7 +235,7 @@ Tagged: 137 items (107 deferrals, 30 asks). None fits: 14. Done or not open in s
 
 ## Check: surface [[W-76 The timber economy|W-76]] and [[W-87 Health, fatigue and illness|W-87]] after the backfill
 
-The 16 open deferrals that bear on no thread are the 8 marked DONE ([[L-3 Smell, simple own salience and short reach|L-3]], [[L-8 Herds wandering onto edges|L-8]], [[L-12 Children and life (we'll come back to this)|L-12]], [[L-40 (Done 3 Nov D4-89 and D4-91 written into economybuildings.md, D4-92…|L-40]], [[L-41 Herds on the new covers Done decided D2-189|L-41]], [[L-62 production.md Farming and plot shares as built Done|L-62]], [[L-64 An attack on a house ignores its aim Done|L-64]], [[L-66 A grave cannot be dug in winter Done|L-66]]) and the 8 marked none fits ([[L-15 Hiding in a building|L-15]], [[L-22 Raiders and other outside agents arriving with goals|L-22]], [[L-29 Stretch length|L-29]], [[L-30 Whether speech to the house is free in the morning too|L-30]], [[L-31 D4-79's rules|L-31]], [[L-39 Plate tectonics for the macro layer|L-39]], [[L-67 Two cairns|L-67]], [[L-140 A death in the day's work|L-140]]) in the table above.
+The 16 open deferrals that bear on no thread are the 8 marked DONE ([[L-3 (Closed 2 Nov|L-3]], [[L-8 Herds wandering onto edges|L-8]], [[L-12 (Closed 2 Nov|L-12]], [[L-40 (Done 3 Nov D4-89 and D4-91 written into economybuildings.md, D4-92…|L-40]], [[L-41 Herds on the new covers Done decided D2-189|L-41]], [[L-62 production.md Farming and plot shares as built Done|L-62]], [[L-64 An attack on a house ignores its aim Done|L-64]], [[L-66 A grave cannot be dug in winter Done|L-66]]) and the 8 marked none fits ([[L-15 Hiding in a building|L-15]], [[L-22 Raiders and other outside agents arriving with goals|L-22]], [[L-29 Stretch length|L-29]], [[L-30 Whether speech to the house is free in the morning too|L-30]], [[L-31 D4-79's rules|L-31]], [[L-39 Plate tectonics for the macro layer|L-39]], [[L-67 Two cairns|L-67]], [[L-140 A death in the day's work|L-140]]) in the table above.
 
 ```
 $ python3 tools/records.py surface [[W-76 The timber economy|W-76]]

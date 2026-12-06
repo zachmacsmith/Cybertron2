@@ -53,7 +53,7 @@ The node they are at: its people, parcels and buildings. Other nodes only as the
 
 ## Open
 
-- Kinds of land and their catalogue (38.04 §2), lots and slots (OPEN [[C-2 Building limits slots by land kind|C-2]]): to compile when decided.
+- Kinds of land and their catalogue (38.04 §2), lots and slots (OPEN [[C-2 (Closed 2 Nov|C-2]]): to compile when decided.
 
 ## Sources
 

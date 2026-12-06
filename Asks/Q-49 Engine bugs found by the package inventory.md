@@ -2,7 +2,7 @@
 id: Q-49
 kind: ask
 state: open
-updated: "2026-11-22"
+updated: "2026-12-06"
 ---
 
 # Engine bugs found by the package inventory (Q-49)
@@ -16,6 +16,7 @@ updated: "2026-11-22"
 
 
 ## Linked
+- relates: [[W-111 Priority thread a|Priority thread a (W-111)]]
 - bears on: [[W-43 The engine as feature packages|The engine as feature packages (W-43)]]
 - bears on: [[W-67 Extending the wildlife economy|Extending the wildlife economy (W-67)]]
 

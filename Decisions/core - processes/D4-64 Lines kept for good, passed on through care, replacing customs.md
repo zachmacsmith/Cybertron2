@@ -22,7 +22,7 @@ conversation ("I would adopt it where ... whoever gives care that day ... whoeve
 ## Mentioned by
 - [[D4-57 A custom can be held by households, not only by places|A custom can be held by households, not only by places (D4-57)]]
 - [[Q-K1 Kept for good|Kept for good (Q-K1)]]
-- [[L-12 Children and life (we'll come back to this)|Children and life ("we'll come back to this") (L-12)]]
+- [[L-12 (Closed 2 Nov|(Closed 2 Nov (L-12)]]
 - [[L-25 Beliefs, values and customs|Beliefs, values and customs (L-25)]]
 - [[L-28 Kept for good|Kept for good (L-28)]]
 - [[What an agent is shown the world and its rules, not choices made for…|What an agent is shown: the world and its rules, not choices made for…]]

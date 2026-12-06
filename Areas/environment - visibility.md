@@ -13,5 +13,4 @@
 - [[D2-103 Visibility is computed, not stored|Visibility is computed, not stored (D2-103)]]
 
 ## Open here
-- [[L-3 Smell, simple own salience and short reach|Smell, simple: own salience and short reach (L-3)]] (open)
 - [[L-4 Wind direction|Wind direction (L-4)]] (open)

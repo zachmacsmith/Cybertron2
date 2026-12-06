@@ -13,6 +13,3 @@
 - [[D4-11 Node scale if you could go there and be back before nightfall, it is…|Node scale: if you could go there and be back before nightfall, it is… (D4-11)]]
 - [[D4-35 Everything happens in a place|Everything happens in a place (D4-35)]]
 - [[D4-47 Some places start unexplored|Some places start unexplored (D4-47)]]
-
-## Open here
-- [[C-2 Building limits slots by land kind|Building limits: slots by land kind (C-2)]] (open)

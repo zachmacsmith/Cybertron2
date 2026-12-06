@@ -21,7 +21,7 @@ M1's talk step, which asked again everyone who heard anything
 
 ## Mentioned by
 - [[D4-65 An evening at the hearth, and one wave of answers|An evening at the hearth, and one wave of answers (D4-65)]]
-- [[C-3 Speech at a node one talk step|Speech at a node: one talk step (C-3)]]
+- [[C-3 (Closed 2 Nov|(Closed 2 Nov (C-3)]]
 - [[Proposal the economics of information|Proposal: the economics of information]]
 - [[Proposal the verbs, and what each agent is shown|Proposal: the verbs, and what each agent is shown]]
 - [[The round|The round]]

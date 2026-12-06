@@ -1,13 +1,13 @@
 ---
 id: Q-17
 kind: ask
-state: open
-updated: "2026-11-20"
+state: closed
+updated: "2026-12-06"
 ---
 
-# Edge terrain data (Q-17)
+# (Closed 2 Nov (Q-17)
 
-*open · 37.4*
+*closed, by agent (provisional) · 37.4*
 
 ## The question
 Edge terrain data (what an edge's land is: plain, woodland, ridge, river, marsh) for fires and signs across edges ([[D2-72 Fires spread with the node's conditions, and between nodes|D2-72]], [[D2-74 Some signs carry between nodes|D2-74]]) and danger ([[C-6 Danger on the road|C-6]])

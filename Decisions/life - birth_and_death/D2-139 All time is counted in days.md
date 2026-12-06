@@ -21,8 +21,8 @@ the generator's ages in calendar years
 
 ## Mentioned by
 - [[D2-153 The lifespan is a world setting that scales every part of a life|The lifespan is a world setting that scales every part of a life (D2-153)]]
-- [[Q-5 Rounds a youth lasts; lifespans in rounds|Rounds a youth lasts; lifespans in rounds (Q-5)]]
-- [[C-9 Ages calendar years|Ages: calendar years (C-9)]]
+- [[Q-5 (Closed 2 Nov|(Closed 2 Nov (Q-5)]]
+- [[C-9 (Closed 2 Nov|(Closed 2 Nov (C-9)]]
 - [[Proposal children as a choice, counted in days (costs, care, growing…|Proposal: children as a choice, counted in days (costs, care, growing…]]
 - [[Proposal farming|Proposal: farming]]
 - [[Birth and death partners, children, growing up, old age, succession|Birth and death: partners, children, growing up, old age, succession]]

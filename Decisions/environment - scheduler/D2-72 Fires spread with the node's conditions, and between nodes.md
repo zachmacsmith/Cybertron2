@@ -17,7 +17,7 @@ conversation
 
 
 ## Mentioned by
-- [[Q-17 Edge terrain data|Edge terrain data (Q-17)]]
+- [[Q-17 (Closed 2 Nov|(Closed 2 Nov (Q-17)]]
 - [[L-21 Fire house fire and wildfire in the scheduler, spreading along the…|Fire: house fire and wildfire in the scheduler, spreading along the… (L-21)]]
 - [[Proposal how buildings fit the other systems (before Package E is…|Proposal: how buildings fit the other systems (before Package E is…]]
 - [[Proposal the environment over time (one scheduler for eras, years…|Proposal: the environment over time (one scheduler for eras, years…]]

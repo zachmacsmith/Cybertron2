@@ -179,7 +179,7 @@ and do ("a stone hall with a hearth"), who holds them as they know it, and the r
 
 ## Open
 
-- Room bookings in detail; lots against slots (OPEN [[C-2 Building limits slots by land kind|C-2]], now ground in spaces).
+- Room bookings in detail; lots against slots (OPEN [[C-2 (Closed 2 Nov|C-2]], now ground in spaces).
 
 ## Sources
 

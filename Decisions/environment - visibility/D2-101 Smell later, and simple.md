@@ -20,7 +20,7 @@ wind direction now
 
 
 ## Mentioned by
-- [[L-3 Smell, simple own salience and short reach|Smell, simple: own salience and short reach (L-3)]]
+- [[L-3 (Closed 2 Nov|(Closed 2 Nov (L-3)]]
 - [[L-4 Wind direction|Wind direction (L-4)]]
 - [[Every perceived line by the one noticing rule|Every perceived line by the one noticing rule]]
 - [[Proposal the parcel graph (where things are inside a node)|Proposal: the parcel graph (where things are inside a node)]]

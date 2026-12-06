@@ -21,7 +21,7 @@ conversation ("are these senses being given direct chances? Are they not using t
 
 ## Mentioned by
 - [[D4-71 A slaughter shows itself|A slaughter shows itself (D4-71)]]
-- [[L-3 Smell, simple own salience and short reach|Smell, simple: own salience and short reach (L-3)]]
+- [[L-3 (Closed 2 Nov|(Closed 2 Nov (L-3)]]
 - [[L-63 A herd in the place's layout|A herd in the place's layout (L-63)]]
 - [[Proposal crops grow by the season; can apart from works; what a…|Proposal: crops grow by the season; "can" apart from "works"; what a…]]
 - [[Every perceived line by the one noticing rule|Every perceived line by the one noticing rule]]

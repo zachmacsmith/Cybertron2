@@ -1,13 +1,13 @@
 ---
 id: C-9
 kind: conflict
-state: open
-updated: "2026-11-20"
+state: closed
+updated: "2026-12-06"
 ---
 
-# Ages: calendar years (C-9)
+# (Closed 2 Nov (C-9)
 
-*open · 37.4*
+*closed, by agent (provisional) · 37.4*
 
 ## The conflict
 Ages: calendar years

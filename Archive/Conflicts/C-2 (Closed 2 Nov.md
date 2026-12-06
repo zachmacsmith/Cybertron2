@@ -1,13 +1,13 @@
 ---
 id: C-2
 kind: conflict
-state: open
-updated: "2026-11-20"
+state: closed
+updated: "2026-12-06"
 ---
 
-# Building limits: slots by land kind (C-2)
+# (Closed 2 Nov (C-2)
 
-*open · 37.4 with 37.2*
+*closed, by agent (provisional) · 37.4 with 37.2*
 
 ## The conflict
 Building limits: slots by land kind

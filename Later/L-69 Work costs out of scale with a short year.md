@@ -2,7 +2,7 @@
 id: L-69
 kind: deferred
 state: open
-updated: "2026-11-22"
+updated: "2026-12-06"
 ---
 
 # Work costs out of scale with a short year (L-69)
@@ -20,6 +20,7 @@ updated: "2026-11-22"
 
 
 ## Linked
+- bears on: [[W-64 Food, weight and work on one basis|Food, weight and work on one basis (W-64)]]
 - bears on: [[W-77 Design wave part 1, the physical basis|Design wave part 1, the physical basis (W-77)]]
 - bears on: [[W-82 The building clock's first stage read with bots|The building clock's first stage read with bots (W-82)]]
 
