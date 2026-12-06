@@ -75,6 +75,12 @@ along the water, rising rings by S/K, the covers' looks), and the contract in `c
 
 - **6 Dec 2026:** built at Zach's request and written up (W-113). Verified on a 14-day Eelmouth run with scripted fishing:
   the weir across the Isel with its traps below, eels and salmon running, the fen, the smokehouses' lots.
+- **6 Dec 2026 (later):** Zach: "Did you compare to the land visualiser? Why does it still look so different? That has a lot more
+  texture?" It had not been compared. Eight generated worlds (one per configuration) drawn by both showed c2viz with almost no
+  relief (its light came from height differences between pixels, about a tenth of the generator's per-cell shading) and its own
+  lime greens over the ecosystems. Now the region's map takes the generator's own colours and slope light (c2viz/ENGINE.md §12);
+  close up, the light is softened and the wild ground has a drawn grain. Also fixed: an unrun world (`c2viz.model --world`)
+  failed on the engine's day ledger.
 
 ## Sources
 
