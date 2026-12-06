@@ -9,6 +9,7 @@ seq: 130
 parent: ["W-112"]
 default: the map and estimate are re-made on these contracts
 default_on: "2026-12-10"
+note: "6 Dec: the builders and analyses contracts accepted (DA-1, DA-2); the players, readers, runner and guard parts still open"
 recommend: "yes"
 table: asks
 ---

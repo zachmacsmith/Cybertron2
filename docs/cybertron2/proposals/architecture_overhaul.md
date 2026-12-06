@@ -1,6 +1,6 @@
 # The engine's architecture overhauled: general mechanisms over typed rows, with systems owning only their own specifics
 
-**Status:** discussion (24 Nov 2026), opened at Zach's ask. Builds on `feature_packages.md` (16 Nov, ready for a decision, not
+**Status:** discussion, accepted in part: DA-1, DA-2 (6 Dec 2026; opened 24 Nov 2026), opened at Zach's ask. Builds on `feature_packages.md` (16 Nov, ready for a decision, not
 built). Nothing decided beyond the decisions it cites.
 **Owner:** to be assigned (a new session takes it; 37.2 hands over). **Thread:** W-112 (priority thread b), with the patterns
 survey W-110 under it.
@@ -117,6 +117,8 @@ The whole engine; `feature_packages.md` (to be revised or replaced by this); `sp
 
 ## History
 
+- 6 Dec 2026: accepted in part: DA-2 (Analyses (the capacity model, the gate check) hold no physics of their own: they).
+- 6 Dec 2026: accepted in part: DA-1 (World generation is a pipeline of stages, each adding to one world file (land, e).
 - **24 Nov 2026:** opened by 37.2 at Zach's ask, from the patterns survey (W-110: C and D complete, A and B part way), the wave's
   regression audit, the gaps audit and the waters' generality read, as one of two priority threads (with W-111).
 
