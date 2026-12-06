@@ -33,9 +33,11 @@ def h(x):
 
 # ---------------------------------------------------------------------- the forward build is unchanged
 @pytest.mark.parametrize("name,seed,want", [("hamlet.yaml", 1, "51aa163ca9313055"), ("hamlet.yaml", 3, "85516b41677ef679"),
-                                            ("two_valleys.yaml", 1, "f84ce3a3345c6980"), ("valley.yaml", 2, "f05f613dad49db61")])
+                                            ("two_valleys.yaml", 1, "d7f19ae49ee98654"), ("valley.yaml", 2, "f05f613dad49db61"),
+                                            ("two_valleys.yaml", 2, "ad1a49bf4a0e179c"), ("region_c.yaml", 1, "37877400a749db00")])
 def test_the_forward_build_writes_what_it_wrote_before_the_split(name, seed, want):
-    """Hashes taken on main before generate.build was split (WV-2): the split changes no world."""
+    """Hashes taken on main without the split (6 Dec; WV-2): the split changes no world. A change to what the forward build
+    writes (as main's plurals on 1 Dec) re-pins these from main."""
     assert h(GEN.build(base(name), seed)) == want
 
 

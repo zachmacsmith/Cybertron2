@@ -34,6 +34,8 @@ from __future__ import annotations
 import json
 import re
 
+from cybertron2.engine.data import SELF_NAMES
+
 KINDS = ("set", "keep", "first", "share", "do", "drop")
 OLD_KINDS = ("go", "hold back", "eat", "move", "tend", "chore")                 # read as before D2-339, converted (`convert`)
 ROUNDS = 3                                           # cascades: at most three rounds of the household's rules a day
@@ -48,7 +50,10 @@ KIND_GOODS = {"fish": ("fish",), "meat": ("meat",), "grain": ("grain", "rye", "b
               "fresh food": ("fish", "meat", "milk", "greens", "berries", "mushrooms", "watercress"),
               "keeping food": ("smoked fish", "smoked meat", "salt fish", "salt meat", "dried fish", "dried meat", "hard-cured fish",
                                "hard-cured meat"),
-              "fodder": ("hay", "straw")}
+              "fodder": ("hay", "straw"),
+              "wild food": ("wild food",) + tuple(dict.fromkeys(p["item"] for p in __import__("cybertron2.wild.plants",
+                                                                                              fromlist=["PLANTS"]).PLANTS.values()))}
+# "wild food" (L-189): what gathering wild food gives (the plants' goods, wild/plants.py) with the old worlds' own good of that name
 PEOPLE_SETS = ("everyone", "adults", "children", "elders", "the head", "whoever has time")
 GOOD_SYNONYMS = {"fresh fish": "fish", "fresh meat": "meat", "eggs": "egg", "hens": "hen", "root": "roots", "salted fish": "salt fish",
                  "salted meat": "salt meat", "dry fish": "dried fish", "dry meat": "dried meat", "eels": "fish", "eel": "fish",
@@ -261,12 +266,12 @@ def target(w, hh, node, words, goods=()) -> dict:
     if ("rack" in t or "smoke" in t or (b is not None and (b.get("fittings") or {}).get("smoke racks"))) and "store" not in t:
         return {"bid": bid if b is not None and (b.get("fittings") or {}).get("smoke racks") else (smoke[0] if smoke else None),
                 "kind": "racks", "proc": "hard cure" if salted else "keeping smoke"}
-    if t in ("hands", "my hands", "me"):
+    if t in SELF_NAMES["hands"]:                                               # one's own words (data.SELF_NAMES, L-189)
         return {"bid": None, "kind": "hands"}
     for k in list(SR.CONTAINERS) + list(SR.SPACES):
         if k in t or (k.endswith("s") is False and f"{k}s" in t):
             return {"bid": bid or _home(w, hh, node), "kind": k}
-    return {"bid": bid or (_home(w, hh, node) if t in ("", "home", "the house", "store", "the store", "house") else None), "kind": "store"}
+    return {"bid": bid or (_home(w, hh, node) if t == "" or t in SELF_NAMES["home"] + SELF_NAMES["store"] else None), "kind": "store"}
 
 
 def _tech(proc, item) -> str | None:
@@ -320,8 +325,10 @@ def people_of(w, name, x, depth=0) -> list | None:
     stage = lambda m: w.s["people"][m]["stage"]
     if t in ("whoever has time", "anyone", "whoever"):
         return None
-    if t in ("everyone", "all", "the household", "us", "everybody"):
-        return list(members)
+    if t in ("everyone", "all", "the household", "us", "everybody") or t in SELF_NAMES["home"]:   # "my household" (W-111: World 0b's
+        return list(members)                                                  # live check refused a rule's "who" in those words)
+    if t in SELF_NAMES["self"]:
+        return [name]
     if t in ("adults", "the adults", "grown", "the grown"):
         return [m for m in members if stage(m) == "adult"]
     if t in ("children", "the children", "the young", "young"):
@@ -351,7 +358,7 @@ def _wrote(a) -> str:
 
 def _place_ok(here, v) -> bool:
     w = here._w
-    if str(v).strip().lower() in ("hands", "my hands"):
+    if str(v).strip().lower() in SELF_NAMES["hands"]:
         return True
     tg = target(w, here.household(), here.node, v, ())
     return tg["bid"] is not None or _building(w, here.node, v) is not None
@@ -362,7 +369,7 @@ def _own_place(here, v) -> None:
     household's; store access between households is out of scope, D2-339)."""
     from cybertron2.engine.world import Refused
     w = here._w
-    if str(v).strip().lower() in ("hands", "my hands"):
+    if str(v).strip().lower() in SELF_NAMES["hands"]:
         return
     hh = here.household()
     tg = target(w, hh, here.node, v, ())
@@ -559,6 +566,21 @@ def _act_field(here, act, a):
     return {k: val for k, val in x.items() if not str(k).startswith("_")}
 
 
+def _whose(here, x):
+    """A rule's "for" in the person's words: "me" for themselves, "household" for their household (its words or its name)."""
+    from cybertron2.engine import verbs as V
+    t = str(x or "").strip().lower()
+    if t in SELF_NAMES["self"] or t == here.name.lower():
+        return "me"
+    if t in SELF_NAMES["home"]:
+        return "household"
+    try:
+        who = V._party(here, t)
+    except Exception:                                                         # noqa: BLE001  (not a party: left as written)
+        return x
+    return "household" if who == here.household() else "me" if who == here.name else x
+
+
 def read(here, a) -> dict:
     """A rule as the book's record (D2-337, D2-339): its kind in "rule", each field read from its own field, a value mapped to its
     canonical name; an old kind converted. Raises Refused naming the field, its form and what was written."""
@@ -582,6 +604,8 @@ def read(here, a) -> dict:
     for f in ("for", "words", "n", "standing"):
         if a.get(f) not in (None, ""):
             r[f] = a[f]
+    if r.get("for") not in (None, "household", "me"):                         # one's own words for them (data.SELF_NAMES; the
+        r["for"] = _whose(here, r["for"])                                       # household's name; L-189: "my household")
     if r.get("for") not in (None, "household", "me"):
         raise Refused(f"could not read \"for\": {r['for']!r} (household or me)")
     if kind == "set":
@@ -973,7 +997,7 @@ def _arrive(w, cid, item, q) -> None:
         hh = cl["claimant"]
         if hh not in w.s["institutions"] or "withdrawal" not in cl["rights"]:
             continue
-        head = w.head(hh)
+        head = _voice(w, hh)
         for r in _ranked(w, household_rules(w, hh)):
             if r["rule"] != "keep" or not r.get("in"):
                 continue
@@ -998,7 +1022,7 @@ def keeps(w, bid) -> list:
         hh = c["claimant"]
         if hh not in w.s["institutions"]:
             continue
-        head = w.head(hh)
+        head = _voice(w, hh)
         for r in household_rules(w, hh):
             if r["rule"] != "keep" or not r.get("in"):
                 continue
@@ -1011,6 +1035,36 @@ def keeps(w, bid) -> list:
                 if it != "*":
                     out.append((it, tg["kind"] if tg["kind"] not in ("store",) else "floor", None))
         break
+    return out
+
+
+def holding(w, name, cid, item) -> list:
+    """The household's keep rules that hold a good back in a store from `name` tonight, as [(rule, qty)], as `held` reads them
+    (without its record of one's own rule going against the household's): for the meal line to say which rule kept what (W-111)."""
+    c = w.s["containers"].get(cid) or {}
+    hh = w.household_of(name)
+    if c.get("kind") != "stock" or not hh or not _holds(w, hh, c["of"]):
+        return []
+    node = w.s["buildings"][c["of"]]["node"]
+    out = []
+    for r in household_rules(w, hh):
+        if r["rule"] != "keep" or r.get("at least") in (None, ""):
+            continue
+        gs = goods_of(w, _voice(w, hh), r.get("goods")) if _voice(w, hh) else []
+        if not (item in gs or "*" in gs):
+            continue
+        if r.get("in"):
+            tg = target(w, hh, node, r.get("in"), gs)
+            if tg.get("bid") not in (None, c["of"]):
+                continue
+        if not _applies(w, hh, node, r, name, who=name):
+            continue
+        if any(x["rule"] in ("first", "share") and item in goods_of(w, name, x.get("goods")) for x in own_rules(w, name)):
+            continue
+        have = float(w.goods(cid).get(item, 0.0))
+        q = have if r["at least"] == "all" else min(have, float(r["at least"]))
+        if q > 1e-9:
+            out.append((r, q))
     return out
 
 
@@ -1028,7 +1082,7 @@ def held(w, name, cid, item) -> float:
     for r in household_rules(w, hh):
         if r["rule"] != "keep" or r.get("at least") in (None, ""):
             continue
-        gs = goods_of(w, w.head(hh), r.get("goods"))
+        gs = goods_of(w, _voice(w, hh), r.get("goods")) if _voice(w, hh) else []
         if not (item in gs or "*" in gs):
             continue
         if r.get("in"):
@@ -1100,6 +1154,16 @@ def meal(w, name) -> dict:
     return {"first": first, "ration": ration, "skip": [i for i in skip if i not in first], "rules": used}
 
 
+def _voice(w, hh):
+    """Whose sets a household rule is read through: its head, or while the head's office is empty (the head dead, none named yet) its
+    eldest living member; None when nobody is left (W-106: a dead head crashed the night's meal)."""
+    h = w.head(hh)
+    if h:
+        return h
+    alive = [m for m in w.members(hh) if w.s["people"].get(m, {}).get("alive", True)]
+    return min(alive, key=lambda m: w.s["people"][m].get("born", 0)) if alive else None
+
+
 def meal_order(w, people) -> list:
     """The order the night's meal goes in (D2-339 share's "order": fed first when food is short): those a household's share rule
     orders, in that order, before the rest; otherwise as given."""
@@ -1109,7 +1173,8 @@ def meal_order(w, people) -> list:
     for hh in sorted({w.household_of(n) for n in people if w.household_of(n)}):
         for r in _ranked(w, household_rules(w, hh)):
             if r["rule"] == "share" and r.get("order"):
-                order = people_of(w, w.head(hh), r["order"]) or []
+                voice = _voice(w, hh)
+                order = (people_of(w, voice, r["order"]) or []) if voice else []
                 for i, m in enumerate(order):
                     rank.setdefault(m, i)
                 break
@@ -1246,7 +1311,7 @@ def spare_units(w, names, order, budget, used, results, replies=None, skip=()) -
                 _run(w, d, r, n, own=True)
     for hh in sorted({w.household_of(n) for n in live if w.household_of(n)}):   # 2: the household's
         members = [n for n in live if w.household_of(n) == hh]
-        head = w.head(hh)
+        head = _voice(w, hh)
         hr = [r for r in _ranked(w, household_rules(w, hh)) if r["rule"] == "do"]
         missed = {}
         for _ in range(ROUNDS):                                               # one rule's work can make another's hold (cascades)
@@ -1390,7 +1455,7 @@ def _run(w, d, r, n, own, fallback=False) -> bool:
 # ---------------------------------------------------------------------------------------------------------------------- what each sees
 GRAMMAR = ('Standing rules go in "rules": [...], free, at any time or in the evening, each {"rule": a kind, its fields, "words"?: your '
            'sentence, "for"?: household | me, "n"?: a rule\'s number to change}: set {"name", "people"?, "goods"?, "places"?}; keep '
-           '{"goods", "in"?, "at least"?}; first {"goods": [in order]}; share {"order"?: [fed first when short], "who"?, "qty"?: full | '
+           '{"goods", "in"?: where it is stored, "at least"?: an amount never eaten or used}; first {"goods": [in order]}; share {"order"?: [fed first when short], "who"?, "qty"?: full | '
            'half | a fraction, "goods"?}; do {"who"?, "act": an act, "when"?, "unless"?} (with no condition, a fallback); drop {"n"}. '
            'A condition is {"goods"?, "in"?, "under" | "over": n | "full" | "room": true}, {"in", "state": done | in process | fire '
            'out}, {"arrives": goods}, {"season"}, {"seen": the run | frost | rats}, {"starving": who} or {"home": who}. Yours come '
@@ -1405,7 +1470,9 @@ def rules_block(w, name) -> list:
     hr = household_rules(w, hh)
     head = w.head(hh) if hh else None
     if hh:
+        from cybertron2.engine.world import plural
         nm = str(w.s["institutions"][hh].get("name") or hh).removeprefix("the ")
+        nm = hh if nm == plural(hh) else nm                               # "The Marsh household" (L-178)
         if hr:
             out.append(f"The {nm} household's standing rules ({head} sets them{'' if head == name else '; you may propose'}):")
             out += [f"{r['n']}. {reading(w, r)}" for r in hr]
