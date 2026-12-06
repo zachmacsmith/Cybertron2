@@ -968,7 +968,8 @@ def cmd_close(i, by, note_text, state=None, answer=None):
     if by == "zach" and not (answer or it.get("answer")):
         raise SystemExit("--by zach needs --answer with Zach's own words (D2-236)")
     if it["kind"] == "thread":
-        kids = [c for c, x in items.items() if i in as_list(x.get("parent")) and not is_closed(x) and not x.get("revisit")]
+        kids = [c for c, x in items.items() if i in as_list(x.get("parent")) and not is_closed(x) and not x.get("revisit")
+                and x.get("kind") != "decision"]                         # a live decision is an outcome, not open work
         if kids:
             raise SystemExit(f"{i} has open children: {', '.join(kids)}. Move each (set X parent=W-n), close it, "
                              f"or mark it (set X revisit=\"reason\") first (D2-236)")
