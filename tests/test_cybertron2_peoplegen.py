@@ -181,7 +181,7 @@ def test_the_engine_runs_it(generated, tmp_path):
 
 
 def test_a_craft_brought_by_marriage_warns_at_the_making_check_and_never_refuses(generated):
-    """D2-350: smelting known only by a wife born into another house, with no ore within a day, warns; the same craft known by one
+    """DV-2: smelting known only by a wife born into another house, with no ore within a day, warns; the same craft known by one
     born into the house refuses as before."""
     from cybertron2.engine.world import World
     from cybertron2.landgen import gates as G

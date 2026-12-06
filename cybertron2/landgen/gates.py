@@ -181,7 +181,7 @@ def _own_crafts(w, iid) -> set:
 def _crafts(w, ms, iid=None) -> dict:
     """{technique: "core" | "secondary" | "carried"}: what the household's members know (core: at `known` by one of them). A craft
     known only by members born into another house, and in none of the household's own livelihoods, was brought by marriage:
-    "carried" (D2-350: it warns at M1, never refuses)."""
+    "carried" (DV-2: it warns at M1, never refuses)."""
     from cybertron2.engine import knowledge as KN
     out, native = {}, {}
     own = _own_crafts(w, iid)
@@ -274,7 +274,7 @@ def making_gates(w, spec=None) -> list:
             for good, q in sorted((t.get("inputs") or {}).items()):
                 alts = list(q) if isinstance(q, dict) else [good]
                 if on("M1") and not any(_source_within(w, nodes, ms, g) for g in alts):
-                    carried = " (a craft brought by marriage)" if core == "carried" else ""      # D2-350: warns, never refuses
+                    carried = " (a craft brought by marriage)" if core == "carried" else ""      # DV-2: warns, never refuses
                     out.append(Finding("M1", "refuse" if core == "core" else "warn", village, iid,
                                        f"{name}: {KN.label(tech)} needs {' or '.join(alts)}, and none is to be had within a day{carried}"))
         if on("M2") and "dress and spin" in crafts and not _source_within(w, nodes, ms, "flax seed"):         # M2
