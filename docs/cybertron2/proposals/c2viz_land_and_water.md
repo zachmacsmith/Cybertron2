@@ -81,6 +81,10 @@ along the water, rising rings by S/K, the covers' looks), and the contract in `c
   lime greens over the ecosystems. Now the region's map takes the generator's own colours and slope light (c2viz/ENGINE.md §12);
   close up, the light is softened and the wild ground has a drawn grain. Also fixed: an unrun world (`c2viz.model --world`)
   failed on the engine's day ledger.
+- **6 Dec 2026 (later):** Zach found the full match pale, its woods flattened and its light like shadows ("Idk if I like the new
+  one... all of one colour looks kinda weird"); a middle ground (colours halfway, light at under half) was tried. Then Zach: "Do the
+  proper fix" (O-8): light from each pixel's own slope on smoothly joined heights with a drawn roughness by ecosystem, and the wild
+  ground's own detail by ecosystem (bracken, stones, gorse, rushes, tussocks), at both scales (c2viz/js/relief.js; ENGINE.md §12).
 
 ## Sources
 

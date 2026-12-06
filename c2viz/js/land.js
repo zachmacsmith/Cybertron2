@@ -35,6 +35,7 @@
       LV[i] = cov(p) === "water" ? (N.river[N.pids.indexOf(p)] ? (wet[i] === 1 ? 0 : RL ? RL.level[i] : 1) : 0) : wet[i] === 1 ? 0 : RL ? RL.level[i] : Math.max(1, Math.min(3, P0.height ?? 1));
     }
     const lv = (x, y) => { const i = at(x, y); return i < 0 ? -1 : LV[i]; };
+    const dk = RL && RL.gwords ? RL.gwords.map(X.DETAIL_OF) : [];
     const grassOf = (n, l, v) => { const B = BIOMES[n >= 0 ? M.nodes[nids[n]].biome : "meadow"]; return B.grass[Math.max(0, Math.min(2, l - 1))][v > 0.62 ? 1 : v < 0.36 ? 2 : 0]; };
     // ground
     for (let i = 0; i < W * H; i++) {
@@ -61,18 +62,15 @@
           if (tg) { P.put(x, y, tg[v > 0.62 ? 1 : v < 0.36 ? 2 : 0]); P.mix(x, y, RL.tint[i], RL.tintW ?? 0.3); } if (moor && !RL.ground) P.mix(x, y, flowering ? "#8a6a7a" : "#7e6e52", 0.3);
           if (n3(x / 5 + 1, y / 5, 2) > 0.7) P.dark(x, y, 0.06); }
       }
-      if (!p && l > 0 && RL && RL.ground && !small && RL.kind[i] !== 2 && RL.kind[i] !== 3) {          // close up, a generated world's wild
-        const m = n3(x / 16 + 11, y / 16, 3); if (m > 0.6) P.dark(x, y, (m - 0.6) * 0.35); else if (m < 0.35) P.light(x, y, (0.35 - m) * 0.3);   // ground: swards,
-        const b = n3(x / 4 + 23, y / 4 + 7, 2), bt = RL.kind[i] === 0 ? 0.83 : 0.87;                 // and bushes, fewer on the hill (a presentation
-        if (b > bt) P.mix(x, y, b > bt + 0.05 ? "#4e6a34" : "#66803e", 0.75); }                      // choice: the cells hold no grain finer than 150 m)
+      if (!p && l > 0 && RL && RL.ground && RL.gw && dk[RL.gw[i]] !== "wet") groundDetail(P, x, y, dk[RL.gw[i]], small, n3, season);   // its own detail
       if (!p && l > 0 && !RL) { P.dark(x, y, 0.13 + 0.06 * (n2(x / 20, y / 20) > .5)); if (!small && n3(x * 1.9, y * 1.9, 1) > 0.8) P.dark(x, y, .16); }
-      else if (p && l > 0) { if (RL && RL.ground && RL.shade && c !== "built") P.mix(x, y, RL.tint[i], 0.4);   // a generated world: in its cell's own colour
+      else if (p && l > 0) { if (RL && RL.ground && RL.light && c !== "built") P.mix(x, y, RL.tint[i], 0.4);   // a generated world: in its cell's own colour
         if (c === "meadow") P.light(x, y, .07); else if (c === "pasture") P.light(x, y, .03);
         else if (c === "built") { P.mix(x, y, PAL.ground[0], 0.16); if (n2(x / 6 + 3, y / 6, 2) > 0.62) P.mix(x, y, PAL.ground[(x + y) & 1], 0.55); } }
     }
     if (RL) for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {                              // the relief's light from the north-west
       const i = y * W + x; if (LV[i] <= 0) continue;
-      if (!RL.shade) { const s = (RL.E[i - W - 1] - RL.E[i + W + 1]) * 3; if (s > 0) P.light(x, y, Math.min(0.2, s)); else P.dark(x, y, Math.min(0.32, -s)); }
+      if (!RL.light) { const s = (RL.E[i - W - 1] - RL.E[i + W + 1]) * 3; if (s > 0) P.light(x, y, Math.min(0.2, s)); else P.dark(x, y, Math.min(0.32, -s)); }
       const sn = RL.snowy ? RL.snowy(i, season) : RL.kind[i] === 2 && (season === "winter" || (season !== "summer" && RL.E[i] > 0.93));
       if (sn && cellPar[i] < 0) P.mix(x, y, PAL.snow[0], RL.snowy ? 0.7 : RL.E[i] > 0.93 ? 0.85 : 0.6);
     }
@@ -149,9 +147,10 @@
     }
     if (snow) for (let i = 0; i < W * H; i++) if (cellPar[i] < 0 && LV[i] > 0 && snowAt(i)) { const x = i % W, y = (i / W) | 0; P.mix(x, y, PAL.snow[(x + y) % 3 === 0 ? 1 : 0], n3(x / 4 + 7, y / 4) > 0.3 ? 0.8 : 0.5); }
     // a generated world: its cells' own light over everything on the ground, its parcels too (landgen/picture.py's shading)
-    const RELIEF = 0.45;                                                                            // the generator's light at under half its strength,
-    if (RL && RL.shade) for (let i = 0; i < W * H; i++) if (LV[i] > 0) { const k = (RL.shade[i] - 1) * RELIEF;   // lit and shaded alike so it reads
-      if (k > 0) P.light(i % W, (i / W) | 0, k * 0.8); else P.dark(i % W, (i / W) | 0, -k); }          // as slopes, not as shadows (a presentation choice)
+    // a generated world: each pixel lit by its own slope (relief.js), over everything on the ground, parcels too; lit and shaded
+    // alike so it reads as slopes, not shadows
+    if (RL && RL.light) for (let i = 0; i < W * H; i++) if (LV[i] > 0) { const k = RL.light[i];
+      if (k > 0) P.light(i % W, (i / W) | 0, k * 0.8); else if (k < 0) P.dark(i % W, (i / W) | 0, -k * 0.75); }
     // the wild country's trees, by each place's character
     const wildStep = small ? 2 : 4;
     for (let gy = 0; gy < H; gy += wildStep) for (let gx = 0; gx < W; gx += wildStep) {
@@ -164,7 +163,7 @@
       if (n2(x / z, y / z, 3) < 1 - wild) { if (!small && B === BIOMES.moor && flowering && R() < 0.15) { P.put(x, y, "#8a5a7a"); P.put(x + 1, y, "#9a6a8a"); } continue; }
       trees.push([x, y, small ? 1 : (R() < 0.6 ? 2 : 3), B.trees[(R() * B.trees.length) | 0] || "oak"]);
     }
-    return { LV, area, trees, marks, season, snow, lv, at, parcelOf, wet, face, shade: RL && RL.shade };
+    return { LV, area, trees, marks, season, snow, lv, at, parcelOf, wet, face, light: RL && RL.light };
   }
   // a field: strips along its length; the sown share in the crop's colours by stage, the reaped share as stubble with stooks, the
   // rest dug or lying fallow; ditches or terraces for the works done; hoof-marks where a herd trampled it lately
@@ -304,14 +303,45 @@
     weatherField(P, W, H, o.mask ? (x, y) => (o.mask(x, y) ? v : null) : () => v, R, small, o.seed || 0);
   }
 
+  // the wild ground's own detail by its ecosystem (relief.js DETAIL_OF), a presentation choice: the cells hold nothing finer than
+  // 150 m. Close up, each kind's marks; on the region's map only what shows at 37 m a pixel (bracken, gorse and scrub as patches)
+  const BRACKEN = { spring: "#7a9a3e", summer: "#5e7e2e", autumn: "#a8602a", winter: "#7a5a3c" };
+  function groundDetail(P, x, y, kind, small, n3, season) {
+    const sward = small ? 0 : n3(x / 16 + 11, y / 16, 3);                                      // swards: broad lighter and darker grass
+    if (!small) { if (sward > 0.6) P.dark(x, y, (sward - 0.6) * 0.3); else if (sward < 0.35) P.light(x, y, (0.35 - sward) * 0.25); }
+    const z = small ? 0.35 : 1;                                                                  // marks' size: smaller on the region's map
+    const stone = (th) => { const s0 = n3(x / (2.3 * z) + 31, y / (2.3 * z) + 17, 1), s1 = n3(x / (2.3 * z) + 31, (y - 1) / (2.3 * z) + 17, 1);
+      if (s0 > th) P.put(x, y, s0 > th + 0.04 ? "#b4b0a6" : "#9a968c"); else if (s1 > th && !small) P.mix(x, y, "#4a4640", 0.5); };   // a stone, its shadow below
+    const tuft = (th, col, k) => { if (!small && n3(x / 1.7 + 3, y / 1.7, 1) > th) P.mix(x, y, col, k); };
+    if (kind === "hill") { const b = n3(x / (22 * z) + 5, y / (22 * z) + 9, 3);
+      const bw = Math.max(0, Math.min(1, (b - 0.56) / 0.12));                                   // bracken: patches with soft edges, in fronds
+      if (bw > 0) { const fr = small ? 0.5 : n3(x / 1.3 + 13, y / 2.1, 1);
+        if (small || fr > 0.38) P.mix(x, y, BRACKEN[season] || BRACKEN.summer, bw * (small ? 0.35 : 0.55) * (0.6 + fr * 0.6));
+        if (!small && fr > 0.72) P.dark(x, y, 0.1 * bw); }
+      if (bw < 0.5) tuft(0.84, "#5a6a34", 0.4);
+      stone(0.9); return; }
+    if (kind === "rock") { stone(0.78); if (!small && n3(x / 5 + 7, y / 5, 2) > 0.7) P.mix(x, y, "#8a867c", 0.5); return; }
+    if (kind === "heath") { const g = n3(x / (3.5 * z) + 51, y / (3.5 * z), 2);
+      if (g > 0.76) { P.put(x, y, g > 0.8 ? "#3e5a28" : "#4e6a30"); if ((season === "spring" || season === "summer") && n3(x * 1.1, y * 1.1 + 9, 1) > 0.72) P.put(x, y, "#e0c040"); }
+      else if (n3(x / (9 * z) + 61, y / (9 * z), 2) < 0.22) P.mix(x, y, "#d4c08a", 0.5);      // gorse, and bare sand between
+      return; }
+    if (kind === "moor") { if (!small && n3(x / 7 + 81, y / 4, 2) > 0.84) P.mix(x, y, "#4a3a30", 0.5);   // peat hags
+      stone(0.94); return; }
+    if (kind === "scrub") { const b = n3(x / (4 * z) + 23, y / (4 * z) + 7, 2); if (b > 0.7) P.mix(x, y, b > 0.76 ? "#4e6a34" : "#66803e", 0.75); return; }
+    if (kind === "rush") { if (!small && n3(x / 2 + 91, y / 2, 1) > 0.82) P.mix(x, y, "#3e5e30", 0.6); return; }   // rush clumps
+    if (kind === "dune") { tuft(0.86, "#8a9a5a", 0.5); return; }
+    tuft(0.83, "#4e6a2a", 0.45);                                                                 // grass: tussocks
+    if (!small && kind === "chalk" && n3(x / 6 + 41, y / 3, 2) > 0.86) P.mix(x, y, "#e8e4d8", 0.6);
+    if (!small && kind === "meadow" && (season === "spring" || season === "summer")) { const f = n3(x / 1.2 + 71, y / 1.2, 1);
+      if (f > 0.92) P.put(x, y, ["#f4f0e0", "#e8d050", "#b070c0"][(x * 7 + y * 13) % 3]); }      // flowers in the hay
+  }
   function drawTrees(P, trees, ctx, occ, W, H, R) {
     trees.sort((a, b) => a[1] - b[1]);
     for (const [x, y, r, kind] of trees) {
       const i = ctx.at(x, y); if (i < 0 || occ[i] || ctx.LV[i] <= 0) continue;
       let ok = true; for (let k = -1; k <= 1; k++) { const j = ctx.at(x + k, y + 2); if (j >= 0 && (occ[j] >= 3 || ctx.LV[j] <= 0)) ok = false; }
       if (!ok) continue;
-      const k = ctx.shade ? ctx.shade[i] : 1;                                                     // a tree in its slope's light, as the ground
-      const kt = 1 + (k - 1) * 0.3;                                                                // trees keep their own leaves, lightly in the slope's light
+      const kt = ctx.light ? 1 + ctx.light[i] * 0.4 : 1;                                           // trees keep their own leaves, lightly in the slope's light
       tree(kt === 1 ? P : Object.assign({}, P, { put: (a, b, c) => { P.put(a, b, c); P.scale(a, b, kt); } }), x, y, r, R, kind, ctx.season);
     }
   }

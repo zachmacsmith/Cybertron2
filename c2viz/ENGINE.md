@@ -443,15 +443,25 @@ generation is not seen by the fit: the parcel is drawn with the world file's cov
 - **Scale:** 4 px per cell. A cell is 150 m, so a 50 km window is a 1336 px map, and a larger window is a larger map.
 - **North is up.** The generator's y is northing.
 - **Heights** become the renderer's terraces at 700 m per unit of height, a step about every 105 m.
-- **Light and colour lean on the generator's own picture** (landgen/picture.py, ecology.ECOSYSTEMS; carried in `land.colours`,
-  read through touch.land_colours), halfway, not wholly: each cell's colour is halfway between c2viz's own (palette.js ECO_TINT,
-  TERRAIN_TINT) and the generator's, so ecosystems stay distinct in c2viz's greens; deeper in a wood darker (×0.85 interior, ×0.7
-  core). Each cell's slope lights it from the north-west at 45% of the generator's strength (its 1 + 0.08 a metre of rise, within
-  0.7 to 1.3), blended between cells, lightening and darkening alike so it reads as slopes rather than shadows; parcels too; trees
-  keep their own leaves and take 30% of it. Close up, where a cell is 51 px, the light is 60% of that again, the wild ground carries
-  swards and bushes from noise, and parcels take 40% of their cell's colour; the cells hold nothing finer than 150 m, so this grain is
-  the drawing's, not the land's. (Compared on eight generated worlds, 6 Dec, W-113: a full match to the generator's picture read as
-  pale and shadowed; Zach preferred something between.)
+- **Colour leans on the generator's own picture** (landgen/picture.py, ecology.ECOSYSTEMS; carried in `land.colours`, read
+  through touch.land_colours), halfway: each cell's colour is halfway between c2viz's own (palette.js ECO_TINT, TERRAIN_TINT) and
+  the generator's, so ecosystems stay distinct in c2viz's greens; deeper in a wood darker (×0.85 interior, ×0.7 core). Parcels close
+  up take 40% of their cell's colour.
+- **Light is each pixel's own slope** (js/relief.js): the cells' heights joined smoothly (Catmull-Rom, not blended flat between
+  cells), plus a roughness drawn from gradient noise in five wavelengths (600 m to 8 m, each as (λ/600)^1.3 of the ground's amount),
+  the amount by ecosystem or terrain (rock 9 m, hill pasture 6 m, heath 3.5 m, moor 2.5 m, grassland 2.5 m, floodplain 0.8 m, fen
+  0.5 m, water none); no wavelength finer than 2.5 pixels, so the region's map (37.5 m a pixel) shows only the broader ones and the
+  close-up (about 3 m a pixel) all. Each pixel is lit from the north-west by 6 × its slope (the generator's picture uses 12 a cell),
+  within ±0.22, close up at 0.65 of that; the dark side at three quarters of the light side so it reads as slopes, not shadows.
+  Parcels are lit too; trees keep their own leaves and take 40% of the light. The roughness is the drawing's: the cells hold nothing
+  finer than 150 m.
+- **The wild ground's own detail** (land.js groundDetail, by relief.js DETAIL_OF): hill pasture has bracken in soft-edged patches
+  of fronds (green in summer, rust in autumn) and stones with a shadow below; rock, scree; heath, gorse clumps (in flower in spring
+  and summer) and bare sand; moor, peat hags and a few stones; scrub, bushes; wet grassland and floodplain, rush clumps; grassland,
+  tussocks, with chalk scars on chalk and flowers in a hay meadow in spring and summer; broad swards over all. On the region's map
+  only what shows at 37.5 m a pixel (bracken, gorse and scrub as patches, stones). All a presentation choice, deterministic by noise.
+  (Compared on eight generated worlds, 6 Dec, W-113: a full match to the generator's picture read as pale and shadowed; a middle
+  ground as flat colour with blurred light; this is the third.)
 - **The wild land's look** comes from its terrain: rock is mountain, with mountain also above about 440 m; hills and upland
   pasture are hill; fen and saltmarsh are wet; sandy heath and moor are heath. Its colour comes from the terrain too
   (palette.js TERRAIN_TINT), and woods stand where the cover is forest.
