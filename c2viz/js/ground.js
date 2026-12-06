@@ -96,9 +96,10 @@
     const E = new Float32Array(N), F = new Float32Array(N), Wt = new Float32Array(N), kind = new Uint8Array(N), level = new Int8Array(N), tint = new Uint32Array(N), wood = new Uint8Array(N);
     const tree = new Uint8Array(N), temp = new Float32Array(N), hex = (h) => parseInt(h.slice(1), 16);
     const LC = LD.colours || {}, rgbN = (a) => (a[0] << 16) | (a[1] << 8) | a[2];                   // the generator's picture's colours, else c2viz's
-    const tints = Lg.terrains.map((t) => (LC.terrain || {})[t] ? rgbN(LC.terrain[t]) : hex(TERRAIN_TINT[t] || "#7cb444")), kinds = Lg.terrains.map((t) => TERRAIN_KIND[t] ?? 0);
+    const half = (a, g) => g ? (((a >> 16 & 255) + g[0] >> 1) << 16) | (((a >> 8 & 255) + g[1] >> 1) << 8) | ((a & 255) + g[2] >> 1) : a;   // halfway to the generator's
+    const tints = Lg.terrains.map((t) => half(hex(TERRAIN_TINT[t] || "#7cb444"), (LC.terrain || {})[t])), kinds = Lg.terrains.map((t) => TERRAIN_KIND[t] ?? 0);
     // each ecosystem (newer cells, D2-191): its colour, its look, its trees; else the terrain's
-    const eTint = Lg.ecos.map((e) => (LC.eco || {})[e] ? rgbN(LC.eco[e]) : ECO_TINT[e] ? hex(ECO_TINT[e]) : null), eKind = Lg.ecos.map((e) => ECO_KIND[e]), eTree = Lg.ecos.map((e) => (ECO_TREE[e] || []).map((k) => TREES.indexOf(k)));
+    const eTint = Lg.ecos.map((e) => ECO_TINT[e] ? half(hex(ECO_TINT[e]), (LC.eco || {})[e]) : (LC.eco || {})[e] ? rgbN(LC.eco[e]) : null), eKind = Lg.ecos.map((e) => ECO_KIND[e]), eTree = Lg.ecos.map((e) => (ECO_TREE[e] || []).map((k) => TREES.indexOf(k)));
     const coverIx = (name) => Lg.covers.indexOf(name), FOREST = coverIx("forest"), HEATH = coverIx("heath"), DEEP = Lg.terrains.indexOf("deep forest"), nT = noise(M.seed ^ 13);
     const DENSE = [0.92, 0.72, 0.92, 1.01];                                                       // a wood's edge thinner, its core unbroken
     for (let i = 0; i < N; i++) {

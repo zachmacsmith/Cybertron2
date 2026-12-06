@@ -149,7 +149,9 @@
     }
     if (snow) for (let i = 0; i < W * H; i++) if (cellPar[i] < 0 && LV[i] > 0 && snowAt(i)) { const x = i % W, y = (i / W) | 0; P.mix(x, y, PAL.snow[(x + y) % 3 === 0 ? 1 : 0], n3(x / 4 + 7, y / 4) > 0.3 ? 0.8 : 0.5); }
     // a generated world: its cells' own light over everything on the ground, its parcels too (landgen/picture.py's shading)
-    if (RL && RL.shade) for (let i = 0; i < W * H; i++) if (LV[i] > 0) P.scale(i % W, (i / W) | 0, RL.shade[i]);
+    const RELIEF = 0.45;                                                                            // the generator's light at under half its strength,
+    if (RL && RL.shade) for (let i = 0; i < W * H; i++) if (LV[i] > 0) { const k = (RL.shade[i] - 1) * RELIEF;   // lit and shaded alike so it reads
+      if (k > 0) P.light(i % W, (i / W) | 0, k * 0.8); else P.dark(i % W, (i / W) | 0, -k); }          // as slopes, not as shadows (a presentation choice)
     // the wild country's trees, by each place's character
     const wildStep = small ? 2 : 4;
     for (let gy = 0; gy < H; gy += wildStep) for (let gx = 0; gx < W; gx += wildStep) {
@@ -162,7 +164,7 @@
       if (n2(x / z, y / z, 3) < 1 - wild) { if (!small && B === BIOMES.moor && flowering && R() < 0.15) { P.put(x, y, "#8a5a7a"); P.put(x + 1, y, "#9a6a8a"); } continue; }
       trees.push([x, y, small ? 1 : (R() < 0.6 ? 2 : 3), B.trees[(R() * B.trees.length) | 0] || "oak"]);
     }
-    return { LV, area, trees, marks, season, snow, lv, at, parcelOf, wet, face, shade: RL && RL.shade, tint: RL && RL.ground && RL.shade ? RL.tint : null };
+    return { LV, area, trees, marks, season, snow, lv, at, parcelOf, wet, face, shade: RL && RL.shade };
   }
   // a field: strips along its length; the sown share in the crop's colours by stage, the reaped share as stubble with stooks, the
   // rest dug or lying fallow; ditches or terraces for the works done; hoof-marks where a herd trampled it lately
@@ -309,8 +311,8 @@
       let ok = true; for (let k = -1; k <= 1; k++) { const j = ctx.at(x + k, y + 2); if (j >= 0 && (occ[j] >= 3 || ctx.LV[j] <= 0)) ok = false; }
       if (!ok) continue;
       const k = ctx.shade ? ctx.shade[i] : 1;                                                     // a tree in its slope's light, as the ground
-      const tn = ctx.tint ? ctx.tint[i] : null;                                                   // a generated world: the wood's own colour in its leaves
-      tree(k === 1 && tn == null ? P : Object.assign({}, P, { put: (a, b, c) => { P.put(a, b, c); if (tn != null) P.mix(a, b, tn, 0.45); P.scale(a, b, k); } }), x, y, r, R, kind, ctx.season);
+      const kt = 1 + (k - 1) * 0.3;                                                                // trees keep their own leaves, lightly in the slope's light
+      tree(kt === 1 ? P : Object.assign({}, P, { put: (a, b, c) => { P.put(a, b, c); P.scale(a, b, kt); } }), x, y, r, R, kind, ctx.season);
     }
   }
   Object.assign(X, { snowLies, paintLand, paintField, weatherField, weatherOver, skyOver, cloud, drawTrees });

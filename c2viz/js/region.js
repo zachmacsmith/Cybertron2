@@ -193,7 +193,7 @@
       wood[i] = RP.ground ? at(RP.wood, wx, wy) : nW(rx / 30, ry / 30, 3) < 0.2 + F[i] * 0.55 ? 1 : 0;   // a generated world: the region's own woods
     }
     let shade = null; if (RP.shade) { shade = new Float32Array(W * H);                          // the cells' light, blended between cells
-      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) shade[y * W + x] = 1 + (bil(RP.shade, px + (x - G.mid[0]) * f, py + (y - G.mid[1]) * f) - 1) * 0.4; }   // softened: a cell's slope spans 51 px here
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) shade[y * W + x] = 1 + (bil(RP.shade, px + (x - G.mid[0]) * f, py + (y - G.mid[1]) * f) - 1) * 0.6; }   // softer again close up: a cell's slope spans 51 px here
     const rivers = G.cells ? [] : RP.rivers.map((c) => ({ pid: null, pids: [], n: null, half: Math.max(2, c.half / f * 0.8), line: c.line.map(([x, y]) => [G.mid[0] + (x - px) / f, G.mid[1] + (y - py) / f]).filter(([x, y]) => x > -30 && y > -30 && x < W + 30 && y < H + 30) })).filter((c) => c.line.length > 2);
     let tree = null, temp = null;
     if (RP.ground && RP.tree) { tree = new Uint8Array(W * H); temp = new Float32Array(W * H);
