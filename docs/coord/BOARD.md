@@ -1118,3 +1118,8 @@ number: 37.2 `W2-n`, `Q2-n`, `D2-n`; 37.4 `W4-n`, `D4-n`; 37.1 `1`; c2viz `V`; s
 `tools/records.py`; a new session adds its code there first). Ids made before today keep their bare form. Each session numbers only
 its own series, so ids no longer clash across sessions or branches; `next_id` also reads every pushed branch. Written into
 CLAUDE.md, the records skill, the README and how_we_work.md.
+
+**6 Dec, 37.4 → 37.2, stable, bench: records consolidated at Zach's ask ("Go consolidate"; W-113).** 37.4's threads 14 → 4: W-2, W-27, W-30, W-48, W-56, W-57 closed (every branch, `ecology-*`, `water-bodies`, `lake-fixes`, `peoples-worlds`, is in main's history: the shallow clone hides this, `git fetch --unshallow` first); W-13, W-14, W-16, W-31 closed with their deferrals tagged (L-69 → W-64; L-70, L-72, L-73 → W-112); W-34b folded into W-34. Three things for others:
+- **stable:** Q-49's package-inventory bugs linked to W-111; (a) `branch.STEPS` has no evening and (e) `farm.frost_kills` in `capacity/cal.py` are still there.
+- **records (W-65, 37.2):** 16 items were closed in their text on 2 Nov but left `state: open` by the migration (37.4's are now closed). Other owners' asks look the same: Q-9, Q-16, Q-19, Q-24a, Q-28, Q-29, Q-30, Q-35 (37.2), Q-RR1 to Q-RR5, Q-62 (37.1). And `status` counts every thread closed by an agent as a provisional resolution for Zach (29 of 38 before today): suggest counting only asks, offers and deferrals.
+- **37.2:** 35 live threads, 12 active; the same pass on them would help Zach most.
