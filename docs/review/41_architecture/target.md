@@ -328,6 +328,144 @@ part is the `decided` trace, which turns the spec-to-code audit into a query. It
 written part stays small and separate from agent-facing text. It belongs in phase 1 of the migration (the registry form and its
 load check), at about 1 to 2 more builder-days for the generator and the trace check.
 
+## 13. The systems around the engine (exploration, from Zach's question, 6 Dec)
+
+Zach: "aren't there some systems that are related to the engine but not actually part of it? Eg the world generator, the
+population seeder, the visualiser etc? What are these and how should they fit in?" Read from the imports on `main` at abee8c4e.
+
+**What they are, by their relation to a run.**
+
+| Relation | System | Where today | Lines |
+|---|---|---|---|
+| **Before: builders** (make a world file) | the land generator: a world file with gaps to a complete one | `landgen/` | 4,167 |
+| | the society with a past (family trees from founding couples) | `engine/generate.py` | 466 |
+| | livelihoods' pin and fill, and the founders' seeded lines (filled at the world build, `livelihoods.py:469`, `:486`) | `engine/livelihoods.py`, `engine/founders.py` | 529, 2,103 |
+| | the makers (Eelmouth, the probes) and variants (one village cut from a region, empty roads) | `specs/make_*.py`, `engine/variants.py` | part of 4,274; 68 |
+| **Beside: analyses** (read a world, predict) | the capacity model (people supported, buffers, the labour share); the gate check | `capacity/`, `engine/capacity.py`; `landgen/gate_check.py`, `gates.py` | 2,559; |
+| **During: players** (answer a prompt) | the models through `infra/llm.py`; the livelihood bots; a person at the keyboard | `infra/`, `engine/bots_livelihood.py`, `engine/api.py` | 765, 793, 189 |
+| **After: readers** (read the journal) | views and the chronicle; c2viz (the drawn world, the timeline, the site, publishing); publishing to the dataset | `engine/views.py`, `chronicle.py`; `c2viz/`; `infra/publish.py`, `publish_hf.py` | 231, 149; about 1,300 Python and the js |
+| **None** | the first prototype: the round-loop engine of October, still `python -m cybertron2`, still tested | `cybertron2/*.py` | 2,148 |
+
+Branching (`engine/branch.py`) is not a satellite: it is the core's replay (§3).
+
+**What the imports show.** The folders are not the boundary:
+- `wild/` is engine code outside `engine/` (the engine imports it 146 times). It is a feature, not a satellite.
+- Builders, players and readers sit inside `engine/` (generate, founders, livelihoods' fill, bots, api, views, chronicle, variants:
+  about 4,500 lines).
+- Two dependencies run backwards: the day loop's module imports the capacity model (`run.py:813`, the day-0 baseline) and the gate
+  check (`run.py:847`). The engine depends on its analyses.
+- The capacity model is half sound. It calls the engine's own functions where they exist (`yields.dist`, the renewal rules;
+  `outcomes.py`, "one description of what an act can give, used two ways", is the right pattern). Where they do not exist it
+  copies: eating "as night._eat" (`capacity/model.py:5`), and rows read by name (`cover == "field"`, `t == "hunt"`,
+  `TECHNIQUES["milk"]`, `sources.py:56`, `:118`, `:185`). Each copy drifts, silently, when the night changes.
+- The bots read `World.s` directly (31 sites in `bots_livelihood.py`), not what a person is shown. That is fine for testing the
+  engine. It is a confound if a bot arm is read beside model arms as "a competent person", since it sees more.
+- c2viz has the right shape already: `touch.py` is the one file through which it touches the engine, and its `check()` lists any
+  name the engine no longer has. But it reads the **live** tables, while a run freezes its tables in the journal
+  (`journal.py:71-76`). An old run is drawn with today's rows. The freeze covers only `data.py`'s and `signs.py`'s module tables;
+  `VERB`, the wild kinds, livelihoods and the founders' templates are not frozen.
+
+**How they fit: four contracts, one direction.** Satellites depend on the engine's registries and journal; the engine never imports
+a satellite.
+
+1. **Builders write a world file, and nothing else.** Their output is row values and the world record, which the world build's
+   seed steps install (§8 step 4). They run as a pipeline of stages, each adding to one file: land, ecology, settlement, society,
+   livelihoods, the founders' lines, a maker's pins. O-4's backward family-tree build is one such stage. Two things follow:
+   - "a generated world carries the physical world entire" (how_a_day_runs.md §4, collapsing) becomes a property the load check
+     tests on the pipeline's output;
+   - the founders' lines and the livelihood fill move from the world build into the pipeline, so the world file holds what people
+     start with and the gate check can read it. The cost: a template change means rebuilding worlds, not only restarting them.
+2. **Analyses read a world file and the registries, and call the mechanisms' own functions; they hold no physics.** Where the
+   engine's behaviour is inline in a procedure (the eating order in the night), the fix is the promotion already queued (draws from
+   ordered sources, §5), after which the capacity model calls it. A test compares its prediction with a bot run on a reference world,
+   so drift shows. The start checks (day-0 capacity, the gate) move out of `engine/run.py` into a **runner**: it checks the world,
+   opens the journal, wires the players and calls the day loop. The engine's run is the day loop only.
+3. **Players answer a prompt in the reply schema.** A model, a bot and a person get the same view and send their reply through the
+   same parse. A bot that needs more (an engine-test bot) declares itself privileged, and the journal says so.
+4. **Readers read the journal only**: its events, changes, checkpoints and frozen registries, never the live tables or `World` code.
+   `touch.py` becomes the general pattern: each satellite has one touch file, checked by a test. With every registry frozen at a
+   run's start (not only `data.py`'s; §12's snapshots), a run is drawn and explained with the rows it ran under.
+
+**Features reach the satellites through their rows, not through satellite code.** The acceptance test (§5, set gear) widens: a new
+kind of water gear is one row, and it is **placed by the generator, counted by the capacity model, drawn by the viewer and
+documented in the wiki, with no satellite file edited.** So the registries carry what each satellite needs:
+- placement and habitat fields for the generator;
+- flow fields for the capacity model (partly there: `draws`, `gives`, the yield kind);
+- drawing fields for the viewer (as `seen` and `EVENT_EXTENT` are now);
+- §12's doc fields.
+
+A feature folder holds a `for_<satellite>.py` only for what a row cannot say, registered into that satellite's own registry, so the
+dependency still points from the satellite to the registry.
+
+**Where they live.**
+- `cybertron2/engine/` holds the core, the mechanisms and the features (`wild/` moves in).
+- Beside it, by contract: `build/` (landgen, generate, livelihoods' fill, the founders' filling, variants), `analysis/` (capacity,
+  gates), `players/` (the llm adapter, bots, api) and `runner/`. Readers join `c2viz/`.
+- Moved when touched, as the feature folders are (§8 step 6).
+
+This changes map.md's layer totals: the generator's 18 mechanisms and the bots' 2 leave the feature layer, which leaves about 18
+there. That sharpens map.md §2's point: the features' specifics live inside the mechanisms. It also answers half of question 5
+below: the generator keeps its catalogue by name, outside the engine.
+
+## 14. What else to settle before scoping (exploration, 6 Dec)
+
+Ranked by whether it changes the scope or the estimate.
+
+**Changes the scope; settle before scoping:**
+1. **Settings that select whole code paths** (QA-6).
+   - `CORE.on`, `VW.on`, `EVN.on`, `SH.on`, `CL.on` and the packs choose different prompts, parses, evenings and climates. The old
+     paths stay for replay (how_a_day_runs.md §3).
+   - Each live path must be migrated or frozen, so every promotion that touches a prompt, the parse or the evening is multiplied by
+     the number of paths still run.
+   - With the replay policy (QA-3), worlds off the standard settings (`run.py`'s `STANDARD`: view beliefs, evening, tags, ages)
+     freeze at a commit, and the migration covers one engine.
+   - This is likely the largest single lever on the estimate, and it is unmeasured.
+2. **Who owns the state** (QA-7).
+   - The registries type the rows, but nothing types `World.s`.
+   - `today` holds about 40 keys with no owner, written by acts and read by the settle and the night. `schema.py` versions only the
+     top-level shape (D4-100).
+   - Proposed: each feature declares its state keys (in `World.s` and in `today`) and their shape, as a fragment the core assembles
+     (§3: "its schema from fragments"). Reading another feature's key is declared like `requires`.
+   - Without this, the folders isolate code but not data, and features keep coupling through `today`.
+   - It belongs to step 1 and adds perhaps 2 to 3 days. I have not counted the keys outside `today`.
+3. **Names across registries.** The prompt and the parse see one flat namespace. The hunting method `drive` already collides with
+   the herd act `drive` (Q-109), and collisions grow as packages add rows. Proposed: the load check fails a world where two rows the
+   resolver can reach share a name or alias. This belongs with the resolver.
+4. **Whether the satellites fall under the guard and the load check** (QA-8, with §13's contracts). The capacity model and the
+   generator branch on names too; outside the guard, the named branches would move there. Recommend: the guard covers all of
+   `cybertron2/`, with the generator's catalogue marked legitimate.
+5. **Re-baseline the map and the estimate.** Both are dated 82f8b92c (24 Nov). Since then, main has the interface rebuild
+   (`iface.py`, with a load-time `check` that raises a `RegistryError`: the first piece of the registry form on main) and twelve
+   days of fixes. Rerunning `map_extract.py` and the branch counts takes about half a day and comes before scoping.
+6. **Many sessions on the same files during the migration.** Phases 1 and 2 rewrite `data.py` and `verbs.py`, the shared tables and
+   the hub that every feature edits. Either the freeze on new content (Q-101) holds through phases 0 to 2 (9 to 15 builder-days),
+   or each phase lands as small merges with its files posted as locked on the board. Recommend the freeze.
+
+**Changes the design, not the estimate; can be settled while building:**
+7. **How features talk to each other.** Today: direct calls from the hubs, `today`, and result text. Target: through declared state
+   (item 2), events in the journal, and phases. Recommend: a feature calls another only through what that one's manifest declares
+   public.
+8. **The runner and the day loop** (§13, contract 2). `engine/run.py` holds the day loop, the start checks, the command line,
+   prompt assembly and the parallel calls. Split it in phase 2, with the night and the settle as phases.
+9. **Cost by feature.** Once prompt lines are named slots, `infra/llm.py` can count tokens by the feature that wrote each line. This
+   is cheap later and not needed now.
+10. **Performance.** I have not measured the engine's own time per day against the models'. Conditions compiled at load should be
+    no slower than today's walkers. Measure before the signs promotion, not before scoping.
+11. **The first prototype** (`cybertron2/*.py`). Retire it to a tag, as Cybertron 1 was, unless something still uses it.
+
+**Already held, not open:** keyed randomness. Every draw in `engine/` and `wild/` goes through `w.rng(key...)` (`world.py:396-398`:
+97 calls, none from a shared stream), so adding a feature does not shift another's draws. What remains is noticing's one sequence per
+person per day (feature_packages Q4), which is already in the signs promotion.
+
+**Out of this thread:** the grid, coupling the weather, the units basis. They are world design, not architecture.
+
+**Evidence for §12 since 24 Nov:** 103 of 161 techniques have no `does` (Q-112). A required doc field failing the load check would
+have caught every one of them.
+
+**Phase 0 has not landed.** There is no diagnostics table in the journal (`journal.py`, `TABLES`), there are no golden journals or
+prompt snapshots in `tests/`, and the 24 Nov board post has had no reply. W-111's tag waits on Zach (Q-110). Every phase depends on
+phase 0.
+
 ## 9. Open questions for Zach
 
 1. **The shape (QA-1).** Is the target right: one registry form, three layers, the lifecycle with promotion at the second user, folders
@@ -342,6 +480,13 @@ load check), at about 1 to 2 more builder-days for the generator and the trace c
    growth.
 5. **How strict D2-354 is.** Is §6's table of what systems own right? In particular: does the generator keep its catalogue by
    name, and do the founders keep hand prose?
+6. **Settings paths (QA-6).** Do worlds off the standard settings (old prompt, no evening, no tags) still run on the new engine, or
+   do they freeze at a commit under the replay policy (§14 item 1)? *Recommend: freeze;* the migration then covers one engine.
+7. **State keys (QA-7).** Should each feature declare the state keys it writes and reads, `today`'s included (§14 item 2)?
+   *Recommend: yes, in step 1.*
+8. **The satellites (QA-8).** Are §13's four contracts right (builders write a world file; analyses call the engine's functions;
+   players share one view and parse; readers read the journal only), with the start checks moved to a runner and the guard over
+   all of `cybertron2/`? *Recommend: yes.*
 
 ## 10. What this draft rests on, and what is not yet checked
 
@@ -349,8 +494,8 @@ load check), at about 1 to 2 more builder-days for the generator and the trace c
   the night's opening, `process.py`'s rows and registration, `packs.py`, `renewal.py`, `data.py`'s tables and imports.
 - Taken from the surveys and not re-checked here: their counts of mechanisms, branches and copies. Their method is stated in each
   (AST walks with stated under- and over-counts). Survey A notes the counts were read through by hand per file.
-- Not yet done: the map of every mechanism to its home (proposal step 3); estimates against today's 36,293 lines (step 4);
-  the interface rebuild's registry (`w109-interface`, not on `origin`), which is the nearest model of the registry form and
-  should be read before step 1 is briefed.
+- Done since: the map (map.md) and the estimate (estimate.md), both at 82f8b92c and due for a re-baseline (§14 item 5).
+- The interface rebuild's registry is now on main (`engine/iface.py`, with a load-time `check`). It is the nearest model of the
+  registry form and should be read in full before step 1 is briefed; §13 and §14 read only its outline.
 
-*Current as of 24 Nov 2026 (82f8b92c).*
+*Current as of 6 Dec 2026 (abee8c4e): §13 and §14 added.*

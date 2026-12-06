@@ -153,6 +153,19 @@ The whole engine; `feature_packages.md` (to be revised or replaced by this); `sp
   documentation; pages generated from the registries (the generated half cannot drift), a short written `doc` kept apart from the
   agent-facing `does` (D2-350), and `decided: [...]` on every registration, so decisions with no code and code with no decision are
   a query. Ask QA-5.
+- **6 Dec 2026: ids renumbered; the systems around the engine; what else to settle** (session arch; target.md §13, §14). After a
+  twelve-day gap, the merge with main found this thread's asks Q-102 to Q-106 clashing with other sessions' ids; they are now QA-1
+  to QA-5 (DV-1; session arch has the code `A`), defaults moved to 10 Dec. At Zach's ask ("aren't there some systems that are
+  related to the engine but not actually part of it?"), the systems around the engine were read from the imports:
+  - builders, analyses, players and readers, with about 4,500 of their lines inside `engine/` and `wild/` outside it;
+  - two imports running backwards (`run.py` imports the capacity model and the gate);
+  - a capacity model that partly copies the night;
+  - c2viz drawing old runs with today's tables.
+
+  Proposed: four contracts in one direction, a runner outside the engine, and the acceptance test widened to "placed, counted,
+  drawn and documented with no satellite edited". Also ranked what else to settle before scoping: settings paths (QA-6), state
+  keys (QA-7), the satellites' contracts (QA-8), names across registries, re-baselining the map and estimate, and a freeze through
+  phases 0 to 2. Keyed randomness was found already held. Phase 0 has not landed.
 
 ## Sources
 

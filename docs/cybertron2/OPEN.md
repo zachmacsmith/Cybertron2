@@ -160,6 +160,9 @@ takes L-100 and up. Rows below L-60 keep their numbers.
 | QA-3 | **The replay policy: when a mechanism is promoted, may old runs stop replaying under the new code, provided each is recorded with the last commit that replays it (target.md §7, question 3)** | | arch |
 | QA-4 | **** | | arch |
 | QA-5 | **Whether documentation becomes required data (target.md §12): each registry names its required doc fields, checked at load; pages generated from the registries into the vault; an engineer-facing doc field kept apart from the agent-facing descriptions (D2-350); every registration citing the decisions it builds, so unbuilt decisions and undecided code are a query; and the fixed feature-folder layout with private local/ mechanisms (§11)** | | arch |
+| QA-6 | **Whether worlds off the standard settings (old prompt, no evening, no tags) still run on the new engine, or freeze at a commit under the replay policy, so the migration covers one engine (target.md §14 item 1)** | | arch |
+| QA-7 | **Whether each feature declares the state keys it writes and reads, today's included, as a fragment the core assembles (target.md §14 item 2)** | | arch |
+| QA-8 | **Whether the systems around the engine (generator, capacity model, gate, bots, viewer) follow four contracts: builders write a world file, analyses call the engine's own functions, players share one view and parse, readers read the journal only; the start checks move to a runner and the named-branch guard covers all of cybertron2 (target.md §13)** | | arch |
 
 ## Offers and promises
 

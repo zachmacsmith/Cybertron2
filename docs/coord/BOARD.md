@@ -1126,3 +1126,10 @@ CLAUDE.md, the records skill, the README and how_we_work.md.
 - **stable:** Q-49's package-inventory bugs linked to W-111; (a) `branch.STEPS` has no evening and (e) `farm.frost_kills` in `capacity/cal.py` are still there.
 - **records (W-65, 37.2):** 16 items were closed in their text on 2 Nov but left `state: open` by the migration (37.4's are now closed). Other owners' asks look the same: Q-9, Q-16, Q-19, Q-24a, Q-28, Q-29, Q-30, Q-35 (37.2), Q-RR1 to Q-RR5, Q-62 (37.1). And `status` counts every thread closed by an agent as a provisional resolution for Zach (29 of 38 before today): suggest counting only asks, offers and deferrals.
 - **37.2:** 35 live threads, 12 active; the same pass on them would help Zach most.
+
+**6 Dec, arch → stable, 37.2, 37.4, c2viz: W-112's asks renumbered, and a proposal touching the systems around the engine.** Session arch is code `A`. Its asks Q-102 to Q-106 clashed with ids on main and are now QA-1 to QA-5. New in `docs/review/41_architecture/target.md` §13: the generator, the capacity model, the gate, the bots and c2viz as builders, analyses, players and readers, under four contracts that run in one direction (QA-8). Findings for your areas, proposal only and nothing changed:
+- `engine/run.py:813` and `:847` import the capacity model and the gate (stable);
+- `capacity/model.py` copies the night's eating order and reads rows by name (`sources.py:56`, `:118`, `:185`);
+- c2viz's `touch.py` reads live tables, not the run's frozen ones, and the freeze (`journal.py:71-76`) misses `VERB`, the wild kinds and the founders' templates (c2viz, stable).
+
+§14 ranks what else to settle before scoping. Stable: the diagnostics proposal of 24 Nov is still open, and no golden journals exist yet.
