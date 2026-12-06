@@ -385,7 +385,7 @@ a satellite.
    opens the journal, wires the players and calls the day loop. The engine's run is the day loop only.
 3. **Players answer a prompt in the reply schema.** A model, a bot and a person get the same view and send their reply through the
    same parse. A bot that needs more (an engine-test bot) declares itself privileged, and the journal says so.
-4. **Readers read the journal only**: its events, changes, checkpoints and frozen registries, never the live tables or `World` code.
+4. **Readers read a read model the engine exports** (corrected in §15 item 8; first written as "the journal only"): its events, changes, checkpoints and frozen registries, through query functions the engine exports, never the live tables.
    `touch.py` becomes the general pattern: each satellite has one touch file, checked by a test. With every registry frozen at a
    run's start (not only `data.py`'s; §12's snapshots), a run is drawn and explained with the rows it ran under.
 
@@ -470,6 +470,125 @@ have caught every one of them.
 prompt snapshots in `tests/`, and the 24 Nov board post has had no reply. W-111's tag waits on Zach (Q-110). Every phase depends on
 phase 0.
 
+## 15. An independent read, and the architecture revised (6 Dec)
+
+At Zach's ask ("Could be good to consult with fable about design"), a reviewer on a different model read the code first, wrote its
+own architecture, then read this draft. Its report is summarised here. Its main claims were checked against the code:
+- `packs.CURRENT` is a module global (`packs.py:19`), reset by every `Here()` (`here.py:17`) and read bare (`verbs.py:878`);
+- `Here`'s private world (`._w`) is reached from 73 places outside `here.py`;
+- 1,034 imports in `engine/` sit inside functions;
+- `wild/areas.py:20`, `:140` import the generator (a fourth backward import, besides §13's three);
+- `data.py` defines `MODIFIERS` twice (`:813`, `:1277`);
+- c2viz rebuilds a `World` from the spec and a checkpoint (`c2viz/touch.py:44-47`, `:72-74`) and uses `Here`.
+
+One claim was wrong: the change log does have readers (`views.py:115`, `c2viz/source.py:40`, `c2viz/timeline.py:64`). What has none
+is a check that a checkpoint plus the logged changes gives the next checkpoint.
+
+**Where it agrees.** The spine holds and is not redesigned: the state, the chokepoint, keyed draws, journal and replay. It found the
+same four breaking shapes (§1.2) independently.
+
+**What it changes, and what this draft now takes from it:**
+
+1. **What counts as engine:** anything whose change can alter a run's journal or prompts for a given world file and seed.
+   Everything else is a satellite (§13). Taken.
+2. **The minds are their own part, not core.** Senses, noticing, memory, the prompt, the interface and the parse are the
+   experiment's instrument: any edit changes the stimulus. They get their own boundary, their own snapshot tests, and possibly
+   their own version recorded per run. Features register sign rows and prompt lines into them and never import them. The `Here`
+   boundary, which protects what a person may know, leaks in 73 places, and §1 missed it. Taken; §3's core shrinks.
+3. **The Rule as a first-class kind:** a pure function of parameters, a row and a context, which a phase, the capacity model and
+   a bot all call (functional core, imperative shell). `renewal.py`, `outcomes.py` and `night.spoil_rate` (`night.py:335`) are
+   already rules; the meal loop (`night.py:85-200`) is a rule welded into a procedure, which is why the capacity model copies it.
+   This is what makes DA-2 hold over time. Taken.
+4. **State ownership is the centre, not a later item.** Each feature declares its state fragment (§14 item 2, QA-7). Taken, moved to
+   step 1.
+5. **Per-world context, not module globals.** `packs.CURRENT` is a hazard whenever two worlds share a process (branch arms, the
+   capacity model, c2viz, tests); no bleed has been shown. It is mechanical to fix. Taken, into step 1.
+6. **"One registry form" was designed before two registries exist in it.** That contradicts §4's lifecycle. The replacement: build
+   three registries plainly, each a dict, a decorator and its own check (as `renewal.py` and `iface.check` are), then extract what
+   they share. §2's form becomes the expected result, not the first build. Taken.
+7. **The named-branch guard is a noisy measure.** A baseline of 1,600 sites with 300 marked legitimate will be argued over. Four
+   objective counters that may only fall replace it as the failing guard:
+   - backward imports (now 5);
+   - imports inside functions (1,034);
+   - `here._w` outside `here.py` (73);
+   - tables defined twice.
+
+   The named-branch count stays as a report. Taken.
+8. **Readers use a read model the engine exports, not "the journal only".** c2viz needs a `World` and `Here` to read a checkpoint.
+   The contract becomes: the engine exports a read model (a checkpoint, the run's frozen tables, query functions); readers use
+   only that, through their touch file. §13 contract 4 is corrected.
+9. **Cut or defer:**
+   - the condition grammar: give each sign a stable name, and the book matches names (QA-2's recommendation changes to "names
+     first; a grammar only if names prove short");
+   - the fixed folder layout: a one-module feature with a manifest is allowed, since 33 engine modules are under 250 lines;
+   - in §12, the decision trace, the staleness hashes and the snapshot changelog are deferred; the generated listing is kept.
+
+   Taken, as revisions for Zach to confirm in QA-1 and QA-5.
+10. **Promotions are content work, not the architecture programme.** The surveys' copies (nine works, nine wears) are similar shapes
+    with separately calibrated numbers. Merging them for uniformity alone is most of the 35 to 52 days. estimate.md already paced
+    them by content. The reviewer goes further: none is done unless content touches it. Taken.
+11. **The riskiest assumption is that the preconditions will be granted.** Every phase waits on a content freeze (Q-101) and a tag
+    (Q-110). Twelve days on, phase 0 has not landed and the engine has grown by 1,369 lines. The first step must need neither.
+
+**Where this draft keeps its own position:**
+- **Shared mechanisms stay a named part.** The reviewer folds them into the world rules. The difference is small: a mechanism is
+  a feature others register into. It keeps its name because the lifecycle (§4) needs a place for a promotion to land.
+- **Hooks stay narrow** (three users: `book.py:987`, `agreements.py:370`, `buildings.py:394-395`), as the reviewer also says.
+
+**The architecture, revised.** Inside the engine are five parts, each importing only those above it:
+
+| Part | Holds | Today |
+|---|---|---|
+| 1. Kernel | state tables and their fragments' schema; `apply` and the generic primitives; causes; keyed draws; the calendar; the per-world context (which rows are on); the place-scoped gateway an act writes through; the journal's writer; a plain registry helper. Names no feature. | half of `world.py`; `schema.py`, `packs.py`, `journal.py`; part of `here.py` |
+| 2. World rules | features and the shared mechanisms promoted from them. Each contributes rows, a state fragment, primitives, act handlers, rules (pure), phases and seed steps. | `farm`, `herds`, the wild (`engine/wild.py` and `wild/`, merged), water, `process`, `stores`, `gear`, `roads`, `life`, `climate`, `agreements`, `book`; most of `night.py` and `verbs.py` |
+| 3. Minds (the instrument) | signs and the noticing rule, memory, the prompt, the interface registry, the parse and the resolver. It collects what features register and writes only the mind tables. | `signs`, `perceive`, `memory`, `prompt`, `core`, `view`, `iface`, `shapes`, `tags` |
+| 4. The day | the ordered phase list (one hand-ordered table, no sort), the act loop, a day context, the player port | `run.py`'s loop, `night.night`'s order, `evening`, `fuse`, `settle`, `parties` |
+| 5. Run harness | resume, branching, the command line, the start gates, cost | the rest of `run.py`, `branch.py`, `api.py` |
+
+Outside the engine are the satellites (§13): build (DA-1), analysis (DA-2), players, readers. The prototype retires to a tag.
+
+**The kinds of things:**
+
+| Kind | Example |
+|---|---|
+| state table, owned by one feature | stocks on parcels; `wild` |
+| row, static and switchable | a technique; a wild kind |
+| primitive, the only writer of world tables | `transfer`, `set_wild` |
+| rule, pure | a renewal rule; spoilage |
+| act handler, returning a result object | the yield kind `stock` |
+| phase | regrowth; the wild's night |
+| seed step | install waters |
+| sign row, named | a run's dawn cue |
+| query, a read-only derivation | what a parcel holds |
+| player | model, bot, person |
+| stage | ecology; livelihoods |
+| reader | c2viz |
+
+**Patterns adopted:**
+- registries with load checks, kept plain;
+- functional core and imperative shell (rules);
+- command and result objects for acts;
+- an explicit phase list with a day context;
+- ports and adapters for satellites;
+- the generation pipeline;
+- per-world context;
+- state fragments;
+- replayed journals, prompt snapshots and the checkpoint-plus-changes property test;
+- counters that only shrink.
+
+**Patterns rejected:**
+- full entity-component-system (few entity kinds, and speed is not the constraint);
+- plugin discovery or an event bus (the order of effects is the stimulus, so registration is one explicit ordered list);
+- full event sourcing (checkpoints and recorded replies already give replay);
+- topologically sorted phases;
+- a long-lived refactor branch.
+
+**The first step, revised.** Store three or four bot-played journals (no model cost) as fixtures, and replay them strictly under the
+current code on every change, with the replay that already exists (`journal.py:117`, `:154`). Add prompt snapshots and the
+checkpoint-plus-changes property test. This is test code, not engine code: it needs no freeze, no tag and no approval of the target,
+and every later step rests on it (offer OA-1). The first structural change after it is the yield-kind registry with result objects
+(`verbs.py`'s switch), since every new act edits that hub and the change can be shown to be byte-identical.
+
 ## 9. Open questions for Zach
 
 1. **The shape (QA-1).** Is the target right: one registry form, three layers, the lifecycle with promotion at the second user, folders
@@ -502,4 +621,4 @@ phase 0.
 - The interface rebuild's registry is now on main (`engine/iface.py`, with a load-time `check`). It is the nearest model of the
   registry form and should be read in full before step 1 is briefed; §13 and §14 read only its outline.
 
-*Current as of 6 Dec 2026 (abee8c4e): §13 and §14 added.*
+*Current as of 6 Dec 2026 (c39909b9): §13, §14 and §15 added.*

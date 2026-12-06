@@ -168,6 +168,20 @@ The whole engine; `feature_packages.md` (to be revised or replaced by this); `sp
   drawn and documented with no satellite edited". Also ranked what else to settle before scoping: settings paths (QA-6), state
   keys (QA-7), the satellites' contracts (QA-8), names across registries, re-baselining the map and estimate, and a freeze through
   phases 0 to 2. Keyed randomness was found already held. Phase 0 has not landed.
+- **6 Dec 2026 (later): an independent read, and the architecture revised** (target.md §15). At Zach's ask, a reviewer on a
+  different model read the code before the draft. It agreed on the spine and the four breaking shapes. Its corrections, checked in
+  the code and taken:
+  - the minds (senses, prompt, parse) are their own part, the experiment's instrument;
+  - pure rules become a first-class kind, so analyses call them (DA-2);
+  - state ownership goes at the centre;
+  - `packs.CURRENT` becomes per-world;
+  - three plain registries come before any general form;
+  - four objective counters replace the named-branch guard as the failing check;
+  - readers use an exported read model;
+  - the condition grammar, the fixed folder layout and most of §12's trace machinery are deferred;
+  - promotions are left to content work.
+
+  The first step is revised to stored bot-played replays and prompt snapshots, as test code needing no freeze (offer OA-1).
 
 ## Sources
 
