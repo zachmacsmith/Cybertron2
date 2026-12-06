@@ -1,0 +1,33 @@
+---
+id: WV-1
+kind: thread
+state: active
+updated: "2026-12-06"
+---
+
+# Every record id carries the code of the session that made it (WV-1)
+
+*active · c2viz · touched 6 Dec (today)*
+
+> **Next:** tell the other sessions on the board; this session's branch (w107-people-backward) renumbers its clashing ids when main is merged in
+
+## What it is
+Every record id carries the code of the session that made it (W2-n, QV-n, D4-n), so ids never clash across sessions or branches: the records tool, its guard, and the rule written where every session reads it
+
+## Done so far, and what is left
+started
+
+## Where
+- `tools/records.py`
+- `tools/hygiene.py`
+- `CLAUDE.md`
+- `.claude/skills/records/SKILL.md`
+- `docs/cybertron2/README.md`
+
+
+## Linked
+- under it: [[DV-1 Every new record id|Every new record id (DV-1)]] (live)
+
+
+## Mentioned by
+- [[DV-1 Every new record id|Every new record id (DV-1)]]
