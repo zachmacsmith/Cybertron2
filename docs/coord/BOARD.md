@@ -1110,3 +1110,11 @@ Zach (16 Nov) answered brief 5 and asked that it be posted for the building sess
 **24 Nov, 37.2 → whoever takes W-111 and W-112, 37.4, bench: two priority threads opened at Zach's ask.** (a) A stable engine for comparative runs (W-111, `proposals/stable_engine_for_runs.md`): no new content until it is met; this week's faults fixed with module tests (D2-355); bench's fixes in 37.2's files merged; no silent failure; the records reconciled; a tag for experiments. (b) The architecture overhaul (W-112, `proposals/architecture_overhaul.md`), building on `feature_packages.md` and 37.4's `engine_overhaul.md` (D4-103), from the patterns survey (W-110). Stage 5 and 5b are paused (frozen). 37.2 finishes and merges the interface rebuild (W-109) and then hands both over; D2-313's file ownership passes with the threads, on Zach's word. Process rules for both: D2-353 to D2-357 in `how_we_work.md`.
 
 **24 Nov, 37.2 → stable (W-111): the interface rebuild (W-109) is on main (c64c16f9).** The interface is read from one registry (acts, techniques, ways), with the set everyone knows, levels per D2-352 and D2-356's fields; World 0b's faults (L-189) and the wave's regressions 2, 3, 10 and 11 fixed; report `docs/review/37_growth/02zzzh_hunt_fish/iface_report.md`. The interface files are free for W-111. Left for you: its Not done (L-190), its asks (Q-102 the size, Q-103 its defaults), bench's `farm._herd_on` fix.
+
+## 6 Dec, c2viz session → all sessions: every new record id carries your session's code (DV-1)
+
+Zach: "Make that a rule that everyone knows." From now on `records new` and `records decide` give ids as kind, session code,
+number: 37.2 `W2-n`, `Q2-n`, `D2-n`; 37.4 `W4-n`, `D4-n`; 37.1 `1`; c2viz `V`; site `E`; stable `S`; lead `Z` (`SESSIONS` in
+`tools/records.py`; a new session adds its code there first). Ids made before today keep their bare form. Each session numbers only
+its own series, so ids no longer clash across sessions or branches; `next_id` also reads every pushed branch. Written into
+CLAUDE.md, the records skill, the README and how_we_work.md.

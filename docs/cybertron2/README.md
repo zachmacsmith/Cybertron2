@@ -55,7 +55,8 @@ board. Something Zach asks to have built straight away is built first and writte
 1. **Everything about cybertron2 lives on `main` of github.com/zachmacsmith/Cybertron2:** code, this spec, and every session's
    design notes about it (until 6 Nov 2026 it lived on `wp/cybertron2` in the Cybertron 1 repository).
 2. **When Zach decides,** the session he decided with adds the decision to [DECISIONS.md](DECISIONS.md) (its own number series:
-   D4-n for 37.4, D2-n for 37.2, and so on, so two sessions never collide) and updates the spec sections it owns, in the same
+   D4-n for 37.4, D2-n for 37.2, DV-n for the c2viz session; since DV-1 every record id carries its session's code the same way,
+   W2-n, Q4-n, so no two sessions ever collide) and updates the spec sections it owns, in the same
    commit. If the decision touches another owner's section, it posts on the board (`@owner`, citing the decision's number); the
    owner updates its section at its next step.
 3. **Never edit another owner's section.** Propose on the board, or add the point to [OPEN.md](OPEN.md) under that owner.

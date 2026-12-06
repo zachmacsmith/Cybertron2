@@ -31,12 +31,29 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 C2 = os.path.join(ROOT, "docs", "cybertron2")
 ITEMS = os.path.join(C2, "items")
 VIEWS = os.path.join(ITEMS, "_views")
-GITDIR = os.path.join(ROOT, ".git")
+def _gitdir() -> str:
+    """The repository's own git directory, shared by its worktrees (in a worktree `.git` is a file)."""
+    d = os.path.join(ROOT, ".git")
+    if os.path.isdir(d):
+        return d
+    try:
+        import subprocess
+        out = subprocess.run(["git", "-C", ROOT, "rev-parse", "--git-common-dir"], capture_output=True, text=True).stdout.strip()
+        return os.path.abspath(os.path.join(ROOT, out)) if out else d
+    except OSError:
+        return d
+
+
+GITDIR = _gitdir()
 PENDING = os.path.join(GITDIR, "records-pending.json")
 WHOAMI = os.path.join(GITDIR, "records-agent")
 TODAY = dt.date.today()
 
-ID_RE = r"(?:D\d|H|W|Q|L|O|C)-\d+[a-z]?"
+ID_RE = r"(?:D[0-9A-Z]|H|[WQLOC][0-9A-Z]?)-\d+[a-z]?"                     # kind, then the session's code (DV-1), then a number
+# Every new id carries the code of the session that made it (DV-1), so two sessions can never take the same id, whatever branch
+# each works on: W2-1 is 37.2's, QV-3 the c2viz session's, D4-9 37.4's. Ids made before 6 Dec keep their bare form (W-107, Q-63).
+# A new session gets a code here before it records anything (`records whoami` refuses a session with none).
+SESSIONS = {"37.1": "1", "37.2": "2", "37.4": "4", "c2viz": "V", "site": "E", "stable": "S", "lead": "Z"}
 KINDS = {"W": "thread", "Q": "ask", "L": "deferred", "O": "offer", "C": "conflict", "D": "decision", "H": "decision"}
 EDGES = ["parent", "waits_on", "blocks", "replaces", "decides", "relates", "bears_on"]   # bears_on: the prospective threads an item will matter to (D2-300)
 BY = ["zach", "agent", "default", "relayed"]
@@ -386,7 +403,7 @@ def _which_table(view, header, first, tmpl):
     for t in TABLES:
         if t[0] != view:
             continue
-        if not re.match(r"~*(" + t[3] + r")\d*-", first or "X-"):
+        if not re.match(r"~*(" + t[3] + r")[0-9A-Z]?-", first or "X-"):
             if not (first == "" and t[1] == "offers"):
                 continue
         if t[1] == "in_progress" and "In progress" not in sect:
@@ -547,11 +564,25 @@ def agent_name() -> str:
         return os.environ.get("RECORDS_AGENT", "")
 
 
+def session_code(agent=None) -> str:
+    """The session's code for its ids (DV-1); refuses a session without one."""
+    agent = agent if agent is not None else agent_name()
+    code = SESSIONS.get(agent)
+    if not code:
+        raise SystemExit(f"records: the session {agent or '(unset)'!r} has no id code; set it with `records whoami <session>` "
+                         f"(known: {', '.join(sorted(SESSIONS))}), or add a new session's code to SESSIONS in tools/records.py first")
+    return code
+
+
 def next_id(prefix) -> str:
-    git("fetch", "-q", "origin", "main")
+    """The next number in a series (one kind, one session: DV-1), past every id of it on this branch, on main and on every other
+    branch pushed to origin, so a session working on two branches does not take a number twice."""
+    git("fetch", "-q", "origin")
     used = set(load_items())
-    for line in git("ls-tree", "--name-only", "origin/main", "docs/cybertron2/items/").split():
-        used.add(os.path.basename(line)[:-3])
+    refs = [r for r in git("for-each-ref", "--format=%(refname)", "refs/remotes/origin").split() if not r.endswith("/HEAD")]
+    for ref in refs or ["origin/main"]:
+        for line in git("ls-tree", "--name-only", ref, "docs/cybertron2/items/").split():
+            used.add(os.path.basename(line)[:-3])
     # Only ids that exist (here or on main) count: a mention in text is not an item, and must not use a number up.
     n = max([num(u)[1] for u in used if num(u)[0] == prefix] + [0]) + 1
     return f"{prefix}-{n}"
@@ -736,6 +767,8 @@ def cmd_brief(web):
     if not web.items:
         return 0
     print(f"# The records, {TODAY} (you: {me or 'unset: run python3 tools/records.py whoami <37.2|37.4|...>'})")
+    print("New ids carry the session's code (DV-1): W2-n, Q4-n, LV-n, D2-n (37.2 2, 37.4 4, 37.1 1, c2viz V, site E, stable S, lead Z); "
+          "old ids keep their bare form (W-107).")
     print("Status answers come from `records status`, not memory; record each event with one call and commit with "
           "`records commit` (skill: .claude/skills/records). A promise or offer in a reply needs a record (stop check).")
     live = [it for it in web.items.values() if it["kind"] == "thread" and not is_closed(it)]
@@ -860,7 +893,7 @@ def cmd_new(kind_letter, title, owner, parent, text, extra) -> str:
     prefix = kind_letter.upper()
     if prefix not in ("W", "Q", "L", "O", "C"):
         raise SystemExit("new: kind is W, Q, L, O or C (decisions: use `decide`)")
-    i = next_id(prefix)
+    i = next_id(prefix + session_code())                                  # DV-1: the session's own series
     it = {"id": i, "kind": KINDS[prefix], "title": title, "owner": owner or agent_name(), "created": str(TODAY),
           "body": f"**{title}**" + (f": {text}" if text else "")}
     it["state"] = "queued" if prefix == "W" else "open"
@@ -957,9 +990,7 @@ def cmd_close(i, by, note_text, state=None, answer=None):
 
 
 def cmd_decide(rule, area, quote, closes, replaces, parent, proposal, series=None):
-    series = series or {"37.2": "D2", "37.4": "D4", "37.1": "D1"}.get(agent_name(), "")
-    if not series:
-        raise SystemExit("decide: set your session first (records whoami 37.2) so the decision takes your series")
+    series = series or "D" + session_code()                                  # DV-1: every session its own series of decisions
     if not quote:
         raise SystemExit("decide needs --quote: Zach's own words (D2-236; README rule 2)")
     items = load_items()
@@ -1584,8 +1615,9 @@ def main(argv=None) -> int:
         return check(a.strict)
     if c == "whoami":
         if a.name:
+            session_code(a.name)                                           # DV-1: a session records only once it has a code
             open(WHOAMI, "w").write(a.name)
-        print(agent_name())
+        print(f"{agent_name()} (ids {'W' + SESSIONS[agent_name()] + '-n, Q' + SESSIONS[agent_name()] + '-n, D' + SESSIONS[agent_name()] + '-n' if agent_name() in SESSIONS else 'none: no code'})")
         return 0
     if c == "new":
         cmd_new(a.kind, a.title, a.owner, a.parent, a.text, a.fields)
