@@ -6,6 +6,10 @@
   // M_PER_E metres to the renderer's 0..1 (a terrace every 105 m); places drawn at the region's one scale (WORLD_SCALE of their close
   // up), much larger than their real few cells, at their real site, moved off open water only as far as their drawing needs.
   const PX = 4, M_PER_E = 700, GROUND = new WeakMap();
+  // a world whose places stand on their own cells (land.parcels: geom.js cellPlan) is drawn at one scale, close up and on the
+  // region's map: a place is as large as its land; otherwise places are drawn at WORLD_SCALE of their close up (§12)
+  const onCells = (V, n) => !!(V.land && V.land.parcels && X.model(V).nodes[n].pids.some((p) => (V.land.parcels[p] || []).length));
+  const scaleOf = (V) => V.land && V.land.parcels ? PX / X.CELL_PX : WORLD_SCALE;
   function decode(b64, T) { const s = atob(b64), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return new T(u.buffer); }
   function layers(V) {
     let Lg = GROUND.get(V); if (Lg) return Lg;
@@ -43,11 +47,12 @@
   const SPOTS = new WeakMap();
   function groundSpots(V) {                                                                    // where each place stands: needs no plan
     let pos = SPOTS.get(V); if (pos) return pos;
-    const ST = V.static, LD = V.land, { Lg, W, H, wm } = groundBase(V), nx = Lg.nx, nids = Object.keys(ST.nodes).sort(), f = WORLD_SCALE, waterAt = (i) => wm[i];
+    const ST = V.static, LD = V.land, { Lg, W, H, wm } = groundBase(V), nx = Lg.nx, nids = Object.keys(ST.nodes).sort(), f = scaleOf(V), waterAt = (i) => wm[i];
     // places at their sites; one whose drawing would stand in open water is moved to the nearest ground that holds it
     pos = {};
     for (const n of nids) {
       const s = LD.sites[n]; let p;
+      if (onCells(V, n)) { const G0 = X.parcelPlan(V, n); pos[n] = [(G0.u0 + G0.mid[0] / G0.S) * PX, (G0.v0 + G0.mid[1] / G0.S) * PX]; continue; }   // on its own land
       if (s) p = [(s[0] + 0.5) * PX, (s[1] + 0.5) * PX];
       else { let sx = 0, sy = 0, k = 0; Lg.place.forEach((v, i) => { if (v && ST.parcels[Lg.places[v]]?.node === n) { sx += i % nx; sy += (i / nx) | 0; k++; } }); p = k ? [(sx / k + 0.5) * PX, (sy / k + 0.5) * PX] : [W / 2, H / 2]; }
       const r = X.landEstimate(V, n) * f, wetShare = (cx, cy) => { let w = 0, t = 0; for (let a = 0; a < 24; a++) for (const q of [0.35, 0.7, 1.05]) { const x = Math.round(cx + Math.cos(a / 24 * 6.283) * r * q), y = Math.round(cy + Math.sin(a / 24 * 6.283) * r * q); if (x < 0 || y < 0 || x >= W || y >= H) { w++; t++; continue; } t++; if (waterAt(y * W + x)) w++; } return w / t; };
@@ -59,7 +64,7 @@
   }
   function groundPos(V) {
     let RS = GPOS.get(V); if (RS) return RS;
-    const { W, H } = groundBase(V), pos = groundSpots(V), nids = Object.keys(V.static.nodes).sort(), G = {}, f = WORLD_SCALE;
+    const { W, H } = groundBase(V), pos = groundSpots(V), nids = Object.keys(V.static.nodes).sort(), G = {}, f = scaleOf(V);
     for (const n of nids) G[n] = parcelPlan(V, n);
     RS = { W, H, pos, G, nids, f, rad: (n) => G[n].land * f }; GPOS.set(V, RS); return RS;
   }
@@ -146,5 +151,5 @@
     }
     return { W, H, pos, f, G, nids, A: [], feats: [], E, F, Wt, kind, level, cellNode, cellPar, rivers, rad, tint, tintW: 0.7, paths, sidx, wood, tree, temp, snowy: (i, cal) => snowLies(temp[i], cal), ground: true, PX };
   }
-  Object.assign(X, { groundBase, groundSpots, groundPos, groundOut, groundPlan, groundLayers: layers, GROUND_PX: PX });
+  Object.assign(X, { onCells, scaleOf, groundBase, groundSpots, groundPos, groundOut, groundPlan, groundLayers: layers, GROUND_PX: PX });
 })(C2X);

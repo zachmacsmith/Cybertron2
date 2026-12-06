@@ -175,8 +175,16 @@
     const at = (A, x, y) => A[Math.max(0, Math.min(RP.H - 1, y | 0)) * RP.W + Math.max(0, Math.min(RP.W - 1, x | 0))];
     const bil = (A, x, y) => { const x0 = Math.floor(x), y0 = Math.floor(y), fx = x - x0, fy = y - y0; return at(A, x0, y0) * (1 - fx) * (1 - fy) + at(A, x0 + 1, y0) * fx * (1 - fy) + at(A, x0, y0 + 1) * (1 - fx) * fy + at(A, x0 + 1, y0 + 1) * fx * fy; };
     const own = levelOf(bil(RP.E, px, py));
+    // a place on its own cells (geom.js cellPlan): the wild land between its parcels is the generator's cells themselves, each
+    // pixel taking its cell's look (sampled at the cell's point), so the land is the same polygons as the parcels, at this scale
+    const Lg = G.cells ? X.groundLayers(V) : null, GP = X.GROUND_PX;
+    const cellAt = Lg ? (i) => { const ci = G.CELL[i]; if (ci < 0) return null; const r = (ci / Lg.nx) | 0, c = ci % Lg.nx; return [(c + Lg.jx[ci] / 100 + 0.5) * GP, (r + Lg.jy[ci] / 100 + 0.5) * GP]; } : null;
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
       const i = y * W + x, rx = px + (x - G.mid[0]) * f, ry = py + (y - G.mid[1]) * f, e = bil(RP.E, rx, ry);
+      if (cellAt) { const q = cellAt(i) || [rx, ry];
+        E[i] = e; F[i] = at(RP.F, q[0], q[1]); Wt[i] = bil(RP.Wt, rx, ry); tint[i] = at(RP.tint, q[0], q[1]); kind[i] = at(RP.kind, q[0], q[1]);
+        level[i] = G.REG[i] >= 0 ? own : at(RP.level, q[0], q[1]) === 0 ? 0 : levelOf(e);
+        wood[i] = at(RP.wood, q[0], q[1]) && nW(x / 7, y / 7, 2) < 0.8 ? 1 : 0; continue; }
       E[i] = e; F[i] = bil(RP.F, rx, ry); Wt[i] = bil(RP.Wt, rx, ry); tint[i] = at(RP.tint, rx, ry);
       const wx = rx + (nW(x / 6 + 2, y / 6, 2) - 0.5) * 9 * f, wy = ry + (nW(x / 6, y / 6 + 2, 2) - 0.5) * 9 * f;   // shores broken at this scale
       level[i] = G.REG[i] >= 0 ? own : at(RP.level, wx, wy) === 0 ? 0 : levelOf(e);          // open water (a generated world's sea, lakes) as the region has it
@@ -184,10 +192,10 @@
       kind[i] = RP.ground ? at(RP.kind, wx, wy) : e > 0.78 ? 2 : e > 0.56 ? 1 : (Wt[i] > 0.55 && e < 0.35) ? 3 : 0;   // the ground truth's terrain, or as derived
       wood[i] = RP.ground ? at(RP.wood, wx, wy) : nW(rx / 30, ry / 30, 3) < 0.2 + F[i] * 0.55 ? 1 : 0;   // a generated world: the region's own woods
     }
-    const rivers = RP.rivers.map((c) => ({ pid: null, pids: [], n: null, half: Math.max(2, c.half / f * 0.8), line: c.line.map(([x, y]) => [G.mid[0] + (x - px) / f, G.mid[1] + (y - py) / f]).filter(([x, y]) => x > -30 && y > -30 && x < W + 30 && y < H + 30) })).filter((c) => c.line.length > 2);
+    const rivers = G.cells ? [] : RP.rivers.map((c) => ({ pid: null, pids: [], n: null, half: Math.max(2, c.half / f * 0.8), line: c.line.map(([x, y]) => [G.mid[0] + (x - px) / f, G.mid[1] + (y - py) / f]).filter(([x, y]) => x > -30 && y > -30 && x < W + 30 && y < H + 30) })).filter((c) => c.line.length > 2);
     let tree = null, temp = null;
     if (RP.ground && RP.tree) { tree = new Uint8Array(W * H); temp = new Float32Array(W * H);
-      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x, rx = px + (x - G.mid[0]) * f, ry = py + (y - G.mid[1]) * f; tree[i] = at(RP.tree, rx, ry); temp[i] = at(RP.temp, rx, ry); } }
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x, q = (cellAt && cellAt(i)) || [px + (x - G.mid[0]) * f, py + (y - G.mid[1]) * f]; tree[i] = at(RP.tree, q[0], q[1]); temp[i] = at(RP.temp, q[0], q[1]); } }
     return (cache[nid] = { E, F, Wt, kind, level, tint, wood, rivers, ground: !!RP.ground, tintW: RP.tintW, tree, temp, snowy: temp ? (i, s) => X.snowLies(temp[i], s) : null });
   }
   function peaks(P, RL, cellPar, occ, W, H, snowy, k) {                                          // peaks where the land is mountain

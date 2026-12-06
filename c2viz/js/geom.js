@@ -21,6 +21,7 @@
   function parcelPlan(V, nid) {
     let cache = GEOM.get(V); if (!cache) GEOM.set(V, cache = {});
     if (cache[nid]) return cache[nid];
+    if (V.land && V.land.parcels && model(V).nodes[nid].pids.some((p) => (V.land.parcels[p] || []).length)) return (cache[nid] = cellPlan(V, nid));
     const ST = V.static, M = model(V), N = M.nodes[nid], pids = N.pids, n = pids.length, R = rng(hstr(nid) ^ M.seed);
     const L = ST.layout.nodes[nid] || { centre: {}, exits: {} }, idx = {}; pids.forEach((p, i) => (idx[p] = i));
     const size = pids.map((p) => Math.max(0.5, +ST.parcels[p].size || 1)), r = size.map((s) => Math.sqrt(s * UNIT / Math.PI));
@@ -138,5 +139,56 @@
     const g = { W, H, REG, area, centre, adj, site, courses, mid: [gx, gy], land: land || 40, reg, inner, pids, idx, size, frame };
     cache[nid] = g; return g;
   }
-  Object.assign(X, { UNIT, MARGIN, JIT, SIDE, fieldAngle, GEOM, landEstimate, parcelPlan });
+
+  // ---------------------------------------------------------------------------------------------------- a place on its own cells
+  // A generated world's place is drawn on the land it is made of (ENGINE.md §12; viz.json land.parcels): a unit of parcel size is
+  // one of the generator's cells (150 m), so each parcel is its own cells at CELL_PX a cell, the same ground a unit has in the
+  // derived plan (UNIT). Each pixel belongs to the cell whose point (the generator's jittered point) is nearest, its edge broken a
+  // little by noise (a presentation choice); a cell that is no parcel's is the wild land between them; rivers run down their own
+  // cells. The plan is laid so its site is the place's site, so close up and the region's map are one land at one scale.
+  const CELL_PX = Math.round(Math.sqrt(UNIT)), CELL_MARGIN = 2.5, CELL_HALF = [0, 3, 4.5, 7];
+  function cellPlan(V, nid) {
+    const ST = V.static, M = model(V), N = M.nodes[nid], pids = N.pids, n = pids.length, LD = V.land, Lg = X.groundLayers(V), nx = Lg.nx, ny = Lg.ny, S = CELL_PX;
+    const idx = {}; pids.forEach((p, i) => (idx[p] = i));
+    const owner = new Map(); pids.forEach((p, i) => { for (const ci of LD.parcels[p] || []) owner.set(ci, i); });
+    let r0 = 1e9, r1 = -1e9, c0 = 1e9, c1 = -1e9; for (const ci of owner.keys()) { const r = (ci / nx) | 0, c = ci % nx; r0 = Math.min(r0, r); r1 = Math.max(r1, r); c0 = Math.min(c0, c); c1 = Math.max(c1, c); }
+    const u0 = c0 - CELL_MARGIN, v0 = r0 - CELL_MARGIN, W = Math.ceil((c1 - c0 + 1 + 2 * CELL_MARGIN) * S), H = Math.ceil((r1 - r0 + 1 + 2 * CELL_MARGIN) * S);
+    const pt = (r, c) => { const i = r * nx + c; return [c + Lg.jx[i] / 100 + 0.5, r + Lg.jy[i] / 100 + 0.5]; };     // a cell's point, in cells
+    const toPx = (u, v) => [(u - u0) * S, (v - v0) * S];
+    const jit = N.jit, REG = new Int16Array(W * H), CELL = new Int32Array(W * H);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const A = 0.09 + 0.05 * jit(x / 40, y / 40, 2), u = u0 + x / S + (jit(x / 14, y / 14, 3) - .5) * 2 * A, v = v0 + y / S + (jit(x / 14 + 40, y / 14, 3) - .5) * 2 * A;
+      const cc = Math.floor(u), rr = Math.floor(v); let best = -1, bd = 1e18;
+      for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { const r = rr + a, c = cc + b; if (r < 0 || c < 0 || r >= ny || c >= nx) continue;
+        const [pu, pv] = pt(r, c), dd = (pu - u) ** 2 + (pv - v) ** 2; if (dd < bd) { bd = dd; best = r * nx + c; } }
+      CELL[y * W + x] = best; REG[y * W + x] = best >= 0 && owner.has(best) ? owner.get(best) : -1;
+    }
+    const area = pids.map(() => []); for (let i = 0; i < W * H; i++) if (REG[i] >= 0) area[REG[i]].push([i % W, (i / W) | 0]);
+    const centre = area.map((a, i) => { if (!a.length) return [W / 2, H / 2]; let sx = 0, sy = 0; for (const [x, y] of a) { sx += x; sy += y; } return [sx / a.length, sy / a.length]; });
+    const adj = pids.map(() => new Set());
+    pids.forEach((p, i) => (ST.parcels[p].adj || []).forEach((q) => { if (q in idx && idx[q] !== i) { adj[i].add(idx[q]); adj[idx[q]].add(i); } }));
+    const reg = (x, y) => (x < 0 || y < 0 || x >= W || y >= H) ? -2 : REG[(y | 0) * W + (x | 0)];
+    const inner = (i, mx_, my_) => area[i].filter(([x, y]) => x % 2 === 0 && y % 2 === 0 && reg(x - mx_, y - my_) === i && reg(x + mx_, y - my_) === i && reg(x - mx_, y + my_) === i && reg(x + mx_, y + my_) === i);
+    // rivers down their own cells, through the parcels they cross (a water parcel on a river is the river's stretch)
+    const courses = [], inBox = (r, c) => c >= u0 - 3 && c <= u0 + W / S + 3 && r >= v0 - 3 && r <= v0 + H / S + 3;
+    for (const rv of LD.rivers || []) {
+      let run = [], cls = rv.class[0] || 1, crossed = new Set();
+      const flush = () => { if (run.length > 1) { const line = X.splinePath(run).filter(([x, y]) => x > -8 && y > -8 && x < W + 8 && y < H + 8);
+        if (line.length > 1) courses.push({ pid: null, pids: [...crossed].map((k) => pids[k]), line, half: CELL_HALF[cls] || 3, n: 0, real: true }); } };
+      rv.cells.forEach(([r, c], k) => { const k2 = rv.class[k] || cls;
+        if (!inBox(r, c)) { if (run.length) { flush(); run = []; crossed = new Set(); } return; }
+        const p = toPx(...pt(r, c)), o = owner.get(r * nx + c); if (o != null) crossed.add(o);
+        if (k2 !== cls && run.length) { run.push(p); flush(); run = [p]; crossed = new Set(); cls = k2; } else { run.push(p); cls = k2; } });
+      flush();
+    }
+    for (const c of courses) c.pid = c.pids.find((p) => ST.parcels[p].cover === "water") || c.pids[0] || null;
+    const s0 = LD.sites && LD.sites[nid];
+    let gx = 0, gy = 0, gs = 0; area.forEach((a) => { for (const [x, y] of a) { gx += x; gy += y; gs++; } }); if (gs) { gx /= gs; gy /= gs; } else { gx = W / 2; gy = H / 2; }
+    const mid = s0 ? toPx(s0[0] + 0.5, s0[1] + 0.5) : [gx, gy];
+    let land = 0; area.forEach((a) => { for (const [x, y] of a) land = Math.max(land, Math.hypot(x - mid[0], y - mid[1])); });
+    const size = pids.map((p) => Math.max(0.5, +ST.parcels[p].size || 1));
+    return { W, H, REG, CELL, area, centre, adj, site: centre.map((c) => c.slice()), courses, mid, land: land || 40, reg, inner, pids, idx, size,
+      frame: pids.map(() => null), cells: true, S, u0, v0 };
+  }
+  Object.assign(X, { UNIT, MARGIN, JIT, SIDE, fieldAngle, GEOM, landEstimate, parcelPlan, cellPlan, CELL_PX });
 })(C2X);

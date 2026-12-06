@@ -24,16 +24,121 @@ N8 = [(-1, -1), (-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1), (1, 0), (1, 1)]
 
 
 def find(run, spec, given=None) -> Path | None:
-    """The cells of the run's world: as given; beside the run; or beside the world file in cybertron2/specs by the world's name."""
+    """The cells of the run's world (D2-208: the world keeps its land): as given; kept in the run (`land.npz`, or a `.cells.npz`);
+    else beside the world file anywhere under cybertron2/specs, by the name the world records (`generated.cells`) or its own name.
+    A world made by hand has none."""
     if given:
         return Path(given)
     if not (spec.get("generated") or {}).get("by"):
         return None
-    for d in (Path(run), Path(__file__).resolve().parents[1] / "cybertron2" / "specs"):
-        for p in sorted(d.glob("*.cells.npz")):
-            if p.name == f"{spec.get('name')}.cells.npz" or d == Path(run):
+    rd = Path(run)
+    if rd.is_dir():
+        for p in [rd / "land.npz", *sorted(rd.glob("*.cells.npz"))]:
+            if p.exists():
                 return p
+    specs = Path(__file__).resolve().parents[1] / "cybertron2" / "specs"
+    names = [n for n in ((spec.get("generated") or {}).get("cells"), f"{spec.get('name')}.cells.npz") if n]
+    for n in names:
+        hits = sorted(specs.rglob(Path(n).name))
+        if hits:
+            return hits[0]
     return None
+
+
+def _report_of(p: Path) -> dict:
+    """The generator's report beside its cells (`x.cells.npz` -> `x.cells.report.json`, else `x.report.json`; a run's `land.npz` ->
+    `land.report.json`)."""
+    for rp in (p.with_name(p.name.replace(".cells.npz", ".cells.report.json")), p.with_name(p.name.replace(".cells.npz", ".report.json")),
+               p.with_name(p.stem + ".report.json")):
+        if rp.exists() and rp != p:
+            r = json.loads(rp.read_text())
+            if "nodes" in r:                                                 # the generator's (a world's own report may be another's)
+                return r
+    return {}
+
+
+def fit(z, spec) -> tuple[dict, dict]:
+    """Each of the world's parcels on its own cells, as many as its size (a unit of size is one cell, landgen; D2-183).
+
+    The cells are the land the generator made. A world edited after it was generated (a parcel resized, its cover changed, a
+    parcel added by hand) no longer matches them, so each parcel is fitted, deterministically, and the fit is reported (`fit`),
+    never hidden: a parcel with too many cells keeps those nearest its middle; one with too few grows into the free land beside
+    it, toward the parcels the world says are its neighbours (open water only for a water parcel, dry land only for a dry one); a
+    parcel with none is begun on free land touching its neighbours. A presentation choice (c2viz/ENGINE.md §12), until the engine
+    keeps the land with the run's changes on top (D2-208)."""
+    place = z["place"]
+    ny, nx = place.shape
+    wet = (z["sea"] | z["lake"]).astype(bool)
+    river = z["river"] > 0
+    par = {pid: p for n in spec["nodes"].values() for pid, p in (n.get("parcels") or {}).items()}
+    cells = {pid: [] for pid in par}
+    for r, c in zip(*np.nonzero(place != "")):
+        pid = str(place[r, c])
+        if pid in cells:
+            cells[pid].append((int(r), int(c)))
+    report = {}
+    owner = {}
+    for pid in sorted(par):
+        size = max(1, int(round(float(par[pid].get("size") or 1))))
+        have = cells[pid]
+        rec = {"cells": len(have), "size": size}
+        if len(have) > size:
+            mr, mc = np.mean([h[0] for h in have]), np.mean([h[1] for h in have])
+            have = sorted(have, key=lambda q: ((q[0] - mr) ** 2 + (q[1] - mc) ** 2, q))[:size]
+            rec["dropped"] = rec["cells"] - size
+        cells[pid] = have
+        for q in have:
+            owner[q] = pid
+        report[pid] = rec
+    near8 = [(-1, -1), (-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1), (1, 0), (1, 1)]
+
+    def free(q, water):
+        r, c = q
+        if not (0 <= r < ny and 0 <= c < nx) or q in owner:
+            return False
+        return bool(wet[r, c] or river[r, c]) if water else not wet[r, c]
+
+    def ring(group):
+        out = set()
+        for r, c in group:
+            for a, b in near8:
+                out.add((r + a, c + b))
+        return out
+
+    node_cells = {}
+    for pid, p in par.items():
+        node_cells.setdefault(p.get("node"), []).extend(cells[pid])
+    for pid in sorted(par, key=lambda k: (bool(cells[k]) is False, k)):          # those with cells first, then those begun anew
+        p, rec = par[pid], report[pid]
+        want = rec["size"] - len(cells[pid])
+        if want <= 0:
+            continue
+        water = p.get("cover") == "water"
+        nbr = [q for a in (p.get("adj") or []) for q in cells.get(a, [])]
+        home = node_cells.get(p.get("node")) or nbr
+        if not home:
+            continue
+        hr, hc = np.mean([h[0] for h in home]), np.mean([h[1] for h in home])
+        nset = ring(nbr)
+        added = 0
+        while added < want:
+            src = cells[pid] or nbr or home
+            cand = [q for q in ring(src) if free(q, water)]
+            if not cand:
+                cand = [q for q in ring(src) if free(q, not water)]          # no land of its kind beside it: the nearest of any
+            if not cand:
+                break
+            q = min(cand, key=lambda q: (q not in nset, (q[0] - hr) ** 2 + (q[1] - hc) ** 2, q))
+            cells[pid].append(q)
+            owner[q] = pid
+            node_cells.setdefault(p.get("node"), []).append(q)
+            added += 1
+        if added:
+            rec["added"] = added
+    for pid, rec in report.items():
+        if rec.get("cells") == rec["size"] and not rec.get("added") and not rec.get("dropped"):
+            rec["ok"] = True
+    return cells, report
 
 
 def _b64(a, dtype) -> str:
@@ -164,13 +269,20 @@ def pack(run, spec, roads, given=None) -> dict | None:
     if p is None or not p.exists():
         return None
     z = dict(np.load(p, allow_pickle=False))
-    rp = p.with_name(p.name.replace(".cells.npz", ".report.json"))
-    report = json.loads(rp.read_text()) if rp.exists() else {}
+    report = _report_of(p)
     ours = {pid for n in spec["nodes"].values() for pid in (n.get("parcels") or {})}
     theirs = set(np.unique(z["place"])) - {""}
-    if not theirs <= ours:                                                   # cells of another world
-        print(f"c2viz ground: {p} is not this world's ({len(theirs - ours)} parcels unknown); drawn without it")
+    if len(theirs & ours) < 0.5 * len(ours):                                  # cells of another world
+        print(f"c2viz ground: {p} is not this world's ({len(ours - theirs)} of its {len(ours)} parcels not in the cells); drawn without it")
         return None
+    if theirs - ours:                                                        # parcels the world no longer has: their cells are free land
+        z["place"] = np.where(np.isin(z["place"], sorted(theirs - ours)), "", z["place"])
+    owned, fitted = fit(z, spec)
+    z["place"] = np.full(z["place"].shape, "", dtype=z["place"].dtype if z["place"].dtype.itemsize >= 64 else "<U64")
+    for pid, q in owned.items():                                             # the parcels as fitted: the layer, the roads and the plans agree
+        for r, c in q:
+            z["place"][r, c] = pid
+    theirs = {pid for pid, q in owned.items() if q}
     ny, nx = z["h"].shape
     km = _grid_km(z["x"])
     gseed = int((spec.get("generated") or {}).get("seed") or report.get("seed") or spec.get("seed") or 1)
@@ -206,7 +318,9 @@ def pack(run, spec, roads, given=None) -> dict | None:
     for k, v in (report.get("nodes") or {}).items():
         sx, sy = v["site_km"]
         sites[k] = [round(sx / km, 2), round(ny - 1 - sy / km, 2)]
+    parcels = {pid: [int((ny - 1 - r) * nx + c) for r, c in sorted(q)] for pid, q in owned.items() if q}   # north up, as the layers
     return {
+        "parcels": parcels, "fit": {k: v for k, v in fitted.items() if not v.get("ok")},
         "source": str(p.resolve()), "by": (spec.get("generated") or {}).get("by"), "seed": gseed, "north": "up",
         "grid": {"nx": nx, "ny": ny, "km": km},
         "layers": {
