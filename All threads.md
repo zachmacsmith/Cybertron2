@@ -56,9 +56,8 @@
 - [[W-13 Brookend survival world, rerun p2|Brookend survival world, rerun p2 (W-13)]] (paused)
 - [[W-12 Forays trips out into the land and back, with what is found and told|Forays: trips out into the land and back, with what is found and told (W-12)]] (queued)
 - [[W-2 Build briefs 2 and 3, the 20 dry test arms, the spring live run|Build briefs 2 and 3, the 20 dry test arms, the spring live run (W-2)]] (active)
-- [[WV-1 Every record id carries the code of the session that made it|Every record id carries the code of the session that made it (WV-1)]] (active)
 
-## Closed (61)
+## Closed (62)
 - [[W-109 The prompt's interface restored|The prompt's interface restored (W-109)]]
 - [[W-105 The founders' seeded lines for every built livelihood|The founders' seeded lines for every built livelihood (W-105)]]
 - [[W-104 Build the after-runs list from live run 1|Build the after-runs list from live run 1 (W-104)]]
@@ -120,3 +119,4 @@
 - [[W-4 wild_behaviour.md v3|wild_behaviour.md v3 (W-4)]]
 - [[W-3 Records restructure|Records restructure (W-3)]]
 - [[W-1 Build brief 1|Build brief 1 (W-1)]]
+- [[WV-1 Every record id carries the code of the session that made it|Every record id carries the code of the session that made it (WV-1)]]

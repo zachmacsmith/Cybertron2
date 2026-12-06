@@ -32,7 +32,7 @@
 - [[W-100 Build stage 4, signs, people and worlds|Build stage 4, signs, people and worlds (W-100)]]: closed by agent
 - [[W-102 Fix the act shapes' interface faults found in live run 1's rebuilt arm|Fix the act shapes' interface faults found in live run 1's rebuilt arm (W-102)]]: closed by agent
 
-## Active threads (23)
+## Active threads (22)
 
 **37.2**
 - [[W-29 Writing up the 10 Nov wild-region live run|Writing up the 10 Nov wild-region live run (W-29)]]  
@@ -78,10 +78,6 @@
   next: Zach's merge; 37.2's LAKE_FISH from the whole lake; report 38.76
 - [[W-57 The lake runs' seven engine faults|The lake runs' seven engine faults (W-57)]]  
   next: merge (Zach), a bot run to measure the new rows' chances, item 9 after W-56
-
-**c2viz**
-- [[WV-1 Every record id carries the code of the session that made it|Every record id carries the code of the session that made it (WV-1)]]  
-  next: tell the other sessions on the board; this session's branch (w107-people-backward) renumbers its clashing ids…
 
 **stable**
 - [[W-111 Priority thread a|Priority thread a (W-111)]]  
