@@ -112,6 +112,21 @@
           for (let yy = 0; yy < bh; yy++) for (let xx = 0; xx < bw; xx++) P.put(bx + xx, by + yy, yy === 0 ? "#e8e8e0" : xx === bw - 1 || yy === bh - 1 ? "#9a9a92" : "#c8c8c0");
           for (let xx = 1; xx <= bw; xx++) P.dark(bx + xx, by + bh, .3); }
         if (res.seam != null) for (const [x, y] of land) if (n2(x / 3, y / 3) > 0.92 - 0.25 * res.seam) P.put(x, y, PAL.copper);
+      } else if (c === "fen" || c === "saltmarsh" || c === "heath" || c === "moor") {
+        // the engine's wet and rough covers (data.COVERS): fen with pools by its shallows and willow by its stock, reeds between; a
+        // saltmarsh's creeks and, by its salt, white crusts in summer; heath and moor in heather, purple only in flower
+        const base = { fen: "#6e9a78", saltmarsh: "#8aa080", heath: "#9a8a5e", moor: "#7e6e56" }[c], wetc = c === "fen" || c === "saltmarsh";
+        const pool = res.shallows ?? (wetc ? 0.5 : 0), wil = res.willow ?? 0, salt = res.salt ?? res.brine ?? 0;
+        for (const [x, y] of land) { const v = n3(x * 1.3, y * 1.3, 1), pv = n3(x / 9 + 17, y / 9, 2); P.mix(x, y, base, 0.6);
+          if (wetc && pv > 0.78 - 0.12 * pool) P.put(x, y, pv > 0.84 - 0.1 * pool ? "#4e7e94" : "#5a8aa0");
+          else if (wetc && v > 0.72) P.put(x, y, PAL.reed);
+          else if (c === "saltmarsh" && n3(x / 4, y / 14 + 5, 2) > 0.8) P.put(x, y, "#4e7e94");
+          else if (!wetc && v > 0.76) P.put(x, y, flowering ? "#8a5a7a" : "#6e5a48");
+          else if (v < 0.2) P.dark(x, y, .08);
+          if (salt > 0 && season === "summer" && c === "saltmarsh" && n3(x / 3 + 9, y / 3, 1) > 1 - 0.18 * salt) P.put(x, y, "#ecece4"); }
+        if (c === "fen" && salt > 0 && !small) { const [sx, sy] = land[(hstr(pid + "spring") % Math.max(1, land.length))] || [0, 0];   // the brine spring
+          for (let a = -2; a <= 2; a++) for (let b = -1; b <= 1; b++) P.put(sx + a, sy + b, Math.abs(a) + Math.abs(b) > 2 ? "#d8d8cc" : "#8ab4c0"); }
+        if (wil > 0) for (const [x, y] of land) if (x % 5 === 0 && y % 5 === 0 && pR() < 0.25 * wil) trees.push([x + pR() * 3, y + pR() * 3, small ? 1 : 2, "willow"]);
       } else if (c === "water" && !N.river[N.pids.indexOf(pid)]) {
         for (const [x, y] of pts) if (n3(x / 2 + 3, y, 1) > 0.97) P.put(x, y, PAL.water.foam);
       }

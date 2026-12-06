@@ -4,8 +4,9 @@
 changes to keep this contract; if the contract itself must change, `c2viz/schema.py` `SCHEMA_VERSION` goes up and this file says
 what changed. `schema.validate` checks a viz.json (the build prints any problem; the tests require none).
 
-Schema version: **3** (2 added `land`, optional; 3 gave each day its weather by place, `places`, and dropped the top-level `words`:
-D4-111, 37.4).
+Schema version: **4** (2 added `land`, optional; 3 gave each day its weather by place, `places`, and dropped the top-level `words`:
+D4-111, 37.4; 4 added each day's `waters`, `land.parcels` and `land.fit`, buildings' level, monuments and lots, set gear and lots on
+things, and people's livelihood and tiredness: W-113).
 
 | Part | Holds | Built by |
 |---|---|---|
@@ -26,13 +27,14 @@ the region's map `weather` (the commonest over the places, a presentation choice
 
 | Key | Each record |
 |---|---|
-| `parcels {id}` | `cover`, `was`, `fertility`, `soil`, `res {stock: S/K}`, `dung`, `felled`, `smoky`, `high`, `sight`, `broken` (share), `last_crop`, `last_kind`, `fallow_since`, `holders`; `crop {kind, family, stage, progress, sown, reaped, weeds, trampled}`; `works {ground, done, begun, unkept}`; `fence {kind, level, built, gate}`; `clearing` (share); `ground_spaces` |
-| `buildings {id}` | `node`, `parcel`, `name`, `structure`, `condition`, `door`, `fire`, `warm`, `fittings`, `new`, `crowded`, `worked_on`, `made [techniques]`, `sleepers`, `holders`, `stock {food, timber, firewood, weight}`, `seen_as`, `rooms [{kind, floor, storey}]`, `derived`, `floor`, `used`, `footprint`; `unfinished {blueprint, done}`; `nights_left` |
+| `parcels {id}` | `cover`, `was`, `fertility`, `water_type`, `ice` (open, edges, over), `body` (water, fen and saltmarsh), `soil`, `res {stock: S/K}`, `dung`, `felled`, `smoky`, `high`, `sight`, `broken` (share), `last_crop`, `last_kind`, `fallow_since`, `holders`; `crop {kind, family, stage, progress, sown, reaped, weeds, trampled}`; `works {ground, done, begun, unkept}`; `fence {kind, level, built, gate}`; `clearing` (share); `ground_spaces` |
+| `buildings {id}` | `node`, `parcel`, `name`, `structure`, `condition`, `door`, `fire`, `warm`, `fittings`, `new`, `crowded`, `worked_on`, `made [techniques]`, `sleepers`, `holders`, `stock {food, timber, firewood, weight}`, `seen_as`, `rooms [{kind, floor, storey}]`, `derived`, `floor`, `used`, `footprint`; `unfinished {blueprint, done}`; `nights_left`; `level` (5 sound to 0 ruined, buildings.LEVELS), `level_word`, `vermin`; `stock.goods {item: kg}`; `lots [{process, item, wait, into, kg, nights, had, done, out, door}]` (what hangs or waits in it, process.py); a monument: `monument` (weir, cairn, standing stone, carved post), `tier`, and for a weir `gap` (open, shut), `crew`, `sections [{m, foot, level}]` |
 | `herds {id}` | `node`, `parcel`, `home`, `name`, `kind`, `cows`, `oxen`, `bulls`, `young`, `in_milk`, `hungry`, `watched`, `holders`, `with`, `pack`; `road`, `pos` when on a road |
-| `things {id}` | `kind` (pile, remains, carcass), `node`, `parcel`, `in`, `door`, `of`, `beast`, `goods`, `weight`, `heap`, `hidden`, `buried`, `cairn`, `body` (fresh, days, bones), `rotting`, `died`; `fresh`, `bones` (carcasses); `stretch` (on a road) |
-| `people {name}` | `at`, `alive`, `died`, `cause`, `stage`, `sex`, `hunger`, `missed`, `wounded`, `household`, `homes`, `slept`, `worked`, `spot`, `carried`, `gear`, `arrived`, `pregnant`; `transit {road, from, to, pos, days}` |
+| `things {id}` | `kind` (pile, remains, carcass), `node`, `parcel`, `in`, `door`, `of`, `beast`, `goods`, `weight`, `heap`, `hidden`, `buried`, `cairn`, `body` (fresh, days, bones), `rotting`, `died`; `fresh`, `bones` (carcasses); `stretch` (on a road); set gear: `set {method (snare, trap in water, gill net, set line), weir, by, crew, day, holds, line}`; `lot` (a lot in making), `pieces` |
+| `people {name}` | `at`, `alive`, `died`, `cause`, `stage`, `sex`, `hunger`, `missed`, `wounded`, `household`, `homes`, `slept`, `worked`, `spot`, `carried`, `gear`, `arrived`, `pregnant`, `livelihood` (the person's own words for their work), `tired` (units, the day's), `walked`; `transit {road, from, to, pos, days}` |
 | `roads {id}` | `ends {node: {worn, used}}`, `challenges {"stretch:landmark": challenge}` |
 | `traces`, `fights`, `acts` | as the engine keeps them |
+| `waters` (only where the world has waters) | `bodies {id: {kind (reach, lake, pond), parcels, fish (S/K)}}`; `river {node: {flow, flow_was, ice, passed {kind: n}, band {kind: thin..thick}, taken {gear: {kind: n}}, turned {gear: n}, held}}` (wild.river) |
 | `events []` | `id`, `place`, `kind`, `actor`, `target`, `about`, `text`, `salience`, `tech`, `dawn`, `extent` (node, building, parcel) |
 
 ## The day as it happened (`timeline`)
@@ -44,7 +46,7 @@ buildings, herds, things, carried}`: the records an act changed, after it), `rou
 
 ## The ground truth (`land`)
 
-Only for a world made by the landscape generator (cybertron2/landgen), from the cells saved beside its world file (`.cells.npz`):
+Only for a world made by the landscape generator (cybertron2/landgen), from its cells (`land.npz` in the run, or `<world>.cells.npz`):
 
 - `source`, `by`, `seed`, `north` ("up": rows are flipped from the generator's northing);
 - `grid {nx, ny, km}`;
@@ -63,6 +65,13 @@ Only for a world made by the landscape generator (cybertron2/landgen), from the 
 - `roads {road id: {cells, stretches (cell index where each day's stretch begins, and the end), matches_ends}}`: by the
   generator's road rule;
 - `roads_check {roads, match, unmatched}`.
+- `parcels {pid: [cell index]}`: each parcel's own cells (north-up, row by row), fitted to the world's sizes (ground.fit: a parcel
+  with too many keeps those nearest its middle, one with too few takes free cells beside it and its neighbours, water on wet cells,
+  land on dry);
+- `fit {pid: {cells, size, added, dropped}}`: only the parcels the fit changed, so a world edited after it was generated shows it.
+
+Where the cells are found: the run's own `land.npz` (engine/run.py keep_land, D2-208), `--land`, or beside the world file under
+cybertron2/specs by its name (`c2viz.land remake` makes them for a world that has none).
 
 ## Words the renderer knows
 

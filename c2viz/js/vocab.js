@@ -9,11 +9,13 @@
     "watch the field (fire)": "herd", "watch the field (clapper)": "herd", "watch the field (horn)": "herd", "watch the field (dog)": "herd",
     stalk: "hunt", drive: "hunt", snare: "dig", net: "forage", "trap in water": "fish", "den work": "dig", "gather young": "forage",   // D2-204
     "pest work": "dig", "break a dam": "dig", "guard the field": "herd", shut: "carry",
-    "dress millstones": "make", "reline oven": "make", "clear the leat": "dig", "dry fodder": "carry" };                     // mending (D4-103), drying (D4-106)
-  const toolFor = (a) => !a ? null : TECH_TOOL[a.tech] || (a.verb === "make" || a.verb === "build" ? "make" : a.verb === "gather" ? "forage" : a.verb === "work" ? "dig" : a.verb === "give" || a.verb === "take" ? "carry" : null);
+    "dress millstones": "make", "reline oven": "make", "clear the leat": "dig", "dry fodder": "carry",
+    "gather wild food": "forage", "cut withies": "reap", "twist cord": "make", "wicker trap": "make", "gill net": "fish", "set line": "fish",   // the wave's making and water (W-97 to W-107)
+    weir: "make", "smoke fish": "carry", "tend the smoke": "make", "boil salt": "make", repair: "make" };                     // mending (D4-103), drying (D4-106)
+  const toolFor = (a) => !a ? null : TECH_TOOL[a.tech] || (a.verb === "make" || a.verb === "build" ? "make" : a.verb === "gather" ? "forage" : a.verb === "work" ? "dig" : a.verb === "give" || a.verb === "take" || a.verb === "move" ? "carry" : a.verb === "tend" ? "make" : a.verb === "set" ? "fish" : null);
   const RIVER = /river|brook|stream|leat|beck|burn|creek|race/i;
   const LOTS = { built: 6 }, STOPS = new Set(["built", "field", "rock"]);
-  const FIRES = ["hearth", "oven", "anvil", "fire ring"];
+  const FIRES = ["hearth", "oven", "anvil", "fire ring", "smoke racks", "brine pan"];
   const CROP_PAL = {
     grain: { new: ["#9a7a50", "#86b44a"], green: ["#a8d050", "#8cb83e"], high: ["#c0d050", "#a8b838"], ripe: ["#e8c840", "#d4ac30"] },
     "winter grain": { new: ["#9a7a50", "#7aa848"], green: ["#98c858", "#80b048"], high: ["#b8c460", "#a0ac48"], ripe: ["#d8b850", "#c4a03c"] },

@@ -41,6 +41,7 @@
   const FORMS = ["gable", "hip", "front"];
   // a building's look for the run: its rooms' boxes, its roof's form and roofing (presentation, by village and by house)
   function styleOf(bid, b, scale) {
+    if (b.monument) { const k = scale || 1, [w, h] = (X.MONUMENT_SHAPE || {})[b.monument] || [5, 5]; return { w: Math.max(3, Math.round(w * k)), h: Math.max(3, Math.round(h * k)), left: 0, right: 0, H: h, parts: [], roofing: null, form: null, k, monument: true }; }
     const v = hstr("village|" + (b.node || "")), h = hstr(bid), st = b.structure || "timber", k = scale || 1;
     const form = (h % 10) < 6 ? FORMS[v % 3] : FORMS[(h >>> 4) % 3];
     let roofing = st === "stone" ? ((h >>> 8) % 6 === 0 ? "thatch" : "slate") : st === "timber" ? (((h >>> 6) % 10) < 7 ? ((v >>> 3) % 2 ? "shingle" : "thatch") : ((v >>> 3) % 2 ? "thatch" : "shingle")) : "thatch";
@@ -130,6 +131,7 @@
   // the whole building at (x0, y0), the top left of its box (shape()); k: its scale (1 close up, about half on the region's map)
   function drawBuilding(P, x0, y0, b, R, bid, k = 1) {
     const S = styleOf(bid, b, k), fit = b.fittings || {}, made = new Set(b.made || []), st = b.structure || "timber", Rf = ROOFS[S.roofing], Wf = WALLS[st] || WALLS.timber;
+    if (b.monument) { if (b.monument === "weir") { for (let a = 0; a < S.w; a++) P.put(x0 + a, y0 + (S.h >> 1), (a & 1) ? "#8a6a3a" : "#5a3a22"); } else X.drawMonument(P, x0, y0, b, k); return S; }   // water.js
     const bx = x0 + S.left;
     if (st === "camp") { campOf(P, bx, y0 + S.h - Math.round(10 * k), b.fire, k, b.nights_left); return S; }
     const raised = fit.granary && !fit.beds ? Math.round(2 * k) : 0;

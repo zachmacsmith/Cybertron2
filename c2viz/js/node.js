@@ -24,8 +24,8 @@
       for (let y = -2; y <= 2; y++) for (let x = -2; x <= 2; x++) { const r_ = Math.hypot(x, y); if (r_ > 2.5) continue; P.put(gx0 + x, gy0 + y, r_ < 1.3 ? "#4e94a8" : (x + y) % 2 ? "#9a9aa0" : "#b4b4ba"); }
       P.dark(gx0 + 3, gy0 + 1, 0.3); P.dark(gx0 + 3, gy0 + 2, 0.3); P.put(gx0 - 2, gy0 - 3, "#6b4423"); P.put(gx0 + 2, gy0 - 3, "#6b4423"); for (let x = -2; x <= 2; x++) P.put(gx0 + x, gy0 - 4, "#8a5a2a"); }
     const B = Object.entries(pl.buildings);
-    for (const [, p] of B) for (let y = p.y - 2; y < p.y + p.h + 1; y++) for (let x = p.x - 1; x < p.x + p.w + 1; x++) if (x >= 0 && y >= 0 && x < W && y < H) occ[y * W + x] = 4;
-    for (const [bid, p] of B) {                                                                       // a yard before each door; a lane to the nearest road
+    for (const [, p] of B) if (!p.weir) for (let y = p.y - 2; y < p.y + p.h + 1; y++) for (let x = p.x - 1; x < p.x + p.w + 1; x++) if (x >= 0 && y >= 0 && x < W && y < H) occ[y * W + x] = 4;
+    for (const [bid, p] of B) { if (p.weir || p.b.monument) continue;                                 // a yard before each door; a lane to the nearest road
       for (let y = p.y + p.h - 1; y < p.y + p.h + 6; y++) for (let x = p.x - 2; x < p.x + p.w + 2; x++) { const i = ctx.at(x, y); if (i < 0 || ctx.LV[i] <= 0 || occ[i]) continue;
         const dx = Math.max(p.x - x, x - (p.x + p.w - 1), 0), dy = Math.max(0, y - (p.y + p.h - 1)); if (dx + dy <= 2 + 2.5 * n2(x / 4, y / 4, 2)) { P.put(x, y, ctx.snow ? PAL.snow[2] : n2(x / 2, y / 2, 1) > 0.6 ? PAL.ground[1] : PAL.ground[0]); occ[i] = 2; } }
       let x = p.x + (p.w >> 1), y = p.y + p.h + 1, best = null, bd = 1e9;
@@ -41,12 +41,13 @@
     // everything that stands, back to front
     verges(P, occ, ctx.LV, W, H, 0.18);
     const items = [];
-    for (const [bid, p] of B) items.push({ y: p.y + p.h, f: () => { drawBuilding(P, p.x, p.y, p.b, rng(hstr(bid)), bid);
+    X.waterLife(P, V, d, nid, G, ctx, day);                                                          // fish rising, a run passing, ice (water.js)
+    for (const [bid, p] of B) items.push({ y: p.weir ? p.y : p.y + p.h, f: () => { if (p.weir) X.drawWeir(P, p, p.b); else drawBuilding(P, p.x, p.y, p.b, rng(hstr(bid)), bid);
       const pf = G.placeOf[bid]; out.hotspots.push({ kind: "building", id: bid, x: p.x, y: p.y, w: p.w, h: p.h, label: buildingLabel(p.b, d) + (pf && !pf.fits ? " · does not fit its parcel's ground (spec: built 24, scrub 16 spaces a unit of size)" : "") }); } });
     for (const h of pl.herds) { const hR = rng(hstr(h.id + day)); for (const [x, y, role] of h.pts) items.push({ y, f: () => beast(P, x, y, role, hR, h.h.hungry >= 2) });
       if (h.pts.length) { const xs = h.pts.map((q) => q[0]), ys = h.pts.map((q) => q[1]); out.hotspots.push({ kind: "herd", id: h.id, x: Math.min(...xs), y: Math.min(...ys) - 5, w: Math.max(...xs) - Math.min(...xs) + 9, h: Math.max(...ys) - Math.min(...ys) + 7, label: herdLabel(h.h, V) }); } }
-    for (const t of pl.things) items.push({ y: t.y, f: () => { drawThing(P, t.x, t.y, t.t, day);
-      out.hotspots.push({ kind: "thing", id: t.id, x: t.x - 3, y: t.y - 6, w: 9, h: 8, label: thingLabel(t.t, day) }); } });
+    for (const t of pl.things) items.push({ y: t.y, f: () => { if (t.t.set) X.drawSet(P, t.x, t.y, t.t); else drawThing(P, t.x, t.y, t.t, day);
+      out.hotspots.push({ kind: "thing", id: t.id, x: t.x - 3, y: t.y - 6, w: 9, h: 8, label: t.t.set ? X.setLabel(t.t, V) : thingLabel(t.t, day) }); } });
     if (!opts.noPeople) for (const q of pl.people) items.push({ y: q.y, f: () => {
       villager(P, q.x, q.y, q.name, { child: q.p.stage === "child" || q.p.stage === "infant", wounded: q.p.wounded, hungry: q.p.hunger <= -1 ? -q.p.hunger : 0,
         speak: q.speaking && !q.a, tool: toolFor(q.a), pregnant: q.p.pregnant, load: (q.p.gear || []).length || Object.keys(q.p.carried || {}).some((i) => i !== "coin") });
@@ -70,7 +71,8 @@
       out.hotspots.push({ kind: "event", id: e.id, x: (xy[0] | 0) - 4, y: (xy[1] | 0) - 4, w: 9, h: 9, label: e.text, event: e.kind, extent: e.extent });
     }
     N.pids.forEach((pid, i) => { if (!G.area[i].length) return; const [cx, cy] = G.centre[i]; let x0 = 1e9, y0 = 1e9, x1 = -1, y1 = -1; for (const [x, y] of G.area[i]) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
-      out.hotspots.push({ kind: "parcel", id: pid, x: x0, y: y0, w: x1 - x0, h: y1 - y0, cx, cy, label: ST.parcels[pid].name, info: parcelLabel(V, pid, d, pl) }); });
+      const wi = X.waterInfo(d, nid, pid);
+      out.hotspots.push({ kind: "parcel", id: pid, x: x0, y: y0, w: x1 - x0, h: y1 - y0, cx, cy, label: ST.parcels[pid].name, info: parcelLabel(V, pid, d, pl) + (wi ? "; " + wi : "") }); });
     out.biome = N.biome; out.season = ctx.season; out.focus = (() => { const i = N.pids.findIndex((p) => ST.parcels[p].cover === "built"); return i >= 0 ? G.centre[i] : G.mid; })();
     P.flush(); out.P = P;
     return out;
@@ -97,6 +99,20 @@
     sackBig(P, x, y, t.goods); if (t.heap) { sackBig(P, x + 3, y, t.goods); sackBig(P, x + 1, y - 2, t.goods); }
   }
   function buildingLabel(b, d) {
+    if (b.monument === "weir") return `${b.name}: a ${b.structure || "timber"} weir${b.level != null && b.level < 5 ? ", " + b.level_word : ""}`
+      + `${(b.sections || []).length ? "; sections: " + b.sections.map((s) => `${s.foot ? "stone-footed " : ""}${s.m} ${s.word || "level " + s.level}`).join(", ") : ""}`
+      + `; its gap ${b.gap || "shut"}${(b.crew || []).length ? "; worked by " + b.crew.join(", ") : ""}${b.holders.length ? "; held by " + b.holders.join(", ") : ""}`;
+    if (b.monument) return `${b.name}: a ${b.monument}${b.level != null && b.level < 5 ? ", " + b.level_word : ""}${b.holders.length ? "; held by " + b.holders.join(", ") : ""}`;
+    const lotsBy = {}; for (const l of b.lots || []) {                                             // summed by what they are and how far on
+      const k = l.done != null ? `${l.into || l.item} done` : `${l.wait || l.item}, night ${l.had || 0} of ${l.nights}${l.out ? ", failed a night" : ""}`;
+      const e = lotsBy[k] = lotsBy[k] || { n: 0, kg: 0 }; e.n++; e.kg += +l.kg || 0; }
+    const lots = Object.entries(lotsBy).map(([k, e]) => `${Math.round(e.kg * 10) / 10} kg ${k}${e.n > 1 ? ` (${e.n} lots)` : ""}`);
+    const goods = Object.entries((b.stock || {}).goods || {}).filter(([k]) => !["timber", "firewood"].includes(k)).map(([k, v]) => `${Math.round(v * 10) / 10} ${k}`);
+    const more = `${b.level != null && b.level < 5 && b.level > 0 ? "; " + b.level_word : ""}${lots.length ? "; hanging: " + lots.join(", ") : ""}${goods.length ? "; in store: " + goods.slice(0, 8).join(", ") : ""}`
+      + `${b.vermin && b.vermin.lost ? `; vermin took ${b.vermin.what} from the ${b.vermin.where} (day ${b.vermin.day})` : ""}`;
+    return buildingLabel0(b, d) + more;
+  }
+  function buildingLabel0(b, d) {
     const fit = Object.entries(b.fittings || {}).map(([k, v]) => k === "beds" ? `${v} beds` : k), rooms = (b.rooms || []).map((r) => r.kind).join(" and ");
     return `${b.name}: ${b.unfinished ? `being built (${Math.round(b.unfinished.done * 100)}%), ` : ""}${b.structure || ""}${b.condition === 1 ? ", damaged" : b.condition === 0 ? ", in ruins" : ""}`
       + `; ${rooms}${b.derived ? " (rooms derived)" : ""}, ${b.footprint} spaces of ground${b.floor ? `, floor ${b.used}/${b.floor}` : ""}`
@@ -116,12 +132,15 @@
   function personLabel(q, d, V) {
     const p = q.p, bits = [q.name];
     if (!p.alive) bits.push("dead" + (p.cause ? ` (${p.cause})` : ""));
-    if (q.acts && q.acts.length) bits.push(q.acts.map((a) => `${a.verb}${a.tech ? " " + a.tech : ""}${a.for ? " for " + a.for : ""}`).join(", "));
+    if (q.acts && q.acts.length) bits.push((() => { const n = {}; for (const a of q.acts) { const w = `${a.tech && String(a.tech).startsWith(a.verb) ? a.tech : a.verb + (a.tech ? " " + a.tech : "")}${a.for ? " for " + a.for : ""}`; n[w] = (n[w] || 0) + 1; }
+      return Object.entries(n).map(([w, k]) => k > 1 ? `${w} ×${k}` : w).join(", "); })());
     else if (q.speaking) bits.push("spoke");
     if (p.spot) bits.push("on " + (V.static.parcels[p.spot]?.name || p.spot));
     if (p.hunger <= -1) bits.push(p.hunger <= -2 ? `starving (${p.missed} missed)` : `hungry (${p.missed} missed)`);
     if (p.wounded) bits.push("wounded"); if (p.pregnant) bits.push("pregnant");
     if (p.stage && p.stage !== "adult") bits.push(p.stage);
+    if (p.livelihood) bits.push(String(p.livelihood).replace(/^You /, "").split(/,? and you /)[0].replace(/\.$/, ""));   // the work, not the rest of the line written to them
+    if (p.tired) bits.push(`tired (${p.tired} unit${p.tired > 1 ? "s" : ""} off tomorrow)`);
     const hands = Object.entries(p.carried || {}).map(([k, v]) => `${Math.round(v * 10) / 10} ${k}`).slice(0, 5);
     if (hands.length) bits.push("carrying " + hands.join(", "));
     if (p.slept) bits.push("slept: " + (d.buildings[p.slept]?.name || p.slept));

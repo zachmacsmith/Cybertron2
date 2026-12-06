@@ -15,7 +15,7 @@
     const mark = (x0, y0, w, h, v) => { for (let y = y0; y < y0 + h; y++) for (let x = x0; x < x0 + w; x++) if (x >= 0 && y >= 0 && x < W && y < H) occ[y * W + x] = v; };
     for (const [bid, b] of Object.entries(d.buildings)) {
       if (b.node !== nid || !G.placeOf[bid]) continue;
-      const p = G.placeOf[bid]; out.buildings[bid] = { x: p.x, y: p.y, w: p.w, h: p.h, b }; mark(p.x - 2, p.y - 3, p.w + 6, p.h + 4, 4);
+      const p = G.placeOf[bid]; out.buildings[bid] = { x: p.x, y: p.y, w: p.w, h: p.h, b, weir: p.weir }; if (!p.weir) mark(p.x - 2, p.y - 3, p.w + 6, p.h + 4, 4);
     }
     const free = (x, y, w, h) => { for (let yy = y - h; yy <= y; yy++) for (let xx = x; xx < x + w; xx++) { if (xx < 0 || yy < 0 || xx >= W || yy >= H || occ[yy * W + xx]) return false; } return true; };
     const spot = (i, R, near, rad, w, h) => {
@@ -32,11 +32,23 @@
       for (const role of heads) { const s = spot(i, hR, c0, 6 + Math.sqrt(heads.length) * 6, 9, 6); if (s) { pts.push([s[0], s[1], role]); mark(s[0], s[1] - 5, 9, 7, 6); } }
       out.herds.push({ id: hid, h, pts });
     }
+    const atWeir = {}, atSet = {}, setsIn = {};
+    for (const t of Object.values(d.things)) if (t.node === nid && t.set && !(t.set.weir && d.buildings[t.set.weir])) setsIn[t.parcel] = (setsIn[t.parcel] || 0) + 1;
+    const waterSpot = (i, k, pid) => {                                                          // set gear spread evenly along the parcel's water, banks in turn
+      const pts = []; for (const c of G.courses || []) c.line.forEach(([x, y], j) => { if (j % 3 === 0 && G.reg(x, y) === i) pts.push([x, y, c.half]); });
+      if (!pts.length) { for (const [x, y] of G.area[i] || []) if ((x + y) % 23 === 0) pts.push([x, y, 0]); }
+      if (!pts.length) return null;
+      const [x, y, h] = pts[Math.min(pts.length - 1, Math.floor((k + 0.5) * pts.length / (setsIn[pid] || 1)))], side = k % 2 ? -1 : 1;
+      return [x + side * h * 0.45, y]; };
     for (const [cid, t] of Object.entries(d.things)) {
       if (t.node !== nid || t.stretch != null) continue;
       if (t.in && !t.door) continue;                                                              // inside a house: not seen from outside
-      const i = N.pids.indexOf(t.parcel), Bd = t.door && out.buildings[t.door], tR = rng(hstr(cid));
-      let s = Bd ? [Bd.x + (Bd.w >> 1) + 3, Bd.y + Bd.h + 3] : i >= 0 ? spot(i, tR, null, 0, 7, 5) : null; if (!s) s = i >= 0 ? G.centre[i] : G.mid;
+      const i = N.pids.indexOf(t.parcel), Bd = t.door && out.buildings[t.door], tR = rng(hstr(cid)), Wr = t.set && t.set.weir && out.buildings[t.set.weir] && out.buildings[t.set.weir].weir;
+      if (t.set && !Wr) { const k = (atSet[t.parcel] = (atSet[t.parcel] || 0) + 1) - 1, wp = i >= 0 ? waterSpot(i, k, t.parcel) : null;     // set in its water (a presentation choice)
+        if (wp) { out.things.push({ id: cid, t, x: wp[0] | 0, y: wp[1] | 0 }); continue; } }
+      let s = Wr ? (() => { const k = (atWeir[t.set.weir] = (atWeir[t.set.weir] || 0) + 1) - 1, off = ((k % 7) - 3) * 3.2, row = 3 + 4 * Math.floor(k / 7);   // its weir's traps, along it, downstream
+          return [Wr.cx + Wr.nx * off + Wr.tx * row, Wr.cy + Wr.ny * off + Wr.ty * row]; })()
+        : Bd ? [Bd.x + (Bd.w >> 1) + 3, Bd.y + Bd.h + 3] : i >= 0 ? spot(i, tR, null, 0, 7, 5) : null; if (!s) s = i >= 0 ? G.centre[i] : G.mid;
       out.things.push({ id: cid, t, x: s[0] | 0, y: s[1] | 0 }); mark((s[0] | 0) - 3, (s[1] | 0) - 6, 9, 8, 6);
     }
     const acts = {}; for (const a of d.acts) if (a.node === nid) (acts[a.actor] = acts[a.actor] || []).push(a);

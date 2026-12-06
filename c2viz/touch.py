@@ -199,6 +199,21 @@ def published_folder() -> str:
     return _EX.FOLDER
 
 
+# ---------------------------------------------------------------------------------------------------- the water, gear and making (W-113)
+# the waters (D2-229: one stock per water body), the river's year (wild.river: flow, ice, the runs), monuments and their levels (a
+# weir in sections), processing lots (process.py: what hangs in a smokehouse), set gear (things.KINDS "set"), livelihoods
+from cybertron2.engine import buildings as _BL, process as _PC
+BUILDING_LEVELS = _BL.LEVELS                                                # 5 sound .. 0 ruined
+building_level, level_word, lots = _BL.level, _BL.level_word, _PC.lots
+from cybertron2.wild import water as _WW
+ice, water_type = _WW.ice, _WW.water_type                                   # a water or fen parcel's ice (open, edges, over) and its type
+
+
+def river_of(w) -> dict:
+    """The river's year at each place (wild.river: flow, ice, the runs passed, taken and turned), as the engine keeps it."""
+    return dict(((w.s.get("wild") or {}).get("river") or {}))
+
+
 def default_repo() -> str:
     from cybertron2.infra import publish as _P
     return _P.default_repo()
@@ -212,7 +227,8 @@ TOUCHPOINTS = {
                   (_EV, "smoky"), (_EV, "crop_high"), (_EV, "visibility"), (_FM, "soil_word"), (_FM, "head"), (_LF, "showing"), (_TH, "spot_of"),
                   (_TH, "at_node"), (_TH, "body_state"), (_TH, "rotting"), (_TH, "carcass_fresh"), (_TH, "KINDS"), (_RD, "position"), (_RD, "challenge"),
                   (_VB, "verb_units"), (_VB, "VERB"), (_JN, "checkpoint"), (_LY, "route"),
-                  (_CL, "on"), (_CL, "env"), (_CL, "region"), (_CL, "storms"), (_CL, "storm_coming"), (_CL, "frost"), (_CL, "state")],
+                  (_CL, "on"), (_CL, "env"), (_CL, "region"), (_CL, "storms"), (_CL, "storm_coming"), (_CL, "frost"), (_CL, "state"),
+                  (_BL, "LEVELS"), (_BL, "level"), (_BL, "level_word"), (_PC, "lots"), (_WW, "ice"), (_WW, "water_type")],
     "world": ["apply", "calendar", "cold", "units_for", "agents_acting", "present", "holders", "household_of", "homes"],
     "state": ["parcels", "buildings", "herds", "containers", "people", "nodes", "roads", "events", "acts", "log", "today"],
 }

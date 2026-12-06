@@ -427,7 +427,17 @@ natural cover, and which parcel it is; each place's site (the report). **What is
 road's cells (landgen.roads: hours by cover and slope, fords, least-cost paths, from the end it was routed from), which the
 generator does not save (engine_gaps G-32), checked against the parcels the world file says each road leaves by; rivers as lines
 down each river cell's flow (its accumulated flow). **Where the cells come from:** `--land`, beside the run, or beside the world
-file in cybertron2/specs by its name; cells whose parcels are not the run's are refused. A run does not yet carry them (G-33).
+file in cybertron2/specs by its name; cells holding fewer than half the run's parcels are refused. A run keeps its world's cells
+from its start (`land.npz`, `land.report.json`: engine/run.py keep_land, D2-208; carried by the exchange when published), so the
+land a run was played on is the land drawn. A world with no cells beside it has them remade by its generating script at the
+commit that made it (`python -m c2viz.land remake`); a world edited after it was generated may not match them exactly (below).
+
+**Each parcel is its own cells.** The cells' `place` layer names each cell's parcel. A world file edited after generation (a
+parcel resized, added, or its cover changed) can differ from its cells, so the parcels are fitted to the world file's sizes
+(ground.fit): a parcel with more cells than its size keeps those nearest its middle; one with fewer takes free cells beside its
+own and its neighbours', water parcels only on wet or river cells, dry ones only on dry; a parcel with no cells starts beside its
+neighbours. Each fitted parcel is listed (`land.fit`, and `c2viz.land check` prints them), never hidden. A cover changed after
+generation is not seen by the fit: the parcel is drawn with the world file's cover on cells the generator gave another.
 
 **Presentation choices:**
 - **Scale:** 4 px per cell. A cell is 150 m, so a 50 km window is a 1336 px map, and a larger window is a larger map.
@@ -437,9 +447,12 @@ file in cybertron2/specs by its name; cells whose parcels are not the run's are 
   pasture are hill; fen and saltmarsh are wet; sandy heath and moor are heath. Its colour comes from the terrain too
   (palette.js TERRAIN_TINT), and woods stand where the cover is forest.
 - **Shores** are open water's share between cells, broken by noise, at both scales.
-- **Places are drawn at the region's one scale (§9), much larger than their real few cells, at their real site.** A place
-  whose drawing would stand in open water is moved to the nearest ground that holds it, and its drawing pushes back any water
-  left under it.
+- **Places are drawn on their own cells, at the land's true scale.** Close up, a cell is 51 px (one size unit is 2600 px², so a
+  cell holds its size); each pixel belongs to the nearest cell point, the points jittered by the generator's own `jx`, `jy` and
+  broken by noise, so a parcel's edge follows its cells without their squares. On the region's map the place is drawn at the same
+  cells (4 px a cell), so the two scales are one land. Each pixel's ground (terrain, colour, wetness, wood) is its own cell's,
+  heights and wetness blended between cells. A place's rivers are the region's river lines through its cells, not drawn again.
+  A world with no cells (made by hand) is drawn as in §9, at the region's one scale.
 - **Roads** are a curve through their cells, from each end's exit of the place's drawing. Each day's stretch is marked where
   the generator's hours divide it.
 - **Close up, a place stands in the same ground**, sampled from the region's: its sea and lakes, terrain and colour, and its
@@ -564,3 +577,45 @@ Without the pack, or on an engine before it, nothing is read and nothing is draw
 - **The day as it happened:** the group is in the corn by night when it raided, or at the edge when it was turned back.
 - **Not drawn:** eels and voles (too small or under water). Each beast has two frames, head up and head down (grazing).
 
+
+## 16. Water, gear and making (D2-229 waters; wild.river; buildings.LEVELS; process.py lots; W-113)
+
+**What the engine holds:**
+- **Water bodies** (`s["waters"]`): a reach, lake or pond, its parcels and one resident fish stock (S/K) for the body.
+- **The river's year at each place** (`s["wild"]["river"][node]`): its flow (and the flow before), ice, and for each run (eel,
+  salmon) what passed, its band (thin to thick), what each gear took, and what a weir turned.
+- **Ice by parcel** (wild/water.py `ice`): open, at the edges, or over; and each water parcel's type (big river, stream, lake, pond).
+- **Buildings' level** (5 sound to 0 ruined, buildings.LEVELS) with its word; **monuments** (weir, cairn, standing stone, carved
+  post) with their tier; a **weir** in sections, each of its material, with or without a stone footing, at its own level, its gap
+  open or shut, and its crew.
+- **Gear set** in the land or the water (containers of kind `set`): snare, trap in water, gill net, set line; who set it, the crew,
+  the day, what it holds, and the weir it is set at.
+- **Lots** in making (process.py): what hangs or waits in a building (smoking, salting, drying), its process, item, weight, nights
+  and whether it is done; a store's goods by item.
+- **People's livelihood** (their own words for their work) and the day's tiredness (units).
+
+**What is read:** all of the above, a day at a time (extract `waters_day`, `building_day`, `thing_day`, `person_day`, `parcel_day`;
+SCHEMA.md version 4). Without waters, nothing is drawn of them.
+
+**Presentation choices:**
+- **Where a weir stands:** across the river where it runs through the weir's parcel, nearest the parcel's middle (the engine holds
+  the parcel, not the spot); with no river in the parcel, across its middle, east to west. Its length is the river's width and a
+  few pixels into each bank.
+- **A weir's look:** two courses of hurdles across the water, section by section in its material (timber, wattle, stone), a stone
+  footing grey on the downstream side, a stake through every third length; lengths gone by its level (a third at gappy, half at
+  failing, every other at ruined); its gap a break in the middle when open; white water below it. On the region's map, a hatch.
+- **Gear at a weir** stands along it on its downstream side, seven a row; other gear in the water is spread evenly along its
+  parcel's river, on the banks in turn, or over its water where there is no river. Each method has its own mark (a wicker trap with
+  a stake, a red-floated net between two stakes, a staked line, a snare); a trap that holds something shows a pale fish.
+- **The water's life:** rings of fish rising, as many as the body's stock (S/K × 5), more while a run passes; dark backs moving
+  upstream along the course while a run passes, more in a thick band; ice as a pale rim (edges) or a sheet (over); a spate's
+  brown tint when the flow is in flood.
+- **The wet and rough covers** (data.COVERS): a fen green with pools by its shallows, reeds between and willow by its willow stock;
+  a brine spring on a fen with brine; a saltmarsh's creeks and, by its salt, white crusts in summer; heath and moor in heather,
+  purple only in flower.
+- **Monuments** have their own small shapes (a cairn's stones, an upright stone, a carved post); a monument has no yard and is not
+  a house.
+- **Labels** say a weir's sections, gap and crew; a building's level word, lots, goods and vermin; a person's livelihood and
+  tiredness; a water parcel's body, fish and the river's year.
+
+**Not drawn:** the fish themselves under the surface (only rising and runs), a set line's hooks, the order of lots on a rack.

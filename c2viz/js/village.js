@@ -105,6 +105,7 @@
     const order = Object.keys(ever).sort((a, b) => ever[a].day - ever[b].day || (ever[b].w * ever[b].h) - (ever[a].w * ever[a].h) || (a < b ? -1 : 1));
     for (const bid of order) {
       const e = ever[bid]; let i = idx[e.b.parcel]; if (i == null) i = pids.findIndex((p) => ST.parcels[p].cover === "built"); if (i < 0) i = 0;
+      if (e.b.monument === "weir") { placeOf[bid] = X.weirPlace(P0, i); continue; }                // across its river (water.js)
       let [cx, cy] = centre[i]; const bR = rng(hstr(bid));
       if ((e.b.fittings || {})["water wheel"]) {                                                   // its site is the water (FITTINGS site: water)
         const wj = pids.findIndex((p, j) => ST.parcels[p].cover === "water" && (j === i || adj[i].has(j)));
