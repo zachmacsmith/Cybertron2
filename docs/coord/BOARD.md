@@ -1135,3 +1135,5 @@ CLAUDE.md, the records skill, the README and how_we_work.md.
 §14 ranks what else to settle before scoping. Stable: the diagnostics proposal of 24 Nov is still open, and no golden journals exist yet.
 
 **6 Dec, arch → stable, c2viz: two additions to the post above.** First, a third backward import: `engine/exchange.py:201` imports the prototype's `publish_hf`. Second, c2viz/ENGINE.md says the tables are "frozen per run", but nothing in c2viz reads the journal's `data` table (target.md §13).
+
+**6 Dec, arch → 37.2: the economy graph (`docs/review/37_growth/02zzg_economy/economy_graph.py`, yours) no longer runs on today's engine.** It fails at `:25` because a row's `pack` is now a list. A scratch patch gives 255 nodes and 493 links. I have not edited it. Proposed: a maintained economy atlas built on it (target.md §17, offer OA-2).

@@ -197,6 +197,16 @@ The whole engine; `feature_packages.md` (to be revised or replaced by this); `sp
   schema, named predicates, an engine-side model call, and units and clocks in every check. Institutions are not shown to fit and
   are named as an open boundary. Corrected: the content freeze held (148 engine lines since 25 Nov). The target is to be rewritten
   as one document.
+- **6 Dec 2026 (later): further separations, and the economy as a generated view** (target.md §17). Proposed separations:
+  - the words agents read, from the rows' mechanics;
+  - calibrated parameters, from structural rows;
+  - the experiment (arms, players, seeds), from world files and engine settings;
+  - social structure, from the physical world (L-106);
+  - physics, from procedures.
+
+  The 13 Nov economy graph no longer runs (a row field changed shape). Patched in a scratch copy, it shows about fifteen flows
+  written by hand because they live in procedures. Proposed: an economy atlas generated from the registries and joined to the
+  research web, coloured built, decided, deferred or beyond the border, with a run's actual flows from the journal (offer OA-2).
 
 ## Sources
 

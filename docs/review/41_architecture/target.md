@@ -658,6 +658,73 @@ rule holds until the next hand-over. Zach's words show this most often:
 "readers read the journal only"; §1 cites `verbs._technique` at its 24 Nov lines). It is rewritten as one current document before
 Zach is asked to approve it, with this history kept in the proposal.
 
+## 17. What else to separate, and the economy as a generated view (exploration, 6 Dec)
+
+Zach: "Are there any other things that would make sense to separate apart? How does the current economies of resources and tools
+and stuff work ... is there a good way to see the full flow of the economy etc? ... could there be some way to see what has been
+built so far and not etc?"
+
+**Other separations worth making** (beyond §13's satellites and §15's five parts):
+
+| Separate | From | Why | Today |
+|---|---|---|---|
+| **The words agents read** (labels, `does`, sign text, event lines, prompt lines) | the rows' mechanics | They are the stimulus. A change to them is an experiment change and should show as a diff of words alone. This is the instrument's version (§15 item 2, §16) made concrete. | words and numbers sit in the same row; 95 hand-written event lines in code |
+| **Calibrated parameters** (rates, yields, richness levers) | structural rows | They are what sweeps and calibration change. Each carries `decided` or `calibrate` (the spec's own rule) and its source. A calibration run then changes one file, not the rows. | mixed into rows and `PHYSICS`; levers such as `WATER_RICHNESS` in code |
+| **The experiment** (world, arms, players, seeds, switches) | the world file and the engine's settings | Settings such as `CORE.on` and `VW.on` mix engine versions with experimental arms. An arm should be a declared difference, not a different code path. | arms are world-file variants and settings flags |
+| **Social structure** (institutions, offices, standing relations) | the physical world | Zach, 12 Nov (L-106). This is §16's open boundary. | households are wired into `World.__init__` and claims |
+| **Physics in procedures** | the procedures | §15's rules. The economy graph below shows the cost of not doing it. | the night's meal loop, hens laying, the rack, decay |
+
+Considered and not recommended: moving the documents and records into their own repository. Sessions need them beside the code,
+and the records tool already keeps them as items.
+
+**How the economy works today** (rows counted on this branch at 2274d883; main's engine code is identical):
+- **Stocks**: 42 resource rows on parcels and areas, renewed by rules (`renewal.py`); the wild kinds are population stocks
+  (`wild/kinds.py`).
+- **Acts**: 161 techniques (54 make, 34 work, 25 gather, 25 build, 23 ways). Each names what it draws, what it gives, its inputs,
+  tools by tier, fittings, skill and units of work. How much it gives is a yield kind, switched in `verbs._technique`.
+- **Goods**: 96 items (weight, food, spoil, carry; tools and weapons by lists).
+- **Capital**: 18 fittings in buildings, with rooms and blueprints. Six process rows turn goods into others over nights in
+  containers (smoking, drying, retting).
+- **Losses and ends**: keeping and spoilage nightly; eating in the meal order; fuel for warmth; wear on tools and gear.
+- **Exchange**: offers and agreements made of legs, settled daily; goods carried over roads.
+
+**Seeing it.** Two tools exist, and neither shows what is built against what is planned:
+1. **The economy graph** (`docs/review/37_growth/02zzg_economy/economy_graph.py`, 13 Nov; Zach: "a visual way to see the entire
+   economy ... as a network so we can design it"). It reads the engine's tables into a network of goods, acts, fittings and
+   sources. **It no longer runs on today's engine**: a row's `pack` became a list, and the script fails on it (`economy_graph.py:25`).
+   Patched in a scratch copy, it gives 255 nodes and 493 links. It also shows two things that bear on the architecture:
+   - **About fifteen of its links are written by hand** (its `HAND` block, `:121-127`), plus four process nodes (hens laying,
+     the rack, decay, the beaver trap), because those flows live in procedures, not rows.
+   - On today's rows, 10 goods have no source and 19 have no use. Some of this is the script's age: it does not read the process
+     rows (smoked fish and dried fish "have no source"), nor gear's and containers' roles (nets, traps, barrels "have no use").
+     Some is real: the nets', traps' and containers' uses are written in code.
+2. **The research web** (`docs/review/37_growth/02zzj_economy_research/visual/`, "Flint to Fab", 15 Nov). It has 1,335
+   techniques, industries, goods and institutions, with 3,114 links. Zach called it "a map, not a plan" (02zzk_medieval_border.md).
+   Nothing in it is joined to the engine.
+
+**Proposed: an economy atlas, a reader generated from the registries** (§13 contract 4), in three layers on one web:
+
+| Layer | From | Generated? |
+|---|---|---|
+| **Built** | the registries: every row, plus every registered rule and act handler declaring its inputs and outputs | yes, entirely, once flows are rows or declared rules (no `HAND` block) |
+| **Decided, not built** | decisions cited by nothing (§16 item 4, the `decided:` trace); the deferrals (L items) and their threads | yes, from the records |
+| **Explored** | the research web, with the medieval border drawn | joined by one alias table (a research node to the rows that build it), kept as data and checked |
+
+Each research node is then coloured: built, decided, deferred, or beyond the border. Each engine row with no research node is
+shown too. A fourth view, **the economy as it ran**, is read from a run's journal: what was gathered, made, carried, eaten and lost,
+by whom, as flows over the days. That is the same graph weighted by a run.
+
+Under §16's CI, the atlas is built on every push, so it cannot silently break as the graph did. Its "no source" and "no use" lists
+become a check: a good nobody can make, or nothing uses, is a load-check warning unless it is marked. This is the acceptance test's
+"documented" (§13) applied to the economy.
+
+Cost (estimate, unverified):
+- about 1 builder-day for a maintained graph reader that reads the process rows too, with the `HAND` block kept and marked as debt;
+- about 1 to 2 days for the alias table and the joined page;
+- the run view, about 1 day, from the journal's change log.
+
+The `HAND` block disappears only as flows become rows or declared rules, which is the architecture's own work.
+
 ## 9. Open questions for Zach
 
 1. **The shape (QA-1).** Is the target right: one registry form, three layers, the lifecycle with promotion at the second user, folders
@@ -690,4 +757,4 @@ Zach is asked to approve it, with this history kept in the proposal.
 - The interface rebuild's registry is now on main (`engine/iface.py`, with a load-time `check`). It is the nearest model of the
   registry form and should be read in full before step 1 is briefed; §13 and §14 read only its outline.
 
-*Current as of 6 Dec 2026 (e135dde4): §13 to §16 added; to be rewritten as one document.*
+*Current as of 6 Dec 2026 (e135dde4): §13 to §17 added; to be rewritten as one document.*
