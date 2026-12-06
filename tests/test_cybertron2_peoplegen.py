@@ -1,4 +1,4 @@
-"""The backward people build as a world's people stage (W-107; generation_redesign.md §6): the forward build unchanged, the
+"""The backward people build as a world's people stage (WV-2; generation_redesign.md §6): the forward build unchanged, the
 backward one opt-in, its present met, its tree consistent, written in generate.py's form, and the pipeline around it (landgen,
 livelihoods.fill, the engine) running on it."""
 import copy
@@ -35,7 +35,7 @@ def h(x):
 @pytest.mark.parametrize("name,seed,want", [("hamlet.yaml", 1, "51aa163ca9313055"), ("hamlet.yaml", 3, "85516b41677ef679"),
                                             ("two_valleys.yaml", 1, "f84ce3a3345c6980"), ("valley.yaml", 2, "f05f613dad49db61")])
 def test_the_forward_build_writes_what_it_wrote_before_the_split(name, seed, want):
-    """Hashes taken on main before generate.build was split (W-107): the split changes no world."""
+    """Hashes taken on main before generate.build was split (WV-2): the split changes no world."""
     assert h(GEN.build(base(name), seed)) == want
 
 

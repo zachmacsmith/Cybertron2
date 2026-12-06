@@ -1,4 +1,4 @@
-*The code moved to `cybertron2/peoplegen/` (23 Nov, W-107), bridged into world generation as `population: {build: backward}` (generation_redesign.md §6). This report and its results stay here.*
+*The code moved to `cybertron2/peoplegen/` (23 Nov, WV-2), bridged into world generation as `population: {build: backward}` (generation_redesign.md §6). This report and its results stay here.*
 
 # Prototype: the past built backward to a pinned present
 

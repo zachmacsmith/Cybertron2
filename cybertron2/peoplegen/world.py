@@ -1,4 +1,4 @@
-"""The backward build as a world's people stage (generation_redesign.md §6; W-107).
+"""The backward build as a world's people stage (generation_redesign.md §6; WV-2).
 
 A world that sets `population: {build: backward}` is given its people here instead of by the forward simulation. Everything else
 about writing them into the world (kin, memories, a feud, debts, friendships, crafts, tools, models, aims, beds and stores) is
@@ -33,7 +33,7 @@ from .genealogy import Build
 from .keyed import pick, u
 from .write import history
 
-FORMS = {"couple_children": 0.7, "couple_old": 0.1, "three_generations": 0.2}   # the default mix (W-107, a default taken)
+FORMS = {"couple_children": 0.7, "couple_old": 0.1, "three_generations": 0.2}   # the default mix (WV-2, a default taken)
 SPAN = 80                                                                         # years (Q-45 asks 80 or 200; a default taken)
 
 

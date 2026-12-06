@@ -200,7 +200,7 @@ def kin(T, a, b, deep=True) -> str | None:
 # ---------------------------------------------------------------------- the spec
 def build(base: dict, seed: int, tries=600) -> dict:
     """The world's people: the family tree, then the world written from it. A world with `population: {build: backward}` has its
-    present pinned (or drawn) and its past built backward to fit it (cybertron2/peoplegen; generation_redesign.md §6, W-107); every
+    present pinned (or drawn) and its past built backward to fit it (cybertron2/peoplegen; generation_redesign.md §6, WV-2); every
     other world simulates its tree forward and fits it to the bounds, as before."""
     if (base.get("population") or {}).get("build") == "backward":
         from cybertron2.peoplegen import world as PW

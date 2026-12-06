@@ -1,4 +1,4 @@
-"""The backward people build (generation_redesign.md §4.3, §4.5, §6; W-39b prototype, W-107 bridge): a world's present population
+"""The backward people build (generation_redesign.md §4.3, §4.5, §6; W-39b prototype, WV-2 bridge): a world's present population
 pinned (a list or a mix of household forms), its past built backward to fit it as a graph of keyed decisions, weighted by a forward
 demographic model, repaired by conflict-directed backjumping and never rejected.
 

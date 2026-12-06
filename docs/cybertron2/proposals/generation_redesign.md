@@ -350,7 +350,7 @@ range); that is calibration, not design risk.
    households, sized to their ground.
 7. **Split write.py by stage;** pins on rivers, fords and roads by name.
 
-## 6. The bridge: the backward build as an opt-in people stage (W-107, 23 Nov)
+## 6. The bridge: the backward build as an opt-in people stage (WV-2, 23 Nov)
 
 Zach, 23 Nov: "Scope this and then implement on your own branch." This is built before Q-45 is decided (README step 3a). It
 stays opt-in and off main until he says otherwise; the spec's "the tree is simulated forward" (seeded populations, D4-21's
@@ -503,7 +503,7 @@ fitted to people; capacity is tunable through a holistic richness, not one lever
   - **Also fixed:** unrecorded children could live long without marrying.
   - **What it exposed:** ancestors marry only once, so adults die four years too old (L-108).
 
-- **23 Nov 2026:** §6 added, the bridge's scope (W-107), at Zach's request ("Scope this and then implement on your own branch").
+- **23 Nov 2026:** §6 added, the bridge's scope (WV-2), at Zach's request ("Scope this and then implement on your own branch").
   It is to be built before Q-45 is decided, opt-in, on branch `w107-people-backward`.
 
 ## Sources
