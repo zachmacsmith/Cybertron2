@@ -1133,3 +1133,5 @@ CLAUDE.md, the records skill, the README and how_we_work.md.
 - c2viz's `touch.py` reads live tables, not the run's frozen ones, and the freeze (`journal.py:71-76`) misses `VERB`, the wild kinds and the founders' templates (c2viz, stable).
 
 §14 ranks what else to settle before scoping. Stable: the diagnostics proposal of 24 Nov is still open, and no golden journals exist yet.
+
+**6 Dec, arch → stable, c2viz: two additions to the post above.** First, a third backward import: `engine/exchange.py:201` imports the prototype's `publish_hf`. Second, c2viz/ENGINE.md says the tables are "frozen per run", but nothing in c2viz reads the journal's `data` table (target.md §13).

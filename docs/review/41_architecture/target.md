@@ -339,12 +339,12 @@ population seeder, the visualiser etc? What are these and how should they fit in
 |---|---|---|---|
 | **Before: builders** (make a world file) | the land generator: a world file with gaps to a complete one | `landgen/` | 4,167 |
 | | the society with a past (family trees from founding couples) | `engine/generate.py` | 466 |
-| | livelihoods' pin and fill, and the founders' seeded lines (filled at the world build, `livelihoods.py:469`, `:486`) | `engine/livelihoods.py`, `engine/founders.py` | 529, 2,103 |
+| | livelihoods' pin and fill, with the founders' seeded lines inside the fill (`livelihoods.py:469`, `:486`); run by a maker (`make_eelmouth.py:86`), not by the generator | `engine/livelihoods.py`, `engine/founders.py` | 529, 2,103 |
 | | the makers (Eelmouth, the probes) and variants (one village cut from a region, empty roads) | `specs/make_*.py`, `engine/variants.py` | part of 4,274; 68 |
 | **Beside: analyses** (read a world, predict) | the capacity model (people supported, buffers, the labour share); the gate check | `capacity/`, `engine/capacity.py`; `landgen/gate_check.py`, `gates.py` | 2,559; |
 | **During: players** (answer a prompt) | the models through `infra/llm.py`; the livelihood bots; a person at the keyboard | `infra/`, `engine/bots_livelihood.py`, `engine/api.py` | 765, 793, 189 |
-| **After: readers** (read the journal) | views and the chronicle; c2viz (the drawn world, the timeline, the site, publishing); publishing to the dataset | `engine/views.py`, `chronicle.py`; `c2viz/`; `infra/publish.py`, `publish_hf.py` | 231, 149; about 1,300 Python and the js |
-| **None** | the first prototype: the round-loop engine of October, still `python -m cybertron2`, still tested | `cybertron2/*.py` | 2,148 |
+| **After: readers** (read the journal) | views and the chronicle; c2viz (the drawn world, the timeline, the site, publishing); publishing to the dataset | `engine/views.py`, `chronicle.py`; `c2viz/`; `infra/publish.py`, `publish_hf.py` | 231, 149; about 2,700 Python and the js |
+| **None** | the first prototype: the round-loop engine of October, still `python -m cybertron2`, still tested; three of its top-level modules are still used (`world_checks.py` by a maker, `fuel_budget.py` by a test, `publish_hf.py` by `engine/exchange.py:201`) | `cybertron2/*.py` | 2,148 in all |
 
 Branching (`engine/branch.py`) is not a satellite: it is the core's replay (§3).
 
@@ -352,8 +352,9 @@ Branching (`engine/branch.py`) is not a satellite: it is the core's replay (§3)
 - `wild/` is engine code outside `engine/` (the engine imports it 146 times). It is a feature, not a satellite.
 - Builders, players and readers sit inside `engine/` (generate, founders, livelihoods' fill, bots, api, views, chronicle, variants:
   about 4,500 lines).
-- Two dependencies run backwards: the day loop's module imports the capacity model (`run.py:813`, the day-0 baseline) and the gate
-  check (`run.py:847`). The engine depends on its analyses.
+- Three dependencies run backwards: the day loop's module imports the capacity model (`run.py:813`, the day-0 baseline) and the
+  gate check (`run.py:847`), and the exchange imports the prototype's publisher (`exchange.py:201`). The engine depends on its
+  analyses.
 - The capacity model is half sound. It calls the engine's own functions where they exist (`yields.dist`, the renewal rules;
   `outcomes.py`, "one description of what an act can give, used two ways", is the right pattern). Where they do not exist it
   copies: eating "as night._eat" (`capacity/model.py:5`), and rows read by name (`cover == "field"`, `t == "hunt"`,
@@ -362,8 +363,9 @@ Branching (`engine/branch.py`) is not a satellite: it is the core's replay (§3)
   engine. It is a confound if a bot arm is read beside model arms as "a competent person", since it sees more.
 - c2viz has the right shape already: `touch.py` is the one file through which it touches the engine, and its `check()` lists any
   name the engine no longer has. But it reads the **live** tables, while a run freezes its tables in the journal
-  (`journal.py:71-76`). An old run is drawn with today's rows. The freeze covers only `data.py`'s and `signs.py`'s module tables;
-  `VERB`, the wild kinds, livelihoods and the founders' templates are not frozen.
+  (`journal.py:71-76`). c2viz/ENGINE.md says the tables are "frozen per run", but nothing in c2viz reads the journal's `data`
+  table, so an old run is drawn with today's rows. The freeze takes the upper-case tables of `data.py` and `signs.py` (91 of them);
+  `VERB`, the wild kinds (`wild/kinds.py`), livelihoods and the founders' templates are not among them.
 
 **How they fit: four contracts, one direction.** Satellites depend on the engine's registries and journal; the engine never imports
 a satellite.
@@ -373,8 +375,9 @@ a satellite.
    livelihoods, the founders' lines, a maker's pins. O-4's backward family-tree build is one such stage. Two things follow:
    - "a generated world carries the physical world entire" (how_a_day_runs.md §4, collapsing) becomes a property the load check
      tests on the pipeline's output;
-   - the founders' lines and the livelihood fill move from the world build into the pipeline, so the world file holds what people
-     start with and the gate check can read it. The cost: a template change means rebuilding worlds, not only restarting them.
+   - the livelihood fill (with the founders' lines) becomes a stage every world passes, not a call only makers make. Today a
+     generated world gets livelihoods only for pinned households (build_gaps G68). Its output stays in the world file, where the
+     gate check already reads it (`gate_check.py:38`).
 2. **Analyses read a world file and the registries, and call the mechanisms' own functions; they hold no physics.** Where the
    engine's behaviour is inline in a procedure (the eating order in the night), the fix is the promotion already queued (draws from
    ordered sources, §5), after which the capacity model calls it. A test compares its prediction with a bot run on a reference world,
@@ -403,7 +406,7 @@ dependency still points from the satellite to the registry.
   gates), `players/` (the llm adapter, bots, api) and `runner/`. Readers join `c2viz/`.
 - Moved when touched, as the feature folders are (§8 step 6).
 
-This changes map.md's layer totals: the generator's 18 mechanisms and the bots' 2 leave the feature layer, which leaves about 18
+This also changes §3's and §6's placing of the founders and the bots: they are builders and players, not engine features. And it changes map.md's layer totals: the generator's 18 mechanisms and the bots' 2 leave the feature layer, which leaves about 18
 there. That sharpens map.md §2's point: the features' specifics live inside the mechanisms. It also answers half of question 5
 below: the generator keeps its catalogue by name, outside the engine.
 
@@ -454,12 +457,13 @@ Ranked by whether it changes the scope or the estimate.
 11. **The first prototype** (`cybertron2/*.py`). Retire it to a tag, as Cybertron 1 was, unless something still uses it.
 
 **Already held, not open:** keyed randomness. Every draw in `engine/` and `wild/` goes through `w.rng(key...)` (`world.py:396-398`:
-97 calls, none from a shared stream), so adding a feature does not shift another's draws. What remains is noticing's one sequence per
+97 calls, none from a shared stream), keyed by purpose, day and entity (`"wild-set", w.d, cid`), so adding a feature does not shift
+another's draws. Within one key, draws are taken in sequence; that is each feature's own business. What remains is noticing's one sequence per
 person per day (feature_packages Q4), which is already in the signs promotion.
 
 **Out of this thread:** the grid, coupling the weather, the units basis. They are world design, not architecture.
 
-**Evidence for §12 since 24 Nov:** 103 of 161 techniques have no `does` (Q-112). A required doc field failing the load check would
+**Evidence for §12 since 24 Nov:** §12 is the deferred "wiki of the world's rules, generated from the development process" (L-129) made concrete. 103 of 161 techniques have no `does` (Q-112). A required doc field failing the load check would
 have caught every one of them.
 
 **Phase 0 has not landed.** There is no diagnostics table in the journal (`journal.py`, `TABLES`), there are no golden journals or

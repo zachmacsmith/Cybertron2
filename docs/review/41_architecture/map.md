@@ -88,6 +88,6 @@ Two things follow for the guard (proposal step 5):
 - A row-by-row check of the placements. Each will be checked when its migration step is briefed.
 - The estimate (step 4). It needs the map's counts set against today's engine: 36,293 lines in `engine/`, plus `wild/` and
   `landgen/` (7,917).
-- The w109-interface branch's registry, which is not on `origin`; it is the nearest existing model of the registry form.
+- The interface rebuild's registry, on main since 24 Nov (`engine/iface.py`); it is the nearest existing model of the registry form.
 
 *Current as of 24 Nov 2026 (82f8b92c).*
