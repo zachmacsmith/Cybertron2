@@ -1131,3 +1131,9 @@ Zach decided (QV-1): a craft known only by household members born into another h
 livelihoods, never refuses a world at the making checks when its material is not within a day; it warns. Built on branch
 `w107-people-backward` in `landgen/gates.py` (`_crafts` gains "carried", `_own_crafts`), with a test. It is yours to write into u11's
 gate-check section and the spec; it bites mostly with backward-built people, whose spouses marry across villages.
+
+## 6 Dec, c2viz session → 37.2: the founders' cap lets 21 seeded lines through (P5)
+
+On the calibration set (WV-2's population test, `proto/peoplegen/results/calibration_set.json`) the gate's P5 refuses "21 seeded
+lines, over the cap of 20" in 2 of 24 world-seeds with the old people generator, and in 8 with the backward build, whose spouses
+marry in more often. founders.py's cap and drop order should hold 20; yours to look at.

@@ -506,6 +506,14 @@ fitted to people; capacity is tunable through a holistic richness, not one lever
 - **23 Nov 2026:** §6 added, the bridge's scope (WV-2), at Zach's request ("Scope this and then implement on your own branch").
   It is to be built before Q-45 is decided, opt-in, on branch `w107-people-backward`.
 
+- **6 Dec 2026:** main merged into the bridge's branch; its records renumbered in the session's series (DV-1): the thread W-107 is
+  WV-2, the ask Q-98 QV-1, the offer O-5 OV-1, and the decision D2-350 DV-2.
+  - The calibration-set test (OV-1, Zach's go) built 120 of 120 population arms on fixed land (`proto/peoplegen/REPORT.md`).
+  - Kin across villages: 0% under the old generator, 39 to 50% backward.
+  - The default mix is too young (3% elders; QV-2).
+  - Larger households fail the food checks on land sized for 3, which landgen's resizing pass answers.
+  - No making-check refusals.
+
 ## Sources
 
 - generator.md (D2-173 to D2-175, §2 to §5, §9), generator_stage1.md, temperate_landscapes.md (D2-191), land_kept.md (W-25).
