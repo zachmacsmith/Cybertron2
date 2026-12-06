@@ -1,13 +1,13 @@
 ---
 id: Q-92
 kind: ask
-state: open
-updated: "2026-11-23"
+state: closed
+updated: "2026-12-06"
 ---
 
 # W-102's four defaults taken while fixing the prompt's shapes, never… (Q-92)
 
-*open · 37.2*
+*closed, by default (provisional) · 37.2*
 
 ## The question
 

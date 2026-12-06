@@ -1,13 +1,13 @@
 ---
 id: Q-88
 kind: ask
-state: open
-updated: "2026-11-23"
+state: closed
+updated: "2026-12-06"
 ---
 
 # Whether a chore that yields a trivial amount (Q-88)
 
-*open · 37.2*
+*closed, by default (provisional) · 37.2*
 
 ## The question
 

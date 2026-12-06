@@ -1,13 +1,13 @@
 ---
 id: Q-93
 kind: ask
-state: open
-updated: "2026-11-24"
+state: closed
+updated: "2026-12-06"
 ---
 
 # The livelihood lines' defaults taken (Q-93)
 
-*open · 37.2*
+*closed, by default (provisional) · 37.2*
 
 ## The question
 

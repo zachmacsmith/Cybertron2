@@ -1,13 +1,13 @@
 ---
 id: Q-87
 kind: ask
-state: open
-updated: "2026-11-23"
+state: closed
+updated: "2026-12-06"
 ---
 
 # Whether the passing-on seeded line for heads and parents (Q-87)
 
-*open · 37.2*
+*closed, by default (provisional) · 37.2*
 
 ## The question
 

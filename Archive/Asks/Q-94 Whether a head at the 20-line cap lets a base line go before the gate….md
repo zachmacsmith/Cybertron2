@@ -1,13 +1,13 @@
 ---
 id: Q-94
 kind: ask
-state: open
-updated: "2026-11-24"
+state: closed
+updated: "2026-12-06"
 ---
 
 # Whether a head at the 20-line cap lets a base line go before the gate… (Q-94)
 
-*open · 37.2*
+*closed, by default (provisional) · 37.2*
 
 ## The question
 

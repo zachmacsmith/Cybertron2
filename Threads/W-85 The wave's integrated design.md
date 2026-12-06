@@ -81,7 +81,7 @@ started
 - under it: [[L-172 Limestone and lime|Limestone and lime (L-172)]] (open)
 - under it: [[L-177 AB prompt replay|A/B prompt replay (L-177)]] (open)
 - under it: [[Q-86 Fresh food on the keeping curve|Fresh food on the keeping curve (Q-86)]] (closed)
-- under it: [[Q-92 W-102's four defaults taken while fixing the prompt's shapes, never…|W-102's four defaults taken while fixing the prompt's shapes, never… (Q-92)]] (open)
+- under it: [[Q-92 W-102's four defaults taken while fixing the prompt's shapes, never…|W-102's four defaults taken while fixing the prompt's shapes, never… (Q-92)]] (closed)
 - under it: [[W-97 Build stage 1, the basis in code|Build stage 1, the basis in code (W-97)]] (done)
 - under it: [[W-98 Build stage 2, taking and making|Build stage 2, taking and making (W-98)]] (done)
 - under it: [[W-99 Build stage 3, keeping, stores and the household book|Build stage 3, keeping, stores and the household book (W-99)]] (done)

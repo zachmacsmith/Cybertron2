@@ -24,6 +24,10 @@ done 24 Nov: merged 0a679adc: every built livelihood's founders' lines read from
 
 ## Mentioned by
 - [[D2-345 Zach's go for stage 5|Zach's go for stage 5 (D2-345)]]
+- [[Q-88 Whether a chore that yields a trivial amount|Whether a chore that yields a trivial amount (Q-88)]]
+- [[Q-94 Whether a head at the 20-line cap lets a base line go before the gate…|Whether a head at the 20-line cap lets a base line go before the gate… (Q-94)]]
+- [[Q-95 Whether a capable second-living trader gets the capable trader lines|Whether a capable second-living trader gets the capable trader lines (Q-95)]]
+- [[Q-96 Whether the drop step for a second living should cut its lines only…|Whether the drop step for a second living should cut its lines only… (Q-96)]]
 - [[W-73 Fishing, hunting and their materials developed together|Fishing, hunting and their materials developed together (W-73)]]
 - [[W-77 Design wave part 1, the physical basis|Design wave part 1, the physical basis (W-77)]]
 - [[W-78 Design wave part 4, the people|Design wave part 4, the people (W-78)]]

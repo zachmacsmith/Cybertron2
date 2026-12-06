@@ -22,7 +22,7 @@ started
 - parent: [[W-73 Fishing, hunting and their materials developed together|Fishing, hunting and their materials developed together (W-73)]]
 - under it: [[D2-357 D2-306 as meant|D2-306 as meant (D2-357)]] (live)
 - under it: [[L-153 Clearing a plot at a time|Clearing a plot at a time (L-153)]] (open)
-- under it: [[Q-97 Hollinford without leather|Hollinford without leather (Q-97)]] (open)
+- under it: [[Q-97 Hollinford without leather|Hollinford without leather (Q-97)]] (closed)
 
 
 ## Mentioned by

@@ -1,13 +1,13 @@
 ---
 id: Q-97
 kind: ask
-state: open
-updated: "2026-11-24"
+state: closed
+updated: "2026-12-06"
 ---
 
 # Hollinford without leather (Q-97)
 
-*open · 37.2*
+*closed, by default (provisional) · 37.2*
 
 ## The question
 
