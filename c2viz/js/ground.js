@@ -29,7 +29,14 @@
     let B = BASE.get(V); if (B) return B;
     const M = model(V), Lg = layers(V), nx = Lg.nx, ny = Lg.ny, W = nx * PX, H = ny * PX, N = W * H, n1 = noise(M.seed ^ 11);
     // per pixel: the cell under it (nearest, its edge broken by noise so shores and woods are not squares), and heights bilinear
-    const cellAt = new Int32Array(N), hm = new Float32Array(N), wm = new Uint8Array(N);
+    const cellAt = new Int32Array(N), hm = new Float32Array(N), wm = new Uint8Array(N), sh = new Float32Array(N);
+    // the relief's light as the generator's own picture has it (landgen/picture.py): each cell's slope across and down, in metres a
+    // cell, times 0.08, within 0.7 to 1.3; lit from the north-west. Read from the cells, at their grain, at both scales
+    const SH = (V.land.colours || {}).shade || { per_m: 0.08, lo: 0.7, hi: 1.3 }, Sc = new Float32Array(nx * ny);
+    const hAt = (r, c) => Lg.h[Math.max(0, Math.min(ny - 1, r)) * nx + Math.max(0, Math.min(nx - 1, c))] / 10;
+    for (let r = 0; r < ny; r++) for (let c = 0; c < nx; c++) {
+      const gx = (hAt(r, c + 1) - hAt(r, c - 1)) / (c > 0 && c < nx - 1 ? 2 : 1), gy = (hAt(r + 1, c) - hAt(r - 1, c)) / (r > 0 && r < ny - 1 ? 2 : 1);
+      Sc[r * nx + c] = Math.max(SH.lo, Math.min(SH.hi, 1 + (gx + gy) * SH.per_m)); }
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
       const jx = (n1(x / 9, y / 9, 2) - 0.5) * PX * 1.1, jy = (n1(x / 9 + 5, y / 9, 2) - 0.5) * PX * 1.1;
       const c = Math.max(0, Math.min(nx - 1, Math.floor((x + jx) / PX))), r = Math.max(0, Math.min(ny - 1, Math.floor((y + jy) / PX)));
@@ -37,10 +44,11 @@
       const fx = x / PX - 0.5, fy = y / PX - 0.5, c0 = Math.max(0, Math.min(nx - 2, Math.floor(fx))), r0 = Math.max(0, Math.min(ny - 2, Math.floor(fy))), tx = Math.max(0, Math.min(1, fx - c0)), ty = Math.max(0, Math.min(1, fy - r0));
       const H0 = Lg.h[r0 * nx + c0], H1 = Lg.h[r0 * nx + c0 + 1], H2 = Lg.h[(r0 + 1) * nx + c0], H3 = Lg.h[(r0 + 1) * nx + c0 + 1];
       hm[y * W + x] = (H0 * (1 - tx) * (1 - ty) + H1 * tx * (1 - ty) + H2 * (1 - tx) * ty + H3 * tx * ty) / 10;
+      const k00 = r0 * nx + c0; sh[y * W + x] = Sc[k00] * (1 - tx) * (1 - ty) + Sc[k00 + 1] * tx * (1 - ty) + Sc[k00 + nx] * (1 - tx) * ty + Sc[k00 + nx + 1] * tx * ty;
       const w_ = (k) => (Lg.water[k] & 3) ? 1 : 0, ws = w_(r0 * nx + c0) * (1 - tx) * (1 - ty) + w_(r0 * nx + c0 + 1) * tx * (1 - ty) + w_((r0 + 1) * nx + c0) * (1 - tx) * ty + w_((r0 + 1) * nx + c0 + 1) * tx * ty;
       wm[y * W + x] = ws + (n1(x / 6 + 3, y / 6, 2) - 0.5) * 0.5 > 0.5 ? 1 : 0;             // open water: its share between cells, a shore not a lattice
     }
-    B = { Lg, W, H, N, cellAt, hm, wm, n1 }; BASE.set(V, B); return B;
+    B = { Lg, W, H, N, cellAt, hm, wm, sh, Sc, n1 }; BASE.set(V, B); return B;
   }
   // places at their sites; one whose drawing would stand in open water is moved to the nearest ground that holds it
   const GPOS = new WeakMap();
@@ -82,14 +90,15 @@
     return { dir, cells: pts, from: d };
   }
   function groundPlan(V) {
-    const M = model(V), ST = V.static, LD = V.land, { Lg, W, H, N, cellAt, hm, wm, n1 } = groundBase(V), { pos, G, nids, f, rad } = groundPos(V);
+    const M = model(V), ST = V.static, LD = V.land, { Lg, W, H, N, cellAt, hm, wm, sh, n1 } = groundBase(V), { pos, G, nids, f, rad } = groundPos(V);
     const nx = Lg.nx, ny = Lg.ny, nA = noise(M.seed ^ 31), nW = noise(M.seed ^ 2), waterAt = (i) => wm[i];
     // the fields the painter reads: height (E), forest (F), wet (Wt), the wild land's kind, terrace level (0 open water), tint, woods
     const E = new Float32Array(N), F = new Float32Array(N), Wt = new Float32Array(N), kind = new Uint8Array(N), level = new Int8Array(N), tint = new Uint32Array(N), wood = new Uint8Array(N);
     const tree = new Uint8Array(N), temp = new Float32Array(N), hex = (h) => parseInt(h.slice(1), 16);
-    const tints = Lg.terrains.map((t) => hex(TERRAIN_TINT[t] || "#7cb444")), kinds = Lg.terrains.map((t) => TERRAIN_KIND[t] ?? 0);
+    const LC = LD.colours || {}, rgbN = (a) => (a[0] << 16) | (a[1] << 8) | a[2];                   // the generator's picture's colours, else c2viz's
+    const tints = Lg.terrains.map((t) => (LC.terrain || {})[t] ? rgbN(LC.terrain[t]) : hex(TERRAIN_TINT[t] || "#7cb444")), kinds = Lg.terrains.map((t) => TERRAIN_KIND[t] ?? 0);
     // each ecosystem (newer cells, D2-191): its colour, its look, its trees; else the terrain's
-    const eTint = Lg.ecos.map((e) => ECO_TINT[e] ? hex(ECO_TINT[e]) : null), eKind = Lg.ecos.map((e) => ECO_KIND[e]), eTree = Lg.ecos.map((e) => (ECO_TREE[e] || []).map((k) => TREES.indexOf(k)));
+    const eTint = Lg.ecos.map((e) => (LC.eco || {})[e] ? rgbN(LC.eco[e]) : ECO_TINT[e] ? hex(ECO_TINT[e]) : null), eKind = Lg.ecos.map((e) => ECO_KIND[e]), eTree = Lg.ecos.map((e) => (ECO_TREE[e] || []).map((k) => TREES.indexOf(k)));
     const coverIx = (name) => Lg.covers.indexOf(name), FOREST = coverIx("forest"), HEATH = coverIx("heath"), DEEP = Lg.terrains.indexOf("deep forest"), nT = noise(M.seed ^ 13);
     const DENSE = [0.92, 0.72, 0.92, 1.01];                                                       // a wood's edge thinner, its core unbroken
     for (let i = 0; i < N; i++) {
@@ -101,7 +110,8 @@
       const k0 = ec ? (eKind[ec] ?? 0) : (cv === HEATH && kinds[t] === 0) ? 4 : kinds[t];
       kind[i] = k0 === 0 && cv !== FOREST && hm[i] > 650 ? 2 : k0;                                    // bare tops only well up
       tint[i] = (ec && eTint[ec] != null) ? eTint[ec] : tints[t];
-      if (band === 3) tint[i] = ((tint[i] >> 16 & 255) * 0.85 << 16) | ((tint[i] >> 8 & 255) * 0.85 << 8) | ((tint[i] & 255) * 0.85);   // a wood's core, darker
+      const bk = band === 3 ? ((LC.band || {})["3"] ?? 0.85) : band === 2 ? ((LC.band || {})["2"] ?? 1) : 1;   // deeper in a wood, darker (the generator's)
+      if (bk !== 1) tint[i] = ((tint[i] >> 16 & 255) * bk << 16) | ((tint[i] >> 8 & 255) * bk << 8) | ((tint[i] & 255) * bk);
       wood[i] = cv === FOREST && nW(x / 14, y / 14, 3) < DENSE[band] ? 1 : 0;
       if (wood[i] && ec && eTree[ec].length) tree[i] = eTree[ec][Math.floor(nT(x / 6, y / 6, 2) * eTree[ec].length * 0.999)];
       level[i] = waterAt(i) ? 0 : levelOf(E[i]);
@@ -149,7 +159,7 @@
         const lo = b[k] ?? 0, hi = b[k + 1] ?? (pts.length - 1), mid = pts[Math.round((lo + hi) / 2)] || pts[0]; let bi = 0, bd = 1e18;
         way.forEach((q, j) => { const d2 = (q[0] - mid[0]) ** 2 + (q[1] - mid[1]) ** 2; if (d2 < bd) { bd = d2; bi = j; } }); return bi; });
     }
-    return { W, H, pos, f, G, nids, A: [], feats: [], E, F, Wt, kind, level, cellNode, cellPar, rivers, rad, tint, tintW: 0.7, paths, sidx, wood, tree, temp, snowy: (i, cal) => snowLies(temp[i], cal), ground: true, PX };
+    return { W, H, pos, f, G, nids, A: [], feats: [], E, F, Wt, kind, level, cellNode, cellPar, rivers, rad, tint, tintW: 0.7, shade: sh, paths, sidx, wood, tree, temp, snowy: (i, cal) => snowLies(temp[i], cal), ground: true, PX };
   }
   Object.assign(X, { onCells, scaleOf, groundBase, groundSpots, groundPos, groundOut, groundPlan, groundLayers: layers, GROUND_PX: PX });
 })(C2X);

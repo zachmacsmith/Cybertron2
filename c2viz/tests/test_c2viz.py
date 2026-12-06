@@ -70,6 +70,11 @@ def test_a_generated_world_is_drawn_from_its_ground_truth(tmp_path):
     assert set(land["sites"]) == set(w.s["nodes"]) and land["rivers"]
     assert schema.validate({"meta": {k: 0 for k in schema.META}, "tables": {}, "static": {k: 0 for k in schema.STATIC}, "days": [],
                             "land": land}) == []
+    assert set(land["colours"]["eco"]) and land["colours"]["shade"]["per_m"] > 0     # the generator's own picture's colours and light
+    from c2viz import model as MD                                                  # an unrun world is drawn too (`--world`)
+    (tmp_path / "w.yaml").write_text(yaml.safe_dump({**world, "agents": world.get("agents") or {}}))
+    viz = json.loads(MD.build_world(tmp_path / "w.yaml", out=tmp_path / "viz.json").read_text())
+    assert schema.validate(viz) == [] and viz["land"]["parcels"]
 
 
 def test_the_site_builds_a_run_in_parts_the_same_as_whole(short_run):

@@ -70,8 +70,11 @@ def load_spec(path) -> dict:
 
 
 def fresh_world(spec) -> _World:
-    """A world as its file makes it, before its first day: nobody has acted."""
-    return _World(spec)
+    """A world as its file makes it, before its first day: nobody has acted (its day's ledger blank, as run.py starts a day)."""
+    from cybertron2.engine.run import blank_today
+    w = _World(spec)
+    w.s.setdefault("today", blank_today())
+    return w
 
 
 # ---------------------------------------------------------------------------------------------------- what the engine computes
@@ -242,6 +245,17 @@ def check(state: dict | None = None) -> list:
     if _LGR is not None:                                                    # the generator's road rule and grid
         missing += [f"landgen.{m.__name__.rsplit('.', 1)[-1]}.{f}" for m, fs in ((_LGR, ("fords", "hours_grid", "dijkstra", "path_to")),
                                                                              (_LGF, ("Grid",)), (_LGV, ("DEFAULTS",))) for f in fs if not hasattr(m, f)]
+        from cybertron2.landgen import ecology as _EC, picture as _PI                 # the generator's picture's colours
+        missing += [f"landgen.{n}" for n, ok in (("ecology.ECOSYSTEMS", hasattr(_EC, "ECOSYSTEMS")), ("picture.COLOURS", hasattr(_PI, "COLOURS"))) if not ok]
     if state is not None:
         missing += [f"World.s[{k!r}]" for k in TOUCHPOINTS["state"] if k not in state and k != "today"]
     return missing
+
+
+# ---------------------------------------------------------------------------------------------------- the generator's own colours
+def land_colours() -> dict:
+    """The generator's picture of its land (landgen/picture.py, ecology.ECOSYSTEMS): each ecosystem's and terrain's colour, so the
+    map's ground is the land as its maker draws it, not c2viz's own palette."""
+    from cybertron2.landgen import ecology as _EC, picture as _PI
+    return {"eco": {k: list(v[2]) for k, v in _EC.ECOSYSTEMS.items()}, "terrain": {k: list(v) for k, v in _PI.COLOURS.items()},
+            "shade": {"per_m": 0.08, "lo": 0.7, "hi": 1.3}, "band": {"2": 0.85, "3": 0.7}}

@@ -68,6 +68,7 @@ Only for a world made by the landscape generator (cybertron2/landgen), from its 
 - `parcels {pid: [cell index]}`: each parcel's own cells (north-up, row by row), fitted to the world's sizes (ground.fit: a parcel
   with too many keeps those nearest its middle, one with too few takes free cells beside it and its neighbours, water on wet cells,
   land on dry);
+- `colours {eco, terrain, shade {per_m, lo, hi}, band}`: the generator's own picture's colours and light (landgen/picture.py);
 - `fit {pid: {cells, size, added, dropped}}`: only the parcels the fit changed, so a world edited after it was generated shows it.
 
 Where the cells are found: the run's own `land.npz` (engine/run.py keep_land, D2-208), `--land`, or beside the world file under

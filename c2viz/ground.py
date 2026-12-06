@@ -337,6 +337,7 @@ def pack(run, spec, roads, given=None) -> dict | None:
             **({"eco": _b64(extra["eco"], "u1"), "ecos": extra["ecos"]} if "eco" in extra else {}),
             **({"band": _b64(extra["band"], "u1")} if "band" in extra else {}),            # a wood's depth: 1 edge, 2 interior, 3 core
         },
+        "colours": E.land_colours(),                                         # the generator's own picture's colours and shading
         "sites": sites, "kinds": {k: v.get("kind") for k, v in (report.get("nodes") or {}).items()},
         "rivers": rivers, "roads": roads, "roads_check": rcheck,
     }

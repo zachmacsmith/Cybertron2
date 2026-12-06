@@ -443,6 +443,14 @@ generation is not seen by the fit: the parcel is drawn with the world file's cov
 - **Scale:** 4 px per cell. A cell is 150 m, so a 50 km window is a 1336 px map, and a larger window is a larger map.
 - **North is up.** The generator's y is northing.
 - **Heights** become the renderer's terraces at 700 m per unit of height, a step about every 105 m.
+- **Light and colour are the generator's own picture's** (landgen/picture.py, ecology.ECOSYSTEMS; carried in `land.colours`, read
+  through touch.land_colours): each cell's ecosystem colour (its terrain's in older cells), darker deeper in a wood (×0.85
+  interior, ×0.7 core), and each cell's slope lighting it from the north-west, 1 + 0.08 per metre of rise a cell, within 0.7 to
+  1.3, blended between cells. The light falls on everything on the ground, parcels and trees too; trees take 45% of their wood's
+  colour. So the region's map shows the same land, relief and woods as the generator's picture (compared on eight generated
+  worlds, 6 Dec, W-113). Close up, where a cell is 51 px, the light is softened to 40% and the wild ground carries swards and
+  bushes from noise, and parcels take 40% of their cell's colour; the cells hold nothing finer than 150 m, so this grain is the
+  drawing's, not the land's.
 - **The wild land's look** comes from its terrain: rock is mountain, with mountain also above about 440 m; hills and upland
   pasture are hill; fen and saltmarsh are wet; sandy heath and moor are heath. Its colour comes from the terrain too
   (palette.js TERRAIN_TINT), and woods stand where the cover is forest.
@@ -458,7 +466,7 @@ generation is not seen by the fit: the parcel is drawn with the world file's cov
 - **Close up, a place stands in the same ground**, sampled from the region's: its sea and lakes, terrain and colour, and its
   shores broken at that scale.
 
-- **Ecosystems** (newer cells, D2-191): each cell's ecosystem sets its colour (palette.js ECO_TINT), its look (vocab.js ECO_KIND:
+- **Ecosystems** (newer cells, D2-191): each cell's ecosystem sets its colour (the generator's, above; palette.js ECO_TINT only for cells packed before it), its look (vocab.js ECO_KIND:
   heath and moor, bog, fen, reedbed and saltmarsh wet, bare rock, hill pasture) and its wood's trees (ECO_TREE: oak-ash, beech,
   alder carr as willow, birch and pine, upland oak); a wood's depth thins its edge and darkens its core. Older cells fall back to
   the terrain.

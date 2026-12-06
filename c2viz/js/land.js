@@ -49,22 +49,30 @@
       if (!p && l > 0 && RL) {                                                                       // the region's wild land by its kind
         const k = RL.kind[i], moor = n >= 0 && M.nodes[nids[n]].biome === "moor";
         if (k === 2) { P.put(x, y, v > 0.66 ? "#aaa59a" : v < 0.33 ? "#8a857a" : "#9a958a"); if (n3(x * 1.7, y * 1.7, 1) > 0.82) P.put(x, y, "#c4c0b4"); }
-        else if (k === 1) { P.mix(x, y, moor ? "#8a7068" : "#8e9a58", moor ? 0.45 : 0.4); if (n3(x * 1.5, y * 1.5, 1) > 0.9) P.put(x, y, "#b8b4aa"); }
+        else if (k === 1) { if (RL.ground) P.put(x, y, RL.tint[i]); else P.mix(x, y, moor ? "#8a7068" : "#8e9a58", moor ? 0.45 : 0.4); if (n3(x * 1.5, y * 1.5, 1) > 0.9) P.put(x, y, "#b8b4aa"); }
         else if (k === 4) { P.put(x, y, RL.tint[i]); if (v > 0.62) P.light(x, y, .07); else if (v < 0.36) P.dark(x, y, .08);   // heath and moor
           const hv = n3(x * 1.3 + 4, y * 1.3, 1); if (hv > 0.78) P.put(x, y, flowering ? "#8a5a7a" : "#6e5a48"); else if (hv < 0.12) P.put(x, y, "#6e7a3a"); }
-        else if (k === 3) { P.put(x, y, RL.tint[i]); P.mix(x, y, "#6a8a5a", 0.45); const pv = n3(x / 12 + 3, y / 12, 2); if (pv > 0.7) P.put(x, y, pv > 0.76 ? "#4e7e94" : "#5a8aa0"); else if (pv > 0.64 && n3(x * 2, y * 2, 1) > 0.5) P.put(x, y, PAL.reed); }
+        else if (k === 3) { P.put(x, y, RL.tint[i]); if (!RL.ground) P.mix(x, y, "#6a8a5a", 0.45); const pv = n3(x / 12 + 3, y / 12, 2); if (pv > 0.7) P.put(x, y, pv > 0.76 ? "#4e7e94" : "#5a8aa0"); else if (pv > 0.64 && n3(x * 2, y * 2, 1) > 0.5) P.put(x, y, PAL.reed); }
+        else if (RL.ground) { P.put(x, y, RL.tint[i]); if (v > 0.62) P.light(x, y, .07); else if (v < 0.36) P.dark(x, y, .07);   // its own colour
+          if (n3(x * 1.6 + 2, y * 1.6, 1) > 0.8) P.dark(x, y, 0.1); else if (n3(x * 1.6, y * 1.6 + 2, 1) > 0.82) P.light(x, y, 0.08);   // a grain of tussock
+}
         else { P.put(x, y, RL.tint[i]); if (v > 0.62) P.light(x, y, .06); else if (v < 0.36) P.dark(x, y, .06);
           const tg = [null, ["#8cc04c", "#9cd05a", "#7cb042"], ["#7cb444", "#8cc452", "#6ca43a"], ["#6ca63c", "#7cb64a", "#5c9632"], ["#8a9a52", "#9aaa5e", "#7a8a48"]][Math.min(4, l)];
           if (tg) { P.put(x, y, tg[v > 0.62 ? 1 : v < 0.36 ? 2 : 0]); P.mix(x, y, RL.tint[i], RL.tintW ?? 0.3); } if (moor && !RL.ground) P.mix(x, y, flowering ? "#8a6a7a" : "#7e6e52", 0.3);
           if (n3(x / 5 + 1, y / 5, 2) > 0.7) P.dark(x, y, 0.06); }
       }
-      else if (!p && l > 0) { P.dark(x, y, 0.13 + 0.06 * (n2(x / 20, y / 20) > .5)); if (!small && n3(x * 1.9, y * 1.9, 1) > 0.8) P.dark(x, y, .16); }
-      else if (p && l > 0) { if (c === "meadow") P.light(x, y, .07); else if (c === "pasture") P.light(x, y, .03);
+      if (!p && l > 0 && RL && RL.ground && !small && RL.kind[i] !== 2 && RL.kind[i] !== 3) {          // close up, a generated world's wild
+        const m = n3(x / 16 + 11, y / 16, 3); if (m > 0.6) P.dark(x, y, (m - 0.6) * 0.35); else if (m < 0.35) P.light(x, y, (0.35 - m) * 0.3);   // ground: swards,
+        const b = n3(x / 4 + 23, y / 4 + 7, 2), bt = RL.kind[i] === 0 ? 0.83 : 0.87;                 // and bushes, fewer on the hill (a presentation
+        if (b > bt) P.mix(x, y, b > bt + 0.05 ? "#4e6a34" : "#66803e", 0.75); }                      // choice: the cells hold no grain finer than 150 m)
+      if (!p && l > 0 && !RL) { P.dark(x, y, 0.13 + 0.06 * (n2(x / 20, y / 20) > .5)); if (!small && n3(x * 1.9, y * 1.9, 1) > 0.8) P.dark(x, y, .16); }
+      else if (p && l > 0) { if (RL && RL.ground && RL.shade && c !== "built") P.mix(x, y, RL.tint[i], 0.4);   // a generated world: in its cell's own colour
+        if (c === "meadow") P.light(x, y, .07); else if (c === "pasture") P.light(x, y, .03);
         else if (c === "built") { P.mix(x, y, PAL.ground[0], 0.16); if (n2(x / 6 + 3, y / 6, 2) > 0.62) P.mix(x, y, PAL.ground[(x + y) & 1], 0.55); } }
     }
     if (RL) for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {                              // the relief's light from the north-west
-      const i = y * W + x; if (LV[i] <= 0) continue; const s = (RL.E[i - W - 1] - RL.E[i + W + 1]) * 3;
-      if (s > 0) P.light(x, y, Math.min(0.2, s)); else P.dark(x, y, Math.min(0.32, -s));
+      const i = y * W + x; if (LV[i] <= 0) continue;
+      if (!RL.shade) { const s = (RL.E[i - W - 1] - RL.E[i + W + 1]) * 3; if (s > 0) P.light(x, y, Math.min(0.2, s)); else P.dark(x, y, Math.min(0.32, -s)); }
       const sn = RL.snowy ? RL.snowy(i, season) : RL.kind[i] === 2 && (season === "winter" || (season !== "summer" && RL.E[i] > 0.93));
       if (sn && cellPar[i] < 0) P.mix(x, y, PAL.snow[0], RL.snowy ? 0.7 : RL.E[i] > 0.93 ? 0.85 : 0.6);
     }
@@ -140,6 +148,8 @@
       if (snow) for (const [x, y] of land) if (snowAt(y * W + x)) P.mix(x, y, PAL.snow[(x + y) % 3 === 0 ? 1 : 0], n3(x / 4 + 7, y / 4) > 0.3 ? 0.82 : 0.55);
     }
     if (snow) for (let i = 0; i < W * H; i++) if (cellPar[i] < 0 && LV[i] > 0 && snowAt(i)) { const x = i % W, y = (i / W) | 0; P.mix(x, y, PAL.snow[(x + y) % 3 === 0 ? 1 : 0], n3(x / 4 + 7, y / 4) > 0.3 ? 0.8 : 0.5); }
+    // a generated world: its cells' own light over everything on the ground, its parcels too (landgen/picture.py's shading)
+    if (RL && RL.shade) for (let i = 0; i < W * H; i++) if (LV[i] > 0) P.scale(i % W, (i / W) | 0, RL.shade[i]);
     // the wild country's trees, by each place's character
     const wildStep = small ? 2 : 4;
     for (let gy = 0; gy < H; gy += wildStep) for (let gx = 0; gx < W; gx += wildStep) {
@@ -152,7 +162,7 @@
       if (n2(x / z, y / z, 3) < 1 - wild) { if (!small && B === BIOMES.moor && flowering && R() < 0.15) { P.put(x, y, "#8a5a7a"); P.put(x + 1, y, "#9a6a8a"); } continue; }
       trees.push([x, y, small ? 1 : (R() < 0.6 ? 2 : 3), B.trees[(R() * B.trees.length) | 0] || "oak"]);
     }
-    return { LV, area, trees, marks, season, snow, lv, at, parcelOf, wet, face };
+    return { LV, area, trees, marks, season, snow, lv, at, parcelOf, wet, face, shade: RL && RL.shade, tint: RL && RL.ground && RL.shade ? RL.tint : null };
   }
   // a field: strips along its length; the sown share in the crop's colours by stage, the reaped share as stubble with stooks, the
   // rest dug or lying fallow; ditches or terraces for the works done; hoof-marks where a herd trampled it lately
@@ -297,7 +307,10 @@
     for (const [x, y, r, kind] of trees) {
       const i = ctx.at(x, y); if (i < 0 || occ[i] || ctx.LV[i] <= 0) continue;
       let ok = true; for (let k = -1; k <= 1; k++) { const j = ctx.at(x + k, y + 2); if (j >= 0 && (occ[j] >= 3 || ctx.LV[j] <= 0)) ok = false; }
-      if (ok) tree(P, x, y, r, R, kind, ctx.season);
+      if (!ok) continue;
+      const k = ctx.shade ? ctx.shade[i] : 1;                                                     // a tree in its slope's light, as the ground
+      const tn = ctx.tint ? ctx.tint[i] : null;                                                   // a generated world: the wood's own colour in its leaves
+      tree(k === 1 && tn == null ? P : Object.assign({}, P, { put: (a, b, c) => { P.put(a, b, c); if (tn != null) P.mix(a, b, tn, 0.45); P.scale(a, b, k); } }), x, y, r, R, kind, ctx.season);
     }
   }
   Object.assign(X, { snowLies, paintLand, paintField, weatherField, weatherOver, skyOver, cloud, drawTrees });
