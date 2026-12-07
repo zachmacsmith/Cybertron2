@@ -873,6 +873,24 @@ needed from where it stood, and the chokepoint made that safe to replay but not 
 Each is a boundary with two or more users, so each meets contracts.md's rule. They are not abstractions for their own sake. Wrapping
 everything behind interfaces would be the opposite failure (D2-354). Inside a feature, its own code stays plain.
 
+**The rule underneath: information hiding** (Zach, 7 Dec: "things can only interact with other private registries or things
+through the declared public interfaces like herd.move. This seems like pretty basic software engineering practice??"). Yes, it is the
+oldest rule in the field: a module hides its data and its decisions behind an interface (Parnas, 1972). It did not hold here for
+four reasons, and the fix has to answer each:
+1. **One state dict, by design.** The journal, checkpoints and replay want all state in one serialisable dict (D4-34), and every
+   module can reach it. Keep it as one dict physically. Make ownership logical: each feature owns its keys and record kinds; others
+   write them only through its primitives and read them through its declared public fields or queries.
+2. **Python enforces nothing.** A leading underscore is a convention. Enforce instead with the checks of contracts.md §5: a test
+   that finds a feature's tables touched outside the feature, and a counter of generic `set` calls that may only fall.
+3. **The easy path was generic.** `set` took any field, and registries were extended by editing another module's table at import
+   (`data.py:129-133`). Other features add rows only through a registry's registration call. The kernel's goods primitives
+   (`transfer`, `create`, `destroy`) stay public to everyone, since moving goods is everyone's business.
+4. **No one owned the boundaries, and nothing checked them.** Sessions built to their briefs at speed (§16). The guard runs in CI
+   (QA-9), not in anyone's memory.
+
+The public interface is a set of meaningful operations (`herd.move`, `herd.lose`, `building.damage`), not a getter and setter per
+field. A setter per field would hide nothing.
+
 **Order.** The player port is the cheapest (one function, about a day, byte-identical with the stored replays) and helps OA-1. Owned
 records come with each feature's registry and manifest (contracts.md §3), field by field, behind the counter. Memory comes with the
 signs design (W-103) and L-106, since it changes what people are shown.
