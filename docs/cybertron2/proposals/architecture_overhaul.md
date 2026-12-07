@@ -1,6 +1,6 @@
 # The engine's architecture overhauled: general mechanisms over typed rows, with systems owning only their own specifics
 
-**Status:** discussion, accepted in part: DA-1, DA-2 (6 Dec 2026; opened 24 Nov 2026), opened at Zach's ask. Builds on `feature_packages.md` (16 Nov, ready for a decision, not
+**Status:** discussion, accepted in part: DA-1, DA-2, DA-5 (6 and 7 Dec 2026; opened 24 Nov 2026), opened at Zach's ask. Builds on `feature_packages.md` (16 Nov, ready for a decision, not
 built). Nothing decided beyond the decisions it cites.
 **Owner:** to be assigned (a new session takes it; 37.2 hands over). **Thread:** W-112 (priority thread b), with the patterns
 survey W-110 under it.
