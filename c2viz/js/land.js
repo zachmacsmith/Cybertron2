@@ -24,7 +24,7 @@
       const reed = small ? 0.6 : 1.8, rr = c.half + reed, e = Math.ceil(rr);
       for (const [lx, ly] of c.line) for (let dy = -e; dy <= e; dy++) for (let dx = -e; dx <= e; dx++) {
         const x = Math.round(lx + dx), y = Math.round(ly + dy), i = at(x, y); if (i < 0 || (c.n != null && cellNode[i] !== c.n)) continue;
-        const p = parcelOf(i); if (p && !(c.pids || [c.pid]).includes(p) && STOPS.has(cov(p))) continue;
+        const p = parcelOf(i); if (!c.real && p && !(c.pids || [c.pid]).includes(p) && STOPS.has(cov(p))) continue;   // a generated world's river runs on: the parcels end at its banks
         const dd = Math.hypot(x - lx, y - ly); if (dd <= c.half) wet[i] = 1; else if (dd <= rr && !wet[i]) wet[i] = 2;
       }
     }

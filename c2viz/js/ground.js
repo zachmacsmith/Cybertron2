@@ -139,7 +139,7 @@
     }
     // roads: their own cells (the generator's rule, recovered by c2viz/ground.py), from where each end's village roads reach the
     // edge of its drawing (roadOut: the same point close up) on along the cells
-    const paths = {}, sidx = {};
+    const paths = {}, sidx = {}, HG = X.groundHeights(V, W, H, 1 / PX, -0.5, 1 / PX, -0.5, 1);   // the heights, for the roads and the light
     const toW = (n, x, y) => [pos[n][0] + (x - G[n].mid[0]) * f, pos[n][1] + (y - G[n].mid[1]) * f];
     for (const [rid, r] of Object.entries(ST.roads)) {
       const lr = (LD.roads || {})[rid]; if (!lr || !(r.a in G) || !(r.b in G)) continue;
@@ -147,13 +147,45 @@
       const A0 = toW(r.a, oa.edge[0], oa.edge[1]), B0 = toW(r.b, ob.edge[0], ob.edge[1]);
       const out = (p) => Math.hypot(p[0] - pos[r.a][0], p[1] - pos[r.a][1]) > (oa.from || rad(r.a)) * 1.08 && Math.hypot(p[0] - pos[r.b][0], p[1] - pos[r.b][1]) > (ob.from || rad(r.b)) * 1.08;
       const keep = pts.map((p, k) => [p, k]).filter(([p]) => out(p));
-      const way = splinePath([A0, ...keep.map(([p]) => p), B0]); paths[rid] = way;
+      const way = contourWay(V, Lg, W, H, splinePath([A0, ...keep.map(([p]) => p), B0])); paths[rid] = way;
       const b = lr.stretches || [];
       sidx[rid] = Array.from({ length: (r.stretches && r.stretches.length) || 1 }, (_, k) => {
         const lo = b[k] ?? 0, hi = b[k + 1] ?? (pts.length - 1), mid = pts[Math.round((lo + hi) / 2)] || pts[0]; let bi = 0, bd = 1e18;
         way.forEach((q, j) => { const d2 = (q[0] - mid[0]) ** 2 + (q[1] - mid[1]) ** 2; if (d2 < bd) { bd = d2; bi = j; } }); return bi; });
     }
-    return { W, H, pos, f, G, nids, A: [], feats: [], E, F, Wt, kind, level, cellNode, cellPar, rivers, rad, tint, tintW: 0.7, light: X.groundLight(V, W, H, 1 / PX, -0.5, 1 / PX, -0.5), gw, gwords: Lg.eco ? Lg.ecos : Lg.terrains, paths, sidx, wood, tree, temp, snowy: (i, cal) => snowLies(temp[i], cal), ground: true, PX };
+    return { W, H, pos, f, G, nids, A: [], feats: [], E, F, Wt, kind, level, cellNode, cellPar, rivers, rad, tint, tintW: 0.7, light: X.lightFrom(HG, W, H), gw, gwords: Lg.eco ? Lg.ecos : Lg.terrains, paths, sidx, wood, tree, temp, snowy: (i, cal) => snowLies(temp[i], cal), ground: true, PX };
+  }
+  // a road's way on the region's map: the generator's road keeps to its cells (150 m apart, so straight runs and corners), and
+  // the drawing finds its own way within three cells of that line, on the land's rises (no wave under 200 m), climbing dearly (the square of its grade over 2%), off the
+  // line a little dearly, over water dearly (so it fords where the generator does): it bends with the lie of the land, the way a
+  // road would, and never leaves the generator's route. A presentation choice (the cells hold the route, not its line within them).
+  const NEAR = 12, GRADE_R = 0.02;                                                              // px either side (3 cells); the grade that doubles a step
+  function contourWay(V, Lg, W, H, way) {
+    if (way.length < 3) return way;
+    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const [x, y] of way) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
+    x0 = Math.max(0, Math.floor(x0) - NEAR - 1); y0 = Math.max(0, Math.floor(y0) - NEAR - 1); x1 = Math.min(W - 1, Math.ceil(x1) + NEAR + 1); y1 = Math.min(H - 1, Math.ceil(y1) + NEAR + 1);
+    const bw = x1 - x0 + 1, bh = y1 - y0 + 1, off = new Float32Array(bw * bh).fill(1e9);
+    for (let k = 0; k < way.length; k += 2) { const [wx, wy] = way[k];                               // how far each pixel is from the line
+      for (let dy = -NEAR; dy <= NEAR; dy++) for (let dx = -NEAR; dx <= NEAR; dx++) { const x = Math.round(wx) + dx, y = Math.round(wy) + dy; if (x < x0 || y < y0 || x > x1 || y > y1) continue;
+        const d = Math.hypot(x - wx, y - wy), i = (y - y0) * bw + x - x0; if (d < off[i]) off[i] = d; } }
+    const HG = X.groundHeights(V, bw, bh, 1 / PX, x0 / PX - 0.5, 1 / PX, y0 / PX - 0.5, 0, 200), hh = (i) => HG.h[i];   // its rises, not each knoll
+    const wet = (i) => { const r = Math.max(0, Math.min(Lg.ny - 1, Math.floor(((i / bw) | 0) + y0) / PX | 0)), c = Math.max(0, Math.min(Lg.nx - 1, ((i % bw) + x0) / PX | 0)); return Lg.water[r * Lg.nx + c] & 3 ? 4 : 1; };
+    const at = ([x, y]) => (Math.round(y) - y0) * bw + Math.round(x) - x0, src = at(way[0]), dst = at(way[way.length - 1]);
+    const dist = new Float64Array(bw * bh).fill(Infinity), prev = new Int32Array(bw * bh).fill(-1), heap = [];
+    const push = (k, v) => { heap.push([k, v]); let i = heap.length - 1; while (i) { const p = (i - 1) >> 1; if (heap[p][0] <= heap[i][0]) break; [heap[p], heap[i]] = [heap[i], heap[p]]; i = p; } };
+    const pop = () => { const top = heap[0], last = heap.pop(); if (heap.length) { heap[0] = last; let i = 0; for (;;) { const l = 2 * i + 1, r = l + 1; let m = i;
+      if (l < heap.length && heap[l][0] < heap[m][0]) m = l; if (r < heap.length && heap[r][0] < heap[m][0]) m = r; if (m === i) break; [heap[m], heap[i]] = [heap[i], heap[m]]; i = m; } } return top; };
+    if (!(off[src] <= NEAR && off[dst] <= NEAR)) return way;
+    dist[src] = 0; push(0, src);
+    while (heap.length) { const [d, i] = pop(); if (d > dist[i]) continue; if (i === dst) break; const x = i % bw, y = (i / bw) | 0;
+      for (const [dx, dy, l] of [[1, 0, 1], [-1, 0, 1], [0, 1, 1], [0, -1, 1], [1, 1, 1.4142], [1, -1, 1.4142], [-1, 1, 1.4142], [-1, -1, 1.4142]]) {
+        const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= bw || yy >= bh) continue; const j = yy * bw + xx; if (off[j] > NEAR) continue;
+        const g = (hh(j) - hh(i)) / (l * HG.step), q = off[j] / NEAR;
+        const nd = d + l * (1 + Math.min(30, (g * g) / (GRADE_R * GRADE_R))) * (1 + 0.35 * q * q) * wet(j); if (nd < dist[j]) { dist[j] = nd; prev[j] = i; push(nd, j); } } }
+    if (!isFinite(dist[dst])) return way;
+    const cells = [dst]; while (prev[cells[cells.length - 1]] >= 0) cells.push(prev[cells[cells.length - 1]]); cells.reverse();
+    const pts = [way[0]]; for (let k = 4; k < cells.length - 4; k += 4) pts.push([cells[k] % bw + x0, ((cells[k] / bw) | 0) + y0]);   // every fourth pixel,
+    pts.push(way[way.length - 1]); return splinePath(pts);                                         // drawn as a curve through them
   }
   Object.assign(X, { onCells, scaleOf, groundBase, groundSpots, groundPos, groundOut, groundPlan, groundLayers: layers, GROUND_PX: PX });
 })(C2X);

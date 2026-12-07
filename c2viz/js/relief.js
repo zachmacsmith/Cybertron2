@@ -29,29 +29,39 @@
   const WAVES = [600, 200, 70, 24, 8];
   const K = 6, CAP = 0.22;                       // the light: 6 × the slope (the generator's 12, at half strength), within ±0.22
 
-  // the light of a W × H drawing whose pixel (x, y) stands at cell (ax·x + bx, ay·y + by) (cell centres on whole numbers, rows
-  // north-up): signed, 0 flat, + lit, − shaded; `strength` scales it (close up 0.65: a hillside spans hundreds of pixels there)
-  function groundLight(V, W, H, ax, bx, ay, by, strength = 1) {
+  // the ground's height in metres over a W × H grid whose point (x, y) stands at cell (ax·x + bx, ay·y + by) (cell centres on whole
+  // numbers, rows north-up), with `pad` points more on every side: the cells' heights joined smoothly and the roughness this grid's
+  // step can show (none shorter than `minWave` m: a road's way follows the land's broader lie, not each knoll). Returns { h, step } (h row by row over (W + 2·pad) × (H + 2·pad); step: metres between points)
+  function groundHeights(V, W, H, ax, bx, ay, by, pad = 0, minWave = 0) {
     const Lg = X.groundLayers(V), nx = Lg.nx, ny = Lg.ny, cellM = Lg.km * 1000, step = cellM * ax;
     const words = Lg.eco ? Lg.ecos : Lg.terrains, wl = Lg.eco || Lg.terrain, amp = words.map((w) => ROUGH[w] ?? 2.5);
     const Ac = new Float32Array(nx * ny); for (let k = 0; k < nx * ny; k++) Ac[k] = (Lg.water[k] & 3) ? 0 : amp[wl[k]];
     const hc = (r, c) => Lg.h[(r < 0 ? 0 : r >= ny ? ny - 1 : r) * nx + (c < 0 ? 0 : c >= nx ? nx - 1 : c)] / 10;
     const cr = (p0, p1, p2, p3, t) => p1 + 0.5 * t * (p2 - p0 + t * (2 * p0 - 5 * p1 + 4 * p2 - p3 + t * (3 * (p1 - p2) + p3 - p0)));
-    const pn = perlin(X.model(V).seed ^ 0x5eed), oct = WAVES.filter((l) => l >= 2.5 * step).map((l, k) => [l, Math.pow(l / 600, 1.3), k * 37.1]);
-    const W2 = W + 2, Hh = new Float32Array(W2 * (H + 2));
-    for (let y = -1; y <= H; y++) {
+    const pn = perlin(X.model(V).seed ^ 0x5eed), oct = WAVES.filter((l) => l >= 2.5 * step && l >= minWave).map((l, k) => [l, Math.pow(l / 600, 1.3), k * 37.1]);
+    const W2 = W + 2 * pad, Hh = new Float32Array(W2 * (H + 2 * pad));
+    for (let y = -pad; y < H + pad; y++) {
       const fy = ay * y + by, r1 = Math.floor(fy), ty = fy - r1, r0 = Math.max(0, Math.min(ny - 2, r1)), uy = Math.max(0, Math.min(1, fy - r0)), ym = fy * cellM;
-      for (let x = -1; x <= W; x++) {
+      for (let x = -pad; x < W + pad; x++) {
         const fx = ax * x + bx, c1 = Math.floor(fx), tx = fx - c1;
         const row = (r) => cr(hc(r, c1 - 1), hc(r, c1), hc(r, c1 + 1), hc(r, c1 + 2), tx);
         let h = cr(row(r1 - 1), row(r1), row(r1 + 1), row(r1 + 2), ty);
         const c0 = Math.max(0, Math.min(nx - 2, c1)), ux = Math.max(0, Math.min(1, fx - c0)), k = r0 * nx + c0;
         const A = Ac[k] * (1 - ux) * (1 - uy) + Ac[k + 1] * ux * (1 - uy) + Ac[k + nx] * (1 - ux) * uy + Ac[k + nx + 1] * ux * uy;
         if (A > 0) { const xm = fx * cellM; for (const [l, a, o] of oct) h += A * a * 1.4 * pn(xm / l + o, ym / l + o); }
-        Hh[(y + 1) * W2 + x + 1] = h;
+        Hh[(y + pad) * W2 + x + pad] = h;
       }
     }
-    const L = new Float32Array(W * H);
+    return { h: Hh, step };
+  }
+  // the light of a W × H drawing whose pixel (x, y) stands at cell (ax·x + bx, ay·y + by): signed, 0 flat, + lit, − shaded;
+  // `strength` scales it (close up 0.65: a hillside spans hundreds of pixels there)
+  function groundLight(V, W, H, ax, bx, ay, by, strength = 1) {
+    return lightFrom(groundHeights(V, W, H, ax, bx, ay, by, 1), W, H, strength);
+  }
+  // the same from heights already found, with a pad of 1
+  function lightFrom({ h: Hh, step }, W, H, strength = 1) {
+    const W2 = W + 2, L = new Float32Array(W * H);
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
       const j = (y + 1) * W2 + x + 1, sx = (Hh[j + 1] - Hh[j - 1]) / (2 * step), sy = (Hh[j + W2] - Hh[j - W2]) / (2 * step);
       const v = (sx + sy) * K * strength, c = CAP * strength; L[y * W + x] = v > c ? c : v < -c ? -c : v;
@@ -99,5 +109,5 @@
     const gc = S.eve ? GOLD_PM : GOLD_AM, B = P.buf, keep = (1 - g) * (1 - w), b = [0, 1, 2].map((j) => (gc[j] * g) * (1 - w) + NOONW[j] * w);
     for (let i = 0; i < B.length; i++) { const x = B[i]; B[i] = ch(x, 16, keep, b[0]) | ch(x, 8, keep, b[1]) | ch(x, 0, keep, b[2]); }
   }
-  Object.assign(X, { groundLight, DETAIL_OF, perlin, sunAt, dayLight, dayGrade });
+  Object.assign(X, { groundHeights, groundLight, lightFrom, DETAIL_OF, perlin, sunAt, dayLight, dayGrade });
 })(C2X);

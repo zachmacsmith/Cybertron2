@@ -89,6 +89,13 @@ along the water, rising rings by S/K, the covers' looks), and the contract in `c
   holds no hour within a day). Lighting from the sun's true quarter would turn hills to hollows on a north-up picture, so the offer
   was the light's character instead (O-9); Zach: "Do the time-of-day light in the day view". Built: low warm sun strong on slopes
   at either end of the day, flat and white at noon, by season and weather (ENGINE.md §11; js/relief.js, day.js, node.js, core.js).
+- **7 Dec 2026 (later):** Zach: "why are the roads still routing weirdly, they just make long straight lines. Can you make their
+  paths depend somewhat on elevation" (and "some zigzagging would also make sense"). The generator's roads keep to 150 m cells
+  and its cost is by a cell's slope, not the grade along the way, so they run straight; the village's roads had no height at
+  all. Now both climb dearly by their grade on relief.js's heights: close up from the green to the exit, on the region's map
+  within three cells of the generator's route (ENGINE.md §12 steps 3 and 5). Also Zach: "the fields weirdly overlapping the
+  river and it just disappearing under it": a generated world's river line clipped field corners and the hand-made plans' rule
+  stopped the water there; it now runs on and the fields end at its banks.
 
 ## Sources
 

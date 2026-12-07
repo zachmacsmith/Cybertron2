@@ -479,6 +479,10 @@ generation is not seen by the fit: the parcel is drawn with the world file's cov
   broken by noise, so a parcel's edge follows its cells without their squares. On the region's map the place is drawn at the same
   cells (4 px a cell), so the two scales are one land. Each pixel's ground (terrain, colour, wetness, wood) is its own cell's,
   heights and wetness blended between cells. A place's rivers are the region's river lines through its cells, not drawn again.
+  Such a river runs on through the parcels its line clips (the world file gives none of their parcels a river): they end at its
+  banks, rather than the water stopping at a field's edge as on a hand-made plan, where a river keeps out of fields, built
+  ground and rock it does not cross (land.js; Zach, 7 Dec: "the fields weirdly overlapping the river and it just disappearing
+  under it").
   A world with no cells (made by hand) is drawn as in §9, at the region's one scale.
 - **Roads** are a curve through their cells, from each end's exit of the place's drawing. Each day's stretch is marked where
   the generator's hours divide it.
@@ -525,10 +529,16 @@ world also has its cells. Everything else is presentation, laid in this order so
      woods); it is dear across a crop, through a wood, over rock; a river is crossed where it is narrowest; open water (a lake,
      a mere, the sea) is gone round;
    - roads are laid one after another (open ways before hidden ones, tracks first, shorter first), and each makes its own
-     ground cheap for the next, so later roads join earlier ones at junctions instead of running beside or across them.
-4. **The way smoothed** (corners cut three times), and drawn only where it does not share another road's ground.
+     ground cheap for the next, so later roads join earlier ones at junctions instead of running beside or across them;
+   - on a generated world each step also costs its climb: the square of its grade over 1.5% (most ground by a village is gentler
+     than 4%), on heights from relief.js down to knolls of 24 m, so a way keeps along a hillside, bends round a rise and winds
+     up a steep one, instead of running straight over them (Zach, 7 Dec: "make their paths depend somewhat on elevation").
+4. **The way smoothed** (every third point, corners cut three times), and drawn only where it does not share another road's ground.
 5. **On the region's map**, the place's roads are those same lines at the region's scale. The road between places goes on from
-   the same exit, along its cells (a generated world) or its curve (a world made by hand).
+   the same exit, along its cells (a generated world) or its curve (a world made by hand). On a generated world its line is
+   found again within three cells of its cells (ground.js contourWay): the generator's route is kept (its cells, 150 m apart,
+   give straight runs and corners), and the line within them climbs dearly (the square of its grade over 2%, on heights down to
+   rises of 200 m), keeps near the cells, and crosses water where they do, drawn as a curve through every fourth pixel.
 
 Checked on every place of twin bays and w1:
 - every exit is the same point at both scales;

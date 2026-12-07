@@ -18,17 +18,22 @@
   function heapPop(h) { const top = h[0], last = h.pop(); if (h.length) { h[0] = last; let i = 0; for (;;) { const l = 2 * i + 1, r = l + 1; let m = i;
     if (l < h.length && h[l][0] < h[m][0]) m = l; if (r < h.length && h[r][0] < h[m][0]) m = r; if (m === i) break; [h[m], h[i]] = [h[i], h[m]]; i = m; } } return top; }
   const N8 = [[1, 0, 1], [-1, 0, 1], [0, 1, 1], [0, -1, 1], [1, 1, 1.4142], [1, -1, 1.4142], [-1, 1, 1.4142], [-1, -1, 1.4142]];
-  function reach(cost, gw, gh, src) {
+  // a step's cost: its ground's, and on a generated world its slope's: a road climbs dearly, as the square of its grade over GRADE (1.5%: most ground near a village is gentler than 4%), on its rises and knolls (no wave under 24 m),
+  // so ways bend to keep along the hillside and wind up a steep one, rather than run straight over it (a presentation choice: the
+  // engine has no way inside a place; the heights are relief.js's)
+  const GRADE = 0.015;
+  const climb = (Hg, i, j, run) => { if (!Hg) return 1; const g = (Hg.h[j] - Hg.h[i]) / run; return 1 + Math.min(30, (g * g) / (GRADE * GRADE)); };
+  function reach(cost, gw, gh, src, Hg) {
     const dist = new Float64Array(gw * gh).fill(Infinity), prev = new Int32Array(gw * gh).fill(-1), h = [];
     dist[src] = 0; heapPush(h, 0, src);
     while (h.length) { const [d, i] = heapPop(h); if (d > dist[i]) continue; const x = i % gw, y = (i / gw) | 0;
       for (const [dx, dy, l] of N8) { const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= gw || yy >= gh) continue; const j = yy * gw + xx;
-        const nd = d + l * 0.5 * (cost[i] + cost[j]); if (nd < dist[j]) { dist[j] = nd; prev[j] = i; heapPush(h, nd, j); } } }
+        const nd = d + l * 0.5 * (cost[i] + cost[j]) * climb(Hg, i, j, Hg ? l * Hg.step : 1); if (nd < dist[j]) { dist[j] = nd; prev[j] = i; heapPush(h, nd, j); } } }
     return { dist, prev };
   }
   const walk = (prev, to) => { const out = [to]; while (prev[out[out.length - 1]] >= 0) out.push(prev[out[out.length - 1]]); return out.reverse(); };
-  function smooth(pts) {                                                                         // corners cut twice, then every 0.7 px
-    let p = pts; for (let it = 0; it < 3; it++) { if (p.length < 3) break; const q = [p[0]];
+  function smooth(pts) {                                                                         // every third grid point, corners cut thrice, then every 0.7 px
+    let p = pts.length > 4 ? pts.filter((_, k) => k % 3 === 0 || k === pts.length - 1) : pts; for (let it = 0; it < 3; it++) { if (p.length < 3) break; const q = [p[0]];
       for (let k = 0; k + 1 < p.length; k++) { const [a, b] = [p[k], p[k + 1]]; q.push([a[0] * 0.75 + b[0] * 0.25, a[1] * 0.75 + b[1] * 0.25], [a[0] * 0.25 + b[0] * 0.75, a[1] * 0.25 + b[1] * 0.75]); }
       q.push(p[p.length - 1]); p = q; }
     const out = []; for (let k = 0; k + 1 < p.length; k++) { const [a, b] = [p[k], p[k + 1]], L = Math.hypot(b[0] - a[0], b[1] - a[1]); for (let t = 0; t < L; t += 0.7) out.push([a[0] + (b[0] - a[0]) * t / L, a[1] + (b[1] - a[1]) * t / L]); }
@@ -52,6 +57,7 @@
       if (river[gy * gw + gx] || riv) v = Math.max(v, 30);                                         // a river: crossed, not followed
       cost[gy * gw + gx] = v;
     }
+    const Hg = NR.hmap ? X.groundHeights(V, gw, gh, NR.hmap[0] * C, NR.hmap[0] * C / 2 + NR.hmap[1], NR.hmap[0] * C, NR.hmap[0] * C / 2 + NR.hmap[2], 0, 24) : null;   // the ground's heights on this grid
     const gi = (x, y) => Math.max(0, Math.min(gh - 1, Math.floor(y / C))) * gw + Math.max(0, Math.min(gw - 1, Math.floor(x / C)));
     const gp = (i) => [(i % gw) * C + C / 2, ((i / gw) | 0) * C + C / 2];
     // the green (a presentation choice): the middle of its built ground, where every road starts; houses line the roads
@@ -74,7 +80,7 @@
       const dry = pids.map((_, j) => j).filter((j) => cov(j) !== "water" && area[j].length).sort((a, b) => (COST[cov(a)] ?? 2) - (COST[cov(b)] ?? 2) || area[b].length - area[a].length);
       const home = k != null && k >= 0 && cov(k) !== "water" ? k : dry.length ? dry[0] : null;          // a place with no green: from dry ground
       const s = end.hidden || !green ? (home != null ? gi(...centre[home]) : gi(W / 2, H / 2)) : gi(green[0], green[1]), t = gi(tx, ty);
-      const A = reach(cost, gw, gh, s), B = reach(cost, gw, gh, t);
+      const A = reach(cost, gw, gh, s, Hg), B = reach(cost, gw, gh, t, Hg);
       let q = t, best = A.dist[t];
       for (const v of via) { const dd = A.dist[v] + B.dist[v]; if (dd < best) { best = dd; q = v; } }    // through its own parcel, at the cheapest point
       const cells = walk(A.prev, q).concat(walk(B.prev, q).reverse().slice(1));
