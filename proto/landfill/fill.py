@@ -270,8 +270,8 @@ def control_point(L, fact: str, r: int, c: int, name: str, size: float = 1.0) ->
         return out
     if fact in ("stone", "in the hills"):
         rr = int(np.clip(r + (1.4 if fact == "stone" else 0.0) / g.km, 2, g.ny - 3))
-        return [{"kind": "massif", "name": name, "at": _frac(L, rr, c), "r": km(2.0 if fact == "stone" else 3.0),
-                 "height": 120 if fact == "stone" else 220}]
+        return [{"kind": "massif", "name": name, "at": _frac(L, rr, c), "r": km((2.0 if fact == "stone" else 3.0) * size),
+                 "height": (120 if fact == "stone" else 220) * size}]
     if fact == "fen":
         win = dist_from() < 0.7 * R
         low = np.where(win & ~L.sea & ~L.lake, L.h, np.inf)

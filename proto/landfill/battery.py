@@ -100,6 +100,15 @@ def one(job):
 
 if __name__ == "__main__":
     import multiprocessing as mp
+    out_p = os.path.join(os.path.dirname(__file__), "results", "battery.json")
+    if len(sys.argv) > 1 and sys.argv[1] == "rerun":                    # only the rows fill refused, after a fix to fill.py
+        rows = json.load(open(out_p))
+        bad = [(r["configuration"], r["seed"], r["set"]) for r in rows if r["fill"].get("ok") is not True]
+        with mp.Pool(4) as pool:
+            new = {(r["configuration"], r["seed"], r["set"]): r for r in pool.map(one, bad, chunksize=1)}
+        rows = [new.get((r["configuration"], r["seed"], r["set"]), r) for r in rows]
+        json.dump(rows, open(out_p, "w"), indent=1)
+        sys.exit(0)
     jobs = [(c, s, n) for c in sorted(V.CONFIGS) for s in (1, 2, 3) for n in SETS]
     if len(sys.argv) > 2:
         jobs = jobs[: int(sys.argv[2])]
