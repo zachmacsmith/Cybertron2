@@ -207,6 +207,17 @@ The whole engine; `feature_packages.md` (to be revised or replaced by this); `sp
   The 13 Nov economy graph no longer runs (a row field changed shape). Patched in a scratch copy, it shows about fifteen flows
   written by hand because they live in procedures. Proposed: an economy atlas generated from the registries and joined to the
   research web, coloured built, decided, deferred or beyond the border, with a run's actual flows from the journal (offer OA-2).
+- **7 Dec 2026: separating the social structure from the physical world** (target.md §18; L-106, D2-299). The spec already says
+  physics never refuses for want of a right (`spec/world/holding.md`), but about 400 reads of households and claims sit across 30
+  modules, and rights are methods of the world object. Proposed:
+  - a social part that physics never imports, meeting it through five declared ports (default sources, concern, home, life
+    events, settlement);
+  - institution kinds as rows, with the household as the first;
+  - a `society` section in the world file, so an arm can change the society on the same land.
+
+  Ask QA-10. Also corrected §17: of the economy graph's hand-written flows, some are now rows (the rack) and some sit in tables the
+  script does not read (the beaver's site). Others are bespoke code (hens laying, bedding, the tallow light, the cat, the pack ox's
+  hay, meat rotting by size). What a good is for has no general mechanism; uses as a row field is proposed.
 
 ## Sources
 

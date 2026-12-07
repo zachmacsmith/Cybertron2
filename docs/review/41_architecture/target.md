@@ -694,7 +694,24 @@ and the records tool already keeps them as items.
    sources. **It no longer runs on today's engine**: a row's `pack` became a list, and the script fails on it (`economy_graph.py:25`).
    Patched in a scratch copy, it gives 255 nodes and 493 links. It also shows two things that bear on the architecture:
    - **About fifteen of its links are written by hand** (its `HAND` block, `:121-127`), plus four process nodes (hens laying,
-     the rack, decay, the beaver trap), because those flows live in procedures, not rows.
+     the rack, decay, the beaver trap). Checked again on 7 Dec at Zach's question ("Did they not follow the same general mechanisms
+     as everything else?"): first written here as "flows that live in procedures", which was too broad. They fall into three kinds:
+     - **Now rows; the script is stale:** the rack is a process row (`process.py:46`, "hearth rack"); the pack's carrying is an
+       item field (`data.py:109`, `carry`).
+     - **Rows exist, but in a table or field the script does not read:** the plough's tools are a technique's `uses`; the beaver
+       trap is a site row of the wild kinds (`wild/kinds.py:489`). There is no one contract for "what this flow takes and gives"
+       across registries, so each reader must know every table.
+     - **Bespoke code, outside every general mechanism:**
+       - hens laying, `wild.py:2244`: hand rates by season, `hen` and `egg` by name, not a process or a herd's yield;
+       - bedding by name for sleeping out, `night.py:101`, `:355`;
+       - the tallow light, a one-off constant (`wild.py` `LIGHT`);
+       - the cat settling at a store (`wild.py` `_store_beasts`);
+       - the pack ox's hay by name (`herds.py:523`);
+       - meat rotting by carcass size, by name, beside the item rows' own `spoil` and `decay` fields (`night.py:201-207`, `:742-760`).
+
+     What a good is *for* (fodder, bedding, light, money, a tool for an act) has no general mechanism at all. Tools and weapons are
+     lists; the rest are names in code. The architecture needs one: **uses as a field of the good's row, read by the consuming
+     mechanism**, and productions such as laying as process rows.
    - On today's rows, 10 goods have no source and 19 have no use. Some of this is the script's age: it does not read the process
      rows (smoked fish and dried fish "have no source"), nor gear's and containers' roles (nets, traps, barrels "have no use").
      Some is real: the nets', traps' and containers' uses are written in code.
@@ -724,6 +741,93 @@ Cost (estimate, unverified):
 - the run view, about 1 day, from the journal's change log.
 
 The `HAND` block disappears only as flows become rows or declared rules, which is the architecture's own work.
+
+## 18. Separating social structure from the physical world (exploration, 7 Dec)
+
+Zach: "what would it look like to separate the social structure from the physical world?" His deferral of 12 Nov (L-106): "Flag the
+other thing as a major revisit: memory, agreements, and separating social structure form the world." And of 22 Nov (D2-299): "All
+institutions and laws and stuff will grow out from the generalised households."
+
+**The principle is already in the spec; the code does not hold it.** `spec/world/holding.md`, "Possession (physics)": anyone present
+can use any site, "The engine never refuses it for want of a right", and a claim is a record that people enforce, by being seen
+and remembered. But the physical code reads the social structure directly:
+- about 400 reads of households, members, heads, rights, claims and homes across 30 modules;
+- the largest are `world.py` 55, `verbs.py` 50, `book.py` 44, `here.py` 37, `life.py` 24 and `herds.py` 21;
+- the physical acts take inputs from a building's stock only if `may_take` says so (`verbs.py:1555`, `:1590`, `:1609`, `:1724`,
+  `:1833`, and seven more);
+- the night feeds people by household shares (`night.py:133`);
+- life writes household membership and kin itself (`life.py:132-173`);
+- herding asks for `access` (`farm.py:695`);
+- the households are built inside `World.__init__` (`world.py:224-259`), and `rights` and `may_grant` are methods of the world
+  object (`world.py:590-608`).
+
+The social structure is a set of methods on the physical world, not a layer.
+
+**The split.**
+
+| | The physical world | The social structure |
+|---|---|---|
+| Holds | places, bodies, goods in containers, stocks, buildings, herds, possession (who holds what, where), parentage as a fact of birth | institutions (households first; villages, lordships, guilds later), membership, offices and succession, claims and their rights, the standing rules (the household book), offers and agreements, partnerships |
+| Its rule | what can happen: any act a body can do where it stands | what is recognised: whose a thing is, who may decide, who owes what |
+| Never | asks whose a thing is | moves a good, except through the physical primitives |
+| Kinds | rows, state, primitives, pure rules, act handlers, phases | **institution kinds as rows** (a household is one row: its offices, its admission and grant rules, its succession, which claims it may recognise); claim, office, rule, agreement as records with terms (§5) |
+
+**Where they meet: five ports, declared by the physical side and filled by the social one.** This is dependency inversion: physics
+names the question, and the day wires the answer in. Physics never imports the social part.
+
+| Port | Physics asks | Today |
+|---|---|---|
+| **Default sources** | from which stores does this person draw inputs, food and fuel by default, in what order and share? | `may_take` in `verbs.py`; the meal order and shares in `night.py:85`, `:133` and the book |
+| **Concern** | whose is this, so that a use of it is an event they are concerned in and see? | `rights` and `claims` read in herds, farm and signs |
+| **Home** | where does this person sleep and keep a hearth? | `homes`, `household_of` in the night and buildings |
+| **Life events** | a birth, a death, a coming of age happened | `life.py` writes membership and heads itself; the social part answers instead (membership of a newborn, the head's office, inheritance of claims) |
+| **Settlement** | move these goods for this agreement's leg | `agreements.py` calls the transfer directly; it stays a call through the physical primitives |
+
+The minds read both through queries: "your household's store", "the Hallets' field".
+
+**What it buys:**
+1. **Institutions and trade fit** (§16's "not shown to fit"). A village, a lordship or a guild is a new row of institution kinds,
+   with its offices and rules; a law is a rule held by an institution with a reach (places) and enforced by people. Neither edits
+   `verbs.py` or the night. This is D2-299 made structural.
+2. **Society as an experimental variable.** The same land, people and seed under different social structures: common land
+   against held plots; households against one village store; no heads. The world file gets a `society` section that an arm swaps
+   (§17's "the experiment, from the world"). This is likely the largest research payoff of the split.
+3. **The generator's pipeline splits cleanly** (DA-1): the physical stages (land, ecology, settlement), then the social ones
+   (society, livelihoods, claims, the founders' lines).
+4. **The principle becomes checkable.** "Physics never refuses for want of a right" becomes an import rule: the physical part may
+   not import the social part. A counter that only shrinks (§15 item 7) watches it during the move.
+
+**Where it is hard:**
+- **The household is physical too.** It shares a roof, a hearth and stores. The answer: the store is a physical container in a
+  building; who eats from it, and in what share, is a social rule handed to the physical draw (the draws-from-ordered-sources
+  mechanism, §5). The two are promoted together.
+- **Kin.** Parentage is a physical fact recorded at birth. "Family" (who counts as kin, who inherits) is social. Kin tables are
+  derived, not stored twice.
+- **What the engine holds at all.** L-106 asks the deeper question: Zach, 12 Nov, "we should tend toward agent controlled memory",
+  and of the agreements ledger, "I feel like we def shouldn't do that". The split forces a line between **institutional facts the
+  world itself records** (who is a member, a claim registered, an office held) and **what people believe** (who owes whom, who
+  is trusted), which belongs in minds. This is a choice for Zach, and the split makes it visible rather than settling it.
+- **Volume and stimulus.** About 150 of the 400 reads sit in physical modules. Moving them changes no behaviour if the queries
+  return the same answers, so it can be checked against the stored replays (OA-1). The default-sources port touches the meal order
+  and inputs, which are calibrated (D2-339), so it is done behind replays.
+
+**Order** (estimate, unverified, about 5 to 8 builder-days):
+1. one social part with the queries, moved off `World` and `Here` (byte-identical);
+2. the ports declared, and the physical callers moved onto them;
+3. life events handed to the social part;
+4. institution kinds as rows, with the household as the first row;
+5. the book's rules registered to the social part;
+6. a `society` section in the world file.
+
+Steps 1 to 3 change no behaviour. Steps 4 to 6 open the door to institutions. It is not urgent before the experiments; it is
+needed before W-86 (institutions) or W-89 (trade) is built.
+
+**In §15's five parts, the social structure becomes its own part,** between the world rules and the minds:
+
+kernel → world rules (physical) → **society** → minds → the day → run harness.
+
+It may read physical state, but not write it except through the primitives. The physical part declares its ports and never
+imports it.
 
 ## 9. Open questions for Zach
 
@@ -757,4 +861,4 @@ The `HAND` block disappears only as flows become rows or declared rules, which i
 - The interface rebuild's registry is now on main (`engine/iface.py`, with a load-time `check`). It is the nearest model of the
   registry form and should be read in full before step 1 is briefed; §13 and §14 read only its outline.
 
-*Current as of 6 Dec 2026 (e135dde4): §13 to §17 added; to be rewritten as one document.*
+*Current as of 6 Dec 2026 (e135dde4): §13 to §18 added; to be rewritten as one document.*
