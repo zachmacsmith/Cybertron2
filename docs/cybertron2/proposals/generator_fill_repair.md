@@ -347,6 +347,8 @@ settings of the run.
    `depends` when a world does not state it?
 4. **Strengths and their defaults** (Q-119): place words are musts, numbers are aims, adjectives are leans?
 5. **The build order in §10** (Q-120), with 37.2 building steps 1 to 7 and the graph (step 8) shared with the people stage?
+6. **Every person sets traps** (Q-121): once a world is built everyone sets wicker traps at known, so the run gate asks for a trap maker
+   within a day of every household, and a generator drawing livelihoods puts one in nearly every village (§8.1). Intended?
 
 ## History
 
