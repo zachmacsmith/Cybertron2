@@ -48,9 +48,10 @@ decision, or the rule it was first written in. A new process decision is added h
 - D2-354: The architecture is a healthy balance, not a strict one: most of the world is data acting on general, shared primitives that are extended when a new feature needs it; a system may own its specifics where they truly belong to it; the aim is that the engine can change quickly without falling into a tangle of ad hoc fixes or becoming so rigid that ad hoc fixes are the only fast way to build. Refines D2-353.
 - D2-355: Tests: a change runs only the tests of the modules it touches (and a short bot smoke run where an interface changed); the full suite runs only when a whole stage merges or before a live run. Every brief says so.
 - DV-1: Every new record id (thread, ask, offer, deferral, conflict and decision) carries the code of the session that made it, between its kind and its number (W2-n by 37.2, Q4-n by 37.4, WV-n by the c2viz session; codes kept in tools/records.py, given to a new session before it records anything); each session numbers only its own series, so two sessions can never take the same id on any branch; ids made before 6 Dec keep their bare form
+- DA-4: Code (cybertron2/, c2viz/, tests/, tools/, pyproject.toml) lands on main only through a short-lived branch (one piece of work, days not weeks) and a pull request, rebased onto main and merged when its CI checks pass, with the area's owner named; an unfinished feature is merged dark, behind its pack switched off; records and documents keep going straight to main. Until the CI job and the required checks exist, a pull request is merged after the session runs the touched modules' tests (D2-355).
 
 ## Sources
 
 docs/cybertron2/proposals/records_and_workflow.md; proposals/thread_tracking.md; docs/cybertron2/README.md; CLAUDE.md.
 
-*Current as of 20 Nov 2026: D2-232 to D2-240, D2-243, D2-244, D2-253, D2-254.*
+*Current as of 7 Dec 2026: D2-232 to D2-240, D2-243, D2-244, D2-253, D2-254, DV-1, DA-4 (the footer was not moved for the rules between).*

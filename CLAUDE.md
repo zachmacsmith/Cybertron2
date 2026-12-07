@@ -107,5 +107,12 @@ Full rules: `docs/cybertron2/README.md`.
   under a thread (D2-237): any session may change code, named for its thread; the area's owner is named on the merge.
 - Ask Zach before treating anything as decided; a question he answers in conversation is a decision only when he states it.
 - A session note that a proposal or the spec supersedes gets one line at its top pointing there; nothing is deleted.
+- **Code lands on main only through a short-lived branch and a pull request** (DA-4, Zach 7 Dec: "yes, make that the rule for
+  code"). This covers `cybertron2/`, `c2viz/`, `tests/`, `tools/` and `pyproject.toml`.
+  - One piece of work per branch, lasting days, not weeks.
+  - Rebase it onto main, and merge when its CI checks pass, with the area's owner named.
+  - An unfinished feature is merged dark, behind its pack switched off.
+  - Until the CI job exists, merge after running the touched modules' tests (D2-355).
+  - Records and documents keep going straight to main.
 - Small commits; `git pull --rebase` before every push. On a conflict in a shared log or index, keep both sides.
 - Work logs record work, not decisions. Board posts stay short and cite decision numbers and file paths.

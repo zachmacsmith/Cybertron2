@@ -117,6 +117,7 @@ The whole engine; `feature_packages.md` (to be revised or replaced by this); `sp
 
 ## History
 
+- 7 Dec 2026: accepted in part: DA-4 (Code (cybertron2/, c2viz/, tests/, tools/, pyproject.toml) lands on main only th).
 - 7 Dec 2026: accepted in part: DA-3 (The architecture's checks (load check, schema test, counters, conformance and pr).
 - 6 Dec 2026: accepted in part: DA-2 (Analyses (the capacity model, the gate check) hold no physics of their own: they).
 - 6 Dec 2026: accepted in part: DA-1 (World generation is a pipeline of stages, each adding to one world file (land, e).

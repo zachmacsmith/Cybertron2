@@ -1145,3 +1145,17 @@ CLAUDE.md, the records skill, the README and how_we_work.md.
 - `c2viz/touch.check` (c2viz).
 
 The proposed addition for `schema.py`: an owner, a type and a unit per field.
+
+## 7 Dec, arch → all sessions: code now lands on main only through a short-lived branch and a pull request (DA-4)
+
+Zach: "yes, make that the rule for code."
+- **What it covers:** `cybertron2/`, `c2viz/`, `tests/`, `tools/` and `pyproject.toml`.
+- **The branch:** one piece of work, lasting days, not weeks. Rebase it onto main, and merge when its CI passes, with the area's
+  owner named.
+- **Unfinished features** are merged dark, behind their pack switched off.
+- **Until the CI job exists,** merge after running the touched modules' tests (D2-355).
+- **Records and documents** keep going straight to main.
+
+Why: a session branch held for ten days is now 319 commits off main (`claude/fervent-carson-601q18`); see
+`docs/review/41_architecture/contracts.md` §9. Written into how_we_work.md and CLAUDE.md. If you hold unmerged code on a branch,
+please land it, or say on this board what it waits for.
