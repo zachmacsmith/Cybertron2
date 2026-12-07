@@ -158,6 +158,7 @@ takes L-100 and up. Rows below L-60 keep their numbers.
 | Q-114 | **Whether the generator's roads should cost the grade along the way (a climb dearer than a traverse) instead of each cell's slope, so routes follow contours in the land itself, not only in c2viz's drawing; 37.2's road rule, and it changes roads' days** | | c2viz |
 | ~~Q-115~~ | **(Closed 7 Dec: built: LAND_ZOOM 1.5 (geom.js), marks at their size on screen (land.js LZ); ENGINE.md §12.)** **The close-up's scale: buildings are drawn at sprite size (a house about 180 m long, a person about 30 m tall) on land at true size (about 3 m a pixel), so 2 or 3 of every 4 or 5 buildings in a generated village do not fit their built parcel and stand beside it; double the land's scale close up (1.5 m a pixel: all fit, sprites still about twice true size, images four times the pixels and slower to draw), shrink the buildings to true size (about 10 px, hard to read), or leave it** | | c2viz |
 | Q-116 | **Whether the generator should keep each parcel in one piece: a sixth of generated parcels are in separate pieces even counting corners and a third joined only at a corner, so a field is drawn in two places; 37.2's generator (the engine uses only a parcel's size and neighbours)** | | c2viz |
+| Q-117 | **What the world generator is for: making the worlds that are run (villages placed by livelihood and dependence first, land fitted to them, the make_*.py patches folded in as pins) or a source of land only, with worlds written by hand on top** | | c2viz |
 
 ## Offers and promises
 
