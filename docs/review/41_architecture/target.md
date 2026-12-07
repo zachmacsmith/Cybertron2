@@ -891,6 +891,29 @@ four reasons, and the fix has to answer each:
 The public interface is a set of meaningful operations (`herd.move`, `herd.lose`, `building.damage`), not a getter and setter per
 field. A setter per field would hide nothing.
 
+**Designing a feature is deciding its interface** (Zach, 7 Dec: "So part of designing new features is deciding what basic
+primitives to expose? ... If something needs a primitive maybe it should be made, and if something is shared enough maybe it can
+become a core shared one?"). This is §4's lifecycle applied to interfaces. Four refinements:
+1. **A feature's public interface has four parts:**
+   - its operations, journaled through `apply`: `herd.move`, `herd.lose(n, cause)`;
+   - its queries, read-only;
+   - its registration calls, for adding rows to its registries;
+   - its rows' schemas.
+
+   "Primitive" today means the chokepoint's entries (43, `world.py:1131`), some already feature-specific (`set_wild`, `book`),
+   added by `PRIMITIVES.update` at import. Each feature registers its operations under its own name (`herd.*`), unique by
+   construction (§16 item 6).
+2. **A missing operation is added to its owner, by whoever needs it.** If farming needs to change a herd, it does not write the herd.
+   It adds an operation to the herds' declared interface. Any session may make that change (D2-237), and the herds' owner is named
+   on the merge. This keeps it fluid: the interface grows when a need appears, but in the owner's file and in public, never as a
+   back door.
+3. **Many callers of one operation is health, not a reason to promote.** `herd.count` is written today from four modules; after
+   this, `farm`, `roads` and `wild` all call `herd.lose`, and that is the design working. A promotion is due when two features have
+   **each built their own similar mechanism** (works: 9 copies; wear: 9). Then the shape moves to the shared layer, and both
+   register into it.
+4. **Shared is not core.** At the second user, a mechanism is promoted to the shared layer. It goes into the kernel only if every
+   world needs it, which is rare.
+
 **Order.** The player port is the cheapest (one function, about a day, byte-identical with the stored replays) and helps OA-1. Owned
 records come with each feature's registry and manifest (contracts.md §3), field by field, behind the counter. Memory comes with the
 signs design (W-103) and L-106, since it changes what people are shown.
