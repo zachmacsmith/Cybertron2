@@ -168,6 +168,7 @@ takes L-100 and up. Rows below L-60 keep their numbers.
 | QA-11 | **Whether the programme's contracts are expressed as row schemas checked at load, signatures checked at registration and one conformance test over every registered implementation (not abstract classes alone, since no type checker runs), sit only at boundaries and never inside a feature, and are frozen only at two implementations with a machine check (contracts.md)** | | arch |
 | QA-12 | **Whether to record as a rule: a feature's records and registries are reached only through its declared public interface (named operations such as herd.move, registration calls, declared queries), checked in CI (target.md §19)** | | arch |
 | QA-13 | **Which dev tools to adopt, run in CI (QA-9) with today's findings as a baseline that only shrinks: ruff's bug rules and a ban on the random module in the engine; import-linter for the layers; pyright strict on the contract modules only; Hypothesis for property tests; coverage over stored replays of live worlds; and a Claude Code hook running ruff on each edited file (contracts.md §7)** | | arch |
+| QA-14 | **Whether code (cybertron2/, c2viz/, tests/, tools/) lands on main only through short-lived branches and pull requests with required CI checks, merged automatically when green, with unfinished features merged dark behind their pack, while records and documents keep going straight to main (contracts.md §9; a rule for how_we_work.md)** | | arch |
 
 ## Offers and promises
 

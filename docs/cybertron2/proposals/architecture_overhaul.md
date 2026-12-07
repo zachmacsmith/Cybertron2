@@ -237,6 +237,11 @@ The whole engine; `feature_packages.md` (to be revised or replaced by this); `sp
 
   Proposed three encapsulations: owned records with named primitives, a memory interface, and a player port. Each also gets an
   invariant in contracts.md §5.
+- **7 Dec 2026: CI decided (DA-3); when it runs, and code on branches** (contracts.md §7 to §9). Tools measured (ask QA-13).
+  - **The trigger:** pushes to `main` that touch code, in two tiers. A red `main` is fixed first by its maker.
+  - **Zach's suggestion of feature branches:** taken, as short-lived branches with pull requests and required checks for code, and
+    records kept straight to `main`. Unfinished features are merged dark behind their pack.
+  - **The evidence against long-lived branches:** one session branch is 319 commits off `main` after ten days. Ask QA-14.
 
 ## Sources
 

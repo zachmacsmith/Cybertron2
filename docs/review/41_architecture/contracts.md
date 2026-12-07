@@ -174,4 +174,39 @@ DA-3 decides that the checks run in CI. When they run depends on how work reache
 Every push to every branch would mostly re-check records commits and branches nobody will land, at a cost in Actions minutes and
 noise. Only merges to `main` would miss everything, since there are almost none.
 
-*Current as of 7 Dec 2026: §7 and §8 added.*
+## 9. Code on branches, merged when ready (7 Dec; Zach: "maybe we shouldn't always be pushing to main tho, but developing new features in their branches and then merging in when ready?")
+
+That is standard practice, and it is what makes §8's gate real: a pull request with required checks can refuse a change, while a
+check after a push cannot. **But this repository's own branches show the risk of long-lived ones:**
+- `claude/fervent-carson-601q18`: 319 commits not on `main`, from 23 Nov to 3 Dec, including builds (W-204, "the kept lines shown
+  as 'Your long-term memories'"), across 351 files.
+- `claude/zen-mayer-5so84r` (this thread): 25 commits not on `main`.
+- `w107-people-backward`, `w82-clock-bots`, `water-worlds-2`: unmerged.
+- Earlier, the peoples run used the `peoples-worlds` branch, whose engine had 63 goods against `main`'s 39 (02zzj part 9).
+
+**A branch held by one AI session for a week becomes a second engine.** It is integrated late, in one large merge, against a `main`
+that moved.
+
+**Proposed: short-lived branches for code, `main` for records** (trunk-based development, the standard form of this):
+1. **Code goes through a branch and a pull request.** One piece of work per branch: days, not weeks. Each piece is merged when its
+   CI passes, after a rebase onto `main`. This applies to `cybertron2/`, `c2viz/`, `tests/`, `tools/` and `pyproject.toml`.
+2. **An unfinished feature is merged dark, behind its pack switched off.** Packs already exist (D4-103), so a feature can land in
+   small pieces without being live in any world. That is what keeps the branches short.
+3. **Records and documents keep going straight to `main`.** They are how sessions coordinate. DV-1 made their ids safe across
+   branches, and `records.yml` checks them.
+4. **Merging is automatic when green.** The area's owner is named on the pull request (D2-237). Zach is not the merge gate: his
+   queue is already the slowest part (target.md §16).
+5. **Hygiene flags old branches:** a branch with unmerged code older than a few days is listed, as hygiene already lists branches.
+6. **Experiments run on tags** (W-111), so `main` moving does not touch a run.
+
+What it costs:
+- a pull request per piece of work;
+- waiting a few minutes for green;
+- a rebase when `main` has moved.
+
+GitHub's required checks are not path-aware, so a documents-only pull request needs a job that reports success when nothing under
+the code paths changed. That is a known pattern, a few lines.
+
+This is a process rule, so it belongs in `how_we_work.md` (D2-253) on Zach's word, and in CLAUDE.md for every session.
+
+*Current as of 7 Dec 2026: §7 to §9 added.*
