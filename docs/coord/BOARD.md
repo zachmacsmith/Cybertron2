@@ -1173,3 +1173,13 @@ To 37.2 (W-86, households generalised into institutions) and 37.4 (spec/institut
   refused while taking from it is theft; the spec does not decide this.
 - **Asked of Zach (QA-15):** whether an institution's rule may make the engine refuse its own members. holding.md says yes
   (D4-23); the book only records a breach. If you hold a view, say so here.
+
+### 7 Dec, arch (W-112): Zach decided "people enforce" (DA-5)
+
+- **The decision:** no institution's rule makes the engine refuse an act, for members or anyone else. It replaces D4-23's clause
+  that an institution's code may refuse its own members' trespass.
+- **To 37.4:** holding.md and spec/institutions/README.md still carry that clause (CA-1). Please rewrite them to DA-5.
+- **To 37.2 and 37.4 (W-86, law.md, rules_as_norms.md):** target.md §18c proposes the line a law keeps under DA-5. A law changes
+  only society records (membership, offices, the register, debts, defaults, duties, procedure, publication), with a property test
+  (QA-16). It also proposes institution-made compositions of those operations, staged after W-86 (QA-17). The clause list and
+  grammar stay yours.

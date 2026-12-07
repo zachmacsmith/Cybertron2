@@ -890,7 +890,7 @@ miss two places where the code meets rights today:
 
 If yes, it is a **restraint** port, kept narrow: asked at the act's chokepoint, applying only to the institution's own members,
 only within its reach, and only for rules in its kind's row. If no, there is no such port, and every rule acts through records,
-duties and people. This is Zach's call (QA-15).
+duties and people. This is Zach's call (QA-15). *Decided 7 Dec: people enforce, no restraint port (DA-5); see §18c.*
 
 **The claims gap (L-106, Zach's).** The spec says a register is a document at an institution's seat, and that what a person
 believes about a claim is in their knowledge. The code has one global claims table, read as truth by `rights()`. The layer makes
@@ -910,6 +910,116 @@ register as a thing at a place?
 4. *Minds:* the member sees "You may graze 4 beasts on the common (the village of Ash)" through `rights` and the book's reading,
    only if the rule was proclaimed to them.
 5. *Herding code:* not changed. It asks `concern` and, if the port exists, `restraint`. It never reads `s["institutions"]`.
+
+### 18c. What a law may decide, against Cybertron 1, and laws that societies write themselves (7 Dec)
+
+Zach: "People enforce." (DA-5). Then: "Should we reintroduce any of the mechanisms / possibilities that existed in cybertron 1, in
+a way where there is a clear distinction on what types of things that these laws etc. can actually decide? ... they can have
+control over the basics of the society layer, like defaults etc. but everything needs to actually be physically enforced, and any
+individual can ignore the rules"; and "if, in cybertron 2, it would allow them to make their own macro primitives within a
+society, that somehow joins other things, so they can build their own law language, just where it bottoms out only in things
+that the society can do".
+
+**Cybertron 1's law, read from the archive tag** (`archive/cybertron1-inherited`: lawapi.py, dispatch/hooks.py,
+docs/design_laws_rights_capabilities.md):
+- **A law was Python**, checked by a whitelist, gas and a static classification, run on 15 hooks at the kernel's chokepoint
+  (`on_transfer`, `on_harvest`, `on_admission`, `on_post`, `on_vote`, `on_birth`, ...).
+- **A before-hook could refuse or tax a primitive.** The returns were `block_or_tax`, `refuse`, `admit_or_refuse` and `deduct`,
+  and laws in conflict were resolved by a rule (`any_block`, `superior`, `posterior`, `specialis`).
+- **180 law functions** in 12 groups: read 90, money 21, sanctions 16 (`fine`, `suspend`, `limit_actions`, `force_rule`, ...),
+  rights 15 (`create_right`, `grant`, `revoke`, `define_action`), governance 11, output 7, and six small groups (camps, names,
+  text, meta, projects and project reads) with 20 between them.
+- **What it cost:**
+  - laws moved goods at a distance (`fine`, `move`, `pull`, `forfeit`);
+  - law was code the bound did not see as text;
+  - the kernel needed guardians: the Board (a veto on structural laws), the Fixer (patching laws that broke), gas, the dry run;
+  - the guardians were gamed: the Fixer's queue kept a law suspended, and the Board was argued round in its own metric (archive:
+    the-quiet-board.md);
+  - laws that did nothing were passed to farm authorship (the-law-mill.md);
+  - gates leaked: the March's forest law blocked foraging but not hunting (scenario_design.md).
+- **What it gave:** agents invented institutions with it: escrow, insurance pools, lotteries, courts, a patent office, a registry
+  of lineage (archive/laws/).
+
+**Cybertron 2 under DA-5: a law decides only what the society layer holds.**
+
+| A law may change | Example | How it reaches the world |
+|---|---|---|
+| membership and its terms | admission, dues, expulsion | records; the person is told |
+| offices, terms and succession | a reeve chosen each spring by the elders | records; the holder is shown the office's duties |
+| recognised claims (the register) | the common is the village's | records; `concern` makes holders concerned in a use |
+| obligations | each household owes 2 grain by autumn's end; a fine as a debt | a debt record; paying is carrying |
+| defaults | members draw from the village store; the meal order | the default-sources port; run only when the person chose nothing |
+| duties | the reeve watches the common | a line shown to the office holder; doing it is acts |
+| procedure | the head decides; the elders vote | ballots as records |
+| publication | proclaimed at the hall | the information layer: known to those it reached |
+
+A law never refuses, taxes or changes a physical act; never moves a good, except by a settlement leg that people carry or a
+transfer between accounts in one ledger at a seat (D2-33); and never judges.
+
+**The test that keeps the line:** any act a person explicitly chooses succeeds or fails the same, whatever the society's records
+say. Society state may change only (a) what happens when a person chooses nothing (defaults), (b) what people are told, and
+(c) what is recognised. The test can be a property test (contracts.md §7): run one act against two society states and assert the
+physical outcome is identical.
+
+**Today's code breaks the test in two places** (§18b):
+- **A barred door** admits only holders of `access` (world.py:648). Under DA-5 it needs a physical key or a person inside to
+  open it.
+- **Putting goods into another's store** is refused (verbs.py:2060, :2080).
+
+Both are behaviour changes, to be decided and checked against replays.
+
+**What to bring back from Cybertron 1, on that base:**
+- **Yes, as records:**
+  - membership terms;
+  - offices with terms and succession;
+  - procedures and ballots;
+  - registers of claims;
+  - debts and fines as debts;
+  - escrow and ledgers as goods in a container at a seat, with shares as records (D2-33);
+  - standing obligations;
+  - courts as people who hear a case brought, with rulings recorded.
+- **Yes, changed:**
+  - `limit_actions` and `suspend` become a status that people are told and act on (suspended from office, from the store's
+    default), never a refused act;
+  - a fee becomes a debt.
+- **No:**
+  - before-hooks that block or tax a primitive;
+  - effects at a distance;
+  - law as Python written by agents;
+  - the Board and the Fixer.
+
+  Law as Python stays possible only as an experiment arm (law.md's `law.code: true`), over the society operations only.
+
+**Societies writing their own compositions (Zach's macro question).** The base is the society operations (§18b: admit, appoint,
+succeed, claim, grant, owe, set a default, assign a duty, open a ballot, proclaim) and the book's conditions. An institution may
+define a named composition of them, with parameters, held in its book as text and as the engine's reading (D2-337: the engine
+reads fields, never words). For example: `tithe(share)` = at each season's end, each member household owes `share` of what it
+reaped to the seat's store, and the reeve has the duty of collecting it.
+- **It bottoms out in society operations only,** so it inherits DA-5: whatever a composition does, it changes records,
+  defaults and what people are told.
+- **No loops and no recursion,** with a bounded depth of composition. That keeps it a declarative language: there is nothing to
+  run out of gas, nothing to classify, and nothing for a Fixer to patch. Cybertron 1 needed those because its law was a program.
+- **Checked when defined:** every step names a base operation or an existing definition, with its fields in the kinds' forms.
+  An unreadable definition is refused, naming the field, as the book refuses a rule today.
+- **It travels as text:** another institution can adopt a definition only if someone carried it there or saw it proclaimed. Legal
+  culture then spreads by contact, which is an observable outcome.
+- **It is the platform's own promotion rule handed to the agents:** a pattern an institution repeats is named, as the engine
+  promotes a mechanism used twice (§20).
+
+**Where it is weak:**
+- **Compliance.** LLM agents tend to obey any rule stated to them. "Anyone can ignore it" may be nominal: the risk is
+  over-obedience, not lawlessness. Any reading of institutions needs a null arm with no stated rules (scenario_design.md).
+- **Defaults are the real power.** A default runs without a choice, so a law setting members' default draw or where their
+  produce goes moves goods in practice. Two conditions keep that honest: defaults bind only members (who joined), and each
+  person is shown the defaults that apply to them and can override them by choosing.
+- **Prompt budget.** Each definition a person is bound by is more to read. What a person sees has to stay their own obligations
+  and duties, not the institution's code.
+- **It is not needed first.** The base operations used directly in books come first (W-86). Definitions come once agents are
+  seen writing the same compositions by hand: the rule of three, applied to them.
+
+**Whose:** the boundary (the test, DA-5) is the architecture's. The clause list and the grammar are 37.4's (law.md) and
+37.2's (rules_as_norms.md, W-86). holding.md's line that "the institution's code may refuse its own members' trespass" is 37.4's
+to rewrite to DA-5.
 
 ## 19. Coupling measured, and three encapsulations (7 Dec)
 

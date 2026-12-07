@@ -255,6 +255,15 @@ The whole engine; `feature_packages.md` (to be revised or replaced by this); `sp
     the refusal to put goods into another's store, while taking from it is allowed as theft.
   - **Open:** whether an institution's rule may make the engine refuse its own members (D4-23 and holding.md say yes; the book and
     L-173, L-174 say no). Ask QA-15. The claims gap stays L-106.
+- **7 Dec (people enforce; what a law may decide; laws societies write, target §18c):** Zach: "People enforce." Recorded as DA-5,
+  closing QA-15 and replacing D4-23's refusal clause. 37.4 is asked to rewrite holding.md (CA-1).
+  - **Against Cybertron 1's law** (archive tag): Python laws on 15 hooks could block or tax any primitive and move goods at a
+    distance, through 180 functions. That needed the Board, the Fixer and gas, and was gamed.
+  - **Proposed line:** a law decides only what the society layer holds. Its test: an act a person explicitly chooses has the same
+    physical outcome whatever the records say. Two code paths break the test today (the barred door's key; putting goods into
+    another's store). Ask QA-16.
+  - **Zach's macro question:** institutions may define named compositions of the society operations, with no loops, checked when
+    defined, spreading as text, staged after W-86. Ask QA-17. Weak points: over-obedience, defaults as real power, prompt budget.
 
 ## Sources
 
