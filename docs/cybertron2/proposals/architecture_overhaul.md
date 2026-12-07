@@ -276,6 +276,15 @@ The whole engine; `feature_packages.md` (to be revised or replaced by this); `sp
     defaults of QA-10, QA-16 and QA-17 are put on hold. Ask QA-18, with no default.
   - **Weak points:** LLM memory is not human memory; the cost moves to reading; it loads an unbuilt document system; customs
     already live in minds (D4-64); the group's size is unchosen. It may run as a world option (L-106's direction).
+- **7 Dec (institutions as uses of media; what a growing society needs, target §18e; exploration):** Zach asked whether
+  institutions living only in the media people use falls short as societies scale.
+  - **The answer given:** yes, in four ways: missing media, no medium for common knowledge, time (seed institutions in their
+    media, D4-21), and population cost.
+  - **The media sorted:** twelve problems of a growing society, each with its medium and whether it is built.
+  - **Ranked first:** marks and provenance; documents with seals; common knowledge through gatherings; holding a person;
+    signals.
+  - **Not to add:** reputation, legitimacy or trust meters. The society layer stays thin.
+  - **Recorded:** deferred LA-1.
 
 ## Sources
 

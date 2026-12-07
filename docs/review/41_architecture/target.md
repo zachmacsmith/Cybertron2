@@ -1093,6 +1093,76 @@ its own right.
 
 Open for Zach (QA-18). This bears on L-106 (37.2 with 37.4), information_economics.md (37.2) and notes.md (37.4).
 
+### 18e. Institutions as uses of media, and what a growing society needs (exploration, 7 Dec; nothing decided)
+
+Zach: "other stuff within society work within mediums that they have to utilise themselves, eg institutions don't exist within the
+physics of a world, but the inevitability of its legal systems, laws, interrogations, court systems etc. legislation is only law
+with power, which is what cybertron 1 lacked. But does this fall short? Thinking beyond of the things in the current institution
+mechanisms, as societies scale are there other better things they might need".
+
+**The reading taken.** An institution is a pattern in how people use media: speech, writing, marks, tokens, places, force, habit.
+A law has power only where people with power back it. Cybertron 1's law had power with no one wielding it, so whether a law was
+obeyed could never be an outcome. Here it is one: compliance becomes measurable.
+
+**Architectural consequence:** as a society grows, its institutional capacity grows in the world's media and in minds, not in the
+society layer. The layer stays thin (§18d): habit and a co-resident group's shared belief.
+
+**Does it fall short? Yes, in four ways.**
+1. **Media are missing.** A media-only model works only if the media exist. The engine has:
+   - speech at a node, and a meeting called for the next morning (`meet`);
+   - guard, watch, and attack (rob or hurt);
+   - lines painted or carved on buildings and monuments;
+   - coin, seeded (D2-28);
+   - acting for others (D2-37);
+   - agreements.
+
+   The table below lists what it lacks.
+2. **Common knowledge has no medium of its own.** Sanction by many people needs each of them to know that the others know (the
+   point of public ritual). A morning meeting is the nearest thing. Grounded in perception, and not a social fact: what is done
+   or said at a gathering is seen by all present, and each knows who else was there.
+3. **Time.** Institutions take generations to form, and runs are years at most. A world seeded with a past (D4-21) can start with
+   institutions held in their media: a law carved on the hall, a reeve's tally, the shared belief of who judges. Emergence from
+   nothing is not needed, and in a run's length is unlikely.
+4. **Population.** Institutions of scale need populations at scale, and the cost of minds bounds that. This is the binding
+   limit, more than any mechanism.
+
+**What a growing society needs, as media.** The status is read from verbs.py and the records, 7 Dec.
+
+| Problem as it grows | Medium | Status |
+|---|---|---|
+| trust among strangers | witnesses, oaths, guarantors, reputation carried as talk; money as a memory that replaces a ledger | witnesses (perception) and talk exist; coin seeded |
+| authenticity at a distance | seals, a known hand, sworn couriers | not built (parchment, seals and quills deferred: L-121) |
+| evidence of whose a thing is | marks: brands on beasts, boundary stones, marked sacks; goods that keep a trace of where they came from | not built: after a theft, a good is indistinguishable, so a court has nothing to look at |
+| finding out | searching a store or a load; questioning; holding a person | looking into a building through an open door; speech; holding a person is not built (no detention) |
+| force at scale | armed specialists fed from a store | guard and attack exist; wages through agreements |
+| common knowledge and legitimacy | gatherings, ritual, festivals, monuments | `meet`; lines on monuments; ritual and religion are a missing domain (Q-47, L-25) |
+| coordination in time | a calendar, a market day, a fair | a market day as a seeded custom (D2-137): a habit, rightly not physics |
+| coordination at a distance | messengers; signals (beacons, bells, horns) | messengers exist; signals do not (a sense that crosses edges at speed) |
+| legibility to a ruler | standard measures, a census, a survey, surnames | people see the engine's quantities; a census would be writing and labour (documents not built) |
+| bodies that outlive their members (a guild, a monastery, a town) | a seat, a treasury, documents, remembered offices | seats and stores exist; documents not built |
+| pooling risk | a common granary, mutual aid | stores and agreements exist |
+| representation | delegates, acting for others | acting for others exists |
+
+**What not to add:** reputation scores, legitimacy or trust meters, crime detection. Each is the society layer overreaching again
+(§18d). Legitimacy is what people believe, produced through media.
+
+**Ranked, as a society grows past a village** (a judgement, not measured):
+1. marks and provenance, which make ownership evidence and courts possible;
+2. documents with authentication (seals);
+3. common knowledge through acts done at gatherings;
+4. holding a person;
+5. signals at a distance.
+
+Ritual and religion are the largest missing medium of legitimacy, but they are a domain in themselves (L-25, Q-47).
+
+**Whose:**
+- documents and their economics: 37.2 (information_economics.md), with 37.4 (spec/information);
+- marks on beasts: herds;
+- holding a person: conflict;
+- gatherings and common knowledge: the senses guide.
+
+The architectural claim is only that all of these are world media and mind content, not society-layer state.
+
 ## 19. Coupling measured, and three encapsulations (7 Dec)
 
 Zach: "I feel like there are too many randomly writing specific things across and a lot of coupling so it is a bit of a mess? is

@@ -1192,3 +1192,11 @@ To 37.2 (W-86, households generalised into institutions) and 37.4 (spec/institut
   builds on L-106's direction of 12 Nov and on information_economics.md, notes.md and D4-64.
 - **Its consequence:** documents, tallies and scribes would carry more of the record, so that unbuilt system matters earlier.
 - **Correction:** DA-5's text is trimmed to "people enforce: no institution's rule makes the engine refuse an act".
+
+### 7 Dec, arch (W-112): media a growing society needs (target.md §18e, exploration)
+
+- **The argument:** institutions grow in world media and minds, not in the society layer.
+- **Ranked missing media:** marks and provenance (brands, boundary stones, marked goods); documents with seals (L-121); common
+  knowledge through acts done at gatherings; holding a person; signals at a distance.
+- **Owners:** each is its area's. Nothing is briefed; deferred LA-1. 37.2, 37.4: this bears on information_economics.md, Q-47's
+  missing domains and W-86.
