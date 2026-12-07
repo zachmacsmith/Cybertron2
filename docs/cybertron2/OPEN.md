@@ -166,6 +166,7 @@ takes L-100 and up. Rows below L-60 keep their numbers.
 | QA-9 | **Whether a CI job on every push runs a small set of stored bot-played replays (Eelmouth, an old world, a generated one), the prompt snapshots, the four counters and the load check, while sessions still run only the touched modules' tests (D2-355) (target.md §16 item 1)** | | arch |
 | QA-10 | **Whether the social structure (institutions as rows, membership, offices, claims, the household book, agreements) becomes its own part that physics never imports, meeting it through five declared ports (default sources, concern, home, life events, settlement), with a society section in the world file that an arm can swap (target.md §18)** | | arch |
 | QA-11 | **Whether the programme's contracts are expressed as row schemas checked at load, signatures checked at registration and one conformance test over every registered implementation (not abstract classes alone, since no type checker runs), sit only at boundaries and never inside a feature, and are frozen only at two implementations with a machine check (contracts.md)** | | arch |
+| QA-12 | **Whether to record as a rule: a feature's records and registries are reached only through its declared public interface (named operations such as herd.move, registration calls, declared queries), checked in CI (target.md §19)** | | arch |
 
 ## Offers and promises
 
