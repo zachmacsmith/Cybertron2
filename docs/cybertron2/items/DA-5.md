@@ -13,4 +13,4 @@ date: 7 Dec
 replaces_text: D4-23's clause that an institution's code may refuse its own members' trespass outright (spec/world/holding.md)
 source: "conversation (7 Dec: \"People enforce.\"), answering QA-15 (target.md §18b)"
 ---
-**People enforce: no institution's rule makes the engine refuse an act, of members or of anyone else; a rule changes records, defaults and what people are told, and whether it is kept is what people do.**
+**People enforce: no institution's rule makes the engine refuse an act, of members or of anyone else.**

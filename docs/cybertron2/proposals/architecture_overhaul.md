@@ -264,6 +264,18 @@ The whole engine; `feature_packages.md` (to be revised or replaced by this); `sp
     another's store). Ask QA-16.
   - **Zach's macro question:** institutions may define named compositions of the society operations, with no loops, checked when
     defined, spreading as text, staged after W-86. Ask QA-17. Weak points: over-obedience, defaults as real power, prompt budget.
+- **7 Dec (what the engine may know about a society, target §18d; exploration):** Zach asked whether even recording is overreach,
+  since record-keeping "should be technology", and where the line should be.
+  - **Candidate tests:** the engine compresses only what a group did without a tool or a specialist; it never holds a social fact
+    nobody could be wrong about.
+  - **What that leaves the layer:** habit (the book) and a co-resident group's shared belief. That is the feasibility floor for the
+    night, homes, default draws and succession.
+  - **Where the rest goes:** records become objects in the world (documents not yet built), memory stays in minds, and agreements,
+    collection and enforcement are speech and acts.
+  - **Corrections and holds:** §18c's table is marked as overreaching by these tests. DA-5's text is trimmed to what Zach said. The
+    defaults of QA-10, QA-16 and QA-17 are put on hold. Ask QA-18, with no default.
+  - **Weak points:** LLM memory is not human memory; the cost moves to reading; it loads an unbuilt document system; customs
+    already live in minds (D4-64); the group's size is unchosen. It may run as a world option (L-106's direction).
 
 ## Sources
 

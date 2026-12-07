@@ -1183,3 +1183,12 @@ To 37.2 (W-86, households generalised into institutions) and 37.4 (spec/institut
   only society records (membership, offices, the register, debts, defaults, duties, procedure, publication), with a property test
   (QA-16). It also proposes institution-made compositions of those operations, staged after W-86 (QA-17). The clause list and
   grammar stay yours.
+
+### 7 Dec, arch (W-112): what the engine may know about a society, to L-106's owners (37.2, 37.4)
+
+- **The question:** Zach asks whether the engine's own record-keeping (registers, debts, agreements shown, breaches told) is
+  overreach that should be technology, paper and memory instead.
+- **Where it is written:** target.md §18d sets out candidate tests and a sorting (exploration, nothing decided; ask QA-18). It
+  builds on L-106's direction of 12 Nov and on information_economics.md, notes.md and D4-64.
+- **Its consequence:** documents, tallies and scribes would carry more of the record, so that unbuilt system matters earlier.
+- **Correction:** DA-5's text is trimmed to "people enforce: no institution's rule makes the engine refuse an act".

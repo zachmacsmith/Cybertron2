@@ -940,7 +940,7 @@ docs/design_laws_rights_capabilities.md):
 - **What it gave:** agents invented institutions with it: escrow, insurance pools, lotteries, courts, a patent office, a registry
   of lineage (archive/laws/).
 
-**Cybertron 2 under DA-5: a law decides only what the society layer holds.**
+**Cybertron 2 under DA-5: a law decides only what the society layer holds.** *(7 Dec: by §18d's tests, much of this table is record-keeping done for free and overreaches; it stands only as a step in the exploration.)*
 
 | A law may change | Example | How it reaches the world |
 |---|---|---|
@@ -1020,6 +1020,78 @@ reaped to the seat's store, and the reeve has the duty of collecting it.
 **Whose:** the boundary (the test, DA-5) is the architecture's. The clause list and the grammar are 37.4's (law.md) and
 37.2's (rules_as_norms.md, W-86). holding.md's line that "the institution's code may refuse its own members' trespass" is 37.4's
 to rewrite to DA-5.
+
+### 18d. Where the line is: what the engine may know about a society (exploration, 7 Dec; nothing decided)
+
+Zach: "my main concern is not wanting the institutional layer to overreach. Even if it automates just recording things, that is
+automating information keeping that should be technology? Require paper, or otherwise the fallibility of memory? ... if we need
+scribes for every single thing, that's just more expensive, but at the same time it does make sense as a purpose of labour ...
+Maybe better technology in world can automate more, but then the societal layer itself would be taking this away? What it really
+captures is just shared culture in habits ... or decision-making at enough of a micro layer, some other things can live in actual
+conversations, labour etc.? Where should the line be?"
+
+**The shift.** DA-5 limits what the layer may *do*. This question limits what it may *know*. It is a larger cut. By its measure,
+§18c's table overreaches: a levy that creates debt records, an engine-held register, duty lines shown to office holders, and
+tracked publication are all record-keeping done for free.
+
+**Candidate line, two tests:**
+1. **Tools:** the engine may compress only what a group did without a tool or a specialist. Whatever real people needed writing,
+   a tally, a mark, a scribe or a messenger for is technology and labour in the world.
+2. **Fallibility:** the engine never holds a social fact that nobody could be wrong about. A group's shared belief may be held,
+   because it can be wrong and can disagree with another group's. A register that is simply true may not.
+
+**The feasibility floor.** The day reads some of the society when nobody chooses anything:
+- the night's meal: whose store, in what order, what share (`night.py`, the book's `first` and `share`);
+- where each person sleeps (home);
+- the default draw for work (`may_take`);
+- a newborn's household, and who succeeds a head.
+
+These need a co-resident group's membership, its homes and its habits. That is the least the layer can hold and still run a day.
+
+**Sorted by the two tests:**
+
+| Where | Holds | Built today |
+|---|---|---|
+| **Society layer** (the compression) | **habit**: routines that run without a daily choice, set by the person or the group (the book); **a co-resident group's shared belief**: who is in it, who heads it, whose field by custom. Changed only by acts the group sees; can be wrong | the book; membership, head and homes (but as engine truth, not belief) |
+| **Minds** | what each person remembers: debts and promises, customs and values (D4-64 lines), whether a rule was kept, judgments | memory and kept lines (D4-61, D4-64); 8 private notes (notes.md, built, undecided); 38.68 found 121 people keeping their own debt notes |
+| **The world** (technology) | records as objects: lines painted or carved on buildings, documents, tallies, marks, a register at a seat, a ledger as a container (D2-33) | lines on buildings (D2-169, D2-170). Parchment, documents, letters, scribes: **not built** (information_economics.md) |
+| **Speech and acts** | agreements made in talk, proclamation, collection, enforcement, judgment | speech at a node; acts |
+
+**What overreaches today, by these tests** (most already named in L-106 and L-174):
+- the global claims table, read as truth by `rights()` and `may_take()`;
+- agreements shown every turn with their terms and arrears, settled automatically, and known household-wide (L-106 (2), (3));
+- thefts and breaches told automatically (L-174);
+- engine snapshots shown as memory ("as you last saw them": L-106 (1)).
+
+**Law under this line.** A law is text: proclaimed, carved on the hall, written down, or remembered as a kept line. It reaches the
+engine only when a person or a household adopts it into its own book as a habit. Institution-made compositions (QA-17) survive as
+compositions of book habits, spreading as text.
+
+**Technology automates by making the object cheaper or more durable,** never by the engine holding the fact: parchment, then the
+press; a split tally both parties keep. Record-keeping then stays a reason for labour, and the register stays a chokepoint an
+office can hold, as scenario_design.md asks ("the record and belief" as leverage; "a register" as a chokepoint).
+
+**Where it is weak:**
+1. **LLM memory is not human memory.** Losses come from the memory design (a length cap that grows with age; 8 notes), not from
+   how people forget. If debts live only in minds, results about credit and trust partly measure that design, and must be read so.
+2. **Cost moves to reading.** A register read whole bloats the prompt. Documents would have to be read in part ("the entry for the
+   east field").
+3. **It loads an unbuilt system.** Documents, letters and scribes do not exist yet. Until they do, the world's only records are
+   lines on buildings and memory, so the line cannot be drawn fully before them.
+4. **"Shared culture in habits" is narrower than it sounds.** Customs and values already live in minds as kept lines (D4-64), not
+   in a society layer. What the layer uniquely holds is routine and a co-resident group's shared facts. That is smaller than
+   "culture".
+5. **The group's size is unchosen.** A household's shared belief is plausible. A village of 30 to 100 that all meet is plausible
+   for pre-literate custom. A lordship over several villages is not. Where shared belief stops and writing is needed is a
+   parameter, not a given.
+
+**It can be an experiment, not only a choice.** L-106's direction (37.2, 12 Nov, not decided) is: the engine keeps what each person
+knows of but shows only what they wrote; agreements as events both saw, paid by deliberate acts, with tallies, bonds and ledgers
+as the reliable record; and "each change first as a world option against the null arm". Engine-kept records against world-kept
+records, on one world and seed, asks how much a society's order rests on its capacity to record. That is a research question in
+its own right.
+
+Open for Zach (QA-18). This bears on L-106 (37.2 with 37.4), information_economics.md (37.2) and notes.md (37.4).
 
 ## 19. Coupling measured, and three encapsulations (7 Dec)
 
