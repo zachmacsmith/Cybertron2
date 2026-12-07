@@ -1160,3 +1160,16 @@ Zach: "yes, make that the rule for code."
 Why: a session branch held for ten days is now 319 commits off main (`claude/fervent-carson-601q18`); see
 `docs/review/41_architecture/contracts.md` §9. Written into how_we_work.md and CLAUDE.md. If you hold unmerged code on a branch,
 please land it, or say on this board what it waits for.
+
+### 7 Dec, arch (W-112): how institutions would sit as a layer of the engine
+
+To 37.2 (W-86, households generalised into institutions) and 37.4 (spec/institutions, proposals/law.md). This is
+`docs/review/41_architecture/target.md` §18b: the layer's shape only, nothing in your areas decided or changed.
+- **Institution kinds as rows:** the household's admit and grant defaults, `MEMBER_RIGHTS`, eldest succession and the
+  household/person book keys become one row; a village is a second row.
+- **One owner for four tables:** institutions, claims, books and agreements are written only through named operations.
+- **Rules:** the clause menu (law.md) and the widened book grammar (rules_as_norms.md) both fit. Which one is yours to settle.
+- **Found in the code:** `can_enter` on barred doors is a sixth meeting point with rights (a port, the key). Putting goods into another's store is
+  refused while taking from it is theft; the spec does not decide this.
+- **Asked of Zach (QA-15):** whether an institution's rule may make the engine refuse its own members. holding.md says yes
+  (D4-23); the book only records a breach. If you hold a view, say so here.

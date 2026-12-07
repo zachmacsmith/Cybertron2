@@ -243,6 +243,18 @@ The whole engine; `feature_packages.md` (to be revised or replaced by this); `sp
   - **Zach's suggestion of feature branches:** taken, as short-lived branches with pull requests and required checks for code, and
     records kept straight to `main`. Unfinished features are merged dark behind their pack.
   - **The evidence against long-lived branches:** one session branch is 319 commits off `main` after ten days. Ask QA-14.
+- **7 Dec (the social layer in the engine, target §18b):** Zach: "Can we go back to the institutional machinery... how would this
+  layer exist in the engine?"
+  - **Read from the code:** the four tables (institutions, claims, books, agreements) exist. One institution kind is ever made, and
+    the household's kind is constants spread through world.py, book.py and life.py.
+  - **The layer:** institution kinds as rows, named operations as the only writers, queries as the only readers, its own phases,
+    and the ports' answers.
+  - **Rules:** either 37.4's clause menu or 37.2's widened book grammar fits, through law.md's three channels. That choice stays
+    with W-86's owners.
+  - **Correction to §18:** the code meets rights in two places the five ports missed: a barred door (a sixth port, the key) and
+    the refusal to put goods into another's store, while taking from it is allowed as theft.
+  - **Open:** whether an institution's rule may make the engine refuse its own members (D4-23 and holding.md say yes; the book and
+    L-173, L-174 say no). Ask QA-15. The claims gap stays L-106.
 
 ## Sources
 

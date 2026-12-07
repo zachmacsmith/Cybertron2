@@ -831,6 +831,86 @@ kernel → world rules (physical) → **society** → minds → the day → run 
 It may read physical state, but not write it except through the primitives. The physical part declares its ports and never
 imports it.
 
+### 18b. The layer in the engine (7 Dec)
+
+Zach: "Can we go back to the institutional machinery... how would this layer exist in the engine?"
+
+**What already exists, read from the code (7 Dec).** Most of the data is there; the boundary and the kinds are not.
+- `s["institutions"]`: `{id: {kind, name, members, offices, rules, order, succession, heir, model}}` (schema.py:31). Only one kind
+  is ever made, `household`; `kind == "household"` is tested in farm.py, here.py and world.py.
+- The household's "kind" is constants spread through the code:
+  - the admit and grant defaults (`{"admit": "head", "grant": "members"}`, written three times in world.py: the seeding at :224-232
+    and `found` at :837);
+  - the head holds every right and members hold access and withdrawal (`MEMBER_RIGHTS`, world.py:48, applied in `rights()`);
+  - the eldest adult succeeds by default (`_eldest`);
+  - a book belongs to a household or a person, and nothing else (`household:` and `person:` keys, book.py:76).
+- `s["claims"]`: one global table, read as truth by `rights()`, `may_take()` and `can_enter()` on `World`.
+- `s["books"]`: the household book, already one feature unit with its data, acts and processes listed (book.py docstring).
+- `s["agreements"]`: offers and debts (agreements.py).
+- Life writes succession and membership itself (life.py: dawn succession :110-150, death and inheritance :520-540).
+
+**What the layer would be.** A package of its own (`society/`), owning those four tables, with:
+1. **Institution kinds as rows.** The household row holds what is now constants: its offices (`head`), who may admit and grant,
+   which rights each office and each member holds, the succession default, which things it may hold, who may own a book in its
+   name. A village is a second row: members are households (D4-18 already allows an institution as a member), an office (a reeve),
+   a seat (a building at a node), and what it may hold (a common). No new code for a new kind, only a row, unless it needs a new
+   operation.
+2. **Named operations**, the only writers of its tables: `admit`, `leave`, `found`, `appoint`, `succeed`, `claim`, `grant`,
+   `revoke`, `set_rule`, `offer`, `accept`, `settle`, `owe`. The acts in verbs.py and settle.py call these.
+3. **Queries**, the only readers outside: `members`, `head`, `household_of`, `rights`, `institutions_of(person)`, `duties_of(person)`,
+   `owed_by(person)`.
+4. **Its phases**, registered in the day's order: at dawn, the answers to life events (succession, a newborn's membership,
+   inheritance); in the evening, the book's rules and admissions; at a season's end, any rule timed to it (a levy falls due).
+5. **The ports' answers** (§18's table), wired in by the day.
+
+**How a rule takes effect, without choosing between the two designs on the table.** Two candidates exist, owned by others:
+37.4's clause menu (proposals/law.md, discussion: clauses written in Python with parameters) and 37.2's widened book grammar
+(proposals/rules_as_norms.md, speculation: the household book's grammar with `may` / `may not` and books above the household).
+Either fits the layer, because both reduce to the same three channels (law.md):
+- **records changed by the layer's own operations at its phases** (a levy makes one debt record per household; a membership term
+  changes a member list);
+- **duties shown to an office holder** through a query, done by ordinary acts;
+- **judgment by people**, recorded through the same operations when a ruling is reached.
+
+The engine never moves goods at a distance for a rule and never judges. Which grammar carries the rules is 37.2's and 37.4's
+choice under W-86, not the architecture's.
+
+**The meeting points, corrected against the code.** §18's five ports (default sources, concern, home, life events, settlement)
+miss two places where the code meets rights today:
+- **a barred door:** `can_enter` (world.py:648) lets anyone at the node through an open door, and through a barred one only
+  holders of `access`. The barrier is physical; who holds its key is social. This becomes a sixth port, the **key**.
+- **putting goods into another's store:** refused (verbs.py:2060, :2080), while taking from it is allowed and recorded as theft
+  (verbs.py:2359-2386). This asymmetry is undecided in the spec. It should be named, and then either kept as a key or removed.
+
+**The open choice: may an institution's rule make physics refuse its own members?** The documents disagree:
+- yes: D4-23 and `spec/world/holding.md`, "The institution's code may refuse its own members' trespass outright (members consented
+  to its rules by joining)"; law.md's example (a member's fifth beast refused on the common), in discussion;
+- no, so far as built and directed: the book records a breach and does not refuse it (book.py: "going against a household rule is
+  recorded"); Zach, 23 Nov, that breaches are seen and enforced by people (L-173, L-174).
+
+If yes, it is a **restraint** port, kept narrow: asked at the act's chokepoint, applying only to the institution's own members,
+only within its reach, and only for rules in its kind's row. If no, there is no such port, and every rule acts through records,
+duties and people. This is Zach's call (QA-15).
+
+**The claims gap (L-106, Zach's).** The spec says a register is a document at an institution's seat, and that what a person
+believes about a claim is in their knowledge. The code has one global claims table, read as truth by `rights()`. The layer makes
+the line visible, but does not settle it: does the engine hold recognised claims as facts, or only possession, with the
+register as a thing at a place?
+
+**One case, end to end: a village common with a grazing limit.**
+1. *Seeding:* the world file's `society` section names the institution `village:Ash` (kind `village`, members the four households,
+   a reeve, its seat the hall at Ash) and a claim of the common pasture by `village:Ash`.
+2. *The rule:* "members may graze 4 beasts on the common", written in whichever grammar W-86 chooses and held in the village's
+   book.
+3. *The day:* a member drives a fifth beast onto the common.
+   - With the restraint port, the act is refused, naming the rule.
+   - Without it, the act happens; the herd move is an event at the place, and `concern` makes the village's members concerned in
+     it. Those present see it (the senses guide: a change grounded in state); the reeve's duty line may include watching the
+     common; what follows is people.
+4. *Minds:* the member sees "You may graze 4 beasts on the common (the village of Ash)" through `rights` and the book's reading,
+   only if the rule was proclaimed to them.
+5. *Herding code:* not changed. It asks `concern` and, if the port exists, `restraint`. It never reads `s["institutions"]`.
+
 ## 19. Coupling measured, and three encapsulations (7 Dec)
 
 Zach: "I feel like there are too many randomly writing specific things across and a lot of coupling so it is a bit of a mess? is
