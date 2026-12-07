@@ -414,6 +414,14 @@ Two halves, so that every rule stays in the engine:
   preview's pace, each person on their own phase: the stroke drawn back, then landing with what it throws up (chips, cut stalks, a
   clod, sparks, flung seed, a ripple). Which tool is the engine's (the act's technique, vocab.js TECH_TOOL); the stroke is a
   presentation choice. The end of a day shows the first frame.
+- **The hour by its light** (relief.js sunAt, dayLight, dayGrade; Zach, 7 Dec, O-9): a presentation choice, as the hour is. The
+  light keeps its direction (north-west, so hills read as hills) and changes its character: the sun's height runs from dawn
+  (t = −0.15) through noon to sunset (t = 1) as sin^1.6, its noon height by the season (summer 1, spring and autumn 0.65, winter
+  0.35); a low sun strengthens the slope light on the bare ground (up to 1.7 × the map's) with warm lit sides and cool shade, a high
+  sun flattens it (a summer noon at 0.6 ×) and whitens the whole picture a little; a low sun gilds everything (redder after noon).
+  The weather counts: clear sun fully, gale 0.6, rain 0.3, snow 0.2, heavy rain 0.15, fog 0.1, a storm a third of that. Only on
+  ground the land drew that nothing stands on (buildings, trees, roads and yards take only the colour); a hand-made world, with no
+  slope light, only the colour. Dusk and night as before. Each frame works straight on the painter's buffer (about 15 ms).
 
 ## 12. A generated world's ground truth (cybertron2/landgen; c2viz/ground.py, js/ground.js)
 

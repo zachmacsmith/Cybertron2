@@ -57,9 +57,10 @@
   // one frame of the day at time t (-0.1 the talk before work, 0 to 1 the work, past 1 dusk and night)
   function nodeAt(cv, V, nid, day, t) {
     const A = anim(V, nid, day), done = t >= 1 ? "night" : A.acts.filter((a) => a.t1 <= t).length;
-    if (!A.cache[done]) { V.__at = { day, key: done, rec: dayRec(V, day, t) }; try { const o = node(cv, V, nid, day, { noPeople: true }); A.cache[done] = { buf: o.P.save(), out: o }; } finally { V.__at = null; } }
+    if (!A.cache[done]) { V.__at = { day, key: done, rec: dayRec(V, day, t) }; try { const o = node(cv, V, nid, day, { noPeople: true, sun: true }); A.cache[done] = { buf: o.P.save(), out: o }; } finally { V.__at = null; } }
     const C0 = A.cache[done], o = C0.out, W = o.width, H = o.height, P = Px(cv, W, H); P.restore(C0.buf);
     const hot = o.hotspots.filter((h) => h.kind !== "person"), dark = t >= 1 ? Math.min(0.55, 0.25 + (t - 1) * 3) : t > 0.9 ? (t - 0.9) * 2.5 : 0;
+    const sun = X.dayLight(P, o.sun, t, o.season);                                                   // the hour by its light (relief.js)
     const ppl = A.people.map((q) => { const [x, y, moving] = posAt(q.keys, t), w_ = q.work.find(([a, b]) => t >= a && t < b); return { q, x: x | 0, y: y | 0, moving, act: w_ && w_[2] }; })
       .filter((r) => !(t >= 1.02 && (r.q.indoors || (r.q.end.slept && r.q.end.slept !== "out") || r.q.end.alive === false || r.q.end.at !== nid))).sort((a, b) => a.y - b.y);   // night: the night log's beds, the dead as their bodies, those gone on the road
     wildNight(P, V, D(V, day), nid, geom(V, nid), t);                                                // the night's raid (D2-199)
@@ -68,11 +69,12 @@
         tool: r.act ? toolFor(r.act) : null, pregnant: p.pregnant,
         frame: r.act ? Math.floor(t * WORK_FPS + (hstr(r.q.name) % 97) / 97 * 2) : 0 });                      // the act's two frames
       hot.push({ kind: "person", id: r.q.name, x: r.x - 1, y: r.y - 9, w: 7, h: 11, label: r.q.name + (r.act ? ` · ${r.act.verb}${r.act.tech ? " " + r.act.tech : ""}${r.act.for ? " for " + r.act.for : ""}` : r.moving ? " · walking" : t < 0 ? " · talking" : "") }); }
+    X.dayGrade(P, sun);
     if (dark > 0) { for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) P.mix(x, y, "#1b2444", dark);
       if (t >= 1) for (const b of Object.values(D(V, day).buildings)) { const pl_ = geom(V, nid).placeOf[Object.keys(D(V, day).buildings).find((k) => D(V, day).buildings[k] === b)]; if (!pl_ || !(b.sleepers || []).length) continue;
         const dx = pl_.x + (pl_.w >> 1), dy = pl_.y + pl_.h - 2; for (const [a, c] of [[0, 0], [1, 0], [0, -1], [1, -1]]) P.put(dx + a, dy + c, "#f0c060"); P.mix(dx - 1, dy + 1, "#f0c060", 0.4); P.mix(dx + 2, dy + 1, "#f0c060", 0.4); } }
     P.flush();
-    return Object.assign({}, o, { hotspots: hot, t, phase: t < 0 ? "talk" : t < 0.3 ? "morning" : t < 0.6 ? "midday" : t < 0.9 ? "afternoon" : t < 1 ? "dusk" : "night", acts: A.acts.length });
+    return Object.assign({}, o, { hotspots: hot, t, sun: sun.h, phase: t < 0 ? "talk" : t < 0.3 ? "morning" : t < 0.6 ? "midday" : t < 0.9 ? "afternoon" : t < 1 ? "dusk" : "night", acts: A.acts.length });
   }
   Object.assign(X, { ANIM, dayRec, anim, posAt, nodeAt });
 })(C2X);

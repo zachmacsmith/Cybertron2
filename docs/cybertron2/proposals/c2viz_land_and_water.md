@@ -85,6 +85,10 @@ along the water, rising rings by S/K, the covers' looks), and the contract in `c
   one... all of one colour looks kinda weird"); a middle ground (colours halfway, light at under half) was tried. Then Zach: "Do the
   proper fix" (O-8): light from each pixel's own slope on smoothly joined heights with a drawn roughness by ecosystem, and the wild
   ground's own detail by ecosystem (bracken, stones, gorse, rushes, tussocks), at both scales (c2viz/js/relief.js; ENGINE.md §12).
+- **7 Dec 2026:** Zach asked whether the light changes through the day (it did not: the north-west light is fixed, and the engine
+  holds no hour within a day). Lighting from the sun's true quarter would turn hills to hollows on a north-up picture, so the offer
+  was the light's character instead (O-9); Zach: "Do the time-of-day light in the day view". Built: low warm sun strong on slopes
+  at either end of the day, flat and white at noon, by season and weather (ENGINE.md §11; js/relief.js, day.js, node.js, core.js).
 
 ## Sources
 

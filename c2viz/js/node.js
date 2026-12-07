@@ -9,6 +9,7 @@
     const cellNode = new Int16Array(W * H).fill(0), occ = new Uint8Array(W * H);
     const NR = nodeRelief(V, nid);
     const ctx = paintLand(P, V, day, W, H, [nid], cellNode, G.REG, 1, rng(hstr(nid) ^ M.seed), occ, { scale: "node", courses: G.courses.concat(NR.rivers), relief: NR });
+    const g0 = opts.sun ? P.save() : null;                                                          // the bare ground, for the day's light (relief.js dayLight)
     const n2 = noise(M.seed ^ 5), paint = paintRoad(P, occ, ctx.LV, W, H, ctx.face);
     for (const e of G.exits) {                                                                       // roads leaving, from their ends' parcels
       const r = ST.roads[e.rid], worn = ((d.roads[e.rid] || {}).ends || {})[nid]?.worn || 0, faint = e.end.hidden && worn < 0.8;
@@ -56,6 +57,9 @@
     items.sort((a, b) => a.y - b.y).forEach((it) => it.f());
     out.hotspots.push(...wildHot);
     const wx = (d.places || {})[nid] || d;                                                              // the place's own (D4-111)
+    if (g0) { const g1 = P.save(), ground = new Uint8Array(W * H);                                    // where the ground still shows as the land drew it
+      for (let i = 0; i < W * H; i++) ground[i] = g1[i] === g0[i] && ctx.LV[i] > 0 ? 1 : 0;
+      out.sun = { light: NR.light, ground, weather: wx.weather, storm: wx.storm || 0 }; }
     weatherOver(P, W, H, wx.weather, rng(hstr("weather|" + day)), false, { rain: wx.rain, wind: wx.wind, frost: wx.frost, storm: wx.storm });
     { const v = { kind: wx.weather, rain: wx.rain, wind: wx.wind, storm: wx.storm || 0, fog: wx.weather === "fog" ? 1 : 0 };            // its sky
       skyOver(P, W, H, () => v, rng(hstr("sky|" + nid + "|" + day)), false, { alpha: 0.72, low: (x, y) => Math.max(0.3, 1.4 - 0.4 * (ctx.LV[y * W + x] || 1)) }); }

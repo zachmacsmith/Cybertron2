@@ -62,5 +62,42 @@
   const DETAIL_OF = (w) => /rock/.test(w) ? "rock" : /hill pasture|upland pasture|^hills$/.test(w) ? "hill" : /heath|sandy/.test(w) ? "heath"
     : /^moor$|bog/.test(w) ? "moor" : w === "scrub" ? "scrub" : /wet grassland|floodplain/.test(w) ? "rush" : /meadow/.test(w) ? "meadow"
     : /chalk/.test(w) ? "chalk" : /dune|coast/.test(w) ? "dune" : /fen|reed|salt|water/.test(w) ? "wet" : "grass";
-  Object.assign(X, { groundLight, DETAIL_OF, perlin });
+  // the hour in a day close up, by the light's character, not its direction (kept from the north-west, so hills read as hills):
+  // the engine holds no time within a day (a day is one step; its acts have an order, not a clock), so the hour is day.js's
+  // presentation, and so is this. The sun's height runs from dawn (t = -0.15) through noon to sunset (t = 1), its noon height by the
+  // season (summer 1, spring and autumn 0.65, winter 0.35: a northern sun); low sun lights the slopes more and warmer, with cool
+  // shade, high sun flatter and whiter; under cloud, rain, snow or fog the sun counts for little. On the bare ground only (the
+  // slope part): buildings, trees and people take only the colour of the light (dayGrade).
+  const NOON = { summer: 1, spring: 0.65, autumn: 0.65, winter: 0.35 };
+  const SUNNY = { clear: 1, gale: 0.6, rain: 0.3, "heavy rain": 0.15, snow: 0.2, fog: 0.1 };
+  function sunAt(t, season, weather, storm) {
+    const u = Math.max(0, Math.min(1, (t + 0.15) / 1.15)), h = (NOON[season] ?? 0.8) * Math.pow(Math.sin(Math.PI * u), 1.6);   // slow to rise and set
+    const s = t >= 1 ? 0 : (SUNNY[weather] ?? 0.8) * (storm ? 0.3 : 1);
+    return { h, s, low: Math.max(0, 1 - h / 0.6), eve: t > 0.45 };
+  }
+  // each pixel's channels go v → v·(1 − a) + b (a light, a shade and a tint at once), straight on the painter's buffer: a frame of
+  // the day is drawn many times a second, so no call per pixel
+  const rgb = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+  const WARM_AM = rgb("#ffcc80"), WARM_PM = rgb("#ffa050"), COOL = rgb("#3c4a78"), GOLD_AM = rgb("#ffd090"), GOLD_PM = rgb("#ff9850"), NOONW = rgb("#fffaf0");
+  const ch = (c, s, a, b) => { const v = ((c >> s) & 255) * a + b; return (v < 0 ? 0 : v > 255 ? 255 : v | 0) << s; };
+  function dayLight(P, sun, t, season) {
+    const S = sunAt(t, season, sun && sun.weather, sun && sun.storm);
+    if (!sun || !sun.light || S.s <= 0) return S;
+    const L = sun.light, G = sun.ground, B = P.buf, n = L.length;
+    const c = S.s * (0.7 - 1.1 * S.h), warm = S.s * S.low, wc = S.eve ? WARM_PM : WARM_AM;          // c: the slope light's change
+    for (let i = 0; i < n; i++) { const k = L[i]; if (!G[i] || !k) continue;
+      const d = c * k, r = k / 0.143; let up, m, col;                                                // up: + lighten, − darken; m: the tint
+      if (k > 0) { up = d * 0.8; m = warm > 0 ? Math.min(0.3, 0.25 * warm * r) : 0; col = wc; }
+      else { up = d * 0.75; m = warm > 0 ? Math.min(0.2, -0.15 * warm * r) : 0; col = COOL; }
+      const a = up > 0 ? up : -up, lift = up > 0 ? 255 * up : 0, keep = (1 - a) * (1 - m), q = 1 - m;
+      const x = B[i]; B[i] = ch(x, 16, keep, lift * q + col[0] * m) | ch(x, 8, keep, lift * q + col[1] * m) | ch(x, 0, keep, lift * q + col[2] * m); }
+    return S;
+  }
+  // the colour of the light over everything drawn: golden when the sun is low (redder in the evening), whiter at noon
+  function dayGrade(P, S) {
+    const g = 0.16 * S.s * S.low, w = 0.05 * S.s * S.h; if (g <= 0.005 && w <= 0.005) return;
+    const gc = S.eve ? GOLD_PM : GOLD_AM, B = P.buf, keep = (1 - g) * (1 - w), b = [0, 1, 2].map((j) => (gc[j] * g) * (1 - w) + NOONW[j] * w);
+    for (let i = 0; i < B.length; i++) { const x = B[i]; B[i] = ch(x, 16, keep, b[0]) | ch(x, 8, keep, b[1]) | ch(x, 0, keep, b[2]); }
+  }
+  Object.assign(X, { groundLight, DETAIL_OF, perlin, sunAt, dayLight, dayGrade });
 })(C2X);
