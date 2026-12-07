@@ -1,0 +1,270 @@
+basin in a ring of hills 1 none today: True fill: True 0 7.5
+basin in a ring of hills 1 copper and grain today: False fill: True 0 7.7
+basin in a ring of hills 1 river and salt today: False fill: True 1 10.7
+basin in a ring of hills 1 fen and downs today: False fill: True 1 12.1
+basin in a ring of hills 2 none today: True fill: True 0 6.6
+basin in a ring of hills 1 lake and woods today: refused fill: True 1 10.7
+basin in a ring of hills 2 copper and grain today: False fill: True 0 7.6
+basin in a ring of hills 2 fen and downs today: False fill: True 1 10.9
+basin in a ring of hills 2 river and salt today: False fill: True 2 15.3
+basin in a ring of hills 3 none today: True fill: True 0 7.3
+basin in a ring of hills 2 lake and woods today: refused fill: True 1 13.2
+basin in a ring of hills 3 copper and grain today: False fill: True 0 9.5
+basin in a ring of hills 3 fen and downs today: False fill: True 1 14.8
+basin in a ring of hills 3 river and salt today: refused fill: True 2 18.1
+coast 1 none today: True fill: True 0 9.6
+basin in a ring of hills 3 lake and woods today: refused fill: True 1 14.5
+coast 1 river and salt today: False fill: True 1 11.6
+coast 1 fen and downs today: False fill: True 1 13.8
+coast 1 copper and grain today: True fill: True 2 18.9
+coast 2 none today: True fill: True 0 9.4
+coast 1 lake and woods today: refused fill: True 2 20.1
+coast 2 river and salt today: False fill: True 1 13.3
+coast 2 fen and downs today: False fill: True 1 13.6
+coast 3 none today: True fill: True 0 8.1
+coast 3 river and salt today: refused fill: True 0 9.1
+coast 2 lake and woods today: refused fill: True 2 20.3
+coast 2 copper and grain today: True fill: True 3 24.8
+coast 3 copper and grain today: True fill: True 1 13.7
+coastal strip under mountains 1 none today: True fill: True 0 8.3
+coast 3 fen and downs today: False fill: True 1 14.2
+coast 3 lake and woods today: refused fill: True 1 14.4
+coastal strip under mountains 1 copper and grain today: False fill: True 0 8.6
+coastal strip under mountains 1 river and salt today: False fill: True 3 14.7
+coastal strip under mountains 2 none today: True fill: True 0 9.5
+coastal strip under mountains 1 fen and downs today: False fill: True 1 14.1
+coastal strip under mountains 1 lake and woods today: refused fill: True 1 13.1
+coastal strip under mountains 2 river and salt today: False fill: True 2 12.2
+coastal strip under mountains 2 copper and grain today: False fill: True 0 8.9
+coastal strip under mountains 2 fen and downs today: False fill: True 1 11.9
+coastal strip under mountains 2 lake and woods today: refused fill: True 1 11.8
+coastal strip under mountains 3 none today: True fill: True 0 6.7
+coastal strip under mountains 3 river and salt today: refused fill: True 0 6.6
+coastal strip under mountains 3 copper and grain today: False fill: True 0 7.1
+confluence plain 1 none today: True fill: True 0 7.7
+coastal strip under mountains 3 fen and downs today: False fill: True 1 11.4
+coastal strip under mountains 3 lake and woods today: refused fill: True 1 10.7
+confluence plain 1 river and salt today: refused fill: True 2 15.6
+confluence plain 1 fen and downs today: False fill: True 1 12.5
+confluence plain 1 lake and woods today: refused fill: True 4 16.7
+confluence plain 2 none today: True fill: True 0 7.7
+confluence plain 1 copper and grain today: False fill: True 3 20.8
+confluence plain 2 river and salt today: False fill: True 2 16.0
+confluence plain 2 fen and downs today: False fill: True 1 11.9
+confluence plain 3 none today: True fill: True 0 7.0
+confluence plain 2 lake and woods today: refused fill: True 2 15.6
+confluence plain 2 copper and grain today: True fill: True 3 19.3
+confluence plain 3 river and salt today: False fill: True 2 14.6
+confluence plain 3 fen and downs today: False fill: True 1 11.6
+estuary and fens 1 none today: True fill: True 0 6.3
+confluence plain 3 lake and woods today: refused fill: True 2 15.0
+confluence plain 3 copper and grain today: True fill: True 3 18.8
+estuary and fens 1 river and salt today: refused fill: True 0 6.6
+estuary and fens 1 fen and downs today: False fill: True 0 7.1
+estuary and fens 2 none today: True fill: True 0 6.6
+estuary and fens 2 river and salt today: refused fill: True 0 6.8
+estuary and fens 1 lake and woods today: refused fill: True 3 14.9
+estuary and fens 1 copper and grain today: refused fill: True 3 19.4
+estuary and fens 2 fen and downs today: False fill: True 0 9.0
+estuary and fens 2 copper and grain today: False fill: True 2 17.3
+estuary and fens 3 none today: True fill: True 0 8.8
+estuary and fens 3 river and salt today: refused fill: True 0 8.9
+estuary and fens 2 lake and woods today: refused fill: True 2 19.9
+estuary and fens 3 fen and downs today: False fill: True 0 11.4
+fen with islands 1 none today: True fill: True 0 10.6
+estuary and fens 3 lake and woods today: refused fill: True 3 20.2
+estuary and fens 3 copper and grain today: True fill: True 3 27.1
+fen with islands 1 river and salt today: refused fill: True 4 15.6
+fen with islands 1 fen and downs today: False fill: True 0 11.4
+fen with islands 2 none today: True fill: True 0 10.3
+fen with islands 1 lake and woods today: refused fill: True 1 13.3
+fen with islands 1 copper and grain today: refused fill: True 2 20.9
+fen with islands 2 fen and downs today: False fill: True 0 7.9
+fen with islands 2 river and salt today: refused fill: True 1 11.8
+fen with islands 2 lake and woods today: refused fill: True 1 11.9
+fen with islands 2 copper and grain today: refused fill: True 2 15.9
+fen with islands 3 none today: True fill: True 0 7.7
+fen with islands 3 river and salt today: refused fill: True 0 7.8
+fen with islands 3 fen and downs today: False fill: True 0 8.1
+gated valley 1 none today: True fill: True 0 7.1
+gated valley 1 copper and grain today: False fill: True 0 9.9
+fen with islands 3 lake and woods today: refused fill: True 4 19.9
+fen with islands 3 copper and grain today: refused fill: True 3 22.5
+gated valley 1 river and salt today: False fill: True 2 19.4
+gated valley 2 none today: True fill: True 0 7.9
+gated valley 1 fen and downs today: False fill: True 1 15.2
+gated valley 1 lake and woods today: refused fill: True 1 15.3
+gated valley 2 copper and grain today: True fill: True 0 10.4
+gated valley 2 river and salt today: False fill: True 2 19.6
+gated valley 3 none today: True fill: True 0 9.7
+gated valley 2 fen and downs today: False fill: True 1 15.5
+gated valley 2 lake and woods today: refused fill: True 1 14.6
+gated valley 3 copper and grain today: False fill: True 0 9.4
+gated valley 3 fen and downs today: False fill: True 1 13.2
+gated valley 3 lake and woods today: refused fill: True 1 13.4
+gated valley 3 river and salt today: False fill: True 2 18.5
+isthmus 1 none today: refused fill: True 0 6.9
+isthmus 1 river and salt today: refused fill: True 1 11.9
+isthmus 1 fen and downs today: refused fill: True 1 11.7
+isthmus 1 copper and grain today: False fill: True 2 14.9
+isthmus 2 none today: True fill: True 0 7.1
+isthmus 1 lake and woods today: refused fill: False 6 22.3
+isthmus 2 river and salt today: False fill: True 1 12.9
+isthmus 2 fen and downs today: refused fill: True 1 13.0
+isthmus 2 copper and grain today: refused fill: True 2 20.0
+isthmus 3 none today: True fill: True 0 10.0
+isthmus 2 lake and woods today: refused fill: True 4 20.5
+isthmus 3 fen and downs today: refused fill: True 1 13.3
+isthmus 3 river and salt today: False fill: True 5 21.9
+isthmus 3 copper and grain today: True fill: True 2 20.8
+plain 1 none today: True fill: True 0 7.6
+isthmus 3 lake and woods today: refused fill: True 4 20.8
+plain 1 fen and downs today: False fill: True 1 13.8
+plain 1 river and salt today: False fill: True 2 18.0
+plain 1 copper and grain today: False fill: True 2 17.7
+plain 2 none today: True fill: True 0 7.2
+plain 1 lake and woods today: refused fill: True 2 16.4
+plain 2 river and salt today: refused fill: True 2 14.0
+plain 2 copper and grain today: False fill: True 2 13.6
+plain 2 fen and downs today: False fill: True 1 10.9
+plain 3 none today: True fill: True 0 6.7
+plain 2 lake and woods today: refused fill: True 2 14.2
+plain 3 river and salt today: refused fill: True 2 13.7
+plain 3 fen and downs today: False fill: True 1 9.9
+plain 3 copper and grain today: True fill: True 2 13.5
+plateau with few ascents 1 none today: True fill: True 0 6.3
+plateau with few ascents 1 copper and grain today: False fill: True 0 6.5
+plain 3 lake and woods today: refused fill: True 2 13.1
+plateau with few ascents 2 none today: True fill: True 0 8.0
+plateau with few ascents 1 fen and downs today: False fill: True 1 10.4
+plateau with few ascents 1 lake and woods today: refused fill: True 1 12.9
+plateau with few ascents 1 river and salt today: False fill: True 6 20.4
+plateau with few ascents 2 copper and grain today: True fill: True 0 9.4
+plateau with few ascents 3 none today: True fill: True 0 7.9
+plateau with few ascents 2 river and salt today: False fill: True 2 18.2
+plateau with few ascents 2 lake and woods today: refused fill: True 1 13.8
+plateau with few ascents 2 fen and downs today: False fill: True 1 14.4
+plateau with few ascents 3 copper and grain today: False fill: True 0 8.5
+plateau with few ascents 3 lake and woods today: refused fill: True 1 12.1
+plateau with few ascents 3 fen and downs today: False fill: True 1 13.5
+river through a range 1 none today: True fill: True 0 8.8
+plateau with few ascents 3 river and salt today: refused fill: True 6 22.6
+river through a range 1 copper and grain today: True fill: True 0 8.6
+river through a range 2 none today: True fill: True 0 6.7
+river through a range 1 fen and downs today: False fill: True 1 12.3
+river through a range 1 river and salt today: refused fill: True 2 18.6
+river through a range 1 lake and woods today: refused fill: True 1 12.6
+river through a range 2 copper and grain today: False fill: True 0 8.8
+river through a range 2 river and salt today: refused fill: True 2 17.6
+river through a range 3 none today: True fill: True 0 8.2
+river through a range 2 fen and downs today: False fill: True 1 16.2
+river through a range 2 lake and woods today: refused fill: True 1 13.5
+river through a range 3 copper and grain today: False fill: True 0 8.8
+river through a range 3 fen and downs today: False fill: True 1 14.8
+river through a range 3 lake and woods today: refused fill: True 1 15.6
+sand country 1 none today: True fill: True 0 8.5
+river through a range 3 river and salt today: refused fill: True 2 18.3
+sand country 1 fen and downs today: False fill: True 1 13.2
+sand country 1 river and salt today: False fill: True 2 18.8
+sand country 1 copper and grain today: refused fill: True 2 19.9
+sand country 1 lake and woods today: refused fill: True 2 21.0
+sand country 2 none today: True fill: True 0 9.3
+sand country 2 river and salt today: refused fill: True 2 19.1
+sand country 2 fen and downs today: False fill: True 1 16.6
+sand country 2 copper and grain today: refused fill: True 2 19.7
+sand country 2 lake and woods today: refused fill: True 2 19.4
+sand country 3 none today: True fill: True 0 9.4
+sand country 3 fen and downs today: False fill: True 1 14.3
+sand country 3 river and salt today: refused fill: True 3 19.1
+sand country 3 copper and grain today: refused fill: True 2 20.8
+scarp and vale 1 none today: True fill: True 0 10.2
+sand country 3 lake and woods today: refused fill: True 6 27.2
+scarp and vale 1 copper and grain today: True fill: True 2 20.0
+scarp and vale 1 river and salt today: False fill: False 3 23.4
+scarp and vale 1 fen and downs today: False fill: True 2 18.9
+scarp and vale 2 none today: True fill: True 0 10.8
+scarp and vale 1 lake and woods today: refused fill: True 6 27.9
+scarp and vale 2 copper and grain today: False fill: True 2 18.7
+scarp and vale 2 river and salt today: False fill: True 3 24.7
+scarp and vale 2 fen and downs today: False fill: True 1 15.4
+scarp and vale 3 none today: True fill: True 0 10.5
+scarp and vale 2 lake and woods today: refused fill: True 3 23.3
+scarp and vale 3 copper and grain today: False fill: True 2 24.0
+scarp and vale 3 river and salt today: refused fill: True 2 25.2
+scarp and vale 3 fen and downs today: False fill: True 1 23.1
+settled lowland and frontier 1 none today: True fill: True 0 13.4
+scarp and vale 3 lake and woods today: refused fill: True 1 22.2
+settled lowland and frontier 1 copper and grain today: True fill: True 0 14.3
+settled lowland and frontier 1 river and salt today: False fill: True 2 27.3
+settled lowland and frontier 1 fen and downs today: False fill: True 1 21.6
+settled lowland and frontier 2 none today: True fill: True 0 13.8
+settled lowland and frontier 1 lake and woods today: refused fill: True 1 21.8
+settled lowland and frontier 2 copper and grain today: False fill: True 0 13.4
+settled lowland and frontier 2 river and salt today: False fill: True 2 28.3
+settled lowland and frontier 2 fen and downs today: False fill: True 1 22.0
+settled lowland and frontier 2 lake and woods today: refused fill: True 1 21.4
+settled lowland and frontier 3 none today: True fill: True 0 13.3
+settled lowland and frontier 3 copper and grain today: False fill: True 0 14.3
+settled lowland and frontier 3 fen and downs today: False fill: True 1 21.6
+settled lowland and frontier 3 lake and woods today: refused fill: True 1 21.1
+settled lowland and frontier 3 river and salt today: refused fill: True 2 28.0
+twin bays split by a spur 1 none today: True fill: True 0 13.8
+twin bays split by a spur 1 copper and grain today: True fill: True 0 11.6
+twin bays split by a spur 1 fen and downs today: False fill: True 1 15.8
+twin bays split by a spur 1 river and salt today: False fill: True 2 20.9
+twin bays split by a spur 1 lake and woods today: refused fill: True 1 16.5
+twin bays split by a spur 2 none today: True fill: True 0 8.9
+twin bays split by a spur 2 copper and grain today: True fill: True 0 8.9
+twin bays split by a spur 2 fen and downs today: False fill: True 1 13.1
+twin bays split by a spur 2 lake and woods today: refused fill: True 1 12.5
+twin bays split by a spur 3 none today: True fill: True 0 6.2
+twin bays split by a spur 3 river and salt today: False fill: True 0 7.0
+twin bays split by a spur 2 river and salt today: False fill: False 6 22.5
+twin bays split by a spur 3 copper and grain today: False fill: True 0 7.2
+twin bays split by a spur 3 fen and downs today: False fill: True 1 11.5
+two valleys over a pass 1 none today: True fill: True 0 7.2
+twin bays split by a spur 3 lake and woods today: refused fill: True 2 10.8
+two valleys over a pass 1 copper and grain today: True fill: True 0 7.2
+two valleys over a pass 1 river and salt today: refused fill: True 2 14.8
+two valleys over a pass 2 none today: True fill: True 0 7.0
+two valleys over a pass 1 lake and woods today: refused fill: True 1 11.2
+two valleys over a pass 1 fen and downs today: False fill: True 2 15.7
+two valleys over a pass 2 copper and grain today: False fill: True 0 7.6
+two valleys over a pass 2 river and salt today: refused fill: True 2 14.9
+two valleys over a pass 2 fen and downs today: False fill: True 1 11.6
+two valleys over a pass 2 lake and woods today: refused fill: True 1 10.7
+two valleys over a pass 3 none today: True fill: True 0 6.8
+two valleys over a pass 3 copper and grain today: True fill: True 0 7.2
+two valleys over a pass 3 fen and downs today: False fill: True 1 11.0
+two valleys over a pass 3 river and salt today: False fill: True 2 14.5
+two valleys over a pass 3 lake and woods today: refused fill: True 1 11.9
+upland and moor 1 none today: True fill: True 0 7.0
+upland and moor 1 copper and grain today: False fill: True 0 6.5
+upland and moor 1 lake and woods today: False fill: True 0 6.6
+upland and moor 1 fen and downs today: False fill: True 1 10.4
+upland and moor 2 none today: True fill: True 0 6.6
+upland and moor 1 river and salt today: False fill: True 3 14.1
+upland and moor 2 copper and grain today: False fill: True 0 7.2
+upland and moor 2 lake and woods today: False fill: True 0 7.0
+upland and moor 2 river and salt today: refused fill: True 2 14.2
+upland and moor 2 fen and downs today: False fill: True 1 10.2
+upland and moor 3 none today: True fill: True 0 6.9
+upland and moor 3 copper and grain today: False fill: True 0 7.0
+upland and moor 3 lake and woods today: False fill: True 0 6.5
+upland and moor 3 fen and downs today: False fill: True 1 10.2
+upland and moor 3 river and salt today: refused fill: True 4 14.6
+watershed divide 1 none today: True fill: True 0 5.8
+watershed divide 1 copper and grain today: True fill: True 0 6.2
+watershed divide 1 fen and downs today: False fill: True 1 9.9
+watershed divide 1 river and salt today: refused fill: True 2 12.8
+watershed divide 1 lake and woods today: refused fill: True 1 9.6
+watershed divide 2 none today: True fill: True 0 6.3
+watershed divide 2 copper and grain today: True fill: True 0 6.2
+watershed divide 2 fen and downs today: False fill: True 1 10.2
+watershed divide 2 lake and woods today: refused fill: True 1 9.9
+watershed divide 2 river and salt today: False fill: True 2 12.8
+watershed divide 3 none today: True fill: True 0 6.7
+watershed divide 3 copper and grain today: False fill: True 0 6.3
+watershed divide 3 fen and downs today: False fill: True 1 10.3
+watershed divide 3 lake and woods today: refused fill: True 1 10.0
+watershed divide 3 river and salt today: refused fill: True 2 13.1

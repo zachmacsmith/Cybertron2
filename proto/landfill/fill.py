@@ -88,8 +88,58 @@ REGION_ONLY = {"by the sea"}
 
 # ---------------------------------------------------------------------------------------------------------- the land
 def land(conf: dict, seed: int, prims: list):
+    """The physical layers from the primitives. Primitives of kind 'tarn' (a lake of a stated area: an outcome primitive, prototyped
+    here) are not macro.py's: they are applied to the elevation in real space, after the shapes, through `_elevation`."""
     g = F.grid(seed, conf["size_km"], conf["km"])
-    return P.build(conf, g, copy.deepcopy(prims))
+    global _TARNS
+    _TARNS = [p for p in prims if p["kind"] == "tarn"]
+    try:
+        return P.build(conf, g, copy.deepcopy([p for p in prims if p["kind"] != "tarn"]))
+    finally:
+        _TARNS = []
+
+
+_TARNS: list = []
+TARN_LEVEL_PCT = 15
+_ELEVATION = P.elevation
+
+
+def _elevation(g, conf, mf):
+    """The elevation, with each tarn cut in: a bowl of the stated area below a water level, and a rim round it at least 2 m above
+    the level, so the hollow fills to the rim and no further (W-54 fault 9: the lake primitive digs a bowl and the water finds its
+    own spill, which gave nothing or 10 to 49 km2). The level is the 40th percentile of the ground round the rim, so the rim is
+    raised on the low side only (a dam of moraine, a bank) and the bowl is cut on the high side. Records its rim and cut."""
+    h = _ELEVATION(g, conf, mf)
+    for t in _TARNS:
+        x0, y0 = t["at_km"]
+        r = math.sqrt(float(t["area_km2"]) / math.pi)
+        d = np.hypot(g.x - x0, g.y - y0) / r * (1 + 0.12 * F.fbm(g.seed, "tarn" + t["name"], g.x, g.y, max(0.5, r), octaves=2))
+        inside = d < 1.0
+        ring = (d >= 1.0) & (d < 1.0 + 0.6 / r)
+        # at or above any water standing round it already (a hollow beside it that fills higher would join it, and the whole would
+        # not be a lake the land allows, so the engine drains both)
+        Z0, _, _ = P.flood(g, h, P._sea(g, h, conf["sea_level"], mf))
+        # a scoop, not a bank: the level near the low end of the ground round it (its 15th percentile), so the bowl is cut and only
+        # the lowest gaps of the rim are banked; standing water beside it (a hollow that floods higher) is banked off where it
+        # touches. Tried first with the level at the 40th percentile and above all the water round it: the rim was raised nearly
+        # all round (96% of it, 20 m at its highest, median), a reservoir on a bank (battery, 7 Dec)
+        level = max(float(np.percentile(h[ring], TARN_LEVEL_PCT)), conf["sea_level"] + 12.0)
+        h0 = h.copy()
+        # the raw land is pitted almost everywhere before the engine breaches it, so 'standing water' read from it is mostly not
+        # water; the rim need only stay shallower than a lake's depth (lake_m) under whatever fills beside it, so the hollow beside
+        # it and the tarn are two hollows, not one
+        h = np.where(ring, np.maximum(h, level + 1.5), h)
+        h = np.where(ring, np.maximum(h, Z0 - float(conf["lake_m"]) + 0.5), h)
+        h = np.where(inside, np.minimum(h, level - 5.0 - 4.0 * (1 - np.clip(d, 0, 1) ** 2)), h)
+        mf["laid_lake"] = mf["laid_lake"] | inside
+        mf["lake_ok"] = mf["lake_ok"] | inside
+        t["_rim_raised_m"] = round(float((h - h0)[ring].max()), 1)
+        t["_rim_raised_share"] = round(float(((h - h0)[ring] > 1.0).mean()), 2)   # the share of the rim raised (a dam, a bank)
+        t["_cut_m"] = round(float((h0 - h)[inside].max()), 1)
+    return h
+
+
+P.elevation = _elevation
 
 
 def base_conf(configuration: str, seed: int) -> tuple[dict, list]:
@@ -285,10 +335,26 @@ def control_point(L, fact: str, r: int, c: int, name: str, size: float = 1.0) ->
         x0, y0 = at
         return [{"kind": "wild", "name": name, "box": [x0 + km(0.6), y0 - km(2.2), x0 + km(4.4), y0 + km(2.2)]}]
     if fact == "lake":
-        win = dist_from() < 1.2
-        low = np.where(win & ~L.sea & (L.river < 2), L.h, np.inf)
-        rr, cc = np.unravel_index(int(np.argmin(low)), low.shape)
-        return [{"kind": "lake", "name": name, "at": _frac(L, rr, cc), "r": km(1.5 * size)}]
+        # a tarn of a stated area (2 km2, more on a second try), its centre on the lowest ground just beyond its own radius from the
+        # site, so the site is on its shore; in real space (it is applied after the shapes' warp)
+        area = 2.0 * size
+        rad = math.sqrt(area / math.pi)
+        # the centre where the ground across the lake is flattest (least relief over its disc), so the rim to raise and the bowl to
+        # cut are least: a lake on a slope needs a dam
+        dd = dist_from()
+        band = (dd >= rad + 0.2) & (dd <= rad + 0.5) & ~L.sea & (L.river < 2) & (L.c > rad + 1.0)
+        if not band.any():
+            band = (dd >= rad + 0.2) & (dd <= rad + 0.5)
+        best, rr, cc = np.inf, r, c
+        step = max(1, int(round(0.3 / g.km)))
+        for i, j in zip(*np.nonzero(band)):
+            if (i + j) % step:
+                continue
+            disc = np.hypot(g.x - g.x[i, j], g.y - g.y[i, j]) < rad + 0.3
+            relief = float(np.ptp(L.h[disc])) + 0.01 * float(L.h[i, j])
+            if relief < best:
+                best, rr, cc = relief, int(i), int(j)
+        return [{"kind": "tarn", "name": name, "at_km": [float(g.x[rr, cc]), float(g.y[rr, cc])], "area_km2": area}]
     raise KeyError(fact)
 
 
@@ -313,8 +379,8 @@ def closeness(L, fact: str) -> np.ndarray:
         return F.box_mean(L.h, k) / 200.0 + F.box_mean((L.tex == {v: c for c, v in V.TEXTURE.items()}["chalk"]).astype(float), k)
     if fact == "woods":
         return F.box_mean((L.cover == "forest").astype(float), k)
-    if fact == "lake":
-        return F.box_mean(L.h, 12) - L.h
+    if fact == "lake":                                         # flat ground, a hollow in it: the least rim to raise
+        return -F.box_mean(L.slope, 6) + (F.box_mean(L.h, 12) - L.h) / 50.0
     return np.zeros(g.shape)
 
 
@@ -361,6 +427,9 @@ def locality(L0, L1, prims_added):
             if k in p:
                 pts.append(p[k])
         pts += p.get("through", [])
+        if "at_km" in p:                                       # a tarn sits in real space: its centre's place in the bent space
+            rr, cc = g.cell(*p["at_km"])
+            pts.append([float(px[rr, cc]), float(py[rr, cc])])
         if "box" in p:
             b = p["box"]
             pts.append([(b[0] + b[2]) / 2, (b[1] + b[3]) / 2])
@@ -402,10 +471,16 @@ def fill(configuration: str, seed: int, places: dict, pairs=(), max_rounds=6) ->
                     "lever": "region" if any(p["kind"] == "coast" for p in new) else "land", "kinds": [p["kind"] for p in new]})
         L1 = land(conf, seed, prims + new)
         grew = float(((L1.lake & ~L.lake).sum()) * L.g.km ** 2)
-        if f == "lake" and grew > 6.0:                         # an outcome guard: the lake primitive fills to its spill, any size
+        tarn = next((p for p in new if p["kind"] == "tarn"), None)
+        if tarn:                                               # the outcome check: a lake of the stated area, within half to 1.6 times
+            log[-1].update(lake_km2=round(grew, 2), want_km2=tarn["area_km2"], rim_m=tarn.get("_rim_raised_m"), rim_share=tarn.get("_rim_raised_share"),
+                           cut_m=tarn.get("_cut_m"))
+            if not (0.5 * tarn["area_km2"] <= grew <= 1.6 * tarn["area_km2"]):
+                log[-1]["undone"] = True
+                return {"refused": f"{n}: the tarn made {grew:.1f} km2 of lake, stated {tarn['area_km2']:.1f}"}
+        elif f == "lake" and grew > 6.0:
             log[-1]["undone"] = True
-            return {"refused": f"{n}: 'lake' made a lake of {grew:.0f} km2; a sized lake needs a primitive with a water level and a"
-                               " rim (W-54 fault 9)"}
+            return {"refused": f"{n}: 'lake' made a lake of {grew:.0f} km2"}
         added += new
         prims = prims + new
         L = L1
@@ -456,6 +531,26 @@ def fill(configuration: str, seed: int, places: dict, pairs=(), max_rounds=6) ->
                     done = True
                 break
             if done or (why and "refused" in why):
+                break
+        if not done and why and "together" in why and not (why.get("refused")):
+            # no pair fact to repair, or it did not help: the places that fit without one, and that one's must made at least the
+            # spacing from all of them (the place with fewest candidates first)
+            for n in why["together"]:
+                others = {m: p for m, p in places.items() if m != n}
+                osites, _ = match(L, others, spacing, [pr for pr in pairs if n not in pr[:2]])
+                if not osites or not places[n].get("must"):
+                    continue
+                far = np.ones(L.g.shape, dtype=bool)
+                for (r_, c_) in osites.values():
+                    far &= np.hypot(L.g.x - L.g.x[r_, c_], L.g.y - L.g.y[r_, c_]) >= spacing
+                f, rest = culprit(L, places[n], score, base=far)
+                if f is None or not rest.any():
+                    continue
+                bad = repair(n, f, rest, score, rnd, "together, away from " + ", ".join(sorted(osites)))
+                if bad:
+                    why = bad
+                else:
+                    done = True
                 break
         if not done:
             break

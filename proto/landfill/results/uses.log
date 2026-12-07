@@ -1,0 +1,18 @@
+coast 1 refuse -> pass {} gaps 5
+confluence plain 1 refuse -> pass {} gaps 8
+basin in a ring of hills 1 refuse -> pass {} gaps 8
+coastal strip under mountains 1 refuse -> pass {} gaps 4
+fen with islands 1 refuse -> pass {} gaps 7
+estuary and fens 1 refuse -> refuse {'M6': 2} gaps 7
+isthmus 1 refuse -> pass {} gaps 4
+gated valley 1 refuse -> pass {} gaps 6
+plain 1 refuse -> pass {} gaps 5
+plateau with few ascents 1 refuse -> pass {} gaps 6
+river through a range 1 refuse -> pass {} gaps 4
+sand country 1 refuse -> pass {} gaps 6
+scarp and vale 1 refuse -> pass {} gaps 5
+settled lowland and frontier 1 refuse -> pass {} gaps 6
+twin bays split by a spur 1 refuse -> pass {} gaps 8
+two valleys over a pass 1 refuse -> pass {} gaps 4
+upland and moor 1 refuse -> pass {} gaps 5
+watershed divide 1 refuse -> refuse {'P5': 1} gaps 8

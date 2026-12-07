@@ -1,0 +1,4526 @@
+[
+ {
+  "conf": "basin in a ring of hills",
+  "seed": 1,
+  "before": {
+   "verdict": "refuse",
+   "refuse": {
+    "M6": 8,
+    "P2": 4,
+    "P21": 1,
+    "P3": 8
+   },
+   "warn": {
+    "M3": 8,
+    "M4": 4,
+    "P18": 1,
+    "P7": 1
+   },
+   "refuse_text": [
+    "P3 Bell: no livelihood row (the people's crafts are not a living)",
+    "P3 Cole: no livelihood row (the people's crafts are not a living)",
+    "P3 Gale: no livelihood row (the people's crafts are not a living)",
+    "P2 Hart: hart_forge has no keeper line to its keeper (none)",
+    "P2 Hart: holds hart_forge and no member has a line about it",
+    "P3 Hart: no livelihood row (the people's crafts are not a living)",
+    "P3 Hayward: no livelihood row (the people's crafts are not a living)",
+    "P3 Holt: no livelihood row (the people's crafts are not a living)",
+    "P3 Moor: no livelihood row (the people's crafts are not a living)",
+    "P2 Wood: wood_forge has no keeper line to its keeper (none)",
+    "P2 Wood: holds wood_forge and no member has a line about it",
+    "P3 Wood: no livelihood row (the people's crafts are not a living)",
+    "P21 the world has no beliefs view: the old turn prompt is reachable",
+    "M6 the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Coles: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Harts: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight"
+   ]
+  },
+  "after": {
+   "verdict": "pass",
+   "refuse": {},
+   "warn": {
+    "M3": 6,
+    "M4": 4,
+    "P11": 2,
+    "P7": 1
+   },
+   "refuse_text": []
+  },
+  "draw": {
+   "affords": {
+    "s1": [
+     "fisher",
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ],
+    "s2": [
+     "fisher",
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ],
+    "s3": [
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ],
+    "s4": [
+     "farmer",
+     "herder",
+     "hunter",
+     "builder",
+     "woodsman",
+     "basket maker"
+    ]
+   },
+   "drew": {
+    "Hayward": [
+     "farmer"
+    ],
+    "Gale": [
+     "farmer"
+    ],
+    "Bell": [
+     "farmer"
+    ],
+    "Cole": [
+     "farmer"
+    ],
+    "Moor": [
+     "basket maker",
+     "farmer"
+    ],
+    "Wood": [
+     "miller",
+     "farmer"
+    ],
+    "Holt": [
+     "basket maker"
+    ],
+    "Hart": [
+     "builder",
+     "farmer"
+    ]
+   },
+   "gaps": [
+    {
+     "village": "s1",
+     "need": "copper",
+     "households": [
+      "Hayward"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s1",
+     "need": "flour",
+     "households": [
+      "Hayward"
+     ],
+     "next lever": "a link to s1, s2, s3 (more than a day now)"
+    },
+    {
+     "village": "s2",
+     "need": "copper",
+     "households": [
+      "Gale",
+      "Wood"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s3",
+     "need": "copper",
+     "households": [
+      "Bell",
+      "Moor"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s4",
+     "need": "copper",
+     "households": [
+      "Cole",
+      "Hart"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s4",
+     "need": "flour",
+     "households": [
+      "Cole",
+      "Hart"
+     ],
+     "next lever": "a link to s1, s2, s3 (more than a day now)"
+    },
+    {
+     "village": "s4",
+     "need": "stone",
+     "households": [
+      "Hart"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s4",
+     "need": "timber",
+     "households": [
+      "Hart"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    }
+   ]
+  },
+  "log": [
+   {
+    "round": 0,
+    "drew": {
+     "Hayward": [
+      "farmer"
+     ],
+     "Gale": [
+      "farmer"
+     ],
+     "Bell": [
+      "farmer"
+     ],
+     "Cole": [
+      "farmer"
+     ],
+     "Moor": [
+      "fisher",
+      "farmer"
+     ],
+     "Wood": [
+      "miller",
+      "farmer"
+     ],
+     "Holt": [
+      "basket maker"
+     ],
+     "Hart": [
+      "cord and nets",
+      "farmer"
+     ]
+    },
+    "refuse": {
+     "M1": 6,
+     "M2": 1,
+     "P5": 1
+    },
+    "banned": {
+     "s4:cord and nets": "M1 the Harts: dressing and spinning flax into cord needs retted flax, and none is to be had within a day",
+     "s3:fisher": "M1 the Moors: drying fish over a fire needs fish, and none is to be had within a day"
+    }
+   },
+   {
+    "round": 1,
+    "drew": {
+     "Hayward": [
+      "farmer"
+     ],
+     "Gale": [
+      "farmer"
+     ],
+     "Bell": [
+      "farmer"
+     ],
+     "Cole": [
+      "farmer"
+     ],
+     "Moor": [
+      "basket maker",
+      "farmer"
+     ],
+     "Wood": [
+      "miller",
+      "farmer"
+     ],
+     "Holt": [
+      "basket maker"
+     ],
+     "Hart": [
+      "builder",
+      "farmer"
+     ]
+    },
+    "refuse": {},
+    "banned": {}
+   }
+  ],
+  "fill_refused": [],
+  "fill_skipped": [
+   "Hayward: Aldric raised to capable to keep the herd (u11 \u00a72.3)",
+   "Hayward: ox pair oxen:hayward_cattle kept by Sibyl, its only able hand"
+  ]
+ },
+ {
+  "conf": "coast",
+  "seed": 1,
+  "before": {
+   "verdict": "refuse",
+   "refuse": {
+    "M6": 8,
+    "P21": 1,
+    "P3": 8
+   },
+   "warn": {
+    "M3": 8,
+    "M4": 8,
+    "P18": 1,
+    "P7": 1
+   },
+   "refuse_text": [
+    "P3 Bell: no livelihood row (the people's crafts are not a living)",
+    "P3 Cole: no livelihood row (the people's crafts are not a living)",
+    "P3 Gale: no livelihood row (the people's crafts are not a living)",
+    "P3 Hart: no livelihood row (the people's crafts are not a living)",
+    "P3 Hayward: no livelihood row (the people's crafts are not a living)",
+    "P3 Holt: no livelihood row (the people's crafts are not a living)",
+    "P3 Moor: no livelihood row (the people's crafts are not a living)",
+    "P3 Wood: no livelihood row (the people's crafts are not a living)",
+    "P21 the world has no beliefs view: the old turn prompt is reachable",
+    "M6 the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Coles: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Harts: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight"
+   ]
+  },
+  "after": {
+   "verdict": "pass",
+   "refuse": {},
+   "warn": {
+    "M3": 7,
+    "M4": 8,
+    "P11": 1,
+    "P18": 1,
+    "P7": 1
+   },
+   "refuse_text": []
+  },
+  "draw": {
+   "affords": {
+    "s1": [
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ],
+    "s2": [
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ],
+    "s3": [
+     "fisher",
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ],
+    "s4": [
+     "farmer",
+     "herder",
+     "hunter",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ]
+   },
+   "drew": {
+    "Hayward": [
+     "farmer"
+    ],
+    "Gale": [
+     "farmer"
+    ],
+    "Bell": [
+     "farmer"
+    ],
+    "Cole": [
+     "farmer"
+    ],
+    "Wood": [
+     "basket maker",
+     "farmer"
+    ],
+    "Holt": [
+     "miller"
+    ],
+    "Moor": [
+     "miller",
+     "farmer"
+    ],
+    "Hart": [
+     "hunter",
+     "farmer"
+    ]
+   },
+   "gaps": [
+    {
+     "village": "s1",
+     "need": "copper",
+     "households": [
+      "Hayward"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s2",
+     "need": "copper",
+     "households": [
+      "Gale",
+      "Wood"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s3",
+     "need": "copper",
+     "households": [
+      "Bell",
+      "Moor"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s4",
+     "need": "copper",
+     "households": [
+      "Cole",
+      "Hart"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s4",
+     "need": "salt",
+     "households": [
+      "Hart"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    }
+   ]
+  },
+  "log": [
+   {
+    "round": 0,
+    "drew": {
+     "Hayward": [
+      "farmer"
+     ],
+     "Gale": [
+      "farmer"
+     ],
+     "Bell": [
+      "farmer"
+     ],
+     "Cole": [
+      "farmer"
+     ],
+     "Wood": [
+      "fisher",
+      "farmer"
+     ],
+     "Holt": [
+      "miller"
+     ],
+     "Moor": [
+      "miller",
+      "farmer"
+     ],
+     "Hart": [
+      "hunter",
+      "farmer"
+     ]
+    },
+    "refuse": {
+     "M1": 5,
+     "P5": 1
+    },
+    "banned": {
+     "s2:fisher": "M1 the Woods: drying fish over a fire needs fish, and none is to be had within a day"
+    }
+   },
+   {
+    "round": 1,
+    "drew": {
+     "Hayward": [
+      "farmer"
+     ],
+     "Gale": [
+      "farmer"
+     ],
+     "Bell": [
+      "farmer"
+     ],
+     "Cole": [
+      "farmer"
+     ],
+     "Wood": [
+      "basket maker",
+      "farmer"
+     ],
+     "Holt": [
+      "miller"
+     ],
+     "Moor": [
+      "miller",
+      "farmer"
+     ],
+     "Hart": [
+      "hunter",
+      "farmer"
+     ]
+    },
+    "refuse": {},
+    "banned": {}
+   }
+  ],
+  "fill_refused": [],
+  "fill_skipped": [
+   "Bell: Wymond raised to capable to keep the herd (u11 \u00a72.3)",
+   "Cole: Warin raised to capable to keep the herd (u11 \u00a72.3)",
+   "Holt: Dionisia raised to capable to keep the herd (u11 \u00a72.3)"
+  ]
+ },
+ {
+  "conf": "coastal strip under mountains",
+  "seed": 1,
+  "before": {
+   "verdict": "refuse",
+   "refuse": {
+    "M6": 8,
+    "P2": 4,
+    "P21": 1,
+    "P3": 8
+   },
+   "warn": {
+    "M3": 8,
+    "M4": 4,
+    "P18": 1,
+    "P7": 1
+   },
+   "refuse_text": [
+    "P3 Bell: no livelihood row (the people's crafts are not a living)",
+    "P3 Cole: no livelihood row (the people's crafts are not a living)",
+    "P3 Gale: no livelihood row (the people's crafts are not a living)",
+    "P2 Hart: hart_forge has no keeper line to its keeper (none)",
+    "P2 Hart: holds hart_forge and no member has a line about it",
+    "P3 Hart: no livelihood row (the people's crafts are not a living)",
+    "P3 Hayward: no livelihood row (the people's crafts are not a living)",
+    "P3 Holt: no livelihood row (the people's crafts are not a living)",
+    "P3 Moor: no livelihood row (the people's crafts are not a living)",
+    "P2 Wood: wood_forge has no keeper line to its keeper (none)",
+    "P2 Wood: holds wood_forge and no member has a line about it",
+    "P3 Wood: no livelihood row (the people's crafts are not a living)",
+    "P21 the world has no beliefs view: the old turn prompt is reachable",
+    "M6 the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Coles: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Harts: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight"
+   ]
+  },
+  "after": {
+   "verdict": "pass",
+   "refuse": {},
+   "warn": {
+    "M3": 6,
+    "M4": 4,
+    "P11": 1,
+    "P7": 1
+   },
+   "refuse_text": []
+  },
+  "draw": {
+   "affords": {
+    "s1": [
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ],
+    "s2": [
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ],
+    "s3": [
+     "fisher",
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ],
+    "s4": [
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ]
+   },
+   "drew": {
+    "Hayward": [
+     "farmer"
+    ],
+    "Gale": [
+     "farmer"
+    ],
+    "Bell": [
+     "farmer"
+    ],
+    "Cole": [
+     "farmer"
+    ],
+    "Holt": [
+     "basket maker"
+    ],
+    "Hart": [
+     "basket maker",
+     "farmer"
+    ],
+    "Wood": [
+     "miller",
+     "farmer"
+    ],
+    "Moor": [
+     "miller",
+     "farmer"
+    ]
+   },
+   "gaps": [
+    {
+     "village": "s1",
+     "need": "copper",
+     "households": [
+      "Hayward"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s2",
+     "need": "copper",
+     "households": [
+      "Gale",
+      "Wood"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s3",
+     "need": "copper",
+     "households": [
+      "Bell",
+      "Moor"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s4",
+     "need": "copper",
+     "households": [
+      "Cole",
+      "Hart"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    }
+   ]
+  },
+  "log": [
+   {
+    "round": 0,
+    "drew": {
+     "Hayward": [
+      "farmer"
+     ],
+     "Gale": [
+      "farmer"
+     ],
+     "Bell": [
+      "farmer"
+     ],
+     "Cole": [
+      "farmer"
+     ],
+     "Holt": [
+      "basket maker"
+     ],
+     "Wood": [
+      "fisher",
+      "farmer"
+     ],
+     "Hart": [
+      "miller",
+      "farmer"
+     ],
+     "Moor": [
+      "miller",
+      "farmer"
+     ]
+    },
+    "refuse": {
+     "M1": 4,
+     "P5": 1
+    },
+    "banned": {
+     "s2:fisher": "M1 the Woods: drying fish over a fire needs fish, and none is to be had within a day"
+    }
+   },
+   {
+    "round": 1,
+    "drew": {
+     "Hayward": [
+      "farmer"
+     ],
+     "Gale": [
+      "farmer"
+     ],
+     "Bell": [
+      "farmer"
+     ],
+     "Cole": [
+      "farmer"
+     ],
+     "Holt": [
+      "basket maker"
+     ],
+     "Hart": [
+      "fisher",
+      "farmer"
+     ],
+     "Wood": [
+      "miller",
+      "farmer"
+     ],
+     "Moor": [
+      "miller",
+      "farmer"
+     ]
+    },
+    "refuse": {
+     "M1": 4,
+     "P5": 1
+    },
+    "banned": {
+     "s4:fisher": "M1 the Harts: drying fish over a fire needs fish, and none is to be had within a day"
+    }
+   },
+   {
+    "round": 2,
+    "drew": {
+     "Hayward": [
+      "farmer"
+     ],
+     "Gale": [
+      "farmer"
+     ],
+     "Bell": [
+      "farmer"
+     ],
+     "Cole": [
+      "farmer"
+     ],
+     "Holt": [
+      "basket maker"
+     ],
+     "Hart": [
+      "basket maker",
+      "farmer"
+     ],
+     "Wood": [
+      "miller",
+      "farmer"
+     ],
+     "Moor": [
+      "miller",
+      "farmer"
+     ]
+    },
+    "refuse": {},
+    "banned": {}
+   }
+  ],
+  "fill_refused": [],
+  "fill_skipped": [
+   "Bell: Alys raised to capable to keep the herd (u11 \u00a72.3)",
+   "Hart: ox pair oxen:hart_cattle kept by Absolon, its only able hand",
+   "Holt: Dionisia raised to capable to keep the herd (u11 \u00a72.3)",
+   "Wood: ox pair oxen:wood_cattle kept by Jordan, its only able hand"
+  ]
+ },
+ {
+  "conf": "confluence plain",
+  "seed": 1,
+  "before": {
+   "verdict": "refuse",
+   "refuse": {
+    "M6": 8,
+    "P21": 1,
+    "P3": 8
+   },
+   "warn": {
+    "M3": 8,
+    "M4": 8,
+    "P18": 1,
+    "P7": 1
+   },
+   "refuse_text": [
+    "P3 Bell: no livelihood row (the people's crafts are not a living)",
+    "P3 Cole: no livelihood row (the people's crafts are not a living)",
+    "P3 Gale: no livelihood row (the people's crafts are not a living)",
+    "P3 Hart: no livelihood row (the people's crafts are not a living)",
+    "P3 Hayward: no livelihood row (the people's crafts are not a living)",
+    "P3 Holt: no livelihood row (the people's crafts are not a living)",
+    "P3 Moor: no livelihood row (the people's crafts are not a living)",
+    "P3 Wood: no livelihood row (the people's crafts are not a living)",
+    "P21 the world has no beliefs view: the old turn prompt is reachable",
+    "M6 the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Coles: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Harts: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight"
+   ]
+  },
+  "after": {
+   "verdict": "pass",
+   "refuse": {},
+   "warn": {
+    "M3": 7,
+    "M4": 8,
+    "P11": 2,
+    "P18": 1,
+    "P7": 1
+   },
+   "refuse_text": []
+  },
+  "draw": {
+   "affords": {
+    "s1": [
+     "farmer",
+     "herder",
+     "hunter",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ],
+    "s2": [
+     "fisher",
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ],
+    "s3": [
+     "fisher",
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ],
+    "s4": [
+     "farmer",
+     "herder",
+     "hunter",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ]
+   },
+   "drew": {
+    "Hayward": [
+     "farmer"
+    ],
+    "Gale": [
+     "farmer"
+    ],
+    "Bell": [
+     "farmer"
+    ],
+    "Cole": [
+     "farmer"
+    ],
+    "Holt": [
+     "basket maker"
+    ],
+    "Wood": [
+     "miller",
+     "farmer"
+    ],
+    "Moor": [
+     "hunter",
+     "farmer"
+    ],
+    "Hart": [
+     "builder",
+     "farmer"
+    ]
+   },
+   "gaps": [
+    {
+     "village": "s1",
+     "need": "copper",
+     "households": [
+      "Hayward"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s2",
+     "need": "copper",
+     "households": [
+      "Gale",
+      "Wood"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s3",
+     "need": "copper",
+     "households": [
+      "Bell",
+      "Moor"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s3",
+     "need": "salt",
+     "households": [
+      "Moor"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s4",
+     "need": "copper",
+     "households": [
+      "Cole",
+      "Hart"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s4",
+     "need": "flour",
+     "households": [
+      "Cole",
+      "Hart"
+     ],
+     "next lever": "a link to s2, s3 (more than a day now)"
+    },
+    {
+     "village": "s4",
+     "need": "stone",
+     "households": [
+      "Hart"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s4",
+     "need": "timber",
+     "households": [
+      "Hart"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    }
+   ]
+  },
+  "log": [
+   {
+    "round": 0,
+    "drew": {
+     "Hayward": [
+      "farmer"
+     ],
+     "Gale": [
+      "farmer"
+     ],
+     "Bell": [
+      "farmer"
+     ],
+     "Cole": [
+      "farmer"
+     ],
+     "Holt": [
+      "basket maker"
+     ],
+     "Wood": [
+      "miller",
+      "farmer"
+     ],
+     "Moor": [
+      "hunter",
+      "farmer"
+     ],
+     "Hart": [
+      "builder",
+      "farmer"
+     ]
+    },
+    "refuse": {},
+    "banned": {}
+   }
+  ],
+  "fill_refused": [],
+  "fill_skipped": [
+   "Bell: Absolon raised to capable to keep the herd (u11 \u00a72.3)",
+   "Cole: Wilmot raised to capable to keep the herd (u11 \u00a72.3)"
+  ]
+ },
+ {
+  "conf": "estuary and fens",
+  "seed": 1,
+  "before": {
+   "verdict": "refuse",
+   "refuse": {
+    "M6": 8,
+    "P21": 1,
+    "P3": 8
+   },
+   "warn": {
+    "M3": 8,
+    "M4": 8,
+    "P18": 1,
+    "P7": 1
+   },
+   "refuse_text": [
+    "P3 Bell: no livelihood row (the people's crafts are not a living)",
+    "P3 Cole: no livelihood row (the people's crafts are not a living)",
+    "P3 Gale: no livelihood row (the people's crafts are not a living)",
+    "P3 Hart: no livelihood row (the people's crafts are not a living)",
+    "P3 Hayward: no livelihood row (the people's crafts are not a living)",
+    "P3 Holt: no livelihood row (the people's crafts are not a living)",
+    "P3 Moor: no livelihood row (the people's crafts are not a living)",
+    "P3 Wood: no livelihood row (the people's crafts are not a living)",
+    "P21 the world has no beliefs view: the old turn prompt is reachable",
+    "M6 the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Coles: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Harts: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight"
+   ]
+  },
+  "after": {
+   "verdict": "refuse",
+   "refuse": {
+    "M6": 2
+   },
+   "warn": {
+    "M3": 7,
+    "M4": 8,
+    "P11": 2,
+    "P18": 1,
+    "P7": 1
+   },
+   "refuse_text": [
+    "M6 the Coles: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Harts: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight"
+   ]
+  },
+  "draw": {
+   "affords": {
+    "s1": [
+     "fisher",
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ],
+    "s2": [
+     "fisher",
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ],
+    "s3": [
+     "fisher",
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ],
+    "s4": [
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "cord and nets"
+    ]
+   },
+   "drew": {
+    "Hayward": [
+     "farmer"
+    ],
+    "Gale": [
+     "farmer"
+    ],
+    "Bell": [
+     "farmer"
+    ],
+    "Cole": [
+     "farmer"
+    ],
+    "Holt": [
+     "basket maker"
+    ],
+    "Moor": [
+     "miller",
+     "farmer"
+    ],
+    "Wood": [
+     "miller",
+     "farmer"
+    ],
+    "Hart": [
+     "builder",
+     "farmer"
+    ]
+   },
+   "gaps": [
+    {
+     "village": "s1",
+     "need": "copper",
+     "households": [
+      "Hayward"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s2",
+     "need": "copper",
+     "households": [
+      "Gale",
+      "Wood"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s3",
+     "need": "copper",
+     "households": [
+      "Bell",
+      "Moor"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s4",
+     "need": "copper",
+     "households": [
+      "Cole",
+      "Hart"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s4",
+     "need": "gear:wicker trap",
+     "households": [
+      "Cole",
+      "Hart"
+     ],
+     "next lever": "a link to s1, s2, s3 (more than a day now)"
+    },
+    {
+     "village": "s4",
+     "need": "stone",
+     "households": [
+      "Hart"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s4",
+     "need": "timber",
+     "households": [
+      "Hart"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    }
+   ]
+  },
+  "log": [
+   {
+    "round": 0,
+    "drew": {
+     "Hayward": [
+      "farmer"
+     ],
+     "Gale": [
+      "farmer"
+     ],
+     "Bell": [
+      "farmer"
+     ],
+     "Cole": [
+      "farmer"
+     ],
+     "Holt": [
+      "basket maker"
+     ],
+     "Moor": [
+      "miller",
+      "farmer"
+     ],
+     "Hart": [
+      "fisher",
+      "farmer"
+     ],
+     "Wood": [
+      "miller",
+      "farmer"
+     ]
+    },
+    "refuse": {
+     "M1": 5,
+     "P5": 1
+    },
+    "banned": {
+     "s4:fisher": "M1 the Harts: drying fish over a fire needs fish, and none is to be had within a day"
+    }
+   },
+   {
+    "round": 1,
+    "drew": {
+     "Hayward": [
+      "farmer"
+     ],
+     "Gale": [
+      "farmer"
+     ],
+     "Bell": [
+      "farmer"
+     ],
+     "Cole": [
+      "farmer"
+     ],
+     "Holt": [
+      "basket maker"
+     ],
+     "Moor": [
+      "miller",
+      "farmer"
+     ],
+     "Wood": [
+      "miller",
+      "farmer"
+     ],
+     "Hart": [
+      "builder",
+      "farmer"
+     ]
+    },
+    "refuse": {
+     "M6": 2
+    },
+    "banned": {}
+   }
+  ],
+  "fill_refused": [],
+  "fill_skipped": [
+   "Bell: Absolon raised to capable to keep the herd (u11 \u00a72.3)",
+   "Cole: Susanna raised to capable to keep the herd (u11 \u00a72.3)",
+   "Hayward: Aldric raised to capable to keep the herd (u11 \u00a72.3)",
+   "Hayward: ox pair oxen:hayward_cattle kept by Sibyl, its only able hand"
+  ]
+ },
+ {
+  "conf": "fen with islands",
+  "seed": 1,
+  "before": {
+   "verdict": "refuse",
+   "refuse": {
+    "M6": 8,
+    "P21": 1,
+    "P3": 8
+   },
+   "warn": {
+    "M3": 8,
+    "M4": 8,
+    "P18": 1,
+    "P7": 1
+   },
+   "refuse_text": [
+    "P3 Bell: no livelihood row (the people's crafts are not a living)",
+    "P3 Cole: no livelihood row (the people's crafts are not a living)",
+    "P3 Gale: no livelihood row (the people's crafts are not a living)",
+    "P3 Hart: no livelihood row (the people's crafts are not a living)",
+    "P3 Hayward: no livelihood row (the people's crafts are not a living)",
+    "P3 Holt: no livelihood row (the people's crafts are not a living)",
+    "P3 Moor: no livelihood row (the people's crafts are not a living)",
+    "P3 Wood: no livelihood row (the people's crafts are not a living)",
+    "P21 the world has no beliefs view: the old turn prompt is reachable",
+    "M6 the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Coles: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Harts: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight"
+   ]
+  },
+  "after": {
+   "verdict": "pass",
+   "refuse": {},
+   "warn": {
+    "M3": 7,
+    "M4": 8,
+    "P11": 1,
+    "P18": 1,
+    "P7": 1
+   },
+   "refuse_text": []
+  },
+  "draw": {
+   "affords": {
+    "s1": [
+     "fisher",
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ],
+    "s2": [
+     "fisher",
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ],
+    "s3": [
+     "farmer",
+     "herder",
+     "hunter",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ],
+    "s4": [
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ]
+   },
+   "drew": {
+    "Hayward": [
+     "farmer"
+    ],
+    "Gale": [
+     "farmer"
+    ],
+    "Bell": [
+     "farmer"
+    ],
+    "Cole": [
+     "farmer"
+    ],
+    "Hart": [
+     "basket maker",
+     "farmer"
+    ],
+    "Wood": [
+     "miller",
+     "farmer"
+    ],
+    "Holt": [
+     "miller"
+    ],
+    "Moor": [
+     "herder",
+     "farmer"
+    ]
+   },
+   "gaps": [
+    {
+     "village": "s1",
+     "need": "copper",
+     "households": [
+      "Hayward"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s1",
+     "need": "gear:snares",
+     "households": [
+      "Holt"
+     ],
+     "next lever": "a link to s1, s2, s3, s4 (more than a day now)"
+    },
+    {
+     "village": "s2",
+     "need": "copper",
+     "households": [
+      "Gale",
+      "Wood"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s3",
+     "need": "copper",
+     "households": [
+      "Bell",
+      "Moor"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s3",
+     "need": "hay",
+     "households": [
+      "Moor"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s3",
+     "need": "salt",
+     "households": [
+      "Moor"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s4",
+     "need": "copper",
+     "households": [
+      "Cole",
+      "Hart"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    }
+   ]
+  },
+  "log": [
+   {
+    "round": 0,
+    "drew": {
+     "Hayward": [
+      "farmer"
+     ],
+     "Gale": [
+      "farmer"
+     ],
+     "Bell": [
+      "farmer"
+     ],
+     "Cole": [
+      "farmer"
+     ],
+     "Hart": [
+      "basket maker",
+      "farmer"
+     ],
+     "Wood": [
+      "miller",
+      "farmer"
+     ],
+     "Holt": [
+      "miller"
+     ],
+     "Moor": [
+      "herder",
+      "farmer"
+     ]
+    },
+    "refuse": {},
+    "banned": {}
+   }
+  ],
+  "fill_refused": [],
+  "fill_skipped": [
+   "Cole: Susanna raised to capable to keep the herd (u11 \u00a72.3)",
+   "Hart: Durand raised to capable to keep the herd (u11 \u00a72.3)",
+   "Hart: ox pair oxen:hart_cattle kept by Elena, its only able hand",
+   "Hayward: Aldric raised to capable to keep the herd (u11 \u00a72.3)",
+   "Hayward: ox pair oxen:hayward_cattle kept by Sibyl, its only able hand"
+  ]
+ },
+ {
+  "conf": "gated valley",
+  "seed": 1,
+  "before": {
+   "verdict": "refuse",
+   "refuse": {
+    "M6": 8,
+    "P2": 6,
+    "P21": 1,
+    "P3": 8
+   },
+   "warn": {
+    "M3": 8,
+    "M4": 2,
+    "P18": 1,
+    "P7": 1
+   },
+   "refuse_text": [
+    "P3 Bell: no livelihood row (the people's crafts are not a living)",
+    "P3 Cole: no livelihood row (the people's crafts are not a living)",
+    "P3 Gale: no livelihood row (the people's crafts are not a living)",
+    "P2 Hart: hart_forge has no keeper line to its keeper (none)",
+    "P2 Hart: holds hart_forge and no member has a line about it",
+    "P3 Hart: no livelihood row (the people's crafts are not a living)",
+    "P3 Hayward: no livelihood row (the people's crafts are not a living)",
+    "P3 Holt: no livelihood row (the people's crafts are not a living)",
+    "P2 Moor: moor_forge has no keeper line to its keeper (none)",
+    "P2 Moor: holds moor_forge and no member has a line about it",
+    "P3 Moor: no livelihood row (the people's crafts are not a living)",
+    "P2 Wood: wood_forge has no keeper line to its keeper (none)",
+    "P2 Wood: holds wood_forge and no member has a line about it",
+    "P3 Wood: no livelihood row (the people's crafts are not a living)",
+    "P21 the world has no beliefs view: the old turn prompt is reachable",
+    "M6 the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Coles: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Harts: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight"
+   ]
+  },
+  "after": {
+   "verdict": "pass",
+   "refuse": {},
+   "warn": {
+    "M3": 6,
+    "M4": 2,
+    "P11": 1,
+    "P7": 1
+   },
+   "refuse_text": []
+  },
+  "draw": {
+   "affords": {
+    "s1": [
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ],
+    "s2": [
+     "fisher",
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ],
+    "s3": [
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ],
+    "s4": [
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ]
+   },
+   "drew": {
+    "Hayward": [
+     "farmer"
+    ],
+    "Gale": [
+     "farmer"
+    ],
+    "Bell": [
+     "farmer"
+    ],
+    "Cole": [
+     "farmer"
+    ],
+    "Moor": [
+     "basket maker",
+     "farmer"
+    ],
+    "Wood": [
+     "miller",
+     "farmer"
+    ],
+    "Holt": [
+     "basket maker"
+    ],
+    "Hart": [
+     "basket maker",
+     "farmer"
+    ]
+   },
+   "gaps": [
+    {
+     "village": "s1",
+     "need": "copper",
+     "households": [
+      "Hayward"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s1",
+     "need": "flour",
+     "households": [
+      "Hayward"
+     ],
+     "next lever": "a link to s1, s2, s3, s4 (more than a day now)"
+    },
+    {
+     "village": "s2",
+     "need": "copper",
+     "households": [
+      "Gale",
+      "Wood"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s3",
+     "need": "copper",
+     "households": [
+      "Bell",
+      "Moor"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s4",
+     "need": "copper",
+     "households": [
+      "Cole",
+      "Hart"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s4",
+     "need": "flour",
+     "households": [
+      "Cole",
+      "Hart"
+     ],
+     "next lever": "a link to s1, s2, s3, s4 (more than a day now)"
+    }
+   ]
+  },
+  "log": [
+   {
+    "round": 0,
+    "drew": {
+     "Hayward": [
+      "farmer"
+     ],
+     "Gale": [
+      "farmer"
+     ],
+     "Bell": [
+      "farmer"
+     ],
+     "Cole": [
+      "farmer"
+     ],
+     "Moor": [
+      "fisher",
+      "farmer"
+     ],
+     "Wood": [
+      "miller",
+      "farmer"
+     ],
+     "Holt": [
+      "basket maker"
+     ],
+     "Hart": [
+      "fisher",
+      "farmer"
+     ]
+    },
+    "refuse": {
+     "M1": 8,
+     "P5": 2
+    },
+    "banned": {
+     "s4:fisher": "M1 the Harts: drying fish over a fire needs fish, and none is to be had within a day",
+     "s3:fisher": "M1 the Moors: drying fish over a fire needs fish, and none is to be had within a day"
+    }
+   },
+   {
+    "round": 1,
+    "drew": {
+     "Hayward": [
+      "farmer"
+     ],
+     "Gale": [
+      "farmer"
+     ],
+     "Bell": [
+      "farmer"
+     ],
+     "Cole": [
+      "farmer"
+     ],
+     "Moor": [
+      "basket maker",
+      "farmer"
+     ],
+     "Wood": [
+      "miller",
+      "farmer"
+     ],
+     "Holt": [
+      "basket maker"
+     ],
+     "Hart": [
+      "basket maker",
+      "farmer"
+     ]
+    },
+    "refuse": {},
+    "banned": {}
+   }
+  ],
+  "fill_refused": [],
+  "fill_skipped": [
+   "Cole: Agatha raised to capable to keep the herd (u11 \u00a72.3)",
+   "Hart: ox pair oxen:hart_cattle kept by Stephen, its only able hand",
+   "Hayward: Aldric raised to capable to keep the herd (u11 \u00a72.3)",
+   "Hayward: ox pair oxen:hayward_cattle kept by Sibyl, its only able hand",
+   "Moor: ox pair oxen:moor_cattle kept by Felice, its only able hand",
+   "Wood: ox pair oxen:wood_cattle kept by Henry, its only able hand"
+  ]
+ },
+ {
+  "conf": "isthmus",
+  "seed": 1,
+  "before": {
+   "verdict": "refuse",
+   "refuse": {
+    "M6": 6,
+    "P21": 1,
+    "P3": 6
+   },
+   "warn": {
+    "M3": 6,
+    "M4": 6,
+    "P18": 1,
+    "P7": 1
+   },
+   "refuse_text": [
+    "P3 Bell: no livelihood row (the people's crafts are not a living)",
+    "P3 Gale: no livelihood row (the people's crafts are not a living)",
+    "P3 Hayward: no livelihood row (the people's crafts are not a living)",
+    "P3 Holt: no livelihood row (the people's crafts are not a living)",
+    "P3 Moor: no livelihood row (the people's crafts are not a living)",
+    "P3 Wood: no livelihood row (the people's crafts are not a living)",
+    "P21 the world has no beliefs view: the old turn prompt is reachable",
+    "M6 the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight"
+   ]
+  },
+  "after": {
+   "verdict": "pass",
+   "refuse": {},
+   "warn": {
+    "M3": 5,
+    "M4": 6,
+    "P11": 1,
+    "P18": 1,
+    "P7": 1
+   },
+   "refuse_text": []
+  },
+  "draw": {
+   "affords": {
+    "s1": [
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ],
+    "s2": [
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ],
+    "s3": [
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ]
+   },
+   "drew": {
+    "Hayward": [
+     "farmer"
+    ],
+    "Gale": [
+     "farmer"
+    ],
+    "Bell": [
+     "farmer"
+    ],
+    "Wood": [
+     "basket maker",
+     "farmer"
+    ],
+    "Holt": [
+     "miller"
+    ],
+    "Moor": [
+     "miller",
+     "farmer"
+    ]
+   },
+   "gaps": [
+    {
+     "village": "s1",
+     "need": "copper",
+     "households": [
+      "Hayward"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s1",
+     "need": "gear:snares",
+     "households": [
+      "Holt"
+     ],
+     "next lever": "a link to s1, s2, s3 (more than a day now)"
+    },
+    {
+     "village": "s2",
+     "need": "copper",
+     "households": [
+      "Gale",
+      "Wood"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s3",
+     "need": "copper",
+     "households": [
+      "Bell",
+      "Moor"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    }
+   ]
+  },
+  "log": [
+   {
+    "round": 0,
+    "drew": {
+     "Hayward": [
+      "farmer"
+     ],
+     "Gale": [
+      "farmer"
+     ],
+     "Bell": [
+      "farmer"
+     ],
+     "Wood": [
+      "fisher",
+      "farmer"
+     ],
+     "Holt": [
+      "miller"
+     ],
+     "Moor": [
+      "miller",
+      "farmer"
+     ]
+    },
+    "refuse": {
+     "M1": 5,
+     "P5": 1
+    },
+    "banned": {
+     "s2:fisher": "M1 the Woods: drying fish over a fire needs fish, and none is to be had within a day"
+    }
+   },
+   {
+    "round": 1,
+    "drew": {
+     "Hayward": [
+      "farmer"
+     ],
+     "Gale": [
+      "farmer"
+     ],
+     "Bell": [
+      "farmer"
+     ],
+     "Wood": [
+      "basket maker",
+      "farmer"
+     ],
+     "Holt": [
+      "miller"
+     ],
+     "Moor": [
+      "miller",
+      "farmer"
+     ]
+    },
+    "refuse": {},
+    "banned": {}
+   }
+  ],
+  "fill_refused": [],
+  "fill_skipped": [
+   "Bell: Alys raised to capable to keep the herd (u11 \u00a72.3)",
+   "Holt: Dionisia raised to capable to keep the herd (u11 \u00a72.3)"
+  ]
+ },
+ {
+  "conf": "plain",
+  "seed": 1,
+  "before": {
+   "verdict": "refuse",
+   "refuse": {
+    "M6": 8,
+    "P21": 1,
+    "P3": 8
+   },
+   "warn": {
+    "M3": 8,
+    "M4": 8,
+    "P18": 1,
+    "P7": 1
+   },
+   "refuse_text": [
+    "P3 Bell: no livelihood row (the people's crafts are not a living)",
+    "P3 Cole: no livelihood row (the people's crafts are not a living)",
+    "P3 Gale: no livelihood row (the people's crafts are not a living)",
+    "P3 Hart: no livelihood row (the people's crafts are not a living)",
+    "P3 Hayward: no livelihood row (the people's crafts are not a living)",
+    "P3 Holt: no livelihood row (the people's crafts are not a living)",
+    "P3 Moor: no livelihood row (the people's crafts are not a living)",
+    "P3 Wood: no livelihood row (the people's crafts are not a living)",
+    "P21 the world has no beliefs view: the old turn prompt is reachable",
+    "M6 the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Coles: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Harts: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight"
+   ]
+  },
+  "after": {
+   "verdict": "pass",
+   "refuse": {},
+   "warn": {
+    "M3": 7,
+    "M4": 8,
+    "P11": 1,
+    "P18": 1,
+    "P7": 1
+   },
+   "refuse_text": []
+  },
+  "draw": {
+   "affords": {
+    "s1": [
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ],
+    "s2": [
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ],
+    "s3": [
+     "fisher",
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ],
+    "s4": [
+     "farmer",
+     "herder",
+     "hunter",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ]
+   },
+   "drew": {
+    "Hayward": [
+     "farmer"
+    ],
+    "Gale": [
+     "farmer"
+    ],
+    "Bell": [
+     "farmer"
+    ],
+    "Cole": [
+     "farmer"
+    ],
+    "Wood": [
+     "basket maker",
+     "farmer"
+    ],
+    "Holt": [
+     "miller"
+    ],
+    "Moor": [
+     "miller",
+     "farmer"
+    ],
+    "Hart": [
+     "hunter",
+     "farmer"
+    ]
+   },
+   "gaps": [
+    {
+     "village": "s1",
+     "need": "copper",
+     "households": [
+      "Hayward"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s2",
+     "need": "copper",
+     "households": [
+      "Gale",
+      "Wood"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s3",
+     "need": "copper",
+     "households": [
+      "Bell",
+      "Moor"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s4",
+     "need": "copper",
+     "households": [
+      "Cole",
+      "Hart"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s4",
+     "need": "salt",
+     "households": [
+      "Hart"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    }
+   ]
+  },
+  "log": [
+   {
+    "round": 0,
+    "drew": {
+     "Hayward": [
+      "farmer"
+     ],
+     "Gale": [
+      "farmer"
+     ],
+     "Bell": [
+      "farmer"
+     ],
+     "Cole": [
+      "farmer"
+     ],
+     "Wood": [
+      "fisher",
+      "farmer"
+     ],
+     "Holt": [
+      "miller"
+     ],
+     "Moor": [
+      "miller",
+      "farmer"
+     ],
+     "Hart": [
+      "hunter",
+      "farmer"
+     ]
+    },
+    "refuse": {
+     "M1": 5,
+     "P5": 1
+    },
+    "banned": {
+     "s2:fisher": "M1 the Woods: drying fish over a fire needs fish, and none is to be had within a day"
+    }
+   },
+   {
+    "round": 1,
+    "drew": {
+     "Hayward": [
+      "farmer"
+     ],
+     "Gale": [
+      "farmer"
+     ],
+     "Bell": [
+      "farmer"
+     ],
+     "Cole": [
+      "farmer"
+     ],
+     "Wood": [
+      "basket maker",
+      "farmer"
+     ],
+     "Holt": [
+      "miller"
+     ],
+     "Moor": [
+      "miller",
+      "farmer"
+     ],
+     "Hart": [
+      "hunter",
+      "farmer"
+     ]
+    },
+    "refuse": {},
+    "banned": {}
+   }
+  ],
+  "fill_refused": [],
+  "fill_skipped": [
+   "Bell: Wymond raised to capable to keep the herd (u11 \u00a72.3)",
+   "Cole: Warin raised to capable to keep the herd (u11 \u00a72.3)",
+   "Holt: Dionisia raised to capable to keep the herd (u11 \u00a72.3)"
+  ]
+ },
+ {
+  "conf": "plateau with few ascents",
+  "seed": 1,
+  "before": {
+   "verdict": "refuse",
+   "refuse": {
+    "M6": 8,
+    "P21": 1,
+    "P3": 8
+   },
+   "warn": {
+    "M3": 8,
+    "M4": 8,
+    "P18": 1,
+    "P7": 1
+   },
+   "refuse_text": [
+    "P3 Bell: no livelihood row (the people's crafts are not a living)",
+    "P3 Cole: no livelihood row (the people's crafts are not a living)",
+    "P3 Gale: no livelihood row (the people's crafts are not a living)",
+    "P3 Hart: no livelihood row (the people's crafts are not a living)",
+    "P3 Hayward: no livelihood row (the people's crafts are not a living)",
+    "P3 Holt: no livelihood row (the people's crafts are not a living)",
+    "P3 Moor: no livelihood row (the people's crafts are not a living)",
+    "P3 Wood: no livelihood row (the people's crafts are not a living)",
+    "P21 the world has no beliefs view: the old turn prompt is reachable",
+    "M6 the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Coles: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Harts: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight"
+   ]
+  },
+  "after": {
+   "verdict": "pass",
+   "refuse": {},
+   "warn": {
+    "M3": 6,
+    "M4": 8,
+    "P11": 1,
+    "P18": 1,
+    "P7": 1
+   },
+   "refuse_text": []
+  },
+  "draw": {
+   "affords": {
+    "s1": [
+     "fisher",
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ],
+    "s2": [
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ],
+    "s3": [
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ],
+    "s4": [
+     "fisher",
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ]
+   },
+   "drew": {
+    "Hayward": [
+     "farmer"
+    ],
+    "Gale": [
+     "farmer"
+    ],
+    "Bell": [
+     "farmer"
+    ],
+    "Cole": [
+     "farmer"
+    ],
+    "Moor": [
+     "basket maker",
+     "farmer"
+    ],
+    "Hart": [
+     "miller",
+     "farmer"
+    ],
+    "Holt": [
+     "basket maker"
+    ],
+    "Wood": [
+     "basket maker",
+     "farmer"
+    ]
+   },
+   "gaps": [
+    {
+     "village": "s1",
+     "need": "copper",
+     "households": [
+      "Hayward"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s1",
+     "need": "flour",
+     "households": [
+      "Hayward"
+     ],
+     "next lever": "a link to s1, s2, s3, s4 (more than a day now)"
+    },
+    {
+     "village": "s2",
+     "need": "copper",
+     "households": [
+      "Gale",
+      "Wood"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s2",
+     "need": "flour",
+     "households": [
+      "Gale",
+      "Wood"
+     ],
+     "next lever": "a link to s1, s2, s3, s4 (more than a day now)"
+    },
+    {
+     "village": "s3",
+     "need": "copper",
+     "households": [
+      "Bell",
+      "Moor"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s4",
+     "need": "copper",
+     "households": [
+      "Cole",
+      "Hart"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    }
+   ]
+  },
+  "log": [
+   {
+    "round": 0,
+    "drew": {
+     "Hayward": [
+      "farmer"
+     ],
+     "Gale": [
+      "farmer"
+     ],
+     "Bell": [
+      "farmer"
+     ],
+     "Cole": [
+      "farmer"
+     ],
+     "Moor": [
+      "fisher",
+      "farmer"
+     ],
+     "Hart": [
+      "miller",
+      "farmer"
+     ],
+     "Holt": [
+      "basket maker"
+     ],
+     "Wood": [
+      "fisher",
+      "farmer"
+     ]
+    },
+    "refuse": {
+     "M1": 10,
+     "P5": 2
+    },
+    "banned": {
+     "s3:fisher": "M1 the Moors: drying fish over a fire needs fish, and none is to be had within a day",
+     "s2:fisher": "M1 the Woods: drying fish over a fire needs fish, and none is to be had within a day"
+    }
+   },
+   {
+    "round": 1,
+    "drew": {
+     "Hayward": [
+      "farmer"
+     ],
+     "Gale": [
+      "farmer"
+     ],
+     "Bell": [
+      "farmer"
+     ],
+     "Cole": [
+      "farmer"
+     ],
+     "Moor": [
+      "basket maker",
+      "farmer"
+     ],
+     "Hart": [
+      "miller",
+      "farmer"
+     ],
+     "Holt": [
+      "basket maker"
+     ],
+     "Wood": [
+      "basket maker",
+      "farmer"
+     ]
+    },
+    "refuse": {},
+    "banned": {}
+   }
+  ],
+  "fill_refused": [],
+  "fill_skipped": [
+   "Cole: Wilmot raised to capable to keep the herd (u11 \u00a72.3)"
+  ]
+ },
+ {
+  "conf": "river through a range",
+  "seed": 1,
+  "before": {
+   "verdict": "refuse",
+   "refuse": {
+    "M6": 8,
+    "P2": 4,
+    "P21": 1,
+    "P3": 8
+   },
+   "warn": {
+    "M3": 8,
+    "M4": 4,
+    "P18": 1,
+    "P7": 1
+   },
+   "refuse_text": [
+    "P3 Bell: no livelihood row (the people's crafts are not a living)",
+    "P3 Cole: no livelihood row (the people's crafts are not a living)",
+    "P3 Gale: no livelihood row (the people's crafts are not a living)",
+    "P2 Hart: hart_forge has no keeper line to its keeper (none)",
+    "P2 Hart: holds hart_forge and no member has a line about it",
+    "P3 Hart: no livelihood row (the people's crafts are not a living)",
+    "P3 Hayward: no livelihood row (the people's crafts are not a living)",
+    "P3 Holt: no livelihood row (the people's crafts are not a living)",
+    "P2 Moor: moor_forge has no keeper line to its keeper (none)",
+    "P2 Moor: holds moor_forge and no member has a line about it",
+    "P3 Moor: no livelihood row (the people's crafts are not a living)",
+    "P3 Wood: no livelihood row (the people's crafts are not a living)",
+    "P21 the world has no beliefs view: the old turn prompt is reachable",
+    "M6 the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Coles: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Harts: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight"
+   ]
+  },
+  "after": {
+   "verdict": "pass",
+   "refuse": {},
+   "warn": {
+    "M3": 6,
+    "M4": 4,
+    "P11": 1,
+    "P18": 1,
+    "P7": 1
+   },
+   "refuse_text": []
+  },
+  "draw": {
+   "affords": {
+    "s1": [
+     "fisher",
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ],
+    "s2": [
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ],
+    "s3": [
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ],
+    "s4": [
+     "fisher",
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ]
+   },
+   "drew": {
+    "Hayward": [
+     "farmer"
+    ],
+    "Gale": [
+     "farmer"
+    ],
+    "Bell": [
+     "farmer"
+    ],
+    "Cole": [
+     "farmer"
+    ],
+    "Holt": [
+     "basket maker"
+    ],
+    "Moor": [
+     "miller",
+     "farmer"
+    ],
+    "Wood": [
+     "basket maker",
+     "farmer"
+    ],
+    "Hart": [
+     "miller",
+     "farmer"
+    ]
+   },
+   "gaps": [
+    {
+     "village": "s1",
+     "need": "copper",
+     "households": [
+      "Hayward"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s2",
+     "need": "copper",
+     "households": [
+      "Gale",
+      "Wood"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s3",
+     "need": "copper",
+     "households": [
+      "Bell",
+      "Moor"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s4",
+     "need": "copper",
+     "households": [
+      "Cole",
+      "Hart"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    }
+   ]
+  },
+  "log": [
+   {
+    "round": 0,
+    "drew": {
+     "Hayward": [
+      "farmer"
+     ],
+     "Gale": [
+      "farmer"
+     ],
+     "Bell": [
+      "farmer"
+     ],
+     "Cole": [
+      "farmer"
+     ],
+     "Holt": [
+      "basket maker"
+     ],
+     "Moor": [
+      "miller",
+      "farmer"
+     ],
+     "Wood": [
+      "fisher",
+      "farmer"
+     ],
+     "Hart": [
+      "miller",
+      "farmer"
+     ]
+    },
+    "refuse": {
+     "M1": 5,
+     "P5": 1
+    },
+    "banned": {
+     "s2:fisher": "M1 the Woods: drying fish over a fire needs fish, and none is to be had within a day"
+    }
+   },
+   {
+    "round": 1,
+    "drew": {
+     "Hayward": [
+      "farmer"
+     ],
+     "Gale": [
+      "farmer"
+     ],
+     "Bell": [
+      "farmer"
+     ],
+     "Cole": [
+      "farmer"
+     ],
+     "Holt": [
+      "basket maker"
+     ],
+     "Moor": [
+      "miller",
+      "farmer"
+     ],
+     "Wood": [
+      "basket maker",
+      "farmer"
+     ],
+     "Hart": [
+      "miller",
+      "farmer"
+     ]
+    },
+    "refuse": {},
+    "banned": {}
+   }
+  ],
+  "fill_refused": [],
+  "fill_skipped": [
+   "Bell: Absolon raised to capable to keep the herd (u11 \u00a72.3)",
+   "Cole: Susanna raised to capable to keep the herd (u11 \u00a72.3)",
+   "Hart: ox pair oxen:hart_cattle kept by Richard, its only able hand",
+   "Hayward: Aldric raised to capable to keep the herd (u11 \u00a72.3)",
+   "Hayward: ox pair oxen:hayward_cattle kept by Sibyl, its only able hand",
+   "Moor: ox pair oxen:moor_cattle kept by Annora, its only able hand"
+  ]
+ },
+ {
+  "conf": "sand country",
+  "seed": 1,
+  "before": {
+   "verdict": "refuse",
+   "refuse": {
+    "M6": 8,
+    "P21": 1,
+    "P3": 8
+   },
+   "warn": {
+    "M3": 8,
+    "M4": 8,
+    "P18": 1,
+    "P7": 1
+   },
+   "refuse_text": [
+    "P3 Bell: no livelihood row (the people's crafts are not a living)",
+    "P3 Cole: no livelihood row (the people's crafts are not a living)",
+    "P3 Gale: no livelihood row (the people's crafts are not a living)",
+    "P3 Hart: no livelihood row (the people's crafts are not a living)",
+    "P3 Hayward: no livelihood row (the people's crafts are not a living)",
+    "P3 Holt: no livelihood row (the people's crafts are not a living)",
+    "P3 Moor: no livelihood row (the people's crafts are not a living)",
+    "P3 Wood: no livelihood row (the people's crafts are not a living)",
+    "P21 the world has no beliefs view: the old turn prompt is reachable",
+    "M6 the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Coles: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Harts: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight"
+   ]
+  },
+  "after": {
+   "verdict": "pass",
+   "refuse": {},
+   "warn": {
+    "M3": 6,
+    "M4": 8,
+    "P11": 1,
+    "P18": 1,
+    "P7": 1
+   },
+   "refuse_text": []
+  },
+  "draw": {
+   "affords": {
+    "s1": [
+     "farmer",
+     "herder",
+     "hunter",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ],
+    "s2": [
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ],
+    "s3": [
+     "fisher",
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ],
+    "s4": [
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ]
+   },
+   "drew": {
+    "Hayward": [
+     "farmer"
+    ],
+    "Gale": [
+     "farmer"
+    ],
+    "Bell": [
+     "farmer"
+    ],
+    "Cole": [
+     "farmer"
+    ],
+    "Holt": [
+     "basket maker"
+    ],
+    "Hart": [
+     "miller",
+     "farmer"
+    ],
+    "Wood": [
+     "basket maker",
+     "farmer"
+    ],
+    "Moor": [
+     "miller",
+     "farmer"
+    ]
+   },
+   "gaps": [
+    {
+     "village": "s1",
+     "need": "copper",
+     "households": [
+      "Hayward"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s1",
+     "need": "gear:snares",
+     "households": [
+      "Holt"
+     ],
+     "next lever": "a link to s1, s2, s3, s4 (more than a day now)"
+    },
+    {
+     "village": "s2",
+     "need": "copper",
+     "households": [
+      "Gale",
+      "Wood"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s2",
+     "need": "flour",
+     "households": [
+      "Gale",
+      "Wood"
+     ],
+     "next lever": "a link to s2, s3, s4 (more than a day now)"
+    },
+    {
+     "village": "s3",
+     "need": "copper",
+     "households": [
+      "Bell",
+      "Moor"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s4",
+     "need": "copper",
+     "households": [
+      "Cole",
+      "Hart"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    }
+   ]
+  },
+  "log": [
+   {
+    "round": 0,
+    "drew": {
+     "Hayward": [
+      "farmer"
+     ],
+     "Gale": [
+      "farmer"
+     ],
+     "Bell": [
+      "farmer"
+     ],
+     "Cole": [
+      "farmer"
+     ],
+     "Holt": [
+      "basket maker"
+     ],
+     "Hart": [
+      "miller",
+      "farmer"
+     ],
+     "Wood": [
+      "fisher",
+      "farmer"
+     ],
+     "Moor": [
+      "miller",
+      "farmer"
+     ]
+    },
+    "refuse": {
+     "M1": 5,
+     "P5": 1
+    },
+    "banned": {
+     "s2:fisher": "M1 the Woods: drying fish over a fire needs fish, and none is to be had within a day"
+    }
+   },
+   {
+    "round": 1,
+    "drew": {
+     "Hayward": [
+      "farmer"
+     ],
+     "Gale": [
+      "farmer"
+     ],
+     "Bell": [
+      "farmer"
+     ],
+     "Cole": [
+      "farmer"
+     ],
+     "Holt": [
+      "basket maker"
+     ],
+     "Hart": [
+      "miller",
+      "farmer"
+     ],
+     "Wood": [
+      "basket maker",
+      "farmer"
+     ],
+     "Moor": [
+      "miller",
+      "farmer"
+     ]
+    },
+    "refuse": {},
+    "banned": {}
+   }
+  ],
+  "fill_refused": [],
+  "fill_skipped": [
+   "Cole: Ursula raised to capable to keep the herd (u11 \u00a72.3)",
+   "Wood: ox pair oxen:wood_cattle kept by Tobin, its only able hand"
+  ]
+ },
+ {
+  "conf": "scarp and vale",
+  "seed": 1,
+  "before": {
+   "verdict": "refuse",
+   "refuse": {
+    "M6": 8,
+    "P21": 1,
+    "P3": 8
+   },
+   "warn": {
+    "M3": 8,
+    "M4": 8,
+    "P18": 1,
+    "P7": 1
+   },
+   "refuse_text": [
+    "P3 Bell: no livelihood row (the people's crafts are not a living)",
+    "P3 Cole: no livelihood row (the people's crafts are not a living)",
+    "P3 Gale: no livelihood row (the people's crafts are not a living)",
+    "P3 Hart: no livelihood row (the people's crafts are not a living)",
+    "P3 Hayward: no livelihood row (the people's crafts are not a living)",
+    "P3 Holt: no livelihood row (the people's crafts are not a living)",
+    "P3 Moor: no livelihood row (the people's crafts are not a living)",
+    "P3 Wood: no livelihood row (the people's crafts are not a living)",
+    "P21 the world has no beliefs view: the old turn prompt is reachable",
+    "M6 the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Coles: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Harts: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight"
+   ]
+  },
+  "after": {
+   "verdict": "pass",
+   "refuse": {},
+   "warn": {
+    "M3": 6,
+    "M4": 8,
+    "P11": 1,
+    "P18": 1,
+    "P7": 1
+   },
+   "refuse_text": []
+  },
+  "draw": {
+   "affords": {
+    "s1": [
+     "fisher",
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "cord and nets"
+    ],
+    "s2": [
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "cord and nets"
+    ],
+    "s3": [
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ],
+    "s4": [
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ]
+   },
+   "drew": {
+    "Hayward": [
+     "farmer"
+    ],
+    "Gale": [
+     "farmer"
+    ],
+    "Bell": [
+     "farmer"
+    ],
+    "Cole": [
+     "farmer"
+    ],
+    "Hart": [
+     "basket maker",
+     "farmer"
+    ],
+    "Wood": [
+     "miller",
+     "farmer"
+    ],
+    "Moor": [
+     "basket maker",
+     "farmer"
+    ],
+    "Holt": [
+     "hunter"
+    ]
+   },
+   "gaps": [
+    {
+     "village": "s1",
+     "need": "copper",
+     "households": [
+      "Hayward"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s1",
+     "need": "salt",
+     "households": [
+      "Holt"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s2",
+     "need": "copper",
+     "households": [
+      "Gale",
+      "Wood"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s3",
+     "need": "copper",
+     "households": [
+      "Bell",
+      "Moor"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s4",
+     "need": "copper",
+     "households": [
+      "Cole",
+      "Hart"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    }
+   ]
+  },
+  "log": [
+   {
+    "round": 0,
+    "drew": {
+     "Hayward": [
+      "farmer"
+     ],
+     "Gale": [
+      "farmer"
+     ],
+     "Bell": [
+      "farmer"
+     ],
+     "Cole": [
+      "farmer"
+     ],
+     "Wood": [
+      "fisher",
+      "farmer"
+     ],
+     "Hart": [
+      "miller",
+      "farmer"
+     ],
+     "Moor": [
+      "miller",
+      "farmer"
+     ],
+     "Holt": [
+      "hunter"
+     ]
+    },
+    "refuse": {
+     "M1": 5,
+     "P5": 1
+    },
+    "banned": {
+     "s2:fisher": "M1 the Woods: drying fish over a fire needs fish, and none is to be had within a day"
+    }
+   },
+   {
+    "round": 1,
+    "drew": {
+     "Hayward": [
+      "farmer"
+     ],
+     "Gale": [
+      "farmer"
+     ],
+     "Bell": [
+      "farmer"
+     ],
+     "Cole": [
+      "farmer"
+     ],
+     "Hart": [
+      "fisher",
+      "farmer"
+     ],
+     "Wood": [
+      "miller",
+      "farmer"
+     ],
+     "Moor": [
+      "fisher",
+      "farmer"
+     ],
+     "Holt": [
+      "hunter"
+     ]
+    },
+    "refuse": {
+     "M1": 10,
+     "P5": 2
+    },
+    "banned": {
+     "s4:fisher": "M1 the Harts: drying fish over a fire needs fish, and none is to be had within a day",
+     "s3:fisher": "M1 the Moors: drying fish over a fire needs fish, and none is to be had within a day"
+    }
+   },
+   {
+    "round": 2,
+    "drew": {
+     "Hayward": [
+      "farmer"
+     ],
+     "Gale": [
+      "farmer"
+     ],
+     "Bell": [
+      "farmer"
+     ],
+     "Cole": [
+      "farmer"
+     ],
+     "Hart": [
+      "basket maker",
+      "farmer"
+     ],
+     "Wood": [
+      "miller",
+      "farmer"
+     ],
+     "Moor": [
+      "basket maker",
+      "farmer"
+     ],
+     "Holt": [
+      "hunter"
+     ]
+    },
+    "refuse": {},
+    "banned": {}
+   }
+  ],
+  "fill_refused": [],
+  "fill_skipped": [
+   "Bell: Godiva raised to capable to keep the herd (u11 \u00a72.3)",
+   "Hart: ox pair oxen:hart_cattle kept by Roger, its only able hand",
+   "Hayward: Aldric raised to capable to keep the herd (u11 \u00a72.3)",
+   "Hayward: ox pair oxen:hayward_cattle kept by Sibyl, its only able hand"
+  ]
+ },
+ {
+  "conf": "settled lowland and frontier",
+  "seed": 1,
+  "before": {
+   "verdict": "refuse",
+   "refuse": {
+    "M6": 8,
+    "P2": 2,
+    "P21": 1,
+    "P3": 8
+   },
+   "warn": {
+    "M3": 8,
+    "M4": 6,
+    "P18": 1,
+    "P7": 1
+   },
+   "refuse_text": [
+    "P3 Bell: no livelihood row (the people's crafts are not a living)",
+    "P3 Cole: no livelihood row (the people's crafts are not a living)",
+    "P3 Gale: no livelihood row (the people's crafts are not a living)",
+    "P3 Hart: no livelihood row (the people's crafts are not a living)",
+    "P3 Hayward: no livelihood row (the people's crafts are not a living)",
+    "P3 Holt: no livelihood row (the people's crafts are not a living)",
+    "P2 Moor: moor_forge has no keeper line to its keeper (none)",
+    "P2 Moor: holds moor_forge and no member has a line about it",
+    "P3 Moor: no livelihood row (the people's crafts are not a living)",
+    "P3 Wood: no livelihood row (the people's crafts are not a living)",
+    "P21 the world has no beliefs view: the old turn prompt is reachable",
+    "M6 the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Coles: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Harts: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight"
+   ]
+  },
+  "after": {
+   "verdict": "pass",
+   "refuse": {},
+   "warn": {
+    "M3": 7,
+    "M4": 6,
+    "P11": 2,
+    "P18": 1,
+    "P7": 1
+   },
+   "refuse_text": []
+  },
+  "draw": {
+   "affords": {
+    "s1": [
+     "fisher",
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ],
+    "s2": [
+     "fisher",
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "cord and nets"
+    ],
+    "s3": [
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ],
+    "s4": [
+     "fisher",
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ]
+   },
+   "drew": {
+    "Hayward": [
+     "farmer"
+    ],
+    "Gale": [
+     "farmer"
+    ],
+    "Bell": [
+     "farmer"
+    ],
+    "Cole": [
+     "farmer"
+    ],
+    "Holt": [
+     "basket maker"
+    ],
+    "Hart": [
+     "miller",
+     "farmer"
+    ],
+    "Moor": [
+     "miller",
+     "farmer"
+    ],
+    "Wood": [
+     "builder",
+     "farmer"
+    ]
+   },
+   "gaps": [
+    {
+     "village": "s1",
+     "need": "copper",
+     "households": [
+      "Hayward"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s2",
+     "need": "copper",
+     "households": [
+      "Gale",
+      "Wood"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s2",
+     "need": "stone",
+     "households": [
+      "Wood"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s2",
+     "need": "timber",
+     "households": [
+      "Wood"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s3",
+     "need": "copper",
+     "households": [
+      "Bell",
+      "Moor"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s4",
+     "need": "copper",
+     "households": [
+      "Cole",
+      "Hart"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    }
+   ]
+  },
+  "log": [
+   {
+    "round": 0,
+    "drew": {
+     "Hayward": [
+      "farmer"
+     ],
+     "Gale": [
+      "farmer"
+     ],
+     "Bell": [
+      "farmer"
+     ],
+     "Cole": [
+      "farmer"
+     ],
+     "Holt": [
+      "basket maker"
+     ],
+     "Hart": [
+      "miller",
+      "farmer"
+     ],
+     "Moor": [
+      "miller",
+      "farmer"
+     ],
+     "Wood": [
+      "builder",
+      "farmer"
+     ]
+    },
+    "refuse": {},
+    "banned": {}
+   }
+  ],
+  "fill_refused": [],
+  "fill_skipped": [
+   "Cole: Susanna raised to capable to keep the herd (u11 \u00a72.3)",
+   "Hayward: Aldric raised to capable to keep the herd (u11 \u00a72.3)",
+   "Hayward: ox pair oxen:hayward_cattle kept by Sibyl, its only able hand",
+   "Moor: ox pair oxen:moor_cattle kept by Saer, its only able hand"
+  ]
+ },
+ {
+  "conf": "twin bays split by a spur",
+  "seed": 1,
+  "before": {
+   "verdict": "refuse",
+   "refuse": {
+    "M6": 8,
+    "P2": 2,
+    "P21": 1,
+    "P3": 8
+   },
+   "warn": {
+    "M3": 8,
+    "M4": 6,
+    "P18": 1,
+    "P7": 1
+   },
+   "refuse_text": [
+    "P3 Bell: no livelihood row (the people's crafts are not a living)",
+    "P3 Cole: no livelihood row (the people's crafts are not a living)",
+    "P3 Gale: no livelihood row (the people's crafts are not a living)",
+    "P2 Hart: hart_forge has no keeper line to its keeper (none)",
+    "P2 Hart: holds hart_forge and no member has a line about it",
+    "P3 Hart: no livelihood row (the people's crafts are not a living)",
+    "P3 Hayward: no livelihood row (the people's crafts are not a living)",
+    "P3 Holt: no livelihood row (the people's crafts are not a living)",
+    "P3 Moor: no livelihood row (the people's crafts are not a living)",
+    "P3 Wood: no livelihood row (the people's crafts are not a living)",
+    "P21 the world has no beliefs view: the old turn prompt is reachable",
+    "M6 the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Coles: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Harts: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight"
+   ]
+  },
+  "after": {
+   "verdict": "pass",
+   "refuse": {},
+   "warn": {
+    "M3": 6,
+    "M4": 6,
+    "P11": 2,
+    "P18": 1,
+    "P7": 1
+   },
+   "refuse_text": []
+  },
+  "draw": {
+   "affords": {
+    "s1": [
+     "fisher",
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ],
+    "s2": [
+     "fisher",
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ],
+    "s3": [
+     "farmer",
+     "herder",
+     "hunter",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ],
+    "s4": [
+     "farmer",
+     "herder",
+     "hunter",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ]
+   },
+   "drew": {
+    "Hayward": [
+     "farmer"
+    ],
+    "Gale": [
+     "farmer"
+    ],
+    "Bell": [
+     "farmer"
+    ],
+    "Cole": [
+     "farmer"
+    ],
+    "Holt": [
+     "basket maker"
+    ],
+    "Wood": [
+     "miller",
+     "farmer"
+    ],
+    "Moor": [
+     "basket maker",
+     "farmer"
+    ],
+    "Hart": [
+     "builder",
+     "farmer"
+    ]
+   },
+   "gaps": [
+    {
+     "village": "s1",
+     "need": "copper",
+     "households": [
+      "Hayward"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s2",
+     "need": "copper",
+     "households": [
+      "Gale",
+      "Wood"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s3",
+     "need": "copper",
+     "households": [
+      "Bell",
+      "Moor"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s3",
+     "need": "flour",
+     "households": [
+      "Bell",
+      "Moor"
+     ],
+     "next lever": "a link to s1, s2 (more than a day now)"
+    },
+    {
+     "village": "s4",
+     "need": "copper",
+     "households": [
+      "Cole",
+      "Hart"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s4",
+     "need": "flour",
+     "households": [
+      "Cole",
+      "Hart"
+     ],
+     "next lever": "a link to s1, s2 (more than a day now)"
+    },
+    {
+     "village": "s4",
+     "need": "stone",
+     "households": [
+      "Hart"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s4",
+     "need": "timber",
+     "households": [
+      "Hart"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    }
+   ]
+  },
+  "log": [
+   {
+    "round": 0,
+    "drew": {
+     "Hayward": [
+      "farmer"
+     ],
+     "Gale": [
+      "farmer"
+     ],
+     "Bell": [
+      "farmer"
+     ],
+     "Cole": [
+      "farmer"
+     ],
+     "Holt": [
+      "basket maker"
+     ],
+     "Wood": [
+      "miller",
+      "farmer"
+     ],
+     "Moor": [
+      "basket maker",
+      "farmer"
+     ],
+     "Hart": [
+      "builder",
+      "farmer"
+     ]
+    },
+    "refuse": {},
+    "banned": {}
+   }
+  ],
+  "fill_refused": [],
+  "fill_skipped": []
+ },
+ {
+  "conf": "two valleys over a pass",
+  "seed": 1,
+  "before": {
+   "verdict": "refuse",
+   "refuse": {
+    "M6": 8,
+    "P2": 4,
+    "P21": 1,
+    "P3": 8
+   },
+   "warn": {
+    "M3": 8,
+    "M4": 4,
+    "P18": 1,
+    "P7": 1
+   },
+   "refuse_text": [
+    "P3 Bell: no livelihood row (the people's crafts are not a living)",
+    "P3 Cole: no livelihood row (the people's crafts are not a living)",
+    "P3 Gale: no livelihood row (the people's crafts are not a living)",
+    "P3 Hart: no livelihood row (the people's crafts are not a living)",
+    "P2 Hayward: hayward_forge has no keeper line to its keeper (none)",
+    "P2 Hayward: holds hayward_forge and no member has a line about it",
+    "P3 Hayward: no livelihood row (the people's crafts are not a living)",
+    "P3 Holt: no livelihood row (the people's crafts are not a living)",
+    "P3 Moor: no livelihood row (the people's crafts are not a living)",
+    "P2 Wood: wood_forge has no keeper line to its keeper (none)",
+    "P2 Wood: holds wood_forge and no member has a line about it",
+    "P3 Wood: no livelihood row (the people's crafts are not a living)",
+    "P21 the world has no beliefs view: the old turn prompt is reachable",
+    "M6 the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Coles: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Harts: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight"
+   ]
+  },
+  "after": {
+   "verdict": "pass",
+   "refuse": {},
+   "warn": {
+    "M3": 6,
+    "M4": 4,
+    "P11": 1,
+    "P7": 1
+   },
+   "refuse_text": []
+  },
+  "draw": {
+   "affords": {
+    "s1": [
+     "fisher",
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ],
+    "s2": [
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ],
+    "s3": [
+     "fisher",
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ],
+    "s4": [
+     "farmer",
+     "herder",
+     "hunter",
+     "builder",
+     "woodsman",
+     "basket maker"
+    ]
+   },
+   "drew": {
+    "Hayward": [
+     "farmer"
+    ],
+    "Gale": [
+     "farmer"
+    ],
+    "Bell": [
+     "farmer"
+    ],
+    "Cole": [
+     "farmer"
+    ],
+    "Holt": [
+     "basket maker"
+    ],
+    "Hart": [
+     "basket maker",
+     "farmer"
+    ],
+    "Wood": [
+     "miller",
+     "farmer"
+    ],
+    "Moor": [
+     "miller",
+     "farmer"
+    ]
+   },
+   "gaps": [
+    {
+     "village": "s1",
+     "need": "copper",
+     "households": [
+      "Hayward"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s2",
+     "need": "copper",
+     "households": [
+      "Gale",
+      "Wood"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s3",
+     "need": "copper",
+     "households": [
+      "Bell",
+      "Moor"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s4",
+     "need": "copper",
+     "households": [
+      "Cole",
+      "Hart"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    }
+   ]
+  },
+  "log": [
+   {
+    "round": 0,
+    "drew": {
+     "Hayward": [
+      "farmer"
+     ],
+     "Gale": [
+      "farmer"
+     ],
+     "Bell": [
+      "farmer"
+     ],
+     "Cole": [
+      "farmer"
+     ],
+     "Holt": [
+      "basket maker"
+     ],
+     "Wood": [
+      "fisher",
+      "farmer"
+     ],
+     "Moor": [
+      "miller",
+      "farmer"
+     ],
+     "Hart": [
+      "cord and nets",
+      "farmer"
+     ]
+    },
+    "refuse": {
+     "M1": 5,
+     "M2": 1,
+     "P5": 1
+    },
+    "banned": {
+     "s4:cord and nets": "M1 the Harts: dressing and spinning flax into cord needs retted flax, and none is to be had within a day",
+     "s2:fisher": "M1 the Woods: drying fish over a fire needs fish, and none is to be had within a day"
+    }
+   },
+   {
+    "round": 1,
+    "drew": {
+     "Hayward": [
+      "farmer"
+     ],
+     "Gale": [
+      "farmer"
+     ],
+     "Bell": [
+      "farmer"
+     ],
+     "Cole": [
+      "farmer"
+     ],
+     "Holt": [
+      "basket maker"
+     ],
+     "Hart": [
+      "basket maker",
+      "farmer"
+     ],
+     "Wood": [
+      "miller",
+      "farmer"
+     ],
+     "Moor": [
+      "miller",
+      "farmer"
+     ]
+    },
+    "refuse": {},
+    "banned": {}
+   }
+  ],
+  "fill_refused": [],
+  "fill_skipped": [
+   "Cole: Baldwin raised to capable to keep the herd (u11 \u00a72.3)",
+   "Wood: ox pair oxen:wood_cattle kept by Matthew, its only able hand"
+  ]
+ },
+ {
+  "conf": "upland and moor",
+  "seed": 1,
+  "before": {
+   "verdict": "refuse",
+   "refuse": {
+    "M6": 8,
+    "P2": 4,
+    "P21": 1,
+    "P3": 8
+   },
+   "warn": {
+    "M3": 8,
+    "M4": 4,
+    "P18": 1,
+    "P7": 1
+   },
+   "refuse_text": [
+    "P3 Bell: no livelihood row (the people's crafts are not a living)",
+    "P3 Cole: no livelihood row (the people's crafts are not a living)",
+    "P3 Gale: no livelihood row (the people's crafts are not a living)",
+    "P3 Hart: no livelihood row (the people's crafts are not a living)",
+    "P2 Hayward: hayward_forge has no keeper line to its keeper (none)",
+    "P2 Hayward: holds hayward_forge and no member has a line about it",
+    "P3 Hayward: no livelihood row (the people's crafts are not a living)",
+    "P3 Holt: no livelihood row (the people's crafts are not a living)",
+    "P3 Moor: no livelihood row (the people's crafts are not a living)",
+    "P2 Wood: wood_forge has no keeper line to its keeper (none)",
+    "P2 Wood: holds wood_forge and no member has a line about it",
+    "P3 Wood: no livelihood row (the people's crafts are not a living)",
+    "P21 the world has no beliefs view: the old turn prompt is reachable",
+    "M6 the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Coles: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Harts: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight"
+   ]
+  },
+  "after": {
+   "verdict": "pass",
+   "refuse": {},
+   "warn": {
+    "M3": 6,
+    "M4": 4,
+    "P11": 1,
+    "P7": 1
+   },
+   "refuse_text": []
+  },
+  "draw": {
+   "affords": {
+    "s1": [
+     "fisher",
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ],
+    "s2": [
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ],
+    "s3": [
+     "fisher",
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ],
+    "s4": [
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ]
+   },
+   "drew": {
+    "Hayward": [
+     "farmer"
+    ],
+    "Gale": [
+     "farmer"
+    ],
+    "Bell": [
+     "farmer"
+    ],
+    "Cole": [
+     "farmer"
+    ],
+    "Holt": [
+     "basket maker"
+    ],
+    "Hart": [
+     "miller",
+     "farmer"
+    ],
+    "Wood": [
+     "basket maker",
+     "farmer"
+    ],
+    "Moor": [
+     "miller",
+     "farmer"
+    ]
+   },
+   "gaps": [
+    {
+     "village": "s1",
+     "need": "copper",
+     "households": [
+      "Hayward"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s2",
+     "need": "copper",
+     "households": [
+      "Gale",
+      "Wood"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s2",
+     "need": "flour",
+     "households": [
+      "Gale",
+      "Wood"
+     ],
+     "next lever": "a link to s1, s2, s3, s4 (more than a day now)"
+    },
+    {
+     "village": "s3",
+     "need": "copper",
+     "households": [
+      "Bell",
+      "Moor"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s4",
+     "need": "copper",
+     "households": [
+      "Cole",
+      "Hart"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    }
+   ]
+  },
+  "log": [
+   {
+    "round": 0,
+    "drew": {
+     "Hayward": [
+      "farmer"
+     ],
+     "Gale": [
+      "farmer"
+     ],
+     "Bell": [
+      "farmer"
+     ],
+     "Cole": [
+      "farmer"
+     ],
+     "Holt": [
+      "basket maker"
+     ],
+     "Hart": [
+      "miller",
+      "farmer"
+     ],
+     "Wood": [
+      "basket maker",
+      "farmer"
+     ],
+     "Moor": [
+      "miller",
+      "farmer"
+     ]
+    },
+    "refuse": {},
+    "banned": {}
+   }
+  ],
+  "fill_refused": [],
+  "fill_skipped": [
+   "Bell: Wymond raised to capable to keep the herd (u11 \u00a72.3)",
+   "Cole: Wilmot raised to capable to keep the herd (u11 \u00a72.3)",
+   "Hayward: ox pair oxen:hayward_cattle kept by Katherine, its only able hand",
+   "Holt: Dionisia raised to capable to keep the herd (u11 \u00a72.3)",
+   "Wood: ox pair oxen:wood_cattle kept by Jordan, its only able hand"
+  ]
+ },
+ {
+  "conf": "watershed divide",
+  "seed": 1,
+  "before": {
+   "verdict": "refuse",
+   "refuse": {
+    "M6": 8,
+    "P2": 2,
+    "P21": 1,
+    "P3": 8
+   },
+   "warn": {
+    "M3": 8,
+    "M4": 6,
+    "P18": 1,
+    "P7": 1
+   },
+   "refuse_text": [
+    "P3 Bell: no livelihood row (the people's crafts are not a living)",
+    "P3 Cole: no livelihood row (the people's crafts are not a living)",
+    "P3 Gale: no livelihood row (the people's crafts are not a living)",
+    "P3 Hart: no livelihood row (the people's crafts are not a living)",
+    "P2 Hayward: hayward_forge has no keeper line to its keeper (none)",
+    "P2 Hayward: holds hayward_forge and no member has a line about it",
+    "P3 Hayward: no livelihood row (the people's crafts are not a living)",
+    "P3 Holt: no livelihood row (the people's crafts are not a living)",
+    "P3 Moor: no livelihood row (the people's crafts are not a living)",
+    "P3 Wood: no livelihood row (the people's crafts are not a living)",
+    "P21 the world has no beliefs view: the old turn prompt is reachable",
+    "M6 the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Coles: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Harts: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight",
+    "M6 the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water overnight"
+   ]
+  },
+  "after": {
+   "verdict": "refuse",
+   "refuse": {
+    "P5": 1
+   },
+   "warn": {
+    "M3": 6,
+    "M4": 6,
+    "P11": 2,
+    "P18": 1,
+    "P7": 1
+   },
+   "refuse_text": [
+    "P5 Sibyl: 21 seeded lines, over the cap of 20"
+   ]
+  },
+  "draw": {
+   "affords": {
+    "s1": [
+     "fisher",
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ],
+    "s2": [
+     "fisher",
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ],
+    "s3": [
+     "farmer",
+     "herder",
+     "hunter",
+     "miller",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ],
+    "s4": [
+     "farmer",
+     "herder",
+     "hunter",
+     "builder",
+     "woodsman",
+     "basket maker",
+     "cord and nets"
+    ]
+   },
+   "drew": {
+    "Hayward": [
+     "farmer"
+    ],
+    "Gale": [
+     "farmer"
+    ],
+    "Bell": [
+     "farmer"
+    ],
+    "Cole": [
+     "farmer"
+    ],
+    "Holt": [
+     "basket maker"
+    ],
+    "Moor": [
+     "basket maker",
+     "farmer"
+    ],
+    "Wood": [
+     "miller",
+     "farmer"
+    ],
+    "Hart": [
+     "builder",
+     "farmer"
+    ]
+   },
+   "gaps": [
+    {
+     "village": "s1",
+     "need": "copper",
+     "households": [
+      "Hayward"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s1",
+     "need": "flour",
+     "households": [
+      "Hayward"
+     ],
+     "next lever": "a link to s1, s2, s3 (more than a day now)"
+    },
+    {
+     "village": "s2",
+     "need": "copper",
+     "households": [
+      "Gale",
+      "Wood"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s3",
+     "need": "copper",
+     "households": [
+      "Bell",
+      "Moor"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s4",
+     "need": "copper",
+     "households": [
+      "Cole",
+      "Hart"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s4",
+     "need": "flour",
+     "households": [
+      "Cole",
+      "Hart"
+     ],
+     "next lever": "a link to s1, s2, s3 (more than a day now)"
+    },
+    {
+     "village": "s4",
+     "need": "stone",
+     "households": [
+      "Hart"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    },
+    {
+     "village": "s4",
+     "need": "timber",
+     "households": [
+      "Hart"
+     ],
+     "next lever": "a livelihood the land affords nowhere: the land (a must) or report (a lean)"
+    }
+   ]
+  },
+  "log": [
+   {
+    "round": 0,
+    "drew": {
+     "Hayward": [
+      "farmer"
+     ],
+     "Gale": [
+      "farmer"
+     ],
+     "Bell": [
+      "farmer"
+     ],
+     "Cole": [
+      "farmer"
+     ],
+     "Holt": [
+      "basket maker"
+     ],
+     "Moor": [
+      "fisher",
+      "farmer"
+     ],
+     "Wood": [
+      "miller",
+      "farmer"
+     ],
+     "Hart": [
+      "builder",
+      "farmer"
+     ]
+    },
+    "refuse": {
+     "M1": 5,
+     "P5": 2
+    },
+    "banned": {
+     "s3:fisher": "M1 the Moors: drying fish over a fire needs fish, and none is to be had within a day"
+    }
+   },
+   {
+    "round": 1,
+    "drew": {
+     "Hayward": [
+      "farmer"
+     ],
+     "Gale": [
+      "farmer"
+     ],
+     "Bell": [
+      "farmer"
+     ],
+     "Cole": [
+      "farmer"
+     ],
+     "Holt": [
+      "basket maker"
+     ],
+     "Moor": [
+      "basket maker",
+      "farmer"
+     ],
+     "Wood": [
+      "miller",
+      "farmer"
+     ],
+     "Hart": [
+      "builder",
+      "farmer"
+     ]
+    },
+    "refuse": {
+     "P5": 1
+    },
+    "banned": {}
+   }
+  ],
+  "fill_refused": [],
+  "fill_skipped": [
+   "Bell: Daniel raised to capable to keep the herd (u11 \u00a72.3)",
+   "Cole: Herbert raised to capable to keep the herd (u11 \u00a72.3)",
+   "Hayward: Aldric raised to capable to keep the forge (u11 \u00a72.3)",
+   "Hayward: herd herd:hayward_cattle kept by Sibyl, its only able hand",
+   "Hayward: ox pair oxen:hayward_cattle kept by Sibyl, its only able hand",
+   "Wood: ox pair oxen:wood_cattle kept by Durand, its only able hand"
+  ]
+ }
+]

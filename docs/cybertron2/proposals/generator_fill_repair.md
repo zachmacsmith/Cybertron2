@@ -1,6 +1,6 @@
 # Proposal: the world states its present, and the generator fills and repairs to it
 
-**Status:** discussion (the land and siting part prototyped: `proto/landfill/`). **Owner:** the c2viz session (analysis at Zach's
+**Status:** discussion (the land and siting part and the use stage's first part prototyped: `proto/landfill/`). **Owner:** the c2viz session (analysis at Zach's
 request, 7 Dec); it would be built by 37.2 (landgen) with 37.4 (livelihoods, the capacity package, generate.py). **Thread:** W-114,
 under W-38 (the generation redesign).
 
@@ -39,9 +39,10 @@ in a fixed order and within bounds. Refusal is by name, and only of a must.
 **The one new rule (§2):** the land may be shaped to make a stated fact true, near where it is wanted. It is never shaped to meet a
 quantity.
 
-**Prototyped (§7), partial (139 of 270 cases; stopped at Zach's word):** on stated worlds, today's pins met every fact in 9 of 139;
-fill met them in 116. Local repairs changed under 2.5% of cells beyond 6 km; a coast is global. A laid lake cannot be made (W-54
-fault 9). Same statement, same sites: 6 of 6.
+**Prototyped (§7, §8.1):** on 216 stated worlds, today's pins met every fact in 19; fill met them in 213 (and 54 of 54 with no
+statement). Local repairs changed 0.1% of cells at 6 to 12 km (median); a coast is the region's change. A lake of a stated area is met
+every time, but belongs in the build's lake stage. Same statement, same sites: 6 of 6. Livelihoods drawn from the land with the run
+gate in the loop: 16 of 18 default worlds pass their own gate, from none; no fisher survives (the generated water has no fish).
 
 ## 1. Where things stand (7 Dec)
 
@@ -178,6 +179,7 @@ The rule for every failed test: **the most local, most plausible lever first; no
 | Failed test | Levers, in order |
 |---|---|
 | a place's must, at siting | another candidate; backjump to a sibling's site; relax a lean (spacing to 10 km); a land control point where the land comes nearest to holding it, among the cells meeting the place's other musts (§7); the region (if not stated); refuse by name |
+| places that will not stand together (no pair fact between them) | relax the spacing (a lean) to 10 km; then, the place with fewest candidates first, its must made by a control point at least the spacing from the sites the others take without it; refuse by name |
 | a link's days | another site pair; refuse by name |
 | a food or heat aim, short | more of the uses the place's land affords, within each use's bound (fields to the arable share, meadow by the wet ground, water by the bank); a livelihood the land affords and the place lacks; a link to a place with surplus (if dependence is allowed); fewer households (if not stated); report the gap |
 | a food or heat aim, over | less cleared land (more wood or waste); more households (if not stated); report |
@@ -220,34 +222,40 @@ place's must within reach of the other's best site, after the spacing between vi
 
 ### 7.2 Results
 
-Partial sweep, 7 Dec: 139 of the planned 270 cases (the 18 configurations, seeds 1 to 3, five stated worlds; stopped part-way).
-Today = today's pins (`settle.choose_sites`, with write.py's word primitives); fill = the prototype.
+Full sweep, 7 Dec: 270 cases (the 18 configurations, seeds 1 to 3, five stated worlds). Today = today's pins (`settle.choose_sites`,
+with write.py's word primitives); fill = the prototype. Details: `docs/review/37_growth/02zzzo_landfill/results.md`.
 
-| Statement | Cases | Today: refused | Today: sited, a fact unmet (silently) | Today: all met | Fill: met |
+| Statement | Today: refused | Today: sited, a fact unmet (silently) | Today: all met | Fill: met (by siting alone / with land repair) | Fill: refused by name |
 |---|---|---|---|---|---|
-| none (control) | 29 | 1 | 0 | 28 | 29 |
-| river and salt (a big river; a saltmarsh by the sea, a day away) | 27 | 13 | 14 | 0 | 27 |
-| copper and grain (copper in the hills; a mill; woods a day away) | 28 | 5 | 14 | 9 | 22 (the 6 misses were a fault in the prototype, fixed: a hill did not grow on its second repair) |
-| fen and downs (fen and fish; open downs; a mill on a river; stone) | 28 | 3 | 25 | 0 | 28 |
-| lake and woods (a lake; woods; a big river; copper) | 27 | 27 | 0 | 0 | 10 |
+| none (control) | 1 | 0 | 53 | 54 (54 / 0) | 0 |
+| river and salt (a big river; a saltmarsh by the sea, a day away) | 27 | 27 | 0 | 52 (7 / 45) | 2 |
+| copper and grain (copper in the hills; a mill; woods a day away) | 8 | 27 | 19 | 54 (30 / 24) | 0 |
+| fen and downs (fen and fish; open downs; a mill on a river; stone) | 3 | 51 | 0 | 54 (6 / 48) | 0 |
+| lake and woods (a lake; woods; a big river; copper) | 51 | 3 | 0 | 53 (3 / 50) | 1 |
 
-- **Today's misses are mostly silent:** the place is sited and a fact (a saltmarsh, a fen, woods, downs) is simply not there, because
-  the pin cannot say it and is dropped.
-- **Locality** (first runs): a local repair changed 29 to 75% of cells within 3 km, 1 to 16% at 3 to 6 km, under 2.5% at 6 to 12 km,
-  and almost nothing beyond. A coast (no sea in the window) changed about a quarter of the window: a region's change.
-- **The lake fails** where the land has no lake: the primitive gives nothing below a threshold and 10 to 49 km² above it, so the
-  outcome check refuses it by name. This is W-54 fault 9, and it needs a lake primitive with a water level and a rim (§7.3).
+- **Fill met 267 of 270; today's pins met every fact in 72 of 270.** Today's misses are mostly silent: the place is sited and a fact (a
+  saltmarsh, a fen, woods, downs) is simply not there, because the pin cannot say it and is dropped.
+- **Locality:** a local repair changed a median 34% of cells within 3 km, 2.5% at 3 to 6 km, 0.1% at 6 to 12 km, nothing beyond. A
+  coast where the window had no sea changed a median 6% of the window.
+- **Refused by name, 3:** two sets of places that would not stand together; one saltmarsh not made after two repairs.
+- **The lake** (an outcome primitive, `tarn`: a stated area, a water level, a rim): 52 of 52 at the stated area (before: the lake
+  statement met in 10 of 27). But it is cut into the raw elevation, pitted before the engine breaches it, so most of its rim is banked
+  (a median three-quarters, about 14 m at its highest after two corrections): a reservoir more than a lake in a hollow. It belongs in
+  `physical.build`'s lake stage, on the breached land (§7.3).
+- **A lever the ladder lacked:** places that will not stand together with no pair fact between them. Added (§6): one place's must made
+  away from the sites the others take.
 - **Determinism and edits** (`proto/landfill/edits.py`, 6 cases): the same statement gives the same sites, 6 of 6. A must added to
   one place moved no other place in 4 of 6; in 2, one unpinned place moved, pushed by the spacing. Soft pins (the previous world's
   choices tried first, as in the people prototype) are for that.
-- **Not prototyped:** the use stage and its aims' ladder, the household layer from holdings, the capacity package in the loop. They
-  join existing engine code rather than invent, so they carry less design risk, but they are most of the build.
 
 ### 7.3 What the land model needs for this
 
 - **Primitives that take their outcome:** a lake of a stated area (a water level and a rim: W-54 fault 9), a river of a stated size
   through named places (generator.md §2b), a saltmarsh of a stated extent. A shape added in hope is not enough: the lake primitive
-  gave nothing below a threshold and 36 to 49 km² above it.
+  gave nothing below a threshold and 10 to 49 km² above it.
+- **In the stage that decides the outcome:** the prototype's sized lake, cut into the elevation, meets its area every time but must
+  bank most of its rim, because the raw elevation is pitted until the breach. A sized lake is a decision of the lake stage (this hollow
+  is kept, at this level, on the breached land), so the primitive goes there.
 - **The warp exposed:** primitives sit in the shapes' bent space, so a control point must be placed through it (as the prototype does,
   `_frac`). The scripts' `river_sites` exists for the same reason.
 
@@ -260,6 +268,26 @@ Today = today's pins (`settle.choose_sites`, with write.py's word primitives); f
   within a day) at use and links; the rest run as the final measure, so a generated world passes its own run gate or says why.
 - **The report is always written,** refused or not: every statement with met, aim and gap, or refused and why; every repair with its
   lever and its locality; every default drawn. Nothing is dropped silently.
+
+### 8.1 The use stage, first part (prototyped)
+
+`proto/landfill/uses.py`, on the 18 default worlds of seed 1 with people: livelihoods drawn for every household from the land and
+from the needs within a day (the rows' `depends`, and the gate's M6 as a need); `livelihoods.fill`; the beliefs view set; the run gate
+in the loop (a household refused by P3 or M1 has its living banned in its village, with the gate's reason, and the draw is made
+again; the make probe, M8, only on the last round).
+
+- **Worlds passing their own run gate: 0 of 18 before, 16 of 18 after** (in one to three rounds). Left: one need of a maker more than
+  a day off (the next lever is a link, not prototyped), and one fault in `livelihoods.fill` (21 seeded lines, over the cap of 20).
+- **No fisher survives in a generated world:** drawn and refused by M1 in 18 of 18, because the generated water carries no fish stock.
+  A living's fit must be tested by its source (what the gate reads), not by its cover; and the generator's water must carry its fish.
+- **Every person sets traps** at known once a world is built, so every household needs a trap maker within a day (M6): the draw put a
+  basket maker in nearly every village (31 of 142 households). One default craft shapes every generated village.
+- **Copper is short everywhere** (71 of the 106 village needs left unmet; no default village has rock): a designed scarcity or not is
+  Q-119's question of dependence.
+- **The gate's cost** is almost all M8 (a deep copy of the world for each village and each make): 45 s a world. In a loop it runs
+  once, at the end.
+- **Not prototyped:** use within bounds and the aims' ladder (the capacity package in the loop); the household layer from holdings
+  (buildings, herds, gear, stores, fish and salt sized to the ground); links as road constraints; soft pins.
 
 ## 9. Scope
 
@@ -325,6 +353,10 @@ settings of the run.
 - **7 Dec 2026:** proposed by the c2viz session at Zach's request, after a review of the generator end to end (02zzzn). Measured: a
   baseline of default worlds with people; an inventory of the 18 world-making scripts and of the specification language and checks;
   a prototype of the land part (statements met by siting, then local control points) against today's pins on the same lands.
+- **7 Dec 2026 (later):** prototyping continued at Zach's word ("continue prototyping"). The sweep run in full (267 of 270 met); a
+  lake of a stated area (met every time, but its rim shows it belongs in the build's lake stage, §7.3); a lever for places that will
+  not stand together without a pair fact (§6); the use stage's first part, livelihoods drawn and the run gate in the loop (§8.1: 16 of
+  18 default worlds pass their own gate, from none).
 
 ## Sources
 
