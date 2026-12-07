@@ -228,6 +228,14 @@ The whole engine; `feature_packages.md` (to be revised or replaced by this); `sp
   - named, not frozen: player, world-file schema, stages, reply schema, read model, society ports, model service.
 
   Ask QA-11. Corrected target §14: the state's shape is declared and versioned; it lacks owners, types and units.
+- **7 Dec 2026: coupling measured** (target.md §19). Zach asked whether the code is a mess of things written across each other.
+  At the joins, yes:
+  - 187 of 521 chokepoint calls are the generic `set`, and 23 fields are written from two or more modules;
+  - minds are written directly from about ten modules and read by physics;
+  - the player is one function with branches, and the bot is handed the world.
+
+  Proposed three encapsulations: owned records with named primitives, a memory interface, and a player port. Each also gets an
+  invariant in contracts.md §5.
 
 ## Sources
 

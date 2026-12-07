@@ -103,6 +103,8 @@ Each is written down so that the first implementation is built toward it. It is 
 | No module global holds world state | a counter (to build) | `packs.CURRENT` (`packs.py:19`) |
 | Imports only downward; satellites only through their touch file | a counter that only falls (to build) | 5 backward imports; 1,034 imports inside functions hide the rest |
 | `Here`'s world reached only inside `here.py` | a counter that only falls | 73 |
+| A record's fields written only by the feature that owns it, through named primitives (target.md §19) | a counter of generic `set` and `set_thing` calls that only falls | 187 and 48; 23 fields written from two or more modules |
+| A mind written only through the memory interface; physics never reads a mind (target.md §19) | a counter that only falls | direct writes from about ten modules; roads and things read minds |
 | Nothing fails silently: a skip, a fallback or a refusal goes to the diagnostics stream with a code | the stream (target.md §7, not built) and a counter of broad `except` | 21 broad `except` sites |
 | Every quantity field declares its unit and clock | the row schemas' load check | the water's food "on two clocks"; timber at 25 kg against 240 (target.md §16) |
 | Names compared to literals only in rows or the marked legitimate list | the named-branch count, as a report (§15 item 7) | about 1,600 sites |

@@ -831,6 +831,52 @@ kernel → world rules (physical) → **society** → minds → the day → run 
 It may read physical state, but not write it except through the primitives. The physical part declares its ports and never
 imports it.
 
+## 19. Coupling measured, and three encapsulations (7 Dec)
+
+Zach: "I feel like there are too many randomly writing specific things across and a lot of coupling so it is a bit of a mess? is
+this correct?" Measured on 3bf3b3ba:
+
+1. **The chokepoint records writes, but nothing owns them.**
+   - Of 521 calls to `apply`, 187 are the generic `set`: any field of any building, parcel, herd, person or offer
+     (`world.py:751-755`). Another 48 are `set_thing`, the same for containers.
+   - Of the 100 fields written that way, 23 are written from two or more modules. A herd's `count` is written from `farm`,
+     `herds`, `roads` and `wild`. A building's `condition` is written from `buildings`, `night`, `process` and `verbs`.
+   - `verbs.py` sets building fields 46 times; `herds.py` and `farm.py` set herd fields 37 and 22 times.
+   - So D4-34 holds: every change is journaled. What is missing is ownership: no feature owns its records, and any module may
+     write any field.
+2. **The minds are written and read from all over.**
+   - `s["mind"]` is written directly, outside the chokepoint (it is exempt), from about ten modules: `roads`, `things`, `life`,
+     `layout`, `tags`, `verbs`, `run`, `world`, `perceive` and `here`.
+   - Physics also reads it: the roads read a person's landmark crossings (`roads.py:105-115`), and things count what they have
+     found for practice (`things.py:464`).
+   - `know` is written from six modules.
+   - The memory code itself (`memory.py`, 244 lines) is only the model's rewrite.
+3. **The player is one function with branches.** `run.decide` (`run.py:201-230`) branches on `model == "bot"` and `"human"`, and
+   otherwise calls a model. Each branch journals the request and the reply itself, so bots' replies are recorded and replay works.
+   But the bot is handed the world (`bots_livelihood.plan(w, name, ...)`), not the view a person gets.
+
+Besides these, from earlier sections: `today`'s 40 unowned keys; `Here`'s world reached from 73 places; 1,034 imports inside
+functions.
+
+**The verdict.** Yes, at the joins. The spine is not a mess: state, chokepoint, journal, replay and keyed draws hold. Nor is it
+random: each write has a reason in its brief. It is a tangle because nothing says who owns what. Every session wrote the field it
+needed from where it stood, and the chokepoint made that safe to replay but not encapsulated.
+
+**Three encapsulations, each behind one interface:**
+
+| Interface | What it hides | Its form | Replaces |
+|---|---|---|---|
+| **Owned records** | a feature's records and their fields | each record kind is owned by one feature, which exposes **named primitives** (`herd.move`, `herd.lose`, `building.damage`, `building.mend`) with their meaning; other features call those, never `set` on its fields | the 187 generic `set` and 48 `set_thing` calls; a counter that may only fall watches them |
+| **Memory** | how a person's records are stored and shown | `record(person, kind, entry)`, `recall(person, kind, query)`, `forget(...)`, with entry kinds registered by features (a landmark crossed, a thing found, a place seen). One writer, through the chokepoint or a journaled equivalent. Physics never reads a mind; what it needs (practice, familiarity) is a mechanism with its own state. | direct writes to `mind` from about ten modules; physics reading minds. It is also where L-106's "agent controlled memory" would be built: behind one interface, the store can change without touching callers. |
+| **Player** | who answers: a model, a bot, a person, or a replay | `answer(request) -> reply`, where a request is the prompt, the reply schema and the kind of call; four implementations; the journaling done once, in the port, not in each branch | `run.decide`'s branches; the bot reading the world (or the bot declared privileged, and the journal says so: QA-8) |
+
+Each is a boundary with two or more users, so each meets contracts.md's rule. They are not abstractions for their own sake. Wrapping
+everything behind interfaces would be the opposite failure (D2-354). Inside a feature, its own code stays plain.
+
+**Order.** The player port is the cheapest (one function, about a day, byte-identical with the stored replays) and helps OA-1. Owned
+records come with each feature's registry and manifest (contracts.md §3), field by field, behind the counter. Memory comes with the
+signs design (W-103) and L-106, since it changes what people are shown.
+
 ## 9. Open questions for Zach
 
 1. **The shape (QA-1).** Is the target right: one registry form, three layers, the lifecycle with promotion at the second user, folders
@@ -863,4 +909,4 @@ imports it.
 - The interface rebuild's registry is now on main (`engine/iface.py`, with a load-time `check`). It is the nearest model of the
   registry form and should be read in full before step 1 is briefed; §13 and §14 read only its outline.
 
-*Current as of 6 Dec 2026 (e135dde4): §13 to §18 added, and contracts.md beside it; to be rewritten as one document.*
+*Current as of 6 Dec 2026 (e135dde4): §13 to §19 added, and contracts.md beside it; to be rewritten as one document.*
