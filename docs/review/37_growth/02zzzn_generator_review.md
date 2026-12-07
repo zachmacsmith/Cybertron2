@@ -44,11 +44,12 @@ all:
 - Every village is the same shape: 2 to 3 households, the same use order, the same template house and herd. Its only variety is the
   land under it, and fault 11 shows even that collapses (69 of 72 villages farm floodplain clay).
 - Dependence between villages comes only from hand pins (`short_of`, `plenty_of`, `food_share`).
-- The engine's livelihoods, holdings and founders (W-100, 23 Nov) are not called by landgen. Worlds that are run get them from
-  hand scripts: 20 `specs/make_*.py` scripts (3,365 lines) patch the generator's output (Eelmouth, the water worlds, the nutrition
-  runs, the peoples).
+- The engine's livelihoods, holdings and founders (W-100, 23 Nov) are not called by landgen. The worlds that are run are made by
+  18 `specs/make_*.py` scripts (3,365 lines; corrected 7 Dec from 20, see `02zzzo_landfill/patch_scripts.md`): 9 build their world
+  by hand without the generator, 9 generate and then patch (fish and salt stocks, buildings, crafts, stores, holders, people
+  replaced, seed searches). Only one calls `livelihoods.fill`.
 
-So the generator is not the source of the worlds that are run; it supplies a base that is then rewritten by hand. That is the
+So the generator is not the source of the worlds that are run: half are written without it, and the rest are rewritten by hand. That is the
 plainest sign of a structural gap.
 
 ### 2.2 One-way, with refusal at the end (redesign proposal, 14 Nov; unchanged)
