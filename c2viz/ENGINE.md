@@ -486,11 +486,13 @@ generation is not seen by the fit: the parcel is drawn with the world file's cov
   disappearing under it"). A parcel that owns river cells (a fen with its brook) keeps its ground and the river runs through it.
   On a hand-made plan a river keeps out of fields, built ground and rock it does not cross (land.js). No building stands on
   water or within 2 px of a river's line, in its parcel or beside it (village.js).
-- **The land's scale close up** (`landzoom` in the page's address, 1 unless given; Q-115, being explored): 1 draws a cell at
-  51 px (about 3 m a pixel), so the sprites (a house about 180 m long, a person about 30 m tall) are far larger than the ground
-  the engine gives them, and 2 or 3 of every 4 or 5 buildings of a generated village stand beside their built parcel; 2 draws it
-  at 102 px (1.5 m), where all fit, at about twice the drawing time (a page's load 12 s to 22 s, a place 1.4 s to 4.7 s, a frame
-  of the day 30 ms to 160 ms, on the moor world). Rivers keep their width in metres; the parcels' edges their wander.
+- **The land's scale close up** (geom.js LAND_ZOOM; Zach, 7 Dec, Q-115: "I'd do 1.5x"): a generated world's cell is 76 px close up
+  (1.5 × the 51 px a unit of size has in a derived plan; about 2 m a pixel). The sprites keep their own size (a house still
+  about 120 m long, a person 20 m tall: they read, they are not to scale), so the ground the engine gives a village holds its
+  buildings: at 1 × (3 m a pixel) 2 or 3 of every 4 or 5 stood beside their built parcel, at 1.5 × none on the moor world or
+  Eelmouth. Rivers keep their width in metres and the parcels' edges their wander; the wild ground's marks (stones, tussocks,
+  bracken, gorse) keep their size on screen, as symbols sized to read (land.js, LZ). Cost on the moor world: a page's load 12.6 s
+  to 16 s, a place 1.3 s to 3.3 s, a frame of the day 30 ms to 69 ms. The page's `landzoom` (1 to 3) overrides it, for comparing.
   A world with no cells (made by hand) is drawn as in §9, at the region's one scale.
 - **Roads** are a curve through their cells, from each end's exit of the place's drawing. Each day's stretch is marked where
   the generator's hours divide it.

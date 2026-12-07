@@ -69,7 +69,6 @@ along the water, rising rings by S/K, the covers' looks), and the contract in `c
 - **Runs published before 6 Dec carry no land.** c2viz draws them on remade cells only where the world's cells were remade locally.
 - **A cover changed after generation** (Eelmouth's alder carr, a fen in the world file, is forest in the regenerated cells) is not
   caught by the fit: the parcel is drawn with the world file's cover on cells the generator gave another.
-- **The close-up's scale** (Q-115): sprites at their own size on land at its true size; `landzoom` 2 fits them, at twice the cost.
 - Not drawn yet (CATALOGUE.md §6): lots on their racks, fish carried, a rod by the door, a tired person's slump.
 
 ## History
@@ -102,6 +101,9 @@ along the water, rising rings by S/K, the covers' looks), and the contract in `c
   (Q-116). Zach: "Implement O-10, and explore Q-115": the river claims its own ground (a field ends at its bank, a piece cut off
   goes to the open ground), no building stands on water; the land's scale close up is a page setting (`landzoom`) for comparing
   (ENGINE.md §12).
+- **7 Dec 2026 (later):** Zach on Q-115, having seen 2 × ("a lot of the textures seem quite small now"): "I'd do 1.5x I think".
+  Built: a generated world's land close up at 1.5 × (every building fits on the moor world and Eelmouth), the ground's marks kept
+  at their size on screen (ENGINE.md §12).
 
 ## Sources
 

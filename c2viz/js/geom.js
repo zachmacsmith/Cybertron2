@@ -146,11 +146,12 @@
   // derived plan (UNIT). Each pixel belongs to the cell whose point (the generator's jittered point) is nearest, its edge broken a
   // little by noise (a presentation choice); a cell that is no parcel's is the wild land between them; rivers run down their own
   // cells. The plan is laid so its site is the place's site, so close up and the region's map are one land at one scale.
-  // LAND_ZOOM (Q-115, being explored): the land close up at that many times its scale (1: about 3 m a pixel; 2: 1.5 m), the
-  // buildings, people and trees at their own sprite size, so they fit the ground the engine gives them; rivers keep their width
-  // in metres. Set by the page's `landzoom` (1 unless given)
-  const LAND_ZOOM = (() => { try { return Math.max(1, Math.min(3, +new URLSearchParams(location.search).get("landzoom") || 1)); } catch (e) { return 1; } })();
-  const CELL_PX = Math.round(Math.sqrt(UNIT)) * LAND_ZOOM, CELL_MARGIN = 2.5, CELL_HALF = [0, 3, 4.5, 7].map((h) => h * LAND_ZOOM);
+  // LAND_ZOOM (Zach, 7 Dec, Q-115: "I'd do 1.5x"): a generated world's land close up at 1.5 × the scale a unit of size has in a
+  // derived plan (about 2 m a pixel instead of 3), the buildings, people and trees at their own sprite size, so most buildings fit
+  // the ground the engine gives them; rivers keep their width in metres, the ground's marks their size on screen (land.js).
+  // The page's `landzoom` overrides it (1 to 3), for comparing
+  const LAND_ZOOM = (() => { try { const q = +new URLSearchParams(location.search).get("landzoom"); return q ? Math.max(1, Math.min(3, q)) : 1.5; } catch (e) { return 1.5; } })();
+  const CELL_PX = Math.round(Math.sqrt(UNIT) * LAND_ZOOM), CELL_MARGIN = 2.5, CELL_HALF = [0, 3, 4.5, 7].map((h) => h * LAND_ZOOM);
   function cellPlan(V, nid) {
     const ST = V.static, M = model(V), N = M.nodes[nid], pids = N.pids, n = pids.length, LD = V.land, Lg = X.groundLayers(V), nx = Lg.nx, ny = Lg.ny, S = CELL_PX;
     const idx = {}; pids.forEach((p, i) => (idx[p] = i));
