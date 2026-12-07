@@ -11,7 +11,7 @@
   //    rock; a river is crossed where it is narrowest (a ford), and open water (a lake, a mere, the sea) is gone round. Each road
   //    laid makes its own ground cheap, so the next joins it rather than running beside it or across it: a network, not a tangle;
   // 3. the way smoothed into a curve that keeps to it, and drawn only where no road before it was drawn, meeting it at a junction.
-  const C = 2;                                                                                   // the grid the ways are found on (px)
+  const C = 2 * (X.LAND_ZOOM || 1);                                                            // the grid the ways are found on (px; wider at a larger land scale)
   const COST = { built: 1, pasture: 1.6, meadow: 1.6, field: 9, forest: 5, scrub: 3.5, rock: 7, water: 400, wild: 1.8 };
   const EDGE = { field: 1.25, pasture: 1.2, meadow: 1.2, forest: 1.6, scrub: 1.6, rock: 3, built: 1, water: 400 };
   function heapPush(h, k, v) { h.push([k, v]); let i = h.length - 1; while (i) { const p = (i - 1) >> 1; if (h[p][0] <= h[i][0]) break; [h[p], h[i]] = [h[i], h[p]]; i = p; } }
@@ -107,7 +107,7 @@
       const a = shape(x.first, bid), b = shape(x.last || x.first, bid); ever[bid] = { day: x.day, b: x.first, w: Math.max(a.w, b.w), h: Math.max(a.h, b.h) }; }
     else V.days.forEach((d, day) => { for (const [bid, b] of Object.entries(d.buildings)) if (b.node === nid) { const sh = shape(b, bid), e = ever[bid];
       if (!e) ever[bid] = { day, b, w: sh.w, h: sh.h }; else { e.w = Math.max(e.w, sh.w); e.h = Math.max(e.h, sh.h); } } });
-    const taken = new Uint8Array(W * H), placeOf = {}, MG = 3;
+    const taken = new Uint8Array(W * H), placeOf = {}, MG = 3; let wetPx = null;
     const order = Object.keys(ever).sort((a, b) => ever[a].day - ever[b].day || (ever[b].w * ever[b].h) - (ever[a].w * ever[a].h) || (a < b ? -1 : 1));
     for (const bid of order) {
       const e = ever[bid]; let i = idx[e.b.parcel]; if (i == null) i = pids.findIndex((p) => ST.parcels[p].cover === "built"); if (i < 0) i = 0;
@@ -120,9 +120,13 @@
       const wheel = (e.b.fittings || {})["water wheel"], gc = !wheel && green && idx[e.b.parcel] === bi ? green : [cx, cy];
       const front = (x, y) => { const yy = Math.min(H - 1, y + (e.h >> 1) + 3); return rd[yy * W + Math.max(0, Math.min(W - 1, x))]; };
       const cand = area[i].filter(([x, y]) => (x + y) % 2 === 0).map(([x, y]) => [x, y, Math.sqrt((x - gc[0]) ** 2 + (y - gc[1]) ** 2) * (wheel ? 3 : 1) + Math.abs(Math.min(30, front(x, y)) - 4) * 6 + bR() * 12]).sort((p, q) => p[2] - q[2]);
+      if (!wetPx) { wetPx = new Uint8Array(W * H);                                                   // the water a building keeps off
+        for (let i = 0; i < W * H; i++) if (REG[i] < 0 && NR.level[i] === 0) wetPx[i] = 1;
+        for (const c of P0.courses.concat(NR.rivers)) { const rr = c.half + 2, e = Math.ceil(rr); for (const [lx, ly] of c.line) for (let dy = -e; dy <= e; dy++) for (let dx = -e; dx <= e; dx++) {
+          const x = Math.round(lx + dx), y = Math.round(ly + dy); if (x >= 0 && y >= 0 && x < W && y < H && Math.hypot(x - lx, y - ly) <= rr) wetPx[y * W + x] = 1; } } }
       let spot = null;
       for (const [x, y] of cand) { const x0 = x - (e.w >> 1), y0 = y - (e.h >> 1); let ok = true;
-        for (let yy = y0; yy < y0 + e.h && ok; yy += 2) for (let xx = x0; xx < x0 + e.w; xx += 2) if (xx < 0 || yy < 0 || xx >= W || yy >= H || REG[yy * W + xx] !== i) { ok = false; break; }
+        for (let yy = y0; yy < y0 + e.h && ok; yy += 2) for (let xx = x0; xx < x0 + e.w; xx += 2) if (xx < 0 || yy < 0 || xx >= W || yy >= H || REG[yy * W + xx] !== i || wetPx[yy * W + xx]) { ok = false; break; }
         for (let yy = y0 - 1; yy < y0 + e.h + 2 && ok; yy++) for (let xx = x0 - 1; xx < x0 + e.w + 1; xx++) if (xx >= 0 && yy >= 0 && xx < W && yy < H && (rd[yy * W + xx] < 2 || (green && Math.hypot(xx - green[0], yy - green[1]) < greenR + 2))) { ok = false; break; }
         for (let yy = y0 - MG; yy < y0 + e.h + MG && ok; yy++) for (let xx = x0 - MG; xx < x0 + e.w + MG; xx++) if (xx >= 0 && yy >= 0 && xx < W && yy < H && taken[yy * W + xx]) { ok = false; break; }
         if (ok) { spot = [x0, y0]; break; } }
@@ -133,7 +137,7 @@
         near.sort((p, q) => p[2] - q[2]);
         for (const [x, y] of near) { const x0 = x - (e.w >> 1), y0 = y - (e.h >> 1); let ok = x0 >= 0 && y0 >= 0 && x0 + e.w < W && y0 + e.h < H;
           for (let yy = y0 - 1; yy < y0 + e.h + 2 && ok; yy++) for (let xx = x0 - 1; xx < x0 + e.w + 1; xx++) { const j = yy * W + xx; if (xx < 0 || yy < 0 || xx >= W || yy >= H) continue;
-            if ((REG[j] !== -1 && REG[j] !== i) || rd[j] < 2 || (green && Math.hypot(xx - green[0], yy - green[1]) < greenR + 2)) { ok = false; break; } }
+            if ((REG[j] !== -1 && REG[j] !== i) || wetPx[j] || rd[j] < 2 || (green && Math.hypot(xx - green[0], yy - green[1]) < greenR + 2)) { ok = false; break; } }
           for (let yy = y0 - MG; yy < y0 + e.h + MG && ok; yy++) for (let xx = x0 - MG; xx < x0 + e.w + MG; xx++) if (xx >= 0 && yy >= 0 && xx < W && yy < H && taken[yy * W + xx]) { ok = false; break; }
           if (ok) { spot = [x0, y0]; break; } }
       }

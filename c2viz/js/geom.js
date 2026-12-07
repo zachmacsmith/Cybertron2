@@ -146,7 +146,11 @@
   // derived plan (UNIT). Each pixel belongs to the cell whose point (the generator's jittered point) is nearest, its edge broken a
   // little by noise (a presentation choice); a cell that is no parcel's is the wild land between them; rivers run down their own
   // cells. The plan is laid so its site is the place's site, so close up and the region's map are one land at one scale.
-  const CELL_PX = Math.round(Math.sqrt(UNIT)), CELL_MARGIN = 2.5, CELL_HALF = [0, 3, 4.5, 7];
+  // LAND_ZOOM (Q-115, being explored): the land close up at that many times its scale (1: about 3 m a pixel; 2: 1.5 m), the
+  // buildings, people and trees at their own sprite size, so they fit the ground the engine gives them; rivers keep their width
+  // in metres. Set by the page's `landzoom` (1 unless given)
+  const LAND_ZOOM = (() => { try { return Math.max(1, Math.min(3, +new URLSearchParams(location.search).get("landzoom") || 1)); } catch (e) { return 1; } })();
+  const CELL_PX = Math.round(Math.sqrt(UNIT)) * LAND_ZOOM, CELL_MARGIN = 2.5, CELL_HALF = [0, 3, 4.5, 7].map((h) => h * LAND_ZOOM);
   function cellPlan(V, nid) {
     const ST = V.static, M = model(V), N = M.nodes[nid], pids = N.pids, n = pids.length, LD = V.land, Lg = X.groundLayers(V), nx = Lg.nx, ny = Lg.ny, S = CELL_PX;
     const idx = {}; pids.forEach((p, i) => (idx[p] = i));
@@ -157,18 +161,12 @@
     const toPx = (u, v) => [(u - u0) * S, (v - v0) * S];
     const jit = N.jit, REG = new Int16Array(W * H), CELL = new Int32Array(W * H);
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-      const A = 0.09 + 0.05 * jit(x / 40, y / 40, 2), u = u0 + x / S + (jit(x / 14, y / 14, 3) - .5) * 2 * A, v = v0 + y / S + (jit(x / 14 + 40, y / 14, 3) - .5) * 2 * A;
+      const zx = x / LAND_ZOOM, zy = y / LAND_ZOOM, A = 0.09 + 0.05 * jit(zx / 40, zy / 40, 2), u = u0 + x / S + (jit(zx / 14, zy / 14, 3) - .5) * 2 * A, v = v0 + y / S + (jit(zx / 14 + 40, zy / 14, 3) - .5) * 2 * A;
       const cc = Math.floor(u), rr = Math.floor(v); let best = -1, bd = 1e18;
       for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { const r = rr + a, c = cc + b; if (r < 0 || c < 0 || r >= ny || c >= nx) continue;
         const [pu, pv] = pt(r, c), dd = (pu - u) ** 2 + (pv - v) ** 2; if (dd < bd) { bd = dd; best = r * nx + c; } }
       CELL[y * W + x] = best; REG[y * W + x] = best >= 0 && owner.has(best) ? owner.get(best) : -1;
     }
-    const area = pids.map(() => []); for (let i = 0; i < W * H; i++) if (REG[i] >= 0) area[REG[i]].push([i % W, (i / W) | 0]);
-    const centre = area.map((a, i) => { if (!a.length) return [W / 2, H / 2]; let sx = 0, sy = 0; for (const [x, y] of a) { sx += x; sy += y; } return [sx / a.length, sy / a.length]; });
-    const adj = pids.map(() => new Set());
-    pids.forEach((p, i) => (ST.parcels[p].adj || []).forEach((q) => { if (q in idx && idx[q] !== i) { adj[i].add(idx[q]); adj[idx[q]].add(i); } }));
-    const reg = (x, y) => (x < 0 || y < 0 || x >= W || y >= H) ? -2 : REG[(y | 0) * W + (x | 0)];
-    const inner = (i, mx_, my_) => area[i].filter(([x, y]) => x % 2 === 0 && y % 2 === 0 && reg(x - mx_, y - my_) === i && reg(x + mx_, y - my_) === i && reg(x - mx_, y + my_) === i && reg(x + mx_, y + my_) === i);
     // rivers down their own cells, through the parcels they cross (a water parcel on a river is the river's stretch)
     const courses = [], inBox = (r, c) => c >= u0 - 3 && c <= u0 + W / S + 3 && r >= v0 - 3 && r <= v0 + H / S + 3;
     for (const rv of LD.rivers || []) {
@@ -182,6 +180,32 @@
       flush();
     }
     for (const c of courses) c.pid = c.pids.find((p) => ST.parcels[p].cover === "water") || c.pids[0] || null;
+    // the river's own ground (O-10): its line runs through its own cells' points, but between them it clips the corners of the
+    // parcels beside it, whose cells are not the river's (the world file gives them no river). Those pixels, under the water and its
+    // banks, go to the river, and a piece of such a parcel its line cuts off from the rest goes to the open ground beside it, so a
+    // field ends at the bank and never reaches across. A parcel that owns river cells (a fen with its brook) keeps its ground.
+    { const BANK = 1.5, cut = new Uint8Array(W * H), hit = new Set();
+      for (const c of courses) { const own = new Set(c.pids.map((p) => idx[p])), rr = c.half + BANK, e = Math.ceil(rr);
+        for (const [lx, ly] of c.line) for (let dy = -e; dy <= e; dy++) for (let dx = -e; dx <= e; dx++) {
+          const x = Math.round(lx + dx), y = Math.round(ly + dy); if (x < 0 || y < 0 || x >= W || y >= H || Math.hypot(x - lx, y - ly) > rr) continue;
+          const i = y * W + x, k = REG[i]; if (k < 0 || own.has(k) || ST.parcels[pids[k]].cover === "water") continue; cut[i] = 1; hit.add(k); } }
+      if (hit.size) {
+        const label = (skip) => { const L = new Int32Array(W * H).fill(-1), sz = []; let n = 0;                 // pieces, side by side
+          for (let i0 = 0; i0 < W * H; i0++) { if (L[i0] >= 0 || !hit.has(REG[i0]) || (skip && cut[i0])) continue; const k = REG[i0], st = [i0]; L[i0] = n; let m = 0;
+            while (st.length) { const i = st.pop(); m++; const x = i % W;
+              for (const j of [x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, i - W, i + W]) if (j >= 0 && j < W * H && L[j] < 0 && REG[j] === k && !(skip && cut[j])) { L[j] = n; st.push(j); } }
+            sz.push(m); n++; }
+          return { L, sz }; };
+        const pre = label(false), post = label(true), best = new Map();                                 // in each piece it had, the
+        for (let i = 0; i < W * H; i++) { const q = post.L[i]; if (q < 0) continue; const p0 = pre.L[i], b0 = best.get(p0);   // largest part is kept
+          if (b0 == null || post.sz[q] > post.sz[b0]) best.set(p0, q); }
+        for (let i = 0; i < W * H; i++) if (cut[i] || (post.L[i] >= 0 && best.get(pre.L[i]) !== post.L[i])) REG[i] = -1; } }
+    const area = pids.map(() => []); for (let i = 0; i < W * H; i++) if (REG[i] >= 0) area[REG[i]].push([i % W, (i / W) | 0]);
+    const centre = area.map((a, i) => { if (!a.length) return [W / 2, H / 2]; let sx = 0, sy = 0; for (const [x, y] of a) { sx += x; sy += y; } return [sx / a.length, sy / a.length]; });
+    const adj = pids.map(() => new Set());
+    pids.forEach((p, i) => (ST.parcels[p].adj || []).forEach((q) => { if (q in idx && idx[q] !== i) { adj[i].add(idx[q]); adj[idx[q]].add(i); } }));
+    const reg = (x, y) => (x < 0 || y < 0 || x >= W || y >= H) ? -2 : REG[(y | 0) * W + (x | 0)];
+    const inner = (i, mx_, my_) => area[i].filter(([x, y]) => x % 2 === 0 && y % 2 === 0 && reg(x - mx_, y - my_) === i && reg(x + mx_, y - my_) === i && reg(x - mx_, y + my_) === i && reg(x + mx_, y + my_) === i);
     const s0 = LD.sites && LD.sites[nid];
     let gx = 0, gy = 0, gs = 0; area.forEach((a) => { for (const [x, y] of a) { gx += x; gy += y; gs++; } }); if (gs) { gx /= gs; gy /= gs; } else { gx = W / 2; gy = H / 2; }
     const mid = s0 ? toPx(s0[0] + 0.5, s0[1] + 0.5) : [gx, gy];
@@ -190,5 +214,5 @@
     return { W, H, REG, CELL, area, centre, adj, site: centre.map((c) => c.slice()), courses, mid, land: land || 40, reg, inner, pids, idx, size,
       frame: pids.map(() => null), cells: true, S, u0, v0 };
   }
-  Object.assign(X, { UNIT, MARGIN, JIT, SIDE, fieldAngle, GEOM, landEstimate, parcelPlan, cellPlan, CELL_PX });
+  Object.assign(X, { UNIT, MARGIN, JIT, SIDE, fieldAngle, GEOM, landEstimate, parcelPlan, cellPlan, CELL_PX, LAND_ZOOM });
 })(C2X);

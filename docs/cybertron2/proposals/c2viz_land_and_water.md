@@ -69,6 +69,7 @@ along the water, rising rings by S/K, the covers' looks), and the contract in `c
 - **Runs published before 6 Dec carry no land.** c2viz draws them on remade cells only where the world's cells were remade locally.
 - **A cover changed after generation** (Eelmouth's alder carr, a fen in the world file, is forest in the regenerated cells) is not
   caught by the fit: the parcel is drawn with the world file's cover on cells the generator gave another.
+- **The close-up's scale** (Q-115): sprites at their own size on land at its true size; `landzoom` 2 fits them, at twice the cost.
 - Not drawn yet (CATALOGUE.md §6): lots on their racks, fish carried, a rod by the door, a tired person's slump.
 
 ## History
@@ -96,6 +97,11 @@ along the water, rising rings by S/K, the covers' looks), and the contract in `c
   within three cells of the generator's route (ENGINE.md §12 steps 3 and 5). Also Zach: "the fields weirdly overlapping the
   river and it just disappearing under it": a generated world's river line clipped field corners and the hand-made plans' rule
   stopped the water there; it now runs on and the fields end at its banks.
+- **7 Dec 2026 (later):** Zach asked whether overlaps were general. An audit of the eight worlds' villages found three causes: sprites
+  far larger than the land close up (Q-115), river lines clipping the parcels beside them, and the generator's parcels in pieces
+  (Q-116). Zach: "Implement O-10, and explore Q-115": the river claims its own ground (a field ends at its bank, a piece cut off
+  goes to the open ground), no building stands on water; the land's scale close up is a page setting (`landzoom`) for comparing
+  (ENGINE.md §12).
 
 ## Sources
 

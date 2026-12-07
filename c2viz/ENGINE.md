@@ -479,10 +479,18 @@ generation is not seen by the fit: the parcel is drawn with the world file's cov
   broken by noise, so a parcel's edge follows its cells without their squares. On the region's map the place is drawn at the same
   cells (4 px a cell), so the two scales are one land. Each pixel's ground (terrain, colour, wetness, wood) is its own cell's,
   heights and wetness blended between cells. A place's rivers are the region's river lines through its cells, not drawn again.
-  Such a river runs on through the parcels its line clips (the world file gives none of their parcels a river): they end at its
-  banks, rather than the water stopping at a field's edge as on a hand-made plan, where a river keeps out of fields, built
-  ground and rock it does not cross (land.js; Zach, 7 Dec: "the fields weirdly overlapping the river and it just disappearing
-  under it").
+  Such a river claims its own ground (geom.js cellPlan, O-10): its line runs through its cells' points but clips the corners of the
+  parcels beside it, whose cells are not the river's (the world file gives none of them a river). Those pixels, under the water
+  and 1.5 px of bank, go to the river, and a piece of such a parcel the line cuts off from the rest goes to the open ground beside
+  it, so a field ends at the bank and never reaches across (Zach, 7 Dec: "the fields weirdly overlapping the river and it just
+  disappearing under it"). A parcel that owns river cells (a fen with its brook) keeps its ground and the river runs through it.
+  On a hand-made plan a river keeps out of fields, built ground and rock it does not cross (land.js). No building stands on
+  water or within 2 px of a river's line, in its parcel or beside it (village.js).
+- **The land's scale close up** (`landzoom` in the page's address, 1 unless given; Q-115, being explored): 1 draws a cell at
+  51 px (about 3 m a pixel), so the sprites (a house about 180 m long, a person about 30 m tall) are far larger than the ground
+  the engine gives them, and 2 or 3 of every 4 or 5 buildings of a generated village stand beside their built parcel; 2 draws it
+  at 102 px (1.5 m), where all fit, at about twice the drawing time (a page's load 12 s to 22 s, a place 1.4 s to 4.7 s, a frame
+  of the day 30 ms to 160 ms, on the moor world). Rivers keep their width in metres; the parcels' edges their wander.
   A world with no cells (made by hand) is drawn as in §9, at the region's one scale.
 - **Roads** are a curve through their cells, from each end's exit of the place's drawing. Each day's stretch is marked where
   the generator's hours divide it.
