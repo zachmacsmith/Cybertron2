@@ -144,4 +144,34 @@ profiler (py-spy) answers that with evidence, and it needs no change to the code
 **All of it rests on CI** (QA-9). Locally, a session's tools are advisory. The hook helps at the moment of writing. Only a job on
 every push makes any of this hold.
 
-*Current as of 7 Dec 2026 (111ee1cc): §7 added.*
+## 8. When CI runs (7 Dec; Zach: "I agree this should become CI. Maybe not for every push but only merges to main ... Is every push make sense?")
+
+DA-3 decides that the checks run in CI. When they run depends on how work reaches `main` today:
+- **There are almost no merges to main.** Since 20 Nov, `main` has 349 ordinary commits and 10 merge commits. Sessions rebase and
+  push straight to `main` (`git pull --rebase`, CLAUDE.md), so a push to `main` *is* the merge.
+- **Most pushes are not code.** 107 of the 349 commits (31%) touch `cybertron2/`, `c2viz/`, `tests/` or `tools/`; the rest are
+  records and documents.
+- **Peaks are heavy:** 120 commits on 23 Nov.
+- **A check after a push cannot refuse it.** `records.yml` says so already ("a direct push to main cannot be refused"). Only pull
+  requests with required checks (branch protection) can stop a change before it lands.
+
+**Proposed:**
+1. **Run on every push to `main` that touches code**, with a path filter (`cybertron2/**`, `c2viz/**`, `tests/**`, `tools/**`,
+   `pyproject.toml`). On the numbers above, that is about a third of pushes. Records-only pushes skip it.
+2. **Two tiers:**
+   - a fast tier on each such push: ruff's rules, import-linter, the load check on several worlds, the schema test, the counters
+     and the conformance tests; aim for a couple of minutes;
+   - a slow tier: the stored replays, the prompt snapshots and coverage, on the same trigger if they fit in about ten minutes, or
+     else nightly and on demand. Their time is not measured yet.
+3. **A red `main` is fixed first, by the session whose commit turned it red.** The run names the commit and its thread. That is what
+   makes a check after the fact work.
+4. **A branch may run it on demand** (`workflow_dispatch`, or pushes to a branch with the same path filter). A session can then see
+   green before rebasing onto `main`, without CI on every branch push.
+5. **Not yet: pull requests with required checks.** That is the only true gate, but it changes how six sessions land work
+   (a pull request per change, auto-merge when green, more conflicts while waiting). Move to it only if a red `main` keeps
+   recurring under rule 3.
+
+Every push to every branch would mostly re-check records commits and branches nobody will land, at a cost in Actions minutes and
+noise. Only merges to `main` would miss everything, since there are almost none.
+
+*Current as of 7 Dec 2026: §7 and §8 added.*

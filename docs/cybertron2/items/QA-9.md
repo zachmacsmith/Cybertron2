@@ -9,6 +9,7 @@ seq: 131
 parent: ["W-112"]
 default: propose it in OA-1's build
 default_on: "2026-12-10"
+note: "7 Dec: CI decided (DA-3); open: the trigger. Proposed in contracts.md §8: pushes to main that touch code, two tiers, red main fixed first by its maker, on demand for branches, pull-request gating only if red main recurs"
 recommend: "yes"
 table: asks
 ---

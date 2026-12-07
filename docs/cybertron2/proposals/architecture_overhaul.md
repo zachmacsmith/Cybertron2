@@ -117,6 +117,7 @@ The whole engine; `feature_packages.md` (to be revised or replaced by this); `sp
 
 ## History
 
+- 7 Dec 2026: accepted in part: DA-3 (The architecture's checks (load check, schema test, counters, conformance and pr).
 - 6 Dec 2026: accepted in part: DA-2 (Analyses (the capacity model, the gate check) hold no physics of their own: they).
 - 6 Dec 2026: accepted in part: DA-1 (World generation is a pipeline of stages, each adding to one world file (land, e).
 - **24 Nov 2026:** opened by 37.2 at Zach's ask, from the patterns survey (W-110: C and D complete, A and B part way), the wave's
