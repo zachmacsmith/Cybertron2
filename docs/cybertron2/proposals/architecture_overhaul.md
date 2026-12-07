@@ -218,6 +218,16 @@ The whole engine; `feature_packages.md` (to be revised or replaced by this); `sp
   Ask QA-10. Also corrected §17: of the economy graph's hand-written flows, some are now rows (the rack) and some sit in tables the
   script does not read (the beaver's site). Others are bespoke code (hens laying, bedding, the tallow light, the cat, the pack ox's
   hay, meat rotting by size). What a good is for has no general mechanism; uses as a row field is proposed.
+- **7 Dec 2026: the programme's contracts** (`docs/review/41_architecture/contracts.md`, at Zach's ask). With no type checker
+  running, a contract here is a row schema checked at load, a signature checked at registration, and one conformance test over
+  every registered implementation. Contracts sit only at boundaries (parts, features, satellites, and across time); none inside a
+  feature. A contract is frozen when it has two implementations and a machine check. In three bins:
+  - solidify now: the state's shape (`schema.py` already does this), the journal, the chokepoint, keyed draws, `iface.check`,
+    touch files, import direction;
+  - require with each registry: act handlers, rules, phases, seed steps, row schemas, sign rows, predicates, manifests;
+  - named, not frozen: player, world-file schema, stages, reply schema, read model, society ports, model service.
+
+  Ask QA-11. Corrected target §14: the state's shape is declared and versioned; it lacks owners, types and units.
 
 ## Sources
 

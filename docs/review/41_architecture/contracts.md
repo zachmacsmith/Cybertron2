@@ -1,0 +1,119 @@
+# The programme's contracts: which interfaces to solidify (W-112)
+
+Session arch, 7 Dec 2026, at Zach's ask: "what contracts / stable interface requirements (e.g like the abstract classes) should we
+require / solidify across the programme?" Design only; nothing built. It is meant as the spine of target.md's rewrite. Read from
+`main`'s engine code (identical on this branch at 3bf3b3ba).
+
+## 1. What a contract is here, instead of an abstract class
+
+No type checker runs on this code: `pyproject.toml` has no mypy or pyright, and `engine/` has no `Protocol`, `ABC` or dataclass.
+An abstract class or a `Protocol` alone would therefore be prose. The history (target.md §16) shows that prose holds until the next
+hand-over. So a contract here has three parts, each checked by a machine:
+
+1. **A row schema checked at load.** It lists the fields, types, units and clocks, links to other rows, and required doc fields. A
+   broken row stops the world from building. This is the data-central equivalent of an abstract class's declared attributes.
+2. **A signature checked at registration.** The registering decorator checks that the function's parameters and declared fields
+   match the contract, at import. A `Protocol` class may be written beside it as the readable statement, but the check is what
+   makes it hold.
+3. **One conformance test run over every registered implementation.** One test, parametrised over the registry, checks for every
+   act handler, rule or phase, present and future:
+   - it writes only through the chokepoint;
+   - it draws only keyed randomness;
+   - it returns a valid result;
+   - if it is a rule, it changes nothing.
+
+   A new implementation is tested without anyone writing a test for it. This is what an abstract class cannot give.
+
+Adding a type checker later, on the contract modules only, is an option. It is not the first step: the 40,000 untyped lines would
+make it noisy everywhere else.
+
+**Where contracts sit: only at boundaries.**
+- between the parts (kernel, world rules, society, minds, the day, the harness);
+- between features (a feature's declared public names);
+- to the satellites (their touch files);
+- **across time**: the state, the journal, the world file, the prompt and the reply.
+
+**Inside a feature there are none.** Its local mechanisms change freely (target.md §4). This is the answer to D2-354's fear of being
+"too rigid that the only way to keep building quickly is turn back to ad hoc fixes".
+
+**When a contract is frozen.** §4's lifecycle applies to interfaces too: an interface is frozen when it has **two implementations
+and a machine check**. A contract with one implementation, or none, is named here but not frozen. That sorts the list into three
+bins (§2 to §4).
+
+**This is not the universal registry form coming back.** target.md §15 item 6 dropped the one form designed in advance. Each
+registry here has its own schema and its own conformance test. They share one small helper (the schema checker) and three fields
+that every registry must declare where they apply: units, clocks (§16) and `decided` (§16 item 4).
+
+**What a breaking change requires:**
+- **Across time** (state, journal, world file, prompt and reply): a version bump; a migration, or the last commit that replays the
+  old form recorded (QA-3); and a line in that contract's spec file.
+- **Extension contracts** (act handlers, rules, phases, rows): the contract's version moves, and every implementation is updated in
+  the same merge. The conformance test refuses any it missed.
+
+**Most checks need a runner.** Load checks enforce themselves, since a broken row stops a world from building. Conformance tests,
+property tests and counters do not: they need the CI job that is still an open question (QA-9). Today the only CI runs the records
+check.
+
+## 2. Solidify now: they exist, they have users, and a check is cheap
+
+| Contract | Guarantees | Today | Checked by | Owner |
+|---|---|---|---|---|
+| **The state's shape** (`World.s`) | every table's fields and `today`'s keys are declared and versioned | `schema.py`: `WORLD_SCHEMA = 15`, a fingerprint per version, every field listed; `tests/test_cybertron2_schema.py` fails on an unlisted field in a bot run's checkpoints. Already working. | the test; CI (QA-9) | 37.4 (`spec/core/world_schema.md`) |
+| | **to add:** an owner per table and field (state fragments, QA-7), and units | | | |
+| **The journal's format** | the tables of `run.db` and their columns; old journals stay readable | `journal.py` `SCHEMA = 1`, `TABLES`; read by `views.py` and c2viz | the journal tests; CI | 37.4 (`spec/record/journal.md`) |
+| **The chokepoint and the primitives** | every write to a world table goes through `w.apply(prim, place, **kw)`, journaled with its cause; each primitive is `(function, the records it touches)` | `World.apply` (`world.py:483`), `PRIMITIVES` (`world.py:1131`) | **to build**: a property test, checkpoint plus logged changes equals the next checkpoint (OA-1). Known leaks: 9 in area C, and the mind's dict. | kernel |
+| **Keyed draws** | all randomness through `w.rng(purpose, day, entity...)`, so a new feature shifts no one else's draws | 97 calls, none from a shared stream (`world.py:396`) | **to build**: a counter that the module `random` is used nowhere else (now 0) | kernel |
+| **The interface registry** | every act, technique and way has its interface fields, or the world does not build | `iface.check` (W-109), run at load | itself, at load | 37.2 |
+| **A satellite's touch file** | a satellite touches the engine only through one file, which lists any name the engine no longer has | `c2viz/touch.py` `check()`, tested | its test; to extend to the capacity model and the generator | c2viz, then each satellite |
+| **Import direction** | each part imports only the parts above it; a satellite only through its touch file | not held: 5 backward imports | **to build**: a counter that may only fall | kernel |
+
+## 3. Require each when its registry is built (two or more implementations exist today, as branches)
+
+| Contract | Its form | Today | Its conformance test |
+|---|---|---|---|
+| **Act handler** (yield kind) | `handler(ctx) -> ActResult{ok, code, text, data}`; `ctx` holds the person's view, the row, the site and the arguments | 22 branches of `verbs._technique`; acts return a sentence, read by `startswith` in 18 places | each kind run on a fixture world: writes only through `apply`; draws keyed; `code` from a registered list of refusal codes |
+| **Rule** (pure) | `rule(params, row, ctx) -> value`, with the keys of `ctx` declared; a rule that draws also gives a distribution form for analyses (`yields.dist` is the model) | renewal's rules `(p, res, ctx)` (`renewal.py`), `night.spoil_rate`, `yields.dist`. Not yet held: `fast` imports the night inside itself, and `ctx` is an undeclared dict. | called twice on a deep copy: the same result, no state changed; it reads only declared keys |
+| **Phase** | `phase(day) -> None`, declaring the tables it writes; one hand-ordered list | the night's ~25 parts in `night.py:20-260`; dawn, settle | the property test: what it wrote is within what it declared |
+| **Seed step** | `seed(world, spec) -> None`, declaring the world-file section it reads and the tables it writes | about 9 installs inline in `World.__init__` (`world.py:224-299`) | a world built with each step's section absent still builds, or fails with a load error naming the step |
+| **Row schema** of each registry | fields, types, **units, clocks**, links to other rows, required doc fields, `decided` | `ITEMS`, `TECHNIQUES`, `FITTINGS`, `RESOURCES`, `PROCESSES`, the wild kinds, `VERB`: no schema; about 350 side-table entries beside their rows (map.md §3) | the load check |
+| **Sign row** | a stable name; a condition over a declared context namespace; words; a sense | 5 row formats, about 20 walkers (map.md); ids by position | the load check (names unique, the context declared); prompt snapshots |
+| **Named predicate** (target.md §16) | `name`, what it reads, its words; no combinators yet | `spate`, `iced`, the book's "seen" rules | the load check; the purity test |
+| **Feature manifest** | name, `requires`, public names, registrations, state fragment, row files | none; the units of D2-244 group code but declare nothing | the import test: nothing outside a feature imports a name it did not declare public |
+
+## 4. Named, not frozen: one implementation or none
+
+Each is written down so that the first implementation is built toward it. It is frozen when a second one arrives.
+
+| Contract | Why not yet | First needed by |
+|---|---|---|
+| **Player** (prompt in, reply out) | `run.decide` takes a prompt (`run.py:201`); `bots_livelihood.plan(w, name, ...)` takes the world (`:86`). Whether a bot may read the world is QA-8. | the stored replays (OA-1), if bots are to play from the shared view |
+| **World-file schema** (each field with the stage that writes it and the rule that reads it) | none exists (target.md §16; the fisher's lore reads `river_class`, which nothing writes) | the waters made general (W-108) |
+| **Builder stage** (`stage(doc, config, rng) -> doc, report`, the fields it writes) | DA-1 is decided; landgen's stage code has not been read for this | the livelihood fill as a stage for every world |
+| **Reply schema and the instrument's version** | W-109's unfinished half (D §9); the prompt lines not yet named slots | the signs design (W-103) |
+| **Read model for readers** | c2viz rebuilds a `World` and uses `Here` (§15 item 8) | the economy atlas (OA-2) |
+| **Society ports** (default sources, concern, home, life events, settlement) | QA-10 open | institutions (W-86) |
+| **Engine-side model service** | no implementation (forays, W-12) | forays |
+
+## 5. Cross-cutting invariants: every line of code, each with its check and its known leaks
+
+| Invariant | Check | Known leaks today |
+|---|---|---|
+| World tables written only through the chokepoint | the property test (to build) | 9 writes in area C; the mind's dict |
+| Randomness only keyed | a counter (to build) | none |
+| No module global holds world state | a counter (to build) | `packs.CURRENT` (`packs.py:19`) |
+| Imports only downward; satellites only through their touch file | a counter that only falls (to build) | 5 backward imports; 1,034 imports inside functions hide the rest |
+| `Here`'s world reached only inside `here.py` | a counter that only falls | 73 |
+| Nothing fails silently: a skip, a fallback or a refusal goes to the diagnostics stream with a code | the stream (target.md §7, not built) and a counter of broad `except` | 21 broad `except` sites |
+| Every quantity field declares its unit and clock | the row schemas' load check | the water's food "on two clocks"; timber at 25 kg against 240 (target.md §16) |
+| Names compared to literals only in rows or the marked legitimate list | the named-branch count, as a report (§15 item 7) | about 1,600 sites |
+
+## 6. Order
+
+1. **Now, with the CI job (QA-9):** the counters and the property test (§5), and the existing schema test and `iface.check` run on
+   every push. These are cheap, and they are the ones that guard the experiments.
+2. **With the first structural changes:** the act handler and its result object (the yield-kind registry), the rule contract
+   (with the meal loop made a rule), and the manifest and import test.
+3. **As each registry is built:** its row schema, with units, clocks and `decided`.
+4. **§4's contracts:** each written toward its first implementation and frozen at the second.
+
+*Current as of 7 Dec 2026 (3bf3b3ba).*

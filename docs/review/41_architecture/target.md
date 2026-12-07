@@ -424,9 +424,11 @@ Ranked by whether it changes the scope or the estimate.
      freeze at a commit, and the migration covers one engine.
    - This is likely the largest single lever on the estimate, and it is unmeasured.
 2. **Who owns the state** (QA-7).
-   - The registries type the rows, but nothing types `World.s`.
-   - `today` holds about 40 keys with no owner, written by acts and read by the settle and the night. `schema.py` versions only the
-     top-level shape (D4-100).
+   - `World.s`'s shape is already declared and versioned, more strongly than first written here (corrected 7 Dec, contracts.md
+     §2): `schema.py` lists every table's fields and `today`'s keys, at version 15, with a fingerprint per version, and
+     `tests/test_cybertron2_schema.py` fails on an unlisted field in a bot run's checkpoints (D4-100).
+   - What it lacks is **owners, types and units**. `today` holds about 40 keys with no owner, written by acts and read by the
+     settle and the night.
    - Proposed: each feature declares its state keys (in `World.s` and in `today`) and their shape, as a fragment the core assembles
      (§3: "its schema from fragments"). Reading another feature's key is declared like `requires`.
    - Without this, the folders isolate code but not data, and features keep coupling through `today`.
@@ -861,4 +863,4 @@ imports it.
 - The interface rebuild's registry is now on main (`engine/iface.py`, with a load-time `check`). It is the nearest model of the
   registry form and should be read in full before step 1 is briefed; §13 and §14 read only its outline.
 
-*Current as of 6 Dec 2026 (e135dde4): §13 to §18 added; to be rewritten as one document.*
+*Current as of 6 Dec 2026 (e135dde4): §13 to §18 added, and contracts.md beside it; to be rewritten as one document.*
