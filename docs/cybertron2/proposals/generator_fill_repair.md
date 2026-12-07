@@ -39,7 +39,9 @@ in a fixed order and within bounds. Refusal is by name, and only of a must.
 **The one new rule (§2):** the land may be shaped to make a stated fact true, near where it is wanted. It is never shaped to meet a
 quantity.
 
-**Prototyped (§7):** BATTERY_LINE
+**Prototyped (§7), partial (139 of 270 cases; stopped at Zach's word):** on stated worlds, today's pins met every fact in 9 of 139;
+fill met them in 116. Local repairs changed under 2.5% of cells beyond 6 km; a coast is global. A laid lake cannot be made (W-54
+fault 9). Same statement, same sites: 6 of 6.
 
 ## 1. Where things stand (7 Dec)
 
@@ -218,7 +220,28 @@ place's must within reach of the other's best site, after the spacing between vi
 
 ### 7.2 Results
 
-PROTO_RESULTS
+Partial sweep, 7 Dec: 139 of the planned 270 cases (the 18 configurations, seeds 1 to 3, five stated worlds; stopped part-way).
+Today = today's pins (`settle.choose_sites`, with write.py's word primitives); fill = the prototype.
+
+| Statement | Cases | Today: refused | Today: sited, a fact unmet (silently) | Today: all met | Fill: met |
+|---|---|---|---|---|---|
+| none (control) | 29 | 1 | 0 | 28 | 29 |
+| river and salt (a big river; a saltmarsh by the sea, a day away) | 27 | 13 | 14 | 0 | 27 |
+| copper and grain (copper in the hills; a mill; woods a day away) | 28 | 5 | 14 | 9 | 22 (the 6 misses were a fault in the prototype, fixed: a hill did not grow on its second repair) |
+| fen and downs (fen and fish; open downs; a mill on a river; stone) | 28 | 3 | 25 | 0 | 28 |
+| lake and woods (a lake; woods; a big river; copper) | 27 | 27 | 0 | 0 | 10 |
+
+- **Today's misses are mostly silent:** the place is sited and a fact (a saltmarsh, a fen, woods, downs) is simply not there, because
+  the pin cannot say it and is dropped.
+- **Locality** (first runs): a local repair changed 29 to 75% of cells within 3 km, 1 to 16% at 3 to 6 km, under 2.5% at 6 to 12 km,
+  and almost nothing beyond. A coast (no sea in the window) changed about a quarter of the window: a region's change.
+- **The lake fails** where the land has no lake: the primitive gives nothing below a threshold and 10 to 49 km² above it, so the
+  outcome check refuses it by name. This is W-54 fault 9, and it needs a lake primitive with a water level and a rim (§7.3).
+- **Determinism and edits** (`proto/landfill/edits.py`, 6 cases): the same statement gives the same sites, 6 of 6. A must added to
+  one place moved no other place in 4 of 6; in 2, one unpinned place moved, pushed by the spacing. Soft pins (the previous world's
+  choices tried first, as in the people prototype) are for that.
+- **Not prototyped:** the use stage and its aims' ladder, the household layer from holdings, the capacity package in the loop. They
+  join existing engine code rather than invent, so they carry less design risk, but they are most of the build.
 
 ### 7.3 What the land model needs for this
 
