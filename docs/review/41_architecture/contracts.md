@@ -118,4 +118,30 @@ Each is written down so that the first implementation is built toward it. It is 
 3. **As each registry is built:** its row schema, with units, clocks and `decided`.
 4. **§4's contracts:** each written toward its first implementation and frozen at the second.
 
-*Current as of 7 Dec 2026 (3bf3b3ba).*
+## 7. The tools that run these checks (7 Dec, at Zach's ask: "Are there any dev tools we should be using e.g. to enforce types?")
+
+Measured on `cybertron2/` at 111ee1cc. **Ruff, mypy and pyright are installed in the sessions' environment, but none is configured
+or run:** no config in `pyproject.toml`, no pre-commit, and no CI step. Hypothesis and import-linter are not installed.
+
+| Tool | What it enforces here | Measured today | How to adopt |
+|---|---|---|---|
+| **ruff** (lint) | bug classes (`F`, `B`, `E9`); broad `except` (`BLE001`, the "no silent failure" invariant); and, through its banned-API rule (`TID251`), **the module `random` banned in `engine/` and `wild/`**, which is the keyed-draw invariant as a lint rule | with only the bug rules, 271 findings, 46 fixable by `--fix`; no undefined names (`F821`: 0). The 55 "loop variable in a closure" findings sampled are false positives (the lambda is used at once). | the bug rules and the ban on `random` on every push; the existing findings fixed or marked once, then none new |
+| **import-linter** | the layers (§2, contracts.md; target.md §15, §18) as contracts: the engine never imports `capacity`, `landgen` or `c2viz`; physics never imports the society part; satellites only through their touch file | not installed; the 5 backward imports and 1,034 in-function imports are the baseline. Note: imports inside functions are seen by import-linter. | a `layers` contract and `forbidden` contracts, with the 5 known breaches listed as ignored and the list allowed only to shrink |
+| **pyright** (types) | the contract modules' signatures: the act handler's context and result, rules, phases, ports, the player | basic mode on `engine/`: 319 errors in 20 s. Most are inference noise from untyped row dicts (`.get` on a value that may be a string; possibly unbound variables in branches): wild 108, farm 53, book 32, verbs 32. | **strict on the contract modules only** (the kernel, the ports, the result types), basic elsewhere with the count as a ratchet. Rows get types from their schemas (`TypedDict`) as each registry is built; before that, typing them is noise. (basedpyright keeps a baseline file of known errors; whether plain pyright now does, I do not know.) |
+| **Hypothesis** | the property tests: a rule is pure; a checkpoint plus its logged changes gives the next checkpoint; a primitive replays from its arguments | not installed | one dev dependency; used only in the conformance and property tests |
+| **coverage.py over the live worlds** | **code no live world runs**: the history's "built into a path no live world takes" (target.md §16) shows up as uncovered | not run | run the stored bot replays of the standard worlds under coverage; report lines never reached; a growing count is a review item, not a failure |
+| **syrupy** (or a plain file compare) | prompt snapshots: a change to what agents read shows as a reviewable diff | snapshots do not exist | either a pytest snapshot plugin or a dozen lines of file compare; the files are the instrument's version |
+| **A Claude Code hook after each edit** | runs ruff (and pyright on the file, if quick) on the file a session just edited, and shows the findings to the session at once | `.claude/settings.json` has SessionStart and commit hooks only | a `PostToolUse` hook on Edit and Write. This is the "checked at the moment of writing" that the history shows holds (target.md §16). Hooks do not load for sessions started outside the repository (D2-285), and fail open, so CI stays the guarantee. |
+
+**Not recommended now:**
+- mypy as well as pyright: one type checker is enough, and pyright is faster here.
+- a formatter pass over the whole package: it would touch every file and collide with every session's open work.
+- a type-everything push: rows are dicts by design, and typing them before their schemas exist produces noise, not safety.
+
+**Profiling** is a separate need. Zach on 10 Nov: "Why does everything with the generator take infinite time" (02zzf). A sampling
+profiler (py-spy) answers that with evidence, and it needs no change to the code.
+
+**All of it rests on CI** (QA-9). Locally, a session's tools are advisory. The hook helps at the moment of writing. Only a job on
+every push makes any of this hold.
+
+*Current as of 7 Dec 2026 (111ee1cc): §7 added.*

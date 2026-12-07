@@ -167,6 +167,7 @@ takes L-100 and up. Rows below L-60 keep their numbers.
 | QA-10 | **Whether the social structure (institutions as rows, membership, offices, claims, the household book, agreements) becomes its own part that physics never imports, meeting it through five declared ports (default sources, concern, home, life events, settlement), with a society section in the world file that an arm can swap (target.md §18)** | | arch |
 | QA-11 | **Whether the programme's contracts are expressed as row schemas checked at load, signatures checked at registration and one conformance test over every registered implementation (not abstract classes alone, since no type checker runs), sit only at boundaries and never inside a feature, and are frozen only at two implementations with a machine check (contracts.md)** | | arch |
 | QA-12 | **Whether to record as a rule: a feature's records and registries are reached only through its declared public interface (named operations such as herd.move, registration calls, declared queries), checked in CI (target.md §19)** | | arch |
+| QA-13 | **Which dev tools to adopt, run in CI (QA-9) with today's findings as a baseline that only shrinks: ruff's bug rules and a ban on the random module in the engine; import-linter for the layers; pyright strict on the contract modules only; Hypothesis for property tests; coverage over stored replays of live worlds; and a Claude Code hook running ruff on each edited file (contracts.md §7)** | | arch |
 
 ## Offers and promises
 
