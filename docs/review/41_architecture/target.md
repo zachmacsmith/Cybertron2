@@ -918,6 +918,54 @@ become a core shared one?"). This is §4's lifecycle applied to interfaces. Four
 records come with each feature's registry and manifest (contracts.md §3), field by field, behind the counter. Memory comes with the
 signs design (W-103) and L-106, since it changes what people are shown.
 
+## 20. Standard practice, renamed, and what is particular here (7 Dec)
+
+Zach: "Is this redesigning normal SWE practices in a way that fits this codebase, or does it make sense the way in which it is more
+specialised for this codebase?" Mostly the former. Each piece, with the standard pattern it is:
+
+| Here | Standard name | Nearest whole systems |
+|---|---|---|
+| owned records, named operations (§19) | encapsulation, information hiding (Parnas 1972); aggregates with commands (domain-driven design) | |
+| one state dict, every change through `apply`, replay from the journal | a single store with dispatched actions and reducers per slice (Redux); a command log | Redux's time-travel debugging |
+| registries of rows checked at load; features adding rows | data-driven content with a plugin registry and validation at load | Factorio's data stage; Dwarf Fortress's raws; Victoria 3's goods, buildings and production methods as script |
+| the phase list | a game loop's ordered systems (ECS schedules) | Bevy, Unity DOTS |
+| keyed draws | counter-based random numbers, keys split per purpose | JAX's PRNG keys; Philox |
+| promote at the second user (§4) | "rule of three", extract the abstraction after duplication | |
+| counters that only fall | ratchets; fitness functions (Building Evolutionary Architectures); linter baselines | betterer; mypy baselines |
+| import direction, the import test | layered architecture rules | import-linter; ArchUnit |
+| one conformance test over every implementation | contract tests; parametrised and property-based tests | pytest parametrisation; Hypothesis |
+| golden journals, prompt snapshots | snapshot or approval tests | |
+| touch files, ports (§13, §18) | ports and adapters (hexagonal architecture); dependency inversion | |
+| the generation pipeline (DA-1) | staged passes over one document, as a compiler's | |
+| feature folders | vertical slices; package by feature | |
+| documentation as data (§12) | reference docs generated from the code; docs as code | OpenAPI-generated references |
+| replies read back from the journal | record and replay (cassettes) | VCR.py |
+
+**What is particular, and justified:**
+1. **The instrument.** Every word an agent reads is an experimental stimulus, so the prompt, senses and parse are versioned and
+   snapshot-tested as a part of their own (§15 item 2). Ordinary software does not treat its interface text as a variable under
+   test. The nearest practice is experiment software that versions stimuli, and evaluation harnesses that pin prompts.
+2. **Determinism for comparison.** Arms are compared across runs, so replay and keyed draws are requirements, not conveniences. This
+   is standard in agent-based modelling (reproducibility protocols such as ODD), not in application code.
+3. **The builders are parallel AI sessions with no memory across hand-overs.** A human team holds conventions in shared memory and
+   review. Here, what is not checked by a machine does not hold (§16). So this design leans harder on load checks, CI and counters
+   than a human team would, and less on convention. That is a real difference, not an invented one.
+4. **Physics never refuses for want of a right** (§18). This is a domain choice, not a software pattern.
+
+**Where it risks reinventing badly:**
+- **Invented names hide known patterns.** "Registry form", "promotion" and "mechanism" are fine words, but a session that is told
+  "reducer slices with commands" or "Factorio-style data stage" brings everything it knows about those patterns, and their
+  failure modes. The rewritten target names the standard pattern beside each piece, as the table above does.
+- **Hand-rolled tools where off-the-shelf ones exist.** Use existing tools rather than build them:
+  - a schema library or JSON Schema for row schemas;
+  - import-linter for the import rules;
+  - pytest parametrisation and Hypothesis for the conformance and property tests;
+  - pyright on the contract modules only, if a type checker is ever added.
+
+  Each costs a dependency, against a project that has one (`pyyaml`). That trade is worth asking about per tool, not assumed.
+- **The records tool** (1,686 lines) is a specialised issue tracker. It is not this thread's to judge, and it works. But it is the
+  same pattern: a custom build where a standard one exists, kept because the hooks fit the sessions.
+
 ## 9. Open questions for Zach
 
 1. **The shape (QA-1).** Is the target right: one registry form, three layers, the lifecycle with promotion at the second user, folders
@@ -950,4 +998,4 @@ signs design (W-103) and L-106, since it changes what people are shown.
 - The interface rebuild's registry is now on main (`engine/iface.py`, with a load-time `check`). It is the nearest model of the
   registry form and should be read in full before step 1 is briefed; §13 and §14 read only its outline.
 
-*Current as of 6 Dec 2026 (e135dde4): §13 to §19 added, and contracts.md beside it; to be rewritten as one document.*
+*Current as of 6 Dec 2026 (e135dde4): §13 to §20 added, and contracts.md beside it; to be rewritten as one document.*
