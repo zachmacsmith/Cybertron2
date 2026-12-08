@@ -1434,6 +1434,8 @@ section as its society design.
 
 ## 22. What reality and society are missing, and which belong in the spine now (exploration, 8 Dec; nothing decided)
 
+*Moved, 8 Dec: time within a day now lives in proposals/time_of_day.md (sub-thread WA-2); this section is kept as it was.*
+
 Zach: "Is there any fundamental aspects of reality or society that are missing from this simulation? If so, should we introduce
 them now, or can we build on top of an abstraction good enough that scaling becomes fine? Eg one that seems fine to me is that we
 are on a small 2d world, if we later wanted put on a planet, or add continents or space travel that would all be easy. But one I'm
@@ -1526,6 +1528,8 @@ Open for Zach: whether the time seam goes into the target and its build order, a
 features left to their owner (QA-20); and whether new code reads the season and daylight through a per-place query (QA-21).
 
 ## 23. Waking people within the day, and what a call costs (exploration, 8 Dec; nothing decided)
+
+*Moved, 8 Dec: reacting within the day now lives in proposals/within_day_wakes.md (sub-thread WA-3); this section is kept as it was.*
 
 Zach: "What about someone's body/state? I guess that's also a feature, but adding getting tired, proper diseases etc make more
 sense? No but the more important thought I had: if everything is cached, and is adding on to cached texts between the rewrites,
@@ -1620,6 +1624,8 @@ Open for Zach: whether reacting within the day goes into the target as the third
 and wakes gated and capped, which reopens the rare urgent call of D2-80 (QA-22).
 
 ### 23b. What wakes a person, how a sudden moment is decided, and four cases (exploration, 8 Dec; nothing decided)
+
+*Moved, 8 Dec: see proposals/within_day_wakes.md (WA-3), which adds the day so far to the wake's message.*
 
 Zach: "But this would make more sense with the timing generalized more, yes? And we would also have to decide the generalized sort
 of triggers for someone to wake up. Do they decide it themselves? They can decide to wake on specific things? Or just special

@@ -340,6 +340,19 @@ The whole engine; `feature_packages.md` (to be revised or replaced by this); `sp
     act, the one new and hard piece.
   - **Corrected in §23:** book rules act only with units left over and read four fixed signs, so they do not interrupt a plan today.
   - **Unmeasured:** whether models write conditions. No published run has the rules grammar. Ask QA-23.
+- **8 Dec (the records restructured into sub-threads):** Zach asked that this work be recorded with the proper tooling as
+  sub-threads, not as sections of one long note. D2-277 already required this: an explored idea goes into its own proposal, linked
+  to its thread. Under W-112:
+  - **Time within a day:** WA-2, proposals/time_of_day.md (QA-20, QA-21).
+  - **Reacting within the day:** WA-3, proposals/within_day_wakes.md (QA-22, QA-23). It waits on WA-2, and adds the day so far at
+    Zach's point.
+  - **The society layer:** WA-4 (QA-10, QA-15 to QA-18, CA-1, LA-1).
+  - **Levels of abstraction:** WA-5 (QA-19).
+  - **Checks and CI:** WA-6 (QA-9, QA-13, OA-1, OA-3).
+  - **Goods with identity:** WA-1, as before.
+
+  WA-4 to WA-6 get their own proposal files at the target's rewrite. Their content is in target.md §15 to §18f until then. The
+  core asks stay on W-112.
 
 ## Sources
 

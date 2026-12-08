@@ -6,7 +6,7 @@ owner: "37.4"
 state: open
 created: "2026-12-07"
 seq: 13
-parent: ["W-112"]
+parent: ["WA-4"]
 table: conflicts
 ---
 **spec/world/holding.md (Recognised by: an institution's register) and spec/institutions/membership.md still say an institution's code may refuse its own members' trespass outright; DA-5 (people enforce) replaces that clause of D4-23**

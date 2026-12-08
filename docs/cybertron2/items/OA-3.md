@@ -6,7 +6,7 @@ owner: arch
 state: open
 created: "2026-12-07"
 seq: 9
-parent: ["W-112"]
+parent: ["WA-6"]
 default: wait for Zach's go
 default_on: "2026-12-10"
 table: offers

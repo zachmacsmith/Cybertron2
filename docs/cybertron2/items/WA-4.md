@@ -1,0 +1,18 @@
+---
+id: WA-4
+kind: thread
+title: "The society layer and what the engine may know about a society: people enforce (DA-5), what a law may decide, compositions societies write, where the line is (habit and shared belief only), the media a growing society needs (target.md §18 to §18e; its own proposal at the target's rewrite)"
+owner: arch
+state: queued
+created: "2026-12-08"
+seq: 131
+parent: ["W-112"]
+relates: ["DA-5"]
+next: its own proposal file, moved from target.md at the target's rewrite (W-112's next step); its asks wait on Zach
+notes: started
+relates_why: ["DA-5: decided in this thread's exploration (target.md §18b)"]
+started: 8 Dec
+table: in_progress
+touched: 8 Dec
+---
+**The society layer and what the engine may know about a society: people enforce (DA-5), what a law may decide, compositions societies write, where the line is (habit and shared belief only), the media a growing society needs (target.md §18 to §18e; its own proposal at the target's rewrite)**
