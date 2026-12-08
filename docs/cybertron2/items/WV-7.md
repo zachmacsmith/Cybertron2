@@ -7,7 +7,7 @@ state: active
 created: "2026-12-08"
 seq: 130
 parent: ["WV-6"]
-next: six Fable authors writing design/01 to 06 (started 8 Dec); then read each in full, check claims in code, reconcile names and interfaces, write 07_build_plan.md and the package README
+next: three Fable authors running (01 world format, 03 orchestrator and packages, 04 land, features and places); 02 statement, 05 society and 06 ecology and engine paused at Zach's yes (8 Dec), to resume once 01, 03 and 04 are written, briefed to read them; then read all six in full, check in code, reconcile, write 07_build_plan.md
 notes: started
 started: 8 Dec
 table: in_progress
