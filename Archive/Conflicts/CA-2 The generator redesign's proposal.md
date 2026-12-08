@@ -1,13 +1,13 @@
 ---
 id: CA-2
 kind: conflict
-state: open
+state: closed
 updated: "2026-12-08"
 ---
 
 # The generator redesign's proposal (CA-2)
 
-*open · arch*
+*closed, by agent (provisional) · arch*
 
 ## The conflict
 

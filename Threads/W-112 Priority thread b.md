@@ -22,7 +22,7 @@ started
 
 
 ## Linked
-- under it: [[CA-2 The generator redesign's proposal|The generator redesign's proposal (CA-2)]] (open)
+- under it: [[CA-2 The generator redesign's proposal|The generator redesign's proposal (CA-2)]] (closed)
 - under it: [[DA-1 World generation is a pipeline of stages, each adding to one world…|World generation is a pipeline of stages, each adding to one world… (DA-1)]] (live)
 - under it: [[DA-2 Analyses (the capacity model, the gate check) hold no physics of…|Analyses (the capacity model, the gate check) hold no physics of… (DA-2)]] (live)
 - under it: [[DA-3 The architecture's checks|The architecture's checks (DA-3)]] (live)

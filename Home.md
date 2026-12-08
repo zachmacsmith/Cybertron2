@@ -24,13 +24,13 @@
 - [[C-7 (Closed 2 Nov|(Closed 2 Nov (C-7)]]: closed by agent
 - [[C-8 (Closed 2 Nov|(Closed 2 Nov (C-8)]]: closed by agent
 - [[C-9 (Closed 2 Nov|(Closed 2 Nov (C-9)]]: closed by agent
+- [[CA-2 The generator redesign's proposal|The generator redesign's proposal (CA-2)]]: closed by agent
 - [[L-12 (Closed 2 Nov|(Closed 2 Nov (L-12)]]: closed by agent
 - [[L-178 Wording bugs|Wording bugs (L-178)]]: closed by agent
 - [[L-179 Every take's line says 'food worth about 1 meal' at the least|Every take's line says 'food worth about 1 meal' at the least (L-179)]]: closed by agent
 - [[L-189 Interface and resolver faults from World 0b's refusals|Interface and resolver faults from World 0b's refusals (L-189)]]: closed by agent
 - [[L-203 When W-111's gate-at-run|When W-111's gate-at-run (L-203)]]: closed by agent
 - [[L-3 (Closed 2 Nov|(Closed 2 Nov (L-3)]]: closed by agent
-- [[O-2 Make the eleven bulk processes take up to their batch|Make the eleven bulk processes take up to their batch (O-2)]]: closed by agent
 
 ## Active threads (27)
 
