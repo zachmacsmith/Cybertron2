@@ -12,6 +12,7 @@ grouped here by the proposed parts, which are not decided (QA-1).
 - D4-35 (written in spec/core/architecture.md): everything happens in a place.
 - D2-74 (written in spec/environment/scheduler.md and visibility.md): some signs carry between places, as the sign's kind and the
   way's terrain allow; it amends D4-35. D2-72: a large fire spreads between places where the way carries it.
+- DA-14: The body and a person's needs are part of the architecture overhaul, built by arch (mechanism and contents): the body separated from the person as the mind is, its conditions written only by its own processes and read through felt lines to oneself, signs to others and full state to analyses; needs as a registry the body's conditions and the capacity tool read; 37.2's body threads (health, fatigue and illness W-87; disease L-9; rest days L-157; strength L-168) move to arch under WA-10
 
 ## Mechanics
 
@@ -29,4 +30,4 @@ grouped here by the proposed parts, which are not decided (QA-1).
 - Goods with identity (WA-1): whether it is built as proposed (QA-40); an act naming no piece (QA-41); a gear item as an identity
   kind (QA-42); every per-unit state as explicit pieces (QA-43).
 
-*Current as of 8 Dec 2026: D4-34, D4-35, D2-72, D2-74.*
+*Current as of 8 Dec 2026: D4-34, D4-35, D2-72, D2-74, DA-14.*
