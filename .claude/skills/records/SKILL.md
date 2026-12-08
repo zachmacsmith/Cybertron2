@@ -44,6 +44,7 @@ turn. A question you answered in the turn, an explanation, or a fix that is comm
 | Something resolved that Zach did not settle | `close Q-n --by agent --note "why"`, or `--by default` or `--by relayed`. These are provisional. Never `--by zach` without `--answer "his words"` |
 | Link two nodes | `link X waits_on Y`; `link X relates Y --reason "why"`. Edges: parent, waits_on, blocks, replaces, decides, relates, bears_on |
 | Commit | `commit -m "<what>" [--thread W-n] [--type build] [--builds D2-k W-n] [paths...]`. It stages the records and the paths and writes the type, subject and trailers. Typed `git commit` must carry `Agent:` and `Thread:` in the last paragraph (the hook checks) |
+| Records made on a code branch, to main (DR-2) | `land` (or `commit ... --land`): the branch's record commits that main lacks, their record files only, onto main by a records-only pull request from `<branch>-records`, which merges itself once `records check` passes; `land --push-main` if this session may push to main; `land --dry` to see what would go. Code stays on the branch. On "does not apply cleanly": merge main into the branch, settle, land again |
 
 ## Reading
 
