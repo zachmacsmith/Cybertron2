@@ -3,7 +3,9 @@
 Three worlds are played by bots, with no model calls. For each, the reference keeps:
 - a hash of the world state at every committed step (by value: the state's keys sorted, so moving rows without changing a value
   does not count as a change; the journal itself keeps the engine's own order, which its iteration depends on, journal.py);
-- the final world state in full (gzip), so a failure can name the fields that differ.
+- the final world state in full (gzip), so a failure can name the fields that differ;
+- prompt snapshots (step 0.2): for three people a world, the system prompt, the morning prompts of days 0 and 3, and the reply
+  schema at the end, as text files, so a change to what agents read shows as a diff of its lines.
 
 A structural change (code moved, behaviour unchanged) must leave every hash as it was. A redesign changes them on purpose: run
 `python3 tests/reference_runs.py bless` and commit the new reference with the change, saying what changed and why (DR-1).
@@ -13,6 +15,7 @@ A structural change (code moved, behaviour unchanged) must leave every hash as i
 """
 from __future__ import annotations
 
+import difflib
 import gzip
 import hashlib
 import json
@@ -44,8 +47,12 @@ def digest(x) -> str:
     return hashlib.sha256(canonical(x)).hexdigest()[:16]
 
 
-def play(name: str, out: Path) -> tuple[dict, dict]:
-    """Play a reference world with bots into `out`; return ({step: hash of the world}, the final world)."""
+PEOPLE = 3                     # prompt snapshots for this many people a world: the first by name among those asked on day 0
+TURNS = ("d0.decide", "d3.decide")
+
+
+def play(name: str, out: Path) -> tuple[dict, dict, dict]:
+    """Play a reference world with bots into `out`; return ({step: hash of the world}, the final world, {file: prompt text})."""
     from cybertron2.engine import run as R
     spec, bots, days = WORLDS[name]
     gate = R.start_gate
@@ -65,7 +72,35 @@ def play(name: str, out: Path) -> tuple[dict, dict]:
     for step, z in rows:
         final = json.loads(zlib.decompress(z).decode())["world"]
         steps[step] = digest(final)
-    return steps, final
+    return steps, final, prompts(out, final)
+
+
+def prompts(out: Path, final: dict) -> dict:
+    """The prompt snapshots: what three people read (from the journal) and the reply schema they would answer in (at the end)."""
+    from cybertron2.engine import journal as JN
+    from cybertron2.engine import prompt as PR
+    from cybertron2.engine import waters as WA
+    from cybertron2.engine.here import Here, Mind
+    from cybertron2.engine.world import World
+    db = out / "run.db"
+    asked = JN.read(db, "SELECT key, agent, system_sha, message_sha FROM requests WHERE kind = 'decision' AND attempt = 1")
+    people = sorted({a for k, a, _, _ in asked if k.startswith("d0.decide.")})[:PEOPLE]
+    snap = {}
+    for k, a, sys_sha, msg_sha in asked:
+        if a not in people:
+            continue
+        step = ".".join(k.split(".")[:2])
+        if step == "d0.decide" and sys_sha:
+            snap[f"{a}.system.txt"] = JN.unblob(db, sys_sha)
+        if step in TURNS and msg_sha:
+            snap[f"{a}.{step}.txt"] = JN.unblob(db, msg_sha)
+    w = World(json.loads((out / "run.json").read_text())["spec"])
+    w.s = final
+    WA.link(w)                                                       # a body's stock one record again (D2-229)
+    for a in people:
+        if a in w.s["people"]:
+            snap[f"{a}.schema.json"] = json.dumps(PR.schema_for(Here(w, a), Mind(w, a)), indent=1, ensure_ascii=False)
+    return {f: t for f, t in sorted(snap.items()) if t is not None}
 
 
 def _paths(a, b, path="", out=None, limit=20) -> list:
@@ -96,6 +131,24 @@ def stored(name: str) -> tuple[dict, dict] | tuple[None, None]:
     return json.loads(f.read_text()), json.loads(gzip.decompress(g.read_bytes()))
 
 
+def stored_prompts(name: str) -> dict:
+    d = HERE / f"{name}.prompts"
+    return {f.name: f.read_text() for f in sorted(d.iterdir())} if d.exists() else {}
+
+
+def compare_prompts(name: str, snap: dict) -> list:
+    """What differs in what agents read: each snapshot added, removed or changed, with the first lines of its diff."""
+    ref, found = stored_prompts(name), []
+    for f in sorted(set(ref) | set(snap)):
+        if f not in snap or f not in ref:
+            found.append(f"{name}: prompt snapshot {f} {'removed' if f not in snap else 'added'}")
+        elif ref[f] != snap[f]:
+            found.append(f"{name}: prompt snapshot {f} changed:")
+            diff = difflib.unified_diff(ref[f].splitlines(), snap[f].splitlines(), "stored", "now", n=0, lineterm="")
+            found += [f"    {line}" for line in list(diff)[2:14]]
+    return found
+
+
 def compare(name: str, steps: dict, final: dict) -> list:
     """What differs from the reference: the first step whose state changed, and the fields that differ at the end."""
     ref_steps, ref_final = stored(name)
@@ -111,10 +164,17 @@ def compare(name: str, steps: dict, final: dict) -> list:
     return found
 
 
-def bless(name: str, steps: dict, final: dict) -> None:
+def bless(name: str, steps: dict, final: dict, snap: dict) -> None:
     HERE.mkdir(exist_ok=True)
     (HERE / f"{name}.steps.json").write_text(json.dumps(steps, indent=0) + "\n")
     (HERE / f"{name}.final.json.gz").write_bytes(gzip.compress(canonical(final), 9, mtime=0))
+    d = HERE / f"{name}.prompts"
+    d.mkdir(exist_ok=True)
+    for f in d.iterdir():
+        if f.name not in snap:
+            f.unlink()
+    for f, text in snap.items():
+        (d / f).write_text(text)
 
 
 def main(argv=None) -> int:
@@ -124,11 +184,12 @@ def main(argv=None) -> int:
     bad = False
     for name in names:
         with tempfile.TemporaryDirectory() as tmp:
-            steps, final = play(name, Path(tmp) / name)
-        diff = compare(name, steps, final)
+            steps, final, snap = play(name, Path(tmp) / name)
+        new_prompts = not stored_prompts(name)
+        diff = compare(name, steps, final) + ([] if new_prompts else compare_prompts(name, snap))
         if cmd == "bless":
             new = stored(name)[0] is None
-            bless(name, steps, final)
+            bless(name, steps, final, snap)
             print(f"{name}: blessed ({len(steps)} steps)" + ("; the first reference" if new else "; it changed:" if diff else
                                                              "; unchanged"))
             for line in ([] if new else diff):

@@ -1,0 +1,25 @@
+## Now
+Summer, day 7 of the season (1 left), day 4 of these days: rain all day. You have 7 units of work today (saying something aloud takes one) and 4 private messages.
+
+## What happened yesterday
+You did: nothing
+
+## Since last evening
+A quiet night: nothing new stood out.
+
+## Since your last morning
+- Brook House's store since you last looked: dried meat -0.1 (now 17.5), firewood +1.7 (now 40.3), roots -13.9 (now 38.8).
+- Brook House this morning: the fire lit last night.
+- the Brook Smokehouse this morning: the racks are empty.
+
+## You
+You are fed. You carry: 6 wicker trap (weight 15 of the 10 you can travel with).
+Last night you ate 1.3 roots and 1 egg from Brook House's store, in the usual order (what needs no fire, then what spoils soonest): you ate your fill.
+For the whole household's meal, Brook House's store gave 10.8 roots and 1 egg in all.
+You are 44 days old: you are grown; you turn elder at 64 days old (in 20), and then can have no more children. Oliver is 45 days old, and turns elder in 19.
+Your partner: Oliver.
+Margery, a child of your household: fed, not looked after yesterday; grown in 4 days.
+Margery holds to keep for good: “A kilo of salt keeps four of fish or eight of meat for about a year. Every house that kills, fishes or makes cheese needs it, and few can make it.”; “We hold the Salt House on Eelmouth Fen, where Oliver boils salt, and the Brook Smokehouse on Eelmouth Field, which Katherine keeps. The pan wants copper when it wears through; it holds about 250 kilos of fish at a time.” (Margery has room for 4 more).
+The household's children are set to gathering firewood each day (the head sets it: order).
+
+Decide what to do. Reply with JSON only.

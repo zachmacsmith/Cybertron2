@@ -1,0 +1,31 @@
+## Now
+Summer, day 3 of the season (5 left), day 1 of these days: a clear day. You have 7 units of work today (saying something aloud takes one) and 5 private messages.
+
+## Here, as you see it
+You are at Wenbridge. Here today: Alys, Odo, Ellen, Joan, Kit, Mary, Piers, Rob, Tom, Wat, and 1 others.
+- the Green (built ground; 3 buildings, 24 of 24 spaces used, no room left; here one can twist cord; buildings: Wright's House, the Hearne hut, the Masons' cottage): a trodden green with the village houses close round it. Next to the Long Field, Gorse Bank, Mill Garth, the Hall Garth, the Coppice.
+- the Coppice (forest; held by the Arderns; here one can cut, fell, firewood, twist cord): the lord's hazel and ash coppice by the river; its dead wood anyone may gather. Next to the Green.
+- the Hall Garth (built ground; 1 building, 30 of 48 spaces used, room for 18 more spaces; held by the Arderns; here one can twist cord; buildings: the Ardern Hall): a walled yard before the lord's stone hall. Next to Mill Mead, the Green.
+- Mill Garth (built ground; 1 building, 12 of 24 spaces used, room for 12 more spaces; held by the Arderns; here one can twist cord; buildings: the Mill House): the mill yard on the river bank. Next to the Wen, the Green.
+- the Wen (water; here one can ret flax): a broad river, quick at the weir. Next to Mill Garth.
+- the Long Field (field; 4 plots; barley on 4; held by the Hearnes; here one can clear for building, fence, hoe, manure, pull flax, reap, sow, twist cord, wall, weed): the village's one field, in strips. Next to Mill Mead, the Green.
+- Mill Mead (meadow; 3 plots; held by the Arderns; here one can clear, clear for building, dig a strip, fence, forage, hay, pull flax, reap, ret flax, sow, twist cord, wall, weed): the lord's hay meadow. Next to the Hall Garth, the Long Field.
+- Gorse Bank (scrub; 1 building, 4 of 32 spaces used, room for 28 more spaces; here one can clear, clear for building, cut, fence, firewood, forage, reap, sow, twist cord, wall, weed; buildings: the newcomers' camp): a gorse slope above the village that nobody holds. Next to the Quarry, the Green.
+- the Quarry (rock; held by the Masons): a grey stone face worked by the Masons. Next to Gorse Bank.
+- the Ardern Hall: stone, one hall; 30 spaces, 10 used: 3 beds, a hearth, bins, goods on the floor (4 spaces); 20 free; held by the Arderns
+- the Mill House: timber, one medium room; 12 spaces, 3 used: dressed millstones, a water wheel and leat begun, its materials in (about 150 units of work left); 9 free; held by the Arderns
+- Wright's House: timber, one medium room; 12 spaces, 6 used: 2 beds, a hearth, bins, goods on the floor (2 spaces); 6 free; held by the Wrights
+- the Hearne hut: wattle, one small room; 6 spaces, 6 used: 3 beds, a hearth, bins, goods on the floor (1 space); 0 free; held by the Hearnes
+- the Masons' cottage: wattle, one small room; 6 spaces, 5 used: 2 beds, a fire ring, goods on the floor (2 spaces); 1 free; held by the Masons
+- the newcomers' camp: camp; a lean-to for 4; held by the Newcomes
+Roads from here: Holm Wood (1 day). Each night on the road you eat 1.5 food (2 on a cold night) from what you carry.
+
+## You
+You are fed. You carry: 30 coin, 1 crude tool (weight 1.5 of the 10 you can travel with).
+You are 55 days old: you are grown; you turn elder at 96 days old (in 41), and then can have no more children. Alys is 50 days old, and turns elder in 46.
+Your partner: Alys.
+Also yours here: the Mill House (store: empty).
+the Ardern Hall is sound; door open. Sleeping there: you, Alys, Odo (3 beds).
+Its store: 160 grain in the bins, 40 firewood, 30 beans in the bins, 20 timber, 2 copper (food worth 130 meals; those who eat from it eat about 3 a night, and the fire takes 0.5 heat (1 firewood or 0.4 timber); fuel for about 90 such nights).
+
+Plan your day. Reply with JSON only.

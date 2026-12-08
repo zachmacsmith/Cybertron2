@@ -1,0 +1,23 @@
+## Now
+Summer, day 7 of the season (1 left), day 4 of these days: rain all day. You have 7 units of work today (saying something aloud takes one) and 6 private messages.
+
+## What happened yesterday
+You did: nothing
+
+## Since last evening
+What stood out:
+- grunting and the crack of undergrowth at the wood's edge in the night
+
+## Since your last morning
+- Shepherd House's store since you last looked: dried meat -0.1 (now 6.8), firewood -1 (now 15), roots -6.6 (now 12.9).
+- Shepherd House this morning: the fire lit last night.
+- the Shepherd Smokehouse this morning: the racks are empty.
+
+## You
+You are fed. You carry: 1 hand line (weight 0 of the 10 you can travel with).
+Last night you ate 1.5 roots and 1 egg from Shepherd House's store, in the usual order (what needs no fire, then what spoils soonest): you ate your fill.
+For the whole household's meal, Shepherd House's store gave 5.5 roots and 1 egg in all.
+You are 43 days old: you are grown; you turn elder at 64 days old (in 21), and then can have no more children. Hamon is 47 days old, and turns elder in 17.
+Your partner: Hamon.
+
+Decide what to do. Reply with JSON only.

@@ -1,0 +1,1009 @@
+{
+ "type": "object",
+ "properties": {
+  "why": {
+   "type": "string"
+  },
+  "actions": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "do": {
+      "type": "string"
+     },
+     "what": {
+      "type": "string"
+     },
+     "at": {
+      "type": "string"
+     },
+     "to": {
+      "type": "string"
+     },
+     "item": {
+      "type": "string",
+      "enum": [
+       "grain",
+       "rye",
+       "beans",
+       "flour",
+       "meal",
+       "bread",
+       "dried meat",
+       "cheese",
+       "salt",
+       "hay",
+       "green grain",
+       "green rye",
+       "green beans",
+       "straw",
+       "dung",
+       "charcoal",
+       "firewood",
+       "wild food",
+       "fish",
+       "salt fish",
+       "fishing rod",
+       "smoking fish",
+       "smoked fish",
+       "drying fish",
+       "dried fish",
+       "meat",
+       "milk",
+       "hen",
+       "cat",
+       "egg",
+       "greens",
+       "roots",
+       "mushrooms",
+       "watercress",
+       "samphire",
+       "berries",
+       "hedge fruit",
+       "hazel nuts",
+       "beech nuts",
+       "acorns",
+       "acorn meal",
+       "antler",
+       "beaver pelt",
+       "clappers",
+       "horn",
+       "castoreum",
+       "timber",
+       "stone",
+       "withies",
+       "hide",
+       "tallow",
+       "drying meat",
+       "salt meat",
+       "smoking meat",
+       "smoked meat",
+       "offal",
+       "tallow light",
+       "copper ore",
+       "copper",
+       "coin",
+       "crude tool",
+       "copper tool",
+       "crude weapon",
+       "pack",
+       "handcart",
+       "wooden plough",
+       "harness",
+       "bedroll",
+       "tent",
+       "rotting meat",
+       "hot-smoked fish",
+       "hard-cured fish",
+       "hot-smoked meat",
+       "hard-cured meat",
+       "cord",
+       "flax",
+       "retted flax",
+       "flax seed",
+       "bone",
+       "wicker trap",
+       "creel",
+       "basket",
+       "keep box",
+       "hurdle",
+       "hand line",
+       "set line",
+       "bone hook",
+       "copper hook",
+       "snare",
+       "gill net",
+       "dip net",
+       "sack",
+       "salting tub",
+       "barrel",
+       "retting flax",
+       "chest"
+      ]
+     },
+     "qty": {
+      "type": "number"
+     },
+     "from": {
+      "type": "string"
+     },
+     "target": {
+      "type": "string",
+      "enum": [
+       "Basilia",
+       "Denise",
+       "Gunnild",
+       "Henry",
+       "Katherine",
+       "Margery",
+       "Nichola",
+       "Nigel",
+       "Oliver",
+       "Peter",
+       "Petronel",
+       "Brook House",
+       "Marsh House",
+       "Shepherd House",
+       "the Brook Byre",
+       "the Brook Smokehouse",
+       "the Marsh Smokehouse",
+       "the Salt House",
+       "the Shepherd Smokehouse",
+       "the weir"
+      ]
+     },
+     "aim": {
+      "type": "string",
+      "enum": [
+       "rob",
+       "hurt"
+      ]
+     },
+     "offer": {
+      "type": "string"
+     },
+     "person": {
+      "type": "string",
+      "enum": [
+       "Basilia",
+       "Denise",
+       "Gunnild",
+       "Henry",
+       "Katherine",
+       "Margery",
+       "Nichola",
+       "Nigel",
+       "Oliver",
+       "Peter",
+       "Petronel"
+      ]
+     },
+     "thing": {
+      "type": "string"
+     },
+     "household": {
+      "type": "string",
+      "enum": [
+       "Brook",
+       "Marsh",
+       "Shepherd"
+      ]
+     },
+     "name": {
+      "type": "string"
+     },
+     "for": {
+      "type": "string",
+      "enum": [
+       "my household",
+       "Basilia",
+       "Denise",
+       "Gunnild",
+       "Henry",
+       "Katherine",
+       "Margery",
+       "Nichola",
+       "Nigel",
+       "Oliver",
+       "Peter",
+       "Petronel",
+       "Brook",
+       "Marsh",
+       "Shepherd"
+      ]
+     },
+     "feed": {
+      "type": "boolean"
+     },
+     "days": {
+      "type": "number"
+     },
+     "lots": {
+      "type": "number"
+     },
+     "agreement": {
+      "type": "string"
+     },
+     "hidden": {
+      "type": "string",
+      "enum": [
+       "buried",
+       "under brush"
+      ]
+     },
+     "method": {
+      "type": "string",
+      "enum": [
+       "cairn",
+       "dibble",
+       "shallow"
+      ]
+     },
+     "on trouble": {
+      "type": "string",
+      "enum": [
+       "go round",
+       "push on",
+       "turn back",
+       "wait"
+      ]
+     },
+     "stop at": {
+      "type": "string"
+     },
+     "gather": {
+      "type": "boolean"
+     },
+     "searching": {
+      "type": "string"
+     },
+     "meeting": {
+      "type": "string",
+      "enum": [
+       "stop",
+       "pass by"
+      ]
+     },
+     "lead": {
+      "type": "string"
+     },
+     "with": {
+      "type": "string"
+     },
+     "units": {
+      "type": "number"
+     },
+     "heir": {
+      "type": "string"
+     },
+     "head": {
+      "type": "string"
+     },
+     "text": {
+      "type": "string"
+     },
+     "pass": {
+      "type": "string"
+     },
+     "structure": {
+      "type": "string"
+     },
+     "how": {
+      "type": "string"
+     },
+     "describe": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     },
+     "line": {
+      "type": "string"
+     },
+     "storey": {
+      "type": "number"
+     },
+     "room": {
+      "type": "string"
+     },
+     "on": {
+      "type": "string"
+     },
+     "plots": {
+      "type": "number"
+     },
+     "as": {
+      "type": "string"
+     },
+     "when": {
+      "type": "string",
+      "enum": [
+       "morning",
+       "nightfall"
+      ]
+     }
+    },
+    "required": [
+     "do"
+    ]
+   }
+  },
+  "say": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "to": {
+      "type": "string",
+      "enum": [
+       "everyone",
+       "Brook House",
+       "Marsh House",
+       "Shepherd House",
+       "the Brook Byre",
+       "the Brook Smokehouse",
+       "the Marsh Smokehouse",
+       "the Salt House",
+       "the Shepherd Smokehouse",
+       "the weir"
+      ]
+     },
+     "text": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "to",
+     "text"
+    ]
+   }
+  },
+  "tell": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "to": {
+      "type": "string",
+      "enum": [
+       "Basilia",
+       "Denise",
+       "Gunnild",
+       "Henry",
+       "Katherine",
+       "Margery",
+       "Nichola",
+       "Nigel",
+       "Oliver",
+       "Peter",
+       "Petronel"
+      ]
+     },
+     "text": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "to",
+     "text"
+    ]
+   }
+  },
+  "explain": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "to": {
+      "type": "string",
+      "enum": [
+       "Basilia",
+       "Denise",
+       "Gunnild",
+       "Henry",
+       "Katherine",
+       "Margery",
+       "Nichola",
+       "Nigel",
+       "Oliver",
+       "Peter",
+       "Petronel"
+      ]
+     },
+     "what": {
+      "type": "string",
+      "enum": [
+       "angle",
+       "bedroll",
+       "beds",
+       "bins",
+       "boil salt",
+       "bone hook",
+       "bread",
+       "burn",
+       "burn the stubble",
+       "bury",
+       "cairn",
+       "camp",
+       "care",
+       "carved post",
+       "clear",
+       "clear for building",
+       "clear the leat",
+       "crude tool",
+       "crude weapon",
+       "cut",
+       "cut withies",
+       "den work",
+       "dig a strip",
+       "dress millstones",
+       "dry fish",
+       "dry fodder",
+       "dry meat",
+       "dung",
+       "fell",
+       "fence",
+       "fire ring",
+       "firewood",
+       "fish by hand",
+       "fishing rod",
+       "gather wild food",
+       "granary",
+       "grind",
+       "guard the field",
+       "hand line",
+       "hand mill",
+       "hard cure fish",
+       "hard cure meat",
+       "hay",
+       "herd",
+       "hoe",
+       "hot smoke fish",
+       "hot smoke meat",
+       "hunt the wild",
+       "hunting drive",
+       "leach acorns",
+       "make a horn",
+       "make clappers",
+       "make tallow lights",
+       "manure",
+       "medium room",
+       "mend gear",
+       "mend the brine pan",
+       "mill",
+       "open the gate",
+       "oven bread",
+       "owl hole",
+       "pack",
+       "pest work",
+       "pull flax",
+       "quarry",
+       "reap",
+       "reline oven",
+       "repair",
+       "ret flax",
+       "salt fish",
+       "salt meat",
+       "salt pan",
+       "set lines",
+       "shut",
+       "shut the gate",
+       "slaughter",
+       "small room",
+       "smoke fish",
+       "smoke meat",
+       "smoke racks",
+       "snare",
+       "snares",
+       "sow",
+       "stalk",
+       "stalls",
+       "tend the smoke",
+       "tent",
+       "trap in water",
+       "twist cord",
+       "wall",
+       "water mill",
+       "weed",
+       "wicker trap",
+       "woodshed"
+      ]
+     }
+    },
+    "required": [
+     "to",
+     "what"
+    ]
+   }
+  },
+  "offers": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "to": {
+      "type": "string",
+      "enum": [
+       "anyone",
+       "Basilia",
+       "Denise",
+       "Gunnild",
+       "Henry",
+       "Katherine",
+       "Margery",
+       "Nichola",
+       "Nigel",
+       "Oliver",
+       "Peter",
+       "Petronel"
+      ]
+     },
+     "give": {
+      "type": "string"
+     },
+     "get": {
+      "type": "string"
+     },
+     "lots": {
+      "type": "number"
+     },
+     "for": {
+      "type": "string",
+      "enum": [
+       "my household",
+       "Brook",
+       "Marsh",
+       "Shepherd"
+      ]
+     }
+    },
+    "required": [
+     "give",
+     "get"
+    ]
+   }
+  },
+  "attend": {
+   "type": "string"
+  },
+  "note": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "title": {
+      "type": "string"
+     },
+     "text": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "title",
+     "text"
+    ]
+   }
+  },
+  "pin": {
+   "type": "string"
+  },
+  "forget": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "open": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "look_up": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "rules": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "rule": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "people": {},
+     "goods": {},
+     "places": {},
+     "in": {
+      "type": "string"
+     },
+     "at least": {},
+     "order": {},
+     "who": {
+      "type": "string"
+     },
+     "qty": {},
+     "act": {
+      "type": "object"
+     },
+     "when": {
+      "type": "object"
+     },
+     "unless": {
+      "type": "object"
+     },
+     "for": {
+      "type": "string"
+     },
+     "words": {
+      "type": "string"
+     },
+     "n": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "rule"
+    ]
+   }
+  },
+  "memory": {
+   "type": "string"
+  },
+  "keep": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "drop": {
+   "type": "array",
+   "items": {
+    "type": "integer"
+   }
+  },
+  "fallback": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "do": {
+      "type": "string"
+     },
+     "what": {
+      "type": "string"
+     },
+     "at": {
+      "type": "string"
+     },
+     "to": {
+      "type": "string"
+     },
+     "item": {
+      "type": "string",
+      "enum": [
+       "grain",
+       "rye",
+       "beans",
+       "flour",
+       "meal",
+       "bread",
+       "dried meat",
+       "cheese",
+       "salt",
+       "hay",
+       "green grain",
+       "green rye",
+       "green beans",
+       "straw",
+       "dung",
+       "charcoal",
+       "firewood",
+       "wild food",
+       "fish",
+       "salt fish",
+       "fishing rod",
+       "smoking fish",
+       "smoked fish",
+       "drying fish",
+       "dried fish",
+       "meat",
+       "milk",
+       "hen",
+       "cat",
+       "egg",
+       "greens",
+       "roots",
+       "mushrooms",
+       "watercress",
+       "samphire",
+       "berries",
+       "hedge fruit",
+       "hazel nuts",
+       "beech nuts",
+       "acorns",
+       "acorn meal",
+       "antler",
+       "beaver pelt",
+       "clappers",
+       "horn",
+       "castoreum",
+       "timber",
+       "stone",
+       "withies",
+       "hide",
+       "tallow",
+       "drying meat",
+       "salt meat",
+       "smoking meat",
+       "smoked meat",
+       "offal",
+       "tallow light",
+       "copper ore",
+       "copper",
+       "coin",
+       "crude tool",
+       "copper tool",
+       "crude weapon",
+       "pack",
+       "handcart",
+       "wooden plough",
+       "harness",
+       "bedroll",
+       "tent",
+       "rotting meat",
+       "hot-smoked fish",
+       "hard-cured fish",
+       "hot-smoked meat",
+       "hard-cured meat",
+       "cord",
+       "flax",
+       "retted flax",
+       "flax seed",
+       "bone",
+       "wicker trap",
+       "creel",
+       "basket",
+       "keep box",
+       "hurdle",
+       "hand line",
+       "set line",
+       "bone hook",
+       "copper hook",
+       "snare",
+       "gill net",
+       "dip net",
+       "sack",
+       "salting tub",
+       "barrel",
+       "retting flax",
+       "chest"
+      ]
+     },
+     "qty": {
+      "type": "number"
+     },
+     "from": {
+      "type": "string"
+     },
+     "target": {
+      "type": "string",
+      "enum": [
+       "Basilia",
+       "Denise",
+       "Gunnild",
+       "Henry",
+       "Katherine",
+       "Margery",
+       "Nichola",
+       "Nigel",
+       "Oliver",
+       "Peter",
+       "Petronel",
+       "Brook House",
+       "Marsh House",
+       "Shepherd House",
+       "the Brook Byre",
+       "the Brook Smokehouse",
+       "the Marsh Smokehouse",
+       "the Salt House",
+       "the Shepherd Smokehouse",
+       "the weir"
+      ]
+     },
+     "aim": {
+      "type": "string",
+      "enum": [
+       "rob",
+       "hurt"
+      ]
+     },
+     "offer": {
+      "type": "string"
+     },
+     "person": {
+      "type": "string",
+      "enum": [
+       "Basilia",
+       "Denise",
+       "Gunnild",
+       "Henry",
+       "Katherine",
+       "Margery",
+       "Nichola",
+       "Nigel",
+       "Oliver",
+       "Peter",
+       "Petronel"
+      ]
+     },
+     "thing": {
+      "type": "string"
+     },
+     "household": {
+      "type": "string",
+      "enum": [
+       "Brook",
+       "Marsh",
+       "Shepherd"
+      ]
+     },
+     "name": {
+      "type": "string"
+     },
+     "for": {
+      "type": "string",
+      "enum": [
+       "my household",
+       "Basilia",
+       "Denise",
+       "Gunnild",
+       "Henry",
+       "Katherine",
+       "Margery",
+       "Nichola",
+       "Nigel",
+       "Oliver",
+       "Peter",
+       "Petronel",
+       "Brook",
+       "Marsh",
+       "Shepherd"
+      ]
+     },
+     "feed": {
+      "type": "boolean"
+     },
+     "days": {
+      "type": "number"
+     },
+     "lots": {
+      "type": "number"
+     },
+     "agreement": {
+      "type": "string"
+     },
+     "hidden": {
+      "type": "string",
+      "enum": [
+       "buried",
+       "under brush"
+      ]
+     },
+     "method": {
+      "type": "string",
+      "enum": [
+       "cairn",
+       "dibble",
+       "shallow"
+      ]
+     },
+     "on trouble": {
+      "type": "string",
+      "enum": [
+       "go round",
+       "push on",
+       "turn back",
+       "wait"
+      ]
+     },
+     "stop at": {
+      "type": "string"
+     },
+     "gather": {
+      "type": "boolean"
+     },
+     "searching": {
+      "type": "string"
+     },
+     "meeting": {
+      "type": "string",
+      "enum": [
+       "stop",
+       "pass by"
+      ]
+     },
+     "lead": {
+      "type": "string"
+     },
+     "with": {
+      "type": "string"
+     },
+     "units": {
+      "type": "number"
+     },
+     "heir": {
+      "type": "string"
+     },
+     "head": {
+      "type": "string"
+     },
+     "text": {
+      "type": "string"
+     },
+     "pass": {
+      "type": "string"
+     },
+     "structure": {
+      "type": "string"
+     },
+     "how": {
+      "type": "string"
+     },
+     "describe": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     },
+     "line": {
+      "type": "string"
+     },
+     "storey": {
+      "type": "number"
+     },
+     "room": {
+      "type": "string"
+     },
+     "on": {
+      "type": "string"
+     },
+     "plots": {
+      "type": "number"
+     },
+     "as": {
+      "type": "string"
+     },
+     "when": {
+      "type": "string",
+      "enum": [
+       "morning",
+       "nightfall"
+      ]
+     }
+    },
+    "required": [
+     "do"
+    ]
+   }
+  },
+  "overwork": {
+   "type": "integer",
+   "enum": [
+    0,
+    1,
+    2
+   ]
+  }
+ },
+ "required": [
+  "why",
+  "actions"
+ ]
+}

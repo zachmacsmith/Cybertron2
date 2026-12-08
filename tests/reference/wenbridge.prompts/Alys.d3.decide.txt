@@ -1,0 +1,24 @@
+## Now
+Summer, day 6 of the season (2 left), day 4 of these days: rain all day. You have 2 units of work today (saying something aloud takes one) and 4 private messages.
+
+## What happened yesterday
+You did: Refused: gather: the day's work is done; that waits for tomorrow Refused: work: the day's work is done; that waits for tomorrow Refused: gather: the day's work is done; that waits for tomorrow Refused: work: the day's work is done; that waits for tomorrow Refused: move: there is no store here that is yours to use Refused: move: there is no store here that is yours to use Refused: move: there is no store here that is yours to use Refused: move: there is no store here that is yours to use You slept out, with no roof over you. You went to bed without enough to eat: a missed meal. the Ardern Hall took damage in the night.
+
+## Since last evening
+What stood out:
+- Joan slept in the open last night, with no roof over them
+- Joan is gaunt and unsteady on their feet
+- Will is gaunt and unsteady on their feet
+
+## Since your last morning
+- Holm Glade: Holm Glade is thick with greens, the berries ripening (yesterday).
+- the Holm: a hare starts from the bracken in the Holm; tall, straight timber standing in the Holm (yesterday).
+
+## You
+You are starving. You carry: 4 coin, 0.4 withies (weight 4 of the 10 you can travel with).
+Last night you ate nothing: you were still hungry; there was nothing more you could eat.
+For the whole household's meal, the Ardern Hall's store gave 3.3 grain in all.
+You are 53 days old: you are grown; you turn elder at 96 days old (in 43), and then can have no more children. Hugh is 58 days old, and turns elder in 38.
+Your partner: Hugh.
+
+Plan your day. Reply with JSON only.

@@ -1,0 +1,30 @@
+## Now
+Summer, day 7 of the season (1 left), day 4 of these days: rain all day. You have 7 units of work today (saying something aloud takes one) and 4 private messages.
+
+## What happened yesterday
+You did: Refused: gather: the day's work is done; that waits for tomorrow Refused: work: the day's work is done; that waits for tomorrow Refused: gather: the day's work is done; that waits for tomorrow Refused: work: the day's work is done; that waits for tomorrow Refused: move: there is no timber in your hands; Hobb House's store holds 40 (work done for your household puts what it gives straight into its store)
+
+## Since last evening
+What stood out:
+- the hens clucking in alarm at Millham Green in the night
+- the hens shrieking in the night at Millham Green
+- a crashing and squealing in Millham Field in the night
+- the Nene dropping and clearing, wrack and torn reed left high along its banks
+
+## Since your last morning
+- Millham Field: Millham Field being turned over, the green barley going under; pigeons, hares and mice at the corn in Millham Field: the edges thinned, ears stripped; thistle and dock are coming up among the barley in Millham Field (yesterday).
+- the Leaze: the Hobb cows (H2) on the Leaze: 2 cows, 1 calf (1 in milk); the grass on the Leaze is long enough to cut for hay (yesterday).
+- Millham Copse: the blackbirds chinking at the hedge at dusk; a fox about the hedge at dusk: the blackbirds chinking at it (yesterday).
+- Millham Fen: good grass on Millham Fen (yesterday).
+- Hobb House's store since you last looked: beans -0.1 (now 7.9), firewood -1 (now 51), grain -5.5 (now 15.2), timber +4.2 (now 40.2).
+- Hobb House this morning: the fire lit last night.
+
+## You
+You are fed. You carry: 2 coin, 1 crude tool, 15.1 firewood, 1.3 withies (weight 166.3 of the 10 you can travel with).
+Last night you ate 1 egg and 0.7 grain from Hobb House's store, in the usual order (what needs no fire, then what spoils soonest): you ate your fill.
+For the whole household's meal, Hobb House's store gave 5.4 grain and 1 egg in all.
+You are 30 days old: you are grown; you turn elder at 32 days old (in 2), and then can have no more children. Rose is 30 days old, and turns elder in 2.
+Your partner: Rose.
+You have named no heir (name {heir: ...}).
+
+Plan your day. Reply with JSON only.
