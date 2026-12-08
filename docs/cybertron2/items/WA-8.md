@@ -7,7 +7,7 @@ state: active
 created: "2026-12-08"
 seq: 135
 parent: ["WA-7"]
-next: "step 0.1: reference bot runs on three worlds, a test, a re-bless command"
+next: "steps 0.1 and 0.2 built and pushed (claude/phase0-reference-runs, claude/phase0-prompt-snapshots, stacked); no pull request, nothing on main, until Zach answers how the code reaches main. Then 0.3 (property test), 0.1b (act tour). 0.4 (CI) and 0.5 (counters) overlap the critic's WR-1 (PR 1, enforcement_redesign.md): agree who builds them first."
 branch: claude/phase0-reference-runs
 notes: started
 started: 8 Dec
