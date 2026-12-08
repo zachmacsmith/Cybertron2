@@ -100,7 +100,7 @@
 - [[WV-6 The generator redesign|The generator redesign (WV-6)]]  
   next: Zach reads design/07_build_plan.md (the package's summary) and decides the go for M0, QV-12 and QV-13
 - [[WV-8 The lean generator rebuild, built|The lean generator rebuild, built (WV-8)]]  
-  next: Code PR #25 open (B1-B4, A1-A3b, A4b, c2viz map), merges once Zach has looked (DA-12); records on main (#21…
+  next: Code PR #25 open (B1-B4, A1-A3b, A4b with layers as JSON, OV-18; c2viz map), main merged in 8 Dec (phase…
 
 **critic**
 - [[WR-1 Record-keeping to enforcement redesign|Record-keeping to enforcement redesign (WR-1)]]  
