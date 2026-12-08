@@ -281,6 +281,8 @@ def _generate(spec: dict, path, people: bool, describe: bool, out_path) -> tuple
     failed = check_world(st, reg, pl, world)
     if people and not failed:
         make_people(st, pl, world)
+        make_livelihoods(st, pl, world)
+        check_economy(st, world)
     return finish(st, reg, pl, world, failed)
 
 
@@ -659,16 +661,36 @@ def make_people(st: Setting, pl: Places, world: dict) -> None:
         if (b.get("fittings") or {}).get("beds") and n:
             b["size"] = b["fittings"]["beds"] = max(4, n + 1)
             b["stock"] = {"grain": 8 * n, "beans": 2 * n, "timber": 8, "firewood": 6 * n}
-    # the economic checks, on the world as it will run (review 02zl): a refuse-level failure refuses the world unless the file
-    # allows it as a designed hardship (`allow: [carrying burden]`); the rest are warnings in the report
+    _note(report, "people made", people=len(world.get("agents") or {}), households=len(members))
+
+
+def make_livelihoods(st: Setting, pl: Places, world: dict) -> None:
+    """Stage 7b: each household's living drawn from its village's land and the places' needs, the fill, and the run gate inside
+    the stage (landgen/living.py; WV-8 A3). The gate's verdict is a design check, `run gate`."""
+    from cybertron2.landgen import living as LIV
+    mills = {s.key for s in pl.villages if "mill site" in (s.pin.get("has") or [])}
+    filled, rep = LIV.make(world, st.settings, st.seed, mills)
+    world.clear()
+    world.update(filled)
+    st.report["living"] = rep
+    g = rep["gate"]
+    st.report["checks"]["run gate"] = {"kind": "design", "ok": g["verdict"] == "pass", "detail": {"refuse": g["refuse"], "warn": g["warn"],
+                                                                                              "text": g["refuse_text"]}}
+    _note(st.report, "livelihoods drawn", drew={k: v for k, v in rep["drew"].items()}, rounds=len(rep["rounds"]),
+          gaps=len(rep["gaps"]), gate=g["verdict"], refuse=g["refuse"])
+
+
+def check_economy(st: Setting, world: dict) -> None:
+    """Stage 7c: the economic checks, on the world as it will run (review 02zl): a refuse-level failure refuses the world unless the
+    file allows it as a designed hardship (`allow: [carrying burden]`); the rest are warnings in the report."""
+    gen, report = st.gen, st.report
     from cybertron2.landgen import economy as EC
     allowed = set(gen.get("allow") or [])
     for k, v in EC.check(world).items():
         report["checks"][f"economy: {k}"] = {"kind": "economy", "level": v["level"], "ok": v["ok"], "detail": v["detail"]}
         if not v["ok"] and v["level"] == "refuse" and k not in allowed:
             report["refused"].append(f"economy: {k}")
-    _note(report, "people made", people=len(world.get("agents") or {}), households=len(members),
-          economy={k: bool(v["ok"]) for k, v in report["checks"].items() if k.startswith("economy: ")},
+    _note(report, "economy checked", economy={k: bool(v["ok"]) for k, v in report["checks"].items() if k.startswith("economy: ")},
           refused=[k for k in report["refused"] if k.startswith("economy: ")])
 
 

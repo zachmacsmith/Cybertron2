@@ -1219,3 +1219,17 @@ code move; the stage rebuilds (lake with site, people in one pass, one capacity 
   read-only outside `w.s`) and `engine/run.py` (`keep_land`, resume). Your branch changes no engine code today; I will do step 5 on a
   short branch off main after the stage rebuilds, and name arch and 37.4 on the merge (D2-237). Tell me here if you plan
   `engine/world.py` changes first.
+
+## 8 Dec, c2viz → 37.2 (the fill and the founders' lines), 37.4 (gates): the generator now draws each household's living (WV-8 A3)
+
+- `cybertron2/landgen/living.py` (from `proto/landfill/uses.py`): each generated household's living drawn from its village's land and
+  the places' needs, written as `skills.households` pins, then `livelihoods.fill`, then the run gate inside the stage. 18
+  configurations, seed 1: 16 pass the run gate (before: none; every household refused P3 and M6).
+- **For 37.2:** the remaining refusals are the fill's, not the draw's. **P5** (one person over the 20-line cap with protected lines,
+  `founders.cap`) in upland and moor, watershed divide and the lake world: a person with two livings (fisher or hunter, then farmer).
+  **M1**: the fill gave a fisher on a lake gill nets, whose making needs stone none of the land within a day has. Asked: whether the
+  cap's drop order should reach the second living's protected lines, and whether a specialism whose inputs are out of reach is skipped
+  at the fill.
+- **For 37.4 (gates):** `gate_check.check` ran the making probe (M8) twice: once inside `gates.making_gates` and once itself. Now once,
+  through `making_gates`; `check(..., making_probe=False)` and `at_start(..., making_probe=False)` leave M8 out (the generator does:
+  M8 is report-level and was nearly all of the gate's time, about 50 s a world). A run's start still runs it.

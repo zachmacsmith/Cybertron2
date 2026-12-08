@@ -1,4 +1,6 @@
-"""The use stage, first part (WV-4 §5 stage 5, §10 step 2): livelihoods drawn for a generated world's households from the land and
+"""Superseded 8 Dec 2026: built into the generator as cybertron2/landgen/living.py (WV-8 A3). Kept as the prototype measured.
+
+The use stage, first part (WV-4 §5 stage 5, §10 step 2): livelihoods drawn for a generated world's households from the land and
 from what the places need of each other, then `livelihoods.fill`, then the run gate. Prototype: changes nothing in cybertron2/.
 
 Today the generator gives every household the same farming template and no livelihood row, and `livelihoods.fill` skips a household

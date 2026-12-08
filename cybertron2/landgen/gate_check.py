@@ -161,8 +161,10 @@ def people_checks(world: dict) -> list:
     return out
 
 
-def check(world: dict, probe=True) -> dict:
-    """The three passes on a world as written. Returns {"verdict": pass | refuse, "refuse", "warn", "report", "making", "probe"}."""
+def check(world: dict, probe=True, making_probe=True) -> dict:
+    """The three passes on a world as written. Returns {"verdict": pass | refuse, "refuse", "warn", "report", "making", "probe"}.
+    making_probe=False leaves out M8 (each make tried on a copy of the world, per village: nearly all of the gate's time, and
+    report-level: the code's gate, not the world's), for a caller that runs the gate on every world it makes (landgen/living.py)."""
     from cybertron2.engine.world import World
     from cybertron2.landgen import gates as G
     out = people_checks(world)
@@ -170,7 +172,10 @@ def check(world: dict, probe=True) -> dict:
         w = World(copy.deepcopy(world))
     from cybertron2.engine import run as R
     w.s["today"] = R.blank_today()
-    making = [f.__dict__ for f in G.making_gates(w)] + [f.__dict__ for f in G.probe_making(w)]
+    spec = dict(w.spec or {})                                              # M8 is run by making_gates (it was run twice here)
+    if not making_probe:
+        spec["gates"] = {**(spec.get("gates") or {}), "M8": False}
+    making = [f.__dict__ for f in G.making_gates(w, spec)]
     for f in making:
         out.append({"check": f["check"], "level": f["level"], "who": f.get("household"), "text": f["text"]})
     pr = None
@@ -199,10 +204,10 @@ def waivers(world: dict) -> dict:
     return {str(k): str(v) for k, v in w.items()}
 
 
-def at_start(world: dict) -> dict:
+def at_start(world: dict, making_probe=True) -> dict:
     """The gate at a run's start (Q-100, W-111 §4): the people and making checks (no dry probe), with the world's waivers applied.
     Returns the report with "waived" (the refusals the world waives, with their reasons) and the verdict over what is left."""
-    rep = check(world, probe=False)
+    rep = check(world, probe=False, making_probe=making_probe)
     wv = waivers(world)
     rep["waived"] = [{**x, "reason": wv[x["check"]]} for x in rep["refuse"] if x["check"] in wv]
     rep["refuse"] = [x for x in rep["refuse"] if x["check"] not in wv]
