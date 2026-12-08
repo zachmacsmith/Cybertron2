@@ -9,13 +9,13 @@ updated: "2026-12-08"
 
 *active · builder · touched 8 Dec (today)*
 
-> **Next:** pull request zachmacsmith/Cybertron2#2 (code: CI, nightly, records-automerge, arch_checks, evening fix, jsonschema, check-commit refusal): merge by rebase when its CI is green; then default 1's next step: records commit opening records-only PRs, then branch protection with Zach's go
+> **Next:** watch the first nightly run on main (03:17 UTC); then, after a few code pull requests through the report-only CI, ask Zach about protecting main with required checks and auto-merge on green
 
 ## What it is
 Report-only CI for code: the evening step fix, a ci.yml that runs the tests, the load check on four worlds, the check-edit guard and the hygiene and lint comparisons against the PR's starting commit, with its runtime measured ([[WR-1 Record-keeping to enforcement redesign|WR-1]], first piece)
 
 ## Done so far, and what is left
-records landed on main 8 Dec under [[DR-2 Shared records and decisions live on main, never stranded on feature…|DR-2]] (Zach: "add onto main"); code on claude/lucid-heisenberg-vih1kh through a pull request ([[DA-4 Code (cybertron2, c2viz, tests, tools, pyproject.toml) lands on…|DA-4]]). Built: evening step fix; report-only CI (load check, guard, hygiene and ruff against the merge base, tests in 4 balanced shards with 7 slow tests nightly); records-automerge.yml ([[DR-2 Shared records and decisions live on main, never stranded on feature…|DR-2]] (2)); nightly stranded-records list ([[DR-2 Shared records and decisions live on main, never stranded on feature…|DR-2]] (3)); jsonschema declared; commit-time refusal of check changes
+pull request 2 merged 8 Dec with a merge commit (3e5a9173) at Zach's word; CI on it green (about 5.5 min: checks 1 min, behaviour 3 min, shards 3 to 5.5 min)
 
 ## Where
 - `tools/arch_checks.py`
