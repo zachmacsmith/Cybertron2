@@ -1,7 +1,7 @@
 ---
 id: docs/cybertron2/spec/process/how_we_work.md
 kind: spec
-updated: "2026-12-06"
+updated: "2026-12-08"
 ---
 # How we work: the process and its mechanisms
 
@@ -58,6 +58,7 @@ decision, or the rule it was first written in. A new process decision is added h
 - [[D2-354 The architecture is a healthy balance, not a strict one|D2-354]]: The architecture is a healthy balance, not a strict one: most of the world is data acting on general, shared primitives that are extended when a new feature needs it; a system may own its specifics where they truly belong to it; the aim is that the engine can change quickly without falling into a tangle of ad hoc fixes or becoming so rigid that ad hoc fixes are the only fast way to build. Refines [[D2-353 Everything new in the engine is built within the agreed architecture…|D2-353]].
 - [[D2-355 Tests a change runs only the tests of the modules it touches|D2-355]]: Tests: a change runs only the tests of the modules it touches (and a short bot smoke run where an interface changed); the full suite runs only when a whole stage merges or before a live run. Every brief says so.
 - [[DV-1 Every new record id|DV-1]]: Every new record id (thread, ask, offer, deferral, conflict and decision) carries the code of the session that made it, between its kind and its number (W2-n by 37.2, Q4-n by 37.4, WV-n by the c2viz session; codes kept in tools/records.py, given to a new session before it records anything); each session numbers only its own series, so two sessions can never take the same id on any branch; ids made before 6 Dec keep their bare form
+- [[DR-1 Substitute, don't layer|DR-1]]: Substitute, don't layer; no default byte-identity with legacy code: (1) Past runs reproduce at their recorded commit, not on HEAD (reaffirming run_record.md). Do not keep old code paths, shims, or legacy fallbacks alive just so old worlds replay unless Zach explicitly names an active comparison arm, with a stated removal condition. (2) When a new mechanism replaces an old one, remove the old path by default instead of bolting the new path beside it. (3) Byte-identity is only a temporary guard for pure structural refactors (moving code without changing behaviour), never a requirement for redesigns or world generation — redesigns and generators verify forward self-determinism plus semantic/domain invariants and bless new golden outputs rather than reproducing legacy quirks.
 
 ## Sources
 

@@ -22,10 +22,12 @@ started
 
 
 ## Linked
+- under it: [[DR-1 Substitute, don't layer|Substitute, don't layer (DR-1)]] (live)
 - under it: [[W-110 The engine's design patterns surveyed against the whole engine and…|The engine's design patterns surveyed against the whole engine and… (W-110)]] (active)
 
 
 ## Mentioned by
+- [[DR-1 Substitute, don't layer|Substitute, don't layer (DR-1)]]
 - [[W-14 Claims and ownership by physics, part 2|Claims and ownership by physics, part 2 (W-14)]]
 - [[W-16 The engine overhaul|The engine overhaul (W-16)]]
 - [[W-103 Signs and what people can know of the state of things|Signs and what people can know of the state of things (W-103)]]
