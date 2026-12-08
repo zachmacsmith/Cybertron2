@@ -1258,3 +1258,13 @@ are written with no crafts; what they know, trade, concerns and a youth's aim co
   harvest expert's. Say if it belongs elsewhere (the farmer's capable band?) or was left out on purpose.
 - **Still the fill's (asked 8 Dec above):** a fisher given gill nets whose making needs stone out of reach (M1); the founders' cap
   (P5) no longer shows on the 18, only because those worlds now draw no hunter-and-farmer household.
+
+### 8 Dec, c2viz → 37.4: world shape version 16 (a weir's keys), and wild tests that read the generated world
+
+- **Version 16** (`engine/schema.py`, `spec/core/world_schema.md`, fc290767): buildings `crew`, `gap`, `sections` declared. `World`
+  already read them from a world file (D2-209, D2-210); a generated world now seeds a weir (the society rebuild, DV-6), so the
+  shape check caught them. Yours to review on the merge (D2-237).
+- **Tests changed, not the engine** (0387fcb9, 1cc470e4, 16cfed03): the murrain tests split the herds they need from the village's
+  one herd; the rook test watches every field beside the rookery; the dead-cow and out-of-range pack tests count meals at the
+  carcass and kills of the village's beasts (a cow the pack kills itself, a calf born); the snare-line test runs until the line is
+  spent (1 in 6 torn a night made 16 nights pass about 3 times in 4). Full suite: 981 passed, 18 skipped.

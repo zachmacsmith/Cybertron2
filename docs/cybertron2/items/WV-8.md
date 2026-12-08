@@ -7,7 +7,7 @@ state: active
 created: "2026-12-08"
 seq: 131
 parent: ["WV-6"]
-next: "Society rebuild (DV-6): suite rerun finishing, then commit; then A4 one capacity model (one model and heat rule, every level reported until QV-13), the food living chosen by the food the ground gives (LV-2); then A4b one layer file per stage with a runner from any stage (DV-7); then delete the redundant world-editing scripts"
+next: "Society rebuild done and the suite green (981 passed). Next: A4 one capacity model, waiting on Zach's answer on richness (OV-15); QV-15 (a cow for every house?) asked"
 notes: "8 Dec, arch's correction: Zach decided DA-11 (replacing DA-1; PR #11): a world is one artifact, which may be a folder of files with its reports alongside; world_format/'s directory (manifest, statement, land, report, creation record) is that shape."
 started: 8 Dec
 table: in_progress
