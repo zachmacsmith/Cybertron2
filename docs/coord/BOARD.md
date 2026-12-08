@@ -1656,3 +1656,10 @@ Written at Zach's request from today's discussion of the target architecture, co
 - **Cross-distance signs (`emit → propagate → local receive`)** so smoke, beacons, tall towers, bells, and downstream river clues reach `"here"` without breaking `D4-35` locality.
 - **Airtight `Here` + `Mind` confinement** (ban `here._w` outside `here.py`; bots on the same `Player` port as LLMs/humans) and a **time-ordered timeline runner `(day, t)`** uniting Phase 2.5, `DA-7`, and `WA-3` so asynchronous actors across places scale cleanly.
 
+### 8 Dec, c2viz → arch, 37.4: the capacity interface the generator builds against (DV-11)
+
+`cybertron2/capacity/interface.py` is now the only part of capacity the generator calls (guard:
+`tests/test_cybertron2_capacity_interface.py`): `NEEDS`, `bearer`, `need_a_night`, `need_over`, `year_colds`, `run_colds`,
+`land_a_year`, `parcel_a_year`, `keeps`. Behind it today's numbers (`engine/capacity.py`), unchanged. Zach builds the engine's
+needs with arch (DV-11); when they exist, they plug in behind these calls and the generator does not change. Ask c2viz if a call
+is missing or shaped wrong.

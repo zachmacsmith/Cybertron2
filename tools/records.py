@@ -330,6 +330,27 @@ def split_cells(line):
     return [c.strip() for c in line.strip().strip("|").split("|")]
 
 
+SIG_RE = re.compile(r"<!--r:([0-9a-f]{6})-->$")
+
+
+def row_sig(cells) -> str:
+    """The signature a rendered row carries in its id cell: a hash of the row's own cells as rendered. A row that still matches
+    its signature is as some render wrote it (perhaps from an older item, on another branch); one that does not was edited by
+    hand. Without it, a stale view could not be told from a hand edit, and a render reverted newer items."""
+    import hashlib
+    return hashlib.sha1("|".join(cells).encode("utf-8")).hexdigest()[:6]
+
+
+def unsign(cells) -> tuple:
+    """(cells without the signature, the signature or None)."""
+    if not cells:
+        return cells, None
+    m = SIG_RE.search(cells[0])
+    if not m:
+        return cells, None
+    return [cells[0][:m.start()].rstrip()] + cells[1:], m.group(1)
+
+
 def migrate():
     """Read OPEN, WORK and DECISIONS into items, and their prose into templates. Run once, at the cut-over."""
     os.makedirs(VIEWS, exist_ok=True)
@@ -435,6 +456,7 @@ def render_view(view, items) -> str:
                 rid = f"~~{rid}~~"
             cells = [rid] + [str(it.get(f, "")).replace("\n", " ").replace("|", "/") for f in t[2][1:]]
             cells += [str(x) for x in as_list(it.get("extra_cells"))] if isinstance(it.get("extra_cells"), list) else []
+            cells[0] = f"{cells[0]}<!--r:{row_sig(cells)}-->"
             out.append("|" + "|".join(f" {c} " if c != "" else " " for c in cells) + "|")
         tmpl = tmpl.replace(marker + "\n", "\n".join(out) + ("\n" if out else ""))
         tmpl = tmpl.replace(marker, "\n".join(out))
@@ -471,7 +493,9 @@ def view_rows(view):
 
 def sync_from_views() -> list:
     """Take in hand edits to the views (D2-232: the views are rendered, but a session that edits one by hand must not lose
-    its edit): a row that differs from what its item renders updates the item; a row with a new id becomes an item."""
+    its edit): a row that differs from what its item renders, and no longer matches the signature it was rendered with, updates
+    the item; a row with a new id becomes an item. A row that still matches its signature is a render from an older item (a
+    stale view, from another branch or before a checkout of the item): the item is newer, and wins."""
     items = load_items()
     changed = []
     for view in VIEW_FILES:
@@ -480,12 +504,15 @@ def sync_from_views() -> list:
         rendered = {}
         for line in render_view(view, items).split("\n"):
             if line.startswith("|"):
-                c = split_cells(line)
+                c, _ = unsign(split_cells(line))
                 rendered[c[0].strip("~ ")] = c
         for tb, c in view_rows(view):
+            c, sig = unsign(c)
             rid = c[0].strip("~ ")
             if not re.fullmatch(ID_RE, rid) or rendered.get(rid) == c:
                 continue
+            if rid in items and sig and sig == row_sig(c):
+                continue                                         # as rendered, from an older item: not a hand edit
             it = items.get(rid) or {"id": rid, "kind": kind_of(rid), "path": os.path.join(ITEMS, f"{rid}.md"),
                                      "created": str(TODAY), "table": tb[1],
                                      "seq": max([float(x.get("seq", 0) or 0) for x in items.values()] + [0]) + 1}
