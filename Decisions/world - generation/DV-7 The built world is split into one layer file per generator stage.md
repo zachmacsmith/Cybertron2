@@ -7,7 +7,7 @@ updated: "2026-12-08"
 
 # The built world is split into one layer file per generator stage (DV-7)
 
-*live · 8 Dec*
+*live · 8 Dec · spec: [[world - generation|world/generation]]*
 
 ## The rule
 **The built world is split into one layer file per generator stage (land, places, society, people, livelihoods) in its directory, each stage reading only the layers before it, with a runner that starts from any stage given the earlier layers; built after the one capacity model (A4) and before the engine reads the built world (A5). Per-stage caching stays deferred ([[LV-1 Generator caching|LV-1]]).**
@@ -23,4 +23,6 @@ conversation (8 Dec: "I agree")
 
 ## Mentioned by
 - [[OV-14 Split the built world into one layer file per stage|Split the built world into one layer file per stage (OV-14)]]
+- [[Proposal a world as a built artefact what a world is, how it is…|Proposal: a world as a built artefact: what a world is, how it is…]]
+- [[Generating a landscape|Generating a landscape]]
 - [[07 The build plan (short)|07: The build plan (short)]]

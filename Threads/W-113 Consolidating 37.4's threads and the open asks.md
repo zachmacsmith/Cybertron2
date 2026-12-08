@@ -66,4 +66,4 @@ done 6 Dec: 37.4's threads 14 to 4 (six merged, four overtaken, one folded); 16 
 - [[L-193 Overexertion costs|Overexertion costs (L-193)]]
 - [[L-194 Signs that cross an edge to the next place|Signs that cross an edge to the next place (L-194)]]
 - [[OV-2 Bring the c2viz map up to the pinned engine|Bring the c2viz map up to the pinned engine (OV-2)]]
-- … and 12 more
+- … and 13 more

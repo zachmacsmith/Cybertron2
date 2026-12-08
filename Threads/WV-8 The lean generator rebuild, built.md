@@ -9,7 +9,7 @@ updated: "2026-12-08"
 
 *active · c2viz · touched 8 Dec (today)*
 
-> **Next:** A4b (layer files per stage, runner from any stage) building first ([[DV-10 A4b (one layer file per stage, a runner that starts from any stage)…|DV-10]]); then A4 as one capacity module behind an interface, needs as one system ([[DV-10 A4b (one layer file per stage, a runner that starts from any stage)…|DV-10]], [[OV-17 Design the one capacity model to grow with the engine|OV-17]])
+> **Next:** Records on main by PR #21 ([[DR-2 Shared records and decisions live on main, never stranded on feature…|DR-2]]); finishing A4b (test, docs, CLI end to end), then one code PR for B1-B4, A1-A3b and A4b (Zach, 8 Dec: records now, code PR after)
 
 ## What it is
 The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): determinism, the built world as a directory with its creation record and attempts log, the validated statement, then forward stages
@@ -31,7 +31,7 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - under it: [[LV-1 Generator caching|Generator caching (LV-1)]] (open)
 - under it: [[LV-2 A lake or river village draws no fisher|A lake or river village draws no fisher (LV-2)]] (open)
 - under it: [[OV-11 Add a cut step to the lean rebuild's plan|Add a cut step to the lean rebuild's plan (OV-11)]] (open)
-- under it: [[OV-12 Open a records-only pull request from claudeeloquent-cori-2382wu to…|Open a records-only pull request from claude/eloquent-cori-2382wu to… (OV-12)]] (open)
+- under it: [[OV-12 Open a records-only pull request from claudeeloquent-cori-2382wu to…|Open a records-only pull request from claude/eloquent-cori-2382wu to… (OV-12)]] (closed)
 - under it: [[OV-13 Rebuild the society half of the generator from the ground up|Rebuild the society half of the generator from the ground up (OV-13)]] (closed)
 - under it: [[OV-14 Split the built world into one layer file per stage|Split the built world into one layer file per stage (OV-14)]] (closed)
 - under it: [[OV-15 Build richness with A4|Build richness with A4 (OV-15)]] (open)

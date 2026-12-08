@@ -1,13 +1,13 @@
 ---
 id: OV-12
 kind: offer
-state: open
+state: closed
 updated: "2026-12-08"
 ---
 
 # Open a records-only pull request from claude/eloquent-cori-2382wu to… (OV-12)
 
-*open · c2viz*
+*closed, by zach · c2viz*
 
 ## The offer
 
@@ -15,6 +15,8 @@ updated: "2026-12-08"
 **Default:** wait for Zach's go (a pull request needs his explicit ask)
 
 **Default applies on:** 2026-12-15
+
+**Zach's answer:** Records now, code PR after
 
 
 ## Linked

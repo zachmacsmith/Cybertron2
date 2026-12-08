@@ -100,7 +100,7 @@
 - [[WV-6 The generator redesign|The generator redesign (WV-6)]]  
   next: Zach reads design/07_build_plan.md (the package's summary) and decides the go for M0, QV-12 and QV-13
 - [[WV-8 The lean generator rebuild, built|The lean generator rebuild, built (WV-8)]]  
-  next: A4b (layer files per stage, runner from any stage) building first (DV-10); then A4 as one capacity module…
+  next: Records on main by PR #21 (DR-2); finishing A4b (test, docs, CLI end to end), then one code PR for B1-B4…
 
 **critic**
 - [[WR-1 Record-keeping to enforcement redesign|Record-keeping to enforcement redesign (WR-1)]]  

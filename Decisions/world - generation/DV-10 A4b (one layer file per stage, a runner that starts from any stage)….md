@@ -7,7 +7,7 @@ updated: "2026-12-08"
 
 # A4b (one layer file per stage, a runner that starts from any stage)… (DV-10)
 
-*live · 8 Dec*
+*live · 8 Dec · spec: [[world - generation|world/generation]]*
 
 ## The rule
 **A4b (one layer file per stage, a runner that starts from any stage) is built before A4 (the capacity model); the capacity model is one encapsulated module with an interface the generator builds against now, its internals grown later; heat is one instance of a general system of needs, so a new need joins it**
@@ -21,5 +21,6 @@ conversation (8 Dec: "Why can't we make one capacity module, but it should alrea
 
 
 ## Mentioned by
-- [[WV-8 The lean generator rebuild, built|The lean generator rebuild, built (WV-8)]]
+- [[Proposal a world as a built artefact what a world is, how it is…|Proposal: a world as a built artefact: what a world is, how it is…]]
+- [[Generating a landscape|Generating a landscape]]
 - [[07 The build plan (short)|07: The build plan (short)]]
