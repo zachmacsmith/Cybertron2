@@ -7,10 +7,10 @@ state: queued
 created: "2026-12-08"
 seq: 147
 parent: ["WV-8"]
-next: "Two sweeps: 108 named-configuration worlds (6 seeds), then 100 pinned worlds drawn from the whole pin vocabulary (Zach 8 Dec: 'Explore pinning EVERYTHING'), each pin checked against the world; then the gap note docs/review/37_growth/02zzzq_pipeline/sweep_gaps.md"
+next: "Done 8 Dec: sweep_gaps.md written; QV-19 (which structural limit to rebuild first) and OV-22 (the two unread place pins) open"
 notes: started
 started: 8 Dec
-status: active
+status: done
 table: in_progress
 touched: 8 Dec
 ---
