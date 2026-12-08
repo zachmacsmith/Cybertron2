@@ -74,7 +74,7 @@ def test_keep_fills_empty_places_refuses_past_them_and_the_request_says_when_a_p
     out = MEM.kept_apply(w, n, {"keep": ["First.", "Second."]})
     assert out["kept"] == ["First."] and out["refused"] == ["Second."]           # one place at first
     ask = MEM.kept_request(w, n)
-    assert "## Kept for good (1 of 1 place)" in ask and "found no empty place" in ask and '"drop"' in ask
+    assert "## Your long-term memories (1 of 1 place)" in ask and "found no empty place" in ask and '"drop"' in ask
     w.s["day"] += LF.lifespan(w)                                                 # later in life: more places
     ask = MEM.kept_request(w, n)
     assert "opened since last time" in ask and "(empty)" in ask
@@ -163,7 +163,7 @@ def test_in_a_run_the_memory_request_asks_and_the_opening_shows_what_is_kept(tmp
     def api(model, system, user, schema, thinking_budget, max_tokens):
         u = str(user)
         calls.append(u)
-        if "## Kept for good (" in u:
+        if "## Your long-term memories (" in u:
             raw = json.dumps({"why": "", "actions": [], "memory": "The barley is late.", "keep": ["The river floods in spring."]})
         else:
             raw = json.dumps({"why": "steady", "actions": [{"do": "gather", "what": "forage"}]})
@@ -175,9 +175,9 @@ def test_in_a_run_the_memory_request_asks_and_the_opening_shows_what_is_kept(tmp
     p.write_text(json.dumps(spec))
     monkeypatch.setattr(R, "load_spec", lambda path: json.loads(open(path).read()))
     R.run(str(p), tmp_path / "run", backend="api", days=5)
-    asks = [c for c in calls if "## Kept for good (" in c]
+    asks = [c for c in calls if "## Your long-term memories (" in c]
     assert asks and all(c.rstrip().endswith("Reply with JSON only.") for c in asks)
     st = json.loads((tmp_path / "run" / "state.json").read_text())
     held = [m for m in st["mind"].values() if any(x["text"] == "The river floods in spring." for x in (m.get("kept") or {}).get("lines", []))]
     assert held
-    assert any("## Kept for good\n- The river floods in spring." in c for c in calls)
+    assert any("## Your long-term memories\n- The river floods in spring." in c for c in calls)
