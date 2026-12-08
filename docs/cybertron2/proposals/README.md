@@ -484,4 +484,6 @@ Newest first. Ideas decided or rejected in conversation before 23 Oct are backfi
 | 8 Dec | no abstracted societies run elsewhere in a world, for now | accepted in part: DA-6 | [architecture_overhaul.md](architecture_overhaul.md) |
 | 8 Dec | within a day: plans as an order with anchors, sleep as a quantity, chosen durations, effort by intensity class | accepted in part: DA-7 | [time_of_day.md](time_of_day.md) |
 | 8 Dec | the overhaul's build plan: phase 0 (the safety net) started; cutting code a stated aim, not a line-count target | accepted in part: DA-8 | [overhaul_build_plan.md](overhaul_build_plan.md) |
+| 8 Dec | the overhaul's code reaches main one step at a time, each pull request once Zach has looked at it | accepted in part: DA-9 | [overhaul_build_plan.md](overhaul_build_plan.md) |
+| 8 Dec | w4 and the multi-model runs world move to the core prompt; the old prompt and old learning path removed | accepted in part: DA-10 | [overhaul_build_plan.md](overhaul_build_plan.md) |
 | 8 Dec | the backward family-tree build as an opt-in people stage of world generation (the bridge) | retrospective, accepted: DV-2, DV-3; merged as WV-2 | [generation_redesign.md](generation_redesign.md) §6 |
