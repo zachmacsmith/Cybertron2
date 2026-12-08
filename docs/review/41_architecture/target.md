@@ -1,3 +1,5 @@
+Superseded (8 Dec 2026, OA-8): decided rules are in `docs/cybertron2/spec/architecture/`; the open design is in `docs/cybertron2/proposals/architecture_overhaul.md` and its part proposals.
+
 # The target architecture: one registry form, three layers, and a lifecycle for mechanisms (W-112, draft 1)
 
 Session arch, 24 Nov 2026. For Zach's approval; nothing here is decided and no engine code is changed until he approves it. It

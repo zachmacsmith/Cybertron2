@@ -1,0 +1,28 @@
+# The kernel
+
+## Summary
+
+The kernel holds the world's state by place, the one chokepoint every change passes, and the views that agent-facing code reads.
+Its decided rules are in spec/core/architecture.md (owner 37.4); this file points to them and lists what is open.
+
+## Decided
+
+- D4-34 (written in spec/core/architecture.md): the engine is rebuilt on the designed general core.
+- D4-35 (written in spec/core/architecture.md): everything happens in a place.
+
+## Mechanics
+
+- **State is held by place;** containers are records; every change passes one chokepoint of primitives with hooks and causes;
+  agent-facing code sees only Here and Mind (D4-34).
+- **Every entity and every event is at a node or on a road.** Nothing at one node can be seen at another, except as people,
+  messages or goods carry it (D4-35).
+
+## Open
+
+- Whether the engine is split into six parts, each importing only the parts before it (QA-1).
+- Whether each feature declares the state keys it writes and reads (QA-7).
+- Whether the engine gets one diagnostics stream (QA-37).
+- Goods with identity (WA-1): whether it is built as proposed (QA-40); an act naming no piece (QA-41); a gear item as an identity
+  kind (QA-42); every per-unit state as explicit pieces (QA-43).
+
+*Current as of 8 Dec 2026: D4-34, D4-35.*
