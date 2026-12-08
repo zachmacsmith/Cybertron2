@@ -1,16 +1,16 @@
 ---
 id: DA-1
 kind: decision
-state: live
-updated: "2026-12-06"
+state: replaced
+updated: "2026-12-08"
 ---
 
 # World generation is a pipeline of stages, each adding to one world… (DA-1)
 
-*live · 6 Dec · spec: [[architecture - satellites|architecture/satellites]]*
+*replaced, by zach · 6 Dec · spec: [[architecture - satellites|architecture/satellites]]*
 
 ## The rule
-**World generation is a pipeline of stages, each adding to one world file (land, ecology, settlement, society, livelihoods, the founders' lines, a maker's pins); a stage writes only the world file.**
+**World generation is a pipeline of stages, each adding to one world file (land, ecology, settlement, society, livelihoods, the founders' lines, a maker's pins); a stage writes only the world file.** (replaced by [[DA-11 World generation is a pipeline of stages|DA-11]])
 
 ## Where it came from
 conversation (6 Dec: "Zach, 6 Dec: "I agree that the generation should be a pipeline of stages. And that analyses don't hold their own physics."")
@@ -21,6 +21,7 @@ conversation (6 Dec: "Zach, 6 Dec: "I agree that the generation should be a pipe
 
 
 ## Mentioned by
+- [[DA-11 World generation is a pipeline of stages|World generation is a pipeline of stages (DA-11)]]
 - [[QA-8 Whether the systems around the engine|Whether the systems around the engine (QA-8)]]
 - [[CA-2 The generator redesign's proposal|The generator redesign's proposal (CA-2)]]
 - [[Proposal the overhaul's build plan|Proposal: the overhaul's build plan]]

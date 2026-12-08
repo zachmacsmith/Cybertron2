@@ -23,12 +23,13 @@ started
 
 ## Linked
 - under it: [[CA-2 The generator redesign's proposal|The generator redesign's proposal (CA-2)]] (closed)
-- under it: [[DA-1 World generation is a pipeline of stages, each adding to one world…|World generation is a pipeline of stages, each adding to one world… (DA-1)]] (live)
+- under it: [[DA-1 World generation is a pipeline of stages, each adding to one world…|World generation is a pipeline of stages, each adding to one world… (DA-1)]] (replaced)
 - under it: [[DA-2 Analyses (the capacity model, the gate check) hold no physics of…|Analyses (the capacity model, the gate check) hold no physics of… (DA-2)]] (live)
 - under it: [[DA-3 The architecture's checks|The architecture's checks (DA-3)]] (live)
 - under it: [[DA-4 Code (cybertron2, c2viz, tests, tools, pyproject.toml) lands on…|Code (cybertron2/, c2viz/, tests/, tools/, pyproject.toml) lands on… (DA-4)]] (live)
 - under it: [[DA-5 People enforce|People enforce (DA-5)]] (live)
 - under it: [[DA-6 No abstracted societies run elsewhere in a world, for now|No abstracted societies run elsewhere in a world, for now (DA-6)]] (live)
+- under it: [[DA-11 World generation is a pipeline of stages|World generation is a pipeline of stages (DA-11)]] (live)
 - under it: [[DR-1 Substitute, don't layer|Substitute, don't layer (DR-1)]] (live)
 - under it: [[LA-3 Rewinding or forking a run with an evening or a night's urgent call…|Rewinding or forking a run with an evening or a night's urgent call… (LA-3)]] (open)
 - under it: [[OA-2 Build the economy atlas as a reader|Build the economy atlas as a reader (OA-2)]] (open)
@@ -63,6 +64,7 @@ started
 - [[DA-4 Code (cybertron2, c2viz, tests, tools, pyproject.toml) lands on…|Code (cybertron2/, c2viz/, tests/, tools/, pyproject.toml) lands on… (DA-4)]]
 - [[DA-5 People enforce|People enforce (DA-5)]]
 - [[DA-6 No abstracted societies run elsewhere in a world, for now|No abstracted societies run elsewhere in a world, for now (DA-6)]]
+- [[DA-11 World generation is a pipeline of stages|World generation is a pipeline of stages (DA-11)]]
 - [[DR-1 Substitute, don't layer|Substitute, don't layer (DR-1)]]
 - [[QA-1 Whether the target architecture's shape is right|Whether the target architecture's shape is right (QA-1)]]
 - [[QA-2 Whether a condition another system reads|Whether a condition another system reads (QA-2)]]
@@ -96,6 +98,5 @@ started
 - [[L-73 Phase 3's rest|Phase 3's rest (L-73)]]
 - [[L-190 The interface rebuild's Not done|The interface rebuild's Not done (L-190)]]
 - [[L-191 The shallows' richness|The shallows' richness (L-191)]]
-- [[L-192 Fishing at a home feeds little|Fishing at a home feeds little (L-192)]]
-- … and 10 more
+- … and 11 more
 - *and 1 index or audit notes*
