@@ -46,7 +46,7 @@ and the gate pass is what the draw optimised.
 **Prototyped (§7, §8.1):** on 216 stated worlds, today's pins met every fact in 19; fill met them in 213 (and 54 of 54 with no
 statement). Local repairs changed 0.1% of cells at 6 to 12 km (median); a coast is the region's change. A lake of a stated area is met
 every time, but belongs in the build's lake stage. Same statement, same sites: 6 of 6. Livelihoods drawn from the land with the run
-gate in the loop: 16 of 18 default worlds pass their own gate, from none; no fisher survives (the generated water has no fish).
+gate in the loop: 16 of 18 default worlds pass their own gate, from none; (the fisher's refusal there came from the prototype leaving the water pack off: corrected 8 Dec).
 
 ## 1. Where things stand (7 Dec)
 
@@ -282,8 +282,9 @@ again; the make probe, M8, only on the last round).
 
 - **Worlds passing their own run gate: 0 of 18 before, 16 of 18 after** (in one to three rounds). Left: one need of a maker more than
   a day off (the next lever is a link, not prototyped), and one fault in `livelihoods.fill` (21 seeded lines, over the cap of 20).
-- **No fisher survives in a generated world:** drawn and refused by M1 in 18 of 18, because the generated water carries no fish stock.
-  A living's fit must be tested by its source (what the gate reads), not by its cover; and the generator's water must carry its fish.
+- **(Withdrawn 8 Dec.)** The fisher was refused by M1 in 18 of 18, but the prototype ran without the water pack; with it the water holds
+  the shallows and the runs. What generated water lacks is each body's resident fish (L-75). A living's fit is still to be tested by its
+  source (what the gate reads), not by its cover.
 - **Every person sets traps** at known once a world is built, so every household needs a trap maker within a day (M6): the draw put a
   basket maker in nearly every village (31 of 142 households). One default craft shapes every generated village.
 - **Copper is short everywhere** (71 of the 106 village needs left unmet; no default village has rock): a designed scarcity or not is
@@ -365,7 +366,7 @@ settings of the run.
   18 default worlds pass their own gate, from none).
 - **8 Dec 2026:** an audit for over-fitting (W-115, 02zzzp) re-measured the prototype. Its sweep graded the fill by the predicate the
   fill searched against; read from the written parcels, 43 of 72 seed-1 worlds meet every fact (today's pins 11), saltmarsh and downs
-  rarely reach a village's parcels, and no generated water holds fish. The use stage's gate pass was its objective. What it changes in
+  rarely reach a village's parcels. The use stage's gate pass was its objective. What it changes in
   the design: every statement's test reads the world the engine runs (its parcels and stocks), by a check the fill did not search
   against; a fact a control point makes on the cells is met only when the allocator gives the place its ground.
 

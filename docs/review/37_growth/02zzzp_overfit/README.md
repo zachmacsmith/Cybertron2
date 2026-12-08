@@ -33,7 +33,7 @@ The failures that were meant to identify a design fault, and were answered aroun
 | food over the run refused, on the world as written | the economy check counts no fish or runs; the worlds live on fish | checked before the fish are added; then not checked again |
 | M4 (no stone within a day) in Eelmouth | the generator's dependence rule (a village lacks stone) and the gate's M4 contradict each other in a one-village world | a rock parcel added by hand |
 | firewood took half of all acts | the reply format's example steered the fallback (steering.md §1.1) | fuel stocked to 30 so the symptom stops showing |
-| the fisher refused by M1 in 18 of 18 generated worlds **(checked)** | generated water carries no fish, no shallows, no stock at all | (in this session's prototype) the fisher banned and another living drawn: the gate passes |
+| the fisher refused by M1 in 18 of 18 generated worlds (**withdrawn**: see §2.2) | the prototype ran without the water pack; with it the generated water has shallows and runs, and lacks only each body's resident stock | (in this session's prototype) the fisher banned and another living drawn: the gate passes |
 
 ## 2. This session's own work (W-114, W-113)
 
@@ -59,9 +59,7 @@ against 7. The fill still meets far more than today's pins, but the sweep's 267 
 understated today's pins on the fen (my mask demanded more fen than the allocator needs to give a village a fen parcel). A repair
 that makes saltmarsh cells near the site does not make a saltmarsh parcel: the allocator's quotas decide that.
 
-**2.2 "Fishes" is met as a cover only.** Every water-based fact (fishes, on a river, a lake, a mill site) is met by water cells, and a
-generated water parcel, once the world is built, holds no resource at all **(checked: plain seed 1, `res: {}` on both water
-parcels)**. The written-parcel reading above still credits it, so it too is a proxy for this fact.
+**2.2 "Fishes" and the missing fish (corrected).** **Correction, 8 Dec (later):** the fisher's refusal was this session's error, not the generator's: the prototype's worlds were made with the calibration suite's packs (`wild` only). With the `water` pack on, generated water holds the shallows (every water and fen parcel) and the wild layer's eel, salmon and lamprey runs, and M1's fish within a day passes. What a generated world lacks is each water body's resident fish stock (`waters.py`, D2-229; drawn by angling), which only the world-making scripts write (L-75). So "fishes" met by water cells is met for the shallows and the runs, not for angling. The use stage's ban of the fisher (§2.3) stands as over-fitting of its own kind: it banned a living on a refusal without asking why, and the why was a setting of the run.
 
 **2.3 The use stage passed the gate by making the gate its objective.** The draw scored each living by how many of the gate's needs it
 met, and banned a living the gate refused. "16 of 18 default worlds pass their own run gate" is therefore what was optimised, not
@@ -151,7 +149,7 @@ Three habits produce nearly all of it:
 
 What this changes in W-114's results (corrected in `02zzzo_landfill/results.md` and the proposal): the fill meets every stated fact in
 43 of 72 seed-1 worlds as written (not 267 of 270 on its own cells); "16 of 18 pass their own gate" is the objective it optimised; the
-fisher cannot live in a generated world; the lake's numbers are from an earlier version of the code. The design's case still stands on
+fisher's refusal came from a pack left off (§2.2); the lake's numbers are from an earlier version of the code. The design's case still stands on
 the comparison with today's pins (43 against 11), but its own checks need the same rule: every fact read from the world the engine runs,
 by a test the fill did not search against.
 

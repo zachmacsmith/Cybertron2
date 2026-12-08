@@ -2,8 +2,7 @@
 
 **Corrected 8 Dec (W-115, `../02zzzp_overfit/README.md` §2):** the sweep graded the fill by its own search predicate. Read from the
 written parcels of the generator's own allocator, the fill meets every fact in 43 of 72 seed-1 stated worlds (70 on its own cells),
-today's pins in 11 (7); salt marsh holds in 5 of 17 places, downs in 3 of 18. "Fishes" is met as a cover only: generated water holds no
-fish. The use stage's "16 of 18 pass" is the objective the draw optimised, not evidence the worlds work. The lake's sweep numbers come
+today's pins in 11 (7); salt marsh holds in 5 of 17 places, downs in 3 of 18. (The fisher's refusal is withdrawn: see the correction under §3.) The use stage's "16 of 18 pass" is the objective the draw optimised, not evidence the worlds work. The lake's sweep numbers come
 from an earlier version of the tarn than the committed code.
 
 For W-114 and `proposals/generator_fill_repair.md` §7.2 and §8.1. The code is `proto/landfill/`. Raw results:
@@ -97,7 +96,9 @@ Drawn (core livings, 142 households): farmer 71, basket maker 31, miller 29, bui
 
 What it shows:
 
-1. **No fisher survives in a generated world.** The fisher was drawn and refused by M1 in **18 of 18** worlds: the generated water
+**Correction, 8 Dec (later):** the fisher's refusal was this session's error, not the generator's: the prototype's worlds were made with the calibration suite's packs (`wild` only). With the `water` pack on, generated water holds the shallows (every water and fen parcel) and the wild layer's eel, salmon and lamprey runs, and M1's fish within a day passes. What a generated world lacks is each water body's resident fish stock (`waters.py`, D2-229; drawn by angling), which only the world-making scripts write (L-75). The use stage's whole run (§3) was made without the water pack, so its draws, its bans and its 16 of 18 are to be re-run with it.
+
+1. **(Withdrawn, see above.) No fisher survives in a generated world.** The fisher was drawn and refused by M1 in **18 of 18** worlds: the generated water
    parcels carry no fish stock, so "drying fish needs fish, and none is to be had within a day". The fisher fits by its cover
    (`water`) and fails by the stock. The patch scripts add fish by hand for this reason (`patch_scripts.md`). A livelihood's fit has to
    be tested by its source (the stock the gate reads), not its cover, and the generator's water has to carry its fish (the land's
