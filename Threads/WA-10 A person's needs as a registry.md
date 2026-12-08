@@ -29,7 +29,7 @@ started
 - under it: [[L-168 Strength as an aptitude|Strength as an aptitude (L-168)]] (open)
 - under it: [[QA-48 What a person's unmet heat does once heat is a need of its own|What a person's unmet heat does once heat is a need of its own (QA-48)]] (open)
 - under it: [[QA-49 Who builds the body|Who builds the body (QA-49)]] (closed)
-- under it: [[QA-54 Whether shelter is a need row in the needs table|Whether shelter is a need row in the needs table (QA-54)]] (open)
+- under it: [[QA-54 Whether shelter becomes a need row in the needs table|Whether shelter becomes a need row in the needs table (QA-54)]] (open)
 - under it: [[W-87 Health, fatigue and illness|Health, fatigue and illness (W-87)]] (benched)
 
 
@@ -37,7 +37,7 @@ started
 - [[DA-14 The body and a person's needs are part of the architecture overhaul…|The body and a person's needs are part of the architecture overhaul… (DA-14)]]
 - [[QA-48 What a person's unmet heat does once heat is a need of its own|What a person's unmet heat does once heat is a need of its own (QA-48)]]
 - [[QA-49 Who builds the body|Who builds the body (QA-49)]]
-- [[QA-54 Whether shelter is a need row in the needs table|Whether shelter is a need row in the needs table (QA-54)]]
+- [[QA-54 Whether shelter becomes a need row in the needs table|Whether shelter becomes a need row in the needs table (QA-54)]]
 - [[W-87 Health, fatigue and illness|Health, fatigue and illness (W-87)]]
 - [[L-9 Disease (mortality, the sick, immunity, nursing, a healer)|Disease (mortality, the sick, immunity, nursing, a healer) (L-9)]]
 - [[L-157 Rest days, with health, fatigue and illness|Rest days, with health, fatigue and illness (L-157)]]

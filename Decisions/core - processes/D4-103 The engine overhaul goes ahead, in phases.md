@@ -24,7 +24,7 @@ new
 - [[D4-105 Sowing windows are lore, not rules|Sowing windows are lore, not rules (D4-105)]]
 - [[D4-106 Can apart from works|Can apart from works (D4-106)]]
 - [[D4-107 Processing keeps its food gain, for now|Processing keeps its food gain, for now (D4-107)]]
-- [[QA-54 Whether shelter is a need row in the needs table|Whether shelter is a need row in the needs table (QA-54)]]
+- [[QA-54 Whether shelter becomes a need row in the needs table|Whether shelter becomes a need row in the needs table (QA-54)]]
 - [[W-112 Priority thread b|Priority thread b (W-112)]]
 - [[WA-10 A person's needs as a registry|A person's needs as a registry (WA-10)]]
 - [[L-112 A farming pack|A `farming` pack (L-112)]]

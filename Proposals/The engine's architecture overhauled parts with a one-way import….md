@@ -217,9 +217,9 @@ everything being hand built, but the water thing would be in future as well". A 
   inputs);
 - where its shortfall goes: a body condition (food to hunger), not a ladder of its own.
 
-[[D4-103 The engine overhaul goes ahead, in phases|D4-103]] decided shelter as a need (its phase 5). Today shelter only changes food's size (`needs.food`'s shelter tables), and the
+[[D4-103 The engine overhaul goes ahead, in phases|D4-103]] put shelter as a need in its phase 5, to revisit after a larger experiment. Today shelter only changes food's size (`needs.food`'s shelter tables), and the
 consolidated text of 8 Dec called it "not a need" without a decision. Whether it becomes a need row, its source a roof held not
-consumed and its shortfall raising food's size, is [[QA-54 Whether shelter is a need row in the needs table|QA-54]] (recommended: yes, as [[D4-103 The engine overhaul goes ahead, in phases|D4-103]] decided). Whether heat becomes a person's need with its own shortfall (exposure) or stays a modifier on food, with the hearth's fuel the need
+consumed and its shortfall raising food's size, is [[QA-54 Whether shelter becomes a need row in the needs table|QA-54]] (recommended: yes, as [[D4-103 The engine overhaul goes ahead, in phases|D4-103]] planned). Whether heat becomes a person's need with its own shortfall (exposure) or stays a modifier on food, with the hearth's fuel the need
 drawn, is [[QA-48 What a person's unmet heat does once heat is a need of its own|QA-48]]. The capacity tool reads the needs table and the conditions' effects as expected multipliers; a new need (water, later)
 is one row and its sources, which is the test that the tool is extensible. Each need added is still a chore in every person's day and
 a cost in prompt and calls (food binds without dominating, scenario_design.md): a need earns its row where it makes dependence.
@@ -385,8 +385,9 @@ structural or a redesign ([[DR-1 Substitute, don't layer|DR-1]]), its acceptance
 
 The consolidation was compared with every earlier phase of the restructure (engine_overhaul.md and process_model.md;
 feature_packages.md; target.md's first draft, estimate.md, map.md and contracts.md; target.md §11 to §23b; the pre-consolidation
-texts; the spine note; spec/core/architecture.md), in `docs/review/41_architecture/phase_comparison.md`. Twelve things proposed
-earlier were in none of the current texts, with nothing rejecting them. Each is given a home here; these are proposals, and Zach may
+texts; the spine note; spec/core/architecture.md), in `docs/review/41_architecture/phase_comparison.md`. It found twelve things
+proposed earlier in none of the texts it searched, with nothing rejecting them; of these only the noticing draws were checked again
+at source. Each is given a home here; these are proposals, and Zach may
 overrule any of them.
 
 | Left out | Proposed in | Disposition |
@@ -405,7 +406,7 @@ overrule any of them.
 | **Smaller items:** conditions compiled at load and a speed measure; "a generated world carries the physical world entire" as a load check; §18c's defaults (binding only members, shown and overridable); gatherings' events carrying who was present | target.md §13, §14, §18c, §21 | speed: reported each wave (plan, Throughout); the load check: with the built-world contract ([[CA-2 The generator redesign's proposal|CA-2]], c2viz's); defaults: society's open questions (wave 8); gatherings: wakes' open questions (wave 7) |
 
 Five things this text holds had no step in the build plan; each now has one: manifests (wave 1.4, as [[QA-5 Whether every feature declares a manifest|QA-5]] is answered); hooks for the
-nine places where primitives call features (wave 2.5); the timeline runner (wave 7, as [[QA-53 Whether time runs as the critic's timeline runner|QA-53]] is answered); prompt lines as named slots
+places where primitives call features (wave 2.5); the timeline runner (wave 7, as [[QA-53 Whether time runs as the critic's timeline runner|QA-53]] is answered); prompt lines as named slots
 (throughout, when cost is wanted by feature); `map.md` and `estimate.md` re-based (after wave 1).
 
 Two changes of order are now said, not silent: the memory interface comes in wave 2 as structure only (target.md §19 put it with
@@ -435,7 +436,8 @@ already sit in their parts and the move is mechanical.
   stimulus.
 - **One registry form designed first** (target.md draft 1, 24 Nov): rejected by §15 item 6; a form designed before two registries
   exist is the "general architecture that breaks".
-- **A named-branch guard as the failing check:** 1,600 sites, 300 to be argued legitimate. Rejected for objective counters.
+- **A named-branch guard failing on every site:** 1,600 sites, 300 to be argued legitimate. Rejected for objective counters on the
+  old sites; whether a new site fails, as [[D2-353 Everything new in the engine is built within the agreed architecture…|D2-353]] states, is [[QA-55 Whether code comparing a row's own name to a literal is caught by a…|QA-55]].
 - **Three layers** (core, shared mechanisms, features): replaced by the six parts when the minds (§15), society (§18) and the day
   were found to need their own boundaries.
 - **A full entity-component system; an event bus:** rejected (§6).
@@ -458,7 +460,7 @@ All are asks for Zach, grouped by the wave they gate (build plan, "What Zach ans
   runner ([[QA-8 Whether the players and readers keep two contracts|QA-8]]).
 - **Wave 9:** the experiment ([[QA-39 Whether the experiment becomes its own layer|QA-39]]), a schema per stretch ([[QA-28 Whether the reply schema is held fixed for a whole stretch|QA-28]]), levels ([[QA-19 Whether behaviour|QA-19]], [[QA-24 Whether levels of abstraction|QA-24]]).
 - **From the comparison with earlier phases (8 Dec):** the timeline runner against the rejected event scheduler ([[QA-53 Whether time runs as the critic's timeline runner|QA-53]]); shelter as
-  a need ([[QA-54 Whether shelter is a need row in the needs table|QA-54]]); a failing guard or a report for rows named in code ([[QA-55 Whether code comparing a row's own name to a literal is caught by a…|QA-55]]); society's amendment of [[D4-34 Rebuild the M1 engine on the designed general core|D4-34]] ([[QA-56 Whether D4-34's 'claims, hosting, offers and agreements as records'…|QA-56]]).
+  a need ([[QA-54 Whether shelter becomes a need row in the needs table|QA-54]]); a failing guard or a report for rows named in code ([[QA-55 Whether code comparing a row's own name to a literal is caught by a…|QA-55]]); society's amendment of [[D4-34 Rebuild the M1 engine on the designed general core|D4-34]] ([[QA-56 Whether D4-34's 'claims, hosting, offers and agreements as records'…|QA-56]]).
 - **Throughout:** the lifecycle ([[QA-36 Whether a mechanism has a lifecycle|QA-36]]), promotions paced by content ([[QA-4 Whether the overdue promotions|QA-4]]), documentation as data ([[QA-5 Whether every feature declares a manifest|QA-5]]), stable names and named
   predicates ([[QA-2 Whether conditions that another system reads|QA-2]]), the diagnostics stream ([[QA-37 Whether the engine gets one diagnostics stream|QA-37]]), contracts ([[QA-11 Whether the programme's contracts are expressed as row schemas…|QA-11]]), the calendar per place ([[QA-21 Whether new code reads the season and daylight through a per-place…|QA-21]]); landing and a design pause
   ([[QA-27 Landing the overhaul's work|QA-27]]); 37.2's other live items ([[QA-50 37.2's other live items|QA-50]]).
@@ -466,7 +468,7 @@ All are asks for Zach, grouped by the wave they gate (build plan, "What Zach ans
 ## Affects
 
 The whole engine; spec/architecture/ (arch's); spec/core/ (37.4's: architecture.md, round.md, world_schema.md); spec/process/
-how_we_work.md; feature_packages.md (the lead session's: principles kept, postponement replaced by [[DA-13 The engine's rework is no longer postponed|DA-13]]); engine_overhaul.md (37.4's:
+how_we_work.md; feature_packages.md (the lead session's: principles kept except P6, postponement replaced by [[DA-13 The engine's rework is no longer postponed|DA-13]]); engine_overhaul.md (37.4's:
 part 5 carried on in §6); the critic's layered_spine_note.md (carried in §7 and §8); capacity and the generator through
 capacity/interface.py (c2viz's, [[DV-11 A4 is the capacity interface only|DV-11]]); the build plan.
 

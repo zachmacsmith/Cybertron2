@@ -24,5 +24,6 @@ updated: "2026-12-08"
 
 
 ## Mentioned by
+- [[WA-7 The overhaul's build plan|The overhaul's build plan (WA-7)]]
 - [[Society a thin part between the physical world and the minds, and…|Society: a thin part between the physical world and the minds, and…]]
 - *and 2 index or audit notes*

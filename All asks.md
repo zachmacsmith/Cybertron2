@@ -59,7 +59,7 @@
 - [[Q-56 How the weather should follow each place's climate from the generated…|How the weather should follow each place's climate from the generated… (Q-56)]] (open)
 - [[QA-56 Whether D4-34's 'claims, hosting, offers and agreements as records'…|Whether D4-34's 'claims, hosting, offers and agreements as records'… (QA-56)]] (open)
 - [[QA-55 Whether code comparing a row's own name to a literal is caught by a…|Whether code comparing a row's own name to a literal is caught by a… (QA-55)]] (open)
-- [[QA-54 Whether shelter is a need row in the needs table|Whether shelter is a need row in the needs table (QA-54)]] (open)
+- [[QA-54 Whether shelter becomes a need row in the needs table|Whether shelter becomes a need row in the needs table (QA-54)]] (open)
 - [[QA-53 Whether time runs as the critic's timeline runner|Whether time runs as the critic's timeline runner (QA-53)]] (open)
 - [[QA-52 Who writes the time-within-a-day spec the timeline waits on, named as…|Who writes the time-within-a-day spec the timeline waits on, named as… (QA-52)]] (open)
 - [[QA-51 Who builds the missing safety net for acts, before any act code moves|Who builds the missing safety net for acts, before any act code moves (QA-51)]] (open)

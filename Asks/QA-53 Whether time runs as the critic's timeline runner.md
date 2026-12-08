@@ -24,5 +24,6 @@ updated: "2026-12-08"
 
 
 ## Mentioned by
+- [[WA-7 The overhaul's build plan|The overhaul's build plan (WA-7)]]
 - [[The day one ordered list of phases, the act loop, and the player port|The day: one ordered list of phases, the act loop, and the player port]]
 - *and 2 index or audit notes*

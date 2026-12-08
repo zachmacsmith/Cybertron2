@@ -9,7 +9,7 @@ updated: "2026-12-08"
 
 *active · arch · touched 8 Dec (today)*
 
-> **Next:** Consolidation pass ([[OA-12 Consolidate the architecture into one current text and one build plan|OA-12]], Zach 8 Dec: 'Do it'): architecture_overhaul.md one current text; overhaul_build_plan.md from the waves with acceptance per step; superseded documents pointed; the gating asks in a digest. Then (Zach, 8 Dec: 'after the consolidation compare it to the different phases we have gone through of suggesting things related to an architectural restructuring'): check the consolidated text against each earlier phase (engine_overhaul 7 Nov, feature_packages 16 Nov, target.md draft 1 and its later sections, the 8 Dec rewrite, the layered spine note, order.md) for anything dropped or contradicted
+> **Next:** Plan consolidated (PR 68) and compared with every earlier phase (overhaul §14, phase_comparison.md). Zach: the four asks from the comparison ([[QA-53 Whether time runs as the critic's timeline runner|QA-53]] to [[QA-56 Whether D4-34's 'claims, hosting, offers and agreements as records'…|QA-56]], defaults 15 and 22 Dec); a go on wave 0 ([[QA-51 Who builds the missing safety net for acts, before any act code moves|QA-51]]) and wave 1 ([[OA-11 Start wave 1 of the overhaul's order|OA-11]]); wave 1 grew (side tables, manifests) and is not re-estimated
 
 ## What it is
 The overhaul's build plan: the design turned into phases of pull-request-sized steps, each with what it rests on (a decision or an open ask), structural or redesign under [[DR-1 Substitute, don't layer|DR-1]], acceptance written before the build, owner and estimate (Zach, 8 Dec: 'Can you turn the design into an actual build plan on its own branch')
