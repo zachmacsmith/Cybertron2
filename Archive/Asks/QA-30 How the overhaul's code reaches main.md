@@ -23,4 +23,3 @@ updated: "2026-12-08"
 
 ## Mentioned by
 - [[DA-9 The overhaul's code reaches main one step at a time|The overhaul's code reaches main one step at a time (DA-9)]]
-- [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]

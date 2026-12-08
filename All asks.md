@@ -111,7 +111,7 @@
 - [[Q-RR3 The human player's first interface|The human player's first interface (Q-RR3)]] (open)
 - [[Q-RR5 A replay test with shuffled completion order of model calls|A replay test with shuffled completion order of model calls (Q-RR5)]] (open)
 
-## Closed (114)
+## Closed (115)
 - [[Q-247 Opus heads and Haiku households in Fallowmere andor the Scattering|Opus heads and Haiku households in Fallowmere and/or the Scattering (Q-247)]]
 - [[Q-245 Whether to fix take's matching|Whether to fix take's matching (Q-245)]]
 - [[Q-237 Whether a child raised in the other people's household is played by…|Whether a child raised in the other people's household is played by… (Q-237)]]
@@ -179,6 +179,7 @@
 - [[Q-37 Brief 2 as built, and what its gate found|Brief 2 as built, and what its gate found (Q-37)]]
 - [[Q-36 Brief 1 as built differs from the brief in 16 places|Brief 1 as built differs from the brief in 16 places (Q-36)]]
 - [[Q-34 Defaults taken under D2-207|Defaults taken under D2-207 (Q-34)]]
+- [[QA-34 Whether phase PRs still wait for Zach's look|Whether phase PRs still wait for Zach's look (QA-34)]]
 - [[Q-33 forays.md's open questions|forays.md's open questions (Q-33)]]
 - [[Q-32 02zv §6's decisions still open|02zv §6's decisions still open (Q-32)]]
 - [[Q-31 Does guard the field become D2-21's watch|Does `guard the field` become D2-21's watch? (Q-31)]]

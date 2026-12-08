@@ -32,13 +32,15 @@
 - [[D5-11 A suspected engine fault found while reading runs is not sent to…|A suspected engine fault found while reading runs is not sent to… (D5-11)]]
 - [[D5-27 Every run played by models is published to the Hugging Face dataset…|Every run played by models is published to the Hugging Face dataset… (D5-27)]]
 - [[DA-4 Code (cybertron2, c2viz, tests, tools, pyproject.toml) lands on…|Code (cybertron2/, c2viz/, tests/, tools/, pyproject.toml) lands on… (DA-4)]]
-- [[DA-9 The overhaul's code reaches main one step at a time|The overhaul's code reaches main one step at a time (DA-9)]]
+- [[DA-12 The overhaul's code reaches main one step at a time|The overhaul's code reaches main one step at a time (DA-12)]]
 - [[DR-1 Substitute, don't layer|Substitute, don't layer (DR-1)]]
 - [[DR-2 Shared records and decisions live on main, never stranded on feature…|Shared records and decisions live on main, never stranded on feature… (DR-2)]]
 - [[DV-1 Every new record id|Every new record id (DV-1)]]
 - [[DV-4 A failed check is evidence|A failed check is evidence (DV-4)]]
 - [[DV-6 All generator code|All generator code (DV-6)]]
 - [[DV-9 Text Zach pastes from another model|Text Zach pastes from another model (DV-9)]]
+
+*Replaced: [[DA-9 The overhaul's code reaches main one step at a time|DA-9]]*
 
 ## Open here
 - [[Q-67 Confirm three rules the sessions follow without your own words behind…|Confirm three rules the sessions follow without your own words behind… (Q-67)]] (open)

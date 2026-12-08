@@ -19,7 +19,3 @@ Measured on the old-prompt removal (1.4, branch claude/phase1-old-prompt): avera
 
 ## Linked
 - parent: [[WA-8 Building phase 0 of the overhaul's build plan|Building phase 0 of the overhaul's build plan (WA-8)]]
-
-
-## Mentioned by
-- [[WA-8 Building phase 0 of the overhaul's build plan|Building phase 0 of the overhaul's build plan (WA-8)]]
