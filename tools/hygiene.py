@@ -80,7 +80,7 @@ def table_rows(text, first_cell) -> list:
     out = []
     for line in text.split("\n"):
         if line.startswith("|"):
-            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            cells = [re.sub(r"<!--r:[0-9a-f]{6}-->", "", c).strip() for c in line.strip().strip("|").split("|")]   # the row signature (records.row_sig)
             if cells and re.match(first_cell, cells[0]):
                 out.append(cells)
     return out
