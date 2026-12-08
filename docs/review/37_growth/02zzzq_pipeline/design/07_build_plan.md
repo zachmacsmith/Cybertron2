@@ -39,7 +39,7 @@ These are c2viz's choices for the lean plan, drawn partly from a review Zach pas
 
 ## Still to cut (OV-11)
 
-The files beside each world and `keep_land`'s fall back (after A5); the 18 world-editing scripts; `settle`'s backtracking.
+Two routes still do one thing: the people (forward simulated and backward built; OV-16, waits on Zach, Q-45) and capacity (C1 to C5 and heat H1 to H5; A4). Then the files beside each world and `keep_land`'s fall back (after A5); the 18 world-editing scripts; `settle`'s backtracking.
 
 ## Open, for Zach
 
