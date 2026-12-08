@@ -25,6 +25,7 @@ started
 - under it: [[QA-30 How the overhaul's code reaches main|How the overhaul's code reaches main (QA-30)]] (closed)
 - under it: [[QA-31 The old prompt and the old learning path|The old prompt and the old learning path (QA-31)]] (closed)
 - under it: [[QA-32 Whether to rebuild the people of the peoples world w4 and the…|Whether to rebuild the people of the peoples world w4 and the… (QA-32)]] (open)
+- under it: [[QA-33 Whether simple crafts should start lower now every world learns by…|Whether simple crafts should start lower now every world learns by… (QA-33)]] (open)
 
 
 ## Mentioned by
@@ -33,5 +34,6 @@ started
 - [[QA-30 How the overhaul's code reaches main|How the overhaul's code reaches main (QA-30)]]
 - [[QA-31 The old prompt and the old learning path|The old prompt and the old learning path (QA-31)]]
 - [[QA-32 Whether to rebuild the people of the peoples world w4 and the…|Whether to rebuild the people of the peoples world w4 and the… (QA-32)]]
+- [[QA-33 Whether simple crafts should start lower now every world learns by…|Whether simple crafts should start lower now every world learns by… (QA-33)]]
 - [[WA-6 Checks and CI for the overhaul|Checks and CI for the overhaul (WA-6)]]
 - [[WB-2 The replay safety net|The replay safety net (WB-2)]]
