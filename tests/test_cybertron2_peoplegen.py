@@ -179,6 +179,17 @@ def test_the_engine_runs_it(generated, tmp_path):
     R.run(str(p), str(tmp_path / "out"), days=2, bots=True)
 
 
+def test_the_world_file_holds_what_each_person_knows_of_work(generated):
+    """DV-13: the work stage writes what the engine's load would add (methods by the land, the craft known somewhere, the
+    mason's walling), so the load finds every craft a person knows in the file and adds none."""
+    from cybertron2.engine.world import World
+    w = copy.deepcopy(generated[0])
+    world = World(copy.deepcopy(w))
+    for n, a in w["agents"].items():
+        held = {t for t, r in (world.s["know"].get(n) or {}).items() if r["level"] != "aware"}
+        assert held <= set(a.get("knows") or {}), (n, held - set(a.get("knows") or {}))
+
+
 def test_a_craft_brought_by_marriage_warns_at_the_making_check_and_never_refuses(generated):
     """DV-2: smelting known only by a wife born into another house, with no ore within a day, warns; the same craft known by one
     born into the house refuses as before."""
