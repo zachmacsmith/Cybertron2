@@ -8,6 +8,8 @@ updated: "2026-12-08"
 *note · `docs/review/37_growth/02zzzq_pipeline/knowledge_seeding.md`*
 
 
+*§5's cut decided as [[DV-13 The society is made in two stages|DV-13]] (8 Dec) and built as A4c (`design/07_build_plan.md`); the elder rules (§3) are still open ([[QV-16 Whether knowledge|QV-16]]).*
+
 8 Dec 2026, c2viz ([[WV-8 The lean generator rebuild, built|WV-8]]). Zach, 8 Dec: "when is the knowledge seeding stage? Really isn't that it's own stage, related to capital
 and livelihoods, but also consdiering elderliness etc.?" This note answers from the code as it stands after [[DV-12 The people stage has one build, backward|DV-12]] (backward the
 one people build). It proposes; nothing here is decided. The design package's version of the same part is

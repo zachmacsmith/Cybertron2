@@ -22,7 +22,6 @@ conversation (8 Dec: "Zach, 8 Dec: 'Keep only backward and delete forward.'")
 
 
 ## Mentioned by
-- [[WV-8 The lean generator rebuild, built|The lean generator rebuild, built (WV-8)]]
 - [[OV-16 Cut the people stage to one build|Cut the people stage to one build (OV-16)]]
 - [[OV-21 Fix the backward people build's two faults found in the comparison|Fix the backward people build's two faults found in the comparison (OV-21)]]
 - [[Proposal a world as a built artefact what a world is, how it is…|Proposal: a world as a built artefact: what a world is, how it is…]]

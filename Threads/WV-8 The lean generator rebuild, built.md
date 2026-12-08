@@ -9,7 +9,7 @@ updated: "2026-12-08"
 
 *active · c2viz · touched 8 Dec (today)*
 
-> **Next:** Forward people build deleted ([[DV-12 The people stage has one build, backward|DV-12]]), on PR #25's branch; the knowledge stage answered (knowledge_seeding.md) and asked ([[QV-16 Whether knowledge|QV-16]]); backward's two fixes offered ([[OV-21 Fix the backward people build's two faults found in the comparison|OV-21]]). PR #25 waits on Zach's look ([[DA-12 The overhaul's code reaches main one step at a time|DA-12]]). Then A5 (the engine reads the built world; blocked on arch's [[CR-1 Package cut and gate placement conflict between generator redesign|CR-1]]).
+> **Next:** Building [[DV-13 The society is made in two stages|DV-13]] (stages holdings and work; knowledge of work written in the work stage, the load's additions included) on PR #25's branch. Elder rules ([[QV-16 Whether knowledge|QV-16]]) not decided. PR #25 waits on Zach's look ([[DA-12 The overhaul's code reaches main one step at a time|DA-12]]). Then A5.
 
 ## What it is
 The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): determinism, the built world as a directory with its creation record and attempts log, the validated statement, then forward stages
@@ -30,6 +30,7 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - under it: [[DV-10 A4b (one layer file per stage, a runner that starts from any stage)…|A4b (one layer file per stage, a runner that starts from any stage)… (DV-10)]] (live)
 - under it: [[DV-11 A4 is the capacity interface only|A4 is the capacity interface only (DV-11)]] (live)
 - under it: [[DV-12 The people stage has one build, backward|The people stage has one build, backward (DV-12)]] (live)
+- under it: [[DV-13 The society is made in two stages|The society is made in two stages (DV-13)]] (live)
 - under it: [[LV-1 Generator caching|Generator caching (LV-1)]] (open)
 - under it: [[LV-2 A lake or river village draws no fisher|A lake or river village draws no fisher (LV-2)]] (open)
 - under it: [[OV-11 Add a cut step to the lean rebuild's plan|Add a cut step to the lean rebuild's plan (OV-11)]] (closed)
@@ -56,6 +57,7 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - [[DV-10 A4b (one layer file per stage, a runner that starts from any stage)…|A4b (one layer file per stage, a runner that starts from any stage)… (DV-10)]]
 - [[DV-11 A4 is the capacity interface only|A4 is the capacity interface only (DV-11)]]
 - [[DV-12 The people stage has one build, backward|The people stage has one build, backward (DV-12)]]
+- [[DV-13 The society is made in two stages|The society is made in two stages (DV-13)]]
 - [[QV-14 Whether a generated world whose households fail the run gate is…|Whether a generated world whose households fail the run gate is… (QV-14)]]
 - [[QV-15 Whether every farming household keeps a cow or two on the common, or…|Whether every farming household keeps a cow or two on the common, or… (QV-15)]]
 - [[QV-16 Whether knowledge|Whether knowledge (QV-16)]]

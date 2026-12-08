@@ -15,7 +15,3 @@ Offered 8 Dec with [[DV-12 The people stage has one build, backward|DV-12]] (bac
 
 ## Linked
 - parent: [[WV-8 The lean generator rebuild, built|The lean generator rebuild, built (WV-8)]]
-
-
-## Mentioned by
-- [[WV-8 The lean generator rebuild, built|The lean generator rebuild, built (WV-8)]]
