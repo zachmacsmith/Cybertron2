@@ -232,6 +232,12 @@ waves as listed. Owners: arch builds (DA-13, DA-14); 37.4's spec/core files and 
 
 ## History
 
+- **8 Dec 2026 (evening): wave 1's first steps built.**
+  - 1.1, per-world packs, merged (pull request 88).
+  - 1.2 merged in part (pull request 92): the day's eight steps run as recurring events on the scheduler. Its borders are tested, and the run and branching read one table of the day.
+  - The night's parts, which DA-16 names, were not moved. The night is still one journalled step running about fifteen parts. Putting them on the queue would add step keys, and that changes the journal. Which way to go is asked as QA-58.
+  - 1.3, seed steps, is up (pull request 93).
+  - For 1.4, the pure split goes first: `data.py` keeps being the module readers import, assembling row files in its present order. Manifests wait on QA-5, and `decided`/`calibrate` marks on rows wait on their owners.
 - **8 Dec 2026 (later still): Zach's answers.** Arch builds wave 0 (QA-51) and starts wave 1 beside it (OA-11); step 1.2 is the
   scheduler (DA-16), not phase lists; shelter joins 4.1 (DA-15); wave 8's society is separate from physics (DA-17); 1.4 counts the
   branches on names, a new one failing (D2-353). The comparison's outdated carries taken back out (OA-13): 1.2's declared reads,
