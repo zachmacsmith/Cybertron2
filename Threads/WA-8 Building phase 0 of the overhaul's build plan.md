@@ -25,13 +25,14 @@ started
 - under it: [[DA-12 The overhaul's code reaches main one step at a time|The overhaul's code reaches main one step at a time (DA-12)]] (live)
 - under it: [[OA-6 Trimming the codebase further|Trimming the codebase further (OA-6)]] (accepted)
 - under it: [[OA-9 Two further cuts for Zach's yes|Two further cuts for Zach's yes (OA-9)]] (accepted)
-- under it: [[OA-10 One behaviour-fix PR for leftovers 13, 14, 15 and 18|One behaviour-fix PR for leftovers 13, 14, 15 and 18 (OA-10)]] (open)
+- under it: [[OA-10 One behaviour-fix PR for leftovers 13, 14, 15 and 18|One behaviour-fix PR for leftovers 13, 14, 15 and 18 (OA-10)]] (closed)
 - under it: [[QA-30 How the overhaul's code reaches main|How the overhaul's code reaches main (QA-30)]] (closed)
 - under it: [[QA-31 The old prompt and the old learning path|The old prompt and the old learning path (QA-31)]] (closed)
 - under it: [[QA-32 Whether to rebuild the people of the peoples world w4 and the…|Whether to rebuild the people of the peoples world w4 and the… (QA-32)]] (open)
 - under it: [[QA-33 Whether simple crafts should start lower now every world learns by…|Whether simple crafts should start lower now every world learns by… (QA-33)]] (open)
 - under it: [[QA-34 Whether phase PRs still wait for Zach's look|Whether phase PRs still wait for Zach's look (QA-34)]] (closed)
 - under it: [[QA-44 How the 33 worlds without the wild layer|How the 33 worlds without the wild layer (QA-44)]] (open)
+- under it: [[WA-9 Behaviour fixes for leftovers 13 to 18|Behaviour fixes for leftovers 13 to 18 (WA-9)]] (active)
 
 
 ## Mentioned by
@@ -45,6 +46,7 @@ started
 - [[QA-34 Whether phase PRs still wait for Zach's look|Whether phase PRs still wait for Zach's look (QA-34)]]
 - [[QA-44 How the 33 worlds without the wild layer|How the 33 worlds without the wild layer (QA-44)]]
 - [[WA-6 Checks and CI for the overhaul|Checks and CI for the overhaul (WA-6)]]
+- [[WA-9 Behaviour fixes for leftovers 13 to 18|Behaviour fixes for leftovers 13 to 18 (WA-9)]]
 - [[WB-2 The replay safety net|The replay safety net (WB-2)]]
 - [[OA-6 Trimming the codebase further|Trimming the codebase further (OA-6)]]
 - [[OA-9 Two further cuts for Zach's yes|Two further cuts for Zach's yes (OA-9)]]

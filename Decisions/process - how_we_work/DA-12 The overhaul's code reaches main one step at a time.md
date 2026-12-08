@@ -29,6 +29,7 @@ conversation (8 Dec: "8 Dec: "You can merge" (answering [[QA-34 Whether phase PR
 - [[DA-9 The overhaul's code reaches main one step at a time|The overhaul's code reaches main one step at a time (DA-9)]]
 - [[QA-34 Whether phase PRs still wait for Zach's look|Whether phase PRs still wait for Zach's look (QA-34)]]
 - [[QA-35 Whether the architecture overhaul Zach opened on 24 Nov|Whether the architecture overhaul Zach opened on 24 Nov (QA-35)]]
+- [[WA-9 Behaviour fixes for leftovers 13 to 18|Behaviour fixes for leftovers 13 to 18 (WA-9)]]
 - [[WV-8 The lean generator rebuild, built|The lean generator rebuild, built (WV-8)]]
 - [[How the engine is built|How the engine is built]]
 - [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]

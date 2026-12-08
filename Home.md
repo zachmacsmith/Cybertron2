@@ -32,7 +32,7 @@
 - [[L-203 When W-111's gate-at-run|When W-111's gate-at-run (L-203)]]: closed by agent
 - [[L-3 (Closed 2 Nov|(Closed 2 Nov (L-3)]]: closed by agent
 
-## Active threads (30)
+## Active threads (31)
 
 **37.2**
 - [[W-29 Writing up the 10 Nov wild-region live run|Writing up the 10 Nov wild-region live run (W-29)]]  
@@ -77,6 +77,8 @@
   next: the plan (proposals/overhaul_build_plan.md) is out of date: rewrite it from spec/architecture/ and the…
 - [[WA-8 Building phase 0 of the overhaul's build plan|Building phase 0 of the overhaul's build plan (WA-8)]]  
   next: Trimming done (OA-9), 8 Dec: merged PR 34 (unused worlds), 36 (unused imports and locals), 43 and 51 (copies…
+- [[WA-9 Behaviour fixes for leftovers 13 to 18|Behaviour fixes for leftovers 13 to 18 (WA-9)]]  
+  next: Read each, fix on one branch, state how play and prompts change, PR, merge on green (DA-12)
 
 **bench**
 - [[W-201 Monocultural benchmark worlds|Monocultural benchmark worlds (W-201)]]  

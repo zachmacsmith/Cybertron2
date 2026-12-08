@@ -1,13 +1,13 @@
 ---
 id: OA-10
 kind: offer
-state: open
+state: closed
 updated: "2026-12-08"
 ---
 
 # One behaviour-fix PR for leftovers 13, 14, 15 and 18 (OA-10)
 
-*open · arch*
+*closed, by zach · arch*
 
 ## The offer
 
@@ -15,6 +15,8 @@ updated: "2026-12-08"
 **Default:** wait for Zach's go
 
 **Default applies on:** 2026-12-10
+
+**Zach's answer:** fix 13-18
 
 
 ## Linked
