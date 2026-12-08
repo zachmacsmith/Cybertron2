@@ -4,13 +4,14 @@ stage from the layers before it, and a layer may be edited and the stages after 
     land          the land: every field of physical.Land and its Grid (arrays and their facts), as make_land left it
     places        the sites and their land as parcels, roads, the other nodes, names; the people planned (their count and who
                   works); the land's fields the stage changed (laying out fields and woods changes cover, eco, band)
-    society       the world as assembled: the holdings following from each household's living, the wild layer's land summary, the
-                  checks (a refused world stops here)
+    holdings      the world as assembled: each household's living and the capital following from it (ground held, buildings,
+                  herds, stores), the wild layer's land summary, the checks (a refused world stops here; DV-13)
     people        the world's top-level parts the people stage set (agents, tree, history, ...)
-    livelihoods   the parts the livelihoods stage set (the fill, the holdings as the run gate's rounds left them) and the economy
+    work          the parts the work stage set: each person's knowledge of work, the keepers and the gear (DV-13), the ways, the
+                  holdings as the run gate's rounds left them, and the economy
 
 A stage reads only the layers before it: a build started at a stage is given those layers and nothing else, and the world it makes
-is the world a whole build makes (tests/test_cybertron2_layers.py). From `society` on, a layer holds the world's top-level parts the
+is the world a whole build makes (tests/test_cybertron2_layers.py). From `holdings` on, a layer holds the world's top-level parts the
 stage changed (`set`) or removed (`removed`); the world is those layers applied in order. Each layer also holds the report as the
 stage left it.
 
@@ -25,7 +26,7 @@ import json
 
 import numpy as np
 
-STAGES = ("land", "places", "society", "people", "livelihoods")
+STAGES = ("land", "places", "holdings", "people", "work")
 
 
 def _plain(x):
@@ -180,7 +181,7 @@ def read_places(layer: dict, reg):
 
 # ---------------------------------------------------------------------------------------------------------------- the world
 def world_layer(stage: str, before: dict, world: dict, report: dict, **more) -> dict:
-    """A layer from `society` on: the world's top-level parts the stage set or removed, against the world before it."""
+    """A layer from `holdings` on: the world's top-level parts the stage set or removed, against the world before it."""
     world = _plain(world)
     return {"stage": stage, "set": {k: copy.deepcopy(v) for k, v in world.items() if k not in before or not _same(before[k], v)},
             "removed": [k for k in before if k not in world], "report": _report(report), **more}

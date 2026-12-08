@@ -61,7 +61,7 @@ def test_an_edited_layer_is_what_the_stages_after_it_read(whole):
     places = copy.deepcopy(layers["places"])
     key = next(iter(places["carry"]["nodes"]))
     places["carry"]["nodes"][key]["name"] = "Edited"
-    w, _, r = W.generate(copy.deepcopy(s), people=True, start="society", before={**layers, "places": places})
+    w, _, r = W.generate(copy.deepcopy(s), people=True, start="holdings", before={**layers, "places": places})
     assert w["nodes"][key]["name"] == "Edited" and w0["nodes"][key]["name"] != "Edited"
 
 
@@ -76,14 +76,14 @@ def test_the_layers_are_written_into_a_built_world_and_read_back_checked(whole, 
     wid, d = WF.write(s, w0, c0, {**r0, "_layers": layers}, root=tmp_path)
     m = json.loads((d / "manifest.json").read_text())
     assert sorted(m["stages"]) == sorted(LY.STAGES) and (d / "stages" / "land.npz").exists()
-    back = WF.read_stages(d, upto="livelihoods")
+    back = WF.read_stages(d, upto="work")
     assert list(back) == list(LY.STAGES[:-1])
-    w, _, _ = W.generate(copy.deepcopy(s), people=True, start="livelihoods", before=back)
+    w, _, _ = W.generate(copy.deepcopy(s), people=True, start="work", before=back)
     assert WF.sha(w) == WF.sha(w0)
-    doc = json.loads((d / "stages" / "society.json").read_text())              # a layer changed in the store: refused
+    doc = json.loads((d / "stages" / "holdings.json").read_text())              # a layer changed in the store: refused
     doc["set"]["roads"] = []
-    (d / "stages" / "society.json").write_text(json.dumps(doc))
-    with pytest.raises(ValueError, match="society layer is not as built"):
+    (d / "stages" / "holdings.json").write_text(json.dumps(doc))
+    with pytest.raises(ValueError, match="holdings layer is not as built"):
         WF.read_stages(d, upto="people")
 
 
@@ -102,7 +102,7 @@ def test_the_command_line_builds_from_a_stage_of_a_stored_world(tmp_path, monkey
     edited.write_text(LY.dump(doc))
     assert CLI.main([str(p), "--out", str(tmp_path / "b.yaml"), "--people", "--from", wid, "--start", "people"]) == 0
     assert yaml.safe_load((tmp_path / "b.yaml").read_text())["generated"]["world"] == wid    # the same world: one directory
-    assert CLI.main([str(p), "--out", str(tmp_path / "c.yaml"), "--people", "--from", wid, "--start", "society",
+    assert CLI.main([str(p), "--out", str(tmp_path / "c.yaml"), "--people", "--from", wid, "--start", "holdings",
                      "--layer", f"places={edited}"]) == 0
     c = yaml.safe_load((tmp_path / "c.yaml").read_text())
     assert c["nodes"][key]["name"] == "Edited" and c["generated"]["world"] != wid
@@ -112,4 +112,4 @@ def test_the_command_line_builds_from_a_stage_of_a_stored_world(tmp_path, monkey
 
 def test_a_layer_part_whose_keys_are_not_text_is_refused():
     with pytest.raises(TypeError, match="not text"):
-        LY.dump({"stage": "society", "set": {"roads": [["a", "b", 1, {"stretches": {1: {}}}]]}})
+        LY.dump({"stage": "holdings", "set": {"roads": [["a", "b", 1, {"stretches": {1: {}}}]]}})

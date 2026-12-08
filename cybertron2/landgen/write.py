@@ -296,16 +296,16 @@ def _generate(spec: dict, path, people: bool, describe: bool, out_path, start: s
         made["places"] = LY.places_layer(made["land"], reg, pl, nodes, st.report)
     else:
         pl, nodes = LY.read_places(made["places"], reg)
-    if runs("society"):
+    if runs("holdings"):
         hold = make_holdings(st, reg, pl, nodes)
         world = assemble(st, reg, pl, nodes, hold)
         failed = check_world(st, reg, pl, world)
-        made["society"] = LY.world_layer("society", {}, world, st.report, failed=failed)
+        made["holdings"] = LY.world_layer("holdings", {}, world, st.report, failed=failed)
     else:
-        world, failed = LY.apply({}, made["society"]), list(made["society"].get("failed") or [])
+        world, failed = LY.apply({}, made["holdings"]), list(made["holdings"].get("failed") or [])
     if people and not failed:
         for name, run in (("people", lambda: make_people(st, pl, world)),
-                          ("livelihoods", lambda: (make_livelihoods(st, pl, world), check_economy(st, world)))):
+                          ("work", lambda: (make_work(st, pl, world), check_economy(st, world)))):
             if runs(name):
                 was = copy.deepcopy(world)
                 run()
@@ -529,7 +529,7 @@ def make_parcels(st: Setting, reg: Region, pl: Places) -> dict:
 def make_holdings(st: Setting, reg: Region, pl: Places, nodes: dict) -> Holdings:
     """Stage 4: each household's living, and its holdings following from it: ground held, capital, herds, stores (landgen/society.py;
     DV-6). The people are planned (plan_people), so the holdings are sized to their mouths and hands; the run gate's rounds may
-    write them again once the people are made (make_livelihoods). Each village's targets in the report."""
+    write them again once the people are made (make_work). Each village's targets in the report."""
     from cybertron2.landgen import society as SO
     seed, report, villages = st.seed, st.report, pl.villages
     vil = {s.key: list(s.lines) for s in villages}
@@ -620,9 +620,11 @@ def make_people(st: Setting, pl: Places, world: dict) -> None:
     _note(report, "people made", people=len(world.get("agents") or {}), households=len(made))
 
 
-def make_livelihoods(st: Setting, pl: Places, world: dict) -> None:
-    """Stage 7b: the people's livings filled (bands, experts, keepers, what each knows and holds) and the run gate; a living the
-    gate refuses for its land or inputs is barred and the holdings written again (landgen/society.py). The gate's verdict is a
+def make_work(st: Setting, pl: Places, world: dict) -> None:
+    """Stage 7b, work (DV-13): each person's knowledge of work, the keepers of the holdings and the gear each carries, solved
+    together (livelihoods.fill), then the run gate; a living the gate refuses for its land or inputs is barred and the holdings
+    written again (landgen/society.py). Then the ways each knows, and what the engine's load would add to what each knows (the
+    methods by the land, the craft known somewhere, the mason's walling), so the world file holds it. The gate's verdict is a
     design check, `run gate`."""
     from cybertron2.landgen import society as SO
     mills = {s.key for s in pl.villages if "mill site" in (s.pin.get("has") or [])}
@@ -630,12 +632,13 @@ def make_livelihoods(st: Setting, pl: Places, world: dict) -> None:
     world.clear()
     world.update(filled)
     _seed_ways(world, pl.villages, st.seed)                                 # who knows the hidden ways reads what they know
+    added = SO.known_at_load(world, st.settings)
     st.report["living"] = rep
     g = rep["gate"]
     st.report["checks"]["run gate"] = {"kind": "design", "ok": g["verdict"] == "pass", "detail": {"refuse": g["refuse"], "warn": g["warn"],
                                                                                               "text": g["refuse_text"]}}
-    _note(st.report, "livelihoods drawn", drew={k: v for k, v in rep["drew"].items()}, rounds=len(rep["rounds"]),
-          gaps=len(rep["gaps"]), gate=g["verdict"], refuse=g["refuse"])
+    _note(st.report, "work made", drew={k: v for k, v in rep["drew"].items()}, rounds=len(rep["rounds"]),
+          gaps=len(rep["gaps"]), gate=g["verdict"], refuse=g["refuse"], known_at_load=added)
 
 
 def check_economy(st: Setting, world: dict) -> None:

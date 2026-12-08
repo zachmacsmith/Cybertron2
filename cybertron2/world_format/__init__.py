@@ -7,7 +7,7 @@ proposals/world_as_built.md §2.2, §2.4, §2.6).
         statement.yaml    the statement as given, generate: block and all
         world.yaml        the world in the engine's format today, compiled from the layers; generated.world names its id
         land/cells.npz    the land whole, every cell field the generator made
-        stages/           one layer a stage (land, places, society, people, livelihoods: landgen/layers.py; DV-7): a build may
+        stages/           one layer a stage (land, places, holdings, people, work: landgen/layers.py; DV-7, DV-13): a build may
                           start at any stage from the layers before it (read_stages)
         report.json       the generator's report (checks, pins, targets, measures)
         creation.jsonl    how it came to be this world: the generator's events in order, then the attempt
@@ -33,7 +33,7 @@ from pathlib import Path
 import numpy as np
 import yaml
 
-FORMAT = 2                     # 2: the stages' layers (DV-7)
+FORMAT = 3                     # 2: the stages' layers (DV-7); 3: the society's stages named holdings and work (DV-13)
 ROOT = Path(__file__).resolve().parents[2]
 GENERATOR = ("cybertron2/landgen", "cybertron2/peoplegen", "cybertron2/wild", "cybertron2/world_format")
 # Settings of a run, not of the world (world_as_built.md §2.1): how long, which models, what they see and remember, bot policies, a

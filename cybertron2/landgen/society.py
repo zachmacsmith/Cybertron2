@@ -398,6 +398,25 @@ def by_land(world, settings) -> dict:
     return out
 
 
+def known_at_load(world, settings) -> dict:
+    """What the engine's load adds to what each person knows of work (DV-13: written in the work stage): the methods by the land
+    (`wild/methods.seed_by_land`), each craft known somewhere (`knowledge.seed_world`), the mason's walling (`knowledge.seed`),
+    read from a world built from this one and written into each person's `knows` at the level and skill the load gives, so the
+    load finds them there and adds nothing. Returns {technique: how many people} added."""
+    from cybertron2.engine.world import World
+    with contextlib.redirect_stdout(io.StringIO()):
+        built = World({**settings, **copy.deepcopy({k: v for k, v in world.items() if k != "_society"})})
+    added = {}
+    for n, a in sorted(world["agents"].items()):
+        kn = a.setdefault("knows", {})
+        for t, r in sorted((built.s["know"].get(n) or {}).items()):
+            if t in kn or (r or {}).get("level") not in G.LEVELS:
+                continue
+            kn[t] = {"level": r["level"], "skill": r["skill"]}
+            added[t] = added.get(t, 0) + 1
+    return dict(sorted(added.items()))
+
+
 def people_facts(world, rep) -> None:
     """What a person's living gives them beyond their crafts, from the fill (the people were written with no crafts): what they
     attend to (the tags of what they know, four at most), their trade in words, and a youth's aim to learn a craft another
