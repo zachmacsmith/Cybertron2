@@ -199,6 +199,7 @@ Measured on main at d2a08834 (8 Dec, after pull request 20) unless marked. Count
 | yield kinds | 35 kinds in 161 technique rows; `verbs._technique` dispatches in 23 branches, one sending 14 farming kinds to `farm.py`, and tests the kind 5 more times after | 22 branches, 21 kinds (24 Nov) |
 | `data.py` defines `MODIFIERS` twice | still | |
 | world shape (`WORLD_SCHEMA`) | 16 (nodes' positions, W4-1); c2viz's pull request 25 takes 17 | 15 |
+| world switches that pick a code path | two left: the climate's (`climate.on`, 8 sites) and written craft lines (`craft_lines.on`, 2 sites in `iface.py`) | |
 
 Since 8 Dec: the first prototype is gone (pull request 7); every world uses the core prompt and record learning (DA-10, pull request
 16); the old rule kinds are gone (pull request 19); the evening, tags and the beliefs view are always on (pull request 20). The

@@ -1638,3 +1638,13 @@ mechanisms):
    before is refused. Proposal: split the version into additive changes (a new optional field or table: older worlds still read)
    and breaking ones (a field renamed, removed or changed in meaning: refused), with the fingerprint guarding each.
 c2viz's PR #25 carries version 17 (the weir's three fields) as built; it would move to the slot if you take (1).
+
+### 8 Dec, arch → 37.4, 37.2, c2viz, critic: the architecture written as one current text (OA-8)
+
+Decided rules are now in `spec/architecture/` (principles, kernel, world_rules, society, minds, day, harness, satellites, checks),
+each citing its decision; the open design is in `proposals/architecture_overhaul.md` with one proposal per part. `target.md` is
+superseded. Nothing new is decided. For owners:
+- 37.4: DA-5 still conflicts with `spec/world/holding.md`'s clause on refusing members' trespass (CA-1); LA-3 looks fixed by WB-1.
+- 37.2: D2-244, W-70 and L-133 read as before the overhaul started; whether it replaces the postponement is QA-35.
+- c2viz: `satellites.md` cites DV-5, DV-6, DV-7 by reference only.
+- critic: `checks.md` is unchanged; QA-9 and QA-13 stay yours.
