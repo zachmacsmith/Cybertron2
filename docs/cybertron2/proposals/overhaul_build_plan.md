@@ -11,7 +11,7 @@ row each, with what they wait on.
 
 | Phase | What | Kind | Rests on | Can start |
 |---|---|---|---|---|
-| 0 | The safety net: bot runs replayed on every change, prompt snapshots, the checkpoint property test, CI | test code | DA-3, DA-4, DR-1; offers OA-1, OA-3 | now, on Zach's go |
+| 0 | The safety net: reference bot runs, an act tour, prompt snapshots, the checkpoint property test (CI is the critic's, WR-1) | test code | DA-3, DA-4, DR-1; offers OA-1, OA-3 | now, on Zach's go |
 | 1 | Clear the ground: remove the legacy paths DR-1 lets go | removal | DR-1 | after phase 0, with two choices of Zach's (one is Q-101) |
 | 2 | The joins: per-world context, act results, row files, the night as a list | structural | the parts of the target it builds (QA-1 is held) | after phase 1 |
 | 3 | Goods with identity | redesign | WA-1's proposal (discussion) | after phase 2 and Zach's answers |
@@ -44,7 +44,7 @@ Cutting code is an aim of every phase, measured as a result, never a target in l
   path it replaces.
 - **A deletion step, once the standard worlds are chosen (Q-101):** coverage over those worlds, with the act tour (0.1b), lists
   the code nothing reaches. Zach chooses what goes.
-- **A counter of unreached lines that may only fall,** added to 0.5's counters once that list exists.
+- **A counter of unreached lines that may only fall,** proposed to the critic's counters (WR-1) once that list exists.
 
 ## Phase 0: the safety net
 
@@ -68,18 +68,17 @@ fairly well, but most acts not at all. Step 0.1b closes that gap before phase 2 
 | 0.1b | **An act tour.** A scripted player that tries every registered act and technique in each reference world, wherever it can be done, so that refusals and results are recorded too. | Coverage of `verbs.py` rises well above 36%. The figure reached becomes the floor. | 1 to 1.5 |
 | 0.2 | **Prompt snapshots.** The system prompt, two turn prompts and the reply schema for three people per world, from those runs, saved as text files and compared in the same test. The schema is included because moving rows can reorder its lists, which a checkpoint compared by value would miss. | A change to one prompt line shows as a readable diff of that line. | 0.5 |
 | 0.3 | **The checkpoint property test.** A checkpoint plus the changes logged after it gives the next checkpoint. Water bodies are re-linked after loading (D2-229). | Passes on the three runs. Writes outside `apply` are named as known leaks (tags, `fuse_calls`), not hidden. | 1 |
-| 0.4 | **CI.** A job on pull requests that touch code: the records check, the three runs, the snapshots, the schema test, the interface check. A job that passes at once for pull requests with documents only. | Red on a pull request with the deliberate yield change; green on a documents-only pull request. | 1 |
-| 0.5 | **Counters, as a report.** Backward imports (5), imports inside functions (1,035), `here._w` outside `here.py` (73), tables defined twice, the module `random` outside an allowed list. | The numbers print in CI. None fails yet. | 0.5 to 1 |
 
-About 5.5 to 7 days. When it lands, offers OA-1 and OA-3 are done, and QA-9 is answered by what was built.
+About 4 to 5 days.
 
-**Zach's choices in phase 0:**
-1. **What the reference keeps.** The whole journal is 4.4 MB for four days of one world, too much to keep in git. Recommended:
-   keep a hash of each step's checkpoint, the prompts, and the final checkpoint in full, about a few hundred kB a world. A failure
-   then says which step went wrong but not which field; re-running the old commit shows the field.
-2. **Making CI a gate.** Required checks need branch protection, set in GitHub's settings by the repository's owner. Without
-   it, a pull request can still be merged red.
-3. **Whether the counters fail when they rise** after a week of reports (QA-13 holds which tools).
+**CI and the counters are the critic session's,** in its enforcement redesign (WR-1, `proposals/enforcement_redesign.md`, its
+pull request 1): one required check on pull requests, ruff, import layers, the counters as ratchets. They were in this plan as
+steps 0.4 and 0.5 and were dropped on 8 Dec at Zach's word ("can you not see the other session is building it"). This phase gives
+that CI what it runs: `python3 tests/reference_runs.py check` and the property test. OA-1 is done when this phase lands; OA-3 and QA-9 go with the critic's CI.
+
+**Zach's choice in phase 0, default taken:** what the reference keeps. The whole journal is 4.4 MB for four days of one world, too
+much for git; the reference keeps a hash of each step's state, the final state in full, and the prompt snapshots (832 kB for
+three worlds). A failure names the first step that changed and the fields that differ at the end.
 
 **Engineering defaults, stated so they can be overruled:**
 - **The reference compares checkpoints by value, and the journal is left alone.** Replay compares bytes, so moving rows can change
@@ -182,6 +181,8 @@ data.py, night.py, world.py, branch.py, and the legacy paths. Owners: 37.4 (kern
 - **8 Dec 2026: partly accepted, DA-8.** Zach: "yes do this. Please start the build" (answering OA-5, cutting code as an
   aim, and whether to start phase 0). Phase 0's choices were not answered; defaults taken: the reference keeps a hash per step,
   the prompts and the final checkpoint; the counters report and do not fail; branch protection is Zach's to set in GitHub.
+- **8 Dec 2026: CI and the counters dropped from this plan.** The critic session builds them (WR-1). Zach: "why are you designing
+  the CI? can you not see the other session is building it??" The plan had been written before its pull request was read.
 - **8 Dec 2026, revised after checking its own claims:**
   - **Coverage measured:** bot runs reach 36% of the acts, so step 0.1b (an act tour) was added.
   - **The old prompt is the default:** only 2 of 178 worlds set the core prompt. So phase 1's removal of it is tied to Q-101 and
