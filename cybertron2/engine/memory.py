@@ -153,11 +153,26 @@ def line(text, words=None) -> str:
     return " ".join(ws[: int(words or KEPT["words"])])
 
 
-def seed_line(w, name, text, source="seeded", fixed=False) -> None:
+def seed_line(w, name, text, source="seeded", fixed=False, tag=None) -> None:
     k = kept(w, name)
     t = line(text, kept_settings(w)["words"])
     if t and t not in [x["text"] for x in k["lines"]]:
-        k["lines"].append({"text": t, "source": source, "day": w.d, "fixed": bool(fixed)})
+        k["lines"].append({"text": t, "source": source, "day": w.d, "fixed": bool(fixed)} | ({"tag": tag} if tag else {}))
+
+
+def is_goal(x: dict) -> bool:
+    """A kept line that is the person's goal: tagged so by the world, or a fixed line in the goal's form (worlds before the tag)."""
+    return x.get("tag") == "goal" or (bool(x.get("fixed")) and str(x.get("text", "")).startswith("YOUR GOAL"))
+
+
+def inherit_goal(w, child, mother) -> None:
+    """A child born in the run is given its mother's goal, kept for good (D5-22): its people, line or world are its mother's. Before,
+    only the founders held a goal, and every youth born in a run came of age with none (Fallowmere, the Scattering, 28 Nov)."""
+    if mother not in w.s["mind"]:
+        return
+    mine = kept(w, child)["lines"]
+    goals = [x for x in kept(w, mother)["lines"] if is_goal(x) and x["text"] not in [y["text"] for y in mine]]
+    mine[:0] = [{"text": x["text"], "source": "you have always known", "day": w.d, "fixed": True, "tag": "goal"} for x in goals]
 
 
 def come_of_age(w, name, day=None) -> None:

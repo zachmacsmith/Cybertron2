@@ -173,6 +173,12 @@ def come_of_age(w, name) -> None:
         model = cast.get("youth") or "claude-haiku-5-5"
     model = (w.spec.get("household_models") or {}).get(hh) or inst.get("model") or model   # a world may give each household one
                                                                                 # model; a household founded in the run has its founder's
+    if w.spec.get("child_model") == "mother":                                   # a world of peoples, each one model (D5-23): a child is
+        mum = next((p for p in (w.s["people"][name].get("parents") or [])        # played by its mother's model, whatever house raised it
+                    if (w.s["people"].get(p) or {}).get("sex") == "f"), None)
+        mm = (w.s["people"].get(mum) or {}).get("model")
+        if mm not in (None, "", "bot"):
+            model = mm
     if w.spec.get("bots"):
         model = "bot"
     w.apply("set", w.place_of(("person", name)), ref=("person", name), field="model", value=model)

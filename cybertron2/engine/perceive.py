@@ -87,7 +87,8 @@ def seed_knowledge(w) -> None:
                 LY.learn_way(w, name, rid, wy["end"], "seeded")
         for x in ((w.spec.get("agents") or {}).get(name) or {}).get("kept") or []:   # one's own seeded lines
             MEM.seed_line(w, name, x if isinstance(x, str) else x.get("text"),
-                          (x.get("source") if isinstance(x, dict) else None) or "seeded", isinstance(x, dict) and x.get("fixed"))
+                          (x.get("source") if isinstance(x, dict) else None) or "seeded", isinstance(x, dict) and x.get("fixed"),
+                          x.get("tag") if isinstance(x, dict) else None)
         founder = any(isinstance(x, dict) and x.get("source") in ("family lore", "a holding", "a custom")
                       for x in ((w.spec.get("agents") or {}).get(name) or {}).get("kept") or [])
         if founder and a.get("stage") not in LF.MINOR:                         # a founder's seeded lines (D2-308): the places that
