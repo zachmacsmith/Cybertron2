@@ -282,9 +282,6 @@ def test_craft_lines_keep_their_working_hint_and_where_they_came_from():
     assert milk.startswith("milking (a cow in milk) (") and "from your upbringing" in milk
     assert KN.craft_line("hunting drive", "known", {}).startswith(KN.doing("hunting drive"))
     assert "Brook" in KN.craft_line("stalk", "capable", {"source": "taught by Hamon Brook"})
-    old = build("cybertron2/specs/nutrition/eelmouth_old.yaml")
-    sp = PR.system_prompt(Here(old, "Peter"), Mind(old, "Peter"))
-    assert "(from your upbringing; a rough idea" in sp
 
 
 def test_waiting_today_is_shown_each_morning_in_a_beliefs_world(eel, monkeypatch):
@@ -296,13 +293,6 @@ def test_waiting_today_is_shown_each_morning_in_a_beliefs_world(eel, monkeypatch
     m["view"] = m.pop("view_next")                                             # the morning's snapshot made current (perceive.py)
     later = VW.turn(Here(eel, "Nichola"), Mind(eel, "Nichola"), opening=False)
     assert "Waiting today: tend the Smokehouse (rule 1)." in later
-
-
-def test_the_old_prompt_shows_one_grammar_for_rules():
-    old = build("cybertron2/specs/nutrition/eelmouth_old.yaml")
-    sp = PR.system_prompt(Here(old, "Peter"), Mind(old, "Peter"))
-    assert '"rules": [...]' in sp or "Standing rules go in" in sp
-    assert "\n- rule {" not in sp and "hold back | first | eat | move | tend | chore | drop" not in sp
 
 
 # ---------------------------------------------------------------------- a technique's fields apart (D2-356)
@@ -325,9 +315,6 @@ def test_a_techniques_name_needs_hints_and_world_are_fields_rendered_together(w0
     for t, d in TECHNIQUES.items():                                           # the world's words never in the interface (D5-2)
         if d.get("world"):
             assert d["world"] not in section(sp), t
-    old = build("cybertron2/specs/nutrition/eelmouth_old.yaml")               # the old prompt keeps them, from the fields
-    sp_old = PR.system_prompt(Here(old, "Peter"), Mind(old, "Peter"))
-    assert "making a gill net (netting twine, with sinkers) (known" in sp_old
     from cybertron2.engine import knowledge as K2
     card = K2.card(Here(w0b, "Osric"), Mind(w0b, "Osric"), "mine")            # a card in the interface: aware, the name only
     assert card.startswith(f"{KN.label('mine')}: you know of it")

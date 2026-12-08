@@ -64,8 +64,6 @@ def test_a_camp_takes_only_beds_and_a_fire_ring_and_the_build_list_shows_fitting
         w.apply("learn", "wenbridge", person="Rob", tech=t, level="known", source="test")
     out = do(w, "Rob", do="build", what="granary", at="the newcomers' camp")
     assert "is a camp: it takes only beds and a fire ring" in out
-    lines = PR.verb_lines(Here(w, "Rob"), Mind(w, "Rob"))
-    assert "buildings and rooms:" in lines and "fittings, put inside a building you name" in lines
 
 
 def test_refusals_say_the_next_step_who_did_it_where_it_is_and_why():

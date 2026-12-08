@@ -42,21 +42,9 @@ VIEW_CLAUSE = " What you cannot see, you know as you last saw it."
 from cybertron2.engine.book import GRAMMAR  # noqa: E402
 
 CLOSING = "Decide what to do. Reply with JSON only."               # u9 §1.4; steering F4 (was "Plan your day.")
-OLD_CLOSING = "Plan your day. Reply with JSON only."
 EVENING_WHY = "\"why\": what you make of the day and what you mean to do."      # steering F3 (the old line named tomorrow)
 EVENING_STANDS = "What you set stands: a door stays as you left it, and you sleep at home unless you say otherwise."   # steering F8
 MEMORY_APPEND = "what you want to remember of them"                 # steering §4 (was a content list steering toward ledgers)
-
-
-def on(w) -> bool:
-    """A world (or a Here, through its settings: D4-35) with `prompt: core`."""
-    if hasattr(w, "setting"):
-        return str(w.setting("prompt") or "old") == "core"
-    return str(((getattr(w, "spec", None) or {}).get("prompt")) or "old") == "core"
-
-
-def closing(w) -> str:
-    return CLOSING if on(w) else OLD_CLOSING
 
 
 def core_lines(spec) -> list:

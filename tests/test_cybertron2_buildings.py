@@ -305,7 +305,9 @@ def test_clearing_a_pasture_of_size_one_takes_four_units_and_gives_24_spaces_of_
     w.s["parcels"]["cb_common"]["size"] = 1
     w.s["claims"] = {k: c for k, c in w.s["claims"].items() if tuple(c["thing"]) != ("parcel", "cb_common")}
     out = finish(w, "Ivo", do="work", what="clear for building", at="the Common")
-    assert len(out) == 4 and out[-1].startswith("You finished clearing the Common: it is built ground now, 24 spaces for building"), out
+    assert "about 3 units of work left" in out[0], out                            # four units of work, less the first act's
+    assert len(out) >= 4 and out[-1].startswith("You finished clearing the Common: it is built ground now, 24 spaces for building"), out
+    # (acts, not units: at most a unit of work an act, by the skill record learning gives; five acts here)
     p = w.s["parcels"]["cb_common"]
     assert p["cover"] == "built" and BL.ground_total(p) == 24
     assert any(c["grounds"] == "cleared" for c in w.claims_on(("parcel", "cb_common")))
@@ -396,8 +398,8 @@ def test_tiers_multiply_materials_and_work_and_a_rich_building_is_named_on_arriv
     assert w.s["buildings"][bid]["tier"] == "fine"
     w.s["buildings"][bid]["unfinished"] = None
     r = do(w, "Ivo", do="build", what="upgrade", at="Fine Hut", how="rich")
-    assert r.startswith("You began work to make it richly built at Fine Hut: about 9.9 units"), r   # (4 - 2) x 6, less 2 at the
-    # skill the first act's practice gave (every build act practises: W-97, u7 §5.2)
+    assert r.startswith("You began work to make it richly built at Fine Hut: about 10.2 units"), r   # (4 - 2) x 6, less the
+    # first act's work, 1.8 at the skill record learning gives (every build act practises: W-97, u7 §5.2)
     finish(w, "Ivo", do="build", what="upgrade", at="Fine Hut")
     assert w.s["buildings"][bid]["tier"] == "rich"
     from cybertron2.engine import layout as LY

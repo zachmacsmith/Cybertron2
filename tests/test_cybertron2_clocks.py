@@ -5,7 +5,7 @@ from cybertron2.engine import clocks as CK, data as D
 
 RATE_NAMES = ("spoil", "r", "grow", "regrow", "rot", "shed", "births", "p", "cold", "rate", "fallow", "window", "nights", "gale",
               "grass_r", "stray", "in_milk_share", "dung", "survive", "abs", "share", "life", "wear", "starve_nights", "hungry_milk", "years", "work_food",
-              "guard_food", "over_food", "fade_rate", "fade_after")
+              "guard_food", "over_food", "fade_rate")
 
 
 def _walk(o, path):

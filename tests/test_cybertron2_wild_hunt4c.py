@@ -153,18 +153,17 @@ def test_ten_days_teaching_bring_a_youth_near_the_teacher_with_no_level_cap(gene
     assert w.s["know"]["H1"]["stalk"]["level"] == "known" and w.s["know"]["H2"]["stalk"]["level"] == "capable"
 
 
-def test_a_craft_off_the_hunts_curve_teaches_as_before_in_one_day(generated):  # noqa: F811
-    w, _, wood = _hunters(generated, n=2, knows=("plough",))
-    assert not KN.hard("plough")
+def test_a_craft_off_the_hunts_curve_is_taught_by_the_lesson(generated):  # noqa: F811
+    w, _, wood = _hunters(generated, n=2, knows=("plough",))                   # record learning's lesson for every craft off the
+    assert not KN.hard("plough")                                                # hunt's curve (u9 §4.6; DA-10: the one learning)
     w.s["know"]["H0"]["plough"].update(level="known", skill=2.0)
     w.s["know"]["H1"].pop("plough", None)
     out = _teach_day(w, "H0", "H1", "plough")
     r = w.s["know"]["H1"]["plough"]
-    share = float(w.p["teach"]["skill_share"])
-    assert share == 0.3 and r["level"] == "capable" and math.isclose(r["skill"], round(0.6 + share * (2.0 - 0.6), 3))
-    assert any("(aware -> capable)" in x for x in out["H1"])
-    out = _teach_day(w, "H0", "H1", "plough")                                                      # one jump, then refused
-    assert any("nothing more to teach you" in x for x in out["H1"]) and math.isclose(r["skill"], round(0.6 + share * 1.4, 3))
+    first = r["skill"]
+    assert r["level"] == "capable" and 0.6 < first < 2.0 and any("(aware -> capable)" in x for x in out["H1"])
+    out = _teach_day(w, "H0", "H1", "plough")                                   # the second session: further, never past the teacher
+    assert r["level"] == "known" and first < r["skill"] <= 2.0 and any("(capable -> known)" in x for x in out["H1"])
 
 
 def test_teaching_is_refused_only_when_nothing_is_left_to_give(generated):  # noqa: F811

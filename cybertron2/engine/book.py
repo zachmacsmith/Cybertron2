@@ -552,12 +552,10 @@ def _act_field(here, act, a):
     from cybertron2.engine.world import Refused
     if not isinstance(act, dict) or not act.get("do"):
         raise Refused(f"could not read \"act\": an act is {{\"do\": a craft or an act, ...}} as in \"actions\"; you wrote {_wrote(a)}")
-    x = act
-    if SH.on(here):
-        try:
-            x = SH.normalize(here, here.mind(), act)
-        except Refused as e:
-            raise Refused(f"could not read \"act\": {e}; you wrote {_wrote(a)}")
+    try:
+        x = SH.normalize(here, here.mind(), act)
+    except Refused as e:
+        raise Refused(f"could not read \"act\": {e}; you wrote {_wrote(a)}")
     v = str(x.get("do") or "").strip().lower()
     if v not in V.VERB:
         raise Refused(f"could not read \"act\": {act.get('do')!r} is no act; you wrote {_wrote(a)}")
