@@ -1,0 +1,18 @@
+# Leftovers from past builds: a running record (arch, from 8 Dec 2026)
+
+Zach (8 Dec): "Keep a running record of any issues or weird things leftover from past builds as we go." Each entry: what was
+found, where, what was done (fixed, in which pull request, or left, and why). Newest at the bottom. Entries that need a decision
+also get an ask or a deferral in the records; this file is the log.
+
+| # | Found | Where | What it is | Done |
+|---|---|---|---|---|
+| 1 | 8 Dec | `view.py` `_now`; `prompt.turn_prompt` | The live morning message (the beliefs view) never had the line for being worn out from yesterday's pushing on (D4-108). Only the old message had it, so once every world used the view, nobody was told. | Line moved into view's "Now" section; the old message removed (PR 31, phase 1.6) |
+| 2 | 8 Dec | `farm.py` herd choice | In a tagged world a herd's name carries its tag ("the Millbrook cattle (H1)"). Naming another's herd without the tag was refused, though the refusal told the agent to name the herd. True in every tagged world since tags came in. | Fixed: the name with or without its tag, a given name, or the base name (PR 20, phase 1.5) |
+| 3 | 8 Dec | `engine/livelihoods.py`; records W-70, L-133, `proposals/livelihood_archetypes.md` | Livelihoods as data were built on 23 Nov, but the archetypes proposal still says "nothing built", W-70 says "queued" and L-133 still waits on it. So the feature-package postponement (D2-244) looked live when its condition was met. | Left: those records are 37.4's and 37.2's. Raised as QA-35; owners to update |
+| 4 | 8 Dec | `docs/cybertron2/DECISIONS.md`, `OPEN.md` on main | The rendered views fell out of step with their items (two merges each wrote the views). `records render` then "took in hand edits" from the stale views and would have reverted items (DA-9's replaced note, OV-12's closing). `test_records` failed on every pull request. | Views rebuilt from items (PR 27). The render's take-in step trusting a stale view is a tool fault; not fixed |
+| 5 | 8 Dec | `tools/records.py` | `land` said "already on main, nothing to add" for a commit whose content was not on main (it seems to match by subject or replay id); `decide --series A` made the id `A-1`, not `DA-n`. | Worked round (pull request opened by hand; decision redone without `--series`). Not fixed |
+| 6 | 8 Dec | `docs/review/41_architecture/target.md` | 1,773 lines of dated sections, "draft 1", never rewritten; later sections override earlier ones. The build plan written from it lost §15's split into parts with a one-way import rule. | Being rewritten as spec records and proposals by a subagent (OA-8) |
+| 7 | 8 Dec | `roads.py:200`, `:207`; `data.py:46`, `:508` | The wild food fallback: the generic "wild food" good of the forage from before the wild layer. Road gathering creates it in every world, wild layer or not. | Next on the trimming list (OA-9) |
+| 8 | 8 Dec | engine, coverage of the suite and six bot worlds | Of about 1,230 engine lines no test or bot run reaches, about 60 were dead. The rest is reached only by live model runs (trading, the viewer, parts of run and verbs) or registered by decorators (the road choices): untested, not dead. | Twelve dead functions removed (PR 31) |
+| 9 | 8 Dec | `tests/test_cybertron2_view.py`, `test_cybertron2_journal.py`, `test_cybertron2_play.py` | Tests pinned valley_s5's lack of an evening (one talk wave, no evening requests, what one worked shown next morning). | Updated with 1.5 (PR 20) |
+| 10 | 8 Dec | `run.py` `settings_line` | The start warning listed `view`, `evening` and `tags` as standard settings a world might lack. | Removed with the switches (PR 20) |
