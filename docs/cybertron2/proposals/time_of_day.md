@@ -2,7 +2,7 @@
 
 **Status:** discussion, exploration (8 Dec 2026). Nothing decided, nothing built.
 
-**Owner:** arch (thread WA-2, under the architecture overhaul W-112). The timed-action features that would build on it are 37.2's
+**Owner:** arch (thread WA-2, beside the architecture overhaul W-112 and bearing on it: the overhaul's contracts leave room for it, listed in architecture_overhaul.md). The timed-action features that would build on it are 37.2's
 with 37.4 (timed actions W-94, benched; one system for night and dawn acts L-102). The kernel and the work step are 37.4's, named
 on any merge (DA-4).
 
@@ -115,6 +115,9 @@ timed acts of conflict/fuse_events.md and the road. Code: run.py's work step, th
   etc". Asks QA-20 and QA-21.
 - **8 Dec 2026:** moved into this file, with its own sub-thread WA-2 under W-112, after Zach asked that the work be recorded as
   sub-threads with the proper tooling rather than as sections of one long note. Nothing in the substance changed.
+
+- **8 Dec 2026:** moved beside the overhaul rather than under it, at Zach's view that it is "next to it, but kinda its own
+  thing". The core mechanisms it depends on are listed in architecture_overhaul.md, "What the overhaul leaves room for".
 
 ## Sources
 

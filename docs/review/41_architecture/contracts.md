@@ -69,6 +69,8 @@ check.
 
 ## 3. Require each when its registry is built (two or more implementations exist today, as branches)
 
+*8 Dec: what each contract must leave room for, for features beside the overhaul (time within a day, reacting within the day), is listed in proposals/architecture_overhaul.md, "What the overhaul leaves room for".*
+
 | Contract | Its form | Today | Its conformance test |
 |---|---|---|---|
 | **Act handler** (yield kind) | `handler(ctx) -> ActResult{ok, code, text, data}`; `ctx` holds the person's view, the row, the site and the arguments | 22 branches of `verbs._technique`; acts return a sentence, read by `startswith` in 18 places | each kind run on a fixture world: writes only through `apply`; draws keyed; `code` from a registered list of refusal codes |

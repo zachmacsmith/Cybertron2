@@ -2,7 +2,7 @@
 
 **Status:** discussion, exploration (8 Dec 2026). Nothing decided, nothing built.
 
-**Owner:** arch (thread WA-3, under the architecture overhaul W-112). Fuse events are 37.4's (conflict/fuse_events.md). Hunts,
+**Owner:** arch (thread WA-3, beside the architecture overhaul W-112 and bearing on it: the overhaul's contracts leave room for it, listed in architecture_overhaul.md). Fuse events are 37.4's (conflict/fuse_events.md). Hunts,
 herding and timed acts are 37.2's (W-94, L-158, L-166). This proposal gives the seam and leaves those features to their owners.
 
 **Thread:** WA-3. It waits on the timeline (proposals/time_of_day.md, WA-2). Moved here on 8 Dec from target.md §23 and §23b,
@@ -177,6 +177,9 @@ message and the day so far), core/round.md (wake steps), and the hunt and timed 
   how an attack, a meeting, a lookout and a hunt would work. Also corrected: book rules do not interrupt a plan today. Ask QA-23.
 - **8 Dec 2026:** moved into this file, with its own sub-thread WA-3, after Zach asked that the work be recorded as sub-threads
   with the proper tooling. Added the day so far, at his point that the woken should be told what they have already done that day.
+
+- **8 Dec 2026:** moved beside the overhaul rather than under it, at Zach's view that it is "next to it, but kinda its own
+  thing". The core mechanisms it depends on are listed in architecture_overhaul.md, "What the overhaul leaves room for".
 
 ## Sources
 

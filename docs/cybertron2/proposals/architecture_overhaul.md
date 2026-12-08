@@ -90,6 +90,26 @@ Several of these are feature_packages.md's object model (records, layers, popula
    wave's end with its findings recorded.
 6. **How it meets W-111:** experiments on the tag; the overhaul after it; fixes to the tag merged forward.
 
+### What the overhaul leaves room for: features beside it (8 Dec)
+
+Some threads are not part of the overhaul, but depend on core mechanisms the overhaul designs. Zach, 8 Dec: "something next to
+it, but kinda its own thing, where we should keep it in mind when building the relevant parts of the restructure but mainly for
+designing the core mechanisms that it depends on". The overhaul does not build them. When it builds or freezes a contract they
+depend on, it checks the contract against what they need, and writes in the contract's entry what it leaves room for and for
+whom. A contract that rules one of them out says so, and Zach is asked.
+
+| Contract (contracts.md) | What to leave room for | For |
+|---|---|---|
+| **The journal's format** (solidify now) | an event's time within the day: a field that may be empty, meaning "that day" | time within a day (WA-2) |
+| **Act handler** (`ctx` in, `ActResult` out) | the time budget in `ctx` (the start and the units available); the units spent in the result; a result that stops part-way at a unit boundary or an encounter, with state to resume or end | WA-2; reacting within the day (WA-3): the resumable act, such as a hunt's encounter |
+| **Phase** (`phase(day)`, one hand-ordered list) | steps at a time inside the day: the work step as slots on the timeline, with a wake step able to run between two slots | WA-2, WA-3 |
+| **Player** (prompt in, reply out) | one call form for every continuation (morning, talk, evening, urgent, wake): a situation, the day so far, a menu from the one schema | WA-3 |
+| **Sign row and its delivery** | delivery at a time, not only at evening: the "day so far" block is the same delivery | WA-3; noticing within the day (L-176) |
+| **Row schema** | the fuse kinds as one registry of situations in the general row form, not a side table | WA-3 |
+| **Calendar reads** | new code reads the season and daylight through a per-place query | WA-2 (QA-21) |
+
+WA-2 and WA-3 stand beside W-112 and bear on it (`bears_on`), rather than sitting under it.
+
 ## Why
 
 Every week of content on the current shape adds parallel systems that the next pass must remove, and each break hides acts or
@@ -353,6 +373,10 @@ The whole engine; `feature_packages.md` (to be revised or replaced by this); `sp
 
   WA-4 to WA-6 get their own proposal files at the target's rewrite. Their content is in target.md §15 to §18f until then. The
   core asks stay on W-112.
+- **8 Dec (features beside the overhaul):** at Zach's view that the within-day work is "next to it, but kinda its own thing",
+  WA-2 and WA-3 were moved from under W-112 to stand beside it (`bears_on` W-112). The proposal gained a section, "What the
+  overhaul leaves room for": seven contracts, and what each must not rule out. It turns "keep it in mind" into a check made when
+  each contract is built.
 
 ## Sources
 
