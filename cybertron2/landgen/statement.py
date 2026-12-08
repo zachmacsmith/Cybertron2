@@ -14,7 +14,8 @@ from __future__ import annotations
 
 from cybertron2.landgen import physical as P, vocab as V
 
-GENERATE_OWN = {"seed", "places", "features", "configuration_params", "roads", "require", "warn_only", "allow", "coast_side"}
+GENERATE_OWN = {"seed", "places", "features", "configuration_params", "roads", "require", "warn_only", "allow", "coast_side", "minds"}
+CUSTOM = {"text", "households", "nodes", "fixed"}                            # a custom, as the engine reads it (perceive.seed_knowledge)
 PLACE = {"at", "within", "terrain", "on", "lake_km2", "resources", "soil", "land", "is", "has", "kind", "days_out", "households",
          "room", "vacant", "mix", "cells", "fish", "food_share", "heat_share", "short_of", "plenty_of", "livelihoods",
          "wet", "dry", "sheltered", "exposed", "remote", "at a crossroads"}
@@ -50,6 +51,7 @@ def check(spec: dict) -> list[str]:
     out = []
     known = set(V.DEFAULTS) | GENERATE_OWN
     out += [f"generate.{k}: not a setting the generator reads" for k in gen if str(k) not in known]
+    out += _minds(spec, gen.get("minds"))
     conf = gen.get("configuration")
     if conf is not None and conf not in V.CONFIGS:
         out.append(f"generate.configuration: {conf!r} is not a named configuration ({', '.join(sorted(V.CONFIGS))})")
@@ -84,6 +86,35 @@ def check(spec: dict) -> list[str]:
             bad = [x for x in vals if x is not None and str(x) not in allowed]
             if bad:
                 out.append(f"generate.places.{name}.{k}: {', '.join(map(repr, bad))} not understood ({', '.join(sorted(allowed))})")
+    return out
+
+
+def _minds(spec: dict, m) -> list[str]:
+    """The minds stage's words (DV-15): `lines` and `ways` on or off, `lore` on, off or a lore line off, `customs` a list. A
+    generated world's customs and lore are said here, never beside the generate: block, where the load would add them again."""
+    from cybertron2.engine.lore import LORE
+    from cybertron2.landgen.write import MINDS
+    out = [f"{k}: a generated world's {k} are said under generate.minds.{k} (DV-15)" for k in ("customs", "lore") if k in spec]
+    if m is None:
+        return out
+    if not isinstance(m, dict):
+        return out + [f"generate.minds: a mapping, not {type(m).__name__}"]
+    out += [f"generate.minds.{k}: not a word the minds stage reads ({', '.join(sorted(MINDS))})" for k in m if str(k) not in MINDS]
+    out += [f"generate.minds.{k}: true or false" for k in ("lines", "ways") if k in m and not isinstance(m[k], bool)]
+    lore = m.get("lore", True)
+    if isinstance(lore, dict):
+        out += [f"generate.minds.lore.{k}: not a lore line ({', '.join(sorted(LORE))})" for k in lore if k not in LORE]
+        out += [f"generate.minds.lore.{k}: false to turn it off" for k, v in lore.items() if v is not False]
+    elif not isinstance(lore, bool):
+        out.append("generate.minds.lore: true, false, or {a lore line: false}")
+    customs = m.get("customs", [])
+    if not isinstance(customs, list):
+        return out + ["generate.minds.customs: a list of customs"]
+    for i, c in enumerate(customs):
+        if not isinstance(c, dict) or not str(c.get("text") or "").strip():
+            out.append(f"generate.minds.customs[{i}]: a mapping with its text")
+            continue
+        out += [f"generate.minds.customs[{i}].{k}: not a word of a custom ({', '.join(sorted(CUSTOM))})" for k in c if str(k) not in CUSTOM]
     return out
 
 

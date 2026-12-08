@@ -417,6 +417,32 @@ def known_at_load(world, settings) -> dict:
     return dict(sorted(added.items()))
 
 
+def customs_and_lore(world, settings, customs, lore) -> dict:
+    """The minds stage's customs and family lore (DV-15), written into each person's kept lines by the engine's own rules (a custom
+    to those of its households or places, `perceive.seed_knowledge`; the lore to those who hold a field, `lore.seed`), read from
+    a world built from this one with them, before the person's other lines as the load puts them. Each is tagged (`custom`,
+    `lore`), so the gate keeps them outside the seeded lines' cap as before; the world then says `lore: false`, so the load adds
+    none. Returns how many lines of each were written."""
+    from cybertron2.engine import memory as MEM
+    from cybertron2.engine.world import World
+    spec = {**settings, **copy.deepcopy({k: v for k, v in world.items() if k != "_society"}), "customs": list(customs or []),
+            "lore": lore}
+    with contextlib.redirect_stdout(io.StringIO()):
+        built = World(spec)
+    tags = {"a custom": "custom", "family lore": "lore"}
+    out = {"customs": 0, "lore": 0}
+    for n, a in sorted(world["agents"].items()):
+        own = {x if isinstance(x, str) else x.get("text") for x in a.get("kept") or []}
+        new = [{"text": x["text"], "source": x["source"], "fixed": bool(x.get("fixed")), "tag": tags[x["source"]]}
+               for x in MEM.kept(built, n)["lines"] if x["source"] in tags and x["text"] not in own]
+        if new:
+            a["kept"] = new + list(a.get("kept") or [])
+            for x in new:
+                out["customs" if x["tag"] == "custom" else "lore"] += 1
+    world["lore"] = False
+    return out
+
+
 def people_facts(world, rep) -> None:
     """What a person's living gives them beyond their crafts, from the fill (the people were written with no crafts): what they
     attend to (the tags of what they know, four at most), their trade in words, and a youth's aim to learn a craft another

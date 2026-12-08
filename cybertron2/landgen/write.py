@@ -639,21 +639,31 @@ def make_work(st: Setting, pl: Places, world: dict) -> None:
 
 
 def make_minds(st: Setting, pl: Places, world: dict) -> None:
-    """Stage 7c, minds (DV-14): what each person knows of the world, written once the world they know is made: the founders'
-    seeded lines (founders.py, from the work stage's fill), the hidden ways and wild places known (read from what each knows of
-    work). Then the run gate on the whole (its seeded-line checks among it), a design check, `run gate`."""
+    """Stage 7c, minds (DV-14): what each person knows of the world, written once the world they know is made, by the stage's own
+    words (`generate.minds`, DV-15; an experiment arm varies them and is built from the layers before this stage): the founders'
+    seeded lines (`lines`; founders.py, from the work stage's fill), the hidden ways and wild places known (`ways`; read from
+    what each knows of work), the customs and the family lore (`customs`, `lore`: written into each person's kept lines, the
+    load told to add none). Then the run gate on the whole (its seeded-line checks among it), a design check, `run gate`."""
     from cybertron2.engine import founders as FD
     from cybertron2.landgen import society as SO
+    m = {**MINDS, **(st.gen.get("minds") or {})}
     fill = (st.report.get("living") or {}).get("fill") or {}
+    if not m["lines"]:                                                     # the world records it as the engine and the gate read it:
+        world.setdefault("skills", {})["depth"] = "none"                    # no seeded lines (D2-331's comparison arm)
     lines = FD.seed_world(world, {"households": fill.get("households") or {}}, (world.get("generated") or {}).get("seed", 0))
-    _seed_ways(world, pl.villages, st.seed)                                 # who knows the hidden ways reads what they know
+    if m["ways"]:
+        _seed_ways(world, pl.villages, st.seed)                             # who knows the hidden ways reads what they know
+    kept = SO.customs_and_lore(world, st.settings, m["customs"], m["lore"])
     g = SO.gate(world, st.settings)
     g = {k: v for k, v in g.items() if k != "raw"}
     st.report["living"]["gate"] = g
     st.report["checks"]["run gate"] = {"kind": "design", "ok": g["verdict"] == "pass", "detail": {"refuse": g["refuse"], "warn": g["warn"],
                                                                                               "text": g["refuse_text"]}}
-    _note(st.report, "minds made", seeded_lines=sum(x["seeded"] for x in lines.values()),
+    _note(st.report, "minds made", seeded_lines=sum(x["seeded"] for x in lines.values()) if m["lines"] else 0, **kept,
           ways=sum(len(a.get("ways") or []) for a in world["agents"].values()), gate=g["verdict"], refuse=g["refuse"])
+
+
+MINDS = {"lines": True, "ways": True, "lore": True, "customs": []}   # the minds stage's words and their defaults (DV-15)
 
 
 def check_economy(st: Setting, world: dict) -> None:

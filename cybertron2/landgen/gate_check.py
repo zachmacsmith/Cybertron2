@@ -101,11 +101,12 @@ def people_checks(world: dict) -> list:
         if not a.get("household") or a.get("stage") not in ("youth", "adult", "elder", "child"):
             continue
         kept = kept_of(n)
-        if lines_on and kept:
-            made = [x for x in kept if not pinned(x)]                         # lines put in by hand, pinned and tagged, are
+        own = [x for x in kept if x.get("tag") not in ("custom", "lore")]   # customs and lore, written by the minds stage (DV-15),
+        if lines_on and own:                                                  # are outside the founders' cap and length, as at load
+            made = [x for x in own if not pinned(x)]                          # lines put in by hand, pinned and tagged, are
             if len(made) > 20:                                                # outside the cap (D5-19, Zach 28 Nov)
-                _f(out, "P5", "refuse", f"{n}: {len(made)} seeded lines, over the cap of 20 (and {len(kept) - len(made)} pinned)", n)
-            for x in kept:
+                _f(out, "P5", "refuse", f"{n}: {len(made)} seeded lines, over the cap of 20 (and {len(own) - len(made)} pinned)", n)
+            for x in own:
                 if pinned(x):                                                  # a pinned, tagged line: put in on purpose (D5-3)
                     continue
                 if len(str(x.get("text")).split()) > 40:
@@ -115,7 +116,7 @@ def people_checks(world: dict) -> list:
                 continue
             if PRICE.search(str(x.get("text") or "")):
                 _f(out, "P20", "refuse", f"{n}: a seeded line names a price, a score or a grade: {str(x.get('text'))[:80]}", n)
-        if a.get("role") == "head" and lines_on and kept:                      # P14 (D2-279): the head's management lines
+        if a.get("role") == "head" and lines_on and own:                       # P14 (D2-279): the head's management lines
             texts = " ".join(str(x.get("text")) for x in kept)
             if "Our store at" not in texts or "go first or go off" not in texts or "whoever heads it after me" not in texts:
                 _f(out, "P14", "refuse", f"{n}: a head without HH1, HH3 and HH7", n)

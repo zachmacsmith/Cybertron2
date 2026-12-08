@@ -113,3 +113,32 @@ def test_the_command_line_builds_from_a_stage_of_a_stored_world(tmp_path, monkey
 def test_a_layer_part_whose_keys_are_not_text_is_refused():
     with pytest.raises(TypeError, match="not text"):
         LY.dump({"stage": "holdings", "set": {"roads": [["a", "b", 1, {"stretches": {1: {}}}]]}})
+
+
+def test_an_arm_varies_the_minds_stage_and_shares_every_layer_before_it(whole):
+    """DV-15: an experiment arm says other minds words (no founders' lines, no lore, a custom of its own) and is built from the
+    layers before minds, unchanged: only what people know of the world differs."""
+    s, w0, c0, r0, layers = whole
+    arm = copy.deepcopy(s)
+    hh = sorted({a["household"] for a in w0["agents"].values()})[0]
+    custom = "In our house the eldest speaks first at the hearth."
+    arm["generate"]["minds"] = {"lines": False, "lore": False, "customs": [{"text": custom, "households": [hh]}]}
+    before = {k: layers[k] for k in LY.STAGES[: LY.STAGES.index("minds")]}
+    w, _, r = W.generate(arm, people=True, start="minds", before=before)
+    assert w["skills"]["depth"] == "none" and w["lore"] is False
+    for n, a in w["agents"].items():
+        kept = a.get("kept") or []
+        assert all(x.get("tag") == "custom" for x in kept), n
+        assert ([x["text"] for x in kept] == [custom]) == (hh in (a["household"], a.get("born_line"))), n
+    assert any(a.get("kept") for a in w0["agents"].values())                  # the whole build had seeded lines
+    strip = lambda x: {k: v for k, v in x.items() if k not in ("kept", "ways", "skills", "lore")}   # noqa: E731
+    assert WF.sha({n: strip(a) for n, a in w["agents"].items()}) == WF.sha({n: strip(a) for n, a in w0["agents"].items()})
+
+
+def test_the_minds_words_are_checked():
+    from cybertron2.landgen import statement as ST
+    bad = ST.check({"generate": {"minds": {"lines": "no", "lore": {"no such line": False}, "customs": [{"text": "x", "who": 1}],
+                                           "places": 1}}, "lore": False})
+    assert len(bad) == 5 and all("minds" in f or "lore:" in f for f in bad)
+    assert ST.check({"generate": {"minds": {"lines": False, "ways": True, "lore": {"sowing": False},
+                                            "customs": [{"text": "We share the plough.", "households": ["A"], "fixed": True}]}}}) == []
