@@ -388,8 +388,8 @@ def spec_from_tree(base: dict, seed: int, T, hist: list, generated: dict, heads:
     # knowledge, tools, models, aims
     for n, a in agents.items():
         p = T.p[n]
-        own = lines[p["line"]]["crafts"]
-        born = lines.get(p.get("line_born") or p["line"], {}).get("crafts", [])
+        own = lines[p["line"]].get("crafts") or []
+        born = lines.get(p.get("line_born") or p["line"], {}).get("crafts") or []
         age = T.age(n)
         for c in sorted(set(own) | set(born)):
             if a["stage"] in LF.MINOR:
@@ -400,7 +400,7 @@ def spec_from_tree(base: dict, seed: int, T, hist: list, generated: dict, heads:
                 a["knows"][c] = {"level": "known", "skill": round(min(1.5, 1.0 + 0.0125 * (age - 18)), 2) if TECHNIQUES[c].get("basic")
                                  else round(min(1.8, 0.8 + 0.025 * (age - 18)), 2)}           # seeded specialists start skilled (D2-52)
         for l, d in lines.items():
-            for c in d["crafts"]:
+            for c in d.get("crafts") or []:
                 if c not in a["knows"] and a["stage"] not in LF.MINOR:         # another line's craft: seen, not known
                     from cybertron2.engine.world import plural
                     a["aware_of"][c] = f"you have seen the {plural(l)} at it all your life"
@@ -451,7 +451,7 @@ def spec_from_tree(base: dict, seed: int, T, hist: list, generated: dict, heads:
             if feud:
                 a["aim"] += f" You will not be shamed by {feud} again."
         elif a["stage"] == "youth":
-            other_crafts = [(c, l) for l, d in lines.items() for c in d["crafts"] if c not in a["knows"]]
+            other_crafts = [(c, l) for l, d in lines.items() for c in d.get("crafts") or [] if c not in a["knows"]]
             c, l = rng.choice(other_crafts) if other_crafts else (None, None)
             a["aim"] = "Prove yourself to your family" + (f", and learn {TECHNIQUES[c]['label']} as the {l}s do it." if c else ".")
         elif a["stage"] == "elder":

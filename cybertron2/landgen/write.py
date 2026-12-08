@@ -25,9 +25,6 @@ from cybertron2.landgen import field as F, keyed, macro as M, names as NM, physi
 SURNAMES = ["Reed", "Barrow", "Hale", "Cole", "Moor", "Webb", "Thorne", "Hunt", "Fenn", "Ash", "Lowe", "Bell", "Wynn", "Cotter",
             "Rook", "Hobb", "Fletcher", "Cooper", "Carter", "Dyer", "Wright", "Brook", "Hayward", "Shepherd", "Gale", "Marsh", "Holt",
             "Ward", "Pike", "Crane", "Hart", "Lamb", "Kemp", "Sayer", "Tanner", "Fowler", "Mason", "Wood", "Field", "Croft"]
-FARMING = ["sow", "reap", "hoe", "weed", "milk", "select seed"]
-TRADES = {"smith": ["mine", "smelt", "copper tool", "coin"],        # a smith near a seam mines it too (the dry run: none could)
-          "mason": ["quarry"], "carpenter": ["medium room"], "trapper": ["hunt"], "miller": ["mill"]}
 RES_R = {"plants": 0.3, "grass": 0.32, "game": 0.25}
 
 
@@ -332,6 +329,7 @@ class Holdings:
     buildings: dict
     herds: dict
     lines: dict
+    society: dict
 
 
 def resolve(spec: dict, path, people: bool, describe, out_path) -> Setting:
@@ -434,11 +432,13 @@ def plan_people(st: Setting, villages: list):
         from cybertron2.peoplegen import world as PW
         hh = PW.present(base, st.seed, {line: s.name for s in villages for line in s.lines}, pop)
         count = {h["id"]: len(h["members"]) for h in hh}
-        tree = {"build": "backward", "count": count}
+        working = {h["id"]: sum(1 for m in h["members"] if float(m.get("age", 0)) >= 12) for h in hh}
+        tree = {"build": "backward", "count": count, "working": working}
     else:
         T, hist, k = GEN.tree_forward(base, st.seed)
         count = {line: sum(1 for n in T.p if T.alive(n) and T.p[n]["line"] == line) for line in lines}
-        tree = {"build": "forward", "T": T, "hist": hist, "try": k, "count": count}
+        working = {line: sum(1 for n in T.p if T.alive(n) and T.p[n]["line"] == line and T.age(n) >= 12) for line in lines}
+        tree = {"build": "forward", "T": T, "hist": hist, "try": k, "count": count, "working": working}
     for s in villages:
         s.people = sum(count.get(line, 0) for line in s.lines)
     _note(st.report, "people planned", build=tree["build"], people={s.name: s.people for s in villages})
@@ -517,72 +517,37 @@ def make_parcels(st: Setting, reg: Region, pl: Places) -> tuple[dict, Described]
 
 
 def make_holdings(st: Setting, reg: Region, pl: Places, nodes: dict) -> Holdings:
-    """Stage 4: households, houses, herds and lines (D2-184); farming under way; each village's targets in the report."""
-    seed, report, roads, extra, villages = st.seed, st.report, pl.roads, pl.extra, pl.villages
-    # households, houses, herds, claims, lines (D2-184)
-    buildings, herds, lines = {}, {}, {}
-    near_seam, near_forest = {}, {}
-    for rd in roads:
-        a, b = rd[0], rd[1]
-        for x, y in ((a, b), (b, a)):
-            if any(w.key == y and w.facts.get("seam") for w in extra):
-                near_seam[x] = True
-            if any(w.key == y and w.facts.get("wild") == "forest" for w in extra):
-                near_forest[x] = True
+    """Stage 4: each household's living, and its holdings following from it: ground held, capital, herds, stores (landgen/society.py;
+    DV-6). The people are planned (plan_people), so the holdings are sized to their mouths and hands; the run gate's rounds may
+    write them again once the people are made (make_livelihoods). Each village's targets in the report."""
+    from cybertron2.landgen import society as SO
+    seed, report, villages = st.seed, st.report, pl.villages
+    vil = {s.key: list(s.lines) for s in villages}
+    mills = {s.key for s in villages if "mill site" in (s.pin.get("has") or [])}
+    made = SO.plan(nodes, pl.roads, vil, _mouths(pl), seed, mills, stated=_stated(st))
+    world = {"nodes": nodes, "buildings": {}, "herds": {}}
+    SO.write(world, made)
+    lines = {line: {"place": s.name, "acting": [1, 4], "min_adults": 1} for s in villages for line in s.lines}
     for s in villages:
-        built = next((p for p in s.parcels if p.cover == "built"), s.parcels[0])
-        fields = [p for p in s.parcels if p.cover == "field"]
-        pastures = sorted((p for p in s.parcels if p.cover == "pasture"), key=lambda p: -p.size)
-        heavy = any(p.soil == "clay" for p in fields)
-        trades = []
-        if near_seam.get(s.key) or any(p.use == "mine" and p.facts.get("seam") for p in s.parcels):
-            trades.append("smith")
-        if any(p.cover in ("rock",) or p.terrain in ("hills", "chalk down") for p in s.parcels) or near_seam.get(s.key):
-            trades.append("mason")                                         # stone on its land, or in the hill country a day off
-        if any(p.wood_kind == "managed wood" for p in s.parcels):
-            trades.append("carpenter")
-        if "mill site" in (s.pin.get("has") or []):
-            trades.append("miller")
-        if near_forest.get(s.key):
-            trades.append("trapper")
-        by_hh = {i: [t for j, t in enumerate(trades) if j % max(1, s.households) == i] for i in range(s.households)}   # every trade
-        hh_lines = s.lines                                                 # held by some household, two to one if need be
-        for i, line in enumerate(hh_lines):
-            crafts = list(FARMING) + (["plough"] if heavy or i == 0 else [])
-            for trade in by_hh.get(i, []):
-                crafts += [c for c in TRADES[trade] if c not in crafts]
-            trade = "smith" if "smith" in by_hh.get(i, []) else (by_hh.get(i) or [None])[0]
-            lines[line] = {"place": s.name, "acting": [1, 4], "min_adults": 1, "crafts": crafts, "tools": {"crude tool": 1},
-                           "holdings": {"coin": 2}}
-            buildings[f"{line.lower()}_house"] = {"name": f"{line} House", "parcel": built.pid, "household": line, "structure": "wattle",
-                                                  "size": 6, "fittings": {"beds": 6, "hearth": 1, "bins": 1},
-                                                  "stock": {"grain": 30, "beans": 6, "timber": 8, "firewood": 30}}
-            if trade == "smith":
-                buildings[f"{line.lower()}_forge"] = {"name": f"{line}'s Forge", "parcel": built.pid, "household": line, "structure": "timber",
-                                                      "size": 4, "fittings": {"hearth": 1, "anvil": 1}, "stock": {"charcoal": 4}}
-            if trade == "miller":
-                buildings[f"{s.key}_mill"] = {"name": f"{s.name} Mill", "parcel": built.pid, "household": line, "structure": "stone",
-                                              "size": 4, "fittings": {"millstones": 1, "water wheel": 1, "bins": 1}, "stock": {}}
-        if pastures:
-            first = hh_lines[0]
-            herds[f"{first.lower()}_cattle"] = {"name": f"the {first} cattle", "kind": "cattle", "parcel": pastures[0].pid,
-                                                "cows": 2, "oxen": 2, "bulls": 1, "young": 1, "in_milk": 1, "holder": first}
-            buildings[f"{first.lower()}_byre"] = {"name": f"the {first} Byre", "parcel": built.pid, "household": first, "structure": "wattle",
-                                                  "size": 4, "fittings": {"bins": 1},
-                                                  "stock": {"hay": 20, "straw": 10, "dung": 10, "wooden plough": 1, "harness": 2}}
-            for line in hh_lines[1:]:
-                herds[f"{line.lower()}_cattle"] = {"name": f"the {line} cows", "kind": "cattle", "parcel": pastures[-1].pid, "cows": 2,
-                                                   "young": 1, "in_milk": 1, "holder": line}
-        for i, p in enumerate(sorted(fields + [p for p in s.parcels if p.cover == "meadow"], key=lambda p: p.pid)):
-            nodes[s.key]["parcels"][p.pid]["holder"] = hh_lines[i % len(hh_lines)]
-        for i, p in enumerate(fields):                                      # farming under way (D2-13): the first field in crop
-            if i == 0:
-                nodes[s.key]["parcels"][p.pid].setdefault("state", {})["crop"] = {"kind": "barley", "left": 48 * p.size, "ripe_day": 5}
-            else:
-                nodes[s.key]["parcels"][p.pid].setdefault("state", {})["last_crop"] = "fallow" if i % 2 else "legumes"
         report["targets"][s.name] = {"households": s.households, "people": s.people, **{k: round(v, 2) for k, v in s.targets.items()},
                                      **s.facts}
-    return Holdings(buildings, herds, lines)
+    _note(report, "holdings made", living=made["living"], buildings=len(made["buildings"]), herds=len(made["herds"]),
+          held=len(made["holders"]))
+    return Holdings(world["buildings"], world["herds"], lines, world["_society"])
+
+
+def _mouths(pl: Places) -> dict:
+    """{household: (mouths, working)} of the people planned (12 years and over work); a world made without people, the
+    settlement's planned household size, all working."""
+    t = pl.tree
+    if t is None:
+        return {line: (round(s.people / max(1, s.households)),) * 2 for s in pl.villages for line in s.lines}
+    return {h: (n, (t.get("working") or {}).get(h, n)) for h, n in (t.get("count") or {}).items()}
+
+
+def _stated(st: Setting) -> dict:
+    return {h: list(p["livelihoods"]) for h, p in (((st.spec.get("skills") or {}).get("households")) or {}).items()
+            if (p or {}).get("livelihoods")}
 
 
 def assemble(st: Setting, reg: Region, pl: Places, nodes: dict, hold: Holdings, desc: Described) -> dict:
@@ -605,6 +570,7 @@ def assemble(st: Setting, reg: Region, pl: Places, nodes: dict, hold: Holdings, 
                     nd["parcels"][pid].setdefault("land", {})["water_body"] = body
     world.setdefault("claims", [])
     world["lines"] = lines
+    world["_society"] = hold.society
     world["bounds"], world["sim"] = _people_frame(st, len(lines))
     describer.save()
     report["descriptions"] = {"model": model, "written": describer.calls, "failed": describer.failed}
@@ -652,26 +618,19 @@ def make_people(st: Setting, pl: Places, world: dict) -> None:
     world.pop("lines", None)
     world.pop("bounds", None)
     world.pop("sim", None)
-    members = {}
-    for a in world.get("agents", {}).values():
-        members[a.get("household")] = members.get(a.get("household"), 0) + 1
-    _seed_ways(world, villages, seed)
-    for b in world["buildings"].values():                              # a house holds its household: a bed each and one spare
-        n = members.get(b.get("household"), 0)                         # (D4-86), and stores for a week or so (D2-13)
-        if (b.get("fittings") or {}).get("beds") and n:
-            b["size"] = b["fittings"]["beds"] = max(4, n + 1)
-            b["stock"] = {"grain": 8 * n, "beans": 2 * n, "timber": 8, "firewood": 6 * n}
-    _note(report, "people made", people=len(world.get("agents") or {}), households=len(members))
+    _note(report, "people made", people=len(world.get("agents") or {}), households=len(made))
 
 
 def make_livelihoods(st: Setting, pl: Places, world: dict) -> None:
-    """Stage 7b: each household's living drawn from its village's land and the places' needs, the fill, and the run gate inside
-    the stage (landgen/living.py; WV-8 A3). The gate's verdict is a design check, `run gate`."""
-    from cybertron2.landgen import living as LIV
+    """Stage 7b: the people's livings filled (bands, experts, keepers, what each knows and holds) and the run gate; a living the
+    gate refuses for its land or inputs is barred and the holdings written again (landgen/society.py). The gate's verdict is a
+    design check, `run gate`."""
+    from cybertron2.landgen import society as SO
     mills = {s.key for s in pl.villages if "mill site" in (s.pin.get("has") or [])}
-    filled, rep = LIV.make(world, st.settings, st.seed, mills)
+    filled, rep = SO.make(world, st.settings, st.seed, {s.key: list(s.lines) for s in pl.villages}, _mouths(pl), mills)
     world.clear()
     world.update(filled)
+    _seed_ways(world, pl.villages, st.seed)                                 # who knows the hidden ways reads what they know
     st.report["living"] = rep
     g = rep["gate"]
     st.report["checks"]["run gate"] = {"kind": "design", "ok": g["verdict"] == "pass", "detail": {"refuse": g["refuse"], "warn": g["warn"],
@@ -697,6 +656,7 @@ def check_economy(st: Setting, world: dict) -> None:
 def finish(st: Setting, reg: Region, pl: Places, world: dict, failed: list) -> tuple[dict, dict, dict]:
     """Stage 8: the predators' check, the cells as arrays, the picture's inputs."""
     settings, report, g, L, allnodes, pic = st.settings, st.report, reg.g, reg.L, pl.allnodes, pl.pic
+    world.pop("_society", None)
     if not failed and "wild" in (({**settings, **world}).get("packs") or []):
         report["checks"]["predators within range"] = _predators(world, settings)
     cells = {"x": g.x, "y": g.y, "h": L.h, "sea": L.sea, "lake": L.lake, "slope": L.slope, "temp": L.temp, "moist": L.moist,
@@ -729,6 +689,10 @@ def _predators(world: dict, settings: dict) -> dict:
     return {"kind": "wild", "ok": True, "detail": {"said": said, "by village": rows}}
 
 
+RANGERS = {"hunt", "stalk", "snare"}     # the crafts that take a person far into the forest (the hunter's row; "hunt the wild" is
+                                         # everyone's)
+
+
 def _seed_ways(world: dict, settlements: list, seed: int) -> None:
     """Each hidden way known at the start to one or two grown people of the village at its end, those whose crafts would take them
     there first (a hunter, a woodcutter), by keyed draws (D2-187)."""
@@ -745,7 +709,7 @@ def _seed_ways(world: dict, settlements: list, seed: int) -> None:
             if not end.get("hidden") or node not in keys or not by_node.get(node):
                 continue
             rg = keyed.rng(seed, "ways", rd[0], rd[1], node)
-            folk = sorted(by_node[node], key=lambda n: (-int("hunt" in (world["agents"][n].get("knows") or {})), rg.random()))
+            folk = sorted(by_node[node], key=lambda n: (-int(bool(RANGERS & set(world["agents"][n].get("knows") or {}))), rg.random()))
             for name in folk[: rg.choice([1, 2])]:
                 world["agents"][name].setdefault("ways", []).append({"road": [rd[0], rd[1]], "end": node})
     # a wild place is known from the start to the households whose trade uses it (D2-187): the miners the hill where the ore is,
@@ -758,7 +722,7 @@ def _seed_ways(world: dict, settlements: list, seed: int) -> None:
                 if (p.get("state") or {}).get("seam"):
                     out.add("mine")
             if p.get("cover") == "forest":
-                out.add("hunt")
+                out |= RANGERS
         return out
 
     for rd in world["roads"]:

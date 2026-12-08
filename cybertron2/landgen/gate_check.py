@@ -164,7 +164,7 @@ def people_checks(world: dict) -> list:
 def check(world: dict, probe=True, making_probe=True) -> dict:
     """The three passes on a world as written. Returns {"verdict": pass | refuse, "refuse", "warn", "report", "making", "probe"}.
     making_probe=False leaves out M8 (each make tried on a copy of the world, per village: nearly all of the gate's time, and
-    report-level: the code's gate, not the world's), for a caller that runs the gate on every world it makes (landgen/living.py)."""
+    report-level: the code's gate, not the world's), for a caller that runs the gate on every world it makes (landgen/society.py)."""
     from cybertron2.engine.world import World
     from cybertron2.landgen import gates as G
     out = people_checks(world)
