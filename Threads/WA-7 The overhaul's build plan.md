@@ -27,6 +27,7 @@ started
 - under it: [[OA-5 Add cutting code to the build plan as a stated aim, not a line-count…|Add cutting code to the build plan as a stated aim, not a line-count… (OA-5)]] (closed)
 - under it: [[OA-7 Revise the overhaul's build plan|Revise the overhaul's build plan (OA-7)]] (open)
 - under it: [[OA-8 Write the architecture itself as spec records in specarchitecture|Write the architecture itself as spec records in spec/architecture/ (OA-8)]] (done)
+- under it: [[OA-11 Start wave 1 of the overhaul's order|Start wave 1 of the overhaul's order (OA-11)]] (open)
 - under it: [[QA-35 Whether the architecture overhaul Zach opened on 24 Nov|Whether the architecture overhaul Zach opened on 24 Nov (QA-35)]] (closed)
 - under it: [[QA-45 Whether confinement to Here and Mind is enforced by a check rather…|Whether confinement to Here and Mind is enforced by a check rather… (QA-45)]] (open)
 - under it: [[QA-46 Whether some signs may reach another place by a physical channel|Whether some signs may reach another place by a physical channel (QA-46)]] (closed)
@@ -51,5 +52,6 @@ started
 - [[OA-5 Add cutting code to the build plan as a stated aim, not a line-count…|Add cutting code to the build plan as a stated aim, not a line-count… (OA-5)]]
 - [[OA-7 Revise the overhaul's build plan|Revise the overhaul's build plan (OA-7)]]
 - [[OA-8 Write the architecture itself as spec records in specarchitecture|Write the architecture itself as spec records in spec/architecture/ (OA-8)]]
+- [[OA-11 Start wave 1 of the overhaul's order|Start wave 1 of the overhaul's order (OA-11)]]
 - [[Proposal the overhaul's build plan|Proposal: the overhaul's build plan]]
 - *and 1 index or audit notes*

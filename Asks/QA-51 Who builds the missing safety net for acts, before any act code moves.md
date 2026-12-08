@@ -21,3 +21,7 @@ updated: "2026-12-08"
 
 ## Linked
 - parent: [[WA-7 The overhaul's build plan|The overhaul's build plan (WA-7)]]
+
+
+## Mentioned by
+- [[OA-11 Start wave 1 of the overhaul's order|Start wave 1 of the overhaul's order (OA-11)]]
