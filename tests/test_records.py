@@ -49,3 +49,17 @@ def test_a_session_without_a_code_cannot_take_an_id():
     with pytest.raises(SystemExit):
         R.session_code("a session nobody named")
     assert R.session_code("37.2") == "2"
+
+
+def test_a_stale_view_row_never_reverts_a_newer_item_but_a_hand_edit_is_taken_in():
+    """A rendered row carries a signature of its own cells: one that still matches is a render from an older item (another
+    branch, a checkout of the item alone) and the item wins; one that does not was edited by hand and is taken in (D2-232)."""
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    import records as R
+    cells = ["QA-1", "an ask", "arch"]
+    signed = [f"QA-1<!--r:{R.row_sig(cells)}-->"] + cells[1:]
+    back, sig = R.unsign(signed)
+    assert back == cells and sig == R.row_sig(back)                      # as rendered: matches its signature
+    edited, sig2 = R.unsign([signed[0], "an ask, edited by hand", "arch"])
+    assert sig2 != R.row_sig(edited)                                     # edited by hand: no longer matches
+    assert R.unsign(["QA-2", "a row added by hand"])[1] is None          # no signature: a hand-added row

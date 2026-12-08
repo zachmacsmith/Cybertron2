@@ -163,7 +163,6 @@ def taught(w, teacher, learner, tech) -> dict:
     """One lesson session (u9 §4.6): score +2 x s; a simple or practised craft to capable at once, a skilled one to rough, then capable
     at the second; skill toward the teacher's peak by f'. Returns {before, after, skill, gain} for the words."""
     from cybertron2.engine.data import LEVELS
-    from cybertron2.engine import knowledge as KN
     s = scale(__import__("cybertron2.engine.life", fromlist=["lifespan"]).lifespan(w))
     k = w.s["know"].setdefault(learner, {})
     lo, hi = curve_range(tech)

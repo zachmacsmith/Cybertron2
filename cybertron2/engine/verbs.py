@@ -9,13 +9,14 @@ from __future__ import annotations
 import math
 from cybertron2.engine import renewal as RN, yields as YD
 from cybertron2.engine import buildings as BL, farm as FM, knowledge as KN, modifiers as MOD, perceive as PC, things as TH
-from cybertron2.engine.data import BLUEPRINTS, COVERS, FITTINGS, ITEMS, LINES, MONUMENTS, ROOMS, SPACE, TECHNIQUES, THINGS, TIERS, TRY
+from cybertron2.engine.data import BLUEPRINTS, FITTINGS, ITEMS, LINES, MONUMENTS, ROOMS, SPACE, TECHNIQUES, THINGS, TIERS, TRY
 from cybertron2.engine.here import Refused, show
 from cybertron2.engine import clocks as CK
 from cybertron2.engine import process as PROC
 from cybertron2.engine.data import CAPITAL
 from cybertron2.engine.data import LIFE as _LIFE
 from cybertron2.engine.data import SELF_NAMES
+from cybertron2.engine.world import and_list
 
 # The registry (cybertron 1's action_registry): arguments, cost (units, a physics path, or "craft"), the line in the manual, and
 # `when` (only in a world with roads). The prompt's verb list and the reply schema are generated from it.
@@ -531,7 +532,6 @@ def _thing_site(here, at, graves=False, kinds=("body",)):
     """A body here by its person's name or its place's name (for burying); with `graves`, a grave with no cairn yet as well (a
     cairn raised after the burial, D4-99), an unburied body first; with kinds holding "carcass", a dead beast by its beast's name
     too (brief 3 §4)."""
-    from cybertron2.engine import things as TH
     low = str(at or "").strip().lower()
     pool = (list(here.bodies().items()) if "body" in kinds else []) + (list(here.carcasses().items()) if "carcass" in kinds else []) \
         + (list(here.graves().items()) if graves else [])
@@ -578,7 +578,6 @@ def _missing(here, v, a):
     """In the interface's worlds (the shapes on), a refused act that left out an argument its registry face requires is told so,
     from the face ('say a craft you know in "what"'), never as the handler read the gap ("nobody called None": L-189); None when
     nothing required is missing or the act has more than one face."""
-    from cybertron2.engine import shapes as SH
     if v not in VERB:
         return None
     faces = [f for f in VERB[v].get("iface") or [] if f.get("word") and not f.get("via") and not f.get("retired")]
@@ -745,7 +744,7 @@ def _top_up(here, item, q) -> None:
     for cid in [c for c in here.takeable() if c != here.hands]:
         if short <= 1e-9:
             break
-        take = min(short, here.contents(cid).get(item, 0.0))
+        take = min(short, max(0.0, here.contents(cid).get(item, 0.0) - here.held_back(cid, item)))   # less what the book holds back
         if take > 1e-9:
             here.apply("transfer", src=cid, dst=here.hands, item=item, qty=round(take, 6))
             _drawn(here, cid, item, take)
@@ -782,7 +781,6 @@ def _site(here, mind, tech, at, a=None):
     if (TECHNIQUES[tech].get("at") or {}).get("things") and cairn:          # a cairn over the unburied, or over a grave (D4-99)
         cid = _thing_site(here, at, graves=True)
         if cid is None:
-            from cybertron2.engine import things as TH
             done = next((c for c in here.things().values() if c.get("body") and c.get("cairn")
                          and str(at or "").strip().lower() in (c["of"].lower(), here.spot_name(c).lower())), None)
             if done:
@@ -1262,7 +1260,6 @@ def _make(here, mind, a, party):
         fac = WE.factor(here.p, b, fits, here.day, here.year_days()) if fits else 1.0    # a worn fitting works at half (D4-103)
         worn_fac = fac
         if b is not None and "water wheel" in fits:                            # its gap open: the head of water lost (brief 5 §3a)
-            from cybertron2.engine import wild as WL
             fac *= here.mill_rate(b)
         from cybertron2.engine import learning as LR
         mult = LR.try_row(here, tech, lvl)["inputs"] * (1.0 if fac == 1.0 else fac)
@@ -1469,7 +1466,7 @@ def _monument(here, mind, a, party, pid, what):
             from cybertron2.wild import gear as GR                            # (W-111: Fallowmere's "second weir" was refused unexplained)
             full = len(WL.sections(have)) - 1 >= GR.most_added()
             raise Refused(f"there is a weir across {par['name']} already" + (
-                f": to add to it, build {_and_or(sorted(set(WEIR_PART_WORDS.values())))} at it" if not full else
+                f": to add to it, build {and_list(sorted(set(WEIR_PART_WORDS.values())), 'or')} at it" if not full else
                 f"; it has all its sections, but you can build {WEIR_PART_WORDS['footing']} or {WEIR_PART_WORDS['upgrade']} at it"))
         for x in PT._names(a.get("with")):
             n_ = here.person(x)                                            # a living person here (at the node)
@@ -1638,11 +1635,6 @@ def build_reads(what) -> bool:
 
 WEIR_PART_WORDS = {"timber": "a timber section", "wattle": "a wattle section", "footing": "a stone footing",
                    "upgrade": "a section rebuilt in timber"}
-
-
-def _and_or(xs) -> str:
-    xs = list(xs)
-    return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " or " + xs[-1]
 
 
 def _weir_part(here, mind, a, party, part):
@@ -2210,7 +2202,6 @@ def _move(here, mind, a, party):
     item = item_of(a.get("item"))
     to = str(a.get("to") or "store").strip().lower()
     at = a.get("at")
-    from cybertron2.engine import shapes as SH
     if not at and here.own_word(to) != "hands" and to != "store":
         if to in HOME_WORDS:                                                   # "to" a building put into (W-102: "to" was dropped)
             at = None
@@ -2437,7 +2428,7 @@ def _give(here, mind, a, party):
         here.record("give", None, party, to=to, item=item, qty=q)
         return f"You gave {q:g} {item} to {to}."
     if party and party != here.name and party != here.household() and not here.works_for(party):
-        raise Refused(f"'for' gives from that household's store, which is not yours")
+        raise Refused("'for' gives from that household's store, which is not yours")
     src = here.hands if not party or party == here.name else _out(here, party)      # from one's household's store (D2-37)
     if src == here.hands and here.person(to_raw) is None and here.building(to_raw) is None:
         _top_up(here, item, q)                                                 # left at a place: from the stores here too (D4-96)
@@ -2848,7 +2839,7 @@ def _travel(here, mind, a, party):
         here.today().setdefault("travel_choices", {})[here.name] = choices
     here.event("depart", f"{here.name} set off on the road", actor=here.name, salience=0.6, tags=["travel"])
     if morning:
-        return (f"You set off this morning: you walk all day" + (f", {days - 1} night{'s' if days > 2 else ''} out on the road," if days > 1 else "")
+        return ("You set off this morning: you walk all day" + (f", {days - 1} night{'s' if days > 2 else ''} out on the road," if days > 1 else "")
                 + f" and come in at {here.place_name(to)} by nightfall" + (f" of day {here.day + days}" if days > 1 else "")
                 + ". Nothing more is done today.")
     return (f"You set off at nightfall: {days} night{'s' if days > 1 else ''} on the road, sleeping out; you come in at midday on day "

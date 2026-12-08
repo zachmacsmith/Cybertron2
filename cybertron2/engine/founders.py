@@ -12,6 +12,8 @@ said in the world's own nights and seasons from the keeping curve read as a quar
 from __future__ import annotations
 
 import re
+from cybertron2.engine.data import SEASONS
+from cybertron2.engine.world import and_list
 
 CAP_LINES = 20                                    # B9-2; D2-308
 CAP_WORDS = 800
@@ -172,7 +174,6 @@ def PE1(c):
                      and "came to blows" not in h.get("text", "")), None)    # a feud is not a founding (WV-2)
     if founding:
         who = founding["who"]
-        line = c.line_name()
         if c.name in who:
             return f"Our line's founders, {who[0]} and {who[1]} {c.hh}, came to {c.village()} and built the first {c.hh} house."
     par = t.get("parents") or []
@@ -604,7 +605,6 @@ def SA7(c):
 
 
 # ---------------------------------------------------------------------- shared reads for the livelihoods' lines (u9 §5.5.2 to §5.5.15)
-SEASON_NAMES = ("spring", "summer", "autumn", "winter")
 
 
 def _season_days(c) -> int:
@@ -630,9 +630,9 @@ def _times_words(r) -> str:
 def _by_season_words(by) -> str:
     """A season table (`by_season`) in words, the best season first: 'most in summer, less in spring, none in winter'."""
     best = max(by.values())
-    most = [s for s in SEASON_NAMES if float(by.get(s, 0.0)) >= best - 1e-9]
-    none = [s for s in SEASON_NAMES if float(by.get(s, 0.0)) <= 1e-9]
-    rest = [s for s in sorted(SEASON_NAMES, key=lambda s: -float(by.get(s, 0.0))) if s not in most and s not in none]
+    most = [s for s in SEASONS if float(by.get(s, 0.0)) >= best - 1e-9]
+    none = [s for s in SEASONS if float(by.get(s, 0.0)) <= 1e-9]
+    rest = [s for s in sorted(SEASONS, key=lambda s: -float(by.get(s, 0.0))) if s not in most and s not in none]
     bits = [f"most in {' and '.join(most)}"]
     for s in rest:
         bits.append(f"{_share_words(float(by[s]) / best)} as much in {s}")
@@ -729,12 +729,7 @@ def _gives_words(c, hhs) -> str:
             for g in ROWS[lv]["depends"]["gives"]:
                 if g not in got and g not in ("labour", "carrying", "rooms", "hearths"):
                     got.append(g)
-    return _and(got)
-
-
-def _and(xs) -> str:
-    xs = list(xs)
-    return "" if not xs else xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+    return and_list(got)
 
 
 def _kept_refs(c, kind) -> list:
@@ -771,11 +766,7 @@ def _sowing(c):
 
 def _sow_bit(c, fam) -> str:
     from cybertron2.engine import lore as LO
-    from cybertron2.engine.data import CROPS
-    best, well = _sowing(c)[fam]
-    name = CROPS[fam]["names"][0]
-    bit = f"{name} {'do' if name.endswith('s') else 'does'} best sown {LO._when(best)}"
-    return bit + (f", and well {LO._when(well)}" if well else "")
+    return LO.sow_line(fam, *_sowing(c)[fam])
 
 
 def FA1(c):
@@ -814,7 +805,7 @@ def FA4(c):
     rye = CROPS["winter grain"]
     if not tender or rye.get("needs_winter") is None:
         return None
-    return (f"Rye wants a winter in the ground and bears poor without one; {_and(tender)} are tender: each frosty night takes "
+    return (f"Rye wants a winter in the ground and bears poor without one; {and_list(tender)} are tender: each frosty night takes "
             f"{_share_words(f['frost_loss'])} of what is growing. Seed sown in cold ground lies, and is lost a little each night.")
 
 
@@ -857,7 +848,7 @@ def FA8(c):
     give = [CROPS[k]["names"][0] for k in ("legumes",) if float(CROPS[k]["takes"]) <= 0 and float(CROPS[k]["restores"][0]) > 0]
     if not tire or not give:
         return None
-    return (f"{_and(tire).capitalize()} sown year on year tires the ground; {_and(give)} give it back. A field rested, or dunged, "
+    return (f"{and_list(tire).capitalize()} sown year on year tires the ground; {and_list(give)} give it back. A field rested, or dunged, "
             "bears better.")
 
 
@@ -925,7 +916,7 @@ def FA11(c):
     seas = sorted({int(k) for r in rows for k in (r.get("seasons") or {})})
     if not seas:
         return None
-    when = " and again in ".join(SEASON_NAMES[s] for s in seas)
+    when = " and again in ".join(SEASONS[s] for s in seas)
     return (f"Woodpigeons come down on the sowing in {when}; clappers or a watch keep them off. Beasts through an open gate are "
             "drawn to a ripe crop and trample it.")
 
@@ -959,7 +950,7 @@ def HE3(c):
     bits = []
     for k in sorted(seas, key=lambda s: (int(s) - 3) % 4):
         lo, hi = seas[k]
-        name = SEASON_NAMES[int(k)]
+        name = SEASONS[int(k)]
         bits.append(f"all {name}" if hi - lo + 1 >= sd else f"the first days of {name}")
     return (f"The wolves come to the herds {' and into '.join(bits)}; a fence round the beasts' ground, or a watch over them by night, "
             "turns most.")
@@ -974,7 +965,7 @@ def HE4(c):
     less = [k for k in ("heath", "moor") if float(g.get(k, 1)) < float(g.get("fen", 0))]
     m = DISEASES.get("murrain") or {}
     tail = ("; the murrain goes worst where herds share the grass, and comes from the deer" if m.get("beta") and m.get("wild") else "")
-    return (f"{_and(best).capitalize()} feed beasts best, fen {_share_words(g['fen'])} as well, {_and(less)} less{tail}.")
+    return (f"{and_list(best).capitalize()} feed beasts best, fen {_share_words(g['fen'])} as well, {and_list(less)} less{tail}.")
 
 
 def _cellar(c):
@@ -1017,7 +1008,7 @@ def HE7(c):
             parts.append(f"a {one}" if n == 1 else f"{n} {many}")
     milk = int(round(float(h.get("in_milk", 0))))
     tail = f"; {milk} of the cows are in milk" if milk > 1 else ("; one cow is in milk" if milk == 1 else "; no cow is in milk")
-    return f"Our herd is {_and(parts)}, kept on {p.get('name', 'the common')}{tail if int(h.get('cows', 0)) else ''}."
+    return f"Our herd is {and_list(parts)}, kept on {p.get('name', 'the common')}{tail if int(h.get('cows', 0)) else ''}."
 
 
 def HE8(c):
@@ -1045,7 +1036,7 @@ def HU1(c):
     wood = "forest" not in cov
     if not SNARE_NIGHT.get("scavenged") or not SNARE_NIGHT.get("free"):
         return None
-    return (f"Snares go on the runs in {_and(cov)}{', never in the wood' if wood else ''}; a hare snared in the night is best taken "
+    return (f"Snares go on the runs in {and_list(cov)}{', never in the wood' if wood else ''}; a hare snared in the night is best taken "
             "at first light, before it breaks free or a fox or the crows take it.")
 
 
@@ -1076,8 +1067,8 @@ def HU3(c):
         return None
     (rk, (rlo, rhi)), = rut["if"]["seasons"].items()
     (ck, (clo, chi)), = calf["if"]["seasons"].items()
-    return (f"{_half_words(c, rlo, rhi, SEASON_NAMES[int(rk)]).capitalize()} the stags roar at dusk in the rut, bold and careless and "
-            f"easier to come on; {_half_words(c, clo, chi, SEASON_NAMES[int(ck)])} the hinds drop their calves.")
+    return (f"{_half_words(c, rlo, rhi, SEASONS[int(rk)]).capitalize()} the stags roar at dusk in the rut, bold and careless and "
+            f"easier to come on; {_half_words(c, clo, chi, SEASONS[int(ck)])} the hinds drop their calves.")
 
 
 def HU4(c):
@@ -1151,7 +1142,7 @@ def SM2(c):
         want.append("the fishers' hooks")
     lasts = {4: "four times", 3: "three times", 2: "twice"}.get(int(round(life)), f"{life:g} times")
     return (f"A copper tool does {_times_words(most)} as a crude one, {_times_words(fell)} at felling, and lasts {lasts} as long; "
-            f"{_and(want)} all want copper.")
+            f"{and_list(want)} all want copper.")
 
 
 def SM3(c):
@@ -1222,9 +1213,9 @@ def SM6(c):
     tail = " are copper work: those who need them come to us."
     got = []
     for b in bits:
-        if _words(_and(got + [b]) + tail) <= LINE_WORDS:
+        if _words(and_list(got + [b]) + tail) <= LINE_WORDS:
             got.append(b)
-    t = _and(got) + tail
+    t = and_list(got) + tail
     return t[:1].upper() + t[1:]
 
 
@@ -1245,12 +1236,12 @@ def _harvest_seasons(c) -> list:
     sd = _season_days(c)
 
     def season_of(d):
-        return SEASON_NAMES[(d // sd) % 4]
+        return SEASONS[(d // sd) % 4]
     out = []
     for fam in ("grain", "winter grain"):
         best, _ = _sowing(c)[fam]
         h, s = best[0]
-        start = SEASON_NAMES.index(s) * sd + (0 if h == "early" else sd // 2)
+        start = SEASONS.index(s) * sd + (0 if h == "early" else sd // 2)
         n, _, _ = FM.season_run(fam, start, season_of, FM.grow_days(4 * sd, fam), PHYSICS["farming"],
                                 cold_of=lambda d: season_of(d) == "winter")
         if n and season_of(start + n) not in out:
@@ -1263,7 +1254,7 @@ def MI2(c):
     seas = _harvest_seasons(c)
     if not seas:
         return None
-    return f"The farm houses bring grain after the harvest, in {_and(seas)}; the mill is busiest then."
+    return f"The farm houses bring grain after the harvest, in {and_list(seas)}; the mill is busiest then."
 
 
 def _mill_kept(c):
@@ -1355,14 +1346,14 @@ def BU3(c):
     if not bits:
         return None
     return (f"A full store takes no more, and what will not go in lies at the door; at {b.get('name', 'home')} the "
-            f"{_and(bits)}.")
+            f"{and_list(bits)}.")
 
 
 def BU4(c):
     """D2-324: building work is units times skill (verbs._build_act); an expert's skill against a beginner's (livelihoods.skill_for's
     bands on the class range of a timber room)."""
-    from cybertron2.engine import livelihoods as LV
-    lo, hi = LV.class_range("medium room")
+    from cybertron2.engine import learning as LR
+    lo, hi = LR.curve_range("medium room")
     expert, beginner = lo + 0.775 * (hi - lo), lo + 0.125 * (hi - lo)
     r = expert / beginner
     if r < 1.6:
@@ -1404,7 +1395,7 @@ def BU6(c):
     if not need:
         return None
     need = [name for name, _ in works if name in need]
-    return f"{_and(need).capitalize()} {'are' if len(need) > 1 else 'is'} a wright's work; {_and(who[:3])} need {'them' if len(need) > 1 else 'it'}."
+    return f"{and_list(need).capitalize()} {'are' if len(need) > 1 else 'is'} a wright's work; {and_list(who[:3])} need {'them' if len(need) > 1 else 'it'}."
 
 
 def BU7(c):
@@ -1495,7 +1486,7 @@ def WO5(c):
         if want:
             d = near[_hh_node(c, hh)]
             at = " here" if not d else f", {_days_words(d)} off,"
-            return f"The {c.line_name(hh)}{at} want {_and(want)}."
+            return f"The {c.line_name(hh)}{at} want {and_list(want)}."
     return None
 
 
@@ -1613,7 +1604,7 @@ def TR1(c):
         gives, needs = list(dict.fromkeys(gives)), list(dict.fromkeys(needs))
         if not gives and not needs:
             continue
-        bit = f"{_node_name(c, nid)}, {_days_words(d)} off, has {_and(gives) or 'little'}" + (f", and lacks {_and(needs)}" if needs else "")
+        bit = f"{_node_name(c, nid)}, {_days_words(d)} off, has {and_list(gives) or 'little'}" + (f", and lacks {and_list(needs)}" if needs else "")
         if _words("; ".join(bits + [bit]) + ".") <= LINE_WORDS and len(bits) < 3:
             bits.append(bit)
     return ("; ".join(bits) + ".") if bits else None
@@ -1665,7 +1656,7 @@ def TR4(c):
     for g, v in srcs.items():                                            # goods that come from the same places said together
         if v:
             by.setdefault(tuple(sorted(set(v))), []).append(g)
-    bits = [f"{_and(gs)} only at {_and(list(places))}" for places, gs in by.items()]
+    bits = [f"{and_list(gs)} only at {and_list(list(places))}" for places, gs in by.items()]
     if not bits:
         return None
     return f"Some goods are made in few places and wanted in all: {'; '.join(bits)}."
@@ -1705,7 +1696,7 @@ def _busy_season(c, lv, hh):
         return s[0] if s else None
     if lv == "herder":
         by = T["hay"]["by_season"]
-        return max(SEASON_NAMES, key=lambda s: float(by.get(s, 0)))
+        return max(SEASONS, key=lambda s: float(by.get(s, 0)))
     if lv == "fisher":
         return _eel_season(c) if _water_of(c, hh) and _runs_at(c.world, _hh_node(c, hh), "eel") else None
     return None
@@ -1723,7 +1714,7 @@ def CT2(c):
             bits.append(f"the {c.line_name(hh)} at {_BUSY[lv]} in {s}")
     if not bits:
         return None
-    return f"Hands are wanted at the busy times: {_and(bits)}."
+    return f"Hands are wanted at the busy times: {and_list(bits)}."
 
 
 def CT3(c):
@@ -1885,8 +1876,8 @@ def HL(c):
     if fields:
         fp = [next(n["parcels"][r.split(":", 1)[1]] for n in c.world["nodes"].values() if r.split(":", 1)[1] in (n.get("parcels") or {}))
               for r in fields]
-        who = _and(sorted({keepers.get(r) for r in fields if keepers.get(r)}))
-        names.append(f"{_and([p['name'] for p in fp])}, which {who} sees to")
+        who = and_list(sorted({keepers.get(r) for r in fields if keepers.get(r)}))
+        names.append(f"{and_list([p['name'] for p in fp])}, which {who} sees to")
         facts.append("seed must be kept back for them")
     for ref in holds.get("ox pair") or []:
         names.append(f"the ox team and plough, which {keepers.get(ref)} keeps")

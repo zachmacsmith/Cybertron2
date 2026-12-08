@@ -300,7 +300,6 @@ def spec_from_tree(base: dict, seed: int, T, hist: list, generated: dict, heads:
         if a["stage"] in LF.MINOR:
             continue
         rel = a["relations"]
-        others = [b for b in agents if T.p[b]["line"] != T.p[n]["line"]]
         if a.get("role") == "head":
             a["aim"] = f"See the {T.p[n]['line']} household through the winter, fed and warm."
             feud = next((b for b in rel if "bad blood" in rel[b]), None)

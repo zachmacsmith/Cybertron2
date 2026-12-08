@@ -16,7 +16,6 @@ a world without the setting keeps the old one, so old worlds replay: D2-314 "old
 """
 from __future__ import annotations
 
-import re
 
 from cybertron2.engine.here import Refused
 
@@ -127,7 +126,7 @@ def _first_word(do):
 def craft_in(mind, text, verb=None) -> str | None:
     """A craft named in a reply's words (u9 §3.2): the words as a craft, else without a leading verb word ("teach cut withies",
     "how to make wicker traps"), else the longest craft name, alias or label inside them, one the person knows first."""
-    from cybertron2.engine import knowledge as KN, packs as PK
+    from cybertron2.engine import packs as PK
     from cybertron2.engine.data import TECHNIQUES
     x = str(text or "").strip().lower().rstrip(".")
     if not x:
@@ -443,7 +442,7 @@ def _holds_gear(here, tech) -> bool:
 def crafts_by_shape(here, mind, first=()) -> dict:
     """{shape: [(tech, level)]}: the person's crafts at aware or above, and the universal ones of their stage, in u9 §2.3's order:
     their household's livelihood crafts first (`first`), by level, then universal ones."""
-    from cybertron2.engine import knowledge as KN, packs as PK
+    from cybertron2.engine import packs as PK
     from cybertron2.engine.data import TECHNIQUES
     stage = (mind.person or {}).get("stage", "adult")
     first = tuple(first or (mind.person or {}).get("crafts_first") or ())
@@ -467,12 +466,6 @@ def crafts_by_shape(here, mind, first=()) -> dict:
     for sh, xs in out.items():
         xs.sort(key=lambda x: (x[2], 0 if x[0] in first else 1, LEVEL_ORDER.get(x[1], 9), x[0]))
     return out
-
-
-def lines(here, mind, first=()) -> list:
-    """The "What you can do" section: the registry's renderer (iface.lines; W-109, D2-350 to D2-352)."""
-    from cybertron2.engine import iface as IF
-    return IF.lines(here, mind, first)
 
 
 def _containers(here) -> bool:

@@ -12,7 +12,6 @@ dung, reaping (TECHNIQUES reap: plots a unit), each by the level's tool multipli
 """
 from __future__ import annotations
 
-import itertools
 from dataclasses import dataclass
 
 from cybertron2.engine import farm as FM

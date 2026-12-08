@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import math
 
+from cybertron2.engine.world import show
 from cybertron2.engine.data import COVERS, EDIBLE, FITTINGS, ITEMS, LINES, MONUMENTS, ROOMS, SPACE, STORES, TIERS, TIER_ORDER
 
 
@@ -427,14 +428,9 @@ def overflow(w, cid, item) -> float:
         pile = w.apply("new_thing", b["node"], node=b["node"], parcel=b["parcel"], kind="pile", by=None, door=c["of"])
     w.apply("transfer", b["node"], src=cid, dst=pile, item=item, qty=out)
     live = [m for m in w.living() if c["of"] in w.homes(m)]
-    w.event(b["node"], "left", f"{show_q(out)} {item} would not fit in {b['name']} and lies outside its door", about=[f"building:{c['of']}"],
+    w.event(b["node"], "left", f"{show(out)} {item} would not fit in {b['name']} and lies outside its door", about=[f"building:{c['of']}"],
             salience=0.5, tags=["food"] if item in EDIBLE else [], concerns=live)
     return out
-
-
-def show_q(q) -> str:
-    from cybertron2.engine.world import show
-    return show(q)
 
 
 def spot_words(b, slot) -> str:

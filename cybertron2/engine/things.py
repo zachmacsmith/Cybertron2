@@ -12,6 +12,7 @@ import math
 
 from cybertron2.engine import environment as EV, knowledge as KN
 from cybertron2.engine.data import COVERS, ITEMS, NOTICING, TECHNIQUES, THINGS
+from cybertron2.engine.world import num_word
 
 KINDS = ("pile", "remains", "carcass", "set")                       # a set snare or trap (brief 2 §4, D2-207)
 
@@ -279,7 +280,6 @@ def leave_carcass(w, place, beast, herd_name, holders, cause, role_meat, parcel=
 
 
 # ---------------------------------------------------------------------- set things: a catch found by going to it (brief 4c §4)
-NUM = ("no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve")
 
 
 def is_trap(c) -> bool:
@@ -366,7 +366,7 @@ def catch_words(w, c) -> str:
     n = {}
     for x in catch(w, c):
         n[x["kind"]] = n.get(x["kind"], 0) + int(x.get("n", 1))
-    bits = [(("an " if k[0] in "aeiou" else "a ") + k) if q == 1 else f"{NUM[q] if q < len(NUM) else 'a dozen or more'} {_plural(k)}"
+    bits = [(("an " if k[0] in "aeiou" else "a ") + k) if q == 1 else f"{num_word(q)} {_plural(k)}"
             for k, q in sorted(n.items(), key=lambda kv: (-kv[1], kv[0]))]
     return " and ".join(bits)
 

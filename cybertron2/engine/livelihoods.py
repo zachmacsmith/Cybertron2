@@ -221,15 +221,11 @@ def experts_for(working: int) -> int:
     return 0
 
 
-def class_range(tech) -> tuple:
-    from cybertron2.engine import learning as LR
-    return LR.curve_range(tech)
-
-
 def skill_for(tech, band, key) -> float:
     """A founder's skill in a craft by band (u11 §3.1): an expert the top half of the class's range, a capable member the middle, the
     broad band the low end; keyed."""
-    lo, hi = class_range(tech)
+    from cybertron2.engine import learning as LR
+    lo, hi = LR.curve_range(tech)
     x = keyed(*key)
     if band == "expert":
         a, b = lo + 0.55 * (hi - lo), hi
@@ -407,9 +403,6 @@ def fill(world: dict, skills: dict | None = None, seed=None, lines=True) -> dict
             H = HOLDINGS[kind]
             for bid in bids:
                 sp = next((s for s, who in experts.items() if kind in (ROWS[core[0]]["specialisms"][s].get("capital") or [])), None) if core else None
-                if not sp and second:
-                    sp2 = next((s for s, d in ROWS[second[0]]["specialisms"].items() if kind in (d.get("capital") or [])), None)
-                    sp = None
                 who = experts.get(sp) if sp else None
                 if who is None:
                     able = [n for n in order if any((agents[n]["knows"].get(t) or {}).get("level") in ("capable", "known") for t in H["working"])

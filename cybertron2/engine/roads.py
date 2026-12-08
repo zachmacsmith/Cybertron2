@@ -14,7 +14,7 @@ from __future__ import annotations
 from types import SimpleNamespace
 
 from cybertron2.engine import environment as EV, fuse as FU, things as TH
-from cybertron2.engine.data import ITEMS, LANDMARKS, ROADS, TERRAIN, WEATHER
+from cybertron2.engine.data import ITEMS, LANDMARKS, ROADS, TERRAIN
 from cybertron2.engine.world import Refused
 
 
@@ -717,7 +717,7 @@ def _ch_take(w, today, name, e, a):
         want = str(a.get("item") or "").lower()
         if want and want != item:
             continue
-        load = sum(qq * ITEMS[i]["weight"] for i, qq in w.goods(w.hands(name)).items())
+        load = w.load(name)                                                  # a carried infant counts (D2-141)
         room = (cap - load) / max(1e-9, ITEMS[item]["weight"]) if ITEMS[item]["weight"] else q
         x = round(min(q, float(a.get("qty") or q), max(0.0, room)), 6)
         if x > 1e-9:

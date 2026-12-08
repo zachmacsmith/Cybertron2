@@ -20,6 +20,7 @@ import math
 from cybertron2.engine import knowledge as KN
 from cybertron2.engine.data import CROP_OF, CROPS, FENCES, FITTINGS, ITEMS, SEED_CROP, TECHNIQUES, TURF
 from cybertron2.engine.here import Refused, show
+from cybertron2.engine.world import and_list
 
 ROLES = ("cows", "oxen", "bulls", "young")
 ROLE_WORD = {"cows": ("cow", "cows"), "oxen": ("ox", "oxen"), "bulls": ("bull", "bulls"), "young": ("calf", "calves")}
@@ -1285,15 +1286,11 @@ def ready(here, tech, key, a=None) -> str:
             if n <= 0:
                 by = sorted({x for h in hs if h["milked"]["day"] == here.day for x in h["milked"].get("by") or []})
                 return "no cow there is in milk" if not any(h.get("in_milk", 0) >= 0.5 for h in hs) else \
-                    "the cows in milk are milked today" + (f": {_names(by)} milked them" if by else "")
+                    "the cows in milk are milked today" + (f": {and_list(by)} milked them" if by else "")
         if y == "herd" and all(h.get("watched") == here.day and head(h) <= herd_capacity(here.p, h, here.day) for h in hs):
             by = sorted({x for h in hs if (h.get("herders") or {}).get("day") == here.day for x in (h["herders"].get("by") or [])})
-            return "the beasts there are watched today" + (f": {_names(by)} {'is' if len(by) == 1 else 'are'} watching them" if by else "")
+            return "the beasts there are watched today" + (f": {and_list(by)} {'is' if len(by) == 1 else 'are'} watching them" if by else "")
     return ""
-
-
-def _names(xs) -> str:
-    return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
 
 
 def drive(here, a, party) -> str:
@@ -1406,7 +1403,6 @@ def _crops(w, rec_):
     _works_night(w, rec_)
     f = w.p["farming"]
     year = w.year_days()
-    winter = w.calendar()["season"] == "winter"
     slot = grow_days(year, "grain")
     names = names_of(w)
     for pid, par in w.s["parcels"].items():

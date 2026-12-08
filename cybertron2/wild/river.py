@@ -395,7 +395,6 @@ def day_context(w, node, here_day=None):
     the flow and last night's, the year's best night, the first and the ended runs, otters, a heronry, set traps, the weir's overflow,
     the fen, the resident fish."""
     from cybertron2.engine import wild as WL
-    from cybertron2.wild import runs as RU
     from cybertron2.wild.kinds import ROB_SETS
     st = (w.s.get("wild") or {}).get("state") or {}
     m = WL.model(w)

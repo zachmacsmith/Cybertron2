@@ -11,7 +11,8 @@ from cybertron2.engine import life as LF, needs as NE
 from cybertron2.engine.data import DECAY, EDIBLE, FITTINGS, ITEMS, THINGS
 
 FIRE = tuple(f for f, d in FITTINGS.items() if d.get("fire"))
-from cybertron2.engine.world import Refused, show_fine
+from cybertron2.engine.world import show_fine
+from cybertron2.engine.world import and_list
 
 GOING_OFF = ("fish", "dried fish", "salt fish")   # store goods whose going off is smelt the morning after (signs pass, 17 Nov)
 GOING_OFF_LEAST = 0.2                                # at least this much lost in the night to be smelt (calibrate)
@@ -551,7 +552,7 @@ def _kept_words(m) -> str:
     for k in m["kept"]:
         e = by.setdefault((k.get("n"), k.get("words")), {})
         e[k["item"]] = e.get(k["item"], 0.0) + float(k["qty"])
-    bits = [f"rule {n}" + (f" (“{words}”)" if words else "") + " kept back " + _and([f"{show_fine(q)} {i}" for i, q in sorted(g.items())])
+    bits = [f"rule {n}" + (f" (“{words}”)" if words else "") + " kept back " + and_list([f"{show_fine(q)} {i}" for i, q in sorted(g.items())])
             for (n, words), g in by.items()]
     return "the household's " + "; ".join(bits) + "."
 
@@ -559,16 +560,12 @@ def _kept_words(m) -> str:
 CRUMB = 0.1                                       # less than this of a good is said as crumbs, not a figure (L-178, W-111)
 
 
-def _and(xs) -> str:
-    return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
-
-
 def _goods_words(pairs) -> str:
     """Goods as people say them: the amounts that count, and the rest as crumbs of them ('0.05 greens' is no meal's figure)."""
     big = [f"{show_fine(q)} {i}" for i, q in pairs if float(q) >= CRUMB]
     bits = [i for i, q in pairs if float(q) < CRUMB]
-    crumbs = f"crumbs of {_and(bits)}" if bits else ""
-    return _and(big + ([crumbs] if crumbs else [])) if big else crumbs
+    crumbs = f"crumbs of {and_list(bits)}" if bits else ""
+    return and_list(big + ([crumbs] if crumbs else [])) if big else crumbs
 
 
 def meal_lines(w, name, rec) -> list:

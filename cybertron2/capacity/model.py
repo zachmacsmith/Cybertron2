@@ -319,8 +319,7 @@ def stores_food(w, nodes=None, cook="boiled", r=None) -> float:
 
 def first_harvest(w, nodes=None, level=None) -> dict:
     """Days from now to the first crop the people bring in: a standing crop that ripens before the frost, or the next sowing's."""
-    sl, year = w.season_len, w.year_days()
-    cal = w.calendar()
+    year = w.year_days()
     best, lost = None, []
     f = w.p["farming"]
     season_of = lambda d: w.calendar(d)["season"]                              # noqa: E731

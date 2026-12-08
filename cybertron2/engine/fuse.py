@@ -10,7 +10,6 @@ answer does). The roads package adds meetings, finds and crossings the same way;
 """
 from __future__ import annotations
 
-from cybertron2.engine import environment as EV
 from cybertron2.engine.data import FUSE, ITEMS
 from cybertron2.engine.world import Refused
 

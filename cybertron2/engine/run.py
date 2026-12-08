@@ -22,7 +22,7 @@ from cybertron2.engine import branch as BR, evening as EVN, journal as JN, memor
 from cybertron2.engine import core as CORE
 from cybertron2.engine import shapes as SHAPES
 from cybertron2.engine.converse import Conversations
-from cybertron2.engine.data import EDIBLE, TECHNIQUES
+from cybertron2.engine.data import EDIBLE
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import Refused, World, load_spec
 
@@ -246,6 +246,14 @@ def decide(w, name, text, opening, system, backend, conv, talk=None, schema=None
         J.response(key, attempts, out, reasoning, usage, usage.get("history") or ctx["transport"])
     return out or {}, {"model": model, "usage": usage, "seconds": round(time.monotonic() - t0, 1), "thinking": reasoning,
                        "sent": ctx["text"], "opening": ctx["text"] is opening, "key": key}
+
+
+def memory_text(w, n, results, nights, span) -> str:
+    """The memory request (D4-61: one memory rewritten, or appended for weak models) and the question of what is kept for good
+    (D4-64), without the closing line: at the night it is asked alone, at the evening it is folded into the evening's ask."""
+    t = (MEM.request(w, n, Mind(w, n), results, nights, span) if MEM.rewriting(w, n)
+         else PR.memory_prompt(Mind(w, n), results, nights, span))
+    return t.replace(" Reply with JSON only.", "") + "\n\n" + MEM.kept_request(w, n)
 
 
 def _parallel(fn, jobs: dict, workers, tally=None) -> tuple[dict, dict, dict]:
@@ -525,9 +533,7 @@ def evening_step(w, names, results, budget, used, talk_log, openings, systems, b
     spans, mem_texts = {}, {}
     for n in fold:
         spans[n] = f"{PC._day(w, conv.c[n]['day0'] if n in conv.c else w.d)} to {PC._day(w, w.d)}"
-        t = (MEM.request(w, n, Mind(w, n), results[n], [], spans[n]) if MEM.rewriting(w, n)
-             else PR.memory_prompt(Mind(w, n), results[n], [], spans[n]))
-        mem_texts[n] = t.replace(" Reply with JSON only.", "") + "\n\n" + MEM.kept_request(w, n)
+        mem_texts[n] = memory_text(w, n, results[n], [], spans[n])        # folded into the evening's ask, which closes with JSON only
     for n in called:
         a = w.s["people"][n]
         came = None
@@ -671,8 +677,8 @@ def night_lines(w, rec) -> dict:
             L.append("The night's weather put the fire out: you lay cold till morning.")
         wk = (rec.get("work") or {}).get(n)
         if n in rec["missed"] and n in (rec.get("work_short") or []):         # the day's work made it a missed meal (D4-108)
-            L.append(f"You ate a ration's worth, but after the day's work it was not enough: you went to bed hungry, a missed meal. "
-                     f"A lighter day would have filled you.")
+            L.append("You ate a ration's worth, but after the day's work it was not enough: you went to bed hungry, a missed meal. "
+                     "A lighter day would have filled you.")
         elif n in rec["missed"]:
             L.append("You went to bed without enough to eat: a missed meal.")
             raw = rec.get("uncooked", {}).get(n)
@@ -1226,10 +1232,7 @@ def run(spec_path, out_dir, backend=None, days=None, workers=12, bots=False, see
             if ending:
                 spans = {n: f"{PC._day(w, conv.c[n]['day0'] if n in conv.c else day)} to {PC._day(w, day)}" for n in ending}
                 rewrite = {n: MEM.rewriting(w, n) for n in ending}            # D4-61: one memory, rewritten (append for weak models)
-                texts = {n: (MEM.request(w, n, Mind(w, n), results[n], nights.get(n, []), spans[n]) if rewrite[n]
-                             else PR.memory_prompt(Mind(w, n), results[n], nights.get(n, []), spans[n])) for n in ending}
-                texts = {n: t.replace(" Reply with JSON only.", "") + "\n\n" + MEM.kept_request(w, n) + "\n\nReply with JSON only."
-                         for n, t in texts.items()}                             # kept for good, its own question (D4-64)
+                texts = {n: memory_text(w, n, results[n], nights.get(n, []), spans[n]) + "\n\nReply with JSON only." for n in ending}
                 keep = {n: json.loads(conv.c[n]["schema"]) for n in ending if n in conv.c}   # the stretch's own schema: it continues
                 mr, mm, me = _parallel(lambda n: decide(w, n, texts[n], openings[n] + "\n\n" + texts[n], systems[n], backend, conv,
                                                         schema=keep.get(n), transit=True, kind="memory"),

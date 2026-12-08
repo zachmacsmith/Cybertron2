@@ -15,12 +15,10 @@ from __future__ import annotations
 
 import re
 
-from cybertron2.engine.data import ITEMS
 from cybertron2.engine.here import Refused, show
 
 
 # ---------------------------------------------------------------------- reading legs from what agents write
-SEASONS = ("spring", "summer", "autumn", "winter")
 
 
 def _season_days(text, day, cal):

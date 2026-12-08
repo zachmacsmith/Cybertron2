@@ -13,6 +13,7 @@ from __future__ import annotations
 from collections import deque
 
 from cybertron2.engine.data import COVERS, LAYOUT, ROADS
+from cybertron2.engine.world import and_list, num_word
 
 SIDES = ("centre", "north", "east", "south", "west")
 
@@ -263,14 +264,14 @@ def layout_lines(w, name) -> list:
         where = [side_words(side(w, pid))] if side(w, pid) != "centre" else []
         where += [height_words(height(w, pid))] if height(w, pid) != 1 else []      # a world that sets none: no words for them
         out.append(f"{names[pid]} ({what})" + (" lies " + ", ".join(where) if where else "")
-                   + (f"; next to {_and(nb)}" if nb else "; set apart from the rest"))
+                   + (f"; next to {and_list(nb)}" if nb else "; set apart from the rest"))
     for bid, b in sorted(w.s["buildings"].items()):                          # rich and grand: named in the overview (D2-171)
         if b["node"] == node and not b.get("unfinished") and tier_words(b):
             out.append(f"{tier_words(b)} on {names.get(b['parcel'], b['parcel'])}")
     for rid, other, end in road_ends(w, node):
         if not way_known(w, name, rid, node):
             continue
-        where = _and([names.get(p, p) for p in end["parcels"]]) or "the village"
+        where = and_list([names.get(p, p) for p in end["parcels"]]) or "the village"
         to = w.s["nodes"][other]["name"] if w.knows_place(name, other) else w.s["roads"][rid].get("way", "an unexplored way")
         out.append(f"the way to {to} leaves from {where}" + (f", {side_words(end['side'])}" if end["side"] != "centre" else ""))
     return out
@@ -328,18 +329,10 @@ def overview(w, node, viewer=None) -> list:
     return lines[:hi] if len(lines) >= lo else lines
 
 
-NUMBERS = ("no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve")
-
-
 def _count(n, word) -> str:
-    num = NUMBERS[n] if 0 <= n < len(NUMBERS) else str(n)
+    num = num_word(n, str(n))
     if word == "cattle":
         return f"{num} head of cattle"
     if word == "person":
         return f"{num} {'person' if n == 1 else 'people'}"
     return f"{num} {word}{'s' if n != 1 and not word.endswith('s') else ''}"
-
-
-def _and(xs) -> str:
-    xs = list(xs)
-    return xs[0] if len(xs) == 1 else (", ".join(xs[:-1]) + " and " + xs[-1]) if xs else ""

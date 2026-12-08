@@ -70,7 +70,6 @@ def check(b) -> list:
     P, C = b.P, b.C
     for c in C.values():
         m, f = P[c.m], P[c.f]
-        bs = sorted(P[k].born for k in c.kids)
         for k in c.kids:
             y = P[k].born
             if m.born is not None and not 15 <= y - m.born <= 47:

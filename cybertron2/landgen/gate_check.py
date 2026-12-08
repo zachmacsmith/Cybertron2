@@ -84,7 +84,6 @@ def people_checks(world: dict) -> list:
                 _f(out, "P3", "refuse" if couple["livelihood_land"] else "report", f"{hh}: {lv} does not fit the land here", hh)
             if LV.ROWS[lv].get("status") != "built":
                 _f(out, "P15", "refuse", f"{hh}: {lv} is not built", hh)
-        bands = {n: agents[n].get("band") for n in ms}
         specs = [agents[n].get("specialism") for n in ms if agents[n].get("specialism")]
         if len(specs) != len(set(specs)):                                      # P12
             _f(out, "P12", "warn", f"{hh}: two experts in one specialism", hh)

@@ -18,7 +18,8 @@ from __future__ import annotations
 
 # ---------------------------------------------------------------------------------------------------------------------- data
 # The goods by what they meet (u5 §3; wave1 §2.3, est.)
-DRY = ("grain", "rye", "oats", "beans", "meal", "flour", "salt", "bread")                    # floor damp x2, x1.5 in sacks or baskets
+GRAINS = ("grain", "rye", "beans")                                                          # a granary's goods; "grain" in a book
+DRY = GRAINS + ("meal", "flour", "salt", "bread")                                 # floor damp x2, x1.5 in sacks or baskets
 CURED = ("dried fish", "dried meat", "smoked fish", "smoked meat", "hard-cured fish", "hard-cured meat")   # floor damp x3, x1.5 baskets
 SALTED = ("salt fish", "salt meat")                                                          # out of brine x1.5
 FLIES = ("fish", "meat", "smoking fish", "smoking meat", "drying fish", "drying meat", "cheese")   # flies in the warm season x1.5
@@ -34,7 +35,7 @@ PENALTY = {"floor damp": {"dry": 2.0, "cured": 3.0}, "flies": 1.5, "brine": 1.5,
 # it takes (`suits`: None any), what it removes (`removes`) and adds (`adds`), its vermin factor (`vermin`). The loose floor of a
 # ground-floor room and of an upper storey are spaces of their own; the door pile is outside (wild._left_out, at 1.5).
 SPACES = {
-    "granary": {"holds": 400, "by": "space", "suits": ("grain", "rye", "beans", "oats"), "removes": ("floor damp",), "vermin": 0.6,
+    "granary": {"holds": 400, "by": "space", "suits": GRAINS, "removes": ("floor damp",), "vermin": 0.6,
                 "words": "on the granary floor"},
     "cellar": {"holds": 30, "by": "footprint", "suits": None, "removes": ("warm", "frost"), "adds": ("cellar damp",), "vermin": 1.0,
                "words": "in the cellar"},
@@ -111,18 +112,6 @@ def register_techniques(techniques) -> None:
 
 
 # ---------------------------------------------------------------------------------------------------------------------- the sort
-def _weight(item) -> float:
-    from cybertron2.engine.data import ITEMS as I
-    return float(I.get(item, {}).get("weight", 1))
-
-
-def _kg_floor(item) -> float:
-    """Loose kg a unit takes of free floor: goods stacked by the wall (fuel, straw, hay, stone) take less (STORES `stack`, W-97)."""
-    from cybertron2.engine.data import STORES
-    st = (STORES.get("stack") or {}).get(item)
-    return _weight(item) * (float(STORES["floor"]) / float(st) if st else 1.0)
-
-
 def suits(row, item) -> bool:
     s = row.get("suits")
     return s is None or item in s
@@ -154,9 +143,9 @@ def container_spaces(goods) -> float:
 def factor(item, kind, season=None, cold=False) -> float:
     """The penalties a good keeps at in a portion of `kind` (a space or a container), multiplied (u5 §3): what its place leaves."""
     if kind in CONTAINERS:
-        row, half, base = CONTAINERS[kind], CONTAINERS[kind].get("half", ()), "floor"
+        row, half, _base = CONTAINERS[kind], CONTAINERS[kind].get("half", ()), "floor"
     else:
-        row, half, base = SPACES.get(kind, SPACES["floor"]), (), kind
+        row, half, _base = SPACES.get(kind, SPACES["floor"]), (), kind
     rm = set(row.get("removes", ()))
     k = 1.0
     damp = "cellar damp" in (row.get("adds") or ()) or "floor damp" not in rm
@@ -214,7 +203,7 @@ def portions(b, goods, book=None, season=None, cold=False) -> dict:
 
     def put(item, kind, q):
         floor_like = kind in ("floor", "upper floor")
-        wt = _kg_floor(item) if floor_like else _weight(item)
+        wt = BL._floor_weight(item) if floor_like else BL._weight(item)
         take = min(q, room[kind] / wt) if wt > 0 else q
         if take <= 1e-9:
             return 0.0

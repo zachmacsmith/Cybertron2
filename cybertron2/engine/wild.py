@@ -146,7 +146,6 @@ def night(w, rec) -> None:
             for food in ("crops", "stores"):
                 if real[food][i] <= 1e-9:
                     st["pulse"][food][i] = 0.0
-    before = {f: list(st["pulse"][f]) for f in ("crops", "stores")}
     harvest = _follow_harvest(w, m, st, real)                             # the vermin come in to full stores
     scale, pools = _shared_pre(w, m, st)                                  # what the land's plants hold for the wild kinds (D2-202)
     scale["stores"] = harvest
@@ -182,7 +181,7 @@ def night(w, rec) -> None:
                 by = (eff.get("eaten_by") or {}).get("crops") or {}            # raid takes it where the flock lands, not on top of it
                 tot_k = sum(float(v[i]) for v in by.values()) or 0.0
                 fl = sum(float(v[i]) for k, v in by.items() if (_near(k) or {}).get("flock")) / tot_k if tot_k > 0 else 0.0
-                standing = _crop_food_qty(w, node)
+                standing = _crop_food(w, node)
                 flock_budget[node] = {"qty": share * fl * standing, "standing": standing}
                 lost = _crops(w, node, share * (1.0 - fl))
                 if lost > 1e-6:
@@ -1231,7 +1230,6 @@ def REGIMES_ON(w, node) -> dict:
 
 def _regime_kills(w, m, st) -> None:
     """A rare regime's kill among kinds (a great freeze: the fowl, the owls), in each area of a village where it holds."""
-    from cybertron2.wild.kinds import REGIMES
     for node in sorted(set(m.nodes)):
         on_ = REGIMES_ON(w, node) if node in w.s["nodes"] else {}
         for name, rg in on_.items():
@@ -2407,8 +2405,6 @@ def hunt(here, members, tech, key, place_name, y, a) -> dict:
     Looking for one thing makes it likelier and the rest less likely, never impossible. Returns {"food": {name: food}, "lines":
     {name: the hunt's events in order, as that member knows them}, "tails": {name: what they noticed on the way}}."""
     from cybertron2.engine.data import ITEMS, RESOURCES, TECHNIQUES, THINGS
-    from cybertron2.engine import things as TH
-    import numpy as np
     w = here._w
     names = [mb["name"] for mb in members]
     if not on(w) or not (w.s.get("wild") or {}).get("state"):
@@ -2839,6 +2835,7 @@ def watch(here, pid, y, place_name, a=None) -> str:
 
 
 def _crop_food(w, node) -> float:
+    """The standing crop on a node's fields, in its own units (what `_crops` draws a share of)."""
     from cybertron2.engine import farm as FM
     return sum(float(c.get("left", 0.0)) for pid, par in w.s["parcels"].items() if par["node"] == node
                for _, _, c in FM.standing(par) if c.get("area_left", 0) > 1e-6)
@@ -2854,13 +2851,6 @@ def _store_food(w, node) -> float:
     out += sum(float(q) * float(LEFT_OUT["exposure"]) for _, c in _left_out(w, node, vermin=True)
                for item, q in (c.get("goods") or {}).items() if item in DRY_STORES)
     return out
-
-
-def _crop_food_qty(w, node) -> float:
-    """The standing crop on a node's fields, in its own units (what `_crops` draws a share of)."""
-    from cybertron2.engine import farm as FM
-    return sum(float(c.get("left", 0.0)) for pid, par in w.s["parcels"].items() if par["node"] == node
-               for _, _, c in FM.standing(par) if c.get("area_left", 0) > 1e-6)
 
 
 def _crops(w, node, share) -> float:
@@ -3230,7 +3220,7 @@ def _runs_night(w, m) -> dict:
     down meets the upstream gear first, one going up the downstream first; the otters rob the unwatched traps in the
     water; the river's flow wears the weirs and a spate wrecks the traps; and the runs move on (with tomorrow's cue, and the dams shut
     tonight holding a run going up as it arrives)."""
-    from cybertron2.engine.data import ITEMS, WATER_WORKS
+    from cybertron2.engine.data import WATER_WORKS
     from cybertron2.wild import runs as RU
     import copy
     st = w.s["wild"]["state"]
@@ -3533,10 +3523,6 @@ def run_take(here, mind, tech, key, units, x=1.0) -> tuple:
             food += float(q) * n * float((ITEMS.get(item) or {}).get("food", 0.0))
         MT.raise_familiar(here, mind, k, MT.FAMILIAR["take"], tech)
     here.apply("set_wild", path=["state", "runs", "pulses"], value=st2["runs"]["pulses"])
-    words = " and ".join(f"{n} {k if n == 1 else _plural_of(k)}" for k, n in sorted(got.items()))
-    return food, f" From the run in the water you took {words}."
-
-
-def _plural_of(k) -> str:
     from cybertron2.engine import things as TH
-    return TH._plural(k)
+    words = " and ".join(f"{n} {k if n == 1 else TH._plural(k)}" for k, n in sorted(got.items()))
+    return food, f" From the run in the water you took {words}."
