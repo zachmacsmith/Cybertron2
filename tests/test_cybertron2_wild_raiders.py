@@ -99,7 +99,9 @@ def test_a_set_snare_catches_with_nobody_there_can_be_robbed_and_ends_after_its_
         w.s["containers"][cid]["goods"] = {"meat": 0.18}
         r = _do(w, "Tom", {"do": "take", "item": "meat", "from": par["name"]})
         assert "took" in r.lower() or "found no" in r.lower() or "looked" in r.lower()
-    for _ in range(10):
+    for _ in range(60):                                                            # each snare torn 1 in 6 a night: five all gone
+        if w.s["containers"][cid]["set"].get("sprung") is not None:                # in 16 nights only about 3 times in 4; in 60,
+            break                                                                  # all but 1 in 10,000
         N.night(w); w.s["day"] += 1; w.s["today"] = R.blank_today()
     assert w.s["containers"][cid]["set"].get("sprung") is not None                 # spent after its life
 
