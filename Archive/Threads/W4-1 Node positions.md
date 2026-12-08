@@ -19,7 +19,6 @@ done 8 Dec: World.__init__ copies a node's xy (floats) into s['nodes'] where the
 
 
 ## Mentioned by
-- [[WA-8 Building phase 0 of the overhaul's build plan|Building phase 0 of the overhaul's build plan (WA-8)]]
 - [[LB-1 Eelmouth's weir writes three building fields the declared world shape…|Eelmouth's weir writes three building fields the declared world shape… (LB-1)]]
 - [[Record-keeping to enforcement redesign from post-hoc auditability to…|Record-keeping to enforcement redesign: from post-hoc auditability to…]]
 - [[Goods with identity pieces in the kernel|Goods with identity: pieces in the kernel]]

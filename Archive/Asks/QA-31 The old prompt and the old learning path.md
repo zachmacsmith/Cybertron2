@@ -23,4 +23,3 @@ updated: "2026-12-08"
 
 ## Mentioned by
 - [[DA-10 The peoples world w4 and the multi-model runs world move to the core…|The peoples world w4 and the multi-model runs world move to the core… (DA-10)]]
-- [[WA-8 Building phase 0 of the overhaul's build plan|Building phase 0 of the overhaul's build plan (WA-8)]]

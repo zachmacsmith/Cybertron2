@@ -24,5 +24,4 @@ built 8 Dec (tools/arch_checks.py behaviour), removed the same day for arch's st
 
 
 ## Mentioned by
-- [[WA-8 Building phase 0 of the overhaul's build plan|Building phase 0 of the overhaul's build plan (WA-8)]]
 - [[Proposal the overhaul's build plan|Proposal: the overhaul's build plan]]

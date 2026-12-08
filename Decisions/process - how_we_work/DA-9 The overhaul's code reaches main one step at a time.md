@@ -23,5 +23,6 @@ conversation (8 Dec: "Go ahead with everything (8 Dec, answering [[QA-30 How the
 
 ## Mentioned by
 - [[QA-30 How the overhaul's code reaches main|How the overhaul's code reaches main (QA-30)]]
+- [[WA-8 Building phase 0 of the overhaul's build plan|Building phase 0 of the overhaul's build plan (WA-8)]]
 - [[Proposal the overhaul's build plan|Proposal: the overhaul's build plan]]
 - [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]

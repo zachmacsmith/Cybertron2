@@ -23,5 +23,4 @@ conversation (25 Nov: "All haiku should be a warning flag not a block")
 
 ## Mentioned by
 - [[Q-204 Whether the 'never an all-Haiku society' rule is noted as not…|Whether the 'never an all-Haiku society' rule is noted as not… (Q-204)]]
-- [[WA-8 Building phase 0 of the overhaul's build plan|Building phase 0 of the overhaul's build plan (WA-8)]]
 - [[Aims|Aims]]
