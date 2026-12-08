@@ -17,3 +17,10 @@ def _no_start_gate(request, monkeypatch):
     from cybertron2.engine import run as R
     monkeypatch.setattr(R, "start_gate", lambda spec, ungated=False: {
         "line": "gate: not checked (tests)", "verdict": "not checked", "ungated": False, "refuse": [], "waived": []})
+
+
+@pytest.fixture(autouse=True, scope="session")
+def _world_store(tmp_path_factory):
+    """Built worlds written by tests go to a scratch store, never the repository's `worlds/` (DV-5; cybertron2/world_format)."""
+    import os
+    os.environ.setdefault("CYBERTRON2_WORLDS", str(tmp_path_factory.mktemp("worlds")))

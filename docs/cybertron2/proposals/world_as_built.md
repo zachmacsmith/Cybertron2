@@ -480,6 +480,7 @@ to build, before any "byte-identical" proof in §10 can mean anything.
 
 ## History
 
+- **8 Dec 2026:** built in part under DV-5 (WV-8): determinism (1baf57d2); the built world as a content-addressed directory with manifest, statement, land, report, creation record, and an attempts log from the seed loops (`cybertron2/world_format/`); the statement checked and run settings kept out of a world's id (`landgen/statement.py`). Not built, by Zach's call: the orchestrator, the cache, cross-stage repair, byte-identity with the old generator. Plan: `docs/review/37_growth/02zzzq_pipeline/design/07_build_plan.md`.
 - 8 Dec 2026: accepted in part: DV-5 (The generator is rebuilt now, lean: the same statement gives the same world in a).
 - **8 Dec 2026:** written by the c2viz session for WV-6 at Zach's ask ("Bring this together into both research writeups and a design
   spec"), from the research in `docs/review/37_growth/02zzzq_pipeline/`: seven notes (Fable and Opus on failures and on intent;

@@ -7,7 +7,7 @@ state: active
 created: "2026-12-08"
 seq: 131
 parent: ["WV-6"]
-next: "step 2: the built world as a directory (cybertron2/world_format: manifest, statement, land, report, creation record, attempts log; runs name their world)"
+next: "step 4: forward stages (write._generate cut into named functions with typed inputs; world ids of the stored statements unchanged), then a range report from the attempts log; step 5 (the engine reads the built world) after"
 notes: started
 started: 8 Dec
 table: in_progress

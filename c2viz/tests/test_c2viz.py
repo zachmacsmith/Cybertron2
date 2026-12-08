@@ -63,7 +63,7 @@ def test_a_generated_world_is_drawn_from_its_ground_truth(tmp_path):
     from cybertron2.engine.world import World
     spec = yaml.safe_load((ROOT / "cybertron2/specs/twin_bays_gen.yaml").read_text())
     world, cells, report = LW.generate(spec, str(ROOT / "cybertron2/specs/twin_bays_gen.yaml"))
-    LW.write(world, cells, report, str(tmp_path / "w.yaml"))
+    LW.write(world, cells, report, str(tmp_path / "w.yaml"), store=False)
     w = World({**world, "agents": world.get("agents") or {}})            # the land and roads; no people needed
     land = GR.pack(tmp_path, world, w.s["roads"], tmp_path / "w.cells.npz")
     assert land and land["roads_check"]["roads"] == len(w.s["roads"]) and land["roads_check"]["unmatched"] == []

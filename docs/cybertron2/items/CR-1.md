@@ -6,7 +6,7 @@ owner: c2viz
 state: open
 created: "2026-12-08"
 seq: 13
-parent: ["WV-7"]
+parent: ["WV-6"]
 next: "09_response_to_critique.md C1 proposes the map: analysis/admission and analysis/capacity beside the engine, called by W-112's runner and gen's finish; the engine imports neither; O19 dropped for W-112's plan; O2 becomes import-linter contracts. Needs the arch session's agreement before M2"
 resolution: c2viz and arch reconcile one shared package map (format, defs, capacity, gates/admission, gen, engine) and one import-layer/schema enforcement stack before M2 or Phase 1 builds start
 table: conflicts

@@ -511,22 +511,31 @@ def main():
     if "--seeds" in sys.argv:
         seeds = [int(x) for x in sys.argv[sys.argv.index("--seeds") + 1].split(",")]
     out = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else os.path.join(os.path.dirname(__file__), "water")
+    from cybertron2.world_format import attempts as AT
     for wh in which:
+        log = AT.Attempts(f"water/{wh}")                                   # every seed tried, kept or not, and why (DV-5)
         for seed in seeds:
             try:
                 s, world, cells, report = make(wh, seed)
             except Exception as e:  # noqa: BLE001
                 print(wh, seed, "refused:", str(e)[:240], flush=True)
+                log.add(None, seed, "error", reason=str(e)[:400])
                 continue
+            measures = {"people": len(world.get("agents") or {}), "design": report.get("design"),
+                        "spring_and_mill": report.get("spring_and_mill"), "craft_gates": report.get("craft_gates")}
             if report.get("refused") or not world.get("agents"):
                 print(wh, seed, "refused by checks:", report.get("refused"), flush=True)
+                log.add(s, seed, "refused", reason={"checks": report.get("refused")}, measures=measures)
                 continue
             print(wh, seed, "people", len(world["agents"]), json.dumps(report.get("design")), json.dumps(report.get("spring_and_mill")),
                   flush=True)
-            if not ok(wh, report):
+            if not ok(wh, report):                                          # passed the generator's checks, not this script's wish
+                print(wh, seed, "set aside by ok()", flush=True)
+                log.add(s, seed, "set aside", reason=f"make_water_worlds.ok('{wh}')", measures=measures)
                 continue
             os.makedirs(out, exist_ok=True)
-            W.write(world, cells, report, os.path.join(out, f"{wh}.yaml"), picture=os.path.join(out, f"{wh}.png"))
+            att = log.add(s, seed, "kept", measures=measures)
+            W.write(world, cells, report, os.path.join(out, f"{wh}.yaml"), picture=os.path.join(out, f"{wh}.png"), attempt=att)
             print(wh, "written:", os.path.join(out, f"{wh}.yaml"), "seed", seed, flush=True)
             break
 

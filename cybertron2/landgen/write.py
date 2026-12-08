@@ -250,18 +250,38 @@ def generate(spec: dict, path: str | None = None, people: bool = False, describe
     """A world file with gaps in; (the complete world file, the cells as arrays, the report) out. With people, twice: the land is
     sized first for households of the default size, then again for the people generate.py actually made (its tree depends on the
     lines and the seed, not the land, so the people are the same both times: D2-161 holds for them)."""
+    from cybertron2.landgen import statement as SM
+    SM.validate(spec)                                                      # a key or word nothing reads is refused, by name (DV-5)
     if not people:
-        return _generate(spec, path, False, describe, out_path)
+        return _finish(spec, *_generate(spec, path, False, describe, out_path))
     world, cells, report = _generate(spec, path, True, False, None, provisional=True)
     if "capacity, people as generated" not in report["checks"]:
-        return world, cells, report                                        # refused on the first pass: the report says why
+        return _finish(spec, world, cells, report)                         # refused on the first pass: the report says why
+    first = [{**ev, "pass": "first, sized for households of the default size"} for ev in report.get("_creation") or []]
     counts = {k: v["people"] for k, v in report["checks"]["capacity, people as generated"]["detail"].items()}
     by_key = {v["name"]: k for k, v in report["nodes"].items()}
     spec2 = copy.deepcopy(spec)
     spec2.setdefault("generate", {})["_people"] = {by_key[n]: c for n, c in counts.items() if c}
     spec2["generate"]["_names"] = {k: v["name"] for k, v in report["nodes"].items()}   # the land resized for them may name the place
                                                                                        # otherwise, and the people go by its name
-    return _generate(spec2, path, True, describe, out_path)
+    world, cells, report = _generate(spec2, path, True, describe, out_path)
+    report["_creation"] = first + [{"event": "land resized for the people made", "people": counts}] + [
+        {**ev, "pass": "second, sized for the people made"} for ev in report.get("_creation") or []]
+    return _finish(spec, world, cells, report)
+
+
+def _finish(spec: dict, world: dict, cells: dict, report: dict) -> tuple[dict, dict, dict]:
+    """What a built world keeps of its making (DV-5): the statement as given, and each layer's hash as the generator left it, so a
+    script's later change to the world is named in the manifest."""
+    from cybertron2 import world_format as WF
+    report["_statement"] = copy.deepcopy(spec)
+    report["_made"] = WF.layer_hashes(world)
+    return world, cells, report
+
+
+def _note(report: dict, event: str, **facts) -> None:
+    """One event of the creation record (DV-5; world_as_built.md §2.6): what the generator did and what it found, in order."""
+    report.setdefault("_creation", []).append({"event": event, **facts})
 
 
 def _generate(spec: dict, path, people: bool, describe: bool, out_path, provisional: bool = False) -> tuple[dict, dict, dict]:
@@ -286,10 +306,16 @@ def _generate(spec: dict, path, people: bool, describe: bool, out_path, provisio
         prims.append({"kind": "massif", "name": "hills", "at": [0.72, 0.62], "r": 0.22, "height": 340})
     if any("on an island" in (p_.get("is") or []) for p_ in pins) and "sea" not in kinds:
         prims = [{"kind": "sea", "name": "sea"}, {"kind": "landmass", "name": "island", "at": [0.5, 0.5], "r": 0.36}] + prims
+    _note(report, "statement read", seed=seed, configuration=conf.get("configuration"), size_km=conf["size_km"], km=conf["km"],
+          pinned=sorted(str(k) for k in (gen.get("places") or {})), shapes=[p_["kind"] for p_ in prims])
     L = P.build(conf, g, prims)
+    _note(report, "land made", cells=int(g.x.size), lakes=int(F.components(L.lake)[1]), rivers_laid=len(getattr(L, "rivers", None) or []),
+          sea_share=round(float(L.sea.mean()), 3))
     places = {k: dict(v or {}) for k, v in (gen.get("places") or {}).items()}
     settlements = ST.settle(L, conf, settings, places)
     extra, roads, pic = R.build(L, conf, settlements)
+    _note(report, "settled", places=[[s_.key, s_.kind, len(s_.parcels)] for s_ in settlements], wanted=int(conf["settlements"]),
+          other_nodes=[[x.key, x.kind] for x in extra], roads=len(roads))
     allnodes = settlements + extra
     villages = [s for s in settlements if s.kind != "vacant"]                # vacant places: land, no households (pin `vacant`)
     # names (D2-186): pinned places keep the name they were given
@@ -463,6 +489,9 @@ def _generate(spec: dict, path, people: bool, describe: bool, out_path, provisio
     if not provisional:                                                    # a first pass, sized for planned people, refuses only on physics
         failed += [k for k, v in report["checks"].items() if v["kind"] == "design" and not v["ok"] and k in required]
     report["refused"] = failed
+    _note(report, "checks", **{k: {"kind": v["kind"], "ok": bool(v["ok"])} for k, v in report["checks"].items()})
+    if failed:
+        _note(report, "refused", checks=failed)
     if people and not failed:
         from cybertron2.engine import generate as GEN
         built = GEN.build(_merged_for_people(world, settings), seed)
@@ -490,6 +519,9 @@ def _generate(spec: dict, path, people: bool, describe: bool, out_path, provisio
             report["checks"][f"economy: {k}"] = {"kind": "economy", "level": v["level"], "ok": v["ok"], "detail": v["detail"]}
             if not v["ok"] and v["level"] == "refuse" and k not in allowed:
                 report["refused"].append(f"economy: {k}")
+        _note(report, "people made", people=len(world.get("agents") or {}), households=len(members),
+              economy={k: bool(v["ok"]) for k, v in report["checks"].items() if k.startswith("economy: ")},
+              refused=[k for k in report["refused"] if k.startswith("economy: ")])
     if not provisional and not failed and "wild" in (({**settings, **world}).get("packs") or []):
         report["checks"]["predators within range"] = _predators(world, settings)
     cells = {"x": g.x, "y": g.y, "h": L.h, "sea": L.sea, "lake": L.lake, "slope": L.slope, "temp": L.temp, "moist": L.moist,
@@ -720,9 +752,22 @@ def landscape_checks(L, conf) -> dict:
     return out
 
 
-def write(world: dict, cells: dict, report: dict, out_path: str, picture: str | None = None) -> None:
+def write(world: dict, cells: dict, report: dict, out_path: str, picture: str | None = None, attempt: dict | None = None,
+          store: bool = True) -> str | None:
+    """The world beside out_path as before (the world file, its cells, its report), and as a built world in the store (DV-5;
+    cybertron2/world_format): the world file then names it (`generated.world`), and a run of it keeps that id. Returns the id."""
+    wid = None
+    if store and report.get("_statement") is not None:
+        from cybertron2 import world_format as WF
+        if picture:
+            from cybertron2.landgen import picture as PIC
+            PIC.render(report["_land"], picture, report["_picture"], scale=2)
+        wid, _ = WF.write(report["_statement"], world, cells, report, made=report.get("_made"), attempt=attempt, picture=picture)
+        world = {**world, "generated": {**(world.get("generated") or {}), "world": wid}}
+        picture = None
     head = (f"# Generated by cybertron2.landgen (stage 1; docs/cybertron2/proposals/generator_stage1.md), seed {report['seed']}.\n"
-            f"# The cells it was drawn from: {os.path.basename(out_path).rsplit('.', 1)[0]}.cells.npz; the report: .report.json.\n")
+            f"# The cells it was drawn from: {os.path.basename(out_path).rsplit('.', 1)[0]}.cells.npz; the report: .report.json.\n"
+            + (f"# The built world: {wid} in the world store (cybertron2/world_format).\n" if wid else ""))
     with open(out_path, "w") as f:
         f.write(head)
         yaml.safe_dump(world, f, sort_keys=False, allow_unicode=True, width=140)
@@ -734,3 +779,4 @@ def write(world: dict, cells: dict, report: dict, out_path: str, picture: str | 
     if picture:
         from cybertron2.landgen import picture as PIC
         PIC.render(report["_land"], picture, report["_picture"], scale=2)
+    return wid

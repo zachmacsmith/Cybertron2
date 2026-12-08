@@ -869,18 +869,27 @@ def keep_land(spec, spec_path, out) -> dict | None:
     gen = spec.get("generated") or {}
     if not gen.get("by") or not spec_path:
         return None
+    if gen.get("world"):                                                  # a built world (DV-5): its land, report and manifest from
+        from cybertron2 import world_format as WF                         # the store, so the run names the world it ran on
+        d = WF.find(gen["world"])
+        if d is not None:
+            shutil.copy(d / "land" / "cells.npz", out / "land.npz")
+            shutil.copy(d / "report.json", out / "land.report.json")
+            shutil.copy(d / "manifest.json", out / "world.manifest.json")
+            return {"kept": True, "world": gen["world"], "from": str(d), "sha256": hashlib.sha256((out / "land.npz").read_bytes()).hexdigest()}
+        print(f"land: built world {gen['world']} not in the store ({WF.store()}); looking beside the world file", flush=True)
     here = Path(spec_path).resolve().parent
     names = [n for n in (gen.get("cells"), Path(spec_path).stem + ".cells.npz") if n]
     src = next((here / Path(n).name for n in names if (here / Path(n).name).exists()), None)
     if src is None:
         print(f"land: not kept (no {' or '.join(Path(n).name for n in names)} beside the world file)", flush=True)
-        return {"kept": False, "looked_for": [Path(n).name for n in names]}
+        return {"kept": False, "world": gen.get("world"), "looked_for": [Path(n).name for n in names]}
     shutil.copy(src, out / "land.npz")
     for rep in (src.with_name(src.name.replace(".cells.npz", ".cells.report.json")), src.with_name(src.name.replace(".cells.npz", ".report.json"))):
         if rep.exists() and "nodes" in json.loads(rep.read_text()):          # the generator's report (sites), not the world's own
             shutil.copy(rep, out / "land.report.json")
             break
-    return {"kept": True, "from": src.name, "sha256": hashlib.sha256((out / "land.npz").read_bytes()).hexdigest()}
+    return {"kept": True, "world": gen.get("world"), "from": src.name, "sha256": hashlib.sha256((out / "land.npz").read_bytes()).hexdigest()}
 
 
 def run(spec_path, out_dir, backend=None, days=None, workers=12, bots=False, seed=None, until=None, mode="start", responders=None,

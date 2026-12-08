@@ -316,19 +316,25 @@ def main():
     if "--seeds" in sys.argv:
         seeds = [int(x) for x in sys.argv[sys.argv.index("--seeds") + 1].split(",")]
     out = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else os.path.join(os.path.dirname(__file__), "wild_region")
+    from cybertron2.world_format import attempts as AT
+    log = AT.Attempts("wild_region")                                       # every seed tried, kept or not, and why (DV-5)
     for seed in seeds:
         try:
             s, world, cells, report = make(seed)
         except Exception as e:  # noqa: BLE001
             print(seed, "refused:", str(e)[:200], flush=True)
+            log.add(None, seed, "error", reason=str(e)[:400])
             continue
+        measures = {"people": len(world.get("agents") or {}), "capacity": report["checks"].get("capacity", {}).get("detail")}
         if report.get("refused") or not world.get("agents"):
             print(seed, "refused:", report.get("refused"), json.dumps(report["checks"].get("capacity", {}).get("detail"))[:200], flush=True)
+            log.add(s, seed, "refused", reason={"checks": report.get("refused")}, measures=measures)
             continue
         print(seed, "made: people", len(world["agents"]), json.dumps(report["checks"].get("capacity, people as generated", {}).get("detail")),
               flush=True)
         os.makedirs(out, exist_ok=True)
-        W.write(world, cells, report, os.path.join(out, "wild_region.yaml"), picture=os.path.join(out, "wild_region.png"))
+        att = log.add(s, seed, "kept", measures=measures)
+        W.write(world, cells, report, os.path.join(out, "wild_region.yaml"), picture=os.path.join(out, "wild_region.png"), attempt=att)
         json.dump({"seed": seed, "capacity": capacity(world), "stores": report.get("stores_by_land"), "horizon": horizon(world),
                    "traders_and_mill": report.get("traders_and_mill"), "cast": report.get("cast"),
                    "wild": wild_summary(world),
