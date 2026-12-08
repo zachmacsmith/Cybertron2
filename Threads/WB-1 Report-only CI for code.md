@@ -29,7 +29,7 @@ pull request 2 merged 8 Dec with a merge commit (3e5a9173) at Zach's word; CI on
 - under it: [[LB-1 Eelmouth's weir writes three building fields the declared world shape…|Eelmouth's weir writes three building fields the declared world shape… (LB-1)]] (open)
 - under it: [[OB-1 Open two pull requests to main once WB-1's CI run is green|Open two pull requests to main once WB-1's CI run is green (OB-1)]] (closed)
 - under it: [[OB-2 Split pull request 2|Split pull request 2 (OB-2)]] (closed)
-- under it: [[OB-3 Build records commit opening and auto-merging records-only pull…|Build records commit opening and auto-merging records-only pull… (OB-3)]] (open)
+- under it: [[OB-3 Build records commit opening and auto-merging records-only pull…|Build records commit opening and auto-merging records-only pull… (OB-3)]] (closed)
 
 
 ## Mentioned by

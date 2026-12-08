@@ -1,13 +1,13 @@
 ---
 id: OB-3
 kind: offer
-state: open
+state: closed
 updated: "2026-12-08"
 ---
 
 # Build records commit opening and auto-merging records-only pull… (OB-3)
 
-*open · builder*
+*closed, by zach · builder*
 
 ## The offer
 
@@ -15,6 +15,8 @@ updated: "2026-12-08"
 **Default:** ask Zach again
 
 **Default applies on:** 2026-12-10
+
+**Zach's answer:** Go ahead
 
 
 ## Linked

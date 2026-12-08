@@ -14,11 +14,10 @@
 - [[O-205 A salience test of the fixed prompt|A salience test of the fixed prompt (O-205)]] (open)
 - [[O-203 A pre-generation check in the monoculture maker|A pre-generation check in the monoculture maker (O-203)]] (open)
 - [[O-5 Reconcile the audits into the records|Reconcile the audits into the records (O-5)]] (open)
-- [[OB-3 Build records commit opening and auto-merging records-only pull…|Build records commit opening and auto-merging records-only pull… (OB-3)]] (open)
 - [[OA-2 Build the economy atlas as a reader|Build the economy atlas as a reader (OA-2)]] (open)
 - [[O-1 A first wiki generated from the spec as it stands, as a private page…|A first wiki generated from the spec as it stands, as a private page… (O-1)]] (open)
 
-## Closed (21)
+## Closed (22)
 - [[O-221 Rerun the Opus-heads arms on the code their worlds' 5.5 arms ran on|Rerun the Opus-heads arms on the code their worlds' 5.5 arms ran on (O-221)]]
 - [[O-220 Run all-Haiku 5.5 controls of Fallowmere|Run all-Haiku 5.5 controls of Fallowmere (O-220)]]
 - [[O-218 Publish the finished runs not yet on Hugging Face|Publish the finished runs not yet on Hugging Face (O-218)]]
@@ -35,6 +34,7 @@
 - [[OA-4 Design goods with identity|Design goods with identity (OA-4)]]
 - [[O-3 Build the switches that turn a food source off in a world|Build the switches that turn a food source off in a world (O-3)]]
 - [[OA-3 Make DA-4 enforceable|Make DA-4 enforceable (OA-3)]]
+- [[OB-3 Build records commit opening and auto-merging records-only pull…|Build records commit opening and auto-merging records-only pull… (OB-3)]]
 - [[O-2 Make the eleven bulk processes take up to their batch|Make the eleven bulk processes take up to their batch (O-2)]]
 - [[OB-2 Split pull request 2|Split pull request 2 (OB-2)]]
 - [[OA-1 Build the migration's safety net now, as test code only|Build the migration's safety net now, as test code only (OA-1)]]

@@ -30,6 +30,7 @@ design drafted 8 Dec 2026 (proposal + full builder specification in docs/review/
 - under it: [[W-65 The records system|The records system (W-65)]] (active)
 - under it: [[WB-1 Report-only CI for code|Report-only CI for code (WB-1)]] (active)
 - under it: [[WB-2 The replay safety net|The replay safety net (WB-2)]] (active)
+- under it: [[WB-3 records land|records land (WB-3)]] (queued)
 
 
 ## Mentioned by
@@ -41,5 +42,6 @@ design drafted 8 Dec 2026 (proposal + full builder specification in docs/review/
 - [[WA-6 Checks and CI for the overhaul|Checks and CI for the overhaul (WA-6)]]
 - [[WB-1 Report-only CI for code|Report-only CI for code (WB-1)]]
 - [[WB-2 The replay safety net|The replay safety net (WB-2)]]
+- [[WB-3 records land|records land (WB-3)]]
 - [[Record-keeping to enforcement redesign from post-hoc auditability to…|Record-keeping to enforcement redesign: from post-hoc auditability to…]]
 - [[Proposal the overhaul's build plan|Proposal: the overhaul's build plan]]
