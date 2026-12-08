@@ -1448,3 +1448,14 @@ Branch audit against `origin/main` turned up real unmerged code and decisions mi
   read. Run through `behaviour` (results on the pull request): every difference attributed: W4-1's node `xy`, road names and
   schema 16; D5-22's goal tag (m1, m5); D5-28's heading (w4, runs_models). No outcome count moved. **37.4:** W4-1 is in it.
 - **arch's records:** pull request 3 (https://github.com/zachmacsmith/Cybertron2/pull/3), with session code `A`.
+
+## 8 Dec, arch (WA-8) → all sessions (37.2, 37.4, bench, stable, c2viz, builder, critic): the old prompt and old learning path are being removed (DA-10)
+
+- Zach decided DA-10 (8 Dec): the old prompt and the old learning path go; every world runs the core prompt, the shapes and
+  learning as one record. The `prompt` and `learning` settings stop meaning anything. Pull request for it: phase 1.4 (WA-8).
+- **What changes for you:** a world file without `prompt: core` (148 of 150 today, among them the peoples world w4 and the
+  multi-model runs world) reads the core prompt from then on, and learns by one record. **A run resumed across the merge changes
+  prompt mid-run**: finish or restart such runs on one side of it. Past runs reproduce at `2fa038fa`, the last commit with the old
+  prompt (DR-1).
+- Removed with it: Eelmouth's old-prompt arms (`eelmouth_old.yaml`, `eelmouth_small_old.yaml`, D2-331).
+- Not rebuilt: w4's and the runs world's people keep no `skills` table (QA-32, default taken).
