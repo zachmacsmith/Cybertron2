@@ -410,7 +410,7 @@ def set_line(w, name, c, r, daystr) -> str:
     where = parcel_name(w, c)
     mine = owns_set(c, name, w)
     tag = c.get("tag")
-    where = f"{where} ({tag})" if tag and on_tags(w) else where              # one's own sets with their tags (u2 §6 fault 8)
+    where = f"{where} ({tag})" if tag else where              # one's own sets with their tags (u2 §6 fault 8)
     sp = c.get("set") or {}
     if sp.get("gear") is not None and not is_weir(c):                         # placed gear: its count and whose (u2 §3)
         from cybertron2.engine import gear as GE
@@ -438,10 +438,6 @@ def set_line(w, name, c, r, daystr) -> str:
     if mine:
         return f"{base} ({daystr(int((c.get('set') or {}).get('set_day', r['day'])))})"
     return None
-
-
-def on_tags(w) -> bool:
-    return bool((w.spec or {}).get("tags"))
 
 
 def set_words(c) -> tuple:
@@ -666,7 +662,7 @@ def find(w, name, where, item=None):
     """A thing one knows of here, by its place's name or its dead person's name (and holding `item`, if named)."""
     low = str(where or "").strip().lower()
     from cybertron2.engine import tags as TG
-    t = TG.resolve(w, name, where) if TG.on(w) else None
+    t = TG.resolve(w, name, where)
     if t:                                                                      # by its tag, or a name one knows (D4-68)
         cid = TG.thing_by_tag(w, t)
         c = w.s["containers"].get(cid) if cid else None

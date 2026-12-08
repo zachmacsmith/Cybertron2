@@ -7,7 +7,7 @@ import pytest
 from cybertron2.engine import journal as JN, run as R
 
 SPEC = "cybertron2/specs/valley_s5.yaml"
-STEPS = ("dawn", "decide", "talk.0", "work", "settle", "night", "memory")
+STEPS = ("dawn", "decide", "talk.0", "work", "evening", "settle", "night", "memory")
 
 
 @pytest.fixture(scope="module")
@@ -23,7 +23,7 @@ def test_every_step_is_committed_in_order_with_a_checkpoint(bot_run):
     names = [r[0] for r in rows]
     assert names[:2] == ["d0.dawn", "d0.decide"] and names[-1] == "d2.memory"
     assert all(r[1] == 1 and r[2] == "committed" and r[3] for r in rows)
-    assert {n.split(".", 1)[1] for n in names} <= set(STEPS) | {"talk.1"}
+    assert {n.split(".", 1)[1] for n in names} <= set(STEPS)
     assert len(JN.read(db, "SELECT step FROM checkpoints")) == len(rows)
 
 
@@ -64,7 +64,7 @@ def test_a_models_request_records_what_it_was_given(tmp_path, monkeypatch):
     R.run(SPEC, tmp_path, backend="api", days=1)
     db = tmp_path / "run.db"
     rows = JN.read(db, "SELECT key, conversation, idx, system_sha, schema_sha, message_sha, responder FROM requests WHERE kind = 'decision'")
-    assert rows and len(rows) == len(seen)
+    assert rows and len(JN.read(db, "SELECT key FROM requests")) == len(seen)   # the morning's decisions and the evening's calls
     key, conv, idx, sys_sha, schema_sha, msg_sha, responder = rows[0]
     assert key.startswith("d0.decide.") and conv.endswith("@0") and idx == 0 and responder.startswith("model:")
     assert "## " in JN.unblob(db, msg_sha) and JN.unblob(db, sys_sha) and json.loads(JN.unblob(db, schema_sha))["type"] == "object"

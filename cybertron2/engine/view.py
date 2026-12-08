@@ -17,10 +17,6 @@ from cybertron2.engine.here import STAGES, show
 PRESENT_MAX = 10                                                               # people named here before "and N others"
 
 
-def on(w) -> bool:
-    return (w.spec.get("view") or "") == "beliefs"
-
-
 def _age(mind, day) -> str:
     d = mind.day - int(day)
     return "today" if d <= 0 else ("yesterday" if d == 1 else f"{d} days ago")
@@ -193,8 +189,7 @@ def turn(here, mind, opening=True) -> str:
         L.append("## What happened yesterday\n" + "\n".join(rec))
     y = PR.saw_lines(mind)
     if here.day > 0:
-        L.append(("## Since last evening\n" + ("\n".join(y) if y else "A quiet night: nothing new stood out.")) if here.setting("evening")
-                 else ("## What you saw yesterday\n" + ("\n".join(y) if y else "A quiet day: nothing stood out.")))
+        L.append("## Since last evening\n" + ("\n".join(y) if y else "A quiet night: nothing new stood out."))
     if t["dawn"]:
         L.append("## This morning\n" + "\n".join(f"- {x}" for x in t["dawn"]))
     wl = PR.written_lines(here, mind)

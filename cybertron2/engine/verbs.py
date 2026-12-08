@@ -88,10 +88,10 @@ VERB = {
              "doc": "as head, name who heads the household after you; when a head has died, each grown member names the new head"},
     "order": {"args": '{"what": forage | herd | hay | nothing, "at"?: a place here}', "cost": 0, "when": "children",
               "doc": "as head, set your household's children to a small work each day, until you change it"},
-    "meet": {"args": '{"at": a building or a place here, "about"?: what it is for}', "cost": 0, "when": "evening",
+    "meet": {"args": '{"at": a building or a place here, "about"?: what it is for}', "cost": 0,
              "doc": "call a meeting for the start of tomorrow, before the day's work, for everyone at this place: whoever comes gives a "
                     "unit to it; all who come hear what is said there, and witness what is offered"},
-    "come": {"args": '{"to"?: the meeting called for this morning}', "cost": 1, "when": "evening",
+    "come": {"args": '{"to"?: the meeting called for this morning}', "cost": 1,
              "doc": "go to the meeting called for this morning: before the day's work you talk there with all who come, and may change "
                     "your plan"},
     "write": {"args": '{"at": a building or monument here, "text": a sentence (about 30 words), "line"?: which place (its number, or where it is: "over the door"), to replace a line, "how"?: paint | carve (with a tool; in stone, a mason\'s), "description"?: text in place of "text", to replace its description}',
@@ -196,7 +196,7 @@ _IFACE = {
                          _a("when", None, False, {"nightfall": "the default: you work the day, sleep out on the road, and arrive the next "
                                                                 "day at midday with half your units",
                                                   "morning": "as your first act: you walk all day and arrive by nightfall, with no night "
-                                                             "out on a one-day road"}, who=["evening"]),
+                                                             "out on a one-day road"}),
                          _a("days", "how long to wait or stop")], "who": ["roads"]}],
     "watch": [{"shape": "agree", "word": "watch", "does": "spend the day working beside them: you see how they do things, and get a "
                "rough idea of their crafts", "needs": "them here", "args": [_a("person", "a person here", True)], "who": []}],
@@ -230,7 +230,7 @@ _IFACE = {
               "args": [_a("heir", "a person of your household"), _a("head", "a person of your household")], "who": ["household", "grown"]},
              {"shape": "change", "word": "name", "does": "give a group of beasts or a thing a name of your own: you, everyone here and "
               "your household will know it by that name, and can use it in place of the tag", "needs": "",
-              "args": [_a("thing", "a tag (H2, T5)", True), _a("as", "the name you give it", True)], "who": ["tags"]}],
+              "args": [_a("thing", "a tag (H2, T5)", True), _a("as", "the name you give it", True)], "who": []}],
     "order": [{"shape": "change", "word": "order", "does": "as head, set your household's children to a small work each day, until you "
                "change it", "needs": "",
                "args": [_a("what", None, True, {**{_w: "" for _w in _LIFE["children_work"]},
@@ -238,10 +238,10 @@ _IFACE = {
                         _a("at", "a place here")], "who": ["head", "children"]}],
     "meet": [{"shape": "go", "word": "meet", "does": "call a meeting for the start of tomorrow, before the day's work, for everyone at "
               "this place: whoever comes gives a unit to it; all who come hear what is said there, and witness what is offered",
-              "needs": "", "args": [_a("at", "a building or a place here", True), _a("about", "what it is for")], "who": ["evening"]}],
+              "needs": "", "args": [_a("at", "a building or a place here", True), _a("about", "what it is for")], "who": []}],
     "come": [{"shape": "go", "word": "come", "does": "go to the meeting called for this morning: before the day's work you talk there "
               "with all who come, and may change your plan", "needs": "a meeting called here",
-              "args": [_a("to", "the meeting")], "who": ["evening"]}],
+              "args": [_a("to", "the meeting")], "who": []}],
     "write": [{"shape": "work", "word": "write", "does": "write a line on a building or monument; whoever goes in, or looks it over, reads "
                "it; it is seen being done. A building has so many places for lines: a small room 2, a medium room 4, a hall 8, a "
                "monument 3", "needs": "",
@@ -277,7 +277,7 @@ def verb_here(here, verb) -> bool:
 def when_holds(here, when) -> bool:
     """Whether a world condition an act's `when` names holds here (roads, herds, children, an evening)."""
     return not when or (when == "roads" and bool(here.roads())) or (when == "herds" and any(FM.head(h) > 0 for h in here.herds().values())) \
-        or (when == "children" and here.children_on()) or (when == "evening" and bool(here.setting("evening")))
+        or (when == "children" and here.children_on())
 
 
 def verb_units(p, verb):
@@ -1105,7 +1105,7 @@ def _mend_gear(here, mind, a):
     item = item_of(a.get("item")) if a.get("item") else None
     cid = None
     ref = a.get("thing") or ""
-    if ref and here.setting("tags") and TG.tag_in(str(ref)):
+    if ref and TG.tag_in(str(ref)):
         cid = here.find_thing(ref)
         c = here.thing(cid) if cid else None
         if not c or c.get("kind") != "set" or not here.owns_set(c):
@@ -2339,7 +2339,7 @@ def _take(here, mind, a, party):
         raise Refused('take needs "from": the building, or the place where the things lie (a field, the Green, the Street)')
     rem = a.get("_thing") or here.find_thing(src_name, item)    # what one knows lies here (D2-87: nobody's)
     from cybertron2.engine import tags as TG
-    tag = TG.tag_in(src_name) if here.setting("tags") else None
+    tag = TG.tag_in(src_name)
     if rem is None and tag and here.building(src_name) is None:              # a thing named by its tag: say why not (D4-94)
         if not here.tagged_here(tag):
             raise Refused(f"you know of nothing called {tag} here")
@@ -2354,7 +2354,7 @@ def _take(here, mind, a, party):
         mine = [cid for cid, c in here.things().items() if c.get("kind") == "pile" and c.get("parcel") == c0.get("parcel")
                 and c.get("in") == c0.get("in") and c.get("door") == c0.get("door") and here.owns_thing(c)
                 and c["goods"].get(item, 0.0) > 1e-9 and not c.get("hidden")]
-        if len(mine) > 1 and rem in mine and here.setting("tags"):
+        if len(mine) > 1 and rem in mine:
             raise Refused(f"you have more than one heap with {item} at {here.spot_name(c0)}: say which (\"from\": its tag): "
                           + ", ".join(here.thing(x).get("tag") or x for x in sorted(mine)))
     if rem:
@@ -2852,7 +2852,7 @@ def _travel(here, mind, a, party):
         raise Refused(f"you carry {math.ceil(load * 10 - 1e-9) / 10:g} weight; you can carry {cap:g} on this road, so set down "
                       f"at least {math.ceil((load - cap) * 10 - 1e-9) / 10:g}"
                       + (" (a cart needs a road with a track, and this one has none)" if cart and not track else ""))
-    morning = bool(here.setting("evening")) and str(a.get("when") or "").lower() == "morning"
+    morning = str(a.get("when") or "").lower() == "morning"
     if morning:                                                               # set off in the morning, in by nightfall (D4-67)
         here.today().setdefault("travel_morning", {})[here.name] = to
     else:
@@ -2865,11 +2865,8 @@ def _travel(here, mind, a, party):
         return (f"You set off this morning: you walk all day" + (f", {days - 1} night{'s' if days > 2 else ''} out on the road," if days > 1 else "")
                 + f" and come in at {here.place_name(to)} by nightfall" + (f" of day {here.day + days}" if days > 1 else "")
                 + ". Nothing more is done today.")
-    if here.setting("evening"):
-        return (f"You set off at nightfall: {days} night{'s' if days > 1 else ''} on the road, sleeping out; you come in at midday on day "
-                f"{here.day + days + 1}, with half that day's units left. Nothing more is done today.")
-    return (f"You set off at the end of the day: {days} day{'s' if days > 1 else ''} on the road, sleeping out; you arrive on the morning "
-            f"of day {here.day + days + 1}. Nothing more is done today.")
+    return (f"You set off at nightfall: {days} night{'s' if days > 1 else ''} on the road, sleeping out; you come in at midday on day "
+            f"{here.day + days + 1}, with half that day's units left. Nothing more is done today.")
 
 
 # ---------------------------------------------------------------------- learning from others, force, rest
@@ -3185,10 +3182,6 @@ def _care(here, mind, a):
     return f"You looked after {who} (fed, minded and kept warm)" + ("; " + "; ".join(bits) if bits else "") + "."
 
 
-def _tags(here) -> bool:
-    return bool(here.setting("tags"))
-
-
 def _name_thing(here, a):
     """Naming a group of beasts or a thing by its tag (D4-68): the name is known to the namer, everyone here and the household."""
     new = " ".join(str(a.get("as") or "").split())[:40]
@@ -3237,7 +3230,7 @@ def _name(here, mind, a, party):
             raise Refused(f"{who} is dead: only the living can head a household")
         here.apply("office", inst=hh, field="named", value=who, by=here.name)
         return f"You named {who} as the head of {here.institution(hh)['name']}; the one most named heads it."
-    raise Refused('say "heir" or "head"' + (', or "thing" and "as" to name a group of beasts or a thing' if _tags(here) else ""))
+    raise Refused('say "heir" or "head"' + (', or "thing" and "as" to name a group of beasts or a thing'))
 
 
 def _meet(here, mind, a, party):
