@@ -16,6 +16,7 @@ from types import SimpleNamespace
 
 from cybertron2.engine import farm as FM
 from cybertron2.engine.data import CROPS as CROPS_
+from cybertron2.engine.world import num_word
 
 
 def _farming() -> bool:
@@ -1296,20 +1297,13 @@ def facts(here, add) -> None:
 # A thing is known once any of its rows is noticed; what one remembers is the text one noticed (a glimpse or a close look).
 # =====================================================================================================================================
 
-NUM = ("no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve")
-
-
-def _num(n) -> str:
-    return NUM[n] if 0 <= n < len(NUM) else "a dozen or more"
-
-
 def _folk(n) -> str:
-    return "one person" if n == 1 else f"{_num(n)} people"
+    return "one person" if n == 1 else f"{num_word(n)} people"
 
 
 def _old(age) -> str:
     """How old a trace or a thing looks to one who can read it."""
-    return "fresh" if age <= 0 else ("a day old" if age == 1 else (f"{_num(age)} days old" if age <= 10 else "a month or more old"))
+    return "fresh" if age <= 0 else ("a day old" if age == 1 else (f"{num_word(age)} days old" if age <= 10 else "a month or more old"))
 
 
 # A thing at a spot: a body (fresh, dead some days, bones; buried), goods in the open (a heap, a bundle, at a door), goods hidden
@@ -1654,7 +1648,7 @@ TRAVELLER = [
     dict(when=lambda x: x.n == 1 and x.weather != "fog", sense="sight", p=1.0, tags=["travel"],
          text=lambda x: f"a lone traveller far off on the road, going toward {x.toward}" + (" with a cart" if x.cart else "")),
     dict(when=lambda x: x.n > 1 and x.weather != "fog", sense="sight", p=1.0, tags=["travel"],
-         text=lambda x: f"{_num(x.n)} travellers far off on the road, going toward {x.toward}" + (" with a cart" if x.cart else "")),
+         text=lambda x: f"{num_word(x.n)} travellers far off on the road, going toward {x.toward}" + (" with a cart" if x.cart else "")),
     dict(when=lambda x: x.cart, sense="sound", p=0.3, tags=["travel"],
          text=lambda x: "a cart's creak somewhere along the road"),
     dict(when=lambda x: x.weather == "fog", sense="sound", p=0.5, tags=["travel"],
@@ -1882,7 +1876,7 @@ def slaughter_context(here, pid):
     n = len(kills)
     beast = kills[-1]["beast"] if kills else "beast"
     herds = list(dict.fromkeys(k["herd"] for k in kills))
-    of = (f"a {beast}" if n == 1 else f"{_num(n)} beasts") + (f" of {herds[0]}" if len(herds) == 1 else "")
+    of = (f"a {beast}" if n == 1 else f"{num_word(n)} beasts") + (f" of {herds[0]}" if len(herds) == 1 else "")
     herd_here = next((h["name"] for h in here.herds().values() if h.get("parcel") == pid and FM.head(h) > 0), "")
     return SimpleNamespace(nm=p["name"], n=n, beast=beast, of=of, by=" and ".join(dict.fromkeys(k["by"] for k in kills)),
                            doers=sorted({k["by"] for k in kills}), today=age == 0, yesterday=age == 1,

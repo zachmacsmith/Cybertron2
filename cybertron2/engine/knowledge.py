@@ -539,34 +539,6 @@ def craft_parts(tech, lvl, rec=None, w=None, iface=False) -> tuple:
     return lab, f"{src}{head}" + (": " + "; ".join(bits) if bits else "")
 
 
-def crafts_lines(mind, here=None) -> list:
-    """The crafts one knows, each as one's level shows it (D2-263; u3 §4). `here` gives the world's capital factor for the units."""
-    k = mind.know
-    w = here
-    known = [craft_line(t, "known", r, w) for t, r in sorted(k.items()) if r["level"] == "known" and not basic(t)]
-    practised = [f"{label(t)} ({skill_word(r['skill'], t)})" for t, r in sorted(k.items()) if basic(t) and r.get("skill", 1.0) >= 1.1]
-    capable = [craft_line(t, "capable", r, w) for t, r in sorted(k.items()) if r["level"] == "capable"]
-    rough = [craft_line(t, "rough", r, w) for t, r in sorted(k.items()) if r["level"] == "rough"]
-    aware = [f"{titled(t)} ({r['source']})" for t, r in sorted(k.items()) if r["level"] == "aware"]
-    basics = ", ".join(label(t) for t in TECHNIQUES if basic(t) and not TECHNIQUES[t].get("modifies"))
-    makes = [craft_line(t, "known", None, w) for t in TECHNIQUES if basic(t) and TECHNIQUES[t]["verb"] == "make"
-             and (TECHNIQUES[t].get("inputs") or TECHNIQUES[t].get("hours")) and not TECHNIQUES[t].get("modifies")]
-    out = [f"- Everyone knows: {basics}."]
-    if makes:
-        out.append("- Everyone's makings: " + "; ".join(makes) + ".")
-    if practised:
-        out.append("- Long practice has made you better than most at: " + "; ".join(practised) + ".")
-    if known:
-        out.append("- You know: " + "; ".join(known) + ".")
-    if capable:
-        out.append("- You are capable of (not yet sure of hand): " + "; ".join(capable) + ".")
-    if rough:
-        out.append("- You have a rough idea of: " + "; ".join(rough) + ". You could try these, at a cost in materials and a risk of failing.")
-    if aware:
-        out.append("- You know of, but not how: " + "; ".join(aware) + ".")
-    return out
-
-
 def doable(here, mind) -> list:
     """The scripted bots' candidates: "verb technique" for each technique one could do here now (smoke tests only). Never shown to a
     person: the list of what one could do today is gone from every prompt (D2-286)."""

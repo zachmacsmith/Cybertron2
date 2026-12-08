@@ -20,8 +20,7 @@ import math
 
 from cybertron2.engine import farm as FM, layout as LY
 from cybertron2.engine.data import FENCES, HERDS
-
-ROLES = ("cows", "oxen", "bulls", "young")
+from cybertron2.engine.farm import ROLES
 
 
 def night(w, rec) -> None:

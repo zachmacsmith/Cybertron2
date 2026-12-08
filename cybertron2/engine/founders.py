@@ -12,6 +12,7 @@ said in the world's own nights and seasons from the keeping curve read as a quar
 from __future__ import annotations
 
 import re
+from cybertron2.engine.data import SEASONS
 from cybertron2.engine.world import and_list
 
 CAP_LINES = 20                                    # B9-2; D2-308
@@ -604,7 +605,6 @@ def SA7(c):
 
 
 # ---------------------------------------------------------------------- shared reads for the livelihoods' lines (u9 §5.5.2 to §5.5.15)
-SEASON_NAMES = ("spring", "summer", "autumn", "winter")
 
 
 def _season_days(c) -> int:
@@ -630,9 +630,9 @@ def _times_words(r) -> str:
 def _by_season_words(by) -> str:
     """A season table (`by_season`) in words, the best season first: 'most in summer, less in spring, none in winter'."""
     best = max(by.values())
-    most = [s for s in SEASON_NAMES if float(by.get(s, 0.0)) >= best - 1e-9]
-    none = [s for s in SEASON_NAMES if float(by.get(s, 0.0)) <= 1e-9]
-    rest = [s for s in sorted(SEASON_NAMES, key=lambda s: -float(by.get(s, 0.0))) if s not in most and s not in none]
+    most = [s for s in SEASONS if float(by.get(s, 0.0)) >= best - 1e-9]
+    none = [s for s in SEASONS if float(by.get(s, 0.0)) <= 1e-9]
+    rest = [s for s in sorted(SEASONS, key=lambda s: -float(by.get(s, 0.0))) if s not in most and s not in none]
     bits = [f"most in {' and '.join(most)}"]
     for s in rest:
         bits.append(f"{_share_words(float(by[s]) / best)} as much in {s}")
@@ -766,11 +766,7 @@ def _sowing(c):
 
 def _sow_bit(c, fam) -> str:
     from cybertron2.engine import lore as LO
-    from cybertron2.engine.data import CROPS
-    best, well = _sowing(c)[fam]
-    name = CROPS[fam]["names"][0]
-    bit = f"{name} {'do' if name.endswith('s') else 'does'} best sown {LO._when(best)}"
-    return bit + (f", and well {LO._when(well)}" if well else "")
+    return LO.sow_line(fam, *_sowing(c)[fam])
 
 
 def FA1(c):
@@ -920,7 +916,7 @@ def FA11(c):
     seas = sorted({int(k) for r in rows for k in (r.get("seasons") or {})})
     if not seas:
         return None
-    when = " and again in ".join(SEASON_NAMES[s] for s in seas)
+    when = " and again in ".join(SEASONS[s] for s in seas)
     return (f"Woodpigeons come down on the sowing in {when}; clappers or a watch keep them off. Beasts through an open gate are "
             "drawn to a ripe crop and trample it.")
 
@@ -954,7 +950,7 @@ def HE3(c):
     bits = []
     for k in sorted(seas, key=lambda s: (int(s) - 3) % 4):
         lo, hi = seas[k]
-        name = SEASON_NAMES[int(k)]
+        name = SEASONS[int(k)]
         bits.append(f"all {name}" if hi - lo + 1 >= sd else f"the first days of {name}")
     return (f"The wolves come to the herds {' and into '.join(bits)}; a fence round the beasts' ground, or a watch over them by night, "
             "turns most.")
@@ -1071,8 +1067,8 @@ def HU3(c):
         return None
     (rk, (rlo, rhi)), = rut["if"]["seasons"].items()
     (ck, (clo, chi)), = calf["if"]["seasons"].items()
-    return (f"{_half_words(c, rlo, rhi, SEASON_NAMES[int(rk)]).capitalize()} the stags roar at dusk in the rut, bold and careless and "
-            f"easier to come on; {_half_words(c, clo, chi, SEASON_NAMES[int(ck)])} the hinds drop their calves.")
+    return (f"{_half_words(c, rlo, rhi, SEASONS[int(rk)]).capitalize()} the stags roar at dusk in the rut, bold and careless and "
+            f"easier to come on; {_half_words(c, clo, chi, SEASONS[int(ck)])} the hinds drop their calves.")
 
 
 def HU4(c):
@@ -1240,12 +1236,12 @@ def _harvest_seasons(c) -> list:
     sd = _season_days(c)
 
     def season_of(d):
-        return SEASON_NAMES[(d // sd) % 4]
+        return SEASONS[(d // sd) % 4]
     out = []
     for fam in ("grain", "winter grain"):
         best, _ = _sowing(c)[fam]
         h, s = best[0]
-        start = SEASON_NAMES.index(s) * sd + (0 if h == "early" else sd // 2)
+        start = SEASONS.index(s) * sd + (0 if h == "early" else sd // 2)
         n, _, _ = FM.season_run(fam, start, season_of, FM.grow_days(4 * sd, fam), PHYSICS["farming"],
                                 cold_of=lambda d: season_of(d) == "winter")
         if n and season_of(start + n) not in out:
@@ -1700,7 +1696,7 @@ def _busy_season(c, lv, hh):
         return s[0] if s else None
     if lv == "herder":
         by = T["hay"]["by_season"]
-        return max(SEASON_NAMES, key=lambda s: float(by.get(s, 0)))
+        return max(SEASONS, key=lambda s: float(by.get(s, 0)))
     if lv == "fisher":
         return _eel_season(c) if _water_of(c, hh) and _runs_at(c.world, _hh_node(c, hh), "eel") else None
     return None

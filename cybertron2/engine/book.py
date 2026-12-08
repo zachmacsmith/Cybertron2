@@ -34,7 +34,7 @@ from __future__ import annotations
 import json
 import re
 
-from cybertron2.engine.data import SELF_NAMES
+from cybertron2.engine.data import SEASONS, SELF_NAMES
 
 KINDS = ("set", "keep", "first", "share", "do", "drop")
 ROUNDS = 3                                           # cascades: at most three rounds of the household's rules a day
@@ -44,7 +44,6 @@ FREE_OR_TRAVEL = ("travel", "rest", "rule", "give", "accept", "offer", "withdraw
 SEEN = {"run": ("running", "the run", "eels", "salmon", "lamprey", "shoal", "fish going up", "fish coming down"),
         "frost": ("frost", "ice on", "iced", "frozen"), "river rising": ("river is up", "rising", "spate", "flood", "brown and fast"),
         "rats": ("rats", "droppings", "gnaw", "mice")}
-SEASONS = ("spring", "summer", "autumn", "winter")
 KIND_GOODS = {"fish": ("fish",), "meat": ("meat",), "grain": ("grain", "rye", "beans", "oats"), "fuel": ("firewood", "timber", "charcoal"),
               "fresh food": ("fish", "meat", "milk", "greens", "berries", "mushrooms", "watercress"),
               "keeping food": ("smoked fish", "smoked meat", "salt fish", "salt meat", "dried fish", "dried meat", "hard-cured fish",

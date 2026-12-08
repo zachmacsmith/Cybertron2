@@ -39,9 +39,8 @@ import random
 
 import yaml
 
-from cybertron2.engine.data import EDIBLE, FITTING_ALIAS, ITEMS, PHYSICS, RESOURCES, TOOLS, WEAPONS
+from cybertron2.engine.data import FITTING_ALIAS, ITEMS, PHYSICS, RESOURCES, SEASONS, TOOLS, WEAPONS
 
-SEASONS = ("spring", "summer", "autumn", "winter")
 STAGES = {0: "fed", -1: "hungry", -2: "starving"}
 CONDITION = {2: "sound", 1: "damaged", 0: "ruined"}
 ALL_RIGHTS = ("access", "withdrawal", "management", "exclusion", "alienation")
@@ -66,6 +65,14 @@ def and_list(xs, word="and") -> str:
     """'a', 'a and b', 'a, b and c' ('or' with word="or"); '' for none."""
     xs = [str(x) for x in xs]
     return "" if not xs else xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + f" {word} " + xs[-1]
+
+
+NUM = ("no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve")
+
+
+def num_word(n, more="a dozen or more") -> str:
+    """'no', 'one' ... 'twelve'; past twelve, `more` (a dozen or more, or the digits)."""
+    return NUM[n] if 0 <= n < len(NUM) else more
 
 
 def show(x) -> str:
@@ -534,9 +541,6 @@ class World:
 
     def hands(self, name) -> str:
         return self.s["people"][name]["hands"]
-
-    def food_value(self, goods) -> float:
-        return sum(float(goods.get(i, 0.0)) * ITEMS[i]["food"] for i in EDIBLE)
 
     def capacity(self, name, track=False, oxen=None) -> float:
         """On foot, more with a pack, more again with a cart on a road with a track, a pack ox led (transport.md, D2-135, D2-136; the

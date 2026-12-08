@@ -515,14 +515,6 @@ class Here:
         from cybertron2.engine import things as TH
         return TH.owns_set(c, self.name, self._w)
 
-    def own_set_at(self, tech, pid):
-        """One's own (or household's) set thing of a technique standing at a parcel here, the newest (u2 §3; W-97)."""
-        from cybertron2.engine import things as TH
-        hits = [(int((c.get("set") or {}).get("set_day", 0)), cid) for cid, c in self._w.s["containers"].items()
-                if c.get("kind") == "set" and c.get("parcel") == pid and not (c.get("set") or {}).get("weir")
-                and (c.get("set") or {}).get("method") == tech and TH.owns_set(c, self.name, self._w) and TH.set_about(self._w, c)]
-        return max(hits)[1] if hits else None
-
     # placed gear and the water's states (u1, u2; W-98): the reads the placed-gear acts make
     def sets(self) -> dict:
         """The set things standing here (not taken up or spent past `spent_days`): {thing id: thing}."""

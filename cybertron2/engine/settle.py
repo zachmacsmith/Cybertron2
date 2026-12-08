@@ -8,15 +8,17 @@ from cybertron2.engine import knowledge as KN
 from cybertron2.engine.data import EDIBLE, ITEMS, TECHNIQUES
 
 
+def _strength(w, n, base) -> float:
+    """A person's strength in a fight: their base by their fitness, and their weapon's."""
+    x = w.s["people"][n]
+    wpn = w.weapon(n)
+    return x[base] * w.yield_mult(n) + (ITEMS[wpn]["weapon"] if wpn else 0.0)
+
+
 def settle_fights(w, today) -> list:
     fights, guards = today.get("fights", []), today.get("guards", {})
     cc = w.p["combat"]
     out = []
-
-    def strength(n, base):
-        x = w.s["people"][n]
-        wpn = w.weapon(n)
-        return x[base] * w.yield_mult(n) + (ITEMS[wpn]["weapon"] if wpn else 0.0)
 
     def wear_weapon(n):
         wpn = w.weapon(n)
@@ -29,7 +31,7 @@ def settle_fights(w, today) -> list:
         if not w.s["people"][by]["alive"] or w.at(by) != node:
             continue
         rng = w.rng("fight", w.d, by, f.get("target") or f.get("building"))
-        P = strength(by, "attack")
+        P = _strength(w, by, "attack")
         wear_weapon(by)
         if f["kind"] == "raid":
             bid = f["building"]
@@ -37,8 +39,8 @@ def settle_fights(w, today) -> list:
             fled, awake = set(today.get("fled", [])), set(today.get("awake", []))       # what the woken chose (fuse events, D2-81)
             inside = [n for n in w.present(node) if bid in w.homes(n) and n != by and n not in fled]
             gd = [g for g, at in guards.items() if at == bid and w.at(g) == node and g != by and g not in fled]
-            D = sum(strength(d, "defence") + cc["guard"] for d in gd) + sum(
-                (1.0 if d in awake else cc["asleep"]) * strength(d, "defence") for d in inside if d not in gd)
+            D = sum(_strength(w, d, "defence") + cc["guard"] for d in gd) + sum(
+                (1.0 if d in awake else cc["asleep"]) * _strength(w, d, "defence") for d in inside if d not in gd)
             X = 2 * (D + 1) * (2.0 if b["structure"] == "stone" else 1.0) * (1.5 if b["door"] == "barred" else 1.0)   # D2-20
             holders = inside + [m for m in w.living() if bid in w.homes(m) and w.at(m) == node and m not in inside]
             if f.get("handed"):                                                 # food handed out at the door: no fight
@@ -124,19 +126,14 @@ def duel(w, place, by, t, aim, helpers=(), guarding=False, rng=None, wear_attack
     cc = w.p["combat"]
     rng = rng or w.rng("fight", w.d, by, t)
 
-    def strength(n, base):
-        x = w.s["people"][n]
-        wpn = w.weapon(n)
-        return x[base] * w.yield_mult(n) + (ITEMS[wpn]["weapon"] if wpn else 0.0)
-
     def wear_weapon(n):
         wpn = w.weapon(n)
         if wpn:
             w.apply("wear", place, container=w.hands(n), item=wpn, uses=cc["fight_wear"])
-    P = strength(by, "attack")
+    P = _strength(w, by, "attack")
     if wear_attacker:
         wear_weapon(by)
-    D = strength(t, "defence") + (cc["guard"] if guarding else 0.0) + sum(strength(g, "defence") for g in helpers)
+    D = _strength(w, t, "defence") + (cc["guard"] if guarding else 0.0) + sum(_strength(w, g, "defence") for g in helpers)
     wear_weapon(t)
     X = 2 * (D + 1)
     p_kill = P ** 2 / (P ** 2 + X ** 2) if aim == "hurt" else 0.0
