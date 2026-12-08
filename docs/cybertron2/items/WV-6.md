@@ -8,7 +8,7 @@ created: "2026-12-08"
 seq: 129
 relates: ["L-75", "L-101", "OV-6", "Q-45", "W-25", "WV-4"]
 next: "research (five notes in docs/review/37_growth/02zzzq_pipeline/: the generator's stages, the engine's use of the world, failures from storage, intent and future threads, other generators), then the design proposal"
-notes: "survey done 8 Dec: the generated world never gets livelihoods.fill (only make_eelmouth does), five capacity models, two checks hard-coded true, beds/stores/crafts/cast written several times, fish only by hand, 18 make scripts (9 hand-built, 5 generate-then-patch, 4 load-and-patch)"
+notes: "survey done 8 Dec (02zzzq_pipeline/survey.md). Research running 8 Dec: seven notes in research/ (Fable and Opus on failures and on intent; Fable alone on stages, engine use, other generators). 04 Fable in: checked: keep_land copies cells, engine never reads them (run.py:863-883); its claimed conflict D2-208 vs D2-222 is overstated (cells fixed source, run changes on parcels and areas): say so in the synthesis"
 relates_why: ["Q-45: generation_redesign.md's four decisions frame any consolidation", "WV-4: the fill-and-repair design for the land and use stages", "L-101: compiling the generator into spec/world/generation.md", "W-25: how a world's land is stored and read is part of what a world is", "OV-6: fish seeded at a world's making: the ecology a world must carry", "L-75: the generator's lakes"]
 started: 8 Dec
 table: in_progress
