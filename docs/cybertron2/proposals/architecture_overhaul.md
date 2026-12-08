@@ -203,7 +203,10 @@ Measured on main at d2a08834 (8 Dec, after pull request 20) unless marked. Count
 
 Since 8 Dec: the first prototype is gone (pull request 7); every world uses the core prompt and record learning (DA-10, pull request
 16); the old rule kinds are gone (pull request 19); the evening, tags and the beliefs view are always on (pull request 20). The
-evening step is in `branch.STEPS` (WB-1, pull request 13), so rewinding a run with an evening no longer fails on it (LA-3).
+evening step is in `branch.STEPS` (WB-1, pull request 13), so rewinding a run with an evening no longer fails on it (LA-3). After this text was measured, pull request 31 removed the old morning
+message and twelve functions nothing called (phase 1.6), and Zach accepted further trims before the restructure (OA-9: unused world
+files, and the wild food fallback, a behaviour change). Issues left from past builds are logged in
+`docs/review/41_architecture/leftovers.md`.
 
 ### 8. What a build plan must carry
 

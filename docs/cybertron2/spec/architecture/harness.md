@@ -3,7 +3,8 @@
 ## Summary
 
 The harness runs a world, keeps its record and replays it. A past run reproduces at the commit it was recorded on. How a run is
-recorded, branched and viewed is in spec/record/ (owner 37.1).
+recorded, branched and viewed is in spec/record/ (owner 37.1). These rules are grouped here by the proposed parts, which are not
+decided (QA-1).
 
 ## Decided
 

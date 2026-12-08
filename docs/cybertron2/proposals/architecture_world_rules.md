@@ -80,14 +80,14 @@ wear, keeping, draws and stocks changed little.
 | Mechanism | Copies | Content that needs it | Risk |
 |---|---|---|---|
 | **Act effects** (yield kinds) | recounted at d2a08834: 35 kinds in 161 technique rows; `verbs._technique` dispatches in 23 branches, one sending 14 farming kinds on to `farm.py`, and tests the kind 5 more times | every new act; the capacity model reading every kind | low: a structural move, checked on the reference runs |
-| **The resolver** (names in replies to things) | 12 + 9 + 5 across three survey areas, overlapping; the interface rebuild (`iface.py`, `shapes.py`) has changed it since | W-109's parse; refusals on World 0b (L-189) | medium: it parses agents' text |
-| **Conditions and sign names** | 4 or more condition readers; 5 sign-row formats, about 20 walkers | the book's "seen" rules; the founders' lines; W-103's signs | high for the stimulus: needs prompt snapshots |
-| **Works** (a change built up in units over days, then an effect) | 9 | stage 5 (W-106: works in sections, site material, D2-357) | medium: a schema change, works in flight migrated |
-| **Lives and wear** | 9 | the oven, millstones, the weir, a house and fence mended by one act | medium to high: weir wear (D2-210) and shelter are calibrated |
-| **Keeping by risk and remedy** | 7 loss rules | 5b part 1 (taking, making and stores) | low to medium |
-| **Draws from ordered sources** (eating, fodder, fuel, inputs) | 6 loops | the meal order (D2-339); society's default-sources port | medium: calibrated |
-| **Stocks: habitat and couplings** | 9 seeders, 6 coupling readers | W-108's general waters | medium to high: calibrated takes |
-| **Records with terms, matching, familiarity, the mind's dated records** | 5, 7, 3, 7 | people's systems; the memory interface (QA-38); society | medium |
+| **The resolver** (names in replies to things) | 12 + 9 + 5 across three survey areas, overlapping (82f8b92c, not recounted); the interface rebuild (`iface.py`, `shapes.py`) has changed it since | W-109's parse; refusals on World 0b (L-189) | medium: it parses agents' text |
+| **Conditions and sign names** | 4 or more condition readers; 5 sign-row formats, about 20 walkers (82f8b92c, not recounted) | the book's "seen" rules; the founders' lines; W-103's signs | high for the stimulus: needs prompt snapshots |
+| **Works** (a change built up in units over days, then an effect) | 9 (82f8b92c, not recounted) | stage 5 (W-106: works in sections, site material, D2-357) | medium: a schema change, works in flight migrated |
+| **Lives and wear** | 9 (82f8b92c, not recounted) | the oven, millstones, the weir, a house and fence mended by one act | medium to high: weir wear (D2-210) and shelter are calibrated |
+| **Keeping by risk and remedy** | 7 loss rules (82f8b92c, not recounted) | 5b part 1 (taking, making and stores) | low to medium |
+| **Draws from ordered sources** (eating, fodder, fuel, inputs) | 6 loops (82f8b92c, not recounted) | the meal order (D2-339); society's default-sources port | medium: calibrated |
+| **Stocks: habitat and couplings** | 9 seeders, 6 coupling readers (82f8b92c, not recounted) | W-108's general waters | medium to high: calibrated takes |
+| **Records with terms, matching, familiarity, the mind's dated records** | 5, 7, 3, 7 (82f8b92c, not recounted) | people's systems; the memory interface (QA-38); society | medium |
 | **What a good is for** (uses as a field of the good's row) | none general: fodder, bedding, light and a tool's use are names in code (target.md §17) | the economy atlas (OA-2); bedding, the tallow light, hens laying as a process row | low to medium |
 
 Movement along a network (the runs, the ranging packs, storms) stays owned by each system: three dynamics, one copy each.
