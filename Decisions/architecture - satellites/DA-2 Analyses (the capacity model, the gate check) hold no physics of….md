@@ -21,7 +21,6 @@ conversation (6 Dec: "Zach, 6 Dec: "I agree that the generation should be a pipe
 
 
 ## Mentioned by
-- [[QA-8 Whether the players and readers keep two contracts|Whether the players and readers keep two contracts (QA-8)]]
 - [[QA-35 Whether the architecture overhaul Zach opened on 24 Nov|Whether the architecture overhaul Zach opened on 24 Nov (QA-35)]]
 - [[CR-1 Package cut and gate placement conflict between generator redesign|Package cut and gate placement conflict between generator redesign (CR-1)]]
 - [[The satellites builders, analyses, players and readers outside the…|The satellites: builders, analyses, players and readers outside the…]]

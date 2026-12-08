@@ -10,7 +10,7 @@ updated: "2026-12-08"
 *open · arch*
 
 ## The question
-Rewritten 8 Dec ([[OA-8 Write the architecture itself as spec records in specarchitecture|OA-8]]) to the current design, which supersedes target.md. target.md §15 as revised by §18 (a society part), §19 and §21. The lifecycle half of the first wording is now [[QA-36 Whether a mechanism has a lifecycle|QA-36]]. First asked as: "Whether the target architecture's shape is right: one registry form checked at load, three layers (core, shared mechanisms, features), a feature's own mechanism promoted to the shared layer at its second user, folders moved only when a feature is touched (docs/review/41_architecture/target.md)".
+**Whether the target architecture's shape is right: one registry form checked at load, three layers (core, shared mechanisms, features), a feature's own mechanism promoted to the shared layer at its second user, folders moved only when a feature is touched (docs/review/41_architecture/target.md)**
 
 **Recommended:** yes
 

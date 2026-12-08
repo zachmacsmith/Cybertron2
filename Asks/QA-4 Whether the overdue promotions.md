@@ -10,7 +10,7 @@ updated: "2026-12-08"
 *open · arch*
 
 ## The question
-Rewritten 8 Dec ([[OA-8 Write the architecture itself as spec records in specarchitecture|OA-8]]) to the current design, which supersedes target.md. target.md §15 item 10 (promotions are content work). First asked as: "Whether new content waits only for the promotion it needs (works before stage 5) after the registry load check and the named-branch guard, rather than for the whole first build (target.md §8, question 4)".
+****
 
 **Recommended:** yes
 

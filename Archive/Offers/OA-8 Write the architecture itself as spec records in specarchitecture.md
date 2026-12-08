@@ -24,12 +24,6 @@ updated: "2026-12-08"
 
 
 ## Mentioned by
-- [[QA-1 Whether the engine is split into six parts, each importing only the…|Whether the engine is split into six parts, each importing only the… (QA-1)]]
-- [[QA-2 Whether conditions that another system reads|Whether conditions that another system reads (QA-2)]]
-- [[QA-4 Whether the overdue promotions|Whether the overdue promotions (QA-4)]]
-- [[QA-5 Whether every feature declares a manifest|Whether every feature declares a manifest (QA-5)]]
-- [[QA-8 Whether the players and readers keep two contracts|Whether the players and readers keep two contracts (QA-8)]]
-- [[QA-10 Whether society is its own thin part between the world rules and the…|Whether society is its own thin part between the world rules and the… (QA-10)]]
 - [[WA-8 Building phase 0 of the overhaul's build plan|Building phase 0 of the overhaul's build plan (WA-8)]]
 - [[The day one ordered list of phases, the act loop, and the player port|The day: one ordered list of phases, the act loop, and the player port]]
 - [[The run harness, and the experiment as its own layer|The run harness, and the experiment as its own layer]]

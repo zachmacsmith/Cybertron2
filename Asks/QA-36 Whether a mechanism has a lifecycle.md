@@ -24,7 +24,6 @@ target.md §4 as revised by §15 item 6 (three plain registries first, the commo
 
 
 ## Mentioned by
-- [[QA-1 Whether the engine is split into six parts, each importing only the…|Whether the engine is split into six parts, each importing only the… (QA-1)]]
 - [[The world rules features, shared mechanisms, write ownership, and…|The world rules: features, shared mechanisms, write ownership, and…]]
 - [[How the engine is built|How the engine is built]]
 - [[The world rules|The world rules]]
