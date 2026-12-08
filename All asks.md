@@ -63,9 +63,7 @@
 - [[Q-43 Fixes before a second peoples run|Fixes before a second peoples run (Q-43)]] (open)
 - [[Q-42 The peoples benchmark's design before any run|The peoples benchmark's design before any run (Q-42)]] (open)
 - [[Q-35 Run findings with no owner yet|Run findings with no owner yet (Q-35)]] (open)
-- [[QA-31 The old prompt and the old learning path|The old prompt and the old learning path (QA-31)]] (open)
 - [[Q-30 livestock.md's fence upkeep (D2-130) and D4-114|livestock.md's fence upkeep (D2-130) and D4-114 (Q-30)]] (open)
-- [[QA-30 How the overhaul's code reaches main|How the overhaul's code reaches main (QA-30)]] (open)
 - [[Q-29 scheduler.md and the weather scheduler (D4-109)|scheduler.md and the weather scheduler (D4-109) (Q-29)]] (open)
 - [[Q-28 The economy check counts crops that winter will clear|The economy check counts crops that winter will clear (Q-28)]] (open)
 - [[QA-28 Whether the reply schema is held fixed for a whole stretch|Whether the reply schema is held fixed for a whole stretch (QA-28)]] (open)
@@ -100,7 +98,7 @@
 - [[Q-RR3 The human player's first interface|The human player's first interface (Q-RR3)]] (open)
 - [[Q-RR5 A replay test with shuffled completion order of model calls|A replay test with shuffled completion order of model calls (Q-RR5)]] (open)
 
-## Closed (110)
+## Closed (112)
 - [[Q-247 Opus heads and Haiku households in Fallowmere andor the Scattering|Opus heads and Haiku households in Fallowmere and/or the Scattering (Q-247)]]
 - [[Q-245 Whether to fix take's matching|Whether to fix take's matching (Q-245)]]
 - [[Q-237 Whether a child raised in the other people's household is played by…|Whether a child raised in the other people's household is played by… (Q-237)]]
@@ -171,6 +169,8 @@
 - [[Q-33 forays.md's open questions|forays.md's open questions (Q-33)]]
 - [[Q-32 02zv §6's decisions still open|02zv §6's decisions still open (Q-32)]]
 - [[Q-31 Does guard the field become D2-21's watch|Does `guard the field` become D2-21's watch? (Q-31)]]
+- [[QA-31 The old prompt and the old learning path|The old prompt and the old learning path (QA-31)]]
+- [[QA-30 How the overhaul's code reaches main|How the overhaul's code reaches main (QA-30)]]
 - [[QA-29 Whether the process splits Zach's decisions from engineering that…|Whether the process splits Zach's decisions from engineering that… (QA-29)]]
 - [[Q-27 Keep the 38 built verbs, or fold them back to about 22 to 24|Keep the 38 built verbs, or fold them back to about 22 to 24 (Q-27)]]
 - [[Q-26 Built without decisions, found by the 5 Nov sweep of 37.4's proposals|Built without decisions, found by the 5 Nov sweep of 37.4's proposals (Q-26)]]

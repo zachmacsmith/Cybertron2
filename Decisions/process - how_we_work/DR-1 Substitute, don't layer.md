@@ -24,6 +24,7 @@ conversation (8 Dec: "It doesn't matter that much if the worlds are 'byte-identi
 
 
 ## Mentioned by
+- [[DA-10 The peoples world w4 and the multi-model runs world move to the core…|The peoples world w4 and the multi-model runs world move to the core… (DA-10)]]
 - [[QA-3 The replay policy|The replay policy (QA-3)]]
 - [[QA-6 Whether worlds off the standard settings|Whether worlds off the standard settings (QA-6)]]
 - [[QA-31 The old prompt and the old learning path|The old prompt and the old learning path (QA-31)]]

@@ -20,11 +20,15 @@ started
 
 ## Linked
 - parent: [[WA-7 The overhaul's build plan|The overhaul's build plan (WA-7)]]
-- under it: [[QA-30 How the overhaul's code reaches main|How the overhaul's code reaches main (QA-30)]] (open)
-- under it: [[QA-31 The old prompt and the old learning path|The old prompt and the old learning path (QA-31)]] (open)
+- under it: [[DA-9 The overhaul's code reaches main one step at a time|The overhaul's code reaches main one step at a time (DA-9)]] (live)
+- under it: [[DA-10 The peoples world w4 and the multi-model runs world move to the core…|The peoples world w4 and the multi-model runs world move to the core… (DA-10)]] (live)
+- under it: [[QA-30 How the overhaul's code reaches main|How the overhaul's code reaches main (QA-30)]] (closed)
+- under it: [[QA-31 The old prompt and the old learning path|The old prompt and the old learning path (QA-31)]] (closed)
 
 
 ## Mentioned by
+- [[DA-9 The overhaul's code reaches main one step at a time|The overhaul's code reaches main one step at a time (DA-9)]]
+- [[DA-10 The peoples world w4 and the multi-model runs world move to the core…|The peoples world w4 and the multi-model runs world move to the core… (DA-10)]]
 - [[QA-30 How the overhaul's code reaches main|How the overhaul's code reaches main (QA-30)]]
 - [[QA-31 The old prompt and the old learning path|The old prompt and the old learning path (QA-31)]]
 - [[WA-6 Checks and CI for the overhaul|Checks and CI for the overhaul (WA-6)]]

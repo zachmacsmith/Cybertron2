@@ -195,6 +195,8 @@ data.py, night.py, world.py, branch.py, and the legacy paths. Owners: 37.4 (kern
 
 ## History
 
+- 8 Dec 2026: accepted in part: [[DA-10 The peoples world w4 and the multi-model runs world move to the core…|DA-10]] (The peoples world w4 and the multi-model runs world move to the core prompt, lea).
+- 8 Dec 2026: accepted in part: [[DA-9 The overhaul's code reaches main one step at a time|DA-9]] (The overhaul's code reaches main one step at a time: each step's pull request me).
 - 8 Dec 2026: accepted in part: [[DA-8 The overhaul's build starts with phase 0 of the build plan|DA-8]] (The overhaul's build starts with phase 0 of the build plan (the safety net: refe).
 - **8 Dec 2026:** written at Zach's ask: "Can you turn the design into an actual build plan on its own branch". Built from
   target.md §15, §16, §21, contracts.md §2 to §9, estimate.md, and [[DR-1 Substitute, don't layer|DR-1]], merged from main the same day. One strict replay and one
