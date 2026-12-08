@@ -141,6 +141,8 @@ class World:
         farming = PK.on({"pack": "farming"}, PK.of(self))                   # farming switched off: no field works or crop (W-69)
         for nid, n in spec["nodes"].items():
             s["nodes"][nid] = {"name": n["name"], "text": n.get("text", ""), "unexplored": bool(n.get("unexplored"))}      # D4-47
+            if n.get("xy"):                                                # where the place lies, km (y north), as the generator
+                s["nodes"][nid]["xy"] = [float(n["xy"][0]), float(n["xy"][1])]  # writes it; a road's heading reads it (W4-1)
             for pid, p in (n.get("parcels") or {}).items():
                 st = copy.deepcopy(p.get("state") or {})
                 from cybertron2.engine import forests as FO
