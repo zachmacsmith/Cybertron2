@@ -7,8 +7,8 @@ state: open
 created: "2026-12-06"
 seq: 124
 parent: ["W-112"]
+revisit: "its wording predates target.md §15 (an outside review, 8 Dec: review_8dec.md); rewrite before Zach answers"
 default: the map and migration plan assume the grammar for shared conditions
-default_on: "2026-12-10"
 recommend: "yes"
 table: asks
 ---

@@ -104,7 +104,8 @@ document is somewhere.
 
    The feature that owns an item kind declares its fields and their sign rows, and does whatever reading of them its rules need.
    This keeps DA-5 and target.md §18d: the record is an object people make, hold, read, copy, forge and burn.
-8. **Schema.** World schema 16 adds:
+8. **Schema.** The next world schema (16 is already taken by node positions on another branch, W4-1; numbered with 37.4
+   when either lands) adds:
    - for identity kinds, `pieces` entries with `id`, `made` and the declared fields;
    - a top-level counter `piece_seq`.
 
@@ -180,6 +181,8 @@ Estimate (unverified): steps 1 to 3 take about 3 to 5 builder-days. Step 1 depen
 ## Open questions
 
 1. When an act names no piece of an identity good, which goes first: the oldest, the newest, or is the act refused?
+   Recommended after the 8 Dec review: take it only when one is held; otherwise refuse, listing the pieces held by their visible
+   fields, so no one hands over the wrong letter or key.
 2. May a gear item be an identity kind (an heirloom sword, a named boat), chosen by name but worn as gear?
 3. Should the older wear map (D2-46, the converted tools of D2-310) fold into condition pieces, leaving one per-unit form?
 4. Should the world build write condition pieces explicitly (no padding when read), so the invariant is exact for every kind? This
@@ -190,7 +193,7 @@ Estimate (unverified): steps 1 to 3 take about 3 to 5 builder-days. Step 1 depen
 
 ## Affects
 
-- **spec/core/world_schema.md:** version 16 (identity pieces, `piece_seq`).
+- **spec/core/world_schema.md:** the next version (identity pieces, `piece_seq`).
 - **spec/core/architecture.md:** the primitives' optional `pieces`, and `set_piece`.
 - **spec/record/journal.md:** piece ids in the changes.
 - **spec/economy/goods.md:** goods told apart one by one; counts remain the quantity.
@@ -204,6 +207,17 @@ Estimate (unverified): steps 1 to 3 take about 3 to 5 builder-days. Step 1 depen
   - **Correction to §21:** §21 said containers hold only counts. Gear's pieces (schema 13) already exist, so this is a promotion of
     an existing mechanism, plus identity. It is smaller than §21 said.
   - **Found while reading:** the death bypass (LA-2), checked on Eelmouth.
+- **8 Dec 2026 (an outside review, checked: docs/review/41_architecture/review_8dec.md):**
+  - the schema number is left to the next free one, since 16 is taken on another branch (W4-1);
+  - open question 1 gains a recommendation: take the piece only when one is held, otherwise refuse with the list;
+  - three questions are added:
+    - 7. **Laid gear:** what happens to an identity piece laid with `lay` and lifted with `unlay` (`set.gear`, `set.pieces`), which
+      design items 2 and 3 do not cover.
+    - 8. **Counts and pieces:** for an identity kind, the kernel's primitives write the count from the pieces, with an invariant
+      check, so the two cannot drift.
+    - 9. **References and prompts:** what a piece shows when what its fields name is gone (a burned door, a dead writer), without
+      giving news the holder could not know; how a person holding many pieces is shown (grouped, inspected on demand), never by
+      raw id.
 
 ## Sources
 

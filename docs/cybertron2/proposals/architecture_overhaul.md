@@ -96,7 +96,9 @@ Some threads are not part of the overhaul, but depend on core mechanisms the ove
 it, but kinda its own thing, where we should keep it in mind when building the relevant parts of the restructure but mainly for
 designing the core mechanisms that it depends on". The overhaul does not build them. When it builds or freezes a contract they
 depend on, it checks the contract against what they need, and writes in the contract's entry what it leaves room for and for
-whom. A contract that rules one of them out says so, and Zach is asked.
+whom. A contract that rules one of them out says so, and Zach is asked. **"Leave room" means do not rule out: nothing in this table
+is added to a contract until a first implementation needs it** (contracts.md §1: frozen at two implementations). This was reworded
+after an outside review (8 Dec) read the table as things to build.
 
 | Contract (contracts.md) | What to leave room for | For |
 |---|---|---|
@@ -377,6 +379,16 @@ The whole engine; `feature_packages.md` (to be revised or replaced by this); `sp
   WA-2 and WA-3 were moved from under W-112 to stand beside it (`bears_on` W-112). The proposal gained a section, "What the
   overhaul leaves room for": seven contracts, and what each must not rule out. It turns "keep it in mind" into a check made when
   each contract is built.
+
+- **8 Dec (an outside review, checked against the code: docs/review/41_architecture/review_8dec.md):** of 29 claims, 22 hold, 5
+  hold in part, and 2 are false. Found or confirmed:
+  - rewinding or forking any run with an evening fails (`branch.order`; LA-3, 37.4's);
+  - replay is byte-sensitive to dict insertion order;
+  - the generator redesign does not cite DA-1 (CA-2);
+  - the asks on the target's shape, conditions and satellites (QA-1, QA-2, QA-8) were stale; their defaults are held;
+  - the safety net is scoped (OA-1);
+  - "leave room" is reworded;
+  - landing and a design pause are asked (QA-27).
 
 ## Sources
 

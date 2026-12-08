@@ -7,8 +7,8 @@ state: open
 created: "2026-12-06"
 seq: 123
 parent: ["W-112"]
+revisit: "its wording predates target.md §15 (an outside review, 8 Dec: review_8dec.md); rewrite before Zach answers"
 default: the shape is used for the map (step 3) and the migration plan (step 4); nothing is built
-default_on: "2026-12-10"
 recommend: "yes"
 table: asks
 ---

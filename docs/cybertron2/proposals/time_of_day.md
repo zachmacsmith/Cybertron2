@@ -249,6 +249,14 @@ timed acts of conflict/fuse_events.md and the road. Code: run.py's work step, th
   as a quantity that dawn, evening and night work draws on; chosen durations for open-ended acts; effort per act by intensity
   class, not per unit. The spec is 37.4's (core/round.md) and 37.2's (labour), asked on the board. Still open: the timeline as a
   seam in the target (QA-20), always on (QA-25), and the per-place calendar (QA-21).
+- **8 Dec 2026 (an outside review, checked: docs/review/41_architecture/review_8dec.md):** three questions DA-7 left open, added
+  here:
+  - **an act that collides with an anchor** (a 3-unit reap before a midday meeting in a 5-unit day): moved after the anchor and
+    told, split, or refused. Strict refusals have caused refusal loops before (w0b_failures.md), and silent moves confuse;
+  - **the order of calls and processes:** where the evening call, the night's processes (meals, spoiling, regrowth) and a dawn act
+    sit, once work can run at dawn, evening and night;
+  - **food by role:** effort by class keeps the average, not each person's need. A harvester doing only heavy work needs more,
+    and a watcher less. Recalibration runs are budgeted.
 
 ## Sources
 

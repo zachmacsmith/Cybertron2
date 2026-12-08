@@ -8,7 +8,7 @@ created: "2026-12-08"
 seq: 131
 parent: ["W-112"]
 relates: ["DA-5"]
-next: its own proposal file, moved from target.md at the target's rewrite (W-112's next step); its asks wait on Zach
+next: "its own proposal file at the target's rewrite. After the 8 Dec review: no change to the claims code until QA-18 picks between §18b and §18d; add say into a building checking access (run.py:304-307) as a third place where society state changes a physical act; open: co-resident belief and disagreement, keys for barred doors (with WA-1)"
 notes: started
 relates_why: ["DA-5: decided in this thread's exploration (target.md §18b)"]
 started: 8 Dec

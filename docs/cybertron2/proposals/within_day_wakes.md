@@ -180,6 +180,14 @@ message and the day so far), core/round.md (wake steps), and the hunt and timed 
 
 - **8 Dec 2026:** moved beside the overhaul rather than under it, at Zach's view that it is "next to it, but kinda its own
   thing". The core mechanisms it depends on are listed in architecture_overhaul.md, "What the overhaul leaves room for".
+- **8 Dec 2026 (an outside review, checked: docs/review/41_architecture/review_8dec.md):**
+  - **A schema change restarts the conversation, now measured:** in water_runs_models_r1, of about 3,200 calls after the day's
+    first, the schema changed on 149 (5%), and 146 of those started a new conversation. All 4 urgent calls with a changed schema
+    started cold.
+  - **So the schema must be held fixed for the day.** The schema varies with place and with the people known (`verb_here`,
+    `_known`), not only with the act. Fuse choices are already in every schema.
+  - **Wakes in one unit share a barrier,** so a day has at most as many barriers as units with a wake. That is still a cost.
+  - **The resumable act** enters no contract until a first one is built.
 
 ## Sources
 

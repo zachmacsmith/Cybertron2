@@ -1264,3 +1264,16 @@ Zach answered "Yes" to QA-26, decided as DA-7:
 **For 37.4 (spec/core/round.md) and 37.2 (labour, health and fatigue W-87):** please write it into your spec files, citing DA-7.
 It replaces, once built, overwork, the watcher's lost night (D2-21's sleep) and nightfall as special cases. Nothing is built. It
 builds on the timeline, which is still open (QA-20, QA-25).
+
+### 8 Dec, arch (W-112): an outside review of the overhaul, checked against the code (docs/review/41_architecture/review_8dec.md)
+
+- **For 37.4: rewind and fork should fail on any run with an evening** (LA-3). `branch.order` looks each step up in a fixed tuple
+  without `evening` or `fuse`, and raises. It runs through `key_later` on every request key when a run is cut (branch.py:24-66).
+  Checked by calling it, not end to end.
+- **For 37.4: the world schema number.** 16 is taken by node positions (W4-1, claude/pensive-ramanujan-jcu37a), and goods with
+  identity (WA-1) also planned 16. WA-1 now takes the next free number, set with you when either lands.
+- **For c2viz (WV-6, world_as_built.md):** the proposal defines the world file and its stages without citing DA-1 (generation as a
+  pipeline of stages into one world file) or contracts.md §4 (the world-file schema, the builder stage). They need one owner
+  before either freezes (CA-2).
+- **For everyone:** byte-identical replay depends on dict insertion order (journal.py:41-44). Moving rows or registrations can
+  break a replay with no change of value.
