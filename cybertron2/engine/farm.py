@@ -814,8 +814,12 @@ def _herd_on(here, key, a, role=None, consume=False):
     anyone's herd killed a neighbour's calf in World 0b."""
     hs = [hid for hid, h in here.herds().items() if h["parcel"] == key and head(h) > 0 and (role is None or int(h.get(role, 0)) > 0)]
     want = str(a.get("thing") or "").strip().lower()
-    pick = next((hid for hid in hs if want and (want in (hid.lower(), here.herds()[hid]["name"].lower())
-                                                or want == str(here.herds()[hid].get("tag") or "").lower())), None)
+    from cybertron2.engine import tags as TG
+    named = TG.resolve(here._w, here.name, want) if want else None             # by its tag, or a name one gave it (D4-68)
+    plain = TG.strip(want).strip()                                             # or by its name, with or without the tag
+    pick = next((hid for hid in hs if want and (want == hid.lower() or plain in (TG.strip(here.herds()[hid]["name"]).lower(),
+                                                                               str(here.herds()[hid].get("base_name") or "").lower())
+                                                or (named and named == here.herds()[hid].get("tag")))), None)
     if not hs:
         raise Refused("there are no beasts there")
     if pick:

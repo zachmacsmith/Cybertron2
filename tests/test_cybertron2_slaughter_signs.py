@@ -37,7 +37,7 @@ def _chance(w, name, f):
 
 
 def _kill(F):
-    return next(f for f in F if f["text"].startswith("Ivo killed a cow of the Hobb cattle on the Common"))
+    return next(f for f in F if f["text"].startswith("Ivo killed a cow of the Hobb cattle (H1) on the Common"))
 
 
 def _bellow(F):
@@ -53,7 +53,7 @@ def _at(w, name, parcels):
 def test_the_slaughter_is_recorded_on_the_parcel():
     w = _slaughter_day()
     rec = w.s["parcels"]["cb_common"]["slaughter"]
-    assert rec["day"] == w.d and rec["kills"] == [{"beast": "cow", "herd": "the Hobb cattle", "by": "Ivo"}]
+    assert rec["day"] == w.d and rec["kills"] == [{"beast": "cow", "herd": "the Hobb cattle (H1)", "by": "Ivo"}]
 
 
 def test_on_the_parcel_it_is_certain_next_door_heard_two_steps_off_heard_less():

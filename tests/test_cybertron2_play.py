@@ -61,10 +61,14 @@ def test_the_same_over_http(tmp_path):
     assert b"Play an agent" in urllib.request.urlopen(base + "/").read()
     req = urllib.request.Request(f"{base}/answer/{key}", data=json.dumps({"why": "x", "actions": []}).encode(), method="POST")
     assert json.loads(urllib.request.urlopen(req).read())["problems"] == []
-    for _ in range(100):
+    for _ in range(200):                                                       # the evening's request too (D4-65)
         st = json.loads(urllib.request.urlopen(base + "/status").read())
         if st["ended"] and not st["advancing"]:
             break
+        if st["waiting"] and not st["advancing"]:
+            k = st["waiting"][0]["key"]
+            req = urllib.request.Request(f"{base}/answer/{k}", data=json.dumps({"why": "x", "actions": []}).encode(), method="POST")
+            assert json.loads(urllib.request.urlopen(req).read())["problems"] == []
         time.sleep(0.1)
     assert st["ended"] and VW.requests(out, pending=True) == []
 
