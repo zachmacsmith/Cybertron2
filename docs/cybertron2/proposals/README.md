@@ -107,6 +107,7 @@ Rebuilt from the files on 5 Nov (status and owner as each file states them; 37.2
 | [generator.md](generator.md) | the landscape generator (a world under the graph) | 37.2 | partly accepted: D2-173 to D2-175 here, D2-177 to D2-188 through stage 1, D2-189 to D2-191 since. ... |
 | [generation_redesign.md](generation_redesign.md) | world generation redesigned: land, use and capacity apart; richness; the present population pinned with the past backward; a graph of keyed decisions | c2viz session | ready for a decision; people prototyped (proto/peoplegen/REPORT.md) |
 | [generator_fill_repair.md](generator_fill_repair.md) | the world states the present it wants (must, aim, lean; livelihoods as the place vocabulary) and the generator fills and repairs to it; the land shaped locally for stated facts, never for quantities | c2viz session | discussion; land and siting prototyped (proto/landfill/) |
+| [failures_as_evidence.md](failures_as_evidence.md) | a failed check is evidence, explored before any fix (decided); acceptance written first, held-out cases, check changes apart from builds, an evaluator on the real run path, a ledger of how failures were answered | c2viz session | partly accepted: D2-358 |
 | [generator_stage1.md](generator_stage1.md) | the generator, stage 1 (a spec for review before it is built) | 37.2 | built (3 Nov) by 37.2 at Zach's request, with what differs listed in [02zj](../../review/37_growth/02zj_generator_build.md). ... |
 | [graves.md](graves.md) | Graves dug by many, over days; a cairn after burial; an unfinished grave's signs | 37.4 | retrospective, accepted: D4-99 (4 Nov) |
 | [heap_sizes.md](heap_sizes.md) | How much lies there: heaps seen by their bulk, counted when attended, and kept by their house | 37.4 | retrospective, accepted: D4-89, D4-90, D4-91, D4-92 (2 Nov) |
@@ -439,6 +440,7 @@ Newest first. Ideas decided or rejected in conversation before 23 Oct are backfi
 | 9 Nov | the wild layer, one general system for ecosystems and wildlife, built from the generated land into the engine | discussion (9 Nov). Nothing decided, nothing built in the engine. | [wild_layer.md](wild_layer.md) |
 | 9 Nov | The wild layer built on 37.2's ecology branch | accepted in part: D2-199 | [wild_layer.md](wild_layer.md) |
 | 9 Nov | the three wild build briefs: general methods with two-layer skill; raiders, set works, K1; carcasses and decay, K2 | accepted: D2-204 to D2-207 | [methods_and_encounters.md](methods_and_encounters.md), [wild_raiders_and_works.md](wild_raiders_and_works.md), [carcass_and_decay.md](carcass_and_decay.md) |
+| 8 Dec 2026 | a failed check is evidence: no fix without a stated cause (failures_as_evidence.md §1) | accepted: D2-358 | spec/process/how_we_work.md |
 
 | 9 Nov | damage to shelter in levels; camps as weak shelter that grows; cats that choose where to live | discussion (9 Nov). Nothing decided, nothing to build. | [shelter_damage.md](shelter_damage.md), [cats.md](cats.md) |
 | 10 Nov | the world keeps the land it runs on | accepted: D2-208 (the principle) | [land_kept.md](land_kept.md) |

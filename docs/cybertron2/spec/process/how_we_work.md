@@ -47,9 +47,10 @@ decision, or the rule it was first written in. A new process decision is added h
 - D2-353: Everything new in the engine is built within the agreed architecture without being asked each time: features are data on the core's general mechanisms (feature_packages.md P3), behaviour attaches to declared properties of rows and never to a thing's name, interface and signs are rendered from data, and every registry is checked when it loads. Every brief states it, every review checks it (named branches, hand-written text, word lists, silent skips, maker patches), and a guard test fails on new branches on a named thing.
 - D2-354: The architecture is a healthy balance, not a strict one: most of the world is data acting on general, shared primitives that are extended when a new feature needs it; a system may own its specifics where they truly belong to it; the aim is that the engine can change quickly without falling into a tangle of ad hoc fixes or becoming so rigid that ad hoc fixes are the only fast way to build. Refines D2-353.
 - D2-355: Tests: a change runs only the tests of the modules it touches (and a short bot smoke run where an interface changed); the full suite runs only when a whole stage merges or before a live run. Every brief says so.
+- D2-358: A failed check is evidence: before any change, record why it failed, with the evidence; no fix without a stated cause; if the cause is not found, say unexplained and what was ruled out.
 
 ## Sources
 
 docs/cybertron2/proposals/records_and_workflow.md; proposals/thread_tracking.md; docs/cybertron2/README.md; CLAUDE.md.
 
-*Current as of 20 Nov 2026: D2-232 to D2-240, D2-243, D2-244, D2-253, D2-254.*
+*Current as of 8 Dec 2026: D2-232 to D2-240, D2-243, D2-244, D2-253, D2-254, D2-358.*
