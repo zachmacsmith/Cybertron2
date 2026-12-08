@@ -24,6 +24,8 @@ updated: "2026-11-24"
 
 
 ## Mentioned by
+- [[QV-1 Whether a craft a spouse brings from their birth house, with no…|Whether a craft a spouse brings from their birth house, with no… (QV-1)]]
 - [[W-108 The waters calibrated across many generated environments|The waters calibrated across many generated environments (W-108)]]
+- [[Proposal world generation as one history, with pins met in the loop|Proposal: world generation as one history, with pins met in the loop]]
 - [[The waters made general resident fish from the land, runs on…|The waters made general: resident fish from the land, runs on…]]
 - [[The waters' ecosystems by environment, and a calibration on one clock…|The waters' ecosystems by environment, and a calibration on one clock…]]

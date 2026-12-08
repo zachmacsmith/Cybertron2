@@ -1,6 +1,6 @@
 # Cybertron 2
 
-*The records, rebuilt from main after every push (last 2026-12-06). Read only: ask a session to change anything.*
+*The records, rebuilt from main after every push (last 2026-12-08). Read only: ask a session to change anything.*
 
 [The desk](https://claude.ai/artifact/MAn9WhTy6gGjpjcL3duoVm): the same, as a page, refreshed weekly.
 
@@ -32,7 +32,7 @@
 - [[O-2 Make the eleven bulk processes take up to their batch|Make the eleven bulk processes take up to their batch (O-2)]]: closed by agent
 - [[O-6 Set up the live check|Set up the live check (O-6)]]: closed by agent
 
-## Active threads (15)
+## Active threads (16)
 
 **37.2**
 - [[W-29 Writing up the 10 Nov wild-region live run|Writing up the 10 Nov wild-region live run (W-29)]]  
@@ -65,6 +65,10 @@
 **37.4**
 - [[W-113 Consolidating 37.4's threads and the open asks|Consolidating 37.4's threads and the open asks (W-113)]]  
   next: Zach: the six grouped decisions
+
+**c2viz**
+- [[WV-2 The backward family-tree build bridged into world generation as an…|The backward family-tree build bridged into world generation as an… (WV-2)]]  
+  next: merge to main (Zach 8 Dec: 'You can merge'), naming 37.4 and 37.2; then close
 
 **stable**
 - [[W-111 Priority thread a|Priority thread a (W-111)]]  
@@ -104,7 +108,8 @@
 ## Queued and paused (19)
 [[W-12 Forays trips out into the land and back, with what is found and told|W-12]] Forays: trips out into the land and back, with what is found and told, [[W-58 The runs world with a model to each household|W-58]] The runs world with a model to each household, [[W-67 Extending the wildlife economy|W-67]] Extending the wildlife economy, [[W-68 Writing 37.2's decisions into the spec (about 52 missing)|W-68]] Writing 37.2's decisions into the spec (about 52 missing), [[W-70 Verbs and livelihood archetypes, before the engine rework|W-70]] Verbs and livelihood archetypes, before the engine rework, [[W-76 The timber economy|W-76]] The timber economy, [[W-86 Households generalised into institutions and laws|W-86]] Households generalised into institutions and laws, [[W-87 Health, fatigue and illness|W-87]] Health, fatigue and illness, [[W-88 The coast and the sea|W-88]] The coast and the sea, [[W-89 Trade between villages markets, carriage, what flows where|W-89]] Trade between villages: markets, carriage, what flows where, [[W-90 Textiles and clothing|W-90]] Textiles and clothing, [[W-91 Pottery and clay crocks, ovens, daub, bricks|W-91]] Pottery and clay: crocks, ovens, daub, bricks, [[W-92 Boats, barrels and the cooper|W-92]] Boats, barrels and the cooper, [[W-93 Demography and growth|W-93]] Demography and growth, [[W-94 Timed actions|W-94]] Timed actions, [[W-95 Stone and quarrying|W-95]] Stone and quarrying, [[W-96 Space unified everywhere|W-96]] Space unified everywhere, [[W-106 Stage 5 of the wave, works|W-106]] Stage 5 of the wave, works, [[W-107 Stage 5b of the wave, the gaps closed|W-107]] Stage 5b of the wave, the gaps closed
 
-## Decided this week (1)
+## Decided this week (2)
+- [[DV-3 A seeded population may be young, with few or no elders|A seeded population may be young, with few or no elders (DV-3)]]
 - [[DV-1 Every new record id|Every new record id (DV-1)]]
 
 ## The world, by area

@@ -20,6 +20,7 @@ the generator's 30% chance of a rough skill in another line's craft
 
 
 ## Mentioned by
+- [[QV-1 Whether a craft a spouse brings from their birth house, with no…|Whether a craft a spouse brings from their birth house, with no… (QV-1)]]
 - [[Proposal beliefs, values and customs (flagged for later OPEN L-25)|Proposal: beliefs, values and customs (flagged for later: OPEN L-25)]]
 - [[Proposal what agents know they can do (actions, recipes, buildings)|Proposal: what agents know they can do (actions, recipes, buildings)]]
 - [[Knowledge in their own words a purposeful core, knowledge that…|Knowledge in their own words: a purposeful core, knowledge that…]]

@@ -7,7 +7,7 @@ updated: "2026-12-06"
 
 # Claims and ownership by physics, part 2 (W-14)
 
-*done, by agent (provisional) · 37.4 · touched 8 Nov (28 days ago)*
+*done, by agent (provisional) · 37.4 · touched 8 Nov (30 days ago)*
 
 > **Next:** Zach's go on the small fixes (OPEN [[L-70 The claims fixes|L-70]])
 

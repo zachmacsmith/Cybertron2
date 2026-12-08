@@ -23,3 +23,5 @@ updated: "2026-11-24"
 
 ## Mentioned by
 - [[W-111 Priority thread a|Priority thread a (W-111)]]
+- [[OV-1 Test the backward people build on the environmental calibration set|Test the backward people build on the environmental calibration set (OV-1)]]
+- [[Proposal world generation as one history, with pins met in the loop|Proposal: world generation as one history, with pins met in the loop]]

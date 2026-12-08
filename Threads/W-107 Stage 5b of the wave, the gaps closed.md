@@ -2,12 +2,12 @@
 id: W-107
 kind: thread
 state: paused
-updated: "2026-11-24"
+updated: "2026-12-06"
 ---
 
 # Stage 5b of the wave, the gaps closed (W-107)
 
-*paused · 37.2 · touched 24 Nov (12 days ago)*
+*paused · 37.2 · touched 24 Nov (14 days ago)*
 
 > **Next:** frozen until [[W-111 Priority thread a|W-111]]; its fault parts moved into [[W-111 Priority thread a|W-111]]'s table, its feature parts wait
 
@@ -44,8 +44,10 @@ started
 - [[W-84 Behaviour steered by defaults, examples and wording|Behaviour steered by defaults, examples and wording (W-84)]]
 - [[W-85 The wave's integrated design|The wave's integrated design (W-85)]]
 - [[W-108 The waters calibrated across many generated environments|The waters calibrated across many generated environments (W-108)]]
+- [[WV-2 The backward family-tree build bridged into world generation as an…|The backward family-tree build bridged into world generation as an… (WV-2)]]
 - [[L-182 The elders' line|The elders' line (L-182)]]
 - [[L-183 The gate check checks only building holdings|The gate check checks only building holdings (L-183)]]
 - [[L-184 Founders' lines written and waiting on a built thing|Founders' lines written and waiting on a built thing (L-184)]]
+- [[Proposal world generation as one history, with pins met in the loop|Proposal: world generation as one history, with pins met in the loop]]
 - [[A stable engine for comparative runs everything built so far tidied…|A stable engine for comparative runs: everything built so far tidied…]]
 - [[The waters made general resident fish from the land, runs on…|The waters made general: resident fish from the land, runs on…]]

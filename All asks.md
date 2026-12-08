@@ -40,7 +40,7 @@
 - [[Q-RR3 The human player's first interface|The human player's first interface (Q-RR3)]] (open)
 - [[Q-RR5 A replay test with shuffled completion order of model calls|A replay test with shuffled completion order of model calls (Q-RR5)]] (open)
 
-## Closed (84)
+## Closed (86)
 - [[Q-111 Whether a household's keep floor yields when its people are starving|Whether a household's keep floor yields when its people are starving (Q-111)]]
 - [[Q-108 Vermin's sudden illness saturates in every world|Vermin's sudden illness saturates in every world (Q-108)]]
 - [[Q-107 Which worlds the stable engine's acceptance and the comparative runs…|Which worlds the stable engine's acceptance and the comparative runs… (Q-107)]]
@@ -119,7 +119,9 @@
 - [[Q-4 (Closed 2 Nov|(Closed 2 Nov (Q-4)]]
 - [[Q-3 (Closed 2 Nov|(Closed 2 Nov (Q-3)]]
 - [[Q-2 (Deferred 2 Nov, D4-97|(Deferred 2 Nov, D4-97 (Q-2)]]
+- [[QV-2 What share of a backward-built population should be elders|What share of a backward-built population should be elders (QV-2)]]
 - [[Q-1 (Closed 2 Nov|(Closed 2 Nov (Q-1)]]
+- [[QV-1 Whether a craft a spouse brings from their birth house, with no…|Whether a craft a spouse brings from their birth house, with no… (QV-1)]]
 - [[Q-K1 Kept for good|Kept for good (Q-K1)]]
 - [[Q-K2 Kept for good for weak models on D4-28's queue (Haiku)|Kept for good for weak models on D4-28's queue (Haiku) (Q-K2)]]
 - [[Q-K3 Whether the memory request asks outright when a place opens|Whether the memory request asks outright when a place opens (Q-K3)]]

@@ -1,13 +1,13 @@
 ---
 id: O-4
 kind: offer
-state: open
-updated: "2026-11-23"
+state: closed
+updated: "2026-12-06"
 ---
 
 # Bridge the backward family-tree build into world generation as an… (O-4)
 
-*open · c2viz*
+*closed, by zach · c2viz*
 
 ## The offer
 Steps
@@ -21,6 +21,8 @@ Steps
 **Default:** wait for Zach's go
 
 **Default applies on:** 2026-11-30
+
+**Zach's answer:** Scope this and then implement on your own branch. Make sure to follow process of opening or continuing a thread about this. (23 Nov)
 
 
 ## Linked

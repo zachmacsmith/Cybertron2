@@ -7,7 +7,7 @@ updated: "2026-12-06"
 
 # Build brief 5, river and water (W-48)
 
-*done, by agent (provisional) · 37.4 (37.2 the brief, its data and its worlds: W-47) · touched 16 Nov (20 days ago)*
+*done, by agent (provisional) · 37.4 (37.2 the brief, its data and its worlds: W-47) · touched 16 Nov (22 days ago)*
 
 > **Next:** Zach's answers (OPEN [[Q-53 Merging the water work|Q-53]]: the one-batch rule, the merge, a live run); 37.2's salmon calibration, river.yaml's climate, the remake
 
