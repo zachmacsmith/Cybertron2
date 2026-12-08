@@ -35,7 +35,6 @@ import json
 import re
 
 from cybertron2.engine.data import SELF_NAMES
-from cybertron2.engine.world import and_list
 
 KINDS = ("set", "keep", "first", "share", "do", "drop")
 ROUNDS = 3                                           # cascades: at most three rounds of the household's rules a day
@@ -486,6 +485,7 @@ def cond_holds(w, hh, node, c, name, who=None) -> bool:
 
 
 def cond_words(c) -> str:
+    from cybertron2.engine.world import and_list
     if not c:
         return ""
     if "state" in c:
@@ -838,6 +838,7 @@ def _when_fires(r) -> str:
 
 def reading(w, r) -> str:
     """The engine's reading of a rule (u6 §9)."""
+    from cybertron2.engine.world import and_list
     k = r.get("rule")
     g = r.get("goods")
     g = and_list(g) if isinstance(g, (list, tuple)) else (g or "")
