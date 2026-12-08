@@ -64,4 +64,27 @@ automatically.
 4. `records commit` opening auto-merging pull requests; views rendered on `main` by the bot; then branch protection with Zach's
    go (defaults 1, 6, 8).
 
+## 4. Revised while building WB-2 (8 Dec)
+
+Default 2 is built differently from its wording, for three reasons found on measuring:
+- **The starvation rule was wrong.** At the pre-wave commit (f728a3b7) the generic bots also starve `valley_s5` (7 dead by day 4,
+  against 8 now): it is how scripted bots meet that world, not a regression, and H-3 keeps scripted bots to smoke tests. Making them
+  feed a village is not their job.
+- **Stored run fixtures are costly and fragile.** Four 3-day bot runs are about 10 MB of journal, added to git history at every
+  legitimate change; and checkpoints written under Python 3.13 here need not match 3.12 in CI byte for byte.
+- **Nothing needs storing.** Two bot runs of the same world on the same code hold the same world state byte for byte at every step
+  (only the runner's bookkeeping differs, in key order, from parallel workers). So CI plays each held-out world with bots on the
+  change and on its merge base, on the same machine, and compares.
+
+What is built (`tools/arch_checks.py behaviour`): for each of the four worlds, 3 days with bots on both trees; the first step whose
+world state differs; the outcome counts side by side (events by kind, acts refused, deaths); any kind of event that happened at
+the base and no longer does; the prompts (each turn's and each system prompt) that changed, with the first diff. A change in
+behaviour needs a `Behaviour-Change:` trailer saying why; a change in what agents are shown, an `Instrument-Change:` trailer
+(default 5). Report-only, about 90 s. Tried: on this branch nothing changes; a planted change (the "## Now" heading renamed, the
+bots kept from making) shows the world differing from d0.work, `event make` 9 to 0, 45 of 60 prompts changed with the diff, and
+fails under `--strict` on all three counts.
+
+Left of default 2 and OA-1: strict replays of stored *model* journals (live runs), whose answers cannot be played again; that
+needs the replay cutoff (QA-3), Tier 1. The checkpoint-plus-changes property test (OA-1) is not built.
+
 *Current as of 8 Dec 2026.*

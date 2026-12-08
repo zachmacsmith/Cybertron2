@@ -1,7 +1,8 @@
 # The code checks (WB-1; docs/review/42_enforcement/builder_review.md). REPORT-ONLY: no check here is required for merging
 # until main is protected (default 1). Each run writes its findings into the run's summary.
 #   checks: the load check on the held-out worlds (fails on a fault not recorded in KNOWN), the guard on changes to the checks
-#           themselves, and hygiene and ruff against the merge base (both report only).
+#           themselves, hygiene and ruff against the merge base, and the held-out worlds played by bots on this tree and on
+#           the merge base, with their world state, outcomes and prompts compared (WB-2) (all three report only).
 #   tests:  the whole test suite (no test is marked slow yet, so this is the long tier: about 13 minutes on 4 cores, 8 Dec).
 name: ci
 on:
@@ -43,6 +44,9 @@ jobs:
       - name: Hygiene and ruff against the merge base (report-only)
         if: always()
         run: python3 tools/arch_checks.py compare --base "${{ steps.base.outputs.base }}" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Behaviour and prompts against the merge base, bot runs (report-only)
+        if: always()
+        run: python3 tools/arch_checks.py behaviour --base "${{ steps.base.outputs.base }}" | tee -a "$GITHUB_STEP_SUMMARY"
   tests:
     runs-on: ubuntu-latest
     timeout-minutes: 40
