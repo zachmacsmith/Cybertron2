@@ -220,6 +220,7 @@ def test_fish_beyond_the_racks_are_salted_with_the_salt_houses_salt(arms):
     w.s["containers"][w.s["buildings"]["marsh_smokehouse"]["stock"]]["goods"]["firewood"] = 60.0
     for n in household(w, "Marsh"):
         w.s["people"][n]["chore_carry"] = 0.0
+    w.p = dict(w.p, units={k: v + 1 for k, v in w.p["units"].items()})     # units enough to fill the racks and salt the rest
     names = household(w, "Marsh")
     res = " ".join(x for n in names for x in play(w, names, chores=True)[n])
     assert "rule 1: You hung" in res and "rule 5: You salted" in res, res

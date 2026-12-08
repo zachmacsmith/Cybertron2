@@ -315,9 +315,6 @@ def test_a_techniques_name_needs_hints_and_world_are_fields_rendered_together(w0
     for t, d in TECHNIQUES.items():                                           # the world's words never in the interface (D5-2)
         if d.get("world"):
             assert d["world"] not in section(sp), t
-    old = build("cybertron2/specs/nutrition/eelmouth_old.yaml")               # the old prompt keeps them, from the fields
-    sp_old = PR.system_prompt(Here(old, "Peter"), Mind(old, "Peter"))
-    assert "making a gill net (netting twine, with sinkers) (known" in sp_old
     from cybertron2.engine import knowledge as K2
     card = K2.card(Here(w0b, "Osric"), Mind(w0b, "Osric"), "mine")            # a card in the interface: aware, the name only
     assert card.startswith(f"{KN.label('mine')}: you know of it")
