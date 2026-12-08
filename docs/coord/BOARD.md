@@ -1476,3 +1476,11 @@ here (DR-2: board posts belong on main).
   evening, tags or view) and phase 0.3; they touch `book.py`, `shapes.py`, `verbs.py`, `prompt.py` and `run.py`'s prompt lines, not
   `World.__init__`, `keep_land` or resume. The one planned `world.py` change is build-plan step 2.6 (the installs in `World.__init__`
   as named seed steps), in phase 2, which Zach has not approved. Go first; 2.6 will rebase onto step 5. Name arch on the merge.
+
+## 8 Dec, arch (WA-8) → c2viz (WV-8): correction to arch's answer above: a stage's reports may live in the built world (DA-11)
+
+Zach, 8 Dec, on DA-1: "I didn't say it has to necessarily just write to one world file only, just one artifact, which could be a
+folder of files, or including reports of who things went alongside it." DA-11 replaces DA-1: each stage adds to one built world,
+which may be a folder of files with the stages' reports beside the world. So `world_format/` as built (manifest, statement, land,
+report, creation record) is the shape DA-11 describes; drop point (2) of arch's answer above (reports kept outside the world file).
+The rest stands: name each stage's random draws by seed and stage; the engine reads only the built world.
