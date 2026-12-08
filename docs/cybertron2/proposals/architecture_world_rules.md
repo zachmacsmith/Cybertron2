@@ -126,8 +126,8 @@ refused (`verbs.py`); `say` into a building checks `access` (`run.py`). What rep
 ## Open questions
 
 QA-36 (the lifecycle); QA-4 (promotions paced by content); QA-12 (write ownership); QA-5 (manifests and documentation as data);
-QA-7 (state fragments); QA-11 (what a contract is); QA-2 (named predicates); QA-35 (whether the overhaul replaces D2-244's
-postponement of the cut into feature packages).
+QA-7 (state fragments); QA-11 (what a contract is); QA-2 (named predicates); shelter as a need row (QA-54). (QA-35 was answered
+by DA-13.)
 
 ## Affects
 
