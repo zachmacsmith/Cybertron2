@@ -40,5 +40,6 @@ started
 - [[L-9 Disease (mortality, the sick, immunity, nursing, a healer)|Disease (mortality, the sick, immunity, nursing, a healer) (L-9)]]
 - [[L-157 Rest days, with health, fatigue and illness|Rest days, with health, fatigue and illness (L-157)]]
 - [[L-168 Strength as an aptitude|Strength as an aptitude (L-168)]]
+- [[OA-12 Consolidate the architecture into one current text and one build plan|Consolidate the architecture into one current text and one build plan (OA-12)]]
 - [[Proposal the overhaul's build plan|Proposal: the overhaul's build plan]]
 - [[The kernel|The kernel]]

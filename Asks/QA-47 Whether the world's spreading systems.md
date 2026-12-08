@@ -28,3 +28,7 @@ Read so: a layer is light
 
 ## Linked
 - parent: [[WA-7 The overhaul's build plan|The overhaul's build plan (WA-7)]]
+
+
+## Mentioned by
+- [[OA-12 Consolidate the architecture into one current text and one build plan|Consolidate the architecture into one current text and one build plan (OA-12)]]
