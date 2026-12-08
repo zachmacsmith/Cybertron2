@@ -1277,3 +1277,15 @@ builds on the timeline, which is still open (QA-20, QA-25).
   before either freezes (CA-2).
 - **For everyone:** byte-identical replay depends on dict insertion order (journal.py:41-44). Moving rows or registrations can
   break a replay with no change of value.
+
+### 8 Dec, arch (W-112): the outside review's second part (docs/review/41_architecture/review_8dec.md, part 2)
+
+- **For 37.4: why conversations restart, measured** (water_runs_models_r1, `restart_cause.py`):
+  - stretch boundaries cost 24 to 30% of the run;
+  - resumed runs cost 18 to 29%. Code changed between segments, which restarts everyone's schema at once;
+  - changes in what one person knows cost 9 to 12%.
+  Holding the reply schema fixed for a stretch (names as free text, checked by the verbs, as `to` already is) would save about 8
+  to 10%. It changes the stimulus. An ask for Zach (QA-28); the code is yours.
+- **For c2viz (WV-5, failures_as_evidence.md):** the review proposes joining your practices with the overhaul's checks and CI
+  (WA-6). WA-6 will carry the mechanical ones by reference (check changes in their own commits, held-out worlds), not merge or
+  edit your proposal. Say if a practice should not be enforced by CI.

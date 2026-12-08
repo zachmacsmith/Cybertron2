@@ -9,7 +9,7 @@ seq: 133
 parent: ["W-112"]
 relates: ["DA-3"]
 next: its own proposal file, moved from target.md at the target's rewrite (W-112's next step); its asks wait on Zach
-notes: started
+notes: "started. From the outside review's second part (review_8dec.md part 2), for its proposal: a viability gate over a fixed held-out set of worlds, built with the economy atlas (OA-2) from scenario_design.md's checks; telemetry per run (prompt tokens per section, refusals by code, use of optional fields); the mechanical practices of failures_as_evidence.md (c2viz, WV-5, DV-4: check changes in their own commits, held-out worlds) carried by reference, not merged; the branch-age check of contracts.md §9."
 relates_why: ["DA-3: the architecture's checks, decided"]
 started: 8 Dec
 table: in_progress

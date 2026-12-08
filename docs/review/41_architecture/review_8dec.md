@@ -59,3 +59,78 @@ Of 29 claims:
 The one claim made worse by checking is `branch.order`: rewinding or forking any current run should fail.
 
 The review's main point stands: the design has run ahead of the build.
+
+## Part 2: what the overhaul fixes, extensibility, and process (8 Dec, later)
+
+Zach passed on the review's second part. It maps past failures, the benched threads and the purpose of the engine against
+the overhaul. Checked the same way, plus a new measurement of why conversations restart (`restart_cause.py`, beside this file).
+
+**Why conversations restart, water_runs_models_r1.** Each figure is a share of that model's cost. "Net" is the saving if those
+starts had been continued calls (a continued call costs about 0.18 of a start).
+
+| Cause | Opus 5.5 | Sonnet 5.5 | Fable 5.2 |
+|---|---|---|---|
+| first call | 2% | 3% | 3% |
+| stretch boundary (by design, D4-27) | 27% | 30% | 24% |
+| the harness: a stopped run resumed, often under new code that changed everyone's schema at once | 18% | 18% | 29% |
+| the schema design: what one person knows changed (people met, places learned, a death) | 12% (net 10%) | 11% (net 9%) | 9% (net 8%) |
+| other | 5% | 9% | 4% |
+
+A schema held fixed for a stretch would save about 8 to 10% of a run's cost. The review's 65 to 71% is all conversation starts
+(target.md §23's table), most of which are stretch boundaries and resumes. §23's point 5 stands: the harness is the larger cause.
+It now also says that the code changed between segments, which restarts everyone. That is an argument for the instrument's version
+being fixed for a run.
+
+### What the overhaul fixes
+
+| Claim | How checked | Verdict | Action |
+|---|---|---|---|
+| Stimulus corruption (acts or lines missing, edits on a dead prompt path) is the overhaul's strongest win | target.md §15, §16; OA-1; QA-6 | **holds as design**: prompt snapshots and frozen legacy paths answer it; none is built | OA-1 |
+| Hub sprawl and side tables | target.md §15 | **holds as design**, nothing built | none |
+| Silent engine failures | target.md §15; contracts.md §7 | **holds** mostly: load checks, refusal codes, `BLE001` | none |
+| Over-fitting to one world: no code architecture stops a session loosening a check or tuning a constant to one world | failures_as_evidence.md (c2viz, WV-5, DV-4), on `claude/eloquent-cori-2382wu`, 64 commits off main | **holds** | WA-6 notes: its checks carry DV-4's practices that are mechanical (check changes in their own commits, held-out worlds); board post to c2viz |
+| Economy breaks across worlds: there is no multi-world viability check | OA-2 (an offer, open); scenario_design.md | **holds** | WA-6 notes: a viability gate over a fixed held-out set of worlds, built with OA-2 |
+| Experimental confounds: arms are settings flags and code paths | target.md, the row "The experiment" ("an arm should be a declared difference, not a different code path"); `CORE.on`, `VW.on` in prompt.py, evening.py, render_eelmouth.py | **holds**: named in one row, not designed | W-112's next: the target's rewrite gives the experiment its own layer (world, packs, instrument, experiment with arms as declared differences) |
+
+### Extensibility against the benched threads
+
+| Claim | How checked | Verdict | Action |
+|---|---|---|---|
+| Timber, stone, textiles, pottery, husbandry become mostly data rows plus small feature modules | the threads (W-76, W-95, W-90, W-91, W-67) | **not checkable** until phases 1 and 2 exist. A forecast. New acts (felling, sawing) still need verbs and signs | none |
+| Trade, boats and barrels, the coast, bulk provenance all want a vessel: a container holding goods (or people) that moves on a typed network | goods_with_identity.md: no nesting (open question 6); no boat or cart in the engine; moving is by road | **holds** as a gap | goods_with_identity.md question 6: a vessel is not ruled out, nothing built |
+| Floods, fire, contagion and unified space need a typed spatial graph; `waters.py` "hacks" shared stocks by aliasing | roads.py (places joined by roads in stretches); waters.py (bodies as groups, D2-229); no flow or adjacency between parcels or reaches | **partly**: the aliasing is deliberate, not a hack; the graph of places and roads exists; no flow or adjacency edges between parcels or reaches exist, which W-49, W-87 and W-96 need | none now: those threads are benched |
+| Four separate ways to run mid-day calls (`talk`, `meeting_step`, `evening_step`, `fuse_calls`); forays and institutions add more | run.py:288, :510, :600, :727 | **holds** | within_day_wakes.md History: one episode runner (participants, what they know, choices, a cap, a journaled transcript) to hold the four, wakes, forays and councils |
+| A feature can be well registered and still unusable: prompt bloat, optional fields never used | 57_society_lessons.md | **holds** | WA-6 notes: telemetry per run (prompt tokens per section, refusals by code, use of optional fields) |
+
+### Structural suggestions
+
+| Claim | Verdict | Action |
+|---|---|---|
+| Make the experiment and the instrument's version a layer | **holds** | W-112's next (above) |
+| A schema that does not change within a stretch; affordances in the message text, checked by the verbs; "cuts 65 to 71% of cost" | **holds in direction, wrong in size**: measured 8 to 10% net (above). The precedent is in prompt.py: "to" was made free text because an enum of ways "restarted the conversation at every move". Moving enums to free text changes the stimulus and needs an arm | an ask for Zach (QA-28); the code is 37.4's (board) |
+| One episode runner | **holds** | within_day_wakes.md History |
+| Places groups as records by id, not aliased dicts; a vessel seam | **partly**: by-id is cleaner for replay (the re-link trap in part 1); the aliasing is not wrong today | none until a thread needs it |
+| A viability gate across held-out worlds | **holds** | WA-6 notes |
+| Telemetry | **holds**, cheap | WA-6 notes |
+
+### Process
+
+| Claim | How checked | Verdict | Action |
+|---|---|---|---|
+| Join the overhaul's checks (WA-6) and the over-fitting practices (WV-5) into one workflow | failures_as_evidence.md: one decided principle (DV-4), six proposed practices | **holds** that they are complementary; they have different owners, so joined by reference, not merged | board post to c2viz; WA-6 notes |
+| Keep rendered views off code pull requests | QA-27 | **holds**: already in QA-27 | none |
+| Too many asks: split Zach's decisions (stimulus, philosophy, replay cutoffs, paid runs) from engineering that can go ahead on green checks | `records status`: 62 open asks, 66 provisional resolutions; this session's asks run to QA-27 | **holds**. Whether to adopt it is a process rule, Zach's to decide | an ask for Zach (QA-29) |
+| A vertical spike before broad design; rewrite active design documents in place | 50 commits on this branch, none code; target.md 1,770 lines, appended | **holds, and lands on this session** | QA-27 (pause design until OA-1 and OA-3 land); W-112's next: the rewrite |
+| A hard limit on work in progress; branches with code unmerged for days | `records status`: 37.2 has 35 live threads, 12 active, against a soft limit of 6 (D2-239); `WORLD_SCHEMA` 16 taken on two branches | **holds** | contracts.md §9 already proposes the branch-age check; WA-6 notes |
+
+### Part 2 summary
+
+Of 22 claims:
+- 18 hold, two of them as design only, with nothing built;
+- 1 holds in direction but is wrong in size: a fixed schema saves 8 to 10% of a run's cost, not 65 to 71%;
+- 2 hold only in part;
+- 1 cannot be checked yet: the data-only forecast;
+- none is false.
+
+The useful additions are four: the experiment as its own layer, one episode runner, a viability gate across held-out worlds, and
+telemetry on the prompt. None needs building before OA-1 and OA-3.

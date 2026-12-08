@@ -1590,6 +1590,9 @@ starts, a mean of $0.037.
    days when all three Opus agents restart together: most are days the run was stopped and resumed (segments at days 4, 6, 7,
    13 and 21). That is the harness, not the design, and an uninterrupted run would have fewer. The stretch's own restarts remain,
    by design (D4-27).
+   Measured by cause on 8 Dec (`restart_cause.py`, review_8dec.md part 2), as shares of each model's cost: stretch boundaries 24 to
+   30%; the harness 18 to 29% (resumed runs, often under new code that changed everyone's schema at once); changes in what one
+   person knows (people met, places learned) 9 to 12%. A schema held fixed for a stretch would save about 8 to 10% (QA-28).
 
 **The constraints from the code.**
 - **One schema.** A wake must use the stretch's one schema. A new schema restarts the conversation at the price of a start

@@ -189,7 +189,9 @@ Estimate (unverified): steps 1 to 3 take about 3 to 5 builder-days. Step 1 depen
    changes checkpoints but no behaviour.
 5. How much of another's piece a person sees: the visible fields (a seal, a mark, the hand it is written in), but not a sealed
    letter's text? This is the senses guide's call, by the feature that owns the kind.
-6. Nesting (goods inside a marked container): not proposed. Is it wanted ever, for provenance of bulk goods?
+6. Nesting (goods inside a marked container): not proposed. Is it wanted ever, for provenance of bulk goods? The outside review
+   (8 Dec, part 2) adds that trade, boats and barrels, the coast and carts all want the same thing: a vessel, a container that
+   holds goods (or people) and moves. Not ruled out by this design; nothing built for it.
 
 ## Affects
 

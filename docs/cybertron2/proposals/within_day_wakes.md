@@ -188,9 +188,17 @@ message and the day so far), core/round.md (wake steps), and the hunt and timed 
     `_known`), not only with the act. Fuse choices are already in every schema.
   - **Wakes in one unit share a barrier,** so a day has at most as many barriers as units with a wake. That is still a cost.
   - **The resumable act** enters no contract until a first one is built.
+- **8 Dec 2026 (the review's second part, review_8dec.md part 2):**
+  - **One episode runner, proposed by the review.** The engine already runs mid-day calls four ways: `talk`, `meeting_step`,
+    `evening_step` and `fuse_calls` (run.py:288, :510, :600, :727). Wakes, forays (W-12) and councils or trials (W-86) would add
+    more. All share one shape: participants, what each knows (the day so far), the choices allowed, a cap on calls and barriers, a
+    journaled transcript, and a bot mode for dry runs. The decision form here should be written as that runner's first user, not a
+    fifth loop. Nothing is built before the stored replays (OA-1).
+  - **Restarts, measured by cause (restart_cause.py).** Changes in what one person knows restart 9 to 12% of the cost. Stopped
+    and resumed runs restart 18 to 29%, often under new code. A schema held for a whole stretch is ask QA-28.
 
 ## Sources
 
-target.md §23, §23b; wake_cost.py; fuse.py; data.py (FUSE, ROADS `call`); prompt.py (the urgent call, the actions' `do` list);
+target.md §23, §23b; wake_cost.py; restart_cause.py; fuse.py; data.py (FUSE, ROADS `call`); prompt.py (the urgent call, the actions' `do` list);
 wild.py (`hunt`); book.py; roads.py; 14_cybertron1_comparison.md; 38_memory_use.md; 78_runs_models_days0_7.md; D2-80 to D2-84,
 D2-105, D2-193, D2-320, D4-31, L-176, Q-19, W-94.
