@@ -56,6 +56,12 @@ so the cut can move it whole. Read `docs/cybertron2/proposals/feature_packages.m
 - **Substitute, don't layer:** when a new system replaces an old one (rules, learning, prompts, generator stages), delete the old path by default instead of bolting the new path beside it.
 - **Byte-identity is only a temporary guard for pure structural refactors** (e.g., splitting a module or moving rows to a registry without changing behaviour). For **redesigns and world generation**, do not pin new code to byte-identical legacy outputs — verify **forward self-determinism + semantic/domain invariants**, inspect the new output, and bless new golden snapshots.
 
+## Shared records and decisions live on `main`, never stranded on branches (DR-2)
+
+- **Separate record commits from code commits** (amends `D2-233` for multi-branch work). Decisions (`D*`), asks (`Q*`), conflicts (`C*`), threads (`W*`), `docs/cybertron2/spec/`, `docs/cybertron2/proposals/`, and `docs/coord/BOARD.md` belong on `main` immediately so every session and the Obsidian vault see the full picture.
+- **Code branches** carry code and tests only, citing item ids in commit trailers (`Thread:`, `Builds:`, `Closes:`).
+- **How records reach `main`:** sessions that can push to `main` push record-only commits directly; sessions restricted to `claude/*` branches open a records-only PR (auto-merged once `records.py check` passes). `nightly.yml` flags any branch still holding unmerged record items.
+
 ## Visuals are drawn from the engine
 
 Zach (24 Oct): any visualisation (maps, scenes, sprites, charts of a world) must be grounded in how the engine actually works.
