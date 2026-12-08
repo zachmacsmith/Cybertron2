@@ -1,9 +1,9 @@
 """Eelmouth small: the remade Eelmouth with two households (the Marshes at the weir, the Brooks at the salt), for live run 1's
 "longer and smaller" set (D2-335). Made from the files make_eelmouth.py writes: the Shepherds, their house and smokehouse are
-taken out, and every mention of them; everything else is as in eelmouth.yaml and eelmouth_old.yaml. Six people play (Peter and
+taken out, and every mention of them; everything else is as in eelmouth.yaml. Six people play (Peter and
 Oliver on Opus at the two poles, Nichola on Sonnet, three on Haiku); the four children are the world's.
 
-    python3 cybertron2/specs/make_eelmouth_small.py [--days 40] [--old-days 40]
+    python3 cybertron2/specs/make_eelmouth_small.py [--days 40]
 """
 from __future__ import annotations
 
@@ -49,9 +49,8 @@ def shrink(w: dict, name: str, days: int) -> dict:
 
 def main():
     days = int(sys.argv[sys.argv.index("--days") + 1]) if "--days" in sys.argv else 40
-    old_days = int(sys.argv[sys.argv.index("--old-days") + 1]) if "--old-days" in sys.argv else days
     from cybertron2.landgen import gate_check as GC
-    for src, name, d in (("eelmouth", "eelmouth_small", days), ("eelmouth_old", "eelmouth_small_old", old_days)):
+    for src, name, d in (("eelmouth", "eelmouth_small", days),):
         with open(os.path.join(HERE, f"{src}.yaml")) as f:
             w = yaml.safe_load(f)
         w = shrink(w, name, d)

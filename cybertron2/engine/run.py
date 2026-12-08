@@ -103,11 +103,10 @@ def lighten_acts(w, name, raw) -> list:
         if not isinstance(x, dict):
             continue
         v = str(x.get("do", "")).strip().lower()
-        if SHAPES.on(w):
-            try:
-                v = str(SHAPES.normalize(Here(w, name), Mind(w, name), dict(x)).get("do") or "").lower()
-            except Exception:                                                  # noqa: BLE001 (unreadable: the act refuses itself below)
-                pass
+        try:
+            v = str(SHAPES.normalize(Here(w, name), Mind(w, name), dict(x)).get("do") or "").lower()
+        except Exception:                                                      # noqa: BLE001 (unreadable: the act refuses itself below)
+            pass
         if v in V.ALIASES and V.ALIASES[v](dict(x)) is not None:
             v = "give"
         if v in LIGHTEN:
@@ -546,7 +545,7 @@ def evening_step(w, names, results, budget, used, talk_log, openings, systems, b
         skipped = (w.s["today"].get("skipped_morning") or {}).get(n)
         if skipped:                                                              # what the morning would have shown, not asked then
             from cybertron2.engine import core as CORE
-            t = skipped.replace(CORE.closing(w), "").rstrip() + "\n\n" + t
+            t = skipped.replace(CORE.CLOSING, "").rstrip() + "\n\n" + t
         if n in mem_texts:
             t = t.replace(" Reply with JSON only.", "") + "\n\n" + mem_texts[n] + "\n\nReply with JSON only."
         texts[n] = TG.render(w, n, t)
@@ -1023,7 +1022,7 @@ def run(spec_path, out_dir, backend=None, days=None, workers=12, bots=False, see
                 for n in names:
                     blk = EVN.meeting_block(w, n)
                     if blk:
-                        cl = CORE.closing(w)
+                        cl = CORE.CLOSING
                         users[n] = users[n].replace(cl, blk + "\n\n" + cl)
                         openings[n] = openings[n].replace(cl, blk + "\n\n" + cl)
             planned = {}
@@ -1042,9 +1041,8 @@ def run(spec_path, out_dir, backend=None, days=None, workers=12, bots=False, see
             first = {n: dict(replies[n]) for n in names}
             results = {n: ([f"(Your reply could not be used, so you did nothing: {errors[n][:160]})"] if n in errors else []) for n in names}
             for n in names:
-                if SHAPES.on(w):                                               # a reply field put among the acts (L-189)
-                    replies[n], moved = SHAPES.reply_fields(replies[n])
-                    results[n] += moved
+                replies[n], moved = SHAPES.reply_fields(replies[n])            # a reply field put among the acts (L-189)
+                results[n] += moved
                 results[n] += PC.apply_notes(Mind(w, n), replies[n])
                 if (replies[n] or {}).get("rules"):                            # the reply's rules, free (D2-339)
                     from cybertron2.engine import book as BK
@@ -1074,9 +1072,8 @@ def run(spec_path, out_dir, backend=None, days=None, workers=12, bots=False, see
                                         "thinking": (mm.get(n) or {}).get("thinking"), "error": ee.get(n)})
                     if n in ee or not isinstance(r2.get("actions"), list):
                         continue
-                    if SHAPES.on(w):                                           # a reply field put among the acts, here too (L-189; W-111:
-                        r2, moved = SHAPES.reply_fields(r2)                    # World 0b's live check refused a talk wave's "say" as a craft)
-                        results[n] += moved
+                    r2, moved = SHAPES.reply_fields(r2)                        # a reply field put among the acts, here too (L-189; W-111:
+                    results[n] += moved                                        # World 0b's live check refused a talk wave's "say" as a craft)
                     replies[n] = {**replies[n], **{k: v for k, v in r2.items() if v not in (None, "", [])}, "actions": r2["actions"]}
                     results[n] += PC.apply_notes(Mind(w, n), {k: r2.get(k) for k in ("note", "pin", "forget")})
                     if r2.get("rules"):                                         # the reply's rules, free (D2-339)
@@ -1120,9 +1117,7 @@ def run(spec_path, out_dir, backend=None, days=None, workers=12, bots=False, see
                         continue
                     here, mind = Here(w, n), Mind(w, n)
                     a = plans[n][i]
-                    if CORE.on(w):                                              # the shapes: a craft or an act in "do" (D2-314)
-                        from cybertron2.engine import shapes as SH
-                        a = SH.quiet(here, a)
+                    a = SHAPES.quiet(here, a)                                   # the shapes: a craft or an act in "do" (D2-314)
                     morning = EVN.on(w) and str(a.get("do", "")).lower() == "travel" and str(a.get("when") or "").lower() == "morning"
                     if morning and used[n] > 0:                                # setting off in the morning: the day's first act (D4-67)
                         results[n].append("Refused: travel: to set off in the morning, make it your first act; to go after the day's "

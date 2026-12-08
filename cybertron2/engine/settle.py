@@ -189,40 +189,16 @@ def settle_teaching(w, today) -> dict:
 
 
 def _teach_day(w, t, label, out) -> None:
-    """A craft taught in a day: the learner rises to a working level (capable; a youth to known) and `skill_share` of the gap to the
-    teacher's skill (twice for a youth); once at that level, a day's teaching gives no more. With `learning: record`, a lesson
-    session by learning.py (u9 §4.6; D2-326)."""
+    """A craft taught in a day: a lesson session by learning.py (u9 §4.6; D2-326)."""
     from cybertron2.engine import learning as LR
-    if LR.on(w):
-        r = LR.taught(w, t["by"], t["to"], t["tech"])
-        from cybertron2.wild import methods as MT
-        MT.teach_familiar(w, t["by"], t["to"], t["tech"])
-        node = w.at(t["by"])
-        rose = f" ({r['before']} -> {r['after']})" if r["after"] != r["before"] else ""
-        out.setdefault(t["by"], []).append(f"You taught {t['to']} {label}.")
-        out.setdefault(t["to"], []).append(f"{t['by']} taught you {label}{rose}" + ("." if rose or r["gain"] > 1e-3 else
-                                           ": you had all a session could give; practice is what you need now."))
-        w.event(node, "teach", f"{t['by']} spent the day teaching {t['to']} {label}", actor=t["by"], target=t["to"], salience=0.3,
-                tags=TECHNIQUES[t["tech"]]["tags"], concerns=[t["to"]])
-        return
-    target = "known" if w.s["people"][t["to"]]["stage"] == "youth" else "capable"
-    k = w.s["know"].setdefault(t["to"], {})
-    before = k.get(t["tech"], {}).get("level") or "aware"
-    from cybertron2.engine.data import LEVELS
-    if LEVELS.index(before) >= LEVELS.index(target):
-        out.setdefault(t["by"], []).append(f"{t['to']} already has {label} as well as a day's teaching can give; you lost the day's time.")
-        out.setdefault(t["to"], []).append(f"{t['by']} had nothing more to teach you of {label} that a day could give; practice is what you need.")
-        return
-    node = w.at(t["by"])
-    w.apply("learn", node, person=t["to"], tech=t["tech"], level=target, source=f"taught by {t['by']}")
-    from cybertron2.wild import methods as MT                           # taught a method: the kinds the teacher knows by it (D2-204 §5)
+    r = LR.taught(w, t["by"], t["to"], t["tech"])
+    from cybertron2.wild import methods as MT
     MT.teach_familiar(w, t["by"], t["to"], t["tech"])
-    tk = w.s["know"].get(t["by"], {}).get(t["tech"], {})
-    r = k[t["tech"]]
-    share = float(w.p["teach"]["skill_share"]) * (2 if w.s["people"][t["to"]]["stage"] == "youth" else 1)
-    r["skill"] = round(r.get("skill", 0.6) + share * max(0.0, float(tk.get("skill", 1.0)) - r.get("skill", 0.6)), 3)
+    node = w.at(t["by"])
+    rose = f" ({r['before']} -> {r['after']})" if r["after"] != r["before"] else ""
     out.setdefault(t["by"], []).append(f"You taught {t['to']} {label}.")
-    out.setdefault(t["to"], []).append(f"{t['by']} taught you {label} ({before} -> {target}).")
+    out.setdefault(t["to"], []).append(f"{t['by']} taught you {label}{rose}" + ("." if rose or r["gain"] > 1e-3 else
+                                       ": you had all a session could give; practice is what you need now."))
     w.event(node, "teach", f"{t['by']} spent the day teaching {t['to']} {label}", actor=t["by"], target=t["to"], salience=0.3,
             tags=TECHNIQUES[t["tech"]]["tags"], concerns=[t["to"]])
 

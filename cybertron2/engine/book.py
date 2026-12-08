@@ -16,8 +16,8 @@ Shared fields: "for": household | me, "words", "n" (to change one). Conditions a
 | "over" | "full" | "room"}; a process {"in", "state": done | in process | fire out}; {"arrives": goods}; {"season"}; {"seen": the
 run | frost | the river rising | rats}; {"starving": a person, a set or anyone}; {"home": a person}. Precedence: one's own before the
 household's; a rule naming one person or good before one naming a set; newer before older. A rule missing a field or with a value
-that cannot be read is refused naming the field and its form. Old records (go, hold back, eat, move, tend, chore) are converted as
-they are read (`convert`), or dropped where they cannot be.
+that cannot be read is refused naming the field and its form. A record whose condition is written as words or as u6 §3's state is
+read as D2-339's object (`convert`); the kinds before D2-339 are no longer read (DA-10).
 
 One feature unit (D2-244; feature_packages.md §9.1, §10):
   - data: s["books"]["household:<id>" or "person:<name>"] = {"rules": [rule], "n": next number, "proposals": [rule]}, written through
@@ -37,7 +37,6 @@ import re
 from cybertron2.engine.data import SELF_NAMES
 
 KINDS = ("set", "keep", "first", "share", "do", "drop")
-OLD_KINDS = ("go", "hold back", "eat", "move", "tend", "chore")                 # read as before D2-339, converted (`convert`)
 ROUNDS = 3                                           # cascades: at most three rounds of the household's rules a day
 MOVE_KG_STEP = 800.0                                 # moving between buildings: 1 unit per 800 kg a parcel step (D2-274, provisional)
 FREE_OR_TRAVEL = ("travel", "rest", "rule", "give", "accept", "offer", "withdraw", "release", "host", "grant", "revoke", "join", "admit",
@@ -272,12 +271,6 @@ def target(w, hh, node, words, goods=()) -> dict:
         if k in t or (k.endswith("s") is False and f"{k}s" in t):
             return {"bid": bid or _home(w, hh, node), "kind": k}
     return {"bid": bid or (_home(w, hh, node) if t == "" or t in SELF_NAMES["home"] + SELF_NAMES["store"] else None), "kind": "store"}
-
-
-def _tech(proc, item) -> str | None:
-    return {("keeping smoke", "fish"): "smoke fish", ("keeping smoke", "meat"): "smoke meat", ("hard cure", "salt fish"): "hard cure fish",
-            ("hard cure", "salt meat"): "hard cure meat", ("hearth rack", "fish"): "dry fish", ("hearth rack", "meat"): "dry meat",
-            ("salting", "fish"): "salt fish", ("salting", "meat"): "salt meat"}.get((proc, item))
 
 
 # ---------------------------------------------------------------------------------------------------------------------- the act
@@ -552,12 +545,10 @@ def _act_field(here, act, a):
     from cybertron2.engine.world import Refused
     if not isinstance(act, dict) or not act.get("do"):
         raise Refused(f"could not read \"act\": an act is {{\"do\": a craft or an act, ...}} as in \"actions\"; you wrote {_wrote(a)}")
-    x = act
-    if SH.on(here):
-        try:
-            x = SH.normalize(here, here.mind(), act)
-        except Refused as e:
-            raise Refused(f"could not read \"act\": {e}; you wrote {_wrote(a)}")
+    try:
+        x = SH.normalize(here, here.mind(), act)
+    except Refused as e:
+        raise Refused(f"could not read \"act\": {e}; you wrote {_wrote(a)}")
     v = str(x.get("do") or "").strip().lower()
     if v not in V.VERB:
         raise Refused(f"could not read \"act\": {act.get('do')!r} is no act; you wrote {_wrote(a)}")
@@ -583,12 +574,12 @@ def _whose(here, x):
 
 def read(here, a) -> dict:
     """A rule as the book's record (D2-337, D2-339): its kind in "rule", each field read from its own field, a value mapped to its
-    canonical name; an old kind converted. Raises Refused naming the field, its form and what was written."""
+    canonical name; a condition in words converted. Raises Refused naming the field, its form and what was written."""
     from cybertron2.engine.world import Refused
     a = {str(k).strip(): v for k, v in dict(a or {}).items() if str(k).strip() != "do"}
     kind = str(a.get("rule") or "").strip().lower()
     if legacy({**a, "rule": kind}):
-        conv = convert(here._w, here.household(), here.node, {**a, "rule": kind}, name=here.name)
+        conv = convert({**a, "rule": kind})
         if conv is None:
             raise Refused(f"could not read this rule as one of {' | '.join(KINDS)}; you wrote {_wrote(a)}. As {EXAMPLE}")
         a, kind = conv, conv["rule"]
@@ -697,9 +688,9 @@ def _share_qty(x):
     return 1.0 if q == 1.0 else q
 
 
-# ---------------------------------------------------------------------------------------------------------------------- the old kinds
+# ---------------------------------------------------------------------------------------------------------------------- old conditions
 def _conv_state(x, r, place):
-    """A condition of an old rule (a sentence or u6 §3's state dict) as a D2-339 object, or None where it named no state."""
+    """A condition written as a sentence or as u6 §3's state dict, as a D2-339 object, or None where it named no state."""
     if x in (None, ""):
         return None
     st = dict(x) if isinstance(x, dict) else state_of(x)
@@ -727,67 +718,18 @@ def _conv_state(x, r, place):
     return None
 
 
-def convert(w, hh, node, r, name=None) -> dict | None:
-    """An old rule (u6 §2: go, keep, hold back, first, eat, move, tend, chore) in D2-339's kinds, or None where it cannot be: a go into
-    a container or a tend or a move is a `do` of the act it stood for; a go into a store, a keep and a hold back are a `keep`; an eat
-    is a `share`; a chore a `do`; first with "before" one ordered list."""
+def convert(r) -> dict | None:
+    """A record whose condition is written as words or as u6 §3's state (`legacy`), its condition read as D2-339's object, or None
+    where it cannot be. The kinds before D2-339 (go, hold back, eat, move, tend, chore) are no longer read (DA-10; 1.3)."""
     k = str(r.get("rule") or "").strip().lower()
-    out = {f: r[f] for f in ("n", "for", "words", "set_day", "set_by", "standing") if r.get(f) not in (None, "")}
-    gs = r.get("goods")
-    first_good = (list(_goods(gs)) or [None])[0] if gs else None
     if k in ("set", "share", "do", "drop"):
-        return {**out, **{f: v for f, v in r.items() if f not in out}}
-    if k == "go":
-        tg = target(w, hh, node, r.get("to"), _goods(gs))
-        if tg["kind"] in ("racks", "tub", "hearth") and tg.get("bid"):
-            tech = _tech(tg["proc"], first_good) if first_good else None
-            if tech is None:
-                return None
-            bn = w.s["buildings"][tg["bid"]]["name"]
-            return {**out, "rule": "do", "who": r.get("by") or "whoever has time", "act": {"do": "make", "what": tech, "at": bn},
-                    **_cw(r, bn, default={"arrives": gs})}
-        if tg.get("bid"):
-            return {**out, "rule": "keep", "goods": gs, "in": w.s["buildings"][tg["bid"]]["name"]}
-        return None
-    if k == "tend":
-        at = r.get("at") or r.get("in") or r.get("to")
-        tg = target(w, hh, node, at or "the racks", ())
-        if not tg.get("bid"):
-            return None
-        bn = w.s["buildings"][tg["bid"]]["name"]
-        return {**out, "rule": "do", "who": r.get("by") or "whoever has time", "act": {"do": "tend", "at": bn},
-                **_cw(r, bn, default={"in": bn, "state": "in process"})}
-    if k == "move":
-        src = target(w, hh, node, r.get("from"), _goods(gs))
-        dst = target(w, hh, node, r.get("to"), _goods(gs))
-        if not first_good or not (src.get("bid") or r.get("from")) or not (dst.get("bid") or dst.get("kind") == "hands"):
-            return None
-        sn = w.s["buildings"][src["bid"]]["name"] if src.get("bid") else r.get("from")
-        dn = w.s["buildings"][dst["bid"]]["name"] if dst.get("bid") else "hands"
-        act = {"do": "move", "item": first_good, "from": sn, "to": dn, **({"qty": r["qty"]} if r.get("qty") not in (None, "") else {})}
-        racks = src.get("kind") in ("racks", "hearth")
-        return {**out, "rule": "do", "who": r.get("by") or "whoever has time", "act": act,
-                **_cw(r, sn, default={"in": sn, "state": "done"} if racks else None)}
-    if k in ("keep", "hold back"):
-        q = r.get("qty")
-        rec = {**out, "rule": "keep", "goods": gs or "everything"}
-        if r.get("in") or (k == "keep" and r.get("to")):
-            rec["in"] = r.get("in") or r.get("to")
-        if k == "hold back":
-            rec["at least"] = "all" if q in (None, "", "all") else (float(_num(q)) if _num(q) is not None else "all")
-        return {**rec, **_cw(r, rec.get("in"))}
+        return dict(r)
+    rest = {f: v for f, v in r.items() if f not in ("when", "unless")}
+    if k == "keep":
+        return {**rest, "goods": r.get("goods") or "everything", **_cw(r, r.get("in"))}
     if k == "first":
-        order = list(_goods_list(gs)) + [g for g in _goods_list(r.get("before")) if g not in _goods_list(gs)]
-        return {**out, "rule": "first", "goods": order, **_cw(r, None)} if order else None
-    if k == "eat":
-        q = _share_qty(r.get("qty") or "full") or "full"
-        return {**out, "rule": "share", "qty": q, **({"order": [r["who"]]} if r.get("who") else {}), **_cw(r, None)}
-    if k == "chore":
-        acts = [x for x in (r.get("acts") or []) if isinstance(x, dict)]
-        if not acts:
-            return None
-        return {**out, "rule": "do", "who": r.get("who") or ("me" if r.get("for") == "me" else "whoever has time"), "acts": acts,
-                **_cw(r, None)}
+        order = _goods_list(r.get("goods"))
+        return {**rest, "goods": order, **_cw(r, None)} if order else None
     return None
 
 
@@ -808,22 +750,8 @@ def _cw(r, place, default=None) -> dict:
     return out
 
 
-def _node_of(w, key) -> str | None:
-    if key.startswith("person:"):
-        return w.at(key[len("person:"):])
-    hh = key[len("household:"):]
-    h = w.head(hh) if hh in w.s["institutions"] else None
-    if h and w.at(h):
-        return w.at(h)
-    return next((b["node"] for bid, b in sorted(w.s["buildings"].items()) if _holds(w, hh, bid)), None)
-
-
 def legacy(r) -> bool:
-    """A record written before D2-339 (an old kind, "before", an old keep's "to" or "qty", a condition as words or u6 §3's state)."""
-    if r.get("rule") in OLD_KINDS or "before" in r:
-        return True
-    if r.get("rule") == "keep" and ("to" in r or "qty" in r) and "at least" not in r:
-        return True
+    """A record with a condition written as words or as u6 §3's state (before D2-339)."""
     for f in ("when", "unless"):
         c = r.get(f)
         if isinstance(c, str):
@@ -834,12 +762,10 @@ def legacy(r) -> bool:
 
 
 def _current(w, key, r) -> dict | None:
-    """A record as D2-339 reads it: a new one as it is; an old one converted (or None: dropped)."""
-    if not legacy(r) and r.get("rule") in KINDS:
-        return r
-    hh = key[len("household:"):] if key.startswith("household:") else None
-    name = key[len("person:"):] if key.startswith("person:") else (w.head(hh) if hh in w.s["institutions"] else None)
-    return convert(w, hh or (w.household_of(name) if name in w.s["people"] else None), _node_of(w, key), r, name=name)
+    """A record as D2-339 reads it: a new one as it is; one with an old condition converted (or None: dropped)."""
+    if r.get("rule") not in KINDS:
+        return None
+    return convert(r) if legacy(r) else r
 
 
 # ---------------------------------------------------------------------------------------------------------------------- the act

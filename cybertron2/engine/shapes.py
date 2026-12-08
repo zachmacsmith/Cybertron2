@@ -67,13 +67,6 @@ KEEP = ("rest", "watch", "meet", "give", "take", "travel", "sleep", "come", "fir
         "attack", "guard", "teach", "learn", "rule", "move", "set", "tend")
 
 
-def on(w_or_here) -> bool:
-    """The shapes and the core prompt are on in a world with `prompt: core` (u9; D2-314, D2-331)."""
-    if hasattr(w_or_here, "setting"):                                        # a Here: through its settings (D4-35)
-        return str(w_or_here.setting("prompt") or "old") == "core"
-    return str(((getattr(w_or_here, "spec", None) or {}).get("prompt")) or "old") == "core"
-
-
 def _known_first(mind, cands) -> str | None:
     from cybertron2.engine import knowledge as KN
     order = {"known": 0, "capable": 1, "rough": 2, "aware": 3}
@@ -111,8 +104,8 @@ def _nearest(mind, word) -> str:
 
 # the words a reply may put first in "do" before the craft or what it acts on ("learn boil salt", "make wicker trap", "set the
 # door"): a shape, a face or a kept verb (fault 5 of live run 1, W-102)
-RULE_DO = {"first": "first", "eat first": "first", "hold back": "hold back", "keep back": "hold back", "fallback": "fallback"}
-BOOK_KINDS = ("go", "keep", "hold back", "first", "eat", "move", "tend", "chore", "drop", "fallback", "eat first")   # book.KINDS
+RULE_DO = {"first": "first", "eat first": "first", "fallback": "fallback"}
+BOOK_KINDS = ("keep", "first", "drop", "fallback", "eat first")             # rule kinds named in "what" of a change
 PEOPLE_KEYS = ("with", "person", "to", "from", "target", "who")
 CRAFT_KEYS = ("what", "craft", "line", "thing", "technique", "skill", "describe", "description", "text", "agreement", "name",
               "about", "how")                                   # a lesson's words wherever it was written (live run 1's replay, W-109)
@@ -341,6 +334,9 @@ def normalize(here, mind, a) -> dict:
         if do == "force":
             return {**a, "do": "guard" if not a.get("target") else "attack"}
         verbs = SHAPES[do].get("techs") or ()
+        from cybertron2.engine import verbs as V
+        if do == "build" and what and V.build_reads(what):                   # a room, fitting, weir part, upgrade: the build's own
+            return {**a, "do": "build"}                                       # words ("salt pan" the brine pan), before the crafts
         face = _said_with_what(do, what)                                      # a registry face said with its "what" (W-109)
         if face:
             return {**a, "do": face["word"], "what": face["what"]}
@@ -350,6 +346,9 @@ def normalize(here, mind, a) -> dict:
                 t = PL.method_of(what)
             if t is None and verbs:
                 t = craft_in(mind, what, verbs[0])
+            fw = _first_word(what) if t is None else None
+            if fw and fw[0] in FACE and fw[0] not in SHAPES:                 # a face's act said as the craft ("gather", "check the
+                return normalize(here, mind, {**{k: v for k, v in a.items() if k != "what"}, "do": what})   # snares"): that act
             if t is None:
                 raise Refused(f"you know no way to {do} called {a.get('what')!r}. Yours: {_nearest(mind, what) or 'none yet'}")
             return {**a, "do": TECHNIQUES[t]["verb"], "what": t}
@@ -357,6 +356,8 @@ def normalize(here, mind, a) -> dict:
     if do in ("door", "gap"):
         return _door(a) if do == "door" else {**a, "do": "set", "thing": do}
     if do in FACE and do not in KEEP:                                        # a face word on its own: lift, check, lay, put ...
+        if FACE[do] == "leave_household" and (a.get("item") or a.get("goods")):   # leaving goods somewhere, not one's household
+            return {**a, "do": "leave"}
         return {**a, "do": FACE[do]}
     if do in KEEP:
         if do == "travel":

@@ -510,3 +510,17 @@ def test_the_rules_block_and_the_evening_carry_the_book():
     assert "(say, gather firewood)" not in sys_
     from cybertron2.engine import evening as EV
     assert "rule" in EV.NIGHT_VERBS
+
+
+def test_old_kinds_are_dropped_and_old_conditions_read():
+    old = [{"n": 1, "rule": "hold back", "goods": "salt fish", "qty": 20},              # kinds before D2-339: no longer read (DA-10)
+           {"n": 2, "rule": "tend", "at": "the Shepherd Smokehouse"},
+           {"n": 3, "rule": "go", "goods": "fish", "to": "the moon"},
+           {"n": 4, "rule": "keep", "goods": "salt fish", "at least": 20, "unless": {"state": "starving", "text": "unless someone is starving"}},
+           {"n": 5, "rule": "keep", "goods": "salt fish", "in": "the Shepherd Smokehouse", "when": "while anything is smoking in the Shepherd Smokehouse"},
+           {"n": 6, "rule": "first", "goods": "fish, dried meat", "when": "in winter"}]
+    got = {r["n"]: c for r in old if (c := BK._current(None, "household:h", r))}
+    assert set(got) == {4, 5, 6}, got
+    assert got[4]["rule"] == "keep" and got[4]["unless"] == {"starving": "anyone"}
+    assert got[5]["rule"] == "keep" and got[5]["when"]["state"] == "in process" and "shepherd smokehouse" in got[5]["when"]["in"], got[5]
+    assert got[6]["goods"] == ["fish", "dried meat"] and got[6]["when"] == {"season": "winter"}   # words read as the order

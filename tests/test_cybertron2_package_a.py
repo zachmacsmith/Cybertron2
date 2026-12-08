@@ -205,7 +205,7 @@ def test_the_urgent_call_is_appended_to_the_agents_conversation(tmp_path, monkey
     p.write_text(yaml.safe_dump(spec))
     R.run(str(p), str(tmp_path / "out"), backend="api", workers=2)
     night = [x for x in sent if "## In the night" in x]
-    assert night and "Plan your day" in night[0]                               # the day's turn is before it, in one conversation
+    assert night and "Decide what to do" in night[0]                           # the day's turn is before it, in one conversation
 
 
 def test_a_thing_is_a_bundle_of_signs_a_glimpse_from_afar_and_its_contents_only_close(monkeypatch):

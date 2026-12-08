@@ -151,26 +151,6 @@ def test_a_do_rule_runs_in_the_spare_units_own_first_and_while_its_condition_hol
     assert mine and all(x["own"] for x in mine)                               # her own fallback took her units first (D2-301)
 
 
-def test_old_records_on_the_book_are_converted_or_dropped():
-    w = at(NEW, "d0.work")
-    hh = w.household_of("Hamon")
-    old = [{"n": 1, "rule": "hold back", "goods": "salt fish", "qty": 20, "unless": {"state": "starving", "text": "unless someone is starving"}},
-           {"n": 2, "rule": "tend", "at": "the Shepherd Smokehouse", "when": {"state": "in process", "text": "while anything is smoking"}},
-           {"n": 3, "rule": "go", "goods": "fish", "to": "the racks in the Shepherd Smokehouse", "when": {"state": "room", "text": "when they have room"}},
-           {"n": 4, "rule": "eat", "qty": "half"},
-           {"n": 5, "rule": "first", "goods": "fish", "before": "dried meat"},
-           {"n": 6, "rule": "go", "goods": "fish", "to": "the moon"}]
-    w.s.setdefault("books", {})[f"household:{hh}"] = {"rules": old, "n": 7, "proposals": []}
-    got = {r["n"]: r for r in BK.household_rules(w, hh)}
-    assert got[1]["rule"] == "keep" and got[1]["at least"] == 20.0 and got[1]["unless"] == {"starving": "anyone"}
-    assert got[2] == {**got[2], "rule": "do", "act": {"do": "tend", "at": "the Shepherd Smokehouse"},
-                      "when": {"in": "the Shepherd Smokehouse", "state": "in process"}}
-    assert got[3]["rule"] == "do" and got[3]["act"]["what"] == "smoke fish" and got[3]["when"] == {"in": "the Shepherd Smokehouse", "room": True}
-    assert got[4]["rule"] == "share" and got[4]["qty"] == 0.5
-    assert got[5]["rule"] == "first" and got[5]["goods"] == ["fish", "dried meat"]
-    assert 6 not in got                                                        # nowhere to read it as: dropped
-
-
 def test_the_rules_block_gives_the_grammar_and_two_examples():
     from cybertron2.engine import core as CORE
     for x in ('"rules": [...]', "set {", "keep {", "first {", "share {", "do {", 'drop {"n"}', '"state": done | in process | fire out',

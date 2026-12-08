@@ -98,12 +98,10 @@ def test_what_agents_see_has_no_multipliers_or_kinds_and_refusals_no_catalogue(g
     w = build(world, history=2)
     from cybertron2.engine import run as R
     w.s["today"] = R.blank_today()
-    text = PR.system_prompt(Here(w, "Ann"), Mind(w, "Ann"))
+    assert "- hunt the wild: " in PR.system_prompt(Here(w, "Ann"), Mind(w, "Ann"))   # a known method has its own line (core prompt)
     for m in MT.METHODS:
         note = MT.METHODS[m]["note"]
         assert not re.search(r"x[0-9]", note) and not (_words(note) & KIND_WORDS), m
-        if m in text:
-            assert f"{m} ({note})" in text
     r = _do(w, "Ann", {"do": "gather", "what": "spear the moon", "at": "anywhere"})
     assert "efused" in r.upper().replace("REFUSED", "efused") and "stalk" not in r and "snare" not in r
     r = _do(w, "Ann", {"do": "gather", "what": "hunt the wild", "at": next(p["name"] for p in w.s["parcels"].values()

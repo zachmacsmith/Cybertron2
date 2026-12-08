@@ -101,7 +101,7 @@ VERB = {
     "erase": {"args": '{"at": a building or monument here, "line": which place}', "cost": "write",
               "doc": "scratch out a line written there: the work it took to write, 1 more if it is another's; it is seen being done"},
     "rest": {"args": "", "cost": 0, "doc": ""},
-    "rule": {"args": '{"rule": go | keep | hold back | first | eat | move | tend | chore | drop, "for"?: household | me, "goods"?, "to"? | "in"? | "from"?: a building or a container (the racks, the salting tub, the chest), "qty"?, "before"?, "who"?, "by"?: a person or whoever has time, "acts"?: [actions] (a chore), "when"?, "unless"?, "words"?: your sentence, "n"?: a rule\'s number to change or drop}', "cost": 0,
+    "rule": {"args": '{"rule": set | keep | first | share | do | drop, "for"?: household | me, "name"?: a set\'s name, "people"?, "goods"?, "in"?: where it is stored, "at least"?: an amount never eaten or used, "order"?, "who"?, "qty"?: full | half | a fraction, "act"?: an act, "when"?, "unless"?, "words"?: your sentence, "n"?: a rule\'s number to change or drop}', "cost": 0,
              "doc": "set, change or drop a standing rule of your household's book (the head's; yours are proposals) or your own"},
 }
 
@@ -294,8 +294,7 @@ def verb_units(p, verb):
 
 def cost(here, a) -> int:
     from cybertron2.engine import shapes as SH
-    if SH.on(here):
-        a = SH.quiet(here, a)
+    a = SH.quiet(here, a)
     v = str((a or {}).get("do", "")).lower().strip()
     if v not in VERB:
         return 0
@@ -550,11 +549,10 @@ def _thing_site(here, at, graves=False, kinds=("body",)):
 
 def do(here, mind, a) -> str:
     from cybertron2.engine import shapes as SH
-    if SH.on(here):                                                           # the shapes (u9 §3; D2-314): a craft or an act in "do"
-        try:
-            a = SH.normalize(here, mind, a)
-        except Refused as e:
-            return f"Refused: {str((a or {}).get('do') or 'action').strip()}: {e}"
+    try:                                                                      # the shapes (u9 §3; D2-314): a craft or an act in "do"
+        a = SH.normalize(here, mind, a)
+    except Refused as e:
+        return f"Refused: {str((a or {}).get('do') or 'action').strip()}: {e}"
     v = str((a or {}).get("do", "")).lower().strip()
     if v in ALIASES and ALIASES[v](a) is not None:                            # leaving, putting down and hiding are giving (D2-111)
         a = ALIASES[v](a)
@@ -581,7 +579,7 @@ def _missing(here, v, a):
     from the face ('say a craft you know in "what"'), never as the handler read the gap ("nobody called None": L-189); None when
     nothing required is missing or the act has more than one face."""
     from cybertron2.engine import shapes as SH
-    if v not in VERB or not SH.on(here):
+    if v not in VERB:
         return None
     faces = [f for f in VERB[v].get("iface") or [] if f.get("word") and not f.get("via") and not f.get("retired")]
     if len(faces) != 1:
@@ -1628,6 +1626,16 @@ WEIR_PARTS = {"weir section": "section", "a weir section": "section", "timber se
               "weir footing": "footing", "stone footing": "footing", "footing": "footing", "a stone footing": "footing",
               "section upgrade": "upgrade", "upgrade section": "upgrade", "upgrade a section": "upgrade", "weir upgrade": "upgrade",
               "upgrade the weir": "upgrade", "timber upgrade": "upgrade", "rebuild a section in timber": "upgrade"}
+def build_reads(what) -> bool:
+    """Whether `_build` reads this "what" itself: a room, fitting, monument (or an alias of one), an upgrade, a weir's part, a
+    storey. The core reader passes these to build as they are, before reading the words as a craft."""
+    from cybertron2.engine.data import FITTING_ALIAS
+    w = str(what or "").strip().lower()
+    w = FITTING_ALIAS.get(MONUMENT_ALIAS.get(w, w), MONUMENT_ALIAS.get(w, w))
+    return (w in BLUEPRINTS or w in FITTINGS or w in MONUMENTS or w in UPGRADE or w in WEIR_PARTS
+            or w in ("storey", "upper storey", "second storey", "third storey"))
+
+
 WEIR_PART_WORDS = {"timber": "a timber section", "wattle": "a wattle section", "footing": "a stone footing",
                    "upgrade": "a section rebuilt in timber"}
 
@@ -2203,7 +2211,7 @@ def _move(here, mind, a, party):
     to = str(a.get("to") or "store").strip().lower()
     at = a.get("at")
     from cybertron2.engine import shapes as SH
-    if SH.on(here) and not at and here.own_word(to) != "hands" and to != "store":
+    if not at and here.own_word(to) != "hands" and to != "store":
         if to in HOME_WORDS:                                                   # "to" a building put into (W-102: "to" was dropped)
             at = None
         elif here.building(to) is not None:
@@ -2819,12 +2827,11 @@ def _travel(here, mind, a, party):
     if r is None:
         pid = here.parcel(a.get("to"))
         from cybertron2.engine import shapes as SH
-        if SH.on(here):                                                         # the shapes (u9 §3.1; W-102 fault 3): going to a part
-            spot = SH._place_here(here, a.get("to"))                            # of this place is no move and no refusal: the day's
-            if spot is not None:                                                # acts take one where they name with "at"
-                nm = here.parcels()[spot[1]]["name"] if spot[0] == "parcel" else here.buildings()[spot[1]]["name"]
-                return (f"{nm} is here at {here.node_name}: you need not go there. Each act takes you where it names with \"at\" "
-                        f"(\"at\": \"{nm}\"); go is for another place along a road.")
+        spot = SH._place_here(here, a.get("to"))                                # the shapes (u9 §3.1; W-102 fault 3): going to a part
+        if spot is not None:                                                    # of this place is no move and no refusal: the day's
+            nm = here.parcels()[spot[1]]["name"] if spot[0] == "parcel" else here.buildings()[spot[1]]["name"]   # acts take one
+            return (f"{nm} is here at {here.node_name}: you need not go there. Each act takes you where it names with \"at\" "   # where
+                    f"(\"at\": \"{nm}\"); go is for another place along a road.")                              # they name with "at"
         if pid is not None:                                                     # a place in this village, not a road away (38.75)
             nm = here.parcels()[pid]["name"]
             raise Refused(f"{nm} is here at {here.node_name}, not a road away: name it as where you work in the act itself "

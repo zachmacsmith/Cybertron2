@@ -96,8 +96,7 @@ def prompt(w, n, results, left, place, others, arrived, saw=None) -> str:
              "this place. In \"actions\" put only what settles the night, which takes no work: sleep, host, grant, admit, join, partner, "
              f"try (with units you kept back: you have {left} left today), fire, set the door, accept an offer, give or move goods, "
              "name, travel (to set off at nightfall), rule (a standing rule set, changed or dropped). Work, gathering and making wait for tomorrow. "
-             + (CORE.EVENING_STANDS + " " + CORE.EVENING_WHY if CORE.on(w) else "\"why\": what you make of the day and what you mean to do "
-                "tomorrow.") + " Reply with JSON only.")
+             + CORE.EVENING_STANDS + " " + CORE.EVENING_WHY + " Reply with JSON only.")
     return "\n\n".join(L)
 
 
@@ -116,9 +115,8 @@ def apply(w, n, reply, gather, names, results, left, box) -> int:
     """One evening reply: speech to the hearth (free), private words, the night's acts. Returns units spent (trying for a child)."""
     here, mind = Here(w, n), Mind(w, n)
     from cybertron2.engine import shapes as SH
-    if SH.on(here):                                                            # a reply field put among the acts (L-189)
-        reply, moved = SH.reply_fields(reply)
-        results.extend(moved)
+    reply, moved = SH.reply_fields(reply)                                      # a reply field put among the acts (L-189)
+    results.extend(moved)
     results.extend(PC.apply_notes(mind, {k: reply.get(k) for k in ("note", "pin", "forget")}))
     if reply.get("rules"):                                                     # the evening is a time to set rules (D2-319, D2-339)
         from cybertron2.engine import book as BK
@@ -147,12 +145,11 @@ def apply(w, n, reply, gather, names, results, left, box) -> int:
     spent = 0
     from cybertron2.engine import shapes as SH
     for a in [a for a in (reply.get("actions") or []) if isinstance(a, dict)][:8]:
-        if SH.on(here):                                                         # the shapes: a free act is read before it is judged
-            try:                                                                # (W-102: "change" a door, a rule, "put" were refused
-                a = SH.normalize(here, mind, a)                                 # as work by their shape's word)
-            except Refused as e:
-                results.append(f"Refused: {str(a.get('do') or 'action').strip()}: {e}")
-                continue
+        try:                                                                    # the shapes: a free act is read before it is judged
+            a = SH.normalize(here, mind, a)                                     # (W-102: "change" a door, a rule, "put" were refused
+        except Refused as e:                                                    # as work by their shape's word)
+            results.append(f"Refused: {str(a.get('do') or 'action').strip()}: {e}")
+            continue
         verb = str(a.get("do", "")).lower()
         if verb not in NIGHT_VERBS and verb not in V.FREE:                       # a free act runs whatever the units (W-102)
             results.append(f"Refused: {verb}: the day's work is done; that waits for tomorrow")
