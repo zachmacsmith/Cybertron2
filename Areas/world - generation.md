@@ -4,7 +4,7 @@
 
 > When a landscape is generated, it is generated physical-first: elevation, moisture, rivers by drainage, then kinds of land from the terrain, then settlement. Every layer can be set by hand instead.
 
-## Decided (9)
+## Decided (10)
 - [[D2-208 The world keeps the land it runs on|The world keeps the land it runs on (D2-208)]]
 - [[D4-22 The landscape is generated physical-first|The landscape is generated physical-first (D4-22)]]
 - [[D4-118 The land generator takes a designed world|The land generator takes a designed world (D4-118)]]
@@ -14,3 +14,4 @@
 - [[DV-11 A4 is the capacity interface only|A4 is the capacity interface only (DV-11)]]
 - [[DV-12 The people stage has one build, backward|The people stage has one build, backward (DV-12)]]
 - [[DV-13 The society is made in two stages|The society is made in two stages (DV-13)]]
+- [[DV-14 After work, a last stage, minds, writes what each person knows of the…|After work, a last stage, minds, writes what each person knows of the… (DV-14)]]

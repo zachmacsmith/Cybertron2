@@ -31,6 +31,7 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - under it: [[DV-11 A4 is the capacity interface only|A4 is the capacity interface only (DV-11)]] (live)
 - under it: [[DV-12 The people stage has one build, backward|The people stage has one build, backward (DV-12)]] (live)
 - under it: [[DV-13 The society is made in two stages|The society is made in two stages (DV-13)]] (live)
+- under it: [[DV-14 After work, a last stage, minds, writes what each person knows of the…|After work, a last stage, minds, writes what each person knows of the… (DV-14)]] (live)
 - under it: [[LV-1 Generator caching|Generator caching (LV-1)]] (open)
 - under it: [[LV-2 A lake or river village draws no fisher|A lake or river village draws no fisher (LV-2)]] (open)
 - under it: [[OV-11 Add a cut step to the lean rebuild's plan|Add a cut step to the lean rebuild's plan (OV-11)]] (closed)
@@ -47,7 +48,8 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - under it: [[QV-14 Whether a generated world whose households fail the run gate is…|Whether a generated world whose households fail the run gate is… (QV-14)]] (open)
 - under it: [[QV-15 Whether every farming household keeps a cow or two on the common, or…|Whether every farming household keeps a cow or two on the common, or… (QV-15)]] (open)
 - under it: [[QV-16 Whether knowledge|Whether knowledge (QV-16)]] (open)
-- under it: [[QV-17 Whether what each person knows of the world|Whether what each person knows of the world (QV-17)]] (open)
+- under it: [[QV-17 Whether what each person knows of the world|Whether what each person knows of the world (QV-17)]] (closed)
+- under it: [[QV-18 How an experiment arm varies what people know of the world|How an experiment arm varies what people know of the world (QV-18)]] (open)
 
 
 ## Mentioned by
@@ -59,10 +61,12 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - [[DV-11 A4 is the capacity interface only|A4 is the capacity interface only (DV-11)]]
 - [[DV-12 The people stage has one build, backward|The people stage has one build, backward (DV-12)]]
 - [[DV-13 The society is made in two stages|The society is made in two stages (DV-13)]]
+- [[DV-14 After work, a last stage, minds, writes what each person knows of the…|After work, a last stage, minds, writes what each person knows of the… (DV-14)]]
 - [[QV-14 Whether a generated world whose households fail the run gate is…|Whether a generated world whose households fail the run gate is… (QV-14)]]
 - [[QV-15 Whether every farming household keeps a cow or two on the common, or…|Whether every farming household keeps a cow or two on the common, or… (QV-15)]]
 - [[QV-16 Whether knowledge|Whether knowledge (QV-16)]]
 - [[QV-17 Whether what each person knows of the world|Whether what each person knows of the world (QV-17)]]
+- [[QV-18 How an experiment arm varies what people know of the world|How an experiment arm varies what people know of the world (QV-18)]]
 - [[WV-7 The generator redesign's design package|The generator redesign's design package (WV-7)]]
 - [[LV-1 Generator caching|Generator caching (LV-1)]]
 - [[LV-2 A lake or river village draws no fisher|A lake or river village draws no fisher (LV-2)]]
