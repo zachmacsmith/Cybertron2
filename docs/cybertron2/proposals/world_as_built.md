@@ -144,6 +144,35 @@ manifest, so one file answers "made by what, run by what".
 The golden worlds (§2.2) give the release number its meaning: a change to the generator that moves no golden hash needs no bump; one
 that does fails the test until the number is bumped and the reason written.
 
+### 2.5 The generator as its own package (added 8 Dec, Zach's question)
+
+Zach (8 Dec): "the generator should properly be pulled out from the engine, with just shared schema for the input / output, and
+really is a separate ... piece of software in the same repo". Proposed: three packages in this repository, with imports in one
+direction only, enforced by a test.
+
+| Package | Holds | May import |
+|---|---|---|
+| shared (`cybertron2/world_format/` or similar) | the world format and its version; the definitions (items, techniques, trades, covers, fittings: today `engine/data.py`); the quantitative models both sides use (capacity, yields, heat, stocks per unit: one model per quantity, D4-102) | nothing of the others |
+| generator (`landgen`, `peoplegen`, `wild/`, the stages, the orchestrator) | the stages of §4; the run gate as stage 9 | shared; the engine only through its public load call, in stage 9's check that the built world loads |
+| engine | load, state, verbs, processes, the run | shared; never the generator |
+
+A schema alone is not enough to share: the generator must check a world against the engine's rules (can these people live here, can
+they do their work), so the definitions and the models those checks use are shared too. Without that the generator either keeps its
+own copies (five capacity models and three heat rules today) or imports the engine.
+
+**Today the dependence runs both ways:** 9 of 29 modules in `landgen` and `peoplegen` import the engine (its data, `World`,
+`generate`, `capacity`, `livelihoods`, `knowledge`, `packs`); 4 of them build an engine `World` to learn what their own output holds;
+the engine imports the generator twice (`run.py:847`, the gate; `generate.py:206`, the backward people build); and generation lives
+inside the engine (`engine/generate.py`'s forward people, `founders.py`, `livelihoods.fill`, the stocks made in `World.__init__`).
+
+**A tension with feature packages** (D2-244, feature_packages.md): that cut is by feature (a pack holds its data, verbs, signs and
+processes); this one is by phase (making a world, running one). Both hold if a pack's folder has a generation part and an engine part,
+each importing only shared, and the generator discovers each pack's generation step (§4, Packs). The two cuts should be designed
+together, not one after the other.
+
+**Not a git submodule:** the definitions change with both sides, often in one commit; a submodule would split those commits. The
+generator is versioned on its own by §2.4's stage hashes and release number, which need no separate repository.
+
 ## 3. Identity and grain
 
 - **Ids are names, not positions.** A thing the statement names keeps that name as its id. A thing a stage makes takes its id from
@@ -331,6 +360,9 @@ today's output for the golden statements.
 8. **Where built worlds live** (W-25): the run dataset, a world store beside it, or Git LFS.
 9. **Who builds what:** 37.2 the land, features, climate, settlement and holdings stages; 37.4 the load split and the ecology's move;
    the orchestrator and the manifest by one owner (proposed: the c2viz session, which holds the people seam and this thread).
+10. **The generator as its own package** (§2.5, Zach's direction 8 Dec): shared format, definitions and models; generator and
+    engine each importing only shared, the generator touching the engine only to check that a built world loads; designed together
+    with the feature-package cut (D2-244).
 
 ## Why
 
@@ -383,6 +415,10 @@ today's output for the golden statements.
 - **8 Dec 2026:** §2.4 added at Zach's question ("a log saved for each run ... or maybe stuff like generator version should be
   included in the world file? I imagine the generator should start being versioned separately from the engine?"): what a run's journal
   keeps today, what the world file lacks, and three versions kept apart (world format, generator, engine).
+  Zach: "I agree with the trigger etc." (a generator release number bumped when a golden world's hash changes); recorded as his
+  agreement with the direction, not as a decision.
+- **8 Dec 2026:** §2.5 and decision 10 added at Zach's question ("the generator should properly be pulled out from the engine, with
+  just shared schema for the input / output"): three packages, one direction of imports, and the tension with feature packages.
 
 ## Sources
 
