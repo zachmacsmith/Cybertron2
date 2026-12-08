@@ -1,0 +1,29 @@
+## Now
+Summer, day 6 of the season (2 left), day 4 of these days: rain all day. You have 6 units of work today (saying something aloud takes one) and 5 private messages.
+
+## What happened yesterday
+You did: Refused: gather: the day's work is done; that waits for tomorrow Refused: work: the day's work is done; that waits for tomorrow Refused: gather: the day's work is done; that waits for tomorrow Refused: work: the day's work is done; that waits for tomorrow the Ardern Hall took damage in the night.
+
+## Since last evening
+What stood out:
+- a crack from the Ardern Hall in the night, and the patter of falling daub
+- a fresh crack down the Ardern Hall's wall, fallen daub at its foot
+- a long crack and a rush of falling thatch from the Masons' cottage in the night
+- 0 timber would not fit in the Hearne hut and lies outside its door
+
+## Since your last morning
+- the Coppice: the ring of axes from the Coppice; fresh white chips and new stumps in the Coppice (yesterday).
+- the Long Field: the swish of sickles in the barley in the Long Field; the chop of hoes in the Long Field (yesterday).
+- Mill Mead: the soil of Mill Mead crumbles dark and rich; the grass on Mill Mead is long enough to cut for hay; Mill Mead is thick with greens, the berries ripening (yesterday).
+- the Ardern Hall: now damaged, door open.
+- the Ardern Hall's store since you last looked: firewood -1 (now 37), grain -3.6 (now 148.6).
+- the Ardern Hall this morning: the fire lit last night.
+
+## You
+You are fed. You carry: 30 coin, 1 crude tool, 15.1 firewood, 0.8 withies (weight 161.8 of the 10 you can travel with).
+Last night you ate 1.6 grain from the Ardern Hall's store, in the usual order (what needs no fire, then what spoils soonest): you ate your fill.
+For the whole household's meal, the Ardern Hall's store gave 3.3 grain in all.
+You are 58 days old: you are grown; you turn elder at 96 days old (in 38), and then can have no more children. Alys is 53 days old, and turns elder in 43.
+Your partner: Alys.
+
+Plan your day. Reply with JSON only.

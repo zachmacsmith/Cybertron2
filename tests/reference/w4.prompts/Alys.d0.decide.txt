@@ -1,0 +1,26 @@
+## Now
+Spring, day 1 of the season (7 left), day 1 of these days: a clear day. You have 6 units of work today (saying something aloud takes one) and 4 private messages.
+
+## Here, as you see it
+You are at Ashgate. Here today: Agnes, Aldo, Beatrice, Bennet, Cecily, Cuthbert, Denis, Dionisia, Everard.
+- Ashgate Green (built ground; 3 buildings, 30 of 24 spaces used, no room left; here one can twist cord; buildings: Reed House, Hale House, the Reed Byre): houses round a trodden green. Next to Broad Field, West Pasture.
+- Broad Field (field; 5 plots; barley on 5; held by the Reeds; here one can clear for building, fence, hoe, manure, pull flax, reap, select seed, sow, twist cord, wall, weed): ploughland, on good loam. Next to Ashgate Green, West Pasture, Ashgate Copse, Hazel Copse.
+- Mill Meadow (meadow; 1 plot; held by the Hales; here one can clear, clear for building, cut withies, dig a strip, fence, hay, pull flax, reap, ret flax, sow, twist cord, wall, weed): hay meadow, on good loam, low by the water. Next to West Pasture.
+- West Pasture (pasture; 3 plots; here one can clear, clear for building, dig a strip, fence, hay, herd, milk, pull flax, reap, ret flax, slaughter, sow, twist cord, wall, weed): grazing, on good loam. Next to Ashgate Green, Broad Field, Mill Meadow, Ashgate Copse, Hazel Copse.
+- Ashgate Copse (forest; here one can cut, fell, firewood, twist cord): coppiced, oak and ash over hazel. Next to Broad Field, West Pasture.
+- Hazel Copse (forest; here one can cut, fell, firewood, twist cord): coppiced, oak and ash over hazel. Next to Broad Field, West Pasture, Furze Common.
+- Furze Common (heath; here one can reap, sow, weed): heather and gorse on thin sand. Next to Hazel Copse.
+- Reed House: wattle, two small rooms; 12 spaces, 11 used: 6 beds, a hearth, bins, goods on the floor (3 spaces); 1 free; held by the Reeds
+- Hale House: wattle, two small rooms; 12 spaces, 11 used: 6 beds, a hearth, bins, goods on the floor (3 spaces); 1 free; held by the Hales
+- the Reed Byre: wattle, one small room; 6 spaces, 4 used: bins, goods on the floor (3 spaces); 2 free; held by the Reeds
+Roads from here: Ash Moor (1 day); Ashwood (1 day); North Gap (1 day). Each night on the road you eat 1.5 food (2 on a cold night) from what you carry.
+
+## You
+You are fed. You carry: 1 crude tool (weight 1.5 of the 10 you can travel with).
+You are 30 days old: you are grown; you turn elder at 64 days old (in 34), and then can have no more children. Bennet is 32 days old, and turns elder in 32.
+Your partner: Bennet.
+Your household's beasts, as you last knew of them: the Hale cows (H1) (2 cows, 1 calf (1 in milk)), on West Pasture (as you have long known).
+Hale House is sound; door open. Sleeping there: you, Agnes, Aldo, Beatrice, Bennet (6 beds).
+Its store: 40 grain in the bins, 30 firewood, 10 beans in the bins, 8 timber, 6 hen (food worth 34 meals; those who eat from it eat about 5 a night, and the fire takes 0.5 heat (1 firewood or 0.4 timber); fuel for about 50 such nights).
+
+Plan your day. Reply with JSON only.

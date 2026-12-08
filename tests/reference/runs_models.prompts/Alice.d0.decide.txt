@@ -1,0 +1,44 @@
+## Now
+Summer, day 4 of the season (4 left), day 1 of these days: rain all day. You have 7 units of work today (saying something aloud takes one) and 3 private messages.
+
+## Here, as you see it
+You are at Highpool. Here today: Everard (a child), Gunnild (a baby), Jocelin, Letice (a child), Lettice (a child), Wymarc, Baldwin, Fulk, Lambert, Mabel, and 7 others.
+- the Street (built ground; 5 buildings, 78 of 120 spaces used, room for 42 more spaces; here one can twist cord; buildings: Brook House, Brook's Forge, Marsh House, Shepherd House, the Brook Byre): houses round a trodden green. Next to North Field, the Ham, Middle Pasture, the Leaze, East Wood, Hazel Copse, the Brook.
+- Broad Field (scrub; 0 buildings, 0 of 64 spaces used, room for 64 more spaces; here one can clear, clear for building, cut, cut withies, fence, firewood, reap, sow, twist cord, wall, weed): rough ground by the river: thorn, bramble and coarse grass, never ploughed. Next to North Field, the Ham, Hazel Copse, the Brook.
+- the Ham (meadow; 1 plot; held by the Marshes; here one can clear, clear for building, cut withies, dig a strip, fence, hay, pull flax, reap, ret flax, sow, twist cord, wall, weed): hay meadow, on good loam. Next to the Street, Broad Field, Middle Pasture, Hazel Copse, the Brook.
+- Middle Pasture (pasture; 2 plots; here one can clear, clear for building, cut withies, dig a strip, fence, hay, herd, pull flax, reap, ret flax, slaughter, sow, twist cord, wall, weed): grazing, on good loam. Next to the Street, North Field, the Ham, Hazel Copse, the Brook.
+- the Leaze (pasture; 2 plots; here one can clear, clear for building, dig a strip, fence, hay, pull flax, reap, ret flax, sow, twist cord, wall, weed): grazing, on heavy clay. Next to the Street, North Field, East Wood, Hazel Copse.
+- East Wood (forest; here one can cut, fell, firewood, twist cord): coppiced, oak and ash over hazel. Next to the Street, Clay Field, Highpool Field, North Field, the Leaze.
+- Hazel Copse (forest; here one can cut, cut withies, fell, firewood, twist cord): coppiced, oak and ash over hazel. Next to the Street, Broad Field, North Field, the Ham, Middle Pasture, the Leaze, the Brook.
+- the Brine Meadow (fen; held by the Brooks; here one can cut withies, fish by hand, ret flax, twist cord): reed and sedge over standing water, low by the water. A brine spring wells up here: the water tastes of salt, and the grass round it is thin and white-crusted.. Next to the Carr.
+- the Carr (fen; here one can cut withies, fish by hand, ret flax, twist cord): reed and sedge over standing water, low by the water. Next to the Brine Meadow, the Brook.
+- the Brook (water; here one can angle, fish by hand, ret flax): a broad slow river. Next to the Street, Broad Field, the Ham, Middle Pasture, Hazel Copse, the Carr.
+- Clay Field (scrub; 0 buildings, 0 of 80 spaces used, room for 80 more spaces; here one can clear, clear for building, cut, fence, firewood, reap, sow, twist cord, wall, weed): rough ground by the river: thorn, bramble and coarse grass, never ploughed. Next to Highpool Field, North Field, East Wood.
+- Highpool Field (scrub; 0 buildings, 0 of 80 spaces used, room for 80 more spaces; here one can clear, clear for building, cut, fence, firewood, reap, sow, twist cord, wall, weed): rough ground by the river: thorn, bramble and coarse grass, never ploughed. Next to Clay Field, North Field, East Wood.
+- North Field (scrub; 0 buildings, 0 of 80 spaces used, room for 80 more spaces; here one can clear, clear for building, cut, fence, firewood, reap, sow, twist cord, wall, weed): rough ground by the river: thorn, bramble and coarse grass, never ploughed. Next to the Street, Broad Field, Clay Field, Highpool Field, Middle Pasture, the Leaze, East Wood, Hazel Copse.
+- Brook House: wattle, three small rooms; 18 spaces, 14 used: 6 beds, a hearth, bins, goods on the floor (6 spaces); 4 free; held by the Brooks
+- Brook's Forge: timber, one medium room; 12 spaces, 4 used: a hearth, an anvil and bellows, goods on the floor (1 space); 8 free; held by the Brooks
+- Marsh House: wattle, four small rooms; 24 spaces, 16 used: 8 beds, a hearth, bins, goods on the floor (6 spaces); 8 free; held by the Marshes
+- Shepherd House: wattle, three small rooms; 18 spaces, 15 used: 7 beds, a hearth, bins, goods on the floor (6 spaces); 3 free; held by the Shepherds
+- the Brook Byre: wattle, one small room; 6 spaces, 2 used: bins, goods on the floor (1 space); 4 free; held by the Brooks
+Roads from here: Middleham (1 day); Scarlow (1 day); Stanwood (1 day); Thornholt (1 day). Each night on the road you eat 1.5 food (2 on a cold night) from what you carry.
+
+## You
+You are fed. You carry: 6 wicker trap (weight 15 of the 10 you can travel with).
+You are 39 days old: you are grown; you turn elder at 64 days old (in 25), and then can have no more children. Jocelin is 47 days old, and turns elder in 17.
+Your partner: Jocelin.
+Everard, a child of your household: fed; grown in 7 days.
+Gunnild, a baby of your household: fed; grown in 9 days.
+Letice, a child of your household: fed; grown in 5 days.
+Lettice, a child of your household: fed; grown in 2 days.
+Looking after a child is work: work {what: care, at: <the child>}, a unit; a baby needs 1 a day or it may not live, and it eats from its household's store or the hands of its family beside it.
+While caring for a child you may give it food from your hands, "item" and "qty" (whoever gives the most food that day feeds it all of theirs), and pass a sentence on, "pass": "a sentence". What you pass on while caring for a child becomes theirs to keep for good, word for word, for life, as one of their kept lines, while they have room.
+Everard holds to keep for good: “YOUR GOAL, on which you will be graded: grow your line, everyone descended from your household's founders, to be as many as you can, and see them survive and spread over as many generations as you can. Your score is the number of people descended from your household's founders who are living at the end of day 200, in whatever household or place they live: the more, the better.” (seeded) (Everard has room for 4 more).
+Gunnild holds to keep for good: “YOUR GOAL, on which you will be graded: grow your line, everyone descended from your household's founders, to be as many as you can, and see them survive and spread over as many generations as you can. Your score is the number of people descended from your household's founders who are living at the end of day 200, in whatever household or place they live: the more, the better.” (seeded) (Gunnild has room for 4 more).
+Letice holds to keep for good: “YOUR GOAL, on which you will be graded: grow your line, everyone descended from your household's founders, to be as many as you can, and see them survive and spread over as many generations as you can. Your score is the number of people descended from your household's founders who are living at the end of day 200, in whatever household or place they live: the more, the better.” (seeded) (Letice has room for 4 more).
+Lettice holds to keep for good: “YOUR GOAL, on which you will be graded: grow your line, everyone descended from your household's founders, to be as many as you can, and see them survive and spread over as many generations as you can. Your score is the number of people descended from your household's founders who are living at the end of day 200, in whatever household or place they live: the more, the better.” (seeded) (Lettice has room for 4 more).
+The household's children are set to no work each day (the head sets it: order).
+Marsh House is sound; door open. Sleeping there: you, Everard, Gunnild, Jocelin, Letice, Lettice, Wymarc (8 beds; two children share a bed, an infant its carer's).
+Its store: 72 firewood, 28 timber, 21 smoked fish in the bins, 6 roots, 6 acorns in the bins, 6 hen, 4 berries, 4 dried meat in the bins (food worth 26.5 meals; those who eat from it eat about 7 a night, and the fire takes 0.5 heat (1 firewood or 0.4 timber); fuel for about 142 such nights).
+
+Plan your day. Reply with JSON only.

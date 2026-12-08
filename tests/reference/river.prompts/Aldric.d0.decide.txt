@@ -1,0 +1,38 @@
+## Now
+Summer, day 4 of the season (4 left), day 1 of these days: rain all day. You have 7 units of work today (saying something aloud takes one) and 4 private messages.
+
+## Here, as you see it
+You are at Saltwell. Here today: Gunnild, Martin (a child), Petronel, Reynold, Baldwin, Cecily (a child), Hugh, Ivo, Ralf, Sibyl, and 1 others.
+- the Street (built ground; 4 buildings, 66 of 120 spaces used, room for 54 more spaces; here one can twist cord; buildings: Hunt House, Ward House, Marsh House, the Hunt Byre): houses round a trodden green. Next to Saltwell Field, Clay Field, the Brine Meadow, the Common, West Pasture, Hazel Copse.
+- Saltwell Field (field; 6 plots; barley on 6; held by the Hunts; here one can clear for building, fence, hoe, manure, plough, pull flax, reap, select seed, sow, twist cord, wall, weed): ploughland, on heavy clay, low by the water. Next to the Street, Clay Field, the Brine Meadow, Hazel Copse, the Sedge.
+- the Brine Meadow (meadow; 1 plot; held by the Hunts; here one can clear, clear for building, dig a strip, fence, hay, pull flax, reap, ret flax, sow, twist cord, wall, weed; buildings: the Salt House): hay meadow, on good loam, low by the water. A brine spring wells up here: the water tastes of salt, and the grass round it is thin and white-crusted.. Next to the Street, Saltwell Field, Clay Field, the Common.
+- the Common (pasture; 2 plots; here one can clear, clear for building, dig a strip, fence, hay, herd, milk, pull flax, reap, ret flax, slaughter, sow, twist cord, wall, weed): grazing, on good loam. Next to the Street, the Brine Meadow, Hazel Copse.
+- West Pasture (pasture; 2 plots; here one can clear, clear for building, dig a strip, fence, hay, herd, milk, pull flax, reap, ret flax, slaughter, sow, twist cord, wall, weed): grazing, on heavy clay. Next to the Street, Hazel Copse.
+- Hazel Copse (forest; here one can cut, fell, firewood, twist cord): coppiced, oak and ash over hazel. Next to the Street, Saltwell Field, the Common, West Pasture.
+- the Carr (fen; here one can cut withies, fish by hand, ret flax, twist cord): reed and sedge over standing water, low by the water. Next to Saltwell Water.
+- the Sedge (fen; here one can cut withies, fish by hand, ret flax, twist cord): reed and sedge over standing water, low by the water. Next to Saltwell Field.
+- Saltwell Water (water; here one can angle, fish by hand, ret flax): a broad slow river. Next to Clay Field, the Carr.
+- the Brook (water; here one can angle, fish by hand, ret flax): a broad slow river. Next to Clay Field.
+- Clay Field (field; 6 plots; held by the Wards; here one can clear for building, fence, hoe, manure, plough, pull flax, reap, select seed, sow, twist cord, wall, weed): ploughland, on heavy clay, low by the water. Next to the Street, Saltwell Field, the Brine Meadow, Saltwell Water, the Brook.
+- Hunt House: wattle, three small rooms; 18 spaces, 11 used: 4 beds, a hearth, bins, goods on the floor (5 spaces); 7 free; held by the Hunts
+- Ward House: wattle, three small rooms; 18 spaces, 13 used: 6 beds, a hearth, bins, goods on the floor (5 spaces); 5 free; held by the Wards
+- Marsh House: wattle, three small rooms; 18 spaces, 13 used: 6 beds, a hearth, bins, goods on the floor (5 spaces); 5 free; held by the Marshes
+- the Hunt Byre: wattle, two small rooms; 12 spaces, 4 used: bins, goods on the floor (3 spaces); 8 free; held by the Hunts
+- the Salt House: wattle, one small room; 6 spaces, 3 used: a brine pan, goods on the floor (1 space); 3 free; held by the Hunts
+Roads from here: Flinthope (1 day); Millham (1 day); Oakhurst (1 day); Stanley (1 day). Each night on the road you eat 1.5 food (2 on a cold night) from what you carry.
+
+## You
+You are fed. You carry: 2 coin, 1 crude tool, 6 wicker trap (weight 16.5 of the 10 you can travel with).
+You are 25 days old: you are grown; you turn elder at 32 days old (in 7), and then can have no more children. Gunnild is 27 days old, and turns elder in 5.
+Your partner: Gunnild.
+Martin, a child of your household: fed; grown in 1 day.
+Looking after a child is work: work {what: care, at: <the child>}, a unit; a baby needs 1 a day or it may not live, and it eats from its household's store or the hands of its family beside it.
+While caring for a child you may give it food from your hands, "item" and "qty" (whoever gives the most food that day feeds it all of theirs), and pass a sentence on, "pass": "a sentence". What you pass on while caring for a child becomes theirs to keep for good, word for word, for life, as one of their kept lines, while they have room.
+Martin holds to keep for good: nothing yet (Martin has room for 4 more).
+The household's children are set to no work each day (you set it: order).
+You have named no heir (name {heir: ...}).
+Your household's beasts, as you last knew of them: the Ward cows (H6) (2 cows, 1 calf (1 in milk)), on West Pasture (as you have long known).
+Ward House is sound; door open. Sleeping there: you, Gunnild, Martin, Petronel, Reynold (6 beds; two children share a bed, an infant its carer's).
+Its store: 60 firewood, 40 grain in the bins, 28 timber, 10 beans in the bins, 6 hen (food worth 34 meals; those who eat from it eat about 5 a night, and the fire takes 0.5 heat (1 firewood or 0.4 timber); fuel for about 130 such nights).
+
+Plan your day. Reply with JSON only.

@@ -1,0 +1,38 @@
+## Now
+Summer, day 4 of the season (4 left), day 1 of these days: rain all day. You have 4 units of work today (saying something aloud takes one) and 4 private messages.
+
+## Here, as you see it
+You are at Millham. Here today: Mariot (a child), Oliver, Payn, Philippa, Warin (a child), Adam, Emma, Felice, Hawise, Isolde, and 3 others.
+- Millham Green (built ground; 5 buildings, 78 of 120 spaces used, room for 42 more spaces; here one can twist cord; buildings: Hayward House, Lowe House, Millham Mill, Hobb House, the Hayward Byre): houses round a trodden green. Next to Millham Field, Mill Meadow, the Leaze, Millham Copse, West Field.
+- Millham Field (field; 7 plots; barley on 7; held by the Haywards; here one can clear for building, fence, hoe, manure, plough, pull flax, reap, select seed, sow, twist cord, wall, weed): ploughland, on heavy clay, low by the water. Next to Millham Green, Mill Meadow, South Wood, the Nene, Millham Water, West Field.
+- Mill Meadow (meadow; 1 plot; held by the Lowes; here one can clear, clear for building, dig a strip, fence, hay, pull flax, reap, ret flax, sow, twist cord, wall, weed): hay meadow, on heavy clay. Next to Millham Green, Millham Field, the Leaze, South Wood.
+- the Leaze (pasture; 4 plots; here one can clear, clear for building, dig a strip, fence, hay, herd, milk, pull flax, reap, ret flax, slaughter, sow, twist cord, wall, weed): grazing, on heavy clay. Next to Millham Green, Mill Meadow, Millham Copse, South Wood, West Field.
+- Millham Copse (forest; here one can cut, fell, firewood, twist cord): coppiced, oak and ash over hazel. Next to Millham Green, the Leaze, West Field.
+- South Wood (forest; here one can cut, fell, firewood, twist cord): coppiced, oak and ash over hazel. Next to Millham Field, Mill Meadow, the Leaze, Millham Fen.
+- Millham Fen (fen; here one can cut withies, fish by hand, ret flax, twist cord): reed and sedge over standing water, low by the water. Next to South Wood.
+- the Nene (water; here one can angle, fish by hand, ret flax): a broad slow river. Next to Millham Field, West Field.
+- Millham Water (water; here one can angle, fish by hand, ret flax): a broad slow river. Next to Millham Field.
+- West Field (field; 8 plots; held by the Hobbs; here one can clear for building, fence, hoe, manure, plough, pull flax, reap, select seed, sow, twist cord, wall, weed): ploughland, on heavy clay, low by the water. Next to Millham Green, Millham Field, the Leaze, Millham Copse, the Nene.
+- Hayward House: wattle, three small rooms; 18 spaces, 14 used: 7 beds, a hearth, bins, goods on the floor (5 spaces); 4 free; held by the Haywards
+- Lowe House: wattle, three small rooms; 18 spaces, 12 used: 5 beds, a hearth, bins, goods on the floor (5 spaces); 6 free; held by the Lowes
+- Millham Mill: stone, one medium room; 12 spaces, 4 used: dressed millstones, a water wheel and leat, bins; 8 free; its hatches shut, the water held above the dam; held by the Lowes
+- Hobb House: wattle, three small rooms; 18 spaces, 12 used: 5 beds, a hearth, bins, goods on the floor (5 spaces); 6 free; held by the Hobbs
+- the Hayward Byre: wattle, two small rooms; 12 spaces, 4 used: bins, goods on the floor (3 spaces); 8 free; held by the Haywards
+Roads from here: Saltwell (1 day). Each night on the road you eat 1.5 food (2 on a cold night) from what you carry.
+
+## You
+You are fed. You carry: nothing (weight 0 of the 10 you can travel with).
+You are 10 days old: you come of age at 12 days old (in 2).
+Mariot, a child of your household: fed; grown in 1 day.
+Warin, a child of your household: fed; grown in 2 days.
+Looking after a child is work: work {what: care, at: <the child>}, a unit; a baby needs 1 a day or it may not live, and it eats from its household's store or the hands of its family beside it.
+While caring for a child you may give it food from your hands, "item" and "qty" (whoever gives the most food that day feeds it all of theirs), and pass a sentence on, "pass": "a sentence". What you pass on while caring for a child becomes theirs to keep for good, word for word, for life, as one of their kept lines, while they have room.
+Mariot holds to keep for good: nothing yet (Mariot has room for 4 more).
+Warin holds to keep for good: nothing yet (Warin has room for 4 more).
+The household's children are set to no work each day (the head sets it: order).
+Your household's beasts, as you last knew of them: the Hayward cattle (H1) (2 cows, 2 oxen, 1 bull, 1 calf (1 in milk)), on the Leaze (as you have long known).
+Also yours here: the Hayward Byre (store: 10 dung, 2 harness, 20 hay, 10 straw, 1 wooden plough).
+Hayward House is sound; door open. Sleeping there: you, Mariot, Oliver, Payn, Philippa, Warin (7 beds; two children share a bed, an infant its carer's).
+Its store: 66 firewood, 48 grain in the bins, 28 timber, 12 beans in the bins, 6 hen (food worth 40.8 meals; those who eat from it eat about 6 a night, and the fire takes 0.5 heat (1 firewood or 0.4 timber); fuel for about 136 such nights).
+
+Plan your day. Reply with JSON only.

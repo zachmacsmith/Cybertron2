@@ -1,0 +1,25 @@
+## Now
+Spring, day 4 of the season (4 left), day 4 of these days: a gale tearing at the roofs. You have 3 units of work today (saying something aloud takes one) and 4 private messages.
+
+## What happened yesterday
+You did: Refused: gather: the day's work is done; that waits for tomorrow Refused: work: the day's work is done; that waits for tomorrow Refused: gather: the day's work is done; that waits for tomorrow Refused: work: the day's work is done; that waits for tomorrow
+
+## Since last evening
+A quiet night: nothing new stood out.
+
+## Since your last morning
+- the Leaze: the Ashby oxen (H2) on the Leaze: 2 oxen (yesterday).
+- Fallowmere Copse: rat runs along the walls and gnawed holes at the foot of the doors; a raven pair croaking over the crags; the ravens hold the crags all year; where they gather is where something lies dead (yesterday).
+- Reeve House's store since you last looked: beans -0.1 (now 12.8), firewood -1 (now 21), grain -4.6 (now 36.2).
+- Reeve House this morning: the fire lit last night.
+
+## You
+You are fed. You carry: 1 crude tool, 13.9 firewood, 2 withies (weight 161.5 of the 10 you can travel with).
+Last night you ate 1.3 egg and 0.1 grain from Reeve House's store, in the usual order (what needs no fire, then what spoils soonest): you ate your fill.
+For the whole household's meal, Reeve House's store gave 4.3 grain and 1.3 egg in all.
+You are 19 days old: you come of age at 24 days old (in 5).
+Tom, a child of your household: fed, not looked after yesterday; grown in 3 days.
+Tom holds to keep for good: “YOUR GOAL, on which you will be graded: grow the people of this world, everyone in it whatever their household, to be as many as you can, and see them survive and spread over as many generations as you can. Your score is the number of people living anywhere in the world at the end of day 200, in every household and place together, not your household alone: the more, the better.” (seeded); “Hay is cut most in summer, half as much in spring, a third as much in autumn, none in winter; beasts on bare winter grass without it begin to die after about 4 hungry nights.”; “We hold 9 beasts on Fallowmere Common, which Maud herds. They want hay through the winter.” (Tom has room for 4 more).
+The household's children are set to no work each day (the head sets it: order).
+
+Decide what to do. Reply with JSON only.

@@ -1,0 +1,29 @@
+## Now
+Summer, day 7 of the season (1 left), day 4 of these days: rain all day. You have 6 units of work today (saying something aloud takes one) and 4 private messages.
+
+## What happened yesterday
+You did: Refused: gather: the day's work is done; that waits for tomorrow Refused: work: the day's work is done; that waits for tomorrow Refused: gather: the day's work is done; that waits for tomorrow Refused: work: the day's work is done; that waits for tomorrow
+
+## Since last evening
+A quiet night: nothing new stood out.
+
+## Since your last morning
+- Lowstrand Field: the chop of hoes in Lowstrand Field; the corn in Lowstrand Field pecked and nibbled along its edges; pigeons, hares and mice at the corn in Lowstrand Field: the edges thinned, ears stripped (yesterday).
+- Lowstrand Common: nobody is watching the Wood cattle (H6), and only open ground lies between them and Lowstrand Field (yesterday).
+- South Wood: the turf by the wood's edge turned over in long strips; fresh rooting at the wood's edge: a sounder of about 4, nearer the corn each night; the sounder's run comes out of South Wood by one gap in the thorn: watch the gap and you meet them (yesterday).
+- Lowstrand Fen: good grass on Lowstrand Fen (yesterday).
+- Wright House's store since you last looked: beans -0.1 (now 9.9), firewood -1 (now 57), grain -6.3 (now 20.4), timber +6.2 (now 42.2).
+- Wright House this morning: the fire lit last night.
+
+## You
+You are fed. You carry: 2 coin, 1 crude tool, 15.1 firewood, 6 wicker trap, 1.3 withies (weight 181.3 of the 10 you can travel with).
+Last night you ate 1 egg and 0.7 grain from Wright House's store, in the usual order (what needs no fire, then what spoils soonest): you ate your fill.
+For the whole household's meal, Wright House's store gave 6.1 grain and 1 egg in all.
+You are 49 days old: you are grown; you turn elder at 64 days old (in 15), and then can have no more children. Lucy is 43 days old, and turns elder in 21.
+Your partner: Lucy.
+Payn, a child of your household: fed, not looked after yesterday; grown in 2 days.
+Payn holds to keep for good: “YOUR GOAL, on which you will be graded: grow your line, everyone descended from your household's founders, to be as many as you can, and see them survive and spread over as many generations as you can. Your score is the number of people descended from your household's founders who are living at the end of day 200, in whatever household or place they live: the more, the better.” (seeded) (Payn has room for 4 more).
+The household's children are set to no work each day (you set it: order).
+You have named no heir (name {heir: ...}).
+
+Plan your day. Reply with JSON only.

@@ -1,0 +1,23 @@
+## Now
+Spring, day 4 of the season (4 left), day 4 of these days: rain all day. You have 5 units of work today (saying something aloud takes one) and 4 private messages.
+
+## What happened yesterday
+You did: Refused: work: the day's work is done; that waits for tomorrow Refused: gather: the day's work is done; that waits for tomorrow Refused: work: the day's work is done; that waits for tomorrow Refused: gather: the day's work is done; that waits for tomorrow
+
+## Since last evening
+What stood out:
+- Beatrice has a load: a great deal firewood
+
+## Since your last morning
+- Broad Field: the swish of sickles in the barley in Broad Field; the barley in Broad Field going down in swathes, sheaves laid in rows behind the sickles; pigeons, hares and mice at the corn in Broad Field: the edges thinned, ears stripped (yesterday).
+- Ashgate Copse: deer slots along the rides and hinds with calves in the clearings; kestrels hanging in the wind over the grass, owls calling at night; owl pellets thick with vole skulls under the barn beam: a vole year; the owls and foxes will breed well (yesterday).
+- Hale House's store since you last looked: egg +1.2 (now 3.8), firewood -1 (now 27), grain -0.2 (now 39.4).
+- Hale House this morning: the fire lit last night.
+
+## You
+You are fed. You carry: 1 crude tool, 15.1 firewood, 0.7 green grain, 2.2 withies (weight 176 of the 10 you can travel with).
+Last night you ate 4.6 green grain from what you carried, in the usual order (what needs no fire, then what spoils soonest): you ate your fill.
+You are 36 days old: you are grown; you turn elder at 64 days old (in 28), and then can have no more children. Aldo is 39 days old, and turns elder in 25.
+Your partner: Aldo.
+
+Plan your day. Reply with JSON only.

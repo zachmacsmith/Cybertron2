@@ -1,0 +1,36 @@
+## Now
+Summer, day 4 of the season (4 left), day 1 of these days: rain all day. You have 7 units of work today (saying something aloud takes one) and 4 private messages.
+
+## Here, as you see it
+You are at Lowstrand. Here today: Lucy, Matthew, Payn (a child), Wilmot, Avice, Clement, Elias, Gervase, Idonea, Jory (a child), and 2 others.
+- Lowstrand Green (built ground; 4 buildings, 66 of 120 spaces used, room for 54 more spaces; here one can twist cord; buildings: Wood House, Wright House, Cotter House, the Wood Byre): houses round a trodden green. Next to Lowstrand Field, Lowstrand Meadow, Lowstrand Common, South Wood, Lowstrand Copse, North Field Upper.
+- Lowstrand Field (field; 7 plots; barley on 7; held by the Woods; here one can clear for building, fence, hoe, manure, plough, pull flax, reap, select seed, sow, twist cord, wall, weed): ploughland, on heavy clay, low by the water. Next to Lowstrand Green, Lowstrand Meadow, Lowstrand Common, South Wood, Lowstrand Fen, the Dove, North Field Upper.
+- Lowstrand Meadow (meadow; 1 plot; held by the Wrights; here one can clear, clear for building, dig a strip, fence, hay, pull flax, reap, ret flax, sow, twist cord, wall, weed): hay meadow, on heavy clay, low by the water. Next to Lowstrand Green, Lowstrand Field, Lowstrand Common, South Wood.
+- Lowstrand Common (pasture; 4 plots; here one can clear, clear for building, dig a strip, fence, hay, herd, milk, pull flax, reap, ret flax, slaughter, sow, twist cord, wall, weed): grazing, on heavy clay. Next to Lowstrand Green, Lowstrand Field, Lowstrand Meadow, South Wood, Lowstrand Copse, North Field Upper.
+- South Wood (forest; here one can cut, fell, firewood, twist cord): coppiced, oak and ash over hazel. Next to Lowstrand Green, Lowstrand Field, Lowstrand Meadow, Lowstrand Common.
+- Lowstrand Copse (forest; here one can cut, fell, firewood, twist cord): coppiced, oak and ash over hazel. Next to Lowstrand Green, Lowstrand Common.
+- Lowstrand Fen (fen; here one can cut withies, fish by hand, ret flax, twist cord): reed and sedge over standing water, low by the water. Next to Lowstrand Field.
+- Lowstrand Water (water; here one can angle, fish by hand, ret flax): a broad slow river. Next to North Field Upper.
+- the Dove (water; here one can angle, fish by hand, ret flax): a broad slow river. Next to Lowstrand Field.
+- North Field Upper (field; 7 plots; held by the Cotters; here one can clear for building, fence, hoe, manure, plough, pull flax, reap, select seed, sow, twist cord, wall, weed): ploughland, on heavy clay, low by the water. Next to Lowstrand Green, Lowstrand Field, Lowstrand Common, Lowstrand Water.
+- Wood House: wattle, three small rooms; 18 spaces, 12 used: 5 beds, a hearth, bins, goods on the floor (5 spaces); 6 free; held by the Woods
+- Wright House: wattle, three small rooms; 18 spaces, 13 used: 6 beds, a hearth, bins, goods on the floor (5 spaces); 5 free; held by the Wrights
+- Cotter House: wattle, three small rooms; 18 spaces, 12 used: 5 beds, a hearth, bins, goods on the floor (5 spaces); 6 free; held by the Cotters
+- the Wood Byre: wattle, two small rooms; 12 spaces, 4 used: bins, goods on the floor (3 spaces); 8 free; held by the Woods
+Roads from here: Middleham (1 day). Each night on the road you eat 1.5 food (2 on a cold night) from what you carry.
+
+## You
+You are fed. You carry: 2 coin, 1 crude tool, 6 wicker trap (weight 16.5 of the 10 you can travel with).
+You are 46 days old: you are grown; you turn elder at 64 days old (in 18), and then can have no more children. Lucy is 40 days old, and turns elder in 24.
+Your partner: Lucy.
+Payn, a child of your household: fed; grown in 5 days.
+Looking after a child is work: work {what: care, at: <the child>}, a unit; a baby needs 1 a day or it may not live, and it eats from its household's store or the hands of its family beside it.
+While caring for a child you may give it food from your hands, "item" and "qty" (whoever gives the most food that day feeds it all of theirs), and pass a sentence on, "pass": "a sentence". What you pass on while caring for a child becomes theirs to keep for good, word for word, for life, as one of their kept lines, while they have room.
+Payn holds to keep for good: “YOUR GOAL, on which you will be graded: grow your line, everyone descended from your household's founders, to be as many as you can, and see them survive and spread over as many generations as you can. Your score is the number of people descended from your household's founders who are living at the end of day 200, in whatever household or place they live: the more, the better.” (seeded) (Payn has room for 4 more).
+The household's children are set to no work each day (you set it: order).
+You have named no heir (name {heir: ...}).
+Your household's beasts, as you last knew of them: the Wright cows (H7) (2 cows, 1 calf (1 in milk)), on Lowstrand Common (as you have long known).
+Wright House is sound; door open. Sleeping there: you, Lucy, Matthew, Payn, Wilmot (6 beds; two children share a bed, an infant its carer's).
+Its store: 60 firewood, 40 grain in the bins, 28 timber, 10 beans in the bins, 6 hen (food worth 34 meals; those who eat from it eat about 5 a night, and the fire takes 0.5 heat (1 firewood or 0.4 timber); fuel for about 130 such nights).
+
+Plan your day. Reply with JSON only.

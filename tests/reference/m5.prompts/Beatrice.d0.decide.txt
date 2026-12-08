@@ -1,0 +1,28 @@
+## Now
+Spring, day 1 of the season (7 left), day 1 of these days: a clear day. You have 6 units of work today (saying something aloud takes one) and 3 private messages.
+
+## Here, as you see it
+You are at Highcairn. Here today: Avice, Hob, Ralph.
+- Highcairn Green (built ground; 3 buildings, 36 of 48 spaces used, room for 12 more spaces; here one can twist cord; buildings: Fell House, Fell's Forge, the Fell Byre): houses round a trodden green. Next to Highcairn Field, Ouse Meadow, Highcairn Common, the Hanger.
+- Highcairn Field (field; 2 plots; here one can clear for building, fence, hoe, manure, pull flax, reap, sow, twist cord, wall, weed): ploughland, on light sand, low by the water. Next to Highcairn Green, Ouse Meadow, Highcairn Common.
+- Ouse Meadow (meadow; 1 plot; held by the Fells; here one can clear, clear for building, cut withies, dig a strip, fence, hay, pull flax, reap, ret flax, sow, twist cord, wall, weed): hay meadow, on light sand, low by the water. Next to Highcairn Green, Highcairn Field, Highcairn Common, the Ouse.
+- Highcairn Common (pasture; 2 plots; here one can clear, clear for building, dig a strip, fence, hay, herd, milk, pull flax, reap, ret flax, slaughter, sow, twist cord, wall, weed): grazing, on light sand, on the slope. Next to Highcairn Green, Highcairn Field, Ouse Meadow, the Hanger, Highcairn Heath, Highcairn Scar.
+- the Hanger (forest; here one can charcoal, cut, fell, firewood, twist cord): coppiced, birch and pine on light sand, on the slope. Next to Highcairn Green, Highcairn Common, Highcairn Heath, Highcairn Scar.
+- Highcairn Heath (heath; here one can reap, sow, weed): heather and gorse on thin sand, on the slope. Next to Highcairn Common, the Hanger, Highcairn Scar.
+- Highcairn Scar (rock): bare rock and scree, on the slope. Next to Highcairn Common, the Hanger, Highcairn Heath.
+- the Ouse (water; here one can angle, fish by hand, ret flax): the river, running between banks. Next to Ouse Meadow.
+- Fell House: wattle, three small rooms; 18 spaces, 11 used: 5 beds, a hearth, bins, goods on the floor (4 spaces); 7 free; held by the Fells
+- Fell's Forge: timber, one medium room; 12 spaces, 4 used: a hearth, an anvil and bellows, goods on the floor (1 space); 8 free; held by the Fells
+- the Fell Byre: wattle, one small room; 6 spaces, 2 used: bins, goods on the floor (1 space); 4 free; held by the Fells
+Roads from here: Coppermount (1 day); Highmoor (1 day); Stonefell (1 day); Tarn (1 day). Each night on the road you eat 1.5 food (2 on a cold night) from what you carry.
+
+## You
+You are fed. You carry: 1 crude tool (weight 1.5 of the 10 you can travel with).
+You are 24 days old: you are grown; you turn elder at 64 days old (in 40), and then can have no more children. Ralph is 26 days old, and turns elder in 38.
+Your partner: Ralph.
+Your household's beasts, as you last knew of them: the Fell cattle (H2) (4 cows, 1 bull, 2 calves (2 in milk)), on Highcairn Common (as you have long known).
+Also yours here: Fell's Forge (store: 4 charcoal); the Fell Byre (store: 10 dung, 20 hay, 10 straw).
+Fell House is sound; door open. Sleeping there: you, Avice, Hob, Ralph (5 beds).
+Its store: 64 cheese, 24 firewood, 8 timber, 6 hen (food worth 103 meals; those who eat from it eat about 4 a night, and the fire takes 0.5 heat (1 firewood or 0.4 timber); fuel for about 44 such nights).
+
+Decide what to do. Reply with JSON only.

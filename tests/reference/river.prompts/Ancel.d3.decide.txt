@@ -1,0 +1,26 @@
+## Now
+Summer, day 7 of the season (1 left), day 4 of these days: rain all day. You have 7 units of work today (saying something aloud takes one) and 4 private messages.
+
+## What happened yesterday
+You did: Refused: gather: the day's work is done; that waits for tomorrow Refused: work: the day's work is done; that waits for tomorrow Refused: gather: the day's work is done; that waits for tomorrow Refused: work: the day's work is done; that waits for tomorrow You put 0 timber into Hayward House (it holds 46).
+
+## Since last evening
+What stood out:
+- the Nene dropping and clearing, wrack and torn reed left high along its banks
+
+## Since your last morning
+- Millham Field: the chop of hoes in Millham Field; Millham Field being turned over, the green barley going under; the corn in Millham Field pecked and nibbled along its edges (yesterday).
+- the Leaze: the Hayward cattle (H1) on the Leaze: 2 cows, 2 oxen, 1 bull, 1 calf (1 in milk); the Lowe cows (H4) on the Leaze: 2 cows, 1 calf (1 in milk); dung lies thick where the beasts have been on the Leaze (yesterday).
+- Millham Copse: the blackbirds chinking at the hedge at dusk (yesterday).
+- Millham Fen: good grass on Millham Fen (yesterday).
+- Hayward House's store since you last looked: firewood -1 (now 63), grain -8.3 (now 24), timber +8.2 (now 46.2).
+- Hayward House this morning: the fire lit last night.
+- the Hayward Byre's store since you last looked: hay -0.1 (now 19.9).
+
+## You
+You are fed. You carry: 0.4 withies (weight 4.4 of the 10 you can travel with).
+Last night you ate 1 egg and 0.7 grain from Hayward House's store, in the usual order (what needs no fire, then what spoils soonest): you ate your fill.
+For the whole household's meal, Hayward House's store gave 8.2 grain and 1 egg in all.
+You are 13 days old: you are grown; you turn elder at 32 days old (in 19), and then can have no more children.
+
+Plan your day. Reply with JSON only.

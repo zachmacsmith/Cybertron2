@@ -1,0 +1,32 @@
+## Now
+Summer, day 4 of the season (4 left), day 1 of these days: rain all day. You have 7 units of work today (saying something aloud takes one) and 4 private messages.
+
+## Here, as you see it
+You are at Millham. Here today: Felice, Hawise, Rose, Ancel, Emma, Isolde, Lucy, Mariot (a child), Oliver, Payn, and 3 others.
+- Millham Green (built ground; 5 buildings, 78 of 120 spaces used, room for 42 more spaces; here one can twist cord; buildings: Hayward House, Lowe House, Millham Mill, Hobb House, the Hayward Byre): houses round a trodden green. Next to Millham Field, Mill Meadow, the Leaze, Millham Copse, West Field.
+- Millham Field (field; 7 plots; barley on 7; held by the Haywards; here one can clear for building, fence, hoe, manure, plough, pull flax, reap, select seed, sow, twist cord, wall, weed): ploughland, on heavy clay, low by the water. Next to Millham Green, Mill Meadow, South Wood, the Nene, Millham Water, West Field.
+- Mill Meadow (meadow; 1 plot; held by the Lowes; here one can clear, clear for building, dig a strip, fence, hay, pull flax, reap, ret flax, sow, twist cord, wall, weed): hay meadow, on heavy clay. Next to Millham Green, Millham Field, the Leaze, South Wood.
+- the Leaze (pasture; 4 plots; here one can clear, clear for building, dig a strip, fence, hay, herd, milk, pull flax, reap, ret flax, slaughter, sow, twist cord, wall, weed): grazing, on heavy clay. Next to Millham Green, Mill Meadow, Millham Copse, South Wood, West Field.
+- Millham Copse (forest; here one can cut, fell, firewood, twist cord): coppiced, oak and ash over hazel. Next to Millham Green, the Leaze, West Field.
+- South Wood (forest; here one can cut, fell, firewood, twist cord): coppiced, oak and ash over hazel. Next to Millham Field, Mill Meadow, the Leaze, Millham Fen.
+- Millham Fen (fen; here one can cut withies, fish by hand, ret flax, twist cord): reed and sedge over standing water, low by the water. Next to South Wood.
+- the Nene (water; here one can angle, fish by hand, ret flax): a broad slow river. Next to Millham Field, West Field.
+- Millham Water (water; here one can angle, fish by hand, ret flax): a broad slow river. Next to Millham Field.
+- West Field (field; 8 plots; held by the Hobbs; here one can clear for building, fence, hoe, manure, plough, pull flax, reap, select seed, sow, twist cord, wall, weed): ploughland, on heavy clay, low by the water. Next to Millham Green, Millham Field, the Leaze, Millham Copse, the Nene.
+- Hayward House: wattle, three small rooms; 18 spaces, 14 used: 7 beds, a hearth, bins, goods on the floor (5 spaces); 4 free; held by the Haywards
+- Lowe House: wattle, three small rooms; 18 spaces, 12 used: 5 beds, a hearth, bins, goods on the floor (5 spaces); 6 free; held by the Lowes
+- Millham Mill: stone, one medium room; 12 spaces, 4 used: dressed millstones, a water wheel and leat, bins; 8 free; its hatches shut, the water held above the dam; held by the Lowes
+- Hobb House: wattle, three small rooms; 18 spaces, 12 used: 5 beds, a hearth, bins, goods on the floor (5 spaces); 6 free; held by the Hobbs
+- the Hayward Byre: wattle, two small rooms; 12 spaces, 4 used: bins, goods on the floor (3 spaces); 8 free; held by the Haywards
+Roads from here: Saltwell (1 day). Each night on the road you eat 1.5 food (2 on a cold night) from what you carry.
+
+## You
+You are fed. You carry: 2 coin, 1 crude tool (weight 1.5 of the 10 you can travel with).
+You are 27 days old: you are grown; you turn elder at 32 days old (in 5), and then can have no more children. Rose is 27 days old, and turns elder in 5.
+Your partner: Rose.
+You have named no heir (name {heir: ...}).
+Your household's beasts, as you last knew of them: the Hobb cows (H2) (2 cows, 1 calf (1 in milk)), on the Leaze (as you have long known).
+Hobb House is sound; door open. Sleeping there: you, Felice, Hawise, Rose (5 beds).
+Its store: 54 firewood, 32 grain in the bins, 28 timber, 8 beans in the bins, 6 hen (food worth 27.2 meals; those who eat from it eat about 4 a night, and the fire takes 0.5 heat (1 firewood or 0.4 timber); fuel for about 124 such nights).
+
+Plan your day. Reply with JSON only.

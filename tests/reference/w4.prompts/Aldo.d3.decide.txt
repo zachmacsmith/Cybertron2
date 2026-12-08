@@ -1,0 +1,25 @@
+## Now
+Spring, day 4 of the season (4 left), day 4 of these days: rain all day. You have 5 units of work today (saying something aloud takes one) and 3 private messages.
+
+## What happened yesterday
+You did: Refused: work: the day's work is done; that waits for tomorrow Refused: gather: the day's work is done; that waits for tomorrow Refused: work: the day's work is done; that waits for tomorrow Refused: gather: the day's work is done; that waits for tomorrow
+
+## Since last evening
+What stood out:
+- Agnes has a load: a great deal firewood, some withies
+
+## Since your last morning
+- Broad Field: the barley in Broad Field being cut green, before its time; the chop of hoes in Broad Field; the bean tops black with fly (yesterday).
+- West Pasture: the Hale cows (H1) on West Pasture: 2 cows, 1 calf (1 in milk); nobody is watching the Hale cows (H1), and only open ground lies between them and Broad Field; dung lies thick where the beasts have been on West Pasture (yesterday).
+- Ashgate Copse: droppings along the walls and something scuttling in the thatch at night; rat runs along the walls and gnawed holes at the foot of the doors; rats breeding in the thatch and under the floors: full barns and a mild winter will double them by spring; a terrier or a raised floor (yesterday).
+- Hale House's store since you last looked: egg +1.2 (now 3.8), firewood -1 (now 27), grain -0.2 (now 39.4).
+- Hale House this morning: the fire lit last night.
+
+## You
+You are fed. You carry: 1 crude tool, 15.1 firewood, 0.7 green grain, 1.4 withies (weight 168.6 of the 10 you can travel with).
+Last night you ate 4.8 green grain from what you carried, in the usual order (what needs no fire, then what spoils soonest): you ate your fill.
+You are 39 days old: you are grown; you turn elder at 64 days old (in 25), and then can have no more children. Agnes is 36 days old, and turns elder in 28.
+Your partner: Agnes.
+You have named no heir (name {heir: ...}).
+
+Plan your day. Reply with JSON only.

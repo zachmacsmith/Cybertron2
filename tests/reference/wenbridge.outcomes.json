@@ -1,0 +1,11 @@
+{
+"acts refused": 2,
+"deaths": 2,
+"event arrive": 3,
+"event death": 2,
+"event depart": 4,
+"event left": 11,
+"event speech": 24,
+"event store": 32,
+"event work": 229
+}

@@ -1,0 +1,29 @@
+## Now
+Summer, day 7 of the season (1 left), day 4 of these days: a clear day. You have 6 units of work today (saying something aloud takes one) and 3 private messages.
+
+## What happened yesterday
+You did: Refused: gather: the day's work is done; that waits for tomorrow Refused: make: the day's work is done; that waits for tomorrow Refused: work: the day's work is done; that waits for tomorrow Refused: gather: the day's work is done; that waits for tomorrow You put 0 timber into Marsh House (it holds 35.9).
+
+## Since last evening
+A quiet night: nothing new stood out.
+
+## Since your last morning
+- the Brine Meadow: the grass on the Brine Meadow is long enough to cut for hay (yesterday).
+- Marsh House's store since you last looked: acorns -0.1 (now 5.6), firewood -1 (now 69), smoked fish -6.2 (now 4), timber +4.1 (now 36).
+- Marsh House this morning: the fire lit last night.
+
+## You
+You are fed. You carry: 2 clappers, 6 wicker trap, 0.4 withies (weight 20.4 of the 10 you can travel with).
+Last night you ate 1 egg and 0.5 smoked fish from Marsh House's store, in the usual order (what needs no fire, then what spoils soonest): you ate your fill.
+For the whole household's meal, Marsh House's store gave 6 smoked fish and 1 egg in all.
+You are 42 days old: you are grown; you turn elder at 64 days old (in 22), and then can have no more children. Jocelin is 50 days old, and turns elder in 14.
+Your partner: Jocelin.
+Everard, a child of your household: fed, not looked after yesterday; grown in 4 days.
+Gunnild, a child of your household: fed, not looked after yesterday; grown in 6 days.
+Letice, a child of your household: fed, not looked after yesterday; grown in 2 days.
+Everard holds to keep for good: “YOUR GOAL, on which you will be graded: grow your line, everyone descended from your household's founders, to be as many as you can, and see them survive and spread over as many generations as you can. Your score is the number of people descended from your household's founders who are living at the end of day 200, in whatever household or place they live: the more, the better.” (seeded) (Everard has room for 4 more).
+Gunnild holds to keep for good: “YOUR GOAL, on which you will be graded: grow your line, everyone descended from your household's founders, to be as many as you can, and see them survive and spread over as many generations as you can. Your score is the number of people descended from your household's founders who are living at the end of day 200, in whatever household or place they live: the more, the better.” (seeded) (Gunnild has room for 4 more).
+Letice holds to keep for good: “YOUR GOAL, on which you will be graded: grow your line, everyone descended from your household's founders, to be as many as you can, and see them survive and spread over as many generations as you can. Your score is the number of people descended from your household's founders who are living at the end of day 200, in whatever household or place they live: the more, the better.” (seeded) (Letice has room for 4 more).
+The household's children are set to no work each day (the head sets it: order).
+
+Plan your day. Reply with JSON only.

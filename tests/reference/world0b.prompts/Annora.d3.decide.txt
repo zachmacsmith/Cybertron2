@@ -1,0 +1,30 @@
+## Now
+Summer, day 7 of the season (1 left), day 4 of these days: rain all day. You have 7 units of work today (saying something aloud takes one) and 4 private messages.
+
+## What happened yesterday
+You did: Refused: gather: the day's work is done; that waits for tomorrow Refused: work: the day's work is done; that waits for tomorrow Refused: gather: the day's work is done; that waits for tomorrow Refused: work: the day's work is done; that waits for tomorrow You put 0 timber into Fletcher House (it holds 37.8).
+
+## Since last evening
+What stood out:
+- a crashing and squealing in Middleham Field in the night
+- beasts of the Fletcher cows (H2) off their feed, running at the eyes and nose, their dung loose
+
+## Since your last morning
+- Middleham Field: the corn in Middleham Field pecked and nibbled along its edges; pigeons, hares and mice at the corn in Middleham Field: the edges thinned, ears stripped (yesterday).
+- South Pasture: beasts of the Field cattle (H1) off their feed, running at the eyes and nose, their dung loose; murrain in the Field cattle (H1): keep them off the common grass and away from every other herd, or it will go through them all; murrain in the Fletcher cows (H2): keep them off the common grass and away from every other herd, or it will go through them all (yesterday).
+- the Spinney: the turf by the wood's edge turned over in long strips; fresh rooting at the wood's edge: a sounder of about 6, nearer the corn each night; the sounder's run comes out of the Spinney by one gap in the thorn: watch the gap and you meet them (yesterday).
+- Middleham Fen: the grass on Middleham Fen is long enough to cut for hay (yesterday).
+- Fletcher House's store since you last looked: beans -0.1 (now 9.9), firewood -1 (now 57), grain -6.2 (now 20.5), timber +2 (now 37.9).
+- Fletcher House this morning: the fire lit last night.
+
+## You
+You are fed. You carry: 0.4 withies (weight 4.1 of the 10 you can travel with).
+Last night you ate 1.7 grain from Fletcher House's store, in the usual order (what needs no fire, then what spoils soonest): you ate your fill.
+For the whole household's meal, Fletcher House's store gave 6 grain and 1 egg in all.
+You are 43 days old: you are grown; you turn elder at 64 days old (in 21), and then can have no more children. Hamo is 61 days old, and turns elder in 3.
+Your partner: Hamo.
+Lucas, a child of your household: fed, not looked after yesterday; grown in 3 days.
+Lucas holds to keep for good: “YOUR GOAL, on which you will be graded: grow your line, everyone descended from your household's founders, to be as many as you can, and see them survive and spread over as many generations as you can. Your score is the number of people descended from your household's founders who are living at the end of day 200, in whatever household or place they live: the more, the better.” (seeded); “Grain ground to flour feeds about half as far again as boiled grain, and bread further still; flour keeps about a season, grain more than a year, and bread goes off in a night or two.”; “We hold Middleham Mill on Middleham Green, which Hamo keeps, North Field Lower, which Annora sees to, and 3 beasts on South Pasture, which Hamo herds. It grinds the grain brought to it; its stones and leat want care.” (Lucas has room for 4 more).
+The household's children are set to no work each day (the head sets it: order).
+
+Decide what to do. Reply with JSON only.

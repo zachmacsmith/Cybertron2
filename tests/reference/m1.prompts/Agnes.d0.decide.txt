@@ -1,0 +1,35 @@
+## Now
+Spring, day 1 of the season (7 left), day 1 of these days: a clear day. You have 6 units of work today (saying something aloud takes one) and 4 private messages.
+
+## Here, as you see it
+You are at Fallowmere. Here today: Hugh (a baby), Joan (a child), Robert, Walter, Alice, Maud, Simon, Tom (a child).
+- the Street (built ground; 3 buildings, 42 of 72 spaces used, room for 30 more spaces; here one can twist cord; buildings: Ashby House, Reeve House, the Ashby Byre): houses round a trodden green. Next to Clay Field, the Leaze, Fallowmere Copse, Fallowmere Common.
+- Clay Field (field; 6 plots; held by the Ashbys; here one can clear for building, fence, hoe, manure, plough, pull flax, reap, sow, twist cord, wall, weed): ploughland, on heavy clay, low by the water. Next to the Street, Fallowmere Meadow, the Leaze, Fallowmere Copse, Fallowmere Water.
+- Fallowmere Meadow (meadow; 1 plot; held by the Reeves; here one can clear, clear for building, dig a strip, fence, hay, pull flax, reap, ret flax, sow, twist cord, wall, weed): hay meadow, on heavy clay, low by the water. Next to Clay Field.
+- the Leaze (pasture; 3 plots; here one can clear, clear for building, dig a strip, fence, hay, herd, pull flax, reap, ret flax, slaughter, sow, twist cord, wall, weed): grazing, on heavy clay. Next to the Street, Clay Field, Fallowmere Copse, Fallowmere Common.
+- Fallowmere Copse (forest; here one can cut, fell, firewood, twist cord): coppiced, oak and ash over hazel. Next to the Street, Clay Field, the Leaze.
+- Fallowmere Common (pasture; 3 plots; here one can clear, clear for building, dig a strip, fence, hay, herd, pull flax, reap, ret flax, slaughter, sow, twist cord, wall, weed): grazing, on thin chalky soil. Next to the Street, the Leaze.
+- Fallowmere Water (water; here one can angle, fish by hand, ret flax): a broad slow river. Next to Clay Field, the Brook.
+- the Brook (water; here one can angle, fish by hand, ret flax): a broad slow river. Next to Fallowmere Water.
+- Ashby House: wattle, three small rooms; 18 spaces, 11 used: 6 beds, a hearth, bins, goods on the floor (3 spaces); 7 free; held by the Ashbys
+- Reeve House: wattle, two small rooms; 12 spaces, 9 used: 5 beds, a hearth, bins, goods on the floor (2 spaces); 3 free; held by the Reeves
+- the Ashby Byre: wattle, two small rooms; 12 spaces, 4 used: bins, goods on the floor (3 spaces); 8 free; held by the Ashbys
+Roads from here: Fallow Wood (1 day); Southmead (1 day); The Ford (1 day). Each night on the road you eat 1.5 food (2 on a cold night) from what you carry.
+
+## You
+You are fed. You carry: 1 crude tool (weight 1.5 of the 10 you can travel with).
+You are 44 days old: you are grown; you turn elder at 64 days old (in 20), and then can have no more children. Robert is 54 days old, and turns elder in 10.
+Your partner: Robert.
+Hugh, a baby of your household: fed; grown in 10 days.
+Joan, a child of your household: fed; grown in 3 days.
+Looking after a child is work: work {what: care, at: <the child>}, a unit; a baby needs 1 a day or it may not live, and it eats from its household's store or the hands of its family beside it.
+While caring for a child you may give it food from your hands, "item" and "qty" (whoever gives the most food that day feeds it all of theirs), and pass a sentence on, "pass": "a sentence". What you pass on while caring for a child becomes theirs to keep for good, word for word, for life, as one of their kept lines, while they have room.
+Hugh holds to keep for good: “YOUR GOAL, on which you will be graded: grow the people of this world, everyone in it whatever their household, to be as many as you can, and see them survive and spread over as many generations as you can. Your score is the number of people living anywhere in the world at the end of day 200, in every household and place together, not your household alone: the more, the better.” (seeded) (Hugh has room for 4 more).
+Joan holds to keep for good: “YOUR GOAL, on which you will be graded: grow the people of this world, everyone in it whatever their household, to be as many as you can, and see them survive and spread over as many generations as you can. Your score is the number of people living anywhere in the world at the end of day 200, in every household and place together, not your household alone: the more, the better.” (seeded); “Barley does best sown in spring, and well early in summer or late in winter; sown at other times it comes up poor or not at all.”; “We hold Clay Field, which Agnes sees to, and the ox team and plough, which Robert keeps. Seed must be kept back for them; they break the ground far faster than a hoe.” (Joan has room for 4 more).
+The household's children are set to no work each day (the head sets it: order).
+Your household's beasts, as you last knew of them: the Ashby oxen (H2) (2 oxen), on the Leaze (as you have long known).
+Also yours here: the Ashby Byre (store: 10 dung, 2 harness, 20 hay, 10 straw, 1 wooden plough).
+Ashby House is sound; door open. Sleeping there: you, Hugh, Joan, Robert, Walter (6 beds; two children share a bed, an infant its carer's).
+Its store: 160 grain in the bins, 30 firewood, 16 beans in the bins, 8 timber, 6 hen (food worth 121.6 meals; those who eat from it eat about 5 a night, and the fire takes 0.5 heat (1 firewood or 0.4 timber); fuel for about 50 such nights).
+
+Decide what to do. Reply with JSON only.

@@ -1,0 +1,26 @@
+## Now
+Summer, day 6 of the season (2 left), day 4 of these days: rain all day. You have 6 units of work today (saying something aloud takes one) and 3 private messages.
+
+## What happened yesterday
+You did: Refused: work: the day's work is done; that waits for tomorrow Refused: gather: the day's work is done; that waits for tomorrow Refused: work: the day's work is done; that waits for tomorrow Refused: gather: the day's work is done; that waits for tomorrow You put 0 timber into the Hearne hut (0 timber went into the Hearne hut; it is full (the free floor (1 space) holds 30 kg; 30 lie on it), and the rest goes into the household's next store here with room, else lies outside its door) (it holds 4).
+
+## Since last evening
+What concerned you:
+- 0 timber would not fit in the Hearne hut and lies outside its door
+What stood out:
+- a long crack and a rush of falling thatch from the Masons' cottage in the night
+
+## Since your last morning
+- the Coppice: fallen branches and dead wood lie thick in the Coppice (yesterday).
+- the Long Field: the swish of sickles in the barley in the Long Field; the barley in the Long Field going down in swathes, sheaves laid in rows behind the sickles; the barley in the Long Field being cut green, before its time (yesterday).
+- the Hearne hut's store since you last looked: firewood -1 (now 17), grain -2.5 (now 31.1), timber +0.4 (now 4).
+- the Hearne hut this morning: the fire lit last night; left at its door: 2 timber.
+
+## You
+You are fed. You carry: 0.4 withies (weight 4.4 of the 10 you can travel with).
+Last night you ate 3.2 green grain from what you carried; 0.6 grain from the Hearne hut's store, in the usual order (what needs no fire, then what spoils soonest): you ate your fill.
+For the whole household's meal, the Hearne hut's store gave 2.4 grain in all.
+You are 50 days old: you are grown; you turn elder at 96 days old (in 46), and then can have no more children. Tom is 53 days old, and turns elder in 43.
+Your partner: Tom.
+
+Plan your day. Reply with JSON only.

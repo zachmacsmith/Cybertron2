@@ -1,0 +1,38 @@
+## Now
+Summer, day 4 of the season (4 left), day 1 of these days: rain all day. You have 7 units of work today (saying something aloud takes one) and 5 private messages.
+
+## Here, as you see it
+You are at Eelmouth. Here today: Gunnild, Basilia (a baby), Denise (a baby), Henry (a child), Katherine, Margery (a child), Nichola, Nigel, Oliver, Peter, and 1 others.
+- the Street (built ground; 4 buildings, 72 of 120 spaces used, room for 48 more spaces; here one can twist cord; buildings: Brook House, Marsh House, Shepherd House, the Brook Byre): houses round a trodden green. Next to Brook Meadow, Eelmouth Common, the Leaze, the Spinney, Hazel Copse, Eelmouth Field.
+- Clay Field (scrub; 1 building, 2 of 96 spaces used, room for 94 more spaces; here one can clear, clear for building, cut, fence, firewood, reap, sow, twist cord, wall, weed; buildings: the Marsh Smokehouse): rough ground by the river: thorn, bramble and coarse grass, never ploughed. Next to Eelmouth Common, the Spinney, Eelmouth Field.
+- Brook Meadow (meadow; 1 plot; held by the Marshes; here one can clear, clear for building, dig a strip, fence, hay, pull flax, reap, ret flax, sow, twist cord, wall, weed): hay meadow, on good loam. Next to the Street, the Leaze, Hazel Copse.
+- Eelmouth Common (pasture; 3 plots; here one can clear, clear for building, dig a strip, fence, hay, pull flax, reap, ret flax, sow, twist cord, wall, weed): grazing, on good loam. Next to the Street, Clay Field, the Spinney, Hazel Copse, Eelmouth Field.
+- the Leaze (pasture; 1 plot; here one can clear, clear for building, dig a strip, fence, hay, pull flax, reap, ret flax, sow, twist cord, wall, weed): grazing, on good loam. Next to the Street, Brook Meadow, the Spinney, Eelmouth Field.
+- the Spinney (forest; here one can cut, fell, firewood, twist cord): coppiced, oak and ash over hazel. Next to the Street, Clay Field, the Scar, Eelmouth Common, the Leaze, Eelmouth Field.
+- Hazel Copse (forest; here one can cut, fell, firewood, twist cord): coppiced, oak and ash over hazel. Next to the Street, the Scar, Brook Meadow, Eelmouth Common.
+- Eelmouth Fen (fen; held by the Brooks; here one can cut withies, fish by hand, ret flax, twist cord; buildings: the Salt House): reed and sedge over standing water, low by the water. A brine spring wells up here: the water tastes of salt, and the grass round it is thin and white-crusted.. Next to the Isel, Eelmouth Field.
+- the Isel (water; here one can angle, fish by hand, ret flax; buildings: the weir): a broad slow river. Next to Eelmouth Fen.
+- Eelmouth Field (scrub; 2 buildings, 4 of 112 spaces used, room for 108 more spaces; here one can clear, clear for building, cut, fence, firewood, reap, sow, twist cord, wall, weed; buildings: the Brook Smokehouse, the Shepherd Smokehouse): rough ground by the river: thorn, bramble and coarse grass, never ploughed. Next to the Street, Clay Field, Eelmouth Common, the Leaze, the Spinney, Eelmouth Fen.
+- the Scar (rock; here one can quarry): a grey scar of rock above the copse, loose stone at its foot. Next to the Spinney, Hazel Copse.
+- Brook House: wattle, four small rooms; 24 spaces, 16 used: 6 beds, a hearth, bins, goods on the floor (8 spaces); 8 free; held by the Brooks
+- Marsh House: wattle, four small rooms; 24 spaces, 16 used: 6 beds, a hearth, bins, goods on the floor (8 spaces); 8 free; held by the Marshes
+- Shepherd House: wattle, three small rooms; 18 spaces, 12 used: 4 beds, a hearth, bins, goods on the floor (6 spaces); 6 free; held by the Shepherds
+- the Brook Byre: wattle, one small room; 6 spaces, 2 used: bins, goods on the floor (1 space); 4 free; held by the Brooks
+- the Brook Smokehouse: wattle; 2 spaces, 2 used: smoke racks, goods on the floor (1 space); 0 free; held by the Brooks
+- the Marsh Smokehouse: wattle; 2 spaces, 2 used: smoke racks, goods on the floor (1 space); 0 free; held by the Marshes
+- the Shepherd Smokehouse: wattle; 2 spaces, 2 used: smoke racks, goods on the floor (1 space); 0 free; held by the Shepherds
+- the weir: a fish weir; its gap shut; 3 sections (timber sound, timber sound, timber sound); worked by Nichola, Peter; held by the Marshes
+- the Salt House: wattle, one small room; 6 spaces, 3 used: a brine pan, goods on the floor (1 space); 3 free; held by the Brooks
+Roads from here: the open road to the north (1 day: a way nobody you know has followed; to go along it, travel {"to": "the open road to the north"}); the open road to the north-east (2 days: a way nobody you know has followed; to go along it, travel {"to": "the open road to the north-east"}). Each night on the road you eat 1.5 food (2 on a cold night) from what you carry.
+
+## You
+You are fed. You carry: 2 coin, 1 crude tool, 1 hand line, 6 wicker trap (weight 16.5 of the 10 you can travel with).
+You are 44 days old: you are grown; you turn elder at 64 days old (in 20), and then can have no more children. Gunnild is 40 days old, and turns elder in 24.
+Your partner: Gunnild.
+You have named no heir (name {heir: ...}).
+Also yours here: the Shepherd Smokehouse (store: 6 firewood).
+the Shepherd Smokehouse: the racks are empty.
+Shepherd House is sound; door open. Sleeping there: you, Gunnild (4 beds).
+Its store: 42 firewood, 33 roots, 28 timber, 7 dried meat in the bins, 6 hen, 4 copper hook (food worth 17 meals; those who eat from it eat about 2 a night, and the fire takes 0.5 heat (1 firewood or 0.4 timber); fuel for about 112 such nights).
+
+Decide what to do. Reply with JSON only.

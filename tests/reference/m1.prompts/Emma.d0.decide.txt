@@ -1,0 +1,26 @@
+## Now
+Spring, day 1 of the season (7 left), day 1 of these days: a clear day. You have 6 units of work today (saying something aloud takes one) and 3 private messages.
+
+## Here, as you see it
+You are at The Ford. Here today: Geoffrey, Roger.
+- the Green (built ground; 2 buildings, 24 of 48 spaces used, room for 24 more spaces; here one can twist cord; buildings: Colle House, the Colle Byre): houses round a trodden green. Next to Sand Field, Brook Meadow, The Ford Common, the Spinney.
+- Sand Field (field; 4 plots; held by the Colles; here one can clear for building, fence, hoe, manure, pull flax, reap, sow, twist cord, wall, weed): ploughland, on light sand, low by the water. Next to the Green, Brook Meadow, The Ford Common, the Arrow.
+- Brook Meadow (meadow; 1 plot; held by the Colles; here one can clear, clear for building, dig a strip, fence, hay, pull flax, reap, ret flax, sow, twist cord, wall, weed): hay meadow, on light sand. Next to the Green, Sand Field, The Ford Common.
+- The Ford Common (pasture; 2 plots; here one can clear, clear for building, dig a strip, fence, hay, pull flax, reap, ret flax, sow, twist cord, wall, weed): grazing, on light sand. Next to the Green, Sand Field, Brook Meadow, the Spinney.
+- the Spinney (forest; here one can charcoal, cut, fell, firewood, twist cord): coppiced, oak and ash over hazel. Next to the Green, The Ford Common, Furze Common.
+- Furze Common (heath; here one can reap, sow, weed): heather and gorse on thin sand. Next to the Spinney.
+- the Arrow (water; here one can angle, fish by hand, ret flax; buildings: the weir): a broad slow river. Next to Sand Field.
+- Colle House: wattle, three small rooms; 18 spaces, 11 used: 6 beds, a hearth, bins, goods on the floor (3 spaces); 7 free; held by the Colles
+- the Colle Byre: wattle, one small room; 6 spaces, 2 used: bins, goods on the floor (1 space); 4 free; held by the Colles
+- the weir: a fish weir; its gap shut; 1 section (wattle sound); worked by Emma, Geoffrey; held by the Colles
+Roads from here: Broadwater (1 day); Fallowmere (1 day); Southmead (1 day). Each night on the road you eat 1.5 food (2 on a cold night) from what you carry.
+
+## You
+You are fed. You carry: 1 crude tool (weight 1.5 of the 10 you can travel with).
+You are 44 days old: you are grown; you turn elder at 64 days old (in 20), and then can have no more children. Geoffrey is 50 days old, and turns elder in 14.
+Your partner: Geoffrey.
+Also yours here: the Colle Byre (store: 10 dung, 20 hay, 10 straw); the weir (store: empty).
+Colle House is sound; door open. Sleeping there: you, Geoffrey, Roger (6 beds).
+Its store: 102 grain in the bins, 30 firewood, 10 beans in the bins, 8 timber, 6 hen (food worth 77.4 meals; those who eat from it eat about 3 a night, and the fire takes 0.5 heat (1 firewood or 0.4 timber); fuel for about 50 such nights).
+
+Decide what to do. Reply with JSON only.

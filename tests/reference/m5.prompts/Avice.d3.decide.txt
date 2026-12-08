@@ -1,0 +1,24 @@
+## Now
+Spring, day 4 of the season (4 left), day 4 of these days: a gale tearing at the roofs. You have 5 units of work today (saying something aloud takes one) and 4 private messages.
+
+## What happened yesterday
+You did: Refused: gather: the day's work is done; that waits for tomorrow Refused: work: the day's work is done; that waits for tomorrow Refused: gather: the day's work is done; that waits for tomorrow Refused: work: the day's work is done; that waits for tomorrow
+
+## Since last evening
+A quiet night: nothing new stood out.
+
+## Since your last morning
+- Highcairn Field: the chop of hoes in Highcairn Field; Highcairn Field is dug over, the soil turned dark and ready for seed (yesterday).
+- Highcairn Common: the Fell cattle (H2) on Highcairn Common: 4 cows, 1 bull, 2 calves (2 in milk); 2 cows of the Fell cattle (H2) heavy with milk (yesterday).
+- the Hanger: owls calling round the village at night; owls calling all round at night: good hunting for them; droppings along the walls and something scuttling in the thatch at night (yesterday).
+- Fell House's store since you last looked: cheese -3.8 (now 51.9), firewood -1 (now 21).
+- Fell House this morning: the fire lit last night.
+
+## You
+You are fed. You carry: 1 crude tool, 13.9 firewood, 0.1 stone, 2 withies (weight 165.7 of the 10 you can travel with).
+Last night you ate 1.3 egg and 0.2 cheese from Fell House's store, in the usual order (what needs no fire, then what spoils soonest): you ate your fill.
+For the whole household's meal, Fell House's store gave 2.2 cheese and 1.3 egg in all.
+You are 53 days old: you are grown; you turn elder at 64 days old (in 11), and then can have no more children.
+You have named no heir (name {heir: ...}).
+
+Decide what to do. Reply with JSON only.
