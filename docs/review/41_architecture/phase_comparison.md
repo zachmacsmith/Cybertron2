@@ -11,8 +11,11 @@ This comparison is acted on in the overhaul's §14 (dispositions), its Open ques
   known leaks named.
 - Contradiction 1: P1 to P8 are not decided (feature_packages.md: "Nothing decided"); D2-353 cites P3 only. "Kept, except P6"
   is the overhaul's own wording to fix, not an ask.
-- Contradiction 4: D4-103 itself (not only engine_overhaul.md) decided "water and shelter as needs" (its phase 5), so the
-  consolidated "not a need" went against a decision: asked as QA-54.
+- Contradiction 4: D4-103 itself (not only engine_overhaul.md) put "water and shelter as needs" in its phase 5, a second phase
+  "to revisit" after a larger experiment, so the consolidated "not a need" went against a planned phase without saying so: asked
+  as QA-54.
+- No-step 2: `world.py` now imports features inside its methods at about 20 sites, not nine.
+- Only the negative findings (left out, no step, contradicted) were checked; no "carried" row was re-verified.
 - No-step 4 (prompt slots): architecture_harness.md §5 says "not needed now", so it is placed under Throughout, not a wave.
 - Verified: left-out 1 (`perceive.py:421`, one generator drawn from in sequence at 435 to 535); contradiction 2
   (`time_of_day.md:214`); contradiction 6 (`spec/architecture/principles.md:21`); contradiction 9 (CLAUDE.md on main).

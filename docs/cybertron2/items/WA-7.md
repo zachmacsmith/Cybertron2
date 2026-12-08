@@ -8,7 +8,7 @@ created: "2026-12-08"
 seq: 134
 parent: ["W-112"]
 relates: ["OA-1", "OA-3"]
-next: "Consolidation pass (OA-12, Zach 8 Dec: 'Do it'): architecture_overhaul.md one current text; overhaul_build_plan.md from the waves with acceptance per step; superseded documents pointed; the gating asks in a digest. Then (Zach, 8 Dec: 'after the consolidation compare it to the different phases we have gone through of suggesting things related to an architectural restructuring'): check the consolidated text against each earlier phase (engine_overhaul 7 Nov, feature_packages 16 Nov, target.md draft 1 and its later sections, the 8 Dec rewrite, the layered spine note, order.md) for anything dropped or contradicted"
+next: "Plan consolidated (PR 68) and compared with every earlier phase (overhaul §14, phase_comparison.md). Zach: the four asks from the comparison (QA-53 to QA-56, defaults 15 and 22 Dec); a go on wave 0 (QA-51) and wave 1 (OA-11); wave 1 grew (side tables, manifests) and is not re-estimated"
 branch: claude/overhaul-build-plan
 notes: started
 relates_why: ["OA-1: phase 0 builds it", "OA-3: phase 0 builds it"]

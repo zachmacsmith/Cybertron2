@@ -207,9 +207,9 @@ everything being hand built, but the water thing would be in future as well". A 
   inputs);
 - where its shortfall goes: a body condition (food to hunger), not a ladder of its own.
 
-D4-103 decided shelter as a need (its phase 5). Today shelter only changes food's size (`needs.food`'s shelter tables), and the
+D4-103 put shelter as a need in its phase 5, to revisit after a larger experiment. Today shelter only changes food's size (`needs.food`'s shelter tables), and the
 consolidated text of 8 Dec called it "not a need" without a decision. Whether it becomes a need row, its source a roof held not
-consumed and its shortfall raising food's size, is QA-54 (recommended: yes, as D4-103 decided). Whether heat becomes a person's need with its own shortfall (exposure) or stays a modifier on food, with the hearth's fuel the need
+consumed and its shortfall raising food's size, is QA-54 (recommended: yes, as D4-103 planned). Whether heat becomes a person's need with its own shortfall (exposure) or stays a modifier on food, with the hearth's fuel the need
 drawn, is QA-48. The capacity tool reads the needs table and the conditions' effects as expected multipliers; a new need (water, later)
 is one row and its sources, which is the test that the tool is extensible. Each need added is still a chore in every person's day and
 a cost in prompt and calls (food binds without dominating, scenario_design.md): a need earns its row where it makes dependence.
@@ -375,8 +375,9 @@ structural or a redesign (DR-1), its acceptance written before it is built, and 
 
 The consolidation was compared with every earlier phase of the restructure (engine_overhaul.md and process_model.md;
 feature_packages.md; target.md's first draft, estimate.md, map.md and contracts.md; target.md §11 to §23b; the pre-consolidation
-texts; the spine note; spec/core/architecture.md), in `docs/review/41_architecture/phase_comparison.md`. Twelve things proposed
-earlier were in none of the current texts, with nothing rejecting them. Each is given a home here; these are proposals, and Zach may
+texts; the spine note; spec/core/architecture.md), in `docs/review/41_architecture/phase_comparison.md`. It found twelve things
+proposed earlier in none of the texts it searched, with nothing rejecting them; of these only the noticing draws were checked again
+at source. Each is given a home here; these are proposals, and Zach may
 overrule any of them.
 
 | Left out | Proposed in | Disposition |
@@ -395,7 +396,7 @@ overrule any of them.
 | **Smaller items:** conditions compiled at load and a speed measure; "a generated world carries the physical world entire" as a load check; §18c's defaults (binding only members, shown and overridable); gatherings' events carrying who was present | target.md §13, §14, §18c, §21 | speed: reported each wave (plan, Throughout); the load check: with the built-world contract (CA-2, c2viz's); defaults: society's open questions (wave 8); gatherings: wakes' open questions (wave 7) |
 
 Five things this text holds had no step in the build plan; each now has one: manifests (wave 1.4, as QA-5 is answered); hooks for the
-nine places where primitives call features (wave 2.5); the timeline runner (wave 7, as QA-53 is answered); prompt lines as named slots
+places where primitives call features (wave 2.5); the timeline runner (wave 7, as QA-53 is answered); prompt lines as named slots
 (throughout, when cost is wanted by feature); `map.md` and `estimate.md` re-based (after wave 1).
 
 Two changes of order are now said, not silent: the memory interface comes in wave 2 as structure only (target.md §19 put it with
@@ -425,7 +426,8 @@ already sit in their parts and the move is mechanical.
   stimulus.
 - **One registry form designed first** (target.md draft 1, 24 Nov): rejected by §15 item 6; a form designed before two registries
   exist is the "general architecture that breaks".
-- **A named-branch guard as the failing check:** 1,600 sites, 300 to be argued legitimate. Rejected for objective counters.
+- **A named-branch guard failing on every site:** 1,600 sites, 300 to be argued legitimate. Rejected for objective counters on the
+  old sites; whether a new site fails, as D2-353 states, is QA-55.
 - **Three layers** (core, shared mechanisms, features): replaced by the six parts when the minds (§15), society (§18) and the day
   were found to need their own boundaries.
 - **A full entity-component system; an event bus:** rejected (§6).
@@ -456,7 +458,7 @@ All are asks for Zach, grouped by the wave they gate (build plan, "What Zach ans
 ## Affects
 
 The whole engine; spec/architecture/ (arch's); spec/core/ (37.4's: architecture.md, round.md, world_schema.md); spec/process/
-how_we_work.md; feature_packages.md (the lead session's: principles kept, postponement replaced by DA-13); engine_overhaul.md (37.4's:
+how_we_work.md; feature_packages.md (the lead session's: principles kept except P6, postponement replaced by DA-13); engine_overhaul.md (37.4's:
 part 5 carried on in §6); the critic's layered_spine_note.md (carried in §7 and §8); capacity and the generator through
 capacity/interface.py (c2viz's, DV-11); the build plan.
 

@@ -15,13 +15,13 @@ steps inside a wave can run in parallel where their files do not collide.
 |---|---|---|---|---|
 | done | Clearing the ground: legacy paths removed, trims, leftover fixes | removal | DR-1, DA-10, OA-9 | done |
 | 0 | The safety net for acts: the act tour, the checkpoint property test | test | QA-51 | 2 to 3 |
-| 1 | The joins: per-world context, phase lists, seed steps, rows by feature | structural | nothing (rows: DA-13) | 4.5 to 6 |
+| 1 | The joins: per-world context, phase lists, seed steps, rows by feature, side tables onto rows | structural | nothing (rows: DA-13); manifests QA-5; the runner's place QA-53 | 4.5 to 6 before the side tables were added; not re-estimated |
 | 2 | Ownership, piloted on the person: the mechanism, the mind, the body | structural | QA-12, QA-7, QA-38 | not estimated |
 | 3 | The act contract once; the yield kinds as a registry | structural | QA-20, QA-25, QA-40; the refusal codes' words | 3 to 5 |
-| 4 | Needs on the body; capacity reads the table | structural | wave 2 | not estimated |
+| 4 | Needs on the body; capacity reads the table | structural | wave 2; shelter QA-54 | not estimated |
 | 5 | One recalibration campaign: the body's conditions, the timeline, heat | redesign | QA-52, QA-48, DA-7; time_of_day.md's open questions | not estimated |
 | 6 | Goods with identity | structural, then redesign | QA-40 to QA-43 | 3 to 5 (its steps 1 to 3) |
-| 7 | Wakes; layers and signs between places | redesign | QA-22, QA-23, QA-47 | not estimated |
+| 7 | The runner if adopted; wakes; layers and signs between places | redesign | QA-53, QA-22, QA-23, QA-47 | not estimated |
 | 8 | Society's part; confinement enforced; the folder cut and the import rule | both | QA-10, QA-16 to QA-18, QA-45, QA-8, QA-1 | not estimated |
 | 9 | The experiment's layer; levels | redesign | QA-39, QA-28, QA-19, QA-24 | not estimated |
 | throughout | Promotions with their content; the diagnostics stream | both | QA-4, QA-36, QA-37 | each with its content |
@@ -96,7 +96,7 @@ Structural: each step leaves the behaviour check's six worlds unchanged in world
 | 1.1 | **Per-world context:** `packs.CURRENT` stops being a module global; every reader gets it from its world | packs.py, here.py, verbs.py, every `CURRENT` | 1 |
 | 1.2 | **The day and the night as lists:** the day's steps as one list the run and branching read (branching's own copy goes); the night's parts as one hand-ordered table of named phases, each declaring what it reads and writes (a test of an undeclared read waits for 8.2); the runner's place is QA-53 | run.py, branch.py, night.py | 1.5 to 2 |
 | 1.3 | **Seed steps:** the installs in `World.__init__` as named steps in a list | world.py | 1 |
-| 1.4 | **Rows by feature:** `data.py` split into row files per feature, registered in a fixed order (unblocked by DA-13); side tables keyed by a row's name moved onto the row (about 350 entries in map.md, counted again first); each feature's manifest listing its rows, verbs, signs and processes, as QA-5 is answered | data.py, the side tables | 1 to 2, more with the side tables (not estimated) |
+| 1.4 | **Rows by feature:** `data.py` split into row files per feature, registered in a fixed order (unblocked by DA-13); side tables keyed by a row's name moved onto the row (about 350 entries in map.md, counted again first); each feature's manifest listing its rows, verbs, signs and processes, as QA-5 is answered; each row field marked `decided` or `calibrate` (overhaul §4) | data.py, the side tables | 1 to 2, more with the side tables (not estimated) |
 | 1.5 | **The calendar per place**, for new code only, if QA-21 is yes | a query beside the calendar | 0.5 |
 
 ## Wave 2: ownership, piloted on the person
@@ -109,7 +109,7 @@ Structural. Gated by QA-12 (one owner per record), QA-7 (state fragments) and QA
 | 2.2 | **The mind behind one memory interface:** record, recall, forget, with entry kinds features register; the two knots of the overhaul's §2 settled by case | no module outside the minds part touches `s["mind"]` (12 today) |
 | 2.3 | **The body's fields moved** (DA-14): hunger, missed meals, wounds, frailty, pregnancy, tiredness from pushing on, into the body's block, changed only by its named operations; nothing changed in play | the six worlds and prompts unchanged; no module writes a body field except through the body's operations (18 modules read or write them today) |
 | 2.4 | **The 24 fields with several writers** (a herd's `count`, a building's `condition`, ...) each given one owner | the counter of fields with several writers reaches 0 |
-| 2.5 | **Hooks for the places where primitives call features** (D4-34's hooks): `world.py` imports farm, life, tags, memory and generate inside primitives (nine callouts, feature_packages.md §3); each becomes a hook the feature registers | the six worlds unchanged; no primitive imports a feature |
+| 2.5 | **Hooks for the places where primitives call features** (D4-34's hooks): `world.py` imports features inside its methods (farm, life, labour, tags, memory, generate, roads, knowledge, things: about 20 sites after its constructor at main 8 Dec; nine in feature_packages.md §3 on 16 Nov); each becomes a hook the feature registers | the six worlds unchanged; no feature imported inside a primitive, except gear's pieces, which move into the kernel (wave 6) |
 
 2.2 is structure only: target.md §19 had put the memory interface with the signs design (W-103) and L-106, since it changes what
 people are shown. Here it wraps what is stored and shown today, and what people are shown still waits for those.
@@ -140,7 +140,7 @@ arch), QA-48 (what unmet heat does), QA-20 and QA-25, and time_of_day.md's open 
 
 | Step | What | Acceptance |
 |---|---|---|
-| 5.1 | **The body's conditions as rows:** stages, links, effects, the felt line and the signs others sense | the invariants stated before the build (who starves, how fast, what is seen); felt lines and signs pass the senses guide's checklist |
+| 5.1 | **The body's conditions as rows:** stages, links, effects, the felt line and the signs others sense; a condition may name a body part (a parts registry waits for a second user) | the invariants stated before the build (who starves, how fast, what is seen); felt lines and signs pass the senses guide's checklist |
 | 5.2 | **The timeline's behaviour** (DA-7): plans with anchors, sleep as a quantity paid as tiredness, chosen durations, effort by class setting food | bots first against the old baseline (food eaten, tiredness, deaths, work done, acts refused); then one model calibration; re-blessed |
 | 5.3 | **Heat**, as QA-48 is answered | as 5.2 |
 
@@ -162,7 +162,8 @@ Redesigns. Gated by QA-22 and QA-23 (wakes) and QA-47 (layers).
   adopted only if it costs fewer calls.
 - **7.1 Wakes:** a dry run counting the wakes the gate would give, reported as calls per person-day, before any wake calls a model;
   then wakes through one runner that also takes the four mid-day loops.
-- **7.2 Layers:** the existing systems on the shared map's seam first (the climate, the wild, farming, the senses); then signs between
+- **7.2 Layers:** the existing systems on the shared map's seam first (the climate, the wild, farming, the senses), with places
+  that group places as a layer's linking level; then signs between
   places (D2-74) as spreading signs; fire between places (D2-72) and disease when a scenario asks for them.
 
 ## Wave 8: society, confinement and the cut
@@ -172,6 +173,7 @@ Redesigns. Gated by QA-22 and QA-23 (wakes) and QA-47 (layers).
   whatever society's records say).
 - **8.2 Confinement enforced** (QA-45, QA-8): a guard listing the allowed readers of the world behind Here (74 reaches today); bots
   moved onto the player port, which changes the behaviour check's instrument, so the check is re-blessed in the same pull request.
+  With it, a test that fails when a phase reads a field another phase wrote that day without declaring it (1.2's declarations).
 - **8.3 The folder cut and the import rule** (QA-1): the six parts as packages, the allowed edges checked, the counter of backward
   imports to 0. One step at the end, not folders moved as touched (target.md draft 1, estimate.md): by then rows, owners and
   contracts sit in their parts, so the move is mechanical.
@@ -179,7 +181,8 @@ Redesigns. Gated by QA-22 and QA-23 (wakes) and QA-47 (layers).
 ## Wave 9: the experiment and levels
 
 The experiment as its own layer (QA-39): world, packs, the version of what agents read, arms as declared differences; a reply schema
-held for a stretch (QA-28). Levels of behaviour and recipes (QA-19, QA-24), calibrated against the fine level.
+held for a stretch (QA-28). Levels of behaviour and recipes (QA-19, QA-24), calibrated against the fine level; a population held as a count is drawn from and
+returned to with a test that the count is kept.
 
 ## Throughout
 
@@ -246,7 +249,9 @@ waves as listed. Owners: arch builds (DA-13, DA-14); 37.4's spec/core files and 
   steps: 0.2's acceptance scoped to the tables `apply` manages, with the known leaks named; 1.2 phases declare reads; 1.4 side
   tables and manifests; 2.1 `today`'s keys; 2.5 hooks for primitives' callouts; 4.2 capacity against a bot run;
   wave 6 conservation of goods; 7.0 the runner, if QA-53 is yes; 8.3 why the folder cut is one step; Throughout: keyed noticing
-  draws, prompt slots, speed, re-basing, experiments on tags. 2.2's change of order from target.md §19 stated.
+  draws, prompt slots, speed, re-basing, experiments on tags; 5.1 a condition may name a part; 7.2 places grouping places; 8.2
+  the undeclared-read test; wave 9 a population's count kept; 1.4 fields marked `calibrate`. Wave 1 grew with the side tables and
+  manifests and is not re-estimated. 2.2's change of order from target.md §19 stated.
 - 8 Dec 2026: accepted in part: DA-10 (The peoples world w4 and the multi-model runs world move to the core prompt, lea).
 - **8 Dec 2026: phase 1's order changed: the old prompt (1.4) before the old rule kinds (1.3).** The old prompt's act list still
   teaches the old kinds (`verbs.py:104`), so they cannot go first. Of the old kinds' conversion, the six kinds go with 1.3; reading
