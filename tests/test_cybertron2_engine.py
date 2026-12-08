@@ -8,6 +8,7 @@ import json
 import pytest
 
 from cybertron2.engine import agreements as AG, knowledge as KN, night as N, perceive as PC, prompt as PR, run as R, settle as ST
+from cybertron2.engine import view as VW
 from cybertron2.engine import farm as FM, verbs as V
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import PlaceError, World, load_spec
@@ -88,7 +89,7 @@ def test_scope_canary_nothing_from_another_node():
     PC.evening(w, {}, w.s["today"])
     for n in w.agents_acting():
         h, m = Here(w, n), Mind(w, n)
-        text = PR.system_prompt(h, m) + PR.turn_prompt(h, m) + json.dumps(PR.schema_for(h, m))
+        text = PR.system_prompt(h, m) + VW.turn(h, m) + json.dumps(PR.schema_for(h, m))
         if w.at(n) == "coppergate":
             assert "ZZCANARY" in text, n
         else:

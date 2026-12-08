@@ -1122,7 +1122,6 @@ def _propose(here, key, bk, r, what) -> str:
     return f"Proposed to {head}, who heads the household: {what or reading(w, r)}. It stands once {head} takes it."
 
 
-
 def seen(w, hh, which) -> bool:
     """A member noticed a sign of the set that day or the night before (u6 §3; D4-35): their held lines matched to the set's words.
     Never the engine's hidden state (a run's pulses)."""
@@ -1142,11 +1141,6 @@ def seen(w, hh, which) -> bool:
 def _store_have(w, hh, node, item) -> float:
     return sum(float(w.goods(b["stock"]).get(item, 0.0)) for bid, b in sorted(w.s["buildings"].items())
                if b["node"] == node and _holds(w, hh, bid) and b.get("stock") in w.s["containers"])
-
-
-def _stock_cids(w, hh, node, item, skip=None) -> list:
-    return [b["stock"] for bid, b in sorted(w.s["buildings"].items()) if b["node"] == node and _holds(w, hh, bid) and bid != skip
-            and float(w.goods(b["stock"]).get(item, 0.0)) > 1e-9]
 
 
 # ---------------------------------------------------------------------------------------------------------------------- the spare units' day
@@ -1177,26 +1171,6 @@ class Day:
             frac = round(x - whole, 4)
             if frac != round(float(self.w.s["people"][n].get("chore_carry") or 0.0), 4):
                 self.w.apply("set", self.w.place_of(("person", n)), ref=("person", n), field="chore_carry", value=frac)
-
-
-def _steps(w, a, b) -> int:
-    """Parcel steps between two buildings (0 on one parcel)."""
-    pa, pb = w.s["buildings"][a]["parcel"], w.s["buildings"][b]["parcel"]
-    if pa == pb:
-        return 0
-    seen, frontier, k = {pa}, [pa], 0
-    while frontier and k < 12:
-        k += 1
-        nxt = []
-        for p in frontier:
-            for q in w.s["parcels"][p].get("adj") or []:
-                if q == pb:
-                    return k
-                if q not in seen and q in w.s["parcels"]:
-                    seen.add(q)
-                    nxt.append(q)
-        frontier = nxt
-    return k
 
 
 # ---------------------------------------------------------------------------------------------------------------------- standing fallback

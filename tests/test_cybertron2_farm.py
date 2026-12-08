@@ -2,6 +2,7 @@
 import copy
 
 from cybertron2.engine import farm as FM, knowledge as KN, night as N, perceive as PC, run as R
+from cybertron2.engine import view as VW
 from cybertron2.engine import verbs as V
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
@@ -391,7 +392,7 @@ def test_work_owed_to_a_person_counts_for_their_household():
 def test_the_turn_prompt_lists_the_roads_from_here_and_names_an_unexplored_way():
     from cybertron2.engine import prompt as PR
     w = world()
-    p = PR.turn_prompt(Here(w, "Warin"), Mind(w, "Warin"))
+    p = VW.turn(Here(w, "Warin"), Mind(w, "Warin"))
     line = next(l for l in p.split("\n") if l.startswith("Roads from here"))
     assert "a goat path up into the crags" in line and "nobody you know has followed" in line and "Ashwood" in line
 
