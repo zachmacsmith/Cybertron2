@@ -28,7 +28,6 @@ from cybertron2.engine.world import Refused, World, load_spec
 
 MAX_SAY = 3
 MAX_ACTIONS = 10
-WAVES = 2
 
 
 
@@ -474,9 +473,8 @@ def arrive(w, name, t, dawn=True) -> None:
     RD.arrived(w, name, t)                                                  # its notices on the way, remembered (D2-97)
     w.apply("arrive", t["to"], person=name)
     w.apply("set", t["to"], ref=("person", name), field="arrived", value=w.d)
-    if EVN.on(w):
-        w.apply("set", t["to"], ref=("person", name), field="arrived_by", value="nightfall" if t.get("by_day") else "midday")
-        w.apply("set", t["to"], ref=("person", name), field="came_from", value=t["from"])
+    w.apply("set", t["to"], ref=("person", name), field="arrived_by", value="nightfall" if t.get("by_day") else "midday")
+    w.apply("set", t["to"], ref=("person", name), field="came_from", value=t["from"])
     from cybertron2.engine import herds as HD, layout as LY
     HD.arrive_with(w, name, t["to"])                                        # beasts it accompanied come in with it (D2-127)
     LY.learn_way(w, name, t["road"], t["to"], "came")                        # one knows the end one came in by (D2-90)
@@ -826,12 +824,12 @@ def day0_capacity(spec) -> dict:
         return {"error": f"{type(e).__name__}: {str(e)[:200]}"}
 
 
-STANDARD = {"view": "beliefs", "evening": True, "tags": True, "ages": True}       # what every current world sets (38.70b)
+STANDARD = {"ages": True}                                                           # what every current world sets (38.70b)
 
 
 def settings_line(spec) -> str:
     """The world's settings at the start of a run, and a warning for any standard one that is off."""
-    keys = ("view", "evening", "tags", "ages", "lifespan", "packs", "children", "memory", "memory_at_evening", "llm")
+    keys = ("evening", "ages", "lifespan", "packs", "children", "memory", "memory_at_evening", "llm")
     line = "settings: " + "; ".join(f"{k}={spec.get(k)!r}" for k in keys)
     dev = [k for k in ("runs_set_nights", "household_models", "child_model", "seat_models", "packs_off") if spec.get(k)]   # deviations a world declares (D2-231,
     if dev:                                                                              # D4-115); farming switched off (W-69)
@@ -980,16 +978,16 @@ def run(spec_path, out_dir, backend=None, days=None, workers=12, bots=False, see
             names = w.agents_acting()
             at_day = {n: w.at(n) for n in names}
             systems = {n: PR.system_prompt(Here(w, n), Mind(w, n)) for n in names}
-            turn = VW.turn if VW.on(w) else PR.turn_prompt                     # the message from beliefs (38.40 §9), or as before
+            turn = VW.turn                                                      # the message from beliefs (38.40 §9)
             openings = {n: TG.render(w, n, turn(Here(w, n), Mind(w, n), opening=True)) for n in names}
             users = {n: TG.render(w, n, turn(Here(w, n), Mind(w, n), opening=False)) for n in names}
-            if EVN.on(w):                                                       # a meeting called for this morning (D4-77)
-                for n in names:
-                    blk = EVN.meeting_block(w, n)
-                    if blk:
-                        cl = CORE.CLOSING
-                        users[n] = users[n].replace(cl, blk + "\n\n" + cl)
-                        openings[n] = openings[n].replace(cl, blk + "\n\n" + cl)
+            # a meeting called for this morning (D4-77)
+            for n in names:
+                blk = EVN.meeting_block(w, n)
+                if blk:
+                    cl = CORE.CLOSING
+                    users[n] = users[n].replace(cl, blk + "\n\n" + cl)
+                    openings[n] = openings[n].replace(cl, blk + "\n\n" + cl)
             planned = {}
             if EVN.plans_at_hearth(w):                                          # planned at the hearth: asked at dawn only if needed
                 for n in names:
@@ -1017,13 +1015,7 @@ def run(spec_path, out_dir, backend=None, days=None, workers=12, bots=False, see
             woken = talk(w, names, replies, results)
             talk_log = {n: [] for n in names}
             talked = set()
-            waves = 1 if EVN.on(w) else WAVES                                  # with an evening, one wave of answers (D4-65)
-            for wave in range(waves):
-                if not woken:
-                    break
-                if wave:
-                    J.commit(w.s, _runner(J, cost, conv, locals()))
-                    J.open_step(day, f"talk.{wave}")
+            if woken:                                                           # one wave of answers, then the evening (D4-65)
                 texts = {n: TG.render(w, n, PR.talk_prompt(Here(w, n), Mind(w, n), b["heard"], b["also"], b["offers"], b["opened"], b["cards"],
                                            sum(1 for x in results[n] if x.startswith("You told ")))) for n, b in woken.items()}
                 rr, mm, ee = _parallel(lambda n: decide(w, n, texts[n], openings[n] + "\n\n" + texts[n], systems[n], backend, conv, woken[n],
@@ -1033,7 +1025,7 @@ def run(spec_path, out_dir, backend=None, days=None, workers=12, bots=False, see
                 for n in woken:
                     talked.add(n)
                     r2 = rr[n]
-                    talk_log[n].append({"wave": wave, "prompt": texts[n], "reply": r2, "usage": (mm.get(n) or {}).get("usage"),
+                    talk_log[n].append({"wave": 0, "prompt": texts[n], "reply": r2, "usage": (mm.get(n) or {}).get("usage"),
                                         "thinking": (mm.get(n) or {}).get("thinking"), "error": ee.get(n)})
                     if n in ee or not isinstance(r2.get("actions"), list):
                         continue
@@ -1045,13 +1037,9 @@ def run(spec_path, out_dir, backend=None, days=None, workers=12, bots=False, see
                         from cybertron2.engine import book as BK
                         results[n] += BK.apply_rules(Here(w, n), r2["rules"])
                     late[n] = {k: r2.get(k) for k in ("say", "tell", "explain", "offers")}
-                if not late:
-                    break
-                woken = talk(w, names, {**{m: {} for m in names}, **late}, results)
-                if wave == waves - 1:
-                    break
-            if EVN.on(w):
-                meeting_step(w, names, replies, results, talk_log, openings, systems, backend, conv, workers, tally)
+                if late:
+                    talk(w, names, {**{m: {} for m in names}, **late}, results)
+            meeting_step(w, names, replies, results, talk_log, openings, systems, backend, conv, workers, tally)
             J.commit(w.s, _runner(J, cost, conv, locals()))
             J.open_step(day, "work")
             attend = {n: replies[n].get("attend") for n in names if replies[n].get("attend")}
@@ -1083,7 +1071,7 @@ def run(spec_path, out_dir, backend=None, days=None, workers=12, bots=False, see
                     here, mind = Here(w, n), Mind(w, n)
                     a = plans[n][i]
                     a = SHAPES.quiet(here, a)                                   # the shapes: a craft or an act in "do" (D2-314)
-                    morning = EVN.on(w) and str(a.get("do", "")).lower() == "travel" and str(a.get("when") or "").lower() == "morning"
+                    morning = str(a.get("do", "")).lower() == "travel" and str(a.get("when") or "").lower() == "morning"
                     if morning and used[n] > 0:                                # setting off in the morning: the day's first act (D4-67)
                         results[n].append("Refused: travel: to set off in the morning, make it your first act; to go after the day's "
                                           "work, set off at nightfall")
@@ -1153,16 +1141,16 @@ def run(spec_path, out_dir, backend=None, days=None, workers=12, bots=False, see
             from cybertron2.engine import layout as LY
             LY.routes(w, today)                                             # each one's day as a chain of parcels (D4-62)
             J.commit(w.s, _runner(J, cost, conv, locals()))
-            if EVN.on(w):                                                       # the evening at the hearth (D4-65, D4-66)
-                J.open_step(day, "evening")
-                per_day = PC.evening(w, attend, today)                          # the day's noticing, shown at the hearth (D4-82)
-                today["day_seen"] = {node: sorted({f["text"] for f in F}) for node, F in per_day["facts"].items()}
-                for n, lg in per_day["agents"].items():
-                    files["perception"].write(json.dumps({"day": day, "agent": n, "phase": "day", **lg}) + "\n")
-                folded = evening_step(w, names, results, budget, used, talk_log, openings, systems, backend, conv, workers, tally)
-                for n, mrec in folded.items():
-                    files["memory"].write(json.dumps({"day": day, **mrec}) + "\n")
-                J.commit(w.s, _runner(J, cost, conv, locals()))
+            # the evening at the hearth (D4-65, D4-66)
+            J.open_step(day, "evening")
+            per_day = PC.evening(w, attend, today)                          # the day's noticing, shown at the hearth (D4-82)
+            today["day_seen"] = {node: sorted({f["text"] for f in F}) for node, F in per_day["facts"].items()}
+            for n, lg in per_day["agents"].items():
+                files["perception"].write(json.dumps({"day": day, "agent": n, "phase": "day", **lg}) + "\n")
+            folded = evening_step(w, names, results, budget, used, talk_log, openings, systems, backend, conv, workers, tally)
+            for n, mrec in folded.items():
+                files["memory"].write(json.dumps({"day": day, **mrec}) + "\n")
+            J.commit(w.s, _runner(J, cost, conv, locals()))
             from cybertron2.engine import labour as LA
             LA.close_day(w, today, used, budget, names)                       # work's food, fatigue, the walk (D4-103 phase 2)
             J.open_step(day, "settle")

@@ -60,8 +60,6 @@ WHO = {
     "children": lambda here: bool(here.children_on()),
     "roads": lambda here: bool(here.roads()),
     "herds": lambda here: __import__("cybertron2.engine.verbs", fromlist=["when_holds"]).when_holds(here, "herds"),
-    "evening": lambda here: bool(here.setting("evening")),
-    "tags": lambda here: bool(here.setting("tags")),
     "gap": _gap,
     "sets": _sets,
     "never": lambda here: False,

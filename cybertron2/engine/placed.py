@@ -51,7 +51,7 @@ def _n_words(tech, n) -> str:
 
 
 def _tag(here, c) -> str:
-    return c.get("tag") if c.get("tag") and here.setting("tags") else ""
+    return c.get("tag") or ""
 
 
 def _food(goods) -> float:
@@ -320,7 +320,7 @@ def tend_verb(here, mind, a) -> str:
         if to is None:
             raise Refused(f"there is no place called {a['to']!r} here")
     ref = a.get("thing") or a.get("what") or ""
-    tag = TG.tag_in(str(ref)) if here.setting("tags") else None
+    tag = TG.tag_in(str(ref))
     if tag or (a.get("thing") and here.find_thing(a["thing"]) is not None):
         cid = here.find_thing(a["thing"] if a.get("thing") else ref)
         c = here.thing(cid) if cid else None

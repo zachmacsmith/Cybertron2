@@ -304,17 +304,14 @@ class Here:
     def herd(self, x=None):
         hs = self.herds()
         from cybertron2.engine import farm as FM, tags as TG
-        if TG.on(self._w):                                                     # a tag, or a name one knows (D4-68)
-            t = TG.resolve(self._w, self.name, x)
-            if t:
-                return next((hid for hid, h in hs.items() if h.get("tag") == t), None)
-            x = TG.strip(str(x or "")).strip().lower()
-            hit = [hid for hid, h in hs.items() if not x or x in (hid.lower(), h["name"].lower(), TG.strip(h["name"]).lower(), h["kind"],
-                                                                  "cattle", "the herd", "herd", str(h.get("base_name") or "").lower())
-                   or TG.strip(h["name"]).lower().startswith(x)]
-            return next((hid for hid in hit if FM.head(hs[hid]) > 0), hit[0] if hit else None)
-        x = str(x or "").strip().lower()
-        return next((hid for hid, h in hs.items() if not x or x in (hid.lower(), h["name"].lower(), h["kind"], "cattle", "the herd", "herd")), None)
+        t = TG.resolve(self._w, self.name, x)                                  # a tag, or a name one knows (D4-68)
+        if t:
+            return next((hid for hid, h in hs.items() if h.get("tag") == t), None)
+        x = TG.strip(str(x or "")).strip().lower()
+        hit = [hid for hid, h in hs.items() if not x or x in (hid.lower(), h["name"].lower(), TG.strip(h["name"]).lower(), h["kind"],
+                                                              "cattle", "the herd", "herd", str(h.get("base_name") or "").lower())
+               or TG.strip(h["name"]).lower().startswith(x)]
+        return next((hid for hid in hit if FM.head(hs[hid]) > 0), hit[0] if hit else None)
 
     def fittings(self, kind) -> list:
         """Buildings here with this fitting that the agent can get into."""

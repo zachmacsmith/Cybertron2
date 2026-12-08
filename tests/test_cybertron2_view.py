@@ -27,8 +27,7 @@ def _played(tmp_path, days=4):
                 break
             req = st["waiting"][0]
             ctx = API.context(out, req["key"])
-            if req["kind"] == "decision":
-                shown[req["key"]] = ctx["message"]
+            shown[req["key"]] = ctx["message"]
             reply = ({"why": "", "actions": [], "memory": "I worked the hillside."} if req["kind"] == "memory" else
                      {"why": "x", "actions": [{"do": "gather", "what": "forage", "at": "the Hillside"},
                                               {"do": "work", "what": "care", "at": "Piers"}]})
@@ -46,7 +45,7 @@ def test_the_opening_shows_the_whole_and_later_days_only_what_changed(tmp_path):
     assert "## Since your last morning" in second and "## Here, as you see it" not in second
     assert len(second) < len(first)
     assert "Looking after a child is work" in first and "Looking after a child is work" not in second
-    assert "the Hillside" in second                                            # what she worked, she saw (the acting channel)
+    assert "the Hillside" in shown["d0.evening.Rohese.1"]                      # what she worked, she saw at the hearth (acting channel, D4-82)
     assert R.run(None, out, mode="replay")["mismatches"] == []
 
 

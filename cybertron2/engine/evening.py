@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import re
 
-from cybertron2.engine import perceive as PC, prompt as PR, verbs as V
+from cybertron2.engine import perceive as PC, verbs as V
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import Refused
 
@@ -20,10 +20,6 @@ NIGHT_VERBS = ("sleep", "host", "grant", "revoke", "admit", "join", "leave_house
                "accept", "withdraw", "release", "give", "move", "name", "travel", "rest", "order", "claim", "meet", "rule")   # rules at the
                                                                                   # evening talk (D2-319)
 MAX = 3
-
-
-def on(w) -> bool:
-    return PR.evening(w)
 
 
 def gathering(w, n) -> tuple:

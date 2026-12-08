@@ -43,8 +43,8 @@ def test_core_words_render_twelve_lines_with_no_horizon_season_or_food_figure():
         assert word not in text.lower(), word
     assert "Any units you do not use are wasted." in text                      # kept until fatigue (B40)
     assert "In the evening" in lines[0]
-    off = CORE.core_lines({**EEL, "evening": False, "children": {"on": False}, "view": "classic"})
-    assert "In the evening" not in off[0] and off[4] == CORE.CHILDREN_OFF and "as you last saw it" not in off[9]
+    off = CORE.core_lines({**EEL, "children": {"on": False}})
+    assert "In the evening" in off[0] and off[4] == CORE.CHILDREN_OFF and "as you last saw it" in off[9]   # evening and view always on
 
 
 def test_the_core_prompt_is_the_system_prompt(eel):
