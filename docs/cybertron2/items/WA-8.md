@@ -7,7 +7,7 @@ state: active
 created: "2026-12-08"
 seq: 135
 parent: ["WA-7"]
-next: "1.5 (PR 20) merges on green CI. Then, on Zach's go (OA-6): cut the code nothing runs (coverage of the suite and the six bot worlds, 8 Dec) and the unused world files, one PR each. The architecture spec (OA-8) is written by a subagent under WA-7."
+next: "Zach (8 Dec, away to study): trim and consolidate the engine to its most consolidated form before the restructure, tidying as we go. In order: merge 1.6 (PR 31) on green; delete the unused world files; the wild food fallback (legacy, DR-1); duplicates merged where behaviour holds (checked by the behaviour check); unused imports and stale docstrings; scratch worktrees and hygiene. Each its own PR, merged on green CI (DA-12); behaviour changes named in the PR. The architecture spec (OA-8) by a subagent, reviewed when it reports."
 branch: claude/phase1-old-prompt
 notes: started
 started: 8 Dec

@@ -65,7 +65,7 @@ def test_the_meal_line_is_in_the_beliefs_morning_and_the_old_morning():
     PC.dawn(w)
     msg = VW.turn(Here(w, "Peter"), Mind(w, "Peter"), opening=False)
     assert "Last night you ate " in msg.split("## You", 1)[1]
-    old = PR.turn_prompt(Here(w, "Peter"), Mind(w, "Peter"), opening=False)
+    old = VW.turn(Here(w, "Peter"), Mind(w, "Peter"), opening=False)
     assert "Last night you ate " in old.split("## You", 1)[1]
     assert Here(w, "Peter").meal_lines()[0] in old
 

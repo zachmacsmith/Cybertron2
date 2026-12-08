@@ -837,11 +837,6 @@ def FA6(c):
             f"Oxen and a plough break the ground {fast} as fast as a hoe.")
 
 
-def _ox_pair(c, ref):
-    hid = ref.split(":", 1)[1]
-    return (c.world.get("herds") or {}).get(hid)
-
-
 def FA7(c):
     """The ox pair's keeper (u9 §5.6): a plot's units at the plough against the hoe; the beasts' winter fodder (stalls: FITTINGS)."""
     from cybertron2.engine.data import FITTINGS, TECHNIQUES as T

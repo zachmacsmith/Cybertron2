@@ -34,10 +34,6 @@ def _blank() -> dict:
     return {"dawn": [], "notice": [], "attended": None, "concerned": [], "glimpse": [], "felt": [], "learned": [], "heard": []}
 
 
-def _amount(q) -> str:
-    return "none" if q < 0.05 else ("a little" if q < 1.5 else ("some" if q < 4 else ("plenty" if q < 10 else "a great deal")))
-
-
 # ---------------------------------------------------------------------- seeding the mind (D4-21: from one's own position)
 def seed(w, name, spec_agent) -> None:
     w.s["mind"][name] = {"days": [], "seeded": list(spec_agent.get("memories") or []), "lasting": [], "own": [], "beliefs": {},

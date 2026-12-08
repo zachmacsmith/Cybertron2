@@ -49,13 +49,6 @@ def new_herd(w, hid: str) -> None:
     h["name"] = label(strip(h["name"]), h["tag"])
 
 
-def renamed_herd(w, hid: str) -> None:
-    """After a herd's name is set anew (an ox led away), put its tag back on it."""
-    h = w.s["herds"][hid]
-    if h.get("tag") and not str(h["name"]).endswith(f"({h['tag']})"):
-        h["name"] = label(strip(h["name"]), h["tag"])
-
-
 def new_thing(w, cid: str) -> None:
     w.s["containers"][cid]["tag"] = give(w, "T")
 

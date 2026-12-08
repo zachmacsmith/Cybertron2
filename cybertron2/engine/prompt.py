@@ -7,10 +7,10 @@ from __future__ import annotations
 import copy
 import math
 
-from cybertron2.engine import buildings as BL, forests as FO, agreements as AG, farm as FM, knowledge as KN, perceive as PC, verbs as V
+from cybertron2.engine import buildings as BL, forests as FO, farm as FM, knowledge as KN, perceive as PC, verbs as V
 from cybertron2.engine import packs as PK
-from cybertron2.engine.data import BLUEPRINTS, FITTINGS, FUSE, HERDS, ITEMS, MODIFIERS, MONUMENTS, ROOMS, TECHNIQUES, TIERS
-from cybertron2.engine.here import CONDITION, STAGES, show
+from cybertron2.engine.data import BLUEPRINTS, FITTINGS, FUSE, ITEMS, MODIFIERS, MONUMENTS, ROOMS, TECHNIQUES, TIERS
+from cybertron2.engine.here import CONDITION, show
 from cybertron2.engine.world import show_fine
 
 SCHEMA = {
@@ -539,95 +539,6 @@ def saw_lines(mind) -> list:
     if t["glimpse"]:
         y += ["In passing: " + "; ".join(t["glimpse"]) + "."]
     return y
-
-
-def turn_prompt(here, mind, opening=True) -> str:
-    a = mind.person
-    cal = here.calendar()
-    t = mind.store["today"]
-    L = []
-    if opening:
-        L += _memory_sections(mind)
-    L.append(f"## Now\n{cal['season'].capitalize()}, day {cal['day']} of the season ({cal['left']} left), day {here.day + 1} of these days"
-             + (", and cold" if here.cold() else "") + f": {here.weather_words()}. You have {here.units()} units of work today (saying "
-             f"something aloud takes one) and {a['messages']} private messages."
-             + (f" You are worn out from yesterday's work: {here.tired()} unit{'s' if here.tired() != 1 else ''} fewer than you would have."
-                if here.tired() else ""))
-    rec = _yesterday_record(mind, opening)
-    if rec:
-        L.append("## What happened yesterday\n" + "\n".join(rec))
-    y = saw_lines(mind)
-    if here.day > 0:
-        L.append("## Since last evening\n" + ("\n".join(y) if y else "A quiet night: nothing new stood out."))
-    if t["dawn"]:
-        L.append("## This morning\n" + "\n".join(f"- {x}" for x in t["dawn"]))
-    wl = written_lines(here, mind)
-    if wl:
-        L.append(wl)
-    home = next((nid for nid, x in mind.places().items() if x["days"] == 0), here.node)
-    hl = [f"You are at {here.node_name}" + ("" if here.node == home else ", away from home") + ". Here today: "
-          + (", ".join(_who(here, x) for x in here.people(me=False)) or "nobody else") + "."]
-    if a.get("arrived") == here.day:
-        hl.append("You arrived this morning.")
-        way = mind.store.get("on_the_way") or {}
-        if way.get("day") == here.day and way.get("lines"):
-            hl.append("On the way: " + "; ".join(way["lines"]) + ".")       # D2-97
-        ov = here.overview()
-        if ov:
-            hl.append("Arriving, what you see first: " + "; ".join(ov) + ".")   # D2-116
-    hl += _place_lines(here, mind)
-    ways = []                                                                # the roads from here, known or not (D4-47)
-    for nid, name, days, track in here.roads():
-        known = nid in mind.places()
-        lms = here.landmarks_known(nid)
-        ways.append(f"{name} ({days} day{'s' if days != 1 else ''}" + (", a cart track" if track else "")
-                    + ("" if known else f': a way nobody you know has followed; to go along it, travel {{"to": "{name}"}}')
-                    + (f"; on the way you know {', '.join(lms)}" if lms else "") + ")")
-    if ways:
-        hl.append("Roads from here: " + "; ".join(ways) + f". Each night on the road you eat {here.p['camping']['out'][0]:g} "
-                  f"food ({here.p['camping']['out'][1]:g} on a cold night) from what you carry, and a day waiting out trouble on the "
-                  "road is one more such night.")
-    lying = _things_lines(here, mind)
-    if lying:
-        hl.append("Lying about, that you know of: " + "; ".join(lying) + ".")
-    L.append("## Here\n" + "\n".join(hl))
-    hold = ", ".join(f"{show(q)} {i}" for i, q in sorted(here.carried().items()) if q > 0.05) or "nothing"
-    you = [f"You are {STAGES[a['hunger']]}" + (", and hurt" if a["wounded"] else "") + f". You carry: {hold}"
-           + (f" (weight {show(here.load())} of the {here.capacity():g} you can travel with"
-              + (f", {here.capacity(True):g} on a road with a track" if here.capacity(True) > here.capacity() else "") + ")" if here.roads() else "") + "."]
-    you += here.meal_lines()                                                   # what one ate last night, and how well (D2-342)
-    if here.gear_line():                                                       # one's own gear and its state (u3 §3.5: shown, not sensed)
-        you.append(here.gear_line())
-    if here.age_line():                                                        # one's age and what lies ahead (D4-69)
-        you.append(here.age_line())
-    beasts = [f"Leading: {nm} ({'it carries ' + format(HERDS['pack_ox']['carry'], 'g') + ' for you on the road; ' if ox else ''}it stays "
-              "with you until you turn it out: drive {thing, to: a pasture here}; set off without leading it and it is left here)."
-              for _, nm, ox in here.led()] + _beast_lines(here, mind)
-    L.append("## You\n" + "\n".join(you + _family_lines(here, mind) + beasts + _house_lines(here, mind)))
-    if not opening:                                                        # no list of what one could do today (D2-286)
-        L.append("## Your crafts\nWhat you know how to do: " + " ".join(x.removeprefix("- ") for x in KN.crafts_lines(mind, here)))
-    offers = [AG.offer_text(here, oid) for oid, o in here.offers().items() if o["by"] != here.name and o["to"] in (None, here.name)]
-    mine = [AG.offer_text(here, oid) for oid, o in here.offers().items() if o["by"] == here.name]
-    if offers or mine:
-        L.append("## Offers open here\n" + "\n".join([f"- {x}" for x in offers] + [f"- yours: {x}" for x in mine]))
-    ag = AG.lines(here, mind)
-    if ag:
-        L.append("## Agreements (what is owed, as you know it)\n" + "\n".join(f"- {x}" for x in ag))
-    names = {f"building:{b}": x["name"] for b, x in here.buildings().items()}
-    bl = PC.beliefs_lines(mind, names)
-    if bl:
-        L.append("## As you last saw them\n" + "\n".join(f"- {x}" for x in bl))
-    if mind.notes:
-        nl = []
-        if a["pinned"] and a["pinned"] in mind.notes:
-            nl.append(f"Pinned, “{a['pinned']}”: {mind.notes[a['pinned']]}")
-        rest = [k for k in mind.notes if k != a["pinned"]]
-        if rest:
-            nl.append("Other notes (open them to read): " + "; ".join(f"“{k}”" for k in rest))
-        L.append("## Your notes\n" + "\n".join(nl))
-    from cybertron2.engine import core as CORE
-    L.append(CORE.CLOSING)
-    return "\n\n".join(L)
 
 
 def _heat(here, b) -> float:

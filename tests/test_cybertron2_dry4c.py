@@ -164,8 +164,8 @@ def test_a_household_member_sees_the_racks_state_each_morning_and_a_stranger_doe
     seen = []
     for _ in range(2):
         night(w)
-        seen.append(PR.turn_prompt(Here(w, "Isolde"), Mind(w, "Isolde")))     # of the household, not the maker
-        assert "rack" not in PR.turn_prompt(Here(w, "Hamo"), Mind(w, "Hamo"))  # of the village, another house
+        seen.append(VW.turn(Here(w, "Isolde"), Mind(w, "Isolde")))     # of the household, not the maker
+        assert "rack" not in VW.turn(Here(w, "Hamo"), Mind(w, "Hamo"))  # of the village, another house
     assert "On the rack by the hearth: 2.9 kg of dried meat, done last night, waiting to be taken down." in seen[0], seen[0]   # u4 §7
     assert "done 2 nights ago, waiting to be taken down." in seen[1], seen[1]
 
@@ -196,7 +196,7 @@ def test_goods_at_the_door_and_a_new_building_without_beds_are_in_the_house_line
     w.s["buildings"]["hale_house"]["fittings"] = {"bins": 1}                   # built in the run, no beds, no hearth
     w.s["buildings"]["hale_house"]["built_day"] = 0
     assert "Hale House has no beds or hearth: no one can sleep there yet" in PR.house_known(Here(w, "Hamo"), "hale_house")
-    assert "it has no beds or hearth: no one can sleep there yet" in PR.turn_prompt(Here(w, "Hamo"), Mind(w, "Hamo"))
+    assert "it has no beds or hearth: no one can sleep there yet" in VW.turn(Here(w, "Hamo"), Mind(w, "Hamo"))
     assert "left at its door" not in "\n".join(PR._house_lines(Here(w, "Hamo"), Mind(w, "Hamo")))
 
 

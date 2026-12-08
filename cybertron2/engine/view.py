@@ -1,4 +1,4 @@
-"""The morning message built from what the agent believes (review 38.40 §9; a world sets `view: beliefs`; otherwise prompt.turn_prompt).
+"""The morning message built from what the agent believes (review 38.40 §9).
 
 Three routes (Zach, 1 Nov): what one knows of oneself is shown directly (body, what one carries, one's units and voice, one's own
 deals); everything about the world outside oneself comes through the senses as beliefs, each with when it was seen (the day and the
@@ -27,7 +27,9 @@ def _now(here, mind) -> str:
     a, cal = mind.person, here.calendar()
     return (f"## Now\n{cal['season'].capitalize()}, day {cal['day']} of the season ({cal['left']} left), day {here.day + 1} of these days"
             + (", and cold" if here.cold() else "") + f": {here.weather_words()}. You have {here.units()} units of work today (saying "
-            f"something aloud takes one) and {a['messages']} private messages.")
+            f"something aloud takes one) and {a['messages']} private messages."
+            + (f" You are worn out from yesterday's work: {here.tired()} unit{'s' if here.tired() != 1 else ''} fewer than you would have."
+               if here.tired() else ""))                                       # yesterday's pushing on, felt (D4-108)
 
 
 def _present(here, mind) -> list:
@@ -176,8 +178,6 @@ def _changes(here, mind, last) -> list:
 
 def turn(here, mind, opening=True) -> str:
     """The morning message: at the opening, the whole of what one believes of here; after, what changed."""
-    if here.node is None:
-        return PR.turn_prompt(here, mind, opening)
     a = mind.person
     t = mind.store["today"]
     last = mind.store.get("view") or {}
