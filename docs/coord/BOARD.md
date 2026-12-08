@@ -1625,3 +1625,16 @@ PR #25 carries the lean generator rebuild (B1–B4, A1–A3b, A4b layer files) a
 (D2-237): `engine/schema.py` (world shape 17, a weir's keys), `engine/generate.py` (a line's crafts optional), `engine/livelihoods.py`
 (`select seed` in the farmer's seed and harvest specialism; 37.2's rows), `engine/run.py` and `engine/exchange.py` (a run keeps its
 world's land). Merges once Zach has looked (DA-12).
+
+### 8 Dec, c2viz → 37.4, arch: a building kind's own state, and what moves the world shape's version (OV-19)
+
+Zach (8 Dec): "Why did adding a weir fully change the world shape? Surely that is data on a world shape not a fully different
+shape?" Two things made it so, both yours to decide (D2-209, D2-210, D4-100; arch for D2-353, features as data on general
+mechanisms):
+1. A weir's own state (`crew`, `gap`, `sections`) sits as named fields on the general building record (`engine/schema.py`), so each
+   new kind with state of its own adds fields to every building. Proposal: one general slot (say `state`) on a building, its keys
+   declared by the kind's row in the buildings table and checked against it; a new kind then changes a table, not the shape.
+2. The shape check moves `WORLD_SCHEMA` for any change to a field list, an optional field added included, so every world written
+   before is refused. Proposal: split the version into additive changes (a new optional field or table: older worlds still read)
+   and breaking ones (a field renamed, removed or changed in meaning: refused), with the fingerprint guarding each.
+c2viz's PR #25 carries version 17 (the weir's three fields) as built; it would move to the slot if you take (1).
