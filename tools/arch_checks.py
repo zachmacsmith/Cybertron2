@@ -10,6 +10,9 @@ protected (default 1): each subcommand prints Markdown for the run's summary.
                        trailer. Reports; --strict fails.
   compare --base REF   hygiene and ruff on this tree against the merge base, both read on the same day, so only what the
                        change itself added shows. Reports; --strict fails.
+  stranded [--main REF]
+                       record items (decisions, asks, conflicts, threads: D, Q, C, W) that a remote branch holds and main does
+                       not, or holds differently (DR-2 (3)): run nightly. Reports; --strict fails.
   shard --index I --of N
                        the test files of shard I of N, balanced by the seconds measured per file (tests/durations.json), so
                        CI runs the whole suite on every change in N parallel jobs (default 4, revised: builder_review.md §5).
@@ -239,6 +242,41 @@ def compare(args) -> int:
     return 1 if (worse and args.strict) else 0
 
 
+# ---- stranded ------------------------------------------------------------------------------------------------------------
+
+def item_blobs(ref: str) -> dict:
+    """{path: blob} of the D, Q, C and W items in a tree."""
+    out = {}
+    for line in git("ls-tree", "-r", ref, "--", "docs/cybertron2/items/").splitlines():
+        meta, path = line.split("\t", 1)
+        if re.match(r"docs/cybertron2/items/[DQCWH][^/]*\.md$", path):
+            out[path] = meta.split()[2]
+    return out
+
+
+def stranded(args) -> int:
+    main = item_blobs(args.main)
+    refs = [r for r in git("for-each-ref", "--format=%(refname:short)", "refs/remotes/origin").split()
+            if r not in (args.main, "origin/HEAD", "origin", "origin/vault")]
+    lines, found = [f"## Records off main (DR-2): items a branch holds that {args.main} does not, or holds differently", ""], 0
+    for ref in sorted(refs):
+        if subprocess.run(["git", "merge-base", "--is-ancestor", ref, args.main], cwd=ROOT).returncode == 0:
+            continue                                                          # all of it is on main already
+        mine = item_blobs(ref)
+        new = sorted(p for p in mine if p not in main)
+        base = git("merge-base", ref, args.main).strip()
+        then = item_blobs(base)
+        moved = sorted(p for p in mine if p in main and mine[p] != main[p] and mine[p] != then.get(p))   # changed on the branch
+        if new or moved:
+            found += len(new) + len(moved)
+            ids = lambda ps: ", ".join(Path(p).stem for p in ps[:12]) + (f" and {len(ps) - 12} more" if len(ps) > 12 else "")
+            lines.append(f"- `{ref}`: " + "; ".join(x for x in (f"{len(new)} not on main ({ids(new)})" if new else "",
+                                                                  f"{len(moved)} changed there ({ids(moved)})" if moved else "") if x))
+    lines += ["", f"**stranded: {found or 'none'}**" + ("" if args.strict else " (report-only)")]
+    print("\n".join(lines))
+    return 1 if (found and args.strict) else 0
+
+
 # ---- shard ---------------------------------------------------------------------------------------------------------------
 
 def shard(args) -> int:
@@ -267,11 +305,14 @@ def main() -> int:
         a.add_argument("--strict", action="store_true")
         if name == "compare":
             a.add_argument("--today", help="the day both trees are read on (YYYY-MM-DD); default today")
+    a = sub.add_parser("stranded")
+    a.add_argument("--main", default="origin/main")
+    a.add_argument("--strict", action="store_true")
     a = sub.add_parser("shard")
     a.add_argument("--index", type=int, required=True)
     a.add_argument("--of", type=int, required=True)
     args = ap.parse_args()
-    return {"load": load, "guard": guard, "compare": compare, "shard": shard}[args.cmd](args)
+    return {"load": load, "guard": guard, "compare": compare, "stranded": stranded, "shard": shard}[args.cmd](args)
 
 
 if __name__ == "__main__":

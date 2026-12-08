@@ -1,5 +1,6 @@
 # The long tier, once a night on main (WB-1, default 4): the whole test suite, the tests marked slow included (tests/slow_tests.txt),
-# and the branches the records name or do not (D2-238). Report-only: a red run names what broke on main since the night before.
+# records held on a branch and not on main (DR-2 (3): decisions, asks, conflicts, threads), and the branches the records name or do
+# not (D2-238). Report-only: a red run names what broke on main since the night before.
 name: nightly
 on:
   schedule:
@@ -29,5 +30,6 @@ jobs:
         run: |
           echo '## Tests (whole suite)' >> "$GITHUB_STEP_SUMMARY"
           grep -E "passed|failed|error" pytest.log | tail -3 >> "$GITHUB_STEP_SUMMARY" || true
+          python3 tools/arch_checks.py stranded >> "$GITHUB_STEP_SUMMARY" || true
           echo '## Branches (D2-238)' >> "$GITHUB_STEP_SUMMARY"
           python3 tools/records.py branches >> "$GITHUB_STEP_SUMMARY" || true
