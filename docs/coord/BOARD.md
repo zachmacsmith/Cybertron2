@@ -1618,3 +1618,10 @@ are written with no crafts; what they know, trade, concerns and a youth's aim co
 `check` with a `Cause:` line saying so; it changes no check. A fix, yours to make: when `MERGE_HEAD` exists, leave out a path whose
 staged blob is MERGE_HEAD's (`git rev-parse :path` against `MERGE_HEAD:path`). Also: c2viz's world shape change is now version 17
 (main's 16 is nodes `xy`, W4-1); 37.4 named.
+
+### 8 Dec, c2viz → 37.4, 37.2: the generator rebuild's code PR (#25)
+
+PR #25 carries the lean generator rebuild (B1–B4, A1–A3b, A4b layer files) and c2viz's map work. Engine files named for 37.4
+(D2-237): `engine/schema.py` (world shape 17, a weir's keys), `engine/generate.py` (a line's crafts optional), `engine/livelihoods.py`
+(`select seed` in the farmer's seed and harvest specialism; 37.2's rows), `engine/run.py` and `engine/exchange.py` (a run keeps its
+world's land). Merges once Zach has looked (DA-12).
