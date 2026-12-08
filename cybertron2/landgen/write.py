@@ -813,15 +813,14 @@ def checks(L, conf, gen, settlements, extra, roads, world, settings) -> dict:
                                  "detail": f"{len(settlements)} of {want} at {conf['spacing_km']} km apart"}
     caps = {}
     try:
-        from cybertron2.engine import capacity as CAP
+        from cybertron2.capacity import interface as CI
         from cybertron2.engine.world import World
         w = World({**settings, **{k: v for k, v in world.items() if k not in ("lines", "bounds", "sim")}, "agents": {},
                    "days": int(settings.get("days", 24))})
         for s in settlements:
             if s.kind == "vacant":                                         # held by no one: no people to feed
                 continue
-            cap = CAP.node(w, s.key)
-            caps[s.name] = round(s.people / max(1e-9, min(cap["food_people"], cap["heat_people"])), 2)
+            caps[s.name] = round(s.people / max(1e-9, min(CI.keeps(w, s.key)["people"].values())), 2)
     except Exception as e:                                                 # noqa: BLE001 (reported, not raised)
         caps = {"error": f"{type(e).__name__}: {e}"}
     want = {s.name: max(s.targets.values()) for s in settlements}        # the scarcest flow's target (D2-161, or the pin's)

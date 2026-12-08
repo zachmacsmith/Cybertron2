@@ -2,8 +2,8 @@
 land taken outward in rings and sized by its capacity target, not by its reach; the land grouped into parcels.
 
 A settlement's people are its households x their size; the land it is given keeps them at 60 to 70% of what its scarcest flow
-could keep (D2-161), food from its fields and wild land as capacity.py counts it, heat from its woods' yearly flow
-(capacity.wood_flow). A pin (`short of wood`, `land-pressed`) moves that settlement's targets (stage 1 §11c)."""
+could keep (D2-161), food from its fields and wild land and heat from its woods' yearly flow, as the capacity interface gives them
+(capacity/interface.py). A pin (`short of wood`, `land-pressed`) moves that settlement's targets (stage 1 §11c)."""
 from __future__ import annotations
 
 import heapq
@@ -12,8 +12,7 @@ from dataclasses import dataclass, field as dfield
 
 import numpy as np
 
-from cybertron2.engine import capacity as CAP, forests as FO
-from cybertron2.engine.data import PHYSICS
+from cybertron2.capacity import interface as CI
 from cybertron2.landgen import field as F, keyed, physical as P, vocab as V
 from cybertron2.landgen.physical import Land
 
@@ -56,17 +55,6 @@ class Settlement:
     kind: str = "village"          # village, stop, wild, vacant (land laid out by its type, held and worked by no one)
     lines: list = dfield(default_factory=list)   # its households' surnames, one a household (write.make_places)
     facts: dict = dfield(default_factory=dict)
-
-
-def hearth_heat(base: dict) -> float:
-    """Heat a hearth needs in a year with the base world's calendar (capacity.hearth_heat, without a World)."""
-    sd = int((base.get("calendar") or {}).get("season_days", 6))
-    year = 4 * sd
-    return (year - sd) * float(PHYSICS["heat"]["normal"]) + sd * float(PHYSICS["heat"]["cold"])
-
-
-def wood_flow(kind: str, size: int = 1) -> float:
-    return CAP.wood_flow({"res": FO.seed("forest" if kind != "scrub" else "scrub", size, {"wood": {"kind": kind}})})
 
 
 # ---------------------------------------------------------------------- sites
@@ -315,15 +303,16 @@ def allocate(L: Land, conf: dict, base: dict, s: Settlement, claimed: np.ndarray
     keep_food = s.people / s.targets["food"]
     keep_heat = s.people / s.targets["heat"]
     waste_units = 2 + hh // 2
-    heat_need = keep_heat / CAP.PEOPLE_A_HEARTH * hearth_heat(base) / CAP.FIREWOOD_HEAT
-    units = max(1, math.ceil(heat_need / wood_flow("managed wood")))
-    # the wild food capacity.node counts is the woods' (WILD a unit of forest or scrub), so the fields are what the woods leave; the
-    # waste (heath, moor, fen) is not counted there and so not here (it was, and the woods were not: villages came out short of
-    # their target, and a food_share above 1 could not be met)
-    wild_food = units * CAP.WILD
-    year = 4 * int((base.get("calendar") or {}).get("season_days", 6))   # a ration a day for the world's year (capacity.node)
+    colds = CI.year_colds(base.get("calendar"))                          # the base world's year
+    wood, field = CI.land_a_year("wood"), CI.land_a_year("field")
+    heat_need = keep_heat / CI.bearer("heat") * CI.need_over("heat", colds)
+    units = max(1, math.ceil(heat_need / wood["heat"]))
+    # the wild food capacity counts is the woods' (a unit of forest or scrub), so the fields are what the woods leave; the waste
+    # (heath, moor, fen) is not counted there and so not here (it was, and the woods were not: villages came out short of their
+    # target, and a food_share above 1 could not be met)
+    wild_food = units * wood["food"]
     exact = s.pin.get("food_share") is not None                         # a pinned share is met as near as a plot allows, not rounded up
-    plots = max(2, (round if exact else math.ceil)((keep_food * year - wild_food) / (CAP.PLOT["grain"] - CAP.PLOT["seed"])))
+    plots = max(2, (round if exact else math.ceil)((keep_food * CI.need_over("food", colds) - wild_food) / field["food"]))
     s.facts["plots_wanted"] = plots
     s.facts["fields"] = take("field", plots, lambda rc: tn(rc) in V.FIELD_OK, key=lambda rc: cost[rc] - 2.0 * L.fert[rc])
     take("meadow", max(1, hh // 2), lambda rc: tn(rc) in V.MEADOW_OK or L.wet[rc] > 0.75)
