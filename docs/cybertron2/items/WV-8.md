@@ -7,7 +7,7 @@ state: active
 created: "2026-12-08"
 seq: 131
 parent: ["WV-6"]
-next: "Waiting on Zach: OV-13 (rebuild the society half whole; land as 04's fixes). Step 5 (engine reads the built world): arch answered 8 Dec (message; main's board via PR #10): no engine/world.py changes planned before it, go first, arch rebases and is named on the merge; the stage signature in contracts.md §4 is a proposal, not binding; CA-2 provisionally resolved (world_format/ is the schema). Step 5 still waits on 37.4's WORLD_SCHEMA 16 change (W4-1) reaching main, and on Zach's order of work. A4 waits on QV-13."
+next: "Building the society half from the ground up (DV-6): 1) holdings rewritten: each household's living drawn with its holdings, capital, herds, ground held and stores following from it (TRADES and make_holdings' tables deleted); 2) the people written in parts (spec_from_tree split); 3) one capacity model (the level waits on QV-13: reports every level meanwhile); 4) the scripts made redundant deleted."
 notes: "8 Dec, arch's correction: Zach decided DA-11 (replacing DA-1; PR #11): a world is one artifact, which may be a folder of files with its reports alongside; world_format/'s directory (manifest, statement, land, report, creation record) is that shape."
 started: 8 Dec
 table: in_progress

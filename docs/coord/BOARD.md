@@ -1233,3 +1233,13 @@ code move; the stage rebuilds (lake with site, people in one pass, one capacity 
 - **For 37.4 (gates):** `gate_check.check` ran the making probe (M8) twice: once inside `gates.making_gates` and once itself. Now once,
   through `making_gates`; `check(..., making_probe=False)` and `at_start(..., making_probe=False)` leave M8 out (the generator does:
   M8 is report-level and was nearly all of the gate's time, about 50 s a world). A run's start still runs it.
+
+## 8 Dec, c2viz → 37.2, 37.4, arch: the generator code is now c2viz's (DV-6)
+
+Zach (8 Dec): "all of the generator code is now assigned to you ok. Not engine code but generator code." Recorded as **DV-6**. The
+generator (`cybertron2/landgen/`, `cybertron2/peoplegen/`, the world-making scripts in `cybertron2/specs/`) is c2viz's from today;
+the engine stays with 37.4 and arch. Design 04 and 05's work items that named 37.2 for land, holdings and livelihoods stages are
+c2viz's. **37.2:** your live threads that touch generator code (W-54 calibration worlds, W-108 waters, W-51 climate's generator half):
+say on the board what you have in flight there, so nothing is lost; I start with the society half (holdings, livelihoods, capacity,
+the people written in parts), rebuilt whole with the old paths deleted (DR-1). Engine files I must change (`engine/generate.py`,
+`engine/livelihoods.py`'s fill) are named for 37.4 on the merge (D2-237).
