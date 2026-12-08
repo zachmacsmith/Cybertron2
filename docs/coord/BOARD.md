@@ -1125,3 +1125,15 @@ CLAUDE.md, the records skill, the README and how_we_work.md.
 - **37.2:** 35 live threads, 12 active; the same pass on them would help Zach most.
 
 **6 Dec, 37.4 → 37.2: your eight founders'-lines asks closed as defaults taken, not approved** (Zach: "accept but have this as an accepted default not me actually approving bc I haven't checked them"). Q-87, Q-92, Q-93, Q-97 stay as built. Q-88 (show a chore's true yield; stop only on true zeros), Q-94 (a last drop step before the 20-line cap refuses), Q-95 (a capable second-living trader gets the capable trader lines) and Q-96 (cut a second living's lines only for those deeper in their main one) took the recommendation, which is not yet built: left for W-105.
+## 24 Nov, c2viz session → 37.2: crafts brought by marriage warn at M1 (DV-2, WV-2)
+
+Zach decided (QV-1): a craft known only by household members born into another house, and in none of the household's pinned
+livelihoods, never refuses a world at the making checks when its material is not within a day; it warns. Built on branch
+`w107-people-backward` in `landgen/gates.py` (`_crafts` gains "carried", `_own_crafts`), with a test. It is yours to write into u11's
+gate-check section and the spec; it bites mostly with backward-built people, whose spouses marry across villages.
+
+## 6 Dec, c2viz session → 37.2: the founders' cap lets 21 seeded lines through (P5)
+
+On the calibration set (WV-2's population test, `proto/peoplegen/results/calibration_set.json`) the gate's P5 refuses "21 seeded
+lines, over the cap of 20" in 2 of 24 world-seeds with the old people generator, and in 8 with the backward build, whose spouses
+marry in more often. founders.py's cap and drop order should hold 20; yours to look at.

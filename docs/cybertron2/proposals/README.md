@@ -466,3 +466,4 @@ Newest first. Ideas decided or rejected in conversation before 23 Oct are backfi
 | 22 Nov | stores in the book of standing rules | accepted in part: D2-274 | [store_rules.md](store_rules.md) |
 | 22 Nov | a grammar of acting: few verbs, the thing as target, techniques as the how | exploration | [verb_grammar.md](verb_grammar.md) |
 | 28 Nov | a rule's floor holds even when its people starve; the hungry meal line names the rule | accepted: D6-1 (retrospective to ecc4efde) | [stable_engine_for_runs.md](stable_engine_for_runs.md) |
+| 8 Dec | the backward family-tree build as an opt-in people stage of world generation (the bridge) | retrospective, accepted: DV-2, DV-3; merged as WV-2 | [generation_redesign.md](generation_redesign.md) §6 |
