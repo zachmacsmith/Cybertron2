@@ -430,9 +430,10 @@ def customs_and_lore(world, settings, customs, lore) -> dict:
     with contextlib.redirect_stdout(io.StringIO()):
         built = World(spec)
     tags = {"a custom": "custom", "family lore": "lore"}
+    words = MEM.kept_settings(built)["words"]
     out = {"customs": 0, "lore": 0}
     for n, a in sorted(world["agents"].items()):
-        own = {x if isinstance(x, str) else x.get("text") for x in a.get("kept") or []}
+        own = {MEM.line(x if isinstance(x, str) else x.get("text"), words) for x in a.get("kept") or []}   # as the load stores them
         new = [{"text": x["text"], "source": x["source"], "fixed": bool(x.get("fixed")), "tag": tags[x["source"]]}
                for x in MEM.kept(built, n)["lines"] if x["source"] in tags and x["text"] not in own]
         if new:
