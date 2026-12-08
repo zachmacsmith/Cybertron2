@@ -60,7 +60,7 @@ so the cut can move it whole. Read `docs/cybertron2/proposals/feature_packages.m
 
 - **Separate record commits from code commits** (amends `D2-233` for multi-branch work). Decisions (`D*`), asks (`Q*`), conflicts (`C*`), threads (`W*`), `docs/cybertron2/spec/`, `docs/cybertron2/proposals/`, and `docs/coord/BOARD.md` belong on `main` immediately so every session and the Obsidian vault see the full picture.
 - **Code branches** carry code and tests only, citing item ids in commit trailers (`Thread:`, `Builds:`, `Closes:`).
-- **How records reach `main`:** sessions that can push to `main` push record-only commits directly; sessions restricted to `claude/*` branches open a records-only PR (auto-merged once `records.py check` passes). `nightly.yml` flags any branch still holding unmerged record items.
+- **How records reach `main`:** sessions that can push to `main` push record-only commits directly; sessions restricted to `claude/*` branches open a records-only PR with `python3 tools/records.py land` (auto-merged once `records.py check` passes; WB-3). `nightly.yml` flags any branch still holding unmerged record items.
 
 ## Visuals are drawn from the engine
 
