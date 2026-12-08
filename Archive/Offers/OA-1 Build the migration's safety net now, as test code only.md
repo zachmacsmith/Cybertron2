@@ -30,7 +30,6 @@ updated: "2026-12-08"
 - [[QA-27 Landing the overhaul's work|Landing the overhaul's work (QA-27)]]
 - [[W-112 Priority thread b|Priority thread b (W-112)]]
 - [[WA-1 Goods with identity|Goods with identity (WA-1)]]
-- [[WA-2 Time within a day as a spine seam|Time within a day as a spine seam (WA-2)]]
 - [[WA-7 The overhaul's build plan|The overhaul's build plan (WA-7)]]
 - [[Record-keeping to enforcement redesign from post-hoc auditability to…|Record-keeping to enforcement redesign: from post-hoc auditability to…]]
 - [[Goods with identity pieces in the kernel|Goods with identity: pieces in the kernel]]

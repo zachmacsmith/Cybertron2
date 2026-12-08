@@ -19,8 +19,6 @@
 - [[OV-18 Write the stage layers as JSON, as planned, not YAML|Write the stage layers as JSON, as planned, not YAML (OV-18)]] (open)
 - [[OV-17 Design the one capacity model to grow with the engine|Design the one capacity model to grow with the engine (OV-17)]] (open)
 - [[OV-15 Build richness with A4|Build richness with A4 (OV-15)]] (open)
-- [[OA-13 Undo the comparison's carries that are outdated|Undo the comparison's carries that are outdated (OA-13)]] (open)
-- [[OA-11 Start wave 1 of the overhaul's order|Start wave 1 of the overhaul's order (OA-11)]] (open)
 - [[OV-10 Fix the generator's cross-process nondeterminism found 8 Dec|Fix the generator's cross-process nondeterminism found 8 Dec (OV-10)]] (open)
 - [[OV-9 records tool|records tool (OV-9)]] (open)
 - [[OV-8 c2viz draw a generated world's river on its own cells and drop…|c2viz: draw a generated world's river on its own cells and drop… (OV-8)]] (open)
@@ -30,7 +28,7 @@
 - [[OA-2 Build the economy atlas as a reader|Build the economy atlas as a reader (OA-2)]] (open)
 - [[O-1 A first wiki generated from the spec as it stands, as a private page…|A first wiki generated from the spec as it stands, as a private page… (O-1)]] (open)
 
-## Closed (37)
+## Closed (39)
 - [[O-221 Rerun the Opus-heads arms on the code their worlds' 5.5 arms ran on|Rerun the Opus-heads arms on the code their worlds' 5.5 arms ran on (O-221)]]
 - [[O-220 Run all-Haiku 5.5 controls of Fallowmere|Run all-Haiku 5.5 controls of Fallowmere (O-220)]]
 - [[O-218 Publish the finished runs not yet on Hugging Face|Publish the finished runs not yet on Hugging Face (O-218)]]
@@ -43,9 +41,11 @@
 - [[O-201 Build World 0's maker|Build World 0's maker (O-201)]]
 - [[OV-16 Cut the people stage to one build|Cut the people stage to one build (OV-16)]]
 - [[OV-14 Split the built world into one layer file per stage|Split the built world into one layer file per stage (OV-14)]]
+- [[OA-13 Undo the comparison's carries that are outdated|Undo the comparison's carries that are outdated (OA-13)]]
 - [[OV-13 Rebuild the society half of the generator from the ground up|Rebuild the society half of the generator from the ground up (OV-13)]]
 - [[OA-12 Consolidate the architecture into one current text and one build plan|Consolidate the architecture into one current text and one build plan (OA-12)]]
 - [[OV-12 Open a records-only pull request from claudeeloquent-cori-2382wu to…|Open a records-only pull request from claude/eloquent-cori-2382wu to… (OV-12)]]
+- [[OA-11 Start wave 1 of the overhaul's order|Start wave 1 of the overhaul's order (OA-11)]]
 - [[OV-11 Add a cut step to the lean rebuild's plan|Add a cut step to the lean rebuild's plan (OV-11)]]
 - [[OA-10 One behaviour-fix PR for leftovers 13, 14, 15 and 18|One behaviour-fix PR for leftovers 13, 14, 15 and 18 (OA-10)]]
 - [[OA-9 Two further cuts for Zach's yes|Two further cuts for Zach's yes (OA-9)]]

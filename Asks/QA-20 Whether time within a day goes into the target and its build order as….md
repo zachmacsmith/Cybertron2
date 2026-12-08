@@ -23,7 +23,6 @@ updated: "2026-12-08"
 
 ## Mentioned by
 - [[QA-47 Whether the world's spreading systems|Whether the world's spreading systems (QA-47)]]
-- [[WA-2 Time within a day as a spine seam|Time within a day as a spine seam (WA-2)]]
 - [[The day one ordered list of phases, the act loop, and the player port|The day: one ordered list of phases, the act loop, and the player port]]
 - [[The kernel state, the chokepoint, goods, draws and the journal…|The kernel: state, the chokepoint, goods, draws and the journal…]]
 - [[The minds the experiment's instrument (signs, memory, the prompt…|The minds: the experiment's instrument (signs, memory, the prompt…]]

@@ -7,7 +7,7 @@ updated: "2026-11-20"
 
 # Rebuild the M1 engine on the designed general core (D4-34)
 
-*live · 23 Oct · spec: [[architecture - kernel|architecture/kernel]], [[architecture - minds|architecture/minds]], [[core - architecture|core/architecture]], [[world - things_in_places|world/things_in_places]]*
+*live · 23 Oct · spec: [[architecture - kernel|architecture/kernel]], [[architecture - minds|architecture/minds]], [[architecture - society|architecture/society]], [[core - architecture|core/architecture]], [[world - things_in_places|world/things_in_places]]*
 
 ## The rule
 (38.08's M1, 38.16 §5): state by place, containers as records, buildings from fittings, one chokepoint of primitives with hooks and causes, events placed, agent-facing code seeing only Here and Mind, households, claims, hosting, offers and agreements as records; M1's narrow code is replaced, not kept beside it
@@ -20,8 +20,10 @@ the M1 slice as built (38.11-38.15)
 
 
 ## Mentioned by
+- [[DA-17 Society is separate from physics|Society is separate from physics (DA-17)]]
 - [[QA-45 Whether confinement to Here and Mind is enforced by a check rather…|Whether confinement to Here and Mind is enforced by a check rather… (QA-45)]]
 - [[QA-56 Whether D4-34's 'claims, hosting, offers and agreements as records'…|Whether D4-34's 'claims, hosting, offers and agreements as records'… (QA-56)]]
+- [[CA-3 speccorearchitecture.md|spec/core/architecture.md (CA-3)]]
 - [[The kernel state, the chokepoint, goods, draws and the journal…|The kernel: state, the chokepoint, goods, draws and the journal…]]
 - [[Society a thin part between the physical world and the minds, and…|Society: a thin part between the physical world and the minds, and…]]
 - [[The engine as a small core and feature packages design specification|The engine as a small core and feature packages: design specification]]
@@ -30,6 +32,7 @@ the M1 slice as built (38.11-38.15)
 - [[Proposal things left in places, and who finds them|Proposal: things left in places, and who finds them]]
 - [[The kernel|The kernel]]
 - [[Minds what a person sees and how they reply|Minds: what a person sees and how they reply]]
+- [[Society and the engine|Society and the engine]]
 - [[The engine's architecture|The engine's architecture]]
 - [[Things in places putting down, hiding, the dead, burial|Things in places: putting down, hiding, the dead, burial]]
 - [[02zd cybertron2 as a response to cybertron 1|02zd: cybertron2 as a response to cybertron 1]]

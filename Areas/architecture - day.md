@@ -4,8 +4,9 @@
 
 > A day's plan is an order of acts with optional anchors. Sleep is a quantity; open-ended acts take a chosen duration; effort is set per act by intensity class. How the day is laid out as a timeline is open. The round itself is in spec/core/round.md (owner 37.4). These rules are grouped here by the pr
 
-## Decided (1)
+## Decided (2)
 - [[DA-7 Within a day|Within a day (DA-7)]]
+- [[DA-16 Time within the day runs on a more general scheduler with clear…|Time within the day runs on a more general scheduler with clear… (DA-16)]]
 
 ## Open here
 - [[QA-1 Whether the engine is split into six parts, each importing only the…|Whether the engine is split into six parts, each importing only the… (QA-1)]] (open)

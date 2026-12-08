@@ -22,6 +22,7 @@ grouped here by the proposed parts, which are not decided ([[QA-1 Whether the en
   anyone else.
 - [[DA-6 No abstracted societies run elsewhere in a world, for now|DA-6]]: no abstracted societies run elsewhere in a world, for now.
 - [[D2-299 Forest law, hunting rights and the woods' other institutions come…|D2-299]]: all institutions and laws grow out of the generalised households.
+- [[DA-17 Society is separate from physics|DA-17]]: Society is separate from physics: [[D4-34 Rebuild the M1 engine on the designed general core|D4-34]]'s 'households, claims, hosting, offers and agreements as records' of the physical core is outdated. Claims split into possession (physical), custom (society's shared belief) and registered claims (documents); agreements are speech and acts
 
 ## Mechanics
 
@@ -30,14 +31,18 @@ grouped here by the proposed parts, which are not decided ([[QA-1 Whether the en
 - **No coarse regions or villages run as rates** around the detailed core ([[DA-6 No abstracted societies run elsewhere in a world, for now|DA-6]]).
 - **Institutions and laws grow out of the generalised households;** forest law, hunting rights and the woods' institutions come
   later ([[D2-299 Forest law, hunting rights and the woods' other institutions come…|D2-299]]).
+- **Society is separate from physics.** Possession is physical (who holds what, where); custom is a group's shared belief, held
+  by society; a registered claim is a document. Agreements are speech and acts, not records the engine keeps and settles ([[DA-17 Society is separate from physics|DA-17]]).
 
 ## Open
 
 - spec/world/holding.md (37.4's) still says an institution's code may refuse its own members' trespass outright; [[DA-5 People enforce|DA-5]] replaces
   that clause (conflict [[CA-1 specworldholding.md|CA-1]]).
+- spec/core/architecture.md (37.4's) still lists households, claims, hosting, offers and agreements as records under [[D4-34 Rebuild the M1 engine on the designed general core|D4-34]]; [[DA-17 Society is separate from physics|DA-17]]
+  makes that outdated (conflict [[CA-3 speccorearchitecture.md|CA-3]]).
 - Whether society is its own thin part with four ports ([[QA-10 Whether society is its own thin part between the world rules and the…|QA-10]]), on hold for where the line is ([[QA-18 Where the line is for what the engine may know about a society|QA-18]]).
 - Whether a law decides only what the society part holds ([[QA-16 Whether a law decides only what the society layer holds|QA-16]]).
 - Whether institutions may define their own compositions of the society operations ([[QA-17 Whether institutions may later define their own named compositions of…|QA-17]]).
 - Where the line is for what the engine may know about a society ([[QA-18 Where the line is for what the engine may know about a society|QA-18]]).
 
-*Current as of 8 Dec 2026: [[DA-5 People enforce|DA-5]], [[DA-6 No abstracted societies run elsewhere in a world, for now|DA-6]], [[D2-299 Forest law, hunting rights and the woods' other institutions come…|D2-299]].*
+*Current as of 8 Dec 2026: [[DA-5 People enforce|DA-5]], [[DA-6 No abstracted societies run elsewhere in a world, for now|DA-6]], [[D2-299 Forest law, hunting rights and the woods' other institutions come…|D2-299]], [[DA-17 Society is separate from physics|DA-17]].*

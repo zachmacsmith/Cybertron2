@@ -57,12 +57,6 @@
 - [[Q-67 Confirm three rules the sessions follow without your own words behind…|Confirm three rules the sessions follow without your own words behind… (Q-67)]] (open)
 - [[Q-62 recordexecution.md and resume --from-last|record/execution.md and `resume --from-last` (Q-62)]] (open)
 - [[Q-56 How the weather should follow each place's climate from the generated…|How the weather should follow each place's climate from the generated… (Q-56)]] (open)
-- [[QA-56 Whether D4-34's 'claims, hosting, offers and agreements as records'…|Whether D4-34's 'claims, hosting, offers and agreements as records'… (QA-56)]] (open)
-- [[QA-55 Whether code comparing a row's own name to a literal is caught by a…|Whether code comparing a row's own name to a literal is caught by a… (QA-55)]] (open)
-- [[QA-54 Whether shelter becomes a need row in the needs table|Whether shelter becomes a need row in the needs table (QA-54)]] (open)
-- [[QA-53 Whether time runs as the critic's timeline runner|Whether time runs as the critic's timeline runner (QA-53)]] (open)
-- [[QA-52 Who writes the time-within-a-day spec the timeline waits on, named as…|Who writes the time-within-a-day spec the timeline waits on, named as… (QA-52)]] (open)
-- [[QA-51 Who builds the missing safety net for acts, before any act code moves|Who builds the missing safety net for acts, before any act code moves (QA-51)]] (open)
 - [[QA-50 37.2's other live items|37.2's other live items (QA-50)]] (open)
 - [[Q-49 Engine bugs found by the package inventory|Engine bugs found by the package inventory (Q-49)]] (open)
 - [[QA-48 What a person's unmet heat does once heat is a need of its own|What a person's unmet heat does once heat is a need of its own (QA-48)]] (open)
@@ -132,7 +126,7 @@
 - [[Q-RR3 The human player's first interface|The human player's first interface (Q-RR3)]] (open)
 - [[Q-RR5 A replay test with shuffled completion order of model calls|A replay test with shuffled completion order of model calls (Q-RR5)]] (open)
 
-## Closed (119)
+## Closed (125)
 - [[Q-247 Opus heads and Haiku households in Fallowmere andor the Scattering|Opus heads and Haiku households in Fallowmere and/or the Scattering (Q-247)]]
 - [[Q-245 Whether to fix take's matching|Whether to fix take's matching (Q-245)]]
 - [[Q-237 Whether a child raised in the other people's household is played by…|Whether a child raised in the other people's household is played by… (Q-237)]]
@@ -184,11 +178,17 @@
 - [[Q-59 One fish stock per water body|One fish stock per water body (Q-59)]]
 - [[Q-58 The calibration worlds|The calibration worlds (Q-58)]]
 - [[Q-57 Fishing, from the lake run|Fishing, from the lake run (Q-57)]]
+- [[QA-56 Whether D4-34's 'claims, hosting, offers and agreements as records'…|Whether D4-34's 'claims, hosting, offers and agreements as records'… (QA-56)]]
 - [[Q-55 The weir as built, measured|The weir as built, measured (Q-55)]]
+- [[QA-55 Whether code comparing a row's own name to a literal is caught by a…|Whether code comparing a row's own name to a literal is caught by a… (QA-55)]]
 - [[Q-54 Fresh fish meat's rate in hand|Fresh fish: meat's rate in hand (Q-54)]]
+- [[QA-54 Whether shelter becomes a need row in the needs table|Whether shelter becomes a need row in the needs table (QA-54)]]
 - [[Q-53 Merging the water work|Merging the water work (Q-53)]]
+- [[QA-53 Whether time runs as the critic's timeline runner|Whether time runs as the critic's timeline runner (QA-53)]]
 - [[Q-52 Environment systems|Environment systems (Q-52)]]
+- [[QA-52 Who writes the time-within-a-day spec the timeline waits on, named as…|Who writes the time-within-a-day spec the timeline waits on, named as… (QA-52)]]
 - [[Q-51 Brief 5 (river and water)|Brief 5 (river and water) (Q-51)]]
+- [[QA-51 Who builds the missing safety net for acts, before any act code moves|Who builds the missing safety net for acts, before any act code moves (QA-51)]]
 - [[Q-50 One grid or several|One grid or several (Q-50)]]
 - [[QA-49 Who builds the body|Who builds the body (QA-49)]]
 - [[Q-48 The engine as feature packages|The engine as feature packages (Q-48)]]

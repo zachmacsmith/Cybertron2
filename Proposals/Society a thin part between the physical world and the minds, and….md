@@ -136,6 +136,7 @@ spec/world/holding.md, spec/institutions/ (37.4's); spec/economy/agreements.md (
 
 ## History
 
+- 8 Dec 2026: accepted in part: [[DA-17 Society is separate from physics|DA-17]] (Society is separate from physics: [[D4-34 Rebuild the M1 engine on the designed general core|D4-34]]'s 'households, claims, hosting, offers a).
 - **7 Dec 2026:** explored as target.md §18 (the split), §18b (the layer in the engine), §18c (what a law may decide, against
   Cybertron 1), §18d (what the engine may know), §18e (media a growing society needs). [[DA-5 People enforce|DA-5]] decided ("People enforce."). Asks [[QA-10 Whether society is its own thin part between the world rules and the…|QA-10]],
   [[QA-15 Whether an institution's rule may make the engine refuse its own…|QA-15]] (closed by [[DA-5 People enforce|DA-5]]), [[QA-16 Whether a law decides only what the society layer holds|QA-16]] to [[QA-18 Where the line is for what the engine may know about a society|QA-18]]; [[LA-1 The media a growing society needs, as world and information features…|LA-1]] deferred; [[CA-1 specworldholding.md|CA-1]] raised.

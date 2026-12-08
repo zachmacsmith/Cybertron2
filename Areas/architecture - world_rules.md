@@ -4,7 +4,7 @@
 
 > The world rules are what the world does: acts, techniques, processes and the shared mechanisms they run on. Every act and technique is a registered row with its descriptions. A rule another system needs is a function both call. These rules are grouped here by the proposed parts, which are not decide
 
-## Decided (7)
+## Decided (8)
 - [[D2-350 Every act and every technique a person can take is registered with…|Every act and every technique a person can take is registered with… (D2-350)]]
 - [[D2-353 Everything new in the engine is built within the agreed architecture…|Everything new in the engine is built within the agreed architecture… (D2-353)]]
 - [[D2-354 The architecture is a healthy balance, not a strict one|The architecture is a healthy balance, not a strict one (D2-354)]]
@@ -12,6 +12,7 @@
 - [[DA-2 Analyses (the capacity model, the gate check) hold no physics of…|Analyses (the capacity model, the gate check) hold no physics of… (DA-2)]]
 - [[DA-5 People enforce|People enforce (DA-5)]]
 - [[DA-14 The body and a person's needs are part of the architecture overhaul…|The body and a person's needs are part of the architecture overhaul… (DA-14)]]
+- [[DA-15 Shelter is a need in the needs table|Shelter is a need in the needs table (DA-15)]]
 
 ## Open here
 - [[L-9 Disease (mortality, the sick, immunity, nursing, a healer)|Disease (mortality, the sick, immunity, nursing, a healer) (L-9)]] (open)

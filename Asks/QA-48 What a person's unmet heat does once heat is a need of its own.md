@@ -25,4 +25,5 @@ updated: "2026-12-08"
 
 ## Mentioned by
 - [[QA-54 Whether shelter becomes a need row in the needs table|Whether shelter becomes a need row in the needs table (QA-54)]]
+- [[WA-7 The overhaul's build plan|The overhaul's build plan (WA-7)]]
 - *and 2 index or audit notes*

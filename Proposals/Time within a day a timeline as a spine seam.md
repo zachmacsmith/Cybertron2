@@ -11,7 +11,7 @@ updated: "2026-12-08"
 
 
 **Status:** partly accepted: [[DA-7 Within a day|DA-7]] (8 Dec 2026): plans as an order with anchors, sleep as a quantity, chosen durations, effort by
-intensity class. The timeline itself is still in discussion ([[QA-20 Whether time within a day goes into the target and its build order as…|QA-20]], [[QA-25 Whether the timeline is always on in one engine|QA-25]]), and the per-place calendar too ([[QA-21 Whether new code reads the season and daylight through a per-place…|QA-21]]). Nothing built.
+intensity class. [[DA-16 Time within the day runs on a more general scheduler with clear…|DA-16]] (8 Dec): time within the day on a general scheduler with clear borders, the day's existing steps moved into it. Whether every act and event carries a time is still in discussion ([[QA-20 Whether time within a day goes into the target and its build order as…|QA-20]], [[QA-25 Whether the timeline is always on in one engine|QA-25]]), and the per-place calendar too ([[QA-21 Whether new code reads the season and daylight through a per-place…|QA-21]]). Nothing built.
 
 **Owner:** arch (thread [[WA-2 Time within a day as a spine seam|WA-2]], beside the architecture overhaul [[W-112 Priority thread b|W-112]] and bearing on it: the overhaul's contracts leave room for it, listed in architecture_overhaul.md). The timed-action features that would build on it are 37.2's
 with 37.4 (timed actions [[W-94 Timed actions|W-94]], benched; one system for night and dawn acts [[L-102 Acting at different times of the day, as one general system|L-102]]). The kernel and the work step are 37.4's, named
@@ -221,8 +221,8 @@ So a unit is both a time and a fixed effort. Sleep exists only as these two spec
   one-off, and the three faults above stay.
 - **A clock in minutes for every act.** This is finer than any question needs, and it would ask the minds for times they have no
   reason to give. The named parts and the 2-hour unit are the resolution the state has.
-- **A full event scheduler (a priority queue of timed events).** This is more general than the work step needs. The timeline is
-  the work step's own unit count, ordered.
+- **A full event scheduler (a priority queue of timed events).** Rejected here at first as more general than the work step needs;
+  adopted by [[DA-16 Time within the day runs on a more general scheduler with clear…|DA-16]] (8 Dec): a scheduler with clear borders, the day's existing steps moved into it as events.
 
 ## Open questions
 
@@ -240,6 +240,7 @@ timed acts of conflict/fuse_events.md and the road. Code: run.py's work step, th
 
 ## History
 
+- 8 Dec 2026: accepted in part: [[DA-16 Time within the day runs on a more general scheduler with clear…|DA-16]] (Time within the day runs on a more general scheduler with clear borders, so it c).
 - 8 Dec 2026: accepted in part: [[DA-7 Within a day|DA-7]] (Within a day: a plan is an order of acts with optional anchors (a part of the da).
 - **8 Dec 2026:** explored as target.md §22, from Zach's question: "should we switch to have times of a days and support doing
   things at certain times, with specificity only when wanted otherwise just higher level abstractions like morning, afternoon

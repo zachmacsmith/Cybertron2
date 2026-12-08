@@ -22,16 +22,19 @@ started
 - parent: [[W-112 Priority thread b|Priority thread b (W-112)]]
 - relates: [[DA-5 People enforce|People enforce (DA-5)]]
 - under it: [[CA-1 specworldholding.md|spec/world/holding.md (CA-1)]] (open)
+- under it: [[CA-3 speccorearchitecture.md|spec/core/architecture.md (CA-3)]] (open)
+- under it: [[DA-17 Society is separate from physics|Society is separate from physics (DA-17)]] (live)
 - under it: [[LA-1 The media a growing society needs, as world and information features…|The media a growing society needs, as world and information features… (LA-1)]] (open)
 - under it: [[QA-10 Whether society is its own thin part between the world rules and the…|Whether society is its own thin part between the world rules and the… (QA-10)]] (open)
 - under it: [[QA-15 Whether an institution's rule may make the engine refuse its own…|Whether an institution's rule may make the engine refuse its own… (QA-15)]] (closed)
 - under it: [[QA-16 Whether a law decides only what the society layer holds|Whether a law decides only what the society layer holds (QA-16)]] (open)
 - under it: [[QA-17 Whether institutions may later define their own named compositions of…|Whether institutions may later define their own named compositions of… (QA-17)]] (open)
 - under it: [[QA-18 Where the line is for what the engine may know about a society|Where the line is for what the engine may know about a society (QA-18)]] (open)
-- under it: [[QA-56 Whether D4-34's 'claims, hosting, offers and agreements as records'…|Whether D4-34's 'claims, hosting, offers and agreements as records'… (QA-56)]] (open)
+- under it: [[QA-56 Whether D4-34's 'claims, hosting, offers and agreements as records'…|Whether D4-34's 'claims, hosting, offers and agreements as records'… (QA-56)]] (closed)
 
 
 ## Mentioned by
+- [[DA-17 Society is separate from physics|Society is separate from physics (DA-17)]]
 - [[QA-10 Whether society is its own thin part between the world rules and the…|Whether society is its own thin part between the world rules and the… (QA-10)]]
 - [[QA-15 Whether an institution's rule may make the engine refuse its own…|Whether an institution's rule may make the engine refuse its own… (QA-15)]]
 - [[QA-16 Whether a law decides only what the society layer holds|Whether a law decides only what the society layer holds (QA-16)]]
@@ -42,5 +45,6 @@ started
 - [[W-112 Priority thread b|Priority thread b (W-112)]]
 - [[LA-1 The media a growing society needs, as world and information features…|The media a growing society needs, as world and information features… (LA-1)]]
 - [[CA-1 specworldholding.md|spec/world/holding.md (CA-1)]]
+- [[CA-3 speccorearchitecture.md|spec/core/architecture.md (CA-3)]]
 - [[Society a thin part between the physical world and the minds, and…|Society: a thin part between the physical world and the minds, and…]]
 - *and 1 index or audit notes*

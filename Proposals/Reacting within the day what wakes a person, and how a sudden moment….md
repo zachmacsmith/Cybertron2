@@ -170,8 +170,8 @@ meeting at an hour, a lookout and a choice on a hunt all need the same thing: a 
 5. Which acts divide when interrupted, and how their product is counted.
 6. Overlapping wakes beyond [[D2-82 Overlapping events, a simple rule for now|D2-82]]'s simple rule ([[Q-19 Overlapping fuse events in more depth|Q-19]], [[L-6 Overlapping fuse events in depth|L-6]]).
 7. Whether the per-message effort setting (a beta on Opus 5.5) is reachable on the CLI path, to cut a wake's thinking.
-8. Pulses and hazards (target.md draft 1's misfits) as world-event situations; and gatherings, whose events need to carry who was
-   present (target.md §21). Carried here by the overhaul's §14 (8 Dec comparison).
+8. Gatherings, whose events need to carry who was present (target.md §21). Carried here by the overhaul's §14 (8 Dec comparison).
+   Wakes run on the scheduler ([[DA-16 Time within the day runs on a more general scheduler with clear…|DA-16]]).
 
 ## Affects
 

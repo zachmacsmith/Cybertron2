@@ -1,13 +1,13 @@
 ---
 id: QA-53
 kind: ask
-state: open
+state: closed
 updated: "2026-12-08"
 ---
 
 # Whether time runs as the critic's timeline runner (QA-53)
 
-*open · arch*
+*closed, by zach · arch*
 
 ## The question
 
@@ -18,12 +18,14 @@ updated: "2026-12-08"
 
 **Default applies on:** 2026-12-15
 
+**Zach's answer:** surely we can build the time of day inside of a slightly more general system? Makje it have clear borders so we can switch if needed? ... I did just say we are moving to actons at differnet times of day so I think a soemwht more general scheduler, but just we can move the old events like waking up in the morning into it?
+
 
 ## Linked
 - parent: [[WA-2 Time within a day as a spine seam|Time within a day as a spine seam (WA-2)]]
 
 
 ## Mentioned by
-- [[WA-7 The overhaul's build plan|The overhaul's build plan (WA-7)]]
+- [[DA-16 Time within the day runs on a more general scheduler with clear…|Time within the day runs on a more general scheduler with clear… (DA-16)]]
 - [[The day one ordered list of phases, the act loop, and the player port|The day: one ordered list of phases, the act loop, and the player port]]
 - *and 2 index or audit notes*

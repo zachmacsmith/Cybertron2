@@ -1,13 +1,13 @@
 ---
 id: OA-11
 kind: offer
-state: open
+state: closed
 updated: "2026-12-08"
 ---
 
 # Start wave 1 of the overhaul's order (OA-11)
 
-*open · arch*
+*closed, by default (provisional) · arch*
 
 ## The offer
 
@@ -23,3 +23,4 @@ updated: "2026-12-08"
 
 ## Mentioned by
 - [[WA-7 The overhaul's build plan|The overhaul's build plan (WA-7)]]
+- *and 1 index or audit notes*

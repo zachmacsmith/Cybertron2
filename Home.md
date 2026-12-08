@@ -70,13 +70,13 @@
 - [[WA-1 Goods with identity|Goods with identity (WA-1)]]  
   next: proposal written (proposals/goods_with_identity.md, discussion); Zach to read it; its 6 open questions; then…
 - [[WA-2 Time within a day as a spine seam|Time within a day as a spine seam (WA-2)]]  
-  next: DA-7 decided (planning with anchors, sleep, durations, effort by class); spec asked of 37.4 and 37.2 on the…
+  next: Zach 8 Dec (QA-52): arch writes the time spec, now for the scheduler (DA-16) and DA-7; built as wave 1.2
 - [[WA-3 Reacting within the day|Reacting within the day (WA-3)]]  
   next: proposal written (proposals/within_day_wakes.md, discussion, from target.md §23, §23b); Zach: QA-22, QA-23…
 - [[WA-7 The overhaul's build plan|The overhaul's build plan (WA-7)]]  
-  next: Plan consolidated (PR 68) and compared with every earlier phase (overhaul §14, phase_comparison.md). Zach…
+  next: Zach answered 8 Dec (DA-15 shelter, DA-16 scheduler, DA-17 society; QA-51 arch builds wave 0; OA-11 wave 1…
 - [[WA-8 Building phase 0 of the overhaul's build plan|Building phase 0 of the overhaul's build plan (WA-8)]]  
-  next: Trimming done (OA-9), 8 Dec: merged PR 34 (unused worlds), 36 (unused imports and locals), 43 and 51 (copies…
+  next: Zach 8 Dec: arch builds wave 0 now (QA-51): step 0.1 the act tour first (every registered act and technique…
 - [[WA-9 Behaviour fixes for leftovers 13 to 18|Behaviour fixes for leftovers 13 to 18 (WA-9)]]  
   next: Read each, fix on one branch, state how play and prompts change, PR, merge on green (DA-12)
 - [[WA-10 A person's needs as a registry|A person's needs as a registry (WA-10)]]  
@@ -148,7 +148,10 @@
 ## Queued and paused (31)
 [[W-12 Forays trips out into the land and back, with what is found and told|W-12]] Forays: trips out into the land and back, with what is found and told, [[W-58 The runs world with a model to each household|W-58]] The runs world with a model to each household, [[W-67 Extending the wildlife economy|W-67]] Extending the wildlife economy, [[W-68 Writing 37.2's decisions into the spec (about 52 missing)|W-68]] Writing 37.2's decisions into the spec (about 52 missing), [[W-70 Verbs and livelihood archetypes, before the engine rework|W-70]] Verbs and livelihood archetypes, before the engine rework, [[W-76 The timber economy|W-76]] The timber economy, [[W-86 Households generalised into institutions and laws|W-86]] Households generalised into institutions and laws, [[W-87 Health, fatigue and illness|W-87]] Health, fatigue and illness, [[W-88 The coast and the sea|W-88]] The coast and the sea, [[W-89 Trade between villages markets, carriage, what flows where|W-89]] Trade between villages: markets, carriage, what flows where, [[W-90 Textiles and clothing|W-90]] Textiles and clothing, [[W-91 Pottery and clay crocks, ovens, daub, bricks|W-91]] Pottery and clay: crocks, ovens, daub, bricks, [[W-92 Boats, barrels and the cooper|W-92]] Boats, barrels and the cooper, [[W-93 Demography and growth|W-93]] Demography and growth, [[W-94 Timed actions|W-94]] Timed actions, [[W-95 Stone and quarrying|W-95]] Stone and quarrying, [[W-96 Space unified everywhere|W-96]] Space unified everywhere, [[W-106 Stage 5 of the wave, works|W-106]] Stage 5 of the wave, works, [[W-107 Stage 5b of the wave, the gaps closed|W-107]] Stage 5b of the wave, the gaps closed, [[W-209 Two arms on a cut-down Fallowmere|W-209]] Two arms on a cut-down Fallowmere, [[W-210 Design the first bicultural world|W-210]] Design the first bicultural world, [[W-211 Marchwater's first runs|W-211]] Marchwater's first runs, [[W-212 Narrowdale, the second bicultural world|W-212]] Narrowdale, the second bicultural world, [[W-213 Narrowdale's first arm|W-213]] Narrowdale's first arm, [[W-214 Narrowdale's swapped arm|W-214]] Narrowdale's swapped arm, [[W-215 The craft comparison's third arm|W-215]] The craft comparison's third arm, [[WA-4 The society layer and what the engine may know about a society|WA-4]] The society layer and what the engine may know about a society, [[WA-5 Levels of abstraction|WA-5]] Levels of abstraction, [[WA-6 Checks and CI for the overhaul|WA-6]] Checks and CI for the overhaul, [[WV-4 The land generator redesigned, scoped|WV-4]] The land generator redesigned, scoped, [[WV-5 An audit for over-fitting|WV-5]] An audit for over-fitting
 
-## Decided this week (30)
+## Decided this week (33)
+- [[DA-17 Society is separate from physics|Society is separate from physics (DA-17)]]
+- [[DA-16 Time within the day runs on a more general scheduler with clear…|Time within the day runs on a more general scheduler with clear… (DA-16)]]
+- [[DA-15 Shelter is a need in the needs table|Shelter is a need in the needs table (DA-15)]]
 - [[DA-14 The body and a person's needs are part of the architecture overhaul…|The body and a person's needs are part of the architecture overhaul… (DA-14)]]
 - [[DV-14 After work, a last stage, minds, writes what each person knows of the…|After work, a last stage, minds, writes what each person knows of the… (DV-14)]]
 - [[DA-13 The engine's rework is no longer postponed|The engine's rework is no longer postponed (DA-13)]]
@@ -161,9 +164,6 @@
 - [[DV-10 A4b (one layer file per stage, a runner that starts from any stage)…|A4b (one layer file per stage, a runner that starts from any stage)… (DV-10)]]
 - [[DA-9 The overhaul's code reaches main one step at a time|The overhaul's code reaches main one step at a time (DA-9)]]
 - [[DV-9 Text Zach pastes from another model|Text Zach pastes from another model (DV-9)]]
-- [[DA-8 The overhaul's build starts with phase 0 of the build plan|The overhaul's build starts with phase 0 of the build plan (DA-8)]]
-- [[DV-8 Where a world falls on abundance|Where a world falls on abundance (DV-8)]]
-- [[DA-7 Within a day|Within a day (DA-7)]]
 
 ## The world, by area
 - **agents**: [[agents - actions|actions]], [[agents - aims|aims]], [[agents - models|models]], [[agents - modifiers|modifiers]], [[agents - standing_orders|standing_orders]], [[agents - work|work]]

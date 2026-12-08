@@ -25,5 +25,4 @@ updated: "2026-12-08"
 
 ## Mentioned by
 - [[QA-44 How the 33 worlds without the wild layer|How the 33 worlds without the wild layer (QA-44)]]
-- [[WA-8 Building phase 0 of the overhaul's build plan|Building phase 0 of the overhaul's build plan (WA-8)]]
 - *and 1 index or audit notes*

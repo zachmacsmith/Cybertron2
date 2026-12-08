@@ -35,4 +35,4 @@ conversation (24 Nov: "building new things should be disciplined within these pa
 - [[Survey C people and society against the patterns (W-110)|Survey C: people and society against the patterns (W-110)]]
 - [[Survey D senses and interface, against the patterns hypothesis…|Survey D: senses and interface, against the patterns hypothesis…]]
 - [[Brief the engine's design patterns surveyed (thread W-110)|Brief: the engine's design patterns surveyed (thread W-110)]]
-- *and 1 index or audit notes*
+- *and 2 index or audit notes*

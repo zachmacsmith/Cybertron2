@@ -1,13 +1,13 @@
 ---
 id: QA-55
 kind: ask
-state: open
+state: closed
 updated: "2026-12-08"
 ---
 
 # Whether code comparing a row's own name to a literal is caught by a… (QA-55)
 
-*open · arch*
+*closed, by agent (provisional) · arch*
 
 ## The question
 
@@ -25,4 +25,4 @@ updated: "2026-12-08"
 
 ## Mentioned by
 - [[OA-13 Undo the comparison's carries that are outdated|Undo the comparison's carries that are outdated (OA-13)]]
-- *and 2 index or audit notes*
+- *and 1 index or audit notes*
