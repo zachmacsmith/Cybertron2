@@ -44,11 +44,12 @@ each new one there (`records decide --area process/how_we_work`).
 - **Before designing in an area:** read its rows in OPEN.md and WORK.md, and the code that already does it; cite both.
 - **Before ending a session:** run `python3 tools/hygiene.py`, fix what is yours, then `python3 tools/hygiene.py --record`.
 
-## The engine's later rework is kept in mind
+## The engine's rework is under way
 
-The engine's cut into feature packages is postponed, and flagged (D2-244, OPEN L-133): until it is built, every engine change
-keeps to its seams. A feature added now is written as its own unit, with its data, verbs, signs and processes listed together,
-so the cut can move it whole. Read `docs/cybertron2/proposals/feature_packages.md` §9 and §10 before a large engine change.
+The engine's rework is no longer postponed (DA-13, replacing D2-244): the architecture overhaul (W-112, session arch) is that
+rework, built in waves (`docs/cybertron2/proposals/overhaul_build_plan.md`). Read
+`docs/cybertron2/proposals/architecture_overhaul.md` before a large engine change. A feature added meanwhile is written as its
+own unit, with its data, verbs, signs and processes listed together, so the overhaul can move it whole.
 
 ## Substitute, don't layer — no default byte-identity with legacy code (DR-1)
 
