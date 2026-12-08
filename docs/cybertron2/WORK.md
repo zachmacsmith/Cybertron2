@@ -25,7 +25,6 @@ next number; 37.2 and 37.4 share the series (check before adding).
 
 | # | Work | Owner | State | Started | Last touched | Where | Done so far; what is left |
 |---|---|---|---|---|---|---|---|
-| WB-3 | **records land: record commits on a code branch reach main by a records-only pull request that merges itself (default 1, DR-2 (2)); records commit --land** | builder | queued | 8 Dec | 8 Dec | | records land built (pull request 12, merged 8 Dec) and tried for real: a record commit on claude/lucid-heisenberg-vih1kh landed by pull request 14, which merged itself in about a minute (07d8a35a, Landed-From trailer). |
 | WA-8 | **Building phase 0 of the overhaul's build plan: the safety net (0.1 reference bot runs and re-blessing, 0.1b act tour, 0.2 prompt and schema snapshots, 0.3 checkpoint property test, 0.4 CI, 0.5 counters), one short branch and pull request per step (DA-4)** | arch | active | 8 Dec | 8 Dec | | started |
 | WA-7 | **The overhaul's build plan: the design turned into phases of pull-request-sized steps, each with what it rests on (a decision or an open ask), structural or redesign under DR-1, acceptance written before the build, owner and estimate (Zach, 8 Dec: 'Can you turn the design into an actual build plan on its own branch')** | arch | active | 8 Dec | 8 Dec | | started |
 | WA-6 | **Checks and CI for the overhaul: stored bot-played replays as a safety net, CI on every push, required checks and auto-merge for code (DA-4), dev tools with a shrinking baseline (target.md §15, §16; contracts.md; its own proposal at the target's rewrite)** | arch | benched | 8 Dec | 8 Dec | | started. 8 Dec: CI, the counters and the dev tools are the critic session's (WR-1, proposals/enforcement_redesign.md, its pull request 1), at Zach's word: 'why are you designing the CI? can you not see the other session is building it??'. This thread folds under WR-1 when it reaches main; arch supplies the reference runs and snapshots (WA-8) for it to run. |
@@ -106,6 +105,7 @@ next number; 37.2 and 37.4 share the series (check before adding).
 
 | # | Work | Owner | Done |
 |---|---|---|---|
+| WB-3 | **records land: record commits on a code branch reach main by a records-only pull request that merges itself (default 1, DR-2 (2)); records commit --land** | builder | done 8 Dec: done 8 Dec: records land (pull request 12), the workflow on records scope from main (pull request 13, merged by Zach), tried for real (pull request 14 merged itself); follow-up LB-2 moved under WB-1 |
 | W-219 | **Fallowmere with each household head on Fable 5.2 and the rest on Haiku 5.5, 60 days, on c42fb8ee like the Opus-heads rerun (Zach, 29 Nov)** | bench | |
 | W-217 | **All-Haiku 5.5 controls of Fallowmere (60 days) and the Scattering (50 days) on the engine of 29 Nov, to read the Opus-heads arms against (O-220)** | bench | |
 | W-218 | **Opus-heads arms rerun on the code their worlds' 5.5 arms ran on: Fallowmere on 008566eb + seat_models (c42fb8ee), the Scattering on 00c8cb9b + seat_models (fcc3364d) (O-221)** | bench | |

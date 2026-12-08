@@ -6,7 +6,7 @@ owner: builder
 state: open
 created: "2026-12-08"
 seq: 165
-parent: ["WB-3"]
+parent: ["WB-1"]
 table: deferred
 waits: a session hitting it in practice
 ---
