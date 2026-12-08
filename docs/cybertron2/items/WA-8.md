@@ -7,7 +7,7 @@ state: active
 created: "2026-12-08"
 seq: 135
 parent: ["WA-7"]
-next: "1.2 to 1.4 merged (DA-12); 1.5 (PR 20) merges when its CI passes. Then building stops: target.md is behind the decisions (§15's five parts predate §18's society part, §21's goods in the kernel and claims and agreements redesigns, DA-7's timeline, §19's write ownership) and the build plan lost §15's split by leaning on D2-244 (asked: QA-35). Next: rewrite target.md as one current text, then the build plan from it (OA-7)."
+next: "1.5 (PR 20) merges on green CI. Then, on Zach's go (OA-6): cut the code nothing runs (coverage of the suite and the six bot worlds, 8 Dec) and the unused world files, one PR each. The architecture spec (OA-8) is written by a subagent under WA-7."
 branch: claude/phase1-old-prompt
 notes: started
 started: 8 Dec
