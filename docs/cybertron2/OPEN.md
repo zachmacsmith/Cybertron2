@@ -290,6 +290,7 @@ unanswered is neither lost nor re-asked. Written by `python3 tools/records.py ne
 | O-222 | **Write up a proposal: a seeded storytelling custom (on some evenings the old tales and the year's lessons are told by the hearth), as a two-arm experiment (custom against none) on one world, measured by how much seeded lore the run-born generation carries** | ask Zach | 2026-12-05 | bench |
 | ~~OB-2~~ | **(Closed 8 Dec: moot: pull request 2 merged whole, 8 Dec.)** **Split pull request 2: the evening-step fix and the jsonschema dependency into their own pull request, so the check changes go alone as the guard asks** | leave as one (OB-1, Zach's word) | 2026-12-11 | builder |
 | ~~OB-3~~ | **(Closed 8 Dec: built as WB-3.)** **Build records commit opening and auto-merging records-only pull requests (default 1), before main is protected** | ask Zach again | 2026-12-10 | builder |
+| OA-6 | **Trimming the codebase further: 1.5 (remove the evening, tags and beliefs-view switches; their 16 to 18 worlds freeze at a commit; locate the wild food fallback on the way), then a coverage measurement of the suite and the six bot worlds to list code nothing runs for Zach to approve (DA-8), and a list of world files nothing uses** | ask Zach | 2026-12-10 | arch |
 
 ## Flagged for later (deferred)
 
