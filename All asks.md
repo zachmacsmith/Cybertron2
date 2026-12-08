@@ -60,6 +60,7 @@
 - [[Q-49 Engine bugs found by the package inventory|Engine bugs found by the package inventory (Q-49)]] (open)
 - [[Q-47 Where the economy stops for now|Where the economy stops for now (Q-47)]] (open)
 - [[QA-47 Whether the world's spreading systems|Whether the world's spreading systems (QA-47)]] (open)
+- [[QA-46 Whether some signs may reach another place by a physical channel|Whether some signs may reach another place by a physical channel (QA-46)]] (open)
 - [[Q-45 The generation redesign|The generation redesign (Q-45)]] (open)
 - [[QA-45 Whether confinement to Here and Mind is enforced by a check rather…|Whether confinement to Here and Mind is enforced by a check rather… (QA-45)]] (open)
 - [[QA-44 How the 33 worlds without the wild layer|How the 33 worlds without the wild layer (QA-44)]] (open)
@@ -123,7 +124,7 @@
 - [[Q-RR3 The human player's first interface|The human player's first interface (Q-RR3)]] (open)
 - [[Q-RR5 A replay test with shuffled completion order of model calls|A replay test with shuffled completion order of model calls (Q-RR5)]] (open)
 
-## Closed (116)
+## Closed (115)
 - [[Q-247 Opus heads and Haiku households in Fallowmere andor the Scattering|Opus heads and Haiku households in Fallowmere and/or the Scattering (Q-247)]]
 - [[Q-245 Whether to fix take's matching|Whether to fix take's matching (Q-245)]]
 - [[Q-237 Whether a child raised in the other people's household is played by…|Whether a child raised in the other people's household is played by… (Q-237)]]
@@ -183,7 +184,6 @@
 - [[Q-50 One grid or several|One grid or several (Q-50)]]
 - [[Q-48 The engine as feature packages|The engine as feature packages (Q-48)]]
 - [[Q-46 Brief 4c as built|Brief 4c as built (Q-46)]]
-- [[QA-46 Whether some signs may reach another place by a physical channel|Whether some signs may reach another place by a physical channel (QA-46)]]
 - [[Q-44 Brief 4c before the build|Brief 4c before the build (Q-44)]]
 - [[Q-41 Brief 4b as built, and its gate|Brief 4b as built, and its gate (Q-41)]]
 - [[Q-40 Brief 4 as built, and its gate|Brief 4 as built, and its gate (Q-40)]]
