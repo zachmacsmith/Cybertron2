@@ -92,6 +92,7 @@
 - [[QA-20 Whether time within a day goes into the target and its build order as…|Whether time within a day goes into the target and its build order as… (QA-20)]] (open)
 - [[Q-19 Overlapping fuse events in more depth|Overlapping fuse events in more depth (Q-19)]] (open)
 - [[QA-19 Whether behaviour|Whether behaviour (QA-19)]] (open)
+- [[QV-19 Which of the generator's structural limits found by the two 100-world…|Which of the generator's structural limits found by the two 100-world… (QV-19)]] (open)
 - [[QA-18 Where the line is for what the engine may know about a society|Where the line is for what the engine may know about a society (QA-18)]] (open)
 - [[QA-17 Whether institutions may later define their own named compositions of…|Whether institutions may later define their own named compositions of… (QA-17)]] (open)
 - [[Q-16 Disease mortality, the units of the sick, immunity, nursing, a healer|Disease: mortality, the units of the sick, immunity, nursing, a healer (Q-16)]] (open)

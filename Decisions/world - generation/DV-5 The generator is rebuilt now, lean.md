@@ -23,6 +23,7 @@ conversation (8 Dec: "8 Dec: 'It doesn't matter that much if the worlds are byte
 ## Mentioned by
 - [[WV-7 The generator redesign's design package|The generator redesign's design package (WV-7)]]
 - [[OV-15 Build richness with A4|Build richness with A4 (OV-15)]]
+- [[OV-22 Refuse by name the two place pins the generator accepts and never…|Refuse by name the two place pins the generator accepts and never… (OV-22)]]
 - [[The satellites builders, analyses, players and readers outside the…|The satellites: builders, analyses, players and readers outside the…]]
 - [[Proposal a world as a built artefact what a world is, how it is…|Proposal: a world as a built artefact: what a world is, how it is…]]
 - [[The systems around the engine|The systems around the engine]]
@@ -30,3 +31,4 @@ conversation (8 Dec: "8 Dec: 'It doesn't matter that much if the worlds are byte
 - [[07 The build plan (short)|07: The build plan (short)]]
 - [[07 The build plan (the integration of 01 to 06)|07: The build plan (the integration of 01 to 06)]]
 - [[The two people builds, side by side (OV-20, for Q-45 and OV-16)|The two people builds, side by side (OV-20, for Q-45 and OV-16)]]
+- [[What worlds the generator can and cannot make two sweeps (WV-9, 8…|What worlds the generator can and cannot make: two sweeps (WV-9, 8…]]

@@ -51,6 +51,7 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - under it: [[QV-16 Whether knowledge|Whether knowledge (QV-16)]] (open)
 - under it: [[QV-17 Whether what each person knows of the world|Whether what each person knows of the world (QV-17)]] (closed)
 - under it: [[QV-18 How an experiment arm varies what people know of the world|How an experiment arm varies what people know of the world (QV-18)]] (closed)
+- under it: [[WV-9 A sweep of about 100 generated worlds, looked over for gaps|A sweep of about 100 generated worlds, looked over for gaps (WV-9)]] (queued)
 
 
 ## Mentioned by
@@ -70,6 +71,7 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - [[QV-17 Whether what each person knows of the world|Whether what each person knows of the world (QV-17)]]
 - [[QV-18 How an experiment arm varies what people know of the world|How an experiment arm varies what people know of the world (QV-18)]]
 - [[WV-7 The generator redesign's design package|The generator redesign's design package (WV-7)]]
+- [[WV-9 A sweep of about 100 generated worlds, looked over for gaps|A sweep of about 100 generated worlds, looked over for gaps (WV-9)]]
 - [[LV-1 Generator caching|Generator caching (LV-1)]]
 - [[LV-2 A lake or river village draws no fisher|A lake or river village draws no fisher (LV-2)]]
 - [[OV-11 Add a cut step to the lean rebuild's plan|Add a cut step to the lean rebuild's plan (OV-11)]]

@@ -22,3 +22,4 @@ Zach, 8 Dec: 'when is the knowledge seeding stage? Really isn't that it's own st
 - [[Proposal a world as a built artefact what a world is, how it is…|Proposal: a world as a built artefact: what a world is, how it is…]]
 - [[07 The build plan (short)|07: The build plan (short)]]
 - [[When and where knowledge is seeded, and whether it should be its own…|When and where knowledge is seeded, and whether it should be its own…]]
+- [[What worlds the generator can and cannot make two sweeps (WV-9, 8…|What worlds the generator can and cannot make: two sweeps (WV-9, 8…]]
