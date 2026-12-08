@@ -7,7 +7,7 @@ state: active
 created: "2026-12-08"
 seq: 130
 parent: ["WV-6"]
-next: "Critique (08) answered in 09_response_to_critique.md: 9 claims hold, 3 partly, 1 does not (ecology reads nothing holdings writes); 2 faults it missed (cache hit vs fresh build read different floats; W4-1 already built the heading fix). Waits on Zach: fold C1-C10 into 07; the go for M0-M1; the spike (C3); CR-1 with arch"
+next: "Two reviews answered in 09 (§1-4 the critic's 08; §5 a second outside review): keep the data model; cut the backward repair (all eight designed requests have forward forms), the recording views, the selector language; equality on the day-0 state; three spikes (lake with siting, living draw, capacity per village). Waits on Zach: rewrite 07 on that basis; the go for M0-M1; CR-1 with arch"
 notes: started
 started: 8 Dec
 table: in_progress

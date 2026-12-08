@@ -63,4 +63,57 @@ then changing it (07 as written), or built new beside the old generator** (no wr
 retired). The first is safer to compare and costs the wrapper. The second gets to the new behaviour sooner and leaves two
 generators side by side for some months. Recommended: decide after the spike.
 
+## 5. A second review (pasted by Zach, 8 Dec), and where it moves this answer
+
+An outside reviewer read the package and the engine-architecture branch. Its verdict: keep the world's data model (the statement,
+the built world as a content-addressed directory, the settings apart, the creation record and attempts log, 06's engine
+cleanups); cut the framework around it (the statement's selector language, the backward repair of `settle()`, the read-recording
+views, the byte-identity wrappers); spike the three hard models first.
+
+**Checked.**
+
+- Its picture of the engine names `actions.py` and `loop.py` as god-modules; neither exists (the large files are `verbs.py`
+  3,319 lines, `run.py` 1,448, `world.py` 1,180, `night.py` 838). Its grep of the design folder named two files that do not exist
+  (`04_land_and_waters.md`, `05_people_and_living.md`). So its engine claims and its verdict on W-112 ("a clear net win") are not
+  checked against the code, and I have not read `target.md` whole: no view is taken here on W-112 beyond CR-1.
+- "~90% of the benefit at 30 to 40% of the cost" is an estimate with no basis shown.
+- "Reordering broke `holdings.stores` repair (R1)" is the same claim as 08's §2.4; as §1 item 5 shows, R1 turned that request into
+  a forward read. That is evidence **for** its own recommendation (data flowing forward), not a breakage.
+
+**Where it moves this answer: the backward repair should go.** Listing every cross-stage request the three stage documents
+design gives eight edges, and each has a forward form:
+
+| Request (designed) | Forward form |
+|---|---|
+| `features` → `land.basin` (04, L-8) | the land stage plans a stated lake itself, from the statement, on the breached land (04's planner already runs there) |
+| `settlement` → `land` control point (04 §3.4 step 3) | the land stage lays control points for stated places with a stated position before siting; an unpositioned place is sited where the land already holds its musts (04's own finding: the place should follow the lake) |
+| `settlement` → `features` lake level | the same: plan the lake before siting |
+| `holdings` → `settlement` (more built ground; a `links` must) (05 §3.2) | settlement sizes built ground from the statement's households, and checks stated links itself |
+| `people` → `holdings/resize` (05, forward variant only) | none needed with the backward variant; the forward variant keeps today's second pass, recorded, until it is retired |
+| `livelihoods` → `holdings/living` (maker in reach; 05 §3.4) and `finish` → `holdings/living` (P3) | holdings checks a maker in reach when it draws the living (05 already moves most gate rules to their own stage) |
+| `ecology` → `settlement` (a water parcel) and → `features` (06 §3.7) | settlement's own check: a place stated on a body holds a parcel on it |
+
+What is left of repair is **local**: a stage adjusting its own layer against its own checks, within a bound, recorded as a repair
+event, else refusing by name. 03's protocol shrinks to that; the two bugs of §1 item 3 disappear with the machinery. A world the
+forward pipeline refuses is refused by name and recorded in the attempts log. A seed retry is allowed only as an explicit,
+counted choice whose acceptance rate the report states (03's `keep_if`, `set_aside`), never as the default. That keeps DV-4: each
+failure is recorded with its cause.
+
+**Typed stage inputs in place of recording views: agreed.** A stage takes the layers it reads as typed records. The cache keys by
+layer, which is the grain a typed input gives. Field-level "never read" findings (orphans) become one test, not production
+machinery. The statement keeps a strict schema; that catches the silent drops, which were the original fault.
+
+**The statement language: agreed in part.** The selector language goes, and the grammar shrinks to flat parameters, the place
+words in use, features as outcomes, and overrides by id. Python may **write** statements: a recipe with loops and helpers that emits
+a resolved statement, stored with the recipe's hash. Python never **edits a built world**. That edit, made after the checks, is
+what broke the trap worlds (Q-100), and it is the line between this and the scripts of today.
+
+**Spike the hard models first: agreed.** The lake has had its spike (04, `proto/lake/`); capacity per village and the living
+draw have not.
+
+**What this does to 07:** M2 and M3 become much smaller. There is no general repair router; stages take typed inputs; the
+selector language is gone; equality is tested on the day-0 state (C2). The spike of C3 becomes three spikes: lake with siting,
+the living draw on held-out seeds, and capacity per village under a second. 07 is to be rewritten after Zach's answer, not
+patched.
+
 *Current as of 8 Dec 2026.*
