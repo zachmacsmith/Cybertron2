@@ -7,7 +7,7 @@ state: active
 created: "2026-12-08"
 seq: 131
 parent: ["WV-6"]
-next: "step 5: the engine reads the built world (World from a built world plus run settings; the land read-only outside w.s; day-0 spin-up and fish moved into the generator; 37.4 named on the merge). Also open: the three spikes await Zach's go"
+next: "Steps 1-4 were groundwork only (no stage rebuilt; Zach 8 Dec asked why). Offered: rewrite 07 with the stage rebuilds as the main body (places: features and siting together; then people, one pass, backward if Zach chooses; then one capacity model), each judged by range reports against today's worlds; awaiting Zach's go"
 notes: started
 started: 8 Dec
 table: in_progress
