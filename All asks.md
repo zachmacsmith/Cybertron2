@@ -63,6 +63,7 @@
 - [[QA-46 Whether some signs may reach another place by a physical channel|Whether some signs may reach another place by a physical channel (QA-46)]] (open)
 - [[Q-45 The generation redesign|The generation redesign (Q-45)]] (open)
 - [[QA-45 Whether confinement to Here and Mind is enforced by a check rather…|Whether confinement to Here and Mind is enforced by a check rather… (QA-45)]] (open)
+- [[QA-44 How the 33 worlds without the wild layer|How the 33 worlds without the wild layer (QA-44)]] (open)
 - [[Q-43 Fixes before a second peoples run|Fixes before a second peoples run (Q-43)]] (open)
 - [[QA-43 Whether every per-unit state becomes explicit pieces|Whether every per-unit state becomes explicit pieces (QA-43)]] (open)
 - [[Q-42 The peoples benchmark's design before any run|The peoples benchmark's design before any run (Q-42)]] (open)

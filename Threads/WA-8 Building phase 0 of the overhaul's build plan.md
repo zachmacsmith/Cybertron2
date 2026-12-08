@@ -30,6 +30,7 @@ started
 - under it: [[QA-32 Whether to rebuild the people of the peoples world w4 and the…|Whether to rebuild the people of the peoples world w4 and the… (QA-32)]] (open)
 - under it: [[QA-33 Whether simple crafts should start lower now every world learns by…|Whether simple crafts should start lower now every world learns by… (QA-33)]] (open)
 - under it: [[QA-34 Whether phase PRs still wait for Zach's look|Whether phase PRs still wait for Zach's look (QA-34)]] (closed)
+- under it: [[QA-44 How the 33 worlds without the wild layer|How the 33 worlds without the wild layer (QA-44)]] (open)
 
 
 ## Mentioned by
@@ -41,6 +42,7 @@ started
 - [[QA-32 Whether to rebuild the people of the peoples world w4 and the…|Whether to rebuild the people of the peoples world w4 and the… (QA-32)]]
 - [[QA-33 Whether simple crafts should start lower now every world learns by…|Whether simple crafts should start lower now every world learns by… (QA-33)]]
 - [[QA-34 Whether phase PRs still wait for Zach's look|Whether phase PRs still wait for Zach's look (QA-34)]]
+- [[QA-44 How the 33 worlds without the wild layer|How the 33 worlds without the wild layer (QA-44)]]
 - [[WA-6 Checks and CI for the overhaul|Checks and CI for the overhaul (WA-6)]]
 - [[WB-2 The replay safety net|The replay safety net (WB-2)]]
 - [[OA-6 Trimming the codebase further|Trimming the codebase further (OA-6)]]
