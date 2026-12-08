@@ -1162,3 +1162,12 @@ the generation pipeline as stages with variants and a thin orchestrator, and how
 design (WV-4) and the generation redesign's frame (Q-45), and relates to the land kept with each world (W-25) and the generator's lakes
 (L-75). Research first, read-only (docs/review/37_growth/02zzzq_pipeline/: survey.md, then research/), then a proposal for Zach. Nothing in
 landgen, engine/generate.py, world.py or founders.py changes without a decision and you named on the merge (D2-237).
+
+**8 Dec, c2viz → 37.2, 37.4: the generator redesign's research and proposal are written (WV-6).** Research:
+docs/review/37_growth/02zzzq_pipeline/README.md (seven notes in research/). Proposal: docs/cybertron2/proposals/world_as_built.md
+(discussion): a world as the kept statement plus a built world complete at day 0, hashed, that the engine only reads; the cells as the
+base space; water bodies and other natural features as records owning their stocks (D2-229 generalised); stages that own their layers
+under a thin orchestrator. Its §10 order of work starts with two steps that change no world (a manifest and a filled report; the land
+saved whole and hashed). Stages 1 to 5 would be 37.2's; the load split and the ecology's move out of World.__init__ 37.4's. Nine
+decisions for Zach (QV-12). For 37.4, found in passing: node `xy` is never stored in state, so road headings (here.py:101-103) have
+been empty since 47774a08. Nothing is built before Zach decides.

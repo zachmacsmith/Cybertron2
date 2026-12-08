@@ -172,6 +172,34 @@ From all seven notes, in order of weight:
 5. Turn every **patch script into a statement or an override** applied at the owning stage before its checks; record seed tries.
 6. Give the world file a **format version and ordered migrations**, and one set of **definitions** read by generator and engine.
 
+## 5a. Details in the notes that a summary drops
+
+After reading all seven notes in full (not their summaries), these carry weight in the design and are easy to lose:
+
+- **Rebuilding is already not reproduction.** Regenerating Eelmouth at its own commit gives different land (research 02 §3.3), while
+  `.gitignore` says "the fine land is remade exactly from the seed". The seed is not a record of the world today.
+- **The trap case cuts both ways** (research 03 Fable §6.1). The water worlds froze who held which traps and broke silently when
+  trapping came to need wicker traps; Eelmouth, built from livelihood rows (intent), carried the change. So the design keeps both
+  intent and its frozen consequences, with a rule for which wins: rebuild from intent (proposal P6).
+- **Static land rides in every checkpoint.** The land summary sits in `World.s` and is checkpointed 8 times a day; `set_wild`
+  journals whole-state blobs (101 KB of 131 KB of changes in a two-day run: research 02 §2.3).
+- **Bases and variants drift.** Nine base spec files cannot be built (no agents), and a variant's world changes when its base is
+  remade, with nothing recording which base it was built from (research 01).
+- **Three covers exist, one is saved.** The natural cover, the cover cleared by settled age, and the parcel cover; 102 of 131 parcel
+  cells differ between them (research 01 §3). A later reader cannot tell what was cleared.
+- **Hand worlds get invented geometry.** With no land, the climate places nodes by multidimensional scaling of road days
+  (`climate.py:67-104`): positions no one stated, used as if they were facts.
+- **`warn_only: [capacity]` in 31 spec files.** The capacity check is waived by default in most worlds; the report then says
+  "required" for checks that were never run as required (`write.py:456`).
+- **The ecology cannot see a clearing** (inferred, not run). Its model is cached from the static `wild.land` at load, so a wood
+  cleared in a run never reaches habitat.
+- **Ids from later stages.** The people were once keyed by a place name chosen by a later stage (W-53); parcel ids are group indices.
+- **Promises without a mechanism.** D2-314 said old worlds keep the 38 techniques; nothing in the file or the loader records which
+  set a world was made under.
+- **Other generators' two ways of history:** Crusader Kings applies dated history to a static base; Caves of Qud draws events first
+  and builds the world to fit. This is Q-45's decision 4 in another form.
+- **generator.md §6 already asks** for places that cover all the land, derived on demand; it was not built.
+
 ## 6. Open questions the research could not answer
 
 1. Which runs Zach meant by "the land wasn't being used".
