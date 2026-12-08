@@ -104,17 +104,15 @@ def schema_for(here, mind) -> dict:
     s["properties"]["offers"]["items"]["properties"]["for"]["enum"] = ["my household"] + holds
     s["properties"]["attend"]["enum"] = people + buildings + parcels + herds + ["the sky", "the place in general", "the village"]
     s["properties"]["look_up"]["items"]["enum"] = techs
-    if here.setting("tags"):                                                    # tags and names are free text (D4-68)
-        a["as"] = {"type": "string"}
-        for k in ("thing", "from"):
-            a[k].pop("enum", None)
-        s["properties"]["attend"].pop("enum", None)
+    a["as"] = {"type": "string"}                                                # tags and names are free text (D4-68)
+    for k in ("thing", "from"):
+        a[k].pop("enum", None)
+    s["properties"]["attend"].pop("enum", None)
     s["properties"]["fallback"] = copy.deepcopy(s["properties"]["actions"])    # units left over: what one does with them
     over = int((here.p.get("labour") or {}).get("over_units", 0) or 0)
     if over:                                                                   # pushing on past the day's units (Q-2, D4-103)
         s["properties"]["overwork"] = {"type": "integer", "enum": list(range(over + 1))}
-    if here.setting("evening"):
-        a["when"] = {"type": "string", "enum": ["morning", "nightfall"]}
+    a["when"] = {"type": "string", "enum": ["morning", "nightfall"]}
     for k in ("do", "what"):                                                   # u9 §1.3: "do" free (a craft or an act, the shapes
         a[k].pop("enum", None)                                                 # resolve it); on trouble in the alphabet's order; rule
     s["properties"]["look_up"]["items"].pop("enum", None)                      # a free act; look_up back in the reply (W-109)
@@ -195,11 +193,6 @@ def craft_bits(tech) -> list:
     if t.get("manual"):                                                        # how it is done, for those who know it (brief 5 §6)
         bits.append(t["manual"])
     return bits
-
-
-def evening(w) -> bool:
-    """The day with an evening at the hearth (D4-65 to D4-67): a world turns it on with `evening: true`."""
-    return bool((w.spec or {}).get("evening"))
 
 
 REPLY_LINES = """Reply with JSON:
@@ -565,8 +558,7 @@ def turn_prompt(here, mind, opening=True) -> str:
         L.append("## What happened yesterday\n" + "\n".join(rec))
     y = saw_lines(mind)
     if here.day > 0:
-        L.append(("## Since last evening\n" + ("\n".join(y) if y else "A quiet night: nothing new stood out.")) if here.setting("evening")
-                 else ("## What you saw yesterday\n" + ("\n".join(y) if y else "A quiet day: nothing stood out.")))
+        L.append("## Since last evening\n" + ("\n".join(y) if y else "A quiet night: nothing new stood out."))
     if t["dawn"]:
         L.append("## This morning\n" + "\n".join(f"- {x}" for x in t["dawn"]))
     wl = written_lines(here, mind)

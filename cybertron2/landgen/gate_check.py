@@ -148,8 +148,6 @@ def people_checks(world: dict) -> list:
         _f(out, "P18", "warn", f"the village rule: {len(held)} livelihoods hold capital; {len(villages)} village(s) in the world, so a need "
                                "from outside has no village in reach to meet it")
     # P21 (D2-286): the old prompt reachable
-    if (world.get("view") or "") != "beliefs":
-        _f(out, "P21", "refuse", "the world has no beliefs view: the old turn prompt is reachable")
     from cybertron2.engine import knowledge as KN
     if hasattr(KN, "options"):
         _f(out, "P21", "refuse", "the options list is in the code (knowledge.options)")

@@ -15,10 +15,6 @@ import re
 TAG = re.compile(r"\b([HT])(\d{1,4})\b", re.I)
 
 
-def on(w) -> bool:
-    return bool((w.spec or {}).get("tags"))
-
-
 def give(w, kind: str) -> str:
     """The next tag of a kind ("H" or "T"), counted in the world's state."""
     t = w.s.setdefault("tag_seq", {})
@@ -37,8 +33,6 @@ def strip(name: str) -> str:
 
 def herds_at_start(w) -> None:
     """Tags for the herds a world starts with, in a fixed order; each herd's name carries its tag."""
-    if not on(w):
-        return
     for hid in sorted(w.s["herds"]):
         h = w.s["herds"][hid]
         if h.get("tag"):
@@ -50,8 +44,6 @@ def herds_at_start(w) -> None:
 
 def new_herd(w, hid: str) -> None:
     """A herd that has just come to be (split off, driven apart, an ox led away): its own tag and its name with it."""
-    if not on(w):
-        return
     h = w.s["herds"][hid]
     h["tag"] = give(w, "H")
     h["name"] = label(strip(h["name"]), h["tag"])
@@ -60,13 +52,12 @@ def new_herd(w, hid: str) -> None:
 def renamed_herd(w, hid: str) -> None:
     """After a herd's name is set anew (an ox led away), put its tag back on it."""
     h = w.s["herds"][hid]
-    if on(w) and h.get("tag") and not str(h["name"]).endswith(f"({h['tag']})"):
+    if h.get("tag") and not str(h["name"]).endswith(f"({h['tag']})"):
         h["name"] = label(strip(h["name"]), h["tag"])
 
 
 def new_thing(w, cid: str) -> None:
-    if on(w):
-        w.s["containers"][cid]["tag"] = give(w, "T")
+    w.s["containers"][cid]["tag"] = give(w, "T")
 
 
 def tag_in(text) -> str | None:
@@ -110,7 +101,7 @@ def resolve(w, person, text) -> str | None:
 
 def render(w, person, text: str) -> str:
     """A message as this person reads it: the names they know beside the tags."""
-    if not on(w) or not text:
+    if not text:
         return text
     names = names_of(w, person)
     if not names:

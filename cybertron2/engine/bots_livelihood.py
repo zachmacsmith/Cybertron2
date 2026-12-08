@@ -443,7 +443,7 @@ def _lifts(day, who) -> list:
     """The takes that lift a person's catch this morning: one for each set thing and food item in it, named by its tag where the
     world has tags (so it is that thing, not a neighbour's at the same place); a weir's traps by the first of the household who
     knows them. [(act, item, qty)]."""
-    from cybertron2.engine import gear as GE, tags as TG, things as TH
+    from cybertron2.engine import gear as GE, things as TH
     out = []
     before = day.members[:day.members.index(who)] if who in day.members else []
     for cid, c in known_sets(day, who):
@@ -456,13 +456,13 @@ def _lifts(day, who) -> list:
             q = sum(float(x) for i, x in c["goods"].items() if i in EDIBLE)
             fresh = sp.get("state") == "spent" and int(sp.get("tended", -1)) < int(sp.get("sprung", -1) or -1)
             if q > 1e-6 or fresh or any(not GE.sound(x) for x in GE.laid_pieces(c, "wicker trap")):
-                act = {"do": "tend", "thing": c["tag"]} if TG.on(day.w) and c.get("tag") else \
+                act = {"do": "tend", "thing": c["tag"]} if c.get("tag") else \
                     {"do": "tend", "what": "wicker traps", "at": day.pname(c["parcel"])}
                 out.append((act, "fish", q))
             continue
         for item, q in sorted(c["goods"].items()):
             if float(q) > 1e-6 and item in EDIBLE:
-                src = c["tag"] if TG.on(day.w) and c.get("tag") else f"the traps at {day.pname(c['parcel'])}"
+                src = c["tag"] if c.get("tag") else f"the traps at {day.pname(c['parcel'])}"
                 out.append(({"do": "take", "item": item, "from": src}, item, float(q)))
     return out
 

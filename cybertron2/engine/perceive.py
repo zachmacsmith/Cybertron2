@@ -717,7 +717,7 @@ def resolve_target(here, x):
     if hid and s:
         return f"herd:{hid}", here.herds()[hid]["name"]
     from cybertron2.engine import tags as TG                                    # a thing one knows of here, by its tag (D4-68)
-    cid = TG.thing_by_tag(here._w, s.split()[-1].strip("()")) if here.setting("tags") else None
+    cid = TG.thing_by_tag(here._w, s.split()[-1].strip("()"))
     if cid and here.tagged_here(s.split()[-1].strip("()")):
         return f"thing:{cid}", f"what lies there ({here._w.s['containers'][cid].get('tag')})"
     found = named_in(here, low)                                                 # a name inside the sentence (D2-346)

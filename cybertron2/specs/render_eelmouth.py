@@ -29,7 +29,7 @@ def render(spec_path) -> dict:
     w.s["today"] = R.blank_today()
     R.dawn(w)
     PC.dawn(w)
-    turn = VW.turn if VW.on(w) else PR.turn_prompt
+    turn = VW.turn
     out = {}
     for n in w.agents_acting():
         out[n] = {"model": w.s["people"][n].get("model"), "system": PR.system_prompt(Here(w, n), Mind(w, n)),

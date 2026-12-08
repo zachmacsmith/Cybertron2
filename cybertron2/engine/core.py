@@ -48,15 +48,12 @@ MEMORY_APPEND = "what you want to remember of them"                 # steering �
 
 
 def core_lines(spec) -> list:
-    """The twelve lines with their world variants (u9 §1.2): no evening, no children, no households, a view other than beliefs."""
+    """The twelve lines with their world variants (u9 §1.2): no children, no households."""
     spec = spec or {}
     lines = list(CORE)
-    if spec.get("evening"):
-        lines[0] += EVENING_CLAUSE
+    lines[0] += EVENING_CLAUSE
     if not ((spec.get("children") or {}).get("on") if isinstance(spec.get("children"), dict) else spec.get("children")):
         lines[4] = CHILDREN_OFF
-    if (spec.get("view") or "") != "beliefs":
-        lines[9] = lines[9].replace(VIEW_CLAUSE, "")
     if spec.get("households") is False:
         lines[6] = None
     return [x for x in lines if x]
