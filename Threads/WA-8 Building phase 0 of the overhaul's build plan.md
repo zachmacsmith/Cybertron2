@@ -22,6 +22,7 @@ started
 - parent: [[WA-7 The overhaul's build plan|The overhaul's build plan (WA-7)]]
 - under it: [[DA-9 The overhaul's code reaches main one step at a time|The overhaul's code reaches main one step at a time (DA-9)]] (live)
 - under it: [[DA-10 The peoples world w4 and the multi-model runs world move to the core…|The peoples world w4 and the multi-model runs world move to the core… (DA-10)]] (live)
+- under it: [[OA-6 Trimming the codebase further|Trimming the codebase further (OA-6)]] (open)
 - under it: [[QA-30 How the overhaul's code reaches main|How the overhaul's code reaches main (QA-30)]] (closed)
 - under it: [[QA-31 The old prompt and the old learning path|The old prompt and the old learning path (QA-31)]] (closed)
 - under it: [[QA-32 Whether to rebuild the people of the peoples world w4 and the…|Whether to rebuild the people of the peoples world w4 and the… (QA-32)]] (open)
@@ -37,3 +38,4 @@ started
 - [[QA-33 Whether simple crafts should start lower now every world learns by…|Whether simple crafts should start lower now every world learns by… (QA-33)]]
 - [[WA-6 Checks and CI for the overhaul|Checks and CI for the overhaul (WA-6)]]
 - [[WB-2 The replay safety net|The replay safety net (WB-2)]]
+- [[OA-6 Trimming the codebase further|Trimming the codebase further (OA-6)]]
