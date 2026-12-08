@@ -30,6 +30,7 @@ started
 - [[LA-2 Gear's wear is lost at death|Gear's wear is lost at death (LA-2)]]
 - [[LB-1 Eelmouth's weir writes three building fields the declared world shape…|Eelmouth's weir writes three building fields the declared world shape… (LB-1)]]
 - [[OA-4 Design goods with identity|Design goods with identity (OA-4)]]
+- [[OA-7 Revise the overhaul's build plan|Revise the overhaul's build plan (OA-7)]]
 - [[Record-keeping to enforcement redesign from post-hoc auditability to…|Record-keeping to enforcement redesign: from post-hoc auditability to…]]
 - [[Goods with identity pieces in the kernel|Goods with identity: pieces in the kernel]]
 - [[Proposal the overhaul's build plan|Proposal: the overhaul's build plan]]

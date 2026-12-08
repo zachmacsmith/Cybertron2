@@ -9,7 +9,7 @@ updated: "2026-12-08"
 
 *active · c2viz · touched 8 Dec (today)*
 
-> **Next:** Records on main by PR #21 ([[DR-2 Shared records and decisions live on main, never stranded on feature…|DR-2]]); finishing A4b (test, docs, CLI end to end), then one code PR for B1-B4, A1-A3b and A4b (Zach, 8 Dec: records now, code PR after)
+> **Next:** Code PR #25 open (B1-B4, A1-A3b, A4b, c2viz map), merges once Zach has looked ([[DA-12 The overhaul's code reaches main one step at a time|DA-12]]); records on main (#21, #23). Then A4: one capacity module behind an interface, needs as one system ([[DV-10 A4b (one layer file per stage, a runner that starts from any stage)…|DV-10]], [[OV-17 Design the one capacity model to grow with the engine|OV-17]])
 
 ## What it is
 The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): determinism, the built world as a directory with its creation record and attempts log, the validated statement, then forward stages

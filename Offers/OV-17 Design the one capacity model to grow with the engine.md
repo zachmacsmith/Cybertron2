@@ -18,4 +18,5 @@ Offered 8 Dec after Zach: 'the capacity model is quite a big thing that would ne
 
 
 ## Mentioned by
+- [[WV-8 The lean generator rebuild, built|The lean generator rebuild, built (WV-8)]]
 - [[07 The build plan (short)|07: The build plan (short)]]

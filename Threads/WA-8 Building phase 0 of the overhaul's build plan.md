@@ -9,7 +9,7 @@ updated: "2026-12-08"
 
 *active · arch · touched 8 Dec (today)*
 
-> **Next:** 1.2 to 1.4 merged ([[DA-12 The overhaul's code reaches main one step at a time|DA-12]]); 1.5 (PR 20) merges when its CI passes. Then building stops: target.md is behind the decisions (§15's five parts predate §18's society part, §21's goods in the kernel and claims and agreements redesigns, [[DA-7 Within a day|DA-7]]'s timeline, §19's write ownership) and the build plan lost §15's split by leaning on [[D2-244 The engine's reworking into feature packages|D2-244]] (asked: [[QA-35 Whether the architecture overhaul Zach opened on 24 Nov|QA-35]]). Next: rewrite target.md as one current text, then the build plan from it (OA-7).
+> **Next:** 1.2 to 1.4 merged ([[DA-12 The overhaul's code reaches main one step at a time|DA-12]]); 1.5 (PR 20) merges when its CI passes. Then building stops: target.md is behind the decisions (§15's five parts predate §18's society part, §21's goods in the kernel and claims and agreements redesigns, [[DA-7 Within a day|DA-7]]'s timeline, §19's write ownership) and the build plan lost §15's split by leaning on [[D2-244 The engine's reworking into feature packages|D2-244]] (asked: [[QA-35 Whether the architecture overhaul Zach opened on 24 Nov|QA-35]]). Next: rewrite target.md as one current text, then the build plan from it ([[OA-7 Revise the overhaul's build plan|OA-7]]).
 
 ## What it is
 Building phase 0 of the overhaul's build plan: the safety net (0.1 reference bot runs and re-blessing, 0.1b act tour, 0.2 prompt and schema snapshots, 0.3 checkpoint property test, 0.4 CI, 0.5 counters), one short branch and pull request per step ([[DA-4 Code (cybertron2, c2viz, tests, tools, pyproject.toml) lands on…|DA-4]])

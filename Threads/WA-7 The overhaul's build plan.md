@@ -24,6 +24,7 @@ started
 - relates: [[OA-3 Make DA-4 enforceable|Make DA-4 enforceable (OA-3)]]
 - under it: [[DA-8 The overhaul's build starts with phase 0 of the build plan|The overhaul's build starts with phase 0 of the build plan (DA-8)]] (live)
 - under it: [[OA-5 Add cutting code to the build plan as a stated aim, not a line-count…|Add cutting code to the build plan as a stated aim, not a line-count… (OA-5)]] (closed)
+- under it: [[OA-7 Revise the overhaul's build plan|Revise the overhaul's build plan (OA-7)]] (open)
 - under it: [[QA-35 Whether the architecture overhaul Zach opened on 24 Nov|Whether the architecture overhaul Zach opened on 24 Nov (QA-35)]] (open)
 - under it: [[WA-8 Building phase 0 of the overhaul's build plan|Building phase 0 of the overhaul's build plan (WA-8)]] (active)
 
@@ -33,4 +34,5 @@ started
 - [[QA-35 Whether the architecture overhaul Zach opened on 24 Nov|Whether the architecture overhaul Zach opened on 24 Nov (QA-35)]]
 - [[WA-8 Building phase 0 of the overhaul's build plan|Building phase 0 of the overhaul's build plan (WA-8)]]
 - [[OA-5 Add cutting code to the build plan as a stated aim, not a line-count…|Add cutting code to the build plan as a stated aim, not a line-count… (OA-5)]]
+- [[OA-7 Revise the overhaul's build plan|Revise the overhaul's build plan (OA-7)]]
 - [[Proposal the overhaul's build plan|Proposal: the overhaul's build plan]]

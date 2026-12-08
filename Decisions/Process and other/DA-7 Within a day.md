@@ -25,5 +25,6 @@ conversation (8 Dec: "Yes"), answering [[QA-26 Whether acts are planned as an or
 - [[QA-26 Whether acts are planned as an order with optional anchors|Whether acts are planned as an order with optional anchors (QA-26)]]
 - [[WA-2 Time within a day as a spine seam|Time within a day as a spine seam (WA-2)]]
 - [[WA-8 Building phase 0 of the overhaul's build plan|Building phase 0 of the overhaul's build plan (WA-8)]]
+- [[OA-7 Revise the overhaul's build plan|Revise the overhaul's build plan (OA-7)]]
 - [[Proposal the overhaul's build plan|Proposal: the overhaul's build plan]]
 - [[Time within a day a timeline as a spine seam|Time within a day: a timeline as a spine seam]]
