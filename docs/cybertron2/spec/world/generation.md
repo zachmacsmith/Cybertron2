@@ -12,6 +12,7 @@ terrain, then settlement. Every layer can be set by hand instead.
 - D2-208: the world keeps the land it runs on: the generated land at its full grain (the cells and every field made of them)
   goes with the world, into each run's record and its publication; the engine loads it, keeps the run's changes to it on top, and
   a run is reproduced from what it kept, never by regenerating.
+- DV-5: The generator is rebuilt now, lean: the same statement gives the same world in any process; a generated world is kept as a directory (manifest with hashes and provenance, the statement, the land whole, the report, a creation record, and an attempts log of every seed tried and why it was kept or refused); the statement is validated and unknown keys refused; stages run forward. New worlds are judged by their checks, range reports across seeds and reading them, not by byte-identity with the old generator's worlds; old runs keep the worlds they ran on.
 
 ## Mechanics
 
@@ -39,4 +40,4 @@ in.
 - **Roads pinned** (`roads:` a list of pairs): only those roads are built; a long one still gets its stopping places.
 - **`warn_only`** takes a check off the required list.
 
-*Current as of 13 Nov 2026: D4-22, D2-208, D4-118.*
+*Current as of 8 Dec 2026: D4-22, D2-208, D4-118, DV-5.*
