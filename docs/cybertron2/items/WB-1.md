@@ -7,7 +7,7 @@ state: active
 created: "2026-12-08"
 seq: 130
 parent: ["WR-1"]
-next: "read the first CI run (47993434621): times of the checks and tests jobs on GitHub's 4-core runners, anything that fails there and not here; then WR-1's second piece (bots that play the fixture worlds, stored replays with outcome rules, prompt snapshots) as its own thread"
+next: hold pushes until CI run 47995003996 finishes (a push cancels it); read its 25 slowest tests; mark the long ones slow so each PR runs the quick set (default 4), and run the full suite nightly
 notes: "built 8 Dec: evening step fix (d682aa8c); report-only CI and the check type (e690af3a); LB-1 recorded; pushed to claude/lucid-heisenberg-vih1kh, not merged (code reaches main through a pull request, DA-4: Zach's go needed)"
 started: 8 Dec
 table: in_progress
