@@ -18,7 +18,8 @@ from __future__ import annotations
 
 # ---------------------------------------------------------------------------------------------------------------------- data
 # The goods by what they meet (u5 §3; wave1 §2.3, est.)
-DRY = ("grain", "rye", "oats", "beans", "meal", "flour", "salt", "bread")                    # floor damp x2, x1.5 in sacks or baskets
+GRAINS = ("grain", "rye", "beans")                                                          # a granary's goods; "grain" in a book
+DRY = GRAINS + ("meal", "flour", "salt", "bread")                                 # floor damp x2, x1.5 in sacks or baskets
 CURED = ("dried fish", "dried meat", "smoked fish", "smoked meat", "hard-cured fish", "hard-cured meat")   # floor damp x3, x1.5 baskets
 SALTED = ("salt fish", "salt meat")                                                          # out of brine x1.5
 FLIES = ("fish", "meat", "smoking fish", "smoking meat", "drying fish", "drying meat", "cheese")   # flies in the warm season x1.5
@@ -34,7 +35,7 @@ PENALTY = {"floor damp": {"dry": 2.0, "cured": 3.0}, "flies": 1.5, "brine": 1.5,
 # it takes (`suits`: None any), what it removes (`removes`) and adds (`adds`), its vermin factor (`vermin`). The loose floor of a
 # ground-floor room and of an upper storey are spaces of their own; the door pile is outside (wild._left_out, at 1.5).
 SPACES = {
-    "granary": {"holds": 400, "by": "space", "suits": ("grain", "rye", "beans", "oats"), "removes": ("floor damp",), "vermin": 0.6,
+    "granary": {"holds": 400, "by": "space", "suits": GRAINS, "removes": ("floor damp",), "vermin": 0.6,
                 "words": "on the granary floor"},
     "cellar": {"holds": 30, "by": "footprint", "suits": None, "removes": ("warm", "frost"), "adds": ("cellar damp",), "vermin": 1.0,
                "words": "in the cellar"},

@@ -248,6 +248,14 @@ def decide(w, name, text, opening, system, backend, conv, talk=None, schema=None
                        "sent": ctx["text"], "opening": ctx["text"] is opening, "key": key}
 
 
+def memory_text(w, n, results, nights, span) -> str:
+    """The memory request (D4-61: one memory rewritten, or appended for weak models) and the question of what is kept for good
+    (D4-64), without the closing line: at the night it is asked alone, at the evening it is folded into the evening's ask."""
+    t = (MEM.request(w, n, Mind(w, n), results, nights, span) if MEM.rewriting(w, n)
+         else PR.memory_prompt(Mind(w, n), results, nights, span))
+    return t.replace(" Reply with JSON only.", "") + "\n\n" + MEM.kept_request(w, n)
+
+
 def _parallel(fn, jobs: dict, workers, tally=None) -> tuple[dict, dict, dict]:
     replies, meta, errors, waiting = {}, {}, {}, []
     with cf.ThreadPoolExecutor(max_workers=workers) as ex:
@@ -525,9 +533,7 @@ def evening_step(w, names, results, budget, used, talk_log, openings, systems, b
     spans, mem_texts = {}, {}
     for n in fold:
         spans[n] = f"{PC._day(w, conv.c[n]['day0'] if n in conv.c else w.d)} to {PC._day(w, w.d)}"
-        t = (MEM.request(w, n, Mind(w, n), results[n], [], spans[n]) if MEM.rewriting(w, n)
-             else PR.memory_prompt(Mind(w, n), results[n], [], spans[n]))
-        mem_texts[n] = t.replace(" Reply with JSON only.", "") + "\n\n" + MEM.kept_request(w, n)
+        mem_texts[n] = memory_text(w, n, results[n], [], spans[n])        # folded into the evening's ask, which closes with JSON only
     for n in called:
         a = w.s["people"][n]
         came = None
@@ -1191,10 +1197,7 @@ def run(spec_path, out_dir, backend=None, days=None, workers=12, bots=False, see
             if ending:
                 spans = {n: f"{PC._day(w, conv.c[n]['day0'] if n in conv.c else day)} to {PC._day(w, day)}" for n in ending}
                 rewrite = {n: MEM.rewriting(w, n) for n in ending}            # D4-61: one memory, rewritten (append for weak models)
-                texts = {n: (MEM.request(w, n, Mind(w, n), results[n], nights.get(n, []), spans[n]) if rewrite[n]
-                             else PR.memory_prompt(Mind(w, n), results[n], nights.get(n, []), spans[n])) for n in ending}
-                texts = {n: t.replace(" Reply with JSON only.", "") + "\n\n" + MEM.kept_request(w, n) + "\n\nReply with JSON only."
-                         for n, t in texts.items()}                             # kept for good, its own question (D4-64)
+                texts = {n: memory_text(w, n, results[n], nights.get(n, []), spans[n]) + "\n\nReply with JSON only." for n in ending}
                 keep = {n: json.loads(conv.c[n]["schema"]) for n in ending if n in conv.c}   # the stretch's own schema: it continues
                 mr, mm, me = _parallel(lambda n: decide(w, n, texts[n], openings[n] + "\n\n" + texts[n], systems[n], backend, conv,
                                                         schema=keep.get(n), transit=True, kind="memory"),

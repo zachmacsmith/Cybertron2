@@ -35,16 +35,19 @@ import json
 import re
 
 from cybertron2.engine.data import SEASONS, SELF_NAMES
+from cybertron2.engine.stores import GRAINS
 
 KINDS = ("set", "keep", "first", "share", "do", "drop")
 ROUNDS = 3                                           # cascades: at most three rounds of the household's rules a day
 MOVE_KG_STEP = 800.0                                 # moving between buildings: 1 unit per 800 kg a parcel step (D2-274, provisional)
-FREE_OR_TRAVEL = ("travel", "rest", "rule", "give", "accept", "offer", "withdraw", "release", "host", "grant", "revoke", "join", "admit",
+FREE_OR_TRAVEL = ("travel", "rest", "rule", "give", "accept", "withdraw", "release", "host", "grant", "revoke", "join", "admit",
                   "leave_household", "found", "claim", "sleep", "partner", "part", "name", "order", "meet", "write", "erase", "attack")
+# move, fire and set are left out: the verb table gives them no cost, but verbs.cost charges units for what they carry or tend, so
+# a rule may do them (a rule's act at no cost is passed over each day: book's `c <= 0`)
 SEEN = {"run": ("running", "the run", "eels", "salmon", "lamprey", "shoal", "fish going up", "fish coming down"),
         "frost": ("frost", "ice on", "iced", "frozen"), "river rising": ("river is up", "rising", "spate", "flood", "brown and fast"),
         "rats": ("rats", "droppings", "gnaw", "mice")}
-KIND_GOODS = {"fish": ("fish",), "meat": ("meat",), "grain": ("grain", "rye", "beans", "oats"), "fuel": ("firewood", "timber", "charcoal"),
+KIND_GOODS = {"fish": ("fish",), "meat": ("meat",), "grain": GRAINS, "fuel": ("firewood", "timber", "charcoal"),
               "fresh food": ("fish", "meat", "milk", "greens", "berries", "mushrooms", "watercress"),
               "keeping food": ("smoked fish", "smoked meat", "salt fish", "salt meat", "dried fish", "dried meat", "hard-cured fish",
                                "hard-cured meat"),
