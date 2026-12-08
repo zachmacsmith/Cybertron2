@@ -1,5 +1,7 @@
 # The migration and its estimate (W-112 step 4, first pass)
 
+*Superseded as the order of work by [proposals/overhaul_build_plan.md](../../cybertron2/proposals/overhaul_build_plan.md) (8 Dec), which follows target.md §15, §16 and DR-1.*
+
 Session arch, 24 Nov 2026. Step 4 of [architecture_overhaul.md](../../cybertron2/proposals/architecture_overhaul.md): the order of
 work to reach [target.md](target.md), in small merges to `main` after W-111's tag, with estimates. It takes the counts from
 [map.md](map.md) and the surveys' own cost sections (A §6, B §8, C §8, D §10). Design only, for Zach. Nothing is built, and

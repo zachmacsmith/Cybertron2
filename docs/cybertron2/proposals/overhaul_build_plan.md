@@ -1,0 +1,161 @@
+# Proposal: the overhaul's build plan
+
+**Status:** discussion. **Owner:** arch (W-112), thread WA-7, branch `claude/overhaul-build-plan`.
+**Rests on:** DA-1 to DA-7, DR-1, D2-354, D2-355, DV-4. Replaces the order in docs/review/41_architecture/estimate.md (24 Nov), which
+predates the revised architecture (target.md §15, §16) and DR-1.
+
+## Summary
+
+The design turned into steps, each the size of one pull request. The first two phases are given in full; later phases have one
+row each, with what they wait on.
+
+| Phase | What | Kind | Rests on | Can start |
+|---|---|---|---|---|
+| 0 | The safety net: bot runs replayed on every change, prompt snapshots, the checkpoint property test, CI | test code | DA-3, DA-4, DR-1; offers OA-1, OA-3 | now, on Zach's go |
+| 1 | Clear the ground: remove the legacy paths DR-1 lets go | removal | DR-1 | after phase 0, with one choice of Zach's |
+| 2 | The joins: per-world context, act results, row files, the night as a list | structural | the parts of the target it builds (QA-1 is held) | after phase 1 |
+| 3 | Goods with identity | redesign | WA-1's proposal (discussion) | after phase 2 and Zach's answers |
+| 4 | Time within a day | redesign | DA-7, decided; the spec from 37.4 and 37.2 | after phase 2 |
+| 5 | Reacting within the day | redesign | QA-22, QA-23, open | after phase 4 |
+| later | Promotions, each with the content that needs it; the society's redesigns; the experiment's own layer | redesign | their own threads and asks | when their content comes due |
+
+Phases 0 to 2 are about 12 to 19 builder-days. The later phases are not estimated here; each is estimated when its design is
+answered.
+
+## How every step is built
+
+These are decided; the plan only applies them.
+
+- **One pull request per step**, from a short branch off main, merged when its checks pass, with the area's owner named (DA-4).
+  Until CI exists, the touched modules' tests are run before merging (D2-355).
+- **Each step is structural or a redesign (DR-1).**
+  - **A structural step** moves code without changing behaviour. The stored replays must match exactly.
+  - **A redesign** changes behaviour. It keeps nothing for byte-identity. It states its invariants, shows the replays' changes,
+    and saves the new runs as the new reference ("re-blessed").
+- **Substitute, don't layer (DR-1).** A redesign removes the path it replaces in the same pull request. Where it must land dark
+  behind a switched-off pack (DA-4), its row names the pull request that removes the old path, and when.
+- **Acceptance is written before the build** and not loosened to pass. A failed check is evidence: its cause is recorded before
+  any fix (DV-4).
+
+## Phase 0: the safety net
+
+Test code and CI only; no engine code changes. **Checked on 8 Dec:** a four-day bot run of `nutrition/eelmouth.yaml` (evening
+included) replays strictly under the same code: 32 steps, no mismatches, in 8 seconds. So the replay the safety net rests on
+works today. Rewind does not: it fails on the first evening step (LA-3, 37.4's).
+
+| Step | What | Acceptance, written before | Days |
+|---|---|---|---|
+| 0.1 | **Bot runs as a reference.** Three worlds, played by bots for about 8 days each, with no model cost: Eelmouth (core prompt, evening), a generated world, and a farming world with an evening. A test plays each again and compares every step's checkpoint with the reference. A command re-blesses the reference, printing what changed. | Passes on main. Fails when one yield number is changed on purpose. Under a minute in all. | 1.5 to 2 |
+| 0.2 | **Prompt snapshots.** The system prompt and two turn prompts for three people per world, from those runs, saved as text files and compared in the same test. | A change to one prompt line shows as a readable diff of that line. | 0.5 |
+| 0.3 | **The checkpoint property test.** A checkpoint plus the changes logged after it gives the next checkpoint. Water bodies are re-linked after loading (D2-229). | Passes on the three runs. Writes outside `apply` are named as known leaks (tags, `fuse_calls`), not hidden. | 1 |
+| 0.4 | **CI.** A job on pull requests that touch code: the records check, the three runs, the snapshots, the schema test, the interface check. A job that passes at once for pull requests with documents only. | Red on a pull request with the deliberate yield change; green on a documents-only pull request. | 1 |
+| 0.5 | **Counters, as a report.** Backward imports (5), imports inside functions (1,035), `here._w` outside `here.py` (73), tables defined twice, the module `random` outside an allowed list. | The numbers print in CI. None fails yet. | 0.5 to 1 |
+
+About 4.5 to 5.5 days. When it lands, offers OA-1 and OA-3 are done, and QA-9 is answered by what was built.
+
+**Zach's choices in phase 0:**
+1. **What the reference keeps.** The whole journal is 4.4 MB for four days of one world, too much to keep in git. Recommended:
+   keep a hash of each step's checkpoint, the prompts, and the final checkpoint in full, about a few hundred kB a world. A failure
+   then says which step went wrong but not which field; re-running the old commit shows the field.
+2. **Making CI a gate.** Required checks need branch protection, set in GitHub's settings by the repository's owner. Without
+   it, a pull request can still be merged red.
+3. **Whether the counters fail when they rise** after a week of reports (QA-13 holds which tools).
+
+**Engineering defaults, stated so they can be overruled:**
+- **The reference compares checkpoints by value, and the journal is left alone.** Replay compares bytes, so moving rows can change
+  key order and fail a structural step with no value changed (journal.py:41-44). The journal cannot simply sort its keys: the
+  engine iterates in insertion order, and "a world built from a key-sorted copy is not the same world" (journal.py:42). So the
+  reference hashes a key-sorted copy. If a move changes the order in which the engine iterates, the run itself changes, and the
+  test shows it as a behaviour change, which is right.
+- **The `random` allowed list:** climate's, the views' layout and the generator's seeded uses (climate.py:131, views.py:149,
+  generate.py:239). They are keyed by strings and are not a shared stream (contracts.md's "now 0" was wrong).
+
+## Phase 1: clear the ground
+
+DR-1 says past runs reproduce at their own commit, and old paths are not kept so old worlds replay. The critic session listed
+the paths (board, 8 Dec): the old prompt with its 38-verb list, the book's `OLD_KINDS`, the old learning path in
+`knowledge.py`, and the wild food fallback. 46 of the 178 world files have no evening.
+
+| Step | What | Acceptance | Days |
+|---|---|---|---|
+| 1.1 | **List what each legacy path serves:** the worlds that use it, and whether any run or experiment still needs it. | A table, one row a path, read by Zach before any removal | 0.5 |
+| 1.2 to 1.n | **Remove one path per pull request,** with its worlds marked as frozen at a named commit. | The three reference runs still match exactly: they use none of these paths. The removed worlds fail to load with a message naming the commit to use. | 2 to 4 in all |
+
+**Zach's choice in phase 1:** whether Eelmouth's old-prompt arm (`eelmouth_old.yaml`, D2-331) is still an active comparison arm.
+DR-1 keeps a path only for an arm Zach names, with the condition for removing it. If it is not active, the old prompt goes.
+
+QA-3 (the replay policy) and QA-6 (worlds off the standard settings) are answered by DR-1; both are closed provisionally,
+citing it.
+
+## Phase 2: the joins
+
+Structural: every step must leave the reference runs matching exactly. They are the parts of the target that every later phase
+uses. A go on this phase approves these parts, not the whole target (QA-1 is held until the target is rewritten).
+
+| Step | What | Where | Days |
+|---|---|---|---|
+| 2.1 | **Per-world context.** `packs.CURRENT` stops being a module global; every reader gets it from its world. | packs.py:19, here.py:17, verbs.py:878, and every `PK.CURRENT` | 1 |
+| 2.2 | **Act results.** An act returns `{ok, code, text, data}` with a code from a registered list, not a sentence the work loop reads with `startswith`. | `verbs._technique` (verbs.py:874), the work loop's string tests | 2 to 3 |
+| 2.3 | **The yield kinds as a registry:** a dict and a decorator, with a check at load, in place of `_technique`'s branches. | verbs.py | 1 to 2 |
+| 2.4 | **Rows in files by feature,** split out of `data.py`, registered in a fixed order. | data.py (the most-edited file) | 1 to 2 |
+| 2.5 | **The night as a list:** one hand-ordered table of named phases in place of the inline sequence. Evening and dawn join it. Step order is owned by this list, which also fixes the rewind bug (LA-3). | night.py:20-260, branch.py | 1.5 to 2 |
+| 2.6 | **Seed steps:** the installs inline in `World.__init__` become named steps in a list. | world.py:119-300 (`World.__init__`; the installs at :279-291) | 1 |
+
+About 7.5 to 11 days.
+
+**Zach's choices in phase 2:**
+1. **The refusal codes:** their names and what each tells the person. The words change the stimulus; a code alone does not.
+2. **Whether an act result reaches the person** as the same sentence today, or as text built from the code. Recommended: the
+   same sentence in this phase, since the phase is structural; any rewording is its own redesign step.
+
+## Later phases
+
+| Phase | What | Waits on | Kind |
+|---|---|---|---|
+| 3 | **Goods with identity** (WA-1): pieces with fields beside counts, handled by transfer, take, spoiling and wear. It also fixes the lost wear at death (LA-2). | Zach's answers to the proposal's open questions; phase 2 | redesign |
+| 4 | **Time within a day** (WA-2, DA-7): plans as an order with anchors; sleep drawn by dawn, evening and night work; chosen durations; effort by class. Recalibration runs with bots first. | the spec text from 37.4 and 37.2; the three open questions in time_of_day.md; phase 2.5 | redesign |
+| 5 | **Reacting within the day** (WA-3): a dry run counting would-be wakes, then wakes through one runner that also takes the four mid-day loops. | QA-22, QA-23; phase 4 | redesign |
+| — | **Promotions, each with the content that needs it:** works (stage 5), wear and mending, sign names (W-103), the resolver (W-109), keeping, stocks (W-108), people's records. Each removes the copies it replaces (DR-1). | their content's threads | redesign |
+| — | **The society's redesigns:** claims split three ways; agreements as speech and acts. Owned by 37.2 and 37.4 (L-106, W-86). | QA-10, QA-18; phase 3 | redesign |
+| — | **The experiment as its own layer:** world, packs, the words agents read (with a version per run), experiments with arms as declared differences. A schema fixed per stretch (QA-28) belongs here. | its design, at target.md's rewrite | redesign |
+
+## Why
+
+- **The order follows what each step needs.** Every step from phase 1 on needs the reference runs, so they come first. Removals
+  come before restructuring, so dead paths are not moved twice. Every later redesign uses the act results and the phase list.
+- **Only what can start next is planned in detail.** The 24 Nov estimate planned every promotion; the content that paces them has
+  moved since.
+- **DR-1 makes this smaller.** Without legacy replay to preserve, the first phases need no compatibility layer, and a redesign
+  checks its own invariants against the old behaviour rather than matching it.
+
+## Alternatives considered
+
+- **Keep the 24 Nov order** (the registry form and its guard first). Rejected by target.md §15: one registry form designed before
+  two exist; a guard of 1,600 sites argued over.
+- **Start with goods with identity,** since it is the first kernel redesign. Rejected for now: it changes behaviour, and without
+  the reference runs its effect could not be shown.
+- **Store whole journals as references.** Simplest, but 4.4 MB for four days of one world; hashes per step are enough to find
+  which step changed.
+
+## Open questions
+
+Zach's choices are listed under each phase. None is a new ask; each is asked when he says go on that phase.
+
+## Affects
+
+tests/ (new: reference runs, snapshots, the property test); .github/workflows/; later, packs.py, verbs.py,
+data.py, night.py, world.py, branch.py, and the legacy paths. Owners: 37.4 (kernel, journal, run harness), 37.2 (the interface).
+
+## History
+
+- **8 Dec 2026:** written at Zach's ask: "Can you turn the design into an actual build plan on its own branch". Built from
+  target.md §15, §16, §21, contracts.md §2 to §9, estimate.md, and DR-1, merged from main the same day. One strict replay and one
+  rewind were run to check what phase 0 rests on.
+
+## Sources
+
+target.md §15, §16, §21; contracts.md; estimate.md; review_8dec.md; goods_with_identity.md; time_of_day.md;
+within_day_wakes.md; DR-1 and the critic's board post (8 Dec); LA-2, LA-3; OA-1, OA-3; QA-1, QA-3, QA-6, QA-9, QA-13, QA-22,
+QA-23, QA-28.
+
+*Current as of 8 Dec 2026.*

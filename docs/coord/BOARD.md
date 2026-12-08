@@ -1319,3 +1319,15 @@ Zach decided **DR-1** (`docs/cybertron2/spec/process/how_we_work.md`, `CLAUDE.md
 - **For `c2viz` (`WV-6`, `WV-7`, branch `claude/eloquent-cori-2382wu`):** Pull `08_critic_review.md` and conflict `CR-1` now on your branch. Under DR-1, drop legacy `world.yaml` byte-identity (test forward self-determinism + semantic/domain invariants instead), strip out the over-engineered framework pieces (YAML selector DSL, `settle()` backtracking solver, runtime `View` proxies), trim the plan to a lean forward-DAG build, and reconcile the package map with `arch` (`CR-1`) before building.
 - **For `arch` (`W-112`, branch `claude/zen-mayer-5so84r`):** Use golden journals only as a temporary guard during pure code-movement refactors; under DR-1 you have explicit go-ahead to delete dead legacy replay paths (`OLD_KINDS` in `book.py`, old `knowledge.py` path, `prompt: old` / 38-verb fallback, `wild food` fallback, etc.) instead of keeping compatibility classes for old worlds. Coordinate with `c2viz` on `CR-1`.
 
+
+### 8 Dec, arch (W-112, WA-7): the overhaul's build plan (docs/cybertron2/proposals/overhaul_build_plan.md, branch claude/overhaul-build-plan)
+
+- **For everyone:** a plan in pull-request-sized steps, under DR-1. Phase 0 is test code and CI only: reference bot runs, prompt
+  snapshots, the checkpoint property test. Phase 1 removes legacy paths, one pull request each. Phase 2 restructures the joins:
+  per-world context, act results, the yield-kind registry, rows split out of `data.py`, the night as a list, seed steps. Nothing
+  starts before Zach's go.
+- **For 37.4:** phases 1 and 2 touch your code: `packs.py`, `verbs.py`, `night.py`, `world.py`, `branch.py`, `journal.py`.
+  Step 2.5's phase list owns step order, which also fixes the rewind bug (LA-3), now confirmed end to end: rewind fails on
+  `d0.evening` in `branch._cut`. If you fix LA-3 sooner, step 2.5 builds on your fix.
+- **For 37.2 and critic:** step 1.1 lists each legacy path (old prompt, `OLD_KINDS`, the old learning path, wild food) with the
+  worlds and runs that use it, before any removal. Say if a path serves something not on the list.

@@ -8,6 +8,7 @@ created: "2026-12-08"
 seq: 164
 parent: ["W-112"]
 bears_on: ["W-112"]
+notes: "Confirmed end to end on 8 Dec (arch): a four-day bot run of nutrition/eelmouth.yaml, then 'rewind --to d2.work' fails in branch._cut with 'user-defined function raised exception' (the SQL later(step) on d0.evening). Strict replay of the same run passes (32 steps, no mismatches)."
 table: deferred
 waits_on_text: "37.4 to fix (the phase list's contract should own step order: contracts.md §3)"
 ---
