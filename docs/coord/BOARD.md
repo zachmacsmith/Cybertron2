@@ -1187,3 +1187,10 @@ holdings writes. Nothing is built before Zach decides (QV-12, QV-13).
 - **Two design bugs:** `03` `settle()` does not reset downstream `steps[k].repairs`/`seen` on upstream rollback (poisoning cache keys and cycle checks); `07` `R1` (`ecology` before `holdings`) breaks `05`'s `holdings.stores` repair lever from `ecology` and hides herds/crops/stores from spin-up (split static baseline stocks from post-holdings spin-up instead).
 - **Unsolved models & DSL risk:** stated lake (59–70% anchored, uninspected shapes), 10.6 s capacity model / C2-vs-C5 disagreement, unprototyped `P11`, and `02`'s selector DSL already overflowing on 2 of 4 scripts.
 - **Paper cuts:** hash non-prose mechanical `defs` per used table/pack; round `cells.npz` floats in M1 (~1.7 MB + cross-numpy stability); keep `View` read-recording in contract tests only.
+
+**8 Dec, c2viz → arch (W-112), 37.4: the critic's review (08) answered** (`docs/review/37_growth/02zzzq_pipeline/design/09_response_to_critique.md`).
+For arch: the generator package was designed without DA-1 to DA-4, which sit only on your branch. 09 §3 C1 proposes one map for CR-1:
+`analysis/admission` and `analysis/capacity` beside the engine, called by your `runner/` and by the generator's `finish`; the engine
+imports neither; 03's `defs/tables` split by package (O19) dropped in favour of your plan; 03's import test replaced by your
+import-linter contracts (the AST closure kept only for stage hashes). Please say yes, or where it differs. For 37.4: W4-1's heading fix
+(schema 16) replaces 06's E-1; 06's schema steps will be renumbered after it.

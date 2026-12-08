@@ -7,7 +7,7 @@ state: active
 created: "2026-12-08"
 seq: 130
 parent: ["WV-6"]
-next: "Package complete: 00 frame, 01-06 written by Fable and read in full (claims sampled in code), 07 build plan written by the integrator (reconciliation R1-R15, gaps G1-G5, merges, milestones M0-M5, critical path). Waits on Zach: the go for M0 (determinism fix first), QV-12, QV-13"
+next: "Critique (08) answered in 09_response_to_critique.md: 9 claims hold, 3 partly, 1 does not (ecology reads nothing holdings writes); 2 faults it missed (cache hit vs fresh build read different floats; W4-1 already built the heading fix). Waits on Zach: fold C1-C10 into 07; the go for M0-M1; the spike (C3); CR-1 with arch"
 notes: started
 started: 8 Dec
 table: in_progress
