@@ -21,6 +21,7 @@ from cybertron2.engine import forests as FO
 from cybertron2.engine import agreements as AG, fuse as FU, knowledge as KN, life as LF, night as N, perceive as PC, prompt as PR, roads as RD, settle as ST, verbs as V
 from cybertron2.engine import branch as BR, evening as EVN, journal as JN, memory as MEM, tags as TG, view as VW
 from cybertron2.engine import core as CORE
+from cybertron2.engine import scheduler as SC
 from cybertron2.engine import shapes as SHAPES
 from cybertron2.engine.converse import Conversations
 from cybertron2.engine.data import EDIBLE
@@ -1233,45 +1234,41 @@ def run(spec_path, out_dir, backend=None, days=None, workers=12, bots=False, see
         for f in files.values():
             f.flush()
 
+    def _weeks_stop(day):
+        """Before dawn: a run stopped for the week's use (not when the dawn is played again from the record)."""
+        if not (J.replaying and f"d{day}.dawn" in J.committed) and mode != "replay":
+            why = _week_stop(spec)
+            if why:
+                raise UsageStop(why)
+
+    def _work_closed(day):
+        """After the evening: work's food, fatigue, the walk (D4-103 phase 2)."""
+        from cybertron2.engine import labour as LA
+        LA.close_day(w, d.today, d.used, d.budget, d.names)
+
+    def _days_end(day):
+        """The day's line, and the end of the run when no one is left alive."""
+        print(f"day {day + 1}: alive {len(w.living())}, missed {d.rec['missed']}, deaths {d.rec['deaths']}, answered {len(d.talked)}, "
+              f"agreements {len(d.rec['agreements_made'])}, taught {len(d.today['teach'])}, thefts {len(d.today['thefts'])}, "
+              + (f"born {[b['child'] for b in d.rec['life']['births']]}, " if d.rec["life"]["births"] else "") +
+              f"errors {len(d.errors)}, cost ${cost:.2f}", flush=True)
+        return not w.living()
+
+    steps = {"week's stop": _weeks_stop, "dawn": _dawn, "decide": _decide, "talk.0": _talk_0, "work": _work, "evening": _evening,
+             "work closed": _work_closed, "settle": _settle, "night": _night, "memory": _memory, "day's end": _days_end}
     finished = False
     try:
-        for day in range(start_day, w.days):
-            if not (J.replaying and f"d{day}.dawn" in J.committed) and mode != "replay":
-                why = _week_stop(spec)
-                if why:
-                    raise UsageStop(why)
-            J.open_step(day, "dawn")
-            _dawn(day)
-            J.commit(w.s, _runner(J, cost, conv, vars(d)))
-            J.open_step(day, "decide")
-            _decide(day)
-            J.commit(w.s, _runner(J, cost, conv, vars(d)))
-            J.open_step(day, "talk.0")
-            _talk_0(day)
-            J.commit(w.s, _runner(J, cost, conv, vars(d)))
-            J.open_step(day, "work")
-            _work(day)
-            J.commit(w.s, _runner(J, cost, conv, vars(d)))
-            # the evening at the hearth (D4-65, D4-66)
-            J.open_step(day, "evening")
-            _evening(day)
-            J.commit(w.s, _runner(J, cost, conv, vars(d)))
-            from cybertron2.engine import labour as LA
-            LA.close_day(w, d.today, d.used, d.budget, d.names)                       # work's food, fatigue, the walk (D4-103 phase 2)
-            J.open_step(day, "settle")
-            _settle(day)
-            J.commit(w.s, _runner(J, cost, conv, vars(d)))
-            J.open_step(day, "night")
-            _night(day)
-            J.commit(w.s, _runner(J, cost, conv, vars(d)))
-            J.open_step(day, "memory")
-            _memory(day)
-            J.commit(w.s, _runner(J, cost, conv, vars(d)))
-            print(f"day {day + 1}: alive {len(w.living())}, missed {d.rec['missed']}, deaths {d.rec['deaths']}, answered {len(d.talked)}, "
-                  f"agreements {len(d.rec['agreements_made'])}, taught {len(d.today['teach'])}, thefts {len(d.today['thefts'])}, "
-                  + (f"born {[b['child'] for b in d.rec['life']['births']]}, " if d.rec["life"]["births"] else "") +
-                  f"errors {len(d.errors)}, cost ${cost:.2f}", flush=True)
-            if not w.living():
+        day = start_day
+        sched = SC.Scheduler()                                              # the day's steps as recurring events (DA-16)
+        sched.daily(start_day)
+        for ev in sched.run(w.days):
+            day = ev.day
+            if ev.journalled:
+                J.open_step(day, ev.name)
+            done = steps[ev.name](day)
+            if ev.journalled:
+                J.commit(w.s, _runner(J, cost, conv, vars(d)))
+            if done:
                 break
         finished = True
     except JN.Paused as e:
