@@ -27,6 +27,8 @@ boar and squirrels 3.4x too high (their nut and mast scales at their floor); woo
 ## Mentioned by
 - [[W-6 Merging the wild layer into main|Merging the wild layer into main (W-6)]]
 - [[W-7 The ecology branch's next steps|The ecology branch's next steps (W-7)]]
+- [[Five monoculture worlds for 200-day runs|Five monoculture worlds for 200-day runs]]
+- [[Monocultural benchmark worlds small founders, large land, long runs|Monocultural benchmark worlds: small founders, large land, long runs]]
 - [[Thread tracking a registry, hooks, checks and a commit schema|Thread tracking: a registry, hooks, checks and a commit schema]]
 - [[Proposal the wild layer, one general system for ecosystems and…|Proposal: the wild layer, one general system for ecosystems and…]]
 - [[Audit of 37.2's replies, 22 Oct to 8 Nov 2026 commitments and…|Audit of 37.2's replies, 22 Oct to 8 Nov 2026: commitments and…]]

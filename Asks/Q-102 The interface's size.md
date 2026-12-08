@@ -25,4 +25,7 @@ updated: "2026-11-24"
 
 ## Mentioned by
 - [[Q-112 D5-2 only partly met|D5-2 only partly met (Q-112)]]
+- [[Q-228 Whether the craft lines|Whether the craft lines (Q-228)]]
 - [[W-109 The prompt's interface restored|The prompt's interface restored (W-109)]]
+- [[L-204 D5-2's 'every technique with what it does' not met|D5-2's 'every technique with what it does' not met (L-204)]]
+- [[Each craft's lines by familiarity|Each craft's lines by familiarity]]

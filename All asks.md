@@ -1,6 +1,41 @@
 # All asks
 
 ## Open
+- [[Q-249 Whether to add one sentence to the long-term memories request saying…|Whether to add one sentence to the long-term memories request saying… (Q-249)]] (open)
+- [[Q-248 The memory spec|The memory spec (Q-248)]] (open)
+- [[Q-246 Whether a slaughter should let one name which beast|Whether a slaughter should let one name which beast (Q-246)]] (open)
+- [[Q-244 A death line reads 'Elias, a infant, died in the night'|A death line reads 'Elias, a infant, died in the night' (Q-244)]] (open)
+- [[Q-243 Whether a summer sowing should give a real second grain crop, and…|Whether a summer sowing should give a real second grain crop, and… (Q-243)]] (open)
+- [[Q-242 Whether a keep rule on 'grain' should hold back beans too|Whether a keep rule on 'grain' should hold back beans too (Q-242)]] (open)
+- [[Q-241 Bone is given by nothing in the engine, so a bone hook cannot be made|Bone is given by nothing in the engine, so a bone hook cannot be made (Q-241)]] (open)
+- [[Q-240 Whether to lay the cart track on Marchwater's river road|Whether to lay the cart track on Marchwater's river road (Q-240)]] (open)
+- [[Q-239 Whether a child of parents of two peoples is always of its mother's…|Whether a child of parents of two peoples is always of its mother's… (Q-239)]] (open)
+- [[Q-238 Which models for Narrowdale's swapped pair|Which models for Narrowdale's swapped pair (Q-238)]] (open)
+- [[Q-234 Where milk lands|Where milk lands (Q-234)]] (open)
+- [[Q-233 Marchwater's starting food|Marchwater's starting food (Q-233)]] (open)
+- [[Q-231 Whether crafts are known in clusters, not one by one|Whether crafts are known in clusters, not one by one (Q-231)]] (open)
+- [[Q-230 Whether some of the 87 crafts everyone knows|Whether some of the 87 crafts everyone knows (Q-230)]] (open)
+- [[Q-229 Which of the 33 suspected engine faults found while writing the craft…|Which of the 33 suspected engine faults found while writing the craft… (Q-229)]] (open)
+- [[Q-228 Whether the craft lines|Whether the craft lines (Q-228)]] (open)
+- [[Q-227 Whether the 10 kg on-foot limit should rise now that bulk goods weigh…|Whether the 10 kg on-foot limit should rise now that bulk goods weigh… (Q-227)]] (open)
+- [[Q-225 Whether the Scattering is redesigned so its households can keep…|Whether the Scattering is redesigned so its households can keep… (Q-225)]] (open)
+- [[Q-222 Whether World 0b's Highpool is made able to live through its winter…|Whether World 0b's Highpool is made able to live through its winter… (Q-222)]] (open)
+- [[Q-221 Whether a household short of food with no share rule in its book…|Whether a household short of food with no share rule in its book… (Q-221)]] (open)
+- [[Q-220 Whether Fallowmere and the Scattering start with a standing barley…|Whether Fallowmere and the Scattering start with a standing barley… (Q-220)]] (open)
+- [[Q-219 The next monoculture round as a validation of the benchmark|The next monoculture round as a validation of the benchmark (Q-219)]] (open)
+- [[Q-218 Ploughing works anyone's oxen when one has none here|Ploughing works anyone's oxen when one has none here (Q-218)]] (open)
+- [[Q-217 World 0's trade between the villages never happened|World 0's trade between the villages never happened (Q-217)]] (open)
+- [[Q-214 Ids collide between sessions on separate branches|Ids collide between sessions on separate branches (Q-214)]] (open)
+- [[Q-213 How a monoculture run is scored|How a monoculture run is scored (Q-213)]] (open)
+- [[Q-211 World 0 is hard|World 0 is hard (Q-211)]] (open)
+- [[Q-210 Whether to keep World 0's Haiku 4.5 arm running|Whether to keep World 0's Haiku 4.5 arm running (Q-210)]] (open)
+- [[Q-209 How many people one place may hold|How many people one place may hold (Q-209)]] (open)
+- [[Q-208 Whether 'road networks are meshes by default, a tree or dead end only…|Whether 'road networks are meshes by default, a tree or dead end only… (Q-208)]] (open)
+- [[Q-206 A kin rule no partnering or trying for children between parent and…|A kin rule: no partnering or trying for children between parent and… (Q-206)]] (open)
+- [[Q-205 Whether people born in a monoculture run are given the graded goal…|Whether people born in a monoculture run are given the graded goal… (Q-205)]] (open)
+- [[Q-203 How separated groups can learn of each other|How separated groups can learn of each other (Q-203)]] (open)
+- [[Q-202 The monoculture worlds' clock|The monoculture worlds' clock (Q-202)]] (open)
+- [[Q-201 The monoculture suite's shape|The monoculture suite's shape (Q-201)]] (open)
 - [[Q-113 Yesterday's refusals do not reach the next morning's plan|Yesterday's refusals do not reach the next morning's plan (Q-113)]] (open)
 - [[Q-112 D5-2 only partly met|D5-2 only partly met (Q-112)]] (open)
 - [[Q-110 The engine-runs-1 tag could not be pushed|The engine-runs-1 tag could not be pushed (Q-110)]] (open)
@@ -40,7 +75,21 @@
 - [[Q-RR3 The human player's first interface|The human player's first interface (Q-RR3)]] (open)
 - [[Q-RR5 A replay test with shuffled completion order of model calls|A replay test with shuffled completion order of model calls (Q-RR5)]] (open)
 
-## Closed (86)
+## Closed (100)
+- [[Q-247 Opus heads and Haiku households in Fallowmere andor the Scattering|Opus heads and Haiku households in Fallowmere and/or the Scattering (Q-247)]]
+- [[Q-245 Whether to fix take's matching|Whether to fix take's matching (Q-245)]]
+- [[Q-237 Whether a child raised in the other people's household is played by…|Whether a child raised in the other people's household is played by… (Q-237)]]
+- [[Q-236 Whether a child born in a run is given its mother's goal line at birth|Whether a child born in a run is given its mother's goal line at birth (Q-236)]]
+- [[Q-235 Whether ploughing or hoeing a field that is partly sown should break…|Whether ploughing or hoeing a field that is partly sown should break… (Q-235)]]
+- [[Q-232 The claim hole|The claim hole (Q-232)]]
+- [[Q-226 Whether a household's 'keep at least' floor yields when its people…|Whether a household's 'keep at least' floor yields when its people… (Q-226)]]
+- [[Q-224 The arrival view counts the viewer|The arrival view counts the viewer (Q-224)]]
+- [[Q-223 How to spend the rest of the week on the 200-day arms|How to spend the rest of the week on the 200-day arms (Q-223)]]
+- [[Q-216 The rebuilt prompt hides acts and options|The rebuilt prompt hides acts and options (Q-216)]]
+- [[Q-215 The usage budget fits two of World 0b's five arms to 200 days this…|The usage budget fits two of World 0b's five arms to 200 days this… (Q-215)]]
+- [[Q-212 The monoculture worlds' aim|The monoculture worlds' aim (Q-212)]]
+- [[Q-207 Which of the five monoculture worlds to build first|Which of the five monoculture worlds to build first (Q-207)]]
+- [[Q-204 Whether the 'never an all-Haiku society' rule is noted as not…|Whether the 'never an all-Haiku society' rule is noted as not… (Q-204)]]
 - [[Q-111 Whether a household's keep floor yields when its people are starving|Whether a household's keep floor yields when its people are starving (Q-111)]]
 - [[Q-108 Vermin's sudden illness saturates in every world|Vermin's sudden illness saturates in every world (Q-108)]]
 - [[Q-107 Which worlds the stable engine's acceptance and the comparative runs…|Which worlds the stable engine's acceptance and the comparative runs… (Q-107)]]

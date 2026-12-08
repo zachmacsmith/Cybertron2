@@ -21,8 +21,11 @@ conversation (23 Nov: "8. That's fair. Let's just go for now but we can flag tha
 
 
 ## Mentioned by
+- [[D5-19 Seeded lines are never trimmed silently|Seeded lines are never trimmed silently (D5-19)]]
 - [[L-160 Kept lines over a life|Kept lines over a life (L-160)]]
 - [[Knowledge in their own words a purposeful core, knowledge that…|Knowledge in their own words: a purposeful core, knowledge that…]]
+- [[Five monoculture worlds for 200-day runs|Five monoculture worlds for 200-day runs]]
+- [[Monocultural benchmark worlds small founders, large land, long runs|Monocultural benchmark worlds: small founders, large land, long runs]]
 - [[The integrated design's open questions, in one place|The integrated design's open questions, in one place]]
 - [[U11 Worlds and gates livelihoods as data, capital matched to memory…|U11 Worlds and gates: livelihoods as data, capital matched to memory…]]
 - [[Brief the founders' seeded lines for every built livelihood (thread…|Brief: the founders' seeded lines for every built livelihood (thread…]]

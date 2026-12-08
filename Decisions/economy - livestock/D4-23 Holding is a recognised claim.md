@@ -24,7 +24,9 @@ the old engine's holder field enforced by the engine
 - [[D2-79 Windfalls have no rule of their own|Windfalls have no rule of their own (D2-79)]]
 - [[D2-87 Left things are held by nobody|Left things are held by nobody (D2-87)]]
 - [[D4-114 What is physically there can be used|What is physically there can be used (D4-114)]]
+- [[D5-20 A claim on a building or herd that another household or person holds…|A claim on a building or herd that another household or person holds… (D5-20)]]
 - [[Q-11 Who holds a plot|Who holds a plot (Q-11)]]
+- [[Q-232 The claim hole|The claim hole (Q-232)]]
 - [[Acts made to work as they read|Acts made to work as they read]]
 - [[Proposal agreements and obligations (one system for trade, credit…|Proposal: agreements and obligations (one system for trade, credit…]]
 - [[Proposal beliefs, values and customs (flagged for later OPEN L-25)|Proposal: beliefs, values and customs (flagged for later: OPEN L-25)]]
@@ -58,7 +60,5 @@ the old engine's holder field enforced by the engine
 - [[37.2n Labour scarcity, grinding and mills, and the plot unit|37.2n Labour scarcity, grinding and mills, and the plot unit]]
 - [[02zc the systems of cybertron2 as they stand|02zc: the systems of cybertron2 as they stand]]
 - [[02zd cybertron2 as a response to cybertron 1|02zd: cybertron2 as a response to cybertron 1]]
-- [[02zi build brief for 37.4 plot shares and a crop for each holding|02zi: build brief for 37.4: plot shares and a crop for each holding]]
-- [[02zs the wild in a society's economy and development (9 Nov)|02zs: the wild in a society's economy and development (9 Nov)]]
-- … and 14 more
+- … and 16 more
 - *and 1 index or audit notes*

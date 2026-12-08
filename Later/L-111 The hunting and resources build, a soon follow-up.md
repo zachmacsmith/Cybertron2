@@ -28,6 +28,7 @@ updated: "2026-11-22"
 
 ## Mentioned by
 - [[D2-209 Brief 5 (river and water) is built|Brief 5 (river and water) is built (D2-209)]]
+- [[Q-241 Bone is given by nothing in the engine, so a bone hook cannot be made|Bone is given by nothing in the engine, so a bone hook cannot be made (Q-241)]]
 - [[W-45 Brief 5 revised from the economy research|Brief 5 revised from the economy research (W-45)]]
 - [[W-72 Signs of the river|Signs of the river (W-72)]]
 - [[W-73 Fishing, hunting and their materials developed together|Fishing, hunting and their materials developed together (W-73)]]

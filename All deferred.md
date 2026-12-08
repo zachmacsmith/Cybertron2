@@ -1,6 +1,10 @@
 # All deferred
 
 ## Open
+- [[L-205 What a person knows of places held in their own memory, not the…|What a person knows of places held in their own memory, not the… (L-205)]] (open)
+- [[L-204 D5-2's 'every technique with what it does' not met|D5-2's 'every technique with what it does' not met (L-204)]] (open)
+- [[L-202 livelihoods.fill seeds every household as a neighbour of every other|livelihoods.fill seeds every household as a neighbour of every other (L-202)]] (open)
+- [[L-201 founders.py has seeded-line templates only for the basics, people…|founders.py has seeded-line templates only for the basics, people… (L-201)]] (open)
 - [[L-194 Signs that cross an edge to the next place|Signs that cross an edge to the next place (L-194)]] (open)
 - [[L-193 Overexertion costs|Overexertion costs (L-193)]] (open)
 - [[L-192 Fishing at a home feeds little|Fishing at a home feeds little (L-192)]] (open)
@@ -155,7 +159,8 @@
 - [[L-2 Scavengers, with wild animals that attack herds and hunters and are…|Scavengers, with wild animals that attack herds and hunters and are… (L-2)]] (open)
 - [[L-1 Signs of slow change on long journeys|Signs of slow change on long journeys (L-1)]] (open)
 
-## Closed (8)
+## Closed (9)
+- [[L-203 When W-111's gate-at-run|When W-111's gate-at-run (L-203)]]
 - [[L-189 Interface and resolver faults from World 0b's refusals|Interface and resolver faults from World 0b's refusals (L-189)]]
 - [[L-179 Every take's line says 'food worth about 1 meal' at the least|Every take's line says 'food worth about 1 meal' at the least (L-179)]]
 - [[L-178 Wording bugs|Wording bugs (L-178)]]

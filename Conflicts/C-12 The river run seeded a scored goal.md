@@ -20,5 +20,7 @@ Found 22 Nov (founders_knowledge.md): in runs/water_runs_models_r1 the seeded go
 
 
 ## Mentioned by
+- [[Q-212 The monoculture worlds' aim|The monoculture worlds' aim (Q-212)]]
+- [[Monocultural benchmark worlds small founders, large land, long runs|Monocultural benchmark worlds: small founders, large land, long runs]]
 - [[Steered or chosen defaults, examples and wordings in what the agents…|Steered or chosen: defaults, examples and wordings in what the agents…]]
 - *and 1 index or audit notes*

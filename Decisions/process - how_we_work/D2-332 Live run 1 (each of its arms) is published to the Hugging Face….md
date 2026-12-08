@@ -7,7 +7,7 @@ updated: "2026-11-23"
 
 # Live run 1 (each of its arms) is published to the Hugging Face… (D2-332)
 
-*live · 23 Nov*
+*live · 23 Nov · spec: [[process - how_we_work|process/how_we_work]]*
 
 ## The rule
 
@@ -23,7 +23,9 @@ conversation (23 Nov: "when the live run finishes I would publish it to hugging 
 ## Mentioned by
 - [[D2-333 Zach's go for live run 1|Zach's go for live run 1 (D2-333)]]
 - [[D2-345 Zach's go for stage 5|Zach's go for stage 5 (D2-345)]]
+- [[D5-27 Every run played by models is published to the Hugging Face dataset…|Every run played by models is published to the Hugging Face dataset… (D5-27)]]
 - [[W-101 Live run 1 two sets of small runs|Live run 1: two sets of small runs (W-101)]]
 - [[The build plan|The build plan]]
+- [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
 - [[Live run 1 the plan (D2-333, D2-334, D2-335)|Live run 1: the plan (D2-333, D2-334, D2-335)]]
 - [[Stage 4 of the fishing, hunting and materials wave signs, people and…|Stage 4 of the fishing, hunting and materials wave: signs, people and…]]

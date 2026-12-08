@@ -28,6 +28,9 @@ done 23 Nov: built and merged (22869770): 849 passed, 2 skipped; 102 of the stop
 ## Mentioned by
 - [[D2-337 Standing rules are written in a stated grammar the prompt gives in…|Standing rules are written in a stated grammar the prompt gives in… (D2-337)]]
 - [[Q-92 W-102's four defaults taken while fixing the prompt's shapes, never…|W-102's four defaults taken while fixing the prompt's shapes, never… (Q-92)]]
+- [[W-201 Monocultural benchmark worlds|Monocultural benchmark worlds (W-201)]]
+- [[Five monoculture worlds for 200-day runs|Five monoculture worlds for 200-day runs]]
+- [[Monocultural benchmark worlds small founders, large land, long runs|Monocultural benchmark worlds: small founders, large land, long runs]]
 - [[The act shapes' interface faults from live run 1 (W-102)|The act shapes' interface faults from live run 1 (W-102)]]
 - [[Live run 1 the rebuilt fishing world against the old prompt and the…|Live run 1: the rebuilt fishing world against the old prompt and the…]]
 - [[Survey B making, taking and keeping (W-110, agent B)|Survey B: making, taking and keeping (W-110, agent B)]]

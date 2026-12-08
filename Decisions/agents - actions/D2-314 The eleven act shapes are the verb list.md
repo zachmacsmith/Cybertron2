@@ -7,7 +7,7 @@ updated: "2026-11-23"
 
 # The eleven act shapes are the verb list (D2-314)
 
-*live · 23 Nov · spec: [[core - world_schema|core/world_schema]]*
+*live · 23 Nov · spec: [[agents - actions|agents/actions]], [[core - world_schema|core/world_schema]]*
 
 ## The rule
 **The eleven act shapes are the verb list: go, gather, set, tend, make, work, build, move, change, agree, force; each shown with its grammar line and the person's own techniques under it; a technique named alone resolves by what stands; the 38 handlers stay underneath, and old worlds keep the 38.**
@@ -22,11 +22,14 @@ conversation (23 Nov: "1. A3 yes")
 
 
 ## Mentioned by
+- [[D5-2 The prompt's interface shows every act a person can take, each with a…|The prompt's interface shows every act a person can take, each with a… (D5-2)]]
 - [[Q-27 Keep the 38 built verbs, or fold them back to about 22 to 24|Keep the 38 built verbs, or fold them back to about 22 to 24 (Q-27)]]
+- [[Q-216 The rebuilt prompt hides acts and options|The rebuilt prompt hides acts and options (Q-216)]]
 - [[A grammar of acting a few universal verbs, the thing as the target…|A grammar of acting: a few universal verbs, the thing as the target…]]
 - [[The build plan|The build plan]]
 - [[The integrated design's open questions, in one place|The integrated design's open questions, in one place]]
 - [[U2. Taking set and tend on one's own placed gear, every act of…|U2. Taking: set and tend on one's own placed gear, every act of…]]
+- [[What agents can do|What agents can do]]
 - [[The world record's shape and its version|The world record's shape and its version]]
 - [[Brief the interface from one registry (thread W-109)|Brief: the interface from one registry (thread W-109)]]
 - [[What the rebuilt prompt no longer shows (24 Nov 2026, session bench…|What the rebuilt prompt no longer shows (24 Nov 2026, session bench…]]

@@ -142,7 +142,7 @@ properties, 3f acts, 3g signs, 3h the book, 4 the resolver, 5 generated worlds),
 |---|---|---|---|---|---|---|
 | 34 | the reply schema | `prompt.py:15-125` | 3f | T+R | part | the keys hand-written (42 action keys), the enums from what one knows; the core prompt's edits `:113-118` |
 | 35 | a craft's note (old prompt) | `prompt.py:140-186` | 3f, 1 | R+N | | from the rows; copper and bare hands by name `:149-151`; structures listed `:159` |
-| 36 | the verb lines (old prompt) | `prompt.py:189-236` | 3f, 1 | R+N | | over `VERB` and its ways: complete; `_verb_extra` by verb name `:189-202`; world facts in `doc` (D5-2) |
+| 36 | the verb lines (old prompt) | `prompt.py:189-236` | 3f, 1 | R+N | | over `VERB` and its ways: complete; `_verb_extra` by verb name `:189-202`; world facts in `doc` ([[D5-2 The prompt's interface shows every act a person can take, each with a…|D5-2]]) |
 | 37 | what else building can do | `prompt.py:239-266` | 3f | T | | |
 | 38 | the old system prompt | `prompt.py:502-567` | - | T+R | | numbers from the physics and the item rows |
 | 39 | labour's lines | `prompt.py:292-323` | 2 | R+T | | wear over the fittings' rows |

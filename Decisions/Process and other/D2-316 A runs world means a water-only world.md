@@ -23,6 +23,7 @@ conversation (23 Nov: "by runs only what I really care about is water only. ... 
 ## Mentioned by
 - [[D2-348 A water-only village is made able to last the year by|A water-only village is made able to last the year by (D2-348)]]
 - [[Q-91 How a water-only village is made able to last the year|How a water-only village is made able to last the year (Q-91)]]
+- [[Five monoculture worlds for 200-day runs|Five monoculture worlds for 200-day runs]]
 - [[The integrated design's open questions, in one place|The integrated design's open questions, in one place]]
 - [[U11 Worlds and gates livelihoods as data, capital matched to memory…|U11 Worlds and gates: livelihoods as data, capital matched to memory…]]
 - [[U1. Water and wild stocks the shallows by water type, the runs, the…|U1. Water and wild stocks: the shallows by water type, the runs, the…]]

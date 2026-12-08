@@ -54,7 +54,7 @@ told they exist.
 - The descriptions of techniques (row 8) may be deliberate ([[D2-263 A craft a person knows at capable or known shows, where they look|D2-263]]: what each level is shown); the rest reads as the shapes'
   wording leaving them out rather than a decision to hide them.
 
-## 4. Proposed (not decided; Q-216, amends [[D2-314 The eleven act shapes are the verb list|D2-314]]; 37.2's code)
+## 4. Proposed (not decided; [[Q-216 The rebuilt prompt hides acts and options|Q-216]], amends [[D2-314 The eleven act shapes are the verb list|D2-314]]; 37.2's code)
 
 Keep the shapes' grammar. Give the acts of family and passing on their own visible lines again (try, partner, care, watch), name
 `meet`, `write` and `rest` in the shapes they belong to, and show each act's options (range and party for hunting; fine, grand and

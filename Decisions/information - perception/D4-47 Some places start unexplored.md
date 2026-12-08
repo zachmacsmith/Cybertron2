@@ -18,10 +18,13 @@ conversation ("can it have a few nodes that start unexplored, like e.g. a quarry
 
 ## Mentioned by
 - [[D2-187 What each settlement knows at the start|What each settlement knows at the start (D2-187)]]
+- [[O-211 Fallowmere's far sources made known|Fallowmere's far sources made known (O-211)]]
+- [[What a person knows of places, held in their own memory, not by the…|What a person knows of places, held in their own memory, not by the…]]
 - [[Forays going out from the village and coming back|Forays: going out from the village and coming back]]
 - [[Proposal the landscape generator (a world under the graph)|Proposal: the landscape generator (a world under the graph)]]
 - [[Proposal the generator, stage 1 (a spec for review before it is…|Proposal: the generator, stage 1 (a spec for review before it is…]]
 - [[Proposal hidden ways (edges no one knows until they are found)|Proposal: hidden ways (edges no one knows until they are found)]]
+- [[Five monoculture worlds for 200-day runs|Five monoculture worlds for 200-day runs]]
 - [[Proposal what an agent is shown each round, attention, and…|Proposal: what an agent is shown each round, attention, and…]]
 - [[Proposal the verbs, and what each agent is shown|Proposal: the verbs, and what each agent is shown]]
 - [[Perception what an agent sees and knows|Perception: what an agent sees and knows]]

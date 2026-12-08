@@ -23,6 +23,7 @@ turned out onto a parcel on arrival, the leader not told (r1), then told by a me
 - [[Proposal what people make of wild things economies, husbandry…|Proposal: what people make of wild things: economies, husbandry…]]
 - [[A beast one leads stays with one until let go|A beast one leads stays with one until let go]]
 - [[Proposal livestock|Proposal: livestock]]
+- [[Five monoculture worlds for 200-day runs|Five monoculture worlds for 200-day runs]]
 - [[Signs for the newer systems|Signs for the newer systems]]
 - [[Proposal the verbs, and what each agent is shown|Proposal: the verbs, and what each agent is shown]]
 - [[Proposal the first wild kinds (what lives on the land, what each is…|Proposal: the first wild kinds (what lives on the land, what each is…]]

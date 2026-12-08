@@ -20,5 +20,7 @@ The three live runs of the runs world (low, medium, high; 20 Nov; about 63 dolla
 
 ## Mentioned by
 - [[W-69 Nutrition worlds|Nutrition worlds (W-69)]]
+- [[Five monoculture worlds for 200-day runs|Five monoculture worlds for 200-day runs]]
+- [[Monocultural benchmark worlds small founders, large land, long runs|Monocultural benchmark worlds: small founders, large land, long runs]]
 - [[Steered or chosen defaults, examples and wordings in what the agents…|Steered or chosen: defaults, examples and wordings in what the agents…]]
 - *and 1 index or audit notes*

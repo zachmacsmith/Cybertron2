@@ -2,12 +2,12 @@
 id: Q-108
 kind: ask
 state: closed
-updated: "2026-11-28"
+updated: "2026-12-08"
 ---
 
 # Vermin's sudden illness saturates in every world (Q-108)
 
-*closed, by relayed (provisional) · stable*
+*closed, by zach · stable*
 
 ## The question
 
@@ -26,4 +26,6 @@ updated: "2026-11-28"
 
 
 ## Mentioned by
+- [[D5-15 Vermin's sudden illness is scaled to the worlds' own rat densities|Vermin's sudden illness is scaled to the worlds' own rat densities (D5-15)]]
 - [[W-111 Priority thread a|Priority thread a (W-111)]]
+- [[W-209 Two arms on a cut-down Fallowmere|Two arms on a cut-down Fallowmere (W-209)]]

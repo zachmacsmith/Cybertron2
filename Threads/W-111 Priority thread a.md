@@ -37,6 +37,7 @@ done 24 Nov: the gate at a run's start, the old water worlds' traps, the lamprey
 - under it: [[L-190 The interface rebuild's Not done|The interface rebuild's Not done (L-190)]] (open)
 - under it: [[L-191 The shallows' richness|The shallows' richness (L-191)]] (open)
 - under it: [[L-192 Fishing at a home feeds little|Fishing at a home feeds little (L-192)]] (open)
+- under it: [[L-204 D5-2's 'every technique with what it does' not met|D5-2's 'every technique with what it does' not met (L-204)]] (open)
 - under it: [[O-5 Reconcile the audits into the records|Reconcile the audits into the records (O-5)]] (open)
 - under it: [[O-6 Set up the live check|Set up the live check (O-6)]] (closed)
 - under it: [[Q-100 Old water worlds|Old water worlds (Q-100)]] (open)
@@ -53,6 +54,9 @@ done 24 Nov: the gate at a run's start, the old water worlds' traps, the lamprey
 - under it: [[Q-111 Whether a household's keep floor yields when its people are starving|Whether a household's keep floor yields when its people are starving (Q-111)]] (closed)
 - under it: [[Q-112 D5-2 only partly met|D5-2 only partly met (Q-112)]] (open)
 - under it: [[Q-113 Yesterday's refusals do not reach the next morning's plan|Yesterday's refusals do not reach the next morning's plan (Q-113)]] (open)
+- under it: [[Q-221 Whether a household short of food with no share rule in its book…|Whether a household short of food with no share rule in its book… (Q-221)]] (open)
+- under it: [[Q-224 The arrival view counts the viewer|The arrival view counts the viewer (Q-224)]] (closed)
+- under it: [[Q-226 Whether a household's 'keep at least' floor yields when its people…|Whether a household's 'keep at least' floor yields when its people… (Q-226)]] (closed)
 - under it: [[W-109 The prompt's interface restored|The prompt's interface restored (W-109)]] (done)
 
 
@@ -77,6 +81,10 @@ done 24 Nov: the gate at a run's start, the old water worlds' traps, the lamprey
 - [[Q-111 Whether a household's keep floor yields when its people are starving|Whether a household's keep floor yields when its people are starving (Q-111)]]
 - [[Q-112 D5-2 only partly met|D5-2 only partly met (Q-112)]]
 - [[Q-113 Yesterday's refusals do not reach the next morning's plan|Yesterday's refusals do not reach the next morning's plan (Q-113)]]
+- [[Q-221 Whether a household short of food with no share rule in its book…|Whether a household short of food with no share rule in its book… (Q-221)]]
+- [[Q-224 The arrival view counts the viewer|The arrival view counts the viewer (Q-224)]]
+- [[Q-226 Whether a household's 'keep at least' floor yields when its people…|Whether a household's 'keep at least' floor yields when its people… (Q-226)]]
+- [[Q-227 Whether the 10 kg on-foot limit should rise now that bulk goods weigh…|Whether the 10 kg on-foot limit should rise now that bulk goods weigh… (Q-227)]]
 - [[W-13 Brookend survival world, rerun p2|Brookend survival world, rerun p2 (W-13)]]
 - [[W-34 Worlds for the peoples benchmark|Worlds for the peoples benchmark (W-34)]]
 - [[W-48 Build brief 5, river and water|Build brief 5, river and water (W-48)]]
@@ -93,8 +101,4 @@ done 24 Nov: the gate at a run's start, the old water worlds' traps, the lamprey
 - [[L-187 Regressions from the wave for stage 5b|Regressions from the wave for stage 5b (L-187)]]
 - [[L-188 Smaller regressions from the wave|Smaller regressions from the wave (L-188)]]
 - [[L-189 Interface and resolver faults from World 0b's refusals|Interface and resolver faults from World 0b's refusals (L-189)]]
-- [[L-190 The interface rebuild's Not done|The interface rebuild's Not done (L-190)]]
-- [[L-191 The shallows' richness|The shallows' richness (L-191)]]
-- [[L-192 Fishing at a home feeds little|Fishing at a home feeds little (L-192)]]
-- [[O-5 Reconcile the audits into the records|Reconcile the audits into the records (O-5)]]
-- … and 3 more
+- … and 9 more

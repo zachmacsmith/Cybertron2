@@ -129,4 +129,4 @@ The whole engine; `feature_packages.md` (to be revised or replaced by this); `sp
 ## Sources
 
 `engine_overhaul.md` ([[D4-103 The engine overhaul goes ahead, in phases|D4-103]]); `feature_packages.md`; `docs/review/40_feature_packages/`; `docs/review/37_growth/02zzzm_patterns/`; `wave_regressions.md`;
-`prompt_compare.md`; `build_gaps.md`; `generality.md`; decisions [[D2-244 The engine's reworking into feature packages|D2-244]], [[D2-350 Every act and every technique a person can take is registered with…|D2-350]] to [[D2-357 D2-306 as meant|D2-357]], D5-2.
+`prompt_compare.md`; `build_gaps.md`; `generality.md`; decisions [[D2-244 The engine's reworking into feature packages|D2-244]], [[D2-350 Every act and every technique a person can take is registered with…|D2-350]] to [[D2-357 D2-306 as meant|D2-357]], [[D5-2 The prompt's interface shows every act a person can take, each with a…|D5-2]].

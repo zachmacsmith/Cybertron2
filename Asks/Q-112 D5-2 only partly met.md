@@ -21,3 +21,10 @@ updated: "2026-11-27"
 
 ## Linked
 - parent: [[W-111 Priority thread a|Priority thread a (W-111)]]
+
+
+## Mentioned by
+- [[Q-228 Whether the craft lines|Whether the craft lines (Q-228)]]
+- [[W-205 Every craft's lines by familiarity|Every craft's lines by familiarity (W-205)]]
+- [[L-204 D5-2's 'every technique with what it does' not met|D5-2's 'every technique with what it does' not met (L-204)]]
+- [[Each craft's lines by familiarity|Each craft's lines by familiarity]]

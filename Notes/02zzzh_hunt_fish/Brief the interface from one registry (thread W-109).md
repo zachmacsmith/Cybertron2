@@ -36,7 +36,7 @@ complete, but showed everyone everything and carried world mechanics in its desc
   does, how it is said, its arguments and every option, its cost) and what it needs, shown to each person at the detail their
   familiarity gives; one without them is a build error. Shapes organise: every act is listed under its shape on a line of its own,
   never folded into another act's sentence.
-- **D5-2** (Zach, 24 Nov, recorded by session bench): "interface is not world": every act with what it does and its options, every
+- **[[D5-2 The prompt's interface shows every act a person can take, each with a…|D5-2]]** (Zach, 24 Nov, recorded by session bench): "interface is not world": every act with what it does and its options, every
   technique of the person's with what it does; only the world (yields, seasons, ecology, where things are) left to memory and
   seeded lines.
 - **[[D2-314 The eleven act shapes are the verb list|D2-314]]:** the eleven shapes stay as the organisation (go, gather, set, tend, make, work, build, move, change, agree, force), each

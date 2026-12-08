@@ -26,6 +26,7 @@ the economy check's fixed numbers (engine/capacity.py PLOT and WILD, landgen/eco
 - [[Economic calibration one time scale, and mechanics that make…|Economic calibration: one time scale, and mechanics that make…]]
 - [[Proposal world generation as one history, with pins met in the loop|Proposal: world generation as one history, with pins met in the loop]]
 - [[Proposal living populations on the land (a generalised ecology layer)|Proposal: living populations on the land (a generalised ecology layer)]]
+- [[Monocultural benchmark worlds small founders, large land, long runs|Monocultural benchmark worlds: small founders, large land, long runs]]
 - [[A declared process model the engine says what its economy is, as…|A declared process model: the engine says what its economy is, as…]]
 - [[The declared process model|The declared process model]]
 - [[Carrying capacity|Carrying capacity]]

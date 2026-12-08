@@ -23,6 +23,7 @@ M1's per-feature node filters
 - [[D2-74 Some signs carry between nodes|Some signs carry between nodes (D2-74)]]
 - [[Q-18 D2-74 amends D4-35|D2-74 amends D4-35 (Q-18)]]
 - [[L-194 Signs that cross an edge to the next place|Signs that cross an edge to the next place (L-194)]]
+- [[What a person knows of places, held in their own memory, not by the…|What a person knows of places, held in their own memory, not by the…]]
 - [[What an agent is shown the world and its rules, not choices made for…|What an agent is shown: the world and its rules, not choices made for…]]
 - [[Knowing one's beasts memory and noticing, not a list|Knowing one's beasts: memory and noticing, not a list]]
 - [[Proposal the environment over time (one scheduler for eras, years…|Proposal: the environment over time (one scheduler for eras, years…]]
@@ -59,6 +60,5 @@ M1's per-feature node filters
 - [[Design wave part 3a, keeping processing containers, the smokehouse…|Design wave part 3a, keeping: processing containers, the smokehouse…]]
 - [[Design wave part 4, the people what they are told, what they know…|Design wave part 4, the people: what they are told, what they know…]]
 - [[Review 38.20 the decisions still open, by what they block|Review 38.20: the decisions still open, by what they block]]
-- [[38.37 Everything an agent is shown inventory, origins, what it does…|38.37: Everything an agent is shown: inventory, origins, what it does…]]
-- … and 2 more
+- … and 3 more
 - *and 1 index or audit notes*

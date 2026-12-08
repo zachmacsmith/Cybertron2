@@ -4,7 +4,7 @@
 
 > A small set of verbs acts on many objects; new and richer acts are added as data on those verbs, and agents come to know them in the world, not from a complete manual. Moving house is one of the things agents can do, not a special feature.
 
-## Decided (20)
+## Decided (22)
 - [[D2-93 Modifiers on verbs|Modifiers on verbs (D2-93)]]
 - [[D2-94 for (D2-37) and the sowing method (D2-54) are modifiers|`for` (D2-37) and the sowing method (D2-54) are modifiers (D2-94)]]
 - [[D2-96 Rot and burial|Rot and burial (D2-96)]]
@@ -12,6 +12,7 @@
 - [[D2-112 Modifiers are techniques|Modifiers are techniques (D2-112)]]
 - [[D2-155 Storage takes space|Storage takes space (D2-155)]]
 - [[D2-157 Fuel in heat|Fuel in heat (D2-157)]]
+- [[D2-314 The eleven act shapes are the verb list|The eleven act shapes are the verb list (D2-314)]]
 - [[D4-24 The world grows by data, and agents explore and learn it|The world grows by data, and agents explore and learn it (D4-24)]]
 - [[D4-29 No aims for now|No aims for now (D4-29)]]
 - [[D4-32 Too heavy to set off|Too heavy to set off (D4-32)]]
@@ -25,3 +26,4 @@
 - [[D4-96 Using the store at home|Using the store at home (D4-96)]]
 - [[D4-97 Decisions on 38.51's list|Decisions on 38.51's list (D4-97)]]
 - [[D4-123 A lesson is in the teacher's craft|A lesson is in the teacher's craft (D4-123)]]
+- [[D5-2 The prompt's interface shows every act a person can take, each with a…|The prompt's interface shows every act a person can take, each with a… (D5-2)]]

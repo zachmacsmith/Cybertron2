@@ -21,6 +21,7 @@ conversation ("I would adopt it where ... whoever gives care that day ... whoeve
 
 ## Mentioned by
 - [[D4-57 A custom can be held by households, not only by places|A custom can be held by households, not only by places (D4-57)]]
+- [[D5-28 The lines a person keeps word for word|The lines a person keeps word for word (D5-28)]]
 - [[Q-K1 Kept for good|Kept for good (Q-K1)]]
 - [[L-12 (Closed 2 Nov|(Closed 2 Nov (L-12)]]
 - [[L-25 Beliefs, values and customs|Beliefs, values and customs (L-25)]]
@@ -35,6 +36,7 @@ conversation ("I would adopt it where ... whoever gives care that day ... whoeve
 - [[Proposal life (partners, children, growing up, death, inheritance)|Proposal: life (partners, children, growing up, death, inheritance)]]
 - [[Proposal livestock|Proposal: livestock]]
 - [[Proposal living populations on the land (a generalised ecology layer)|Proposal: living populations on the land (a generalised ecology layer)]]
+- [[The kept lines shown as Your long-term memories|The kept lines shown as "Your long-term memories"]]
 - [[Proposal what an agent is shown each round, attention, and…|Proposal: what an agent is shown each round, attention, and…]]
 - [[U11 Worlds and gates livelihoods as data, capital matched to memory…|U11 Worlds and gates: livelihoods as data, capital matched to memory…]]
 - [[The declared process model|The declared process model]]

@@ -20,6 +20,7 @@ fixed old-age numbers chosen for the run's length alone
 
 
 ## Mentioned by
+- [[D5-15 Vermin's sudden illness is scaled to the worlds' own rat densities|Vermin's sudden illness is scaled to the worlds' own rat densities (D5-15)]]
 - [[Q-108 Vermin's sudden illness saturates in every world|Vermin's sudden illness saturates in every world (Q-108)]]
 - [[Proposal children as a choice, counted in days (costs, care, growing…|Proposal: children as a choice, counted in days (costs, care, growing…]]
 - [[Proposal life (partners, children, growing up, death, inheritance)|Proposal: life (partners, children, growing up, death, inheritance)]]

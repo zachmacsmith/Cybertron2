@@ -21,6 +21,7 @@ conversation (22 Nov: "Handling units (Recommended)")
 
 
 ## Mentioned by
+- [[Q-227 Whether the 10 kg on-foot limit should rise now that bulk goods weigh…|Whether the 10 kg on-foot limit should rise now that bulk goods weigh… (Q-227)]]
 - [[W-85 The wave's integrated design|The wave's integrated design (W-85)]]
 - [[The integrated design's open questions, in one place|The integrated design's open questions, in one place]]
 - [[U0 the basis in code (stage 1)|U0: the basis in code (stage 1)]]

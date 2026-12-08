@@ -1,10 +1,32 @@
 # All offers
 
 ## Open
+- [[O-222 Write up a proposal|Write up a proposal (O-222)]] (open)
+- [[O-219 Delete the two bot runs published by mistake after Zach said bot runs…|Delete the two bot runs published by mistake after Zach said bot runs… (O-219)]] (open)
+- [[O-217 Run competent bots for one in-game year per livelihood|Run competent bots for one in-game year per livelihood (O-217)]] (open)
+- [[O-216 Run Fallowmere for one in-game year|Run Fallowmere for one in-game year (O-216)]] (open)
+- [[O-214 A leverage world on the cybertron2 needs|A leverage world on the cybertron2 needs (O-214)]] (open)
+- [[O-213 Repeat the craft-lines comparison to measure chance|Repeat the craft-lines comparison to measure chance (O-213)]] (open)
+- [[O-211 Fallowmere's far sources made known|Fallowmere's far sources made known (O-211)]] (open)
+- [[O-210 A Fallowmere where growth can last 200 days|A Fallowmere where growth can last 200 days (O-210)]] (open)
+- [[O-209 Fallowmere's founders form more couples|Fallowmere's founders form more couples (O-209)]] (open)
+- [[O-206 A separate session that only runs the 200-day monoculture arms|A separate session that only runs the 200-day monoculture arms (O-206)]] (open)
+- [[O-205 A salience test of the fixed prompt|A salience test of the fixed prompt (O-205)]] (open)
+- [[O-203 A pre-generation check in the monoculture maker|A pre-generation check in the monoculture maker (O-203)]] (open)
 - [[O-5 Reconcile the audits into the records|Reconcile the audits into the records (O-5)]] (open)
 - [[O-1 A first wiki generated from the spec as it stands, as a private page…|A first wiki generated from the spec as it stands, as a private page… (O-1)]] (open)
 
-## Closed (5)
+## Closed (15)
+- [[O-221 Rerun the Opus-heads arms on the code their worlds' 5.5 arms ran on|Rerun the Opus-heads arms on the code their worlds' 5.5 arms ran on (O-221)]]
+- [[O-220 Run all-Haiku 5.5 controls of Fallowmere|Run all-Haiku 5.5 controls of Fallowmere (O-220)]]
+- [[O-218 Publish the finished runs not yet on Hugging Face|Publish the finished runs not yet on Hugging Face (O-218)]]
+- [[O-215 Fix the plough and hoe to break unbroken ground before turning a…|Fix the plough and hoe to break unbroken ground before turning a… (O-215)]]
+- [[O-212 Redo the 138 craft descriptions so each names the need it answers and…|Redo the 138 craft descriptions so each names the need it answers and… (O-212)]]
+- [[O-208 A fourth Fallowmere household next door, specialised to its place|A fourth Fallowmere household next door, specialised to its place (O-208)]]
+- [[O-207 Seed Fallowmere with two missing crafts and restart its five arms…|Seed Fallowmere with two missing crafts and restart its five arms… (O-207)]]
+- [[O-204 Read World 0b's agents' own reasoning on days they could have tried…|Read World 0b's agents' own reasoning on days they could have tried… (O-204)]]
+- [[O-202 Build the farmer, herder and miller seeded lines|Build the farmer, herder and miller seeded lines (O-202)]]
+- [[O-201 Build World 0's maker|Build World 0's maker (O-201)]]
 - [[O-6 Set up the live check|Set up the live check (O-6)]]
 - [[O-4 Bridge the backward family-tree build into world generation as an…|Bridge the backward family-tree build into world generation as an… (O-4)]]
 - [[O-3 Build the switches that turn a food source off in a world|Build the switches that turn a food source off in a world (O-3)]]

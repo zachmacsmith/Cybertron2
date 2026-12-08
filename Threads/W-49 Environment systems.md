@@ -56,6 +56,7 @@ proposal accepted in part 17 Nov ([[D2-221 The land in three speeds|D2-221]] to 
 - [[L-146 Peat as fuel where there is bog|Peat as fuel where there is bog (L-146)]]
 - [[L-161 Ice and the freeze|Ice and the freeze (L-161)]]
 - [[L-163 Fishing through ice|Fishing through ice (L-163)]]
+- [[Monocultural benchmark worlds small founders, large land, long runs|Monocultural benchmark worlds: small founders, large land, long runs]]
 - [[River signs the water as people sense it|River signs: the water as people sense it]]
 - [[Thread tracking a registry, hooks, checks and a commit schema|Thread tracking: a registry, hooks, checks and a commit schema]]
 - [[The build plan|The build plan]]

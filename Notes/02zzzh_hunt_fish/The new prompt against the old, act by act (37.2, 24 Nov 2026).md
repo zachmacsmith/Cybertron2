@@ -8,7 +8,7 @@ updated: "2026-11-24"
 *note · `docs/review/37_growth/02zzzh_hunt_fish/prompt_compare.md`*
 
 
-At Zach's ask, after session bench's audit (docs/review/39_monoculture/prompt_audit.md on its branch; D5-2, "interface is not
+At Zach's ask, after session bench's audit (docs/review/39_monoculture/prompt_audit.md on its branch; [[D5-2 The prompt's interface shows every act a person can take, each with a…|D5-2]], "interface is not
 world"). Read in full: Osric's day-0 system prompt under the rebuilt core (2,016 words) and under the old prompt (7,174), copied to
 `iface_ref/`; every handler in `engine/verbs.VERBS` (40) and its `args`; `engine/shapes.py` (SHAPES, FACE, `crafts_by_shape`,
 `lines`); checked against the code where an act refuses without an argument.
@@ -77,9 +77,9 @@ world"). Read in full: Osric's day-0 system prompt under the rebuilt core (2,016
 
 - Better: the core's twelve lines (how life goes) are clearer than the old's; the rules grammar; one's crafts by level, one's own
   first; no option list ([[D2-286 The list of what one could do today|D2-286]]).
-- Rightly left to memory (world, D5-2): the food table, fuel heat, fittings' wear counts, the weights table, units by season.
+- Rightly left to memory (world, [[D5-2 The prompt's interface shows every act a person can take, each with a…|D5-2]]): the food table, fuel heat, fittings' wear counts, the weights table, units by season.
 
-## 7. What the restoration should do (D5-2, within the shapes' grammar)
+## 7. What the restoration should do ([[D5-2 The prompt's interface shows every act a person can take, each with a…|D5-2]], within the shapes' grammar)
 
 Every act in `VERBS` reachable by a shape is named in its shape's line with its own arguments and options and their costs; the
 family acts (try, partner, care, watch, teach, learn) on their own lines; meet, write, erase, withdraw named; set shown whenever

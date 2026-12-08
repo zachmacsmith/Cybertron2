@@ -12,7 +12,7 @@ updated: "2026-11-28"
 
 **Status:** discussion (24 Nov 2026), opened at Zach's ask; scope settled by Zach ([[Q-101 The two priority threads' scope|Q-101]], [[Q-100 Old water worlds|Q-100]]); acceptance for him to confirm.
 **Owner:** session stable (from 24 Nov; 37.2 handed over). **Thread:** [[W-111 Priority thread a|W-111]] (priority thread a).
-**Runs it serves:** comparative, longer-term monoculture runs between models (session bench's World 0b, W-201 to W-203, and others).
+**Runs it serves:** comparative, longer-term monoculture runs between models (session bench's World 0b, [[W-201 Monocultural benchmark worlds|W-201]] to [[W-203 Build Fallowmere|W-203]], and others).
 
 ## Start here (for the agent taking this thread)
 
@@ -45,10 +45,10 @@ parts ([[W-107 Stage 5b of the wave, the gaps closed|W-107]]) wait; stage 5b's f
 
 | Area | Fault | Source | Record |
 |---|---|---|---|
-| Interface | acts and options not shown; techniques without what they do; sowing refused for an argument never shown; one rules grammar; gear line, source line, waiting today | prompt_compare.md; wave_regressions 2, 3, 10, 11 | [[W-109 The prompt's interface restored|W-109]] (in flight), D5-2, [[D2-350 Every act and every technique a person can take is registered with…|D2-350]] to [[D2-352 Familiarity and the interface|D2-352]], [[D2-356 A technique's name, what it does, what it needs and its working hints…|D2-356]] |
+| Interface | acts and options not shown; techniques without what they do; sowing refused for an argument never shown; one rules grammar; gear line, source line, waiting today | prompt_compare.md; wave_regressions 2, 3, 10, 11 | [[W-109 The prompt's interface restored|W-109]] (in flight), [[D5-2 The prompt's interface shows every act a person can take, each with a…|D5-2]], [[D2-350 Every act and every technique a person can take is registered with…|D2-350]] to [[D2-352 Familiarity and the interface|D2-352]], [[D2-356 A technique's name, what it does, what it needs and its working hints…|D2-356]] |
 | Interface and parse | World 0b's refusals: "sleep ... None" made with no sleep asked, "to my hands" read as racks, "wild food" storing refused, "for my household" unread, burial unreachable, "say" among the acts, a lesson without fields | bench's w0b_failures.md | [[L-189 Interface and resolver faults from World 0b's refusals|L-189]] (in [[W-109 The prompt's interface restored|W-109]]'s brief) |
 | Old worlds | old water worlds cannot set traps (nobody holds or can make one); `World()` runs worlds its gate check refuses | wave_regressions 1 | [[Q-100 Old water worlds|Q-100]] |
-| Founders | other villages' households seeded as neighbours, also across unexplored places | [[D2-349 Founders' seeded lines about other households follow where they live…|D2-349]]; bench's L-202 | stage 5b part 3 item, moved here |
+| Founders | other villages' households seeded as neighbours, also across unexplored places | [[D2-349 Founders' seeded lines about other households follow where they live…|D2-349]]; bench's [[L-202 livelihoods.fill seeds every household as a neighbour of every other|L-202]] | stage 5b part 3 item, moved here |
 | Founders | fisher lines assume an eel run on any water | wave_regressions 8 | [[L-187 Regressions from the wave for stage 5b|L-187]] |
 | Founders | the farmer's seed lines may set seed per plot too high (World 0b kept 96 grain against 32 held) | bench | [[L-185 The farmer's seed lines|L-185]] |
 | Herds | an unnamed slaughter fell on a neighbour's herd; [[D2-304 An unnamed act on several of one's own things at a place|D2-304]] built only for several of one's own | bench, branch 1e799387 | [[L-189 Interface and resolver faults from World 0b's refusals|L-189]] note; review bench's fix |
@@ -62,7 +62,7 @@ parts ([[W-107 Stage 5b of the wave, the gaps closed|W-107]]) wait; stage 5b's f
 The list is a starting point: the first task is to confirm each against main and add what the run worlds meet that is not here.
 
 ### 3. Merge what other sessions fixed in this code
-Session bench's branch `claude/fervent-carson-601q18` (W-201 to W-203) holds fixes in 37.2's files: `verbs._try` (the partner read
+Session bench's branch `claude/fervent-carson-601q18` ([[W-201 Monocultural benchmark worlds|W-201]] to [[W-203 Build Fallowmere|W-203]]) holds fixes in 37.2's files: `verbs._try` (the partner read
 from "target"), `book.py` GRAMMAR's `keep` wording and `_voice` (an orphaned household), `livelihoods.fill` (a specialism read
 only from the living that has it), `farm._herd_on` (the slaughter's target). Review and merge them with bench.
 

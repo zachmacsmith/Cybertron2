@@ -23,5 +23,6 @@ conversation (28 Nov: "Yes this is good I would have asked you to undo it. Since
 
 ## Mentioned by
 - [[Q-111 Whether a household's keep floor yields when its people are starving|Whether a household's keep floor yields when its people are starving (Q-111)]]
+- [[Q-226 Whether a household's 'keep at least' floor yields when its people…|Whether a household's 'keep at least' floor yields when its people… (Q-226)]]
 - [[A stable engine for comparative runs everything built so far tidied…|A stable engine for comparative runs: everything built so far tidied…]]
 - [[Standing orders|Standing orders]]

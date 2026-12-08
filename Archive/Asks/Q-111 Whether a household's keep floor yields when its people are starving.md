@@ -27,4 +27,5 @@ updated: "2026-11-28"
 
 ## Mentioned by
 - [[D6-1 A household's or a person's rules hold as written, a keep floor…|A household's or a person's rules hold as written, a keep floor… (D6-1)]]
+- [[Q-226 Whether a household's 'keep at least' floor yields when its people…|Whether a household's 'keep at least' floor yields when its people… (Q-226)]]
 - [[A stable engine for comparative runs everything built so far tidied…|A stable engine for comparative runs: everything built so far tidied…]]

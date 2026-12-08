@@ -4,7 +4,7 @@
 
 > Every rule Zach has set about how the work is done, in one place (D2-253): how things are recorded and tracked, how he is asked and shown things, how code, commits and branches go, what may be built or run without him, where documents go. Each line cites its decision, or the rule it was first writte
 
-## Decided (26)
+## Decided (29)
 - [[D2-232 The records as items|The records as items (D2-232)]]
 - [[D2-233 One tool for the records|One tool for the records (D2-233)]]
 - [[D2-234 Documents in the web|Documents in the web (D2-234)]]
@@ -25,9 +25,12 @@
 - [[D2-298 Bot runs test interfaces and basic functioning only|Bot runs test interfaces and basic functioning only (D2-298)]]
 - [[D2-300 Every item Zach defers or flags is tagged with the prospective…|Every item Zach defers or flags is tagged with the prospective… (D2-300)]]
 - [[D2-313 For this wave|For this wave (D2-313)]]
+- [[D2-332 Live run 1 (each of its arms) is published to the Hugging Face…|Live run 1 (each of its arms) is published to the Hugging Face… (D2-332)]]
 - [[D2-353 Everything new in the engine is built within the agreed architecture…|Everything new in the engine is built within the agreed architecture… (D2-353)]]
 - [[D2-354 The architecture is a healthy balance, not a strict one|The architecture is a healthy balance, not a strict one (D2-354)]]
 - [[D2-355 Tests a change runs only the tests of the modules it touches|Tests: a change runs only the tests of the modules it touches (D2-355)]]
+- [[D5-11 A suspected engine fault found while reading runs is not sent to…|A suspected engine fault found while reading runs is not sent to… (D5-11)]]
+- [[D5-27 Every run played by models is published to the Hugging Face dataset…|Every run played by models is published to the Hugging Face dataset… (D5-27)]]
 - [[DR-1 Substitute, don't layer|Substitute, don't layer (DR-1)]]
 - [[DR-2 Shared records and decisions live on main, never stranded on feature…|Shared records and decisions live on main, never stranded on feature… (DR-2)]]
 - [[DV-1 Every new record id|Every new record id (DV-1)]]

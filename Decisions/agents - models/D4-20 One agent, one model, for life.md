@@ -23,6 +23,7 @@ devlog #16, 09 §3b.5
 - [[A benchmark by living descendants, on a ladder of worlds|A benchmark by living descendants, on a ladder of worlds]]
 - [[Proposal the landscape generator (a world under the graph)|Proposal: the landscape generator (a world under the graph)]]
 - [[Proposal life (partners, children, growing up, death, inheritance)|Proposal: life (partners, children, growing up, death, inheritance)]]
+- [[Seat models a household's head on one model, the rest on another|Seat models: a household's head on one model, the rest on another]]
 - [[Models and casts|Models and casts]]
 - [[Birth and death partners, children, growing up, old age, succession|Birth and death: partners, children, growing up, old age, succession]]
 - [[Life stages|Life stages]]

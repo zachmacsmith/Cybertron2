@@ -22,5 +22,6 @@ live runs only on your go; publishing to Hugging Face only on your go; run logs 
 
 
 ## Mentioned by
+- [[D5-27 Every run played by models is published to the Hugging Face dataset…|Every run played by models is published to the Hugging Face dataset… (D5-27)]]
 - [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
 - *and 1 index or audit notes*

@@ -27,9 +27,12 @@ paused after day 30 (20 Nov, Zach: 'Let it finish day 29 and 30'): 42 alive, 22 
 
 ## Mentioned by
 - [[W-48 Build brief 5, river and water|Build brief 5, river and water (W-48)]]
+- [[W-201 Monocultural benchmark worlds|Monocultural benchmark worlds (W-201)]]
 - [[L-128 'salt pan' names two things|'salt pan' names two things (L-128)]]
 - [[L-140 A death in the day's work|A death in the day's work (L-140)]]
 - [[A lesson is in the teacher's craft|A lesson is in the teacher's craft]]
+- [[Five monoculture worlds for 200-day runs|Five monoculture worlds for 200-day runs]]
+- [[Monocultural benchmark worlds small founders, large land, long runs|Monocultural benchmark worlds: small founders, large land, long runs]]
 - [[Resume from the last finished day, without replay|Resume from the last finished day, without replay]]
 - [[Shared units food value, weight and work on one basis|Shared units: food value, weight and work on one basis]]
 - [[Thread tracking a registry, hooks, checks and a commit schema|Thread tracking: a registry, hooks, checks and a commit schema]]

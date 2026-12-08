@@ -1,6 +1,17 @@
 # All threads
 
 ## Open
+- [[W-215 The craft comparison's third arm|The craft comparison's third arm (W-215)]] (queued)
+- [[W-214 Narrowdale's swapped arm|Narrowdale's swapped arm (W-214)]] (queued)
+- [[W-213 Narrowdale's first arm|Narrowdale's first arm (W-213)]] (queued)
+- [[W-212 Narrowdale, the second bicultural world|Narrowdale, the second bicultural world (W-212)]] (queued)
+- [[W-211 Marchwater's first runs|Marchwater's first runs (W-211)]] (queued)
+- [[W-210 Design the first bicultural world|Design the first bicultural world (W-210)]] (queued)
+- [[W-209 Two arms on a cut-down Fallowmere|Two arms on a cut-down Fallowmere (W-209)]] (queued)
+- [[W-204 200-day monoculture runs on Fallowmere and the Scattering, the five…|200-day monoculture runs on Fallowmere and the Scattering, the five… (W-204)]] (active)
+- [[W-203 Build Fallowmere|Build Fallowmere (W-203)]] (active)
+- [[W-202 World 0 live runs|World 0 live runs (W-202)]] (active)
+- [[W-201 Monocultural benchmark worlds|Monocultural benchmark worlds (W-201)]] (active)
 - [[W-113 Consolidating 37.4's threads and the open asks|Consolidating 37.4's threads and the open asks (W-113)]] (active)
 - [[W-112 Priority thread b|Priority thread b (W-112)]] (active)
 - [[W-111 Priority thread a|Priority thread a (W-111)]] (active)
@@ -47,7 +58,15 @@
 - [[W-25 Keeping each world's full 150 m land with it|Keeping each world's full 150 m land with it (W-25)]] (waiting)
 - [[W-12 Forays trips out into the land and back, with what is found and told|Forays: trips out into the land and back, with what is found and told (W-12)]] (queued)
 
-## Closed (74)
+## Closed (82)
+- [[W-219 Fallowmere with each household head on Fable 5.2 and the rest on…|Fallowmere with each household head on Fable 5.2 and the rest on… (W-219)]]
+- [[W-218 Opus-heads arms rerun on the code their worlds' 5.5 arms ran on|Opus-heads arms rerun on the code their worlds' 5.5 arms ran on (W-218)]]
+- [[W-217 All-Haiku 5.5 controls of Fallowmere|All-Haiku 5.5 controls of Fallowmere (W-217)]]
+- [[W-216 Opus heads, Haiku households|Opus heads, Haiku households (W-216)]]
+- [[W-208 The craft descriptions rewritten to D5-14|The craft descriptions rewritten to D5-14 (W-208)]]
+- [[W-207 The craft lines rewritten to D5-13|The craft lines rewritten to D5-13 (W-207)]]
+- [[W-206 The craft lines triaged to soft limits by level, shorter for the 87…|The craft lines triaged to soft limits by level, shorter for the 87… (W-206)]]
+- [[W-205 Every craft's lines by familiarity|Every craft's lines by familiarity (W-205)]]
 - [[W-109 The prompt's interface restored|The prompt's interface restored (W-109)]]
 - [[W-105 The founders' seeded lines for every built livelihood|The founders' seeded lines for every built livelihood (W-105)]]
 - [[W-104 Build the after-runs list from live run 1|Build the after-runs list from live run 1 (W-104)]]

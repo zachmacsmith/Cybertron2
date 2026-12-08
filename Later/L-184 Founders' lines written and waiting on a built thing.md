@@ -17,3 +17,7 @@ updated: "2026-11-24"
 
 ## Linked
 - parent: [[W-107 Stage 5b of the wave, the gaps closed|Stage 5b of the wave, the gaps closed (W-107)]]
+
+
+## Mentioned by
+- [[Q-241 Bone is given by nothing in the engine, so a bone hook cannot be made|Bone is given by nothing in the engine, so a bone hook cannot be made (Q-241)]]
