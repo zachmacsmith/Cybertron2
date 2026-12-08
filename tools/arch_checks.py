@@ -13,6 +13,12 @@ protected (default 1): each subcommand prints Markdown for the run's summary.
   stranded [--main REF]
                        record items (decisions, asks, conflicts, threads: D, Q, C, W) that a remote branch holds and main does
                        not, or holds differently (DR-2 (3)): run nightly. Reports; --strict fails.
+  behaviour --base REF  the worlds Zach named (BEHAVIOUR: the monocultural and the big shared runs' worlds) played by bots on this
+                       tree and on the merge base, compared (WB-2, defaults 2 and 5; the one harness, WA-8): the first step whose
+                       world differs (by value), the fields that differ at the end, the outcome counts (events by kind, acts
+                       refused, deaths), kinds that fell to none, the prompts and the reply schemas that changed. A change in
+                       behaviour needs a `Behaviour-Change:` trailer saying why; a change in what agents read, an
+                       `Instrument-Change:` trailer. Reports; --strict fails. Nothing is stored.
   shard --index I --of N
                        the test files of shard I of N, balanced by the seconds measured per file (tests/durations.json), so
                        CI runs the whole suite on every change in N parallel jobs (default 4, revised: builder_review.md §5).
@@ -47,7 +53,7 @@ KNOWN = {
 
 # What counts as a check (default 3). Whole files, and lines added elsewhere.
 PROTECTED = ("cybertron2/landgen/gates.py", "cybertron2/landgen/gate_check.py", "tools/arch_checks.py", "tools/hygiene.py",
-             ".github/workflows/", "tests/reference/", "tests/slow_tests.txt")   # tests/reference/: arch's blessed runs (WA-8)
+             ".github/workflows/", "tests/slow_tests.txt", "tests/fixtures/mono_", "tests/fixtures/world0b_")   # the worlds behaviour plays
 ADDED = (("cybertron2/specs/", re.compile(r"\b(warn_only|waive|allow_weak)\b"), "a waiver added to a world"),
          ("tests/", re.compile(r"pytest\.mark\.(skip|xfail)|pytest\.(skip|xfail)\("), "a test skipped or expected to fail"))
 CODE = ("cybertron2/", "c2viz/", "tests/", "tools/", "pyproject.toml")
@@ -277,6 +283,187 @@ def stranded(args) -> int:
     return 1 if (found and args.strict) else 0
 
 
+# ---- behaviour -----------------------------------------------------------------------------------------------------------
+# The one harness for bot runs and prompts (WB-2; arch's withdrawn in its favour, board 8 Dec, WA-8). Each world is played by bots
+# on this tree and on the merge base, on the same machine, and compared; nothing is stored (bot runs are deterministic).
+
+# The worlds Zach named (8 Dec, through arch: "the ones used for monocultural runs or very big shared runs"): path from the
+# repository root, and the bots that play it ("runs": the runs bots, which reach more of Eelmouth).
+BEHAVIOUR = {
+    "world0b": ("tests/fixtures/world0b_sonnet55.yaml", True),
+    "m1": ("tests/fixtures/mono_m1.yaml", True),
+    "m5": ("tests/fixtures/mono_m5.yaml", True),
+    "w4": ("cybertron2/specs/peoples/w4.yaml", True),
+    "runs_models": ("cybertron2/specs/water/runs_models.yaml", True),
+    "eelmouth": ("cybertron2/specs/nutrition/eelmouth.yaml", "runs"),
+}
+BEHAVIOUR_DAYS = 6
+SCHEMA_PEOPLE = 5          # reply schemas compared for this many people a world (the first by name alive at the end)
+
+
+def canonical(x) -> str:
+    return json.dumps(x, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+
+
+def play(args) -> int:
+    """Run inside a tree (PYTHONPATH = the tree): play one world with bots and write what the comparison reads to out/summary.json.
+    The world compared by value (keys sorted: rows moved without a value changed are no difference); outcome counts; every request's
+    text and each system prompt; the reply schema at the end."""
+    import hashlib
+    import sqlite3
+    import zlib
+    from cybertron2.engine import run as R
+    out = Path(args.out)
+    bots = {"true": True, "runs": "runs"}[args.bots]
+    with contextlib.redirect_stdout(io.StringIO()):
+        R.run(args.spec, out, days=args.days, bots=bots)
+    con = sqlite3.connect(str(out / "run.db"))
+    steps, final = {}, None
+    for step, z in con.execute("SELECT s.step, c.z FROM steps s JOIN checkpoints c ON c.step = s.step AND c.attempt = s.attempt "
+                               "WHERE s.status = 'committed' ORDER BY s.rowid"):
+        final = json.loads(zlib.decompress(z))["world"]
+        steps[step] = hashlib.sha256(canonical(final).encode()).hexdigest()[:16]
+    counts = collections.Counter(f"event {k}" for (k,) in con.execute("SELECT kind FROM events"))
+    blobs = dict(con.execute("SELECT sha, z FROM blobs"))
+    prompts = {f"{key}": zlib.decompress(blobs[sha]).decode() for key, sha in
+               con.execute("SELECT key, message_sha FROM requests WHERE attempt = 1 AND message_sha IS NOT NULL") if sha in blobs}
+    con.close()
+    for line in (out / "turns.jsonl").read_text().splitlines():
+        counts["acts refused"] += sum(1 for x in json.loads(line).get("results") or [] if str(x).startswith("Not done"))
+    for line in (out / "days.jsonl").read_text().splitlines():
+        counts["deaths"] += len(json.loads(line).get("deaths") or [])
+    run = json.loads((out / "run.json").read_text())
+    for agent, text in (run.get("systems") or {}).items():
+        prompts[f"system {agent}"] = text if isinstance(text, str) else canonical(text)
+    schemas = {}
+    try:                                                     # the reply schema models answer in (arch, WA-8): enums can reorder
+        from cybertron2.engine import prompt as PR          # when rows move, with no prompt line changed
+        from cybertron2.engine import waters as WA
+        from cybertron2.engine.here import Here, Mind
+        from cybertron2.engine.world import World
+        w = World(run["spec"])
+        w.s = final
+        WA.link(w)                                           # a body's stock one record again (D2-229)
+        for a in sorted(p for p, v in final["people"].items() if v.get("alive", True))[:SCHEMA_PEOPLE]:
+            schemas[a] = json.dumps(PR.schema_for(Here(w, a), Mind(w, a)), indent=1, ensure_ascii=False)
+    except Exception as e:  # noqa: BLE001 -- an older tree may lack these; the comparison says so
+        schemas = {"(not read)": f"{type(e).__name__}: {e}"}
+    (out / "summary.json").write_text(canonical({"steps": steps, "final": final, "counts": counts, "prompts": prompts,
+                                                 "schemas": schemas}))
+    return 0
+
+
+def play_in(tree: Path, name: str, days: int, out: Path) -> dict:
+    """Play `name` with the code of `tree`; the tree's own copy of the world when it has one, else this tree's."""
+    import os
+    rel, bots = BEHAVIOUR[name]
+    spec = tree / rel if (tree / rel).exists() else ROOT / rel
+    env = dict(os.environ, PYTHONPATH=str(tree))
+    r = subprocess.run([sys.executable, str(ROOT / "tools/arch_checks.py"), "_play", str(spec), str(out), "--days", str(days),
+                        "--bots", "runs" if bots == "runs" else "true"], cwd=tree, env=env, capture_output=True, text=True)
+    if r.returncode or not (out / "summary.json").exists():
+        return {"error": ((r.stderr or r.stdout).strip().splitlines() or ["no run"])[-1]}
+    s = json.loads((out / "summary.json").read_text())
+    s["counts"] = collections.Counter(s["counts"])
+    s["borrowed"] = spec.is_relative_to(ROOT) and tree != ROOT
+    return s
+
+
+def paths(a, b, path="", out=None, limit=12) -> list:
+    """The first fields where two states differ."""
+    out = [] if out is None else out
+    if len(out) >= limit:
+        return out
+    if isinstance(a, dict) and isinstance(b, dict):
+        for k in sorted(set(a) | set(b), key=str):
+            if k not in a or k not in b:
+                out.append(f"{path}/{k}: {'added' if k not in a else 'removed'}")
+            else:
+                paths(a[k], b[k], f"{path}/{k}", out, limit)
+            if len(out) >= limit:
+                break
+    elif isinstance(a, list) and isinstance(b, list) and len(a) == len(b):
+        for i, (x, y) in enumerate(zip(a, b, strict=True)):
+            paths(x, y, f"{path}[{i}]", out, limit)
+    elif canonical(a) != canonical(b):
+        out.append(f"{path}: {json.dumps(a)[:60]} -> {json.dumps(b)[:60]}")
+    return out
+
+
+def first_diff(a: dict, b: dict, keys: list, label: str) -> list:
+    import difflib
+    d = list(difflib.unified_diff(a.get(keys[0], "").splitlines(), b.get(keys[0], "").splitlines(), f"base {keys[0]}",
+                                  f"here {keys[0]}", lineterm="", n=1))
+    return ["", f"{label}, the first of {len(keys)}:", "```diff"] + d[:40] + (["..."] if len(d) > 40 else []) + ["```"]
+
+
+def trailer(cs, name) -> list:
+    return [m.group(1).strip() for _, _, body in cs for m in re.finditer(rf"^{name}:\s*(.+)$", body, re.M)]
+
+
+def behaviour(args) -> int:
+    import concurrent.futures as CF
+    import os
+    base = merge_base(args.base)
+    tmp = Path(tempfile.mkdtemp(prefix="c2beh-"))
+    runs = {}
+    try:
+        git("worktree", "add", "--detach", "--quiet", str(tmp / "base"), base)
+        jobs = [(n, side, tree) for n in args.worlds for side, tree in (("base", tmp / "base"), ("here", ROOT))]
+        with CF.ThreadPoolExecutor(max_workers=args.jobs or os.cpu_count() or 2) as ex:
+            got = ex.map(lambda j: play_in(j[2], j[0], args.days, tmp / f"{j[1]}-{j[0]}"), jobs)
+            runs = {(n, side): r for (n, side, _), r in zip(jobs, got, strict=True)}
+    finally:
+        subprocess.run(["git", "worktree", "remove", "--force", str(tmp / "base")], cwd=ROOT, capture_output=True)
+        shutil.rmtree(tmp, ignore_errors=True)
+    cs = commits(base)
+    lines = [f"## Behaviour against the merge base ({args.base}, {base[:8]}): bot runs of {args.days} days", ""]
+    changed, shown, lost = [], [], []
+    for n in args.worlds:
+        b, h = runs[(n, "base")], runs[(n, "here")]
+        if "error" in b or "error" in h:
+            lines += [f"### `{n}`: does not run" + "".join(f"; {side}: {r['error']}" for side, r in (("base", b), ("here", h))
+                                                          if "error" in r), ""]
+            if "error" in h:
+                changed.append(n)
+            continue
+        first = next((st for st in h["steps"] if b["steps"].get(st) != h["steps"][st]), None)
+        if first is None and list(b["steps"]) != list(h["steps"]):
+            first = "(the steps run differ)"
+        dp = sorted(k for k in set(b["prompts"]) | set(h["prompts"]) if b["prompts"].get(k) != h["prompts"].get(k))
+        ds = sorted(k for k in set(b["schemas"]) | set(h["schemas"]) if b["schemas"].get(k) != h["schemas"].get(k))
+        lines.append(f"### `{n}`: world {'unchanged' if first is None else 'differs from ' + first}; prompts changed: {len(dp)} "
+                     f"of {len(h['prompts'])}; reply schemas changed: {len(ds)} of {len(h['schemas'])}"
+                     + (" (the base played this tree's copy of the world)" if b.get("borrowed") else ""))
+        if first is not None:
+            changed.append(n)
+            lines += ["", "Fields that differ at the end:"] + [f"- `{p}`" for p in paths(b["final"], h["final"])]
+        if dp or ds:
+            shown.append(n)
+        if dp:
+            lines += first_diff(b["prompts"], h["prompts"], dp, "Prompts")
+        if ds:
+            lines += first_diff(b["schemas"], h["schemas"], ds, "Reply schemas")
+        keys = sorted(set(b["counts"]) | set(h["counts"]))
+        moved = [(k, b["counts"][k], h["counts"][k]) for k in keys if b["counts"][k] != h["counts"][k]]
+        if moved:
+            lines += ["", "| outcome | base | here |", "|---|---:|---:|"] + [f"| {k} | {x} | {y} |" for k, x, y in moved]
+        lost += [f"`{n}` {k}" for k, x, y in moved if x > 0 and y == 0 and k not in ("deaths", "acts refused")]
+        lines.append("")
+    why_b, why_i = trailer(cs, "Behaviour-Change"), trailer(cs, "Instrument-Change")
+    probs = []
+    if changed and not why_b:
+        probs.append(f"behaviour changed ({', '.join(changed)}) and no commit says why in a `Behaviour-Change:` trailer")
+    if shown and not why_i:
+        probs.append(f"what agents read changed ({', '.join(shown)}) and no commit says why in an `Instrument-Change:` trailer")
+    if lost:
+        probs.append("an outcome that happened at the base happens no more: " + "; ".join(lost))
+    lines += [f"- stated: {x}" for x in why_b + why_i] + [f"- problem: {x}" for x in probs]
+    lines += ["", f"**behaviour: {'FAIL' if probs else 'ok'}**" + ("" if args.strict else " (report-only)")]
+    print("\n".join(lines))
+    return 1 if (probs and args.strict) else 0
+
+
 # ---- shard ---------------------------------------------------------------------------------------------------------------
 
 def shard(args) -> int:
@@ -308,11 +495,23 @@ def main() -> int:
     a = sub.add_parser("stranded")
     a.add_argument("--main", default="origin/main")
     a.add_argument("--strict", action="store_true")
+    a = sub.add_parser("behaviour")
+    a.add_argument("--base", default="origin/main")
+    a.add_argument("--strict", action="store_true")
+    a.add_argument("--days", type=int, default=BEHAVIOUR_DAYS)
+    a.add_argument("--worlds", nargs="*", default=list(BEHAVIOUR), choices=list(BEHAVIOUR))
+    a.add_argument("--jobs", type=int, default=0, help="runs at once; default one a core")
+    a = sub.add_parser("_play")                                     # internal: run inside a tree by behaviour
+    a.add_argument("spec")
+    a.add_argument("out")
+    a.add_argument("--days", type=int, required=True)
+    a.add_argument("--bots", choices=("true", "runs"), required=True)
     a = sub.add_parser("shard")
     a.add_argument("--index", type=int, required=True)
     a.add_argument("--of", type=int, required=True)
     args = ap.parse_args()
-    return {"load": load, "guard": guard, "compare": compare, "stranded": stranded, "shard": shard}[args.cmd](args)
+    return {"load": load, "guard": guard, "compare": compare, "stranded": stranded, "behaviour": behaviour, "_play": play,
+            "shard": shard}[args.cmd](args)
 
 
 if __name__ == "__main__":
