@@ -32,6 +32,7 @@ conversation (8 Dec: "It doesn't matter that much if the worlds are 'byte-identi
 - [[OV-16 Cut the people stage to one build|Cut the people stage to one build (OV-16)]]
 - [[The run harness, and the experiment as its own layer|The run harness, and the experiment as its own layer]]
 - [[The world rules features, shared mechanisms, write ownership, and…|The world rules: features, shared mechanisms, write ownership, and…]]
+- [[Proposal the range tool what worlds a statement makes, read over…|Proposal: the range tool: what worlds a statement makes, read over…]]
 - [[The run harness|The run harness]]
 - [[How the engine is built|How the engine is built]]
 - [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]

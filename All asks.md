@@ -91,6 +91,7 @@
 - [[QA-24 Whether levels of abstraction|Whether levels of abstraction (QA-24)]] (open)
 - [[QA-23 Whether reacting within the day is designed as the fuse registry made…|Whether reacting within the day is designed as the fuse registry made… (QA-23)]] (open)
 - [[QA-22 Whether reacting within the day goes into the target as the third use…|Whether reacting within the day goes into the target as the third use… (QA-22)]] (open)
+- [[QV-22 The range tool's scope|The range tool's scope (QV-22)]] (open)
 - [[QA-21 Whether new code reads the season and daylight through a per-place…|Whether new code reads the season and daylight through a per-place… (QA-21)]] (open)
 - [[QV-21 The generator's knobs|The generator's knobs (QV-21)]] (open)
 - [[QA-20 Whether time within a day goes into the target and its build order as…|Whether time within a day goes into the target and its build order as… (QA-20)]] (open)

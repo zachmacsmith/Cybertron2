@@ -53,7 +53,7 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - under it: [[QV-18 How an experiment arm varies what people know of the world|How an experiment arm varies what people know of the world (QV-18)]] (closed)
 - under it: [[WV-9 A sweep of about 100 generated worlds, looked over for gaps|A sweep of about 100 generated worlds, looked over for gaps (WV-9)]] (queued)
 - under it: [[WV-10 Design (no build)|Design (no build) (WV-10)]] (queued)
-- under it: [[WV-11 The ensemble tool|The ensemble tool (WV-11)]] (benched)
+- under it: [[WV-11 The ensemble tool|The ensemble tool (WV-11)]] (queued)
 
 
 ## Mentioned by

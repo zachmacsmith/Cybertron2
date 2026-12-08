@@ -27,5 +27,6 @@ started
 ## Mentioned by
 - [[QV-19 Which of the generator's structural limits found by the two 100-world…|Which of the generator's structural limits found by the two 100-world… (QV-19)]]
 - [[OV-22 Refuse by name the two place pins the generator accepts and never…|Refuse by name the two place pins the generator accepts and never… (OV-22)]]
+- [[Proposal the range tool what worlds a statement makes, read over…|Proposal: the range tool: what worlds a statement makes, read over…]]
 - [[Proposal sites as data, land shaped by pinned places, and one pin…|Proposal: sites as data, land shaped by pinned places, and one pin…]]
 - [[What worlds the generator can and cannot make two sweeps (WV-9, 8…|What worlds the generator can and cannot make: two sweeps (WV-9, 8…]]

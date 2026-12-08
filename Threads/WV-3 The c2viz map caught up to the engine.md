@@ -45,6 +45,7 @@ done 6 Dec: places on their own cells at true scale (ground.fit, cellPlan); runs
 - [[OV-5 c2viz a generated world's river claims its own ground close up|c2viz: a generated world's river claims its own ground close up (OV-5)]]
 - [[OV-8 c2viz draw a generated world's river on its own cells and drop…|c2viz: draw a generated world's river on its own cells and drop… (OV-8)]]
 - [[The map drawn on the land a world was made from, and caught up to…|The map drawn on the land a world was made from, and caught up to…]]
+- [[Proposal the range tool what worlds a statement makes, read over…|Proposal: the range tool: what worlds a statement makes, read over…]]
 - [[02zzzn the generator end to end, and what is built badly (7 Dec 2026)|02zzzn: the generator end to end, and what is built badly (7 Dec 2026)]]
 - [[03 failures that trace, or may trace, to how a world is stored…|03: failures that trace, or may trace, to how a world is stored…]]
 - [[03 (Opus) failures that trace, or may trace, to how a world is…|03 (Opus): failures that trace, or may trace, to how a world is…]]

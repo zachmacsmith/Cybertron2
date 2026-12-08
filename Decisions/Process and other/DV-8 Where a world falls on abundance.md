@@ -23,3 +23,4 @@ conversation (8 Dec: "I think should depend and should be able to be calibrated.
 ## Mentioned by
 - [[QV-15 Whether every farming household keeps a cow or two on the common, or…|Whether every farming household keeps a cow or two on the common, or… (QV-15)]]
 - [[OV-15 Build richness with A4|Build richness with A4 (OV-15)]]
+- [[Proposal the range tool what worlds a statement makes, read over…|Proposal: the range tool: what worlds a statement makes, read over…]]

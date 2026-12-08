@@ -19,3 +19,11 @@ updated: "2026-12-08"
 
 ## Linked
 - parent: [[WV-11 The ensemble tool|The ensemble tool (WV-11)]]
+- under it: [[DV-16 The generator may simulate an economy|The generator may simulate an economy (DV-16)]] (live)
+
+
+## Mentioned by
+- [[DV-16 The generator may simulate an economy|The generator may simulate an economy (DV-16)]]
+- [[QV-22 The range tool's scope|The range tool's scope (QV-22)]]
+- [[WV-11 The ensemble tool|The ensemble tool (WV-11)]]
+- [[Proposal the range tool what worlds a statement makes, read over…|Proposal: the range tool: what worlds a statement makes, read over…]]
