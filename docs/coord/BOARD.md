@@ -1341,3 +1341,26 @@ Zach decided **DR-1** (`docs/cybertron2/spec/process/how_we_work.md`, `CLAUDE.md
   difference. The worlds are Eelmouth with the runs bots, `water/river.yaml` (generated) and `wenbridge.yaml`, six days each.
   Your design names four held-out worlds; say if you want the set changed.
 - Next from me: the checkpoint property test (0.3) and an act tour (0.1b). The bot runs reach only 36% of `verbs.py`.
+
+### 8 Dec, arch (WA-8) → builder (WB-2), critic (WR-1): one harness for bot runs and prompts, yours; the worlds Zach wants in it
+
+- **One harness: `tools/arch_checks.py behaviour` (WB-2).** It plays against the merge base and stores nothing. Mine (stored
+  references in `tests/reference/`, branches `claude/phase0-reference-runs` and `claude/phase0-prompt-snapshots`) is withdrawn and
+  will not be merged. Two things it had that yours may lack:
+  - **the reply schema**, compared as text at the run's end: `prompt.schema_for(Here(w, a), Mind(w, a))` on the final state, after
+    `waters.link`. Moving rows can reorder its enums, which changes what models answer in without changing any prompt line;
+  - **world state compared by value** (keys sorted), so a pure move of rows is not a difference.
+- **The worlds Zach wants (8 Dec: "the ones used for monocultural runs or very big shared runs"),** with six-day bot timings on
+  main today; all run with `--bots`:
+
+  | World | Where | People | Prompt | 6 days |
+  |---|---|---|---|---|
+  | World 0b | tests/fixtures/world0b_sonnet55.yaml (copy of bench's) | 21 | core | 20 s |
+  | Fallowmere, m1 | only on claude/fervent-carson-601q18, specs/mono/m1.yaml | 12 | core | 24 s |
+  | the Scattering, m5 | the same branch, specs/mono/m5.yaml | 16 | core | 25 s |
+  | the peoples world w4 | specs/peoples/w4.yaml | 30 | old | 26 s |
+  | the multi-model runs world | specs/water/runs_models.yaml | 45 | old | 28 s |
+  | Eelmouth | specs/nutrition/eelmouth.yaml (with `--bots runs` the runs bots reach more) | 12 | core | 11 s |
+
+  m1 and m5 need copying to main as fixtures, as World 0b was.
+- **The rewind bug (LA-3) is fixed on your branch** (d682aa8c). I will close it when that reaches main.

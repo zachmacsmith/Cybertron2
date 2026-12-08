@@ -48,6 +48,14 @@ Cutting code is an aim of every phase, measured as a result, never a target in l
 
 ## Phase 0: the safety net
 
+**8 Dec, later: phase 0 is built by builder and critic, not here.** The bot runs and prompt comparison are builder's
+`tools/arch_checks.py behaviour` (WB-2): it plays the worlds on the change and on its merge base, stores nothing, and runs in CI.
+This plan's steps 0.1 and 0.2 were built the same day as stored references (`tests/reference/`) and are withdrawn so there is
+one harness (outside review relayed by Zach: "don't maintain two separate implementations"). Passed to builder: the worlds Zach
+named ("the ones used for monocultural runs or very big shared runs": World 0b, Fallowmere m1, the Scattering m5, the peoples
+world w4, the multi-model runs world, Eelmouth) and the reply schema comparison. The property test and the coverage of acts are
+in the critic's design (WR-1, layer 3). The table below is kept as what phase 0 must cover.
+
 Test code and CI only; no engine code changes. **Checked on 8 Dec:** a four-day bot run of `nutrition/eelmouth.yaml` (evening
 included) replays strictly under the same code: 32 steps, no mismatches, in 8 seconds. So the replay the safety net rests on
 works today. Rewind does not: it fails on the first evening step (LA-3, 37.4's).
@@ -94,6 +102,9 @@ three worlds). A failure names the first step that changed and the fields that d
 DR-1 says past runs reproduce at their own commit, and old paths are not kept so old worlds replay. The critic session listed
 the paths (board, 8 Dec): the old prompt with its 38-verb list, the book's `OLD_KINDS`, the old learning path in
 `knowledge.py`, and the wild food fallback. 46 of the 178 world files have no evening.
+
+**Two of the worlds Zach named on 8 Dec use the old prompt:** the peoples world w4 and the multi-model runs world. World 0b, m1, m5
+and Eelmouth use the core prompt. Removing the old prompt moves those two to the core prompt, a change of what their agents read.
 
 **The old prompt is the default, not a legacy corner.** A world that names no prompt gets the old one (core.py:54,
 here.py:798). Only 2 of the 178 world files set `prompt: core`. Removing it means moving every other world to the core prompt or
@@ -181,6 +192,7 @@ data.py, night.py, world.py, branch.py, and the legacy paths. Owners: 37.4 (kern
 - **8 Dec 2026: partly accepted, DA-8.** Zach: "yes do this. Please start the build" (answering OA-5, cutting code as an
   aim, and whether to start phase 0). Phase 0's choices were not answered; defaults taken: the reference keeps a hash per step,
   the prompts and the final checkpoint; the counters report and do not fail; branch protection is Zach's to set in GitHub.
+- **8 Dec 2026: steps 0.1 and 0.2 withdrawn for builder's harness (WB-2);** the worlds Zach named passed to it.
 - **8 Dec 2026: CI and the counters dropped from this plan.** The critic session builds them (WR-1). Zach: "why are you designing
   the CI? can you not see the other session is building it??" The plan had been written before its pull request was read.
 - **8 Dec 2026, revised after checking its own claims:**

@@ -7,7 +7,7 @@ state: active
 created: "2026-12-08"
 seq: 135
 parent: ["WA-7"]
-next: "steps 0.1 and 0.2 built and pushed (claude/phase0-reference-runs, claude/phase0-prompt-snapshots, stacked); no pull request until QA-30 is answered. Next: 0.3 (property test), 0.1b (act tour). CI and counters are the critic's (WR-1)."
+next: "Superseded in part: the bot runs and prompt comparison are builder's (WB-2, tools/arch_checks.py behaviour, against the merge base); arch's stored references (claude/phase0-reference-runs, claude/phase0-prompt-snapshots) are withdrawn, not merged. Passed to builder on the board: the worlds Zach named (World 0b, m1, m5, peoples w4, runs_models, Eelmouth) and the schema comparison. Left for arch: phase 1.1, the legacy paths listed against those worlds."
 branch: claude/phase0-reference-runs
 notes: started
 started: 8 Dec
