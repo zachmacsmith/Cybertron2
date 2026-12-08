@@ -8,13 +8,14 @@ ahead with your recommendations, start the report-only piece"). They are default
 
 | Claim in the design | Measured 8 Dec | Consequence |
 |---|---|---|
-| A fast gate of 1 to 2 minutes runs `pytest -m "not slow"` | Only one test is marked `slow`; the "fast" run is the whole suite of 919 tests, about 8 minutes on 4 cores | The fast tier needs tests marked, or it is not fast (default 4) |
+| A fast gate of 1 to 2 minutes runs `pytest -m "not slow"` | Only one test is marked `slow`; the "fast" run is the whole suite: 963 passed and 18 skipped in 13 minutes on 4 cores (50 CPU-minutes) | The fast tier needs tests marked, or it is not fast (default 4) |
 | `branch.STEPS` lacks `"evening"` | True: `run.py` opens `J.open_step(day, "evening")`; `STEPS.index("evening")` raises, so rewinding or forking an evening world fails | Fixed in WB-1 |
-| The held-out set includes `water/river.yaml` | No such file; `water/lake.yaml` exists | Use `water/lake.yaml` |
+| The held-out set includes `water/river.yaml` | It exists (an earlier reading of this review said not: a listing cut short) | Used as written |
 | Zero `import random` outside `world.py` | `climate.py`, `views.py` and `generate.py` import it (keyed `random.Random(seed string)`, deterministic) | The ban needs those three listed, or it fails on day one |
 | Ratchets stored as numbers in `baselines.json` | `hygiene.py` counts spec files as old by date, so a stored total goes up with no change; every PR that lowers a counter edits one shared file | Compare each PR against its merge base, computed in CI; no stored totals |
 | Stored bot replays as the safety net | A 5-day bot run of `valley_s5` takes 4.6 s and replays strictly in 3.4 s with no mismatch; but the generic bots missed meals from day 1 and 8 of 17 people died in 4 days (cause not checked) | Replays are cheap; the bots must exercise the world first (default 2) |
 | Docs-only PRs pass in 15 s, and records go straight to `main` (DA-4) | GitHub protects a branch, not paths: both cannot hold once `main` is protected | Default 1 |
+| (found while building) | The load check's first run: after a 3-day bot run Eelmouth holds `buildings.crew`, `gap` and `sections` (its weir), which the declared world shape does not list; the schema test never runs Eelmouth | Recorded as LB-1 for the schema's owner; listed as a known fault |
 | Lint, import rules and counters as the first PR | Of the 14 regressions in `wave_regressions.md`, none would be caught by them; replays on old worlds, prompt snapshots and the check-edit guard catch about 6 (#1, #3, #7, #9, #12, #14) | Value is in the replays and the guard; built in that order |
 | Byte-exact replays as the gate | Every legitimate engine change breaks them; regenerating by reflex is the over-fitting move the design means to stop | Default 2 |
 
@@ -29,7 +30,7 @@ automatically.
 2. **The stored replays:** both a byte-exact replay (a change detector) and rules about outcomes on bot runs (fishers can set
    traps on old fishing worlds, each livelihood's bots produce, no mass starvation in 5 days). Regenerating a fixture is a check
    change: a stated cause and a summary of what changed in the outcomes. The bots are made to work first. Fixture worlds:
-   Eelmouth, `water/lake`, `valley_s5`, one generated world.
+   Eelmouth, `water/river`, `valley_s5`, a generated world with people (`ladder/ladder_b00`).
 3. **Changing a check** (QV-11, after DV-4): the unit is the pull request. A pull request that changes a protected check carries
    only that change and states its cause. Protected: `landgen/gates.py`, `landgen/gate_check.py`, added `warn_only`/`waive`
    in specs, added `skip`/`xfail` in tests, replay fixtures and prompt snapshots, the CI and check configuration. Not all of
