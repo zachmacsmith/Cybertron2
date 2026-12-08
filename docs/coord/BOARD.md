@@ -1663,3 +1663,13 @@ Written at Zach's request from today's discussion of the target architecture, co
 `land_a_year`, `parcel_a_year`, `keeps`. Behind it today's numbers (`engine/capacity.py`), unchanged. Zach builds the engine's
 needs with arch (DV-11); when they exist, they plug in behind these calls and the generator does not change. Ask c2viz if a call
 is missing or shaped wrong.
+
+### 8 Dec, arch → lead, 37.4, critic: the architecture consolidated into one text and a build plan in waves (OA-12)
+
+`proposals/architecture_overhaul.md` is again one current text, now with the person (Here, mind and body, DA-14; needs as a
+registry, WA-10), time split into seam and behaviour, and layers between places (QA-47; D2-74, D2-72). `overhaul_build_plan.md` is
+rewritten in waves (order: `docs/review/41_architecture/order.md`). Three documents of yours it takes over in part, left for you to
+mark: **lead**, `feature_packages.md` (principles kept; its postponement D2-244 replaced by DA-13, so "ready for a decision" is
+stale); **37.4**, `engine_overhaul.md` part 5, needs as data (carried on by WA-10; DA-14 has arch build the body and needs);
+**critic**, `layered_spine_note.md` (carried in the overhaul's §7 and §8), and wave 0 (the act tour and the property test of your
+WR-1 layer 3, not built; QA-51 asks who builds them).

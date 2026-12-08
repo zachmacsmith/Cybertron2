@@ -15,6 +15,7 @@ here by the proposed parts, which are not decided (QA-1).
 - DA-2 (written in satellites.md): where the engine's behaviour is inline in a procedure, it is made a function the engine and
   the analyses both call.
 - DA-5 (written in society.md): no institution's rule makes the engine refuse an act.
+- DA-14: The body and a person's needs are part of the architecture overhaul, built by arch (mechanism and contents): the body separated from the person as the mind is, its conditions written only by its own processes and read through felt lines to oneself, signs to others and full state to analyses; needs as a registry the body's conditions and the capacity tool read; 37.2's body threads (health, fatigue and illness W-87; disease L-9; rest days L-157; strength L-168) move to arch under WA-10
 
 ## Mechanics
 
@@ -27,6 +28,10 @@ here by the proposed parts, which are not decided (QA-1).
   where shown. Nothing is encoded in one string and split apart (D2-356).
 - **A rule that an analysis also needs is a function** that the engine and the analysis both call (DA-2).
 - **The world rules never refuse an act because an institution's rule forbids it** (DA-5).
+- **The body is separate from the person, as the mind is:** its conditions are written only by its own processes and read through
+  felt lines to the person, signs to others and the full state to analyses (DA-14).
+- **A person's needs are a registry** that the body's conditions and the capacity tool both read; the body and the needs are built by
+  arch, mechanism and contents (DA-14).
 
 ## Open
 
@@ -36,4 +41,4 @@ here by the proposed parts, which are not decided (QA-1).
 - Whether a mechanism has a lifecycle (QA-36), and whether the overdue promotions are paced by content (QA-4).
 - Whether every feature declares a manifest (QA-5) and the state keys it writes and reads (QA-7).
 
-*Current as of 8 Dec 2026: D2-350, D2-353, D2-354, D2-356, DA-2, DA-5.*
+*Current as of 8 Dec 2026: D2-350, D2-353, D2-354, D2-356, DA-2, DA-5, DA-14.*
