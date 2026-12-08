@@ -12,15 +12,15 @@ row each, with what they wait on.
 | Phase | What | Kind | Rests on | Can start |
 |---|---|---|---|---|
 | 0 | The safety net: bot runs replayed on every change, prompt snapshots, the checkpoint property test, CI | test code | DA-3, DA-4, DR-1; offers OA-1, OA-3 | now, on Zach's go |
-| 1 | Clear the ground: remove the legacy paths DR-1 lets go | removal | DR-1 | after phase 0, with one choice of Zach's |
+| 1 | Clear the ground: remove the legacy paths DR-1 lets go | removal | DR-1 | after phase 0, with two choices of Zach's (one is Q-101) |
 | 2 | The joins: per-world context, act results, row files, the night as a list | structural | the parts of the target it builds (QA-1 is held) | after phase 1 |
 | 3 | Goods with identity | redesign | WA-1's proposal (discussion) | after phase 2 and Zach's answers |
 | 4 | Time within a day | redesign | DA-7, decided; the spec from 37.4 and 37.2 | after phase 2 |
 | 5 | Reacting within the day | redesign | QA-22, QA-23, open | after phase 4 |
 | later | Promotions, each with the content that needs it; the society's redesigns; the experiment's own layer | redesign | their own threads and asks | when their content comes due |
 
-Phases 0 to 2 are about 12 to 19 builder-days. The later phases are not estimated here; each is estimated when its design is
-answered.
+Phases 0 to 2 are about 15 to 23 builder-days, not counting the old prompt's removal (phase 1). The day figures are rough
+guesses, not measured. The later phases are not estimated here; each is estimated when its design is answered.
 
 ## How every step is built
 
@@ -43,15 +43,26 @@ Test code and CI only; no engine code changes. **Checked on 8 Dec:** a four-day 
 included) replays strictly under the same code: 32 steps, no mismatches, in 8 seconds. So the replay the safety net rests on
 works today. Rewind does not: it fails on the first evening step (LA-3, 37.4's).
 
+**What bot runs reach, measured on 8 Dec with coverage.py.** Four bot runs of 8 days each were measured: Eelmouth with the plain
+bots, Eelmouth with the runs livelihood's bots, `combe_evening.yaml` and `wenbridge.yaml`. Together they execute:
+- 54% of the engine's lines;
+- 81% of the night (`night.py`);
+- 69% of the prompt (`prompt.py`);
+- 36% of the acts (`verbs.py`).
+
+One four-day Eelmouth run alone reaches 40% of the engine and 22% of the acts. So the bot runs guard the night and the prompts
+fairly well, but most acts not at all. Step 0.1b closes that gap before phase 2 changes the acts.
+
 | Step | What | Acceptance, written before | Days |
 |---|---|---|---|
-| 0.1 | **Bot runs as a reference.** Three worlds, played by bots for about 8 days each, with no model cost: Eelmouth (core prompt, evening), a generated world, and a farming world with an evening. A test plays each again and compares every step's checkpoint with the reference. A command re-blesses the reference, printing what changed. | Passes on main. Fails when one yield number is changed on purpose. Under a minute in all. | 1.5 to 2 |
-| 0.2 | **Prompt snapshots.** The system prompt and two turn prompts for three people per world, from those runs, saved as text files and compared in the same test. | A change to one prompt line shows as a readable diff of that line. | 0.5 |
+| 0.1 | **Bot runs as a reference.** Three worlds, played by bots for about 8 days each, with no model cost: Eelmouth (core prompt, evening), a generated world, and a farming world with an evening. A test plays each again and compares every step's checkpoint with the reference. A command re-blesses the reference, printing what changed. | Passes on main. Fails when one yield number is changed on purpose. Under a minute in all. Coverage reported per module. | 1.5 to 2 |
+| 0.1b | **An act tour.** A scripted player that tries every registered act and technique in each reference world, wherever it can be done, so that refusals and results are recorded too. | Coverage of `verbs.py` rises well above 36%. The figure reached becomes the floor. | 1 to 1.5 |
+| 0.2 | **Prompt snapshots.** The system prompt, two turn prompts and the reply schema for three people per world, from those runs, saved as text files and compared in the same test. The schema is included because moving rows can reorder its lists, which a checkpoint compared by value would miss. | A change to one prompt line shows as a readable diff of that line. | 0.5 |
 | 0.3 | **The checkpoint property test.** A checkpoint plus the changes logged after it gives the next checkpoint. Water bodies are re-linked after loading (D2-229). | Passes on the three runs. Writes outside `apply` are named as known leaks (tags, `fuse_calls`), not hidden. | 1 |
 | 0.4 | **CI.** A job on pull requests that touch code: the records check, the three runs, the snapshots, the schema test, the interface check. A job that passes at once for pull requests with documents only. | Red on a pull request with the deliberate yield change; green on a documents-only pull request. | 1 |
 | 0.5 | **Counters, as a report.** Backward imports (5), imports inside functions (1,035), `here._w` outside `here.py` (73), tables defined twice, the module `random` outside an allowed list. | The numbers print in CI. None fails yet. | 0.5 to 1 |
 
-About 4.5 to 5.5 days. When it lands, offers OA-1 and OA-3 are done, and QA-9 is answered by what was built.
+About 5.5 to 7 days. When it lands, offers OA-1 and OA-3 are done, and QA-9 is answered by what was built.
 
 **Zach's choices in phase 0:**
 1. **What the reference keeps.** The whole journal is 4.4 MB for four days of one world, too much to keep in git. Recommended:
@@ -76,13 +87,20 @@ DR-1 says past runs reproduce at their own commit, and old paths are not kept so
 the paths (board, 8 Dec): the old prompt with its 38-verb list, the book's `OLD_KINDS`, the old learning path in
 `knowledge.py`, and the wild food fallback. 46 of the 178 world files have no evening.
 
+**The old prompt is the default, not a legacy corner.** A world that names no prompt gets the old one (core.py:54,
+here.py:798). Only 2 of the 178 world files set `prompt: core`. Removing it means moving every other world to the core prompt or
+freezing it at a commit. That is a choice of which worlds are the experiment worlds, Q-101, still open. The other paths' reach is
+not yet counted; step 1.1 counts it.
+
 | Step | What | Acceptance | Days |
 |---|---|---|---|
 | 1.1 | **List what each legacy path serves:** the worlds that use it, and whether any run or experiment still needs it. | A table, one row a path, read by Zach before any removal | 0.5 |
-| 1.2 to 1.n | **Remove one path per pull request,** with its worlds marked as frozen at a named commit. | The three reference runs still match exactly: they use none of these paths. The removed worlds fail to load with a message naming the commit to use. | 2 to 4 in all |
+| 1.2 to 1.n | **Remove one path per pull request,** with its worlds marked as frozen at a named commit. | The reference runs still match exactly, for the paths they do not use; where a reference world uses a removed path, the change is a redesign and is re-blessed. The removed worlds fail to load with a message naming the commit to use. | 2 to 4 for the paths few worlds use; the old prompt not estimated until Q-101 is answered |
 
-**Zach's choice in phase 1:** whether Eelmouth's old-prompt arm (`eelmouth_old.yaml`, D2-331) is still an active comparison arm.
-DR-1 keeps a path only for an arm Zach names, with the condition for removing it. If it is not active, the old prompt goes.
+**Zach's choices in phase 1:**
+1. **Which worlds are the standard ones (Q-101),** and so whether the old prompt goes. The reference runs are chosen from them.
+2. Whether Eelmouth's old-prompt arm (`eelmouth_old.yaml`, D2-331) is still an active comparison arm.
+   DR-1 keeps a path only for an arm Zach names, with the condition for removing it.
 
 QA-3 (the replay policy) and QA-6 (worlds off the standard settings) are answered by DR-1; both are closed provisionally,
 citing it.
@@ -97,8 +115,8 @@ uses. A go on this phase approves these parts, not the whole target (QA-1 is hel
 | 2.1 | **Per-world context.** `packs.CURRENT` stops being a module global; every reader gets it from its world. | packs.py:19, here.py:17, verbs.py:878, and every `PK.CURRENT` | 1 |
 | 2.2 | **Act results.** An act returns `{ok, code, text, data}` with a code from a registered list, not a sentence the work loop reads with `startswith`. | `verbs._technique` (verbs.py:874), the work loop's string tests | 2 to 3 |
 | 2.3 | **The yield kinds as a registry:** a dict and a decorator, with a check at load, in place of `_technique`'s branches. | verbs.py | 1 to 2 |
-| 2.4 | **Rows in files by feature,** split out of `data.py`, registered in a fixed order. | data.py (the most-edited file) | 1 to 2 |
-| 2.5 | **The night as a list:** one hand-ordered table of named phases in place of the inline sequence. Evening and dawn join it. Step order is owned by this list, which also fixes the rewind bug (LA-3). | night.py:20-260, branch.py | 1.5 to 2 |
+| 2.4 | **Rows in files by feature,** split out of `data.py`, registered in a fixed order. The engine's cut into feature packages is postponed (D2-244, L-133); this step proposes lifting that for the rows only. That is Zach's call. | data.py (the most-edited file) | 1 to 2 |
+| 2.5 | **The day and the night as lists.** The day's steps (dawn, decide, talk, work, evening, settle, night, memory, the urgent call) become one list that the run and branching both read. Branching today keeps its own copy without the evening (`branch.STEPS`), which is the rewind bug (LA-3). The night's parts become one hand-ordered table of named phases in place of the inline sequence. | night.py:20-260, run.py, branch.py:24 | 1.5 to 2 |
 | 2.6 | **Seed steps:** the installs inline in `World.__init__` become named steps in a list. | world.py:119-300 (`World.__init__`; the installs at :279-291) | 1 |
 
 About 7.5 to 11 days.
@@ -151,6 +169,13 @@ data.py, night.py, world.py, branch.py, and the legacy paths. Owners: 37.4 (kern
 - **8 Dec 2026:** written at Zach's ask: "Can you turn the design into an actual build plan on its own branch". Built from
   target.md §15, §16, §21, contracts.md §2 to §9, estimate.md, and DR-1, merged from main the same day. One strict replay and one
   rewind were run to check what phase 0 rests on.
+- **8 Dec 2026, revised after checking its own claims:**
+  - **Coverage measured:** bot runs reach 36% of the acts, so step 0.1b (an act tour) was added.
+  - **The old prompt is the default:** only 2 of 178 worlds set the core prompt. So phase 1's removal of it is tied to Q-101 and
+    is not estimated.
+  - **Step 2.5 corrected:** it includes the day's step list, where the rewind bug lives.
+  - **Step 2.4 cites the postponed cut** (D2-244).
+  - **The total corrected** to 15 to 23 days.
 
 ## Sources
 
