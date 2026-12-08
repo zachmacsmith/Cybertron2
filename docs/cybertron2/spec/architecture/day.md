@@ -21,6 +21,8 @@ These rules are grouped here by the proposed parts, which are not decided (QA-1)
   (DA-7).
 - **Time within the day runs on a scheduler** that places acts and events at times within the day. The day's existing steps
   (waking in the morning, the night's parts) are scheduled events in it. Its borders are clear, so it can be replaced (DA-16).
+- **The day's steps keep their present order on it** (dawn, the morning's decisions, talk, work, the evening, settling, night,
+  memory), each a recurring event at a time within the day; the times are `calibrate` (QA-57) (DA-16).
 
 ## Open
 

@@ -8,7 +8,7 @@ created: "2026-12-08"
 seq: 129
 relates: ["W-94"]
 bears_on: ["W-112"]
-next: "Zach 8 Dec (QA-52): arch writes the time spec, now for the scheduler (DA-16) and DA-7; built as wave 1.2"
+next: The scheduler (DA-16) built for the day's existing steps (wave 1.2, WA-11; times calibrate, QA-57); acts at times of the day, plans with anchors and sleep as a quantity (DA-7) wait on the body and needs (wave 4).
 notes: started
 relates_why: ["W-94: the seam the timed-action features (37.2's) would build on"]
 started: 8 Dec
