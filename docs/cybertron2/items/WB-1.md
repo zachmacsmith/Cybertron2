@@ -7,7 +7,7 @@ state: active
 created: "2026-12-08"
 seq: 130
 parent: ["WR-1"]
-next: hold pushes until CI run 47995003996 finishes (a push cancels it); read its 25 slowest tests; mark the long ones slow so each PR runs the quick set (default 4), and run the full suite nightly
+next: "when the local timed run finishes (scratchpad wr1/durations.txt): list the slow tests in tests/slow_tests.txt, mark them in conftest.py, switch ci.yml's tests job to -m 'not slow'; the nightly workflow (nightly.yml) runs the whole suite"
 notes: "built 8 Dec: evening step fix (d682aa8c); report-only CI and the check type (e690af3a); LB-1 recorded; pushed to claude/lucid-heisenberg-vih1kh, not merged (code reaches main through a pull request, DA-4: Zach's go needed)"
 started: 8 Dec
 table: in_progress
