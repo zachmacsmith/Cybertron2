@@ -1525,6 +1525,89 @@ a proposal of their own. The event record gains a field. Prompts change only whe
 Open for Zach: whether the time seam goes into the target and its build order, as a proposal after the stored replays, with W-94's
 features left to their owner (QA-20); and whether new code reads the season and daylight through a per-place query (QA-21).
 
+## 23. Waking people within the day, and what a call costs (exploration, 8 Dec; nothing decided)
+
+Zach: "What about someone's body/state? I guess that's also a feature, but adding getting tired, proper diseases etc make more
+sense? No but the more important thought I had: if everything is cached, and is adding on to cached texts between the rewrites,
+shouldn't it be possible for a new model call to be pretty cheap if each is smaller? So we could make multiple things happening
+through the day much cheaper, so that responding to things that changes becomes something that could happen in steps relatively
+cheaply, or nah?"
+
+**The body.** It is a feature above the spine, and it is 37.2's work: health, fatigue and illness (W-87, benched since 22 Nov),
+disease (L-9), rest days (L-157), strength (L-168). What exists: hunger, frailty, wounds, and tiredness after overwork
+(`tired_units`, labour.py). It needs two things from the spine, and both are already named:
+- fatigue and sleep need the day's timeline (§22's seam);
+- contagion needs who was near whom, and when (the same seam, with acts carrying their spans).
+
+Nothing about the body changes the spine's shape. A body's state reaches the person only as signs, under the senses guide.
+
+**What a call costs, measured.** Source: run `water_runs_models_r1` (the multi-model run of 78_runs_models_days0_7.md), from its
+journal on the dataset. Costs are recomputed at list prices (claude-api skill, cached 3 Nov), not taken from the CLI's
+`cc_equiv_usd`. Haiku is left out: its accounting is flagged as wrong in that report. The script is `wake_cost.py`, beside this
+file. The cache is the CLI's 1-hour cache, so a write costs twice the input price, and a read 0.05 of it on these models.
+
+| Opus 5.5, median per call | read from cache | written | output | cost |
+|---|---|---|---|---|
+| a conversation's first call (start) | 0 to 8k | 27k | 830 | $0.25 |
+| the day's decision, continued | 35k | 2.9k | 690 | $0.045 |
+| a talk call, continued (the nearest thing to a wake) | 33k | 1.1k | 540 | **$0.027** |
+| the evening call, continued | 34k | 1.2k | 345 | $0.024 |
+
+| Per agent-day | calls | cost | share of cost in conversation starts |
+|---|---|---|---|
+| Opus 5.5 (90 agent-days) | 3.8 | $0.26 | 65% |
+| Sonnet 5.5 (60) | 3.2 | $0.09 | 71% |
+| Fable 5.2 (83) | 4.1 | $0.58 | 69% |
+
+**What this says.**
+1. **The engine already does what Zach describes.** Every call after the first in a stretch continues the agent's own cached
+   conversation (D4-27), and the talk waves and the night's urgent call (D2-84) are already mid-day continuations. A continued
+   call costs about a tenth of a start.
+2. **A wake is cheaper, not free: about $0.027 on Opus 5.5, a tenth of an agent-day.** Its cost splits three ways:
+   - re-reading the whole conversation, about 33k tokens: a quarter;
+   - writing the new message at the 1-hour rate: a third;
+   - the reply and its thinking: two fifths.
+3. **"Each is smaller" holds for the new message and the reply, not for the reading.** Every wake reads the whole conversation
+   again. That is cheap per token but not small. Each wake also adds its message and reply, about 1.5k tokens, which every later
+   call in the stretch reads and the next restart writes again.
+4. **The cost is set by how often people are woken, not by the price of a call.** Three wakes a day per person adds about a third
+   to a run. Waking everyone at every change multiplies it. Run D woke everyone who heard anything, 110 of 110 agent-days, and
+   doubled its calls; Cybertron 1's message replies added 0.83 calls to each decision (14_cybertron1_comparison.md, its first
+   table and §8). The ration followed (D4-31).
+5. **The largest saving is elsewhere.** Conversation starts are two thirds of the cost. Opus 5.5 started 48 decision
+   conversations in 90 agent-days, where a 3-day stretch alone would give about 30. Why the extras restart (a schema change, a
+   move) is worth knowing before any wake design. That is the memory work (D4-27, 37.4's).
+
+**The constraints from the code.**
+- **One schema.** A wake must use the stretch's one schema. A new schema restarts the conversation at the price of a start
+  (prompt.py, the night's choices). The rest of the day's menu must therefore fit the schema the morning call used.
+- **A barrier per wake step.** Each wake step waits for every woken person's call. A talk step takes a median of 98 seconds
+  (steps table, same run), and a whole day about 8 minutes. Six wake steps a day would roughly double a run's wall-clock time,
+  whatever the money.
+- **A standing decision.** Zach decided that urgent calls are rare, at most one a night (D2-80: "They shouldn't be that common").
+  Waking people often within the day reopens that decision. It is his to reopen.
+- **Cache lifetime.** On the CLI path the cache lasts an hour, and a day's steps fall well within it. On the API path the
+  default is 5 minutes, which a day's steps also fit, since every read renews it. `cache_ttl_flag` warns when they do not.
+- **A stimulus change.** Waking within the day changes what minds see and when. It is an arm, read against the null arm and an
+  end-state reading (scenario_design.md).
+
+**The architecture's part (a shape, not a build).** Reacting within the day has three tiers, cheapest first:
+1. **Standing orders react at once, with no call.** The schema already carries some: `on trouble`, `meeting`, children's standing
+   order, and the book's `seen` conditions (§18b). With §22's timeline they fire at the hour of the sign, not at evening.
+2. **A wake only for what the standing orders do not cover,** gated by how much is at stake. This generalises the urgent call's
+   thresholds (data.py, `call`: death, loss, minor; D2-105), with a cap per person per day.
+3. **The wake continues the conversation,** in the same schema. It shows what was sensed, where the person is in their day, and
+   the units left, and it may replace the rest of the day's plan.
+
+This needs §22's timeline: a sign needs a time to wake anyone, and the rest of a day needs spans to be replanned. So it is a use
+of that seam, not a seam of its own. Two levers could cut the reply's share, neither tried:
+- the API's per-message effort setting, which changes effort without invalidating the cache (a beta, on Opus 5.5; whether the CLI
+  path offers it is unchecked);
+- a short wake menu.
+
+Open for Zach: whether reacting within the day goes into the target as the third use of the time seam, with standing orders first
+and wakes gated and capped, which reopens the rare urgent call of D2-80 (QA-22).
+
 ## 9. Open questions for Zach
 
 1. **The shape (QA-1).** Is the target right: one registry form, three layers, the lifecycle with promotion at the second user, folders

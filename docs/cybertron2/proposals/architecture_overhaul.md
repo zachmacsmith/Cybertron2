@@ -318,6 +318,18 @@ The whole engine; `feature_packages.md` (to be revised or replaced by this); `sp
     A per-place season and daylight query for new code. Ask QA-21.
   - **Named and not built:** information only by carrying; once-a-day decisions; flat containers (goods_with_identity.md open
     question 6).
+- **8 Dec (waking people within the day, and what a call costs, target §23; exploration):** Zach asked whether cached
+  conversations make small mid-day calls cheap enough to react within the day, and about the body.
+  - **Measured** on run water_runs_models_r1's journal, at list prices (script `docs/review/41_architecture/wake_cost.py`):
+    - a continued talk call, the nearest thing to a wake, costs $0.027 on Opus 5.5 (a start costs $0.25);
+    - an agent-day costs $0.26 at 3.8 calls;
+    - conversation starts are 65 to 71% of the cost.
+  - **Answer:** cheaper, not free. Each wake re-reads the whole conversation (about 33k tokens) and writes its message at the
+    1-hour rate. The rate of waking sets the cost. Constraints: the one schema, a barrier per step (98 s median), and D2-80's rare
+    urgent call.
+  - **Shape:** three tiers, as the third use of the time seam: standing orders with no call; a gated, capped wake; and a wake that
+    continues the conversation in the same schema. Ask QA-22.
+  - **The body** is 37.2's (W-87, L-9, L-157, L-168). It needs only the time seam and co-presence from the spine.
 
 ## Sources
 

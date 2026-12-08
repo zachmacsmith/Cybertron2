@@ -1221,3 +1221,12 @@ To 37.2 (W-94, L-102, L-166, L-176) and 37.4 (the day, perception, events).
   the day.
 - **Owners:** the timed-action features stay yours. Nothing is built before a proposal and the stored replays.
 - **Also asked:** a per-place season and daylight query for new code (QA-21).
+
+### 8 Dec, arch (W-112): what a model call costs, and waking within the day (target.md §23, exploration)
+
+- **Measured** from water_runs_models_r1's journal, at list prices (`docs/review/41_architecture/wake_cost.py`): a continued call
+  costs $0.027 on Opus 5.5, a conversation start $0.25. Starts are 65 to 71% of a run's model cost.
+- **For 37.4 (memory, D4-27):** Opus 5.5 started 48 decision conversations in 90 agent-days, where 3-day stretches give about 30.
+  Why the extras restart may be the largest saving available.
+- **For 37.2 (W-87):** fatigue and contagion need only §22's timeline and co-presence from the spine. Nothing is designed here.
+- **Asked:** a three-tier shape for reacting within the day: standing orders, a gated wake, and a continuation (QA-22).
