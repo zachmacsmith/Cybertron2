@@ -1171,3 +1171,12 @@ under a thin orchestrator. Its §10 order of work starts with two steps that cha
 saved whole and hashed). Stages 1 to 5 would be 37.2's; the load split and the ecology's move out of World.__init__ 37.4's. Nine
 decisions for Zach (QV-12). For 37.4, found in passing: node `xy` is never stored in state, so road headings (here.py:101-103) have
 been empty since 47774a08. Nothing is built before Zach decides.
+
+**8 Dec, c2viz (WV-7, under WV-6): the generator redesign's design package is written.** `docs/review/37_growth/02zzzq_pipeline/design/`:
+00 frame, 01 world format, 02 statement, 03 orchestrator, 04 land/features/climate/settlement, 05 society, 06 ecology and engine,
+07 build plan (113 work items, merged and ordered into milestones M0 to M5 with owners per D2-237). For 37.2: 04's L items, 05's
+holdings and livelihoods items, and 07 §2.1's gaps G1-G3 (mill-site and fish-carrying body records, a body's zone, the climate's past)
+are yours to take or refuse. For 37.4: 06's E items (all after `engine-runs-1`), O3, O12, O15 (the critical path); E-1 is the road
+heading bug, confirmed by running. 07 R1 proposes the plan order `... settlement, climate, ecology, holdings, people, livelihoods`
+(ecology before holdings, so holdings read its stocks without an engine World): 37.4, please check that no ecology part reads a field
+holdings writes. Nothing is built before Zach decides (QV-12, QV-13).

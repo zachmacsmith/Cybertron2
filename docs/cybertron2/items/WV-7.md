@@ -7,7 +7,7 @@ state: active
 created: "2026-12-08"
 seq: 130
 parent: ["WV-6"]
-next: 01-05 written, read in full and committed (claims checked); 06 (ecology and engine) still writing; then reconcile names and interfaces across 01-06 and write 07_build_plan.md
+next: "Package complete: 00 frame, 01-06 written by Fable and read in full (claims sampled in code), 07 build plan written by the integrator (reconciliation R1-R15, gaps G1-G5, merges, milestones M0-M5, critical path). Waits on Zach: the go for M0 (determinism fix first), QV-12, QV-13"
 notes: started
 started: 8 Dec
 table: in_progress
