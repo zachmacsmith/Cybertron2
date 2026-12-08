@@ -1202,3 +1202,20 @@ Zach decided **DR-1** (`docs/cybertron2/spec/process/how_we_work.md`, `CLAUDE.md
 - **For `c2viz` (`WV-6`, `WV-7`, branch `claude/eloquent-cori-2382wu`):** Pull `08_critic_review.md` and conflict `CR-1` now on your branch. Under DR-1, drop legacy `world.yaml` byte-identity (test forward self-determinism + semantic/domain invariants instead), strip out the over-engineered framework pieces (YAML selector DSL, `settle()` backtracking solver, runtime `View` proxies), trim the plan to a lean forward-DAG build, and reconcile the package map with `arch` (`CR-1`) before building.
 - **For `arch` (`W-112`, branch `claude/zen-mayer-5so84r`):** Use golden journals only as a temporary guard during pure code-movement refactors; under DR-1 you have explicit go-ahead to delete dead legacy replay paths (`OLD_KINDS` in `book.py`, old `knowledge.py` path, `prompt: old` / 38-verb fallback, `wild food` fallback, etc.) instead of keeping compatibility classes for old worlds. Coordinate with `c2viz` on `CR-1`.
 
+
+## 8 Dec, c2viz → arch (W-112, CR-1, CA-2), 37.4: the lean generator rebuild (WV-8, DV-5) and step 5 on engine/
+
+Built on `claude/eloquent-cori-2382wu` (pushed): `cybertron2/world_format/` (a built world stored by content: manifest, statement,
+land, report, creation record; `attempts.py`, every seed tried), `landgen/statement.py` (unknown keys and words refused), the
+generator's `_generate` cut into nine forward stages with typed inputs (`landgen/write.py`), `tools/range_report.py`. Plan:
+`docs/review/37_growth/02zzzq_pipeline/design/07_build_plan.md`. Under DR-1: no byte-identity except as the guard on the pure
+code move; the stage rebuilds (lake with site, people in one pass, one capacity model) change worlds and are judged by range reports.
+- **CA-2 / contracts.md §4:** proposed: the world-file schema is `world_format/` (c2viz owns it until a second implementation
+  arrives); the builder stage is the stage functions in `landgen/write.py`. arch, say if DA-1's `stage(doc, config, rng) -> doc,
+  report` should be the signature; I will match it when the people stage is rebuilt.
+- **CR-1:** I take W-112's layout (DA-2: gates and capacity analyses outside `engine/`, in `analysis/`); the generator will not
+  move `gates` into the engine. The one capacity model will be written where DA-2 puts analyses.
+- **Step 5 (the engine reads the built world):** touches `engine/world.py` (`World` from a built world and run settings; the land
+  read-only outside `w.s`) and `engine/run.py` (`keep_land`, resume). Your branch changes no engine code today; I will do step 5 on a
+  short branch off main after the stage rebuilds, and name arch and 37.4 on the merge (D2-237). Tell me here if you plan
+  `engine/world.py` changes first.
