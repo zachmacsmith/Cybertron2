@@ -130,6 +130,30 @@ def commits(base: str) -> list:
     return [tuple(c.strip("\n").split("\x1f", 2)) for c in raw.split("\x1e") if c.strip()]
 
 
+def staged_checks(cwd=ROOT) -> list:
+    """The changes to the checks in what is staged for the next commit, [(path, what)]: for the commit hook and `records commit`."""
+    changed = [p for p in git("diff", "--cached", "--name-only", cwd=cwd).splitlines() if p]
+    hits = [(p, "a check file changed") for p in changed if protected(p)]
+    path = None
+    for line in git("diff", "--cached", "--unified=0", "--no-color", cwd=cwd).splitlines():
+        if line.startswith("+++ "):
+            path = line[6:] if line.startswith("+++ b/") else None
+        elif line.startswith("+") and path and not protected(path):
+            hits += [(path, what) for prefix, rx, what in ADDED if path.startswith(prefix) and rx.search(line[1:])]
+    return hits
+
+
+def check_commit_problem(subject: str, message: str, cwd=ROOT):
+    """Why the staged change may not be committed with this message (default 3), or None."""
+    hits = staged_checks(cwd)
+    if hits and not subject.startswith("check"):
+        return ("this commit changes a check (" + "; ".join(f"{p}: {w}" for p, w in hits[:3]) + "): a change to a check goes in "
+                "its own commit typed `check`, with a `Cause:` line saying why the check was wrong (builder_review.md §2.3, DV-4)")
+    if subject.startswith("check") and not re.search(r"^Cause:\s*\S", message, re.M):
+        return "a commit typed `check` carries a `Cause:` line saying why the check itself was wrong (DV-4)"
+    return None
+
+
 def guard(args) -> int:
     base = merge_base(args.base)
     changed = [p for p in git("diff", "--name-only", base, "HEAD").splitlines() if p]

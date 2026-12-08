@@ -1104,6 +1104,9 @@ def cmd_commit(msg, typ, thread, paths, body, builds):
     main = threads[0] if threads else ""
     typed = re.match(r"(" + "|".join(TYPES) + r") (" + ID_RE + r"|[\w./-]+):", msg)
     subject = msg if typed else f"{typ} {main}: {msg}".replace(" : ", ": ")
+    prob = _check_commit_problem(subject, body or "")
+    if prob:
+        raise SystemExit("commit: " + prob)
     agent = agent_name()
     if not agent:                                                         # never "Agent: unknown" (a rebuilt container loses .git/records-agent)
         sys.exit("records: no agent name: run `python3 tools/records.py whoami <name>` (e.g. 37.2) or set RECORDS_AGENT, then commit")
@@ -1118,6 +1121,18 @@ def cmd_commit(msg, typ, thread, paths, body, builds):
         pass
     print(git("log", "--oneline", "-1").strip())
     return 0
+
+
+def _check_commit_problem(subject, body):
+    """A change to a check goes alone, typed `check`, with its cause (WB-2; tools/arch_checks.py)."""
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("arch_checks", os.path.join(ROOT, "tools", "arch_checks.py"))
+        ac = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(ac)
+    except (OSError, ImportError, SyntaxError):
+        return None
+    return ac.check_commit_problem(subject, body)
 
 
 def _attribution() -> list:
