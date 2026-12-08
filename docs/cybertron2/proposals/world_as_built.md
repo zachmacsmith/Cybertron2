@@ -409,6 +409,30 @@ today's output for the golden statements.
     engine each importing only shared, the generator touching the engine only to check that a built world loads; designed together
     with the feature-package cut (D2-244).
 
+## 12. What must be designed before it is built (8 Dec, Zach: "is this new generator ready to build?")
+
+Not as a whole. Steps 1 and 2 of §10 are ready once decision 1 is taken; the rest waits on design not yet done:
+
+1. **The world format, field by field.** §2.2 names the files, not their fields; this is the contract every stage and the engine
+   test against. Start from what `World.__init__` reads (research 02 §1) and what the generator writes.
+2. **The statement's language:** outcome features ("a lake of about 3 km² within 2 km of Meresby") and must, aim and lean (QV-8).
+3. **The features stage:** a lake of a stated outcome on the breached land. A model problem, not solved by the fill-and-repair
+   prototype (which shaped land by control points, not lakes); bounded by QV-7.
+4. **Repair across stages:** which failed check goes to which stage and lever, and how rounds end. fill and repair §5 covers land
+   and use; not the rest.
+5. **The ecology stage:** the wild model run without an engine `World`, its spin-up length, what of its history is kept; fish in
+   one unit (L-116). Needs 37.4.
+6. **The shared models:** one capacity model (the package, D4-102), one heat rule, one stock per unit; the generator's copies go.
+7. **Places as cells in the engine:** parcels carrying cells; contiguity (QV-5). Needs 37.4.
+8. **The package cut with feature packages** (§2.5, D2-244): at least designed now, though D2-244 postponed it.
+9. **Identity across rebuilds** (open question 2); **hand-made worlds' land** (decision 4); **the knowledge stage**.
+
+**Determinism, measured 8 Dec.** Built twice in fresh processes under three hash seeds: `twin_bays_gen` gave the same world
+each time; `ladder_b13_gen` gave the same land but a world that differs in one parcel's `land.position` ("slope" or "hollow").
+Cause: `landgen/write.py:82` takes the commonest position with `max(set(...), key=count)`, so a tie is broken by Python's string-hash
+order, which changes per process. Only two worlds were tried; a determinism test over all generated statements is the first thing
+to build, before any "byte-identical" proof in §10 can mean anything.
+
 ## Why
 
 - The failures traced to storage (research 03, both readings): the land not used in five senses; the mere that could not be fished;
@@ -467,6 +491,8 @@ today's output for the golden statements.
 - **8 Dec 2026:** §2.6 added at Zach's question ("a record of the creation, like how many worlds were explored, rejected, etc."): the
   creation record in each built world (each fact's origin, what was explored, repairs, checks) and an attempts log per statement,
   kept or not.
+- **8 Dec 2026:** §12 added at Zach's question ("is this new generator ready to build, what holds it back"): the design still to do,
+  and a determinism check that found one cross-process difference (`write.py:82`).
 
 ## Sources
 
