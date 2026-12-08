@@ -7,7 +7,7 @@ state: active
 created: "2026-12-08"
 seq: 130
 parent: ["WV-6"]
-next: "Two reviews answered in 09 (§1-4 the critic's 08; §5 a second outside review): keep the data model; cut the backward repair (all eight designed requests have forward forms), the recording views, the selector language; equality on the day-0 state; three spikes (lake with siting, living draw, capacity per village). Waits on Zach: rewrite 07 on that basis; the go for M0-M1; CR-1 with arch"
+next: "Zach (8 Dec) rejected the 260-day plan and byte-identity: rewrite 07 as a short plan (determinism fix; the built world as a directory with manifest, creation record, attempts log, land whole; flat statement with settings split; forward stages as plain functions with typed inputs, judged by checks, range reports and reading worlds; the engine reading the built world). Offered: start steps 1-3 and rewrite 07 alongside, on Zach's go"
 notes: started
 started: 8 Dec
 table: in_progress
