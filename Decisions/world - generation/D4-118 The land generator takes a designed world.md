@@ -25,6 +25,7 @@ none
 - [[Proposal the world states its present, and the generator fills and…|Proposal: the world states its present, and the generator fills and…]]
 - [[A model to each household in the runs world|A model to each household in the runs world]]
 - [[The peoples benchmark worlds where each model is a people|The peoples benchmark: worlds where each model is a people]]
+- [[Proposal sites as data, land shaped by pinned places, and one pin…|Proposal: sites as data, land shaped by pinned places, and one pin…]]
 - [[Proposal a world as a built artefact what a world is, how it is…|Proposal: a world as a built artefact: what a world is, how it is…]]
 - [[Generating a landscape|Generating a landscape]]
 - [[09 Mapping economic layers onto the engine, from foragers to the…|09: Mapping economic layers onto the engine, from foragers to the…]]

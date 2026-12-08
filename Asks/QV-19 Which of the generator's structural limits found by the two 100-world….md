@@ -18,4 +18,7 @@ Evidence in docs/review/37_growth/02zzzq_pipeline/sweep_gaps.md (§3 to §6): no
 
 
 ## Mentioned by
+- [[QV-20 The design for sites as data, land shaped by pinned places and one…|The design for sites as data, land shaped by pinned places and one… (QV-20)]]
 - [[WV-9 A sweep of about 100 generated worlds, looked over for gaps|A sweep of about 100 generated worlds, looked over for gaps (WV-9)]]
+- [[WV-10 Design (no build)|Design (no build) (WV-10)]]
+- [[Proposal sites as data, land shaped by pinned places, and one pin…|Proposal: sites as data, land shaped by pinned places, and one pin…]]

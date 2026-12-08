@@ -90,6 +90,7 @@
 - [[QA-22 Whether reacting within the day goes into the target as the third use…|Whether reacting within the day goes into the target as the third use… (QA-22)]] (open)
 - [[QA-21 Whether new code reads the season and daylight through a per-place…|Whether new code reads the season and daylight through a per-place… (QA-21)]] (open)
 - [[QA-20 Whether time within a day goes into the target and its build order as…|Whether time within a day goes into the target and its build order as… (QA-20)]] (open)
+- [[QV-20 The design for sites as data, land shaped by pinned places and one…|The design for sites as data, land shaped by pinned places and one… (QV-20)]] (open)
 - [[Q-19 Overlapping fuse events in more depth|Overlapping fuse events in more depth (Q-19)]] (open)
 - [[QA-19 Whether behaviour|Whether behaviour (QA-19)]] (open)
 - [[QV-19 Which of the generator's structural limits found by the two 100-world…|Which of the generator's structural limits found by the two 100-world… (QV-19)]] (open)

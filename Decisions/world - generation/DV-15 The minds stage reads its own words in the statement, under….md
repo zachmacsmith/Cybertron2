@@ -25,4 +25,5 @@ conversation (8 Dec: "Zach, 8 Dec, on [[QV-18 How an experiment arm varies what 
 - [[QV-18 How an experiment arm varies what people know of the world|How an experiment arm varies what people know of the world (QV-18)]]
 - [[Generating a landscape|Generating a landscape]]
 - [[07 The build plan (short)|07: The build plan (short)]]
+- [[Sites and pins the code as it stands (WV-10, 8 Dec)|Sites and pins: the code as it stands (WV-10, 8 Dec)]]
 - [[What worlds the generator can and cannot make two sweeps (WV-9, 8…|What worlds the generator can and cannot make: two sweeps (WV-9, 8…]]

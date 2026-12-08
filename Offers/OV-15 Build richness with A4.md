@@ -19,3 +19,7 @@ Zach asked 8 Dec whether the productivity input specced for the generator was bu
 
 ## Linked
 - parent: [[WV-8 The lean generator rebuild, built|The lean generator rebuild, built (WV-8)]]
+
+
+## Mentioned by
+- [[Proposal sites as data, land shaped by pinned places, and one pin…|Proposal: sites as data, land shaped by pinned places, and one pin…]]

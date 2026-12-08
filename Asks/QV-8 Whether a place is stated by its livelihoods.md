@@ -26,6 +26,7 @@ updated: "2026-12-08"
 
 ## Mentioned by
 - [[Proposal the world states its present, and the generator fills and…|Proposal: the world states its present, and the generator fills and…]]
+- [[Proposal sites as data, land shaped by pinned places, and one pin…|Proposal: sites as data, land shaped by pinned places, and one pin…]]
 - [[Proposal a world as a built artefact what a world is, how it is…|Proposal: a world as a built artefact: what a world is, how it is…]]
 - [[02zzzo the prototype's results (7 Dec 2026)|02zzzo: the prototype's results (7 Dec 2026)]]
 - [[02 The statement the one file an author writes to ask for a world|02: The statement: the one file an author writes to ask for a world]]

@@ -23,6 +23,7 @@ updated: "2026-12-08"
 
 ## Mentioned by
 - [[The satellites builders, analyses, players and readers outside the…|The satellites: builders, analyses, players and readers outside the…]]
+- [[Proposal sites as data, land shaped by pinned places, and one pin…|Proposal: sites as data, land shaped by pinned places, and one pin…]]
 - [[07 The build plan (short)|07: The build plan (short)]]
 - [[08 Independent design critique of the generator redesign package…|08: Independent design critique of the generator redesign package…]]
 - [[09 The integrator's answer to the critique (08)|09: The integrator's answer to the critique (08)]]

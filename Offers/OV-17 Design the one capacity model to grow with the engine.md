@@ -18,4 +18,5 @@ Offered 8 Dec after Zach: 'the capacity model is quite a big thing that would ne
 
 
 ## Mentioned by
+- [[Proposal sites as data, land shaped by pinned places, and one pin…|Proposal: sites as data, land shaped by pinned places, and one pin…]]
 - [[07 The build plan (short)|07: The build plan (short)]]

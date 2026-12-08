@@ -43,6 +43,7 @@ proposal written; land prototype full sweep (267 of 270 met; today's pins 72); s
 - [[WV-6 The generator redesign|The generator redesign (WV-6)]]
 - [[OV-6 Seed each water body's resident fish at a world's making in the wild…|Seed each water body's resident fish at a world's making in the wild… (OV-6)]]
 - [[Proposal the world states its present, and the generator fills and…|Proposal: the world states its present, and the generator fills and…]]
+- [[Proposal sites as data, land shaped by pinned places, and one pin…|Proposal: sites as data, land shaped by pinned places, and one pin…]]
 - [[Proposal a world as a built artefact what a world is, how it is…|Proposal: a world as a built artefact: what a world is, how it is…]]
 - [[What the world-making scripts add that the generator cannot express…|What the world-making scripts add that the generator cannot express…]]
 - [[02zzzo the prototype's results (7 Dec 2026)|02zzzo: the prototype's results (7 Dec 2026)]]

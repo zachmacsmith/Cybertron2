@@ -18,4 +18,7 @@ Found by the pinned sweep (sweep_gaps.md §3, §7): 16 of 22 place livelihoods p
 
 
 ## Mentioned by
+- [[QV-20 The design for sites as data, land shaped by pinned places and one…|The design for sites as data, land shaped by pinned places and one… (QV-20)]]
 - [[WV-9 A sweep of about 100 generated worlds, looked over for gaps|A sweep of about 100 generated worlds, looked over for gaps (WV-9)]]
+- [[Proposal sites as data, land shaped by pinned places, and one pin…|Proposal: sites as data, land shaped by pinned places, and one pin…]]
+- [[Sites and pins the code as it stands (WV-10, 8 Dec)|Sites and pins: the code as it stands (WV-10, 8 Dec)]]
