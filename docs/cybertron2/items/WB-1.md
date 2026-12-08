@@ -7,8 +7,8 @@ state: active
 created: "2026-12-08"
 seq: 130
 parent: ["WR-1"]
-next: read the CI run on the pushed split (4 test shards, the reference-run step); then OB-1 (two pull requests) on Zach's go
-notes: "built 8 Dec: evening step fix (d682aa8c); report-only CI and the check type (e690af3a); LB-1 recorded; pushed to claude/lucid-heisenberg-vih1kh, not merged (code reaches main through a pull request, DA-4: Zach's go needed)"
+next: "pull request to main for the code (ci.yml, nightly.yml, records-automerge.yml, arch_checks.py, the evening fix, jsonschema, the check-commit refusal): open 8 Dec at Zach's go; merge when its CI is green"
+notes: "records landed on main 8 Dec under DR-2 (Zach: \"add onto main\"); code on claude/lucid-heisenberg-vih1kh through a pull request (DA-4). Built: evening step fix; report-only CI (load check, guard, hygiene and ruff against the merge base, tests in 4 balanced shards with 7 slow tests nightly); records-automerge.yml (DR-2 (2)); nightly stranded-records list (DR-2 (3)); jsonschema declared; commit-time refusal of check changes"
 started: 8 Dec
 table: in_progress
 touched: 8 Dec
