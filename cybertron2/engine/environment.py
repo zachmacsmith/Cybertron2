@@ -110,10 +110,6 @@ def _today_events(w, node):
     return [e for e in w.s.get("events", []) if e.get("place") == node and e.get("day", w.d) == w.d]
 
 
-def _worked_techs(w, node, parcel) -> set:
-    return {e.get("tech") for e in _today_events(w, node) if e.get("kind") == "work" and f"parcel:{parcel}" in (e.get("about") or [])}
-
-
 def crop_high(w, parcel) -> bool:
     p = w.s["parcels"][parcel]
     from cybertron2.engine import farm as FM

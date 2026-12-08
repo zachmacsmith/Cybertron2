@@ -24,7 +24,6 @@ map (D2-46) with their lives converted by `life_of` (D2-310); they are not piece
 """
 from __future__ import annotations
 
-import math
 
 # ---------------------------------------------------------------------------------------------------------------------- data
 # Goods and gear of the wave (basis §2; u3 §2.2, §2.3, §10): weight in kg a unit; keeping in real days (D2-289's curve), where it
@@ -553,15 +552,6 @@ def mend_cost(item) -> dict:
     for i, q in (t.get("inputs") or {}).items():
         out[i] = {a: round(float(b) * MEND["share"], 4) for a, b in q.items()} if isinstance(q, dict) else round(float(q) * MEND["share"], 4)
     return out
-
-
-def mend_units(item, w=None) -> int:
-    """A fifth of the making's units for the lot, at the floor of 1 (u3 §3.4)."""
-    from cybertron2.engine import clocks as CK
-    from cybertron2.engine.data import CAPITAL, TECHNIQUES
-    t = TECHNIQUES.get(craft_of(item) or "") or {}
-    u = CK.piece_units(t, w) if t.get("hours") else float(t.get("units", 1))
-    return max(int(CAPITAL["floor"]), int(math.ceil(u * MEND["units"] - 1e-9)))
 
 
 def mended(p, item, w=None) -> dict:

@@ -274,7 +274,7 @@ def test_the_gear_line_reaches_the_beliefs_view_from_the_one_source():
     assert line.startswith("Of your gear: ") and "wicker trap" in line, line
     assert line in VW.turn(here, mind, opening=True)
     assert line in VW.turn(Here(eel, "Peter"), Mind(eel, "Peter"), opening=False)
-    assert line in PR.turn_prompt(Here(eel, "Peter"), Mind(eel, "Peter"), True)
+    assert line in VW.turn(Here(eel, "Peter"), Mind(eel, "Peter"), True)
 
 
 def test_craft_lines_keep_their_working_hint_and_where_they_came_from():

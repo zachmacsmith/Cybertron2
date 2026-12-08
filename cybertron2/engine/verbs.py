@@ -2260,11 +2260,6 @@ def _parcel_named(here, x):
     return max(hits, key=lambda p: len(here.parcels()[p]["name"])) if hits else None
 
 
-def _own_set_at(here, tech, key):
-    """One's own (or one's household's) set thing of this technique standing at this parcel, the newest (u2 §3; D2-305)."""
-    return here.own_set_at(tech, key)
-
-
 CONTAINER_WORDS = ("fire", "the fire", "smoke", "the smoke", "smokehouse", "the smokehouse", "racks", "the racks", "smoke racks",
                    "the smoke racks", "smoke fire", "the smoke fire")
 
@@ -2558,15 +2553,6 @@ def _as_tend(a):
     if gear:
         out["what"] = {"snare": "snares", "net": "gill net", "set line": "set line", "trap": "wicker traps"}[gear]
     return out
-
-
-def _as_lift(a):
-    """A lift or check of snares or traps, as a take from them: from the place it names, else the snares or traps it names."""
-    what = str(a.get("what") or a.get("do") or "").strip().lower()
-    src = a.get("from") or a.get("at") or a.get("thing") or a.get("target")
-    if src and not any(x in str(src).lower() for x in ("snare", "trap", "noose")):
-        src = f"the {'traps' if 'trap' in what else 'snares'} at {src}"
-    return {k: v for k, v in a.items() if k not in ("do", "what", "at")} | {"from": src or ("the traps" if "trap" in what else "the snares")}
 
 
 # ---------------------------------------------------------------------- hosting and grants (05 §3; D4-23 rights)

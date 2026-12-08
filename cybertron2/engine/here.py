@@ -344,8 +344,6 @@ class Here:
     def events(self) -> list:
         return [e for e in self._w.s["events"] if e["place"] == self.node]
 
-    def acts_today(self) -> list:
-        return [a for a in self._w.s["acts"] if a["day"] == self.day and a["node"] == self.node]
 
     # ------------------------------------------------------------------ rights here (D4-23)
     def rights(self, thing, who=None) -> set:
@@ -374,8 +372,6 @@ class Here:
     def homes_here(self, who=None) -> list:
         return [b for b in self._w.homes(who or self.name) if self._w.s["buildings"][b]["node"] == self.node]
 
-    def dwellings_here(self, who=None) -> list:
-        return [b for b in self._w.dwellings(who or self.name) if self._w.s["buildings"][b]["node"] == self.node]
 
     def household(self, who=None):
         return self._w.household_of(who or self.name)
@@ -503,10 +499,6 @@ class Here:
         from cybertron2.engine import process as PROC
         return PROC.lots(self._w, bid, done=True)
 
-    def smoke_fuel(self, bid) -> tuple:
-        """(heat tonight's fire wants, heat there)."""
-        from cybertron2.engine import process as PROC
-        return PROC.fuel_tonight(self._w, bid), PROC.fuel_have(self._w, bid)
 
     def river_parcel(self, pid) -> bool:
         """Whether a parcel here is water on a river (brief 5 §3)."""
