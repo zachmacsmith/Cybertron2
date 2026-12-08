@@ -1,9 +1,10 @@
 # The code checks (WB-1; docs/review/42_enforcement/builder_review.md). REPORT-ONLY: no check here is required for merging
 # until main is protected (default 1). Each run writes its findings into the run's summary.
 #   checks: the load check on the held-out worlds (fails on a fault not recorded in KNOWN), the guard on changes to the checks
-#           themselves, hygiene and ruff against the merge base, and the held-out worlds played by bots on this tree and on
-#           the merge base, with their world state, outcomes and prompts compared (WB-2) (all three report only).
-#   tests:  the whole test suite (no test is marked slow yet, so this is the long tier: about 13 minutes on 4 cores, 8 Dec).
+#           themselves, hygiene and ruff against the merge base, and arch's reference bot runs and prompt snapshots when they
+#           are on the tree (WA-8: one harness, builder_review.md §4) (all three report only).
+#   tests:  every test but those in tests/slow_tests.txt (over 60 s; they run nightly), in 4 jobs balanced by measured seconds
+#           (tools/arch_checks.py shard, tests/durations.json): about 3 minutes each, against 13 for the whole suite in one job.
 name: ci
 on:
   push:
@@ -44,12 +45,20 @@ jobs:
       - name: Hygiene and ruff against the merge base (report-only)
         if: always()
         run: python3 tools/arch_checks.py compare --base "${{ steps.base.outputs.base }}" | tee -a "$GITHUB_STEP_SUMMARY"
-      - name: Behaviour and prompts against the merge base, bot runs (report-only)
+      - name: Reference bot runs and prompt snapshots (arch's harness, WA-8; report-only)
         if: always()
-        run: python3 tools/arch_checks.py behaviour --base "${{ steps.base.outputs.base }}" | tee -a "$GITHUB_STEP_SUMMARY"
+        run: |
+          echo '## Reference runs (tests/reference_runs.py)' >> "$GITHUB_STEP_SUMMARY"
+          if [ -f tests/reference_runs.py ]; then python3 tests/reference_runs.py check 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"; true
+          else echo "not on this tree yet (arch's claude/phase0-prompt-snapshots)" | tee -a "$GITHUB_STEP_SUMMARY"; fi
   tests:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    name: tests (shard ${{ matrix.shard }} of 4)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -60,13 +69,14 @@ jobs:
       - name: The test suite
         run: |
           set -o pipefail
-          python3 -m pytest -n auto -q -p no:cacheprovider --durations=25 2>&1 | tee pytest.log
+          python3 -m pytest -n auto -q -p no:cacheprovider -m "not slow" --durations=15 \
+            $(python3 tools/arch_checks.py shard --index ${{ matrix.shard }} --of 4) 2>&1 | tee pytest.log
       - name: Summary
         if: always()
         run: |
-          echo '## Tests' >> "$GITHUB_STEP_SUMMARY"
+          echo '## Tests, shard ${{ matrix.shard }} of 4' >> "$GITHUB_STEP_SUMMARY"
           grep -E "passed|failed|error" pytest.log | tail -3 >> "$GITHUB_STEP_SUMMARY" || true
-          echo '### Slowest 25' >> "$GITHUB_STEP_SUMMARY"
+          echo '### Slowest 15' >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
-          sed -n '/slowest 25 durations/,/^=/p' pytest.log | head -30 >> "$GITHUB_STEP_SUMMARY" || true
+          sed -n '/slowest 15 durations/,/^=/p' pytest.log | head -30 >> "$GITHUB_STEP_SUMMARY" || true
           echo '```' >> "$GITHUB_STEP_SUMMARY"

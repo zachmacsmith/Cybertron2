@@ -10,11 +10,9 @@ protected (default 1): each subcommand prints Markdown for the run's summary.
                        trailer. Reports; --strict fails.
   compare --base REF   hygiene and ruff on this tree against the merge base, both read on the same day, so only what the
                        change itself added shows. Reports; --strict fails.
-  behaviour --base REF the held-out worlds played by bots on this tree and on the merge base (WB-2, defaults 2 and 5): the first
-                       step whose world state differs, the outcome counts (events by kind, acts refused, deaths) side by side,
-                       kinds that fell to none, and the prompts that changed. A change in behaviour needs a `Behaviour-Change:`
-                       trailer saying why, a change in what agents are shown an `Instrument-Change:` trailer. Reports; --strict
-                       fails. Nothing is stored: the bots are deterministic, so the base is played again.
+  shard --index I --of N
+                       the test files of shard I of N, balanced by the seconds measured per file (tests/durations.json), so
+                       CI runs the whole suite on every change in N parallel jobs (default 4, revised: builder_review.md §5).
 
 Run from the repository root:  python3 tools/arch_checks.py <load|guard|compare> [--base origin/main] [--strict]
 """
@@ -46,7 +44,7 @@ KNOWN = {
 
 # What counts as a check (default 3). Whole files, and lines added elsewhere.
 PROTECTED = ("cybertron2/landgen/gates.py", "cybertron2/landgen/gate_check.py", "tools/arch_checks.py", "tools/hygiene.py",
-             ".github/workflows/")
+             ".github/workflows/", "tests/reference/", "tests/slow_tests.txt")   # tests/reference/: arch's blessed runs (WA-8)
 ADDED = (("cybertron2/specs/", re.compile(r"\b(warn_only|waive|allow_weak)\b"), "a waiver added to a world"),
          ("tests/", re.compile(r"pytest\.mark\.(skip|xfail)|pytest\.(skip|xfail)\("), "a test skipped or expected to fail"))
 CODE = ("cybertron2/", "c2viz/", "tests/", "tools/", "pyproject.toml")
@@ -241,96 +239,20 @@ def compare(args) -> int:
     return 1 if (worse and args.strict) else 0
 
 
-# ---- behaviour -----------------------------------------------------------------------------------------------------------
+# ---- shard ---------------------------------------------------------------------------------------------------------------
 
-def bot_run(tree: Path, spec: str, days: int, out: Path) -> dict:
-    """A bot run of `spec` with the code of `tree`, read back: world state per step, outcome counts, prompts."""
-    import os
-    import sqlite3
-    import zlib
-    env = dict(os.environ, PYTHONPATH=str(tree))
-    r = subprocess.run([sys.executable, "-m", "cybertron2.engine", "run", f"cybertron2/specs/{spec}", "--out", str(out),
-                        "--days", str(days), "--bots"], cwd=tree, env=env, capture_output=True, text=True)
-    if r.returncode or not (out / "run.db").exists():
-        return {"error": (r.stderr or r.stdout).strip().splitlines()[-1:] or ["no run"]}
-    con = sqlite3.connect(str(out / "run.db"))
-    world = {}
-    for step, z in con.execute("SELECT s.step, c.z FROM steps s JOIN checkpoints c USING(step, attempt) "
-                               "WHERE s.status = 'committed' ORDER BY s.started"):
-        world[step] = json.dumps(json.loads(zlib.decompress(z))["world"], separators=(",", ":"))   # the journal's order
-    counts = collections.Counter(f"event {k}" for (k,) in con.execute("SELECT kind FROM events"))
-    prompts = {}
-    for line in (out / "turns.jsonl").read_text().splitlines():
-        t = json.loads(line)
-        prompts[f"d{t['day']} {t['agent']}"] = t.get("prompt") or ""
-        counts["acts refused"] += sum(1 for x in t.get("results") or [] if str(x).startswith("Not done"))
-    for line in (out / "days.jsonl").read_text().splitlines():
-        counts["deaths"] += len(json.loads(line).get("deaths") or [])
-    for agent, text in (json.loads((out / "run.json").read_text()).get("systems") or {}).items():
-        prompts[f"system {agent}"] = text if isinstance(text, str) else json.dumps(text, sort_keys=True)
-    con.close()
-    return {"world": world, "counts": counts, "prompts": prompts}
-
-
-def trailer(cs, name) -> list:
-    return [m.group(1).strip() for _, _, body in cs for m in re.finditer(rf"^{name}:\s*(.+)$", body, re.M)]
-
-
-def behaviour(args) -> int:
-    import difflib
-    base = merge_base(args.base)
-    tmp = Path(tempfile.mkdtemp(prefix="c2beh-"))
-    runs = {}
-    try:
-        git("worktree", "add", "--detach", "--quiet", str(tmp / "base"), base)
-        for spec in args.worlds:
-            for side, tree in (("base", tmp / "base"), ("head", ROOT)):
-                runs[(spec, side)] = bot_run(tree, spec, args.days, tmp / f"{side}-{spec.replace('/', '_')}")
-    finally:
-        subprocess.run(["git", "worktree", "remove", "--force", str(tmp / "base")], cwd=ROOT, capture_output=True)
-        shutil.rmtree(tmp, ignore_errors=True)
-    cs = commits(base)
-    lines = [f"## Behaviour against the merge base ({args.base}, {base[:8]}): bot runs of {args.days} days", ""]
-    changed, shown, lost = [], [], []
-    for spec in args.worlds:
-        b, h = runs[(spec, "base")], runs[(spec, "head")]
-        if "error" in b or "error" in h:
-            lines.append(f"### `{spec}`: does not run ({'base: ' + b['error'][0] if 'error' in b else ''} "
-                         f"{'here: ' + h['error'][0] if 'error' in h else ''})")
-            if "error" in h and "error" not in b:
-                changed.append(spec)
-            continue
-        first = next((st for st in h["world"] if b["world"].get(st) != h["world"][st]), None)
-        if first is None and set(b["world"]) != set(h["world"]):
-            first = "(the steps run differ)"
-        diff_p = sorted(k for k in set(b["prompts"]) | set(h["prompts"]) if b["prompts"].get(k) != h["prompts"].get(k))
-        lines.append(f"### `{spec}`: world {'unchanged' if first is None else 'differs from ' + first}; "
-                     f"prompts changed: {len(diff_p)} of {len(h['prompts'])}")
-        if first is not None:
-            changed.append(spec)
-        if diff_p:
-            shown.append(spec)
-            d = list(difflib.unified_diff(b["prompts"].get(diff_p[0], "").splitlines(), h["prompts"].get(diff_p[0], "").splitlines(),
-                                          f"base {diff_p[0]}", f"here {diff_p[0]}", lineterm="", n=1))
-            lines += ["", "```diff"] + d[:40] + (["..."] if len(d) > 40 else []) + ["```"]
-        keys = sorted(set(b["counts"]) | set(h["counts"]))
-        moved = [(k, b["counts"][k], h["counts"][k]) for k in keys if b["counts"][k] != h["counts"][k]]
-        if moved:
-            lines += ["", "| outcome | base | here |", "|---|---:|---:|"] + [f"| {k} | {x} | {y} |" for k, x, y in moved]
-        lost += [f"`{spec}` {k}" for k, x, y in moved if x > 0 and y == 0 and k not in ("deaths", "acts refused")]
-        lines.append("")
-    why_b, why_i = trailer(cs, "Behaviour-Change"), trailer(cs, "Instrument-Change")
-    probs = []
-    if changed and not why_b:
-        probs.append(f"behaviour changed ({', '.join(changed)}) and no commit says why in a `Behaviour-Change:` trailer")
-    if shown and not why_i:
-        probs.append(f"prompts changed ({', '.join(shown)}) and no commit says why in an `Instrument-Change:` trailer")
-    if lost:
-        probs.append("an outcome that happened at the base happens no more: " + "; ".join(lost))
-    lines += [f"- stated: {x}" for x in why_b + why_i] + [f"- problem: {x}" for x in probs]
-    lines += ["", f"**behaviour: {'FAIL' if probs else 'ok'}**" + ("" if args.strict else " (report-only)")]
-    print("\n".join(lines))
-    return 1 if (probs and args.strict) else 0
+def shard(args) -> int:
+    known = json.loads((ROOT / "tests/durations.json").read_text())["files"]
+    files = sorted(str(p.relative_to(ROOT)) for p in (ROOT / "tests").glob("test_*.py"))
+    weight = {f: max(known.get(f, 10.0), 2.0) for f in files}             # a file not measured yet counts as 10 s; none below 2
+    loads, out = [0.0] * args.of, [[] for _ in range(args.of)]
+    for f in sorted(files, key=lambda f: (-weight[f], f)):                 # longest first, each to the lightest shard
+        i = loads.index(min(loads))
+        loads[i] += weight[f]
+        out[i].append(f)
+    print(" ".join(sorted(out[args.index])))
+    print(f"shard {args.index} of {args.of}: {len(out[args.index])} files, about {loads[args.index]:.0f} s measured", file=sys.stderr)
+    return 0
 
 
 def main() -> int:
@@ -339,17 +261,17 @@ def main() -> int:
     a = sub.add_parser("load")
     a.add_argument("--days", type=int, default=DAYS)
     a.add_argument("--worlds", nargs="*", default=list(WORLDS))
-    for name in ("guard", "compare", "behaviour"):
+    for name in ("guard", "compare"):
         a = sub.add_parser(name)
         a.add_argument("--base", default="origin/main")
         a.add_argument("--strict", action="store_true")
         if name == "compare":
             a.add_argument("--today", help="the day both trees are read on (YYYY-MM-DD); default today")
-        if name == "behaviour":
-            a.add_argument("--days", type=int, default=DAYS)
-            a.add_argument("--worlds", nargs="*", default=list(WORLDS))
+    a = sub.add_parser("shard")
+    a.add_argument("--index", type=int, required=True)
+    a.add_argument("--of", type=int, required=True)
     args = ap.parse_args()
-    return {"load": load, "guard": guard, "compare": compare, "behaviour": behaviour}[args.cmd](args)
+    return {"load": load, "guard": guard, "compare": compare, "shard": shard}[args.cmd](args)
 
 
 if __name__ == "__main__":

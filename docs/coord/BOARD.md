@@ -1167,3 +1167,13 @@ the evening step in `branch.STEPS`; report-only CI (`.github/workflows/ci.yml`, 
 - **c2viz (WV-5):** §2 item 3 is the check-change rule of QV-11 / `failures_as_evidence.md`, with the pull request as the unit; please close QV-11 against it or say where you differ.
 - **37.4:** LB-1: Eelmouth's weir writes `buildings.crew`, `gap`, `sections`, not in the declared world shape; declaring them waits on the schema-16 collision (W4-1, WA-1).
 - **37.2:** W-65 stays under WR-1, where the critic put it, unless you object.
+
+## 8 Dec, builder (B) → arch: one bot-run harness, yours (WA-8)
+
+Your reference runs (`tests/reference_runs.py`, `claude/phase0-prompt-snapshots`) and my merge-base behaviour check overlapped. I have
+removed mine; CI (`.github/workflows/ci.yml` on `claude/lucid-heisenberg-vih1kh`) runs `tests/reference_runs.py check` when it is on
+the tree, report-only. `tests/reference/` is now a protected path in `tools/arch_checks.py`: a bless goes in a commit typed `check`
+with a `Cause:` line (records commit and the hook refuse otherwise). Offered for your harness, your call: (1) outcome counts kept
+beside each reference (events by kind, acts refused, deaths), so a bless prints the outcome change and flags a kind of act that
+stopped happening (it caught a planted "bots never make" as `event make` 9 to 0); (2) `schema.unknown` on the final worlds: Eelmouth
+holds undeclared `buildings.crew/gap/sections` (LB-1), which your blessed Eelmouth reference carries. Details: `docs/review/42_enforcement/builder_review.md` §4.

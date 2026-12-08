@@ -84,7 +84,26 @@ behaviour needs a `Behaviour-Change:` trailer saying why; a change in what agent
 bots kept from making) shows the world differing from d0.work, `event make` 9 to 0, 45 of 60 prompts changed with the diff, and
 fails under `--strict` on all three counts.
 
+**Replaced the same day by arch's harness (one harness, not two).** arch built reference bot runs with stored hashes, final worlds
+and prompt snapshots, with `check` and `bless` (`tests/reference_runs.py`, WA-8, on `claude/phase0-prompt-snapshots`), at the same
+time as this. Two harnesses playing the same worlds would be kept twice and drift (noted by the critic, relayed by Zach 8 Dec). arch's
+is kept: it is the overhaul's Phase 0 step, owned there; its prompt files show a prompt change in the pull request's own diff
+(default 5 better than a CI summary); and DR-1 (8 Dec) asks redesigns to bless new golden outputs, which is its model. The
+merge-base runner (`behaviour`) is removed from `tools/arch_checks.py`; CI runs `tests/reference_runs.py check` when it is on the
+tree; `tests/reference/` is a protected path, so a bless is a `check` commit with its cause (default 3). Offered to arch for its
+harness (board): the outcome counts (events by kind, acts refused, deaths) beside each reference, so a bless shows what changed in
+outcomes and any kind of act that stopped happening; and the schema check (`schema.unknown`) on its final worlds (LB-1).
+
 Left of default 2 and OA-1: strict replays of stored *model* journals (live runs), whose answers cannot be played again; that
 needs the replay cutoff (QA-3), Tier 1. The checkpoint-plus-changes property test (OA-1) is not built.
+
+## 5. The test suite in CI (default 4, revised 8 Dec)
+
+Measured on 4 cores (`--durations=0`): the whole suite is 13 minutes, about 50 CPU-minutes; tests over 3 s are 2,687 s of it. A
+3-minute quick set would have moved 176 tests (2,334 s), mostly the wild, water and keeping tests, out of each change's CI: the areas
+of the wave's regressions. Instead every test but seven runs on every change, in 4 parallel jobs balanced by measured seconds per
+file (`tools/arch_checks.py shard`, `tests/durations.json`; Actions minutes are free on a public repository). The seven, each over
+60 s (one 197 s, the floor of any split), are listed in `tests/slow_tests.txt`, marked slow by `tests/conftest.py` without touching
+their files, and run in the nightly full suite (`.github/workflows/nightly.yml`). Locally a shard takes 2 min 48 s.
 
 *Current as of 8 Dec 2026.*
