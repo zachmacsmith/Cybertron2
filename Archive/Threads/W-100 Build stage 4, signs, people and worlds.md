@@ -38,4 +38,5 @@ done 23 Nov: built and merged: u8, u9, u11, Eelmouth remade and small; 835 passe
 - [[The waters' mechanisms general, or fitted to the test worlds…|The waters' mechanisms: general, or fitted to the test worlds?…]]
 - [[Survey C people and society against the patterns (W-110)|Survey C: people and society against the patterns (W-110)]]
 - [[Survey D senses and interface, against the patterns hypothesis…|Survey D: senses and interface, against the patterns hypothesis…]]
+- [[02zzzn the generator end to end, and what is built badly (7 Dec 2026)|02zzzn: the generator end to end, and what is built badly (7 Dec 2026)]]
 - *and 1 index or audit notes*

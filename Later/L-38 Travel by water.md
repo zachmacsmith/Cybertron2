@@ -32,4 +32,6 @@ updated: "2026-11-22"
 - [[Proposal water and wetland life, fishing, preservation, and boats|Proposal: water and wetland life, fishing, preservation, and boats]]
 - [[By-products, multistage chains, substitutes, and how the ladders meet…|By-products, multistage chains, substitutes, and how the ladders meet…]]
 - [[The timber economy a scouting note (the real ladder, what the engine…|The timber economy: a scouting note (the real ladder, what the engine…]]
-- *and 3 index or audit notes*
+- [[04 Land, features, climate and settlement (the land and place layers)|04: Land, features, climate and settlement (the land and place layers)]]
+- [[The generator's stages as data what each computes, in what form, and…|The generator's stages as data: what each computes, in what form, and…]]
+- *and 4 index or audit notes*

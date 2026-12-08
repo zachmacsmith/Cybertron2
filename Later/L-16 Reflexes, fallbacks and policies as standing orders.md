@@ -23,4 +23,6 @@ Reflexes, fallbacks and policies as standing orders
 
 
 ## Mentioned by
+- [[04 Land, features, climate and settlement (the land and place layers)|04: Land, features, climate and settlement (the land and place layers)]]
+- [[07 The build plan (the integration of 01 to 06)|07: The build plan (the integration of 01 to 06)]]
 - *and 2 index or audit notes*

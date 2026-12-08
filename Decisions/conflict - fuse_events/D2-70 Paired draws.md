@@ -26,9 +26,12 @@ environment.md §4
 - [[Proposal phase 3 of the engine overhaul, variance and risk (the…|Proposal: phase 3 of the engine overhaul, variance and risk (the…]]
 - [[Proposal things left in places, and who finds them|Proposal: things left in places, and who finds them]]
 - [[Proposal the wild layer, one general system for ecosystems and…|Proposal: the wild layer, one general system for ecosystems and…]]
+- [[Proposal a world as a built artefact what a world is, how it is…|Proposal: a world as a built artefact: what a world is, how it is…]]
 - [[Fuse events time to respond|Fuse events: time to respond]]
 - [[Livestock|Livestock]]
 - [[The scheduler external change|The scheduler: external change]]
 - [[Noticing things at a place, and on the road|Noticing things at a place, and on the road]]
 - [[Birth and death partners, children, growing up, old age, succession|Birth and death: partners, children, growing up, old age, succession]]
 - [[The parcel graph where things are inside a node|The parcel graph: where things are inside a node]]
+- [[03 The orchestrator the stage contract, keys, cache, repair…|03: The orchestrator: the stage contract, keys, cache, repair…]]
+- *and 2 index or audit notes*

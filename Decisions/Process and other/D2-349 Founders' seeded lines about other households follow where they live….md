@@ -24,3 +24,5 @@ conversation (24 Nov: "apparently the livelihood memory seeder assumes all famil
 - [[W-111 Priority thread a|Priority thread a (W-111)]]
 - [[A stable engine for comparative runs everything built so far tidied…|A stable engine for comparative runs: everything built so far tidied…]]
 - [[The build plan|The build plan]]
+- [[05 The society the stages holdings, people, and livelihoods with…|05: The society: the stages holdings, people, and livelihoods with…]]
+- *and 1 index or audit notes*

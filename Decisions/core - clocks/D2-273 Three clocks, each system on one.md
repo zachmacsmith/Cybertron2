@@ -47,4 +47,5 @@ conversation (22 Nov: "conversation (22 Nov: "make principled distinctions betwe
 - [[The waters' ecosystems by environment, and a calibration on one clock…|The waters' ecosystems by environment, and a calibration on one clock…]]
 - [[The waters' mechanisms general, or fitted to the test worlds…|The waters' mechanisms: general, or fitted to the test worlds?…]]
 - [[Survey A the world's physics against the patterns (W-110)|Survey A: the world's physics against the patterns (W-110)]]
-- *and 5 index or audit notes*
+- [[06 The ecology stage at day 0, and the engine's side load as a…|06: The ecology stage at day 0, and the engine's side: load as a…]]
+- *and 6 index or audit notes*

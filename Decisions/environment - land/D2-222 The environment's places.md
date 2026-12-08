@@ -21,7 +21,15 @@ stepping the cells
 
 ## Mentioned by
 - [[D2-229 One fish stock per water body|One fish stock per water body (D2-229)]]
+- [[QV-13 The design package's five decisions beyond QV-12|The design package's five decisions beyond QV-12 (QV-13)]]
+- [[WV-6 The generator redesign|The generator redesign (WV-6)]]
 - [[Environment systems the land at three speeds, on the places the…|Environment systems: the land at three speeds, on the places the…]]
 - [[U10. Tanning and pollution bark, lime from ash, the tan pits…|U10. Tanning and pollution: bark, lime from ash, the tan pits…]]
+- [[Proposal a world as a built artefact what a world is, how it is…|Proposal: a world as a built artefact: what a world is, how it is…]]
 - [[The land and its stocks|The land and its stocks]]
-- *and 1 index or audit notes*
+- [[04 Land, features, climate and settlement (the land and place layers)|04: Land, features, climate and settlement (the land and place layers)]]
+- [[06 The ecology stage at day 0, and the engine's side load as a…|06: The ecology stage at day 0, and the engine's side: load as a…]]
+- [[07 The build plan (the integration of 01 to 06)|07: The build plan (the integration of 01 to 06)]]
+- [[03 failures that trace, or may trace, to how a world is stored…|03: failures that trace, or may trace, to how a world is stored…]]
+- [[03 (Opus) failures that trace, or may trace, to how a world is…|03 (Opus): failures that trace, or may trace, to how a world is…]]
+- *and 3 index or audit notes*

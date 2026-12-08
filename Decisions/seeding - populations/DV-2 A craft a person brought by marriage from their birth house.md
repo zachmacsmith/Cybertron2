@@ -28,3 +28,5 @@ conversation (24 Nov: "[[QV-1 Whether a craft a spouse brings from their birth h
 - [[WV-2 The backward family-tree build bridged into world generation as an…|The backward family-tree build bridged into world generation as an… (WV-2)]]
 - [[Proposal world generation as one history, with pins met in the loop|Proposal: world generation as one history, with pins met in the loop]]
 - [[Seeded populations|Seeded populations]]
+- [[05 The society the stages holdings, people, and livelihoods with…|05: The society: the stages holdings, people, and livelihoods with…]]
+- *and 1 index or audit notes*

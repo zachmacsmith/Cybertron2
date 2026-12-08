@@ -57,6 +57,8 @@ new
 - [[Hunting, trapping, fowling and the kill techniques, capital and…|Hunting, trapping, fowling and the kill: techniques, capital and…]]
 - [[Survey B making, taking and keeping (W-110, agent B)|Survey B: making, taking and keeping (W-110, agent B)]]
 - [[Survey C people and society against the patterns (W-110)|Survey C: people and society against the patterns (W-110)]]
-- [[38.63 The engine overhaul, phases 1 and 2 what was built, the…|38.63: The engine overhaul, phases 1 and 2: what was built, the…]]
-- [[38.64 The engine overhaul after phases 1 and 2 how the general…|38.64: The engine overhaul after phases 1 and 2: how the general…]]
-- *and 2 index or audit notes*
+- [[02 The statement the one file an author writes to ask for a world|02: The statement: the one file an author writes to ask for a world]]
+- [[03 failures that trace, or may trace, to how a world is stored…|03: failures that trace, or may trace, to how a world is stored…]]
+- [[03 (Opus) failures that trace, or may trace, to how a world is…|03 (Opus): failures that trace, or may trace, to how a world is…]]
+- … and 2 more
+- *and 3 index or audit notes*

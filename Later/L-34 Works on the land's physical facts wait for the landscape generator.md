@@ -36,4 +36,4 @@ updated: "2026-11-22"
 - [[02zh build brief for 37.4 the building package|02zh: build brief for 37.4: the building package]]
 - [[02zo · What is open in 37.2's area, after sweeping every proposal (5…|02zo · What is open in 37.2's area, after sweeping every proposal (5…]]
 - [[02zzl the environment as the engine runs it, and as the generator…|02zzl: the environment as the engine runs it, and as the generator…]]
-- *and 2 index or audit notes*
+- *and 4 index or audit notes*

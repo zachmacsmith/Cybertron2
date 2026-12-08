@@ -31,3 +31,4 @@ devlog #4
 - [[The scheduler external change|The scheduler: external change]]
 - [[02zd cybertron2 as a response to cybertron 1|02zd: cybertron2 as a response to cybertron 1]]
 - [[Review 38.16 where M1 was built too narrowly, system by system…|Review 38.16: where M1 was built too narrowly, system by system…]]
+- *and 2 index or audit notes*

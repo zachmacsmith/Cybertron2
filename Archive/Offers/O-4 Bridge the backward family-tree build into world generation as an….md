@@ -30,5 +30,6 @@ Steps
 
 
 ## Mentioned by
+- [[Proposal the world states its present, and the generator fills and…|Proposal: the world states its present, and the generator fills and…]]
 - [[The build plan|The build plan]]
 - *and 1 index or audit notes*

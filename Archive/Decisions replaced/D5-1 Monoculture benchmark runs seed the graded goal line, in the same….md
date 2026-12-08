@@ -29,3 +29,5 @@ conversation (23 Nov: "The graded line is the point I want the same wording for 
 - [[Five monoculture worlds for 200-day runs|Five monoculture worlds for 200-day runs]]
 - [[Monocultural benchmark worlds small founders, large land, long runs|Monocultural benchmark worlds: small founders, large land, long runs]]
 - [[Aims|Aims]]
+- [[02 The statement the one file an author writes to ask for a world|02: The statement: the one file an author writes to ask for a world]]
+- [[03 The orchestrator the stage contract, keys, cache, repair…|03: The orchestrator: the stage contract, keys, cache, repair…]]

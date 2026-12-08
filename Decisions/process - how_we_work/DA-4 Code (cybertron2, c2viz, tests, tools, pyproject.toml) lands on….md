@@ -34,4 +34,5 @@ conversation (7 Dec: "Zach, 7 Dec: "yes, make that the rule for code" (of contra
 - [[Proposal the overhaul's build plan|Proposal: the overhaul's build plan]]
 - [[Time within a day a timeline as a spine seam|Time within a day: a timeline as a spine seam]]
 - [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
+- [[09 The integrator's answer to the critique (08)|09: The integrator's answer to the critique (08)]]
 - *and 1 index or audit notes*

@@ -32,7 +32,7 @@
 - [[L-203 When W-111's gate-at-run|When W-111's gate-at-run (L-203)]]: closed by agent
 - [[L-3 (Closed 2 Nov|(Closed 2 Nov (L-3)]]: closed by agent
 
-## Active threads (27)
+## Active threads (30)
 
 **37.2**
 - [[W-29 Writing up the 10 Nov wild-region live run|Writing up the 10 Nov wild-region live run (W-29)]]  
@@ -94,6 +94,14 @@
 - [[WB-2 The replay safety net|The replay safety net (WB-2)]]  
   next: Zach's call (Tier 1) whether the behaviour check may fail a pull request; it ran green on pull request 2 in…
 
+**c2viz**
+- [[WV-3 The c2viz map caught up to the engine|The c2viz map caught up to the engine (WV-3)]]  
+  next: Zach exploring five new generated worlds in the viewer (highlands, inlets, gates, marsh, downs; scratchpad…
+- [[WV-6 The generator redesign|The generator redesign (WV-6)]]  
+  next: Zach reads design/07_build_plan.md (the package's summary) and decides the go for M0, QV-12 and QV-13
+- [[WV-8 The lean generator rebuild, built|The lean generator rebuild, built (WV-8)]]  
+  next: A4b (layer files per stage, runner from any stage) building first (DV-10); then A4 as one capacity module…
+
 **critic**
 - [[WR-1 Record-keeping to enforcement redesign|Record-keeping to enforcement redesign (WR-1)]]  
   next: Zach to review enforcement_redesign.md and its four open questions (QR-1 to QR-4); arch (WA-6) and c2viz…
@@ -133,25 +141,25 @@
 - [[W-28 The Cybertron 2 website|The Cybertron 2 website (W-28)]]  
   next: Zach sets up the Netlify site and the subdomain; `python -m c2viz.site.viewer_publish` after each publish…
 
-## Queued and paused (29)
-[[W-12 Forays trips out into the land and back, with what is found and told|W-12]] Forays: trips out into the land and back, with what is found and told, [[W-58 The runs world with a model to each household|W-58]] The runs world with a model to each household, [[W-67 Extending the wildlife economy|W-67]] Extending the wildlife economy, [[W-68 Writing 37.2's decisions into the spec (about 52 missing)|W-68]] Writing 37.2's decisions into the spec (about 52 missing), [[W-70 Verbs and livelihood archetypes, before the engine rework|W-70]] Verbs and livelihood archetypes, before the engine rework, [[W-76 The timber economy|W-76]] The timber economy, [[W-86 Households generalised into institutions and laws|W-86]] Households generalised into institutions and laws, [[W-87 Health, fatigue and illness|W-87]] Health, fatigue and illness, [[W-88 The coast and the sea|W-88]] The coast and the sea, [[W-89 Trade between villages markets, carriage, what flows where|W-89]] Trade between villages: markets, carriage, what flows where, [[W-90 Textiles and clothing|W-90]] Textiles and clothing, [[W-91 Pottery and clay crocks, ovens, daub, bricks|W-91]] Pottery and clay: crocks, ovens, daub, bricks, [[W-92 Boats, barrels and the cooper|W-92]] Boats, barrels and the cooper, [[W-93 Demography and growth|W-93]] Demography and growth, [[W-94 Timed actions|W-94]] Timed actions, [[W-95 Stone and quarrying|W-95]] Stone and quarrying, [[W-96 Space unified everywhere|W-96]] Space unified everywhere, [[W-106 Stage 5 of the wave, works|W-106]] Stage 5 of the wave, works, [[W-107 Stage 5b of the wave, the gaps closed|W-107]] Stage 5b of the wave, the gaps closed, [[W-209 Two arms on a cut-down Fallowmere|W-209]] Two arms on a cut-down Fallowmere, [[W-210 Design the first bicultural world|W-210]] Design the first bicultural world, [[W-211 Marchwater's first runs|W-211]] Marchwater's first runs, [[W-212 Narrowdale, the second bicultural world|W-212]] Narrowdale, the second bicultural world, [[W-213 Narrowdale's first arm|W-213]] Narrowdale's first arm, [[W-214 Narrowdale's swapped arm|W-214]] Narrowdale's swapped arm, [[W-215 The craft comparison's third arm|W-215]] The craft comparison's third arm, [[WA-4 The society layer and what the engine may know about a society|WA-4]] The society layer and what the engine may know about a society, [[WA-5 Levels of abstraction|WA-5]] Levels of abstraction, [[WA-6 Checks and CI for the overhaul|WA-6]] Checks and CI for the overhaul
+## Queued and paused (31)
+[[W-12 Forays trips out into the land and back, with what is found and told|W-12]] Forays: trips out into the land and back, with what is found and told, [[W-58 The runs world with a model to each household|W-58]] The runs world with a model to each household, [[W-67 Extending the wildlife economy|W-67]] Extending the wildlife economy, [[W-68 Writing 37.2's decisions into the spec (about 52 missing)|W-68]] Writing 37.2's decisions into the spec (about 52 missing), [[W-70 Verbs and livelihood archetypes, before the engine rework|W-70]] Verbs and livelihood archetypes, before the engine rework, [[W-76 The timber economy|W-76]] The timber economy, [[W-86 Households generalised into institutions and laws|W-86]] Households generalised into institutions and laws, [[W-87 Health, fatigue and illness|W-87]] Health, fatigue and illness, [[W-88 The coast and the sea|W-88]] The coast and the sea, [[W-89 Trade between villages markets, carriage, what flows where|W-89]] Trade between villages: markets, carriage, what flows where, [[W-90 Textiles and clothing|W-90]] Textiles and clothing, [[W-91 Pottery and clay crocks, ovens, daub, bricks|W-91]] Pottery and clay: crocks, ovens, daub, bricks, [[W-92 Boats, barrels and the cooper|W-92]] Boats, barrels and the cooper, [[W-93 Demography and growth|W-93]] Demography and growth, [[W-94 Timed actions|W-94]] Timed actions, [[W-95 Stone and quarrying|W-95]] Stone and quarrying, [[W-96 Space unified everywhere|W-96]] Space unified everywhere, [[W-106 Stage 5 of the wave, works|W-106]] Stage 5 of the wave, works, [[W-107 Stage 5b of the wave, the gaps closed|W-107]] Stage 5b of the wave, the gaps closed, [[W-209 Two arms on a cut-down Fallowmere|W-209]] Two arms on a cut-down Fallowmere, [[W-210 Design the first bicultural world|W-210]] Design the first bicultural world, [[W-211 Marchwater's first runs|W-211]] Marchwater's first runs, [[W-212 Narrowdale, the second bicultural world|W-212]] Narrowdale, the second bicultural world, [[W-213 Narrowdale's first arm|W-213]] Narrowdale's first arm, [[W-214 Narrowdale's swapped arm|W-214]] Narrowdale's swapped arm, [[W-215 The craft comparison's third arm|W-215]] The craft comparison's third arm, [[WA-4 The society layer and what the engine may know about a society|WA-4]] The society layer and what the engine may know about a society, [[WA-5 Levels of abstraction|WA-5]] Levels of abstraction, [[WA-6 Checks and CI for the overhaul|WA-6]] Checks and CI for the overhaul, [[WV-4 The land generator redesigned, scoped|WV-4]] The land generator redesigned, scoped, [[WV-5 An audit for over-fitting|WV-5]] An audit for over-fitting
 
-## Decided this week (16)
+## Decided this week (23)
 - [[DA-11 World generation is a pipeline of stages|World generation is a pipeline of stages (DA-11)]]
 - [[DA-10 The peoples world w4 and the multi-model runs world move to the core…|The peoples world w4 and the multi-model runs world move to the core… (DA-10)]]
+- [[DV-10 A4b (one layer file per stage, a runner that starts from any stage)…|A4b (one layer file per stage, a runner that starts from any stage)… (DV-10)]]
 - [[DA-9 The overhaul's code reaches main one step at a time|The overhaul's code reaches main one step at a time (DA-9)]]
+- [[DV-9 Text Zach pastes from another model|Text Zach pastes from another model (DV-9)]]
 - [[DA-8 The overhaul's build starts with phase 0 of the build plan|The overhaul's build starts with phase 0 of the build plan (DA-8)]]
+- [[DV-8 Where a world falls on abundance|Where a world falls on abundance (DV-8)]]
 - [[DA-7 Within a day|Within a day (DA-7)]]
+- [[DV-7 The built world is split into one layer file per generator stage|The built world is split into one layer file per generator stage (DV-7)]]
 - [[DA-6 No abstracted societies run elsewhere in a world, for now|No abstracted societies run elsewhere in a world, for now (DA-6)]]
+- [[DV-6 All generator code|All generator code (DV-6)]]
+- [[DV-5 The generator is rebuilt now, lean|The generator is rebuilt now, lean (DV-5)]]
+- [[DV-4 A failed check is evidence|A failed check is evidence (DV-4)]]
 - [[DV-3 A seeded population may be young, with few or no elders|A seeded population may be young, with few or no elders (DV-3)]]
 - [[DR-2 Shared records and decisions live on main, never stranded on feature…|Shared records and decisions live on main, never stranded on feature… (DR-2)]]
-- [[DR-1 Substitute, don't layer|Substitute, don't layer (DR-1)]]
-- [[DA-5 People enforce|People enforce (DA-5)]]
-- [[DA-4 Code (cybertron2, c2viz, tests, tools, pyproject.toml) lands on…|Code (cybertron2/, c2viz/, tests/, tools/, pyproject.toml) lands on… (DA-4)]]
-- [[DA-3 The architecture's checks|The architecture's checks (DA-3)]]
-- [[DA-2 Analyses (the capacity model, the gate check) hold no physics of…|Analyses (the capacity model, the gate check) hold no physics of… (DA-2)]]
-- [[DA-1 World generation is a pipeline of stages, each adding to one world…|World generation is a pipeline of stages, each adding to one world… (DA-1)]]
-- [[DV-1 Every new record id|Every new record id (DV-1)]]
 
 ## The world, by area
 - **agents**: [[agents - actions|actions]], [[agents - aims|aims]], [[agents - models|models]], [[agents - modifiers|modifiers]], [[agents - standing_orders|standing_orders]], [[agents - work|work]]

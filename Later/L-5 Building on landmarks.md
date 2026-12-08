@@ -31,4 +31,6 @@ Building on landmarks: bridges, ferries, huts at a pass, wells, waystations, tol
 - [[Proposal transport and lodging|Proposal: transport and lodging]]
 - [[Proposal water and wetland life, fishing, preservation, and boats|Proposal: water and wetland life, fishing, preservation, and boats]]
 - [[Roads stretches, landmarks, crossing and meetings|Roads: stretches, landmarks, crossing and meetings]]
-- *and 2 index or audit notes*
+- [[04 Land, features, climate and settlement (the land and place layers)|04: Land, features, climate and settlement (the land and place layers)]]
+- [[07 The build plan (the integration of 01 to 06)|07: The build plan (the integration of 01 to 06)]]
+- *and 4 index or audit notes*

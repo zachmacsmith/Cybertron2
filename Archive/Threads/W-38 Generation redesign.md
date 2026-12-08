@@ -26,11 +26,17 @@ consolidated design, ready for a decision (four decisions, §5); both prototypes
 ## Linked
 - under it: [[O-4 Bridge the backward family-tree build into world generation as an…|Bridge the backward family-tree build into world generation as an… (O-4)]] (closed)
 - under it: [[WV-2 The backward family-tree build bridged into world generation as an…|The backward family-tree build bridged into world generation as an… (WV-2)]] (done)
+- under it: [[WV-4 The land generator redesigned, scoped|The land generator redesigned, scoped (WV-4)]] (paused)
 
 
 ## Mentioned by
+- [[QV-7 Whether the generator may shape the land, near where it is wanted, to…|Whether the generator may shape the land, near where it is wanted, to… (QV-7)]]
+- [[QV-8 Whether a place is stated by its livelihoods|Whether a place is stated by its livelihoods (QV-8)]]
+- [[QV-9 The build order of the fill-and-repair generator|The build order of the fill-and-repair generator (QV-9)]]
 - [[W-38b What went wrong building the peoples worlds, from properties to a…|What went wrong building the peoples worlds, from properties to a… (W-38b)]]
 - [[WV-2 The backward family-tree build bridged into world generation as an…|The backward family-tree build bridged into world generation as an… (WV-2)]]
+- [[WV-4 The land generator redesigned, scoped|The land generator redesigned, scoped (WV-4)]]
 - [[O-4 Bridge the backward family-tree build into world generation as an…|Bridge the backward family-tree build into world generation as an… (O-4)]]
+- [[Proposal the world states its present, and the generator fills and…|Proposal: the world states its present, and the generator fills and…]]
 - [[Thread tracking a registry, hooks, checks and a commit schema|Thread tracking: a registry, hooks, checks and a commit schema]]
 - *and 4 index or audit notes*

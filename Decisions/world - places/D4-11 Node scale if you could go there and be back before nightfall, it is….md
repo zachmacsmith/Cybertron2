@@ -28,3 +28,4 @@ devlog #11, 04 §1
 - [[02zd cybertron2 as a response to cybertron 1|02zd: cybertron2 as a response to cybertron 1]]
 - [[09 Mapping economic layers onto the engine, from foragers to the…|09: Mapping economic layers onto the engine, from foragers to the…]]
 - [[Review 38.14 cybertron2 M1 against cybertron 1 what was lost, and…|Review 38.14: cybertron2 M1 against cybertron 1: what was lost, and…]]
+- *and 2 index or audit notes*

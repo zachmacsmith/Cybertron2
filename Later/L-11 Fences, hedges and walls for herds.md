@@ -24,5 +24,8 @@ Fences, hedges and walls for herds (fences and walls round a parcel decided [[D2
 
 ## Mentioned by
 - [[02zo · What is open in 37.2's area, after sweeping every proposal (5…|02zo · What is open in 37.2's area, after sweeping every proposal (5…]]
+- [[04 Land, features, climate and settlement (the land and place layers)|04: Land, features, climate and settlement (the land and place layers)]]
+- [[06 The ecology stage at day 0, and the engine's side load as a…|06: The ecology stage at day 0, and the engine's side: load as a…]]
+- [[07 The build plan (the integration of 01 to 06)|07: The build plan (the integration of 01 to 06)]]
 - [[38.51 The decisions now open, in one list (2 Nov)|38.51: The decisions now open, in one list (2 Nov)]]
 - *and 4 index or audit notes*

@@ -26,4 +26,5 @@ conversation (7 Dec: "Zach, 7 Dec: "I agree this should become CI."")
 - [[Record-keeping to enforcement redesign from post-hoc auditability to…|Record-keeping to enforcement redesign: from post-hoc auditability to…]]
 - [[Proposal the overhaul's build plan|Proposal: the overhaul's build plan]]
 - [[The checks that hold the architecture|The checks that hold the architecture]]
+- [[09 The integrator's answer to the critique (08)|09: The integrator's answer to the critique (08)]]
 - *and 1 index or audit notes*

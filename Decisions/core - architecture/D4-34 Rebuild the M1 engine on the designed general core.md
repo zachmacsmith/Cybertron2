@@ -31,3 +31,4 @@ the M1 slice as built (38.11-38.15)
 - [[Review 38.18 the valley on the rebuilt engine (run v3)|Review 38.18: the valley on the rebuilt engine (run v3)]]
 - [[38.37 Everything an agent is shown inventory, origins, what it does…|38.37: Everything an agent is shown: inventory, origins, what it does…]]
 - [[Review 38 development log of the 37.4 session (space, environment…|Review 38: development log of the 37.4 session (space, environment…]]
+- *and 2 index or audit notes*

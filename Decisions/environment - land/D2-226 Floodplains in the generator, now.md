@@ -26,4 +26,5 @@ a one-cell V-notch 14 to 24 m deep; fixing after brief 5's build
 - [[The land and its stocks|The land and its stocks]]
 - [[Audit of 37.2's replies, 22 Oct to 8 Nov 2026 commitments and…|Audit of 37.2's replies, 22 Oct to 8 Nov 2026: commitments and…]]
 - [[02zzp what was started and left, 22 Oct to 19 Nov, and how to notice…|02zzp: what was started and left, 22 Oct to 19 Nov, and how to notice…]]
-- *and 2 index or audit notes*
+- [[02 The statement the one file an author writes to ask for a world|02: The statement: the one file an author writes to ask for a world]]
+- *and 4 index or audit notes*

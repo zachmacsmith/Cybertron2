@@ -27,4 +27,7 @@ Overlapping fuse events in depth
 ## Mentioned by
 - [[Reacting within the day what wakes a person, and how a sudden moment…|Reacting within the day: what wakes a person, and how a sudden moment…]]
 - [[Fuse events time to respond|Fuse events: time to respond]]
+- [[04 Land, features, climate and settlement (the land and place layers)|04: Land, features, climate and settlement (the land and place layers)]]
+- [[06 The ecology stage at day 0, and the engine's side load as a…|06: The ecology stage at day 0, and the engine's side: load as a…]]
+- [[07 The build plan (the integration of 01 to 06)|07: The build plan (the integration of 01 to 06)]]
 - *and 2 index or audit notes*

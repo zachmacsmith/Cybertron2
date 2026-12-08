@@ -35,4 +35,4 @@ started
 - [[L-160 Kept lines over a life|Kept lines over a life (L-160)]]
 - [[L-162 Scale mismatches to check together|Scale mismatches to check together (L-162)]]
 - [[Monocultural benchmark worlds small founders, large land, long runs|Monocultural benchmark worlds: small founders, large land, long runs]]
-- *and 1 index or audit notes*
+- *and 3 index or audit notes*

@@ -28,4 +28,6 @@ updated: "2026-11-22"
 - [[W-47 Brief 5's worlds and the runs-only world|Brief 5's worlds and the runs-only world (W-47)]]
 - [[River and water the runs, the weir, the mill, salt and what lives by…|River and water: the runs, the weir, the mill, salt and what lives by…]]
 - [[Subsistence worlds can each livelihood keep a village on its own|Subsistence worlds: can each livelihood keep a village on its own?]]
-- *and 2 index or audit notes*
+- [[What the world-making scripts add that the generator cannot express…|What the world-making scripts add that the generator cannot express…]]
+- [[02 The statement the one file an author writes to ask for a world|02: The statement: the one file an author writes to ask for a world]]
+- *and 3 index or audit notes*

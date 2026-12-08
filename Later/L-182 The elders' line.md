@@ -17,3 +17,8 @@ updated: "2026-11-24"
 
 ## Linked
 - parent: [[W-107 Stage 5b of the wave, the gaps closed|Stage 5b of the wave, the gaps closed (W-107)]]
+
+
+## Mentioned by
+- [[05 The society the stages holdings, people, and livelihoods with…|05: The society: the stages holdings, people, and livelihoods with…]]
+- *and 2 index or audit notes*

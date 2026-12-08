@@ -25,5 +25,6 @@ done 6 Dec: consolidation ([[W-113 Consolidating 37.4's threads and the open ask
 - [[W-57 The lake runs' seven engine faults|The lake runs' seven engine faults (W-57)]]
 - [[W-58 The runs world with a model to each household|The runs world with a model to each household (W-58)]]
 - [[A signs pass after the lake runs (17 Nov)|A signs pass after the lake runs (17 Nov)]]
+- [[03 failures that trace, or may trace, to how a world is stored…|03: failures that trace, or may trace, to how a world is stored…]]
 - [[38.76 One fish stock per water body, the engine half (D2-229), as…|38.76: One fish stock per water body, the engine half (D2-229), as…]]
 - *and 4 index or audit notes*

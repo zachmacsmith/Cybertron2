@@ -34,10 +34,12 @@ updated: "2026-11-22"
 - [[The world keeps the land it runs on|The world keeps the land it runs on]]
 - [[Monocultural benchmark worlds small founders, large land, long runs|Monocultural benchmark worlds: small founders, large land, long runs]]
 - [[The peoples benchmark worlds where each model is a people|The peoples benchmark: worlds where each model is a people]]
+- [[Proposal a world as a built artefact what a world is, how it is…|Proposal: a world as a built artefact: what a world is, how it is…]]
 - [[02zzi how an economy could scale beyond the medieval village (15 Nov…|02zzi: how an economy could scale beyond the medieval village (15 Nov…]]
 - [[07 The industrial revolution as layers on the pre-industrial economy…|07: The industrial revolution as layers on the pre-industrial economy…]]
 - [[09 Mapping economic layers onto the engine, from foragers to the…|09: Mapping economic layers onto the engine, from foragers to the…]]
 - [[17 The household's own work, care and kinship (16 Nov 2026)|17: The household's own work, care and kinship (16 Nov 2026)]]
 - [[Audit of 37.2's replies, 9 to 19 Nov 2026 commitments and switches|Audit of 37.2's replies, 9 to 19 Nov 2026: commitments and switches]]
+- [[06 The ecology stage at day 0, and the engine's side load as a…|06: The ecology stage at day 0, and the engine's side: load as a…]]
 - [[38.69 Worlds for the peoples benchmark (design, for discussion)|38.69: Worlds for the peoples benchmark (design, for discussion)]]
-- *and 2 index or audit notes*
+- *and 4 index or audit notes*

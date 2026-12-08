@@ -1,0 +1,64 @@
+---
+id: WV-8
+kind: thread
+state: active
+updated: "2026-12-08"
+---
+
+# The lean generator rebuild, built (WV-8)
+
+*active · c2viz · touched 8 Dec (today)*
+
+> **Next:** A4b (layer files per stage, runner from any stage) building first ([[DV-10 A4b (one layer file per stage, a runner that starts from any stage)…|DV-10]]); then A4 as one capacity module behind an interface, needs as one system ([[DV-10 A4b (one layer file per stage, a runner that starts from any stage)…|DV-10]], [[OV-17 Design the one capacity model to grow with the engine|OV-17]])
+
+## What it is
+The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): determinism, the built world as a directory with its creation record and attempts log, the validated statement, then forward stages
+
+## Done so far, and what is left
+8 Dec, arch's correction: Zach decided [[DA-11 World generation is a pipeline of stages|DA-11]] (replacing [[DA-1 World generation is a pipeline of stages, each adding to one world…|DA-1]]; PR #11): a world is one artifact, which may be a folder of files with its reports alongside; world_format/'s directory (manifest, statement, land, report, creation record) is that shape.
+
+## Where
+- `cybertron2/landgen, cybertron2/format (new), tests/`
+
+
+## Linked
+- parent: [[WV-6 The generator redesign|The generator redesign (WV-6)]]
+- under it: [[DV-6 All generator code|All generator code (DV-6)]] (live)
+- under it: [[DV-7 The built world is split into one layer file per generator stage|The built world is split into one layer file per generator stage (DV-7)]] (live)
+- under it: [[DV-8 Where a world falls on abundance|Where a world falls on abundance (DV-8)]] (live)
+- under it: [[DV-9 Text Zach pastes from another model|Text Zach pastes from another model (DV-9)]] (live)
+- under it: [[DV-10 A4b (one layer file per stage, a runner that starts from any stage)…|A4b (one layer file per stage, a runner that starts from any stage)… (DV-10)]] (live)
+- under it: [[LV-1 Generator caching|Generator caching (LV-1)]] (open)
+- under it: [[LV-2 A lake or river village draws no fisher|A lake or river village draws no fisher (LV-2)]] (open)
+- under it: [[OV-11 Add a cut step to the lean rebuild's plan|Add a cut step to the lean rebuild's plan (OV-11)]] (open)
+- under it: [[OV-12 Open a records-only pull request from claudeeloquent-cori-2382wu to…|Open a records-only pull request from claude/eloquent-cori-2382wu to… (OV-12)]] (open)
+- under it: [[OV-13 Rebuild the society half of the generator from the ground up|Rebuild the society half of the generator from the ground up (OV-13)]] (closed)
+- under it: [[OV-14 Split the built world into one layer file per stage|Split the built world into one layer file per stage (OV-14)]] (closed)
+- under it: [[OV-15 Build richness with A4|Build richness with A4 (OV-15)]] (open)
+- under it: [[OV-16 Cut the people stage to one build|Cut the people stage to one build (OV-16)]] (open)
+- under it: [[OV-17 Design the one capacity model to grow with the engine|Design the one capacity model to grow with the engine (OV-17)]] (open)
+- under it: [[QV-14 Whether a generated world whose households fail the run gate is…|Whether a generated world whose households fail the run gate is… (QV-14)]] (open)
+- under it: [[QV-15 Whether every farming household keeps a cow or two on the common, or…|Whether every farming household keeps a cow or two on the common, or… (QV-15)]] (open)
+
+
+## Mentioned by
+- [[DV-6 All generator code|All generator code (DV-6)]]
+- [[DV-7 The built world is split into one layer file per generator stage|The built world is split into one layer file per generator stage (DV-7)]]
+- [[DV-8 Where a world falls on abundance|Where a world falls on abundance (DV-8)]]
+- [[DV-9 Text Zach pastes from another model|Text Zach pastes from another model (DV-9)]]
+- [[DV-10 A4b (one layer file per stage, a runner that starts from any stage)…|A4b (one layer file per stage, a runner that starts from any stage)… (DV-10)]]
+- [[QV-14 Whether a generated world whose households fail the run gate is…|Whether a generated world whose households fail the run gate is… (QV-14)]]
+- [[QV-15 Whether every farming household keeps a cow or two on the common, or…|Whether every farming household keeps a cow or two on the common, or… (QV-15)]]
+- [[WV-7 The generator redesign's design package|The generator redesign's design package (WV-7)]]
+- [[LV-1 Generator caching|Generator caching (LV-1)]]
+- [[LV-2 A lake or river village draws no fisher|A lake or river village draws no fisher (LV-2)]]
+- [[OV-11 Add a cut step to the lean rebuild's plan|Add a cut step to the lean rebuild's plan (OV-11)]]
+- [[OV-12 Open a records-only pull request from claudeeloquent-cori-2382wu to…|Open a records-only pull request from claude/eloquent-cori-2382wu to… (OV-12)]]
+- [[OV-13 Rebuild the society half of the generator from the ground up|Rebuild the society half of the generator from the ground up (OV-13)]]
+- [[OV-14 Split the built world into one layer file per stage|Split the built world into one layer file per stage (OV-14)]]
+- [[OV-15 Build richness with A4|Build richness with A4 (OV-15)]]
+- [[OV-16 Cut the people stage to one build|Cut the people stage to one build (OV-16)]]
+- [[OV-17 Design the one capacity model to grow with the engine|Design the one capacity model to grow with the engine (OV-17)]]
+- [[Proposal a world as a built artefact what a world is, how it is…|Proposal: a world as a built artefact: what a world is, how it is…]]
+- [[The world record's shape and its version|The world record's shape and its version]]
+- [[07 The build plan (short)|07: The build plan (short)]]

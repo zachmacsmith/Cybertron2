@@ -24,4 +24,5 @@ conversation ("yes")
 - [[Proposal the landscape generator (a world under the graph)|Proposal: the landscape generator (a world under the graph)]]
 - [[Proposal the generator, stage 1 (a spec for review before it is…|Proposal: the generator, stage 1 (a spec for review before it is…]]
 - [[02zj the landscape generator, stage 1, as built|02zj: the landscape generator, stage 1, as built]]
+- [[The generator's specification language and its checks, as built (7…|The generator's specification language and its checks, as built (7…]]
 - *and 1 index or audit notes*

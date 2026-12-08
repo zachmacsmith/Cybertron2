@@ -22,3 +22,5 @@ conversation
 - [[02zn · The first dry run of a generated world|02zn · The first dry run of a generated world]]
 - [[What the founders should know knowledge from the runs, the…|What the founders should know: knowledge from the runs, the…]]
 - [[Household skills livelihoods as data, who in a house knows what and…|Household skills: livelihoods as data, who in a house knows what and…]]
+- [[05 The society the stages holdings, people, and livelihoods with…|05: The society: the stages holdings, people, and livelihoods with…]]
+- *and 1 index or audit notes*

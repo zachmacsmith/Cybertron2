@@ -26,4 +26,6 @@ Wind direction (fire spreading by the wind; smell following it)
 
 ## Mentioned by
 - [[Visibility what a place and the day let the senses reach|Visibility: what a place and the day let the senses reach]]
+- [[04 Land, features, climate and settlement (the land and place layers)|04: Land, features, climate and settlement (the land and place layers)]]
+- [[07 The build plan (the integration of 01 to 06)|07: The build plan (the integration of 01 to 06)]]
 - *and 2 index or audit notes*

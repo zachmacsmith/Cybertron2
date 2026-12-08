@@ -26,4 +26,5 @@ conversation (8 Dec: "Zach, 8 Dec: "I didn't say it has to necessarily just writ
 
 ## Mentioned by
 - [[DA-1 World generation is a pipeline of stages, each adding to one world…|World generation is a pipeline of stages, each adding to one world… (DA-1)]]
+- [[WV-8 The lean generator rebuild, built|The lean generator rebuild, built (WV-8)]]
 - [[The systems around the engine|The systems around the engine]]

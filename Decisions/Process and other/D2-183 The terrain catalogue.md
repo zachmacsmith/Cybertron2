@@ -23,3 +23,4 @@ conversation ("yes", to settling the catalogue)
 - [[Proposal the landscape generator (a world under the graph)|Proposal: the landscape generator (a world under the graph)]]
 - [[Proposal the generator, stage 1 (a spec for review before it is…|Proposal: the generator, stage 1 (a spec for review before it is…]]
 - [[Proposal the layout inside a node (parcels, features, and things on…|Proposal: the layout inside a node (parcels, features, and things on…]]
+- [[01 The world format the built world on disk, field by field|01: The world format: the built world on disk, field by field]]

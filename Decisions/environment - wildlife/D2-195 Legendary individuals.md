@@ -24,3 +24,4 @@ conversation ("Yes to all")
 - [[Wildlife|Wildlife]]
 - [[02zq the wild layer audited against its design (9 Nov)|02zq: the wild layer audited against its design (9 Nov)]]
 - [[02zr brief what the wildlife are for in Cybertron's societies|02zr brief: what the wildlife are for in Cybertron's societies]]
+- *and 2 index or audit notes*

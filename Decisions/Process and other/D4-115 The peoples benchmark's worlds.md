@@ -27,4 +27,4 @@ none (extends proposals/descendants_benchmark.md, 37.2's, OPEN [[L-104 MAJOR the
 - [[09 Mapping economic layers onto the engine, from foragers to the…|09: Mapping economic layers onto the engine, from foragers to the…]]
 - [[38.70 The first peoples run Twin Hollows, Opus against Sonnet, 100…|38.70: The first peoples run: Twin Hollows, Opus against Sonnet, 100…]]
 - [[38.71 From a world with these properties to a world what went…|38.71: From "a world with these properties" to a world: what went…]]
-- *and 1 index or audit notes*
+- *and 3 index or audit notes*

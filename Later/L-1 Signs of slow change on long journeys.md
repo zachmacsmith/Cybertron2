@@ -27,4 +27,6 @@ Signs of slow change on long journeys
 ## Mentioned by
 - [[Noticing things at a place, and on the road|Noticing things at a place, and on the road]]
 - [[02r build brief for 37.4 fuse events, noticing, things in places…|02r: build brief for 37.4: fuse events, noticing, things in places…]]
+- [[04 Land, features, climate and settlement (the land and place layers)|04: Land, features, climate and settlement (the land and place layers)]]
+- [[07 The build plan (the integration of 01 to 06)|07: The build plan (the integration of 01 to 06)]]
 - *and 2 index or audit notes*

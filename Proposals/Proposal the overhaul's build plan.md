@@ -11,7 +11,7 @@ updated: "2026-12-08"
 
 
 **Status:** partly accepted: [[DA-8 The overhaul's build starts with phase 0 of the build plan|DA-8]] (phase 0 started; cutting code a stated aim). **Owner:** arch ([[W-112 Priority thread b|W-112]]), thread [[WA-7 The overhaul's build plan|WA-7]], branch `claude/overhaul-build-plan`.
-**Rests on:** [[DA-1 World generation is a pipeline of stages, each adding to one world…|DA-1]] to [[DA-7 Within a day|DA-7]], [[DR-1 Substitute, don't layer|DR-1]], [[D2-354 The architecture is a healthy balance, not a strict one|D2-354]], [[D2-355 Tests a change runs only the tests of the modules it touches|D2-355]], DV-4. Replaces the order in docs/review/41_architecture/estimate.md (24 Nov), which
+**Rests on:** [[DA-1 World generation is a pipeline of stages, each adding to one world…|DA-1]] to [[DA-7 Within a day|DA-7]], [[DR-1 Substitute, don't layer|DR-1]], [[D2-354 The architecture is a healthy balance, not a strict one|D2-354]], [[D2-355 Tests a change runs only the tests of the modules it touches|D2-355]], [[DV-4 A failed check is evidence|DV-4]]. Replaces the order in docs/review/41_architecture/estimate.md (24 Nov), which
 predates the revised architecture (target.md §15, §16) and [[DR-1 Substitute, don't layer|DR-1]].
 
 ## Summary
@@ -45,7 +45,7 @@ These are decided; the plan only applies them.
 - **Substitute, don't layer ([[DR-1 Substitute, don't layer|DR-1]]).** A redesign removes the path it replaces in the same pull request. Where it must land dark
   behind a switched-off pack ([[DA-4 Code (cybertron2, c2viz, tests, tools, pyproject.toml) lands on…|DA-4]]), its row names the pull request that removes the old path, and when.
 - **Acceptance is written before the build** and not loosened to pass. A failed check is evidence: its cause is recorded before
-  any fix (DV-4).
+  any fix ([[DV-4 A failed check is evidence|DV-4]]).
 
 ## Cutting code ([[DA-8 The overhaul's build starts with phase 0 of the build plan|DA-8]])
 

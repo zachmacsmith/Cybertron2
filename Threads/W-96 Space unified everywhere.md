@@ -19,4 +19,8 @@ started
 ## Mentioned by
 - [[L-162 Scale mismatches to check together|Scale mismatches to check together (L-162)]]
 - [[The integrated design's open questions, in one place|The integrated design's open questions, in one place]]
-- *and 2 index or audit notes*
+- [[Proposal a world as a built artefact what a world is, how it is…|Proposal: a world as a built artefact: what a world is, how it is…]]
+- [[03 The orchestrator the stage contract, keys, cache, repair…|03: The orchestrator: the stage contract, keys, cache, repair…]]
+- [[05 The society the stages holdings, people, and livelihoods with…|05: The society: the stages holdings, people, and livelihoods with…]]
+- [[03 failures that trace, or may trace, to how a world is stored…|03: failures that trace, or may trace, to how a world is stored…]]
+- *and 4 index or audit notes*

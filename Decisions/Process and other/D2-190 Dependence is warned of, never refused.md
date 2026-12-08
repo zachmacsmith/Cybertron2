@@ -25,4 +25,4 @@ the carrying burden as a refusal (02zl first draft)
 - [[L-53 Transport and traders, built out|Transport and traders, built out (L-53)]]
 - [[The dependence ladder (OPEN L-50)|The dependence ladder (OPEN L-50)]]
 - [[02zl · Can a world feed its people Past runs and the pre-run checks|02zl · Can a world feed its people? Past runs and the pre-run checks]]
-- *and 1 index or audit notes*
+- *and 3 index or audit notes*

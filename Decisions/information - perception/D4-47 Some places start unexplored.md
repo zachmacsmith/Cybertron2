@@ -38,3 +38,4 @@ conversation ("can it have a few nodes that start unexplored, like e.g. a quarry
 - [[Review 38.22 the first two worlds of the ladder, run with LLM agents|Review 38.22: the first two worlds of the ladder, run with LLM agents]]
 - [[Review 38.23 the region run (the third world of the ladder)|Review 38.23: the region run (the third world of the ladder)]]
 - [[38.37 Everything an agent is shown inventory, origins, what it does…|38.37: Everything an agent is shown: inventory, origins, what it does…]]
+- *and 2 index or audit notes*

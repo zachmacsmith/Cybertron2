@@ -4,7 +4,7 @@
 
 > The world record (`World.s`) has a version, `world_schema`. - It is stored in every world, and so in every checkpoint of the journal. - It is stored in the journal's meta. - `cybertron2/engine/schema.py` declares the shape that version means: the top-level keys, the keys of the day's record, and the
 
-## Decided (39)
+## Decided (42)
 - [[D2-21 The watch|The watch (D2-21)]]
 - [[D2-117 Herds can wander far|Herds can wander far (D2-117)]]
 - [[D2-132 Gates open and close by themselves|Gates open and close by themselves (D2-132)]]
@@ -13,6 +13,8 @@
 - [[D2-163 Land is held in plot shares within a parcel|Land is held in plot shares within a parcel (D2-163)]]
 - [[D2-172 A field carries one crop for each holding on it|A field carries one crop for each holding on it (D2-172)]]
 - [[D2-199 The wild layer is built on 37.2's own ecology branch|The wild layer is built on 37.2's own `ecology` branch (D2-199)]]
+- [[D2-209 Brief 5 (river and water) is built|Brief 5 (river and water) is built (D2-209)]]
+- [[D2-210 The weir in sections, capped, with upkeep by the river|The weir in sections, capped, with upkeep by the river (D2-210)]]
 - [[D2-229 One fish stock per water body|One fish stock per water body (D2-229)]]
 - [[D2-279 Stores, as answered|Stores, as answered (D2-279)]]
 - [[D2-282 Standing rules support conditional actions conditioned on state…|Standing rules support conditional actions conditioned on state… (D2-282)]]
@@ -44,3 +46,7 @@
 - [[D4-112 The land's base fertility, multiplicative|The land's base fertility, multiplicative (D4-112)]]
 - [[D4-117 A youth's model is its household's|A youth's model is its household's (D4-117)]]
 - [[D4-122 Fish on the hearth rack|Fish on the hearth rack (D4-122)]]
+- [[DV-6 All generator code|All generator code (DV-6)]]
+
+## Open here
+- [[WV-8 The lean generator rebuild, built|The lean generator rebuild, built (WV-8)]] (active)

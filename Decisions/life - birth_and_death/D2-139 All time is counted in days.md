@@ -29,3 +29,4 @@ the generator's ages in calendar years
 - [[Life stages|Life stages]]
 - [[02w build brief for 37.4 children and reproduction (Package D)|02w: build brief for 37.4: children and reproduction (Package D)]]
 - [[38.27 Package D (children and reproduction) built; the Hollins world|38.27: Package D (children and reproduction) built; the Hollins world]]
+- *and 1 index or audit notes*

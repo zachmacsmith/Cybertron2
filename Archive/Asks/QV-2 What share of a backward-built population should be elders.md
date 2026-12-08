@@ -29,3 +29,4 @@ updated: "2026-12-08"
 - [[DV-3 A seeded population may be young, with few or no elders|A seeded population may be young, with few or no elders (DV-3)]]
 - [[WV-2 The backward family-tree build bridged into world generation as an…|The backward family-tree build bridged into world generation as an… (WV-2)]]
 - [[Proposal world generation as one history, with pins met in the loop|Proposal: world generation as one history, with pins met in the loop]]
+- [[05 The society the stages holdings, people, and livelihoods with…|05: The society: the stages holdings, people, and livelihoods with…]]

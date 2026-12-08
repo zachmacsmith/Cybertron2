@@ -17,4 +17,5 @@ Do agents in the runs form new partnerships, pair up when grown, or join or foun
 
 
 ## Mentioned by
+- [[03 (Opus) failures that trace, or may trace, to how a world is…|03 (Opus): failures that trace, or may trace, to how a world is…]]
 - *and 1 index or audit notes*

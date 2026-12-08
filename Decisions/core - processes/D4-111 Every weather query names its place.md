@@ -31,4 +31,6 @@ replaces [[D4-109 The weather scheduler|D4-109]]'s reference-node default
 - [[The declared process model|The declared process model]]
 - [[Signs|Signs]]
 - [[Survey A the world's physics against the patterns (W-110)|Survey A: the world's physics against the patterns (W-110)]]
+- [[05 The society the stages holdings, people, and livelihoods with…|05: The society: the stages holdings, people, and livelihoods with…]]
+- [[07 The build plan (the integration of 01 to 06)|07: The build plan (the integration of 01 to 06)]]
 - *and 1 index or audit notes*

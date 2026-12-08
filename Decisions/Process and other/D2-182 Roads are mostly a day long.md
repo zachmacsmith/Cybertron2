@@ -21,4 +21,5 @@ conversation ("most roads should be more like 1 day. 3 days for a road should be
 
 ## Mentioned by
 - [[D2-181 (Roads and region amended by D2-182.)|(Roads and region amended by D2-182.) (D2-181)]]
+- [[Proposal the world states its present, and the generator fills and…|Proposal: the world states its present, and the generator fills and…]]
 - [[Proposal the generator, stage 1 (a spec for review before it is…|Proposal: the generator, stage 1 (a spec for review before it is…]]

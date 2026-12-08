@@ -26,4 +26,4 @@ started
 - [[L-149 Gulls and other coastal birds, with the coast|Gulls and other coastal birds, with the coast (L-149)]]
 - [[L-181 Designed but sent later by the design itself|Designed but sent later by the design itself (L-181)]]
 - [[The build plan|The build plan]]
-- *and 2 index or audit notes*
+- *and 3 index or audit notes*

@@ -29,4 +29,4 @@ started
 - [[L-173 Rules as the grammar of norms|Rules as the grammar of norms (L-173)]]
 - [[C-4 Letters and channels|Letters and channels (C-4)]]
 - [[C-6 Danger on the road|Danger on the road (C-6)]]
-- *and 1 index or audit notes*
+- *and 2 index or audit notes*

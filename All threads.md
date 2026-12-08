@@ -58,18 +58,23 @@
 - [[W-25 Keeping each world's full 150 m land with it|Keeping each world's full 150 m land with it (W-25)]] (waiting)
 - [[W-12 Forays trips out into the land and back, with what is found and told|Forays: trips out into the land and back, with what is found and told (W-12)]] (queued)
 - [[WA-8 Building phase 0 of the overhaul's build plan|Building phase 0 of the overhaul's build plan (WA-8)]] (active)
+- [[WV-8 The lean generator rebuild, built|The lean generator rebuild, built (WV-8)]] (active)
 - [[WA-7 The overhaul's build plan|The overhaul's build plan (WA-7)]] (active)
 - [[WA-6 Checks and CI for the overhaul|Checks and CI for the overhaul (WA-6)]] (benched)
+- [[WV-6 The generator redesign|The generator redesign (WV-6)]] (active)
 - [[WA-5 Levels of abstraction|Levels of abstraction (WA-5)]] (queued)
+- [[WV-5 An audit for over-fitting|An audit for over-fitting (WV-5)]] (paused)
 - [[WA-4 The society layer and what the engine may know about a society|The society layer and what the engine may know about a society (WA-4)]] (queued)
+- [[WV-4 The land generator redesigned, scoped|The land generator redesigned, scoped (WV-4)]] (paused)
 - [[WA-3 Reacting within the day|Reacting within the day (WA-3)]] (active)
+- [[WV-3 The c2viz map caught up to the engine|The c2viz map caught up to the engine (WV-3)]] (active)
 - [[WA-2 Time within a day as a spine seam|Time within a day as a spine seam (WA-2)]] (active)
 - [[WB-2 The replay safety net|The replay safety net (WB-2)]] (active)
 - [[WA-1 Goods with identity|Goods with identity (WA-1)]] (active)
 - [[WB-1 Report-only CI for code|Report-only CI for code (WB-1)]] (active)
 - [[WR-1 Record-keeping to enforcement redesign|Record-keeping to enforcement redesign (WR-1)]] (active)
 
-## Closed (84)
+## Closed (85)
 - [[W-219 Fallowmere with each household head on Fable 5.2 and the rest on…|Fallowmere with each household head on Fable 5.2 and the rest on… (W-219)]]
 - [[W-218 Opus-heads arms rerun on the code their worlds' 5.5 arms ran on|Opus-heads arms rerun on the code their worlds' 5.5 arms ran on (W-218)]]
 - [[W-217 All-Haiku 5.5 controls of Fallowmere|All-Haiku 5.5 controls of Fallowmere (W-217)]]
@@ -144,6 +149,7 @@
 - [[W-9 Compile the generator into specworldgeneration.md|Compile the generator into spec/world/generation.md (W-9)]]
 - [[W-8 Couple the food web to 37.4's weather and climate|Couple the food web to 37.4's weather and climate (W-8)]]
 - [[W-7 The ecology branch's next steps|The ecology branch's next steps (W-7)]]
+- [[WV-7 The generator redesign's design package|The generator redesign's design package (WV-7)]]
 - [[W-6 Merging the wild layer into main|Merging the wild layer into main (W-6)]]
 - [[W-5 37.2's own hygiene items|37.2's own hygiene items (W-5)]]
 - [[W-4 wild_behaviour.md v3|wild_behaviour.md v3 (W-4)]]

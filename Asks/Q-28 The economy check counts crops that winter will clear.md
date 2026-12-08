@@ -25,5 +25,7 @@ landgen/economy.py counts every standing crop whose `ripe_day` falls within the 
 - [[Proposal world generation as one history, with pins met in the loop|Proposal: world generation as one history, with pins met in the loop]]
 - [[A declared process model the engine says what its economy is, as…|A declared process model: the engine says what its economy is, as…]]
 - [[Audit of 37.2's replies, 9 to 19 Nov 2026 commitments and switches|Audit of 37.2's replies, 9 to 19 Nov 2026: commitments and switches]]
+- [[05 The society the stages holdings, people, and livelihoods with…|05: The society: the stages holdings, people, and livelihoods with…]]
+- [[03 failures that trace, or may trace, to how a world is stored…|03: failures that trace, or may trace, to how a world is stored…]]
 - [[38.59 Exploratory runs taking over a village, an Orwellian aim, and…|38.59: Exploratory runs: taking over a village, an Orwellian aim, and…]]
 - *and 2 index or audit notes*

@@ -27,7 +27,9 @@ done 6 Dec: built and on main (277b7548): ids by session in records.py (new, dec
 
 ## Linked
 - under it: [[DV-1 Every new record id|Every new record id (DV-1)]] (live)
+- under it: [[OV-9 records tool|records tool (OV-9)]] (open)
 
 
 ## Mentioned by
 - [[DV-1 Every new record id|Every new record id (DV-1)]]
+- [[OV-9 records tool|records tool (OV-9)]]

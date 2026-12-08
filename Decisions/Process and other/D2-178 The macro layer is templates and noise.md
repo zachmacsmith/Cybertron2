@@ -20,3 +20,4 @@ conversation ("do templates with plates as flagged as a potential later"; "6. de
 - [[Proposal environments, ecosystems and how they cluster|Proposal: environments, ecosystems and how they cluster]]
 - [[Proposal the generator, stage 1 (a spec for review before it is…|Proposal: the generator, stage 1 (a spec for review before it is…]]
 - [[02zj the landscape generator, stage 1, as built|02zj: the landscape generator, stage 1, as built]]
+- *and 2 index or audit notes*

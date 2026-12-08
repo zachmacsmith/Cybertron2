@@ -32,4 +32,4 @@ fields only where a world file put them
 - [[02zt dependences, and things that help other things (9 Nov)|02zt: dependences, and things that help other things (9 Nov)]]
 - [[38.30 Hollins 2 (h2) three households with their own ways, Package…|38.30: Hollins 2 (h2): three households with their own ways, Package…]]
 - [[38.31 the Wide Country, run w1 (24 good days, then the usage limit)|38.31: the Wide Country, run w1 (24 good days, then the usage limit)]]
-- *and 1 index or audit notes*
+- *and 3 index or audit notes*

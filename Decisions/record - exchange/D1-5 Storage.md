@@ -24,3 +24,4 @@ Zach, 37.1 conversation; spec/record/journal.md
 - [[02zd cybertron2 as a response to cybertron 1|02zd: cybertron2 as a response to cybertron 1]]
 - [[38.29 R1 of the run record built (the journal, and every physical…|38.29: R1 of the run record built (the journal, and every physical…]]
 - [[38.34 R5 of the run record built (views, export, import, publish…|38.34: R5 of the run record built (views, export, import, publish…]]
+- *and 1 index or audit notes*

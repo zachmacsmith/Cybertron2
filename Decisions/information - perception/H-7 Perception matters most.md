@@ -21,4 +21,4 @@ what agents see, and how it changes, is the main design surface
 - [[Proposal the senses across every system|Proposal: the senses across every system]]
 - [[Proposal transport and lodging|Proposal: transport and lodging]]
 - [[Perception what an agent sees and knows|Perception: what an agent sees and knows]]
-- *and 1 index or audit notes*
+- *and 2 index or audit notes*

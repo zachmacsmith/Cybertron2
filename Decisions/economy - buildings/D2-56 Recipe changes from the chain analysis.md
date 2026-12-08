@@ -40,3 +40,4 @@ proposals/recipes.md; 02p
 - [[02zv the wild layer consolidated core engine changes, content…|02zv: the wild layer consolidated: core engine changes, content…]]
 - [[01 Goods, resources and energy, from foragers to the organic economy…|01: Goods, resources and energy, from foragers to the organic economy…]]
 - [[By-products, multistage chains, substitutes, and how the ladders meet…|By-products, multistage chains, substitutes, and how the ladders meet…]]
+- [[04 Land, features, climate and settlement (the land and place layers)|04: Land, features, climate and settlement (the land and place layers)]]

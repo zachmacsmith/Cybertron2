@@ -24,4 +24,9 @@ none (the world's shape was unversioned; only the journal's tables had a schema)
 - [[The engine as a small core and feature packages design specification|The engine as a small core and feature packages: design specification]]
 - [[A fixed data interface for runs versioned shapes, one read layer…|A fixed data interface for runs: versioned shapes, one read layer…]]
 - [[Proposal the wild layer, one general system for ecosystems and…|Proposal: the wild layer, one general system for ecosystems and…]]
+- [[Proposal a world as a built artefact what a world is, how it is…|Proposal: a world as a built artefact: what a world is, how it is…]]
 - [[The world record's shape and its version|The world record's shape and its version]]
+- [[01 The world format the built world on disk, field by field|01: The world format: the built world on disk, field by field]]
+- [[06 The ecology stage at day 0, and the engine's side load as a…|06: The ecology stage at day 0, and the engine's side: load as a…]]
+- [[03 (Opus) failures that trace, or may trace, to how a world is…|03 (Opus): failures that trace, or may trace, to how a world is…]]
+- *and 2 index or audit notes*

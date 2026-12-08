@@ -26,8 +26,10 @@ Zach, 37.1 conversation; spec/record/
 - [[The journal|The journal]]
 - [[Views of a run|Views of a run]]
 - [[02zd cybertron2 as a response to cybertron 1|02zd: cybertron2 as a response to cybertron 1]]
+- [[01 The world format the built world on disk, field by field|01: The world format: the built world on disk, field by field]]
 - [[38.29 R1 of the run record built (the journal, and every physical…|38.29: R1 of the run record built (the journal, and every physical…]]
 - [[38.32 R2 of the run record built (resume, pause, cancel, replay)|38.32: R2 of the run record built (resume, pause, cancel, replay)]]
 - [[38.33 R4 of the run record built (rewind, fork, replicates…|38.33: R4 of the run record built (rewind, fork, replicates…]]
 - [[38.34 R5 of the run record built (views, export, import, publish…|38.34: R5 of the run record built (views, export, import, publish…]]
 - [[38.35 R3 of the run record built (a person plays an agent, through a…|38.35: R3 of the run record built (a person plays an agent, through a…]]
+- *and 2 index or audit notes*

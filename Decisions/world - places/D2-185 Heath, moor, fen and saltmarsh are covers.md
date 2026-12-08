@@ -26,3 +26,4 @@ folding them into existing covers
 - [[Proposal water and wetland life, fishing, preservation, and boats|Proposal: water and wetland life, fishing, preservation, and boats]]
 - [[Proposal wild plants, and the slow ecosystems they make|Proposal: wild plants, and the slow ecosystems they make]]
 - [[Places nodes and sites|Places: nodes and sites]]
+- *and 1 index or audit notes*

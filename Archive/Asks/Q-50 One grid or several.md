@@ -20,11 +20,16 @@ updated: "2026-11-20"
 ## Mentioned by
 - [[D2-222 The environment's places|The environment's places (D2-222)]]
 - [[Q-48 The engine as feature packages|The engine as feature packages (Q-48)]]
+- [[QV-12 The generator redesign's ten decisions|The generator redesign's ten decisions (QV-12)]]
 - [[W-43 The engine as feature packages|The engine as feature packages (W-43)]]
 - [[L-120 Wildlife pack K7 land works and infrastructure|Wildlife pack K7: land works and infrastructure (L-120)]]
 - [[L-126 The wildlife's core mechanisms not built|The wildlife's core mechanisms not built (L-126)]]
 - [[Climate from the land|Climate from the land]]
 - [[Environment systems the land at three speeds, on the places the…|Environment systems: the land at three speeds, on the places the…]]
 - [[The engine as a small core and feature packages design specification|The engine as a small core and feature packages: design specification]]
+- [[Proposal a world as a built artefact what a world is, how it is…|Proposal: a world as a built artefact: what a world is, how it is…]]
 - [[02zzl the environment as the engine runs it, and as the generator…|02zzl: the environment as the engine runs it, and as the generator…]]
-- *and 3 index or audit notes*
+- [[04 Land, features, climate and settlement (the land and place layers)|04: Land, features, climate and settlement (the land and place layers)]]
+- [[03 failures that trace, or may trace, to how a world is stored…|03: failures that trace, or may trace, to how a world is stored…]]
+- [[03 (Opus) failures that trace, or may trace, to how a world is…|03 (Opus): failures that trace, or may trace, to how a world is…]]
+- *and 5 index or audit notes*

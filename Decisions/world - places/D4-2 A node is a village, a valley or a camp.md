@@ -29,3 +29,4 @@ the phase-0 places (one place per wood or meadow)
 - [[09 Mapping economic layers onto the engine, from foragers to the…|09: Mapping economic layers onto the engine, from foragers to the…]]
 - [[Review 38.16 where M1 was built too narrowly, system by system…|Review 38.16: where M1 was built too narrowly, system by system…]]
 - [[Review 38.17 the rebuilt engine (cybertron2engine), its model…|Review 38.17: the rebuilt engine (`cybertron2/engine/`), its model…]]
+- *and 2 index or audit notes*

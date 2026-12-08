@@ -25,4 +25,5 @@ conversation (8 Dec: "should decisions and record-keeping prob not live on their
 
 ## Mentioned by
 - [[WB-3 records land|records land (WB-3)]]
+- [[OV-12 Open a records-only pull request from claudeeloquent-cori-2382wu to…|Open a records-only pull request from claude/eloquent-cori-2382wu to… (OV-12)]]
 - [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
