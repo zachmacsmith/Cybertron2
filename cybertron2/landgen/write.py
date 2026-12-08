@@ -15,7 +15,6 @@ import copy
 from dataclasses import dataclass
 import hashlib
 import json
-import math
 import os
 
 import numpy as np
@@ -588,7 +587,7 @@ def check_world(st: Setting, reg: Region, pl: Places, world: dict) -> list:
                                "parcels": len(s.parcels)} for s in allnodes}
     report["anchors"] = {k: [round(v[0], 2), round(v[1], 2)] for k, v in L.anchors.items()}
     failed = [k for k, v in report["checks"].items() if v["kind"] == "physics" and not v["ok"]]
-    required = (set(gen.get("require") or []) | {"capacity", "access gates"}) - set(gen.get("warn_only") or [])   # a world may
+    required = (set(gen.get("require") or []) | {"capacity"}) - set(gen.get("warn_only") or [])   # a world may
                                                                            # make a default check a warning (its own check stands in)
     if not provisional:                                                    # a first pass, sized for planned people, refuses only on physics
         failed += [k for k, v in report["checks"].items() if v["kind"] == "design" and not v["ok"] and k in required]
@@ -753,7 +752,7 @@ def _place_grid(g, allnodes) -> np.ndarray:
 
 def checks(L, conf, gen, settlements, extra, roads, world, settings) -> dict:
     """The checks in two kinds (D2-180; stage 1 §7, §11i). Physics fail: the world is refused. Design: a warning unless the world
-    file requires it (`require:`); access gates and capacity are required by default (the gates by the bot dry run, outside)."""
+    file requires it (`require:`); capacity is required by default. The access gates are checked at a run's start (run.start_gate)."""
     out = {}
     # physics: every river runs downhill (each cell's receiver no higher on the filled surface), every laid river is a river
     Zf = L.h.ravel()
@@ -767,7 +766,6 @@ def checks(L, conf, gen, settlements, extra, roads, world, settings) -> dict:
         wet_ok = near | L.lake | L.sea
         laid_ok = bool(wet_ok[laid].mean() >= 0.7)
     out["laid rivers run where laid"] = {"kind": "physics", "ok": bool(laid_ok), "detail": f"{len(L.rivers)} laid"}
-    out["every pin met"] = {"kind": "physics", "ok": True, "detail": "a pin not met is refused when it is placed"}
     # design
     want = int(conf["settlements"])
     out["settlements placed"] = {"kind": "design", "ok": len(settlements) >= want,
@@ -820,7 +818,6 @@ def checks(L, conf, gen, settlements, extra, roads, world, settings) -> dict:
     plo, phi = conf["parcels"]
     counts = {s.name: len(s.parcels) for s in settlements}
     out["parcels per node"] = {"kind": "design", "ok": all(plo <= n <= phi for n in counts.values()), "detail": counts}
-    out["access gates"] = {"kind": "design", "ok": True, "detail": "the bot dry run checks them once the people exist (scenario_design)"}
     out.update(landscape_checks(L, conf))
     return out
 
@@ -828,7 +825,6 @@ def checks(L, conf, gen, settlements, extra, roads, world, settings) -> dict:
 def landscape_checks(L, conf) -> dict:
     """Does the land make sense (temperate_landscapes.md §3): the configuration makes its own landscape, lakes only where this
     landscape makes them, and the wood share matches how long the region has been settled."""
-    from cybertron2.landgen import ecology as EC
     tn = np.array(P.TERRAIN_NAMES, dtype=object)[L.terrain]
     land = ~L.sea & (tn != "water") | L.lake
     n = max(int(land.sum()), 1)

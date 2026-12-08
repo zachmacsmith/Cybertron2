@@ -25,7 +25,6 @@ DEFAULTS = {
     "river_km2": 15.0,            # a river
     "medium_km2": 45.0,
     "large_km2": 150.0,
-    "incision_m": 5.0,            # no longer read (D2-226): the channel is cut from the drained surface, channel_m below it
     "channel_m": 0.5,             # a river's channel below its drained surface at its start, growing with the root of the area
     "channel_max_m": 2.5,         # drained, at most this (a large lowland river about 1.5 to 2.5 m below its banks)
     "floodplain_km": 0.25,        # a valley floor's half-width at a river's start (river_km2), growing with the root of the area
