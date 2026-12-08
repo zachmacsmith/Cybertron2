@@ -744,7 +744,7 @@ def _top_up(here, item, q) -> None:
     for cid in [c for c in here.takeable() if c != here.hands]:
         if short <= 1e-9:
             break
-        take = min(short, here.contents(cid).get(item, 0.0))
+        take = min(short, max(0.0, here.contents(cid).get(item, 0.0) - here.held_back(cid, item)))   # less what the book holds back
         if take > 1e-9:
             here.apply("transfer", src=cid, dst=here.hands, item=item, qty=round(take, 6))
             _drawn(here, cid, item, take)

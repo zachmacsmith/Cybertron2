@@ -16,9 +16,7 @@ from cybertron2.engine import perceive as PC, verbs as V
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import Refused
 
-NIGHT_VERBS = ("sleep", "host", "grant", "revoke", "admit", "join", "leave_household", "found", "partner", "part", "try", "fire", "set",
-               "accept", "withdraw", "release", "give", "move", "name", "travel", "rest", "order", "claim", "meet", "rule")   # rules at the
-                                                                                  # evening talk (D2-319)
+NIGHT_VERBS = V.FREE + ("try",)          # at the evening talk: the free acts (rules among them, D2-319; W-102) and trying something
 MAX = 3
 
 
@@ -146,7 +144,7 @@ def apply(w, n, reply, gather, names, results, left, box) -> int:
             results.append(f"Refused: {str(a.get('do') or 'action').strip()}: {e}")
             continue
         verb = str(a.get("do", "")).lower()
-        if verb not in NIGHT_VERBS and verb not in V.FREE:                       # a free act runs whatever the units (W-102)
+        if verb not in NIGHT_VERBS:                                             # a free act runs whatever the units (W-102)
             results.append(f"Refused: {verb}: the day's work is done; that waits for tomorrow")
             continue
         if verb == "travel" and str(a.get("when") or "").lower() == "morning":

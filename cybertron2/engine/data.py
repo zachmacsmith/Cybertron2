@@ -400,7 +400,6 @@ SPACE = {
 }
 # Storage (D2-155): what each kind of store takes, in the order goods are put away; free floor holds 30 weight a space of any goods.
 STORES = {
-    "kinds": {"grain": ["grain", "rye", "beans"], "timber": ["timber", "firewood", "charcoal"]},   # "food": every edible good; "weight": any good
     "by_weight": ["timber"],          # kinds whose stores hold kilograms, not counts (D2-288: timber and firewood alike by weight)
     "order": ["granary", "cellar", "bins", "woodshed", "vault"],
     "floor": 30,                      # weight a space of free floor
