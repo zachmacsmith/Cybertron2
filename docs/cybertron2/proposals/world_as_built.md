@@ -118,6 +118,32 @@ does for the cells today. The engine loads the built world, holds the land read-
 checkpoint: 33 to 94 KB of static land summary is today, research 02 §0.5), and keeps the run's changes on top of it as primitives
 (D2-208). A different land on resume or replay is refused (land_kept.md item 4).
 
+### 2.4 Provenance and versions (added 8 Dec, Zach's question)
+
+**What a run keeps today** (`engine/journal.py:57-66, 183-196`, in `run.db`'s `meta`): the git commit, a dirty flag and the diff's
+hash, a hash of every module under `cybertron2/` and one over all of them (`code_sha`), an `engine-runs-*` tag if one exists (none
+does yet: stable_engine_for_runs.md), Python's version, the frozen data tables, the resolved spec and seed, and `WORLD_SCHEMA`. The
+day-0 state is in the first checkpoint. So a run records the code it **ran** under well.
+
+**What it cannot say:** the code the world was **made** under. The world file holds only `generated: {by, seed, configuration}`
+(`landgen/write.py:431`): no commit, no generator version, no statement, no land hash. And `code_sha` covers the generator's modules
+too, so a change to `landgen/` alone marks every resume as "the code has changed" though the engine did not.
+
+**Three versions, kept apart:**
+
+| Version | Of | How it is set | Checked where |
+|---|---|---|---|
+| world format | the built world's shape (the contract) | a number, bumped by hand with a migration or a refusal | at load: unknown is refused |
+| generator | the code that made the world | a hash per stage over its own modules (automatic), and a generator release number bumped when a golden world's hash changes, with a line saying why | recorded in the manifest; the cache keys on the stage hashes |
+| engine | the code that runs it | `code_sha` over the engine's modules only, and the `engine-runs-*` tag (W-111) | recorded in the run; resume compares it |
+
+The definitions (§1.8) are shared, so their hash is in both the world's manifest and the run, and a mismatch between them is the one
+compatibility check that matters at load besides the format version. The run records the built world's hash and copies its
+manifest, so one file answers "made by what, run by what".
+
+The golden worlds (§2.2) give the release number its meaning: a change to the generator that moves no golden hash needs no bump; one
+that does fails the test until the number is bumped and the reason written.
+
 ## 3. Identity and grain
 
 - **Ids are names, not positions.** A thing the statement names keeps that name as its id. A thing a stage makes takes its id from
@@ -354,6 +380,9 @@ today's output for the golden statements.
 - **8 Dec 2026:** written by the c2viz session for WV-6 at Zach's ask ("Bring this together into both research writeups and a design
   spec"), from the research in `docs/review/37_growth/02zzzq_pipeline/`: seven notes (Fable and Opus on failures and on intent;
   Fable on the stages, the engine's use and other generators), read in full and spot-checked in code and records.
+- **8 Dec 2026:** §2.4 added at Zach's question ("a log saved for each run ... or maybe stuff like generator version should be
+  included in the world file? I imagine the generator should start being versioned separately from the engine?"): what a run's journal
+  keeps today, what the world file lacks, and three versions kept apart (world format, generator, engine).
 
 ## Sources
 
