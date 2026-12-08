@@ -13,7 +13,7 @@ from __future__ import annotations
 from collections import deque
 
 from cybertron2.engine.data import COVERS, LAYOUT, ROADS
-from cybertron2.engine.world import and_list
+from cybertron2.engine.world import and_list, num_word
 
 SIDES = ("centre", "north", "east", "south", "west")
 
@@ -329,11 +329,8 @@ def overview(w, node, viewer=None) -> list:
     return lines[:hi] if len(lines) >= lo else lines
 
 
-NUMBERS = ("no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve")
-
-
 def _count(n, word) -> str:
-    num = NUMBERS[n] if 0 <= n < len(NUMBERS) else str(n)
+    num = num_word(n, str(n))
     if word == "cattle":
         return f"{num} head of cattle"
     if word == "person":

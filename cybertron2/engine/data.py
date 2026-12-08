@@ -17,6 +17,8 @@ PHYSICS     the numbers of the day and the night
 """
 from __future__ import annotations
 
+SEASONS = ("spring", "summer", "autumn", "winter")
+
 ITEMS = {
     # the grain ladder, kept under D2-259 (within 1% of FDC SR Legacy, 02zzu_lookup.md): bread is the grain's whole energy at
     # 2,500 kcal a food; boiled whole grain 0.54 and meal or flour 0.77 of it, design factors (D2-60, D4-107); raw grain 0.15 (D2-160)

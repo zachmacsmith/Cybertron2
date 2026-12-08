@@ -27,8 +27,6 @@ import numpy as np
 
 from cybertron2.engine.data import CLIMATE
 
-SEASONS = ("spring", "summer", "autumn", "winter")
-
 
 def on(w) -> bool:
     return bool((getattr(w, "spec", None) or {}).get("climate"))
