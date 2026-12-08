@@ -9,7 +9,7 @@ updated: "2026-12-08"
 
 *active · builder · touched 8 Dec (today)*
 
-> **Next:** pull request to main for the code (ci.yml, nightly.yml, records-automerge.yml, arch_checks.py, the evening fix, jsonschema, the check-commit refusal): open 8 Dec at Zach's go; merge when its CI is green
+> **Next:** pull request zachmacsmith/Cybertron2#2 (code: CI, nightly, records-automerge, arch_checks, evening fix, jsonschema, check-commit refusal): merge by rebase when its CI is green; then default 1's next step: records commit opening records-only PRs, then branch protection with Zach's go
 
 ## What it is
 Report-only CI for code: the evening step fix, a ci.yml that runs the tests, the load check on four worlds, the check-edit guard and the hygiene and lint comparisons against the PR's starting commit, with its runtime measured ([[WR-1 Record-keeping to enforcement redesign|WR-1]], first piece)
