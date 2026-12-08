@@ -62,6 +62,12 @@ def plural(surname) -> str:
     return s + ("es" if s.lower().endswith(("s", "x", "z", "ch", "sh")) else "s")
 
 
+def and_list(xs, word="and") -> str:
+    """'a', 'a and b', 'a, b and c' ('or' with word="or"); '' for none."""
+    xs = [str(x) for x in xs]
+    return "" if not xs else xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + f" {word} " + xs[-1]
+
+
 def show(x) -> str:
     return f"{math.floor(float(x) * 10 + 1e-9) / 10:g}"
 

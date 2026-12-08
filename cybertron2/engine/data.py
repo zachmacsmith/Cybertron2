@@ -810,17 +810,6 @@ TECHNIQUES.update({
              "burn the dead beast", "burn the beast"], "basic": True, "at": {"things": ["carcass"]}, "yield": {"kind": "burn"}, "units": 2,
              "units_by": "burn", "gives": "", "tags": ["death"]},                 # brief 3 §4
 })
-MODIFIERS = {t for t, d in TECHNIQUES.items() if d.get("modifies")}
-
-# Gear's real hours a piece and its clock (u3 §2.2, wave1 §3.2; D2-276, D2-309: new things at the factor from the start): a piece
-# takes hours x factor / 2 units, at least 1; under a unit, one act of 1 unit makes up to its batch (clocks.batch_of; O-2).
-for _k, _h in {"fishing rod": 1.5, "crude tool": 7, "copper tool": 6, "crude weapon": 3, "bedroll": 3, "tent": 9,
-               "wooden plough": 36, "handcart": 50, "harness": 13.5}.items():
-    TECHNIQUES[_k].update(hours=_h, clock="capital")
-# The bulk processes take up to their batch for their units (O-2; D2-247; u3 §2.4): less is less worth it, never refused for it.
-for _k in ("grind", "mill", "water mill", "bread", "oven bread", "salt fish", "salt meat", "dry fodder", "leach acorns", "charcoal",
-           "cheese"):
-    TECHNIQUES[_k]["batch"] = True
 
 # Capital rows (D2-276, D2-309; u7 §1, §2): each lasting thing's class and its real hours a piece (the middle of u7 §2's ranges);
 # the classes in CAPITAL["hold"] keep their `units` until stage 5, read through clocks.capital_units. The weir's cost is set directly

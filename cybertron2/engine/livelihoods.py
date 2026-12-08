@@ -221,15 +221,11 @@ def experts_for(working: int) -> int:
     return 0
 
 
-def class_range(tech) -> tuple:
-    from cybertron2.engine import learning as LR
-    return LR.curve_range(tech)
-
-
 def skill_for(tech, band, key) -> float:
     """A founder's skill in a craft by band (u11 §3.1): an expert the top half of the class's range, a capable member the middle, the
     broad band the low end; keyed."""
-    lo, hi = class_range(tech)
+    from cybertron2.engine import learning as LR
+    lo, hi = LR.curve_range(tech)
     x = keyed(*key)
     if band == "expert":
         a, b = lo + 0.55 * (hi - lo), hi

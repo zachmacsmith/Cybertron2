@@ -111,18 +111,6 @@ def register_techniques(techniques) -> None:
 
 
 # ---------------------------------------------------------------------------------------------------------------------- the sort
-def _weight(item) -> float:
-    from cybertron2.engine.data import ITEMS as I
-    return float(I.get(item, {}).get("weight", 1))
-
-
-def _kg_floor(item) -> float:
-    """Loose kg a unit takes of free floor: goods stacked by the wall (fuel, straw, hay, stone) take less (STORES `stack`, W-97)."""
-    from cybertron2.engine.data import STORES
-    st = (STORES.get("stack") or {}).get(item)
-    return _weight(item) * (float(STORES["floor"]) / float(st) if st else 1.0)
-
-
 def suits(row, item) -> bool:
     s = row.get("suits")
     return s is None or item in s
@@ -214,7 +202,7 @@ def portions(b, goods, book=None, season=None, cold=False) -> dict:
 
     def put(item, kind, q):
         floor_like = kind in ("floor", "upper floor")
-        wt = _kg_floor(item) if floor_like else _weight(item)
+        wt = BL._floor_weight(item) if floor_like else BL._weight(item)
         take = min(q, room[kind] / wt) if wt > 0 else q
         if take <= 1e-9:
             return 0.0
