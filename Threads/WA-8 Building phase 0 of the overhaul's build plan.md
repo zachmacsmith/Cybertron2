@@ -9,7 +9,7 @@ updated: "2026-12-08"
 
 *active · arch · touched 8 Dec (today)*
 
-> **Next:** 1.5 (PR 20) merges on green CI. Then, on Zach's go ([[OA-6 Trimming the codebase further|OA-6]]): cut the code nothing runs (coverage of the suite and the six bot worlds, 8 Dec) and the unused world files, one PR each. The architecture spec ([[OA-8 Write the architecture itself as spec records in specarchitecture|OA-8]]) is written by a subagent under [[WA-7 The overhaul's build plan|WA-7]].
+> **Next:** Merged: 1.2 to 1.5 ([[DA-12 The overhaul's code reaches main one step at a time|DA-12]]). 1.6 (PR 31: the old morning message and twelve uncalled functions; the [[D4-108 Work and its hunger are felt|D4-108]] tiredness line restored) merges on green CI. Coverage-led cutting is nearly done (only ~60 of ~1,230 unreached engine lines were dead). Asked: the unused world files and the wild food fallback ([[OA-9 Two further cuts for Zach's yes|OA-9]] if numbered so). The architecture spec ([[OA-8 Write the architecture itself as spec records in specarchitecture|OA-8]]) is being written by a subagent.
 
 ## What it is
 Building phase 0 of the overhaul's build plan: the safety net (0.1 reference bot runs and re-blessing, 0.1b act tour, 0.2 prompt and schema snapshots, 0.3 checkpoint property test, 0.4 CI, 0.5 counters), one short branch and pull request per step ([[DA-4 Code (cybertron2, c2viz, tests, tools, pyproject.toml) lands on…|DA-4]])
@@ -24,6 +24,7 @@ started
 - under it: [[DA-10 The peoples world w4 and the multi-model runs world move to the core…|The peoples world w4 and the multi-model runs world move to the core… (DA-10)]] (live)
 - under it: [[DA-12 The overhaul's code reaches main one step at a time|The overhaul's code reaches main one step at a time (DA-12)]] (live)
 - under it: [[OA-6 Trimming the codebase further|Trimming the codebase further (OA-6)]] (accepted)
+- under it: [[OA-9 Two further cuts for Zach's yes|Two further cuts for Zach's yes (OA-9)]] (open)
 - under it: [[QA-30 How the overhaul's code reaches main|How the overhaul's code reaches main (QA-30)]] (closed)
 - under it: [[QA-31 The old prompt and the old learning path|The old prompt and the old learning path (QA-31)]] (closed)
 - under it: [[QA-32 Whether to rebuild the people of the peoples world w4 and the…|Whether to rebuild the people of the peoples world w4 and the… (QA-32)]] (open)
@@ -43,3 +44,4 @@ started
 - [[WA-6 Checks and CI for the overhaul|Checks and CI for the overhaul (WA-6)]]
 - [[WB-2 The replay safety net|The replay safety net (WB-2)]]
 - [[OA-6 Trimming the codebase further|Trimming the codebase further (OA-6)]]
+- [[OA-9 Two further cuts for Zach's yes|Two further cuts for Zach's yes (OA-9)]]

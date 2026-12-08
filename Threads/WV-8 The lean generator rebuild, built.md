@@ -37,8 +37,8 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - under it: [[OV-15 Build richness with A4|Build richness with A4 (OV-15)]] (open)
 - under it: [[OV-16 Cut the people stage to one build|Cut the people stage to one build (OV-16)]] (open)
 - under it: [[OV-17 Design the one capacity model to grow with the engine|Design the one capacity model to grow with the engine (OV-17)]] (open)
-- under it: [[OV-18 Write the stage layers as JSON, as planned, not YAML|Write the stage layers as JSON, as planned, not YAML (OV-18)]] (closed)
-- under it: [[OV-19 Propose to 37.4 and arch|Propose to 37.4 and arch (OV-19)]] (closed)
+- under it: [[OV-18 Write the stage layers as JSON, as planned, not YAML|Write the stage layers as JSON, as planned, not YAML (OV-18)]] (open)
+- under it: [[OV-19 Propose to 37.4 and arch|Propose to 37.4 and arch (OV-19)]] (open)
 - under it: [[QV-14 Whether a generated world whose households fail the run gate is…|Whether a generated world whose households fail the run gate is… (QV-14)]] (open)
 - under it: [[QV-15 Whether every farming household keeps a cow or two on the common, or…|Whether every farming household keeps a cow or two on the common, or… (QV-15)]] (open)
 

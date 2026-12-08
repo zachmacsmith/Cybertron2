@@ -1,13 +1,13 @@
 ---
 id: OV-19
 kind: offer
-state: closed
+state: open
 updated: "2026-12-08"
 ---
 
 # Propose to 37.4 and arch (OV-19)
 
-*closed, by zach · c2viz*
+*open · c2viz*
 
 ## The offer
 Zach, 8 Dec: 'Why did adding a weir fully change the world shape? Surely that is data on a world shape not a fully different shape?' The weir's three fields are named fields on the general building record ([[D2-209 Brief 5 (river and water) is built|D2-209]], [[D2-210 The weir in sections, capped, with upkeep by the river|D2-210]]), and the shape check ([[D4-100 The world record's shape is declared and versioned|D4-100]]) moves the version for any change to the field lists, even an optional field added. Both are 37.4's (and arch's, [[D2-353 Everything new in the engine is built within the agreed architecture…|D2-353]]: features as data on general mechanisms). Offer: a board post to them with this. Waits on Zach's go.
