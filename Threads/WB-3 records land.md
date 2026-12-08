@@ -9,7 +9,7 @@ updated: "2026-12-08"
 
 *queued · builder · touched 8 Dec (today)*
 
-> **Next:** pull request 12 (records land) waits for CI and Zach's go to merge; then a check pull request switching records-automerge.yml to records scope read from main's copy (kept in the builder's scratchpad); then land tried for real on a branch's records
+> **Next:** pull request 12 green (CI 6.5 min, behaviour unchanged); Zach merges it on GitHub (rebase), the merge from this session was refused by its permission check; then the workflow check pull request (records scope read from main's copy), then land tried for real
 
 ## What it is
 records land: record commits on a code branch reach main by a records-only pull request that merges itself (default 1, [[DR-2 Shared records and decisions live on main, never stranded on feature…|DR-2]] (2)); records commit --land
