@@ -8,7 +8,7 @@ created: "2026-12-08"
 seq: 134
 parent: ["W-112"]
 relates: ["OA-1", "OA-3"]
-next: "the plan (proposals/overhaul_build_plan.md) is out of date: rewrite it from spec/architecture/ and the per-part proposals (PR 37, OA-8), with seams in their final shape (OA-7): the parts and imports, write ownership, the lifecycle, the timeline (QA-20, QA-25) instead of codifying today's day-step list, confinement (QA-45), cross-place signs (QA-46), layers (QA-47). Waits on QA-35 and QA-1."
+next: "Order of the whole overhaul proposed in waves (docs/review/41_architecture/order.md; build plan History 8 Dec): Zach to read it; unblock wave 0 (who builds the act tour and property test), wave 2 (QA-12, QA-7, QA-38), wave 3 (QA-20, QA-25, QA-40); then rewrite the build plan from it (OA-7)"
 branch: claude/overhaul-build-plan
 notes: started
 relates_why: ["OA-1: phase 0 builds it", "OA-3: phase 0 builds it"]

@@ -276,6 +276,8 @@ takes L-100 and up. Rows below L-60 keep their numbers.
 | QA-48<!--r:629986--> | **What a person's unmet heat does once heat is a need of its own (DV-11's 'heat as one need'): today a cold night only raises the food a person needs (needs.food, the shelter tables); a heat need with its own shortfall (exposure: harm, illness, death risk) is a behaviour change; or heat stays a modifier on food and only the hearth's fuel is a need** | | arch |
 | ~~QA-49~~<!--r:aa0eb7--> | **(Closed 8 Dec: DA-14.)** **Who builds the body: arch builds the mechanism (a person's conditions as rows: stages, links, effects, a felt line for oneself, signs for others) and its read interface with the needs registry (WA-10, DV-11), and 37.2 keeps the contents (health, fatigue and illness W-87, disease L-9, rest days L-157, strength L-168); or 37.2 builds both** | | arch |
 | QA-50<!--r:c4e056--> | **37.2's other live items: 35 live, 12 active, the last commit 24 Nov (weather testing W-51, the calibration worlds W-54, the ecology's water W-60, the work audit W-63 and more): close the stale ones, move live ones to an active session, or leave them** | | arch |
+| QA-51<!--r:c5e10e--> | **Who builds the missing safety net for acts, before any act code moves: the act tour (every act tried in each reference world) and the checkpoint property test, designed in the critic's WR-1 layer 3 and not built; CI's bot check reaches about 36% of verbs.py and passed pull request 59 as unchanged though it changed two acts** | | arch |
+| QA-52<!--r:8a9ed3--> | **Who writes the time-within-a-day spec the timeline waits on, named as 37.4's and 37.2's (37.2's last commit 24 Nov): arch, as DA-14 moved the body, or the named owners** | | arch |
 
 ## Offers and promises
 
