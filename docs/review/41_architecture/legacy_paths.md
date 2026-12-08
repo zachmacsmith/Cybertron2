@@ -72,8 +72,9 @@ It is not all dead code. Three kinds are mixed in:
 ## 5. Order of removal
 
 1. **The prototype** (1.2): nothing in the six worlds uses it. One pull request.
-2. **The old rule kinds** (1.3).
-3. **The old prompt and the old learning path** (1.4), after Zach's choice on w4 and runs_models.
+2. **The old prompt and the old learning path** (1.4): Zach chose to move w4 and runs_models (DA-10). Done before 1.3, since the
+   old prompt's act list (`verbs.py:104`) still teaches the old kinds.
+3. **The old rule kinds** (1.3). The six kinds go; reading a condition written as words stays until a model run shows it unused.
 4. **Worlds without the evening, tags or the beliefs view** (1.5), with Q-101.
 
 *Current as of 8 Dec 2026 (main d526e831).*

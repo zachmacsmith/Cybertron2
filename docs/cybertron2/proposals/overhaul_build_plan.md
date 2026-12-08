@@ -186,6 +186,12 @@ data.py, night.py, world.py, branch.py, and the legacy paths. Owners: 37.4 (kern
 ## History
 
 - 8 Dec 2026: accepted in part: DA-10 (The peoples world w4 and the multi-model runs world move to the core prompt, lea).
+- **8 Dec 2026: phase 1's order changed: the old prompt (1.4) before the old rule kinds (1.3).** The old prompt's act list still
+  teaches the old kinds (`verbs.py:104`), so they cannot go first. Of the old kinds' conversion, the six kinds go with 1.3; reading
+  a condition written as words stays until a model run's journal shows whether core-prompt agents still write one (bots cannot
+  show it). Under DA-10, w4 and the runs world move to the core prompt and record learning; their `skills` table, which rebuilds
+  their people, is put to Zach separately (default taken: not rebuilt). Before this, the left-behind fixes landed (pull request 4)
+  and the prototype's removal went up (pull request 7).
 - 8 Dec 2026: accepted in part: DA-9 (The overhaul's code reaches main one step at a time: each step's pull request me).
 - 8 Dec 2026: accepted in part: DA-8 (The overhaul's build starts with phase 0 of the build plan (the safety net: refe).
 - **8 Dec 2026:** written at Zach's ask: "Can you turn the design into an actual build plan on its own branch". Built from

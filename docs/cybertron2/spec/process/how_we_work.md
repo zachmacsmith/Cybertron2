@@ -59,4 +59,4 @@ decision, or the rule it was first written in. A new process decision is added h
 
 docs/cybertron2/proposals/records_and_workflow.md; proposals/thread_tracking.md; docs/cybertron2/README.md; CLAUDE.md.
 
-*Current as of 7 Dec 2026: D2-232 to D2-240, D2-243, D2-244, D2-253, D2-254, DV-1, DA-4 (the footer was not moved for the rules between).*
+*Current as of 8 Dec 2026: D2-232 to D2-240, D2-243, D2-244, D2-253, D2-254, DV-1, DA-4, DA-9 (the footer was not moved for the rules between).*
