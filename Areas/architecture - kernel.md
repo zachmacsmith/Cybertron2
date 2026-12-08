@@ -4,7 +4,9 @@
 
 > The kernel holds the world's state by place, the one chokepoint every change passes, and the views that agent-facing code reads. Its decided rules are in spec/core/architecture.md (owner 37.4); this file points to them and lists what is open. These rules are grouped here by the proposed parts, which
 
-## Decided (2)
+## Decided (4)
+- [[D2-72 Fires spread with the node's conditions, and between nodes|Fires spread with the node's conditions, and between nodes (D2-72)]]
+- [[D2-74 Some signs carry between nodes|Some signs carry between nodes (D2-74)]]
 - [[D4-34 Rebuild the M1 engine on the designed general core|Rebuild the M1 engine on the designed general core (D4-34)]]
 - [[D4-35 Everything happens in a place|Everything happens in a place (D4-35)]]
 

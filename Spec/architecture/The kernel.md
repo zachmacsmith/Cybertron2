@@ -20,13 +20,16 @@ grouped here by the proposed parts, which are not decided ([[QA-1 Whether the en
 
 - [[D4-34 Rebuild the M1 engine on the designed general core|D4-34]] (written in spec/core/architecture.md): the engine is rebuilt on the designed general core.
 - [[D4-35 Everything happens in a place|D4-35]] (written in spec/core/architecture.md): everything happens in a place.
+- [[D2-74 Some signs carry between nodes|D2-74]] (written in spec/environment/scheduler.md and visibility.md): some signs carry between places, as the sign's kind and the
+  way's terrain allow; it amends [[D4-35 Everything happens in a place|D4-35]]. [[D2-72 Fires spread with the node's conditions, and between nodes|D2-72]]: a large fire spreads between places where the way carries it.
 
 ## Mechanics
 
 - **State is held by place;** containers are records; every change passes one chokepoint of primitives with hooks and causes;
   agent-facing code sees only Here and Mind ([[D4-34 Rebuild the M1 engine on the designed general core|D4-34]]).
 - **Every entity and every event is at a node or on a road.** Nothing at one node can be seen at another, except as people,
-  messages or goods carry it ([[D4-35 Everything happens in a place|D4-35]]).
+  messages or goods carry it ([[D4-35 Everything happens in a place|D4-35]]), or a sign whose kind carries along the way between them, as its terrain
+  allows ([[D2-74 Some signs carry between nodes|D2-74]]). Built: not yet; today no sign crosses places.
 
 ## Open
 
@@ -36,4 +39,4 @@ grouped here by the proposed parts, which are not decided ([[QA-1 Whether the en
 - Goods with identity ([[WA-1 Goods with identity|WA-1]]): whether it is built as proposed ([[QA-40 Whether goods with identity is built as proposed|QA-40]]); an act naming no piece ([[QA-41 When an act names no piece of an identity good|QA-41]]); a gear item as an identity
   kind ([[QA-42 Whether a gear item may also be an identity kind|QA-42]]); every per-unit state as explicit pieces ([[QA-43 Whether every per-unit state becomes explicit pieces|QA-43]]).
 
-*Current as of 8 Dec 2026: [[D4-34 Rebuild the M1 engine on the designed general core|D4-34]], [[D4-35 Everything happens in a place|D4-35]].*
+*Current as of 8 Dec 2026: [[D4-34 Rebuild the M1 engine on the designed general core|D4-34]], [[D4-35 Everything happens in a place|D4-35]], [[D2-72 Fires spread with the node's conditions, and between nodes|D2-72]], [[D2-74 Some signs carry between nodes|D2-74]].*
