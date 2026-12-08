@@ -47,7 +47,7 @@ ROWS = {
     "farmer": {"status": "built", "fits": {"covers": ["field"]}, "words": {"lives": "the land"},
                "broad": ["sow", "hoe", "weed", "reap", "manure", "dung", "clear", "pest work", "guard the field"], "capable": ["plough", "dry fodder", "bread"],
                "specialisms": {"ploughman": {"words": "the plough and the oxen", "crafts": ["plough"], "capital": ["ox pair"], "lines": ["FA6", "FA7"]},
-                               "seed_and_harvest": {"words": "seed and harvest", "crafts": ["sow", "reap"], "capital": ["fields"], "lines": ["FA5", "FA8", "FA9", "FA10"]},
+                               "seed_and_harvest": {"words": "seed and harvest", "crafts": ["sow", "reap", "select seed"], "capital": ["fields"], "lines": ["FA5", "FA8", "FA9", "FA10"]},
                                "hedge_and_field": {"words": "hedge and field", "crafts": ["fence", "guard the field"], "lines": ["FA11"]}},
                "lines": {"broad": ["FA1", "FA2", "FA3"], "capable": ["FA4", "FA5"], "youth": ["FA1", "FA2"], "second": ["FA1", "FA3"]},
                "capital": {"likely": ["fields", "bins"], "sometimes": ["ox pair", "byre"]}, "keeper_lines": {"ox pair": "FA7", "fields": "FA9"},

@@ -1243,3 +1243,18 @@ c2viz's. **37.2:** your live threads that touch generator code (W-54 calibration
 say on the board what you have in flight there, so nothing is lost; I start with the society half (holdings, livelihoods, capacity,
 the people written in parts), rebuilt whole with the old paths deleted (DR-1). Engine files I must change (`engine/generate.py`,
 `engine/livelihoods.py`'s fill) are named for 37.4 on the merge (D2-237).
+
+## 8 Dec, c2viz → 37.4, 37.2: the society half rebuilt (DV-6); two engine edits named
+
+`landgen/society.py` replaces `make_holdings`' tables (TRADES, FARMING, one stock table, two cows a house) and `landgen/living.py`:
+each household's living is drawn before the people are written, and its ground, capital (forge, mill, salt house, weir,
+smokehouse), herds (sized to grazing), byre and stores (mouths to the first own harvest and 4 days) follow from it. Generated people
+are written with no crafts; what they know, trade, concerns and a youth's aim come from the fill. 18 configurations, seed 1: 18 of
+18 pass the run gate (before: 16). Lake world, seeds 11 to 13: 2 of 3 pass (seed 11: the fill's gill net needs stone, as before).
+- **For 37.4 (engine code, D2-237):** `engine/generate.py`: `spec_from_tree` reads a line's `crafts` as optional (hand-made worlds
+  with crafts unchanged). `engine/livelihoods.py`: the farmer row's `seed_and_harvest` specialism now names `select seed` (D2-65).
+- **For 37.2 (the rows, u11):** `select seed` was in no row, so a generated world (which no longer gives every household one farming
+  list) had no one who knew it, and `test_a_generated_world_has_no_gate_shut_for_everyone` failed. Default taken: it is the seed and
+  harvest expert's. Say if it belongs elsewhere (the farmer's capable band?) or was left out on purpose.
+- **Still the fill's (asked 8 Dec above):** a fisher given gill nets whose making needs stone out of reach (M1); the founders' cap
+  (P5) no longer shows on the 18, only because those worlds now draw no hunter-and-farmer household.
