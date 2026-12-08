@@ -32,6 +32,7 @@ started
 - [[QA-23 Whether reacting within the day is designed as the fuse registry made…|Whether reacting within the day is designed as the fuse registry made… (QA-23)]]
 - [[QA-24 Whether levels of abstraction|Whether levels of abstraction (QA-24)]]
 - [[QA-28 Whether the reply schema is held fixed for a whole stretch|Whether the reply schema is held fixed for a whole stretch (QA-28)]]
+- [[QA-58 How the night's parts go onto the scheduler|How the night's parts go onto the scheduler (QA-58)]]
 - [[LA-4 One-off events on the scheduler|One-off events on the scheduler (LA-4)]]
 - [[The day one ordered list of phases, the act loop, and the player port|The day: one ordered list of phases, the act loop, and the player port]]
 - [[Levels of abstraction behaviour and recipes at levels behind one…|Levels of abstraction: behaviour and recipes at levels behind one…]]

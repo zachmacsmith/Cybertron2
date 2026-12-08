@@ -24,6 +24,7 @@ conversation (8 Dec: "surely we can build the time of day inside of a slightly m
 ## Mentioned by
 - [[QA-53 Whether time runs as the critic's timeline runner|Whether time runs as the critic's timeline runner (QA-53)]]
 - [[QA-57 What time within the day each of the day's steps stands at on the…|What time within the day each of the day's steps stands at on the… (QA-57)]]
+- [[QA-58 How the night's parts go onto the scheduler|How the night's parts go onto the scheduler (QA-58)]]
 - [[WA-2 Time within a day as a spine seam|Time within a day as a spine seam (WA-2)]]
 - [[WA-7 The overhaul's build plan|The overhaul's build plan (WA-7)]]
 - [[WA-11 Building wave 1 of the overhaul's build plan|Building wave 1 of the overhaul's build plan (WA-11)]]
