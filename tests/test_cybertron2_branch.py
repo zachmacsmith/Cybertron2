@@ -102,3 +102,17 @@ def test_resume_from_last_inside_a_day_replays_only_that_days_committed_steps(pa
     R.run(None, tmp_path / "mid", mode="resume_last")
     assert _end(tmp_path / "mid") == _end(parent)
     assert [json.loads(x)["day"] for x in (tmp_path / "mid" / "days.jsonl").read_text().splitlines()] == [3, 4]
+
+
+def test_rewind_in_a_world_with_an_evening_resumes_to_the_same_end(tmp_path):
+    """A world with an evening journals a step 'evening' between work and settle (run.py); rewinding to it must find its place."""
+    src = tmp_path / "ev"
+    R.run("cybertron2/specs/combe_evening.yaml", src, days=2, bots=True)
+    steps = [s for (s,) in JN.read(src / "run.db", "SELECT step FROM steps")]
+    assert "d1.evening" in steps
+    assert BR.order("d1.work") < BR.order("d1.evening") < BR.order("d1.settle")
+    BR.rewind(src, "d1.evening", tmp_path / "rw")
+    kept = [s for (s,) in JN.read(tmp_path / "rw" / "run.db", "SELECT step FROM steps")]   # in key order, not run order
+    assert max(kept, key=BR.order) == "d1.evening" and "d1.settle" not in kept
+    R.run(None, tmp_path / "rw", mode="resume")
+    assert _end(tmp_path / "rw") == _end(src)

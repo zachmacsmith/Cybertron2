@@ -21,7 +21,7 @@ from pathlib import Path
 
 from cybertron2.engine import journal as JN
 
-STEPS = ("dawn", "decide", "talk.0", "talk.1", "work", "settle", "night", "memory")
+STEPS = ("dawn", "decide", "talk.0", "talk.1", "work", "evening", "settle", "night", "memory")   # the order run.py opens them; "evening" only with an evening (D4-65)
 
 
 def order(key: str) -> tuple:

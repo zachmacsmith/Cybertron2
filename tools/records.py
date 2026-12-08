@@ -60,7 +60,7 @@ BY = ["zach", "agent", "default", "relayed"]
 LIST_FIELDS = set(EDGES) | {"sources", "threads", "describes", "relates_why", "builds"}
 OPEN_STATES = {"thread": {"queued", "active", "waiting", "paused", "benched"},   # benched: a prospective thread, not begun (D2-300) "ask": {"open"}, "deferred": {"open"}, "offer": {"open"},
                "conflict": {"open"}, "decision": set()}
-TYPES = ["design", "decide", "build", "fix", "run", "record", "upkeep"]
+TYPES = ["design", "decide", "build", "fix", "check", "run", "record", "upkeep"]   # check: a change to a check alone, with a Cause: trailer (WB-1, builder_review.md §2.3)
 MONTHS = {m: i for i, m in enumerate(["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], 1)}
 
 # The tables of the three views: (view, marker, columns as fields, id prefix, which items, sort direction).
@@ -1104,6 +1104,9 @@ def cmd_commit(msg, typ, thread, paths, body, builds):
     main = threads[0] if threads else ""
     typed = re.match(r"(" + "|".join(TYPES) + r") (" + ID_RE + r"|[\w./-]+):", msg)
     subject = msg if typed else f"{typ} {main}: {msg}".replace(" : ", ": ")
+    prob = _check_commit_problem(subject, body or "")
+    if prob:
+        raise SystemExit("commit: " + prob)
     agent = agent_name()
     if not agent:                                                         # never "Agent: unknown" (a rebuilt container loses .git/records-agent)
         sys.exit("records: no agent name: run `python3 tools/records.py whoami <name>` (e.g. 37.2) or set RECORDS_AGENT, then commit")
@@ -1118,6 +1121,18 @@ def cmd_commit(msg, typ, thread, paths, body, builds):
         pass
     print(git("log", "--oneline", "-1").strip())
     return 0
+
+
+def _check_commit_problem(subject, body):
+    """A change to a check goes alone, typed `check`, with its cause (WB-2; tools/arch_checks.py)."""
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("arch_checks", os.path.join(ROOT, "tools", "arch_checks.py"))
+        ac = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(ac)
+    except (OSError, ImportError, SyntaxError):
+        return None
+    return ac.check_commit_problem(subject, body)
 
 
 def _attribution(agent: str = "") -> list:

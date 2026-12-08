@@ -1,0 +1,51 @@
+# Records-only pull requests merge themselves (DR-2 (2); WB-1). A session that may push only to its own branch opens a pull request
+# that touches nothing but records (items, views, spec, proposals, the board, the review notes); once `records.py check` passes on
+# the merged result, this rebases it onto main (default 6: each commit keeps its type and trailers). Anything else in the pull
+# request (code, tests, tools, workflows) and it is left for the code CI (ci.yml) and a person.
+name: records-automerge
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+concurrency:
+  group: records-automerge-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  records-only:
+    if: github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Only records changed?
+        id: scope
+        run: |
+          BASE="${{ github.event.pull_request.base.sha }}"
+          OTHER=$(git diff --name-only "$BASE" HEAD | grep -Ev '^(docs/cybertron2/(items|spec|proposals|guides)/|docs/cybertron2/(OPEN|WORK|DECISIONS|README)\.md$|docs/coord/BOARD\.md$|docs/review/)' || true)
+          if [ -n "$OTHER" ]; then
+            echo "only=false" >> "$GITHUB_OUTPUT"
+            { echo "## Not records-only: left for review"; echo '```'; echo "$OTHER"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "only=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: The records hold together (records.py check)
+        if: steps.scope.outputs.only == 'true'
+        run: |
+          echo '## records.py check' >> "$GITHUB_STEP_SUMMARY"
+          python3 tools/records.py check | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Rebase onto main
+        if: steps.scope.outputs.only == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh pr merge "${{ github.event.pull_request.number }}" --rebase --delete-branch=false
+          # A push made with this token starts no workflow, so the records' own run on main (views, trailers, the vault) is called.
+          gh workflow run records.yml --ref main
