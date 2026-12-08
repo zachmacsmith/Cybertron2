@@ -7,8 +7,8 @@ state: active
 created: "2026-12-08"
 seq: 135
 parent: ["WA-7"]
-next: 1.1 done (docs/review/41_architecture/legacy_paths.md). 1.2, removing the first prototype (1,726 lines), built on a branch, not merged (QA-30). Then 1.3 the book's old rule kinds; 1.4 the old prompt after QA-31.
-branch: claude/phase0-reference-runs
+next: "Left-behind fixes carried (PR 4: bench's 11 and W4-1; D5-4 already on main); the one harness on eight worlds, blessed once (PR 5, stacked on 4); records on main (PR 3). Then 0.3 the checkpoint property test, 1.2 the prototype's removal (built: claude/phase1-remove-prototype, to rebase), 1.3 the book's old rule kinds, 1.4 the old prompt after QA-31."
+branch: claude/carry-left-behind-fixes, claude/phase0-harness
 notes: started
 started: 8 Dec
 table: in_progress
