@@ -7,7 +7,7 @@ state: active
 created: "2026-12-08"
 seq: 131
 parent: ["WV-6"]
-next: "A4 built as the capacity interface only (DV-11), on PR #25's branch; PR #25 waits on Zach's look (DA-12). Then A5 (the engine reads the built world), after the package cut is agreed with arch"
+next: "Forward people build deleted (DV-12), on PR #25's branch; the knowledge stage answered (knowledge_seeding.md) and asked (QV-16); backward's two fixes offered (OV-21). PR #25 waits on Zach's look (DA-12). Then A5 (the engine reads the built world; blocked on arch's CR-1)."
 notes: "8 Dec, arch's correction: Zach decided DA-11 (replacing DA-1; PR #11): a world is one artifact, which may be a folder of files with its reports alongside; world_format/'s directory (manifest, statement, land, report, creation record) is that shape."
 started: 8 Dec
 table: in_progress
