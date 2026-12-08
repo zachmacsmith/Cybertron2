@@ -8,7 +8,7 @@ created: "2026-12-08"
 seq: 134
 parent: ["W-112"]
 relates: ["OA-1", "OA-3"]
-next: "Order of the whole overhaul proposed in waves (docs/review/41_architecture/order.md; build plan History 8 Dec): Zach to read it; unblock wave 0 (who builds the act tour and property test), wave 2 (QA-12, QA-7, QA-38), wave 3 (QA-20, QA-25, QA-40); then rewrite the build plan from it (OA-7)"
+next: "Consolidation pass (OA-12, Zach 8 Dec: 'Do it'): architecture_overhaul.md one current text; overhaul_build_plan.md from the waves with acceptance per step; superseded documents pointed; the gating asks in a digest. Then (Zach, 8 Dec: 'after the consolidation compare it to the different phases we have gone through of suggesting things related to an architectural restructuring'): check the consolidated text against each earlier phase (engine_overhaul 7 Nov, feature_packages 16 Nov, target.md draft 1 and its later sections, the 8 Dec rewrite, the layered spine note, order.md) for anything dropped or contradicted"
 branch: claude/overhaul-build-plan
 notes: started
 relates_why: ["OA-1: phase 0 builds it", "OA-3: phase 0 builds it"]

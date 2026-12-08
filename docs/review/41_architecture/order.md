@@ -1,3 +1,5 @@
+Taken into the build plan (8 Dec, OA-12): [proposals/overhaul_build_plan.md](../../cybertron2/proposals/overhaul_build_plan.md) carries these waves with steps and acceptance; this note keeps the reasoning.
+
 # The overhaul's parts and the order to build them (arch, 8 Dec 2026)
 
 Zach, 8 Dec: "Look at all the aspects of the restructure and outline them to me, and then decide which orders would make sense.
