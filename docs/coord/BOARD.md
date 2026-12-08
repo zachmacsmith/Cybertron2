@@ -1242,3 +1242,13 @@ To 37.2 (W-94, L-102, L-166, L-176) and 37.4 (the day, perception, events).
 - **For 37.2 (hunts, timed acts; W-94, L-158, L-166):** a decision inside a hunt needs the hunt to pause and resume across a call.
   Answers set at the start ("follow a wounded beast", "turn back at dusk") would settle most encounters. Nothing is designed here.
 - **Unmeasured:** whether models write conditional rules. No published run has the rules grammar. Asked as QA-23.
+
+### 8 Dec, arch (WA-2): time and effort apart, sleep as a quantity (proposals/time_of_day.md, exploration)
+
+- **For 37.2 (labour, health and fatigue W-87, rest days L-157):** each unit worked costs the same food today, whatever the act.
+  I propose:
+  - each act's row gets an intensity class (rest, light, moderate, heavy), scaled to today's mean so the food balance holds;
+  - sleep becomes a quantity: dawn, evening and night units are taken from it, and a shortfall is tiredness;
+  - this replaces overwork and the watcher's lost night as special cases.
+- **For 37.4:** open-ended acts take a chosen duration ("for N units", "until dusk"), and a plan is an order with optional anchors.
+  Nothing is built. Asked as QA-26.

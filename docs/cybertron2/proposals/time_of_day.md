@@ -128,6 +128,64 @@ fault the overhaul exists to remove.
 - Whether contested stocks are drawn at an act's start or across its span.
 - How a part of the day is shown in prompts.
 
+### Planning hours, waking hours and sleep, durations, and effort apart from time (8 Dec)
+
+Zach: "And so now each act they should be able to plan exactly which hours to do which things, or just the order and when to do
+fills things, and then also allowed to do things specifically at dawn or night from this which would take sleep. Anything that is
+about guarding etc then can always say how long they spend time at a place. I guess maybe time and effort should be decoupled?
+Right now they are the same thing?"
+
+**What exists** (labour.py, PHYSICS["labour"]):
+- **Every unit worked adds the same food to the night's need** (`work_food` 0.04), whatever the act: reaping, felling, or a day
+  on guard.
+- **Pushing on past the day's units** (`overwork`, up to 2) costs double food, and takes a unit off tomorrow for each.
+- **A night on watch** costs 0.3 food and takes 2 units off tomorrow: its sleep given up (D2-21).
+- **The walk** costs a tenth of a unit a leg past the first two.
+- **Rest** costs nothing, and units a plan leaves are rest.
+
+So a unit is both a time and a fixed effort. Sleep exists only as these two special cases.
+
+**1. Planning: the order by default, with anchors, not every hour.**
+- **A plan stays an ordered list of acts.** An act may anchor itself to a part of the day or a unit ("at dawn", "at midday",
+  "from dusk"), and the rest fill around the anchors in order.
+- **Hours for every act are not asked for.** Writing a time on six acts adds prompt and reply for nothing the world holds, and
+  invites contradictions the engine must then refuse.
+- **The schedule the engine computed is shown back:** in the day so far, if woken (WA-3), and in the evening. The person sees when
+  each thing happened.
+
+**2. Waking hours, with sleep as a quantity.** The day's units become the hours one is awake:
+- the daylight units (5 to 7 by season) are the default;
+- dawn, evening and night units can be used too, but each is taken from the night's sleep;
+- sleep short of the night's need leaves a debt, paid in tiredness: fewer or weaker units tomorrow.
+- This one rule replaces three: overwork, the watcher's lost night, and setting off at nightfall.
+- **Light becomes an affordance of the act's row.** Reaping or building needs light, or is slower or refused by night. Watching,
+  travelling (D4-8), talking, and fishing an eel run, which comes on dark nights (D2-204), do not.
+
+**3. Time at a place: a chosen duration.** Each act has either a duration of its own or a chosen one:
+- **Its own:** from its row (a technique's units, a batch's process).
+- **Chosen, for open-ended acts:** guarding, watching, waiting, herding (L-166), tending, meeting, foraging. These take "for N
+  units" or "until" a part of the day ("until dusk", "through the night").
+- **Chosen durations are bounded** by the waking hours and the sleep they would cost.
+- `guard`'s `units` by day (D2-320) is the first case of this, and becomes the general one.
+
+**4. Time and effort apart.** Time is what fits in a day; effort is what it costs the body.
+- **Each act's row declares an intensity:** rest, light (watching, waiting, talking), moderate (herding, tending, walking) or heavy
+  (reaping, felling, ploughing, carrying).
+- **The night's food need** is the sum of intensity times units, not units alone.
+- **Tiredness** comes from heavy effort and from lost sleep.
+- **Calibration stays the same on average:** the classes are scaled so a typical day costs what `work_food` costs now, so the food
+  balance holds.
+- **This is where fatigue, rest and health start** (W-87, L-157), and it is 37.2's with the economy's calibration (37.4 engine,
+  37.2 economy).
+- **Attention is not made a third dimension now.** A watch kept while working is a lower detection chance (WA-3), not a resource.
+
+**Costs and risks.**
+- About 160 technique rows (and the verbs) need an intensity. Doing it by class through tags, with exceptions only where they matter, keeps that
+  small.
+- Food balance in existing worlds moves wherever the class mix of a day differs from the mean. This is a calibration change, read
+  against a run.
+- Sleep as a quantity adds a state per person, a debt that carries over. It is small, but it is new state.
+
 ## Why
 
 - **Contested draws and witnesses are wrong today:** a stock goes to whoever is earlier in a list, and a theft is seen by people
@@ -182,6 +240,9 @@ timed acts of conflict/fuse_events.md and the road. Code: run.py's work step, th
 - **8 Dec 2026:** added how acts fit the timeline, and time's levels, at Zach's question "how will actions relate to this? Does
   time work at different levels of potential abstraction?": seven levels, from a moment to a life, each used only where the state
   has that resolution; decisions at the same levels; one engine with the timeline always on. Ask QA-25.
+- **8 Dec 2026:** added planning by order with anchors, waking hours with sleep as a quantity, chosen durations, and effort
+  apart from time, at Zach's question whether acts plan exact hours, whether dawn and night take sleep, and whether time and
+  effort should be decoupled ("Right now they are the same thing?"). They are: each unit costs the same food. Ask QA-26.
 
 ## Sources
 
