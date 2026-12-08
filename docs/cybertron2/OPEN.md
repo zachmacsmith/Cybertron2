@@ -156,7 +156,7 @@ takes L-100 and up. Rows below L-60 keep their numbers.
 | ~~Q-111~~ | **(Closed 28 Nov: D6-1.)** **Whether a household's keep floor yields when its people are starving (session bench, 25 Nov): the Meades kept 'at least 50 grain for the seed' and all three starved with 48 grain in the bins; World 0b's Annora the same ('so the 20 grain stays uneaten'). Today a floor holds to death unless the rule says 'unless'** | | stable |
 | Q-112 | **D5-2 only partly met (session bench, 27 Nov): 103 of 161 techniques have no 'does', among them 38 make rows that never say what the thing made is for (harness, wicker trap, snares, fishing rod, sack, barrel...); the registry check asks for 'does' only on some rows; prompts are already about 6,000 words a person (Q-102)** | | stable |
 | Q-113 | **Yesterday's refusals do not reach the next morning's plan (session bench, 28 Nov): the morning shows 'You did: ...' (successes only); a refusal reaches that evening (336 of 700 turns) but the next morning only 50 times, so 43 person-refusal pairs repeat on 3 or more days** | | stable |
-| QV-2 | **What share of a backward-built population should be elders (60 and over) by default: the default household mix gives 3% (the old generator 25%, because its founders age together); real pre-industrial villages had about 8 to 10%** | | c2viz |
+| ~~QV-2~~ | **(Closed 8 Dec: DV-3.)** **What share of a backward-built population should be elders (60 and over) by default: the default household mix gives 3% (the old generator 25%, because its founders age together); real pre-industrial villages had about 8 to 10%** | | c2viz |
 
 ## Offers and promises
 

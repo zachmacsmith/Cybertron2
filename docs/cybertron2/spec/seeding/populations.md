@@ -18,6 +18,7 @@ knowledge from that person's own position.
 - D4-64: customs are lines kept for good, seeded per person, household or place to those alive when a world starts, and to
   nobody born during a run; a world may fix them so they cannot be let go (replaces D4-57's fixed customs).
 - DV-2: A craft a person brought by marriage from their birth house (known only by household members born into another house, and in none of the household's own livelihoods) never refuses a world at the gate check's making checks (M1) when nothing it needs is to be had within a day; it is a warning (warn: default taken, Zach: 'do what is best')
+- DV-3: A seeded population may be young, with few or no elders: the backward build sets no minimum share of elders, its default household mix stays as built (about 3% elders), and a world that wants an older society asks for it through its household mix or its pinned households
 
 ## Mechanics
 
@@ -44,4 +45,4 @@ The tree (every person, living and dead), the history, and each person's seeded 
 
 38.09 §3c; cybertron2/m1/generate.py (moving to the rebuilt engine).
 
-*Current as of 1 Nov 2026: H-4, D4-19, D4-21, D4-29, D4-33, D4-64.*
+*Current as of 8 Dec 2026: H-4, D4-19, D4-21, D4-29, D4-33, D4-64, DV-2, DV-3.*

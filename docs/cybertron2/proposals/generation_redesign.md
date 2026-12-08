@@ -1,7 +1,9 @@
 # Proposal: world generation as one history, with pins met in the loop
 
-**Status:** ready for a decision (the frame: §5's four decisions); both parts prototyped for people (proto/peoplegen/REPORT.md). **Owner:** the c2viz session (analysis at Zach's request, 14 Nov). It would be built by 37.2 (the land) and
-37.4 (`engine/generate.py`, the lineage); nothing here changes code.
+**Status:** ready for a decision (the frame: §5's four decisions); the people stage built at Zach's request as an opt-in bridge
+(§6, WV-2; retrospective, accepted: DV-2, DV-3), merged to main 8 Dec. **Owner:** the c2viz session (analysis at Zach's request,
+14 Nov). The land would be built by 37.2; the bridge touches 37.4's `engine/generate.py` and `engine/world.py`, and 37.2's
+`engine/founders.py` and `landgen/gates.py`, named on the merge.
 
 **Affects:**
 - `cybertron2/landgen/` (settle.py, write.py, the checks);
@@ -513,6 +515,11 @@ fitted to people; capacity is tunable through a holistic richness, not one lever
   - The default mix is too young (3% elders; QV-2).
   - Larger households fail the food checks on land sized for 3, which landgen's resizing pass answers.
   - No making-check refusals.
+
+- **8 Dec 2026:** Zach on the elder share: "Young worlds: less elders in seeding, should be possible" (DV-3; QV-2 closed). The
+  default mix stays as built. Zach: "You can merge": the bridge merged to main, opt-in (`population: {build: backward}`). It is
+  written up here as built at his request before the frame was decided (§6, retrospective). Q-45's four decisions stay open, and
+  the spec's forward mechanism (seeded populations) stands for every world that does not opt in.
 
 ## Sources
 
