@@ -331,7 +331,25 @@ def test_sowing_names_its_seed_and_the_unsown_rest_can_still_be_broken():
     give(w, "Edric", grain=6, crude_tool=1)
     assert "say which seed" in do(w, "Edric", do="work", what="sow", at="Long Field")
     do(w, "Edric", do="work", what="sow", at="Long Field", item="grain")
-    assert do(w, "Edric", do="work", what="hoe", at="Long Field").startswith("You hoed")    # the rest of the field
+    r = do(w, "Edric", do="work", what="hoe", at="Long Field")
+    assert r.startswith("You hoed") and "under" not in r, r                    # the rest of the field, not the sown part (D5-24)
+
+
+def test_a_plough_or_hoe_breaks_the_unbroken_ground_before_turning_a_crop_under():
+    """D5-24: a sown strip is spared while ground beside it is unbroken; with none left, the crop is turned under (D4-106)."""
+    w = in_season(world(), "spring")
+    clear(w, "long_field")
+    give(w, "Edric", grain=6, crude_tool=1)
+    do(w, "Edric", do="work", what="sow", at="Long Field", item="grain")
+    par = w.s["parcels"]["long_field"]
+    sown = par["crop"]["area_left"]
+    for _ in range(4):
+        r = do(w, "Edric", do="work", what="hoe", at="Long Field")
+        assert "under" not in r and "beside the" in r, r
+    assert abs(par["crop"]["area_left"] - sown) < 1e-9                         # the seed spared
+    par["broken"] = float(FM.plots_of(par, None)) - float(par["crop"]["area"])  # every unsown plot broken
+    r = do(w, "Edric", do="work", what="hoe", at="Long Field")
+    assert "under" in r, r                                                     # only now is the crop turned under
 
 
 def test_a_hired_worker_puts_the_work_into_the_employers_store():
@@ -489,3 +507,21 @@ def test_a_kill_never_falls_to_another_households_beasts_unless_named():
     assert w.s["herds"]["cattle"]["oxen"] == 2
     r = do(w, "Edric", do="work", what="slaughter", at=at, item="ox", thing="the Millbrook cattle")
     assert "meat" in r and w.s["herds"]["cattle"]["oxen"] == 1, r
+
+
+def test_taking_from_a_building_never_empties_anothers_set_trap():
+    """D5-25: a set trap has no `of`; the empty name once matched any "from", so a take from one's own store emptied a neighbour's
+    trap at the place and was counted a theft (Narrowdale arm 1, Benet, days 19 and 20)."""
+    from cybertron2.engine import things as TH
+    w = world()
+    node = w.at("Edric")
+    w.s["containers"]["set:t1"] = {"kind": "set", "of": None, "by": "Odo", "node": node, "parcel": "mb_pasture",
+                                   "goods": {"meat": 5.0}, "set": {"method": "snare", "set_day": 0, "gear": {"snare": 4}}}
+    TH.remember(w, "Edric", "set:t1", "seen")
+    stock = w.s["buildings"]["reed_house"]["stock"]
+    w.s["containers"][stock]["goods"]["meat"] = 3.0
+    r = do(w, "Edric", do="take", item="meat", qty=2, **{"from": "Reed House"})
+    assert "not yours" not in r and "snare" not in r, r
+    assert w.goods(w.hands("Edric")).get("meat", 0) == 2.0
+    assert w.s["containers"]["set:t1"]["goods"]["meat"] == 5.0                 # the snare untouched
+    assert not w.s["today"]["thefts"]

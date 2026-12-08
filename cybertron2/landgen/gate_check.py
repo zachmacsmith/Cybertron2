@@ -103,8 +103,9 @@ def people_checks(world: dict) -> list:
             continue
         kept = kept_of(n)
         if lines_on and kept:
-            if len(kept) > 20:
-                _f(out, "P5", "refuse", f"{n}: {len(kept)} seeded lines, over the cap of 20", n)
+            made = [x for x in kept if not pinned(x)]                         # lines put in by hand, pinned and tagged, are
+            if len(made) > 20:                                                # outside the cap (D5-19, Zach 28 Nov)
+                _f(out, "P5", "refuse", f"{n}: {len(made)} seeded lines, over the cap of 20 (and {len(kept) - len(made)} pinned)", n)
             for x in kept:
                 if pinned(x):                                                  # a pinned, tagged line: put in on purpose (D5-3)
                     continue

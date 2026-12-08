@@ -10,6 +10,20 @@ def pytest_configure(config):
     config.addinivalue_line("markers", "gate: keep the real gate at a run's start (run.start_gate)")
 
 
+def _slow_listed() -> set:
+    from pathlib import Path
+    f = Path(__file__).with_name("slow_tests.txt")
+    return {ln.split("#", 1)[0].strip() for ln in f.read_text().splitlines()} - {""} if f.exists() else set()
+
+
+def pytest_collection_modifyitems(config, items):
+    """The tests listed in slow_tests.txt are marked slow (WB-1): each change's CI leaves them out, the nightly run keeps them."""
+    listed = _slow_listed()
+    for it in items:
+        if it.nodeid.split("[", 1)[0] in listed:
+            it.add_marker(pytest.mark.slow)
+
+
 @pytest.fixture(autouse=True)
 def _no_start_gate(request, monkeypatch):
     if request.node.get_closest_marker("gate") or request.module.__name__.endswith("test_cybertron2_start_gate"):

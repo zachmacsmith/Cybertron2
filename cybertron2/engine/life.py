@@ -136,6 +136,27 @@ def dawn(w) -> list:
                 w.apply("office", None, inst=iid, field="head", value=top)
                 out.append(("succession", iid, top))
             w.apply("office", None, inst=iid, field="succession", value=None)
+    out += seat_models(w)
+    return out
+
+
+def seat_models(w) -> list:
+    """D5-26: in a world that sets `seat_models` {"head": model, "rest": model}, each household's head is played by the head model and
+    every other grown member by the rest model, set each dawn after the day's succession: the seat passes with the headship, by a
+    death, a household's naming, a head leaving or a household founded. Children are unplayed; bots and human players are left."""
+    sm = w.spec.get("seat_models") or {}
+    if not sm or w.spec.get("bots"):
+        return []
+    heads = {h["offices"].get("head") for h in w.s["institutions"].values() if h.get("kind") == "household"}
+    out = []
+    for name in w.living():
+        a = w.s["people"][name]
+        if a["stage"] in MINOR or a.get("model") in ("bot", "human") or str(a.get("model") or "").startswith("human"):
+            continue
+        want = sm.get("head") if name in heads else sm.get("rest")
+        if want and a.get("model") != want:
+            w.apply("set", w.place_of(("person", name)), ref=("person", name), field="model", value=want)
+            out.append(("seat", name, want))
     return out
 
 
@@ -152,6 +173,12 @@ def come_of_age(w, name) -> None:
         model = cast.get("youth") or "claude-haiku-5-5"
     model = (w.spec.get("household_models") or {}).get(hh) or inst.get("model") or model   # a world may give each household one
                                                                                 # model; a household founded in the run has its founder's
+    if w.spec.get("child_model") == "mother":                                   # a world of peoples, each one model (D5-23): a child is
+        mum = next((p for p in (w.s["people"][name].get("parents") or [])        # played by its mother's model, whatever house raised it
+                    if (w.s["people"].get(p) or {}).get("sex") == "f"), None)
+        mm = (w.s["people"].get(mum) or {}).get("model")
+        if mm not in (None, "", "bot"):
+            model = mm
     if w.spec.get("bots"):
         model = "bot"
     w.apply("set", w.place_of(("person", name)), ref=("person", name), field="model", value=model)
@@ -558,6 +585,12 @@ def on_death(w, person) -> None:
             for x in heirs:
                 w._claim(thing, x, c["rights"], "inherited", by=person)
         c["until"] = w.d - 1
+    if hh and not [m for m in w.members(hh) if m != person]:                 # the household's last: what it held is no one's now, and
+        for c in w.s["claims"].values():                                       # the first claim after succeeds (D5-20)
+            if c["claimant"] == hh and (c.get("until") is None or c["until"] >= w.d):
+                c["until"] = w.d - 1
+                if tuple(c["thing"])[0] == "parcel":
+                    fields.add(tuple(c["thing"])[1])
     from cybertron2.engine import farm as FM
     for pid in sorted(fields):
         FM.sync(w, pid, carry=True)                                             # the soil and the standing crop go with the plots

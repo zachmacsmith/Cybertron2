@@ -9,7 +9,7 @@ description = "Cybertron 2: a multi-agent LLM society engine on a graph of place
 requires-python = ">=3.10"
 license = "MIT"
 authors = [{ name = "Zach Macsmith" }]
-dependencies = ["pyyaml>=6"]
+dependencies = ["pyyaml>=6", "jsonschema>=4.18"]   # jsonschema: the reply schema check (engine/api.py); without it only unknown keys are caught
 
 [project.optional-dependencies]
 api = ["anthropic>=0.70"]          # LLM_BACKEND=api; claude_code needs the `claude` CLI instead

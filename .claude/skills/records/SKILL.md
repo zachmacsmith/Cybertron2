@@ -17,7 +17,7 @@ Every record is a node. Small nodes are **items**, one file each in `docs/cybert
 | D (H, Zach's own) | decision | D2-239 |
 
 **Every new id carries the code of the session that made it (DV-1):** kind letter, session code, number (`W2-4` is 37.2's fourth
-thread). Codes: 37.1 `1`, 37.2 `2`, 37.4 `4`, c2viz `V`, site `E`, stable `S`, lead `Z`, critic `R` (`SESSIONS` in `tools/records.py`). Each
+thread). Codes: 37.1 `1`, 37.2 `2`, 37.4 `4`, c2viz `V`, site `E`, stable `S`, lead `Z`, arch `A`, critic `R`, builder `B` (`SESSIONS` in `tools/records.py`). Each
 session numbers only its own series, so ids never clash across sessions or branches. Ids made before 6 Dec keep their bare form
 (`W-107`, `Q-63`). A new session gets a code in `SESSIONS` before it records anything; `records whoami` refuses a session without one.
 
@@ -44,6 +44,7 @@ turn. A question you answered in the turn, an explanation, or a fix that is comm
 | Something resolved that Zach did not settle | `close Q-n --by agent --note "why"`, or `--by default` or `--by relayed`. These are provisional. Never `--by zach` without `--answer "his words"` |
 | Link two nodes | `link X waits_on Y`; `link X relates Y --reason "why"`. Edges: parent, waits_on, blocks, replaces, decides, relates, bears_on |
 | Commit | `commit -m "<what>" [--thread W-n] [--type build] [--builds D2-k W-n] [paths...]`. It stages the records and the paths and writes the type, subject and trailers. Typed `git commit` must carry `Agent:` and `Thread:` in the last paragraph (the hook checks) |
+| Records made on a code branch, to main (DR-2) | `land` (or `commit ... --land`): the branch's record commits that main lacks, their record files only, onto main by a records-only pull request from `<branch>-records`, which merges itself once `records check` passes; `land --push-main` if this session may push to main; `land --dry` to see what would go. Code stays on the branch. On "does not apply cleanly": merge main into the branch, settle, land again |
 
 ## Reading
 

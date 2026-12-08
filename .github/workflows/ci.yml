@@ -1,0 +1,95 @@
+# The code checks (WB-1; docs/review/42_enforcement/builder_review.md). REPORT-ONLY: no check here is required for merging
+# until main is protected (default 1). Each run writes its findings into the run's summary.
+#   checks: the load check on the held-out worlds (fails on a fault not recorded in KNOWN), the guard on changes to the checks
+#           themselves, hygiene and ruff against the merge base (the last two report only).
+#   behaviour: the worlds Zach named played by bots here and on the merge base: world, outcomes, prompts and reply schemas
+#           compared (tools/arch_checks.py behaviour; the one harness, WA-8, builder_review.md §4). Report-only; about 2 minutes.
+#   tests:  every test but those in tests/slow_tests.txt (over 60 s; they run nightly), in 4 jobs balanced by measured seconds
+#           (tools/arch_checks.py shard, tests/durations.json): about 3 minutes each, against 13 for the whole suite in one job.
+name: ci
+on:
+  push:
+    paths: ["cybertron2/**", "c2viz/**", "tests/**", "tools/**", "pyproject.toml", ".github/workflows/ci.yml"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[dev,viz]" ruff
+      - name: The base to compare against
+        id: base
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then B="origin/${{ github.base_ref }}";
+          elif [ "${{ github.ref }}" = "refs/heads/main" ] && [ -n "${{ github.event.before }}" ] && [ "${{ github.event.before }}" != "0000000000000000000000000000000000000000" ]; then B="${{ github.event.before }}";
+          else B="origin/main"; fi
+          echo "base=$B" >> "$GITHUB_OUTPUT"
+      - name: Load check (held-out worlds)
+        run: python3 tools/arch_checks.py load | tee -a "$GITHUB_STEP_SUMMARY"; exit ${PIPESTATUS[0]}
+      - name: Changes to the checks (report-only)
+        if: always()
+        run: python3 tools/arch_checks.py guard --base "${{ steps.base.outputs.base }}" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Hygiene and ruff against the merge base (report-only)
+        if: always()
+        run: python3 tools/arch_checks.py compare --base "${{ steps.base.outputs.base }}" | tee -a "$GITHUB_STEP_SUMMARY"
+  behaviour:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[dev,viz]"
+      - name: Bot runs and prompts against the merge base (report-only)
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then B="origin/${{ github.base_ref }}";
+          elif [ "${{ github.ref }}" = "refs/heads/main" ] && [ -n "${{ github.event.before }}" ] && [ "${{ github.event.before }}" != "0000000000000000000000000000000000000000" ]; then B="${{ github.event.before }}";
+          else B="origin/main"; fi
+          python3 tools/arch_checks.py behaviour --base "$B" | tee -a "$GITHUB_STEP_SUMMARY"
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    name: tests (shard ${{ matrix.shard }} of 4)
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[dev,viz]"
+      - name: The test suite
+        run: |
+          set -o pipefail
+          python3 -m pytest -n auto -q -p no:cacheprovider -m "not slow" --durations=15 \
+            $(python3 tools/arch_checks.py shard --index ${{ matrix.shard }} --of 4) 2>&1 | tee pytest.log
+      - name: Summary
+        if: always()
+        run: |
+          echo '## Tests, shard ${{ matrix.shard }} of 4' >> "$GITHUB_STEP_SUMMARY"
+          grep -E "passed|failed|error" pytest.log | tail -3 >> "$GITHUB_STEP_SUMMARY" || true
+          echo '### Slowest 15' >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          sed -n '/slowest 15 durations/,/^=/p' pytest.log | head -30 >> "$GITHUB_STEP_SUMMARY" || true
+          echo '```' >> "$GITHUB_STEP_SUMMARY"

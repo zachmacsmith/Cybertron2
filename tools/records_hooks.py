@@ -192,6 +192,17 @@ def commit_check() -> int:
         for i in re.split(r"[,\s]+", t.strip()):
             if i and i != "upkeep" and not os.path.exists(os.path.join(items, f"{i}.md")):
                 probs.append(f"Thread {i} is not an item (records new W ... first)")
+    try:                                                                   # a change to a check goes alone, with its cause (WB-2)
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("arch_checks", os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                                                                  "arch_checks.py"))
+        ac = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(ac)
+        prob = ac.check_commit_problem(subject, msg)
+        if prob:
+            probs.append(prob)
+    except Exception:                                                     # noqa: BLE001  the hook fails open (D2-285)
+        pass
     if probs:
         return _deny("The commit check (D2-235): " + "; ".join(probs)
                      + ". Easiest: python3 tools/records.py commit -m \"<subject>\" [--thread W-n] [paths], which writes "

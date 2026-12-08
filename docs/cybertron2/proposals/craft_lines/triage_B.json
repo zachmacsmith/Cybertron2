@@ -1,0 +1,675 @@
+{
+  "hot smoke fish": {
+    "shown": true,
+    "aware": "fish smoked hot, ready to eat",
+    "rough": "",
+    "capable": "",
+    "known": "smoke fish over a fire at once: lighter, eaten cold, but it keeps little longer than fresh",
+    "grounded_in": [
+      "cybertron2/engine/process.py TECHNIQUES['hot smoke fish']: at hearth or fire ring, fish and firewood, gives hot-smoked fish 6.7 from 10, batch; PROCESSES['hot smoke'] lot False (verbs._make's plain path)",
+      "cybertron2/engine/data.py ITEMS: fish food 0.46 spoil 0.37 cook; hot-smoked fish food 0.69 spoil 0.2474, no cook; dried fish 0.0069, salt fish 0.0085, smoked fish 0.0292"
+    ],
+    "doubts": "",
+    "trimmed": "kept the existing does' 'in one go, cooked'; cut the hearth, firewood and batch (recipe), the failed try and the advice on when to eat it"
+  },
+  "hot smoke meat": {
+    "shown": true,
+    "aware": "meat smoked hot, ready to eat",
+    "rough": "",
+    "capable": "",
+    "known": "smoke meat over a fire at once: lighter, eaten cold, but it keeps hardly longer than fresh",
+    "grounded_in": [
+      "cybertron2/engine/process.py TECHNIQUES['hot smoke meat']: at hearth or fire ring, meat and firewood, gives hot-smoked meat 6.7 from 10, batch",
+      "cybertron2/engine/data.py ITEMS: meat food 0.6 spoil 0.2825 cook; hot-smoked meat food 0.9 spoil 0.2474, no cook"
+    ],
+    "doubts": "the row's manual ('cooked, keeping about a week') overstates a little: hot-smoked meat's base spoil 0.2474 against fresh meat's 0.2825 is barely slower",
+    "trimmed": "as hot smoke fish; 'hardly longer' as doubts say"
+  },
+  "hunt": {
+    "shown": true,
+    "aware": "hunting game in the woods",
+    "rough": "",
+    "capable": "",
+    "known": "hunt a wood's game for meat, sometimes hide; unarmed you bring little, and overhunted game may not return",
+    "grounded_in": [
+      "cybertron2/engine/verbs.py: _technique chance (weapon none 0.3, wear)",
+      "cybertron2/engine/yields.py: dist chance (p x S/K; size x skill x weapon; hide)",
+      "cybertron2/engine/renewal.py: threshold; data PHYSICS game_threshold",
+      "cybertron2/engine/data.py: ITEMS meat spoil"
+    ],
+    "doubts": "",
+    "trimmed": "cut woodland (recipe), empty hunts, weapon wear and the advice to cook, salt or share meat"
+  },
+  "hunt the wild": {
+    "shown": true,
+    "aware": "hunting whatever game the wild holds",
+    "rough": "",
+    "capable": "",
+    "known": "go after whatever game the wild holds; unarmed most escape; boar, wolves and bears can wound or kill",
+    "grounded_in": [
+      "cybertron2/engine/wild.py: take, hunt (meetings, danger wound/kill, flee, wary, carry; left as a carcass)",
+      "cybertron2/engine/wild.py: take_chance, gear (crude weapon 2.0)",
+      "cybertron2/wild/methods.py: METHODS 'hunt the wild' (curve hard)",
+      "cybertron2/engine/data.py: SKILL hard; TECHNIQUES 'lead on the hunt', 'range: ...', 'looking for', 'hunt with'",
+      "cybertron2/wild/kinds.py: WARY"
+    ],
+    "doubts": "",
+    "trimmed": "kept the existing does; cut wariness, carrying and the advice to name a quarry and range; kept the danger, a real loss"
+  },
+  "leach acorns": {
+    "shown": true,
+    "aware": "making bitter acorns fit to eat",
+    "rough": "",
+    "capable": "",
+    "known": "boil acorns in changes of water at a hearth: bitter nuts, hardly food, become meal, best cooked",
+    "grounded_in": [
+      "cybertron2/engine/verbs.py: _make (inputs taken before the try's roll; a failure spoils them; TRY odds by level)",
+      "data.py ITEMS['acorns'] food, spoil; ITEMS['acorn meal'] food, cook, raw, spoil, vermin",
+      "cybertron2/engine/night.py: the meal (cook goods eaten at a lit fire, else at their raw share)",
+      "cybertron2/engine/stores.py: NUTS, CONTAINERS, SPACES bins"
+    ],
+    "doubts": "The hearth need not be lit to leach (KN.ready has no fire check for a plain make at a hearth).",
+    "trimmed": "cut the failed boiling, keeping and vermin, and the advice on bins and when to leach"
+  },
+  "make a horn": {
+    "shown": true,
+    "aware": "an antler horn to scare beasts",
+    "rough": "",
+    "capable": "",
+    "known": "an antler horn blown at beasts on a night watch, never used up; beasts grow used to it",
+    "grounded_in": [
+      "cybertron2/engine/verbs.py: _make (inputs taken before the try's roll; a failure spoils them; TRY odds by level)",
+      "cybertron2/wild/methods.py: SCARES (horn uses 1, burns nothing), METHODS['guard the field']",
+      "cybertron2/engine/wild.py: pick_scare, watch; _answer (habit by scare)",
+      "cybertron2/wild/kinds.py: answer 'habituate' gain by scare"
+    ],
+    "doubts": "",
+    "trimmed": "cut the failed try and the advice to change scares, keeping the habit under it"
+  },
+  "make clappers": {
+    "shown": true,
+    "aware": "boards clapped to scare off beasts",
+    "rough": "",
+    "capable": "",
+    "known": "clappers to clap at beasts on a night watch; unnamed, a watch with firewood lights a fire instead",
+    "grounded_in": [
+      "cybertron2/engine/verbs.py: _make (inputs taken before the try's roll; a failure spoils them; TRY odds by level)",
+      "cybertron2/wild/methods.py: SCARES order (fire first), aliases 'watch the field with clappers'",
+      "cybertron2/engine/wild.py: pick_scare (the named scare, else the first one has), watch (only a fire burns its wood); _answer (habit by scare)"
+    ],
+    "doubts": "",
+    "trimmed": "cut timber (recipe), 'kept, not used up' and the habit (said at the horn); 'say you watch with clappers' made the fact under it"
+  },
+  "make tallow lights": {
+    "shown": true,
+    "aware": "rushlights dipped in tallow",
+    "rough": "",
+    "capable": "",
+    "known": "dip rushes in tallow: a light in hand lets you pick slugs into the dark, and burns down",
+    "grounded_in": [
+      "cybertron2/engine/verbs.py: _make (inputs taken before the try's roll; a failure spoils them; TRY odds by level)",
+      "cybertron2/engine/wild.py: guard (lit by a tallow light at a night guard, destroyed, cut x night_work)",
+      "cybertron2/wild/kinds.py: LIGHT; LOADS['slugs'] guard night True",
+      "data.py ITEMS['tallow light'] spoil 0, ITEMS['tallow'] spoil"
+    ],
+    "doubts": "The label says 'lights to work by at night', but only one act reads a light: pest work on slugs at dusk (the only guard with `night`). No other night work, no reading or travel, uses it.",
+    "trimmed": "only the slug picking named, as the doubts say no other act reads a light; cut spoiling and the advice to dip when tallow is spare"
+  },
+  "manure": {
+    "shown": true,
+    "aware": "spreading dung to feed tired soil",
+    "rough": "",
+    "capable": "",
+    "known": "spread dung on a field: tired soil gains toward its best, never past what the ground can be",
+    "grounded_in": [
+      "cybertron2/engine/farm.py act 'manure': plots = min(holding, y.plots x m); manure_gain toward level x base, by plots of the holding",
+      "cybertron2/engine/farm.py base (D4-112)",
+      "cybertron2/engine/data.py TECHNIQUES 'dung' (gathered on pasture, meadow, field)",
+      "cybertron2/engine/farm.py _herds: dung on the parcel, kept x FITTINGS['stalls']['dung']",
+      "cybertron2/engine/farm.py soil_step (beans restores), fallow_gain"
+    ],
+    "doubts": "Fault: the row's dung (inputs) is checked by KN.shortfall but never consumed; a probe (test_cybertron2_plot_shares world, 5 dung in hand) manured Long Field and still held 5 dung. _technique consumes no t['inputs'] for work, and farm.act's manure branch does not either.",
+    "trimmed": "cut where dung comes from, practice, holding size, stalls and beans; nothing said of the dung being used (doubts: it is not)"
+  },
+  "mend gear": {
+    "shown": true,
+    "aware": "mending worn traps, nets and lines",
+    "rough": "",
+    "capable": "",
+    "known": "mend worn gear in hand, one kind an act: half its uses back, never past new; rot stays",
+    "grounded_in": [
+      "cybertron2/engine/verbs.py: _mend_gear (in hand only; set gear refused; lvl of the making's craft; known and capable never fail; fail spoils materials)",
+      "cybertron2/engine/gear.py: mend_cost (LIVES set line mend: cord 0.03, 15 hooks; hand line 1 hook), mended (min(full, life + half)), MEND",
+      "cybertron2/engine/gear.py: rot_night, p_rot (rot not mended)"
+    ],
+    "doubts": "The existing does ('a tenth of its materials a piece') is wrong for set lines (LIVES mend: 15 hooks, half the making's 30) and hand lines (1 hook, no cord): rewritten without the share. Note also mending at more than half worn wastes uses: min(full, ...).",
+    "trimmed": "the existing does' 'a tenth of its materials' dropped (doubts: wrong for lines); cut never failing when capable and the hook aside"
+  },
+  "mend the brine pan": {
+    "shown": true,
+    "aware": "patching a burnt-through salt pan",
+    "rough": "",
+    "capable": "",
+    "known": "patch a worn brine pan, copper in your own hands: worn, it boils less salt for the work",
+    "grounded_in": [
+      "cybertron2/engine/verbs.py _technique kind 'mend': y['inputs'] checked against here.carried() (hands only), destroyed from hands",
+      "cybertron2/engine/wear.py is_worn (count 'act'), factor, mend",
+      "cybertron2/engine/data.py FITTINGS['brine pan'] wear"
+    ],
+    "doubts": "The mend kind's materials are taken from the hands only, unlike every other work input (stores too); the refusal says 'in hand', so it is consistent, but it differs from repair and fencing. Kind 'mend': practice: the kind is not in _technique's list of kinds that count as a success (got is 0), so each act counts as a failure in KN.tried; harmless for a basic craft (known to all), but it slows a non-basic one's rise.",
+    "trimmed": "kept the hands-only refusal; cut mending early and the advice to count boilings"
+  },
+  "mill": {
+    "shown": true,
+    "aware": "grinding grain with an ox",
+    "rough": "",
+    "capable": "",
+    "known": "grind grain at dressed millstones turned by an ox; worn stones grind half; flour keeps worse than grain",
+    "grounded_in": [
+      "cybertron2/engine/verbs.py: _make (inputs taken before the try's roll; a failure spoils them; TRY odds by level)",
+      "cybertron2/engine/verbs.py: _make (WE.factor, WE.use, FM.beasts_note)",
+      "cybertron2/engine/wear.py: factor (half if worn), worn_words",
+      "data.py FITTINGS['millstones'] wear mend 'dress millstones'",
+      "cybertron2/engine/farm.py: team_shortfall, beasts_note (event to holders)",
+      "data.py ITEMS['flour'], ITEMS['grain'] spoil, vermin"
+    ],
+    "doubts": "Millstone wear only counts in a world with labour.wear on (WE.on).",
+    "trimmed": "cut the failed grinding, another's ox being told, rats and the advice to grind for need"
+  },
+  "open the gate": {
+    "shown": true,
+    "aware": "letting beasts through a fence",
+    "rough": "",
+    "capable": "",
+    "known": "open a fence's gate and leave it: beasts pass freely till it is shut; the opener is marked",
+    "grounded_in": [
+      "cybertron2/engine/farm.py _gate: gate open, opened {day, by}, event salience 0.45 with the holders concerned",
+      "cybertron2/engine/farm.py ready: no fence or already open refused",
+      "cybertron2/engine/herds.py through: 1 with the gate open",
+      "cybertron2/engine/data.py TECHNIQUES units 0"
+    ],
+    "doubts": "An open gate does not count against wild raiders: wild._fenced reads the fence's level only, not its gate, so a field with its gate open keeps out a boar as if shut (herds.through does read the gate).",
+    "trimmed": "cut the refusals (no fence, already open), 'no work' and the advice on another's gate"
+  },
+  "oven bread": {
+    "shown": true,
+    "aware": "baking bread in a stone oven",
+    "rough": "",
+    "capable": "",
+    "known": "bake flour into bread in a stone oven, eaten without a fire; it wears, baking half until relined",
+    "grounded_in": [
+      "cybertron2/engine/verbs.py: _make (inputs taken before the try's roll; a failure spoils them; TRY odds by level)",
+      "data.py FITTINGS['oven'] wear (count act, mend 'reline oven'), TECHNIQUES['reline oven'] inputs stone",
+      "cybertron2/engine/wear.py: factor, use",
+      "data.py ITEMS['bread'] (no cook, spoil), ITEMS['flour'] (cook, spoil)"
+    ],
+    "doubts": "Oven wear counts only with labour.wear on.",
+    "trimmed": "cut the batch and firewood (recipe), the failed baking, staleness and the advice on how much to bake"
+  },
+  "owl hole": {
+    "shown": true,
+    "aware": "a barn owl's nest hole",
+    "rough": "",
+    "capable": "",
+    "known": "a barn owl may nest in it, keeping down that store's mice and rats, never where people sleep",
+    "grounded_in": [
+      "cybertron2/engine/verbs.py: _fitting (inside a finished building, free floor, TRY chance: 'Your try ... went wrong; the materials are spoilt'), _fitting_work",
+      "cybertron2/engine/wild.py: _store_beasts (owl at spring, take_p, not where anyone sleeps)",
+      "cybertron2/wild/kinds.py: OWL, STORE_STOPS (owl mice 0.6, rats 0.9; dog rats 0.5; cat rats 0.7)",
+      "cybertron2/engine/wild.py: _stops (per building)",
+      "cybertron2/engine/data.py: FITTINGS 'owl hole' (spaces 0)"
+    ],
+    "doubts": "Once an owl nests it is never removed (wild._store_beasts only adds to `nests`): it stays if people later sleep there or the building falls to ruin. The aware line and `does` say 'gable' and 'barn' from the hint; any finished building takes one.",
+    "trimmed": "'gable' and 'barn' dropped (doubts: any finished building); cut spring, the odds against rats, and the dog and cat"
+  },
+  "pack": {
+    "shown": true,
+    "aware": "a back basket to carry more",
+    "rough": "",
+    "capable": "",
+    "known": "a pack basket: more carried on the road or from a kill; a creel's carry does not add",
+    "grounded_in": [
+      "cybertron2/engine/verbs.py: _make (inputs taken before the try's roll; a failure spoils them; TRY odds by level)",
+      "cybertron2/engine/world.py: capacity (foot + the best carry held; a pack ox's if more)",
+      "cybertron2/engine/wild.py: carry_of (the pack on a hunt)",
+      "cybertron2/engine/gear.py: LIVES['pack'] count None, rot (None, 2.5), no mends; p_rot"
+    ],
+    "doubts": "",
+    "trimmed": "the existing does' '15 kg' dropped (a number); cut the failed try, mending, rot and the pack ox"
+  },
+  "pest work": {
+    "shown": true,
+    "aware": "picking pests off a crop",
+    "rough": "",
+    "capable": "",
+    "known": "take pests off a crop, or moles off meadow, the named or the worst; grubs are ladybird young",
+    "grounded_in": [
+      "cybertron2/engine/wild.py pest: named by 'looking for' (methods.LOAD_NAMES), else the worst load that harms this ground's crop or grass, never the ladybirds unasked; raiders refused toward guard the field",
+      "cybertron2/engine/wild.py guard: cut until days, night work by a tallow light (LIGHT night_work), light destroyed; thin",
+      "cybertron2/wild/kinds.py LOADS guard rows; aphids eaten_by ladybirds"
+    ],
+    "doubts": "Fault: the aliases that name a pest or a way ('pick slugs at dusk', 'top the beans', 'clear the grubs off the beans', 'kill the grubs') carry no 'looking for', so they act on whatever pest is worst there, not the one named. And the name 'grubs' (LOAD_NAMES) means the ladybirds, so 'looking for: grubs' thins the ladybirds, a help to the fly. The row's needs.on_crop is read nowhere.",
+    "trimmed": "kept 'grubs are ladybird young', what the person would see of a real loss (doubts: 'grubs' names the ladybirds); cut the tallow light (said there) and how long it holds"
+  },
+  "pull flax": {
+    "shown": true,
+    "aware": "pulling flax up whole",
+    "rough": "",
+    "capable": "",
+    "known": "pull your household's ripe flax strip by the root: straw to ret, seed kept; past ripe it rots",
+    "grounded_in": [
+      "cybertron2/engine/strips.py pull: PULL plots x m, flax and seed (SEED_BACK); soil_step by the strip's share when pulled",
+      "cybertron2/engine/strips.py _ripe_strip refusals",
+      "cybertron2/engine/strips.py night: rot past the window",
+      "cybertron2/engine/data.py TECHNIQUES 'ret flax' input flax",
+      "cybertron2/engine/strips.py is_strip"
+    ],
+    "doubts": "",
+    "trimmed": "cut practice, the soil step and the aside on sowing flax thick"
+  },
+  "reap": {
+    "shown": true,
+    "aware": "cutting a ripe crop",
+    "rough": "",
+    "capable": "",
+    "known": "reap a crop: ripe, grain or rye with straw, or beans; green, only fodder; reaping another's is seen",
+    "grounded_in": [
+      "cybertron2/engine/farm.py _reap: green cut (progress < 1) gives CROPS green at f['green']; straw if CROPS straw; refused if failed and shown",
+      "cybertron2/engine/farm.py crop_left: weeding, rot",
+      "cybertron2/engine/farm.py _crops: rot past ripe_day + window",
+      "cybertron2/engine/farm.py _reap docstring (D2-172); cybertron2/engine/verbs.py note via FM.against",
+      "cybertron2/engine/data.py ITEMS grain vermin, straw fodder",
+      "cybertron2/engine/verbs.py _technique: best_tool(t['tools']) multiplies the work, tool worn by t['wear']; world.py best_tool (bare hands where listed)"
+    ],
+    "doubts": "",
+    "trimmed": "cut the tool and wear (recipe), weeding, rot, blight and the advice on vermin"
+  },
+  "reline oven": {
+    "shown": true,
+    "aware": "mending a cracked oven",
+    "rough": "",
+    "capable": "",
+    "known": "reline a cracked oven with stone in your own hands: cracked, it bakes less for the same work",
+    "grounded_in": [
+      "cybertron2/engine/verbs.py _technique kind 'mend': inputs from here.carried()",
+      "cybertron2/engine/wear.py is_worn (count 'act'), factor, mend",
+      "cybertron2/engine/data.py FITTINGS['oven'] wear",
+      "cybertron2/engine/farm.py _break: stone created"
+    ],
+    "doubts": "Kind 'mend': practice: the kind is not in _technique's list of kinds that count as a success (got is 0), so each act counts as a failure in KN.tried; harmless for a basic craft (known to all), but it slows a non-basic one's rise.",
+    "trimmed": "kept the hands-only refusal; cut relining early, counting bakings and where stone comes from"
+  },
+  "repair": {
+    "shown": true,
+    "aware": "mending a damaged building",
+    "rough": "",
+    "capable": "",
+    "known": "mend a building a step sounder, stuff first, then work; stone needs walling; sound ones are refused",
+    "grounded_in": [
+      "cybertron2/engine/verbs.py _repair: materials (PHYSICS wear mend by structure, or BL.repair_need) at the start, units_left, a level up",
+      "cybertron2/engine/verbs.py _technique: _mason for stone structure",
+      "cybertron2/engine/knowledge.py ready: sound refused",
+      "cybertron2/engine/wild.py gaps_pass: gaps by level and structure",
+      "cybertron2/engine/data.py PHYSICS wear (weather, unmended, damp)",
+      "cybertron2/engine/verbs.py _weir_mend",
+      "cybertron2/engine/verbs.py _skill_mult: KN.skill (practice) x yield_mult (hunger)"
+    ],
+    "doubts": "",
+    "trimmed": "cut practice, damp and vermin through gaps, the causes of wear, 'mend early' and the weir"
+  },
+  "ret flax": {
+    "shown": true,
+    "aware": "soaking flax to free its fibre",
+    "rough": "",
+    "capable": "",
+    "known": "ret flax in water, or slower on grass; a spate washes some off; lift it with a take",
+    "grounded_in": [
+      "cybertron2/engine/verbs.py: _load_lot (try's chance; failure spoils the flax)",
+      "cybertron2/engine/process.py: PROCESSES['retting'], lay_ground, _ground_night (wash, night not counted)",
+      "cybertron2/engine/gear.py: ITEMS['retted flax'] keep",
+      "data.py TECHNIQUES['dress and spin'] at building, inputs retted flax, gives cord",
+      "cybertron2/engine/gear.py: RECIPES snares, set lines, gill nets; RECIPES sack (cord)"
+    ],
+    "doubts": "",
+    "trimmed": "the existing does' nights dropped (numbers); kept 'lift it with a take' from the existing does and the spate, a real loss; 'till the fibre parts' left to aware"
+  },
+  "salt fish": {
+    "shown": true,
+    "aware": "salting fish to keep",
+    "rough": "",
+    "capable": "",
+    "known": "pack fish in salt into your store, best in a tub or barrel; short salt salts only part",
+    "grounded_in": [
+      "cybertron2/engine/verbs.py: _make (salting branch)",
+      "cybertron2/engine/process.py: salt (as much as the salt allows; into the store, a tub or barrel with room, else packed in salt)",
+      "cybertron2/engine/stores.py: SALTED, PENALTY brine, CONTAINERS salting tub, barrel",
+      "cybertron2/engine/process.py: PROCESSES['hard cure'], TECHNIQUES['hard cure fish']"
+    ],
+    "doubts": "Salting never fails and takes no extra salt at any level (verbs._make calls KN.tried(..., True) with no TRY roll); harmless while salting is basic, but a rough salter would never be told it can go wrong.",
+    "trimmed": "kept the existing does' facts; cut flies and rats and the hard cure"
+  },
+  "salt meat": {
+    "shown": true,
+    "aware": "salting meat down to keep",
+    "rough": "",
+    "capable": "",
+    "known": "pack meat in salt into your store, best in a tub or barrel; short salt salts only part",
+    "grounded_in": [
+      "cybertron2/engine/verbs.py: _make (salting branch)",
+      "cybertron2/engine/process.py: salt",
+      "cybertron2/engine/stores.py: SALTED, PENALTY brine, CONTAINERS salting tub, barrel",
+      "cybertron2/engine/process.py: PROCESSES['hard cure'] (salt meat to hard-cured meat), TECHNIQUES['hard cure meat'] world 'bacon, ham'"
+    ],
+    "doubts": "As salt fish: no failure and no extra salt at any level.",
+    "trimmed": "kept the existing does' facts; cut flies and vermin and the hard cure"
+  },
+  "salt pan": {
+    "shown": true,
+    "aware": "salt from saltmarsh pans",
+    "rough": "",
+    "capable": "",
+    "known": "gather salt from a saltmarsh's pans, for salting and cheese; never refused, but some days give nothing",
+    "grounded_in": [
+      "cybertron2/engine/data.py TECHNIQUES['salt pan']: at covers saltmarsh, draws salt, yield fixed, by_season (winter 0.0), no tools",
+      "cybertron2/engine/verbs.py _technique: yield kind fixed, q *= by_season ('what the season gives, never refused'); endless renewal not drawn down",
+      "cybertron2/engine/data.py RESOURCES['salt']: renewal endless",
+      "cybertron2/engine/data.py ITEMS['salt']: spoil 0.0; stores.py DRY and VERMIN include salt; CONTAINERS chest vermin rats 0.2, mice 0.15",
+      "cybertron2/engine/data.py TECHNIQUES['salt fish'], ['salt meat'], ['cheese']: salt as an input; process.py salt()",
+      "cybertron2/engine/data.py TECHNIQUES['boil salt']"
+    ],
+    "doubts": "a day in a season that gives 0.0 still costs the unit and counts as a failed try (KN.tried with got 0); intended by D4-106 ('never refused') but worth knowing",
+    "trimmed": "cut 'follows the year' (a season as fact), tools, endless pans, vermin, laying by and the brine pan"
+  },
+  "set lines": {
+    "shown": true,
+    "aware": "a line of hooks set overnight",
+    "rough": "",
+    "capable": "",
+    "known": "hooks on a cord, laid in water to fish nightly till taken up; left in, it rots fast",
+    "grounded_in": [
+      "cybertron2/engine/verbs.py: _make (inputs taken before the try's roll; a failure spoils them; TRY odds by level)",
+      "cybertron2/engine/gear.py: RECIPES['set lines'] (hooks bone or copper), RECIPES['bone hook'], RECIPES['copper hook'] (anvil, smith)",
+      "cybertron2/engine/gear.py: LIVES['set line'] (nights, rot (0.5, 5.0), mend hooks), worn_night, rot_night (wet in water), p_rot (dry in hand)"
+    ],
+    "doubts": "",
+    "trimmed": "cut the hooks and who makes them (recipe and those crafts), the failed try and mending (said at mend gear)"
+  },
+  "shut": {
+    "shown": true,
+    "aware": "shutting up against night raiders",
+    "rough": "",
+    "capable": "",
+    "known": "shut up your house, store and hens tonight: most raiders are kept out, unless the walls are holed",
+    "grounded_in": [
+      "cybertron2/engine/wild.py shut: set_wild shut for each home with a stock, today",
+      "cybertron2/engine/wild.py _gets_in: gaps 0.9, shut 0.02, else 0.6",
+      "cybertron2/engine/wild.py attempt: scare 'dog' for items and hens",
+      "cybertron2/engine/wild.py gaps_pass",
+      "cybertron2/engine/wild.py _stops (STORE_STOPS: cat in store)"
+    ],
+    "doubts": "",
+    "trimmed": "kept the existing does; cut built ground, every house, the dog and cat, and the advice to do it each evening"
+  },
+  "shut the gate": {
+    "shown": true,
+    "aware": "closing a gate on beasts",
+    "rough": "",
+    "capable": "",
+    "known": "shut a fence's gate: beasts are held in and kept out as well as the fence stands",
+    "grounded_in": [
+      "cybertron2/engine/farm.py _gate: gate shut, event",
+      "cybertron2/engine/farm.py ready: no fence or already shut refused",
+      "cybertron2/engine/herds.py through by level",
+      "cybertron2/engine/herds.py home_at_dusk: through(home) when shut; hungry stays out"
+    ],
+    "doubts": "",
+    "trimmed": "cut the refusals, 'no work' and strays at dusk"
+  },
+  "slaughter": {
+    "shown": true,
+    "aware": "killing a beast for its meat",
+    "rough": "",
+    "capable": "",
+    "known": "kill a named beast, or a named herd's calf first, for meat, hide and tallow; another's is seen",
+    "grounded_in": [
+      "cybertron2/engine/farm.py _herd_on consume: refused unnamed (D2-304), a named herd returned whoever holds it",
+      "cybertron2/engine/farm.py _slaughter: young first, gives created to out, in_milk cut",
+      "cybertron2/engine/verbs.py _out",
+      "cybertron2/engine/verbs.py note via _against (herd)",
+      "cybertron2/engine/data.py ITEMS meat decay; TECHNIQUES salt meat, smoke meat, dry meat, harness, pack, bedroll, make tallow lights",
+      "cybertron2/engine/farm.py _herds: births need bulls and cows"
+    ],
+    "doubts": "The row's argument says 'the beast (else the young first)', but with neither a beast nor a herd named the act is refused; 'else the young first' holds only when the herd is named.",
+    "trimmed": "'named' carries the refusal (doubts: unnamed is refused); cut the milk, spoiling, uses of hide and tallow, and calving"
+  },
+  "small room": {
+    "shown": true,
+    "aware": "the smallest room, a hut",
+    "rough": "",
+    "capable": "",
+    "known": "build the least house, room for beds, hearth and bins, on built ground or scrub; stone needs walling",
+    "grounded_in": [
+      "cybertron2/engine/verbs.py: _build, _new_building (BLUEPRINTS, ROOMS by structure; TRY inputs by level)",
+      "cybertron2/engine/verbs.py: _ground_check (built ground or scrub; clear for building)",
+      "cybertron2/engine/verbs.py: build_units, _build_act (1 or 2 units an act, x skill x hunger), _build_work (finished: 'no fittings yet: beds, a hearth and bins make it a house')",
+      "cybertron2/engine/verbs.py: _mason, _lvl_for (stone is walling)",
+      "cybertron2/engine/verbs.py: _add_room (a quarter less, SPACE added; storeys stone only)",
+      "cybertron2/engine/buildings.py: room_cost, places",
+      "cybertron2/engine/data.py: PHYSICS wear (wattle 0.03, timber 0.015, stone 0.003; mend: wattle work only, timber/stone one of its stuff)",
+      "cybertron2/engine/data.py: FUSE raid acts (wattle 0, timber 1, stone 3)",
+      "cybertron2/engine/data.py: ROOMS['small room'] (wattle, timber, stone)",
+      "cybertron2/engine/data.py: COVERS ground (forest 0; built and scrub take buildings)"
+    ],
+    "doubts": "",
+    "trimmed": "cut materials and work (recipe), bare floor, wear and break-ins"
+  },
+  "smoke fish": {
+    "shown": true,
+    "aware": "smoking fish on racks to keep",
+    "rough": "",
+    "capable": "",
+    "known": "hang fish on smokehouse racks; with firewood there, tend the fire daily, else it waits; take down with move",
+    "grounded_in": [
+      "cybertron2/engine/verbs.py: _load_lot (try's chance; fail spoils the lot)",
+      "cybertron2/engine/process.py: load, light, tend, night (lit only if tended and fuelled), decay, take_down",
+      "cybertron2/engine/stores.py: CURED (floor damp x3; basket half), SPACES bins, smoke loft; CONTAINERS chest, basket",
+      "data.py PHYSICS['smokehouse'] fire by structure"
+    ],
+    "doubts": "",
+    "trimmed": "shortened the existing does (its '1 night' dropped, a number); over by 1: tending, firewood, waiting and 'take down with move' are each a refusal or waste; cut floor keeping and fire"
+  },
+  "smoke meat": {
+    "shown": true,
+    "aware": "smoking meat on racks to keep",
+    "rough": "",
+    "capable": "",
+    "known": "hang meat on smokehouse racks; with firewood there, tend the fire daily, else it waits; take down with move",
+    "grounded_in": [
+      "cybertron2/engine/verbs.py: _load_lot (try's chance; fail spoils the lot)",
+      "cybertron2/engine/process.py: load, light, tend, night (lit only if tended and fuelled), decay, take_down",
+      "cybertron2/engine/stores.py: CURED (floor damp x3; basket half), SPACES bins, smoke loft; CONTAINERS chest, basket",
+      "data.py PHYSICS['smokehouse'] fire by structure"
+    ],
+    "doubts": "",
+    "trimmed": "as smoke fish; over by 1 for the same reason"
+  },
+  "smoke racks": {
+    "shown": true,
+    "aware": "racks for smoking fish and meat",
+    "rough": "",
+    "capable": "",
+    "known": "build smoke racks where fish and meat hang to smoke, in a building with no beds or hearth",
+    "grounded_in": [
+      "cybertron2/engine/verbs.py: _fitting (inside a finished building, free floor, TRY chance: 'Your try ... went wrong; the materials are spoilt'), _fitting_work",
+      "cybertron2/engine/verbs.py: _fitting (apart, sets_fit)",
+      "cybertron2/engine/process.py: FITTINGS 'smoke racks' (per set, holds_kg), work_floor, sets_fit",
+      "cybertron2/engine/process.py: night (tended today and fuel: lit; a missed night 'out')",
+      "cybertron2/engine/process.py: PROCESSES 'hard cure' structures timber, stone",
+      "cybertron2/engine/process.py: catch (spread to buildings on the same parcel)",
+      "cybertron2/engine/data.py: PHYSICS smokehouse fire (wattle highest)"
+    ],
+    "doubts": "",
+    "trimmed": "kept the refusal in a house; cut sets, tending (said at tend the smoke), the hard cure and the fire's spread"
+  },
+  "snare": {
+    "shown": true,
+    "aware": "nooses set on beast runs",
+    "rough": "",
+    "capable": "",
+    "known": "set snares on dry ground where beasts run; untended, scavengers take the catch or it breaks free",
+    "grounded_in": [
+      "cybertron2/engine/placed.py: lay, tend_verb ('to': only snares)",
+      "cybertron2/engine/wild.py: _snare_untended (SNARE_NIGHT: freed, scavenged, scavenged_frost), _set_night",
+      "data.py TECHNIQUES['snare'] needs runs, water False, favours home form",
+      "cybertron2/engine/gear.py: worn_night (torn)"
+    ],
+    "doubts": "Its does says 'catches by night for a few nights'; placed snares stand until taken up and only thin by tearing, so 'a few nights' is loose but not wrong.",
+    "trimmed": "shortened the existing does ('a few nights' loose, doubts); cut hares' forms, moving the line and the frost"
+  },
+  "snares": {
+    "shown": true,
+    "aware": "cord nooses for small beasts",
+    "rough": "",
+    "capable": "",
+    "known": "cord nooses for small beasts' runs; never mended: lost, torn, or taken by a beast that breaks free",
+    "grounded_in": [
+      "cybertron2/engine/verbs.py: _make (inputs taken before the try's roll; a failure spoils them; TRY odds by level)",
+      "cybertron2/engine/gear.py: LIVES['snare'] count used, torn 1/6 (worn_night); SET_MOST",
+      "cybertron2/engine/wild.py: _snare_untended (freed tears the noose)",
+      "cybertron2/engine/verbs.py: _mend_gear (snares not mended)"
+    ],
+    "doubts": "",
+    "trimmed": "cut the cord (recipe) and the advice to make many and carry spares"
+  },
+  "sow": {
+    "shown": true,
+    "aware": "throwing seed to grow a crop",
+    "rough": "",
+    "capable": "",
+    "known": "sow seed on field plots, yours first; refused where a crop stands; on unbroken turf it mostly fails",
+    "grounded_in": [
+      "cybertron2/engine/farm.py _sow: item required; another crop refused; turf factor off a field; cold soil words",
+      "cybertron2/engine/farm.py crop_base: break_gain, fertility, ground, skill_yield (master_yield x master_share)",
+      "cybertron2/engine/farm.py fail_chance (D2-53)",
+      "cybertron2/engine/farm.py grow_night: lying, lie_loss",
+      "cybertron2/engine/farm.py soil_step (beans takes 0, restores)",
+      "cybertron2/engine/strips.py is_strip, sow"
+    ],
+    "doubts": "",
+    "trimmed": "cut 'say which seed' (the args), soil, rotation, cold ground, the master sower, beans and the flax strip"
+  },
+  "stalls": {
+    "shown": true,
+    "aware": "stalls to house beasts in winter",
+    "rough": "",
+    "capable": "",
+    "known": "a stall a head houses beasts in winter on their own ground: less fodder eaten, their dung kept",
+    "grounded_in": [
+      "cybertron2/engine/verbs.py: _fitting (inside a finished building, free floor, TRY chance: 'Your try ... went wrong; the materials are spoilt'), _fitting_work",
+      "cybertron2/engine/buildings.py: stall_share (same parcel, holders' buildings, not unfinished or ruined, stalls / head)",
+      "cybertron2/engine/farm.py: night fodder (need x stalls fodder 0.8) and dung (x1.5 on the parcel)",
+      "cybertron2/engine/farm.py: drive refusal in winter behind a barred door",
+      "cybertron2/engine/data.py: FITTINGS stalls (per stall, spaces 2, heavy)",
+      "cybertron2/engine/data.py: TECHNIQUES dung (draws the parcel's dung)"
+    ],
+    "doubts": "",
+    "trimmed": "cut the barred door, ground floor, ruined buildings and gathering the dung"
+  },
+  "tend the smoke": {
+    "shown": true,
+    "aware": "keeping a smokehouse fire in overnight",
+    "rough": "",
+    "capable": "",
+    "known": "bank a smokehouse fire for tonight; only tended nights count, and with too little firewood it dies",
+    "grounded_in": [
+      "cybertron2/engine/process.py tend: refusals; fuel from hands when short; light",
+      "cybertron2/engine/process.py night: lit only if tended today and fuel enough; _count (a night not met marked out, the lot spoils at its input's decay); catch by structure",
+      "cybertron2/engine/process.py catch: spreads to the parcel's other buildings",
+      "cybertron2/engine/data.py FITTINGS['smoke racks'] apart"
+    ],
+    "doubts": "",
+    "trimmed": "cut firewood from hands, what a missed night does (said at smoke fish and meat) and the fire's catching"
+  },
+  "tent": {
+    "shown": true,
+    "aware": "a hide tent for sleeping out",
+    "rough": "",
+    "capable": "",
+    "known": "a hide tent sheltering you and one other sleeping out, so cold costs less food; it wears out",
+    "grounded_in": [
+      "cybertron2/engine/verbs.py: _make (inputs taken before the try's roll; a failure spoils them; TRY odds by level)",
+      "cybertron2/engine/night.py: _gear (own tent, a place in another's, else a bedroll; wear a night)",
+      "data.py PHYSICS camping (out, bedroll, tent), camping_fire; ITEMS['tent'] weight",
+      "cybertron2/engine/needs.py: food (gear, open fire)",
+      "cybertron2/engine/world.py: p_wear (gone at its life)"
+    ],
+    "doubts": "At known the line shows no life for a tent or a plough: gear.life_words reads only LIVES, and these are on TOOL_LIVES.",
+    "trimmed": "cut the failed try, weight, mending, the bedroll and the open fire"
+  },
+  "twist cord": {
+    "shown": true,
+    "aware": "cord twisted from nettles and bark",
+    "rough": "",
+    "capable": "",
+    "known": "twist nettle and bast into cord by hand, for lines, snares, nets and sacks; slow, only skill helping",
+    "grounded_in": [
+      "cybertron2/engine/data.py TECHNIQUES['twist cord']: no draws, yield fixed, by_season, no tools",
+      "cybertron2/engine/verbs.py _technique: fixed yield with no stock drawn (dk not in res: got = q)",
+      "cybertron2/engine/gear.py ITEMS['cord']: keep 2000 days",
+      "cybertron2/engine/gear.py RECIPES: hand line, set lines, snares, gill nets, dip net, sack take cord (gill nets cord 1, snares 0.005, hand line 0.02)",
+      "cybertron2/engine/data.py TECHNIQUES['dress and spin']: gives cord 0.125 a unit against twist cord's 0.04"
+    ],
+    "doubts": "",
+    "trimmed": "cut keeping, the advice to twist in slack days, spinning flax and the gill net's cord (recipe)"
+  },
+  "water mill": {
+    "shown": true,
+    "aware": "grinding grain at a river mill",
+    "rough": "",
+    "capable": "",
+    "known": "grind grain where a river turns the wheel; drawn hatches slow it, silt or worn stones halve it",
+    "grounded_in": [
+      "cybertron2/engine/verbs.py: _make (inputs taken before the try's roll; a failure spoils them; TRY odds by level)",
+      "cybertron2/engine/verbs.py: _make (fac x mill_rate, worn words), _set_gap (management)",
+      "cybertron2/engine/wild.py: mill_rate (open_rate), _dam_stops",
+      "cybertron2/engine/wear.py: worked (water wheel needs millstones), factor",
+      "data.py FITTINGS['water wheel'] wear mend 'clear the leat'",
+      "data.py ITEMS['flour'], ITEMS['grain'] spoil"
+    ],
+    "doubts": "",
+    "trimmed": "cut the failed grinding, who sets the gap, the fish below and flour's keeping (said at mill)"
+  },
+  "weed": {
+    "shown": true,
+    "aware": "weeding so a crop bears more",
+    "rough": "",
+    "capable": "",
+    "known": "weed a growing crop so it bears more, each go less; weeding a ripe one wastes the day",
+    "grounded_in": [
+      "cybertron2/engine/farm.py act 'tend': weeded += m; ripe and clean words",
+      "cybertron2/engine/farm.py weed_gain (saturating by weeding a plot)",
+      "cybertron2/engine/farm.py crop_left",
+      "cybertron2/engine/farm.py _why: failed and shown refused",
+      "cybertron2/engine/farm.py target: the holding's main crop record (strips not reached)"
+    ],
+    "doubts": "Weeding a ripe crop is not refused (farm.ready and _why allow it): the act runs and says it did no good. knowledge.ready's own refusals ('ripe: past weeding') apply only off the farm path and never for a field.",
+    "trimmed": "'wastes the day' as the doubts say (not refused); cut practice, blight and strips"
+  },
+  "woodshed": {
+    "shown": true,
+    "aware": "a lean-to for fuel and timber",
+    "rough": "",
+    "capable": "",
+    "known": "a lean-to against a building, on ground beside it, holding timber, firewood and charcoal off the floor",
+    "grounded_in": [
+      "cybertron2/engine/verbs.py: _fitting (inside a finished building, free floor, TRY chance: 'Your try ... went wrong; the materials are spoilt'), _fitting_work",
+      "cybertron2/engine/data.py: FITTINGS woodshed (spaces 0, ground 2)",
+      "cybertron2/engine/buildings.py: ground_of (sheds take ground)",
+      "cybertron2/engine/stores.py: SPACES woodshed (suits timber, firewood, charcoal)",
+      "cybertron2/engine/night.py: night (burns the stock, then the pile at the door)",
+      "cybertron2/engine/buildings.py: overflow (what does not fit lies outside the door)"
+    ],
+    "doubts": "FITTINGS' does says 'kept dry', and stores.SPACES woodshed 'removes rain', but no store penalty reads rain: the woodshed keeps fuel off the floor, it does not keep it drier in the engine.",
+    "trimmed": "cut the store and the overflow; nothing said of dryness (doubts)"
+  }
+}

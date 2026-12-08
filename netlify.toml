@@ -4,4 +4,6 @@
   publish = "_site"
   # build only when the site changed: the site is c2viz/site and the renderer in c2viz/js; a push of anything else (the engine,
   # docs, specs) is skipped, so it uses no build minutes or deploys. Exit 0 here means "skip".
-  ignore = "git diff --quiet \"$CACHED_COMMIT_REF\" \"$COMMIT_REF\" -- c2viz/site c2viz/js netlify.toml"
+  # On PR deploy previews, $CACHED_COMMIT_REF is missing/unreachable on the first build (causing git diff to exit 128 and build
+  # anyway), so diff the site paths directly against origin/main (two-dot works even in shallow clones).
+  ignore = "if [ \"$CONTEXT\" = \"deploy-preview\" ]; then git fetch -q --depth=1 origin main && git diff --quiet FETCH_HEAD HEAD -- c2viz/site c2viz/js netlify.toml; else git diff --quiet \"$CACHED_COMMIT_REF\" \"$COMMIT_REF\" -- c2viz/site c2viz/js netlify.toml; fi"

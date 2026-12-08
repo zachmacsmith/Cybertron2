@@ -1,0 +1,10 @@
+# Tests run only in the nightly full suite (.github/workflows/nightly.yml), not in each change's CI (WB-1, default 4; builder_review.md §5).
+# One test id per line, as pytest names it. Seconds measured 8 Dec 2026 on 4 cores. A test is listed here only above 60 s; each
+# listed one still runs every night, so a fault it finds shows within a day. Adding a line is a change to the checks: commit it typed `check` with its Cause.
+tests/test_cybertron2_wild_carcass.py::test_a_fox_fed_at_the_dead_by_the_houses_tries_the_hens_more  # 197 s
+tests/test_cybertron2_wild_raiders.py::test_the_stoat_takes_hens_through_a_shut_wattle_door_and_not_a_mended_stone_one  # 108 s
+tests/test_cybertron2_wild_carcass.py::test_society_a_dead_cow_left_by_the_herd_draws_the_wolves_and_one_burned_does_not  # 88 s
+tests/test_cybertron2_wild_raiders.py::test_a_turned_raider_goes_to_the_next_field_the_same_night_and_one_that_does_not_displace_rests  # 79 s
+tests/test_cybertron2_wild_carcass.py::test_society_bodies_left_unburied_draw_scavengers_where_buried_ones_do_not  # 68 s
+tests/test_cybertron2_wild_calibrate.py::test_a_wattle_house_wears_in_frost_and_a_gale_can_hole_it  # 64 s
+tests/test_cybertron2_wild_raiders.py::test_society_a_watched_field_sends_the_loss_next_door  # 64 s

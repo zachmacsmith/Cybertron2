@@ -53,14 +53,14 @@ ID_RE = r"(?:D[0-9A-Z]|H|[WQLOC][0-9A-Z]?)-\d+[a-z]?"                     # kind
 # Every new id carries the code of the session that made it (DV-1), so two sessions can never take the same id, whatever branch
 # each works on: W2-1 is 37.2's, QV-3 the c2viz session's, D4-9 37.4's. Ids made before 6 Dec keep their bare form (W-107, Q-63).
 # A new session gets a code here before it records anything (`records whoami` refuses a session with none).
-SESSIONS = {"37.1": "1", "37.2": "2", "37.4": "4", "c2viz": "V", "site": "E", "stable": "S", "lead": "Z", "critic": "R"}
+SESSIONS = {"37.1": "1", "37.2": "2", "37.4": "4", "c2viz": "V", "site": "E", "stable": "S", "lead": "Z", "arch": "A", "critic": "R", "builder": "B"}
 KINDS = {"W": "thread", "Q": "ask", "L": "deferred", "O": "offer", "C": "conflict", "D": "decision", "H": "decision"}
 EDGES = ["parent", "waits_on", "blocks", "replaces", "decides", "relates", "bears_on"]   # bears_on: the prospective threads an item will matter to (D2-300)
 BY = ["zach", "agent", "default", "relayed"]
 LIST_FIELDS = set(EDGES) | {"sources", "threads", "describes", "relates_why", "builds"}
 OPEN_STATES = {"thread": {"queued", "active", "waiting", "paused", "benched"},   # benched: a prospective thread, not begun (D2-300) "ask": {"open"}, "deferred": {"open"}, "offer": {"open"},
                "conflict": {"open"}, "decision": set()}
-TYPES = ["design", "decide", "build", "fix", "run", "record", "upkeep"]
+TYPES = ["design", "decide", "build", "fix", "check", "run", "record", "upkeep"]   # check: a change to a check alone, with a Cause: trailer (WB-1, builder_review.md §2.3)
 MONTHS = {m: i for i, m in enumerate(["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], 1)}
 
 # The tables of the three views: (view, marker, columns as fields, id prefix, which items, sort direction).
@@ -1104,6 +1104,9 @@ def cmd_commit(msg, typ, thread, paths, body, builds):
     main = threads[0] if threads else ""
     typed = re.match(r"(" + "|".join(TYPES) + r") (" + ID_RE + r"|[\w./-]+):", msg)
     subject = msg if typed else f"{typ} {main}: {msg}".replace(" : ", ": ")
+    prob = _check_commit_problem(subject, body or "")
+    if prob:
+        raise SystemExit("commit: " + prob)
     agent = agent_name()
     if not agent:                                                         # never "Agent: unknown" (a rebuilt container loses .git/records-agent)
         sys.exit("records: no agent name: run `python3 tools/records.py whoami <name>` (e.g. 37.2) or set RECORDS_AGENT, then commit")
@@ -1120,6 +1123,18 @@ def cmd_commit(msg, typ, thread, paths, body, builds):
     return 0
 
 
+def _check_commit_problem(subject, body):
+    """A change to a check goes alone, typed `check`, with its cause (WB-2; tools/arch_checks.py)."""
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("arch_checks", os.path.join(ROOT, "tools", "arch_checks.py"))
+        ac = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(ac)
+    except (OSError, ImportError, SyntaxError):
+        return None
+    return ac.check_commit_problem(subject, body)
+
+
 def _attribution(agent: str = "") -> list:
     """The Co-Authored-By line of the last commit by this agent, so the trailers sit in one block with it. No session link (Zach,
     22 Nov: stop adding the Claude session lines)."""
@@ -1130,6 +1145,140 @@ def _attribution(agent: str = "") -> list:
         args += ["--grep", f"^Agent: {agent}$"]
     out = git(*args).strip()
     return [l for l in out.split("\n") if l]
+
+
+# ---------------------------------------------------------------------- land (WB-3; DR-2 (2), default 1)
+# What a records-only pull request may hold: records-automerge.yml merges one that touches nothing else (`records scope`).
+RECORD_RE = re.compile(r"^(docs/cybertron2/(items|spec|proposals|guides)/|docs/cybertron2/(OPEN|WORK|DECISIONS|README)\.md$"
+                       r"|docs/coord/BOARD\.md$|docs/review/)")
+
+
+def is_record_path(path: str) -> bool:
+    return bool(RECORD_RE.match(path))
+
+
+def cmd_scope(base) -> int:
+    """The files changed since `base` that are not records: none, and a pull request is records-only."""
+    other = [f for f in git("diff", "--name-only", f"{base}...HEAD", check=True).split("\n") if f and not is_record_path(f)]
+    for f in other:
+        print(f)
+    return 1 if other else 0
+
+
+def _repo_slug() -> str:
+    url = git("remote", "get-url", "origin").strip().removesuffix(".git")
+    return "/".join(re.split(r"[/:]", url)[-2:])
+
+
+def cmd_land(main="main", push_main=False, to=None, pr=True, dry=False) -> int:
+    """The record commits on this branch that main lacks, played onto main in a scratch worktree, their record files only (the
+    views rendered again, the board kept from both sides), each with a `Landed-From:` trailer so it is never landed twice; then
+    pushed to main (--push-main, for a session allowed to) or to a branch of their own with a pull request that
+    records-automerge.yml merges once `records check` passes (DR-2 (2)). The code stays on this branch, for its own pull request."""
+    import tempfile
+    git("fetch", "-q", "origin", main, check=True)
+    ref = f"origin/{main}"
+    landed = set(git("log", ref, "--grep", "^Landed-From:", "--format=%(trailers:key=Landed-From,valueonly)").split())
+    picks = []
+    for c in git("rev-list", "--reverse", "--no-merges", f"{ref}..HEAD").split():
+        if c in landed or c[:12] in landed:
+            continue
+        files = [f for f in git("diff-tree", "--no-commit-id", "--name-only", "-r", "--root", c).split("\n") if f]
+        rec = [f for f in files if is_record_path(f)]
+        if rec:
+            picks.append((c, rec, [f for f in files if f not in rec]))
+    if not picks:
+        print(f"nothing to land: every record commit on this branch is on {main}")
+        return 0
+    for c, rec, other in picks:
+        print(f"{'would land' if dry else 'land'} {c[:8]} {git('log', '-1', '--format=%s', c).strip()[:90]}"
+              + (f"  (its record files only; {len(other)} other left here)" if other else ""))
+    if dry:
+        return 0
+    tmp = tempfile.mkdtemp(prefix="records-land-")
+    wt = os.path.join(tmp, "main")
+    attrs = os.path.join(tmp, "attributes")
+    views = [os.path.relpath(v, ROOT) for v in VIEW_FILES.values()]
+    with open(attrs, "w") as f:                       # the board is append-only: keep both sides; the views are rendered after
+        f.write("docs/coord/BOARD.md merge=union\n" + "".join(f"{v} merge=keep\n" for v in views))
+    cfg = ["-c", f"core.attributesFile={attrs}", "-c", "merge.keep.driver=true", "-c", "merge.keep.name=keep ours"]
+
+    def wgit(*a, check=True):
+        r = subprocess.run(["git", *cfg, *a], cwd=wt, capture_output=True, text=True)
+        if check and r.returncode:
+            raise SystemExit(f"land: git {' '.join(a[:2])}: {(r.stderr or r.stdout).strip()}")
+        return r
+
+    git("worktree", "add", "--detach", "-q", wt, ref, check=True)
+    try:
+        made = 0
+        for c, rec, other in picks:
+            wgit("cherry-pick", "--no-commit", "--allow-empty", c, check=False)
+            for f in other:                                 # code stays on its branch
+                if wgit("cat-file", "-e", f"HEAD:{f}", check=False).returncode == 0:
+                    wgit("checkout", "HEAD", "--", f)
+                else:
+                    wgit("rm", "-q", "--cached", "-f", "--ignore-unmatch", "--", f)
+                    if os.path.exists(os.path.join(wt, f)):
+                        os.remove(os.path.join(wt, f))
+            for v in views:
+                wgit("checkout", "HEAD", "--", v, check=False)
+            stuck = [f for f in wgit("diff", "--name-only", "--diff-filter=U").stdout.split("\n") if f]
+            if stuck:
+                raise SystemExit(f"land: {c[:8]} does not apply to {main} cleanly: {', '.join(stuck)}. Merge {main} into this "
+                                 "branch, settle those files, commit, and land again.")
+            r = subprocess.run([sys.executable, os.path.join(wt, "tools", "records.py"), "render"], cwd=wt,
+                               capture_output=True, text=True)
+            if r.returncode:
+                raise SystemExit(f"land: render on {main} failed: {(r.stderr or r.stdout).strip()[-300:]}")
+            wgit("add", "--", *views)
+            if not wgit("diff", "--cached", "--name-only").stdout.strip():
+                print(f"  {c[:8]}: already on {main}, nothing to add")
+                continue
+            msg = git("log", "-1", "--format=%B", c).rstrip("\n") + f"\nLanded-From: {c}\n"
+            author = git("log", "-1", "--format=%an <%ae>", c).strip()
+            r = subprocess.run(["git", "commit", "-q", "--no-verify", f"--author={author}", "-F", "-"], cwd=wt, input=msg,
+                               text=True, capture_output=True)
+            if r.returncode:
+                raise SystemExit("land: " + (r.stderr or r.stdout))
+            made += 1
+        if not made:
+            print("nothing new to land")
+            return 0
+        r = subprocess.run([sys.executable, os.path.join(wt, "tools", "records.py"), "check"], cwd=wt, capture_output=True,
+                           text=True)
+        if r.returncode:
+            raise SystemExit("land: the records do not hold together on main:\n" + r.stdout[-1500:])
+        if push_main:
+            for _ in range(4):                              # main moves: rebase onto it and try again
+                if wgit("push", "-q", "origin", f"HEAD:{main}", check=False).returncode == 0:
+                    print(f"landed {made} commit(s) on {main}")
+                    return 0
+                wgit("fetch", "-q", "origin", main)
+                wgit("rebase", "-q", ref)
+            raise SystemExit(f"land: could not push to {main}")
+        here = git("rev-parse", "--abbrev-ref", "HEAD").strip()
+        to = to or f"{here}-records"
+        wgit("push", "-q", "--force", "origin", f"HEAD:refs/heads/{to}")
+        print(f"pushed {made} commit(s) to {to}")
+        if pr:
+            body = ("Records only (DR-2 (2)): landed from `" + here + "` by `records land`. records-automerge.yml rebases it onto "
+                    f"{main} once `records check` passes.\n\n" + "\n".join(f"- {c[:8]} " + git("log", "-1", "--format=%s", c).strip()
+                                                                       for c, _, _ in picks))
+            r = subprocess.run(["gh", "api", f"repos/{_repo_slug()}/pulls", "-f", f"title=records from {here}", "-f", f"head={to}",
+                                "-f", f"base={main}", "-f", f"body={body}", "--jq", ".html_url"], cwd=ROOT, capture_output=True,
+                               text=True)
+            if r.returncode == 0:
+                print("pull request: " + r.stdout.strip())
+            elif "already exists" in (r.stdout + r.stderr):
+                print(f"the pull request from {to} was already open; it now holds these")
+            else:
+                print(f"no pull request opened ({(r.stderr or r.stdout).strip()[:200]}); open one from {to} to {main}")
+        return 0
+    finally:
+        subprocess.run(["git", "worktree", "remove", "--force", wt], cwd=ROOT, capture_output=True)
+        import shutil
+        shutil.rmtree(tmp, ignore_errors=True)
 
 
 # ---------------------------------------------------------------------- checks
@@ -1597,6 +1746,14 @@ def main(argv=None) -> int:
     s.add_argument("--body")
     s.add_argument("--builds", help="comma-separated ids the code implements, e.g. D2-229,W-48")
     s.add_argument("paths", nargs="*")
+    s.add_argument("--land", action="store_true", help="then land the record commits on main (records land)")
+    s = sub.add_parser("land", help="record commits on this branch to main, by a records-only pull request (WB-3)")
+    s.add_argument("--main", default="main")
+    s.add_argument("--push-main", action="store_true", help="push to main directly (sessions allowed to)")
+    s.add_argument("--to", help="the branch the pull request comes from; default <this branch>-records")
+    s.add_argument("--no-pr", action="store_true")
+    s.add_argument("--dry", action="store_true")
+    sub.add_parser("scope", help="files changed since BASE that are not records").add_argument("base")
     sub.add_parser("render").add_argument("--check", action="store_true")
     sub.add_parser("check").add_argument("--strict", action="store_true")
     sub.add_parser("migrate")
@@ -1638,7 +1795,12 @@ def main(argv=None) -> int:
         cmd_decide(a.rule, a.area, a.quote, a.closes, a.replaces, a.parent, a.proposal, a.series)
         return 0
     if c == "commit":
-        return cmd_commit(a.m, a.type, a.thread, a.paths, a.body, a.builds)
+        r = cmd_commit(a.m, a.type, a.thread, a.paths, a.body, a.builds)
+        return cmd_land() if a.land else r
+    if c == "land":
+        return cmd_land(a.main, a.push_main, a.to, not a.no_pr, a.dry)
+    if c == "scope":
+        return cmd_scope(a.base)
     if c == "check-commits":
         return check_commits(a.range)
     if c == "ack":
