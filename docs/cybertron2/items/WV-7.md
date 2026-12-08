@@ -7,7 +7,7 @@ state: active
 created: "2026-12-08"
 seq: 130
 parent: ["WV-6"]
-next: "01, 03, 04 written and read in full (claims checked); 02 and 05 running (resumed after 01 and 03), 06 resumed after 04; then reconcile names and interfaces (01 vs 04: ids, raster files, field names, climate's place in the plan; determinism seeds 3 vs 16) and write 07_build_plan.md"
+next: 01-05 written, read in full and committed (claims checked); 06 (ecology and engine) still writing; then reconcile names and interfaces across 01-06 and write 07_build_plan.md
 notes: started
 started: 8 Dec
 table: in_progress
