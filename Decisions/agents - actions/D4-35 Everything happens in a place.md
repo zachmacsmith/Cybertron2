@@ -61,4 +61,4 @@ M1's per-feature node filters
 - [[14 War, force and the economy (16 Nov 2026)|14: War, force and the economy (16 Nov 2026)]]
 - [[Stage 1 of the fishing, hunting and materials wave the basis in code…|Stage 1 of the fishing, hunting and materials wave: the basis in code…]]
 - … and 8 more
-- *and 3 index or audit notes*
+- *and 4 index or audit notes*

@@ -43,5 +43,5 @@ started
 - [[L-169 Shoes, with clothing in general, and their health effects|Shoes, with clothing in general, and their health effects (L-169)]]
 - [[L-193 Overexertion costs|Overexertion costs (L-193)]]
 - [[Time within a day a timeline as a spine seam|Time within a day: a timeline as a spine seam]]
-- [[The kernel|The kernel]]
+- [[The world rules|The world rules]]
 - *and 2 index or audit notes*

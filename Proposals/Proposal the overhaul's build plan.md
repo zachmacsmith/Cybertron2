@@ -10,38 +10,51 @@ updated: "2026-12-08"
 > the overhaul's build plan (partly accepted: [[DA-8 The overhaul's build starts with phase 0 of the build plan|DA-8]]): phase 0 the safety net (reference bot runs, prompt snapshots, the property test, CI), phase 1 legacy paths removed ([[DR-1 Substitute, don't layer|DR-1]]), phase 2 the joins, then goods with identity, time within a day, reacting within the day
 
 
-**Status:** partly accepted: [[DA-8 The overhaul's build starts with phase 0 of the build plan|DA-8]] (phase 0 started; cutting code a stated aim). **Owner:** arch ([[W-112 Priority thread b|W-112]]), thread [[WA-7 The overhaul's build plan|WA-7]], branch `claude/overhaul-build-plan`.
-**Rests on:** [[DA-1 World generation is a pipeline of stages, each adding to one world…|DA-1]] to [[DA-7 Within a day|DA-7]], [[DR-1 Substitute, don't layer|DR-1]], [[D2-354 The architecture is a healthy balance, not a strict one|D2-354]], [[D2-355 Tests a change runs only the tests of the modules it touches|D2-355]], [[DV-4 A failed check is evidence|DV-4]]. Replaces the order in docs/review/41_architecture/estimate.md (24 Nov), which
-predates the revised architecture (target.md §15, §16) and [[DR-1 Substitute, don't layer|DR-1]].
+**Status:** partly accepted: [[DA-8 The overhaul's build starts with phase 0 of the build plan|DA-8]] (the build starts with the safety net; cutting code a stated aim), [[DA-12 The overhaul's code reaches main one step at a time|DA-12]] (each step merges on green
+CI), [[DA-13 The engine's rework is no longer postponed|DA-13]] (the overhaul is the engine's rework). Rewritten 8 Dec ([[OA-12 Consolidate the architecture into one current text and one build plan|OA-12]]) in waves from `docs/review/41_architecture/order.md`; the
+order itself is discussion. **Owner:** arch ([[W-112 Priority thread b|W-112]]), thread [[WA-7 The overhaul's build plan|WA-7]].
+**Rests on:** the design in [architecture_overhaul.md](architecture_overhaul.md); [[DA-2 Analyses (the capacity model, the gate check) hold no physics of…|DA-2]] to [[DA-14 The body and a person's needs are part of the architecture overhaul…|DA-14]], [[DR-1 Substitute, don't layer|DR-1]], [[D2-354 The architecture is a healthy balance, not a strict one|D2-354]], [[D2-355 Tests a change runs only the tests of the modules it touches|D2-355]], [[DV-4 A failed check is evidence|DV-4]].
+Replaces the order in docs/review/41_architecture/estimate.md (24 Nov) and this file's own phases 0 to 2 (8 Dec, earlier).
 
 ## Summary
 
-The design turned into steps, each the size of one pull request. The first two phases are given in full; later phases have one
-row each, with what they wait on.
+The design turned into steps, each the size of one pull request, in waves. A wave starts when the asks that gate it are answered;
+steps inside a wave can run in parallel where their files do not collide.
 
-| Phase | What | Kind | Rests on | Can start |
+| Wave | What | Kind | Gated by | Rough days |
 |---|---|---|---|---|
-| 0 | The safety net: reference bot runs, an act tour, prompt snapshots, the checkpoint property test (CI is the critic's, [[WR-1 Record-keeping to enforcement redesign|WR-1]]) | test code | [[DA-3 The architecture's checks|DA-3]], [[DA-4 Code (cybertron2, c2viz, tests, tools, pyproject.toml) lands on…|DA-4]], [[DR-1 Substitute, don't layer|DR-1]]; offers [[OA-1 Build the migration's safety net now, as test code only|OA-1]], [[OA-3 Make DA-4 enforceable|OA-3]] | now, on Zach's go |
-| 1 | Clear the ground: remove the legacy paths [[DR-1 Substitute, don't layer|DR-1]] lets go | removal | [[DR-1 Substitute, don't layer|DR-1]] | after phase 0, with two choices of Zach's (one is [[Q-101 The two priority threads' scope|Q-101]]) |
-| 2 | The joins: per-world context, act results, row files, the night as a list | structural | the parts of the target it builds ([[QA-1 Whether the engine is split into six parts, each importing only the…|QA-1]] is held) | after phase 1 |
-| 3 | Goods with identity | redesign | [[WA-1 Goods with identity|WA-1]]'s proposal (discussion) | after phase 2 and Zach's answers |
-| 4 | Time within a day | redesign | [[DA-7 Within a day|DA-7]], decided; the spec from 37.4 and 37.2 | after phase 2 |
-| 5 | Reacting within the day | redesign | [[QA-22 Whether reacting within the day goes into the target as the third use…|QA-22]], [[QA-23 Whether reacting within the day is designed as the fuse registry made…|QA-23]], open | after phase 4 |
-| later | Promotions, each with the content that needs it; the society's redesigns; the experiment's own layer | redesign | their own threads and asks | when their content comes due |
+| done | Clearing the ground: legacy paths removed, trims, leftover fixes | removal | [[DR-1 Substitute, don't layer|DR-1]], [[DA-10 The peoples world w4 and the multi-model runs world move to the core…|DA-10]], [[OA-9 Two further cuts for Zach's yes|OA-9]] | done |
+| 0 | The safety net for acts: the act tour, the checkpoint property test | test | [[QA-51 Who builds the missing safety net for acts, before any act code moves|QA-51]] | 2 to 3 |
+| 1 | The joins: per-world context, phase lists, seed steps, rows by feature | structural | nothing (rows: [[DA-13 The engine's rework is no longer postponed|DA-13]]) | 4.5 to 6 |
+| 2 | Ownership, piloted on the person: the mechanism, the mind, the body | structural | [[QA-12 Whether to record as a rule|QA-12]], [[QA-7 Whether each feature declares the state keys it writes and reads…|QA-7]], [[QA-38 Whether a person's mind is written and read only through one memory…|QA-38]] | not estimated |
+| 3 | The act contract once; the yield kinds as a registry | structural | [[QA-20 Whether time within a day goes into the target and its build order as…|QA-20]], [[QA-25 Whether the timeline is always on in one engine|QA-25]], [[QA-40 Whether goods with identity is built as proposed|QA-40]]; the refusal codes' words | 3 to 5 |
+| 4 | Needs on the body; capacity reads the table | structural | wave 2 | not estimated |
+| 5 | One recalibration campaign: the body's conditions, the timeline, heat | redesign | [[QA-52 Who writes the time-within-a-day spec the timeline waits on, named as…|QA-52]], [[QA-48 What a person's unmet heat does once heat is a need of its own|QA-48]], [[DA-7 Within a day|DA-7]]; time_of_day.md's open questions | not estimated |
+| 6 | Goods with identity | structural, then redesign | [[QA-40 Whether goods with identity is built as proposed|QA-40]] to [[QA-43 Whether every per-unit state becomes explicit pieces|QA-43]] | 3 to 5 (its steps 1 to 3) |
+| 7 | Wakes; layers and signs between places | redesign | [[QA-22 Whether reacting within the day goes into the target as the third use…|QA-22]], [[QA-23 Whether reacting within the day is designed as the fuse registry made…|QA-23]], [[QA-47 Whether the world's spreading systems|QA-47]] | not estimated |
+| 8 | Society's part; confinement enforced; the folder cut and the import rule | both | [[QA-10 Whether society is its own thin part between the world rules and the…|QA-10]], [[QA-16 Whether a law decides only what the society layer holds|QA-16]] to [[QA-18 Where the line is for what the engine may know about a society|QA-18]], [[QA-45 Whether confinement to Here and Mind is enforced by a check rather…|QA-45]], [[QA-8 Whether the players and readers keep two contracts|QA-8]], [[QA-1 Whether the engine is split into six parts, each importing only the…|QA-1]] | not estimated |
+| 9 | The experiment's layer; levels | redesign | [[QA-39 Whether the experiment becomes its own layer|QA-39]], [[QA-28 Whether the reply schema is held fixed for a whole stretch|QA-28]], [[QA-19 Whether behaviour|QA-19]], [[QA-24 Whether levels of abstraction|QA-24]] | not estimated |
+| throughout | Promotions with their content; the diagnostics stream | both | [[QA-4 Whether the overdue promotions|QA-4]], [[QA-36 Whether a mechanism has a lifecycle|QA-36]], [[QA-37 Whether the engine gets one diagnostics stream|QA-37]] | each with its content |
 
-Phases 0 to 2 are about 15 to 23 builder-days, not counting the old prompt's removal (phase 1). The day figures are rough
-guesses, not measured. The later phases are not estimated here; each is estimated when its design is answered.
+Day figures are rough guesses, not measured, carried from the earlier plan where a step is the same.
+
+**Why this order** (order.md §3, §4): anything that moves act code needs the act tour first; the body and the mind are the first two
+clients of write ownership, so ownership comes with them, not after; the act result is built once, so the decisions on time and
+pieces come before it, not their builds; the timeline's behaviour writes tiredness into the body and food into the needs, so it comes
+after both; wakes and layers happen at times, so they follow the timeline. Structural waves cost no model calls (CI's behaviour check
+plays bots); the redesigns that change food and tiredness share one calibration campaign, since API cost is the constraint (Zach, 8
+Dec).
 
 ## How every step is built
 
 These are decided; the plan only applies them.
 
 - **One pull request per step**, from a short branch off main, merged when its checks pass, with the area's owner named ([[DA-4 Code (cybertron2, c2viz, tests, tools, pyproject.toml) lands on…|DA-4]]).
-  Until CI exists, the touched modules' tests are run before merging ([[D2-355 Tests a change runs only the tests of the modules it touches|D2-355]]).
+  CI now runs the suite and the behaviour check on every pull request; each merges on green ([[DA-12 The overhaul's code reaches main one step at a time|DA-12]]).
 - **Each step is structural or a redesign ([[DR-1 Substitute, don't layer|DR-1]]).**
-  - **A structural step** moves code without changing behaviour. The stored replays must match exactly.
+  - **A structural step** moves code without changing behaviour. CI's behaviour check must report the six worlds unchanged (world, prompts, schemas), and the act tour once it exists.
   - **A redesign** changes behaviour. It keeps nothing for byte-identity. It states its invariants, shows the replays' changes,
-    and saves the new runs as the new reference ("re-blessed").
+    and names the change in a `Behaviour-Change:` trailer (re-blessed).
 - **Substitute, don't layer ([[DR-1 Substitute, don't layer|DR-1]]).** A redesign removes the path it replaces in the same pull request. Where it must land dark
   behind a switched-off pack ([[DA-4 Code (cybertron2, c2viz, tests, tools, pyproject.toml) lands on…|DA-4]]), its row names the pull request that removes the old path, and when.
 - **Acceptance is written before the build** and not loosened to pass. A failed check is evidence: its cause is recorded before
@@ -52,128 +65,151 @@ These are decided; the plan only applies them.
 Cutting code is an aim of every phase, measured as a result, never a target in lines.
 - **Each step states what it deletes,** and the lines removed are reported when it merges. Under [[DR-1 Substitute, don't layer|DR-1]] a redesign removes the
   path it replaces.
-- **A deletion step, once the standard worlds are chosen ([[Q-101 The two priority threads' scope|Q-101]]):** coverage over those worlds, with the act tour (0.1b), lists
-  the code nothing reaches. Zach chooses what goes.
+- **A deletion step after wave 0:** coverage over the six behaviour worlds with the act tour (0.1) lists the code nothing reaches.
+  Zach chooses what goes.
 - **A counter of unreached lines that may only fall,** proposed to the critic's counters ([[WR-1 Record-keeping to enforcement redesign|WR-1]]) once that list exists.
 
-## Phase 0: the safety net
+## Done: clearing the ground (8 Dec)
 
-**8 Dec, later: phase 0 is built by builder and critic, not here.** The bot runs and prompt comparison are builder's
-`tools/arch_checks.py behaviour` ([[WB-2 The replay safety net|WB-2]]): it plays the worlds on the change and on its merge base, stores nothing, and runs in CI.
-This plan's steps 0.1 and 0.2 were built the same day as stored references (`tests/reference/`) and are withdrawn so there is
-one harness (outside review relayed by Zach: "don't maintain two separate implementations"). Passed to builder: the worlds Zach
-named ("the ones used for monocultural runs or very big shared runs": World 0b, Fallowmere m1, the Scattering m5, the peoples
-world w4, the multi-model runs world, Eelmouth) and the reply schema comparison. The property test and the coverage of acts are
-in the critic's design ([[WR-1 Record-keeping to enforcement redesign|WR-1]], layer 3). The table below is kept as what phase 0 must cover.
+The earlier phase 1, and the trims Zach asked for before the restructure ([[OA-9 Two further cuts for Zach's yes|OA-9]]: "I want the engine codebase to be its most
+consolidated version before the proper restructure"):
+- the first prototype removed (pull request 7); every world on the core prompt and record learning, the old prompt and learning path
+  removed ([[DA-10 The peoples world w4 and the multi-model runs world move to the core…|DA-10]], pull request 16); the old rule kinds removed (19); the evening, tags and the beliefs view always on (20); the old
+  morning message and twelve uncalled functions removed (31);
+- 124 unused world files (34); 40 unused imports and 19 unused locals (36); copies merged and uncalled functions removed (43, 51);
+  leftovers 13 to 18 (59): a carried infant counts at a road pick-up, a gift's top-up leaves held-back goods.
+- Engine 37,814 to 37,196 lines; the package 58,187 to 55,756. Left: the wild food fallback ([[QA-44 How the 33 worlds without the wild layer|QA-44]]), the cache setting (leftover 21),
+  old-prompt data (leftover 22).
 
-Test code and CI only; no engine code changes. **Checked on 8 Dec:** a four-day bot run of `nutrition/eelmouth.yaml` (evening
-included) replays strictly under the same code: 32 steps, no mismatches, in 8 seconds. So the replay the safety net rests on
-works today. Rewind does not: it fails on the first evening step ([[LA-3 Rewinding or forking a run with an evening or a night's urgent call…|LA-3]], 37.4's).
+**The checks that exist** (builder's [[WB-1 Report-only CI for code|WB-1]], [[WB-2 The replay safety net|WB-2]]; the critic's [[WR-1 Record-keeping to enforcement redesign|WR-1]]): CI runs the suite in four shards, the load check, the guard on
+check files, hygiene and ruff against the merge base, and the behaviour check (six worlds played by bots on the change and its base;
+world, prompts and reply schemas compared). The behaviour check is the reference for every structural step below.
 
-**What bot runs reach, measured on 8 Dec with coverage.py.** Four bot runs of 8 days each were measured: Eelmouth with the plain
-bots, Eelmouth with the runs livelihood's bots, `combe_evening.yaml` and `wenbridge.yaml`. Together they execute:
-- 54% of the engine's lines;
-- 81% of the night (`night.py`);
-- 69% of the prompt (`prompt.py`);
-- 36% of the acts (`verbs.py`).
+## Wave 0: the safety net for acts
 
-One four-day Eelmouth run alone reaches 40% of the engine and 22% of the acts. So the bot runs guard the night and the prompts
-fairly well, but most acts not at all. Step 0.1b closes that gap before phase 2 changes the acts.
+Bots reach about 36% of `verbs.py`; pull request 59 changed two acts and the behaviour check reported every world unchanged. So
+before any step that moves act code:
 
 | Step | What | Acceptance, written before | Days |
 |---|---|---|---|
-| 0.1 | **Bot runs as a reference.** Three worlds, played by bots for about 8 days each, with no model cost: Eelmouth (core prompt, evening), a generated world, and a farming world with an evening. A test plays each again and compares every step's checkpoint with the reference. A command re-blesses the reference, printing what changed. | Passes on main. Fails when one yield number is changed on purpose. Under a minute in all. Coverage reported per module. | 1.5 to 2 |
-| 0.1b | **An act tour.** A scripted player that tries every registered act and technique in each reference world, wherever it can be done, so that refusals and results are recorded too. | Coverage of `verbs.py` rises well above 36%. The figure reached becomes the floor. | 1 to 1.5 |
-| 0.2 | **Prompt snapshots.** The system prompt, two turn prompts and the reply schema for three people per world, from those runs, saved as text files and compared in the same test. The schema is included because moving rows can reorder its lists, which a checkpoint compared by value would miss. | A change to one prompt line shows as a readable diff of that line. | 0.5 |
-| 0.3 | **The checkpoint property test.** A checkpoint plus the changes logged after it gives the next checkpoint. Water bodies are re-linked after loading ([[D2-229 One fish stock per water body|D2-229]]). | Passes on the three runs. Writes outside `apply` are named as known leaks (tags, `fuse_calls`), not hidden. | 1 |
+| 0.1 | **The act tour:** a scripted player that tries every registered act and technique in each behaviour world, wherever it can be done, recording results and refusals; played on the change and its base by the behaviour check | every registered verb and technique attempted at least once; `verbs.py` coverage of the check measured and reported (from about 36%); a change to any act's result or refusal text shows as a difference | 1 to 2 |
+| 0.2 | **The checkpoint property test:** a checkpoint plus the changes logged after it gives the next checkpoint, over the behaviour worlds; water bodies re-linked after loading ([[D2-229 One fish stock per water body|D2-229]]) | passes on the six worlds; a write outside `apply` fails it, naming the field | 1 |
 
-About 4 to 5 days.
+Gated by [[QA-51 Who builds the missing safety net for acts, before any act code moves|QA-51]] (who builds them: the critic's [[WR-1 Record-keeping to enforcement redesign|WR-1]] layer 3 designs them; recommended arch builds them now in that design).
 
-**CI and the counters are the critic session's,** in its enforcement redesign ([[WR-1 Record-keeping to enforcement redesign|WR-1]], `proposals/enforcement_redesign.md`, its
-pull request 1): one required check on pull requests, ruff, import layers, the counters as ratchets. They were in this plan as
-steps 0.4 and 0.5 and were dropped on 8 Dec at Zach's word ("can you not see the other session is building it"). This phase gives
-that CI what it runs: `python3 tests/reference_runs.py check` and the property test. [[OA-1 Build the migration's safety net now, as test code only|OA-1]] is done when this phase lands; [[OA-3 Make DA-4 enforceable|OA-3]] and [[QA-9 Whether a CI job on every push runs a small set of stored bot-played…|QA-9]] go with the critic's CI.
+## Wave 1: the joins
 
-**Zach's choice in phase 0, default taken:** what the reference keeps. The whole journal is 4.4 MB for four days of one world, too
-much for git; the reference keeps a hash of each step's state, the final state in full, and the prompt snapshots (832 kB for
-three worlds). A failure names the first step that changed and the fields that differ at the end.
-
-**Engineering defaults, stated so they can be overruled:**
-- **The reference compares checkpoints by value, and the journal is left alone.** Replay compares bytes, so moving rows can change
-  key order and fail a structural step with no value changed (journal.py:41-44). The journal cannot simply sort its keys: the
-  engine iterates in insertion order, and "a world built from a key-sorted copy is not the same world" (journal.py:42). So the
-  reference hashes a key-sorted copy. If a move changes the order in which the engine iterates, the run itself changes, and the
-  test shows it as a behaviour change, which is right.
-- **The `random` allowed list:** climate's, the views' layout and the generator's seeded uses (climate.py:131, views.py:149,
-  generate.py:239). They are keyed by strings and are not a shared stream (contracts.md's "now 0" was wrong).
-
-## Phase 1: clear the ground
-
-[[DR-1 Substitute, don't layer|DR-1]] says past runs reproduce at their own commit, and old paths are not kept so old worlds replay. The critic session listed
-the paths (board, 8 Dec): the old prompt with its 38-verb list, the book's `OLD_KINDS`, the old learning path in
-`knowledge.py`, and the wild food fallback. 46 of the 178 world files have no evening.
-
-**Two of the worlds Zach named on 8 Dec use the old prompt:** the peoples world w4 and the multi-model runs world. World 0b, m1, m5
-and Eelmouth use the core prompt. Removing the old prompt moves those two to the core prompt, a change of what their agents read.
-
-**The old prompt is the default, not a legacy corner.** A world that names no prompt gets the old one (core.py:54,
-here.py:798). Only 2 of the 178 world files set `prompt: core`. Removing it means moving every other world to the core prompt or
-freezing it at a commit. That is a choice of which worlds are the experiment worlds, [[Q-101 The two priority threads' scope|Q-101]], still open. The other paths' reach is
-not yet counted; step 1.1 counts it.
-
-| Step | What | Acceptance | Days |
-|---|---|---|---|
-| 1.1 | **List what each legacy path serves:** the worlds that use it, and whether any run or experiment still needs it. | A table, one row a path, read by Zach before any removal | 0.5 |
-| 1.2 to 1.n | **Remove one path per pull request,** with its worlds marked as frozen at a named commit. | The reference runs still match exactly, for the paths they do not use; where a reference world uses a removed path, the change is a redesign and is re-blessed. The removed worlds fail to load with a message naming the commit to use. | 2 to 4 for the paths few worlds use; the old prompt not estimated until [[Q-101 The two priority threads' scope|Q-101]] is answered |
-
-**Zach's choices in phase 1:**
-1. **Which worlds are the standard ones ([[Q-101 The two priority threads' scope|Q-101]]),** and so whether the old prompt goes. The reference runs are chosen from them.
-2. Whether Eelmouth's old-prompt arm (`eelmouth_old.yaml`, [[D2-331 Live run 1 has a comparison arm|D2-331]]) is still an active comparison arm.
-   [[DR-1 Substitute, don't layer|DR-1]] keeps a path only for an arm Zach names, with the condition for removing it.
-
-[[QA-3 The replay policy|QA-3]] (the replay policy) and [[QA-6 Whether worlds off the standard settings|QA-6]] (worlds off the standard settings) are answered by [[DR-1 Substitute, don't layer|DR-1]]; both are closed provisionally,
-citing it.
-
-## Phase 2: the joins
-
-Structural: every step must leave the reference runs matching exactly. They are the parts of the target that every later phase
-uses. A go on this phase approves these parts, not the whole target ([[QA-1 Whether the engine is split into six parts, each importing only the…|QA-1]] is held until the target is rewritten).
+Structural: each step leaves the behaviour check's six worlds unchanged in world, prompts and schemas, and the act tour unchanged.
 
 | Step | What | Where | Days |
 |---|---|---|---|
-| 2.1 | **Per-world context.** `packs.CURRENT` stops being a module global; every reader gets it from its world. | packs.py:19, here.py:17, verbs.py:878, and every `PK.CURRENT` | 1 |
-| 2.2 | **Act results.** An act returns `{ok, code, text, data}` with a code from a registered list, not a sentence the work loop reads with `startswith`. | `verbs._technique` (verbs.py:874), the work loop's string tests | 2 to 3 |
-| 2.3 | **The yield kinds as a registry:** a dict and a decorator, with a check at load, in place of `_technique`'s branches. | verbs.py | 1 to 2 |
-| 2.4 | **Rows in files by feature,** split out of `data.py`, registered in a fixed order. The engine's cut into feature packages is postponed ([[D2-244 The engine's reworking into feature packages|D2-244]], [[L-133 The engine as feature packages postponed, kept in mind|L-133]]); this step proposes lifting that for the rows only. That is Zach's call. | data.py (the most-edited file) | 1 to 2 |
-| 2.5 | **The day and the night as lists.** The day's steps (dawn, decide, talk, work, evening, settle, night, memory, the urgent call) become one list that the run and branching both read. Branching today keeps its own copy without the evening (`branch.STEPS`), which is the rewind bug ([[LA-3 Rewinding or forking a run with an evening or a night's urgent call…|LA-3]]). The night's parts become one hand-ordered table of named phases in place of the inline sequence. | night.py:20-260, run.py, branch.py:24 | 1.5 to 2 |
-| 2.6 | **Seed steps:** the installs inline in `World.__init__` become named steps in a list. | world.py:119-300 (`World.__init__`; the installs at :279-291) | 1 |
+| 1.1 | **Per-world context:** `packs.CURRENT` stops being a module global; every reader gets it from its world | packs.py, here.py, verbs.py, every `CURRENT` | 1 |
+| 1.2 | **The day and the night as lists:** the day's steps as one list the run and branching read (branching's own copy goes); the night's parts as one hand-ordered table of named phases | run.py, branch.py, night.py | 1.5 to 2 |
+| 1.3 | **Seed steps:** the installs in `World.__init__` as named steps in a list | world.py | 1 |
+| 1.4 | **Rows by feature:** `data.py` split into row files per feature, registered in a fixed order (unblocked by [[DA-13 The engine's rework is no longer postponed|DA-13]]) | data.py | 1 to 2 |
+| 1.5 | **The calendar per place**, for new code only, if [[QA-21 Whether new code reads the season and daylight through a per-place…|QA-21]] is yes | a query beside the calendar | 0.5 |
 
-About 7.5 to 11 days.
+## Wave 2: ownership, piloted on the person
 
-**Zach's choices in phase 2:**
-1. **The refusal codes:** their names and what each tells the person. The words change the stimulus; a code alone does not.
-2. **Whether an act result reaches the person** as the same sentence today, or as text built from the code. Recommended: the
-   same sentence in this phase, since the phase is structural; any rewording is its own redesign step.
+Structural. Gated by [[QA-12 Whether to record as a rule|QA-12]] (one owner per record), [[QA-7 Whether each feature declares the state keys it writes and reads…|QA-7]] (state fragments) and [[QA-38 Whether a person's mind is written and read only through one memory…|QA-38]] (the memory interface).
 
-## Later phases
+| Step | What | Acceptance |
+|---|---|---|
+| 2.1 | **The ownership mechanism:** a record kind declares its fragment and named operations; the generic `set` on its fields is refused outside its owner; a counter of generic `set` calls that may only fall | the six worlds unchanged; the counter reported (236 at 6bbf4a07) |
+| 2.2 | **The mind behind one memory interface:** record, recall, forget, with entry kinds features register; the two knots of the overhaul's §2 settled by case | no module outside the minds part touches `s["mind"]` (12 today) |
+| 2.3 | **The body's fields moved** ([[DA-14 The body and a person's needs are part of the architecture overhaul…|DA-14]]): hunger, missed meals, wounds, frailty, pregnancy, tiredness from pushing on, into the body's block, changed only by its named operations; nothing changed in play | the six worlds and prompts unchanged; no module writes a body field except through the body's operations (18 modules read or write them today) |
+| 2.4 | **The 24 fields with several writers** (a herd's `count`, a building's `condition`, ...) each given one owner | the counter of fields with several writers reaches 0 |
 
-| Phase | What | Waits on | Kind |
+## Wave 3: the act contract, once
+
+Structural. Gated by [[QA-20 Whether time within a day goes into the target and its build order as…|QA-20]] and [[QA-25 Whether the timeline is always on in one engine|QA-25]] (whether acts and events carry time), [[QA-40 Whether goods with identity is built as proposed|QA-40]] (whether acts carry pieces), and the refusal codes'
+names and what each tells the person.
+
+| Step | What | Acceptance | Days |
 |---|---|---|---|
-| 3 | **Goods with identity** ([[WA-1 Goods with identity|WA-1]]): pieces with fields beside counts, handled by transfer, take, spoiling and wear. It also fixes the lost wear at death ([[LA-2 Gear's wear is lost at death|LA-2]]). | Zach's answers to the proposal's open questions; phase 2 | redesign |
-| 4 | **Time within a day** ([[WA-2 Time within a day as a spine seam|WA-2]], [[DA-7 Within a day|DA-7]]): plans as an order with anchors; sleep drawn by dawn, evening and night work; chosen durations; effort by class. Recalibration runs with bots first. | the spec text from 37.4 and 37.2; the three open questions in time_of_day.md; phase 2.5 | redesign |
-| 5 | **Reacting within the day** ([[WA-3 Reacting within the day|WA-3]]): a dry run counting would-be wakes, then wakes through one runner that also takes the four mid-day loops. | [[QA-22 Whether reacting within the day goes into the target as the third use…|QA-22]], [[QA-23 Whether reacting within the day is designed as the fuse registry made…|QA-23]]; phase 4 | redesign |
-| — | **Promotions, each with the content that needs it:** works (stage 5), wear and mending, sign names ([[W-103 Signs and what people can know of the state of things|W-103]]), the resolver ([[W-109 The prompt's interface restored|W-109]]), keeping, stocks ([[W-108 The waters calibrated across many generated environments|W-108]]), people's records. Each removes the copies it replaces ([[DR-1 Substitute, don't layer|DR-1]]). | their content's threads | redesign |
-| — | **The society's redesigns:** claims split three ways; agreements as speech and acts. Owned by 37.2 and 37.4 ([[L-106 MAJOR what the engine remembers and settles for agents, and…|L-106]], [[W-86 Households generalised into institutions and laws|W-86]]). | [[QA-10 Whether society is its own thin part between the world rules and the…|QA-10]], [[QA-18 Where the line is for what the engine may know about a society|QA-18]]; phase 3 | redesign |
-| — | **The experiment as its own layer:** world, packs, the words agents read (with a version per run), experiments with arms as declared differences. A schema fixed per stretch ([[QA-28 Whether the reply schema is held fixed for a whole stretch|QA-28]]) belongs here. | its design, at target.md's rewrite | redesign |
+| 3.1 | **Act results:** `{ok, code, text, data}` with a code from a registered list, the units spent and the effort class ([[DA-7 Within a day|DA-7]]), the pieces moved if [[QA-40 Whether goods with identity is built as proposed|QA-40]] is yes, a time if [[QA-20 Whether time within a day goes into the target and its build order as…|QA-20]] is yes; the work loop reads codes, not sentences | the person reads the same sentence as today (rewording is its own redesign); the six worlds and the act tour unchanged | 2 to 3 |
+| 3.2 | **The yield kinds as a registry:** `verbs._technique`'s branches as registered handlers with a check at load | the act tour unchanged; no branch on a kind's name left in `_technique` | 1 to 2 |
+
+## Wave 4: needs on the body
+
+Structural. Rests on wave 2. [[WA-10 A person's needs as a registry|WA-10]]; [[D4-103 The engine overhaul goes ahead, in phases|D4-103]] part 5 carried on.
+
+| Step | What | Acceptance |
+|---|---|---|
+| 4.1 | **The needs registry:** food (people), fodder (beasts), fuel (hearths) as rows on one draw from ordered sources; `needs.food` the food row's size; shortfalls written to body conditions | the six worlds unchanged; the six draw loops (overhaul world rules §5) reduced to one |
+| 4.2 | **Capacity reads the table:** `capacity/interface.py`'s `NEEDS` and sizes come from the registry (c2viz's interface, [[DV-11 A4 is the capacity interface only|DV-11]]; the generator unchanged) | capacity's outputs unchanged on the behaviour worlds; a test need added as one row appears in capacity's output without other code |
+
+## Wave 5: one recalibration campaign
+
+Redesigns, re-blessed together, so food and tiredness are calibrated once. Gated by [[QA-52 Who writes the time-within-a-day spec the timeline waits on, named as…|QA-52]] (who writes the time spec; recommended
+arch), [[QA-48 What a person's unmet heat does once heat is a need of its own|QA-48]] (what unmet heat does), [[QA-20 Whether time within a day goes into the target and its build order as…|QA-20]] and [[QA-25 Whether the timeline is always on in one engine|QA-25]], and time_of_day.md's open questions.
+
+| Step | What | Acceptance |
+|---|---|---|
+| 5.1 | **The body's conditions as rows:** stages, links, effects, the felt line and the signs others sense | the invariants stated before the build (who starves, how fast, what is seen); felt lines and signs pass the senses guide's checklist |
+| 5.2 | **The timeline's behaviour** ([[DA-7 Within a day|DA-7]]): plans with anchors, sleep as a quantity paid as tiredness, chosen durations, effort by class setting food | bots first against the old baseline (food eaten, tiredness, deaths, work done, acts refused); then one model calibration; re-blessed |
+| 5.3 | **Heat**, as [[QA-48 What a person's unmet heat does once heat is a need of its own|QA-48]] is answered | as 5.2 |
+
+## Wave 6: goods with identity
+
+goods_with_identity.md §5, gated by [[QA-40 Whether goods with identity is built as proposed|QA-40]] to [[QA-43 Whether every per-unit state becomes explicit pieces|QA-43]]; beside waves 4 and 5 where the files do not collide.
+1. gear's per-piece store moves into the kernel (structural, the six worlds unchanged);
+2. death and seeding onto the primitives, with the property test (a behaviour change in worlds with gear: a dead person's gear keeps
+   its wear, [[LA-2 Gear's wear is lost at death|LA-2]]);
+3. identity kinds, the new primitive arguments and the act naming, merged dark behind a pack switched off ([[DA-4 Code (cybertron2, c2viz, tests, tools, pyproject.toml) lands on…|DA-4]]);
+4. the first identity item with its owner's design. Estimate for 1 to 3: about 3 to 5 days (unverified).
+
+## Wave 7: on the timeline
+
+Redesigns. Gated by [[QA-22 Whether reacting within the day goes into the target as the third use…|QA-22]] and [[QA-23 Whether reacting within the day is designed as the fuse registry made…|QA-23]] (wakes) and [[QA-47 Whether the world's spreading systems|QA-47]] (layers).
+- **7.1 Wakes:** a dry run counting the wakes the gate would give, reported as calls per person-day, before any wake calls a model;
+  then wakes through one runner that also takes the four mid-day loops.
+- **7.2 Layers:** the existing systems on the shared map's seam first (the climate, the wild, farming, the senses); then signs between
+  places ([[D2-74 Some signs carry between nodes|D2-74]]) as spreading signs; fire between places ([[D2-72 Fires spread with the node's conditions, and between nodes|D2-72]]) and disease when a scenario asks for them.
+
+## Wave 8: society, confinement and the cut
+
+- **8.1 Society's part** ([[QA-10 Whether society is its own thin part between the world rules and the…|QA-10]], [[QA-16 Whether a law decides only what the society layer holds|QA-16]] to [[QA-18 Where the line is for what the engine may know about a society|QA-18]]): ports physics declares, answered by society and wired by the day; claims split three
+  ways; agreements as speech and acts. A society-independence property test (an act a person chooses has the same physical outcome
+  whatever society's records say).
+- **8.2 Confinement enforced** ([[QA-45 Whether confinement to Here and Mind is enforced by a check rather…|QA-45]], [[QA-8 Whether the players and readers keep two contracts|QA-8]]): a guard listing the allowed readers of the world behind Here (74 reaches today); bots
+  moved onto the player port, which changes the behaviour check's instrument, so the check is re-blessed in the same pull request.
+- **8.3 The folder cut and the import rule** ([[QA-1 Whether the engine is split into six parts, each importing only the…|QA-1]]): the six parts as packages, the allowed edges checked, the counter of backward
+  imports to 0.
+
+## Wave 9: the experiment and levels
+
+The experiment as its own layer ([[QA-39 Whether the experiment becomes its own layer|QA-39]]): world, packs, the version of what agents read, arms as declared differences; a reply schema
+held for a stretch ([[QA-28 Whether the reply schema is held fixed for a whole stretch|QA-28]]). Levels of behaviour and recipes ([[QA-19 Whether behaviour|QA-19]], [[QA-24 Whether levels of abstraction|QA-24]]), calibrated against the fine level.
+
+## Throughout
+
+- **Promotions with the content that needs them** ([[QA-4 Whether the overdue promotions|QA-4]], [[QA-36 Whether a mechanism has a lifecycle|QA-36]]): works (stage 5), wear and mending, sign names ([[W-103 Signs and what people can know of the state of things|W-103]]), the resolver
+  ([[W-109 The prompt's interface restored|W-109]]), keeping, stocks ([[W-108 The waters calibrated across many generated environments|W-108]]), people's records. Each removes the copies it replaces ([[DR-1 Substitute, don't layer|DR-1]]).
+- **The diagnostics stream** ([[QA-37 Whether the engine gets one diagnostics stream|QA-37]]), when a step first needs to report a skip or a default.
+
+## What Zach answers, by wave
+
+| Wave | Ask | Recommended |
+|---|---|---|
+| 0 | who builds the act tour and the property test ([[QA-51 Who builds the missing safety net for acts, before any act code moves|QA-51]]) | arch, now, in the critic's design |
+| 2 | one owner per record ([[QA-12 Whether to record as a rule|QA-12]]); state fragments ([[QA-7 Whether each feature declares the state keys it writes and reads…|QA-7]]); the memory interface ([[QA-38 Whether a person's mind is written and read only through one memory…|QA-38]]) | yes to each |
+| 3 | acts and events carry time ([[QA-20 Whether time within a day goes into the target and its build order as…|QA-20]]); the timeline always on ([[QA-25 Whether the timeline is always on in one engine|QA-25]]); acts carry pieces ([[QA-40 Whether goods with identity is built as proposed|QA-40]]) | yes; always on; yes |
+| 5 | who writes the time spec ([[QA-52 Who writes the time-within-a-day spec the timeline waits on, named as…|QA-52]]); what unmet heat does ([[QA-48 What a person's unmet heat does once heat is a need of its own|QA-48]]) | arch; heat a modifier on food, the hearth's fuel the drawn need |
+| 1 | the calendar per place ([[QA-21 Whether new code reads the season and daylight through a per-place…|QA-21]]) | yes, for new code only |
+| 8 | the parts and the import rule ([[QA-1 Whether the engine is split into six parts, each importing only the…|QA-1]]); confinement as a check ([[QA-45 Whether confinement to Here and Mind is enforced by a check rather…|QA-45]]) | yes; a guard test and bots on the player port |
+
+The other asks are listed by wave in the overhaul's Open questions.
 
 ## Why
 
-- **The order follows what each step needs.** Every step from phase 1 on needs the reference runs, so they come first. Removals
-  come before restructuring, so dead paths are not moved twice. Every later redesign uses the act results and the phase list.
-- **Only what can start next is planned in detail.** The 24 Nov estimate planned every promotion; the content that paces them has
-  moved since.
-- **[[DR-1 Substitute, don't layer|DR-1]] makes this smaller.** Without legacy replay to preserve, the first phases need no compatibility layer, and a redesign
-  checks its own invariants against the old behaviour rather than matching it.
+- **The order follows what each step rests on** (order.md §3): the act tour before act code moves; ownership with its first two
+  clients, the mind and the body; the act contract once, after the decisions on time and pieces; the timeline after the body and the
+  needs it writes into; wakes and layers after the timeline.
+- **Cost:** the structural waves need no model calls; the redesigns that change food and tiredness share one calibration campaign.
+- **Only what can start next is planned in detail.** Waves 0 to 4 have steps with acceptance; later waves have their steps named and
+  their acceptance written when their asks are answered.
+- **[[DR-1 Substitute, don't layer|DR-1]] makes this smaller.** Without legacy replay to preserve, no compatibility layer; a redesign checks its own invariants.
 
 ## Alternatives considered
 
@@ -183,15 +219,20 @@ About 7.5 to 11 days.
   the reference runs its effect could not be shown.
 - **Store whole journals as references.** Simplest, but 4.4 MB for four days of one world; hashes per step are enough to find
   which step changed.
+- **Time first** (8 Dec): the timeline right after the joins. Rejected for the order: a redesign on act code with no act tour and
+  no owners, and tiredness with no body to write to (order.md §5).
+- **Body and mind before ownership** (Zach's first suggestion, 8 Dec): taken in part; they are ownership's first two clients in the
+  same wave, so the mechanism is not invented twice.
 
 ## Open questions
 
-Zach's choices are listed under each phase. None is a new ask; each is asked when he says go on that phase.
+The asks that gate each wave are in "What Zach answers, by wave" above; the rest are listed by wave in the overhaul's Open questions.
 
 ## Affects
 
-tests/ (new: reference runs, snapshots, the property test); .github/workflows/; later, packs.py, verbs.py,
-data.py, night.py, world.py, branch.py, and the legacy paths. Owners: 37.4 (kernel, journal, run harness), 37.2 (the interface).
+tests/ (the act tour, the property test); tools/arch_checks.py (the behaviour check plays the tour); then packs.py, run.py, branch.py,
+night.py, world.py, data.py, verbs.py, here.py, the mind's and the body's modules, needs.py, capacity/interface.py (c2viz's); later
+waves as listed. Owners: arch builds ([[DA-13 The engine's rework is no longer postponed|DA-13]], [[DA-14 The body and a person's needs are part of the architecture overhaul…|DA-14]]); 37.4's spec/core files and c2viz's interface are named on the merge.
 
 ## History
 
@@ -228,11 +269,19 @@ data.py, night.py, world.py, branch.py, and the legacy paths. Owners: 37.4 (kern
   spreading layers; 8 society, confinement, the folder cut; 9 the experiment's layer and levels. Time is split: its seam in waves
   1 and 3, its behaviour in 5. Measured: body fields in 18 modules, the mind in 12; no act tour or property test on main.
   Discussion; nothing decided.
+- **8 Dec 2026 (rewritten in waves, offer [[OA-12 Consolidate the architecture into one current text and one build plan|OA-12]]; Zach: "Do it"):** the plan now follows order.md's waves. The earlier phase 1 and the
+  trims are summarised as done; phase 0's steps 0.1b and 0.3, never built, are wave 0; phase 2's steps are waves 1 and 3; the later
+  phases are waves 5 to 9; new: wave 2 (ownership with the mind and the body, [[DA-14 The body and a person's needs are part of the architecture overhaul…|DA-14]]), wave 4 (needs, [[WA-10 A person's needs as a registry|WA-10]]), the layers ([[QA-47 Whether the world's spreading systems|QA-47]]) and a
+  digest of the asks that gate each wave. "How every step is built" now names CI's behaviour check as the reference; the Status
+  names [[DA-12 The overhaul's code reaches main one step at a time|DA-12]] and [[DA-13 The engine's rework is no longer postponed|DA-13]]; Why, Alternatives, Open questions and Affects rewritten to the waves.
 
 ## Sources
 
 target.md §15, §16, §21; contracts.md; estimate.md; review_8dec.md; goods_with_identity.md; time_of_day.md;
 within_day_wakes.md; [[DR-1 Substitute, don't layer|DR-1]] and the critic's board post (8 Dec); [[LA-2 Gear's wear is lost at death|LA-2]], [[LA-3 Rewinding or forking a run with an evening or a night's urgent call…|LA-3]]; [[OA-1 Build the migration's safety net now, as test code only|OA-1]], [[OA-3 Make DA-4 enforceable|OA-3]]; [[QA-1 Whether the engine is split into six parts, each importing only the…|QA-1]], [[QA-3 The replay policy|QA-3]], [[QA-6 Whether worlds off the standard settings|QA-6]], [[QA-9 Whether a CI job on every push runs a small set of stored bot-played…|QA-9]], [[QA-13 Which dev tools to adopt, run in CI|QA-13]], [[QA-22 Whether reacting within the day goes into the target as the third use…|QA-22]],
 [[QA-23 Whether reacting within the day is designed as the fuse registry made…|QA-23]], [[QA-28 Whether the reply schema is held fixed for a whole stretch|QA-28]].
+
+Added 8 Dec ([[OA-12 Consolidate the architecture into one current text and one build plan|OA-12]]): order.md; architecture_overhaul.md as consolidated; [[DA-12 The overhaul's code reaches main one step at a time|DA-12]], [[DA-13 The engine's rework is no longer postponed|DA-13]], [[DA-14 The body and a person's needs are part of the architecture overhaul…|DA-14]]; [[WA-10 A person's needs as a registry|WA-10]]; [[QA-45 Whether confinement to Here and Mind is enforced by a check rather…|QA-45]], [[QA-47 Whether the world's spreading systems|QA-47]], [[QA-48 What a person's unmet heat does once heat is a need of its own|QA-48]], [[QA-51 Who builds the missing safety net for acts, before any act code moves|QA-51]],
+[[QA-52 Who writes the time-within-a-day spec the timeline waits on, named as…|QA-52]]; the code on main at 6bbf4a07.
 
 *Current as of 8 Dec 2026.*

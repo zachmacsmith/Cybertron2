@@ -25,4 +25,4 @@ updated: "2026-12-08"
 - [[DA-8 The overhaul's build starts with phase 0 of the build plan|The overhaul's build starts with phase 0 of the build plan (DA-8)]]
 - [[OA-1 Build the migration's safety net now, as test code only|Build the migration's safety net now, as test code only (OA-1)]]
 - [[OA-3 Make DA-4 enforceable|Make DA-4 enforceable (OA-3)]]
-- [[Proposal the overhaul's build plan|Proposal: the overhaul's build plan]]
+- *and 1 index or audit notes*

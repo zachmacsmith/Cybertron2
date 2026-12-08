@@ -29,5 +29,4 @@ updated: "2026-12-08"
 - [[W-112 Priority thread b|Priority thread b (W-112)]]
 - [[WA-7 The overhaul's build plan|The overhaul's build plan (WA-7)]]
 - [[Record-keeping to enforcement redesign from post-hoc auditability to…|Record-keeping to enforcement redesign: from post-hoc auditability to…]]
-- [[Proposal the overhaul's build plan|Proposal: the overhaul's build plan]]
-- *and 1 index or audit notes*
+- *and 2 index or audit notes*

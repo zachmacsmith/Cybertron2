@@ -27,4 +27,4 @@ updated: "2026-12-08"
 - [[The kernel state, the chokepoint, goods, draws and the journal…|The kernel: state, the chokepoint, goods, draws and the journal…]]
 - [[Goods with identity pieces in the kernel|Goods with identity: pieces in the kernel]]
 - [[The kernel|The kernel]]
-- *and 1 index or audit notes*
+- *and 2 index or audit notes*

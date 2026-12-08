@@ -38,7 +38,7 @@ Disease (mortality, the sick, immunity, nursing, a healer); rot's risk feeds it 
 - [[Proposal recipes for the first worlds|Proposal: recipes for the first worlds]]
 - [[Proposal things left in places, and who finds them|Proposal: things left in places, and who finds them]]
 - [[Time within a day a timeline as a spine seam|Time within a day: a timeline as a spine seam]]
-- [[The kernel|The kernel]]
+- [[The world rules|The world rules]]
 - [[Goods|Goods]]
 - [[Birth and death partners, children, growing up, old age, succession|Birth and death: partners, children, growing up, old age, succession]]
 - [[Things in places putting down, hiding, the dead, burial|Things in places: putting down, hiding, the dead, burial]]

@@ -37,7 +37,6 @@ updated: "2026-11-22"
 - [[Society a thin part between the physical world and the minds, and…|Society: a thin part between the physical world and the minds, and…]]
 - [[Goods with identity pieces in the kernel|Goods with identity: pieces in the kernel]]
 - [[Hunting that pays a beginner, snares that are lifted, and predators…|Hunting that pays a beginner, snares that are lifted, and predators…]]
-- [[Proposal the overhaul's build plan|Proposal: the overhaul's build plan]]
 - [[River and water the runs, the weir, the mill, salt and what lives by…|River and water: the runs, the weir, the mill, salt and what lives by…]]
 - [[02zzi how an economy could scale beyond the medieval village (15 Nov…|02zzi: how an economy could scale beyond the medieval village (15 Nov…]]
 - [[04 Exchange, money, credit, markets, information and transport, from…|04: Exchange, money, credit, markets, information and transport, from…]]

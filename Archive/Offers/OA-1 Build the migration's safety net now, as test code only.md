@@ -34,7 +34,6 @@ updated: "2026-12-08"
 - [[WA-7 The overhaul's build plan|The overhaul's build plan (WA-7)]]
 - [[Record-keeping to enforcement redesign from post-hoc auditability to…|Record-keeping to enforcement redesign: from post-hoc auditability to…]]
 - [[Goods with identity pieces in the kernel|Goods with identity: pieces in the kernel]]
-- [[Proposal the overhaul's build plan|Proposal: the overhaul's build plan]]
 - [[Time within a day a timeline as a spine seam|Time within a day: a timeline as a spine seam]]
 - [[Reacting within the day what wakes a person, and how a sudden moment…|Reacting within the day: what wakes a person, and how a sudden moment…]]
-- *and 1 index or audit notes*
+- *and 2 index or audit notes*

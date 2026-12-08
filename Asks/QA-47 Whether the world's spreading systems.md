@@ -32,3 +32,4 @@ Read so: a layer is light
 
 ## Mentioned by
 - [[OA-12 Consolidate the architecture into one current text and one build plan|Consolidate the architecture into one current text and one build plan (OA-12)]]
+- *and 2 index or audit notes*

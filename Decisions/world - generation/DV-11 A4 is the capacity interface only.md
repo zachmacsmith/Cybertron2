@@ -26,3 +26,4 @@ conversation (8 Dec: "Zach, 8 Dec: 'are you writing needs? I didn't tell you to 
 - [[WA-10 A person's needs as a registry|A person's needs as a registry (WA-10)]]
 - [[Generating a landscape|Generating a landscape]]
 - [[07 The build plan (short)|07: The build plan (short)]]
+- *and 2 index or audit notes*

@@ -24,5 +24,5 @@ updated: "2026-12-08"
 
 
 ## Mentioned by
-- [[Proposal the overhaul's build plan|Proposal: the overhaul's build plan]]
 - [[Time within a day a timeline as a spine seam|Time within a day: a timeline as a spine seam]]
+- *and 1 index or audit notes*

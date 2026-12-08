@@ -26,4 +26,3 @@ done 8 Dec: World.__init__ copies a node's xy (floats) into s['nodes'] where the
 - [[The world record's shape and its version|The world record's shape and its version]]
 - [[08 Independent design critique of the generator redesign package…|08: Independent design critique of the generator redesign package…]]
 - [[09 The integrator's answer to the critique (08)|09: The integrator's answer to the critique (08)]]
-- *and 1 index or audit notes*

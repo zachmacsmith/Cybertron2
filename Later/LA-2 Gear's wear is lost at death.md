@@ -23,4 +23,4 @@ updated: "2026-12-08"
 
 ## Mentioned by
 - [[Goods with identity pieces in the kernel|Goods with identity: pieces in the kernel]]
-- [[Proposal the overhaul's build plan|Proposal: the overhaul's build plan]]
+- *and 1 index or audit notes*

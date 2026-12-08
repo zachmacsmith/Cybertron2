@@ -27,4 +27,4 @@ updated: "2026-12-08"
 - [[The world rules features, shared mechanisms, write ownership, and…|The world rules: features, shared mechanisms, write ownership, and…]]
 - [[How the engine is built|How the engine is built]]
 - [[The world rules|The world rules]]
-- *and 1 index or audit notes*
+- *and 2 index or audit notes*

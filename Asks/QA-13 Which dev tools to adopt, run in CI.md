@@ -25,6 +25,5 @@ updated: "2026-12-08"
 
 ## Mentioned by
 - [[Record-keeping to enforcement redesign from post-hoc auditability to…|Record-keeping to enforcement redesign: from post-hoc auditability to…]]
-- [[Proposal the overhaul's build plan|Proposal: the overhaul's build plan]]
 - [[The checks that hold the architecture|The checks that hold the architecture]]
-- *and 1 index or audit notes*
+- *and 2 index or audit notes*

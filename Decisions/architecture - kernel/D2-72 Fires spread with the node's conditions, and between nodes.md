@@ -30,3 +30,4 @@ conversation
 - [[Proposal visibility (what a place and the day let the senses reach)|Proposal: visibility (what a place and the day let the senses reach)]]
 - [[The kernel|The kernel]]
 - [[The scheduler external change|The scheduler: external change]]
+- *and 2 index or audit notes*

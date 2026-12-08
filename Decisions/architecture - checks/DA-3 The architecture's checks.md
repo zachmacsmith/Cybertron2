@@ -24,7 +24,6 @@ conversation (7 Dec: "Zach, 7 Dec: "I agree this should become CI."")
 - [[QA-9 Whether a CI job on every push runs a small set of stored bot-played…|Whether a CI job on every push runs a small set of stored bot-played… (QA-9)]]
 - [[WA-6 Checks and CI for the overhaul|Checks and CI for the overhaul (WA-6)]]
 - [[Record-keeping to enforcement redesign from post-hoc auditability to…|Record-keeping to enforcement redesign: from post-hoc auditability to…]]
-- [[Proposal the overhaul's build plan|Proposal: the overhaul's build plan]]
 - [[The checks that hold the architecture|The checks that hold the architecture]]
 - [[09 The integrator's answer to the critique (08)|09: The integrator's answer to the critique (08)]]
 - *and 1 index or audit notes*

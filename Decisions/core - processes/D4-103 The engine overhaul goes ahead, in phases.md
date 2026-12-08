@@ -61,4 +61,4 @@ new
 - [[Survey C people and society against the patterns (W-110)|Survey C: people and society against the patterns (W-110)]]
 - [[02 The statement the one file an author writes to ask for a world|02: The statement: the one file an author writes to ask for a world]]
 - … and 4 more
-- *and 3 index or audit notes*
+- *and 4 index or audit notes*

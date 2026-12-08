@@ -28,7 +28,6 @@ conversation (8 Dec: "Yes"), answering [[QA-26 Whether acts are planned as an or
 - [[OA-7 Revise the overhaul's build plan|Revise the overhaul's build plan (OA-7)]]
 - [[OA-8 Write the architecture itself as spec records in specarchitecture|Write the architecture itself as spec records in spec/architecture/ (OA-8)]]
 - [[The day one ordered list of phases, the act loop, and the player port|The day: one ordered list of phases, the act loop, and the player port]]
-- [[Proposal the overhaul's build plan|Proposal: the overhaul's build plan]]
 - [[Time within a day a timeline as a spine seam|Time within a day: a timeline as a spine seam]]
 - [[Time within a day|Time within a day]]
-- *and 1 index or audit notes*
+- *and 2 index or audit notes*

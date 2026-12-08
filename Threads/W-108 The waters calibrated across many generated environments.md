@@ -39,7 +39,6 @@ started
 - [[L-191 The shallows' richness|The shallows' richness (L-191)]]
 - [[L-192 Fishing at a home feeds little|Fishing at a home feeds little (L-192)]]
 - [[The world rules features, shared mechanisms, write ownership, and…|The world rules: features, shared mechanisms, write ownership, and…]]
-- [[Proposal the overhaul's build plan|Proposal: the overhaul's build plan]]
 - [[A stable engine for comparative runs everything built so far tidied…|A stable engine for comparative runs: everything built so far tidied…]]
 - [[The waters made general resident fish from the land, runs on…|The waters made general: resident fish from the land, runs on…]]
 - [[Brief the waters calibrated across many generated environments…|Brief: the waters calibrated across many generated environments…]]
@@ -50,4 +49,4 @@ started
 - [[Survey B making, taking and keeping (W-110, agent B)|Survey B: making, taking and keeping (W-110, agent B)]]
 - [[06 The ecology stage at day 0, and the engine's side load as a…|06: The ecology stage at day 0, and the engine's side: load as a…]]
 - [[03 (Opus) failures that trace, or may trace, to how a world is…|03 (Opus): failures that trace, or may trace, to how a world is…]]
-- *and 1 index or audit notes*
+- *and 2 index or audit notes*

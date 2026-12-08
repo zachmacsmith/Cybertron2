@@ -49,6 +49,5 @@ design drafted 8 Dec 2026 (proposal + full builder specification in docs/review/
 - [[The kernel state, the chokepoint, goods, draws and the journal…|The kernel: state, the chokepoint, goods, draws and the journal…]]
 - [[The minds the experiment's instrument (signs, memory, the prompt…|The minds: the experiment's instrument (signs, memory, the prompt…]]
 - [[Record-keeping to enforcement redesign from post-hoc auditability to…|Record-keeping to enforcement redesign: from post-hoc auditability to…]]
-- [[Proposal the overhaul's build plan|Proposal: the overhaul's build plan]]
 - [[08 Independent design critique of the generator redesign package…|08: Independent design critique of the generator redesign package…]]
-- *and 1 index or audit notes*
+- *and 2 index or audit notes*

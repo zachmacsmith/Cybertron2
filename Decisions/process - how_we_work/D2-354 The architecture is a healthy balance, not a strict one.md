@@ -22,7 +22,6 @@ conversation (24 Nov: "I don't want to generalise into an architecture that is t
 
 ## Mentioned by
 - [[The world rules features, shared mechanisms, write ownership, and…|The world rules: features, shared mechanisms, write ownership, and…]]
-- [[Proposal the overhaul's build plan|Proposal: the overhaul's build plan]]
 - [[How the engine is built|How the engine is built]]
 - [[The world rules|The world rules]]
 - [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
@@ -30,4 +29,4 @@ conversation (24 Nov: "I don't want to generalise into an architecture that is t
 - [[Survey B making, taking and keeping (W-110, agent B)|Survey B: making, taking and keeping (W-110, agent B)]]
 - [[Survey C people and society against the patterns (W-110)|Survey C: people and society against the patterns (W-110)]]
 - [[Survey D senses and interface, against the patterns hypothesis…|Survey D: senses and interface, against the patterns hypothesis…]]
-- *and 1 index or audit notes*
+- *and 2 index or audit notes*

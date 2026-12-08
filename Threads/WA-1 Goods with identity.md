@@ -43,7 +43,6 @@ started
 - [[Society a thin part between the physical world and the minds, and…|Society: a thin part between the physical world and the minds, and…]]
 - [[Record-keeping to enforcement redesign from post-hoc auditability to…|Record-keeping to enforcement redesign: from post-hoc auditability to…]]
 - [[Goods with identity pieces in the kernel|Goods with identity: pieces in the kernel]]
-- [[Proposal the overhaul's build plan|Proposal: the overhaul's build plan]]
 - [[The kernel|The kernel]]
 - [[08 Independent design critique of the generator redesign package…|08: Independent design critique of the generator redesign package…]]
 - [[09 The integrator's answer to the critique (08)|09: The integrator's answer to the critique (08)]]

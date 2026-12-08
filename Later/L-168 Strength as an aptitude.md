@@ -23,5 +23,5 @@ Zach 23 Nov (B30): 'flag strength to be added alter.'
 ## Mentioned by
 - [[DA-14 The body and a person's needs are part of the architecture overhaul…|The body and a person's needs are part of the architecture overhaul… (DA-14)]]
 - [[QA-49 Who builds the body|Who builds the body (QA-49)]]
-- [[The kernel|The kernel]]
+- [[The world rules|The world rules]]
 - *and 3 index or audit notes*

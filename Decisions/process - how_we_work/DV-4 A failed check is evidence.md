@@ -29,7 +29,6 @@ conversation (8 Dec: "it needs more curiosity: if a check fails don't immediatel
 - [[OV-7 Write a process proposal against over-fitting|Write a process proposal against over-fitting (OV-7)]]
 - [[Record-keeping to enforcement redesign from post-hoc auditability to…|Record-keeping to enforcement redesign: from post-hoc auditability to…]]
 - [[Proposal failures as evidence, and building kept apart from judging…|Proposal: failures as evidence, and building kept apart from judging…]]
-- [[Proposal the overhaul's build plan|Proposal: the overhaul's build plan]]
 - [[Proposal a world as a built artefact what a world is, how it is…|Proposal: a world as a built artefact: what a world is, how it is…]]
 - [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
 - [[00 The frame for the design package (shared conventions)|00: The frame for the design package (shared conventions)]]
@@ -43,4 +42,4 @@ conversation (8 Dec: "it needs more curiosity: if a check fails don't immediatel
 - [[08 Independent design critique of the generator redesign package…|08: Independent design critique of the generator redesign package…]]
 - [[09 The integrator's answer to the critique (08)|09: The integrator's answer to the critique (08)]]
 - [[03 (Opus) failures that trace, or may trace, to how a world is…|03 (Opus): failures that trace, or may trace, to how a world is…]]
-- *and 2 index or audit notes*
+- *and 3 index or audit notes*

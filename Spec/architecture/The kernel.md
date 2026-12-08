@@ -22,7 +22,7 @@ grouped here by the proposed parts, which are not decided ([[QA-1 Whether the en
 - [[D4-35 Everything happens in a place|D4-35]] (written in spec/core/architecture.md): everything happens in a place.
 - [[D2-74 Some signs carry between nodes|D2-74]] (written in spec/environment/scheduler.md and visibility.md): some signs carry between places, as the sign's kind and the
   way's terrain allow; it amends [[D4-35 Everything happens in a place|D4-35]]. [[D2-72 Fires spread with the node's conditions, and between nodes|D2-72]]: a large fire spreads between places where the way carries it.
-- [[DA-14 The body and a person's needs are part of the architecture overhaul…|DA-14]]: The body and a person's needs are part of the architecture overhaul, built by arch (mechanism and contents): the body separated from the person as the mind is, its conditions written only by its own processes and read through felt lines to oneself, signs to others and full state to analyses; needs as a registry the body's conditions and the capacity tool read; 37.2's body threads (health, fatigue and illness [[W-87 Health, fatigue and illness|W-87]]; disease [[L-9 Disease (mortality, the sick, immunity, nursing, a healer)|L-9]]; rest days [[L-157 Rest days, with health, fatigue and illness|L-157]]; strength [[L-168 Strength as an aptitude|L-168]]) move to arch under [[WA-10 A person's needs as a registry|WA-10]]
+- [[DA-14 The body and a person's needs are part of the architecture overhaul…|DA-14]] (written in world_rules.md): the body and a person's needs are the overhaul's, built by arch.
 
 ## Mechanics
 

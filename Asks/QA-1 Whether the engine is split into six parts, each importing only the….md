@@ -30,11 +30,10 @@ updated: "2026-12-08"
 - [[The day one ordered list of phases, the act loop, and the player port|The day: one ordered list of phases, the act loop, and the player port]]
 - [[The kernel state, the chokepoint, goods, draws and the journal…|The kernel: state, the chokepoint, goods, draws and the journal…]]
 - [[The minds the experiment's instrument (signs, memory, the prompt…|The minds: the experiment's instrument (signs, memory, the prompt…]]
-- [[Proposal the overhaul's build plan|Proposal: the overhaul's build plan]]
 - [[Time within a day|Time within a day]]
 - [[The run harness|The run harness]]
 - [[The kernel|The kernel]]
 - [[Minds what a person sees and how they reply|Minds: what a person sees and how they reply]]
 - [[Society and the engine|Society and the engine]]
 - [[The world rules|The world rules]]
-- *and 1 index or audit notes*
+- *and 2 index or audit notes*

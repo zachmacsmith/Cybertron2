@@ -24,5 +24,4 @@ updated: "2026-12-08"
 ## Mentioned by
 - [[The day one ordered list of phases, the act loop, and the player port|The day: one ordered list of phases, the act loop, and the player port]]
 - [[The run harness, and the experiment as its own layer|The run harness, and the experiment as its own layer]]
-- [[Proposal the overhaul's build plan|Proposal: the overhaul's build plan]]
-- *and 1 index or audit notes*
+- *and 2 index or audit notes*

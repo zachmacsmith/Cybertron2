@@ -27,4 +27,4 @@ target.md §15 item 2 and §17 (the words agents read; the experiment, from the 
 - [[The run harness, and the experiment as its own layer|The run harness, and the experiment as its own layer]]
 - [[The minds the experiment's instrument (signs, memory, the prompt…|The minds: the experiment's instrument (signs, memory, the prompt…]]
 - [[The run harness|The run harness]]
-- *and 1 index or audit notes*
+- *and 2 index or audit notes*

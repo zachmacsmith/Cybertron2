@@ -27,7 +27,6 @@ conversation (8 Dec: "Go ahead with everything (8 Dec, answering [[QA-31 The old
 - [[QA-33 Whether simple crafts should start lower now every world learns by…|Whether simple crafts should start lower now every world learns by… (QA-33)]]
 - [[The run harness, and the experiment as its own layer|The run harness, and the experiment as its own layer]]
 - [[The minds the experiment's instrument (signs, memory, the prompt…|The minds: the experiment's instrument (signs, memory, the prompt…]]
-- [[Proposal the overhaul's build plan|Proposal: the overhaul's build plan]]
 - [[The run harness|The run harness]]
 - [[Minds what a person sees and how they reply|Minds: what a person sees and how they reply]]
 - *and 1 index or audit notes*

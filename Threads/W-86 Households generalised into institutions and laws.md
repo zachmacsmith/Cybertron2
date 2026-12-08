@@ -41,7 +41,6 @@ started
 - [[C-4 Letters and channels|Letters and channels (C-4)]]
 - [[Society a thin part between the physical world and the minds, and…|Society: a thin part between the physical world and the minds, and…]]
 - [[Goods with identity pieces in the kernel|Goods with identity: pieces in the kernel]]
-- [[Proposal the overhaul's build plan|Proposal: the overhaul's build plan]]
 - [[Rules as the grammar of norms claims, access and laws in the same…|Rules as the grammar of norms: claims, access and laws in the same…]]
 - [[Reacting within the day what wakes a person, and how a sudden moment…|Reacting within the day: what wakes a person, and how a sudden moment…]]
 - *and 2 index or audit notes*

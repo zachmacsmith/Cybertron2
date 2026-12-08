@@ -27,4 +27,4 @@ target.md §7 and contracts.md §5 (the 'nothing fails silently' invariant). Pro
 - [[The kernel state, the chokepoint, goods, draws and the journal…|The kernel: state, the chokepoint, goods, draws and the journal…]]
 - [[The run harness|The run harness]]
 - [[The kernel|The kernel]]
-- *and 1 index or audit notes*
+- *and 2 index or audit notes*

@@ -28,4 +28,4 @@ target.md §4 as revised by §15 item 6 (three plain registries first, the commo
 - [[The world rules features, shared mechanisms, write ownership, and…|The world rules: features, shared mechanisms, write ownership, and…]]
 - [[How the engine is built|How the engine is built]]
 - [[The world rules|The world rules]]
-- *and 1 index or audit notes*
+- *and 2 index or audit notes*

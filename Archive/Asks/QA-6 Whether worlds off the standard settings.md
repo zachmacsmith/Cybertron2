@@ -24,5 +24,4 @@ updated: "2026-12-08"
 
 
 ## Mentioned by
-- [[Proposal the overhaul's build plan|Proposal: the overhaul's build plan]]
-- *and 1 index or audit notes*
+- *and 2 index or audit notes*

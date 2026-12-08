@@ -29,6 +29,5 @@ conversation (8 Dec: "conversation (8 Dec: "yes do this. Please start the build"
 - [[OA-3 Make DA-4 enforceable|Make DA-4 enforceable (OA-3)]]
 - [[OA-5 Add cutting code to the build plan as a stated aim, not a line-count…|Add cutting code to the build plan as a stated aim, not a line-count… (OA-5)]]
 - [[OA-6 Trimming the codebase further|Trimming the codebase further (OA-6)]]
-- [[Proposal the overhaul's build plan|Proposal: the overhaul's build plan]]
 - [[How the engine is built|How the engine is built]]
-- *and 1 index or audit notes*
+- *and 2 index or audit notes*

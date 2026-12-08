@@ -9,7 +9,7 @@ updated: "2026-12-08"
 
 *active · arch · touched 8 Dec (today)*
 
-> **Next:** Order of the whole overhaul proposed in waves (docs/review/41_architecture/order.md; build plan History 8 Dec): Zach to read it; unblock wave 0 (who builds the act tour and property test), wave 2 ([[QA-12 Whether to record as a rule|QA-12]], [[QA-7 Whether each feature declares the state keys it writes and reads…|QA-7]], [[QA-38 Whether a person's mind is written and read only through one memory…|QA-38]]), wave 3 ([[QA-20 Whether time within a day goes into the target and its build order as…|QA-20]], [[QA-25 Whether the timeline is always on in one engine|QA-25]], [[QA-40 Whether goods with identity is built as proposed|QA-40]]); then rewrite the build plan from it ([[OA-7 Revise the overhaul's build plan|OA-7]])
+> **Next:** Consolidation pass ([[OA-12 Consolidate the architecture into one current text and one build plan|OA-12]], Zach 8 Dec: 'Do it'): architecture_overhaul.md one current text; overhaul_build_plan.md from the waves with acceptance per step; superseded documents pointed; the gating asks in a digest. Then (Zach, 8 Dec: 'after the consolidation compare it to the different phases we have gone through of suggesting things related to an architectural restructuring'): check the consolidated text against each earlier phase (engine_overhaul 7 Nov, feature_packages 16 Nov, target.md draft 1 and its later sections, the 8 Dec rewrite, the layered spine note, order.md) for anything dropped or contradicted
 
 ## What it is
 The overhaul's build plan: the design turned into phases of pull-request-sized steps, each with what it rests on (a decision or an open ask), structural or redesign under [[DR-1 Substitute, don't layer|DR-1]], acceptance written before the build, owner and estimate (Zach, 8 Dec: 'Can you turn the design into an actual build plan on its own branch')
@@ -28,7 +28,7 @@ started
 - under it: [[OA-7 Revise the overhaul's build plan|Revise the overhaul's build plan (OA-7)]] (open)
 - under it: [[OA-8 Write the architecture itself as spec records in specarchitecture|Write the architecture itself as spec records in spec/architecture/ (OA-8)]] (done)
 - under it: [[OA-11 Start wave 1 of the overhaul's order|Start wave 1 of the overhaul's order (OA-11)]] (open)
-- under it: [[OA-12 Consolidate the architecture into one current text and one build plan|Consolidate the architecture into one current text and one build plan (OA-12)]] (open)
+- under it: [[OA-12 Consolidate the architecture into one current text and one build plan|Consolidate the architecture into one current text and one build plan (OA-12)]] (closed)
 - under it: [[QA-35 Whether the architecture overhaul Zach opened on 24 Nov|Whether the architecture overhaul Zach opened on 24 Nov (QA-35)]] (closed)
 - under it: [[QA-45 Whether confinement to Here and Mind is enforced by a check rather…|Whether confinement to Here and Mind is enforced by a check rather… (QA-45)]] (open)
 - under it: [[QA-46 Whether some signs may reach another place by a physical channel|Whether some signs may reach another place by a physical channel (QA-46)]] (closed)
@@ -55,5 +55,4 @@ started
 - [[OA-8 Write the architecture itself as spec records in specarchitecture|Write the architecture itself as spec records in spec/architecture/ (OA-8)]]
 - [[OA-11 Start wave 1 of the overhaul's order|Start wave 1 of the overhaul's order (OA-11)]]
 - [[OA-12 Consolidate the architecture into one current text and one build plan|Consolidate the architecture into one current text and one build plan (OA-12)]]
-- [[Proposal the overhaul's build plan|Proposal: the overhaul's build plan]]
-- *and 1 index or audit notes*
+- *and 2 index or audit notes*
