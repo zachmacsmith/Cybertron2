@@ -192,6 +192,7 @@ unanswered is neither lost nor re-asked. Written by `python3 tools/records.py ne
 | OA-1 | **Build the migration's safety net now, as test code only: three or four bot-played journals stored as fixtures and replayed strictly on every change, prompt snapshots, and a check that a checkpoint plus its logged changes gives the next checkpoint (target.md §15)** | wait for Zach's go | 2026-12-10 | arch |
 | OA-2 | **Build the economy atlas as a reader (target.md §17): the built economy generated from the registries (the 13 Nov economy graph made to run again, reading process rows, its hand-written links marked as debt), joined to the Flint to Fab research web by an alias table, coloured built, decided, deferred or beyond the border; and a run's actual flows from its journal** | wait for Zach's go | 2026-12-10 | arch |
 | OA-3 | **Make DA-4 enforceable: the CI workflow for code (fast tier: lint, import rules, load check, schema test, counters) as a required check on main, a pass-through job for documents-only pull requests, and auto-merge when green; GitHub's branch protection and auto-merge settings need Zach or his go** | wait for Zach's go | 2026-12-10 | arch |
+| OA-4 | **Design goods with identity (pieces with fields, held in the same containers beside counts; transfer, take, spoiling and wear handling both) as the first kernel item of the architecture's build, written as a proposal for Zach's approval before any code (target.md §21, redesign 1)** | wait for Zach's go | | arch |
 
 ## Flagged for later (deferred)
 

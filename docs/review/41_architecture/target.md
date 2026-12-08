@@ -1354,6 +1354,84 @@ specialised for this codebase?" Mostly the former. Each piece, with the standard
 - **The records tool** (1,686 lines) is a specialised issue tracker. It is not this thread's to judge, and it works. But it is the
   same pattern: a custom build where a standard one exists, kept because the hooks fit the sessions.
 
+## 21. Everything explored, against the architecture as a whole (8 Dec)
+
+Zach: "all the things we have been discussing, how would they fit into the new architectural design as a whole? Would it support
+everything we have been exploring? Would there be some things that would require redesigns etc?" (DA-6, the same day: no
+abstracted societies run elsewhere, for now.)
+
+**The verdict.** The spine and the parts hold. Most of what was explored fits as features, rows, players and satellites, and
+some of it simplifies the design. Three things need redesign, and none was in the target before today:
+1. **goods with identity**, in the kernel;
+2. **claims and rights as truth**, split three ways;
+3. **the agreements ledger and its automatic settlement.**
+
+The society part, drawn in §18 before §18d, is now drawn too large.
+
+| What was explored | Where it lives | Verdict | What changes |
+|---|---|---|---|
+| generation as stages (DA-1) | build satellite | fits | its society stages seed habits, groups' shared beliefs and (later) documents |
+| analyses hold no physics (DA-2) | analysis satellite, pure rules | fits | none |
+| the economy atlas (§17, OA-2) | analysis satellite reading the registries | fits | `uses` as a row field; a compressed recipe shown at the depth a world uses |
+| contracts, coupling, information hiding, promotion (§19, §20, contracts.md) | everywhere: it is the architecture | fits | two additions (below) |
+| CI and branches (DA-3, DA-4) | process | fits | enforcement waits on OA-3 |
+| the society part (§18) | between the world rules and the minds | fits, smaller | it holds habit (the book) and a co-resident group's shared belief (§18d). Its ports fall from five (plus the key, §18b) to four: default sources, concern, home, life events. Settlement goes if agreements become speech and acts (redesign 3); the key goes if a barred door opens with a physical key (redesign 1) |
+| people enforce (DA-5) | none | fits, and simplifies | no restraint port; the import rule plus a property test |
+| laws as text, adopted into books (§18c, §18d) | text in the world; habits in the book | fits | the text needs documents (redesign 1); until then, lines on buildings and kept lines in memory |
+| compositions institutions define (QA-17) | state in the book | fits, with an addition | registries are static, checked at load; an agent-made definition is state, so the same row schema must also run when it is written |
+| memory moved toward minds (L-106) | the minds part, behind the memory interface (§19) | fits | each step changes the stimulus: the instrument's version per run, an arm against the null |
+| documents, seals, marks, provenance, keys (§18e) | world features with sign rows | **redesign 1** | see below |
+| gatherings as common knowledge (§18e) | the minds' noticing | fits | an event must carry who was present (witnesses are recorded today but not perceived: L-106) |
+| holding a person (§18e) | a world feature (conflict) | fits | a body state and its primitive; physical, not a rule, so within DA-5 |
+| signals at a distance (§18e) | world, with a sense | fits, with an addition | noticing is per place; a sign that crosses edges is a new reach, and D4-9 (information is carried) must allow it by name |
+| behaviour levels (§18f, QA-19) | the player port (§19) | fits exactly | model, smaller model, bot and person behind `answer(request) -> reply`; habits already run in the day |
+| compressed recipes (§18f, QA-19) | rows and packs | fits | one depth per world, by pack; never two depths of one good in a world |
+| coarse regions (§18f) | none | ruled out (DA-6) | none |
+| claims and rights as truth (§18d) | possession (world); custom (society); registers (documents) | **redesign 2** | see below |
+| agreements ledger, automatic settlement (L-106) | speech and acts; tallies and documents | **redesign 3** | see below |
+
+**Redesign 1: goods with identity (the kernel).**
+- **The gap:** a container holds `goods {item: qty}` and `wear {item: uses}` (world.py), so every good is a count. A document has
+  a text, an author and a date. A mark, a seal, provenance and a key each need one piece that differs from another of its kind.
+  `things.py` has things at a spot, but those are containers with a place, not pieces.
+- **The design:** a second form of good, pieces with fields, held in the same containers beside the counts. Transfer, take,
+  spoiling and wear in the kernel handle both forms.
+- **Why it is kernel work:** every feature's goods pass through it.
+- **What else it serves:** a particular sword, an heirloom, a tool with its own wear. It is the first item that touches the
+  kernel's primitives since the spine was set, so it goes early in the build: features built after it can use pieces from the
+  start.
+
+**Redesign 2: claims and rights as truth.**
+- **Today:** one global `claims` table, read as truth by `rights()`, `may_take()`, `can_enter()`, `holders()` and `claims_on()`.
+  These are about 90 call sites in 18 modules (counted 8 Dec).
+- **Split three ways:**
+  - **possession** is physical (who holds what, where);
+  - **custom** is a co-resident group's shared belief (society);
+  - **a registered claim** is a document (redesign 1).
+- **Risk:** the default draws and the meal are calibrated (D2-339), so the change is made behind replays and run first as a
+  world option.
+
+**Redesign 3: the agreements ledger.**
+- **Today:** the engine keeps every agreement, shows it each turn, and settles goods legs by itself (agreements.py).
+- **Under §18d:** agreements become events both parties saw, paid by deliberate acts, with tallies and documents as the reliable
+  record.
+- **Order:** this is L-106's own direction (37.2 with 37.4), first as a world option against the null.
+
+**Two additions to the contracts (contracts.md):**
+1. **The society-independence property test:** an act a person explicitly chooses has the same physical outcome whatever the
+   society's state.
+2. **Row schemas callable at runtime:** so a definition made by agents is checked as a designer's row is.
+
+**The order this implies:**
+- Redesign 1 comes first. Redesigns 2 and 3 use it: a registered claim, a tally and a key are all pieces.
+- All three are behaviour changes for live worlds, so they come after the stored replays (OA-1).
+- 2 and 3 are content owned by 37.2 and 37.4 (L-106, W-86). Redesign 1 is the architecture's, with the kernel's owner named on
+  the merge (DA-4).
+
+**What this section does not settle:** the society part's contents (QA-10, QA-18); what a law may decide (QA-16); the levels of
+behaviour and recipes (QA-19). The rewrite of this document as one current text (W-112's next step) takes §18b to §18f and this
+section as its society design.
+
 ## 9. Open questions for Zach
 
 1. **The shape (QA-1).** Is the target right: one registry form, three layers, the lifecycle with promotion at the second user, folders

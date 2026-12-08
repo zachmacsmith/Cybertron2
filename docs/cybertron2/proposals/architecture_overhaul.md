@@ -295,6 +295,18 @@ The whole engine; `feature_packages.md` (to be revised or replaced by this); `sp
   - **Granting:** whole-feature packs only.
   - **Limit:** a coarse level cannot originate institutions; emergence needs the fine level.
   - **Recorded:** ask QA-19, with no default.
+- **8 Dec (everything explored, against the architecture, target §21):** Zach ruled out abstracted societies running elsewhere,
+  for now (DA-6); the question of levels of behaviour and recipes is narrowed to that (QA-19).
+  - **The check:** every explored item placed in the architecture.
+  - **Simplifies:** people enforce (DA-5) and the thin society part (four ports, not five).
+  - **Fits with additions:** runtime definitions need row schemas callable at runtime; signals need a reach across edges;
+    gatherings need events to carry who was present.
+  - **Needs redesign:**
+    1. goods with identity, in the kernel (documents, marks, seals, keys, provenance; containers hold only counts);
+    2. claims and rights as truth (about 90 call sites in 18 modules);
+    3. the agreements ledger (L-106).
+
+    Redesign 1 comes first; offer OA-4.
 
 ## Sources
 
