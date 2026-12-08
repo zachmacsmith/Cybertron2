@@ -57,6 +57,9 @@
 - [[W-28 The Cybertron 2 website|The Cybertron 2 website (W-28)]] (waiting)
 - [[W-25 Keeping each world's full 150 m land with it|Keeping each world's full 150 m land with it (W-25)]] (waiting)
 - [[W-12 Forays trips out into the land and back, with what is found and told|Forays: trips out into the land and back, with what is found and told (W-12)]] (queued)
+- [[WB-2 The replay safety net|The replay safety net (WB-2)]] (active)
+- [[WB-1 Report-only CI for code|Report-only CI for code (WB-1)]] (active)
+- [[WR-1 Record-keeping to enforcement redesign|Record-keeping to enforcement redesign (WR-1)]] (active)
 
 ## Closed (82)
 - [[W-219 Fallowmere with each household head on Fable 5.2 and the rest on…|Fallowmere with each household head on Fable 5.2 and the rest on… (W-219)]]

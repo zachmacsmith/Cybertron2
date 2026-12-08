@@ -26,5 +26,6 @@ conversation (6 Dec: "Why can IDs clash at all? Can we not make it so that all I
 - [[WV-1 Every record id carries the code of the session that made it|Every record id carries the code of the session that made it (WV-1)]]
 - [[WV-2 The backward family-tree build bridged into world generation as an…|The backward family-tree build bridged into world generation as an… (WV-2)]]
 - [[OV-1 Test the backward people build on the environmental calibration set|Test the backward people build on the environmental calibration set (OV-1)]]
+- [[Record-keeping to enforcement redesign from post-hoc auditability to…|Record-keeping to enforcement redesign: from post-hoc auditability to…]]
 - [[Proposal world generation as one history, with pins met in the loop|Proposal: world generation as one history, with pins met in the loop]]
 - [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]

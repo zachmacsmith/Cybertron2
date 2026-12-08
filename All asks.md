@@ -75,7 +75,7 @@
 - [[Q-RR3 The human player's first interface|The human player's first interface (Q-RR3)]] (open)
 - [[Q-RR5 A replay test with shuffled completion order of model calls|A replay test with shuffled completion order of model calls (Q-RR5)]] (open)
 
-## Closed (100)
+## Closed (104)
 - [[Q-247 Opus heads and Haiku households in Fallowmere andor the Scattering|Opus heads and Haiku households in Fallowmere and/or the Scattering (Q-247)]]
 - [[Q-245 Whether to fix take's matching|Whether to fix take's matching (Q-245)]]
 - [[Q-237 Whether a child raised in the other people's household is played by…|Whether a child raised in the other people's household is played by… (Q-237)]]
@@ -166,10 +166,14 @@
 - [[Q-6 (Closed 2 Nov|(Closed 2 Nov (Q-6)]]
 - [[Q-5 (Closed 2 Nov|(Closed 2 Nov (Q-5)]]
 - [[Q-4 (Closed 2 Nov|(Closed 2 Nov (Q-4)]]
+- [[QR-4 Whether to convert hygiene.py into a diff-only CI ratchet|Whether to convert hygiene.py into a diff-only CI ratchet (QR-4)]]
 - [[Q-3 (Closed 2 Nov|(Closed 2 Nov (Q-3)]]
+- [[QR-3 Whether to finish the bot-rendered views rule|Whether to finish the bot-rendered views rule (QR-3)]]
 - [[Q-2 (Deferred 2 Nov, D4-97|(Deferred 2 Nov, D4-97 (Q-2)]]
+- [[QR-2 Whether to enforce anti-overfitting mechanically in commit-check and…|Whether to enforce anti-overfitting mechanically in commit-check and… (QR-2)]]
 - [[QV-2 What share of a backward-built population should be elders|What share of a backward-built population should be elders (QV-2)]]
 - [[Q-1 (Closed 2 Nov|(Closed 2 Nov (Q-1)]]
+- [[QR-1 Whether to adopt the unified three-layer enforcement architecture|Whether to adopt the unified three-layer enforcement architecture (QR-1)]]
 - [[QV-1 Whether a craft a spouse brings from their birth house, with no…|Whether a craft a spouse brings from their birth house, with no… (QV-1)]]
 - [[Q-K1 Kept for good|Kept for good (Q-K1)]]
 - [[Q-K2 Kept for good for weak models on D4-28's queue (Haiku)|Kept for good for weak models on D4-28's queue (Haiku) (Q-K2)]]

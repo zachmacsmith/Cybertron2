@@ -25,6 +25,7 @@ conversation (23 Nov: "The graded line is the point I want the same wording for 
 - [[D5-7 The monoculture worlds' graded goal line scores the whole world's…|The monoculture worlds' graded goal line scores the whole world's… (D5-7)]]
 - [[Q-212 The monoculture worlds' aim|The monoculture worlds' aim (Q-212)]]
 - [[L-203 When W-111's gate-at-run|When W-111's gate-at-run (L-203)]]
+- [[Record-keeping to enforcement redesign from post-hoc auditability to…|Record-keeping to enforcement redesign: from post-hoc auditability to…]]
 - [[Five monoculture worlds for 200-day runs|Five monoculture worlds for 200-day runs]]
 - [[Monocultural benchmark worlds small founders, large land, long runs|Monocultural benchmark worlds: small founders, large land, long runs]]
 - [[Aims|Aims]]

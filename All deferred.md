@@ -158,6 +158,7 @@
 - [[L-4 Wind direction|Wind direction (L-4)]] (open)
 - [[L-2 Scavengers, with wild animals that attack herds and hunters and are…|Scavengers, with wild animals that attack herds and hunters and are… (L-2)]] (open)
 - [[L-1 Signs of slow change on long journeys|Signs of slow change on long journeys (L-1)]] (open)
+- [[LB-1 Eelmouth's weir writes three building fields the declared world shape…|Eelmouth's weir writes three building fields the declared world shape… (LB-1)]] (open)
 
 ## Closed (9)
 - [[L-203 When W-111's gate-at-run|When W-111's gate-at-run (L-203)]]

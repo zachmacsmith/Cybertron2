@@ -40,6 +40,7 @@ the hand-kept tables as the store
 - [[C-7 (Closed 2 Nov|(Closed 2 Nov (C-7)]]
 - [[C-8 (Closed 2 Nov|(Closed 2 Nov (C-8)]]
 - [[C-9 (Closed 2 Nov|(Closed 2 Nov (C-9)]]
+- [[Record-keeping to enforcement redesign from post-hoc auditability to…|Record-keeping to enforcement redesign: from post-hoc auditability to…]]
 - [[Records and workflow how the documents, the scripts and git carry…|Records and workflow: how the documents, the scripts and git carry…]]
 - [[Thread tracking a registry, hooks, checks and a commit schema|Thread tracking: a registry, hooks, checks and a commit schema]]
 - [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]

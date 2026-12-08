@@ -1,0 +1,43 @@
+---
+id: WR-1
+kind: thread
+state: active
+updated: "2026-12-08"
+---
+
+# Record-keeping to enforcement redesign (WR-1)
+
+*active · critic · touched 8 Dec (today)*
+
+> **Next:** Zach to review enforcement_redesign.md and its four open questions ([[QR-1 Whether to adopt the unified three-layer enforcement architecture|QR-1]] to [[QR-4 Whether to convert hygiene.py into a diff-only CI ratchet|QR-4]]); arch (WA-6) and c2viz (WV-5) to parent their process threads under [[WR-1 Record-keeping to enforcement redesign|WR-1]] when merging; a builder session implements PRs 1 to 4 once approved
+
+## What it is
+Opened by critic at Zach's ask (8 Dec 2026) as the umbrella thread for the shift from post-hoc recordkeeping to in-the-moment mechanical enforcement. Folds the records system ([[W-65 The records system|W-65]]) on main, and coordinates folding Checks and CI (WA-6 on arch's branch) and the anti-overfitting practices (WV-5 / proposals/failures_as_evidence.md on c2viz's branch) once those branches land. Design only in this session; no build code written here.
+
+## Done so far, and what is left
+design drafted 8 Dec 2026 (proposal + full builder specification in docs/review/42_enforcement/design.md) from a forensic audit of hooks, GitHub Actions, hygiene trends, and active branches; [[W-65 The records system|W-65]] folded under [[WR-1 Record-keeping to enforcement redesign|WR-1]]; WA-6 and WV-5 named for folding on merge
+
+## Where
+- `docs/cybertron2/proposals/enforcement_redesign.md`
+- `docs/review/42_enforcement/design.md`
+
+
+## Linked
+- under it: [[QR-1 Whether to adopt the unified three-layer enforcement architecture|Whether to adopt the unified three-layer enforcement architecture (QR-1)]] (closed)
+- under it: [[QR-2 Whether to enforce anti-overfitting mechanically in commit-check and…|Whether to enforce anti-overfitting mechanically in commit-check and… (QR-2)]] (closed)
+- under it: [[QR-3 Whether to finish the bot-rendered views rule|Whether to finish the bot-rendered views rule (QR-3)]] (closed)
+- under it: [[QR-4 Whether to convert hygiene.py into a diff-only CI ratchet|Whether to convert hygiene.py into a diff-only CI ratchet (QR-4)]] (closed)
+- under it: [[W-65 The records system|The records system (W-65)]] (active)
+- under it: [[WB-1 Report-only CI for code|Report-only CI for code (WB-1)]] (active)
+- under it: [[WB-2 The replay safety net|The replay safety net (WB-2)]] (active)
+
+
+## Mentioned by
+- [[QR-1 Whether to adopt the unified three-layer enforcement architecture|Whether to adopt the unified three-layer enforcement architecture (QR-1)]]
+- [[QR-2 Whether to enforce anti-overfitting mechanically in commit-check and…|Whether to enforce anti-overfitting mechanically in commit-check and… (QR-2)]]
+- [[QR-3 Whether to finish the bot-rendered views rule|Whether to finish the bot-rendered views rule (QR-3)]]
+- [[QR-4 Whether to convert hygiene.py into a diff-only CI ratchet|Whether to convert hygiene.py into a diff-only CI ratchet (QR-4)]]
+- [[W-65 The records system|The records system (W-65)]]
+- [[WB-1 Report-only CI for code|Report-only CI for code (WB-1)]]
+- [[WB-2 The replay safety net|The replay safety net (WB-2)]]
+- [[Record-keeping to enforcement redesign from post-hoc auditability to…|Record-keeping to enforcement redesign: from post-hoc auditability to…]]

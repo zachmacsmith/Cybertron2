@@ -23,4 +23,5 @@ conversation (3 Dec: "can we change the wording of 'kept for good' to something 
 ## Mentioned by
 - [[Q-248 The memory spec|The memory spec (Q-248)]]
 - [[Q-249 Whether to add one sentence to the long-term memories request saying…|Whether to add one sentence to the long-term memories request saying… (Q-249)]]
+- [[Record-keeping to enforcement redesign from post-hoc auditability to…|Record-keeping to enforcement redesign: from post-hoc auditability to…]]
 - [[The kept lines shown as Your long-term memories|The kept lines shown as "Your long-term memories"]]

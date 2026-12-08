@@ -2,7 +2,7 @@
 id: W-65
 kind: thread
 state: active
-updated: "2026-11-20"
+updated: "2026-12-08"
 ---
 
 # The records system (W-65)
@@ -29,6 +29,7 @@ built and on main 20 Nov (d2b130c to fdd1edb): tools/records.py and records_hook
 
 
 ## Linked
+- parent: [[WR-1 Record-keeping to enforcement redesign|Record-keeping to enforcement redesign (WR-1)]]
 - under it: [[D2-240 The Obsidian vault is a local folder Zach opens whenever he likes…|The Obsidian vault is a local folder Zach opens whenever he likes… (D2-240)]] (live)
 - under it: [[D2-253 Zach's decisions about the process and its mechanisms are kept…|Zach's decisions about the process and its mechanisms are kept… (D2-253)]] (live)
 - under it: [[D2-254 Everything shown to Zach names each question, proposal, thread or…|Everything shown to Zach names each question, proposal, thread or… (D2-254)]] (live)
@@ -49,9 +50,12 @@ built and on main 20 Nov (d2b130c to fdd1edb): tools/records.py and records_hook
 - [[DR-2 Shared records and decisions live on main, never stranded on feature…|Shared records and decisions live on main, never stranded on feature… (DR-2)]]
 - [[Q-65 Delete the 16 empty branches|Delete the 16 empty branches (Q-65)]]
 - [[Q-67 Confirm three rules the sessions follow without your own words behind…|Confirm three rules the sessions follow without your own words behind… (Q-67)]]
+- [[QR-1 Whether to adopt the unified three-layer enforcement architecture|Whether to adopt the unified three-layer enforcement architecture (QR-1)]]
 - [[W-3 Records restructure|Records restructure (W-3)]]
+- [[WR-1 Record-keeping to enforcement redesign|Record-keeping to enforcement redesign (WR-1)]]
 - [[L-129 A wiki of the world's rules, generated from the development process…|A wiki of the world's rules, generated from the development process… (L-129)]]
 - [[O-1 A first wiki generated from the spec as it stands, as a private page…|A first wiki generated from the spec as it stands, as a private page… (O-1)]]
+- [[Record-keeping to enforcement redesign from post-hoc auditability to…|Record-keeping to enforcement redesign: from post-hoc auditability to…]]
 - [[Records and workflow how the documents, the scripts and git carry…|Records and workflow: how the documents, the scripts and git carry…]]
 - [[Thread tracking a registry, hooks, checks and a commit schema|Thread tracking: a registry, hooks, checks and a commit schema]]
 - *and 2 index or audit notes*

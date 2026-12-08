@@ -32,7 +32,7 @@
 - [[L-3 (Closed 2 Nov|(Closed 2 Nov (L-3)]]: closed by agent
 - [[O-2 Make the eleven bulk processes take up to their batch|Make the eleven bulk processes take up to their batch (O-2)]]: closed by agent
 
-## Active threads (19)
+## Active threads (22)
 
 **37.2**
 - [[W-29 Writing up the 10 Nov wild-region live run|Writing up the 10 Nov wild-region live run (W-29)]]  
@@ -75,6 +75,16 @@
   next: Fallowmere rebuilt 27 Nov with D5-8 to D5-10 (runs on every river stretch, eight people's seeded crafts, salt…
 - [[W-204 200-day monoculture runs on Fallowmere and the Scattering, the five…|200-day monoculture runs on Fallowmere and the Scattering, the five… (W-204)]]  
   next: 28 Nov: Fallowmere m1b stopped at day 60 and published; the Scattering all-models chart drawn 29 Nov…
+
+**builder**
+- [[WB-1 Report-only CI for code|Report-only CI for code (WB-1)]]  
+  next: pull request to main for the code (ci.yml, nightly.yml, records-automerge.yml, arch_checks.py, the evening…
+- [[WB-2 The replay safety net|The replay safety net (WB-2)]]  
+  next: arch's reference runs (WA-8) are the one harness; when they reach main, confirm CI runs their check; offer of…
+
+**critic**
+- [[WR-1 Record-keeping to enforcement redesign|Record-keeping to enforcement redesign (WR-1)]]  
+  next: Zach to review enforcement_redesign.md and its four open questions (QR-1 to QR-4); arch (WA-6) and c2viz…
 
 **stable**
 - [[W-111 Priority thread a|Priority thread a (W-111)]]  

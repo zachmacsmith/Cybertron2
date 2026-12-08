@@ -40,4 +40,5 @@ started
 - [[L-191 The shallows' richness|The shallows' richness (L-191)]]
 - [[L-192 Fishing at a home feeds little|Fishing at a home feeds little (L-192)]]
 - [[The engine's architecture overhauled general mechanisms over typed…|The engine's architecture overhauled: general mechanisms over typed…]]
+- [[Record-keeping to enforcement redesign from post-hoc auditability to…|Record-keeping to enforcement redesign: from post-hoc auditability to…]]
 - [[A stable engine for comparative runs everything built so far tidied…|A stable engine for comparative runs: everything built so far tidied…]]
