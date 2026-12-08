@@ -1603,7 +1603,8 @@ starts, a mean of $0.037.
 
 **The architecture's part (a shape, not a build).** Reacting within the day has three tiers, cheapest first:
 1. **Standing orders react at once, with no call.** The schema already carries some: `on trouble`, `meeting`, children's standing
-   order, and the book's `seen` conditions (§18b). With §22's timeline they fire at the hour of the sign, not at evening.
+   order, and the book's `seen` conditions (§18b). Today a `do` rule acts only with units left over, and `seen` reads four fixed
+   signs, so none of them interrupts a plan. With §22's timeline they would fire at the hour of the sign, not at evening (§23b).
 2. **A wake only for what the standing orders do not cover,** gated by how much is at stake. This generalises the urgent call's
    thresholds (data.py, `call`: death, loss, minor; D2-105), with a cap per person per day.
 3. **The wake continues the conversation,** in the same schema. It shows what was sensed, where the person is in their day, and
@@ -1617,6 +1618,116 @@ of that seam, not a seam of its own. Two levers could cut the reply's share, nei
 
 Open for Zach: whether reacting within the day goes into the target as the third use of the time seam, with standing orders first
 and wakes gated and capped, which reopens the rare urgent call of D2-80 (QA-22).
+
+### 23b. What wakes a person, how a sudden moment is decided, and four cases (exploration, 8 Dec; nothing decided)
+
+Zach: "But this would make more sense with the timing generalized more, yes? And we would also have to decide the generalized sort
+of triggers for someone to wake up. Do they decide it themselves? They can decide to wake on specific things? Or just special
+things like the sudden events? And how does acting and making decisions work in a sudden time like this? Do they just make
+decisions in the same way, or do certain situations afford different situations etc.? How do we make this generalized enough in a
+way that works? How would this work in different scenarios, like if they get attacked, or want to meet with someone, or look out
+for something, or make decisions on a hunt, etc.?"
+
+**Yes, the timeline comes first** (§22, QA-20). Without times in the day there is no "while", no "who was near then", and no rest
+of the day to replan.
+
+**The general form already exists: the fuse registry** (fuse.py; conflict/fuse_events.md, 37.4's). Each kind of event is a data
+row and three registered functions:
+- the row gives its sense, who can detect it and with what chance, the fuse (how many acts the woken get), the choices, and what
+  happens with no call;
+- `SOURCES` says which events happen, `DETECT` who notices them, `CHOICES` what each answer does.
+
+Answers set in advance already settle most cases without a call:
+- travel's `on trouble` and `meeting` (stop or pass by);
+- `guard`;
+- the standing fallback;
+- the book's `do` rules. These act only with units left over, and `seen` reads four fixed signs, so they do not interrupt a plan
+  today.
+
+Travel decides itself most of the time; a call comes only above thresholds (D2-105; data.py `call`: death, loss, minor).
+
+The registry has three limits:
+- it runs only at night and on the road;
+- its kinds come only from the engine;
+- it allows one call a night (D2-80).
+
+**1. What may wake someone: three sources and one gate.**
+- **The world:** events of the engine's kinds, such as a raid, fire, a beast in the fold, a stranger arriving, or a meeting on the
+  road.
+- **Appointments the person made:** a meeting at an hour, or being at the ford at midday. These are scheduled turns for whoever is
+  there, not interruptions.
+- **Watches the person set:** "if the trader comes", "if the cows break out". A watch may name only a sign the person could sense
+  where they will be (the senses guide's vocabulary). It is capped at a few, and it costs: a lookout by day spends units (`guard`,
+  D2-320), and a watch kept while working detects at a lower chance.
+- **The gate:** a call comes only if the sign is detected, and either the stakes pass the floor (death or loss, as D2-105) or it
+  matches the person's own watch, and no answer set in advance covers it. Otherwise that answer, or the default, acts, and the
+  person hears of it in the evening.
+- **Who decides:** both, in layers. The engine sets the floor; the person sets everything above it. Choosing what to attend to is a
+  real choice, so watches belong to the person.
+- **Unmeasured:** no published run has the rules grammar (built 23 Nov; the latest export is 20 Nov), so it is not known whether
+  models write conditions at all. In water_runs_models_r1, the road's answers in advance were set in 15 of about 2,100 day
+  replies. Note-writing proved a model trait (38_memory_use.md); watches may measure the model, not the world. So the defaults must
+  work when nobody writes a watch, and a run must measure it before watches carry weight.
+
+**2. How a sudden moment is decided: the same way, in a different situation.**
+- **The decision is the same:** the same mind, the same conversation and the same schema (D2-84).
+- **The situation differs in three things, all data on the event's row:**
+  - **what is sensed:** signs, not the truth ("a crash at the fold", not "wolves");
+  - **the time to respond:** the acts that fit before it settles (the fuse; by day, in units or parts of one);
+  - **what is afforded:** the event's choices, and the ordinary verbs that fit the place and the time left (the row's `also`).
+- **The message also says where the person is in their day:** the units spent and left, what they hold, and who is near.
+- **Afterwards,** the rest of the day continues as planned, or is replanned from the units left.
+- **So situations afford different acts, but as data on the event's row, not as a different way of deciding.** That is what keeps
+  it general.
+- **Interruption.** By night the day's work is done; by day a wake lands inside a plan. The grain is the unit (2 hours), which acts
+  already count:
+  - the act in progress finishes its unit, or stops with the units spent kept;
+  - whether its product divides pro rata is a question per verb.
+- **Talk inside a wake** happens only if the time allows. The `alarm` choice is itself an event that others can detect.
+- **Two people woken by one event share one wave** (D2-82), a rule flagged as provisional (Q-19, L-6).
+
+**3. Four cases.**
+
+| | Attacked by day | A meeting | Looking out for something | On a hunt |
+|---|---|---|---|---|
+| Source | the world: a raid | an appointment (`meet` with a time and a place; today a meeting is called for the start of tomorrow) | the person's watch, or a lookout | the hunt's own encounters (wild.py: a search over time, each encounter at its own time) |
+| Who notices | those near at that hour, by sight or sound; a watcher more surely | those who come | the watcher; a lookout more surely than someone working | the hunters still out at that time |
+| Time to respond | short: the fuse, set by the building or the open | the meeting's length (talk waves; the road's meeting has 3) | depends on what is seen | the encounter |
+| Answered without a call by | `guard`; a household rule ("defend the fold") | none: a meeting is a call by nature, but only for those there | a `do` rule with `seen` ("when the run is seen, fish") | the choices made at the start: what to look for, how far, and (new) "follow a wounded beast", "turn back at dusk", like travel's `on trouble` |
+| A call when | detected, and the stakes pass the floor | always, for those there | the watch matches and no rule covers it | a dangerous beast (D2-193) or another party: above the floor |
+| The menu | defend, flee, hand over, alarm; move, take | tell, say, offers; then back to the plan | the plan's verbs, and what the sign makes possible | press on, give way, share, call others |
+
+The hunt shows the hard part. Its encounters already fall at times, and each is settled by rule. A decision inside it needs the
+hunt to pause, keep its state across a call and resume. That is new code, and hunts are 37.2's.
+
+**4. How to make it general: five pieces.**
+1. **One registry of situations,** the fuse registry made general. Each row gives the sense, who detects, the time to respond, the
+   choices and the default. Its sources are world events, appointments, watches, and stages inside long acts (a hunt's
+   encounters, a road's stretches).
+2. **Events on the timeline** (§22), so detection reads who was near at the time.
+3. **One gate:** detected; above the floor or matching the person's own watch; no answer set in advance covers it.
+4. **One decision form:** a continuation in the one schema. The menu goes in the message, from choices the schema already holds:
+   an event's choice names join the schema's list for everyone, as fuse choices do now (prompt.py, the actions' `do` list).
+5. **A resumable act:** an act can stop at a unit boundary or an encounter, wait for a call, and then resume or end.
+
+Pieces 1 to 4 generalise code that exists. Piece 5 is new, and the hardest.
+
+**Cost** (water_runs_models_r1, list prices): the evening meeting's calls cost a median of $0.096 (30 calls); the road's urgent
+calls $0.024 (3). Whether people are woken stays rare is set by the gate and a cap per person-day.
+
+**Recommended order:**
+1. the timeline (QA-20);
+2. events at times, with detection by who was near;
+3. the gate, with answers set in advance and no wakes yet;
+4. a dry run that counts the wakes the gate would have given, with no model call, so the cost is known before it is spent;
+5. then wakes.
+
+Fuse events are 37.4's; hunts and timed acts are 37.2's (W-94, L-158, L-166). This section gives the seam and leaves the features
+to them.
+
+Open for Zach: whether reacting within the day is designed this way: the fuse registry made general (world events, appointments,
+the person's own capped watches, stages inside long acts), one gate, one decision form, built after the timeline, with a dry run
+before any wake (QA-23).
 
 ## 9. Open questions for Zach
 

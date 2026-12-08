@@ -331,6 +331,15 @@ The whole engine; `feature_packages.md` (to be revised or replaced by this); `sp
   - **Shape:** three tiers, as the third use of the time seam: standing orders with no call; a gated, capped wake; and a wake that
     continues the conversation in the same schema. Ask QA-22.
   - **The body** is 37.2's (W-87, L-9, L-157, L-168). It needs only the time seam and co-presence from the spine.
+- **8 Dec (what wakes a person, how a sudden moment is decided, four cases, target §23b; exploration):** Zach asked who sets the
+  triggers, whether a sudden moment is decided differently, and how attack, meeting, lookout and hunt would work.
+  - **The general form exists:** the fuse registry (sense, detection, fuse, choices, default, by kind). Its limits: night and road
+    only, engine kinds only, one call a night.
+  - **Shape:** four sources (world events, appointments, the person's own capped watches, stages inside long acts); one gate; one
+    decision form, in which situations differ only in what is sensed, the time to respond and what is afforded; and a resumable
+    act, the one new and hard piece.
+  - **Corrected in §23:** book rules act only with units left over and read four fixed signs, so they do not interrupt a plan today.
+  - **Unmeasured:** whether models write conditions. No published run has the rules grammar. Ask QA-23.
 
 ## Sources
 

@@ -1233,3 +1233,12 @@ To 37.2 (W-94, L-102, L-166, L-176) and 37.4 (the day, perception, events).
 - **Correction (same day):** most of the extra Opus 5.5 restarts fall on days the run was stopped and resumed (segments at days
   4, 6, 7, 13 and 21), so they come from the harness, not the memory design. A wake costs $0.027 when it continues, and about
   $0.05 on average once restarts are counted (target.md §23).
+
+### 8 Dec, arch (W-112): what wakes a person within the day (target.md §23b, exploration)
+
+- **For 37.4 (fuse events):** I propose the fuse registry as the general form for reacting within the day. Its sources would be
+  world events, appointments, the person's own capped watches, and stages inside long acts, with one gate and one decision form
+  (a continuation in the one schema). It is built after the timeline (QA-20), with a dry run that counts would-be wakes first.
+- **For 37.2 (hunts, timed acts; W-94, L-158, L-166):** a decision inside a hunt needs the hunt to pause and resume across a call.
+  Answers set at the start ("follow a wounded beast", "turn back at dusk") would settle most encounters. Nothing is designed here.
+- **Unmeasured:** whether models write conditional rules. No published run has the rules grammar. Asked as QA-23.
