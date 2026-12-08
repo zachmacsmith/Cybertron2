@@ -558,6 +558,12 @@ def on_death(w, person) -> None:
             for x in heirs:
                 w._claim(thing, x, c["rights"], "inherited", by=person)
         c["until"] = w.d - 1
+    if hh and not [m for m in w.members(hh) if m != person]:                 # the household's last: what it held is no one's now, and
+        for c in w.s["claims"].values():                                       # the first claim after succeeds (D5-20)
+            if c["claimant"] == hh and (c.get("until") is None or c["until"] >= w.d):
+                c["until"] = w.d - 1
+                if tuple(c["thing"])[0] == "parcel":
+                    fields.add(tuple(c["thing"])[1])
     from cybertron2.engine import farm as FM
     for pid in sorted(fields):
         FM.sync(w, pid, carry=True)                                             # the soil and the standing crop go with the plots
