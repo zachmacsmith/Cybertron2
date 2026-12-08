@@ -9,7 +9,7 @@ updated: "2026-12-08"
 
 *queued · builder · touched 8 Dec (today)*
 
-> **Next:** pull request 12 green (CI 6.5 min, behaviour unchanged); Zach merges it on GitHub (rebase), the merge from this session was refused by its permission check; then the workflow check pull request (records scope read from main's copy), then land tried for real
+> **Next:** Zach merges pull request 13 (the workflow check: records scope from main's copy; green, left for review by the auto-merge as it should be); this record itself is the live land test
 
 ## What it is
 records land: record commits on a code branch reach main by a records-only pull request that merges itself (default 1, [[DR-2 Shared records and decisions live on main, never stranded on feature…|DR-2]] (2)); records commit --land
