@@ -469,3 +469,4 @@ Newest first. Ideas decided or rejected in conversation before 23 Oct are backfi
 | 28 Nov | a rule's floor holds even when its people starve; the hungry meal line names the rule | accepted: D6-1 (retrospective to ecc4efde) | [stable_engine_for_runs.md](stable_engine_for_runs.md) |
 | 6 Dec | world generation as a pipeline of stages; analyses hold no physics of their own | accepted in part: DA-1, DA-2 | [architecture_overhaul.md](architecture_overhaul.md) |
 | 7 Dec | people enforce: no institution's rule makes the engine refuse an act | accepted in part: DA-5 | [architecture_overhaul.md](architecture_overhaul.md) |
+| 8 Dec | no abstracted societies run elsewhere in a world, for now | accepted in part: DA-6 | [architecture_overhaul.md](architecture_overhaul.md) |
