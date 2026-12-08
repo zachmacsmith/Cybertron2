@@ -24,7 +24,7 @@ from `records status`; commits from `records commit` (typed subjects and trailer
 
 **Ids carry their session** (DV-1, Zach 6 Dec: "Make that a rule that everyone knows"): every new record id is its kind letter,
 the code of the session that made it, and a number: `W2-4` (37.2), `Q4-12` (37.4), `OV-1` (c2viz), `D2-n` as decisions always
-were. Codes: 37.1 `1`, 37.2 `2`, 37.4 `4`, c2viz `V`, site `E`, stable `S`, lead `Z`, critic `R`; a new session gets one in `tools/records.py`
+were. Codes: 37.1 `1`, 37.2 `2`, 37.4 `4`, c2viz `V`, site `E`, stable `S`, lead `Z`, critic `R` (designer and critic for Claude designs and builds); a new session gets one in `tools/records.py`
 (`SESSIONS`) before it records anything. Each session numbers only its own series, so ids never clash, whatever branch each is on.
 Ids made before 6 Dec keep their bare form (`W-107`). `records new` and `records decide` do this; never write an id by hand.
 
