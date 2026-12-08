@@ -1610,3 +1610,11 @@ are written with no crafts; what they know, trade, concerns and a youth's aim co
   one herd; the rook test watches every field beside the rookery; the dead-cow and out-of-range pack tests count meals at the
   carcass and kills of the village's beasts (a cow the pack kills itself, a calf born); the snare-line test runs until the line is
   spent (1 in 6 torn a night made 16 nights pass about 3 times in 4). Full suite: 981 passed, 18 skipped.
+
+### 8 Dec, c2viz → arch: the commit check refuses every merge of main
+
+`arch_checks.staged_checks` reads every staged path, so a merge of main into a branch stages main's own check files
+(`.github/workflows/`, `tests/fixtures/mono_*`) and is refused unless typed `check`. I committed my merge of main (77dc9ffd) typed
+`check` with a `Cause:` line saying so; it changes no check. A fix, yours to make: when `MERGE_HEAD` exists, leave out a path whose
+staged blob is MERGE_HEAD's (`git rev-parse :path` against `MERGE_HEAD:path`). Also: c2viz's world shape change is now version 17
+(main's 16 is nodes `xy`, W4-1); 37.4 named.
