@@ -20,6 +20,5 @@ Zach, 8 Dec: 'Why are we writing layers as yaml? Did we agree that?' Not agreed:
 
 
 ## Mentioned by
-- [[WV-8 The lean generator rebuild, built|The lean generator rebuild, built (WV-8)]]
 - [[Proposal a world as a built artefact what a world is, how it is…|Proposal: a world as a built artefact: what a world is, how it is…]]
 - [[07 The build plan (short)|07: The build plan (short)]]

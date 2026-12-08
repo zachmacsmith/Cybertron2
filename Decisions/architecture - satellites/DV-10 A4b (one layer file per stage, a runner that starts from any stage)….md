@@ -21,7 +21,6 @@ conversation (8 Dec: "Why can't we make one capacity module, but it should alrea
 
 
 ## Mentioned by
-- [[WV-8 The lean generator rebuild, built|The lean generator rebuild, built (WV-8)]]
 - [[The satellites builders, analyses, players and readers outside the…|The satellites: builders, analyses, players and readers outside the…]]
 - [[Proposal a world as a built artefact what a world is, how it is…|Proposal: a world as a built artefact: what a world is, how it is…]]
 - [[The systems around the engine|The systems around the engine]]

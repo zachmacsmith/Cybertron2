@@ -1,0 +1,26 @@
+---
+id: DV-11
+kind: decision
+state: live
+updated: "2026-12-08"
+---
+
+# A4 is the capacity interface only (DV-11)
+
+*live · 8 Dec · spec: [[world - generation|world/generation]]*
+
+## The rule
+**A4 is the capacity interface only: the generator asks capacity through one module (capacity/interface.py) and nothing else; what stands behind it stays as it is until capacity is built properly. The engine's needs, with heat as one need among them, are built by Zach with arch; capacity and the generator only read them. Which level the generator sizes against waits for that build.**
+
+## Where it came from
+conversation (8 Dec: "Zach, 8 Dec: 'are you writing needs? I didn't tell you to write it I will build it with the arch agent I was just referencing it as what the generator will draw from, which is why I just asked for the interface now because the capacity can't really be built properly now?'")
+
+
+## Linked
+- parent: [[WV-8 The lean generator rebuild, built|The lean generator rebuild, built (WV-8)]]
+
+
+## Mentioned by
+- [[WV-8 The lean generator rebuild, built|The lean generator rebuild, built (WV-8)]]
+- [[Generating a landscape|Generating a landscape]]
+- [[07 The build plan (short)|07: The build plan (short)]]

@@ -9,7 +9,7 @@ updated: "2026-12-08"
 
 *active · c2viz · touched 8 Dec (today)*
 
-> **Next:** Code PR #25 open (B1-B4, A1-A3b, A4b with layers as JSON, [[OV-18 Write the stage layers as JSON, as planned, not YAML|OV-18]]; c2viz map), main merged in 8 Dec (phase 1.5), merges once Zach has looked ([[DA-12 The overhaul's code reaches main one step at a time|DA-12]]). Then A4: one capacity module behind an interface, needs as one system ([[DV-10 A4b (one layer file per stage, a runner that starts from any stage)…|DV-10]], [[OV-17 Design the one capacity model to grow with the engine|OV-17]])
+> **Next:** A4 built as the capacity interface only ([[DV-11 A4 is the capacity interface only|DV-11]]), on PR #25's branch; PR #25 waits on Zach's look ([[DA-12 The overhaul's code reaches main one step at a time|DA-12]]). Then A5 (the engine reads the built world), after the package cut is agreed with arch
 
 ## What it is
 The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): determinism, the built world as a directory with its creation record and attempts log, the validated statement, then forward stages
@@ -28,6 +28,7 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - under it: [[DV-8 Where a world falls on abundance|Where a world falls on abundance (DV-8)]] (live)
 - under it: [[DV-9 Text Zach pastes from another model|Text Zach pastes from another model (DV-9)]] (live)
 - under it: [[DV-10 A4b (one layer file per stage, a runner that starts from any stage)…|A4b (one layer file per stage, a runner that starts from any stage)… (DV-10)]] (live)
+- under it: [[DV-11 A4 is the capacity interface only|A4 is the capacity interface only (DV-11)]] (live)
 - under it: [[LV-1 Generator caching|Generator caching (LV-1)]] (open)
 - under it: [[LV-2 A lake or river village draws no fisher|A lake or river village draws no fisher (LV-2)]] (open)
 - under it: [[OV-11 Add a cut step to the lean rebuild's plan|Add a cut step to the lean rebuild's plan (OV-11)]] (open)
@@ -49,6 +50,7 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - [[DV-8 Where a world falls on abundance|Where a world falls on abundance (DV-8)]]
 - [[DV-9 Text Zach pastes from another model|Text Zach pastes from another model (DV-9)]]
 - [[DV-10 A4b (one layer file per stage, a runner that starts from any stage)…|A4b (one layer file per stage, a runner that starts from any stage)… (DV-10)]]
+- [[DV-11 A4 is the capacity interface only|A4 is the capacity interface only (DV-11)]]
 - [[QV-14 Whether a generated world whose households fail the run gate is…|Whether a generated world whose households fail the run gate is… (QV-14)]]
 - [[QV-15 Whether every farming household keeps a cow or two on the common, or…|Whether every farming household keeps a cow or two on the common, or… (QV-15)]]
 - [[WV-7 The generator redesign's design package|The generator redesign's design package (WV-7)]]
