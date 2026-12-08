@@ -24,6 +24,7 @@ target.md §4 as revised by §15 item 6 (three plain registries first, the commo
 
 
 ## Mentioned by
+- [[QA-47 Whether the world's spreading systems|Whether the world's spreading systems (QA-47)]]
 - [[The world rules features, shared mechanisms, write ownership, and…|The world rules: features, shared mechanisms, write ownership, and…]]
 - [[How the engine is built|How the engine is built]]
 - [[The world rules|The world rules]]

@@ -9,7 +9,7 @@ updated: "2026-12-08"
 
 *active · arch · touched 8 Dec (today)*
 
-> **Next:** plan written (proposals/overhaul_build_plan.md, discussion). Zach: a go on phase 0 (the safety net: [[OA-1 Build the migration's safety net now, as test code only|OA-1]], [[OA-3 Make DA-4 enforceable|OA-3]]) and its three choices (what the reference keeps, branch protection, counters failing). Then phase 1's arm question (eelmouth_old, [[D2-331 Live run 1 has a comparison arm|D2-331]]).
+> **Next:** the plan (proposals/overhaul_build_plan.md) is out of date: rewrite it from spec/architecture/ and the per-part proposals (PR 37, [[OA-8 Write the architecture itself as spec records in specarchitecture|OA-8]]), with seams in their final shape ([[OA-7 Revise the overhaul's build plan|OA-7]]): the parts and imports, write ownership, the lifecycle, the timeline ([[QA-20 Whether time within a day goes into the target and its build order as…|QA-20]], [[QA-25 Whether the timeline is always on in one engine|QA-25]]) instead of codifying today's day-step list, confinement ([[QA-45 Whether confinement to Here and Mind is enforced by a check rather…|QA-45]]), cross-place signs ([[QA-46 Whether some signs may reach another place by a physical channel|QA-46]]), layers ([[QA-47 Whether the world's spreading systems|QA-47]]). Waits on [[QA-35 Whether the architecture overhaul Zach opened on 24 Nov|QA-35]] and [[QA-1 Whether the engine is split into six parts, each importing only the…|QA-1]].
 
 ## What it is
 The overhaul's build plan: the design turned into phases of pull-request-sized steps, each with what it rests on (a decision or an open ask), structural or redesign under [[DR-1 Substitute, don't layer|DR-1]], acceptance written before the build, owner and estimate (Zach, 8 Dec: 'Can you turn the design into an actual build plan on its own branch')
@@ -25,14 +25,20 @@ started
 - under it: [[DA-8 The overhaul's build starts with phase 0 of the build plan|The overhaul's build starts with phase 0 of the build plan (DA-8)]] (live)
 - under it: [[OA-5 Add cutting code to the build plan as a stated aim, not a line-count…|Add cutting code to the build plan as a stated aim, not a line-count… (OA-5)]] (closed)
 - under it: [[OA-7 Revise the overhaul's build plan|Revise the overhaul's build plan (OA-7)]] (open)
-- under it: [[OA-8 Write the architecture itself as spec records in specarchitecture|Write the architecture itself as spec records in spec/architecture/ (OA-8)]] (accepted)
+- under it: [[OA-8 Write the architecture itself as spec records in specarchitecture|Write the architecture itself as spec records in spec/architecture/ (OA-8)]] (done)
 - under it: [[QA-35 Whether the architecture overhaul Zach opened on 24 Nov|Whether the architecture overhaul Zach opened on 24 Nov (QA-35)]] (open)
+- under it: [[QA-45 Whether confinement to Here and Mind is enforced by a check rather…|Whether confinement to Here and Mind is enforced by a check rather… (QA-45)]] (open)
+- under it: [[QA-46 Whether some signs may reach another place by a physical channel|Whether some signs may reach another place by a physical channel (QA-46)]] (open)
+- under it: [[QA-47 Whether the world's spreading systems|Whether the world's spreading systems (QA-47)]] (open)
 - under it: [[WA-8 Building phase 0 of the overhaul's build plan|Building phase 0 of the overhaul's build plan (WA-8)]] (active)
 
 
 ## Mentioned by
 - [[DA-8 The overhaul's build starts with phase 0 of the build plan|The overhaul's build starts with phase 0 of the build plan (DA-8)]]
 - [[QA-35 Whether the architecture overhaul Zach opened on 24 Nov|Whether the architecture overhaul Zach opened on 24 Nov (QA-35)]]
+- [[QA-45 Whether confinement to Here and Mind is enforced by a check rather…|Whether confinement to Here and Mind is enforced by a check rather… (QA-45)]]
+- [[QA-46 Whether some signs may reach another place by a physical channel|Whether some signs may reach another place by a physical channel (QA-46)]]
+- [[QA-47 Whether the world's spreading systems|Whether the world's spreading systems (QA-47)]]
 - [[WA-8 Building phase 0 of the overhaul's build plan|Building phase 0 of the overhaul's build plan (WA-8)]]
 - [[OA-5 Add cutting code to the build plan as a stated aim, not a line-count…|Add cutting code to the build plan as a stated aim, not a line-count… (OA-5)]]
 - [[OA-7 Revise the overhaul's build plan|Revise the overhaul's build plan (OA-7)]]

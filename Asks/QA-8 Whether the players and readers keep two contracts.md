@@ -24,6 +24,7 @@ updated: "2026-12-08"
 
 
 ## Mentioned by
+- [[QA-45 Whether confinement to Here and Mind is enforced by a check rather…|Whether confinement to Here and Mind is enforced by a check rather… (QA-45)]]
 - [[W-112 Priority thread b|Priority thread b (W-112)]]
 - [[The day one ordered list of phases, the act loop, and the player port|The day: one ordered list of phases, the act loop, and the player port]]
 - [[The run harness, and the experiment as its own layer|The run harness, and the experiment as its own layer]]

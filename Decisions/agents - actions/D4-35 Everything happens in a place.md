@@ -22,6 +22,7 @@ M1's per-feature node filters
 ## Mentioned by
 - [[D2-74 Some signs carry between nodes|Some signs carry between nodes (D2-74)]]
 - [[Q-18 D2-74 amends D4-35|D2-74 amends D4-35 (Q-18)]]
+- [[QA-46 Whether some signs may reach another place by a physical channel|Whether some signs may reach another place by a physical channel (QA-46)]]
 - [[L-194 Signs that cross an edge to the next place|Signs that cross an edge to the next place (L-194)]]
 - [[What a person knows of places, held in their own memory, not by the…|What a person knows of places, held in their own memory, not by the…]]
 - [[What an agent is shown the world and its rules, not choices made for…|What an agent is shown: the world and its rules, not choices made for…]]
@@ -59,6 +60,5 @@ M1's per-feature node filters
 - [[09 Mapping economic layers onto the engine, from foragers to the…|09: Mapping economic layers onto the engine, from foragers to the…]]
 - [[14 War, force and the economy (16 Nov 2026)|14: War, force and the economy (16 Nov 2026)]]
 - [[Stage 1 of the fishing, hunting and materials wave the basis in code…|Stage 1 of the fishing, hunting and materials wave: the basis in code…]]
-- [[Stage 2 of the fishing, hunting and materials wave taking and making…|Stage 2 of the fishing, hunting and materials wave: taking and making…]]
-- … and 7 more
+- … and 8 more
 - *and 3 index or audit notes*

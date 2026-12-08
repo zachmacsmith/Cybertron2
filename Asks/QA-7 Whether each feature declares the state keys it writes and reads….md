@@ -24,6 +24,7 @@ updated: "2026-12-06"
 
 
 ## Mentioned by
+- [[QA-47 Whether the world's spreading systems|Whether the world's spreading systems (QA-47)]]
 - [[The kernel state, the chokepoint, goods, draws and the journal…|The kernel: state, the chokepoint, goods, draws and the journal…]]
 - [[The world rules features, shared mechanisms, write ownership, and…|The world rules: features, shared mechanisms, write ownership, and…]]
 - [[The kernel|The kernel]]

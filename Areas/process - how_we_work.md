@@ -40,8 +40,6 @@
 - [[DV-6 All generator code|All generator code (DV-6)]]
 - [[DV-9 Text Zach pastes from another model|Text Zach pastes from another model (DV-9)]]
 
-*Replaced: [[DA-9 The overhaul's code reaches main one step at a time|DA-9]]*
-
 ## Open here
 - [[Q-67 Confirm three rules the sessions follow without your own words behind…|Confirm three rules the sessions follow without your own words behind… (Q-67)]] (open)
 - [[W-73 Fishing, hunting and their materials developed together|Fishing, hunting and their materials developed together (W-73)]] (waiting)

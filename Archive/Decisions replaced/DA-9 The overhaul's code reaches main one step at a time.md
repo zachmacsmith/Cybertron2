@@ -26,4 +26,3 @@ conversation (8 Dec: "Go ahead with everything (8 Dec, answering [[QA-30 How the
 - [[QA-30 How the overhaul's code reaches main|How the overhaul's code reaches main (QA-30)]]
 - [[QA-34 Whether phase PRs still wait for Zach's look|Whether phase PRs still wait for Zach's look (QA-34)]]
 - [[Proposal the overhaul's build plan|Proposal: the overhaul's build plan]]
-- [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
