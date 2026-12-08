@@ -25,7 +25,6 @@ decision, or the rule it was first written in. A new process decision is added h
 - D2-235: a commit's subject starts with its type and thread; its trailers name the agent, the threads and the ids opened, closed, decided and built, checked against the diff.
 - D2-237: code changes live under a thread; any session may change code, named for its thread; the area's owner is named on the merge.
 - D2-238: merge to main early, not to an extreme; a branch is fine for a distinct thread or for exploring, and branches are revisited; runs go from main unless a purpose-run needs its own branch, labelled as a run thread, and few of those; no empty or stale branches.
-- D2-244: the engine's rework into feature packages is postponed and kept in mind: every engine change meanwhile keeps to its seams.
 - D2-243: the verbs and livelihood archetypes are reshaped first, as their own work, before that rework.
 
 ### What waits on Zach's word
@@ -57,9 +56,10 @@ decision, or the rule it was first written in. A new process decision is added h
 - DA-4: Code (cybertron2/, c2viz/, tests/, tools/, pyproject.toml) lands on main only through a short-lived branch (one piece of work, days not weeks) and a pull request, rebased onto main and merged when its CI checks pass, with the area's owner named; an unfinished feature is merged dark, behind its pack switched off; records and documents keep going straight to main. Until the CI job and the required checks exist, a pull request is merged after the session runs the touched modules' tests (D2-355).
 - DR-2: Shared records and decisions live on main, never stranded on feature branches (amends D2-233 for multi-branch work): (1) Separate record commits from code commits — code branches carry code and tests referencing item ids in commit trailers (Thread/Builds/Closes), while decisions (D*), asks (Q*), conflicts (C*), threads (W*), spec/process rules, proposals, and BOARD.md go straight to main. (2) Sessions that can push to main push record-only commits directly; sessions restricted to claude/* branches open a records-only PR auto-merged to main by GitHub Actions once records.py check passes. (3) nightly.yml warns if any remote branch holds unmerged decision, ask, conflict, or thread items not yet on main.
 - DA-12: The overhaul's code reaches main one step at a time: each step's pull request merges on its own once its CI checks pass, merged by the arch session in the stack's order, without waiting for Zach's look; a step that changes behaviour says so in its pull request and in the reply to Zach.
+- DA-13: The engine's rework is no longer postponed: the architecture overhaul (W-112) replaces the 20 Nov postponement of the feature-package rework (D2-244) and is that rework, built now in phases.
 
 ## Sources
 
 docs/cybertron2/proposals/records_and_workflow.md; proposals/thread_tracking.md; docs/cybertron2/README.md; CLAUDE.md.
 
-*Current as of 8 Dec 2026: D2-232 to D2-240, D2-243, D2-244, D2-253, D2-254, DV-1, DV-4, DV-6, DV-9, DR-1, DR-2, DA-4, DA-12.*
+*Current as of 8 Dec 2026: D2-232 to D2-240, D2-243, D2-253, D2-254, DV-1, DV-4, DV-6, DV-9, DR-1, DR-2, DA-4, DA-12, DA-13.*
