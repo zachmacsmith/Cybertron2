@@ -1432,6 +1432,99 @@ The society part, drawn in §18 before §18d, is now drawn too large.
 behaviour and recipes (QA-19). The rewrite of this document as one current text (W-112's next step) takes §18b to §18f and this
 section as its society design.
 
+## 22. What reality and society are missing, and which belong in the spine now (exploration, 8 Dec; nothing decided)
+
+Zach: "Is there any fundamental aspects of reality or society that are missing from this simulation? If so, should we introduce
+them now, or can we build on top of an abstraction good enough that scaling becomes fine? Eg one that seems fine to me is that we
+are on a small 2d world, if we later wanted put on a planet, or add continents or space travel that would all be easy. But one I'm
+less sure of is the generalisation of doing things at specific times: should we switch to have times of a days and support doing
+things at certain times, with specificity only when wanted otherwise just higher level abstractions like morning, afternoon etc".
+
+**The test.** An aspect belongs in the spine now if it changes the shape of something every feature touches:
+- the tick;
+- the event record;
+- the act's contract;
+- the location model;
+- the identity of things.
+
+Then its seam goes into the target and its build order now (no engine code before approval), even if the feature waits. Anything
+else is a feature above the spine, built when a research question needs it. Content domains are already mapped and fenced:
+Q-47's missing domains (war and force, knowledge-making, religion and ritual, care and kinship) and L-109 ("the full-history map is
+not a backlog"). They are not listed again here.
+
+| Aspect | The spine's assumption today | Verdict |
+|---|---|---|
+| time within a day | a day is the tick; acts are ordered by their place in each plan, not by hour; events carry a day, not a time | **seam now**: it passes the promotion rule, with nine one-off timings (below) |
+| identity of goods | counts, with gear's anonymous pieces | in hand: proposals/goods_with_identity.md |
+| containment | containers are flat; remains lie `in` a house | decide with goods_with_identity.md (its open question 6) |
+| space beyond a region | the graph of places and roads scales; three global assumptions (below) | a cheap rule now, nothing built |
+| information at a distance | carried only (D4-9) | an assumption, named; signals would be a stated exception (§18e) |
+| how often minds decide | once a day (D4-13, D4-14); only the talk step and the night's urgent calls ask again | stays, for cost; the time seam lets standing rules react within a day without a model call |
+
+**Time: what exists.**
+- A unit of work is 2 real hours: 7 a day in summer, 6 in autumn, 5 in winter (D2-275).
+- Days are real. Only the year and a life are compressed (D2-273).
+- A time of day is therefore a real hour, and a season's daylight is real; compression does not touch it.
+- The work loop already counts each person's units spent as it goes (`used[n]`, run.py, the work step), so each act's start and
+  end in the day can be derived today without new input.
+
+**The one-off timings, which make this a promotion** (L-102: "one system for every night or dawn act now handled one by one"):
+1. a watch by day or by night (`guard`, `when`: night | day; D2-21, D2-320);
+2. setting off in the morning, as the day's first act (run.py, `travel_morning`; D4-67);
+3. arriving at midday with half the day's units (world.py:665; D4-67);
+4. setting off at nightfall (D4-8);
+5. evening acts, such as calling a meeting (`when`: evening; D4-65, D4-66);
+6. children's standing order (`when`: children; D2-148);
+7. the night's urgent calls (the fuse sub-step; D2-80 to D2-84);
+8. pushing on past the day's units, and tiredness the next day (`overwork`; labour.py);
+9. gear set for so many nights (D2-310).
+
+**Where the day's order is wrong today:**
+- **The interleave is by act index, not by hour** (run.py, the work step: each person's first act, then each one's second, in a
+  shuffled order). One person's third act runs beside another's third, whatever hours each has spent. Contested stocks go by list
+  position.
+- **A theft is seen by anyone at the node that day,** at a chance by where they were (settle.py, `settle_thefts`), not by who was
+  near when it happened.
+- **The day's sights arrive only at the evening** (sign_timing.md gap 1; L-176). Something seen at mid-morning cannot change that
+  day's acts.
+
+**The seam (the architecture's part):**
+1. **The day is a timeline:** dawn, the working units (2 hours each, as many as the season gives), dusk, evening, night. The named
+   parts (dawn, morning, midday, afternoon, dusk, evening, night) are rows: ranges over the timeline that move with the season's
+   daylight.
+2. **Every act carries its span** on the person's timeline, derived from the units spent. No new input is asked of anyone.
+3. **The work step orders acts by their start,** with ties broken by the day's shuffled order, not by index.
+4. **Every event carries its time in the day** as well as its day.
+5. **An act may name a part of the day or an order** ("at midday", "after the meal", "at dusk"). An act naming none is placed in
+   order, as now. A specific hour is given only where an act needs one. The nine one-off timings become rows of this one `when`.
+
+**What the seam makes possible later** (the features: W-94 and L-102, 37.2's with 37.4):
+- being somewhere at the same time: who saw a theft is who was near then;
+- first come at a scarce stock;
+- a meeting at an hour;
+- noticing within the day (L-176), with standing rules reacting at once (the book's `seen` conditions) and no model call;
+- night work;
+- herding for as long as it takes (L-166);
+- fatigue, sleep and rest (W-87, L-157).
+
+**The cost.** Steps 3 and 4 change outcomes: contested draws, and who sees what. So they follow the stored replays (OA-1) and need
+a proposal of their own. The event record gains a field. Prompts change only where results quote a time.
+
+**Space: "easy" holds for the graph, not for three global assumptions.**
+- **The graph:** a continent, an island chain or another world is more nodes and roads, and a long road is a longer journey.
+- **The global assumptions:**
+  - **one calendar** for the whole world: one season everywhere, no hemispheres, no day length by latitude
+    (`World.calendar`, read 47 times in 17 files);
+  - **the weather's local fields are drawn on a plane** from each place's position (climate.py:72, :115);
+  - **one regional weather machinery per world** (climate_from_land.md). Each place's own climate already comes from the land
+    (D2-220), so this one only matters past a region.
+- **A planet needs** the season and daylight read per place, and positions on a sphere.
+- **The cheap rule now:** new code asks a place for its season and daylight, and the timeline's daylight row takes the place. The
+  47 existing reads move when their modules are touched. Nothing is built.
+
+Open for Zach: whether the time seam goes into the target and its build order, as a proposal after the stored replays, with W-94's
+features left to their owner (QA-20); and whether new code reads the season and daylight through a per-place query (QA-21).
+
 ## 9. Open questions for Zach
 
 1. **The shape (QA-1).** Is the target right: one registry form, three layers, the lifecycle with promotion at the second user, folders

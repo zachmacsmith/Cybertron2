@@ -307,6 +307,17 @@ The whole engine; `feature_packages.md` (to be revised or replaced by this); `sp
     3. the agreements ledger (L-106).
 
     Redesign 1 comes first; offer OA-4.
+- **8 Dec (what reality and society are missing; the spine test; time within a day, target §22; exploration):**
+  - **The test for "now or later":** a seam goes in now if the aspect changes the shape of what every feature touches (the tick,
+    the event record, the act's contract, the location model, the identity of things).
+  - **Time within a day passes it.** It is a promotion of nine one-off timings, and it fixes three present faults: acts ordered by
+    plan index, not hour; a theft seen by anyone at the node that day; no noticing within the day.
+  - **The seam:** a timeline with named parts as rows; act spans from the units spent; events carry their time; an optional
+    `when`. Ask QA-20.
+  - **Space:** the graph scales, but there is one calendar (47 reads), planar weather fields and one regional weather machinery.
+    A per-place season and daylight query for new code. Ask QA-21.
+  - **Named and not built:** information only by carrying; once-a-day decisions; flat containers (goods_with_identity.md open
+    question 6).
 
 ## Sources
 

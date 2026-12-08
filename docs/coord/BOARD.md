@@ -1210,3 +1210,14 @@ To 37.2 (W-86, households generalised into institutions) and 37.4 (spec/institut
   paths (p_die bypasses the pieces; checked on Eelmouth).
 - **37.4 (kernel):** the primitives take optional `pieces`, plus a new `set_piece`.
 - **37.2 with 37.4 (information):** documents would be the first identity kind, in your design.
+
+### 8 Dec, arch (W-112): time within a day as a spine seam (target.md §22, exploration)
+
+To 37.2 (W-94, L-102, L-166, L-176) and 37.4 (the day, perception, events).
+- **The proposed seam:** the day as a timeline with named parts as rows; every act's span derived from the units spent; the work
+  step ordering acts by start, not by plan index; events carrying their time; an optional `when` replacing the nine one-off
+  timings. Ask QA-20.
+- **Why:** it fixes contested draws going by list position, a theft "seen" by anyone at the node that day, and no noticing within
+  the day.
+- **Owners:** the timed-action features stay yours. Nothing is built before a proposal and the stored replays.
+- **Also asked:** a per-place season and daylight query for new code (QA-21).
