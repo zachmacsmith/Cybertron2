@@ -32,7 +32,7 @@
 - [[O-2 Make the eleven bulk processes take up to their batch|Make the eleven bulk processes take up to their batch (O-2)]]: closed by agent
 - [[O-6 Set up the live check|Set up the live check (O-6)]]: closed by agent
 
-## Active threads (16)
+## Active threads (15)
 
 **37.2**
 - [[W-29 Writing up the 10 Nov wild-region live run|Writing up the 10 Nov wild-region live run (W-29)]]  
@@ -65,10 +65,6 @@
 **37.4**
 - [[W-113 Consolidating 37.4's threads and the open asks|Consolidating 37.4's threads and the open asks (W-113)]]  
   next: Zach: the six grouped decisions
-
-**c2viz**
-- [[WV-2 The backward family-tree build bridged into world generation as an…|The backward family-tree build bridged into world generation as an… (WV-2)]]  
-  next: merge to main (Zach 8 Dec: 'You can merge'), naming 37.4 and 37.2; then close
 
 **stable**
 - [[W-111 Priority thread a|Priority thread a (W-111)]]  

@@ -46,9 +46,8 @@
 - [[W-28 The Cybertron 2 website|The Cybertron 2 website (W-28)]] (waiting)
 - [[W-25 Keeping each world's full 150 m land with it|Keeping each world's full 150 m land with it (W-25)]] (waiting)
 - [[W-12 Forays trips out into the land and back, with what is found and told|Forays: trips out into the land and back, with what is found and told (W-12)]] (queued)
-- [[WV-2 The backward family-tree build bridged into world generation as an…|The backward family-tree build bridged into world generation as an… (WV-2)]] (active)
 
-## Closed (73)
+## Closed (74)
 - [[W-109 The prompt's interface restored|The prompt's interface restored (W-109)]]
 - [[W-105 The founders' seeded lines for every built livelihood|The founders' seeded lines for every built livelihood (W-105)]]
 - [[W-104 Build the after-runs list from live run 1|Build the after-runs list from live run 1 (W-104)]]
@@ -120,5 +119,6 @@
 - [[W-4 wild_behaviour.md v3|wild_behaviour.md v3 (W-4)]]
 - [[W-3 Records restructure|Records restructure (W-3)]]
 - [[W-2 Build briefs 2 and 3, the 20 dry test arms, the spring live run|Build briefs 2 and 3, the 20 dry test arms, the spring live run (W-2)]]
+- [[WV-2 The backward family-tree build bridged into world generation as an…|The backward family-tree build bridged into world generation as an… (WV-2)]]
 - [[W-1 Build brief 1|Build brief 1 (W-1)]]
 - [[WV-1 Every record id carries the code of the session that made it|Every record id carries the code of the session that made it (WV-1)]]

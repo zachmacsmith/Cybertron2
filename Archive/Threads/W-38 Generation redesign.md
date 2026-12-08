@@ -2,12 +2,14 @@
 id: W-38
 kind: thread
 state: ready for a decision
-updated: "2026-11-20"
+updated: "2026-12-08"
 ---
 
 # Generation redesign (W-38)
 
-*ready for a decision · c2viz session · touched 14 Nov (24 days ago)*
+*ready for a decision · c2viz session · touched 8 Dec (today)*
+
+> **Next:** [[Q-45 The generation redesign|Q-45]]'s four decisions; the people stage is built and merged, opt-in ([[WV-2 The backward family-tree build bridged into world generation as an…|WV-2]])
 
 ## What it is
 Generation redesign: the original pinned design against the built land and lineage generators; their flaws, measured; a design with one history and pins met in the loop (Zach, 14 Nov)
@@ -23,7 +25,7 @@ consolidated design, ready for a decision (four decisions, §5); both prototypes
 
 ## Linked
 - under it: [[O-4 Bridge the backward family-tree build into world generation as an…|Bridge the backward family-tree build into world generation as an… (O-4)]] (closed)
-- under it: [[WV-2 The backward family-tree build bridged into world generation as an…|The backward family-tree build bridged into world generation as an… (WV-2)]] (active)
+- under it: [[WV-2 The backward family-tree build bridged into world generation as an…|The backward family-tree build bridged into world generation as an… (WV-2)]] (done)
 
 
 ## Mentioned by
