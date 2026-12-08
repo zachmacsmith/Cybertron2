@@ -93,7 +93,7 @@ before any step that moves act code:
 | Step | What | Acceptance, written before | Days |
 |---|---|---|---|
 | 0.1 | **The act tour:** a scripted player that tries every registered act and technique in each behaviour world, wherever it can be done, recording results and refusals; played on the change and its base by the behaviour check | every registered verb and technique attempted at least once; `verbs.py` coverage of the check measured and reported (from about 36%); a change to any act's result or refusal text shows as a difference | 1 to 2 |
-| 0.2 | **The checkpoint property test:** a checkpoint plus the changes logged after it gives the next checkpoint, over the behaviour worlds; water bodies re-linked after loading ([[D2-229 One fish stock per water body|D2-229]]) | passes on the six worlds; a write outside `apply` fails it, naming the field | 1 |
+| 0.2 | **The checkpoint property test:** a checkpoint plus the changes logged after it gives the next checkpoint, over the behaviour worlds; water bodies re-linked after loading ([[D2-229 One fish stock per water body|D2-229]]) | passes on the six worlds; a write outside `apply` to a table `apply` manages fails it, naming the field; the stores written outside it by design (perception's `mind` and `know`, [[D1-4 proposalsrun_record.md is adopted as the spec area record|D1-4]]) and the known leaks (`today`, `fuse_calls`, `transit`, tags) listed by name, each leak with the step that closes it | 1 |
 
 Gated by [[QA-51 Who builds the missing safety net for acts, before any act code moves|QA-51]] (who builds them: the critic's [[WR-1 Record-keeping to enforcement redesign|WR-1]] layer 3 designs them; recommended arch builds them now in that design).
 
@@ -104,9 +104,9 @@ Structural: each step leaves the behaviour check's six worlds unchanged in world
 | Step | What | Where | Days |
 |---|---|---|---|
 | 1.1 | **Per-world context:** `packs.CURRENT` stops being a module global; every reader gets it from its world | packs.py, here.py, verbs.py, every `CURRENT` | 1 |
-| 1.2 | **The day and the night as lists:** the day's steps as one list the run and branching read (branching's own copy goes); the night's parts as one hand-ordered table of named phases | run.py, branch.py, night.py | 1.5 to 2 |
+| 1.2 | **The day and the night as lists:** the day's steps as one list the run and branching read (branching's own copy goes); the night's parts as one hand-ordered table of named phases, each declaring what it reads and writes (a test of an undeclared read waits for 8.2); the runner's place is [[QA-53 Whether time runs as the critic's timeline runner|QA-53]] | run.py, branch.py, night.py | 1.5 to 2 |
 | 1.3 | **Seed steps:** the installs in `World.__init__` as named steps in a list | world.py | 1 |
-| 1.4 | **Rows by feature:** `data.py` split into row files per feature, registered in a fixed order (unblocked by [[DA-13 The engine's rework is no longer postponed|DA-13]]) | data.py | 1 to 2 |
+| 1.4 | **Rows by feature:** `data.py` split into row files per feature, registered in a fixed order (unblocked by [[DA-13 The engine's rework is no longer postponed|DA-13]]); side tables keyed by a row's name moved onto the row (about 350 entries in map.md, counted again first); each feature's manifest listing its rows, verbs, signs and processes, as [[QA-5 Whether every feature declares a manifest|QA-5]] is answered | data.py, the side tables | 1 to 2, more with the side tables (not estimated) |
 | 1.5 | **The calendar per place**, for new code only, if [[QA-21 Whether new code reads the season and daylight through a per-place…|QA-21]] is yes | a query beside the calendar | 0.5 |
 
 ## Wave 2: ownership, piloted on the person
@@ -115,10 +115,14 @@ Structural. Gated by [[QA-12 Whether to record as a rule|QA-12]] (one owner per 
 
 | Step | What | Acceptance |
 |---|---|---|
-| 2.1 | **The ownership mechanism:** a record kind declares its fragment and named operations; the generic `set` on its fields is refused outside its owner; a counter of generic `set` calls that may only fall | the six worlds unchanged; the counter reported (236 at 6bbf4a07) |
+| 2.1 | **The ownership mechanism:** a record kind declares its fragment and named operations; the generic `set` on its fields is refused outside its owner; a counter of generic `set` calls that may only fall; `today`'s keys each given an owner | the six worlds unchanged; the counter reported (236 at 6bbf4a07); no key of `today` without an owner |
 | 2.2 | **The mind behind one memory interface:** record, recall, forget, with entry kinds features register; the two knots of the overhaul's §2 settled by case | no module outside the minds part touches `s["mind"]` (12 today) |
 | 2.3 | **The body's fields moved** ([[DA-14 The body and a person's needs are part of the architecture overhaul…|DA-14]]): hunger, missed meals, wounds, frailty, pregnancy, tiredness from pushing on, into the body's block, changed only by its named operations; nothing changed in play | the six worlds and prompts unchanged; no module writes a body field except through the body's operations (18 modules read or write them today) |
 | 2.4 | **The 24 fields with several writers** (a herd's `count`, a building's `condition`, ...) each given one owner | the counter of fields with several writers reaches 0 |
+| 2.5 | **Hooks for the places where primitives call features** ([[D4-34 Rebuild the M1 engine on the designed general core|D4-34]]'s hooks): `world.py` imports farm, life, tags, memory and generate inside primitives (nine callouts, feature_packages.md §3); each becomes a hook the feature registers | the six worlds unchanged; no primitive imports a feature |
+
+2.2 is structure only: target.md §19 had put the memory interface with the signs design ([[W-103 Signs and what people can know of the state of things|W-103]]) and [[L-106 MAJOR what the engine remembers and settles for agents, and…|L-106]], since it changes what
+people are shown. Here it wraps what is stored and shown today, and what people are shown still waits for those.
 
 ## Wave 3: the act contract, once
 
@@ -137,7 +141,7 @@ Structural. Rests on wave 2. [[WA-10 A person's needs as a registry|WA-10]]; [[D
 | Step | What | Acceptance |
 |---|---|---|
 | 4.1 | **The needs registry:** food (people), fodder (beasts), fuel (hearths) as rows on one draw from ordered sources; `needs.food` the food row's size; shortfalls written to body conditions | the six worlds unchanged; the six draw loops (overhaul world rules §5) reduced to one |
-| 4.2 | **Capacity reads the table:** `capacity/interface.py`'s `NEEDS` and sizes come from the registry (c2viz's interface, [[DV-11 A4 is the capacity interface only|DV-11]]; the generator unchanged) | capacity's outputs unchanged on the behaviour worlds; a test need added as one row appears in capacity's output without other code |
+| 4.2 | **Capacity reads the table:** `capacity/interface.py`'s `NEEDS` and sizes come from the registry (c2viz's interface, [[DV-11 A4 is the capacity interface only|DV-11]]; the generator unchanged) | capacity's outputs unchanged on the behaviour worlds; a test need added as one row appears in capacity's output without other code; a test compares capacity's prediction with a bot run on a reference world, so drift shows |
 
 ## Wave 5: one recalibration campaign
 
@@ -159,9 +163,13 @@ goods_with_identity.md §5, gated by [[QA-40 Whether goods with identity is buil
 3. identity kinds, the new primitive arguments and the act naming, merged dark behind a pack switched off ([[DA-4 Code (cybertron2, c2viz, tests, tools, pyproject.toml) lands on…|DA-4]]);
 4. the first identity item with its owner's design. Estimate for 1 to 3: about 3 to 5 days (unverified).
 
+Acceptance for the wave: a property test that goods are made or used up only by declared processes (conservation, process_model.md).
+
 ## Wave 7: on the timeline
 
 Redesigns. Gated by [[QA-22 Whether reacting within the day goes into the target as the third use…|QA-22]] and [[QA-23 Whether reacting within the day is designed as the fuse registry made…|QA-23]] (wakes) and [[QA-47 Whether the world's spreading systems|QA-47]] (layers).
+- **7.0 The timeline runner, if [[QA-53 Whether time runs as the critic's timeline runner|QA-53]] is yes:** measured in calls per person-day against the phase lists on a reference world,
+  adopted only if it costs fewer calls.
 - **7.1 Wakes:** a dry run counting the wakes the gate would give, reported as calls per person-day, before any wake calls a model;
   then wakes through one runner that also takes the four mid-day loops.
 - **7.2 Layers:** the existing systems on the shared map's seam first (the climate, the wild, farming, the senses); then signs between
@@ -175,7 +183,8 @@ Redesigns. Gated by [[QA-22 Whether reacting within the day goes into the target
 - **8.2 Confinement enforced** ([[QA-45 Whether confinement to Here and Mind is enforced by a check rather…|QA-45]], [[QA-8 Whether the players and readers keep two contracts|QA-8]]): a guard listing the allowed readers of the world behind Here (74 reaches today); bots
   moved onto the player port, which changes the behaviour check's instrument, so the check is re-blessed in the same pull request.
 - **8.3 The folder cut and the import rule** ([[QA-1 Whether the engine is split into six parts, each importing only the…|QA-1]]): the six parts as packages, the allowed edges checked, the counter of backward
-  imports to 0.
+  imports to 0. One step at the end, not folders moved as touched (target.md draft 1, estimate.md): by then rows, owners and
+  contracts sit in their parts, so the move is mechanical.
 
 ## Wave 9: the experiment and levels
 
@@ -187,6 +196,12 @@ held for a stretch ([[QA-28 Whether the reply schema is held fixed for a whole s
 - **Promotions with the content that needs them** ([[QA-4 Whether the overdue promotions|QA-4]], [[QA-36 Whether a mechanism has a lifecycle|QA-36]]): works (stage 5), wear and mending, sign names ([[W-103 Signs and what people can know of the state of things|W-103]]), the resolver
   ([[W-109 The prompt's interface restored|W-109]]), keeping, stocks ([[W-108 The waters calibrated across many generated environments|W-108]]), people's records. Each removes the copies it replaces ([[DR-1 Substitute, don't layer|DR-1]]).
 - **The diagnostics stream** ([[QA-37 Whether the engine gets one diagnostics stream|QA-37]]), when a step first needs to report a skip or a default.
+- **Noticing draws keyed by sign** (overhaul §14), with the sign names' promotion: a redesign, re-blessed.
+- **Prompt lines as named slots** when cost is first wanted by feature (architecture_harness.md §5: not needed now); structural,
+  the prompts byte-unchanged.
+- **Speed reported each wave** (seconds per world-day on the behaviour worlds), so a slow load-time check shows.
+- **map.md and estimate.md re-based** after wave 1, so later waves are sized on the code as it then is.
+- **Experiments on tagged commits;** a breaking change does not land under a running one without its arm saying so (overhaul §5).
 
 ## What Zach answers, by wave
 
@@ -197,7 +212,8 @@ held for a stretch ([[QA-28 Whether the reply schema is held fixed for a whole s
 | 3 | acts and events carry time ([[QA-20 Whether time within a day goes into the target and its build order as…|QA-20]]); the timeline always on ([[QA-25 Whether the timeline is always on in one engine|QA-25]]); acts carry pieces ([[QA-40 Whether goods with identity is built as proposed|QA-40]]) | yes; always on; yes |
 | 5 | who writes the time spec ([[QA-52 Who writes the time-within-a-day spec the timeline waits on, named as…|QA-52]]); what unmet heat does ([[QA-48 What a person's unmet heat does once heat is a need of its own|QA-48]]) | arch; heat a modifier on food, the hearth's fuel the drawn need |
 | 1 | the calendar per place ([[QA-21 Whether new code reads the season and daylight through a per-place…|QA-21]]) | yes, for new code only |
-| 8 | the parts and the import rule ([[QA-1 Whether the engine is split into six parts, each importing only the…|QA-1]]); confinement as a check ([[QA-45 Whether confinement to Here and Mind is enforced by a check rather…|QA-45]]) | yes; a guard test and bots on the player port |
+| 8 | the parts and the import rule ([[QA-1 Whether the engine is split into six parts, each importing only the…|QA-1]]); confinement as a check ([[QA-45 Whether confinement to Here and Mind is enforced by a check rather…|QA-45]]); society's change to [[D4-34 Rebuild the M1 engine on the designed general core|D4-34]] ([[QA-56 Whether D4-34's 'claims, hosting, offers and agreements as records'…|QA-56]]) | yes; a guard test and bots on the player port; 37.4 proposes it |
+| 4, 7, throughout | shelter as a need ([[QA-54 Whether shelter is a need row in the needs table|QA-54]]); the timeline runner ([[QA-53 Whether time runs as the critic's timeline runner|QA-53]]); a failing guard or a report for rows named in code ([[QA-55 Whether code comparing a row's own name to a literal is caught by a…|QA-55]]) | a need row, as [[D4-103 The engine overhaul goes ahead, in phases|D4-103]]; lists now, the runner measured in wave 7; a ratchet |
 
 The other asks are listed by wave in the overhaul's Open questions.
 
@@ -236,6 +252,11 @@ waves as listed. Owners: arch builds ([[DA-13 The engine's rework is no longer p
 
 ## History
 
+- **8 Dec 2026 (later): compared with every earlier phase** (`docs/review/41_architecture/phase_comparison.md`). Carried into
+  steps: 0.2's acceptance scoped to the tables `apply` manages, with the known leaks named; 1.2 phases declare reads; 1.4 side
+  tables and manifests; 2.1 `today`'s keys; 2.5 hooks for primitives' callouts; 4.2 capacity against a bot run;
+  wave 6 conservation of goods; 7.0 the runner, if [[QA-53 Whether time runs as the critic's timeline runner|QA-53]] is yes; 8.3 why the folder cut is one step; Throughout: keyed noticing
+  draws, prompt slots, speed, re-basing, experiments on tags. 2.2's change of order from target.md §19 stated.
 - 8 Dec 2026: accepted in part: [[DA-10 The peoples world w4 and the multi-model runs world move to the core…|DA-10]] (The peoples world w4 and the multi-model runs world move to the core prompt, lea).
 - **8 Dec 2026: phase 1's order changed: the old prompt (1.4) before the old rule kinds (1.3).** The old prompt's act list still
   teaches the old kinds (`verbs.py:104`), so they cannot go first. Of the old kinds' conversion, the six kinds go with 1.3; reading

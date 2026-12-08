@@ -54,4 +54,4 @@ updated: "2026-11-22"
 - [[02zzk where to draw the border for now the medieval village and…|02zzk: where to draw the border for now: the medieval village and…]]
 - [[Audit of 37.2's replies, 9 to 19 Nov 2026 commitments and switches|Audit of 37.2's replies, 9 to 19 Nov 2026: commitments and switches]]
 - [[02zzs the wild region's 30-day live run (10 Nov), written up|02zzs: the wild region's 30-day live run (10 Nov), written up]]
-- *and 5 index or audit notes*
+- *and 6 index or audit notes*

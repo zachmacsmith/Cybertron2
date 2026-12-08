@@ -44,8 +44,10 @@ and one stream for what the engine itself notices.
    (an id and declared fields); the goods primitives may name pieces; the kernel never reads what a field means. It is the first
    change to the kernel's primitives since the spine was set, so it goes before features that would use pieces. Sized on current
    code: a container's goods are read or written at 135 sites in 19 engine files (by pattern, d2a08834). Asks [[QA-40 Whether goods with identity is built as proposed|QA-40]] to [[QA-43 Whether every per-unit state becomes explicit pieces|QA-43]].
-6. **Keyed draws.** Already held: 97 calls of `w.rng(purpose, day, entity...)`, none from a shared stream. The allowed list of
-   seeded `random` uses outside it (climate, the views' layout, the generator) is the critic's lint rule ([[WR-1 Record-keeping to enforcement redesign|WR-1]]).
+6. **Keyed draws.** Held for the keys: 97 calls of `w.rng(purpose, day, entity...)`, none from a shared stream. Not held inside
+   noticing: `perceive.py:421` makes one generator per person per day and every notice draws from it in turn, so a new sign shifts
+   what is noticed of unrelated things; keying each draw by sign is carried in the overhaul's §14. The allowed list of seeded
+   `random` uses outside `w.rng` (climate, the views' layout, the generator) is the critic's lint rule ([[WR-1 Record-keeping to enforcement redesign|WR-1]]).
 7. **The journal** keeps its format as a contract (spec/record/journal.md, 37.1's). It gains an event's time within the day only
    if the timeline is decided ([[QA-20 Whether time within a day goes into the target and its build order as…|QA-20]]), as a field that may be empty.
 8. **A diagnostics stream** ([[QA-37 Whether the engine gets one diagnostics stream|QA-37]]). One journal table, written by one call, with a small fixed vocabulary: a load error, a row or

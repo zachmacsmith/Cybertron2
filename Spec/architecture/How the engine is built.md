@@ -43,9 +43,8 @@ system may own what truly belongs to it. A new mechanism replaces the old one; i
 
 ## Open
 
-- Whether the overhaul replaces the postponement of the feature-package cut ([[QA-35 Whether the architecture overhaul Zach opened on 24 Nov|QA-35]]).
 - Whether a mechanism has a lifecycle: local first, shared at its second user ([[QA-36 Whether a mechanism has a lifecycle|QA-36]]).
 - Whether the overdue promotions are paced by content ([[QA-4 Whether the overdue promotions|QA-4]]).
 - Whether every feature declares a manifest ([[QA-5 Whether every feature declares a manifest|QA-5]]).
 
-*Current as of 8 Dec 2026: [[D2-353 Everything new in the engine is built within the agreed architecture…|D2-353]], [[D2-354 The architecture is a healthy balance, not a strict one|D2-354]], [[DR-1 Substitute, don't layer|DR-1]], [[D4-24 The world grows by data, and agents explore and learn it|D4-24]], [[DA-8 The overhaul's build starts with phase 0 of the build plan|DA-8]], [[DA-12 The overhaul's code reaches main one step at a time|DA-12]].*
+*Current as of 8 Dec 2026: [[D2-353 Everything new in the engine is built within the agreed architecture…|D2-353]], [[D2-354 The architecture is a healthy balance, not a strict one|D2-354]], [[DR-1 Substitute, don't layer|DR-1]], [[D4-24 The world grows by data, and agents explore and learn it|D4-24]], [[DA-8 The overhaul's build starts with phase 0 of the build plan|DA-8]], [[DA-12 The overhaul's code reaches main one step at a time|DA-12]], [[DA-13 The engine's rework is no longer postponed|DA-13]].*

@@ -202,6 +202,8 @@ Estimate (unverified): steps 1 to 3 take about 3 to 5 builder-days. Step 1 depen
 6. Nesting (goods inside a marked container): not proposed. Is it wanted ever, for provenance of bulk goods? The outside review
    (8 Dec, part 2) adds that trade, boats and barrels, the coast and carts all want the same thing: a vessel, a container that
    holds goods (or people) and moves. Not ruled out by this design; nothing built for it.
+7. A piece changing kind (target.md draft 1's "type transitions": a sapling to a tree, a hide to leather) as the same piece with
+   a new kind, or a new piece made from it. Carried here by the overhaul's §14 (8 Dec comparison).
 
 ## Affects
 

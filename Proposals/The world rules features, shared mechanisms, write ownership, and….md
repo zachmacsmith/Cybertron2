@@ -136,8 +136,8 @@ refused (`verbs.py`); `say` into a building checks `access` (`run.py`). What rep
 ## Open questions
 
 [[QA-36 Whether a mechanism has a lifecycle|QA-36]] (the lifecycle); [[QA-4 Whether the overdue promotions|QA-4]] (promotions paced by content); [[QA-12 Whether to record as a rule|QA-12]] (write ownership); [[QA-5 Whether every feature declares a manifest|QA-5]] (manifests and documentation as data);
-[[QA-7 Whether each feature declares the state keys it writes and reads…|QA-7]] (state fragments); [[QA-11 Whether the programme's contracts are expressed as row schemas…|QA-11]] (what a contract is); [[QA-2 Whether conditions that another system reads|QA-2]] (named predicates); [[QA-35 Whether the architecture overhaul Zach opened on 24 Nov|QA-35]] (whether the overhaul replaces [[D2-244 The engine's reworking into feature packages|D2-244]]'s
-postponement of the cut into feature packages).
+[[QA-7 Whether each feature declares the state keys it writes and reads…|QA-7]] (state fragments); [[QA-11 Whether the programme's contracts are expressed as row schemas…|QA-11]] (what a contract is); [[QA-2 Whether conditions that another system reads|QA-2]] (named predicates); shelter as a need row ([[QA-54 Whether shelter is a need row in the needs table|QA-54]]). ([[QA-35 Whether the architecture overhaul Zach opened on 24 Nov|QA-35]] was answered
+by [[DA-13 The engine's rework is no longer postponed|DA-13]].)
 
 ## Affects
 

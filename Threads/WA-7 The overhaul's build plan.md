@@ -35,6 +35,7 @@ started
 - under it: [[QA-47 Whether the world's spreading systems|Whether the world's spreading systems (QA-47)]] (open)
 - under it: [[QA-50 37.2's other live items|37.2's other live items (QA-50)]] (open)
 - under it: [[QA-51 Who builds the missing safety net for acts, before any act code moves|Who builds the missing safety net for acts, before any act code moves (QA-51)]] (open)
+- under it: [[QA-55 Whether code comparing a row's own name to a literal is caught by a…|Whether code comparing a row's own name to a literal is caught by a… (QA-55)]] (open)
 - under it: [[WA-8 Building phase 0 of the overhaul's build plan|Building phase 0 of the overhaul's build plan (WA-8)]] (active)
 - under it: [[WA-10 A person's needs as a registry|A person's needs as a registry (WA-10)]] (active)
 
@@ -48,6 +49,7 @@ started
 - [[QA-47 Whether the world's spreading systems|Whether the world's spreading systems (QA-47)]]
 - [[QA-50 37.2's other live items|37.2's other live items (QA-50)]]
 - [[QA-51 Who builds the missing safety net for acts, before any act code moves|Who builds the missing safety net for acts, before any act code moves (QA-51)]]
+- [[QA-55 Whether code comparing a row's own name to a literal is caught by a…|Whether code comparing a row's own name to a literal is caught by a… (QA-55)]]
 - [[WA-8 Building phase 0 of the overhaul's build plan|Building phase 0 of the overhaul's build plan (WA-8)]]
 - [[WA-10 A person's needs as a registry|A person's needs as a registry (WA-10)]]
 - [[OA-5 Add cutting code to the build plan as a stated aim, not a line-count…|Add cutting code to the build plan as a stated aim, not a line-count… (OA-5)]]

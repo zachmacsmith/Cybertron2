@@ -24,6 +24,7 @@ new
 - [[D4-105 Sowing windows are lore, not rules|Sowing windows are lore, not rules (D4-105)]]
 - [[D4-106 Can apart from works|Can apart from works (D4-106)]]
 - [[D4-107 Processing keeps its food gain, for now|Processing keeps its food gain, for now (D4-107)]]
+- [[QA-54 Whether shelter is a need row in the needs table|Whether shelter is a need row in the needs table (QA-54)]]
 - [[W-112 Priority thread b|Priority thread b (W-112)]]
 - [[WA-10 A person's needs as a registry|A person's needs as a registry (WA-10)]]
 - [[L-112 A farming pack|A `farming` pack (L-112)]]
@@ -59,6 +60,5 @@ new
 - [[Hunting, trapping, fowling and the kill techniques, capital and…|Hunting, trapping, fowling and the kill: techniques, capital and…]]
 - [[Survey B making, taking and keeping (W-110, agent B)|Survey B: making, taking and keeping (W-110, agent B)]]
 - [[Survey C people and society against the patterns (W-110)|Survey C: people and society against the patterns (W-110)]]
-- [[02 The statement the one file an author writes to ask for a world|02: The statement: the one file an author writes to ask for a world]]
-- … and 4 more
+- … and 5 more
 - *and 4 index or audit notes*

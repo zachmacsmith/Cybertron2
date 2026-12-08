@@ -28,6 +28,7 @@ started
 - under it: [[QA-16 Whether a law decides only what the society layer holds|Whether a law decides only what the society layer holds (QA-16)]] (open)
 - under it: [[QA-17 Whether institutions may later define their own named compositions of…|Whether institutions may later define their own named compositions of… (QA-17)]] (open)
 - under it: [[QA-18 Where the line is for what the engine may know about a society|Where the line is for what the engine may know about a society (QA-18)]] (open)
+- under it: [[QA-56 Whether D4-34's 'claims, hosting, offers and agreements as records'…|Whether D4-34's 'claims, hosting, offers and agreements as records'… (QA-56)]] (open)
 
 
 ## Mentioned by
@@ -37,6 +38,7 @@ started
 - [[QA-17 Whether institutions may later define their own named compositions of…|Whether institutions may later define their own named compositions of… (QA-17)]]
 - [[QA-18 Where the line is for what the engine may know about a society|Where the line is for what the engine may know about a society (QA-18)]]
 - [[QA-24 Whether levels of abstraction|Whether levels of abstraction (QA-24)]]
+- [[QA-56 Whether D4-34's 'claims, hosting, offers and agreements as records'…|Whether D4-34's 'claims, hosting, offers and agreements as records'… (QA-56)]]
 - [[W-112 Priority thread b|Priority thread b (W-112)]]
 - [[LA-1 The media a growing society needs, as world and information features…|The media a growing society needs, as world and information features… (LA-1)]]
 - [[CA-1 specworldholding.md|spec/world/holding.md (CA-1)]]

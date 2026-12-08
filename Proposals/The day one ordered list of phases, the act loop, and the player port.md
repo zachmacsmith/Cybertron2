@@ -69,7 +69,7 @@ Whether the day becomes a timeline that every act and event carries is still ope
 
 [[QA-1 Whether the engine is split into six parts, each importing only the…|QA-1]] (the day as a part); [[QA-8 Whether the players and readers keep two contracts|QA-8]] (the player port and privileged bots); [[QA-20 Whether time within a day goes into the target and its build order as…|QA-20]], [[QA-25 Whether the timeline is always on in one engine|QA-25]], [[QA-21 Whether new code reads the season and daylight through a per-place…|QA-21]] (the timeline); [[QA-22 Whether reacting within the day goes into the target as the third use…|QA-22]], [[QA-23 Whether reacting within the day is designed as the fuse registry made…|QA-23]] (wakes);
 the refusal codes' names and whether an act's result reaches the person as today's sentence or as text built from its code (build
-plan phase 2, to be asked when that phase is reached).
+plan wave 3, to be asked when that wave is reached); the timeline runner against the phase lists ([[QA-53 Whether time runs as the critic's timeline runner|QA-53]]).
 
 ## Affects
 

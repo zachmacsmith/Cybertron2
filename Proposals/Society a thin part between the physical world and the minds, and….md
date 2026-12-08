@@ -124,6 +124,10 @@ area's owner.
 - From the 8 Dec review: a co-resident shared belief hides disagreement inside a group; keys for barred doors need seeding and an
   inside latch (with [[WA-1 Goods with identity|WA-1]]).
 - [[CA-1 specworldholding.md|CA-1]]: holding.md and spec/institutions still give institutions a refusal; 37.4 to rewrite to [[DA-5 People enforce|DA-5]].
+- [[QA-56 Whether D4-34's 'claims, hosting, offers and agreements as records'…|QA-56]]: the split of claims and agreements as speech and acts changes [[D4-34 Rebuild the M1 engine on the designed general core|D4-34]] ("households, claims, hosting, offers and agreements
+  as records", spec/core/architecture.md, 37.4's), which no document flagged; 37.4 to propose the amendment with wave 8's design.
+- Carried from target.md §18c (8 Dec comparison): society's defaults bind only members, and each person is shown them and can act
+  otherwise.
 
 ## Affects
 
