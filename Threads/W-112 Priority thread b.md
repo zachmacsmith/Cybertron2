@@ -69,6 +69,7 @@ started
 - [[DA-5 People enforce|People enforce (DA-5)]]
 - [[DA-6 No abstracted societies run elsewhere in a world, for now|No abstracted societies run elsewhere in a world, for now (DA-6)]]
 - [[DA-11 World generation is a pipeline of stages|World generation is a pipeline of stages (DA-11)]]
+- [[DA-13 The engine's rework is no longer postponed|The engine's rework is no longer postponed (DA-13)]]
 - [[DR-1 Substitute, don't layer|Substitute, don't layer (DR-1)]]
 - [[QA-1 Whether the engine is split into six parts, each importing only the…|Whether the engine is split into six parts, each importing only the… (QA-1)]]
 - [[QA-2 Whether conditions that another system reads|Whether conditions that another system reads (QA-2)]]
@@ -101,6 +102,5 @@ started
 - [[WA-4 The society layer and what the engine may know about a society|The society layer and what the engine may know about a society (WA-4)]]
 - [[WA-5 Levels of abstraction|Levels of abstraction (WA-5)]]
 - [[WA-6 Checks and CI for the overhaul|Checks and CI for the overhaul (WA-6)]]
-- [[WA-7 The overhaul's build plan|The overhaul's build plan (WA-7)]]
-- … and 27 more
+- … and 29 more
 - *and 1 index or audit notes*

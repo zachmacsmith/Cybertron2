@@ -23,10 +23,11 @@ started
 - relates: [[OA-1 Build the migration's safety net now, as test code only|Build the migration's safety net now, as test code only (OA-1)]]
 - relates: [[OA-3 Make DA-4 enforceable|Make DA-4 enforceable (OA-3)]]
 - under it: [[DA-8 The overhaul's build starts with phase 0 of the build plan|The overhaul's build starts with phase 0 of the build plan (DA-8)]] (live)
+- under it: [[DA-13 The engine's rework is no longer postponed|The engine's rework is no longer postponed (DA-13)]] (live)
 - under it: [[OA-5 Add cutting code to the build plan as a stated aim, not a line-count…|Add cutting code to the build plan as a stated aim, not a line-count… (OA-5)]] (closed)
 - under it: [[OA-7 Revise the overhaul's build plan|Revise the overhaul's build plan (OA-7)]] (open)
 - under it: [[OA-8 Write the architecture itself as spec records in specarchitecture|Write the architecture itself as spec records in spec/architecture/ (OA-8)]] (done)
-- under it: [[QA-35 Whether the architecture overhaul Zach opened on 24 Nov|Whether the architecture overhaul Zach opened on 24 Nov (QA-35)]] (open)
+- under it: [[QA-35 Whether the architecture overhaul Zach opened on 24 Nov|Whether the architecture overhaul Zach opened on 24 Nov (QA-35)]] (closed)
 - under it: [[QA-45 Whether confinement to Here and Mind is enforced by a check rather…|Whether confinement to Here and Mind is enforced by a check rather… (QA-45)]] (open)
 - under it: [[QA-46 Whether some signs may reach another place by a physical channel|Whether some signs may reach another place by a physical channel (QA-46)]] (closed)
 - under it: [[QA-47 Whether the world's spreading systems|Whether the world's spreading systems (QA-47)]] (open)
@@ -35,6 +36,7 @@ started
 
 ## Mentioned by
 - [[DA-8 The overhaul's build starts with phase 0 of the build plan|The overhaul's build starts with phase 0 of the build plan (DA-8)]]
+- [[DA-13 The engine's rework is no longer postponed|The engine's rework is no longer postponed (DA-13)]]
 - [[QA-35 Whether the architecture overhaul Zach opened on 24 Nov|Whether the architecture overhaul Zach opened on 24 Nov (QA-35)]]
 - [[QA-45 Whether confinement to Here and Mind is enforced by a check rather…|Whether confinement to Here and Mind is enforced by a check rather… (QA-45)]]
 - [[QA-46 Whether some signs may reach another place by a physical channel|Whether some signs may reach another place by a physical channel (QA-46)]]

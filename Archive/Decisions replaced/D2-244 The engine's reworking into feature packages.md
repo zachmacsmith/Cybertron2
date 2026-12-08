@@ -1,16 +1,16 @@
 ---
 id: D2-244
 kind: decision
-state: live
-updated: "2026-11-20"
+state: replaced
+updated: "2026-12-08"
 ---
 
 # The engine's reworking into feature packages (D2-244)
 
-*live · 20 Nov · spec: [[process - how_we_work|process/how_we_work]]*
+*replaced, by zach · 20 Nov · spec: [[process - how_we_work|process/how_we_work]]*
 
 ## The rule
-**The engine's reworking into feature packages (proposals/feature_packages.md) is postponed, and flagged so that every engine change until then keeps to its seams: a feature added now is written as its own unit with its data, verbs, signs and processes listed, so the cut can move it whole [no spec]**
+**The engine's reworking into feature packages (proposals/feature_packages.md) is postponed, and flagged so that every engine change until then keeps to its seams: a feature added now is written as its own unit with its data, verbs, signs and processes listed, so the cut can move it whole [no spec]** (replaced by [[DA-13 The engine's rework is no longer postponed|DA-13]])
 
 ## Where it came from
 conversation (20 Nov: "This is still postponed but I think we should flag it so other developments until then keep it in mind")
@@ -22,6 +22,7 @@ conversation (20 Nov: "This is still postponed but I think we should flag it so 
 
 
 ## Mentioned by
+- [[DA-13 The engine's rework is no longer postponed|The engine's rework is no longer postponed (DA-13)]]
 - [[Q-48 The engine as feature packages|The engine as feature packages (Q-48)]]
 - [[QA-35 Whether the architecture overhaul Zach opened on 24 Nov|Whether the architecture overhaul Zach opened on 24 Nov (QA-35)]]
 - [[L-133 The engine as feature packages postponed, kept in mind|The engine as feature packages: postponed, kept in mind (L-133)]]
@@ -61,6 +62,5 @@ conversation (20 Nov: "This is still postponed but I think we should flag it so 
 - [[Survey D senses and interface, against the patterns hypothesis…|Survey D: senses and interface, against the patterns hypothesis…]]
 - [[00 The frame for the design package (shared conventions)|00: The frame for the design package (shared conventions)]]
 - [[03 The orchestrator the stage contract, keys, cache, repair…|03: The orchestrator: the stage contract, keys, cache, repair…]]
-- [[05 The society the stages holdings, people, and livelihoods with…|05: The society: the stages holdings, people, and livelihoods with…]]
-- … and 4 more
+- … and 5 more
 - *and 5 index or audit notes*

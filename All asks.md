@@ -74,7 +74,6 @@
 - [[QA-37 Whether the engine gets one diagnostics stream|Whether the engine gets one diagnostics stream (QA-37)]] (open)
 - [[QA-36 Whether a mechanism has a lifecycle|Whether a mechanism has a lifecycle (QA-36)]] (open)
 - [[Q-35 Run findings with no owner yet|Run findings with no owner yet (Q-35)]] (open)
-- [[QA-35 Whether the architecture overhaul Zach opened on 24 Nov|Whether the architecture overhaul Zach opened on 24 Nov (QA-35)]] (open)
 - [[QA-33 Whether simple crafts should start lower now every world learns by…|Whether simple crafts should start lower now every world learns by… (QA-33)]] (open)
 - [[QA-32 Whether to rebuild the people of the peoples world w4 and the…|Whether to rebuild the people of the peoples world w4 and the… (QA-32)]] (open)
 - [[Q-30 livestock.md's fence upkeep (D2-130) and D4-114|livestock.md's fence upkeep (D2-130) and D4-114 (Q-30)]] (open)
@@ -123,7 +122,7 @@
 - [[Q-RR3 The human player's first interface|The human player's first interface (Q-RR3)]] (open)
 - [[Q-RR5 A replay test with shuffled completion order of model calls|A replay test with shuffled completion order of model calls (Q-RR5)]] (open)
 
-## Closed (116)
+## Closed (117)
 - [[Q-247 Opus heads and Haiku households in Fallowmere andor the Scattering|Opus heads and Haiku households in Fallowmere and/or the Scattering (Q-247)]]
 - [[Q-245 Whether to fix take's matching|Whether to fix take's matching (Q-245)]]
 - [[Q-237 Whether a child raised in the other people's household is played by…|Whether a child raised in the other people's household is played by… (Q-237)]]
@@ -191,6 +190,7 @@
 - [[Q-38 Brief 3 as built, and its gate|Brief 3 as built, and its gate (Q-38)]]
 - [[Q-37 Brief 2 as built, and what its gate found|Brief 2 as built, and what its gate found (Q-37)]]
 - [[Q-36 Brief 1 as built differs from the brief in 16 places|Brief 1 as built differs from the brief in 16 places (Q-36)]]
+- [[QA-35 Whether the architecture overhaul Zach opened on 24 Nov|Whether the architecture overhaul Zach opened on 24 Nov (QA-35)]]
 - [[Q-34 Defaults taken under D2-207|Defaults taken under D2-207 (Q-34)]]
 - [[QA-34 Whether phase PRs still wait for Zach's look|Whether phase PRs still wait for Zach's look (QA-34)]]
 - [[Q-33 forays.md's open questions|forays.md's open questions (Q-33)]]

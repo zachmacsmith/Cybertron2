@@ -60,7 +60,6 @@
 - [[L-136 News of a famine does not travel|News of a famine does not travel (L-136)]] (open)
 - [[L-135 Debts of the dead are never settled|Debts of the dead are never settled (L-135)]] (open)
 - [[L-134 No loans of goods|No loans of goods (L-134)]] (open)
-- [[L-133 The engine as feature packages postponed, kept in mind|The engine as feature packages: postponed, kept in mind (L-133)]] (open)
 - [[L-131 The wild layer's live points from briefs 1 to 3|The wild layer's live points from briefs 1 to 3 (L-131)]] (open)
 - [[L-129 A wiki of the world's rules, generated from the development process…|A wiki of the world's rules, generated from the development process… (L-129)]] (open)
 - [[L-128 'salt pan' names two things|'salt pan' names two things (L-128)]] (open)
@@ -166,7 +165,7 @@
 - [[LB-1 Eelmouth's weir writes three building fields the declared world shape…|Eelmouth's weir writes three building fields the declared world shape… (LB-1)]] (open)
 - [[LV-1 Generator caching|Generator caching (LV-1)]] (open)
 
-## Closed (9)
+## Closed (10)
 - [[L-203 When W-111's gate-at-run|When W-111's gate-at-run (L-203)]]
 - [[L-189 Interface and resolver faults from World 0b's refusals|Interface and resolver faults from World 0b's refusals (L-189)]]
 - [[L-179 Every take's line says 'food worth about 1 meal' at the least|Every take's line says 'food worth about 1 meal' at the least (L-179)]]
@@ -174,5 +173,6 @@
 - [[L-175 Teaching, partnerships and joins settled before the evening, so a…|Teaching, partnerships and joins settled before the evening, so a… (L-175)]]
 - [[L-148 The wild's clock|The wild's clock (L-148)]]
 - [[L-137 Stores may be too strong against preserving|Stores may be too strong against preserving (L-137)]]
+- [[L-133 The engine as feature packages postponed, kept in mind|The engine as feature packages: postponed, kept in mind (L-133)]]
 - [[L-12 (Closed 2 Nov|(Closed 2 Nov (L-12)]]
 - [[L-3 (Closed 2 Nov|(Closed 2 Nov (L-3)]]

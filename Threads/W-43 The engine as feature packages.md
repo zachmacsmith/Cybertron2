@@ -22,8 +22,8 @@ inventory written (five files); the proposal revised into a design specification
 
 ## Linked
 - under it: [[D2-243 The verbs and the livelihood archetypes are reshaped first, as their…|The verbs and the livelihood archetypes are reshaped first, as their… (D2-243)]] (live)
-- under it: [[D2-244 The engine's reworking into feature packages|The engine's reworking into feature packages (D2-244)]] (live)
-- under it: [[L-133 The engine as feature packages postponed, kept in mind|The engine as feature packages: postponed, kept in mind (L-133)]] (open)
+- under it: [[D2-244 The engine's reworking into feature packages|The engine's reworking into feature packages (D2-244)]] (replaced)
+- under it: [[L-133 The engine as feature packages postponed, kept in mind|The engine as feature packages: postponed, kept in mind (L-133)]] (closed)
 
 
 ## Mentioned by

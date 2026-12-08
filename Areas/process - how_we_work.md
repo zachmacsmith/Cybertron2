@@ -15,7 +15,6 @@
 - [[D2-239 Zach's views and the hand-offs|Zach's views and the hand-offs (D2-239)]]
 - [[D2-240 The Obsidian vault is a local folder Zach opens whenever he likes…|The Obsidian vault is a local folder Zach opens whenever he likes… (D2-240)]]
 - [[D2-243 The verbs and the livelihood archetypes are reshaped first, as their…|The verbs and the livelihood archetypes are reshaped first, as their… (D2-243)]]
-- [[D2-244 The engine's reworking into feature packages|The engine's reworking into feature packages (D2-244)]]
 - [[D2-253 Zach's decisions about the process and its mechanisms are kept…|Zach's decisions about the process and its mechanisms are kept… (D2-253)]]
 - [[D2-254 Everything shown to Zach names each question, proposal, thread or…|Everything shown to Zach names each question, proposal, thread or… (D2-254)]]
 - [[D2-277 Every idea explored in conversation is written down before moving on|Every idea explored in conversation is written down before moving on (D2-277)]]
@@ -33,6 +32,7 @@
 - [[D5-27 Every run played by models is published to the Hugging Face dataset…|Every run played by models is published to the Hugging Face dataset… (D5-27)]]
 - [[DA-4 Code (cybertron2, c2viz, tests, tools, pyproject.toml) lands on…|Code (cybertron2/, c2viz/, tests/, tools/, pyproject.toml) lands on… (DA-4)]]
 - [[DA-12 The overhaul's code reaches main one step at a time|The overhaul's code reaches main one step at a time (DA-12)]]
+- [[DA-13 The engine's rework is no longer postponed|The engine's rework is no longer postponed (DA-13)]]
 - [[DR-1 Substitute, don't layer|Substitute, don't layer (DR-1)]]
 - [[DR-2 Shared records and decisions live on main, never stranded on feature…|Shared records and decisions live on main, never stranded on feature… (DR-2)]]
 - [[DV-1 Every new record id|Every new record id (DV-1)]]
@@ -40,7 +40,10 @@
 - [[DV-6 All generator code|All generator code (DV-6)]]
 - [[DV-9 Text Zach pastes from another model|Text Zach pastes from another model (DV-9)]]
 
+*Replaced: [[D2-244 The engine's reworking into feature packages|D2-244]]*
+
 ## Open here
 - [[Q-67 Confirm three rules the sessions follow without your own words behind…|Confirm three rules the sessions follow without your own words behind… (Q-67)]] (open)
 - [[W-73 Fishing, hunting and their materials developed together|Fishing, hunting and their materials developed together (W-73)]] (waiting)
 - [[W-85 The wave's integrated design|The wave's integrated design (W-85)]] (active)
+- [[W-112 Priority thread b|Priority thread b (W-112)]] (active)
