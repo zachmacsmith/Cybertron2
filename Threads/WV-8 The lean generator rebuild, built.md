@@ -9,7 +9,7 @@ updated: "2026-12-08"
 
 *active · c2viz · touched 8 Dec (today)*
 
-> **Next:** A4 built as the capacity interface only ([[DV-11 A4 is the capacity interface only|DV-11]]), on PR #25's branch; PR #25 waits on Zach's look ([[DA-12 The overhaul's code reaches main one step at a time|DA-12]]). Then A5 (the engine reads the built world), after the package cut is agreed with arch
+> **Next:** Forward people build deleted ([[DV-12 The people stage has one build, backward|DV-12]]), on PR #25's branch; the knowledge stage answered (knowledge_seeding.md) and asked ([[QV-16 Whether knowledge|QV-16]]); backward's two fixes offered ([[OV-21 Fix the backward people build's two faults found in the comparison|OV-21]]). PR #25 waits on Zach's look ([[DA-12 The overhaul's code reaches main one step at a time|DA-12]]). Then A5 (the engine reads the built world; blocked on arch's [[CR-1 Package cut and gate placement conflict between generator redesign|CR-1]]).
 
 ## What it is
 The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): determinism, the built world as a directory with its creation record and attempts log, the validated statement, then forward stages
@@ -29,6 +29,7 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - under it: [[DV-9 Text Zach pastes from another model|Text Zach pastes from another model (DV-9)]] (live)
 - under it: [[DV-10 A4b (one layer file per stage, a runner that starts from any stage)…|A4b (one layer file per stage, a runner that starts from any stage)… (DV-10)]] (live)
 - under it: [[DV-11 A4 is the capacity interface only|A4 is the capacity interface only (DV-11)]] (live)
+- under it: [[DV-12 The people stage has one build, backward|The people stage has one build, backward (DV-12)]] (live)
 - under it: [[LV-1 Generator caching|Generator caching (LV-1)]] (open)
 - under it: [[LV-2 A lake or river village draws no fisher|A lake or river village draws no fisher (LV-2)]] (open)
 - under it: [[OV-11 Add a cut step to the lean rebuild's plan|Add a cut step to the lean rebuild's plan (OV-11)]] (closed)
@@ -36,13 +37,15 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - under it: [[OV-13 Rebuild the society half of the generator from the ground up|Rebuild the society half of the generator from the ground up (OV-13)]] (closed)
 - under it: [[OV-14 Split the built world into one layer file per stage|Split the built world into one layer file per stage (OV-14)]] (closed)
 - under it: [[OV-15 Build richness with A4|Build richness with A4 (OV-15)]] (open)
-- under it: [[OV-16 Cut the people stage to one build|Cut the people stage to one build (OV-16)]] (open)
+- under it: [[OV-16 Cut the people stage to one build|Cut the people stage to one build (OV-16)]] (closed)
 - under it: [[OV-17 Design the one capacity model to grow with the engine|Design the one capacity model to grow with the engine (OV-17)]] (open)
 - under it: [[OV-18 Write the stage layers as JSON, as planned, not YAML|Write the stage layers as JSON, as planned, not YAML (OV-18)]] (open)
 - under it: [[OV-19 Propose to 37.4 and arch|Propose to 37.4 and arch (OV-19)]] (open)
 - under it: [[OV-20 Evaluate the two people builds|Evaluate the two people builds (OV-20)]] (open)
+- under it: [[OV-21 Fix the backward people build's two faults found in the comparison|Fix the backward people build's two faults found in the comparison (OV-21)]] (open)
 - under it: [[QV-14 Whether a generated world whose households fail the run gate is…|Whether a generated world whose households fail the run gate is… (QV-14)]] (open)
 - under it: [[QV-15 Whether every farming household keeps a cow or two on the common, or…|Whether every farming household keeps a cow or two on the common, or… (QV-15)]] (open)
+- under it: [[QV-16 Whether knowledge|Whether knowledge (QV-16)]] (open)
 
 
 ## Mentioned by
@@ -52,8 +55,10 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - [[DV-9 Text Zach pastes from another model|Text Zach pastes from another model (DV-9)]]
 - [[DV-10 A4b (one layer file per stage, a runner that starts from any stage)…|A4b (one layer file per stage, a runner that starts from any stage)… (DV-10)]]
 - [[DV-11 A4 is the capacity interface only|A4 is the capacity interface only (DV-11)]]
+- [[DV-12 The people stage has one build, backward|The people stage has one build, backward (DV-12)]]
 - [[QV-14 Whether a generated world whose households fail the run gate is…|Whether a generated world whose households fail the run gate is… (QV-14)]]
 - [[QV-15 Whether every farming household keeps a cow or two on the common, or…|Whether every farming household keeps a cow or two on the common, or… (QV-15)]]
+- [[QV-16 Whether knowledge|Whether knowledge (QV-16)]]
 - [[WV-7 The generator redesign's design package|The generator redesign's design package (WV-7)]]
 - [[LV-1 Generator caching|Generator caching (LV-1)]]
 - [[LV-2 A lake or river village draws no fisher|A lake or river village draws no fisher (LV-2)]]
@@ -67,6 +72,8 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - [[OV-18 Write the stage layers as JSON, as planned, not YAML|Write the stage layers as JSON, as planned, not YAML (OV-18)]]
 - [[OV-19 Propose to 37.4 and arch|Propose to 37.4 and arch (OV-19)]]
 - [[OV-20 Evaluate the two people builds|Evaluate the two people builds (OV-20)]]
+- [[OV-21 Fix the backward people build's two faults found in the comparison|Fix the backward people build's two faults found in the comparison (OV-21)]]
 - [[Proposal a world as a built artefact what a world is, how it is…|Proposal: a world as a built artefact: what a world is, how it is…]]
 - [[The world record's shape and its version|The world record's shape and its version]]
 - [[07 The build plan (short)|07: The build plan (short)]]
+- [[When and where knowledge is seeded, and whether it should be its own…|When and where knowledge is seeded, and whether it should be its own…]]

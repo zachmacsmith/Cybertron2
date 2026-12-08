@@ -29,4 +29,5 @@ conversation (24 Nov: "[[QV-1 Whether a craft a spouse brings from their birth h
 - [[Proposal world generation as one history, with pins met in the loop|Proposal: world generation as one history, with pins met in the loop]]
 - [[Seeded populations|Seeded populations]]
 - [[05 The society the stages holdings, people, and livelihoods with…|05: The society: the stages holdings, people, and livelihoods with…]]
+- [[When and where knowledge is seeded, and whether it should be its own…|When and where knowledge is seeded, and whether it should be its own…]]
 - *and 1 index or audit notes*

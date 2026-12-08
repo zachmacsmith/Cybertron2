@@ -22,6 +22,7 @@ updated: "2026-12-08"
 
 
 ## Mentioned by
+- [[WV-8 The lean generator rebuild, built|The lean generator rebuild, built (WV-8)]]
 - [[The satellites builders, analyses, players and readers outside the…|The satellites: builders, analyses, players and readers outside the…]]
 - [[07 The build plan (short)|07: The build plan (short)]]
 - [[08 Independent design critique of the generator redesign package…|08: Independent design critique of the generator redesign package…]]
