@@ -43,6 +43,6 @@ The files beside each world and `keep_land`'s fall back (after A5); the 18 world
 
 ## Open, for Zach
 
-- Q-45: whether the backward people build becomes the default (A3 is built for both).
+- Q-45: whether the backward people build becomes the default (A3 is built for both). The default is forward; backward is the statement's `population: {build: backward}`. With A3b, the 18 configurations at seed 1 pass the run gate 18 of 18 either way (backward: 28 people in 17 of them). Backward people at one seed are the same households in every configuration (Bell 6, Cole 4, Holt 5, ...): the households are drawn from the seed and the surnames, which do not read the land; forward varies (25 to 39) through its simulated history.
 - QV-7: the lake stage shapes the land for one stated fact (a lake), within 6 m; the rest of the question stays open.
 - QV-12 and QV-13 (world_as_built.md §11).
