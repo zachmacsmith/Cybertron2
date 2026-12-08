@@ -27,14 +27,17 @@ pull request 2 merged 8 Dec with a merge commit (3e5a9173) at Zach's word; CI on
 ## Linked
 - parent: [[WR-1 Record-keeping to enforcement redesign|Record-keeping to enforcement redesign (WR-1)]]
 - under it: [[LB-1 Eelmouth's weir writes three building fields the declared world shape…|Eelmouth's weir writes three building fields the declared world shape… (LB-1)]] (open)
+- under it: [[LB-2 records land leaves the landed record commits on the code branch|records land leaves the landed record commits on the code branch (LB-2)]] (open)
 - under it: [[OB-1 Open two pull requests to main once WB-1's CI run is green|Open two pull requests to main once WB-1's CI run is green (OB-1)]] (closed)
 - under it: [[OB-2 Split pull request 2|Split pull request 2 (OB-2)]] (closed)
 - under it: [[OB-3 Build records commit opening and auto-merging records-only pull…|Build records commit opening and auto-merging records-only pull… (OB-3)]] (closed)
 
 
 ## Mentioned by
+- [[WB-3 records land|records land (WB-3)]]
 - [[LA-3 Rewinding or forking a run with an evening or a night's urgent call…|Rewinding or forking a run with an evening or a night's urgent call… (LA-3)]]
 - [[LB-1 Eelmouth's weir writes three building fields the declared world shape…|Eelmouth's weir writes three building fields the declared world shape… (LB-1)]]
+- [[LB-2 records land leaves the landed record commits on the code branch|records land leaves the landed record commits on the code branch (LB-2)]]
 - [[OB-1 Open two pull requests to main once WB-1's CI run is green|Open two pull requests to main once WB-1's CI run is green (OB-1)]]
 - [[OB-2 Split pull request 2|Split pull request 2 (OB-2)]]
 - [[OB-3 Build records commit opening and auto-merging records-only pull…|Build records commit opening and auto-merging records-only pull… (OB-3)]]

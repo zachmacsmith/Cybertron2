@@ -63,14 +63,13 @@
 - [[WA-5 Levels of abstraction|Levels of abstraction (WA-5)]] (queued)
 - [[WA-4 The society layer and what the engine may know about a society|The society layer and what the engine may know about a society (WA-4)]] (queued)
 - [[WA-3 Reacting within the day|Reacting within the day (WA-3)]] (active)
-- [[WB-3 records land|records land (WB-3)]] (queued)
 - [[WA-2 Time within a day as a spine seam|Time within a day as a spine seam (WA-2)]] (active)
 - [[WB-2 The replay safety net|The replay safety net (WB-2)]] (active)
 - [[WA-1 Goods with identity|Goods with identity (WA-1)]] (active)
 - [[WB-1 Report-only CI for code|Report-only CI for code (WB-1)]] (active)
 - [[WR-1 Record-keeping to enforcement redesign|Record-keeping to enforcement redesign (WR-1)]] (active)
 
-## Closed (83)
+## Closed (84)
 - [[W-219 Fallowmere with each household head on Fable 5.2 and the rest on…|Fallowmere with each household head on Fable 5.2 and the rest on… (W-219)]]
 - [[W-218 Opus-heads arms rerun on the code their worlds' 5.5 arms ran on|Opus-heads arms rerun on the code their worlds' 5.5 arms ran on (W-218)]]
 - [[W-217 All-Haiku 5.5 controls of Fallowmere|All-Haiku 5.5 controls of Fallowmere (W-217)]]
@@ -149,6 +148,7 @@
 - [[W-5 37.2's own hygiene items|37.2's own hygiene items (W-5)]]
 - [[W-4 wild_behaviour.md v3|wild_behaviour.md v3 (W-4)]]
 - [[W-3 Records restructure|Records restructure (W-3)]]
+- [[WB-3 records land|records land (WB-3)]]
 - [[W-2 Build briefs 2 and 3, the 20 dry test arms, the spring live run|Build briefs 2 and 3, the 20 dry test arms, the spring live run (W-2)]]
 - [[WV-2 The backward family-tree build bridged into world generation as an…|The backward family-tree build bridged into world generation as an… (WV-2)]]
 - [[W-1 Build brief 1|Build brief 1 (W-1)]]

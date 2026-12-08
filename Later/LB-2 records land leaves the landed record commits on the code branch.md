@@ -14,4 +14,8 @@ updated: "2026-12-08"
 
 
 ## Linked
-- parent: [[WB-3 records land|records land (WB-3)]]
+- parent: [[WB-1 Report-only CI for code|Report-only CI for code (WB-1)]]
+
+
+## Mentioned by
+- [[WB-3 records land|records land (WB-3)]]
