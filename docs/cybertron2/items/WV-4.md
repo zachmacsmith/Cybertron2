@@ -6,9 +6,10 @@ owner: c2viz
 state: paused
 created: "2026-12-07"
 seq: 118
-parent: ["W-38"]
+parent: ["W-38", "WV-6"]
 next: Zach to read the design and the prototype's results, and answer QV-7 to QV-10
 notes: "proposal written; land prototype full sweep (267 of 270 met; today's pins 72); sized lake met 52 of 52 but banks most of its rim (belongs in the build's lake stage); use stage first part: livelihoods drawn, gate in the loop, 16 of 18 default worlds pass their own gate (from 0); not prototyped: use within bounds and the aims' ladder, the household layer, links, soft pins"
+relates_why: ["WV-6: folded under the generator redesign (Zach, 8 Dec)"]
 started: 7 Dec
 table: paused
 touched: 7 Dec
