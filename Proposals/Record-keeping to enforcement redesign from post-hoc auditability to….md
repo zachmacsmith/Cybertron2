@@ -91,7 +91,7 @@ Forensic measurements taken on 8 Dec 2026 across `main` and all five active `cla
 - **Streetlight / write-only bias:** While `records.py` succeeded at *opening* items (920 items; 64% of active branch commits touch item files; 69% of recent `main` commits are records/docs), *closing, updating, and enforcing code/checks* degraded:
   - `hygiene.py` chores grew monotonically from **122 (9 Nov) → 181 (20 Nov) → 274 (24 Nov) → 310 (8 Dec)** (`115` decisions missing from spec, `54` stale spec files, `157` `OPEN.md` findings, `46` `WORK.md` findings).
   - Long-lived branches hid work from `main` entirely: `claude/fervent-carson-601q18` holds **328 unmerged commits including 28+ decisions (`[[D5-1 Monoculture benchmark runs seed the graded goal line, in the same…|D5-1]]` to `[[D5-28 The lines a person keeps word for word|D5-28]]`)** invisible in `main`'s `DECISIONS.md`; `claude/zen-mayer-5so84r` holds 100; `claude/eloquent-cori-2382wu` holds 60.
-  - Active cross-branch collision already occurred (`W4-1` on `pensive-ramanujan` bumps `WORLD_SCHEMA = 16`, colliding with `[[WA-1 Goods with identity|WA-1]]`'s planned schema 16).
+  - Active cross-branch collision already occurred (`[[W4-1 Node positions|W4-1]]` on `pensive-ramanujan` bumps `WORLD_SCHEMA = 16`, colliding with `[[WA-1 Goods with identity|WA-1]]`'s planned schema 16).
   - During the same week `records.py` launched, the engine suffered 14 regressions (`wave_regressions.md`), 40/74 unbuilt design gaps (`build_gaps.md`), a 3× jump in named-branch density (`A_physics.md`), and systematic check-weakening (`02zzzp_overfit`).
 
 Moving enforcement from post-hoc prose and bookkeeping to **in-the-moment mechanical gates** fixes the actual incentive loop AI sessions optimize against.

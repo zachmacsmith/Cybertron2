@@ -69,7 +69,7 @@
 - [[WB-1 Report-only CI for code|Report-only CI for code (WB-1)]] (active)
 - [[WR-1 Record-keeping to enforcement redesign|Record-keeping to enforcement redesign (WR-1)]] (active)
 
-## Closed (82)
+## Closed (83)
 - [[W-219 Fallowmere with each household head on Fable 5.2 and the rest on…|Fallowmere with each household head on Fable 5.2 and the rest on… (W-219)]]
 - [[W-218 Opus-heads arms rerun on the code their worlds' 5.5 arms ran on|Opus-heads arms rerun on the code their worlds' 5.5 arms ran on (W-218)]]
 - [[W-217 All-Haiku 5.5 controls of Fallowmere|All-Haiku 5.5 controls of Fallowmere (W-217)]]
@@ -151,4 +151,5 @@
 - [[W-2 Build briefs 2 and 3, the 20 dry test arms, the spring live run|Build briefs 2 and 3, the 20 dry test arms, the spring live run (W-2)]]
 - [[WV-2 The backward family-tree build bridged into world generation as an…|The backward family-tree build bridged into world generation as an… (WV-2)]]
 - [[W-1 Build brief 1|Build brief 1 (W-1)]]
+- [[W4-1 Node positions|Node positions (W4-1)]]
 - [[WV-1 Every record id carries the code of the session that made it|Every record id carries the code of the session that made it (WV-1)]]

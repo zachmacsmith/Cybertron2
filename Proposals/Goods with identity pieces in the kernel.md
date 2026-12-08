@@ -114,7 +114,7 @@ document is somewhere.
 
    The feature that owns an item kind declares its fields and their sign rows, and does whatever reading of them its rules need.
    This keeps [[DA-5 People enforce|DA-5]] and target.md §18d: the record is an object people make, hold, read, copy, forge and burn.
-8. **Schema.** The next world schema (16 is already taken by node positions on another branch, W4-1; numbered with 37.4
+8. **Schema.** The next world schema (16 is already taken by node positions on another branch, [[W4-1 Node positions|W4-1]]; numbered with 37.4
    when either lands) adds:
    - for identity kinds, `pieces` entries with `id`, `made` and the declared fields;
    - a top-level counter `piece_seq`.
@@ -220,7 +220,7 @@ Estimate (unverified): steps 1 to 3 take about 3 to 5 builder-days. Step 1 depen
     an existing mechanism, plus identity. It is smaller than §21 said.
   - **Found while reading:** the death bypass ([[LA-2 Gear's wear is lost at death|LA-2]]), checked on Eelmouth.
 - **8 Dec 2026 (an outside review, checked: docs/review/41_architecture/review_8dec.md):**
-  - the schema number is left to the next free one, since 16 is taken on another branch (W4-1);
+  - the schema number is left to the next free one, since 16 is taken on another branch ([[W4-1 Node positions|W4-1]]);
   - open question 1 gains a recommendation: take the piece only when one is held, otherwise refuse with the list;
   - three questions are added:
     - 7. **Laid gear:** what happens to an identity piece laid with `lay` and lifted with `unlay` (`set.gear`, `set.pieces`), which

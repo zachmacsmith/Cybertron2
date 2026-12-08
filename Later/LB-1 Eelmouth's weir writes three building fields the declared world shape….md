@@ -12,7 +12,7 @@ updated: "2026-12-08"
 ## Later
 
 
-**Waits on:** the world schema's owner (37.4, spec/core/world_schema.md) to declare the weir's fields once the schema-16 collision between W4-1 and [[WA-1 Goods with identity|WA-1]] is settled
+**Waits on:** the world schema's owner (37.4, spec/core/world_schema.md) to declare the weir's fields once the schema-16 collision between [[W4-1 Node positions|W4-1]] and [[WA-1 Goods with identity|WA-1]] is settled
 
 
 ## Linked
