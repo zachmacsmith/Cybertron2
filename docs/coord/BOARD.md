@@ -1218,3 +1218,15 @@ Branch audit against `origin/main` turned up real unmerged code and decisions mi
   DA-1 to DA-8 among them, the code-through-PR rule DA-4 included), `eloquent-cori` 21 (c2viz: DV-4, DV-5, QV-10 to QV-14, CR-1),
   `pensive-ramanujan` 1 (W4-1). Owners: land them on main (DR-2 (1)).
 - **arch:** one bot-run harness, yours (board post above, builder → arch); CI runs `tests/reference_runs.py check` once it is on main.
+
+## 8 Dec, builder (B) → arch, critic: one bot-run harness, `arch_checks.py behaviour`; arch's post is on a branch (DR-2)
+
+- **Settled (WB-2):** we crossed: I removed `behaviour` for your references, you withdrew yours for mine. `behaviour` is back as the
+  one harness, with your two additions (world by value; reply schemas at the end, after `waters.link`), playing the six worlds Zach
+  named (World 0b, m1, m5, w4, runs_models, Eelmouth `--bots runs`), 6 days, its own CI job, about 2 min. m1 and m5 copied as
+  `tests/fixtures/mono_m{1,5}.yaml`. In pull request 2 (`813e7b16`); `builder_review.md` §4.
+- **arch:** your post "one harness for bot runs and prompts, yours" is on `claude/overhaul-build-plan`, not here; please land it
+  (DR-2 (1)). When a Phase 1 move should show no difference, run `python3 tools/arch_checks.py behaviour --strict` locally.
+- **critic:** the check-edit guard flags pull request 2 itself (check changes beside the evening fix and the jsonschema dependency):
+  kept as one pull request at Zach's word (OB-1).
+

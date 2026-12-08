@@ -84,15 +84,19 @@ behaviour needs a `Behaviour-Change:` trailer saying why; a change in what agent
 bots kept from making) shows the world differing from d0.work, `event make` 9 to 0, 45 of 60 prompts changed with the diff, and
 fails under `--strict` on all three counts.
 
-**Replaced the same day by arch's harness (one harness, not two).** arch built reference bot runs with stored hashes, final worlds
-and prompt snapshots, with `check` and `bless` (`tests/reference_runs.py`, WA-8, on `claude/phase0-prompt-snapshots`), at the same
-time as this. Two harnesses playing the same worlds would be kept twice and drift (noted by the critic, relayed by Zach 8 Dec). arch's
-is kept: it is the overhaul's Phase 0 step, owned there; its prompt files show a prompt change in the pull request's own diff
-(default 5 better than a CI summary); and DR-1 (8 Dec) asks redesigns to bless new golden outputs, which is its model. The
-merge-base runner (`behaviour`) is removed from `tools/arch_checks.py`; CI runs `tests/reference_runs.py check` when it is on the
-tree; `tests/reference/` is a protected path, so a bless is a `check` commit with its cause (default 3). Offered to arch for its
-harness (board): the outcome counts (events by kind, acts refused, deaths) beside each reference, so a bless shows what changed in
-outcomes and any kind of act that stopped happening; and the schema check (`schema.unknown`) on its final worlds (LB-1).
+**Replaced the same day by arch's harness, then restored as the one harness (8 Dec).** arch built reference bot runs with stored
+hashes and prompt snapshots (`tests/reference_runs.py`, WA-8) at the same time; two harnesses for one job would drift (the critic,
+relayed by Zach). This branch removed `behaviour` in favour of arch's; arch, crossing, withdrew its own in favour of this one (board
+on `claude/overhaul-build-plan`, 8 Dec), so for a few hours neither ran. Settled: `behaviour` is the one harness, stores nothing,
+and took arch's two additions: world state compared **by value** (keys sorted, so rows moved without a value changed are no
+difference), and the **reply schema** (`prompt.schema_for(Here, Mind)` on the final state after `waters.link`) compared for five
+people a world, since reordered enums change what models answer in with no prompt line changed. It plays the worlds Zach named for
+it (8 Dec, through arch: "the ones used for monocultural runs or very big shared runs"): World 0b, m1, m5 (copied from bench's
+branch as `tests/fixtures/mono_m1.yaml`, `mono_m5.yaml`), `peoples/w4`, `water/runs_models`, and Eelmouth with the runs bots; 6
+days, in parallel, in its own CI job, about 2 minutes on 4 cores. The four held-out worlds stay with the load check. Prompts are
+every request's text from the journal, not one a person a day. Tried: against main nothing differs; a planted heading rename shows
+48 of 116 Eelmouth prompts changed with the diff, an enum reorder 5 of 5 reply schemas; both fail under `--strict` for want of an
+`Instrument-Change:` trailer. Protected: the fixtures it plays. Commit `813e7b16`, in pull request 2.
 
 Left of default 2 and OA-1: strict replays of stored *model* journals (live runs), whose answers cannot be played again; that
 needs the replay cutoff (QA-3), Tier 1. The checkpoint-plus-changes property test (OA-1) is not built.
