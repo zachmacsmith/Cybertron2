@@ -12,6 +12,7 @@ in the file (calendar, lifespan, children, cast, `base:`) is kept as written and
 from __future__ import annotations
 
 import copy
+from dataclasses import dataclass
 import hashlib
 import json
 import math
@@ -285,6 +286,70 @@ def _note(report: dict, event: str, **facts) -> None:
 
 
 def _generate(spec: dict, path, people: bool, describe: bool, out_path, provisional: bool = False) -> tuple[dict, dict, dict]:
+    """The stages, forward (DV-5; WV-8 step 4): each takes what the ones before made and adds its own layer; a stage may refuse
+    (settle.Refused, or a check), never ask an earlier one to change."""
+    st = resolve(spec, path, people, describe, out_path, provisional)
+    reg = make_land(st)
+    pl = make_places(st, reg)
+    nodes, desc = make_parcels(st, reg, pl)
+    hold = make_holdings(st, reg, pl, nodes)
+    world = assemble(st, reg, pl, nodes, hold, desc)
+    failed = check_world(st, reg, pl, world)
+    if people and not failed:
+        make_people(st, pl, world)
+    return finish(st, reg, pl, world, failed)
+
+
+@dataclass
+class Setting:
+    """The statement resolved: what every stage reads of it."""
+    spec: dict
+    path: str | None
+    gen: dict
+    conf: dict
+    seed: int
+    settings: dict
+    people: bool
+    describe: object
+    out_path: str | None
+    provisional: bool
+    report: dict
+
+
+@dataclass
+class Region:
+    """The land: the cell grid and every field of it (physical.Land)."""
+    g: object
+    L: object
+
+
+@dataclass
+class Places:
+    """Sites, their land as parcels, roads and the other nodes, named."""
+    settlements: list
+    extra: list
+    roads: list
+    pic: dict
+    allnodes: list
+    villages: list
+    namer: object
+
+
+@dataclass
+class Described:
+    describer: object
+    model: object
+
+
+@dataclass
+class Holdings:
+    buildings: dict
+    herds: dict
+    lines: dict
+
+
+def resolve(spec: dict, path, people: bool, describe, out_path, provisional: bool) -> Setting:
+    """Stage 0: the statement's settings over the defaults, the seed, the base it sits in; the report begun."""
     gen = dict(spec.get("generate") or {})
     conf = _conf(gen)
     conf["_people"] = gen.get("_people") or {}
@@ -295,6 +360,12 @@ def _generate(spec: dict, path, people: bool, describe: bool, out_path, provisio
         "cells on a jittered square grid, not Poisson-disc points with Delaunay neighbours (scipy not installed)",
         "cells saved as .npz, not parquet (pyarrow not installed)",
         "people: generate.py once for the region as it stands (no kin between villages yet: 37.4's, later)"]}
+    return Setting(spec, path, gen, conf, seed, settings, people, describe, out_path, provisional, report)
+
+
+def make_land(st: Setting) -> Region:
+    """Stage 1: the land, from the configuration's shapes and the shapes the pins' words call for."""
+    gen, conf, seed, report = st.gen, st.conf, st.seed, st.report
     g = F.grid(seed, conf["size_km"], conf["km"])
     prims = M.primitives(conf)
     kinds = {p_["kind"] for p_ in prims}
@@ -311,6 +382,12 @@ def _generate(spec: dict, path, people: bool, describe: bool, out_path, provisio
     L = P.build(conf, g, prims)
     _note(report, "land made", cells=int(g.x.size), lakes=int(F.components(L.lake)[1]), rivers_laid=len(getattr(L, "rivers", None) or []),
           sea_share=round(float(L.sea.mean()), 3))
+    return Region(g, L)
+
+
+def make_places(st: Setting, reg: Region) -> Places:
+    """Stage 2: sites (pinned first), each settlement's land as parcels, roads and the nodes beyond, and names (D2-186)."""
+    gen, conf, seed, settings, report, L = st.gen, st.conf, st.seed, st.settings, st.report, reg.L
     places = {k: dict(v or {}) for k, v in (gen.get("places") or {}).items()}
     settlements = ST.settle(L, conf, settings, places)
     extra, roads, pic = R.build(L, conf, settlements)
@@ -325,6 +402,12 @@ def _generate(spec: dict, path, people: bool, describe: bool, out_path, provisio
     for s in allnodes:
         s.name = (s.key if s.key in places else conf["_names"].get(s.key)          # the second pass keeps the first's names: the
                   or namer.place(s.key, _place_facts(L, s, roads)))                  # people are drawn by them (D2-161)
+    return Places(settlements, extra, roads, pic, allnodes, villages, namer)
+
+
+def make_parcels(st: Setting, reg: Region, pl: Places) -> tuple[dict, Described]:
+    """Stage 3: each node and its parcels in the world's format, with their fixed land and descriptions."""
+    settings, describe, out_path, L, allnodes, namer = st.settings, st.describe, st.out_path, reg.L, pl.allnodes, pl.namer
     model = None
     if describe:
         cast = settings.get("cast") or {}
@@ -390,6 +473,12 @@ def _generate(spec: dict, path, people: bool, describe: bool, out_path, provisio
         node["elevation"] = round(float(np.mean(L.h[nrc])) if nrc is not None else float(L.h[r0, c0]), 1)
         node["rain_mm"] = round(node_rain, 0)
         nodes[s.key] = node
+    return nodes, Described(describer, model)
+
+
+def make_holdings(st: Setting, reg: Region, pl: Places, nodes: dict) -> Holdings:
+    """Stage 4: households, houses, herds and lines (D2-184); farming under way; each village's targets in the report."""
+    seed, report, roads, extra, villages = st.seed, st.report, pl.roads, pl.extra, pl.villages
     # households, houses, herds, claims, lines (D2-184)
     rg = keyed.rng(seed, "lines")
     surnames = list(SURNAMES)
@@ -458,6 +547,14 @@ def _generate(spec: dict, path, people: bool, describe: bool, out_path, provisio
                 nodes[s.key]["parcels"][p.pid].setdefault("state", {})["last_crop"] = "fallow" if i % 2 else "legumes"
         report["targets"][s.name] = {"households": s.households, "people": s.people, **{k: round(v, 2) for k, v in s.targets.items()},
                                      **s.facts}
+    return Holdings(buildings, herds, lines)
+
+
+def assemble(st: Setting, reg: Region, pl: Places, nodes: dict, hold: Holdings, desc: Described) -> dict:
+    """Stage 5: the world in the engine's format, with the wild layer's land summary and the bounds the people are drawn in."""
+    spec, gen, conf, seed, report, L = st.spec, st.gen, st.conf, st.seed, st.report, reg.L
+    roads, allnodes, buildings, herds, lines = pl.roads, pl.allnodes, hold.buildings, hold.herds, hold.lines
+    describer, model = desc.describer, desc.model
     world = {k: v for k, v in spec.items() if k != "generate"}
     world["generated"] = {"by": "cybertron2.landgen", "seed": seed, "configuration": conf.get("configuration")}
     world["nodes"] = nodes
@@ -479,6 +576,13 @@ def _generate(spec: dict, path, people: bool, describe: bool, out_path, provisio
     world.setdefault("sim", {"start": -36, "fertility": 0.24, "leave": 0.5, **(gen.get("sim") or {})})   # as the generated wide world
     describer.save()
     report["descriptions"] = {"model": model, "written": describer.calls, "failed": describer.failed}
+    return world
+
+
+def check_world(st: Setting, reg: Region, pl: Places, world: dict) -> list:
+    """Stage 6: the checks (D2-180); the ones that refuse, by name."""
+    gen, conf, settings, report, provisional, g, L = st.gen, st.conf, st.settings, st.report, st.provisional, reg.g, reg.L
+    settlements, extra, roads, allnodes = pl.settlements, pl.extra, pl.roads, pl.allnodes
     report["checks"] = checks(L, conf, gen, settlements, extra, roads, world, settings)
     report["nodes"] = {s.key: {"name": s.name, "kind": s.kind, "site_km": [round(float(g.x[s.site]), 2), round(float(g.y[s.site]), 2)],
                                "parcels": len(s.parcels)} for s in allnodes}
@@ -492,36 +596,47 @@ def _generate(spec: dict, path, people: bool, describe: bool, out_path, provisio
     _note(report, "checks", **{k: {"kind": v["kind"], "ok": bool(v["ok"])} for k, v in report["checks"].items()})
     if failed:
         _note(report, "refused", checks=failed)
-    if people and not failed:
-        from cybertron2.engine import generate as GEN
-        built = GEN.build(_merged_for_people(world, settings), seed)
-        for k in ("agents", "tree", "history", "generated"):
-            if k in built:
-                world[k] = built[k] if k != "generated" else {**world["generated"], "people": built[k]}
-        world.pop("lines", None)
-        world.pop("bounds", None)
-        world.pop("sim", None)
-        members = {}
-        for a in world.get("agents", {}).values():
-            members[a.get("household")] = members.get(a.get("household"), 0) + 1
-        _seed_ways(world, villages, seed)
-        report["checks"]["capacity, people as generated"] = _capacity_as_generated(world, settings, villages)
-        for b in world["buildings"].values():                              # a house holds its household: a bed each and one spare
-            n = members.get(b.get("household"), 0)                         # (D4-86), and stores for a week or so (D2-13)
-            if (b.get("fittings") or {}).get("beds") and n:
-                b["size"] = b["fittings"]["beds"] = max(4, n + 1)
-                b["stock"] = {"grain": 8 * n, "beans": 2 * n, "timber": 8, "firewood": 6 * n}
-        # the economic checks, on the world as it will run (review 02zl): a refuse-level failure refuses the world unless the file
-        # allows it as a designed hardship (`allow: [carrying burden]`); the rest are warnings in the report
-        from cybertron2.landgen import economy as EC
-        allowed = set(gen.get("allow") or [])
-        for k, v in EC.check(world).items():
-            report["checks"][f"economy: {k}"] = {"kind": "economy", "level": v["level"], "ok": v["ok"], "detail": v["detail"]}
-            if not v["ok"] and v["level"] == "refuse" and k not in allowed:
-                report["refused"].append(f"economy: {k}")
-        _note(report, "people made", people=len(world.get("agents") or {}), households=len(members),
-              economy={k: bool(v["ok"]) for k, v in report["checks"].items() if k.startswith("economy: ")},
-              refused=[k for k in report["refused"] if k.startswith("economy: ")])
+    return failed
+
+
+def make_people(st: Setting, pl: Places, world: dict) -> None:
+    """Stage 7: the people (engine/generate.py), the ways they know, houses sized to them, and the economic checks on the world
+    as it will run (review 02zl)."""
+    gen, seed, settings, report, villages = st.gen, st.seed, st.settings, st.report, pl.villages
+    from cybertron2.engine import generate as GEN
+    built = GEN.build(_merged_for_people(world, settings), seed)
+    for k in ("agents", "tree", "history", "generated"):
+        if k in built:
+            world[k] = built[k] if k != "generated" else {**world["generated"], "people": built[k]}
+    world.pop("lines", None)
+    world.pop("bounds", None)
+    world.pop("sim", None)
+    members = {}
+    for a in world.get("agents", {}).values():
+        members[a.get("household")] = members.get(a.get("household"), 0) + 1
+    _seed_ways(world, villages, seed)
+    report["checks"]["capacity, people as generated"] = _capacity_as_generated(world, settings, villages)
+    for b in world["buildings"].values():                              # a house holds its household: a bed each and one spare
+        n = members.get(b.get("household"), 0)                         # (D4-86), and stores for a week or so (D2-13)
+        if (b.get("fittings") or {}).get("beds") and n:
+            b["size"] = b["fittings"]["beds"] = max(4, n + 1)
+            b["stock"] = {"grain": 8 * n, "beans": 2 * n, "timber": 8, "firewood": 6 * n}
+    # the economic checks, on the world as it will run (review 02zl): a refuse-level failure refuses the world unless the file
+    # allows it as a designed hardship (`allow: [carrying burden]`); the rest are warnings in the report
+    from cybertron2.landgen import economy as EC
+    allowed = set(gen.get("allow") or [])
+    for k, v in EC.check(world).items():
+        report["checks"][f"economy: {k}"] = {"kind": "economy", "level": v["level"], "ok": v["ok"], "detail": v["detail"]}
+        if not v["ok"] and v["level"] == "refuse" and k not in allowed:
+            report["refused"].append(f"economy: {k}")
+    _note(report, "people made", people=len(world.get("agents") or {}), households=len(members),
+          economy={k: bool(v["ok"]) for k, v in report["checks"].items() if k.startswith("economy: ")},
+          refused=[k for k in report["refused"] if k.startswith("economy: ")])
+
+
+def finish(st: Setting, reg: Region, pl: Places, world: dict, failed: list) -> tuple[dict, dict, dict]:
+    """Stage 8: the predators' check, the cells as arrays, the picture's inputs."""
+    settings, report, provisional, g, L, allnodes, pic = st.settings, st.report, st.provisional, reg.g, reg.L, pl.allnodes, pl.pic
     if not provisional and not failed and "wild" in (({**settings, **world}).get("packs") or []):
         report["checks"]["predators within range"] = _predators(world, settings)
     cells = {"x": g.x, "y": g.y, "h": L.h, "sea": L.sea, "lake": L.lake, "slope": L.slope, "temp": L.temp, "moist": L.moist,

@@ -7,7 +7,7 @@ state: active
 created: "2026-12-08"
 seq: 131
 parent: ["WV-6"]
-next: "step 4: forward stages (write._generate cut into named functions with typed inputs; world ids of the stored statements unchanged), then a range report from the attempts log; step 5 (the engine reads the built world) after"
+next: "step 5: the engine reads the built world (World from a built world plus run settings; the land read-only outside w.s; day-0 spin-up and fish moved into the generator; 37.4 named on the merge). Also open: the three spikes await Zach's go"
 notes: started
 started: 8 Dec
 table: in_progress
