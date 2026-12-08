@@ -28,8 +28,10 @@ records landed on main 8 Dec under [[DR-2 Shared records and decisions live on m
 - parent: [[WR-1 Record-keeping to enforcement redesign|Record-keeping to enforcement redesign (WR-1)]]
 - under it: [[LB-1 Eelmouth's weir writes three building fields the declared world shape…|Eelmouth's weir writes three building fields the declared world shape… (LB-1)]] (open)
 - under it: [[OB-1 Open two pull requests to main once WB-1's CI run is green|Open two pull requests to main once WB-1's CI run is green (OB-1)]] (closed)
+- under it: [[OB-2 Split pull request 2|Split pull request 2 (OB-2)]] (open)
 
 
 ## Mentioned by
 - [[LB-1 Eelmouth's weir writes three building fields the declared world shape…|Eelmouth's weir writes three building fields the declared world shape… (LB-1)]]
 - [[OB-1 Open two pull requests to main once WB-1's CI run is green|Open two pull requests to main once WB-1's CI run is green (OB-1)]]
+- [[OB-2 Split pull request 2|Split pull request 2 (OB-2)]]
