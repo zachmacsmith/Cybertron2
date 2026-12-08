@@ -163,6 +163,7 @@ takes L-100 and up. Rows below L-60 keep their numbers.
 | Q-119 | **Whether a place is stated by its livelihoods (the engine's rows say what land each needs and what goods it needs and gives), with dependence between places drawn from them when a world does not state it; and the three strengths of a statement (must, aim, lean: place words are musts, numbers aims, adjectives leans)** | | c2viz |
 | Q-120 | **The build order of the fill-and-repair generator (eight steps, each useful alone, starting with nothing dropped silently and livelihoods in the generator) and who builds it (37.2 steps 1 to 7; the decision graph shared with the people stage)** | | c2viz |
 | Q-121 | **Whether every person is meant to set wicker traps at known once a world is built: the run gate then needs a trap maker within a day of every household, and a generator drawing livelihoods puts a basket maker in nearly every village (31 of 142 households in 18 default worlds)** | | c2viz |
+| Q-122 | **After the over-fitting audit (02zzzp): whether to adopt two working rules (a check is changed only with a stated reason it is wrong, otherwise its failure is recorded as a fault in the model; a constant is set against a range of worlds or data with its basis beside it, and one set so a single world passes is recorded as a default), and which faults to fix first** | | c2viz |
 
 ## Offers and promises
 

@@ -1,5 +1,11 @@
 # 02zzzo: the prototype's results (7 Dec 2026)
 
+**Corrected 8 Dec (W-115, `../02zzzp_overfit/README.md` §2):** the sweep graded the fill by its own search predicate. Read from the
+written parcels of the generator's own allocator, the fill meets every fact in 43 of 72 seed-1 stated worlds (70 on its own cells),
+today's pins in 11 (7); salt marsh holds in 5 of 17 places, downs in 3 of 18. "Fishes" is met as a cover only: generated water holds no
+fish. The use stage's "16 of 18 pass" is the objective the draw optimised, not evidence the worlds work. The lake's sweep numbers come
+from an earlier version of the tarn than the committed code.
+
 For W-114 and `proposals/generator_fill_repair.md` §7.2 and §8.1. The code is `proto/landfill/`. Raw results:
 `proto/landfill/results/` (`baseline.json`, `battery.json` and `summary.md`, `uses.json`, `edits.json`).
 

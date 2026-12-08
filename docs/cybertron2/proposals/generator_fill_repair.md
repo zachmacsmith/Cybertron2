@@ -39,6 +39,10 @@ in a fixed order and within bounds. Refusal is by name, and only of a must.
 **The one new rule (§2):** the land may be shaped to make a stated fact true, near where it is wanted. It is never shaped to meet a
 quantity.
 
+**Corrected 8 Dec (W-115, docs/review/37_growth/02zzzp_overfit/ §2):** read from the parcels the generator writes, not the fill's own
+masks, the fill meets every stated fact in 43 of 72 seed-1 worlds and today's pins in 11; the numbers below are on the fill's own masks,
+and the gate pass is what the draw optimised.
+
 **Prototyped (§7, §8.1):** on 216 stated worlds, today's pins met every fact in 19; fill met them in 213 (and 54 of 54 with no
 statement). Local repairs changed 0.1% of cells at 6 to 12 km (median); a coast is the region's change. A lake of a stated area is met
 every time, but belongs in the build's lake stage. Same statement, same sites: 6 of 6. Livelihoods drawn from the land with the run
@@ -359,6 +363,11 @@ settings of the run.
   lake of a stated area (met every time, but its rim shows it belongs in the build's lake stage, §7.3); a lever for places that will
   not stand together without a pair fact (§6); the use stage's first part, livelihoods drawn and the run gate in the loop (§8.1: 16 of
   18 default worlds pass their own gate, from none).
+- **8 Dec 2026:** an audit for over-fitting (W-115, 02zzzp) re-measured the prototype. Its sweep graded the fill by the predicate the
+  fill searched against; read from the written parcels, 43 of 72 seed-1 worlds meet every fact (today's pins 11), saltmarsh and downs
+  rarely reach a village's parcels, and no generated water holds fish. The use stage's gate pass was its objective. What it changes in
+  the design: every statement's test reads the world the engine runs (its parcels and stocks), by a check the fill did not search
+  against; a fact a control point makes on the cells is met only when the allocator gives the place its ground.
 
 ## Sources
 
