@@ -43,7 +43,8 @@ class Attempts:
                 "by": Path(sys.argv[0]).name, "statement": WF.statement_hash(statement) if statement is not None else None,   # as the manifest names it
                 "family": WF.family_hash(statement) if statement is not None else None,          # every seed of the statement
                 "seed": seed, "outcome": outcome, "reason": reason, "measures": WF.canon(measures or {}),
-                "git": self._code["git"], "dirty": self._code["dirty"], "generator_sha": self._code["generator_sha"]}
+                "git": self._code["git"], "dirty": self._code["dirty"], "generator_sha": self._code["generator_sha"],
+                "code_sha": self._code["code_sha"]}                       # all of cybertron2: the generator reads the engine too
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with open(self.path, "a") as f:
             f.write(json.dumps(line, default=str) + "\n")

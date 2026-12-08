@@ -138,3 +138,29 @@ def test_a_missing_layer_or_field_is_caught_and_attempts_join_their_world(tmp_pa
     np.savez_compressed(d / "land" / "cells.npz", **z)                     # a field gone
     with pytest.raises(ValueError, match="land.sea"):
         WF.read(d)
+
+
+def test_range_report_resume_builds_only_the_seeds_not_yet_logged(tmp_path, monkeypatch):
+    """An interrupted sweep picks up where it stopped: seeds logged by the same code and statement are read back, not built."""
+    import importlib.util
+    import os
+    import sys
+    import yaml as Y
+    sys.path.insert(0, os.path.dirname(__file__))
+    import test_cybertron2_landgen as TL
+    monkeypatch.setenv("CYBERTRON2_WORLDS", str(tmp_path / "store"))
+    spec_path = tmp_path / "small.yaml"
+    spec_path.write_text(Y.safe_dump(TL.spec()))
+    spec_ = importlib.util.spec_from_file_location("range_report", os.path.join(os.path.dirname(__file__), "..", "tools", "range_report.py"))
+    RR = importlib.util.module_from_spec(spec_)
+    spec_.loader.exec_module(RR)
+    built = []
+    real = RR.build
+    monkeypatch.setattr(RR, "build", lambda args: built.append(args[1]) or real(args))
+    RR.main([str(spec_path), "--seeds", "1-2"])
+    assert built == [1, 2]
+    built.clear()
+    RR.main([str(spec_path), "--seeds", "1-3", "--resume"])
+    assert built == [3]
+    lines = [x for x in (tmp_path / "store" / "attempts").glob("*.jsonl")]
+    assert len(lines) == 1 and len(lines[0].read_text().splitlines()) == 3
