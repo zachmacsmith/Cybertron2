@@ -7,7 +7,7 @@ state: active
 created: "2026-12-08"
 seq: 130
 parent: ["WV-6"]
-next: write the frame of shared conventions; six Fable authors; read each in full and check against code; reconcile; build plan
+next: six Fable authors writing design/01 to 06 (started 8 Dec); then read each in full, check claims in code, reconcile names and interfaces, write 07_build_plan.md and the package README
 notes: started
 started: 8 Dec
 table: in_progress
