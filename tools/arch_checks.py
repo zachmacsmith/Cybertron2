@@ -354,8 +354,13 @@ def play(args) -> int:
         tour = act_tour.tour(out)
     except Exception as e:  # noqa: BLE001 -- a tour that cannot run says so in the comparison
         tour = {"error": f"{type(e).__name__}: {e}"}
+    try:                                                     # the checkpoint property (WA-8, wave 0.2)
+        import checkpoint_property
+        prop = checkpoint_property.check(out)
+    except Exception as e:  # noqa: BLE001 -- a check that cannot run says so
+        prop = {"error": f"{type(e).__name__}: {e}"}
     (out / "summary.json").write_text(canonical({"steps": steps, "final": final, "counts": counts, "prompts": prompts,
-                                                 "schemas": schemas, "tour": tour}))
+                                                 "schemas": schemas, "tour": tour, "property": prop}))
     return 0
 
 
@@ -424,7 +429,7 @@ def behaviour(args) -> int:
         shutil.rmtree(tmp, ignore_errors=True)
     cs = commits(base)
     lines = [f"## Behaviour against the merge base ({args.base}, {base[:8]}): bot runs of {args.days} days", ""]
-    changed, shown, lost = [], [], []
+    changed, shown, lost, prop_bad = [], [], [], []
     for n in args.worlds:
         b, h = runs[(n, "base")], runs[(n, "here")]
         if "error" in b or "error" in h:
@@ -464,6 +469,18 @@ def behaviour(args) -> int:
             for k, x, y in tc["shown"]:
                 lines.append(f"- `{k[:140]}`: {str(x['r'])[:100]!r} -> {str(y['r'])[:100]!r}"
                              + ("" if x["r"] != y["r"] else f" (cost {x['c']} -> {y['c']}; state {x['h']} -> {y['h']})"))
+        pr = h.get("property") or {}
+        if "error" in pr or not pr:
+            lines += ["", f"Checkpoint property: does not run ({pr.get('error', 'missing')})"]
+        else:
+            import checkpoint_property
+            bad = checkpoint_property.unexpected(pr)
+            cls = collections.Counter(d["class"] for d in pr["differences"].values())
+            lines += ["", f"Checkpoint property ({pr['steps']} steps replayed): "
+                          + ("holds" if not bad else f"{len(bad)} written outside apply") + f"; designed {cls['designed']}, "
+                          f"known leaks {cls['known']} ({', '.join(k for k, d in pr['differences'].items() if d['class'] == 'known')})"]
+            lines += [f"- outside apply: `{x}`" for x in bad[:12]]
+            prop_bad += [f"`{n}` {x}" for x in bad]
         if dp:
             lines += first_diff(b["prompts"], h["prompts"], dp, "Prompts")
         if ds:
@@ -482,6 +499,9 @@ def behaviour(args) -> int:
         probs.append(f"what agents read changed ({', '.join(shown)}) and no commit says why in an `Instrument-Change:` trailer")
     if lost:
         probs.append("an outcome that happened at the base happens no more: " + "; ".join(lost))
+    if prop_bad:
+        probs.append("the checkpoint property fails (a write outside apply, or a change filed under the wrong step): "
+                     + "; ".join(prop_bad[:6]))
     lines += [f"- stated: {x}" for x in why_b + why_i] + [f"- problem: {x}" for x in probs]
     lines += ["", f"**behaviour: {'FAIL' if probs else 'ok'}**" + ("" if args.strict else " (report-only)")]
     print("\n".join(lines))
