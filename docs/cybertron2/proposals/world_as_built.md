@@ -173,6 +173,50 @@ together, not one after the other.
 **Not a git submodule:** the definitions change with both sides, often in one commit; a submodule would split those commits. The
 generator is versioned on its own by §2.4's stage hashes and release number, which need no separate repository.
 
+### 2.6 The creation record (added 8 Dec, Zach's question)
+
+Zach (8 Dec): "I didn't just mean provenance, but also a record of the creation, like how many worlds were explored, rejected, etc.
+whatever is relevant from the generation fill and explore process". Provenance (§2.4) says what code made a world; the creation
+record says **how it came to be this world and not another**. It is the generator's journal, as `run.db` is the run's.
+
+**Today nothing of this is kept.** The seed loops (`make_water_worlds.py:515`, `make_wild_region.py:319`, `make_nutrition_runs.py:265`)
+print each refused seed to the terminal and write the first world that passes; the kept world says nothing of the others.
+`make_water_worlds.py` also drops seeds whose world passed every check but missed the script's own wish (`ok()`: a lake of at least
+1 km² at home) without printing anything. That is selection on the very measure a run then studies (research 05 M1). fill and
+repair already asks for a report "always written, refused or not" with every repair and every default drawn
+(generator_fill_repair.md §8); this places it.
+
+**Two levels, because a refused world has no directory of its own:**
+
+1. **In each built world, `creation.jsonl`** (events in order, small) and its summary in `report.json`:
+   - each stage: variant, input hashes, time, cache hit or built;
+   - **each fact's origin**: stated, drawn, repaired, by hand or overridden, so a reader can tell what an author asked for from what
+     the generator chose (a lake of 3 km² stated, against one that happened to form);
+   - **what was explored**: where a stage chose among candidates (sites for a place, livelihoods for a household, a lake's level), how
+     many it considered, the measure each scored, and where the chosen one ranked;
+   - **each repair**: the failed check and its value, the request, the stage and lever it went to, the value after, rounds used;
+   - each override: its target, the value before and after;
+   - each check: its kind (D2-180), value, bound, and verdict, including those waived and why;
+   - the attempt this world was, of how many (below).
+2. **For each statement, an attempts log** (`attempts/<statement hash>.jsonl`, beside the world store): one line per build attempt,
+   kept or not: seed or key, generator hash, the stage it reached, the outcome (kept; refused at stage S by check C with the pins in
+   conflict; set aside by an outcome filter, with the filter named), and the headline measures (people, food and heat margins, the
+   lake's area, the number of repairs). A kept world's manifest points to its line.
+
+Failed attempts are logged by their measures and reasons, not stored whole: under the same generator hash they rebuild exactly from
+statement and key (§6's cache), so the record is enough to bring one back.
+
+**What it is for:**
+- **Selection is visible.** "Kept at attempt 4 of 10; 3 refused by capacity, 2 set aside for a small lake" tells a reader the world
+  is from a conditioned draw, and the attempts log gives the distribution it was drawn from. A finding in a run can then be read
+  against the worlds that were not kept.
+- **Generator faults show across builds.** A stage that misses its outcome in 40% of attempts is a fault in its model, not bad luck
+  (DV-4: a failed check is evidence). The attempts logs of many statements are the generator's range report (research 05 M2).
+- **Repair replaces seed loops but is not free of selection.** With repair, fewer whole worlds are refused; the choices move inside
+  the stages, and that is why the explored candidates and repairs are recorded per world, not only the refusals.
+- **A run cites its world's creation.** The run copies the manifest (§2.4), so a report on a run can say which of its world's facts
+  were stated and which were drawn or repaired.
+
 ## 3. Identity and grain
 
 - **Ids are names, not positions.** A thing the statement names keeps that name as its id. A thing a stage makes takes its id from
@@ -325,7 +369,8 @@ which layers differ. The null arm is the same statement without the line.
 Each step is useful alone. The first three change no world: the proof is that every compiled `world.yaml` is byte-identical to
 today's output for the golden statements.
 
-1. **Self-describing worlds:** the manifest (format version, hashes, code commit, packs), `generate:` kept as the statement, the
+1. **Self-describing worlds:** the manifest (format version, hashes, code commit, packs), the attempts log written by the seed
+   loops that exist (one line per seed tried, kept or not, with the reason), `generate:` kept as the statement, the
    report's `pins` and `generated` filled, the two always-true checks made real ("every pin met", "access gates"); each refusal
    they add recorded as a finding (DV-4).
 2. **The land kept whole:** every field a stage reads saved, `float32` and codes, hashed; built worlds stored by hash outside git;
@@ -419,6 +464,9 @@ today's output for the golden statements.
   agreement with the direction, not as a decision.
 - **8 Dec 2026:** §2.5 and decision 10 added at Zach's question ("the generator should properly be pulled out from the engine, with
   just shared schema for the input / output"): three packages, one direction of imports, and the tension with feature packages.
+- **8 Dec 2026:** §2.6 added at Zach's question ("a record of the creation, like how many worlds were explored, rejected, etc."): the
+  creation record in each built world (each fact's origin, what was explored, repairs, checks) and an attempts log per statement,
+  kept or not.
 
 ## Sources
 
