@@ -7,7 +7,7 @@ state: active
 created: "2026-12-08"
 seq: 131
 parent: ["WV-6"]
-next: "Society rebuild done and the suite green (981 passed). Next: A4 one capacity model, waiting on Zach's answer on richness (OV-15); QV-15 (a cow for every house?) asked"
+next: A4b (layer files per stage, runner from any stage) building first (DV-10); then A4 as one capacity module behind an interface, needs as one system (DV-10, OV-17)
 notes: "8 Dec, arch's correction: Zach decided DA-11 (replacing DA-1; PR #11): a world is one artifact, which may be a folder of files with its reports alongside; world_format/'s directory (manifest, statement, land, report, creation record) is that shape."
 started: 8 Dec
 table: in_progress
