@@ -14,10 +14,33 @@ MONUMENTS, TIERS, LINES, SPACE, STORES   the rest of the building package (revie
 TECHNIQUES  name -> {verb, label, aliases, basic, at {covers | fittings | building}, draws (a resource), yield {kind, ...}, tools
             {grade: multiplier} (bare hands: "bare"; absent grade: refused), weapon, wear (a use), inputs, gives, units, tags}
 PHYSICS     the numbers of the day and the night
+
+A table of one feature only lives in rows/<feature>.py (build plan 1.4: CROPS in rows/farming.py, the weather's in
+rows/weather.py, and so on) and is read through this module as before.
 """
 from __future__ import annotations
 
 SEASONS = ("spring", "summer", "autumn", "winter")
+
+# The tables of one feature each, in their own row files (build plan 1.4), re-exported: this module stays the one readers import.
+# (roads imports conflict itself: the roads add their fuse events to FUSE)
+from cybertron2.engine.rows.animals import HERDS  # noqa: F401
+from cybertron2.engine.rows.conflict import FUSE  # noqa: F401
+from cybertron2.engine.rows.enclosure import FENCES  # noqa: F401
+from cybertron2.engine.rows.farming import (  # noqa: F401
+    CROP_OF,
+    CROPS,
+    LORE,
+    SEED_CROP,
+    TURF,
+)
+from cybertron2.engine.rows.life import LIFE  # noqa: F401
+from cybertron2.engine.rows.roads import LANDMARKS, ROADS, TERRAIN  # noqa: F401
+from cybertron2.engine.rows.senses import EVENT_EXTENT, NOTICING  # noqa: F401
+from cybertron2.engine.rows.things import THINGS  # noqa: F401
+from cybertron2.engine.rows.weather import CLIMATE, ENV, SPELLS, WEATHER  # noqa: F401
+from cybertron2.engine.rows.woods import CLEARING, FORESTS  # noqa: F401
+from cybertron2.engine.rows.writing import LINES  # noqa: F401
 
 ITEMS = {
     # the grain ladder, kept under D2-259 (within 1% of FDC SR Legacy, 02zzu_lookup.md): bread is the grain's whole energy at
@@ -191,36 +214,7 @@ DECAY = {
     "default": {"open_dry": 2, "open_wet": 4, "buried": 1, "warm": 1.2, "frozen": 0.5},   # goods the table does not name (37.4; calibrate)
 }
 
-# Crops (D2-53, D4-38, D4-39; 02l §2-§3, calibrate). Since D4-106 (proposals/crop_growth.md): a crop grows by its `growth` rate in
-# each season, `share` of the year at full rate; what it gives is scaled by the mean rate it grew at; a tender crop loses a share
-# to each winter or cold night; sown seed lies until the season lets it come up, and is lost a little each night meanwhile;
-# winter grain that meets no winter gives `needs_winter` of a crop. Reaped before it is ripe, a crop gives its `green` good.
-# Before D4-106: grow for a share of the year from the day sown; the cold kills what is still
-# growing unless it is hardy; each takes from the soil and restores it toward a level.
-CROPS = {
-    "grain": {"pack": "farming", "seed": "grain", "gives": "grain", "share": 0.25, "growth": {"spring": 1.0, "summer": 1.0, "autumn": 0.5, "winter": 0.0},
-              "green": "green grain", "yield": 1.0, "hardy": False, "takes": 0.15, "restores": [0.10, 1.0], "straw": True,
-              "names": ["barley", "oats", "wheat", "grain"]},
-    "winter grain": {"pack": "farming", "seed": "rye", "gives": "rye", "share": 0.33, "growth": {"spring": 1.0, "summer": 1.0, "autumn": 0.6, "winter": 0.1},
-                     "needs_winter": 0.4, "green": "green rye", "yield": 1.0, "hardy": True, "takes": 0.15, "restores": [0.10, 1.0], "straw": True,
-                     "names": ["rye", "winter grain"]},
-    "legumes": {"pack": "farming", "seed": "beans", "gives": "beans", "share": 0.17, "growth": {"spring": 0.8, "summer": 1.0, "autumn": 0.4, "winter": 0.0},
-                "green": "green beans", "yield": 0.6, "hardy": False, "takes": 0.0, "restores": [0.40, 1.0], "straw": False,
-                "names": ["beans", "peas", "legumes"]},
-    # flax (u3 §1.2, §1.3; D2-264): sown in a strip of a holding (up to a quarter of a plot, B35) or as a whole plot's crop; pulled,
-    # not reaped (engine/strips.py); its straw (kg) for retting and spinning, its seed rippled from it
-    "flax": {"pack": "farming", "seed": "flax seed", "gives": "flax", "share": 0.27, "growth": {"spring": 1.0, "summer": 1.0, "autumn": 0.5, "winter": 0.0},
-             "green": "flax", "yield": 5.5, "hardy": False, "takes": 0.15, "restores": [0.10, 1.0], "straw": False, "strip": 0.25,
-             "seed_kg": 11, "names": ["flax", "linseed"]},
-}
-CROP_OF = {n: c for c, d in CROPS.items() for n in d["names"]}
-TURF = ["meadow", "pasture", "heath", "scrub"]     # ground with turf: seed thrown on it takes poorly (D4-106: PHYSICS farming turf)
 
-# Lore (D4-105): what a family knows from long practice and is never told by the rules: seeded as lines kept for good (D4-64) to
-# those it fits, passed on as kept lines are. `to`: "farmers" (the adults of a household, or a person, holding a field). The text
-# is made from the data (lore.py). A world turns one off with `lore: {sowing: false}`.
-LORE = {"sowing": {"to": "farmers", "pack": "farming"}}
-SEED_CROP = {d["seed"]: c for c, d in CROPS.items()}
 EDIBLE = tuple(i for i, v in ITEMS.items() if v["food"] > 0)
 TOOLS = tuple(sorted((i for i, v in ITEMS.items() if v.get("tool")), key=lambda i: -("crude", "copper").index(ITEMS[i]["tool"])))
 WEAPONS = tuple(i for i, v in ITEMS.items() if v.get("weapon"))
@@ -276,31 +270,6 @@ from cybertron2.wild import plants as _WILD_PLANTS                     # noqa: E
 RESOURCES.update({k: {"renewal": "seasonal", "pack": "wild", "plant": True, "low": f"{{name}} has been picked over: few {v['words']} left",
                       "high": f"{{name}} is thick with {v['words']}"} for k, v in _WILD_PLANTS.PLANTS.items()})   # wild plants (D2-200)
 
-# Forests (environment/resources.md "Forests", D2-156): three stocks a unit of size, as timber (trees) and firewood (young growth,
-# dead wood); yearly rates. A world file gives `wood: {kind, ...}` on a forest or scrub parcel; an older world's `wood` stock is
-# read as its trees, with young growth and dead wood in a copse's proportions.
-FORESTS = {
-    "kinds": {
-        # in the handling units (D2-288): the trees' timber x 9.6 of the count at the old 240 kg reading, young growth and dead wood
-        # x 6 of the old 60 kg firewood (wave1 §1.8); a world file's counts are in the old units (RESOURCES spec_unit)
-        "old forest": {"trees": 24000, "young": 300, "dead": 1800, "grow": 0.005, "regrow": 0.5},
-        "managed wood": {"trees": 5760, "young": 2400, "dead": 600, "grow": 0.01, "regrow": 1.0},
-        "copse": {"trees": 2880, "young": 240, "dead": 300, "grow": 0.01, "regrow": 0.6},
-        "scrub": {"trees": 0, "young": 360, "dead": 60, "grow": 0.0, "regrow": 0.6},
-    },
-    "shed": 0.01,                  # of the trees' timber a year, as dead wood
-    "per_timber": 2.5,             # firewood to a timber's mass (10 kg bundles to a 25 kg timber; was 4 at 60 and 240)
-    "rot": 0.3,                    # of the dead wood a year
-    "brash": 0.625,                # firewood left as dead wood for each timber felled: a quarter of its mass, as before
-    "scrub_below": 0.4,            # under this share of its trees a forest's cover is scrub
-    "gale": 0.002,                 # of the trees thrown in a gale (as dead wood: a windfall, D2-79)
-}
-
-CLEARING = {"meadow": 6.0, "pasture": 6.0, "scrub": 10.0,      # units of work a unit of size to make it a field (calibrate)
-            "fertility": {"meadow": 1.1, "pasture": 1.0, "scrub": 0.85},   # what the new field starts at, unless the land says
-            # clearing for building (02zh §8; proposed, calibrate): units a unit of size to make it built ground; farmland stops being
-            # farmland; a wood must be felled to scrub first, and grubbing its roots out is the dearer work
-            "built": {"field": 4.0, "pasture": 4.0, "meadow": 4.0, "scrub": 10.0}}
 
 # Fittings and blueprints: recipes.md §3 (a proposal; calibrate). A building is its structure, its rooms and its fittings (D2-9).
 # Every fitting takes floor (`spaces`; `per`: so many a bed or a stall), a store holds so much (`holds`: {kind: qty} a fitting, or
@@ -488,18 +457,6 @@ TIERS = {
     "grand": {"materials": 4.0, "work": 8.0, "words": "grand"},
 }
 TIER_ORDER = ("plain", "fine", "rich", "grand")
-# What people write on buildings (D2-169, D2-170; building_lines.md, proposed; calibrate): places for lines by room, caps, the cost
-# of each engraving, and where on a building each place is (a presentation choice, in order).
-LINES = {
-    "places": {"monument": 3},        # rooms: ROOMS[room]["places"]
-    "words": {"description": 25, "line": 30}, "chars": 240,
-    "units": {"paint": 2, "carve": 4, "stone": 6}, "other": 1,     # D2-170: changing or erasing another's: the same plus 1
-    "carve_tools": {"crude": 1.0, "copper": 1.0}, "carve_wear": 1,
-    "spots": {"building": ["over the door", "on the doorpost", "on the east wall", "on the west wall", "on the north wall",
-                           "on the south wall", "on the roof beam", "on the hearthstone"],
-              "monument": ["on its face", "on its back", "on its side"]},
-    "how": {"paint": "Painted", "carve": "Carved", "stone": "Cut into the stone"},
-}
 
 # Techniques: one handler reads these (38.17 §5). Tool multipliers by grade (recipes.md §8); "bare" is bare hands; a grade missing
 # from `tools` means the work cannot be done with it (no mining bare-handed).
@@ -981,159 +938,6 @@ PHYSICS = {
     "untaught": 0.5,                                                     # D2-93: an untaught try works half as well (calibrate)
 }
 
-# ---------------------------------------------------------------------------------------------------- the environment (37.2's spec)
-# The day's weather by spell (environment/scheduler.md, D2-69, D2-99; calibrate): the chances of each kind of day within a spell.
-# A spell comes from the world's spec (`spells`: [{kind, from, to}], days counted from 1); otherwise `normal`. Rain falls as snow in
-# winter and on cold days. Each kind's effect on the senses (environment/visibility.md, D2-99) and whether it wets what lies out.
-WEATHER = {
-    "clear": {"sight": 1.0, "sound": 1.0, "wet": False, "words": "a clear day"},
-    "rain": {"sight": 0.8, "sound": 0.7, "wet": True, "words": "rain all day"},
-    "heavy rain": {"sight": 0.6, "sound": 0.5, "wet": True, "words": "heavy rain, the ground running with water"},
-    "fog": {"sight": 0.3, "sound": 1.0, "wet": False, "words": "a thick fog lying on the land"},
-    "snow": {"sight": 0.5, "sound": 0.7, "wet": True, "words": "snow falling"},
-    "gale": {"sight": 0.9, "sound": 0.5, "wet": False, "words": "a gale tearing at the roofs", "loud": "loud"},
-}
-SPELLS = {
-    "normal": {"clear": 0.55, "rain": 0.25, "heavy rain": 0.05, "fog": 0.10, "gale": 0.05},
-    "wet": {"clear": 0.20, "rain": 0.45, "heavy rain": 0.20, "fog": 0.15},
-    "dry": {"clear": 0.85, "rain": 0.03, "fog": 0.07, "gale": 0.05},
-    "cold snap": {"clear": 0.50, "fog": 0.15, "snow": 0.30, "gale": 0.05},
-    "storm": {"clear": 0.05, "rain": 0.25, "heavy rain": 0.40, "gale": 0.30},
-}
-# The weather scheduler (D4-109; engine/climate.py; proposals/weather_scheduler.md). A world with a `climate:` block draws its
-# weather here; one without keeps the hand-written spells. Temperate lowland first values (calibrate), on the day clock.
-CLIMATE = {
-    # the seasons' means at a node at height 0: temperature (°C), the chance a day is wet, a wet day's rain (mm)
-    "temp": {"spring": 9.0, "summer": 16.0, "autumn": 11.0, "winter": 4.0},
-    "temp_sd": 2.5,                  # the day's spread about its type's mean
-    "diurnal": {"clear": 6.0, "cloud": 3.0},    # how far the night falls below the day's mean: a clear night, a cloudy one
-    "wet_p": {"spring": 0.45, "summer": 0.40, "autumn": 0.55, "winter": 0.55},
-    "rain_mm": 4.5, "heavy_mm": 12.0,
-    "wind": 5.0, "gale": 17.0, "gust": 0.45,   # m/s: a day's mean wind; a gale at or above; the wind field's spread
-    "snow_below": 1.5,               # rain falls as snow at or below this temperature (or a little above it after a hard frost)
-    "fog_p": {"spring": 0.15, "summer": 0.03, "autumn": 0.30, "winter": 0.30},   # a settled, still day: fog in the low ground
-    "height_m": [20, 90, 200, 400],  # a parcel's height rank (0 to 3) as metres
-    "lapse": 0.0065,                 # °C a metre
-    "orographic": 0.0015,            # rain's chance x (1 + this x metres)
-    "corr_km": 100.0,                # how far apart places stop sharing weather (e-folding distance)
-    "km_a_day": 25.0,                # a day's travel on a road, as distance
-    "persist": {"temp": 0.7, "rain": 0.3, "wind": 0.5},   # day-to-day persistence of each local field (AR(1))
-    "year_sd": {"temp": 0.6, "wet": 0.12}, "year_persist": 0.4,   # a year's anomaly, and how much of it carries to the next
-    # daily weather types (after Lamb's British types): how often (base), how long they hold, what they do to the day
-    "types": {
-        "settled":   {"base": 0.30, "hold": 0.75, "temp": {"summer": 2.0, "winter": -2.0}, "rain": 0.2, "wind": 0.5, "clear": True},
-        "westerly":  {"base": 0.30, "hold": 0.60, "temp": {"summer": -0.5, "winter": 1.0}, "rain": 1.5, "wind": 1.2},
-        "cyclonic":  {"base": 0.18, "hold": 0.55, "temp": {}, "rain": 2.1, "wind": 1.5},
-        "northerly": {"base": 0.09, "hold": 0.50, "temp": {"spring": -3.0, "summer": -3.0, "autumn": -3.0, "winter": -3.5}, "rain": 0.8,
-                      "wind": 1.3, "clear": True},
-        "easterly":  {"base": 0.09, "hold": 0.60, "temp": {"summer": 1.5, "winter": -3.5}, "rain": 0.5, "wind": 1.0, "clear": True},
-        "storm":     {"base": 0.05, "hold": 0.35, "temp": {}, "rain": 2.4, "wind": 2.0},
-    },
-    # moving storms: born upwind on stormy days, crossing the region on a track, adding wind and rain where they pass (D4-110)
-    "storms": {"p": {"storm": 0.7, "cyclonic": 0.15, "westerly": 0.04}, "heading": 0.0, "heading_sd": 0.6,   # radians, 0 = toward the east
-               "speed": [150.0, 400.0], "radius": [30.0, 80.0], "wind": [8.0, 16.0], "rain": 1.0},  # km a day, km, m/s added at the centre
-    # eras: regimes of the climate over years (weather only: disease and ecology are other systems, D4-109)
-    "eras": {
-        "steady": {"temp": 0.0, "wet": 0.0, "spread": 1.0, "types": {}, "years": 20, "next": {"dry": 0.3, "wet": 0.3, "cold": 0.2, "warm": 0.2}},
-        "warm":   {"temp": 0.5, "wet": 0.0, "spread": 1.0, "types": {"settled": 1.2}, "years": 25, "next": {"steady": 0.6, "dry": 0.4}},
-        "cold":   {"temp": -0.7, "wet": 0.05, "spread": 1.3, "types": {"northerly": 1.6, "easterly": 1.4, "storm": 1.3}, "years": 30,
-                   "next": {"steady": 0.6, "wet": 0.4}},
-        "wet":    {"temp": 0.0, "wet": 0.13, "spread": 1.0, "types": {"cyclonic": 1.2, "westerly": 1.15, "settled": 0.85}, "years": 6,
-                   "next": {"steady": 1.0}},
-        "dry":    {"temp": 0.3, "wet": -0.15, "spread": 1.3, "types": {"settled": 1.35, "easterly": 1.2, "cyclonic": 0.8, "westerly": 0.85}, "years": 6,
-                   "next": {"steady": 0.7, "warm": 0.3}},
-        "stormy": {"temp": 0.0, "wet": 0.0, "spread": 1.0, "types": {"storm": 2.2, "cyclonic": 1.15, "settled": 0.9}, "years": 5, "next": {"steady": 1.0}},
-    },
-    # how much the day lets the senses through, from its values (D4-111): rain, falling snow and fog dim sight; wind and rain mask sound
-    "vis": {"sight": {"rain_per_mm": 0.035, "rain_max": 0.5, "snow": 0.5, "fog": 0.3},
-            "sound": {"wind_from": 4.0, "wind_per_ms": 0.03, "wind_max": 0.6, "rain_per_mm": 0.025, "rain_max": 0.3}},
-    "shocks": {"dark year": {"p": 0.007, "temp": -1.5, "wet": 0.15, "years": [1, 2]}},     # a volcanic winter: rare, short
-}
-
-ENV = {
-    "night": {"sight": 0.1, "moon": 0.25, "sound": 1.2},            # D2-99: light only for night events
-    "snow_melt": 3,                                                 # snow lies until three days without frost
-    "snow_ground": 0.5,                                             # things on the ground under lying snow
-    "crop_high": 0.5,                                               # a grain crop standing high: that field's sight
-    "crop_high_from": 0.6,                                          # ... from this share of its growing time until reaped
-    "smoke": 0.7,                                                   # a parcel with smoke that day
-    "felled": {"below": 0.3, "sight": 0.8},                         # a wood felled below this share of its timber is open ground
-    "smoke_tags": ["smithing"], "smoke_techs": ["charcoal", "smelt", "dry meat", "dry fish", "smoke fish", "smoke meat", "tend the smoke", "boil salt"],
-    "mask": {"very": 0.3, "loud": 0.6},                             # D2-100: quieter sounds near something very loud, or loud
-    "loud_kinds": {"fight": "very", "raid": "very", "threat": "very"},
-    "loud_tags": {"smithing": "loud"}, "loud_techs": {"mill": "loud", "water mill": "loud", "grind": "loud"},
-    "inside_sound": 0.5,                                            # walls
-    "ford_high_after": 2,                                           # a ford is high for 2 days after heavy rain (world/roads.md)
-}
-
-# ------------------------------------------------------------------------------------ things at a spot and noticing them (D2-85)
-# Own conspicuousness (information/noticing.md; calibrate); hiding multiplies it (taught, untaught).
-THINGS = {
-    "body": 0.9, "body_built": 1.0, "heap": 0.9, "heap_min": 10, "pack": 0.4, "camp": 0.7, "trace": 0.3,
-    # goods in the open (heap-sizes proposal): own = 1 - exp(-weight / heap_k), so 2 weight about 0.37 (the old pack), 10 about
-    # 0.9 (the old heap), 40 and more about 1; a heap is "large" from 40 weight and "great" from 100; a close look judges each good
-    # within a band of this ladder; one who attends to it counts it to about 1 (under 20) or 5 (calibrate)
-    "heap_k": 4.34, "heap_large": 40, "heap_great": 100,
-    "bands": [1, 2, 3, 5, 8, 12, 20, 30, 50, 80, 120, 200, 300, 500, 800, 1200, 2000],
-    "body_days": 10,                                                # "dead some days", then bones to the season's end
-    "rot_after": 2,                                                 # a body unburied this many days smells of rot
-    # a beast that dies (D4-52): its carcass is as conspicuous as a body, a little less once only bones; edible the day after it died,
-    # then the meat goes off; bones after some days. On a road it may leave nothing (it wandered off to die) or lie hidden off the
-    # road. Meat by how it died, as a share of slaughter's (calibrate)
-    "carcass": 0.9, "carcass_bones": 0.3, "carcass_bones_after": 6, "carcass_fresh_days": 1,
-    "carcass_road": {"none": 0.3, "hidden": 0.3},
-    "carcass_meat": {"starved": 0.25, "road": 0.5, "other": 0.5, "killed": 0.3, "sick": 0.6},
-    # a carcass's stages by its size on the day's clock (brief 3 §2, calibrate): fresh this many days, then its rotting meat and offal
-    # lose `rot` of themselves a night (x the season; nothing on a frozen night or under snow) until under `gone` of the first flesh,
-    # when only bones are left. A person's body is a medium carcass for what comes to it (`body_mass` of flesh, D2-205)
-    "carcass_size": {"cow": "large", "ox": "large", "bull": "large", "calf": "medium", "body": "medium", "hen": "small", "hare": "small"},
-    "carcass_sizes": {"small": {"fresh": 1, "rot": 0.6, "burn": {"units": 1, "firewood": 2}},
-                      "medium": {"fresh": 1, "rot": 0.4, "burn": {"units": 2, "firewood": 6}},
-                      "large": {"fresh": 2, "rot": 0.3, "burn": {"units": 4, "firewood": 12}}},
-    "carcass_rot_season": {"spring": 1.0, "summer": 1.5, "autumn": 1.0, "winter": 0.5}, "carcass_gone": 0.05,
-    "carcass_offal": 0.25, "body_mass": 30, "carcass_kg": 3.0,      # offal as a share of the meat; a unit of meat as kg of carrion
-                                                                   # (3: a red deer's 33 units about its 90 kg; was 5 at 20 units, D2-258)
-    "hidden": {"under brush": [0.2, 0.4], "buried": [0.03, 0.06], "off the road": [0.2, 0.2]},
-    # a set snare or trap, seen (brief 2 §4; brief 4c §4; calibrate): its own conspicuousness empty, spent (sprung), with a beast
-    # caught in it (`caught`, while the catch is fresh: up to `fresh_days` after the night it was caught), and x`birds` once the birds
-    # come to a catch with flesh on it (`birds_after` days after its night); for one who knows the line and is on its parcel, the look
-    # it is given (`knows`, a close look); a line emptied by another shows it for `robbed_days`; a spent one is about for `spent_days`
-    "set": {"own": 0.12, "sprung": 0.05, "caught": 0.4, "fresh_days": 1, "birds_after": 2, "birds": 1.5, "knows": 0.9,
-            "robbed_days": 2, "spent_days": 6},
-}
-# Fences round a parcel (livestock.md, D2-130; calibrate): what a build takes for a parcel of size s (x the square root of s), the chance a
-# day a herd gets through by its level (whole, gappy; down is no fence), and its upkeep: a wood fence loses a level each season unless
-# a quarter of the build's work is spent mending it; a stone wall keeps.
-FENCES = {
-    # a wood fence loses a level a year unless mended a quarter of its build that year (D4-114: a year, not a season); one that
-    # falls keeps `kept` of its build as posts and wattle to repair from
-    "wood": {"inputs": {"timber": 4.0}, "units": 10.0, "through": {2: 0.3, 1: 0.6}, "decays": True, "mend": 0.25, "kept": 0.5,
-             "words": ("fence", "a wattle fence")},
-    "stone": {"inputs": {"stone": 8.0}, "units": 20.0, "through": {2: 0.05, 1: 0.2}, "decays": False, "mend": 0.25, "led": "wall",
-              "words": ("wall", "a dry-stone wall")},
-}
-
-# Herds that are not held (livestock.md: D2-117, D2-123, D2-124, D2-128, D2-131; calibrate where the spec says so).
-HERDS = {
-    "gad": {"temp": 18.0, "wind": 3.0, "rain": 0.5, "through": 0.7},   # cattle gadding: a warm, still, dry summer day (the flies
-                                                          # work in sun from about 18 degrees); a fence's odds at least this (brief 2 K1; calibrate)
-    "steps": {"fed": 1, "drawn": 8},             # a day: a fed herd on good pasture 0 to 1 steps; hungry or drawn up to 8 (D2-123)
-    "good_grass": 0.3,                           # grazing above this share of the pasture's best counts as good
-    "draw": {"ripe": 1.0, "water": 0.3},         # beyond the food a parcel offers: a ripe crop's pull, water when hungry
-    "dusk": {"milk": 0.8, "dry": 0.3, "fed_here": 0.7},   # D4-54: the chance a herd that wandered walks home at dusk (cows in milk,
-                                                 # others), less by this share of how well it is feeding where it is (calibrate)
-    "trample": 0.01,                             # of the standing crop, a head a day
-    "onto_road": 0.1,                            # a step from a parcel where a road leaves
-    "own": 0.95,                                 # a herd's own conspicuousness (information/noticing.md)
-    "road": {"die": 0.15, "die_winter": 0.3, "gone": 0.15, "search": 5.0},   # D2-124, D2-125
-    "capacity": {"drover": 10, "herder": 30, "unherded": 6},                 # D2-128
-    "split": {"under": 0.01, "over": 0.1, "max": 0.6},                       # D2-128
-    "share": {"centre": 0.25, "sd": 1.0, "max": 0.5},                        # D2-131: a quarter x 2^z, z Laplace (sd 1 doubling)
-    "call": {"share": 0.25, "head": 3},          # a split while driving calls a drover who notices it, if this big (D2-127)
-    # the pack ox (transport.md, D2-136; D2-135 capacity): led on a road by someone of its household, with a harness; it grazes on
-    # stretches that pass grass, else eats hay from the load
-    "pack_ox": {"carry": 100, "hay": 1.0, "graze": ["farmland", "plain", "river valley"], "graze_landmarks": ["meadow"]},
-}
 
 # The parcel graph (world/parcel_graph.md; D2-114 to D2-116): heights in words; the fittings that strike an arriving eye; the overview's
 # length.
@@ -1143,105 +947,7 @@ LAYOUT = {
     "overview": (3, 5),
 }
 
-# How far an event reaches (D4-53): the whole node (everyone there can notice it), the parcel it happens on (noticed by the rule:
-# presence, visibility, attention, the eye), or a building (those inside, and by the rule on its parcel). Kinds not listed: the parcel.
-EVENT_EXTENT = {
-    "node": ["death", "fire", "alarm", "fight", "threat", "raid", "sign", "arrive", "depart", "household", "claim", "grant", "release",
-             "grown"],
-    "building": ["store", "put", "left", "make", "host", "build", "birth"],
-}
 
-NOTICING = {"expert_at": 0.8,              # the share of a work's skill range past which one reads as an expert (L3; 02zq)
-    # presence: where the observer was and what it did, by what its work draws on (D2-85); passing through 0.3 (D2-115), next door 0.3
-    # (D4-98: was 0.1; a herd on the pasture beside one's house was seen about 1 day in 10)
-    "presence": {"game": 1.0, "plants": 0.7, "herd": 0.5, "work": 0.5, "about": 0.5, "crossing": 0.3, "next door": 0.3,
-                 "elsewhere": 0.05, "road": 1.0},
-    "next_door_min": 0.5,                                           # only things this conspicuous are seen from next door
-    "elsewhere_min": 0.8,                                           # only things this conspicuous are seen from elsewhere at the node
-    "attention": {"place": 3.0, "search": 5.0,
-                  # D4-75: a close look at what lies where one is (a sign's reach "near"); things in one's own house; a subject one
-                  # attends to (a person, a house, a herd: one seeks it out, so presence is at least "about"); what one worked on
-                  "close": 2.0, "own house": 3.0, "subject": 5.0, "working": 6.0},
-    # D4-75: sound and smell carry beyond the parcel: presence by steps in the parcel graph from where one was today (0: the parcel
-    # itself, 1: next door, ...; the last value for anything further), times the sense's visibility (weather, cover, night, masking)
-    "carry": {"sound": [0.5, 0.45, 0.2, 0.1, 0.05], "smell": [0.5, 0.3, 0.12, 0.05, 0.0]},
-    "within": {"touch": 0},                                         # a sense that reaches no further than this many steps
-    "reach": {"near": 0, "around": 1},                              # a sign's reach: the furthest step it is read from
-    "eye_senses": ["sight"],                                        # the eye for the land is an eye: it reads sight only
-    "inside": 1.0,                                                  # those inside a house, or of a household: always there
-    "loud": 1.0,                                                    # a sound this plain is not masked by louder ones (D2-100)
-    "person": 2.0,                                                  # a person at work in the open: where they spent the day (glimpses)
-    "theft": 0.4,                                                   # one slipping into a house and out with something
-    "sky_weather": False,                                           # the weather is not seen through itself (signs about the sky)
-    "eye": {"none": 0.5, "ordinary": 1.0, "keen": 3.0},             # D2-91 on things
-    "eye_bare": {"none": 0.0, "ordinary": 1.0, "keen": 2.0},        # D4-50 on how bare a place is (none: only by failing)
-    "eye_keen": 0.15,                                               # the share born keen (the share with none is `land_blind`)
-    "eye_practice": {"techs": ["hunt", "forage"], "find": 5.0, "steps": [30.0, 120.0]},   # units of roaming work (and finds) to rise
-}
-
-# ---------------------------------------------------------------------------------------------- fuse events (conflict/fuse_events.md)
-# Each kind: its sense, who can detect it and with what chance, how long the fuse is by the building's structure (acts in the call),
-# the choices offered, and what happens with no call. Road kinds (meetings, finds, crossings) are added by the roads package.
-FUSE = {
-    "raid": {"sense": "sound", "label": "a break-in",
-             "detect": {"watcher": 0.9, "dog": 0.6, "inside": {"wattle": 0.3, "timber": 0.3, "stone": 0.5, "camp": 0.3},
-                        "neighbour": 0.3},                      # D4-75: own, read by the rule at night
-             "acts": {"camp": 0, "wattle": 0, "timber": 1, "stone": 3},     # hut: none; timber: 1; stone: up to 3 (D2-81)
-             "riders": {"detect": 0.5, "acts": 1},                          # D2-83
-             "choices": ["defend", "flee", "hand over", "alarm", "stay"],
-             "also": ["move", "take", "give"]},
-}
-
-# ---------------------------------------------------------------------------------------------------------- roads (world/roads.md)
-# Terrain of a road's stretches (D2-104): sight and sound (environment/visibility.md) and the chance two parties on it meet (D2-110).
-TERRAIN = {
-    "plain": {"sight": 1.0, "sound": 1.0, "meet": 0.6}, "farmland": {"sight": 1.0, "sound": 1.0, "meet": 0.9},
-    "woodland": {"sight": 0.35, "sound": 0.7, "meet": 0.7}, "marsh": {"sight": 0.6, "sound": 1.0, "meet": 0.6},
-    "hills": {"sight": 0.5, "sound": 0.9, "meet": 0.6}, "mountain": {"sight": 0.5, "sound": 0.9, "meet": 0.6},
-    "river valley": {"sight": 1.0, "sound": 1.0, "meet": 0.8},
-}
-# Landmarks (D2-107, D2-109): what each is, the trouble it can give (`challenge`: when, the default, what crossing anyway costs), the
-# chance parties meet there, and good places' effect on a traveller. New kinds are rows here and, for a new kind of trouble, one
-# function in roads.CHALLENGES.
-LANDMARKS = {
-    "ford": {"words": "a ford", "meet": 0.95, "challenge": "high", "default": "wait",
-             "push": {"cart_loss": [0.3, 0.2], "herd_loss": 0.05, "foot": "soaked"}},
-    "bridge": {"words": "a bridge", "meet": 0.95, "challenge": "down", "default": "go round"},
-    "pass": {"words": "a pass", "meet": 0.95, "challenge": "snowed", "default": "turn back", "cold_night": True,
-             "push": {"death": 0.1}},
-    "narrows": {"words": "a narrows", "meet": 0.95, "sight": 0.2},
-    "spring": {"words": "a spring", "meet": 0.8},
-    "meadow": {"words": "a meadow by the road", "good": True, "seasons": ["summer", "autumn"]},
-    "fruit trees": {"words": "wild fruit trees", "good": True, "seasons": ["autumn"]},
-    "hollow": {"words": "a sheltered hollow", "good": True, "seasons": ["spring", "summer", "autumn", "winter"]},
-}
-ROADS = {
-    "experience": 5.0,                      # crossings of a landmark that halve one's trouble there (D2-106)
-    "call": {"death": 0.05, "loss": 0.5, "minor": 0.1},   # the thresholds for an urgent call (D2-105)
-    "good": {"fed": 1.0, "gather": [1.0, 2.0], "known": 2.0, "camp": 1.2},   # D2-109
-    "flee": 0.5,
-    "waves": 3,                             # a meeting's conversation (D2-110)
-    "notices": 5,                           # "On the way" lines on arrival (D2-97)
-    "trace_days": {"tracks": 3, "ashes": 10, "ruts": 60, "fight": 2},   # D2-88; a fight's: that day and the next (signs pass)
-    # hidden ways (D2-90, D2-92, D2-98): a hidden end shows only while its parcel's sight is this or less; its own conspicuousness, and
-    # how much each party passing wears it; open land (or a wood felled below `felled` of its standing timber) shows it at `exposed`;
-    # unused it grows back over about a season in forest or scrub; worn to `exposed` it is a path everyone at the node knows
-    "hidden": {"hides": 0.5, "own": 0.03, "wear": 0.05, "exposed": 0.8, "regrows": ["forest", "scrub"]},
-    "meet_landmark": 3.0,                   # crossing parties meet three times likelier on a stretch with a landmark (D2-121)
-    "terrain": "farmland",                  # every road's terrain unless its world gives one (D2-122: a farm track)
-}
-FUSE.update({
-    "meeting": {"sense": "sight", "label": "a meeting on the road", "acts": {"road": 3},
-                "choices": ["go on", "turn back", "change course", "attack", "flee"], "also": ["give", "accept"]},
-    "find": {"sense": "sight", "label": "something lying by the road", "acts": {"road": 2},
-             "choices": ["take", "bury", "go on"], "also": []},
-    "crossing": {"sense": "sight", "label": "trouble on the road", "acts": {"road": 1},
-                 "choices": ["push on", "wait", "turn back", "go round"], "also": []},
-    # a herd found loose on the road, and a group breaking off a herd one drives (livestock.md: D2-124, D2-127)
-    "herd": {"sense": "sight", "label": "beasts loose on the road", "acts": {"road": 2},
-             "choices": ["drive on", "drive back", "accompany", "leave"], "also": []},
-    "split": {"sense": "sight", "label": "beasts breaking away", "acts": {"road": 1}, "choices": ["go after them", "let them go"], "also": []},
-})
 # Travel's choices at departure (D2-105, D2-109, D2-113) are modifiers known to all.
 TECHNIQUES.update({
     "on trouble": {"verb": "modifier", "label": "what to do if the road gives trouble", "basic": True, "modifies": ["travel"],
@@ -1327,33 +1033,6 @@ for _k, _v in {"range: far": "far out into the wild land beyond, a long day", "r
                "hidden: buried": "hidden in the ground", "hidden: under brush": "hidden under brush"}.items():
     TECHNIQUES[_k]["does"] = _v
 TECHNIQUES["for"]["shown_in"] = "reply"          # said on any act in the reply's format ("for": a person or your household)
-
-# ---------------------------------------------------------------------------------------------------------------- life (spec/life)
-# Birth and death (life/birth_and_death.md: D2-138 to D2-152; calibrate where the spec says so). Stages by days since birth (D2-139):
-# infant 2, child 4, youth 12, adult 50, then elder. A world sets `children: {on: true, dial: low | high}`; off, nobody conceives.
-LIFE = {
-    # the lifespan (days to old age) is a world setting (D2-153); every stage is a share of it, and the spans marked "scaled" below
-    # are at the default and scale with lifespan / 32
-    "lifespan": 32,
-    "shares": [["infant", 1 / 16], ["child", 1 / 8], ["youth", 3 / 16], ["adult", 5 / 8]],          # then elder
-    "conceive": {"base": 0.8, "k": 0.5},                    # 0.8 x (1 - e^(-0.5 x units)) a night (D2-146, D2-162)
-    # D2-141, D2-162; days, late, signs scaled. late (the last day) and signs_from (the day after conception) follow from 2 days
-    # (proposals/fertility.md Q5, to confirm)
-    "pregnancy": {"days": 2, "food": 0.3, "late": 1, "late_units": 1, "road_loss": 0.05, "signs_from": 1},
-    "birth": {"housed": {"mother": 0.02, "infant": 0.03}, "camp": {"mother": 0.04, "infant": 0.065}, "out": {"mother": 0.06, "infant": 0.10},
-              "helped": 0.5},                                                   # a camp: partly housed, between (D4-97; calibrate)
-    "gap": 1,                                                               # scaled (D2-162)
-    "infant": {"eats": 0.5, "dies": {"cared": 0.02, "not": 0.08}, "hungry": 2.0, "cold": 2.0, "weight": 2,
-               "shelter": {"house": 1.0, "camp": 1.5, "out": 2.0}},             # a baby's night by where it sleeps (D4-97; calibrate)
-    "child": {"dies": 0.005, "unminded": 4.0},
-    "youth": {"eats": 0.8},                                                 # D2-330 (questions C6): between child and adult
-    "dial": {"low": {"infant_care": 1, "child_eats": 0.7, "child_works": 1.0, "child_minding": 0},
-             "high": {"infant_care": 3, "child_eats": 1.0, "child_works": 0.5, "child_minding": 1}},   # D2-145, D2-151
-    "old_age": {"adult": 0.001, "elder": 0.01, "doubling": 20},            # D2-149; the doubling scaled
-    "succession_days": 2,                                                           # D2-143
-    "children_work": ["forage", "herd", "hay", "firewood"],   # D2-148, D2-156: what a head may set children to (the watch, D2-21, is not built)
-    "child_skill": 0.5,                                                             # a child's skill at that work, to start
-}
 
 
 # The wave's recipes in kg at real hours (u3 §2.2), and mending (u3 §3.4): the gear unit's (engine/gear.py)
