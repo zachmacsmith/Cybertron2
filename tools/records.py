@@ -60,7 +60,7 @@ BY = ["zach", "agent", "default", "relayed"]
 LIST_FIELDS = set(EDGES) | {"sources", "threads", "describes", "relates_why", "builds"}
 OPEN_STATES = {"thread": {"queued", "active", "waiting", "paused", "benched"},   # benched: a prospective thread, not begun (D2-300) "ask": {"open"}, "deferred": {"open"}, "offer": {"open"},
                "conflict": {"open"}, "decision": set()}
-TYPES = ["design", "decide", "build", "fix", "run", "record", "upkeep"]
+TYPES = ["design", "decide", "build", "fix", "check", "run", "record", "upkeep"]   # check: a change to a check alone, with a Cause: trailer (WB-1, builder_review.md §2.3)
 MONTHS = {m: i for i, m in enumerate(["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], 1)}
 
 # The tables of the three views: (view, marker, columns as fields, id prefix, which items, sort direction).
