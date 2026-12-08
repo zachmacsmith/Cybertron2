@@ -1,0 +1,66 @@
+# 42: The builder's review of the enforcement redesign, and the defaults taken (WR-1, WB-1)
+
+Session `builder` (`B`), 8 Dec 2026. A review of [proposals/enforcement_redesign.md](../../cybertron2/proposals/enforcement_redesign.md)
+and [design.md](design.md) against the code, and the eleven recommendations Zach told the builder to go ahead with (8 Dec: "go
+ahead with your recommendations, start the report-only piece"). They are defaults taken, not decisions: each can be overturned.
+
+## 1. What was checked, and what the design gets wrong
+
+| Claim in the design | Measured 8 Dec | Consequence |
+|---|---|---|
+| A fast gate of 1 to 2 minutes runs `pytest -m "not slow"` | Only one test is marked `slow`; the "fast" run is the whole suite of 919 tests, about 8 minutes on 4 cores | The fast tier needs tests marked, or it is not fast (default 4) |
+| `branch.STEPS` lacks `"evening"` | True: `run.py` opens `J.open_step(day, "evening")`; `STEPS.index("evening")` raises, so rewinding or forking an evening world fails | Fixed in WB-1 |
+| The held-out set includes `water/river.yaml` | No such file; `water/lake.yaml` exists | Use `water/lake.yaml` |
+| Zero `import random` outside `world.py` | `climate.py`, `views.py` and `generate.py` import it (keyed `random.Random(seed string)`, deterministic) | The ban needs those three listed, or it fails on day one |
+| Ratchets stored as numbers in `baselines.json` | `hygiene.py` counts spec files as old by date, so a stored total goes up with no change; every PR that lowers a counter edits one shared file | Compare each PR against its merge base, computed in CI; no stored totals |
+| Stored bot replays as the safety net | A 5-day bot run of `valley_s5` takes 4.6 s and replays strictly in 3.4 s with no mismatch; but the generic bots missed meals from day 1 and 8 of 17 people died in 4 days (cause not checked) | Replays are cheap; the bots must exercise the world first (default 2) |
+| Docs-only PRs pass in 15 s, and records go straight to `main` (DA-4) | GitHub protects a branch, not paths: both cannot hold once `main` is protected | Default 1 |
+| Lint, import rules and counters as the first PR | Of the 14 regressions in `wave_regressions.md`, none would be caught by them; replays on old worlds, prompt snapshots and the check-edit guard catch about 6 (#1, #3, #7, #9, #12, #14) | Value is in the replays and the guard; built in that order |
+| Byte-exact replays as the gate | Every legitimate engine change breaks them; regenerating by reflex is the over-fitting move the design means to stop | Default 2 |
+
+`ruff` with the proposed rules (`E9,F,B,BLE001`, B023 ignored) finds 256 today: 94 unused loop variables (B007), 62 `zip` without
+`strict` (B905), 41 unused imports, 20 unused variables, 17 blind `except`, 10 f-strings without placeholders, 12 others; 51 fix
+automatically.
+
+## 2. The defaults taken (8 Dec)
+
+1. **How work reaches `main`:** everything through a pull request in the end, records-only ones auto-merging; `records commit`
+   will open and auto-merge the pull request itself. Until that tooling exists, CI runs report-only and `main` stays unprotected.
+2. **The stored replays:** both a byte-exact replay (a change detector) and rules about outcomes on bot runs (fishers can set
+   traps on old fishing worlds, each livelihood's bots produce, no mass starvation in 5 days). Regenerating a fixture is a check
+   change: a stated cause and a summary of what changed in the outcomes. The bots are made to work first. Fixture worlds:
+   Eelmouth, `water/lake`, `valley_s5`, one generated world.
+3. **Changing a check** (QV-11, after DV-4): the unit is the pull request. A pull request that changes a protected check carries
+   only that change and states its cause. Protected: `landgen/gates.py`, `landgen/gate_check.py`, added `warn_only`/`waive`
+   in specs, added `skip`/`xfail` in tests, replay fixtures and prompt snapshots, the CI and check configuration. Not all of
+   `vocab.py`; not "widened tolerances". CI fails hard; a change to the gate that decides whether a run may start goes to Zach.
+4. **What runs on each code PR:** the long tests marked `slow`; each PR runs the quick set, the load check, the replays and the
+   guards in about 3 minutes; the full suite nightly.
+5. **Prompt changes:** the builder explains each in an `Instrument-Change:` trailer; Zach gets a weekly digest of prompt and
+   senses changes, not an ask for each.
+6. **Merge method:** rebase-merge, which keeps each commit's type and trailers (`records check-commits` reads them).
+7. **Dev tools** (QA-13): ruff with the rules above, its 51 automatic fixes made, failing only on findings a PR adds;
+   import-linter with today's backward imports listed so they only shrink; strict pyright on `schema.py` and `iface.py` only.
+   Counters only where a decided architecture rule stands behind them (backward imports, `here._w` outside `here.py`, `random`
+   in the engine); not the in-function-import or generic-`set` counts.
+8. **Hygiene:** CI fails a pull request only on problems it introduced (a broken link, a scratchpad path, a future date, a new
+   decision with no spec), compared with its merge base; not on chores that come with time. The views rendered by the bot on
+   `main` only (QR-3) follow default 1.
+9. **Two tiers of asks:** Tier 1 (to Zach): domain or philosophy; changes to what agents are shown (through the digest of 5);
+   replay cutoffs and breaking schema changes; loosening the run gate; paid runs and publishing. Tier 2 (no ask, behind green
+   CI): the rest. Zach may edit the Tier 1 list.
+10. **The independent verifier:** CI runs each thread's `accept` commands; a fresh-context model verifier runs only when Zach or
+    the owner asks.
+11. **Records:** QR-1 and QR-2 closed as defaults taken here; WR-1 stays the umbrella; W-65 stays where the critic put it
+    (under WR-1) unless 37.2 objects; this session is `builder` (`B`).
+
+## 3. Build order
+
+1. **WB-1, report-only CI:** the evening fix; `tools/arch_checks.py` (load check on four worlds, check-edit guard, hygiene and
+   ruff compared with the merge base); `.github/workflows/ci.yml` reporting only; its runtime measured.
+2. Bots that play the fixture worlds; stored replays and outcome rules; prompt snapshots (defaults 2, 5).
+3. Tests marked `slow`; ruff fixes; import-linter; pyright on two modules (defaults 4, 7).
+4. `records commit` opening auto-merging pull requests; views rendered on `main` by the bot; then branch protection with Zach's
+   go (defaults 1, 6, 8).
+
+*Current as of 8 Dec 2026.*

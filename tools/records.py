@@ -53,7 +53,7 @@ ID_RE = r"(?:D[0-9A-Z]|H|[WQLOC][0-9A-Z]?)-\d+[a-z]?"                     # kind
 # Every new id carries the code of the session that made it (DV-1), so two sessions can never take the same id, whatever branch
 # each works on: W2-1 is 37.2's, QV-3 the c2viz session's, D4-9 37.4's. Ids made before 6 Dec keep their bare form (W-107, Q-63).
 # A new session gets a code here before it records anything (`records whoami` refuses a session with none).
-SESSIONS = {"37.1": "1", "37.2": "2", "37.4": "4", "c2viz": "V", "site": "E", "stable": "S", "lead": "Z", "critic": "R"}
+SESSIONS = {"37.1": "1", "37.2": "2", "37.4": "4", "c2viz": "V", "site": "E", "stable": "S", "lead": "Z", "critic": "R", "builder": "B"}
 KINDS = {"W": "thread", "Q": "ask", "L": "deferred", "O": "offer", "C": "conflict", "D": "decision", "H": "decision"}
 EDGES = ["parent", "waits_on", "blocks", "replaces", "decides", "relates", "bears_on"]   # bears_on: the prospective threads an item will matter to (D2-300)
 BY = ["zach", "agent", "default", "relayed"]
