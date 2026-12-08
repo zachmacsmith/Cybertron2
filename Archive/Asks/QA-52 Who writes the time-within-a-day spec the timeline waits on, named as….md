@@ -26,6 +26,5 @@ updated: "2026-12-08"
 
 
 ## Mentioned by
-- [[WA-2 Time within a day as a spine seam|Time within a day as a spine seam (WA-2)]]
 - [[WA-7 The overhaul's build plan|The overhaul's build plan (WA-7)]]
 - *and 2 index or audit notes*

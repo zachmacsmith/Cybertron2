@@ -9,7 +9,7 @@ updated: "2026-12-08"
 
 *active · arch · touched 8 Dec (today)*
 
-> **Next:** Zach 8 Dec ([[QA-52 Who writes the time-within-a-day spec the timeline waits on, named as…|QA-52]]): arch writes the time spec, now for the scheduler ([[DA-16 Time within the day runs on a more general scheduler with clear…|DA-16]]) and [[DA-7 Within a day|DA-7]]; built as wave 1.2
+> **Next:** The scheduler ([[DA-16 Time within the day runs on a more general scheduler with clear…|DA-16]]) built for the day's existing steps (wave 1.2, [[WA-11 Building wave 1 of the overhaul's build plan|WA-11]]; times calibrate, [[QA-57 What time within the day each of the day's steps stands at on the…|QA-57]]); acts at times of the day, plans with anchors and sleep as a quantity ([[DA-7 Within a day|DA-7]]) wait on the body and needs (wave 4).
 
 ## What it is
 Time within a day as a spine seam: the day a timeline with named parts that move with daylight, acts carrying their spans, the work step ordered by start, events carrying their time, one optional 'when' replacing nine one-off timings; and a per-place season and daylight query (proposals/time_of_day.md)
@@ -29,6 +29,7 @@ started
 - under it: [[QA-26 Whether acts are planned as an order with optional anchors|Whether acts are planned as an order with optional anchors (QA-26)]] (closed)
 - under it: [[QA-52 Who writes the time-within-a-day spec the timeline waits on, named as…|Who writes the time-within-a-day spec the timeline waits on, named as… (QA-52)]] (closed)
 - under it: [[QA-53 Whether time runs as the critic's timeline runner|Whether time runs as the critic's timeline runner (QA-53)]] (closed)
+- under it: [[QA-57 What time within the day each of the day's steps stands at on the…|What time within the day each of the day's steps stands at on the… (QA-57)]] (open)
 
 
 ## Mentioned by
@@ -41,6 +42,7 @@ started
 - [[QA-26 Whether acts are planned as an order with optional anchors|Whether acts are planned as an order with optional anchors (QA-26)]]
 - [[QA-52 Who writes the time-within-a-day spec the timeline waits on, named as…|Who writes the time-within-a-day spec the timeline waits on, named as… (QA-52)]]
 - [[QA-53 Whether time runs as the critic's timeline runner|Whether time runs as the critic's timeline runner (QA-53)]]
+- [[QA-57 What time within the day each of the day's steps stands at on the…|What time within the day each of the day's steps stands at on the… (QA-57)]]
 - [[WA-3 Reacting within the day|Reacting within the day (WA-3)]]
 - [[The day one ordered list of phases, the act loop, and the player port|The day: one ordered list of phases, the act loop, and the player port]]
 - [[Levels of abstraction behaviour and recipes at levels behind one…|Levels of abstraction: behaviour and recipes at levels behind one…]]

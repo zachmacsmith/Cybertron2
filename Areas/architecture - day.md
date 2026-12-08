@@ -15,3 +15,4 @@
 - [[QA-22 Whether reacting within the day goes into the target as the third use…|Whether reacting within the day goes into the target as the third use… (QA-22)]] (open)
 - [[QA-23 Whether reacting within the day is designed as the fuse registry made…|Whether reacting within the day is designed as the fuse registry made… (QA-23)]] (open)
 - [[QA-25 Whether the timeline is always on in one engine|Whether the timeline is always on in one engine (QA-25)]] (open)
+- [[QA-57 What time within the day each of the day's steps stands at on the…|What time within the day each of the day's steps stands at on the… (QA-57)]] (open)

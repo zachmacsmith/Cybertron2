@@ -155,6 +155,7 @@
 - [[L-6 Overlapping fuse events in depth|Overlapping fuse events in depth (L-6)]] (open)
 - [[L-5 Building on landmarks|Building on landmarks (L-5)]] (open)
 - [[L-4 Wind direction|Wind direction (L-4)]] (open)
+- [[LA-4 One-off events on the scheduler|One-off events on the scheduler (LA-4)]] (open)
 - [[LA-3 Rewinding or forking a run with an evening or a night's urgent call…|Rewinding or forking a run with an evening or a night's urgent call… (LA-3)]] (open)
 - [[L-2 Scavengers, with wild animals that attack herds and hunters and are…|Scavengers, with wild animals that attack herds and hunters and are… (L-2)]] (open)
 - [[LA-2 Gear's wear is lost at death|Gear's wear is lost at death (LA-2)]] (open)

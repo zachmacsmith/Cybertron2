@@ -22,6 +22,7 @@ started
 - waits on: [[WA-2 Time within a day as a spine seam|Time within a day as a spine seam (WA-2)]]
 - relates: [[W-94 Timed actions|Timed actions (W-94)]]
 - bears on: [[W-112 Priority thread b|Priority thread b (W-112)]]
+- under it: [[LA-4 One-off events on the scheduler|One-off events on the scheduler (LA-4)]] (open)
 - under it: [[QA-22 Whether reacting within the day goes into the target as the third use…|Whether reacting within the day goes into the target as the third use… (QA-22)]] (open)
 - under it: [[QA-23 Whether reacting within the day is designed as the fuse registry made…|Whether reacting within the day is designed as the fuse registry made… (QA-23)]] (open)
 
@@ -31,6 +32,7 @@ started
 - [[QA-23 Whether reacting within the day is designed as the fuse registry made…|Whether reacting within the day is designed as the fuse registry made… (QA-23)]]
 - [[QA-24 Whether levels of abstraction|Whether levels of abstraction (QA-24)]]
 - [[QA-28 Whether the reply schema is held fixed for a whole stretch|Whether the reply schema is held fixed for a whole stretch (QA-28)]]
+- [[LA-4 One-off events on the scheduler|One-off events on the scheduler (LA-4)]]
 - [[The day one ordered list of phases, the act loop, and the player port|The day: one ordered list of phases, the act loop, and the player port]]
 - [[Levels of abstraction behaviour and recipes at levels behind one…|Levels of abstraction: behaviour and recipes at levels behind one…]]
 - [[Time within a day a timeline as a spine seam|Time within a day: a timeline as a spine seam]]
