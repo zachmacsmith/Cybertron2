@@ -25,6 +25,5 @@ updated: "2026-12-08"
 
 ## Mentioned by
 - [[WA-7 The overhaul's build plan|The overhaul's build plan (WA-7)]]
-- [[WA-8 Building phase 0 of the overhaul's build plan|Building phase 0 of the overhaul's build plan (WA-8)]]
 - [[OA-11 Start wave 1 of the overhaul's order|Start wave 1 of the overhaul's order (OA-11)]]
 - *and 2 index or audit notes*

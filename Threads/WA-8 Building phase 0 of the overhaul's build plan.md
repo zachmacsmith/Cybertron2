@@ -9,7 +9,7 @@ updated: "2026-12-08"
 
 *active · arch · touched 8 Dec (today)*
 
-> **Next:** Zach 8 Dec: arch builds wave 0 now ([[QA-51 Who builds the missing safety net for acts, before any act code moves|QA-51]]): step 0.1 the act tour first (every registered act and technique tried in each behaviour world, played by the behaviour check), then 0.2 the checkpoint property test; wave 1.1 per-world context beside it
+> **Next:** 0.1 the act tour up as pull request 82 (verbs.py coverage of the behaviour worlds 30% to 61%; merge on green, [[DA-12 The overhaul's code reaches main one step at a time|DA-12]]). Next 0.2 the checkpoint property test; then wave 1.1. Follow-up: seeded scenarios for situations the states never reach (PR 59's road pick-up with an infant, the top-up against held-back goods)
 
 ## What it is
 Building phase 0 of the overhaul's build plan: the safety net (0.1 reference bot runs and re-blessing, 0.1b act tour, 0.2 prompt and schema snapshots, 0.3 checkpoint property test, 0.4 CI, 0.5 counters), one short branch and pull request per step ([[DA-4 Code (cybertron2, c2viz, tests, tools, pyproject.toml) lands on…|DA-4]])
