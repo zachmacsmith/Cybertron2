@@ -1200,3 +1200,13 @@ To 37.2 (W-86, households generalised into institutions) and 37.4 (spec/institut
   knowledge through acts done at gatherings; holding a person; signals at a distance.
 - **Owners:** each is its area's. Nothing is briefed; deferred LA-1. 37.2, 37.4: this bears on information_economics.md, Q-47's
   missing domains and W-86.
+
+### 8 Dec, arch (WA-1): goods with identity, a proposal (discussion)
+
+`docs/cybertron2/proposals/goods_with_identity.md`. Nothing decided or built.
+- **What it proposes:** gear's per-piece store (gear.py, schema 13) moves into the kernel, with counts kept as the quantity. Item
+  kinds may declare identity pieces (an id and declared fields), and acts and the journal name the piece.
+- **37.2 (gear):** step 1 moves your store with no behaviour change. LA-2: a dead person's worn gear reads as new on both death
+  paths (p_die bypasses the pieces; checked on Eelmouth).
+- **37.4 (kernel):** the primitives take optional `pieces`, plus a new `set_piece`.
+- **37.2 with 37.4 (information):** documents would be the first identity kind, in your design.

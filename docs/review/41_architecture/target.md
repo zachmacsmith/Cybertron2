@@ -1390,7 +1390,7 @@ The society part, drawn in §18 before §18d, is now drawn too large.
 | claims and rights as truth (§18d) | possession (world); custom (society); registers (documents) | **redesign 2** | see below |
 | agreements ledger, automatic settlement (L-106) | speech and acts; tallies and documents | **redesign 3** | see below |
 
-**Redesign 1: goods with identity (the kernel).**
+**Redesign 1: goods with identity (the kernel).** *(Corrected 8 Dec, proposals/goods_with_identity.md: gear already keeps `pieces` beside the counts (schema 13), so this is a promotion of an existing store plus identity, smaller than written here; and pieces trace only discrete goods, not bulk goods or beasts, so "marks and provenance" (§18e) is only partly served.)*
 - **The gap:** a container holds `goods {item: qty}` and `wear {item: uses}` (world.py), so every good is a count. A document has
   a text, an author and a date. A mark, a seal, provenance and a key each need one piece that differs from another of its kind.
   `things.py` has things at a spot, but those are containers with a place, not pieces.
