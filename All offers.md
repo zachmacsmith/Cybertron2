@@ -19,6 +19,7 @@
 - [[OV-16 Cut the people stage to one build|Cut the people stage to one build (OV-16)]] (open)
 - [[OV-15 Build richness with A4|Build richness with A4 (OV-15)]] (open)
 - [[OV-11 Add a cut step to the lean rebuild's plan|Add a cut step to the lean rebuild's plan (OV-11)]] (open)
+- [[OA-10 One behaviour-fix PR for leftovers 13, 14, 15 and 18|One behaviour-fix PR for leftovers 13, 14, 15 and 18 (OA-10)]] (open)
 - [[OV-10 Fix the generator's cross-process nondeterminism found 8 Dec|Fix the generator's cross-process nondeterminism found 8 Dec (OV-10)]] (open)
 - [[OV-9 records tool|records tool (OV-9)]] (open)
 - [[OV-8 c2viz draw a generated world's river on its own cells and drop…|c2viz: draw a generated world's river on its own cells and drop… (OV-8)]] (open)

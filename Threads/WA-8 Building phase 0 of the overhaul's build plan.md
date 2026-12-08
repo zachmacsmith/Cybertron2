@@ -25,6 +25,7 @@ started
 - under it: [[DA-12 The overhaul's code reaches main one step at a time|The overhaul's code reaches main one step at a time (DA-12)]] (live)
 - under it: [[OA-6 Trimming the codebase further|Trimming the codebase further (OA-6)]] (accepted)
 - under it: [[OA-9 Two further cuts for Zach's yes|Two further cuts for Zach's yes (OA-9)]] (accepted)
+- under it: [[OA-10 One behaviour-fix PR for leftovers 13, 14, 15 and 18|One behaviour-fix PR for leftovers 13, 14, 15 and 18 (OA-10)]] (open)
 - under it: [[QA-30 How the overhaul's code reaches main|How the overhaul's code reaches main (QA-30)]] (closed)
 - under it: [[QA-31 The old prompt and the old learning path|The old prompt and the old learning path (QA-31)]] (closed)
 - under it: [[QA-32 Whether to rebuild the people of the peoples world w4 and the…|Whether to rebuild the people of the peoples world w4 and the… (QA-32)]] (open)
@@ -47,3 +48,4 @@ started
 - [[WB-2 The replay safety net|The replay safety net (WB-2)]]
 - [[OA-6 Trimming the codebase further|Trimming the codebase further (OA-6)]]
 - [[OA-9 Two further cuts for Zach's yes|Two further cuts for Zach's yes (OA-9)]]
+- [[OA-10 One behaviour-fix PR for leftovers 13, 14, 15 and 18|One behaviour-fix PR for leftovers 13, 14, 15 and 18 (OA-10)]]
