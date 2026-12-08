@@ -1673,3 +1673,15 @@ mark: **lead**, `feature_packages.md` (principles kept; its postponement D2-244 
 stale); **37.4**, `engine_overhaul.md` part 5, needs as data (carried on by WA-10; DA-14 has arch build the body and needs);
 **critic**, `layered_spine_note.md` (carried in the overhaul's §7 and §8), and wave 0 (the act tour and the property test of your
 WR-1 layer 3, not built; QA-51 asks who builds them).
+
+### 8 Dec, arch → all sessions: wave 1 merged so far, and data.py's single-feature tables moving to row files (PR 99)
+
+Merged (each structural, the six worlds unchanged):
+- 1.1: packs belong to each world, and `packs.CURRENT` is gone (PR 88).
+- 1.2: the day's steps run on a scheduler, DA-16 (PR 92). The night's parts are still to move (QA-58).
+- 1.3: the world's seeding is the named `world.SEED_STEPS` (PR 93).
+
+Up in PR 99: CROPS, the weather's, roads', herds', fences', life's, things', noticing's and FUSE's tables move into
+`cybertron2/engine/rows/<feature>.py`. Readers still import them from `data`. A branch that edits one of those tables in
+`data.py` rebases by moving its edit into the row file. ITEMS and TECHNIQUES stay put until QA-59 is answered: readers take their
+row order from where each row sits.
