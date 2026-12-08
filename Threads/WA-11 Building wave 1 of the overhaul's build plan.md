@@ -9,7 +9,7 @@ updated: "2026-12-08"
 
 *queued · arch · touched 8 Dec (today)*
 
-> **Next:** 1.1 merged (PR 88); 1.2 merged in part (PR 92; the night's parts: [[QA-58 How the night's parts go onto the scheduler|QA-58]], Zach); 1.3 seed steps merged (PR 93); 1.4: the tables of one feature each moved to row files first (data.py still the module readers import; an order-keeping dump byte-identical); ITEMS and TECHNIQUES wait on [[QA-59 Whether the item and craft tables' row order becomes explicit before…|QA-59]] (their order is read: grouping them by feature changed five of six worlds)
+> **Next:** 1.1 merged (PR 88); 1.2 merged in part (PR 92; the night's parts wait on [[QA-58 How the night's parts go onto the scheduler|QA-58]]); 1.3 merged (PR 93); 1.4 first part merged (PR 99: single-feature tables in cybertron2/engine/rows/); next in 1.4: the buildings' tables (WORK_HOURS writes into ROOMS, FITTINGS, MONUMENTS, BLUEPRINTS at import) and the spoilage tables (write into ITEMS); ITEMS and TECHNIQUES wait on [[QA-59 Whether the item and craft tables' row order becomes explicit before…|QA-59]]; manifests on [[QA-5 Whether every feature declares a manifest|QA-5]]
 
 ## What it is
 Building wave 1 of the overhaul's build plan: the joins (1.1 per-world context, 1.2 the scheduler of [[DA-16 Time within the day runs on a more general scheduler with clear…|DA-16]], 1.3 seed steps, 1.4 rows by feature), structural, one short branch and pull request per step, each leaving the behaviour check's six worlds and the act tour unchanged
