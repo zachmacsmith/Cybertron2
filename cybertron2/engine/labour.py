@@ -8,8 +8,8 @@
 - **The walk (L-35; D4-105):** the day's route (layout.route, D4-62: the shortest path joining where one slept, each parcel worked
   in order, and where one sleeps) costs `step` of a unit for each leg past the first `free_steps`, carried until it makes a whole
   unit, which comes off a later day.
-- **Skill fades (F; D4-105):** a craft unpractised for `fade_after` of a year loses `fade_rate` a year of what can still be lost,
-  but never more than (1 - `fade_keep`) of its best gain over the craft's floor; below one's best, practice counts `relearn` times
+- **Skill fades (F; D4-105):** a craft unpractised for long loses skill on the life clock (`learning.fade_params`, D2-307),
+  never more than (1 - `fade_keep`) of its best gain over the craft's floor; below one's best, practice counts `relearn` times
   over (knowledge.tried), so a skill once held comes back quickly.
 
 Every value at 0 is the engine before phase 2, and then nothing here writes to the world.

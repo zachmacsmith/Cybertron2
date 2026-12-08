@@ -1,4 +1,5 @@
 """Phase 2 of the engine overhaul (D4-103): work costs food, pushing on and fatigue, the walk, skill fading, fittings' wear."""
+import math
 import copy
 
 from cybertron2.engine import knowledge as KN, labour as LA, needs as NE, night as N, run as R, verbs as V, wear as WE
@@ -79,12 +80,15 @@ def test_an_unpractised_craft_fades_partly_and_comes_back_quickly():
     L = PHYSICS["labour"]
     k = w.s["know"][n]
     tech = next(t for t, r in k.items() if isinstance(r, dict) and r.get("skill") and r["skill"] > KN.curve(t)[0] + 0.1)
-    lo, best = KN.curve(tech)[0], k[tech]["skill"]
+    from cybertron2.engine import learning as LR
+    lo = LR.curve_range(tech)[0] if not KN.hard(tech) else KN.curve(tech)[0]
+    best = k[tech]["skill"]
+    after = LR.fade_params(w)[0]                                                 # on the life clock (D2-307)
     k[tech]["practised"] = 0
-    w.s["day"] = int(L["fade_after"] * w.year_days()) - 1
+    w.s["day"] = math.ceil(after) - 1
     LA.fade(w)
-    assert k[tech]["skill"] == best                                              # not yet: half a year unpractised
-    for d in range(int(L["fade_after"] * w.year_days()), 40 * w.year_days()):    # forty years away from it
+    assert k[tech]["skill"] == best                                              # not yet
+    for d in range(math.ceil(after), 40 * w.year_days()):                        # forty years away from it
         w.s["day"] = d
         LA.fade(w)
     floor = lo + L["fade_keep"] * (best - lo)
@@ -97,7 +101,8 @@ def test_an_unpractised_craft_fades_partly_and_comes_back_quickly():
     r2 = w2.s["know"][n][tech]
     r2["skill"] = faded                                                           # the same skill, never higher before
     KN.tried(Here(w2, n), Mind(w2, n), tech, True, units=5)
-    assert back > (r2["skill"] - faded) * 2                                       # relearning is quicker than learning
+    assert back > (r2["skill"] - faded) * 1.5                                     # relearning is quicker than learning (x3 practice
+    # below one's best, on record learning's saturating curve: about 1.9 times the gain here)
 
 
 def test_a_worn_mill_grinds_half_until_dressed():

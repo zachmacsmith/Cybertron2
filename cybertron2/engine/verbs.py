@@ -1626,6 +1626,16 @@ WEIR_PARTS = {"weir section": "section", "a weir section": "section", "timber se
               "weir footing": "footing", "stone footing": "footing", "footing": "footing", "a stone footing": "footing",
               "section upgrade": "upgrade", "upgrade section": "upgrade", "upgrade a section": "upgrade", "weir upgrade": "upgrade",
               "upgrade the weir": "upgrade", "timber upgrade": "upgrade", "rebuild a section in timber": "upgrade"}
+def build_reads(what) -> bool:
+    """Whether `_build` reads this "what" itself: a room, fitting, monument (or an alias of one), an upgrade, a weir's part, a
+    storey. The core reader passes these to build as they are, before reading the words as a craft."""
+    from cybertron2.engine.data import FITTING_ALIAS
+    w = str(what or "").strip().lower()
+    w = FITTING_ALIAS.get(MONUMENT_ALIAS.get(w, w), MONUMENT_ALIAS.get(w, w))
+    return (w in BLUEPRINTS or w in FITTINGS or w in MONUMENTS or w in UPGRADE or w in WEIR_PARTS
+            or w in ("storey", "upper storey", "second storey", "third storey"))
+
+
 WEIR_PART_WORDS = {"timber": "a timber section", "wattle": "a wattle section", "footing": "a stone footing",
                    "upgrade": "a section rebuilt in timber"}
 

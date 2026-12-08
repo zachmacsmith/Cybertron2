@@ -334,6 +334,9 @@ def normalize(here, mind, a) -> dict:
         if do == "force":
             return {**a, "do": "guard" if not a.get("target") else "attack"}
         verbs = SHAPES[do].get("techs") or ()
+        from cybertron2.engine import verbs as V
+        if do == "build" and what and V.build_reads(what):                   # a room, fitting, weir part, upgrade: the build's own
+            return {**a, "do": "build"}                                       # words ("salt pan" the brine pan), before the crafts
         face = _said_with_what(do, what)                                      # a registry face said with its "what" (W-109)
         if face:
             return {**a, "do": face["word"], "what": face["what"]}
@@ -343,6 +346,9 @@ def normalize(here, mind, a) -> dict:
                 t = PL.method_of(what)
             if t is None and verbs:
                 t = craft_in(mind, what, verbs[0])
+            fw = _first_word(what) if t is None else None
+            if fw and fw[0] in FACE and fw[0] not in SHAPES:                 # a face's act said as the craft ("gather", "check the
+                return normalize(here, mind, {**{k: v for k, v in a.items() if k != "what"}, "do": what})   # snares"): that act
             if t is None:
                 raise Refused(f"you know no way to {do} called {a.get('what')!r}. Yours: {_nearest(mind, what) or 'none yet'}")
             return {**a, "do": TECHNIQUES[t]["verb"], "what": t}
@@ -350,6 +356,8 @@ def normalize(here, mind, a) -> dict:
     if do in ("door", "gap"):
         return _door(a) if do == "door" else {**a, "do": "set", "thing": do}
     if do in FACE and do not in KEEP:                                        # a face word on its own: lift, check, lay, put ...
+        if FACE[do] == "leave_household" and (a.get("item") or a.get("goods")):   # leaving goods somewhere, not one's household
+            return {**a, "do": "leave"}
         return {**a, "do": FACE[do]}
     if do in KEEP:
         if do == "travel":
