@@ -149,169 +149,8 @@ class World:
                       "events": [], "acts": [], "log": [], "left": []}
         from cybertron2.engine.schema import WORLD_SCHEMA
         s["world_schema"] = WORLD_SCHEMA                                   # the shape of this record (spec/core/world_schema.md, D4-100)
-        from cybertron2.engine import packs as PK
-        from cybertron2.wild import switches as SW
-        farming = PK.on({"pack": "farming"}, PK.of(self))                   # farming switched off: no field works or crop (W-69)
-        for nid, n in spec["nodes"].items():
-            s["nodes"][nid] = {"name": n["name"], "text": n.get("text", ""), "unexplored": bool(n.get("unexplored"))}      # D4-47
-            if n.get("xy"):                                                # where the place lies, km (y north), as the generator
-                s["nodes"][nid]["xy"] = [float(n["xy"][0]), float(n["xy"][1])]  # writes it; a road's heading reads it (W4-1)
-            for pid, p in (n.get("parcels") or {}).items():
-                st = copy.deepcopy(p.get("state") or {})
-                from cybertron2.engine import forests as FO
-                woods = FO.seed(p["cover"], int(p.get("size", 1)), st, year=4 * self.season_len)                 # trees, young growth, dead wood (D2-156)
-                if isinstance(st.get("wood"), dict) and st["wood"].get("kind"):
-                    st.pop("wood")
-                res = {k: {"S": float(v["S"]) * _unit(k), "K": float(v["K"]) * _unit(k), "r": float(v.get("r", 0.3)),
-                           **{x: v[x] for x in ("run_K", "run_r", "run_seasons", "renewal", "response") if x in v}} if k != "seam" else
-                       {"S": float(v.get("S", v.get("left", 0))), "K": float(v.get("K", v.get("S", v.get("left", 0)))), "r": 0.0}
-                       for k, v in st.items() if k in RESOURCES and PK.on(RESOURCES[k], PK.of(self)) and SW.res_on(spec, k)}   # a pack
-                                                                       # off: no stock (D4-103); nor a food source switched off (W-69)
-                res.update(woods)
-                cp = self.p["cattle"]
-                share = float((cp.get("grazing") or {"pasture": 1.0, "meadow": 1.0}).get(p["cover"], 0.0))
-                if share > 0 and "grass" not in res:            # grazing (D4-45; 02o: 2 head a plot); rough grazing less (D2-189)
-                    g_ = float(cp["grass_per_plot"]) * int(p.get("size", 1)) * share
-                    res["grass"] = {"S": g_, "K": g_, "r": float(cp["grass_r"])}
-                par = {"node": nid, "name": p.get("name", pid), "cover": p["cover"], "size": int(p.get("size", 1)),
-                       "adj": list(p.get("adj") or []), "text": p.get("text", ""), "res": res, "crop": None,
-                       "fertility": float(p.get("fertility", (p.get("land") or {}).get("base_fertility", 1.0))), "broken": float(st.get("broken", 0.0)),
-                       "last_crop": st.get("last_crop"), "last_kind": st.get("last_kind"), "ground": p.get("ground"),
-                       "works": None, "side": p.get("side", "centre"), "height": int(p.get("height", 1))}   # D2-114
-                if p.get("land"):                                                    # the land's fixed properties (D4-112)
-                    par["land"] = dict(p["land"])
-                if p.get("ecosystem") and "wild" in PK.of(self):                     # what grows there, for the wild layer
-                    par["ecosystem"] = p["ecosystem"]                                # (wild_layer.md §3.1, D2-199); only with its pack
-                if p.get("fence"):                                                   # a fence round it (D2-130): {kind, level, gate}
-                    fz = p["fence"]
-                    from cybertron2.engine import farm as FM
-                    need = FM.fence_need(par, fz.get("kind", "wood"))["units"]
-                    par["fence"] = {"kind": fz.get("kind", "wood"), "units": need, "level": int(fz.get("level", 2)), "built": True,
-                                    "gate": fz.get("gate", "shut"), "mend": float(fz.get("mended", 0.25)) * need,   # kept this season
-                                    "pending": {}, "since": -1}
-                if st.get("works") and farming:                                      # seeded field works (D2-66): {done: plots}
-                    gw = st["works"]
-                    tech_y = 40.0 if p.get("ground") == "wet" else 60.0
-                    par["works"] = {"ground": p.get("ground"), "done": float(gw.get("done", par["size"])), "kept": 0.0, "pending": {},
-                                    "units": float(gw.get("done", par["size"])) * tech_y}
-                if st.get("crop") and farming:
-                    from cybertron2.engine import farm as FM
-                    fam = FM.CROP_OF.get(str(st["crop"].get("kind", "grain")).lower(), "grain")
-                    par["crop"] = FM.normalise_crop(par, st["crop"], 0, FM.grow_days(self.year_days(), fam))
-                s["parcels"][pid] = par
-        for a, b in [(a, b) for a, p in s["parcels"].items() for b in p["adj"]]:
-            if a not in s["parcels"][b]["adj"]:
-                s["parcels"][b]["adj"].append(a)
-        for i, e in enumerate(spec.get("roads") or spec.get("edges") or []):
-            a, b, k = e[0], e[1], int(e[2]) if len(e) > 2 else 1
-            extra = next((x for x in e[3:] if isinstance(x, dict)), {})
-            from cybertron2.engine import roads as RD
-            s["roads"][f"road:{a}-{b}"] = {"a": a, "b": b, "days": k, "track": "track" in e[3:],     # a track lets carts pass
-                                           "way": extra.get("way", "an unexplored way"),             # seen from the known end (D4-47)
-                                           **RD.build(extra, k)}                                    # terrain, stretches (D2-104)
-            from cybertron2.engine import layout as LY
-            s["roads"][f"road:{a}-{b}"]["ends"] = LY.build_ends(self, extra, a, b)                   # a side and parcels (D2-90)
-        for bid, b in (spec.get("buildings") or {}).items():
-            self._new_building(bid, b)
-        self._fit_seed_free(spec.get("buildings") or {})
-        from cybertron2.engine import buildings as BL
-        if BL.levels_on(self):                                                  # shelter in levels (brief 4 §3): from the coarse condition
-            for bid, b in s["buildings"].items():
-                b.setdefault("level", int((spec.get("buildings") or {}).get(bid, {}).get("level", BL.LEVEL_OF_COND.get(int(b["condition"]), 5))))
-        for hid, h in (spec.get("herds") or {}).items():                       # cattle by role (D2-63); a bare count is cows
-            roles = {r: int(h.get(r, 0)) for r in ("cows", "oxen", "bulls", "young")}
-            if not any(roles.values()):
-                roles["cows"] = int(h.get("count", 6))
-            if h.get("road"):                                                   # a herd lost on a road: {road: [a, b], stretch, home}
-                a, b = h["road"]
-                rid = f"road:{a}-{b}" if f"road:{a}-{b}" in s["roads"] else f"road:{b}-{a}"
-                s["herds"][hid] = {"node": rid, "parcel": None, "home": h.get("home"), "pos": int(h.get("stretch", 1)),
-                                   "lost": {"day": -1, "from": a, "road": rid}, "name": h.get("name", hid), "kind": h.get("kind", "cattle"),
-                                   **roles, "count": sum(roles.values()), "in_milk": float(min(roles["cows"], int(h.get("in_milk", 0)))),
-                                   "milked": {"day": -1, "n": 0}, "births": 0.0, "hungry": 0, "watched": -1}
-                continue
-            s["herds"][hid] = {"node": self.node_of(h["parcel"]), "parcel": h["parcel"], "home": h["parcel"], "name": h.get("name", hid),
-                               "kind": h.get("kind", "cattle"), **roles, "count": sum(roles.values()),
-                               "in_milk": float(min(roles["cows"], int(h.get("in_milk", 0)))), "milked": {"day": -1, "n": 0},
-                               "births": 0.0, "hungry": 0, "watched": -1}
-        from cybertron2.engine import tags as TG
-        TG.herds_at_start(self)                                                 # H1, H2, ... (D4-68)
-        for iid, h in (spec.get("households") or {}).items():
-            s["institutions"][iid] = {"kind": "household", "name": h.get("name", f"the {plural(iid)}"), "members": [],
-                                      "offices": {"head": h.get("head")}, "rules": {"admit": "head", "grant": "members", **(h.get("rules") or {})}}
-        for name, a in spec["agents"].items():
-            self._person(name, a)
-            hh = a.get("household")
-            if hh:
-                s["institutions"].setdefault(hh, {"kind": "household", "name": f"the {plural(hh)}", "members": [], "offices": {"head": None},
-                                                  "rules": {"admit": "head", "grant": "members"}})["members"].append(name)
-                if a.get("role") == "head":
-                    s["institutions"][hh]["offices"]["head"] = name
-        for c in spec.get("claims") or []:                                     # seeded claims (D4-21, D4-23)
-            self._claim(tuple(c["thing"]), c["claimant"], c.get("rights", "all"), c.get("grounds", "seeded"), since=-1,
-                        plots=c.get("plots"), of=c.get("of"), over=c.get("over"), joint=c.get("joint"))   # plots of a field (D2-163)
-        for kind, table in (("parcel", {p: x for n in spec.get("nodes", {}).values() for p, x in (n.get("parcels") or {}).items()}),
-                            ("herd", spec.get("herds") or {})):                 # `holder:` on a parcel or herd: a seeded claim
-            for key, x in table.items():
-                if (x or {}).get("holder") and not self.claims_on((kind, key)):
-                    self._claim((kind, key), x["holder"], "all", "seeded", since=-1)
-        from cybertron2.engine import farm as FM
-        for nd in spec["nodes"].values():                                      # a field's holdings, and its crops by holding (D2-163)
-            for pid, p in (nd.get("parcels") or {}).items():
-                if s["parcels"][pid]["cover"] == "field":
-                    FM.sync(self, pid, carry=True)                            # a seeded crop goes with the plots to a whole holder
-                    if (p.get("state") or {}).get("crops"):
-                        FM.seed_crops(self, pid, p["state"]["crops"])
-        for bid, b in s["buildings"].items():                                  # a house claimed by its household unless given
-            hh = (spec["buildings"][bid] or {}).get("household")
-            if hh and not self.claims_on(("building", bid)):
-                self._claim(("building", bid), hh, "all", "seeded", since=-1)
-        for name, a in spec["agents"].items():                                 # everyone starts at its house's node
-            home = self.homes(name)
-            s["people"][name]["at"] = a.get("at") or (s["buildings"][home[0]]["node"] if home else next(iter(s["nodes"])))
-        for iid, h in s["institutions"].items():                               # a head by default: the eldest adult member
-            if not h["offices"].get("head") and h["members"]:
-                h["offices"]["head"] = self._eldest(h["members"])
-        for t in spec.get("things") or []:                                     # things lying at a spot from the start (D2-85)
-            if t.get("road"):                                                  # on a stretch of road (world/roads.md)
-                rid = next(r for r, x in s["roads"].items() if {x["a"], x["b"]} == set(t["road"]))
-                cid = p_new_thing(self, rid, None, t.get("kind", "pile"), by=t.get("by"), hidden=t.get("hidden"),
-                                  stretch=int(t.get("stretch", 1)))
-            else:
-                node = s["parcels"][t["parcel"]]["node"]
-                cid = p_new_thing(self, node, t["parcel"], t.get("kind", "pile"), by=t.get("by"), hidden=t.get("hidden"),
-                                  untaught=bool(t.get("untaught")))
-            for k in ("of", "body", "died", "cause"):                         # a body lying there (seeded remains)
-                if k in t:
-                    self.s["containers"][cid][k] = t[k] if k != "died" else -int(t[k])
-            self.s["containers"][cid]["goods"] = {k: float(v) for k, v in (t.get("goods") or {}).items()}
-            self.s["containers"][cid]["day"] = -int(t.get("age", 1))
-            for who in t.get("known_by") or []:
-                self.s.setdefault("_seed_things", []).append((who, cid))
-        for ag in spec.get("agreements") or []:                               # seeded debts (D4-21): open legs in arrears
-            p_agree(self, None, {k: v for k, v in ag.items() if k != "status"})
-        from cybertron2.engine import agreements as AG, knowledge as KN, perceive as PC
-        AG.install(self)
-        for name, a in spec["agents"].items():
-            KN.seed(self, name, a)
-            PC.seed(self, name, a)
-        KN.seed_world(self)                                                    # dibbling known to someone (D2-129)
-        PC.seed_knowledge(self)
-        from cybertron2.engine import things as TH
-        for who, cid in self.s.pop("_seed_things", []):                        # who knows where a seeded thing lies
-            TH.remember(self, who, cid, "put")
-        from cybertron2.engine import buildings as BL
-        BL.install(self)                                                       # what does not fit in a store lies at its door (D2-155)
-        from cybertron2.engine import book as BK
-        BK.install(self)                                                       # goods arriving go by the household's book (u6 §4)
-        from cybertron2.engine import waters as WA
-        WA.seed(self, spec)                                                    # one fish stock a water body (D2-229)
-        if "wild" in PK.of(self):                                              # the wild layer (wild_layer.md, D2-199): its land
-            from cybertron2.engine import wild as WL                           # summary and starting populations; no other world
-            WL.seed(self)                                                      # holds the key
-        from cybertron2.wild import water as WT, willow as WI
-        WT.seed_shallows(self)                                                 # the shallows on every water and fen parcel, by its
-        WI.seed(self)                                                          # water type (D2-316, D2-317); wild willow (u3 §1.1)
+        for _, step in SEED_STEPS:                                         # the world's seeding, step by step (build plan 1.3)
+            step(self, spec)
 
     def _person(self, name, a):
         """A person's record and hands (D2-139: `born` a day, negative before the run; the stage follows it when given)."""
@@ -1198,3 +1037,283 @@ PRIMITIVES.update({                                                            #
     "rot": (_GE.p_rot, _rc("container")),
     "mend": (_GE.p_mend, _rc("container")),
 })
+
+
+
+# ------------------------------------------------------------------ seeding a world (build plan 1.3)
+# A world is built by these steps, in this order; each is one part of a world file made state. A feature's seeding
+# becomes a step here, named, rather than a line inside the constructor.
+
+def seed_places(w, spec) -> None:
+    """Places, their parcels and what lies on them; parcels adjoin both ways."""
+    s = w.s
+    from cybertron2.engine import packs as PK
+    from cybertron2.wild import switches as SW
+    farming = PK.on({"pack": "farming"}, PK.of(w))                   # farming switched off: no field works or crop (W-69)
+    for nid, n in spec["nodes"].items():
+        s["nodes"][nid] = {"name": n["name"], "text": n.get("text", ""), "unexplored": bool(n.get("unexplored"))}      # D4-47
+        if n.get("xy"):                                                # where the place lies, km (y north), as the generator
+            s["nodes"][nid]["xy"] = [float(n["xy"][0]), float(n["xy"][1])]  # writes it; a road's heading reads it (W4-1)
+        for pid, p in (n.get("parcels") or {}).items():
+            st = copy.deepcopy(p.get("state") or {})
+            from cybertron2.engine import forests as FO
+            woods = FO.seed(p["cover"], int(p.get("size", 1)), st, year=4 * w.season_len)                 # trees, young growth, dead wood (D2-156)
+            if isinstance(st.get("wood"), dict) and st["wood"].get("kind"):
+                st.pop("wood")
+            res = {k: {"S": float(v["S"]) * _unit(k), "K": float(v["K"]) * _unit(k), "r": float(v.get("r", 0.3)),
+                       **{x: v[x] for x in ("run_K", "run_r", "run_seasons", "renewal", "response") if x in v}} if k != "seam" else
+                   {"S": float(v.get("S", v.get("left", 0))), "K": float(v.get("K", v.get("S", v.get("left", 0)))), "r": 0.0}
+                   for k, v in st.items() if k in RESOURCES and PK.on(RESOURCES[k], PK.of(w)) and SW.res_on(spec, k)}   # a pack
+                                                                   # off: no stock (D4-103); nor a food source switched off (W-69)
+            res.update(woods)
+            cp = w.p["cattle"]
+            share = float((cp.get("grazing") or {"pasture": 1.0, "meadow": 1.0}).get(p["cover"], 0.0))
+            if share > 0 and "grass" not in res:            # grazing (D4-45; 02o: 2 head a plot); rough grazing less (D2-189)
+                g_ = float(cp["grass_per_plot"]) * int(p.get("size", 1)) * share
+                res["grass"] = {"S": g_, "K": g_, "r": float(cp["grass_r"])}
+            par = {"node": nid, "name": p.get("name", pid), "cover": p["cover"], "size": int(p.get("size", 1)),
+                   "adj": list(p.get("adj") or []), "text": p.get("text", ""), "res": res, "crop": None,
+                   "fertility": float(p.get("fertility", (p.get("land") or {}).get("base_fertility", 1.0))), "broken": float(st.get("broken", 0.0)),
+                   "last_crop": st.get("last_crop"), "last_kind": st.get("last_kind"), "ground": p.get("ground"),
+                   "works": None, "side": p.get("side", "centre"), "height": int(p.get("height", 1))}   # D2-114
+            if p.get("land"):                                                    # the land's fixed properties (D4-112)
+                par["land"] = dict(p["land"])
+            if p.get("ecosystem") and "wild" in PK.of(w):                     # what grows there, for the wild layer
+                par["ecosystem"] = p["ecosystem"]                                # (wild_layer.md §3.1, D2-199); only with its pack
+            if p.get("fence"):                                                   # a fence round it (D2-130): {kind, level, gate}
+                fz = p["fence"]
+                from cybertron2.engine import farm as FM
+                need = FM.fence_need(par, fz.get("kind", "wood"))["units"]
+                par["fence"] = {"kind": fz.get("kind", "wood"), "units": need, "level": int(fz.get("level", 2)), "built": True,
+                                "gate": fz.get("gate", "shut"), "mend": float(fz.get("mended", 0.25)) * need,   # kept this season
+                                "pending": {}, "since": -1}
+            if st.get("works") and farming:                                      # seeded field works (D2-66): {done: plots}
+                gw = st["works"]
+                tech_y = 40.0 if p.get("ground") == "wet" else 60.0
+                par["works"] = {"ground": p.get("ground"), "done": float(gw.get("done", par["size"])), "kept": 0.0, "pending": {},
+                                "units": float(gw.get("done", par["size"])) * tech_y}
+            if st.get("crop") and farming:
+                from cybertron2.engine import farm as FM
+                fam = FM.CROP_OF.get(str(st["crop"].get("kind", "grain")).lower(), "grain")
+                par["crop"] = FM.normalise_crop(par, st["crop"], 0, FM.grow_days(w.year_days(), fam))
+            s["parcels"][pid] = par
+    for a, b in [(a, b) for a, p in s["parcels"].items() for b in p["adj"]]:
+        if a not in s["parcels"][b]["adj"]:
+            s["parcels"][b]["adj"].append(a)
+
+
+def seed_roads(w, spec) -> None:
+    """Roads between places, their stretches and ends."""
+    s = w.s
+    for i, e in enumerate(spec.get("roads") or spec.get("edges") or []):
+        a, b, k = e[0], e[1], int(e[2]) if len(e) > 2 else 1
+        extra = next((x for x in e[3:] if isinstance(x, dict)), {})
+        from cybertron2.engine import roads as RD
+        s["roads"][f"road:{a}-{b}"] = {"a": a, "b": b, "days": k, "track": "track" in e[3:],     # a track lets carts pass
+                                       "way": extra.get("way", "an unexplored way"),             # seen from the known end (D4-47)
+                                       **RD.build(extra, k)}                                    # terrain, stretches (D2-104)
+        from cybertron2.engine import layout as LY
+        s["roads"][f"road:{a}-{b}"]["ends"] = LY.build_ends(w, extra, a, b)                   # a side and parcels (D2-90)
+
+
+def seed_buildings(w, spec) -> None:
+    """Buildings, the free floor that fits, and shelter in levels."""
+    s = w.s
+    for bid, b in (spec.get("buildings") or {}).items():
+        w._new_building(bid, b)
+    w._fit_seed_free(spec.get("buildings") or {})
+    from cybertron2.engine import buildings as BL
+    if BL.levels_on(w):                                                  # shelter in levels (brief 4 §3): from the coarse condition
+        for bid, b in s["buildings"].items():
+            b.setdefault("level", int((spec.get("buildings") or {}).get(bid, {}).get("level", BL.LEVEL_OF_COND.get(int(b["condition"]), 5))))
+
+
+def seed_herds(w, spec) -> None:
+    """Herds by role, and their tags."""
+    s = w.s
+    for hid, h in (spec.get("herds") or {}).items():                       # cattle by role (D2-63); a bare count is cows
+        roles = {r: int(h.get(r, 0)) for r in ("cows", "oxen", "bulls", "young")}
+        if not any(roles.values()):
+            roles["cows"] = int(h.get("count", 6))
+        if h.get("road"):                                                   # a herd lost on a road: {road: [a, b], stretch, home}
+            a, b = h["road"]
+            rid = f"road:{a}-{b}" if f"road:{a}-{b}" in s["roads"] else f"road:{b}-{a}"
+            s["herds"][hid] = {"node": rid, "parcel": None, "home": h.get("home"), "pos": int(h.get("stretch", 1)),
+                               "lost": {"day": -1, "from": a, "road": rid}, "name": h.get("name", hid), "kind": h.get("kind", "cattle"),
+                               **roles, "count": sum(roles.values()), "in_milk": float(min(roles["cows"], int(h.get("in_milk", 0)))),
+                               "milked": {"day": -1, "n": 0}, "births": 0.0, "hungry": 0, "watched": -1}
+            continue
+        s["herds"][hid] = {"node": w.node_of(h["parcel"]), "parcel": h["parcel"], "home": h["parcel"], "name": h.get("name", hid),
+                           "kind": h.get("kind", "cattle"), **roles, "count": sum(roles.values()),
+                           "in_milk": float(min(roles["cows"], int(h.get("in_milk", 0)))), "milked": {"day": -1, "n": 0},
+                           "births": 0.0, "hungry": 0, "watched": -1}
+    from cybertron2.engine import tags as TG
+    TG.herds_at_start(w)                                                 # H1, H2, ... (D4-68)
+
+
+def seed_households(w, spec) -> None:
+    """The households a world names."""
+    s = w.s
+    for iid, h in (spec.get("households") or {}).items():
+        s["institutions"][iid] = {"kind": "household", "name": h.get("name", f"the {plural(iid)}"), "members": [],
+                                  "offices": {"head": h.get("head")}, "rules": {"admit": "head", "grant": "members", **(h.get("rules") or {})}}
+
+
+def seed_people(w, spec) -> None:
+    """People, and the households they belong to."""
+    s = w.s
+    for name, a in spec["agents"].items():
+        w._person(name, a)
+        hh = a.get("household")
+        if hh:
+            s["institutions"].setdefault(hh, {"kind": "household", "name": f"the {plural(hh)}", "members": [], "offices": {"head": None},
+                                              "rules": {"admit": "head", "grant": "members"}})["members"].append(name)
+            if a.get("role") == "head":
+                s["institutions"][hh]["offices"]["head"] = name
+
+
+def seed_claims(w, spec) -> None:
+    """Seeded claims, and a parcel's or a herd's holder."""
+    for c in spec.get("claims") or []:                                     # seeded claims (D4-21, D4-23)
+        w._claim(tuple(c["thing"]), c["claimant"], c.get("rights", "all"), c.get("grounds", "seeded"), since=-1,
+                    plots=c.get("plots"), of=c.get("of"), over=c.get("over"), joint=c.get("joint"))   # plots of a field (D2-163)
+    for kind, table in (("parcel", {p: x for n in spec.get("nodes", {}).values() for p, x in (n.get("parcels") or {}).items()}),
+                        ("herd", spec.get("herds") or {})):                 # `holder:` on a parcel or herd: a seeded claim
+        for key, x in table.items():
+            if (x or {}).get("holder") and not w.claims_on((kind, key)):
+                w._claim((kind, key), x["holder"], "all", "seeded", since=-1)
+
+
+def seed_fields(w, spec) -> None:
+    """A field's holdings, and its crops by holding."""
+    s = w.s
+    from cybertron2.engine import farm as FM
+    for nd in spec["nodes"].values():                                      # a field's holdings, and its crops by holding (D2-163)
+        for pid, p in (nd.get("parcels") or {}).items():
+            if s["parcels"][pid]["cover"] == "field":
+                FM.sync(w, pid, carry=True)                            # a seeded crop goes with the plots to a whole holder
+                if (p.get("state") or {}).get("crops"):
+                    FM.seed_crops(w, pid, p["state"]["crops"])
+
+
+def seed_houses(w, spec) -> None:
+    """A house claimed by its household unless given."""
+    s = w.s
+    for bid in s["buildings"]:                                  # a house claimed by its household unless given
+        hh = (spec["buildings"][bid] or {}).get("household")
+        if hh and not w.claims_on(("building", bid)):
+            w._claim(("building", bid), hh, "all", "seeded", since=-1)
+
+
+def seed_starting_places(w, spec) -> None:
+    """Everyone starts where the world puts them, else at their house's place."""
+    s = w.s
+    for name, a in spec["agents"].items():                                 # everyone starts at its house's node
+        home = w.homes(name)
+        s["people"][name]["at"] = a.get("at") or (s["buildings"][home[0]]["node"] if home else next(iter(s["nodes"])))
+
+
+def seed_heads(w, spec) -> None:
+    """A household's head by default: the eldest adult member."""
+    s = w.s
+    for h in s["institutions"].values():                               # a head by default: the eldest adult member
+        if not h["offices"].get("head") and h["members"]:
+            h["offices"]["head"] = w._eldest(h["members"])
+
+
+def seed_things(w, spec) -> None:
+    """Things lying at a spot from the start."""
+    s = w.s
+    for t in spec.get("things") or []:                                     # things lying at a spot from the start (D2-85)
+        if t.get("road"):                                                  # on a stretch of road (world/roads.md)
+            rid = next(r for r, x in s["roads"].items() if {x["a"], x["b"]} == set(t["road"]))
+            cid = p_new_thing(w, rid, None, t.get("kind", "pile"), by=t.get("by"), hidden=t.get("hidden"),
+                              stretch=int(t.get("stretch", 1)))
+        else:
+            node = s["parcels"][t["parcel"]]["node"]
+            cid = p_new_thing(w, node, t["parcel"], t.get("kind", "pile"), by=t.get("by"), hidden=t.get("hidden"),
+                              untaught=bool(t.get("untaught")))
+        for k in ("of", "body", "died", "cause"):                         # a body lying there (seeded remains)
+            if k in t:
+                w.s["containers"][cid][k] = t[k] if k != "died" else -int(t[k])
+        w.s["containers"][cid]["goods"] = {k: float(v) for k, v in (t.get("goods") or {}).items()}
+        w.s["containers"][cid]["day"] = -int(t.get("age", 1))
+        for who in t.get("known_by") or []:
+            w.s.setdefault("_seed_things", []).append((who, cid))
+
+
+def seed_agreements(w, spec) -> None:
+    """Seeded debts, and agreements' own processes."""
+    for ag in spec.get("agreements") or []:                               # seeded debts (D4-21): open legs in arrears
+        p_agree(w, None, {k: v for k, v in ag.items() if k != "status"})
+    from cybertron2.engine import agreements as AG
+    AG.install(w)
+
+
+def seed_knowledge(w, spec) -> None:
+    """What each person knows and notices, and who knows where a seeded thing lies."""
+    from cybertron2.engine import knowledge as KN, perceive as PC
+    for name, a in spec["agents"].items():
+        KN.seed(w, name, a)
+        PC.seed(w, name, a)
+    KN.seed_world(w)                                                    # dibbling known to someone (D2-129)
+    PC.seed_knowledge(w)
+    from cybertron2.engine import things as TH
+    for who, cid in w.s.pop("_seed_things", []):                        # who knows where a seeded thing lies
+        TH.remember(w, who, cid, "put")
+
+
+def seed_stores(w, spec) -> None:
+    """What does not fit in a store lies at its door."""
+    from cybertron2.engine import buildings as BL
+    BL.install(w)                                                       # what does not fit in a store lies at its door (D2-155)
+
+
+def seed_book(w, spec) -> None:
+    """Goods arriving go by the household's book."""
+    from cybertron2.engine import book as BK
+    BK.install(w)                                                       # goods arriving go by the household's book (u6 §4)
+
+
+def seed_waters(w, spec) -> None:
+    """One fish stock a water body."""
+    from cybertron2.engine import waters as WA
+    WA.seed(w, spec)                                                    # one fish stock a water body (D2-229)
+
+
+def seed_wild(w, spec) -> None:
+    """The wild layer's land summary and starting populations, with its pack."""
+    from cybertron2.engine import packs as PK
+    if "wild" in PK.of(w):                                              # the wild layer (wild_layer.md, D2-199): its land
+        from cybertron2.engine import wild as WL                           # summary and starting populations; no other world
+        WL.seed(w)                                                      # holds the key
+
+
+def seed_shallows_and_willow(w, spec) -> None:
+    """The shallows on water and fen parcels, and wild willow."""
+    from cybertron2.wild import water as WT, willow as WI
+    WT.seed_shallows(w)                                                 # the shallows on every water and fen parcel, by its
+    WI.seed(w)                                                          # water type (D2-316, D2-317); wild willow (u3 §1.1)
+
+
+SEED_STEPS = (
+    ("places", seed_places),
+    ("roads", seed_roads),
+    ("buildings", seed_buildings),
+    ("herds", seed_herds),
+    ("households", seed_households),
+    ("people", seed_people),
+    ("claims", seed_claims),
+    ("fields", seed_fields),
+    ("houses", seed_houses),
+    ("starting places", seed_starting_places),
+    ("heads", seed_heads),
+    ("things", seed_things),
+    ("agreements", seed_agreements),
+    ("knowledge", seed_knowledge),
+    ("stores", seed_stores),
+    ("book", seed_book),
+    ("waters", seed_waters),
+    ("wild", seed_wild),
+    ("shallows and willow", seed_shallows_and_willow),
+)
