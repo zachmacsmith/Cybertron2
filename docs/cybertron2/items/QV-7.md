@@ -10,7 +10,7 @@ parent: ["WV-4"]
 relates: ["Q-45"]
 default: nothing built until Zach answers
 default_on: "2026-12-21"
-notes: "8 Dec: the lake spike (Zach relayed neon's go: 'starting with the 3 spikes: lake + site') shapes the land for one stated fact: a lake of a stated area is cut into the drained land, at most lake_cut_max_m (6 m, calibrate) below the land, refused by name beyond it. No quantity is met by shaping. The rest of this question stays open."
+notes: "8 Dec: the lake spike (built on a go in review text Zach pasted from another model, neon: 'starting with the 3 spikes: lake + site'; not a decision of Zach's, corrected 8 Dec) shapes the land for one stated fact: a lake of a stated area is cut into the drained land, at most lake_cut_max_m (6 m, calibrate) below the land, refused by name beyond it. No quantity is met by shaping. The rest of this question stays open."
 recommend: "accept both: local shaping for facts, never for quantities; a sea chooses the region when none is stated, and is refused by name against a stated region that cannot hold it"
 relates_why: ["Q-45: W-38's four decisions; this makes decisions 1 and 4 concrete for land and use"]
 table: asks

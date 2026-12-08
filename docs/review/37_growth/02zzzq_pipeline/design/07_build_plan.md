@@ -29,8 +29,11 @@ worlds, never by matching the old generator's worlds (DR-1).
 
 ## Deliberately not built
 
+These are c2viz's choices for the lean plan, drawn partly from a review Zach pasted from another model (8 Dec); none is a decision of Zach's. The layer files, which this list once deferred to A5, are now DV-7 (after A4).
+
 - **Cross-stage repair** (a later stage asking an earlier one to change): where two choices are bound (a lake and the place
-  beside it, the people and the land sized to them) they are made in one stage, in order.
+  beside it, the people and the land sized to them) they are made in one stage, in order. One exception, built in A3b: the run gate cannot run before the people are made, so a
+  living it refuses is barred and the holdings are written again (at most four rounds).
 - **A cache keyed on stage inputs,** golden-world release numbers, per-stage generator hashes.
 - **The statement grammar of 02:** new words come with the stages that read them (A1 brought `area_km2`, `near`, `at_km`).
 
