@@ -1,6 +1,7 @@
 # Time within a day: a timeline as a spine seam
 
-**Status:** discussion, exploration (8 Dec 2026). Nothing decided, nothing built.
+**Status:** partly accepted: DA-7 (8 Dec 2026): plans as an order with anchors, sleep as a quantity, chosen durations, effort by
+intensity class. The timeline itself is still in discussion (QA-20, QA-25), and the per-place calendar too (QA-21). Nothing built.
 
 **Owner:** arch (thread WA-2, beside the architecture overhaul W-112 and bearing on it: the overhaul's contracts leave room for it, listed in architecture_overhaul.md). The timed-action features that would build on it are 37.2's
 with 37.4 (timed actions W-94, benched; one system for night and dawn acts L-102). The kernel and the work step are 37.4's, named
@@ -229,6 +230,7 @@ timed acts of conflict/fuse_events.md and the road. Code: run.py's work step, th
 
 ## History
 
+- 8 Dec 2026: accepted in part: DA-7 (Within a day: a plan is an order of acts with optional anchors (a part of the da).
 - **8 Dec 2026:** explored as target.md §22, from Zach's question: "should we switch to have times of a days and support doing
   things at certain times, with specificity only when wanted otherwise just higher level abstractions like morning, afternoon
   etc". Asks QA-20 and QA-21.
@@ -243,6 +245,10 @@ timed acts of conflict/fuse_events.md and the road. Code: run.py's work step, th
 - **8 Dec 2026:** added planning by order with anchors, waking hours with sleep as a quantity, chosen durations, and effort
   apart from time, at Zach's question whether acts plan exact hours, whether dawn and night take sleep, and whether time and
   effort should be decoupled ("Right now they are the same thing?"). They are: each unit costs the same food. Ask QA-26.
+- **8 Dec 2026:** partly accepted. Zach answered "Yes" to QA-26, decided as DA-7: plans as an order with optional anchors; sleep
+  as a quantity that dawn, evening and night work draws on; chosen durations for open-ended acts; effort per act by intensity
+  class, not per unit. The spec is 37.4's (core/round.md) and 37.2's (labour), asked on the board. Still open: the timeline as a
+  seam in the target (QA-20), always on (QA-25), and the per-place calendar (QA-21).
 
 ## Sources
 

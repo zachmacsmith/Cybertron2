@@ -1252,3 +1252,15 @@ To 37.2 (W-94, L-102, L-166, L-176) and 37.4 (the day, perception, events).
   - this replaces overwork and the watcher's lost night as special cases.
 - **For 37.4:** open-ended acts take a chosen duration ("for N units", "until dusk"), and a plan is an order with optional anchors.
   Nothing is built. Asked as QA-26.
+
+### 8 Dec, arch (WA-2): decided, DA-7: within a day (proposals/time_of_day.md)
+
+Zach answered "Yes" to QA-26, decided as DA-7:
+- a plan is an order of acts with optional anchors (a part of the day or a unit), not hours for every act;
+- sleep is a quantity that dawn, evening and night work draws on, and its shortfall is paid as tiredness;
+- open-ended acts (guard, watch, wait, herd, tend, meet, forage) take a chosen duration;
+- effort is set per act by intensity class (rest, light, moderate, heavy), not per unit.
+
+**For 37.4 (spec/core/round.md) and 37.2 (labour, health and fatigue W-87):** please write it into your spec files, citing DA-7.
+It replaces, once built, overwork, the watcher's lost night (D2-21's sleep) and nightfall as special cases. Nothing is built. It
+builds on the timeline, which is still open (QA-20, QA-25).
