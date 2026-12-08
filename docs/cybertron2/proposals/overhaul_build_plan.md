@@ -14,15 +14,15 @@ steps inside a wave can run in parallel where their files do not collide.
 | Wave | What | Kind | Gated by | Rough days |
 |---|---|---|---|---|
 | done | Clearing the ground: legacy paths removed, trims, leftover fixes | removal | DR-1, DA-10, OA-9 | done |
-| 0 | The safety net for acts: the act tour, the checkpoint property test | test | QA-51 | 2 to 3 |
-| 1 | The joins: per-world context, phase lists, seed steps, rows by feature, side tables onto rows | structural | nothing (rows: DA-13); manifests QA-5; the runner's place QA-53 | 4.5 to 6 before the side tables were added; not re-estimated |
+| 0 | The safety net for acts: the act tour, the checkpoint property test | test | answered: arch builds it (QA-51) | 2 to 3 |
+| 1 | The joins: per-world context, the scheduler (DA-16), seed steps, rows by feature, side tables onto rows | structural | nothing (rows: DA-13); manifests QA-5 | 4.5 to 6 before the scheduler and side tables were added; not re-estimated |
 | 2 | Ownership, piloted on the person: the mechanism, the mind, the body | structural | QA-12, QA-7, QA-38 | not estimated |
 | 3 | The act contract once; the yield kinds as a registry | structural | QA-20, QA-25, QA-40; the refusal codes' words | 3 to 5 |
-| 4 | Needs on the body; capacity reads the table | structural | wave 2; shelter QA-54 | not estimated |
-| 5 | One recalibration campaign: the body's conditions, the timeline, heat | redesign | QA-52, QA-48, DA-7; time_of_day.md's open questions | not estimated |
+| 4 | Needs on the body, shelter among them (DA-15); capacity reads the table | structural | wave 2 | not estimated |
+| 5 | One recalibration campaign: the body's conditions, the timeline, heat | redesign | QA-48, DA-7; time_of_day.md's open questions (arch writes the time spec, QA-52) | not estimated |
 | 6 | Goods with identity | structural, then redesign | QA-40 to QA-43 | 3 to 5 (its steps 1 to 3) |
-| 7 | The runner if adopted; wakes; layers and signs between places | redesign | QA-53, QA-22, QA-23, QA-47 | not estimated |
-| 8 | Society's part; confinement enforced; the folder cut and the import rule | both | QA-10, QA-16 to QA-18, QA-45, QA-8, QA-1 | not estimated |
+| 7 | Wakes on the scheduler; layers and signs between places | redesign | QA-22, QA-23, QA-47 | not estimated |
+| 8 | Society's part, separate from physics (DA-17); confinement enforced; the folder cut and the import rule | both | QA-10, QA-16 to QA-18, QA-45, QA-8, QA-1 | not estimated |
 | 9 | The experiment's layer; levels | redesign | QA-39, QA-28, QA-19, QA-24 | not estimated |
 | throughout | Promotions with their content; the diagnostics stream | both | QA-4, QA-36, QA-37 | each with its content |
 
@@ -85,7 +85,7 @@ before any step that moves act code:
 | 0.1 | **The act tour:** a scripted player that tries every registered act and technique in each behaviour world, wherever it can be done, recording results and refusals; played on the change and its base by the behaviour check | every registered verb and technique attempted at least once; `verbs.py` coverage of the check measured and reported (from about 36%); a change to any act's result or refusal text shows as a difference | 1 to 2 |
 | 0.2 | **The checkpoint property test:** a checkpoint plus the changes logged after it gives the next checkpoint, over the behaviour worlds; water bodies re-linked after loading (D2-229) | passes on the six worlds; a write outside `apply` to a table `apply` manages fails it, naming the field; the stores written outside it by design (perception's `mind` and `know`, D1-4) and the known leaks (`today`, `fuse_calls`, `transit`, tags) listed by name, each leak with the step that closes it | 1 |
 
-Gated by QA-51 (who builds them: the critic's WR-1 layer 3 designs them; recommended arch builds them now in that design).
+Arch builds them now, in the critic's WR-1 layer 3 design (QA-51, Zach 8 Dec: "yes").
 
 ## Wave 1: the joins
 
@@ -94,9 +94,9 @@ Structural: each step leaves the behaviour check's six worlds unchanged in world
 | Step | What | Where | Days |
 |---|---|---|---|
 | 1.1 | **Per-world context:** `packs.CURRENT` stops being a module global; every reader gets it from its world | packs.py, here.py, verbs.py, every `CURRENT` | 1 |
-| 1.2 | **The day and the night as lists:** the day's steps as one list the run and branching read (branching's own copy goes); the night's parts as one hand-ordered table of named phases, each declaring what it reads and writes (a test of an undeclared read waits for 8.2); the runner's place is QA-53 | run.py, branch.py, night.py | 1.5 to 2 |
+| 1.2 | **The scheduler** (DA-16): events at a day and a time within it, run in order when due; the day's steps (waking, the work, the evening) and the night's parts moved into it as recurring events at their present places in the order; the run and branching read the same one (branching's own copy goes). Its borders: only the run and branching call it, nothing else reads its queue | run.py, branch.py, night.py, a new scheduler module | 2 to 3 (not measured) |
 | 1.3 | **Seed steps:** the installs in `World.__init__` as named steps in a list | world.py | 1 |
-| 1.4 | **Rows by feature:** `data.py` split into row files per feature, registered in a fixed order (unblocked by DA-13); side tables keyed by a row's name moved onto the row (about 350 entries in map.md, counted again first); each feature's manifest listing its rows, verbs, signs and processes, as QA-5 is answered; each row field marked `decided` or `calibrate` (overhaul §4) | data.py, the side tables | 1 to 2, more with the side tables (not estimated) |
+| 1.4 | **Rows by feature:** `data.py` split into row files per feature, registered in a fixed order (unblocked by DA-13); side tables keyed by a row's name moved onto the row (about 350 entries in map.md, counted again first); each feature's manifest listing its rows, verbs, signs and processes, as QA-5 is answered; each row field marked `decided` or `calibrate` (overhaul §4); the existing branches on a row's own name counted, and a new one fails (D2-353) | data.py, the side tables | 1 to 2, more with the side tables (not estimated) |
 | 1.5 | **The calendar per place**, for new code only, if QA-21 is yes | a query beside the calendar | 0.5 |
 
 ## Wave 2: ownership, piloted on the person
@@ -130,17 +130,16 @@ Structural. Rests on wave 2. WA-10; D4-103 part 5 carried on.
 
 | Step | What | Acceptance |
 |---|---|---|
-| 4.1 | **The needs registry:** food (people), fodder (beasts), fuel (hearths) as rows on one draw from ordered sources; `needs.food` the food row's size; shortfalls written to body conditions | the six worlds unchanged; the six draw loops (overhaul world rules §5) reduced to one |
+| 4.1 | **The needs registry:** food (people), fodder (beasts), fuel (hearths), shelter (people, met by a roof, its shortfall a modifier on food's size: DA-15) as rows on one draw from ordered sources; `needs.food` the food row's size; shortfalls written to body conditions | the six worlds unchanged; the six draw loops (overhaul world rules §5) reduced to one |
 | 4.2 | **Capacity reads the table:** `capacity/interface.py`'s `NEEDS` and sizes come from the registry (c2viz's interface, DV-11; the generator unchanged) | capacity's outputs unchanged on the behaviour worlds; a test need added as one row appears in capacity's output without other code; a test compares capacity's prediction with a bot run on a reference world, so drift shows |
 
 ## Wave 5: one recalibration campaign
 
-Redesigns, re-blessed together, so food and tiredness are calibrated once. Gated by QA-52 (who writes the time spec; recommended
-arch), QA-48 (what unmet heat does), QA-20 and QA-25, and time_of_day.md's open questions.
+Redesigns, re-blessed together, so food and tiredness are calibrated once. Arch writes the time spec (QA-52). Gated by QA-48 (what unmet heat does), QA-20 and QA-25, and time_of_day.md's open questions.
 
 | Step | What | Acceptance |
 |---|---|---|
-| 5.1 | **The body's conditions as rows:** stages, links, effects, the felt line and the signs others sense; a condition may name a body part (a parts registry waits for a second user) | the invariants stated before the build (who starves, how fast, what is seen); felt lines and signs pass the senses guide's checklist |
+| 5.1 | **The body's conditions as rows:** stages, links, effects, the felt line and the signs others sense | the invariants stated before the build (who starves, how fast, what is seen); felt lines and signs pass the senses guide's checklist |
 | 5.2 | **The timeline's behaviour** (DA-7): plans with anchors, sleep as a quantity paid as tiredness, chosen durations, effort by class setting food | bots first against the old baseline (food eaten, tiredness, deaths, work done, acts refused); then one model calibration; re-blessed |
 | 5.3 | **Heat**, as QA-48 is answered | as 5.2 |
 
@@ -158,12 +157,9 @@ Acceptance for the wave: a property test that goods are made or used up only by 
 ## Wave 7: on the timeline
 
 Redesigns. Gated by QA-22 and QA-23 (wakes) and QA-47 (layers).
-- **7.0 The timeline runner, if QA-53 is yes:** measured in calls per person-day against the phase lists on a reference world,
-  adopted only if it costs fewer calls.
 - **7.1 Wakes:** a dry run counting the wakes the gate would give, reported as calls per person-day, before any wake calls a model;
   then wakes through one runner that also takes the four mid-day loops.
-- **7.2 Layers:** the existing systems on the shared map's seam first (the climate, the wild, farming, the senses), with places
-  that group places as a layer's linking level; then signs between
+- **7.2 Layers:** the existing systems on the shared map's seam first (the climate, the wild, farming, the senses); then signs between
   places (D2-74) as spreading signs; fire between places (D2-72) and disease when a scenario asks for them.
 
 ## Wave 8: society, confinement and the cut
@@ -173,7 +169,6 @@ Redesigns. Gated by QA-22 and QA-23 (wakes) and QA-47 (layers).
   whatever society's records say).
 - **8.2 Confinement enforced** (QA-45, QA-8): a guard listing the allowed readers of the world behind Here (74 reaches today); bots
   moved onto the player port, which changes the behaviour check's instrument, so the check is re-blessed in the same pull request.
-  With it, a test that fails when a phase reads a field another phase wrote that day without declaring it (1.2's declarations).
 - **8.3 The folder cut and the import rule** (QA-1): the six parts as packages, the allowed edges checked, the counter of backward
   imports to 0. One step at the end, not folders moved as touched (target.md draft 1, estimate.md): by then rows, owners and
   contracts sit in their parts, so the move is mechanical.
@@ -181,8 +176,7 @@ Redesigns. Gated by QA-22 and QA-23 (wakes) and QA-47 (layers).
 ## Wave 9: the experiment and levels
 
 The experiment as its own layer (QA-39): world, packs, the version of what agents read, arms as declared differences; a reply schema
-held for a stretch (QA-28). Levels of behaviour and recipes (QA-19, QA-24), calibrated against the fine level; a population held as a count is drawn from and
-returned to with a test that the count is kept.
+held for a stretch (QA-28). Levels of behaviour and recipes (QA-19, QA-24), calibrated against the fine level.
 
 ## Throughout
 
@@ -190,23 +184,16 @@ returned to with a test that the count is kept.
   (W-109), keeping, stocks (W-108), people's records. Each removes the copies it replaces (DR-1).
 - **The diagnostics stream** (QA-37), when a step first needs to report a skip or a default.
 - **Noticing draws keyed by sign** (overhaul §14), with the sign names' promotion: a redesign, re-blessed.
-- **Prompt lines as named slots** when cost is first wanted by feature (architecture_harness.md §5: not needed now); structural,
-  the prompts byte-unchanged.
-- **Speed reported each wave** (seconds per world-day on the behaviour worlds), so a slow load-time check shows.
-- **map.md and estimate.md re-based** after wave 1, so later waves are sized on the code as it then is.
-- **Experiments on tagged commits;** a breaking change does not land under a running one without its arm saying so (overhaul §5).
 
 ## What Zach answers, by wave
 
 | Wave | Ask | Recommended |
 |---|---|---|
-| 0 | who builds the act tour and the property test (QA-51) | arch, now, in the critic's design |
 | 2 | one owner per record (QA-12); state fragments (QA-7); the memory interface (QA-38) | yes to each |
 | 3 | acts and events carry time (QA-20); the timeline always on (QA-25); acts carry pieces (QA-40) | yes; always on; yes |
-| 5 | who writes the time spec (QA-52); what unmet heat does (QA-48) | arch; heat a modifier on food, the hearth's fuel the drawn need |
+| 5 | what unmet heat does (QA-48) | heat a modifier on food, the hearth's fuel the drawn need |
 | 1 | the calendar per place (QA-21) | yes, for new code only |
-| 8 | the parts and the import rule (QA-1); confinement as a check (QA-45); society's change to D4-34 (QA-56) | yes; a guard test and bots on the player port; 37.4 proposes it |
-| 4, 7, throughout | shelter as a need (QA-54); the timeline runner (QA-53); a failing guard or a report for rows named in code (QA-55) | a need row, as D4-103; lists now, the runner measured in wave 7; a ratchet |
+| 8 | the parts and the import rule (QA-1); confinement as a check (QA-45) | yes; a guard test and bots on the player port |
 
 The other asks are listed by wave in the overhaul's Open questions.
 
@@ -245,6 +232,11 @@ waves as listed. Owners: arch builds (DA-13, DA-14); 37.4's spec/core files and 
 
 ## History
 
+- **8 Dec 2026 (later still): Zach's answers.** Arch builds wave 0 (QA-51) and starts wave 1 beside it (OA-11); step 1.2 is the
+  scheduler (DA-16), not phase lists; shelter joins 4.1 (DA-15); wave 8's society is separate from physics (DA-17); 1.4 counts the
+  branches on names, a new one failing (D2-353). The comparison's outdated carries taken back out (OA-13): 1.2's declared reads,
+  5.1's parts, 7.2's grouped places, 8.2's read test, wave 9's count test, 7.0's runner step, and Throughout's prompt slots, speed,
+  re-basing and experiments on tags.
 - **8 Dec 2026 (later): compared with every earlier phase** (`docs/review/41_architecture/phase_comparison.md`). Carried into
   steps: 0.2's acceptance scoped to the tables `apply` manages, with the known leaks named; 1.2 phases declare reads; 1.4 side
   tables and manifests; 2.1 `today`'s keys; 2.5 hooks for primitives' callouts; 4.2 capacity against a bot run;

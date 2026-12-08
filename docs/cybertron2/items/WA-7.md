@@ -8,7 +8,7 @@ created: "2026-12-08"
 seq: 134
 parent: ["W-112"]
 relates: ["OA-1", "OA-3"]
-next: "Plan consolidated (PR 68) and compared with every earlier phase (overhaul §14, phase_comparison.md). Zach: the four asks from the comparison (QA-53 to QA-56, defaults 15 and 22 Dec); a go on wave 0 (QA-51) and wave 1 (OA-11); wave 1 grew (side tables, manifests) and is not re-estimated"
+next: "Zach answered 8 Dec (DA-15 shelter, DA-16 scheduler, DA-17 society; QA-51 arch builds wave 0; OA-11 wave 1 starts; QA-52 arch writes the time spec; OA-13 outdated carries removed). Now: build wave 0 (act tour, checkpoint property test) and wave 1 beside it, starting with 1.1 per-world context. Open: heat (QA-48)"
 branch: claude/overhaul-build-plan
 notes: started
 relates_why: ["OA-1: phase 0 builds it", "OA-3: phase 0 builds it"]

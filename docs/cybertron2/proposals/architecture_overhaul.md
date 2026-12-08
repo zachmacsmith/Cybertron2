@@ -26,8 +26,8 @@ date order). The order of the build is in [overhaul_build_plan.md](overhaul_buil
 
 Earlier documents this text takes over: [engine_overhaul.md](engine_overhaul.md) (37.4's process model, D4-103: its part 5, needs as
 data, is carried on in §6; its other parts are 37.4's and stand); [feature_packages.md](feature_packages.md) (the lead session's, 16
-Nov: its principles P1 to P8 and `requires`/`unless` are kept, except P6: phases stay one hand-ordered list, §11; its
-postponement D2-244 is replaced by DA-13); the critic's
+Nov: its principles P1 to P8 and `requires`/`unless` are kept; P6's declared order is the
+scheduler's times (DA-16); its postponement D2-244 is replaced by DA-13); the critic's
 `docs/review/41_architecture/layered_spine_note.md` (8 Dec, from Zach's discussion with neon: carried in §7 and §8).
 
 ## Summary
@@ -48,7 +48,7 @@ The design:
 - **The person is split three ways:** where they are (Here), what they know (the mind) and what they are (the body, DA-14). The
   body's conditions are written only by its own processes and read as felt lines by the person, signs by others and full state
   by analyses. Needs are a registry the body and the capacity tool both read (§6).
-- **Time has a seam and a behaviour.** The seam (one phase list; acts carrying their units and effort; events able to carry a time)
+- **Time has a seam and a behaviour.** The seam (the scheduler, DA-16; acts carrying their units and effort; events able to carry a time)
   is structural and comes early. The timeline's behaviour (DA-7) is a redesign that writes into the body and the needs, so it comes
   after them (§7).
 - **Places stay strict; what crosses between them is a layer.** Each spreading system and each sense that carries between places is
@@ -72,7 +72,7 @@ satellite.
 | **2. World rules** | features and the shared mechanisms promoted from them. Each contributes rows, a state fragment, named operations, act handlers, pure rules, phases and seed steps. The physical world only, the body and the needs registry among them (DA-14, §6), and the layers that carry between places (§8). | `farm`, `herds`, the wild (`engine/wild.py` and `wild/`), `waters`, `process`, `stores`, `gear`, `roads`, `life`, `climate`, `buildings`; most of `night.py` and `verbs.py` |
 | **3. Society** | habit and a co-resident group's shared belief, at most (QA-18); institution kinds as rows; its own operations and queries; the answers to ports the physical side declares | parts of `world.py`, `here.py`, `book.py`, `agreements.py`, `life.py` |
 | **4. Minds** (the instrument) | signs and the noticing rule, memory, the prompt, the interface registry, the resolver and the parse; it writes only the mind tables | `signs`, `perceive`, `memory`, `converse`, `prompt`, `core`, `view`, `iface`, `shapes`, `tags` |
-| **5. The day** | the one hand-ordered list of phases, which the run and branching both read; the act loop; a day context; the player port; the wiring of society's answers into the physical ports | `run.py`'s loop, `night.night`'s order, `evening`, `fuse`, `settle`, `parties` |
+| **5. The day** | the scheduler (DA-16), holding the day's steps as events at their times, which the run and branching both read; the act loop; a day context; the player port; the wiring of society's answers into the physical ports | `run.py`'s loop, `night.night`'s order, `evening`, `fuse`, `settle`, `parties` |
 | **6. Run harness** | resume, branching, the command line, the run's start, cost | the rest of `run.py`, `branch.py`, `api.py` |
 
 **The import rule, as allowed edges** (an edge not listed is a breach):
@@ -139,9 +139,9 @@ D2-353 already decides that every registry is checked when it loads. The design 
 - **Registration order is fixed and frozen after load.** Replay compares bytes and the engine iterates in insertion order
   (journal.py:41-44), so moving rows must not reorder them silently.
 - **No row compares to a literal.** Code reads a row's properties, links and chosen behaviour; it never compares a row's own name
-  to a literal (D2-353). D2-353 (spec principles) has a guard fail on a new such site; this design had made the count a report
-  (§15 item 7, DA-8's default for counters), without a decision. Which holds is QA-55; recommended a ratchet: old sites counted,
-  a new one fails.
+  to a literal (D2-353): no `monument == "weir"` (wild.py:3047), no searching a description for a word. A new such site fails
+  the check (D2-353); the existing ones are counted, the count only falls, and they go as their features' rows move (waves 1.4,
+  3.2).
 - **A row's calibrated parameters are marked apart from its structural fields** (target.md §17): each field is `decided` or
   `calibrate`, as the spec's parameters are, so a recalibration (wave 5) changes only `calibrate` fields.
 
@@ -157,10 +157,6 @@ frozen at its second implementation and a machine check.
 | solidify now | the state's shape (`schema.py`, version 16 at d2a08834); the journal; the chokepoint; keyed draws; `iface.check`; touch files; import direction |
 | require when each registry is built | act handler (`ctx` in, result `{ok, code, text, data}` out); rule (pure, `ctx` read-only, no `w`); phase (declares what it writes); seed step; row schemas; sign rows; named predicates; feature manifests |
 | named, not frozen | player; built-world schema (c2viz's `world_format/`, CA-2); builder stage; reply schema and the instrument's version; read model; society's ports; an engine-side model service (forays) |
-
-**A breaking change to a contract across time** (the state, the journal, the built world; contracts.md §2): the schema's version
-is bumped and a spec line says what changed. Old runs reproduce at their recorded commit (DR-1), so no migration is written by
-default; an experiment runs on a tagged commit, and no breaking change lands under a running one without its arm saying so.
 
 **Two additions found on 8 Dec (target.md §21):**
 1. **A society-independence property test:** an act a person explicitly chooses has the same physical outcome whatever the
@@ -207,9 +203,10 @@ everything being hand built, but the water thing would be in future as well". A 
   inputs);
 - where its shortfall goes: a body condition (food to hunger), not a ladder of its own.
 
-D4-103 put shelter as a need in its phase 5, to revisit after a larger experiment. Today shelter only changes food's size (`needs.food`'s shelter tables), and the
-consolidated text of 8 Dec called it "not a need" without a decision. Whether it becomes a need row, its source a roof held not
-consumed and its shortfall raising food's size, is QA-54 (recommended: yes, as D4-103 planned). Whether heat becomes a person's need with its own shortfall (exposure) or stays a modifier on food, with the hearth's fuel the need
+**Shelter is a need** (DA-15; Zach, 8 Dec: "a need where the failure is a modifier. Later it might feed other things like body
+state more directly separately from food"). A roof (a house or a camp) meets it; nothing is used up. Its shortfall is, for now, a
+modifier: today's shelter tables on food's size. So a need's shortfall is a declared consequence, a body condition or a modifier,
+and one need may later have both. Whether heat becomes a person's need with its own shortfall (exposure) or stays a modifier on food, with the hearth's fuel the need
 drawn, is QA-48. The capacity tool reads the needs table and the conditions' effects as expected multipliers; a new need (water, later)
 is one row and its sources, which is the test that the tool is extensible. Each need added is still a chore in every person's day and
 a cost in prompt and calls (food binds without dominating, scenario_design.md): a need earns its row where it makes dependence.
@@ -223,8 +220,8 @@ re-blessed, not a structural step.
 
 Zach, 8 Dec: "Generalising the time system should also be pretty early, before rebuilding all the other features etc.?" It is split
 in two:
-- **The seam, early and structural:** the day and the night as one hand-ordered list of named phases (the run and branching read the
-  same one); the act result carrying the units spent and the effort class (DA-7), so handlers are written once in their final shape;
+- **The seam, early and structural:** a scheduler (DA-16) holding the day's existing steps (waking in the morning, the work, the
+  evening, the night's parts) as events at their times, in their present order, read by the run and branching alike; the act result carrying the units spent and the effort class (DA-7), so handlers are written once in their final shape;
   the journal's events able to carry a time within the day (empty meaning "that day"); new code reading the season and daylight
   through a per-place query (QA-21).
 - **The behaviour, after the body and the needs:** plans as an order with anchors, sleep as a quantity, chosen durations, effort by
@@ -232,13 +229,13 @@ in two:
   would write both into loose fields again. Whether the day becomes a timeline every act and event carries (QA-20), always on in one
   engine (QA-25), is open.
 
-**The timeline's runner** (the critic's spine note §4, from Zach's discussion with neon): rather than the lockstep phase barrier,
-actors are ordered by time; each has a next decision (an act ending, an anchor, a wake); only those due are asked, in parallel;
-travel and spreading effects schedule events at a place and a time. Zach, 8 Dec: "api cost is usually more of the bottleneck than a
-run's wait time": the measure of the runner and of wakes is calls per person-day, not waiting time. **Not decided, and in tension
-with two documents:** time_of_day.md rejected "a full event scheduler (a priority queue of timed events)", and the spine note (§4)
-warned against locking in the lockstep phase list only to remove it, which wave 1 builds. Whether the runner is adopted, and whether
-the phase lists stay as the coarse order it runs inside, is QA-53 (recommended: lists now; the runner measured in wave 7).
+**The scheduler** (DA-16; Zach, 8 Dec: "surely we can build the time of day inside of a slightly more general system? Make it have
+clear borders so we can switch if needed ... a somewhat more general scheduler, but just we can move the old events like waking up
+in the morning into it"). It replaces time_of_day.md's rejection of an event scheduler and settles the spine note's warning: the
+lockstep phase list is not built. Events sit at a day and a time within it; what is due runs in order; the day's steps are
+recurring events. Its borders: only the run and branching call it (schedule, what is due, run it); nothing else reads its queue,
+so it can be swapped. Acts at times of day, the critic's runner (only people who are due are asked) and wakes are later uses of
+it. Zach, 8 Dec: "api cost is usually more of the bottleneck than a run's wait time": their measure is calls per person-day.
 
 **Reacting within the day** (within_day_wakes.md, WA-3) is the fuse registry made general: situations from world events,
 appointments, a person's own capped watches and stages inside long acts; one gate decides whether a situation calls the model. It
@@ -298,7 +295,7 @@ after an outside review (8 Dec) read the table as things to build.
 |---|---|---|
 | **The journal's format** (solidify now) | an event's time within the day: a field that may be empty, meaning "that day" | time within a day (WA-2) |
 | **Act handler** (`ctx` in, `ActResult` out) | the time budget in `ctx` (the start and the units available); the units spent in the result; a result that stops part-way at a unit boundary or an encounter, with state to resume or end | WA-2; reacting within the day (WA-3): the resumable act, such as a hunt's encounter |
-| **Phase** (`phase(day)`, one hand-ordered list) | steps at a time inside the day: the work step as slots on the timeline, with a wake step able to run between two slots | WA-2, WA-3 |
+| **Phase** (`phase(day)`, an event on the scheduler at its time, DA-16) | steps at a time inside the day: the work step as slots on the timeline, with a wake step able to run between two slots | WA-2, WA-3 |
 | **Player** (prompt in, reply out) | one call form for every continuation (morning, talk, evening, urgent, wake): a situation, the day so far, a menu from the one schema | WA-3 |
 | **Sign row and its delivery** | delivery at a time, not only at evening: the "day so far" block is the same delivery | WA-3; noticing within the day (L-176) |
 | **Row schema** | the fuse kinds as one registry of situations in the general row form, not a side table | WA-3 |
@@ -313,12 +310,12 @@ the act result and the goods primitives, if QA-40 is answered yes.*
 ### 11. Patterns adopted and rejected
 
 Adopted (each the standard pattern it is, target.md §20): plain registries with load checks; a functional core and an imperative
-shell (pure rules called by phases, analyses and bots alike); command and result objects for acts; an explicit phase list with a
-day context; ports and adapters for satellites and for society; the generation pipeline (DA-11); per-world context; state fragments
+shell (pure rules called by phases, analyses and bots alike); command and result objects for acts; an explicit scheduler of events at times, with a
+day context (DA-16); ports and adapters for satellites and for society; the generation pipeline (DA-11); per-world context; state fragments
 with owners; stored bot replays, prompt snapshots and the checkpoint-plus-changes property test; counters that only fall.
 
 Rejected: a full entity-component system (few entity kinds; speed is not the constraint); plugin discovery or an event bus (the
-order of effects is the stimulus, so registration is one explicit ordered list); full event sourcing (checkpoints and recorded
+order of effects is the stimulus, so events run by time and, at one time, in a fixed order); full event sourcing (checkpoints and recorded
 replies already give replay); phases sorted by dependency; a long-lived refactor branch; abstracted societies run elsewhere in a
 world (DA-6).
 
@@ -356,7 +353,7 @@ The build plan ([overhaul_build_plan.md](overhaul_build_plan.md)) is in waves (`
 | Wave | What | Kind |
 |---|---|---|
 | 0 | the missing safety net for acts: the act tour and the checkpoint property test | test |
-| 1 | the joins: per-world context, the day and night as phase lists, seed steps, rows by feature (unblocked by DA-13) | structural |
+| 1 | the joins: per-world context, the day's steps moved onto the scheduler (DA-16), seed steps, rows by feature (unblocked by DA-13) | structural |
 | 2 | ownership piloted on the person: write ownership and state fragments, first the mind (the memory interface) and the body (its fields moved, nothing changed in play) | structural |
 | 3 | the act contract once: results with codes, units spent, effort, pieces; the yield kinds as a registry | structural |
 | 4 | needs on the body: the draw from ordered sources promoted; the capacity tool reads the table | structural |
@@ -376,28 +373,27 @@ structural or a redesign (DR-1), its acceptance written before it is built, and 
 The consolidation was compared with every earlier phase of the restructure (engine_overhaul.md and process_model.md;
 feature_packages.md; target.md's first draft, estimate.md, map.md and contracts.md; target.md §11 to §23b; the pre-consolidation
 texts; the spine note; spec/core/architecture.md), in `docs/review/41_architecture/phase_comparison.md`. It found twelve things
-proposed earlier in none of the texts it searched, with nothing rejecting them; of these only the noticing draws were checked again
-at source. Each is given a home here; these are proposals, and Zach may
-overrule any of them.
+proposed earlier in none of the texts it searched. The comparison is a record, not a list to fill (Zach, 8 Dec: "The comparison
+wasn't to override now, but to compare"): what is still relevant is carried, what is outdated is listed with why.
 
-| Left out | Proposed in | Disposition |
+| Left out | Proposed in | Now |
 |---|---|---|
-| **Noticing draws keyed by sign:** `perceive.py:421` makes one generator per person per day, and every notice draws from it in turn, so adding a sign changes what is noticed of unrelated things | feature_packages.md §5, open question 4; target.md §14 | **carried:** each draw keyed by person and sign, with one code path for chance and `rank`/`replaces` on sign rows; built with the sign names' promotion (W-103), a redesign re-blessed at a stated day. kernel §6 corrected |
-| **The object model's six categories** (space, layers, bodies, populations, records, minds), a kind registry, driven or coupled layers, ecosystems as types | feature_packages.md §2 | **rejected as a registry:** each has a home: places and layers §8, bodies and minds §6, records the kernel, populations levels (wave 9, with a count test). Ecosystems are rows of covers and the generator's, not a kind. Driven layers wait with the weather's coupling, out of this thread (target.md §14) |
-| **Homes for the surveys' misfits:** bodies with parts, places that group places, type transitions, pulses and hazards | target.md draft 1; estimate.md phase 3 | **deferred, each to a named place:** a condition may name a part first (wave 5.1), a parts registry at a second user; places grouping places are a layer's linking level (§8, wave 7.2); a piece changing kind is goods with identity's (wave 6, its open questions); pulses and hazards are world-event situations in wakes (wave 7.1) |
-| **Side tables moved onto their rows** (about 350 entries) | map.md; target.md draft 1 | **carried:** wave 1.4, counted |
-| **Calibrated parameters apart from structural rows** | target.md §17 | **carried:** §4 |
-| **Owners for `today`'s keys** | the pre-consolidation §8 item 8; order.md; feature_packages.md | **carried:** wave 2.1 |
-| **Capacity's prediction tested against a bot run** | target.md §13 contract 2; process_model.md | **carried:** wave 4.2's acceptance |
-| **Conservation of goods by every process** | process_model.md | **carried:** wave 6's property test |
-| **What a breaking change to a contract across time requires** | contracts.md §2; target.md §16 | **carried:** §5 |
-| **Experiments on tags; no breaking change under a running one** | target.md draft 1; contracts.md | **carried:** §5 |
-| **Phases declaring what they read** | feature_packages.md §6 | **carried as a declaration:** wave 1.2; a test of an undeclared read after another phase's write waits for confinement (8.2) |
-| **Smaller items:** conditions compiled at load and a speed measure; "a generated world carries the physical world entire" as a load check; §18c's defaults (binding only members, shown and overridable); gatherings' events carrying who was present | target.md §13, §14, §18c, §21 | speed: reported each wave (plan, Throughout); the load check: with the built-world contract (CA-2, c2viz's); defaults: society's open questions (wave 8); gatherings: wakes' open questions (wave 7) |
+| **Noticing draws keyed by sign:** `perceive.py:421` makes one generator per person per day and every notice draws from it in turn, so adding a sign changes what is noticed of unrelated things | feature_packages.md §5; target.md §14 | **carried:** keyed by person and sign, with the sign names' promotion (W-103), a redesign re-blessed. kernel §6 corrected |
+| **Side tables moved onto their rows** (about 350 entries) | map.md; target.md draft 1 | **carried:** wave 1.4 |
+| **Owners for `today`'s keys** | the pre-consolidation §8; order.md | **carried:** wave 2.1 |
+| **Capacity's prediction tested against a bot run** | target.md §13; process_model.md | **carried:** wave 4.2 |
+| **Conservation of goods by every process** | process_model.md | **carried:** wave 6 |
+| **Calibrated parameters marked apart** | target.md §17 | **carried:** §4 (close to what the spec's `decided`/`calibrate` already do) |
+| **§18c's defaults** (binding only members, shown and overridable); **gatherings' events carrying who was present** | target.md §18c, §21 | **carried** as open questions in society and wakes |
+| **The object model's six categories** and a kind registry | feature_packages.md §2 | **outdated:** each has a home in the parts (places and layers §8, bodies and minds §6, records the kernel, populations levels) |
+| **Homes for the misfits:** bodies with parts, places grouping places, type transitions, pulses and hazards | target.md draft 1; estimate.md | **outdated as architecture:** content brings each when it needs it |
+| **What a breaking change requires; experiments on tags** | contracts.md; target.md draft 1 | **outdated:** DR-1 answers both (past runs reproduce at their own commit) |
+| **Phases declaring what they read** | feature_packages.md §6 | **outdated:** it served the dependency sort, rejected (§11); the scheduler (DA-16) orders by time |
+| **Conditions compiled at load and speed measures; a generated world's load check** | target.md §13, §14 | **outdated:** speed is not the constraint; the built world's check is c2viz's (CA-2) |
 
-Five things this text holds had no step in the build plan; each now has one: manifests (wave 1.4, as QA-5 is answered); hooks for the
-places where primitives call features (wave 2.5); the timeline runner (wave 7, as QA-53 is answered); prompt lines as named slots
-(throughout, when cost is wanted by feature); `map.md` and `estimate.md` re-based (after wave 1).
+Of five things held with no build step, two are placed (hooks for the places where primitives call features, wave 2.5; manifests,
+wave 1.4, as QA-5 is answered) and the runner is now the scheduler (DA-16). Two are outdated: prompt lines as named slots
+(architecture_harness.md §5: not needed now) and re-basing `map.md` and `estimate.md`, which are retired as 24 Nov records instead.
 
 Two changes of order are now said, not silent: the memory interface comes in wave 2 as structure only (target.md §19 put it with
 the signs design, W-103, and L-106, since it changes what people are shown; what they are shown still waits for those), and the
@@ -421,13 +417,12 @@ already sit in their parts and the move is mechanical.
 ## Alternatives considered
 
 - **Feature packages as written** (feature_packages.md, 16 Nov): the folders and manifests without the mechanisms the surveys found
-  missing. It moves code without making content into data. Its principles P1 to P8 and `requires` and `unless` are kept, except
-  P6 ("order is declared, never implied by position"): phases stay one hand-ordered list (§11), since the order of effects is the
-  stimulus.
+  missing. It moves code without making content into data. Its principles P1 to P8 and `requires` and `unless` are kept; P6's
+  declared order is the scheduler's times (DA-16).
 - **One registry form designed first** (target.md draft 1, 24 Nov): rejected by §15 item 6; a form designed before two registries
   exist is the "general architecture that breaks".
-- **A named-branch guard failing on every site:** 1,600 sites, 300 to be argued legitimate. Rejected for objective counters on the
-  old sites; whether a new site fails, as D2-353 states, is QA-55.
+- **A named-branch guard failing on every site:** 1,600 sites, 300 to be argued legitimate. Rejected: the old sites are counted
+  and only fall; a new site fails, as D2-353 states.
 - **Three layers** (core, shared mechanisms, features): replaced by the six parts when the minds (§15), society (§18) and the day
   were found to need their own boundaries.
 - **A full entity-component system; an event bus:** rejected (§6).
@@ -449,8 +444,6 @@ All are asks for Zach, grouped by the wave they gate (build plan, "What Zach ans
 - **Wave 8:** the parts and the import rule (QA-1); society (QA-10, QA-16 to QA-18); confinement as a check (QA-45); players and the
   runner (QA-8).
 - **Wave 9:** the experiment (QA-39), a schema per stretch (QA-28), levels (QA-19, QA-24).
-- **From the comparison with earlier phases (8 Dec):** the timeline runner against the rejected event scheduler (QA-53); shelter as
-  a need (QA-54); a failing guard or a report for rows named in code (QA-55); society's amendment of D4-34 (QA-56).
 - **Throughout:** the lifecycle (QA-36), promotions paced by content (QA-4), documentation as data (QA-5), stable names and named
   predicates (QA-2), the diagnostics stream (QA-37), contracts (QA-11), the calendar per place (QA-21); landing and a design pause
   (QA-27); 37.2's other live items (QA-50).
@@ -464,6 +457,7 @@ capacity/interface.py (c2viz's, DV-11); the build plan.
 
 ## History
 
+- 8 Dec 2026: accepted in part: DA-15 (Shelter is a need in the needs table: a roof (a house or a camp) meets it. Its s).
 - 7 Dec 2026: accepted in part: DA-4 (Code (cybertron2/, c2viz/, tests/, tools/, pyproject.toml) lands on main only th).
 - 7 Dec 2026: accepted in part: DA-3 (The architecture's checks (load check, schema test, counters, conformance and pr).
 - 6 Dec 2026: accepted in part: DA-2 (Analyses (the capacity model, the gate check) hold no physics of their own: they).
@@ -752,6 +746,11 @@ capacity/interface.py (c2viz's, DV-11); the build plan.
   experiments on tags. **Changed:** P6 named as the one principle not kept; the named-branch guard (§4), shelter (§6) and the
   timeline runner (§7) now read as open, against D2-353, D4-103, time_of_day.md and the spine note, with QA-53 to QA-55;
   society's change to D4-34 asked as QA-56. These were silent contradictions in the consolidated text.
+- **8 Dec 2026 (later still): Zach's answers.** Shelter a need whose shortfall is a modifier (DA-15, §6); time on a general
+  scheduler with clear borders, the day's steps moved into it (DA-16, §7, replacing the phase list); society separate from physics,
+  D4-34's records line outdated (DA-17, conflict CA-3); a new name branch fails (D2-353 stands, QA-55 closed). §14 rewritten as a
+  record (Zach: "The comparison wasn't to override now, but to compare"): the outdated carries taken back out (OA-13), each listed
+  with why; §5's breaking-change paragraph removed (DR-1 covers it).
 
 ## Sources
 
