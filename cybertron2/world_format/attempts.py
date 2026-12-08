@@ -28,8 +28,8 @@ class Attempts:
     def __init__(self, series: str, root: Path | None = None):
         self.series = series
         self.path = Path(root or WF.store()) / "attempts" / (series.replace("/", "__") + ".jsonl")
-        self.n = 0
-        self._code = None
+        self.n = len(self.path.read_text().splitlines()) if self.path.exists() else 0   # numbered across runs: the log is
+        self._code = None                                                  # appended, so a second run's first try is not "1" again
 
     def add(self, statement: dict | None, seed, outcome: str, reason=None, measures: dict | None = None) -> dict:
         """One attempt: its statement's hash, seed, outcome (kept, refused by the generator's checks, set aside by the script's own
@@ -40,7 +40,8 @@ class Attempts:
             self._code = WF.code()
         self.n += 1
         line = {"series": self.series, "try": self.n, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-                "by": Path(sys.argv[0]).name, "statement": WF.sha(statement)[:16] if statement is not None else None,
+                "by": Path(sys.argv[0]).name, "statement": WF.statement_hash(statement) if statement is not None else None,   # as the manifest names it
+                "family": WF.family_hash(statement) if statement is not None else None,          # every seed of the statement
                 "seed": seed, "outcome": outcome, "reason": reason, "measures": WF.canon(measures or {}),
                 "git": self._code["git"], "dirty": self._code["dirty"], "generator_sha": self._code["generator_sha"]}
         self.path.parent.mkdir(parents=True, exist_ok=True)

@@ -101,3 +101,40 @@ def test_a_statement_with_a_word_nothing_reads_is_refused():
     assert any("'near a wood'" in f for f in faults) and any("places.A.colour" in f for f in faults) and len(faults) == 4
     with pytest.raises(SM.StatementError):
         W.generate(s)
+
+
+def test_three_fixes(tmp_path, monkeypatch):
+    """A statement with a tuple and a numpy number is written (safe_dump refuses both); a second run's attempts go on numbering;
+    the tests never write into a store the machine has set."""
+    import os
+    monkeypatch.setenv("CYBERTRON2_WORLDS", str(tmp_path / "store"))
+    w = {"nodes": {"x": {"name": "X"}}, "generated": {"by": "t"}}
+    c = {"h": np.zeros((2, 2), dtype=np.float32)}
+    wid, d = WF.write({"generate": {"seed": np.int64(3), "parcels": (6, 15)}}, w, c, {"seed": 3})
+    assert WF.read(d)["statement"]["generate"] == {"seed": 3, "parcels": [6, 15]}
+    AT.Attempts("t/x").add(None, 1, "error")
+    assert AT.Attempts("t/x").add(None, 2, "error")["try"] == 2
+    monkeypatch.undo()
+    assert "pytest" in os.environ["CYBERTRON2_WORLDS"] or "worlds" in os.environ["CYBERTRON2_WORLDS"]
+
+
+def test_a_missing_layer_or_field_is_caught_and_attempts_join_their_world(tmp_path, monkeypatch):
+    monkeypatch.setenv("CYBERTRON2_WORLDS", str(tmp_path / "store"))
+    w = {"nodes": {"x": {"name": "X"}}, "herds": {"h": {"kind": "cattle"}}, "generated": {"by": "t"}}
+    c = {"h": np.zeros((2, 2), dtype=np.float32), "sea": np.zeros((2, 2), dtype=bool)}
+    st = {"days": 12, "seed": 3, "generate": {"seed": 3}}
+    att = AT.Attempts("t/join").add(st, 3, "kept")
+    wid, d = WF.write(st, w, c, {"seed": 3}, attempt=att)
+    assert WF.read(d)["manifest"]["statement"] == att["statement"]
+    assert AT.Attempts("t/join").add({**st, "seed": 4, "generate": {"seed": 4}}, 4, "refused")["family"] == att["family"]
+    p = d / "world.yaml"
+    text = p.read_text()
+    p.write_text(text.split("herds:")[0])                                  # a whole layer gone
+    with pytest.raises(ValueError, match="herds"):
+        WF.read(d)
+    p.write_text(text)
+    z = dict(np.load(d / "land" / "cells.npz"))
+    z.pop("sea")
+    np.savez_compressed(d / "land" / "cells.npz", **z)                     # a field gone
+    with pytest.raises(ValueError, match="land.sea"):
+        WF.read(d)

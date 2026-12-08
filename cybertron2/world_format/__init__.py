@@ -45,6 +45,20 @@ def world_part(x: dict) -> dict:
     return {k: v for k, v in x.items() if str(k) not in RUN_SETTINGS}
 
 
+def statement_hash(statement: dict) -> str:
+    """The statement as a world's manifest names it: its world part (run settings left out)."""
+    return sha(world_part(plain(statement)))
+
+
+def family_hash(statement: dict) -> str:
+    """The statement without its seeds: every seed tried of one statement shares it (the attempts log groups by it)."""
+    st = world_part(plain(statement))
+    st.pop("seed", None)
+    if isinstance(st.get("generate"), dict):
+        st["generate"] = {k: v for k, v in st["generate"].items() if k != "seed"}
+    return sha(st)
+
+
 def run_part(x: dict) -> dict:
     return {k: v for k, v in x.items() if str(k) in RUN_SETTINGS}
 
@@ -62,6 +76,20 @@ def canon(x):
         return [canon(v) for v in x]
     if isinstance(x, (set, frozenset)):
         return sorted((canon(v) for v in x), key=str)
+    if isinstance(x, np.generic):
+        return x.item()
+    if isinstance(x, np.ndarray):
+        return x.tolist()
+    return x
+
+
+def plain(x):
+    """A value YAML can write and read back as the same thing: tuples as lists, numpy values as Python's; keys and their order
+    kept (a statement from a script may hold either: yaml.safe_dump refuses both)."""
+    if isinstance(x, dict):
+        return {(k.item() if isinstance(k, np.generic) else k): plain(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [plain(v) for v in x]
     if isinstance(x, np.generic):
         return x.item()
     if isinstance(x, np.ndarray):
@@ -123,6 +151,7 @@ def write(statement: dict, world: dict, cells: dict, report: dict, *, made: dict
     (report["_made"]), so layers a script changed afterwards are named in the manifest. `attempt`: the line of the attempts log
     this world was kept from. The same world written twice is one directory: the first is kept, unchanged."""
     root = Path(root or store())
+    statement = plain(statement)
     wid = world_id(statement, cells, world)
     out = root / wid
     world = dict(world)
@@ -154,7 +183,7 @@ def write(statement: dict, world: dict, cells: dict, report: dict, *, made: dict
         shutil.copy(picture, tmp / "picture.png")
     manifest = {
         "format": FORMAT, "world": wid, "written": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "statement": sha(world_part(statement)), "run_settings": sorted(str(k) for k in run_part(statement)), "land": land_hashes(cells), "layers": layers, "report": sha(rep),
+        "statement": statement_hash(statement), "run_settings": sorted(str(k) for k in run_part(statement)), "land": land_hashes(cells), "layers": layers, "report": sha(rep),
         "definitions": definitions(), "code": code(), "seed": report.get("seed"),
         "refused": report.get("refused") or [],
         "edited_after_generation": {"layers": edited, "by": Path(sys.argv[0]).name} if edited else None,
@@ -185,9 +214,10 @@ def read(path) -> dict:
         statement = yaml.safe_load(f)
     with np.load(path / "land" / "cells.npz", allow_pickle=False) as z:
         cells = {k: z[k] for k in z.files}
-    bad = [k for k, h in layer_hashes(world).items() if m["layers"].get(k) != h]
-    bad += [f"land.{k}" for k, h in land_hashes(cells).items() if m["land"].get(k) != h]
-    if sha(world_part(statement)) != m["statement"]:
+    lh, ch = layer_hashes(world), land_hashes(cells)                       # both ways: a layer or a field gone is caught too
+    bad = [k for k in sorted(set(m["layers"]) | set(lh)) if m["layers"].get(k) != lh.get(k)]
+    bad += [f"land.{k}" for k in sorted(set(m["land"]) | set(ch)) if m["land"].get(k) != ch.get(k)]
+    if statement_hash(statement) != m["statement"]:
         bad.append("statement")
     if bad:
         raise ValueError(f"{path}: not as built ({', '.join(bad)})")

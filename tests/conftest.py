@@ -23,4 +23,10 @@ def _no_start_gate(request, monkeypatch):
 def _world_store(tmp_path_factory):
     """Built worlds written by tests go to a scratch store, never the repository's `worlds/` (DV-5; cybertron2/world_format)."""
     import os
-    os.environ.setdefault("CYBERTRON2_WORLDS", str(tmp_path_factory.mktemp("worlds")))
+    before = os.environ.get("CYBERTRON2_WORLDS")
+    os.environ["CYBERTRON2_WORLDS"] = str(tmp_path_factory.mktemp("worlds"))   # always: a store set on the machine is never written
+    yield
+    if before is None:
+        os.environ.pop("CYBERTRON2_WORLDS", None)
+    else:
+        os.environ["CYBERTRON2_WORLDS"] = before
