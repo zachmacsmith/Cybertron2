@@ -334,3 +334,29 @@ def test_the_same_world_whatever_the_hash_seed():
         assert r.returncode == 0, r.stderr[-2000:]
         outs.append(json.loads(r.stdout.strip().splitlines()[-1]))
     assert outs[0] == outs[1]
+
+
+def test_a_stored_statement_is_the_same_world_whatever_the_hash_seed():
+    """The same statement gives the same world in any process (DV-5). ladder_b13_gen under hash seeds 0 and 23 gave two worlds
+    before a parcel's commonest position broke its ties by sorted value (WV-8, 8 Dec): Barrow differed. Compares the world, every
+    cell field and the report."""
+    import json
+    import os
+    import subprocess
+    import sys
+    code = ("import hashlib, json, sys, io, contextlib; sys.path.insert(0, '.'); import numpy as np, yaml;"
+            "from cybertron2.landgen import write as W;"
+            "p = 'cybertron2/specs/ladder/ladder_b13_gen.yaml'; s = yaml.safe_load(open(p));"
+            "f = io.StringIO();\nwith contextlib.redirect_stdout(f): w, c, r = W.generate(s, p)\n"
+            "h = lambda b: hashlib.sha256(b).hexdigest();"
+            "out = {'world': h(json.dumps(w, sort_keys=True, default=str).encode()),"
+            " 'report': h(json.dumps({k: v for k, v in r.items() if not k.startswith('_')}, sort_keys=True, default=str).encode())};"
+            "out.update({k: h(np.asarray(v).tobytes()) for k, v in c.items()});"
+            "print(json.dumps(out))")
+    outs = []
+    for seed in ("0", "23"):
+        r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=600,
+                           env=dict(os.environ, PYTHONHASHSEED=seed), cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        assert r.returncode == 0, r.stderr[-2000:]
+        outs.append(json.loads(r.stdout.strip().splitlines()[-1]))
+    assert outs[0] == outs[1], [k for k in outs[0] if outs[0][k] != outs[1].get(k)]

@@ -1,6 +1,8 @@
 # Proposal: a world as a built artefact: what a world is, how it is stored, and the pipeline that makes it
 
-**Status:** discussion (8 Dec 2026). Nothing decided, nothing built. **Owner:** the c2viz session, at Zach's request (WV-6, the
+**Status:** partly accepted: DV-5 (8 Dec 2026): the lean rebuild (deterministic, the built world as a directory, the statement
+validated, stages forward; no byte-identity gate). The orchestrator, the definitions hash and cross-stage repair are not taken
+(design/09 §5). **Owner:** the c2viz session, at Zach's request (WV-6, the
 generator redesign). The land and its stages would be built by 37.2; the load and the state by 37.4; both named on any merge
 (D2-237). **Research:** `docs/review/37_growth/02zzzq_pipeline/` (`README.md`, `survey.md`, `research/`).
 
@@ -478,6 +480,7 @@ to build, before any "byte-identical" proof in §10 can mean anything.
 
 ## History
 
+- 8 Dec 2026: accepted in part: DV-5 (The generator is rebuilt now, lean: the same statement gives the same world in a).
 - **8 Dec 2026:** written by the c2viz session for WV-6 at Zach's ask ("Bring this together into both research writeups and a design
   spec"), from the research in `docs/review/37_growth/02zzzq_pipeline/`: seven notes (Fable and Opus on failures and on intent;
   Fable on the stages, the engine's use and other generators), read in full and spot-checked in code and records.

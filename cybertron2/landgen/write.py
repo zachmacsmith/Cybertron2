@@ -79,12 +79,17 @@ def _land(L, fields, p, node_rain: float, owner: dict) -> dict:
     land = {"elevation": round(float(np.mean(L.h[rc])), 1), "exposure": round(float(np.mean(fields["exposure"][rc])), 2),
             "texture": V.TEXTURE.get(t, "loam"), "held_mm": round(AWC_MM.get(t, 150.0) * depth_m, 1), "drain_rate": DRAIN.get(t, 0.25),
             "depth": round(depth_m, 2), "base_fertility": round(nutr, 3),
-            "position": max(set(fields["position"][rc].tolist()), key=fields["position"][rc].tolist().count),
+            "position": _most_common(fields["position"][rc].tolist()),
             "rain_factor": round(rain / max(node_rain, 1.0), 3), "sea_km": round(float(min(np.mean(L.c[rc]), 99.0)), 1),
             "river": "river" if riv >= 2 else ("brook" if riv == 1 else "none")}
     if p.cover == "water":                                                 # where its water goes: the next river parcel downstream
         land["down"] = _down(L, p, owner)
     return land
+
+
+def _most_common(vals: list) -> str:
+    """The most common value; a tie goes to the first in sorted order (never to a set's order, which moves with the hash seed)."""
+    return max(sorted(set(vals)), key=vals.count)
 
 
 def _down(L, p, owner: dict) -> str:
