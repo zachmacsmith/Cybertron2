@@ -67,6 +67,67 @@ feature, built when a research question needs it. Time within a day passes this 
 per world. New code asks a place for its season and daylight, and the timeline's daylight row takes the place. The 47 existing
 reads move when their modules are touched. Nothing is built.
 
+### How time and acts fit together, and time's levels (8 Dec)
+
+Zach: "So how will time now work and how will actions relate to this? Does time work at different levels of potential
+abstraction?"
+
+**Time already has levels: three clocks** (D2-273; clocks.py, where every rate names its clock and a test fails on one that does
+not):
+- **the day**, real: work in hours, food eaten a night, walking and travel;
+- **the year**, compressed: 32 days, seasons of 8, real durations at about 1/11. It covers growth, harvests, the wild's production,
+  how long goods keep, and processes of real days or weeks;
+- **a life**, compressed to the world's lifespan: ageing, learning and practice.
+
+The timeline adds one level below the day, and gives names to levels that already work in practice.
+
+| Level | Its grain | What runs at it | Who decides at it |
+|---|---|---|---|
+| a moment | an act inside a fuse, counted, not timed | a raid's defence, a hunt's encounter | the woken person (WA-3) |
+| the unit | 2 real hours; 5 to 7 a day by season (D2-275) | work: acts take whole units | the day's plan |
+| the part of the day | named ranges of units that move with daylight | `when`: a meeting at midday, a watch at night, setting off at dawn | the day's plan, by naming one |
+| the day | the tick | meals, the night's processes, decisions, delivery | the morning call; the evening |
+| the stretch | several days (3 by default) | a person's conversation and memory (D4-27); a journey, a stretch of road a day | memory |
+| the year | 32 days, compressed | land, crops, the wild, keeping | standing rules (the book) |
+| a life | the lifespan, compressed | ageing, learning | |
+
+- **Each level is used only where the state has that resolution.** A crop grows by its share of the year whatever the hour, and an
+  act within a unit has no minute. This is Zach's "specificity only when wanted": an act names a finer level only when it needs one.
+- **Decisions have the same levels.** A standing rule holds until it is changed; a conversation holds for a stretch; a plan for a
+  day; a wake for a moment. Each level of decision answers at its own grain, and a finer one is called only when a coarser one did
+  not cover what happened (WA-3's gate).
+
+**How acts relate to the timeline:**
+1. **An act takes whole units, as now.** Its span is from the units the person has spent before it to that plus its own units.
+   Nothing new is asked of the mind.
+2. **The work step walks the timeline unit by unit.** Every act that starts in unit k runs, in the day's shuffled order, before any
+   act that starts in k+1. An act of several units starts in its first unit; what it does inside (a hunt's encounters, which already
+   fall at times in its search) maps onto its span.
+3. **An act may name a part of the day** (`when`: "at midday", "at dusk") or an order ("after the meal"). Acts naming nothing fill
+   in order from dawn, as now. An act whose part has passed, or that does not fit before it, is refused with a reason.
+4. **Events carry the unit they happened in,** so "who was near" is "whose span at that place covered that unit".
+5. **Travel stays a day a stretch.** A traveller's day on the road takes its units, and setting off or arriving part-way through a
+   day (D4-67) becomes a start or an end on the timeline instead of a special case.
+6. **Processes keep their clocks.** Hours-long ones, such as a fire's burning or baking, could finish within the day at their
+   unit. Processes of days or weeks stay on the year clock.
+7. **The night is the timeline's last part.** Night work, watches by night and the night's urgent calls fall in it, rather than in
+   separate phases.
+
+**What compression does not touch.** Days and hours are real, so the timeline needs no conversion. The known distortion is between
+levels, and it already exists: a field is reaped in real hours, but the crop grew in compressed time. D2-273 accepted this. The
+timeline adds nothing to it.
+
+**One engine, not a timeline per world.** In a world that never names a time, the timeline only orders acts by start. That still
+changes contested draws and who sees what, which is why steps 3 and 4 wait for the stored replays. Resolution is chosen by the act,
+not the world. The alternative, the timeline as a world option, would keep two orderings alive in the engine, the parallel-system
+fault the overhaul exists to remove.
+
+**Open within this:**
+- Two acts starting in the same unit still go by the shuffled order: an arbitrary tie, kept on purpose, since finer than 2 hours
+  is a resolution nothing holds.
+- Whether contested stocks are drawn at an act's start or across its span.
+- How a part of the day is shown in prompts.
+
 ## Why
 
 - **Contested draws and witnesses are wrong today:** a stock goes to whoever is earlier in a list, and a theft is seen by people
@@ -118,6 +179,9 @@ timed acts of conflict/fuse_events.md and the road. Code: run.py's work step, th
 
 - **8 Dec 2026:** moved beside the overhaul rather than under it, at Zach's view that it is "next to it, but kinda its own
   thing". The core mechanisms it depends on are listed in architecture_overhaul.md, "What the overhaul leaves room for".
+- **8 Dec 2026:** added how acts fit the timeline, and time's levels, at Zach's question "how will actions relate to this? Does
+  time work at different levels of potential abstraction?": seven levels, from a moment to a life, each used only where the state
+  has that resolution; decisions at the same levels; one engine with the timeline always on. Ask QA-25.
 
 ## Sources
 
