@@ -9,7 +9,7 @@ updated: "2026-12-08"
 
 *active · builder · touched 8 Dec (today)*
 
-> **Next:** watch the behaviour job's first run on pull request 2; then Zach's call whether it may fail a pull request (Tier 1: what agents are shown)
+> **Next:** Zach's call (Tier 1) whether the behaviour check may fail a pull request; it ran green on pull request 2 in CI, 3 min, all six worlds unchanged
 
 ## What it is
 The replay safety net ([[WR-1 Record-keeping to enforcement redesign|WR-1]] second piece, defaults 2 and 5): bots that play the four test worlds without starving, stored bot replays with outcome rules, and prompt snapshots
