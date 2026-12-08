@@ -133,7 +133,7 @@ def keep(w, name, text, span) -> dict:
 # adding a place; at coming of age the childhood lines and one place more, then places open over adult life by the schedule.
 # Customs are such lines, seeded to those alive when a world starts (perceive.seed_knowledge); a world may fix lines.
 KEPT = {"words": 25, "childhood": 4, "most": None, "per_lifespan": 5, "schedule": "evenly", "every": None, "refill": "now"}
-KEPT_ASK = ("Kept for good: what you want to remember for good, a sentence each (at most {words} words), kept word for word "
+KEPT_ASK = ("Your long-term memories: what you want to remember for good, a sentence each (at most {words} words), kept word for word "
             "whatever you rewrite. When your places are full, you can forget one to keep something that matters more. "
             '("keep": [new lines]; "drop": [the numbers of lines to forget]; {refill}.)')
 
@@ -153,11 +153,26 @@ def line(text, words=None) -> str:
     return " ".join(ws[: int(words or KEPT["words"])])
 
 
-def seed_line(w, name, text, source="seeded", fixed=False) -> None:
+def seed_line(w, name, text, source="seeded", fixed=False, tag=None) -> None:
     k = kept(w, name)
     t = line(text, kept_settings(w)["words"])
     if t and t not in [x["text"] for x in k["lines"]]:
-        k["lines"].append({"text": t, "source": source, "day": w.d, "fixed": bool(fixed)})
+        k["lines"].append({"text": t, "source": source, "day": w.d, "fixed": bool(fixed)} | ({"tag": tag} if tag else {}))
+
+
+def is_goal(x: dict) -> bool:
+    """A kept line that is the person's goal: tagged so by the world, or a fixed line in the goal's form (worlds before the tag)."""
+    return x.get("tag") == "goal" or (bool(x.get("fixed")) and str(x.get("text", "")).startswith("YOUR GOAL"))
+
+
+def inherit_goal(w, child, mother) -> None:
+    """A child born in the run is given its mother's goal, kept for good (D5-22): its people, line or world are its mother's. Before,
+    only the founders held a goal, and every youth born in a run came of age with none (Fallowmere, the Scattering, 28 Nov)."""
+    if mother not in w.s["mind"]:
+        return
+    mine = kept(w, child)["lines"]
+    goals = [x for x in kept(w, mother)["lines"] if is_goal(x) and x["text"] not in [y["text"] for y in mine]]
+    mine[:0] = [{"text": x["text"], "source": "you have always known", "day": w.d, "fixed": True, "tag": "goal"} for x in goals]
 
 
 def come_of_age(w, name, day=None) -> None:
@@ -200,7 +215,7 @@ def kept_request(w, name) -> str:
     n = places(w, name)
     rows = [f"{i + 1}. " + (k["lines"][i]["text"] + (" (fixed)" if k["lines"][i].get("fixed") else "") if i < len(k["lines"]) else "(empty)")
             for i in range(n)]
-    L = [f"## Kept for good ({len(k['lines'])} of {n} place{'s' if n != 1 else ''})"] + rows
+    L = [f"## Your long-term memories ({len(k['lines'])} of {n} place{'s' if n != 1 else ''})"] + rows
     if k["shown"] is not None and n > int(k["shown"]):
         L.append("A new place has opened since last time." if n - int(k["shown"]) == 1 else f"{n - int(k['shown'])} new places have opened since last time.")
     if k.get("refused"):

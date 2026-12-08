@@ -141,6 +141,8 @@ class World:
         farming = PK.on({"pack": "farming"}, PK.of(self))                   # farming switched off: no field works or crop (W-69)
         for nid, n in spec["nodes"].items():
             s["nodes"][nid] = {"name": n["name"], "text": n.get("text", ""), "unexplored": bool(n.get("unexplored"))}      # D4-47
+            if n.get("xy"):                                                # where the place lies, km (y north), as the generator
+                s["nodes"][nid]["xy"] = [float(n["xy"][0]), float(n["xy"][1])]  # writes it; a road's heading reads it (W4-1)
             for pid, p in (n.get("parcels") or {}).items():
                 st = copy.deepcopy(p.get("state") or {})
                 from cybertron2.engine import forests as FO
@@ -1010,6 +1012,8 @@ def p_born(w, mother, father=None):
     from cybertron2.engine.data import LIFE
     KN.seed(w, name, {"knows": {t: {"level": "known", "skill": LIFE["child_skill"]} for t in LIFE["children_work"]}})
     PC.seed(w, name, {})
+    from cybertron2.engine import memory as MEM
+    MEM.inherit_goal(w, name, mother)                                           # its mother's goal, kept for good (D5-22)
     w.s["mind"][name]["places"] = copy.deepcopy(w.s["mind"][mother]["places"])   # it grows up knowing the places its mother knows
     sib = [x for x, y in w.s["people"].items() if x != name and y["alive"] and set(y.get("parents") or []) & {mother}]
     kin = {mother: ("your mother", "your son" if sex == "m" else "your daughter")}

@@ -691,8 +691,8 @@ def find(w, name, where, item=None):
             said = not other                                                   # unless it names another place (brief 4c §4.4)
             if said and not owns_set(c, name, w) and str(c.get("by") or "").lower() not in low:
                 continue                                                       # unnamed: one's own only (u2 §6 fault 6; D2-305)
-        if low and not said and (c.get("of") or "").lower() not in low:
-            continue
+        if low and not said and not (c.get("of") and str(c["of"]).lower() in low):   # named by its dead person (a body's goods);
+            continue                                                           # a thing with none is not named by any word (D5-25)
         if item and c["goods"].get(item, 0.0) <= 1e-9:
             continue
         return cid

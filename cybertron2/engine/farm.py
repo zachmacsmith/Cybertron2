@@ -1131,12 +1131,15 @@ def _break(here, tech, key, place_name, out, mult, f, h=None):
     par = here.parcels()[key]
     rec = record(par, h)
     y = TECHNIQUES[tech]["yield"]
-    if (rec.get("crop") or {}).get("area_left", 0.0) > 1e-6:                  # a standing crop: turned under (D4-106)
-        return _turn_under(here, tech, key, place_name, mult, f, h, y)
+    crop = rec.get("crop") or {}
+    sown = float(crop.get("area", 0.0))                                         # break only the ground not yet sown
+    room = float(plots_of(par, h)) - float(rec.get("broken") or 0.0) - sown
+    if crop.get("area_left", 0.0) > 1e-6 and room < 0.01:                      # a standing crop and no ground unbroken beside it (a
+                                                                                # sowing's rounding leaves a ten-thousandth unsown):
+        return _turn_under(here, tech, key, place_name, mult, f, h, y)           # turned under (D4-106); the unbroken ground first,
+                                                                                # so a plough after a sowing spares the seed (D5-24)
     if rec.get("dead"):
         _set(here, key, h, "dead", None)
-    sown = float((rec.get("crop") or {}).get("area", 0.0))                     # break only the ground not yet sown
-    room = float(plots_of(par, h)) - float(rec.get("broken") or 0.0) - sown
     plots = round(min(room, float(y["plots"]) * mult), 4)
     if plots <= 1e-9:
         raise Refused(f"{the_part(names_of(here), par, h)} is already broken and ready for sowing")
@@ -1150,10 +1153,11 @@ def _break(here, tech, key, place_name, out, mult, f, h=None):
             if src:
                 here.apply("wear", container=src, item=item, uses=plots if item == "wooden plough" else 1.0 / n)
     how = "ploughed" if tech == "plough" else "hoed"
-    left = float(plots_of(par, h)) - float(rec.get("broken") or 0.0) - plots     # the holding's ground (D2-172)
+    left = float(plots_of(par, h)) - float(rec.get("broken") or 0.0) - sown - plots   # the holding's ground (D2-172)
     where = the_part(names_of(here), par, h) if named(par) else place_name
     word = f"You {how} {show(plots)} of a plot of {where}" + (f", turning up {show(stone)} stone" if stone >= 0.05 else "")
-    word += "; the field is ready for sowing." if left <= 1e-6 else f"; {show(left)} plots still unbroken."
+    word += "; the field is ready for sowing" if left <= 1e-6 else f"; {show(left)} plots still unbroken"
+    word += (f", beside the {crop['kind']} sown there." if crop.get("area_left", 0.0) > 1e-6 and crop.get("kind") else ".")
     return 0.0, None, word, ("parcel", key)
 
 

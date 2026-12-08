@@ -2670,7 +2670,12 @@ def _claim(here, mind, a, party):
         return _claim_plots(here, key, claimant, plots)
     if plots not in (None, ""):
         raise Refused("only a field, pasture or meadow is held in plots")
-    here.apply("claim", thing=(kind, key), claimant=claimant, rights="all", grounds="claimed")
+    held = [c for c in here.claims((kind, key)) if kind in ("building", "herd") and c["claimant"] not in (claimant, "anyone")
+            and c.get("grounds") != "granted" and {"exclusion", "alienation"} & set(c.get("rights") or ())]
+    if held:                                                                  # another's building or herd: a dispute, no rights (D5-20;
+        here.apply("claim", thing=(kind, key), claimant=claimant, rights=[], grounds="disputed")   # a member's own claim on the
+    else:                                                                     # household's, the same)
+        here.apply("claim", thing=(kind, key), claimant=claimant, rights="all", grounds="claimed")
     name = {"parcel": here.parcels, "building": here.buildings, "herd": here.herds}[kind]()[key]["name"]
     own = {claimant, here.household(), "anyone"}
     hh = here.households()
@@ -2679,6 +2684,9 @@ def _claim(here, mind, a, party):
     who = hh[claimant]["name"] if claimant in hh else claimant
     here.event("claim", f"{here.name} claimed {name}" + ("" if claimant == here.name else f" for {who}") + (f", which {', '.join(others)} also claim" if others else ""),
                actor=here.name, about=[f"{kind}:{key}"], salience=0.7 if others else 0.5, tags=["land"], concerns=_holders_people(here, (kind, key)))
+    if held:
+        return (f"You claimed {name}" + ("" if claimant == here.name else f" for {who}") + f", which {', '.join(others) or 'your household'} "
+                "hold: a dispute. It gives you no right to it while they hold it: they may grant it, or it passes when they are gone.")
     return f"You claimed {name}" + ("" if claimant == here.name else f" for {who}") + "." + (f" {', '.join(others)} claim it too: a dispute." if others else "")
 
 

@@ -160,6 +160,10 @@ def _week_stop(spec):
     used = wins.get("seven_day")
     if used is not None and used >= level:
         return f"the subscription's weekly window is {used:.0%} used (stop at {level:.0%})"
+    f = os.environ.get("CYBERTRON2_FIVE_STOP") or (spec.get("llm") or {}).get("five_stop")   # the 5-hour window, off unless set
+    five = wins.get("five_hour")                                                            # (Zach, 28 Nov: stop at 90%)
+    if f not in (None, "") and five is not None and five >= float(f):
+        return f"the subscription's 5-hour window is {five:.0%} used (stop at {float(f):.0%})"
     return None
 
 
@@ -830,7 +834,7 @@ def settings_line(spec) -> str:
     """The world's settings at the start of a run, and a warning for any standard one that is off."""
     keys = ("view", "evening", "tags", "ages", "lifespan", "packs", "children", "memory", "memory_at_evening", "llm")
     line = "settings: " + "; ".join(f"{k}={spec.get(k)!r}" for k in keys)
-    dev = [k for k in ("runs_set_nights", "household_models", "packs_off") if spec.get(k)]   # deviations a world declares (D2-231,
+    dev = [k for k in ("runs_set_nights", "household_models", "child_model", "seat_models", "packs_off") if spec.get(k)]   # deviations a world declares (D2-231,
     if dev:                                                                              # D4-115); farming switched off (W-69)
         line += "; " + "; ".join(f"{k}={spec.get(k)!r}" for k in dev)
     sw = {k: v for k, v in (spec.get("wild") or {}).items() if k in ("kinds_off", "runs_off", "resident_fish")}
