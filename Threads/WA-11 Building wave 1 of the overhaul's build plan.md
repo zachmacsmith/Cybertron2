@@ -9,7 +9,7 @@ updated: "2026-12-08"
 
 *queued · arch · touched 8 Dec (today)*
 
-> **Next:** 1.1 per-world context: packs.CURRENT and packs.use deleted; packs required wherever a row is checked, taken from the world, Here or Mind in hand; sizing the callers first (KN.basic and curve carry it widely). Branch claude/arch-percontext after the checkpoint property (pull request 84) merges.
+> **Next:** 1.1 built on claude/arch-percontext (CURRENT and use deleted; World, Here and Mind carry .packs; a test pins the cross-world bug found on main). Waiting on the full suite and pull request 84's CI; then the behaviour check against main (six worlds and the act tour unchanged), open the pull request and merge on green; then 1.2 the scheduler.
 
 ## What it is
 Building wave 1 of the overhaul's build plan: the joins (1.1 per-world context, 1.2 the scheduler of [[DA-16 Time within the day runs on a more general scheduler with clear…|DA-16]], 1.3 seed steps, 1.4 rows by feature), structural, one short branch and pull request per step, each leaving the behaviour check's six worlds and the act tour unchanged
