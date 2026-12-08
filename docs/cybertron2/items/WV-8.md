@@ -7,7 +7,7 @@ state: active
 created: "2026-12-08"
 seq: 131
 parent: ["WV-6"]
-next: "Society rebuild (DV-6), in verification: landgen/society.py built (holdings from the living; people written without crafts, their facts from the fill); 18 configurations and the full suite running; then the range reports, the lake world, commit, board post naming 37.4 for engine/generate.py; then one capacity model (A4) and the redundant scripts deleted"
+next: "Society rebuild (DV-6): suite rerun finishing, then commit; then A4 one capacity model (one model and heat rule, every level reported until QV-13), the food living chosen by the food the ground gives (LV-2); then A4b one layer file per stage with a runner from any stage (DV-7); then delete the redundant world-editing scripts"
 notes: "8 Dec, arch's correction: Zach decided DA-11 (replacing DA-1; PR #11): a world is one artifact, which may be a folder of files with its reports alongside; world_format/'s directory (manifest, statement, land, report, creation record) is that shape."
 started: 8 Dec
 table: in_progress
