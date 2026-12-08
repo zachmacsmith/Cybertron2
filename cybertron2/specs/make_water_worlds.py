@@ -176,7 +176,7 @@ def water_stocks(world: dict, year_days: int = 32) -> dict:
     return {"water parcels stocked": n, "lakes": lakes}
 
 
-FUEL = {"firewood": 30, "timber": 20}       # a house's autumn nights and the turn of winter (make_wild_region.stock_fuel)
+FUEL = {"firewood": 30, "timber": 20}       # a house's autumn nights and the turn of winter (as the wild region world had it, 8 Nov)
 
 
 def stock_fuel(world: dict) -> dict:

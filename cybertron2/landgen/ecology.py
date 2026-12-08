@@ -56,7 +56,6 @@ CLEAR_FOR = {"river terrace": 1.0, "lowland loam": 1.0, "river floodplain": 0.8,
 GAME_BY_TYPE = {"oak-ash wood": 1.0, "beech wood": 0.8, "alder carr": 0.6, "birch and pine wood": 0.6, "upland oak wood": 0.8}
 GAME_BY_BAND = {1: 0.8, 2: 1.0, 3: 1.5}
 PLANTS_BY_BAND = {1: 1.2, 2: 1.0, 3: 0.6}
-BAND_NAMES = {0: "", 1: "edge", 2: "interior", 3: "core"}
 
 
 def _tn(L):

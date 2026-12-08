@@ -116,8 +116,7 @@ def world_path(world: dict, seed: int) -> str:
 
 
 # ---------------------------------------------------------------------- the land summary (from the cells: what the land holds)
-AWC_MM = {0: 70.0, 1: 170.0, 2: 150.0, 3: 140.0, 4: 300.0}      # landgen/write.py AWC_MM, by vocab texture code (mm a metre)
-DRAIN = {0: 0.5, 1: 0.25, 2: 0.08, 3: 0.4, 4: 0.05}               # landgen/write.py DRAIN
+from cybertron2.landgen.write import AWC_MM, DRAIN  # noqa: E402  (by vocab texture code: mm a metre, the drain)
 TEXTURES = {0: "sand", 1: "loam", 2: "clay", 3: "chalk", 4: "peat"}
 
 
@@ -272,23 +271,6 @@ def load_cells(path: str) -> dict:
     return cells
 
 
-def with_rain(world: dict, cells: dict, spec: dict) -> dict:
-    """The cells do not keep the generator's rain (mm a year); it is remade exactly from the seed by the land's own build."""
-    if "rain" in cells:
-        return cells
-    from cybertron2.landgen import field as F, macro as M, physical as P
-    from cybertron2.landgen.write import _conf
-    conf = _conf(spec["generate"])
-    g = F.grid(int(spec["generate"]["seed"]), conf["size_km"], conf["km"])
-    mf = M.compose(g, M.primitives(conf))
-    h = P.elevation(g, conf, mf)
-    sea = P._sea(g, h, conf["sea_level"], mf)
-    h = np.where((h < conf["sea_level"]) & ~sea, conf["sea_level"] + 0.5, h)
-    P.climate(g, conf, h, sea, mf)                                       # the sweep over the land before valleys are cut, as build()
-    cells["rain"] = mf["rain_mm"]
-    return cells
-
-
 # ---------------------------------------------------------------------- making
 def make_one(world_id: str, seed: int, force: bool = False) -> dict:
     """Generate one world at one seed (no people); write it under worlds/ and its summary under summary/. Returns its index row."""
@@ -325,7 +307,7 @@ def make_one(world_id: str, seed: int, force: bool = False) -> dict:
     import yaml
     w_ = yaml.safe_load(open(path))
     rep = json.load(open(path.replace(".yaml", ".report.json")))
-    cells = with_rain(w_, load_cells(path), spec)
+    cells = load_cells(path)
     summ = {"world": world_id, "seed": seed, "name": world["name"], "stands for": world["stands_for"],
             "generate": spec["generate"], "settings why": world["why"],
             "generator checks": {k: v["ok"] for k, v in rep["checks"].items()},

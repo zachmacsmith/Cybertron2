@@ -134,7 +134,7 @@ SEEDED_TRAPS = 6                              # D2-330 (C5): six wicker traps fo
 def seed_traps(world: dict) -> dict:
     """D2-330's C5 on a world as written: each trap-setter knows the making of the traps at the setting's level, and each who is
     capable or knows the setting holds six. Returns {name: traps held}. Also used on the water worlds made before the wave
-    (seed_water_traps.py, Q-100)."""
+    (Q-100: a one-off script, since removed, did the same to the water worlds made before)."""
     out = {}
     for n, a in sorted(world["agents"].items()):
         k = (a.get("knows") or {}).get("trap in water")
