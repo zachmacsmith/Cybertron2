@@ -76,9 +76,9 @@ def test_the_layers_are_written_into_a_built_world_and_read_back_checked(whole, 
     wid, d = WF.write(s, w0, c0, {**r0, "_layers": layers}, root=tmp_path)
     m = json.loads((d / "manifest.json").read_text())
     assert sorted(m["stages"]) == sorted(LY.STAGES) and (d / "stages" / "land.npz").exists()
-    back = WF.read_stages(d, upto="work")
+    back = WF.read_stages(d, upto="minds")
     assert list(back) == list(LY.STAGES[:-1])
-    w, _, _ = W.generate(copy.deepcopy(s), people=True, start="work", before=back)
+    w, _, _ = W.generate(copy.deepcopy(s), people=True, start="minds", before=back)
     assert WF.sha(w) == WF.sha(w0)
     doc = json.loads((d / "stages" / "holdings.json").read_text())              # a layer changed in the store: refused
     doc["set"]["roads"] = []

@@ -305,7 +305,8 @@ def _generate(spec: dict, path, people: bool, describe: bool, out_path, start: s
         world, failed = LY.apply({}, made["holdings"]), list(made["holdings"].get("failed") or [])
     if people and not failed:
         for name, run in (("people", lambda: make_people(st, pl, world)),
-                          ("work", lambda: (make_work(st, pl, world), check_economy(st, world)))):
+                          ("work", lambda: make_work(st, pl, world)),
+                          ("minds", lambda: (make_minds(st, pl, world), check_economy(st, world)))):
             if runs(name):
                 was = copy.deepcopy(world)
                 run()
@@ -623,26 +624,40 @@ def make_people(st: Setting, pl: Places, world: dict) -> None:
 def make_work(st: Setting, pl: Places, world: dict) -> None:
     """Stage 7b, work (DV-13): each person's knowledge of work, the keepers of the holdings and the gear each carries, solved
     together (livelihoods.fill), then the run gate; a living the gate refuses for its land or inputs is barred and the holdings
-    written again (landgen/society.py). Then the ways each knows, and what the engine's load would add to what each knows (the
-    methods by the land, the craft known somewhere, the mason's walling), so the world file holds it. The gate's verdict is a
-    design check, `run gate`."""
+    written again (landgen/society.py). Then what the engine's load would add to what each knows (the methods by the land, the
+    craft known somewhere, the mason's walling), so the world file holds it. The gate is taken again on the whole after minds."""
     from cybertron2.landgen import society as SO
     mills = {s.key for s in pl.villages if "mill site" in (s.pin.get("has") or [])}
     filled, rep = SO.make(world, st.settings, st.seed, {s.key: list(s.lines) for s in pl.villages}, _mouths(pl), mills)
     world.clear()
     world.update(filled)
-    _seed_ways(world, pl.villages, st.seed)                                 # who knows the hidden ways reads what they know
     added = SO.known_at_load(world, st.settings)
     st.report["living"] = rep
     g = rep["gate"]
-    st.report["checks"]["run gate"] = {"kind": "design", "ok": g["verdict"] == "pass", "detail": {"refuse": g["refuse"], "warn": g["warn"],
-                                                                                              "text": g["refuse_text"]}}
     _note(st.report, "work made", drew={k: v for k, v in rep["drew"].items()}, rounds=len(rep["rounds"]),
           gaps=len(rep["gaps"]), gate=g["verdict"], refuse=g["refuse"], known_at_load=added)
 
 
+def make_minds(st: Setting, pl: Places, world: dict) -> None:
+    """Stage 7c, minds (DV-14): what each person knows of the world, written once the world they know is made: the founders'
+    seeded lines (founders.py, from the work stage's fill), the hidden ways and wild places known (read from what each knows of
+    work). Then the run gate on the whole (its seeded-line checks among it), a design check, `run gate`."""
+    from cybertron2.engine import founders as FD
+    from cybertron2.landgen import society as SO
+    fill = (st.report.get("living") or {}).get("fill") or {}
+    lines = FD.seed_world(world, {"households": fill.get("households") or {}}, (world.get("generated") or {}).get("seed", 0))
+    _seed_ways(world, pl.villages, st.seed)                                 # who knows the hidden ways reads what they know
+    g = SO.gate(world, st.settings)
+    g = {k: v for k, v in g.items() if k != "raw"}
+    st.report["living"]["gate"] = g
+    st.report["checks"]["run gate"] = {"kind": "design", "ok": g["verdict"] == "pass", "detail": {"refuse": g["refuse"], "warn": g["warn"],
+                                                                                              "text": g["refuse_text"]}}
+    _note(st.report, "minds made", seeded_lines=sum(x["seeded"] for x in lines.values()),
+          ways=sum(len(a.get("ways") or []) for a in world["agents"].values()), gate=g["verdict"], refuse=g["refuse"])
+
+
 def check_economy(st: Setting, world: dict) -> None:
-    """Stage 7c: the economic checks, on the world as it will run (review 02zl): a refuse-level failure refuses the world unless the
+    """Stage 7d: the economic checks, on the world as it will run (review 02zl): a refuse-level failure refuses the world unless the
     file allows it as a designed hardship (`allow: [carrying burden]`); the rest are warnings in the report."""
     gen, report = st.gen, st.report
     from cybertron2.landgen import economy as EC

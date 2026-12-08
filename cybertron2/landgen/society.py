@@ -369,7 +369,7 @@ def fill(world, livs) -> dict:
     for hh, lv in livs.items():
         hh_pins.setdefault(hh, {})["livelihoods"] = lv
     with contextlib.redirect_stdout(io.StringIO()):
-        rep = LV.fill(world, sk, seed=(world.get("generated") or {}).get("seed", 0))
+        rep = LV.fill(world, sk, seed=(world.get("generated") or {}).get("seed", 0), lines=False)   # the seeded lines: minds (DV-14)
     kit = (world.get("_society") or {}).get("kit") or {}
     for n, a in sorted(world["agents"].items()):                              # the kit and the purse to each head
         if a.get("role") == "head" and a.get("household") in kit:
@@ -485,4 +485,4 @@ def make(world, settings, seed, vil, people, mill_sites=()) -> tuple[dict, dict]
     g = {k: v for k, v in g.items() if k != "raw"}
     return w, {"affords": made["affords"], "drew": {h: lv for h, lv in made["living"].items() if h not in stated},
                "gaps": made["gaps"], "why": made["why"], "rounds": rounds, "kept_round": kept,
-               "fill": {"refused": fr.get("refused"), "skipped": fr.get("skipped")}, "gate": g}
+               "fill": {"refused": fr.get("refused"), "skipped": fr.get("skipped"), "households": fr.get("households")}, "gate": g}

@@ -7,8 +7,10 @@ stage from the layers before it, and a layer may be edited and the stages after 
     holdings      the world as assembled: each household's living and the capital following from it (ground held, buildings,
                   herds, stores), the wild layer's land summary, the checks (a refused world stops here; DV-13)
     people        the world's top-level parts the people stage set (agents, tree, history, ...)
-    work          the parts the work stage set: each person's knowledge of work, the keepers and the gear (DV-13), the ways, the
-                  holdings as the run gate's rounds left them, and the economy
+    work          the parts the work stage set: each person's knowledge of work, the keepers and the gear (DV-13), the holdings as
+                  the run gate's rounds left them
+    minds         the parts the minds stage set: what each person knows of the world (DV-14: the founders' seeded lines, the
+                  hidden ways and wild places known), the run gate's verdict on the whole, and the economy
 
 A stage reads only the layers before it: a build started at a stage is given those layers and nothing else, and the world it makes
 is the world a whole build makes (tests/test_cybertron2_layers.py). From `holdings` on, a layer holds the world's top-level parts the
@@ -26,7 +28,7 @@ import json
 
 import numpy as np
 
-STAGES = ("land", "places", "holdings", "people", "work")
+STAGES = ("land", "places", "holdings", "people", "work", "minds")
 
 
 def _plain(x):
