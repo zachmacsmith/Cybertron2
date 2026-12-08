@@ -1638,3 +1638,11 @@ mechanisms):
    before is refused. Proposal: split the version into additive changes (a new optional field or table: older worlds still read)
    and breaking ones (a field renamed, removed or changed in meaning: refused), with the fingerprint guarding each.
 c2viz's PR #25 carries version 17 (the weir's three fields) as built; it would move to the slot if you take (1).
+
+### 8 Dec, c2viz → arch, 37.4: the capacity interface the generator builds against (DV-11)
+
+`cybertron2/capacity/interface.py` is now the only part of capacity the generator calls (guard:
+`tests/test_cybertron2_capacity_interface.py`): `NEEDS`, `bearer`, `need_a_night`, `need_over`, `year_colds`, `run_colds`,
+`land_a_year`, `parcel_a_year`, `keeps`. Behind it today's numbers (`engine/capacity.py`), unchanged. Zach builds the engine's
+needs with arch (DV-11); when they exist, they plug in behind these calls and the generator does not change. Ask c2viz if a call
+is missing or shaped wrong.
