@@ -139,7 +139,7 @@ def test_hidden_ways_are_known_to_a_few_and_capacity_holds_for_the_people_made()
     knowers = [n for n, a in w["agents"].items() if a.get("ways")]
     hidden = [rd for rd in w["roads"] if any(e.get("hidden") for e in rd[3]["ends"].values())]
     assert (not hidden) or 1 <= len(knowers) <= 2 * 2 * len(hidden)
-    cap = r["checks"]["capacity, people as generated"]
+    cap = r["checks"]["capacity"]                                     # the land sized to the people made (one pass)
     assert cap["ok"], cap
 
 
@@ -360,3 +360,18 @@ def test_a_stored_statement_is_the_same_world_whatever_the_hash_seed():
         assert r.returncode == 0, r.stderr[-2000:]
         outs.append(json.loads(r.stdout.strip().splitlines()[-1]))
     assert outs[0] == outs[1], [k for k in outs[0] if outs[0][k] != outs[1].get(k)]
+
+
+def test_people_are_made_once_and_the_land_is_sized_to_them():
+    """One pass (WV-8): the people are made for the households sited before any land is laid out, and each village's land is
+    sized to the number living, not to a planned household size and then made again."""
+    w, c, r = W.generate(spec(households=[2, 2]), people=True)
+    events = [e["event"] for e in r["_creation"]]
+    assert events.count("land made") == 1 and events.count("people planned") == 1
+    living = {}
+    for a in w["agents"].values():
+        place = next(n["name"] for n in w["nodes"].values()
+                     if w["buildings"][next(b for b, x in w["buildings"].items() if x.get("household") == a["household"])]["parcel"]
+                     in (n.get("parcels") or {}))
+        living[place] = living.get(place, 0) + 1
+    assert {k: v["people"] for k, v in r["targets"].items() if v["people"]} == living

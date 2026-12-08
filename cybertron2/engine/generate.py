@@ -215,10 +215,10 @@ def tree_forward(base: dict, seed: int, tries=600) -> tuple:
     lines = base["lines"]
     nodes = base.get("nodes") or {"home": base.get("node", {})}
     houses_of = {bid: b for bid, b in (base.get("buildings") or {}).items() if b.get("household") and (b.get("fittings") or {}).get("beds")}
-    for line, d in lines.items():                                          # each line's place: the node of its house
-        hid = next((k for k, h in houses_of.items() if h["household"] == line), None)
-        pid = houses_of[hid]["parcel"] if hid else None
-        d["place"] = next((n["name"] for n in nodes.values() if pid in (n.get("parcels") or {})), "Millbrook")
+    for line, d in lines.items():                                          # each line's place: the node of its house, else the
+        hid = next((k for k, h in houses_of.items() if h["household"] == line), None)   # place it is given (landgen makes the
+        pid = houses_of[hid]["parcel"] if hid else None                    # people before it lays out the land: WV-8)
+        d["place"] = next((n["name"] for n in nodes.values() if pid in (n.get("parcels") or {})), None) or d.get("place") or "Millbrook"
     bd = base.get("bounds") or {}
     sim = dict(base.get("sim") or {})
     places = {}                                                            # lines are simulated together within a place, and

@@ -65,7 +65,7 @@ def pins_for(st_places):
 
 def read(L, conf, places, st_places):
     with contextlib.redirect_stdout(io.StringIO()):
-        setts = ST.settle(L, conf, {}, places)
+        setts = ST.lay_out(L, conf, {}, ST.sites(L, conf, places))
     by = {s.key: s for s in setts}
     return {f"{n}:{f}": evidence(by[n], f) for n, p in st_places.items() for f in p.get("must", [])}
 

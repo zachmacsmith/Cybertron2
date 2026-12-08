@@ -15,7 +15,7 @@ from __future__ import annotations
 from cybertron2.landgen import physical as P, vocab as V
 
 GENERATE_OWN = {"seed", "places", "features", "configuration_params", "roads", "require", "warn_only", "allow", "sim", "bounds",
-                "coast_side", "_people", "_names"}
+                "coast_side"}
 PLACE = {"at", "within", "terrain", "on", "lake_km2", "resources", "soil", "land", "is", "has", "kind", "days_out", "households",
          "room", "vacant", "mix", "cells", "fish", "food_share", "heat_share", "short_of", "plenty_of", "livelihoods",
          "wet", "dry", "sheltered", "exposed", "remote", "at a crossroads"}

@@ -150,7 +150,7 @@ def generated():
 def test_landgen_builds_a_world_with_backward_people(generated):
     w, _, report = generated
     assert not report["refused"]
-    assert report["checks"]["capacity, people as generated"]["ok"]
+    assert report["checks"]["capacity"]["ok"]
     assert (w["generated"]["people"] or {}).get("build") == "backward"
     for b in w["buildings"].values():                                        # a bed each and one spare (D4-86)
         n = sum(1 for a in w["agents"].values() if a["household"] == b.get("household"))

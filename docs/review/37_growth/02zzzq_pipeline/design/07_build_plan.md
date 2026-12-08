@@ -2,33 +2,43 @@
 
 8 Dec 2026, the c2viz session, for the lean generator rebuild (WV-8, under WV-6). Replaces the first plan
 (`07z_build_plan_first.md`, kept), which Zach rejected as overengineered ("nowhere that long of actual building"). Decided: DV-5.
+Rewritten 8 Dec after Zach asked why nothing had been rebuilt ("Was lean rebuild no rebuild?"): the groundwork (part B) was
+built first and named the rebuild; the rebuild is the stages (part A), each judged by range reports and by looking at the
+worlds, never by matching the old generator's worlds (DR-1).
 
-**The rule this plan follows:** a world is judged by its checks, by range reports across seeds and by reading it, never by
-byte-identity with the old generator's worlds. Old runs keep the worlds they ran on. Five steps, each a few days at most, each
-shipped and tested on its own. No orchestrator, no cache, no cross-stage repair router, no definitions-hash machinery.
+## A. The stages rebuilt
 
-## The steps
+| # | Stage | State | What changed, and how it is judged |
+|---|---|---|---|
+| A1 | **A lake made with its place** (design 04 §3.2.4) | built, 7870d9cf | A lake is stated by its area (`area_km2`, `near` a place or `at_km`), cut into the drained land at most `lake_cut_max_m` (6 m, calibrate; QV-7), with banks, checked by the land's own flood; a place `on: lake` sits on its shore. Removed: the laid bowl, the laid-lake quota exemption, settle's fall back to any lake. Lake world, 10 seeds: 0 refused, 8 pass its own check (old: 3 refused, 7 pass); the lake 2.5 km² every time (old: 6 to 94 km² for a 2 km² pin). `design/lake_old_new.png`. |
+| A2 | **People made once** (the double pass killed) | built, this commit | The people are made for the households sited before any land is laid out (forward: the tree; backward: the present households), and the land is sized to them: the generator runs once, not twice. Village names read the land around the site (they are drawn before the parcels). Removed: the second pass, `_people`, `_names`, the provisional checks, the "capacity, people as generated" check (the capacity check now holds the people made). Lake world: the same people and lakes on 9 seeds, about half the time. |
+| A3 | **The living draw** (design 05 §3.2, P11) | next | Households drawn from what the land and the trades support, not a fixed count per village; judged by range reports with the water pack. Whether the backward build is the default is Q-45, Zach's. |
+| A4 | **One capacity model** (design 05 §3.5, P13) | after A3 | One model and one heat rule, reporting every level; which level D2-161's 60 to 70 % is read against is 05's open question 1, Zach's and 37.4's. |
+| A5 | **The engine reads the built world** | after A4 | `World` built from a built world and the run's settings; the land held read-only; the day-0 spin-up moved into the generator. Engine code: 37.4 named on the merge (D2-237); the package cut (CR-1) agreed with arch first (board, a8f3888f). |
+
+## B. The groundwork (built first)
 
 | # | Step | State | Where |
 |---|---|---|---|
-| 1 | **The same statement gives the same world in any process.** The one order-dependent tie (`write._land`'s commonest position, by set order) breaks by sorted value; a test builds a stored statement under two hash seeds that split before. | built, 1baf57d2 | `landgen/write.py`, `tests/test_cybertron2_landgen.py` |
-| 2 | **The built world as a directory**, content-addressed, in a store outside git: manifest (format, id, hashes of statement, land fields and layers, definitions, code), the statement as given, the land whole, the report, a creation record, `world.yaml` for today's engine. Seed loops write an **attempts log** (every seed tried: kept, refused by a check, set aside by the script's own wish, error). A layer a script changes after the generator is named in the manifest. A run copies the manifest and names its world. | built, f870e249 | `cybertron2/world_format/`, `landgen/write.py`, the three seed-loop scripts, `engine/run.py:keep_land` |
-| 3 | **The statement checked:** a `generate:` key, a pin or a pin's word the generator does not read is refused by name. Run settings (days, cast, view, memory, prompts, bot policies, script) are kept apart: not in a world's id, not in its stored `world.yaml`. | built, f870e249 | `landgen/statement.py`, `world_format.RUN_SETTINGS` |
-| 4 | **Forward stages.** `write._generate` (about 250 lines) cut into named functions, each with a typed input and its own layer out: resolve, land, places (sites, roads, names), parcels, holdings, checks, people, economy, finish. A stage may repair inside itself and otherwise refuses by name. The cut is checked by the world ids of the stored statements staying the same (a refactor's check, not a pin on the old code). Then a **range report**: one statement over N seeds, its checks and measures as a table, from the attempts log. | built: the cut (the same worlds, cells and reports on four statements, three with people) and `tools/range_report.py`; a stage's own repair and the spikes not yet | `landgen/write.py`, `tools/range_report.py` |
-| 5 | **The engine reads the built world:** `World` built from a built world and the run's settings; the land held read-only outside `w.s` (`World.land`), not in every checkpoint; the day-0 spin-up (stocks, fish) moved out of the load into the generator, so the engine only reads; a different land on resume refused. Engine code: 37.4 named on the merge (D2-237). | after 4 | `engine/world.py`, `engine/run.py` |
+| B1 | The same statement gives the same world in any process (the one set-order tie broken by sorted value; tested under two hash seeds). | built, 1baf57d2 | `landgen/write.py`, `tests/test_cybertron2_landgen.py` |
+| B2 | The built world as a content-addressed directory in a store outside git, with a creation record; seed loops write an attempts log; a layer a script changes after the generator is named in the manifest. | built, f870e249; fixes c6738314 | `cybertron2/world_format/`, the seed-loop scripts, `engine/run.py:keep_land` |
+| B3 | The statement checked: a key, pin or word the generator does not read is refused by name; run settings kept out of a world's id. | built, f870e249 | `landgen/statement.py`, `world_format.RUN_SETTINGS` |
+| B4 | `write._generate` cut into named stages; `tools/range_report.py` (one statement over N seeds, its checks and measures). | built | `landgen/write.py`, `tools/range_report.py` |
 
 ## Deliberately not built
 
-- **Cross-stage repair** (a later stage asking an earlier one to change): each of the eight backward requests has a forward form
-  (09 §5); where two choices are tightly bound (a lake and the site beside it) they are made together inside one stage.
-- **A cache keyed on stage inputs,** golden-world release numbers, per-stage generator hashes: the manifest records the code;
-  nothing yet needs more.
-- **Splitting `world.yaml` into layer files:** the manifest hashes each layer; the files split when the engine reads layers (5).
-- **The statement grammar of 02** (musts, aims and leans, outcome features, overrides): the check in step 3 covers today's
-  grammar; the new words come with the stages that read them.
+- **Cross-stage repair** (a later stage asking an earlier one to change): where two choices are bound (a lake and the place
+  beside it, the people and the land sized to them) they are made in one stage, in order.
+- **A cache keyed on stage inputs,** golden-world release numbers, per-stage generator hashes.
+- **Splitting `world.yaml` into layer files:** they split when the engine reads layers (A5).
+- **The statement grammar of 02:** new words come with the stages that read them (A1 brought `area_km2`, `near`, `at_km`).
+
+## Still to cut (OV-11)
+
+The files beside each world and `keep_land`'s fall back (after A5); the 18 world-editing scripts; `settle`'s backtracking.
 
 ## Open, for Zach
 
-- Whether the three spikes (a lake made with its site, the living draw of households, capacity per village) go ahead (09 §5).
-- QV-12 and QV-13 (world_as_built.md §11): the decisions beyond DV-5, still open.
-- CR-1, with the arch session: where the gate and capacity analyses live (W-112's layout).
+- Q-45: whether the backward people build becomes the default (A3 is built for both).
+- QV-7: the lake stage shapes the land for one stated fact (a lake), within 6 m; the rest of the question stays open.
+- QV-12 and QV-13 (world_as_built.md §11).

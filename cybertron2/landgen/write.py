@@ -230,7 +230,8 @@ class Describer:
 
 
 def _place_facts(L, s, roads) -> dict:
-    """What a settlement's name may say of it (D2-186)."""
+    """What a settlement's name may say of it (D2-186), from the land around its site: a village is named before its land is laid
+    out (its people are drawn by its name), so the name reads the country, not its parcels."""
     r, c = s.site
     g = L.g
     rad = lambda km: max(1, int(km / g.km))
@@ -239,35 +240,19 @@ def _place_facts(L, s, roads) -> dict:
     ford = any("ford" in (st.get("landmarks") or []) for rd in roads if s.key in rd[:2] for st in (rd[3].get("stretches") or {}).values())
     return {"ford": ford or bool((win(L.river, 0.5) == 1).any() or (win(L.river, 0.5) == 2).any()),
             "lake": bool(win(L.lake, 1.0).any()), "wood": bool((win(L.cover, 1.5) == "forest").mean() > 0.3),
-            "valley": bool(F.box_mean(L.h, 20)[r, c] - L.h[r, c] > 15), "pasture": any(p.cover == "pasture" and p.size >= 3 for p in s.parcels),
+            "valley": bool(F.box_mean(L.h, 20)[r, c] - L.h[r, c] > 15), "pasture": bool((win(L.cover, 1.5) == "pasture").mean() > 0.3),
             "sea": bool(L.c[r, c] < 2), "high": bool(L.h[r, c] > 250), "stone": bool(np.isin(win(tn[L.terrain], 2.0), ["hills", "rock"]).any()),
-            "wet": bool(np.isin(win(tn[L.terrain], 1.5), ["fen", "saltmarsh"]).any()), "meadow": any(p.cover == "meadow" for p in s.parcels),
+            "wet": bool(np.isin(win(tn[L.terrain], 1.5), ["fen", "saltmarsh"]).any()), "meadow": bool((win(L.cover, 1.0) == "meadow").any()),
             "water": bool((win(L.river, 0.5) >= 1).any()), "mill": "mill site" in (s.pin.get("has") or []),
             "hidden": s.kind == "wild"}
 
 
 def generate(spec: dict, path: str | None = None, people: bool = False, describe: bool = False, out_path: str | None = None) -> tuple[dict, dict, dict]:
-    """A world file with gaps in; (the complete world file, the cells as arrays, the report) out. With people, twice: the land is
-    sized first for households of the default size, then again for the people generate.py actually made (its tree depends on the
-    lines and the seed, not the land, so the people are the same both times: D2-161 holds for them)."""
+    """A world file with gaps in; (the complete world file, the cells as arrays, the report) out. One pass (WV-8): with people,
+    they are made for the households sited before any land is laid out, and the land is sized to them (D2-161)."""
     from cybertron2.landgen import statement as SM
     SM.validate(spec)                                                      # a key or word nothing reads is refused, by name (DV-5)
-    if not people:
-        return _finish(spec, *_generate(spec, path, False, describe, out_path))
-    world, cells, report = _generate(spec, path, True, False, None, provisional=True)
-    if "capacity, people as generated" not in report["checks"]:
-        return _finish(spec, world, cells, report)                         # refused on the first pass: the report says why
-    first = [{**ev, "pass": "first, sized for households of the default size"} for ev in report.get("_creation") or []]
-    counts = {k: v["people"] for k, v in report["checks"]["capacity, people as generated"]["detail"].items()}
-    by_key = {v["name"]: k for k, v in report["nodes"].items()}
-    spec2 = copy.deepcopy(spec)
-    spec2.setdefault("generate", {})["_people"] = {by_key[n]: c for n, c in counts.items() if c}
-    spec2["generate"]["_names"] = {k: v["name"] for k, v in report["nodes"].items()}   # the land resized for them may name the place
-                                                                                       # otherwise, and the people go by its name
-    world, cells, report = _generate(spec2, path, True, describe, out_path)
-    report["_creation"] = first + [{"event": "land resized for the people made", "people": counts}] + [
-        {**ev, "pass": "second, sized for the people made"} for ev in report.get("_creation") or []]
-    return _finish(spec, world, cells, report)
+    return _finish(spec, *_generate(spec, path, people, describe, out_path))
 
 
 def _finish(spec: dict, world: dict, cells: dict, report: dict) -> tuple[dict, dict, dict]:
@@ -284,10 +269,10 @@ def _note(report: dict, event: str, **facts) -> None:
     report.setdefault("_creation", []).append({"event": event, **facts})
 
 
-def _generate(spec: dict, path, people: bool, describe: bool, out_path, provisional: bool = False) -> tuple[dict, dict, dict]:
+def _generate(spec: dict, path, people: bool, describe: bool, out_path) -> tuple[dict, dict, dict]:
     """The stages, forward (DV-5; WV-8 step 4): each takes what the ones before made and adds its own layer; a stage may refuse
     (settle.Refused, or a check), never ask an earlier one to change."""
-    st = resolve(spec, path, people, describe, out_path, provisional)
+    st = resolve(spec, path, people, describe, out_path)
     reg = make_land(st)
     pl = make_places(st, reg)
     nodes, desc = make_parcels(st, reg, pl)
@@ -311,7 +296,6 @@ class Setting:
     people: bool
     describe: object
     out_path: str | None
-    provisional: bool
     report: dict
 
 
@@ -332,6 +316,7 @@ class Places:
     allnodes: list
     villages: list
     namer: object
+    tree: object = None            # the people made before the land (plan_people): the forward tree, or the backward build's sizes
 
 
 @dataclass
@@ -347,19 +332,17 @@ class Holdings:
     lines: dict
 
 
-def resolve(spec: dict, path, people: bool, describe, out_path, provisional: bool) -> Setting:
+def resolve(spec: dict, path, people: bool, describe, out_path) -> Setting:
     """Stage 0: the statement's settings over the defaults, the seed, the base it sits in; the report begun."""
     gen = dict(spec.get("generate") or {})
     conf = _conf(gen)
-    conf["_people"] = gen.get("_people") or {}
-    conf["_names"] = gen.get("_names") or {}
     seed = int(gen.get("seed", spec.get("seed", 1)))
     settings = _base_settings(spec, path)
     report = {"seed": seed, "pins": {}, "targets": {}, "checks": {}, "generated": [], "deviations": [
         "cells on a jittered square grid, not Poisson-disc points with Delaunay neighbours (scipy not installed)",
         "cells saved as .npz, not parquet (pyarrow not installed)",
         "people: generate.py once for the region as it stands (no kin between villages yet: 37.4's, later)"]}
-    return Setting(spec, path, gen, conf, seed, settings, people, describe, out_path, provisional, report)
+    return Setting(spec, path, gen, conf, seed, settings, people, describe, out_path, report)
 
 
 def make_land(st: Setting) -> Region:
@@ -400,23 +383,64 @@ def make_land(st: Setting) -> Region:
 
 
 def make_places(st: Setting, reg: Region) -> Places:
-    """Stage 2: sites (pinned first), each settlement's land as parcels, roads and the nodes beyond, and names (D2-186)."""
+    """Stage 2: sites (pinned first) and their households; the villages named and their households given surnames; the people
+    made for them (plan_people); then each settlement's land, sized to its people, as parcels; roads and the nodes beyond,
+    named (D2-186)."""
     gen, conf, seed, settings, report, L = st.gen, st.conf, st.seed, st.settings, st.report, reg.L
     places = {k: dict(v or {}) for k, v in (gen.get("places") or {}).items()}
-    settlements = ST.settle(L, conf, settings, places)
-    extra, roads, pic = R.build(L, conf, settlements)
-    _note(report, "settled", places=[[s_.key, s_.kind, len(s_.parcels)] for s_ in settlements], wanted=int(conf["settlements"]),
-          other_nodes=[[x.key, x.kind] for x in extra], roads=len(roads))
-    allnodes = settlements + extra
+    settlements = ST.sites(L, conf, places)
     villages = [s for s in settlements if s.kind != "vacant"]                # vacant places: land, no households (pin `vacant`)
-    # names (D2-186): pinned places keep the name they were given
-    namer = NM.Namer(seed)
+    namer = NM.Namer(seed)                                                  # names (D2-186): pinned places keep the name given
     for k in places:
         namer.used.add(k)
-    for s in allnodes:
-        s.name = (s.key if s.key in places else conf["_names"].get(s.key)          # the second pass keeps the first's names: the
-                  or namer.place(s.key, _place_facts(L, s, roads)))                  # people are drawn by them (D2-161)
-    return Places(settlements, extra, roads, pic, allnodes, villages, namer)
+    for s in settlements:
+        s.name = s.key if s.key in places else namer.place(s.key, _place_facts(L, s, []))
+    surnames = list(SURNAMES)                                               # a household's surname is its line (D2-184)
+    keyed.rng(seed, "lines").shuffle(surnames)
+    for s in villages:
+        s.lines = [surnames.pop(0) for _ in range(s.households)]
+    tree = plan_people(st, villages) if st.people else None
+    ST.lay_out(L, conf, settings, settlements)
+    extra, roads, pic = R.build(L, conf, settlements)
+    _note(report, "settled", places=[[s_.key, s_.kind, len(s_.parcels), s_.people] for s_ in settlements], wanted=int(conf["settlements"]),
+          other_nodes=[[x.key, x.kind] for x in extra], roads=len(roads))
+    for s in extra:
+        s.name = namer.place(s.key, _place_facts(L, s, roads))
+    return Places(settlements, extra, roads, pic, settlements + extra, villages, namer, tree)
+
+
+def _people_frame(st: Setting, n: int) -> tuple[dict, dict]:
+    """The bounds the people are drawn in and the history's settings: the statement's over the generated world's defaults."""
+    spec, gen = st.spec, st.gen
+    bounds = spec.get("bounds") or {"acting": [2 * n, 5 * n], "children_max": 3 * n, "youths_min": 0, "per_min": 1, "per_spread": 5,
+                                     **(gen.get("bounds") or {})}         # a world may narrow them (Zach, 10 Nov: most start working adults)
+    sim = spec.get("sim") or {"start": -36, "fertility": 0.24, "leave": 0.5, **(gen.get("sim") or {})}   # as the generated wide world
+    return bounds, sim
+
+
+def plan_people(st: Setting, villages: list):
+    """Stage 2b: the people, made for the households before any land is laid out (WV-8: one pass; D2-161). They depend on the
+    lines, their places' names and the seed, never the land: forward, the tree simulated and fitted (engine/generate.py);
+    backward, the present households drawn (peoplegen). Each village's `people` is then the number living, and its land is sized
+    to them. The world is written from the tree once it stands (make_people)."""
+    from cybertron2.engine import generate as GEN
+    lines = {line: {"place": s.name, "acting": [1, 4], "min_adults": 1} for s in villages for line in s.lines}
+    bounds, sim = _people_frame(st, len(lines))
+    base = _merged_for_people({"lines": lines, "bounds": bounds, "sim": sim}, st.settings)
+    pop = base.get("population") or {}
+    if pop.get("build") == "backward":
+        from cybertron2.peoplegen import world as PW
+        hh = PW.present(base, st.seed, {line: s.name for s in villages for line in s.lines}, pop)
+        count = {h["id"]: len(h["members"]) for h in hh}
+        tree = {"build": "backward", "count": count}
+    else:
+        T, hist, k = GEN.tree_forward(base, st.seed)
+        count = {line: sum(1 for n in T.p if T.alive(n) and T.p[n]["line"] == line) for line in lines}
+        tree = {"build": "forward", "T": T, "hist": hist, "try": k, "count": count}
+    for s in villages:
+        s.people = sum(count.get(line, 0) for line in s.lines)
+    _note(st.report, "people planned", build=tree["build"], people={s.name: s.people for s in villages})
+    return tree
 
 
 def make_parcels(st: Setting, reg: Region, pl: Places) -> tuple[dict, Described]:
@@ -494,9 +518,6 @@ def make_holdings(st: Setting, reg: Region, pl: Places, nodes: dict) -> Holdings
     """Stage 4: households, houses, herds and lines (D2-184); farming under way; each village's targets in the report."""
     seed, report, roads, extra, villages = st.seed, st.report, pl.roads, pl.extra, pl.villages
     # households, houses, herds, claims, lines (D2-184)
-    rg = keyed.rng(seed, "lines")
-    surnames = list(SURNAMES)
-    rg.shuffle(surnames)
     buildings, herds, lines = {}, {}, {}
     near_seam, near_forest = {}, {}
     for rd in roads:
@@ -523,10 +544,8 @@ def make_holdings(st: Setting, reg: Region, pl: Places, nodes: dict) -> Holdings
         if near_forest.get(s.key):
             trades.append("trapper")
         by_hh = {i: [t for j, t in enumerate(trades) if j % max(1, s.households) == i] for i in range(s.households)}   # every trade
-        hh_lines = []                                                      # held by some household, two to one if need be
-        for i in range(s.households):
-            line = surnames.pop(0)
-            hh_lines.append(line)
+        hh_lines = s.lines                                                 # held by some household, two to one if need be
+        for i, line in enumerate(hh_lines):
             crafts = list(FARMING) + (["plough"] if heavy or i == 0 else [])
             for trade in by_hh.get(i, []):
                 crafts += [c for c in TRADES[trade] if c not in crafts]
@@ -584,10 +603,7 @@ def assemble(st: Setting, reg: Region, pl: Places, nodes: dict, hold: Holdings, 
                     nd["parcels"][pid].setdefault("land", {})["water_body"] = body
     world.setdefault("claims", [])
     world["lines"] = lines
-    n = len(lines)
-    world.setdefault("bounds", {"acting": [2 * n, 5 * n], "children_max": 3 * n, "youths_min": 0, "per_min": 1, "per_spread": 5,
-                                **(gen.get("bounds") or {})})       # a world may narrow them (Zach, 10 Nov: most start working adults)
-    world.setdefault("sim", {"start": -36, "fertility": 0.24, "leave": 0.5, **(gen.get("sim") or {})})   # as the generated wide world
+    world["bounds"], world["sim"] = _people_frame(st, len(lines))
     describer.save()
     report["descriptions"] = {"model": model, "written": describer.calls, "failed": describer.failed}
     return world
@@ -595,7 +611,7 @@ def assemble(st: Setting, reg: Region, pl: Places, nodes: dict, hold: Holdings, 
 
 def check_world(st: Setting, reg: Region, pl: Places, world: dict) -> list:
     """Stage 6: the checks (D2-180); the ones that refuse, by name."""
-    gen, conf, settings, report, provisional, g, L = st.gen, st.conf, st.settings, st.report, st.provisional, reg.g, reg.L
+    gen, conf, settings, report, g, L = st.gen, st.conf, st.settings, st.report, reg.g, reg.L
     settlements, extra, roads, allnodes = pl.settlements, pl.extra, pl.roads, pl.allnodes
     report["checks"] = checks(L, conf, gen, settlements, extra, roads, world, settings)
     report["nodes"] = {s.key: {"name": s.name, "kind": s.kind, "site_km": [round(float(g.x[s.site]), 2), round(float(g.y[s.site]), 2)],
@@ -604,8 +620,7 @@ def check_world(st: Setting, reg: Region, pl: Places, world: dict) -> list:
     failed = [k for k, v in report["checks"].items() if v["kind"] == "physics" and not v["ok"]]
     required = (set(gen.get("require") or []) | {"capacity"}) - set(gen.get("warn_only") or [])   # a world may
                                                                            # make a default check a warning (its own check stands in)
-    if not provisional:                                                    # a first pass, sized for planned people, refuses only on physics
-        failed += [k for k, v in report["checks"].items() if v["kind"] == "design" and not v["ok"] and k in required]
+    failed += [k for k, v in report["checks"].items() if v["kind"] == "design" and not v["ok"] and k in required]
     report["refused"] = failed
     _note(report, "checks", **{k: {"kind": v["kind"], "ok": bool(v["ok"])} for k, v in report["checks"].items()})
     if failed:
@@ -616,9 +631,19 @@ def check_world(st: Setting, reg: Region, pl: Places, world: dict) -> list:
 def make_people(st: Setting, pl: Places, world: dict) -> None:
     """Stage 7: the people (engine/generate.py), the ways they know, houses sized to them, and the economic checks on the world
     as it will run (review 02zl)."""
-    gen, seed, settings, report, villages = st.gen, st.seed, st.settings, st.report, pl.villages
+    gen, seed, settings, report, villages, tree = st.gen, st.seed, st.settings, st.report, pl.villages, pl.tree
     from cybertron2.engine import generate as GEN
-    built = GEN.build(_merged_for_people(world, settings), seed)
+    base = _merged_for_people(world, settings)
+    if tree["build"] == "backward":
+        from cybertron2.peoplegen import world as PW
+        built = PW.build(base, seed)
+    else:
+        built = GEN.spec_from_tree(base, seed, tree["T"], tree["hist"], {"seed": seed, "try": tree["try"]})
+    made = {}
+    for a in built.get("agents", {}).values():
+        made[a.get("household")] = made.get(a.get("household"), 0) + 1
+    if made != {k: v for k, v in tree["count"].items() if v}:              # the land was sized to these people: a difference is a fault
+        raise RuntimeError(f"the people written differ from the people the land was sized to: {made} against {tree['count']}")
     for k in ("agents", "tree", "history", "generated"):
         if k in built:
             world[k] = built[k] if k != "generated" else {**world["generated"], "people": built[k]}
@@ -629,7 +654,6 @@ def make_people(st: Setting, pl: Places, world: dict) -> None:
     for a in world.get("agents", {}).values():
         members[a.get("household")] = members.get(a.get("household"), 0) + 1
     _seed_ways(world, villages, seed)
-    report["checks"]["capacity, people as generated"] = _capacity_as_generated(world, settings, villages)
     for b in world["buildings"].values():                              # a house holds its household: a bed each and one spare
         n = members.get(b.get("household"), 0)                         # (D4-86), and stores for a week or so (D2-13)
         if (b.get("fittings") or {}).get("beds") and n:
@@ -650,8 +674,8 @@ def make_people(st: Setting, pl: Places, world: dict) -> None:
 
 def finish(st: Setting, reg: Region, pl: Places, world: dict, failed: list) -> tuple[dict, dict, dict]:
     """Stage 8: the predators' check, the cells as arrays, the picture's inputs."""
-    settings, report, provisional, g, L, allnodes, pic = st.settings, st.report, st.provisional, reg.g, reg.L, pl.allnodes, pl.pic
-    if not provisional and not failed and "wild" in (({**settings, **world}).get("packs") or []):
+    settings, report, g, L, allnodes, pic = st.settings, st.report, reg.g, reg.L, pl.allnodes, pl.pic
+    if not failed and "wild" in (({**settings, **world}).get("packs") or []):
         report["checks"]["predators within range"] = _predators(world, settings)
     cells = {"x": g.x, "y": g.y, "h": L.h, "sea": L.sea, "lake": L.lake, "slope": L.slope, "temp": L.temp, "moist": L.moist,
              "acc": L.acc, "river": L.river, "spring": L.spring, "wet": L.wet, "tex": L.tex, "fert": L.fert, "f": L.f, "c": L.c,
@@ -731,22 +755,6 @@ def _seed_ways(world: dict, settlements: list, seed: int) -> None:
                 pl = world["agents"][x].setdefault("places", [])
                 if wild not in pl:
                     pl.append(wild)
-
-
-def _capacity_as_generated(world: dict, settings: dict, settlements: list) -> dict:
-    """The capacity check again, with the people generate.py actually made (D2-161): a warning if a village's people are far from
-    its land's target."""
-    from cybertron2.engine import capacity as CAP
-    from cybertron2.engine.world import World
-    w = World({**settings, **copy.deepcopy(world), "days": int(settings.get("days", 24))})
-    out = {}
-    for s in settlements:
-        people = sum(1 for n in w.s["people"] if w.homes(n) and w.s["buildings"][w.homes(n)[0]]["node"] == s.key)
-        cap = CAP.node(w, s.key)
-        out[s.name] = {"people": people, "share": round(people / max(1e-9, min(cap["food_people"], cap["heat_people"])), 2),
-                       "target": round(max(s.targets.values()), 2)}
-    ok = all(v["share"] <= v["target"] + 0.2 for v in out.values())
-    return {"kind": "design", "ok": ok, "detail": out}
 
 
 def _merged_for_people(world: dict, settings: dict) -> dict:

@@ -54,6 +54,7 @@ class Settlement:
     parcels: list = dfield(default_factory=list)
     name: str = ""
     kind: str = "village"          # village, stop, wild, vacant (land laid out by its type, held and worked by no one)
+    lines: list = dfield(default_factory=list)   # its households' surnames, one a household (write.make_places)
     facts: dict = dfield(default_factory=dict)
 
 
@@ -564,11 +565,11 @@ def parcels(L: Land, conf: dict, s: Settlement, land: dict) -> list:
     return out
 
 
-def settle(L: Land, conf: dict, base: dict, places: dict) -> list:
-    """Sites, households, targets, land and parcels for every settlement, in order (pinned first)."""
+def sites(L: Land, conf: dict, places: dict) -> list:
+    """Sites, households and targets for every settlement, in order (pinned first), before any land is laid out: the people are
+    made for these households, and the land then sized to them (lay_out; WV-8, one pass). `people` is the default size until then."""
     chosen = choose_sites(L, conf, places)
     P.deep_forest(L, [rc for _, rc in chosen])
-    claimed = np.zeros(L.g.shape, dtype=bool)
     out = []
     for key, site in chosen:
         pin = places.get(key) or {}
@@ -595,11 +596,17 @@ def settle(L: Land, conf: dict, base: dict, places: dict) -> list:
             food = float(pin["food_share"])                                # that must buy food (L-50's ladder)
         if pin.get("heat_share") is not None:
             heat = float(pin["heat_share"])
-        people = int((conf.get("_people") or {}).get(key) or hh * int(conf["household_size"]))   # the people generated, on a second pass
-        s = Settlement(key, site, pin, hh, people, {"food": food, "heat": heat}, kind="vacant" if vacant else "village")
-        land = allocate_vacant(L, conf, s, claimed) if vacant else allocate(L, conf, base, s, claimed)
+        people = hh * int(conf["household_size"])
+        out.append(Settlement(key, site, pin, hh, people, {"food": food, "heat": heat}, kind="vacant" if vacant else "village"))
+    return out
+
+
+def lay_out(L: Land, conf: dict, base: dict, settlements: list) -> list:
+    """Each settlement's land, sized to its people, and its parcels, in order (pinned first)."""
+    claimed = np.zeros(L.g.shape, dtype=bool)
+    for s in settlements:
+        land = allocate_vacant(L, conf, s, claimed) if s.kind == "vacant" else allocate(L, conf, base, s, claimed)
         for rc in land:
             claimed[rc] = True
         s.parcels = parcels(L, conf, s, land)
-        out.append(s)
-    return out
+    return settlements

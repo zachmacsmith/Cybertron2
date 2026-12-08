@@ -330,7 +330,7 @@ def main():
             print(seed, "refused:", report.get("refused"), json.dumps(report["checks"].get("capacity", {}).get("detail"))[:200], flush=True)
             log.add(s, seed, "refused", reason={"checks": report.get("refused")}, measures=measures)
             continue
-        print(seed, "made: people", len(world["agents"]), json.dumps(report["checks"].get("capacity, people as generated", {}).get("detail")),
+        print(seed, "made: people", len(world["agents"]), json.dumps(report["checks"].get("capacity", {}).get("detail")),
               flush=True)
         os.makedirs(out, exist_ok=True)
         att = log.add(s, seed, "kept", measures=measures)

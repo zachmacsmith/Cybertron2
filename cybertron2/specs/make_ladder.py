@@ -122,11 +122,11 @@ def main():
         with open(os.path.join(OUT, f"{tag}.yaml"), "w") as f:
             f.write(f"# Generated from {tag}_gen.yaml (python cybertron2/specs/make_ladder.py): do not edit by hand.\n")
             yaml.safe_dump(world, f, sort_keys=False, width=140)
-        cap = report["checks"]["capacity, people as generated"]["detail"]
+        cap = report["checks"]["capacity"]["detail"]
         rows.append((tag, rung, b, {"people": len(world["agents"]), "models": sorted(
             {m: sum(1 for a in world["agents"].values() if a.get("model") == m) for m in {a.get("model") for a in world["agents"].values()}}.items(),
             key=lambda kv: str(kv[0])), "food_share": s["generate"]["places"][SHORT].get("food_share"),
-            "capacity": {k: v["share"] for k, v in cap.items()},
+            "capacity": dict(cap),
             "warnings": [k for k, v in c.items() if not v["ok"]], "refused": EC.refused(c)}))
     # the transport arm (Zach, 2 Nov): the top rung's land, with the copper village keeping its oxen. The same food short, carried
     # by pack ox: if it holds where the rung on foot fails, transport is the lever; if both fail, it is coordination
