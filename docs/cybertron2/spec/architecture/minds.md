@@ -3,7 +3,8 @@
 ## Summary
 
 Agent-facing code sees only where the person is and what they know. A person's interface is rendered from registered data, never
-left to their memory. Standing rules are written in a stated grammar. Every world runs on the core prompt.
+left to their memory. Standing rules are written in a stated grammar. The old prompt and the old learning path are removed
+(DA-10). These rules are grouped here by the proposed parts, which are not decided (QA-1).
 
 ## Decided
 
@@ -22,8 +23,8 @@ left to their memory. Standing rules are written in a stated grammar. Every worl
 - **Standing rules use a grammar the prompt gives in full:** each kind and its fields (rule, goods, to / from / in, qty, by,
   when, unless, words). The engine reads the fields, not the words. 'words' is the person's own sentence, kept and shown beside
   the engine's reading. A rule missing a field is refused, saying which field and its form (D2-337).
-- **There is one prompt path:** the core prompt, learning as one record, and skills. The old prompt and the old learning path are
-  removed (DA-10).
+- **The peoples world w4 and the multi-model runs world move to the core prompt,** learning as one record, and skills; the old
+  prompt and the old learning path are then removed (DA-10).
 
 ## Open
 

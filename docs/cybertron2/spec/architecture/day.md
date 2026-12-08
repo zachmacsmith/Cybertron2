@@ -2,9 +2,9 @@
 
 ## Summary
 
-A day's plan is an order of acts with optional anchors. Sleep is a quantity; open-ended acts take a chosen duration; effort is
-set per act by intensity class. How the day is laid out as a timeline is open. The round itself is in spec/core/round.md (owner
-37.4).
+A day's plan is an order of acts with optional anchors. Sleep is a quantity; open-ended acts take a chosen duration; effort is set
+per act by intensity class. How the day is laid out as a timeline is open. The round itself is in spec/core/round.md (owner 37.4).
+These rules are grouped here by the proposed parts, which are not decided (QA-1).
 
 ## Decided
 

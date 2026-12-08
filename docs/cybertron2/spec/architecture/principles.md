@@ -11,6 +11,7 @@ system may own what truly belongs to it. A new mechanism replaces the old one; i
 - D2-354 (written in spec/process/how_we_work.md): the architecture is a healthy balance, not a strict one.
 - DR-1 (written in spec/process/how_we_work.md): substitute, don't layer; no default byte-identity with legacy code.
 - D4-24 (written in spec/core/architecture.md): the world grows by data, and agents explore and learn it.
+- DA-12 (written in spec/process/how_we_work.md): the overhaul's code reaches main one step at a time.
 - DA-8: the overhaul's build starts with phase 0, the safety net; cutting code is a stated aim, not a line-count target.
 
 ## Mechanics

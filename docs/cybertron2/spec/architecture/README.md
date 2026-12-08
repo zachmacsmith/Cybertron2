@@ -16,6 +16,9 @@ Only Zach's decisions are written here, as current rules. The design that is sti
 | [satellites.md](satellites.md) | the systems around the engine and how they meet it | architecture_satellites.md | **written** in part |
 | [checks.md](checks.md) | the checks that hold the architecture, and where they run | the critic's enforcement_redesign.md | **written** in part |
 
+The files follow the proposed parts (kernel, world rules, society, minds, the day, the run harness). That split is not decided
+(QA-1); the files only group decided rules where the proposal would put them.
+
 Levels of behaviour and recipes (architecture_levels.md, WA-5) have no file: nothing is decided there but DA-6, written in
 society.md.
 

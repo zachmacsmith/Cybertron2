@@ -3,7 +3,8 @@
 ## Summary
 
 The kernel holds the world's state by place, the one chokepoint every change passes, and the views that agent-facing code reads.
-Its decided rules are in spec/core/architecture.md (owner 37.4); this file points to them and lists what is open.
+Its decided rules are in spec/core/architecture.md (owner 37.4); this file points to them and lists what is open. These rules are
+grouped here by the proposed parts, which are not decided (QA-1).
 
 ## Decided
 

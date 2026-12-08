@@ -3,7 +3,8 @@
 ## Summary
 
 People enforce; the engine does not enforce an institution's rules. Institutions and laws grow out of households. No abstracted
-societies run elsewhere in a world. Where the line falls for what else the engine may know of a society is open.
+societies run elsewhere in a world. Where the line falls for what else the engine may know of a society is open. These rules are
+grouped here by the proposed parts, which are not decided (QA-1).
 
 ## Decided
 

@@ -2,8 +2,9 @@
 
 ## Summary
 
-The world rules are what the world does: acts, techniques, processes and the shared mechanisms they run on. Every act and technique
-is a registered row with its descriptions. A rule another system needs is a function both call.
+The world rules are what the world does: acts, techniques, processes and the shared mechanisms they run on. Every act and
+technique is a registered row with its descriptions. A rule another system needs is a function both call. These rules are grouped
+here by the proposed parts, which are not decided (QA-1).
 
 ## Decided
 
