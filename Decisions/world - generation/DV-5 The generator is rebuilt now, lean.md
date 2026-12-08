@@ -29,3 +29,4 @@ conversation (8 Dec: "8 Dec: 'It doesn't matter that much if the worlds are byte
 - [[Generating a landscape|Generating a landscape]]
 - [[07 The build plan (short)|07: The build plan (short)]]
 - [[07 The build plan (the integration of 01 to 06)|07: The build plan (the integration of 01 to 06)]]
+- [[The two people builds, side by side (OV-20, for Q-45 and OV-16)|The two people builds, side by side (OV-20, for Q-45 and OV-16)]]

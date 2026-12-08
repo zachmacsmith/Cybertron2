@@ -37,4 +37,5 @@ conversation (8 Dec: "It doesn't matter that much if the worlds are 'byte-identi
 - [[How the engine is built|How the engine is built]]
 - [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
 - [[07 The build plan (short)|07: The build plan (short)]]
+- [[The two people builds, side by side (OV-20, for Q-45 and OV-16)|The two people builds, side by side (OV-20, for Q-45 and OV-16)]]
 - *and 1 index or audit notes*

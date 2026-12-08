@@ -13,12 +13,12 @@
 - [[O-206 A separate session that only runs the 200-day monoculture arms|A separate session that only runs the 200-day monoculture arms (O-206)]] (open)
 - [[O-205 A salience test of the fixed prompt|A salience test of the fixed prompt (O-205)]] (open)
 - [[O-203 A pre-generation check in the monoculture maker|A pre-generation check in the monoculture maker (O-203)]] (open)
+- [[OV-20 Evaluate the two people builds|Evaluate the two people builds (OV-20)]] (open)
 - [[OV-19 Propose to 37.4 and arch|Propose to 37.4 and arch (OV-19)]] (open)
 - [[OV-18 Write the stage layers as JSON, as planned, not YAML|Write the stage layers as JSON, as planned, not YAML (OV-18)]] (open)
 - [[OV-17 Design the one capacity model to grow with the engine|Design the one capacity model to grow with the engine (OV-17)]] (open)
 - [[OV-16 Cut the people stage to one build|Cut the people stage to one build (OV-16)]] (open)
 - [[OV-15 Build richness with A4|Build richness with A4 (OV-15)]] (open)
-- [[OV-11 Add a cut step to the lean rebuild's plan|Add a cut step to the lean rebuild's plan (OV-11)]] (open)
 - [[OV-10 Fix the generator's cross-process nondeterminism found 8 Dec|Fix the generator's cross-process nondeterminism found 8 Dec (OV-10)]] (open)
 - [[OV-9 records tool|records tool (OV-9)]] (open)
 - [[OV-8 c2viz draw a generated world's river on its own cells and drop…|c2viz: draw a generated world's river on its own cells and drop… (OV-8)]] (open)
@@ -28,7 +28,7 @@
 - [[OA-2 Build the economy atlas as a reader|Build the economy atlas as a reader (OA-2)]] (open)
 - [[O-1 A first wiki generated from the spec as it stands, as a private page…|A first wiki generated from the spec as it stands, as a private page… (O-1)]] (open)
 
-## Closed (34)
+## Closed (35)
 - [[O-221 Rerun the Opus-heads arms on the code their worlds' 5.5 arms ran on|Rerun the Opus-heads arms on the code their worlds' 5.5 arms ran on (O-221)]]
 - [[O-220 Run all-Haiku 5.5 controls of Fallowmere|Run all-Haiku 5.5 controls of Fallowmere (O-220)]]
 - [[O-218 Publish the finished runs not yet on Hugging Face|Publish the finished runs not yet on Hugging Face (O-218)]]
@@ -42,6 +42,7 @@
 - [[OV-14 Split the built world into one layer file per stage|Split the built world into one layer file per stage (OV-14)]]
 - [[OV-13 Rebuild the society half of the generator from the ground up|Rebuild the society half of the generator from the ground up (OV-13)]]
 - [[OV-12 Open a records-only pull request from claudeeloquent-cori-2382wu to…|Open a records-only pull request from claude/eloquent-cori-2382wu to… (OV-12)]]
+- [[OV-11 Add a cut step to the lean rebuild's plan|Add a cut step to the lean rebuild's plan (OV-11)]]
 - [[OA-10 One behaviour-fix PR for leftovers 13, 14, 15 and 18|One behaviour-fix PR for leftovers 13, 14, 15 and 18 (OA-10)]]
 - [[OA-9 Two further cuts for Zach's yes|Two further cuts for Zach's yes (OA-9)]]
 - [[OA-8 Write the architecture itself as spec records in specarchitecture|Write the architecture itself as spec records in spec/architecture/ (OA-8)]]

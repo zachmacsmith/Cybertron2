@@ -46,4 +46,5 @@ done 8 Dec: merged to main 8 Dec (33fd9d1c) at Zach's word, opt-in; built: the f
 - [[OV-1 Test the backward people build on the environmental calibration set|Test the backward people build on the environmental calibration set (OV-1)]]
 - [[Proposal world generation as one history, with pins met in the loop|Proposal: world generation as one history, with pins met in the loop]]
 - [[05 The society the stages holdings, people, and livelihoods with…|05: The society: the stages holdings, people, and livelihoods with…]]
+- [[07 The build plan (short)|07: The build plan (short)]]
 - [[03 failures that trace, or may trace, to how a world is stored…|03: failures that trace, or may trace, to how a world is stored…]]

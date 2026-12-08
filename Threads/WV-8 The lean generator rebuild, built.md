@@ -31,7 +31,7 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - under it: [[DV-11 A4 is the capacity interface only|A4 is the capacity interface only (DV-11)]] (live)
 - under it: [[LV-1 Generator caching|Generator caching (LV-1)]] (open)
 - under it: [[LV-2 A lake or river village draws no fisher|A lake or river village draws no fisher (LV-2)]] (open)
-- under it: [[OV-11 Add a cut step to the lean rebuild's plan|Add a cut step to the lean rebuild's plan (OV-11)]] (open)
+- under it: [[OV-11 Add a cut step to the lean rebuild's plan|Add a cut step to the lean rebuild's plan (OV-11)]] (closed)
 - under it: [[OV-12 Open a records-only pull request from claudeeloquent-cori-2382wu to…|Open a records-only pull request from claude/eloquent-cori-2382wu to… (OV-12)]] (closed)
 - under it: [[OV-13 Rebuild the society half of the generator from the ground up|Rebuild the society half of the generator from the ground up (OV-13)]] (closed)
 - under it: [[OV-14 Split the built world into one layer file per stage|Split the built world into one layer file per stage (OV-14)]] (closed)
@@ -40,6 +40,7 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - under it: [[OV-17 Design the one capacity model to grow with the engine|Design the one capacity model to grow with the engine (OV-17)]] (open)
 - under it: [[OV-18 Write the stage layers as JSON, as planned, not YAML|Write the stage layers as JSON, as planned, not YAML (OV-18)]] (open)
 - under it: [[OV-19 Propose to 37.4 and arch|Propose to 37.4 and arch (OV-19)]] (open)
+- under it: [[OV-20 Evaluate the two people builds|Evaluate the two people builds (OV-20)]] (open)
 - under it: [[QV-14 Whether a generated world whose households fail the run gate is…|Whether a generated world whose households fail the run gate is… (QV-14)]] (open)
 - under it: [[QV-15 Whether every farming household keeps a cow or two on the common, or…|Whether every farming household keeps a cow or two on the common, or… (QV-15)]] (open)
 
@@ -65,6 +66,7 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - [[OV-17 Design the one capacity model to grow with the engine|Design the one capacity model to grow with the engine (OV-17)]]
 - [[OV-18 Write the stage layers as JSON, as planned, not YAML|Write the stage layers as JSON, as planned, not YAML (OV-18)]]
 - [[OV-19 Propose to 37.4 and arch|Propose to 37.4 and arch (OV-19)]]
+- [[OV-20 Evaluate the two people builds|Evaluate the two people builds (OV-20)]]
 - [[Proposal a world as a built artefact what a world is, how it is…|Proposal: a world as a built artefact: what a world is, how it is…]]
 - [[The world record's shape and its version|The world record's shape and its version]]
 - [[07 The build plan (short)|07: The build plan (short)]]

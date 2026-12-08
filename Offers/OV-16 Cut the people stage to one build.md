@@ -18,4 +18,6 @@ Offered 8 Dec after Zach: 'I thought the whole point of what you are doing right
 
 
 ## Mentioned by
+- [[OV-20 Evaluate the two people builds|Evaluate the two people builds (OV-20)]]
 - [[07 The build plan (short)|07: The build plan (short)]]
+- [[The two people builds, side by side (OV-20, for Q-45 and OV-16)|The two people builds, side by side (OV-20, for Q-45 and OV-16)]]

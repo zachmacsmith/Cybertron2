@@ -34,6 +34,7 @@ updated: "2026-11-22"
 - [[L-108 Calibrating the backward people build|Calibrating the backward people build (L-108)]]
 - [[O-4 Bridge the backward family-tree build into world generation as an…|Bridge the backward family-tree build into world generation as an… (O-4)]]
 - [[OV-16 Cut the people stage to one build|Cut the people stage to one build (OV-16)]]
+- [[OV-20 Evaluate the two people builds|Evaluate the two people builds (OV-20)]]
 - [[Proposal world generation as one history, with pins met in the loop|Proposal: world generation as one history, with pins met in the loop]]
 - [[Proposal a world as a built artefact what a world is, how it is…|Proposal: a world as a built artefact: what a world is, how it is…]]
 - [[17 The household's own work, care and kinship (16 Nov 2026)|17: The household's own work, care and kinship (16 Nov 2026)]]
@@ -45,5 +46,6 @@ updated: "2026-11-22"
 - [[06 The ecology stage at day 0, and the engine's side load as a…|06: The ecology stage at day 0, and the engine's side: load as a…]]
 - [[07 The build plan (short)|07: The build plan (short)]]
 - [[07 The build plan (the integration of 01 to 06)|07: The build plan (the integration of 01 to 06)]]
+- [[The two people builds, side by side (OV-20, for Q-45 and OV-16)|The two people builds, side by side (OV-20, for Q-45 and OV-16)]]
 - [[03 failures that trace, or may trace, to how a world is stored…|03: failures that trace, or may trace, to how a world is stored…]]
 - *and 6 index or audit notes*
