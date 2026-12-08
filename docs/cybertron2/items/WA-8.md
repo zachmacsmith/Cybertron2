@@ -7,7 +7,7 @@ state: active
 created: "2026-12-08"
 seq: 135
 parent: ["WA-7"]
-next: "Superseded in part: the bot runs and prompt comparison are builder's (WB-2, tools/arch_checks.py behaviour, against the merge base); arch's stored references (claude/phase0-reference-runs, claude/phase0-prompt-snapshots) are withdrawn, not merged. Passed to builder on the board: the worlds Zach named (World 0b, m1, m5, peoples w4, runs_models, Eelmouth) and the schema comparison. Left for arch: phase 1.1, the legacy paths listed against those worlds."
+next: 1.1 done (docs/review/41_architecture/legacy_paths.md). 1.2, removing the first prototype (1,726 lines), built on a branch, not merged (QA-30). Then 1.3 the book's old rule kinds; 1.4 the old prompt after QA-31.
 branch: claude/phase0-reference-runs
 notes: started
 started: 8 Dec
