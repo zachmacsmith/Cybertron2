@@ -35,6 +35,7 @@ import json
 import re
 
 from cybertron2.engine.data import SELF_NAMES
+from cybertron2.engine.world import and_list
 
 KINDS = ("set", "keep", "first", "share", "do", "drop")
 ROUNDS = 3                                           # cascades: at most three rounds of the household's rules a day
@@ -490,7 +491,7 @@ def cond_words(c) -> str:
     if "state" in c:
         return {"done": f"a lot is done in {c['in']}", "in process": f"anything is smoking in {c['in']}",
                 "fire out": f"the fire in {c['in']} died last night"}[c["state"]]
-    g = _and(c["goods"]) if isinstance(c.get("goods"), (list, tuple)) else c.get("goods")
+    g = and_list(c["goods"]) if isinstance(c.get("goods"), (list, tuple)) else c.get("goods")
     where = f" in {c['in']}" if c.get("in") else ""
     if "under" in c:
         return f"{g}{where} is under {c['under']:g}"
@@ -502,7 +503,7 @@ def cond_words(c) -> str:
         return f"{c.get('in') or g} has room"
     if "arrives" in c:
         a = c["arrives"]
-        return f"{_and(a) if isinstance(a, (list, tuple)) else a} comes in"
+        return f"{and_list(a) if isinstance(a, (list, tuple)) else a} comes in"
     if "season" in c:
         return f"in {c['season']}"
     if "seen" in c:
@@ -839,10 +840,10 @@ def reading(w, r) -> str:
     """The engine's reading of a rule (u6 §9)."""
     k = r.get("rule")
     g = r.get("goods")
-    g = _and(g) if isinstance(g, (list, tuple)) else (g or "")
+    g = and_list(g) if isinstance(g, (list, tuple)) else (g or "")
     tail = (f", when {cond_words(r.get('when'))}" if r.get("when") else "") + (f", unless {cond_words(r.get('unless'))}" if r.get("unless") else "")
     if k == "set":
-        parts = [f"{_and(r[f])}" for f in ("people", "goods", "places") if r.get(f)]
+        parts = [f"{and_list(r[f])}" for f in ("people", "goods", "places") if r.get(f)]
         return f"the set \"{r['name']}\": " + "; ".join(parts)
     if k == "keep":
         x = []
@@ -857,7 +858,7 @@ def reading(w, r) -> str:
     if k == "share":
         x = []
         if r.get("order"):
-            x.append(f"when food is short, {_and(r['order'])} are fed first, in that order")
+            x.append(f"when food is short, {and_list(r['order'])} are fed first, in that order")
         if r.get("qty") not in (None, ""):
             q = r["qty"]
             x.append(f"{r.get('who') or 'everyone'} eat{'s' if r.get('who') and _one(r['who']) else ''} "
@@ -870,11 +871,6 @@ def reading(w, r) -> str:
         who = r.get("who") or ("you" if r.get("for") == "me" else "whoever has time")
         return f"{who}: " + "; else ".join(_act_words(a) for a in acts) + (tail if tail else ", with units left over")
     return str(k)
-
-
-def _and(xs) -> str:
-    xs = [str(x) for x in xs]
-    return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1] if xs else ""
 
 
 def _act_words(x) -> str:

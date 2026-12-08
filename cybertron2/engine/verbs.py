@@ -16,6 +16,7 @@ from cybertron2.engine import process as PROC
 from cybertron2.engine.data import CAPITAL
 from cybertron2.engine.data import LIFE as _LIFE
 from cybertron2.engine.data import SELF_NAMES
+from cybertron2.engine.world import and_list
 
 # The registry (cybertron 1's action_registry): arguments, cost (units, a physics path, or "craft"), the line in the manual, and
 # `when` (only in a world with roads). The prompt's verb list and the reply schema are generated from it.
@@ -1465,7 +1466,7 @@ def _monument(here, mind, a, party, pid, what):
             from cybertron2.wild import gear as GR                            # (W-111: Fallowmere's "second weir" was refused unexplained)
             full = len(WL.sections(have)) - 1 >= GR.most_added()
             raise Refused(f"there is a weir across {par['name']} already" + (
-                f": to add to it, build {_and_or(sorted(set(WEIR_PART_WORDS.values())))} at it" if not full else
+                f": to add to it, build {and_list(sorted(set(WEIR_PART_WORDS.values())), 'or')} at it" if not full else
                 f"; it has all its sections, but you can build {WEIR_PART_WORDS['footing']} or {WEIR_PART_WORDS['upgrade']} at it"))
         for x in PT._names(a.get("with")):
             n_ = here.person(x)                                            # a living person here (at the node)
@@ -1634,11 +1635,6 @@ def build_reads(what) -> bool:
 
 WEIR_PART_WORDS = {"timber": "a timber section", "wattle": "a wattle section", "footing": "a stone footing",
                    "upgrade": "a section rebuilt in timber"}
-
-
-def _and_or(xs) -> str:
-    xs = list(xs)
-    return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " or " + xs[-1]
 
 
 def _weir_part(here, mind, a, party, part):

@@ -100,7 +100,7 @@ def livelihood_line(person) -> str:
 def system_prompt(here, mind) -> str:
     """The core system prompt (u9 §2.1): who you are and your living; the place; your people; how life goes; the rules; what you can
     do (the shapes, crafts under them); other places as you know them; the reply."""
-    from cybertron2.engine import prompt as PR, shapes as SH
+    from cybertron2.engine import iface as IF, prompt as PR
     a = mind.person
     stage = {"youth": "a youth, not yet grown", "adult": "a grown adult", "elder": "an elder"}.get(a["stage"], a["stage"])
     home = next((nid for nid, x in mind.places().items() if x["days"] == 0), here.node)
@@ -116,7 +116,7 @@ def system_prompt(here, mind) -> str:
     rb = [GRAMMAR if x == BK.GRAMMAR else x for x in rb]
     lines += [""] + rb
     first = tuple(a.get("crafts_first") or ())
-    lines += [""] + SH.lines(here, mind, first)
+    lines += [""] + IF.lines(here, mind, first)
     if len(mind.places()) > 1:
         lines += ["", "Other places, as you know them:"] + PR._map_lines(mind)
     lines += ["", reply_text(here, mind, first)]

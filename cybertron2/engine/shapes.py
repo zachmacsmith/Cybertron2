@@ -468,12 +468,6 @@ def crafts_by_shape(here, mind, first=()) -> dict:
     return out
 
 
-def lines(here, mind, first=()) -> list:
-    """The "What you can do" section: the registry's renderer (iface.lines; W-109, D2-350 to D2-352)."""
-    from cybertron2.engine import iface as IF
-    return IF.lines(here, mind, first)
-
-
 def _containers(here) -> bool:
     """Whether one's household holds a processing container here (a smokehouse's racks): tend keeps its fire (B41)."""
     from cybertron2.engine.data import FITTINGS
