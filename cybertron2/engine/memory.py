@@ -133,7 +133,7 @@ def keep(w, name, text, span) -> dict:
 # adding a place; at coming of age the childhood lines and one place more, then places open over adult life by the schedule.
 # Customs are such lines, seeded to those alive when a world starts (perceive.seed_knowledge); a world may fix lines.
 KEPT = {"words": 25, "childhood": 4, "most": None, "per_lifespan": 5, "schedule": "evenly", "every": None, "refill": "now"}
-KEPT_ASK = ("Kept for good: what you want to remember for good, a sentence each (at most {words} words), kept word for word "
+KEPT_ASK = ("Your long-term memories: what you want to remember for good, a sentence each (at most {words} words), kept word for word "
             "whatever you rewrite. When your places are full, you can forget one to keep something that matters more. "
             '("keep": [new lines]; "drop": [the numbers of lines to forget]; {refill}.)')
 
@@ -215,7 +215,7 @@ def kept_request(w, name) -> str:
     n = places(w, name)
     rows = [f"{i + 1}. " + (k["lines"][i]["text"] + (" (fixed)" if k["lines"][i].get("fixed") else "") if i < len(k["lines"]) else "(empty)")
             for i in range(n)]
-    L = [f"## Kept for good ({len(k['lines'])} of {n} place{'s' if n != 1 else ''})"] + rows
+    L = [f"## Your long-term memories ({len(k['lines'])} of {n} place{'s' if n != 1 else ''})"] + rows
     if k["shown"] is not None and n > int(k["shown"]):
         L.append("A new place has opened since last time." if n - int(k["shown"]) == 1 else f"{n - int(k['shown'])} new places have opened since last time.")
     if k.get("refused"):
