@@ -4,10 +4,10 @@ import json
 
 import pytest
 
-from cybertron2.engine import journal as JN, run as R
+from cybertron2.engine import journal as JN, run as R, scheduler as SC
 
 SPEC = "cybertron2/specs/valley_s5.yaml"
-STEPS = ("dawn", "decide", "talk.0", "work", "evening", "settle", "night", "memory")
+STEPS = SC.STEPS                                                             # the journal's steps, from the scheduler (DA-16)
 
 
 @pytest.fixture(scope="module")
