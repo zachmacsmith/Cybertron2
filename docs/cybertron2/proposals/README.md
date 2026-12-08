@@ -474,3 +474,4 @@ Newest first. Ideas decided or rejected in conversation before 23 Oct are backfi
 | 7 Dec | people enforce: no institution's rule makes the engine refuse an act | accepted in part: DA-5 | [architecture_overhaul.md](architecture_overhaul.md) |
 | 8 Dec | no abstracted societies run elsewhere in a world, for now | accepted in part: DA-6 | [architecture_overhaul.md](architecture_overhaul.md) |
 | 8 Dec | within a day: plans as an order with anchors, sleep as a quantity, chosen durations, effort by intensity class | accepted in part: DA-7 | [time_of_day.md](time_of_day.md) |
+| 8 Dec | the backward family-tree build as an opt-in people stage of world generation (the bridge) | retrospective, accepted: DV-2, DV-3; merged as WV-2 | [generation_redesign.md](generation_redesign.md) §6 |

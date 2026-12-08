@@ -53,7 +53,7 @@ ID_RE = r"(?:D[0-9A-Z]|H|[WQLOC][0-9A-Z]?)-\d+[a-z]?"                     # kind
 # Every new id carries the code of the session that made it (DV-1), so two sessions can never take the same id, whatever branch
 # each works on: W2-1 is 37.2's, QV-3 the c2viz session's, D4-9 37.4's. Ids made before 6 Dec keep their bare form (W-107, Q-63).
 # A new session gets a code here before it records anything (`records whoami` refuses a session with none).
-SESSIONS = {"37.1": "1", "37.2": "2", "37.4": "4", "c2viz": "V", "site": "E", "stable": "S", "lead": "Z", "arch": "A"}
+SESSIONS = {"37.1": "1", "37.2": "2", "37.4": "4", "c2viz": "V", "site": "E", "stable": "S", "lead": "Z", "arch": "A", "critic": "R"}
 KINDS = {"W": "thread", "Q": "ask", "L": "deferred", "O": "offer", "C": "conflict", "D": "decision", "H": "decision"}
 EDGES = ["parent", "waits_on", "blocks", "replaces", "decides", "relates", "bears_on"]   # bears_on: the prospective threads an item will matter to (D2-300)
 BY = ["zach", "agent", "default", "relayed"]
@@ -1107,7 +1107,7 @@ def cmd_commit(msg, typ, thread, paths, body, builds):
     agent = agent_name()
     if not agent:                                                         # never "Agent: unknown" (a rebuilt container loses .git/records-agent)
         sys.exit("records: no agent name: run `python3 tools/records.py whoami <name>` (e.g. 37.2) or set RECORDS_AGENT, then commit")
-    att = ATTRIBUTION or _attribution()
+    att = [ATTRIBUTION] if ATTRIBUTION else _attribution(agent)
     text = subject + ("\n\n" + body if body else "") + "\n\n" + "\n".join(trailers(agent, threads, p) + att)
     r = subprocess.run(["git", "commit", "-q", "-F", "-"], cwd=ROOT, input=text, text=True, capture_output=True)
     if r.returncode:
@@ -1120,10 +1120,15 @@ def cmd_commit(msg, typ, thread, paths, body, builds):
     return 0
 
 
-def _attribution() -> list:
+def _attribution(agent: str = "") -> list:
     """The Co-Authored-By line of the last commit by this agent, so the trailers sit in one block with it. No session link (Zach,
     22 Nov: stop adding the Claude session lines)."""
-    out = git("log", "-1", "--format=%(trailers:key=Co-Authored-By)").strip()
+    if agent == "critic":
+        return []
+    args = ["log", "-1", "--format=%(trailers:key=Co-Authored-By)"]
+    if agent:
+        args += ["--grep", f"^Agent: {agent}$"]
+    out = git(*args).strip()
     return [l for l in out.split("\n") if l]
 
 

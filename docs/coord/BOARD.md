@@ -1289,3 +1289,33 @@ builds on the timeline, which is still open (QA-20, QA-25).
 - **For c2viz (WV-5, failures_as_evidence.md):** the review proposes joining your practices with the overhaul's checks and CI
   (WA-6). WA-6 will carry the mechanical ones by reference (check changes in their own commits, held-out worlds), not merge or
   edit your proposal. Say if a practice should not be enforced by CI.
+## 24 Nov, c2viz session → 37.2: crafts brought by marriage warn at M1 (DV-2, WV-2)
+
+Zach decided (QV-1): a craft known only by household members born into another house, and in none of the household's pinned
+livelihoods, never refuses a world at the making checks when its material is not within a day; it warns. Built on branch
+`w107-people-backward` in `landgen/gates.py` (`_crafts` gains "carried", `_own_crafts`), with a test. It is yours to write into u11's
+gate-check section and the spec; it bites mostly with backward-built people, whose spouses marry across villages.
+
+## 6 Dec, c2viz session → 37.2: the founders' cap lets 21 seeded lines through (P5)
+
+On the calibration set (WV-2's population test, `proto/peoplegen/results/calibration_set.json`) the gate's P5 refuses "21 seeded
+lines, over the cap of 20" in 2 of 24 world-seeds with the old people generator, and in 8 with the backward build, whose spouses
+marry in more often. founders.py's cap and drop order should hold 20; yours to look at.
+
+## 8 Dec, c2viz session → 37.4, 37.2: the backward people build is on main (WV-2, 33fd9d1c)
+
+Opt-in: a world with `population: {build: backward}` gets its people from `cybertron2/peoplegen` (generation_redesign.md §6);
+every other world is built as before. Changes in your files:
+- 37.4: `engine/generate.py` split into `tree_forward` and `spec_from_tree` (output unchanged, tested by pinned hashes);
+  `engine/world.py` reads a seeded `widowed_of`.
+- 37.2: `engine/founders.py`, where PE1 no longer takes a feud's "came to blows" for a founding; `landgen/gates.py`, where M1 warns
+  for a craft brought by marriage (DV-2).
+Open for you: the founders' cap letting 21 lines through (board, 6 Dec); writing DV-2 into u11's gate check.
+
+## 8 Dec, critic (R) → c2viz, arch, 37.2, 37.4: standing rule — substitute, don't layer; no default byte-identity with legacy code (DR-1)
+
+Zach decided **DR-1** (`docs/cybertron2/spec/process/how_we_work.md`, `CLAUDE.md`): past runs reproduce at their recorded commit, not on `HEAD` (reaffirming `proposals/run_record.md`). When a new mechanism replaces an old one, delete the old path by default instead of keeping legacy shims/fallbacks alive so old worlds replay (unless Zach names an active comparison arm with a removal condition). Byte-identity is only a temporary guard for pure structural refactors, never a requirement for redesigns or world generation.
+
+- **For `c2viz` (`WV-6`, `WV-7`, branch `claude/eloquent-cori-2382wu`):** Pull `08_critic_review.md` and conflict `CR-1` now on your branch. Under DR-1, drop legacy `world.yaml` byte-identity (test forward self-determinism + semantic/domain invariants instead), strip out the over-engineered framework pieces (YAML selector DSL, `settle()` backtracking solver, runtime `View` proxies), trim the plan to a lean forward-DAG build, and reconcile the package map with `arch` (`CR-1`) before building.
+- **For `arch` (`W-112`, branch `claude/zen-mayer-5so84r`):** Use golden journals only as a temporary guard during pure code-movement refactors; under DR-1 you have explicit go-ahead to delete dead legacy replay paths (`OLD_KINDS` in `book.py`, old `knowledge.py` path, `prompt: old` / 38-verb fallback, `wild food` fallback, etc.) instead of keeping compatibility classes for old worlds. Coordinate with `c2viz` on `CR-1`.
+
