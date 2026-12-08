@@ -14,7 +14,7 @@ stores) are versioned with the memory and knowledge code, not here; `today` is t
 import hashlib
 import json
 
-WORLD_SCHEMA = 15
+WORLD_SCHEMA = 16
 
 TOP = ["acts", "agreements", "books", "buildings", "claims", "containers", "day", "events", "fuse_calls", "herds", "institutions", "know", "left", "life", "log", "mind", "nodes", "offers", "parcels", "people", "roads", "seq", "tag_seq", "today", "traces", "waters", "wild", "world_schema"]
 
@@ -41,7 +41,7 @@ def fingerprint() -> str:
     return hashlib.sha256(text.encode()).hexdigest()[:16]
 
 
-FINGERPRINTS = {1: "e1d55a118a64e158", 2: "a421982d8386594d", 3: "c601af88f077aa24", 4: "b08305180595888d", 5: "9c6e6d410f57a40c", 6: "6597e0afc9349ad3", 7: "7fefb87aabce2038", 8: "aba44cca82e7403d", 9: "bf685e5d5b3959ea", 10: "04526b5802ec003f", 11: "e6cef8cc799bf08e", 12: "0b3aabf5c07811fc", 13: "c4765748a2239f23", 14: "28089d8ec7a1cbf0", 15: "ff7414a7d71df0ee"}                                                    # the declared shape of each version
+FINGERPRINTS = {1: "e1d55a118a64e158", 2: "a421982d8386594d", 3: "c601af88f077aa24", 4: "b08305180595888d", 5: "9c6e6d410f57a40c", 6: "6597e0afc9349ad3", 7: "7fefb87aabce2038", 8: "aba44cca82e7403d", 9: "bf685e5d5b3959ea", 10: "04526b5802ec003f", 11: "e6cef8cc799bf08e", 12: "0b3aabf5c07811fc", 13: "c4765748a2239f23", 14: "28089d8ec7a1cbf0", 15: "ff7414a7d71df0ee", 16: "acfc05843f0c4312"}                                                    # the declared shape of each version
 
 
 def unknown(s) -> list:
