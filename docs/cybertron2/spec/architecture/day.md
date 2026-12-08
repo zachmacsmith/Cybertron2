@@ -10,6 +10,7 @@ These rules are grouped here by the proposed parts, which are not decided (QA-1)
 
 - DA-7: within a day, a plan is an order of acts with optional anchors; sleep is a quantity; open-ended acts take a chosen
   duration; effort is set per act by intensity class.
+- DA-16: Time within the day runs on a more general scheduler with clear borders, so it can be switched if needed: acts and events are placed at times within the day, and the day's existing steps (waking in the morning, the night's parts) move into it as scheduled events
 
 ## Mechanics
 
@@ -18,12 +19,14 @@ These rules are grouped here by the proposed parts, which are not decided (QA-1)
 - **Open-ended acts take a chosen duration:** guard, watch, wait, herd, tend, meet, forage (DA-7).
 - **Effort is set per act by intensity class** (rest, light, moderate, heavy), not per unit, so food and tiredness follow effort
   (DA-7).
+- **Time within the day runs on a scheduler** that places acts and events at times within the day. The day's existing steps
+  (waking in the morning, the night's parts) are scheduled events in it. Its borders are clear, so it can be replaced (DA-16).
 
 ## Open
 
-- Whether time within a day goes into the target as a seam: the day a timeline with named parts (QA-20).
+- Whether every act and event carries its time within the day (QA-20); the scheduler itself is decided (DA-16).
 - Whether the timeline is always on in one engine (QA-25).
 - Whether new code reads the season and daylight through a per-place query (QA-21).
 - Whether reacting within the day is the third use of the time seam (QA-22), designed as the fuse registry made general (QA-23).
 
-*Current as of 8 Dec 2026: DA-7.*
+*Current as of 8 Dec 2026: DA-7, DA-16.*

@@ -126,6 +126,7 @@ spec/world/holding.md, spec/institutions/ (37.4's); spec/economy/agreements.md (
 
 ## History
 
+- 8 Dec 2026: accepted in part: DA-17 (Society is separate from physics: D4-34's 'households, claims, hosting, offers a).
 - **7 Dec 2026:** explored as target.md §18 (the split), §18b (the layer in the engine), §18c (what a law may decide, against
   Cybertron 1), §18d (what the engine may know), §18e (media a growing society needs). DA-5 decided ("People enforce."). Asks QA-10,
   QA-15 (closed by DA-5), QA-16 to QA-18; LA-1 deferred; CA-1 raised.
