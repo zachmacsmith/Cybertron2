@@ -39,6 +39,7 @@ started
 - under it: [[QA-55 Whether code comparing a row's own name to a literal is caught by a…|Whether code comparing a row's own name to a literal is caught by a… (QA-55)]] (closed)
 - under it: [[WA-8 Building phase 0 of the overhaul's build plan|Building phase 0 of the overhaul's build plan (WA-8)]] (active)
 - under it: [[WA-10 A person's needs as a registry|A person's needs as a registry (WA-10)]] (active)
+- under it: [[WA-11 Building wave 1 of the overhaul's build plan|Building wave 1 of the overhaul's build plan (WA-11)]] (queued)
 
 
 ## Mentioned by
@@ -53,6 +54,7 @@ started
 - [[QA-55 Whether code comparing a row's own name to a literal is caught by a…|Whether code comparing a row's own name to a literal is caught by a… (QA-55)]]
 - [[WA-8 Building phase 0 of the overhaul's build plan|Building phase 0 of the overhaul's build plan (WA-8)]]
 - [[WA-10 A person's needs as a registry|A person's needs as a registry (WA-10)]]
+- [[WA-11 Building wave 1 of the overhaul's build plan|Building wave 1 of the overhaul's build plan (WA-11)]]
 - [[OA-5 Add cutting code to the build plan as a stated aim, not a line-count…|Add cutting code to the build plan as a stated aim, not a line-count… (OA-5)]]
 - [[OA-7 Revise the overhaul's build plan|Revise the overhaul's build plan (OA-7)]]
 - [[OA-8 Write the architecture itself as spec records in specarchitecture|Write the architecture itself as spec records in spec/architecture/ (OA-8)]]

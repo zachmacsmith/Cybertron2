@@ -9,7 +9,7 @@ updated: "2026-12-08"
 
 *active · arch · touched 8 Dec (today)*
 
-> **Next:** 0.1 merged (pull request 82). 0.2 the checkpoint property up as pull request 84 (holds on the six worlds; leaks found and named: leftovers 24 to 28). Merge on green, then wave 1.1 per-world context
+> **Next:** Wave 0 done: 0.1 the act tour merged (pull request 82); 0.2 the checkpoint property, pull request 84, merging on green. Wave 1 continues as [[WA-11 Building wave 1 of the overhaul's build plan|WA-11]].
 
 ## What it is
 Building phase 0 of the overhaul's build plan: the safety net (0.1 reference bot runs and re-blessing, 0.1b act tour, 0.2 prompt and schema snapshots, 0.3 checkpoint property test, 0.4 CI, 0.5 counters), one short branch and pull request per step ([[DA-4 Code (cybertron2, c2viz, tests, tools, pyproject.toml) lands on…|DA-4]])
