@@ -25,6 +25,7 @@ new
 - [[D4-106 Can apart from works|Can apart from works (D4-106)]]
 - [[D4-107 Processing keeps its food gain, for now|Processing keeps its food gain, for now (D4-107)]]
 - [[W-112 Priority thread b|Priority thread b (W-112)]]
+- [[WA-10 A person's needs as a registry|A person's needs as a registry (WA-10)]]
 - [[L-112 A farming pack|A `farming` pack (L-112)]]
 - [[The run harness, and the experiment as its own layer|The run harness, and the experiment as its own layer]]
 - [[Proposal crops grow by the season; can apart from works; what a…|Proposal: crops grow by the season; "can" apart from "works"; what a…]]
@@ -59,6 +60,5 @@ new
 - [[Survey B making, taking and keeping (W-110, agent B)|Survey B: making, taking and keeping (W-110, agent B)]]
 - [[Survey C people and society against the patterns (W-110)|Survey C: people and society against the patterns (W-110)]]
 - [[02 The statement the one file an author writes to ask for a world|02: The statement: the one file an author writes to ask for a world]]
-- [[03 failures that trace, or may trace, to how a world is stored…|03: failures that trace, or may trace, to how a world is stored…]]
-- … and 3 more
+- … and 4 more
 - *and 3 index or audit notes*

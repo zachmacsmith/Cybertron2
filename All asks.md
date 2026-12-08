@@ -58,6 +58,7 @@
 - [[Q-62 recordexecution.md and resume --from-last|record/execution.md and `resume --from-last` (Q-62)]] (open)
 - [[Q-56 How the weather should follow each place's climate from the generated…|How the weather should follow each place's climate from the generated… (Q-56)]] (open)
 - [[Q-49 Engine bugs found by the package inventory|Engine bugs found by the package inventory (Q-49)]] (open)
+- [[QA-48 What a person's unmet heat does once heat is a need of its own|What a person's unmet heat does once heat is a need of its own (QA-48)]] (open)
 - [[Q-47 Where the economy stops for now|Where the economy stops for now (Q-47)]] (open)
 - [[QA-47 Whether the world's spreading systems|Whether the world's spreading systems (QA-47)]] (open)
 - [[Q-45 The generation redesign|The generation redesign (Q-45)]] (open)
