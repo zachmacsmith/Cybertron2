@@ -146,7 +146,7 @@
   // derived plan (UNIT). Each pixel belongs to the cell whose point (the generator's jittered point) is nearest, its edge broken a
   // little by noise (a presentation choice); a cell that is no parcel's is the wild land between them; rivers run down their own
   // cells. The plan is laid so its site is the place's site, so close up and the region's map are one land at one scale.
-  // LAND_ZOOM (Zach, 7 Dec, Q-115: "I'd do 1.5x"): a generated world's land close up at 1.5 × the scale a unit of size has in a
+  // LAND_ZOOM (Zach, 7 Dec, QV-4: "I'd do 1.5x"): a generated world's land close up at 1.5 × the scale a unit of size has in a
   // derived plan (about 2 m a pixel instead of 3), the buildings, people and trees at their own sprite size, so most buildings fit
   // the ground the engine gives them; rivers keep their width in metres, the ground's marks their size on screen (land.js).
   // The page's `landzoom` overrides it (1 to 3), for comparing
@@ -181,7 +181,7 @@
       flush();
     }
     for (const c of courses) c.pid = c.pids.find((p) => ST.parcels[p].cover === "water") || c.pids[0] || null;
-    // the river's own ground (O-10): its line runs through its own cells' points, but between them it clips the corners of the
+    // the river's own ground (OV-5): its line runs through its own cells' points, but between them it clips the corners of the
     // parcels beside it, whose cells are not the river's (the world file gives them no river). Those pixels, under the water and its
     // banks, go to the river, and a piece of such a parcel its line cuts off from the rest goes to the open ground beside it, so a
     // field ends at the bank and never reaches across. A parcel that owns river cells (a fen with its brook) keeps its ground.

@@ -1,6 +1,6 @@
 # What the world-making scripts add that the generator cannot express (7 Dec 2026)
 
-For W-114 (the generator's fill-and-repair redesign). Read-only inventory of every `cybertron2/specs/make_*.py` (18 scripts,
+For WV-4 (the generator's fill-and-repair redesign). Read-only inventory of every `cybertron2/specs/make_*.py` (18 scripts,
 3,365 lines), made by a subagent of the c2viz session and checked in outline. Line numbers are as of `b0b64df2`. Three related
 scripts are not `make_*`: `seed_water_traps.py` (adds traps to water worlds afterwards), `peoples_settle_probe.py` (a probe),
 `render_eelmouth.py` (renders prompts).

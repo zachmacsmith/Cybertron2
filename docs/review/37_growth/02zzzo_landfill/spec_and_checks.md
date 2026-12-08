@@ -1,6 +1,6 @@
 # The generator's specification language and its checks, as built (7 Dec 2026)
 
-For W-114. Read-only inventory by a subagent of the c2viz session, line numbers as of `b0b64df2`. "R" = raises `settle.Refused`
+For WV-4. Read-only inventory by a subagent of the c2viz session, line numbers as of `b0b64df2`. "R" = raises `settle.Refused`
 (exit 2); "check" = in `report["checks"]`; "silent" = nothing records it.
 
 ## A. What a world file can say

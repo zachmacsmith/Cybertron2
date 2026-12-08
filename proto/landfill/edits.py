@@ -1,4 +1,4 @@
-"""Determinism and edits (W-114): the same statement twice gives the same sites; a must added to one place moves how many others?
+"""Determinism and edits (WV-4): the same statement twice gives the same sites; a must added to one place moves how many others?
 
     python3 -m proto.landfill.edits      -> proto/landfill/results/edits.json
 """

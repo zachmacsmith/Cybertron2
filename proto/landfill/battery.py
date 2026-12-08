@@ -1,4 +1,4 @@
-"""The prototype's sweep (W-114): stated worlds over the generator's 18 configurations and 3 seeds, met by fill (sites, then local
+"""The prototype's sweep (WV-4): stated worlds over the generator's 18 configurations and 3 seeds, met by fill (sites, then local
 land control points) and by today's pins (settle.choose_sites with write.py's word primitives), side by side.
 
     python3 -m proto.landfill.battery [jobs]      -> proto/landfill/results/battery.json

@@ -1,7 +1,7 @@
 # What the engine added that the visualiser should support
 
 The engine and the generator as of 8 Nov 2026 (`6e9b0ad`), against what c2viz drew when it last caught up (4 Nov, `37b3f87`);
-§0 and §6 brought up to the engine of 6 Dec 2026 (W-113).
+§0 and §6 brought up to the engine of 6 Dec 2026 (WV-3).
 Each entry gives where it lives, what it leaves in the state or computes (what c2viz may draw, per CLAUDE.md "Visuals are drawn
 from the engine"), what c2viz shows now, and what it should show. The order is by how much it changes a picture.
 
@@ -9,7 +9,7 @@ from the engine"), what c2viz shows now, and what it should show. The order is b
 
 ## 0. The land a world was generated from (D2-208; `landgen`, engine/run.py `keep_land`)
 
-**Status:** built (6 Dec, W-113, ENGINE.md §12).
+**Status:** built (6 Dec, WV-3, ENGINE.md §12).
 
 **Done:** a run keeps its world's cells (`land.npz`) and publishing carries them; c2viz draws each place on its own cells at the
 land's true scale, at both scales, with its parcels fitted to the world file's sizes and the fit reported; `python -m c2viz.land`
@@ -137,7 +137,7 @@ turned); ice by parcel; a saltmarsh's salt and a fen's brine; buildings' level a
 crew); gear set in the land and water (snare, trap in water, gill net, set line); lots in making (smoking, salting) and stores by
 item; people's livelihood and tiredness.
 
-**Done (6 Dec, W-113, ENGINE.md §16):** the weir across its river with its sections, gap and wear; traps along the weir and gear
+**Done (6 Dec, WV-3, ENGINE.md §16):** the weir across its river with its sections, gap and wear; traps along the weir and gear
 spread along the water; fish rising by stock and the runs passing; ice and spate; fen, saltmarsh, heath and moor drawn as their
 own covers; the smoke racks and brine pan as fires; labels for weirs, levels, lots, goods, livelihood and tiredness; tools for the
 new techniques.

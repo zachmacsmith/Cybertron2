@@ -1,4 +1,4 @@
-// c2viz/js/water.js: the water and what people set in it, as one unit (W-113): a weir across its river in its sections, the other
+// c2viz/js/water.js: the water and what people set in it, as one unit (WV-3): a weir across its river in its sections, the other
 // monuments (a cairn, a standing stone, a carved post), gear set in the land or the water (traps, gill nets, set lines, snares), and
 // the water's own life: fish rising by the body's stock (D2-229), a run passing by the river's year (wild.river), ice (wild/water.py).
 // Every state drawn is the engine's (viz.json: buildings' monument, sections, level, gap; things' set; days' waters; parcels' ice);

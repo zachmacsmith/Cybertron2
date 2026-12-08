@@ -1,6 +1,6 @@
 # 02zzzo: the generator that fills and repairs, the evidence (7 Dec 2026)
 
-For W-114 and `proposals/generator_fill_repair.md`. The c2viz session, at Zach's request ("a deep exploration and scoped redesign
+For WV-4 and `proposals/generator_fill_repair.md`. The c2viz session, at Zach's request ("a deep exploration and scoped redesign
 of the generator ... fills and repair rather than just building and rejecting").
 
 | File | What |

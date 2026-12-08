@@ -1,8 +1,8 @@
 # The map drawn on the land a world was made from, and caught up to water, gear and making
 
-**Status:** retrospective (built 6 Dec at Zach's request, W-113); not recorded as a decision. The run keeping its cells is a first,
+**Status:** retrospective (built 6 Dec at Zach's request, WV-3); not recorded as a decision. The run keeping its cells is a first,
 minimal step of D2-208 (land_kept.md), whose full form stays with 37.2 and 37.4.
-**Owner:** c2viz (W-113). The engine changes (`engine/run.py` keep_land, `engine/exchange.py` LAND_FILES) are 37.4's files,
+**Owner:** c2viz (WV-3). The engine changes (`engine/run.py` keep_land, `engine/exchange.py` LAND_FILES) are 37.4's files,
 named on the merge (D2-237).
 
 **Affects:**
@@ -73,7 +73,7 @@ along the water, rising rings by S/K, the covers' looks), and the contract in `c
 
 ## History
 
-- **6 Dec 2026:** built at Zach's request and written up (W-113). Verified on a 14-day Eelmouth run with scripted fishing:
+- **6 Dec 2026:** built at Zach's request and written up (WV-3). Verified on a 14-day Eelmouth run with scripted fishing:
   the weir across the Isel with its traps below, eels and salmon running, the fen, the smokehouses' lots.
 - **6 Dec 2026 (later):** Zach: "Did you compare to the land visualiser? Why does it still look so different? That has a lot more
   texture?" It had not been compared. Eight generated worlds (one per configuration) drawn by both showed c2viz with almost no
@@ -83,11 +83,11 @@ along the water, rising rings by S/K, the covers' looks), and the contract in `c
   failed on the engine's day ledger.
 - **6 Dec 2026 (later):** Zach found the full match pale, its woods flattened and its light like shadows ("Idk if I like the new
   one... all of one colour looks kinda weird"); a middle ground (colours halfway, light at under half) was tried. Then Zach: "Do the
-  proper fix" (O-8): light from each pixel's own slope on smoothly joined heights with a drawn roughness by ecosystem, and the wild
+  proper fix" (OV-3): light from each pixel's own slope on smoothly joined heights with a drawn roughness by ecosystem, and the wild
   ground's own detail by ecosystem (bracken, stones, gorse, rushes, tussocks), at both scales (c2viz/js/relief.js; ENGINE.md §12).
 - **7 Dec 2026:** Zach asked whether the light changes through the day (it did not: the north-west light is fixed, and the engine
   holds no hour within a day). Lighting from the sun's true quarter would turn hills to hollows on a north-up picture, so the offer
-  was the light's character instead (O-9); Zach: "Do the time-of-day light in the day view". Built: low warm sun strong on slopes
+  was the light's character instead (OV-4); Zach: "Do the time-of-day light in the day view". Built: low warm sun strong on slopes
   at either end of the day, flat and white at noon, by season and weather (ENGINE.md §11; js/relief.js, day.js, node.js, core.js).
 - **7 Dec 2026 (later):** Zach: "why are the roads still routing weirdly, they just make long straight lines. Can you make their
   paths depend somewhat on elevation" (and "some zigzagging would also make sense"). The generator's roads keep to 150 m cells
@@ -97,11 +97,11 @@ along the water, rising rings by S/K, the covers' looks), and the contract in `c
   river and it just disappearing under it": a generated world's river line clipped field corners and the hand-made plans' rule
   stopped the water there; it now runs on and the fields end at its banks.
 - **7 Dec 2026 (later):** Zach asked whether overlaps were general. An audit of the eight worlds' villages found three causes: sprites
-  far larger than the land close up (Q-115), river lines clipping the parcels beside them, and the generator's parcels in pieces
-  (Q-116). Zach: "Implement O-10, and explore Q-115": the river claims its own ground (a field ends at its bank, a piece cut off
+  far larger than the land close up (QV-4), river lines clipping the parcels beside them, and the generator's parcels in pieces
+  (QV-5). Zach: "Implement OV-5, and explore QV-4": the river claims its own ground (a field ends at its bank, a piece cut off
   goes to the open ground), no building stands on water; the land's scale close up is a page setting (`landzoom`) for comparing
   (ENGINE.md §12).
-- **7 Dec 2026 (later):** Zach on Q-115, having seen 2 × ("a lot of the textures seem quite small now"): "I'd do 1.5x I think".
+- **7 Dec 2026 (later):** Zach on QV-4, having seen 2 × ("a lot of the textures seem quite small now"): "I'd do 1.5x I think".
   Built: a generated world's land close up at 1.5 × (every building fits on the moor world and Eelmouth), the ground's marks kept
   at their size on screen (ENGINE.md §12).
 

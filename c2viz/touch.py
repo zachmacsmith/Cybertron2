@@ -202,7 +202,7 @@ def published_folder() -> str:
     return _EX.FOLDER
 
 
-# ---------------------------------------------------------------------------------------------------- the water, gear and making (W-113)
+# ---------------------------------------------------------------------------------------------------- the water, gear and making (WV-3)
 # the waters (D2-229: one stock per water body), the river's year (wild.river: flow, ice, the runs), monuments and their levels (a
 # weir in sections), processing lots (process.py: what hangs in a smokehouse), set gear (things.KINDS "set"), livelihoods
 from cybertron2.engine import buildings as _BL, process as _PC

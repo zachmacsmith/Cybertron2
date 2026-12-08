@@ -1,12 +1,12 @@
 ---
-id: Q-118
+id: QV-7
 kind: ask
 title: Whether the generator may shape the land, near where it is wanted, to make a stated fact true (a village on a big river, copper in reach), but never to meet a quantity (a food share, the region's capacity); and whether a fact only the region can make (a sea) chooses the region
 owner: c2viz
 state: open
 created: "2026-12-07"
 seq: 127
-parent: ["W-114"]
+parent: ["WV-4"]
 relates: ["Q-45"]
 default: nothing built until Zach answers
 default_on: "2026-12-21"
@@ -15,3 +15,5 @@ relates_why: ["Q-45: W-38's four decisions; this makes decisions 1 and 4 concret
 table: asks
 ---
 **Whether the generator may shape the land, near where it is wanted, to make a stated fact true (a village on a big river, copper in reach), but never to meet a quantity (a food share, the region's capacity); and whether a fact only the region can make (a sea) chooses the region**
+
+(Renumbered from Q-118 on 8 Dec: main had given W-113 to 37.4's consolidation; this session's records since 6 Dec moved to its own series, DV-1.)

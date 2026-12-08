@@ -3,7 +3,7 @@
 Zach, 7 Dec: "Does the generator itself have some fundamental issues in how worlds are generated? Can you walk me through the full
 pipeline and any general systems that aren't built well?"
 
-Session: c2viz (W-113), read-only review of `cybertron2/landgen/` on main. The generator is 37.2's area: nothing here changes code
+Session: c2viz (WV-3), read-only review of `cybertron2/landgen/` on main. The generator is 37.2's area: nothing here changes code
 or spec. It builds on two earlier reviews, which are still awaiting Zach's decision and are not repeated here:
 - `proposals/generation_redesign.md` (14 Nov): the pipeline is one-way and refuses at the end, the allocator and the capacity check
   use two models of the same quantity, and the people are generated last and apart from the land.
@@ -66,9 +66,9 @@ for:
 - meadow is `households // 2` cells whether the site sits in water meadows or on a dry down;
 - villages claim in order, so the first village's choices shape the rest.
 
-### 2.4 Parcels are bookkeeping, not geometry (new, beyond Q-116)
+### 2.4 Parcels are bookkeeping, not geometry (new, beyond QV-5)
 
-- A single cell of a use is joined to the nearest piece of that use "even if apart": parcels in pieces by design (Q-116; moor: 12
+- A single cell of a use is joined to the nearest piece of that use "even if apart": parcels in pieces by design (QV-5; moor: 12
   of 30 parcels in pieces by sides).
 - A forced merge (too many parcels) puts a small piece into its largest neighbour of another use, so those cells silently change
   use and cover.
@@ -77,7 +77,7 @@ for:
   either.
 
 The engine's parcel graph therefore holds adjacencies the ground does not have, and c2viz has to draw around them (the overlaps fixed
-in O-10).
+in OV-5).
 
 ### 2.5 The relief is noise corrected after the fact (new)
 
@@ -95,20 +95,20 @@ land, which would raise the weight of 3 to 10 in wild-pack worlds.
 
 ### 2.7 Smaller
 
-- Road cost is the same in every direction (Q-114), so roads run straight; a road's hours are rounded to whole days (a 2 h road and
+- Road cost is the same in every direction (QV-3), so roads run straight; a road's hours are rounded to whole days (a 2 h road and
   an 11 h road are both 1 day); the road cells are not kept (G-32).
 - The cells under the parcels are not kept by default (W-25), so the engine and c2viz cannot consult the real ground.
 - Climate: one sweep along one axis (fault 3), temperature linear in height and latitude.
 
 ## 3. Order of work proposed
 
-1. Decide what the generator is for (Q-117): if it is to make the worlds that are run, settlement must come first (livelihoods and
+1. Decide what the generator is for (QV-6): if it is to make the worlds that are run, settlement must come first (livelihoods and
    dependence placed, land fitted to them), using the engine's livelihoods and founders, so the `make_*.py` patches become pins.
 2. The redesign's loop (meet the targets by adjusting what is free, with the engine's own capacity model).
 3. Land use by suitability: faults 1, 2, 11 together.
-4. Parcels in one piece, with real adjacency (Q-116).
+4. Parcels in one piece, with real adjacency (QV-5).
 5. The land faults 3 to 10 and erosion, after a measure of how much the wild layer reads the land.
-6. Roads (Q-114), cells kept (W-25).
+6. Roads (QV-3), cells kept (W-25).
 
 If the answer to 1 is that hand-written worlds are the method and the generator is a source of land only, then 2.1 is not a fault,
 the patch scripts are the authoring tool, and the order starts at 3.

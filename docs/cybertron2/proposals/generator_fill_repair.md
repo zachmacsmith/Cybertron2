@@ -1,7 +1,7 @@
 # Proposal: the world states its present, and the generator fills and repairs to it
 
 **Status:** discussion (the land and siting part and the use stage's first part prototyped: `proto/landfill/`). **Owner:** the c2viz session (analysis at Zach's
-request, 7 Dec); it would be built by 37.2 (landgen) with 37.4 (livelihoods, the capacity package, generate.py). **Thread:** W-114,
+request, 7 Dec); it would be built by 37.2 (landgen) with 37.4 (livelihoods, the capacity package, generate.py). **Thread:** WV-4,
 under W-38 (the generation redesign).
 
 **Affects:**
@@ -39,7 +39,7 @@ in a fixed order and within bounds. Refusal is by name, and only of a must.
 **The one new rule (§2):** the land may be shaped to make a stated fact true, near where it is wanted. It is never shaped to meet a
 quantity.
 
-**Corrected 8 Dec (W-115, docs/review/37_growth/02zzzp_overfit/ §2):** read from the parcels the generator writes, not the fill's own
+**Corrected 8 Dec (WV-5, docs/review/37_growth/02zzzp_overfit/ §2):** read from the parcels the generator writes, not the fill's own
 masks, the fill meets every stated fact in 43 of 72 seed-1 worlds and today's pins in 11; the numbers below are on the fill's own masks,
 and the gate pass is what the draw optimised.
 
@@ -166,7 +166,7 @@ inputs. The stages, in order, each reading only what is above it:
 | 1. Region | the configuration, climate, coast, richness | the stated, or those consistent with the region facts | region facts (a sea if any place must be by the sea) |
 | 2. Land | the physical layers (as built), with the control points the musts require | control points from §7, each placed by the land that is there | physics (D2-180); each control point's outcome check |
 | 3. Sites | every place's site, jointly | cells meeting the place's musts, best score first, keyed, thinned to distinct sites | spacing (a lean), pair facts, links' reach |
-| 4. Roads | the road graph | least-cost paths (with the grade's cost, Q-114) | links' days; every place reachable |
+| 4. Roads | the road graph | least-cost paths (with the grade's cost, QV-3) | links' days; every place reachable |
 | 5. Use | each place's cells by use | cells ranked by each livelihood's suitability | the place's livelihoods within bounds; forbids |
 | 6. Households | holdings, buildings, herds, gear, stores, crafts | `livelihoods.fill`, `HOLDINGS`, sized to the ground | the household musts; the built ground's room |
 | 7. People | members, kin, the past | the backward builder (W-38 §4.3, O-4) | the households stated; the people stated |
@@ -288,7 +288,7 @@ again; the make probe, M8, only on the last round).
 - **Every person sets traps** at known once a world is built, so every household needs a trap maker within a day (M6): the draw put a
   basket maker in nearly every village (31 of 142 households). One default craft shapes every generated village.
 - **Copper is short everywhere** (71 of the 106 village needs left unmet; no default village has rock): a designed scarcity or not is
-  Q-119's question of dependence.
+  QV-8's question of dependence.
 - **The gate's cost** is almost all M8 (a deep copy of the world for each village and each make): 45 s a world. In a loop it runs
   once, at the end.
 - **Not prototyped:** use within bounds and the aims' ladder (the capacity package in the loop); the household layer from holdings
@@ -345,14 +345,14 @@ settings of the run.
 
 ## Open questions (for Zach)
 
-1. **The rule in §2** (Q-118): the land may be shaped, locally, to make a stated fact true, and never to meet a quantity. Accept?
-2. **Region facts** (Q-118): a fact only the region can make (a sea) picks the region when none is stated, and is refused by name against a
+1. **The rule in §2** (QV-7): the land may be shaped, locally, to make a stated fact true, and never to meet a quantity. Accept?
+2. **Region facts** (QV-7): a fact only the region can make (a sea) picks the region when none is stated, and is refused by name against a
    stated region that cannot hold it?
-3. **Livelihoods as the place vocabulary** (Q-119), with `fits` and `depends` compiled to musts, and dependence between places drawn from
+3. **Livelihoods as the place vocabulary** (QV-8), with `fits` and `depends` compiled to musts, and dependence between places drawn from
    `depends` when a world does not state it?
-4. **Strengths and their defaults** (Q-119): place words are musts, numbers are aims, adjectives are leans?
-5. **The build order in §10** (Q-120), with 37.2 building steps 1 to 7 and the graph (step 8) shared with the people stage?
-6. **Every person sets traps** (Q-121): once a world is built everyone sets wicker traps at known, so the run gate asks for a trap maker
+4. **Strengths and their defaults** (QV-8): place words are musts, numbers are aims, adjectives are leans?
+5. **The build order in §10** (QV-9), with 37.2 building steps 1 to 7 and the graph (step 8) shared with the people stage?
+6. **Every person sets traps** (QV-10): once a world is built everyone sets wicker traps at known, so the run gate asks for a trap maker
    within a day of every household, and a generator drawing livelihoods puts one in nearly every village (§8.1). Intended?
 
 ## History
@@ -364,7 +364,7 @@ settings of the run.
   lake of a stated area (met every time, but its rim shows it belongs in the build's lake stage, §7.3); a lever for places that will
   not stand together without a pair fact (§6); the use stage's first part, livelihoods drawn and the run gate in the loop (§8.1: 16 of
   18 default worlds pass their own gate, from none).
-- **8 Dec 2026:** an audit for over-fitting (W-115, 02zzzp) re-measured the prototype. Its sweep graded the fill by the predicate the
+- **8 Dec 2026:** an audit for over-fitting (WV-5, 02zzzp) re-measured the prototype. Its sweep graded the fill by the predicate the
   fill searched against; read from the written parcels, 43 of 72 seed-1 worlds meet every fact (today's pins 11), saltmarsh and downs
   rarely reach a village's parcels. The use stage's gate pass was its objective. What it changes in
   the design: every statement's test reads the world the engine runs (its parcels and stocks), by a check the fill did not search

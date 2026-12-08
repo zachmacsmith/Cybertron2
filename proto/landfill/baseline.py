@@ -1,4 +1,4 @@
-"""The default-world baseline (W-114): today's generator with people, every configuration, seeds 1 to 3, no statement; what it refuses
+"""The default-world baseline (WV-4): today's generator with people, every configuration, seeds 1 to 3, no statement; what it refuses
 and warns.
 
     python3 -m proto.landfill.baseline [jobs]      -> proto/landfill/results/baseline.json (about a minute a world)

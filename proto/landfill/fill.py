@@ -1,4 +1,4 @@
-"""Prototype (W-114): a world stated as facts about its places, met by choosing sites, and where no site can meet a fact, by a local
+"""Prototype (WV-4): a world stated as facts about its places, met by choosing sites, and where no site can meet a fact, by a local
 land control point (a primitive added near the best site, the land rebuilt). Outside the generator: it calls landgen's land build
 (physical.build) and its site score, and changes nothing in cybertron2/.
 

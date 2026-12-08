@@ -1,7 +1,7 @@
 # Proposal: failures as evidence, and building kept apart from judging what was built
 
-**Status:** discussion; partly accepted: D2-358 (the principle, §1). **Owner:** the c2viz session (at Zach's
-request, 8 Dec). **Thread:** W-115 (the audit for over-fitting). Folds in Q-122's two rules, still open.
+**Status:** discussion; partly accepted: DV-4 (the principle, §1). **Owner:** the c2viz session (at Zach's
+request, 8 Dec). **Thread:** WV-5 (the audit for over-fitting). Folds in QV-11's two rules, still open.
 
 ## Summary
 
@@ -18,7 +18,7 @@ The proposal has one principle and six practices:
   build commits; an evaluator briefed to break the work, on the real run path; a ledger of how each failure was answered; reports that
   lead with what failed and what was not checked.
 
-## 1. The principle: a failed check is evidence (decided: D2-358)
+## 1. The principle: a failed check is evidence (decided: DV-4)
 
 Zach (8 Dec): "it needs more curiosity: if a check fails don't immediately patch, but take it as evidence to explore why."
 
@@ -99,7 +99,7 @@ A report to Zach leads with what failed, what was not checked and what each head
 Against: this session's "267 of 270" (graded by its own search predicate; 43 of 72 held up independently) and "16 of 18 pass their own
 gate" (the objective the draw optimised).
 
-## 3. Q-122's two rules (open, folded in)
+## 3. QV-11's two rules (open, folded in)
 
 - A check is changed only with a stated reason that it is wrong; otherwise its failure is recorded as a fault in the model (§1 and
   §2.3 make this concrete).
@@ -123,10 +123,10 @@ failures countable where they cannot.
 
 ## Open questions (for Zach)
 
-1. Adopt §2.1 to §2.6 as written, or which of them (Q-122 covers the two rules in §3)?
+1. Adopt §2.1 to §2.6 as written, or which of them (QV-11 covers the two rules in §3)?
 2. The held-out set for the generator: seeds 4 to 6 of every configuration, or a set chosen by hand?
 3. Who may approve a check changed (§2.3): the check's owner, or only Zach for the run gate's checks?
-4. Pilot first: on the fish seeding (O-11), with acceptance written before, held-out worlds, and an evaluator on the real run path?
+4. Pilot first: on the fish seeding (OV-6), with acceptance written before, held-out worlds, and an evaluator on the real run path?
 
 ## Affects
 
@@ -135,9 +135,9 @@ and its commit check; the failure ledger); the world-making scripts (seed search
 
 ## History
 
-- 8 Dec 2026: accepted in part: D2-358 (A failed check is evidence: before any change, record why it failed, with the ev).
-- **8 Dec 2026:** written by the c2viz session at Zach's request, after the audit for over-fitting (W-115) and his point that a failed
-  check should be explored, not patched. The principle (§1) decided the same day: D2-358, in how_we_work.md. The practices (§2) proposed.
+- 8 Dec 2026: accepted in part: DV-4 (A failed check is evidence: before any change, record why it failed, with the ev).
+- **8 Dec 2026:** written by the c2viz session at Zach's request, after the audit for over-fitting (WV-5) and his point that a failed
+  check should be explored, not patched. The principle (§1) decided the same day: DV-4, in how_we_work.md. The practices (§2) proposed.
 
 ## Sources
 

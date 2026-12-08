@@ -1,11 +1,11 @@
 # 02zzzp: an audit for over-fitting (8 Dec 2026)
 
-For W-115. Zach (8 Dec): "a holistic dig into the new worlds generated and mechanisms fixed to find over optimisation to fix specific
+For WV-5. Zach (8 Dec): "a holistic dig into the new worlds generated and mechanisms fixed to find over optimisation to fix specific
 things rather than broadly improved design, with failures intended to identify them."
 
 Scope: the land generator since 20 Oct (`cybertron2/landgen/`), the engine's fixes since 10 Nov (`engine/`, the gates, livelihoods,
-capacity, wild), the world-making scripts and specs (`cybertron2/specs/`), c2viz's catch-up (W-113), and this session's
-fill-and-repair prototype (W-114, `proto/landfill/`). Three areas were read by subagents (their reports are condensed here, with their
+capacity, wild), the world-making scripts and specs (`cybertron2/specs/`), c2viz's catch-up (WV-3), and this session's
+fill-and-repair prototype (WV-4, `proto/landfill/`). Three areas were read by subagents (their reports are condensed here, with their
 evidence); this session audited its own work and re-measured the prototype. Claims marked **(checked)** were re-run or re-read for this
 report; the rest are the readers' measurements, with the commit or line they cite.
 
@@ -35,7 +35,7 @@ The failures that were meant to identify a design fault, and were answered aroun
 | firewood took half of all acts | the reply format's example steered the fallback (steering.md §1.1) | fuel stocked to 30 so the symptom stops showing |
 | the fisher refused by M1 in 18 of 18 generated worlds (**withdrawn**: see §2.2) | the prototype ran without the water pack; with it the generated water has shallows and runs, and lacks only each body's resident stock | (in this session's prototype) the fisher banned and another living drawn: the gate passes |
 
-## 2. This session's own work (W-114, W-113)
+## 2. This session's own work (WV-4, WV-3)
 
 This session's prototype has the same faults, and its headline numbers are overstated. Re-measured for this report:
 
@@ -75,10 +75,10 @@ sweep was not re-run on it.
 **2.5 One lever was written for the cases at hand.** The "places that will not stand together" lever was added after four failures in
 one statement and tested on them; two of its kind still failed in the full sweep.
 
-**2.6 c2viz (W-113).** Two fixes hide something rather than draw it. The river "claims its own ground" (O-10): pieces of a parcel the
+**2.6 c2viz (WV-3).** Two fixes hide something rather than draw it. The river "claims its own ground" (OV-5): pieces of a parcel the
 smoothed river line cuts off are given to the wild ground, so the drawn field is smaller than the state's. This is a second patch on an
 artefact of the first drawing choice (the river drawn as a smooth line through cell centres), and against "a picture may only show
-what the state holds". The fix is to draw the river on its own cells. The close-up scale of 1.5 (Q-115) was chosen on two worlds
+what the state holds". The fix is to draw the river on its own cells. The close-up scale of 1.5 (QV-4) was chosen on two worlds
 because it is where the buildings stop falling off their parcels; the cause is sprites about six times true size. That one was Zach's
 choice among stated options, so it is a presentation decision, not a hidden one.
 
@@ -111,7 +111,7 @@ missing east and north seas (53d4d4aa); ties by first occurrence, not hash order
 Legitimate: the hunting-drive chain ended in a general rule (`verbs._check_names`), the model of how to finish one of these; M7 never
 fired and now reads the cost data; M3 no longer swallows errors; refusals and waivers shown at a run's start; the lamprey runs; the
 traveller's filter; the arrival count; even shares with no share rule; the founders' lines following the engine. Every person setting
-traps (`wild/methods.py:321` `seed_by_land`, every take method whose kinds are present) is an open design question (Q-121), not a fit;
+traps (`wild/methods.py:321` `seed_by_land`, every take method whose kinds are present) is an open design question (QV-10), not a fit;
 note that `livelihoods.fill` removes "trap in water" and `seed_by_land` puts it back at build.
 
 ## 5. The world-making scripts (`cybertron2/specs/`)
@@ -147,7 +147,7 @@ Three habits produce nearly all of it:
   wear, today's rats, the old fish balance, the 17 lake cases). The rule this suggests: **a constant is set against a range of worlds or
   against data, and its basis written beside it; a number chosen so one world passes is recorded as a default, not a calibration.**
 
-What this changes in W-114's results (corrected in `02zzzo_landfill/results.md` and the proposal): the fill meets every stated fact in
+What this changes in WV-4's results (corrected in `02zzzo_landfill/results.md` and the proposal): the fill meets every stated fact in
 43 of 72 seed-1 worlds as written (not 267 of 270 on its own cells); "16 of 18 pass their own gate" is the objective it optimised; the
 fisher's refusal came from a pack left off (§2.2); the lake's numbers are from an earlier version of the code. The design's case still stands on
 the comparison with today's pins (43 against 11), but its own checks need the same rule: every fact read from the world the engine runs,

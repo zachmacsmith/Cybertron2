@@ -1,4 +1,4 @@
-"""The use stage, first part (W-114 §5 stage 5, §10 step 2): livelihoods drawn for a generated world's households from the land and
+"""The use stage, first part (WV-4 §5 stage 5, §10 step 2): livelihoods drawn for a generated world's households from the land and
 from what the places need of each other, then `livelihoods.fill`, then the run gate. Prototype: changes nothing in cybertron2/.
 
 Today the generator gives every household the same farming template and no livelihood row, and `livelihoods.fill` skips a household
@@ -30,7 +30,7 @@ from cybertron2.landgen import gate_check as GC, gates as G
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FOOD = ("farmer", "herder", "fisher", "hunter")
-NOT_DRAWN = {"cottager", "trader"}          # a fallback and a carrier: not land livings (Q-119: drawn only if stated)
+NOT_DRAWN = {"cottager", "trader"}          # a fallback and a carrier: not land livings (QV-8: drawn only if stated)
 
 
 def _key(*parts) -> float:

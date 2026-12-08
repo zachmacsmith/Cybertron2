@@ -414,7 +414,7 @@ Two halves, so that every rule stays in the engine:
   preview's pace, each person on their own phase: the stroke drawn back, then landing with what it throws up (chips, cut stalks, a
   clod, sparks, flung seed, a ripple). Which tool is the engine's (the act's technique, vocab.js TECH_TOOL); the stroke is a
   presentation choice. The end of a day shows the first frame.
-- **The hour by its light** (relief.js sunAt, dayLight, dayGrade; Zach, 7 Dec, O-9): a presentation choice, as the hour is. The
+- **The hour by its light** (relief.js sunAt, dayLight, dayGrade; Zach, 7 Dec, OV-4): a presentation choice, as the hour is. The
   light keeps its direction (north-west, so hills read as hills) and changes its character: the sun's height runs from dawn
   (t = −0.15) through noon to sunset (t = 1) as sin^1.6, its noon height by the season (summer 1, spring and autumn 0.65, winter
   0.35); a low sun strengthens the slope light on the bare ground (up to 1.7 × the map's) with warm lit sides and cool shade, a high
@@ -468,7 +468,7 @@ generation is not seen by the fit: the parcel is drawn with the world file's cov
   and summer) and bare sand; moor, peat hags and a few stones; scrub, bushes; wet grassland and floodplain, rush clumps; grassland,
   tussocks, with chalk scars on chalk and flowers in a hay meadow in spring and summer; broad swards over all. On the region's map
   only what shows at 37.5 m a pixel (bracken, gorse and scrub as patches, stones). All a presentation choice, deterministic by noise.
-  (Compared on eight generated worlds, 6 Dec, W-113: a full match to the generator's picture read as pale and shadowed; a middle
+  (Compared on eight generated worlds, 6 Dec, WV-3: a full match to the generator's picture read as pale and shadowed; a middle
   ground as flat colour with blurred light; this is the third.)
 - **The wild land's look** comes from its terrain: rock is mountain, with mountain also above about 440 m; hills and upland
   pasture are hill; fen and saltmarsh are wet; sandy heath and moor are heath. Its colour comes from the terrain too
@@ -479,14 +479,14 @@ generation is not seen by the fit: the parcel is drawn with the world file's cov
   broken by noise, so a parcel's edge follows its cells without their squares. On the region's map the place is drawn at the same
   cells (4 px a cell), so the two scales are one land. Each pixel's ground (terrain, colour, wetness, wood) is its own cell's,
   heights and wetness blended between cells. A place's rivers are the region's river lines through its cells, not drawn again.
-  Such a river claims its own ground (geom.js cellPlan, O-10): its line runs through its cells' points but clips the corners of the
+  Such a river claims its own ground (geom.js cellPlan, OV-5): its line runs through its cells' points but clips the corners of the
   parcels beside it, whose cells are not the river's (the world file gives none of them a river). Those pixels, under the water
   and 1.5 px of bank, go to the river, and a piece of such a parcel the line cuts off from the rest goes to the open ground beside
   it, so a field ends at the bank and never reaches across (Zach, 7 Dec: "the fields weirdly overlapping the river and it just
   disappearing under it"). A parcel that owns river cells (a fen with its brook) keeps its ground and the river runs through it.
   On a hand-made plan a river keeps out of fields, built ground and rock it does not cross (land.js). No building stands on
   water or within 2 px of a river's line, in its parcel or beside it (village.js).
-- **The land's scale close up** (geom.js LAND_ZOOM; Zach, 7 Dec, Q-115: "I'd do 1.5x"): a generated world's cell is 76 px close up
+- **The land's scale close up** (geom.js LAND_ZOOM; Zach, 7 Dec, QV-4: "I'd do 1.5x"): a generated world's cell is 76 px close up
   (1.5 × the 51 px a unit of size has in a derived plan; about 2 m a pixel). The sprites keep their own size (a house still
   about 120 m long, a person 20 m tall: they read, they are not to scale), so the ground the engine gives a village holds its
   buildings: at 1 × (3 m a pixel) 2 or 3 of every 4 or 5 stood beside their built parcel, at 1.5 × none on the moor world or
@@ -625,7 +625,7 @@ Without the pack, or on an engine before it, nothing is read and nothing is draw
 - **Not drawn:** eels and voles (too small or under water). Each beast has two frames, head up and head down (grazing).
 
 
-## 16. Water, gear and making (D2-229 waters; wild.river; buildings.LEVELS; process.py lots; W-113)
+## 16. Water, gear and making (D2-229 waters; wild.river; buildings.LEVELS; process.py lots; WV-3)
 
 **What the engine holds:**
 - **Water bodies** (`s["waters"]`): a reach, lake or pond, its parcels and one resident fish stock (S/K) for the body.

@@ -6,7 +6,7 @@ what changed. `schema.validate` checks a viz.json (the build prints any problem;
 
 Schema version: **4** (2 added `land`, optional; 3 gave each day its weather by place, `places`, and dropped the top-level `words`:
 D4-111, 37.4; 4 added each day's `waters`, `land.parcels` and `land.fit`, buildings' level, monuments and lots, set gear and lots on
-things, and people's livelihood and tiredness: W-113).
+things, and people's livelihood and tiredness: WV-3).
 
 | Part | Holds | Built by |
 |---|---|---|
