@@ -26,6 +26,7 @@ started
 - under it: [[QA-21 Whether new code reads the season and daylight through a per-place…|Whether new code reads the season and daylight through a per-place… (QA-21)]] (open)
 - under it: [[QA-25 Whether the timeline is always on in one engine|Whether the timeline is always on in one engine (QA-25)]] (open)
 - under it: [[QA-26 Whether acts are planned as an order with optional anchors|Whether acts are planned as an order with optional anchors (QA-26)]] (closed)
+- under it: [[QA-52 Who writes the time-within-a-day spec the timeline waits on, named as…|Who writes the time-within-a-day spec the timeline waits on, named as… (QA-52)]] (open)
 
 
 ## Mentioned by
@@ -35,6 +36,7 @@ started
 - [[QA-24 Whether levels of abstraction|Whether levels of abstraction (QA-24)]]
 - [[QA-25 Whether the timeline is always on in one engine|Whether the timeline is always on in one engine (QA-25)]]
 - [[QA-26 Whether acts are planned as an order with optional anchors|Whether acts are planned as an order with optional anchors (QA-26)]]
+- [[QA-52 Who writes the time-within-a-day spec the timeline waits on, named as…|Who writes the time-within-a-day spec the timeline waits on, named as… (QA-52)]]
 - [[WA-3 Reacting within the day|Reacting within the day (WA-3)]]
 - [[The day one ordered list of phases, the act loop, and the player port|The day: one ordered list of phases, the act loop, and the player port]]
 - [[Levels of abstraction behaviour and recipes at levels behind one…|Levels of abstraction: behaviour and recipes at levels behind one…]]

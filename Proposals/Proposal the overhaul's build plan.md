@@ -220,6 +220,14 @@ data.py, night.py, world.py, branch.py, and the legacy paths. Owners: 37.4 (kern
   - **Step 2.5 corrected:** it includes the day's step list, where the rewind bug lives.
   - **Step 2.4 cites the postponed cut** ([[D2-244 The engine's reworking into feature packages|D2-244]]).
   - **The total corrected** to 15 to 23 days.
+- **8 Dec 2026 (later): the whole overhaul ordered in waves, for the rewrite ([[OA-7 Revise the overhaul's build plan|OA-7]]).** Zach asked for every aspect and an order,
+  suggesting the body and mind early and time before features are rebuilt. Proposed (`docs/review/41_architecture/order.md`):
+  0 the missing act tour and property test; 1 the joins (context, phase lists, seed steps, rows by feature, unblocked by [[DA-13 The engine's rework is no longer postponed|DA-13]]);
+  2 write ownership piloted on the mind and the body ([[DA-14 The body and a person's needs are part of the architecture overhaul…|DA-14]]); 3 the act contract once, carrying time and pieces; 4 needs on the
+  body ([[WA-10 A person's needs as a registry|WA-10]]); 5 one recalibration campaign (timeline, body conditions, heat); 6 goods with identity beside 4 and 5; 7 wakes and
+  spreading layers; 8 society, confinement, the folder cut; 9 the experiment's layer and levels. Time is split: its seam in waves
+  1 and 3, its behaviour in 5. Measured: body fields in 18 modules, the mind in 12; no act tour or property test on main.
+  Discussion; nothing decided.
 
 ## Sources
 

@@ -24,6 +24,7 @@ target.md §21 redesign 1, corrected by the proposal (gear's pieces already exis
 
 
 ## Mentioned by
+- [[WA-7 The overhaul's build plan|The overhaul's build plan (WA-7)]]
 - [[The day one ordered list of phases, the act loop, and the player port|The day: one ordered list of phases, the act loop, and the player port]]
 - [[The kernel state, the chokepoint, goods, draws and the journal…|The kernel: state, the chokepoint, goods, draws and the journal…]]
 - [[Society a thin part between the physical world and the minds, and…|Society: a thin part between the physical world and the minds, and…]]

@@ -28,7 +28,3 @@ Read so: a layer is light
 
 ## Linked
 - parent: [[WA-7 The overhaul's build plan|The overhaul's build plan (WA-7)]]
-
-
-## Mentioned by
-- [[WA-7 The overhaul's build plan|The overhaul's build plan (WA-7)]]

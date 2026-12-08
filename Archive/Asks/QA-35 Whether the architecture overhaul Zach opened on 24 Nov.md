@@ -25,7 +25,6 @@ updated: "2026-12-08"
 
 ## Mentioned by
 - [[DA-13 The engine's rework is no longer postponed|The engine's rework is no longer postponed (DA-13)]]
-- [[WA-7 The overhaul's build plan|The overhaul's build plan (WA-7)]]
 - [[WA-8 Building phase 0 of the overhaul's build plan|Building phase 0 of the overhaul's build plan (WA-8)]]
 - [[L-133 The engine as feature packages postponed, kept in mind|The engine as feature packages: postponed, kept in mind (L-133)]]
 - [[The world rules features, shared mechanisms, write ownership, and…|The world rules: features, shared mechanisms, write ownership, and…]]

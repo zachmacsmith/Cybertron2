@@ -34,6 +34,7 @@ design drafted 8 Dec 2026 (proposal + full builder specification in docs/review/
 
 
 ## Mentioned by
+- [[QA-51 Who builds the missing safety net for acts, before any act code moves|Who builds the missing safety net for acts, before any act code moves (QA-51)]]
 - [[QR-1 Whether to adopt the unified three-layer enforcement architecture|Whether to adopt the unified three-layer enforcement architecture (QR-1)]]
 - [[QR-2 Whether to enforce anti-overfitting mechanically in commit-check and…|Whether to enforce anti-overfitting mechanically in commit-check and… (QR-2)]]
 - [[QR-3 Whether to finish the bot-rendered views rule|Whether to finish the bot-rendered views rule (QR-3)]]

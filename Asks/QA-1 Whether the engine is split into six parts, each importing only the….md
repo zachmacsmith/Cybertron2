@@ -26,7 +26,6 @@ updated: "2026-12-08"
 ## Mentioned by
 - [[QA-36 Whether a mechanism has a lifecycle|Whether a mechanism has a lifecycle (QA-36)]]
 - [[W-112 Priority thread b|Priority thread b (W-112)]]
-- [[WA-7 The overhaul's build plan|The overhaul's build plan (WA-7)]]
 - [[WA-8 Building phase 0 of the overhaul's build plan|Building phase 0 of the overhaul's build plan (WA-8)]]
 - [[The day one ordered list of phases, the act loop, and the player port|The day: one ordered list of phases, the act loop, and the player port]]
 - [[The kernel state, the chokepoint, goods, draws and the journal…|The kernel: state, the chokepoint, goods, draws and the journal…]]

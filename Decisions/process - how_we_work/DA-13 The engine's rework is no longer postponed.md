@@ -30,4 +30,5 @@ conversation (8 Dec: "8 Dec: "Yes I replaced the postponement" (answering [[QA-3
 - [[D2-244 The engine's reworking into feature packages|The engine's reworking into feature packages (D2-244)]]
 - [[QA-35 Whether the architecture overhaul Zach opened on 24 Nov|Whether the architecture overhaul Zach opened on 24 Nov (QA-35)]]
 - [[L-133 The engine as feature packages postponed, kept in mind|The engine as feature packages: postponed, kept in mind (L-133)]]
+- [[Proposal the overhaul's build plan|Proposal: the overhaul's build plan]]
 - [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]

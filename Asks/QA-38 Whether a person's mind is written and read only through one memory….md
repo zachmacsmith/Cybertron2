@@ -24,6 +24,7 @@ target.md §19 (the memory encapsulation) and contracts.md §5. It is also where
 
 
 ## Mentioned by
+- [[WA-7 The overhaul's build plan|The overhaul's build plan (WA-7)]]
 - [[The minds the experiment's instrument (signs, memory, the prompt…|The minds: the experiment's instrument (signs, memory, the prompt…]]
 - [[The world rules features, shared mechanisms, write ownership, and…|The world rules: features, shared mechanisms, write ownership, and…]]
 - [[Minds what a person sees and how they reply|Minds: what a person sees and how they reply]]

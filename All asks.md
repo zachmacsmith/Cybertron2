@@ -57,6 +57,8 @@
 - [[Q-67 Confirm three rules the sessions follow without your own words behind…|Confirm three rules the sessions follow without your own words behind… (Q-67)]] (open)
 - [[Q-62 recordexecution.md and resume --from-last|record/execution.md and `resume --from-last` (Q-62)]] (open)
 - [[Q-56 How the weather should follow each place's climate from the generated…|How the weather should follow each place's climate from the generated… (Q-56)]] (open)
+- [[QA-52 Who writes the time-within-a-day spec the timeline waits on, named as…|Who writes the time-within-a-day spec the timeline waits on, named as… (QA-52)]] (open)
+- [[QA-51 Who builds the missing safety net for acts, before any act code moves|Who builds the missing safety net for acts, before any act code moves (QA-51)]] (open)
 - [[QA-50 37.2's other live items|37.2's other live items (QA-50)]] (open)
 - [[Q-49 Engine bugs found by the package inventory|Engine bugs found by the package inventory (Q-49)]] (open)
 - [[QA-48 What a person's unmet heat does once heat is a need of its own|What a person's unmet heat does once heat is a need of its own (QA-48)]] (open)

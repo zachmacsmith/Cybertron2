@@ -23,7 +23,3 @@ From Zach's conversation with neon (8 Dec): emit at the source, carried by a cha
 
 ## Linked
 - parent: [[WA-7 The overhaul's build plan|The overhaul's build plan (WA-7)]]
-
-
-## Mentioned by
-- [[WA-7 The overhaul's build plan|The overhaul's build plan (WA-7)]]

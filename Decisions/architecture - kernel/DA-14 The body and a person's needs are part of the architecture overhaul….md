@@ -23,5 +23,7 @@ conversation (8 Dec: "8 Dec: "37.2 is outdated ok. that ownership is clearly sta
 
 ## Mentioned by
 - [[QA-49 Who builds the body|Who builds the body (QA-49)]]
+- [[QA-52 Who writes the time-within-a-day spec the timeline waits on, named as…|Who writes the time-within-a-day spec the timeline waits on, named as… (QA-52)]]
 - [[WA-10 A person's needs as a registry|A person's needs as a registry (WA-10)]]
+- [[Proposal the overhaul's build plan|Proposal: the overhaul's build plan]]
 - [[The kernel|The kernel]]

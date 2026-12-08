@@ -23,7 +23,3 @@ From Zach's conversation with neon (8 Dec). [[D4-34 Rebuild the M1 engine on the
 
 ## Linked
 - parent: [[WA-7 The overhaul's build plan|The overhaul's build plan (WA-7)]]
-
-
-## Mentioned by
-- [[WA-7 The overhaul's build plan|The overhaul's build plan (WA-7)]]
