@@ -195,6 +195,7 @@ unanswered is neither lost nor re-asked. Written by `python3 tools/records.py ne
 | OV-9 | **records tool: refuse to make a bare-numbered record (no session code) after 6 Dec, saying the branch must merge main first, so a stale branch cannot take ids another branch has used (W-113 was taken twice on 6 Dec)** | wait for Zach's go | 2026-12-15 | c2viz |
 | OV-10 | **Fix the generator's cross-process nondeterminism found 8 Dec (landgen/write.py:82: a parcel's position tie broken by string-hash order, so ladder_b13_gen differs between processes) with a deterministic tie-break, and add a test that builds every generated statement in two processes and compares; 37.2 named on the merge** | wait for Zach's go | 2026-12-22 | c2viz |
 | OV-11 | **Add a cut step to the lean rebuild's plan (07): each legacy candidate (never-failing checks, incision_m, the two people generators and the double pass, the files beside each world, the several capacity models, the 18 world-editing scripts, settle() backtracking) checked in code before removal; the small deletions done now** | do it | 2026-12-10 | c2viz |
+| OV-12 | **Open a records-only pull request from claude/eloquent-cori-2382wu to main, carrying this session's records (WV-*, QV-*, DV-*, the board posts, 07 and the design package) as DR-2 requires; code stays on the branch** | wait for Zach's go (a pull request needs his explicit ask) | 2026-12-15 | c2viz |
 
 ## Flagged for later (deferred)
 

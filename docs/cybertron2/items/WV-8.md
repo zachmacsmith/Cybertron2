@@ -7,7 +7,7 @@ state: active
 created: "2026-12-08"
 seq: 131
 parent: ["WV-6"]
-next: "A1, A2, A3 built 8 Dec (a lake with its place; people made once; each household's living drawn, 16 of 18 configurations pass the run gate). Next A4: one capacity model (05 §3.5), which also lets the food living be chosen by the food the ground gives; then A5 with arch and 37.4."
+next: "A1-A3 built and pushed 8 Dec. A4 (one capacity model) waits on QV-13's capacity level. A5 / step 5 (engine reads the built world) waits on arch's answer on engine/world.py (board, a8f3888f) and on 37.4's unmerged WORLD_SCHEMA 16 change (W4-1, claude/pensive-ramanujan-jcu37a), which step 5 must build on. This branch's records must reach main under DR-2 (a records-only PR): offered to Zach (OV-12)."
 notes: "Spike 1 (lake + site): landgen/lakes.py replaces the laid bowl (macro's lake bowl, the laid-lake quota exemption and settle's any-lake fallback removed). The lake world's laid brook and outflow dropped (they fixed the mere at the flat centre: 7 of 10 refused). Calibration w12: seeds 1, 3, 4 made at 2.0 km2; seed 2 refused by name (59.5 m of cut needed). Picture: design/lake_old_new.png"
 started: 8 Dec
 table: in_progress
