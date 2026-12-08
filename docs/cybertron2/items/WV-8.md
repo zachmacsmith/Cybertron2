@@ -7,7 +7,7 @@ state: active
 created: "2026-12-08"
 seq: 131
 parent: ["WV-6"]
-next: "Forward people build deleted (DV-12), on PR #25's branch; the knowledge stage answered (knowledge_seeding.md) and asked (QV-16); backward's two fixes offered (OV-21). PR #25 waits on Zach's look (DA-12). Then A5 (the engine reads the built world; blocked on arch's CR-1)."
+next: "Building DV-13 (stages holdings and work; knowledge of work written in the work stage, the load's additions included) on PR #25's branch. Elder rules (QV-16) not decided. PR #25 waits on Zach's look (DA-12). Then A5."
 notes: "8 Dec, arch's correction: Zach decided DA-11 (replacing DA-1; PR #11): a world is one artifact, which may be a folder of files with its reports alongside; world_format/'s directory (manifest, statement, land, report, creation record) is that shape."
 started: 8 Dec
 table: in_progress
