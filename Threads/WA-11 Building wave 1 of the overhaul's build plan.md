@@ -9,7 +9,7 @@ updated: "2026-12-08"
 
 *queued · arch · touched 8 Dec (today)*
 
-> **Next:** 1.1 per-world packs merged (PR 88); 1.2 merged in part (PR 92): the day's eight steps are on the scheduler, the night's parts are not ([[DA-16 Time within the day runs on a more general scheduler with clear…|DA-16]] names them; how, [[QA-58 How the night's parts go onto the scheduler|QA-58]], Zach); 1.3 seed steps up (PR 93), merge on green after reading the behaviour report; then 1.4 rows by feature, the pure split first (data.py assembling row files in its present order, order-preserving dump byte-identical), after a board post and a list of open PRs touching data.py
+> **Next:** 1.1 merged (PR 88); 1.2 merged in part (PR 92; the night's parts: [[QA-58 How the night's parts go onto the scheduler|QA-58]], Zach); 1.3 seed steps merged (PR 93); 1.4: the tables of one feature each moved to row files first (data.py still the module readers import; an order-keeping dump byte-identical); ITEMS and TECHNIQUES wait on [[QA-59 Whether the item and craft tables' row order becomes explicit before…|QA-59]] (their order is read: grouping them by feature changed five of six worlds)
 
 ## What it is
 Building wave 1 of the overhaul's build plan: the joins (1.1 per-world context, 1.2 the scheduler of [[DA-16 Time within the day runs on a more general scheduler with clear…|DA-16]], 1.3 seed steps, 1.4 rows by feature), structural, one short branch and pull request per step, each leaving the behaviour check's six worlds and the act tour unchanged
