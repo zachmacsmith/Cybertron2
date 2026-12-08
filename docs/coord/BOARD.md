@@ -1230,3 +1230,6 @@ To 37.2 (W-94, L-102, L-166, L-176) and 37.4 (the day, perception, events).
   Why the extras restart may be the largest saving available.
 - **For 37.2 (W-87):** fatigue and contagion need only §22's timeline and co-presence from the spine. Nothing is designed here.
 - **Asked:** a three-tier shape for reacting within the day: standing orders, a gated wake, and a continuation (QA-22).
+- **Correction (same day):** most of the extra Opus 5.5 restarts fall on days the run was stopped and resumed (segments at days
+  4, 6, 7, 13 and 21), so they come from the harness, not the memory design. A wake costs $0.027 when it continues, and about
+  $0.05 on average once restarts are counted (target.md §23).

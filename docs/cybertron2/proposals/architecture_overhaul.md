@@ -321,7 +321,8 @@ The whole engine; `feature_packages.md` (to be revised or replaced by this); `sp
 - **8 Dec (waking people within the day, and what a call costs, target §23; exploration):** Zach asked whether cached
   conversations make small mid-day calls cheap enough to react within the day, and about the body.
   - **Measured** on run water_runs_models_r1's journal, at list prices (script `docs/review/41_architecture/wake_cost.py`):
-    - a continued talk call, the nearest thing to a wake, costs $0.027 on Opus 5.5 (a start costs $0.25);
+    - a continued talk call, the nearest thing to a wake, costs $0.027 on Opus 5.5 (a start costs $0.25; with restarts, talk
+      calls average $0.05);
     - an agent-day costs $0.26 at 3.8 calls;
     - conversation starts are 65 to 71% of the cost.
   - **Answer:** cheaper, not free. Each wake re-reads the whole conversation (about 33k tokens) and writes its message at the

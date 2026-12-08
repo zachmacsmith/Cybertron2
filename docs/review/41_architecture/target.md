@@ -1553,6 +1553,9 @@ file. The cache is the CLI's 1-hour cache, so a write costs twice the input pric
 | a talk call, continued (the nearest thing to a wake) | 33k | 1.1k | 540 | **$0.027** |
 | the evening call, continued | 34k | 1.2k | 345 | $0.024 |
 
+Not every mid-day call continues. Of 75 Opus 5.5 talk calls, 7 were starts, so their mean is $0.05. Of 143 evening calls, 11 were
+starts, a mean of $0.037.
+
 | Per agent-day | calls | cost | share of cost in conversation starts |
 |---|---|---|---|
 | Opus 5.5 (90 agent-days) | 3.8 | $0.26 | 65% |
@@ -1563,7 +1566,8 @@ file. The cache is the CLI's 1-hour cache, so a write costs twice the input pric
 1. **The engine already does what Zach describes.** Every call after the first in a stretch continues the agent's own cached
    conversation (D4-27), and the talk waves and the night's urgent call (D2-84) are already mid-day continuations. A continued
    call costs about a tenth of a start.
-2. **A wake is cheaper, not free: about $0.027 on Opus 5.5, a tenth of an agent-day.** Its cost splits three ways:
+2. **A wake is cheaper, not free: $0.027 on Opus 5.5 when it continues, about $0.05 on average once restarts are counted (a
+   tenth to a fifth of an agent-day).** A continued wake's cost splits three ways:
    - re-reading the whole conversation, about 33k tokens: a quarter;
    - writing the new message at the 1-hour rate: a third;
    - the reply and its thinking: two fifths.
@@ -1571,12 +1575,14 @@ file. The cache is the CLI's 1-hour cache, so a write costs twice the input pric
    again. That is cheap per token but not small. Each wake also adds its message and reply, about 1.5k tokens, which every later
    call in the stretch reads and the next restart writes again.
 4. **The cost is set by how often people are woken, not by the price of a call.** Three wakes a day per person adds about a third
-   to a run. Waking everyone at every change multiplies it. Run D woke everyone who heard anything, 110 of 110 agent-days, and
+   to a run (about a half at the mean price). Waking everyone at every change multiplies it. Run D woke everyone who heard anything, 110 of 110 agent-days, and
    doubled its calls; Cybertron 1's message replies added 0.83 calls to each decision (14_cybertron1_comparison.md, its first
    table and §8). The ration followed (D4-31).
-5. **The largest saving is elsewhere.** Conversation starts are two thirds of the cost. Opus 5.5 started 48 decision
-   conversations in 90 agent-days, where a 3-day stretch alone would give about 30. Why the extras restart (a schema change, a
-   move) is worth knowing before any wake design. That is the memory work (D4-27, 37.4's).
+5. **Conversation starts, not wakes, are most of the cost.** They are two thirds of it. Opus 5.5 started 48 decision
+   conversations in 90 agent-days, where 3-day stretches (the default; this run sets none) give about 30. The extras fall on
+   days when all three Opus agents restart together: most are days the run was stopped and resumed (segments at days 4, 6, 7,
+   13 and 21). That is the harness, not the design, and an uninterrupted run would have fewer. The stretch's own restarts remain,
+   by design (D4-27).
 
 **The constraints from the code.**
 - **One schema.** A wake must use the stretch's one schema. A new schema restarts the conversation at the price of a start
@@ -1587,7 +1593,8 @@ file. The cache is the CLI's 1-hour cache, so a write costs twice the input pric
 - **A standing decision.** Zach decided that urgent calls are rare, at most one a night (D2-80: "They shouldn't be that common").
   Waking people often within the day reopens that decision. It is his to reopen.
 - **Cache lifetime.** On the CLI path the cache lasts an hour, and a day's steps fall well within it. On the API path the
-  default is 5 minutes, which a day's steps also fit, since every read renews it. `cache_ttl_flag` warns when they do not.
+  default is 5 minutes, and every read renews it. In this run the longest step took 241 seconds, so the 5-minute cache only
+  just holds, and a wake step's wait would add to the gap. `cache_ttl_flag` warns when rounds run longer than the cache.
 - **A stimulus change.** Waking within the day changes what minds see and when. It is an arm, read against the null arm and an
   end-state reading (scenario_design.md).
 
