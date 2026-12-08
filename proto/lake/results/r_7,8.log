@@ -1,0 +1,36 @@
+plain 7 0.8
+plain 8 0.5
+coast 7 0.5
+coast 8 0.6
+twin bays split by a spur 7 0.5
+twin bays split by a spur 8 0.9
+gated valley 7 0.8
+gated valley 8 0.7
+two valleys over a pass 7 0.5
+two valleys over a pass 8 0.6
+river through a range 7 0.8
+river through a range 8 0.6
+scarp and vale 7 0.8
+scarp and vale 8 0.6
+plateau with few ascents 7 0.5
+plateau with few ascents 8 0.7
+fen with islands 7 0.9
+fen with islands 8 0.6
+estuary and fens 7 0.8
+estuary and fens 8 0.6
+sand country 7 0.7
+sand country 8 0.6
+upland and moor 7 0.8
+upland and moor 8 0.8
+confluence plain 7 0.8
+confluence plain 8 0.8
+isthmus 7 0.5
+isthmus 8 0.7
+coastal strip under mountains 7 0.6
+coastal strip under mountains 8 0.7
+basin in a ring of hills 7 0.6
+basin in a ring of hills 8 0.6
+watershed divide 7 0.7
+watershed divide 8 0.5
+settled lowland and frontier 7 0.5
+settled lowland and frontier 8 0.7
