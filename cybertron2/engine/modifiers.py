@@ -71,7 +71,7 @@ def resolve(here, mind, verb, a, tech=None, place=False) -> dict:
 def practise(here, mind, mods: dict) -> None:
     """Using a modifier is practice at it (D2-52), as for any technique."""
     for m in mods.get("_used", []):
-        if not KN.basic(m):
+        if not KN.basic(m, mind.packs):
             KN.tried(here, mind, m, True, units=max(1, int(TECHNIQUES[m].get("units") or 1)))
 
 

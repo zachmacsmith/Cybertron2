@@ -199,7 +199,7 @@ def ways_words(here, mind, mods) -> list:
             continue
         u = int((d.get("changes") or {}).get("units", 0) or 0)
         extra = f", {u} unit{'s' if u != 1 else ''} more" if u else ""
-        if lvl in (None, "aware", "rough") and d.get("untaught") == "tryable" and not KN.basic(m):
+        if lvl in (None, "aware", "rough") and d.get("untaught") == "tryable" and not KN.basic(m, mind.packs):
             extra += "; untaught, done worse until learnt"
         by.setdefault(d["key"], []).append(f"{_way_value(d)} ({d.get('does') or d['label']}{extra})")
     return [f'"{k}"?: ' + " | ".join(dict.fromkeys(v)) for k, v in by.items()]
@@ -246,14 +246,14 @@ def familiar(here, mind) -> dict:
     first = tuple((mind.person or {}).get("crafts_first") or ())
     out = {}
     for t, d in TECHNIQUES.items():
-        if not PK.on(d, getattr(mind, "packs", None)):
+        if not PK.on(d, mind.packs):
             continue
         sh = SH.shape_of(t)
         if sh is None:
             continue
         r = mind.know.get(t)
         lvl = r.get("level") if isinstance(r, dict) else None
-        uni = SH._universal(t, stage)
+        uni = SH._universal(t, stage, mind.packs)
         if lvl is None and not uni:
             continue
         if not allowed(here, d.get("who")):

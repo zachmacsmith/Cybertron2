@@ -317,7 +317,7 @@ def cost(here, a) -> int:
             return 0
     if v == "set" and a.get("what") and not a.get("thing"):                  # gear laid from the hands: 1 unit (u2 §3)
         from cybertron2.engine import placed as PL
-        tech = PL.method_of(a.get("what"))
+        tech = PL.method_of(a.get("what"), here.packs)
         return int(TECHNIQUES[tech]["units"]) if tech and TECHNIQUES[tech].get("set") else 0
     if v == "build":                                                         # what is left of the work, 1 or 2 units (D2-324)
         return _build_cost(here, a)
@@ -330,7 +330,7 @@ def cost(here, a) -> int:
         bid = _container_at(here, {"from": a.get("from")}, kinds=("smoke racks", "hearth", "fire ring"))
         if bid is None:
             return 0
-        it = item_of(a.get("item")) if a.get("item") and str(a.get("item")).strip().lower() not in ("all", "everything", "it") else None
+        it = item_of(a.get("item"), here.packs) if a.get("item") and str(a.get("item")).strip().lower() not in ("all", "everything", "it") else None
         try:
             q = None if a.get("qty") in (None, "all") else _qty(a.get("qty"), None)
         except Refused:
@@ -343,7 +343,7 @@ def cost(here, a) -> int:
         return _units(a.get("units"))
     if VERB[v]["cost"] == "write":                                            # a line's own engraving (D2-170)
         return max(1, write_units(here, a, erase=v == "erase"))
-    tech = KN.resolve(a.get("what"), a.get("do"))
+    tech = KN.resolve(a.get("what"), a.get("do"), packs=here.packs)
     if tech is None:
         return 1
     tech, a = _as_modified(tech, v, a)
@@ -602,15 +602,15 @@ def _qty(x, default=1.0) -> float:
     return q
 
 
-def item_of(x) -> str:
+def item_of(x, packs) -> str:
     from cybertron2.engine import packs as PK
     i = str(x or "").strip().lower()
-    if i not in ITEMS or not PK.on(ITEMS[i]):                                 # a good of the world's is itself (L-189: "greens" was read
+    if i not in ITEMS or not PK.on(ITEMS[i], packs):                                 # a good of the world's is itself (L-189: "greens" was read
         i = {"loaves": "bread", "loaf": "bread", "greens": "wild food", "food": "wild food", "weapon": "crude weapon",   # as "wild food")
              "tool": "crude tool", "tools": "crude tool", "wood": "timber", "ore": "copper ore", "hides": "hide",
              "stones": "stone"}.get(i, i)
-    if i not in ITEMS or not PK.on(ITEMS[i]):
-        raise Refused(f"there is no such thing as {x!r} (goods: {', '.join(PK.items())})")
+    if i not in ITEMS or not PK.on(ITEMS[i], packs):
+        raise Refused(f"there is no such thing as {x!r} (goods: {', '.join(PK.items(packs))})")
     return i
 
 
@@ -862,18 +862,18 @@ def _gather(here, mind, a, party):
 
 
 def _work(here, mind, a, party):
-    if KN.resolve(a.get("what"), "work") == "care":
+    if KN.resolve(a.get("what"), "work", packs=here.packs) == "care":
         return _care(here, mind, a)
     return _technique(here, mind, a, party, "work")
 
 
 def _technique(here, mind, a, party, verb):
-    tech = KN.resolve(a.get("what"), verb)
+    tech = KN.resolve(a.get("what"), verb, packs=here.packs)
     if tech is None or TECHNIQUES[tech]["verb"] != verb:
         from cybertron2.engine import packs as PK
-        if "wild" in PK.CURRENT:                                               # the catalogue is not listed (D2-204 §7)
+        if "wild" in here.packs:                                               # the catalogue is not listed (D2-204 §7)
             raise Refused(f"{a.get('what')!r} is not a way of working you know; you {verb} by the ways your crafts list names")
-        names = PK.techniques(verb=verb)
+        names = PK.techniques(here.packs, verb=verb)
         raise Refused(f"{a.get('what')!r} is not something you {verb} ({verb}: {', '.join(names)})")
     tech, a = _as_modified(tech, verb, a)
     t = TECHNIQUES[tech]
@@ -1100,7 +1100,7 @@ def _mend_gear(here, mind, a):
     wants it, one kind an act: half its full uses back, never above full, never any rot; a tenth of its materials a piece; the making's
     craft is the mending's (known and capable mend at no risk; rough at the class's odds, a failure spoiling only the materials)."""
     from cybertron2.engine import gear as GE, tags as TG
-    item = item_of(a.get("item")) if a.get("item") else None
+    item = item_of(a.get("item"), here.packs) if a.get("item") else None
     cid = None
     ref = a.get("thing") or ""
     if ref and TG.tag_in(str(ref)):
@@ -1127,7 +1127,7 @@ def _mend_gear(here, mind, a):
     it = sorted(worn, key=lambda x: (-worn[x], x))[0]
     n = worn[it]
     craft = GE.craft_of(it)
-    lvl = _level(mind, craft) if craft and not KN.basic(craft) else "known"
+    lvl = _level(mind, craft) if craft and not KN.basic(craft, mind.packs) else "known"
     need = GE.mend_cost(it)
     extra = _src(here, None, here.hands)
     _consume(here, need, float(n), extra)                                     # all or nothing, refused naming what is short
@@ -1218,10 +1218,10 @@ def _n1(q) -> str:
 
 
 def _make(here, mind, a, party):
-    tech = KN.resolve(a.get("what"), "make")
+    tech = KN.resolve(a.get("what"), "make", packs=here.packs)
     if tech is None or TECHNIQUES[tech]["verb"] != "make":
         from cybertron2.engine import packs as PK
-        names = PK.techniques(verb="make")
+        names = PK.techniques(here.packs, verb="make")
         raise Refused(f"{a.get('what')!r} is not something you make (recipes: {', '.join(names)})")
     if TECHNIQUES[tech].get("mend_gear"):
         return _mend_gear(here, mind, a)
@@ -2068,7 +2068,7 @@ def _take_down(here, a, party):
     src = _container_at(here, {"from": a.get("from")}, kinds=("smoke racks", "hearth", "fire ring"))
     if src is None:
         raise Refused(f"there are no racks called {a.get('from')!r} here")
-    item = item_of(a.get("item")) if a.get("item") and str(a.get("item")).strip().lower() not in ("all", "everything", "it") else None
+    item = item_of(a.get("item"), here.packs) if a.get("item") and str(a.get("item")).strip().lower() not in ("all", "everything", "it") else None
     to = str(a.get("to") or "").strip()
     dst = None
     if here.own_word(to) == "hands":                                           # the person's own words (data.SELF_NAMES, L-189)
@@ -2114,7 +2114,7 @@ def _from_store(here, a):
 def _move_from_store(here, a, src_bid):
     """Goods moved out of a store here: into another building's store (`to`) or into one's hands, as taking them is (theft from a
     store not one's own, as `take` says)."""
-    item = item_of(a.get("item") or a.get("what"))
+    item = item_of(a.get("item") or a.get("what"), here.packs)
     to = str(a.get("to") or "").strip()
     dst = None
     if to and here.own_word(to) != "hands":
@@ -2168,7 +2168,7 @@ def _of_kind(here, a, fn, mind, party):
     (or "qty" in all, the first first); None when the word is not such a kind."""
     from cybertron2.engine import book as BK
     word = str(a.get("item") or "").strip().lower()
-    goods = [g for g in BK._goods(word) if g != "*"] if word else []
+    goods = [g for g in BK._goods(word, here.packs) if g != "*"] if word else []
     if len(goods) < 2 or a.get("from") or here.own_word(a.get("to")) == "hands" or here.carried().get(word, 0.0) > 1e-9:
         return None
     held = [g for g in goods if here.carried().get(g, 0.0) > 1e-9]
@@ -2199,7 +2199,7 @@ def _move(here, mind, a, party):
         a = mf[1]
     if a.get("from"):                                                          # taking a done lot down (u4 §6)
         return _take_down(here, a, party)
-    item = item_of(a.get("item"))
+    item = item_of(a.get("item"), here.packs)
     to = str(a.get("to") or "store").strip().lower()
     at = a.get("at")
     if not at and here.own_word(to) != "hands" and to != "store":
@@ -2286,7 +2286,7 @@ def _tend(here, mind, a, party):
         here.record("tend", "tend the smoke", party)
         return out
     from cybertron2.engine import placed as PL
-    tech = PL.method_of(a.get("what")) if a.get("what") else None              # one's own gear is tended by its owners, craft or none
+    tech = PL.method_of(a.get("what"), here.packs) if a.get("what") else None              # one's own gear is tended by its owners, craft or none
     out = PL.tend_verb(here, mind, a)
     here.record("tend", tech, party)
     return out
@@ -2320,7 +2320,7 @@ def _take(here, mind, a, party):
                 return _lift(here, mind, rem)
         if rem is None and any(x in src_name.lower() for x in ("snare", "trap", "noose")):
             raise Refused("you know of no such set snares or traps here; name the place: {\"from\": \"the snares at <place>\"}")
-    item = item_of(a.get("item"))
+    item = item_of(a.get("item"), here.packs)
     if not src_name.strip() and not a.get("_thing"):
         raise Refused('take needs "from": the building, or the place where the things lie (a field, the Green, the Street)')
     rem = a.get("_thing") or here.find_thing(src_name, item)    # what one knows lies here (D2-87: nobody's)
@@ -2412,7 +2412,7 @@ def _give(here, mind, a, party):
         return kind
     to_raw = a.get("to") or a.get("at")
     to = here.person(to_raw)
-    item, q = item_of(a.get("item")), _qty(a.get("qty"))
+    item, q = item_of(a.get("item"), here.packs), _qty(a.get("qty"))
     if to and to != here.name:
         if party and party != here.name and party != here.household() and not here.works_for(party):
             raise Refused(f"'for' gives from that household's store, which is not yours: to give to {party}, give with 'to' instead")
@@ -2731,7 +2731,7 @@ def _set(here, mind, a, party):
         return _set_gap(here, mind, a)
     if a.get("what") and not a.get("thing"):                                  # lay gear from the hands (u2 §3; fault 12)
         from cybertron2.engine import placed as PL
-        tech = PL.method_of(a.get("what"))
+        tech = PL.method_of(a.get("what"), here.packs)
         if tech is None or not TECHNIQUES[tech].get("set"):
             raise Refused(f"{a.get('what')!r} is not set gear: set wicker traps, snares, a gill net or a set line, or a door or a gap")
         return _technique(here, mind, {**a, "what": tech, "_new_set": True}, party, "gather")
@@ -2857,7 +2857,7 @@ def _watch(here, mind, a, party):
 
 def _teach(here, mind, a, party):
     to = here.person(a.get("to"))
-    tech = KN.resolve(a.get("what"))
+    tech = KN.resolve(a.get("what"), packs=here.packs)
     if to is None or to == here.name:
         raise Refused(f"there is nobody called {a.get('to')!r} here to teach")
     if tech is None:
@@ -2870,7 +2870,7 @@ def _teach(here, mind, a, party):
 
 def _learn(here, mind, a, party):
     frm = here.person(a.get("from"))
-    tech = KN.resolve(a.get("what"))
+    tech = KN.resolve(a.get("what"), packs=here.packs)
     if frm is None or frm == here.name:
         raise Refused(f"there is nobody called {a.get('from')!r} here to learn from")
     if tech is None:
@@ -3243,10 +3243,10 @@ def _order(here, mind, a, party):
     if what in ("nothing", "none", "rest", ""):
         here.apply("office", inst=hh, field="order", value=None, by=here.name)
         return "Your household's children do no work now."
-    tech = KN.resolve(what, None)
+    tech = KN.resolve(what, None, packs=here.packs)
     if tech not in LIFE["children_work"]:
         from cybertron2.engine import packs as PK
-        raise Refused(f"children can do only {', '.join(t for t in LIFE['children_work'] if PK.on(TECHNIQUES[t]))}")
+        raise Refused(f"children can do only {', '.join(t for t in LIFE['children_work'] if PK.on(TECHNIQUES[t], here.packs))}")
     at = a.get("at")
     if at:
         _site(here, mind, tech, at)                                           # a place here it can be done

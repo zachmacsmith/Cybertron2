@@ -40,14 +40,12 @@ def test_a_need_that_fails_gives_nothing_and_one_method_answers_several_kinds():
 
 
 def test_old_names_resolve_as_aliases():
-    from cybertron2.engine import knowledge as KN, packs as PK
-    PK.CURRENT = ("wild",)
+    from cybertron2.engine import knowledge as KN
     for old, new in (("stalk deer", "stalk"), ("boar hunt", "hunting drive"), ("snare hares", "snare"), ("fowling", "net"),
                      ("set eel traps", "trap in water"), ("dig out the fox earth", "den work"), ("trap beavers", "den work"),
                      ("take the young herons", "gather young"), ("pick slugs at dusk", "pest work"), ("top the beans", "pest work"),
                      ("watch the field (fire)", "guard the field"), ("shut the hens in", "shut"), ("hunt", "hunt the wild")):
-        assert KN.resolve(old, TECHNIQUES[new]["verb"]) == new, old
-    PK.CURRENT = ()
+        assert KN.resolve(old, TECHNIQUES[new]["verb"], packs=("wild",)) == new, old
 
 
 def test_familiarity_with_hares_raises_the_snares_hares_and_not_its_foxes_and_carries_to_kin():
@@ -80,7 +78,7 @@ def test_methods_are_known_by_the_land_and_basic_ones_by_all(generated):  # noqa
     heronry = any(s["node"] == "s1" and s["kind"] in ("heronry", "rookery") for s in (w.s["wild"].get("sites") or {}).values())
     assert ("gather young" in k) == heronry
     for b in MT.BASIC:
-        assert KN.basic(b), b
+        assert KN.basic(b, w.packs), b
     f = (w.s["mind"].get("Ann") or {}).get("familiar") or {}
     assert all(kind in present for kind in f if not kind.startswith("_")) and (not k or f)
     world["wild"] = {**(world.get("wild") or {}), "methods_known": {"Ash": ["net"]}}

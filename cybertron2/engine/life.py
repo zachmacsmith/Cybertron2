@@ -193,7 +193,7 @@ def come_of_age(w, name) -> None:
     k = w.s["know"].setdefault(name, {})
     for other in w.members(hh) if hh else []:
         for tech, r in (w.s["know"].get(other) or {}).items():
-            if tech in TECHNIQUES and not KN.basic(tech) and r.get("level") == "known" and tech not in k:
+            if tech in TECHNIQUES and not KN.basic(tech, w.packs) and r.get("level") == "known" and tech not in k:
                 k[tech] = {"level": "aware", "skill": 0.6, "seen": 0, "wins": 0, "fails": 0,
                            "source": f"you grew up watching {other} at it", "since": w.d}
     w.event(w.at(name) or w.place_of(("person", name)), "grown", f"{name} is grown now, a youth", actor=name, salience=0.4,

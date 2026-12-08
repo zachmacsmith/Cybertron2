@@ -212,7 +212,7 @@ def _teach_days(w, t, label, out) -> None:
     before = k.get(t["tech"], {}).get("level") or "aware"
     tk = w.s["know"].get(t["by"], {}).get(t["tech"], {})
     sk_t = float(tk.get("skill", 1.0))
-    sk_l = float(k.get(t["tech"], {}).get("skill", KN.curve(t["tech"])[0]))
+    sk_l = float(k.get(t["tech"], {}).get("skill", KN.curve(t["tech"], w.packs)[0]))
     gap = sk_t - sk_l
     rises = LEVELS.index(before) < LEVELS.index(target)
     if not rises and gap <= 0.01 * max(abs(sk_t), 1e-9):

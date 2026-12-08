@@ -37,7 +37,7 @@ def _season_days(text, day, cal):
     return _re.sub(r"(spring|summer|autumn|winter)\s+day\s+(\d+)", sub, text, flags=_re.I)
 
 
-def parse_legs(text, day, cal=None) -> list:
+def parse_legs(text, day, cal=None, *, packs) -> list:
     """'2 meat, 1 copper tool by day 10' (or 'by autumn day 3') / '3 coin every 2 days for 4 times' / 'work 2 days' -> legs."""
     legs = []
     text = _season_days(str(text or ""), day, cal)
@@ -61,7 +61,7 @@ def parse_legs(text, day, cal=None) -> list:
                           f"'2 plots of Long Field'")
         qty, item = float(m.group(1)), m.group(2).strip()
         from cybertron2.engine.verbs import item_of
-        item = item_of(item)
+        item = item_of(item, packs)
         if m.group(3):
             when = {"by": int(m.group(3)) - 1}
         elif m.group(4):
@@ -140,7 +140,7 @@ def make_offer(here, mind, o) -> str:
     if to_raw.lower() not in ("anyone", "all", "everyone", "") and to is None:
         raise Refused(f"{to_raw} is not here; an offer is made face to face")
     party = _party(here, o["for"]) if o.get("for") else None
-    give, get = parse_legs(o.get("give"), here.day, here.calendar), parse_legs(o.get("get"), here.day, here.calendar)
+    give, get = parse_legs(o.get("give"), here.day, here.calendar, packs=here.packs), parse_legs(o.get("get"), here.day, here.calendar, packs=here.packs)
     _land(here, give + get)
     if not give and not get:
         raise Refused("an offer needs something given or got")

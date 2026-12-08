@@ -64,7 +64,7 @@ def share(f, s) -> float:
     return 1.0 - (1.0 - float(f)) ** float(s)
 
 
-def cls(tech) -> str:
+def cls(tech, packs) -> str:
     from cybertron2.engine.data import TECHNIQUES
     from cybertron2.engine import knowledge as KN
     t = TECHNIQUES.get(tech) or {}
@@ -72,16 +72,16 @@ def cls(tech) -> str:
         return t["class"]
     if tech in CLASS_OF:
         return CLASS_OF[tech]
-    return "simple" if KN.basic(tech) else "practised"
+    return "simple" if KN.basic(tech, packs) else "practised"
 
 
-def curve_range(tech) -> tuple:
-    return CLASSES[cls(tech)]["range"]
+def curve_range(tech, packs) -> tuple:
+    return CLASSES[cls(tech, packs)]["range"]
 
 
-def skill_of(tech, p) -> float:
+def skill_of(tech, p, packs) -> float:
     """u9 §4.2's one formula: lo + (hi - lo) [s (1 - e^(-p/t1)) + (1 - s)(1 - e^(-p/t2))]."""
-    c = CLASSES[cls(tech)]
+    c = CLASSES[cls(tech, packs)]
     lo, hi = c["range"]
     s_, a, b = c["shape"]
     tau = c["tau"]
@@ -90,16 +90,16 @@ def skill_of(tech, p) -> float:
     return round(lo + (hi - lo) * f, 4)
 
 
-def practice_of(tech, sk) -> float:
+def practice_of(tech, sk, packs) -> float:
     """The practice that gives a skill (inverted by bisection: the two-part curves have no closed form)."""
-    lo, hi = curve_range(tech)
+    lo, hi = curve_range(tech, packs)
     sk = min(max(float(sk), lo), hi - 1e-6)
     a, b = 0.0, 1.0
-    while skill_of(tech, b) < sk and b < 1e5:
+    while skill_of(tech, b, packs) < sk and b < 1e5:
         b *= 2
     for _ in range(60):
         m = (a + b) / 2
-        if skill_of(tech, m) < sk:
+        if skill_of(tech, m, packs) < sk:
             a = m
         else:
             b = m
@@ -108,12 +108,12 @@ def practice_of(tech, sk) -> float:
 
 def try_row(w, tech, lvl) -> dict:
     """The odds and the materials of a try at `lvl` (u9 §4.2)."""
-    c = CLASSES[cls(tech)]
+    c = CLASSES[cls(tech, w.packs)]
     return {"chance": c["chance"].get(lvl, 1.0), "inputs": c["inputs"].get(lvl, 1.0)}
 
 
-def _mark(tech, lvl, r) -> float:
-    m = float(CLASSES[cls(tech)]["mark"].get(lvl, 99))
+def _mark(tech, lvl, r, packs) -> float:
+    m = float(CLASSES[cls(tech, packs)]["mark"].get(lvl, 99))
     if lvl == "capable" and not int(r.get("taught", 0) or 0):
         m *= ALONE                                                          # practice alone reaches known, more slowly (D2-326)
     return m
@@ -124,8 +124,8 @@ def tried(here, mind, tech, ok, units=1) -> str:
     mark (score carried to 0). Returns the new level, or ''."""
     from cybertron2.engine import knowledge as KN
     r = mind.know.get(tech)
-    if r is None and KN.basic(tech):
-        lo = curve_range(tech)[0]
+    if r is None and KN.basic(tech, mind.packs):
+        lo = curve_range(tech, mind.packs)[0]
         mind.know[tech] = r = {"level": "known", "skill": lo, "seen": 0, "source": "", "since": here.day}
     if r is None:
         return ""
@@ -133,18 +133,18 @@ def tried(here, mind, tech, ok, units=1) -> str:
     t = r.setdefault("tries", {"ok": 0, "failed": 0})
     t["ok" if ok else "failed"] = int(t.get("ok" if ok else "failed", 0)) + 1
     lb = here.p.get("labour") or {}
-    lo, hi = curve_range(tech)
+    lo, hi = curve_range(tech, mind.packs)
     sk0 = float(r.get("skill", lo))
-    p0 = float(r["practice"]) if r.get("practice") is not None else practice_of(tech, sk0)
+    p0 = float(r["practice"]) if r.get("practice") is not None else practice_of(tech, sk0, mind.packs)
     gain = float(units) * s * (1.0 if ok else 0.5)
     if float(lb.get("fade_rate", 0) or 0):
         r["practised"] = here.day
         if r.get("peak") is not None and sk0 < float(r["peak"]) - 1e-9:     # coming back to a skill once held (D4-105)
             gain *= float(lb.get("relearn", 1.0))
-    if cls(tech) == "skilled" and not int(r.get("taught", 0) or 0) and sk0 >= lo + 0.5 * (hi - lo):
+    if cls(tech, mind.packs) == "skilled" and not int(r.get("taught", 0) or 0) and sk0 >= lo + 0.5 * (hi - lo):
         gain *= ALONE_BEYOND                                               # past half the range alone: slower (D2-326)
     r["practice"] = round(p0 + gain, 4)
-    r["skill"] = max(sk0, skill_of(tech, r["practice"]))
+    r["skill"] = max(sk0, skill_of(tech, r["practice"], mind.packs))
     if r.get("peak") is not None and r["skill"] > float(r["peak"]):
         r["peak"] = r["skill"]
     if r["level"] == "known":
@@ -152,7 +152,7 @@ def tried(here, mind, tech, ok, units=1) -> str:
     lvl = r["level"]
     r["score"] = round(float(r.get("score", 0.0)) + s * (1.0 if ok or lvl == "aware" else 0.5), 4)
     nxt = {"aware": "rough", "rough": "capable", "capable": "known"}.get(lvl)
-    if nxt and r["score"] + 1e-9 >= _mark(tech, lvl, r):
+    if nxt and r["score"] + 1e-9 >= _mark(tech, lvl, r, mind.packs):
         r["score"] = 0.0
         here.apply("learn", person=mind.name, tech=tech, level=nxt, source="from practice")
         return nxt
@@ -165,12 +165,12 @@ def taught(w, teacher, learner, tech) -> dict:
     from cybertron2.engine.data import LEVELS
     s = scale(__import__("cybertron2.engine.life", fromlist=["lifespan"]).lifespan(w))
     k = w.s["know"].setdefault(learner, {})
-    lo, hi = curve_range(tech)
+    lo, hi = curve_range(tech, w.packs)
     r = k.get(tech)
     before = (r or {}).get("level") or "aware"
     tr = (w.s["know"].get(teacher) or {}).get(tech) or {}
     peak = max(float(tr.get("peak") or 0.0), float(tr.get("skill", lo)))
-    c = cls(tech)
+    c = cls(tech, w.packs)
     n = int((r or {}).get("taught", 0) or 0) + 1
     target = "capable" if c in ("simple", "practised") or n >= 2 else "rough"
     after = before if LEVELS.index(before) >= LEVELS.index(target) else target
@@ -181,7 +181,7 @@ def taught(w, teacher, learner, tech) -> dict:
     r["taught"] = n
     if after == before and before != "known":
         r["score"] = round(float(r.get("score", 0.0)) + float(TEACH["score"]) * s, 4)
-        if r["score"] + 1e-9 >= _mark(tech, before, r):
+        if r["score"] + 1e-9 >= _mark(tech, before, r, w.packs):
             nxt = {"aware": "rough", "rough": "capable", "capable": "known"}[before]
             r["score"] = 0.0
             w.apply("learn", node, person=learner, tech=tech, level=nxt, source=f"taught by {teacher}")
@@ -190,7 +190,7 @@ def taught(w, teacher, learner, tech) -> dict:
     sk = float(r.get("skill", lo))
     gain = max(0.0, share(min(0.95, f), s) * (peak - sk))
     r["skill"] = round(min(max(sk, peak), sk + gain), 4)
-    r["practice"] = practice_of(tech, r["skill"])
+    r["practice"] = practice_of(tech, r["skill"], w.packs)
     return {"before": before, "after": after, "skill": r["skill"], "gain": gain}
 
 

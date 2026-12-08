@@ -84,7 +84,7 @@ def fade(w) -> None:
         for tech, r in sorted((w.s["know"].get(name) or {}).items()):
             if not isinstance(r, dict) or r.get("skill") is None:
                 continue
-            lo = LR.curve_range(tech)[0] if not KN.hard(tech) else KN.curve(tech)[0]
+            lo = LR.curve_range(tech, w.packs)[0] if not KN.hard(tech) else KN.curve(tech, w.packs)[0]
             sk = float(r["skill"])
             best = max(float(r.get("peak", sk)), sk)
             floor = lo + keep * (best - lo)

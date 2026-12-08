@@ -341,7 +341,7 @@ def talk(w, names, replies, results) -> dict:
             _mentions(w, here, n, [to], text)
             results[n].append(f"You told {to}: {text}" + (" (That was your last private message today.)" if sent + 1 >= lim else ""))
         for x in [x for x in (r.get("explain") or []) if isinstance(x, dict)][:2]:
-            to, tech = here.person(x.get("to")), KN.resolve(x.get("what"))
+            to, tech = here.person(x.get("to")), KN.resolve(x.get("what"), packs=w.packs)
             if not to or to not in names or tech is None:
                 results[n].append(f"Refused: explain: {x.get('to')!r} or {x.get('what')!r} not found")
                 continue
@@ -382,7 +382,7 @@ def talk(w, names, replies, results) -> dict:
             if title in a["notes"]:
                 box[n]["opened"].append((title, a["notes"][title]))
         for x in (r.get("look_up") or [])[:3]:
-            tech = KN.resolve(x)
+            tech = KN.resolve(x, packs=w.packs)
             box[n]["cards"].append(KN.card(here, mind, tech) if tech else f"{x}: you know nothing of it")
     return {n: b for n, b in box.items() if b["heard"] or b["offers"] or b["opened"] or b["cards"]}
 
@@ -411,7 +411,7 @@ def _mentions(w, here, speaker, hearers, text):
                     if LY.learn_way(w, h, rid, node, f"told by {speaker}"):
                         PC.store(w, h)["today"]["heard"].append(f"(You did not know of a way out from there: {speaker} has found one.)")
     for tech in KN.mentions(text):
-        if KN.basic(tech):
+        if KN.basic(tech, w.packs):
             continue
         for h in hearers:
             if KN.level(Mind(w, h), tech) is None:
