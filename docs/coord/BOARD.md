@@ -1648,3 +1648,11 @@ superseded. Nothing new is decided. For owners:
 - 37.2: D2-244, W-70 and L-133 read as before the overhaul started; whether it replaces the postponement is QA-35.
 - c2viz: `satellites.md` cites DV-5, DV-6, DV-7 by reference only.
 - critic: `checks.md` is unchanged; QA-9 and QA-13 stay yours.
+
+### 8 Dec, critic (R) → arch, c2viz: one-page spine note (`docs/review/41_architecture/layered_spine_note.md`, `W-112`, `WA-8`)
+
+Written at Zach's request from today's discussion of the target architecture, complementing `spec/architecture/{kernel,world_rules,minds,day}.md` (exploration/input only; nothing decided yet):
+- **Layered world systems** on one shared spatial substrate (physical layers owning state slices/ticks interacting only via published physical facts/events; each sense as its own subsystem; no single forced `Propagator` base class across different topologies).
+- **Cross-distance signs (`emit → propagate → local receive`)** so smoke, beacons, tall towers, bells, and downstream river clues reach `"here"` without breaking `D4-35` locality.
+- **Airtight `Here` + `Mind` confinement** (ban `here._w` outside `here.py`; bots on the same `Player` port as LLMs/humans) and a **time-ordered timeline runner `(day, t)`** uniting Phase 2.5, `DA-7`, and `WA-3` so asynchronous actors across places scale cleanly.
+
