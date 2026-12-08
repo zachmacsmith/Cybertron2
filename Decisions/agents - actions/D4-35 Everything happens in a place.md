@@ -28,6 +28,7 @@ M1's per-feature node filters
 - [[Knowing one's beasts memory and noticing, not a list|Knowing one's beasts: memory and noticing, not a list]]
 - [[Proposal the environment over time (one scheduler for eras, years…|Proposal: the environment over time (one scheduler for eras, years…]]
 - [[Forays going out from the village and coming back|Forays: going out from the village and coming back]]
+- [[Goods with identity pieces in the kernel|Goods with identity: pieces in the kernel]]
 - [[Proposal the economics of information|Proposal: the economics of information]]
 - [[Proposal the layout inside a node (parcels, features, and things on…|Proposal: the layout inside a node (parcels, features, and things on…]]
 - [[Signs for the newer systems|Signs for the newer systems]]
@@ -59,6 +60,5 @@ M1's per-feature node filters
 - [[Stage 3 of the fishing, hunting and materials wave keeping, stores…|Stage 3 of the fishing, hunting and materials wave: keeping, stores…]]
 - [[Design wave part 3a, keeping processing containers, the smokehouse…|Design wave part 3a, keeping: processing containers, the smokehouse…]]
 - [[Design wave part 4, the people what they are told, what they know…|Design wave part 4, the people: what they are told, what they know…]]
-- [[Review 38.20 the decisions still open, by what they block|Review 38.20: the decisions still open, by what they block]]
-- … and 3 more
+- … and 4 more
 - *and 1 index or audit notes*

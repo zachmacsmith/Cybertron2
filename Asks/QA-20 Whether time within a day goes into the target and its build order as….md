@@ -1,0 +1,27 @@
+---
+id: QA-20
+kind: ask
+state: open
+updated: "2026-12-08"
+---
+
+# Whether time within a day goes into the target and its build order as… (QA-20)
+
+*open · arch*
+
+## The question
+
+
+**Recommended:** yes: it passes the promotion rule (nine one-off timings) and three present faults (act-index order, theft seen by anyone at the node that day, no noticing within the day)
+
+**Default:** none: open for Zach
+
+
+## Linked
+- parent: [[WA-2 Time within a day as a spine seam|Time within a day as a spine seam (WA-2)]]
+
+
+## Mentioned by
+- [[WA-2 Time within a day as a spine seam|Time within a day as a spine seam (WA-2)]]
+- [[Time within a day a timeline as a spine seam|Time within a day: a timeline as a spine seam]]
+- *and 1 index or audit notes*

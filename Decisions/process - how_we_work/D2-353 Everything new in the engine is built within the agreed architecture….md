@@ -19,7 +19,6 @@ conversation (24 Nov: "building new things should be disciplined within these pa
 ## Mentioned by
 - [[D2-354 The architecture is a healthy balance, not a strict one|The architecture is a healthy balance, not a strict one (D2-354)]]
 - [[Q-109 The hunting method 'drive'|The hunting method 'drive' (Q-109)]]
-- [[The engine's architecture overhauled general mechanisms over typed…|The engine's architecture overhauled: general mechanisms over typed…]]
 - [[Record-keeping to enforcement redesign from post-hoc auditability to…|Record-keeping to enforcement redesign: from post-hoc auditability to…]]
 - [[A stable engine for comparative runs everything built so far tidied…|A stable engine for comparative runs: everything built so far tidied…]]
 - [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
@@ -29,3 +28,4 @@ conversation (24 Nov: "building new things should be disciplined within these pa
 - [[Survey C people and society against the patterns (W-110)|Survey C: people and society against the patterns (W-110)]]
 - [[Survey D senses and interface, against the patterns hypothesis…|Survey D: senses and interface, against the patterns hypothesis…]]
 - [[Brief the engine's design patterns surveyed (thread W-110)|Brief: the engine's design patterns surveyed (thread W-110)]]
+- *and 1 index or audit notes*

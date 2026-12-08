@@ -27,6 +27,7 @@ hunting with no risk to the hunter
 - [[Proposal the wild layer, one general system for ecosystems and…|Proposal: the wild layer, one general system for ecosystems and…]]
 - [[Proposal wild systems, layered kinds that people can learn to read|Proposal: wild systems, layered kinds that people can learn to read]]
 - [[Proposal the first wild kinds (what lives on the land, what each is…|Proposal: the first wild kinds (what lives on the land, what each is…]]
+- [[Reacting within the day what wakes a person, and how a sudden moment…|Reacting within the day: what wakes a person, and how a sudden moment…]]
 - [[Wildlife|Wildlife]]
 - [[02zr wild behaviour, an outside critique (9 Nov)|02zr: wild behaviour, an outside critique (9 Nov)]]
 - [[02zs the wild in a society's economy and development (9 Nov)|02zs: the wild in a society's economy and development (9 Nov)]]

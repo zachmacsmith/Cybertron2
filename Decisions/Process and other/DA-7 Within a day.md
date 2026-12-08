@@ -1,0 +1,28 @@
+---
+id: DA-7
+kind: decision
+state: live
+updated: "2026-12-08"
+---
+
+# Within a day (DA-7)
+
+*live · 8 Dec*
+
+## The rule
+**Within a day: a plan is an order of acts with optional anchors (a part of the day or a unit), not hours for every act; sleep is a quantity that dawn, evening and night work draws on, its shortfall paid as tiredness; open-ended acts (guard, watch, wait, herd, tend, meet, forage) take a chosen duration; and effort is set per act by intensity class (rest, light, moderate, heavy), not per unit, so food and tiredness follow effort**
+
+## Where it came from
+conversation (8 Dec: "Yes"), answering [[QA-26 Whether acts are planned as an order with optional anchors|QA-26]] (proposals/time_of_day.md)
+
+
+## Linked
+- parent: [[WA-2 Time within a day as a spine seam|Time within a day as a spine seam (WA-2)]]
+- decides: [[QA-26 Whether acts are planned as an order with optional anchors|Whether acts are planned as an order with optional anchors (QA-26)]]
+
+
+## Mentioned by
+- [[QA-26 Whether acts are planned as an order with optional anchors|Whether acts are planned as an order with optional anchors (QA-26)]]
+- [[WA-2 Time within a day as a spine seam|Time within a day as a spine seam (WA-2)]]
+- [[Proposal the overhaul's build plan|Proposal: the overhaul's build plan]]
+- [[Time within a day a timeline as a spine seam|Time within a day: a timeline as a spine seam]]

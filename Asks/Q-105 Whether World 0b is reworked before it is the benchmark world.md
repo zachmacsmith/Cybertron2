@@ -2,6 +2,7 @@
 id: Q-105
 kind: ask
 state: open
+updated: "2026-11-24"
 ---
 
 # Whether World 0b is reworked before it is the benchmark world (Q-105)

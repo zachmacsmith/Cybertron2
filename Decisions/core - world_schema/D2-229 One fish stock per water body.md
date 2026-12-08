@@ -29,6 +29,7 @@ a stock on each water parcel, sized by the lake within the village's own land ([
 - [[A model to each household in the runs world|A model to each household in the runs world]]
 - [[Five monoculture worlds for 200-day runs|Five monoculture worlds for 200-day runs]]
 - [[Monocultural benchmark worlds small founders, large land, long runs|Monocultural benchmark worlds: small founders, large land, long runs]]
+- [[Proposal the overhaul's build plan|Proposal: the overhaul's build plan]]
 - [[Records and workflow how the documents, the scripts and git carry…|Records and workflow: how the documents, the scripts and git carry…]]
 - [[A signs pass after the lake runs (17 Nov)|A signs pass after the lake runs (17 Nov)]]
 - [[U10. Tanning and pollution bark, lime from ash, the tan pits…|U10. Tanning and pollution: bark, lime from ash, the tan pits…]]

@@ -25,8 +25,8 @@ conversation (20 Nov: "This is still postponed but I think we should flag it so 
 - [[Q-48 The engine as feature packages|The engine as feature packages (Q-48)]]
 - [[L-133 The engine as feature packages postponed, kept in mind|The engine as feature packages: postponed, kept in mind (L-133)]]
 - [[O-3 Build the switches that turn a food source off in a world|Build the switches that turn a food source off in a world (O-3)]]
-- [[The engine's architecture overhauled general mechanisms over typed…|The engine's architecture overhauled: general mechanisms over typed…]]
 - [[Proposal world generation as one history, with pins met in the loop|Proposal: world generation as one history, with pins met in the loop]]
+- [[Proposal the overhaul's build plan|Proposal: the overhaul's build plan]]
 - [[River signs the water as people sense it|River signs: the water as people sense it]]
 - [[Subsistence worlds can each livelihood keep a village on its own|Subsistence worlds: can each livelihood keep a village on its own?]]
 - [[The build plan|The build plan]]
@@ -56,4 +56,4 @@ conversation (20 Nov: "This is still postponed but I think we should flag it so 
 - [[Survey B making, taking and keeping (W-110, agent B)|Survey B: making, taking and keeping (W-110, agent B)]]
 - [[Survey C people and society against the patterns (W-110)|Survey C: people and society against the patterns (W-110)]]
 - [[Survey D senses and interface, against the patterns hypothesis…|Survey D: senses and interface, against the patterns hypothesis…]]
-- *and 2 index or audit notes*
+- *and 3 index or audit notes*

@@ -1,0 +1,43 @@
+---
+id: WA-4
+kind: thread
+state: queued
+updated: "2026-12-08"
+---
+
+# The society layer and what the engine may know about a society (WA-4)
+
+*queued · arch · touched 8 Dec (today)*
+
+> **Next:** its own proposal file at the target's rewrite. After the 8 Dec review: no change to the claims code until [[QA-18 Where the line is for what the engine may know about a society|QA-18]] picks between §18b and §18d; add say into a building checking access (run.py:304-307) as a third place where society state changes a physical act; open: co-resident belief and disagreement, keys for barred doors (with [[WA-1 Goods with identity|WA-1]])
+
+## What it is
+The society layer and what the engine may know about a society: people enforce ([[DA-5 People enforce|DA-5]]), what a law may decide, compositions societies write, where the line is (habit and shared belief only), the media a growing society needs (target.md §18 to §18e; its own proposal at the target's rewrite)
+
+## Done so far, and what is left
+started
+
+
+## Linked
+- parent: [[W-112 Priority thread b|Priority thread b (W-112)]]
+- relates: [[DA-5 People enforce|People enforce (DA-5)]]
+- under it: [[CA-1 specworldholding.md|spec/world/holding.md (CA-1)]] (open)
+- under it: [[LA-1 The media a growing society needs, as world and information features…|The media a growing society needs, as world and information features… (LA-1)]] (open)
+- under it: [[QA-10 Whether the social structure|Whether the social structure (QA-10)]] (open)
+- under it: [[QA-15 Whether an institution's rule may make the engine refuse its own…|Whether an institution's rule may make the engine refuse its own… (QA-15)]] (closed)
+- under it: [[QA-16 Whether a law decides only what the society layer holds|Whether a law decides only what the society layer holds (QA-16)]] (open)
+- under it: [[QA-17 Whether institutions may later define their own named compositions of…|Whether institutions may later define their own named compositions of… (QA-17)]] (open)
+- under it: [[QA-18 Where the line is for what the engine may know about a society|Where the line is for what the engine may know about a society (QA-18)]] (open)
+
+
+## Mentioned by
+- [[QA-10 Whether the social structure|Whether the social structure (QA-10)]]
+- [[QA-15 Whether an institution's rule may make the engine refuse its own…|Whether an institution's rule may make the engine refuse its own… (QA-15)]]
+- [[QA-16 Whether a law decides only what the society layer holds|Whether a law decides only what the society layer holds (QA-16)]]
+- [[QA-17 Whether institutions may later define their own named compositions of…|Whether institutions may later define their own named compositions of… (QA-17)]]
+- [[QA-18 Where the line is for what the engine may know about a society|Where the line is for what the engine may know about a society (QA-18)]]
+- [[QA-24 Whether levels of abstraction|Whether levels of abstraction (QA-24)]]
+- [[W-112 Priority thread b|Priority thread b (W-112)]]
+- [[LA-1 The media a growing society needs, as world and information features…|The media a growing society needs, as world and information features… (LA-1)]]
+- [[CA-1 specworldholding.md|spec/world/holding.md (CA-1)]]
+- *and 1 index or audit notes*

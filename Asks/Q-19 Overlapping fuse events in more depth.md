@@ -24,6 +24,7 @@ Overlapping fuse events in more depth ([[D2-82 Overlapping events, a simple rule
 - [[D2-82 Overlapping events, a simple rule for now|Overlapping events, a simple rule for now (D2-82)]]
 - [[L-6 Overlapping fuse events in depth|Overlapping fuse events in depth (L-6)]]
 - [[Proposal fuse events (time to respond)|Proposal: fuse events (time to respond)]]
+- [[Reacting within the day what wakes a person, and how a sudden moment…|Reacting within the day: what wakes a person, and how a sudden moment…]]
 - [[Defence walls, the watch, gates and time to respond|Defence: walls, the watch, gates and time to respond]]
 - [[Fuse events time to respond|Fuse events: time to respond]]
 - [[02r build brief for 37.4 fuse events, noticing, things in places…|02r: build brief for 37.4: fuse events, noticing, things in places…]]

@@ -22,6 +22,8 @@ Zach, 23 Nov: 'automatically detecting and notifying of breaches should later be
 
 
 ## Mentioned by
+- [[QA-15 Whether an institution's rule may make the engine refuse its own…|Whether an institution's rule may make the engine refuse its own… (QA-15)]]
 - [[Rules as the grammar of norms claims, access and laws in the same…|Rules as the grammar of norms: claims, access and laws in the same…]]
 - [[What more people could be shown when they observe a thing a design|What more people could be shown when they observe a thing: a design]]
 - [[Signs survey every mechanism's signs, by sense and by the way a…|Signs survey: every mechanism's signs, by sense and by the way a…]]
+- *and 1 index or audit notes*

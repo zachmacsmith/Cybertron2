@@ -22,6 +22,7 @@ proposals/resources_and_goods.md; conversation
 - [[L-121 Wildlife pack K8 crafts and wild goods|Wildlife pack K8: crafts and wild goods (L-121)]]
 - [[What an agent is shown the world and its rules, not choices made for…|What an agent is shown: the world and its rules, not choices made for…]]
 - [[Proposal exchange and money|Proposal: exchange and money]]
+- [[Goods with identity pieces in the kernel|Goods with identity: pieces in the kernel]]
 - [[Proposal the economics of information|Proposal: the economics of information]]
 - [[Proposal recipes for the first worlds|Proposal: recipes for the first worlds]]
 - [[Short tags for things one can act on that have no unique name|Short tags for things one can act on that have no unique name]]

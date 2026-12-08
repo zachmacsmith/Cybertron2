@@ -42,3 +42,4 @@ devlog #17, 09 §3c
 - [[38.37 Everything an agent is shown inventory, origins, what it does…|38.37: Everything an agent is shown: inventory, origins, what it does…]]
 - [[38.40 The agent's interface a taxonomy of what it knows, how each…|38.40: The agent's interface: a taxonomy of what it knows, how each…]]
 - [[Review 38 development log of the 37.4 session (space, environment…|Review 38: development log of the 37.4 session (space, environment…]]
+- *and 1 index or audit notes*

@@ -37,4 +37,5 @@ deferred 20 Nov: deferred as [[L-105 Forays as their own track|L-105]] (02zzr)
 - [[L-126 The wildlife's core mechanisms not built|The wildlife's core mechanisms not built (L-126)]]
 - [[L-152 Travel folded into the standing rules|Travel folded into the standing rules (L-152)]]
 - [[C-6 Danger on the road|Danger on the road (C-6)]]
+- [[Reacting within the day what wakes a person, and how a sudden moment…|Reacting within the day: what wakes a person, and how a sudden moment…]]
 - *and 6 index or audit notes*

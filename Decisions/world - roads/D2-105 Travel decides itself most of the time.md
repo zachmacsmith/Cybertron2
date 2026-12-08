@@ -22,4 +22,5 @@ only fixed defaults; a call for every challenge
 ## Mentioned by
 - [[Proposal the layout of a road (stretches and landmarks)|Proposal: the layout of a road (stretches and landmarks)]]
 - [[Proposal the verbs, and what each agent is shown|Proposal: the verbs, and what each agent is shown]]
+- [[Reacting within the day what wakes a person, and how a sudden moment…|Reacting within the day: what wakes a person, and how a sudden moment…]]
 - [[Roads stretches, landmarks, crossing and meetings|Roads: stretches, landmarks, crossing and meetings]]

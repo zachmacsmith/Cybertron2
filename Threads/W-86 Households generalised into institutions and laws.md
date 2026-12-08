@@ -23,6 +23,7 @@ started
 
 ## Mentioned by
 - [[Q-47 Where the economy stops for now|Where the economy stops for now (Q-47)]]
+- [[QA-17 Whether institutions may later define their own named compositions of…|Whether institutions may later define their own named compositions of… (QA-17)]]
 - [[L-7 Waiting on a road for camps, tolls, patrols and ambushes|Waiting on a road for camps, tolls, patrols and ambushes (L-7)]]
 - [[L-18 An institution's stamp on coin|An institution's stamp on coin (L-18)]]
 - [[L-25 Beliefs, values and customs|Beliefs, values and customs (L-25)]]
@@ -36,6 +37,10 @@ started
 - [[L-156 The locked chest and its key|The locked chest and its key (L-156)]]
 - [[L-173 Rules as the grammar of norms|Rules as the grammar of norms (L-173)]]
 - [[L-174 Remove the engine's automatic detection and telling of breaches and…|Remove the engine's automatic detection and telling of breaches and… (L-174)]]
+- [[LA-1 The media a growing society needs, as world and information features…|The media a growing society needs, as world and information features… (LA-1)]]
 - [[C-4 Letters and channels|Letters and channels (C-4)]]
+- [[Goods with identity pieces in the kernel|Goods with identity: pieces in the kernel]]
+- [[Proposal the overhaul's build plan|Proposal: the overhaul's build plan]]
 - [[Rules as the grammar of norms claims, access and laws in the same…|Rules as the grammar of norms: claims, access and laws in the same…]]
-- *and 1 index or audit notes*
+- [[Reacting within the day what wakes a person, and how a sudden moment…|Reacting within the day: what wakes a person, and how a sudden moment…]]
+- *and 2 index or audit notes*

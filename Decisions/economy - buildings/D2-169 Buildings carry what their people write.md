@@ -23,6 +23,7 @@ a church as a designed building
 - [[D2-170 A line costs its own engraving|A line costs its own engraving (D2-170)]]
 - [[What an agent is shown the world and its rules, not choices made for…|What an agent is shown: the world and its rules, not choices made for…]]
 - [[Proposal buildings people make their own (descriptions and lines…|Proposal: buildings people make their own (descriptions and lines…]]
+- [[Goods with identity pieces in the kernel|Goods with identity: pieces in the kernel]]
 - [[Proposal the economics of information|Proposal: the economics of information]]
 - [[Proposal what agents know they can do (actions, recipes, buildings)|Proposal: what agents know they can do (actions, recipes, buildings)]]
 - [[Proposal law in cybertron2|Proposal: law in cybertron2]]

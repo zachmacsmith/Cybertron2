@@ -24,6 +24,7 @@ conversation (22 Nov: "conversation (22 Nov: "Let's do 2 hours")")
 ## Mentioned by
 - [[Q-69 The basis for food and work|The basis for food and work (Q-69)]]
 - [[The building clock making durable things at their real share of a…|The building clock: making durable things at their real share of a…]]
+- [[Time within a day a timeline as a spine seam|Time within a day: a timeline as a spine seam]]
 - [[U0 the basis in code (stage 1)|U0: the basis in code (stage 1)]]
 - [[U3. Materials and making the chains, the made things in kilograms…|U3. Materials and making: the chains, the made things in kilograms…]]
 - [[Clocks which systems run on which time|Clocks: which systems run on which time]]

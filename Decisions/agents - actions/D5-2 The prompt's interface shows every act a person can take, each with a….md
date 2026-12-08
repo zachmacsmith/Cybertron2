@@ -27,7 +27,6 @@ conversation (24 Nov: "The point of the redesign was about only showing people t
 - [[W-109 The prompt's interface restored|The prompt's interface restored (W-109)]]
 - [[W-202 World 0 live runs|World 0 live runs (W-202)]]
 - [[L-204 D5-2's 'every technique with what it does' not met|D5-2's 'every technique with what it does' not met (L-204)]]
-- [[The engine's architecture overhauled general mechanisms over typed…|The engine's architecture overhauled: general mechanisms over typed…]]
 - [[Each craft's lines by familiarity|Each craft's lines by familiarity]]
 - [[Brief each craft's lines by familiarity (W-205)|Brief: each craft's lines by familiarity (W-205)]]
 - [[Monocultural benchmark worlds small founders, large land, long runs|Monocultural benchmark worlds: small founders, large land, long runs]]
@@ -38,3 +37,4 @@ conversation (24 Nov: "The point of the redesign was about only showing people t
 - [[W-109 the interface from one registry report (24 Nov 2026, session…|W-109: the interface from one registry: report (24 Nov 2026, session…]]
 - [[The new prompt against the old, act by act (37.2, 24 Nov 2026)|The new prompt against the old, act by act (37.2, 24 Nov 2026)]]
 - [[Survey D senses and interface, against the patterns hypothesis…|Survey D: senses and interface, against the patterns hypothesis…]]
+- *and 1 index or audit notes*

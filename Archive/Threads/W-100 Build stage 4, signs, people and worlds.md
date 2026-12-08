@@ -29,7 +29,6 @@ done 23 Nov: built and merged: u8, u9, u11, Eelmouth remade and small; 835 passe
 
 ## Mentioned by
 - [[W-109 The prompt's interface restored|The prompt's interface restored (W-109)]]
-- [[The engine's architecture overhauled general mechanisms over typed…|The engine's architecture overhauled: general mechanisms over typed…]]
 - [[The world record's shape and its version|The world record's shape and its version]]
 - [[Brief the interface from one registry (thread W-109)|Brief: the interface from one registry (thread W-109)]]
 - [[Brief the founders' seeded lines for every built livelihood (thread…|Brief: the founders' seeded lines for every built livelihood (thread…]]
@@ -39,3 +38,4 @@ done 23 Nov: built and merged: u8, u9, u11, Eelmouth remade and small; 835 passe
 - [[The waters' mechanisms general, or fitted to the test worlds…|The waters' mechanisms: general, or fitted to the test worlds?…]]
 - [[Survey C people and society against the patterns (W-110)|Survey C: people and society against the patterns (W-110)]]
 - [[Survey D senses and interface, against the patterns hypothesis…|Survey D: senses and interface, against the patterns hypothesis…]]
+- *and 1 index or audit notes*

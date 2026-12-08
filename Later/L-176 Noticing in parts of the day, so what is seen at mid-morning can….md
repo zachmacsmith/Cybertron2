@@ -21,5 +21,7 @@ sign_timing.md gap 1; Zach 23 Nov: signs seen during the day should reach people
 
 
 ## Mentioned by
+- [[Time within a day a timeline as a spine seam|Time within a day: a timeline as a spine seam]]
+- [[Reacting within the day what wakes a person, and how a sudden moment…|Reacting within the day: what wakes a person, and how a sudden moment…]]
 - [[Live run 1 the rebuilt fishing world against the old prompt and the…|Live run 1: the rebuilt fishing world against the old prompt and the…]]
-- *and 1 index or audit notes*
+- *and 2 index or audit notes*

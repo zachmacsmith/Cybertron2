@@ -20,6 +20,7 @@ M1's unrationed `tell` and free `say`
 
 
 ## Mentioned by
+- [[Reacting within the day what wakes a person, and how a sudden moment…|Reacting within the day: what wakes a person, and how a sudden moment…]]
 - [[Work in a day|Work in a day]]
 - [[Speech at a node|Speech at a node]]
 - [[02zc the systems of cybertron2 as they stand|02zc: the systems of cybertron2 as they stand]]

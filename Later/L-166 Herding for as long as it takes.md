@@ -22,4 +22,6 @@ Zach 23 Nov (B22): 'flag for later when addign time. Herding can last for the ti
 
 
 ## Mentioned by
+- [[Time within a day a timeline as a spine seam|Time within a day: a timeline as a spine seam]]
+- [[Reacting within the day what wakes a person, and how a sudden moment…|Reacting within the day: what wakes a person, and how a sudden moment…]]
 - *and 2 index or audit notes*

@@ -30,6 +30,7 @@ devlog #8, 05 §2
 - [[Proposal fuse events (time to respond)|Proposal: fuse events (time to respond)]]
 - [[Proposal gates (entry to a place)|Proposal: gates (entry to a place)]]
 - [[Place as the engine's foundation everything is somewhere, and an…|Place as the engine's foundation: everything is somewhere, and an…]]
+- [[Time within a day a timeline as a spine seam|Time within a day: a timeline as a spine seam]]
 - [[The round|The round]]
 - [[Transport|Transport]]
 - [[Edges and travel|Edges and travel]]

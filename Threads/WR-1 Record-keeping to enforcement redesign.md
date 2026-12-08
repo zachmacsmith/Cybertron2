@@ -9,13 +9,13 @@ updated: "2026-12-08"
 
 *active · critic · touched 8 Dec (today)*
 
-> **Next:** Zach to review enforcement_redesign.md and its four open questions ([[QR-1 Whether to adopt the unified three-layer enforcement architecture|QR-1]] to [[QR-4 Whether to convert hygiene.py into a diff-only CI ratchet|QR-4]]); arch (WA-6) and c2viz (WV-5) to parent their process threads under [[WR-1 Record-keeping to enforcement redesign|WR-1]] when merging; a builder session implements PRs 1 to 4 once approved
+> **Next:** Zach to review enforcement_redesign.md and its four open questions ([[QR-1 Whether to adopt the unified three-layer enforcement architecture|QR-1]] to [[QR-4 Whether to convert hygiene.py into a diff-only CI ratchet|QR-4]]); arch ([[WA-6 Checks and CI for the overhaul|WA-6]]) and c2viz (WV-5) to parent their process threads under [[WR-1 Record-keeping to enforcement redesign|WR-1]] when merging; a builder session implements PRs 1 to 4 once approved
 
 ## What it is
-Opened by critic at Zach's ask (8 Dec 2026) as the umbrella thread for the shift from post-hoc recordkeeping to in-the-moment mechanical enforcement. Folds the records system ([[W-65 The records system|W-65]]) on main, and coordinates folding Checks and CI (WA-6 on arch's branch) and the anti-overfitting practices (WV-5 / proposals/failures_as_evidence.md on c2viz's branch) once those branches land. Design only in this session; no build code written here.
+Opened by critic at Zach's ask (8 Dec 2026) as the umbrella thread for the shift from post-hoc recordkeeping to in-the-moment mechanical enforcement. Folds the records system ([[W-65 The records system|W-65]]) on main, and coordinates folding Checks and CI ([[WA-6 Checks and CI for the overhaul|WA-6]] on arch's branch) and the anti-overfitting practices (WV-5 / proposals/failures_as_evidence.md on c2viz's branch) once those branches land. Design only in this session; no build code written here.
 
 ## Done so far, and what is left
-design drafted 8 Dec 2026 (proposal + full builder specification in docs/review/42_enforcement/design.md) from a forensic audit of hooks, GitHub Actions, hygiene trends, and active branches; [[W-65 The records system|W-65]] folded under [[WR-1 Record-keeping to enforcement redesign|WR-1]]; WA-6 and WV-5 named for folding on merge
+design drafted 8 Dec 2026 (proposal + full builder specification in docs/review/42_enforcement/design.md) from a forensic audit of hooks, GitHub Actions, hygiene trends, and active branches; [[W-65 The records system|W-65]] folded under [[WR-1 Record-keeping to enforcement redesign|WR-1]]; [[WA-6 Checks and CI for the overhaul|WA-6]] and WV-5 named for folding on merge
 
 ## Where
 - `docs/cybertron2/proposals/enforcement_redesign.md`
@@ -38,6 +38,8 @@ design drafted 8 Dec 2026 (proposal + full builder specification in docs/review/
 - [[QR-3 Whether to finish the bot-rendered views rule|Whether to finish the bot-rendered views rule (QR-3)]]
 - [[QR-4 Whether to convert hygiene.py into a diff-only CI ratchet|Whether to convert hygiene.py into a diff-only CI ratchet (QR-4)]]
 - [[W-65 The records system|The records system (W-65)]]
+- [[WA-6 Checks and CI for the overhaul|Checks and CI for the overhaul (WA-6)]]
 - [[WB-1 Report-only CI for code|Report-only CI for code (WB-1)]]
 - [[WB-2 The replay safety net|The replay safety net (WB-2)]]
 - [[Record-keeping to enforcement redesign from post-hoc auditability to…|Record-keeping to enforcement redesign: from post-hoc auditability to…]]
+- [[Proposal the overhaul's build plan|Proposal: the overhaul's build plan]]

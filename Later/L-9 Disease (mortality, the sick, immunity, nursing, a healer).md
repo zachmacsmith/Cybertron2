@@ -33,10 +33,11 @@ Disease (mortality, the sick, immunity, nursing, a healer); rot's risk feeds it 
 - [[Monocultural benchmark worlds small founders, large land, long runs|Monocultural benchmark worlds: small founders, large land, long runs]]
 - [[Proposal recipes for the first worlds|Proposal: recipes for the first worlds]]
 - [[Proposal things left in places, and who finds them|Proposal: things left in places, and who finds them]]
+- [[Time within a day a timeline as a spine seam|Time within a day: a timeline as a spine seam]]
 - [[Goods|Goods]]
 - [[Birth and death partners, children, growing up, old age, succession|Birth and death: partners, children, growing up, old age, succession]]
 - [[Things in places putting down, hiding, the dead, burial|Things in places: putting down, hiding, the dead, burial]]
 - [[02w build brief for 37.4 children and reproduction (Package D)|02w: build brief for 37.4: children and reproduction (Package D)]]
 - [[02zv the wild layer consolidated core engine changes, content…|02zv: the wild layer consolidated: core engine changes, content…]]
 - [[18 Health, environment, luxury, crime and measures the economy's…|18: Health, environment, luxury, crime and measures: the economy's…]]
-- *and 5 index or audit notes*
+- *and 6 index or audit notes*

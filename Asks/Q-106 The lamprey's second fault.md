@@ -2,6 +2,7 @@
 id: Q-106
 kind: ask
 state: open
+updated: "2026-11-24"
 ---
 
 # The lamprey's second fault (Q-106)
@@ -24,3 +25,4 @@ state: open
 
 ## Mentioned by
 - [[W-111 Priority thread a|Priority thread a (W-111)]]
+- *and 1 index or audit notes*

@@ -29,3 +29,4 @@ updated: "2026-11-24"
 - [[W-109 The prompt's interface restored|The prompt's interface restored (W-109)]]
 - [[L-204 D5-2's 'every technique with what it does' not met|D5-2's 'every technique with what it does' not met (L-204)]]
 - [[Each craft's lines by familiarity|Each craft's lines by familiarity]]
+- *and 1 index or audit notes*

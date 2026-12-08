@@ -27,4 +27,6 @@ updated: "2026-11-24"
 
 ## Mentioned by
 - [[Q-107 Which worlds the stable engine's acceptance and the comparative runs…|Which worlds the stable engine's acceptance and the comparative runs… (Q-107)]]
+- [[QA-6 Whether worlds off the standard settings|Whether worlds off the standard settings (QA-6)]]
+- [[Proposal the overhaul's build plan|Proposal: the overhaul's build plan]]
 - [[A stable engine for comparative runs everything built so far tidied…|A stable engine for comparative runs: everything built so far tidied…]]

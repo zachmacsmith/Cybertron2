@@ -18,8 +18,11 @@ conversation ("They shouldn't be that common")
 
 ## Mentioned by
 - [[D2-105 Travel decides itself most of the time|Travel decides itself most of the time (D2-105)]]
+- [[QA-22 Whether reacting within the day goes into the target as the third use…|Whether reacting within the day goes into the target as the third use… (QA-22)]]
 - [[Proposal fuse events (time to respond)|Proposal: fuse events (time to respond)]]
 - [[Proposal the layout of a road (stretches and landmarks)|Proposal: the layout of a road (stretches and landmarks)]]
+- [[Time within a day a timeline as a spine seam|Time within a day: a timeline as a spine seam]]
+- [[Reacting within the day what wakes a person, and how a sudden moment…|Reacting within the day: what wakes a person, and how a sudden moment…]]
 - [[Defence walls, the watch, gates and time to respond|Defence: walls, the watch, gates and time to respond]]
 - [[Fuse events time to respond|Fuse events: time to respond]]
 - [[The round|The round]]
@@ -29,4 +32,4 @@ conversation ("They shouldn't be that common")
 - [[02zd cybertron2 as a response to cybertron 1|02zd: cybertron2 as a response to cybertron 1]]
 - [[14 War, force and the economy (16 Nov 2026)|14: War, force and the economy (16 Nov 2026)]]
 - [[Review 38.24 Packages A and B built and run (37.2's brief 02r)|Review 38.24: Packages A and B built and run (37.2's brief 02r)]]
-- *and 1 index or audit notes*
+- *and 2 index or audit notes*

@@ -25,6 +25,7 @@ updated: "2026-11-22"
 ## Mentioned by
 - [[W-42 Where to draw the border for now|Where to draw the border for now (W-42)]]
 - [[W-44 The missing domains and a linking pass|The missing domains and a linking pass (W-44)]]
+- [[LA-1 The media a growing society needs, as world and information features…|The media a growing society needs, as world and information features… (LA-1)]]
 - [[14 War, force and the economy (16 Nov 2026)|14: War, force and the economy (16 Nov 2026)]]
 - [[15 Knowledge-making discovery, instruments, records and the…|15: Knowledge-making: discovery, instruments, records and the…]]
 - [[16 Religion, ritual and the economy (16 Nov 2026)|16: Religion, ritual and the economy (16 Nov 2026)]]

@@ -63,19 +63,44 @@
 - [[Q-43 Fixes before a second peoples run|Fixes before a second peoples run (Q-43)]] (open)
 - [[Q-42 The peoples benchmark's design before any run|The peoples benchmark's design before any run (Q-42)]] (open)
 - [[Q-35 Run findings with no owner yet|Run findings with no owner yet (Q-35)]] (open)
+- [[QA-31 The old prompt and the old learning path|The old prompt and the old learning path (QA-31)]] (open)
 - [[Q-30 livestock.md's fence upkeep (D2-130) and D4-114|livestock.md's fence upkeep (D2-130) and D4-114 (Q-30)]] (open)
+- [[QA-30 How the overhaul's code reaches main|How the overhaul's code reaches main (QA-30)]] (open)
 - [[Q-29 scheduler.md and the weather scheduler (D4-109)|scheduler.md and the weather scheduler (D4-109) (Q-29)]] (open)
 - [[Q-28 The economy check counts crops that winter will clear|The economy check counts crops that winter will clear (Q-28)]] (open)
+- [[QA-28 Whether the reply schema is held fixed for a whole stretch|Whether the reply schema is held fixed for a whole stretch (QA-28)]] (open)
+- [[QA-27 Landing the overhaul's work|Landing the overhaul's work (QA-27)]] (open)
+- [[QA-25 Whether the timeline is always on in one engine|Whether the timeline is always on in one engine (QA-25)]] (open)
 - [[Q-24a Q-24 settled in part by Zach|Q-24 settled in part by Zach (Q-24a)]] (open)
+- [[QA-24 Whether levels of abstraction|Whether levels of abstraction (QA-24)]] (open)
+- [[QA-23 Whether reacting within the day is designed as the fuse registry made…|Whether reacting within the day is designed as the fuse registry made… (QA-23)]] (open)
+- [[QA-22 Whether reacting within the day goes into the target as the third use…|Whether reacting within the day goes into the target as the third use… (QA-22)]] (open)
+- [[QA-21 Whether new code reads the season and daylight through a per-place…|Whether new code reads the season and daylight through a per-place… (QA-21)]] (open)
+- [[QA-20 Whether time within a day goes into the target and its build order as…|Whether time within a day goes into the target and its build order as… (QA-20)]] (open)
 - [[Q-19 Overlapping fuse events in more depth|Overlapping fuse events in more depth (Q-19)]] (open)
+- [[QA-19 Whether behaviour|Whether behaviour (QA-19)]] (open)
+- [[QA-18 Where the line is for what the engine may know about a society|Where the line is for what the engine may know about a society (QA-18)]] (open)
+- [[QA-17 Whether institutions may later define their own named compositions of…|Whether institutions may later define their own named compositions of… (QA-17)]] (open)
 - [[Q-16 Disease mortality, the units of the sick, immunity, nursing, a healer|Disease: mortality, the units of the sick, immunity, nursing, a healer (Q-16)]] (open)
+- [[QA-16 Whether a law decides only what the society layer holds|Whether a law decides only what the society layer holds (QA-16)]] (open)
+- [[QA-13 Which dev tools to adopt, run in CI|Which dev tools to adopt, run in CI (QA-13)]] (open)
+- [[QA-12 Whether to record as a rule|Whether to record as a rule (QA-12)]] (open)
+- [[QA-11 Whether the programme's contracts are expressed as row schemas…|Whether the programme's contracts are expressed as row schemas… (QA-11)]] (open)
+- [[QA-10 Whether the social structure|Whether the social structure (QA-10)]] (open)
 - [[Q-9 37.2's open decisions in 02f §6, 02g §7, 02h §9, 02i §8, 02j, 02k|37.2's open decisions in 02f §6, 02g §7, 02h §9, 02i §8, 02j, 02k (Q-9)]] (open)
+- [[QA-9 Whether a CI job on every push runs a small set of stored bot-played…|Whether a CI job on every push runs a small set of stored bot-played… (QA-9)]] (open)
+- [[QA-8 Whether the systems around the engine|Whether the systems around the engine (QA-8)]] (open)
+- [[QA-7 Whether each feature declares the state keys it writes and reads…|Whether each feature declares the state keys it writes and reads… (QA-7)]] (open)
+- [[QA-5 Whether documentation becomes required data|Whether documentation becomes required data (QA-5)]] (open)
+- [[QA-4 Whether new content waits only for the promotion it needs|Whether new content waits only for the promotion it needs (QA-4)]] (open)
+- [[QA-2 Whether a condition another system reads|Whether a condition another system reads (QA-2)]] (open)
+- [[QA-1 Whether the target architecture's shape is right|Whether the target architecture's shape is right (QA-1)]] (open)
 - [[Q-RR1 Checkpoint at every step, or every day plus the step's changes|Checkpoint at every step, or every day plus the step's changes (Q-RR1)]] (open)
 - [[Q-RR2 On resume, restore each agent's running conversation exactly|On resume, restore each agent's running conversation exactly (Q-RR2)]] (open)
 - [[Q-RR3 The human player's first interface|The human player's first interface (Q-RR3)]] (open)
 - [[Q-RR5 A replay test with shuffled completion order of model calls|A replay test with shuffled completion order of model calls (Q-RR5)]] (open)
 
-## Closed (104)
+## Closed (110)
 - [[Q-247 Opus heads and Haiku households in Fallowmere andor the Scattering|Opus heads and Haiku households in Fallowmere and/or the Scattering (Q-247)]]
 - [[Q-245 Whether to fix take's matching|Whether to fix take's matching (Q-245)]]
 - [[Q-237 Whether a child raised in the other people's household is played by…|Whether a child raised in the other people's household is played by… (Q-237)]]
@@ -146,8 +171,10 @@
 - [[Q-33 forays.md's open questions|forays.md's open questions (Q-33)]]
 - [[Q-32 02zv §6's decisions still open|02zv §6's decisions still open (Q-32)]]
 - [[Q-31 Does guard the field become D2-21's watch|Does `guard the field` become D2-21's watch? (Q-31)]]
+- [[QA-29 Whether the process splits Zach's decisions from engineering that…|Whether the process splits Zach's decisions from engineering that… (QA-29)]]
 - [[Q-27 Keep the 38 built verbs, or fold them back to about 22 to 24|Keep the 38 built verbs, or fold them back to about 22 to 24 (Q-27)]]
 - [[Q-26 Built without decisions, found by the 5 Nov sweep of 37.4's proposals|Built without decisions, found by the 5 Nov sweep of 37.4's proposals (Q-26)]]
+- [[QA-26 Whether acts are planned as an order with optional anchors|Whether acts are planned as an order with optional anchors (QA-26)]]
 - [[Q-25 Zach's decisions now open, in one list|Zach's decisions now open, in one list (Q-25)]]
 - [[Q-24 Built for the building package|Built for the building package (Q-24)]]
 - [[Q-23 Built for Package F|Built for Package F (Q-23)]]
@@ -156,7 +183,9 @@
 - [[Q-20 Built for Package A and B|Built for Package A and B (Q-20)]]
 - [[Q-18 D2-74 amends D4-35|D2-74 amends D4-35 (Q-18)]]
 - [[Q-17 (Closed 2 Nov|(Closed 2 Nov (Q-17)]]
+- [[QA-15 Whether an institution's rule may make the engine refuse its own…|Whether an institution's rule may make the engine refuse its own… (QA-15)]]
 - [[Q-14 (Closed 2 Nov|(Closed 2 Nov (Q-14)]]
+- [[QA-14 Whether code|Whether code (QA-14)]]
 - [[Q-13 D4-37 (whoever is owed may release a debt|D4-37 (whoever is owed may release a debt (Q-13)]]
 - [[Q-12 Decisions made with 37.2 that belong in 37.4's spec areas and are not…|Decisions made with 37.2 that belong in 37.4's spec areas and are not… (Q-12)]]
 - [[Q-11 Who holds a plot|Who holds a plot (Q-11)]]
@@ -164,10 +193,12 @@
 - [[Q-8 (Closed 2 Nov|(Closed 2 Nov (Q-8)]]
 - [[Q-7 (Closed 2 Nov|(Closed 2 Nov (Q-7)]]
 - [[Q-6 (Closed 2 Nov|(Closed 2 Nov (Q-6)]]
+- [[QA-6 Whether worlds off the standard settings|Whether worlds off the standard settings (QA-6)]]
 - [[Q-5 (Closed 2 Nov|(Closed 2 Nov (Q-5)]]
 - [[Q-4 (Closed 2 Nov|(Closed 2 Nov (Q-4)]]
 - [[QR-4 Whether to convert hygiene.py into a diff-only CI ratchet|Whether to convert hygiene.py into a diff-only CI ratchet (QR-4)]]
 - [[Q-3 (Closed 2 Nov|(Closed 2 Nov (Q-3)]]
+- [[QA-3 The replay policy|The replay policy (QA-3)]]
 - [[QR-3 Whether to finish the bot-rendered views rule|Whether to finish the bot-rendered views rule (QR-3)]]
 - [[Q-2 (Deferred 2 Nov, D4-97|(Deferred 2 Nov, D4-97 (Q-2)]]
 - [[QR-2 Whether to enforce anti-overfitting mechanically in commit-check and…|Whether to enforce anti-overfitting mechanically in commit-check and… (QR-2)]]

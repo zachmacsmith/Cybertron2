@@ -20,4 +20,5 @@ conversation ("implement something but flag this")
 - [[Q-19 Overlapping fuse events in more depth|Overlapping fuse events in more depth (Q-19)]]
 - [[L-6 Overlapping fuse events in depth|Overlapping fuse events in depth (L-6)]]
 - [[Proposal fuse events (time to respond)|Proposal: fuse events (time to respond)]]
+- [[Reacting within the day what wakes a person, and how a sudden moment…|Reacting within the day: what wakes a person, and how a sudden moment…]]
 - [[Fuse events time to respond|Fuse events: time to respond]]

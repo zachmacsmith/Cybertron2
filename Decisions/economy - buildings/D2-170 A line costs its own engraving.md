@@ -22,6 +22,7 @@ building_lines.md's first costs (1, 2, 3 units)
 ## Mentioned by
 - [[What an agent is shown the world and its rules, not choices made for…|What an agent is shown: the world and its rules, not choices made for…]]
 - [[Proposal buildings people make their own (descriptions and lines…|Proposal: buildings people make their own (descriptions and lines…]]
+- [[Goods with identity pieces in the kernel|Goods with identity: pieces in the kernel]]
 - [[Proposal the economics of information|Proposal: the economics of information]]
 - [[Proposal law in cybertron2|Proposal: law in cybertron2]]
 - [[Proposal objects placed in the world|Proposal: objects placed in the world]]

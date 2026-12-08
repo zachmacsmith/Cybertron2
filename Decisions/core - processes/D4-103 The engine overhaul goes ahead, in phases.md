@@ -26,7 +26,6 @@ new
 - [[D4-107 Processing keeps its food gain, for now|Processing keeps its food gain, for now (D4-107)]]
 - [[W-112 Priority thread b|Priority thread b (W-112)]]
 - [[L-112 A farming pack|A `farming` pack (L-112)]]
-- [[The engine's architecture overhauled general mechanisms over typed…|The engine's architecture overhauled: general mechanisms over typed…]]
 - [[Proposal crops grow by the season; can apart from works; what a…|Proposal: crops grow by the season; "can" apart from "works"; what a…]]
 - [[Economic calibration one time scale, and mechanics that make…|Economic calibration: one time scale, and mechanics that make…]]
 - [[The engine overhaul the process model, its calibration, and the…|The engine overhaul: the process model, its calibration, and the…]]
@@ -60,4 +59,4 @@ new
 - [[Survey C people and society against the patterns (W-110)|Survey C: people and society against the patterns (W-110)]]
 - [[38.63 The engine overhaul, phases 1 and 2 what was built, the…|38.63: The engine overhaul, phases 1 and 2: what was built, the…]]
 - [[38.64 The engine overhaul after phases 1 and 2 how the general…|38.64: The engine overhaul after phases 1 and 2: how the general…]]
-- *and 1 index or audit notes*
+- *and 2 index or audit notes*

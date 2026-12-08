@@ -29,8 +29,12 @@ updated: "2026-11-22"
 
 ## Mentioned by
 - [[Q-47 Where the economy stops for now|Where the economy stops for now (Q-47)]]
+- [[QA-18 Where the line is for what the engine may know about a society|Where the line is for what the engine may know about a society (QA-18)]]
 - [[W-29 Writing up the 10 Nov wild-region live run|Writing up the 10 Nov wild-region live run (W-29)]]
+- [[LA-1 The media a growing society needs, as world and information features…|The media a growing society needs, as world and information features… (LA-1)]]
+- [[Goods with identity pieces in the kernel|Goods with identity: pieces in the kernel]]
 - [[Hunting that pays a beginner, snares that are lifted, and predators…|Hunting that pays a beginner, snares that are lifted, and predators…]]
+- [[Proposal the overhaul's build plan|Proposal: the overhaul's build plan]]
 - [[River and water the runs, the weir, the mill, salt and what lives by…|River and water: the runs, the weir, the mill, salt and what lives by…]]
 - [[02zzi how an economy could scale beyond the medieval village (15 Nov…|02zzi: how an economy could scale beyond the medieval village (15 Nov…]]
 - [[04 Exchange, money, credit, markets, information and transport, from…|04: Exchange, money, credit, markets, information and transport, from…]]
@@ -48,4 +52,4 @@ updated: "2026-11-22"
 - [[02zzk where to draw the border for now the medieval village and…|02zzk: where to draw the border for now: the medieval village and…]]
 - [[Audit of 37.2's replies, 9 to 19 Nov 2026 commitments and switches|Audit of 37.2's replies, 9 to 19 Nov 2026: commitments and switches]]
 - [[02zzs the wild region's 30-day live run (10 Nov), written up|02zzs: the wild region's 30-day live run (10 Nov), written up]]
-- *and 3 index or audit notes*
+- *and 4 index or audit notes*

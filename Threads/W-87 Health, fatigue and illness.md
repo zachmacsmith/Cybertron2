@@ -19,6 +19,8 @@ started
 ## Mentioned by
 - [[Q-2 (Deferred 2 Nov, D4-97|(Deferred 2 Nov, D4-97 (Q-2)]]
 - [[Q-16 Disease mortality, the units of the sick, immunity, nursing, a healer|Disease: mortality, the units of the sick, immunity, nursing, a healer (Q-16)]]
+- [[QA-26 Whether acts are planned as an order with optional anchors|Whether acts are planned as an order with optional anchors (QA-26)]]
+- [[WA-2 Time within a day as a spine seam|Time within a day as a spine seam (WA-2)]]
 - [[L-9 Disease (mortality, the sick, immunity, nursing, a healer)|Disease (mortality, the sick, immunity, nursing, a healer) (L-9)]]
 - [[L-23 Water as a need, and the land's hidden state|Water as a need, and the land's hidden state (L-23)]]
 - [[L-26 Care's effects beyond survival|Care's effects beyond survival (L-26)]]
@@ -33,4 +35,5 @@ started
 - [[L-168 Strength as an aptitude|Strength as an aptitude (L-168)]]
 - [[L-169 Shoes, with clothing in general, and their health effects|Shoes, with clothing in general, and their health effects (L-169)]]
 - [[L-193 Overexertion costs|Overexertion costs (L-193)]]
-- *and 1 index or audit notes*
+- [[Time within a day a timeline as a spine seam|Time within a day: a timeline as a spine seam]]
+- *and 2 index or audit notes*

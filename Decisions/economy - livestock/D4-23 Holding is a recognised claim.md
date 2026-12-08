@@ -25,8 +25,11 @@ the old engine's holder field enforced by the engine
 - [[D2-87 Left things are held by nobody|Left things are held by nobody (D2-87)]]
 - [[D4-114 What is physically there can be used|What is physically there can be used (D4-114)]]
 - [[D5-20 A claim on a building or herd that another household or person holds…|A claim on a building or herd that another household or person holds… (D5-20)]]
+- [[DA-5 People enforce|People enforce (DA-5)]]
 - [[Q-11 Who holds a plot|Who holds a plot (Q-11)]]
 - [[Q-232 The claim hole|The claim hole (Q-232)]]
+- [[QA-15 Whether an institution's rule may make the engine refuse its own…|Whether an institution's rule may make the engine refuse its own… (QA-15)]]
+- [[CA-1 specworldholding.md|spec/world/holding.md (CA-1)]]
 - [[Acts made to work as they read|Acts made to work as they read]]
 - [[Proposal agreements and obligations (one system for trade, credit…|Proposal: agreements and obligations (one system for trade, credit…]]
 - [[Proposal beliefs, values and customs (flagged for later OPEN L-25)|Proposal: beliefs, values and customs (flagged for later: OPEN L-25)]]
@@ -57,8 +60,5 @@ the old engine's holder field enforced by the engine
 - [[Membership|Membership]]
 - [[Holding land and fixed things|Holding land and fixed things]]
 - [[Things in places putting down, hiding, the dead, burial|Things in places: putting down, hiding, the dead, burial]]
-- [[37.2n Labour scarcity, grinding and mills, and the plot unit|37.2n Labour scarcity, grinding and mills, and the plot unit]]
-- [[02zc the systems of cybertron2 as they stand|02zc: the systems of cybertron2 as they stand]]
-- [[02zd cybertron2 as a response to cybertron 1|02zd: cybertron2 as a response to cybertron 1]]
-- … and 16 more
-- *and 1 index or audit notes*
+- … and 19 more
+- *and 2 index or audit notes*

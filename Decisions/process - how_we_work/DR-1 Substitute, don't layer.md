@@ -24,4 +24,9 @@ conversation (8 Dec: "It doesn't matter that much if the worlds are 'byte-identi
 
 
 ## Mentioned by
+- [[QA-3 The replay policy|The replay policy (QA-3)]]
+- [[QA-6 Whether worlds off the standard settings|Whether worlds off the standard settings (QA-6)]]
+- [[QA-31 The old prompt and the old learning path|The old prompt and the old learning path (QA-31)]]
+- [[WA-7 The overhaul's build plan|The overhaul's build plan (WA-7)]]
+- [[Proposal the overhaul's build plan|Proposal: the overhaul's build plan]]
 - [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]

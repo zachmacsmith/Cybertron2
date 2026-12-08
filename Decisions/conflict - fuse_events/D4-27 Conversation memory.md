@@ -26,6 +26,7 @@ M1's fresh call each day with engine-written memory bands
 - [[What an agent is shown the world and its rules, not choices made for…|What an agent is shown: the world and its rules, not choices made for…]]
 - [[Proposal fuse events (time to respond)|Proposal: fuse events (time to respond)]]
 - [[Proposal what an agent is shown each round, attention, and…|Proposal: what an agent is shown each round, attention, and…]]
+- [[Time within a day a timeline as a spine seam|Time within a day: a timeline as a spine seam]]
 - [[Fuse events time to respond|Fuse events: time to respond]]
 - [[Memory and reasoning|Memory and reasoning]]
 - [[Prompts|Prompts]]

@@ -25,6 +25,7 @@ two-sided acts chosen in the same morning only
 - [[Proposal shelter|Proposal: shelter]]
 - [[When people talk, and what it costs by reach, with an evening at the…|When people talk, and what it costs: by reach, with an evening at the…]]
 - [[Standing rules how a household eats, and what it keeps back|Standing rules: how a household eats, and what it keeps back]]
+- [[Time within a day a timeline as a spine seam|Time within a day: a timeline as a spine seam]]
 - [[The round|The round]]
 - [[Speech at a node|Speech at a node]]
 - [[17 The household's own work, care and kinship (16 Nov 2026)|17: The household's own work, care and kinship (16 Nov 2026)]]

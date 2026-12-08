@@ -32,7 +32,7 @@
 - [[L-3 (Closed 2 Nov|(Closed 2 Nov (L-3)]]: closed by agent
 - [[O-2 Make the eleven bulk processes take up to their batch|Make the eleven bulk processes take up to their batch (O-2)]]: closed by agent
 
-## Active threads (22)
+## Active threads (27)
 
 **37.2**
 - [[W-29 Writing up the 10 Nov wild-region live run|Writing up the 10 Nov wild-region live run (W-29)]]  
@@ -58,13 +58,25 @@
 - [[W-108 The waters calibrated across many generated environments|The waters calibrated across many generated environments (W-108)]]  
   next: both reads done (sweep.md, generality.md); the proposal waters_general.md with Zach (Q-98, Q-99); then 5b…
 - [[W-110 The engine's design patterns surveyed against the whole engine and…|The engine's design patterns surveyed against the whole engine and… (W-110)]]  
-  next: four survey agents by area; then 37.2 synthesises a proposal
+  next: arch: surveys A and B checked complete against the brief; synthesised into target.md (W-112); close once Zach…
 - [[W-112 Priority thread b|Priority thread b (W-112)]]  
-  next: a new session takes it (proposals/architecture_overhaul.md, Start here): finish surveys A and B, then the…
+  next: Landing: waits on Zach's answer to QA-27 (push documents and records to main, tools/records.py as a pull…
 
 **37.4**
 - [[W-113 Consolidating 37.4's threads and the open asks|Consolidating 37.4's threads and the open asks (W-113)]]  
   next: Zach: the six grouped decisions
+
+**arch**
+- [[WA-1 Goods with identity|Goods with identity (WA-1)]]  
+  next: proposal written (proposals/goods_with_identity.md, discussion); Zach to read it; its 6 open questions; then…
+- [[WA-2 Time within a day as a spine seam|Time within a day as a spine seam (WA-2)]]  
+  next: DA-7 decided (planning with anchors, sleep, durations, effort by class); spec asked of 37.4 and 37.2 on the…
+- [[WA-3 Reacting within the day|Reacting within the day (WA-3)]]  
+  next: proposal written (proposals/within_day_wakes.md, discussion, from target.md §23, §23b); Zach: QA-22, QA-23…
+- [[WA-7 The overhaul's build plan|The overhaul's build plan (WA-7)]]  
+  next: plan written (proposals/overhaul_build_plan.md, discussion). Zach: a go on phase 0 (the safety net: OA-1…
+- [[WA-8 Building phase 0 of the overhaul's build plan|Building phase 0 of the overhaul's build plan (WA-8)]]  
+  next: Left-behind fixes carried (PR 4: bench's 11 and W4-1; D5-4 already on main), run through builder's behaviour…
 
 **bench**
 - [[W-201 Monocultural benchmark worlds|Monocultural benchmark worlds (W-201)]]  
@@ -121,18 +133,27 @@
 - [[W-28 The Cybertron 2 website|The Cybertron 2 website (W-28)]]  
   next: Zach sets up the Netlify site and the subdomain; `python -m c2viz.site.viewer_publish` after each publish…
 
-## Queued and paused (26)
-[[W-12 Forays trips out into the land and back, with what is found and told|W-12]] Forays: trips out into the land and back, with what is found and told, [[W-58 The runs world with a model to each household|W-58]] The runs world with a model to each household, [[W-67 Extending the wildlife economy|W-67]] Extending the wildlife economy, [[W-68 Writing 37.2's decisions into the spec (about 52 missing)|W-68]] Writing 37.2's decisions into the spec (about 52 missing), [[W-70 Verbs and livelihood archetypes, before the engine rework|W-70]] Verbs and livelihood archetypes, before the engine rework, [[W-76 The timber economy|W-76]] The timber economy, [[W-86 Households generalised into institutions and laws|W-86]] Households generalised into institutions and laws, [[W-87 Health, fatigue and illness|W-87]] Health, fatigue and illness, [[W-88 The coast and the sea|W-88]] The coast and the sea, [[W-89 Trade between villages markets, carriage, what flows where|W-89]] Trade between villages: markets, carriage, what flows where, [[W-90 Textiles and clothing|W-90]] Textiles and clothing, [[W-91 Pottery and clay crocks, ovens, daub, bricks|W-91]] Pottery and clay: crocks, ovens, daub, bricks, [[W-92 Boats, barrels and the cooper|W-92]] Boats, barrels and the cooper, [[W-93 Demography and growth|W-93]] Demography and growth, [[W-94 Timed actions|W-94]] Timed actions, [[W-95 Stone and quarrying|W-95]] Stone and quarrying, [[W-96 Space unified everywhere|W-96]] Space unified everywhere, [[W-106 Stage 5 of the wave, works|W-106]] Stage 5 of the wave, works, [[W-107 Stage 5b of the wave, the gaps closed|W-107]] Stage 5b of the wave, the gaps closed, [[W-209 Two arms on a cut-down Fallowmere|W-209]] Two arms on a cut-down Fallowmere, [[W-210 Design the first bicultural world|W-210]] Design the first bicultural world, [[W-211 Marchwater's first runs|W-211]] Marchwater's first runs, [[W-212 Narrowdale, the second bicultural world|W-212]] Narrowdale, the second bicultural world, [[W-213 Narrowdale's first arm|W-213]] Narrowdale's first arm, [[W-214 Narrowdale's swapped arm|W-214]] Narrowdale's swapped arm, [[W-215 The craft comparison's third arm|W-215]] The craft comparison's third arm
+## Queued and paused (29)
+[[W-12 Forays trips out into the land and back, with what is found and told|W-12]] Forays: trips out into the land and back, with what is found and told, [[W-58 The runs world with a model to each household|W-58]] The runs world with a model to each household, [[W-67 Extending the wildlife economy|W-67]] Extending the wildlife economy, [[W-68 Writing 37.2's decisions into the spec (about 52 missing)|W-68]] Writing 37.2's decisions into the spec (about 52 missing), [[W-70 Verbs and livelihood archetypes, before the engine rework|W-70]] Verbs and livelihood archetypes, before the engine rework, [[W-76 The timber economy|W-76]] The timber economy, [[W-86 Households generalised into institutions and laws|W-86]] Households generalised into institutions and laws, [[W-87 Health, fatigue and illness|W-87]] Health, fatigue and illness, [[W-88 The coast and the sea|W-88]] The coast and the sea, [[W-89 Trade between villages markets, carriage, what flows where|W-89]] Trade between villages: markets, carriage, what flows where, [[W-90 Textiles and clothing|W-90]] Textiles and clothing, [[W-91 Pottery and clay crocks, ovens, daub, bricks|W-91]] Pottery and clay: crocks, ovens, daub, bricks, [[W-92 Boats, barrels and the cooper|W-92]] Boats, barrels and the cooper, [[W-93 Demography and growth|W-93]] Demography and growth, [[W-94 Timed actions|W-94]] Timed actions, [[W-95 Stone and quarrying|W-95]] Stone and quarrying, [[W-96 Space unified everywhere|W-96]] Space unified everywhere, [[W-106 Stage 5 of the wave, works|W-106]] Stage 5 of the wave, works, [[W-107 Stage 5b of the wave, the gaps closed|W-107]] Stage 5b of the wave, the gaps closed, [[W-209 Two arms on a cut-down Fallowmere|W-209]] Two arms on a cut-down Fallowmere, [[W-210 Design the first bicultural world|W-210]] Design the first bicultural world, [[W-211 Marchwater's first runs|W-211]] Marchwater's first runs, [[W-212 Narrowdale, the second bicultural world|W-212]] Narrowdale, the second bicultural world, [[W-213 Narrowdale's first arm|W-213]] Narrowdale's first arm, [[W-214 Narrowdale's swapped arm|W-214]] Narrowdale's swapped arm, [[W-215 The craft comparison's third arm|W-215]] The craft comparison's third arm, [[WA-4 The society layer and what the engine may know about a society|WA-4]] The society layer and what the engine may know about a society, [[WA-5 Levels of abstraction|WA-5]] Levels of abstraction, [[WA-6 Checks and CI for the overhaul|WA-6]] Checks and CI for the overhaul
 
-## Decided this week (5)
+## Decided this week (13)
+- [[DA-8 The overhaul's build starts with phase 0 of the build plan|The overhaul's build starts with phase 0 of the build plan (DA-8)]]
+- [[DA-7 Within a day|Within a day (DA-7)]]
+- [[DA-6 No abstracted societies run elsewhere in a world, for now|No abstracted societies run elsewhere in a world, for now (DA-6)]]
 - [[DV-3 A seeded population may be young, with few or no elders|A seeded population may be young, with few or no elders (DV-3)]]
 - [[DR-2 Shared records and decisions live on main, never stranded on feature…|Shared records and decisions live on main, never stranded on feature… (DR-2)]]
 - [[DR-1 Substitute, don't layer|Substitute, don't layer (DR-1)]]
+- [[DA-5 People enforce|People enforce (DA-5)]]
+- [[DA-4 Code (cybertron2, c2viz, tests, tools, pyproject.toml) lands on…|Code (cybertron2/, c2viz/, tests/, tools/, pyproject.toml) lands on… (DA-4)]]
+- [[DA-3 The architecture's checks|The architecture's checks (DA-3)]]
+- [[DA-2 Analyses (the capacity model, the gate check) hold no physics of…|Analyses (the capacity model, the gate check) hold no physics of… (DA-2)]]
+- [[DA-1 World generation is a pipeline of stages, each adding to one world…|World generation is a pipeline of stages, each adding to one world… (DA-1)]]
 - [[DV-1 Every new record id|Every new record id (DV-1)]]
 - [[D5-28 The lines a person keeps word for word|The lines a person keeps word for word (D5-28)]]
 
 ## The world, by area
 - **agents**: [[agents - actions|actions]], [[agents - aims|aims]], [[agents - models|models]], [[agents - modifiers|modifiers]], [[agents - standing_orders|standing_orders]], [[agents - work|work]]
+- **architecture**: [[architecture - checks|checks]], [[architecture - satellites|satellites]]
 - **conflict**: [[conflict - combat|combat]], [[conflict - defence|defence]], [[conflict - fuse_events|fuse_events]], [[conflict - raids|raids]]
 - **core**: [[core - architecture|architecture]], [[core - clocks|clocks]], [[core - processes|processes]], [[core - round|round]], [[core - world_schema|world_schema]]
 - **economy**: [[economy - agreements|agreements]], [[economy - buildings|buildings]], [[economy - goods|goods]], [[economy - livestock|livestock]], [[economy - lodging|lodging]], [[economy - money_and_markets|money_and_markets]], [[economy - production|production]], [[economy - transport|transport]]

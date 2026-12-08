@@ -25,6 +25,7 @@ conversation ("I do think having an evening at the building or camp where people
 - [[Proposal the economics of information|Proposal: the economics of information]]
 - [[When people talk, and what it costs by reach, with an evening at the…|When people talk, and what it costs: by reach, with an evening at the…]]
 - [[Standing rules how a household eats, and what it keeps back|Standing rules: how a household eats, and what it keeps back]]
+- [[Time within a day a timeline as a spine seam|Time within a day: a timeline as a spine seam]]
 - [[The round|The round]]
 - [[Prompts|Prompts]]
 - [[Speech at a node|Speech at a node]]

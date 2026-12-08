@@ -101,4 +101,5 @@ done 24 Nov: the gate at a run's start, the old water worlds' traps, the lamprey
 - [[L-187 Regressions from the wave for stage 5b|Regressions from the wave for stage 5b (L-187)]]
 - [[L-188 Smaller regressions from the wave|Smaller regressions from the wave (L-188)]]
 - [[L-189 Interface and resolver faults from World 0b's refusals|Interface and resolver faults from World 0b's refusals (L-189)]]
-- … and 9 more
+- … and 8 more
+- *and 1 index or audit notes*

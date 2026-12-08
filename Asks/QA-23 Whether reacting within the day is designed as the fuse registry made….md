@@ -1,0 +1,28 @@
+---
+id: QA-23
+kind: ask
+state: open
+updated: "2026-12-08"
+---
+
+# Whether reacting within the day is designed as the fuse registry made… (QA-23)
+
+*open · arch*
+
+## The question
+
+
+**Recommended:** yes, in that order; self-set watches only after a run measures whether models write conditions at all
+
+**Default:** none: open for Zach
+
+
+## Linked
+- parent: [[WA-3 Reacting within the day|Reacting within the day (WA-3)]]
+
+
+## Mentioned by
+- [[WA-3 Reacting within the day|Reacting within the day (WA-3)]]
+- [[Proposal the overhaul's build plan|Proposal: the overhaul's build plan]]
+- [[Reacting within the day what wakes a person, and how a sudden moment…|Reacting within the day: what wakes a person, and how a sudden moment…]]
+- *and 1 index or audit notes*

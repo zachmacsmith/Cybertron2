@@ -25,5 +25,6 @@ Overlapping fuse events in depth
 
 
 ## Mentioned by
+- [[Reacting within the day what wakes a person, and how a sudden moment…|Reacting within the day: what wakes a person, and how a sudden moment…]]
 - [[Fuse events time to respond|Fuse events: time to respond]]
 - *and 2 index or audit notes*

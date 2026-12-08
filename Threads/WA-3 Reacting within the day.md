@@ -1,0 +1,37 @@
+---
+id: WA-3
+kind: thread
+state: active
+updated: "2026-12-08"
+---
+
+# Reacting within the day (WA-3)
+
+*active · arch · touched 8 Dec (today)*
+
+> **Next:** proposal written (proposals/within_day_wakes.md, discussion, from target.md §23, §23b); Zach: [[QA-22 Whether reacting within the day goes into the target as the third use…|QA-22]], [[QA-23 Whether reacting within the day is designed as the fuse registry made…|QA-23]]; waits on the timeline ([[WA-2 Time within a day as a spine seam|WA-2]]); the dry run counting would-be wakes before any model wake
+
+## What it is
+Reacting within the day: the fuse registry made general (world events, appointments, a person's own capped watches, stages inside long acts such as a hunt), one gate, one decision form as a continuation of the person's conversation, a resumable act; with what a model call costs, measured (proposals/within_day_wakes.md)
+
+## Done so far, and what is left
+started
+
+
+## Linked
+- waits on: [[WA-2 Time within a day as a spine seam|Time within a day as a spine seam (WA-2)]]
+- relates: [[W-94 Timed actions|Timed actions (W-94)]]
+- bears on: [[W-112 Priority thread b|Priority thread b (W-112)]]
+- under it: [[QA-22 Whether reacting within the day goes into the target as the third use…|Whether reacting within the day goes into the target as the third use… (QA-22)]] (open)
+- under it: [[QA-23 Whether reacting within the day is designed as the fuse registry made…|Whether reacting within the day is designed as the fuse registry made… (QA-23)]] (open)
+
+
+## Mentioned by
+- [[QA-22 Whether reacting within the day goes into the target as the third use…|Whether reacting within the day goes into the target as the third use… (QA-22)]]
+- [[QA-23 Whether reacting within the day is designed as the fuse registry made…|Whether reacting within the day is designed as the fuse registry made… (QA-23)]]
+- [[QA-24 Whether levels of abstraction|Whether levels of abstraction (QA-24)]]
+- [[QA-28 Whether the reply schema is held fixed for a whole stretch|Whether the reply schema is held fixed for a whole stretch (QA-28)]]
+- [[Proposal the overhaul's build plan|Proposal: the overhaul's build plan]]
+- [[Time within a day a timeline as a spine seam|Time within a day: a timeline as a spine seam]]
+- [[Reacting within the day what wakes a person, and how a sudden moment…|Reacting within the day: what wakes a person, and how a sudden moment…]]
+- *and 1 index or audit notes*

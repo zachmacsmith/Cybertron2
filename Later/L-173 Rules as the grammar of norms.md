@@ -19,3 +19,8 @@ Speculation, Zach 23 Nov; proposals/rules_as_norms.md.
 - parent: [[W-86 Households generalised into institutions and laws|Households generalised into institutions and laws (W-86)]]
 - bears on: [[W-86 Households generalised into institutions and laws|Households generalised into institutions and laws (W-86)]]
 - bears on: [[W-89 Trade between villages markets, carriage, what flows where|Trade between villages: markets, carriage, what flows where (W-89)]]
+
+
+## Mentioned by
+- [[QA-15 Whether an institution's rule may make the engine refuse its own…|Whether an institution's rule may make the engine refuse its own… (QA-15)]]
+- *and 1 index or audit notes*
