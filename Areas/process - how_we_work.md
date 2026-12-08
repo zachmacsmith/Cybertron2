@@ -4,7 +4,7 @@
 
 > Every rule Zach has set about how the work is done, in one place (D2-253): how things are recorded and tracked, how he is asked and shown things, how code, commits and branches go, what may be built or run without him, where documents go. Each line cites its decision, or the rule it was first writte
 
-## Decided (25)
+## Decided (26)
 - [[D2-232 The records as items|The records as items (D2-232)]]
 - [[D2-233 One tool for the records|One tool for the records (D2-233)]]
 - [[D2-234 Documents in the web|Documents in the web (D2-234)]]
@@ -29,6 +29,7 @@
 - [[D2-354 The architecture is a healthy balance, not a strict one|The architecture is a healthy balance, not a strict one (D2-354)]]
 - [[D2-355 Tests a change runs only the tests of the modules it touches|Tests: a change runs only the tests of the modules it touches (D2-355)]]
 - [[DR-1 Substitute, don't layer|Substitute, don't layer (DR-1)]]
+- [[DR-2 Shared records and decisions live on main, never stranded on feature…|Shared records and decisions live on main, never stranded on feature… (DR-2)]]
 - [[DV-1 Every new record id|Every new record id (DV-1)]]
 
 ## Open here

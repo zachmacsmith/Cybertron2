@@ -20,4 +20,5 @@ hand edits in three to six files per event
 
 
 ## Mentioned by
+- [[DR-2 Shared records and decisions live on main, never stranded on feature…|Shared records and decisions live on main, never stranded on feature… (DR-2)]]
 - [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
