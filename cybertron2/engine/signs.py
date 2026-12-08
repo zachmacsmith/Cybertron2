@@ -19,10 +19,10 @@ from cybertron2.engine.data import CROPS as CROPS_
 from cybertron2.engine.world import num_word
 
 
-def _farming() -> bool:
+def _farming(packs) -> bool:
     """Farming's pack is on in the world in hand (W-69: a world may switch it off)."""
     from cybertron2.engine import packs as PK
-    return PK.on({"pack": "farming"})
+    return PK.on({"pack": "farming"}, packs)
 
 
 def _k(n) -> str:
@@ -170,7 +170,7 @@ PASTURE = [
          knack="herd", text=lambda x: f"the grass on {x.nm} will not carry the beasts much longer"),
     dict(when=lambda x: x.grass is not None and x.grass > 0.8, sense="sight", p=0.06, tags=["animals"],
          text=lambda x: f"good grass on {x.nm}"),
-    dict(when=lambda x: x.grass is not None and x.grass > 0.7 and x.season == "summer" and _farming(), sense="sight", p=0.15,
+    dict(when=lambda x: x.grass is not None and x.grass > 0.7 and x.season == "summer" and _farming(x.here.packs), sense="sight", p=0.15,
          tags=["animals"], knack="hay", text=lambda x: f"the grass on {x.nm} is long enough to cut for hay"),
     dict(when=lambda x: x.grass is not None and x.grass < 0.6 and x.season == "winter", sense="sight", p=0.15,
          tags=["animals", "food", "season"], knack="herd",

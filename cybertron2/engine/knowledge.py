@@ -11,10 +11,11 @@ import math
 from cybertron2.engine.data import RESOURCES, FITTINGS, LEVELS, SKILL, SKILL_WORDS, TECHNIQUES, TRY
 
 
-def basic(tech) -> bool:
-    """Known to everyone: a basic craft of a pack the world has on (D4-103)."""
+def basic(tech, packs) -> bool:
+    """Known to everyone: a basic craft of a pack the world has on (D4-103). `packs` is the world's (PK.of(w), here.packs,
+    mind.packs)."""
     from cybertron2.engine import packs as PK
-    return bool(TECHNIQUES[tech].get("basic")) and PK.on(TECHNIQUES[tech])
+    return bool(TECHNIQUES[tech].get("basic")) and PK.on(TECHNIQUES[tech], packs)
 
 
 def label(tech) -> str:
@@ -53,12 +54,12 @@ def doing(tech, iface=False) -> str:
     return str(d.get("does") or (d["label"] if iface else titled(tech)))
 
 
-def resolve(x, verb=None):
+def resolve(x, verb=None, *, packs):
     """A technique from what an agent wrote: its name, an alias, or a word of its label (one done by `verb` first); only those of
     the world's packs (D4-103)."""
     from cybertron2.engine import packs as PK
     x = str(x or "").strip().lower()
-    live = PK.techniques()
+    live = PK.techniques(packs)
     order = sorted(live, key=lambda t: TECHNIQUES[t]["verb"] != verb) if verb else list(live)
     if x in live and (verb is None or TECHNIQUES[x]["verb"] == verb):
         return x
@@ -70,11 +71,11 @@ def resolve(x, verb=None):
 
 
 # ---------------------------------------------------------------------- skill by practice (D2-52; 02n §4: calibrate)
-def curve(tech):
+def curve(tech, packs):
     if (TECHNIQUES.get(tech) or {}).get("curve") == "hard":                    # the hunt's own curve (brief 4 §2.6)
         lo, hi = SKILL["hard"]
         return float(lo), float(hi)
-    lo, hi = SKILL["basic" if basic(tech) else "trade"]
+    lo, hi = SKILL["basic" if basic(tech, packs) else "trade"]
     return float(lo), float(hi)
 
 
@@ -87,17 +88,17 @@ def tau(tech) -> float:
     return float(SKILL["tau"])
 
 
-def skill_of_practice(tech, p) -> float:
+def skill_of_practice(tech, p, packs) -> float:
     """Skill from units of practice: work at large rises toward its top as 1 - e^(-p / tau) (D2-52); the hunt geometrically, from x1
     to its top in `top_hard` units (brief 4c §3.3: about x3 half way)."""
-    lo, hi = curve(tech)
+    lo, hi = curve(tech, packs)
     if hard(tech):
         return round(lo * (hi / lo) ** min(1.0, max(0.0, p) / float(SKILL["top_hard"])), 4)
     return round(lo + (hi - lo) * (1 - math.exp(-max(0.0, p) / tau(tech))), 4)
 
 
-def practice_of_skill(tech, sk) -> float:
-    lo, hi = curve(tech)
+def practice_of_skill(tech, sk, packs) -> float:
+    lo, hi = curve(tech, packs)
     if hard(tech):
         return float(SKILL["top_hard"]) * min(1.0, max(0.0, math.log(max(float(sk), lo) / lo) / math.log(hi / lo)))
     share = min(0.999, max(0.0, (sk - lo) / (hi - lo)))
@@ -118,15 +119,16 @@ def practice_x(here, tech) -> float:
 
 # ---------------------------------------------------------------------- the store (engine side: seeding and the learn primitive)
 def seed(w, name, spec_agent) -> None:
+    from cybertron2.engine import packs as PK
     k = w.s["know"].setdefault(name, {})
     for tech, v in (spec_agent.get("knows") or {}).items():
         if tech in TECHNIQUES:                                                  # basic work too, for its practice (D2-52)
             lvl, sk = (v, None) if isinstance(v, str) else (v.get("level", "known"), v.get("skill"))
-            sk = float(sk) if sk is not None else curve(tech)[0]
-            k[tech] = {"level": "known" if basic(tech) else lvl, "skill": sk, "seen": 0, "wins": 0, "fails": 0,
+            sk = float(sk) if sk is not None else curve(tech, PK.of(w))[0]
+            k[tech] = {"level": "known" if basic(tech, PK.of(w)) else lvl, "skill": sk, "seen": 0, "wins": 0, "fails": 0,
                        "source": "from your upbringing", "since": -1}
     for tech, src in (spec_agent.get("aware_of") or {}).items():
-        if tech in TECHNIQUES and not basic(tech):
+        if tech in TECHNIQUES and not basic(tech, PK.of(w)):
             k.setdefault(tech, {"level": "aware", "skill": 0.6, "seen": 0, "wins": 0, "fails": 0, "source": src, "since": -1})
     lv = ("rough", "capable", "known")                                         # a seeded mason walls (D4-97): worlds written before
     mason = [r for t, r in k.items() if TECHNIQUES[t].get("trade") == "mason" and t != "wall" and r["level"] in lv]   # walling gated stone
@@ -151,7 +153,7 @@ def seed_world(w) -> list:
         if not fit:
             continue
         who = sorted(fit)[int(w.rng("known-somewhere", tech).random() * len(fit))]
-        w.s["know"].setdefault(who, {})[tech] = {"level": "known", "skill": curve(tech)[0], "seen": 0, "wins": 0, "fails": 0,
+        w.s["know"].setdefault(who, {})[tech] = {"level": "known", "skill": curve(tech, PK.of(w))[0], "seen": 0, "wins": 0, "fails": 0,
                                                  "source": "from your upbringing", "since": -1}
         out.append((tech, who))
     return out
@@ -178,9 +180,9 @@ def level(mind, tech):
     if tech not in TECHNIQUES:
         return None
     from cybertron2.engine import packs as PK
-    if not PK.on(TECHNIQUES[tech], getattr(mind, "packs", None)):          # not a craft of this world (D4-103)
+    if not PK.on(TECHNIQUES[tech], mind.packs):                             # not a craft of this world (D4-103)
         return None
-    if basic(tech):
+    if basic(tech, mind.packs):
         return "known"
     r = rec(mind, tech)
     return r["level"] if r else None
@@ -189,18 +191,20 @@ def level(mind, tech):
 def skill(mind, tech) -> float:
     """The multiplier one's practice gives (D2-52): basic work 1.0 to 1.5, a trade 0.5 to 2.0, the hunt 1 to 8 (brief 4c §3.1)."""
     r = rec(mind, tech)
-    sk = float(r.get("skill", curve(tech)[0])) if r else (curve(tech)[0] if basic(tech) else 1.0)
-    return max(curve(tech)[0], sk) if hard(tech) else sk                    # never below the bare-handed novice (brief 4c §3.1)
+    sk = float(r.get("skill", curve(tech, mind.packs)[0])) if r else (curve(tech, mind.packs)[0] if basic(tech, mind.packs) else 1.0)
+    return max(curve(tech, mind.packs)[0], sk) if hard(tech) else sk                    # never below the bare-handed novice (brief 4c §3.1)
 
 
 def skill_word(x, tech=None, w=None) -> str:
-    lo, hi = curve(tech) if tech else SKILL["trade"]
+    """The word for a skill. Read without a world (`w` None: a card shown on its own), no pack is on."""
+    packs = w.packs if w is not None else ()
+    lo, hi = curve(tech, packs) if tech else SKILL["trade"]
     from cybertron2.engine import learning as LR
     if tech and w is not None and not hard(tech):                            # the class's range (u9 §4.2)
-        lo, hi = LR.curve_range(tech)
+        lo, hi = LR.curve_range(tech, w.packs)
     share = max(0.0, (x - lo) / (hi - lo))
     word = next(word for t, word in SKILL_WORDS if share >= t)
-    return "ordinary" if word == "novice" and tech and basic(tech) else word
+    return "ordinary" if word == "novice" and tech and basic(tech, packs) else word
 
 
 def where(here, tech, graves=False) -> list:
@@ -548,7 +552,7 @@ def doable(here, mind) -> list:
             continue
         lvl = level(mind, tech)
         from cybertron2.engine import packs as PK
-        if t.get("crew") and lvl not in ("rough", "capable", "known") and PK.on(t, getattr(mind, "packs", None)):
+        if t.get("crew") and lvl not in ("rough", "capable", "known") and PK.on(t, mind.packs):
             lvl = "known"                                                     # anyone can work on a crew (D2-66), of this world's packs
         if lvl not in ("rough", "capable", "known") or t["verb"] == "build" or (t.get("yield") or {}).get("kind") == "clear_built":
             continue
@@ -578,18 +582,18 @@ def tried(here, mind, tech, ok, units=1) -> str:
     if not hard(tech):
         return LR.tried(here, mind, tech, ok, units)
     r = rec(mind, tech)
-    if r is None and basic(tech):
-        mind.know[tech] = r = {"level": "known", "skill": curve(tech)[0], "seen": 0, "wins": 0, "fails": 0, "source": "", "since": here.day}
+    if r is None and basic(tech, mind.packs):
+        mind.know[tech] = r = {"level": "known", "skill": curve(tech, mind.packs)[0], "seen": 0, "wins": 0, "fails": 0, "source": "", "since": here.day}
     if r is None:
         return ""
     r["wins" if ok else "fails"] = r.get("wins" if ok else "fails", 0) + 1
     lb = here.p.get("labour") or {}
-    sk0 = float(r.get("skill", curve(tech)[0]))
+    sk0 = float(r.get("skill", curve(tech, mind.packs)[0]))
     if float(lb.get("fade_rate", 0) or 0):
         r["practised"] = here.day                                              # for skill's fading (D4-103 phase 2)
         if r.get("peak") is not None and sk0 < float(r["peak"]) - 1e-9:         # coming back to a skill once held (D4-105)
             units = float(units) * float(lb.get("relearn", 1.0))
-    r["skill"] = skill_of_practice(tech, practice_of_skill(tech, sk0) + float(units) * practice_x(here, tech))
+    r["skill"] = skill_of_practice(tech, practice_of_skill(tech, sk0, mind.packs) + float(units) * practice_x(here, tech), mind.packs)
     if r.get("peak") is not None and r["skill"] > float(r["peak"]):
         r["peak"] = r["skill"]
     if r["level"] == "known":
@@ -605,7 +609,7 @@ def tried(here, mind, tech, ok, units=1) -> str:
 
 def saw(here, mind, tech, actor, k=1) -> bool:
     """Seeing it done: three sightings (watching counts double) give a rough idea."""
-    if basic(tech):
+    if basic(tech, mind.packs):
         return False
     r = rec(mind, tech)
     if r is None:

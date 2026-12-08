@@ -75,14 +75,14 @@ def schema_for(here, mind) -> dict:
     """The reply schema with closed arguments as enums of what the agent knows; free text stays free."""
     people, buildings, parcels, herds, nodes, holds = _known(mind)
     from cybertron2.engine import packs as PK
-    techs = sorted(t for t in TECHNIQUES if KN.level(mind, t) is not None and t not in MODIFIERS) or sorted(t for t in PK.techniques() if t not in MODIFIERS)
+    techs = sorted(t for t in TECHNIQUES if KN.level(mind, t) is not None and t not in MODIFIERS) or sorted(t for t in PK.techniques(here.packs) if t not in MODIFIERS)
     s = copy.deepcopy(SCHEMA)
     a = s["properties"]["actions"]["items"]["properties"]
     a["do"]["enum"] = list(dict.fromkeys([v for v in V.VERBS if V.verb_here(here, v)] + sorted({c for d in FUSE.values() for c in d["choices"] + d.get("also", [])})))
     a["on trouble"]["enum"] = TECHNIQUES["on trouble"]["values"]
     a["meeting"] = {"type": "string", "enum": TECHNIQUES["meeting"]["values"]}
     # the night's choices are in the one schema, so an urgent call continues the agent's conversation (D2-84; a new schema restarts it)
-    a["item"]["enum"] = PK.items()
+    a["item"]["enum"] = PK.items(here.packs)
     a["what"]["enum"] = techs + [x for x in ("shelter", "shelter and food") if x not in techs]
     # "at" stays free text: a place, a building, or a child cared for (work care at <the child>); the verbs refuse what is not there
     # "to" stays free text: it names a place, a way as the roads name it (an unexplored one too: D4-47), a person, a household or a
@@ -267,7 +267,7 @@ def _place_lines(here, mind=None) -> list:
         what = sorted({t for t, d in TECHNIQUES.items() if p["cover"] in (d.get("at") or {}).get("covers", [])
                        and (d.get("draws") in (None, "plot", "crop") or d.get("draws") in p["res"] or (d.get("draws") == "herd" and herds))
                        and (d.get("yield") or {}).get("ground", p.get("ground")) == p.get("ground")
-                       and (mind is None or d.get("crew") or KN.level(mind, t) in ("rough", "capable", "known")) and PK.on(d)
+                       and (mind is None or d.get("crew") or KN.level(mind, t) in ("rough", "capable", "known")) and PK.on(d, here.packs)
                        and ((d.get("yield") or {}).get("kind") != "gate" or not FM.ready(here, t, pid))})   # a gate only where one is
         shares = _share_words(here, pid, p)
         held = "" if any(x.startswith("held: ") for x in shares) else _holders(here, ("parcel", pid))

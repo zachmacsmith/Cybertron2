@@ -132,7 +132,7 @@ class World:
     def __init__(self, spec: dict):
         self.spec = renamed(spec)
         from cybertron2.engine import packs as PK
-        PK.use(self)
+        PK.of(self)                                                             # a world's packs_off is checked when it is built
         self.seed = int(spec.get("seed", 1))
         self.days = int(spec["days"])
         self.p = merge(PHYSICS, spec.get("physics") or {})
@@ -405,6 +405,12 @@ class World:
         return min(int(m["max"]), int(m["per_day"]) + extra)
 
     # ------------------------------------------------------------------ time and chance
+    @property
+    def packs(self) -> tuple:
+        """The world's switched-on packs (D4-103), read from its file each time: the world's own, never a module's (build plan 1.1)."""
+        from cybertron2.engine import packs as PK
+        return PK.of(self)
+
     @property
     def d(self) -> int:
         return self.s["day"]

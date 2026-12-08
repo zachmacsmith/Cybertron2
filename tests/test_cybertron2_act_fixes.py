@@ -51,9 +51,9 @@ def test_move_into_a_full_store_leaves_the_rest_at_its_door():
 
 
 def test_offers_say_what_the_work_is_for_and_every_day():
-    legs = AG.parse_legs("work 2 days on the water wheel", 3)
+    legs = AG.parse_legs("work 2 days on the water wheel", 3, packs=())
     assert legs == [{"work": 2, "done": 0, "by": None, "on": "on the water wheel"}]
-    assert AG.parse_legs("2 grain every day for 5 times", 3)[0]["when"] == {"every": 1, "times": 5, "next": 4}
+    assert AG.parse_legs("2 grain every day for 5 times", 3, packs=())[0]["when"] == {"every": 1, "times": 5, "next": 4}
     leg = {**legs[0], "from": "Piers", "to": "Hugh"}
     assert AG.leg_text(leg) == "Piers works 2 days for Hugh, on the water wheel (0 done)"
 

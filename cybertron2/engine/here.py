@@ -14,7 +14,7 @@ class Here:
     def __init__(self, w, name, transit=False):
         self._w = w
         from cybertron2.engine import packs as PK
-        PK.use(w)                                                               # the world's switched-on packs (D4-103)
+        self.packs = PK.of(w)                                                   # the world's switched-on packs (D4-103)
         self.name = name
         self.node = w.at(name)
         if self.node is None and not transit:                                  # on the road: only for an urgent call (D2-81)
@@ -768,7 +768,7 @@ class Mind:
 
     def __init__(self, w, name):
         from cybertron2.engine import packs as PK
-        self.packs = PK.use(w)                                             # the world's switched-on packs (D4-103)
+        self.packs = PK.of(w)                                              # the world's switched-on packs (D4-103)
         self.name = name
         self.know = w.s["know"].setdefault(name, {})
         self.store = w.s["mind"][name]

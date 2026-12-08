@@ -17,11 +17,11 @@ from cybertron2.engine import knowledge as KN
 from cybertron2.engine.data import TECHNIQUES
 
 
-def hunting(a) -> str | None:
+def hunting(a, packs) -> str | None:
     """The hunting method an act names (a gather by a hunt in the wild layer, not a set work), or None."""
     if not isinstance(a, dict) or str(a.get("do", "")).lower().strip() != "gather":
         return None
-    tech = KN.resolve(a.get("what"), "gather")
+    tech = KN.resolve(a.get("what"), "gather", packs=packs)
     if tech is None:
         return None
     d = TECHNIQUES.get(tech) or {}
@@ -61,7 +61,7 @@ def _better(w, names, acts) -> str:
 
     def key(n):
         a = acts[n]
-        tech = hunting(a)
+        tech = hunting(a, w.packs)
         skill = float(((w.s["know"].get(n) or {}).get(tech) or {}).get("skill", 0.0))
         fam = (w.s["mind"].get(n) or {}).get("familiar") or {}
         named = WL._wanted(a.get("looking for"), kinds)
@@ -79,7 +79,7 @@ def resolve(w, plans: dict) -> dict:
     acts = {}
     for n, plan in sorted(plans.items()):
         for j, a in enumerate(plan or []):
-            if hunting(a):
+            if hunting(a, w.packs):
                 acts[n] = a
                 break
     at = {n: w.at(n) for n in acts}
@@ -153,7 +153,7 @@ def cost(here, a, c, left) -> int:
     search) and turns back when they are spent."""
     if not a.get("_party") or a.get("_party") == here.name or c <= left:
         return c
-    tech = hunting(a)
+    tech = hunting(a, here.packs)
     search = int(TECHNIQUES[tech]["units"]) if tech else c
     walk = c - search
     return left if left >= walk + 1 else c

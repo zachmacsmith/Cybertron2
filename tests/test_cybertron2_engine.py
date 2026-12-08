@@ -303,7 +303,7 @@ def test_giving_or_leaving_goods_pays_a_debt():
 
 def test_promises_read_season_dates():
     w = world()
-    legs = AG.parse_legs("1 copper tool by autumn day 3", 0, w.calendar)
+    legs = AG.parse_legs("1 copper tool by autumn day 3", 0, w.calendar, packs=w.packs)
     c = w.calendar(legs[0]["when"]["by"])
     assert (c["season"], c["day"]) == ("autumn", 3)
 

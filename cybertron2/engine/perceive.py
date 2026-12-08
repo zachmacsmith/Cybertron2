@@ -287,10 +287,10 @@ def knack(mind, f) -> float:
     if not k or k not in TECHNIQUES:
         return 1.0
     r = mind.know.get(k)
-    lo = KN.curve(k)[0]
-    if r and (r.get("level") == "known" and (not KN.basic(k) or float(r.get("skill", lo)) >= lo + 0.05)):
+    lo = KN.curve(k, mind.packs)[0]
+    if r and (r.get("level") == "known" and (not KN.basic(k, mind.packs) or float(r.get("skill", lo)) >= lo + 0.05)):
         return 2.0
-    return 1.0 if KN.basic(k) else 0.5                                        # ordinary hands read basic work's signs as usual
+    return 1.0 if KN.basic(k, mind.packs) else 0.5                                        # ordinary hands read basic work's signs as usual
 
 
 def practised(mind) -> set:
@@ -302,8 +302,8 @@ def practised(mind) -> set:
         r = mind.know.get(t)                                                   # reading at the expert's skill (u8 §0)
         if t not in TECHNIQUES or not isinstance(r, dict) or r.get("level") not in ("rough", "capable", "known"):
             continue
-        lo, hi = KN.curve(t)
-        if KN.basic(t) and float(r.get("skill", lo)) < lo + 0.1:
+        lo, hi = KN.curve(t, mind.packs)
+        if KN.basic(t, mind.packs) and float(r.get("skill", lo)) < lo + 0.1:
             continue
         out.add("fish")
         if r.get("level") == "known" and float(r.get("skill", lo)) >= lo + float(NOTICING.get("expert_at", 0.8)) * (hi - lo):
@@ -311,10 +311,10 @@ def practised(mind) -> set:
     for t, r in mind.know.items():
         if t not in TECHNIQUES or not isinstance(r, dict) or r.get("level") != "known":
             continue
-        if not KN.basic(t) or float(r.get("skill", KN.curve(t)[0])) >= KN.curve(t)[0] + 0.1:
+        if not KN.basic(t, mind.packs) or float(r.get("skill", KN.curve(t, mind.packs)[0])) >= KN.curve(t, mind.packs)[0] + 0.1:
             out.add(t)
             out.update(TECHNIQUES[t].get("reads_as") or [])                     # a way of a work reads its signs (the wild hunts: "hunt")
-            lo, hi = KN.curve(t)
+            lo, hi = KN.curve(t, mind.packs)
             if float(r.get("skill", lo)) >= lo + float(NOTICING.get("expert_at", 0.8)) * (hi - lo):   # the expert's reading (L3)
                 out.add(f"expert:{t}")
                 out.update(f"expert:{x}" for x in (TECHNIQUES[t].get("reads_as") or []))
@@ -553,7 +553,7 @@ def evening(w, attend: dict, today: dict, skip=None) -> dict:
         doer = here.person(tgt_raw) if tgt_raw else None
         for f in F:
             tech, actor = f.get("tech"), f.get("actor")
-            if not tech or not actor or actor == name or tech not in TECHNIQUES or KN.basic(tech):
+            if not tech or not actor or actor == name or tech not in TECHNIQUES or KN.basic(tech, w.packs):
                 continue
             k = 0
             if doer == actor:

@@ -854,7 +854,7 @@ def ground_mult(p, par) -> float:
 
 
 def master_share(here, mind, tech) -> float:
-    lo, hi = KN.curve(tech)
+    lo, hi = KN.curve(tech, mind.packs)
     return max(0.0, min(1.0, (KN.skill(mind, tech) - lo) / (hi - lo)))
 
 

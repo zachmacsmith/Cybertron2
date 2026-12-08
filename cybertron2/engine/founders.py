@@ -1148,7 +1148,7 @@ def SM2(c):
 def SM3(c):
     """The skilled class (learning.cls) and practice alone against teaching (learning.ALONE, D2-326)."""
     from cybertron2.engine import learning as LR
-    if LR.cls("smelt") != "skilled":
+    if LR.cls("smelt", ()) != "skilled":                                       # smelting is of no pack
         return None
     k = {2: "twice", 3: "three times"}.get(int(round(LR.ALONE)), f"{LR.ALONE:g} times")
     return f"Smithing is skilled work: tries alone get one there in time, but take {k} as many as with a teacher at the anvil."
@@ -1353,7 +1353,7 @@ def BU4(c):
     """D2-324: building work is units times skill (verbs._build_act); an expert's skill against a beginner's (livelihoods.skill_for's
     bands on the class range of a timber room)."""
     from cybertron2.engine import learning as LR
-    lo, hi = LR.curve_range("medium room")
+    lo, hi = LR.curve_range("medium room", ())                              # building is of no pack
     expert, beginner = lo + 0.775 * (hi - lo), lo + 0.125 * (hi - lo)
     r = expert / beginner
     if r < 1.6:

@@ -80,9 +80,9 @@ def test_an_unpractised_craft_fades_partly_and_comes_back_quickly():
     n = "Edric"
     L = PHYSICS["labour"]
     k = w.s["know"][n]
-    tech = next(t for t, r in k.items() if isinstance(r, dict) and r.get("skill") and r["skill"] > KN.curve(t)[0] + 0.1)
+    tech = next(t for t, r in k.items() if isinstance(r, dict) and r.get("skill") and r["skill"] > KN.curve(t, w.packs)[0] + 0.1)
     from cybertron2.engine import learning as LR
-    lo = LR.curve_range(tech)[0] if not KN.hard(tech) else KN.curve(tech)[0]
+    lo = LR.curve_range(tech, w.packs)[0] if not KN.hard(tech) else KN.curve(tech, w.packs)[0]
     best = k[tech]["skill"]
     after = LR.fade_params(w)[0]                                                 # on the life clock (D2-307)
     k[tech]["practised"] = 0
