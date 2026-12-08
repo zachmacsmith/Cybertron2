@@ -1,13 +1,13 @@
 ---
 id: OA-9
 kind: offer
-state: open
+state: accepted
 updated: "2026-12-08"
 ---
 
 # Two further cuts for Zach's yes (OA-9)
 
-*open · arch*
+*accepted, by zach · arch*
 
 ## The offer
 
@@ -16,10 +16,8 @@ updated: "2026-12-08"
 
 **Default applies on:** 2026-12-11
 
+**Zach's answer:** 8 Dec: "Are you ok just trimming things? I want the engine codebase to be its most consolidated version before the proper restructure. Also tidying other things up as we go."
+
 
 ## Linked
 - parent: [[WA-8 Building phase 0 of the overhaul's build plan|Building phase 0 of the overhaul's build plan (WA-8)]]
-
-
-## Mentioned by
-- [[WA-8 Building phase 0 of the overhaul's build plan|Building phase 0 of the overhaul's build plan (WA-8)]]
