@@ -39,7 +39,21 @@ These are c2viz's choices for the lean plan, drawn partly from a review Zach pas
 
 ## Still to cut (OV-11)
 
-Two routes still do one thing: the people (forward simulated and backward built; OV-16, waits on Zach, Q-45) and capacity (C1 to C5 and heat H1 to H5; A4). Then the files beside each world and `keep_land`'s fall back (after A5); the 18 world-editing scripts; `settle`'s backtracking.
+Cut 8 Dec (Zach: "Removing the legacy routes from generator yes"): checks that swallowed a crash (the predators' check passed as
+"not checked"; the capacity check refused with the error) now raise; dead code (`gates.making_report`, `ecology.BAND_NAMES`); the
+scripts nothing reads (`make_wild_region`, its run published; `make_wild_tests`, never committed; `make_eelmouth_small`,
+`make_runs_models`, their files kept; `seed_water_traps`, a one-off fix; `peoplegen/calibration`, WV-2's measurement, its results
+kept); the generator keeps rain in a world's cells, so the calibration worlds' copy of the climate step (which crashed on w12) and
+their copies of the soil tables are gone.
+
+Left, each until what it waits on:
+- **The people's two builds** (forward simulated, backward built): OV-16, Q-45; compared side by side (OV-20).
+- **The scripts still used** (their frozen files are read by tests and CI; each patch becomes a statement word or a stage, as
+  02_statement.md §4.2 to §4.4 lays out): `make_ladder` (a `burden` aim, `holds` and herd words), `make_water_worlds` and
+  `make_nutrition_runs` (fish stocked by a stage, not `water_stocks`; `crafts`, `things`, `stores`, `not: [farming]`), `make_peoples`
+  (backward `members` stated; it replaces every person after the land is sized to others), `make_eelmouth` (tests call `remake`),
+  `make_calibration_worlds` (its table as twelve statements and a range file).
+- **The files beside each world and `keep_land`'s fall back:** after A5.
 
 ## Open, for Zach
 
