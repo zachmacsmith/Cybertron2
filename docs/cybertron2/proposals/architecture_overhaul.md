@@ -1,94 +1,143 @@
-# The engine's architecture overhauled: general mechanisms over typed rows, with systems owning only their own specifics
+# The engine's architecture overhauled: parts with a one-way import rule, features as data on shared mechanisms, systems owning only their own specifics
 
-**Status:** discussion, accepted in part: DA-1, DA-2, DA-5, DA-6 (6 to 8 Dec 2026; opened 24 Nov 2026), opened at Zach's ask. Builds on `feature_packages.md` (16 Nov, ready for a decision, not
-built). Nothing decided beyond the decisions it cites.
-**Owner:** to be assigned (a new session takes it; 37.2 hands over). **Thread:** W-112 (priority thread b), with the patterns
-survey W-110 under it.
+**Status:** discussion, accepted in part: DA-2, DA-3, DA-5, DA-6, DA-11 (DA-1 replaced by DA-11), with DA-4 and DA-12 for how its
+code lands and DA-8 for how its build starts (6 to 8 Dec 2026; opened 24 Nov 2026 at Zach's ask). The parts, the import rule,
+write ownership, the lifecycle of mechanisms and the redesigns are not decided. What is decided is in
+[spec/architecture/](../spec/architecture/README.md).
+**Owner:** arch. **Thread:** W-112, with the build plan WA-7 under it.
 
-## Start here (for the agent taking this thread)
+This file is the current design, rewritten on 8 Dec (offer OA-8) as one text. It supersedes
+`docs/review/41_architecture/target.md` (24 Nov to 8 Dec, sections in date order, later ones overriding earlier ones). Each part has
+its own proposal file:
 
-1. Read CLAUDE.md, `docs/cybertron2/spec/process/how_we_work.md` (D2-353 to D2-357), `engine_overhaul.md` (37.4's process model,
-   D4-103, accepted 7 Nov: the earlier overhaul this one must fit), `feature_packages.md` in full (the earlier
-   plan: six categories, the kind registry, packages with manifests, `requires` and `unless`, phases 0 to 5, 26 to 39 builder-days)
-   and its inventory (`docs/review/40_feature_packages/inventory_A.md` to `inventory_E.md`).
-2. The patterns survey (W-110), `docs/review/37_growth/02zzzm_patterns/`: `brief.md` (the hypothesis and the questions),
-   `C_people.md` and `D_senses.md` (complete), `A_physics.md` and `B_making.md` (stopped part way: their summaries are written,
-   the rest is to finish), and the branch counters beside them.
-3. The evidence of how things broke: `docs/review/37_growth/02zzzh_hunt_fish/wave_regressions.md`, `prompt_compare.md`,
-   `build_gaps.md`; `docs/review/37_growth/02zzzl_waters_calib/generality.md`.
-4. `python3 tools/records.py surface W-112` and `surface W-110`.
-5. Coordinate with W-111 (the stable engine for runs, `stable_engine_for_runs.md`): experiments run on a pinned tag; this thread
-   changes `main` in small merges after the tag and never under a running experiment.
+| Part | Proposal |
+|---|---|
+| the kernel | [architecture_kernel.md](architecture_kernel.md); goods with identity in [goods_with_identity.md](goods_with_identity.md) (WA-1) |
+| the world rules | [architecture_world_rules.md](architecture_world_rules.md): features, shared mechanisms, write ownership, the lifecycle, the promotion queue |
+| society | [architecture_society.md](architecture_society.md) (WA-4) |
+| minds | [architecture_minds.md](architecture_minds.md); levels of behaviour in [architecture_levels.md](architecture_levels.md) (WA-5) |
+| the day | [architecture_day.md](architecture_day.md); the timeline in [time_of_day.md](time_of_day.md) (WA-2), wakes in [within_day_wakes.md](within_day_wakes.md) (WA-3) |
+| the run harness | [architecture_harness.md](architecture_harness.md), with the experiment as its own layer |
+| satellites (outside the engine) | [architecture_satellites.md](architecture_satellites.md) |
+| checks and CI | the critic's [enforcement_redesign.md](enforcement_redesign.md) (WR-1; WA-6 folds under it) |
 
 ## Summary
 
-Zach (24 Nov): "I seem to keep aiming for supposedly general architectures and then they break and you build around them.
-Building upon the previous proposed architectural reshuffle, I need to dig into everything and figure out how I should shuffle to
-support the new processes." The engine has general parts that work (the primitives and chokepoint, the renewal registry, the food
-web over kinds' rows, techniques as rows, the sign row and the noticing rule), but each content wave has added mechanisms beside
-them rather than through them, faster than the clean-up passes remove them. This thread designs the target architecture and the
-way to reach it, so that most of the world is data on shared, extendable mechanisms, systems own their specifics inside
-themselves (D2-354), and the process keeps it so without Zach having to ask (D2-353).
+Zach (24 Nov): "I seem to keep aiming for supposedly general architectures and then they break and you build around them." The
+spine of the engine holds: one state, one chokepoint, keyed draws, the journal and replay. What breaks is the joins. Every session
+wrote the field it needed from where it stood; four shapes recur (a hub switching on a row field, a special case by name in a general
+path, a feature editing another's table at import, a long procedure naming every feature); and nothing says who owns what.
 
-## What has been going wrong (the evidence so far)
+The design:
+- **Six parts inside the engine**, each importing only the parts before it: the kernel, the world rules, society, minds, the day,
+  and the run harness. Satellites (builders, analyses, players, readers) sit outside and depend on the engine, never the reverse.
+- **Features are data on shared mechanisms** (D2-353, D2-354). A feature adds rows and registers behaviours; it brings its own
+  mechanism only where nothing shared fits, and that mechanism is promoted when a second feature needs the same shape.
+- **Every record has one owner.** Others change it only through the owner's named operations and read it through its queries.
+- **Contracts sit at boundaries only**, each a row schema checked at load, a signature checked at registration and one conformance
+  test over every implementation.
+- **Three redesigns** found on 8 Dec: goods with identity in the kernel; claims split three ways; agreements as speech and acts.
 
-- **Branches on named things are rising:** in area A from about 0.7 to 1.2 per 100 lines (23 Oct to 14 Nov) to 3.4 to 3.9 in the wave
-  (A_physics §8); in area D from 24.7 to 33.4 per 1,000 lines at every snapshot (D_senses §6). Counted by the surveys: A 393 sites
-  (about 250 should be properties), B 345 (about 265), C 375 (282 added in the wave), D 508 (about 150 in functions should be
-  properties).
-- **Properties transposed into side tables keyed by names:** about 45 in A, about 30 in B, 192 entries in C's modules (e.g.
-  `learning.CLASS_OF`, the book's `KIND_GOODS` and `SEEN`, three disagreeing lists of verb names), so "the row" is assembled nowhere
-  and checked nowhere.
-- **Parallel systems instead of extensions:** five sign-row formats; about 20 subject walkers; nine name resolvers in area C alone
-  that disagree; seven separate matchers of intentions; three familiarity curves; condition logic in four modules; nine copies of
-  "a work built up in units over days".
-- **Interface and text by hand:** the act table replaced by eleven hand-written sentences (W-100), 95 hand-written event lines in
-  the act handlers, word-list parsing of replies and of the book's "seen" conditions (false firings: "few fish rising" fires a rule
-  on "the river rising").
-- **World content patched outside the pipeline:** resident fish stocked by makers, runs on set nights, households pinned, the
-  river's size lost at the land-to-world write.
-- **Half-built decisions and silent failures:** D2-306 and D2-304 built in half; the founders' skipped ids, an unknown cue key,
-  raising sign conditions, an attend's fallback, all silent; no registry checked at load.
-- **Process:** briefs named feature units (D2-244) but not the rule against names; reviews checked behaviour and tests, not shape;
-  replay kept old paths alive with no rule for when they may go; infrastructure passes came one to two weeks after the spread they
-  repair (D_senses §7, C_people §6).
+## The proposal
 
-## The hypothesis and what the surveys found missing
+### 1. What counts as engine
 
-The survey's hypothesis (brief.md): typed rows checked at load; behaviour on properties, never names; general mechanisms (stocks,
-pulses, processes, set gear, lives and wear, acts, signs, the book); one name resolver; generated worlds entire. The surveys find
-its centre right and the set **too few and partly wrongly cut**. Patterns they say are needed:
+Anything whose change can alter a run's journal or prompts for a given world and seed (target.md §15 item 1). Everything else is a
+satellite.
 
-| From | Missing pattern |
+### 2. The parts and the import direction
+
+| Part | Holds | Today, mostly |
+|---|---|---|
+| **1. Kernel** | the state and its schema, assembled from fragments each feature declares; `apply` and the generic primitives (goods, places, bodies); causes; keyed draws; the calendar; the per-world context (which packs are on); the place-scoped gateway through which an act reads and writes; the journal's writer; a plain registry helper; the goods store, with pieces (WA-1). Names no feature. | half of `world.py`; `schema.py`, `packs.py`, `journal.py`; part of `here.py` |
+| **2. World rules** | features and the shared mechanisms promoted from them. Each contributes rows, a state fragment, named operations, act handlers, pure rules, phases and seed steps. The physical world only. | `farm`, `herds`, the wild (`engine/wild.py` and `wild/`), `waters`, `process`, `stores`, `gear`, `roads`, `life`, `climate`, `buildings`; most of `night.py` and `verbs.py` |
+| **3. Society** | habit and a co-resident group's shared belief, at most (QA-18); institution kinds as rows; its own operations and queries; the answers to ports the physical side declares | parts of `world.py`, `here.py`, `book.py`, `agreements.py`, `life.py` |
+| **4. Minds** (the instrument) | signs and the noticing rule, memory, the prompt, the interface registry, the resolver and the parse; it writes only the mind tables | `signs`, `perceive`, `memory`, `converse`, `prompt`, `core`, `view`, `iface`, `shapes`, `tags` |
+| **5. The day** | the one hand-ordered list of phases, which the run and branching both read; the act loop; a day context; the player port; the wiring of society's answers into the physical ports | `run.py`'s loop, `night.night`'s order, `evening`, `fuse`, `settle`, `parties` |
+| **6. Run harness** | resume, branching, the command line, the run's start, cost | the rest of `run.py`, `branch.py`, `api.py` |
+
+**The import rule, as allowed edges** (an edge not listed is a breach):
+
+| A module in | May import |
 |---|---|
-| A | habitat (where a stock lives and its K); couplings (one population acting on another); coupled populations (the food web); movement along a network (runs, ranging, storms); driven layers and conditions derived from their memory (frost, snow, spate, ice); type transitions (forest to scrub, a dam, ice, a site); places that group places (a water body over parcels, areas, stretches); analyses that re-derive the physics (capacity, gate checks) |
-| B | works (a change built up in units over days, then an effect); bodies with parts (rooms, storeys, fittings, weir sections, strips); keeping by risk and remedy; drawing a need from ordered sources (eating, fodder, fuel, inputs); (two more in B's unfinished part) |
-| C | records with terms and a settling step (agreements, offers, claims, offices, the book); matched intentions (partner, try, teach and learn, join and admit, care, parties, offers); familiarity with a curve (crafts, places, kinds, landmarks); one condition grammar shared by rules, pulses, signs and the founders' lines; the day's order as a phase list; seeded lines as template rows; one resolver |
-| D | the observer (what a person's knowledge, stage, office and holding let them see); the mind's dated records; a subject registry with walkers and contexts; signs split into state rows, act and craft bundles, and the noticing rule; lines known without a roll; the reply schema built from the act registry |
+| the kernel | nothing else in the engine |
+| a feature (world rules) | the kernel; shared mechanisms; the public names of the features its manifest `requires` |
+| a shared mechanism | the kernel; the mechanisms it declares |
+| society | the kernel; the world rules' public operations and queries |
+| minds | the kernel; the world rules' and society's queries |
+| the day | every part above |
+| the run harness | every part above |
+| a satellite | the engine only through its one touch file; the engine imports no satellite |
 
-Several of these are feature_packages.md's object model (records, layers, populations, minds) not yet built; others are new.
+The physical side never imports society. Where physics needs a social answer (whose store to draw from by default, whom a use
+concerns, where a person sleeps, what follows a birth or a death), it declares a port, and the day wires society's answer into it
+(dependency inversion; architecture_society.md).
 
-## The proposal (the work of this thread)
+A counter of backward imports may only fall (contracts.md §5). At d2a08834 there are four: `run.py` imports the capacity model and
+the gate check, and `wild/areas.py` imports the generator twice. A fifth, `generate.py` importing `peoplegen`, is a builder inside
+`engine/` and leaves with the builders.
 
-1. **Finish the survey:** areas A and B to the brief's end (mechanisms, branches, misfits, taxonomy, history, process).
-2. **The target architecture** (draft 1, 24 Nov, for Zach: [41_architecture/target.md](../../review/41_architecture/target.md): one registry
-   form checked at load, three layers (core, shared mechanisms, features), and a lifecycle in which a feature's own mechanism is
-   promoted to the shared layer at its second user), reconciling the surveys with feature_packages.md: the categories of thing (its six, revised), the
-   general mechanisms and what each reads, the shared core every mechanism uses (one registry schema with required fields checked
-   at load, one condition grammar, one name resolver, the phase list, stable sign names), the extension points each mechanism offers
-   so a feature extends it instead of bypassing it, and what a system may own as its specifics and where they live (D2-354).
-3. **The map** (first pass, 24 Nov: [41_architecture/map.md](../../review/41_architecture/map.md), generated table beside it):
-   every mechanism the surveys list (about 390) to its home in the target, and every named branch and side table to the
-   property it becomes; what stays legitimately by name.
-4. **The migration** (first pass, 24 Nov: [41_architecture/estimate.md](../../review/41_architecture/estimate.md): about 44 to 67
-   builder-days; the cheap first tier 9 to 15): phases on `main` in small merges (feature_packages §9.1), each against golden journals and prompt
-   snapshots; the replay policy (when an old path may go, and which old runs it ends); the order (the shared core first: registry
-   checks, conditions, resolver, phase list; then the mechanisms; then the content moved onto them), with estimates.
-5. **Guards and process,** written into `how_we_work.md` on Zach's word: the brief template's architecture section; the review
-   checklist (named branches, hand text, word lists, silent skips, maker patches, coverage); load checks; the named-branch guard (a
-   list that only shrinks); the interface coverage test; a sign-row check; tests by module (D2-355); an architecture audit at each
-   wave's end with its findings recorded.
-6. **How it meets W-111:** experiments on the tag; the overhaul after it; fixes to the tag merged forward.
+**Two knots the sources leave open:**
+1. **Where features register signs and prompt lines.** target.md §15 has features registering sign rows and prompt lines into minds
+   without importing minds. But minds come after the world rules, so a feature cannot import minds' registry. §16 puts these
+   registries in the kernel. Then minds owns only the noticing rule and the rendering. Recommended: §16's answer.
+2. **Who calls memory.** target.md §19's memory interface is called from feature code today (roads record a landmark crossed;
+   things count what was found). Features cannot import minds. Either a feature emits an event and minds' noticing writes the
+   memory (as spec/core/architecture.md already has perception write the mind, D1-4), or what physics keeps about a person
+   (practice, familiarity) is the feature's own state, not memory. Recommended: both, by case; QA-38.
+
+### 3. The kinds of things
+
+| Kind | Example | Part |
+|---|---|---|
+| state fragment, owned by one feature | stocks on parcels; `wild` | kernel assembles; feature owns |
+| row, static and switchable by pack | a technique; a wild kind | its feature |
+| primitive or named operation, the only writer of a record | `transfer`; `herd.lose` | kernel (generic); feature (named) |
+| rule, pure | a renewal rule; spoilage | world rules |
+| act handler, returning a result object | the yield kind `stock` | world rules |
+| phase | regrowth; the wild's night | registered by its feature, ordered by the day |
+| seed step | install waters | its feature |
+| sign row, named | a run's dawn cue | registered by its feature |
+| query, read-only | what a parcel holds | its owner |
+| port | default sources | declared by physics, answered by society |
+| player | model, bot, person | behind the day's player port |
+| stage | ecology; livelihoods | builder (satellite) |
+| reader | c2viz | satellite |
+
+### 4. Registries and their load checks
+
+D2-353 already decides that every registry is checked when it loads. The design adds how:
+- **Plain registries first.** Each is a dict, a decorator and its own check, as `renewal.py` and `iface.check` are. A common form
+  is extracted only after three exist (target.md §15 item 6). The 24 Nov "one registry form" is the expected result, not the first
+  build.
+- **Every row schema declares** its fields and types, units and clocks for quantities (spec/core/clocks.md already requires
+  clocks of rates), links to other rows by name, its required documentation (D2-350), and `decided` (the decisions it builds).
+- **The load check fails the world build**, naming the row and the field: a missing field, a bad type, a link that does not
+  resolve, a behaviour not registered, two names or aliases the resolver can reach that collide.
+- **Registration order is fixed and frozen after load.** Replay compares bytes and the engine iterates in insertion order
+  (journal.py:41-44), so moving rows must not reorder them silently.
+- **No row compares to a literal.** Code reads a row's properties, links and chosen behaviour; it never compares a row's own name
+  to a literal (D2-353). The count of such sites is a report, not a failing guard (§15 item 7); the failing guards are the
+  counters of contracts.md §5.
+
+### 5. Contracts
+
+As contracts.md (QA-11): a contract is a row schema checked at load, a signature checked at registration, and one conformance test
+over every registered implementation. Contracts sit only at boundaries: between parts, between features, to satellites, and
+across time (the state, the journal, the built world, the prompt and the reply). There are none inside a feature. A contract is
+frozen at its second implementation and a machine check.
+
+| Bin | Contracts |
+|---|---|
+| solidify now | the state's shape (`schema.py`, version 16 at d2a08834); the journal; the chokepoint; keyed draws; `iface.check`; touch files; import direction |
+| require when each registry is built | act handler (`ctx` in, result `{ok, code, text, data}` out); rule (pure, `ctx` read-only, no `w`); phase (declares what it writes); seed step; row schemas; sign rows; named predicates; feature manifests |
+| named, not frozen | player; built-world schema (c2viz's `world_format/`, CA-2); builder stage; reply schema and the instrument's version; read model; society's ports; an engine-side model service (forays) |
+
+**Two additions found on 8 Dec (target.md §21):**
+1. **A society-independence property test:** an act a person explicitly chooses has the same physical outcome whatever the
+   society's records say. It is DA-5 made checkable for institutions' rules; whether it holds for rights and claims too is QA-16.
+2. **Row schemas callable at runtime,** so a definition agents make (QA-17) is checked as a designer's row is. Needed only if QA-17
+   is answered yes.
 
 ### What the overhaul leaves room for: features beside it (8 Dec)
 
@@ -112,30 +161,107 @@ after an outside review (8 Dec) read the table as things to build.
 
 WA-2 and WA-3 stand beside W-112 and bear on it (`bears_on`), rather than sitting under it.
 
+*8 Dec (OA-8): DA-7 has since decided planning within the day (anchors, sleep as a quantity, chosen durations, effort by class).
+Once DA-7 is built, the night reads each act's units spent and its intensity class, so the act result will carry both. The timeline itself (QA-20, QA-25) is still open. Goods with identity (WA-1, under W-112) adds the pieces moved to
+the act result and the goods primitives, if QA-40 is answered yes.*
+
+### 6. Patterns adopted and rejected
+
+Adopted (each the standard pattern it is, target.md §20): plain registries with load checks; a functional core and an imperative
+shell (pure rules called by phases, analyses and bots alike); command and result objects for acts; an explicit phase list with a
+day context; ports and adapters for satellites and for society; the generation pipeline (DA-11); per-world context; state fragments
+with owners; stored bot replays, prompt snapshots and the checkpoint-plus-changes property test; counters that only fall.
+
+Rejected: a full entity-component system (few entity kinds; speed is not the constraint); plugin discovery or an event bus (the
+order of effects is the stimulus, so registration is one explicit ordered list); full event sourcing (checkpoints and recorded
+replies already give replay); phases sorted by dependency; a long-lived refactor branch; abstracted societies run elsewhere in a
+world (DA-6).
+
+### 7. The code as it stands
+
+Measured on main at d2a08834 (8 Dec, after pull request 20) unless marked. Counts by pattern are approximate.
+
+| Measure | Now | Earlier figure |
+|---|---|---|
+| `cybertron2/engine/*.py` | 68 modules, 37,500 lines; `wild/` 3,867 | 36,293 (24 Nov) |
+| imports inside functions, `engine/` and `wild/` | 1,073 | 1,034 (6 Dec) |
+| engine modules in one import loop, counting imports inside functions | 44 of 68; none at module level | 26 of 44 (16 Nov) |
+| backward imports (engine to a satellite) | 4, plus `generate.py` to `peoplegen` | 5 (6 Dec, including the prototype's publisher, now gone) |
+| `Here`'s private world reached outside `here.py` | 73 | 73 (6 Dec) |
+| `packs.CURRENT`, a module global | read directly once (`verbs.py:876`) and by default in 10 calls that pass no packs | |
+| calls to `apply`; primitives | 527; 43 | 521; 43 |
+| generic `set` and `set_thing` calls | 236, over 99 literal fields, 24 of them written from two or more modules (a herd's `count` from four; a building's `condition` from four) | 187 + 48; 23 of 100 (7 Dec) |
+| modules that touch `s["mind"]` directly | 13 | about 10 (7 Dec) |
+| a container's `goods`, read or written | 135 sites in 19 engine files | about 149 in 19 (OA-7) |
+| claims read as truth (`rights`, `may_take`, `can_enter`, `holders`, `claims_on`) | 90 calls in 18 modules | about 90 in 18 (8 Dec) |
+| keyed draws (`w.rng`) | 97 | 97 |
+| broad `except` | 14 | 21 (24 Nov, another method) |
+| yield kinds | 35 kinds in 161 technique rows; `verbs._technique` dispatches in 23 branches, one sending 14 farming kinds to `farm.py`, and tests the kind 5 more times after | 22 branches, 21 kinds (24 Nov) |
+| `data.py` defines `MODIFIERS` twice | still | |
+| world shape (`WORLD_SCHEMA`) | 16 (nodes' positions, W4-1); c2viz's pull request 25 takes 17 | 15 |
+
+Since 8 Dec: the first prototype is gone (pull request 7); every world uses the core prompt and record learning (DA-10, pull request
+16); the old rule kinds are gone (pull request 19); the evening, tags and the beliefs view are always on (pull request 20). The
+evening step is in `branch.STEPS` (WB-1, pull request 13), so rewinding a run with an evening no longer fails on it (LA-3).
+
+### 8. What a build plan must carry
+
+The build plan (proposals/overhaul_build_plan.md, WA-7) is arch's to rebuild after this (OA-7). It must carry:
+1. **The parts and the import rule** (QA-1): the counter of backward imports, and the import loop broken.
+2. **Per-world context** in place of `packs.CURRENT`.
+3. **The place-scoped gateway** for acts, and `Here`'s world reached only inside it (the counter of 73).
+4. **Write ownership** (QA-12): named operations per record kind, the generic `set` counter falling, and the 24 fields with
+   several writers given one owner each.
+5. **Pure rules apart from phases**, the meal loop first, so the capacity model calls them (DA-2).
+6. **The player port** (QA-8), which the stored replays also use.
+7. **The memory interface** (QA-38) and the two knots in §2.
+8. **State fragments with owners** (QA-7), `today`'s keys included.
+9. **Feature manifests and rows split by feature** (QA-5; the cut itself waits on QA-35).
+10. **The phase list** read by the run and by branching, the night as named phases, seed steps as a list.
+11. **Act results** with refusal codes, carrying units spent and intensity (DA-7) and pieces moved (QA-40), built in that final
+    shape once.
+12. **The shared-mechanism queue** paced by content (QA-4), and the list of local mechanisms generated from manifests (QA-36).
+13. **The contract additions** (§5), each when its ask is answered.
+14. **Goods with identity** sized honestly (135 sites in 19 files), with its questions (QA-40 to QA-43) answered before phase 2.
+15. **The diagnostics stream** (QA-37) and **the experiment as its own layer** (QA-39).
+
 ## Why
 
-Every week of content on the current shape adds parallel systems that the next pass must remove, and each break hides acts or
-knowledge from the agents whose behaviour the experiments measure. A shape that new features extend, with checks that fail loudly,
-is cheaper than the repeated repair.
+- **The evidence, 24 Nov** (the patterns survey, W-110): named branches rising in every area; properties in side tables keyed by
+  names; parallel systems (five sign-row formats, about 20 subject walkers, nine name resolvers in one area, nine copies of a work
+  built up over days); interface text by hand; world content patched outside the pipeline; silent failures; no registry checked at
+  load.
+- **The history, 6 Dec** (target.md §16): what holds is what a machine checks at the moment of writing. Rules in prose hold until
+  the next hand-over. So the design leans on load checks, counters and CI more than a human team would.
+- **The coupling, 7 Dec** (target.md §19, recounted above): nothing owns a record, so any module writes any field.
+- Every week of content on the current shape adds parallel systems that the next pass must remove. A shape that new features
+  extend, with checks that fail loudly, is cheaper than the repeated repair.
 
 ## Alternatives considered
 
-- **Feature packages as written** (feature_packages.md): the folder and manifest structure, without the mechanisms the surveys find
-  missing; it moves code without making content data ("It does not make content into data by itself", its own weakness).
-- **Phase 1 only** (registries and cycles broken): cheap, keeps most coupling.
-- **A full entity-component system:** rejected in feature_packages.md for cost.
+- **Feature packages as written** (feature_packages.md, 16 Nov): the folders and manifests without the mechanisms the surveys found
+  missing. It moves code without making content into data. Its principles P1 to P8 and `requires` and `unless` are kept.
+- **One registry form designed first** (target.md draft 1, 24 Nov): rejected by §15 item 6; a form designed before two registries
+  exist is the "general architecture that breaks".
+- **A named-branch guard as the failing check:** 1,600 sites, 300 to be argued legitimate. Rejected for objective counters.
+- **Three layers** (core, shared mechanisms, features): replaced by the six parts when the minds (§15), society (§18) and the day
+  were found to need their own boundaries.
+- **A full entity-component system; an event bus:** rejected (§6).
 - **Guards without restructuring:** stops the growth, leaves the parallel systems.
 
-## Open questions for Zach
+## Open questions
 
-1. How strict (D2-354): which systems keep their own specifics (the founders' prose, the bots, memory and the journal, others)?
-2. Package granularity, the grid, weather driven or coupled, keyed notice draws (feature_packages.md's open questions 1 to 7).
-3. The replay policy: may old runs stop replaying when a mechanism is replaced, and with what record?
-4. The order against content: does all new content wait for the shared core, or only content in the areas being moved?
+All are asks for Zach. The core shape: QA-1 (the parts and the import rule), QA-36 (the lifecycle), QA-4 (promotions paced by
+content), QA-11 (what a contract is), QA-12 (write ownership), QA-7 (state fragments), QA-5 (manifests and documentation as data),
+QA-2 (stable names and named predicates), QA-37 (the diagnostics stream), QA-38 (the memory interface), QA-39 (the experiment as
+its own layer), QA-8 (players, readers and the runner), QA-35 (whether the overhaul replaces D2-244's postponement). The kernel's
+redesign: QA-40 to QA-43. Society: QA-10, QA-16, QA-17, QA-18. Levels: QA-19, QA-24. The day: QA-20, QA-21, QA-25; wakes QA-22,
+QA-23; a schema held for a stretch QA-28. Landing and a design pause: QA-27.
 
 ## Affects
 
-The whole engine; `feature_packages.md` (to be revised or replaced by this); `spec/core/`; `how_we_work.md`.
+The whole engine; spec/architecture/ (arch's); spec/core/ (37.4's: architecture.md, round.md, world_schema.md); spec/process/
+how_we_work.md; feature_packages.md (superseded in part: its principles kept); the build plan.
 
 ## History
 
@@ -390,7 +516,30 @@ The whole engine; `feature_packages.md` (to be revised or replaced by this); `sp
   - "leave room" is reworded;
   - landing and a design pause are asked (QA-27).
 
+- **8 Dec (rewritten as one current text, offer OA-8; this entry by a subagent under WA-7):** Zach: "Get an agent to write the
+  architecture, making sure it has the correct context and isn't working from things out of date." The build plan, written from
+  target.md, had lost the core of the design: the split into parts with a one-way import rule.
+  - **What changed in this file:** the sections "Start here", "What has been going wrong", "The hypothesis and what the surveys
+    found missing" and "The proposal (the work of this thread)" are replaced by the current design (§1 to §8). The evidence they
+    held is summarised under Why; the 24 Nov text is in git and in target.md. "What the overhaul leaves room for" is kept, with a
+    note for DA-7 and goods with identity. The Status line now names DA-11 (DA-1 was replaced) and the Owner is arch.
+  - **The parts:** target.md §15's five parts, with §18's society part between the world rules and the minds, §18d and §21's
+    shrinking of it, §19's write ownership, §21's goods in the kernel and DA-7's day. Six parts in all, with the import rule written
+    as allowed edges. Two knots the sources leave open are named (§2): where features register signs, and who calls memory.
+  - **Split into files:** one proposal per part (kernel, world rules, society, minds, levels, the day, the harness, the
+    satellites), linked from the table at the top.
+  - **Recounted on main at d2a08834** (§7): the engine is 37,500 lines in 68 modules; 44 of them form one import loop through
+    imports inside functions; four backward imports remain; generic `set` calls rose from 235 to 236.
+  - **Asks:** QA-1, QA-2, QA-4, QA-5, QA-8 and QA-10 rewritten to the current design, keeping their first wording in their bodies;
+    new: QA-36 (the lifecycle), QA-37 (the diagnostics stream), QA-38 (the memory interface), QA-39 (the experiment as its own
+    layer), QA-40 to QA-43 (goods with identity and three of its questions).
+  - **Decided parts** were written into spec/architecture/ (kernel, world rules, society, minds, the day, the harness, principles),
+    each holding only decisions; target.md gained a pointer line at its top.
+
 ## Sources
 
-`engine_overhaul.md` (D4-103); `feature_packages.md`; `docs/review/40_feature_packages/`; `docs/review/37_growth/02zzzm_patterns/`; `wave_regressions.md`;
-`prompt_compare.md`; `build_gaps.md`; `generality.md`; decisions D2-244, D2-350 to D2-357, D5-2.
+target.md §1 to §23b (docs/review/41_architecture/), read in full on 8 Dec, later sections taken over earlier ones; contracts.md;
+review_8dec.md; legacy_paths.md; estimate.md and map.md (24 Nov, not re-based); how_a_day_runs.md; feature_packages.md;
+engine_overhaul.md (D4-103); goods_with_identity.md; time_of_day.md; within_day_wakes.md; overhaul_build_plan.md;
+enforcement_redesign.md (WR-1); the patterns survey (docs/review/37_growth/02zzzm_patterns/); decisions D2-243, D2-244, D2-350,
+D2-353 to D2-357, D4-103, DR-1, DR-2, DA-1 to DA-12; the code on main at d2a08834.
