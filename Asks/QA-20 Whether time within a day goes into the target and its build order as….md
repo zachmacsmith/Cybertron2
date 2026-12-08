@@ -22,6 +22,7 @@ updated: "2026-12-08"
 
 
 ## Mentioned by
+- [[QA-47 Whether the world's spreading systems|Whether the world's spreading systems (QA-47)]]
 - [[WA-2 Time within a day as a spine seam|Time within a day as a spine seam (WA-2)]]
 - [[WA-7 The overhaul's build plan|The overhaul's build plan (WA-7)]]
 - [[The day one ordered list of phases, the act loop, and the player port|The day: one ordered list of phases, the act loop, and the player port]]
