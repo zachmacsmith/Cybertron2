@@ -24,5 +24,6 @@ updated: "2026-12-08"
 
 
 ## Mentioned by
+- [[OA-13 Undo the comparison's carries that are outdated|Undo the comparison's carries that are outdated (OA-13)]]
 - [[The world rules features, shared mechanisms, write ownership, and…|The world rules: features, shared mechanisms, write ownership, and…]]
 - *and 2 index or audit notes*
