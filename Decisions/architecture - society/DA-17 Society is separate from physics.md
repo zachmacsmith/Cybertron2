@@ -10,7 +10,7 @@ updated: "2026-12-08"
 *live · 8 Dec · spec: [[architecture - society|architecture/society]]*
 
 ## The rule
-**Society is separate from physics: [[D4-34 Rebuild the M1 engine on the designed general core|D4-34]]'s 'households, claims, hosting, offers and agreements as records' of the physical core is outdated. Claims split into possession (physical), custom (society's shared belief) and registered claims (documents); agreements are speech and acts**
+**Society is separate from physics: [[D4-34 Rebuild the M1 engine on the designed general core|D4-34]]'s 'households, claims, hosting, offers and agreements as records' of the physical core is outdated. How claims and agreements are split is still the society proposal's ([[QA-10 Whether society is its own thin part between the world rules and the…|QA-10]], [[QA-16 Whether a law decides only what the society layer holds|QA-16]] to [[QA-18 Where the line is for what the engine may know about a society|QA-18]])**
 
 ## Where it came from
 conversation (8 Dec: "yes that it outdated isn;t hte whole ooint to separate soceity from physics we agreed this")

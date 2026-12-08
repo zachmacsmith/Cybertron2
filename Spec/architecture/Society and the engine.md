@@ -22,7 +22,7 @@ grouped here by the proposed parts, which are not decided ([[QA-1 Whether the en
   anyone else.
 - [[DA-6 No abstracted societies run elsewhere in a world, for now|DA-6]]: no abstracted societies run elsewhere in a world, for now.
 - [[D2-299 Forest law, hunting rights and the woods' other institutions come…|D2-299]]: all institutions and laws grow out of the generalised households.
-- [[DA-17 Society is separate from physics|DA-17]]: Society is separate from physics: [[D4-34 Rebuild the M1 engine on the designed general core|D4-34]]'s 'households, claims, hosting, offers and agreements as records' of the physical core is outdated. Claims split into possession (physical), custom (society's shared belief) and registered claims (documents); agreements are speech and acts
+- [[DA-17 Society is separate from physics|DA-17]]: Society is separate from physics: [[D4-34 Rebuild the M1 engine on the designed general core|D4-34]]'s 'households, claims, hosting, offers and agreements as records' of the physical core is outdated. How claims and agreements are split is still the society proposal's ([[QA-10 Whether society is its own thin part between the world rules and the…|QA-10]], [[QA-16 Whether a law decides only what the society layer holds|QA-16]] to [[QA-18 Where the line is for what the engine may know about a society|QA-18]])
 
 ## Mechanics
 
@@ -31,8 +31,8 @@ grouped here by the proposed parts, which are not decided ([[QA-1 Whether the en
 - **No coarse regions or villages run as rates** around the detailed core ([[DA-6 No abstracted societies run elsewhere in a world, for now|DA-6]]).
 - **Institutions and laws grow out of the generalised households;** forest law, hunting rights and the woods' institutions come
   later ([[D2-299 Forest law, hunting rights and the woods' other institutions come…|D2-299]]).
-- **Society is separate from physics.** Possession is physical (who holds what, where); custom is a group's shared belief, held
-  by society; a registered claim is a document. Agreements are speech and acts, not records the engine keeps and settles ([[DA-17 Society is separate from physics|DA-17]]).
+- **Society is separate from physics:** households, claims, hosting, offers and agreements are not records of the physical core
+  ([[DA-17 Society is separate from physics|DA-17]]). How they are split is open ([[QA-10 Whether society is its own thin part between the world rules and the…|QA-10]], [[QA-16 Whether a law decides only what the society layer holds|QA-16]] to [[QA-18 Where the line is for what the engine may know about a society|QA-18]]).
 
 ## Open
 

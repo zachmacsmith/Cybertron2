@@ -22,6 +22,7 @@ updated: "2026-12-08"
 
 
 ## Mentioned by
+- [[DA-17 Society is separate from physics|Society is separate from physics (DA-17)]]
 - [[QA-10 Whether society is its own thin part between the world rules and the…|Whether society is its own thin part between the world rules and the… (QA-10)]]
 - [[WA-4 The society layer and what the engine may know about a society|The society layer and what the engine may know about a society (WA-4)]]
 - [[Society a thin part between the physical world and the minds, and…|Society: a thin part between the physical world and the minds, and…]]

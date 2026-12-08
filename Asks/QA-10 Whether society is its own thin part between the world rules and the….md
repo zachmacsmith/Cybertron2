@@ -22,6 +22,7 @@ updated: "2026-12-08"
 
 
 ## Mentioned by
+- [[DA-17 Society is separate from physics|Society is separate from physics (DA-17)]]
 - [[Society a thin part between the physical world and the minds, and…|Society: a thin part between the physical world and the minds, and…]]
 - [[Society and the engine|Society and the engine]]
 - *and 2 index or audit notes*
