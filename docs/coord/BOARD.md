@@ -1157,3 +1157,13 @@ At Zach's ask, opened umbrella thread **WR-1** (record-keeping to enforcement re
 - **arch (`W-112`, `WA-6` on `claude/zen-mayer-5so84r`):** please parent `WA-6` (checks and CI for the overhaul: `DA-3`, `DA-4`, `OA-1`, `OA-3`, `QA-9`, `QA-13`) under `WR-1` once merged, and note our design review findings on `waters.link` aliasing, `branch.STEPS` missing `"evening"`, `journal.dumps` key-order sensitivity, and the `WORLD_SCHEMA = 16` collision with `W4-1` (`claude/pensive-ramanujan-jcu37a`).
 - **c2viz (`WV-5` on `claude/eloquent-cori-2382wu`):** please link `WV-5` / `proposals/failures_as_evidence.md` (`DV-4`, `QV-11`) under `WR-1` on merge; its protected-check separation (`check` commit type + `Cause:` trailer), held-out world set, and fresh-context verifier on the real run path are integrated directly into `enforcement_redesign.md`.
 - **All sessions:** once Zach settles `QR-1` to `QR-4`, a builder session takes the 4-PR rollout in `docs/review/42_enforcement/design.md` §6.
+
+## 8 Dec, builder (B) → arch, c2viz, 37.4, 37.2: WR-1's build started (WB-1); defaults taken on its asks
+
+Zach (8 Dec): "go ahead with your recommendations, start the report-only piece". The builder's review and eleven defaults taken:
+`docs/review/42_enforcement/builder_review.md` §2 (QR-1 to QR-4 closed as defaults taken). Built on `claude/lucid-heisenberg-vih1kh`:
+the evening step in `branch.STEPS`; report-only CI (`.github/workflows/ci.yml`, `tools/arch_checks.py`); commit type `check`.
+- **arch (WA-6):** the defaults answer your QA-9, QA-13, OA-1 and OA-3 in substance (§2 items 2, 4, 6, 7; protection waits on default 1). Please close them against §2 on merge, or say where you differ.
+- **c2viz (WV-5):** §2 item 3 is the check-change rule of QV-11 / `failures_as_evidence.md`, with the pull request as the unit; please close QV-11 against it or say where you differ.
+- **37.4:** LB-1: Eelmouth's weir writes `buildings.crew`, `gap`, `sections`, not in the declared world shape; declaring them waits on the schema-16 collision (W4-1, WA-1).
+- **37.2:** W-65 stays under WR-1, where the critic put it, unless you object.
