@@ -21,6 +21,7 @@ conversation (22 Nov: "conversation (22 Nov)")
 
 
 ## Mentioned by
+- [[QA-35 Whether the architecture overhaul Zach opened on 24 Nov|Whether the architecture overhaul Zach opened on 24 Nov (QA-35)]]
 - [[Proposal the world states its present, and the generator fills and…|Proposal: the world states its present, and the generator fills and…]]
 - [[Knowledge in their own words a purposeful core, knowledge that…|Knowledge in their own words: a purposeful core, knowledge that…]]
 - [[U10. Tanning and pollution bark, lime from ash, the tan pits…|U10. Tanning and pollution: bark, lime from ash, the tan pits…]]

@@ -21,6 +21,7 @@ conversation (22 Nov: "conversation (22 Nov, on household_skills.md)")
 
 
 ## Mentioned by
+- [[QA-35 Whether the architecture overhaul Zach opened on 24 Nov|Whether the architecture overhaul Zach opened on 24 Nov (QA-35)]]
 - [[Proposal the world states its present, and the generator fills and…|Proposal: the world states its present, and the generator fills and…]]
 - [[The integrated design's open questions, in one place|The integrated design's open questions, in one place]]
 - [[U10. Tanning and pollution bark, lime from ash, the tan pits…|U10. Tanning and pollution: bark, lime from ash, the tan pits…]]

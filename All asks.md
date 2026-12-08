@@ -63,6 +63,7 @@
 - [[Q-43 Fixes before a second peoples run|Fixes before a second peoples run (Q-43)]] (open)
 - [[Q-42 The peoples benchmark's design before any run|The peoples benchmark's design before any run (Q-42)]] (open)
 - [[Q-35 Run findings with no owner yet|Run findings with no owner yet (Q-35)]] (open)
+- [[QA-35 Whether the architecture overhaul Zach opened on 24 Nov|Whether the architecture overhaul Zach opened on 24 Nov (QA-35)]] (open)
 - [[QA-33 Whether simple crafts should start lower now every world learns by…|Whether simple crafts should start lower now every world learns by… (QA-33)]] (open)
 - [[QA-32 Whether to rebuild the people of the peoples world w4 and the…|Whether to rebuild the people of the peoples world w4 and the… (QA-32)]] (open)
 - [[Q-30 livestock.md's fence upkeep (D2-130) and D4-114|livestock.md's fence upkeep (D2-130) and D4-114 (Q-30)]] (open)

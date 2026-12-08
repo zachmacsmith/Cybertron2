@@ -23,6 +23,8 @@ conversation (20 Nov: "This is still postponed but I think we should flag it so 
 
 ## Mentioned by
 - [[Q-48 The engine as feature packages|The engine as feature packages (Q-48)]]
+- [[QA-35 Whether the architecture overhaul Zach opened on 24 Nov|Whether the architecture overhaul Zach opened on 24 Nov (QA-35)]]
+- [[WA-8 Building phase 0 of the overhaul's build plan|Building phase 0 of the overhaul's build plan (WA-8)]]
 - [[L-133 The engine as feature packages postponed, kept in mind|The engine as feature packages: postponed, kept in mind (L-133)]]
 - [[O-3 Build the switches that turn a food source off in a world|Build the switches that turn a food source off in a world (O-3)]]
 - [[Proposal world generation as one history, with pins met in the loop|Proposal: world generation as one history, with pins met in the loop]]
@@ -60,7 +62,5 @@ conversation (20 Nov: "This is still postponed but I think we should flag it so 
 - [[00 The frame for the design package (shared conventions)|00: The frame for the design package (shared conventions)]]
 - [[03 The orchestrator the stage contract, keys, cache, repair…|03: The orchestrator: the stage contract, keys, cache, repair…]]
 - [[05 The society the stages holdings, people, and livelihoods with…|05: The society: the stages holdings, people, and livelihoods with…]]
-- [[06 The ecology stage at day 0, and the engine's side load as a…|06: The ecology stage at day 0, and the engine's side: load as a…]]
-- [[07 The build plan (the integration of 01 to 06)|07: The build plan (the integration of 01 to 06)]]
-- … and 2 more
+- … and 4 more
 - *and 5 index or audit notes*

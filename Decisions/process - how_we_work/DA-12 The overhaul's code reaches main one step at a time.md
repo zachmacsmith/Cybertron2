@@ -27,4 +27,6 @@ conversation (8 Dec: "8 Dec: "You can merge" (answering [[QA-34 Whether phase PR
 
 ## Mentioned by
 - [[DA-9 The overhaul's code reaches main one step at a time|The overhaul's code reaches main one step at a time (DA-9)]]
+- [[QA-35 Whether the architecture overhaul Zach opened on 24 Nov|Whether the architecture overhaul Zach opened on 24 Nov (QA-35)]]
+- [[WA-8 Building phase 0 of the overhaul's build plan|Building phase 0 of the overhaul's build plan (WA-8)]]
 - [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]

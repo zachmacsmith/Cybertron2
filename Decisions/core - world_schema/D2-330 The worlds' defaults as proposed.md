@@ -22,6 +22,7 @@ conversation (23 Nov: "If I didn;t abswer any C I took degaults")
 
 ## Mentioned by
 - [[D2-345 Zach's go for stage 5|Zach's go for stage 5 (D2-345)]]
+- [[QA-35 Whether the architecture overhaul Zach opened on 24 Nov|Whether the architecture overhaul Zach opened on 24 Nov (QA-35)]]
 - [[The build plan|The build plan]]
 - [[The integrated design's open questions, in one place|The integrated design's open questions, in one place]]
 - [[U11 Worlds and gates livelihoods as data, capital matched to memory…|U11 Worlds and gates: livelihoods as data, capital matched to memory…]]

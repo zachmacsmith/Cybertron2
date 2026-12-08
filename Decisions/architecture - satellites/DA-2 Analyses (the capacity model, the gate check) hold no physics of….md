@@ -22,6 +22,7 @@ conversation (6 Dec: "Zach, 6 Dec: "I agree that the generation should be a pipe
 
 ## Mentioned by
 - [[QA-8 Whether the systems around the engine|Whether the systems around the engine (QA-8)]]
+- [[QA-35 Whether the architecture overhaul Zach opened on 24 Nov|Whether the architecture overhaul Zach opened on 24 Nov (QA-35)]]
 - [[CR-1 Package cut and gate placement conflict between generator redesign|Package cut and gate placement conflict between generator redesign (CR-1)]]
 - [[The systems around the engine|The systems around the engine]]
 - [[08 Independent design critique of the generator redesign package…|08: Independent design critique of the generator redesign package…]]

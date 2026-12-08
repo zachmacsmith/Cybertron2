@@ -81,6 +81,7 @@ started
 - [[QA-27 Landing the overhaul's work|Landing the overhaul's work (QA-27)]]
 - [[QA-28 Whether the reply schema is held fixed for a whole stretch|Whether the reply schema is held fixed for a whole stretch (QA-28)]]
 - [[QA-29 Whether the process splits Zach's decisions from engineering that…|Whether the process splits Zach's decisions from engineering that… (QA-29)]]
+- [[QA-35 Whether the architecture overhaul Zach opened on 24 Nov|Whether the architecture overhaul Zach opened on 24 Nov (QA-35)]]
 - [[W-14 Claims and ownership by physics, part 2|Claims and ownership by physics, part 2 (W-14)]]
 - [[W-16 The engine overhaul|The engine overhaul (W-16)]]
 - [[W-103 Signs and what people can know of the state of things|Signs and what people can know of the state of things (W-103)]]
@@ -97,6 +98,5 @@ started
 - [[L-72 Phase 2's open decisions|Phase 2's open decisions (L-72)]]
 - [[L-73 Phase 3's rest|Phase 3's rest (L-73)]]
 - [[L-190 The interface rebuild's Not done|The interface rebuild's Not done (L-190)]]
-- [[L-191 The shallows' richness|The shallows' richness (L-191)]]
-- … and 14 more
+- … and 15 more
 - *and 1 index or audit notes*

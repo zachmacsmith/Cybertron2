@@ -22,6 +22,7 @@ conversation (23 Nov: "I meant the general idea yes but I think this should be c
 
 ## Mentioned by
 - [[D5-19 Seeded lines are never trimmed silently|Seeded lines are never trimmed silently (D5-19)]]
+- [[QA-35 Whether the architecture overhaul Zach opened on 24 Nov|Whether the architecture overhaul Zach opened on 24 Nov (QA-35)]]
 - [[Knowledge in their own words a purposeful core, knowledge that…|Knowledge in their own words: a purposeful core, knowledge that…]]
 - [[Five monoculture worlds for 200-day runs|Five monoculture worlds for 200-day runs]]
 - [[Monocultural benchmark worlds small founders, large land, long runs|Monocultural benchmark worlds: small founders, large land, long runs]]

@@ -25,4 +25,3 @@ Four phase-1 PRs (7, 16, 19, 20) are stacked waiting for Zach. Proposed: merge o
 
 ## Mentioned by
 - [[DA-12 The overhaul's code reaches main one step at a time|The overhaul's code reaches main one step at a time (DA-12)]]
-- [[WA-8 Building phase 0 of the overhaul's build plan|Building phase 0 of the overhaul's build plan (WA-8)]]

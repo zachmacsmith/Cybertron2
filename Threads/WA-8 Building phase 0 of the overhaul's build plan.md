@@ -9,7 +9,7 @@ updated: "2026-12-08"
 
 *active · arch · touched 8 Dec (today)*
 
-> **Next:** Phase 1 built, none merged: 1.2 (PR 7), 1.4 (PR 16), 1.3 (PR 19) green and waiting for Zach ([[DA-9 The overhaul's code reaches main one step at a time|DA-9]]; asked [[QA-34 Whether phase PRs still wait for Zach's look|QA-34]]); 1.5 (PR 20) red on 6 tests: 4 fixed locally (herd tags; the farm reader now reads a herd's plain name), the play-over-http test open, one shard-0/1 failure to read from the log. Then: the coverage list of code nothing runs and the unused world files, both for Zach's approval ([[OA-6 Trimming the codebase further|OA-6]]); then 0.3, the checkpoint property test.
+> **Next:** 1.2 to 1.4 merged ([[DA-12 The overhaul's code reaches main one step at a time|DA-12]]); 1.5 (PR 20) merges when its CI passes. Then building stops: target.md is behind the decisions (§15's five parts predate §18's society part, §21's goods in the kernel and claims and agreements redesigns, [[DA-7 Within a day|DA-7]]'s timeline, §19's write ownership) and the build plan lost §15's split by leaning on [[D2-244 The engine's reworking into feature packages|D2-244]] (asked: [[QA-35 Whether the architecture overhaul Zach opened on 24 Nov|QA-35]]). Next: rewrite target.md as one current text, then the build plan from it (OA-7).
 
 ## What it is
 Building phase 0 of the overhaul's build plan: the safety net (0.1 reference bot runs and re-blessing, 0.1b act tour, 0.2 prompt and schema snapshots, 0.3 checkpoint property test, 0.4 CI, 0.5 counters), one short branch and pull request per step ([[DA-4 Code (cybertron2, c2viz, tests, tools, pyproject.toml) lands on…|DA-4]])
