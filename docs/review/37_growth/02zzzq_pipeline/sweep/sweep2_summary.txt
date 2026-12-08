@@ -1,0 +1,99 @@
+worlds 100
+
+== build stopped: 44 Counter({'Refused': 44})
+   other: Refused: Millham: days_out from 'Ashford', which is not a pinned place placed before it
+   other: Refused: Saltcote: its copper is beyond the land it can work (2.5 km)
+   other: Refused: Wethercote: days_out from 'Northby', which is not a pinned place placed before it
+   pins named in 'no site meets its pins': [('on', 27), ('terrain', 17), ('households', 11), ('resources', 9), ('has', 8), ('days_out', 6), ('from', 6), ('days', 6), ('is', 6), ('fish', 6), ('livelihoods', 5), ('food_share', 5), ('soil', 4), ('plenty_of', 3), ('short_of', 3), ('land', 1)]
+   pins drawn (all worlds): [('on', 78), ('terrain', 49), ('livelihoods', 44), ('fish', 44), ('land', 43), ('households', 40), ('is', 35), ('resources', 30), ('soil', 30), ('has', 30), ('short_of', 29), ('food_share', 27), ('plenty_of', 25), ('vacant', 21), ('room', 21), ('days_out', 20), ('kind', 14)]
+
+== load_error: 0
+
+== run_error: 0
+
+== built 56 refused by checks: 14 Counter({'capacity': 6, 'laid rivers run where laid': 4, 'economy: food over the run': 4})
+== checks failing: [('economy: succession', 42), ('dependence', 28), ('run gate', 27), ('chokepoint', 21), ('wood share by how long settled', 7), ('roads about a day', 7), ('capacity', 6), ('laid rivers run where laid', 4), ('economy: food over the run', 4), ('makes its own landscape', 3), ('settlements placed', 2), ('parcels per node', 2), ('reachable by land', 1), ('economy: carrying burden', 1)]
+== run gate refusing [('M6', 16), ('M2', 10), ('M1', 8), ('P5', 7), ('P3', 4), ('M5', 2)]
+   refuse texts [('MN the X: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the ', 33), ('MN the X spin flax, and there is no flax seed within a day', 9), ('PN X: N seeded lines, over the cap of N (and N pinned)', 9), ('MN the X: dressing and spinning flax into cord needs retted flax, and none is to be had within a day', 5), ('PN X: salter does not fit the land here', 4), ('MN the X: making copper hooks needs copper, and none is to be had within a day', 2), ('MN the X: making a copper hand tool needs copper, and none is to be had within a day', 2), ('MN the X: no water within reach to ret flax in', 1), ('MN the X: dressing and spinning flax into cord needs retted flax, and none i', 1), ('MN the X: no one capable of making wi', 1), ('MN the X: no one capable of making w', 1), ('MN the X: smelting copp', 1), ('MN the X: smelting copper needs copper ore, and none is to be had within a day', 1), ('MN the X: no one capable of making wicker traps in the house or within a day, for setting wicke', 1)]
+
+== pins checked: 341
+  custom                             honoured  28  not   4  unchecked   0
+  days_out                           honoured   0  not   0  unchecked   4
+  fish                               honoured  13  not   5  unchecked   0
+  food_share                         honoured   0  not   0  unchecked  13
+  has:brine spring                   honoured   1  not   0  unchecked   0
+  has:brine spring,ford,mill site    honoured   0  not   1  unchecked   0
+  has:brine spring,mill site,ford    honoured   0  not   1  unchecked   0
+  has:ford                           honoured   0  not   2  unchecked   0
+  has:ford,mill site                 honoured   0  not   1  unchecked   0
+  has:ford,mill site,brine spring    honoured   0  not   1  unchecked   0
+  has:mill site                      honoured   2  not   0  unchecked   0
+  has:mill site,brine spring,ford    honoured   0  not   2  unchecked   0
+  has:mill site,ford                 honoured   0  not   1  unchecked   0
+  has:mill site,ford,brine spring    honoured   0  not   1  unchecked   0
+  households                         honoured  13  not   0  unchecked   0
+  is                                 honoured   0  not   0  unchecked  18
+  land                               honoured   0  not   0  unchecked  19
+  livelihoods                        honoured   6  not  16  unchecked   0
+  on:big river                       honoured   3  not   0  unchecked   0
+  on:lake                            honoured   0  not   0  unchecked  14
+  on:river                           honoured   4  not   1  unchecked   0
+  on:sea                             honoured   3  not   0  unchecked   0
+  placed                             honoured   0  not   9  unchecked   0
+  plenty_of                          honoured   0  not   0  unchecked  13
+  resources:copper                   honoured   2  not   0  unchecked   0
+  resources:stone                    honoured   1  not   0  unchecked   0
+  resources:stone,copper             honoured   3  not   0  unchecked   0
+  room                               honoured   0  not   0  unchecked  10
+  short_of                           honoured   0  not   0  unchecked  14
+  soil                               honoured   0  not   0  unchecked  16
+  stated livelihoods                 honoured  54  not   0  unchecked  24
+  terrain                            honoured   3  not   5  unchecked   0
+  vacant                             honoured  10  not   0  unchecked   0
+
+== pins not honoured (examples)
+  p002 Ashford: livelihoods=['smith'] -> drawn here ['builder', 'farmer']; affords ['farmer', 'herder', 'hunter', 'builder', 'woodsman']
+  p004 Kilnby: livelihoods=['fisher', 'woodsman'] -> drawn here []; affords None
+  p004 minds: custom=The first lamb of the year is the eldest -> 0 hold it
+  p004 minds: custom=A debt not paid by the first frost is fo -> 0 hold it
+  p009 Saltcote: livelihoods=['trader'] -> drawn here []; affords None
+  p010 Copperdale: placed=True -> no node of that name
+  p015 Ashford: has=['mill site', 'ford', 'brine spring'] -> [["mill in affords", true], ["miller drawn here", false], ["ford on a road here", false], ["brine", true]]
+  p020 Stonecross: has=['ford', 'mill site', 'brine spring'] -> [["ford on a road here", false], ["mill in affords", true], ["miller drawn here", false], ["brine", true]]
+  p020 Wethercote: has=['brine spring', 'ford', 'mill site'] -> [["brine", true], ["ford on a road here", false], ["mill in affords", true], ["miller drawn here", false]]
+  p021 Eelmere: on=river -> {"none": 11}
+  p021 Wethercote: has=['brine spring', 'mill site', 'ford'] -> [["brine", true], ["mill in affords", true], ["miller drawn here", true], ["ford on a road here", false]]
+  p027 Saltcote: livelihoods=['cord and nets', 'herder'] -> drawn here []; affords None
+  p027 minds: custom=A stranger who asks at the door is given -> 0 hold it
+  p027 minds: custom=The first lamb of the year is the eldest -> 0 hold it
+  p031 Wethercote: terrain=lowland loam -> {"clay vale": 4, "river floodplain": 4}
+  p031 Fernhold: placed=True -> no node of that name
+  p034 Eelmere: livelihoods=['salter'] -> drawn here []; affords None
+  p034 Eelmere: fish=True -> water 0, sea_km 99.0
+  p035 Eelmere: placed=True -> no node of that name
+  p035 Saltcote: livelihoods=['cottager'] -> drawn here ['basket maker', 'farmer']; affords ['farmer', 'herder', 'hunter', 'builder', 'woodsman', 'basket maker', 'cord and nets']
+  p041 Stonecross: has=['mill site', 'ford'] -> [["mill in affords", true], ["miller drawn here", false], ["ford on a road here", false]]
+  p041 Eelmere: terrain=chalk down -> {"river terrace": 2, "river floodplain": 3, "lowland loam": 2, "chalk down": 1}
+  p042 Stonecross: placed=True -> no node of that name
+  p043 Fernhold: terrain=hills -> {"clay vale": 5, "hills": 1}
+  p045 Millham: placed=True -> no node of that name
+  p052 Ashford: terrain=hills -> {"lowland loam": 3, "hills": 3}
+  p053 Stonecross: fish=True -> water 0, sea_km 99.0
+  p058 Ashford: placed=True -> no node of that name
+  p061 Saltcote: has=['mill site', 'brine spring', 'ford'] -> [["mill in affords", true], ["miller drawn here", false], ["brine", true], ["ford on a road here", false]]
+  p069 Fernhold: terrain=sandy ground -> {"lowland loam": 8, "sandy ground": 4}
+  p069 Northby: fish=True -> water 0, sea_km 99.0
+  p077 Kilnby: fish=True -> water 0, sea_km 99.0
+  p086 Millham: fish=True -> water 0, sea_km 99.0
+
+== core livings drawn [('farmer', 121), ('basket maker', 41), ('woodsman', 40), ('builder', 31), ('herder', 31), ('smith', 29), ('hunter', 24), ('fisher', 15), ('trader', 11), ('cord and nets', 9), ('salter', 9), ('miller', 6), ('cottager', 2)]
+   distinct core livings a world [(4, 10), (1, 10), (2, 7), (3, 7), (6, 7), (8, 5), (7, 4), (5, 3), (9, 2), (0, 1)]
+   miller drawn in 5 worlds; salter 9
+   affords miller 9 salter 6
+   gap needs [('flour', 117), ('copper', 70), ('salt', 52), ('gear:wicker trap', 38), ('stone', 29), ('timber', 29), ('hay', 29), ('cord', 12), ('gear:gill nets', 12), ('gear:set lines', 12), ('withies', 12), ('charcoal', 7)]
+   households [(0, 10), (2, 8), (4, 6), (5, 5), (3, 4), (13, 4), (12, 3), (8, 3), (9, 2), (10, 2)] people [0, 2, 12, 19, 35, 57]
+   stages {'adult': 740, 'youth': 214, 'child': 250, 'elder': 99, 'infant': 80} elder share 0.094
+   hh without adult: 0 heads != 1: 0
+   fill refused []
+   fill skipped [('X: herd X kept by X, its only able hand', 92), ('X: X raised to capable to keep the herd (u11 §2.3)', 58), ('X: X raised to capable to keep the ox pair (u11 §2.3)', 15), ('X: X raised to capable to keep the fields (u11 §2.3)', 7), ('X: ox pair oxen:wynn_cattle kept by X, its only able hand', 2), ('X: X raised to capable to keep the forge (u11 §2.3)', 2), ('X: ox pair oxen:lamb_cattle kept by X, its only able hand', 1), ('X: ox pair oxen:bell_cattle kept by X, its only able hand', 1)]
+   deaths in 2 days [('a fever', 6), ('neglect', 5), ('old age', 3), ('a sudden illness', 2)]

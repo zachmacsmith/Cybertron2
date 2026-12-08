@@ -1,0 +1,78 @@
+worlds 108
+
+== error: 0
+
+== load_error: 0
+
+== run_error: 0
+
+== refused (the world refused): 1 [('laid rivers run where laid', 1)]
+
+== checks failing (of 108 ):
+  107  economy: succession  {'economy': 107}
+   60  dependence  {'design': 60}
+   49  chokepoint  {'design': 49}
+   15  run gate  {'design': 15}
+    1  laid rivers run where laid  {'physics': 1}
+
+== run gate: refusing codes [('P5', 12), ('M6', 3)]
+   warning codes [('M3', 107), ('P7', 107), ('M4', 103), ('P18', 89), ('P11', 83), ('P13', 50), ('M6', 3)]
+   refuse texts [('PN X: N seeded lines, over the cap of N (and N pinned)', 14), ('MN the X: no one capable of making wicker traps in the house or within a day, for setting wicker traps in the water over', 3)]
+
+== society: rounds Counter({2: 45, 3: 35, 1: 25, 4: 2, 0: 1}) kept round Counter({1: 45, 2: 35, 0: 25, 3: 2, None: 1})
+   barred [('s2: cord and nets', 51), ('s2: fisher', 33), ('s3: fisher', 24), ('s4: cord and nets', 21), ('s1: cord and nets', 20), ('s3: cord and nets', 18), ('s4: fisher', 15), ('s1: fisher', 8)]
+   gaps a world [(11, 15), (15, 15), (14, 13), (16, 13), (13, 11), (10, 10), (12, 6), (8, 6), (17, 6), (9, 4), (18, 2), (7, 2), (5, 2), (0, 1), (21, 1), (6, 1)]
+   gap needs [('flour', 428), ('copper', 311), ('salt', 201), ('hay', 117), ('stone', 92), ('timber', 92), ('cord', 25), ('gear:gill nets', 25), ('gear:set lines', 25), ('withies', 25), ('charcoal', 24), ('gear:wicker trap', 3)]
+   gap levers [("a living no village's land affords: the land", 1241), ('a road of a day or less to S', 127)]
+   fill refused []
+   fill skipped [('X: herd X kept by X, its only able hand', 311), ('X: X raised to capable to keep the herd (u11 §2.3)', 205), ('X: X raised to capable to keep the ox pair (u11 §2.3)', 55)]
+
+== livings drawn (households) [('farmer', 428), ('basket maker', 183), ('woodsman', 131), ('herder', 117), ('builder', 92), ('hunter', 66), ('smith', 63), ('fisher', 25)]
+   second livings [('farmer', 437)]
+   households living by farming alone 428 of 1105
+
+== people: households Counter({10: 36, 11: 35, 8: 18, 12: 18, 0: 1}) people [(38, 18), (55, 18), (44, 18), (42, 18), (43, 18), (46, 17), (0, 1)]
+   distinct populations (sizes and stages) a seed: {11: 1, 12: 1, 13: 1, 14: 1, 15: 1, 16: 2}
+   stages over all {'adult': 2852, 'child': 698, 'infant': 305, 'youth': 659, 'elder': 264} elder share of grown 0.07
+   worlds with no elder 1
+   hh_no_adult: worlds 0, items 0
+   hh_heads: worlds 0, items 0
+   grown_no_knows: worlds 0, items 0
+   grown_no_kept: worlds 0, items 0
+   no_model: worlds 0, items 0
+   trade_empty: worlds 0, items 0
+   livelihood_line_empty: worlds 0, items 0
+   kept lines max a person [(20, 95), (21, 9), (22, 3), (0, 1)] over 20: 14
+
+== knowledge: ways [(0, 104), (2, 2), (1, 2)] hidden ends [(0, 102), (2, 5), (4, 1)] unexplored [(2, 29), (1, 23), (0, 18), (4, 16), (3, 15), (5, 4)]
+   worlds with hidden ends but no ways: 2
+   load know - file knows [(13, 11), (20, 8), (16, 7), (7, 6), (28, 6), (36, 5)]
+   familiar at load Counter({True: 107, False: 1})
+
+== bands Counter({'broad': 1722, 'expert': 1307, 'capable': 746})
+   buildings [('house', 1116), ('other', 619), ('weir', 25)]
+   herds a world [(5, 64), (6, 27), (4, 17)]
+   villages Counter({4: 108}) nodes [(6, 24), (7, 22), (5, 18), (9, 13), (8, 13), (4, 10)]
+
+== run (2 bot days): deaths [('neglect', 18), ('a sudden illness', 18)] worlds with deaths 36
+   times build [12.7, 48.3, 50.2, 51.7, 53.9, 55.5, 57.8, 59.8, 64.8] load [3.4, 4.0, 4.2, 4.3, 4.5, 4.6, 5.1, 5.5, 5.9]
+
+== by configuration: checks failing (count of 6)
+  basin in a ring of hills         gaps 11.8  economy: succession 6, run gate 2
+  coast                            gaps 12.8  dependence 6, chokepoint 6, economy: succession 6
+  coastal strip under mountains    gaps 11.8  economy: succession 6, run gate 1
+  confluence plain                 gaps 13.5  dependence 6, economy: succession 6, chokepoint 5
+  estuary and fens                 gaps 14.2  dependence 6, chokepoint 6, economy: succession 6
+  fen with islands                 gaps 11.0  dependence 6, chokepoint 6, economy: succession 5, laid rivers run where laid 1
+  gated valley                     gaps 13.8  economy: succession 6, run gate 3
+  isthmus                          gaps 14.8  dependence 6, chokepoint 6, economy: succession 6
+  plain                            gaps 13.3  dependence 6, chokepoint 6, economy: succession 6
+  plateau with few ascents         gaps 13.8  economy: succession 6, dependence 5, chokepoint 1
+  river through a range            gaps 11.8  economy: succession 6, run gate 2
+  sand country                     gaps 13.3  dependence 6, chokepoint 6, economy: succession 6
+  scarp and vale                   gaps 13.7  dependence 6, economy: succession 6, chokepoint 4
+  settled lowland and frontier     gaps 13.2  economy: succession 6, dependence 4, run gate 3, chokepoint 3
+  twin bays split by a spur        gaps 11.7  economy: succession 6, run gate 2
+  two valleys over a pass          gaps 11.5  economy: succession 6, run gate 1
+  upland and moor                  gaps 10.0  economy: succession 6
+  watershed divide                 gaps 11.8  economy: succession 6, dependence 3, run gate 1
