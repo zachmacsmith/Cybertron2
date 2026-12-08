@@ -15,7 +15,6 @@ from cybertron2.wild import river as RV
 
 HIGH = load_spec("cybertron2/specs/nutrition/runs_high.yaml")
 EEL = load_spec("cybertron2/specs/nutrition/eelmouth.yaml")
-OLD = load_spec("cybertron2/specs/nutrition/eelmouth_old.yaml")
 
 
 def world(spec, **patch):
@@ -48,16 +47,13 @@ def test_core_words_render_twelve_lines_with_no_horizon_season_or_food_figure():
     assert "In the evening" not in off[0] and off[4] == CORE.CHILDREN_OFF and "as you last saw it" not in off[9]
 
 
-def test_the_old_prompt_is_kept_as_a_setting_and_the_core_replaces_it(eel):
-    w_old = world(OLD)
-    sp_old = PR.system_prompt(Here(w_old, "Peter"), Mind(w_old, "Peter"))
+def test_the_core_prompt_is_the_system_prompt(eel):
     sp = PR.system_prompt(Here(eel, "Peter"), Mind(eel, "Peter"))
-    assert "How life works here:" in sp_old and "What you can do (each action is a verb" in sp_old
-    assert "How life goes:" in sp and "How life works here" not in sp and "Today you could" not in sp + sp_old
+    assert "How life goes:" in sp and "How life works here" not in sp and "Today you could" not in sp
     assert "What you can do. Name the craft or the act" in sp and "By trade" not in sp
     assert "You live by fishing, and you are best at the weir and its nets, and you keep the weir on the Isel." in sp
     turn = VW.turn(Here(eel, "Peter"), Mind(eel, "Peter"), opening=True)
-    assert turn.endswith(CORE.CLOSING) and VW.turn(Here(w_old, "Peter"), Mind(w_old, "Peter"), opening=True).endswith(CORE.OLD_CLOSING)
+    assert turn.endswith(CORE.CLOSING)
     s = PR.schema_for(Here(eel, "Peter"), Mind(eel, "Peter"))
     assert "enum" not in s["properties"]["actions"]["items"]["properties"]["do"] and "look_up" in s["properties"]   # back (W-109)
 
@@ -146,11 +142,6 @@ def test_a_lesson_session_lifts_by_class_and_never_past_the_teachers_peak():
     w.s["know"]["Nichola"].pop("weir", None)
     assert LR.taught(w, "Peter", "Nichola", "weir")["after"] == "rough"       # skilled: rough, then capable at the second
     assert LR.taught(w, "Peter", "Nichola", "weir")["after"] == "capable"
-
-
-def test_old_worlds_keep_the_old_learning():
-    w = world(HIGH)
-    assert not LR.on(w) and LR.try_row(w, "wicker trap", "rough") == {"inputs": 1.7, "chance": 0.5}
 
 
 # ---------------------------------------------------------------------- u9: the watch act (D2-320)
@@ -273,7 +264,6 @@ def test_every_founders_lines_fit_twenty_and_forty_words_and_state_their_figures
     oliver = [x["text"] for x in EEL["agents"]["Oliver"]["kept"]]
     assert any("In the evening, under one roof, we look again at the household's rules" in t for t in oliver)   # D2-319
     assert all(x["source"] in ("family lore", "a holding") for x in EEL["agents"]["Peter"]["kept"])
-    assert not any(a.get("kept") for a in OLD["agents"].values())                                                  # D2-331
 
 
 def test_the_cap_drops_in_order_and_keeps_the_protected_lines():
