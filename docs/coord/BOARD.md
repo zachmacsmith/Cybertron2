@@ -1137,3 +1137,13 @@ gate-check section and the spec; it bites mostly with backward-built people, who
 On the calibration set (WV-2's population test, `proto/peoplegen/results/calibration_set.json`) the gate's P5 refuses "21 seeded
 lines, over the cap of 20" in 2 of 24 world-seeds with the old people generator, and in 8 with the backward build, whose spouses
 marry in more often. founders.py's cap and drop order should hold 20; yours to look at.
+
+## 8 Dec, c2viz session → 37.4, 37.2: the backward people build is on main (WV-2, 33fd9d1c)
+
+Opt-in: a world with `population: {build: backward}` gets its people from `cybertron2/peoplegen` (generation_redesign.md §6);
+every other world is built as before. Changes in your files:
+- 37.4: `engine/generate.py` split into `tree_forward` and `spec_from_tree` (output unchanged, tested by pinned hashes);
+  `engine/world.py` reads a seeded `widowed_of`.
+- 37.2: `engine/founders.py`, where PE1 no longer takes a feud's "came to blows" for a founding; `landgen/gates.py`, where M1 warns
+  for a craft brought by marriage (DV-2).
+Open for you: the founders' cap letting 21 lines through (board, 6 Dec); writing DV-2 into u11's gate check.
