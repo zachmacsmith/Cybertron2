@@ -136,6 +136,27 @@ def dawn(w) -> list:
                 w.apply("office", None, inst=iid, field="head", value=top)
                 out.append(("succession", iid, top))
             w.apply("office", None, inst=iid, field="succession", value=None)
+    out += seat_models(w)
+    return out
+
+
+def seat_models(w) -> list:
+    """D5-26: in a world that sets `seat_models` {"head": model, "rest": model}, each household's head is played by the head model and
+    every other grown member by the rest model, set each dawn after the day's succession: the seat passes with the headship, by a
+    death, a household's naming, a head leaving or a household founded. Children are unplayed; bots and human players are left."""
+    sm = w.spec.get("seat_models") or {}
+    if not sm or w.spec.get("bots"):
+        return []
+    heads = {h["offices"].get("head") for h in w.s["institutions"].values() if h.get("kind") == "household"}
+    out = []
+    for name in w.living():
+        a = w.s["people"][name]
+        if a["stage"] in MINOR or a.get("model") in ("bot", "human") or str(a.get("model") or "").startswith("human"):
+            continue
+        want = sm.get("head") if name in heads else sm.get("rest")
+        if want and a.get("model") != want:
+            w.apply("set", w.place_of(("person", name)), ref=("person", name), field="model", value=want)
+            out.append(("seat", name, want))
     return out
 
 
