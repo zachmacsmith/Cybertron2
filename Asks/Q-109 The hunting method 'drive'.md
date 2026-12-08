@@ -24,4 +24,5 @@ updated: "2026-11-25"
 
 
 ## Mentioned by
+- [[The minds the experiment's instrument (signs, memory, the prompt…|The minds: the experiment's instrument (signs, memory, the prompt…]]
 - [[03 failures that trace, or may trace, to how a world is stored…|03: failures that trace, or may trace, to how a world is stored…]]

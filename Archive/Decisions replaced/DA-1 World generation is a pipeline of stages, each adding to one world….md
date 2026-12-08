@@ -22,9 +22,9 @@ conversation (6 Dec: "Zach, 6 Dec: "I agree that the generation should be a pipe
 
 ## Mentioned by
 - [[DA-11 World generation is a pipeline of stages|World generation is a pipeline of stages (DA-11)]]
-- [[QA-8 Whether the systems around the engine|Whether the systems around the engine (QA-8)]]
 - [[WV-8 The lean generator rebuild, built|The lean generator rebuild, built (WV-8)]]
 - [[CA-2 The generator redesign's proposal|The generator redesign's proposal (CA-2)]]
+- [[The satellites builders, analyses, players and readers outside the…|The satellites: builders, analyses, players and readers outside the…]]
 - [[Proposal the overhaul's build plan|Proposal: the overhaul's build plan]]
 - [[The systems around the engine|The systems around the engine]]
 - [[09 The integrator's answer to the critique (08)|09: The integrator's answer to the critique (08)]]

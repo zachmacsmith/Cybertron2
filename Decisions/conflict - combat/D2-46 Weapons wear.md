@@ -20,6 +20,7 @@ combat.py's weapon used up in every fight
 
 
 ## Mentioned by
+- [[QA-43 Whether every per-unit state becomes explicit pieces|Whether every per-unit state becomes explicit pieces (QA-43)]]
 - [[C-11 Weapons specconflictcombat.md and D2-46 name a blade, but…|Weapons: spec/conflict/combat.md and D2-46 name a "blade", but… (C-11)]]
 - [[Proposal the environment over time (one scheduler for eras, years…|Proposal: the environment over time (one scheduler for eras, years…]]
 - [[Goods with identity pieces in the kernel|Goods with identity: pieces in the kernel]]

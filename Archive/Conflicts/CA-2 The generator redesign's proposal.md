@@ -18,4 +18,5 @@ updated: "2026-12-08"
 
 
 ## Mentioned by
+- [[The satellites builders, analyses, players and readers outside the…|The satellites: builders, analyses, players and readers outside the…]]
 - *and 1 index or audit notes*

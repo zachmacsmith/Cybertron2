@@ -29,4 +29,5 @@ updated: "2026-12-08"
 - [[Record-keeping to enforcement redesign from post-hoc auditability to…|Record-keeping to enforcement redesign: from post-hoc auditability to…]]
 - [[Proposal the overhaul's build plan|Proposal: the overhaul's build plan]]
 - [[The checks that hold the architecture|The checks that hold the architecture]]
+- [[The run harness|The run harness]]
 - *and 1 index or audit notes*

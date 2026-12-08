@@ -21,6 +21,7 @@ conversation (23 Nov: "6. Sure.")
 
 
 ## Mentioned by
+- [[QA-43 Whether every per-unit state becomes explicit pieces|Whether every per-unit state becomes explicit pieces (QA-43)]]
 - [[The building clock making durable things at their real share of a…|The building clock: making durable things at their real share of a…]]
 - [[Goods with identity pieces in the kernel|Goods with identity: pieces in the kernel]]
 - [[Time within a day a timeline as a spine seam|Time within a day: a timeline as a spine seam]]

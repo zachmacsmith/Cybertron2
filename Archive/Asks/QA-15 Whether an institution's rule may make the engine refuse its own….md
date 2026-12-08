@@ -27,4 +27,5 @@ Default taken if no answer: no restraint port; rules act through records, duties
 
 ## Mentioned by
 - [[DA-5 People enforce|People enforce (DA-5)]]
+- [[Society a thin part between the physical world and the minds, and…|Society: a thin part between the physical world and the minds, and…]]
 - *and 1 index or audit notes*

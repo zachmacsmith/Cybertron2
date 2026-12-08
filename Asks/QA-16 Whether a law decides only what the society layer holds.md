@@ -22,4 +22,7 @@ updated: "2026-12-08"
 
 
 ## Mentioned by
+- [[Society a thin part between the physical world and the minds, and…|Society: a thin part between the physical world and the minds, and…]]
+- [[The world rules features, shared mechanisms, write ownership, and…|The world rules: features, shared mechanisms, write ownership, and…]]
+- [[Society and the engine|Society and the engine]]
 - *and 1 index or audit notes*

@@ -30,4 +30,4 @@ Zach, 37.1 conversation ("compile these proposals into a spec"); spec/record/
 - [[38.33 R4 of the run record built (rewind, fork, replicates…|38.33: R4 of the run record built (rewind, fork, replicates…]]
 - [[38.34 R5 of the run record built (views, export, import, publish…|38.34: R5 of the run record built (views, export, import, publish…]]
 - [[38.35 R3 of the run record built (a person plays an agent, through a…|38.35: R3 of the run record built (a person plays an agent, through a…]]
-- *and 2 index or audit notes*
+- *and 3 index or audit notes*

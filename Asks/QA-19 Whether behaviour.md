@@ -22,4 +22,6 @@ updated: "2026-12-08"
 
 
 ## Mentioned by
+- [[Levels of abstraction behaviour and recipes at levels behind one…|Levels of abstraction: behaviour and recipes at levels behind one…]]
+- [[Minds what a person sees and how they reply|Minds: what a person sees and how they reply]]
 - *and 1 index or audit notes*

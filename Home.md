@@ -163,7 +163,7 @@
 
 ## The world, by area
 - **agents**: [[agents - actions|actions]], [[agents - aims|aims]], [[agents - models|models]], [[agents - modifiers|modifiers]], [[agents - standing_orders|standing_orders]], [[agents - work|work]]
-- **architecture**: [[architecture - checks|checks]], [[architecture - satellites|satellites]]
+- **architecture**: [[architecture - checks|checks]], [[architecture - day|day]], [[architecture - harness|harness]], [[architecture - kernel|kernel]], [[architecture - minds|minds]], [[architecture - principles|principles]], [[architecture - satellites|satellites]], [[architecture - society|society]], [[architecture - world_rules|world_rules]]
 - **conflict**: [[conflict - combat|combat]], [[conflict - defence|defence]], [[conflict - fuse_events|fuse_events]], [[conflict - raids|raids]]
 - **core**: [[core - architecture|architecture]], [[core - clocks|clocks]], [[core - processes|processes]], [[core - round|round]], [[core - world_schema|world_schema]]
 - **economy**: [[economy - agreements|agreements]], [[economy - buildings|buildings]], [[economy - goods|goods]], [[economy - livestock|livestock]], [[economy - lodging|lodging]], [[economy - money_and_markets|money_and_markets]], [[economy - production|production]], [[economy - transport|transport]]

@@ -23,7 +23,9 @@ conversation (8 Dec: "8 Dec: 'It doesn't matter that much if the worlds are byte
 ## Mentioned by
 - [[WV-7 The generator redesign's design package|The generator redesign's design package (WV-7)]]
 - [[OV-15 Build richness with A4|Build richness with A4 (OV-15)]]
+- [[The satellites builders, analyses, players and readers outside the…|The satellites: builders, analyses, players and readers outside the…]]
 - [[Proposal a world as a built artefact what a world is, how it is…|Proposal: a world as a built artefact: what a world is, how it is…]]
+- [[The systems around the engine|The systems around the engine]]
 - [[Generating a landscape|Generating a landscape]]
 - [[07 The build plan (short)|07: The build plan (short)]]
 - [[07 The build plan (the integration of 01 to 06)|07: The build plan (the integration of 01 to 06)]]

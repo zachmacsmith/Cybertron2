@@ -1,0 +1,32 @@
+---
+id: QA-40
+kind: ask
+state: open
+updated: "2026-12-08"
+---
+
+# Whether goods with identity is built as proposed (QA-40)
+
+*open · arch*
+
+## The question
+target.md §21 redesign 1, corrected by the proposal (gear's pieces already exist, schema 13). The proposal has no ask of its own until now; [[OA-7 Revise the overhaul's build plan|OA-7]] asks that its questions be answered before the build plan's phase 2.
+
+**Recommended:** yes
+
+**Default:** kept as a proposal; nothing is built on it until Zach answers
+
+**Default applies on:** 2026-12-11
+
+
+## Linked
+- parent: [[WA-1 Goods with identity|Goods with identity (WA-1)]]
+
+
+## Mentioned by
+- [[The day one ordered list of phases, the act loop, and the player port|The day: one ordered list of phases, the act loop, and the player port]]
+- [[The kernel state, the chokepoint, goods, draws and the journal…|The kernel: state, the chokepoint, goods, draws and the journal…]]
+- [[Society a thin part between the physical world and the minds, and…|Society: a thin part between the physical world and the minds, and…]]
+- [[Goods with identity pieces in the kernel|Goods with identity: pieces in the kernel]]
+- [[The kernel|The kernel]]
+- *and 1 index or audit notes*

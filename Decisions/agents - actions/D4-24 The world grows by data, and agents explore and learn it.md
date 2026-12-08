@@ -7,7 +7,7 @@ updated: "2026-11-20"
 
 # The world grows by data, and agents explore and learn it (D4-24)
 
-*live · 23 Oct · spec: [[agents - actions|agents/actions]], [[agents - modifiers|agents/modifiers]], [[core - architecture|core/architecture]], [[information - prompts|information/prompts]]*
+*live · 23 Oct · spec: [[agents - actions|agents/actions]], [[agents - modifiers|agents/modifiers]], [[architecture - principles|architecture/principles]], [[core - architecture|core/architecture]], [[information - prompts|information/prompts]]*
 
 ## The rule
 new and richer actions are added as data (techniques, fittings, settings, powers, clauses) on a small set of verbs, and agents come to know them in the world (seeing, being told, taught, reading, trying), not from a complete manual
@@ -33,6 +33,7 @@ proposals/verbs.md, knowledge.md
 - [[Proposal the verbs, and what each agent is shown|Proposal: the verbs, and what each agent is shown]]
 - [[What agents can do|What agents can do]]
 - [[Modifiers ways of doing an act|Modifiers: ways of doing an act]]
+- [[How the engine is built|How the engine is built]]
 - [[The engine's architecture|The engine's architecture]]
 - [[Prompts|Prompts]]
 - [[02zc the systems of cybertron2 as they stand|02zc: the systems of cybertron2 as they stand]]

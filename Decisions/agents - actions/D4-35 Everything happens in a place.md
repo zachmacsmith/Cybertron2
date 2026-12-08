@@ -7,7 +7,7 @@ updated: "2026-11-20"
 
 # Everything happens in a place (D4-35)
 
-*live · 23 Oct · spec: [[agents - actions|agents/actions]], [[conflict - combat|conflict/combat]], [[conflict - raids|conflict/raids]], [[core - architecture|core/architecture]], [[environment - scheduler|environment/scheduler]], [[information - letters_and_documents|information/letters_and_documents]], [[information - perception|information/perception]], [[information - signs|information/signs]], [[measurement - acceptance|measurement/acceptance]], [[world - places|world/places]]*
+*live · 23 Oct · spec: [[agents - actions|agents/actions]], [[architecture - kernel|architecture/kernel]], [[conflict - combat|conflict/combat]], [[conflict - raids|conflict/raids]], [[core - architecture|core/architecture]], [[environment - scheduler|environment/scheduler]], [[information - letters_and_documents|information/letters_and_documents]], [[information - perception|information/perception]], [[information - signs|information/signs]], [[measurement - acceptance|measurement/acceptance]], [[world - places|world/places]]*
 
 ## The rule
 every entity and every event is at a node or on a road; nothing that happens at one node can be seen at another, except as people, messages or goods carry it; the engine is built so that this cannot fail by accident
@@ -25,6 +25,8 @@ M1's per-feature node filters
 - [[L-194 Signs that cross an edge to the next place|Signs that cross an edge to the next place (L-194)]]
 - [[What a person knows of places, held in their own memory, not by the…|What a person knows of places, held in their own memory, not by the…]]
 - [[What an agent is shown the world and its rules, not choices made for…|What an agent is shown: the world and its rules, not choices made for…]]
+- [[The kernel state, the chokepoint, goods, draws and the journal…|The kernel: state, the chokepoint, goods, draws and the journal…]]
+- [[The minds the experiment's instrument (signs, memory, the prompt…|The minds: the experiment's instrument (signs, memory, the prompt…]]
 - [[Knowing one's beasts memory and noticing, not a list|Knowing one's beasts: memory and noticing, not a list]]
 - [[Proposal the environment over time (one scheduler for eras, years…|Proposal: the environment over time (one scheduler for eras, years…]]
 - [[Forays going out from the village and coming back|Forays: going out from the village and coming back]]
@@ -42,6 +44,7 @@ M1's per-feature node filters
 - [[U6. The household book where goods go, what is kept, first, eaten…|U6. The household book: where goods go, what is kept, first, eaten…]]
 - [[U8. Signs and senses the river's signs with their leads, keeping's…|U8. Signs and senses: the river's signs with their leads, keeping's…]]
 - [[What agents can do|What agents can do]]
+- [[The kernel|The kernel]]
 - [[Combat attacks on a person|Combat: attacks on a person]]
 - [[Raids on a building and on a whole node|Raids: on a building and on a whole node]]
 - [[The engine's architecture|The engine's architecture]]
@@ -57,8 +60,5 @@ M1's per-feature node filters
 - [[14 War, force and the economy (16 Nov 2026)|14: War, force and the economy (16 Nov 2026)]]
 - [[Stage 1 of the fishing, hunting and materials wave the basis in code…|Stage 1 of the fishing, hunting and materials wave: the basis in code…]]
 - [[Stage 2 of the fishing, hunting and materials wave taking and making…|Stage 2 of the fishing, hunting and materials wave: taking and making…]]
-- [[Stage 3 of the fishing, hunting and materials wave keeping, stores…|Stage 3 of the fishing, hunting and materials wave: keeping, stores…]]
-- [[Design wave part 3a, keeping processing containers, the smokehouse…|Design wave part 3a, keeping: processing containers, the smokehouse…]]
-- [[Design wave part 4, the people what they are told, what they know…|Design wave part 4, the people: what they are told, what they know…]]
-- … and 4 more
+- … and 7 more
 - *and 3 index or audit notes*

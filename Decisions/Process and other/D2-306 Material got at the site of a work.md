@@ -29,4 +29,4 @@ conversation (23 Nov: "4. Sure.")
 - [[The integrated design's open questions, in one place|The integrated design's open questions, in one place]]
 - [[Stage 1 of the fishing, hunting and materials wave the basis in code…|Stage 1 of the fishing, hunting and materials wave: the basis in code…]]
 - [[What else the wave broke an audit against the engine before it…|What else the wave broke: an audit against the engine before it…]]
-- *and 4 index or audit notes*
+- *and 3 index or audit notes*

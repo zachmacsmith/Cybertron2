@@ -26,6 +26,7 @@ new
 - [[D4-107 Processing keeps its food gain, for now|Processing keeps its food gain, for now (D4-107)]]
 - [[W-112 Priority thread b|Priority thread b (W-112)]]
 - [[L-112 A farming pack|A `farming` pack (L-112)]]
+- [[The run harness, and the experiment as its own layer|The run harness, and the experiment as its own layer]]
 - [[Proposal crops grow by the season; can apart from works; what a…|Proposal: crops grow by the season; "can" apart from "works"; what a…]]
 - [[Economic calibration one time scale, and mechanics that make…|Economic calibration: one time scale, and mechanics that make…]]
 - [[The engine overhaul the process model, its calibration, and the…|The engine overhaul: the process model, its calibration, and the…]]
@@ -59,6 +60,5 @@ new
 - [[Survey C people and society against the patterns (W-110)|Survey C: people and society against the patterns (W-110)]]
 - [[02 The statement the one file an author writes to ask for a world|02: The statement: the one file an author writes to ask for a world]]
 - [[03 failures that trace, or may trace, to how a world is stored…|03: failures that trace, or may trace, to how a world is stored…]]
-- [[03 (Opus) failures that trace, or may trace, to how a world is…|03 (Opus): failures that trace, or may trace, to how a world is…]]
-- … and 2 more
+- … and 3 more
 - *and 3 index or audit notes*

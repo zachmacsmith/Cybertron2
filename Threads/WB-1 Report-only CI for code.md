@@ -41,3 +41,6 @@ pull request 2 merged 8 Dec with a merge commit (3e5a9173) at Zach's word; CI on
 - [[OB-1 Open two pull requests to main once WB-1's CI run is green|Open two pull requests to main once WB-1's CI run is green (OB-1)]]
 - [[OB-2 Split pull request 2|Split pull request 2 (OB-2)]]
 - [[OB-3 Build records commit opening and auto-merging records-only pull…|Build records commit opening and auto-merging records-only pull… (OB-3)]]
+- [[The day one ordered list of phases, the act loop, and the player port|The day: one ordered list of phases, the act loop, and the player port]]
+- [[The run harness, and the experiment as its own layer|The run harness, and the experiment as its own layer]]
+- *and 1 index or audit notes*

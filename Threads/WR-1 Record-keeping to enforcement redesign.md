@@ -34,6 +34,7 @@ design drafted 8 Dec 2026 (proposal + full builder specification in docs/review/
 
 
 ## Mentioned by
+- [[QA-8 Whether the players and readers keep two contracts|Whether the players and readers keep two contracts (QA-8)]]
 - [[QR-1 Whether to adopt the unified three-layer enforcement architecture|Whether to adopt the unified three-layer enforcement architecture (QR-1)]]
 - [[QR-2 Whether to enforce anti-overfitting mechanically in commit-check and…|Whether to enforce anti-overfitting mechanically in commit-check and… (QR-2)]]
 - [[QR-3 Whether to finish the bot-rendered views rule|Whether to finish the bot-rendered views rule (QR-3)]]
@@ -44,6 +45,10 @@ design drafted 8 Dec 2026 (proposal + full builder specification in docs/review/
 - [[WB-2 The replay safety net|The replay safety net (WB-2)]]
 - [[WB-3 records land|records land (WB-3)]]
 - [[CR-1 Package cut and gate placement conflict between generator redesign|Package cut and gate placement conflict between generator redesign (CR-1)]]
+- [[The run harness, and the experiment as its own layer|The run harness, and the experiment as its own layer]]
+- [[The kernel state, the chokepoint, goods, draws and the journal…|The kernel: state, the chokepoint, goods, draws and the journal…]]
+- [[The minds the experiment's instrument (signs, memory, the prompt…|The minds: the experiment's instrument (signs, memory, the prompt…]]
 - [[Record-keeping to enforcement redesign from post-hoc auditability to…|Record-keeping to enforcement redesign: from post-hoc auditability to…]]
 - [[Proposal the overhaul's build plan|Proposal: the overhaul's build plan]]
 - [[08 Independent design critique of the generator redesign package…|08: Independent design critique of the generator redesign package…]]
+- *and 1 index or audit notes*

@@ -26,5 +26,9 @@ conversation (8 Dec: "Zach, 8 Dec: "I didn't say it has to necessarily just writ
 
 ## Mentioned by
 - [[DA-1 World generation is a pipeline of stages, each adding to one world…|World generation is a pipeline of stages, each adding to one world… (DA-1)]]
+- [[QA-8 Whether the players and readers keep two contracts|Whether the players and readers keep two contracts (QA-8)]]
 - [[WV-8 The lean generator rebuild, built|The lean generator rebuild, built (WV-8)]]
+- [[The run harness, and the experiment as its own layer|The run harness, and the experiment as its own layer]]
+- [[The satellites builders, analyses, players and readers outside the…|The satellites: builders, analyses, players and readers outside the…]]
 - [[The systems around the engine|The systems around the engine]]
+- *and 1 index or audit notes*

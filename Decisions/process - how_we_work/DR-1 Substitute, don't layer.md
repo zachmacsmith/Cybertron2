@@ -31,6 +31,11 @@ conversation (8 Dec: "It doesn't matter that much if the worlds are 'byte-identi
 - [[WA-7 The overhaul's build plan|The overhaul's build plan (WA-7)]]
 - [[WA-8 Building phase 0 of the overhaul's build plan|Building phase 0 of the overhaul's build plan (WA-8)]]
 - [[OV-16 Cut the people stage to one build|Cut the people stage to one build (OV-16)]]
+- [[The run harness, and the experiment as its own layer|The run harness, and the experiment as its own layer]]
+- [[The world rules features, shared mechanisms, write ownership, and…|The world rules: features, shared mechanisms, write ownership, and…]]
 - [[Proposal the overhaul's build plan|Proposal: the overhaul's build plan]]
+- [[The run harness|The run harness]]
+- [[How the engine is built|How the engine is built]]
 - [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
 - [[07 The build plan (short)|07: The build plan (short)]]
+- *and 1 index or audit notes*

@@ -24,6 +24,8 @@ conversation (8 Dec: "Go. And all of the generator code is now assigned to you o
 ## Mentioned by
 - [[QV-15 Whether every farming household keeps a cow or two on the common, or…|Whether every farming household keeps a cow or two on the common, or… (QV-15)]]
 - [[OV-13 Rebuild the society half of the generator from the ground up|Rebuild the society half of the generator from the ground up (OV-13)]]
+- [[The satellites builders, analyses, players and readers outside the…|The satellites: builders, analyses, players and readers outside the…]]
+- [[The systems around the engine|The systems around the engine]]
 - [[The world record's shape and its version|The world record's shape and its version]]
 - [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
 - [[07 The build plan (short)|07: The build plan (short)]]

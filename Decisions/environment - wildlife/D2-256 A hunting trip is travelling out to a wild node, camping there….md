@@ -21,6 +21,7 @@ conversation (20 Nov: "By trips of several days I meant just travelling to anoth
 
 
 ## Mentioned by
+- [[Levels of abstraction behaviour and recipes at levels behind one…|Levels of abstraction: behaviour and recipes at levels behind one…]]
 - [[Subsistence worlds can each livelihood keep a village on its own|Subsistence worlds: can each livelihood keep a village on its own?]]
 - [[U1. Water and wild stocks the shallows by water type, the runs, the…|U1. Water and wild stocks: the shallows by water type, the runs, the…]]
 - [[Wildlife|Wildlife]]

@@ -38,3 +38,4 @@ started
 - [[OA-7 Revise the overhaul's build plan|Revise the overhaul's build plan (OA-7)]]
 - [[OA-8 Write the architecture itself as spec records in specarchitecture|Write the architecture itself as spec records in spec/architecture/ (OA-8)]]
 - [[Proposal the overhaul's build plan|Proposal: the overhaul's build plan]]
+- *and 1 index or audit notes*

@@ -190,12 +190,12 @@ Estimate (unverified): steps 1 to 3 take about 3 to 5 builder-days. Step 1 depen
 
 ## Open questions
 
-1. When an act names no piece of an identity good, which goes first: the oldest, the newest, or is the act refused?
+1. ([[QA-41 When an act names no piece of an identity good|QA-41]]) When an act names no piece of an identity good, which goes first: the oldest, the newest, or is the act refused?
    Recommended after the 8 Dec review: take it only when one is held; otherwise refuse, listing the pieces held by their visible
    fields, so no one hands over the wrong letter or key.
-2. May a gear item be an identity kind (an heirloom sword, a named boat), chosen by name but worn as gear?
-3. Should the older wear map ([[D2-46 Weapons wear|D2-46]], the converted tools of [[D2-310 Lives counted in nights|D2-310]]) fold into condition pieces, leaving one per-unit form?
-4. Should the world build write condition pieces explicitly (no padding when read), so the invariant is exact for every kind? This
+2. ([[QA-42 Whether a gear item may also be an identity kind|QA-42]]) May a gear item be an identity kind (an heirloom sword, a named boat), chosen by name but worn as gear?
+3. ([[QA-43 Whether every per-unit state becomes explicit pieces|QA-43]], with 4) Should the older wear map ([[D2-46 Weapons wear|D2-46]], the converted tools of [[D2-310 Lives counted in nights|D2-310]]) fold into condition pieces, leaving one per-unit form?
+4. ([[QA-43 Whether every per-unit state becomes explicit pieces|QA-43]]) Should the world build write condition pieces explicitly (no padding when read), so the invariant is exact for every kind? This
    changes checkpoints but no behaviour.
 5. How much of another's piece a person sees: the visible fields (a seal, a mark, the hand it is written in), but not a sealed
    letter's text? This is the senses guide's call, by the feature that owns the kind.
@@ -230,6 +230,11 @@ Estimate (unverified): steps 1 to 3 take about 3 to 5 builder-days. Step 1 depen
     - 9. **References and prompts:** what a piece shows when what its fields name is gone (a burned door, a dead writer), without
       giving news the holder could not know; how a person holding many pieces is shown (grouped, inspected on demand), never by
       raw id.
+- **8 Dec 2026 ([[OA-8 Write the architecture itself as spec records in specarchitecture|OA-8]], the architecture written as one text):**
+  - the open questions are asked of Zach: whether to build it as proposed ([[QA-40 Whether goods with identity is built as proposed|QA-40]]); an act naming no piece ([[QA-41 When an act names no piece of an identity good|QA-41]]); a gear item as an
+    identity kind ([[QA-42 Whether a gear item may also be an identity kind|QA-42]]); every per-unit state as explicit pieces ([[QA-43 Whether every per-unit state becomes explicit pieces|QA-43]]). Each defaults to building nothing.
+  - the schema note is out of date: schema 16 is now on main, and c2viz's open pull request 25 takes 17, so this takes the next
+    free number after that.
 
 ## Sources
 

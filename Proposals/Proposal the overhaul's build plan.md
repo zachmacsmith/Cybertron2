@@ -23,7 +23,7 @@ row each, with what they wait on.
 |---|---|---|---|---|
 | 0 | The safety net: reference bot runs, an act tour, prompt snapshots, the checkpoint property test (CI is the critic's, [[WR-1 Record-keeping to enforcement redesign|WR-1]]) | test code | [[DA-3 The architecture's checks|DA-3]], [[DA-4 Code (cybertron2, c2viz, tests, tools, pyproject.toml) lands on…|DA-4]], [[DR-1 Substitute, don't layer|DR-1]]; offers [[OA-1 Build the migration's safety net now, as test code only|OA-1]], [[OA-3 Make DA-4 enforceable|OA-3]] | now, on Zach's go |
 | 1 | Clear the ground: remove the legacy paths [[DR-1 Substitute, don't layer|DR-1]] lets go | removal | [[DR-1 Substitute, don't layer|DR-1]] | after phase 0, with two choices of Zach's (one is [[Q-101 The two priority threads' scope|Q-101]]) |
-| 2 | The joins: per-world context, act results, row files, the night as a list | structural | the parts of the target it builds ([[QA-1 Whether the target architecture's shape is right|QA-1]] is held) | after phase 1 |
+| 2 | The joins: per-world context, act results, row files, the night as a list | structural | the parts of the target it builds ([[QA-1 Whether the engine is split into six parts, each importing only the…|QA-1]] is held) | after phase 1 |
 | 3 | Goods with identity | redesign | [[WA-1 Goods with identity|WA-1]]'s proposal (discussion) | after phase 2 and Zach's answers |
 | 4 | Time within a day | redesign | [[DA-7 Within a day|DA-7]], decided; the spec from 37.4 and 37.2 | after phase 2 |
 | 5 | Reacting within the day | redesign | [[QA-22 Whether reacting within the day goes into the target as the third use…|QA-22]], [[QA-23 Whether reacting within the day is designed as the fuse registry made…|QA-23]], open | after phase 4 |
@@ -137,7 +137,7 @@ citing it.
 ## Phase 2: the joins
 
 Structural: every step must leave the reference runs matching exactly. They are the parts of the target that every later phase
-uses. A go on this phase approves these parts, not the whole target ([[QA-1 Whether the target architecture's shape is right|QA-1]] is held until the target is rewritten).
+uses. A go on this phase approves these parts, not the whole target ([[QA-1 Whether the engine is split into six parts, each importing only the…|QA-1]] is held until the target is rewritten).
 
 | Step | What | Where | Days |
 |---|---|---|---|
@@ -163,7 +163,7 @@ About 7.5 to 11 days.
 | 4 | **Time within a day** ([[WA-2 Time within a day as a spine seam|WA-2]], [[DA-7 Within a day|DA-7]]): plans as an order with anchors; sleep drawn by dawn, evening and night work; chosen durations; effort by class. Recalibration runs with bots first. | the spec text from 37.4 and 37.2; the three open questions in time_of_day.md; phase 2.5 | redesign |
 | 5 | **Reacting within the day** ([[WA-3 Reacting within the day|WA-3]]): a dry run counting would-be wakes, then wakes through one runner that also takes the four mid-day loops. | [[QA-22 Whether reacting within the day goes into the target as the third use…|QA-22]], [[QA-23 Whether reacting within the day is designed as the fuse registry made…|QA-23]]; phase 4 | redesign |
 | — | **Promotions, each with the content that needs it:** works (stage 5), wear and mending, sign names ([[W-103 Signs and what people can know of the state of things|W-103]]), the resolver ([[W-109 The prompt's interface restored|W-109]]), keeping, stocks ([[W-108 The waters calibrated across many generated environments|W-108]]), people's records. Each removes the copies it replaces ([[DR-1 Substitute, don't layer|DR-1]]). | their content's threads | redesign |
-| — | **The society's redesigns:** claims split three ways; agreements as speech and acts. Owned by 37.2 and 37.4 ([[L-106 MAJOR what the engine remembers and settles for agents, and…|L-106]], [[W-86 Households generalised into institutions and laws|W-86]]). | [[QA-10 Whether the social structure|QA-10]], [[QA-18 Where the line is for what the engine may know about a society|QA-18]]; phase 3 | redesign |
+| — | **The society's redesigns:** claims split three ways; agreements as speech and acts. Owned by 37.2 and 37.4 ([[L-106 MAJOR what the engine remembers and settles for agents, and…|L-106]], [[W-86 Households generalised into institutions and laws|W-86]]). | [[QA-10 Whether society is its own thin part between the world rules and the…|QA-10]], [[QA-18 Where the line is for what the engine may know about a society|QA-18]]; phase 3 | redesign |
 | — | **The experiment as its own layer:** world, packs, the words agents read (with a version per run), experiments with arms as declared differences. A schema fixed per stretch ([[QA-28 Whether the reply schema is held fixed for a whole stretch|QA-28]]) belongs here. | its design, at target.md's rewrite | redesign |
 
 ## Why
@@ -224,7 +224,7 @@ data.py, night.py, world.py, branch.py, and the legacy paths. Owners: 37.4 (kern
 ## Sources
 
 target.md §15, §16, §21; contracts.md; estimate.md; review_8dec.md; goods_with_identity.md; time_of_day.md;
-within_day_wakes.md; [[DR-1 Substitute, don't layer|DR-1]] and the critic's board post (8 Dec); [[LA-2 Gear's wear is lost at death|LA-2]], [[LA-3 Rewinding or forking a run with an evening or a night's urgent call…|LA-3]]; [[OA-1 Build the migration's safety net now, as test code only|OA-1]], [[OA-3 Make DA-4 enforceable|OA-3]]; [[QA-1 Whether the target architecture's shape is right|QA-1]], [[QA-3 The replay policy|QA-3]], [[QA-6 Whether worlds off the standard settings|QA-6]], [[QA-9 Whether a CI job on every push runs a small set of stored bot-played…|QA-9]], [[QA-13 Which dev tools to adopt, run in CI|QA-13]], [[QA-22 Whether reacting within the day goes into the target as the third use…|QA-22]],
+within_day_wakes.md; [[DR-1 Substitute, don't layer|DR-1]] and the critic's board post (8 Dec); [[LA-2 Gear's wear is lost at death|LA-2]], [[LA-3 Rewinding or forking a run with an evening or a night's urgent call…|LA-3]]; [[OA-1 Build the migration's safety net now, as test code only|OA-1]], [[OA-3 Make DA-4 enforceable|OA-3]]; [[QA-1 Whether the engine is split into six parts, each importing only the…|QA-1]], [[QA-3 The replay policy|QA-3]], [[QA-6 Whether worlds off the standard settings|QA-6]], [[QA-9 Whether a CI job on every push runs a small set of stored bot-played…|QA-9]], [[QA-13 Which dev tools to adopt, run in CI|QA-13]], [[QA-22 Whether reacting within the day goes into the target as the third use…|QA-22]],
 [[QA-23 Whether reacting within the day is designed as the fuse registry made…|QA-23]], [[QA-28 Whether the reply schema is held fixed for a whole stretch|QA-28]].
 
 *Current as of 8 Dec 2026.*
