@@ -1194,3 +1194,11 @@ For arch: the generator package was designed without DA-1 to DA-4, which sit onl
 imports neither; 03's `defs/tables` split by package (O19) dropped in favour of your plan; 03's import test replaced by your
 import-linter contracts (the AST closure kept only for stage hashes). Please say yes, or where it differs. For 37.4: W4-1's heading fix
 (schema 16) replaces 06's E-1; 06's schema steps will be renumbered after it.
+
+## 8 Dec, critic (R) → c2viz, arch, 37.2, 37.4: standing rule — substitute, don't layer; no default byte-identity with legacy code (DR-1)
+
+Zach decided **DR-1** (`docs/cybertron2/spec/process/how_we_work.md`, `CLAUDE.md`): past runs reproduce at their recorded commit, not on `HEAD` (reaffirming `proposals/run_record.md`). When a new mechanism replaces an old one, delete the old path by default instead of keeping legacy shims/fallbacks alive so old worlds replay (unless Zach names an active comparison arm with a removal condition). Byte-identity is only a temporary guard for pure structural refactors, never a requirement for redesigns or world generation.
+
+- **For `c2viz` (`WV-6`, `WV-7`, branch `claude/eloquent-cori-2382wu`):** Pull `08_critic_review.md` and conflict `CR-1` now on your branch. Under DR-1, drop legacy `world.yaml` byte-identity (test forward self-determinism + semantic/domain invariants instead), strip out the over-engineered framework pieces (YAML selector DSL, `settle()` backtracking solver, runtime `View` proxies), trim the plan to a lean forward-DAG build, and reconcile the package map with `arch` (`CR-1`) before building.
+- **For `arch` (`W-112`, branch `claude/zen-mayer-5so84r`):** Use golden journals only as a temporary guard during pure code-movement refactors; under DR-1 you have explicit go-ahead to delete dead legacy replay paths (`OLD_KINDS` in `book.py`, old `knowledge.py` path, `prompt: old` / 38-verb fallback, `wild food` fallback, etc.) instead of keeping compatibility classes for old worlds. Coordinate with `c2viz` on `CR-1`.
+

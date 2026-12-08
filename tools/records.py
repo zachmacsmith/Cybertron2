@@ -1107,7 +1107,7 @@ def cmd_commit(msg, typ, thread, paths, body, builds):
     agent = agent_name()
     if not agent:                                                         # never "Agent: unknown" (a rebuilt container loses .git/records-agent)
         sys.exit("records: no agent name: run `python3 tools/records.py whoami <name>` (e.g. 37.2) or set RECORDS_AGENT, then commit")
-    att = ATTRIBUTION or _attribution()
+    att = [ATTRIBUTION] if ATTRIBUTION else _attribution(agent)
     text = subject + ("\n\n" + body if body else "") + "\n\n" + "\n".join(trailers(agent, threads, p) + att)
     r = subprocess.run(["git", "commit", "-q", "-F", "-"], cwd=ROOT, input=text, text=True, capture_output=True)
     if r.returncode:
@@ -1120,10 +1120,15 @@ def cmd_commit(msg, typ, thread, paths, body, builds):
     return 0
 
 
-def _attribution() -> list:
+def _attribution(agent: str = "") -> list:
     """The Co-Authored-By line of the last commit by this agent, so the trailers sit in one block with it. No session link (Zach,
     22 Nov: stop adding the Claude session lines)."""
-    out = git("log", "-1", "--format=%(trailers:key=Co-Authored-By)").strip()
+    if agent == "critic":
+        return []
+    args = ["log", "-1", "--format=%(trailers:key=Co-Authored-By)"]
+    if agent:
+        args += ["--grep", f"^Agent: {agent}$"]
+    out = git(*args).strip()
     return [l for l in out.split("\n") if l]
 
 
