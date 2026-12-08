@@ -7,7 +7,7 @@ state: active
 created: "2026-12-08"
 seq: 135
 parent: ["WA-7"]
-next: "0.1 merged (pull request 82). 0.2 the checkpoint property up as pull request 84 (holds on the six worlds; leaks found and named: leftovers 24 to 28). Merge on green, then wave 1.1 per-world context"
+next: "Wave 0 done: 0.1 the act tour merged (pull request 82); 0.2 the checkpoint property, pull request 84, merging on green. Wave 1 continues as WA-11."
 branch: main
 notes: started
 started: 8 Dec
