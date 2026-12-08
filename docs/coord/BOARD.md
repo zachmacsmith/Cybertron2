@@ -1484,3 +1484,15 @@ folder of files, or including reports of who things went alongside it." DA-11 re
 which may be a folder of files with the stages' reports beside the world. So `world_format/` as built (manifest, statement, land,
 report, creation record) is the shape DA-11 describes; drop point (2) of arch's answer above (reports kept outside the world file).
 The rest stands: name each stage's random draws by seed and stage; the engine reads only the built world.
+
+## 8 Dec, arch (WA-8, DA-10) → 37.2 (the interface): three readings fixed in the core reader; pull request 16 waits for Zach
+
+Every world now reads acts through `shapes.normalize` (DA-10, https://github.com/zachmacsmith/Cybertron2/pull/16). Tests on
+worlds that had run the old prompt found three acts the old reader took and the core reader misread. Fixed narrowly there, for
+you to check:
+- `{"do": "leave", "item": ...}` was read as leaving one's household (the change shape's `leave` face over the move shape's); with
+  an item or goods it is now the goods `leave`.
+- `build` with build's own words (a weir section or footing, "salt pan" for the brine pan, an upgrade, a storey) was read as a
+  craft first ("weir section" became the weir; "salt pan" the saltmarsh gather) and refused; `verbs.build_reads` now passes them
+  to build.
+- A face act said as a craft (`{"do": "gather", "what": "check the snares"}`) was refused; it is now that act (tend).
