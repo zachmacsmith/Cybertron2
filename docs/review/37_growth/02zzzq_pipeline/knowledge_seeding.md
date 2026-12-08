@@ -89,3 +89,22 @@ things, then (1) to (3) change the file and nothing that happens in a run. Rule 
 - Hand-written worlds also go through `fill` (u11), so the split must keep `fill` callable on a hand world.
 - Cost: of the order of A3's livelihoods work. It should come after A5 (the engine reads the built world), since moving the load's
   seeding is part of what A5 changes.
+
+## 5. Knowledge with keepers and gear: one stage (added 8 Dec)
+
+Zach, 8 Dec: "should keepers and gear be built alongside each other after livelihoods? Because they are coupled? Knowledge and
+capital?" Yes. Reading the couplings in `fill` (`livelihoods.py:279-440`):
+
+| Direction | Where |
+|---|---|
+| household capital → knowledge | an expert's specialism is the one that works the household's most valuable holding (`:290-300`) |
+| person capital → knowledge | a holding no expert keeps needs a capable hand, so a broad member is raised to capable (P1, `:325-336`) |
+| knowledge → person capital | a holding's keeper is its specialism's expert, else the first able hand, head first then eldest (`:399-418`) |
+| knowledge → person capital | gear by level: six traps to a capable setter, the gill net to the weir's expert, a hand line to each angler (`:419-440`) |
+
+The second row runs against the order of §2 (knowledge, then hands): P1 is the knowledge rule bent to make a keeper possible.
+So the cut is not knowledge against capital but **the household against the person**: the household's living and its holdings in
+one stage (the rows it lives by, the land and buildings it holds); who in it knows what, keeps what and carries what in the next,
+solved together. Order: holdings (household) → people's work (knowledge, keepers, gear) → gate, with the gate's refusal going
+back to holdings. Age belongs in the second: an elder who owns but no longer keeps, an elder expert keeping with a younger capable
+hand, gear to the working members.
