@@ -24,6 +24,8 @@ Disease (mortality, the sick, immunity, nursing, a healer); rot's risk feeds it 
 
 ## Mentioned by
 - [[D2-149 Old age is tuned to a chosen life expectancy under each health regime|Old age is tuned to a chosen life expectancy under each health regime (D2-149)]]
+- [[QA-49 Who builds the body|Who builds the body (QA-49)]]
+- [[WA-10 A person's needs as a registry|A person's needs as a registry (WA-10)]]
 - [[L-123 Wildlife pack K10 illness and the hidden|Wildlife pack K10: illness and the hidden (L-123)]]
 - [[The engine overhaul the process model, its calibration, and the…|The engine overhaul: the process model, its calibration, and the…]]
 - [[Proposal the environment over time (one scheduler for eras, years…|Proposal: the environment over time (one scheduler for eras, years…]]

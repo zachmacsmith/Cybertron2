@@ -22,6 +22,7 @@ conversation (8 Dec: "Zach, 8 Dec: 'are you writing needs? I didn't tell you to 
 
 ## Mentioned by
 - [[QA-48 What a person's unmet heat does once heat is a need of its own|What a person's unmet heat does once heat is a need of its own (QA-48)]]
+- [[QA-49 Who builds the body|Who builds the body (QA-49)]]
 - [[WA-10 A person's needs as a registry|A person's needs as a registry (WA-10)]]
 - [[WV-8 The lean generator rebuild, built|The lean generator rebuild, built (WV-8)]]
 - [[Generating a landscape|Generating a landscape]]
