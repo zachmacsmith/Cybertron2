@@ -2,12 +2,12 @@
 id: L-9
 kind: deferred
 state: open
-updated: "2026-11-22"
+updated: "2026-12-08"
 ---
 
 # Disease (mortality, the sick, immunity, nursing, a healer) (L-9)
 
-*open · 37.2 with 37.1*
+*open · arch*
 
 ## Later
 Disease (mortality, the sick, immunity, nursing, a healer); rot's risk feeds it ([[D2-96 Rot and burial|D2-96]])
@@ -18,12 +18,14 @@ Disease (mortality, the sick, immunity, nursing, a healer); rot's risk feeds it 
 
 
 ## Linked
+- parent: [[WA-10 A person's needs as a registry|A person's needs as a registry (WA-10)]]
 - bears on: [[W-87 Health, fatigue and illness|Health, fatigue and illness (W-87)]]
 - bears on: [[W-93 Demography and growth|Demography and growth (W-93)]]
 
 
 ## Mentioned by
 - [[D2-149 Old age is tuned to a chosen life expectancy under each health regime|Old age is tuned to a chosen life expectancy under each health regime (D2-149)]]
+- [[DA-14 The body and a person's needs are part of the architecture overhaul…|The body and a person's needs are part of the architecture overhaul… (DA-14)]]
 - [[QA-49 Who builds the body|Who builds the body (QA-49)]]
 - [[WA-10 A person's needs as a registry|A person's needs as a registry (WA-10)]]
 - [[L-123 Wildlife pack K10 illness and the hidden|Wildlife pack K10: illness and the hidden (L-123)]]
@@ -36,6 +38,7 @@ Disease (mortality, the sick, immunity, nursing, a healer); rot's risk feeds it 
 - [[Proposal recipes for the first worlds|Proposal: recipes for the first worlds]]
 - [[Proposal things left in places, and who finds them|Proposal: things left in places, and who finds them]]
 - [[Time within a day a timeline as a spine seam|Time within a day: a timeline as a spine seam]]
+- [[The kernel|The kernel]]
 - [[Goods|Goods]]
 - [[Birth and death partners, children, growing up, old age, succession|Birth and death: partners, children, growing up, old age, succession]]
 - [[Things in places putting down, hiding, the dead, burial|Things in places: putting down, hiding, the dead, burial]]

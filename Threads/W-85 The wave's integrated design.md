@@ -74,7 +74,6 @@ started
 - under it: [[L-165 Unfinished things generalised|Unfinished things generalised (L-165)]] (open)
 - under it: [[L-166 Herding for as long as it takes|Herding for as long as it takes (L-166)]] (open)
 - under it: [[L-167 The dead hedge and cheaper crop protection, thought through|The dead hedge and cheaper crop protection, thought through (L-167)]] (open)
-- under it: [[L-168 Strength as an aptitude|Strength as an aptitude (L-168)]] (open)
 - under it: [[L-169 Shoes, with clothing in general, and their health effects|Shoes, with clothing in general, and their health effects (L-169)]] (open)
 - under it: [[L-170 Fowling the methods|Fowling: the methods (L-170)]] (open)
 - under it: [[L-171 Tanning and leather|Tanning and leather (L-171)]] (open)
@@ -130,5 +129,5 @@ started
 - [[D2-337 Standing rules are written in a stated grammar the prompt gives in…|Standing rules are written in a stated grammar the prompt gives in… (D2-337)]]
 - [[D2-338 The household book has named sets as a primitive|The household book has named sets as a primitive (D2-338)]]
 - [[D2-339 The household book's grammar|The household book's grammar (D2-339)]]
-- … and 52 more
+- … and 51 more
 - *and 4 index or audit notes*

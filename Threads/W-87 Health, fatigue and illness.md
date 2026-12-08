@@ -2,12 +2,12 @@
 id: W-87
 kind: thread
 state: benched
-updated: "2026-11-22"
+updated: "2026-12-08"
 ---
 
 # Health, fatigue and illness (W-87)
 
-*benched · 37.2 · touched 22 Nov (16 days ago)*
+*benched · arch · touched 8 Dec (today)*
 
 ## What it is
 Benched prospective thread ([[D2-300 Every item Zach defers or flags is tagged with the prospective…|D2-300]]), proposed by 37.2 and confirmed by Zach 22 Nov ('On your proposed current future threads they seem ok'); the timed-actions thread from Zach 22 Nov ('flag it for a later speculative thread: timed actions...').
@@ -16,7 +16,12 @@ Benched prospective thread ([[D2-300 Every item Zach defers or flags is tagged w
 started
 
 
+## Linked
+- parent: [[WA-10 A person's needs as a registry|A person's needs as a registry (WA-10)]]
+
+
 ## Mentioned by
+- [[DA-14 The body and a person's needs are part of the architecture overhaul…|The body and a person's needs are part of the architecture overhaul… (DA-14)]]
 - [[Q-2 (Deferred 2 Nov, D4-97|(Deferred 2 Nov, D4-97 (Q-2)]]
 - [[Q-16 Disease mortality, the units of the sick, immunity, nursing, a healer|Disease: mortality, the units of the sick, immunity, nursing, a healer (Q-16)]]
 - [[QA-26 Whether acts are planned as an order with optional anchors|Whether acts are planned as an order with optional anchors (QA-26)]]
@@ -38,4 +43,5 @@ started
 - [[L-169 Shoes, with clothing in general, and their health effects|Shoes, with clothing in general, and their health effects (L-169)]]
 - [[L-193 Overexertion costs|Overexertion costs (L-193)]]
 - [[Time within a day a timeline as a spine seam|Time within a day: a timeline as a spine seam]]
+- [[The kernel|The kernel]]
 - *and 2 index or audit notes*

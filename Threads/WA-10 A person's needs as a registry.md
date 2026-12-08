@@ -1,15 +1,15 @@
 ---
 id: WA-10
 kind: thread
-state: queued
+state: active
 updated: "2026-12-08"
 ---
 
 # A person's needs as a registry (WA-10)
 
-*queued · arch · touched 8 Dec (today)*
+*active · arch · touched 8 Dec (today)*
 
-> **Next:** Zach, 8 Dec: shortfalls write a person's state; separate the body as Mind is separate, for sickness and linked stages of health with their own signs, felt by oneself and shown to others; 'really about separating and abstracting the interface for the information and what can be accessed about how a person is feeling'; both uses (the capacity tool runs from the needs tables, not hand-built; water later). Next: a proposal: needs (drawn), the body's conditions (state, written only by its processes), and the reads (felt lines to oneself, signs to others, full state to analyses); [[QA-49 Who builds the body|QA-49]] on ownership
+> **Next:** [[DA-14 The body and a person's needs are part of the architecture overhaul…|DA-14]] (8 Dec): the body and needs are the overhaul's, built by arch; 37.2's body threads under this one. Next: a proposal (needs drawn; the body's conditions written only by its processes; reads: felt lines, signs, full state), fitted to the parts and the write rule; first build step moves today's hunger, missed meals, wounds, frailty, pregnancy and pushing on onto the body with nothing changed in play
 
 ## What it is
 A person's needs as a registry (Zach, 8 Dec: 'a person's needs should also be some more general system / registry?'; [[DV-11 A4 is the capacity interface only|DV-11]]: built by Zach with arch): [[D4-103 The engine overhaul goes ahead, in phases|D4-103]] part 5's needs table (ration, heat, shelter; beasts' fodder beside people's food) built as the overhaul's draws-from-ordered-sources mechanism, read by capacity and the generator through capacity/interface.py; only needs.food is built
@@ -23,10 +23,21 @@ started
 - relates: [[D4-103 The engine overhaul goes ahead, in phases|The engine overhaul goes ahead, in phases (D4-103)]]
 - relates: [[L-9 Disease (mortality, the sick, immunity, nursing, a healer)|Disease (mortality, the sick, immunity, nursing, a healer) (L-9)]]
 - relates: [[W-87 Health, fatigue and illness|Health, fatigue and illness (W-87)]]
+- under it: [[DA-14 The body and a person's needs are part of the architecture overhaul…|The body and a person's needs are part of the architecture overhaul… (DA-14)]] (live)
+- under it: [[L-9 Disease (mortality, the sick, immunity, nursing, a healer)|Disease (mortality, the sick, immunity, nursing, a healer) (L-9)]] (open)
+- under it: [[L-157 Rest days, with health, fatigue and illness|Rest days, with health, fatigue and illness (L-157)]] (open)
+- under it: [[L-168 Strength as an aptitude|Strength as an aptitude (L-168)]] (open)
 - under it: [[QA-48 What a person's unmet heat does once heat is a need of its own|What a person's unmet heat does once heat is a need of its own (QA-48)]] (open)
-- under it: [[QA-49 Who builds the body|Who builds the body (QA-49)]] (open)
+- under it: [[QA-49 Who builds the body|Who builds the body (QA-49)]] (closed)
+- under it: [[W-87 Health, fatigue and illness|Health, fatigue and illness (W-87)]] (benched)
 
 
 ## Mentioned by
+- [[DA-14 The body and a person's needs are part of the architecture overhaul…|The body and a person's needs are part of the architecture overhaul… (DA-14)]]
 - [[QA-48 What a person's unmet heat does once heat is a need of its own|What a person's unmet heat does once heat is a need of its own (QA-48)]]
 - [[QA-49 Who builds the body|Who builds the body (QA-49)]]
+- [[W-87 Health, fatigue and illness|Health, fatigue and illness (W-87)]]
+- [[L-9 Disease (mortality, the sick, immunity, nursing, a healer)|Disease (mortality, the sick, immunity, nursing, a healer) (L-9)]]
+- [[L-157 Rest days, with health, fatigue and illness|Rest days, with health, fatigue and illness (L-157)]]
+- [[L-168 Strength as an aptitude|Strength as an aptitude (L-168)]]
+- [[The kernel|The kernel]]

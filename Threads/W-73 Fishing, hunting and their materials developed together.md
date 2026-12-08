@@ -53,7 +53,6 @@ started
 - under it: [[L-154 The scale gap in stores|The scale gap in stores (L-154)]] (open)
 - under it: [[L-155 Vermin fleshed out properly, with disease and sanitation|Vermin fleshed out properly, with disease and sanitation (L-155)]] (open)
 - under it: [[L-156 The locked chest and its key|The locked chest and its key (L-156)]] (open)
-- under it: [[L-157 Rest days, with health, fatigue and illness|Rest days, with health, fatigue and illness (L-157)]] (open)
 - under it: [[L-181 Designed but sent later by the design itself|Designed but sent later by the design itself (L-181)]] (open)
 - under it: [[Q-80 Whether acts on owned things default to one's own|Whether acts on owned things default to one's own (Q-80)]] (closed)
 - under it: [[Q-83 Whether the smoke racks hold a real hut's load|Whether the smoke racks hold a real hut's load (Q-83)]] (replaced)
@@ -120,5 +119,5 @@ started
 - [[W-78 Design wave part 4, the people|Design wave part 4, the people (W-78)]]
 - [[W-79 Design wave, conflicts and consistency|Design wave, conflicts and consistency (W-79)]]
 - [[W-80 Design wave part 3a, keeping|Design wave part 3a, keeping (W-80)]]
-- … and 57 more
+- … and 56 more
 - *and 7 index or audit notes*

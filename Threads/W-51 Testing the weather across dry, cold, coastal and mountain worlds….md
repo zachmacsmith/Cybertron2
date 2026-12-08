@@ -27,6 +27,7 @@ done: six condition worlds and heights tested (02zzo); the engine's weather read
 ## Mentioned by
 - [[Q-29 scheduler.md and the weather scheduler (D4-109)|scheduler.md and the weather scheduler (D4-109) (Q-29)]]
 - [[Q-56 How the weather should follow each place's climate from the generated…|How the weather should follow each place's climate from the generated… (Q-56)]]
+- [[QA-50 37.2's other live items|37.2's other live items (QA-50)]]
 - [[L-68 Crops grow by the weather, not only the season|Crops grow by the weather, not only the season (L-68)]]
 - [[L-161 Ice and the freeze|Ice and the freeze (L-161)]]
 - [[L-163 Fishing through ice|Fishing through ice (L-163)]]

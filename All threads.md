@@ -57,7 +57,7 @@
 - [[W-28 The Cybertron 2 website|The Cybertron 2 website (W-28)]] (waiting)
 - [[W-25 Keeping each world's full 150 m land with it|Keeping each world's full 150 m land with it (W-25)]] (waiting)
 - [[W-12 Forays trips out into the land and back, with what is found and told|Forays: trips out into the land and back, with what is found and told (W-12)]] (queued)
-- [[WA-10 A person's needs as a registry|A person's needs as a registry (WA-10)]] (queued)
+- [[WA-10 A person's needs as a registry|A person's needs as a registry (WA-10)]] (active)
 - [[WA-9 Behaviour fixes for leftovers 13 to 18|Behaviour fixes for leftovers 13 to 18 (WA-9)]] (active)
 - [[WA-8 Building phase 0 of the overhaul's build plan|Building phase 0 of the overhaul's build plan (WA-8)]] (active)
 - [[WV-8 The lean generator rebuild, built|The lean generator rebuild, built (WV-8)]] (active)

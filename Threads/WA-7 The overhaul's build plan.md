@@ -31,8 +31,9 @@ started
 - under it: [[QA-45 Whether confinement to Here and Mind is enforced by a check rather…|Whether confinement to Here and Mind is enforced by a check rather… (QA-45)]] (open)
 - under it: [[QA-46 Whether some signs may reach another place by a physical channel|Whether some signs may reach another place by a physical channel (QA-46)]] (closed)
 - under it: [[QA-47 Whether the world's spreading systems|Whether the world's spreading systems (QA-47)]] (open)
+- under it: [[QA-50 37.2's other live items|37.2's other live items (QA-50)]] (open)
 - under it: [[WA-8 Building phase 0 of the overhaul's build plan|Building phase 0 of the overhaul's build plan (WA-8)]] (active)
-- under it: [[WA-10 A person's needs as a registry|A person's needs as a registry (WA-10)]] (queued)
+- under it: [[WA-10 A person's needs as a registry|A person's needs as a registry (WA-10)]] (active)
 
 
 ## Mentioned by
@@ -42,6 +43,7 @@ started
 - [[QA-45 Whether confinement to Here and Mind is enforced by a check rather…|Whether confinement to Here and Mind is enforced by a check rather… (QA-45)]]
 - [[QA-46 Whether some signs may reach another place by a physical channel|Whether some signs may reach another place by a physical channel (QA-46)]]
 - [[QA-47 Whether the world's spreading systems|Whether the world's spreading systems (QA-47)]]
+- [[QA-50 37.2's other live items|37.2's other live items (QA-50)]]
 - [[WA-8 Building phase 0 of the overhaul's build plan|Building phase 0 of the overhaul's build plan (WA-8)]]
 - [[WA-10 A person's needs as a registry|A person's needs as a registry (WA-10)]]
 - [[OA-5 Add cutting code to the build plan as a stated aim, not a line-count…|Add cutting code to the build plan as a stated aim, not a line-count… (OA-5)]]
