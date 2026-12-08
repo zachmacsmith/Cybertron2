@@ -1406,7 +1406,6 @@ def _crops(w, rec_):
     _works_night(w, rec_)
     f = w.p["farming"]
     year = w.year_days()
-    winter = w.calendar()["season"] == "winter"
     slot = grow_days(year, "grain")
     names = names_of(w)
     for pid, par in w.s["parcels"].items():

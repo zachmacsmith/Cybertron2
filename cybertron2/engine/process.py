@@ -456,7 +456,7 @@ def take_down(here, bid, item=None, qty=None, to=None, units=None) -> tuple:
                       + ": take it by name (take) if you mean to")
     if to is None:
         dst = b["stock"]
-        dname = f"into its store"
+        dname = "into its store"
     elif to == "hands":
         dst, dname = here.hands, "into your hands"
     else:

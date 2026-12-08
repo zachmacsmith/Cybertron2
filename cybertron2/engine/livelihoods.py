@@ -407,9 +407,6 @@ def fill(world: dict, skills: dict | None = None, seed=None, lines=True) -> dict
             H = HOLDINGS[kind]
             for bid in bids:
                 sp = next((s for s, who in experts.items() if kind in (ROWS[core[0]]["specialisms"][s].get("capital") or [])), None) if core else None
-                if not sp and second:
-                    sp2 = next((s for s, d in ROWS[second[0]]["specialisms"].items() if kind in (d.get("capital") or [])), None)
-                    sp = None
                 who = experts.get(sp) if sp else None
                 if who is None:
                     able = [n for n in order if any((agents[n]["knows"].get(t) or {}).get("level") in ("capable", "known") for t in H["working"])

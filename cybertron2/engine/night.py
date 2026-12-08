@@ -11,7 +11,7 @@ from cybertron2.engine import life as LF, needs as NE
 from cybertron2.engine.data import DECAY, EDIBLE, FITTINGS, ITEMS, THINGS
 
 FIRE = tuple(f for f, d in FITTINGS.items() if d.get("fire"))
-from cybertron2.engine.world import Refused, show_fine
+from cybertron2.engine.world import show_fine
 
 GOING_OFF = ("fish", "dried fish", "salt fish")   # store goods whose going off is smelt the morning after (signs pass, 17 Nov)
 GOING_OFF_LEAST = 0.2                                # at least this much lost in the night to be smelt (calibrate)

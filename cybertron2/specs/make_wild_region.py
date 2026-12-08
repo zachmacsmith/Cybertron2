@@ -131,7 +131,6 @@ def stores_by_land(world: dict) -> dict:
         add = max(0.0, want / worth + seed - g0)
         for b in houses:
             b["stock"]["grain"] = round(float(b["stock"].get("grain", 0)) + add * int(b["fittings"]["beds"]) / beds, 1)
-        have = want
         out[node] = {"supported": round(sup, 1), "days_to_harvest": days, "food_to_harvest": round(want, 1), "seed_grain": round(seed, 1),
                      "grain_in_store": round(g0 + add, 1), "people": v["people"]}
     return out

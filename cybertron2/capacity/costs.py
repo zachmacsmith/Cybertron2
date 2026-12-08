@@ -140,7 +140,6 @@ def upkeep_a_building(w, b, emb) -> float:
     """Work a year to keep a building sound: its expected breaks a year (night.py: PHYSICS breaks by night, cold nights by world.cold,
     by structure) x its repair (buildings.repair_need), with its materials' embodied work. Fittings themselves do not wear in the
     engine; the buildings that hold them do (counted for houses only, for now)."""
-    from cybertron2.capacity import cal as CL
     from cybertron2.engine import buildings as BU
     p = PHYSICS["breaks"]
     k = float(p["structure"].get(b.get("structure"), 1.0))

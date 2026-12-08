@@ -14,7 +14,7 @@ from __future__ import annotations
 from types import SimpleNamespace
 
 from cybertron2.engine import environment as EV, fuse as FU, things as TH
-from cybertron2.engine.data import ITEMS, LANDMARKS, ROADS, TERRAIN, WEATHER
+from cybertron2.engine.data import ITEMS, LANDMARKS, ROADS, TERRAIN
 from cybertron2.engine.world import Refused
 
 

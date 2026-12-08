@@ -16,7 +16,7 @@ import re
 from types import SimpleNamespace
 
 from cybertron2.engine import farm as FM, knowledge as KN, signs as SG
-from cybertron2.engine.data import COVERS, EDIBLE, FITTINGS, ITEMS, NOTICING, RESOURCES, TECHNIQUES
+from cybertron2.engine.data import COVERS, FITTINGS, NOTICING, TECHNIQUES
 from cybertron2.engine.here import Here, Mind
 
 NOTICE_MAX = 5
