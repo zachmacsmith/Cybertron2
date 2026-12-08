@@ -692,7 +692,7 @@ def finish(st: Setting, reg: Region, pl: Places, world: dict, failed: list) -> t
     if not failed and "wild" in (({**settings, **world}).get("packs") or []):
         report["checks"]["predators within range"] = _predators(world, settings)
     cells = {"x": g.x, "y": g.y, "h": L.h, "sea": L.sea, "lake": L.lake, "slope": L.slope, "temp": L.temp, "moist": L.moist,
-             "acc": L.acc, "river": L.river, "spring": L.spring, "wet": L.wet, "tex": L.tex, "fert": L.fert, "f": L.f, "c": L.c,
+             "acc": L.acc, "river": L.river, "spring": L.spring, "wet": L.wet, "rain": L.rain_mm, "tex": L.tex, "fert": L.fert, "f": L.f, "c": L.c,
              "terrain": L.terrain, "terrain_names": np.array(P.TERRAIN_NAMES), "cover": L.cover.astype(str),
              "eco": L.eco.astype(str), "band": L.band, "system": L.system.astype(str),
              "place": _place_grid(g, allnodes)}
@@ -710,12 +710,9 @@ def _predators(world: dict, settings: dict) -> dict:
     import io
     from cybertron2.engine import wild as WL
     from cybertron2.engine.world import World
-    try:
-        with contextlib.redirect_stdout(io.StringIO()):
-            w = World({**settings, **copy.deepcopy(world), "days": int(settings.get("days", 24))})
-        rows = WL.within_range(w)
-    except Exception as e:                                                 # noqa: BLE001 (reported, not raised)
-        return {"kind": "wild", "ok": True, "detail": f"not checked: {e}"}
+    with contextlib.redirect_stdout(io.StringIO()):
+        w = World({**settings, **copy.deepcopy(world), "days": int(settings.get("days", 24))})
+    rows = WL.within_range(w)
     said = {v: ", ".join(f"{k} {x['heads']:g} (a group needs {x['least']})" for k, x in sorted(row.items(), key=lambda kv: -kv[1]["heads"])
                          if x["heads"] >= 0.05) or "none" for v, row in rows.items()}
     return {"kind": "wild", "ok": True, "detail": {"said": said, "by village": rows}}
@@ -811,22 +808,16 @@ def checks(L, conf, gen, settlements, extra, roads, world, settings) -> dict:
     want = int(conf["settlements"])
     out["settlements placed"] = {"kind": "design", "ok": len(settlements) >= want,
                                  "detail": f"{len(settlements)} of {want} at {conf['spacing_km']} km apart"}
-    caps = {}
-    try:
-        from cybertron2.capacity import interface as CI
-        from cybertron2.engine.world import World
-        w = World({**settings, **{k: v for k, v in world.items() if k not in ("lines", "bounds", "sim")}, "agents": {},
-                   "days": int(settings.get("days", 24))})
-        for s in settlements:
-            if s.kind == "vacant":                                         # held by no one: no people to feed
-                continue
-            caps[s.name] = round(s.people / max(1e-9, min(CI.keeps(w, s.key)["people"].values())), 2)
-    except Exception as e:                                                 # noqa: BLE001 (reported, not raised)
-        caps = {"error": f"{type(e).__name__}: {e}"}
+    from cybertron2.capacity import interface as CI
+    from cybertron2.engine.world import World
+    w = World({**settings, **{k: v for k, v in world.items() if k not in ("lines", "bounds", "sim")}, "agents": {},
+               "days": int(settings.get("days", 24))})
+    caps = {s.name: round(s.people / max(1e-9, min(CI.keeps(w, s.key)["people"].values())), 2)
+            for s in settlements if s.kind != "vacant"}                     # a vacant place: held by no one, no people to feed
     want = {s.name: max(s.targets.values()) for s in settlements}        # the scarcest flow's target (D2-161, or the pin's)
     small = {s.name for s in settlements if s.people <= 10}                # one or two households: a plot or a wood unit rounds their land
                                                                            # up by a tenth or more (the lower bound only: too much land)
-    cap_ok = "error" not in caps and all((want[k] - max(0.15, 0.1 * want[k]) <= v or k in small)     # within a plot or so: a tenth of a
+    cap_ok = all((want[k] - max(0.15, 0.1 * want[k]) <= v or k in small)     # within a plot or so: a tenth of a
                                          and v <= want[k] + max(0.05, 0.1 * want[k]) for k, v in caps.items())   # high target; a little
                                                                                                             # more slack below
     out["capacity"] = {"kind": "design", "ok": bool(cap_ok), "detail": caps}
