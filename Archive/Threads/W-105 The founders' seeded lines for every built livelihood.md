@@ -43,4 +43,5 @@ done 24 Nov: merged 0a679adc: every built livelihood's founders' lines read from
 - [[Report the founders' seeded lines for every built livelihood (thread…|Report: the founders' seeded lines for every built livelihood (thread…]]
 - [[What else the wave broke an audit against the engine before it…|What else the wave broke: an audit against the engine before it…]]
 - [[Survey C people and society against the patterns (W-110)|Survey C: people and society against the patterns (W-110)]]
+- [[07 The build plan (short)|07: The build plan (short)]]
 - *and 1 index or audit notes*

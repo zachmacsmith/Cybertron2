@@ -32,6 +32,7 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - under it: [[DV-12 The people stage has one build, backward|The people stage has one build, backward (DV-12)]] (live)
 - under it: [[DV-13 The society is made in two stages|The society is made in two stages (DV-13)]] (live)
 - under it: [[DV-14 After work, a last stage, minds, writes what each person knows of the…|After work, a last stage, minds, writes what each person knows of the… (DV-14)]] (live)
+- under it: [[DV-15 The minds stage reads its own words in the statement, under…|The minds stage reads its own words in the statement, under… (DV-15)]] (live)
 - under it: [[LV-1 Generator caching|Generator caching (LV-1)]] (open)
 - under it: [[LV-2 A lake or river village draws no fisher|A lake or river village draws no fisher (LV-2)]] (open)
 - under it: [[OV-11 Add a cut step to the lean rebuild's plan|Add a cut step to the lean rebuild's plan (OV-11)]] (closed)
@@ -49,7 +50,7 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - under it: [[QV-15 Whether every farming household keeps a cow or two on the common, or…|Whether every farming household keeps a cow or two on the common, or… (QV-15)]] (open)
 - under it: [[QV-16 Whether knowledge|Whether knowledge (QV-16)]] (open)
 - under it: [[QV-17 Whether what each person knows of the world|Whether what each person knows of the world (QV-17)]] (closed)
-- under it: [[QV-18 How an experiment arm varies what people know of the world|How an experiment arm varies what people know of the world (QV-18)]] (open)
+- under it: [[QV-18 How an experiment arm varies what people know of the world|How an experiment arm varies what people know of the world (QV-18)]] (closed)
 
 
 ## Mentioned by
@@ -62,6 +63,7 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - [[DV-12 The people stage has one build, backward|The people stage has one build, backward (DV-12)]]
 - [[DV-13 The society is made in two stages|The society is made in two stages (DV-13)]]
 - [[DV-14 After work, a last stage, minds, writes what each person knows of the…|After work, a last stage, minds, writes what each person knows of the… (DV-14)]]
+- [[DV-15 The minds stage reads its own words in the statement, under…|The minds stage reads its own words in the statement, under… (DV-15)]]
 - [[QV-14 Whether a generated world whose households fail the run gate is…|Whether a generated world whose households fail the run gate is… (QV-14)]]
 - [[QV-15 Whether every farming household keeps a cow or two on the common, or…|Whether every farming household keeps a cow or two on the common, or… (QV-15)]]
 - [[QV-16 Whether knowledge|Whether knowledge (QV-16)]]
