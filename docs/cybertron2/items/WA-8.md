@@ -7,7 +7,7 @@ state: active
 created: "2026-12-08"
 seq: 135
 parent: ["WA-7"]
-next: "1.5 (PR 20) merges on green CI. Then, on Zach's go (OA-6): cut the code nothing runs (coverage of the suite and the six bot worlds, 8 Dec) and the unused world files, one PR each. The architecture spec (OA-8) is written by a subagent under WA-7."
+next: "Merged: 1.2 to 1.5 (DA-12). 1.6 (PR 31: the old morning message and twelve uncalled functions; the D4-108 tiredness line restored) merges on green CI. Coverage-led cutting is nearly done (only ~60 of ~1,230 unreached engine lines were dead). Asked: the unused world files and the wild food fallback (OA-9 if numbered so). The architecture spec (OA-8) is being written by a subagent."
 branch: claude/phase1-old-prompt
 notes: started
 started: 8 Dec
