@@ -89,15 +89,19 @@ def site_score(L: Land) -> np.ndarray:
 
 
 
-def lakes(L, pin: dict):
-    """The lakes a pin `on: lake` may sit by: those of at least `lake_km2` (default 1 km2), so a village pinned to a mere is not
-    sited by a pond of two cells."""
+def lakes(L, pin: dict, name: str | None = None):
+    """The lakes a pin `on: lake` may sit by: the lake stated near it (lakes.py), made with it in mind; else those of at least
+    `lake_km2` (default 1 km2), so a village pinned to a mere is not sited by a pond of two cells."""
+    own = [m["cells"] for m in getattr(L, "stated_lakes", None) or [] if name is not None and m.get("near") == name]
+    if own:
+        return np.logical_or.reduce(own)
     lab, n = F.components(L.lake)
     if not n:
         return L.lake
     km2 = np.bincount(lab.ravel())[1:] * L.g.km * L.g.km
     keep = [k + 1 for k in range(n) if km2[k] >= float(pin.get("lake_km2", 1.0))]
-    return np.isin(lab, keep) if keep else L.lake
+    return np.isin(lab, keep)                                              # none that large: no lake to sit by (the pin is refused by
+                                                                           # name), never any pond in its place
 
 def _pin_mask(L: Land, pin: dict, name: str) -> np.ndarray:
     g = L.g
@@ -125,8 +129,9 @@ def _pin_mask(L: Land, pin: dict, name: str) -> np.ndarray:
     elif on == "sea":
         ok &= L.c < 1.5
     elif on == "lake":                                                     # beside a lake of at least `lake_km2` (a mere, not a pond)
-        _, d = P._spread(g, lakes(L, pin), np.ones(g.shape), 4, how="near")
-        ok &= np.isfinite(d)
+        _, d = P._spread(g, lakes(L, pin, name), np.ones(g.shape), 4, how="near")
+        ok &= d <= 4                                                       # on its shore: within 4 cells by path (a step of
+                                                                           # _spread can chain several cells, so finite is not near)
     for res in pin.get("resources") or []:                                 # "copper in the hills", "stone": the ore or the rock near
         src = L.ore if res == "copper" else np.isin(L.terrain, [P.TERRAIN_NAMES.index(t) for t in ("hills", "rock", "chalk down")])
         lim = 0.9 * float(L.conf["field_km"]) / g.km                      # within the land's reach, so the seam can be its own
@@ -326,7 +331,7 @@ def allocate(L: Land, conf: dict, base: dict, s: Settlement, claimed: np.ndarray
     s.facts["woods"] = take("wood", units, lambda rc: L.cover[rc] == "forest" or tn(rc) in V.WOOD_OK)
     s.facts["waste"] = take("waste", waste_units, lambda rc: tn(rc) in V.WASTE_COVER or L.cover[rc] in ("heath", "moor", "fen"))
     near_water = [rc for rc in order[:400] if (L.river[rc] >= 2 or L.lake[rc]) and not claimed[rc]]
-    own = {"big river": (L.river >= 3) & ~L.lake, "lake": lakes(L, s.pin)}.get(s.pin.get("on"))
+    own = {"big river": (L.river >= 3) & ~L.lake, "lake": lakes(L, s.pin, s.key)}.get(s.pin.get("on"))
     if own is not None:                                                    # the large river's or the lake's own cells, nearest the
         r0, c0 = s.site                                                    # site first: the travel costs skip them (_cost_from), so
         big = np.argwhere(own & ~claimed & ~L.sea)                         # they are found by distance, within the village's reach

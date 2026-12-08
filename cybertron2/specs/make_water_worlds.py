@@ -117,9 +117,13 @@ def lake_spec(seed: int) -> dict:
         "seed": seed, "settlements": 1, "household_size": 3, "warn_only": ["capacity"],
         "bounds": {"per_min": 2, "per_spread": 3, "children_max": 4}, "sim": {"start": -26},
         "features": [
-            {"kind": "lake", "name": "the_mere", "at": [0.5, 0.5], "r": 0.07},
-            {"kind": "river", "name": "the_brook", "through": [[0.5, 0.9], [0.5, 0.56]], "flow": "medium"},   # feeds the mere
-            {"kind": "river", "name": "the_outflow", "through": [[0.5, 0.44], [0.5, 0.0]], "flow": "medium"},
+            {"kind": "lake", "name": "the_mere", "area_km2": 2.5, "near": "Meresby"},   # made at its area where Meresby may lie,
+                                                                                     # on a stream draining three times its area,
+                                                                                     # Meresby on its shore (landgen/lakes.py);
+                                                                                     # its beck and outflow the land's own (a laid
+                                                                                     # brook and outflow fixed the mere at the
+                                                                                     # centre, where the fen is flat: 7 of 10
+                                                                                     # seeds refused, 8 Dec)
             {"kind": "system", "name": "carr", "system": "fen", "at": [0.5, 0.5], "r": 0.12},       # reed and carr round the mere
         ],
         "places": copy.deepcopy(LAKE_PLACES)}

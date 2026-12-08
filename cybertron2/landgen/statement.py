@@ -19,6 +19,7 @@ GENERATE_OWN = {"seed", "places", "features", "configuration_params", "roads", "
 PLACE = {"at", "within", "terrain", "on", "lake_km2", "resources", "soil", "land", "is", "has", "kind", "days_out", "households",
          "room", "vacant", "mix", "cells", "fish", "food_share", "heat_share", "short_of", "plenty_of", "livelihoods",
          "wet", "dry", "sheltered", "exposed", "remote", "at a crossroads"}
+LAKE = {"kind", "name", "area_km2", "near", "at_km", "within_km", "depth_m"}   # a stated lake (lakes.py)
 WORDS = {
     "on": {"river", "big river", "sea", "lake"},
     "is": {"wet", "dry", "sheltered", "exposed", "remote", "at a crossroads", "by the sea", "in the hills", "on an island"},
@@ -53,6 +54,18 @@ def check(spec: dict) -> list[str]:
     conf = gen.get("configuration")
     if conf is not None and conf not in V.CONFIGS:
         out.append(f"generate.configuration: {conf!r} is not a named configuration ({', '.join(sorted(V.CONFIGS))})")
+    for i, f in enumerate(gen.get("features") or []):
+        if isinstance(f, dict) and f.get("kind") == "lake" and f.get("area_km2") is None:
+            out.append(f"generate.features[{i}]: a lake is stated by its area (area_km2, and near or at_km), not laid as a bowl (at, r)")
+        if isinstance(f, dict) and f.get("kind") == "lake" and f.get("area_km2") is not None:
+            out += [f"generate.features[{i}].{k}: not a setting of a stated lake ({', '.join(sorted(LAKE))})" for k in f if str(k) not in LAKE]
+            near = f.get("near")
+            pin = (gen.get("places") or {}).get(near) if near is not None else None
+            if near is not None and not isinstance(near, str):
+                out.append(f"generate.features[{i}].near: a place or an anchor's name")
+            elif isinstance(pin, dict) and pin.get("at") is None and pin.get("on") != "lake":
+                out.append(f"generate.features[{i}].near: {near} has no position, so the lake is made anywhere and {near} must be "
+                           f"sited on it: give {near} `on: lake` (or an `at`)")
     words = dict(WORDS, land=_land_words())
     for name, pin in (gen.get("places") or {}).items():
         if pin is None:

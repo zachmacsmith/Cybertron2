@@ -95,7 +95,6 @@ def compose(g: Grid, prims: list) -> dict:
     ore = np.zeros(g.shape, dtype=bool)
     systems = {k: np.zeros(g.shape) for k in SYSTEMS}
     lake_ok = np.zeros(g.shape, dtype=bool)
-    laid_lake = np.zeros(g.shape, dtype=bool)                              # a lake the file lays: kept whatever the cap (W-54)
     rivers, anchors = [], {}
     A = lambda name, key, pt: anchors.__setitem__(f"{name}.{key}" if key else name, [float(pt[0]), float(pt[1])])
     for p in prims:
@@ -183,16 +182,12 @@ def compose(g: Grid, prims: list) -> dict:
             sd = ((px - ax) * nx_ + (py - ay) * ny_) / n                          # + on the high side
             add += float(p["height"]) / (1 + np.exp(-sd / p.get("width", 0.02)))
             A(nm, "foot", [(ax + bx) / 2, (ay + by) / 2])
-        elif k in ("basin", "lake", "fen"):
+        elif k in ("basin", "fen"):                                        # a lake is stated by its area and made on the drained land
+                                                                           # (lakes.py), not laid as a bowl (DR-1: the bowl is gone)
             d = _ragged(g, nm, np.hypot(px - p["at"][0], py - p["at"][1]), p["r"], 0.4)
             b = _bump(d, p["r"] / 1.6)
             if k == "basin":
                 add -= float(p.get("depth", 25)) * b
-            elif k == "lake":
-                add -= 25.0 * b
-                wet += b
-                lake_ok |= b > 0.3
-                laid_lake |= b > 0.6
             else:                                                              # a fen: flat, wet peat, its own system
                 flat = np.maximum(flat, np.clip(1.6 * b, 0, 1))
                 wet += 0.95 * b
@@ -236,7 +231,7 @@ def compose(g: Grid, prims: list) -> dict:
         else:
             raise ValueError(f"unknown primitive kind {k!r}")
     lake_ok |= systems["fen"] > 0.5
-    return {"px": px, "py": py, "ore": ore, "systems": systems, "lake_ok": lake_ok, "laid_lake": laid_lake, "land": land, "add": add, "tex": tex, "wild": np.clip(wild, 0, 1), "wet": np.clip(wet, 0, 1),
+    return {"px": px, "py": py, "ore": ore, "systems": systems, "lake_ok": lake_ok, "land": land, "add": add, "tex": tex, "wild": np.clip(wild, 0, 1), "wet": np.clip(wet, 0, 1),
             "moist": np.clip(moist, 0, 1), "flat": np.clip(flat, 0, 1), "rivers": rivers,
             "anchors": {k: [v[0] * g.size_km, v[1] * g.size_km] for k, v in anchors.items()}}
 

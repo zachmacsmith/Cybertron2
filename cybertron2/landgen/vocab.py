@@ -34,6 +34,7 @@ DEFAULTS = {
     "valley_side_m_km": 120.0,    # the valley's sides beyond the floor (about 7 degrees), until they meet the land
     "valley_side_reach_km": 1.5,
     "breach_max_m": 6.0,          # a hollow is drained by cutting its rim at most this deep; deeper, it is filled to that (02zzn)
+    "lake_cut_max_m": 6.0,        # a stated lake (lakes.py) may cut ground at most this deep: the breach's own bound (calibrate; QV-7)
     "lake_m": 4.0,                # a hollow deeper than this holds a lake; shallower ones drain across
     "tilt_m_km": 0.8,             # the land rises this much a km away from the windward side, so rivers run somewhere            # valleys cut by flow: this much x sqrt(area / river_km2), at most 40 m
     "capacity": [0.6, 0.7],       # D2-161: people at 60 to 70% of what the scarcest flow keeps

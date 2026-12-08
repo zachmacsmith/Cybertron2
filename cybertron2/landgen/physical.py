@@ -256,7 +256,9 @@ def _floodplains(g: Grid, conf: dict, h: np.ndarray, acc: np.ndarray, recv, riv:
     return out
 
 def build(conf: dict, g: Grid, prims: list) -> Land:
-    mf = M.compose(g, prims)
+    from cybertron2.landgen import lakes as LK
+    stated_lakes = [p for p in prims if LK.is_stated(p)]                  # a lake of a stated area is made on the drained land
+    mf = M.compose(g, [p for p in prims if not LK.is_stated(p)])           # (lakes.py), not laid as a shape
     h = elevation(g, conf, mf)
     sea = _sea(g, h, conf["sea_level"], mf)                                # below sea level and joined to the ocean (02zp)
     h = np.where((h < conf["sea_level"]) & ~sea, conf["sea_level"] + 0.5, h)  # a closed hollow inland stays dry ground
@@ -292,9 +294,7 @@ def build(conf: dict, g: Grid, prims: list) -> Land:
         ok = mf["lake_ok"]
         cand = [k for k in range(1, n + 1) if sizes[k] * area >= conf["lake_min_km2"] and ok[lab == k].mean() > 0.5]
         cap = max(1, int(round(ok.sum() * area / 1000.0 * conf["lakes_per_1000km2"])))   # a few tarns or meres, the largest
-        laid = mf.get("laid_lake")                                         # a lake the file lays is always kept, outside the cap: in
-        mine = [k for k in cand if laid is not None and laid[lab == k].any()]   # upland country ten larger tarns crowded it out (W-54)
-        for k in mine + sorted((k for k in cand if k not in mine), key=lambda k: -vol[k])[:cap]:
+        for k in sorted(cand, key=lambda k: -vol[k])[:cap]:                # a stated lake is made later, outside the cap (lakes.py)
             lake |= lab == k
     # a hollow deeper than breach_max_m is filled to that depth below its spill (a flat basin, which the wetness reads), so the
     # breach cuts its rim by at most that: cutting the whole way dragged every river below a deep hollow down to the hollow's floor
@@ -308,6 +308,13 @@ def build(conf: dict, g: Grid, prims: list) -> Land:
     h = _floodplains(g, conf, h, acc, recv, riv, sea, mf)
     Z, recv, order = flood(g, h, sea)
     acc = accumulate(g, recv, order, rain, sea)
+    made_lakes = []
+    if stated_lakes:                                                       # then the stated lakes, cut into the land as it drains
+        h, lake, made_lakes = LK.make(g, conf, h, acc, recv, sea, lake, rain, stated_lakes, mf["anchors"], flood, accumulate)
+        for m in made_lakes:
+            mf["lake_ok"] = mf["lake_ok"] | m["cells"]
+        Z, recv, order = flood(g, h, sea)
+        acc = accumulate(g, recv, order, rain, sea)
     river = np.select([acc >= conf["large_km2"], acc >= conf["medium_km2"], acc >= conf["river_km2"]], [3, 2, 1], 0) * ~sea * ~lake
     river = np.where((mf["systems"]["fen"] > 0.5) & (river == 1), 0, river)   # in a fen small streams sink into the peat; only the
                                                                            # rivers run through it (no branching network on the flat)
@@ -356,6 +363,7 @@ def build(conf: dict, g: Grid, prims: list) -> Land:
                 np.round(fert, 3), f, near.astype(int), c, mf["wild"], np.zeros(g.shape, dtype=bool), np.zeros(g.shape, dtype=int),
                 np.zeros(g.shape, dtype=object), mf["anchors"], mf["rivers"])
     land.lake_ok = mf["lake_ok"]
+    land.stated_lakes = made_lakes
     land.rain_mm = mf["rain_mm"]                                           # rain a year, mm (02zp): for the climate map
     land.laid = mf["laid"]                                                 # where laid rivers were carved (for the check)
     land._sys = mf["systems"]

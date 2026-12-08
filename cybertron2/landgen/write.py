@@ -378,7 +378,22 @@ def make_land(st: Setting) -> Region:
         prims = [{"kind": "sea", "name": "sea"}, {"kind": "landmass", "name": "island", "at": [0.5, 0.5], "r": 0.36}] + prims
     _note(report, "statement read", seed=seed, configuration=conf.get("configuration"), size_km=conf["size_km"], km=conf["km"],
           pinned=sorted(str(k) for k in (gen.get("places") or {})), shapes=[p_["kind"] for p_ in prims])
+    from cybertron2.landgen import lakes as LK
+    stated_places = gen.get("places") or {}
+    for p_ in prims:                                                       # a stated lake near a place lies near where the place is
+        if LK.is_stated(p_) and p_.get("near") and p_.get("at_km") is None:   # stated to be; near a place with no position, anywhere
+            near = p_["near"]                                              # (the place is then sited on it: `on: lake`)
+            if near in stated_places:
+                pin = stated_places[near] or {}
+                if pin.get("at") is not None:                              # the lake and the place are one choice: the lake may lie
+                    p_["at_km"] = pin["at"]                                # anywhere the place may, and the place is then sited on
+                    if p_.get("within_km") is None:                        # its shore (settle.lakes)
+                        p_["within_km"] = max(1.0, float(pin.get("within", 4.0)) - 1.0)
+            else:
+                p_["at_km"] = near                                         # an anchor's name
     L = P.build(conf, g, prims)
+    for m in L.stated_lakes:
+        _note(report, "lake made", **{k: v for k, v in m.items() if k != "cells"})
     _note(report, "land made", cells=int(g.x.size), lakes=int(F.components(L.lake)[1]), rivers_laid=len(getattr(L, "rivers", None) or []),
           sea_share=round(float(L.sea.mean()), 3))
     return Region(g, L)

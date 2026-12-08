@@ -90,12 +90,12 @@ WORLDS = [
      "generate": {"configuration": "sand country", "rain_mm": 650.0, "temperature_c": 10.0},
      "why": "the table names the configuration; 650 mm and 10 C between the Brecks (Santon Downham, 600) and the New Forest (800)"},
     {"id": "w12", "slug": "lake_country", "name": "Lake country", "stands_for": "the Lakes, a mere district",
-     "generate": {**_upland(560.0, 0.0, [{"kind": "lake", "name": "the_mere", "at": [0.22, 0.45], "r": 0.06}]),
+     "generate": {**_upland(560.0, 0.0, [{"kind": "lake", "name": "the_mere", "area_km2": 2.0, "at_km": [11.0, 22.5], "within_km": 4.0}]),
                   "rain_mm": 1400.0, "temperature_c": 9.0, "lake_min_km2": 0.1},
      "require_lake": {"at": [0.22, 0.45], "km": 5.0, "km2": 1.0},
      "why": "upland and moor with a laid mere (brief 5's lake primitive) at the fells' foot, its beck and outflow left to the land's "
             "own drainage, and tarns where the upland's hollows allow (lake_min_km2 0.1 lets the smaller ones stand); a seed whose "
-            "mere does not hold 1 km2 is refused (the laid lake came out 0 to 37 km2 by seed: the audit). On the fells' flank the "
+            "mere does not hold 1 km2 is refused (the laid lake came out 0 to 37 km2 by seed: the audit; since 8 Dec a stated lake is made at its area, landgen/lakes.py). On the fells' flank the "
             "mere never held (the land falls 200 m across it), and a laid beck into it was refused on 3 of 4 seeds ('laid rivers run "
             "where laid'). 1,400 mm and 9 C at a Lakeland valley foot (Keswick, Ambleside 1,450 to 1,800)"},
 ]
