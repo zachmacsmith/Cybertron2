@@ -11,7 +11,7 @@ from cybertron2 import world_format as WF
 from cybertron2.world_format import attempts as AT
 from cybertron2.landgen import write as W
 
-SPEC = "cybertron2/specs/ladder/ladder_b13_gen.yaml"
+SPEC = "tests/fixtures/ladder_b13_gen.yaml"
 
 
 @pytest.fixture(scope="module")

@@ -346,7 +346,7 @@ def test_a_stored_statement_is_the_same_world_whatever_the_hash_seed():
     import sys
     code = ("import hashlib, json, sys, io, contextlib; sys.path.insert(0, '.'); import numpy as np, yaml;"
             "from cybertron2.landgen import write as W;"
-            "p = 'cybertron2/specs/ladder/ladder_b13_gen.yaml'; s = yaml.safe_load(open(p));"
+            "p = 'tests/fixtures/ladder_b13_gen.yaml'; s = yaml.safe_load(open(p));"
             "f = io.StringIO();\nwith contextlib.redirect_stdout(f): w, c, r = W.generate(s, p)\n"
             "h = lambda b: hashlib.sha256(b).hexdigest();"
             "out = {'world': h(json.dumps(w, sort_keys=True, default=str).encode()),"
