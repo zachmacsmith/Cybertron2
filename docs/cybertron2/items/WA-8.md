@@ -7,8 +7,8 @@ state: active
 created: "2026-12-08"
 seq: 135
 parent: ["WA-7"]
-next: "Trimming before the restructure (OA-9), 8 Dec: merged PR 34 (124 unused worlds), 36 (unused imports and locals), 47 (records render fix: row signatures); open PR 43 (copies merged) and a second batch stacked on it (seasons, number words, cattle roles, strength, sowing line, four uncalled functions). Near the floor: engine 37,814 to about 37,200 lines; what is left is restructure (draw-from-sources loops, verb name lists, resolvers, today's keys) or needs Zach (QA-44 wild food; leftovers 13 to 19 behaviour bugs; 21 the cache lifetime; 22 old-prompt data). Next: merge 43 and the second batch on green, then stop trimming; phase 2 waits on QA-35 and QA-1."
-branch: claude/phase1-old-prompt
+next: "Trimming done (OA-9), 8 Dec: merged PR 34 (unused worlds), 36 (unused imports and locals), 43 and 51 (copies merged: one list joiner, season list, number-word table, cattle roles, strength helper, sowing line; eight wrappers and uncalled functions); all six behaviour worlds unchanged in world, prompts and schemas. Engine 37,814 to 37,192 lines, package 58,187 to 55,756. Stopped at the floor: what is left is restructure (draw-from-sources loops, verb name lists, resolvers), behaviour bugs (leftovers 13 to 19, 23), the cache TTL (21) and old-prompt data (22). Next: phase 0.3 (checkpoint property test); phase 2 waits on QA-35 and QA-1"
+branch: main
 notes: started
 started: 8 Dec
 table: in_progress
