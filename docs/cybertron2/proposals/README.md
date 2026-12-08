@@ -508,4 +508,4 @@ Newest first. Ideas decided or rejected in conversation before 23 Oct are backfi
 | 8 Dec | the architecture as one current text: the hub rewritten and one proposal per part, the decided rules in spec/architecture/ (OA-8) | discussion | [architecture_overhaul.md](architecture_overhaul.md) |
 | 8 Dec | shelter a need, met by a roof; its shortfall a modifier for now, later perhaps acting on the body directly | accepted in part: DA-15 | [architecture_overhaul.md](architecture_overhaul.md) |
 | 8 Dec | time within the day on a general scheduler with clear borders, the day's existing steps moved into it | accepted in part: DA-16 | [time_of_day.md](time_of_day.md) |
-| 8 Dec | society separate from physics; D4-34's line on claims and agreements as records outdated | accepted in part: DA-17 | [architecture_society.md](architecture_society.md) |
+| 8 Dec | society separate from physics; D4-34's line on claims and agreements as records outdated (the split itself still open) | accepted in part: DA-17 | [architecture_society.md](architecture_society.md) |
