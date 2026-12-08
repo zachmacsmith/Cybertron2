@@ -110,3 +110,20 @@ one stage (the rows it lives by, the land and buildings it holds); who in it kno
 solved together. Order: holdings (household) → people's work (knowledge, keepers, gear) → gate, with the gate's refusal going
 back to holdings. Age belongs in the second: an elder who owns but no longer keeps, an elder expert keeping with a younger capable
 hand, gear to the working members.
+
+## 6. Two kinds of knowledge (added 8 Dec)
+
+Zach, 8 Dec: "knowledge being both skills and seeded knowledge?" The engine keeps two kinds, in two places:
+
+| Kind | In the state | Written today |
+|---|---|---|
+| **Know-how**: crafts at a level and skill; crafts seen (`aware_of`); familiarity with the wild kinds | `s["know"]`; `mind.familiar` | the work stage (DV-13), except familiarity, still at load (`methods.seed_by_land`) |
+| **Know-that**: where one's kin live; the places one knows of and their roads; one's household's beasts; customs; family lore (D4-105); one's own kept lines; the hidden ways; where seeded things lie | `mind` (`kin`, `places`, `lasting`, ...) | the ways in the work stage (`_seed_ways`); a person's memories and ties in the people stage (`spec_from_tree`); everything else at load (`perceive.seed_knowledge`, `lore.seed`, `things.remember`): on twin bays 1,406 kin entries and 170 known places, none in the file (05 §2.3) |
+
+DV-13 covers know-how only. Know-that reads the finished world (where everyone lives, the roads, the herds, the things in
+stores) and nothing in the gate's loop reads it, so it fits a last stage of its own after work, outside the loop: **what each
+knows of the world**. The dependence runs one way (the hidden ways go first to those who know the ranging crafts), which is what
+justifies a stage boundary. The memories of the past stay in the people stage, since they are written from the tree. Familiarity
+with the wild kinds is know-how and belongs in work. Age enters here too: an elder knows more places and more lore, a child
+fewer. What would make this false: a skill that depends on a place known (a method usable only where one knows the ground); none
+does today (methods by the land read the land about the village, not what a person knows of it).

@@ -279,6 +279,7 @@ takes L-100 and up. Rows below L-60 keep their numbers.
 | QA-50<!--r:c4e056--> | **37.2's other live items: 35 live, 12 active, the last commit 24 Nov (weather testing W-51, the calibration worlds W-54, the ecology's water W-60, the work audit W-63 and more): close the stale ones, move live ones to an active session, or leave them** | | arch |
 | QA-51<!--r:c5e10e--> | **Who builds the missing safety net for acts, before any act code moves: the act tour (every act tried in each reference world) and the checkpoint property test, designed in the critic's WR-1 layer 3 and not built; CI's bot check reaches about 36% of verbs.py and passed pull request 59 as unchanged though it changed two acts** | | arch |
 | QA-52<!--r:8a9ed3--> | **Who writes the time-within-a-day spec the timeline waits on, named as 37.4's and 37.2's (37.2's last commit 24 Nov): arch, as DA-14 moved the body, or the named owners** | | arch |
+| QV-17<!--r:6948d6--> | **Whether what each person knows of the world (kin, places, ways, beasts, customs, family lore, where things lie) is written by a last stage of its own after work, instead of at load; and whether familiarity with the wild kinds moves into work**: Zach, 8 Dec: 'knowledge being both skills and seeded knowledge?' DV-13 covers know-how only. knowledge_seeding.md §6: know-that reads the finished world and nothing in the gate's loop reads it, so it fits a last stage after work. Crosses 37.4 (perceive, lore, things at load); after A5. Nothing built. | | c2viz |
 
 ## Offers and promises
 
