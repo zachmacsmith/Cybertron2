@@ -18,6 +18,7 @@ terrain, then settlement. Every layer can be set by hand instead.
 - DV-12: The people stage has one build, backward: the present households drawn and their past built back (peoplegen). The forward simulation (engine/generate.tree_forward and its fit) is deleted from the generator.
 - DV-13: The society is made in two stages: holdings (each household's living and its capital: ground held, buildings, herds, stores) and work (each person's knowledge of work, the keepers of the holdings and the gear each carries, solved together), then the run gate, whose refusal of a living goes back to holdings. Knowledge of work is written in the work stage only.
 - DV-14: After work, a last stage, minds, writes what each person knows of the world: the founders' seeded lines, the hidden ways and wild places known, and the run gate's verdict on the whole. Nothing before it reads what it writes.
+- DV-15: The minds stage reads its own words in the statement, under generate.minds: lines (the founders' seeded lines, on or off), lore (on, off, or a lore line off), customs (the lines a household or a place keeps), ways (the hidden ways known, on or off). It writes the lore and the customs into each person's kept lines, so the engine's load adds none. An experiment arm that varies them is built from the layers before minds, unchanged.
 
 ## Mechanics
 
