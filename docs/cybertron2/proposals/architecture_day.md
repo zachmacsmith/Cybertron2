@@ -68,6 +68,9 @@ spec/core/round.md (37.4's); `run.py`, `night.py`, `branch.py`, `world.py` (`__i
 
 ## History
 
+- **8 Dec 2026 (later):** Zach: "api cost is usually more of the bottleneck than a run's wait time." So a timeline or wakes are
+  judged first by the model calls they add per person-day, not by the waiting they save; nobody is woken for a call that changes
+  nothing (QA-22, QA-23).
 - **8 Dec 2026:** written from target.md §1.2, §13 (contract 3), §15 (part 4), §19 (the player port), §22 and §23, contracts.md §3,
   DA-7 and within_day_wakes.md, as part of the rewrite (OA-8). The rewind fault's fix (WB-1) checked on main at d2a08834.
 
