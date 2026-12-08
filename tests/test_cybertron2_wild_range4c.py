@@ -117,7 +117,9 @@ def test_a_pack_at_a_node_out_of_range_does_not_raid_the_village(generated, monk
     _held_pack(monkeypatch, w, "wolf", where, 6.0)
     before = _s1_herds(w)
     raids, traced = _nights(w)
-    assert sum(_s1_herds(w).values()) == sum(before.values()) and not any(w.s["parcels"][pid]["node"] == "s1" for pid in traced)
+    assert not any(r.get("at") in before for _, r in raids)                                 # none of s1's beasts killed (a calf
+    assert sum(_s1_herds(w).values()) >= sum(before.values())                              # born there is not a raid)
+    assert not any(w.s["parcels"][pid]["node"] == "s1" for pid in traced)
     packs = {gid: g for gid, g in w.s["wild"]["groups"].items() if g["kind"] == "wolf"}
     assert packs and all("s1" not in g["villages"] for g in packs.values())
 
