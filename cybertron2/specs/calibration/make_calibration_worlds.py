@@ -145,7 +145,7 @@ def group_stats(cells, m) -> dict:
 
 def probes(world_id: str, cells) -> dict:
     """Named groups of cells the ordering checks read (presentation choices, named as such: the generator has no such regions)."""
-    h, c, x, y, tex = cells["h"], cells["c"], cells["x"], cells["y"], cells["tex"]
+    h, c, x, _y, tex = cells["h"], cells["c"], cells["x"], cells["y"], cells["tex"]
     land = ~cells["sea"] & ~cells["lake"] & (cells["river"] < 3)
     S = float(x.max())
     out = {"all land": land, "coast (within 3 km of the sea)": land & (c < 3.0),
@@ -174,7 +174,6 @@ def land_summary(world_id: str, world: dict, cells) -> dict:
     land = ~sea & (tn != "water")                                         # dry land (rivers of class 3 and lakes are water)
     notsea = ~sea
     eco, cover = cells["eco"].astype(str), cells["cover"].astype(str)
-    km2 = float(cells.get("km", 0.15)) ** 2 if isinstance(cells, dict) else 0.0225
     h, sl, wet, f = cells["h"], cells["slope"], cells["wet"], cells["f"]
     out = {"land km2": round(float(land.sum()) * 0.0225, 1), "sea share": round(float(sea.mean()), 3)}
     out["height"] = {"median m": _q(h[land], 50), "p95 m": _q(h[land], 95), "max m": round(float(h[land].max()), 1),

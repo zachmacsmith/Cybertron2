@@ -172,7 +172,6 @@ def PE1(c):
                      and "came to blows" not in h.get("text", "")), None)    # a feud is not a founding (WV-2)
     if founding:
         who = founding["who"]
-        line = c.line_name()
         if c.name in who:
             return f"Our line's founders, {who[0]} and {who[1]} {c.hh}, came to {c.village()} and built the first {c.hh} house."
     par = t.get("parents") or []

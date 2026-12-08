@@ -15,7 +15,6 @@ from __future__ import annotations
 
 import re
 
-from cybertron2.engine.data import ITEMS
 from cybertron2.engine.here import Refused, show
 
 

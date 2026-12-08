@@ -146,7 +146,6 @@ def night(w, rec) -> None:
             for food in ("crops", "stores"):
                 if real[food][i] <= 1e-9:
                     st["pulse"][food][i] = 0.0
-    before = {f: list(st["pulse"][f]) for f in ("crops", "stores")}
     harvest = _follow_harvest(w, m, st, real)                             # the vermin come in to full stores
     scale, pools = _shared_pre(w, m, st)                                  # what the land's plants hold for the wild kinds (D2-202)
     scale["stores"] = harvest
@@ -1231,7 +1230,6 @@ def REGIMES_ON(w, node) -> dict:
 
 def _regime_kills(w, m, st) -> None:
     """A rare regime's kill among kinds (a great freeze: the fowl, the owls), in each area of a village where it holds."""
-    from cybertron2.wild.kinds import REGIMES
     for node in sorted(set(m.nodes)):
         on_ = REGIMES_ON(w, node) if node in w.s["nodes"] else {}
         for name, rg in on_.items():
@@ -2407,8 +2405,6 @@ def hunt(here, members, tech, key, place_name, y, a) -> dict:
     Looking for one thing makes it likelier and the rest less likely, never impossible. Returns {"food": {name: food}, "lines":
     {name: the hunt's events in order, as that member knows them}, "tails": {name: what they noticed on the way}}."""
     from cybertron2.engine.data import ITEMS, RESOURCES, TECHNIQUES, THINGS
-    from cybertron2.engine import things as TH
-    import numpy as np
     w = here._w
     names = [mb["name"] for mb in members]
     if not on(w) or not (w.s.get("wild") or {}).get("state"):
@@ -3230,7 +3226,7 @@ def _runs_night(w, m) -> dict:
     down meets the upstream gear first, one going up the downstream first; the otters rob the unwatched traps in the
     water; the river's flow wears the weirs and a spate wrecks the traps; and the runs move on (with tomorrow's cue, and the dams shut
     tonight holding a run going up as it arrives)."""
-    from cybertron2.engine.data import ITEMS, WATER_WORKS
+    from cybertron2.engine.data import WATER_WORKS
     from cybertron2.wild import runs as RU
     import copy
     st = w.s["wild"]["state"]

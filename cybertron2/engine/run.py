@@ -22,7 +22,7 @@ from cybertron2.engine import branch as BR, evening as EVN, journal as JN, memor
 from cybertron2.engine import core as CORE
 from cybertron2.engine import shapes as SHAPES
 from cybertron2.engine.converse import Conversations
-from cybertron2.engine.data import EDIBLE, TECHNIQUES
+from cybertron2.engine.data import EDIBLE
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import Refused, World, load_spec
 
@@ -671,8 +671,8 @@ def night_lines(w, rec) -> dict:
             L.append("The night's weather put the fire out: you lay cold till morning.")
         wk = (rec.get("work") or {}).get(n)
         if n in rec["missed"] and n in (rec.get("work_short") or []):         # the day's work made it a missed meal (D4-108)
-            L.append(f"You ate a ration's worth, but after the day's work it was not enough: you went to bed hungry, a missed meal. "
-                     f"A lighter day would have filled you.")
+            L.append("You ate a ration's worth, but after the day's work it was not enough: you went to bed hungry, a missed meal. "
+                     "A lighter day would have filled you.")
         elif n in rec["missed"]:
             L.append("You went to bed without enough to eat: a missed meal.")
             raw = rec.get("uncooked", {}).get(n)

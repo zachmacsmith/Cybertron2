@@ -973,7 +973,6 @@ def context(here, pid, h=None, holder=_MAIN):
     f = here.p["farming"]
     cal = here.calendar()
     seasons = ("spring", "summer", "autumn", "winter")
-    from cybertron2.engine import environment as EV
     x = SimpleNamespace(here=here, pid=pid, p=p, c=c, h=h, nm=p["name"], day=here.day, season=cal["season"], cold=here.cold(),
                         weather=here.weather(), snow=here.snow_lying())
     x.worked = {s.split(":", 1)[1] for e in here.events() if e.get("kind") == "work" for s in e.get("about") or [] if s.startswith("parcel:")}
@@ -1075,7 +1074,6 @@ def building_context(here, bid):
     st = here.stock(bid)
     live = [x for x in here.people() if bid in here.homes_here(x)] if b["fittings"].get("beds") else []   # who lives in it: a dwelling's
     made = {e.get("tech") for e in here.events() if e.get("kind") == "make" and f"building:{bid}" in (e.get("about") or [])}
-    from cybertron2.engine import environment as EV
     mended = any(e.get("kind") == "work" and e.get("tech") == "repair" and f"building:{bid}" in (e.get("about") or []) for e in here.events())
     x = SimpleNamespace(here=here, b=b, nm=b["name"], day=here.day, cold=here.cold(), stock=st, timber=st.get("timber", 0.0),
                         weather=here.weather(), snow=here.snow_lying(), mended=mended,
@@ -1139,7 +1137,6 @@ def person_context(here, who):
     led = HD.led_by(w, who)
     x.led = w.s["herds"][led[0]]["name"] if led else None
     x.arrived = p.get("arrived") == here.day
-    from cybertron2.engine import environment as EV
     x.weather = here.weather()
     d, L = LF.days_old(w, who), LF.lifespan(w)
     x.failing = x.stage == "elder" and d is not None and d - LF.elder_from(L) >= L // 4
@@ -1170,7 +1167,6 @@ def _storm_coming(w, node, day) -> bool:
 def sky_context(here):
     """The sky over a node: the cold and the season, today's weather and the days before it, tomorrow's (for one who reads the sky),
     and the water and wood here that show it."""
-    from cybertron2.engine import environment as EV
     w, d = here._w, here.day
     cal = here.calendar()
     dry = 0
@@ -1846,7 +1842,6 @@ def spot_rows(here, rows, x, about, node, parcel, add, concerns=(), only=None, w
 def carcass_context(w, c):
     """A dead beast at a spot (D4-52): how long dead, whether still fit to eat, how it died, the weather on it."""
     from cybertron2.engine import environment as EV, things as TH
-    from cybertron2.engine.data import THINGS
     where = TH.parcel_name(w, c)
     on_road = c.get("node") not in w.s["nodes"]
     age = w.d - int(c.get("died", w.d))
@@ -1880,8 +1875,6 @@ def _expert_kill(kind):
 def slaughter_context(here, pid):
     """A parcel where beasts were slaughtered today or yesterday (D4-71): which beasts, of which herd, by whom; a herd still on it;
     the houses here that keep a dog; the weather on it."""
-    from cybertron2.engine import environment as EV
-    w = here._w
     p = here.parcels()[pid]
     rec = p.get("slaughter") or {}
     kills = list(rec.get("kills") or [])
@@ -1917,8 +1910,6 @@ def _slaughtered(here, add) -> None:
 
 def event_context(here, nm, day, **kw):
     """The context of an event's bundle (D4-74): its place's name, how many days since, the weather and season on it now."""
-    from cybertron2.engine import environment as EV
-    w = here._w
     wx = here.weather()
     x = SimpleNamespace(nm=nm, age=here.day - int(day), weather=wx, snow=here.snow_lying(), snowing=wx == "snow",
                         wet=here.wet(), cold=here.cold(), warm=not here.cold(), season=here.calendar()["season"])
@@ -2113,7 +2104,6 @@ def _wild_traces(here, pid, p, sub, add) -> None:
             continue
         x = event_context(here, p["name"], tr["day"], n=tr["n"])
         scare = SCARE_WORDS.get(tr.get("scare"), tr.get("scare") or "watch")
-        from cybertron2.engine import things as TH
         fmt = dict(n=tr["n"], place=p["name"], scare=scare, beast=tr.get("beast") or "beast", house=tr.get("house") or "the house",
                    kinds=_kinds_word(tr.get("kind") or "beast"))
         what, _, sort = tr["what"].partition(":")
@@ -2512,7 +2502,7 @@ def _wild_river(here, add) -> None:
         if 0 <= age <= 1 and rows:
             _wild_emit(here, rows, x, [f"parcel:{c['parcel']}"], c["parcel"], add, f"wildrob{cid}",
                        dict(fmt0, place=here.parcels()[c["parcel"]]["name"]), age, tags=("animals", "food"), key="trap in water")
-    from cybertron2.engine.data import ITEMS, WATER_WORKS
+    from cybertron2.engine.data import WATER_WORKS
     run_now = any(n >= 3.0 for n in now.values())
     for cid, c in sorted(w.s["containers"].items()):                         # traps full in a run; smashed in a spate (signs pass)
         sp = c.get("set") or {}
@@ -2547,7 +2537,7 @@ def _wild_rare(here, add) -> None:
     """A rare regime the day it begins (and on a run's first day), with what the elders remember; and the legends' tales the old tell,
     on a run's first day, of a legendary beast alive in the world (D2-195)."""
     from cybertron2.engine import wild as WL
-    from cybertron2.wild.kinds import REGIMES, LEGENDS
+    from cybertron2.wild.kinds import LEGENDS
     w = here._w
     if not (w.s.get("wild") or {}).get("state"):
         return

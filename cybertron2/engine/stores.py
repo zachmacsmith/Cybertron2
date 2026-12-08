@@ -154,9 +154,9 @@ def container_spaces(goods) -> float:
 def factor(item, kind, season=None, cold=False) -> float:
     """The penalties a good keeps at in a portion of `kind` (a space or a container), multiplied (u5 §3): what its place leaves."""
     if kind in CONTAINERS:
-        row, half, base = CONTAINERS[kind], CONTAINERS[kind].get("half", ()), "floor"
+        row, half, _base = CONTAINERS[kind], CONTAINERS[kind].get("half", ()), "floor"
     else:
-        row, half, base = SPACES.get(kind, SPACES["floor"]), (), kind
+        row, half, _base = SPACES.get(kind, SPACES["floor"]), (), kind
     rm = set(row.get("removes", ()))
     k = 1.0
     damp = "cellar damp" in (row.get("adds") or ()) or "floor damp" not in rm

@@ -100,7 +100,7 @@ def family(b, N, T, x, off):
             g = b.C[op.pc]
             kin_living = [k for k in g.kids if k != o and b.P[k].kind == "present"]
             if kin_living:
-                L.append(f"  - Her people living: " + ", ".join(f"{N[k]} at {b.P[k].village} ({rel(T, N[o], N[k])})" for k in kin_living) + "."
+                L.append("  - Her people living: " + ", ".join(f"{N[k]} at {b.P[k].village} ({rel(T, N[o], N[k])})" for k in kin_living) + "."
                          if p.sex == "m" else "  - His people living: " + ", ".join(f"{N[k]} at {b.P[k].village}" for k in kin_living) + ".")
         kids = sorted(c.kids, key=lambda k: b.P[k].born)
         if kids:
@@ -158,7 +158,7 @@ def truth_side_by_side(seed):
             continue
         for i in ms:
             tp = [x for x in (P[i]["father"], P[i]["mother"]) if x]
-            tl = [f"{x} ({-P[x]['born']})" if x in pres else f"dead/away" for x in tp] or ["before the record"]
+            tl = [f"{x} ({-P[x]['born']})" if x in pres else "dead/away" for x in tp] or ["before the record"]
             c = b.C[b.P[i].pc] if b.P[i].pc else None
             bl = [f"{x} ({b.P[x].age})" if b.P[x].kind == "present" else "dead/away" for x in ((c.f, c.m) if c else ())] or ["came / before the record"]
             same = {x for x in tp if x in pres} == {x for x in ((c.f, c.m) if c else ()) if b.P[x].kind == "present"}

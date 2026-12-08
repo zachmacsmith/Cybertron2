@@ -14,7 +14,6 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
-import math
 import os
 
 import numpy as np
@@ -676,7 +675,6 @@ def checks(L, conf, gen, settlements, extra, roads, world, settings) -> dict:
 def landscape_checks(L, conf) -> dict:
     """Does the land make sense (temperate_landscapes.md §3): the configuration makes its own landscape, lakes only where this
     landscape makes them, and the wood share matches how long the region has been settled."""
-    from cybertron2.landgen import ecology as EC
     tn = np.array(P.TERRAIN_NAMES, dtype=object)[L.terrain]
     land = ~L.sea & (tn != "water") | L.lake
     n = max(int(land.sum()), 1)

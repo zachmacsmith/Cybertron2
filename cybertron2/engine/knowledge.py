@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import math
 
-from cybertron2.engine.data import RESOURCES, BLUEPRINTS, FITTINGS, ITEMS, LEVELS, SKILL, SKILL_WORDS, TECHNIQUES, TRY
+from cybertron2.engine.data import RESOURCES, FITTINGS, LEVELS, SKILL, SKILL_WORDS, TECHNIQUES, TRY
 
 
 def basic(tech) -> bool:

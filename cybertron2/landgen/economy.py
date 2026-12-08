@@ -33,8 +33,6 @@ import io
 import contextlib
 import sys
 
-import yaml
-
 from cybertron2.engine import capacity as CAP, farm as FM
 from cybertron2.engine.data import ITEMS, TECHNIQUES
 
@@ -146,10 +144,6 @@ def check(spec: dict) -> dict:
     heat = sum(c["heat_people"] for c in caps.values())
     days = int(spec.get("days", 0))
     year = w.year_days()
-    sd = w.season_len
-    cal = spec.get("calendar") or {}
-    to_winter = max(0, {"spring": 2 * sd, "summer": sd, "autumn": 0}.get(cal.get("season", "summer"), 0) + sd - int(cal.get("day", 1)) + 1) \
-        if cal.get("season", "summer") != "winter" else 0
     rb = run_balance(w, days)
     for key, kept in (("food", food), ("heat", heat)):
         share = P / max(kept, 1e-9)

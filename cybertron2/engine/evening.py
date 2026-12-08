@@ -69,7 +69,6 @@ def _requests(w, n, since=None) -> list:
 
 def prompt(w, n, results, left, place, others, arrived, saw=None) -> str:
     from cybertron2.engine import core as CORE
-    here, mind = Here(w, n), Mind(w, n)
     L = ["## This evening"]
     L.append(f"You are {place} for the evening" + (f", having come in at nightfall from {arrived}" if arrived else "") + ". "
              + (f"With you: {', '.join(others)}." if others else "Nobody else is with you."))

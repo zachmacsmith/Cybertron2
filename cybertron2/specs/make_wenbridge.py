@@ -69,7 +69,6 @@ def world():
         "new_camp": {"name": "the newcomers' camp", "parcel": "wb_bank", "household": "Newcome", "structure": "camp", "size": 4,
                      "fittings": {"beds": 4, "fire ring": 1}, "lasts_until": 10, "stock": {"firewood": 6, "beans": 4}}}
     w["claims"] = []
-    A = {"Hugh": "your wife", "Odo": "your steward"}
     agents = {
         "Hugh": person("Ardern", "m", -55, "Alys", {"Alys": "your wife", "Odo": "your steward"}, "claude-opus-5-5",
                        ["The Arderns have held Wenbridge for four lifetimes; the hall is the only stone house in the valley.",
