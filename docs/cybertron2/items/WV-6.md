@@ -7,8 +7,8 @@ state: queued
 created: "2026-12-08"
 seq: 129
 relates: ["L-101", "Q-45", "WV-4"]
-next: "survey first: map every stage, entry point and world-making script, the duplicated models and the patches, read against generation_redesign.md (Q-45), generator_fill_repair.md (QV-6 to QV-9) and L-101; then a scoped proposal for Zach"
-notes: started
+next: "Zach: the scope (survey in docs/review/37_growth/02zzzq_pipeline/survey.md); then a scoped proposal"
+notes: "survey done 8 Dec: the generated world never gets livelihoods.fill (only make_eelmouth does), five capacity models, two checks hard-coded true, beds/stores/crafts/cast written several times, fish only by hand, 18 make scripts (9 hand-built, 5 generate-then-patch, 4 load-and-patch)"
 relates_why: ["Q-45: generation_redesign.md's four decisions frame any consolidation", "WV-4: the fill-and-repair design for the land and use stages", "L-101: compiling the generator into spec/world/generation.md"]
 started: 8 Dec
 table: in_progress
