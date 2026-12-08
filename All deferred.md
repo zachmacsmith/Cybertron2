@@ -159,6 +159,7 @@
 - [[LA-3 Rewinding or forking a run with an evening or a night's urgent call…|Rewinding or forking a run with an evening or a night's urgent call… (LA-3)]] (open)
 - [[L-2 Scavengers, with wild animals that attack herds and hunters and are…|Scavengers, with wild animals that attack herds and hunters and are… (L-2)]] (open)
 - [[LA-2 Gear's wear is lost at death|Gear's wear is lost at death (LA-2)]] (open)
+- [[LB-2 records land leaves the landed record commits on the code branch|records land leaves the landed record commits on the code branch (LB-2)]] (open)
 - [[L-1 Signs of slow change on long journeys|Signs of slow change on long journeys (L-1)]] (open)
 - [[LA-1 The media a growing society needs, as world and information features…|The media a growing society needs, as world and information features… (LA-1)]] (open)
 - [[LB-1 Eelmouth's weir writes three building fields the declared world shape…|Eelmouth's weir writes three building fields the declared world shape… (LB-1)]] (open)
