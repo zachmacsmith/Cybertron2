@@ -1,0 +1,6180 @@
+[
+ {
+  "world": "w01",
+  "name": "Lowland river country",
+  "seed": 1,
+  "land refused": [],
+  "land seconds": 9.7,
+  "arms": {
+   "forward": {
+    "people": 22,
+    "households": 6,
+    "sizes": [
+     2,
+     3,
+     3,
+     4,
+     4,
+     6
+    ],
+    "stages": {
+     "elder": 6,
+     "adult": 12,
+     "youth": 2,
+     "infant": 2
+    },
+    "elders": 6,
+    "tree": 31,
+    "dead": 2,
+    "grown with a sibling in another village": 0.0,
+    "most children to one mother": 5,
+    "origins": 1,
+    "foundings": null,
+    "economy failing": [
+     "food over the run",
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 7,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 6
+    },
+    "gate warn": 15,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 38.21
+   },
+   "backward": {
+    "people": 21,
+    "households": 6,
+    "sizes": [
+     2,
+     2,
+     3,
+     3,
+     5,
+     6
+    ],
+    "stages": {
+     "adult": 12,
+     "youth": 2,
+     "child": 4,
+     "infant": 3
+    },
+    "elders": 0,
+    "tree": 64,
+    "dead": 43,
+    "grown with a sibling in another village": 0.643,
+    "most children to one mother": 8,
+    "origins": 6,
+    "foundings": {
+     "Marford": -49,
+     "Marworth": -72,
+     "Watworth": -43
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 4,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 3
+    },
+    "gate warn": 18,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 33.46
+   },
+   "test_conditions": {
+    "people": 18,
+    "households": 6,
+    "sizes": [
+     1,
+     1,
+     2,
+     4,
+     4,
+     6
+    ],
+    "stages": {
+     "adult": 15,
+     "child": 1,
+     "infant": 2
+    },
+    "elders": 0,
+    "tree": 52,
+    "dead": 34,
+    "grown with a sibling in another village": 0.667,
+    "most children to one mother": 6,
+    "origins": 5,
+    "foundings": {
+     "Marford": -75,
+     "Marworth": -60,
+     "Watworth": -30
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 4,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 3
+    },
+    "gate warn": 18,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 33.36
+   },
+   "old_society": {
+    "people": 20,
+    "households": 6,
+    "sizes": [
+     1,
+     2,
+     2,
+     4,
+     4,
+     7
+    ],
+    "stages": {
+     "adult": 12,
+     "youth": 2,
+     "child": 2,
+     "elder": 2,
+     "infant": 2
+    },
+    "elders": 2,
+    "tree": 77,
+    "dead": 57,
+    "grown with a sibling in another village": 0.5,
+    "most children to one mother": 7,
+    "origins": 8,
+    "foundings": {
+     "Marford": -35,
+     "Marworth": -60,
+     "Watworth": -80
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 6,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 5
+    },
+    "gate warn": 16,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 38.44
+   },
+   "large_households": {
+    "people": 27,
+    "households": 6,
+    "sizes": [
+     2,
+     2,
+     4,
+     5,
+     6,
+     8
+    ],
+    "stages": {
+     "adult": 15,
+     "youth": 2,
+     "child": 8,
+     "infant": 2
+    },
+    "elders": 0,
+    "tree": 61,
+    "dead": 34,
+    "grown with a sibling in another village": 0.471,
+    "most children to one mother": 8,
+    "origins": 7,
+    "foundings": {
+     "Marford": -35,
+     "Marworth": -80,
+     "Watworth": -61
+    },
+    "economy failing": [
+     "food over the run",
+     "region food",
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 6,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 5
+    },
+    "gate warn": 16,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 33.64
+   }
+  }
+ },
+ {
+  "world": "w01",
+  "name": "Lowland river country",
+  "seed": 2,
+  "land refused": [],
+  "land seconds": 14.2,
+  "arms": {
+   "forward": {
+    "people": 29,
+    "households": 7,
+    "sizes": [
+     2,
+     3,
+     3,
+     4,
+     5,
+     5,
+     7
+    ],
+    "stages": {
+     "adult": 19,
+     "elder": 4,
+     "child": 3,
+     "infant": 2,
+     "youth": 1
+    },
+    "elders": 4,
+    "tree": 42,
+    "dead": 1,
+    "grown with a sibling in another village": 0.0,
+    "most children to one mother": 4,
+    "origins": 1,
+    "foundings": null,
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 8,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 7
+    },
+    "gate warn": 17,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Fletchers: no one capable of making wicker traps in the house or within a day, for setting wicke",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Kemps: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker ",
+     "M6: the Sayers: no one capable of making wicker traps in the house or within a day, for setting wicker t"
+    ],
+    "seconds": 64.99
+   },
+   "backward": {
+    "people": 34,
+    "households": 7,
+    "sizes": [
+     3,
+     4,
+     4,
+     4,
+     5,
+     7,
+     7
+    ],
+    "stages": {
+     "adult": 24,
+     "youth": 6,
+     "elder": 2,
+     "child": 1,
+     "infant": 1
+    },
+    "elders": 2,
+    "tree": 97,
+    "dead": 63,
+    "grown with a sibling in another village": 0.25,
+    "most children to one mother": 8,
+    "origins": 11,
+    "foundings": {
+     "Brookford": -72,
+     "Leaton": -38,
+     "Meadham": -75
+    },
+    "economy failing": [
+     "food over the run",
+     "region food",
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 6,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 5
+    },
+    "gate warn": 19,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Fletchers: no one capable of making wicker traps in the house or within a day, for setting wicke",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker ",
+     "M6: the Sayers: no one capable of making wicker traps in the house or within a day, for setting wicker t"
+    ],
+    "seconds": 57.89
+   },
+   "test_conditions": {
+    "people": 26,
+    "households": 7,
+    "sizes": [
+     1,
+     1,
+     2,
+     4,
+     4,
+     7,
+     7
+    ],
+    "stages": {
+     "elder": 6,
+     "adult": 13,
+     "youth": 7
+    },
+    "elders": 6,
+    "tree": 77,
+    "dead": 51,
+    "grown with a sibling in another village": 0.462,
+    "most children to one mother": 10,
+    "origins": 7,
+    "foundings": {
+     "Brookford": -72,
+     "Leaton": -36,
+     "Meadham": -75
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 4,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 3
+    },
+    "gate warn": 21,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker "
+    ],
+    "seconds": 58.64
+   },
+   "old_society": {
+    "people": 28,
+    "households": 7,
+    "sizes": [
+     1,
+     2,
+     2,
+     4,
+     4,
+     7,
+     8
+    ],
+    "stages": {
+     "elder": 8,
+     "adult": 13,
+     "youth": 5,
+     "child": 1,
+     "infant": 1
+    },
+    "elders": 8,
+    "tree": 72,
+    "dead": 44,
+    "grown with a sibling in another village": 0.269,
+    "most children to one mother": 5,
+    "origins": 9,
+    "foundings": {
+     "Brookford": -80,
+     "Leaton": -38,
+     "Meadham": -62
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 6,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 5
+    },
+    "gate warn": 19,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker ",
+     "M6: the Sayers: no one capable of making wicker traps in the house or within a day, for setting wicker t"
+    ],
+    "seconds": 62.77
+   },
+   "large_households": {
+    "people": 50,
+    "households": 7,
+    "sizes": [
+     4,
+     6,
+     7,
+     7,
+     8,
+     9,
+     9
+    ],
+    "stages": {
+     "adult": 24,
+     "youth": 13,
+     "child": 10,
+     "elder": 2,
+     "infant": 1
+    },
+    "elders": 2,
+    "tree": 113,
+    "dead": 63,
+    "grown with a sibling in another village": 0.308,
+    "most children to one mother": 9,
+    "origins": 10,
+    "foundings": {
+     "Brookford": -72,
+     "Leaton": -38,
+     "Meadham": -75
+    },
+    "economy failing": [
+     "food over the run",
+     "region food",
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 6,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 5
+    },
+    "gate warn": 19,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker ",
+     "M6: the Sayers: no one capable of making wicker traps in the house or within a day, for setting wicker t"
+    ],
+    "seconds": 63.54
+   }
+  }
+ },
+ {
+  "world": "w02",
+  "name": "Dry east",
+  "seed": 1,
+  "land refused": [],
+  "land seconds": 11.2,
+  "arms": {
+   "forward": {
+    "people": 23,
+    "households": 6,
+    "sizes": [
+     3,
+     3,
+     3,
+     4,
+     4,
+     6
+    ],
+    "stages": {
+     "elder": 7,
+     "adult": 12,
+     "youth": 2,
+     "child": 1,
+     "infant": 1
+    },
+    "elders": 7,
+    "tree": 33,
+    "dead": 0,
+    "grown with a sibling in another village": 0.0,
+    "most children to one mother": 5,
+    "origins": 1,
+    "foundings": null,
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 7,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 6
+    },
+    "gate warn": 15,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 47.4
+   },
+   "backward": {
+    "people": 21,
+    "households": 6,
+    "sizes": [
+     2,
+     2,
+     3,
+     3,
+     5,
+     6
+    ],
+    "stages": {
+     "adult": 12,
+     "youth": 2,
+     "child": 4,
+     "infant": 3
+    },
+    "elders": 0,
+    "tree": 61,
+    "dead": 40,
+    "grown with a sibling in another village": 0.643,
+    "most children to one mother": 9,
+    "origins": 7,
+    "foundings": {
+     "Leaton": -29,
+     "Meadwick": -48,
+     "Watworth": -75
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 5,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 4
+    },
+    "gate warn": 17,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 41.54
+   },
+   "test_conditions": {
+    "people": 18,
+    "households": 6,
+    "sizes": [
+     1,
+     1,
+     2,
+     4,
+     4,
+     6
+    ],
+    "stages": {
+     "adult": 15,
+     "child": 1,
+     "infant": 2
+    },
+    "elders": 0,
+    "tree": 47,
+    "dead": 29,
+    "grown with a sibling in another village": 0.6,
+    "most children to one mother": 7,
+    "origins": 6,
+    "foundings": {
+     "Leaton": -79,
+     "Meadwick": -48,
+     "Watworth": -30
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 4,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 3
+    },
+    "gate warn": 18,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 44.92
+   },
+   "old_society": {
+    "people": 20,
+    "households": 6,
+    "sizes": [
+     1,
+     2,
+     2,
+     4,
+     4,
+     7
+    ],
+    "stages": {
+     "adult": 12,
+     "youth": 2,
+     "child": 2,
+     "elder": 2,
+     "infant": 2
+    },
+    "elders": 2,
+    "tree": 70,
+    "dead": 50,
+    "grown with a sibling in another village": 0.625,
+    "most children to one mother": 7,
+    "origins": 7,
+    "foundings": {
+     "Leaton": -29,
+     "Meadwick": -48,
+     "Watworth": -80
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 7,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 6
+    },
+    "gate warn": 15,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 44.22
+   },
+   "large_households": {
+    "people": 27,
+    "households": 6,
+    "sizes": [
+     2,
+     2,
+     4,
+     5,
+     6,
+     8
+    ],
+    "stages": {
+     "adult": 15,
+     "youth": 2,
+     "child": 8,
+     "infant": 2
+    },
+    "elders": 0,
+    "tree": 73,
+    "dead": 46,
+    "grown with a sibling in another village": 0.588,
+    "most children to one mother": 8,
+    "origins": 6,
+    "foundings": {
+     "Leaton": -29,
+     "Meadwick": -80,
+     "Watworth": -61
+    },
+    "economy failing": [
+     "region food",
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 7,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 6
+    },
+    "gate warn": 15,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 44.67
+   }
+  }
+ },
+ {
+  "world": "w02",
+  "name": "Dry east",
+  "seed": 2,
+  "land refused": [],
+  "land seconds": 11.0,
+  "arms": {
+   "forward": {
+    "people": 25,
+    "households": 7,
+    "sizes": [
+     2,
+     3,
+     3,
+     3,
+     4,
+     5,
+     5
+    ],
+    "stages": {
+     "adult": 13,
+     "elder": 8,
+     "child": 1,
+     "youth": 2,
+     "infant": 1
+    },
+    "elders": 8,
+    "tree": 37,
+    "dead": 1,
+    "grown with a sibling in another village": 0.0,
+    "most children to one mother": 4,
+    "origins": 1,
+    "foundings": null,
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 8,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 7
+    },
+    "gate warn": 17,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Fletchers: no one capable of making wicker traps in the house or within a day, for setting wicke",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Kemps: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker ",
+     "M6: the Sayers: no one capable of making wicker traps in the house or within a day, for setting wicker t"
+    ],
+    "seconds": 47.43
+   },
+   "backward": {
+    "people": 34,
+    "households": 7,
+    "sizes": [
+     3,
+     4,
+     4,
+     4,
+     5,
+     7,
+     7
+    ],
+    "stages": {
+     "adult": 24,
+     "youth": 6,
+     "elder": 2,
+     "child": 1,
+     "infant": 1
+    },
+    "elders": 2,
+    "tree": 96,
+    "dead": 62,
+    "grown with a sibling in another village": 0.438,
+    "most children to one mother": 7,
+    "origins": 9,
+    "foundings": {
+     "Brookford": -72,
+     "Haywick": -80,
+     "Meadthorpe": -27
+    },
+    "economy failing": [
+     "food over the run",
+     "region food",
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 7,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 6
+    },
+    "gate warn": 18,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Fletchers: no one capable of making wicker traps in the house or within a day, for setting wicke",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Kemps: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker ",
+     "M6: the Sayers: no one capable of making wicker traps in the house or within a day, for setting wicker t"
+    ],
+    "seconds": 44.23
+   },
+   "test_conditions": {
+    "people": 26,
+    "households": 7,
+    "sizes": [
+     1,
+     1,
+     2,
+     4,
+     4,
+     7,
+     7
+    ],
+    "stages": {
+     "elder": 6,
+     "adult": 13,
+     "youth": 7
+    },
+    "elders": 6,
+    "tree": 74,
+    "dead": 48,
+    "grown with a sibling in another village": 0.615,
+    "most children to one mother": 8,
+    "origins": 8,
+    "foundings": {
+     "Brookford": -72,
+     "Haywick": -80,
+     "Meadthorpe": -27
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 5,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 4
+    },
+    "gate warn": 20,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Fletchers: no one capable of making wicker traps in the house or within a day, for setting wicke",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker "
+    ],
+    "seconds": 44.77
+   },
+   "old_society": {
+    "people": 28,
+    "households": 7,
+    "sizes": [
+     1,
+     2,
+     2,
+     4,
+     4,
+     7,
+     8
+    ],
+    "stages": {
+     "elder": 8,
+     "adult": 13,
+     "youth": 5,
+     "child": 1,
+     "infant": 1
+    },
+    "elders": 8,
+    "tree": 77,
+    "dead": 49,
+    "grown with a sibling in another village": 0.308,
+    "most children to one mother": 6,
+    "origins": 9,
+    "foundings": {
+     "Brookford": -80,
+     "Haywick": -53,
+     "Meadthorpe": -27
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 6,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 5
+    },
+    "gate warn": 19,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker ",
+     "M6: the Sayers: no one capable of making wicker traps in the house or within a day, for setting wicker t"
+    ],
+    "seconds": 45.57
+   },
+   "large_households": {
+    "people": 50,
+    "households": 7,
+    "sizes": [
+     4,
+     6,
+     7,
+     7,
+     8,
+     9,
+     9
+    ],
+    "stages": {
+     "adult": 24,
+     "youth": 13,
+     "child": 10,
+     "elder": 2,
+     "infant": 1
+    },
+    "elders": 2,
+    "tree": 108,
+    "dead": 58,
+    "grown with a sibling in another village": 0.385,
+    "most children to one mother": 8,
+    "origins": 9,
+    "foundings": {
+     "Brookford": -72,
+     "Haywick": -80,
+     "Meadthorpe": -27
+    },
+    "economy failing": [
+     "food over the run",
+     "region food",
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 7,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 6
+    },
+    "gate warn": 18,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Fletchers: no one capable of making wicker traps in the house or within a day, for setting wicke",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Kemps: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker ",
+     "M6: the Sayers: no one capable of making wicker traps in the house or within a day, for setting wicker t"
+    ],
+    "seconds": 46.08
+   }
+  }
+ },
+ {
+  "world": "w03",
+  "name": "Wet west, maritime",
+  "seed": 1,
+  "land refused": [],
+  "land seconds": 10.6,
+  "arms": {
+   "forward": {
+    "people": 23,
+    "households": 6,
+    "sizes": [
+     2,
+     3,
+     4,
+     4,
+     4,
+     6
+    ],
+    "stages": {
+     "adult": 13,
+     "elder": 7,
+     "infant": 2,
+     "youth": 1
+    },
+    "elders": 7,
+    "tree": 31,
+    "dead": 2,
+    "grown with a sibling in another village": 0.0,
+    "most children to one mother": 5,
+    "origins": 1,
+    "foundings": null,
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 7,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 6
+    },
+    "gate warn": 15,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 50.35
+   },
+   "backward": {
+    "people": 21,
+    "households": 6,
+    "sizes": [
+     2,
+     2,
+     3,
+     3,
+     5,
+     6
+    ],
+    "stages": {
+     "adult": 12,
+     "youth": 2,
+     "child": 4,
+     "infant": 3
+    },
+    "elders": 0,
+    "tree": 65,
+    "dead": 44,
+    "grown with a sibling in another village": 0.429,
+    "most children to one mother": 6,
+    "origins": 9,
+    "foundings": {
+     "Marford": -35,
+     "Marworth": -72,
+     "Meadworth": -58
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 6,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 5
+    },
+    "gate warn": 16,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 50.46
+   },
+   "test_conditions": {
+    "people": 18,
+    "households": 6,
+    "sizes": [
+     1,
+     1,
+     2,
+     4,
+     4,
+     6
+    ],
+    "stages": {
+     "adult": 15,
+     "child": 1,
+     "infant": 2
+    },
+    "elders": 0,
+    "tree": 56,
+    "dead": 38,
+    "grown with a sibling in another village": 0.667,
+    "most children to one mother": 6,
+    "origins": 7,
+    "foundings": {
+     "Marford": -75,
+     "Marworth": -60,
+     "Meadworth": -39
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 4,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 3
+    },
+    "gate warn": 18,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 53.05
+   },
+   "old_society": {
+    "people": 20,
+    "households": 6,
+    "sizes": [
+     1,
+     2,
+     2,
+     4,
+     4,
+     7
+    ],
+    "stages": {
+     "adult": 12,
+     "youth": 2,
+     "child": 2,
+     "elder": 2,
+     "infant": 2
+    },
+    "elders": 2,
+    "tree": 61,
+    "dead": 41,
+    "grown with a sibling in another village": 0.562,
+    "most children to one mother": 6,
+    "origins": 8,
+    "foundings": {
+     "Marford": -35,
+     "Marworth": -60,
+     "Meadworth": -79
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 5,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 4
+    },
+    "gate warn": 17,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 51.0
+   },
+   "large_households": {
+    "people": 27,
+    "households": 6,
+    "sizes": [
+     2,
+     2,
+     4,
+     5,
+     6,
+     8
+    ],
+    "stages": {
+     "adult": 15,
+     "youth": 2,
+     "child": 8,
+     "infant": 2
+    },
+    "elders": 0,
+    "tree": 64,
+    "dead": 37,
+    "grown with a sibling in another village": 0.353,
+    "most children to one mother": 7,
+    "origins": 9,
+    "foundings": {
+     "Marford": -35,
+     "Marworth": -80,
+     "Meadworth": -58
+    },
+    "economy failing": [
+     "region food",
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 4,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 3
+    },
+    "gate warn": 18,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 50.49
+   }
+  }
+ },
+ {
+  "world": "w03",
+  "name": "Wet west, maritime",
+  "seed": 2,
+  "land refused": [],
+  "land seconds": 11.5,
+  "arms": {
+   "forward": {
+    "people": 25,
+    "households": 7,
+    "sizes": [
+     2,
+     3,
+     3,
+     3,
+     4,
+     5,
+     5
+    ],
+    "stages": {
+     "adult": 17,
+     "elder": 5,
+     "child": 2,
+     "youth": 1
+    },
+    "elders": 5,
+    "tree": 40,
+    "dead": 1,
+    "grown with a sibling in another village": 0.0,
+    "most children to one mother": 5,
+    "origins": 1,
+    "foundings": null,
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 8,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 7
+    },
+    "gate warn": 17,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Fletchers: no one capable of making wicker traps in the house or within a day, for setting wicke",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Kemps: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker ",
+     "M6: the Sayers: no one capable of making wicker traps in the house or within a day, for setting wicker t"
+    ],
+    "seconds": 53.21
+   },
+   "backward": {
+    "people": 34,
+    "households": 7,
+    "sizes": [
+     3,
+     4,
+     4,
+     4,
+     5,
+     7,
+     7
+    ],
+    "stages": {
+     "adult": 24,
+     "youth": 6,
+     "elder": 2,
+     "child": 1,
+     "infant": 1
+    },
+    "elders": 2,
+    "tree": 100,
+    "dead": 66,
+    "grown with a sibling in another village": 0.344,
+    "most children to one mother": 9,
+    "origins": 7,
+    "foundings": {
+     "Brookford": -80,
+     "Haywick": -53,
+     "Welton": -37
+    },
+    "economy failing": [
+     "food over the run",
+     "region food",
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 5,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 4
+    },
+    "gate warn": 20,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Fletchers: no one capable of making wicker traps in the house or within a day, for setting wicke",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker ",
+     "M6: the Sayers: no one capable of making wicker traps in the house or within a day, for setting wicker t"
+    ],
+    "seconds": 52.46
+   },
+   "test_conditions": {
+    "people": 26,
+    "households": 7,
+    "sizes": [
+     1,
+     1,
+     2,
+     4,
+     4,
+     7,
+     7
+    ],
+    "stages": {
+     "elder": 6,
+     "adult": 13,
+     "youth": 7
+    },
+    "elders": 6,
+    "tree": 66,
+    "dead": 40,
+    "grown with a sibling in another village": 0.538,
+    "most children to one mother": 8,
+    "origins": 7,
+    "foundings": {
+     "Brookford": -80,
+     "Haywick": -62,
+     "Welton": -37
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 5,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 4
+    },
+    "gate warn": 20,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker "
+    ],
+    "seconds": 51.29
+   },
+   "old_society": {
+    "people": 28,
+    "households": 7,
+    "sizes": [
+     1,
+     2,
+     2,
+     4,
+     4,
+     7,
+     8
+    ],
+    "stages": {
+     "elder": 8,
+     "adult": 13,
+     "youth": 5,
+     "child": 1,
+     "infant": 1
+    },
+    "elders": 8,
+    "tree": 64,
+    "dead": 36,
+    "grown with a sibling in another village": 0.423,
+    "most children to one mother": 6,
+    "origins": 8,
+    "foundings": {
+     "Brookford": -80,
+     "Haywick": -53,
+     "Welton": -37
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 6,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 5
+    },
+    "gate warn": 19,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker ",
+     "M6: the Sayers: no one capable of making wicker traps in the house or within a day, for setting wicker t"
+    ],
+    "seconds": 56.04
+   },
+   "large_households": {
+    "people": 50,
+    "households": 7,
+    "sizes": [
+     4,
+     6,
+     7,
+     7,
+     8,
+     9,
+     9
+    ],
+    "stages": {
+     "adult": 24,
+     "youth": 13,
+     "child": 10,
+     "elder": 2,
+     "infant": 1
+    },
+    "elders": 2,
+    "tree": 101,
+    "dead": 51,
+    "grown with a sibling in another village": 0.308,
+    "most children to one mother": 10,
+    "origins": 7,
+    "foundings": {
+     "Brookford": -80,
+     "Haywick": -53,
+     "Welton": -37
+    },
+    "economy failing": [
+     "food over the run",
+     "region food",
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 5,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 4
+    },
+    "gate warn": 20,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker "
+    ],
+    "seconds": 54.88
+   }
+  }
+ },
+ {
+  "world": "w04",
+  "name": "Coast under mountains",
+  "seed": 1,
+  "land refused": [],
+  "land seconds": 11.5,
+  "arms": {
+   "forward": {
+    "people": 22,
+    "households": 6,
+    "sizes": [
+     2,
+     3,
+     3,
+     4,
+     4,
+     6
+    ],
+    "stages": {
+     "elder": 6,
+     "adult": 12,
+     "youth": 2,
+     "infant": 2
+    },
+    "elders": 6,
+    "tree": 31,
+    "dead": 2,
+    "grown with a sibling in another village": 0.0,
+    "most children to one mother": 5,
+    "origins": 1,
+    "foundings": null,
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 7,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 6
+    },
+    "gate warn": 13,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 58.23
+   },
+   "backward": {
+    "people": 21,
+    "households": 6,
+    "sizes": [
+     2,
+     2,
+     3,
+     3,
+     5,
+     6
+    ],
+    "stages": {
+     "adult": 12,
+     "youth": 2,
+     "child": 4,
+     "infant": 3
+    },
+    "elders": 0,
+    "tree": 60,
+    "dead": 39,
+    "grown with a sibling in another village": 0.5,
+    "most children to one mother": 7,
+    "origins": 7,
+    "foundings": {
+     "Marford": -49,
+     "Marworth": -72,
+     "Watworth": -43
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 6,
+    "gate refuse by check": {
+     "P5": 1,
+     "P21": 1,
+     "M6": 4
+    },
+    "gate warn": 18,
+    "carried crafts warned": 3,
+    "refusals": [
+     "P5: Ralf: 21 seeded lines, over the cap of 20",
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 57.48
+   },
+   "test_conditions": {
+    "people": 18,
+    "households": 6,
+    "sizes": [
+     1,
+     1,
+     2,
+     4,
+     4,
+     6
+    ],
+    "stages": {
+     "adult": 15,
+     "child": 1,
+     "infant": 2
+    },
+    "elders": 0,
+    "tree": 69,
+    "dead": 51,
+    "grown with a sibling in another village": 0.4,
+    "most children to one mother": 8,
+    "origins": 8,
+    "foundings": {
+     "Marford": -75,
+     "Marworth": -60,
+     "Watworth": -30
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 5,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 4
+    },
+    "gate warn": 15,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 54.3
+   },
+   "old_society": {
+    "people": 20,
+    "households": 6,
+    "sizes": [
+     1,
+     2,
+     2,
+     4,
+     4,
+     7
+    ],
+    "stages": {
+     "adult": 12,
+     "youth": 2,
+     "child": 2,
+     "elder": 2,
+     "infant": 2
+    },
+    "elders": 2,
+    "tree": 57,
+    "dead": 37,
+    "grown with a sibling in another village": 0.688,
+    "most children to one mother": 7,
+    "origins": 7,
+    "foundings": {
+     "Marford": -35,
+     "Marworth": -60,
+     "Watworth": -80
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 6,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 5
+    },
+    "gate warn": 14,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 59.58
+   },
+   "large_households": {
+    "people": 27,
+    "households": 6,
+    "sizes": [
+     2,
+     2,
+     4,
+     5,
+     6,
+     8
+    ],
+    "stages": {
+     "adult": 15,
+     "youth": 2,
+     "child": 8,
+     "infant": 2
+    },
+    "elders": 0,
+    "tree": 63,
+    "dead": 36,
+    "grown with a sibling in another village": 0.588,
+    "most children to one mother": 8,
+    "origins": 9,
+    "foundings": {
+     "Marford": -35,
+     "Marworth": -80,
+     "Watworth": -61
+    },
+    "economy failing": [
+     "region food",
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 5,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 4
+    },
+    "gate warn": 15,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 68.08
+   }
+  }
+ },
+ {
+  "world": "w04",
+  "name": "Coast under mountains",
+  "seed": 2,
+  "land refused": [],
+  "land seconds": 13.0,
+  "arms": {
+   "forward": {
+    "people": 24,
+    "households": 7,
+    "sizes": [
+     2,
+     3,
+     3,
+     3,
+     4,
+     4,
+     5
+    ],
+    "stages": {
+     "adult": 14,
+     "elder": 6,
+     "child": 1,
+     "youth": 3
+    },
+    "elders": 6,
+    "tree": 39,
+    "dead": 2,
+    "grown with a sibling in another village": 0.0,
+    "most children to one mother": 6,
+    "origins": 1,
+    "foundings": null,
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 8,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 7
+    },
+    "gate warn": 13,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Fletchers: no one capable of making wicker traps in the house or within a day, for setting wicke",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Kemps: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker ",
+     "M6: the Sayers: no one capable of making wicker traps in the house or within a day, for setting wicker t"
+    ],
+    "seconds": 65.75
+   },
+   "backward": {
+    "people": 34,
+    "households": 7,
+    "sizes": [
+     3,
+     4,
+     4,
+     4,
+     5,
+     7,
+     7
+    ],
+    "stages": {
+     "adult": 24,
+     "youth": 6,
+     "elder": 2,
+     "child": 1,
+     "infant": 1
+    },
+    "elders": 2,
+    "tree": 103,
+    "dead": 69,
+    "grown with a sibling in another village": 0.406,
+    "most children to one mother": 7,
+    "origins": 9,
+    "foundings": {
+     "Brookford": -80,
+     "Haywick": -53,
+     "Welwick": -44
+    },
+    "economy failing": [
+     "food over the run",
+     "region food",
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 6,
+    "gate refuse by check": {
+     "P5": 1,
+     "P21": 1,
+     "M6": 4
+    },
+    "gate warn": 22,
+    "carried crafts warned": 6,
+    "refusals": [
+     "P5: Matthew: 21 seeded lines, over the cap of 20",
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Fletchers: no one capable of making wicker traps in the house or within a day, for setting wicke",
+     "M6: the Kemps: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker "
+    ],
+    "seconds": 59.35
+   },
+   "test_conditions": {
+    "people": 26,
+    "households": 7,
+    "sizes": [
+     1,
+     1,
+     2,
+     4,
+     4,
+     7,
+     7
+    ],
+    "stages": {
+     "elder": 6,
+     "adult": 13,
+     "youth": 7
+    },
+    "elders": 6,
+    "tree": 68,
+    "dead": 42,
+    "grown with a sibling in another village": 0.231,
+    "most children to one mother": 7,
+    "origins": 8,
+    "foundings": {
+     "Brookford": -72,
+     "Haywick": -80,
+     "Welwick": -28
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 6,
+    "gate refuse by check": {
+     "P5": 1,
+     "P21": 1,
+     "M6": 4
+    },
+    "gate warn": 16,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P5: Matthew: 21 seeded lines, over the cap of 20",
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Fletchers: no one capable of making wicker traps in the house or within a day, for setting wicke",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker "
+    ],
+    "seconds": 72.06
+   },
+   "old_society": {
+    "people": 28,
+    "households": 7,
+    "sizes": [
+     1,
+     2,
+     2,
+     4,
+     4,
+     7,
+     8
+    ],
+    "stages": {
+     "elder": 8,
+     "adult": 13,
+     "youth": 5,
+     "child": 1,
+     "infant": 1
+    },
+    "elders": 8,
+    "tree": 68,
+    "dead": 40,
+    "grown with a sibling in another village": 0.346,
+    "most children to one mother": 7,
+    "origins": 8,
+    "foundings": {
+     "Brookford": -80,
+     "Haywick": -53,
+     "Welwick": -44
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 8,
+    "gate refuse by check": {
+     "P5": 1,
+     "P21": 1,
+     "M6": 6
+    },
+    "gate warn": 17,
+    "carried crafts warned": 3,
+    "refusals": [
+     "P5: Matthew: 21 seeded lines, over the cap of 20",
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Kemps: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker ",
+     "M6: the Sayers: no one capable of making wicker traps in the house or within a day, for setting wicker t"
+    ],
+    "seconds": 78.35
+   },
+   "large_households": {
+    "people": 50,
+    "households": 7,
+    "sizes": [
+     4,
+     6,
+     7,
+     7,
+     8,
+     9,
+     9
+    ],
+    "stages": {
+     "adult": 24,
+     "youth": 13,
+     "child": 10,
+     "elder": 2,
+     "infant": 1
+    },
+    "elders": 2,
+    "tree": 106,
+    "dead": 56,
+    "grown with a sibling in another village": 0.436,
+    "most children to one mother": 8,
+    "origins": 9,
+    "foundings": {
+     "Brookford": -80,
+     "Haywick": -53,
+     "Welwick": -44
+    },
+    "economy failing": [
+     "food over the run",
+     "region food",
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 7,
+    "gate refuse by check": {
+     "P5": 1,
+     "P21": 1,
+     "M6": 5
+    },
+    "gate warn": 18,
+    "carried crafts warned": 3,
+    "refusals": [
+     "P5: Matthew: 21 seeded lines, over the cap of 20",
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Kemps: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker "
+    ],
+    "seconds": 76.18
+   }
+  }
+ },
+ {
+  "world": "w05",
+  "name": "Upland and moor",
+  "seed": 1,
+  "land refused": [],
+  "land seconds": 14.5,
+  "arms": {
+   "forward": {
+    "people": 24,
+    "households": 6,
+    "sizes": [
+     2,
+     3,
+     3,
+     4,
+     5,
+     7
+    ],
+    "stages": {
+     "elder": 5,
+     "adult": 13,
+     "youth": 2,
+     "child": 3,
+     "infant": 1
+    },
+    "elders": 5,
+    "tree": 35,
+    "dead": 1,
+    "grown with a sibling in another village": 0.0,
+    "most children to one mother": 5,
+    "origins": 1,
+    "foundings": null,
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 8,
+    "gate refuse by check": {
+     "P5": 1,
+     "P21": 1,
+     "M6": 6
+    },
+    "gate warn": 11,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P5: Sibyl: 21 seeded lines, over the cap of 20",
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 68.58
+   },
+   "backward": {
+    "people": 21,
+    "households": 6,
+    "sizes": [
+     2,
+     2,
+     3,
+     3,
+     5,
+     6
+    ],
+    "stages": {
+     "adult": 12,
+     "youth": 2,
+     "child": 4,
+     "infant": 3
+    },
+    "elders": 0,
+    "tree": 65,
+    "dead": 44,
+    "grown with a sibling in another village": 0.714,
+    "most children to one mother": 6,
+    "origins": 8,
+    "foundings": {
+     "Leaby": -51,
+     "Marworth": -72,
+     "Watworth": -43
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 7,
+    "gate refuse by check": {
+     "P5": 2,
+     "P21": 1,
+     "M6": 4
+    },
+    "gate warn": 13,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P5: Payn: 21 seeded lines, over the cap of 20",
+     "P5: William: 21 seeded lines, over the cap of 20",
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 75.31
+   },
+   "test_conditions": {
+    "people": 18,
+    "households": 6,
+    "sizes": [
+     1,
+     1,
+     2,
+     4,
+     4,
+     6
+    ],
+    "stages": {
+     "adult": 15,
+     "child": 1,
+     "infant": 2
+    },
+    "elders": 0,
+    "tree": 65,
+    "dead": 47,
+    "grown with a sibling in another village": 0.533,
+    "most children to one mother": 8,
+    "origins": 8,
+    "foundings": {
+     "Leaby": -79,
+     "Marworth": -60,
+     "Watworth": -30
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 6,
+    "gate refuse by check": {
+     "P5": 1,
+     "P21": 1,
+     "M6": 4
+    },
+    "gate warn": 13,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P5: William: 21 seeded lines, over the cap of 20",
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 71.51
+   },
+   "old_society": {
+    "people": 20,
+    "households": 6,
+    "sizes": [
+     1,
+     2,
+     2,
+     4,
+     4,
+     7
+    ],
+    "stages": {
+     "adult": 12,
+     "youth": 2,
+     "child": 2,
+     "elder": 2,
+     "infant": 2
+    },
+    "elders": 2,
+    "tree": 79,
+    "dead": 59,
+    "grown with a sibling in another village": 0.375,
+    "most children to one mother": 7,
+    "origins": 10,
+    "foundings": {
+     "Leaby": -42,
+     "Marworth": -60,
+     "Watworth": -80
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 6,
+    "gate refuse by check": {
+     "P5": 1,
+     "P21": 1,
+     "M6": 4
+    },
+    "gate warn": 13,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P5: Payn: 21 seeded lines, over the cap of 20",
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 69.63
+   },
+   "large_households": {
+    "people": 27,
+    "households": 6,
+    "sizes": [
+     2,
+     2,
+     4,
+     5,
+     6,
+     8
+    ],
+    "stages": {
+     "adult": 15,
+     "youth": 2,
+     "child": 8,
+     "infant": 2
+    },
+    "elders": 0,
+    "tree": 69,
+    "dead": 42,
+    "grown with a sibling in another village": 0.588,
+    "most children to one mother": 9,
+    "origins": 7,
+    "foundings": {
+     "Leaby": -42,
+     "Marworth": -80,
+     "Watworth": -61
+    },
+    "economy failing": [
+     "region food",
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 7,
+    "gate refuse by check": {
+     "P5": 1,
+     "P21": 1,
+     "M6": 5
+    },
+    "gate warn": 12,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P5: Payn: 21 seeded lines, over the cap of 20",
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 72.68
+   }
+  }
+ },
+ {
+  "world": "w05",
+  "name": "Upland and moor",
+  "seed": 2,
+  "land refused": [],
+  "land seconds": 15.0,
+  "arms": {
+   "forward": {
+    "people": 24,
+    "households": 7,
+    "sizes": [
+     2,
+     3,
+     3,
+     3,
+     4,
+     4,
+     5
+    ],
+    "stages": {
+     "adult": 14,
+     "elder": 6,
+     "child": 1,
+     "youth": 3
+    },
+    "elders": 6,
+    "tree": 39,
+    "dead": 2,
+    "grown with a sibling in another village": 0.0,
+    "most children to one mother": 6,
+    "origins": 1,
+    "foundings": null,
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 8,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 7
+    },
+    "gate warn": 14,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Fletchers: no one capable of making wicker traps in the house or within a day, for setting wicke",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Kemps: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker ",
+     "M6: the Sayers: no one capable of making wicker traps in the house or within a day, for setting wicker t"
+    ],
+    "seconds": 49.75
+   },
+   "backward": {
+    "people": 34,
+    "households": 7,
+    "sizes": [
+     3,
+     4,
+     4,
+     4,
+     5,
+     7,
+     7
+    ],
+    "stages": {
+     "adult": 24,
+     "youth": 6,
+     "elder": 2,
+     "child": 1,
+     "infant": 1
+    },
+    "elders": 2,
+    "tree": 103,
+    "dead": 69,
+    "grown with a sibling in another village": 0.406,
+    "most children to one mother": 7,
+    "origins": 9,
+    "foundings": {
+     "Brookford": -80,
+     "Haywick": -53,
+     "Welwick": -44
+    },
+    "economy failing": [
+     "food over the run",
+     "region food",
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 5,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 4
+    },
+    "gate warn": 17,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Fletchers: no one capable of making wicker traps in the house or within a day, for setting wicke",
+     "M6: the Kemps: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker "
+    ],
+    "seconds": 57.56
+   },
+   "test_conditions": {
+    "people": 26,
+    "households": 7,
+    "sizes": [
+     1,
+     1,
+     2,
+     4,
+     4,
+     7,
+     7
+    ],
+    "stages": {
+     "elder": 6,
+     "adult": 13,
+     "youth": 7
+    },
+    "elders": 6,
+    "tree": 68,
+    "dead": 42,
+    "grown with a sibling in another village": 0.231,
+    "most children to one mother": 7,
+    "origins": 8,
+    "foundings": {
+     "Brookford": -72,
+     "Haywick": -80,
+     "Welwick": -28
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 5,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 4
+    },
+    "gate warn": 17,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Fletchers: no one capable of making wicker traps in the house or within a day, for setting wicke",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker "
+    ],
+    "seconds": 55.83
+   },
+   "old_society": {
+    "people": 28,
+    "households": 7,
+    "sizes": [
+     1,
+     2,
+     2,
+     4,
+     4,
+     7,
+     8
+    ],
+    "stages": {
+     "elder": 8,
+     "adult": 13,
+     "youth": 5,
+     "child": 1,
+     "infant": 1
+    },
+    "elders": 8,
+    "tree": 68,
+    "dead": 40,
+    "grown with a sibling in another village": 0.346,
+    "most children to one mother": 7,
+    "origins": 8,
+    "foundings": {
+     "Brookford": -80,
+     "Haywick": -53,
+     "Welwick": -44
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 7,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 6
+    },
+    "gate warn": 18,
+    "carried crafts warned": 3,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Kemps: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker ",
+     "M6: the Sayers: no one capable of making wicker traps in the house or within a day, for setting wicker t"
+    ],
+    "seconds": 55.26
+   },
+   "large_households": {
+    "people": 50,
+    "households": 7,
+    "sizes": [
+     4,
+     6,
+     7,
+     7,
+     8,
+     9,
+     9
+    ],
+    "stages": {
+     "adult": 24,
+     "youth": 13,
+     "child": 10,
+     "elder": 2,
+     "infant": 1
+    },
+    "elders": 2,
+    "tree": 106,
+    "dead": 56,
+    "grown with a sibling in another village": 0.436,
+    "most children to one mother": 8,
+    "origins": 9,
+    "foundings": {
+     "Brookford": -80,
+     "Haywick": -53,
+     "Welwick": -44
+    },
+    "economy failing": [
+     "food over the run",
+     "region food",
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 6,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 5
+    },
+    "gate warn": 19,
+    "carried crafts warned": 3,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Kemps: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker "
+    ],
+    "seconds": 58.97
+   }
+  }
+ },
+ {
+  "world": "w06",
+  "name": "High mountains",
+  "seed": 1,
+  "land refused": [],
+  "land seconds": 11.3,
+  "arms": {
+   "forward": {
+    "people": 23,
+    "households": 6,
+    "sizes": [
+     3,
+     3,
+     3,
+     4,
+     4,
+     6
+    ],
+    "stages": {
+     "elder": 9,
+     "adult": 11,
+     "youth": 1,
+     "infant": 2
+    },
+    "elders": 9,
+    "tree": 33,
+    "dead": 1,
+    "grown with a sibling in another village": 0.0,
+    "most children to one mother": 6,
+    "origins": 1,
+    "foundings": null,
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 8,
+    "gate refuse by check": {
+     "P5": 1,
+     "P21": 1,
+     "M6": 6
+    },
+    "gate warn": 11,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P5: Sibyl: 21 seeded lines, over the cap of 20",
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 54.43
+   },
+   "backward": {
+    "people": 21,
+    "households": 6,
+    "sizes": [
+     2,
+     2,
+     3,
+     3,
+     5,
+     6
+    ],
+    "stages": {
+     "adult": 12,
+     "youth": 2,
+     "child": 4,
+     "infant": 3
+    },
+    "elders": 0,
+    "tree": 58,
+    "dead": 37,
+    "grown with a sibling in another village": 0.714,
+    "most children to one mother": 6,
+    "origins": 8,
+    "foundings": {
+     "Marford": -75,
+     "Meadham": -37,
+     "Meadwick": -48
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 7,
+    "gate refuse by check": {
+     "P5": 2,
+     "P21": 1,
+     "M6": 4
+    },
+    "gate warn": 13,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P5: Ralf: 21 seeded lines, over the cap of 20",
+     "P5: William: 21 seeded lines, over the cap of 20",
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 57.1
+   },
+   "test_conditions": {
+    "people": 18,
+    "households": 6,
+    "sizes": [
+     1,
+     1,
+     2,
+     4,
+     4,
+     6
+    ],
+    "stages": {
+     "adult": 15,
+     "child": 1,
+     "infant": 2
+    },
+    "elders": 0,
+    "tree": 52,
+    "dead": 34,
+    "grown with a sibling in another village": 0.6,
+    "most children to one mother": 6,
+    "origins": 7,
+    "foundings": {
+     "Marford": -75,
+     "Meadham": -37,
+     "Meadwick": -48
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 5,
+    "gate refuse by check": {
+     "P5": 1,
+     "P21": 1,
+     "M6": 3
+    },
+    "gate warn": 14,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P5: William: 21 seeded lines, over the cap of 20",
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 50.47
+   },
+   "old_society": {
+    "people": 20,
+    "households": 6,
+    "sizes": [
+     1,
+     2,
+     2,
+     4,
+     4,
+     7
+    ],
+    "stages": {
+     "adult": 12,
+     "youth": 2,
+     "child": 2,
+     "elder": 2,
+     "infant": 2
+    },
+    "elders": 2,
+    "tree": 62,
+    "dead": 42,
+    "grown with a sibling in another village": 0.125,
+    "most children to one mother": 7,
+    "origins": 7,
+    "foundings": {
+     "Marford": -35,
+     "Meadham": -80,
+     "Meadwick": -48
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 6,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 5
+    },
+    "gate warn": 15,
+    "carried crafts warned": 3,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 50.43
+   },
+   "large_households": {
+    "people": 27,
+    "households": 6,
+    "sizes": [
+     2,
+     2,
+     4,
+     5,
+     6,
+     8
+    ],
+    "stages": {
+     "adult": 15,
+     "youth": 2,
+     "child": 8,
+     "infant": 2
+    },
+    "elders": 0,
+    "tree": 66,
+    "dead": 39,
+    "grown with a sibling in another village": 0.647,
+    "most children to one mother": 8,
+    "origins": 7,
+    "foundings": {
+     "Marford": -35,
+     "Meadham": -52,
+     "Meadwick": -80
+    },
+    "economy failing": [
+     "region food",
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 5,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 4
+    },
+    "gate warn": 16,
+    "carried crafts warned": 3,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 57.69
+   }
+  }
+ },
+ {
+  "world": "w06",
+  "name": "High mountains",
+  "seed": 2,
+  "land refused": [],
+  "land seconds": 13.1,
+  "arms": {
+   "forward": {
+    "people": 32,
+    "households": 7,
+    "sizes": [
+     2,
+     3,
+     4,
+     5,
+     5,
+     6,
+     7
+    ],
+    "stages": {
+     "adult": 21,
+     "elder": 4,
+     "child": 4,
+     "infant": 3
+    },
+    "elders": 4,
+    "tree": 48,
+    "dead": 1,
+    "grown with a sibling in another village": 0.0,
+    "most children to one mother": 6,
+    "origins": 1,
+    "foundings": null,
+    "economy failing": [
+     "food over the run",
+     "region food",
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 8,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 7
+    },
+    "gate warn": 14,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Fletchers: no one capable of making wicker traps in the house or within a day, for setting wicke",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Kemps: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker ",
+     "M6: the Sayers: no one capable of making wicker traps in the house or within a day, for setting wicker t"
+    ],
+    "seconds": 55.86
+   },
+   "backward": {
+    "people": 34,
+    "households": 7,
+    "sizes": [
+     3,
+     4,
+     4,
+     4,
+     5,
+     7,
+     7
+    ],
+    "stages": {
+     "adult": 24,
+     "youth": 6,
+     "elder": 2,
+     "child": 1,
+     "infant": 1
+    },
+    "elders": 2,
+    "tree": 100,
+    "dead": 66,
+    "grown with a sibling in another village": 0.25,
+    "most children to one mother": 8,
+    "origins": 11,
+    "foundings": {
+     "Brookford": -80,
+     "Meadham": -62,
+     "Welwick": -44
+    },
+    "economy failing": [
+     "food over the run",
+     "region food",
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 6,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 5
+    },
+    "gate warn": 16,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Fletchers: no one capable of making wicker traps in the house or within a day, for setting wicke",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker ",
+     "M6: the Sayers: no one capable of making wicker traps in the house or within a day, for setting wicker t"
+    ],
+    "seconds": 54.57
+   },
+   "test_conditions": {
+    "people": 26,
+    "households": 7,
+    "sizes": [
+     1,
+     1,
+     2,
+     4,
+     4,
+     7,
+     7
+    ],
+    "stages": {
+     "elder": 6,
+     "adult": 13,
+     "youth": 7
+    },
+    "elders": 6,
+    "tree": 65,
+    "dead": 39,
+    "grown with a sibling in another village": 0.538,
+    "most children to one mother": 8,
+    "origins": 8,
+    "foundings": {
+     "Brookford": -80,
+     "Meadham": -62,
+     "Welwick": -28
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 5,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 4
+    },
+    "gate warn": 20,
+    "carried crafts warned": 3,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker "
+    ],
+    "seconds": 54.58
+   },
+   "old_society": {
+    "people": 28,
+    "households": 7,
+    "sizes": [
+     1,
+     2,
+     2,
+     4,
+     4,
+     7,
+     8
+    ],
+    "stages": {
+     "elder": 8,
+     "adult": 13,
+     "youth": 5,
+     "child": 1,
+     "infant": 1
+    },
+    "elders": 8,
+    "tree": 81,
+    "dead": 53,
+    "grown with a sibling in another village": 0.192,
+    "most children to one mother": 8,
+    "origins": 8,
+    "foundings": {
+     "Brookford": -80,
+     "Meadham": -62,
+     "Welwick": -44
+    },
+    "economy failing": [
+     "food over the run",
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 7,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 6
+    },
+    "gate warn": 15,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Kemps: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker ",
+     "M6: the Sayers: no one capable of making wicker traps in the house or within a day, for setting wicker t"
+    ],
+    "seconds": 56.62
+   },
+   "large_households": {
+    "people": 50,
+    "households": 7,
+    "sizes": [
+     4,
+     6,
+     7,
+     7,
+     8,
+     9,
+     9
+    ],
+    "stages": {
+     "adult": 24,
+     "youth": 13,
+     "child": 10,
+     "elder": 2,
+     "infant": 1
+    },
+    "elders": 2,
+    "tree": 106,
+    "dead": 56,
+    "grown with a sibling in another village": 0.205,
+    "most children to one mother": 8,
+    "origins": 10,
+    "foundings": {
+     "Brookford": -80,
+     "Meadham": -62,
+     "Welwick": -44
+    },
+    "economy failing": [
+     "food over the run",
+     "region food",
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 5,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 4
+    },
+    "gate warn": 17,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker ",
+     "M6: the Sayers: no one capable of making wicker traps in the house or within a day, for setting wicker t"
+    ],
+    "seconds": 60.63
+   }
+  }
+ },
+ {
+  "world": "w07",
+  "name": "Cold north",
+  "seed": 1,
+  "land refused": [],
+  "land seconds": 11.7,
+  "arms": {
+   "forward": {
+    "people": 22,
+    "households": 6,
+    "sizes": [
+     2,
+     3,
+     3,
+     4,
+     4,
+     6
+    ],
+    "stages": {
+     "elder": 6,
+     "adult": 12,
+     "youth": 2,
+     "infant": 2
+    },
+    "elders": 6,
+    "tree": 31,
+    "dead": 2,
+    "grown with a sibling in another village": 0.0,
+    "most children to one mother": 5,
+    "origins": 1,
+    "foundings": null,
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 7,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 6
+    },
+    "gate warn": 15,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 49.85
+   },
+   "backward": {
+    "people": 21,
+    "households": 6,
+    "sizes": [
+     2,
+     2,
+     3,
+     3,
+     5,
+     6
+    ],
+    "stages": {
+     "adult": 12,
+     "youth": 2,
+     "child": 4,
+     "infant": 3
+    },
+    "elders": 0,
+    "tree": 64,
+    "dead": 43,
+    "grown with a sibling in another village": 0.643,
+    "most children to one mother": 8,
+    "origins": 6,
+    "foundings": {
+     "Marford": -49,
+     "Marworth": -72,
+     "Watworth": -43
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 4,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 3
+    },
+    "gate warn": 18,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 45.82
+   },
+   "test_conditions": {
+    "people": 18,
+    "households": 6,
+    "sizes": [
+     1,
+     1,
+     2,
+     4,
+     4,
+     6
+    ],
+    "stages": {
+     "adult": 15,
+     "child": 1,
+     "infant": 2
+    },
+    "elders": 0,
+    "tree": 52,
+    "dead": 34,
+    "grown with a sibling in another village": 0.667,
+    "most children to one mother": 6,
+    "origins": 5,
+    "foundings": {
+     "Marford": -75,
+     "Marworth": -60,
+     "Watworth": -30
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 4,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 3
+    },
+    "gate warn": 18,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 41.84
+   },
+   "old_society": {
+    "people": 20,
+    "households": 6,
+    "sizes": [
+     1,
+     2,
+     2,
+     4,
+     4,
+     7
+    ],
+    "stages": {
+     "adult": 12,
+     "youth": 2,
+     "child": 2,
+     "elder": 2,
+     "infant": 2
+    },
+    "elders": 2,
+    "tree": 77,
+    "dead": 57,
+    "grown with a sibling in another village": 0.5,
+    "most children to one mother": 7,
+    "origins": 8,
+    "foundings": {
+     "Marford": -35,
+     "Marworth": -60,
+     "Watworth": -80
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 6,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 5
+    },
+    "gate warn": 16,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 42.22
+   },
+   "large_households": {
+    "people": 27,
+    "households": 6,
+    "sizes": [
+     2,
+     2,
+     4,
+     5,
+     6,
+     8
+    ],
+    "stages": {
+     "adult": 15,
+     "youth": 2,
+     "child": 8,
+     "infant": 2
+    },
+    "elders": 0,
+    "tree": 61,
+    "dead": 34,
+    "grown with a sibling in another village": 0.471,
+    "most children to one mother": 8,
+    "origins": 7,
+    "foundings": {
+     "Marford": -35,
+     "Marworth": -80,
+     "Watworth": -61
+    },
+    "economy failing": [
+     "region food",
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 6,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 5
+    },
+    "gate warn": 16,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 48.69
+   }
+  }
+ },
+ {
+  "world": "w07",
+  "name": "Cold north",
+  "seed": 2,
+  "land refused": [],
+  "land seconds": 14.2,
+  "arms": {
+   "forward": {
+    "people": 29,
+    "households": 7,
+    "sizes": [
+     2,
+     3,
+     3,
+     4,
+     5,
+     6,
+     6
+    ],
+    "stages": {
+     "elder": 7,
+     "adult": 16,
+     "child": 3,
+     "youth": 1,
+     "infant": 2
+    },
+    "elders": 7,
+    "tree": 48,
+    "dead": 1,
+    "grown with a sibling in another village": 0.0,
+    "most children to one mother": 6,
+    "origins": 1,
+    "foundings": null,
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 8,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 7
+    },
+    "gate warn": 17,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Fletchers: no one capable of making wicker traps in the house or within a day, for setting wicke",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Kemps: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker ",
+     "M6: the Sayers: no one capable of making wicker traps in the house or within a day, for setting wicker t"
+    ],
+    "seconds": 80.86
+   },
+   "backward": {
+    "people": 34,
+    "households": 7,
+    "sizes": [
+     3,
+     4,
+     4,
+     4,
+     5,
+     7,
+     7
+    ],
+    "stages": {
+     "adult": 24,
+     "youth": 6,
+     "elder": 2,
+     "child": 1,
+     "infant": 1
+    },
+    "elders": 2,
+    "tree": 120,
+    "dead": 86,
+    "grown with a sibling in another village": 0.281,
+    "most children to one mother": 10,
+    "origins": 8,
+    "foundings": {
+     "Haywick": -53,
+     "Leawick": -79,
+     "Welwick": -44
+    },
+    "economy failing": [
+     "food over the run",
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 6,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 5
+    },
+    "gate warn": 19,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Fletchers: no one capable of making wicker traps in the house or within a day, for setting wicke",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker ",
+     "M6: the Sayers: no one capable of making wicker traps in the house or within a day, for setting wicker t"
+    ],
+    "seconds": 73.98
+   },
+   "test_conditions": {
+    "people": 26,
+    "households": 7,
+    "sizes": [
+     1,
+     1,
+     2,
+     4,
+     4,
+     7,
+     7
+    ],
+    "stages": {
+     "elder": 6,
+     "adult": 13,
+     "youth": 7
+    },
+    "elders": 6,
+    "tree": 75,
+    "dead": 49,
+    "grown with a sibling in another village": 0.385,
+    "most children to one mother": 9,
+    "origins": 6,
+    "foundings": {
+     "Haywick": -62,
+     "Leawick": -79,
+     "Welwick": -28
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 5,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 4
+    },
+    "gate warn": 20,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker "
+    ],
+    "seconds": 65.56
+   },
+   "old_society": {
+    "people": 28,
+    "households": 7,
+    "sizes": [
+     1,
+     2,
+     2,
+     4,
+     4,
+     7,
+     8
+    ],
+    "stages": {
+     "elder": 8,
+     "adult": 13,
+     "youth": 5,
+     "child": 1,
+     "infant": 1
+    },
+    "elders": 8,
+    "tree": 77,
+    "dead": 49,
+    "grown with a sibling in another village": 0.269,
+    "most children to one mother": 6,
+    "origins": 8,
+    "foundings": {
+     "Haywick": -53,
+     "Leawick": -79,
+     "Welwick": -44
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 7,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 6
+    },
+    "gate warn": 18,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Kemps: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker ",
+     "M6: the Sayers: no one capable of making wicker traps in the house or within a day, for setting wicker t"
+    ],
+    "seconds": 63.34
+   },
+   "large_households": {
+    "people": 50,
+    "households": 7,
+    "sizes": [
+     4,
+     6,
+     7,
+     7,
+     8,
+     9,
+     9
+    ],
+    "stages": {
+     "adult": 24,
+     "youth": 13,
+     "child": 10,
+     "elder": 2,
+     "infant": 1
+    },
+    "elders": 2,
+    "tree": 123,
+    "dead": 73,
+    "grown with a sibling in another village": 0.256,
+    "most children to one mother": 9,
+    "origins": 8,
+    "foundings": {
+     "Haywick": -53,
+     "Leawick": -79,
+     "Welwick": -44
+    },
+    "economy failing": [
+     "food over the run",
+     "region food",
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 8,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 7
+    },
+    "gate warn": 17,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Fletchers: no one capable of making wicker traps in the house or within a day, for setting wicke",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Kemps: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker ",
+     "M6: the Sayers: no one capable of making wicker traps in the house or within a day, for setting wicker t"
+    ],
+    "seconds": 77.02
+   }
+  }
+ },
+ {
+  "world": "w08",
+  "name": "Fen basin",
+  "seed": 1,
+  "land refused": [],
+  "land seconds": 10.6,
+  "arms": {
+   "forward": {
+    "people": 23,
+    "households": 6,
+    "sizes": [
+     3,
+     3,
+     3,
+     4,
+     4,
+     6
+    ],
+    "stages": {
+     "elder": 7,
+     "adult": 13,
+     "youth": 1,
+     "infant": 2
+    },
+    "elders": 7,
+    "tree": 31,
+    "dead": 1,
+    "grown with a sibling in another village": 0.0,
+    "most children to one mother": 5,
+    "origins": 1,
+    "foundings": null,
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 7,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 6
+    },
+    "gate warn": 15,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 50.54
+   },
+   "backward": {
+    "people": 21,
+    "households": 6,
+    "sizes": [
+     2,
+     2,
+     3,
+     3,
+     5,
+     6
+    ],
+    "stages": {
+     "adult": 12,
+     "youth": 2,
+     "child": 4,
+     "infant": 3
+    },
+    "elders": 0,
+    "tree": 62,
+    "dead": 41,
+    "grown with a sibling in another village": 0.286,
+    "most children to one mother": 6,
+    "origins": 7,
+    "foundings": {
+     "Marford": -35,
+     "Meadwick": -48,
+     "Watworth": -75
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 4,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 3
+    },
+    "gate warn": 18,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 46.01
+   },
+   "test_conditions": {
+    "people": 18,
+    "households": 6,
+    "sizes": [
+     1,
+     1,
+     2,
+     4,
+     4,
+     6
+    ],
+    "stages": {
+     "adult": 15,
+     "child": 1,
+     "infant": 2
+    },
+    "elders": 0,
+    "tree": 69,
+    "dead": 51,
+    "grown with a sibling in another village": 0.4,
+    "most children to one mother": 8,
+    "origins": 8,
+    "foundings": {
+     "Marford": -75,
+     "Meadwick": -48,
+     "Watworth": -30
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 5,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 4
+    },
+    "gate warn": 17,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 43.9
+   },
+   "old_society": {
+    "people": 20,
+    "households": 6,
+    "sizes": [
+     1,
+     2,
+     2,
+     4,
+     4,
+     7
+    ],
+    "stages": {
+     "adult": 12,
+     "youth": 2,
+     "child": 2,
+     "elder": 2,
+     "infant": 2
+    },
+    "elders": 2,
+    "tree": 67,
+    "dead": 47,
+    "grown with a sibling in another village": 0.5,
+    "most children to one mother": 8,
+    "origins": 7,
+    "foundings": {
+     "Marford": -35,
+     "Meadwick": -48,
+     "Watworth": -80
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 7,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 6
+    },
+    "gate warn": 15,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 46.42
+   },
+   "large_households": {
+    "people": 27,
+    "households": 6,
+    "sizes": [
+     2,
+     2,
+     4,
+     5,
+     6,
+     8
+    ],
+    "stages": {
+     "adult": 15,
+     "youth": 2,
+     "child": 8,
+     "infant": 2
+    },
+    "elders": 0,
+    "tree": 70,
+    "dead": 43,
+    "grown with a sibling in another village": 0.471,
+    "most children to one mother": 8,
+    "origins": 8,
+    "foundings": {
+     "Marford": -35,
+     "Meadwick": -80,
+     "Watworth": -61
+    },
+    "economy failing": [
+     "region food",
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 6,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 5
+    },
+    "gate warn": 16,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 50.12
+   }
+  }
+ },
+ {
+  "world": "w08",
+  "name": "Fen basin",
+  "seed": 2,
+  "land refused": [],
+  "land seconds": 11.2,
+  "arms": {
+   "forward": {
+    "people": 23,
+    "households": 7,
+    "sizes": [
+     2,
+     2,
+     2,
+     3,
+     3,
+     5,
+     6
+    ],
+    "stages": {
+     "adult": 15,
+     "elder": 3,
+     "child": 2,
+     "youth": 2,
+     "infant": 1
+    },
+    "elders": 3,
+    "tree": 36,
+    "dead": 2,
+    "grown with a sibling in another village": 0.0,
+    "most children to one mother": 4,
+    "origins": 1,
+    "foundings": null,
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 8,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 7
+    },
+    "gate warn": 17,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Fletchers: no one capable of making wicker traps in the house or within a day, for setting wicke",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Kemps: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker ",
+     "M6: the Sayers: no one capable of making wicker traps in the house or within a day, for setting wicker t"
+    ],
+    "seconds": 45.09
+   },
+   "backward": {
+    "people": 34,
+    "households": 7,
+    "sizes": [
+     3,
+     4,
+     4,
+     4,
+     5,
+     7,
+     7
+    ],
+    "stages": {
+     "adult": 24,
+     "youth": 6,
+     "elder": 2,
+     "child": 1,
+     "infant": 1
+    },
+    "elders": 2,
+    "tree": 94,
+    "dead": 60,
+    "grown with a sibling in another village": 0.312,
+    "most children to one mother": 8,
+    "origins": 8,
+    "foundings": {
+     "Brookford": -72,
+     "Marwick": -76,
+     "Reedworth": -31
+    },
+    "economy failing": [
+     "food over the run",
+     "region food",
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 6,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 5
+    },
+    "gate warn": 19,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker ",
+     "M6: the Sayers: no one capable of making wicker traps in the house or within a day, for setting wicker t"
+    ],
+    "seconds": 45.43
+   },
+   "test_conditions": {
+    "people": 26,
+    "households": 7,
+    "sizes": [
+     1,
+     1,
+     2,
+     4,
+     4,
+     7,
+     7
+    ],
+    "stages": {
+     "elder": 6,
+     "adult": 13,
+     "youth": 7
+    },
+    "elders": 6,
+    "tree": 67,
+    "dead": 41,
+    "grown with a sibling in another village": 0.538,
+    "most children to one mother": 9,
+    "origins": 7,
+    "foundings": {
+     "Brookford": -72,
+     "Marwick": -79,
+     "Reedworth": -31
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 5,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 4
+    },
+    "gate warn": 20,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker "
+    ],
+    "seconds": 42.37
+   },
+   "old_society": {
+    "people": 28,
+    "households": 7,
+    "sizes": [
+     1,
+     2,
+     2,
+     4,
+     4,
+     7,
+     8
+    ],
+    "stages": {
+     "elder": 8,
+     "adult": 13,
+     "youth": 5,
+     "child": 1,
+     "infant": 1
+    },
+    "elders": 8,
+    "tree": 73,
+    "dead": 45,
+    "grown with a sibling in another village": 0.538,
+    "most children to one mother": 7,
+    "origins": 7,
+    "foundings": {
+     "Brookford": -80,
+     "Marwick": -51,
+     "Reedworth": -31
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 6,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 5
+    },
+    "gate warn": 19,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker ",
+     "M6: the Sayers: no one capable of making wicker traps in the house or within a day, for setting wicker t"
+    ],
+    "seconds": 39.38
+   },
+   "large_households": {
+    "people": 50,
+    "households": 7,
+    "sizes": [
+     4,
+     6,
+     7,
+     7,
+     8,
+     9,
+     9
+    ],
+    "stages": {
+     "adult": 24,
+     "youth": 13,
+     "child": 10,
+     "elder": 2,
+     "infant": 1
+    },
+    "elders": 2,
+    "tree": 114,
+    "dead": 64,
+    "grown with a sibling in another village": 0.359,
+    "most children to one mother": 9,
+    "origins": 9,
+    "foundings": {
+     "Brookford": -72,
+     "Marwick": -76,
+     "Reedworth": -31
+    },
+    "economy failing": [
+     "food over the run",
+     "region food",
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 5,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 4
+    },
+    "gate warn": 20,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Fletchers: no one capable of making wicker traps in the house or within a day, for setting wicke",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker "
+    ],
+    "seconds": 47.45
+   }
+  }
+ },
+ {
+  "world": "w09",
+  "name": "Estuary and saltmarsh",
+  "seed": 1,
+  "land refused": [],
+  "land seconds": 11.0,
+  "arms": {
+   "forward": {
+    "people": 22,
+    "households": 6,
+    "sizes": [
+     2,
+     3,
+     3,
+     4,
+     4,
+     6
+    ],
+    "stages": {
+     "elder": 6,
+     "adult": 12,
+     "youth": 2,
+     "infant": 2
+    },
+    "elders": 6,
+    "tree": 31,
+    "dead": 2,
+    "grown with a sibling in another village": 0.0,
+    "most children to one mother": 5,
+    "origins": 1,
+    "foundings": null,
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 7,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 6
+    },
+    "gate warn": 15,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 39.35
+   },
+   "backward": {
+    "people": 21,
+    "households": 6,
+    "sizes": [
+     2,
+     2,
+     3,
+     3,
+     5,
+     6
+    ],
+    "stages": {
+     "adult": 12,
+     "youth": 2,
+     "child": 4,
+     "infant": 3
+    },
+    "elders": 0,
+    "tree": 66,
+    "dead": 45,
+    "grown with a sibling in another village": 0.571,
+    "most children to one mother": 7,
+    "origins": 8,
+    "foundings": {
+     "Marford": -49,
+     "Marworth": -72,
+     "Watworth": -43
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 5,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 4
+    },
+    "gate warn": 17,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 42.07
+   },
+   "test_conditions": {
+    "people": 18,
+    "households": 6,
+    "sizes": [
+     1,
+     1,
+     2,
+     4,
+     4,
+     6
+    ],
+    "stages": {
+     "adult": 15,
+     "child": 1,
+     "infant": 2
+    },
+    "elders": 0,
+    "tree": 54,
+    "dead": 36,
+    "grown with a sibling in another village": 0.6,
+    "most children to one mother": 8,
+    "origins": 7,
+    "foundings": {
+     "Marford": -75,
+     "Marworth": -60,
+     "Watworth": -30
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 4,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 3
+    },
+    "gate warn": 18,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 46.16
+   },
+   "old_society": {
+    "people": 20,
+    "households": 6,
+    "sizes": [
+     1,
+     2,
+     2,
+     4,
+     4,
+     7
+    ],
+    "stages": {
+     "adult": 12,
+     "youth": 2,
+     "child": 2,
+     "elder": 2,
+     "infant": 2
+    },
+    "elders": 2,
+    "tree": 74,
+    "dead": 54,
+    "grown with a sibling in another village": 0.438,
+    "most children to one mother": 8,
+    "origins": 10,
+    "foundings": {
+     "Marford": -35,
+     "Marworth": -60,
+     "Watworth": -80
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 5,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 4
+    },
+    "gate warn": 17,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 46.51
+   },
+   "large_households": {
+    "people": 27,
+    "households": 6,
+    "sizes": [
+     2,
+     2,
+     4,
+     5,
+     6,
+     8
+    ],
+    "stages": {
+     "adult": 15,
+     "youth": 2,
+     "child": 8,
+     "infant": 2
+    },
+    "elders": 0,
+    "tree": 67,
+    "dead": 40,
+    "grown with a sibling in another village": 0.588,
+    "most children to one mother": 7,
+    "origins": 8,
+    "foundings": {
+     "Marford": -35,
+     "Marworth": -80,
+     "Watworth": -61
+    },
+    "economy failing": [
+     "region food",
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 5,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 4
+    },
+    "gate warn": 17,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 51.31
+   }
+  }
+ },
+ {
+  "world": "w09",
+  "name": "Estuary and saltmarsh",
+  "seed": 2,
+  "land refused": [],
+  "land seconds": 12.0,
+  "arms": {
+   "forward": {
+    "people": 29,
+    "households": 7,
+    "sizes": [
+     2,
+     3,
+     3,
+     4,
+     5,
+     6,
+     6
+    ],
+    "stages": {
+     "elder": 7,
+     "adult": 16,
+     "child": 3,
+     "youth": 1,
+     "infant": 2
+    },
+    "elders": 7,
+    "tree": 48,
+    "dead": 1,
+    "grown with a sibling in another village": 0.0,
+    "most children to one mother": 6,
+    "origins": 1,
+    "foundings": null,
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 8,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 7
+    },
+    "gate warn": 17,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Fletchers: no one capable of making wicker traps in the house or within a day, for setting wicke",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Kemps: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker ",
+     "M6: the Sayers: no one capable of making wicker traps in the house or within a day, for setting wicker t"
+    ],
+    "seconds": 63.38
+   },
+   "backward": {
+    "people": 34,
+    "households": 7,
+    "sizes": [
+     3,
+     4,
+     4,
+     4,
+     5,
+     7,
+     7
+    ],
+    "stages": {
+     "adult": 24,
+     "youth": 6,
+     "elder": 2,
+     "child": 1,
+     "infant": 1
+    },
+    "elders": 2,
+    "tree": 93,
+    "dead": 59,
+    "grown with a sibling in another village": 0.375,
+    "most children to one mother": 10,
+    "origins": 10,
+    "foundings": {
+     "Haywick": -53,
+     "Leawick": -79,
+     "Welwick": -44
+    },
+    "economy failing": [
+     "food over the run",
+     "region food",
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 6,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 5
+    },
+    "gate warn": 19,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Kemps: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker ",
+     "M6: the Sayers: no one capable of making wicker traps in the house or within a day, for setting wicker t"
+    ],
+    "seconds": 70.73
+   },
+   "test_conditions": {
+    "people": 26,
+    "households": 7,
+    "sizes": [
+     1,
+     1,
+     2,
+     4,
+     4,
+     7,
+     7
+    ],
+    "stages": {
+     "elder": 6,
+     "adult": 13,
+     "youth": 7
+    },
+    "elders": 6,
+    "tree": 69,
+    "dead": 43,
+    "grown with a sibling in another village": 0.346,
+    "most children to one mother": 9,
+    "origins": 7,
+    "foundings": {
+     "Haywick": -62,
+     "Leawick": -79,
+     "Welwick": -28
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 5,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 4
+    },
+    "gate warn": 20,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker "
+    ],
+    "seconds": 65.35
+   },
+   "old_society": {
+    "people": 28,
+    "households": 7,
+    "sizes": [
+     1,
+     2,
+     2,
+     4,
+     4,
+     7,
+     8
+    ],
+    "stages": {
+     "elder": 8,
+     "adult": 13,
+     "youth": 5,
+     "child": 1,
+     "infant": 1
+    },
+    "elders": 8,
+    "tree": 74,
+    "dead": 46,
+    "grown with a sibling in another village": 0.231,
+    "most children to one mother": 6,
+    "origins": 9,
+    "foundings": {
+     "Haywick": -53,
+     "Leawick": -79,
+     "Welwick": -44
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 7,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 6
+    },
+    "gate warn": 18,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Kemps: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker ",
+     "M6: the Sayers: no one capable of making wicker traps in the house or within a day, for setting wicker t"
+    ],
+    "seconds": 69.27
+   },
+   "large_households": {
+    "people": 50,
+    "households": 7,
+    "sizes": [
+     4,
+     6,
+     7,
+     7,
+     8,
+     9,
+     9
+    ],
+    "stages": {
+     "adult": 24,
+     "youth": 13,
+     "child": 10,
+     "elder": 2,
+     "infant": 1
+    },
+    "elders": 2,
+    "tree": 107,
+    "dead": 57,
+    "grown with a sibling in another village": 0.256,
+    "most children to one mother": 10,
+    "origins": 10,
+    "foundings": {
+     "Haywick": -53,
+     "Leawick": -79,
+     "Welwick": -44
+    },
+    "economy failing": [
+     "food over the run",
+     "region food",
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 7,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 6
+    },
+    "gate warn": 18,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Fletchers: no one capable of making wicker traps in the house or within a day, for setting wicke",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Kemps: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker ",
+     "M6: the Sayers: no one capable of making wicker traps in the house or within a day, for setting wicker t"
+    ],
+    "seconds": 74.26
+   }
+  }
+ },
+ {
+  "world": "w10",
+  "name": "Chalk and clay",
+  "seed": 1,
+  "land refused": [],
+  "land seconds": 12.3,
+  "arms": {
+   "forward": {
+    "people": 22,
+    "households": 6,
+    "sizes": [
+     2,
+     3,
+     3,
+     4,
+     4,
+     6
+    ],
+    "stages": {
+     "elder": 6,
+     "adult": 12,
+     "youth": 2,
+     "infant": 2
+    },
+    "elders": 6,
+    "tree": 31,
+    "dead": 2,
+    "grown with a sibling in another village": 0.0,
+    "most children to one mother": 5,
+    "origins": 1,
+    "foundings": null,
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 7,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 6
+    },
+    "gate warn": 15,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 46.3
+   },
+   "backward": {
+    "people": 21,
+    "households": 6,
+    "sizes": [
+     2,
+     2,
+     3,
+     3,
+     5,
+     6
+    ],
+    "stages": {
+     "adult": 12,
+     "youth": 2,
+     "child": 4,
+     "infant": 3
+    },
+    "elders": 0,
+    "tree": 64,
+    "dead": 43,
+    "grown with a sibling in another village": 0.643,
+    "most children to one mother": 8,
+    "origins": 6,
+    "foundings": {
+     "Marford": -49,
+     "Marworth": -72,
+     "Watworth": -43
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 4,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 3
+    },
+    "gate warn": 18,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 43.61
+   },
+   "test_conditions": {
+    "people": 18,
+    "households": 6,
+    "sizes": [
+     1,
+     1,
+     2,
+     4,
+     4,
+     6
+    ],
+    "stages": {
+     "adult": 15,
+     "child": 1,
+     "infant": 2
+    },
+    "elders": 0,
+    "tree": 52,
+    "dead": 34,
+    "grown with a sibling in another village": 0.667,
+    "most children to one mother": 6,
+    "origins": 5,
+    "foundings": {
+     "Marford": -75,
+     "Marworth": -60,
+     "Watworth": -30
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 4,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 3
+    },
+    "gate warn": 18,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 49.46
+   },
+   "old_society": {
+    "people": 20,
+    "households": 6,
+    "sizes": [
+     1,
+     2,
+     2,
+     4,
+     4,
+     7
+    ],
+    "stages": {
+     "adult": 12,
+     "youth": 2,
+     "child": 2,
+     "elder": 2,
+     "infant": 2
+    },
+    "elders": 2,
+    "tree": 77,
+    "dead": 57,
+    "grown with a sibling in another village": 0.5,
+    "most children to one mother": 7,
+    "origins": 8,
+    "foundings": {
+     "Marford": -35,
+     "Marworth": -60,
+     "Watworth": -80
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 6,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 5
+    },
+    "gate warn": 16,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 45.3
+   },
+   "large_households": {
+    "people": 27,
+    "households": 6,
+    "sizes": [
+     2,
+     2,
+     4,
+     5,
+     6,
+     8
+    ],
+    "stages": {
+     "adult": 15,
+     "youth": 2,
+     "child": 8,
+     "infant": 2
+    },
+    "elders": 0,
+    "tree": 61,
+    "dead": 34,
+    "grown with a sibling in another village": 0.471,
+    "most children to one mother": 8,
+    "origins": 7,
+    "foundings": {
+     "Marford": -35,
+     "Marworth": -80,
+     "Watworth": -61
+    },
+    "economy failing": [
+     "region food",
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 6,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 5
+    },
+    "gate warn": 16,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 52.54
+   }
+  }
+ },
+ {
+  "world": "w10",
+  "name": "Chalk and clay",
+  "seed": 2,
+  "land refused": [],
+  "land seconds": 11.8,
+  "arms": {
+   "forward": {
+    "people": 26,
+    "households": 7,
+    "sizes": [
+     2,
+     3,
+     3,
+     3,
+     4,
+     5,
+     6
+    ],
+    "stages": {
+     "adult": 16,
+     "elder": 7,
+     "child": 2,
+     "infant": 1
+    },
+    "elders": 7,
+    "tree": 42,
+    "dead": 1,
+    "grown with a sibling in another village": 0.0,
+    "most children to one mother": 6,
+    "origins": 1,
+    "foundings": null,
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 8,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 7
+    },
+    "gate warn": 17,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Fletchers: no one capable of making wicker traps in the house or within a day, for setting wicke",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Kemps: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker ",
+     "M6: the Sayers: no one capable of making wicker traps in the house or within a day, for setting wicker t"
+    ],
+    "seconds": 51.79
+   },
+   "backward": {
+    "people": 34,
+    "households": 7,
+    "sizes": [
+     3,
+     4,
+     4,
+     4,
+     5,
+     7,
+     7
+    ],
+    "stages": {
+     "adult": 24,
+     "youth": 6,
+     "elder": 2,
+     "child": 1,
+     "infant": 1
+    },
+    "elders": 2,
+    "tree": 85,
+    "dead": 51,
+    "grown with a sibling in another village": 0.469,
+    "most children to one mother": 6,
+    "origins": 9,
+    "foundings": {
+     "Brookford": -72,
+     "Hayford": -77,
+     "Welwick": -44
+    },
+    "economy failing": [
+     "food over the run",
+     "region food",
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 5,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 4
+    },
+    "gate warn": 20,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Fletchers: no one capable of making wicker traps in the house or within a day, for setting wicke",
+     "M6: the Kemps: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker "
+    ],
+    "seconds": 52.42
+   },
+   "test_conditions": {
+    "people": 26,
+    "households": 7,
+    "sizes": [
+     1,
+     1,
+     2,
+     4,
+     4,
+     7,
+     7
+    ],
+    "stages": {
+     "elder": 6,
+     "adult": 13,
+     "youth": 7
+    },
+    "elders": 6,
+    "tree": 71,
+    "dead": 45,
+    "grown with a sibling in another village": 0.5,
+    "most children to one mother": 8,
+    "origins": 7,
+    "foundings": {
+     "Brookford": -72,
+     "Hayford": -77,
+     "Welwick": -28
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 5,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 4
+    },
+    "gate warn": 20,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker "
+    ],
+    "seconds": 50.23
+   },
+   "old_society": {
+    "people": 28,
+    "households": 7,
+    "sizes": [
+     1,
+     2,
+     2,
+     4,
+     4,
+     7,
+     8
+    ],
+    "stages": {
+     "elder": 8,
+     "adult": 13,
+     "youth": 5,
+     "child": 1,
+     "infant": 1
+    },
+    "elders": 8,
+    "tree": 78,
+    "dead": 50,
+    "grown with a sibling in another village": 0.423,
+    "most children to one mother": 8,
+    "origins": 8,
+    "foundings": {
+     "Brookford": -80,
+     "Hayford": -53,
+     "Welwick": -44
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 7,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 6
+    },
+    "gate warn": 18,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Kemps: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker ",
+     "M6: the Sayers: no one capable of making wicker traps in the house or within a day, for setting wicker t"
+    ],
+    "seconds": 47.38
+   },
+   "large_households": {
+    "people": 50,
+    "households": 7,
+    "sizes": [
+     4,
+     6,
+     7,
+     7,
+     8,
+     9,
+     9
+    ],
+    "stages": {
+     "adult": 24,
+     "youth": 13,
+     "child": 10,
+     "elder": 2,
+     "infant": 1
+    },
+    "elders": 2,
+    "tree": 104,
+    "dead": 54,
+    "grown with a sibling in another village": 0.462,
+    "most children to one mother": 7,
+    "origins": 7,
+    "foundings": {
+     "Brookford": -72,
+     "Hayford": -77,
+     "Welwick": -44
+    },
+    "economy failing": [
+     "food over the run",
+     "region food",
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 6,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 5
+    },
+    "gate warn": 19,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Fletchers: no one capable of making wicker traps in the house or within a day, for setting wicke",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Kemps: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker "
+    ],
+    "seconds": 47.05
+   }
+  }
+ },
+ {
+  "world": "w11",
+  "name": "Sand and heath",
+  "seed": 1,
+  "land refused": [],
+  "land seconds": 14.6,
+  "arms": {
+   "forward": {
+    "people": 23,
+    "households": 6,
+    "sizes": [
+     2,
+     3,
+     4,
+     4,
+     4,
+     6
+    ],
+    "stages": {
+     "adult": 13,
+     "elder": 7,
+     "infant": 2,
+     "youth": 1
+    },
+    "elders": 7,
+    "tree": 31,
+    "dead": 2,
+    "grown with a sibling in another village": 0.0,
+    "most children to one mother": 5,
+    "origins": 1,
+    "foundings": null,
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 7,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 6
+    },
+    "gate warn": 15,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 68.34
+   },
+   "backward": {
+    "people": 21,
+    "households": 6,
+    "sizes": [
+     2,
+     2,
+     3,
+     3,
+     5,
+     6
+    ],
+    "stages": {
+     "adult": 12,
+     "youth": 2,
+     "child": 4,
+     "infant": 3
+    },
+    "elders": 0,
+    "tree": 51,
+    "dead": 30,
+    "grown with a sibling in another village": 0.786,
+    "most children to one mother": 7,
+    "origins": 8,
+    "foundings": {
+     "Marford": -35,
+     "Marworth": -72,
+     "Meadworth": -58
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 4,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 3
+    },
+    "gate warn": 18,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 68.57
+   },
+   "test_conditions": {
+    "people": 18,
+    "households": 6,
+    "sizes": [
+     1,
+     1,
+     2,
+     4,
+     4,
+     6
+    ],
+    "stages": {
+     "adult": 15,
+     "child": 1,
+     "infant": 2
+    },
+    "elders": 0,
+    "tree": 48,
+    "dead": 30,
+    "grown with a sibling in another village": 0.6,
+    "most children to one mother": 6,
+    "origins": 7,
+    "foundings": {
+     "Marford": -75,
+     "Marworth": -60,
+     "Meadworth": -39
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 4,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 3
+    },
+    "gate warn": 18,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 63.42
+   },
+   "old_society": {
+    "people": 20,
+    "households": 6,
+    "sizes": [
+     1,
+     2,
+     2,
+     4,
+     4,
+     7
+    ],
+    "stages": {
+     "adult": 12,
+     "youth": 2,
+     "child": 2,
+     "elder": 2,
+     "infant": 2
+    },
+    "elders": 2,
+    "tree": 78,
+    "dead": 58,
+    "grown with a sibling in another village": 0.312,
+    "most children to one mother": 11,
+    "origins": 8,
+    "foundings": {
+     "Marford": -35,
+     "Marworth": -60,
+     "Meadworth": -79
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 4,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 3
+    },
+    "gate warn": 18,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 61.73
+   },
+   "large_households": {
+    "people": 27,
+    "households": 6,
+    "sizes": [
+     2,
+     2,
+     4,
+     5,
+     6,
+     8
+    ],
+    "stages": {
+     "adult": 15,
+     "youth": 2,
+     "child": 8,
+     "infant": 2
+    },
+    "elders": 0,
+    "tree": 71,
+    "dead": 44,
+    "grown with a sibling in another village": 0.588,
+    "most children to one mother": 7,
+    "origins": 7,
+    "foundings": {
+     "Marford": -35,
+     "Marworth": -80,
+     "Meadworth": -58
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 6,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 5
+    },
+    "gate warn": 16,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 58.69
+   }
+  }
+ },
+ {
+  "world": "w11",
+  "name": "Sand and heath",
+  "seed": 2,
+  "land refused": [],
+  "land seconds": 12.8,
+  "arms": {
+   "forward": {
+    "people": 29,
+    "households": 7,
+    "sizes": [
+     2,
+     3,
+     3,
+     4,
+     5,
+     5,
+     7
+    ],
+    "stages": {
+     "adult": 19,
+     "elder": 4,
+     "child": 3,
+     "infant": 2,
+     "youth": 1
+    },
+    "elders": 4,
+    "tree": 42,
+    "dead": 1,
+    "grown with a sibling in another village": 0.0,
+    "most children to one mother": 4,
+    "origins": 1,
+    "foundings": null,
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 8,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 7
+    },
+    "gate warn": 17,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Fletchers: no one capable of making wicker traps in the house or within a day, for setting wicke",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Kemps: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker ",
+     "M6: the Sayers: no one capable of making wicker traps in the house or within a day, for setting wicker t"
+    ],
+    "seconds": 52.4
+   },
+   "backward": {
+    "people": 34,
+    "households": 7,
+    "sizes": [
+     3,
+     4,
+     4,
+     4,
+     5,
+     7,
+     7
+    ],
+    "stages": {
+     "adult": 24,
+     "youth": 6,
+     "elder": 2,
+     "child": 1,
+     "infant": 1
+    },
+    "elders": 2,
+    "tree": 96,
+    "dead": 62,
+    "grown with a sibling in another village": 0.25,
+    "most children to one mother": 7,
+    "origins": 11,
+    "foundings": {
+     "Brookford": -72,
+     "Leaton": -38,
+     "Meadham": -75
+    },
+    "economy failing": [
+     "food over the run",
+     "region food",
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 6,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 5
+    },
+    "gate warn": 19,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Fletchers: no one capable of making wicker traps in the house or within a day, for setting wicke",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker ",
+     "M6: the Sayers: no one capable of making wicker traps in the house or within a day, for setting wicker t"
+    ],
+    "seconds": 52.45
+   },
+   "test_conditions": {
+    "people": 26,
+    "households": 7,
+    "sizes": [
+     1,
+     1,
+     2,
+     4,
+     4,
+     7,
+     7
+    ],
+    "stages": {
+     "elder": 6,
+     "adult": 13,
+     "youth": 7
+    },
+    "elders": 6,
+    "tree": 77,
+    "dead": 51,
+    "grown with a sibling in another village": 0.462,
+    "most children to one mother": 10,
+    "origins": 7,
+    "foundings": {
+     "Brookford": -72,
+     "Leaton": -36,
+     "Meadham": -75
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 4,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 3
+    },
+    "gate warn": 21,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker "
+    ],
+    "seconds": 49.78
+   },
+   "old_society": {
+    "people": 28,
+    "households": 7,
+    "sizes": [
+     1,
+     2,
+     2,
+     4,
+     4,
+     7,
+     8
+    ],
+    "stages": {
+     "elder": 8,
+     "adult": 13,
+     "youth": 5,
+     "child": 1,
+     "infant": 1
+    },
+    "elders": 8,
+    "tree": 72,
+    "dead": 44,
+    "grown with a sibling in another village": 0.269,
+    "most children to one mother": 5,
+    "origins": 9,
+    "foundings": {
+     "Brookford": -80,
+     "Leaton": -38,
+     "Meadham": -62
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 6,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 5
+    },
+    "gate warn": 19,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker ",
+     "M6: the Sayers: no one capable of making wicker traps in the house or within a day, for setting wicker t"
+    ],
+    "seconds": 50.3
+   },
+   "large_households": {
+    "people": 50,
+    "households": 7,
+    "sizes": [
+     4,
+     6,
+     7,
+     7,
+     8,
+     9,
+     9
+    ],
+    "stages": {
+     "adult": 24,
+     "youth": 13,
+     "child": 10,
+     "elder": 2,
+     "infant": 1
+    },
+    "elders": 2,
+    "tree": 113,
+    "dead": 63,
+    "grown with a sibling in another village": 0.308,
+    "most children to one mother": 9,
+    "origins": 10,
+    "foundings": {
+     "Brookford": -72,
+     "Leaton": -38,
+     "Meadham": -75
+    },
+    "economy failing": [
+     "food over the run",
+     "region food",
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 6,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 5
+    },
+    "gate warn": 19,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker ",
+     "M6: the Sayers: no one capable of making wicker traps in the house or within a day, for setting wicker t"
+    ],
+    "seconds": 53.79
+   }
+  }
+ },
+ {
+  "world": "w12",
+  "name": "Lake country",
+  "seed": 1,
+  "land refused": [],
+  "land seconds": 13.2,
+  "arms": {
+   "forward": {
+    "people": 23,
+    "households": 6,
+    "sizes": [
+     2,
+     3,
+     4,
+     4,
+     4,
+     6
+    ],
+    "stages": {
+     "adult": 13,
+     "elder": 7,
+     "infant": 2,
+     "youth": 1
+    },
+    "elders": 7,
+    "tree": 31,
+    "dead": 2,
+    "grown with a sibling in another village": 0.0,
+    "most children to one mother": 5,
+    "origins": 1,
+    "foundings": null,
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 7,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 6
+    },
+    "gate warn": 11,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 60.98
+   },
+   "backward": {
+    "people": 21,
+    "households": 6,
+    "sizes": [
+     2,
+     2,
+     3,
+     3,
+     5,
+     6
+    ],
+    "stages": {
+     "adult": 12,
+     "youth": 2,
+     "child": 4,
+     "infant": 3
+    },
+    "elders": 0,
+    "tree": 59,
+    "dead": 38,
+    "grown with a sibling in another village": 0.643,
+    "most children to one mother": 7,
+    "origins": 7,
+    "foundings": {
+     "Marford": -35,
+     "Marworth": -72,
+     "Meadworth": -58
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 7,
+    "gate refuse by check": {
+     "P5": 2,
+     "P21": 1,
+     "M6": 4
+    },
+    "gate warn": 13,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P5: Payn: 21 seeded lines, over the cap of 20",
+     "P5: William: 21 seeded lines, over the cap of 20",
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 57.14
+   },
+   "test_conditions": {
+    "people": 18,
+    "households": 6,
+    "sizes": [
+     1,
+     1,
+     2,
+     4,
+     4,
+     6
+    ],
+    "stages": {
+     "adult": 15,
+     "child": 1,
+     "infant": 2
+    },
+    "elders": 0,
+    "tree": 53,
+    "dead": 35,
+    "grown with a sibling in another village": 0.6,
+    "most children to one mother": 6,
+    "origins": 8,
+    "foundings": {
+     "Marford": -75,
+     "Marworth": -60,
+     "Meadworth": -39
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 6,
+    "gate refuse by check": {
+     "P5": 1,
+     "P21": 1,
+     "M6": 4
+    },
+    "gate warn": 13,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P5: William: 21 seeded lines, over the cap of 20",
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Woods: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 57.71
+   },
+   "old_society": {
+    "people": 20,
+    "households": 6,
+    "sizes": [
+     1,
+     2,
+     2,
+     4,
+     4,
+     7
+    ],
+    "stages": {
+     "adult": 12,
+     "youth": 2,
+     "child": 2,
+     "elder": 2,
+     "infant": 2
+    },
+    "elders": 2,
+    "tree": 70,
+    "dead": 50,
+    "grown with a sibling in another village": 0.375,
+    "most children to one mother": 11,
+    "origins": 9,
+    "foundings": {
+     "Marford": -35,
+     "Marworth": -60,
+     "Meadworth": -79
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 6,
+    "gate refuse by check": {
+     "P5": 1,
+     "P21": 1,
+     "M6": 4
+    },
+    "gate warn": 13,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P5: Payn: 21 seeded lines, over the cap of 20",
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 58.52
+   },
+   "large_households": {
+    "people": 27,
+    "households": 6,
+    "sizes": [
+     2,
+     2,
+     4,
+     5,
+     6,
+     8
+    ],
+    "stages": {
+     "adult": 15,
+     "youth": 2,
+     "child": 8,
+     "infant": 2
+    },
+    "elders": 0,
+    "tree": 71,
+    "dead": 44,
+    "grown with a sibling in another village": 0.412,
+    "most children to one mother": 7,
+    "origins": 7,
+    "foundings": {
+     "Marford": -35,
+     "Marworth": -80,
+     "Meadworth": -58
+    },
+    "economy failing": [
+     "region food",
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 7,
+    "gate refuse by check": {
+     "P5": 1,
+     "P21": 1,
+     "M6": 5
+    },
+    "gate warn": 12,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P5: Payn: 21 seeded lines, over the cap of 20",
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Bells: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Gales: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Moors: no one capable of making wicker traps in the house or within a day, for setting wicker tr"
+    ],
+    "seconds": 61.42
+   }
+  }
+ },
+ {
+  "world": "w12",
+  "name": "Lake country",
+  "seed": 2,
+  "land refused": [],
+  "land seconds": 10.1,
+  "arms": {
+   "forward": {
+    "people": 29,
+    "households": 7,
+    "sizes": [
+     2,
+     3,
+     3,
+     4,
+     5,
+     5,
+     7
+    ],
+    "stages": {
+     "adult": 18,
+     "elder": 5,
+     "child": 4,
+     "youth": 1,
+     "infant": 1
+    },
+    "elders": 5,
+    "tree": 42,
+    "dead": 1,
+    "grown with a sibling in another village": 0.0,
+    "most children to one mother": 4,
+    "origins": 1,
+    "foundings": null,
+    "economy failing": [
+     "food over the run",
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 8,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 7
+    },
+    "gate warn": 14,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Fletchers: no one capable of making wicker traps in the house or within a day, for setting wicke",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Kemps: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker ",
+     "M6: the Sayers: no one capable of making wicker traps in the house or within a day, for setting wicker t"
+    ],
+    "seconds": 39.54
+   },
+   "backward": {
+    "people": 34,
+    "households": 7,
+    "sizes": [
+     3,
+     4,
+     4,
+     4,
+     5,
+     7,
+     7
+    ],
+    "stages": {
+     "adult": 24,
+     "youth": 6,
+     "elder": 2,
+     "child": 1,
+     "infant": 1
+    },
+    "elders": 2,
+    "tree": 106,
+    "dead": 72,
+    "grown with a sibling in another village": 0.344,
+    "most children to one mother": 9,
+    "origins": 10,
+    "foundings": {
+     "Brookford": -72,
+     "Haywick": -80,
+     "Meadham": -42
+    },
+    "economy failing": [
+     "food over the run",
+     "region food",
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 6,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 5
+    },
+    "gate warn": 16,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Fletchers: no one capable of making wicker traps in the house or within a day, for setting wicke",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker ",
+     "M6: the Sayers: no one capable of making wicker traps in the house or within a day, for setting wicker t"
+    ],
+    "seconds": 41.78
+   },
+   "test_conditions": {
+    "people": 26,
+    "households": 7,
+    "sizes": [
+     1,
+     1,
+     2,
+     4,
+     4,
+     7,
+     7
+    ],
+    "stages": {
+     "elder": 6,
+     "adult": 13,
+     "youth": 7
+    },
+    "elders": 6,
+    "tree": 68,
+    "dead": 42,
+    "grown with a sibling in another village": 0.231,
+    "most children to one mother": 7,
+    "origins": 8,
+    "foundings": {
+     "Brookford": -72,
+     "Haywick": -80,
+     "Meadham": -22
+    },
+    "economy failing": [
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 5,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 4
+    },
+    "gate warn": 17,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Fletchers: no one capable of making wicker traps in the house or within a day, for setting wicke",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker "
+    ],
+    "seconds": 42.34
+   },
+   "old_society": {
+    "people": 28,
+    "households": 7,
+    "sizes": [
+     1,
+     2,
+     2,
+     4,
+     4,
+     7,
+     8
+    ],
+    "stages": {
+     "elder": 8,
+     "adult": 13,
+     "youth": 5,
+     "child": 1,
+     "infant": 1
+    },
+    "elders": 8,
+    "tree": 64,
+    "dead": 36,
+    "grown with a sibling in another village": 0.346,
+    "most children to one mother": 6,
+    "origins": 9,
+    "foundings": {
+     "Brookford": -80,
+     "Haywick": -53,
+     "Meadham": -42
+    },
+    "economy failing": [
+     "food over the run",
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 6,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 5
+    },
+    "gate warn": 22,
+    "carried crafts warned": 6,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker ",
+     "M6: the Sayers: no one capable of making wicker traps in the house or within a day, for setting wicker t"
+    ],
+    "seconds": 45.17
+   },
+   "large_households": {
+    "people": 50,
+    "households": 7,
+    "sizes": [
+     4,
+     6,
+     7,
+     7,
+     8,
+     9,
+     9
+    ],
+    "stages": {
+     "adult": 24,
+     "youth": 13,
+     "child": 10,
+     "elder": 2,
+     "infant": 1
+    },
+    "elders": 2,
+    "tree": 105,
+    "dead": 55,
+    "grown with a sibling in another village": 0.333,
+    "most children to one mother": 7,
+    "origins": 10,
+    "foundings": {
+     "Brookford": -72,
+     "Haywick": -80,
+     "Meadham": -42
+    },
+    "economy failing": [
+     "food over the run",
+     "region food",
+     "succession"
+    ],
+    "fill refused": [],
+    "gate refuse": 7,
+    "gate refuse by check": {
+     "P21": 1,
+     "M6": 6
+    },
+    "gate warn": 15,
+    "carried crafts warned": 0,
+    "refusals": [
+     "P21: the world has no beliefs view: the old turn prompt is reachable",
+     "M6: the Haywards: no one capable of making wicker traps in the house or within a day, for setting wicker",
+     "M6: the Holts: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Kemps: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Lowes: no one capable of making wicker traps in the house or within a day, for setting wicker tr",
+     "M6: the Marshes: no one capable of making wicker traps in the house or within a day, for setting wicker ",
+     "M6: the Sayers: no one capable of making wicker traps in the house or within a day, for setting wicker t"
+    ],
+    "seconds": 43.65
+   }
+  }
+ }
+]

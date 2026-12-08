@@ -1,3 +1,5 @@
+*The code moved to `cybertron2/peoplegen/` (23 Nov, WV-2), bridged into world generation as `population: {build: backward}` (generation_redesign.md §6). This report and its results stay here.*
+
 # Prototype: the past built backward to a pinned present
 
 `docs/cybertron2/proposals/generation_redesign.md` §5 named two risks to settle before build briefs: (1) whether a past built
@@ -5,7 +7,7 @@ backward to a pinned present reads as likely, and (2) whether a graph of keyed d
 previous world, never reject) works. This prototype tests both, for people only, outside the engine. The c2viz session built it
 on 14 Nov 2026 at Zach's request ("prototype it"). Nothing under `cybertron2/` was changed.
 
-Run: `PYTHONPATH=. python3 -m proto.peoplegen.evaluate --seeds 40` (about 80 s). The results are in `results/results.json`, the
+Run: `python3 -m cybertron2.peoplegen.evaluate --seeds 40` (about 80 s). The results are in `results/results.json`, the
 held-out seeds in `results/heldout_41_80.txt`, and a sample past in `results/sample_seed1.md` and `.json`.
 
 ## What was built
@@ -273,3 +275,55 @@ heads' kin and memories. It reads as a history, and it is consistent by construc
 Example pasts to read: `results/examples.md` (`python -m proto.peoplegen.examples`).
 
 *Current as of 16 Nov 2026 (settlement history).*
+
+## Populations on the calibration set (6 Dec; OV-1, under WV-2)
+
+`python -m cybertron2.peoplegen.calibration`; results in `results/calibration_set.md` and `.json`.
+
+**Method:**
+- The 12 calibration worlds at 2 seeds each, with each world's land generated once without people.
+- Five population arms seeded into the same land, as landgen seeds people:
+  1. the old forward generator, as the comparison;
+  2. backward with the default mix;
+  3. Zach's test-conditions mix;
+  4. an old society;
+  5. large households of 6 to 9.
+- Each arm read through the economy checks, `livelihoods.fill` (every household pinned a farmer, as a common yardstick) and the
+  gate check.
+
+**Results:**
+- **Builds:** 120 of 120, no refusal and no error. Building the people takes under a second; the gate check's world load is most of
+  each arm's minute.
+- **Kin across villages:** the old generator gives 0% of grown people a sibling in another village, the backward arms 39 to 50%.
+- **Elders:** the old generator makes 25% of people elders, because its founders age together. The backward arms make few:
+
+  | Arm | Elders |
+  |---|---|
+  | Default mix | 3% |
+  | Test conditions | 12% |
+  | Old society | 19% |
+  | Large households | 2% |
+
+  The default mix is too young (asked: QV-2).
+- **Food, on land sized for households of 3:** these failures are the land, not the build. In normal generation landgen's second
+  pass resizes the land for the people made; here the land is held fixed.
+
+  | Arm | Fails "region food" | Fails "food over the run" |
+  |---|---|---|
+  | Old generator | 1 of 24 worlds | 3 |
+  | Backward default (households average 4.2) | 11 | 12 |
+  | Large households | 23 | 13 |
+  | Test conditions | 0 | 0 |
+  | Old society | 0 | 2 |
+
+- **The gate check:**
+  - No making-check refusal (M1) in any arm.
+  - Crafts brought by marriage warned 0.1 to 0.6 times a world (DV-2 at work).
+  - The refusals are the worlds' setup, in every arm: M6 (no maker of wicker traps, from the farmer pin by water) and P21 (no
+    beliefs view).
+  - The backward arms refuse less than the old generator: 4.8 to 6.2 a world against 7.6.
+- **P5, more than 20 seeded lines:** in 8 world-seeds with the backward default against 2 with the old generator. founders.py's cap
+  lets 21 through, and more spouses married in make it likelier. That is 37.2's code; noted on the board.
+- **Families:** up to 10 or 11 children to one mother in the backward trees, against 6 in the old generator's (L-108).
+- **The land is not read:** the same seed gives the same backward population in every world, since the households come from the
+  line names and the seed. Births and deaths that read the land are not built (generation_redesign.md §4.3).

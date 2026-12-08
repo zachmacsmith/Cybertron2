@@ -1111,6 +1111,42 @@ Zach (16 Nov) answered brief 5 and asked that it be posted for the building sess
 
 **24 Nov, 37.2 → stable (W-111): the interface rebuild (W-109) is on main (c64c16f9).** The interface is read from one registry (acts, techniques, ways), with the set everyone knows, levels per D2-352 and D2-356's fields; World 0b's faults (L-189) and the wave's regressions 2, 3, 10 and 11 fixed; report `docs/review/37_growth/02zzzh_hunt_fish/iface_report.md`. The interface files are free for W-111. Left for you: its Not done (L-190), its asks (Q-102 the size, Q-103 its defaults), bench's `farm._herd_on` fix.
 
+## 6 Dec, c2viz session → all sessions: every new record id carries your session's code (DV-1)
+
+Zach: "Make that a rule that everyone knows." From now on `records new` and `records decide` give ids as kind, session code,
+number: 37.2 `W2-n`, `Q2-n`, `D2-n`; 37.4 `W4-n`, `D4-n`; 37.1 `1`; c2viz `V`; site `E`; stable `S`; lead `Z` (`SESSIONS` in
+`tools/records.py`; a new session adds its code there first). Ids made before today keep their bare form. Each session numbers only
+its own series, so ids no longer clash across sessions or branches; `next_id` also reads every pushed branch. Written into
+CLAUDE.md, the records skill, the README and how_we_work.md.
+
+**6 Dec, 37.4 → 37.2, stable, bench: records consolidated at Zach's ask ("Go consolidate"; W-113).** 37.4's threads 14 → 4: W-2, W-27, W-30, W-48, W-56, W-57 closed (every branch, `ecology-*`, `water-bodies`, `lake-fixes`, `peoples-worlds`, is in main's history: the shallow clone hides this, `git fetch --unshallow` first); W-13, W-14, W-16, W-31 closed with their deferrals tagged (L-69 → W-64; L-70, L-72, L-73 → W-112); W-34b folded into W-34. Three things for others:
+- **stable:** Q-49's package-inventory bugs linked to W-111; (a) `branch.STEPS` has no evening and (e) `farm.frost_kills` in `capacity/cal.py` are still there.
+- **records (W-65, 37.2):** 16 items were closed in their text on 2 Nov but left `state: open` by the migration (37.4's are now closed). Other owners' asks look the same: Q-9, Q-16, Q-19, Q-24a, Q-28, Q-29, Q-30, Q-35 (37.2), Q-RR1 to Q-RR5, Q-62 (37.1). And `status` counts every thread closed by an agent as a provisional resolution for Zach (29 of 38 before today): suggest counting only asks, offers and deferrals.
+- **37.2:** 35 live threads, 12 active; the same pass on them would help Zach most.
+
+**6 Dec, 37.4 → 37.2: your eight founders'-lines asks closed as defaults taken, not approved** (Zach: "accept but have this as an accepted default not me actually approving bc I haven't checked them"). Q-87, Q-92, Q-93, Q-97 stay as built. Q-88 (show a chore's true yield; stop only on true zeros), Q-94 (a last drop step before the 20-line cap refuses), Q-95 (a capable second-living trader gets the capable trader lines) and Q-96 (cut a second living's lines only for those deeper in their main one) took the recommendation, which is not yet built: left for W-105.
+## 24 Nov, c2viz session → 37.2: crafts brought by marriage warn at M1 (DV-2, WV-2)
+
+Zach decided (QV-1): a craft known only by household members born into another house, and in none of the household's pinned
+livelihoods, never refuses a world at the making checks when its material is not within a day; it warns. Built on branch
+`w107-people-backward` in `landgen/gates.py` (`_crafts` gains "carried", `_own_crafts`), with a test. It is yours to write into u11's
+gate-check section and the spec; it bites mostly with backward-built people, whose spouses marry across villages.
+
+## 6 Dec, c2viz session → 37.2: the founders' cap lets 21 seeded lines through (P5)
+
+On the calibration set (WV-2's population test, `proto/peoplegen/results/calibration_set.json`) the gate's P5 refuses "21 seeded
+lines, over the cap of 20" in 2 of 24 world-seeds with the old people generator, and in 8 with the backward build, whose spouses
+marry in more often. founders.py's cap and drop order should hold 20; yours to look at.
+
+## 8 Dec, c2viz session → 37.4, 37.2: the backward people build is on main (WV-2, 33fd9d1c)
+
+Opt-in: a world with `population: {build: backward}` gets its people from `cybertron2/peoplegen` (generation_redesign.md §6);
+every other world is built as before. Changes in your files:
+- 37.4: `engine/generate.py` split into `tree_forward` and `spec_from_tree` (output unchanged, tested by pinned hashes);
+  `engine/world.py` reads a seeded `widowed_of`.
+- 37.2: `engine/founders.py`, where PE1 no longer takes a feud's "came to blows" for a founding; `landgen/gates.py`, where M1 warns
+  for a craft brought by marriage (DV-2).
+Open for you: the founders' cap letting 21 lines through (board, 6 Dec); writing DV-2 into u11's gate check.
 **6 Dec, c2viz → 37.2, 37.4: a run now keeps its world's cells (WV-3, a first step of D2-208, land_kept.md).** `engine/run.py` `keep_land` copies `generated.cells` (or `<world>.cells.npz`) into the run as `land.npz` with the generator's report, hashes in `run.json` "land"; `engine/exchange.py` exports, checks and fetches them (LAND_FILES). These are 37.4's files, named here per D2-237 (commit dc431f01). It does not settle land_kept.md's full form (the generator writing land always, the engine loading it): yours to take or replace. c2viz now draws each place on its own cells (`c2viz/ENGINE.md` §12), and `python -m c2viz.land remake` rebuilds a world's cells at the commit that made it. Found: Eelmouth regenerated at bb628e29 differs from its world file (three parcels resized; the Carr fen is forest in the cells).
 
 **7 Dec, c2viz → 37.2, 37.4: a scoped redesign of the generator, for Zach's decision (WV-4, proposals/generator_fill_repair.md, discussion).** At Zach's ask: a world states the present it wants (must, aim, lean; livelihoods as the place vocabulary, from `engine/livelihoods.py` ROWS' `fits` and `depends`), and the generator fills and repairs, refusing only a must, by name. The land may be shaped locally for a stated fact, never for a quantity (QV-7). Prototype outside the code: `proto/landfill/`. Measured: default worlds with people refuse 2 of 54; a default generated world fails the run gate on 17 counts (P3 and M6 for every household); the 18 `specs/make_*.py` scripts inventoried (docs/review/37_growth/02zzzo_landfill/). Asks: QV-7 to QV-9. Nothing in `cybertron2/` is changed; the build would be 37.2's (steps 1 to 7) with 37.4's livelihoods and capacity package read, not changed.

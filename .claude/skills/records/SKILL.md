@@ -7,14 +7,19 @@ description: Record and query cybertron2's design records (threads, asks, offers
 
 Every record is a node. Small nodes are **items**, one file each in `docs/cybertron2/items/`:
 
-| Prefix | Kind | Example |
+| Kind letter | Kind | Example |
 |---|---|---|
-| W | thread (work) | W-65 |
-| Q | ask | Q-63 |
-| O | offer or promise | O-1 |
-| L | deferred | L-129 |
-| C | conflict | C-11 |
-| D2, D4, D1, H | decision | D2-239 |
+| W | thread (work) | W2-4 |
+| Q | ask | Q4-12 |
+| O | offer or promise | OV-1 |
+| L | deferred | L2-30 |
+| C | conflict | C4-2 |
+| D (H, Zach's own) | decision | D2-239 |
+
+**Every new id carries the code of the session that made it (DV-1):** kind letter, session code, number (`W2-4` is 37.2's fourth
+thread). Codes: 37.1 `1`, 37.2 `2`, 37.4 `4`, c2viz `V`, site `E`, stable `S`, lead `Z` (`SESSIONS` in `tools/records.py`). Each
+session numbers only its own series, so ids never clash across sessions or branches. Ids made before 6 Dec keep their bare form
+(`W-107`, `Q-63`). A new session gets a code in `SESSIONS` before it records anything; `records whoami` refuses a session without one.
 
 Large nodes are **documents**: spec files, proposals and session notes, where they already are.
 
