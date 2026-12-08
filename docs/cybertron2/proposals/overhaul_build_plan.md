@@ -1,6 +1,6 @@
 # Proposal: the overhaul's build plan
 
-**Status:** discussion. **Owner:** arch (W-112), thread WA-7, branch `claude/overhaul-build-plan`.
+**Status:** partly accepted: DA-8 (phase 0 started; cutting code a stated aim). **Owner:** arch (W-112), thread WA-7, branch `claude/overhaul-build-plan`.
 **Rests on:** DA-1 to DA-7, DR-1, D2-354, D2-355, DV-4. Replaces the order in docs/review/41_architecture/estimate.md (24 Nov), which
 predates the revised architecture (target.md §15, §16) and DR-1.
 
@@ -36,6 +36,15 @@ These are decided; the plan only applies them.
   behind a switched-off pack (DA-4), its row names the pull request that removes the old path, and when.
 - **Acceptance is written before the build** and not loosened to pass. A failed check is evidence: its cause is recorded before
   any fix (DV-4).
+
+## Cutting code (DA-8)
+
+Cutting code is an aim of every phase, measured as a result, never a target in lines.
+- **Each step states what it deletes,** and the lines removed are reported when it merges. Under DR-1 a redesign removes the
+  path it replaces.
+- **A deletion step, once the standard worlds are chosen (Q-101):** coverage over those worlds, with the act tour (0.1b), lists
+  the code nothing reaches. Zach chooses what goes.
+- **A counter of unreached lines that may only fall,** added to 0.5's counters once that list exists.
 
 ## Phase 0: the safety net
 
@@ -166,9 +175,13 @@ data.py, night.py, world.py, branch.py, and the legacy paths. Owners: 37.4 (kern
 
 ## History
 
+- 8 Dec 2026: accepted in part: DA-8 (The overhaul's build starts with phase 0 of the build plan (the safety net: refe).
 - **8 Dec 2026:** written at Zach's ask: "Can you turn the design into an actual build plan on its own branch". Built from
   target.md §15, §16, §21, contracts.md §2 to §9, estimate.md, and DR-1, merged from main the same day. One strict replay and one
   rewind were run to check what phase 0 rests on.
+- **8 Dec 2026: partly accepted, DA-8.** Zach: "yes do this. Please start the build" (answering OA-5, cutting code as an
+  aim, and whether to start phase 0). Phase 0's choices were not answered; defaults taken: the reference keeps a hash per step,
+  the prompts and the final checkpoint; the counters report and do not fail; branch protection is Zach's to set in GitHub.
 - **8 Dec 2026, revised after checking its own claims:**
   - **Coverage measured:** bot runs reach 36% of the acts, so step 0.1b (an act tour) was added.
   - **The old prompt is the default:** only 2 of 178 worlds set the core prompt. So phase 1's removal of it is tied to Q-101 and
