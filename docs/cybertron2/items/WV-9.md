@@ -7,8 +7,10 @@ state: queued
 created: "2026-12-08"
 seq: 147
 parent: ["WV-8"]
+next: "Sweep running (108 worlds: 18 configurations x seeds 11-16); then the gap note docs/review/37_growth/02zzzq_pipeline/sweep_gaps.md"
 notes: started
 started: 8 Dec
+status: active
 table: in_progress
 touched: 8 Dec
 ---
