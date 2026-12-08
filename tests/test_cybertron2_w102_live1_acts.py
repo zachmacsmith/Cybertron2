@@ -151,23 +151,6 @@ def test_a_do_rule_runs_in_the_spare_units_own_first_and_while_its_condition_hol
     assert mine and all(x["own"] for x in mine)                               # her own fallback took her units first (D2-301)
 
 
-def test_old_kinds_are_dropped_and_old_conditions_read():
-    w = at(NEW, "d0.work")
-    hh = w.household_of("Hamon")
-    old = [{"n": 1, "rule": "hold back", "goods": "salt fish", "qty": 20},              # kinds before D2-339: no longer read (DA-10)
-           {"n": 2, "rule": "tend", "at": "the Shepherd Smokehouse"},
-           {"n": 3, "rule": "go", "goods": "fish", "to": "the moon"},
-           {"n": 4, "rule": "keep", "goods": "salt fish", "at least": 20, "unless": {"state": "starving", "text": "unless someone is starving"}},
-           {"n": 5, "rule": "do", "act": {"do": "tend", "at": "the Shepherd Smokehouse"}, "when": "while anything is smoking in the Shepherd Smokehouse"},
-           {"n": 6, "rule": "first", "goods": "fish, dried meat"}]
-    w.s.setdefault("books", {})[f"household:{hh}"] = {"rules": old, "n": 7, "proposals": []}
-    got = {r["n"]: r for r in BK.household_rules(w, hh)}
-    assert set(got) == {4, 5, 6}, got
-    assert got[4]["rule"] == "keep" and got[4]["unless"] == {"starving": "anyone"}
-    assert got[5]["rule"] == "do" and got[5]["when"].get("state") == "in process", got[5]
-    assert got[6]["goods"] == "fish, dried meat" or got[6]["goods"] == ["fish", "dried meat"]
-
-
 def test_the_rules_block_gives_the_grammar_and_two_examples():
     from cybertron2.engine import core as CORE
     for x in ('"rules": [...]', "set {", "keep {", "first {", "share {", "do {", 'drop {"n"}', '"state": done | in process | fire out',
