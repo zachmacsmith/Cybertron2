@@ -7,9 +7,9 @@ from __future__ import annotations
 import copy
 import math
 
-from cybertron2.engine import buildings as BL, forests as FO, agreements as AG, farm as FM, knowledge as KN, modifiers as MOD, perceive as PC, verbs as V
+from cybertron2.engine import buildings as BL, forests as FO, agreements as AG, farm as FM, knowledge as KN, perceive as PC, verbs as V
 from cybertron2.engine import packs as PK
-from cybertron2.engine.data import BLUEPRINTS, FITTINGS, FUSE, HERDS, ITEMS, MODIFIERS, MONUMENTS, ROOMS, SPACE, TECHNIQUES, TIERS
+from cybertron2.engine.data import BLUEPRINTS, FITTINGS, FUSE, HERDS, ITEMS, MODIFIERS, MONUMENTS, ROOMS, TECHNIQUES, TIERS
 from cybertron2.engine.here import CONDITION, STAGES, show
 from cybertron2.engine.world import show_fine
 
@@ -115,13 +115,11 @@ def schema_for(here, mind) -> dict:
         s["properties"]["overwork"] = {"type": "integer", "enum": list(range(over + 1))}
     if here.setting("evening"):
         a["when"] = {"type": "string", "enum": ["morning", "nightfall"]}
-    from cybertron2.engine import core as CORE
-    if CORE.on(here):                                                          # u9 §1.3: "do" free (a craft or an act, the shapes
-        for k in ("do", "what"):                                               # resolve it); on trouble in the alphabet's order; rule
-            a[k].pop("enum", None)                                             # a free act; look_up back in the reply (W-109)
-        s["properties"]["look_up"]["items"].pop("enum", None)
-        a["on trouble"]["enum"] = sorted(a["on trouble"]["enum"])
-        s["properties"]["fallback"] = copy.deepcopy(s["properties"]["actions"])
+    for k in ("do", "what"):                                                   # u9 §1.3: "do" free (a craft or an act, the shapes
+        a[k].pop("enum", None)                                                 # resolve it); on trouble in the alphabet's order; rule
+    s["properties"]["look_up"]["items"].pop("enum", None)                      # a free act; look_up back in the reply (W-109)
+    a["on trouble"]["enum"] = sorted(a["on trouble"]["enum"])
+    s["properties"]["fallback"] = copy.deepcopy(s["properties"]["actions"])
     _drop_empty_enums(s)                                                       # one who knows nobody: the name is free text
     return s
 
@@ -199,84 +197,9 @@ def craft_bits(tech) -> list:
     return bits
 
 
-def _verb_extra(here, v, args, doc):
-    """What a world's settings add to a verb's line: naming things by their tags (D4-68), setting off in the morning (D4-67)."""
-    if v == "name" and here.setting("tags"):
-        args = args[:-1] + ', or "thing": a tag (H2, T5) and "as": the name you give it}'
-        doc += ("; or give a group of beasts or a thing a name of your own: you, everyone here and your household will know it by "
-                "that name, and can use it in place of the tag")
-    if v == "travel" and here.setting("evening"):
-        args = args[:-1] + ', "when"?: morning | nightfall}'
-        doc = ("leave at nightfall (the default: you work the day, sleep out on the road, and arrive the next day at midday with half "
-               "your units) or in the morning (\"when\": \"morning\", as your first act: you walk all day and arrive by nightfall, "
-               "with no night out on a one-day road). On the road you decide nothing unless something happens (trouble, a meeting, a "
-               "find); what you choose here is what you do if the road gives trouble, and whether you stop for others you meet (pass "
-               "by: you go on without a word)")
-    return args, doc
-
-
 def evening(w) -> bool:
     """The day with an evening at the hearth (D4-65 to D4-67): a world turns it on with `evening: true`."""
     return bool((w.spec or {}).get("evening"))
-
-
-def verb_lines(here, mind) -> str:
-    out = []
-    for v, d in V.VERB.items():
-        if not V.verb_here(here, v) or any(f.get("retired") for f in d.get("iface") or []):   # a retired face (the old rule act's
-            continue                                                           # kinds: the rules block's grammar instead, W-109)
-        crafts = [_craft_note(t) for t in TECHNIQUES if TECHNIQUES[t]["verb"] == v and KN.level(mind, t) is not None]
-        if "{crafts}" in d["doc"] and not crafts:
-            continue
-        n = V.verb_units(here.p, v)
-        cost = ("the units you choose" if V.VERB[v]["cost"] == "units" else "the craft's units") if n is None else \
-            ("free" if n == 0 else f"{n} unit{'s' if n > 1 else ''}")
-        args, doc = d["args"], d["doc"]
-        args, doc = _verb_extra(here, v, args, doc)
-        if v == "build":                                                       # rooms apart from fittings (D4-94)
-            known = [t for t in TECHNIQUES if TECHNIQUES[t]["verb"] == v and KN.level(mind, t) is not None]
-            fit = [_craft_note(t) for t in known if t in FITTINGS]
-            rest = [_craft_note(t) for t in known if t not in FITTINGS]
-            crafts = (["buildings and rooms: " + "; ".join(rest)] if rest else []) + \
-                     ([f"fittings, put inside a building you name in \"at\" (never on open ground; a camp takes only beds and a fire ring): "
-                       + "; ".join(fit)] if fit else [])
-        out.append(f"- {v} {args}".rstrip() + f": {doc.replace('{crafts}', '. '.join(crafts) if v == 'build' else '; '.join(crafts))}".rstrip(": ") + f" ({cost})")
-        mods = MOD.lines(mind, v, place=True) + [x for t in TECHNIQUES if TECHNIQUES[t]["verb"] == v for x in MOD.lines(mind, v, t)]
-        if mods:                                                               # the ways of doing it one knows (D2-93)
-            out.append("  ways: " + "; ".join(dict.fromkeys(mods)))
-        if v == "build":
-            out += _build_more(here, mind)
-    return "\n".join(out)
-
-
-def _build_more(here, mind) -> list:
-    """The rest of what building can do (02zh §9): rooms added, storeys, upgrades, words written with the build; and, for one's own
-    buildings here, what each addition would take, whether or not one has it."""
-    sp = SPACE["storeys"]
-    out = ["  also: a room added to a building here (\"at\": the building) costs a quarter less; an upper storey (stone only, "
-           f"\"storey\": 2 or 3) costs {sp[2]:g} or {sp[3]:g} times a room alone and takes no ground; "
-           "{\"what\": \"upgrade\", \"at\", \"to\": \"timber\" | \"stone\"} rebuilds it (the new structure's materials for its rooms, less "
-           "a quarter, and the work; it counts as damaged until done), or {\"what\": \"upgrade\", \"at\", \"how\"} builds it finer for the "
-           "difference; \"describe\": a sentence in your own words, written with the build; a new building takes its rooms' floor "
-           "from the ground (built ground 24 spaces a unit of size, scrub 16)"]
-    for bid in here.homes_here():
-        b = here.buildings()[bid]
-        if b.get("monument") or b["structure"] == "camp" or b.get("unfinished"):
-            continue
-        par = here.parcels()[b["parcel"]]
-        bits = []
-        for k in ROOMS:
-            c = BL.room_cost(k, b["structure"], added=True, how=BL.tier(b))
-            if c:
-                bits.append(f"an added {k} " + ", ".join(f"{show(q)} {i}" for i, q in c["materials"].items()) + f", {show(c['units'])} units")
-        order = SPACE["order"]
-        if b["structure"] in order[:-1]:
-            to = order[order.index(b["structure"]) + 1]
-            c = BL.upgrade_cost(b, to)
-            bits.append(f"upgrade to {to}: " + ", ".join(f"{show(q)} {i}" for i, q in c["materials"].items()) + f", {show(c['units'])} units")
-        out.append(f"  at {b['name']} ({b['structure']}; {BL.space_words(b, here.stock(bid))}; {par['name']}: "
-                   f"{max(0, BL.ground_free(b['parcel'], par, here.buildings()))} spaces of ground free): " + "; ".join(bits))
-    return out
 
 
 REPLY_LINES = """Reply with JSON:
@@ -300,40 +223,6 @@ REPLY_LINES = """Reply with JSON:
   "forget": [titles].
 - "open": [note titles] and "look_up": [crafts]: shown to you before the day's work, when you may change your plan.
 - "memory", "keep", "drop": only when asked for at the end of a stretch of days."""
-
-
-def _labour_lines(p) -> list:
-    """Labour's costs, as everyone knows them (labour.py; D4-103 phase 2): shown only where they are on."""
-    from cybertron2.engine.data import FITTINGS
-    lb = p.get("labour") or {}
-    out = []
-    bits = []
-    if float(lb.get("work_food", 0) or 0):
-        bits.append(f"each unit you work adds {lb['work_food']:g} to your night's food" + (f", a night on guard {lb['guard_food']:g}"
-                    if float(lb.get("guard_food", 0) or 0) else "") + "; eat less than your ration and your work's share and you go hungry")
-    if int(lb.get("over_units", 0) or 0):
-        bits.append(f"you may push on up to {lb['over_units']} units past your day's (\"overwork\"): each costs {lb['over_food']:g} "
-                    f"units' food and {lb['fatigue']} unit off the next day")
-    if float(lb.get("step", 0) or 0):
-        bits.append(f"walking tires: each step from one place to the next on your day's way, past the first "
-                    f"{int(lb.get('free_steps', 2))}, costs {lb['step']:g} of a unit, taken from a later day")
-    if bits:
-        out.append("- Work: " + "; ".join(bits) + ".")
-    if lb.get("wear"):
-        ws = []
-        for f, d in FITTINGS.items():
-            wr = d.get("wear")
-            if not wr:
-                continue
-            when = (f"after {wr['life']:g} " + ("grain" if wr.get("count") == "inputs" else "uses")) if wr.get("life") is not None \
-                else (f"after {wr['years']:g} year" + ("s" if wr["years"] != 1 else "") if wr["years"] >= 1
-                      else f"after {wr['years'] * 4:g} season" + ("s" if wr["years"] * 4 != 1 else ""))
-            ws.append(f"{d['label']} {when} ({wr['mend']} sets it right)")
-        if ws:
-            out.append("- Fittings wear and then work at half: " + "; ".join(ws) + ".")
-    if float(lb.get("fade_rate", 0) or 0):
-        out.append("- A craft left unpractised for a long while loses some of its edge, never all, and comes back quickly with practice.")
-    return out
 
 
 def _kin_lines(mind) -> list:
@@ -503,81 +392,9 @@ def _daystr(mind, d) -> str:
     return f"{c['season']} day {c['day']}"
 
 
-def weights_text() -> str:
-    from collections import Counter
-    from cybertron2.engine import packs as PK
-    live = {i: ITEMS[i] for i in PK.items()}
-    common = Counter(v.get("weight", 1) for v in live.values()).most_common(1)[0][0]
-    odd = [f"{i} {v.get('weight', 1):g}" for i, v in live.items() if v.get("weight", 1) != common]
-    return "weights: " + ", ".join(odd) + f", everything else {common:g}"
-
-
 def system_prompt(here, mind) -> str:
     from cybertron2.engine import core as CORE
-    if CORE.on(here):                                                          # the core prompt and the shapes (u9; D2-314, D2-331)
-        return CORE.system_prompt(here, mind)
-    a = mind.person
-    stage = {"youth": "a youth, not yet grown", "adult": "a grown adult", "elder": "an elder"}.get(a["stage"], a["stage"])
-    home = next((nid for nid, x in mind.places().items() if x["days"] == 0), here.node)
-    hn = mind.places()[home]["name"]
-    head = " You are its head." if mind.head == mind.name else (f" Its head is {mind.head}." if mind.head else "")
-    lines = [f"You are {mind.name}, {stage}, of {mind.household_name or 'no household'} in {hn}.{head}"
-             + (f" By trade: {a['trade']}." if a.get("trade") else "")]
-    lines.append(f"{hn}: {mind.places()[home]['text']}")
-    lines += ["", "Your people:"] + _kin_lines(mind)
-    p = here.p
-    lines += ["", "How life works here:",
-              f"- A day: you plan in the morning; anyone here may speak to you before work, and you may answer; then you work. Work is "
-              f"counted in units: {p['units']['summer']} in summer, {p['units']['autumn']} in autumn, {p['units']['winter']} in winter "
-              f"(at most {p['youth_units']} for a youth, {p['elder_units']} for an elder); fewer when hungry or hurt. Any units you do "
-              "not use are wasted.",
-              f"- Each night everyone eats {p['ration']:g} food: what they carry first, then from the stores they may take from where "
-              "they are (their household's, or a host's who feeds them). Without a sound, warm house you need more. Missed meals make "
-              "you hungry, then starving; starving people work less and can die.",
-              "- Food, in meals a unit: " + "; ".join(f"{i} {v['food']:g}" + (f" at a lit fire, {v.get('raw', 0):g} raw" if v.get("cook") else "")
-                                                      for i, v in ITEMS.items() if v["food"] > 0 and PK.on(v))
-              + ". Spoils fastest in your hands: " + ", ".join(i for i, v in sorted(((i, v) for i, v in ITEMS.items() if PK.on(v)), key=lambda kv: -kv[1]["spoil"])
-                                                           if v["food"] > 0 and v["spoil"] >= 0.15)
-              + "; under a roof it keeps as well as it can be kept, and faster spoils in the open, the wet and the warm.",
-              "- Fuel, as heat: " + ", ".join(f"{i} {ITEMS[i]['heat']:g}" for i in p["heat"]["order"]) + " a unit (firewood is dead wood "
-              f"gathered by hand, or young growth cut with a tool; timber is felled). A hearth needs {p['heat']['normal']:g} heat a night "
-              f"to cook, {p['heat']['cold']:g} on a cold one, from its building's store, burning firewood first, then timber, then "
-              f"charcoal; it warms {p['heat']['hearth_spaces']} spaces of floor, a fire ring {p['heat']['ring_spaces']} and only half in "
-              f"the cold. A camp's fire takes {p['heat']['camp']:g}; a fire in the open {p['heat']['open']:g}, from what you carry, and up "
-              f"to {p['heat']['share']} sleeping there share it. A cold night without a fire is hard.",
-              ] + _labour_lines(p) + [
-              "- Buildings are what is in them: beds, a hearth, bins, a quern, an anvil. Anyone can build a small room and put in beds and "
-              "bins; a hearth or an anvil takes a trade. Buildings fall into disrepair; repair takes timber.",
-              "- What is whose: land, buildings and herds are held by claims that people know of. Anyone can use anything they can reach, "
-              "but using what others hold is seen and remembered, and taking from a store that is not yours is theft. A household's "
-              "members may use its house and store; its head manages it. You may let others into a house you may let people into (host, "
-              "grant), join another household if one who may admit you agrees, leave yours, start one of your own, claim an empty house "
-              "or land, or build.",
-              "- Knowing how: a craft you know you can do well. You can know of a craft without knowing how. You get a rough idea of "
-              "one by watching someone do it, or by having it explained. With a rough idea you can try it, at a cost in materials and a "
-              "fair chance of failing; each try teaches you. A day being taught by someone who knows it makes you capable (a youth "
-              "learns faster).",
-              "- What you notice: each morning you hear what concerned you and what stood out the day before. You see one thing "
-              "closely each day, whatever you chose to attend to; the rest you only glimpse."]
-    if here.setting("evening"):                                                 # the day's shape with an evening (D4-65 to D4-67)
-        lines.append("- The day: in the morning you plan the day's work; a private word you send then can be answered once before "
-                     "work. In the evening you are with those you sleep under one roof with: you see how your day went, talk freely "
-                     "with them (it costs nothing), and settle the night (where you sleep, whom you let in, trying for a child, setting "
-                     "off at nightfall). Calling out to everyone at the place costs a unit of work.")
-    if len(mind.places()) > 1:
-        lines += ["", f"Other places, as you know them (only what is carried goes between them; a night out costs "
-                  f"{p['shelter']['unsheltered']:g} meals, {p['shelter_cold']['unsheltered']:g} in the cold, unless someone takes you in; "
-                  f"on foot you carry at most {p['carry']['foot']:g} weight, more with a pack, more again with a cart on a road with a track; {weights_text()}):"] + _map_lines(mind)
-    from cybertron2.wild import methods as MT
-                                                                                # the rules block (u6 §9; D2-274's visibility)
-    lines += [""] + here.rules_block()
-    lines += ["", "What you know how to do:"] + KN.crafts_lines(mind, here) + [x for x in [MT.familiar_line(mind)] if x]   # D2-204 §7
-    reply = REPLY_LINES
-    if int((p.get("labour") or {}).get("over_units", 0) or 0):
-        reply = reply.replace('''- "tell":''', f'''- "overwork": 0 to {p["labour"]["over_units"]}: units to push on past your day's if your plan needs them.
-- "tell":''')
-    lines += ["", "What you can do (each action is a verb and what it acts on):", verb_lines(here, mind), "", reply]
-    return "\n".join(lines)
+    return CORE.system_prompt(here, mind)                                      # the core prompt and the shapes (u9; D2-314, D2-331)
 
 
 def _yesterday_record(mind, opening) -> list:
@@ -817,7 +634,7 @@ def turn_prompt(here, mind, opening=True) -> str:
             nl.append("Other notes (open them to read): " + "; ".join(f"“{k}”" for k in rest))
         L.append("## Your notes\n" + "\n".join(nl))
     from cybertron2.engine import core as CORE
-    L.append(CORE.closing(here))
+    L.append(CORE.CLOSING)
     return "\n\n".join(L)
 
 

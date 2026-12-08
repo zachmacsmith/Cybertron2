@@ -196,7 +196,7 @@ def skill(mind, tech) -> float:
 def skill_word(x, tech=None, w=None) -> str:
     lo, hi = curve(tech) if tech else SKILL["trade"]
     from cybertron2.engine import learning as LR
-    if tech and w is not None and LR.on(w) and not hard(tech):                # the class's range (u9 §4.2)
+    if tech and w is not None and not hard(tech):                            # the class's range (u9 §4.2)
         lo, hi = LR.curve_range(tech)
     share = max(0.0, (x - lo) / (hi - lo))
     word = next(word for t, word in SKILL_WORDS if share >= t)
@@ -427,10 +427,9 @@ def shortfall(here, mind, tech, mult=1.0, at=None, extra=None, a=None) -> str:
 
 def card(here, mind, tech) -> str:
     """What one is told about a technique, by one's level of it."""
-    from cybertron2.engine import core as CORE
     t = TECHNIQUES[tech]
     lvl = level(mind, tech)
-    titled_ = (lambda x: named(x, lvl)) if CORE.on(here) else titled  # noqa: E731  the interface by level, no world (D2-352, D5-2)
+    titled_ = (lambda x: named(x, lvl))  # noqa: E731  the interface by level, no world (D2-352, D5-2)
     if lvl is None:
         return f"{titled_(tech)}: you know nothing of it"
     r = rec(mind, tech)
@@ -602,9 +601,9 @@ def mentions(text) -> list:
 # ---------------------------------------------------------------------- rising (through the learn primitive)
 def tried(here, mind, tech, ok, units=1) -> str:
     """Practice: two successes a level (a failure counts half) from rough to capable to known; skill grows with the units of work
-    spent at it, on all work (D2-52). In a world with `learning: record`, learning.py's one record (u9 §4; D2-307, D2-326)."""
+    spent at it, on all work (D2-52). Learning.py's one record, but for a hard craft (u9 §4; D2-307, D2-326)."""
     from cybertron2.engine import learning as LR
-    if LR.on(here) and not hard(tech):
+    if not hard(tech):
         return LR.tried(here, mind, tech, ok, units)
     r = rec(mind, tech)
     if r is None and basic(tech):

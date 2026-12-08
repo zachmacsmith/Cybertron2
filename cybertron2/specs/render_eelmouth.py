@@ -15,7 +15,7 @@ ROOT = os.environ.get("CYB_ROOT") or os.path.abspath(os.path.join(os.path.dirnam
 sys.path.insert(0, ROOT)
 
 OUT = os.path.join(ROOT, "docs", "review", "37_growth", "02zzzh_hunt_fish", "live1_renders")
-ARMS = {"main": "eelmouth.yaml", "old": "eelmouth_old.yaml"}
+ARMS = {"main": "eelmouth.yaml"}                    # the old-prompt arm went with the old prompt (DA-10); at 2fa038fa it renders
 
 
 def render(spec_path) -> dict:

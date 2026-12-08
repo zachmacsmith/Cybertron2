@@ -294,8 +294,7 @@ def verb_units(p, verb):
 
 def cost(here, a) -> int:
     from cybertron2.engine import shapes as SH
-    if SH.on(here):
-        a = SH.quiet(here, a)
+    a = SH.quiet(here, a)
     v = str((a or {}).get("do", "")).lower().strip()
     if v not in VERB:
         return 0
@@ -550,11 +549,10 @@ def _thing_site(here, at, graves=False, kinds=("body",)):
 
 def do(here, mind, a) -> str:
     from cybertron2.engine import shapes as SH
-    if SH.on(here):                                                           # the shapes (u9 §3; D2-314): a craft or an act in "do"
-        try:
-            a = SH.normalize(here, mind, a)
-        except Refused as e:
-            return f"Refused: {str((a or {}).get('do') or 'action').strip()}: {e}"
+    try:                                                                      # the shapes (u9 §3; D2-314): a craft or an act in "do"
+        a = SH.normalize(here, mind, a)
+    except Refused as e:
+        return f"Refused: {str((a or {}).get('do') or 'action').strip()}: {e}"
     v = str((a or {}).get("do", "")).lower().strip()
     if v in ALIASES and ALIASES[v](a) is not None:                            # leaving, putting down and hiding are giving (D2-111)
         a = ALIASES[v](a)
@@ -581,7 +579,7 @@ def _missing(here, v, a):
     from the face ('say a craft you know in "what"'), never as the handler read the gap ("nobody called None": L-189); None when
     nothing required is missing or the act has more than one face."""
     from cybertron2.engine import shapes as SH
-    if v not in VERB or not SH.on(here):
+    if v not in VERB:
         return None
     faces = [f for f in VERB[v].get("iface") or [] if f.get("word") and not f.get("via") and not f.get("retired")]
     if len(faces) != 1:
@@ -2203,7 +2201,7 @@ def _move(here, mind, a, party):
     to = str(a.get("to") or "store").strip().lower()
     at = a.get("at")
     from cybertron2.engine import shapes as SH
-    if SH.on(here) and not at and here.own_word(to) != "hands" and to != "store":
+    if not at and here.own_word(to) != "hands" and to != "store":
         if to in HOME_WORDS:                                                   # "to" a building put into (W-102: "to" was dropped)
             at = None
         elif here.building(to) is not None:
@@ -2819,12 +2817,11 @@ def _travel(here, mind, a, party):
     if r is None:
         pid = here.parcel(a.get("to"))
         from cybertron2.engine import shapes as SH
-        if SH.on(here):                                                         # the shapes (u9 §3.1; W-102 fault 3): going to a part
-            spot = SH._place_here(here, a.get("to"))                            # of this place is no move and no refusal: the day's
-            if spot is not None:                                                # acts take one where they name with "at"
-                nm = here.parcels()[spot[1]]["name"] if spot[0] == "parcel" else here.buildings()[spot[1]]["name"]
-                return (f"{nm} is here at {here.node_name}: you need not go there. Each act takes you where it names with \"at\" "
-                        f"(\"at\": \"{nm}\"); go is for another place along a road.")
+        spot = SH._place_here(here, a.get("to"))                                # the shapes (u9 §3.1; W-102 fault 3): going to a part
+        if spot is not None:                                                    # of this place is no move and no refusal: the day's
+            nm = here.parcels()[spot[1]]["name"] if spot[0] == "parcel" else here.buildings()[spot[1]]["name"]   # acts take one
+            return (f"{nm} is here at {here.node_name}: you need not go there. Each act takes you where it names with \"at\" "   # where
+                    f"(\"at\": \"{nm}\"); go is for another place along a road.")                              # they name with "at"
         if pid is not None:                                                     # a place in this village, not a road away (38.75)
             nm = here.parcels()[pid]["name"]
             raise Refused(f"{nm} is here at {here.node_name}, not a road away: name it as where you work in the act itself "

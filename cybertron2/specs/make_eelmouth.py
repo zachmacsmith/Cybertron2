@@ -3,13 +3,10 @@
 
     python3 cybertron2/specs/make_eelmouth.py [--out DIR]
 
-Writes three files beside each other (`nutrition/`):
-- `eelmouth.yaml`, the main arm: the core prompt and the eleven shapes (`prompt: core`, D2-314), learning as one record (`learning:
-  record`, D2-307, D2-326), the founders' seeded lines in their kept places (D2-268, D2-308, D2-311), 40 days;
-- `eelmouth_old.yaml`, the comparison arm (D2-331): the same world with today's system prompt and its verb list (`prompt: old`; the
-  options list stays removed, D2-286) and none of the new seeded lines (the world's generated memories as today), shorter: through the
-  first autumn run;
-- the bot null arm is the main file run with `--bots runs` (bots_livelihood.py), no model calls.
+Writes `nutrition/eelmouth.yaml`: the core prompt and the eleven shapes (`prompt: core`, D2-314), learning as one record (`learning:
+  record`, D2-307, D2-326), the founders' seeded lines in their kept places (D2-268, D2-308, D2-311), 40 days. The bot null arm is
+it run with `--bots runs` (bots_livelihood.py), no model calls. The old-prompt comparison arm (`eelmouth_old.yaml`, D2-331) was
+removed with the old prompt (DA-10, 8 Dec 2026); it reproduces at commit 2fa038fa.
 
 What the remaking changes (D2-330): the Salt House and the Fen's spring to the Brooks (C1); a rock source in reach (C2: a rock parcel,
 the Scar, beside the Spinney and Hazel Copse); no other village in reach (C3, as before); six wicker traps for each capable or expert
@@ -35,7 +32,6 @@ import yaml  # noqa: E402
 
 SRC = os.path.join(os.path.dirname(__file__), "nutrition", "runs_high.yaml")
 DAYS = 40                                      # u9 / build_plan live run 1: about 36 to 40 days
-OLD_DAYS = 14                                  # D2-331: through the first autumn run (the eel window: autumn, days 4 to 11 here)
 SKILLS = {                                     # u11 §4.1 and §7: the three households pinned
     "depth": "full",
     "households": {"Marsh": {"livelihoods": ["fisher"], "experts": ["weir_and_nets"]},
@@ -92,19 +88,12 @@ def remake(src=SRC) -> tuple:
 
 
 def arms(world) -> dict:
-    """The main arm and the comparison arm (D2-331)."""
+    """The world to write (the old-prompt comparison arm went with the old prompt, DA-10)."""
     main = copy.deepcopy(world)
     for a in main["agents"].values():
         if a.get("kept"):
             a.pop("memories", None)                                         # the PE lines are kept lines (u11 departure 10)
-    old = copy.deepcopy(world)
-    old["name"] = "eelmouth_old"
-    old["prompt"] = "old"
-    old["days"] = OLD_DAYS
-    old["skills"]["depth"] = "none"
-    for a in old["agents"].values():
-        a.pop("kept", None)                                                 # none of the new seeded lines
-    return {"eelmouth": main, "eelmouth_old": old}
+    return {"eelmouth": main}
 
 
 def main():

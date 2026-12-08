@@ -67,13 +67,6 @@ KEEP = ("rest", "watch", "meet", "give", "take", "travel", "sleep", "come", "fir
         "attack", "guard", "teach", "learn", "rule", "move", "set", "tend")
 
 
-def on(w_or_here) -> bool:
-    """The shapes and the core prompt are on in a world with `prompt: core` (u9; D2-314, D2-331)."""
-    if hasattr(w_or_here, "setting"):                                        # a Here: through its settings (D4-35)
-        return str(w_or_here.setting("prompt") or "old") == "core"
-    return str(((getattr(w_or_here, "spec", None) or {}).get("prompt")) or "old") == "core"
-
-
 def _known_first(mind, cands) -> str | None:
     from cybertron2.engine import knowledge as KN
     order = {"known": 0, "capable": 1, "rough": 2, "aware": 3}

@@ -54,12 +54,6 @@ CLASS_OF = {
 }
 
 
-def on(w) -> bool:
-    if hasattr(w, "setting"):                                                # a Here: through its settings (D4-35)
-        return str(w.setting("learning") or "") == "record"
-    return str(((getattr(w, "spec", None) or {}).get("learning")) or "") == "record"
-
-
 def scale(lifespan) -> float:
     """s = 64 / lifespan (u9 §4.3; D2-307)."""
     return float(LEARN_BASE) / max(1.0, float(lifespan))
@@ -113,10 +107,7 @@ def practice_of(tech, sk) -> float:
 
 
 def try_row(w, tech, lvl) -> dict:
-    """The odds and the materials of a try at `lvl` (u9 §4.2), or knowledge's TRY where learning is not on."""
-    from cybertron2.engine.data import TRY
-    if not on(w):
-        return TRY[lvl]
+    """The odds and the materials of a try at `lvl` (u9 §4.2)."""
     c = CLASSES[cls(tech)]
     return {"chance": c["chance"].get(lvl, 1.0), "inputs": c["inputs"].get(lvl, 1.0)}
 
