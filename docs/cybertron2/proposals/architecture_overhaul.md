@@ -285,6 +285,16 @@ The whole engine; `feature_packages.md` (to be revised or replaced by this); `sp
     signals.
   - **Not to add:** reputation, legitimacy or trust meters. The society layer stays thin.
   - **Recorded:** deferred LA-1.
+- **8 Dec (where to draw the line for abstraction, target §18f; exploration):** Zach asked whether to abstract more for higher-level
+  behaviour at lower cost, and whether to support several lines.
+  - **The split:** compression (the same world, cheaper) against granting (a free capability, which is a different society and an
+    arm).
+  - **Candidate line:** identity and media always at full resolution; behaviour and production vary.
+  - **Rules for many compression levels:** one interface, calibrated against the fine level by a conformance test, one rule for
+    changing level.
+  - **Granting:** whole-feature packs only.
+  - **Limit:** a coarse level cannot originate institutions; emergence needs the fine level.
+  - **Recorded:** ask QA-19, with no default.
 
 ## Sources
 

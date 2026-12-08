@@ -1163,6 +1163,62 @@ Ritual and religion are the largest missing medium of legitimacy, but they are a
 
 The architectural claim is only that all of these are world media and mind content, not society-layer state.
 
+### 18f. Where to draw the line for abstraction, and whether to have several (exploration, 8 Dec; nothing decided)
+
+Zach: "things like laws and histories are from documents they can write which requires different levels of their own economic
+chains. The question I guess is if we want to be able to abstract more if we want to allow higher level behaviors at lower costs?
+It's the question of where to draw the line for abstraction. Should we support multiple lines, and how messy would that get?"
+
+**Two different things are both called abstraction here:**
+1. **Compression:** the same world computed more cheaply. Examples: a population held as a count; a production chain cut to one
+   recipe; a person played by a bot rather than a model. The structure people face is kept: what is scarce, who controls it, what
+   can fail.
+2. **Granting:** a capability given free that the world would otherwise make people produce, such as the engine keeping a register
+   (§18d). This is not a cheaper version of the same world. It is a different society, so it is an experiment arm, declared in the
+   world file, never a hidden level of detail.
+
+**The engine already compresses, at three places:**
+- **The ecology** holds animals as counts and promotes one to an individual when it is met, then lets it go after
+  (living_populations.md: "aggregate by default, promoted to an individual at the moment of contact, demoted after").
+- **Minds** come at several costs: models of different sizes (D4-117), and livelihood bots (W-69, D2-256). Bots send only the
+  engine's own acts, as a model would (bots_livelihood.py), so a bot and a model share one interface.
+- **The past** is compressed into a seeded history (D4-21).
+
+**A candidate line:** hold **identity and media** at full resolution always, and vary the resolution of **behaviour and
+production**.
+- **Identity** (who exists, their kin, their holdings, their names) and **media** (a document, a mark, a coin, a carved law) are
+  cheap to hold as records. They are also what people remember, trade, forge and fight over. A promoted person who "existed all
+  along" must match what was said of them, so their identity cannot be invented on contact the way an animal's can.
+- **Behaviour** (who decides, and how often) and **production** (how many steps a chain has) are what cost. They can vary:
+  - **behaviour:** a model; a smaller model; a bot; a habit (the book); a rate for a whole group;
+  - **production:** the full chain (hides to parchment to a page by a scribe); one recipe (parchment and a scribe's day make a
+    page); supply from outside the map at a price.
+- **What may not be compressed away:** that writing needs a literate hand and materials somebody controls, and that a page can be
+  lost, forged or burned. A compressed chain keeps its chokepoint and its failure; it drops only steps.
+
+**Multiple lines: yes for compression, few for granting.**
+- **Compression levels** are fine in number if each keeps three rules:
+  - one interface: a coarse level speaks the same acts, goods and signs as the fine one, as bots already do;
+  - calibrated: a coarse level is measured against the fine one, and a conformance test (contracts.md §1) checks they agree
+    within a tolerance;
+  - one rule for changing level: by contact, by a person's or a place's importance, or by the world file; deterministic, and
+    never both levels for one thing at once.
+- **Granting levels** (engine records against world records, and the like) are kept to whole features, as packs switched by the
+  world's `society` section (§18). Each one is a research arm with its null. Every switch doubles what must be tested, so there are
+  no per-mechanic toggles.
+
+**How messy:**
+- **Behaviour tiers:** moderate, and already half built (models of several sizes, bots).
+- **Compressed chains:** low. They are rows (a recipe with fewer inputs), and the economy atlas (OA-2) would show each chain at the
+  depth a world uses.
+- **A coarse region around a fine core:** high. Coarse villages as rates, with notables named, promoted on contact. The hard part
+  is promotion: promoted people must be consistent with every rumour and memory of them. That is why identity stays fine.
+- **Free mixing of levels per mechanic:** unmanageable; avoided by the rules above.
+
+**The limit to say plainly:** a coarse level cannot originate. A village run as rates never invents a tithe, a court or a feud,
+because those come from minds acting. Compression buys a large world around a detailed core, not a detailed large society.
+Wherever the research question is about emergence, that part must run fine. Every result must say which levels the world ran at.
+
 ## 19. Coupling measured, and three encapsulations (7 Dec)
 
 Zach: "I feel like there are too many randomly writing specific things across and a lot of coupling so it is a bit of a mess? is
