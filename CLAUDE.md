@@ -50,6 +50,12 @@ The engine's cut into feature packages is postponed, and flagged (D2-244, OPEN L
 keeps to its seams. A feature added now is written as its own unit, with its data, verbs, signs and processes listed together,
 so the cut can move it whole. Read `docs/cybertron2/proposals/feature_packages.md` §9 and §10 before a large engine change.
 
+## Substitute, don't layer — no default byte-identity with legacy code (DR-1)
+
+- **Past runs reproduce at their recorded commit, not on `HEAD`** (`proposals/run_record.md` rejected cross-version replay). Do not keep old code paths, shims, or legacy fallbacks alive just so old worlds replay on `HEAD` unless Zach explicitly names an active comparison arm (and record when that arm gets deleted).
+- **Substitute, don't layer:** when a new system replaces an old one (rules, learning, prompts, generator stages), delete the old path by default instead of bolting the new path beside it.
+- **Byte-identity is only a temporary guard for pure structural refactors** (e.g., splitting a module or moving rows to a registry without changing behaviour). For **redesigns and world generation**, do not pin new code to byte-identical legacy outputs — verify **forward self-determinism + semantic/domain invariants**, inspect the new output, and bless new golden snapshots.
+
 ## Visuals are drawn from the engine
 
 Zach (24 Oct): any visualisation (maps, scenes, sprites, charts of a world) must be grounded in how the engine actually works.

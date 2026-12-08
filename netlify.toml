@@ -2,3 +2,6 @@
 [build]
   command = "python3 c2viz/site/static.py _site"
   publish = "_site"
+  # build only when the site changed: the site is c2viz/site and the renderer in c2viz/js; a push of anything else (the engine,
+  # docs, specs) is skipped, so it uses no build minutes or deploys. Exit 0 here means "skip".
+  ignore = "git diff --quiet \"$CACHED_COMMIT_REF\" \"$COMMIT_REF\" -- c2viz/site c2viz/js netlify.toml"
