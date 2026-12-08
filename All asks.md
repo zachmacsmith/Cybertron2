@@ -100,6 +100,7 @@
 - [[QA-19 Whether behaviour|Whether behaviour (QA-19)]] (open)
 - [[QA-18 Where the line is for what the engine may know about a society|Where the line is for what the engine may know about a society (QA-18)]] (open)
 - [[QA-17 Whether institutions may later define their own named compositions of…|Whether institutions may later define their own named compositions of… (QA-17)]] (open)
+- [[QV-17 Whether what each person knows of the world|Whether what each person knows of the world (QV-17)]] (open)
 - [[Q-16 Disease mortality, the units of the sick, immunity, nursing, a healer|Disease: mortality, the units of the sick, immunity, nursing, a healer (Q-16)]] (open)
 - [[QA-16 Whether a law decides only what the society layer holds|Whether a law decides only what the society layer holds (QA-16)]] (open)
 - [[QV-16 Whether knowledge|Whether knowledge (QV-16)]] (open)

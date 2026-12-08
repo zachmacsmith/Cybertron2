@@ -21,6 +21,7 @@ conversation (8 Dec: "Zach, 8 Dec, on knowledge_seeding.md §5 (the household ag
 
 
 ## Mentioned by
+- [[QV-17 Whether what each person knows of the world|Whether what each person knows of the world (QV-17)]]
 - [[WV-8 The lean generator rebuild, built|The lean generator rebuild, built (WV-8)]]
 - [[Proposal a world as a built artefact what a world is, how it is…|Proposal: a world as a built artefact: what a world is, how it is…]]
 - [[Generating a landscape|Generating a landscape]]
