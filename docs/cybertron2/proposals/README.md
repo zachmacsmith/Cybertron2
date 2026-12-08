@@ -167,6 +167,7 @@ Rebuilt from the files on 5 Nov (status and owner as each file states them; 37.2
 | [monoculture_worlds.md](monoculture_worlds.md) | monocultural benchmark worlds: small founders in large land over long runs; axes of start, land, capacity, endowment and the wild; a core grid and a diversity set; the gaps and cost | bench | exploration (23 Nov). Nothing decided, nothing built. |
 | [monoculture_five_worlds.md](monoculture_five_worlds.md) | five monoculture worlds for 200-day runs: Fallowmere (farming baseline), Eelmouth Reach (fishing start), Highfold (mountain herding), Oldbury (the remnant), the Scattering (four groups unexplored to each other) | bench | discussion (23 Nov). Designs only. |
 | [stable_engine_for_runs.md](stable_engine_for_runs.md) | the engine as it stands tidied, usable and pinned for comparative runs between models: faults fixed with module tests, no silent failure, other sessions' fixes merged, the records reconciled, a tag | stable (from 37.2) | discussion (24 Nov); scope settled by Zach (Q-101, Q-100); being built on W-111 |
+| [enforcement_redesign.md](enforcement_redesign.md) | record-keeping to enforcement redesign: three-layer CI/hooks architecture (write-time ruff, required path-aware ci-gate PR workflow, deep bot replays/snapshots/nightly), mechanical anti-overfitting guard (DV-4), bot-rendered views on main, diff-only hygiene ratchet, and two-tier ask filter; folds W-65, WA-6, and WV-5 | critic | discussion (8 Dec, thread WR-1). Design only; nothing built. |
 
 ## Log of ideas and their outcomes
 

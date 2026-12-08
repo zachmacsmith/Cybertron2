@@ -17,7 +17,7 @@ Every record is a node. Small nodes are **items**, one file each in `docs/cybert
 | D (H, Zach's own) | decision | D2-239 |
 
 **Every new id carries the code of the session that made it (DV-1):** kind letter, session code, number (`W2-4` is 37.2's fourth
-thread). Codes: 37.1 `1`, 37.2 `2`, 37.4 `4`, c2viz `V`, site `E`, stable `S`, lead `Z`, critic `R` (`SESSIONS` in `tools/records.py`). Each
+thread). Codes: 37.1 `1`, 37.2 `2`, 37.4 `4`, c2viz `V`, site `E`, stable `S`, lead `Z`, critic `R`, builder `B` (`SESSIONS` in `tools/records.py`). Each
 session numbers only its own series, so ids never clash across sessions or branches. Ids made before 6 Dec keep their bare form
 (`W-107`, `Q-63`). A new session gets a code in `SESSIONS` before it records anything; `records whoami` refuses a session without one.
 
