@@ -12,6 +12,7 @@ in the file (calendar, lifespan, children, cast, `base:`) is kept as written and
 from __future__ import annotations
 
 import copy
+import dataclasses
 from dataclasses import dataclass
 import hashlib
 import json
@@ -244,12 +245,15 @@ def _place_facts(L, s, roads) -> dict:
             "hidden": s.kind == "wild"}
 
 
-def generate(spec: dict, path: str | None = None, people: bool = False, describe: bool = False, out_path: str | None = None) -> tuple[dict, dict, dict]:
+def generate(spec: dict, path: str | None = None, people: bool = False, describe: bool = False, out_path: str | None = None,
+             start: str | None = None, before: dict | None = None) -> tuple[dict, dict, dict]:
     """A world file with gaps in; (the complete world file, the cells as arrays, the report) out. One pass (WV-8): with people,
-    they are made for the households sited before any land is laid out, and the land is sized to them (D2-161)."""
+    they are made for the households sited before any land is laid out, and the land is sized to them (D2-161). Each stage's layer
+    is in report["_layers"]; with `start` and `before` (the layers before it: world_format.read_stages), the build starts at that
+    stage (DV-7)."""
     from cybertron2.landgen import statement as SM
     SM.validate(spec)                                                      # a key or word nothing reads is refused, by name (DV-5)
-    return _finish(spec, *_generate(spec, path, people, describe, out_path))
+    return _finish(spec, *_generate(spec, path, people, describe, out_path, start, before))
 
 
 def _finish(spec: dict, world: dict, cells: dict, report: dict) -> tuple[dict, dict, dict]:
@@ -266,20 +270,50 @@ def _note(report: dict, event: str, **facts) -> None:
     report.setdefault("_creation", []).append({"event": event, **facts})
 
 
-def _generate(spec: dict, path, people: bool, describe: bool, out_path) -> tuple[dict, dict, dict]:
+def _generate(spec: dict, path, people: bool, describe: bool, out_path, start: str | None = None,
+              before: dict | None = None) -> tuple[dict, dict, dict]:
     """The stages, forward (DV-5; WV-8 step 4): each takes what the ones before made and adds its own layer; a stage may refuse
-    (settle.Refused, or a check), never ask an earlier one to change."""
+    (settle.Refused, or a check), never ask an earlier one to change. Each stage's layer is kept (landgen/layers.py; DV-7): given
+    `start` and the layers `before` it, the build starts there and reads only those layers."""
+    from cybertron2.landgen import layers as LY
+    k0 = LY.STAGES.index(start) if start else 0
+    if k0 and any(s not in (before or {}) for s in LY.STAGES[:k0]):
+        raise ValueError(f"a build from {start} needs the layers {', '.join(LY.STAGES[:k0])}")
     st = resolve(spec, path, people, describe, out_path)
-    reg = make_land(st)
-    pl = make_places(st, reg)
-    nodes, desc = make_parcels(st, reg, pl)
-    hold = make_holdings(st, reg, pl, nodes)
-    world = assemble(st, reg, pl, nodes, hold, desc)
-    failed = check_world(st, reg, pl, world)
+    if k0:
+        st.report = copy.deepcopy(before[LY.STAGES[k0 - 1]].get("report") or st.report) if k0 > 1 else st.report
+    if k0:
+        _note(st.report, "started at a stage", stage=start, built_from=(before or {}).get("_from"),
+              edited=sorted((before or {}).get("_edited") or []))
+    runs = lambda name: LY.STAGES.index(name) >= k0
+    made = {s: before[s] for s in LY.STAGES[:k0]}
+    if runs("land"):
+        reg = make_land(st)
+        made["land"] = LY.land_layer(reg)
+    reg = LY.read_land(made["land"]) if not runs("land") else reg
+    if runs("places"):
+        pl = make_places(st, reg)
+        nodes = make_parcels(st, reg, pl)
+        made["places"] = LY.places_layer(made["land"], reg, pl, nodes, st.report)
+    else:
+        pl, nodes = LY.read_places(made["places"], reg)
+    if runs("society"):
+        hold = make_holdings(st, reg, pl, nodes)
+        world = assemble(st, reg, pl, nodes, hold)
+        failed = check_world(st, reg, pl, world)
+        made["society"] = LY.world_layer("society", {}, world, st.report, failed=failed)
+    else:
+        world, failed = LY.apply({}, made["society"]), list(made["society"].get("failed") or [])
     if people and not failed:
-        make_people(st, pl, world)
-        make_livelihoods(st, pl, world)
-        check_economy(st, world)
+        for name, run in (("people", lambda: make_people(st, pl, world)),
+                          ("livelihoods", lambda: (make_livelihoods(st, pl, world), check_economy(st, world)))):
+            if runs(name):
+                was = copy.deepcopy(world)
+                run()
+                made[name] = LY.world_layer(name, was, world, st.report)
+            elif name in made:
+                world = LY.apply(world, made[name])
+    st.report["_layers"] = made
     return finish(st, reg, pl, world, failed)
 
 
@@ -316,12 +350,6 @@ class Places:
     villages: list
     namer: object
     tree: object = None            # the people made before the land (plan_people): the forward tree, or the backward build's sizes
-
-
-@dataclass
-class Described:
-    describer: object
-    model: object
 
 
 @dataclass
@@ -445,9 +473,9 @@ def plan_people(st: Setting, villages: list):
     return tree
 
 
-def make_parcels(st: Setting, reg: Region, pl: Places) -> tuple[dict, Described]:
+def make_parcels(st: Setting, reg: Region, pl: Places) -> dict:
     """Stage 3: each node and its parcels in the world's format, with their fixed land and descriptions."""
-    settings, describe, out_path, L, allnodes, namer = st.settings, st.describe, st.out_path, reg.L, pl.allnodes, pl.namer
+    settings, describe, out_path, L, allnodes, namer, report = st.settings, st.describe, st.out_path, reg.L, pl.allnodes, pl.namer, st.report
     model = None
     if describe:
         cast = settings.get("cast") or {}
@@ -513,7 +541,9 @@ def make_parcels(st: Setting, reg: Region, pl: Places) -> tuple[dict, Described]
         node["elevation"] = round(float(np.mean(L.h[nrc])) if nrc is not None else float(L.h[r0, c0]), 1)
         node["rain_mm"] = round(node_rain, 0)
         nodes[s.key] = node
-    return nodes, Described(describer, model)
+    describer.save()
+    report["descriptions"] = {"model": model, "written": describer.calls, "failed": describer.failed}
+    return nodes
 
 
 def make_holdings(st: Setting, reg: Region, pl: Places, nodes: dict) -> Holdings:
@@ -550,11 +580,10 @@ def _stated(st: Setting) -> dict:
             if (p or {}).get("livelihoods")}
 
 
-def assemble(st: Setting, reg: Region, pl: Places, nodes: dict, hold: Holdings, desc: Described) -> dict:
+def assemble(st: Setting, reg: Region, pl: Places, nodes: dict, hold: Holdings) -> dict:
     """Stage 5: the world in the engine's format, with the wild layer's land summary and the bounds the people are drawn in."""
     spec, gen, conf, seed, report, L = st.spec, st.gen, st.conf, st.seed, st.report, reg.L
     roads, allnodes, buildings, herds, lines = pl.roads, pl.allnodes, hold.buildings, hold.herds, hold.lines
-    describer, model = desc.describer, desc.model
     world = {k: v for k, v in spec.items() if k != "generate"}
     world["generated"] = {"by": "cybertron2.landgen", "seed": seed, "configuration": conf.get("configuration")}
     world["nodes"] = nodes
@@ -572,8 +601,6 @@ def assemble(st: Setting, reg: Region, pl: Places, nodes: dict, hold: Holdings, 
     world["lines"] = lines
     world["_society"] = hold.society
     world["bounds"], world["sim"] = _people_frame(st, len(lines))
-    describer.save()
-    report["descriptions"] = {"model": model, "written": describer.calls, "failed": describer.failed}
     return world
 
 
@@ -601,6 +628,11 @@ def make_people(st: Setting, pl: Places, world: dict) -> None:
     as it will run (review 02zl)."""
     gen, seed, settings, report, villages, tree = st.gen, st.seed, st.settings, st.report, pl.villages, pl.tree
     from cybertron2.engine import generate as GEN
+    if tree["build"] == "forward" and "T" not in tree:                     # read from the places layer: the tree made again from the
+        again = plan_people(dataclasses.replace(st, report={}), villages)   # lines and the seed, as plan_people made it
+        if again["count"] != tree["count"]:
+            raise RuntimeError(f"the people planned again differ from the places layer's: {again['count']} against {tree['count']}")
+        tree = pl.tree = again
     base = _merged_for_people(world, settings)
     if tree["build"] == "backward":
         from cybertron2.peoplegen import world as PW

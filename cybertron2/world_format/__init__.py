@@ -7,6 +7,8 @@ proposals/world_as_built.md §2.2, §2.4, §2.6).
         statement.yaml    the statement as given, generate: block and all
         world.yaml        the world in the engine's format today, compiled from the layers; generated.world names its id
         land/cells.npz    the land whole, every cell field the generator made
+        stages/           one layer a stage (land, places, society, people, livelihoods: landgen/layers.py; DV-7): a build may
+                          start at any stage from the layers before it (read_stages)
         report.json       the generator's report (checks, pins, targets, measures)
         creation.jsonl    how it came to be this world: the generator's events in order, then the attempt
         picture.png       optional
@@ -31,7 +33,7 @@ from pathlib import Path
 import numpy as np
 import yaml
 
-FORMAT = 1
+FORMAT = 2                     # 2: the stages' layers (DV-7)
 ROOT = Path(__file__).resolve().parents[2]
 GENERATOR = ("cybertron2/landgen", "cybertron2/peoplegen", "cybertron2/wild", "cybertron2/world_format")
 # Settings of a run, not of the world (world_as_built.md §2.1): how long, which models, what they see and remember, bot policies, a
@@ -181,9 +183,10 @@ def write(statement: dict, world: dict, cells: dict, report: dict, *, made: dict
             f.write(json.dumps({"event": "kept", **canon(attempt)}, default=str) + "\n")
     if picture and os.path.exists(picture):
         shutil.copy(picture, tmp / "picture.png")
+    stages = write_stages(tmp / "stages", report.get("_layers") or {})
     manifest = {
         "format": FORMAT, "world": wid, "written": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "statement": statement_hash(statement), "run_settings": sorted(str(k) for k in run_part(statement)), "land": land_hashes(cells), "layers": layers, "report": sha(rep),
+        "statement": statement_hash(statement), "stages": stages, "run_settings": sorted(str(k) for k in run_part(statement)), "land": land_hashes(cells), "layers": layers, "report": sha(rep),
         "definitions": definitions(), "code": code(), "seed": report.get("seed"),
         "refused": report.get("refused") or [],
         "edited_after_generation": {"layers": edited, "by": Path(sys.argv[0]).name} if edited else None,
@@ -194,6 +197,50 @@ def write(statement: dict, world: dict, cells: dict, report: dict, *, made: dict
     except OSError:                                                         # written meanwhile by another process: the same world
         shutil.rmtree(tmp, ignore_errors=True)
     return wid, out
+
+
+def write_stages(d: Path, layers: dict) -> dict:
+    """Each stage's layer as stages/<stage>.yaml and, where it holds arrays, stages/<stage>.npz; {stage: its hash}."""
+    from cybertron2.landgen import layers as LY
+    out = {}
+    if not layers:
+        return out
+    d.mkdir()
+    for name in LY.STAGES:
+        if name not in layers:
+            continue
+        doc, arrays = LY.to_files(layers[name])
+        text = LY.dump(doc)
+        (d / f"{name}.yaml").write_text(text)
+        if arrays:
+            np.savez_compressed(d / f"{name}.npz", **arrays)
+        out[name] = sha({"doc": sha(text.encode()), "arrays": land_hashes(arrays)})
+    return out
+
+
+def read_stages(path, upto: str | None = None) -> dict:
+    """A built world's layers, checked against its manifest: {stage: layer}, those before `upto` when it is given (a build from
+    `upto` reads only these: landgen.write.generate(..., start=upto, before=...))."""
+    from cybertron2.landgen import layers as LY
+    path = Path(path)
+    m = json.loads((path / "manifest.json").read_text())
+    if m.get("format") != FORMAT:
+        raise ValueError(f"{path}: world format {m.get('format')}, this code reads {FORMAT}")
+    names = LY.STAGES[: LY.STAGES.index(upto)] if upto else [n for n in LY.STAGES if n in (m.get("stages") or {})]
+    out = {}
+    for name in names:
+        f = path / "stages" / f"{name}.yaml"
+        if not f.exists():
+            raise ValueError(f"{path}: no {name} layer")
+        text = f.read_text()
+        arrays = {}
+        if (path / "stages" / f"{name}.npz").exists():
+            with np.load(path / "stages" / f"{name}.npz", allow_pickle=False) as z:
+                arrays = {k: z[k] for k in z.files}
+        if sha({"doc": sha(text.encode()), "arrays": land_hashes(arrays)}) != (m.get("stages") or {}).get(name):
+            raise ValueError(f"{path}: the {name} layer is not as built")
+        out[name] = LY.from_files(LY.load(text), arrays)
+    return out
 
 
 def find(wid: str, root: Path | None = None) -> Path | None:
