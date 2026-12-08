@@ -15,7 +15,7 @@ from tests.test_cybertron2_landgen import spec
 
 
 def _through_files(layer):
-    """A layer as world_format writes it and reads it back: YAML and npz."""
+    """A layer as world_format writes it and reads it back: JSON and npz."""
     doc, arrays = LY.to_files(layer)
     buf = io.BytesIO()
     np.savez_compressed(buf, **arrays)
@@ -80,9 +80,9 @@ def test_the_layers_are_written_into_a_built_world_and_read_back_checked(whole, 
     assert list(back) == list(LY.STAGES[:-1])
     w, _, _ = W.generate(copy.deepcopy(s), people=True, start="livelihoods", before=back)
     assert WF.sha(w) == WF.sha(w0)
-    doc = yaml.safe_load((d / "stages" / "society.yaml").read_text())          # a layer changed in the store: refused
+    doc = json.loads((d / "stages" / "society.json").read_text())              # a layer changed in the store: refused
     doc["set"]["roads"] = []
-    (d / "stages" / "society.yaml").write_text(yaml.safe_dump(doc))
+    (d / "stages" / "society.json").write_text(json.dumps(doc))
     with pytest.raises(ValueError, match="society layer is not as built"):
         WF.read_stages(d, upto="people")
 
@@ -95,8 +95,8 @@ def test_the_command_line_builds_from_a_stage_of_a_stored_world(tmp_path, monkey
     p.write_text(yaml.safe_dump(s))
     assert CLI.main([str(p), "--out", str(tmp_path / "a.yaml"), "--people"]) == 0
     wid = yaml.safe_load((tmp_path / "a.yaml").read_text())["generated"]["world"]
-    edited = tmp_path / "places.yaml"
-    doc = LY.load((tmp_path / "store" / wid / "stages" / "places.yaml").read_text())
+    edited = tmp_path / "places.json"
+    doc = LY.load((tmp_path / "store" / wid / "stages" / "places.json").read_text())
     key = next(iter(doc["carry"]["nodes"]))
     doc["carry"]["nodes"][key]["name"] = "Edited"
     edited.write_text(LY.dump(doc))
@@ -108,3 +108,8 @@ def test_the_command_line_builds_from_a_stage_of_a_stored_world(tmp_path, monkey
     assert c["nodes"][key]["name"] == "Edited" and c["generated"]["world"] != wid
     made = [json.loads(x) for x in (tmp_path / "store" / c["generated"]["world"] / "creation.jsonl").read_text().splitlines()]
     assert any(e["event"] == "started at a stage" and e["built_from"] == wid and e["edited"] == ["places"] for e in made)
+
+
+def test_a_layer_part_whose_keys_are_not_text_is_refused():
+    with pytest.raises(TypeError, match="not text"):
+        LY.dump({"stage": "society", "set": {"roads": [["a", "b", 1, {"stretches": {1: {}}}]]}})

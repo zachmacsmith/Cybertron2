@@ -200,7 +200,7 @@ def write(statement: dict, world: dict, cells: dict, report: dict, *, made: dict
 
 
 def write_stages(d: Path, layers: dict) -> dict:
-    """Each stage's layer as stages/<stage>.yaml and, where it holds arrays, stages/<stage>.npz; {stage: its hash}."""
+    """Each stage's layer as stages/<stage>.json and, where it holds arrays, stages/<stage>.npz; {stage: its hash}."""
     from cybertron2.landgen import layers as LY
     out = {}
     if not layers:
@@ -211,7 +211,7 @@ def write_stages(d: Path, layers: dict) -> dict:
             continue
         doc, arrays = LY.to_files(layers[name])
         text = LY.dump(doc)
-        (d / f"{name}.yaml").write_text(text)
+        (d / f"{name}.json").write_text(text)
         if arrays:
             np.savez_compressed(d / f"{name}.npz", **arrays)
         out[name] = sha({"doc": sha(text.encode()), "arrays": land_hashes(arrays)})
@@ -229,7 +229,7 @@ def read_stages(path, upto: str | None = None) -> dict:
     names = LY.STAGES[: LY.STAGES.index(upto)] if upto else [n for n in LY.STAGES if n in (m.get("stages") or {})]
     out = {}
     for name in names:
-        f = path / "stages" / f"{name}.yaml"
+        f = path / "stages" / f"{name}.json"
         if not f.exists():
             raise ValueError(f"{path}: no {name} layer")
         text = f.read_text()

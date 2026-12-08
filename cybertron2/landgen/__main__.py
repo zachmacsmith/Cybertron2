@@ -1,5 +1,5 @@
 """python -m cybertron2.landgen <world with a generate: block> --out <world.yaml> [--people] [--describe] [--picture <png>]
-    [--from <built world id or directory> --start <stage> [--layer <stage>=<file.yaml> ...]]
+    [--from <built world id or directory> --start <stage> [--layer <stage>=<file.json> ...]]
 
 With --from and --start, the build starts at that stage (land, places, society, people, livelihoods) from the built world's layers
 before it (DV-7; landgen/layers.py); --layer puts an edited layer document in the place of that world's own."""

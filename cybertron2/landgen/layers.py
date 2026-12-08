@@ -14,7 +14,7 @@ is the world a whole build makes (tests/test_cybertron2_layers.py). From `societ
 stage changed (`set`) or removed (`removed`); the world is those layers applied in order. Each layer also holds the report as the
 stage left it.
 
-A layer is YAML (a world's parts have keys that are numbers: JSON would make them text) and, where it holds arrays, an .npz beside it (written by world_format into a built world's `stages/`). Arrays of
+A layer is JSON (a key that is not text is refused: JSON would bring it back changed) and, where it holds arrays, an .npz beside it (written by world_format into a built world's `stages/`). Arrays of
 text (cover, eco, system) are written as text and read back as the object arrays the generator works on.
 """
 from __future__ import annotations
@@ -39,6 +39,18 @@ def _plain(x):
     if isinstance(x, np.ndarray):
         return x.tolist()
     return x
+
+
+def _keys_are_text(x, where="") -> None:
+    """A JSON object's keys are text: a part whose keys are not would come back changed, so it is refused by name."""
+    if isinstance(x, dict):
+        for k, v in x.items():
+            if not isinstance(k, str):
+                raise TypeError(f"layer part {where or '.'} has a key that is not text: {k!r}")
+            _keys_are_text(v, f"{where}.{k}")
+    elif isinstance(x, (list, tuple)):
+        for i, v in enumerate(x):
+            _keys_are_text(v, f"{where}[{i}]")
 
 
 def _same(a, b) -> bool:
@@ -188,14 +200,14 @@ def _report(report: dict) -> dict:
 
 # ---------------------------------------------------------------------------------------------------------------- files
 def dump(doc: dict) -> str:
-    """A layer's document as YAML (libyaml's when it is there: the same documents, faster)."""
-    import yaml
-    return yaml.dump(_plain(doc), Dumper=getattr(yaml, "CSafeDumper", yaml.SafeDumper), sort_keys=False, allow_unicode=True, width=140)
+    """A layer's document as JSON; a key that is not text is refused by name."""
+    doc = _plain(doc)
+    _keys_are_text(doc)
+    return json.dumps(doc, ensure_ascii=False, separators=(",", ":"))
 
 
 def load(text: str) -> dict:
-    import yaml
-    return yaml.load(text, Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
+    return json.loads(text)
 
 
 def to_files(layer: dict) -> tuple[dict, dict]:
