@@ -1571,9 +1571,12 @@ starts, a mean of $0.037.
    - re-reading the whole conversation, about 33k tokens: a quarter;
    - writing the new message at the 1-hour rate: a third;
    - the reply and its thinking: two fifths.
-3. **"Each is smaller" holds for the new message and the reply, not for the reading.** Every wake reads the whole conversation
-   again. That is cheap per token but not small. Each wake also adds its message and reply, about 1.5k tokens, which every later
-   call in the stretch reads and the next restart writes again.
+3. **The re-reading is the cheap part (Zach, 8 Dec: "it is rereading the conversation from the cache, which shouldn't be too
+   expensive?").** 33k tokens read from the cache cost $0.0067 on Opus 5.5, a quarter of a continued wake. The rest is the new
+   message, written to the 1-hour cache at twice the input price ($0.009 for 1.1k tokens), and the reply with its thinking
+   ($0.011). A lean wake, an estimate not yet measured: a 5-minute cache (1.25 times the input price) and a short menu with a reply
+   of about 300 tokens would cost about $0.018. Each wake also adds its message and reply, about 1.5k tokens, to what every later
+   call in the stretch reads; at cache prices that stays small.
 4. **The cost is set by how often people are woken, not by the price of a call.** Three wakes a day per person adds about a third
    to a run (about a half at the mean price). Waking everyone at every change multiplies it. Run D woke everyone who heard anything, 110 of 110 agent-days, and
    doubled its calls; Cybertron 1's message replies added 0.83 calls to each decision (14_cybertron1_comparison.md, its first
