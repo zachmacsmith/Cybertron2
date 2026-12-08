@@ -101,7 +101,7 @@ VERB = {
     "erase": {"args": '{"at": a building or monument here, "line": which place}', "cost": "write",
               "doc": "scratch out a line written there: the work it took to write, 1 more if it is another's; it is seen being done"},
     "rest": {"args": "", "cost": 0, "doc": ""},
-    "rule": {"args": '{"rule": go | keep | hold back | first | eat | move | tend | chore | drop, "for"?: household | me, "goods"?, "to"? | "in"? | "from"?: a building or a container (the racks, the salting tub, the chest), "qty"?, "before"?, "who"?, "by"?: a person or whoever has time, "acts"?: [actions] (a chore), "when"?, "unless"?, "words"?: your sentence, "n"?: a rule\'s number to change or drop}', "cost": 0,
+    "rule": {"args": '{"rule": set | keep | first | share | do | drop, "for"?: household | me, "name"?: a set\'s name, "people"?, "goods"?, "in"?: where it is stored, "at least"?: an amount never eaten or used, "order"?, "who"?, "qty"?: full | half | a fraction, "act"?: an act, "when"?, "unless"?, "words"?: your sentence, "n"?: a rule\'s number to change or drop}', "cost": 0,
              "doc": "set, change or drop a standing rule of your household's book (the head's; yours are proposals) or your own"},
 }
 

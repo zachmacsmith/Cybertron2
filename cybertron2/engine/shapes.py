@@ -104,8 +104,8 @@ def _nearest(mind, word) -> str:
 
 # the words a reply may put first in "do" before the craft or what it acts on ("learn boil salt", "make wicker trap", "set the
 # door"): a shape, a face or a kept verb (fault 5 of live run 1, W-102)
-RULE_DO = {"first": "first", "eat first": "first", "hold back": "hold back", "keep back": "hold back", "fallback": "fallback"}
-BOOK_KINDS = ("go", "keep", "hold back", "first", "eat", "move", "tend", "chore", "drop", "fallback", "eat first")   # book.KINDS
+RULE_DO = {"first": "first", "eat first": "first", "fallback": "fallback"}
+BOOK_KINDS = ("keep", "first", "drop", "fallback", "eat first")             # rule kinds named in "what" of a change
 PEOPLE_KEYS = ("with", "person", "to", "from", "target", "who")
 CRAFT_KEYS = ("what", "craft", "line", "thing", "technique", "skill", "describe", "description", "text", "agreement", "name",
               "about", "how")                                   # a lesson's words wherever it was written (live run 1's replay, W-109)
