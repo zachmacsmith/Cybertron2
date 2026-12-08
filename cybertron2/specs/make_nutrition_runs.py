@@ -67,7 +67,6 @@ def spec(seed: int) -> dict:
     s["runs_set_nights"] = True                # the runs on their windows' set nights (D2-231; the level cue, D2-215, not built)
     s["generate"] = {
         "seed": seed, "settlements": 1, "household_size": 4, "warn_only": ["capacity", "dependence", "chokepoint"],
-        "bounds": {"per_min": 2, "per_spread": 3, "children_max": 18}, "sim": {"start": WW.RUNS_HISTORY},
         "features": copy.deepcopy(WW.river_spec(seed)["generate"]["features"]),
         "places": copy.deepcopy(PLACE)}
     return s

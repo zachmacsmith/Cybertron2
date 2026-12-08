@@ -146,7 +146,7 @@ def _settlement(d: dict):
 
 def places_layer(land: dict, reg, pl, nodes: dict, report: dict) -> dict:
     """The places layer: the settlements and the other nodes with their parcels, the roads and the picture's road cells, the people
-    planned (without the forward tree itself, made again from the lines when the people are written), the nodes in the world's
+    planned (each household's size and its working; their past is built when the people are written), the nodes in the world's
     format; and the land's fields this stage changed."""
     arrays, facts = _fields(reg.L, skip=("g",))
     stored, kinds = _store(arrays)
@@ -155,10 +155,9 @@ def places_layer(land: dict, reg, pl, nodes: dict, report: dict) -> dict:
     if "anchors" in facts:
         facts["anchors"] = {k: list(v) for k, v in facts["anchors"].items()}
     fchanged = {k: v for k, v in facts.items() if k not in land["facts"] or not _same(land["facts"][k], v)}
-    tree = None if pl.tree is None else {k: v for k, v in pl.tree.items() if k not in ("T", "hist")}
     carry = {"settlements": [_plain(dataclasses.asdict(s)) for s in pl.settlements],
              "extra": [_plain(dataclasses.asdict(s)) for s in pl.extra],
-             "roads": _plain(pl.roads), "pic": _plain(pl.pic), "tree": _plain(tree), "nodes": _plain(nodes)}
+             "roads": _plain(pl.roads), "pic": _plain(pl.pic), "tree": _plain(pl.tree), "nodes": _plain(nodes)}
     return {"stage": "places", "land_changed": {"facts": fchanged, "kinds": {k: kinds[k] for k in changed}, "arrays": changed},
             "carry": carry, "report": _report(report)}
 

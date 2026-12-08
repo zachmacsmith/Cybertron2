@@ -12,7 +12,6 @@ in the file (calendar, lifespan, children, cast, `base:`) is kept as written and
 from __future__ import annotations
 
 import copy
-import dataclasses
 from dataclasses import dataclass
 import hashlib
 import json
@@ -349,7 +348,7 @@ class Places:
     allnodes: list
     villages: list
     namer: object
-    tree: object = None            # the people made before the land (plan_people): the forward tree, or the backward build's sizes
+    tree: object = None            # the people planned before the land (plan_people): each household's size and its working
 
 
 @dataclass
@@ -437,39 +436,20 @@ def make_places(st: Setting, reg: Region) -> Places:
     return Places(settlements, extra, roads, pic, settlements + extra, villages, namer, tree)
 
 
-def _people_frame(st: Setting, n: int) -> tuple[dict, dict]:
-    """The bounds the people are drawn in and the history's settings: the statement's over the generated world's defaults."""
-    spec, gen = st.spec, st.gen
-    bounds = spec.get("bounds") or {"acting": [2 * n, 5 * n], "children_max": 3 * n, "youths_min": 0, "per_min": 1, "per_spread": 5,
-                                     **(gen.get("bounds") or {})}         # a world may narrow them (Zach, 10 Nov: most start working adults)
-    sim = spec.get("sim") or {"start": -36, "fertility": 0.24, "leave": 0.5, **(gen.get("sim") or {})}   # as the generated wide world
-    return bounds, sim
-
-
 def plan_people(st: Setting, villages: list):
-    """Stage 2b: the people, made for the households before any land is laid out (WV-8: one pass; D2-161). They depend on the
-    lines, their places' names and the seed, never the land: forward, the tree simulated and fitted (engine/generate.py);
-    backward, the present households drawn (peoplegen). Each village's `people` is then the number living, and its land is sized
-    to them. The world is written from the tree once it stands (make_people)."""
-    from cybertron2.engine import generate as GEN
-    lines = {line: {"place": s.name, "acting": [1, 4], "min_adults": 1} for s in villages for line in s.lines}
-    bounds, sim = _people_frame(st, len(lines))
-    base = _merged_for_people({"lines": lines, "bounds": bounds, "sim": sim}, st.settings)
-    pop = base.get("population") or {}
-    if pop.get("build") == "backward":
-        from cybertron2.peoplegen import world as PW
-        hh = PW.present(base, st.seed, {line: s.name for s in villages for line in s.lines}, pop)
-        count = {h["id"]: len(h["members"]) for h in hh}
-        working = {h["id"]: sum(1 for m in h["members"] if float(m.get("age", 0)) >= 12) for h in hh}
-        tree = {"build": "backward", "count": count, "working": working}
-    else:
-        T, hist, k = GEN.tree_forward(base, st.seed)
-        count = {line: sum(1 for n in T.p if T.alive(n) and T.p[n]["line"] == line) for line in lines}
-        working = {line: sum(1 for n in T.p if T.alive(n) and T.p[n]["line"] == line and T.age(n) >= 12) for line in lines}
-        tree = {"build": "forward", "T": T, "hist": hist, "try": k, "count": count, "working": working}
+    """Stage 2b: the people, made for the households before any land is laid out (WV-8: one pass; D2-161): the present households
+    drawn (peoplegen, the one build: DV-12). They depend on the lines, their places' names and the seed, never the land. Each
+    village's `people` is then the number living, and its land is sized to them; their past is built when the world is written
+    (make_people)."""
+    from cybertron2.peoplegen import world as PW
+    base = _merged_for_people({"lines": {line: {"place": s.name} for s in villages for line in s.lines}}, st.settings)
+    hh = PW.present(base, st.seed, {line: s.name for s in villages for line in s.lines}, base.get("population") or {})
+    count = {h["id"]: len(h["members"]) for h in hh}
+    working = {h["id"]: sum(1 for m in h["members"] if float(m.get("age", 0)) >= 12) for h in hh}
+    tree = {"count": count, "working": working}
     for s in villages:
         s.people = sum(count.get(line, 0) for line in s.lines)
-    _note(st.report, "people planned", build=tree["build"], people={s.name: s.people for s in villages})
+    _note(st.report, "people planned", people={s.name: s.people for s in villages})
     return tree
 
 
@@ -581,7 +561,7 @@ def _stated(st: Setting) -> dict:
 
 
 def assemble(st: Setting, reg: Region, pl: Places, nodes: dict, hold: Holdings) -> dict:
-    """Stage 5: the world in the engine's format, with the wild layer's land summary and the bounds the people are drawn in."""
+    """Stage 5: the world in the engine's format, with the wild layer's land summary."""
     spec, gen, conf, seed, report, L = st.spec, st.gen, st.conf, st.seed, st.report, reg.L
     roads, allnodes, buildings, herds, lines = pl.roads, pl.allnodes, hold.buildings, hold.herds, hold.lines
     world = {k: v for k, v in spec.items() if k != "generate"}
@@ -600,7 +580,6 @@ def assemble(st: Setting, reg: Region, pl: Places, nodes: dict, hold: Holdings) 
     world.setdefault("claims", [])
     world["lines"] = lines
     world["_society"] = hold.society
-    world["bounds"], world["sim"] = _people_frame(st, len(lines))
     return world
 
 
@@ -624,21 +603,11 @@ def check_world(st: Setting, reg: Region, pl: Places, world: dict) -> list:
 
 
 def make_people(st: Setting, pl: Places, world: dict) -> None:
-    """Stage 7: the people (engine/generate.py), the ways they know, houses sized to them, and the economic checks on the world
+    """Stage 7: the people (peoplegen, written by engine/generate.py), the ways they know, houses sized to them, and the economic checks on the world
     as it will run (review 02zl)."""
-    gen, seed, settings, report, villages, tree = st.gen, st.seed, st.settings, st.report, pl.villages, pl.tree
-    from cybertron2.engine import generate as GEN
-    if tree["build"] == "forward" and "T" not in tree:                     # read from the places layer: the tree made again from the
-        again = plan_people(dataclasses.replace(st, report={}), villages)   # lines and the seed, as plan_people made it
-        if again["count"] != tree["count"]:
-            raise RuntimeError(f"the people planned again differ from the places layer's: {again['count']} against {tree['count']}")
-        tree = pl.tree = again
-    base = _merged_for_people(world, settings)
-    if tree["build"] == "backward":
-        from cybertron2.peoplegen import world as PW
-        built = PW.build(base, seed)
-    else:
-        built = GEN.spec_from_tree(base, seed, tree["T"], tree["hist"], {"seed": seed, "try": tree["try"]})
+    seed, settings, report, tree = st.seed, st.settings, st.report, pl.tree
+    from cybertron2.peoplegen import world as PW
+    built = PW.build(_merged_for_people(world, settings), seed)
     made = {}
     for a in built.get("agents", {}).values():
         made[a.get("household")] = made.get(a.get("household"), 0) + 1
@@ -648,8 +617,6 @@ def make_people(st: Setting, pl: Places, world: dict) -> None:
         if k in built:
             world[k] = built[k] if k != "generated" else {**world["generated"], "people": built[k]}
     world.pop("lines", None)
-    world.pop("bounds", None)
-    world.pop("sim", None)
     _note(report, "people made", people=len(world.get("agents") or {}), households=len(made))
 
 
@@ -810,7 +777,7 @@ def checks(L, conf, gen, settlements, extra, roads, world, settings) -> dict:
                                  "detail": f"{len(settlements)} of {want} at {conf['spacing_km']} km apart"}
     from cybertron2.capacity import interface as CI
     from cybertron2.engine.world import World
-    w = World({**settings, **{k: v for k, v in world.items() if k not in ("lines", "bounds", "sim")}, "agents": {},
+    w = World({**settings, **{k: v for k, v in world.items() if k not in ("lines",)}, "agents": {},
                "days": int(settings.get("days", 24))})
     caps = {s.name: round(s.people / max(1e-9, min(CI.keeps(w, s.key)["people"].values())), 2)
             for s in settlements if s.kind != "vacant"}                     # a vacant place: held by no one, no people to feed

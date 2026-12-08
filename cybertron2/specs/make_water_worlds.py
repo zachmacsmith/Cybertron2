@@ -61,9 +61,7 @@ RUNS_FRONTIER = {
 }
 RUNS_DAYS = 60                              # past a salmon return under the compressed year (D2-209: one world year, 32 days)
 RUNS_FARM = ("Middleham", "Lowstrand")       # the lower villages keep their fields on the floodplain (Zach via 37.4, 17 Nov)
-RUNS_LIFESPAN = 64                           # as the peoples worlds (Zach, 13 Nov), with a 16-year history: founders 36 to 42 at the
-RUNS_HISTORY = -16                           # run (Q-60 a; the 26-year history made them elders in a week); younger families, so up to
-                                             # 2 children a household (children_max 18; at 8 no tree fits)
+RUNS_LIFESPAN = 64                           # as the peoples worlds (Zach, 13 Nov)
 LAKE_PLACES = {
     "Meresby": {"households": 3, "on": "lake", "lake_km2": 2.0, "at": [25.0, 21.0], "within": 6.0, "food_share": 0.6},   # on the mere
 }
@@ -82,7 +80,6 @@ def river_spec(seed: int) -> dict:
     s = base("water_river", seed)
     s["generate"] = {
         "seed": seed, "settlements": 2, "household_size": 3, "warn_only": ["capacity"],
-        "bounds": {"per_min": 2, "per_spread": 3, "children_max": 4}, "sim": {"start": -26},
         "features": [
             # one large river from the northern fells to the southern edge (the sea beyond the window)
             {"kind": "river", "name": "the_river", "through": [[0.46, 1.0], [0.5, 0.82], [0.5, 0.5], [0.52, 0.18], [0.5, 0.0]],
@@ -104,7 +101,6 @@ def runs_spec(seed: int) -> dict:
     s["cast"] = {"head": "claude-sonnet-5-5", "middle": "claude-sonnet-5-5", "rest": "claude-haiku-5-5", "youth": "claude-haiku-5-5"}
     s["generate"] = {
         "seed": seed, "settlements": 3, "household_size": 3, "spacing_km": 11.0, "warn_only": ["capacity"],
-        "bounds": {"per_min": 1, "per_spread": 5, "children_max": 18}, "sim": {"start": RUNS_HISTORY},   # wider than the river world's: nine
                                                                                               # households need a looser people tree
         "features": copy.deepcopy(river_spec(seed)["generate"]["features"]),
         "places": {**copy.deepcopy(RUNS_PLACES), **copy.deepcopy(RUNS_FRONTIER)}}
@@ -115,7 +111,6 @@ def lake_spec(seed: int) -> dict:
     s = base("water_lake", seed)
     s["generate"] = {
         "seed": seed, "settlements": 1, "household_size": 3, "warn_only": ["capacity"],
-        "bounds": {"per_min": 2, "per_spread": 3, "children_max": 4}, "sim": {"start": -26},
         "features": [
             {"kind": "lake", "name": "the_mere", "area_km2": 2.5, "near": "Meresby"},   # made at its area where Meresby may lie,
                                                                                      # on a stream draining three times its area,

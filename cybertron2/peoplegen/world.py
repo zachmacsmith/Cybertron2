@@ -1,12 +1,11 @@
 """The backward build as a world's people stage (generation_redesign.md §6; WV-2).
 
-A world that sets `population: {build: backward}` is given its people here instead of by the forward simulation. Everything else
+Every world is given its people here (the one build, DV-12; the forward simulation is deleted). Everything else
 about writing them into the world (kin, memories, a feud, debts, friendships, crafts, tools, models, aims, beds and stores) is
 generate.py's own `spec_from_tree`, so the pipeline around it (landgen's two passes, the capacity and economy checks,
 livelihoods.fill, the gate check, births in a run) runs unchanged.
 
     population:
-      build: backward
       span: 80                     # years of history (default 80)
       households:                  # any household (a line) may be pinned, by members or by form
         Reed: {members: [{age: 42, sex: m, role: head}, {age: 38, sex: f, role: spouse}, {age: 9, sex: f}]}
