@@ -19,7 +19,3 @@ updated: "2026-12-08"
 
 ## Linked
 - parent: [[WA-7 The overhaul's build plan|The overhaul's build plan (WA-7)]]
-
-
-## Mentioned by
-- [[WA-8 Building phase 0 of the overhaul's build plan|Building phase 0 of the overhaul's build plan (WA-8)]]

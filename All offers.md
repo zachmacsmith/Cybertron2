@@ -21,13 +21,12 @@
 - [[OV-9 records tool|records tool (OV-9)]] (open)
 - [[OV-8 c2viz draw a generated world's river on its own cells and drop…|c2viz: draw a generated world's river on its own cells and drop… (OV-8)]] (open)
 - [[OA-7 Revise the overhaul's build plan|Revise the overhaul's build plan (OA-7)]] (open)
-- [[OA-6 Trimming the codebase further|Trimming the codebase further (OA-6)]] (open)
 - [[OV-6 Seed each water body's resident fish at a world's making in the wild…|Seed each water body's resident fish at a world's making in the wild… (OV-6)]] (open)
 - [[O-5 Reconcile the audits into the records|Reconcile the audits into the records (O-5)]] (open)
 - [[OA-2 Build the economy atlas as a reader|Build the economy atlas as a reader (OA-2)]] (open)
 - [[O-1 A first wiki generated from the spec as it stands, as a private page…|A first wiki generated from the spec as it stands, as a private page… (O-1)]] (open)
 
-## Closed (30)
+## Closed (32)
 - [[O-221 Rerun the Opus-heads arms on the code their worlds' 5.5 arms ran on|Rerun the Opus-heads arms on the code their worlds' 5.5 arms ran on (O-221)]]
 - [[O-220 Run all-Haiku 5.5 controls of Fallowmere|Run all-Haiku 5.5 controls of Fallowmere (O-220)]]
 - [[O-218 Publish the finished runs not yet on Hugging Face|Publish the finished runs not yet on Hugging Face (O-218)]]
@@ -41,8 +40,10 @@
 - [[OV-14 Split the built world into one layer file per stage|Split the built world into one layer file per stage (OV-14)]]
 - [[OV-13 Rebuild the society half of the generator from the ground up|Rebuild the society half of the generator from the ground up (OV-13)]]
 - [[OV-12 Open a records-only pull request from claudeeloquent-cori-2382wu to…|Open a records-only pull request from claude/eloquent-cori-2382wu to… (OV-12)]]
+- [[OA-8 Write the architecture itself as spec records in specarchitecture|Write the architecture itself as spec records in spec/architecture/ (OA-8)]]
 - [[OV-7 Write a process proposal against over-fitting|Write a process proposal against over-fitting (OV-7)]]
 - [[O-6 Set up the live check|Set up the live check (O-6)]]
+- [[OA-6 Trimming the codebase further|Trimming the codebase further (OA-6)]]
 - [[OA-5 Add cutting code to the build plan as a stated aim, not a line-count…|Add cutting code to the build plan as a stated aim, not a line-count… (OA-5)]]
 - [[OV-5 c2viz a generated world's river claims its own ground close up|c2viz: a generated world's river claims its own ground close up (OV-5)]]
 - [[O-4 Bridge the backward family-tree build into world generation as an…|Bridge the backward family-tree build into world generation as an… (O-4)]]

@@ -10,7 +10,7 @@ updated: "2026-12-08"
 *replaced, by zach · 8 Dec · spec: [[process - how_we_work|process/how_we_work]]*
 
 ## The rule
-**The overhaul's code reaches main one step at a time: each step's pull request merges on its own once Zach has looked at it, test code first ([[QA-30 How the overhaul's code reaches main|QA-30]] option (a)); not one long-lived branch approved as a whole.**
+**The overhaul's code reaches main one step at a time: each step's pull request merges on its own once Zach has looked at it, test code first ([[QA-30 How the overhaul's code reaches main|QA-30]] option (a)); not one long-lived branch approved as a whole.** (replaced by [[DA-12 The overhaul's code reaches main one step at a time|DA-12]])
 
 ## Where it came from
 conversation (8 Dec: "Go ahead with everything (8 Dec, answering [[QA-30 How the overhaul's code reaches main|QA-30]] with its recommendation (a))")
