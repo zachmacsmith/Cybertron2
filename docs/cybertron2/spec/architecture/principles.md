@@ -33,9 +33,8 @@ system may own what truly belongs to it. A new mechanism replaces the old one; i
 
 ## Open
 
-- Whether the overhaul replaces the postponement of the feature-package cut (QA-35).
 - Whether a mechanism has a lifecycle: local first, shared at its second user (QA-36).
 - Whether the overdue promotions are paced by content (QA-4).
 - Whether every feature declares a manifest (QA-5).
 
-*Current as of 8 Dec 2026: D2-353, D2-354, DR-1, D4-24, DA-8, DA-12.*
+*Current as of 8 Dec 2026: D2-353, D2-354, DR-1, D4-24, DA-8, DA-12, DA-13.*
