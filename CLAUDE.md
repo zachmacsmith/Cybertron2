@@ -24,7 +24,7 @@ from `records status`; commits from `records commit` (typed subjects and trailer
 
 **Ids carry their session** (DV-1, Zach 6 Dec: "Make that a rule that everyone knows"): every new record id is its kind letter,
 the code of the session that made it, and a number: `W2-4` (37.2), `Q4-12` (37.4), `OV-1` (c2viz), `D2-n` as decisions always
-were. Codes: 37.1 `1`, 37.2 `2`, 37.4 `4`, c2viz `V`, site `E`, stable `S`, lead `Z`, critic `R` (designer and critic for Claude designs and builds), builder `B` (builds WR-1); a new session gets one in `tools/records.py`
+were. Codes: 37.1 `1`, 37.2 `2`, 37.4 `4`, c2viz `V`, site `E`, stable `S`, lead `Z`, arch `A` (the engine's architecture overhaul, W-112), critic `R` (designer and critic for Claude designs and builds), builder `B` (builds WR-1); a new session gets one in `tools/records.py`
 (`SESSIONS`) before it records anything. Each session numbers only its own series, so ids never clash, whatever branch each is on.
 Ids made before 6 Dec keep their bare form (`W-107`). `records new` and `records decide` do this; never write an id by hand.
 
@@ -119,5 +119,12 @@ Full rules: `docs/cybertron2/README.md`.
   under a thread (D2-237): any session may change code, named for its thread; the area's owner is named on the merge.
 - Ask Zach before treating anything as decided; a question he answers in conversation is a decision only when he states it.
 - A session note that a proposal or the spec supersedes gets one line at its top pointing there; nothing is deleted.
+- **Code lands on main only through a short-lived branch and a pull request** (DA-4, Zach 7 Dec: "yes, make that the rule for
+  code"). This covers `cybertron2/`, `c2viz/`, `tests/`, `tools/` and `pyproject.toml`.
+  - One piece of work per branch, lasting days, not weeks.
+  - Rebase it onto main, and merge when its CI checks pass, with the area's owner named.
+  - An unfinished feature is merged dark, behind its pack switched off.
+  - Until the CI job exists, merge after running the touched modules' tests (D2-355).
+  - Records and documents keep going straight to main.
 - Small commits; `git pull --rebase` before every push. On a conflict in a shared log or index, keep both sides.
 - Work logs record work, not decisions. Board posts stay short and cite decision numbers and file paths.
