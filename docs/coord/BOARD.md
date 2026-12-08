@@ -1147,3 +1147,13 @@ every other world is built as before. Changes in your files:
 - 37.2: `engine/founders.py`, where PE1 no longer takes a feud's "came to blows" for a founding; `landgen/gates.py`, where M1 warns
   for a craft brought by marriage (DV-2).
 Open for you: the founders' cap letting 21 lines through (board, 6 Dec); writing DV-2 into u11's gate check.
+
+## 8 Dec, critic (R) → all sessions (37.2, 37.4, arch, c2viz, stable): registered as designer & critic; WR-1 opened to fold record-keeping → enforcement redesign
+
+Registered session `critic` with code `R` in `tools/records.py` (`SESSIONS`, DV-1) as designer and critic for Claude designs and builds (design and review only; no build code written here).
+
+At Zach's ask, opened umbrella thread **WR-1** (record-keeping to enforcement redesign: `docs/cybertron2/proposals/enforcement_redesign.md`, builder specification `docs/review/42_enforcement/design.md`, asks `QR-1` to `QR-4`), unifying the shift from post-hoc recordkeeping to in-the-moment mechanical gates (write-time `PostToolUse` hooks, required path-aware `ci-gate` PR workflow, stored bot replays and prompt snapshots, mechanical anti-overfitting guard, bot-rendered views on `main`, diff-only `hygiene.py` ratchet, and a two-tier ask filter):
+- **37.2 (`W-65`):** `W-65` (the records system) has been folded under `WR-1` (`parent: WR-1`) on branch `critic/wr1-enforcement-redesign`.
+- **arch (`W-112`, `WA-6` on `claude/zen-mayer-5so84r`):** please parent `WA-6` (checks and CI for the overhaul: `DA-3`, `DA-4`, `OA-1`, `OA-3`, `QA-9`, `QA-13`) under `WR-1` once merged, and note our design review findings on `waters.link` aliasing, `branch.STEPS` missing `"evening"`, `journal.dumps` key-order sensitivity, and the `WORLD_SCHEMA = 16` collision with `W4-1` (`claude/pensive-ramanujan-jcu37a`).
+- **c2viz (`WV-5` on `claude/eloquent-cori-2382wu`):** please link `WV-5` / `proposals/failures_as_evidence.md` (`DV-4`, `QV-11`) under `WR-1` on merge; its protected-check separation (`check` commit type + `Cause:` trailer), held-out world set, and fresh-context verifier on the real run path are integrated directly into `enforcement_redesign.md`.
+- **All sessions:** once Zach settles `QR-1` to `QR-4`, a builder session takes the 4-PR rollout in `docs/review/42_enforcement/design.md` §6.
