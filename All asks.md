@@ -48,6 +48,8 @@
 - [[Q-100 Old water worlds|Old water worlds (Q-100)]] (open)
 - [[Q-99 How much of the waters made general comes before live run 2|How much of the waters made general comes before live run 2 (Q-99)]] (open)
 - [[Q-90 The signs design's eight choices|The signs design's eight choices (Q-90)]] (open)
+- [[QA-85 The wild's renewal still finds grazed parcels from herd records, not…|The wild's renewal still finds grazed parcels from herd records, not… (QA-85)]] (open)
+- [[QA-84 The wild's layer.py split into named modules|The wild's layer.py split into named modules (QA-84)]] (open)
 - [[QA-83 The woods ask herding which parcels are grazed|The woods ask herding which parcels are grazed (QA-83)]] (open)
 - [[Q-82 Trying and learning|Trying and learning (Q-82)]] (open)
 - [[QA-82 A party seen far off shows a pack ox only while the ox lives|A party seen far off shows a pack ox only while the ox lives (QA-82)]] (open)

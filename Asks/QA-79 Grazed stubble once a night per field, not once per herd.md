@@ -26,5 +26,5 @@ none is recorded when all are housed. Default taken with the rest of this ask.
 
 
 ## Mentioned by
-- [[WA-21 The locality queue|The locality queue (WA-21)]]
+- [[QA-85 The wild's renewal still finds grazed parcels from herd records, not…|The wild's renewal still finds grazed parcels from herd records, not… (QA-85)]]
 - [[The world record's shape and its version|The world record's shape and its version]]

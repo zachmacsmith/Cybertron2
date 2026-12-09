@@ -9,7 +9,7 @@ updated: "2026-12-09"
 
 *queued · arch · touched 9 Dec (today)*
 
-> **Next:** Items 1 and 2 at their end state (notes: locality_queue.md): herding names 48 -> 37 (began at 38), reads 80 -> 16 (the wild's 12 wait on lane 2; 4 are tools reading saved worlds), core importers 11 -> 10, 0 past its interface, rule C done, E.4 demo f945700f6. Item 2: grazed head at the parcel ([[QA-79 Grazed stubble once a night per field, not once per herd|QA-79]]), fences at the parcels owner; trampling, the stray, the trampled sign, the plough team and the readiness dispatch left as imports, listed. Next: item 3 (farming carve, fields to s['farming']) while lane 2 (wild split) runs; then merge lane 2 and finish herding's wild reads. The end-of-day report says plainly: the import cycle (39) and imports inside functions (~391) are structural under rule D; lane 2 is held to the wild's imports out of its folder (now 148 on its branch, from 143); outside writes are unchanged since the baseline.
+> **Next:** Items 1, 2, 5 and 6 done; item 3 under way (notes: locality_queue.md). Item 3 so far: farming's interface (past it 23 -> 0, the wild's four imports too after lane 2's merge), the seed step out of world.py, its signs into farming/signs.py (names 46 -> 42), knowledge's unreachable crop checks removed. Next: the state move to s['farming']['crops'][pid] in two landings (A: one accessor, signatures to (w, pid), hashes identical; B: the accessor flipped, seeding, schema, rule C fields, FEATURE_RECORDS), checked by a flipped run with a tripwire on the parcels. Then item 4 (building).
 
 ## What it is
 Zach's redirect of 9 Dec ([[DA-24 The restructure's goal is locality|DA-24]]), from a review. Worktree scratchpad/ov, branch claude/arch-overhaul. Notes: docs/review/41_architecture/locality_queue.md (before and after numbers per item).
@@ -44,7 +44,9 @@ started
 - under it: [[QA-81 Herding's tests stay in tests while its code is carved into its…|Herding's tests stay in tests/ while its code is carved into its… (QA-81)]] (open)
 - under it: [[QA-82 A party seen far off shows a pack ox only while the ox lives|A party seen far off shows a pack ox only while the ox lives (QA-82)]] (open)
 - under it: [[QA-83 The woods ask herding which parcels are grazed|The woods ask herding which parcels are grazed (QA-83)]] (open)
-- under it: [[WA-22 Locality queue item 5, a parallel lane|Locality queue item 5, a parallel lane (WA-22)]] (queued)
+- under it: [[QA-84 The wild's layer.py split into named modules|The wild's layer.py split into named modules (QA-84)]] (open)
+- under it: [[QA-85 The wild's renewal still finds grazed parcels from herd records, not…|The wild's renewal still finds grazed parcels from herd records, not… (QA-85)]] (open)
+- under it: [[WA-22 Locality queue item 5, a parallel lane|Locality queue item 5, a parallel lane (WA-22)]] (done)
 - under it: [[WA-23 Locality queue item 6, a parallel lane|Locality queue item 6, a parallel lane (WA-23)]] (done)
 
 
@@ -59,6 +61,8 @@ started
 - [[QA-81 Herding's tests stay in tests while its code is carved into its…|Herding's tests stay in tests/ while its code is carved into its… (QA-81)]]
 - [[QA-82 A party seen far off shows a pack ox only while the ox lives|A party seen far off shows a pack ox only while the ox lives (QA-82)]]
 - [[QA-83 The woods ask herding which parcels are grazed|The woods ask herding which parcels are grazed (QA-83)]]
+- [[QA-84 The wild's layer.py split into named modules|The wild's layer.py split into named modules (QA-84)]]
+- [[QA-85 The wild's renewal still finds grazed parcels from herd records, not…|The wild's renewal still finds grazed parcels from herd records, not… (QA-85)]]
 - [[WA-12 Overnight run of 9 to 10 Dec on the restructure|Overnight run of 9 to 10 Dec on the restructure (WA-12)]]
 - [[WA-22 Locality queue item 5, a parallel lane|Locality queue item 5, a parallel lane (WA-22)]]
 - [[WA-23 Locality queue item 6, a parallel lane|Locality queue item 6, a parallel lane (WA-23)]]
