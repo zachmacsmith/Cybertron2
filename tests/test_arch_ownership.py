@@ -25,7 +25,7 @@ WRITES = {  # per record kind: places that change it from outside its owner
     "mind": 4,
     "nodes": 2,
     "offers": 5,
-    "parcels": 87,
+    "parcels": 4,
     "people": 12,
     "roads": 4,
     "unknown": 5,
@@ -47,7 +47,7 @@ READS = {  # per record kind: places that reach it from outside its owner
     "mind": 4,
     "nodes": 78,
     "offers": 9,
-    "parcels": 382,
+    "parcels": 378,
     "people": 218,
     "roads": 49,
     "unknown": 0,
@@ -80,7 +80,13 @@ READS = {  # per record kind: places that reach it from outside its owner
 # parcels writes 104 -> 87, offers 9 -> 5 (9 Dec): a name stands for what it was last bound to, and a new list of records is not
 # a record (the measure): a field's works and a fence copied before the night changes them (farm.py, herds.py), today's kills and
 # fights gathered in a new list (farm.py, verbs.py, settle.py, wild/layer.py), and an agreement's legs made anew from an offer's.
-OTHER = {"largest import cycle": 39, "imports inside functions": 420, "wild imports into the engine": 142, "engine modules wild imports": 28, "wild slot kinds": 44}
+# parcels writes 87 -> 4, reads 382 -> 378, imports inside functions 420 -> 414 (9 Dec): a parcel's record goes through its owners,
+# its ground, stocks, fence and the day's marks (engine/owners/parcels.py) and a field's holdings (engine/owners/holdings.py, moved
+# from farm.py), with a field's works as farm.py's facet; draw, add_res, set_res, set_share and shares moved out of world.py. The four
+# left: plots changing hands (world.p_plots, claims and holdings at once) and three building raises the measure maps to parcels.
+# wild 142 -> 146 statements (9 Dec): the wild's writes to parcels (its plants, willow, shallows, a dam, a hunt's kills) name the
+# parcels' owner (four files), where they wrote through set_res, set and the store.
+OTHER = {"largest import cycle": 39, "imports inside functions": 414, "wild imports into the engine": 146, "engine modules wild imports": 28, "wild slot kinds": 44}
 
 
 def test_writes_outside_each_owner_only_fall():
