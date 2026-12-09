@@ -199,7 +199,9 @@ READS = {  # per record kind: places that reach it from outside its owner
 # loaded on first use through building's interface and reading it, as its acts and signs do).
 # building's night into building (9 Dec, DA-24 item 4): the largest cycle 45 -> 46 (building/night.py, loaded on first use
 # through building's interface and reading it).
-OTHER = {"largest import cycle": 46, "imports inside functions": 307, "wild imports out of its folder": 105, "modules wild imports": 33, "wild slot kinds": 19,
+# building's prompt words into building (9 Dec, DA-24 item 4): the largest cycle 46 -> 47 (building/words.py, loaded on first use
+# through building's interface and reading it); imports inside functions 307 -> 308 (that first use).
+OTHER = {"largest import cycle": 47, "imports inside functions": 308, "wild imports out of its folder": 105, "modules wild imports": 33, "wild slot kinds": 19,
          "core reads of the packages": 48,
          "woods imports out of its folder": 7, "modules woods imports": 7, "woods slot kinds": 5}
 
@@ -210,7 +212,7 @@ OTHER = {"largest import cycle": 46, "imports inside functions": 307, "wild impo
 FEATURES = {
     "herding": {"core": 10, "features": 4, "outside": 0, "names": 37, "past interface": 0, "reads": 16},
     "farming": {"core": 14, "features": 6, "outside": 6, "names": 42, "past interface": 0, "reads": 0},   # herding's husbandry and signs (item 2); names 45 -> 46: the seed step out of world (seed_soil, seed_field for normalise_crop), seed_soil goes with the state move
-    "building": {"core": 12, "features": 3, "outside": 3, "names": 49, "past interface": 0, "reads": 322},
+    "building": {"core": 12, "features": 3, "outside": 3, "names": 44, "past interface": 0, "reads": 319},
     "wild": {"core": 1, "features": 0, "outside": 3, "names": 21, "past interface": 0, "reads": 0},
     "woods": {"core": 0, "features": 0, "outside": 2, "names": 4, "past interface": 2, "reads": 0},
     "life": {"core": 10, "features": 1, "outside": 3, "names": 23, "past interface": 14, "reads": 0},
