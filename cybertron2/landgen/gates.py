@@ -22,6 +22,7 @@ from cybertron2.engine import day as DY, verbs as V
 from cybertron2.engine.data import ITEMS, TECHNIQUES, WATER_WORKS
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
+from cybertron2.engine.owners import people as PE
 from cybertron2.engine import clocks as CK
 from cybertron2.engine import gear as GE
 from cybertron2.engine import knowledge as KN
@@ -85,7 +86,7 @@ def probe(spec: dict) -> dict:
                 folk = sorted(knowers, key=lambda n: (not knows(n, tech), n)) or sorted(n for n in w.s["people"] if grown(w, n))
                 if not folk:
                     continue
-                w.s["people"][folk[0]]["at"] = nid
+                PE.placed(w.s, folk[0], nid)
                 moved = True
             who = folk[0]
             if tech == "reap":                                             # try reaping on the day the first crop here ripens
