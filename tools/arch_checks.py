@@ -73,7 +73,7 @@ def merge_base(ref: str) -> str:
 
 def load(args) -> int:
     sys.path.insert(0, str(ROOT))
-    from cybertron2.engine import iface, run as R, schema as SC
+    from cybertron2.engine import iface, run as RUN, schema as SC
     from c2viz import touch
 
     faults, lines = [], ["## Load check (held-out worlds, a bot run of %d days each)" % args.days, ""]
@@ -90,7 +90,7 @@ def load(args) -> int:
             out = Path(tmp) / spec.replace("/", "_")
             try:
                 with contextlib.redirect_stdout(io.StringIO()):
-                    R.run(str(ROOT / "cybertron2/specs" / spec), out, days=args.days, bots=True)
+                    RUN.run(str(ROOT / "cybertron2/specs" / spec), out, days=args.days, bots=True)
                 s = json.loads((out / "state.json").read_text())
             except Exception as e:                                       # noqa: BLE001  a world that will not run is the finding
                 faults.append((spec, "run", f"{type(e).__name__}: {e}"))
@@ -312,11 +312,11 @@ def play(args) -> int:
     import hashlib
     import sqlite3
     import zlib
-    from cybertron2.engine import run as R
+    from cybertron2.engine import run as RUN
     out = Path(args.out)
     bots = {"true": True, "runs": "runs"}[args.bots]
     with contextlib.redirect_stdout(io.StringIO()):
-        R.run(args.spec, out, days=args.days, bots=bots)
+        RUN.run(args.spec, out, days=args.days, bots=bots)
     con = sqlite3.connect(str(out / "run.db"))
     steps, final = {}, None
     for step, z in con.execute("SELECT s.step, c.z FROM steps s JOIN checkpoints c ON c.step = s.step AND c.attempt = s.attempt "

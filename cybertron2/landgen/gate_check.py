@@ -162,18 +162,18 @@ def people_checks(world: dict) -> list:
 def check(world: dict, probe=True) -> dict:
     """The three passes on a world as written. Returns {"verdict": pass | refuse, "refuse", "warn", "report", "making", "probe"}."""
     from cybertron2.engine.world import World
-    from cybertron2.landgen import gates as G
+    from cybertron2.landgen import gates as GAT
     out = people_checks(world)
     with contextlib.redirect_stdout(io.StringIO()):
         w = World(copy.deepcopy(world))
     from cybertron2.engine import day as DY
     w.s["today"] = DY.blank_today()
-    making = [f.__dict__ for f in G.making_gates(w)] + [f.__dict__ for f in G.probe_making(w)]
+    making = [f.__dict__ for f in GAT.making_gates(w)] + [f.__dict__ for f in GAT.probe_making(w)]
     for f in making:
         out.append({"check": f["check"], "level": f["level"], "who": f.get("household"), "text": f["text"]})
     pr = None
     if probe:
-        pr = G.summary(G.probe(copy.deepcopy(world)))
+        pr = GAT.summary(GAT.probe(copy.deepcopy(world)))
         for t in pr["shut everywhere"]:
             out.append({"check": "probe", "level": "report", "who": None, "text": f"{t}: shut everywhere in the dry probe"})
         for c in pr["crashes"]:
