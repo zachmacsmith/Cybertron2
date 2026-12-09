@@ -317,7 +317,7 @@ class Here:
 
     def herd(self, x=None):
         hs = self.herds()
-        from cybertron2.engine.features.farming import farm as FM
+        from cybertron2.engine.features.herding import state as HO
         t = TG.resolve(self._w, self.name, x)                                  # a tag, or a name one knows (D4-68)
         if t:
             return next((hid for hid, h in hs.items() if h.get("tag") == t), None)
@@ -325,7 +325,7 @@ class Here:
         hit = [hid for hid, h in hs.items() if not x or x in (hid.lower(), h["name"].lower(), TG.strip(h["name"]).lower(), h["kind"],
                                                               "cattle", "the herd", "herd", str(h.get("base_name") or "").lower())
                or TG.strip(h["name"]).lower().startswith(x)]
-        return next((hid for hid in hit if FM.head(hs[hid]) > 0), hit[0] if hit else None)
+        return next((hid for hid in hit if HO.head(hs[hid]) > 0), hit[0] if hit else None)
 
     def fittings(self, kind) -> list:
         """Buildings here with this fitting that the agent can get into."""

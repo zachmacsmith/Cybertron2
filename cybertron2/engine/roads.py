@@ -21,7 +21,6 @@ from cybertron2.engine import environment as EV, fuse as FUS, things as TH
 from cybertron2.engine.data import ITEMS, LANDMARKS, ROADS, TERRAIN
 from cybertron2.engine.world import Refused
 from cybertron2.engine import agreements as AG
-from cybertron2.engine.features.farming import farm as FM
 from cybertron2.engine.features.herding import herds as HD
 from cybertron2.engine import layout as LY
 from cybertron2.engine import perceive as PC
@@ -408,7 +407,7 @@ def _herd_finds(w, today, rec, members, t, pos):
         finder = next((n for n in members if w.rng("herd-find", w.d, n, hid).random() < herd_chance(w, n, hid, pos)), None)
         if finder:
             today["road"]["herds"].append({"id": f"herd:{hid}:{finder}:{w.d}", "kind": "herd", "road": t["road"], "pos": pos, "herd": hid,
-                                           "members": members, "finder": finder, "label": f"{FM.herd_words(h)} loose by the road"})
+                                           "members": members, "finder": finder, "label": f"{HO.herd_words(h)} loose by the road"})
             rec.setdefault("herds", []).append({"by": finder, "herd": hid})
 
 
@@ -416,15 +415,15 @@ def _driven_splits(w, today, rec, members, t, pos):
     """A group breaking off a herd the party accompanies (D2-128): a call only if it is a quarter of the herd or 3 head or more and a
     drover notices it (D2-127)."""
     for hid, h in list(w.s["herds"].items()):
-        if h.get("with") not in members or FM.head(h) <= 0:
+        if h.get("with") not in members or HO.head(h) <= 0:
             continue
-        n = FM.head(h)
+        n = HO.head(h)
         r = {"herds": []}
         new = HD.split(w, hid, r, drove=len(members))
         if not new:
             continue
         HO.strayed(w, t["road"], new, w.d, t["from"], t["road"])
-        k = FM.head(w.s["herds"][new])
+        k = HO.head(w.s["herds"][new])
         rec.setdefault("splits", []).append({"herd": hid, "new": new, "head": k})
         big = k >= float(HERDS["call"]["share"]) * n or k >= int(HERDS["call"]["head"])
         saw = next((m for m in members if w.rng("split-see", w.d, m, new).random() < herd_chance(w, m, new, pos)), None)
@@ -628,7 +627,7 @@ def _ch_let_go(w, today, name, e, a):
 
 
 def FM_words(w, hid) -> str:
-    return FM.herd_words(w.s["herds"][hid])
+    return HO.herd_words(w.s["herds"][hid])
 
 
 def _party_words(w, members) -> str:

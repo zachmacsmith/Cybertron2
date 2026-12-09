@@ -14,6 +14,7 @@ from __future__ import annotations
 import re
 from cybertron2.engine.data import SEASONS
 from cybertron2.engine.world import and_list
+from cybertron2.engine.features.herding import state as HO
 from cybertron2.engine.features.farming import farm as FM
 from cybertron2.engine import gear as GE
 from cybertron2.engine import learning as LR
@@ -1002,7 +1003,7 @@ def HE8(c):
     """Fodder a head a night (farm._herds: a beast's need is 1, a bundle of hay is 1 fodder: ITEMS hay); stalls' saving; the herd's
     head and winter's nights."""
     hs = [h for _, h in _herds_of(c, c.hh)]
-    n = sum(FM.head(h) if "count" not in h else int(h["count"]) for h in hs) if hs else 0
+    n = sum(HO.head(h) if "count" not in h else int(h["count"]) for h in hs) if hs else 0
     if not n:
         return None
     d = _season_days(c)
@@ -1824,7 +1825,7 @@ def HL(c):
     for ref in holds.get("herd") or []:
         h = (c.world.get("herds") or {})[ref.split(":", 1)[1]]
         p = next((n["parcels"][h["parcel"]] for n in c.world["nodes"].values() if h.get("parcel") in (n.get("parcels") or {})), {})
-        names.append(f"{FM.head(h)} beasts on {p.get('name', 'the common')}, which {keepers.get(ref)} herds")
+        names.append(f"{HO.head(h)} beasts on {p.get('name', 'the common')}, which {keepers.get(ref)} herds")
         facts.append("they want hay through the winter")
     if all(keepers.get(bid) == c.name for bids in holds.values() for bid in bids):
         return None                                                      # the keeper of all of them has their keeper lines

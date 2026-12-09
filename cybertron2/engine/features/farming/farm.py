@@ -29,7 +29,7 @@ from cybertron2.engine.world import and_list
 from cybertron2.engine import tags as TG
 from cybertron2.engine.outcomes import Bern
 
-from cybertron2.engine.features.herding.state import ROLE_OF, ROLE_WORD, ROLES, head, herd_words  # noqa: F401  the herds' queries
+from cybertron2.engine.features.herding.state import ROLE_OF, ROLE_WORD, ROLES, head, herd_words  # the herds' queries farm reads
 
 
 # ---------------------------------------------------------------------- crops: shared arithmetic

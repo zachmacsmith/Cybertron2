@@ -297,7 +297,7 @@ def verb_here(here, verb) -> bool:
 
 def when_holds(here, when) -> bool:
     """Whether a world condition an act's `when` names holds here (roads, herds, children, an evening)."""
-    return not when or (when == "roads" and bool(here.roads())) or (when == "herds" and any(FM.head(h) > 0 for h in here.herds().values())) \
+    return not when or (when == "roads" and bool(here.roads())) or (when == "herds" and any(HO.head(h) > 0 for h in here.herds().values())) \
         or (when == "children" and here.children_on())
 
 
