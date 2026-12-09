@@ -19,11 +19,19 @@ def test_a_record_with_an_unknown_or_missing_part_or_a_key_twice_is_refused():
         PKG._shape("renewal", parts, [("x", {"rule": "m:f"}), ("x", {"rule": "m:g"})])
 
 
-def test_a_part_that_does_not_take_its_declared_arguments_is_refused(monkeypatch):
-    monkeypatch.setitem(PKG._REFS, "fake:rule", lambda p, res: 0.0)
-    monkeypatch.setattr(PKG, "slot", lambda name: [("fake", {"rule": "fake:rule"})] if name == "renewal" else [])
+def _fake(tmp_path, monkeypatch, src):
+    (tmp_path / "fake_package_code.py").write_text(src)
+    monkeypatch.syspath_prepend(str(tmp_path))
+    monkeypatch.setattr(PKG, "_DEFS", {})
+
+
+def test_a_part_that_does_not_take_its_declared_arguments_is_refused_with_no_import(tmp_path, monkeypatch):
+    import sys
+    _fake(tmp_path, monkeypatch, "raise RuntimeError('imported')\ndef rule(p, res):\n    return 0.0\n")
+    pk = PKG.Package(name="fake", renewal=(("fake", {"rule": "fake_package_code:rule"}),))
     with pytest.raises(TypeError, match="does not take 3 arguments"):
-        PKG.check()
+        PKG._check((pk,))
+    assert "fake_package_code" not in sys.modules
 
 
 def test_a_renewal_rule_record_gives_its_rule_context_and_after():
@@ -46,9 +54,10 @@ def test_a_hook_point_is_declared_and_its_callables_come_in_load_order():
         PKG.hook("work.no_such_point")
 
 
-def test_a_hook_point_that_does_not_take_its_declared_arguments_is_refused(monkeypatch):
-    monkeypatch.setitem(PKG._REFS, "fake:meet", lambda here: None)
-    monkeypatch.setattr(PKG, "_paths", lambda name, point: ["fake:meet"] if (name, point) == ("work", "meet") else [])
-    monkeypatch.setattr(PKG, "RECORDS", {})
+def test_a_hook_point_that_does_not_take_its_declared_arguments_or_is_not_a_function_is_refused(tmp_path, monkeypatch):
+    _fake(tmp_path, monkeypatch, "def meet(here):\n    return None\nlater = meet\ndef any_(*xs):\n    return None\n")
     with pytest.raises(TypeError, match="work.meet"):
-        PKG.check()
+        PKG._check((PKG.Package(name="fake", work={"meet": "fake_package_code:meet"}),))
+    with pytest.raises(TypeError, match="not a function"):
+        PKG._check((PKG.Package(name="fake", work={"meet": "fake_package_code:later"}),))
+    PKG._check((PKG.Package(name="fake", work={"meet": ("fake_package_code:any_",)}),))
