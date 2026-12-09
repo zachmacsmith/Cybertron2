@@ -529,6 +529,12 @@ def private_uses(where="tests") -> dict:
                     if a.name.startswith("_") and not a.name.startswith("__"):
                         out[feat] += 1
                     alias[a.asname or a.name] = feat
+            elif isinstance(n, ast.Import):
+                for a in n.names:
+                    if a.name.startswith(pre + ".") and a.asname:           # import features.x.mod as A
+                        feat = a.name[len(pre) + 1:].split(".")[0]
+                        if f"engine/features/{feat}/" not in rel:
+                            alias[a.asname] = feat
         for n in ast.walk(tree):
             if (isinstance(n, ast.Attribute) and isinstance(n.value, ast.Name) and n.value.id in alias
                     and n.attr.startswith("_") and not n.attr.startswith("__")):
