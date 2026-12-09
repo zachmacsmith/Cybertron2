@@ -11,7 +11,7 @@ The slots, each built when a feature first needed it (target.md §15 item 6), an
 | `rows` | (table, how, ref): rows or fields joined onto a shared table (`_joined`'s layers) | data.py |
 | `night` | (name, ref, after): a part of the night, run after the named core part | night.parts |
 | `here` | (namespace, ref): a class (here, world) giving the package's reads at a place: `here.<namespace>` | here.Here |
-| `work` | {point: ref or refs}: a package's parts of a technique's work, each point's arguments declared (`HOOKS`) | verbs._technique, verbs (take), knowledge.ready |
+| `work` | {point: ref or refs}: a package's parts of a technique's work, each point's arguments declared (`HOOKS`) | verbs._technique, verbs (take), verbs._tend, knowledge.ready |
 | `day` | {point: ref or refs}: a package's parts of the day: at dawn, the plans, an act's cost, after the acts, a lesson, a bot's units left |
 | `signs` | {point: ref or refs}: what a package adds to the signs: at a place, on a parcel, a parcel's context, after the facts, how a kill is read, the readings one has |
 | `building` | {point: ref or refs}: a package's parts of buildings: a building's line as seen, a rate at its fittings |
@@ -22,7 +22,6 @@ The slots, each built when a feature first needed it (target.md §15 item 6), an
 | `spate` | refs (w, parcel id) -> bool: water in spate or flood on a parcel tonight | process._ground_night |
 | `rats` | refs (w, node) -> rats a km2 about a place | stores.rats_at |
 | `faces` | (verb, ref (argument maker) -> [faces]): faces a package adds to a core act | verbs.VERB |
-| `tends` | refs (here, mind, act) -> words: what a package's tend act does (set gear) | verbs._tend |
 | `who` | (name, ref (here) -> bool): a condition a shape may name | iface.allowed |
 | `builds` | modules with reads(what), build(here, mind, a, party, what), left(here, what, a): parts a package builds | verbs._build |
 | `sets` | modules with sets(thing), set_gap(here, mind, a), set_cost(here, a): things a package sets | verbs._set, verbs.cost |
@@ -59,7 +58,6 @@ class Package:
     spate: tuple = ()
     rats: tuple = ()
     faces: tuple = ()
-    tends: tuple = ()
     who: tuple = ()
     builds: tuple = ()
     sets: tuple = ()
@@ -91,7 +89,8 @@ HOOKS = {
              "meet": 2,        # (here, parcel id) -> words or None: what meets one at a site, ending the act (also at a heap)
              "extra": 1,       # (work): more that a technique's work gave, after its yield
              "notices": 4,     # (here, mind, tech, parcel id) -> words: what working a parcel showed of it
-             "ready": 6},      # (here, tech, technique row, parcel id, parcel, draws) -> words, '' (ready) or None
+             "ready": 6,       # (here, tech, technique row, parcel id, parcel, draws) -> words, '' (ready) or None
+             "tend": 3},       # (here, mind, act) -> words: what the tend act does with a package's placed things (set gear)
     "day": {"dawn": 1,           # (w): at dawn, after the arrivals, before the spec's signs
             "plans": 2,          # (w, plans): the day's plans read before the acts
             "act_cost": 4,       # (here, act, cost, units left) -> cost: a package's own cost of an act

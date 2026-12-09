@@ -2005,7 +2005,7 @@ def _tend(here, mind, a, party):
         here.record("tend", "tend the smoke", party)
         return out
     tech = KN.set_method(a.get("what"), here.packs) if a.get("what") else None              # one's own gear is tended by its owners, craft or none
-    fns = PKG.calls("tends")                                                   # a package's placed things (`tends`): set gear
+    fns = PKG.hook("work.tend")                                                # a package's placed things (`work.tend`): set gear
     if not fns:
         raise Refused("there is nothing here that you tend")
     out = fns[0](here, mind, a)
