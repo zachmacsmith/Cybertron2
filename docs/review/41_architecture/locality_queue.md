@@ -211,6 +211,38 @@ What is not achieved: the surface. 41 names, from 46 at the start of item 3. Whe
   fertility). Readers outside: c2viz's extract, the wild's plants (fertility, with farming off too), exchange, verbs' clearing,
   landgen's gates, signs' context.
 
+## Item 4: building (lane 4, merged 9 Dec, 934f54a1d)
+
+Lane 4 on claude/arch-building-lane, merged onto item 3.
+
+| measure | before | after |
+|---|---|---|
+| building's names | 68 | 46 |
+| past its interface | 16 | 0 |
+| reads of building records outside the folder | 347 | 283 |
+| core importers | 10 | 12 |
+| largest import cycle (whole engine, at the merge) | 42 | 48 |
+| imports inside functions (at the merge) | 306 | 298 |
+
+What moved into `features/building/`:
+- its interface, `api.py`;
+- its acts, from verbs.py;
+- its sign rows and context, from signs.py;
+- its seed steps, from world.py;
+- its night: camps falling in, breaks, wear in levels;
+- its prompt words.
+
+Rules:
+- **C:** `state.py` declares 16 record fields and a world file's entry types; they are checked at seeding, not yet at a raise.
+- **E.1 and E.3:** met.
+- **E.2:** not met. Two named queries (`name_of`, `store_of`) replaced 36 reads, and 283 remain. Other features keep 15 fields on
+  the record (LA-20).
+- **E.4:** met: a painted line on wattle fades with a lost level (QA-90).
+
+The behaviour check: 4 worlds x 4 days, identical to label lf. The whole suite with the tripwire: 1013 passed, 16 skipped.
+
+The cycle grew by six because each moved module still calls back into the core. Defaults: QA-90, QA-91.
+
 ## Item 5: the wild (lane 2, merged)
 
 Lane 2 (WA-22, claude/arch-wild-lane) split features/wild/layer.py along wild_split_map.md and gave the wild its interface
