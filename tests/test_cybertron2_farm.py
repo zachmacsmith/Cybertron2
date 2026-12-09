@@ -49,7 +49,7 @@ def in_season(w, season):
 
 
 def clear(w, pid):
-    w.s["parcels"][pid]["crop"] = None
+    FM.field(w.s, pid)["crop"] = None
 
 
 # ---------------------------------------------------------------------- crops
@@ -59,14 +59,14 @@ def test_dibbling_uses_less_seed_for_the_same_ground():
     clear(w, "long_field")
     give(w, "Edric", grain=40)
     do(w, "Edric", do="work", what="sow", at="Long Field", item="grain")
-    c = w.s["parcels"]["long_field"]["crop"]
+    c = FM.field(w.s, "long_field")["crop"]
     used_b, area_b = 40 - w.goods(w.hands("Edric"))["grain"], c["area"]
     w2 = in_season(world(), "spring")
     clear(w2, "long_field")
     give(w2, "Edric", grain=40)
     w2.apply("learn", "millbrook", person="Edric", tech="method: dibble", level="known", source="test")    # a learned way (D2-94)
     do(w2, "Edric", do="work", what="sow", method="dibble", at="Long Field", item="grain")
-    c2 = w2.s["parcels"]["long_field"]["crop"]
+    c2 = FM.field(w2.s, "long_field")["crop"]
     used_d = 40 - w2.goods(w2.hands("Edric"))["grain"]
     assert used_d < used_b and c2["area"] / used_d > area_b / used_b * 1.5        # about 40% less seed for the same ground (D2-54)
 
@@ -78,32 +78,32 @@ def test_breaking_the_soil_raises_the_harvest_and_turns_up_stone():
     give(w, "Edric", grain=10, crude_tool=1)
     for _ in range(16):
         do(w, "Edric", do="work", what="hoe", at="Long Field")
-    assert w.s["parcels"]["long_field"]["broken"] > 0.9
+    assert FM.field(w.s, "long_field")["broken"] > 0.9
     assert w.goods(w.hands("Edric")).get("stone", 0) > 0.5                     # fieldstone (D2-56)
     do(w, "Edric", do="work", what="sow", at="Long Field", item="grain")
-    broken = w.s["parcels"]["long_field"]["crop"]
+    broken = FM.field(w.s, "long_field")["crop"]
     w2 = in_season(world(), "spring")
     clear(w2, "long_field")
     give(w2, "Edric", grain=10)
     do(w2, "Edric", do="work", what="sow", at="Long Field", item="grain")
-    plain = w2.s["parcels"]["long_field"]["crop"]
+    plain = FM.field(w2.s, "long_field")["crop"]
     assert broken["base"] / broken["seed"] > 1.4 * plain["base"] / plain["seed"]  # D4-38: x1.5
 
 
 def test_reaping_by_ground_gives_straw_and_the_crop_wears_the_soil():
     w = world()
-    f0 = w.s["parcels"]["long_field"]["fertility"]
+    f0 = FM.field(w.s, "long_field")["fertility"]
     give(w, "Edric", crude_tool=1)
-    w.s["day"] = w.s["parcels"]["long_field"]["crop"]["ripe_day"]
+    w.s["day"] = FM.field(w.s, "long_field")["crop"]["ripe_day"]
     for _ in range(40):
-        if not w.s["parcels"]["long_field"]["crop"] or w.s["parcels"]["long_field"]["crop"]["area_left"] <= 1e-6:
+        if not FM.field(w.s, "long_field")["crop"] or FM.field(w.s, "long_field")["crop"]["area_left"] <= 1e-6:
             break
         do(w, "Edric", do="work", what="reap", at="Long Field")
     got = w.goods(w.hands("Edric"))
     assert got.get("grain", 0) > 10 and got.get("straw", 0) > 1
     NT.fields_night(w)
-    assert w.s["parcels"]["long_field"]["crop"] is None
-    assert w.s["parcels"]["long_field"]["fertility"] < f0                      # a grain crop takes from the soil (D4-39)
+    assert FM.field(w.s, "long_field")["crop"] is None
+    assert FM.field(w.s, "long_field")["fertility"] < f0                      # a grain crop takes from the soil (D4-39)
 
 
 def test_the_cold_kills_a_growing_crop_unless_hardy():
@@ -118,20 +118,20 @@ def test_the_cold_kills_a_growing_crop_unless_hardy():
     while w.calendar()["season"] != "winter":
         w.s["day"] += 1
     for pid in ("long_field", "brook_field"):
-        c = dict(w.s["parcels"][pid]["crop"])
+        c = dict(FM.field(w.s, pid)["crop"])
         c.update({"progress": 0.5, "lying": False, "g": 8, "q": 4.0, "n": 4, "stand": 1.0})   # half grown when the winter comes
-        w.s["parcels"][pid]["crop"] = c
-    rye_area = w.s["parcels"]["brook_field"]["crop"]["area_left"]
-    a0 = w.s["parcels"]["long_field"]["crop"]["area_left"]
+        FM.field(w.s, pid)["crop"] = c
+    rye_area = FM.field(w.s, "brook_field")["crop"]["area_left"]
+    a0 = FM.field(w.s, "long_field")["crop"]["area_left"]
     NT.fields_night(w)
-    a1 = w.s["parcels"]["long_field"]["crop"]["area_left"]
+    a1 = FM.field(w.s, "long_field")["crop"]["area_left"]
     assert abs(a1 - a0 * (1 - w.p["farming"]["frost_loss"])) < 1e-6           # the cold thins a tender crop night by night (D4-106)
     while w.calendar(w.d + 1)["season"] == "winter":
         w.s["day"] += 1
         NT.fields_night(w)
-    c = w.s["parcels"]["long_field"]["crop"]
+    c = FM.field(w.s, "long_field")["crop"]
     assert c is None or c["area_left"] < 0.15 * a0                            # a winter takes most of it
-    rye = w.s["parcels"]["brook_field"]["crop"] or {}
+    rye = FM.field(w.s, "brook_field")["crop"] or {}
     assert rye.get("crop") == "winter grain" and rye["area_left"] == rye_area   # rye is hardy
     w2 = world()
     in_season(w2, "spring")
@@ -139,11 +139,11 @@ def test_the_cold_kills_a_growing_crop_unless_hardy():
     give(w2, "Edric", grain=10)
     do(w2, "Edric", do="work", what="sow", at="Long Field", item="grain")
     in_season(w2, "winter")
-    c = dict(w2.s["parcels"]["long_field"]["crop"])
+    c = dict(FM.field(w2.s, "long_field")["crop"])
     c.update({"lying": False, "area_left": c["area"] * 0.025})
-    w2.s["parcels"]["long_field"]["crop"] = c
+    FM.field(w2.s, "long_field")["crop"] = c
     NT.fields_night(w2)
-    assert w2.s["parcels"]["long_field"]["crop"] is None and w2.s["parcels"]["long_field"]["dead"]["kind"] == "barley"
+    assert FM.field(w2.s, "long_field")["crop"] is None and FM.field(w2.s, "long_field")["dead"]["kind"] == "barley"
     assert any("the frost has killed" in e["text"] for e in w2.s["events"])
 
 
@@ -153,9 +153,9 @@ def test_a_failed_crop_shows_blight_and_gives_nothing():
     clear(w, "long_field")
     give(w, "Edric", grain=10)
     do(w, "Edric", do="work", what="sow", at="Long Field", item="grain")
-    w.s["parcels"]["long_field"]["crop"] = {**w.s["parcels"]["long_field"]["crop"], "progress": 0.5, "lying": False}
+    FM.field(w.s, "long_field")["crop"] = {**FM.field(w.s, "long_field")["crop"], "progress": 0.5, "lying": False}
     NT.fields_night(w)
-    assert w.s["parcels"]["long_field"]["crop"]["shown_failed"]
+    assert FM.field(w.s, "long_field")["crop"]["shown_failed"]
     assert any("blight" in e["text"] for e in w.s["events"])
 
 
@@ -166,7 +166,7 @@ def test_seed_selection_ripens_sooner():
     give(w, "Edric", grain=10)
     w.s["know"]["Edric"]["select seed"] = {"level": "known", "skill": 1.0, "seen": 0, "wins": 0, "fails": 0, "source": "", "since": -1}
     do(w, "Edric", do="work", what="sow", at="Long Field", item="grain")
-    g = w.s["parcels"]["long_field"]["crop"]["ripe_day"] - w.d
+    g = FM.field(w.s, "long_field")["crop"]["ripe_day"] - w.d
     assert g < FM.grow_days(w.year_days(), "grain")                            # D2-65
 
 
@@ -190,13 +190,13 @@ def test_ditching_holds_only_when_one_who_knows_how_works_on_it():
     do(w, "Sibyl", do="work", what="ditch", at="Brook Field")
     assert do(w, "Sibyl", do="work", what="ditch", at="Long Field").startswith("Refused")   # not wet ground
     NT.fields_night(w)
-    assert w.s["parcels"]["brook_field"]["works"]["units"] == 0               # nobody who knows how laid them out
+    assert FM.field(w.s, "brook_field")["works"]["units"] == 0               # nobody who knows how laid them out
     w.s["know"]["Edric"]["ditch"] = {"level": "known", "skill": 1.0, "seen": 0, "wins": 0, "fails": 0, "source": "", "since": -1}
     w.s["day"] += 1
     do(w, "Sibyl", do="work", what="ditch", at="Brook Field")
     do(w, "Edric", do="work", what="ditch", at="Brook Field")
     NT.fields_night(w)
-    assert w.s["parcels"]["brook_field"]["works"]["units"] > 1.5              # D2-66
+    assert FM.field(w.s, "brook_field")["works"]["units"] > 1.5              # D2-66
     assert FM.ground_mult(w.p, w, "brook_field") > 0.75
 
 
@@ -348,7 +348,7 @@ def test_a_plough_or_hoe_breaks_the_unbroken_ground_before_turning_a_crop_under(
     clear(w, "long_field")
     give(w, "Edric", grain=6, crude_tool=1)
     do(w, "Edric", do="work", what="sow", at="Long Field", item="grain")
-    par = w.s["parcels"]["long_field"]
+    par = FM.field(w, "long_field")
     sown = par["crop"]["area_left"]
     for _ in range(4):
         r = do(w, "Edric", do="work", what="hoe", at="Long Field")
@@ -364,9 +364,9 @@ def test_a_hired_worker_puts_the_work_into_the_employers_store():
     w = world()
     give(w, "Simkin", crude_tool=1)
     PE.placed(w.s, "Simkin", "millbrook")
-    w.s["day"] = w.s["parcels"]["long_field"]["crop"]["ripe_day"]
+    w.s["day"] = FM.field(w.s, "long_field")["crop"]["ripe_day"]
     assert "into Reed House" in do(w, "Simkin", do="work", what="reap", at="Long Field", **{"for": "the Reeds"})   # a gift of work
-    w.s["parcels"]["brook_field"]["crop"] = None
+    FM.field(w.s, "brook_field")["crop"] = None
     w.s["containers"][w.s["buildings"]["reed_house"]["stock"]]["goods"]["grain"] = 20.0
     in_season(w, "spring")
     assert "no grain to sow" in do(w, "Simkin", do="work", what="sow", at="Brook Field", item="grain", on="the Hales",
@@ -389,7 +389,7 @@ def test_work_owed_to_a_person_counts_for_their_household():
     w = world()
     give(w, "Simkin", crude_tool=1)
     PE.placed(w.s, "Simkin", "millbrook")
-    w.s["day"] = w.s["parcels"]["long_field"]["crop"]["ripe_day"]
+    w.s["day"] = FM.field(w.s, "long_field")["crop"]["ripe_day"]
     w.s["agreements"]["A1"] = {"node": "millbrook", "day": w.d, "status": "open", "parties": ["Simkin", "Edric"],
                                "legs": [{"work": 1, "done": 0, "by": None, "from": "Simkin", "to": "Edric", "when": {}}]}
     assert "into Reed House" in do(w, "Simkin", do="work", what="reap", at="Long Field", **{"for": "the Reeds"})

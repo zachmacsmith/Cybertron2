@@ -14,6 +14,7 @@ from cybertron2.engine.features.herding import api as HG
 from cybertron2.engine.world import World, load_spec
 from cybertron2.engine.owners import people as PE
 from cybertron2.engine.owners import parcels as PA
+from cybertron2.engine.features.farming import api as FMA
 
 SPEC = load_spec("cybertron2/specs/valley_s5.yaml")
 
@@ -269,13 +270,13 @@ def test_a_hungry_unherded_herd_crosses_several_parcels_and_tramples_a_field_whi
     w.s["day"] = 3                                                                  # the barley in North Field is ripe
     w.s["parcels"]["bf_pasture"]["res"]["grass"]["S"] = 0.0
     HO.hunger(w, w.s["herds"]["cattle"]["node"], "cattle", 2)
-    before = w.s["parcels"]["north_field"]["crop"]["left"]
+    before = FMA.field(w.s, "north_field")["crop"]["left"]
     way = HD.wander(w, "cattle", {"herds": []})
     assert len(way) >= 2 and w.s["herds"]["cattle"]["parcel"] == "north_field"
-    c = w.s["parcels"]["north_field"]["crop"]
+    c = FMA.field(w.s, "north_field")["crop"]
     assert abs(before - c["left"] - before * 0.01 * 8) < 0.01 and c["trampled"]["by"] == "cattle"   # 1% a head (D2-123)
     w2 = barleyfield()
-    w2.s["parcels"]["north_field"]["crop"]["ripe_day"] = 60
+    FMA.field(w2.s, "north_field")["crop"]["ripe_day"] = 60
     assert _escapes(w2, "cattle", 100, hungry=0) < 0.25                             # fed on good pasture: mostly stays (D2-123)
 
 
@@ -472,7 +473,7 @@ def test_a_trampled_field_shows_it_after_the_beasts_have_gone_home():
     w.s["parcels"]["bf_pasture"]["res"]["grass"]["S"] = 0.0
     HO.hunger(w, w.s["herds"]["cattle"]["node"], "cattle", 2)
     HD.wander(w, "cattle", {"herds": []})
-    assert w.s["parcels"]["north_field"]["crop"]["trampled"]["day"] == 3
+    assert FMA.field(w.s, "north_field")["crop"]["trampled"]["day"] == 3
     texts = [f["text"] for f in PC.facts(Here(w, "Ancel"))]
     assert any("hoof-marks and flattened barley in North Field" in t for t in texts)
 

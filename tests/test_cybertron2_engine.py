@@ -134,29 +134,29 @@ def test_taking_without_the_right_is_theft_and_using_against_a_claim_is_seen():
     w = world()
     r = do(w, "Sibyl", do="take", item="grain", qty=1, **{"from": "Hale House"})
     assert "not yours" in r and w.s["today"]["thefts"]
-    w.s["parcels"]["long_field"]["crop"]["ripe_day"] = 0
+    FM.field(w.s, "long_field")["crop"]["ripe_day"] = 0
     r = do(w, "Tiffany", do="work", what="reap", at="Long Field")
     assert "Reeds also claim" in r                                       # the Hales claim it too: a dispute, seen
 
 
 def test_farming_sow_ripen_reap_and_rot():
     w = world()
-    w.s["parcels"]["brook_field"]["crop"] = None
+    FM.field(w.s, "brook_field")["crop"] = None
     w.s["containers"][w.hands("Hamo")]["goods"]["grain"] = 6
     from cybertron2.engine.world import SEASONS
     w.start = (SEASONS.index("spring"), -w.d)
     assert do(w, "Hamo", do="work", what="sow", at="Brook Field", item="grain").startswith("You sowed")
-    c = w.s["parcels"]["brook_field"]["crop"]
+    c = FM.field(w.s, "brook_field")["crop"]
     assert c["lying"] and c["ripe_day"] == w.d + FM.grow_days(w.year_days(), "grain")   # spring: a full season's growth (D4-106)
     for _ in range(FM.grow_days(w.year_days(), "grain")):
         NT.fields_night(w)
         w.s["day"] += 1
-    c = w.s["parcels"]["brook_field"]["crop"]
+    c = FM.field(w.s, "brook_field")["crop"]
     assert c["progress"] == 1.0 and abs(c["quality"] - 1.0) < 1e-9 and w.d >= c["ripe_day"]
     left = c["left"]
     w.s["day"] = c["ripe_day"] + c["window"]
     NT.fields_night(w)
-    assert w.s["parcels"]["brook_field"]["crop"]["left"] < left          # rotting after the window (D2-12)
+    assert FM.field(w.s, "brook_field")["crop"]["left"] < left          # rotting after the window (D2-12)
 
 
 def test_building_a_house_and_living_in_it():

@@ -144,7 +144,7 @@ def _summer_world(generated, kind="wild boar"):
     from cybertron2.engine.features.farming import farm as FM
     for pid, par in w.s["parcels"].items():
         if par["node"] == "s1" and par["cover"] == "field" and not FM.standing(w, pid):
-            par["crop"] = {"kind": "barley", "crop": "grain", "sown": -10, "ripe_day": 40, "window": 20, "seed": 1, "area": par["size"],
+            FM.field(w, pid)["crop"] = {"kind": "barley", "crop": "grain", "sown": -10, "ripe_day": 40, "window": 20, "seed": 1, "area": par["size"],
                            "area_left": par["size"], "broken": 0, "weeded": 0, "base": 10.0 * par["size"], "rot": 1.0, "left": 10.0 * par["size"]}
     return w, WL
 
@@ -1054,7 +1054,8 @@ def test_rooks_pull_the_young_corn_beside_the_rookery_and_a_watch_keeps_them_off
         sid, site = next((k, v) for k, v in w.s["wild"]["sites"].items() if v["kind"] == "rookery")
         field = next(q for q in w.s["parcels"][site["parcel"]]["adj"] if w.s["parcels"][q]["cover"] == "field")
         par = w.s["parcels"][field]
-        par["crop"] = {"kind": "barley", "crop": "grain", "sown": w.d - 1, "ripe_day": w.d + 8, "window": 4, "seed": 1, "area": par["size"],
+        from cybertron2.engine.features.farming import api as FMA
+        FMA.field(w, field)["crop"] = {"kind": "barley", "crop": "grain", "sown": w.d - 1, "ripe_day": w.d + 8, "window": 4, "seed": 1, "area": par["size"],
                        "area_left": par["size"], "broken": 0, "weeded": 0, "base": 10.0 * par["size"], "rot": 1.0, "left": 10.0 * par["size"]}
         if watched:
             w.apply("set_wild", site["node"], path=["watch", field], value={"day": w.d, "by": "x", "scare": "clapper"})

@@ -10,6 +10,7 @@ from cybertron2.engine import roads as RD
 from cybertron2.engine import verbs as V
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
+from cybertron2.engine.features.farming import api as FMA
 
 PATH = "cybertron2/specs/region_c1.yaml"
 pytestmark = pytest.mark.skipif(not os.path.exists(PATH), reason="region_c not generated")
@@ -82,4 +83,4 @@ def test_the_merchant_can_lead_the_pack_ox_and_carry_100():
 def test_the_null_arm_has_the_same_people_and_can_keep_itself():
     w1, w0 = world(), world("cybertron2/specs/region_c0.yaml")
     assert sorted(w1.living()) == sorted(w0.living())
-    assert w0.s["parcels"]["aw_field"]["crop"] and w0.s["parcels"]["bf_copse"]["res"]["wood"]["S"] >= 100
+    assert FMA.field(w0.s, "aw_field")["crop"] and w0.s["parcels"]["bf_copse"]["res"]["wood"]["S"] >= 100

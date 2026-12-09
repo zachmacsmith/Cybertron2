@@ -150,7 +150,7 @@ def _scenario(monkeypatch):
         st["pop"][kind][ri], st["cond"][kind][ri] = d, c
     for pid, par in sorted(w.s["parcels"].items()):
         if par["node"] == "s1" and par["cover"] == "field" and not FM.standing(w, pid):
-            par["crop"] = {"kind": "barley", "crop": "grain", "sown": -10, "ripe_day": 40, "window": 20, "seed": 1, "area": par["size"],
+            FM.field(w, pid)["crop"] = {"kind": "barley", "crop": "grain", "sown": -10, "ripe_day": 40, "window": 20, "seed": 1, "area": par["size"],
                            "area_left": par["size"], "broken": 0, "weeded": 0, "base": 10.0 * par["size"], "rot": 1.0, "left": 10.0 * par["size"]}
     log = []
     for _ in range(12):

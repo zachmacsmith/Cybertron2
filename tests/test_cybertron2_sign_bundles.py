@@ -220,7 +220,7 @@ def test_ploughing_reaping_and_picks_are_heard_beyond_the_field():
     _at(w, "Hamo", ["mb_pasture"])                                                  # two steps off
     assert 0 < _p(w, "Hamo", creak) < 0.5
     c = _world()
-    c.s["parcels"]["long_field"]["crop"] = {"kind": "barley", "crop": "grain", "area": 2, "area_left": 2, "ripe_day": 0, "sown": -10,
+    FM.field(c.s, "long_field")["crop"] = {"kind": "barley", "crop": "grain", "area": 2, "area_left": 2, "ripe_day": 0, "sown": -10,
                                              "seed": 1, "left": 10, "broken": 2}
     c.event("millbrook", "work", "Edric was reaping", actor="Edric", about=["parcel:long_field"], tech="reap")
     assert any("swish of sickles" in f["text"] for f in PC.facts(Here(c, "Odo")))

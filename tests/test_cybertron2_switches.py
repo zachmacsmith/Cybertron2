@@ -74,8 +74,8 @@ def test_packs_off_names_only_a_pack_on_by_default():
 
 def test_with_farming_off_nothing_farming_resolves_or_is_seeded():
     on, off = World(_spec(HAMLET)), World(_spec(HAMLET, packs_off=["farming"]))
-    assert any(p["crop"] for p in on.s["parcels"].values())
-    assert not any(p["crop"] or p["works"] for p in off.s["parcels"].values())         # the seeded crops are not there
+    assert any(p["crop"] for p in on.s["farming"]["crops"].values())
+    assert not any(p["crop"] or p["works"] for p in off.s["farming"]["crops"].values())   # the seeded crops are not there
     for t in FARMING:
         assert KN.resolve(t, packs=off.packs) is None and t not in PK.techniques(off.packs), t
         for al in TECHNIQUES[t].get("aliases") or []:
