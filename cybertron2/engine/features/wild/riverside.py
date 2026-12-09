@@ -19,6 +19,7 @@ from cybertron2.engine.features.wild.kinds import WATER_ROBBERS
 from cybertron2.engine.features.wild import layer as WL
 from cybertron2.engine.features.wild import setgear as WSG
 from cybertron2.engine.features.wild import mills as WMI
+from cybertron2.engine.data import ITEMS, RESOURCES, WATER_WORKS
 
 
 # ---------------------------------------------------------------------- the river: runs, weirs, the mill's gap (brief 5 §2, §3, §3a)
@@ -50,7 +51,6 @@ def _upstream(w, pid) -> int:
 
 
 def _catch_into(w, node, cid, kind, heads, why) -> None:
-    from cybertron2.engine.data import RESOURCES
     c = w.s["containers"][cid]
     tk = (RESOURCES.get(kind) or {}).get("taken") or {}
     held = any(float(q) > 1e-9 for q in c["goods"].values())
@@ -67,7 +67,6 @@ def _runs_night(w, m) -> dict:
     down meets the upstream gear first, one going up the downstream first; the otters rob the unwatched traps in the
     water; the river's flow wears the weirs and a spate wrecks the traps; and the runs move on (with tomorrow's cue, and the dams shut
     tonight holding a run going up as it arrives)."""
-    from cybertron2.engine.data import WATER_WORKS
     import copy
     st = w.s["wild"]["state"]
     if not RU.active(m):
@@ -295,7 +294,6 @@ def run_kinds(w, node, pid) -> list:
 def flow_tonight(w, node) -> str:
     """The river's flow tonight at a village (normal, high, spate, flood), from the catchment's rain today and before (as
     `_runs_night` reads it); normal where no river runs."""
-    from cybertron2.engine.data import WATER_WORKS
     try:
         if not WL.on(w) or not (w.s.get("wild") or {}).get("state"):
             return "normal"
@@ -318,7 +316,6 @@ def run_take(here, mind, tech, key, units, x=1.0) -> tuple:
     """Fishing by hand where a run is (brief 5 §3a.2: the fish held below a dam, or a run passing): the take's rule at the run's
     density on the village's water (meetings over `units`, a fifth of a km2 a unit; each taken at the method's chance). Returns
     (food, words)."""
-    from cybertron2.engine.data import ITEMS, RESOURCES
     w = here._w
     if not WL.on(w) or not (w.s.get("wild") or {}).get("state") or not _river_parcel(w, key):
         return 0.0, ""

@@ -20,6 +20,7 @@ from cybertron2.engine.features.wild.kinds import WARY
 from cybertron2.engine.features.wild.kinds import WARY_WORDS
 from cybertron2.engine.features.wild import layer as WL
 from cybertron2.engine.features.wild import riverside as WRS
+from cybertron2.engine.data import HERDS, ITEMS, NOTICING, PHYSICS, RESOURCES, SKILL, TECHNIQUES, THINGS
 
 
 RANGE_AREAS = ("near", "the wood around", "far")
@@ -27,7 +28,6 @@ RANGE_AREAS = ("near", "the wood around", "far")
 
 def _wanted(target, kinds) -> set:
     """The kinds a hunter's words name: a kind, or a family it is known by ("deer", "small game"); none for anything."""
-    from cybertron2.engine.data import RESOURCES
     t = str(target or "").strip().lower()
     if not t or t in ("anything", "whatever comes", "game", "any"):
         return set()
@@ -54,7 +54,6 @@ WARY_SEEN = 0.3      # the learned wariness at which an ordinary hunter sees the
 
 def carry_of(here, ox=None) -> float:
     """What one hunter can bring home (brief 4 §2.4; brief 4b §3.2): on foot, a pack's more, and a led beast's."""
-    from cybertron2.engine.data import HERDS, ITEMS, PHYSICS
     cap = float(PHYSICS["carry"]["foot"]) + float((ITEMS.get("pack") or {}).get("carry", 0.0)) * (1 if here.carried().get("pack", 0) >= 1 else 0)
     return cap + (float(HERDS["pack_ox"]["carry"]) if ox else 0.0)
 
@@ -68,7 +67,6 @@ def member(here, mind, out, m_skill, t, ox=None) -> dict:
 def take(here, mind, tech, key, place_name, out, m_skill, y, a) -> tuple:
     """A hunt by one hunter alone (brief 4 §2): `hunt` with a party of one. Returns (food taken, a line for the hunter, what they
     noticed on the way)."""
-    from cybertron2.engine.data import TECHNIQUES
     ox = (a.get("_mods") or {}).get("_ox")
     ms = [member(here, mind, out, m_skill, float(TECHNIQUES[tech]["units"]), ox)]
     r = hunt(here, ms, tech, key, place_name, y, a)
@@ -80,7 +78,6 @@ def take_chance(tech, skill, gear_x, flee, fam_x, n_out=1) -> float:
     """A beast met is taken (brief 4c §3.1): the method's baseline (a bare-handed novice's, `take_base`) times the multipliers, gear,
     skill and familiarity, and the kind's (1 - flee), as 1 - e^(-x); for a crew's method x (1 + `crew` a member past the first) of
     those out (brief 4c §5)."""
-    from cybertron2.engine.data import TECHNIQUES
     crew_x = (1.0 + float(HUNT["crew"]) * (int(n_out) - 1)) if TECHNIQUES[tech].get("crew") else 1.0
     base = float(TECHNIQUES[tech].get("take_base", HUNT["take_k"]))
     return WL.chance(base * float(skill) * float(gear_x) * (1.0 - float(flee)) * float(fam_x) * crew_x)
@@ -89,7 +86,6 @@ def take_chance(tech, skill, gear_x, flee, fam_x, n_out=1) -> float:
 def find_x(tech, skill) -> float:
     """How much more game the best hunter out comes on (brief 4c §3.2): for the hunt's methods, (skill / the capable's)^find_hard
     above the capable, 1 at or below it; other methods 1."""
-    from cybertron2.engine.data import SKILL, TECHNIQUES
     if TECHNIQUES[tech].get("curve") != "hard":
         return 1.0
     return max(1.0, float(skill) / float(SKILL["capable_hard"])) ** float(SKILL.get("find_hard", 0.0))
@@ -98,7 +94,6 @@ def find_x(tech, skill) -> float:
 def gear(tech, carried) -> float:
     """What one carries multiplies a method's take (brief 4c §3.1; the method's `gear` row, by item): the best weapon in hand, one
     at a time, times each other piece of gear the method names."""
-    from cybertron2.engine.data import ITEMS, TECHNIQUES
     have = [(it, float(x)) for it, x in sorted((TECHNIQUES[tech].get("gear") or {}).items()) if float(carried.get(it, 0) or 0) >= 1]
     weapons = [x for it, x in have if (ITEMS.get(it) or {}).get("weapon")]
     out = max(weapons, default=1.0)
@@ -118,7 +113,6 @@ def hunt(here, members, tech, key, place_name, y, a) -> dict:
     where it fell and shared across their hands up to each one's carry. What cannot be carried is cut and left, and the offal with it.
     Looking for one thing makes it likelier and the rest less likely, never impossible. Returns {"food": {name: food}, "lines":
     {name: the hunt's events in order, as that member knows them}, "tails": {name: what they noticed on the way}}."""
-    from cybertron2.engine.data import ITEMS, RESOURCES, TECHNIQUES, THINGS
     w = here._w
     names = [mb["name"] for mb in members]
     if not WL.on(w) or not (w.s.get("wild") or {}).get("state"):
@@ -364,7 +358,6 @@ def practise(members, tech, r) -> None:
     while they were out counting `kill_hard` times; in a party led by a better hunter, x (1 + the leader's lead over them as a share
     of the leader's skill), at most `lead_hard`. The pace by lifespan and a youth's are knowledge.tried's."""
     from cybertron2.engine import knowledge as KN
-    from cybertron2.engine.data import SKILL
     lead = KN.skill(members[0]["mind"], tech)
     for mb in members:
         if mb["name"] in (r.get("dead") or []):
@@ -430,7 +423,6 @@ def _word(table, x) -> str:
 
 def _state_words(m, st, k, areas, count) -> dict:
     """What an expert reads of a kind in the areas hunted: about how many, its condition, its wariness, its hunger (kinds' words)."""
-    import numpy as np
     w8 = [float(st["pop"][k][i]) * float(m.km2[i]) for i in areas]
     tot = sum(w8) or 1.0
     cond_ = sum(float(np.asarray(st["cond"][k])[i]) * w_ for i, w_ in zip(areas, w8)) / tot
@@ -445,7 +437,6 @@ def _notices(here, mind, m, st, areas, key, effort) -> list:
     numbers and how easily found) x the place's visibility for the sense x the eye; read by the practised or the rest (`knows`/`lay`).
     What was seen is remembered of the place (perceive.remember_land)."""
     from cybertron2.engine import environment as EV, perceive as PC, signs as SG, things as TH
-    from cybertron2.engine.data import NOTICING, RESOURCES
     from types import SimpleNamespace
     rng = here.rng("wild-notice", here.day, here.name)
     eye = TH.eye(here._w, here.name)

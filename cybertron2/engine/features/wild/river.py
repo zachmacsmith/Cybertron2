@@ -21,6 +21,8 @@ from cybertron2.engine.features.wild.kinds import RUNS
 from cybertron2.engine.features.wild import riverside as WRS
 from cybertron2.engine.features.wild import setgear as WSG
 from cybertron2.engine.features.wild import mills as WMI
+from cybertron2.engine.data import ITEMS, WATER_WORKS
+from cybertron2.engine import signs as SG
 
 BANDS = ((0.02, "trickle"), (0.08, "running"), (0.20, "thick"))      # u8 §1: a share of the station's year of that run; above, a glut
 ORDER = ("none", "trickle", "running", "thick", "glut")
@@ -82,7 +84,6 @@ def flow_today(w, node) -> str | None:
     """The river's flow class tonight at a village (u8 §1, `river_now`): from the catchment's rain memory and the day's own weather,
     which is drawn before the day starts, as the night reads it (wild._runs_night), so a sign and a wreck cannot disagree."""
     from cybertron2.engine.features.wild import layer as WL
-    from cybertron2.engine.data import WATER_WORKS
     st = (w.s.get("wild") or {}).get("state") or {}
     if not st.get("runs"):
         return None
@@ -419,7 +420,6 @@ def day_context(w, node, here_day=None):
 
 def day_signs(here, add) -> None:
     """The run itself and the other states of the water (u8 §2.3, §3), at the village's water, by the one rule."""
-    from cybertron2.engine import signs as SG
     w = here._w
     water, fen = _places(w, here.node)
     if water is None:
@@ -463,8 +463,6 @@ def carried(here, add) -> None:
     fish at evening is seen with it at their house's ground (a presentation choice: the engine does not place a person in the evening;
     the house's ground is where a load is carried to; deterministic), by others, never by the carrier (guide rule 7); fresh meat after a
     hunt the same. The household inside sees it."""
-    from cybertron2.engine import signs as SG
-    from cybertron2.engine.data import ITEMS
     w = here._w
     water, _ = _places(w, here.node)
     wname = here.parcels()[water]["name"] if water else "the water"

@@ -51,6 +51,7 @@ from cybertron2.engine.features.wild import hunting as WHU
 from cybertron2.engine.features.wild import riverside as WRS
 from cybertron2.engine.features.wild import setgear as WSG
 from cybertron2.engine.features.wild import vermin as WVE
+from cybertron2.engine.data import FENCES, ITEMS, RESOURCES, TECHNIQUES
 HISTORY_YEARS = 10              # the history before the run (calibrate)
 HISTORY_AHEAD_YEARS = 200       # the climate's days used for it: this many years past the run's start
 
@@ -348,7 +349,6 @@ def _seed_plants(w) -> None:
         pr = par["res"].get("plants")
         if not pr or float(pr.get("K", 0) or 0) <= 0:
             continue
-        from cybertron2.engine.data import ITEMS
         kinds = PL.niche(par, float(pr["K"]), food={k: v.get("food", 1.0) for k, v in ITEMS.items()})
         kinds = {k: K for k, K in kinds.items() if k not in off}            # a plant kind a world switches off (W-69)
         if not kinds:
@@ -366,7 +366,6 @@ def _plant_target(r, season) -> float:
 
 def in_season(here, pid) -> bool:
     """Whether a parcel has any wild plant to gather now (above what is always left: the refuge), through the place's own view."""
-    from cybertron2.engine.data import RESOURCES
     par = here.parcels()[pid]
     season = here.calendar()["season"]
     return any(float(r["S"]) > (float(here.p["refuge"]) + 0.02) * float(r["K"]) * max(0.05, float((r.get("seasons") or {}).get(season, 0.0)))
@@ -443,7 +442,6 @@ def _shared_post(w, m, scale, pools, eff) -> dict:
     """What the wild kinds ate of the shared foods at a village tonight, as a share of what was there for them, drawn from the
     parcels' stocks (D2-202): foods that are the same stock (grass and sward are both the pasture) drawn once, at most SHARED_MOST a
     night (a village's land is busy: its wild grazers are few and shy), a fence keeping out its share (FENCES' through)."""
-    from cybertron2.engine.data import FENCES
     out = {}
     stocks = {}
     for food in pools:
@@ -490,7 +488,6 @@ def forage(here, mind, tech, key, place_name, out, mult, y, a) -> tuple:
     for; each kind into its good. Mushrooms gathered by one who does not know them may make one ill (D2-201): by a practised gatherer
     seldom, an expert never."""
     from cybertron2.engine import perceive as PC
-    from cybertron2.engine.data import RESOURCES
     par = here.parcels()[key]
     kinds = {k: r for k, r in sorted(par["res"].items()) if (RESOURCES.get(k) or {}).get("plant")}
     want = _wanted_plants(a.get("looking for"), kinds)
@@ -506,7 +503,6 @@ def forage(here, mind, tech, key, place_name, out, mult, y, a) -> tuple:
     wt = {k: v * float(PL.PLANTS[k]["ease"]) * ((3.0 if k in want else 0.4) if want else 1.0) for k, v in avail.items()}
     tw = sum(wt.values())
     got, food = {}, 0.0
-    from cybertron2.engine.data import ITEMS
     for k, v in sorted(wt.items()):
         take = round(min(avail[k], q * v / tw * float(PL.PLANTS[k].get("kg", 1.0))), 2)   # kg a unit by kind (D2-258)
         if take <= 1e-6:
@@ -750,7 +746,6 @@ def den_work(here, mind, tech, key, place_name, out, m_skill, y, a) -> tuple:
     sid, site = _site_at(here._w, key, ("lodge",))
     if site is not None:
         from cybertron2.engine import knowledge as KN
-        from cybertron2.engine.data import TECHNIQUES
         KN.tried(here, mind, tech, True, units=TECHNIQUES[tech]["units"])   # practised here; a take practises in the hunt (4c §3.3)
         return 0.0, site_work(here, key, {"site": site["kind"], "do": "trap"}, place_name, m_skill), ""
     return WHU.take(here, mind, tech, key, place_name, out, m_skill, y, a)
@@ -774,7 +769,6 @@ def pest(here, key, place_name, a) -> str:
     if want:
         named = [k for k in crop if want == k or want in LOAD_NAMES.get(k, ())]
         if not named:
-            from cybertron2.engine.data import RESOURCES                       # a raider, not a pest of the crop: say what answers it
             raider = next((k for k, r in sorted(RESOURCES.items()) if r.get("near_people") and (want.rstrip("s") in k
                            or want in (r.get("taken") or {}).get("family", []))), None)
             if raider:
@@ -848,7 +842,6 @@ def _regime_kills(w, m, st) -> None:
 
 # ---------------------------------------------------------------------- groups near people (wild_layer.md §3.4, D2-197, D2-198)
 def _near(kind):
-    from cybertron2.engine.data import RESOURCES
     return (RESOURCES.get(kind) or {}).get("near_people")
 
 

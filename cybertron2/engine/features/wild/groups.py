@@ -16,6 +16,8 @@ from cybertron2.engine.stores import VERMIN as DRY_STORES
 from cybertron2.engine.features.wild import carrion as WCA
 from cybertron2.engine.features.wild import layer as WL
 from cybertron2.engine.features.wild import vermin as WVE
+from cybertron2.engine.data import FENCES, RESOURCES, TECHNIQUES
+from cybertron2.engine import things as TH
 
 
 def _fields(w, node) -> list:
@@ -79,7 +81,6 @@ def _targets(w, node, t) -> list:
 
 
 def _count(m, st, kind, land, node, ring_i, gather):
-    import numpy as np
     idx = [ring_i] if gather != "far" else WL._reach(m, land, node, "far")     # the village's own land too: what the dead draw in (4b §2.5)
     return sum(float(np.asarray(st["pop"][kind])[i]) * float(m.km2[i]) for i in idx)
 
@@ -110,7 +111,6 @@ SIZE_ORDER = ("tiny", "small", "medium", "large")
 def gaps_pass(b, kind) -> bool:
     """Whether a kind gets through a building's own gaps (brief 2 §4): its structure's gaps (wattle and timber small, stone tiny; a
     damaged building one size larger) against the smallest gap the kind passes."""
-    from cybertron2.engine.data import RESOURCES
     kg = ((RESOURCES.get(kind) or {}).get("body") or {}).get("gap")
     if kg not in SIZE_ORDER:
         return False
@@ -131,7 +131,6 @@ def gaps_pass(b, kind) -> bool:
 def _fenced(w, pid, np_, rng, kind=None) -> bool:
     """A fence round the parcel keeps the group out by its level (FENCES' through, as for herds), a leaping kind more often over; a
     kind small enough for its gaps passes any fence (brief 2 §4)."""
-    from cybertron2.engine.data import FENCES, RESOURCES
     if ((RESOURCES.get(kind) or {}).get("body") or {}).get("gap") in ("tiny", "small"):
         return False
     fc = (w.s["parcels"].get(pid) or {}).get("fence") or {}
@@ -144,8 +143,6 @@ def _fenced(w, pid, np_, rng, kind=None) -> bool:
 def _raid(w, g, np_, kind, t, tgt, parcel, scare, rng) -> dict:
     """What a group does at its target when nothing turns it, by the target row: eats and tramples a field, kills a beast of a herd,
     takes from a store (hens, grain, hay: a door shut keeps most out), strips a parcel's stock (bark and young growth)."""
-    from cybertron2.engine import things as TH
-    from cybertron2.engine.data import TECHNIQUES
     node = g["node"]
     what = t.get("what", "crop")
     met = float(np_["met_share"]) if scare is not None else 1.0
@@ -262,7 +259,6 @@ RANGE_PICK = {"memory": 3.0}    # a ranging group's pull to the village it remem
 def _raidable(w, node) -> bool:
     """Whether a node has anything a group could come for (brief 4c §7.2): a herd out, a field with a standing crop, a store with
     goods in it, the dead lying open. Only such a node is a village to a ranging group, and to the generator's check."""
-    from cybertron2.engine import things as TH
     if any(h.get("node") == node and h.get("parcel") and not h.get("with") and HG.head(h) > 0 for h in w.s["herds"].values()):
         return True
     if _fields(w, node):
@@ -282,7 +278,6 @@ def _range_geom(m, km2):
     """A range of km2 about each area's centre, from the areas' positions (brief 4c §7.2): W[c, i] the share of area i inside the
     range centred on area c (each area taken as a disc of its own size about its centre, the range as a disc of km2), D[c, i] the
     distance between their centres (km), and the range's radius. None for a land without positions."""
-    import numpy as np
     cache = m.__dict__.setdefault("_ranges", {})
     if km2 in cache:
         return cache[km2]
@@ -310,7 +305,6 @@ def _range_geom(m, km2):
 def _adults(m, st, kind):
     """A kind's heads by area, the year's young left out until the next births (brief 4c §7.1: `yearling`, kept by the ecology for
     a ranging kind: born on the births' day, an area's losses taken off them first)."""
-    import numpy as np
     pop = np.asarray(st["pop"][kind], float)
     y = (st.get("yearling") or {}).get(kind)
     if y is not None and len(y) == m.n:
@@ -383,7 +377,6 @@ def _groups(w, m, st) -> dict:
     `range_km2`, brief 4c §7.2) condenses its adults over the range of its densest area that takes in a village, one group wherever it
     raids, and sets out for one of the villages in its range by what draws it there, how far it is and what it remembers."""
     import copy
-    import numpy as np
     wild = w.s["wild"]
     groups = copy.deepcopy(wild.get("groups") or {})
     traces = {pid: [t for t in lst if w.d - int(t["day"]) <= 3] for pid, lst in copy.deepcopy(wild.get("traces") or {}).items()}

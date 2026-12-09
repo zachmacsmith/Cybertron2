@@ -11,6 +11,7 @@ import math
 from cybertron2.engine.here import Refused, show
 from cybertron2.engine.features.wild import gear as GR
 from cybertron2.engine.features.wild import mills as WMI
+from cybertron2.engine.data import WATER_WORKS
 
 # a weir's parts (D2-210; W-69): a further section (timber unless "structure" says wattle; "wattle section" one of wattle), a stone
 # footing under the next section without one, or the first wattle section rebuilt in timber for the difference
@@ -76,7 +77,6 @@ def part(here, mind, a, party, part):
         elif part == "footing":
             if all(sc.get("foot") for sc in secs):
                 raise Refused(f"every section of {b['name']} stands on a stone footing")
-            from cybertron2.engine.data import WATER_WORKS
             c = {"materials": WATER_WORKS["weir"]["footing"]["materials"], "units": WATER_WORKS["weir"]["footing"]["units"]}
         else:
             if not any(sc["m"] == "wattle" for sc in secs):
@@ -149,7 +149,6 @@ def upgrade(here, mind, a, party, b, to):
 def repair(here, bid, m):
     """Mending a weir (D2-210): its worst section a level, for `mend` of that section's build (by its place and material, with its
     footing: gear.py) in materials (at least one of each) when the mending starts, and its work, two units an action."""
-    from cybertron2.engine.data import WATER_WORKS
     b = here.buildings()[bid]
     W = WATER_WORKS["weir"]
     secs = WMI.sections(b)
@@ -202,7 +201,6 @@ def _to(a) -> str:
 
 def set_cost(here, a) -> int:
     """The units of putting the traps or hatches in or out (brief 5 §3); none when it is so already."""
-    from cybertron2.engine.data import WATER_WORKS
     to = {"closed": "shut", "close": "shut"}.get(str(a.get("to") or "").strip().lower(), str(a.get("to") or "").strip().lower())
     try:
         b = here.buildings()[gap_site(here, a.get("at"))]

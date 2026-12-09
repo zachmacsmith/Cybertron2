@@ -7,6 +7,8 @@ from cybertron2.engine.features.wild import gear as GR
 from cybertron2.engine.features.wild import runs as RU
 from cybertron2.engine.features.wild import riverside as WRS
 from cybertron2.engine.features.wild import layer as WL
+from cybertron2.engine.data import WATER_WORKS
+from cybertron2.engine.features.building import buildings as BL
 
 
 def is_weir(b) -> bool:
@@ -62,7 +64,6 @@ def sections(b) -> list:
     """A weir's sections (D2-210) as [{"m": wattle | timber, "foot": a stone footing, "level": 5 to 0}], first to last: position decides
     share and hold, material wear and cost (engine/features/wild/gear.py, W-69). A material's name alone is a sound section of it at the building's
     level (an old world's list); a weir built before the sections is one wattle section, at the building's level."""
-    from cybertron2.engine.features.building import buildings as BL
     if b.get("sections"):
         return GR.normal(b["sections"], BL.level(b))
     return [{"m": "wattle", "foot": False, "level": BL.level(b)}]
@@ -81,7 +82,6 @@ def weir_hold(b) -> float:
 
 def water_kind(w, m, pid) -> str:
     """A weir's water (D2-210): an upland beck (a brook high up), a large river (the stretch holds big river), else a lowland river."""
-    from cybertron2.engine.data import WATER_WORKS
     land = (w.s["parcels"].get(pid) or {}).get("land") or {}
     if land.get("river") == "brook" and float(land.get("elevation", 0.0)) >= float(WATER_WORKS["weir"]["wear"]["beck_m"]):
         return "beck"
@@ -91,8 +91,6 @@ def water_kind(w, m, pid) -> str:
 def _weir_wear(w, m, bid, b, flow) -> list:
     """A weir's sections worn tonight (D2-210): each loses Poisson(base x material x water x flow x the gap shut in high water x ice)
     levels; the building's level is its best section's. Returns the levels each lost."""
-    from cybertron2.engine.features.building import buildings as BL
-    from cybertron2.engine.data import WATER_WORKS
     W = WATER_WORKS["weir"]
     E = W["wear"]
     node = b["node"]
@@ -118,13 +116,11 @@ def _weir_wear(w, m, bid, b, flow) -> list:
 
 def mill_rate(w, b) -> float:
     """A water mill's rate by its gap (brief 5 §3a.1): shut, full; open, `open_rate` (the head of water lost)."""
-    from cybertron2.engine.data import WATER_WORKS
     return float(WATER_WORKS["mill"]["open_rate"]) if has_gap(w, b) and gap(b) == "open" else 1.0
 
 
 def _dam_stops(w, m) -> dict:
     """Each stretch's share of a run going up held below its shut dams tonight: {stretch: share}."""
-    from cybertron2.engine.data import WATER_WORKS
     out = {}
     for node in sorted({b.get("node") for b in w.s["buildings"].values()}):
         n = sum(1 for _, b in mills(w, node) if gap(b) == "shut")

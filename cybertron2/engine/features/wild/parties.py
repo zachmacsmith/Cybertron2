@@ -17,8 +17,7 @@ from cybertron2.engine import acting as AC
 
 from cybertron2.engine import knowledge as KN
 from cybertron2.engine import minds as MD
-from cybertron2.engine.data import TECHNIQUES
-from cybertron2.engine.features.wild import layer as WL
+from cybertron2.engine.data import RESOURCES, TECHNIQUES
 from cybertron2.engine.features.wild import hunting as WHU
 
 
@@ -54,7 +53,6 @@ def _alone(a) -> bool:
 def _better(w, names, acts) -> str:
     """A circle's leader: the highest skill at its own chosen method, then familiarity with what it named, then the elder, then a
     keyed draw."""
-    from cybertron2.engine.data import RESOURCES
     kinds = [k for k, r in RESOURCES.items() if r.get("taken")]
 
     def key(n):

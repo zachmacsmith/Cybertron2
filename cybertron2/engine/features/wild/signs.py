@@ -40,6 +40,8 @@ from cybertron2.engine.features.wild import riverside as WRS
 from cybertron2.engine.features.wild import setgear as WSG
 from cybertron2.engine.features.wild import mills as WMI
 from cybertron2.engine.features.wild import vermin as WVE
+from cybertron2.engine.data import CROPS, NOTICING, RESOURCES, TECHNIQUES, WATER_WORKS
+from cybertron2.engine import things as TH
 
 
 def presence(here, add) -> None:
@@ -49,7 +51,6 @@ def presence(here, add) -> None:
     wild = w.s.get("wild") or {}
     if not wild.get("state"):
         return
-    from cybertron2.engine.data import RESOURCES
     import numpy as np
     m = WL.model(w)
     land = wild["land"]
@@ -113,7 +114,6 @@ def _emit(here, rows, x, sub, pid, add, name, fmt, age, who=None, tags=("animals
 
 def _kinds_word(kind) -> str:
     """A wild kind as many: 'wolves', 'foxes', 'wild boar', 'brown bears' (signs pass, 17 Nov)."""
-    from cybertron2.engine import things as TH
     same = {"wild boar", "red deer", "roe deer", "fallow deer", "deer", "sheep"}
     if kind in same:
         return kind
@@ -266,7 +266,6 @@ def loads(here, add) -> None:
             rows = list(mk["rows"])
             if mk.get("times"):                                             # the saying it times, from the families' lore (brief 2 K1)
                 from cybertron2.engine import lore as LO
-                from cybertron2.engine.data import CROPS
                 cal = here.calendar()
                 half = ("early" if int(cal["day"]) <= max(1, w.season_len // 2) else "late", cal["season"])
                 best, good = LO.sowing_times(w.season_len).get(mk["times"], ([], []))
@@ -421,7 +420,6 @@ def river(here, add) -> None:
     """The river's signs (brief 5 §3.5, §3a.5, §4; kinds.RUN_SIGNS): a run at the village's water today (the practised read it as a run
     night); fish held below a shut dam, plain to anyone at its water; a weir's or a mill's gap set, that day and the next; the year's
     run against last year's, for the practised, the day after its window; a robber's traces at the traps in the water."""
-    from cybertron2.engine import things as TH
     w = here._w
     wild = w.s.get("wild") or {}
     st = wild.get("state") or {}
@@ -483,7 +481,6 @@ def river(here, add) -> None:
         if 0 <= age <= 1 and rows:
             _emit(here, rows, x, [f"parcel:{c['parcel']}"], c["parcel"], add, f"wildrob{cid}",
                        dict(fmt0, place=here.parcels()[c["parcel"]]["name"]), age, tags=("animals", "food"), key="trap in water")
-    from cybertron2.engine.data import WATER_WORKS
     run_now = any(n >= 3.0 for n in now.values())
     for cid, c in sorted(w.s["containers"].items()):                         # traps full in a run; smashed in a spate (signs pass)
         sp = c.get("set") or {}
@@ -594,7 +591,6 @@ def practised(mind) -> set:
     """The readings the wild gives one (`signs.practised`): one who fishes, by any water craft from a rough idea up (D2-325; a basic one
     only practised; the expert's reading at the expert's skill, u8 §0); a kind one knows well, its expert readings (D2-204 §5)."""
     from cybertron2.engine import knowledge as KN
-    from cybertron2.engine.data import NOTICING, TECHNIQUES
     out = set()
     for t in RV.WATER_CRAFTS:
         r = mind.know.get(t)

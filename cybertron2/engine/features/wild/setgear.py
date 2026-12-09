@@ -10,6 +10,7 @@ from cybertron2.engine.features.wild import water as WT
 from cybertron2.engine.features.wild.kinds import HUNT
 from cybertron2.engine.features.wild import riverside as WRS
 from cybertron2.engine.features.wild import layer as WL
+from cybertron2.engine.data import ITEMS, RESOURCES, TECHNIQUES, WATER_WORKS
 
 
 SET_HOLD_KG = {"trap in water": None, "gill net": {"run": 15.0, "open": 6.0}, "set line": {"run": 3.0, "open": 1.0}}   # u2 §4.4, §4.5
@@ -19,7 +20,6 @@ SNARE_NIGHT = {"dead": 0.8, "free": 1 / 3, "scavenged": 0.25, "scavenged_frost":
 
 
 def _head_goods(k) -> dict:
-    from cybertron2.engine.data import RESOURCES
     return dict((((RESOURCES.get(k) or {}).get("taken") or {}).get("goods")) or {})
 
 
@@ -77,7 +77,6 @@ def _set_night(w, m, st) -> dict:
     4 in 5 and is scavenged or breaks free while untended; each night set is a night of its pieces' lives. A set with no gear record
     (a world saved before this) springs by age as before."""
     from cybertron2.engine import knowledge as KN
-    from cybertron2.engine.data import RESOURCES, TECHNIQUES, WATER_WORKS
     land = w.s["wild"]["land"]
     out = {}
     pop = {k: [float(x) for x in v] for k, v in st["pop"].items()}
@@ -222,7 +221,6 @@ class SimpleMind:
 
 def _kg_of(kind) -> float:
     """What a head of a kind weighs in a trap, in kg: its taken goods that are food (D2-258: holds in kg, not food)."""
-    from cybertron2.engine.data import ITEMS, RESOURCES
     return sum(float(q) * float((ITEMS.get(i) or {}).get("weight", 1.0))
                for i, q in ((((RESOURCES.get(kind) or {}).get("taken") or {}).get("goods")) or {}).items()
                if float((ITEMS.get(i) or {}).get("food", 0.0)) > 0)
@@ -230,6 +228,5 @@ def _kg_of(kind) -> float:
 
 def held_kg(c) -> float:
     """The kg of food a set thing or a weir's traps hold (D2-258)."""
-    from cybertron2.engine.data import ITEMS
     return sum(float(q) * float((ITEMS.get(i) or {}).get("weight", 1.0)) for i, q in c["goods"].items()
                if float((ITEMS.get(i) or {}).get("food", 0.0)) > 0)

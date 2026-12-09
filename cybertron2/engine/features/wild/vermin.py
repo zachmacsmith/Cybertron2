@@ -11,8 +11,9 @@ from cybertron2.engine.features.wild.kinds import LEFT_OUT
 from cybertron2.engine.features.wild.kinds import OWL
 from cybertron2.engine.features.wild.kinds import STORE_KIND
 from cybertron2.engine.features.wild.kinds import STORE_STOPS
-from cybertron2.engine.stores import VERMIN as DRY_STORES
 from cybertron2.engine.features.wild import layer as WL
+
+DRY_STORES = SR.VERMIN                # the goods the wild kinds take from stores (the core's stores)
 
 
 EGG_KG = 0.045                  # an egg in shell, kg (a medieval hen's small egg): the egg good is a kg of eggs (D2-258), so an egg is

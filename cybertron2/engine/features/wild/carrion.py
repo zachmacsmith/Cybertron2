@@ -6,13 +6,13 @@ from cybertron2.engine.owners import dead as DE
 from cybertron2.engine.features.wild import ecology as WEC
 from cybertron2.engine.features.wild.kinds import CARCASS_PULL
 from cybertron2.engine.features.wild import layer as WL
+from cybertron2.engine.data import RESOURCES, THINGS
+from cybertron2.engine import things as TH
 
 
 def cache_meet(here, pid):
     """Taking at or working the parcel of a carcass a beast has cached and lies up near (brief 3 §3): it is met by the hunters'
     danger rule (D2-193) with that kind's danger, the more for one alone. Returns the line for the one who met it, else None."""
-    from cybertron2.engine.data import RESOURCES
-    from cybertron2.engine import things as TH
     w = here._w
     if not pid:
         return None
@@ -40,8 +40,6 @@ def cache_meet(here, pid):
 def _dead_to_pool(w, m, st) -> dict:
     """Lend the dead lying open at each village to its home area's carrion for the night (brief 3 §3): their flesh as kg a km2
     (THINGS carcass_kg a unit). Returns {area index: (kg a km2 lent, the pool before, [(thing id, flesh)])}."""
-    from cybertron2.engine import things as TH
-    from cybertron2.engine.data import THINGS
     land = w.s["wild"]["land"]
     ix = {a: i for i, a in enumerate(m.ids)}
     lent = {}
@@ -61,7 +59,6 @@ def _dead_to_pool(w, m, st) -> dict:
 def _dead_from_pool(w, m, st, eff, lent) -> None:
     """What the carrion eaters ate of an area's pool comes off the dead lent to it in proportion; birds were over those that lost
     enough to show (`birds`, for the ravens' sign); what is left of the loan is taken back out of the pool."""
-    from cybertron2.engine import things as TH
     eaten = eff["eaten"].get("carrion")
     for i, (kg, before, dead) in sorted(lent.items()):
         pool = (kg + before) * float(m.km2[i])
@@ -75,7 +72,6 @@ def _dead_from_pool(w, m, st, eff, lent) -> None:
 
 def _dead_stage(w, c) -> str:
     """fresh, rotting or bones (brief 3 §2); a body fresh its first day, then rotting."""
-    from cybertron2.engine import things as TH
     if c.get("body"):
         return "fresh" if w.d - int(c.get("died", w.d)) <= 1 else "rotting"
     return "bones" if TH.carcass_bones(w, c) else ("fresh" if TH.carcass_fresh(w, c) else "rotting")
@@ -83,7 +79,6 @@ def _dead_stage(w, c) -> str:
 
 def _dead_at(w, node, t) -> list:
     """The dead a carcass row can come to at a node (brief 3 §3): open or, for a kind that digs, shallow; in the row's stages."""
-    from cybertron2.engine import things as TH
     out = []
     for cid, c in sorted(TH.open_dead(w, node).items()):
         if c.get("depth") == "shallow" and c.get("dug") is None and not t.get("digs"):
@@ -97,7 +92,6 @@ def _dead_at(w, node, t) -> list:
 def _carcass_pull(w, node, t) -> float:
     """How strongly the dead at a node draw a carcass row (brief 3 §3): the most flesh there against kinds.CARCASS_PULL's ref, a
     shallow grave its `dig` share of that."""
-    from cybertron2.engine import things as TH
     best = 0.0
     for cid, c in _dead_at(w, node, t):
         x = min(1.0, TH.flesh(w, c) / float(CARCASS_PULL["ref"]))

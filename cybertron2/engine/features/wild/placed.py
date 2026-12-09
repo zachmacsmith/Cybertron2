@@ -18,6 +18,7 @@ from cybertron2.engine.here import Refused, show
 from cybertron2.engine.features.wild.rows import NOUN
 from cybertron2.engine import tags as TG
 from cybertron2.engine.owners import sets as SE
+from cybertron2.engine.data import ITEMS, TECHNIQUES
 
 METHODS = ("trap in water", "snare", "gill net", "set line")
 WATER = ("trap in water", "gill net", "set line")
@@ -35,12 +36,10 @@ def _tag(here, c) -> str:
 
 
 def _food(goods) -> float:
-    from cybertron2.engine.data import ITEMS
     return sum(float(q) * float((ITEMS.get(i) or {}).get("food", 0.0)) for i, q in goods.items() if float(q) > 1e-9)
 
 
 def _kg(goods) -> float:
-    from cybertron2.engine.data import ITEMS
     return sum(float(q) * float((ITEMS.get(i) or {}).get("weight", 1.0)) for i, q in goods.items()
                if float(q) > 1e-9 and float((ITEMS.get(i) or {}).get("food", 0.0)) > 0)
 
@@ -100,7 +99,6 @@ def _iced_words(here, pid, tech) -> str:
 
 def lay(here, mind, tech, key, place_name, qty=None) -> str:
     """Set: lay gear one holds at a place (u2 §3; fault 12). Refused with none in hand, naming one's gear standing."""
-    from cybertron2.engine.data import TECHNIQUES
     item = GE.SET_GEAR[tech]
     have = here.sound_held(item)
     mine = standing(here, tech)
