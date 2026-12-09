@@ -132,7 +132,7 @@ FEATURES = {
     "herding": {"core": 9, "features": 2, "outside": 0, "names": 38, "past interface": 0, "reads": 80},
     "farming": {"core": 14, "features": 2, "outside": 6, "names": 51, "past interface": 22, "reads": 0},
     "building": {"core": 10, "features": 3, "outside": 3, "names": 68, "past interface": 16, "reads": 347},
-    "wild": {"core": 1, "features": 0, "outside": 3, "names": 21, "past interface": 4, "reads": 0},
+    "wild": {"core": 1, "features": 0, "outside": 3, "names": 21, "past interface": 0, "reads": 0},
     "woods": {"core": 0, "features": 0, "outside": 2, "names": 4, "past interface": 2, "reads": 0},
     "life": {"core": 11, "features": 1, "outside": 2, "names": 23, "past interface": 14, "reads": 0},
 }
