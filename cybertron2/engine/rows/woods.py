@@ -1,4 +1,4 @@
-"""Forests by cover (moved from data.py, build plan 1.4): the woods' table, read by its package (cybertron2/woods/) and by
+"""Forests by cover (moved from data.py, build plan 1.4): the woods' table, read by its package (cybertron2/engine/features/woods/) and by
 founders' seeded lines (frozen, OA-14)."""
 
 # Forests (environment/resources.md "Forests", D2-156): three stocks a unit of size, as timber (trees) and firewood (young growth,
