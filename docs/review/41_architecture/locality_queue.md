@@ -29,7 +29,7 @@ grazing, fodder, breeding, dung), `herd_capacity`; and the two-sided plough team
 
 ## Item 1: herding
 
-State on 9 Dec, night (claude/arch-overhaul at dc8361981; the measure is tools/arch_measure.feature_use, the ratchet
+State on 9 Dec, night (claude/arch-overhaul at 343056327; the measure is tools/arch_measure.feature_use, the ratchet
 tests/test_arch_ownership.py FEATURES).
 
 | measure | before (ef8ccf157) | peak (mid-carve) | now |
@@ -49,8 +49,8 @@ Rule by rule (E):
    aggregate query (head by role, by place, with the tools' own rule for a herd on a road), and capacity's sources take a herd
    record by design. Left for section 3 (tests and tools onto interfaces).
 3. The core reaches it through its interface or a slot: yes; the core calls it by name (rule D).
-4. A small behaviour change touching only its folder: beasts housed in stalls in winter are not counted as grazing (f945700f6;
-   its test 004c719f0 is in tests/, where herding's tests stay for now). The whole diff:
+4. A small behaviour change touching only its folder: beasts housed in stalls in winter are not counted as grazing (94fcd8a3b;
+   its test e83f4afc4 is in tests/, where herding's tests stay for now). The whole diff:
 
 ```diff
 @@ -244,7 +244,9 @@ def feed(w, rec):   (engine/features/herding/husbandry.py)
@@ -94,7 +94,7 @@ perceive 2, roads 2, layout 1, the woods 1, founders 1 (frozen, OA-14).
 
 Found and fixed on the way: farm.ready called `herd_capacity` after the husbandry move (NameError, untested); the run record
 imported the wild's signs with the wild off (the unplug test); the road's fuse kinds registered only on the first night on a road;
-farm.py's dropped re-export of `head` broke four tests and c2viz (fixed in d1a4bc332 and 4a2db5f31).
+farm.py's dropped re-export of `head` broke four tests and c2viz (fixed in d1b59d0ed and de52cb834).
 
 Withdrawn: QA-80 (the wild's renewal asking a herd's 'count': herds do carry it).
 
@@ -176,14 +176,17 @@ Farming's measure (tools/arch_measure.feature_use), before and now. Its reads we
   - The whole suite with the tripwire: every hit was a test writing a crop onto a parcel (test_wild's `_summer_world`, which
     eight wild test files share, and four others). No engine path. Without the tripwire those tests failed quietly (the crop
     written where nothing reads it), as the raiders' and the range digest's did.
-- **The surface** (d3231d252): world registers farming's primitives as one table (PRIMITIVES), as herding's; herding's trample
+- **The surface** (ff12d62bc): world registers farming's primitives as one table (PRIMITIVES), as herding's; herding's trample
   asks farming's `trampled` where it read the holding's record and wrote its crop itself. Names 45 -> 41. Move only.
-- **Rule E's demonstration** (d75d9d482, test 8b86a2a7c): beasts grazing a field eat down a dead crop standing (QA-88). The diff
+- **Rule E's demonstration** (d2b6a5d30, test e02df9d81): beasts grazing a field eat down a dead crop standing (QA-88). The diff
   touches engine/features/farming/farm.py only; the behaviour check is identical (no grazed field had a dead crop in 4 days).
 
 Rule by rule (E):
 1. Outside imports only the interface: yes (0 past it).
-2. Nothing outside reads its records: yes (0; farming's record kind counted from landing B).
+2. Nothing outside reads its records: yes by the measure (0; farming's record kind counted from landing B, and a view's
+   `table("farming")` counted too). Not yet in substance: `standing()` (13 outside modules) and `sign_view` hand out farming's
+   live crop records, and their readers take `left`, `area_left`, `ripe_day` and `crop` off them. The measure counts reads of
+   s["farming"], not of the dicts the interface returns. Copies or named queries would close it; left for section 3.
 3. The core reaches it through its interface or a slot: yes; the core calls it by name (rule D).
 4. A small behaviour change touching only its folder: yes (QA-88).
 

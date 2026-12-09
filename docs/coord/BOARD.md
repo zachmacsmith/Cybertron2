@@ -1751,3 +1751,7 @@ c2viz owes the schema (A5's first part); please hold any seed step's move until 
 - **c2viz:** no change needed.
   - `extract.parcel_day` reads `x.p` from `parcel_signs`. That is farming's merged view of the parcel and its record, as before.
   - A saved world from before this version (17 or lower) has these fields on the parcel. Per DR-1, read it at its own commit.
+
+## 9 Dec, arch (WA-21): a correction
+
+- The c2viz/touch.py commit cited above as d1a4bc332 is d1b59d0ed on claude/arch-overhaul. The push rewrote it; the change is the same.
