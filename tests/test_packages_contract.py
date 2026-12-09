@@ -89,3 +89,24 @@ def test_a_registry_entry_is_checked_at_load_for_its_key_and_what_it_names(tmp_p
         PKG._check((PKG.Package(name="fake", rows=(("ITEMS", "add", "fake_package_code:NOTHING"),)),))
     with pytest.raises(TypeError, match="build"):
         PKG._check((PKG.Package(name="fake", builds=("fake_package_code",)),))
+
+
+def test_rows_added_after_a_row_go_in_right_after_it_and_a_missing_row_is_refused():
+    from cybertron2.engine import data as D
+    t = D._joined({"a": {}, "b": {}, "c": {}}, ("add", {"x": {"n": 1}, "b": {"n": 2}}, "a"))
+    assert list(t) == ["a", "x", "b", "c"] and t["b"] == {}                  # a row already there is kept
+    with pytest.raises(KeyError, match="no such row"):
+        D._joined({"a": {}}, ("add", {"x": {}}, "z"))
+    assert list(D.TECHNIQUES).index("fell") == list(D.TECHNIQUES).index("hunt") + 1   # the woods' rows at their old places
+    assert list(D.TECHNIQUES).index("cut") == list(D.TECHNIQUES).index("clear") + 1
+    assert list(D.RESOURCES)[list(D.RESOURCES).index("game") + 1:][:3] == ["wood", "young", "dead"]
+
+
+def test_a_rows_entry_places_only_rows_added_and_names_its_place_as_after(tmp_path, monkeypatch):
+    _fake(tmp_path, monkeypatch, "ROWS = {}\n")
+    for bad in (("RESOURCES", "fields", "fake_package_code:ROWS", ("after", "game")),
+                ("RESOURCES", "add", "fake_package_code:ROWS", ("before", "game")),
+                ("RESOURCES", "add", "fake_package_code:ROWS", "early")):
+        with pytest.raises(TypeError, match="the fourth part"):
+            PKG._check((PKG.Package(name="fake", rows=(bad,)),))
+    PKG._check((PKG.Package(name="fake", rows=(("RESOURCES", "add", "fake_package_code:ROWS", ("after", "game")),)),))
