@@ -15,7 +15,3 @@ updated: "2026-12-09"
 
 ## Linked
 - parent: [[WA-21 The locality queue|The locality queue (WA-21)]]
-
-
-## Mentioned by
-- [[WA-21 The locality queue|The locality queue (WA-21)]]

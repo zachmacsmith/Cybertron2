@@ -18,5 +18,4 @@ updated: "2026-12-09"
 
 
 ## Mentioned by
-- [[WA-21 The locality queue|The locality queue (WA-21)]]
 - [[The world record's shape and its version|The world record's shape and its version]]

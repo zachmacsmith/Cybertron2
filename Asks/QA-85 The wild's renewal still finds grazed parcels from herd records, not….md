@@ -15,3 +15,7 @@ default taken (item 5, lane 2): renewal's test for a grazed parcel reads the her
 
 ## Linked
 - parent: [[WA-21 The locality queue|The locality queue (WA-21)]]
+
+
+## Mentioned by
+- [[LA-19 Herding's last outside reads|Herding's last outside reads (LA-19)]]
