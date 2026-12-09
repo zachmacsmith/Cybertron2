@@ -6,8 +6,8 @@ owner: arch
 state: open
 created: "2026-12-09"
 seq: 172
-parent: ["WA-17"]
-waits_on: ["WA-12"]
+parent: ["WA-18"]
+waits_on: ["WA-18"]
 table: deferred
 ---
 **A weir's crew, gap and sections (the wild's fields) stay written by world.py when a building is seeded or raised: the one write to buildings left outside its owner**: world._new_building copies crew, gap and sections from a world file or a raise's record (wild/weir.py raises a weir with its crew and gap) into the building. They are the wild's fields; core writes them because a package has no hook on a building's making. They wait on milestone 6, where a package answers a building raised or seeded through a hook.

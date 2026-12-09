@@ -6,7 +6,7 @@ owner: arch
 state: open
 created: "2026-12-09"
 seq: 173
-parent: ["WA-17"]
+parent: ["WA-12"]
 waits_on: ["WA-12"]
 table: deferred
 ---
