@@ -9,7 +9,7 @@ updated: "2026-12-09"
 
 *queued · arch · touched 9 Dec (today)*
 
-> **Next:** Queue items 1-6 merged (herding [[LA-19 Herding's last outside reads|LA-19]] and building [[LA-20 Building's last outside reads|LA-20]] short of E.2); section 3: 52 test imports onto interfaces, underscore uses held ([[QA-93 Tests that use a feature's underscore names|QA-93]]). Next by [[DA-24 The restructure's goal is locality|DA-24]]: the remaining physical features, smallest import count first ([[QA-94 Which engine modules are the remaining physical features, and their…|QA-94]]): wear into building, keeping, fuel, waters, roads, climate, stores, gear, process, things; then interfaces on society, minds, the day and the body.
+> **Next:** Physical features ([[QA-94 Which engine modules are the remaining physical features, and their…|QA-94]]): wear into building, keeping removed, waters carved (rule E; [[QA-95 A water body's fish grow at its parcels' rates weighted by their size|QA-95]]), weather behind one interface; roads in lane 5 (claude/arch-roads-lane). Next: stores, gear, process, things; fuel with the fire. Then interfaces on society, minds, the day and the body.
 
 ## What it is
 Zach's redirect of 9 Dec ([[DA-24 The restructure's goal is locality|DA-24]]), from a review. Worktree scratchpad/ov, branch claude/arch-overhaul. Notes: docs/review/41_architecture/locality_queue.md (before and after numbers per item).
@@ -58,6 +58,7 @@ started
 - under it: [[QA-92 The hourly scheduled task still wakes this session with the old WA-11…|The hourly scheduled task still wakes this session with the old WA-11… (QA-92)]] (open)
 - under it: [[QA-93 Tests that use a feature's underscore names|Tests that use a feature's underscore names (QA-93)]] (open)
 - under it: [[QA-94 Which engine modules are the remaining physical features, and their…|Which engine modules are the remaining physical features, and their… (QA-94)]] (open)
+- under it: [[QA-95 A water body's fish grow at its parcels' rates weighted by their size|A water body's fish grow at its parcels' rates weighted by their size (QA-95)]] (open)
 - under it: [[WA-22 Locality queue item 5, a parallel lane|Locality queue item 5, a parallel lane (WA-22)]] (done)
 - under it: [[WA-23 Locality queue item 6, a parallel lane|Locality queue item 6, a parallel lane (WA-23)]] (done)
 - under it: [[WA-24 Locality queue item 4, a parallel lane|Locality queue item 4, a parallel lane (WA-24)]] (done)
@@ -85,6 +86,7 @@ started
 - [[QA-92 The hourly scheduled task still wakes this session with the old WA-11…|The hourly scheduled task still wakes this session with the old WA-11… (QA-92)]]
 - [[QA-93 Tests that use a feature's underscore names|Tests that use a feature's underscore names (QA-93)]]
 - [[QA-94 Which engine modules are the remaining physical features, and their…|Which engine modules are the remaining physical features, and their… (QA-94)]]
+- [[QA-95 A water body's fish grow at its parcels' rates weighted by their size|A water body's fish grow at its parcels' rates weighted by their size (QA-95)]]
 - [[WA-12 Overnight run of 9 to 10 Dec on the restructure|Overnight run of 9 to 10 Dec on the restructure (WA-12)]]
 - [[WA-22 Locality queue item 5, a parallel lane|Locality queue item 5, a parallel lane (WA-22)]]
 - [[WA-23 Locality queue item 6, a parallel lane|Locality queue item 6, a parallel lane (WA-23)]]
@@ -103,4 +105,4 @@ started
 - [[LA-19 Herding's last outside reads|Herding's last outside reads (LA-19)]]
 - [[LA-20 Building's last outside reads|Building's last outside reads (LA-20)]]
 - [[LA-21 The largest import cycle grew 38 - 48|The largest import cycle grew 38 -> 48 (LA-21)]]
-- [[The world record's shape and its version|The world record's shape and its version]]
+- … and 1 more

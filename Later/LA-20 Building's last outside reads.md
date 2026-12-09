@@ -19,5 +19,4 @@ Waits on: each owner moving its fields to its own record, as farming's moved off
 
 ## Mentioned by
 - [[QA-94 Which engine modules are the remaining physical features, and their…|Which engine modules are the remaining physical features, and their… (QA-94)]]
-- [[WA-21 The locality queue|The locality queue (WA-21)]]
 - [[WA-24 Locality queue item 4, a parallel lane|Locality queue item 4, a parallel lane (WA-24)]]

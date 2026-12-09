@@ -15,7 +15,3 @@ default taken ([[DA-24 The restructure's goal is locality|DA-24]] section 3, und
 
 ## Linked
 - parent: [[WA-21 The locality queue|The locality queue (WA-21)]]
-
-
-## Mentioned by
-- [[WA-21 The locality queue|The locality queue (WA-21)]]
