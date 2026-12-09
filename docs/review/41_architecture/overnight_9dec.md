@@ -1,0 +1,51 @@
+# The overnight run of 9 to 10 Dec on the restructure (WA-12, under WA-11)
+
+Zach's instruction (9 Dec), kept here so the run can be re-read after any compaction. Decisions: DA-19 (the bar, QR-5), DA-20
+(record ownership, QR-6), DA-21 (what is paused, QR-7).
+
+## The instruction
+
+> Work through the night on the restructure and keep going until I explicitly tell you to stop. Don't stop to ask me anything:
+> where you would ask, take the default you'd recommend, record it as "default taken", and continue.
+>
+> THE GOAL. A change to one feature or one record should touch only that feature's or owner's own files, plus at most one
+> registration. In order of priority: encapsulation and locality first; abstraction and extensibility follow from them and are
+> checked, not pursued separately.
+>
+> 1. MEASURE FIRST (on the AST, not text matching; ratchets that may only fall): writes to each record kind from outside its owner
+>    (any spelling); reads from outside the owner; the largest import cycle; imports placed inside functions; each package's
+>    imports into the engine; slot kinds per package. During the restructure, access from outside the owner is the measure that
+>    moves.
+> 2. RECORD OWNERSHIP. One owner per record, with named operations. Writes from outside the owner are banned now. Reads from
+>    outside are counted and may only fall. Each record's defaults are declared once, at load. Operations must mean something in
+>    the world (herd.lose, herd.calve), not a setter per field. The same job written in several places (LR-1) becomes one
+>    operation under its owner. Pilot on herds. After herds, write a report: the list of named operations and the before and after
+>    counts. Then continue to the body, goods, people, buildings, parcels.
+> 3. THE BAR. Commits that only move code leave the behaviour check identical. Commits that change behaviour say so first, then
+>    show the fields that differ. If a move changes output, find the cause before anything else: order of events only: relabel it,
+>    and record the cause and the differing fields; an old bug exposed: fix it in its own behaviour-change commit; otherwise the
+>    move is wrong: fix the move. Never relabel without a stated cause.
+> 4. TESTS. Tests for an owned record go through its operations and queries. A move commit does not change an expected value.
+>    Tests are rewritten in their own commits, not mixed with code.
+> 5. ABSTRACTION AND EXTENSIBILITY, AS GUARDS. Don't move another package until wild's slots are merged into a few general hooks
+>    (most are its old call sites renamed), checked against declared signatures at load. Only after ownership of the body and
+>    goods: move a second package. Report how many new slots it needed and how many edits outside its own folder.
+> 6. PAUSED. Design work on goods with identity, society and within-day reactions. Deleting features (QA-60). Nothing here waits
+>    on QA-20, QA-25 or QA-40.
+>
+> ORDER: 1) the ratchets of point 1; 2) the cheap structural cleanups: hoist the imports that can move to the top without a cycle,
+> fix the clashing aliases (PK means packs and packages); 3) the herds owner, then the report; 4) the body and goods owners,
+> unifying their duplicated jobs; 5) people, buildings, parcels; 6) merge the slots; 7) the second package.
+>
+> HOW TO WORK. One small commit per step on claude/arch-overhaul, pushed after every commit. Rebase onto main when you start and
+> every few hours. Never push to main. Records land through records-only pull requests. If a step can't be made to pass: revert
+> it, record why under WA-11, and move to the next step.
+>
+> REPORTS: a thread for the run under WA-11, active; each milestone (steps 1 to 7, and every few hours) a child thread linked
+> waits_on the one before, closed with what was done, the counts before and after, and what is next; the run thread's next set to
+> the latest milestone. A default taken: an ask under that milestone, closed --by default. A step reverted: a deferred item under
+> the run thread. The herds report and the second package's slot count in that milestone's closing note; longer detail here.
+
+## Log
+
+(Milestones are appended below as they close.)
