@@ -6,7 +6,7 @@ from cybertron2.engine import day as DY
 
 from cybertron2.capacity import keeps as CP
 from cybertron2.engine import fuel as FL, night as N
-from cybertron2.woods import forests as FO
+from cybertron2.engine.features.woods import forests as FO
 from cybertron2.engine import verbs as V
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.features.herding import state as HO

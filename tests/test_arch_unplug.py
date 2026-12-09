@@ -15,10 +15,11 @@ PROBE = '''
 import builtins, os, sys
 from cybertron2.engine import packages as PK
 OFF = os.environ["C2_OFF"]
-PK.INSTALLED = tuple(m for m in PK.INSTALLED if m != f"cybertron2.{OFF}")
+MOD = next(m for m in PK.INSTALLED if m.rsplit(".", 1)[-1] == OFF)          # the package by its name, wherever its folder is
+PK.INSTALLED = tuple(m for m in PK.INSTALLED if m != MOD)
 real = builtins.__import__
 def guard(name, globals=None, locals=None, fromlist=(), level=0):
-    if name.startswith(f"cybertron2.{OFF}") or (name == "cybertron2" and fromlist and OFF in fromlist):
+    if name == MOD or name.startswith(MOD + ".") or (name == MOD.rsplit(".", 1)[0] and fromlist and OFF in fromlist):
         raise ImportError(f"the core imported {name} with its package not installed")
     return real(name, globals, locals, fromlist, level)
 builtins.__import__ = guard

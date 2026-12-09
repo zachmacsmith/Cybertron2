@@ -137,8 +137,8 @@ def test_the_structure_measures_only_fall():
     got = {"largest import cycle": M.largest_cycle(), "imports inside functions": M.imports_inside_functions(),
            "wild imports out of its folder": s, "modules wild imports": m, "wild slot kinds": M.slot_kinds(),
            "core reads of the packages": M.package_reads()}
-    ws, wm = M.package_imports("woods")
+    ws, wm = M.package_imports("engine/features/woods")
     got.update({"woods imports out of its folder": ws, "modules woods imports": wm,
-                "woods slot kinds": M.slot_kinds("cybertron2.woods.package")})
+                "woods slot kinds": M.slot_kinds("cybertron2.engine.features.woods.package")})
     over = {k: (n, OTHER[k]) for k, n in got.items() if n > OTHER[k]}
     assert not over, f"rose (now, ceiling): {over}"
