@@ -6,6 +6,7 @@ from cybertron2.capacity import levels as LVL, rotation as RO
 from cybertron2.engine import day as DY
 from cybertron2.engine import lore as LO, perceive as PC, prompt as PR, verbs as V
 from cybertron2.engine.features.farming import farm as FM
+from cybertron2.engine import night as NT
 from cybertron2.engine.data import CROPS, ITEMS, PHYSICS
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import SEASONS, World, load_spec
@@ -36,7 +37,7 @@ def run(fam, start):
 
 def nights(w, n):
     for _ in range(n):
-        FM.night(w)
+        NT.fields_night(w)
         w.s["day"] += 1
 
 
@@ -89,7 +90,7 @@ def test_reaping_green_gives_fodder_and_frees_the_plot():
             break
         do(w, "Edric", do="work", what="reap", at="Long Field")
         w.s["today"] = DY.blank_today()
-        FM.night(w)
+        NT.fields_night(w)
     assert not w.s["parcels"]["long_field"].get("crop")                         # all cut: the ground is free
     w.s["containers"][w.hands("Edric")]["goods"]["green grain"] = 20.0
     assert do(w, "Edric", do="make", what="dry fodder").startswith("You made")   # dried, it is hay

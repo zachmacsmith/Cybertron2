@@ -3,6 +3,8 @@ millstones, the plough, a pack ox) whoever holds them; fences wear by the year a
 import copy
 
 from cybertron2.engine.features.farming import farm as FM
+
+from cybertron2.engine.features.herding import husbandry as HU
 from cybertron2.engine.features.herding import herds as HD
 from cybertron2.engine.data import FENCES
 from cybertron2.engine.here import Here
@@ -19,7 +21,7 @@ def test_another_households_ox_can_turn_the_millstones_and_it_is_seen():
     w = world()
     here = Here(w, "Walter")
     hid = next(iter(w.s["herds"]))
-    assert not FM._own_or_free(here, hid)                                     # the Crofts' herd
+    assert not HU.own_or_free(here, hid)                                     # the Crofts' herd
     assert FM.usable_herds(here, "oxen", 1) == [hid]                          # physics: it is here, so it can be worked
     t = {"animals": {"oxen": 1}}
     assert FM.team_shortfall(here, t) == ""

@@ -424,11 +424,12 @@ def test_a_finder_knows_its_own_beasts_and_its_neighbours_but_not_strangers():
 def test_a_beast_that_starves_leaves_a_carcass_fit_to_eat_for_a_day_then_gone_off():
     from cybertron2.engine import things as TH
     from cybertron2.engine.features.farming import farm as FM
+    from cybertron2.engine import night as NT
     w = world()
     h = w.s["herds"]["cattle"]
     h.update(hungry=9, watched=w.d)                                                # herded on a bare pasture: it starves there
     w.s["parcels"][h["parcel"]]["res"]["grass"]["S"] = 0.0
-    FM.night(w)
+    NT.fields_night(w)
     cs = [c for c in w.s["containers"].values() if c["kind"] == "carcass"]
     assert len(cs) == 1 and cs[0]["parcel"] == h["parcel"] and cs[0]["beast"] == "cow"
     assert abs(cs[0]["goods"]["meat"] - 150 * 0.25) < 1e-9                        # starved: a quarter of slaughter's meat (calibrate);

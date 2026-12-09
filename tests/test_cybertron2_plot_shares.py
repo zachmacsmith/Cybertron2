@@ -11,6 +11,7 @@ from cybertron2.engine import day as DY
 
 from cybertron2.engine import agreements as AG, perceive as PC, prompt as PR, run as RUN, things as TH
 from cybertron2.engine.features.farming import farm as FM
+from cybertron2.engine import night as NT
 from cybertron2.engine.features.herding import herds as HD
 from cybertron2.engine import verbs as V
 from cybertron2.engine.here import Here, Mind
@@ -147,7 +148,7 @@ def test_a_holding_sown_with_beans_after_barley_gains_fertility_while_the_next_h
         c = dict(FM.record(par(w), h)["crop"])
         c.update(area_left=0.0, ripe_day=w.d)
         FM.record(par(w), h)["crop"] = c
-    FM.night(w)
+    NT.fields_night(w)
     reed, webb = FM.record(par(w), "Reed"), FM.record(par(w), "Webb")
     assert reed["crop"] is None and webb["crop"] is None
     assert reed["fertility"] > 0.8 > webb["fertility"], (reed["fertility"], webb["fertility"])

@@ -5,6 +5,7 @@ from cybertron2.engine import day as DY
 
 from cybertron2.engine import knowledge as KN, night as N, perceive as PC
 from cybertron2.engine.features.farming import farm as FM
+from cybertron2.engine import night as NT
 from cybertron2.engine import view as VI
 from cybertron2.engine import verbs as V
 from cybertron2.engine.here import Here, Mind
@@ -100,7 +101,7 @@ def test_reaping_by_ground_gives_straw_and_the_crop_wears_the_soil():
         do(w, "Edric", do="work", what="reap", at="Long Field")
     got = w.goods(w.hands("Edric"))
     assert got.get("grain", 0) > 10 and got.get("straw", 0) > 1
-    FM.night(w)
+    NT.fields_night(w)
     assert w.s["parcels"]["long_field"]["crop"] is None
     assert w.s["parcels"]["long_field"]["fertility"] < f0                      # a grain crop takes from the soil (D4-39)
 
@@ -122,12 +123,12 @@ def test_the_cold_kills_a_growing_crop_unless_hardy():
         w.s["parcels"][pid]["crop"] = c
     rye_area = w.s["parcels"]["brook_field"]["crop"]["area_left"]
     a0 = w.s["parcels"]["long_field"]["crop"]["area_left"]
-    FM.night(w)
+    NT.fields_night(w)
     a1 = w.s["parcels"]["long_field"]["crop"]["area_left"]
     assert abs(a1 - a0 * (1 - w.p["farming"]["frost_loss"])) < 1e-6           # the cold thins a tender crop night by night (D4-106)
     while w.calendar(w.d + 1)["season"] == "winter":
         w.s["day"] += 1
-        FM.night(w)
+        NT.fields_night(w)
     c = w.s["parcels"]["long_field"]["crop"]
     assert c is None or c["area_left"] < 0.15 * a0                            # a winter takes most of it
     rye = w.s["parcels"]["brook_field"]["crop"] or {}
@@ -141,7 +142,7 @@ def test_the_cold_kills_a_growing_crop_unless_hardy():
     c = dict(w2.s["parcels"]["long_field"]["crop"])
     c.update({"lying": False, "area_left": c["area"] * 0.025})
     w2.s["parcels"]["long_field"]["crop"] = c
-    FM.night(w2)
+    NT.fields_night(w2)
     assert w2.s["parcels"]["long_field"]["crop"] is None and w2.s["parcels"]["long_field"]["dead"]["kind"] == "barley"
     assert any("the frost has killed" in e["text"] for e in w2.s["events"])
 
@@ -153,7 +154,7 @@ def test_a_failed_crop_shows_blight_and_gives_nothing():
     give(w, "Edric", grain=10)
     do(w, "Edric", do="work", what="sow", at="Long Field", item="grain")
     w.s["parcels"]["long_field"]["crop"] = {**w.s["parcels"]["long_field"]["crop"], "progress": 0.5, "lying": False}
-    FM.night(w)
+    NT.fields_night(w)
     assert w.s["parcels"]["long_field"]["crop"]["shown_failed"]
     assert any("blight" in e["text"] for e in w.s["events"])
 
@@ -188,13 +189,13 @@ def test_ditching_holds_only_when_one_who_knows_how_works_on_it():
     give(w, "Sibyl", crude_tool=1)
     do(w, "Sibyl", do="work", what="ditch", at="Brook Field")
     assert do(w, "Sibyl", do="work", what="ditch", at="Long Field").startswith("Refused")   # not wet ground
-    FM.night(w)
+    NT.fields_night(w)
     assert w.s["parcels"]["brook_field"]["works"]["units"] == 0               # nobody who knows how laid them out
     w.s["know"]["Edric"]["ditch"] = {"level": "known", "skill": 1.0, "seen": 0, "wins": 0, "fails": 0, "source": "", "since": -1}
     w.s["day"] += 1
     do(w, "Sibyl", do="work", what="ditch", at="Brook Field")
     do(w, "Edric", do="work", what="ditch", at="Brook Field")
-    FM.night(w)
+    NT.fields_night(w)
     assert w.s["parcels"]["brook_field"]["works"]["units"] > 1.5              # D2-66
     assert FM.ground_mult(w.p, w.s["parcels"]["brook_field"]) > 0.75
 
@@ -205,7 +206,7 @@ def test_a_bull_with_the_cows_breeds_and_driving_him_apart_stops_it():
     h = w.s["herds"]["cattle"]
     for _ in range(12):
         N._grow(w)
-        FM.night(w)
+        NT.fields_night(w)
         w.s["day"] += 1
     assert h["young"] >= 1                                                    # D4-44
     w2 = world()
@@ -215,7 +216,7 @@ def test_a_bull_with_the_cows_breeds_and_driving_him_apart_stops_it():
     assert r.startswith("You drove 1 bull"), r
     for _ in range(12):
         N._grow(w2)
-        FM.night(w2)
+        NT.fields_night(w2)
         w2.s["day"] += 1
     assert w2.s["herds"]["cattle"]["young"] == 0 and w2.s["herds"]["cattle"]["bulls"] == 0
     apart = next(x for x in w2.s["herds"] if x != "cattle")
@@ -226,7 +227,7 @@ def test_cattle_eat_grass_then_fodder_and_starve_without():
     w = world()
     w.s["parcels"]["mb_pasture"]["res"]["grass"]["S"] = 0.0
     HO.watch(w, "millbrook", "cattle", w.d)                                     # herded, so it stays on the bare pasture (D2-117)
-    FM.night(w)
+    NT.fields_night(w)
     assert w.s["herds"]["cattle"]["hungry"] == 1
     bid = "reed_house"
     w.s["containers"][w.s["buildings"][bid]["stock"]]["goods"]["hay"] = 50.0
@@ -234,7 +235,7 @@ def test_cattle_eat_grass_then_fodder_and_starve_without():
                                     "exclusion", "alienation"], "grounds": "seeded", "since": -1}
     w.s["parcels"]["mb_pasture"]["res"]["grass"]["S"] = 0.0
     HO.watch(w, "millbrook", "cattle", w.d)
-    FM.night(w)
+    NT.fields_night(w)
     assert w.s["herds"]["cattle"]["hungry"] == 0                              # hay from the holder's store (D4-42, D4-45)
     assert w.goods(w.s["buildings"][bid]["stock"])["hay"] < 50
 

@@ -76,10 +76,11 @@ def test_herding_unnamed_takes_ones_own_households_herd():
     w = world()
     assert {w.s["herds"][h]["parcel"] for h in ("ward_cattle", "marsh_cattle")} == {"Meresby_5"}
     from cybertron2.engine.features.farming import farm as FM
-    hid = FM._herd_on(Here(w, "Ralf"), "Meresby_5", {})
+    from cybertron2.engine.features.herding import husbandry as HU
+    hid = HU._herd_on(Here(w, "Ralf"), "Meresby_5", {})
     assert hid == "marsh_cattle"
-    assert FM._herd_on(Here(w, "Baldwin"), "Meresby_5", {}) == "ward_cattle"
-    assert FM._herd_on(Here(w, "Ralf"), "Meresby_5", {"thing": "the Ward cows (H3)"}) == "ward_cattle"   # named: as named
+    assert HU._herd_on(Here(w, "Baldwin"), "Meresby_5", {}) == "ward_cattle"
+    assert HU._herd_on(Here(w, "Ralf"), "Meresby_5", {"thing": "the Ward cows (H3)"}) == "ward_cattle"   # named: as named
 
 
 # ---------------------------------------------------------------------- 4. the cat comes to hand only when it does

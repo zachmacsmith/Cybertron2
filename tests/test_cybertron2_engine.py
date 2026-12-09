@@ -13,6 +13,7 @@ from cybertron2.engine import agreements as AG, knowledge as KN, night as N, per
 from cybertron2.engine import view as VI
 from cybertron2.engine import verbs as V
 from cybertron2.engine.features.farming import farm as FM
+from cybertron2.engine import night as NT
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import PlaceError, World, load_spec
 from cybertron2.engine.owners import people as PE
@@ -148,13 +149,13 @@ def test_farming_sow_ripen_reap_and_rot():
     c = w.s["parcels"]["brook_field"]["crop"]
     assert c["lying"] and c["ripe_day"] == w.d + FM.grow_days(w.year_days(), "grain")   # spring: a full season's growth (D4-106)
     for _ in range(FM.grow_days(w.year_days(), "grain")):
-        FM.night(w)
+        NT.fields_night(w)
         w.s["day"] += 1
     c = w.s["parcels"]["brook_field"]["crop"]
     assert c["progress"] == 1.0 and abs(c["quality"] - 1.0) < 1e-9 and w.d >= c["ripe_day"]
     left = c["left"]
     w.s["day"] = c["ripe_day"] + c["window"]
-    FM.night(w)
+    NT.fields_night(w)
     assert w.s["parcels"]["brook_field"]["crop"]["left"] < left          # rotting after the window (D2-12)
 
 
