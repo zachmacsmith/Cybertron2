@@ -20,9 +20,9 @@ import math
 
 import numpy as np
 
-from cybertron2.wild import kinds as WK
-from cybertron2.wild import diseases as DS
-from cybertron2.wild import loads as LD
+from cybertron2.engine.features.wild import kinds as WK
+from cybertron2.engine.features.wild import diseases as DS
+from cybertron2.engine.features.wild import loads as LD
 
 SEASON_T = (9.0, 16.0, 10.0, 3.0)        # the climate's seasonal means (02zp §15): warmth beyond them speeds plant growth
 SEASON_DAYS_REAL = 91.0
@@ -47,7 +47,7 @@ def features(land: dict) -> tuple:
     field = cov("field")
     wet = np.clip(cov("fen", "saltmarsh") + eco("alder carr", "wet grassland", "reedbed"), 0, 1)
     # water as a share of the land: the water cover (lakes and the large river's cells are water already) less what of the large
-    # river's cells is bank (its channel fills about 0.6 of a 150 m cell, as the fowl's split reads it: wild/layer.py _water_parts),
+    # river's cells is bank (its channel fills about 0.6 of a 150 m cell, as the fowl's split reads it: engine/features/wild/layer.py _water_parts),
     # plus the small streams, which run under meadow and wood (about 0.12 of a cell's width). Lakes and the large river were
     # counted twice before (in the cover and again by length and area: 37.4's finding, 16 Nov)
     water = np.clip(np.maximum(cov("water") * km2 - np.array([0.4 * a["big_river_km"] * km for a in A]),
@@ -148,8 +148,8 @@ class Model:
     """What does not change: the areas, their features and foods, the kinds compiled."""
 
     def __init__(self, land: dict, kinds: dict | None = None, Y: int = 32, knobs: dict | None = None, off=(), runs_off=()):
-        """off: kinds a world switches off (wild/switches.py, W-69): no land suits them, so they start at none and none come; runs_off:
-        the kinds whose runs do not run (wild/runs.py)."""
+        """off: kinds a world switches off (engine/features/wild/switches.py, W-69): no land suits them, so they start at none and none come; runs_off:
+        the kinds whose runs do not run (engine/features/wild/runs.py)."""
         self.land, self.Y, self.S = land, Y, Y // 4
         self.knobs = knobs or {}
         self.ids, self.km2, self.f, self.res = features(land)

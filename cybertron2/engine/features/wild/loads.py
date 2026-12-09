@@ -6,13 +6,13 @@ A load's level (1 an ordinary year) moves each day toward a target: its ground (
 weather drivers (wet soil, warmth over the season's mean, dryness), in its seasons; out of them it falls toward `rest`. A load that
 `follows` another moves toward that one's level (ladybirds after the fly); one `eaten_by` another loses a share a day for each unit
 of the eater's level. A frozen night kills a share. The harm a load does (to crops of a family at an age) and what it feeds (a
-parcel resource) are the engine's side (wild/layer.py). Every number is the kinds' data (kinds.LOADS, kinds.MARKERS).
+parcel resource) are the engine's side (engine/features/wild/layer.py). Every number is the kinds' data (kinds.LOADS, kinds.MARKERS).
 """
 from __future__ import annotations
 
 import numpy as np
 
-from cybertron2.wild import kinds as WK
+from cybertron2.engine.features.wild import kinds as WK
 
 
 def habitat(land: dict, ids: list, spec: dict) -> np.ndarray:
@@ -38,7 +38,7 @@ def initial(m) -> dict:
 
 def step(m, st: dict, day: int, temp: np.ndarray, low: np.ndarray, frozen: np.ndarray, soil: np.ndarray, soil_prev=None) -> None:
     """One engine day of the loads and the year's warmth (in place on st["loads"])."""
-    from cybertron2.wild.ecology import SEASON_T
+    from cybertron2.engine.features.wild.ecology import SEASON_T
     L = st.setdefault("loads", initial(m))
     if not hasattr(m, "load_hab"):
         m.load_hab = {k: habitat(m.land, m.ids, v) for k, v in WK.LOADS.items()}

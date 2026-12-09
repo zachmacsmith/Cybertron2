@@ -1,6 +1,6 @@
 """Placed gear: set from the hands and tended (u2_taking.md §2, §3, §4.1, §5; D2-294, D2-304, D2-305; fault 12): the acts of the
-placed-gear unit (D2-244). Its data are the set methods' rows (wild/methods.py `SETS`) and the gear's (engine/gear.py); its night is
-wild/layer.py's `_set_night` and the river's wreck; its words are here. It reads the world only through `Here` (D4-35).
+placed-gear unit (D2-244). Its data are the set methods' rows (engine/features/wild/methods.py `SETS`) and the gear's (engine/gear.py); its night is
+engine/features/wild/layer.py's `_set_night` and the river's wreck; its words are here. It reads the world only through `Here` (D4-35).
 
 - **set** lays gear one holds (wicker traps, snares, a gill net, a set line) at a place: up to six traps or 25 snares an act (D2-264),
   a net or a set line; refused with none in hand, naming one's gear already standing and how to tend it. The set thing is the
@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from cybertron2.engine import acting as AC, gear as GE, knowledge as KN
 from cybertron2.engine.here import Refused, show
-from cybertron2.wild.rows import NOUN
+from cybertron2.engine.features.wild.rows import NOUN
 from cybertron2.engine import tags as TG
 from cybertron2.engine.owners import sets as SE
 

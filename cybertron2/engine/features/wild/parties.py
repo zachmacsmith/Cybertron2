@@ -18,7 +18,7 @@ from cybertron2.engine import acting as AC
 from cybertron2.engine import knowledge as KN
 from cybertron2.engine import minds as MD
 from cybertron2.engine.data import TECHNIQUES
-from cybertron2.wild import layer as WL
+from cybertron2.engine.features.wild import layer as WL
 
 
 def hunting(a, packs) -> str | None:

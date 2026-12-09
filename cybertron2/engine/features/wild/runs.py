@@ -28,7 +28,7 @@ from __future__ import annotations
 
 import math
 
-from cybertron2.wild import kinds as WK
+from cybertron2.engine.features.wild import kinds as WK
 
 RAIN_MEAN = 3.4                                   # the climate's mean rain a day (as ecology.RAIN_MEAN)
 MEMORY = 4                                        # days of rain kept by node

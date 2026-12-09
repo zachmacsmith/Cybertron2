@@ -11,10 +11,10 @@ from cybertron2.engine.data import EDIBLE, ITEMS, RESOURCES, TECHNIQUES, WATER_W
 from cybertron2.engine import clocks as CK
 from cybertron2.engine import gear as GE
 from cybertron2.engine import process as PROC
-from cybertron2.wild import layer as WL
-from cybertron2.wild import plants as PL
-from cybertron2.wild import runs as RU
-from cybertron2.wild.kinds import TRAITS
+from cybertron2.engine.features.wild import layer as WL
+from cybertron2.engine.features.wild import plants as PL
+from cybertron2.engine.features.wild import runs as RU
+from cybertron2.engine.features.wild.kinds import TRAITS
 
 WATER_WORKS_UNITS = WATER_WORKS["weir"]["units"]                     # a gap shut (2 units) or opened (1)
 
@@ -119,7 +119,7 @@ RUN_SEEN = 3.0                                    # a run at the water is seen a
 
 def run_here(day) -> dict:
     """The run at the village's water today and tonight, {kind: heads}, as its sign shows it (signs._wild_river, brief 5 §3.5): only a
-    kind there in 3 heads or more. A pulse at the village at dawn stays through the night (wild/runs.py), so a fisher who sees the
+    kind there in 3 heads or more. A pulse at the village at dawn stays through the night (engine/features/wild/runs.py), so a fisher who sees the
     run at the water in the morning knows it is there tonight."""
     if not _runners(day):
         return {}
@@ -271,7 +271,7 @@ def phase_a(day, who, search_at=0) -> tuple:
 # racks, at a hearth's rack, in the salt tub; the salt a household keeps before it boils more, and the firewood it must have to;
 # nets on a shoal's night; the weir's gap worked; a member's most mends a day; traps out of the windows; the river's heights no trap
 # is set into (none: the eels run on the rain, and in the measured runs traps set into spates and floods still paid, W-69); the traps
-# each fisher of a household that holds a weir keeps (its keeper none): since the gear shares a run (wild/gear.py, 20 Nov) the weir
+# each fisher of a household that holds a weir keeps (its keeper none): since the gear shares a run (engine/features/wild/gear.py, 20 Nov) the weir
 # takes its share whatever the traps beside it, and its lift is one act for its whole catch where each trap's is an act for a kg or
 # two, so the weir's household keeps its work for keeping the catch (measured: with 8 traps a fisher its members spent whole days
 # lifting traps and its keeper had no units left to salt)
@@ -504,7 +504,7 @@ def _set_traps(day, p, season, want, flow) -> None:
 def _trap_gear(day, p, want, ahead=True) -> None:
     """A fisher's traps kept in repair (u3 §3.4) and made (u3 §2.2): the broken in hand mended when withies are to hand; more traps
     made, up to the batch a unit, while those standing and in hand fall short of `want` and the run is near; withies cut on the
-    willow when short (wild/willow.py), else from young growth."""
+    willow when short (engine/features/wild/willow.py), else from young growth."""
     hands = day.w.s["containers"][day.here.hands]
     broken = sum(1 for x in GE.pieces(hands, "wicker trap", day.w) if not GE.sound(x))
     withies = day.reach("withies")

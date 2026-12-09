@@ -414,7 +414,7 @@ STORES = {
 # MONUMENTS row (12 timber, 24 units: 6 + 6, 8 + 16), a timber added one 10 timber and 25 units, as built before; a timber first
 # section 16 timber and 33 units, a wattle added one 6 and 16 (a level's mend of any section stays at 1 timber and under 2 units). A wattle section upgraded to timber costs the difference (D2-210).
 # A night's catch is the share, capped by what the weir holds less what is in its traps unlifted, and shared with the other gear in the
-# same parcel in proportion to the shares (wild/gear.py). Each section wears a night by Poisson(`base` x its material x the water x the
+# same parcel in proportion to the shares (engine/features/wild/gear.py). Each section wears a night by Poisson(`base` x its material x the water x the
 # flow (from the catchment's rain today and half of yesterday's, over the mean, `flow_at`) x `gap_high` with the gap shut in high water
 # or above x ice (`ice`, `thaw` the night the ice breaks)) levels; a level is mended at `mend` of the section's build. Setting the gap
 # shut puts the traps in (`units`), opening takes them out. A trap in water on a running river is wrecked on a spate night at `wreck`
@@ -497,7 +497,7 @@ TECHNIQUES = {
               "aliases": ["clear ground", "clear land", "clearing", "make a field", "break new ground", "grub up"],
               "at": {"covers": ["meadow", "pasture", "scrub"]}, "draws": "plot", "yield": {"kind": "clear"},
               "tools": {"bare": 0.4, "crude": 1.0, "copper": 1.5}, "wear": 1, "units": 1, "gives": "", "tags": ["farming", "building"]},
-    # withies (u3 §1.1; D2-288: a 10 kg bundle of green rods): cut from the wild willow on the fen and the banks (wild/willow.py), or
+    # withies (u3 §1.1; D2-288: a 10 kg bundle of green rods): cut from the wild willow on the fen and the banks (engine/features/wild/willow.py), or
     # where none grows from young growth in a wood or scrub (crooked rods), 1.5 bundles a unit with a crude tool, by the season
     "cut withies": {"verb": "gather", "label": "cutting withies", "hint": "green rods for wattle and wicker", "basic": True,
                     "aliases": ["withies", "cut rods", "cut wands", "cut osiers", "cut willow"],
@@ -938,7 +938,7 @@ def _carry_words(techniques) -> dict:
 
 # TECHNIQUES joined: the builds, travel's choices, the wave's recipes in kg at real hours (u3 §2.2) and mending (u3 §3.4) from the
 # gear unit (engine/gear.py), the processing containers' acts (u4; engine/process.py, D2-244), what carrying gear does, the stores'
-# acts (u5; engine/stores.py), and the wild methods, whose take tables come from the kinds' traits (D2-204; wild/methods.py).
+# acts (u5; engine/stores.py), and the wild methods, whose take tables come from the kinds' traits (D2-204; engine/features/wild/methods.py).
 TECHNIQUES = _joined(TECHNIQUES, *_packages("TECHNIQUES"), ("add", _BUILDS),
                      ("over", _TRAVEL), ("put", _GEAR.technique_rows()), ("put", _PROC.TECHNIQUES),
                      ("fields", _carry_words), ("add", _STORES.TECHNIQUES), *_packages("TECHNIQUES", late=True))

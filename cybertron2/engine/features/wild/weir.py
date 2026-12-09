@@ -9,8 +9,8 @@ from cybertron2.engine.features.building import state as BD
 import math
 
 from cybertron2.engine.here import Refused, show
-from cybertron2.wild import gear as GR
-from cybertron2.wild import layer as WL
+from cybertron2.engine.features.wild import gear as GR
+from cybertron2.engine.features.wild import layer as WL
 
 # a weir's parts (D2-210; W-69): a further section (timber unless "structure" says wattle; "wattle section" one of wattle), a stone
 # footing under the next section without one, or the first wattle section rebuilt in timber for the difference

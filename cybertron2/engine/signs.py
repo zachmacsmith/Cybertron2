@@ -1909,7 +1909,7 @@ def _dwellers(here, bid) -> list:
 
 def _aftermath(here, add) -> None:
     """The bundles of events and their aftermath at this place (D4-74), each read by the one rule at its spot: fights, hunting kills,
-    burials on parcels; fires, raids, thefts, breaks, births and guards at houses; beasts driven; the wild layer's signs (wild/signs.py)."""
+    burials on parcels; fires, raids, thefts, breaks, births and guards at houses; beasts driven; the wild layer's signs (engine/features/wild/signs.py)."""
     w = here._w
     people = here.people()
     dog_houses = sorted(bid for bid, b in here.buildings().items() if b["fittings"].get("dog"))

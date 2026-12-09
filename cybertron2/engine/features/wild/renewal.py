@@ -2,8 +2,8 @@
 wild willow (u3 §1.1)."""
 from __future__ import annotations
 from cybertron2.engine.owners import parcels as PA
-from cybertron2.wild import water as WT
-from cybertron2.wild import willow as WI
+from cybertron2.engine.features.wild import water as WT
+from cybertron2.engine.features.wild import willow as WI
 
 
 def shallows(p, res, ctx):

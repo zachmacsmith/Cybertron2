@@ -3,7 +3,7 @@ D2-310, D2-312, D2-329): the feature unit of made gear (D2-244), its data, its a
 
 - **data:** `ITEMS` (the wave's made things and materials in real kilograms, basis §2), `RECIPES` (each piece's inputs in the handling
   units, its real hours and clock, its class; u3 §2.2), `LIVES` (each thing's count of use, its real uses, its rot wet and dry in
-  world years; u3 §3.3). `register` writes them into the engine's ITEMS and TECHNIQUES at load, as wild/methods.py does.
+  world years; u3 §3.3). `register` writes them into the engine's ITEMS and TECHNIQUES at load, as engine/features/wild/methods.py does.
 - **the record:** a container keeps `pieces` = {item: [piece]} for every pieced item it holds, one piece a whole unit of the good;
   a piece is {"life": uses left, "rot": share of its rot life used, "of": what it was made of, "barked": None, "torn": False}
   (one record for made gear (u3) and placed gear (u2): basis §6). The primitives that move goods move pieces with them

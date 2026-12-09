@@ -1,9 +1,9 @@
 """The wild package's steps of a world's making (the `seed` slot, after the core's "waters")."""
 from __future__ import annotations
 from cybertron2.engine import packs as PK
-from cybertron2.wild import layer as WL
-from cybertron2.wild import water as WT
-from cybertron2.wild import willow as WI
+from cybertron2.engine.features.wild import layer as WL
+from cybertron2.engine.features.wild import water as WT
+from cybertron2.engine.features.wild import willow as WI
 
 
 def wild(w, spec) -> None:

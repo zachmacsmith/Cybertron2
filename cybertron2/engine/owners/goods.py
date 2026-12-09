@@ -39,7 +39,7 @@ def lying(w, cid, t, goods) -> None:
 
 
 def kept_from_the_start(w, cid, item, q) -> None:
-    """Goods a container holds from the start unless its world file gave it some already (a house's hens: wild/layer)."""
+    """Goods a container holds from the start unless its world file gave it some already (a house's hens: engine/features/wild/layer)."""
     w.s["containers"][cid].setdefault("goods", {}).setdefault(item, q)
 
 

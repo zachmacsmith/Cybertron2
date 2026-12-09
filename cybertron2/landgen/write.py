@@ -436,7 +436,7 @@ def _generate(spec: dict, path, people: bool, describe: bool, out_path, provisio
     world["roads"] = roads
     world["buildings"] = buildings
     world["herds"] = herds
-    from cybertron2.wild import areas as WAR                                 # the land summary for the wild layer (wild_layer.md
+    from cybertron2.engine.features.wild import areas as WAR                                 # the land summary for the wild layer (wild_layer.md
     world["wild"] = {"land": WAR.build(L, allnodes, float(conf["km"]))}       # §3.1, D2-199); read only by a world with the wild pack
     for body, wb in world["wild"]["land"]["waters"].items():               # each water parcel names its water body (D2-229)
         for pid in wb["parcels"]:
@@ -505,7 +505,7 @@ def _predators(world: dict, settings: dict) -> dict:
     least group."""
     import contextlib
     import io
-    from cybertron2.wild import layer as WL
+    from cybertron2.engine.features.wild import layer as WL
     try:
         with contextlib.redirect_stdout(io.StringIO()):
             w = World({**settings, **copy.deepcopy(world), "days": int(settings.get("days", 24))})

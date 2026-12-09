@@ -1,10 +1,10 @@
 """The wild layer's rows in the shared tables (W-112: moved from engine/data.py into the package; data.py joins them through the
 `rows` slot, packages.py). They are on only in a world with the `wild` pack (each row's `pack`)."""
 from __future__ import annotations
-from cybertron2.wild import kinds as KD
-from cybertron2.wild import methods as MT
-from cybertron2.wild import plants as PL
-from cybertron2.wild.plants import PLANTS
+from cybertron2.engine.features.wild import kinds as KD
+from cybertron2.engine.features.wild import methods as MT
+from cybertron2.engine.features.wild import plants as PL
+from cybertron2.engine.features.wild.plants import PLANTS
 
 ITEMS = {
     "hen": {"weight": 2, "food": 0.0, "spoil": 0.0, "pack": ["wild", "farming"]},
@@ -88,7 +88,7 @@ def monuments(_table) -> dict:
         # a fish weir (brief 5 §3, D2-209; calibrate): a standing work across a river at a water parcel, built by a declared crew
         # (`with`), with a condition (floods and ice wear it, mended like a building) and a gap set open or shut (WATER_WORKS); its
         # materials and units are its first section's in wattle (WATER_WORKS weir: position.first + material.wattle, W-69); built with
-        # "structure": timber, the first section is timber and costs the difference more (wild/gear.py)
+        # "structure": timber, the first section is timber and costs the difference more (engine/features/wild/gear.py)
         "weir": {"label": "a fish weir", "about": "stakes and wattle across the river, wicker traps in its gap",   # its cost: WATER_WORKS (D2-302)
                  "basic": False, "structure": "timber", "site": "river", "crew": 2, "pack": "wild",   # a craft (u2 §6 bug 4)
                  "aliases": ["fish weir", "a weir", "a fish weir", "eel weir", "build a weir", "build weir"],

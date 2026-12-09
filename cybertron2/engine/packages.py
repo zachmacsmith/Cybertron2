@@ -38,7 +38,7 @@ import importlib.util
 import pathlib
 from dataclasses import dataclass, field
 
-INSTALLED = ("cybertron2.engine.features.woods", "cybertron2.wild")
+INSTALLED = ("cybertron2.engine.features.woods", "cybertron2.engine.features.wild")
 
 
 @dataclass(frozen=True)

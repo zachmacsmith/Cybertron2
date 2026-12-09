@@ -37,7 +37,7 @@ OWNERS = {
     "people": ("engine/owners/people.py",),
     "buildings": ("engine/features/building/state.py",),
     "parcels": ("engine/owners/parcels.py", "engine/features/farming/state.py"),  # its stocks and ground; a field's holdings (farming's)
-    "wild": ("wild/",),
+    "wild": ("engine/features/wild/",),
     "mind": ("engine/minds.py",),
 }
 
@@ -55,8 +55,8 @@ FACETS = {("containers", f): "engine/owners/dead.py" for f in ("cairn", "cairn_d
                                                            "cared")} | \
          {("buildings", f): "engine/process.py" for f in ("smoke", "fire_hit")} | {("buildings", "worn"): "engine/wear.py"} | \
          {("buildings", f): "engine/settle.py" for f in ("raided", "theft")} | \
-         {("buildings", f): "wild/layer.py" for f in ("vermin", "sections")} | \
-         {("buildings", f): "wild/weir.py" for f in ("weir_work", "gap", "gap_set")} | \
+         {("buildings", f): "engine/features/wild/layer.py" for f in ("vermin", "sections")} | \
+         {("buildings", f): "engine/features/wild/weir.py" for f in ("weir_work", "gap", "gap_set")} | \
          {("parcels", "works"): "engine/features/farming/farm.py"}
 
 # The world's state keys that are records.
@@ -408,7 +408,7 @@ def imports_inside_functions() -> int:
     return import_graph()[2]
 
 
-def package_imports(folder="wild") -> tuple:
+def package_imports(folder="engine/features/wild") -> tuple:
     """(import statements, modules named) from a feature's folder (relative to cybertron2/) out of it: into the core and into other
     features (DA-23). A module is a file, so a subpackage (engine/owners/, a feature's folder) counts as the modules named in it."""
     own = "cybertron2." + folder.strip("/").replace("/", ".")
@@ -442,7 +442,7 @@ def package_reads() -> int:
     return n
 
 
-def slot_kinds(module="cybertron2.wild.package") -> int:
+def slot_kinds(module="cybertron2.engine.features.wild.package") -> int:
     sys.path.insert(0, str(ROOT))
     import dataclasses
     import importlib

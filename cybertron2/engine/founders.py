@@ -270,7 +270,7 @@ def HH4(c):
     """Stores and vermin (u9 §5.4, U5 built: stores.py): grain loose on a floor or in sacks draws the mice more than bins or a granary
     floor (SPACES and CONTAINERS vermin), a cat or an owl keeps them down (kinds.STORE_STOPS); what the house's own store holds
     (stores._cap)."""
-    from cybertron2.wild.kinds import STORE_STOPS
+    from cybertron2.engine.features.wild.kinds import STORE_STOPS
     sp, ct = SR.SPACES, SR.CONTAINERS
     mice = lambda r: r["vermin"]["mice"] if isinstance(r["vermin"], dict) else float(r["vermin"])   # noqa: E731
     if not (min(mice(sp["floor"]), mice(ct["sack"])) > max(mice(sp["bins"]), mice(sp["granary"]))):
@@ -345,7 +345,7 @@ def _parent(world, name) -> bool:
 
 # the fisher (u9 §5.5.1)
 def _eel_season(c):
-    from cybertron2.wild.kinds import RUNS
+    from cybertron2.engine.features.wild.kinds import RUNS
     names = ("spring", "summer", "autumn", "winter")
     return " and ".join(names[int(k)] for k in sorted(RUNS["eel"]["seasons"]))
 
@@ -377,7 +377,7 @@ def FI3(c):
 def FI4(c):
     w = WATER_WORKS["trap"]["wreck"]
     half = "about half" if 0.4 <= float(w["spate"]) <= 0.6 else f"about {round(float(w['spate']) * 10)} in 10"
-    from cybertron2.wild.kinds import RUNS
+    from cybertron2.engine.features.wild.kinds import RUNS
     run = any(_runs_here(c, k) for k in RUNS)
     return (f"A spate smashes {half} the traps in the water, and a flood nearly all; an otter that finds full traps comes back each night. "
             "When the water drops, set again" + (": the run is not over." if run else "."))
@@ -389,7 +389,7 @@ def FI5(c):
 
 
 def FI6(c):
-    from cybertron2.wild.kinds import RUNS
+    from cybertron2.engine.features.wild.kinds import RUNS
     river = c.water()
     if not river or not _runs_here(c, "salmon"):
         return None
@@ -404,7 +404,7 @@ _NETS = {}
 
 def _run_net(land):
     """The world's river as the runs read it (wild.runs.Net from the land summary), built once a land."""
-    from cybertron2.wild import ecology as WEC, runs as RU
+    from cybertron2.engine.features.wild import ecology as WEC, runs as RU
     k = id(land)
     if k not in _NETS:
         _NETS[k] = (land, RU.Net(land, WEC.features(land)[0]))
@@ -415,7 +415,7 @@ def _runs_at(world, node, kind) -> bool:
     """Whether a kind's run passes a village's water, read as the engine runs it (wild.runs; W-111, wave_regressions finding 8): the
     world has the wild land, the kind runs there (not switched off), and the village's stretch is on its river: a down-run anywhere
     on a river, an up-run where the village lies below one of its spawning stretches (salmon only up a big river)."""
-    from cybertron2.wild import kinds as WK, switches as SW
+    from cybertron2.engine.features.wild import kinds as WK, switches as SW
     land = (world.get("wild") or {}).get("land")
     r = WK.RUNS.get(kind)
     if not land or not r or node is None or kind not in WK.KINDS or kind in SW.runs_off(world) or kind in SW.kinds_off(world):
@@ -434,7 +434,7 @@ def _runs_at(world, node, kind) -> bool:
 
 def _up_run_here(c):
     """Whether any run going up passes the founder's village (the mill's hatches hold the fish going up)."""
-    from cybertron2.wild.kinds import RUNS
+    from cybertron2.engine.features.wild.kinds import RUNS
     return any(_runs_here(c, k) for k, r in RUNS.items() if r["dir"] == "up")
 
 
@@ -749,7 +749,7 @@ def _wild_kind(c, kind) -> bool:
 
 def _built_bone() -> bool:
     """Whether anything in the engine gives bone (a technique's gives or yield goods, a wild kind's goods)."""
-    from cybertron2.wild.kinds import TAKEN
+    from cybertron2.engine.features.wild.kinds import TAKEN
     for t in TECHNIQUES.values():
         gv = t.get("gives")
         if (isinstance(gv, dict) and "bone" in gv) or gv == "bone" or "'bone'" in str((t.get("yield") or {}).get("gives") or ""):
@@ -902,7 +902,7 @@ def FA10(c):
 def FA11(c):
     """The woodpigeon's seasons at the corn (kinds.NEAR_PEOPLE targets); the scares (methods.SCARES); herds drawn to a ripe crop and
     trampling it (HERDS draw, trample)."""
-    from cybertron2.wild.kinds import NEAR_PEOPLE
+    from cybertron2.engine.features.wild.kinds import NEAR_PEOPLE
     rows = (NEAR_PEOPLE.get("woodpigeon") or {}).get("targets") or []
     seas = sorted({int(k) for r in rows for k in (r.get("seasons") or {})})
     if not seas:
@@ -929,7 +929,7 @@ def HE2(c):
 def HE3(c):
     """The wolf's seasons at the herds (kinds.NEAR_PEOPLE: all winter and the first days of spring at full draw) and what turns it (a
     fence round the herd's ground, a watch over it: wild.attempt)."""
-    from cybertron2.wild.kinds import NEAR_PEOPLE
+    from cybertron2.engine.features.wild.kinds import NEAR_PEOPLE
     if not _wolves(c):
         return None
     row = next((r for r in NEAR_PEOPLE["wolf"]["targets"] if r.get("what") == "herd" and float(r.get("attr", 0)) >= 1.0), None)
@@ -948,7 +948,7 @@ def HE3(c):
 
 def HE4(c):
     """Grazing by cover (PHYSICS cattle grazing); the murrain's spread on shared grass and from the deer (kinds.DISEASES)."""
-    from cybertron2.wild.kinds import DISEASES
+    from cybertron2.engine.features.wild.kinds import DISEASES
     g = PHYSICS["cattle"]["grazing"]
     best = [k for k in ("pasture", "meadow") if float(g.get(k, 0)) >= 1.0]
     less = [k for k in ("heath", "moor") if float(g.get(k, 1)) < float(g.get("fen", 0))]
@@ -1015,7 +1015,7 @@ def HE8(c):
 # the hunter and trapper (u9 §5.5.4)
 def HU1(c):
     """`snare`'s covers; a catch left a night untended breaks free or is scavenged (wild.SNARE_NIGHT)."""
-    from cybertron2.wild.layer import SNARE_NIGHT
+    from cybertron2.engine.features.wild.layer import SNARE_NIGHT
     cov = [x for x in TECHNIQUES["snare"]["at"]["covers"]]
     wood = "forest" not in cov
     if not SNARE_NIGHT.get("scavenged") or not SNARE_NIGHT.get("free"):
@@ -1041,7 +1041,7 @@ def _half_words(c, lo, hi, season) -> str:
 
 def HU3(c):
     """The red deer's rut and calving (kinds.WHEN rows: their seasons and halves)."""
-    from cybertron2.wild.kinds import WHEN
+    from cybertron2.engine.features.wild.kinds import WHEN
     if not _wild_kind(c, "red deer"):
         return None
     rows = {r.get("name"): r for r in WHEN.get("red deer") or []}
@@ -1447,8 +1447,8 @@ def WO5(c):
 
 # the basket maker (u9 §5.5.11)
 def BA1(c):
-    """`cut withies`' season and willow's summer harm (wild/willow.py WILLOW summer_harm)."""
-    from cybertron2.wild.willow import WILLOW
+    """`cut withies`' season and willow's summer harm (engine/features/wild/willow.py WILLOW summer_harm)."""
+    from cybertron2.engine.features.wild.willow import WILLOW
     by = T["cut withies"]["by_season"]
     harm = ", and summer cutting harms the stools" if float(WILLOW.get("summer_harm", 0)) > 0 else ""
     return f"Willow rods cut in winter, when the sap is down, give the most: {_by_season_words(by).split(', ', 1)[1]}{harm}."
@@ -1469,7 +1469,7 @@ def BA3(c):
 
 
 def BA4(c):
-    """[built: the withy bed] (U7): a planted bed is stage 5's (wild/willow.py), so the line waits."""
+    """[built: the withy bed] (U7): a planted bed is stage 5's (engine/features/wild/willow.py), so the line waits."""
     if not any("withy bed" in t for t in (MONUMENTS, FITTINGS, TECHNIQUES)):
         return None
     return "A withy bed takes three years to bear and then gives for thirty, if beasts are kept off it."

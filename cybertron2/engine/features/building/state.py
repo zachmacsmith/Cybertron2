@@ -1,6 +1,6 @@
 """The buildings' owner (DA-20; with building, DA-22): a building's record (s["buildings"][bid]) apart from the fields a feature keeps on it (its facets:
 a fire row's smoke and the fire that hit it, process.py; a fitting's wear, wear.py; a raid or a theft, settle.py; vermin and a
-weir's sections, wild/layer.py; a weir's work and a gap, wild/weir.py). A change to a building goes through here: its shelter
+weir's sections, engine/features/wild/layer.py; a weir's work and a gap, engine/features/wild/weir.py). A change to a building goes through here: its shelter
 (level and condition, breaking, mending), the work on it (rooms, a rebuilding, a finer finish, fittings, the build finished), its
 words (description, lines, what changed), its door, its fire tonight, what went off in it. Raising one is world.p_raise's, through
 `building` here, until the parcels' owner meets it. A leaf: it knows the store only.

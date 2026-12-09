@@ -4,7 +4,7 @@ gathering. Farming is switched off as a pack (`packs_off: [farming]`, engine/pac
 world's `wild:` table:
 
 - `kinds_off: [...]`: classes (CLASSES below, or a kind's diet class in KINDS: herb, omni, gran, carn) and/or names of wild kinds,
-  wild plant kinds (wild/plants.py) and sites (kinds.SITES). A kind off is in the food web with no land that suits it: it starts at
+  wild plant kinds (engine/features/wild/plants.py) and sites (kinds.SITES). A kind off is in the food web with no land that suits it: it starts at
   none, no migrant arrives, nothing drifts in from beyond, so it has no stock, no group, no legend, no sign and nothing to take; a
   run of it does not run. A plant kind off is never placed on a parcel (class `plants`: none is, and the older generic `plants`
   stock is not stocked either); a site off is never placed. Class `game` also leaves the older generic `game` stock unstocked.
@@ -17,7 +17,7 @@ A world that sets none of these is as it was. Every name is checked: a switch na
 """
 from __future__ import annotations
 
-from cybertron2.wild import kinds as WK, plants as PL
+from cybertron2.engine.features.wild import kinds as WK, plants as PL
 
 # the classes a world may switch off by name (W-69): each a list of kinds, plant kinds and sites
 CLASSES = {

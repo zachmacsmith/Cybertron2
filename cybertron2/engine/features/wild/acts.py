@@ -2,8 +2,8 @@
 work.Work and leaves on it what came of it; the verb closes the act."""
 from __future__ import annotations
 
-from cybertron2.wild import layer as WL
-from cybertron2.wild import willow as WI
+from cybertron2.engine.features.wild import layer as WL
+from cybertron2.engine.features.wild import willow as WI
 
 
 def take(w) -> None:
@@ -11,14 +11,14 @@ def take(w) -> None:
     (brief 4b §3.1), else one's own hunt; a hunt is practised by how it went (layer.practise, 4c §3.3), placed gear by having done it."""
     w.gives = None
     if w.t.get("set"):
-        from cybertron2.wild import placed as PLD
+        from cybertron2.engine.features.wild import placed as PLD
         w.word = PLD.lay(w.here, w.mind, w.tech, w.key, w.place_name, w.a.get("qty")) if w.a.get("_new_set") else \
             PLD.named_alone(w.here, w.mind, w.tech, w.key, w.place_name, w.a)
         w.success = True
         return
     w.self_practised = True
     if w.lead:
-        from cybertron2.wild import parties as HP
+        from cybertron2.engine.features.wild import parties as HP
         w.word = HP.record(w.here, w.mind, w.tech, w.key, w.place_name, w.out, w.m, w.a)
         return
     _, w.word, w.after = WL.take(w.here, w.mind, w.tech, w.key, w.place_name, w.out, w.m, w.y, w.a)
@@ -92,7 +92,7 @@ def notices(here, mind, tech, key) -> str:
 def lead(here, t, a):
     """Who leads one's hunt (`work.lead`): the party's leader, for a hunting act in a party (brief 4b §3.1)."""
     if a.get("_party") and (t.get("yield") or {}).get("kind") == "wild_take":
-        from cybertron2.wild import parties as HP
+        from cybertron2.engine.features.wild import parties as HP
         return HP.member_of(here)
     return None
 

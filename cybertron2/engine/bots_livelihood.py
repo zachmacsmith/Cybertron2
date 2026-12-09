@@ -25,7 +25,7 @@ left go to wild food where a gather is worth its work, else are rested (work cos
 The rules shared by every livelihood (`_common`): the catch and hand food moved into the house's store (the night eats the most
 perishable first: night.eat_order), firewood kept for the hearth and the smoke, the children set to gather firewood, wild food
 worth the work with what is left. A livelihood adds its own acts: a package registers its policies through the `bot_policies` slot (the wild
-package's `runs`, in wild/bot.py: the river's runs, traps in the water, nets, the weir and its gap, smoking, drying at the hearth,
+package's `runs`, in engine/features/wild/bot.py: the river's runs, traps in the water, nets, the weir and its gap, smoking, drying at the hearth,
 salting, boiling salt, mending the weir), and what a person does with units left through `day.bot_spare` (the wild package's: wild food
 worth the work).
 

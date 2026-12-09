@@ -1,8 +1,8 @@
 """The wild layer's reads at a place, for the acts, the senses and the prompt: `here.wild` (the `here` slot, engine/packages.py).
 Moved from engine/here.py (W-112), where the kernel's view named the river, the weir and the mill."""
 from __future__ import annotations
-from cybertron2.wild import layer as WL
-from cybertron2.wild import water as WT
+from cybertron2.engine.features.wild import layer as WL
+from cybertron2.engine.features.wild import water as WT
 
 
 class View:

@@ -25,55 +25,55 @@ import numpy as np
 
 from cybertron2.engine import packs as PK
 from cybertron2.engine.features.farming import farm as FM
-from cybertron2.wild import switches as SW
+from cybertron2.engine.features.wild import switches as SW
 from cybertron2.engine import gear as GE
 from cybertron2.engine import stores as SR
 from cybertron2.engine import waters as WA
-from cybertron2.wild import ecology as WEC
-from cybertron2.wild import gear as GR
-from cybertron2.wild import kinds as WK
-from cybertron2.wild import methods as MT
-from cybertron2.wild import plants as PL
-from cybertron2.wild import river as RV
-from cybertron2.wild import runs as RU
-from cybertron2.wild import water as WT
-from cybertron2.wild import water as WT_
-from cybertron2.wild.ecology import RAIN_MEAN
-from cybertron2.wild.ecology import SEASON_T
-from cybertron2.wild.kinds import CARCASS_PULL
-from cybertron2.wild.kinds import CAT
-from cybertron2.wild.kinds import DISEASES
-from cybertron2.wild.kinds import FAT_WORDS
-from cybertron2.wild.kinds import FOLLOW_HARVEST
-from cybertron2.wild.kinds import GAPS
-from cybertron2.wild.kinds import HUNGER_WORDS
-from cybertron2.wild.kinds import HUNT
-from cybertron2.wild.kinds import HUNTED
-from cybertron2.wild.kinds import HUNT_NOTICES
-from cybertron2.wild.kinds import LEAD
-from cybertron2.wild.kinds import LEADERS
-from cybertron2.wild.kinds import LEFT_OUT
-from cybertron2.wild.kinds import LEGENDS
-from cybertron2.wild.kinds import LIGHT
-from cybertron2.wild.kinds import LOADS
-from cybertron2.wild.kinds import MAST
-from cybertron2.wild.kinds import OPEN_WATER
-from cybertron2.wild.kinds import OWL
-from cybertron2.wild.kinds import PUSHED
-from cybertron2.wild.kinds import REGIMES
-from cybertron2.wild.kinds import ROB_SETS
-from cybertron2.wild.kinds import RUN
-from cybertron2.wild.kinds import SITES
-from cybertron2.wild.kinds import STORE_KIND
-from cybertron2.wild.kinds import STORE_STOPS
-from cybertron2.wild.kinds import TAKEN
-from cybertron2.wild.kinds import WARY
-from cybertron2.wild.kinds import WARY_WORDS
-from cybertron2.wild.kinds import WATER_ROBBERS
-from cybertron2.wild.kinds import WHEN
-from cybertron2.wild.kinds import WORK_NOTICES
-from cybertron2.wild.methods import LOAD_NAMES
-from cybertron2.wild.plants import EXPERT as PEX
+from cybertron2.engine.features.wild import ecology as WEC
+from cybertron2.engine.features.wild import gear as GR
+from cybertron2.engine.features.wild import kinds as WK
+from cybertron2.engine.features.wild import methods as MT
+from cybertron2.engine.features.wild import plants as PL
+from cybertron2.engine.features.wild import river as RV
+from cybertron2.engine.features.wild import runs as RU
+from cybertron2.engine.features.wild import water as WT
+from cybertron2.engine.features.wild import water as WT_
+from cybertron2.engine.features.wild.ecology import RAIN_MEAN
+from cybertron2.engine.features.wild.ecology import SEASON_T
+from cybertron2.engine.features.wild.kinds import CARCASS_PULL
+from cybertron2.engine.features.wild.kinds import CAT
+from cybertron2.engine.features.wild.kinds import DISEASES
+from cybertron2.engine.features.wild.kinds import FAT_WORDS
+from cybertron2.engine.features.wild.kinds import FOLLOW_HARVEST
+from cybertron2.engine.features.wild.kinds import GAPS
+from cybertron2.engine.features.wild.kinds import HUNGER_WORDS
+from cybertron2.engine.features.wild.kinds import HUNT
+from cybertron2.engine.features.wild.kinds import HUNTED
+from cybertron2.engine.features.wild.kinds import HUNT_NOTICES
+from cybertron2.engine.features.wild.kinds import LEAD
+from cybertron2.engine.features.wild.kinds import LEADERS
+from cybertron2.engine.features.wild.kinds import LEFT_OUT
+from cybertron2.engine.features.wild.kinds import LEGENDS
+from cybertron2.engine.features.wild.kinds import LIGHT
+from cybertron2.engine.features.wild.kinds import LOADS
+from cybertron2.engine.features.wild.kinds import MAST
+from cybertron2.engine.features.wild.kinds import OPEN_WATER
+from cybertron2.engine.features.wild.kinds import OWL
+from cybertron2.engine.features.wild.kinds import PUSHED
+from cybertron2.engine.features.wild.kinds import REGIMES
+from cybertron2.engine.features.wild.kinds import ROB_SETS
+from cybertron2.engine.features.wild.kinds import RUN
+from cybertron2.engine.features.wild.kinds import SITES
+from cybertron2.engine.features.wild.kinds import STORE_KIND
+from cybertron2.engine.features.wild.kinds import STORE_STOPS
+from cybertron2.engine.features.wild.kinds import TAKEN
+from cybertron2.engine.features.wild.kinds import WARY
+from cybertron2.engine.features.wild.kinds import WARY_WORDS
+from cybertron2.engine.features.wild.kinds import WATER_ROBBERS
+from cybertron2.engine.features.wild.kinds import WHEN
+from cybertron2.engine.features.wild.kinds import WORK_NOTICES
+from cybertron2.engine.features.wild.methods import LOAD_NAMES
+from cybertron2.engine.features.wild.plants import EXPERT as PEX
 
 KG_PER_FOOD = 10.0             # an engine food (365/Y real person-days, node_ecology.md) as kg of grain or forage (calibrate)
 from cybertron2.engine.stores import VERMIN as DRY_STORES             # what wild kinds get at in a store: ITEMS `vermin` (u5 §5)
@@ -516,7 +516,7 @@ def work_notices(here, mind, tech, key) -> str:
 
 # ---------------------------------------------------------------------- wild plants (wild_plants.md; D2-200, D2-202)
 def _seed_plants(w) -> None:
-    """At world build: each parcel's single `plants` capacity becomes the wild plant kinds that suit it (wild/plants.niche), each
+    """At world build: each parcel's single `plants` capacity becomes the wild plant kinds that suit it (engine/features/wild/plants.niche), each
     at its season's level now. A parcel no kind suits keeps its `plants`."""
     season = w.calendar()["season"]
     off = SW.plants_off(w.spec)
@@ -991,7 +991,7 @@ def _set_night(w, m, st) -> dict:
     """Each set thing draws once a night by the take's rule (brief 2 §4): the kinds in its village's home area and ring, the method's
     table and cue rows, the setter's skill and familiarity, at a lower chance than a hunter there; a catch goes into it as the kind's
     goods. A head met that is one of a run passing is not taken here: the set thing's draws on the run are kept (`w._set_run_wants`,
-    {cid: {kind: heads}}, its room kept for them) and shared with the weirs and the race in the river's night (wild/gear.py, W-69:
+    {cid: {kind: heads}}, its room kept for them) and shared with the weirs and the race in the river's night (engine/features/wild/gear.py, W-69:
     within a parcel no gear stands before another).
 
     Placed gear (u2 §2, §4; u1 §4, §6; u3 §3): a set stands until taken up, never springing by age; its `line` is its sound pieces;
@@ -1245,7 +1245,7 @@ def _regime_kills(w, m, st) -> None:
 
 
 def _shares(out, real, m) -> dict:
-    """What share of each home's standing crop and store the wild kinds ate tonight, for the signs (wild/signs.py eaten)."""
+    """What share of each home's standing crop and store the wild kinds ate tonight, for the signs (engine/features/wild/signs.py eaten)."""
     res = {}
     for i, nd in enumerate(m.nodes):
         if not m.home[i]:
@@ -1336,7 +1336,7 @@ def _home_i(w, m, node):
 
 def _water_parts(m, i) -> dict:
     """An area's water as shares of its land, by how long each stays open in a frost (kinds.OPEN_WATER): its lakes, its big river,
-    and the rest (the small waters: pools, brooks, ponds), from the land summary (wild/areas.py) as the ecology's `water` feature."""
+    and the rest (the small waters: pools, brooks, ponds), from the land summary (engine/features/wild/areas.py) as the ecology's `water` feature."""
     a = m.land["areas"][m.ids[i]]
     km2 = max(float(m.km2[i]), 1e-6)
     total = float(m.f["water"][i])
@@ -3046,7 +3046,7 @@ def sections_now(w, at, bid, secs) -> None:
 
 def sections(b) -> list:
     """A weir's sections (D2-210) as [{"m": wattle | timber, "foot": a stone footing, "level": 5 to 0}], first to last: position decides
-    share and hold, material wear and cost (wild/gear.py, W-69). A material's name alone is a sound section of it at the building's
+    share and hold, material wear and cost (engine/features/wild/gear.py, W-69). A material's name alone is a sound section of it at the building's
     level (an old world's list); a weir built before the sections is one wattle section, at the building's level."""
     from cybertron2.engine.features.building import buildings as BL
     if b.get("sections"):
@@ -3056,7 +3056,7 @@ def sections(b) -> list:
 
 def weir_share(b) -> float:
     """What a weir takes of each run passing tonight (D2-210): each section's share by its place and condition, all of it x `open`
-    with the gap open (wild/gear.py)."""
+    with the gap open (engine/features/wild/gear.py)."""
     return GR.share(sections(b), gap(b))
 
 
@@ -3179,7 +3179,7 @@ def _catch_into(w, node, cid, kind, heads, why) -> None:
 
 
 def _runs_night(w, m) -> dict:
-    """The river's night (brief 5): the runs at each village are shared by its gear (wild/gear.py, W-69): each weir takes its share of
+    """The river's night (brief 5): the runs at each village are shared by its gear (engine/features/wild/gear.py, W-69): each weir takes its share of
     the runs into its traps, up to what they hold (D2-210), a trap set in a shut mill's race its share of a run going down, the traps
     set in the water what they met of it; gear in one parcel shares the run passing in proportion, and between parcels a run going
     down meets the upstream gear first, one going up the downstream first; the otters rob the unwatched traps in the

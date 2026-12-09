@@ -5,36 +5,36 @@ Moved whole from engine/signs.py (W-112): the feature's signs live with the feat
 from __future__ import annotations
 
 from cybertron2.engine.signs import event_context, spot_rows
-from cybertron2.wild import layer as WL
-from cybertron2.wild import methods as MT
-from cybertron2.wild import river as RV
-from cybertron2.wild import runs as RU
-from cybertron2.wild.kinds import DISEASE_SIGNS
-from cybertron2.wild.kinds import EATEN_SIGNS
-from cybertron2.wild.kinds import EXPERT_KILL
-from cybertron2.wild.kinds import EXPERT_SIGNS
-from cybertron2.wild.kinds import KILL_READINGS
-from cybertron2.wild.kinds import LEADERS
-from cybertron2.wild.kinds import LEGENDS
-from cybertron2.wild.kinds import LOADS
-from cybertron2.wild.kinds import LOAD_READ
-from cybertron2.wild.kinds import LOAD_SIGNS
-from cybertron2.wild.kinds import MARKERS
-from cybertron2.wild.kinds import MAST
-from cybertron2.wild.kinds import MAST_SIGNS
-from cybertron2.wild.kinds import MAST_WINDOWS
-from cybertron2.wild.kinds import OPEN_WATER
-from cybertron2.wild.kinds import RAID_SIGNS
-from cybertron2.wild.kinds import RAVENS_OVER
-from cybertron2.wild.kinds import REGIMES
-from cybertron2.wild.kinds import RUNS
-from cybertron2.wild.kinds import RUN_SIGNS
-from cybertron2.wild.kinds import SCARE_WORDS
-from cybertron2.wild.kinds import SIGNS
-from cybertron2.wild.kinds import SITE_SIGNS
-from cybertron2.wild.kinds import WATCH_SIGNS
-from cybertron2.wild.kinds import WEATHER_LEADS
-from cybertron2.wild.kinds import WHEN
+from cybertron2.engine.features.wild import layer as WL
+from cybertron2.engine.features.wild import methods as MT
+from cybertron2.engine.features.wild import river as RV
+from cybertron2.engine.features.wild import runs as RU
+from cybertron2.engine.features.wild.kinds import DISEASE_SIGNS
+from cybertron2.engine.features.wild.kinds import EATEN_SIGNS
+from cybertron2.engine.features.wild.kinds import EXPERT_KILL
+from cybertron2.engine.features.wild.kinds import EXPERT_SIGNS
+from cybertron2.engine.features.wild.kinds import KILL_READINGS
+from cybertron2.engine.features.wild.kinds import LEADERS
+from cybertron2.engine.features.wild.kinds import LEGENDS
+from cybertron2.engine.features.wild.kinds import LOADS
+from cybertron2.engine.features.wild.kinds import LOAD_READ
+from cybertron2.engine.features.wild.kinds import LOAD_SIGNS
+from cybertron2.engine.features.wild.kinds import MARKERS
+from cybertron2.engine.features.wild.kinds import MAST
+from cybertron2.engine.features.wild.kinds import MAST_SIGNS
+from cybertron2.engine.features.wild.kinds import MAST_WINDOWS
+from cybertron2.engine.features.wild.kinds import OPEN_WATER
+from cybertron2.engine.features.wild.kinds import RAID_SIGNS
+from cybertron2.engine.features.wild.kinds import RAVENS_OVER
+from cybertron2.engine.features.wild.kinds import REGIMES
+from cybertron2.engine.features.wild.kinds import RUNS
+from cybertron2.engine.features.wild.kinds import RUN_SIGNS
+from cybertron2.engine.features.wild.kinds import SCARE_WORDS
+from cybertron2.engine.features.wild.kinds import SIGNS
+from cybertron2.engine.features.wild.kinds import SITE_SIGNS
+from cybertron2.engine.features.wild.kinds import WATCH_SIGNS
+from cybertron2.engine.features.wild.kinds import WEATHER_LEADS
+from cybertron2.engine.features.wild.kinds import WHEN
 
 
 def presence(here, add) -> None:
@@ -214,7 +214,7 @@ def mast(here, add) -> None:
 
 
 def loads(here, add) -> None:
-    """The fast kinds round this village (wild/loads.py): a load's level as it rises past its mark, read by the practised in the
+    """The fast kinds round this village (engine/features/wild/loads.py): a load's level as it rises past its mark, read by the practised in the
     work it bears on (kinds.LOAD_READ) and by anyone; its harm on the field it fell on; and the year's markers on the day each comes,
     with the lore the practised hold of it (some of which holds and some not: kinds.MARKERS)."""
     w = here._w
@@ -533,7 +533,7 @@ def rare(here, add) -> None:
 
 
 def sick(here, add) -> None:
-    """Disease (wild/diseases.py): a herd's new sick beasts the day they fall ill and the next, read by the practised in herding and
+    """Disease (engine/features/wild/diseases.py): a herd's new sick beasts the day they fall ill and the next, read by the practised in herding and
     by anyone; a disease rising past its mark among the wild hosts on the village's land, read by its practice (kinds.DISEASE_SIGNS)."""
     w = here._w
     for hid, h in sorted(here.herds().items()):

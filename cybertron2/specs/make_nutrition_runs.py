@@ -129,7 +129,7 @@ def apply_arm(world: dict, arm: str) -> dict:
 
 RESIDENT_SHARE = 0.25                          # D2-316: the runs world is water-only, its resident fish small: a quarter of a river's
                                               # open water a unit of size (make_water_worlds: 8 x RESIDENT_FISH), the shallows seeded
-                                              # by the engine (wild/water.py); together far short of the village's need
+                                              # by the engine (engine/features/wild/water.py); together far short of the village's need
 SEEDED_TRAPS = 6                              # D2-330 (C5): six wicker traps for each capable or known trap-setter, a gill net to
                                               # the weir's expert; the making known at the setting's level (u3: gear made, set, tended)
 

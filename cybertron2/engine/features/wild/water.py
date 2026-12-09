@@ -1,6 +1,6 @@
 """The water's own stocks and states (u1_water.md; D2-264, D2-265, D2-316, D2-317): the shallows by water type, the ice, a run's reach
 into the fen, the pinch where the edge meets a run, and the fen's and the thaw's wrecks. The feature unit of the water's stocks
-(D2-244): its data and its pure functions are here; the night's steps that read them are in wild/layer.py (`_set_night`,
+(D2-244): its data and its pure functions are here; the night's steps that read them are in engine/features/wild/layer.py (`_set_night`,
 `_runs_night`) and engine/night.py (the shallows' renewal); the world's making calls `seed_shallows`.
 
 - **The shallows** (u1 §2; D2-317): one stock per water and fen parcel (`res["shallows"]`), distinct from the body's resident fish:
@@ -46,11 +46,11 @@ def _body(w, pid):
 
 
 def _big_stretch(w, node) -> bool:
-    from cybertron2.wild import layer as WL
+    from cybertron2.engine.features.wild import layer as WL
     try:
         if not WL.on(w) or not (w.s.get("wild") or {}).get("land"):
             return False
-        from cybertron2.wild import runs as RU
+        from cybertron2.engine.features.wild import runs as RU
         return float(RU.net(WL.model(w)).big.get(f"v:{node}", 0.0)) > 0
     except Exception:
         return False
@@ -117,7 +117,7 @@ def renew(res, season, iced) -> float:
 def ice(w, pid, day=None) -> str:
     """The ice on a water or fen parcel (u1 §4): `open`, `edges` or `over`; the thaw's day reads `edges`. Dry land and a world without
     the wild layer's weather: `open`."""
-    from cybertron2.wild import layer as WL
+    from cybertron2.engine.features.wild import layer as WL
     t = water_type(w, pid)
     if t is None or not WL.on(w):
         return "open"
@@ -138,7 +138,7 @@ def ice(w, pid, day=None) -> str:
 
 def thawing(w, pid, day=None) -> bool:
     """The first day not frozen after a freeze of two nights or more: the ice going out (u1 §4)."""
-    from cybertron2.wild import layer as WL
+    from cybertron2.engine.features.wild import layer as WL
     node = _parcel(w, pid).get("node")
     day = w.d if day is None else day
     try:
@@ -149,7 +149,7 @@ def thawing(w, pid, day=None) -> bool:
 
 def froze_over(w, pid, day=None) -> bool:
     """The freeze before today's thaw had frozen this water over."""
-    from cybertron2.wild import layer as WL
+    from cybertron2.engine.features.wild import layer as WL
     t = water_type(w, pid)
     if t is None:
         return False
@@ -176,7 +176,7 @@ def thaw_wreck(w, pid) -> float:
 # ---------------------------------------------------------------------------------------------------------------------- runs
 def run_reach(w, pid) -> float:
     """A trap's share of a run's density where it stands (u1 §6): a water parcel on the river 1.0; a fen beside one 0.5; else 0."""
-    from cybertron2.wild import layer as WL
+    from cybertron2.engine.features.wild import layer as WL
     par = _parcel(w, pid)
     if par.get("cover") == "water":
         return float(RUN_REACH["river"]) if WL._river_parcel(w, pid) else 0.0
@@ -192,7 +192,7 @@ def fen_wreck(flow) -> float:
 def pinch(w, pid) -> float:
     """The edge's share of a run passing a parcel (u1 §5): full below a shut weir or dam (the fish held, crowding the gap) or at a ford;
     0.3 on a brook or a lowland river; 0.1 on a big river."""
-    from cybertron2.wild import layer as WL
+    from cybertron2.engine.features.wild import layer as WL
     par = _parcel(w, pid)
     if (par.get("land") or {}).get("ford"):
         return float(PINCH["ford"])
@@ -209,7 +209,7 @@ def pinch(w, pid) -> float:
 
 def stretch_ice(w, node) -> str:
     """The ice where a village's runs pass: at its first river water parcel (u1 §4), else `open`."""
-    from cybertron2.wild import layer as WL
+    from cybertron2.engine.features.wild import layer as WL
     for pid in sorted(w.s["parcels"]):
         par = w.s["parcels"][pid]
         if par.get("node") == node and par.get("cover") == "water" and WL._river_parcel(w, pid):

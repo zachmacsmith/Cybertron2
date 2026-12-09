@@ -161,7 +161,7 @@ def road_path(prev, src, dst):
 # The wild pack (37.2's wild layer, proposals/wild_layer.md): populations of wild kinds in the generator's areas, groups near people,
 # their traces, watches. Optional: an engine without it (or a world without the pack) has none.
 try:
-    from cybertron2.wild import layer as _WL
+    from cybertron2.engine.features.wild import layer as _WL
 except ImportError:                                                         # an engine before the wild layer
     _WL = None
 
