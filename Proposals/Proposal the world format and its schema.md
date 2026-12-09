@@ -39,18 +39,46 @@ This design gives the generator and the engine one declared, versioned format:
 
 ## 1. Principles
 
-Every choice below traces to one of these; a change that breaks one is a change of design, said as such.
+Derived from what the format is for: a run's input; the object of experiments (arms, null arms, ranges across seeds); something
+Zach and the tests write; something the generator's stages build and rebuild; something people, the viewer and analyses read and
+check; something shared by sessions and kept with every run; something that changes as the engine does. A principle here must
+rule something out; what each rules out is said. Every choice below traces to one; a change that breaks one is a change of
+design, said as such.
 
-1. **The world is complete at day 0.** The load converts records to state and derives structure; it makes no content.
-2. **Three things apart.** World, run and making never share a file; only the world has an id.
-3. **Whole records; ownership by field.** A record is read whole; each field has exactly one writer (a stage, or `stated` in a
-   hand file). An append-only log (the family history) is owned by row: a stage adds rows and changes no other stage's.
-4. **One fact, one place.** No field restates another (who holds a field is a claim, nowhere else).
-5. **Stages talk only through the world.** A stage reads the fields written before it that it declares; nothing it needs comes
-   from a report or a scratch file. The generator keeps working data only where no world fact lives (§5).
-6. **Coarse and stable.** Records are the world's things, not arch's feature files; a feature declares fields on them.
-7. **Versioned, validated at the doors, migrated once** ([[DV-18 Three versions are always kept and recorded with every built world…|DV-18]]; [[DR-1 Substitute, don't layer|DR-1]]): no flag says how a world was made; no rename or rescaling
-   happens at load.
+1. **The world is what the engine plays: complete, and nothing else.** Every amount at day 0 is in it; the load converts and
+   derives, and makes nothing; nothing is in it that nothing reads; how it is played (the run) and how it was made (the making)
+   live elsewhere. *Rules out:* generation at load, run settings in the world, dead keys, keys that say how a world was made.
+2. **In the engine's terms.** Every value is in the engine's vocabulary and units: covers, items, techniques and kinds named by
+   the engine's own tables (read, never copied), stocks in engine units. *Rules out:* generator-only categories in the world,
+   rescaling at load, copied tables ([[DV-16 The generator may simulate an economy|DV-16]]; CLAUDE.md, visuals from the engine).
+3. **Declared, and refused when not.** A field exists only when the schema declares it: type, unit, writer, readers, feature.
+   What is not declared is refused at the doors, by name. *Rules out:* learning the shape from the code that reads it; keys
+   silently ignored.
+4. **Each fact once, by one author.** A fact has one place and one writing stage (or `stated`); an append-only log is owned by
+   row. *Rules out:* a holder beside its claim; a stage rewriting another's work; one fact kept in two places.
+5. **Shaped like the world, legible without the engine.** Its structure is the world's things, read whole, with readable ids,
+   names before codes and declared units; generator stages and engine features are facts about a field, not the shape of the
+   file. A person or a tool can read and check a world before any run. *Rules out:* a person spread over five files; a layout
+   that follows code being restructured; content visible only after load.
+6. **Every difference has a stated cause.** The same statement under the same versions gives the same world in any process; each
+   stage draws from its own key, so one stage can vary alone; any stage can be rebuilt on those before it. Two worlds differ only
+   in what their statements, variants or versions say. *Rules out:* one seed driving everything; hidden nondeterminism; an arm
+   that differs in more than it says.
+7. **The world is the only interface.** The engine, the generator's later stages, the viewer, the capacity model and analyses
+   read the world; nothing passes beside it. Reports are output only; the generator's scratch holds no world fact. *Rules out:*
+   a stage reading another's report; facts passed in scratch files; the generator building an engine world to learn what the load
+   would add.
+8. **Small worlds are writable by hand, through the same path.** A test or a designed scenario is one readable file; whatever it
+   does not state is filled by the same stages that build generated worlds, not by a second path. *Rules out:* tests that hand-
+   write stocks; special loaders or routers for hand files.
+9. **Change replaces; every world names its versions.** A change of format is a new version, with a one-time migration or a
+   rebuild; old runs replay at their commit; the world format, the generator and the engine are recorded with every world and
+   run. *Rules out:* renames at load, legacy fields, compatibility shims ([[DR-1 Substitute, don't layer|DR-1]], [[DV-18 Three versions are always kept and recorded with every built world…|DV-18]]).
+
+**Tensions, and how the design settles them:** 1 against 8 (complete, yet writable by hand): a hand world is built through the
+stages for what it does not state. 4 against 5 (one author, yet read whole): whole records, with each field's writer declared
+as a fact about it. 6 against cost (a key a stage): accepted. 1 against 9 (stored amounts, yet rules that change): amounts
+stored, rates derived from the engine's rows by kind.
 
 ## 2. Three things
 
@@ -258,6 +286,11 @@ world to learn, a stored world the engine cannot load, and a world id that chang
   against neon's critique (pasted by Zach, [[DV-9 Text Zach pastes from another model|DV-9]]), a second review (`fable_review_2.md`) and neon's final notes.
 - **9 Dec 2026:** Zach asked whether spreading a person across sections had been decided (it had not), then which other
   criticisms had been patched rather than solved; an audit found five (drafts §6.11).
+- **9 Dec 2026:** the principles redone after Zach asked what they should be: derived from what the format is for, each with what
+  it rules out (nine, against seven before). Added: the engine's terms (2), declared and refused (3, lost from the drafts' first
+  §0), every difference has a stated cause (6), small worlds by hand through the same path (8). The first set's "three things
+  apart" is a consequence of 1; "stages talk only through the world" widened to every reader (7); "versioned, validated,
+  migrated" split into 3 and 9; "whole records" and "one writer" separated into 5 and 4.
 - **9 Dec 2026: rewritten as one design** at Zach's word ("fix those in the design, then show me the whole thing"): whole records
   with field ownership; no stage-to-stage channel in `gen/` (feuds and debts drawn by holdings, relations and memories by minds,
   what a person carries by work, `lines` retired); `skills.depth` gone, the gate kept to the build; the bars inside holdings' draw
