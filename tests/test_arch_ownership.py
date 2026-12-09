@@ -190,7 +190,10 @@ READS = {  # per record kind: places that reach it from outside its owner
 # same cycle); imports inside functions 305 -> 306 (building's interface loads its acts on first use). Building's names 68 -> 57
 # and reads 347 -> 328: verbs hands build, write, erase and the repair yield to it; core importers 10 -> 11: shapes asks building
 # whether a build reads its own words (build_reads, which verbs answered).
-OTHER = {"largest import cycle": 43, "imports inside functions": 306, "wild imports out of its folder": 105, "modules wild imports": 33, "wild slot kinds": 19,
+# building's signs into building (9 Dec, DA-24 item 4): the largest cycle 43 -> 44 (building/signs.py, moved from signs.py, in the
+# same cycle, as herding's and farming's signs); imports inside functions 306 -> 307 (its interface loads them on first use);
+# building's core importers 11 -> 12 and names 57 -> 58: signs.facts calls building_signs where it built and emitted them.
+OTHER = {"largest import cycle": 44, "imports inside functions": 307, "wild imports out of its folder": 105, "modules wild imports": 33, "wild slot kinds": 19,
          "core reads of the packages": 48,
          "woods imports out of its folder": 7, "modules woods imports": 7, "woods slot kinds": 5}
 
@@ -201,7 +204,7 @@ OTHER = {"largest import cycle": 43, "imports inside functions": 306, "wild impo
 FEATURES = {
     "herding": {"core": 10, "features": 4, "outside": 0, "names": 37, "past interface": 0, "reads": 16},
     "farming": {"core": 14, "features": 6, "outside": 6, "names": 42, "past interface": 0, "reads": 0},   # herding's husbandry and signs (item 2); names 45 -> 46: the seed step out of world (seed_soil, seed_field for normalise_crop), seed_soil goes with the state move
-    "building": {"core": 11, "features": 3, "outside": 3, "names": 57, "past interface": 0, "reads": 328},
+    "building": {"core": 12, "features": 3, "outside": 3, "names": 58, "past interface": 0, "reads": 326},
     "wild": {"core": 1, "features": 0, "outside": 3, "names": 21, "past interface": 0, "reads": 0},
     "woods": {"core": 0, "features": 0, "outside": 2, "names": 4, "past interface": 2, "reads": 0},
     "life": {"core": 10, "features": 1, "outside": 3, "names": 23, "past interface": 14, "reads": 0},
