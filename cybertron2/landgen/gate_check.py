@@ -14,6 +14,15 @@ import io
 import json
 import re
 import sys
+from cybertron2.engine import day as DY
+from cybertron2.engine import knowledge as KN
+from cybertron2.engine import livelihoods as LV
+from cybertron2.engine.data import TECHNIQUES
+from cybertron2.engine.livelihoods import CAST
+from cybertron2.engine.world import World
+from cybertron2.engine.world import load_spec
+from cybertron2.engine.world import renamed
+from cybertron2.landgen import gates as GAT
 
 PRICE = re.compile(r"\b(graded|grade|score|points|scoring)\b|\b\d+\s*(coin|coins|pence|shillings)\b", re.I)
 
@@ -36,9 +45,6 @@ def _f(out, check, level, text, who=None):
 
 def people_checks(world: dict) -> list:
     """P1 to P21 on a world as written (spec form), with the fill's fields on its people and buildings (livelihoods.fill)."""
-    from cybertron2.engine import livelihoods as LV
-    from cybertron2.engine.data import TECHNIQUES
-    from cybertron2.engine.world import renamed
     renamed(world)                                                             # crafts under their current names (Q-109)
     out = []
     skills = world.get("skills") or {}
@@ -120,7 +126,6 @@ def people_checks(world: dict) -> list:
             if "Our store at" not in texts or "go first or go off" not in texts or "whoever heads it after me" not in texts:
                 _f(out, "P14", "refuse", f"{n}: a head without HH1, HH3 and HH7", n)
     cast = [a.get("model") for a in agents.values() if a.get("stage") in ("adult", "elder", "youth") and a.get("model") not in (None, "bot")]
-    from cybertron2.engine.livelihoods import CAST
     weak = _family(CAST["rest"])                                               # the weakest tier: the cast's "rest" model's family, any
     if cast and all(_family(m) == weak for m in cast) and not (world.get("cast") or {}).get("allow_weak"):   # version (W-111)
         _f(out, "P17", "warn", "every acting person on the weakest model's family (an all-Haiku society)")     # a flag, not a block (D5-4, Zach)
@@ -147,7 +152,6 @@ def people_checks(world: dict) -> list:
         _f(out, "P18", "warn", f"the village rule: {len(held)} livelihoods hold capital; {len(villages)} village(s) in the world, so a need "
                                "from outside has no village in reach to meet it")
     # P21 (D2-286): the old prompt reachable
-    from cybertron2.engine import knowledge as KN
     if hasattr(KN, "options"):
         _f(out, "P21", "refuse", "the options list is in the code (knowledge.options)")
     # P7: crafts at capable or above with no lesson rows (the lessons are not built: one finding listing them)
@@ -161,12 +165,9 @@ def people_checks(world: dict) -> list:
 
 def check(world: dict, probe=True) -> dict:
     """The three passes on a world as written. Returns {"verdict": pass | refuse, "refuse", "warn", "report", "making", "probe"}."""
-    from cybertron2.engine.world import World
-    from cybertron2.landgen import gates as GAT
     out = people_checks(world)
     with contextlib.redirect_stdout(io.StringIO()):
         w = World(copy.deepcopy(world))
-    from cybertron2.engine import day as DY
     w.s["today"] = DY.blank_today()
     making = [f.__dict__ for f in GAT.making_gates(w)] + [f.__dict__ for f in GAT.probe_making(w)]
     for f in making:
@@ -224,7 +225,6 @@ def start_line(rep: dict | None, ungated=False) -> str:
 
 
 def main(argv=None) -> int:
-    from cybertron2.engine.world import load_spec
     argv = argv or sys.argv[1:]
     rep = check(load_spec(argv[0]))
     for lv in ("refuse", "warn", "report"):

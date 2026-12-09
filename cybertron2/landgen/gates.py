@@ -22,6 +22,12 @@ from cybertron2.engine import day as DY, verbs as V
 from cybertron2.engine.data import ITEMS, TECHNIQUES, WATER_WORKS
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
+from cybertron2.engine import clocks as CK
+from cybertron2.engine import gear as GE
+from cybertron2.engine import knowledge as KN
+from cybertron2.engine import livelihoods as LV
+from cybertron2.engine import packs as PK
+from cybertron2.engine.data import TRY
 
 SKIP = {"care", "herd"}                     # need a child or a herd named; checked by their own tests
 ARGS = {"sow": {"item": "grain", "qty": 2}}  # what a technique needs said to be tried at all
@@ -52,7 +58,6 @@ def probe(spec: dict) -> dict:
     agents = spec.get("agents") or {}
     knows = lambda n, t: t in ((agents.get(n) or {}).get("knows") or {})
     grown = lambda w, n: w.s["people"][n].get("stage") in ("adult", "elder", "youth") and w.s["people"][n].get("alive", True)
-    from cybertron2.engine import packs as PK
     techs = sorted(k for k, t in TECHNIQUES.items() if t.get("verb") in ("gather", "work") and k not in SKIP
                    and PK.on(t, PK.of(base)))                                 # only what the world's packs switch on (D4-103)
 
@@ -177,7 +182,6 @@ def _households(w) -> list:
 
 def _own_crafts(w, iid) -> set:
     """The crafts of the livelihoods a world pins to a household (u11; livelihoods.ROWS): broad, capable and the specialisms'."""
-    from cybertron2.engine import livelihoods as LV
     pin = (((w.spec.get("skills") or {}).get("households") or {}).get(iid) or {}) if iid else {}
     out = set()
     for lv in pin.get("livelihoods") or []:
@@ -192,7 +196,6 @@ def _crafts(w, ms, iid=None) -> dict:
     """{technique: "core" | "secondary" | "carried"}: what the household's members know (core: at `known` by one of them). A craft
     known only by members born into another house, and in none of the household's own livelihoods, was brought by marriage:
     "carried" (DV-2: it warns at M1, never refuses)."""
-    from cybertron2.engine import knowledge as KN
     out, native = {}, {}
     own = _own_crafts(w, iid)
     for m in ms:
@@ -215,7 +218,6 @@ def _gives(t) -> list:
 def _source_within(w, nodes, ms, good, depth=0) -> bool:
     """Whether a good can be had within a day (u3 §7): held by the household; a store there holds some; a gather or work that gives
     it has its ground and a stock there; or a make that gives it has its own inputs so (two steps deep)."""
-    from cybertron2.engine import packs as PK
     if any(float(w.goods(w.hands(m)).get(good, 0.0)) > 1e-9 for m in ms):
         return True
     if any(b["node"] in nodes and float(w.goods(b["stock"]).get(good, 0.0)) > 1e-9 for b in w.s["buildings"].values()):
@@ -261,7 +263,6 @@ def _first_run_day(w) -> int | None:
 
 def making_gates(w, spec=None) -> list:
     """The making chains' gates (u3 §7) on a built world `w`; changes nothing. Returns [Finding]."""
-    from cybertron2.engine import clocks as CK, gear as GE, knowledge as KN
     spec = spec if spec is not None else (w.spec or {})
     off = spec.get("gates") or {}
     if off.get("making") is False:
@@ -300,7 +301,6 @@ def making_gates(w, spec=None) -> list:
             rt = TECHNIQUES.get(GE.craft_of(item) or "", {})
             lv = max((((w.s["know"].get(m) or {}).get(GE.craft_of(item) or "") or {}).get("level") for m in setters),
                      key=lambda x: LEVELS.index(x) if x in LEVELS else -1, default=None)
-            from cybertron2.engine.data import TRY
             tr = TRY.get(lv or "rough") or TRY["rough"]                     # a rough hand's materials and odds (u3 §5)
             units = math.ceil(math.ceil(short / max(1, CK.batch_of(rt, w))) / float(tr["chance"])) if rt else 0
             withies = short * float((rt.get("inputs") or {}).get("withies", 0.0)) * float(tr["inputs"]) / float(tr["chance"])
@@ -353,7 +353,6 @@ def probe_making(w) -> list:
     """M8 (u3 §7): every make technique the world's packs switch on, at each village, tried by one person there on a fresh copy of the
     world with its inputs (one act's batch) put into their hands, its craft known to them, and the fitting it needs in their house.
     A refusal that is not of the moment, or a crash, is a finding: the code's gate, not the world's."""
-    from cybertron2.engine import knowledge as KN, packs as PK
     out = []
     techs = sorted(k for k, t in TECHNIQUES.items() if t.get("verb") == "make" and PK.on(t, PK.of(w)) and not t.get("modifies")
                    and not t.get("mend_gear"))
