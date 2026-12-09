@@ -123,7 +123,7 @@ def verbs() -> dict:
             for v, d in V.VERB.items()}
 
 
-def serve(run, port=8765, backend=None, new=None, agent=None, days=None, bots=False) -> None:
+def serve(run, port=8765, backend=None, new=None, agent=None, days=None, bots=False, checks=None) -> None:
     """Serve the run over HTTP. With `new` (a world file) and `agent`, first start the run with that person played by a person."""
     from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
     run = Path(run)
@@ -135,7 +135,7 @@ def serve(run, port=8765, backend=None, new=None, agent=None, days=None, bots=Fa
 
     def start():
         with lock:
-            RUN.run(new, run, backend, days, bots=bots, responders={agent: "human"})
+            RUN.run(new, run, backend, days, bots=bots, responders={agent: "human"}, checks=checks)
 
     if new:
         if (run / "run.db").exists():

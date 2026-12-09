@@ -22,7 +22,6 @@ from cybertron2.engine import bots_livelihood as BLV
 from cybertron2.engine import exchange as EX
 from cybertron2.engine import views as VW
 from cybertron2.engine import waters as WA
-from cybertron2.landgen import gate_check as GC
 
 
 def _runner(J, cost, conv, d) -> dict:
@@ -62,13 +61,14 @@ def _abandon(J, out, day, days, tally, why) -> str:
     return f"day {day + 1}: {why}; the day was abandoned and the run kept as of {kept}. Resume to play day {day + 1} again."
 
 
-def day0_capacity(spec) -> dict:
-    """The world's carrying capacity at its start, by this engine's own rules (cybertron2/capacity, D4-102): stored in the journal so
-    a run's baseline is its own, whatever the engine becomes. Never stops a run."""
+def day0_capacity(spec, checks=None) -> dict:
+    """The world's carrying capacity at its start, by this engine's own rules (cybertron2/capacity, D4-102), from the start checks
+    the caller passed (cybertron2/start_checks.py): stored in the journal so a run's baseline is its own, whatever the engine
+    becomes. Never stops a run; a run started without the checks stores that it was not measured."""
+    if checks is None:
+        return {"error": "not measured: the run was started without its start checks (cybertron2/start_checks.py)"}
     try:
-        import copy as _copy
-        from cybertron2.capacity import model as CM
-        rep = CM.analyse(_copy.deepcopy(spec), levels=("bare", "standing", "worked", "best"))
+        rep = checks.capacity(spec)
         keep = {}
         for nid, r in rep["nodes"].items():
             keep[nid] = {"people": r["people"], "buffer_days": r["buffer_days"], "first_harvest": r["first_harvest"]["first"],
@@ -97,13 +97,17 @@ def settings_line(spec) -> str:
     return line + (f"\nWARNING: standard settings off in this world: {', '.join(off)}" if off else "")
 
 
-def start_gate(spec, ungated=False) -> dict:
+NOT_CHECKED = "gate: not checked (the run was started without its start checks)"
+
+
+def start_gate(spec, ungated=False, checks=None) -> dict:
     """The gate check before a new run in which anyone acts by a model (Q-100, W-111 §4): a world it refuses is not run, unless the
     world waives the check with a reason (`gate.waive`) or the run is started --ungated; either way the run's first lines and its
-    run.json say so. A run with no model calls (bots, people at the keyboard) is not checked, and says that."""
+    run.json say so. A run with no model calls (bots, people at the keyboard) is not checked, and says that. The check is the
+    caller's (`checks`: cybertron2/start_checks.py, which the program's entry passes); a run started without it says so."""
     paid = any(a.get("model") not in (None, "bot", "human") for a in (spec.get("agents") or {}).values())
-    rep = GC.at_start(spec) if paid else None
-    line = GC.start_line(rep, ungated)
+    rep = checks.gate(spec) if paid and checks is not None else None
+    line = checks.gate_line(rep, ungated) if checks is not None else NOT_CHECKED
     print(line, flush=True)
     if rep and rep["verdict"] == "refuse" and not ungated:
         for x in rep["refuse"]:
@@ -116,11 +120,12 @@ def start_gate(spec, ungated=False) -> dict:
 
 
 def run(spec_path, out_dir, backend=None, days=None, workers=12, bots=False, seed=None, until=None, mode="start", responders=None,
-        ungated=False):
+        ungated=False, checks=None):
     """mode "start": a new run from a world file; "resume": go on with the run in out_dir from its journal (every answered request
     reused, the first step not committed run again live); "replay": play the run in out_dir again from its record alone, in a
     scratch copy, checking every committed step's state against its checkpoint, and return what was found. `until`: pause after
-    that step's commit (execution.md)."""
+    that step's commit (execution.md). `checks`: what a new run checks at its start (cybertron2/start_checks.py: the gate check and
+    the capacity baseline), passed by the program's entry; the engine imports no tool (DA-24 item 6)."""
     out = Path(out_dir)
     gate = None
     if mode == "start":
@@ -139,7 +144,7 @@ def run(spec_path, out_dir, backend=None, days=None, workers=12, bots=False, see
                     a["model"] = "bot"
         for name, who in (responders or {}).items():                        # --as NAME=human|bot|model:<id>
             spec["agents"][name]["model"] = who.split(":", 1)[1] if who.startswith("model:") else who
-        gate = start_gate(spec, ungated)
+        gate = start_gate(spec, ungated, checks=checks)
     else:
         src = Path(out_dir) / "run.db"
         if not src.exists():
@@ -187,7 +192,7 @@ def run(spec_path, out_dir, backend=None, days=None, workers=12, bots=False, see
     if mode == "start":
         J.start(spec, w.seed, {n: (a["model"] if a.get("model") in (None, "bot") else f"model:{a['model']}") for n, a in w.s["people"].items()})
         J.until = until
-        J.meta("capacity", day0_capacity(spec))                            # the run's own baseline (D4-103; economic_calibration G)
+        J.meta("capacity", day0_capacity(spec, checks))                            # the run's own baseline (D4-103; economic_calibration G)
         J.meta("gate", gate)                                               # what the gate found at the start (W-111 §4)
     elif mode in ("continue", "resume_last"):
         J.until = until
@@ -259,7 +264,7 @@ def run(spec_path, out_dir, backend=None, days=None, workers=12, bots=False, see
     return report if mode == "replay" else out
 
 
-def main(argv=None):
+def main(argv=None, checks=None):
     ap = argparse.ArgumentParser(prog="cybertron2.engine")
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run")
@@ -349,7 +354,7 @@ def main(argv=None):
     args = ap.parse_args(argv)
     if args.cmd == "run":
         print(run(args.spec, args.out, args.backend, args.days, args.workers, args.bots, args.seed, until=args.until,
-                  responders=dict(a.split("=", 1) for a in args.as_), ungated=args.ungated))
+                  responders=dict(a.split("=", 1) for a in args.as_), ungated=args.ungated, checks=checks))
     elif args.cmd == "resume":
         print(run(None, args.run, args.backend, workers=args.workers, until=args.until,
                   mode="resume_last" if args.from_last else "resume"))
@@ -392,7 +397,7 @@ def main(argv=None):
         API.play(args.run, args.agent, args.backend)
     elif args.cmd == "serve":
         from cybertron2.engine import api as API
-        API.serve(args.run, args.port, args.backend, new=args.new, agent=args.agent, days=args.days, bots=args.bots)
+        API.serve(args.run, args.port, args.backend, new=args.new, agent=args.agent, days=args.days, bots=args.bots, checks=checks)
     elif args.cmd == "dump":
         rows = {"events": VW.events, "changes": VW.changes, "calls": VW.calls, "steps": VW.steps}[args.table](args.run)
         for r in rows:
