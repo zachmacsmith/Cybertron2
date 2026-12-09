@@ -3,7 +3,8 @@ import copy
 
 from cybertron2.engine import day as DY
 
-from cybertron2.engine import farm as FM, knowledge as KN, night as N, perceive as PC
+from cybertron2.engine import knowledge as KN, night as N, perceive as PC
+from cybertron2.engine.farming import farm as FM
 from cybertron2.engine import view as VI
 from cybertron2.engine import verbs as V
 from cybertron2.engine.here import Here, Mind

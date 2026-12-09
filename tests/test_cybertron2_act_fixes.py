@@ -69,7 +69,7 @@ def test_a_camp_takes_only_beds_and_a_fire_ring_and_the_build_list_shows_fitting
 
 
 def test_refusals_say_the_next_step_who_did_it_where_it_is_and_why():
-    from cybertron2.engine import farm as FM
+    from cybertron2.engine.farming import farm as FM
     w = _w()
     # where the good is, when it is not in hand
     st = w.s["buildings"]["hearne_hut"]["stock"]

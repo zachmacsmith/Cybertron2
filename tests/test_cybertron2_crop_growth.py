@@ -4,7 +4,8 @@ import copy
 
 from cybertron2.capacity import levels as LVL, rotation as RO
 from cybertron2.engine import day as DY
-from cybertron2.engine import farm as FM, lore as LO, perceive as PC, prompt as PR, verbs as V
+from cybertron2.engine import lore as LO, perceive as PC, prompt as PR, verbs as V
+from cybertron2.engine.farming import farm as FM
 from cybertron2.engine.data import CROPS, ITEMS, PHYSICS
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import SEASONS, World, load_spec

@@ -4,7 +4,8 @@ import pytest
 
 from cybertron2.engine import day as DY
 
-from cybertron2.engine import farm as FM, perceive as PC, settle as ST, things as TH, verbs as V
+from cybertron2.engine import perceive as PC, settle as ST, things as TH, verbs as V
+from cybertron2.engine.farming import farm as FM
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.owners import body as BO
 from cybertron2.engine.herding import state as HO

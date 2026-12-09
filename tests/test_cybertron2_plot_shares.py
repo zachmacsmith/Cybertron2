@@ -9,7 +9,8 @@ import pytest
 
 from cybertron2.engine import day as DY
 
-from cybertron2.engine import agreements as AG, farm as FM, perceive as PC, prompt as PR, run as RUN, things as TH
+from cybertron2.engine import agreements as AG, perceive as PC, prompt as PR, run as RUN, things as TH
+from cybertron2.engine.farming import farm as FM
 from cybertron2.engine.herding import herds as HD
 from cybertron2.engine import verbs as V
 from cybertron2.engine.here import Here, Mind

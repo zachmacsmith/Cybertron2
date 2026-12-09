@@ -10,7 +10,8 @@ import math
 import numpy as np
 import pytest
 
-from cybertron2.engine import farm as FM, night as N
+from cybertron2.engine import night as N
+from cybertron2.engine.farming import farm as FM
 from cybertron2.wild import layer as WL
 from cybertron2.engine.world import World
 from cybertron2.landgen import write as W

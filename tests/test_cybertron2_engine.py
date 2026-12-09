@@ -11,7 +11,8 @@ from cybertron2.engine import day as DY
 
 from cybertron2.engine import agreements as AG, knowledge as KN, night as N, perceive as PC, prompt as PR, run as RUN, settle as ST
 from cybertron2.engine import view as VI
-from cybertron2.engine import farm as FM, verbs as V
+from cybertron2.engine import verbs as V
+from cybertron2.engine.farming import farm as FM
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import PlaceError, World, load_spec
 from cybertron2.engine.owners import people as PE

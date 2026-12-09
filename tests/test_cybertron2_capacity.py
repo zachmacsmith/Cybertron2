@@ -5,7 +5,8 @@ import copy
 import yaml
 
 from cybertron2.capacity import food as FD, graph as GRA, levels as LVL, model as MDL, rotation as RO, sources as SO
-from cybertron2.engine import farm as FM, night as N
+from cybertron2.engine import night as N
+from cybertron2.engine.farming import farm as FM
 from cybertron2.engine.data import CROPS, ITEMS, PHYSICS, RESOURCES, TECHNIQUES
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine import day as DY

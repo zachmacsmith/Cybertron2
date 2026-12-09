@@ -236,7 +236,7 @@ def test_a_household_that_notices_its_open_gate_shuts_it():
 
 
 def test_a_wood_fence_unmended_loses_a_level_a_year_and_a_finished_fence_needs_its_materials():
-    from cybertron2.engine import farm as FM
+    from cybertron2.engine.farming import farm as FM
     from cybertron2.engine.herding import herds as HD
     w = barleyfield()
     w.s["containers"][w.hands("Bennet")]["goods"]["timber"] = 20.0
@@ -307,7 +307,7 @@ def test_a_herd_on_a_road_drifts_loses_head_and_a_searcher_finds_it_far_more_oft
 
 
 def FM_head(h):
-    from cybertron2.engine import farm as FM
+    from cybertron2.engine.farming import farm as FM
     return FM.head(h)
 
 
@@ -422,7 +422,8 @@ def test_a_finder_knows_its_own_beasts_and_its_neighbours_but_not_strangers():
 
 # ---------------------------------------------------------------------- dead beasts (D4-52)
 def test_a_beast_that_starves_leaves_a_carcass_fit_to_eat_for_a_day_then_gone_off():
-    from cybertron2.engine import farm as FM, things as TH
+    from cybertron2.engine import things as TH
+    from cybertron2.engine.farming import farm as FM
     w = world()
     h = w.s["herds"]["cattle"]
     h.update(hungry=9, watched=w.d)                                                # herded on a bare pasture: it starves there

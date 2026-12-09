@@ -109,7 +109,9 @@ READS = {  # per record kind: places that reach it from outside its owner
 # engine modules wild imports 28 -> 33 (9 Dec, DA-22): the measure counts a module as a file at any depth, where it counted a
 # subpackage (engine/owners/) as one module; wild imports the same modules. Owners moving into feature folders would otherwise
 # raise it with no new import. The woods' count stays 6.
-OTHER = {"largest import cycle": 38, "imports inside functions": 399, "wild imports into the engine": 146, "engine modules wild imports": 33, "wild slot kinds": 19,
+# imports inside functions 399 -> 391, wild imports into the engine 146 -> 139 (9 Dec, DA-22): wild/layer.py imports farming's farm
+# once at the top, where eleven of its functions imported it (three splitting from a things import when farm moved to its folder).
+OTHER = {"largest import cycle": 38, "imports inside functions": 391, "wild imports into the engine": 139, "engine modules wild imports": 33, "wild slot kinds": 19,
          "core reads of the packages": 46,
          "woods imports into the engine": 6, "engine modules woods imports": 6, "woods slot kinds": 5}
 
