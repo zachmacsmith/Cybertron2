@@ -33,10 +33,6 @@ def strip(name: str) -> str:
     return re.sub(r"\s*\([HT]\d{1,4}(:[^)]*)?\)\s*$", "", str(name or ""))
 
 
-def new_thing(w, cid: str) -> None:
-    w.s["containers"][cid]["tag"] = give(w, "T")
-
-
 def tag_in(text) -> str | None:
     m = TAG.search(str(text or ""))
     return m.group(1).upper() + m.group(2) if m else None

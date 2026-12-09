@@ -12,6 +12,7 @@
 Hunts, groups near people, traces and signs come in phase 3 (wild_layer.md §6).
 """
 from __future__ import annotations
+from cybertron2.engine.owners import goods as GO
 from cybertron2.engine.owners import herds as HO
 
 import math
@@ -168,8 +169,7 @@ def seed(w) -> None:
         if not PK.on({"pack": "farming"}, PK.of(w)):                        # are farming's (W-69)
             break
         if (b.get("fittings") or {}).get("beds") and b.get("stock") and b["stock"] in w.s["containers"]:
-            g = w.s["containers"][b["stock"]].setdefault("goods", {})
-            g.setdefault("hen", float(HENS_A_HOUSE))
+            GO.kept_from_the_start(w, b["stock"], "hen", float(HENS_A_HOUSE))
 
 
 def night_part(n) -> None:

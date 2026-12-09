@@ -1,0 +1,110 @@
+"""The goods' owner (DA-20): the containers (a person's hands, a building's stock, a thing at a spot) and the goods, wear and
+pieces they hold. A change to `s["containers"]` goes through here: the primitives that make, use up, move and wear goods, applied
+through the journal (`w.apply("create", ...)`: each a named operation of this owner), and the load. A leaf beside the data: it knows
+the store, the tags and gear's pieces (gear.py), nothing of the features that use goods.
+
+Thing kinds that are records of a feature (a set's gear and catch: the wild; a lot: process; a carcass's burial: things) keep their
+own fields through their own operations; this owner makes the container and holds its goods.
+"""
+from __future__ import annotations
+
+from cybertron2.engine import gear as GE
+from cybertron2.engine import tags as TG
+from cybertron2.engine.amounts import show
+from cybertron2.engine.errors import Refused
+
+
+# ---------------------------------------------------------------------------------------------------------------------- load
+def hands(s, name, goods) -> str:
+    """A person's hands, with what they hold from the start."""
+    cid = f"hands:{name}"
+    s["containers"][cid] = {"kind": "hands", "of": name, "goods": goods, "wear": {}}
+    return cid
+
+
+def stock(s, bid, goods) -> str:
+    """A building's stock, with what it holds from the start."""
+    cid = f"stock:{bid}"
+    s["containers"][cid] = {"kind": "stock", "of": bid, "goods": goods, "wear": {}}
+    return cid
+
+
+def lying(w, cid, t, goods) -> None:
+    """A thing lying at its spot from the start (D2-85): a body's fields (seeded remains), its goods, its age."""
+    for k in ("of", "body", "died", "cause"):
+        if k in t:
+            w.s["containers"][cid][k] = t[k] if k != "died" else -int(t[k])
+    w.s["containers"][cid]["goods"] = goods
+    w.s["containers"][cid]["day"] = -int(t.get("age", 1))
+
+
+def kept_from_the_start(w, cid, item, q) -> None:
+    """Goods a container holds from the start unless its world file gave it some already (a house's hens: wild/layer)."""
+    w.s["containers"][cid].setdefault("goods", {}).setdefault(item, q)
+
+
+def tag_new(w, cid: str) -> None:
+    """A thing that has just come to be: its tag (D4-68: T1, T2, ...)."""
+    w.s["containers"][cid]["tag"] = TG.give(w, "T")
+
+
+# ---------------------------------------------------------------------------------------------------------------------- primitives
+def add(goods, item, q):
+    """The store's sum: an amount added to a container's goods, rounded to the millionth."""
+    goods[item] = round(goods.get(item, 0.0) + q, 6)
+
+
+def p_transfer(w, src, dst, item, qty):
+    g = w.goods(src)
+    if g.get(item, 0.0) + 1e-9 < qty:
+        raise Refused(f"there is only {show(g.get(item, 0.0))} {item} there")
+    b_src, b_dst = g[item], w.goods(dst).get(item, 0.0)
+    g[item] = round(g[item] - qty, 6)
+    add(w.goods(dst), item, qty)
+    if GE.pieced(item):
+        GE.on_transfer(w, w.s["containers"][src], w.s["containers"][dst], item, b_src, b_dst, qty)
+    wear = w.s["containers"][src]["wear"]
+    if item in wear and g[item] < 1 - 1e-9:                                # the worn tool goes with the last of them
+        w.s["containers"][dst]["wear"][item] = wear.pop(item)
+    return qty
+
+
+def p_create(w, dst, item, qty, why=""):
+    before = w.goods(dst).get(item, 0.0)
+    add(w.goods(dst), item, qty)
+    if GE.pieced(item):
+        GE.on_create(w, w.s["containers"][dst], item, before, w.goods(dst)[item])
+    return qty
+
+
+def p_destroy(w, src, item, qty, why=""):
+    g = w.goods(src)
+    q = min(qty, g.get(item, 0.0))
+    before = g.get(item, 0.0)
+    g[item] = round(g.get(item, 0.0) - q, 6)
+    if GE.pieced(item):
+        GE.on_destroy(w, w.s["containers"][src], item, before, g[item])
+    return q
+
+
+def p_wear(w, container, item, uses):
+    """Wear on a tool or weapon (D2-46): a use's wear in standard uses; at its life the tool breaks and one is gone. Pieced gear wears
+    its piece in use, which at 0 uses is broken and kept, wanting mending (u3 §3.2); the older tools' lives are converted (D2-310)."""
+    c = w.s["containers"][container]
+    if GE.pieced(item):
+        return GE.wear(w, c, item, uses)
+    c["wear"][item] = round(c["wear"].get(item, 0.0) + uses, 4)
+    if c["wear"][item] >= GE.life_of(item, w) - 1e-9:
+        c["wear"][item] = 0.0
+        p_destroy(w, container, item, 1, "worn out")
+        return True
+    return False
+
+
+def p_new_thing(w, node, parcel, kind, **fields):
+    """A thing at a spot (world/things_in_places.md): an empty container at a parcel (or, on the road, a stretch), filled by transfer."""
+    w.s["seq"] += 1
+    cid = f"{kind}:{w.s['seq']}"
+    w.s["containers"][cid] = {"kind": kind, "node": node, "parcel": parcel, "goods": {}, "wear": {}, "day": w.d, **fields}
+    tag_new(w, cid)
+    return cid

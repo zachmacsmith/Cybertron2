@@ -6,7 +6,9 @@ holds their ceilings, which may only fall.
   from a module that is not its owner, in any spelling: a store or delete through `w.s["herds"]`, `w.s.get("herds")`, an alias of
   `w.s`, a view's live records (`here.herds()`, `w.goods(cid)`) or a local name bound from any of these; a mutating method on them
   (`pop`, `update`, `append`, ...); or a primitive (`w.apply("set", ref=("herd", ...))`, `w.apply("new_herd", ...)`), mapped to the
-  kind it changes. The primitives themselves (functions registered in world.PRIMITIVES, named `p_*`) are the store, not counted.
+  kind it changes. The primitives themselves (functions registered in world.PRIMITIVES, named `p_*`) are the store, not counted;
+  a primitive defined in its kind's owner is one of the owner's named operations, so applying it (`w.apply("create", ...)`) is a
+  call of the owner, not a write from outside. A generic setter (`set`, `set_thing`, `gear_night`) is never an owner's operation.
 - reads outside the owner, per record kind: each other place that reaches a record of that kind.
 - the largest import cycle: the largest strongly connected set of cybertron2 modules, counting imports inside functions.
 - imports inside functions: import statements of cybertron2 modules placed inside a function or method.
@@ -30,6 +32,7 @@ PKG = ROOT / "cybertron2"
 # access to it is outside.
 OWNERS = {
     "herds": ("engine/owners/herds.py",),
+    "containers": ("engine/owners/goods.py",),
     "wild": ("wild/",),
     "mind": ("engine/minds.py",),
 }
@@ -164,9 +167,21 @@ def _primitive_fns(tree):
     return {n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef) and n.name.startswith("p_")}
 
 
+def owned_primitives() -> set:
+    """The primitives an owner defines (`def p_<name>` in an owner's module): applying one calls the owner."""
+    out = set()
+    for kind, paths in OWNERS.items():
+        for o in paths:
+            if o.endswith(".py"):
+                tree = ast.parse((PKG / o).read_text())
+                out |= {n.name[2:] for n in tree.body if isinstance(n, ast.FunctionDef) and n.name.startswith("p_")
+                        and PRIMS.get(n.name[2:]) == kind}
+    return out
+
+
 def access_sites(only=None):
     """Every (kind, rel path, line, "read" | "write") outside the kind's owner."""
-    sites = []
+    sites, owned = [], owned_primitives()
     for p, rel in _files():
         if only and rel not in only:
             continue
@@ -217,7 +232,7 @@ def access_sites(only=None):
                                 writes.add((k, n.lineno))
                     elif n.func.attr == "apply" and n.args and _const(n.args[0]):
                         prim = _const(n.args[0])
-                        k = PRIMS.get(prim)
+                        k = None if prim in owned else PRIMS.get(prim)
                         if prim == "set":
                             ref = next((kw.value for kw in n.keywords if kw.arg == "ref"), None)
                             k = SET_KINDS.get(_const(ref.elts[0])) if isinstance(ref, ast.Tuple) and ref.elts else "unknown"

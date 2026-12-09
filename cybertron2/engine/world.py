@@ -34,18 +34,17 @@ import contextlib
 import copy
 import os
 import json
-import math
 import random
 
 import yaml
 
 from cybertron2.engine.errors import PlaceError, Refused  # noqa: F401  (read through world by most modules)
+from cybertron2.engine.amounts import show, show_fine  # noqa: F401  (read through world by most modules)
+from cybertron2.engine.owners import goods as GO
 from cybertron2.engine.owners import herds as HO
 from cybertron2.engine.data import FITTING_ALIAS, ITEMS, PHYSICS, RESOURCES, SEASONS, TOOLS, WEAPONS
-from cybertron2.engine import gear as GE
 from cybertron2.engine import labour as LA
 from cybertron2.engine import packs as PK
-from cybertron2.engine import tags as TG
 from cybertron2.engine import waters as WA
 from cybertron2.engine.schema import WORLD_SCHEMA
 
@@ -82,18 +81,6 @@ NUM = ("no", "one", "two", "three", "four", "five", "six", "seven", "eight", "ni
 def num_word(n, more="a dozen or more") -> str:
     """'no', 'one' ... 'twelve'; past twelve, `more` (a dozen or more, or the digits)."""
     return NUM[n] if 0 <= n < len(NUM) else more
-
-
-def show(x) -> str:
-    return f"{math.floor(float(x) * 10 + 1e-9) / 10:g}"
-
-
-def show_fine(x) -> str:
-    """As `show`, but an amount under a tenth is shown to its first figure (0.04), not as 0 (W-104)."""
-    x = float(x)
-    if x <= 1e-9 or x >= 0.1:
-        return show(x)
-    return f"{float(f'{x:.1g}'):g}"
 
 
 def merge(base, over):
@@ -164,8 +151,7 @@ class World:
         s = self.s
         lo, hi = self.p["frailty"]
         blo, bhi = self.p["combat"]["base"]
-        cid = f"hands:{name}"
-        s["containers"][cid] = {"kind": "hands", "of": name, "goods": _goods(a.get("holdings"), name), "wear": {}}
+        cid = GO.hands(s, name, _goods(a.get("holdings"), name))
         born = a.get("born")
         stage = a.get("stage", "adult")
         if born is not None:
@@ -190,9 +176,8 @@ class World:
     def _new_building(self, bid, b):
         from cybertron2.engine import buildings as BL
         s = self.s
-        cid = f"stock:{bid}"
         goods = _goods(b.get("stock"), f"building {bid}")
-        s["containers"][cid] = {"kind": "stock", "of": bid, "goods": goods, "wear": {}}
+        cid = GO.stock(s, bid, goods)
         fittings = {FITTING_ALIAS.get(k, k): v for k, v in (b.get("fittings") or {}).items()}
         rooms = BL.seed_rooms(b, fittings, goods)                              # floor enough for what is in it (02zh §1)
         s["buildings"][bid] = {"node": self.node_of(b["parcel"]), "parcel": b["parcel"], "name": b.get("name", bid),
@@ -544,43 +529,6 @@ class World:
 
 
 # ---------------------------------------------------------------------------------------------------------------- primitives
-def _add(goods, item, q):
-    goods[item] = round(goods.get(item, 0.0) + q, 6)
-
-
-def p_transfer(w, src, dst, item, qty):
-    g = w.goods(src)
-    if g.get(item, 0.0) + 1e-9 < qty:
-        raise Refused(f"there is only {show(g.get(item, 0.0))} {item} there")
-    b_src, b_dst = g[item], w.goods(dst).get(item, 0.0)
-    g[item] = round(g[item] - qty, 6)
-    _add(w.goods(dst), item, qty)
-    if GE.pieced(item):
-        GE.on_transfer(w, w.s["containers"][src], w.s["containers"][dst], item, b_src, b_dst, qty)
-    wear = w.s["containers"][src]["wear"]
-    if item in wear and g[item] < 1 - 1e-9:                                # the worn tool goes with the last of them
-        w.s["containers"][dst]["wear"][item] = wear.pop(item)
-    return qty
-
-
-def p_create(w, dst, item, qty, why=""):
-    before = w.goods(dst).get(item, 0.0)
-    _add(w.goods(dst), item, qty)
-    if GE.pieced(item):
-        GE.on_create(w, w.s["containers"][dst], item, before, w.goods(dst)[item])
-    return qty
-
-
-def p_destroy(w, src, item, qty, why=""):
-    g = w.goods(src)
-    q = min(qty, g.get(item, 0.0))
-    before = g.get(item, 0.0)
-    g[item] = round(g.get(item, 0.0) - q, 6)
-    if GE.pieced(item):
-        GE.on_destroy(w, w.s["containers"][src], item, before, g[item])
-    return q
-
-
 def p_draw(w, parcel, key, qty, holder=None):
     if key == "crop":                                                          # taken from the standing crop: its ground with it
         from cybertron2.engine import farm as FM
@@ -595,20 +543,6 @@ def p_draw(w, parcel, key, qty, holder=None):
     q = min(qty, r["S"])
     r["S"] = round(r["S"] - q, 4)
     return q
-
-
-def p_wear(w, container, item, uses):
-    """Wear on a tool or weapon (D2-46): a use's wear in standard uses; at its life the tool breaks and one is gone. Pieced gear wears
-    its piece in use, which at 0 uses is broken and kept, wanting mending (u3 §3.2); the older tools' lives are converted (D2-310)."""
-    c = w.s["containers"][container]
-    if GE.pieced(item):
-        return GE.wear(w, c, item, uses)
-    c["wear"][item] = round(c["wear"].get(item, 0.0) + uses, 4)
-    if c["wear"][item] >= GE.life_of(item, w) - 1e-9:
-        c["wear"][item] = 0.0
-        p_destroy(w, container, item, 1, "worn out")
-        return True
-    return False
 
 
 def p_set(w, ref, field, value):
@@ -758,7 +692,7 @@ def p_die(w, person, cause, to=None):
     left = {i: q for i, q in hands.items() if q > 1e-9}
     if to:
         for i, q in left.items():
-            _add(w.goods(w.hands(to)), i, q)
+            GO.add(w.goods(w.hands(to)), i, q)
         left = {}
     if place is not None:                                                     # at a node, or on the road where one fell
         w.s["seq"] += 1
@@ -887,15 +821,6 @@ def _stretch_of(w, a):
     return RD.position(w, a["transit"]) if a.get("transit") else None
 
 
-def p_new_thing(w, node, parcel, kind, **fields):
-    """A thing at a spot (world/things_in_places.md): an empty container at a parcel (or, on the road, a stretch), filled by transfer."""
-    w.s["seq"] += 1
-    cid = f"{kind}:{w.s['seq']}"
-    w.s["containers"][cid] = {"kind": kind, "node": node, "parcel": parcel, "goods": {}, "wear": {}, "day": w.d, **fields}
-    TG.new_thing(w, cid)
-    return cid
-
-
 def p_set_thing(w, cid, field, value):
     w.s["containers"][cid][field] = value
     return value
@@ -953,12 +878,12 @@ def _rc(*keys):
 
 
 PRIMITIVES = {
-    "transfer": (p_transfer, _rc("src", "dst")),
-    "create": (p_create, _rc("dst")),
-    "destroy": (p_destroy, _rc("src")),
+    "transfer": (GO.p_transfer, _rc("src", "dst")),
+    "create": (GO.p_create, _rc("dst")),
+    "destroy": (GO.p_destroy, _rc("src")),
     "draw": (p_draw, _r("parcel", "parcel")),
     "add_res": (p_add_res, _r("parcel", "parcel")),
-    "wear": (p_wear, _rc("container")),
+    "wear": (GO.p_wear, _rc("container")),
     "set": (p_set, lambda kw: [tuple(kw["ref"])]),
     "new_herd": (HO.p_new_herd, lambda kw: [("herd", kw["like"]), ("parcel", kw["parcel"])]),
     "split_herd": (HO.p_split_herd, lambda kw: [("herd", kw["like"])]),
@@ -978,7 +903,7 @@ PRIMITIVES = {
     "partner": (p_partner, lambda kw: [("person", kw["person"]), ("person", kw["other"])]),
     "office": (p_office, _r("person", "by")),
     "learn": (p_learn, _r("person", "person")),
-    "new_thing": (p_new_thing, _r("parcel", "parcel")),
+    "new_thing": (GO.p_new_thing, _r("parcel", "parcel")),
     "set_thing": (p_set_thing, _rc("cid")),
     "raise": (p_raise, _r("parcel", "parcel")),
     "offer": (p_offer, _r("person", "by")),
@@ -1173,17 +1098,13 @@ def seed_things(w, spec) -> None:
     for t in spec.get("things") or []:                                     # things lying at a spot from the start (D2-85)
         if t.get("road"):                                                  # on a stretch of road (world/roads.md)
             rid = next(r for r, x in s["roads"].items() if {x["a"], x["b"]} == set(t["road"]))
-            cid = p_new_thing(w, rid, None, t.get("kind", "pile"), by=t.get("by"), hidden=t.get("hidden"),
+            cid = GO.p_new_thing(w, rid, None, t.get("kind", "pile"), by=t.get("by"), hidden=t.get("hidden"),
                               stretch=int(t.get("stretch", 1)))
         else:
             node = s["parcels"][t["parcel"]]["node"]
-            cid = p_new_thing(w, node, t["parcel"], t.get("kind", "pile"), by=t.get("by"), hidden=t.get("hidden"),
+            cid = GO.p_new_thing(w, node, t["parcel"], t.get("kind", "pile"), by=t.get("by"), hidden=t.get("hidden"),
                               untaught=bool(t.get("untaught")))
-        for k in ("of", "body", "died", "cause"):                         # a body lying there (seeded remains)
-            if k in t:
-                w.s["containers"][cid][k] = t[k] if k != "died" else -int(t[k])
-        w.s["containers"][cid]["goods"] = _goods(t.get("goods"), cid)
-        w.s["containers"][cid]["day"] = -int(t.get("age", 1))
+        GO.lying(w, cid, t, _goods(t.get("goods"), cid))                  # a body lying there (seeded remains), its goods, its age
         for who in t.get("known_by") or []:
             w.s.setdefault("_seed_things", []).append((who, cid))
 
