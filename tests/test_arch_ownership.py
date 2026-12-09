@@ -48,7 +48,7 @@ READS = {  # per record kind: places that reach it from outside its owner
     "nodes": 78,
     "offers": 9,
     "parcels": 382,
-    "people": 222,
+    "people": 221,
     "roads": 49,
     "unknown": 0,
     "waters": 8,

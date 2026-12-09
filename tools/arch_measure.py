@@ -8,7 +8,8 @@ holds their ceilings, which may only fall.
   (`pop`, `update`, `append`, ...); or a primitive (`w.apply("set", ref=("herd", ...))`, `w.apply("new_herd", ...)`), mapped to the
   kind it changes. The primitives themselves (functions registered in world.PRIMITIVES, named `p_*`) are the store, not counted;
   a primitive defined in its kind's owner is one of the owner's named operations, so applying it (`w.apply("create", ...)`) is a
-  call of the owner, not a write from outside. A generic setter (`set`, `set_thing`, `gear_night`) is never an owner's operation.
+  call of the owner, not a write from outside. A generic setter (GENERIC: one that takes the field or fields to write, as `set`,
+  `set_thing`, `gear_night`, `transit`, `office`, `set_res`, `set_share`) is never an owner's operation, wherever it is defined.
 - reads outside the owner, per record kind: each other place that reaches a record of that kind.
 - the largest import cycle: the largest strongly connected set of cybertron2 modules, counting imports inside functions.
 - imports inside functions: import statements of cybertron2 modules placed inside a function or method.
@@ -70,6 +71,9 @@ PRIMS = {
     "claim": "claims", "end_claim": "claims", "offer": "offers", "close_offer": "offers", "agree": "agreements",
     "leg": "agreements", "close_agreement": "agreements", "traces": "roads", "set_wild": "wild", "book": "books",
 }
+# The generic setters: primitives that write whichever field or fields their caller names. Applying one is a write from outside
+# even when an owner defines it; its owner's own named operations wrap it.
+GENERIC = {"set", "set_thing", "gear_night", "transit", "office", "set_res", "set_share"}
 SET_KINDS = {"building": "buildings", "parcel": "parcels", "herd": "herds", "person": "people", "offer": "offers"}
 MUTATORS = {"pop", "update", "setdefault", "append", "extend", "insert", "remove", "clear", "popitem", "add", "discard", "sort",
             "reverse"}
@@ -188,7 +192,7 @@ def owned_primitives() -> set:
             tree = ast.parse((PKG / o).read_text())
             out |= {n.name[2:] for n in tree.body if isinstance(n, ast.FunctionDef) and n.name.startswith("p_")
                     and PRIMS.get(n.name[2:]) == kind}
-    return out
+    return out - GENERIC
 
 
 def access_sites(only=None):
