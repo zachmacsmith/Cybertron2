@@ -38,6 +38,7 @@ OWNERS = {
     "buildings": ("engine/features/building/state.py",),
     "parcels": ("engine/owners/parcels.py",),                    # its stocks and ground
     "farming": ("engine/features/farming/state.py",),            # each parcel's crop, soil and holdings (s["farming"]["crops"], DA-24)
+    "waters": ("engine/features/waters/bodies.py",),             # a water body's record and its shared stocks (D2-229)
     "wild": ("engine/features/wild/",),
     "mind": ("engine/minds.py",),
 }
@@ -464,8 +465,8 @@ def slot_kinds(module="cybertron2.engine.features.wild.package") -> int:
 # ---------------------------------------------------------------------------------------------------------------------- features
 # The locality queue (DA-24): a feature carved whole has one public interface module; code outside its folder imports only that,
 # and reads none of its records. Counted per feature from the syntax tree.
-FEATURE_RECORDS = {"herding": ("herds",), "farming": ("farming",), "building": ("buildings",), "wild": (), "woods": (), "life": ()}
-FEATURE_INTERFACE = {"herding": "api", "farming": "api", "wild": "api", "woods": "api", "life": "api", "building": "api"}           # feature -> its interface module's name in its folder (e.g. "herding": "api"), once it has one
+FEATURE_RECORDS = {"herding": ("herds",), "farming": ("farming",), "building": ("buildings",), "wild": (), "woods": (), "life": (), "waters": ("waters",)}
+FEATURE_INTERFACE = {"herding": "api", "farming": "api", "wild": "api", "woods": "api", "life": "api", "building": "api", "waters": "api"}           # feature -> its interface module's name in its folder (e.g. "herding": "api"), once it has one
 
 
 def feature_use(feat) -> dict:

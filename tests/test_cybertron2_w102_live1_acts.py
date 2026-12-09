@@ -7,7 +7,9 @@ from pathlib import Path
 
 import pytest
 
-from cybertron2.engine import book as BK, evening as EVN, journal as JN, shapes as SH, verbs as V, waters as WA
+from cybertron2.engine import book as BK, evening as EVN, journal as JN, shapes as SH, verbs as V
+
+from cybertron2.engine.features.waters import api as WA
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World
 

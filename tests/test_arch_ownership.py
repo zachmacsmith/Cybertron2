@@ -222,10 +222,12 @@ READS = {  # per record kind: places that reach it from outside its owner
 # through building's interface and reading it).
 # building's prompt words into building (9 Dec, DA-24 item 4): the largest cycle 46 -> 47 (building/words.py, loaded on first use
 # through building's interface and reading it); imports inside functions 307 -> 308 (that first use).
+# water bodies into engine/features/waters (9 Dec, QA-94): the largest cycle 48 -> 47 (the bodies' module, a leaf now reached only
+# through its interface, no longer counted in the cycle).
 # building merged onto farming (9 Dec, DA-24 item 4 onto item 3): the largest cycle 42 -> 48, building's six modules (api, acts,
 # signs, seed, night, words) in the cycle the core already formed, each counted as on its lane (41 -> 47); imports inside
 # functions 306 -> 298, the wild 107 -> 106 and 34 -> 33 and parcels reads 369 -> 367, both lanes' falls together.
-OTHER = {"largest import cycle": 48, "imports inside functions": 298, "wild imports out of its folder": 106, "modules wild imports": 33, "wild slot kinds": 19,
+OTHER = {"largest import cycle": 47, "imports inside functions": 298, "wild imports out of its folder": 106, "modules wild imports": 33, "wild slot kinds": 19,
          "core reads of the packages": 42,
          "woods imports out of its folder": 7, "modules woods imports": 7, "woods slot kinds": 5}
 
@@ -237,6 +239,7 @@ FEATURES = {
     "herding": {"core": 10, "features": 4, "outside": 0, "names": 37, "past interface": 0, "reads": 16},
     "farming": {"core": 14, "features": 7, "outside": 7, "names": 41, "past interface": 0, "reads": 0},   # herding's husbandry and signs (item 2); names 45 -> 46: the seed step out of world (seed_soil, seed_field for normalise_crop), seed_soil goes with the state move
     "building": {"core": 12, "features": 3, "outside": 3, "names": 52, "past interface": 0, "reads": 281},   # names 46 -> 52: a fitting's wear moved in (QA-94), verbs asks six of its names through the interface where it imported engine/wear.py
+    "waters": {"core": 2, "features": 3, "outside": 1, "names": 6, "past interface": 0, "reads": 0},   # water bodies carved (QA-94): before, engine/waters.py, 9 importers, 5 names, 8 reads of s["waters"] outside it
     "wild": {"core": 1, "features": 0, "outside": 3, "names": 21, "past interface": 0, "reads": 0},
     "woods": {"core": 0, "features": 0, "outside": 2, "names": 4, "past interface": 0, "reads": 0},   # its interface (api.py), 9 Dec
     "life": {"core": 10, "features": 1, "outside": 3, "names": 23, "past interface": 0, "reads": 0},   # its interface (api.py)

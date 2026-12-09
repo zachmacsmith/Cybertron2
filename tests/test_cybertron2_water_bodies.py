@@ -1,4 +1,4 @@
-"""One fish stock a water body (D2-229; cybertron2/engine/waters.py): a lake's resident fish held once, fished from every water parcel
+"""One fish stock a water body (D2-229; cybertron2/engine/features/waters/): a lake's resident fish held once, fished from every water parcel
 on it, renewed once a night, counted once by the capacity model; a world without a waters list unchanged."""
 import copy
 import json
@@ -8,7 +8,8 @@ import yaml
 
 from cybertron2.capacity import model as CM
 from cybertron2.engine import day as DY
-from cybertron2.engine import night as N, renewal as RN, verbs as V, waters as WA
+from cybertron2.engine import night as N, renewal as RN, verbs as V
+from cybertron2.engine.features.waters import api as WA
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
 
