@@ -248,14 +248,29 @@ def _wood_units(day) -> int:
     return 0 if short <= 0 else min(4, math.ceil(short / float(day.s["wood_a_unit"])))
 
 
+def _fuel_way(day, tool):
+    """The best way to gather firewood here: of the techniques that give it and are tagged fuel (the woods': young growth cut with a
+    tool, 5 a unit; dead wood by hand, 3), the best yield one can do: one needing a tool only with a tool in hand and known. None if
+    no installed package gives firewood."""
+    ways = sorted(((float((t.get("yield") or {}).get("base", 0.0)), k) for k, t in TECHNIQUES.items()
+                   if t.get("verb") == "gather" and t.get("gives") == "firewood" and "fuel" in (t.get("tags") or [])), reverse=True)
+    for _, k in ways:
+        tools = TECHNIQUES[k].get("tools")
+        if not tools or "bare" in tools or (tool and day.knows(k)):
+            return k
+    return None
+
+
 def _gather_wood(day, p, units) -> None:
-    """Firewood: cut young growth with a tool in hand (5 a unit), else dead wood by hand (3 a unit), at the richest wood; then into
-    the store (that move is in phase b, after the gathering)."""
+    """Firewood by the best way to gather it (`_fuel_way`), at the parcel richest in what it draws; then into the store (that move is
+    in phase b, after the gathering)."""
     if units <= 0 or not day.home_b:
         return
     tool = day.here.carried().get("crude tool", 0.0) >= 1
-    tech = "cut" if tool and day.knows("cut") else "firewood"
-    key = "young" if tech == "cut" else "dead"
+    tech = _fuel_way(day, tool)
+    if tech is None:
+        return
+    key = TECHNIQUES[tech]["draws"]
     ps = [pid for pid in day.parcels(TECHNIQUES[tech]["at"]["covers"]) if float((day.w.s["parcels"][pid]["res"].get(key) or {}).get("S", 0)) > 5]
     if not ps:
         return
