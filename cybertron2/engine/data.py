@@ -15,6 +15,18 @@ TECHNIQUES  name -> {verb, label, aliases, basic, at {covers | fittings | buildi
             {grade: multiplier} (bare hands: "bare"; absent grade: refused), weapon, wear (a use), inputs, gives, units, tags}
 PHYSICS     the numbers of the day and the night
 
+Fields written in the rows themselves, no longer patched in at load:
+- capital, hours (ROOMS by structure, FITTINGS, MONUMENTS, BLUEPRINTS; gear's techniques with clock "capital"): each lasting thing's
+  class and its real hours a piece (D2-276, D2-309; u7 §1, §2, the middle of its ranges); a piece takes hours x factor / 2 units, at
+  least 1; the classes in CAPITAL["hold"] keep their `units` until stage 5 (clocks.capital_units). The weir's cost is its first
+  section's in WATER_WORKS (D2-302), with no hours; a camp is on the day clock at real hours / 2 (u7 §2.1).
+- batch: a bulk process takes up to its batch for its units; less is less worth it, never refused for it (O-2; D2-247; u3 §2.4).
+- does, args, who, takes, shown_in: the crafts' interface where the label does not say it all (W-109; D2-350, D2-352): `does`, what
+  doing it does in interface terms (never what the world yields; for a way, its key and value are said beside it); `args`, what the
+  craft takes beyond its shape's ("req": it must be said; "opts": each option and what it does); `who`, the conditions (iface.WHO)
+  under which it is shown; `takes`, what the reply writes after a way's key. Each feature unit writes its own rows' (gear, process,
+  the wild methods); iface.check refuses a set, processed, crew or noted craft without `does`.
+
 A table of one feature only lives in rows/<feature>.py (build plan 1.4: CROPS in rows/farming.py, the weather's in
 rows/weather.py, and so on) and is read through this module as before.
 """
@@ -140,16 +152,13 @@ ITEMS = {
     "bedroll": {"weight": 3, "food": 0.0, "spoil": 0.0, "life": 40, "seen": True, "camp": "bedroll"},    # D2-68: about 40 nights
     "tent": {"weight": 18, "food": 0.0, "spoil": 0.0, "life": 30, "seen": True, "camp": "tent"},          # D2-68: sleeps 2
     "rotting meat": {"weight": 1, "food": 0.0, "spoil": 0.3, "rot": True},  # what fresh meat becomes in the open (D2-87); signs, no health yet
-}
-
-# The cured depths as goods of their own (D2-295; u4 §3): food a kg conserved through the weight each loses; their processes are u4's
-# (stage 3). Hard-cured meat keeps the salt meat's food: 0.57 / 0.85 = 0.67 a kg (salt meat is 0.57; u4, B10 as corrected).
-ITEMS.update({
+    # The cured depths as goods of their own (D2-295; u4 §3): food a kg conserved through the weight each loses; their processes are u4's
+    # (stage 3). Hard-cured meat keeps the salt meat's food: 0.57 / 0.85 = 0.67 a kg (salt meat is 0.57; u4, B10 as corrected).
     "hot-smoked fish": {"pack": "water", "weight": 1, "food": 0.69, "spoil": 0.0, "decay": "dried meat"},    # 1 kg from 1.5 fresh
     "hard-cured fish": {"pack": "water", "weight": 1, "food": 1.15, "spoil": 0.0, "decay": "dried meat"},    # from 2.5 kg fresh, salted
     "hot-smoked meat": {"weight": 1, "food": 0.9, "spoil": 0.0, "decay": "dried meat"},
     "hard-cured meat": {"weight": 1, "food": 0.67, "spoil": 0.0, "decay": "dried meat"},                       # bacon, ham
-})
+}
 # The wave's made gear and its materials in real kilograms (u3 §2.2, §10; the gear unit, engine/gear.py, D2-244)
 from cybertron2.engine import gear as _GEAR                             # noqa: E402
 _GEAR.register_items(ITEMS)
@@ -279,54 +288,54 @@ RESOURCES.update({k: {"renewal": "seasonal", "pack": "wild", "plant": True, "low
 # the water wheel's cost D2-166.
 FITTINGS = {
     "beds": {"label": "beds", "materials": {"timber": 1, "straw": 1}, "units": 1, "per": "bed", "basic": True, "spaces": 1,
-             "does": "housed when sleeping here, one a bed"},                                                  # D2-56; 02zh §4 (proposed)
+             "does": "housed when sleeping here, one a bed", "capital": "fittings", "hours": 6.5},                                                  # D2-56; 02zh §4 (proposed)
     "hearth": {"label": "a hearth", "materials": {"stone": 20}, "units": 3, "basic": False, "trade": "mason", "fire": True, "spaces": 1,
-               "does": "warmth (burns timber), porridge and baking"},
+               "does": "warmth (burns timber), porridge and baking", "capital": "fittings", "hours": 13.5},
     "owl hole": {"label": "an owl hole", "about": "a gap left high in a barn's gable", "materials": {"timber": 0.1}, "units": 1, "basic": True,
-                 "spaces": 0, "pack": "wild", "does": "a way in for a barn owl, which keeps the mice in the store down"},   # brief 2 K1
+                 "spaces": 0, "pack": "wild", "does": "a way in for a barn owl, which keeps the mice in the store down", "capital": "fittings", "hours": 2.5},   # brief 2 K1
     "bins": {"label": "bins", "materials": {"timber": 3}, "units": 1, "basic": True, "does": "a store for dry goods (300 kg), off the damp floor",
-             "spaces": 1, "holds": {"food": 60}},
+             "spaces": 1, "holds": {"food": 60}, "capital": "fittings", "hours": 13.5},
     "hand mill": {"label": "a hand mill", "materials": {"stone": 2}, "units": 2, "basic": True, "spaces": 1,
-                  "does": "grinding grain by hand into meal (porridge, not bread)", "aliases": ["quern"]},          # D2-61, D2-167
+                  "does": "grinding grain by hand into meal (porridge, not bread)", "aliases": ["quern"], "capital": "fittings", "hours": 31.5},          # D2-61, D2-167
     "granary": {"label": "a granary floor", "materials": {"timber": 20}, "units": 4, "basic": True, "spaces": 3,
-                "holds": {"grain": 300}, "does": "grain, rye and beans raised and dry, off the damp (400 kg a space)"},                         # D2-58, D2-155
+                "holds": {"grain": 300}, "does": "grain, rye and beans raised and dry, off the damp (400 kg a space)", "capital": "fittings", "hours": 36},                         # D2-58, D2-155
     "fire ring": {"label": "a fire ring", "materials": {"stone": 4}, "units": 1, "basic": True, "fire": True, "spaces": 1,
-                  "does": "a fire in the open for warmth and cooking (burns timber)"},                              # D2-68: a camp's fire
+                  "does": "a fire in the open for warmth and cooking (burns timber)", "capital": "fittings", "hours": 2.5},                              # D2-68: a camp's fire
     "oven": {"label": "a stone oven", "materials": {"stone": 60, "timber": 0.4}, "units": 12, "basic": False, "trade": "mason", "spaces": 2,
              "structure": "stone",                                                 # only in a stone building (D4-97)
              "wear": {"life": 10, "count": "act", "mend": "reline oven"},           # firings; then half a batch (D4-103 phase 2)
-             "does": "baking bread in batches"},                                                             # D2-60
+             "does": "baking bread in batches", "capital": "fittings", "hours": 54},                                                             # D2-60
     "anvil": {"label": "an anvil and bellows", "materials": {"stone": 4, "hide": 2, "timber": 0.4}, "units": 4, "needs": "hearth",
-              "basic": False, "trade": "smith", "spaces": 2, "heavy": True, "does": "a smithy: smelting and smithing"},
+              "basic": False, "trade": "smith", "spaces": 2, "heavy": True, "does": "a smithy: smelting and smithing", "capital": "fittings", "hours": 36},
     "cellar": {"label": "a cellar", "materials": {"timber": 9}, "units": 6, "basic": False, "trade": "mason", "spaces": 0,
                "heavy": True, "holds": {"food": 40}, "by": "footprint",
-               "does": "food kept cool below the floor, out of the summer's heat and the frost (30 kg a space of the building's ground); grain, meal and salt take its damp"},          # D2-45, D2-155
+               "does": "food kept cool below the floor, out of the summer's heat and the frost (30 kg a space of the building's ground); grain, meal and salt take its damp", "capital": "fittings", "hours": 41},          # D2-45, D2-155
     "millstones": {"label": "dressed millstones", "materials": {"stone": 60}, "units": 10, "basic": False, "trade": "mason", "spaces": 3,
                    "heavy": True, "wear": {"life": 2000, "count": "inputs", "mend": "dress millstones"},  # grain ground, by an ox or the river (D4-105)
-                   "does": "an ox mill: an ox turns them (D2-61)"},
+                   "does": "an ox mill: an ox turns them (D2-61)", "capital": "fittings", "hours": 270},
     "water wheel": {"label": "a water wheel and leat", "materials": {"timber": 300, "stone": 140, "copper": 2}, "units": 250,
                     "needs": "millstones", "site": "water", "basic": False, "trade": "carpenter", "spaces": 0, "heavy": True,
                     "wear": {"years": 1.0, "mend": "clear the leat"},                   # silts in a year; then half as much (D4-105)
                     "does": "a water mill: the river turns the millstones (D2-61); where fish run the river, its hatches (the gap) "
-                            "are set shut (full grinding, the fish held back) or open (half, the fish let past)"},                                  # D2-166
+                            "are set shut (full grinding, the fish held back) or open (half, the fish let past)", "capital": "fittings", "hours": 3060},                                  # D2-166
     "stalls": {"label": "stalls", "materials": {"timber": 2}, "units": 1, "per": "stall", "basic": True, "spaces": 2, "heavy": True,
                "fodder": 0.8, "dung": 1.5,
-               "does": "beasts housed in winter, one a stall: less fodder, dung kept, not driven off without coming in"},   # D2-45
+               "does": "beasts housed in winter, one a stall: less fodder, dung kept, not driven off without coming in", "capital": "fittings", "hours": 6.5},   # D2-45
     "woodshed": {"label": "a woodshed", "materials": {"timber": 20, "straw": 15}, "units": 1, "basic": True, "spaces": 0, "ground": 2,
-                 "holds": {"timber": 9600}, "does": "a lean-to against the building: about 9,600 kg of timber and firewood kept dry"},   # in kg (storage §3.13)
+                 "holds": {"timber": 9600}, "does": "a lean-to against the building: about 9,600 kg of timber and firewood kept dry", "capital": "fittings", "hours": 27},   # in kg (storage §3.13)
     # brief 5 §4a: a smokehouse is a building of its own (`apart`: no beds or hearth in it) with smoke racks, sets of 250 kg on a
     # space each, the building capping the sets (u4 §4; D2-284, D2-291; process.FITTINGS). Brief 5 §4b: a brine pan over a furnace at or beside a brine spring (`spring`), boiling
     # salt; it wears like other fittings (calibrate)
     "smoke racks": {"label": "smoke racks", "about": "hurdles over a smouldering fire", "materials": {"withies": 2, "timber": 2}, "units": 2, "basic": True,
-                    "spaces": 1, "apart": True, "aliases": ["smokehouse racks", "smoking racks"]},   # u4's fields: process.FITTINGS
+                    "spaces": 1, "apart": True, "aliases": ["smokehouse racks", "smoking racks"], "capital": "fittings", "hours": 8},   # u4's fields: process.FITTINGS
     "brine pan": {"label": "a brine pan", "about": "a shallow pan over a furnace, for boiling salt", "materials": {"copper": 10, "stone": 4},
                   "units": 4, "basic": False, "trade": "salter", "spaces": 2, "heavy": True, "spring": "brine",
                   "aliases": ["salt pan", "lead pan", "salt boiling pan"],
                   "wear": {"life": 60, "count": "act", "mend": "mend the brine pan"},     # boilings; then half (D4-103 phase 2)
-                  "does": "boiling brine from the spring beside it into salt (about 1 firewood a salt)"},
+                  "does": "boiling brine from the spring beside it into salt (about 1 firewood a salt)", "capital": "fittings", "hours": 27},
     "vault": {"label": "a vault", "materials": {"stone": 3000}, "units": 30, "basic": False, "trade": "mason", "spaces": 4, "room": 4,
               "heavy": True, "holds": {"weight": 30}, "by": "space", "fireproof": True,
-              "does": "a stone room of its own on the ground floor: 30 kg a space kept, safe from fire (D2-49)"},
+              "does": "a stone room of its own on the ground floor: 30 kg a space kept, safe from fire (D2-49)", "capital": "fittings", "hours": 1350},
 }
 FITTING_ALIAS = {a: f for f, d in FITTINGS.items() for a in d.get("aliases", [])}
 # Rooms by structure (spec/economy/buildings.md "Rooms and structures"; D2-154 floors, D2-166 the large and stone ones; calibrate).
@@ -334,25 +343,25 @@ FITTING_ALIAS = {a: f for f, d in FITTINGS.items() for a in d.get("aliases", [])
 # A building's structure is one material for all its rooms; wattle takes a small room only; stone is a mason's work (D2-3).
 ROOMS = {
     "small room": {"floor": 6, "places": 2,
-                   "wattle": {"materials": {"timber": 36, "withies": 35}, "units": 6},   # roof at the site (D2-328)
-                   "timber": {"materials": {"timber": 160, "stone": 60, "withies": 15, "straw": 75}, "units": 6},
-                   "stone": {"materials": {"stone": 1600, "timber": 40, "straw": 75}, "units": 40, "trade": "mason"}},
+                   "wattle": {"materials": {"timber": 36, "withies": 35}, "units": 6, "capital": "rooms", "hours": 405},   # roof at the site (D2-328)
+                   "timber": {"materials": {"timber": 160, "stone": 60, "withies": 15, "straw": 75}, "units": 6, "capital": "rooms", "hours": 585},
+                   "stone": {"materials": {"stone": 1600, "timber": 40, "straw": 75}, "units": 40, "trade": "mason", "capital": "rooms", "hours": 945}},
     "medium room": {"floor": 12, "places": 4,
-                    "timber": {"materials": {"timber": 270, "stone": 100, "withies": 25, "straw": 130}, "units": 15, "trade": "carpenter"},
-                    "stone": {"materials": {"stone": 2700, "timber": 70, "straw": 130}, "units": 90, "trade": "mason"}},
+                    "timber": {"materials": {"timber": 270, "stone": 100, "withies": 25, "straw": 130}, "units": 15, "trade": "carpenter", "capital": "rooms", "hours": 1035},
+                    "stone": {"materials": {"stone": 2700, "timber": 70, "straw": 130}, "units": 90, "trade": "mason", "capital": "rooms", "hours": 1665}},
     "hall": {"floor": 30, "places": 8,
-             "timber": {"materials": {"timber": 560, "stone": 210, "withies": 50, "straw": 260}, "units": 200, "trade": "carpenter"},
-             "stone": {"materials": {"stone": 5600, "timber": 140, "straw": 260}, "units": 250, "trade": "mason"}},
+             "timber": {"materials": {"timber": 560, "stone": 210, "withies": 50, "straw": 260}, "units": 200, "trade": "carpenter", "capital": "rooms", "hours": 5850},
+             "stone": {"materials": {"stone": 5600, "timber": 140, "straw": 260}, "units": 250, "trade": "mason", "capital": "rooms", "hours": 8100}},
 }
 BLUEPRINTS = {
     "small room": {"label": "a small room", "about": "wattle, timber or stone", "materials": dict(ROOMS["small room"]["wattle"]["materials"]),
-                   "units": 6, "structure": "wattle", "basic": True},
+                   "units": 6, "structure": "wattle", "basic": True, "capital": "rooms"},
     "medium room": {"label": "a medium room", "about": "timber on stone, or stone", "materials": dict(ROOMS["medium room"]["timber"]["materials"]),
-                    "units": 15, "structure": "timber", "basic": False, "trade": "carpenter"},
+                    "units": 15, "structure": "timber", "basic": False, "trade": "carpenter", "capital": "rooms"},
     "hall": {"label": "a hall", "about": "timber on stone, or stone", "materials": dict(ROOMS["hall"]["timber"]["materials"]), "units": 200,
-             "structure": "timber", "basic": False, "trade": "carpenter"},
+             "structure": "timber", "basic": False, "trade": "carpenter", "capital": "rooms"},
     "camp": {"label": "a camp", "about": "a lean-to and a fire ring", "materials": {"timber": 3}, "units": 1, "size": 4, "structure": "camp",
-             "basic": True, "fittings": {"beds": 4, "fire ring": 1}, "lasts": 10},                                  # D2-68
+             "basic": True, "fittings": {"beds": 4, "fire ring": 1}, "lasts": 10, "capital": "rooms", "clock": "day", "hours": 4},                                  # D2-68
 }
 # The building package (review 02zh; spec/economy/buildings.md; D2-154, D2-155, D2-165 to D2-171). All numbers calibrate.
 SPACE = {
@@ -378,22 +387,6 @@ STORES = {
     "words": {"granary": ("the granary floor holds", "are on it"), "cellar": ("the cellar holds", "are in it"),
               "bins": ("the bins hold", "are in them"), "woodshed": ("the woodshed holds", "are in it"),
               "vault": ("the vault holds", "are in it"), "smoke loft": ("the smoke loft holds", "hang in it")},
-}
-# Monuments: a building with no room (building_lines.md §2; proposed): a description and 3 lines.
-MONUMENTS = {
-    "carved post": {"label": "a carved post", "materials": {"timber": 2}, "units": 2, "basic": True, "structure": "timber",
-                    "aliases": ["post", "a post", "carved pole"]},
-    "standing stone": {"label": "a standing stone", "materials": {"stone": 60}, "units": 4, "basic": False, "trade": "mason",   # about 1.5 t
-                       "structure": "stone", "aliases": ["stone", "a stone", "menhir"]},
-    "cairn": {"label": "a cairn", "materials": {"stone": 6}, "units": 3, "basic": True, "structure": "stone",   # 6 stone until site material is built (D2-306, stage 5; L-186)
-              "aliases": ["a cairn", "heap of stones"]},
-    # a fish weir (brief 5 §3, D2-209; calibrate): a standing work across a river at a water parcel, built by a declared crew
-    # (`with`), with a condition (floods and ice wear it, mended like a building) and a gap set open or shut (WATER_WORKS); its
-    # materials and units are its first section's in wattle (WATER_WORKS weir: position.first + material.wattle, W-69); built with
-    # "structure": timber, the first section is timber and costs the difference more (wild/gear.py)
-    "weir": {"label": "a fish weir", "about": "stakes and wattle across the river, wicker traps in its gap",   # its cost: WATER_WORKS (D2-302)
-             "basic": False, "structure": "timber", "site": "river", "crew": 2, "pack": "wild",   # a craft (u2 §6 bug 4)
-             "aliases": ["fish weir", "a weir", "a fish weir", "eel weir", "build a weir", "build weir"]},
 }
 # The river's works (brief 5 §3, §3a, §3b; D2-209, D2-210; calibrate). A weir is built in sections (D2-210). **Position decides a
 # section's share and hold; material decides its wear and cost** (W-69, 20 Nov: the material names had stood for position). The first
@@ -447,8 +440,24 @@ WATER_WORKS = {"weir": {"position": {"first": {"share": 0.30, "hold": 100.0},
                "trap": {"wreck": {"spate": 0.5, "flood": 0.85},           # a flood very likely, not always (D2-218)
                         "hold": 10.0},                      # a set trap in water, in the river or a race, holds this many kg (D2-213, D2-258)
                "mill": {"stop": 0.5, "race": 0.5, "open_rate": 0.5, "units": {"shut": 1, "open": 1}}}
-MONUMENTS["weir"].update(materials=dict(WATER_WORKS["weir"]["cost"]["first"]["wattle"]["materials"]),   # read from the one copy
-                         units=WATER_WORKS["weir"]["cost"]["first"]["wattle"]["units"])             # (D2-302), never held twice
+# Monuments: a building with no room (building_lines.md §2; proposed): a description and 3 lines.
+MONUMENTS = {
+    "carved post": {"label": "a carved post", "materials": {"timber": 2}, "units": 2, "basic": True, "structure": "timber",
+                    "aliases": ["post", "a post", "carved pole"], "capital": "monuments", "hours": 31.5},
+    "standing stone": {"label": "a standing stone", "materials": {"stone": 60}, "units": 4, "basic": False, "trade": "mason",   # about 1.5 t
+                       "structure": "stone", "aliases": ["stone", "a stone", "menhir"], "capital": "monuments"},
+    "cairn": {"label": "a cairn", "materials": {"stone": 6}, "units": 3, "basic": True, "structure": "stone",   # 6 stone until site material is built (D2-306, stage 5; L-186)
+              "aliases": ["a cairn", "heap of stones"], "capital": "monuments", "hours": 9},
+    # a fish weir (brief 5 §3, D2-209; calibrate): a standing work across a river at a water parcel, built by a declared crew
+    # (`with`), with a condition (floods and ice wear it, mended like a building) and a gap set open or shut (WATER_WORKS); its
+    # materials and units are its first section's in wattle (WATER_WORKS weir: position.first + material.wattle, W-69); built with
+    # "structure": timber, the first section is timber and costs the difference more (wild/gear.py)
+    "weir": {"label": "a fish weir", "about": "stakes and wattle across the river, wicker traps in its gap",   # its cost: WATER_WORKS (D2-302)
+             "basic": False, "structure": "timber", "site": "river", "crew": 2, "pack": "wild",   # a craft (u2 §6 bug 4)
+             "aliases": ["fish weir", "a weir", "a fish weir", "eel weir", "build a weir", "build weir"],
+             "materials": dict(WATER_WORKS["weir"]["cost"]["first"]["wattle"]["materials"]),   # read from the one copy
+             "units": WATER_WORKS["weir"]["cost"]["first"]["wattle"]["units"], "capital": "weir"},             # (D2-302), never held twice
+}
 # Extravagance in tiers (D2-171; calibrate): materials and work multiplied; noticed further (signs.BUILDING, layout, roads).
 TIERS = {
     "plain": {"materials": 1.0, "work": 1.0, "words": ""},
@@ -460,10 +469,15 @@ TIER_ORDER = ("plain", "fine", "rich", "grand")
 
 # Techniques: one handler reads these (38.17 §5). Tool multipliers by grade (recipes.md §8); "bare" is bare hands; a grade missing
 # from `tools` means the work cannot be done with it (no mining bare-handed).
+
+def _arg(key, what=None, req=False, opts=None) -> dict:
+    return {"key": key, "is": what, "req": req, "opts": opts or {}, "who": []}
+
+
 TECHNIQUES = {
     "forage": {"verb": "gather", "label": "foraging", "world": "greens, roots, berries, nuts", "aliases": ["foraging", "gather food"], "basic": True, "off_with": ["wild"],
                "at": {"covers": ["forest", "meadow", "pasture", "scrub", "heath", "moor", "fen", "saltmarsh"]}, "draws": "plants", "yield": {"kind": "stock", "base": 1.2},
-               "units": 1, "gives": "wild food", "tags": ["food"]},
+               "units": 1, "gives": "wild food", "tags": ["food"], "does": "foraging for wild food"},
     "hunt": {"verb": "gather", "label": "hunting game", "aliases": ["hunting"], "basic": True, "at": {"covers": ["forest"]}, "off_with": ["wild"],
              "draws": "game", "yield": {"kind": "chance", "p": 0.35, "range": [5, 15], "by": {"hide": 0.25}},   # a kill's meat x 2.5 on the 1,500 kcal unit (D2-258), its stock
              # x 2.5 too (RESOURCES game spec_unit, D2-261): a kill takes the share of the wood's game it took, as often, for the food
@@ -509,7 +523,9 @@ TECHNIQUES = {
     # Farming (D2-53, D2-54, D2-59, D4-38 to D4-40; 02l §2 scaled to the plot of about 16 seed, calibrate)
     "sow": {"pack": "farming", "verb": "work", "label": "sowing a field broadcast", "hint": "seed thrown", "aliases": ["sowing", "plant", "broadcast"], "basic": True,
             "at": {"covers": ["field", "meadow", "pasture", "heath", "scrub"]}, "draws": "plot", "yield": {"kind": "sow", "seed": 6.0, "worth": 1.0}, "units": 1, "gives": "",
-            "tags": ["farming"]},
+            "tags": ["farming"], "args": [_arg("item", "the seed to sow, always said", True, {s_: "" for s_ in SEED_CROP}),
+                     _arg("plots", "how many plots to sow at most"),
+                     _arg("on", "in a field held in shares, whose plots (a household or person; else your own, then the unclaimed)")]},
     "hoe": {"pack": "farming", "verb": "work", "label": "breaking the soil with a hoe", "aliases": ["hoeing", "dig", "break the soil"], "basic": True,
             "at": {"covers": ["field"]}, "draws": "plot", "yield": {"kind": "break", "plots": 0.0625, "stone": 1.0},
             "tools": {"bare": 0.5, "crude": 1.0, "copper": 1.5}, "wear": 0.5, "units": 1, "gives": "", "tags": ["farming"]},
@@ -519,11 +535,11 @@ TECHNIQUES = {
     "ditch": {"pack": "farming", "verb": "work", "label": "ditching and banking wet ground", "aliases": ["ditches", "drain", "ditch and bank"],
               "at": {"covers": ["field"]}, "draws": "plot", "yield": {"kind": "works", "ground": "wet", "units": 40.0, "upkeep": 1.5},
               "tools": {"bare": 0.5, "crude": 1.0, "copper": 1.5}, "wear": 0.75, "units": 1, "gives": "", "tags": ["farming"],
-              "trade": "farmer", "crew": True},                                     # D2-66: 40 units a plot by a crew led by one who knows how
+              "trade": "farmer", "crew": True, "does": "ditch and bank wet ground: crew work, anyone may dig, led by one who knows how"},                                     # D2-66: 40 units a plot by a crew led by one who knows how
     "terrace": {"pack": "farming", "verb": "work", "label": "terracing hill ground", "aliases": ["terraces", "terracing"], "at": {"covers": ["field"]},
                 "draws": "plot", "yield": {"kind": "works", "ground": "hill", "units": 60.0, "upkeep": 1.5, "stone": 6.0},
                 "tools": {"bare": 0.5, "crude": 1.0, "copper": 1.5}, "wear": 0.75, "units": 1, "gives": "", "tags": ["farming"],
-                "trade": "farmer", "crew": True},                                   # D2-66: 60 units and 6 stone a plot
+                "trade": "farmer", "crew": True, "does": "terrace hill ground: crew work, anyone may dig, led by one who knows how"},                                   # D2-66: 60 units and 6 stone a plot
     "select seed": {"pack": "farming", "verb": "work", "label": "selecting seed from the best of a ripe crop", "aliases": ["seed selection"],
                     "at": {"covers": ["field"]}, "draws": "crop", "yield": {"kind": "select"}, "units": 1, "gives": "", "tags": ["farming"],
                     "trade": "farmer"},                               # D2-65: one who knows it sows crops that ripen 15% sooner
@@ -546,13 +562,14 @@ TECHNIQUES = {
              "tags": ["animals"]},
     "care": {"verb": "work", "label": "caring for a child", "hint": "feeding, minding, keeping it warm", "basic": True,
              "aliases": ["mind", "minding", "look after", "nurse", "tend the child"], "at": {"children": True}, "draws": "child",
-             "yield": {"kind": "care"}, "units": 1, "gives": "", "tags": ["family"]},                                       # D2-142, D2-150
+             "yield": {"kind": "care"}, "units": 1, "gives": "", "tags": ["family"], "args": [_arg("at", "the child", True), _arg("item", "food from your hands to give it tonight"), _arg("qty", "how much"),
+                      _arg("pass", "a sentence for the child to keep")], "who": ["children"]},                                       # D2-142, D2-150
     # Fences round a parcel and gates (livestock.md "Fences and gates": D2-130, D2-132): a field work on the parcel; FENCES has the numbers
     "gather wild food": {"verb": "gather", "label": "gathering wild food", "world": "what is in season where you are: greens, berries, nuts, fungi, roots",
                          "aliases": ["forage", "foraging", "gather food", "gather", "pick", "gather nuts", "gather berries", "gather mushrooms",
                                      "gather acorns", "pick berries", "pick mushrooms"], "basic": True, "pack": "wild",
                          "at": {"covers": ["forest", "meadow", "pasture", "scrub", "heath", "moor", "fen", "saltmarsh"]}, "draws": "wild plants",
-                         "yield": {"kind": "wild_forage", "base": 1.2}, "units": 1, "gives": "", "tags": ["food"]},
+                         "yield": {"kind": "wild_forage", "base": 1.2}, "units": 1, "gives": "", "tags": ["food"], "does": "gathering the wild food there is where you are"},
     "make clappers": {"verb": "make", "label": "making clappers for scaring beasts off a field", "hint": "two boards on a cord", "basic": True, "pack": "wild",
                       "aliases": ["clappers", "make a clapper"], "inputs": {"timber": 0.04}, "units": 1, "gives": {"clappers": 1}, "tags": ["farming"]},   # two boards, 1 kg
     "make tallow lights": {"verb": "make", "label": "dipping rushes in tallow for lights to work by at night", "basic": True,
@@ -562,7 +579,7 @@ TECHNIQUES = {
                     "aliases": ["horn", "make horn"], "inputs": {"antler": 1}, "units": 2, "gives": {"horn": 1}, "tags": ["farming"]},
     "leach acorns": {"verb": "make", "label": "boiling acorns in changes of water at a hearth till the bitterness is gone", "basic": True,
                      "aliases": ["leach", "leaching acorns", "acorn meal"], "pack": "wild", "at": {"fittings": ["hearth"]},
-                     "inputs": {"acorns": 3}, "units": 1, "gives": {"acorn meal": 2}, "tags": ["food", "cooking"]},
+                     "inputs": {"acorns": 3}, "units": 1, "gives": {"acorn meal": 2}, "tags": ["food", "cooking"], "batch": True},
     "burn the stubble": {"verb": "work", "label": "burning the stubble after the harvest", "basic": True, "pack": ["wild", "farming"],
                          "aliases": ["burn stubble", "fire the stubble"], "at": {"covers": ["field"]}, "draws": "guard",
                          "yield": {"kind": "wild_guard", "load": "slugs", "cut": 0.3, "days": 16, "thin": {"slugs": 0.3},
@@ -570,25 +587,25 @@ TECHNIQUES = {
     "range: near": {"verb": "modifier", "label": "hunting on the village's own land", "aliases": [], "basic": True, "pack": "wild",
                      "modifies": ["gather:hunt the wild", "gather:stalk", "gather:hunting drive", "gather:snare", "gather:net", "gather:den work", "gather:trap in water"],
                      "key": "range", "value": "near", "untaught": "tryable", "changes": {"range": "near", "units": 0}, "units": 0,
-                     "gives": "", "tags": ["hunting"]},
+                     "gives": "", "tags": ["hunting"], "does": "on the village's own land"},
     "range: the wood around": {"verb": "modifier", "label": "hunting out through the woods and wastes around", "hint": "about 2.5 km", "aliases": [], "basic": True, "pack": "wild",
                      "modifies": ["gather:hunt the wild", "gather:stalk", "gather:hunting drive", "gather:snare", "gather:net", "gather:den work", "gather:trap in water"],
                      "key": "range", "value": "the wood around", "untaught": "tryable", "changes": {"range": "the wood around", "units": 1}, "units": 1,
-                     "gives": "", "tags": ["hunting"]},
+                     "gives": "", "tags": ["hunting"], "does": "out through the woods and wastes around (about 2.5 km)"},
     "range: far": {"verb": "modifier", "label": "hunting far out into the wild land beyond", "hint": "a long day", "aliases": [], "basic": True, "pack": "wild",
                      "modifies": ["gather:hunt the wild", "gather:stalk", "gather:hunting drive", "gather:snare", "gather:net", "gather:den work", "gather:trap in water"],
                      "key": "range", "value": "far", "untaught": "tryable", "changes": {"range": "far", "units": 3}, "units": 3,
-                     "gives": "", "tags": ["hunting"]},
+                     "gives": "", "tags": ["hunting"], "does": "far out into the wild land beyond, a long day"},
     "hunt with": {"verb": "modifier", "label": "hunting in another's party: name who leads; you go their way, to their place and range, after what they are after", "aliases": [], "basic": True, "pack": "wild",
-                  "modifies": ["gather:hunt the wild", "gather:stalk", "gather:hunting drive", "gather:net"], "key": "with", "value": "*", "changes": {}, "units": 0, "gives": "", "tags": ["hunting"]},   # brief 4b §3.1
+                  "modifies": ["gather:hunt the wild", "gather:stalk", "gather:hunting drive", "gather:net"], "key": "with", "value": "*", "changes": {}, "units": 0, "gives": "", "tags": ["hunting"], "takes": "who leads", "does": "in another's party: you go their way, to their place and range, after what they are after"},   # brief 4b §3.1
     "hunt alone": {"verb": "modifier", "label": "hunting alone: no one joins your hunt", "hint": "others may join it unless you say so", "aliases": [], "basic": True, "pack": "wild",
-                   "modifies": ["gather:hunt the wild", "gather:stalk", "gather:hunting drive", "gather:net"], "key": "alone", "value": "*", "changes": {}, "units": 0, "gives": "", "tags": ["hunting"]},
+                   "modifies": ["gather:hunt the wild", "gather:stalk", "gather:hunting drive", "gather:net"], "key": "alone", "value": "*", "changes": {}, "units": 0, "gives": "", "tags": ["hunting"], "takes": "true", "does": "no one joins your hunt (others may, unless you say so)"},
     "hunt only with": {"verb": "modifier", "label": "taking into your hunting party only those you name", "aliases": [], "basic": True, "pack": "wild",
-                       "modifies": ["gather:hunt the wild", "gather:stalk", "gather:hunting drive", "gather:net"], "key": "only", "value": "*", "changes": {}, "units": 0, "gives": "", "tags": ["hunting"]},
+                       "modifies": ["gather:hunt the wild", "gather:stalk", "gather:hunting drive", "gather:net"], "key": "only", "value": "*", "changes": {}, "units": 0, "gives": "", "tags": ["hunting"], "takes": "[the people you take]", "does": "only those you name join your party"},
     "looking for": {"verb": "modifier", "label": "looking for one thing in particular: name it, a kind or a sort", "world": "boar, deer, hares, fowl, small game", "aliases": [], "basic": True, "pack": "wild",
                     "modifies": ["gather:hunt the wild", "gather:stalk", "gather:hunting drive", "gather:snare", "gather:net", "gather:den work", "gather:trap in water",
                                  "gather:gather wild food", "work:guard the field", "work:pest work"],
-                    "key": "looking for", "value": "*", "untaught": "tryable", "changes": {}, "units": 0, "gives": "", "tags": ["hunting"]},
+                    "key": "looking for", "value": "*", "untaught": "tryable", "changes": {}, "units": 0, "gives": "", "tags": ["hunting"], "does": "looking for one thing in particular", "takes": "a kind or a sort"},
     "fence": {"verb": "work", "label": "fencing a parcel round", "hint": "wattle or post and rail", "basic": True,
               "aliases": ["fencing", "put up a fence", "wattle fence", "mend the fence", "build a fence", "a fence"],
               "at": {"covers": ["pasture", "meadow", "field", "scrub"]}, "draws": "plot", "yield": {"kind": "fence", "fence": "wood"},
@@ -596,7 +613,7 @@ TECHNIQUES = {
     "wall": {"verb": "work", "label": "walling a parcel round", "hint": "a dry-stone wall", "basic": False, "trade": "mason", "crew": True,
              "aliases": ["walling", "dry wall", "dry-stone wall", "stone wall", "build a wall", "mend the wall", "a wall"],
              "at": {"covers": ["pasture", "meadow", "field", "scrub"]}, "draws": "plot", "yield": {"kind": "fence", "fence": "stone"},
-             "tools": {"bare": 0.5, "crude": 1.0, "copper": 1.5}, "wear": 0.75, "units": 1, "gives": "", "tags": ["animals", "farming", "building"]},
+             "tools": {"bare": 0.5, "crude": 1.0, "copper": 1.5}, "wear": 0.75, "units": 1, "gives": "", "tags": ["animals", "farming", "building"], "does": "wall a parcel round in dry stone: crew work, anyone may work on it, led by one who knows how"},
     "open the gate": {"verb": "work", "label": "opening a gate and leaving it open", "basic": True, "aliases": ["open gate", "leave the gate open"],
                       "at": {"covers": ["pasture", "meadow", "field", "scrub"]}, "draws": "plot", "yield": {"kind": "gate", "gate": "open"},
                       "units": 0, "gives": "", "tags": ["animals"]},
@@ -624,7 +641,7 @@ TECHNIQUES = {
                   "yield": {"kind": "slaughter", "gives": {"cows": {"meat": 150, "hide": 3.5, "tallow": 4}, "oxen": {"meat": 210, "hide": 4, "tallow": 4},
                                                           "bulls": {"meat": 210, "hide": 4, "tallow": 4},   # hide by weight (u3 §2.3)
                                                           "young": {"meat": 48, "hide": 1, "tallow": 1}}},   # tallow: brief 3 §5 (calibrate)
-                  "units": 2, "gives": "meat", "tags": ["food", "animals"]},
+                  "units": 2, "gives": "meat", "tags": ["food", "animals"], "args": [_arg("item", "the beast (else the young first)", False, {"cow": "", "ox": "", "bull": "", "calf": ""})]},
     # Mending a worn fitting (D4-103 phase 2; building_risks.md: capital has upkeep): it works at full again (calibrate)
     "dress millstones": {"verb": "work", "label": "dressing worn millstones", "hint": "recutting their furrows", "aliases": ["dress the stones"],
                          "basic": True, "at": {"fittings": ["millstones"]}, "yield": {"kind": "mend", "fitting": "millstones"},
@@ -645,25 +662,25 @@ TECHNIQUES = {
                      "tags": ["building"]},                                             # 02zh §8: CLEARING["built"]
     # Grinding and the mill ladder (D2-60, D2-61; recipes.md §16, 02n §3, calibrate): a hand mill, an ox mill, a water mill
     "grind": {"verb": "make", "label": "grinding grain into meal at a hand mill", "aliases": ["grinding", "hand mill", "quern"], "basic": True,
-              "at": {"fittings": ["hand mill"]}, "inputs": {"grain": 3}, "units": 1, "gives": {"meal": 3}, "tags": ["food", "cooking"]},
+              "at": {"fittings": ["hand mill"]}, "inputs": {"grain": 3}, "units": 1, "gives": {"meal": 3}, "tags": ["food", "cooking"], "batch": True},
               # D2-167: about 3 grain a unit, and meal makes porridge, not bread (calibrate)
     "mill": {"verb": "make", "label": "milling grain at dressed millstones turned by an ox", "aliases": ["milling", "ox mill"], "basic": True,
              "at": {"fittings": ["millstones"]}, "animals": {"oxen": 1}, "inputs": {"grain": 64}, "units": 2, "gives": {"flour": 64},   # D4-97
-             "tags": ["food", "cooking"]},
+             "tags": ["food", "cooking"], "batch": True},
     "water mill": {"verb": "make", "label": "milling grain at a water mill", "aliases": ["water milling"], "basic": True,
-                   "at": {"fittings": ["water wheel"]}, "inputs": {"grain": 200}, "units": 2, "gives": {"flour": 200}, "tags": ["food", "cooking"]},   # D4-97
+                   "at": {"fittings": ["water wheel"]}, "inputs": {"grain": 200}, "units": 2, "gives": {"flour": 200}, "tags": ["food", "cooking"], "batch": True},   # D4-97
     "dry fodder": {"pack": "farming", "verb": "make", "label": "drying a green crop into hay", "aliases": ["dry hay", "make hay of", "dry green crop"],
                    "basic": True, "inputs": {"green crop": {"green grain": 30, "green rye": 30, "green beans": 30}}, "units": 1,
-                   "gives": {"hay": 1}, "tags": ["animals", "farming"]},       # D4-106; 30 kg green dries to a 10 kg hay (u3 §2.4; was 10 to 8)
+                   "gives": {"hay": 1}, "tags": ["animals", "farming"], "batch": True},       # D4-106; 30 kg green dries to a 10 kg hay (u3 §2.4; was 10 to 8)
     "pack": {"verb": "make", "label": "making a pack basket", "aliases": ["backpack", "pack basket"], "basic": True,
              "inputs": {"withies": 0.4, "hide": 0.1}, "units": 1, "gives": {"pack": 1}, "tags": ["travel"]},   # u3 §2.2: withies, rawhide straps
     "handcart": {"verb": "make", "label": "making a handcart", "aliases": ["cart"], "inputs": {"timber": 2}, "tools": {"crude": 1.0, "copper": 1.0},
-                 "units": 3, "gives": {"handcart": 1}, "tags": ["travel", "craft"], "trade": "carpenter"},              # recipes.md §2
+                 "units": 3, "gives": {"handcart": 1}, "tags": ["travel", "craft"], "trade": "carpenter", "hours": 50, "clock": "capital"},              # recipes.md §2
     "bread": {"verb": "make", "label": "baking bread at a hearth", "aliases": ["baking", "bake"], "basic": True, "at": {"fittings": ["hearth"]},
-              "inputs": {"flour": 10, "firewood": 0.5}, "units": 2, "gives": {"bread": 10}, "tags": ["food", "cooking"]},   # D2-60; u3 §2.4
+              "inputs": {"flour": 10, "firewood": 0.5}, "units": 2, "gives": {"bread": 10}, "tags": ["food", "cooking"], "batch": True},   # D2-60; u3 §2.4
     "oven bread": {"verb": "make", "label": "baking bread in a stone oven", "aliases": ["oven baking"], "basic": True,
                    "at": {"fittings": ["oven"]}, "inputs": {"flour": 100, "firewood": 3}, "units": 4, "gives": {"bread": 100},   # a firing (D4-97; u3 §2.4)
-                   "tags": ["food", "cooking"]},
+                   "tags": ["food", "cooking"], "batch": True},
     # Fishing and salt (D4-103's acceptance test; water_and_preservation.md §4, §5: the gear ladder's first rungs; calibrate)
     # the edge (u2 §4.6; u1 §2): the shallows of a water or fen parcel by hand (a dip net helps at a run's pinch), and a run passing
     # by the parcel's pinch (u1 §5); "fish" and "fishing" are no longer its aliases (a bare "fish" names no one way)
@@ -678,7 +695,7 @@ TECHNIQUES = {
               "at": {"covers": ["water"]}, "draws": "fish", "yield": {"kind": "stock", "base": 1.0, "spread": 0.5},
               "gear_x": {"fishing rod": 1.5, "hand line": 1.0}, "units": 1, "gives": "fish", "tags": ["food", "fishing"], "ice": "bank"},
     "fishing rod": {"pack": "water", "verb": "make", "label": "making a fishing rod and line", "aliases": ["make a rod", "rod and line"], "basic": True,
-                    "inputs": {"withies": 0.1}, "units": 1, "gives": {"fishing rod": 1}, "tags": ["fishing", "craft"]},   # a 1 kg pole (u3 §2.3)
+                    "inputs": {"withies": 0.1}, "units": 1, "gives": {"fishing rod": 1}, "tags": ["fishing", "craft"], "hours": 1.5, "clock": "capital"},   # a 1 kg pole (u3 §2.3)
     "salt pan": {"pack": "water", "verb": "gather", "label": "making salt in the saltmarsh pans", "world": "dried by the sun", "basic": True,
                  "aliases": ["make salt", "salt pans", "gather salt"], "at": {"covers": ["saltmarsh"]}, "draws": "salt",
                  "yield": {"kind": "fixed", "base": 1.0}, "by_season": {"spring": 0.4, "summer": 1.0, "autumn": 0.2, "winter": 0.0}, "units": 1, "gives": "salt", "tags": ["salt"]},
@@ -688,109 +705,85 @@ TECHNIQUES = {
                   "salt boiling", "boil the brine"], "basic": False, "trade": "salter", "at": {"fittings": ["brine pan"]},
                   "inputs": {"firewood": 4}, "units": 1, "gives": {"salt": 4}, "tags": ["salt", "fuel"],
                   "manual": "brine drawn from the spring beside the pan and boiled dry over a fire: about 1 firewood a salt, in any "
-                            "season; a pan burns through with use and is mended"},
+                            "season; a pan burns through with use and is mended", "does": "boil brine drawn from the spring beside a brine pan dry over a fire; the pan burns through with use and is "
+                          "mended"},
     "mend the brine pan": {"pack": "water", "verb": "work", "label": "mending a burnt-through brine pan", "hint": "patching and resetting it",
                            "aliases": ["mend the pan", "patch the pan", "mend the salt pan"], "basic": True, "at": {"fittings": ["brine pan"]},
                            "yield": {"kind": "mend", "fitting": "brine pan", "inputs": {"copper": 0.25}}, "units": 2, "gives": "",
                            "tags": ["building", "salt"]},
     # the smokehouse's, the hearth rack's, the hard cure's, the hot smoke's and retting's acts are u4's (engine/process.py, registered below)
     "salt fish": {"pack": "water", "verb": "make", "label": "salting fish to keep", "aliases": ["salting", "salt the fish"], "basic": True,
-                  "inputs": {"fish": 40, "salt": 10}, "units": 1, "gives": {"salt fish": 40}, "process": "salting", "tags": ["food", "cooking", "fishing"]},   # D2-283: 40 kg a unit, salt 1 to 4
+                  "inputs": {"fish": 40, "salt": 10}, "units": 1, "gives": {"salt fish": 40}, "process": "salting", "tags": ["food", "cooking", "fishing"], "batch": True, "does": "pack it in salt in the act, in a salting tub where there is one"},   # D2-283: 40 kg a unit, salt 1 to 4
     "salt meat": {"verb": "make", "label": "salting meat in a tub to keep", "aliases": ["salting meat", "salt the meat", "brine the meat"],
-                  "basic": True, "inputs": {"meat": 40, "salt": 5}, "units": 1, "gives": {"salt meat": 40}, "process": "salting", "tags": ["food", "cooking"]},   # D2-283: 40 kg a unit, salt 1 to 8
+                  "basic": True, "inputs": {"meat": 40, "salt": 5}, "units": 1, "gives": {"salt meat": 40}, "process": "salting", "tags": ["food", "cooking"], "batch": True, "does": "pack it in salt in the act, in a salting tub where there is one"},   # D2-283: 40 kg a unit, salt 1 to 8
     "cheese": {"pack": "farming", "verb": "make", "label": "making cheese", "aliases": ["cheesemaking"], "at": {"fittings": ["cellar"]},
-               "inputs": {"milk": 20, "salt": 0.6}, "units": 1, "gives": {"cheese": 3.3}, "tags": ["food", "animals"], "trade": "herder"},   # u3 §2.4
+               "inputs": {"milk": 20, "salt": 0.6}, "units": 1, "gives": {"cheese": 3.3}, "tags": ["food", "animals"], "trade": "herder", "batch": True},   # u3 §2.4
     # 6 milk (1.54 food) make a cheese of 1.61, 5% more than went in, for a unit and 0.2 salt: kept, within D2-259's 20% (a real hard
     # cheese takes about 10, 02zzu; 1.2 food a unit of the chain against 1.1 on the old values)
     "charcoal": {"verb": "make", "label": "burning charcoal", "aliases": ["charcoal burning"], "at": {"covers": ["forest"]},
-                 "inputs": {"timber": 5}, "units": 1, "gives": {"charcoal": 1}, "tags": ["timber", "craft"], "trade": "woodsman"},   # 125 kg to 20 (u3 §2.4)
+                 "inputs": {"timber": 5}, "units": 1, "gives": {"charcoal": 1}, "tags": ["timber", "craft"], "trade": "woodsman", "batch": True},   # 125 kg to 20 (u3 §2.4)
     "wooden plough": {"pack": "farming", "verb": "make", "label": "making a plough", "aliases": ["make a plough"], "inputs": {"timber": 1.2, "copper": 1},
                       "tools": {"crude": 1.0, "copper": 1.0}, "units": 4, "gives": {"wooden plough": 1}, "tags": ["farming", "craft"],
-                      "trade": "carpenter"},
+                      "trade": "carpenter", "hours": 36, "clock": "capital"},
     "dress and spin": {"verb": "make", "label": "dressing and spinning flax into cord", "aliases": ["spin flax", "spin", "spinning"],
                        "basic": False, "at": {"building": True}, "inputs": {"retted flax": 1}, "units": 1, "gives": {"cord": 0.125},
                        "batch": True, "tags": ["craft"]},                     # u3 §1.2: 8 units a kg; the retting is U4's (stage 3)
     "bedroll": {"verb": "make", "label": "making a bedroll", "aliases": ["blanket roll"], "basic": True, "inputs": {"hide": 0.5}, "units": 1,
-                "gives": {"bedroll": 1}, "tags": ["travel"]},                                                           # D2-68
+                "gives": {"bedroll": 1}, "tags": ["travel"], "hours": 3, "clock": "capital"},                                                           # D2-68
     "tent": {"verb": "make", "label": "making a tent", "aliases": [], "basic": True, "inputs": {"hide": 1.5, "timber": 0.4}, "units": 2,
-             "gives": {"tent": 1}, "tags": ["travel"]},                                                                 # D2-68
+             "gives": {"tent": 1}, "tags": ["travel"], "hours": 9, "clock": "capital"},                                                                 # D2-68
     "harness": {"verb": "make", "label": "making a harness", "aliases": ["yoke"], "inputs": {"timber": 0.4, "hide": 0.5}, "units": 2,   # rawhide until tanning (D2-327)
-                "gives": {"harness": 1}, "tags": ["animals", "craft"], "trade": "leatherworker"},
+                "gives": {"harness": 1}, "tags": ["animals", "craft"], "trade": "leatherworker", "hours": 13.5, "clock": "capital"},
     "crude tool": {"verb": "make", "label": "making a crude hand tool", "aliases": ["tool"], "basic": True, "inputs": {"timber": 0.04, "stone": 0.04},
-                   "units": 1, "gives": {"crude tool": 1}, "tags": ["craft"]},
+                   "units": 1, "gives": {"crude tool": 1}, "tags": ["craft"], "hours": 7, "clock": "capital"},
     "crude weapon": {"verb": "make", "label": "making a crude weapon", "aliases": ["club", "spear", "weapon"], "basic": True,
-                     "inputs": {"timber": 0.06}, "units": 1, "gives": {"crude weapon": 1}, "tags": ["weapons"]},
+                     "inputs": {"timber": 0.06}, "units": 1, "gives": {"crude weapon": 1}, "tags": ["weapons"], "hours": 3, "clock": "capital"},
     "smelt": {"verb": "make", "label": "smelting copper", "aliases": ["smelting"], "at": {"fittings": ["anvil"]},
               "inputs": {"copper ore": 3, "fuel": {"charcoal": 1, "timber": 6}}, "units": 3, "gives": {"copper": 1}, "tags": ["mining", "craft"],   # 20 kg of charcoal, or 150 kg of wood
               "trade": "smelter"},                                  # one of the fuels (D4-46): charcoal, or timber as before
     "copper tool": {"verb": "make", "label": "making a copper hand tool", "aliases": ["hand tool", "metal tool"], "at": {"fittings": ["anvil"]},
-                    "inputs": {"copper": 1, "timber": 0.02}, "units": 3, "gives": {"copper tool": 1}, "tags": ["craft", "smithing"], "trade": "smith"},
+                    "inputs": {"copper": 1, "timber": 0.02}, "units": 3, "gives": {"copper tool": 1}, "tags": ["craft", "smithing"], "trade": "smith", "hours": 6, "clock": "capital"},
     "coin": {"verb": "make", "label": "striking coin", "aliases": ["strike coin", "minting"], "at": {"fittings": ["anvil"]},
              "inputs": {"copper": 1}, "units": 1, "gives": {"coin": 10}, "tags": ["craft", "smithing"], "trade": "smith"},
-}
-# Modifiers (agents/modifiers.md; D2-93, D2-94, D2-111, D2-112): techniques with `modifies` (verb, or verb:technique), the action
-# argument they are written as (`key`: `value`; "*" any value), and what they change, read by the verb they modify. `untaught`:
-# tryable (done worse, and one becomes aware of it) or no (refused, and one becomes aware it exists). Basic ones everyone knows.
-TECHNIQUES.update({
+    # Modifiers (agents/modifiers.md; D2-93, D2-94, D2-111, D2-112): techniques with `modifies` (verb, or verb:technique), the action
+    # argument they are written as (`key`: `value`; "*" any value), and what they change, read by the verb they modify. `untaught`:
+    # tryable (done worse, and one becomes aware of it) or no (refused, and one becomes aware it exists). Basic ones everyone knows.
     "for": {"verb": "modifier", "label": "doing it for someone", "hint": "into their store, from it by right or agreement", "aliases": [],
             "basic": True, "modifies": ["gather", "work", "make", "build", "give", "accept", "offer"], "key": "for", "value": "*",
-            "changes": {"destination": "party"}, "units": 0, "gives": "", "tags": []},                                     # D2-37, D2-94
+            "changes": {"destination": "party"}, "units": 0, "gives": "", "tags": [], "shown_in": "reply"},                                     # D2-37, D2-94
     "hidden: under brush": {"verb": "modifier", "label": "hiding something under brush", "aliases": ["hide", "under brush", "brush"],
                             "modifies": ["give:place"], "key": "hidden", "value": "under brush", "untaught": "tryable",
-                            "changes": {"hidden": "under brush", "units": 1}, "units": 1, "gives": "", "tags": ["hiding"]},
+                            "changes": {"hidden": "under brush", "units": 1}, "units": 1, "gives": "", "tags": ["hiding"], "does": "hidden under brush"},
     "hidden: buried": {"verb": "modifier", "label": "burying something to hide it", "aliases": ["bury it", "buried", "cache"],
                        "modifies": ["give:place"], "key": "hidden", "value": "buried", "untaught": "tryable",
-                       "changes": {"hidden": "buried", "units": 2}, "units": 2, "gives": "", "tags": ["hiding"]},
+                       "changes": {"hidden": "buried", "units": 2}, "units": 2, "gives": "", "tags": ["hiding"], "does": "hidden in the ground"},
     "method: dibble": {"pack": "farming", "verb": "modifier", "label": "dibbling seed", "hint": "set by hand, seed by seed", "aliases": ["dibble", "dibbling", "set seed"],
                        "modifies": ["work:sow"], "key": "method", "value": "dibble", "untaught": "no",
                        "changes": {"yield": {"seed": 2.0, "worth": 1.67}, "word": "dibbled"}, "units": 0, "gives": "",
-                       "tags": ["farming"], "trade": "farmer"},                                      # D2-54, D2-94: 3x the work, 0.6x the seed
+                       "tags": ["farming"], "trade": "farmer", "does": "set by hand, seed by seed"},                                      # D2-54, D2-94: 3x the work, 0.6x the seed
     "method: cairn": {"verb": "modifier", "label": "raising a cairn of stones over the dead", "aliases": ["cairn"], "basic": True,
                       "modifies": ["work:bury"], "key": "method", "value": "cairn", "changes": {"inputs": {"stone": 3}},
-                      "units": 2, "gives": "", "tags": ["death"]},                                    # D2-96
+                      "units": 2, "gives": "", "tags": ["death"], "does": "a cairn of stones over the dead"},                                    # D2-96
     # extravagance in tiers (D2-171): a building or monument built finely, richly or grandly (TIERS: materials and work multiplied)
     "how: fine": {"verb": "modifier", "label": "building it finely", "hint": "materials x1.5, work x2; seen from next door", "aliases": ["finely"],
                   "basic": True, "modifies": ["build"], "key": "how", "value": "fine", "changes": {"tier": "fine"}, "units": 0,
-                  "gives": "", "tags": ["building"]},
+                  "gives": "", "tags": ["building"], "does": "materials x1.5, work x2; seen from next door"},
     "how: rich": {"verb": "modifier", "label": "building it richly", "hint": "materials x2.5, work x4; named to all who come", "aliases": ["richly"],
                   "basic": True, "modifies": ["build"], "key": "how", "value": "rich", "changes": {"tier": "rich"}, "units": 0,
-                  "gives": "", "tags": ["building"]},
+                  "gives": "", "tags": ["building"], "does": "materials x2.5, work x4; named to all who come"},
     "how: grand": {"verb": "modifier", "label": "building it grandly", "hint": "materials x4, work x8; seen from the road coming in",
                    "aliases": ["grandly"], "basic": True, "modifies": ["build"], "key": "how", "value": "grand", "changes": {"tier": "grand"},
-                   "units": 0, "gives": "", "tags": ["building"]},
+                   "units": 0, "gives": "", "tags": ["building"], "does": "materials x4, work x8; seen from the road coming in"},
     "bury": {"verb": "work", "label": "burying the dead", "aliases": ["burial", "bury the dead", "bury the body"], "basic": True,
              "at": {"things": ["body", "carcass"]}, "yield": {"kind": "bury"}, "units": 2, "units_by": "bury", "gives": "",
-             "tags": ["death"]},                                                  # D2-96; a dead beast too (brief 3 §4)
+             "tags": ["death"], "args": [_arg("at", "the body", True)]},                                                  # D2-96; a dead beast too (brief 3 §4)
     "method: shallow": {"verb": "modifier", "label": "burying it shallow", "hint": "half the digging; beasts may dig it up", "aliases": ["shallow"],
                         "basic": True, "modifies": ["work:bury"], "key": "method", "value": "shallow", "changes": {}, "units": 0,
-                        "gives": "", "tags": ["death"]},
+                        "gives": "", "tags": ["death"], "does": "half the digging; beasts may dig it up"},
     "burn": {"verb": "work", "label": "burning a carcass", "requires": "firewood and work by its size", "aliases": ["burn the carcass", "burn it",
              "burn the dead beast", "burn the beast"], "basic": True, "at": {"things": ["carcass"]}, "yield": {"kind": "burn"}, "units": 2,
-             "units_by": "burn", "gives": "", "tags": ["death"]},                 # brief 3 §4
-})
-
-# Capital rows (D2-276, D2-309; u7 §1, §2): each lasting thing's class and its real hours a piece (the middle of u7 §2's ranges);
-# the classes in CAPITAL["hold"] keep their `units` until stage 5, read through clocks.capital_units. The weir's cost is set directly
-# (D2-302), with no hours.
-WORK_HOURS = {
-    "rooms": {"small room": {"wattle": 405, "timber": 585, "stone": 945}, "medium room": {"timber": 1035, "stone": 1665},
-              "hall": {"timber": 5850, "stone": 8100}},
-    "fittings": {"beds": 6.5, "hearth": 13.5, "fire ring": 2.5, "owl hole": 2.5, "bins": 13.5, "granary": 36, "hand mill": 31.5,
-                 "oven": 54, "anvil": 36, "cellar": 41, "millstones": 270, "water wheel": 3060, "stalls": 6.5, "woodshed": 27,
-                 "smoke racks": 8, "brine pan": 27, "vault": 1350},
-    "monuments": {"carved post": 31.5, "cairn": 9},
+             "units_by": "burn", "gives": "", "tags": ["death"], "args": [_arg("at", "the dead beast", True)]},                 # brief 3 §4
 }
-for _r, _d in ROOMS.items():
-    for _st, _h in WORK_HOURS["rooms"].get(_r, {}).items():
-        _d[_st].update(capital="rooms", hours=_h)
-for _f, _d in FITTINGS.items():
-    _d.update(capital="fittings", **({"hours": WORK_HOURS["fittings"][_f]} if _f in WORK_HOURS["fittings"] else {}))
-for _m, _d in MONUMENTS.items():
-    _d.update(capital="weir" if _m == "weir" else "monuments",
-              **({"hours": WORK_HOURS["monuments"][_m]} if _m in WORK_HOURS["monuments"] else {}))
-for _b, _d in BLUEPRINTS.items():
-    _d["capital"] = "rooms"
-BLUEPRINTS["camp"].update(clock="day", hours=4)                       # a camp lasts nights: the day clock, real hours / 2 (u7 §2.1)
 
 # Building and fitting are techniques too, for knowledge (basic or a trade), with their costs in BLUEPRINTS and FITTINGS.
 for _k, _b in list(BLUEPRINTS.items()) + list(FITTINGS.items()) + list(MONUMENTS.items()):
@@ -798,6 +791,8 @@ for _k, _b in list(BLUEPRINTS.items()) + list(FITTINGS.items()) + list(MONUMENTS
                                "aliases": [], "basic": _b.get("basic", False),
                                "units": _b["units"], "gives": "", "tags": ["building", "shelter"], "trade": _b.get("trade"),
                                **({"pack": _b["pack"]} if _b.get("pack") else {})})
+# the weir is built by a crew (W-109): its derived row says who
+TECHNIQUES["weir"]["args"] = [_arg("with", "one or more people here: the crew who build it with you", True)]
 
 # Techniques at least one person in the world knows (D2-129): when no one in a world file does, one is chosen by a keyed draw among the
 # adults whose trade has one of these words (else among all adults), and knows it from its upbringing.
@@ -952,89 +947,24 @@ LAYOUT = {
 TECHNIQUES.update({
     "on trouble": {"verb": "modifier", "label": "what to do if the road gives trouble", "basic": True, "modifies": ["travel"],
                    "key": "on trouble", "value": "*", "changes": {}, "units": 0, "gives": "", "tags": ["travel"],
-                   "values": ["push on", "wait", "turn back", "go round"]},
+                   "values": ["push on", "wait", "turn back", "go round"], "does": "what to do if the road gives trouble"},
     "stop at": {"verb": "modifier", "label": "stopping at a good place one knows on the way", "basic": True, "modifies": ["travel"],
-                "key": "stop at", "value": "*", "changes": {}, "units": 0, "gives": "", "tags": ["travel"]},
+                "key": "stop at", "value": "*", "changes": {}, "units": 0, "gives": "", "tags": ["travel"], "takes": "a good place you know on the way", "does": "stopping there on the way"},
     "meeting": {"verb": "modifier", "label": "whether to stop for others met on the road", "basic": True, "modifies": ["travel"],
                 "key": "meeting", "value": "*", "changes": {}, "units": 0, "gives": "", "tags": ["travel"],
-                "values": ["stop", "pass by"]},                                                                      # D4-51
+                "values": ["stop", "pass by"], "does": "whether to stop for others met on the road"},                                                                      # D4-51
     "gather on the way": {"verb": "modifier", "label": "gathering at good places one passes", "basic": True, "modifies": ["travel"],
-                          "key": "gather", "value": "*", "changes": {}, "units": 0, "gives": "", "tags": ["travel"]},
+                          "key": "gather", "value": "*", "changes": {}, "units": 0, "gives": "", "tags": ["travel"], "takes": "true", "does": "gathering at good places you pass"},
     "lead": {"verb": "modifier", "label": "leading a pack ox", "requires": "an ox of your household's, with a harness", "basic": True,
-             "modifies": ["travel"], "key": "lead", "value": "*", "changes": {}, "units": 0, "gives": "", "tags": ["travel", "animals"]},   # D2-136
+             "modifies": ["travel"], "key": "lead", "value": "*", "changes": {}, "units": 0, "gives": "", "tags": ["travel", "animals"], "takes": "a herd of yours here with an ox", "does": "a pack ox of your household's, with a harness"},   # D2-136
     "lead on the hunt": {"verb": "modifier", "label": "leading a pack ox on the hunt, to carry the kill home", "requires": "an ox here, a harness in hand",
                          "basic": True, "pack": "wild", "aliases": [],
                          "modifies": ["gather:hunt the wild", "gather:stalk", "gather:hunting drive"], "key": "lead", "value": "*",
-                         "changes": {"units": 1, "lead": True}, "units": 1, "gives": "", "tags": ["hunting", "animals"]},   # brief 4b §3.2
+                         "changes": {"units": 1, "lead": True}, "units": 1, "gives": "", "tags": ["hunting", "animals"], "takes": "the ox", "does": "a pack ox carries the kill home (an ox here, a harness in hand)"},   # brief 4b §3.2
     "searching": {"verb": "modifier", "label": "searching the road for a herd or a person", "basic": True, "modifies": ["travel"],
-                  "key": "searching", "value": "*", "changes": {}, "units": 0, "gives": "", "tags": ["travel", "animals"]},   # D2-125
+                  "key": "searching", "value": "*", "changes": {}, "units": 0, "gives": "", "tags": ["travel", "animals"], "takes": "a herd or a person lost on that road", "does": "searching the road"},   # D2-125
 })
 MODIFIERS = {t for t, d in TECHNIQUES.items() if d.get("modifies")}
-
-# Gear's real hours a piece and its clock (u3 §2.2, wave1 §3.2; D2-276, D2-309: new things at the factor from the start): a piece
-# takes hours x factor / 2 units, at least 1; under a unit, one act of 1 unit makes up to its batch (clocks.batch_of; O-2).
-for _k, _h in {"fishing rod": 1.5, "crude tool": 7, "copper tool": 6, "crude weapon": 3, "bedroll": 3, "tent": 9,
-               "wooden plough": 36, "handcart": 50, "harness": 13.5}.items():
-    TECHNIQUES[_k].update(hours=_h, clock="capital")
-# The bulk processes take up to their batch for their units (O-2; D2-247; u3 §2.4): less is less worth it, never refused for it.
-for _k in ("grind", "mill", "water mill", "bread", "oven bread", "salt fish", "salt meat", "dry fodder", "leach acorns", "charcoal",
-           "cheese"):
-    TECHNIQUES[_k]["batch"] = True
-
-# The crafts' interface where the label does not say it all (W-109; D2-350, D2-352): `does`, what doing it does in interface terms
-# (never what the world yields); `args`, what the craft takes beyond its shape's ("req": it must be said; "opts": each option and
-# what it does); `who`, the conditions (iface.WHO) under which it is shown. Each feature unit writes its own rows' (gear, process,
-# the wild methods); iface.check refuses a set, processed, crew or noted craft without `does`.
-def _arg(key, what=None, req=False, opts=None) -> dict:
-    return {"key": key, "is": what, "req": req, "opts": opts or {}, "who": []}
-
-
-for _k, _v in {
-    "sow": {"args": [_arg("item", "the seed to sow, always said", True, {s_: "" for s_ in SEED_CROP}),
-                     _arg("plots", "how many plots to sow at most"),
-                     _arg("on", "in a field held in shares, whose plots (a household or person; else your own, then the unclaimed)")]},
-    "slaughter": {"args": [_arg("item", "the beast (else the young first)", False, {"cow": "", "ox": "", "bull": "", "calf": ""})]},
-    "care": {"args": [_arg("at", "the child", True), _arg("item", "food from your hands to give it tonight"), _arg("qty", "how much"),
-                      _arg("pass", "a sentence for the child to keep")], "who": ["children"]},
-    "bury": {"args": [_arg("at", "the body", True)]},
-    "burn": {"args": [_arg("at", "the dead beast", True)]},
-    "ditch": {"does": "ditch and bank wet ground: crew work, anyone may dig, led by one who knows how"},
-    "terrace": {"does": "terrace hill ground: crew work, anyone may dig, led by one who knows how"},
-    "wall": {"does": "wall a parcel round in dry stone: crew work, anyone may work on it, led by one who knows how"},
-    "boil salt": {"does": "boil brine drawn from the spring beside a brine pan dry over a fire; the pan burns through with use and is "
-                          "mended"},
-    "weir": {"args": [_arg("with", "one or more people here: the crew who build it with you", True)]},
-    "salt fish": {"does": "pack it in salt in the act, in a salting tub where there is one"},
-    "gather wild food": {"does": "gathering the wild food there is where you are"},          # the label's season and kinds: world
-    "forage": {"does": "foraging for wild food"},
-    "looking for": {"does": "looking for one thing in particular"},   # the label's kinds: world
-    "salt meat": {"does": "pack it in salt in the act, in a salting tub where there is one"},
-}.items():
-    TECHNIQUES[_k].update(_v)
-# A way that takes any value says what it takes (W-109): what the reply writes after its key.
-for _k, _v in {"hunt alone": "true", "hunt only with": "[the people you take]", "hunt with": "who leads",
-               "lead on the hunt": "the ox", "looking for": "a kind or a sort", "stop at": "a good place you know on the way",
-               "searching": "a herd or a person lost on that road", "gather on the way": "true",
-               "lead": "a herd of yours here with an ox"}.items():
-    TECHNIQUES[_k]["takes"] = _v
-# What each way does, in the interface's words (W-109): its key and value are said beside it, so the label's restatement of them
-# is left out; the label stays for the old prompt.
-for _k, _v in {"range: far": "far out into the wild land beyond, a long day", "range: near": "on the village's own land",
-               "range: the wood around": "out through the woods and wastes around (about 2.5 km)",
-               "hunt alone": "no one joins your hunt (others may, unless you say so)", "hunt only with": "only those you name join your party",
-               "hunt with": "in another's party: you go their way, to their place and range, after what they are after",
-               "lead on the hunt": "a pack ox carries the kill home (an ox here, a harness in hand)",
-               "gather on the way": "gathering at good places you pass", "lead": "a pack ox of your household's, with a harness",
-               "meeting": "whether to stop for others met on the road", "on trouble": "what to do if the road gives trouble",
-               "searching": "searching the road", "stop at": "stopping there on the way",
-               "how: fine": "materials x1.5, work x2; seen from next door", "how: rich": "materials x2.5, work x4; named to all who come",
-               "how: grand": "materials x4, work x8; seen from the road coming in", "method: cairn": "a cairn of stones over the dead",
-               "method: shallow": "half the digging; beasts may dig it up", "method: dibble": "set by hand, seed by seed",
-               "hidden: buried": "hidden in the ground", "hidden: under brush": "hidden under brush"}.items():
-    TECHNIQUES[_k]["does"] = _v
-TECHNIQUES["for"]["shown_in"] = "reply"          # said on any act in the reply's format ("for": a person or your household)
-
-
 # The wave's recipes in kg at real hours (u3 §2.2), and mending (u3 §3.4): the gear unit's (engine/gear.py)
 _GEAR.register_techniques(TECHNIQUES)
 # The processing containers (u4; engine/process.py, D2-244): their acts, the racks' fields, the goods that wait in them
