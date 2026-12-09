@@ -297,7 +297,7 @@ def practised(mind) -> set:
     """The techniques one reads signs by (a row's `knows`): trades one knows, and basic work long practised, with the work a
     technique `reads_as` (one who stalks deer reads a hunter's signs)."""
     out = {"elder"} if (getattr(mind, "person", None) or {}).get("stage") == "elder" else set()   # the old remember (L4)
-    for f in PKG.calls("practised"):                                           # a package's readings (`practised`): one who fishes,
+    for f in PKG.hook("signs.practised"):                                           # a package's readings (`signs.practised`): one who fishes,
         out |= f(mind)                                                         # a kind one knows well
     for t, r in mind.know.items():
         if t not in TECHNIQUES or not isinstance(r, dict) or r.get("level") != "known":

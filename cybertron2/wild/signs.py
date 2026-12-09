@@ -580,13 +580,13 @@ def broke(b):
 
 
 def ice(here, pid, p, x) -> None:
-    """A parcel's ice for its signs (`parcel_context`): where the shallows are (u1 §4)."""
+    """A parcel's ice for its signs (`signs.parcel_context`): where the shallows are (u1 §4)."""
     if p["cover"] in ("water", "fen") and "shallows" in p["res"]:
         x.ice = here.wild.ice(pid)
 
 
 def practised(mind) -> set:
-    """The readings the wild gives one (`practised`): one who fishes, by any water craft from a rough idea up (D2-325; a basic one
+    """The readings the wild gives one (`signs.practised`): one who fishes, by any water craft from a rough idea up (D2-325; a basic one
     only practised; the expert's reading at the expert's skill, u8 §0); a kind one knows well, its expert readings (D2-204 §5)."""
     from cybertron2.engine import knowledge as KN
     from cybertron2.engine.data import NOTICING, TECHNIQUES

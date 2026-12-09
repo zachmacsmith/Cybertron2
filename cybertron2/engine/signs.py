@@ -1038,7 +1038,7 @@ def context(here, pid, h=None, holder=_MAIN):
     x.r = lambda key: (p["res"][key]["S"] / p["res"][key]["K"]) if key in p["res"] and p["res"][key]["K"] > 0 else None
     x.ice = "open"
     from cybertron2.engine import packages as PKG
-    for f in PKG.calls("parcel_context"):                                       # a package's fields (`parcel_context`): the ice (u1 §4)
+    for f in PKG.hook("signs.parcel_context"):                                       # a package's fields (`signs.parcel_context`): the ice (u1 §4)
         f(here, pid, p, x)
     x.dung = (p["res"].get("dung") or {}).get("S", 0.0)
     return x
@@ -1277,7 +1277,7 @@ def facts(here, add) -> None:
         home = [m for m in here.people() if hh and w.household_of(m) == hh]
         emit(PERSON, person_context(here, who), [f"person:{who}"], parcel=TH.spot_of(w, who), inside=home, concerns=[who])
     from cybertron2.engine import packages as PKG
-    for f in PKG.calls("facts"):                                                # a package's own (`facts`): the catch carried home (u8 §2.4)
+    for f in PKG.hook("signs.facts"):                                                # a package's own (`signs.facts`): the catch carried home (u8 §2.4)
         f(here, add)
 
 
@@ -1853,9 +1853,9 @@ def carcass_context(w, c):
 
 
 def _kill_reading(kind):
-    """How the practised read a beast killed by `kind` (the `kill_readings` slot: (reading, expert's reading) or None)."""
+    """How the practised read a beast killed by `kind` (the `signs.kill_reading` point: (reading, expert's reading) or None)."""
     from cybertron2.engine import packages as PKG
-    return next((r for f in PKG.calls("kill_readings") if (r := f(kind))), (None, None)) if kind else (None, None)
+    return next((r for f in PKG.hook("signs.kill_reading") if (r := f(kind))), (None, None)) if kind else (None, None)
 
 
 def slaughter_context(here, pid):
@@ -1938,7 +1938,7 @@ def _aftermath(here, add) -> None:
             x = event_context(here, p["name"], rec["day"], by=" and ".join(doers))
             spot_rows(here, HUNTED, x, sub, here.node, pid, add, name="hunted",
                       who={"others": [m for m in people if m not in doers], "doer": doers})
-        for f in PKG.calls("parcel_signs"):                                   # the packages' signs on a parcel (wild traces)
+        for f in PKG.hook("signs.parcel"):                                   # the packages' signs on a parcel (wild traces)
             f(here, pid, p, sub, add)                                    # what wild groups left (wild_layer.md, D2-199)
         diggers = sorted({e["actor"] for e in here.events() if e.get("kind") == "work" and e.get("tech") == "bury"
                           and f"parcel:{pid}" in (e.get("about") or []) and e.get("actor")})
@@ -1954,7 +1954,7 @@ def _aftermath(here, add) -> None:
                                       and c.get("cairn_day") != here.day) for c in here_bodies))
             spot_rows(here, BURIAL, x, sub, here.node, pid, add, name="burial",
                       who={"others": [m for m in people if m not in diggers], "doer": diggers})
-    for f in PKG.calls("place_signs"):                                        # the packages' signs at a place (the wild layer's)
+    for f in PKG.hook("signs.place"):                                        # the packages' signs at a place (the wild layer's)
         f(here, add)
     _road_coming(here, add)                                                    # a party on the last stretch in (signs pass)
     for bid, b in here.buildings().items():

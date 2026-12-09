@@ -9,23 +9,18 @@ The slots, each built when a feature first needed it (target.md §15 item 6), an
 | Slot | Holds | Read by |
 |---|---|---|
 | `rows` | (table, how, ref): rows or fields joined onto a shared table (`_joined`'s layers) | data.py |
-| `place_signs` | (here, add) sources: what a place shows someone there | signs._aftermath |
-| `parcel_signs` | (here, pid, parcel, about, add) sources, for each parcel here | signs._aftermath |
 | `night` | (name, ref, after): a part of the night, run after the named core part | night.parts |
 | `here` | (namespace, ref): a class (here, world) giving the package's reads at a place: `here.<namespace>` | here.Here |
 | `work` | {point: ref or refs}: a package's parts of a technique's work, each point's arguments declared (`HOOKS`) | verbs._technique, verbs (take), knowledge.ready |
 | `day` | {point: ref or refs}: a package's parts of the day: at dawn, the plans, an act's cost, after the acts, a lesson, a bot's units left |
+| `signs` | {point: ref or refs}: what a package adds to the signs: at a place, on a parcel, a parcel's context, after the facts, how a kill is read, the readings one has |
 | `yields` | (kind, ref): a technique's yield kind and its handler (work.Work) | verbs._technique |
-| `parcel_context` | refs (here, parcel id, parcel, context): fields a package sets on a parcel's sign context | signs |
-| `facts` | refs (here, add): signs a package adds after the place's own facts | signs.facts |
-| `practised` | refs (mind) -> set: readings a package gives one (a row's `knows`) | perceive.practised |
 | `renewal` | (name, {rule, context?, after?}): a nightly renewal rule, one record (`RECORDS`) | renewal |
 | `monuments` | (monument, {site?, upgrade?, repair?, sound?, broke_signs?}): a monument kind's own parts, one record (`RECORDS`) | verbs, knowledge, signs (`keyed`) |
 | `fitting_rate` | refs (here, building, fittings) -> factor: a package's rate on work at a building's fittings | verbs (make) |
 | `when` | (key, ref (here, value) -> bool): a condition a sign row's `when` may name | perceive |
 | `spate` | refs (w, parcel id) -> bool: water in spate or flood on a parcel tonight | process._ground_night |
 | `rats` | refs (w, node) -> rats a km2 about a place | stores.rats_at |
-| `kill_readings` | refs (killer) -> (reading, expert's reading) or None: how a beast killed by it is read | signs (carcass) |
 | `faces` | (verb, ref (argument maker) -> [faces]): faces a package adds to a core act | verbs.VERB |
 | `tends` | refs (here, mind, act) -> words: what a package's tend act does (set gear) | verbs._tend |
 | `who` | (name, ref (here) -> bool): a condition a shape may name | iface.allowed |
@@ -52,23 +47,18 @@ INSTALLED = ("cybertron2.wild",)
 class Package:
     name: str
     rows: tuple = ()
-    place_signs: tuple = ()
-    parcel_signs: tuple = ()
     night: tuple = ()
     here: tuple = ()
     yields: tuple = ()
+    signs: dict = field(default_factory=dict)
     day: dict = field(default_factory=dict)
     work: dict = field(default_factory=dict)
-    parcel_context: tuple = ()
-    facts: tuple = ()
-    practised: tuple = ()
     renewal: tuple = ()
     monuments: tuple = ()
     fitting_rate: tuple = ()
     when: tuple = ()
     spate: tuple = ()
     rats: tuple = ()
-    kill_readings: tuple = ()
     faces: tuple = ()
     tends: tuple = ()
     who: tuple = ()
@@ -110,6 +100,12 @@ HOOKS = {
             "after_acts": 1,     # (w) -> {person: [lines]}: settled after the day's acts
             "taught": 4,         # (w, teacher, learner, tech): what a package passes on with a lesson
             "bot_spare": 2},     # (day, plan): what a livelihood bot does with units left
+    "signs": {"place": 2,              # (here, add): what a place shows someone there
+              "parcel": 5,             # (here, parcel id, parcel, about, add): for each parcel here
+              "parcel_context": 4,     # (here, parcel id, parcel, context): fields set on a parcel's sign context
+              "facts": 2,              # (here, add): signs after the place's own facts
+              "kill_reading": 1,       # (killer) -> (reading, expert's reading) or None: how a beast killed by it is read
+              "practised": 1},         # (mind) -> set: readings a package gives one (a row's knows)
 }
 
 _LOADED: tuple | None = None
