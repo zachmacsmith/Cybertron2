@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from cybertron2.engine.features.herding.state import (  # noqa: F401  the interface: the herds' records
     ROLE_WORD, ROLES, apart, calve, head, hunger, lose, merge, move, part, seed, settle, sicken, watch, at, by_tag, counted_at,
-    find, grazing_at, names_at, pack_with, place, tag_of, PRIMITIVES,
+    find, grazing_at, names_at, place, tag_of, PRIMITIVES,
 )
 from cybertron2.engine.features.herding.rows import DRIVE_VERB, drive_shapes  # noqa: F401  herding's act rows (data)
 

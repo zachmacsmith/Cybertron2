@@ -109,11 +109,6 @@ def by_tag(w, tag) -> str | None:
     return next((hid for hid, h in w.s["herds"].items() if h["tag"] == tag), None)
 
 
-def pack_with(w, people) -> bool:
-    """Whether any of these people leads a pack ox (D2-136)."""
-    return any(h.get("with") in people and h.get("pack") for h in w.s["herds"].values())
-
-
 def counted_at(w, node) -> list:
     """The herds at a place with a beast counted in them: [(kind, words)], for a place's line (perceive.describe)."""
     return [(h["kind"], herd_words(h)) for h in w.s["herds"].values() if h["node"] == node and h["count"] > 0]

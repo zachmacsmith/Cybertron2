@@ -1764,7 +1764,7 @@ def traveller_context(w, others, o, pos):
     return SimpleNamespace(n=len(others), cart=any(w.goods(w.hands(m)).get("handcart", 0) >= 1 for m in others),
                            armed=any(w.weapon(m) for m in others), toward=w.s["nodes"][o["to"]]["name"], weather=EV.weather(w, o["road"]),
                            terrain=st["terrain"] or "plain", snow=EV.snow_lying(w, o["road"]), laden=load >= 8 * len(others), season=w.calendar()["season"],
-                           ox=HG.pack_with(w, others),
+                           ox=any(HG.pack_oxen(w, m) for m in others),   # a living pack ox led (D2-136)
                            baby=any(w.s["people"][m]["stage"] == "infant" for m in others))
 
 
