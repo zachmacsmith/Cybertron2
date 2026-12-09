@@ -244,7 +244,9 @@ def feed(w, rec):
         dS = (par["res"].get("dung") or {}).get("S", 0.0)                       # dung where they stand
         kept = 1 + stalled * (float(FITTINGS["stalls"]["dung"]) - 1)             # dung kept in the stalls (D2-45)
         PA.dunged(w, node, pid, round(dS + n * float(cp["dung"]) * kept / year, 4))
-        PA.grazed(w, node, pid, n)                                             # beasts grazed here tonight (farming's stubble reads it)
+        out = int(round(n * (1 - stalled)))                                    # the beasts out on it, not those in the stalls (D2-45)
+        if out > 0:
+            PA.grazed(w, node, pid, out)                                       # beasts grazed here tonight (farming's stubble reads it)
         HG.recount(w, node, hid)
 
 
