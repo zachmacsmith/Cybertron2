@@ -48,7 +48,7 @@ def check(bid, rec) -> None:
 
 def seed(w, spec) -> None:
     """At a world's making: each body with water parcels in this world gets one record a stock, seeded from its parcels' own: K and
-    S summed, the rest (r, renewal, response, ...) from the parcel with the largest K. Then every parcel on it shares that record."""
+    S summed, r the rates of the parcels under the largest one's rule weighted by K (QA-95), the rest (renewal, response, ...) from the parcel with the largest K. Then every parcel on it shares that record."""
     waters = (((spec.get("wild") or {}).get("land") or {}).get("waters")) or {}
     if not waters:
         return
@@ -67,6 +67,10 @@ def seed(w, spec) -> None:
             r = {k: v for k, v in top.items() if k not in ("S", "K")}
             r["S"] = round(sum(float(x["S"]) for _, x in own), 4)
             r["K"] = round(sum(float(x["K"]) for _, x in own), 4)
+            same = [x for _, x in own if x.get("renewal") == top.get("renewal")]           # a rate means one thing under one rule
+            rates = [(float(x["r"]), float(x["K"])) for x in same if isinstance(x.get("r"), (int, float))]
+            if len(rates) == len(same) and len({a for a, _ in rates}) > 1 and sum(k for _, k in rates) > 0:   # by size (QA-95)
+                r["r"] = round(sum(a * k for a, k in rates) / sum(k for _, k in rates), 6)
             rec[key] = r
         check(bid, rec)
         bodies[bid] = rec
