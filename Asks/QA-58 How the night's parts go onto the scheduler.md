@@ -2,7 +2,7 @@
 id: QA-58
 kind: ask
 state: open
-updated: "2026-12-08"
+updated: "2026-12-09"
 ---
 
 # How the night's parts go onto the scheduler (QA-58)
@@ -14,7 +14,7 @@ Wave 1.2 (PR 92) put the day's eight steps on the scheduler; the night is still 
 
 **Recommended:** a
 
-**Default:** nothing built until answered
+**Default:** default taken (9 Dec, on the overhaul branch): each part its own scheduled event (b): the night split in place first with no change, then onto the scheduler, step keys alone differing
 
 
 ## Linked

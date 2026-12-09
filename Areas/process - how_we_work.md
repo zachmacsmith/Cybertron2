@@ -4,7 +4,7 @@
 
 > Every rule Zach has set about how the work is done, in one place (D2-253): how things are recorded and tracked, how he is asked and shown things, how code, commits and branches go, what may be built or run without him, where documents go. Each line cites its decision, or the rule it was first writte
 
-## Decided (35)
+## Decided (36)
 - [[D2-232 The records as items|The records as items (D2-232)]]
 - [[D2-233 One tool for the records|One tool for the records (D2-233)]]
 - [[D2-234 Documents in the web|Documents in the web (D2-234)]]
@@ -33,6 +33,7 @@
 - [[DA-4 Code (cybertron2, c2viz, tests, tools, pyproject.toml) lands on…|Code (cybertron2/, c2viz/, tests/, tools/, pyproject.toml) lands on… (DA-4)]]
 - [[DA-12 The overhaul's code reaches main one step at a time|The overhaul's code reaches main one step at a time (DA-12)]]
 - [[DA-13 The engine's rework is no longer postponed|The engine's rework is no longer postponed (DA-13)]]
+- [[DA-18 The engine's restructure is built on one long-lived branch|The engine's restructure is built on one long-lived branch (DA-18)]]
 - [[DR-1 Substitute, don't layer|Substitute, don't layer (DR-1)]]
 - [[DR-2 Shared records and decisions live on main, never stranded on feature…|Shared records and decisions live on main, never stranded on feature… (DR-2)]]
 - [[DV-1 Every new record id|Every new record id (DV-1)]]

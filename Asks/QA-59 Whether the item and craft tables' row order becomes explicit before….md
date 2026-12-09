@@ -2,7 +2,7 @@
 id: QA-59
 kind: ask
 state: open
-updated: "2026-12-08"
+updated: "2026-12-09"
 ---
 
 # Whether the item and craft tables' row order becomes explicit before… (QA-59)
@@ -14,7 +14,7 @@ Measured 8 Dec: ITEMS (96 rows) and TECHNIQUES (161) mix core, farming, water an
 
 **Recommended:** a
 
-**Default:** nothing built on the two tables until answered; single-feature tables split
+**Default:** default taken (9 Dec, on the overhaul branch): a rank on each row, equal to its present place, and one registry freezing each table in rank order; if that keeps every table's order, nothing changes in play
 
 
 ## Linked

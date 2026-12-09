@@ -1,0 +1,24 @@
+---
+id: DA-18
+kind: decision
+state: live
+updated: "2026-12-09"
+---
+
+# The engine's restructure is built on one long-lived branch (DA-18)
+
+*live · 9 Dec · spec: [[process - how_we_work|process/how_we_work]]*
+
+## The rule
+**The engine's restructure is built on one long-lived branch (claude/arch-overhaul), not merged to main step by step; it cuts the joins and the code nothing needs, behaviour changes allowed when each is its own commit and recorded; the branch is pushed after every commit and rebased onto main daily**
+
+## Where it came from
+conversation (9 Dec: "please dig into it and actually restrucutre now ... Maybe don't merge to main straigth away so we don't break everything, (no-one else should be working on engine rn just the generator) but come on I asked you to cut as much as possible and restructure")
+
+
+## Linked
+- parent: [[WA-11 Building wave 1 of the overhaul's build plan|Building wave 1 of the overhaul's build plan (WA-11)]]
+
+
+## Mentioned by
+- [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
