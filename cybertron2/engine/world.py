@@ -829,16 +829,15 @@ def seed_places(w, spec) -> None:
             s["nodes"][nid]["xy"] = [float(n["xy"][0]), float(n["xy"][1])]  # writes it; a road's heading reads it (W4-1)
         for pid, p in (n.get("parcels") or {}).items():
             st = copy.deepcopy(p.get("state") or {})
-            from cybertron2.engine import forests as FO
-            woods = FO.seed(p["cover"], int(p.get("size", 1)), st, year=4 * w.season_len)                 # trees, young growth, dead wood (D2-156)
-            if isinstance(st.get("wood"), dict) and st["wood"].get("kind"):
-                st.pop("wood")
+            given = {}                                                     # a package's stocks seeded from the state (`place.stocks`):
+            for f in PKG.hook("place.stocks"):                               # the woods' trees, young growth, dead wood (D2-156)
+                given.update(f(p["cover"], int(p.get("size", 1)), st, 4 * w.season_len))
             res = {k: {"S": float(v["S"]) * _unit(k), "K": float(v["K"]) * _unit(k), "r": float(v.get("r", 0.3)),
                        **{x: v[x] for x in ("run_K", "run_r", "run_seasons", "renewal", "response") if x in v}} if k != "seam" else
                    {"S": float(v.get("S", v.get("left", 0))), "K": float(v.get("K", v.get("S", v.get("left", 0)))), "r": 0.0}
                    for k, v in st.items() if k in RESOURCES and PK.on(RESOURCES[k], PK.of(w)) and all(f(spec, k) for f in stocked)}   # a pack
                                                                    # off: no stock (D4-103); nor a food source switched off (W-69)
-            res.update(woods)
+            res.update(given)
             cp = w.p["cattle"]
             share = float((cp.get("grazing") or {"pasture": 1.0, "meadow": 1.0}).get(p["cover"], 0.0))
             if share > 0 and "grass" not in res:            # grazing (D4-45; 02o: 2 head a plot); rough grazing less (D2-189)

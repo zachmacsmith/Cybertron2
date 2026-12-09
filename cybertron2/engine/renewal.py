@@ -3,7 +3,7 @@ one registry the engine's nights and any analysis both use.
 
 A renewal rule is a pure function `rule(p, res, ctx) -> S`: tomorrow's stock from today's record {S, K, r, ...} and the night's
 context {winter, slow, trees, year, grazed, season} with the weather where the stock is (renewal.context: place, frost, snow, wet,
-weather, anomaly, land; D4-113). The engine calls it each night (night._grow, forests.night); the capacity model
+weather, anomaly, land; D4-113). The engine calls it each night (night._grow; the woods' by their own night); the capacity model
 calls the same function to find a stock's best steady take.
 
 Which rule a stock follows is data, at two levels: the resource's row gives the default (RESOURCES[key]["renewal"]), and a stock's own
@@ -16,17 +16,16 @@ gone); b > 1 is hyperdepleted (the easy ones go first). Default 1; a resource's 
 number or a name in RESPONSES.
 
 Clocks: r is a rate a night (the day clock) unless the rule says otherwise; the woods' rates are a share a year, kept by
-forests.seed as a night's rate (proposals/process_model.md, "Clocks").
+the woods' seeding (woods/forests.seed) as a night's rate (proposals/process_model.md, "Clocks").
 """
 from __future__ import annotations
 from cybertron2.engine import climate as CL
 from cybertron2.engine import environment as EV
-from cybertron2.engine import forests as FO
 from cybertron2.engine import packages as PKG
 from cybertron2.engine.data import RESOURCES
 
 RULES = {}
-NIGHTLY = ("fast", "threshold", "periodic", "seasonal")          # regrown by night._grow; the woods' three by forests.night
+NIGHTLY = ("fast", "threshold", "periodic", "seasonal")          # regrown by night._grow; a package's rule not nightly by its own night
 RESPONSES = {"proportional": 1.0, "hyperstable": 0.4, "hyperdepleted": 2.0}     # calibrate
 
 
@@ -78,21 +77,6 @@ def seasonal(p, res, ctx):
     if S < target:
         return round(S + float(res.get("r", 0.4)) * (target - S), 4)
     return round(max(target, S - float(res.get("rot", 0.2)) * (S - target)), 4)
-
-
-@rule("slow")
-def slow(p, res, ctx):
-    return FO.trees_step(res["S"], res["K"], res["r"], ctx.get("slow", 1.0))
-
-
-@rule("young")
-def young(p, res, ctx):
-    return FO.young_step(res["S"], res["K"], res["r"], ctx.get("slow", 1.0))
-
-
-@rule("dead")
-def dead(p, res, ctx):
-    return FO.dead_step(res["S"], ctx.get("trees", 0.0), ctx.get("year", 32.0))
 
 
 @rule("finite")
@@ -175,7 +159,8 @@ def _packages() -> None:
             CONTEXT[name] = rec["context"]
         if "after" in rec:
             AFTER[name] = rec["after"]
-        NIGHTLY = NIGHTLY + (name,)
+        if rec.get("nightly", True):
+            NIGHTLY = NIGHTLY + (name,)
 
 
 _packages()

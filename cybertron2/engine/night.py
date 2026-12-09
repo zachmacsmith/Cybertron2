@@ -21,7 +21,6 @@ from cybertron2.engine import buildings as BL
 from cybertron2.engine import climate as CL
 from cybertron2.engine import environment as EV
 from cybertron2.engine import farm as FM
-from cybertron2.engine import forests as FO
 from cybertron2.engine import fuel as FL
 from cybertron2.engine import gear as GE
 from cybertron2.engine import herds as HD
@@ -830,7 +829,7 @@ def _grow(w):
     ctx_of, after_of = RN.CONTEXT, RN.AFTER                                             # a package rule's own (renewal)
     for pid, par in w.s["parcels"].items():
         for key, r in par["res"].items():
-            rule = RN.of(key, r)                                                         # woods: forests.night (D2-156)
+            rule = RN.of(key, r)                                                         # the woods': their own night (D2-156)
             if rule not in RN.NIGHTLY or r["K"] <= 0 or id(r) in done:
                 continue
             done.add(id(r))
@@ -841,7 +840,6 @@ def _grow(w):
             if S != r["S"]:
                 PA.stands(w, par["node"], pid, key, S)
         # crops: farm.night (D2-53, D4-39)
-    FO.night(w)
 
 
 def _carcass_night(w, cid, c) -> None:

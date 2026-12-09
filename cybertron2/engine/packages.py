@@ -38,7 +38,7 @@ import importlib.util
 import pathlib
 from dataclasses import dataclass, field
 
-INSTALLED = ("cybertron2.wild",)
+INSTALLED = ("cybertron2.woods", "cybertron2.wild")
 
 
 @dataclass(frozen=True)
@@ -71,7 +71,8 @@ class Package:
 RECORDS = {
     "renewal": {"rule": (3, True),                     # (params, res, context) -> S
                 "context": (3, False),                 # (w, parcel id, season) -> fields for the rule's context
-                "after": (6, False)},                  # (w, parcel, parcel id, key, res, fields): after the rule's night
+                "after": (6, False),                   # (w, parcel, parcel id, key, res, fields): after the rule's night
+                "nightly": (None, False)},             # a value: False for a rule its package's own night runs (the woods')
     "monuments": {"site": (5, False),                  # (here, mind, a, parcel id, row) -> {materials, units, rec}: its site, checked
                   "upgrade": (6, False),               # (here, mind, a, party, building, to) -> words or None: its own upgrade
                   "repair": (3, False),                # (here, building id, skill) -> words: its own mending
@@ -105,7 +106,9 @@ HOOKS = {
     "building": {"made": 1,             # (building as given) -> {field: value}: a package's own fields on a building made or raised
                  "line": 2,             # (here, building) -> words: added to a building's line as anyone sees it
                  "fitting_rate": 3},    # (here, building, fittings) -> factor: a rate on work at a building's fittings
-    "place": {"spate": 2,       # (w, parcel id) -> bool: water in spate or flood on a parcel tonight
+    "place": {"stocks": 4,      # (cover, size, state, year) -> {key: stock}: stocks seeded on a parcel at a world's making, taking
+                                # from the parcel's state what they read (the woods' trees, young growth and dead wood)
+              "spate": 2,       # (w, parcel id) -> bool: water in spate or flood on a parcel tonight
               "rats": 2,        # (w, node) -> rats a km2 about a place
               "stocked": 2},    # (spec, stock key) -> bool: whether a parcel's stock is stocked at a world's making
 }
@@ -162,6 +165,10 @@ def _check(loaded) -> None:
         _shape(name, parts, entries)
         for k, rec in entries:
             for part, path in rec.items():
+                if parts[part][0] is None:                      # a value part: a flag, not a reference
+                    if not isinstance(path, bool):
+                        raise TypeError(f"slot {name!r}, {k!r}: {part} is a flag (True or False), not {path!r}")
+                    continue
                 why = _takes(path, parts[part][0])
                 if why:
                     raise TypeError(f"slot {name!r}, {k!r}: {part}: {why}")
@@ -285,8 +292,9 @@ def calls(name: str) -> list:
 
 
 def records(name: str) -> list:
-    """A keyed slot's records, each part resolved: [(key, {part: object})]."""
-    return [(k, {part: ref(path) for part, path in rec.items()}) for k, rec in slot(name)]
+    """A keyed slot's records, each reference resolved and each value part as given: [(key, {part: object})]."""
+    return [(k, {part: (path if RECORDS[name][part][0] is None else ref(path)) for part, path in rec.items()})
+            for k, rec in slot(name)]
 
 
 def _paths(name: str, point: str) -> list:

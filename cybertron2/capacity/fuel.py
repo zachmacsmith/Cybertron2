@@ -14,7 +14,7 @@ from __future__ import annotations
 from cybertron2.engine import capacity as CAP
 from cybertron2.engine.data import ITEMS, PHYSICS, TECHNIQUES
 from cybertron2.capacity import cal as CAL
-from cybertron2.engine import forests as FO
+from cybertron2.woods import forests as FO
 from cybertron2.engine import night as NI
 
 LEVELS = ("gathered", "cut", "managed")

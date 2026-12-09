@@ -1,4 +1,4 @@
-"""Forests (spec/environment/resources.md "Forests": D2-156). Engine side.
+"""Forests (spec/environment/resources.md "Forests": D2-156): the woods package's code (QA-68).
 
 A forest or scrub parcel holds three stocks: its trees (`wood`, in timber), young growth (`young`) and dead wood (`dead`), both in
 firewood. The trees grow slowly toward their capacity and shed dead wood in proportion to their number; felling takes trees and
@@ -45,6 +45,15 @@ def seed(cover: str, size: int, state: dict, year: float = 24.0) -> dict:
     return out
 
 
+def stocks(cover: str, size: int, state: dict, year: float) -> dict:
+    """The woods' stocks on a parcel at a world's making (`place.stocks`): seeded from its state, which gives up a new world's
+    `wood: {kind, ...}` (an older world's `wood: {S, K, r}` stays, read by the core as the trees' stock)."""
+    out = seed(cover, size, state, year=year)
+    if isinstance(state.get("wood"), dict) and state["wood"].get("kind"):
+        state.pop("wood")
+    return out
+
+
 # ---------------------------------------------------------------------- the night
 def trees_step(S, K, r, slow=1.0) -> float:
     """A night's growth of the trees (D2-156): logistic at their rate, slowed in winter. Pure: the engine and the capacity model."""
@@ -64,6 +73,26 @@ def shed_a_night(trees, year) -> float:
 def dead_step(S, trees, year) -> float:
     """A night of dead wood: what the trees shed comes in, a share rots (D2-156)."""
     return round(max(0.0, S + shed_a_night(trees, year) - FORESTS["rot"] / year * S), 4)
+
+
+def slow(p, res, ctx):
+    """The trees' renewal rule (`slow`), run by the woods' night."""
+    return trees_step(res["S"], res["K"], res["r"], ctx.get("slow", 1.0))
+
+
+def young(p, res, ctx):
+    """Young growth's renewal rule (`young`), run by the woods' night."""
+    return young_step(res["S"], res["K"], res["r"], ctx.get("slow", 1.0))
+
+
+def dead(p, res, ctx):
+    """Dead wood's renewal rule (`dead`), run by the woods' night."""
+    return dead_step(res["S"], ctx.get("trees", 0.0), ctx.get("year", 32.0))
+
+
+def night_part(n) -> None:
+    """The woods' part of the night (`night`), right after the core's growth."""
+    night(n.w)
 
 
 def night(w) -> list:
