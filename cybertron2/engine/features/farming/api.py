@@ -21,9 +21,15 @@ FARM = ("LAND", "act", "against", "base", "beasts_note", "crop_base", "crop_word
 """Farming's behaviour, in farm.py."""
 
 
+SIGNS = ("sign_view", "crop_context", "field_signs")   # farming's signs (signs.py: the rows and the crop's context)
+
+
 def __getattr__(name):
     """Farming's behaviour, loaded on first use (a plain import, so the import graph sees it)."""
     if name in FARM:
         from cybertron2.engine.features.farming import farm
         return getattr(farm, name)
+    if name in SIGNS:
+        from cybertron2.engine.features.farming import signs
+        return getattr(signs, name)
     raise AttributeError(f"farming has no public {name!r} (engine/features/farming/api.py)")
