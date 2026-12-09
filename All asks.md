@@ -47,6 +47,8 @@
 - [[Q-101 The two priority threads' scope|The two priority threads' scope (Q-101)]] (open)
 - [[Q-100 Old water worlds|Old water worlds (Q-100)]] (open)
 - [[Q-99 How much of the waters made general comes before live run 2|How much of the waters made general comes before live run 2 (Q-99)]] (open)
+- [[QA-94 Which engine modules are the remaining physical features, and their…|Which engine modules are the remaining physical features, and their… (QA-94)]] (open)
+- [[QA-93 Tests that use a feature's underscore names|Tests that use a feature's underscore names (QA-93)]] (open)
 - [[QA-92 The hourly scheduled task still wakes this session with the old WA-11…|The hourly scheduled task still wakes this session with the old WA-11… (QA-92)]] (open)
 - [[QA-91 Building's carve|Building's carve (QA-91)]] (open)
 - [[Q-90 The signs design's eight choices|The signs design's eight choices (Q-90)]] (open)

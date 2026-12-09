@@ -9,7 +9,7 @@ updated: "2026-12-09"
 
 *queued · arch · touched 9 Dec (today)*
 
-> **Next:** Queue items 1-6 merged; rule E met for farming and woods; herding ([[LA-19 Herding's last outside reads|LA-19]]) and building ([[LA-20 Building's last outside reads|LA-20]]) not E.2; building merged 934f54a1d. Next: section 3 (herding's and building's tests onto interfaces, underscore uses), the cycle ([[LA-21 The largest import cycle grew 38 - 48|LA-21]]), interfaces on society, minds, the day and the body; Zach reads end_of_day_9dec.md.
+> **Next:** Queue items 1-6 merged (herding [[LA-19 Herding's last outside reads|LA-19]] and building [[LA-20 Building's last outside reads|LA-20]] short of E.2); section 3: 52 test imports onto interfaces, underscore uses held ([[QA-93 Tests that use a feature's underscore names|QA-93]]). Next by [[DA-24 The restructure's goal is locality|DA-24]]: the remaining physical features, smallest import count first ([[QA-94 Which engine modules are the remaining physical features, and their…|QA-94]]): wear into building, keeping, fuel, waters, roads, climate, stores, gear, process, things; then interfaces on society, minds, the day and the body.
 
 ## What it is
 Zach's redirect of 9 Dec ([[DA-24 The restructure's goal is locality|DA-24]]), from a review. Worktree scratchpad/ov, branch claude/arch-overhaul. Notes: docs/review/41_architecture/locality_queue.md (before and after numbers per item).
@@ -56,6 +56,8 @@ started
 - under it: [[QA-90 A painted line on wattle fades when the building loses a level|A painted line on wattle fades when the building loses a level (QA-90)]] (open)
 - under it: [[QA-91 Building's carve|Building's carve (QA-91)]] (open)
 - under it: [[QA-92 The hourly scheduled task still wakes this session with the old WA-11…|The hourly scheduled task still wakes this session with the old WA-11… (QA-92)]] (open)
+- under it: [[QA-93 Tests that use a feature's underscore names|Tests that use a feature's underscore names (QA-93)]] (open)
+- under it: [[QA-94 Which engine modules are the remaining physical features, and their…|Which engine modules are the remaining physical features, and their… (QA-94)]] (open)
 - under it: [[WA-22 Locality queue item 5, a parallel lane|Locality queue item 5, a parallel lane (WA-22)]] (done)
 - under it: [[WA-23 Locality queue item 6, a parallel lane|Locality queue item 6, a parallel lane (WA-23)]] (done)
 - under it: [[WA-24 Locality queue item 4, a parallel lane|Locality queue item 4, a parallel lane (WA-24)]] (done)
@@ -81,6 +83,8 @@ started
 - [[QA-90 A painted line on wattle fades when the building loses a level|A painted line on wattle fades when the building loses a level (QA-90)]]
 - [[QA-91 Building's carve|Building's carve (QA-91)]]
 - [[QA-92 The hourly scheduled task still wakes this session with the old WA-11…|The hourly scheduled task still wakes this session with the old WA-11… (QA-92)]]
+- [[QA-93 Tests that use a feature's underscore names|Tests that use a feature's underscore names (QA-93)]]
+- [[QA-94 Which engine modules are the remaining physical features, and their…|Which engine modules are the remaining physical features, and their… (QA-94)]]
 - [[WA-12 Overnight run of 9 to 10 Dec on the restructure|Overnight run of 9 to 10 Dec on the restructure (WA-12)]]
 - [[WA-22 Locality queue item 5, a parallel lane|Locality queue item 5, a parallel lane (WA-22)]]
 - [[WA-23 Locality queue item 6, a parallel lane|Locality queue item 6, a parallel lane (WA-23)]]

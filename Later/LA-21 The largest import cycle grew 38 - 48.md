@@ -15,7 +15,3 @@ Waits on: small core interfaces for what the features' modules need (process, en
 
 ## Linked
 - parent: [[WA-21 The locality queue|The locality queue (WA-21)]]
-
-
-## Mentioned by
-- [[WA-21 The locality queue|The locality queue (WA-21)]]
