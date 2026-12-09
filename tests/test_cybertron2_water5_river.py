@@ -430,7 +430,7 @@ def test_no_kind_is_named_in_the_run_rule():
     import ast
     import re
     words = {x for name in WK.KINDS for x in re.findall(r"[a-z]+", name) if len(x) > 3 and x not in ("wild", "mice", "brown")}
-    tree = ast.parse(open(os.path.join(os.path.dirname(__file__), "..", "cybertron2", "wild", "runs.py")).read())
+    tree = ast.parse(open(os.path.join(os.path.dirname(__file__), "..", "cybertron2", "engine", "features", "wild", "runs.py")).read())
     for node in ast.walk(tree):
         if isinstance(node, (ast.Module, ast.FunctionDef, ast.ClassDef)) and node.body and isinstance(node.body[0], ast.Expr) \
                 and isinstance(getattr(node.body[0], "value", None), ast.Constant):
