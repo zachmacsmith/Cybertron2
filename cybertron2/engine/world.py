@@ -39,6 +39,7 @@ import random
 
 import yaml
 
+from cybertron2.engine.errors import PlaceError, Refused  # noqa: F401  (read through world by most modules)
 from cybertron2.engine.owners import herds as HO
 from cybertron2.engine.data import FITTING_ALIAS, ITEMS, PHYSICS, RESOURCES, SEASONS, TOOLS, WEAPONS
 from cybertron2.engine import gear as GE
@@ -62,14 +63,6 @@ def _goods(rows, whose) -> dict:
     if unknown:
         raise ValueError(f"{whose}: no item {', '.join(map(repr, unknown))} (its package is not installed: packages.INSTALLED)")
     return out
-
-class Refused(Exception):
-    """An act the world does not allow (the agent is told why)."""
-
-
-class PlaceError(Exception):
-    """A primitive touched something not at the place it acts in: an engine fault (D4-35)."""
-
 
 def plural(surname) -> str:
     """A household's name from its surname: the Fenns, the Marshes (L-178, W-111: "the Marshs")."""

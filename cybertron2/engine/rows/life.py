@@ -26,3 +26,8 @@ LIFE = {
     "children_work": ["forage", "herd", "hay", "firewood"],   # D2-148, D2-156: what a head may set children to (the watch, D2-21, is not built)
     "child_skill": 0.5,                                                             # a child's skill at that work, to start
 }
+
+
+def lifespan(w=None) -> int:
+    """Days from birth to old age, a world setting (D2-153; default 32)."""
+    return int((w.spec.get("lifespan") if w is not None else None) or LIFE["lifespan"])

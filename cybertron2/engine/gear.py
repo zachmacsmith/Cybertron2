@@ -24,6 +24,7 @@ map (D2-46) with their lives converted by `life_of` (D2-310); they are not piece
 """
 from __future__ import annotations
 from cybertron2.engine import clocks as CK
+from cybertron2.engine.errors import Refused
 from cybertron2.engine.rows.gear import LIVES, MEND, PIECED, TOOL_LIVES, plural
 from cybertron2.engine.rows.gear import ITEMS, RECIPES, SET_GEAR, SET_MOST  # noqa: F401  (gear's rows, read through this module)
 
@@ -160,7 +161,6 @@ def wear(w, c, item, uses) -> bool:
 def p_lay(w, src, dst, item, qty):
     """Gear laid from hands into a set thing (u2 §3, fault 12): `qty` sound pieces of `item` (snares a count) leave `src`'s goods for
     the set's `gear` and `pieces`. Returns the number laid."""
-    from cybertron2.engine.here import Refused
     s, d = w.s["containers"][src], w.s["containers"][dst]
     n = int(qty)
     if sound_count(s, item, w) < n:

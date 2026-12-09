@@ -57,7 +57,7 @@ READS = {  # per record kind: places that reach it from outside its owner
 # wild 137 -> 138 statements, 27 -> 28 modules (9 Dec): wild's writes to herds now go through their owner (engine/owners/herds.py),
 # a dependency the scan could not see while wild wrote w.s["herds"] through the store. herds reads 85 -> 109: the owner moved from
 # engine/herds.py (the herds' behaviour, now outside) to the leaf engine/owners/herds.py.
-OTHER = {"largest import cycle": 41, "imports inside functions": 424, "wild imports into the engine": 138, "engine modules wild imports": 28, "wild slot kinds": 44}
+OTHER = {"largest import cycle": 39, "imports inside functions": 422, "wild imports into the engine": 138, "engine modules wild imports": 28, "wild slot kinds": 44}
 
 
 def test_writes_outside_each_owner_only_fall():

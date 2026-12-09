@@ -16,6 +16,7 @@ import math
 
 from cybertron2.engine import minds as MD
 from cybertron2.engine.data import LIFE
+from cybertron2.engine.rows.life import lifespan
 from cybertron2.engine import farm as FM
 from cybertron2.engine import knowledge as KN
 from cybertron2.engine import stores as SR
@@ -43,11 +44,6 @@ def on(w) -> bool:
 
 def dial(w) -> dict:
     return LIFE["dial"].get(setting(w)["dial"], LIFE["dial"]["low"])
-
-
-def lifespan(w=None) -> int:
-    """Days from birth to old age, a world setting (D2-153; default 32)."""
-    return int((w.spec.get("lifespan") if w is not None else None) or LIFE["lifespan"])
 
 
 def scaled(days, L) -> int:

@@ -17,6 +17,8 @@ from __future__ import annotations
 import fnmatch
 import math
 
+from cybertron2.engine.rows.life import lifespan
+
 RATES = [
     # the day clock: a night's share or chance
     ("ITEMS.*.spoil", "day"), ("DECAY.*.abs.*", "day"), ("PHYSICS.breaks.p", "day"), ("PHYSICS.breaks.cold", "day"),
@@ -55,8 +57,7 @@ def days_a_year(w) -> int:
 
 
 def lifespan_days(w) -> float:
-    from cybertron2.engine import life as LF
-    return float(LF.lifespan(w))
+    return float(lifespan(w))
 
 
 def per_night(value, clock, w) -> float:
