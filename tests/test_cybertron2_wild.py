@@ -13,6 +13,7 @@ from cybertron2.engine import day as DY
 from cybertron2.engine import night as N, schema as SC
 from cybertron2.engine.data import RESOURCES
 from cybertron2.engine.world import World
+from cybertron2.engine.owners import herds as HO
 from cybertron2.landgen import write as W
 from cybertron2.wild import ecology as WEC, kinds as WK
 
@@ -554,7 +555,7 @@ def test_a_marker_shows_on_the_day_it_comes_with_the_sowers_lore(generated):
 def _sicken(w, hid, name="murrain"):
     from cybertron2.engine import farm as FM
     h = w.s["herds"][hid]
-    w.apply("set", h["node"], ref=("herd", hid), field="ill", value={name: {"sick": [{"day": w.d, "n": FM.head(h)}], "immune": 0, "new": w.d}})
+    HO.sicken(w, h["node"], hid, {name: {"sick": [{"day": w.d, "n": FM.head(h)}], "immune": 0, "new": w.d}})
 
 
 def _sick_n(w, hid, name="murrain"):
@@ -585,7 +586,8 @@ def test_a_herd_carries_its_sickness_to_another_village(generated):
     w, WL, sick, mate, apart = _herd_world(generated)
     there = next(h for h in w.s["herds"].values() if h["node"] == "s3")
     _sicken(w, sick)
-    w.s["herds"][sick].update(node="s3", parcel=there["parcel"], home=there["parcel"])           # driven there
+    HO.off_road(w, w.s["herds"][sick]["node"], "s3", sick, there["parcel"], w.d, False)         # driven there
+    HO.settle(w, "s3", sick, there["parcel"])
     N.night(w); w.s["day"] += 1
     assert any(_sick_n(w, hid) for hid, h in w.s["herds"].items() if h["node"] == "s3" and hid != sick)
 
@@ -596,7 +598,9 @@ def test_beasts_dead_of_the_murrain_leave_carcasses_read_as_sickness_and_by_a_he
     monkeypatch.setitem(K.DISEASES["murrain"], "mortality", 1.0)
     w, WL, sick, mate, apart = _herd_world(generated)
     _sicken(w, sick)
-    w.s["herds"][sick]["ill"]["murrain"]["sick"][0]["day"] = w.d - 2                    # its course run
+    ill = copy.deepcopy(w.s["herds"][sick]["ill"])
+    ill["murrain"]["sick"][0]["day"] = w.d - 2                                          # its course run
+    HO.sicken(w, w.s["herds"][sick]["node"], sick, ill)
     before = sum(1 for c in w.s["containers"].values() if c.get("kind") == "carcass")
     N.night(w); w.s["day"] += 1
     cs = [c for c in w.s["containers"].values() if c.get("kind") == "carcass" and c.get("cause") == "sick"]

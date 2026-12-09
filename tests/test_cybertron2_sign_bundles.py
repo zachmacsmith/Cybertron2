@@ -6,6 +6,7 @@ from cybertron2.engine import day as DY
 
 from cybertron2.engine import farm as FM, perceive as PC, settle as ST, things as TH, verbs as V
 from cybertron2.engine.here import Here, Mind
+from cybertron2.engine.owners import herds as HO
 from cybertron2.engine.world import World, load_spec
 
 VALLEY = "cybertron2/specs/valley_s5.yaml"
@@ -241,8 +242,8 @@ def test_a_theft_shows_in_the_store_and_in_the_snow():
 # ---- 13. calving; 18. milking and minding
 def test_calving_is_heard_and_leaves_the_afterbirth_and_minding_shows():
     w = _world()
-    w.apply("set", "millbrook", ref=("herd", "cattle"), field="last_calf", value=w.d)
-    w.apply("set", "millbrook", ref=("herd", "cattle"), field="watched", value=w.d)
+    HO.calve(w, "millbrook", "cattle", w.d - 1)                                  # born in the night before today
+    HO.watch(w, "millbrook", "cattle", w.d)
     texts = [f["text"] for f in PC.facts(Here(w, "Odo")) if "herd:cattle" in f["about"]]
     assert any("lowing low to her new calf" in t for t in texts) and any("afterbirth" in t for t in texts)
     assert any("minding the Millbrook cattle" in t for t in texts)

@@ -7,6 +7,7 @@ from cybertron2.engine import farm as FM, knowledge as KN, night as N, perceive 
 from cybertron2.engine import view as VI
 from cybertron2.engine import verbs as V
 from cybertron2.engine.here import Here, Mind
+from cybertron2.engine.owners import herds as HO
 from cybertron2.engine.world import World, load_spec
 
 SPEC = load_spec("cybertron2/specs/valley_s5.yaml")
@@ -222,7 +223,7 @@ def test_a_bull_with_the_cows_breeds_and_driving_him_apart_stops_it():
 def test_cattle_eat_grass_then_fodder_and_starve_without():
     w = world()
     w.s["parcels"]["mb_pasture"]["res"]["grass"]["S"] = 0.0
-    w.s["herds"]["cattle"]["watched"] = w.d                                   # herded, so it stays on the bare pasture (D2-117)
+    HO.watch(w, "millbrook", "cattle", w.d)                                     # herded, so it stays on the bare pasture (D2-117)
     FM.night(w)
     assert w.s["herds"]["cattle"]["hungry"] == 1
     bid = "reed_house"
@@ -230,7 +231,7 @@ def test_cattle_eat_grass_then_fodder_and_starve_without():
     w.s["claims"]["seeded-herd"] = {"thing": ["herd", "cattle"], "claimant": "Reed", "rights": ["access", "withdrawal", "management",
                                     "exclusion", "alienation"], "grounds": "seeded", "since": -1}
     w.s["parcels"]["mb_pasture"]["res"]["grass"]["S"] = 0.0
-    w.s["herds"]["cattle"]["watched"] = w.d
+    HO.watch(w, "millbrook", "cattle", w.d)
     FM.night(w)
     assert w.s["herds"]["cattle"]["hungry"] == 0                              # hay from the holder's store (D4-42, D4-45)
     assert w.goods(w.s["buildings"][bid]["stock"])["hay"] < 50

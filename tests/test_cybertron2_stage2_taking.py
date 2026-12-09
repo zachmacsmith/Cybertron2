@@ -13,6 +13,7 @@ from cybertron2.engine import day as DY
 from cybertron2.engine import clocks as CK, gear as GE, knowledge as KN, night as N, verbs as V
 from cybertron2.engine.data import ITEMS, TECHNIQUES
 from cybertron2.engine.here import Here, Mind
+from cybertron2.engine.owners import herds as HO
 from cybertron2.engine.world import World, load_spec
 from cybertron2.wild import runs as RU, water as WT
 from tests.test_cybertron2_water5_river import adults, do, fresh, morning, pulse, river, water   # noqa: F401
@@ -139,9 +140,8 @@ def test_a_kill_on_several_of_ones_own_needs_its_target():
     holder = next(c["claimant"] for c in w.s["claims"].values() if tuple(c["thing"]) == ("herd", hid))
     who = next(m for m in w.s["institutions"][holder]["members"] if w.s["people"][m]["stage"] == "adult") \
         if holder in w.s["institutions"] else holder
-    new = w.apply("new_herd", h["node"], like=hid, parcel=h["parcel"])
-    w.apply("set", h["node"], ref=("herd", new), field="cows", value=1)
-    w.apply("set", h["node"], ref=("herd", new), field="count", value=1)
+    new = HO.apart(w, h["node"], hid, h["parcel"])
+    HO.part(w, h["node"], hid, new, {"cows": 1}, 0.0)                            # a cow driven apart, on the same parcel
     w.apply("claim", h["node"], thing=("herd", new), claimant=holder, rights="all", grounds="seeded")
     w.s["people"][who]["at"] = h["node"]
     r = V.do(Here(w, who), Mind(w, who), {"do": "work", "what": "slaughter", "at": w.s["parcels"][h["parcel"]]["name"]})

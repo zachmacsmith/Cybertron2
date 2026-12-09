@@ -6,6 +6,7 @@ from cybertron2.engine import day as DY
 
 from cybertron2.engine import api as API, life as LF, run as RUN, tags as TG, verbs as V
 from cybertron2.engine.here import Here, Mind
+from cybertron2.engine.owners import herds as HO
 from cybertron2.engine.world import World, load_spec
 
 SPEC = "cybertron2/specs/combe.yaml"
@@ -29,7 +30,7 @@ def test_split_herds_get_their_own_tags_and_a_name_is_known_to_the_household():
     w = _world(tags=True)
     h1 = next(iter(w.s["herds"]))
     assert w.s["herds"][h1]["name"].endswith("(H1)")
-    new = w.apply("split_herd", w.s["herds"][h1]["node"], like=h1, take={"cows": 1})
+    new = HO.break_off(w, w.s["herds"][h1]["node"], h1, {"cows": 1})
     assert w.s["herds"][new]["tag"] == "H2" and w.s["herds"][new]["name"].endswith("(H2)")
     here = Here(w, "Ivo")
     assert here.herd("H2") == new and here.herd("the herd (H1)") == h1
@@ -37,10 +38,8 @@ def test_split_herds_get_their_own_tags_and_a_name_is_known_to_the_household():
     assert out.startswith("You named H2") and TG.names_of(w, "Margery").get("H2") == "the Brook strays"
     assert Here(w, "Margery").herd("the Brook strays") == new
     assert TG.render(w, "Margery", "cows on the Common (H2)") == "cows on the Common (H2: the Brook strays)"
-    w.apply("set", w.s["herds"][new]["node"], ref=("herd", h1), field="cows", value=0)
-    w.apply("set", w.s["herds"][new]["node"], ref=("herd", h1), field="oxen", value=0)
-    w.apply("set", w.s["herds"][new]["node"], ref=("herd", h1), field="bulls", value=0)
-    w.apply("set", w.s["herds"][new]["node"], ref=("herd", h1), field="young", value=0)
+    h = w.s["herds"][h1]
+    HO.part(w, h["node"], h1, new, {r: int(h.get(r, 0)) for r in HO.ROLES}, float(h.get("in_milk", 0.0)))   # all driven into H2
     assert Here(w, "Ivo").herd("the Hobb cattle") == new                       # by name, the group that has beasts in it
 
 
@@ -166,11 +165,11 @@ def test_groups_that_are_no_more_leave_the_list_of_ones_beasts():
     w = _world(tags=True)
     h1 = next(iter(w.s["herds"]))
     node = w.s["herds"][h1]["node"]
-    new = w.apply("split_herd", node, like=h1, take={"cows": 1})
+    new = HO.break_off(w, node, h1, {"cows": 1})
     PC.remember_beasts(w, "Ivo", new, "saw")
     PC.remember_beasts(w, "Ivo", h1, "saw")
     assert set(w.s["mind"]["Ivo"]["beasts"]) == {h1, new}
-    w.apply("set", node, ref=("herd", new), field="cows", value=0)              # it rejoined: no beasts left in the group
+    HO.merge(w, node, h1, new)                                                  # it rejoined: no beasts left in the group
     PC.remember_beasts(w, "Ivo", h1, "saw")
     assert set(w.s["mind"]["Ivo"]["beasts"]) == {h1}
 

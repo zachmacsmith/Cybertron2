@@ -9,6 +9,7 @@ from cybertron2.engine import agreements as AG, fuse as FUS, night as N, prompt 
 from cybertron2.engine import view as VI
 from cybertron2.engine import verbs as V
 from cybertron2.engine.here import Here, Mind
+from cybertron2.engine.owners import herds as HO
 from cybertron2.engine.world import World, load_spec
 
 SPEC = load_spec("cybertron2/specs/valley_s5.yaml")
@@ -22,6 +23,13 @@ def world(roads=None, **patch):
     w = World(s)
     w.s["today"] = DY.blank_today()
     return w
+
+
+def oxen(n):
+    """The valley's cattle with n oxen among them, as the world is written (D2-63: herds by role)."""
+    h = dict(SPEC["herds"]["cattle"])
+    h.update(cows=h.pop("count"), oxen=n)
+    return {**SPEC["herds"], "cattle": h}
 
 
 def do(w, who, **a):
@@ -257,7 +265,7 @@ def test_a_hungry_unherded_herd_crosses_several_parcels_and_tramples_a_field_whi
     w = barleyfield()
     w.s["day"] = 3                                                                  # the barley in North Field is ripe
     w.s["parcels"]["bf_pasture"]["res"]["grass"]["S"] = 0.0
-    w.s["herds"]["cattle"]["hungry"] = 2
+    HO.hunger(w, w.s["herds"]["cattle"]["node"], "cattle", 2)
     before = w.s["parcels"]["north_field"]["crop"]["left"]
     way = HD.wander(w, "cattle", {"herds": []})
     assert len(way) >= 2 and w.s["herds"]["cattle"]["parcel"] == "north_field"
@@ -274,7 +282,7 @@ def test_a_herd_on_a_road_drifts_loses_head_and_a_searcher_finds_it_far_more_oft
     w = world(roads=[["millbrook", "ashwood", 3, {"terrain": "woodland"}]])
     rid = "road:millbrook-ashwood"
     HD.onto_road(w, "cattle", rid, "millbrook", {"herds": []})
-    w.apply("set", rid, ref=("herd", "cattle"), field="pos", value=2)
+    HO.along(w, rid, "cattle", 2)
     monkeypatch.setitem(HERDS["road"], "gone", 0.0)
     start = dict(w.s["herds"]["cattle"], cows=10, oxen=0, bulls=0, young=0)
     lost, moved = {"winter": [], "else": []}, 0
@@ -459,7 +467,7 @@ def test_a_trampled_field_shows_it_after_the_beasts_have_gone_home():
     w = barleyfield()
     w.s["day"] = 3
     w.s["parcels"]["bf_pasture"]["res"]["grass"]["S"] = 0.0
-    w.s["herds"]["cattle"]["hungry"] = 2
+    HO.hunger(w, w.s["herds"]["cattle"]["node"], "cattle", 2)
     HD.wander(w, "cattle", {"herds": []})
     assert w.s["parcels"]["north_field"]["crop"]["trampled"]["day"] == 3
     texts = [f["text"] for f in PC.facts(Here(w, "Ancel"))]
@@ -469,12 +477,11 @@ def test_a_trampled_field_shows_it_after_the_beasts_have_gone_home():
 # ---------------------------------------------------------------------- the pack ox (D2-135, D2-136)
 def test_a_pack_ox_carries_100_goes_with_its_leader_grazes_or_eats_hay_and_comes_in_with_it():
     from cybertron2.engine import herds as HD, roads as RD
-    w = world(roads=[["millbrook", "ashwood", 2, {"terrain": "woodland", "stretches": {2: {"terrain": "farmland"}}}]])
+    w = world(roads=[["millbrook", "ashwood", 2, {"terrain": "woodland", "stretches": {2: {"terrain": "farmland"}}}]], herds=oxen(2))
     holder = w.claims_on(("herd", "cattle"))[0]["claimant"]
     lead = next(n for n in w.living() if w.at(n) == "millbrook" and holder in (n, w.household_of(n)) and w.s["people"][n]["stage"] == "adult")
     g = w.s["containers"][w.hands(lead)]["goods"]
     g.update(harness=1.0, hay=2.0, grain=40.0)
-    w.s["herds"]["cattle"]["oxen"] = 2
     assert do(w, lead, do="travel", to="ashwood").startswith("Refused")               # 40 grain is too heavy on foot
     oxen_before = w.s["herds"]["cattle"]["oxen"]
     r = do(w, lead, do="travel", to="ashwood", lead="the cattle")
@@ -502,11 +509,10 @@ def test_a_pack_ox_carries_100_goes_with_its_leader_grazes_or_eats_hay_and_comes
 
 def test_a_led_ox_is_let_go_when_turned_out_or_left_behind():
     from cybertron2.engine import herds as HD
-    w = world(roads=[["millbrook", "ashwood", 1, {"terrain": "farmland"}]])
+    w = world(roads=[["millbrook", "ashwood", 1, {"terrain": "farmland"}]], herds=oxen(2))
     holder = w.claims_on(("herd", "cattle"))[0]["claimant"]
     lead = next(n for n in w.living() if w.at(n) == "millbrook" and holder in (n, w.household_of(n)) and w.s["people"][n]["stage"] == "adult")
     w.s["containers"][w.hands(lead)]["goods"]["harness"] = 1.0
-    w.s["herds"]["cattle"]["oxen"] = 2
     do(w, lead, do="travel", to="ashwood", lead="the cattle")
     N.departures(w, w.s["today"])
     ox = next(hid for hid, h in w.s["herds"].items() if h.get("pack"))
@@ -514,9 +520,8 @@ def test_a_led_ox_is_let_go_when_turned_out_or_left_behind():
     pasture = next(p["name"] for p in w.s["parcels"].values() if p["node"] == "ashwood" and p["cover"] in ("meadow", "pasture"))
     assert do(w, lead, do="drive", thing=w.s["herds"][ox]["name"], to=pasture).startswith("You drove")
     assert not w.s["herds"][ox].get("with") and w.capacity(lead) < 60                 # turned out: an ordinary herd now
-    w2 = world(roads=[["millbrook", "ashwood", 1, {"terrain": "farmland"}]])
+    w2 = world(roads=[["millbrook", "ashwood", 1, {"terrain": "farmland"}]], herds=oxen(2))
     w2.s["containers"][w2.hands(lead)]["goods"]["harness"] = 1.0
-    w2.s["herds"]["cattle"]["oxen"] = 2
     do(w2, lead, do="travel", to="ashwood", lead="the cattle")
     N.departures(w2, w2.s["today"])
     ox2 = next(hid for hid, h in w2.s["herds"].items() if h.get("pack"))

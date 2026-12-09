@@ -7,6 +7,7 @@ from cybertron2.engine import day as DY
 from cybertron2.engine import capacity as CP, forests as FO, night as N
 from cybertron2.engine import verbs as V
 from cybertron2.engine.here import Here, Mind
+from cybertron2.engine.owners import herds as HO
 from cybertron2.engine.world import World, load_spec
 from cybertron2.engine.data import ITEMS
 
@@ -61,7 +62,7 @@ def test_young_growth_regrows_ungrazed_and_not_under_a_herd():
     y2 = w2.s["parcels"]["alder_copse"]["res"]["young"]
     y2["S"] = 10
     hid = next(iter(w2.s["herds"]))
-    w2.s["herds"][hid].update(parcel="alder_copse", node="millbrook")
+    HO.move(w2, "millbrook", hid, "alder_copse")
     days(w2, 6)
     assert y2["S"] == 10
 
