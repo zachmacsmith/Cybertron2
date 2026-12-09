@@ -1,4 +1,5 @@
-"""Forests by cover, and the work of clearing ground (moved from data.py, build plan 1.4)."""
+"""Forests by cover (moved from data.py, build plan 1.4): the woods' table, read by its package (cybertron2/woods/) and by
+founders' seeded lines (frozen, OA-14)."""
 
 # Forests (environment/resources.md "Forests", D2-156): three stocks a unit of size, as timber (trees) and firewood (young growth,
 # dead wood); yearly rates. A world file gives `wood: {kind, ...}` on a forest or scrub parcel; an older world's `wood` stock is
@@ -19,9 +20,3 @@ FORESTS = {
     "scrub_below": 0.4,            # under this share of its trees a forest's cover is scrub
     "gale": 0.002,                 # of the trees thrown in a gale (as dead wood: a windfall, D2-79)
 }
-
-CLEARING = {"meadow": 6.0, "pasture": 6.0, "scrub": 10.0,      # units of work a unit of size to make it a field (calibrate)
-            "fertility": {"meadow": 1.1, "pasture": 1.0, "scrub": 0.85},   # what the new field starts at, unless the land says
-            # clearing for building (02zh §8; proposed, calibrate): units a unit of size to make it built ground; farmland stops being
-            # farmland; a wood must be felled to scrub first, and grubbing its roots out is the dearer work
-            "built": {"field": 4.0, "pasture": 4.0, "meadow": 4.0, "scrub": 10.0}}

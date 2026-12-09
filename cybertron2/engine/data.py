@@ -41,6 +41,7 @@ from cybertron2.engine import packages as _PK
 from cybertron2.engine.rows.layers import process as _PROC
 from cybertron2.engine.rows.layers import stores as _STORES
 from cybertron2.engine.rows.animals import HERDS  # noqa: F401
+from cybertron2.engine.rows.clearing import CLEARING  # noqa: F401
 from cybertron2.engine.rows.conflict import FUSE  # noqa: F401
 from cybertron2.engine.rows.enclosure import FENCES  # noqa: F401
 from cybertron2.engine.rows.farming import (  # noqa: F401
@@ -55,7 +56,7 @@ from cybertron2.engine.rows.roads import LANDMARKS, ROADS, TERRAIN  # noqa: F401
 from cybertron2.engine.rows.senses import EVENT_EXTENT, NOTICING  # noqa: F401
 from cybertron2.engine.rows.things import THINGS  # noqa: F401
 from cybertron2.engine.rows.weather import CLIMATE, ENV, SPELLS, WEATHER  # noqa: F401
-from cybertron2.engine.rows.woods import CLEARING, FORESTS  # noqa: F401
+from cybertron2.engine.rows.woods import FORESTS  # noqa: F401
 from cybertron2.engine.rows.writing import LINES  # noqa: F401
 
 
