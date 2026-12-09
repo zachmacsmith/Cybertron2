@@ -86,6 +86,7 @@
 - [[Q-28 The economy check counts crops that winter will clear|The economy check counts crops that winter will clear (Q-28)]] (open)
 - [[QA-28 Whether the reply schema is held fixed for a whole stretch|Whether the reply schema is held fixed for a whole stretch (QA-28)]] (open)
 - [[QA-27 Landing the overhaul's work|Landing the overhaul's work (QA-27)]] (open)
+- [[QV-27 Whether the world format groups each person|Whether the world format groups each person (QV-27)]] (open)
 - [[QA-25 Whether the timeline is always on in one engine|Whether the timeline is always on in one engine (QA-25)]] (open)
 - [[QV-25 The world format|The world format (QV-25)]] (open)
 - [[Q-24a Q-24 settled in part by Zach|Q-24 settled in part by Zach (Q-24a)]] (open)

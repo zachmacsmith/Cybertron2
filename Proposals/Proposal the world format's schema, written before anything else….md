@@ -548,6 +548,38 @@ Doubles settled: claims, agreements, relations and memories (the ties, §6.2); t
 fish (`places`, `ecology`); customs (kept lines only). Left to check against the walk: `known_by` and `children` (a rule here; the
 review found it read in two forms).
 
+#### 6.9 Open: a person whole, or spread across sections ([[QV-27 Whether the world format groups each person|QV-27]])
+
+Not decided. §6.2 spreads each person over `kin`, `bodies`, `society.membership`, `work` and `minds`; that came from 01's stage
+files and was carried forward, never chosen. It mixes two separate questions:
+- **Who may write a field** (ownership). That is what the one-writer rule, the layers and rebuilding from a stage need, and it is
+  declared per field whatever the grouping.
+- **How the world is grouped for reading** (presentation). A person read in five places is worse for an author, a reader, the
+  viewer and a test; the `people:` router of §6.4 exists only to undo it.
+
+The alternative: **entity tables with field ownership.** The world is tables of whole records (`places`, `parcels`, `roads`,
+`waters`, `households`, `people`, `buildings`, `herds`, `things`, `claims`, `agreements`) plus `rules` and the arrays; every field
+declares its writing stage and its feature. A built world stores each stage's layer as exactly the fields that stage owns (needed
+to rebuild from a stage, §6.10); the loader assembles the whole records; a hand file writes whole records and needs no router.
+The one-writer test and the society swap are unchanged, since both are about fields, not files. Recommended over §6.2's spread.
+
+#### 6.10 Rebuilding from a stage
+
+Built today ([[DV-7 The built world is split into one layer file per generator stage|DV-7]], A4b): `python -m cybertron2.landgen --from WORLD --start STAGE [--layer STAGE=FILE]` builds from a stage with
+the world's layers before it, an edited layer among them. Under this design:
+- **What can be varied:** any stage and everything after it; the stages before are kept, ids included. The same land and places
+  with a different society: start at `people`. A changed ecosystem on the same land: start at `ecology` (or give an edited
+  ecology layer); the people, holdings, work and minds are then rebuilt, since they read it. A different set of founders' lines on
+  the same people and holdings: start at `minds`.
+- **What cannot:** keeping a later stage while changing one it reads (the same society on a changed ecology). The declared reads
+  say which: a stage whose reads did not change is kept by its part hash (§6.5), so a rule change reaches only the stages that
+  read it.
+- **Each stage draws from its own key:** `world_seed`, the stage's name, and an optional `variant` given in the statement for that
+  stage, so "another society on this land" is a new variant of `people` onward, not a new world seed that would also mean a new
+  land. Today one seed keys every stage (`write.py:367`).
+- **Arch's society swap** (`architecture_society.md` §1, an arm with common land against held plots on the same land) is this:
+  the society's fields rebuilt from `people` or `holdings` with other words.
+
 ## Why
 
 - Zach asked for it as the first thing, and made it a rule ([[DV-17 Schema first|DV-17]]).
@@ -626,6 +658,9 @@ review found it read in two forms).
   `World.__init__`, scripted weather in the world's rules. Checked in the code: the people stage reads houses only for each
   household's place (`peoplegen/world.py:40-49`); the engine reads no land arrays; [[DA-18 The engine's restructure is built on one long-lived branch|DA-18]] moves the engine's half onto arch's
   branch.
+- **9 Dec 2026:** §6.9 and §6.10 after Zach asked whether a person spread across sections was decided or wanted, and whether a
+  world can be rebuilt from a stage: the spread was never chosen; whole records with field ownership recommended ([[QV-27 Whether the world format groups each person|QV-27]]); rebuilding
+  from a stage written down, with a variant key per stage.
 - **9 Dec 2026:** neon's final notes (pasted by Zach, [[DV-9 Text Zach pastes from another model|DV-9]]), checked: the section count corrected to thirteen; the water type given
   to places; fish held once on the body; one `goods` sub-schema; `children` as `{active, dial}` (checked: `combe.yaml` loads with a
   boolean key); `skills.depth` out of the world into the making (neon proposed a run waiver; kept with the world's making instead,
