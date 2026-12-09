@@ -14,12 +14,12 @@ from cybertron2.engine import keeping as KP
 from cybertron2.engine import labour as LA
 from cybertron2.engine import packs as PK
 from cybertron2.engine import tags as TG
+from cybertron2.engine import packages as PKG
 
 
 class Here:
     def __getattr__(self, attr):
         """A package's reads at this place (`here.wild`; packages.py, the `here` slot)."""
-        from cybertron2.engine import packages as PKG
         for ns, ref in PKG.slot("here"):
             if ns == attr:
                 if "_w" not in self.__dict__:

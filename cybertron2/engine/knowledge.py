@@ -14,6 +14,7 @@ from cybertron2.engine import gear as GE
 from cybertron2.engine import learning as LR
 from cybertron2.engine import packs as PK
 from cybertron2.engine import process as PROC
+from cybertron2.engine import packages as PKG
 
 
 def basic(tech, packs) -> bool:
@@ -260,7 +261,6 @@ def ready(here, tech, kind, key, a=None) -> str:
     if kind == "parcel":
         p = here.parcels()[key]
         d = draws_at(here, tech, key)
-        from cybertron2.engine import packages as PKG
         for f in PKG.hook("work.ready"):                                      # a package's own (`work.ready`): ice, a run passing, a season
             why = f(here, tech, t, key, p, d)
             if why is not None:
@@ -331,7 +331,6 @@ def ready(here, tech, kind, key, a=None) -> str:
         if not here.near_spring(here.buildings()[key]["parcel"], sp):
             return f"there is no {sp} spring at or beside {here.buildings()[key]['name']} to draw from"
     if kind == "building" and y == "repair":
-        from cybertron2.engine import packages as PKG
         b = here.buildings()[key]
         fn = PKG.keyed("monuments", b.get("monument")).get("sound")         # a monument's own measure (a weir's sections)
         sound = fn(b) if fn else None

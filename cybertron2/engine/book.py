@@ -40,6 +40,7 @@ from cybertron2.engine import process as PROC
 from cybertron2.engine.owners import goods as GO
 from cybertron2.engine import stores as SR
 from cybertron2.engine.stores import DRY
+from cybertron2.engine import packages as PKG
 
 KINDS = ("set", "keep", "first", "share", "do", "drop")
 ROUNDS = 3                                           # cascades: at most three rounds of the household's rules a day
@@ -63,7 +64,6 @@ def kind_goods() -> dict:
     """The kinds of goods a rule may name: KIND_GOODS, with the goods the packages add to a kind or the kinds they add (the
     `goods_kinds` slot: the wild package's "wild food" (L-189) and its fresh goods)."""
     if not _KINDS:
-        from cybertron2.engine import packages as PKG
         out = {k: tuple(v) for k, v in KIND_GOODS.items()}
         for kind, ref in PKG.slot("goods_kinds"):
             out[kind] = tuple(dict.fromkeys(out.get(kind, ()) + tuple(PKG.ref(ref)())))

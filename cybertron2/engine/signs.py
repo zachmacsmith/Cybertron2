@@ -19,6 +19,7 @@ from cybertron2.engine.data import CROPS as CROPS_
 from cybertron2.engine.world import num_word
 from cybertron2.engine import packs as PK
 from cybertron2.engine import process as PROC
+from cybertron2.engine import packages as PKG
 
 
 def _farming(packs) -> bool:
@@ -1037,7 +1038,6 @@ def context(here, pid, h=None, holder=_MAIN):
     x.grass = g["S"] / g["K"] if g and g["K"] > 0 else None
     x.r = lambda key: (p["res"][key]["S"] / p["res"][key]["K"]) if key in p["res"] and p["res"][key]["K"] > 0 else None
     x.ice = "open"
-    from cybertron2.engine import packages as PKG
     for f in PKG.hook("signs.parcel_context"):                                       # a package's fields (`signs.parcel_context`): the ice (u1 §4)
         f(here, pid, p, x)
     x.dung = (p["res"].get("dung") or {}).get("S", 0.0)
@@ -1276,7 +1276,6 @@ def facts(here, add) -> None:
         hh = w.household_of(who)
         home = [m for m in here.people() if hh and w.household_of(m) == hh]
         emit(PERSON, person_context(here, who), [f"person:{who}"], parcel=TH.spot_of(w, who), inside=home, concerns=[who])
-    from cybertron2.engine import packages as PKG
     for f in PKG.hook("signs.facts"):                                                # a package's own (`signs.facts`): the catch carried home (u8 §2.4)
         f(here, add)
 
@@ -1854,7 +1853,6 @@ def carcass_context(w, c):
 
 def _kill_reading(kind):
     """How the practised read a beast killed by `kind` (the `signs.kill_reading` point: (reading, expert's reading) or None)."""
-    from cybertron2.engine import packages as PKG
     return next((r for f in PKG.hook("signs.kill_reading") if (r := f(kind))), (None, None)) if kind else (None, None)
 
 
@@ -1911,7 +1909,6 @@ def _dwellers(here, bid) -> list:
 def _aftermath(here, add) -> None:
     """The bundles of events and their aftermath at this place (D4-74), each read by the one rule at its spot: fights, hunting kills,
     burials on parcels; fires, raids, thefts, breaks, births and guards at houses; beasts driven; the wild layer's signs (wild/signs.py)."""
-    from cybertron2.engine import packages as PKG
     w = here._w
     people = here.people()
     dog_houses = sorted(bid for bid, b in here.buildings().items() if b["fittings"].get("dog"))

@@ -18,6 +18,7 @@ from __future__ import annotations
 from cybertron2.engine.rows.layers.stores import (CONTAINER_ORDER, CONTAINERS, CURED, DRY, FLIES, ILLNESS, PENALTY, ROOTS, SALTED, SPACE_ORDER,
                                            SPACES, VERMIN, WARM, WORDS)
 from cybertron2.engine.rows.layers.stores import GRAINS  # noqa: F401  (the stores' grains, read through this module by book)
+from cybertron2.engine import packages as PKG
 
 # ---------------------------------------------------------------------------------------------------------------------- the sort
 def suits(row, item) -> bool:
@@ -258,7 +259,6 @@ def illness(w, name) -> float:
 
 
 def rats_at(w, node) -> float:
-    from cybertron2.engine import packages as PKG
     return sum(f(w, node) for f in PKG.hook("place.rats")) if node is not None else 0.0   # the packages' rats there (`place.rats`)
 
 

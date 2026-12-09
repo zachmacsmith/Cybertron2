@@ -32,6 +32,7 @@ import math
 from cybertron2.engine import stores as SR
 from cybertron2.engine.owners import buildings as BD
 from cybertron2.engine.rows.layers.process import FIRE_HEAT, PROCESSES, WORK, WORK_FLOOR
+from cybertron2.engine import packages as PKG
 
 # ---------------------------------------------------------------------------------------------------------------------- reads
 def row(proc) -> dict:
@@ -382,7 +383,6 @@ def night(w, rec) -> None:
 
 def _ground_night(w, rec, pid, cids) -> None:
     """Retting on a parcel: in water a spate or flood at the river washes a share away (the night not counted); on the grass none."""
-    from cybertron2.engine import packages as PKG
     spate = any(f(w, pid) for f in PKG.hook("place.spate"))                      # a package's own (`place.spate`): the river in spate there
     node = w.s["parcels"][pid]["node"]
     for x in cids:
