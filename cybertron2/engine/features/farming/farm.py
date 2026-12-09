@@ -490,17 +490,10 @@ def against(here, key, holder) -> str:
 # ---------------------------------------------------------------------- working beasts (a plough team: item 2's pair)
 
 
-def usable_herds(here, role, n=1) -> list:
-    """Herds here with at least n of a role (D4-114): any beast that is here can be worked, as any land can (D4-23); a claim does
-    not stop it, it makes it seen (beasts_note). One's own, or nobody's, first."""
-    out = [hid for hid, h in here.herds().items() if int(h.get(role, 0)) >= n]
-    return sorted(out, key=lambda hid: (not HG.own_or_free(here, hid), hid))
-
-
 def beasts_note(here, t) -> str:
     """Working beasts others hold (D4-114): allowed and seen, as using their land is (D4-23). The words for the result, and an
     event at the place that those who hold the beasts are concerned in."""
-    used = [usable_herds(here, role, n)[0] for role, n in (t.get("animals") or {}).items() if usable_herds(here, role, n)]
+    used = [HG.working(here, role, n)[0] for role, n in (t.get("animals") or {}).items() if HG.working(here, role, n)]
     hh = here.households()
     notes = []
     for hid in dict.fromkeys(used):
@@ -509,17 +502,17 @@ def beasts_note(here, t) -> str:
         holders = [c["claimant"] for c in here.claims(("herd", hid)) if c["claimant"] not in (here.name, here.household(), "anyone")]
         names = " and ".join(hh[x]["name"] if x in hh else x for x in holders)
         people = sorted({m for x in holders for m in (hh[x]["members"] if x in hh else [x])})
-        h = here.herds()[hid]
-        here.event("use", f"{here.name} worked {h['name']}'s beasts, which {names} hold", actor=here.name, about=[f"herd:{hid}"],
+        herd = here.herd_names()[hid]
+        here.event("use", f"{here.name} worked {herd}'s beasts, which {names} hold", actor=here.name, about=[f"herd:{hid}"],
                    salience=0.45, tags=["animals"], concerns=people)
-        notes.append(f"with {h['name']}'s beasts, which {names} hold{'s' if len(holders) == 1 else ''}")
+        notes.append(f"with {herd}'s beasts, which {names} hold{'s' if len(holders) == 1 else ''}")
     return (" (" + "; ".join(notes) + ")") if notes else ""
 
 
 def team_shortfall(here, t) -> str:
     """What is missing for work that needs animals or equipment at hand (the plough: a yoked pair, a plough, harness)."""
     for role, n in (t.get("animals") or {}).items():
-        if not usable_herds(here, role, n):
+        if not HG.working(here, role, n):
             return f"it needs {n} {ROLE_WORD[role][0 if n == 1 else 1]} you may use, here"
     for item, n in (t.get("uses") or {}).items():
         have = KN.available(here, item)

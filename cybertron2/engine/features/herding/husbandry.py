@@ -53,6 +53,13 @@ def herd_capacity(p, h, day, drovers=0) -> int:
     return int(cap["herder"]) * n if n else int(cap["unherded"])
 
 
+def working(here, role, n=1) -> list:
+    """Herds here with at least n of a role, to work (a plough team, D4-114): any beast that is here can be worked, as any land can
+    (D4-23); a claim does not stop it, it makes it seen (farming's beasts_note). One's own, or nobody's, first."""
+    out = [hid for hid, h in here.herds().items() if int(h.get(role, 0)) >= n]
+    return sorted(out, key=lambda hid: (not own_or_free(here, hid), hid))
+
+
 def own_or_free(here, hid) -> bool:
     return "access" in here.rights(("herd", hid)) or not here.claims(("herd", hid))
 
