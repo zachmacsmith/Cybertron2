@@ -206,3 +206,20 @@ def test_clearing_turns_a_meadow_into_a_field_held_by_who_cleared_it():
     from cybertron2.engine.world import SEASONS
     w.start = (SEASONS.index("spring"), -w.d)                                       # grain's sowing window
     assert do(w, n, do="work", what="sow", at=w.s["parcels"][pid]["name"], item="grain").startswith("You")
+
+
+def test_the_bots_gather_firewood_by_the_best_way_they_can_and_none_with_no_package_giving_it(monkeypatch):
+    from cybertron2.engine import bots_livelihood as BL
+
+    class Day:
+        def __init__(self, knows):
+            self.k = knows
+
+        def knows(self, t):
+            return self.k
+
+    assert BL._fuel_way(Day(True), True) == "cut"                              # young growth with a tool, known: 5 a unit
+    assert BL._fuel_way(Day(False), True) == "firewood"                        # not known: dead wood by hand, 3 a unit
+    assert BL._fuel_way(Day(True), False) == "firewood"                        # no tool in hand
+    monkeypatch.setattr(BL, "TECHNIQUES", {k: v for k, v in BL.TECHNIQUES.items() if v.get("gives") != "firewood"})
+    assert BL._fuel_way(Day(True), True) is None                               # the woods not installed: no way to gather it
