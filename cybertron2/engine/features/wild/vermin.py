@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import numpy as np
 from cybertron2.engine.features.farming import api as FM
-from cybertron2.engine import stores as SR
+from cybertron2.engine.features.stores import api as SR
 from cybertron2.engine.features.wild.kinds import CAT
 from cybertron2.engine.features.wild.kinds import FOLLOW_HARVEST
 from cybertron2.engine.features.wild.kinds import LEFT_OUT

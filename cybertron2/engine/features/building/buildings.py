@@ -19,7 +19,7 @@ import math
 from cybertron2.engine import minds as MD
 from cybertron2.engine.world import show
 from cybertron2.engine.data import COVERS, EDIBLE, FITTINGS, ITEMS, LINES, MONUMENTS, ROOMS, SPACE, STORES, TIERS, TIER_ORDER
-from cybertron2.engine import stores as SR
+from cybertron2.engine.features.stores import api as SR
 from cybertron2.engine.data import PHYSICS
 from cybertron2.engine.layout import _count
 from cybertron2.engine.features.building import state as BD
@@ -131,7 +131,7 @@ def stores(b) -> list:
     if exempt(b):
         return []
     fit = b.get("fittings") or {}
-    return [(name, "kg", SR._cap(name, b, int(fit[name]))) for name in SR.SPACE_ORDER if int(fit.get(name, 0) or 0) and name in FITTINGS]
+    return [(name, "kg", SR.space_cap(name, b, int(fit[name]))) for name in SR.SPACE_ORDER if int(fit.get(name, 0) or 0) and name in FITTINGS]
 
 
 def alloc(b, goods, book=None) -> dict:

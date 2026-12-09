@@ -17,7 +17,7 @@ from cybertron2.engine.world import show_fine
 from cybertron2.engine import night as N
 from cybertron2.engine import packages as PKG
 from cybertron2.engine import process as PROC
-from cybertron2.engine import stores as SR
+from cybertron2.engine.features.stores import api as SR
 
 SCHEMA = {
     "type": "object",

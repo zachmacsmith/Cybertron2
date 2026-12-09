@@ -28,7 +28,7 @@ from cybertron2.engine import packages as PKG
 from cybertron2.engine import process as PROC
 from cybertron2.engine import renewal as RN
 from cybertron2.engine import settle as ST
-from cybertron2.engine import stores as SR
+from cybertron2.engine.features.stores import api as SR
 from cybertron2.engine import things as TH
 
 FIRE = tuple(f for f, d in FITTINGS.items() if d.get("fire"))

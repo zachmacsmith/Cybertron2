@@ -12,7 +12,7 @@ from cybertron2.engine.features.wild.kinds import GAPS
 from cybertron2.engine.features.wild.kinds import LEADERS
 from cybertron2.engine.features.wild.kinds import LEFT_OUT
 from cybertron2.engine.features.wild.kinds import WARY
-from cybertron2.engine.stores import VERMIN as DRY_STORES
+from cybertron2.engine.features.stores.api import VERMIN as DRY_STORES
 from cybertron2.engine.features.wild import carrion as WCA
 from cybertron2.engine.features.wild import layer as WL
 from cybertron2.engine.features.wild import vermin as WVE

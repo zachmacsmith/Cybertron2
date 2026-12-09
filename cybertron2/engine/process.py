@@ -29,7 +29,7 @@ from __future__ import annotations
 
 
 import math
-from cybertron2.engine import stores as SR
+from cybertron2.engine.features.stores import api as SR
 from cybertron2.engine.features.building import api as BL
 from cybertron2.engine.rows.layers.process import FIRE_HEAT, PROCESSES, WORK, WORK_FLOOR
 from cybertron2.engine import packages as PKG
