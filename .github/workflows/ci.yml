@@ -15,8 +15,8 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
-concurrency:
-  group: ci-${{ github.ref }}
+concurrency:                                   # a push its own run (it is checked against the push before it); a pull
+  group: ci-${{ github.ref }}-${{ github.event_name == 'push' && github.sha || 'pr' }}   # request's superseded run cancelled
   cancel-in-progress: true
 permissions:
   contents: read
