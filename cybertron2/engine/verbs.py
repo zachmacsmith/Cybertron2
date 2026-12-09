@@ -32,7 +32,6 @@ from cybertron2.engine import learning as LR
 from cybertron2.engine import packs as PK
 from cybertron2.engine import shapes as SH
 from cybertron2.engine import tags as TG
-from cybertron2.engine import wear as WE
 from cybertron2.engine.data import CLEARING
 from cybertron2.engine.data import HERDS
 from cybertron2.engine.data import LIFE
@@ -795,7 +794,7 @@ def _y_mend(w) -> None:                                                        #
         raise Refused(f"{KN.label(w.tech)} takes " + ", ".join(f"{q:g} {i}" for i, q in need.items()) + " in hand")
     for i, q in need.items():
         here.apply("destroy", src=here.hands, item=i, qty=q, why=w.tech)
-    w.word = f"You worked on the {y['fitting']} at {w.place_name}: {WE.mend(here, w.key, y['fitting'])}."
+    w.word = f"You worked on the {y['fitting']} at {w.place_name}: {BL.mend_fitting(here, w.key, y['fitting'])}."
 
 
 def _y_smoke_tend(w) -> None:                                                  # a smokehouse's fire, once a day (brief 5 §4a.3)
@@ -1059,7 +1058,7 @@ def _make(here, mind, a, party):
     extra = AC.source(here, party, out)
     qty = max(1, int(AC.qty(a.get("qty"), 1)))
     res = []
-    fits = WE.worked((t.get("at") or {}).get("fittings") or [])
+    fits = BL.fittings_worked((t.get("at") or {}).get("fittings") or [])
     per = CK.batch_of(t, here) if t.get("hours") else 1                   # pieces an act makes, up to its batch (u3 §2.1)
     acts = math.ceil(qty / per) if t.get("hours") else qty                   # `qty` is pieces for a row with hours, else acts
     for i in range(acts):
@@ -1069,7 +1068,7 @@ def _make(here, mind, a, party):
         site = sorted(sites, key=lambda x: (x[0] != "building" or x[1] not in here.homes_here(),
                                             x[0] != "building" or not here.may_take(BL.store_of(here, x[1]))))[0] if sites else None
         b = here.buildings().get(site[1]) if site and site[0] == "building" else None
-        fac = WE.factor(here.p, b, fits, here.day, here.year_days()) if fits else 1.0    # a worn fitting works at half (D4-103)
+        fac = BL.wear_factor(here.p, b, fits, here.day, here.year_days()) if fits else 1.0    # a worn fitting works at half (D4-103)
         worn_fac = fac
         for f in PKG.hook("building.fitting_rate") if b is not None else ():          # a package's own (`building.fitting_rate`): a mill's head of water
             fac *= f(here, b, fits)
@@ -1089,8 +1088,8 @@ def _make(here, mind, a, party):
                 res.append(f"Refused: make {tech}: there is too little to make a batch ({have}): it takes at least {BATCH_LEAST:g}")
                 break
         AC.consume(here, t.get("inputs") or {}, mult * share, extra)
-        if b is not None and fits and WE.on(here.p):
-            WE.use(here, site[1], fits, sum(v for v in (t.get("inputs") or {}).values() if isinstance(v, (int, float))) * fac * share)
+        if b is not None and fits and BL.wear_on(here.p):
+            BL.wear_by_use(here, site[1], fits, sum(v for v in (t.get("inputs") or {}).values() if isinstance(v, (int, float))) * fac * share)
         ok = here.rng("make", here.day, here.name, tech, i).random() < LR.try_row(here, tech, lvl)["chance"]
         rose = KN.tried(here, mind, tech, ok, units=CK.act_units(t, here) if t.get("hours") else t["units"])
         if ok:
@@ -1103,7 +1102,7 @@ def _make(here, mind, a, party):
                 here.apply("create", dst=out, item=item, qty=q, why=tech)
             if b is not None and any(FITTINGS.get(f, {}).get("spring") for f in fits):   # the pan's rim, for its signs (5 §4b.5)
                 here.do(BL.boiled, site[1])
-            worn = (" (" + WE.worn_words(here.p, b, fits, here.day, here.year_days()) + ")") if worn_fac < 1.0 else ""
+            worn = (" (" + BL.worn_words(here.p, b, fits, here.day, here.year_days()) + ")") if worn_fac < 1.0 else ""
             if fac < worn_fac:
                 worn += " (the mill's gap is open: the water runs past, and the wheel turns slow)"
             if t.get("animals"):                                               # others' beasts: allowed and seen (D4-114)

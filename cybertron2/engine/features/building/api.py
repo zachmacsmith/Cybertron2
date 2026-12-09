@@ -16,6 +16,9 @@ from cybertron2.engine.features.building.state import (  # noqa: F401  the inter
     line_gone, line_written, lost_condition, mending, monument, name_of, rebuilt_in, refloored, repaired, rooms_now, seeded,
     store_of, unfinished, went_off, works,
 )
+from cybertron2.engine.features.building.fitting_wear import (  # noqa: F401  a fitting's wear (a leaf: it reads only the rows)
+    fittings_worked, is_worn, mend_fitting, wear_by_use, wear_factor, wear_on, worn_words,
+)
 
 BUILDINGS = ("cap_text", "entered", "fits", "fitting_spaces", "floor", "footprint", "free_floor", "full_words", "ground_free",
              "ground_total", "ground_used", "install", "level", "level_word", "levels_on", "places", "read", "repair_need", "room_cost",
