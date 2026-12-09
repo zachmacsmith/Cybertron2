@@ -298,3 +298,48 @@ What life does not meet:
 - **E.2:** its state (stage, born, pregnant, partner, cared and the rest) is on the people records, owned by owners/people.py. A
   state move like farming's belongs with the body and needs interfaces (after the queue).
 - **E.4:** not tried. A change made only to pass the test would be a design choice with nothing asking for it.
+
+## The remaining physical features, smallest first (9-10 Dec, QA-94)
+
+The order counts each engine module's importers. Shared models (renewal, clocks, outcomes, yields, labour, needs) are not counted
+as features; they become small interfaces. Society, minds, the day and the body are the interfaces phase.
+
+**A fitting's wear: into building.**
+- `engine/wear.py` (1 importer) moved to `building/fitting_wear.py`. It is a leaf, imported at the top of building's interface,
+  with its functions renamed to building's terms.
+- Building's names 46 -> 52 (verbs asks six wear names through the interface), reads 283 -> 281.
+- The building record's foreign fields 17 -> 16 (LA-20).
+- Hashes identical.
+- Its first commit carried only the rename. The fix is 42e9bf203; b29b09fbd and 10b03ac02 are not bisectable.
+
+**Keeping: removed.**
+- `engine/keeping.py` (2 importers) held process.py's names as aliases for older callers, plus one query. Removed by DR-1.
+- day.py asks process for a night fire; `near_spring` is Here's.
+- Hashes identical.
+
+**Water bodies: a feature folder, rule E met.**
+
+| measure | before (engine/waters.py) | after (features/waters) |
+|---|---|---|
+| importing modules (engine) | 7 (core 2, features 3, capacity 1, plus 3 tools) | core 2, features 3, outside 1 |
+| names | 5 | 6 (`body` added) |
+| past interface | (no interface) | 0 |
+| reads of s["waters"] outside the owner | 8 | 0 |
+| largest import cycle | 48 | 47 |
+
+- Rule C: a body's fields are declared once and checked at seeding. All 14 world files with bodies seed.
+- E.4 (QA-95): a body's fish rate is the K-weighted rate of its parcels under the largest parcel's renewal rule.
+  - Before, it was the largest parcel's rate alone.
+  - None of today's 20 multi-parcel bodies changes, so the evidence is its test.
+- Hashes identical.
+- 041c13590 is not bisectable: a build commit carrying tools was refused, and its check commit went first.
+
+**Weather: climate and environment into features/weather.**
+- One interface; nothing stored.
+- Before: 19 importing modules (core 10, features 9) using 18 names, no interface. After: the same modules, past the interface 0.
+- Where the two modules share a name (spell, place), the interface gives the day's environment's, which asks the scheduler.
+- Each importing file now imports the interface once, at its top; world.py keeps its import inside the function, because climate
+  imports world.
+- Imports inside functions 298 -> 285.
+- The largest cycle 47 -> 48: the weather's interface joins it through climate's import of world.merge.
+- The wild's import statements 106 -> 108: one statement split in two. The modules the wild imports fall 33 -> 32.
