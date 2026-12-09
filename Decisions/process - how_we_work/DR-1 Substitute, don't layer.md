@@ -33,6 +33,7 @@ conversation (8 Dec: "It doesn't matter that much if the worlds are 'byte-identi
 - [[The run harness, and the experiment as its own layer|The run harness, and the experiment as its own layer]]
 - [[The world rules features, shared mechanisms, write ownership, and…|The world rules: features, shared mechanisms, write ownership, and…]]
 - [[Proposal the range tool what worlds a statement makes, read over…|Proposal: the range tool: what worlds a statement makes, read over…]]
+- [[Proposal the world format's schema, written before anything else…|Proposal: the world format's schema, written before anything else…]]
 - [[The run harness|The run harness]]
 - [[How the engine is built|How the engine is built]]
 - [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]

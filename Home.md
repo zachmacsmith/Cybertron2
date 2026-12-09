@@ -104,7 +104,7 @@
 - [[WV-6 The generator redesign|The generator redesign (WV-6)]]  
   next: Zach reads design/07_build_plan.md (the package's summary) and decides the go for M0, QV-12 and QV-13
 - [[WV-8 The lean generator rebuild, built|The lean generator rebuild, built (WV-8)]]  
-  next: Building DV-13 (stages holdings and work; knowledge of work written in the work stage, the load's additions…
+  next: Schema first: proposals/world_schema.md written 9 Dec (measured: 02zzzq_pipeline/world_schema/), waits on…
 
 **critic**
 - [[WR-1 Record-keeping to enforcement redesign|Record-keeping to enforcement redesign (WR-1)]]  

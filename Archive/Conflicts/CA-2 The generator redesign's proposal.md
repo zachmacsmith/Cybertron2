@@ -19,4 +19,5 @@ updated: "2026-12-08"
 
 ## Mentioned by
 - [[The satellites builders, analyses, players and readers outside the…|The satellites: builders, analyses, players and readers outside the…]]
+- [[Proposal the world format's schema, written before anything else…|Proposal: the world format's schema, written before anything else…]]
 - *and 1 index or audit notes*

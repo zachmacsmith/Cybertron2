@@ -29,6 +29,7 @@ started
 ## Mentioned by
 - [[QV-21 The generator's knobs|The generator's knobs (QV-21)]]
 - [[QV-22 The range tool's scope|The range tool's scope (QV-22)]]
+- [[WV-8 The lean generator rebuild, built|The lean generator rebuild, built (WV-8)]]
 - [[LV-3 Make generation fast|Make generation fast (LV-3)]]
 - [[OV-23 Scope the broader generator build as one proposal|Scope the broader generator build as one proposal (OV-23)]]
 - [[Proposal the range tool what worlds a statement makes, read over…|Proposal: the range tool: what worlds a statement makes, read over…]]

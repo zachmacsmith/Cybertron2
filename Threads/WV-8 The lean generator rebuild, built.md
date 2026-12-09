@@ -2,14 +2,14 @@
 id: WV-8
 kind: thread
 state: active
-updated: "2026-12-08"
+updated: "2026-12-09"
 ---
 
 # The lean generator rebuild, built (WV-8)
 
-*active · c2viz · touched 8 Dec (1 day ago)*
+*active · c2viz · touched 9 Dec (today)*
 
-> **Next:** Building [[DV-13 The society is made in two stages|DV-13]] (stages holdings and work; knowledge of work written in the work stage, the load's additions included) on PR #25's branch. Elder rules ([[QV-16 Whether knowledge|QV-16]]) not decided. PR #25 waits on Zach's look ([[DA-12 The overhaul's code reaches main one step at a time|DA-12]]). Then A5.
+> **Next:** Schema first: proposals/world_schema.md written 9 Dec (measured: 02zzzq_pipeline/world_schema/), waits on Zach: [[QV-23 Whether Zach's expectation becomes a rule|QV-23]] (the rule), [[QV-24 The world format's schema|QV-24]] (the design). Then S1 the walk made exact, S2 the schema module and its test, S3 validation at both ends, S4 layers as owned fields, S5 the seed steps' generation moved with arch ([[OA-14 Correct the build plan's seed steps|OA-14]]). Branch merged with main 9 Dec (3cb7b1b6, 70 tests pass). [[WV-11 The ensemble tool|WV-11]], [[WV-12 Design (no build)|WV-12]] paused behind it.
 
 ## What it is
 The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): determinism, the built world as a directory with its creation record and attempts log, the validated statement, then forward stages
@@ -46,13 +46,14 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - under it: [[OV-19 Propose to 37.4 and arch|Propose to 37.4 and arch (OV-19)]] (open)
 - under it: [[OV-20 Evaluate the two people builds|Evaluate the two people builds (OV-20)]] (open)
 - under it: [[OV-21 Fix the backward people build's two faults found in the comparison|Fix the backward people build's two faults found in the comparison (OV-21)]] (open)
-- under it: [[OV-24 A5 (the engine reads the built world), schema first|A5 (the engine reads the built world), schema first (OV-24)]] (open)
+- under it: [[OV-24 A5 (the engine reads the built world), schema first|A5 (the engine reads the built world), schema first (OV-24)]] (closed)
 - under it: [[QV-14 Whether a generated world whose households fail the run gate is…|Whether a generated world whose households fail the run gate is… (QV-14)]] (open)
 - under it: [[QV-15 Whether every farming household keeps a cow or two on the common, or…|Whether every farming household keeps a cow or two on the common, or… (QV-15)]] (open)
 - under it: [[QV-16 Whether knowledge|Whether knowledge (QV-16)]] (open)
 - under it: [[QV-17 Whether what each person knows of the world|Whether what each person knows of the world (QV-17)]] (closed)
 - under it: [[QV-18 How an experiment arm varies what people know of the world|How an experiment arm varies what people know of the world (QV-18)]] (closed)
 - under it: [[QV-23 Whether Zach's expectation becomes a rule|Whether Zach's expectation becomes a rule (QV-23)]] (open)
+- under it: [[QV-24 The world format's schema|The world format's schema (QV-24)]] (open)
 - under it: [[WV-9 A sweep of about 100 generated worlds, looked over for gaps|A sweep of about 100 generated worlds, looked over for gaps (WV-9)]] (queued)
 - under it: [[WV-10 Design (no build)|Design (no build) (WV-10)]] (queued)
 - under it: [[WV-11 The ensemble tool|The ensemble tool (WV-11)]] (queued)
@@ -76,6 +77,7 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - [[QV-17 Whether what each person knows of the world|Whether what each person knows of the world (QV-17)]]
 - [[QV-18 How an experiment arm varies what people know of the world|How an experiment arm varies what people know of the world (QV-18)]]
 - [[QV-23 Whether Zach's expectation becomes a rule|Whether Zach's expectation becomes a rule (QV-23)]]
+- [[QV-24 The world format's schema|The world format's schema (QV-24)]]
 - [[WV-7 The generator redesign's design package|The generator redesign's design package (WV-7)]]
 - [[WV-9 A sweep of about 100 generated worlds, looked over for gaps|A sweep of about 100 generated worlds, looked over for gaps (WV-9)]]
 - [[WV-10 Design (no build)|Design (no build) (WV-10)]]
@@ -97,6 +99,6 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - [[OV-21 Fix the backward people build's two faults found in the comparison|Fix the backward people build's two faults found in the comparison (OV-21)]]
 - [[OV-24 A5 (the engine reads the built world), schema first|A5 (the engine reads the built world), schema first (OV-24)]]
 - [[Proposal a world as a built artefact what a world is, how it is…|Proposal: a world as a built artefact: what a world is, how it is…]]
+- [[Proposal the world format's schema, written before anything else…|Proposal: the world format's schema, written before anything else…]]
 - [[The world record's shape and its version|The world record's shape and its version]]
-- [[07 The build plan (short)|07: The build plan (short)]]
-- [[When and where knowledge is seeded, and whether it should be its own…|When and where knowledge is seeded, and whether it should be its own…]]
+- … and 2 more

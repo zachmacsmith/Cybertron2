@@ -23,5 +23,6 @@ conversation (8 Dec: "Zach, 8 Dec, on knowledge_seeding.md §6 (a last stage for
 
 ## Mentioned by
 - [[QV-17 Whether what each person knows of the world|Whether what each person knows of the world (QV-17)]]
+- [[Proposal the world format's schema, written before anything else…|Proposal: the world format's schema, written before anything else…]]
 - [[Generating a landscape|Generating a landscape]]
 - [[07 The build plan (short)|07: The build plan (short)]]
