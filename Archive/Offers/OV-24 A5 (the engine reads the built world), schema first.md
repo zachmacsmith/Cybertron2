@@ -25,5 +25,5 @@ updated: "2026-12-09"
 
 ## Mentioned by
 - [[QV-23 Whether Zach's expectation becomes a rule|Whether Zach's expectation becomes a rule (QV-23)]]
-- [[Proposal the world format's schema, written before anything else…|Proposal: the world format's schema, written before anything else…]]
+- [[world_schema.md as it stood before the rewrite of 9 Dec (drafts 1 to…|world_schema.md as it stood before the rewrite of 9 Dec (drafts 1 to…]]
 - [[Independent review of proposalsworld_schema.md (the world format's…|Independent review of `proposals/world_schema.md` (the world format's…]]

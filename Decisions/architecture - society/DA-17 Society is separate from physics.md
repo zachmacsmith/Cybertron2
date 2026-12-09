@@ -26,7 +26,8 @@ conversation (8 Dec: "yes that it outdated isn;t hte whole ooint to separate soc
 - [[WA-7 The overhaul's build plan|The overhaul's build plan (WA-7)]]
 - [[CA-3 speccorearchitecture.md|spec/core/architecture.md (CA-3)]]
 - [[Society a thin part between the physical world and the minds, and…|Society: a thin part between the physical world and the minds, and…]]
-- [[Proposal the world format's schema, written before anything else…|Proposal: the world format's schema, written before anything else…]]
+- [[Proposal the world format and its schema|Proposal: the world format and its schema]]
 - [[Society and the engine|Society and the engine]]
+- [[world_schema.md as it stood before the rewrite of 9 Dec (drafts 1 to…|world_schema.md as it stood before the rewrite of 9 Dec (drafts 1 to…]]
 - [[Second review of the world format's schema §6, the target shape|Second review of the world format's schema: §6, the target shape]]
 - *and 2 index or audit notes*

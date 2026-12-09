@@ -27,7 +27,8 @@ updated: "2026-12-08"
 - [[WA-4 The society layer and what the engine may know about a society|The society layer and what the engine may know about a society (WA-4)]]
 - [[Society a thin part between the physical world and the minds, and…|Society: a thin part between the physical world and the minds, and…]]
 - [[The world rules features, shared mechanisms, write ownership, and…|The world rules: features, shared mechanisms, write ownership, and…]]
-- [[Proposal the world format's schema, written before anything else…|Proposal: the world format's schema, written before anything else…]]
+- [[Proposal the world format and its schema|Proposal: the world format and its schema]]
 - [[Society and the engine|Society and the engine]]
+- [[world_schema.md as it stood before the rewrite of 9 Dec (drafts 1 to…|world_schema.md as it stood before the rewrite of 9 Dec (drafts 1 to…]]
 - [[Second review of the world format's schema §6, the target shape|Second review of the world format's schema: §6, the target shape]]
 - *and 2 index or audit notes*

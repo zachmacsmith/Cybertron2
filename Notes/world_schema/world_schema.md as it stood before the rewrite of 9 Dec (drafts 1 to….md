@@ -1,14 +1,18 @@
 ---
-id: docs/cybertron2/proposals/world_schema.md
-kind: proposal
+id: docs/review/37_growth/02zzzq_pipeline/world_schema/drafts_to_9dec.md
+kind: note
 updated: "2026-12-09"
 ---
+# world_schema.md as it stood before the rewrite of 9 Dec (drafts 1 to 6)
+
+*note · `docs/review/37_growth/02zzzq_pipeline/world_schema/drafts_to_9dec.md`*
+
+> **Zach, 8 Dec:** "the generator should properly be pulled out from the engine, with just shared schema for the input / output". **Zach, 9 Dec:** "I thought literally step 1 of building anyhting, anything at all or touching anything at all was a schema for the world format???" (now [[DV-17 Schema first|DV-17]]).
+
+
+Superseded by `docs/cybertron2/proposals/world_schema.md` (rewritten 9 Dec as one design). Kept whole: §1 to §5 declare today's world file; §6 is the target shape as it was revised through two reviews and neon's notes; §6.9 to §6.11 the open questions and the audit that led to the rewrite.
+
 # Proposal: the world format's schema, written before anything else that touches it
-
-*proposal · discussion · `docs/cybertron2/proposals/world_schema.md`*
-
-> the world format's schema written first: the world file the engine reads, declared in one module both sides import with one validation (generator, load, a test over every world), unknown keys refused; the built world's layers as the fields each stage owns (no dumps, no diffs); the 19 seed steps sorted into conversion, defaults, installs and generation, the generation moved to stages (a new ecology stage)
-
 
 **Status:** discussion, revised 9 Dec after an independent review (nothing built). **Owner:** the c2viz session (the world
 format: [[CA-2 The generator redesign's proposal|CA-2]], provisionally agreed by arch on 8 Dec; the generator: [[DV-6 All generator code|DV-6]]). **Thread:** [[WV-8 The lean generator rebuild, built|WV-8]] (step A5, the engine reads the built

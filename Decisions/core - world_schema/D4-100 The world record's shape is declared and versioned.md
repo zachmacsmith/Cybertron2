@@ -26,11 +26,12 @@ none (the world's shape was unversioned; only the journal's tables had a schema)
 - [[A fixed data interface for runs versioned shapes, one read layer…|A fixed data interface for runs: versioned shapes, one read layer…]]
 - [[Proposal the wild layer, one general system for ecosystems and…|Proposal: the wild layer, one general system for ecosystems and…]]
 - [[Proposal a world as a built artefact what a world is, how it is…|Proposal: a world as a built artefact: what a world is, how it is…]]
-- [[Proposal the world format's schema, written before anything else…|Proposal: the world format's schema, written before anything else…]]
+- [[Proposal the world format and its schema|Proposal: the world format and its schema]]
 - [[The world record's shape and its version|The world record's shape and its version]]
 - [[01 The world format the built world on disk, field by field|01: The world format: the built world on disk, field by field]]
 - [[06 The ecology stage at day 0, and the engine's side load as a…|06: The ecology stage at day 0, and the engine's side: load as a…]]
 - [[03 (Opus) failures that trace, or may trace, to how a world is…|03 (Opus): failures that trace, or may trace, to how a world is…]]
+- [[world_schema.md as it stood before the rewrite of 9 Dec (drafts 1 to…|world_schema.md as it stood before the rewrite of 9 Dec (drafts 1 to…]]
 - [[Independent review of proposalsworld_schema.md (the world format's…|Independent review of `proposals/world_schema.md` (the world format's…]]
 - [[Second review of the world format's schema §6, the target shape|Second review of the world format's schema: §6, the target shape]]
 - *and 2 index or audit notes*

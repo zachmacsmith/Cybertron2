@@ -24,8 +24,8 @@ updated: "2026-12-08"
 ## Mentioned by
 - [[The satellites builders, analyses, players and readers outside the…|The satellites: builders, analyses, players and readers outside the…]]
 - [[Proposal sites as data, land shaped by pinned places, and one pin…|Proposal: sites as data, land shaped by pinned places, and one pin…]]
-- [[Proposal the world format's schema, written before anything else…|Proposal: the world format's schema, written before anything else…]]
 - [[07 The build plan (short)|07: The build plan (short)]]
 - [[08 Independent design critique of the generator redesign package…|08: Independent design critique of the generator redesign package…]]
 - [[09 The integrator's answer to the critique (08)|09: The integrator's answer to the critique (08)]]
+- [[world_schema.md as it stood before the rewrite of 9 Dec (drafts 1 to…|world_schema.md as it stood before the rewrite of 9 Dec (drafts 1 to…]]
 - [[Independent review of proposalsworld_schema.md (the world format's…|Independent review of `proposals/world_schema.md` (the world format's…]]

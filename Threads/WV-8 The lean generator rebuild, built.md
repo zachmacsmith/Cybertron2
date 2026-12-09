@@ -9,7 +9,7 @@ updated: "2026-12-09"
 
 *active · c2viz · touched 9 Dec (today)*
 
-> **Next:** Schema first ([[DV-17 Schema first|DV-17]]). world_schema.md §6 revised after Fable's second review (fable_review_2.md). Waiting on Zach for [[QV-25 The world format|QV-25]] (target shape, and the gate change to [[DV-13 The society is made in two stages|DV-13]]), [[QV-24 The world format schema, revised after review|QV-24]], [[OV-27 Fix two faults found in the second schema review|OV-27]] (two faults). Then measure rows-only bars on five worlds, agree sections with arch and 37.4, build §6.7 step 3 with no engine code.
+> **Next:** Schema first ([[DV-17 Schema first|DV-17]]). proposals/world_schema.md rewritten as one design (drafts in 02zzzq_pipeline/world_schema/drafts_to_9dec.md); shown to Zach. Waiting on [[QV-25 The world format|QV-25]], [[QV-27 Whether the world format groups each person|QV-27]], [[OV-25 Split PR 25 before any merge|OV-25]], [[OV-27 Fix two faults found in the second schema review|OV-27]]; then the bars measured on five worlds, the records agreed with arch and 37.4, and c2viz builds §9 step 3 with no engine code.
 
 ## What it is
 The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): determinism, the built world as a directory with its creation record and attempts log, the validated statement, then forward stages
@@ -109,4 +109,4 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - [[OV-18 Write the stage layers as JSON, as planned, not YAML|Write the stage layers as JSON, as planned, not YAML (OV-18)]]
 - [[OV-19 Propose to 37.4 and arch|Propose to 37.4 and arch (OV-19)]]
 - [[OV-20 Evaluate the two people builds|Evaluate the two people builds (OV-20)]]
-- … and 11 more
+- … and 12 more

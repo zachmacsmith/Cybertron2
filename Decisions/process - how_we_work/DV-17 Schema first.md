@@ -25,6 +25,7 @@ conversation (9 Dec: "Yes shcema first is the rule.")
 - [[QV-23 Whether Zach's expectation becomes a rule|Whether Zach's expectation becomes a rule (QV-23)]]
 - [[WV-8 The lean generator rebuild, built|The lean generator rebuild, built (WV-8)]]
 - [[OV-25 Split PR 25 before any merge|Split PR #25 before any merge (OV-25)]]
-- [[Proposal the world format's schema, written before anything else…|Proposal: the world format's schema, written before anything else…]]
+- [[Proposal the world format and its schema|Proposal: the world format and its schema]]
 - [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
+- [[world_schema.md as it stood before the rewrite of 9 Dec (drafts 1 to…|world_schema.md as it stood before the rewrite of 9 Dec (drafts 1 to…]]
 - [[Independent review of proposalsworld_schema.md (the world format's…|Independent review of `proposals/world_schema.md` (the world format's…]]

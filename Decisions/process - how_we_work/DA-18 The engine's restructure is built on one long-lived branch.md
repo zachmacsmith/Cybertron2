@@ -23,6 +23,7 @@ conversation (9 Dec: "please dig into it and actually restrucutre now ... Maybe 
 ## Mentioned by
 - [[QV-25 The world format|The world format (QV-25)]]
 - [[WA-11 Building wave 1 of the overhaul's build plan|Building wave 1 of the overhaul's build plan (WA-11)]]
-- [[Proposal the world format's schema, written before anything else…|Proposal: the world format's schema, written before anything else…]]
+- [[Proposal the world format and its schema|Proposal: the world format and its schema]]
 - [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
+- [[world_schema.md as it stood before the rewrite of 9 Dec (drafts 1 to…|world_schema.md as it stood before the rewrite of 9 Dec (drafts 1 to…]]
 - [[Second review of the world format's schema §6, the target shape|Second review of the world format's schema: §6, the target shape]]

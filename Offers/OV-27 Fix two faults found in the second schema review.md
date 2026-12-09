@@ -23,4 +23,5 @@ updated: "2026-12-09"
 
 ## Mentioned by
 - [[WV-8 The lean generator rebuild, built|The lean generator rebuild, built (WV-8)]]
-- [[Proposal the world format's schema, written before anything else…|Proposal: the world format's schema, written before anything else…]]
+- [[Proposal the world format and its schema|Proposal: the world format and its schema]]
+- [[world_schema.md as it stood before the rewrite of 9 Dec (drafts 1 to…|world_schema.md as it stood before the rewrite of 9 Dec (drafts 1 to…]]
