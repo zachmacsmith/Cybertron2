@@ -113,3 +113,15 @@ def test_the_ground_shows_it_the_next_day_and_not_after():
     assert any("blood" in t for t in texts)
     w.s["day"] = w.d + 1
     assert not _facts(w)
+
+
+def test_herding_a_field_whose_beasts_are_all_watched_today_says_so():
+    """The readiness of herding (farm.ready) when every herd on the parcel is watched today and within what one can mind: a
+    sentence, not an error (it named herd_capacity after that moved to herding's husbandry)."""
+    from cybertron2.engine.features.farming import farm as FM
+    w = World(load_spec(SPEC))
+    w.s["today"] = DY.blank_today()
+    assert V.do(Here(w, "Margery"), Mind(w, "Margery"), {"do": "work", "what": "herd", "at": "the Common"}).startswith("You watched")
+    here = Here(w, "Ivo")
+    pid = here.parcel("the Common")
+    assert FM.ready(here, "herd", pid).startswith("the beasts there are watched today")
