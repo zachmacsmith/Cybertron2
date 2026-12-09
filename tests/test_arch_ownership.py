@@ -36,7 +36,7 @@ READS = {  # per record kind: places that reach it from outside its owner
     "acts": 1,
     "agreements": 7,
     "books": 11,
-    "buildings": 354,
+    "buildings": 318,
     "claims": 6,
     "containers": 192,
     "events": 9,
@@ -88,6 +88,9 @@ READS = {  # per record kind: places that reach it from outside its owner
 # parcels' owner (four files), where they wrote through set_res, set and the store.
 # buildings writes 1 -> 4, parcels 4 -> 1 (9 Dec): raise makes a building on a parcel (world.p_raise, through world._new_building,
 # not yet a leaf), so the measure counts its three applications in verbs.py under buildings, where it counted them under parcels.
+# building's names 44 -> 46, reads 319 -> 283 (9 Dec, DA-24 item 4, rule E.2): a building's name and its store read through two
+# named queries (building's name_of, store_of) in verbs, prompt, perceive and process, where 36 sites read the record; the
+# buildings reads outside their owner 354 -> 318 with them.
 # buildings reads 353 -> 354 (9 Dec): a camp falling in, moved from night.py to building/night.py, reads the buildings through
 # w.s, which the measure follows, where night.py's part read them through n.w.s, which it does not: the same read, now seen.
 # slot kinds 44 -> 42, the core's reads of the packages 46 -> 44, imports inside functions 414 -> 412 (9 Dec, QA-67): a renewal
@@ -212,7 +215,7 @@ OTHER = {"largest import cycle": 47, "imports inside functions": 308, "wild impo
 FEATURES = {
     "herding": {"core": 10, "features": 4, "outside": 0, "names": 37, "past interface": 0, "reads": 16},
     "farming": {"core": 14, "features": 6, "outside": 6, "names": 42, "past interface": 0, "reads": 0},   # herding's husbandry and signs (item 2); names 45 -> 46: the seed step out of world (seed_soil, seed_field for normalise_crop), seed_soil goes with the state move
-    "building": {"core": 12, "features": 3, "outside": 3, "names": 44, "past interface": 0, "reads": 319},
+    "building": {"core": 12, "features": 3, "outside": 3, "names": 46, "past interface": 0, "reads": 283},
     "wild": {"core": 1, "features": 0, "outside": 3, "names": 21, "past interface": 0, "reads": 0},
     "woods": {"core": 0, "features": 0, "outside": 2, "names": 4, "past interface": 2, "reads": 0},
     "life": {"core": 10, "features": 1, "outside": 3, "names": 23, "past interface": 14, "reads": 0},
