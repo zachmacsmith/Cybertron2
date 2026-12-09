@@ -7,7 +7,7 @@ updated: "2026-12-08"
 
 # The lean generator rebuild, built (WV-8)
 
-*active · c2viz · touched 8 Dec (today)*
+*active · c2viz · touched 8 Dec (1 day ago)*
 
 > **Next:** Building [[DV-13 The society is made in two stages|DV-13]] (stages holdings and work; knowledge of work written in the work stage, the load's additions included) on PR #25's branch. Elder rules ([[QV-16 Whether knowledge|QV-16]]) not decided. PR #25 waits on Zach's look ([[DA-12 The overhaul's code reaches main one step at a time|DA-12]]). Then A5.
 

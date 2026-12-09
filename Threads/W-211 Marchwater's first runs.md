@@ -7,7 +7,7 @@ updated: "2026-12-08"
 
 # Marchwater's first runs (W-211)
 
-*queued · bench · touched 28 Nov (10 days ago)*
+*queued · bench · touched 28 Nov (11 days ago)*
 
 > **Next:** Stopped on the 5-hour usage stop (91%): arm 1 finished days 0-8, arm 2 days 0-7. Resume both to day 10 with marchwater.sh once the window resets, on Zach's word; then read the runs
 

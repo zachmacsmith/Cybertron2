@@ -7,7 +7,7 @@ updated: "2026-12-08"
 
 # Narrowdale's swapped arm (W-214)
 
-*queued · bench · touched 29 Nov (9 days ago)*
+*queued · bench · touched 29 Nov (10 days ago)*
 
 > **Next:** Stopped 29 Nov (arm 1 after day 28, arm 2 after day 27) and published to Hugging Face the same day ([[D5-27 Every run played by models is published to the Hugging Face dataset…|D5-27]]); read at the stop; continue only on Zach's word
 

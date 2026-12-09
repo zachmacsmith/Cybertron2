@@ -7,7 +7,7 @@ updated: "2026-12-08"
 
 # Reacting within the day (WA-3)
 
-*active · arch · touched 8 Dec (today)*
+*active · arch · touched 8 Dec (1 day ago)*
 
 > **Next:** proposal written (proposals/within_day_wakes.md, discussion, from target.md §23, §23b); Zach: [[QA-22 Whether reacting within the day goes into the target as the third use…|QA-22]], [[QA-23 Whether reacting within the day is designed as the fuse registry made…|QA-23]]; waits on the timeline ([[WA-2 Time within a day as a spine seam|WA-2]]); the dry run counting would-be wakes before any model wake
 

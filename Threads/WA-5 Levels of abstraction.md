@@ -7,7 +7,7 @@ updated: "2026-12-08"
 
 # Levels of abstraction (WA-5)
 
-*queued · arch · touched 8 Dec (today)*
+*queued · arch · touched 8 Dec (1 day ago)*
 
 > **Next:** its own proposal file, moved from target.md at the target's rewrite ([[W-112 Priority thread b|W-112]]'s next step); its asks wait on Zach
 

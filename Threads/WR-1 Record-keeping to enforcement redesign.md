@@ -7,7 +7,7 @@ updated: "2026-12-08"
 
 # Record-keeping to enforcement redesign (WR-1)
 
-*active · critic · touched 8 Dec (today)*
+*active · critic · touched 8 Dec (1 day ago)*
 
 > **Next:** Zach to review enforcement_redesign.md and its four open questions ([[QR-1 Whether to adopt the unified three-layer enforcement architecture|QR-1]] to [[QR-4 Whether to convert hygiene.py into a diff-only CI ratchet|QR-4]]); arch ([[WA-6 Checks and CI for the overhaul|WA-6]]) and c2viz ([[WV-5 An audit for over-fitting|WV-5]]) to parent their process threads under [[WR-1 Record-keeping to enforcement redesign|WR-1]] when merging; a builder session implements PRs 1 to 4 once approved
 

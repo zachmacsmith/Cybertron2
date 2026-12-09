@@ -7,7 +7,7 @@ updated: "2026-12-08"
 
 # Report-only CI for code (WB-1)
 
-*active · builder · touched 8 Dec (today)*
+*active · builder · touched 8 Dec (1 day ago)*
 
 > **Next:** watch the first nightly run on main (03:17 UTC); then, after a few code pull requests through the report-only CI, ask Zach about protecting main with required checks and auto-merge on green
 

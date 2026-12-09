@@ -7,7 +7,7 @@ updated: "2026-12-06"
 
 # Goal probe, round 3 (W-31)
 
-*done, by agent (provisional) · 37.4 · touched 12 Nov (26 days ago)*
+*done, by agent (provisional) · 37.4 · touched 12 Nov (27 days ago)*
 
 > **Next:** Zach on n = 3, and a memory wording that names the same 25 salt (to separate grading from the amount asked)
 

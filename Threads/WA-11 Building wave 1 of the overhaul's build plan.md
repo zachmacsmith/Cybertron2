@@ -7,7 +7,7 @@ updated: "2026-12-08"
 
 # Building wave 1 of the overhaul's build plan (WA-11)
 
-*queued · arch · touched 8 Dec (today)*
+*queued · arch · touched 8 Dec (1 day ago)*
 
 > **Next:** 1.1 merged (PR 88); 1.2 merged in part (PR 92; the night's parts wait on [[QA-58 How the night's parts go onto the scheduler|QA-58]]); 1.3 merged (PR 93); 1.4 first part merged (PR 99: single-feature tables in cybertron2/engine/rows/); next in 1.4: the buildings' tables (WORK_HOURS writes into ROOMS, FITTINGS, MONUMENTS, BLUEPRINTS at import) and the spoilage tables (write into ITEMS); ITEMS and TECHNIQUES wait on [[QA-59 Whether the item and craft tables' row order becomes explicit before…|QA-59]]; manifests on [[QA-5 Whether every feature declares a manifest|QA-5]]
 

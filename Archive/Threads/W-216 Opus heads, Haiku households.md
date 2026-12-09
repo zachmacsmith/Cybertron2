@@ -7,7 +7,7 @@ updated: "2026-12-08"
 
 # Opus heads, Haiku households (W-216)
 
-*done · bench · touched 29 Nov (9 days ago)*
+*done · bench · touched 29 Nov (10 days ago)*
 
 > **Next:** Both reached their targets (Fallowmere day 60, the Scattering day 50), published at once; read against the 5.5 arms in docs/review/39_monoculture/heads_reading.md. The food gain is mostly the plough fix ([[D5-24 A plough or hoe breaks a field's unbroken ground first|D5-24]]); a clean comparison needs current-engine controls ([[O-220 Run all-Haiku 5.5 controls of Fallowmere|O-220]])
 

@@ -7,7 +7,7 @@ updated: "2026-12-08"
 
 # The overhaul's build plan (WA-7)
 
-*active · arch · touched 8 Dec (today)*
+*active · arch · touched 8 Dec (1 day ago)*
 
 > **Next:** Zach answered 8 Dec ([[DA-15 Shelter is a need in the needs table|DA-15]] shelter, [[DA-16 Time within the day runs on a more general scheduler with clear…|DA-16]] scheduler, [[DA-17 Society is separate from physics|DA-17]] society; [[QA-51 Who builds the missing safety net for acts, before any act code moves|QA-51]] arch builds wave 0; [[OA-11 Start wave 1 of the overhaul's order|OA-11]] wave 1 starts; [[QA-52 Who writes the time-within-a-day spec the timeline waits on, named as…|QA-52]] arch writes the time spec; [[OA-13 Undo the comparison's carries that are outdated|OA-13]] outdated carries removed). Now: build wave 0 (act tour, checkpoint property test) and wave 1 beside it, starting with 1.1 per-world context. Open: heat ([[QA-48 What a person's unmet heat does once heat is a need of its own|QA-48]])
 

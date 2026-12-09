@@ -7,7 +7,7 @@ updated: "2026-12-08"
 
 # Behaviour fixes for leftovers 13 to 18 (WA-9)
 
-*active · arch · touched 8 Dec (today)*
+*active · arch · touched 8 Dec (1 day ago)*
 
 > **Next:** Read each, fix on one branch, state how play and prompts change, PR, merge on green ([[DA-12 The overhaul's code reaches main one step at a time|DA-12]])
 

@@ -7,7 +7,7 @@ updated: "2026-12-06"
 
 # Worlds for the peoples benchmark (W-34)
 
-*waiting · 37.4 · touched 6 Dec (2 days ago)*
+*waiting · 37.4 · touched 6 Dec (3 days ago)*
 
 > **Next:** Zach: the peoples benchmark's design before any run ([[Q-42 The peoples benchmark's design before any run|Q-42]]) and the fixes before a second run ([[Q-43 Fixes before a second peoples run|Q-43]]); both wait behind the stable engine ([[W-111 Priority thread a|W-111]]). [[W-34b Worlds for the population benchmark, the peoples variant|W-34b]] folded in
 

@@ -7,7 +7,7 @@ updated: "2026-12-08"
 
 # Checks and CI for the overhaul (WA-6)
 
-*benched · arch · touched 8 Dec (today)*
+*benched · arch · touched 8 Dec (1 day ago)*
 
 > **Next:** its own proposal file, moved from target.md at the target's rewrite ([[W-112 Priority thread b|W-112]]'s next step); its asks wait on Zach
 
