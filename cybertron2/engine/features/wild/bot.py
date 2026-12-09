@@ -18,6 +18,7 @@ from cybertron2.engine.features.wild.kinds import TRAITS
 from cybertron2.engine.features.wild import riverside as WRS
 from cybertron2.engine.features.wild import mills as WMI
 from cybertron2.engine import things as TH
+from cybertron2.engine.features.wild import foraging as WFO
 
 WATER_WORKS_UNITS = WATER_WORKS["weir"]["units"]                     # a gap shut (2 units) or opened (1)
 
@@ -46,7 +47,7 @@ def _forage_plan(day, units) -> list:
     base = float((t.get("yield") or {}).get("base", 1.2))
     stands = {}
     for pid in day.parcels((t.get("at") or {}).get("covers") or []):
-        if not WL.in_season(day.here, pid):
+        if not WFO.in_season(day.here, pid):
             continue
         res = day.w.s["parcels"][pid]["res"]
         kinds = {k: r for k, r in sorted(res.items()) if (RESOURCES.get(k) or {}).get("plant") and k in PL.PLANTS}

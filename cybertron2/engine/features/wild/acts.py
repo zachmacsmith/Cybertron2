@@ -9,6 +9,7 @@ from cybertron2.engine.features.wild import carrion as WCA
 from cybertron2.engine.features.wild import notices as WNO
 from cybertron2.engine.features.wild import willow as WI
 from cybertron2.engine.features.wild import riverside as WRS
+from cybertron2.engine.features.wild import foraging as WFO
 
 
 def take(w) -> None:
@@ -48,7 +49,7 @@ def pest(w) -> None:
 
 def forage(w) -> None:
     """Wild plants in season (D2-200, D2-201)."""
-    w.got, w.word = WL.forage(w.here, w.mind, w.tech, w.key, w.place_name, w.out, w.m * w.tm, w.y, w.a)
+    w.got, w.word = WFO.forage(w.here, w.mind, w.tech, w.key, w.place_name, w.out, w.m * w.tm, w.y, w.a)
     w.gives, w.success = None, True
 
 
@@ -132,6 +133,6 @@ def ready(here, tech, t, key, p, d):
                 f"{p['name']} is frozen at its edges: there is no open water to fish from the bank")
     if t.get("run") and here.wild.run_here(key) and here.wild.pinch(key) > 0:
         return ""
-    if d == "wild plants" and not WL.in_season(here, key):
+    if d == "wild plants" and not WFO.in_season(here, key):
         return f"there is nothing in season to gather at {p['name']}"
     return None
