@@ -61,3 +61,26 @@ test); the road move registered the herd fuse kinds only on the first night on a
 
 Left for item 1: typed fields (rule C, in hand: FIELDS in state.py, checked at load); the demonstration change (rule E.4);
 herding's tests stay in tests/ for now (they share modules with farming and roads).
+
+## Item 2: farming and herding uncoupled through the parcel (in hand)
+
+The smallest form (DA-24): a physical quantity at the parcel, written by one feature through a named operation of the parcels'
+owner, with a unit, read by the other without importing it.
+
+| quantity | unit | written by | read by | was |
+|---|---|---|---|---|
+| dung where beasts stand (`res["dung"]`) | dung | herding's feed, `PA.dunged` | the gathering technique draws it like any stock; manuring spends the gathered dung | already a parcel stock: nothing to change |
+| head that grazed it tonight (`par["grazed"] = {day, head}`) | head | herding's feed, `PA.grazed` | farming's `grazed_stubble`, after the herds feed | herding wrote farming's soil itself (`soil_now`), once per herd |
+| fences (`fence_need`, `fence_word`) | parcel's fence | the parcels' owner (moved from farm.py) | both | herding imported farming for them |
+
+Behaviour change stated first (QA-79): the stubble gain is once a night per grazed field, not once per herd. Measured: w0b and
+runs differ only by the new field; in w4 each village field has two herds, so its soil after 4 days is 1.0124 and 1.0238 where it
+was 1.0238 and 1.0439.
+
+Left as imports, and why (they do not fit a quantity at the parcel):
+- trampling and the stray's reach (herds.py): herding reaps a crop and marks it trampled; the crop is farming's record, and the
+  amount eaten depends on what stands. A quantity would need farming to answer "what stands" before herding writes, a two-way
+  exchange inside one night step.
+- the trampled sign (herding/signs.py): reads farming's crop for its kind and what was trampled.
+- the plough team (farm.py): farming asks which oxen it may use (`own_or_free`, `ROLE_WORD`) and reads herd records.
+- the readiness dispatch: farming's `ready` hands herd acts to herding's `not_ready`.
