@@ -38,3 +38,17 @@ def test_a_monument_record_names_a_monument_row_and_is_found_by_its_kind():
         assert kind in MONUMENTS
     assert set(PKG.keyed("monuments", "weir")) == {"site", "upgrade", "repair", "sound", "broke_signs"}
     assert PKG.keyed("monuments", None) == {} and PKG.keyed("monuments", "no such kind") == {}
+
+
+def test_a_hook_point_is_declared_and_its_callables_come_in_load_order():
+    assert [f.__name__ for f in PKG.hook("work.lead")] == ["lead"]
+    with pytest.raises(KeyError):
+        PKG.hook("work.no_such_point")
+
+
+def test_a_hook_point_that_does_not_take_its_declared_arguments_is_refused(monkeypatch):
+    monkeypatch.setitem(PKG._REFS, "fake:meet", lambda here: None)
+    monkeypatch.setattr(PKG, "_paths", lambda name, point: ["fake:meet"] if (name, point) == ("work", "meet") else [])
+    monkeypatch.setattr(PKG, "RECORDS", {})
+    with pytest.raises(TypeError, match="work.meet"):
+        PKG.check()

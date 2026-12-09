@@ -92,7 +92,9 @@ READS = {  # per record kind: places that reach it from outside its owner
 # rule is one record (rule, context, after), read once by renewal.py, so night.py reads none; world.py imports the packages once.
 # slot kinds 42 -> 38 (9 Dec, QA-67): a monument kind is one record (site, upgrade, repair, sound, broke_signs), found by the
 # building's monument (packages.keyed), where five slots each asked every package; the core's five read sites stay five.
-OTHER = {"largest import cycle": 39, "imports inside functions": 412, "wild imports into the engine": 146, "engine modules wild imports": 28, "wild slot kinds": 38,
+# slot kinds 38 -> 33 (9 Dec, QA-67): the work hook, six points (lead, check, meet, extra, notices, ready) with their arguments
+# declared, in place of six slots; the core's seven read sites stay seven.
+OTHER = {"largest import cycle": 39, "imports inside functions": 412, "wild imports into the engine": 146, "engine modules wild imports": 28, "wild slot kinds": 33,
          "core reads of the packages": 44}
 
 

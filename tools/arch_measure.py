@@ -424,7 +424,7 @@ def package_imports(folder="wild") -> tuple:
 
 
 def package_reads() -> int:
-    """The core's read sites of the packages (QA-67): calls of packages.slot, calls, records or keyed outside packages.py, so a slot
+    """The core's read sites of the packages (QA-67): calls of packages.slot, calls, records, keyed or hook outside packages.py, so a slot
     nested in a mapping is not counted lower than the places that read it."""
     n = 0
     for p in sorted((ROOT / "cybertron2").rglob("*.py")):
@@ -435,7 +435,7 @@ def package_reads() -> int:
         names = {a.asname or a.name for x in ast.walk(tree) if isinstance(x, ast.ImportFrom) and x.module == "cybertron2.engine"
                  for a in x.names if a.name == "packages"}
         n += sum(1 for x in ast.walk(tree) if isinstance(x, ast.Call) and isinstance(x.func, ast.Attribute)
-                 and isinstance(x.func.value, ast.Name) and x.func.value.id in names and x.func.attr in ("slot", "calls", "records", "keyed"))
+                 and isinstance(x.func.value, ast.Name) and x.func.value.id in names and x.func.attr in ("slot", "calls", "records", "keyed", "hook"))
     return n
 
 
