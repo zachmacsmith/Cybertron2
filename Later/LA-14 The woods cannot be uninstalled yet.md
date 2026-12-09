@@ -19,6 +19,7 @@ Milestone 7 moved the woods' code (cybertron2/woods/), not its data. With the wo
 
 
 ## Mentioned by
+- [[QA-69 Whether to carry on making the woods removable|Whether to carry on making the woods removable (QA-69)]]
 - [[WA-12 Overnight run of 9 to 10 Dec on the restructure|Overnight run of 9 to 10 Dec on the restructure (WA-12)]]
 - [[WA-19 Overnight milestone 7|Overnight milestone 7 (WA-19)]]
 - [[WA-20 Overnight milestone 8|Overnight milestone 8 (WA-20)]]

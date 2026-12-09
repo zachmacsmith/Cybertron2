@@ -27,6 +27,7 @@ conversation ("bespoke single actions should in general usually instead be using
 - [[W-4 wild_behaviour.md v3|wild_behaviour.md v3 (W-4)]]
 - [[Methods and encounters people answer the wild by general methods…|Methods and encounters: people answer the wild by general methods…]]
 - [[Time within a day a timeline as a spine seam|Time within a day: a timeline as a spine seam]]
+- [[The wild split into packages by what calls what|The wild split into packages by what calls what]]
 - [[Wildlife|Wildlife]]
 - [[02zzp what was started and left, 22 Oct to 19 Nov, and how to notice…|02zzp: what was started and left, 22 Oct to 19 Nov, and how to notice…]]
 - [[By-products, multistage chains, substitutes, and how the ladders meet…|By-products, multistage chains, substitutes, and how the ladders meet…]]

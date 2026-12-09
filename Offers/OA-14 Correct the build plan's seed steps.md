@@ -25,5 +25,6 @@ updated: "2026-12-09"
 - [[QA-68 Which feature is the second package, and how much of it moves|Which feature is the second package, and how much of it moves (QA-68)]]
 - [[LA-14 The woods cannot be uninstalled yet|The woods cannot be uninstalled yet (LA-14)]]
 - [[OV-24 A5 (the engine reads the built world), schema first|A5 (the engine reads the built world), schema first (OV-24)]]
+- [[The wild split into packages by what calls what|The wild split into packages by what calls what]]
 - [[world_schema.md as it stood before the rewrite of 9 Dec (drafts 1 to…|world_schema.md as it stood before the rewrite of 9 Dec (drafts 1 to…]]
 - [[Independent review of proposalsworld_schema.md (the world format's…|Independent review of `proposals/world_schema.md` (the world format's…]]

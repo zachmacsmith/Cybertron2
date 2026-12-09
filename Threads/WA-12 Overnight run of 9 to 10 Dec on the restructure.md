@@ -28,6 +28,8 @@ Zach's instruction: docs/review/41_architecture/overnight_9dec.md
 - under it: [[LA-12 The fence is one feature spread over three modules, and several…|The fence is one feature spread over three modules, and several… (LA-12)]] (open)
 - under it: [[LA-13 Events several core owners answer|Events several core owners answer (LA-13)]] (open)
 - under it: [[LA-14 The woods cannot be uninstalled yet|The woods cannot be uninstalled yet (LA-14)]] (open)
+- under it: [[OA-16 Write the wild's split as a proposal|Write the wild's split as a proposal (OA-16)]] (done)
+- under it: [[QA-69 Whether to carry on making the woods removable|Whether to carry on making the woods removable (QA-69)]] (closed)
 - under it: [[WA-13 Overnight milestone 1|Overnight milestone 1 (WA-13)]] (done)
 - under it: [[WA-14 Overnight milestone 2|Overnight milestone 2 (WA-14)]] (done)
 - under it: [[WA-15 Overnight milestone 3|Overnight milestone 3 (WA-15)]] (done)
@@ -39,6 +41,7 @@ Zach's instruction: docs/review/41_architecture/overnight_9dec.md
 
 
 ## Mentioned by
+- [[QA-69 Whether to carry on making the woods removable|Whether to carry on making the woods removable (QA-69)]]
 - [[WA-13 Overnight milestone 1|Overnight milestone 1 (WA-13)]]
 - [[WA-14 Overnight milestone 2|Overnight milestone 2 (WA-14)]]
 - [[WA-15 Overnight milestone 3|Overnight milestone 3 (WA-15)]]
@@ -55,3 +58,4 @@ Zach's instruction: docs/review/41_architecture/overnight_9dec.md
 - [[LA-12 The fence is one feature spread over three modules, and several…|The fence is one feature spread over three modules, and several… (LA-12)]]
 - [[LA-13 Events several core owners answer|Events several core owners answer (LA-13)]]
 - [[LA-14 The woods cannot be uninstalled yet|The woods cannot be uninstalled yet (LA-14)]]
+- [[OA-16 Write the wild's split as a proposal|Write the wild's split as a proposal (OA-16)]]
