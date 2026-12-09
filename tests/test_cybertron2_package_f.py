@@ -4,7 +4,7 @@ import copy
 
 from cybertron2.engine import day as DY
 
-from cybertron2.engine import capacity as CP, forests as FO, night as N
+from cybertron2.engine import capacity as CP, forests as FO, fuel as FL, night as N
 from cybertron2.engine import verbs as V
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.owners import herds as HO
@@ -72,18 +72,18 @@ def test_a_hearth_burns_heat_by_the_order():
     cid = w.s["buildings"]["reed_house"]["stock"]
     h = w.p["heat"]                                                            # a bundle a night, three on a cold one (D2-290, W-97)
     w.s["containers"][cid]["goods"] = {"firewood": 10.0, "timber": 5.0}
-    assert FO.burn(w, "millbrook", [cid], h["normal"]) and abs(w.goods(cid)["firewood"] - 9.0) < 1e-6    # a normal night: 1 firewood
+    assert FL.burn(w, "millbrook", [cid], h["normal"]) and abs(w.goods(cid)["firewood"] - 9.0) < 1e-6    # a normal night: 1 firewood
     w.s["containers"][cid]["goods"] = {"timber": 5.0}
-    assert FO.burn(w, "millbrook", [cid], h["cold"]) and abs(w.goods(cid)["timber"] - 3.8) < 1e-6        # a cold one: 1.2 timber
+    assert FL.burn(w, "millbrook", [cid], h["cold"]) and abs(w.goods(cid)["timber"] - 3.8) < 1e-6        # a cold one: 1.2 timber
     w.s["containers"][cid]["goods"] = {"firewood": 3.0}
-    assert FO.burn(w, "millbrook", [cid], h["cold"]) and w.goods(cid)["firewood"] < 1e-6                   # or 3 firewood
+    assert FL.burn(w, "millbrook", [cid], h["cold"]) and w.goods(cid)["firewood"] < 1e-6                   # or 3 firewood
 
 
 def test_charcoal_gives_two_heat():
     w = world()
     cid = w.s["buildings"]["reed_house"]["stock"]
     w.s["containers"][cid]["goods"] = {"charcoal": 1.0}
-    assert FO.burn(w, "millbrook", [cid], 1.5) and abs(w.goods(cid)["charcoal"] - 0.25) < 1e-6             # a 20 kg sack (W-97)
+    assert FL.burn(w, "millbrook", [cid], 1.5) and abs(w.goods(cid)["charcoal"] - 0.25) < 1e-6             # a 20 kg sack (W-97)
 
 
 def test_travellers_sleeping_out_share_a_fire_of_two_timber_five_need_two():
