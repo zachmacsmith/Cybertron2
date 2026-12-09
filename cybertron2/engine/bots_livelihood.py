@@ -41,6 +41,7 @@ from __future__ import annotations
 import math
 
 from cybertron2.engine.data import EDIBLE, TECHNIQUES
+from cybertron2.engine import life as LF
 from cybertron2.engine import process as PROC
 
 POLICIES = {}
@@ -170,8 +171,10 @@ class Day:
         return n * float(self.s["hearth_fuel_cold"] if self.season == "winter" or self.cold else self.s["hearth_fuel"])
 
     def ration(self, who) -> float:
-        st = self.w.s["people"][who]["stage"]
-        return float(self.s["ration"]) * (0.6 if st == "youth" else 1.0)
+        """What one eats a night, as the night feeds them (life.ration_factor: a youth, a child, an infant, a pregnancy), on the
+        bot's own ration."""
+        mult, extra = LF.ration_factor(self.w, who)
+        return float(self.s["ration"]) * mult + extra
 
 
 class Plan:
