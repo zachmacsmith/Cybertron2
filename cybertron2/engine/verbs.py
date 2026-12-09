@@ -1324,11 +1324,11 @@ def _monument(here, mind, a, party, pid, what):
     d = MONUMENTS[what]
     par = here.parcels()[pid]
     site = None
-    if d.get("site"):                                                         # a monument's own site (`sites`): a weir across a river
-        fn = dict(PKG.slot("sites")).get(d["site"])
+    if d.get("site"):                                                         # a monument's own site (`monuments`): a weir across a river
+        fn = PKG.keyed("monuments", what).get("site")
         if fn is None:
             raise Refused(f"{d['label'][2:]} cannot be built here")
-        site = PKG.ref(fn)(here, mind, a, pid, d)
+        site = fn(here, mind, a, pid, d)
     elif par["cover"] == "water":
         raise Refused("a monument cannot stand in water")
     how, mods = _how(here, mind, a)
@@ -1431,10 +1431,10 @@ def _upgrade(here, mind, a, party):
         here.do(BD.works, bid, {"kind": "tier", "to": how, "units_left": cost["units"], "tech": tech, "by": here.name})
         here.record("build", "upgrade", party)
         return _works_progress(here, mind, bid, started=True)
-    for f in PKG.calls("upgrades"):                                           # a package's own upgrade: a weir's section in timber
-        said = f(here, mind, a, party, b, to)
-        if said is not None:
-            return said
+    up = PKG.keyed("monuments", b.get("monument")).get("upgrade")            # a monument's own upgrade: a weir's section in timber
+    said = up(here, mind, a, party, b, to) if up else None
+    if said is not None:
+        return said
     if b.get("monument"):
         raise Refused(f"{b['name']} is a monument: raise its tier (\"how\") instead")
     order = SPACE["order"]
@@ -2649,10 +2649,9 @@ def _repair(here, bid, m) -> str:
     least 2), then its work, two units an action, until it is mended a step. In levels (brief 4 §3) a step is a level, and cheap:
     wattle earth and work, timber or stone one of its stuff, for every `mend_per` spaces of floor."""
     b = here.buildings()[bid]
-    for f in PKG.calls("repairs"):                                            # a package's own mending: a weir's, a section at a time
-        said = f(here, bid, m)
-        if said is not None:
-            return said
+    fix = PKG.keyed("monuments", b.get("monument")).get("repair")           # a monument's own mending: a weir's, a section at a time
+    if fix:
+        return fix(here, bid, m)
     md = dict(b.get("mending") or {})
     if not md and b.get("level") is not None:
         W = PHYSICS["wear"]

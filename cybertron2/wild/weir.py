@@ -138,22 +138,19 @@ def river_site(here, mind, a, pid, d) -> dict:
                     **({"sections": [{"m": first, "foot": False, "level": 5}]} if first != "wattle" else {})}}
 
 
-# ---------------------------------------------------------------------- a section rebuilt in timber (the `upgrades` slot)
+# ---------------------------------------------------------------------- a section rebuilt in timber (the weir's `upgrade`)
 def upgrade(here, mind, a, party, b, to):
-    if b.get("monument") == "weir" and to == "timber":                       # a weir's wattle section rebuilt in timber (W-69)
+    if to == "timber":                                                       # a weir's wattle section rebuilt in timber (W-69)
         return part(here, mind, a, party, "upgrade")
     return None
 
 
-# ---------------------------------------------------------------------- mending (the `repairs` slot)
+# ---------------------------------------------------------------------- mending (the weir's `repair`)
 def repair(here, bid, m):
     """Mending a weir (D2-210): its worst section a level, for `mend` of that section's build (by its place and material, with its
-    footing: gear.py) in materials (at least one of each) when the mending starts, and its work, two units an action. None for a
-    building that is not a weir."""
+    footing: gear.py) in materials (at least one of each) when the mending starts, and its work, two units an action."""
     from cybertron2.engine.data import WATER_WORKS
     b = here.buildings()[bid]
-    if not WL.is_weir(b):
-        return None
     W = WATER_WORKS["weir"]
     secs = WL.sections(b)
     md = dict(b.get("mending") or {})
@@ -259,9 +256,7 @@ def building_line(here, b) -> str:
 
 
 def sound(b):
-    """A weir is sound by its sections (D2-210), none of them worn and none being mended (`sound`); None for any other building."""
-    if b.get("monument") != "weir":
-        return None
+    """A weir is sound by its sections (D2-210), none of them worn and none being mended (the weir's `sound`)."""
     return all(int(sc["level"]) >= 5 for sc in WL.sections(b)) and not b.get("mending")
 
 

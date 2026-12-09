@@ -333,7 +333,8 @@ def ready(here, tech, kind, key, a=None) -> str:
     if kind == "building" and y == "repair":
         from cybertron2.engine import packages as PKG
         b = here.buildings()[key]
-        sound = next((x for f in PKG.calls("sound") if (x := f(b)) is not None), None)   # a package's own measure (a weir's sections)
+        fn = PKG.keyed("monuments", b.get("monument")).get("sound")         # a monument's own measure (a weir's sections)
+        sound = fn(b) if fn else None
         if sound is None:
             sound = b["level"] >= 5 if b.get("level") is not None else b["condition"] >= 2
         if sound:

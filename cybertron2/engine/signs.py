@@ -1959,7 +1959,8 @@ def _aftermath(here, add) -> None:
     _road_coming(here, add)                                                    # a party on the last stretch in (signs pass)
     for bid, b in here.buildings().items():
         sub, live = [f"building:{bid}"], _dwellers(here, bid)
-        broke = next((x for f in PKG.calls("broke_signs") if (x := f(b))), (BROKE, {}))   # a package's own (`broke_signs`): a weir
+        fn = PKG.keyed("monuments", b.get("monument")).get("broke_signs")   # a monument's own signs of a break: a weir's
+        broke = fn(b) if fn else (BROKE, {})
         for field, rows, most, extra in (("fire_hit", FIRE, 3, {}), ("raided", RAID, 1, {}), ("theft", THEFT, 1, {}),
                                          ("broke", broke[0], 2, broke[1])):
             rec = b.get(field) or {}

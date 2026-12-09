@@ -575,9 +575,7 @@ WEIR_BROKE = [
 
 
 def broke(b):
-    """A weir's own signs of a break (`broke_signs`): (rows, context fields), or None for any other building."""
-    if not WL.is_weir(b):
-        return None
+    """A weir's own signs of a break (the weir's `broke_signs`): (rows, context fields)."""
     return WEIR_BROKE, {"ice": "ice" in ((b.get("broke") or {}).get("by") or [])}
 
 

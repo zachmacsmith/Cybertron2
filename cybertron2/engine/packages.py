@@ -22,22 +22,18 @@ The slots, each built when a feature first needed it (target.md §15 item 6), an
 | `facts` | refs (here, add): signs a package adds after the place's own facts | signs.facts |
 | `practised` | refs (mind) -> set: readings a package gives one (a row's `knows`) | perceive.practised |
 | `renewal` | (name, {rule, context?, after?}): a nightly renewal rule, one record (`RECORDS`) | renewal |
+| `monuments` | (monument, {site?, upgrade?, repair?, sound?, broke_signs?}): a monument kind's own parts, one record (`RECORDS`) | verbs, knowledge, signs (`keyed`) |
 | `ready` | refs (here, tech, row, parcel id, parcel, draws) -> words, '' (ready) or None: a package's readiness of a parcel | knowledge.ready |
-| `sound` | refs (building) -> bool or None: whether a building is sound by a package's own measure | knowledge.ready |
 | `fitting_rate` | refs (here, building, fittings) -> factor: a package's rate on work at a building's fittings | verbs (make) |
 | `when` | (key, ref (here, value) -> bool): a condition a sign row's `when` may name | perceive |
 | `spate` | refs (w, parcel id) -> bool: water in spate or flood on a parcel tonight | process._ground_night |
 | `rats` | refs (w, node) -> rats a km2 about a place | stores.rats_at |
 | `taught` | refs (w, teacher, learner, tech): what a package passes on with a lesson | settle |
 | `kill_readings` | refs (killer) -> (reading, expert's reading) or None: how a beast killed by it is read | signs (carcass) |
-| `broke_signs` | refs (building) -> (rows, context) or None: a building's own signs of a break | signs._aftermath |
 | `faces` | (verb, ref (argument maker) -> [faces]): faces a package adds to a core act | verbs.VERB |
 | `tends` | refs (here, mind, act) -> words: what a package's tend act does (set gear) | verbs._tend |
 | `who` | (name, ref (here) -> bool): a condition a shape may name | iface.allowed |
 | `builds` | modules with reads(what), build(here, mind, a, party, what), left(here, what, a): parts a package builds | verbs._build |
-| `sites` | (site, ref (here, mind, a, parcel, row) -> {materials, units, rec}): a monument's site, checked and costed | verbs._monument |
-| `upgrades` | refs (here, mind, a, party, building, to) -> words or None: a package's own upgrade | verbs._upgrade |
-| `repairs` | refs (here, building id, skill) -> words or None: a package's own mending | verbs._repair |
 | `sets` | modules with sets(thing), set_gap(here, mind, a), set_cost(here, a): things a package sets | verbs._set, verbs.cost |
 | `building_lines` | refs (here, building) -> words: added to a building's line as anyone sees it | prompt.building_line |
 | `goods_kinds` | (kind, ref () -> goods): goods added to a kind a book's rule may name, or a kind added | book.kind_goods |
@@ -76,22 +72,18 @@ class Package:
     facts: tuple = ()
     practised: tuple = ()
     renewal: tuple = ()
+    monuments: tuple = ()
     ready: tuple = ()
-    sound: tuple = ()
     fitting_rate: tuple = ()
     when: tuple = ()
     spate: tuple = ()
     rats: tuple = ()
     taught: tuple = ()
     kill_readings: tuple = ()
-    broke_signs: tuple = ()
     faces: tuple = ()
     tends: tuple = ()
     who: tuple = ()
     builds: tuple = ()
-    sites: tuple = ()
-    upgrades: tuple = ()
-    repairs: tuple = ()
     sets: tuple = ()
     building_lines: tuple = ()
     goods_kinds: tuple = ()
@@ -113,10 +105,16 @@ RECORDS = {
     "renewal": {"rule": (3, True),                     # (params, res, context) -> S
                 "context": (3, False),                 # (w, parcel id, season) -> fields for the rule's context
                 "after": (6, False)},                  # (w, parcel, parcel id, key, res, fields): after the rule's night
+    "monuments": {"site": (5, False),                  # (here, mind, a, parcel id, row) -> {materials, units, rec}: its site, checked
+                  "upgrade": (6, False),               # (here, mind, a, party, building, to) -> words or None: its own upgrade
+                  "repair": (3, False),                # (here, building id, skill) -> words: its own mending
+                  "sound": (1, False),                 # (building) -> bool: sound by its own measure
+                  "broke_signs": (1, False)},          # (building) -> (rows, context fields): its own signs of a break
 }
 
 _LOADED: tuple | None = None
 _REFS: dict = {}
+_KEYED: dict = {}
 
 
 def packages() -> tuple:
@@ -181,3 +179,10 @@ def calls(name: str) -> list:
 def records(name: str) -> list:
     """A keyed slot's records, each part resolved: [(key, {part: object})]."""
     return [(k, {part: ref(path) for part, path in rec.items()}) for k, rec in slot(name)]
+
+
+def keyed(name: str, key) -> dict:
+    """One record of a keyed slot, its parts resolved; {} when no package gives that key (the core's own)."""
+    if name not in _KEYED:
+        _KEYED[name] = dict(records(name))
+    return _KEYED[name].get(key) or {}
