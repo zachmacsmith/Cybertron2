@@ -26,7 +26,7 @@ A manifest fills three kinds of slot (QA-67):
 | `when` | (key, ref (here, value) -> bool): a condition a sign row's `when` may name | perceive |
 | `faces` | (verb, ref (argument maker) -> [faces]): faces a package adds to a core act | verbs.VERB |
 | `who` | (name, ref (here) -> bool): a condition a shape may name | iface.allowed |
-| `builds` | modules with reads(what), build(here, mind, a, party, what), left(here, what, a): parts it builds | verbs._build |
+| `builds` | modules with reads(what), build(here, mind, a, party, what), left(here, what, a): parts it builds | building's acts.build |
 | `sets` | modules with sets(thing), set_gap(here, mind, a), set_cost(here, a): things it sets | verbs._set, verbs.cost |
 | `goods_kinds` | (kind, ref () -> goods): goods added to a kind a book's rule may name, or a kind added | book.kind_goods |
 | `seed` | (name, ref (w, spec), after): a step of a world's making, after the named core step | world.seed_steps |

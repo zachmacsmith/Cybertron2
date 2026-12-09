@@ -5,7 +5,7 @@ Two halves, so that reading a building costs no import of the engine:
 - **a building's record** (`state`, a leaf: it knows only the store): its shelter in levels and condition, the work on it, its
   words, its door and fire, and the load steps that make and seed it. Imported here at the top.
 - **building's behaviour** (`buildings`: rooms, floor and ground in spaces, stores and what fits, costs, levels, lines and their
-  reading): it imports the engine, so it is loaded the first time one of its names is read (`__getattr__`), and importing this
+  reading; `acts`: building, writing, mending): it imports the engine, so it is loaded the first time one of its names is read (`__getattr__`), and importing this
   module stays a leaf.
 """
 from __future__ import annotations
@@ -22,9 +22,16 @@ BUILDINGS = ("cap_text", "entered", "fits", "fitting_spaces", "floor", "footprin
              "storeys", "tier", "tier_cost", "tier_up", "upgrade_cost", "vaulted", "weight_of")   # buildings.py
 
 
+ACTS = ("build", "build_cost", "build_reads", "erase", "works_words", "write", "write_units", "y_repair")   # acts.py: the build,
+#                                                          write and erase verbs, their units, the repair yield, works in words
+
+
 def __getattr__(name):
     """Building's behaviour, loaded on first use (a plain import, so the import graph sees it)."""
     if name in BUILDINGS:
         from cybertron2.engine.features.building import buildings
         return getattr(buildings, name)
+    if name in ACTS:
+        from cybertron2.engine.features.building import acts
+        return getattr(acts, name)
     raise AttributeError(f"building has no public {name!r} (engine/features/building/api.py)")

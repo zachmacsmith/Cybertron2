@@ -251,7 +251,7 @@ def building_line(here, bid) -> str:
                 + (f" in {storeys} storeys" if storeys > 1 else "") + f"; {BL.space_words(b, here.stock(bid))}")
         wk = b.get("works")
         if wk:
-            head += f"; {V._works_words(wk)} under way"
+            head += f"; {BL.works_words(wk)} under way"
     head += "".join(f(here, b) for f in PKG.hook("building.line"))      # a package's own: a weir's gap and sections
     desc = (b.get("description") or {}).get("text")
     return head + (f"; held by {held}" if held else "") + (f"; its builders' words: \u201c{BL.cap_text(desc, 'description')}\u201d" if desc else "")

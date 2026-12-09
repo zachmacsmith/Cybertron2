@@ -14,6 +14,7 @@ Every world reads its acts through the shapes (u9 §1; the old system prompt and
   ways of fishing: ...").
 """
 from __future__ import annotations
+from cybertron2.engine.features.building import api as BL
 
 
 from cybertron2.engine.here import Refused
@@ -327,7 +328,7 @@ def normalize(here, mind, a) -> dict:
             return {**a, "do": "guard" if not a.get("target") else "attack"}
         verbs = SHAPES[do].get("techs") or ()
         from cybertron2.engine import verbs as V
-        if do == "build" and what and V.build_reads(what):                   # a room, fitting, weir part, upgrade: the build's own
+        if do == "build" and what and BL.build_reads(what):                   # a room, fitting, weir part, upgrade: the build's own
             return {**a, "do": "build"}                                       # words ("salt pan" the brine pan), before the crafts
         face = _said_with_what(do, what)                                      # a registry face said with its "what" (W-109)
         if face:
