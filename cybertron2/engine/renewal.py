@@ -16,7 +16,7 @@ gone); b > 1 is hyperdepleted (the easy ones go first). Default 1; a resource's 
 number or a name in RESPONSES.
 
 Clocks: r is a rate a night (the day clock) unless the rule says otherwise; the woods' rates are a share a year, kept by
-the woods' seeding (woods/forests.seed) as a night's rate (proposals/process_model.md, "Clocks").
+the woods' seeding (engine/features/woods/forests.seed) as a night's rate (proposals/process_model.md, "Clocks").
 """
 from __future__ import annotations
 from cybertron2.engine import climate as CL

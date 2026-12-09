@@ -13,7 +13,7 @@ from dataclasses import dataclass, field as dfield
 import numpy as np
 
 from cybertron2.capacity import keeps as CAP
-from cybertron2.woods import forests as FO
+from cybertron2.engine.features.woods import forests as FO
 from cybertron2.engine.data import PHYSICS
 from cybertron2.landgen import field as F, keyed, physical as P, vocab as VOC
 from cybertron2.landgen.physical import Land
