@@ -18,6 +18,7 @@ from cybertron2.landgen import write as W
 from cybertron2.engine.features.wild import ecology as WEC, kinds as WK
 from cybertron2.engine.features.wild import groups as WGR
 from cybertron2.engine.features.wild import conditions as WCN
+from cybertron2.engine.features.wild import sites as WSI
 
 
 @pytest.fixture(scope="module")
@@ -1037,7 +1038,7 @@ def test_a_heronry_troubled_in_spring_leaves_for_good_and_a_hard_winter_halves_i
     real = WCN.cond
     monkeypatch.setattr(WCN, "cond", lambda w_, node, c, *a, **k: True if "hard_winter" in (c or {}) else real(w_, node, c, *a, **k))
     w2.s["day"] = next(d for d in range(1, 40) if w2.calendar(d)["season"] == "spring" and w2.calendar(d)["day"] == 1)
-    WL._sites_night(w2, WL.model(w2), w2.s["wild"]["state"])
+    WSI._sites_night(w2, WL.model(w2), w2.s["wild"]["state"])
     assert w2.s["wild"]["sites"][sid2]["size"] < 20.0 and w2.s["wild"]["sites"][sid2]["why"] == "crash"
 
 
@@ -1056,7 +1057,7 @@ def test_rooks_pull_the_young_corn_beside_the_rookery_and_a_watch_keeps_them_off
                        "area_left": par["size"], "broken": 0, "weeded": 0, "base": 10.0 * par["size"], "rot": 1.0, "left": 10.0 * par["size"]}
         if watched:
             w.apply("set_wild", site["node"], path=["watch", field], value={"day": w.d, "by": "x", "scare": "clapper"})
-        out = WL._sites_night(w, WL.model(w), w.s["wild"]["state"])
+        out = WSI._sites_night(w, WL.model(w), w.s["wild"]["state"])
         return (out.get(sid) or {}).get("harm", 0.0)
     assert lost(False) > 0 and lost(True) == 0
 

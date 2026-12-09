@@ -15,6 +15,7 @@ from cybertron2.engine.world import World
 from cybertron2.engine.features.wild.kinds import OPEN_WATER, PUSHED, SITES
 from tests.test_cybertron2_wild import _do, build, generated  # noqa: F401
 from cybertron2.engine.features.wild import conditions as WCN
+from cybertron2.engine.features.wild import sites as WSI
 
 NODE = "Meresby"
 WINTER = 14                                                     # the lake world starts on summer's 4th day of 8: day 14 is winter
@@ -235,7 +236,7 @@ def test_the_dam_cuts_the_meadows_hay_and_raises_the_fish_and_breaking_it_revers
     _small_water(w, BROOK)                                                  # the dam's pond on a small water's stock
     sid = _site(w, "lodge", LODGE, 3)
     hay0, fish0 = (dict(w.s["parcels"][LEAZE]["res"]["grass"]), dict(w.s["parcels"][BROOK]["res"]["fish"]))
-    WL._dam(w, sid, w.s["wild"]["sites"][sid], True, direct=True)
+    WSI._dam(w, sid, w.s["wild"]["sites"][sid], True, direct=True)
     d = SITES["lodge"]["dam"]
     assert TECHNIQUES["hay"]["draws"] == "grass"                                     # hay is cut from the grass the flood drowns
     g, f = w.s["parcels"][LEAZE]["res"]["grass"], w.s["parcels"][BROOK]["res"]["fish"]
@@ -301,7 +302,7 @@ def test_the_heronry_follows_the_fish(lake, monkeypatch):
         sid = _site(w, "heronry", pl["wood"], 20)
         w.s["parcels"][pl["water"]]["res"]["fish"].update(K=float(fish_k), S=float(fish_k))
         w.s["day"] = next(d for d in range(1, 40) if w.calendar(d)["season"] == "spring" and w.calendar(d)["day"] == 1)
-        WL._sites_night(w, WL.model(w), w.s["wild"]["state"])
+        WSI._sites_night(w, WL.model(w), w.s["wild"]["state"])
         return w.s["wild"]["sites"][sid]
     few, many = spring(8), spring(200)
     assert few["size"] < 20 and few["why"] == "few"                                  # 8 fish keep 8 nests: it falls toward them
