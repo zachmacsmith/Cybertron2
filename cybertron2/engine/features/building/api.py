@@ -11,9 +11,10 @@ Two halves, so that reading a building costs no import of the engine:
 from __future__ import annotations
 
 from cybertron2.engine.features.building.state import (  # noqa: F401  the interface: a building's record
-    COND_OF_LEVEL, FIELDS, LEVEL_OF_COND, LEVELS, SPEC, at_level, boiled, broke, building, changed, check, check_spec, described, door, fell_in, finer, finished,
-    fire_died, fire_tonight, fitted_as, fitting_work, fittings, given, levelled, line_faded, line_gone, line_written, lost_condition,
-    mending, monument, rebuilt_in, refloored, repaired, rooms_now, seeded, unfinished, went_off, works,
+    COND_OF_LEVEL, FIELDS, LEVELS, LEVEL_OF_COND, SPEC, at_level, boiled, broke, building, changed, check, check_spec, described,
+    door, fell_in, finer, finished, fire_died, fire_tonight, fitted_as, fitting_work, fittings, given, levelled, line_faded,
+    line_gone, line_written, lost_condition, mending, monument, name_of, rebuilt_in, refloored, repaired, rooms_now, seeded,
+    store_of, unfinished, went_off, works,
 )
 
 BUILDINGS = ("cap_text", "entered", "fits", "fitting_spaces", "floor", "footprint", "free_floor", "full_words", "ground_free",

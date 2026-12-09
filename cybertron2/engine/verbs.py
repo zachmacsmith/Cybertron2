@@ -571,7 +571,7 @@ def _full_note(here, out, item, q) -> str:
 
 def _store_name(here, cid) -> str:
     if cid.startswith("stock:"):
-        return f"{here.buildings()[cid[len('stock:'):]]['name']}'s store"
+        return f"{BL.name_of(here, cid[len('stock:'):])}'s store"
     c = here.thing(cid) or {}
     door = here.buildings().get(c.get("door") or "", {}).get("name")
     return f"what lies at the door of {door}" if door else "what lies here"
@@ -889,7 +889,7 @@ def _technique(here, mind, a, party, verb):
     if word:
         if y["kind"] == "slaughter":                                          # where the meat and hide went (D4-70)
             word = word.rstrip(".") + (" (now in your hands)." if out == here.hands else
-                                       f" (put into {here.buildings()[out[len('stock:'):]]['name']})." if out.startswith("stock:") else ".")
+                                       f" (put into {BL.name_of(here, out[len('stock:'):])})." if out.startswith("stock:") else ".")
         return (word if not for_txt else word.rstrip(".") + for_txt + ".") + after
     if y["kind"] == "chance" and got <= 0:
         return f"You hunted in {place_name}{note} and caught nothing{extra_got}." + after
@@ -902,7 +902,7 @@ def _technique(here, mind, a, party, verb):
                     f"{AC.meals(food)}).{suffix}") + after
         return f"You fished the shallows of {place_name}{note} and took nothing.{suffix}" + after
     via = f" with your {tool}" if tool else (" with your bare hands" if t.get("tools") else "")
-    dest = "" if out == here.hands else f" into {here.buildings()[out[len('stock:'):]]['name']}" if out.startswith("stock:") else f" to {party}"
+    dest = "" if out == here.hands else f" into {BL.name_of(here, out[len('stock:'):])}" if out.startswith("stock:") else f" to {party}"
     return (f"You {verb}ed {show_fine(got)} {gives}{extra_got} at {place_name}{note}{via}{dest}.{suffix}".replace("You gathered", "You took")
             .replace("You worked", "You got")) + after
 
@@ -978,7 +978,7 @@ def _load_lot(here, mind, a, party, tech, lvl):
         raise Refused(why)
     if sites[0][0] == "building":
         sites = sorted(sites, key=lambda x: (bool(PROC.refuse_load(here, tech, x[1])), x[1] not in here.homes_here(),
-                                             not here.may_take(here.buildings()[x[1]]["stock"]), x[1]))
+                                             not here.may_take(BL.store_of(here, x[1])), x[1]))
         why = PROC.refuse_load(here, tech, sites[0][1])
         if why:
             raise Refused(why)
@@ -1045,7 +1045,7 @@ def _make(here, mind, a, party):
     if t.get("process") == "salting":                                         # salting at once, into a tub or the store (u4 §6)
         out = _out(here, party)
         bid = out[len("stock:"):] if out.startswith("stock:") else next(iter(here.homes_here()), None)
-        if bid is not None and not here.may_take(here.buildings()[bid]["stock"]):
+        if bid is not None and not here.may_take(BL.store_of(here, bid)):
             bid = None
         units = max(1, int(AC.qty(a.get("qty"), 1)))
         kg = min(float(PROC.PROCESSES["salting"]["load"]) * units, float(a.get("_kg") or 1e12))
@@ -1067,7 +1067,7 @@ def _make(here, mind, a, party):
         sites = KN.where(here, tech)                                           # one's own house's fitting first, of those
         sites = [x for x in sites if not KN.ready(here, tech, x[0], x[1])] or sites   # ready (racks with room: brief 5 §4a)
         site = sorted(sites, key=lambda x: (x[0] != "building" or x[1] not in here.homes_here(),
-                                            x[0] != "building" or not here.may_take(here.buildings()[x[1]]["stock"])))[0] if sites else None
+                                            x[0] != "building" or not here.may_take(BL.store_of(here, x[1]))))[0] if sites else None
         b = here.buildings().get(site[1]) if site and site[0] == "building" else None
         fac = WE.factor(here.p, b, fits, here.day, here.year_days()) if fits else 1.0    # a worn fitting works at half (D4-103)
         worn_fac = fac
@@ -1141,12 +1141,12 @@ def _store_here(here, at=None) -> str:
         if bid is None:
             raise Refused(f"there is no building called {at!r} here")
     else:
-        mine = [b for b in here.homes_here()] or [b for b in here.buildings() if here.may_take(here.buildings()[b]["stock"])]
+        mine = [b for b in here.homes_here()] or [b for b in here.buildings() if here.may_take(BL.store_of(here, b))]
         if not mine:
             raise Refused("there is no store here that is yours to use")
         bid = mine[0]
-    if not here.may_take(here.buildings()[bid]["stock"]):
-        raise Refused(f"{here.buildings()[bid]['name']}'s store is not yours to use (to take without the right is theft; to put, leave)")
+    if not here.may_take(BL.store_of(here, bid)):
+        raise Refused(f"{BL.name_of(here, bid)}'s store is not yours to use (to take without the right is theft; to put, leave)")
     return bid
 
 
@@ -1165,12 +1165,12 @@ def _take_down(here, a, party):
         dst = here.building(to)
         if dst is None:
             raise Refused(f"there is no building called {to!r} here")
-        if not here.may_take(here.buildings()[dst]["stock"]):
-            raise Refused(f"{here.buildings()[dst]['name']}'s store is not yours to use")
+        if not here.may_take(BL.store_of(here, dst)):
+            raise Refused(f"{BL.name_of(here, dst)}'s store is not yours to use")
     qty = None if a.get("qty") in (None, "all") else AC.qty(a.get("qty"), None)
     units = a.get("_units_cap")
     got, words = PROC.take_down(here, src, item, qty, dst, units=units)
-    here.event("store", f"{here.name} took down what hung on the racks in {here.buildings()[src]['name']}", actor=here.name,
+    here.event("store", f"{here.name} took down what hung on the racks in {BL.name_of(here, src)}", actor=here.name,
                about=[f"building:{src}"], salience=0.1, tags=["food"])
     return words
 
@@ -1243,7 +1243,7 @@ def move_from(here, a):
         own = [b for b in here.homes_here() if any((here.buildings()[b].get("fittings") or {}).get(f)
                                                  for f in ("smoke racks", "hearth", "fire ring"))]
         if own:
-            a = {**a, "from": here.buildings()[sorted(own)[0]]["name"]}
+            a = {**a, "from": BL.name_of(here, sorted(own)[0])}
     elif here.building(frm) is None and frm.lower() not in HOME_WORDS and here.find_thing(frm) is not None:
         return ("thing", frm)
     sb = _from_store(here, a)
@@ -1297,11 +1297,11 @@ def _move(here, mind, a, party):
         if here.carried().get(item, 0.0) <= 1e-9:                             # not in hand: from one's own store here to the one named
             dst = here.building(at) if at else (here.homes_here() or [None])[0]
             src = next((b for b in here.homes_here() if b != dst and here.stock(b).get(item, 0.0) > 1e-9
-                        and here.may_take(here.buildings()[b]["stock"])), None)
+                        and here.may_take(BL.store_of(here, b))), None)
             if dst is not None and here.stock(dst).get(item, 0.0) > 1e-9 and src is None:
-                return f"The {item} is already in {here.buildings()[dst]['name']}'s store."
+                return f"The {item} is already in {BL.name_of(here, dst)}'s store."
             if src is not None and dst is not None:
-                return _move_from_store(here, {**a, "to": here.buildings()[dst]["name"]}, src)
+                return _move_from_store(here, {**a, "to": BL.name_of(here, dst)}, src)
     bid = _store_here(here, at)
     b = here.buildings()[bid]
     if here.own_word(to) == "hands":
@@ -1356,7 +1356,7 @@ def _container_at(here, a, kinds=("smoke racks",)):
         hit = [b for b, d in here.buildings().items() if any((d.get("fittings") or {}).get(f) for f in kinds)
                and d["name"].lower().removeprefix("the ") in low]
         if hit:
-            return sorted(hit, key=lambda b: -len(here.buildings()[b]["name"]))[0]
+            return sorted(hit, key=lambda b: -len(BL.name_of(here, b)))[0]
     if any(x.lower() in CONTAINER_WORDS or x.lower().endswith(("'s fire", " fire", " racks", " smokehouse")) for x in words if x):
         own = [b for b in here.homes_here() if any((here.buildings()[b].get("fittings") or {}).get(f) for f in kinds)]
         if own:
@@ -1438,7 +1438,7 @@ def _take(here, mind, a, party):
             if met:
                 return met
         door = c.get("door") if c.get("door") in here.buildings() else None         # left at a door: the house's (D4-89)
-        src, theft = rem, bool(door) and not here.may_take(here.buildings()[door]["stock"])
+        src, theft = rem, bool(door) and not here.may_take(BL.store_of(here, door))
         bid = door
         label = f"what {c['of']} left" if c.get("body") else f"what lay at {here.spot_name(c)}"
         if c.get("kind") == "set":
@@ -1575,7 +1575,7 @@ def _put_down(here, mind, a, item, q, pid, door=None):
     here.remember_thing(cid, "put")
     MOD.practise(here, mind, mods)
     pname = here.parcels()[pid]["name"]
-    where = f"at the door of {here.buildings()[door]['name']}" if door else f"at {pname}"
+    where = f"at the door of {BL.name_of(here, door)}" if door else f"at {pname}"
     verb = {"under brush": "hid", "buried": "buried"}.get(how, "left")
     tail = {"under brush": " under brush", "buried": " in the ground"}.get(how, "")
     here.event("put", f"{here.name} {verb} {item} {where}{tail}", actor=here.name,
@@ -1639,7 +1639,7 @@ def _house_for_grant(here, at):
     if bid is None:
         raise Refused("say which house here")
     if not here.may_grant(("building", bid)):
-        raise Refused(f"you may not let people into {here.buildings()[bid]['name']}")
+        raise Refused(f"you may not let people into {BL.name_of(here, bid)}")
     return bid
 
 
@@ -1678,10 +1678,10 @@ def _revoke(here, mind, a, party):
     who = "anyone" if to_raw.lower() in ("anyone", "everyone", "all") else (here.person(to_raw) or to_raw)
     ended = [cid for cid, c in here.claim_records(("building", bid)) if c["claimant"] == who and c["grounds"] == "granted"]
     if not ended:
-        raise Refused(f"{who} has no grant to {here.buildings()[bid]['name']}")
+        raise Refused(f"{who} has no grant to {BL.name_of(here, bid)}")
     for cid in ended:
         here.apply("end_claim", claim=cid)
-    return f"You ended {who}'s use of {here.buildings()[bid]['name']}."
+    return f"You ended {who}'s use of {BL.name_of(here, bid)}."
 
 
 # ---------------------------------------------------------------------- households (09 §2d; D4-36)
@@ -1807,10 +1807,10 @@ def _sleep(here, mind, a, party):
     if bid is None:
         raise Refused(f"there is no building called {a.get('at')!r} here")
     if not here.can_enter(bid):
-        raise Refused(f"{here.buildings()[bid]['name']}'s door is barred")
+        raise Refused(f"{BL.name_of(here, bid)}'s door is barred")
     here.today()["sleep"][here.name] = bid
     note = "" if "access" in here.rights(("building", bid)) else " (nobody let you in: those who hold it will know)"
-    return f"You mean to sleep at {here.buildings()[bid]['name']} tonight, if a bed is free{note}."
+    return f"You mean to sleep at {BL.name_of(here, bid)} tonight, if a bed is free{note}."
 
 
 def _set(here, mind, a, party):
@@ -1836,7 +1836,7 @@ def _set(here, mind, a, party):
     if to not in ("open", "barred"):
         raise Refused('set {"thing": "door", "to": "open" or "barred"}')
     here.do(BL.door, bid, to)
-    return f"{here.buildings()[bid]['name']}'s door is now {to}."
+    return f"{BL.name_of(here, bid)}'s door is now {to}."
 
 
 # ---------------------------------------------------------------------- travel (D4-8, D4-32)
@@ -1851,7 +1851,7 @@ def _travel(here, mind, a, party):
         pid = here.parcel(a.get("to"))
         spot = SH._place_here(here, a.get("to"))                                # the shapes (u9 §3.1; W-102 fault 3): going to a part
         if spot is not None:                                                    # of this place is no move and no refusal: the day's
-            nm = here.parcels()[spot[1]]["name"] if spot[0] == "parcel" else here.buildings()[spot[1]]["name"]   # acts take one
+            nm = here.parcels()[spot[1]]["name"] if spot[0] == "parcel" else BL.name_of(here, spot[1])   # acts take one
             return (f"{nm} is here at {here.node_name}: you need not go there. Each act takes you where it names with \"at\" "   # where
                     f"(\"at\": \"{nm}\"); go is for another place along a road.")                              # they name with "at"
         if pid is not None:                                                     # a place in this village, not a road away (38.75)
@@ -1938,8 +1938,8 @@ def _attack(here, mind, a, party):
             raise Refused("that is your own house")
         here.today()["fights"].append({"kind": "raid", "by": here.name, "building": bid, "node": here.node, "aim": aim})
         if aim == "hurt":                                                      # D4-101: break in and set on those inside
-            return f"You make ready to break into {here.buildings()[bid]['name']} tonight and set on those inside."
-        return f"You make ready to break into {here.buildings()[bid]['name']} tonight."
+            return f"You make ready to break into {BL.name_of(here, bid)} tonight and set on those inside."
+        return f"You make ready to break into {BL.name_of(here, bid)} tonight."
     raise Refused(f"no person or building called {tgt!r} here")
 
 
@@ -1975,11 +1975,11 @@ def _guard(here, mind, a, party):
         pid = here.buildings()[bid]["parcel"]
         if pid not in w_:
             w_.append(pid)
-        return f"You keep watch over {here.buildings()[bid]['name']} by day."
+        return f"You keep watch over {BL.name_of(here, bid)} by day."
     bid = here.building(a.get("at")) if a.get("at") else (here.homes_here() or [None])[0]
     here.today()["guards"][here.name] = bid
     here.do(PE.guarded, here.name, here.day, bid)                                  # for its signs (D4-74)
-    return "You stand guard tonight" + (f" over {here.buildings()[bid]['name']}." if bid else ".")
+    return "You stand guard tonight" + (f" over {BL.name_of(here, bid)}." if bid else ".")
 
 
 def _rest(here, mind, a, party):
@@ -2216,7 +2216,7 @@ def _meet(here, mind, a, party):
     pid = None if bid else here.parcel(at)
     if bid is None and pid is None:
         raise Refused(f"say where to meet: a building or a place here, not {at!r}")
-    name = here.buildings()[bid]["name"] if bid else here.parcels()[pid]["name"]
+    name = BL.name_of(here, bid) if bid else here.parcels()[pid]["name"]
     about = " ".join(str(a.get("about") or "").split())[:160]
     here.apply("set", ref=("building", bid) if bid else ("parcel", pid), field="meeting",
                value={"day": here.day + 1, "by": here.name, "about": about, "at": name})

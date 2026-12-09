@@ -368,15 +368,15 @@ def _house_lines(here, mind) -> list:
             out.append("Your household has no house here.")
         hosts = [b for b, x in here.buildings().items() if "access" in here.rights(("building", b))]
         feed = [b for b in hosts if "withdrawal" in here.rights(("building", b))]
-        out.append("Tonight: " + (f"you may sleep at {', '.join(here.buildings()[b]['name'] for b in hosts)}" if hosts else "nobody has let you in here yet")
-                   + (f", and eat from {', '.join(here.buildings()[b]['name'] for b in feed)}'s store" if feed else
+        out.append("Tonight: " + (f"you may sleep at {', '.join(BL.name_of(here, b) for b in hosts)}" if hosts else "nobody has let you in here yet")
+                   + (f", and eat from {', '.join(BL.name_of(here, b) for b in feed)}'s store" if feed else
                       "; away from a store you may take from, you eat only what you carry") + ".")
     others = [b for b in homes if not here.buildings()[b]["fittings"].get("beds")]
     if others:
-        out.append("Also yours here: " + "; ".join(f"{here.buildings()[b]['name']} (store: " + (", ".join(f"{show(q)} {i}" for i, q in
+        out.append("Also yours here: " + "; ".join(f"{BL.name_of(here, b)} (store: " + (", ".join(f"{show(q)} {i}" for i, q in
                    sorted(here.stock(b).items()) if q > 0.05) or "empty") + ")" for b in others) + ".")
         for bid in others:                                                     # known without a roll (brief 4c §6.4)
-            nm = here.buildings()[bid]["name"]
+            nm = BL.name_of(here, bid)
             kn = [x.replace(f"{nm} has no", "it has no", 1) for x in house_known(here, bid)]
             if kn:
                 out.append(f"{nm}: " + "; ".join(kn) + ".")

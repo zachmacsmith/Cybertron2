@@ -665,7 +665,7 @@ def resolve_target(here, x):
         return f"person:{who}", who
     bid = here.building(s)
     if bid:
-        return f"building:{bid}", here.buildings()[bid]["name"]
+        return f"building:{bid}", BL.name_of(here, bid)
     pid = here.parcel(s)
     if pid:
         return f"parcel:{pid}", here.parcels()[pid]["name"]

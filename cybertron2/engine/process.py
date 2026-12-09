@@ -310,7 +310,7 @@ def take_down(here, bid, item=None, qty=None, to=None, units=None) -> tuple:
     elif to == "hands":
         dst, dname = here.hands, "into your hands"
     else:
-        dst, dname = here.buildings()[to]["stock"], f"into {here.buildings()[to]['name']}"
+        dst, dname = BL.store_of(here, to), f"into {BL.name_of(here, to)}"
     want = float("inf") if qty is None else float(qty)
     cap = float("inf") if units is None else float(units) * WORK["take down"]
     got = 0.0

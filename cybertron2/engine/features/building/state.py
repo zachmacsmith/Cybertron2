@@ -81,6 +81,25 @@ def _set(w, at, bid, field, value):
     w.apply("set", at, ref=("building", bid), field=field, value=value)
 
 
+# ---------------------------------------------------------------------------------------------------------------------- queries
+def _rec(x, bid) -> dict:
+    """A building's record, read through x: a Here or a NodeView (one at its node only, as its buildings() gives them), a World or
+    the state."""
+    if callable(getattr(x, "buildings", None)):
+        return x.buildings()[bid]
+    return (x.s if hasattr(x, "s") else x)["buildings"][bid]
+
+
+def name_of(x, bid) -> str:
+    """A building's name (E.2: a named query, where the record was read)."""
+    return _rec(x, bid)["name"]
+
+
+def store_of(x, bid) -> str:
+    """A building's store: its container's id."""
+    return _rec(x, bid)["stock"]
+
+
 # ---------------------------------------------------------------------------------------------------------------------- load
 def building(s, bid, node, parcel, name, structure, rooms, fittings, condition, door, stock, unfinished, tier) -> dict:
     """A building's record as the world file gives it, or as one is raised (p_raise): where it stands, what it is built of, its
