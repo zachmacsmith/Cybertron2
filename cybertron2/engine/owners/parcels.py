@@ -150,6 +150,14 @@ def _today(w, at, pid, field, key, new) -> None:
     _set(w, at, pid, field, {"day": w.d, key: old + list(new)})
 
 
+def grazed(w, at, pid, head) -> None:
+    """Beasts that grazed it tonight (a head count; written by herding's feed, read by farming's stubble, item 2 of DA-24): two
+    herds on it in a night add up."""
+    rec = w.s["parcels"][pid].get("grazed") or {}
+    old = int(rec.get("head", 0)) if rec.get("day") == w.d else 0
+    _set(w, at, pid, "grazed", {"day": w.d, "head": old + int(head)})
+
+
 def hunted(w, at, pid, kill) -> None:
     """A beast killed on it today (signs.HUNTED)."""
     _today(w, at, pid, "hunted", "kills", [kill])

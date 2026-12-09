@@ -6,8 +6,6 @@ from farming's farm.py, where it lived beside the crops.
 from __future__ import annotations
 
 from cybertron2.engine.data import FITTINGS, ITEMS, TECHNIQUES
-from cybertron2.engine.features.farming.farm import base, grow_days                # item 2 (the pair uncoupled): grazed stubble
-from cybertron2.engine.features.farming.state import plots_of, records, soil_now   # reads and writes farming's holdings
 from cybertron2.engine.features.herding import state as HG                          # the herds' records, inside the folder
 from cybertron2.engine.features.herding.state import ROLE_OF, ROLE_WORD, ROLES, head, herd_words
 from cybertron2.engine.here import Refused
@@ -178,12 +176,10 @@ def _fodder_stores(w, hid) -> list:
 
 def feed(w, rec):
     """The herds' night (after herds.night and the hidden ways regrowing): grass, what they ate in a crop, then fodder from the
-    holders' stores; hunger, starving, calving, milk, dung where they stand, and grazed stubble and fallow."""
+    holders' stores; hunger, starving, calving, milk, dung where they stand, and the head that grazed each parcel (PA.grazed)."""
     cp = w.p["cattle"]
-    f = w.p["farming"]
     year = w.year_days()
     winter = w.calendar()["season"] == "winter"
-    slot = grow_days(year, "grain")
     for hid, h in sorted(w.s["herds"].items()):
         n = head(h)
         if n <= 0:
@@ -245,12 +241,7 @@ def feed(w, rec):
         dS = (par["res"].get("dung") or {}).get("S", 0.0)                       # dung where they stand
         kept = 1 + stalled * (float(FITTINGS["stalls"]["dung"]) - 1)             # dung kept in the stalls (D2-45)
         PA.dunged(w, node, pid, round(dS + n * float(cp["dung"]) * kept / year, 4))
-        if par["cover"] == "field":                                            # grazed stubble and fallow (D4-39), holding by holding
-            r, level = f["grazed"]
-            dd = 1 - (1 - float(r)) ** (1 / slot)
-            for hd, rc in records(par):
-                if not rc.get("crop") and plots_of(par, hd) > 0:
-                    soil_now(w, node, pid, hd, round(rc["fertility"] + dd * max(0.0, float(level) * base(par) - rc["fertility"]), 4))
+        PA.grazed(w, node, pid, n)                                             # beasts grazed here tonight (farming's stubble reads it)
         HG.recount(w, node, hid)
 
 

@@ -370,12 +370,14 @@ def fading(n: Night) -> None:
 
 def fields_night(w) -> dict:
     """The fields' and the herds' night, in this order: crops, soil, works and strips (farming); fences, splitting, wandering and
-    the roads (herding); hidden ways grow back unused (D2-92); the herds feed, calve and drop dung (herding). One record."""
+    the roads (herding); hidden ways grow back unused (D2-92); the herds feed, calve and drop dung (herding); grazed stubble (farming). One
+    record."""
     rec = {"crops": [], "herds": []}
     FM.night(w, rec)
     HG.night(w, rec)                                                          # fences, splitting, wandering, roads (D2-117 to D2-131)
     LY.regrow(w)                                                              # hidden ways grow back unused (D2-92)
     HG.feed(w, rec)
+    FM.grazed_stubble(w)                                                      # grazed stubble and fallow, from the head that grazed
     return rec
 
 
