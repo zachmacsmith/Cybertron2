@@ -7,7 +7,7 @@ from cybertron2.engine import day as DY
 from cybertron2.engine import farm as FM, perceive as PC, settle as ST, things as TH, verbs as V
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.owners import body as BO
-from cybertron2.engine.owners import herds as HO
+from cybertron2.engine.herding import state as HO
 from cybertron2.engine.world import World, load_spec
 
 VALLEY = "cybertron2/specs/valley_s5.yaml"

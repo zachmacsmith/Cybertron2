@@ -13,7 +13,7 @@ from cybertron2.engine import day as DY
 from cybertron2.engine import night as N, schema as SC
 from cybertron2.engine.data import RESOURCES
 from cybertron2.engine.world import World
-from cybertron2.engine.owners import herds as HO
+from cybertron2.engine.herding import state as HO
 from cybertron2.landgen import write as W
 from cybertron2.wild import ecology as WEC, kinds as WK
 

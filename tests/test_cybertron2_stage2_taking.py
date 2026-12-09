@@ -13,7 +13,7 @@ from cybertron2.engine import day as DY
 from cybertron2.engine import clocks as CK, gear as GE, knowledge as KN, night as N, verbs as V
 from cybertron2.engine.data import ITEMS, TECHNIQUES
 from cybertron2.engine.here import Here, Mind
-from cybertron2.engine.owners import herds as HO
+from cybertron2.engine.herding import state as HO
 from cybertron2.engine.world import World, load_spec
 from cybertron2.wild import runs as RU, water as WT
 from cybertron2.engine.owners import people as PE

@@ -9,7 +9,7 @@ from cybertron2.engine import agreements as AG, fuse as FUS, night as N, prompt 
 from cybertron2.engine import view as VI
 from cybertron2.engine import verbs as V
 from cybertron2.engine.here import Here, Mind
-from cybertron2.engine.owners import herds as HO
+from cybertron2.engine.herding import state as HO
 from cybertron2.engine.world import World, load_spec
 from cybertron2.engine.owners import people as PE
 
@@ -190,7 +190,7 @@ def _fence(w, pid, kind="wood", level=2, gate="shut"):
 
 def _escapes(w, hid, days, **h):
     """Over many days, how often the herd leaves its parcel (each day from the same state)."""
-    from cybertron2.engine import herds as HD
+    from cybertron2.engine.herding import herds as HD
     start = dict(w.s["herds"][hid])
     out = 0
     for d in range(days):
@@ -236,7 +236,8 @@ def test_a_household_that_notices_its_open_gate_shuts_it():
 
 
 def test_a_wood_fence_unmended_loses_a_level_a_year_and_a_finished_fence_needs_its_materials():
-    from cybertron2.engine import farm as FM, herds as HD
+    from cybertron2.engine import farm as FM
+    from cybertron2.engine.herding import herds as HD
     w = barleyfield()
     w.s["containers"][w.hands("Bennet")]["goods"]["timber"] = 20.0
     r = do(w, "Bennet", do="work", what="fence", at="West Field")
@@ -262,7 +263,7 @@ def test_a_wood_fence_unmended_loses_a_level_a_year_and_a_finished_fence_needs_i
 
 
 def test_a_hungry_unherded_herd_crosses_several_parcels_and_tramples_a_field_while_a_fed_one_stays():
-    from cybertron2.engine import herds as HD
+    from cybertron2.engine.herding import herds as HD
     w = barleyfield()
     w.s["day"] = 3                                                                  # the barley in North Field is ripe
     w.s["parcels"]["bf_pasture"]["res"]["grass"]["S"] = 0.0
@@ -278,7 +279,7 @@ def test_a_hungry_unherded_herd_crosses_several_parcels_and_tramples_a_field_whi
 
 
 def test_a_herd_on_a_road_drifts_loses_head_and_a_searcher_finds_it_far_more_often(monkeypatch):
-    from cybertron2.engine import herds as HD
+    from cybertron2.engine.herding import herds as HD
     from cybertron2.engine.data import HERDS
     w = world(roads=[["millbrook", "ashwood", 3, {"terrain": "woodland"}]])
     rid = "road:millbrook-ashwood"
@@ -311,7 +312,8 @@ def FM_head(h):
 
 
 def test_a_found_herd_taken_along_arrives_with_the_party_and_is_held_by_the_taker(monkeypatch):
-    from cybertron2.engine import herds as HD, roads as RD
+    from cybertron2.engine import roads as RD
+    from cybertron2.engine.herding import herds as HD
     w = world(roads=[["millbrook", "ashwood", 1, {"terrain": "plain"}]])
     rid = "road:millbrook-ashwood"
     HD.onto_road(w, "cattle", rid, "millbrook", {"herds": []})
@@ -330,7 +332,7 @@ def test_a_found_herd_taken_along_arrives_with_the_party_and_is_held_by_the_take
 
 def test_twenty_head_split_about_a_tenth_a_day_with_one_drover_almost_never_with_two_and_shares_peak_near_a_quarter():
     import random
-    from cybertron2.engine import herds as HD
+    from cybertron2.engine.herding import herds as HD
     assert abs(HD.split_chance(20, 10) - 0.1) < 1e-9 and HD.split_chance(20, 20) == 0.01           # D2-128
     rng = random.Random(7)
     xs = [HD.share(rng) for _ in range(20000)]
@@ -440,7 +442,7 @@ def test_a_beast_that_starves_leaves_a_carcass_fit_to_eat_for_a_day_then_gone_of
 
 
 def test_beasts_dying_on_the_road_leave_nothing_a_hidden_carcass_or_one_by_the_road():
-    from cybertron2.engine import herds as HD
+    from cybertron2.engine.herding import herds as HD
     w = world(roads=[["millbrook", "ashwood", 2, {"terrain": "plain"}]])
     rid = "road:millbrook-ashwood"
     out = {"none": 0, "hidden": 0, "open": 0}
@@ -464,7 +466,8 @@ def RD_things(w, rid, pos):
 
 
 def test_a_trampled_field_shows_it_after_the_beasts_have_gone_home():
-    from cybertron2.engine import herds as HD, perceive as PC
+    from cybertron2.engine import perceive as PC
+    from cybertron2.engine.herding import herds as HD
     w = barleyfield()
     w.s["day"] = 3
     w.s["parcels"]["bf_pasture"]["res"]["grass"]["S"] = 0.0
@@ -477,7 +480,8 @@ def test_a_trampled_field_shows_it_after_the_beasts_have_gone_home():
 
 # ---------------------------------------------------------------------- the pack ox (D2-135, D2-136)
 def test_a_pack_ox_carries_100_goes_with_its_leader_grazes_or_eats_hay_and_comes_in_with_it():
-    from cybertron2.engine import herds as HD, roads as RD
+    from cybertron2.engine import roads as RD
+    from cybertron2.engine.herding import herds as HD
     w = world(roads=[["millbrook", "ashwood", 2, {"terrain": "woodland", "stretches": {2: {"terrain": "farmland"}}}]], herds=oxen(2))
     holder = w.claims_on(("herd", "cattle"))[0]["claimant"]
     lead = next(n for n in w.living() if w.at(n) == "millbrook" and holder in (n, w.household_of(n)) and w.s["people"][n]["stage"] == "adult")
@@ -509,7 +513,7 @@ def test_a_pack_ox_carries_100_goes_with_its_leader_grazes_or_eats_hay_and_comes
 
 
 def test_a_led_ox_is_let_go_when_turned_out_or_left_behind():
-    from cybertron2.engine import herds as HD
+    from cybertron2.engine.herding import herds as HD
     w = world(roads=[["millbrook", "ashwood", 1, {"terrain": "farmland"}]], herds=oxen(2))
     holder = w.claims_on(("herd", "cattle"))[0]["claimant"]
     lead = next(n for n in w.living() if w.at(n) == "millbrook" and holder in (n, w.household_of(n)) and w.s["people"][n]["stage"] == "adult")

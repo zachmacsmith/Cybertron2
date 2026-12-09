@@ -9,7 +9,7 @@ from cybertron2.engine import fuel as FL, night as N
 from cybertron2.woods import forests as FO
 from cybertron2.engine import verbs as V
 from cybertron2.engine.here import Here, Mind
-from cybertron2.engine.owners import herds as HO
+from cybertron2.engine.herding import state as HO
 from cybertron2.engine.world import World, load_spec
 from cybertron2.engine.data import ITEMS
 
