@@ -19,7 +19,7 @@ import multiprocessing as mp
 import os
 import statistics as st
 import time
-from cybertron2.engine import generate as GEN
+from cybertron2.peoplegen import generate as GEN
 from cybertron2.engine import livelihoods as LV
 from cybertron2.landgen import economy as ECO
 from cybertron2.landgen import gate_check as GC

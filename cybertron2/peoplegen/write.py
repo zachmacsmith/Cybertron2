@@ -2,7 +2,7 @@
 take it in place of the forward-and-reject lineage. Names are presentation: keyed by each person's id, a surname down the male line."""
 from __future__ import annotations
 
-from cybertron2.engine import generate as GEN
+from cybertron2.peoplegen import generate as GEN
 
 from .keyed import u
 
