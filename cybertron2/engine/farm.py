@@ -1198,7 +1198,7 @@ def _slaughter(here, key, out, a, y):
     role = want or next(r for r in ("young", "cows", "oxen", "bulls") if int(h.get(r, 0)) > 0)
     if int(h.get(role, 0)) <= 0:
         raise Refused(f"there is no {ROLE_WORD[role][0]} in {h['name']} ({herd_words(h)})")
-    here.do(HO.lose, hid, role, dry=True)
+    here.do(HO.lose, hid, role)
     gives = y["gives"][role]
     for item, q in gives.items():
         here.apply("create", dst=out, item=item, qty=q, why="slaughter")

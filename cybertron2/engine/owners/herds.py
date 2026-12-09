@@ -144,13 +144,14 @@ def milk(w, at, hid, day, n, by) -> None:
     _set(w, at, hid, "milked", {"day": day, "n": mk["n"] + n, "by": list(mk.get("by") or []) + [by]})
 
 
-def lose(w, at, hid, role, dry=False, recount_=True) -> None:
-    """A beast of a role gone (slaughtered, killed, starved, dead of sickness). `dry`: a cow's milk goes with her (slaughter);
-    `recount_`: its head counted at once (the night counts its herds after all else)."""
+def lose(w, at, hid, role, n=1, recount_=True) -> None:
+    """n beasts of a role gone (slaughtered, killed, starved, dead of sickness or on the road). A dead cow's milk goes with her:
+    never more cows in milk than cows left. `recount_`: its head counted at once (the night counts its herds after all else)."""
     h = w.s["herds"][hid]
-    _set(w, at, hid, role, int(h[role]) - 1)
-    if dry and role == "cows" and h.get("in_milk", 0) > int(h["cows"]) - 1:
-        _set(w, at, hid, "in_milk", float(max(0, int(h["cows"]) - 1)))
+    left = int(h[role]) - n
+    _set(w, at, hid, role, left)
+    if role == "cows" and h.get("in_milk", 0) > left:
+        _set(w, at, hid, "in_milk", float(max(0, left)))
     if recount_:
         recount(w, at, hid)
 
@@ -298,11 +299,6 @@ def gone(w, at, hid, day) -> None:
         _set(w, at, hid, role, 0)
     _set(w, at, hid, "count", 0)
     _set(w, at, hid, "gone", day)
-
-
-def die_off(w, at, hid, role, left) -> None:
-    """Some of a role died (on the road: D2-124), leaving `left`."""
-    _set(w, at, hid, role, left)
 
 
 def on_road_again(w, at, hid, rid, pos) -> None:

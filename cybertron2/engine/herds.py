@@ -280,7 +280,7 @@ def _on_road(w, hid, rec):
         n = int(h.get(role, 0))
         dead = sum(1 for _ in range(n) if rng.random() < die)
         if dead:
-            HO.die_off(w, rid, hid, role, n - dead)
+            HO.lose(w, rid, hid, role, dead, recount_=False)
             rec["herds"].append((hid, "died on the road", role, dead))
             for k in range(dead):                                               # by the road, off it out of sight, or nowhere (D4-52)
                 _road_carcass(w, hid, role, rid, int(h["pos"]), w.rng("carcass", w.d, hid, role, k))
