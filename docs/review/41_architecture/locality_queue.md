@@ -133,7 +133,7 @@ World schema numbering on this branch (until the WV-8 branch's version 17, the w
 on from main's 16 (grazed is 17 here; item 3's farming move will be 18 here); world_schema.md numbers them as they will stand
 after WV-8 (grazed 18, item 3's move 19). At the merge, the second to reach main renumbers its code and recomputes its fingerprint.
 
-## Item 3: farming (under way)
+## Item 3: farming (done by rule E, 9 Dec; its surface still wide)
 
 Farming's measure (tools/arch_measure.feature_use), before and now. Its reads were not counted until its fields left the parcel
 (landing B: `FEATURE_RECORDS["farming"] = ("farming",)`, and `farming` a record kind owned by farming/state.py).
@@ -147,6 +147,7 @@ Farming's measure (tools/arch_measure.feature_use), before and now. Its reads we
 | its signs into farming/signs.py | 14 | 6 | 6 | 42 | 0 | not counted |
 | landing A: one accessor, field(x, pid) | 14 | 7 | 7 | 46 | 0 | not counted |
 | landing B: the fields off the parcel | 14 | 7 | 7 | 45 | 0 | 0 |
+| primitives as one table; a herd's trampling as farming's operation | 14 | 7 | 7 | 41 | 0 | 0 |
 
 - **The seed step** (65ebc8191): the soil fields come from `seed_soil` in the parcel's own key order (the journal hash keeps key
   order), the seeded works and standing crop from `seed_field`. Behaviour check identical. `seed_soil` goes with the state move.
@@ -175,6 +176,29 @@ Farming's measure (tools/arch_measure.feature_use), before and now. Its reads we
   - The whole suite with the tripwire: every hit was a test writing a crop onto a parcel (test_wild's `_summer_world`, which
     eight wild test files share, and four others). No engine path. Without the tripwire those tests failed quietly (the crop
     written where nothing reads it), as the raiders' and the range digest's did.
+- **The surface** (d3231d252): world registers farming's primitives as one table (PRIMITIVES), as herding's; herding's trample
+  asks farming's `trampled` where it read the holding's record and wrote its crop itself. Names 45 -> 41. Move only.
+- **Rule E's demonstration** (d75d9d482, test 8b86a2a7c): beasts grazing a field eat down a dead crop standing (QA-88). The diff
+  touches engine/features/farming/farm.py only; the behaviour check is identical (no grazed field had a dead crop in 4 days).
+
+Rule by rule (E):
+1. Outside imports only the interface: yes (0 past it).
+2. Nothing outside reads its records: yes (0; farming's record kind counted from landing B).
+3. The core reaches it through its interface or a slot: yes; the core calls it by name (rule D).
+4. A small behaviour change touching only its folder: yes (QA-88).
+
+What is not achieved: the surface. 41 names, from 46 at the start of item 3. Where they go:
+- capacity's planning model computes yields and soil with farming's own formulas (crop_base, weed_gain, fail_chance,
+  fallow_gain, manure_gain, soil_step, grow_days, season_run): 8 names, pure arithmetic with no state. Kept: bundling them under
+  one name would only lower the count.
+- verbs.py: 12 names (the act and its words: act, against, named, possessive, names_of, holdings, LAND, beasts_note; the clearing:
+  fertility, base, became_field, built_over). The clearing could move into farming, but fertility and base have other users, so
+  the count would not move; the words are the prompt's and the verbs' shared vocabulary of holdings.
+- The core's signs: 3 (sign_view, crop_context, field_signs); prompt: crop_words, held_words, ready; night: night,
+  grazed_stubble; world: PRIMITIVES, seed_record, seed_crops; the rest one or two users each (standing has 13).
+- So the carve made the boundary real (no reads, no writes, no imports past it) but not narrow. A narrower one wants the verbs'
+  farming acts in farming (as building's lane does for its acts) and the prompt's farming words behind one call: section 3.
+
 - **The state move, as planned**: to `s["farming"]["crops"][pid]`, in two landings: (A) one accessor in farming/state.py for a parcel's
   farming record, every live read through it and the functions that read live fields taking the world and the pid, hashes
   identical; (B) the accessor flipped, the seeding, the schema (the fields leave the parcel's list, so `unknown()` names a missed
