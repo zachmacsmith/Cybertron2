@@ -22,7 +22,7 @@ from cybertron2.engine import day as DY, verbs as V
 from cybertron2.engine.data import ITEMS, TECHNIQUES, WATER_WORKS
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
-from cybertron2.engine.features.building import state as BD
+from cybertron2.engine.features.building import api as BL
 from cybertron2.engine.owners import people as PE
 from cybertron2.engine import clocks as CK
 from cybertron2.engine import gear as GE
@@ -381,7 +381,7 @@ def probe_making(w) -> list:
                 fs = dict(w2.s["buildings"][home].get("fittings") or {})
                 for f in fits[:1]:
                     fs.setdefault(f, 1)
-                BD.fitted_as(w2.s, home, fs)
+                BL.fitted_as(w2.s, home, fs)
             try:
                 with contextlib.redirect_stdout(io.StringIO()):
                     r = V.do(Here(w2, who), Mind(w2, who), {"do": "make", "what": tech})
