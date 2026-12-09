@@ -100,11 +100,14 @@ has not achieved what it was for."
   - craft_lines.json still cites `verbs._new_building`.
 - **After the queue, not started:** interfaces on society, minds, the day and the body.
 - **Section 3, begun:**
-  - Tests onto the interfaces: 14 test files now import only farming's and life's interfaces. Herding's and building's tests
-    still import some of their modules.
-  - Underscore uses: not yet removed.
+  - Tests onto the interfaces: 52 test imports now go through a feature's interface (14 files, then 38 imports). A name moved only
+    where the interface gives the identical object. Files that monkeypatch or read a module's source keep their imports.
+  - Underscore uses: the engine and the tools use none of a feature's underscore names. The tests use 106 (the wild 88), held by
+    a ratchet; they wait on whether white-box tests move into the features (QA-93).
   - Inner imports: life's and building's are hoisted, 316 -> 298.
-  - Ratchets: lowered to the measure at each merge.
+  - Ratchets: every ceiling equals the measure (herds reads 109 -> 81, the core's package reads 48 -> 42 were slack).
+- **Next, by DA-24's order:** the remaining physical features, smallest import count first (QA-94): wear (into building), keeping,
+  fuel, waters, roads, climate, stores, gear, process, things. Then the interfaces on society, minds, the day and the body.
 - **World schema numbering:** this branch is at 18. The spec lists 18 as the grazing field and 19 as farming's record, pending
   WV-8's 17 reaching main.
 - **The hourly scheduled task** still fires with the old WA-11 overnight prompt. It is left running and ignored until you say to delete
