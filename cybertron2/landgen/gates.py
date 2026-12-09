@@ -18,7 +18,7 @@ import json
 import math
 import sys
 
-from cybertron2.engine import run as R, verbs as V
+from cybertron2.engine import day as DY, verbs as V
 from cybertron2.engine.data import ITEMS, TECHNIQUES, WATER_WORKS
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
@@ -48,7 +48,7 @@ def _ok(out: str) -> bool:
 def probe(spec: dict) -> dict:
     with contextlib.redirect_stdout(io.StringIO()):
         base = World(copy.deepcopy(spec))
-    base.s["today"] = R.blank_today()
+    base.s["today"] = DY.blank_today()
     agents = spec.get("agents") or {}
     knows = lambda n, t: t in ((agents.get(n) or {}).get("knows") or {})
     grown = lambda w, n: w.s["people"][n].get("stage") in ("adult", "elder", "youth") and w.s["people"][n].get("alive", True)
@@ -364,7 +364,7 @@ def probe_making(w) -> list:
         for tech in techs:
             t = TECHNIQUES[tech]
             w2 = copy.deepcopy(w)
-            w2.s["today"] = R.blank_today()
+            w2.s["today"] = DY.blank_today()
             who = folk[0]
             w2.s["know"].setdefault(who, {})[tech] = {"level": "known", "skill": 1.0, "seen": 0, "wins": 0, "fails": 0, "source": "",
                                                        "since": -1}

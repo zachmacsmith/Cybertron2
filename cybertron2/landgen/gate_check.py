@@ -166,8 +166,8 @@ def check(world: dict, probe=True) -> dict:
     out = people_checks(world)
     with contextlib.redirect_stdout(io.StringIO()):
         w = World(copy.deepcopy(world))
-    from cybertron2.engine import run as R
-    w.s["today"] = R.blank_today()
+    from cybertron2.engine import day as DY
+    w.s["today"] = DY.blank_today()
     making = [f.__dict__ for f in G.making_gates(w)] + [f.__dict__ for f in G.probe_making(w)]
     for f in making:
         out.append({"check": f["check"], "level": f["level"], "who": f.get("household"), "text": f["text"]})
