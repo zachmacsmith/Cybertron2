@@ -1,19 +1,15 @@
-"""Forests and fuel (spec/environment/resources.md "Forests", economy/goods.md "Fuel, in heat", economy/lodging.md "Shelter and
-fire": D2-156, D2-157, D2-159). Engine side.
+"""Forests (spec/environment/resources.md "Forests": D2-156). Engine side.
 
 A forest or scrub parcel holds three stocks: its trees (`wood`, in timber), young growth (`young`) and dead wood (`dead`), both in
 firewood. The trees grow slowly toward their capacity and shed dead wood in proportion to their number; felling takes trees and
 leaves brash as dead wood; young growth regrows fast but not while beasts are on the parcel; dead wood rots. Under 40% of its trees
-a forest's cover turns to scrub. Fuel is counted in heat: timber 1.25, firewood 0.5, charcoal 2 (D2-288, D2-290); a fire draws by the
-household's order.
+a forest's cover turns to scrub. Fuel, counted in heat, is the fire's (engine/fuel.py).
 """
 from __future__ import annotations
 
-from cybertron2.engine.data import FORESTS, ITEMS
+from cybertron2.engine.data import FORESTS
 from cybertron2.engine import environment as EV
-from cybertron2.engine.owners import goods as GO
 from cybertron2.engine.owners import parcels as PA
-from cybertron2.engine.data import PHYSICS
 from cybertron2.engine.data import RESOURCES
 
 KINDS = FORESTS["kinds"]
@@ -116,27 +112,3 @@ def brash(w, parcel, timber) -> None:
     """Felling leaves its branches as dead wood: 1 firewood a timber (D2-156)."""
     if w.s["parcels"][parcel]["res"].get("dead") is not None and timber > 0:
         w.apply("add_res", w.s["parcels"][parcel]["node"], parcel=parcel, key="dead", qty=float(FORESTS["brash"]) * timber)
-
-
-# ---------------------------------------------------------------------- fuel in heat
-def heat_of(goods: dict, order=None) -> float:
-    return sum(float(goods.get(i, 0.0)) * float(ITEMS[i]["heat"]) for i in (order or fuel_order()) if i in ITEMS)
-
-
-def fuel_order() -> list:
-    return list(PHYSICS["heat"]["order"])
-
-
-def burn(w, place, stores, heat, why="fire", order=None) -> float:
-    """Burn fuel for `heat` from containers in order, each by the fuel order (firewood, then timber, then charcoal: D2-157), all or
-    nothing: used up through the goods' owner (LR-1). Returns the heat got (0 if there was not enough)."""
-    order = order or fuel_order()
-    if sum(heat_of(w.goods(cid), order) for cid in stores) + 1e-9 < heat:
-        return 0.0
-    GO.use_up(w, place, stores, order, heat, worth=lambda i: float(ITEMS[i]["heat"]), why=why)
-    return heat
-
-
-def fuel_words(heat) -> str:
-    """'2 firewood or 0.5 timber': what a heat takes, in the cheap fuels."""
-    return " or ".join(f"{float(heat) / float(ITEMS[i]['heat']):g} {i}" for i in ("firewood", "timber"))

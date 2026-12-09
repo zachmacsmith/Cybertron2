@@ -134,8 +134,8 @@ def fuel_tonight(cs, bid) -> float:
 
 
 def fuel_have(cs, bs, bid) -> float:
-    from cybertron2.engine import forests as FO
-    return sum(FO.heat_of(cs[cid]["goods"]) for cid in fuel_cids(cs, bs, bid))
+    from cybertron2.engine import fuel as FL
+    return sum(FL.heat_of(cs[cid]["goods"]) for cid in fuel_cids(cs, bs, bid))
 
 
 def bundles(heat) -> float:
@@ -256,7 +256,7 @@ def light(here, bid) -> None:
 def tend(here, bid) -> str:
     """Keeping a container's fire (`tend` on a smokehouse; `work tend the smoke`): fed and banked for tonight. One who carries fuel
     and finds too little there for tonight puts what is short in from their hands (u4 §6)."""
-    from cybertron2.engine import forests as FO
+    from cybertron2.engine import fuel as FL
     from cybertron2.engine.world import Refused
     b = here.buildings()[bid]
     wait = [c for c in lots(here.at_building(bid), bid, done=False).values() if PROCESSES[c["lot"]["process"]].get("fire")]
@@ -269,7 +269,7 @@ def tend(here, bid) -> str:
     need, fed = fuel_tonight(here.at_building(bid), bid), ""
     short = need - fuel_have(here.at_building(bid), here.buildings(), bid)
     if short > 1e-9:
-        for item in FO.fuel_order():
+        for item in FL.fuel_order():
             have = float(here.carried().get(item, 0.0))
             from cybertron2.engine.data import ITEMS as I
             q = round(min(have, short / float(I[item]["heat"])), 4)
@@ -341,7 +341,7 @@ def night(w, rec) -> None:
     that it catches is rolled; a hearth's rack when the hearth was lit tonight (outside, a dry night); retting in water unless a spate
     washes a share away. A night not met is marked `out` (the lot spoils at its input's base: `decay`)."""
     from cybertron2.engine import environment as EV
-    from cybertron2.engine import forests as FO
+    from cybertron2.engine import fuel as FL
     from cybertron2.engine.data import PHYSICS
     P = PHYSICS["smokehouse"]
     by_b = {}
@@ -365,7 +365,7 @@ def night(w, rec) -> None:
             have = fuel_have(w.s["containers"], w.s["buildings"], bid)
             lit = sm.get("tended") == w.d and have + 1e-9 >= need
             if lit:                                                           # its store first, then the woodpile at its door
-                FO.burn(w, node, fuel_cids(w.s["containers"], w.s["buildings"], bid), need, why="smoke fire")
+                FL.burn(w, node, fuel_cids(w.s["containers"], w.s["buildings"], bid), need, why="smoke fire")
             w.apply("set", node, ref=("building", bid), field="smoke", value={**sm, "night": w.d, "lit": bool(lit), "had": True,
                                                                              "fuel": round(need, 4)})
             for x in fire:

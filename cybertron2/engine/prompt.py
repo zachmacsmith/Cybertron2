@@ -7,7 +7,7 @@ from __future__ import annotations
 import copy
 import math
 
-from cybertron2.engine import buildings as BL, forests as FO, farm as FM, knowledge as KN, perceive as PC, verbs as V
+from cybertron2.engine import buildings as BL, fuel as FL, farm as FM, knowledge as KN, perceive as PC, verbs as V
 from cybertron2.engine import packs as PK
 from cybertron2.engine.data import FUSE, ITEMS, MODIFIERS, MONUMENTS, TECHNIQUES, TIERS
 from cybertron2.engine.here import CONDITION, show
@@ -431,10 +431,10 @@ def _house_lines(here, mind) -> list:
                    + ("; two children share a bed, an infant its carer's" if any(here.person_stage(x) in ("child", "infant") for x in who) else "")
                    + ").")
         fire = b['fittings'].get('hearth') or b['fittings'].get('fire ring')
-        pile = sum(FO.heat_of(c["goods"]) for c in here.things().values() if c.get("door") == bid and not c.get("hidden"))
-        heat = FO.heat_of(st) + pile                                             # its store and its woodpile (D4-92)
+        pile = sum(FL.heat_of(c["goods"]) for c in here.things().values() if c.get("door") == bid and not c.get("hidden"))
+        heat = FL.heat_of(st) + pile                                             # its store and its woodpile (D4-92)
         out.append(f"Its store: {stock} ({food_words(here, bid)}; those who eat from it eat about {len(who) + 1} a night"
-                   + (f", and the fire takes {_heat(here, b):g} heat ({FO.fuel_words(_heat(here, b))}); fuel for about "
+                   + (f", and the fire takes {_heat(here, b):g} heat ({FL.fuel_words(_heat(here, b))}); fuel for about "
                       f"{int(heat // max(_heat(here, b), 1e-9))} such nights" + (" with the woodpile at its door" if pile > 1e-9 else "")
                       if fire else "") + ").")                                   # fuel shown as food is (D4-97; OPEN L-60)
         out += [_cap(x) + "." for x in house_known(here, bid)]                   # known without a roll (brief 4c §6.4)

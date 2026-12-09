@@ -25,7 +25,7 @@ from cybertron2.engine.data import CAPITAL
 from cybertron2.engine.data import LIFE as _LIFE
 from cybertron2.engine.data import SELF_NAMES
 from cybertron2.engine import book as BK
-from cybertron2.engine import forests as FO
+from cybertron2.engine import fuel as FL
 from cybertron2.engine import gear as GE
 from cybertron2.engine import learning as LR
 from cybertron2.engine import packs as PK
@@ -2621,12 +2621,12 @@ def _rest(here, mind, a, party):
 def _fire(here, mind, a, party):
     """A fire in the open for one night (D4-49): cooking where one sleeps out, from carried fuel by its heat, firewood first, as the
     night burns it (D2-157; D4-94)."""
-    need, have = float(here.p["heat"]["open"]), FO.heat_of(here.carried())
+    need, have = float(here.p["heat"]["open"]), FL.heat_of(here.carried())
     if have + 1e-9 < need:
-        raise Refused(f"a fire in the open takes {need:g} heat from what you carry ({FO.fuel_words(need)}); "
+        raise Refused(f"a fire in the open takes {need:g} heat from what you carry ({FL.fuel_words(need)}); "
                       f"you carry {show(have)} heat of fuel")
     here.today().setdefault("fire", {})[here.name] = True
-    return f"You mean to light a fire tonight if you sleep out ({need:g} heat: {FO.fuel_words(need)})."
+    return f"You mean to light a fire tonight if you sleep out ({need:g} heat: {FL.fuel_words(need)})."
 
 
 def _accept(here, mind, a, party):

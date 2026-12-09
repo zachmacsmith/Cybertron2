@@ -19,7 +19,7 @@ import time
 from dataclasses import dataclass
 
 from cybertron2.engine import minds as MD
-from cybertron2.engine import forests as FO
+from cybertron2.engine import fuel as FL
 from cybertron2.engine import agreements as AG, fuse as FUS, knowledge as KN, life as LF, night as N, perceive as PC, prompt as PR, roads as RD, settle as ST, verbs as V
 from cybertron2.engine import evening as EVN, memory as MEM, tags as TG, view as VI
 from cybertron2.engine import core as CORE
@@ -723,7 +723,7 @@ def night_lines(w, rec) -> dict:
             if h and not h["lit"] and (b in (rec.get("fire_need") or {})):             # the fuel it lacked, named (D4-93)
                 need = rec["fire_need"][b]
                 L.append(f"{w.s['buildings'][b]['name']}'s fire could not be lit: not enough fuel in its store or its woodpile "
-                         f"(it needed {need:g} heat: {FO.fuel_words(need)}).")
+                         f"(it needed {need:g} heat: {FL.fuel_words(need)}).")
             if b in rec["breaks"]:
                 L.append(f"{w.s['buildings'][b]['name']} took damage in the night.")
         out[n] = L
