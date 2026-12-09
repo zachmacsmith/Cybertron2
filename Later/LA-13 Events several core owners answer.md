@@ -19,6 +19,7 @@ Milestone 6 merged the wild's slots into hooks; it did not build this. Death and
 
 
 ## Mentioned by
+- [[QA-71 Where the holdings' owner goes|Where the holdings' owner goes (QA-71)]]
 - [[WA-12 Overnight run of 9 to 10 Dec on the restructure|Overnight run of 9 to 10 Dec on the restructure (WA-12)]]
 - [[WA-18 Overnight milestone 6|Overnight milestone 6 (WA-18)]]
 - [[WA-20 Overnight milestone 8|Overnight milestone 8 (WA-20)]]

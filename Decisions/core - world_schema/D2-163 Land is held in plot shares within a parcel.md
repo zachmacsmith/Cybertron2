@@ -21,6 +21,7 @@ the engine's whole-parcel claims
 
 ## Mentioned by
 - [[D2-172 A field carries one crop for each holding on it|A field carries one crop for each holding on it (D2-172)]]
+- [[QA-71 Where the holdings' owner goes|Where the holdings' owner goes (QA-71)]]
 - [[Proposal how buildings fit the other systems (before Package E is…|Proposal: how buildings fit the other systems (before Package E is…]]
 - [[Proposal farming|Proposal: farming]]
 - [[Proposal the landscape generator (a world under the graph)|Proposal: the landscape generator (a world under the graph)]]

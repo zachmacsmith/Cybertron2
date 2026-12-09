@@ -9,7 +9,7 @@ updated: "2026-12-09"
 
 *active · arch · touched 9 Dec (today)*
 
-> **Next:** [[DA-22 engineowners keeps only the owners of records the kernel holds for…|DA-22]]: move feature owners into their features with their behaviour, move-only: herds into a herding folder, sets into wild, buildings into a buildings folder; asks for the dead (shared bodies mechanism, default) and holdings (tenure with parcels, default); then revise the core events proposal ([[LA-13 Events several core owners answer|LA-13]]) to features answering kernel events before building it
+> **Next:** [[DA-22 engineowners keeps only the owners of records the kernel holds for…|DA-22]] and [[DA-23 Every feature lives in one folder under the engine…|DA-23]] built for herding, building, farming, the woods and the wild (all under engine/features/; reap is farming's primitive). Left: the dead ([[QA-70 Where the dead's owner goes|QA-70]]) and set things ([[LA-17 The set things' owner into the wild, with the laid gear and the take…|LA-17]]) wait on the life feature and the wild split; the people's split waits on life. Next: revise the core events proposal ([[LA-13 Events several core owners answer|LA-13]]) to features answering kernel events, then build death first
 
 ## What it is
 Overnight run of 9 to 10 Dec on the restructure: encapsulation and locality, in Zach's order (ratchets, cleanups, herds owner, body and goods, people, buildings, parcels, merged slots, second package)
@@ -21,6 +21,7 @@ Zach's instruction: docs/review/41_architecture/overnight_9dec.md
 ## Linked
 - parent: [[WA-11 Building wave 1 of the overhaul's build plan|Building wave 1 of the overhaul's build plan (WA-11)]]
 - under it: [[DA-22 engineowners keeps only the owners of records the kernel holds for…|engine/owners/ keeps only the owners of records the kernel holds for… (DA-22)]] (live)
+- under it: [[DA-23 Every feature lives in one folder under the engine…|Every feature lives in one folder under the engine… (DA-23)]] (live)
 - under it: [[LA-6 Death and birth|Death and birth (LA-6)]] (open)
 - under it: [[LA-8 Seven of the buildings' owner's operations set one field whose shape…|Seven of the buildings' owner's operations set one field whose shape… (LA-8)]] (open)
 - under it: [[LA-9 Tests set a building's fields straight into the store|Tests set a building's fields straight into the store (LA-9)]] (open)
@@ -31,8 +32,12 @@ Zach's instruction: docs/review/41_architecture/overnight_9dec.md
 - under it: [[LA-14 The woods cannot be uninstalled yet|The woods cannot be uninstalled yet (LA-14)]] (closed)
 - under it: [[LA-15 The woods' signs|The woods' signs (LA-15)]] (open)
 - under it: [[LA-16 The woods' table|The woods' table (LA-16)]] (open)
+- under it: [[LA-17 The set things' owner into the wild, with the laid gear and the take…|The set things' owner into the wild, with the laid gear and the take… (LA-17)]] (open)
 - under it: [[OA-16 Write the wild's split as a proposal|Write the wild's split as a proposal (OA-16)]] (done)
 - under it: [[QA-69 Whether to carry on making the woods removable|Whether to carry on making the woods removable (QA-69)]] (closed)
+- under it: [[QA-70 Where the dead's owner goes|Where the dead's owner goes (QA-70)]] (open)
+- under it: [[QA-71 Where the holdings' owner goes|Where the holdings' owner goes (QA-71)]] (closed)
+- under it: [[QA-72 Where features live|Where features live (QA-72)]] (closed)
 - under it: [[WA-13 Overnight milestone 1|Overnight milestone 1 (WA-13)]] (done)
 - under it: [[WA-14 Overnight milestone 2|Overnight milestone 2 (WA-14)]] (done)
 - under it: [[WA-15 Overnight milestone 3|Overnight milestone 3 (WA-15)]] (done)
@@ -45,7 +50,11 @@ Zach's instruction: docs/review/41_architecture/overnight_9dec.md
 
 ## Mentioned by
 - [[DA-22 engineowners keeps only the owners of records the kernel holds for…|engine/owners/ keeps only the owners of records the kernel holds for… (DA-22)]]
+- [[DA-23 Every feature lives in one folder under the engine…|Every feature lives in one folder under the engine… (DA-23)]]
 - [[QA-69 Whether to carry on making the woods removable|Whether to carry on making the woods removable (QA-69)]]
+- [[QA-70 Where the dead's owner goes|Where the dead's owner goes (QA-70)]]
+- [[QA-71 Where the holdings' owner goes|Where the holdings' owner goes (QA-71)]]
+- [[QA-72 Where features live|Where features live (QA-72)]]
 - [[WA-13 Overnight milestone 1|Overnight milestone 1 (WA-13)]]
 - [[WA-14 Overnight milestone 2|Overnight milestone 2 (WA-14)]]
 - [[WA-15 Overnight milestone 3|Overnight milestone 3 (WA-15)]]
@@ -64,4 +73,5 @@ Zach's instruction: docs/review/41_architecture/overnight_9dec.md
 - [[LA-14 The woods cannot be uninstalled yet|The woods cannot be uninstalled yet (LA-14)]]
 - [[LA-15 The woods' signs|The woods' signs (LA-15)]]
 - [[LA-16 The woods' table|The woods' table (LA-16)]]
+- [[LA-17 The set things' owner into the wild, with the laid gear and the take…|The set things' owner into the wild, with the laid gear and the take… (LA-17)]]
 - [[OA-16 Write the wild's split as a proposal|Write the wild's split as a proposal (OA-16)]]
