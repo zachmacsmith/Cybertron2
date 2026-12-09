@@ -8,7 +8,7 @@ Logs in the run directory: run.json, turns.jsonl, days.jsonl, perception.jsonl, 
 """
 
 from __future__ import annotations
-from cybertron2.engine.owners import herds as HO
+from cybertron2.engine.herding import state as HO
 from cybertron2.engine.owners import people as PE
 
 import concurrent.futures as cf
@@ -30,7 +30,7 @@ from cybertron2.engine.world import Refused
 from cybertron2.engine import book as BK
 from cybertron2.engine import bots_livelihood as BLV
 from cybertron2.engine import farm as FM
-from cybertron2.engine import herds as HD
+from cybertron2.engine.herding import herds as HD
 from cybertron2.engine import keeping as KP
 from cybertron2.engine import labour as LA
 from cybertron2.engine import layout as LY

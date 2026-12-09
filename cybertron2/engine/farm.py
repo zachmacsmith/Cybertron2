@@ -15,7 +15,7 @@ engine's.
 """
 from __future__ import annotations
 from cybertron2.engine.owners import goods as GO
-from cybertron2.engine.owners import herds as HO
+from cybertron2.engine.herding import state as HO
 from cybertron2.engine.owners import parcels as PA
 from cybertron2.engine.owners.holdings import (  # noqa: F401  the holdings' queries and operations
     REC, broken_now, crop_ended, crop_now, dead_now, holdings, layout, plots_of, record, records, shares, soil_now, unclaimed, whole)
@@ -29,7 +29,7 @@ from cybertron2.engine.world import and_list
 from cybertron2.engine import tags as TG
 from cybertron2.engine.outcomes import Bern
 
-from cybertron2.engine.owners.herds import ROLE_OF, ROLE_WORD, ROLES, head, herd_words  # noqa: F401  the herds' queries
+from cybertron2.engine.herding.state import ROLE_OF, ROLE_WORD, ROLES, head, herd_words  # noqa: F401  the herds' queries
 
 
 # ---------------------------------------------------------------------- crops: shared arithmetic
@@ -1151,7 +1151,7 @@ def night(w) -> dict:
     _crops(w, rec)
     from cybertron2.engine import strips as STR                              # strips below a plot (u3 §1.3)
     STR.night(w, rec)
-    from cybertron2.engine import herds as HD
+    from cybertron2.engine.herding import herds as HD
     HD.night(w, rec)                                                         # fences, splitting, wandering, roads (D2-117 to D2-131)
     from cybertron2.engine import layout as LY
     LY.regrow(w)                                                             # hidden ways grow back unused (D2-92)

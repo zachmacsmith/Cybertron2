@@ -150,12 +150,12 @@ class Here:
 
     def pack_ox(self, want=None):
         """A herd of one's household here with an ox one could lead as a pack ox (one must carry a harness), else None (D2-136)."""
-        from cybertron2.engine import herds as HD
+        from cybertron2.engine.herding import herds as HD
         return HD.pack_ox_for(self._w, self.name, want)
 
     def led(self) -> list:
         """The beasts one is leading, here with one (D2-136): [(id, name, oxen)]."""
-        from cybertron2.engine import herds as HD
+        from cybertron2.engine.herding import herds as HD
         return [(hid, self._w.s["herds"][hid]["name"], int(self._w.s["herds"][hid].get("oxen", 0))) for hid in HD.led_by(self._w, self.name)]
 
     def units(self) -> int:

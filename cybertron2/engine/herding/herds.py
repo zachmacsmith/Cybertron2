@@ -15,7 +15,7 @@ Finds of a herd on the road and a split noticed while driving are fuse calls (ro
 an open gate, a fence's state and one's own pasture empty are signs read by the noticing rule (signs.py ASTRAY).
 """
 from __future__ import annotations
-from cybertron2.engine.owners import herds as HO
+from cybertron2.engine.herding import state as HO
 from cybertron2.engine.owners import holdings as HL
 from cybertron2.engine.owners import parcels as PA
 

@@ -8,7 +8,7 @@ from __future__ import annotations
 from cybertron2.engine.owners import buildings as BD
 from cybertron2.engine.owners import goods as GO
 from cybertron2.engine.owners import dead as DE
-from cybertron2.engine.owners import herds as HO
+from cybertron2.engine.herding import state as HO
 from cybertron2.engine.owners import parcels as PA
 from cybertron2.engine.owners import people as PE
 from cybertron2.engine.owners import sets as SE

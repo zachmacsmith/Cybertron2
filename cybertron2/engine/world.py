@@ -43,7 +43,7 @@ from cybertron2.engine.amounts import show, show_fine  # noqa: F401  (read throu
 from cybertron2.engine.owners import body as BO
 from cybertron2.engine.owners import buildings as BD
 from cybertron2.engine.owners import goods as GO
-from cybertron2.engine.owners import herds as HO
+from cybertron2.engine.herding import state as HO
 from cybertron2.engine.owners import holdings as HL
 from cybertron2.engine.owners import parcels as PA
 from cybertron2.engine.owners import people as PE
@@ -369,7 +369,7 @@ class World:
         cap = float(self.p["carry"]["foot"]) + max((ITEMS[i].get("carry", 0) for i in g if g[i] >= 1 and ITEMS[i].get("carry")
                                                     and (track or not ITEMS[i].get("track"))), default=0)
         if oxen is None:
-            from cybertron2.engine import herds as HD
+            from cybertron2.engine.herding import herds as HD
             oxen = HD.pack_oxen(self, name)
         if oxen:
             from cybertron2.engine.data import HERDS

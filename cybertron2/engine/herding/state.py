@@ -1,4 +1,4 @@
-"""The herds' owner (DA-20): the one place a herd record changes. Every write to `s["herds"]` goes through an operation here, each
+"""The herds' owner (DA-20; with herding, DA-22): the one place a herd record changes. Every write to `s["herds"]` goes through an operation here, each
 a thing that happens to a herd in the world; the rest of the engine reads herds and calls these. A leaf: it knows the store
 (`w.s`, `w.apply`) and the data tables, nothing of the features that use herds, so any module may import it.
 

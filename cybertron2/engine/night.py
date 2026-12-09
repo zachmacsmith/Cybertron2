@@ -23,7 +23,7 @@ from cybertron2.engine import environment as EV
 from cybertron2.engine import farm as FM
 from cybertron2.engine import fuel as FL
 from cybertron2.engine import gear as GE
-from cybertron2.engine import herds as HD
+from cybertron2.engine.herding import herds as HD
 from cybertron2.engine import labour as LA
 from cybertron2.engine import layout as LY
 from cybertron2.engine import packages as PKG

@@ -15,6 +15,7 @@ from __future__ import annotations
 from types import SimpleNamespace
 
 from cybertron2.engine import farm as FM
+from cybertron2.engine.herding import herds as HD
 from cybertron2.engine.data import CROPS as CROPS_
 from cybertron2.engine.world import num_word
 from cybertron2.engine import packs as PK
@@ -1128,7 +1129,7 @@ def person_context(here, who):
                                 and n in w.s["institutions"][hh]["members"] for n, q in w.s["people"].items())
     x = SimpleNamespace(who=who, a=a, stage=w.s["people"][who].get("stage", "adult"), cold=here.cold(), bereaved=bereaved,
                         weapon=bool(w.weapon(who)))
-    from cybertron2.engine import herds as HD, life as LF
+    from cybertron2.engine import life as LF
     p = w.s["people"][who]
     x.babies = bool(LF.infants_of(w, who)) and p.get("sex") == "f"
     led = HD.led_by(w, who)
