@@ -63,7 +63,7 @@ one). The feature's writes and its behaviour stay in one place, and `world.py` n
 ## Affects
 
 `engine/world.py` (the four primitives); `engine/packages.py` (new hook points); life, farming and building as features answering;
-reused); deferrals LA-6, LA-10, LA-11 and LA-13.
+deferrals LA-6, LA-10, LA-11 and LA-13.
 
 ## History
 
