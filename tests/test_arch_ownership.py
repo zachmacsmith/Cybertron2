@@ -14,7 +14,7 @@ WRITES = {  # per record kind: places that change it from outside its owner
     "acts": 1,
     "agreements": 10,
     "books": 1,
-    "buildings": 1,
+    "buildings": 4,
     "claims": 20,
     "containers": 5,
     "events": 1,
@@ -25,7 +25,7 @@ WRITES = {  # per record kind: places that change it from outside its owner
     "mind": 4,
     "nodes": 2,
     "offers": 5,
-    "parcels": 4,
+    "parcels": 1,
     "people": 12,
     "roads": 4,
     "unknown": 5,
@@ -86,6 +86,8 @@ READS = {  # per record kind: places that reach it from outside its owner
 # left: plots changing hands (world.p_plots, claims and holdings at once) and three building raises the measure maps to parcels.
 # wild 142 -> 146 statements (9 Dec): the wild's writes to parcels (its plants, willow, shallows, a dam, a hunt's kills) name the
 # parcels' owner (four files), where they wrote through set_res, set and the store.
+# buildings writes 1 -> 4, parcels 4 -> 1 (9 Dec): raise makes a building on a parcel (world.p_raise, through world._new_building,
+# not yet a leaf), so the measure counts its three applications in verbs.py under buildings, where it counted them under parcels.
 OTHER = {"largest import cycle": 39, "imports inside functions": 414, "wild imports into the engine": 146, "engine modules wild imports": 28, "wild slot kinds": 44}
 
 

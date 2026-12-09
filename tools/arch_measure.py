@@ -73,7 +73,7 @@ PRIMS = {
     "set_thing": "containers", "lay": "containers", "unlay": "containers", "gear_night": "containers", "rot": "containers",
     "mend": "containers",
     "draw": "parcels", "add_res": "parcels", "set_res": "parcels", "set_share": "parcels", "shares": "parcels", "plots": "parcels",
-    "raise": "parcels",
+    "raise": "buildings",
     "new_herd": "herds", "split_herd": "herds",
     "admit": "institutions", "leave": "institutions", "found": "institutions", "office": "institutions", "learn": "know",
     "depart": "people", "arrive": "people", "harm": "people", "die": "people", "born": "people", "partner": "people",
