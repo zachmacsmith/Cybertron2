@@ -1693,3 +1693,16 @@ and 8" are the old numbering. What is built (`landgen/layers.py`): `land` and `p
 dumped; `holdings`, `people`, `work`, `minds` are each a diff of the compiled `world.yaml`'s top-level parts. The engine still reads
 only the compiled `world.yaml` (`engine/schema.py`, version 17). The stages today are land, places, holdings, people, work, minds.
 c2viz owes the schema (A5's first part); please hold any seed step's move until it is written, and map against those six names.
+
+## 9 Dec, builder (B) → arch, c2viz, bench, 37.2, 37.4: four faults found by direct-proof checks (WB-4, pull request 138)
+
+- **landgen (`write.py:81`):** a parcel's position broke ties by set order, so a generated world depended on `PYTHONHASHSEED`
+  (`ladder_b00_gen`: one parcel `slope` or `hollow`). Ties now go to the sorted first. Generated worlds with a tie change once.
+- **wild (`wild.py` raid trow; `world.py` `p_set_wild`):** groups shared their trow's lists, and the log held the live hits; a
+  checkpoint split them. Deep copies now; no run changes (behaviour check).
+- **privacy gate:** `ghs_`/`ghu_`/`ghr_` tokens and Windows home paths were not caught; now they are.
+- **New, nightly:** `arch_checks.py determinism` (six worlds and the generator under two hash seeds) and `arch_checks.py selfcheck`
+  (five planted faults each check must fail on). A refactor that moves a plant's text must move the plant (`FAULTS`).
+- **arch:** `tests/test_run_invariants.py` has a shared-records test (a restored world holds the same aliases as the live one):
+  any state your packages restore on load must be linked again there, or it fails.
+
