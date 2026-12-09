@@ -17,6 +17,7 @@ an open gate, a fence's state and one's own pasture empty are signs read by the 
 from __future__ import annotations
 from cybertron2.engine.owners import herds as HO
 from cybertron2.engine.owners import holdings as HL
+from cybertron2.engine.owners import parcels as PA
 
 import math
 
@@ -91,7 +92,7 @@ def _fences(w, rec):
                 fc["level"] = int(fc["level"]) - 1
                 rec["herds"].append(("fence decayed", pid, fc["level"]))
             fc["mend"] = 0.0
-        w.apply("set", par["node"], ref=("parcel", pid), field="fence", value=fc)
+        PA.fence(w, par["node"], pid, fc)
 
 
 # ---------------------------------------------------------------------- wandering on the node (D2-117, D2-123)

@@ -16,6 +16,7 @@ import re
 from types import SimpleNamespace
 
 from cybertron2.engine.owners import people as PE
+from cybertron2.engine.owners import parcels as PA
 from cybertron2.engine import minds as MD
 from cybertron2.engine import farm as FM, knowledge as KN, signs as SG
 from cybertron2.engine.data import COVERS, FITTINGS, NOTICING, TECHNIQUES
@@ -642,7 +643,7 @@ def _shut_gate(w, name, pid) -> bool:
     holders = {cl["claimant"] for cl in w.claims_on(("parcel", pid))}
     if fc.get("gate") != "open" or not ({name, w.household_of(name)} & holders):
         return False
-    w.apply("set", w.s["parcels"][pid]["node"], ref=("parcel", pid), field="fence", value={**fc, "gate": "shut"})
+    PA.fence(w, w.s["parcels"][pid]["node"], pid, {**fc, "gate": "shut"})
     return True
 
 

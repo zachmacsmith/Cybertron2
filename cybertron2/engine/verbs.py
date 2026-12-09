@@ -9,6 +9,7 @@ from cybertron2.engine.owners import buildings as BD
 from cybertron2.engine.owners import goods as GO
 from cybertron2.engine.owners import dead as DE
 from cybertron2.engine.owners import herds as HO
+from cybertron2.engine.owners import parcels as PA
 from cybertron2.engine.owners import people as PE
 from cybertron2.engine.owners import sets as SE
 
@@ -783,10 +784,7 @@ def _y_chance(w) -> None:
                 here.apply("create", dst=w.out, item=by, qty=1, why=w.tech)
                 w.extra_got = f" and a {by}"
         if w.got > 0:                                                           # the day's kills on this ground, for its signs (D4-74)
-            rec = here.parcels()[key].get("hunted") or {}
-            kills = list(rec.get("kills") or []) if rec.get("day") == here.day else []
-            kills.append({"by": here.name, "meat": w.got, "hide": bool(w.extra_got)})
-            here.apply("set", ref=("parcel", key), field="hunted", value={"day": here.day, "kills": kills})
+            here.do(PA.hunted, key, {"by": here.name, "meat": w.got, "hide": bool(w.extra_got)})
     if armed and t.get("wear"):
         here.apply("wear", container=here.hands, item=armed, uses=t["wear"])
 
@@ -2686,13 +2684,9 @@ def _clear_built(here, pid, name, done, party) -> str:
     need = float(CLEARING["built"][p["cover"]]) * float(p["size"])
     got = round(float(p.get("clearing_built") or 0.0) + done, 2)
     if got + 1e-9 < need:
-        here.apply("set", ref=("parcel", pid), field="clearing_built", value=got)
+        here.do(PA.clearing_built, pid, got)
         return f"You cleared ground for building at {name}: about {max(0, round(need - got, 1)):g} units of work left before it is built ground."
-    cover = p["cover"]
-    for f, v in (("cover", "built"), ("clearing_built", None), ("clearing", None), ("was", cover), ("crop", None), ("shares", None)):
-        here.apply("set", ref=("parcel", pid), field=f, value=v)
-    if "grass" in p["res"]:
-        here.apply("set_res", parcel=pid, key="grass", fields={"S": 0.0, "K": 0.0})
+    here.do(PA.cleared_for_building, pid)
     who = party or here.household() or here.name
     held = bool(here.claims(("parcel", pid)))
     if not held:
@@ -2712,12 +2706,10 @@ def _clear(here, pid, name, done, party) -> str:
     need = float(CLEARING[p["cover"]]) * float(p["size"])
     got = round(float(p.get("clearing") or 0.0) + done, 2)
     if got + 1e-9 < need:
-        here.apply("set", ref=("parcel", pid), field="clearing", value=got)
+        here.do(PA.clearing, pid, got)
         return f"You cleared ground at {name}: about {max(0, round(need - got))} units of work left before it is a field."
-    cover = p["cover"]
-    for f, v in (("cover", "field"), ("clearing", None), ("was", cover), ("crop", None), ("last_crop", "fallow"), ("broken", 0.0),
-                 ("fertility", p.get("fertility") if p.get("fertility", 1.0) != FM.base(p) else float(CLEARING["fertility"][cover]) * FM.base(p))):
-        here.apply("set", ref=("parcel", pid), field=f, value=v)
+    here.do(PA.cleared_to_field, pid, p.get("fertility") if p.get("fertility", 1.0) != FM.base(p)
+            else float(CLEARING["fertility"][p["cover"]]) * FM.base(p))
     who = party or here.household() or here.name
     held = bool(here.claims(("parcel", pid)))
     if not held:

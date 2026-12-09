@@ -4,6 +4,7 @@ goes through the chokepoint at the node where it happens (D4-35).
 """
 from __future__ import annotations
 
+from cybertron2.engine.owners import parcels as PA
 from cybertron2.engine import knowledge as KN
 from cybertron2.engine.data import EDIBLE, ITEMS, TECHNIQUES
 from cybertron2.engine import learning as LR
@@ -90,10 +91,7 @@ def settle_fights(w, today) -> list:
         home = [x for x in w.homes(t) if w.s["buildings"][x]["node"] == node]
         pid = w.s["buildings"][home[0]]["parcel"] if home else TH.spot_of(w, t)
         if pid in w.s["parcels"]:                                               # where it happened, for its signs (D4-74)
-            prev = w.s["parcels"][pid].get("fight") or {}
-            fights = list(prev.get("fights") or []) if prev.get("day") == w.d else []
-            fights.append({"by": by, "target": t, "outcome": r["outcome"]})
-            w.apply("set", node, ref=("parcel", pid), field="fight", value={"day": w.d, "fights": fights})
+            PA.fought(w, node, pid, [{"by": by, "target": t, "outcome": r["outcome"]}])
         out.append(r)
     return out
 
@@ -118,9 +116,7 @@ def _break_in_to_hurt(w, node, by, bid, b, inside, gd, holders, P, X, rng) -> di
             break
     pid = b["parcel"]
     if pid in w.s["parcels"] and fights:                                        # where it happened, for its signs (D4-74)
-        prev = w.s["parcels"][pid].get("fight") or {}
-        old = list(prev.get("fights") or []) if prev.get("day") == w.d else []
-        w.apply("set", node, ref=("parcel", pid), field="fight", value={"day": w.d, "fights": old + fights})
+        PA.fought(w, node, pid, fights)
     return {"kind": "raid", "aim": "hurt", "by": by, "building": bid, "outcome": "broke in" if fights else "broke in, nobody inside",
             "fights": fights}
 

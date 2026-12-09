@@ -16,6 +16,7 @@ engine's.
 from __future__ import annotations
 from cybertron2.engine.owners import goods as GO
 from cybertron2.engine.owners import herds as HO
+from cybertron2.engine.owners import parcels as PA
 from cybertron2.engine.owners.holdings import (  # noqa: F401  the holdings' queries and operations
     REC, broken_now, crop_ended, crop_now, dead_now, holdings, layout, plots_of, record, records, shares, soil_now, unclaimed, whole)
 
@@ -718,12 +719,12 @@ def _fence(here, mind, tech, key, place_name, out, mult, a, y):
     leads = not led or KN.level(mind, led) in ("capable", "known")
     if fc["built"]:
         fc["mend"] = round(float(fc.get("mend", 0.0)) + mult, 3)
-        here.apply("set", ref=("parcel", key), field="fence", value=fc)
+        here.do(PA.fence, key, fc)
         return 0.0, None, f"You mended the {word} round {place_name}.", ("parcel", key)
     day = str(here.day)
     p = (fc.get("pending") or {}).get(day, {"units": 0.0, "led": False})
     fc["pending"] = {day: {"units": round(p["units"] + mult, 3), "led": p["led"] or leads}}
-    here.apply("set", ref=("parcel", key), field="fence", value=fc)
+    here.do(PA.fence, key, fc)
     done = min(1.0, (fc["units"] + fc["pending"][day]["units"]) / need["units"])
     how = "" if leads else f" (it holds only if someone who knows {KN.label(led)} works on it today)"
     return 0.0, None, f"You worked on a {word} round {place_name}: about {round(done * 100):d} parts in a hundred done{how}.", ("parcel", key)
@@ -736,7 +737,7 @@ def _gate(here, key, place_name, to):
     fc["gate"] = to
     if to == "open":
         fc["opened"] = {"day": here.day, "by": here.name}
-    here.apply("set", ref=("parcel", key), field="fence", value=fc)
+    here.do(PA.fence, key, fc)
     holders = [c["claimant"] for c in here.claims(("parcel", key))]
     people = sorted({m for x in holders for m in ([x] if x in here.people() else (here.households().get(x) or {}).get("members", []))})
     here.event("gate", f"{here.name} {'opened the gate of ' + place_name + ' and left it open' if to == 'open' else 'shut the gate of ' + place_name}",
@@ -994,7 +995,7 @@ def _reap(here, tech, key, place_name, out, mult, f, y, h=None):
             word += f" {the_part(names, par, h)} is cut." if named(par) else f" {place_name} is cut."
         return green, CROPS[c["crop"]]["green"], word, ("parcel", key)
     here.apply("draw", parcel=key, key="crop", qty=got, **({"holder": h} if h is not None else {}))
-    c = dict(record(here.parcels()[key], h)["crop"])                           # the draw took its ground with it (world.p_draw)
+    c = dict(record(here.parcels()[key], h)["crop"])                           # the draw took its ground with it (holdings.reaped)
     c["left"] = crop_left(f, c)
     here.do(crop_now, key, h, c)
     gives = CROPS[c["crop"]]["gives"]
@@ -1020,10 +1021,7 @@ def _slaughter(here, key, out, a, y):
     gives = y["gives"][role]
     for item, q in gives.items():
         here.apply("create", dst=out, item=item, qty=q, why="slaughter")
-    rec = here.parcels()[key].get("slaughter") or {}                          # the day's kills on this ground, for its signs (D4-71)
-    kills = list(rec.get("kills") or []) if rec.get("day") == here.day else []
-    kills.append({"beast": ROLE_WORD[role][0], "herd": h["name"], "by": here.name})
-    here.apply("set", ref=("parcel", key), field="slaughter", value={"day": here.day, "kills": kills})
+    here.do(PA.slaughtered, key, {"beast": ROLE_WORD[role][0], "herd": h["name"], "by": here.name})   # for its signs (D4-71)
     word =f"You slaughtered a {ROLE_WORD[role][0]} of {h['name']}: " + ", ".join(f"{q:g} {i}" for i, q in gives.items()) + "."
     return 0.0, None, word, ("herd", hid)
 
@@ -1332,8 +1330,7 @@ def _herds(w, rec):
         HO.lactate(w, node, hid, round(max(0.0, milk), 4))
         dS = (par["res"].get("dung") or {}).get("S", 0.0)                       # dung where they stand
         kept = 1 + stalled * (float(FITTINGS["stalls"]["dung"]) - 1)             # dung kept in the stalls (D2-45)
-        w.apply("set_res", node, parcel=pid, key="dung", fields={"S": round(dS + n * float(cp["dung"]) * kept / year, 4)},
-                init={"S": 0.0, "K": 1e9, "r": 0.0})
+        PA.dunged(w, node, pid, round(dS + n * float(cp["dung"]) * kept / year, 4))
         if par["cover"] == "field":                                            # grazed stubble and fallow (D4-39), holding by holding
             r, level = f["grazed"]
             dd = 1 - (1 - float(r)) ** (1 / slot)
