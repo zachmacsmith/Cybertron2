@@ -1,29 +1,31 @@
 """The packages (W-112; proposals/feature_packages.md §4; target.md §15): a feature that is a package declares, in one manifest
-(`PACKAGE` in its `package.py`), what it adds to the engine, slot by slot; the core reads the slots and names no package.
+(`PACKAGE` in its `package.py`), what it adds to the engine; the core reads it through this module and names no package.
 
 `INSTALLED` is the composition root: the packages, in load order. A manifest names its code by dotted path ("module:attribute"),
-resolved when a slot is read, so loading the manifests imports no feature code and no import runs in a circle.
+resolved when the core first reads it, so loading the manifests imports no feature code and no import runs in a circle. At load
+each named function is checked, from its source, to take the arguments the core passes it (QA-67).
 
-The slots, each built when a feature first needed it (target.md §15 item 6), and the core module that reads it:
+A manifest fills three kinds of slot (QA-67):
+
+- **hooks** (`HOOKS`): {point: ref or refs}, each point's arguments declared once; the core reads `hook("work.lead")`.
+  `work` (a technique's work, the tend act), `day` (the day's steps), `signs` (what is sensed), `building` (a building's line, a
+  rate at its fittings), `place` (spate, rats, what is stocked).
+- **keyed records** (`RECORDS`): (key, {part: ref}), each part's arguments declared; the core reads `records(name)` or
+  `keyed(name, key)`. `renewal` (a nightly rule: rule, context, after), `monuments` (a monument kind: site, upgrade, repair, sound,
+  broke_signs).
+- **registries**: declarative entries the core joins or orders by their own key:
 
 | Slot | Holds | Read by |
 |---|---|---|
 | `rows` | (table, how, ref): rows or fields joined onto a shared table (`_joined`'s layers) | data.py |
 | `night` | (name, ref, after): a part of the night, run after the named core part | night.parts |
 | `here` | (namespace, ref): a class (here, world) giving the package's reads at a place: `here.<namespace>` | here.Here |
-| `work` | {point: ref or refs}: a package's parts of a technique's work, each point's arguments declared (`HOOKS`) | verbs._technique, verbs (take), verbs._tend, knowledge.ready |
-| `day` | {point: ref or refs}: a package's parts of the day: at dawn, the plans, an act's cost, after the acts, a lesson, a bot's units left |
-| `signs` | {point: ref or refs}: what a package adds to the signs: at a place, on a parcel, a parcel's context, after the facts, how a kill is read, the readings one has |
-| `building` | {point: ref or refs}: a package's parts of buildings: a building's line as seen, a rate at its fittings |
-| `place` | {point: ref or refs}: what a package says of a place's state: water in spate, rats about, a stock stocked at a world's making |
-| `yields` | (kind, ref): a technique's yield kind and its handler (work.Work) | verbs._technique |
-| `renewal` | (name, {rule, context?, after?}): a nightly renewal rule, one record (`RECORDS`) | renewal |
-| `monuments` | (monument, {site?, upgrade?, repair?, sound?, broke_signs?}): a monument kind's own parts, one record (`RECORDS`) | verbs, knowledge, signs (`keyed`) |
+| `yields` | (kind, ref): a technique's yield kind and its handler (work.Work) | work.handlers |
 | `when` | (key, ref (here, value) -> bool): a condition a sign row's `when` may name | perceive |
 | `faces` | (verb, ref (argument maker) -> [faces]): faces a package adds to a core act | verbs.VERB |
 | `who` | (name, ref (here) -> bool): a condition a shape may name | iface.allowed |
-| `builds` | modules with reads(what), build(here, mind, a, party, what), left(here, what, a): parts a package builds | verbs._build |
-| `sets` | modules with sets(thing), set_gap(here, mind, a), set_cost(here, a): things a package sets | verbs._set, verbs.cost |
+| `builds` | modules with reads(what), build(here, mind, a, party, what), left(here, what, a): parts it builds | verbs._build |
+| `sets` | modules with sets(thing), set_gap(here, mind, a), set_cost(here, a): things it sets | verbs._set, verbs.cost |
 | `goods_kinds` | (kind, ref () -> goods): goods added to a kind a book's rule may name, or a kind added | book.kind_goods |
 | `seed` | (name, ref (w, spec), after): a step of a world's making, after the named core step | world.seed_steps |
 | `bot_policies` | modules registering livelihood policies (bots_livelihood.policy) when read | bots_livelihood |
@@ -78,7 +80,8 @@ RECORDS = {
 }
 
 # The hooks (QA-67): a slot that is a mapping {point: ref, or a tuple of refs}, each point declared once here with the positional
-# arguments the core calls it with, checked at load from the source. A core site reads `hook("work.lead")`: the point's callables from every package, in load order.
+# arguments the core calls it with, checked at load from the source. A core site reads `hook("work.lead")`: the point's callables
+# from every package, in load order.
 HOOKS = {
     "work": {"lead": 3,        # (here, technique row, act) -> leader or None: who leads one's work (a party's hunt)
              "check": 5,       # (here, tech, technique row, act, leader) -> act: a package's checks once the ways are known

@@ -1,5 +1,5 @@
-"""The wild package's livelihood bots (W-69; D2-256; the `bot_policies` slot and the `day.bot_spare` point): the `runs` policy, fishing the
-river's runs, and what any bot does with units left, wild food near home worth the work (or, with the knob `fallback: hunt`, the
+"""The wild package's livelihood bots (W-69; D2-256; the `bot_policies` slot and the `day.bot_spare` point): the `runs` policy,
+fishing the river's runs, and what any bot does with units left, wild food near home worth the work (or, with the knob `fallback: hunt`, the
 woods). The bots' framework (the policies' registry, the day's view, the plan, the rules every livelihood shares) is
 engine/bots_livelihood.py."""
 from __future__ import annotations
