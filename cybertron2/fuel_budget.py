@@ -38,7 +38,7 @@ from cybertron2.engine import agreements as AG, labour as LA, night as N, proces
 from cybertron2.engine.data import FITTINGS, ITEMS, TECHNIQUES
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
-from cybertron2.engine import buildings as BL
+from cybertron2.engine.building import buildings as BL
 from cybertron2.engine import knowledge as KN
 
 FUELS = ("firewood", "timber", "charcoal")

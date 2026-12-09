@@ -21,7 +21,7 @@ from cybertron2.engine import minds as MD
 from cybertron2.engine import farm as FM, knowledge as KN, signs as SG
 from cybertron2.engine.data import COVERS, FITTINGS, NOTICING, RESOURCES, TECHNIQUES
 from cybertron2.engine.here import Here, Mind
-from cybertron2.engine import buildings as BL
+from cybertron2.engine.building import buildings as BL
 from cybertron2.engine import layout as LY
 from cybertron2.engine import lore as LO
 from cybertron2.engine import packages as PKG

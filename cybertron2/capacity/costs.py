@@ -20,7 +20,7 @@ from cybertron2.engine.data import CLEARING, FITTINGS, ITEMS, PHYSICS, ROOMS, TE
 from cybertron2.capacity import food as FD, rotation as RO
 from cybertron2.capacity import cal as CAL
 from cybertron2.capacity import graph as GRA
-from cybertron2.engine import buildings as BU
+from cybertron2.engine.building import buildings as BU
 
 
 def worker_day(w) -> float:

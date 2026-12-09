@@ -11,13 +11,13 @@ from dataclasses import dataclass, field
 
 from cybertron2.engine import life as LF, needs as NE
 from cybertron2.engine.owners import body as BO
-from cybertron2.engine.owners import buildings as BD
+from cybertron2.engine.building import state as BD
 from cybertron2.engine.owners import goods as GO
 from cybertron2.engine.owners import parcels as PA
 from cybertron2.engine.owners import people as PE
 from cybertron2.engine.data import DECAY, EDIBLE, FITTINGS, ITEMS, THINGS
 from cybertron2.engine import book as BK
-from cybertron2.engine import buildings as BL
+from cybertron2.engine.building import buildings as BL
 from cybertron2.engine import climate as CL
 from cybertron2.engine import environment as EV
 from cybertron2.engine import farm as FM

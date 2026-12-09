@@ -7,7 +7,8 @@ from __future__ import annotations
 import copy
 import math
 
-from cybertron2.engine import buildings as BL, fuel as FL, farm as FM, knowledge as KN, perceive as PC, verbs as V
+from cybertron2.engine import fuel as FL, farm as FM, knowledge as KN, perceive as PC, verbs as V
+from cybertron2.engine.building import buildings as BL
 from cybertron2.engine import packs as PK
 from cybertron2.engine.data import FUSE, ITEMS, MODIFIERS, MONUMENTS, TECHNIQUES, TIERS
 from cybertron2.engine.here import CONDITION, show

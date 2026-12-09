@@ -41,7 +41,7 @@ import yaml
 from cybertron2.engine.errors import PlaceError, Refused  # noqa: F401  (read through world by most modules)
 from cybertron2.engine.amounts import show, show_fine  # noqa: F401  (read through world by most modules)
 from cybertron2.engine.owners import body as BO
-from cybertron2.engine.owners import buildings as BD
+from cybertron2.engine.building import state as BD
 from cybertron2.engine.owners import goods as GO
 from cybertron2.engine.herding import state as HO
 from cybertron2.engine.owners import holdings as HL
@@ -170,7 +170,7 @@ class World:
                   messages=self._message_limit(name))
 
     def _new_building(self, bid, b):
-        from cybertron2.engine import buildings as BL
+        from cybertron2.engine.building import buildings as BL
         s = self.s
         goods = _goods(b.get("stock"), f"building {bid}")
         cid = GO.stock(s, bid, goods)
@@ -191,7 +191,7 @@ class World:
     def _fit_seed_free(self, specs) -> None:
         """The default free floor of seeded buildings (D4-85) only while each parcel keeps ground for a small room: where it would
         not, those buildings are seeded with none, last first."""
-        from cybertron2.engine import buildings as BL
+        from cybertron2.engine.building import buildings as BL
         from cybertron2.engine.data import SPACE
         s = self.s
         keep = int(SPACE["seed_keep_ground"])
@@ -897,7 +897,7 @@ def seed_buildings(w, spec) -> None:
     for bid, b in (spec.get("buildings") or {}).items():
         w._new_building(bid, b)
     w._fit_seed_free(spec.get("buildings") or {})
-    from cybertron2.engine import buildings as BL
+    from cybertron2.engine.building import buildings as BL
     if BL.levels_on(w):                                                  # shelter in levels (brief 4 §3): from the coarse condition
         for bid, b in s["buildings"].items():
             BD.levelled(s, bid, (spec.get("buildings") or {}).get(bid, {}).get("level", BD.LEVEL_OF_COND.get(int(b["condition"]), 5)))
@@ -1018,7 +1018,7 @@ def seed_knowledge(w, spec) -> None:
 
 def seed_stores(w, spec) -> None:
     """What does not fit in a store lies at its door."""
-    from cybertron2.engine import buildings as BL
+    from cybertron2.engine.building import buildings as BL
     BL.install(w)                                                       # what does not fit in a store lies at its door (D2-155)
 
 

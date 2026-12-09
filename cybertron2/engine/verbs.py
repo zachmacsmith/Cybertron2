@@ -5,7 +5,7 @@ for making, one for building.
 Each handler: (here, mind, a) -> result line. Refusals name what is short and cost nothing.
 """
 from __future__ import annotations
-from cybertron2.engine.owners import buildings as BD
+from cybertron2.engine.building import state as BD
 from cybertron2.engine.owners import goods as GO
 from cybertron2.engine.owners import dead as DE
 from cybertron2.engine.herding import state as HO
@@ -15,7 +15,8 @@ from cybertron2.engine.owners import sets as SE
 
 import math
 from cybertron2.engine import renewal as RN, yields as YD
-from cybertron2.engine import buildings as BL, farm as FM, knowledge as KN, modifiers as MOD, perceive as PC, things as TH
+from cybertron2.engine import farm as FM, knowledge as KN, modifiers as MOD, perceive as PC, things as TH
+from cybertron2.engine.building import buildings as BL
 from cybertron2.engine.data import BLUEPRINTS, FITTINGS, ITEMS, LINES, MONUMENTS, ROOMS, SPACE, TECHNIQUES, THINGS, TIERS, TRY
 from cybertron2.engine.here import Refused, show
 from cybertron2.engine import clocks as CK
