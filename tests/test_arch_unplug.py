@@ -16,6 +16,8 @@ import builtins, os, sys
 from cybertron2.engine import packages as PK
 OFF = os.environ["C2_OFF"]
 MOD = next(m for m in PK.INSTALLED if m.rsplit(".", 1)[-1] == OFF)          # the package by its name, wherever its folder is
+if __import__(MOD + ".package", fromlist=["PACKAGE"]).PACKAGE.required:
+    raise SystemExit(f"{OFF} is required (its manifest): every world needs it, so it is not switched off")
 PK.INSTALLED = tuple(m for m in PK.INSTALLED if m != MOD)
 real = builtins.__import__
 def guard(name, globals=None, locals=None, fromlist=(), level=0):
@@ -80,3 +82,10 @@ def test_a_world_with_woods_is_refused_without_the_woods(tmp_path):
     r = _run("combe.yaml", tmp_path / "out", days=1, off="woods")
     assert r.returncode != 0
     assert "no stock 'wood' (its package is not installed" in r.stderr
+
+
+def test_a_required_feature_is_not_switched_off(tmp_path):
+    """Life's manifest marks it required (DA-23): the probe refuses to take it out rather than run a world without it."""
+    r = _run("combe.yaml", tmp_path / "out", days=1, off="life")
+    assert r.returncode != 0
+    assert "life is required" in r.stderr
