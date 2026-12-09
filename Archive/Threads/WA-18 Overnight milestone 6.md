@@ -27,6 +27,5 @@ done 9 Dec: Done: the wild's 44 slots are 5 hooks (25 declared points), 2 keyed 
 
 ## Mentioned by
 - [[QA-67 The shape of the packages' general hooks (milestone 6)|The shape of the packages' general hooks (milestone 6) (QA-67)]]
-- [[WA-12 Overnight run of 9 to 10 Dec on the restructure|Overnight run of 9 to 10 Dec on the restructure (WA-12)]]
 - [[WA-19 Overnight milestone 7|Overnight milestone 7 (WA-19)]]
 - [[LA-7 A weir's crew, gap and sections|A weir's crew, gap and sections (LA-7)]]

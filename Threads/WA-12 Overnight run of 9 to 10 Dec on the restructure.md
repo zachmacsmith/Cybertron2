@@ -9,7 +9,7 @@ updated: "2026-12-09"
 
 *active · arch · touched 9 Dec (today)*
 
-> **Next:** milestone 7 ([[WA-19 Overnight milestone 7|WA-19]]): the second package (woods by default), with its new slots and edits outside its folder; milestone 6 ([[WA-18 Overnight milestone 6|WA-18]]) closed with its report
+> **Next:** milestone 8 ([[WA-20 Overnight milestone 8|WA-20]]): the woods made uninstallable ([[LA-14 The woods cannot be uninstalled yet|LA-14]]), then the core events design ([[LA-13 Events several core owners answer|LA-13]]); milestones 6 and 7 closed with their reports
 
 ## What it is
 Overnight run of 9 to 10 Dec on the restructure: encapsulation and locality, in Zach's order (ratchets, cleanups, herds owner, body and goods, people, buildings, parcels, merged slots, second package)
@@ -27,13 +27,15 @@ Zach's instruction: docs/review/41_architecture/overnight_9dec.md
 - under it: [[LA-11 A building raised in play|A building raised in play (LA-11)]] (open)
 - under it: [[LA-12 The fence is one feature spread over three modules, and several…|The fence is one feature spread over three modules, and several… (LA-12)]] (open)
 - under it: [[LA-13 Events several core owners answer|Events several core owners answer (LA-13)]] (open)
+- under it: [[LA-14 The woods cannot be uninstalled yet|The woods cannot be uninstalled yet (LA-14)]] (open)
 - under it: [[WA-13 Overnight milestone 1|Overnight milestone 1 (WA-13)]] (done)
 - under it: [[WA-14 Overnight milestone 2|Overnight milestone 2 (WA-14)]] (done)
 - under it: [[WA-15 Overnight milestone 3|Overnight milestone 3 (WA-15)]] (done)
 - under it: [[WA-16 Overnight milestone 4|Overnight milestone 4 (WA-16)]] (done)
 - under it: [[WA-17 Overnight milestone 5|Overnight milestone 5 (WA-17)]] (done)
 - under it: [[WA-18 Overnight milestone 6|Overnight milestone 6 (WA-18)]] (done)
-- under it: [[WA-19 Overnight milestone 7|Overnight milestone 7 (WA-19)]] (active)
+- under it: [[WA-19 Overnight milestone 7|Overnight milestone 7 (WA-19)]] (done)
+- under it: [[WA-20 Overnight milestone 8|Overnight milestone 8 (WA-20)]] (active)
 
 
 ## Mentioned by
@@ -44,6 +46,7 @@ Zach's instruction: docs/review/41_architecture/overnight_9dec.md
 - [[WA-17 Overnight milestone 5|Overnight milestone 5 (WA-17)]]
 - [[WA-18 Overnight milestone 6|Overnight milestone 6 (WA-18)]]
 - [[WA-19 Overnight milestone 7|Overnight milestone 7 (WA-19)]]
+- [[WA-20 Overnight milestone 8|Overnight milestone 8 (WA-20)]]
 - [[LA-6 Death and birth|Death and birth (LA-6)]]
 - [[LA-8 Seven of the buildings' owner's operations set one field whose shape…|Seven of the buildings' owner's operations set one field whose shape… (LA-8)]]
 - [[LA-9 Tests set a building's fields straight into the store|Tests set a building's fields straight into the store (LA-9)]]
@@ -51,3 +54,4 @@ Zach's instruction: docs/review/41_architecture/overnight_9dec.md
 - [[LA-11 A building raised in play|A building raised in play (LA-11)]]
 - [[LA-12 The fence is one feature spread over three modules, and several…|The fence is one feature spread over three modules, and several… (LA-12)]]
 - [[LA-13 Events several core owners answer|Events several core owners answer (LA-13)]]
+- [[LA-14 The woods cannot be uninstalled yet|The woods cannot be uninstalled yet (LA-14)]]

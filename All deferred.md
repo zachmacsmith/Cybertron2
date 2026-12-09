@@ -146,6 +146,7 @@
 - [[L-16 Reflexes, fallbacks and policies as standing orders|Reflexes, fallbacks and policies as standing orders (L-16)]] (open)
 - [[L-15 Hiding in a building|Hiding in a building (L-15)]] (open)
 - [[L-14 Clothing|Clothing (L-14)]] (open)
+- [[LA-14 The woods cannot be uninstalled yet|The woods cannot be uninstalled yet (LA-14)]] (open)
 - [[L-13 Economy options kept out of the first worlds|Economy options kept out of the first worlds (L-13)]] (open)
 - [[LA-13 Events several core owners answer|Events several core owners answer (LA-13)]] (open)
 - [[LA-12 The fence is one feature spread over three modules, and several…|The fence is one feature spread over three modules, and several… (LA-12)]] (open)
