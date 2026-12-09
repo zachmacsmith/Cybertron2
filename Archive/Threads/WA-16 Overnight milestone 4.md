@@ -30,5 +30,4 @@ done 9 Dec: container writes 175 -> 5, people writes 86 -> 70; four owners (good
 - [[QA-64 Whether applying a primitive that an owner defines|Whether applying a primitive that an owner defines (QA-64)]]
 - [[QA-65 Whether a house's fire burns from its store and the woodpile at its…|Whether a house's fire burns from its store and the woodpile at its… (QA-65)]]
 - [[QA-66 Whether what one can carry is the best of foot, a pack, a cart and a…|Whether what one can carry is the best of foot, a pack, a cart and a… (QA-66)]]
-- [[WA-12 Overnight run of 9 to 10 Dec on the restructure|Overnight run of 9 to 10 Dec on the restructure (WA-12)]]
 - [[WA-17 Overnight milestone 5|Overnight milestone 5 (WA-17)]]
