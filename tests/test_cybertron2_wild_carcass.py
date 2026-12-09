@@ -7,6 +7,7 @@ from cybertron2.engine import day as DY
 
 from cybertron2.engine import night as N, things as TH
 from cybertron2.engine.features.wild import layer as WL
+from cybertron2.engine.features.wild import carrion as WCA
 from cybertron2.engine.data import TECHNIQUES, THINGS
 from cybertron2.engine.features.wild import kinds as WK
 
@@ -75,9 +76,9 @@ def test_a_fox_group_comes_to_a_carcass_and_eats_of_it(generated):  # noqa: F811
 def test_the_dead_draw_their_kinds_and_a_carcass_row_has_no_pull_without_them(generated):  # noqa: F811
     w = build(generated)
     trow = next(t for t in WK.NEAR_PEOPLE["wolf"]["targets"] if t.get("what") == "carcass")
-    assert WL._carcass_pull(w, "s1", trow) == 0.0 and WL._targets(w, "s1", trow) == []
+    assert WCA._carcass_pull(w, "s1", trow) == 0.0 and WL._targets(w, "s1", trow) == []
     cid = _dead(w)
-    assert WL._carcass_pull(w, "s1", trow) > 0.5 and WL._targets(w, "s1", trow)[0][0] == cid
+    assert WCA._carcass_pull(w, "s1", trow) > 0.5 and WL._targets(w, "s1", trow)[0][0] == cid
 
 
 def test_the_carrion_eaters_eat_of_a_carcass_and_birds_show_over_it(generated):  # noqa: F811
@@ -149,7 +150,7 @@ def test_a_deep_grave_draws_nothing_and_a_shallow_one_is_sometimes_dug(generated
     trow = next(t for t in WK.NEAR_PEOPLE["fox"]["targets"] if t.get("what") == "carcass")
     found = [cid for cid, _ in WL._targets(w, "s1", trow)]
     assert deep not in found and shallow in found
-    assert WL._carcass_pull(w, "s1", trow) <= float(WK.CARCASS_PULL["dig"]) + 1e-9   # a tenth of an open one
+    assert WCA._carcass_pull(w, "s1", trow) <= float(WK.CARCASS_PULL["dig"]) + 1e-9   # a tenth of an open one
     boar = next(t for t in WK.NEAR_PEOPLE["wild boar"]["targets"] if t.get("what") == "carcass")
     assert shallow not in [cid for cid, _ in WL._targets(w, "s1", boar)]          # only diggers find it
 

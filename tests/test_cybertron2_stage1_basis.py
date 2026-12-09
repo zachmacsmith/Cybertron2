@@ -37,6 +37,7 @@ def test_no_prompt_contains_the_options_list(hamlet):
 # ---------------------------------------------------------------------- the fishing faults (u2 §6)
 from cybertron2.engine import verbs as V                                     # noqa: E402
 from cybertron2.engine.features.wild import layer as WL
+from cybertron2.engine.features.wild import notices as WNO
 from tests.test_cybertron2_water5_river import adults, do, fresh, no_new_runs, pulse, river, water   # noqa: E402,F401
 
 
@@ -193,7 +194,7 @@ def test_a_trap_set_turns_up_no_antler(river):
     pid = water(w, node)
     who = adults(w, node)[0]
     for n in range(30):
-        out = WL.work_notices(Here(w, who), Mind(w, who), "trap in water", pid)
+        out = WNO.work_notices(Here(w, who), Mind(w, who), "trap in water", pid)
         assert "antler" not in out and "cat" not in out
 
 
