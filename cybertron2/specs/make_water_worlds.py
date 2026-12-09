@@ -61,9 +61,7 @@ RUNS_FRONTIER = {
 }
 RUNS_DAYS = 60                              # past a salmon return under the compressed year (D2-209: one world year, 32 days)
 RUNS_FARM = ("Middleham", "Lowstrand")       # the lower villages keep their fields on the floodplain (Zach via 37.4, 17 Nov)
-RUNS_LIFESPAN = 64                           # as the peoples worlds (Zach, 13 Nov), with a 16-year history: founders 36 to 42 at the
-RUNS_HISTORY = -16                           # run (Q-60 a; the 26-year history made them elders in a week); younger families, so up to
-                                             # 2 children a household (children_max 18; at 8 no tree fits)
+RUNS_LIFESPAN = 64                           # as the peoples worlds (Zach, 13 Nov)
 LAKE_PLACES = {
     "Meresby": {"households": 3, "on": "lake", "lake_km2": 2.0, "at": [25.0, 21.0], "within": 6.0, "food_share": 0.6},   # on the mere
 }
@@ -82,7 +80,6 @@ def river_spec(seed: int) -> dict:
     s = base("water_river", seed)
     s["generate"] = {
         "seed": seed, "settlements": 2, "household_size": 3, "warn_only": ["capacity"],
-        "bounds": {"per_min": 2, "per_spread": 3, "children_max": 4}, "sim": {"start": -26},
         "features": [
             # one large river from the northern fells to the southern edge (the sea beyond the window)
             {"kind": "river", "name": "the_river", "through": [[0.46, 1.0], [0.5, 0.82], [0.5, 0.5], [0.52, 0.18], [0.5, 0.0]],
@@ -104,7 +101,6 @@ def runs_spec(seed: int) -> dict:
     s["cast"] = {"head": "claude-sonnet-5-5", "middle": "claude-sonnet-5-5", "rest": "claude-haiku-5-5", "youth": "claude-haiku-5-5"}
     s["generate"] = {
         "seed": seed, "settlements": 3, "household_size": 3, "spacing_km": 11.0, "warn_only": ["capacity"],
-        "bounds": {"per_min": 1, "per_spread": 5, "children_max": 18}, "sim": {"start": RUNS_HISTORY},   # wider than the river world's: nine
                                                                                               # households need a looser people tree
         "features": copy.deepcopy(river_spec(seed)["generate"]["features"]),
         "places": {**copy.deepcopy(RUNS_PLACES), **copy.deepcopy(RUNS_FRONTIER)}}
@@ -115,11 +111,14 @@ def lake_spec(seed: int) -> dict:
     s = base("water_lake", seed)
     s["generate"] = {
         "seed": seed, "settlements": 1, "household_size": 3, "warn_only": ["capacity"],
-        "bounds": {"per_min": 2, "per_spread": 3, "children_max": 4}, "sim": {"start": -26},
         "features": [
-            {"kind": "lake", "name": "the_mere", "at": [0.5, 0.5], "r": 0.07},
-            {"kind": "river", "name": "the_brook", "through": [[0.5, 0.9], [0.5, 0.56]], "flow": "medium"},   # feeds the mere
-            {"kind": "river", "name": "the_outflow", "through": [[0.5, 0.44], [0.5, 0.0]], "flow": "medium"},
+            {"kind": "lake", "name": "the_mere", "area_km2": 2.5, "near": "Meresby"},   # made at its area where Meresby may lie,
+                                                                                     # on a stream draining three times its area,
+                                                                                     # Meresby on its shore (landgen/lakes.py);
+                                                                                     # its beck and outflow the land's own (a laid
+                                                                                     # brook and outflow fixed the mere at the
+                                                                                     # centre, where the fen is flat: 7 of 10
+                                                                                     # seeds refused, 8 Dec)
             {"kind": "system", "name": "carr", "system": "fen", "at": [0.5, 0.5], "r": 0.12},       # reed and carr round the mere
         ],
         "places": copy.deepcopy(LAKE_PLACES)}
@@ -172,7 +171,7 @@ def water_stocks(world: dict, year_days: int = 32) -> dict:
     return {"water parcels stocked": n, "lakes": lakes}
 
 
-FUEL = {"firewood": 30, "timber": 20}       # a house's autumn nights and the turn of winter (make_wild_region.stock_fuel)
+FUEL = {"firewood": 30, "timber": 20}       # a house's autumn nights and the turn of winter (as the wild region world had it, 8 Nov)
 
 
 def stock_fuel(world: dict) -> dict:
@@ -511,22 +510,31 @@ def main():
     if "--seeds" in sys.argv:
         seeds = [int(x) for x in sys.argv[sys.argv.index("--seeds") + 1].split(",")]
     out = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else os.path.join(os.path.dirname(__file__), "water")
+    from cybertron2.world_format import attempts as AT
     for wh in which:
+        log = AT.Attempts(f"water/{wh}")                                   # every seed tried, kept or not, and why (DV-5)
         for seed in seeds:
             try:
                 s, world, cells, report = make(wh, seed)
             except Exception as e:  # noqa: BLE001
                 print(wh, seed, "refused:", str(e)[:240], flush=True)
+                log.add(None, seed, "error", reason=str(e)[:400])
                 continue
+            measures = {"people": len(world.get("agents") or {}), "design": report.get("design"),
+                        "spring_and_mill": report.get("spring_and_mill"), "craft_gates": report.get("craft_gates")}
             if report.get("refused") or not world.get("agents"):
                 print(wh, seed, "refused by checks:", report.get("refused"), flush=True)
+                log.add(s, seed, "refused", reason={"checks": report.get("refused")}, measures=measures)
                 continue
             print(wh, seed, "people", len(world["agents"]), json.dumps(report.get("design")), json.dumps(report.get("spring_and_mill")),
                   flush=True)
-            if not ok(wh, report):
+            if not ok(wh, report):                                          # passed the generator's checks, not this script's wish
+                print(wh, seed, "set aside by ok()", flush=True)
+                log.add(s, seed, "set aside", reason=f"make_water_worlds.ok('{wh}')", measures=measures)
                 continue
             os.makedirs(out, exist_ok=True)
-            W.write(world, cells, report, os.path.join(out, f"{wh}.yaml"), picture=os.path.join(out, f"{wh}.png"))
+            att = log.add(s, seed, "kept", measures=measures)
+            W.write(world, cells, report, os.path.join(out, f"{wh}.yaml"), picture=os.path.join(out, f"{wh}.png"), attempt=att)
             print(wh, "written:", os.path.join(out, f"{wh}.yaml"), "seed", seed, flush=True)
             break
 

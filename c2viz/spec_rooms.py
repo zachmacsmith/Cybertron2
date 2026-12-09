@@ -60,7 +60,7 @@ class Rooms:
         self.of = {}
 
     def get(self, bid, b, stock, built_from=None) -> dict:
-        if b.get("rooms"):                                                          # the end state: rooms in the state
+        if b.get("rooms") is not None:                                              # the engine's rooms (a monument, a weir: none)
             rooms = [{"kind": r.get("kind"), "floor": r.get("floor"), "storey": r.get("storey", 1)} for r in b["rooms"]]
             return {"rooms": rooms, "derived": False}
         need = floor_needed(b, stock)

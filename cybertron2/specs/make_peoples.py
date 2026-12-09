@@ -170,7 +170,6 @@ def spec(key: str, seed: int) -> dict:
         "generate": {
             "seed": seed, "size_km": float(w["size_km"]), "settlements": len(w["places"]), "spacing_km": 7.0, "household_size": 5,
             "wild_nodes": 0, "warn_only": ["capacity", "dependence"], "settled": "frontier",
-            "bounds": {"per_min": 4, "per_spread": 2, "children_max": 1}, "sim": {"start": -10},
             "roads": [[a, b] for a, b, _, _ in w["roads"]],
             "features": features(key, w),
             "places": {p["name"]: pin(p, w) for p in w["places"]}}}

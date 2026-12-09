@@ -142,8 +142,15 @@ def export(run, out, redact=()) -> Path:
         manifest["views"][name] = {"rows": len(rows), "sha256": _sha(f)}
     if (run / "run.json").exists():
         (dst / "run.json").write_text(red((run / "run.json").read_text()))
+    for f in LAND_FILES:                                                       # the world's land, kept with the run (D2-208)
+        if (run / f).exists():
+            shutil.copy(run / f, dst / f)
+            manifest.setdefault("land", {})[f] = {"sha256": _sha(dst / f)}
     (dst / "manifest.json").write_text(json.dumps(manifest, indent=1))
     return dst
+
+
+LAND_FILES = ("land.npz", "land.report.json")                               # the run's land (D2-208), when it kept it
 
 
 def view_tables(run) -> dict:
@@ -213,6 +220,11 @@ def import_(src, out) -> Path:
     db.close()
     if (src / "run.json").exists():
         shutil.copy(src / "run.json", out / "run.json")
+    for f, m in (man.get("land") or {}).items():                               # the land, checked against the manifest
+        if (src / f).exists():
+            if _sha(src / f) != m["sha256"]:
+                raise SystemExit(f"{f} does not match its manifest")
+            shutil.copy(src / f, out / f)
     return out
 
 
@@ -297,5 +309,6 @@ def fetch(run_id, out, revision=None, repo=None) -> Path:
     from cybertron2.infra import publish as P
     from huggingface_hub import snapshot_download
     local = snapshot_download(repo_id=repo or P.default_repo(), repo_type="dataset", revision=revision,
-                              allow_patterns=[f"{FOLDER}/{run_id}/journal/*", f"{FOLDER}/{run_id}/manifest.json", f"{FOLDER}/{run_id}/run.json"])
+                              allow_patterns=[f"{FOLDER}/{run_id}/journal/*", f"{FOLDER}/{run_id}/manifest.json", f"{FOLDER}/{run_id}/run.json",
+                                              *(f"{FOLDER}/{run_id}/{f}" for f in LAND_FILES)])
     return import_(Path(local) / FOLDER / run_id, out)

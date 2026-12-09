@@ -414,6 +414,14 @@ Two halves, so that every rule stays in the engine:
   preview's pace, each person on their own phase: the stroke drawn back, then landing with what it throws up (chips, cut stalks, a
   clod, sparks, flung seed, a ripple). Which tool is the engine's (the act's technique, vocab.js TECH_TOOL); the stroke is a
   presentation choice. The end of a day shows the first frame.
+- **The hour by its light** (relief.js sunAt, dayLight, dayGrade; Zach, 7 Dec, OV-4): a presentation choice, as the hour is. The
+  light keeps its direction (north-west, so hills read as hills) and changes its character: the sun's height runs from dawn
+  (t = −0.15) through noon to sunset (t = 1) as sin^1.6, its noon height by the season (summer 1, spring and autumn 0.65, winter
+  0.35); a low sun strengthens the slope light on the bare ground (up to 1.7 × the map's) with warm lit sides and cool shade, a high
+  sun flattens it (a summer noon at 0.6 ×) and whitens the whole picture a little; a low sun gilds everything (redder after noon).
+  The weather counts: clear sun fully, gale 0.6, rain 0.3, snow 0.2, heavy rain 0.15, fog 0.1, a storm a third of that. Only on
+  ground the land drew that nothing stands on (buildings, trees, roads and yards take only the colour); a hand-made world, with no
+  slope light, only the colour. Dusk and night as before. Each frame works straight on the painter's buffer (about 15 ms).
 
 ## 12. A generated world's ground truth (cybertron2/landgen; c2viz/ground.py, js/ground.js)
 
@@ -427,25 +435,71 @@ natural cover, and which parcel it is; each place's site (the report). **What is
 road's cells (landgen.roads: hours by cover and slope, fords, least-cost paths, from the end it was routed from), which the
 generator does not save (engine_gaps G-32), checked against the parcels the world file says each road leaves by; rivers as lines
 down each river cell's flow (its accumulated flow). **Where the cells come from:** `--land`, beside the run, or beside the world
-file in cybertron2/specs by its name; cells whose parcels are not the run's are refused. A run does not yet carry them (G-33).
+file in cybertron2/specs by its name; cells holding fewer than half the run's parcels are refused. A run keeps its world's cells
+from its start (`land.npz`, `land.report.json`: engine/run.py keep_land, D2-208; carried by the exchange when published), so the
+land a run was played on is the land drawn. A world with no cells beside it has them remade by its generating script at the
+commit that made it (`python -m c2viz.land remake`); a world edited after it was generated may not match them exactly (below).
+
+**Each parcel is its own cells.** The cells' `place` layer names each cell's parcel. A world file edited after generation (a
+parcel resized, added, or its cover changed) can differ from its cells, so the parcels are fitted to the world file's sizes
+(ground.fit): a parcel with more cells than its size keeps those nearest its middle; one with fewer takes free cells beside its
+own and its neighbours', water parcels only on wet or river cells, dry ones only on dry; a parcel with no cells starts beside its
+neighbours. Each fitted parcel is listed (`land.fit`, and `c2viz.land check` prints them), never hidden. A cover changed after
+generation is not seen by the fit: the parcel is drawn with the world file's cover on cells the generator gave another.
 
 **Presentation choices:**
 - **Scale:** 4 px per cell. A cell is 150 m, so a 50 km window is a 1336 px map, and a larger window is a larger map.
 - **North is up.** The generator's y is northing.
 - **Heights** become the renderer's terraces at 700 m per unit of height, a step about every 105 m.
+- **Colour leans on the generator's own picture** (landgen/picture.py, ecology.ECOSYSTEMS; carried in `land.colours`, read
+  through touch.land_colours), halfway: each cell's colour is halfway between c2viz's own (palette.js ECO_TINT, TERRAIN_TINT) and
+  the generator's, so ecosystems stay distinct in c2viz's greens; deeper in a wood darker (×0.85 interior, ×0.7 core). Parcels close
+  up take 40% of their cell's colour.
+- **Light is each pixel's own slope** (js/relief.js): the cells' heights joined smoothly (Catmull-Rom, not blended flat between
+  cells), plus a roughness drawn from gradient noise in five wavelengths (600 m to 8 m, each as (λ/600)^1.3 of the ground's amount),
+  the amount by ecosystem or terrain (rock 9 m, hill pasture 6 m, heath 3.5 m, moor 2.5 m, grassland 2.5 m, floodplain 0.8 m, fen
+  0.5 m, water none); no wavelength finer than 2.5 pixels, so the region's map (37.5 m a pixel) shows only the broader ones and the
+  close-up (about 3 m a pixel) all. Each pixel is lit from the north-west by 6 × its slope (the generator's picture uses 12 a cell),
+  within ±0.22, close up at 0.65 of that; the dark side at three quarters of the light side so it reads as slopes, not shadows.
+  Parcels are lit too; trees keep their own leaves and take 40% of the light. The roughness is the drawing's: the cells hold nothing
+  finer than 150 m.
+- **The wild ground's own detail** (land.js groundDetail, by relief.js DETAIL_OF): hill pasture has bracken in soft-edged patches
+  of fronds (green in summer, rust in autumn) and stones with a shadow below; rock, scree; heath, gorse clumps (in flower in spring
+  and summer) and bare sand; moor, peat hags and a few stones; scrub, bushes; wet grassland and floodplain, rush clumps; grassland,
+  tussocks, with chalk scars on chalk and flowers in a hay meadow in spring and summer; broad swards over all. On the region's map
+  only what shows at 37.5 m a pixel (bracken, gorse and scrub as patches, stones). All a presentation choice, deterministic by noise.
+  (Compared on eight generated worlds, 6 Dec, WV-3: a full match to the generator's picture read as pale and shadowed; a middle
+  ground as flat colour with blurred light; this is the third.)
 - **The wild land's look** comes from its terrain: rock is mountain, with mountain also above about 440 m; hills and upland
   pasture are hill; fen and saltmarsh are wet; sandy heath and moor are heath. Its colour comes from the terrain too
   (palette.js TERRAIN_TINT), and woods stand where the cover is forest.
 - **Shores** are open water's share between cells, broken by noise, at both scales.
-- **Places are drawn at the region's one scale (§9), much larger than their real few cells, at their real site.** A place
-  whose drawing would stand in open water is moved to the nearest ground that holds it, and its drawing pushes back any water
-  left under it.
+- **Places are drawn on their own cells, at the land's true scale.** Close up, a cell is 51 px (one size unit is 2600 px², so a
+  cell holds its size); each pixel belongs to the nearest cell point, the points jittered by the generator's own `jx`, `jy` and
+  broken by noise, so a parcel's edge follows its cells without their squares. On the region's map the place is drawn at the same
+  cells (4 px a cell), so the two scales are one land. Each pixel's ground (terrain, colour, wetness, wood) is its own cell's,
+  heights and wetness blended between cells. A place's rivers are the region's river lines through its cells, not drawn again.
+  Such a river claims its own ground (geom.js cellPlan, OV-5): its line runs through its cells' points but clips the corners of the
+  parcels beside it, whose cells are not the river's (the world file gives none of them a river). Those pixels, under the water
+  and 1.5 px of bank, go to the river, and a piece of such a parcel the line cuts off from the rest goes to the open ground beside
+  it, so a field ends at the bank and never reaches across (Zach, 7 Dec: "the fields weirdly overlapping the river and it just
+  disappearing under it"). A parcel that owns river cells (a fen with its brook) keeps its ground and the river runs through it.
+  On a hand-made plan a river keeps out of fields, built ground and rock it does not cross (land.js). No building stands on
+  water or within 2 px of a river's line, in its parcel or beside it (village.js).
+- **The land's scale close up** (geom.js LAND_ZOOM; Zach, 7 Dec, QV-4: "I'd do 1.5x"): a generated world's cell is 76 px close up
+  (1.5 × the 51 px a unit of size has in a derived plan; about 2 m a pixel). The sprites keep their own size (a house still
+  about 120 m long, a person 20 m tall: they read, they are not to scale), so the ground the engine gives a village holds its
+  buildings: at 1 × (3 m a pixel) 2 or 3 of every 4 or 5 stood beside their built parcel, at 1.5 × none on the moor world or
+  Eelmouth. Rivers keep their width in metres and the parcels' edges their wander; the wild ground's marks (stones, tussocks,
+  bracken, gorse) keep their size on screen, as symbols sized to read (land.js, LZ). Cost on the moor world: a page's load 12.6 s
+  to 16 s, a place 1.3 s to 3.3 s, a frame of the day 30 ms to 69 ms. The page's `landzoom` (1 to 3) overrides it, for comparing.
+  A world with no cells (made by hand) is drawn as in §9, at the region's one scale.
 - **Roads** are a curve through their cells, from each end's exit of the place's drawing. Each day's stretch is marked where
   the generator's hours divide it.
 - **Close up, a place stands in the same ground**, sampled from the region's: its sea and lakes, terrain and colour, and its
   shores broken at that scale.
 
-- **Ecosystems** (newer cells, D2-191): each cell's ecosystem sets its colour (palette.js ECO_TINT), its look (vocab.js ECO_KIND:
+- **Ecosystems** (newer cells, D2-191): each cell's ecosystem sets its colour (the generator's, above; palette.js ECO_TINT only for cells packed before it), its look (vocab.js ECO_KIND:
   heath and moor, bog, fen, reedbed and saltmarsh wet, bare rock, hill pasture) and its wood's trees (ECO_TREE: oak-ash, beech,
   alder carr as willow, birch and pine, upland oak); a wood's depth thins its edge and darkens its core. Older cells fall back to
   the terrain.
@@ -485,10 +539,16 @@ world also has its cells. Everything else is presentation, laid in this order so
      woods); it is dear across a crop, through a wood, over rock; a river is crossed where it is narrowest; open water (a lake,
      a mere, the sea) is gone round;
    - roads are laid one after another (open ways before hidden ones, tracks first, shorter first), and each makes its own
-     ground cheap for the next, so later roads join earlier ones at junctions instead of running beside or across them.
-4. **The way smoothed** (corners cut three times), and drawn only where it does not share another road's ground.
+     ground cheap for the next, so later roads join earlier ones at junctions instead of running beside or across them;
+   - on a generated world each step also costs its climb: the square of its grade over 1.5% (most ground by a village is gentler
+     than 4%), on heights from relief.js down to knolls of 24 m, so a way keeps along a hillside, bends round a rise and winds
+     up a steep one, instead of running straight over them (Zach, 7 Dec: "make their paths depend somewhat on elevation").
+4. **The way smoothed** (every third point, corners cut three times), and drawn only where it does not share another road's ground.
 5. **On the region's map**, the place's roads are those same lines at the region's scale. The road between places goes on from
-   the same exit, along its cells (a generated world) or its curve (a world made by hand).
+   the same exit, along its cells (a generated world) or its curve (a world made by hand). On a generated world its line is
+   found again within three cells of its cells (ground.js contourWay): the generator's route is kept (its cells, 150 m apart,
+   give straight runs and corners), and the line within them climbs dearly (the square of its grade over 2%, on heights down to
+   rises of 200 m), keeps near the cells, and crosses water where they do, drawn as a curve through every fourth pixel.
 
 Checked on every place of twin bays and w1:
 - every exit is the same point at both scales;
@@ -564,3 +624,45 @@ Without the pack, or on an engine before it, nothing is read and nothing is draw
 - **The day as it happened:** the group is in the corn by night when it raided, or at the edge when it was turned back.
 - **Not drawn:** eels and voles (too small or under water). Each beast has two frames, head up and head down (grazing).
 
+
+## 16. Water, gear and making (D2-229 waters; wild.river; buildings.LEVELS; process.py lots; WV-3)
+
+**What the engine holds:**
+- **Water bodies** (`s["waters"]`): a reach, lake or pond, its parcels and one resident fish stock (S/K) for the body.
+- **The river's year at each place** (`s["wild"]["river"][node]`): its flow (and the flow before), ice, and for each run (eel,
+  salmon) what passed, its band (thin to thick), what each gear took, and what a weir turned.
+- **Ice by parcel** (wild/water.py `ice`): open, at the edges, or over; and each water parcel's type (big river, stream, lake, pond).
+- **Buildings' level** (5 sound to 0 ruined, buildings.LEVELS) with its word; **monuments** (weir, cairn, standing stone, carved
+  post) with their tier; a **weir** in sections, each of its material, with or without a stone footing, at its own level, its gap
+  open or shut, and its crew.
+- **Gear set** in the land or the water (containers of kind `set`): snare, trap in water, gill net, set line; who set it, the crew,
+  the day, what it holds, and the weir it is set at.
+- **Lots** in making (process.py): what hangs or waits in a building (smoking, salting, drying), its process, item, weight, nights
+  and whether it is done; a store's goods by item.
+- **People's livelihood** (their own words for their work) and the day's tiredness (units).
+
+**What is read:** all of the above, a day at a time (extract `waters_day`, `building_day`, `thing_day`, `person_day`, `parcel_day`;
+SCHEMA.md version 4). Without waters, nothing is drawn of them.
+
+**Presentation choices:**
+- **Where a weir stands:** across the river where it runs through the weir's parcel, nearest the parcel's middle (the engine holds
+  the parcel, not the spot); with no river in the parcel, across its middle, east to west. Its length is the river's width and a
+  few pixels into each bank.
+- **A weir's look:** two courses of hurdles across the water, section by section in its material (timber, wattle, stone), a stone
+  footing grey on the downstream side, a stake through every third length; lengths gone by its level (a third at gappy, half at
+  failing, every other at ruined); its gap a break in the middle when open; white water below it. On the region's map, a hatch.
+- **Gear at a weir** stands along it on its downstream side, seven a row; other gear in the water is spread evenly along its
+  parcel's river, on the banks in turn, or over its water where there is no river. Each method has its own mark (a wicker trap with
+  a stake, a red-floated net between two stakes, a staked line, a snare); a trap that holds something shows a pale fish.
+- **The water's life:** rings of fish rising, as many as the body's stock (S/K × 5), more while a run passes; dark backs moving
+  upstream along the course while a run passes, more in a thick band; ice as a pale rim (edges) or a sheet (over); a spate's
+  brown tint when the flow is in flood.
+- **The wet and rough covers** (data.COVERS): a fen green with pools by its shallows, reeds between and willow by its willow stock;
+  a brine spring on a fen with brine; a saltmarsh's creeks and, by its salt, white crusts in summer; heath and moor in heather,
+  purple only in flower.
+- **Monuments** have their own small shapes (a cairn's stones, an upright stone, a carved post); a monument has no yard and is not
+  a house.
+- **Labels** say a weir's sections, gap and crew; a building's level word, lots, goods and vermin; a person's livelihood and
+  tiredness; a water parcel's body, fish and the river's year.
+
+**Not drawn:** the fish themselves under the surface (only rising and runs), a set line's hooks, the order of lots on a rack.

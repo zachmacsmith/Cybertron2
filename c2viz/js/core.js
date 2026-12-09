@@ -22,7 +22,9 @@
     const mix = (x, y, col, t) => { x |= 0; y |= 0; if (x < 0 || y < 0 || x >= W || y >= H) return; const a = buf[y * W + x], b = typeof col === "string" ? C(col) : col;
       const m = (s) => Math.round((a >> s & 255) * (1 - t) + (b >> s & 255) * t); buf[y * W + x] = (m(16) << 16) | (m(8) << 8) | m(0); };
     const flush = () => { for (let i = 0; i < W * H; i++) { const c = buf[i]; d[i * 4] = c >> 16 & 255; d[i * 4 + 1] = c >> 8 & 255; d[i * 4 + 2] = c & 255; d[i * 4 + 3] = 255; } g.putImageData(img, 0, 0); };
-    return { put, get, dark: (x, y, t) => shade(x, y, t), light: (x, y, t) => shade(x, y, -t), mix, flush, W, H, save: () => buf.slice(), restore: (b) => buf.set(b) };
+    const scale = (x, y, k) => { x |= 0; y |= 0; if (x < 0 || y < 0 || x >= W || y >= H) return; const c = buf[y * W + x], f = (v) => Math.max(0, Math.min(255, Math.round(v * k)));
+      buf[y * W + x] = (f(c >> 16 & 255) << 16) | (f(c >> 8 & 255) << 8) | f(c & 255); };
+    return { put, get, dark: (x, y, t) => shade(x, y, t), light: (x, y, t) => shade(x, y, -t), mix, scale, flush, W, H, save: () => buf.slice(), restore: (b) => buf.set(b), buf };
   }
   Object.assign(X, { rng, hstr, noise, C, Px });
 })(C2X);

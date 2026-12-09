@@ -62,6 +62,10 @@ def parcel_day(w, h, pid) -> dict:
         out["clearing"] = r3(min(1.0, float(p["clearing"]) / need)) if need else None
     if p["cover"] in GROUND:
         out["ground_spaces"] = GROUND[p["cover"]] * size
+    if p["cover"] in ("water", "fen", "saltmarsh"):                             # the water's own (wild/water.py): its type and its ice
+        out["water_type"], out["ice"] = E.water_type(w, pid), E.ice(w, pid)
+        if (p.get("land") or {}).get("water_body"):
+            out["body"] = p["land"]["water_body"]
     return out
 
 
@@ -86,6 +90,21 @@ def building_day(w, h, bid, rooms: Rooms, slept_in: dict) -> dict:
         out["unfinished"] = {"blueprint": unf.get("blueprint"), "done": r3(1 - float(unf.get("units_left", units)) / units)}
     if b.get("lasts_until") is not None:
         out["nights_left"] = int(b["lasts_until"]) - w.d
+    out["level"], out["level_word"] = E.building_level(b), E.level_word(b)      # 5 sound .. 0 ruined (shelter in levels)
+    for k in ("monument", "tier", "gap", "crew"):                               # a monument (a weir, a cairn); a weir's or a wheel's gap
+        if b.get(k) is not None:
+            out[k] = b[k]
+    if b.get("sections"):                                                       # a weir in sections, each of its material and level
+        out["sections"] = [{"m": sc.get("m"), "foot": bool(sc.get("foot")), "level": int(sc.get("level", 5)),
+                           "word": E.BUILDING_LEVELS.get(int(sc.get("level", 5)))} for sc in b["sections"]]
+    if b.get("vermin"):                                                         # what vermin took last, from where
+        out["vermin"] = {k: b["vermin"].get(k) for k in ("day", "what", "where", "lost")}
+    lots = E.lots(w, bid)                                                       # what hangs or waits in it (process.py), and what is done
+    if lots:
+        out["lots"] = [{"process": c["lot"].get("process"), "item": c["lot"].get("item"), "wait": c["lot"].get("wait"), "into": c["lot"].get("into"),
+                        "kg": r3(c["lot"].get("kg")), "nights": c["lot"].get("nights"), "had": c["lot"].get("had"), "done": c["lot"].get("done"),
+                        "out": bool(c["lot"].get("out")), "door": bool(c.get("door"))} for _, c in sorted(lots.items())]
+    out["stock"]["goods"] = {i: r3(q) for i, q in sorted(st.items()) if q >= 0.05}  # every good in its store, by name
     return out
 
 
@@ -114,6 +133,14 @@ def thing_day(w, cid, c) -> dict:
         out["bones"] = w.d - int(c.get("died", w.d)) >= E.THINGS["carcass_bones_after"]
     if c.get("stretch") is not None:
         out["stretch"] = c["stretch"]
+    if c["kind"] == "set":                                                      # gear set in the land or the water (things.KINDS)
+        st = c.get("set") or {}
+        out["set"] = {"method": st.get("method"), "weir": st.get("weir"), "by": c.get("by"), "crew": c.get("crew"), "day": st.get("set_day", c.get("day")),
+                      "holds": r3(st.get("holds")), "line": st.get("line")}
+    if c.get("lot"):                                                            # a processing lot (process.py)
+        out["lot"] = {k: c["lot"].get(k) for k in ("process", "item", "wait", "into", "kg", "nights", "had", "done")}
+    if c.get("pieces"):
+        out["pieces"] = len(c["pieces"]) if isinstance(c["pieces"], (list, dict)) else c["pieces"]
     return out
 
 
@@ -127,7 +154,9 @@ def person_day(w, name, slept: dict) -> dict:
            "slept": slept.get(name), "worked": list((w.s.get("today") or {}).get("worked", {}).get(name, [])),
            "spot": E.spot_of(w, name) if a["alive"] and a.get("at") else None, "carried": carried,
            "gear": [i for i, q in carried.items() if q >= 1 and E.item_seen(i)],
-           "arrived": a.get("arrived") == w.d, "pregnant": bool(a.get("pregnant") is not None and a["alive"] and E.showing(w, name))}
+           "arrived": a.get("arrived") == w.d, "pregnant": bool(a.get("pregnant") is not None and a["alive"] and E.showing(w, name)),
+           "livelihood": a.get("livelihood"), "tired": (a.get("tired") or {}).get("units") if (a.get("tired") or {}).get("day") == w.d else 0,
+           "walked": r3(a.get("walked")) if a.get("walked") is not None else None}
     t = a.get("transit")
     if t:
         r = w.s["roads"].get(t["road"], {})
@@ -147,6 +176,24 @@ def wild_day(w) -> dict | None:
     night = ((w.s.get("log") or [{}])[-1] or {}).get("wild") or {}
     return {"counts": counts, "groups": s.get("groups") or {}, "traces": s.get("traces") or {}, "watch": s.get("watch") or {},
             "ate": {k: night.get(k) or {} for k in ("crops", "stores")}, "nights": night.get("groups") or {}, "mast": s["state"].get("mast_now")}
+
+
+def waters_day(w) -> dict | None:
+    """Each water body's one stock (D2-229: a reach, a lake, a pond: its parcels and its resident fish as S/K) and the river's year at
+    each place (wild.river: its flow, ice, and the runs that passed, were taken and turned). None where the world has no waters."""
+    bodies = w.s.get("waters") or {}
+    river = E.river_of(w)
+    if not bodies and not river:
+        return None
+    out = {"bodies": {}, "river": {}}
+    for k, b in sorted(bodies.items()):
+        f = b.get("fish") or {}
+        out["bodies"][k] = {"kind": b.get("kind"), "parcels": list(b.get("parcels") or []),
+                            "fish": r3(float(f["S"]) / float(f["K"])) if f.get("K") else None}
+    for n, r in sorted(river.items()):
+        out["river"][n] = {"flow": r.get("flow"), "flow_was": r.get("flow_was"), "ice": r.get("ice"),
+                           "passed": r.get("passed") or {}, "band": r.get("band") or {}, "taken": r.get("taken") or {}, "turned": r.get("turned") or {}, "held": r.get("held") or []}
+    return out
 
 
 def wild_areas(w) -> dict | None:
@@ -188,6 +235,7 @@ def day_record(w, rooms: Rooms) -> dict:
            "weather": max(sorted(set(kinds)), key=kinds.count), "cold": any(v["cold"] for v in places.values()),
            "wet": any(v["wet"] for v in places.values()), "snow": any(v["snow"] for v in places.values()),
            **({"wild": wd} if (wd := wild_day(w)) else {}),
+           **({"waters": wt} if (wt := waters_day(w)) else {}),
            **({"sky": sky} if sky else {}),
            "parcels": {pid: parcel_day(w, views[p["node"]], pid) for pid, p in w.s["parcels"].items()},
            "buildings": {bid: building_day(w, views[b["node"]], bid, rooms, slept_in) for bid, b in w.s["buildings"].items()},

@@ -201,7 +201,7 @@ def PE2(c):
 
 def PE3(c):
     """An elder's hard winters (u9 §5.3): the history's `winter` rows within the person's life, counted in the world's years (a year
-    of four seasons). The generator dates them from its tree's years (generate.simulate), so two can fall in one world year; then the
+    of four seasons). The generator dates them from its tree's years (peoplegen), so two can fall in one world year; then the
     history does not give the line's facts and it drops (u11 Gaps)."""
     year = 4 * int((c.world.get("calendar") or {}).get("season_days", 8))
     born = c.a.get("born")

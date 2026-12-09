@@ -2,8 +2,8 @@
 land taken outward in rings and sized by its capacity target, not by its reach; the land grouped into parcels.
 
 A settlement's people are its households x their size; the land it is given keeps them at 60 to 70% of what its scarcest flow
-could keep (D2-161), food from its fields and wild land as capacity.py counts it, heat from its woods' yearly flow
-(capacity.wood_flow). A pin (`short of wood`, `land-pressed`) moves that settlement's targets (stage 1 §11c)."""
+could keep (D2-161), food from its fields and wild land and heat from its woods' yearly flow, as the capacity interface gives them
+(capacity/interface.py). A pin (`short of wood`, `land-pressed`) moves that settlement's targets (stage 1 §11c)."""
 from __future__ import annotations
 
 import heapq
@@ -12,8 +12,7 @@ from dataclasses import dataclass, field as dfield
 
 import numpy as np
 
-from cybertron2.engine import capacity as CAP, forests as FO
-from cybertron2.engine.data import PHYSICS
+from cybertron2.capacity import interface as CI
 from cybertron2.landgen import field as F, keyed, physical as P, vocab as V
 from cybertron2.landgen.physical import Land
 
@@ -54,18 +53,8 @@ class Settlement:
     parcels: list = dfield(default_factory=list)
     name: str = ""
     kind: str = "village"          # village, stop, wild, vacant (land laid out by its type, held and worked by no one)
+    lines: list = dfield(default_factory=list)   # its households' surnames, one a household (write.make_places)
     facts: dict = dfield(default_factory=dict)
-
-
-def hearth_heat(base: dict) -> float:
-    """Heat a hearth needs in a year with the base world's calendar (capacity.hearth_heat, without a World)."""
-    sd = int((base.get("calendar") or {}).get("season_days", 6))
-    year = 4 * sd
-    return (year - sd) * float(PHYSICS["heat"]["normal"]) + sd * float(PHYSICS["heat"]["cold"])
-
-
-def wood_flow(kind: str, size: int = 1) -> float:
-    return CAP.wood_flow({"res": FO.seed("forest" if kind != "scrub" else "scrub", size, {"wood": {"kind": kind}})})
 
 
 # ---------------------------------------------------------------------- sites
@@ -89,15 +78,19 @@ def site_score(L: Land) -> np.ndarray:
 
 
 
-def lakes(L, pin: dict):
-    """The lakes a pin `on: lake` may sit by: those of at least `lake_km2` (default 1 km2), so a village pinned to a mere is not
-    sited by a pond of two cells."""
+def lakes(L, pin: dict, name: str | None = None):
+    """The lakes a pin `on: lake` may sit by: the lake stated near it (lakes.py), made with it in mind; else those of at least
+    `lake_km2` (default 1 km2), so a village pinned to a mere is not sited by a pond of two cells."""
+    own = [m["cells"] for m in getattr(L, "stated_lakes", None) or [] if name is not None and m.get("near") == name]
+    if own:
+        return np.logical_or.reduce(own)
     lab, n = F.components(L.lake)
     if not n:
         return L.lake
     km2 = np.bincount(lab.ravel())[1:] * L.g.km * L.g.km
     keep = [k + 1 for k in range(n) if km2[k] >= float(pin.get("lake_km2", 1.0))]
-    return np.isin(lab, keep) if keep else L.lake
+    return np.isin(lab, keep)                                              # none that large: no lake to sit by (the pin is refused by
+                                                                           # name), never any pond in its place
 
 def _pin_mask(L: Land, pin: dict, name: str) -> np.ndarray:
     g = L.g
@@ -125,8 +118,9 @@ def _pin_mask(L: Land, pin: dict, name: str) -> np.ndarray:
     elif on == "sea":
         ok &= L.c < 1.5
     elif on == "lake":                                                     # beside a lake of at least `lake_km2` (a mere, not a pond)
-        _, d = P._spread(g, lakes(L, pin), np.ones(g.shape), 4, how="near")
-        ok &= np.isfinite(d)
+        _, d = P._spread(g, lakes(L, pin, name), np.ones(g.shape), 4, how="near")
+        ok &= d <= 4                                                       # on its shore: within 4 cells by path (a step of
+                                                                           # _spread can chain several cells, so finite is not near)
     for res in pin.get("resources") or []:                                 # "copper in the hills", "stone": the ore or the rock near
         src = L.ore if res == "copper" else np.isin(L.terrain, [P.TERRAIN_NAMES.index(t) for t in ("hills", "rock", "chalk down")])
         lim = 0.9 * float(L.conf["field_km"]) / g.km                      # within the land's reach, so the seam can be its own
@@ -309,15 +303,16 @@ def allocate(L: Land, conf: dict, base: dict, s: Settlement, claimed: np.ndarray
     keep_food = s.people / s.targets["food"]
     keep_heat = s.people / s.targets["heat"]
     waste_units = 2 + hh // 2
-    heat_need = keep_heat / CAP.PEOPLE_A_HEARTH * hearth_heat(base) / CAP.FIREWOOD_HEAT
-    units = max(1, math.ceil(heat_need / wood_flow("managed wood")))
-    # the wild food capacity.node counts is the woods' (WILD a unit of forest or scrub), so the fields are what the woods leave; the
-    # waste (heath, moor, fen) is not counted there and so not here (it was, and the woods were not: villages came out short of
-    # their target, and a food_share above 1 could not be met)
-    wild_food = units * CAP.WILD
-    year = 4 * int((base.get("calendar") or {}).get("season_days", 6))   # a ration a day for the world's year (capacity.node)
+    colds = CI.year_colds(base.get("calendar"))                          # the base world's year
+    wood, field = CI.land_a_year("wood"), CI.land_a_year("field")
+    heat_need = keep_heat / CI.bearer("heat") * CI.need_over("heat", colds)
+    units = max(1, math.ceil(heat_need / wood["heat"]))
+    # the wild food capacity counts is the woods' (a unit of forest or scrub), so the fields are what the woods leave; the waste
+    # (heath, moor, fen) is not counted there and so not here (it was, and the woods were not: villages came out short of their
+    # target, and a food_share above 1 could not be met)
+    wild_food = units * wood["food"]
     exact = s.pin.get("food_share") is not None                         # a pinned share is met as near as a plot allows, not rounded up
-    plots = max(2, (round if exact else math.ceil)((keep_food * year - wild_food) / (CAP.PLOT["grain"] - CAP.PLOT["seed"])))
+    plots = max(2, (round if exact else math.ceil)((keep_food * CI.need_over("food", colds) - wild_food) / field["food"]))
     s.facts["plots_wanted"] = plots
     s.facts["fields"] = take("field", plots, lambda rc: tn(rc) in V.FIELD_OK, key=lambda rc: cost[rc] - 2.0 * L.fert[rc])
     take("meadow", max(1, hh // 2), lambda rc: tn(rc) in V.MEADOW_OK or L.wet[rc] > 0.75)
@@ -327,11 +322,11 @@ def allocate(L: Land, conf: dict, base: dict, s: Settlement, claimed: np.ndarray
     s.facts["waste"] = take("waste", waste_units, lambda rc: tn(rc) in V.WASTE_COVER or L.cover[rc] in ("heath", "moor", "fen"))
     near_water = [rc for rc in order[:400] if (L.river[rc] >= 2 or L.lake[rc]) and not claimed[rc]]
     on = s.pin.get("on")
-    own = {"big river": (L.river >= 3) & ~L.lake, "lake": lakes(L, s.pin), "sea": L.sea}.get(on)   # the sea too: a settled village
-    if own is not None:                                                    # pinned on it had no water (bench, 25 Nov: Holtmouth); the
-        r0, c0 = s.site                                                    # large river's, the lake's or the sea's own cells, nearest the
-        big = np.argwhere(own & ~claimed & (L.sea if on == "sea" else ~L.sea))   # site first: the travel costs skip them (_cost_from),
-                                                                           # so they are found by distance, within the village's reach
+    own = {"big river": (L.river >= 3) & ~L.lake, "lake": lakes(L, s.pin, s.key), "sea": L.sea}.get(on)   # the sea too: a settled
+    if own is not None:                                                    # village pinned on it had no water (bench, 25 Nov: Holtmouth);
+        r0, c0 = s.site                                                    # the large river's, the lake's or the sea's own cells, nearest
+        big = np.argwhere(own & ~claimed & (L.sea if on == "sea" else ~L.sea))   # the site first: the travel costs skip them
+                                                                           # (_cost_from), so they are found by distance, within reach
         dist = np.hypot(L.g.x[big[:, 0], big[:, 1]] - L.g.x[r0, c0], L.g.y[big[:, 0], big[:, 1]] - L.g.y[r0, c0])
         near_water = [tuple(map(int, big[i])) for i in np.argsort(dist, kind="stable") if dist[i] <= float(conf["field_km"])][:2] or near_water
     for rc in near_water[:2]:
@@ -561,11 +556,11 @@ def parcels(L: Land, conf: dict, s: Settlement, land: dict) -> list:
     return out
 
 
-def settle(L: Land, conf: dict, base: dict, places: dict) -> list:
-    """Sites, households, targets, land and parcels for every settlement, in order (pinned first)."""
+def sites(L: Land, conf: dict, places: dict) -> list:
+    """Sites, households and targets for every settlement, in order (pinned first), before any land is laid out: the people are
+    made for these households, and the land then sized to them (lay_out; WV-8, one pass). `people` is the default size until then."""
     chosen = choose_sites(L, conf, places)
     P.deep_forest(L, [rc for _, rc in chosen])
-    claimed = np.zeros(L.g.shape, dtype=bool)
     out = []
     for key, site in chosen:
         pin = places.get(key) or {}
@@ -592,11 +587,17 @@ def settle(L: Land, conf: dict, base: dict, places: dict) -> list:
             food = float(pin["food_share"])                                # that must buy food (L-50's ladder)
         if pin.get("heat_share") is not None:
             heat = float(pin["heat_share"])
-        people = int((conf.get("_people") or {}).get(key) or hh * int(conf["household_size"]))   # the people generated, on a second pass
-        s = Settlement(key, site, pin, hh, people, {"food": food, "heat": heat}, kind="vacant" if vacant else "village")
-        land = allocate_vacant(L, conf, s, claimed) if vacant else allocate(L, conf, base, s, claimed)
+        people = hh * int(conf["household_size"])
+        out.append(Settlement(key, site, pin, hh, people, {"food": food, "heat": heat}, kind="vacant" if vacant else "village"))
+    return out
+
+
+def lay_out(L: Land, conf: dict, base: dict, settlements: list) -> list:
+    """Each settlement's land, sized to its people, and its parcels, in order (pinned first)."""
+    claimed = np.zeros(L.g.shape, dtype=bool)
+    for s in settlements:
+        land = allocate_vacant(L, conf, s, claimed) if s.kind == "vacant" else allocate(L, conf, base, s, claimed)
         for rc in land:
             claimed[rc] = True
         s.parcels = parcels(L, conf, s, land)
-        out.append(s)
-    return out
+    return settlements

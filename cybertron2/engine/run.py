@@ -868,6 +868,39 @@ def start_gate(spec, ungated=False) -> dict:
             "waived": [{"check": x["check"], "reason": x["reason"], "text": x["text"]} for x in rep["waived"]] if rep else []}
 
 
+def keep_land(spec, spec_path, out) -> dict | None:
+    """The world's land kept with the run (D2-208, first step): a generated world's cells (`<world>.cells.npz`, or the file its
+    `generated.cells` names, beside the world file) copied into the run as `land.npz` with the generator's report, and its hash in
+    run.json. A world made by hand has none (None); a generated world whose cells are not beside it is run on its parcels as
+    before, and run.json says the land was not kept. The engine itself does not read it yet (land_kept.md steps 2 and 3)."""
+    import hashlib
+    import shutil
+    gen = spec.get("generated") or {}
+    if not gen.get("by") or not spec_path:
+        return None
+    if gen.get("world"):                                                  # a built world (DV-5): its land, report and manifest from
+        from cybertron2 import world_format as WF                         # the store, so the run names the world it ran on
+        d = WF.find(gen["world"])
+        if d is not None:
+            shutil.copy(d / "land" / "cells.npz", out / "land.npz")
+            shutil.copy(d / "report.json", out / "land.report.json")
+            shutil.copy(d / "manifest.json", out / "world.manifest.json")
+            return {"kept": True, "world": gen["world"], "from": str(d), "sha256": hashlib.sha256((out / "land.npz").read_bytes()).hexdigest()}
+        print(f"land: built world {gen['world']} not in the store ({WF.store()}); looking beside the world file", flush=True)
+    here = Path(spec_path).resolve().parent
+    names = [n for n in (gen.get("cells"), Path(spec_path).stem + ".cells.npz") if n]
+    src = next((here / Path(n).name for n in names if (here / Path(n).name).exists()), None)
+    if src is None:
+        print(f"land: not kept (no {' or '.join(Path(n).name for n in names)} beside the world file)", flush=True)
+        return {"kept": False, "world": gen.get("world"), "looked_for": [Path(n).name for n in names]}
+    shutil.copy(src, out / "land.npz")
+    for rep in (src.with_name(src.name.replace(".cells.npz", ".cells.report.json")), src.with_name(src.name.replace(".cells.npz", ".report.json"))):
+        if rep.exists() and "nodes" in json.loads(rep.read_text()):          # the generator's report (sites), not the world's own
+            shutil.copy(rep, out / "land.report.json")
+            break
+    return {"kept": True, "world": gen.get("world"), "from": src.name, "sha256": hashlib.sha256((out / "land.npz").read_bytes()).hexdigest()}
+
+
 def run(spec_path, out_dir, backend=None, days=None, workers=12, bots=False, seed=None, until=None, mode="start", responders=None,
         ungated=False):
     """mode "start": a new run from a world file; "resume": go on with the run in out_dir from its journal (every answered request
@@ -931,7 +964,9 @@ def run(spec_path, out_dir, backend=None, days=None, workers=12, bots=False, see
     backend = backend or os.environ.get("LLM_BACKEND") or "claude_code"
     out.mkdir(parents=True, exist_ok=True)
     systems = {n: PR.system_prompt(Here(w, n), Mind(w, n)) for n in w.agents_acting()}
-    (out / "run.json").write_text(json.dumps({"spec": spec, "backend": backend, "systems": systems, "gate": gate,
+    land = keep_land(spec, spec_path, out) if mode == "start" else (json.loads((Path(out_dir) / "run.json").read_text()).get("land")
+                                                                     if (Path(out_dir) / "run.json").exists() else None)
+    (out / "run.json").write_text(json.dumps({"spec": spec, "backend": backend, "systems": systems, "gate": gate, "land": land,
                                               "models": {n: a["model"] for n, a in w.s["people"].items()}}, indent=1))
     files = {k: open(out / f"{k}.jsonl", "a" if mode == "resume_last" else "w") for k in ("turns", "days", "perception", "memory")}
     conv = Conversations(out, chunk=int((spec.get("memory") or {}).get("chunk", 3)), backend=backend)

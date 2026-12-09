@@ -63,13 +63,18 @@ def test_a_generated_world_is_drawn_from_its_ground_truth(tmp_path):
     from cybertron2.engine.world import World
     spec = yaml.safe_load((ROOT / "cybertron2/specs/twin_bays_gen.yaml").read_text())
     world, cells, report = LW.generate(spec, str(ROOT / "cybertron2/specs/twin_bays_gen.yaml"))
-    LW.write(world, cells, report, str(tmp_path / "w.yaml"))
+    LW.write(world, cells, report, str(tmp_path / "w.yaml"), store=False)
     w = World({**world, "agents": world.get("agents") or {}})            # the land and roads; no people needed
     land = GR.pack(tmp_path, world, w.s["roads"], tmp_path / "w.cells.npz")
     assert land and land["roads_check"]["roads"] == len(w.s["roads"]) and land["roads_check"]["unmatched"] == []
     assert set(land["sites"]) == set(w.s["nodes"]) and land["rivers"]
     assert schema.validate({"meta": {k: 0 for k in schema.META}, "tables": {}, "static": {k: 0 for k in schema.STATIC}, "days": [],
                             "land": land}) == []
+    assert set(land["colours"]["eco"]) and land["colours"]["shade"]["per_m"] > 0     # the generator's own picture's colours and light
+    from c2viz import model as MD                                                  # an unrun world is drawn too (`--world`)
+    (tmp_path / "w.yaml").write_text(yaml.safe_dump({**world, "agents": world.get("agents") or {}}))
+    viz = json.loads(MD.build_world(tmp_path / "w.yaml", out=tmp_path / "viz.json").read_text())
+    assert schema.validate(viz) == [] and viz["land"]["parcels"]
 
 
 def test_the_site_builds_a_run_in_parts_the_same_as_whole(short_run):
@@ -94,3 +99,49 @@ def test_weather_by_place_with_the_scheduler(tmp_path):
         assert d["sky"]["type"] and "storms" in d["sky"]
         for v in d["places"].values():
             assert {"temp", "low", "rain", "wind", "fog", "storm", "frost", "coming"} <= set(v)
+
+
+def _toy_land():
+    """A 6 x 8 land: a river down column 5, and the cells of a toy world's parcels (one too small, one too large, one missing)."""
+    import numpy as np
+    place = np.full((6, 8), "", dtype="<U8")
+    place[2, 1] = "v_a"                                                  # v_a: size 3, one cell in the land
+    place[1:4, 3] = "v_b"                                                # v_b: size 1, three cells
+    place[2:4, 5] = "v_w"                                                # v_w: the water, on the river
+    river = np.zeros((6, 8), dtype=int)
+    river[:, 5] = 1
+    z = {"place": place, "sea": np.zeros((6, 8), bool), "lake": np.zeros((6, 8), bool), "river": river}
+    spec = {"nodes": {"v": {"parcels": {"v_a": {"size": 3, "cover": "field", "adj": ["v_b"]}, "v_b": {"size": 1, "cover": "built", "adj": ["v_a", "v_c"]},
+                                        "v_w": {"size": 2, "cover": "water", "adj": ["v_b"]}, "v_c": {"size": 1, "cover": "rock", "adj": ["v_b"]}}}}}
+    for n in spec["nodes"].values():
+        for p in n["parcels"].values():
+            p["node"] = "v"
+    return z, spec
+
+
+def test_parcels_are_fitted_to_their_cells_and_the_fit_is_reported():
+    from c2viz import ground as GR
+    z, spec = _toy_land()
+    cells, rep = GR.fit(z, spec)
+    assert {k: len(v) for k, v in cells.items()} == {"v_a": 3, "v_b": 1, "v_c": 1, "v_w": 2}     # each its size, a unit one cell
+    assert rep["v_w"].get("ok") and rep["v_a"]["added"] == 2 and rep["v_b"]["dropped"] == 2 and rep["v_c"] == {"cells": 0, "size": 1, "added": 1}
+    assert cells["v_b"] == [(2, 3)]                                      # too many: the cells nearest its middle are kept
+    taken = [q for v in cells.values() for q in v]
+    assert len(taken) == len(set(taken))                                 # no cell is two parcels'
+    assert all(z["river"][q] == 0 for k in ("v_a", "v_c") for q in cells[k])   # dry parcels grow onto dry land, not the river
+    assert GR.fit(*_toy_land()) == (cells, rep)                          # deterministic
+
+
+def test_a_run_keeps_its_worlds_land(tmp_path):
+    """D2-208's first step: a generated world's cells beside its file are copied into the run, with their hash in run.json."""
+    import hashlib
+    from cybertron2.engine.run import keep_land
+    (tmp_path / "w.cells.npz").write_bytes(b"cells")
+    (tmp_path / "w.cells.report.json").write_text(json.dumps({"nodes": {}}))
+    out = tmp_path / "run"
+    out.mkdir()
+    rec = keep_land({"generated": {"by": "cybertron2.landgen"}}, tmp_path / "w.yaml", out)
+    assert rec == {"kept": True, "from": "w.cells.npz", "sha256": hashlib.sha256(b"cells").hexdigest()}
+    assert (out / "land.npz").read_bytes() == b"cells" and (out / "land.report.json").exists()
+    assert keep_land({}, tmp_path / "w.yaml", out) is None                                       # a world made by hand has none
+    assert keep_land({"generated": {"by": "x"}}, tmp_path / "other.yaml", out)["kept"] is False  # generated, its cells not beside it

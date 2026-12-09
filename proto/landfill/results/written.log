@@ -1,0 +1,72 @@
+basin in a ring of hills 1 copper and grain fill cells 4 written {}
+basin in a ring of hills 1 river and salt fill cells 4 written {'B:by the sea': None, 'B:salt marsh': False}
+basin in a ring of hills 1 fen and downs fill cells 6 written {'B:downs': False}
+basin in a ring of hills 1 lake and woods fill cells 4 written {}
+coast 1 river and salt fill cells 4 written {'B:by the sea': None, 'B:salt marsh': False}
+coast 1 copper and grain fill cells 4 written {}
+coast 1 fen and downs fill cells 6 written {'B:downs': False}
+coast 1 lake and woods fill cells 4 written {}
+coastal strip under mountains 1 river and salt fill cells 4 written {'B:by the sea': None, 'B:salt marsh': False}
+coastal strip under mountains 1 copper and grain fill cells 4 written {}
+coastal strip under mountains 1 fen and downs fill cells 6 written {'B:downs': False}
+coastal strip under mountains 1 lake and woods fill cells 4 written {}
+confluence plain 1 river and salt fill cells 4 written {'B:by the sea': None, 'B:salt marsh': False}
+confluence plain 1 fen and downs fill cells 6 written {'A:fishes': False, 'B:downs': False}
+confluence plain 1 copper and grain fill cells 4 written {}
+confluence plain 1 lake and woods fill cells 4 written {}
+estuary and fens 1 river and salt fill cells 4 written {'B:by the sea': None}
+estuary and fens 1 fen and downs fill cells 6 written {'B:downs': False}
+estuary and fens 1 copper and grain fill cells 4 written {}
+estuary and fens 1 lake and woods fill cells 4 written {}
+fen with islands 1 river and salt fill cells 4 written {'B:by the sea': None}
+fen with islands 1 fen and downs fill cells 6 written {}
+fen with islands 1 copper and grain fill cells 4 written {'B:mill site': False}
+fen with islands 1 lake and woods fill cells 4 written {}
+gated valley 1 copper and grain fill cells 4 written {}
+gated valley 1 river and salt fill cells 4 written {'B:by the sea': None}
+gated valley 1 lake and woods fill cells 4 written {}
+gated valley 1 fen and downs fill cells 6 written {}
+isthmus 1 river and salt fill cells 4 written {'B:by the sea': None, 'B:salt marsh': False}
+isthmus 1 fen and downs fill cells 6 written {'refused': "A: no site meets its pins {'on': 'river', 'at': [2.7369549229491903, 14.552957352453216], 'within': 0.3} at least 16.5 km from the others"}
+isthmus 1 copper and grain fill cells 4 written {}
+isthmus 1 lake and woods fill cells 4 written {}
+plain 1 river and salt fill cells 4 written {'B:by the sea': None, 'B:salt marsh': False}
+plain 1 copper and grain fill cells 4 written {}
+plain 1 fen and downs fill cells 6 written {'B:downs': False}
+plain 1 lake and woods fill cells 4 written {}
+plateau with few ascents 1 copper and grain fill cells 4 written {}
+plateau with few ascents 1 river and salt fill cells 4 written {'B:by the sea': None}
+plateau with few ascents 1 fen and downs fill cells 6 written {'B:downs': False}
+plateau with few ascents 1 lake and woods fill cells 4 written {}
+river through a range 1 river and salt fill cells 4 written {'B:by the sea': None}
+river through a range 1 copper and grain fill cells 4 written {}
+river through a range 1 fen and downs fill cells 6 written {'B:downs': False}
+river through a range 1 lake and woods fill cells 4 written {}
+sand country 1 river and salt fill cells 4 written {'B:by the sea': None, 'B:salt marsh': False}
+sand country 1 copper and grain fill cells 4 written {}
+sand country 1 fen and downs fill cells 6 written {'B:downs': False}
+sand country 1 lake and woods fill cells 4 written {}
+scarp and vale 1 river and salt fill cells 0 written {}
+scarp and vale 1 copper and grain fill cells 4 written {}
+scarp and vale 1 fen and downs fill cells 6 written {'B:downs': False}
+scarp and vale 1 lake and woods fill cells 4 written {}
+settled lowland and frontier 1 river and salt fill cells 4 written {'B:by the sea': None, 'B:salt marsh': False}
+settled lowland and frontier 1 copper and grain fill cells 4 written {}
+settled lowland and frontier 1 fen and downs fill cells 6 written {'B:downs': False}
+settled lowland and frontier 1 lake and woods fill cells 4 written {}
+twin bays split by a spur 1 river and salt fill cells 4 written {'B:by the sea': None, 'B:salt marsh': False}
+twin bays split by a spur 1 copper and grain fill cells 4 written {}
+twin bays split by a spur 1 fen and downs fill cells 6 written {'B:downs': False}
+twin bays split by a spur 1 lake and woods fill cells 4 written {}
+two valleys over a pass 1 river and salt fill cells 4 written {'B:by the sea': None, 'B:salt marsh': False}
+two valleys over a pass 1 copper and grain fill cells 4 written {}
+two valleys over a pass 1 lake and woods fill cells 4 written {}
+two valleys over a pass 1 fen and downs fill cells 6 written {'B:downs': False}
+upland and moor 1 river and salt fill cells 4 written {'B:by the sea': None, 'B:salt marsh': False}
+upland and moor 1 copper and grain fill cells 4 written {}
+upland and moor 1 fen and downs fill cells 6 written {}
+upland and moor 1 lake and woods fill cells 4 written {}
+watershed divide 1 river and salt fill cells 4 written {'B:by the sea': None, 'B:salt marsh': False}
+watershed divide 1 copper and grain fill cells 4 written {}
+watershed divide 1 fen and downs fill cells 6 written {'B:downs': False}
+watershed divide 1 lake and woods fill cells 4 written {}

@@ -23,6 +23,10 @@ cybertron2/specs/wild_tests/
 # brief 5 worlds: the fine land is remade exactly from the seed (make_water_worlds.py), not committed
 cybertron2/specs/water/*.cells.npz
 cybertron2/specs/nutrition/*.cells.npz
+cybertron2/specs/*/*.cells.report.json
 
 # the calibration suite's worlds (W-54): remade exactly from their seeds by specs/calibration/make_calibration_worlds.py
 cybertron2/specs/calibration/worlds/
+
+# built worlds (DV-5; cybertron2/world_format): stored by content outside git, $CYBERTRON2_WORLDS or here
+worlds/

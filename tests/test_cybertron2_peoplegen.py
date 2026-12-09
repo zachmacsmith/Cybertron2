@@ -1,6 +1,6 @@
-"""The backward people build as a world's people stage (WV-2; generation_redesign.md §6): the forward build unchanged, the
-backward one opt-in, its present met, its tree consistent, written in generate.py's form, and the pipeline around it (landgen,
-livelihoods.fill, the engine) running on it."""
+"""The backward people build as a world's people stage (WV-2; generation_redesign.md §6), the one build (DV-12): its present
+met, its tree consistent, written in generate.py's form, and the pipeline around it (landgen, livelihoods.fill, the engine) running
+on it."""
 import copy
 import os
 import sys
@@ -21,7 +21,8 @@ def base(name):
 
 def backward(name, **pop):
     b = base(name)
-    b["population"] = {"build": "backward", **pop}
+    if pop:
+        b["population"] = dict(pop)
     return b
 
 
@@ -31,18 +32,15 @@ def h(x):
     return hashlib.sha256(json.dumps(x, sort_keys=True, default=str).encode()).hexdigest()[:16]
 
 
-# ---------------------------------------------------------------------- the forward build is unchanged
-@pytest.mark.parametrize("name,seed,want", [("hamlet.yaml", 1, "51aa163ca9313055"), ("hamlet.yaml", 3, "85516b41677ef679"),
-                                            ("two_valleys.yaml", 1, "d7f19ae49ee98654"), ("valley.yaml", 2, "f05f613dad49db61"),
-                                            ("two_valleys.yaml", 2, "ad1a49bf4a0e179c"), ("region_c.yaml", 1, "37877400a749db00")])
-def test_the_forward_build_writes_what_it_wrote_before_the_split(name, seed, want):
-    """Hashes taken on main without the split (6 Dec; WV-2): the split changes no world. A change to what the forward build
-    writes (as main's plurals on 1 Dec) re-pins these from main."""
-    assert h(GEN.build(base(name), seed)) == want
-
-
-def test_a_world_without_population_is_built_forward():
-    assert GEN.build(base("hamlet.yaml"), 1)["generated"].get("build") is None
+# ---------------------------------------------------------------------- the hand-written bases
+@pytest.mark.parametrize("name", ["hamlet.yaml", "two_valleys.yaml", "valley.yaml", "region_c.yaml"])
+def test_a_hand_written_base_is_built_backward(name):
+    """A base without `population` is given its people by the one build (DV-12): every household has people, and a head."""
+    w = GEN.build(base(name), 1)
+    assert w["generated"]["build"] == "backward"
+    hh = {a["household"] for a in w["agents"].values()}
+    assert hh == set(base(name)["lines"])
+    assert all(any(a.get("role") == "head" for a in w["agents"].values() if a["household"] == x) for x in hh)
 
 
 # ---------------------------------------------------------------------- the backward build
@@ -143,14 +141,13 @@ def generated():
     import test_cybertron2_landgen as TL
     from cybertron2.landgen import write as W
     s = TL.spec(households=[3, 3])
-    s["population"] = {"build": "backward"}
     return W.generate(copy.deepcopy(s), people=True)
 
 
 def test_landgen_builds_a_world_with_backward_people(generated):
     w, _, report = generated
     assert not report["refused"]
-    assert report["checks"]["capacity, people as generated"]["ok"]
+    assert report["checks"]["capacity"]["ok"]
     assert (w["generated"]["people"] or {}).get("build") == "backward"
     for b in w["buildings"].values():                                        # a bed each and one spare (D4-86)
         n = sum(1 for a in w["agents"].values() if a["household"] == b.get("household"))
@@ -180,6 +177,17 @@ def test_the_engine_runs_it(generated, tmp_path):
     p = tmp_path / "w.yaml"
     yaml.safe_dump(w, open(p, "w"), sort_keys=False, allow_unicode=True)
     R.run(str(p), str(tmp_path / "out"), days=2, bots=True)
+
+
+def test_the_world_file_holds_what_each_person_knows_of_work(generated):
+    """DV-13: the work stage writes what the engine's load would add (methods by the land, the craft known somewhere, the
+    mason's walling), so the load finds every craft a person knows in the file and adds none."""
+    from cybertron2.engine.world import World
+    w = copy.deepcopy(generated[0])
+    world = World(copy.deepcopy(w))
+    for n, a in w["agents"].items():
+        held = {t for t, r in (world.s["know"].get(n) or {}).items() if r["level"] != "aware"}
+        assert held <= set(a.get("knows") or {}), (n, held - set(a.get("knows") or {}))
 
 
 def test_a_craft_brought_by_marriage_warns_at_the_making_check_and_never_refuses(generated):

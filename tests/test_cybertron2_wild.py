@@ -561,14 +561,17 @@ def _sick_n(w, hid, name="murrain"):
 
 
 def _herd_world(generated):
+    """Three herds of one village, split off its herd (the generator gives a village the herds its livings keep, A3b): two on one
+    pasture, one driven to a parcel not beside it."""
     w, WL = _summer_world(generated)
-    hs = {h["parcel"]: [] for h in w.s["herds"].values() if h["node"] == "s4"}
-    for hid, h in sorted(w.s["herds"].items()):
-        if h["node"] == "s4":
-            hs[h["parcel"]].append(hid)
-    shared = next(p for p, l in sorted(hs.items()) if len(l) >= 2)
-    other = next(hid for p, l in sorted(hs.items()) if p != shared and p not in w.s["parcels"][shared]["adj"] for hid in l)
-    return w, WL, hs[shared][0], hs[shared][1], other
+    from cybertron2.engine import world as WD
+    base = next(hid for hid, h in sorted(w.s["herds"].items()) if h["node"] == "s4" and int(h.get("cows", 0)) >= 3)
+    mate, apart = WD.p_split_herd(w, base, {"cows": 1}), WD.p_split_herd(w, base, {"cows": 1})
+    home = w.s["herds"][base]["parcel"]
+    far = next(q for q, p in sorted(w.s["parcels"].items()) if p["node"] == "s4" and q != home and q not in w.s["parcels"][home]["adj"]
+               and p["cover"] in ("pasture", "meadow", "field"))
+    w.s["herds"][apart].update(parcel=far, home=far)
+    return w, WL, base, mate, apart
 
 
 def test_murrain_goes_through_a_shared_pasture_far_more_than_to_a_herd_kept_apart(generated):
@@ -1046,8 +1049,10 @@ def test_rooks_pull_the_young_corn_beside_the_rookery_and_a_watch_keeps_them_off
         par = w.s["parcels"][field]
         par["crop"] = {"kind": "barley", "crop": "grain", "sown": w.d - 1, "ripe_day": w.d + 8, "window": 4, "seed": 1, "area": par["size"],
                        "area_left": par["size"], "broken": 0, "weeded": 0, "base": 10.0 * par["size"], "rot": 1.0, "left": 10.0 * par["size"]}
-        if watched:
-            w.apply("set_wild", site["node"], path=["watch", field], value={"day": w.d, "by": "x", "scare": "clapper"})
+        if watched:                                                              # every field beside it watched (the generator sows them all)
+            for q in w.s["parcels"][site["parcel"]]["adj"]:
+                if w.s["parcels"][q]["cover"] == "field":
+                    w.apply("set_wild", site["node"], path=["watch", q], value={"day": w.d, "by": "x", "scare": "clapper"})
         out = WL._sites_night(w, WL.model(w), w.s["wild"]["state"])
         return (out.get(sid) or {}).get("harm", 0.0)
     assert lost(False) > 0 and lost(True) == 0

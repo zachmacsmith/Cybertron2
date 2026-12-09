@@ -1,0 +1,617 @@
+[
+ {
+  "conf": "basin in a ring of hills",
+  "seed": 1,
+  "refused": [],
+  "detail": {},
+  "warn": [
+   "economy: succession"
+  ],
+  "s": 74.2
+ },
+ {
+  "conf": "basin in a ring of hills",
+  "seed": 2,
+  "refused": [],
+  "detail": {},
+  "warn": [
+   "economy: food over the run",
+   "economy: succession"
+  ],
+  "s": 82.0
+ },
+ {
+  "conf": "basin in a ring of hills",
+  "seed": 3,
+  "refused": [],
+  "detail": {},
+  "warn": [
+   "economy: succession"
+  ],
+  "s": 73.3
+ },
+ {
+  "conf": "coast",
+  "seed": 1,
+  "refused": [],
+  "detail": {},
+  "warn": [
+   "dependence",
+   "chokepoint",
+   "economy: succession"
+  ],
+  "s": 59.6
+ },
+ {
+  "conf": "coast",
+  "seed": 2,
+  "refused": [],
+  "detail": {},
+  "warn": [
+   "dependence",
+   "chokepoint",
+   "economy: food over the run",
+   "economy: succession"
+  ],
+  "s": 80.6
+ },
+ {
+  "conf": "coast",
+  "seed": 3,
+  "refused": [],
+  "detail": {},
+  "warn": [
+   "dependence",
+   "chokepoint",
+   "economy: succession"
+  ],
+  "s": 80.1
+ },
+ {
+  "conf": "coastal strip under mountains",
+  "seed": 1,
+  "refused": [],
+  "detail": {},
+  "warn": [
+   "economy: succession"
+  ],
+  "s": 84.7
+ },
+ {
+  "conf": "coastal strip under mountains",
+  "seed": 2,
+  "refused": [],
+  "detail": {},
+  "warn": [
+   "economy: succession"
+  ],
+  "s": 80.7
+ },
+ {
+  "conf": "coastal strip under mountains",
+  "seed": 3,
+  "refused": [],
+  "detail": {},
+  "warn": [
+   "economy: food over the run",
+   "economy: succession"
+  ],
+  "s": 65.1
+ },
+ {
+  "conf": "confluence plain",
+  "seed": 1,
+  "refused": [],
+  "detail": {},
+  "warn": [
+   "dependence",
+   "chokepoint",
+   "economy: succession"
+  ],
+  "s": 63.0
+ },
+ {
+  "conf": "confluence plain",
+  "seed": 2,
+  "refused": [],
+  "detail": {},
+  "warn": [
+   "dependence",
+   "chokepoint",
+   "economy: food over the run",
+   "economy: succession"
+  ],
+  "s": 66.6
+ },
+ {
+  "conf": "confluence plain",
+  "seed": 3,
+  "refused": [],
+  "detail": {},
+  "warn": [
+   "dependence",
+   "chokepoint",
+   "economy: succession"
+  ],
+  "s": 62.8
+ },
+ {
+  "conf": "estuary and fens",
+  "seed": 1,
+  "refused": [],
+  "detail": {},
+  "warn": [
+   "dependence",
+   "chokepoint",
+   "economy: succession"
+  ],
+  "s": 58.2
+ },
+ {
+  "conf": "estuary and fens",
+  "seed": 2,
+  "refused": [],
+  "detail": {},
+  "warn": [
+   "dependence",
+   "chokepoint",
+   "economy: succession"
+  ],
+  "s": 65.3
+ },
+ {
+  "conf": "estuary and fens",
+  "seed": 3,
+  "refused": [],
+  "detail": {},
+  "warn": [
+   "dependence",
+   "chokepoint",
+   "economy: succession"
+  ],
+  "s": 54.4
+ },
+ {
+  "conf": "fen with islands",
+  "seed": 1,
+  "refused": [],
+  "detail": {},
+  "warn": [
+   "dependence",
+   "chokepoint",
+   "economy: succession"
+  ],
+  "s": 59.0
+ },
+ {
+  "conf": "fen with islands",
+  "seed": 2,
+  "refused": [],
+  "detail": {},
+  "warn": [
+   "dependence",
+   "chokepoint",
+   "economy: succession"
+  ],
+  "s": 53.8
+ },
+ {
+  "conf": "fen with islands",
+  "seed": 3,
+  "refused": [
+   "laid rivers run where laid"
+  ],
+  "detail": {
+   "laid rivers run where laid": "1 laid"
+  },
+  "warn": [
+   "laid rivers run where laid",
+   "dependence"
+  ],
+  "s": 15.3
+ },
+ {
+  "conf": "gated valley",
+  "seed": 1,
+  "refused": [],
+  "detail": {},
+  "warn": [
+   "economy: succession"
+  ],
+  "s": 91.8
+ },
+ {
+  "conf": "gated valley",
+  "seed": 2,
+  "refused": [],
+  "detail": {},
+  "warn": [
+   "economy: food over the run",
+   "economy: succession"
+  ],
+  "s": 81.2
+ },
+ {
+  "conf": "gated valley",
+  "seed": 3,
+  "refused": [],
+  "detail": {},
+  "warn": [
+   "economy: succession"
+  ],
+  "s": 89.4
+ },
+ {
+  "conf": "isthmus",
+  "seed": 1,
+  "refused": [],
+  "detail": {},
+  "warn": [
+   "settlements placed",
+   "dependence",
+   "chokepoint",
+   "economy: succession"
+  ],
+  "s": 64.0
+ },
+ {
+  "conf": "isthmus",
+  "seed": 2,
+  "refused": [
+   "economy: food over the run"
+  ],
+  "detail": {
+   "economy: food over the run": "32 days need 1254 meals; store, crops ripening and the land give 1215 (1.03)"
+  },
+  "warn": [
+   "dependence",
+   "chokepoint",
+   "economy: food over the run",
+   "economy: succession"
+  ],
+  "s": 50.5
+ },
+ {
+  "conf": "isthmus",
+  "seed": 3,
+  "refused": [],
+  "detail": {},
+  "warn": [
+   "dependence",
+   "chokepoint",
+   "economy: food over the run",
+   "economy: succession"
+  ],
+  "s": 56.4
+ },
+ {
+  "conf": "plain",
+  "seed": 1,
+  "refused": [],
+  "detail": {},
+  "warn": [
+   "dependence",
+   "chokepoint",
+   "economy: succession"
+  ],
+  "s": 57.7
+ },
+ {
+  "conf": "plain",
+  "seed": 2,
+  "refused": [],
+  "detail": {},
+  "warn": [
+   "dependence",
+   "chokepoint",
+   "economy: succession"
+  ],
+  "s": 69.4
+ },
+ {
+  "conf": "plain",
+  "seed": 3,
+  "refused": [],
+  "detail": {},
+  "warn": [
+   "dependence",
+   "chokepoint",
+   "economy: succession"
+  ],
+  "s": 64.2
+ },
+ {
+  "conf": "plateau with few ascents",
+  "seed": 1,
+  "refused": [],
+  "detail": {},
+  "warn": [
+   "dependence",
+   "economy: succession"
+  ],
+  "s": 68.1
+ },
+ {
+  "conf": "plateau with few ascents",
+  "seed": 2,
+  "refused": [],
+  "detail": {},
+  "warn": [
+   "dependence",
+   "economy: food over the run",
+   "economy: succession"
+  ],
+  "s": 71.6
+ },
+ {
+  "conf": "plateau with few ascents",
+  "seed": 3,
+  "refused": [],
+  "detail": {},
+  "warn": [
+   "dependence",
+   "economy: succession"
+  ],
+  "s": 69.6
+ },
+ {
+  "conf": "river through a range",
+  "seed": 1,
+  "refused": [],
+  "detail": {},
+  "warn": [
+   "economy: succession"
+  ],
+  "s": 64.8
+ },
+ {
+  "conf": "river through a range",
+  "seed": 2,
+  "refused": [],
+  "detail": {},
+  "warn": [
+   "economy: succession"
+  ],
+  "s": 70.7
+ },
+ {
+  "conf": "river through a range",
+  "seed": 3,
+  "refused": [],
+  "detail": {},
+  "warn": [
+   "economy: succession"
+  ],
+  "s": 67.8
+ },
+ {
+  "conf": "sand country",
+  "seed": 1,
+  "refused": [],
+  "detail": {},
+  "warn": [
+   "dependence",
+   "chokepoint",
+   "economy: succession"
+  ],
+  "s": 59.7
+ },
+ {
+  "conf": "sand country",
+  "seed": 2,
+  "refused": [],
+  "detail": {},
+  "warn": [
+   "dependence",
+   "chokepoint",
+   "economy: succession"
+  ],
+  "s": 62.9
+ },
+ {
+  "conf": "sand country",
+  "seed": 3,
+  "refused": [],
+  "detail": {},
+  "warn": [
+   "dependence",
+   "chokepoint",
+   "economy: food over the run",
+   "economy: succession"
+  ],
+  "s": 54.1
+ },
+ {
+  "conf": "scarp and vale",
+  "seed": 1,
+  "refused": [],
+  "detail": {},
+  "warn": [
+   "dependence",
+   "economy: succession"
+  ],
+  "s": 62.9
+ },
+ {
+  "conf": "scarp and vale",
+  "seed": 2,
+  "refused": [],
+  "detail": {},
+  "warn": [
+   "dependence",
+   "chokepoint",
+   "economy: succession"
+  ],
+  "s": 65.0
+ },
+ {
+  "conf": "scarp and vale",
+  "seed": 3,
+  "refused": [],
+  "detail": {},
+  "warn": [
+   "dependence",
+   "chokepoint",
+   "economy: succession"
+  ],
+  "s": 62.4
+ },
+ {
+  "conf": "settled lowland and frontier",
+  "seed": 1,
+  "refused": [],
+  "detail": {},
+  "warn": [
+   "economy: succession"
+  ],
+  "s": 59.1
+ },
+ {
+  "conf": "settled lowland and frontier",
+  "seed": 2,
+  "refused": [],
+  "detail": {},
+  "warn": [
+   "dependence",
+   "economy: succession"
+  ],
+  "s": 58.5
+ },
+ {
+  "conf": "settled lowland and frontier",
+  "seed": 3,
+  "refused": [],
+  "detail": {},
+  "warn": [
+   "dependence",
+   "chokepoint",
+   "economy: succession"
+  ],
+  "s": 54.2
+ },
+ {
+  "conf": "twin bays split by a spur",
+  "seed": 1,
+  "refused": [],
+  "detail": {},
+  "warn": [
+   "economy: succession"
+  ],
+  "s": 54.8
+ },
+ {
+  "conf": "twin bays split by a spur",
+  "seed": 2,
+  "refused": [],
+  "detail": {},
+  "warn": [
+   "economy: succession"
+  ],
+  "s": 61.1
+ },
+ {
+  "conf": "twin bays split by a spur",
+  "seed": 3,
+  "refused": [],
+  "detail": {},
+  "warn": [
+   "economy: succession"
+  ],
+  "s": 55.9
+ },
+ {
+  "conf": "two valleys over a pass",
+  "seed": 1,
+  "refused": [],
+  "detail": {},
+  "warn": [
+   "economy: food over the run",
+   "economy: succession"
+  ],
+  "s": 62.7
+ },
+ {
+  "conf": "two valleys over a pass",
+  "seed": 2,
+  "refused": [],
+  "detail": {},
+  "warn": [
+   "economy: food over the run",
+   "economy: succession"
+  ],
+  "s": 57.5
+ },
+ {
+  "conf": "two valleys over a pass",
+  "seed": 3,
+  "refused": [],
+  "detail": {},
+  "warn": [
+   "economy: succession"
+  ],
+  "s": 62.7
+ },
+ {
+  "conf": "upland and moor",
+  "seed": 1,
+  "refused": [],
+  "detail": {},
+  "warn": [
+   "economy: succession"
+  ],
+  "s": 55.1
+ },
+ {
+  "conf": "upland and moor",
+  "seed": 2,
+  "refused": [],
+  "detail": {},
+  "warn": [
+   "economy: food over the run",
+   "economy: succession"
+  ],
+  "s": 52.8
+ },
+ {
+  "conf": "upland and moor",
+  "seed": 3,
+  "refused": [],
+  "detail": {},
+  "warn": [
+   "economy: food over the run",
+   "economy: succession"
+  ],
+  "s": 49.8
+ },
+ {
+  "conf": "watershed divide",
+  "seed": 1,
+  "refused": [],
+  "detail": {},
+  "warn": [
+   "economy: succession"
+  ],
+  "s": 47.8
+ },
+ {
+  "conf": "watershed divide",
+  "seed": 2,
+  "refused": [],
+  "detail": {},
+  "warn": [
+   "dependence",
+   "economy: succession"
+  ],
+  "s": 54.1
+ },
+ {
+  "conf": "watershed divide",
+  "seed": 3,
+  "refused": [],
+  "detail": {},
+  "warn": [
+   "economy: succession"
+  ],
+  "s": 46.7
+ }
+]

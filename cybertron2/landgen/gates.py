@@ -137,7 +137,7 @@ def summary(res: dict) -> dict:
 # reach; M7 a work's whole need more than the house can gather in its season; M8 every make tried with its inputs in hand. There are
 # no livelihood rows yet (U11, stage 4): a household's crafts are those its members know (core: one knows it at `known`), and the
 # gear its taking needs (a trap-setter's traps). Run on every world (the engine has no materials pack: a departure from u3 §7).
-from dataclasses import dataclass, asdict  # noqa: E402
+from dataclasses import dataclass  # noqa: E402
 
 
 @dataclass
@@ -389,14 +389,6 @@ def probe_making(w) -> list:
             if r.startswith("CRASH") or (r.startswith("Refused") and not (situational(r) or any(k in r for k in ("spring", "racks", "full")))):
                 out.append(Finding("M8", "report", w.s["nodes"][nid]["name"], None, f"{KN.label(tech)}: {r[:200]}"))
     return out
-
-
-def making_report(path) -> dict:
-    """The making gates of a world file: {"findings": [...], "by_check": {check: n}}."""
-    with contextlib.redirect_stdout(io.StringIO()):
-        w = World(load_spec(path))
-    fs = making_gates(w)
-    return {"findings": [asdict(f) for f in fs], "by_check": dict(collections.Counter(f.check for f in fs))}
 
 
 def main(argv=None) -> int:

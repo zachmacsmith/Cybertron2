@@ -1,10 +1,23 @@
 # What the engine added that the visualiser should support
 
-The engine and the generator as of 8 Nov 2026 (`6e9b0ad`), against what c2viz drew when it last caught up (4 Nov, `37b3f87`).
+The engine and the generator as of 8 Nov 2026 (`6e9b0ad`), against what c2viz drew when it last caught up (4 Nov, `37b3f87`);
+§0 and §6 brought up to the engine of 6 Dec 2026 (WV-3).
 Each entry gives where it lives, what it leaves in the state or computes (what c2viz may draw, per CLAUDE.md "Visuals are drawn
 from the engine"), what c2viz shows now, and what it should show. The order is by how much it changes a picture.
 
 **Status:** built in the engine (a world can have it now), opt-in (a world turns it on), or decided but not built.
+
+## 0. The land a world was generated from (D2-208; `landgen`, engine/run.py `keep_land`)
+
+**Status:** built (6 Dec, WV-3, ENGINE.md §12).
+
+**Done:** a run keeps its world's cells (`land.npz`) and publishing carries them; c2viz draws each place on its own cells at the
+land's true scale, at both scales, with its parcels fitted to the world file's sizes and the fit reported; `python -m c2viz.land`
+checks a world's cells or remakes them at the commit that made the world.
+
+**Still open:** where cells are kept for worlds (they are not committed: W-25); runs published before 6 Dec carry no cells, and are
+drawn on remade cells only where someone has remade them locally; a cover changed after generation is drawn on the generator's
+cells for another cover.
 
 ## 1. Weather that differs by place and day (D4-109, D4-110; `engine/climate.py`, `data.CLIMATE`)
 
@@ -115,24 +128,22 @@ millstones, reline oven, clear the leat.
 - **Tired the next morning:** a slower walk and a slump.
 - **Model change:** units used and over in the timeline's budget; `tired` in the person record.
 
-## 6. Water, fish and salt (D4-103's acceptance test; `packs` "water"; proposals/water_and_preservation.md)
+## 6. Water, fish, salt, gear and making (D4-103; D2-229 waters; `wild/water.py`, `wild/river.py`, process.py; proposals/water_and_preservation.md)
 
-**Status:** built; opt-in (`packs: [water]`); off in every other world.
+**Status:** built; opt-in (`packs: [water]`, and the wild pack for the river's year).
 
-**What the engine holds:**
-- a water parcel's `fish` stock, and its seasonal run (`periodic` renewal);
-- a saltmarsh's `salt` (pans, by season);
-- goods: fish, salt fish and fishing rods;
-- techniques: fish by hand, angle (needs a rod), salt pan, salt fish, make a fishing rod.
+**What the engine holds:** water bodies with one fish stock each; the river's year at each place (flow, ice, runs passed, taken,
+turned); ice by parcel; a saltmarsh's salt and a fen's brine; buildings' level and monuments (the weir in sections, its gap and
+crew); gear set in the land and water (snare, trap in water, gill net, set line); lots in making (smoking, salting) and stores by
+item; people's livelihood and tiredness.
 
-**c2viz now:** water parcels as water; no fish and no salt. Tools for the new techniques are added.
+**Done (6 Dec, WV-3, ENGINE.md §16):** the weir across its river with its sections, gap and wear; traps along the weir and gear
+spread along the water; fish rising by stock and the runs passing; ice and spate; fen, saltmarsh, heath and moor drawn as their
+own covers; the smoke racks and brine pan as fires; labels for weirs, levels, lots, goods, livelihood and tiredness; tools for the
+new techniques.
 
-**To support:**
-- **Fish rising** in a water parcel by its stock, and the run's season (many rising), from the signs "fish rising all along" and
-  "the water is quiet".
-- **Salt pans** on a saltmarsh: white crusts in summer, by stock.
-- **Fish and salt fish** in stores and carried.
-- **A rod by the door** of a house that has one.
+**Still open:** lots drawn on their racks (only labelled now); fish and salt fish shown carried; a rod by the door; the tired
+person's slump and the pushed-on day's dusk work (§5).
 
 ## 7. Each stock's own renewal (D4-104; `engine/renewal.py`, `RESOURCES.renewal`)
 
@@ -185,4 +196,4 @@ generator's ecosystems.
     clear the leat, dry fodder.
   - Which tool an act shows comes from the engine's technique; the stroke itself is a presentation choice (ENGINE.md §11).
 
-*Current as of 8 Nov 2026.*
+*Current as of 6 Dec 2026.*

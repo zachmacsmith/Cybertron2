@@ -70,8 +70,11 @@ def load_spec(path) -> dict:
 
 
 def fresh_world(spec) -> _World:
-    """A world as its file makes it, before its first day: nobody has acted."""
-    return _World(spec)
+    """A world as its file makes it, before its first day: nobody has acted (its day's ledger blank, as run.py starts a day)."""
+    from cybertron2.engine.run import blank_today
+    w = _World(spec)
+    w.s.setdefault("today", blank_today())
+    return w
 
 
 # ---------------------------------------------------------------------------------------------------- what the engine computes
@@ -199,6 +202,21 @@ def published_folder() -> str:
     return _EX.FOLDER
 
 
+# ---------------------------------------------------------------------------------------------------- the water, gear and making (WV-3)
+# the waters (D2-229: one stock per water body), the river's year (wild.river: flow, ice, the runs), monuments and their levels (a
+# weir in sections), processing lots (process.py: what hangs in a smokehouse), set gear (things.KINDS "set"), livelihoods
+from cybertron2.engine import buildings as _BL, process as _PC
+BUILDING_LEVELS = _BL.LEVELS                                                # 5 sound .. 0 ruined
+building_level, level_word, lots = _BL.level, _BL.level_word, _PC.lots
+from cybertron2.wild import water as _WW
+ice, water_type = _WW.ice, _WW.water_type                                   # a water or fen parcel's ice (open, edges, over) and its type
+
+
+def river_of(w) -> dict:
+    """The river's year at each place (wild.river: flow, ice, the runs passed, taken and turned), as the engine keeps it."""
+    return dict(((w.s.get("wild") or {}).get("river") or {}))
+
+
 def default_repo() -> str:
     from cybertron2.infra import publish as _P
     return _P.default_repo()
@@ -212,7 +230,8 @@ TOUCHPOINTS = {
                   (_EV, "smoky"), (_EV, "crop_high"), (_EV, "visibility"), (_FM, "soil_word"), (_FM, "head"), (_LF, "showing"), (_TH, "spot_of"),
                   (_TH, "at_node"), (_TH, "body_state"), (_TH, "rotting"), (_TH, "carcass_fresh"), (_TH, "KINDS"), (_RD, "position"), (_RD, "challenge"),
                   (_VB, "verb_units"), (_VB, "VERB"), (_JN, "checkpoint"), (_LY, "route"),
-                  (_CL, "on"), (_CL, "env"), (_CL, "region"), (_CL, "storms"), (_CL, "storm_coming"), (_CL, "frost"), (_CL, "state")],
+                  (_CL, "on"), (_CL, "env"), (_CL, "region"), (_CL, "storms"), (_CL, "storm_coming"), (_CL, "frost"), (_CL, "state"),
+                  (_BL, "LEVELS"), (_BL, "level"), (_BL, "level_word"), (_PC, "lots"), (_WW, "ice"), (_WW, "water_type")],
     "world": ["apply", "calendar", "cold", "units_for", "agents_acting", "present", "holders", "household_of", "homes"],
     "state": ["parcels", "buildings", "herds", "containers", "people", "nodes", "roads", "events", "acts", "log", "today"],
 }
@@ -226,6 +245,17 @@ def check(state: dict | None = None) -> list:
     if _LGR is not None:                                                    # the generator's road rule and grid
         missing += [f"landgen.{m.__name__.rsplit('.', 1)[-1]}.{f}" for m, fs in ((_LGR, ("fords", "hours_grid", "dijkstra", "path_to")),
                                                                              (_LGF, ("Grid",)), (_LGV, ("DEFAULTS",))) for f in fs if not hasattr(m, f)]
+        from cybertron2.landgen import ecology as _EC, picture as _PI                 # the generator's picture's colours
+        missing += [f"landgen.{n}" for n, ok in (("ecology.ECOSYSTEMS", hasattr(_EC, "ECOSYSTEMS")), ("picture.COLOURS", hasattr(_PI, "COLOURS"))) if not ok]
     if state is not None:
         missing += [f"World.s[{k!r}]" for k in TOUCHPOINTS["state"] if k not in state and k != "today"]
     return missing
+
+
+# ---------------------------------------------------------------------------------------------------- the generator's own colours
+def land_colours() -> dict:
+    """The generator's picture of its land (landgen/picture.py, ecology.ECOSYSTEMS): each ecosystem's and terrain's colour, so the
+    map's ground is the land as its maker draws it, not c2viz's own palette."""
+    from cybertron2.landgen import ecology as _EC, picture as _PI
+    return {"eco": {k: list(v[2]) for k, v in _EC.ECOSYSTEMS.items()}, "terrain": {k: list(v) for k, v in _PI.COLOURS.items()},
+            "shade": {"per_m": 0.08, "lo": 0.7, "hi": 1.3}, "band": {"2": 0.85, "3": 0.7}}

@@ -11,24 +11,29 @@
   //    rock; a river is crossed where it is narrowest (a ford), and open water (a lake, a mere, the sea) is gone round. Each road
   //    laid makes its own ground cheap, so the next joins it rather than running beside it or across it: a network, not a tangle;
   // 3. the way smoothed into a curve that keeps to it, and drawn only where no road before it was drawn, meeting it at a junction.
-  const C = 2;                                                                                   // the grid the ways are found on (px)
+  const C = 2 * (X.LAND_ZOOM || 1);                                                            // the grid the ways are found on (px; wider at a larger land scale)
   const COST = { built: 1, pasture: 1.6, meadow: 1.6, field: 9, forest: 5, scrub: 3.5, rock: 7, water: 400, wild: 1.8 };
   const EDGE = { field: 1.25, pasture: 1.2, meadow: 1.2, forest: 1.6, scrub: 1.6, rock: 3, built: 1, water: 400 };
   function heapPush(h, k, v) { h.push([k, v]); let i = h.length - 1; while (i) { const p = (i - 1) >> 1; if (h[p][0] <= h[i][0]) break; [h[p], h[i]] = [h[i], h[p]]; i = p; } }
   function heapPop(h) { const top = h[0], last = h.pop(); if (h.length) { h[0] = last; let i = 0; for (;;) { const l = 2 * i + 1, r = l + 1; let m = i;
     if (l < h.length && h[l][0] < h[m][0]) m = l; if (r < h.length && h[r][0] < h[m][0]) m = r; if (m === i) break; [h[m], h[i]] = [h[i], h[m]]; i = m; } } return top; }
   const N8 = [[1, 0, 1], [-1, 0, 1], [0, 1, 1], [0, -1, 1], [1, 1, 1.4142], [1, -1, 1.4142], [-1, 1, 1.4142], [-1, -1, 1.4142]];
-  function reach(cost, gw, gh, src) {
+  // a step's cost: its ground's, and on a generated world its slope's: a road climbs dearly, as the square of its grade over GRADE (1.5%: most ground near a village is gentler than 4%), on its rises and knolls (no wave under 24 m),
+  // so ways bend to keep along the hillside and wind up a steep one, rather than run straight over it (a presentation choice: the
+  // engine has no way inside a place; the heights are relief.js's)
+  const GRADE = 0.015;
+  const climb = (Hg, i, j, run) => { if (!Hg) return 1; const g = (Hg.h[j] - Hg.h[i]) / run; return 1 + Math.min(30, (g * g) / (GRADE * GRADE)); };
+  function reach(cost, gw, gh, src, Hg) {
     const dist = new Float64Array(gw * gh).fill(Infinity), prev = new Int32Array(gw * gh).fill(-1), h = [];
     dist[src] = 0; heapPush(h, 0, src);
     while (h.length) { const [d, i] = heapPop(h); if (d > dist[i]) continue; const x = i % gw, y = (i / gw) | 0;
       for (const [dx, dy, l] of N8) { const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= gw || yy >= gh) continue; const j = yy * gw + xx;
-        const nd = d + l * 0.5 * (cost[i] + cost[j]); if (nd < dist[j]) { dist[j] = nd; prev[j] = i; heapPush(h, nd, j); } } }
+        const nd = d + l * 0.5 * (cost[i] + cost[j]) * climb(Hg, i, j, Hg ? l * Hg.step : 1); if (nd < dist[j]) { dist[j] = nd; prev[j] = i; heapPush(h, nd, j); } } }
     return { dist, prev };
   }
   const walk = (prev, to) => { const out = [to]; while (prev[out[out.length - 1]] >= 0) out.push(prev[out[out.length - 1]]); return out.reverse(); };
-  function smooth(pts) {                                                                         // corners cut twice, then every 0.7 px
-    let p = pts; for (let it = 0; it < 3; it++) { if (p.length < 3) break; const q = [p[0]];
+  function smooth(pts) {                                                                         // every third grid point, corners cut thrice, then every 0.7 px
+    let p = pts.length > 4 ? pts.filter((_, k) => k % 3 === 0 || k === pts.length - 1) : pts; for (let it = 0; it < 3; it++) { if (p.length < 3) break; const q = [p[0]];
       for (let k = 0; k + 1 < p.length; k++) { const [a, b] = [p[k], p[k + 1]]; q.push([a[0] * 0.75 + b[0] * 0.25, a[1] * 0.75 + b[1] * 0.25], [a[0] * 0.25 + b[0] * 0.75, a[1] * 0.25 + b[1] * 0.75]); }
       q.push(p[p.length - 1]); p = q; }
     const out = []; for (let k = 0; k + 1 < p.length; k++) { const [a, b] = [p[k], p[k + 1]], L = Math.hypot(b[0] - a[0], b[1] - a[1]); for (let t = 0; t < L; t += 0.7) out.push([a[0] + (b[0] - a[0]) * t / L, a[1] + (b[1] - a[1]) * t / L]); }
@@ -52,6 +57,7 @@
       if (river[gy * gw + gx] || riv) v = Math.max(v, 30);                                         // a river: crossed, not followed
       cost[gy * gw + gx] = v;
     }
+    const Hg = NR.hmap ? X.groundHeights(V, gw, gh, NR.hmap[0] * C, NR.hmap[0] * C / 2 + NR.hmap[1], NR.hmap[0] * C, NR.hmap[0] * C / 2 + NR.hmap[2], 0, 24) : null;   // the ground's heights on this grid
     const gi = (x, y) => Math.max(0, Math.min(gh - 1, Math.floor(y / C))) * gw + Math.max(0, Math.min(gw - 1, Math.floor(x / C)));
     const gp = (i) => [(i % gw) * C + C / 2, ((i / gw) | 0) * C + C / 2];
     // the green (a presentation choice): the middle of its built ground, where every road starts; houses line the roads
@@ -74,7 +80,7 @@
       const dry = pids.map((_, j) => j).filter((j) => cov(j) !== "water" && area[j].length).sort((a, b) => (COST[cov(a)] ?? 2) - (COST[cov(b)] ?? 2) || area[b].length - area[a].length);
       const home = k != null && k >= 0 && cov(k) !== "water" ? k : dry.length ? dry[0] : null;          // a place with no green: from dry ground
       const s = end.hidden || !green ? (home != null ? gi(...centre[home]) : gi(W / 2, H / 2)) : gi(green[0], green[1]), t = gi(tx, ty);
-      const A = reach(cost, gw, gh, s), B = reach(cost, gw, gh, t);
+      const A = reach(cost, gw, gh, s, Hg), B = reach(cost, gw, gh, t, Hg);
       let q = t, best = A.dist[t];
       for (const v of via) { const dd = A.dist[v] + B.dist[v]; if (dd < best) { best = dd; q = v; } }    // through its own parcel, at the cheapest point
       const cells = walk(A.prev, q).concat(walk(B.prev, q).reverse().slice(1));
@@ -101,10 +107,11 @@
       const a = shape(x.first, bid), b = shape(x.last || x.first, bid); ever[bid] = { day: x.day, b: x.first, w: Math.max(a.w, b.w), h: Math.max(a.h, b.h) }; }
     else V.days.forEach((d, day) => { for (const [bid, b] of Object.entries(d.buildings)) if (b.node === nid) { const sh = shape(b, bid), e = ever[bid];
       if (!e) ever[bid] = { day, b, w: sh.w, h: sh.h }; else { e.w = Math.max(e.w, sh.w); e.h = Math.max(e.h, sh.h); } } });
-    const taken = new Uint8Array(W * H), placeOf = {}, MG = 3;
+    const taken = new Uint8Array(W * H), placeOf = {}, MG = 3; let wetPx = null;
     const order = Object.keys(ever).sort((a, b) => ever[a].day - ever[b].day || (ever[b].w * ever[b].h) - (ever[a].w * ever[a].h) || (a < b ? -1 : 1));
     for (const bid of order) {
       const e = ever[bid]; let i = idx[e.b.parcel]; if (i == null) i = pids.findIndex((p) => ST.parcels[p].cover === "built"); if (i < 0) i = 0;
+      if (e.b.monument === "weir") { placeOf[bid] = X.weirPlace(P0, i); continue; }                // across its river (water.js)
       let [cx, cy] = centre[i]; const bR = rng(hstr(bid));
       if ((e.b.fittings || {})["water wheel"]) {                                                   // its site is the water (FITTINGS site: water)
         const wj = pids.findIndex((p, j) => ST.parcels[p].cover === "water" && (j === i || adj[i].has(j)));
@@ -113,9 +120,13 @@
       const wheel = (e.b.fittings || {})["water wheel"], gc = !wheel && green && idx[e.b.parcel] === bi ? green : [cx, cy];
       const front = (x, y) => { const yy = Math.min(H - 1, y + (e.h >> 1) + 3); return rd[yy * W + Math.max(0, Math.min(W - 1, x))]; };
       const cand = area[i].filter(([x, y]) => (x + y) % 2 === 0).map(([x, y]) => [x, y, Math.sqrt((x - gc[0]) ** 2 + (y - gc[1]) ** 2) * (wheel ? 3 : 1) + Math.abs(Math.min(30, front(x, y)) - 4) * 6 + bR() * 12]).sort((p, q) => p[2] - q[2]);
+      if (!wetPx) { wetPx = new Uint8Array(W * H);                                                   // the water a building keeps off
+        for (let i = 0; i < W * H; i++) if (REG[i] < 0 && NR.level[i] === 0) wetPx[i] = 1;
+        for (const c of P0.courses.concat(NR.rivers)) { const rr = c.half + 2, e = Math.ceil(rr); for (const [lx, ly] of c.line) for (let dy = -e; dy <= e; dy++) for (let dx = -e; dx <= e; dx++) {
+          const x = Math.round(lx + dx), y = Math.round(ly + dy); if (x >= 0 && y >= 0 && x < W && y < H && Math.hypot(x - lx, y - ly) <= rr) wetPx[y * W + x] = 1; } } }
       let spot = null;
       for (const [x, y] of cand) { const x0 = x - (e.w >> 1), y0 = y - (e.h >> 1); let ok = true;
-        for (let yy = y0; yy < y0 + e.h && ok; yy += 2) for (let xx = x0; xx < x0 + e.w; xx += 2) if (xx < 0 || yy < 0 || xx >= W || yy >= H || REG[yy * W + xx] !== i) { ok = false; break; }
+        for (let yy = y0; yy < y0 + e.h && ok; yy += 2) for (let xx = x0; xx < x0 + e.w; xx += 2) if (xx < 0 || yy < 0 || xx >= W || yy >= H || REG[yy * W + xx] !== i || wetPx[yy * W + xx]) { ok = false; break; }
         for (let yy = y0 - 1; yy < y0 + e.h + 2 && ok; yy++) for (let xx = x0 - 1; xx < x0 + e.w + 1; xx++) if (xx >= 0 && yy >= 0 && xx < W && yy < H && (rd[yy * W + xx] < 2 || (green && Math.hypot(xx - green[0], yy - green[1]) < greenR + 2))) { ok = false; break; }
         for (let yy = y0 - MG; yy < y0 + e.h + MG && ok; yy++) for (let xx = x0 - MG; xx < x0 + e.w + MG; xx++) if (xx >= 0 && yy >= 0 && xx < W && yy < H && taken[yy * W + xx]) { ok = false; break; }
         if (ok) { spot = [x0, y0]; break; } }
@@ -126,7 +137,7 @@
         near.sort((p, q) => p[2] - q[2]);
         for (const [x, y] of near) { const x0 = x - (e.w >> 1), y0 = y - (e.h >> 1); let ok = x0 >= 0 && y0 >= 0 && x0 + e.w < W && y0 + e.h < H;
           for (let yy = y0 - 1; yy < y0 + e.h + 2 && ok; yy++) for (let xx = x0 - 1; xx < x0 + e.w + 1; xx++) { const j = yy * W + xx; if (xx < 0 || yy < 0 || xx >= W || yy >= H) continue;
-            if ((REG[j] !== -1 && REG[j] !== i) || rd[j] < 2 || (green && Math.hypot(xx - green[0], yy - green[1]) < greenR + 2)) { ok = false; break; } }
+            if ((REG[j] !== -1 && REG[j] !== i) || wetPx[j] || rd[j] < 2 || (green && Math.hypot(xx - green[0], yy - green[1]) < greenR + 2)) { ok = false; break; } }
           for (let yy = y0 - MG; yy < y0 + e.h + MG && ok; yy++) for (let xx = x0 - MG; xx < x0 + e.w + MG; xx++) if (xx >= 0 && yy >= 0 && xx < W && yy < H && taken[yy * W + xx]) { ok = false; break; }
           if (ok) { spot = [x0, y0]; break; } }
       }

@@ -4,7 +4,8 @@ this; when the engine changes, the model changes to keep it, or SCHEMA_VERSION g
 """
 from __future__ import annotations
 
-SCHEMA_VERSION = 3                       # 2: `land` (optional); 3: each day's weather by place (`places`, D4-111), no top-level `words`
+SCHEMA_VERSION = 4                       # 2: `land` (optional); 3: each day's weather by place (`places`, D4-111), no top-level `words`;
+                                         # 4: `waters` a day, `land.parcels` and `land.fit`, buildings' level, monument and lots, set gear
 
 TOP = {"meta": dict, "tables": dict, "static": dict, "days": list}
 META = ("name", "days", "seed", "people", "season_days", "schema")
@@ -49,4 +50,6 @@ def validate(viz: dict) -> list:
         g = viz["land"].get("grid") or {}
         if not g.get("nx") or not g.get("ny"):
             out.append("land: grid without nx, ny")
+        if not isinstance(viz["land"].get("parcels"), dict):
+            out.append("land: no 'parcels' (each parcel's own cells)")
     return out

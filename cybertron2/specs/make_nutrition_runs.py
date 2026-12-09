@@ -67,7 +67,6 @@ def spec(seed: int) -> dict:
     s["runs_set_nights"] = True                # the runs on their windows' set nights (D2-231; the level cue, D2-215, not built)
     s["generate"] = {
         "seed": seed, "settlements": 1, "household_size": 4, "warn_only": ["capacity", "dependence", "chokepoint"],
-        "bounds": {"per_min": 2, "per_spread": 3, "children_max": 18}, "sim": {"start": WW.RUNS_HISTORY},
         "features": copy.deepcopy(WW.river_spec(seed)["generate"]["features"]),
         "places": copy.deepcopy(PLACE)}
     return s
@@ -134,7 +133,7 @@ SEEDED_TRAPS = 6                              # D2-330 (C5): six wicker traps fo
 def seed_traps(world: dict) -> dict:
     """D2-330's C5 on a world as written: each trap-setter knows the making of the traps at the setting's level, and each who is
     capable or knows the setting holds six. Returns {name: traps held}. Also used on the water worlds made before the wave
-    (seed_water_traps.py, Q-100)."""
+    (Q-100: a one-off script, since removed, did the same to the water worlds made before)."""
     out = {}
     for n, a in sorted(world["agents"].items()):
         k = (a.get("knows") or {}).get("trap in water")
@@ -262,19 +261,26 @@ def main():
     if "--seeds" in sys.argv:
         seeds = [int(x) for x in sys.argv[sys.argv.index("--seeds") + 1].split(",")]
     out = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else os.path.join(os.path.dirname(__file__), "nutrition")
+    from cybertron2.world_format import attempts as AT
+    log = AT.Attempts("nutrition/runs")                                    # every seed tried, kept or not, and why (DV-5)
     for seed in seeds:
         try:
             s, world, cells, report = make(seed)
         except Exception as e:  # noqa: BLE001
             print(seed, "refused:", str(e)[:240], flush=True)
+            log.add(None, seed, "error", reason=str(e)[:400])
             continue
         if world is None:
             print(seed, "refused by checks:", report.get("refused"), flush=True)
+            log.add(s, seed, "refused", reason={"checks": report.get("refused")})
             continue
         d = report["design"]
         print(seed, "people", len(world["agents"]), json.dumps(d), flush=True)
         if not (d["big_river_km"] > 0 and d["weir_water"] and d["spring"]):
+            print(seed, "set aside: no big river, weir water or spring", flush=True)
+            log.add(s, seed, "set aside", reason="make_nutrition_runs: big river, weir water and a spring", measures={"design": d})
             continue
+        att = log.add(s, seed, "kept", measures={"people": len(world["agents"]), "design": d})
         os.makedirs(out, exist_ok=True)
         for arm in ARMS:
             wa = copy.deepcopy(world)
@@ -283,7 +289,8 @@ def main():
             ra["water_only"] = water_only(wa, arm)
             ra["craft_gates"] = WW.craft_gates(wa)
             wa["name"] = f"nutrition_runs_{arm}"
-            W.write(wa, cells, ra, os.path.join(out, f"runs_{arm}.yaml"), picture=os.path.join(out, f"runs_{arm}.png") if arm == "low" else None)
+            W.write(wa, cells, ra, os.path.join(out, f"runs_{arm}.yaml"), picture=os.path.join(out, f"runs_{arm}.png") if arm == "low" else None,
+                    attempt={**att, "arm": arm})                            # each arm a world of its own: its changes named in the manifest
             print(" ", arm, json.dumps(ra["arm"]), "gates:", ra["craft_gates"], flush=True)
         print("written:", out, "seed", seed, flush=True)
         break

@@ -1,11 +1,12 @@
-"""A seeded society with a past (D4-21, 09 §3c) for one node: a family tree simulated forward from founding couples, the living
-sorted into households, kin ties derived from the tree, ties (friendships, a feud, debts, an old love), a short history, and what
-each person knows (its line's crafts, what it has seen of others'), each written from the person's own position.
+"""A seeded society with a past (D4-21, 09 §3c): the family tree built backward from the present households (cybertron2/peoplegen;
+DV-12: the one build), then the world written from it: kin ties derived from the tree, ties (friendships, a feud, debts, an old
+love), a short history, and what each person knows (its line's crafts, what it has seen of others'), each written from the
+person's own position.
 
     python -m cybertron2.engine.generate <base spec> --seed N --out <spec.yaml>
 
 The base spec gives the node, the houses' places and the lines: lines: {Reed: {crafts: [reap, bread], tool: sickle}, ...}.
-Everything the generator writes can be edited by hand afterwards (README rule). The tree is simulated in years (its demography), then
+Everything the generator writes can be edited by hand afterwards (README rule). The tree is in years (its demography), then
 dated in days with the world's lifespan (D2-139, D2-153): every date goes through one monotone map whose knots are the stages'
 starts (4, 12, 18 and 60 years to the infant, child, youth and adult spans), so each person's stage by days is its stage by years.
 Agents get `born` (a day, negative); memories count winters from the days.
@@ -64,93 +65,6 @@ def winters(n, L=None, year=24) -> str:
     return "last winter" if k <= 1 else f"{k} winters ago"
 
 
-class Tree:
-    def __init__(self, rng):
-        self.rng, self.p, self.used = rng, {}, set()
-
-    def name(self, sex):
-        pool = [n for n in (MALE if sex == "m" else FEMALE) if n not in self.used]
-        n = self.rng.choice(pool) if pool else f"{self.rng.choice(MALE if sex == 'm' else FEMALE)} the younger"
-        self.used.add(n)
-        return n
-
-    def person(self, sex, born, line, parents=(), origin=None):
-        n = self.name(sex)
-        self.p[n] = {"name": n, "sex": sex, "born": born, "died": None, "cause": None, "parents": list(parents), "partner": None,
-                     "line": line, "origin": origin, "children": [], "left": None}
-        for x in parents:
-            self.p[x]["children"].append(n)
-        return n
-
-    def age(self, n, year=0):
-        return year - self.p[n]["born"]
-
-    def alive(self, n, year=0):
-        x = self.p[n]
-        return x["born"] <= year and (x["died"] is None or x["died"] > year) and (x["left"] is None or x["left"] > year)
-
-
-def simulate(lines: dict, rng, start=-62, fertility=0.28, leave=0.3, T=None, hard=None) -> tuple[Tree, list]:
-    """Forward from a founding couple per line, year by year to now (year 0). Returns the tree and the history. A tree passed in
-    (another place's lines, already simulated) is extended with these lines; hard winters passed in are shared across places."""
-    T = T or Tree(rng)
-    T.rng = rng
-    hist = []
-    for line in lines:
-        h = T.person("m", start - rng.randint(20, 26), line)
-        wf = T.person("f", start - rng.randint(18, 24), line, origin=OUTSIDE)
-        T.p[h]["partner"], T.p[wf]["partner"] = wf, h
-        place = (lines[line] or {}).get("place", "Millbrook")
-        hist.append({"year": start, "text": f"{h} and {wf} {line} came to {place} and built the first {line} house", "who": [h, wf]})
-    hard = hard or sorted(rng.sample(range(start + 5, -1), 3)) + [-2]
-    for y in range(start, 1):
-        winter = y in hard
-        if winter:
-            hist.append({"year": y, "text": "a hard winter: the frost came early and the stores ran out", "kind": "winter", "who": []})
-        for n in [n for n in T.p if T.alive(n, y) and T.p[n]["line"] in lines]:
-            a = T.age(n, y)
-            risk = 0.002 if a < 50 else 0.03 if a < 65 else 0.10 if a < 72 else 0.25
-            risk = 0.02 if a < 5 else risk
-            if winter:
-                risk = risk * 4 + (0.02 if a > 55 else 0)
-            if y > -1 and rng.random() < risk:
-                T.p[n]["died"] = y
-                T.p[n]["cause"] = "the hard winter" if winter else ("a fever" if a < 50 else "old age")
-                hist.append({"year": y, "text": f"{n} died ({T.p[n]['cause']})", "kind": "death", "who": [n]})
-        for n in [n for n in T.p if T.alive(n, y) and T.p[n]["sex"] == "f" and T.p[n]["line"] in lines]:
-            m = T.p[n]["partner"]
-            if m and T.alive(m, y) and 19 <= T.age(n, y) <= 42 and rng.random() < fertility:
-                last = max([T.p[c]["born"] for c in T.p[n]["children"]] or [-999])
-                if y - last >= 2:
-                    T.person(rng.choice("mf"), y, T.p[m]["line"], (m, n))
-        single = [n for n in T.p if T.alive(n, y) and not T.p[n]["partner"] and 18 <= T.age(n, y) <= 30 and T.p[n]["line"] in lines]
-        rng.shuffle(single)
-        for n in single:
-            if T.p[n]["partner"] or rng.random() > 0.35:
-                continue
-            other = [x for x in single if x != n and not T.p[x]["partner"] and T.p[x]["sex"] != T.p[n]["sex"]
-                     and T.p[x]["line"] != T.p[n]["line"] and not set(T.p[x]["parents"]) & set(T.p[n]["parents"])]
-            if other and rng.random() < 0.5:
-                x = other[0]
-            elif rng.random() < 0.3 and T.p[n]["sex"] == "m":
-                x = T.person("f", y - T.age(n, y) + rng.randint(-3, 2), T.p[n]["line"], origin=OUTSIDE)
-            elif rng.random() < leave:
-                T.p[n]["left"] = y
-                hist.append({"year": y, "text": f"{n} married into {OUTSIDE} and left {(lines[T.p[n]['line']] or {}).get('place', 'Millbrook')}",
-                             "kind": "left", "who": [n]})
-                continue
-            else:
-                continue
-            husband, wife = (n, x) if T.p[n]["sex"] == "m" else (x, n)
-            T.p[husband]["partner"], T.p[wife]["partner"] = wife, husband
-            T.p[wife]["line_born"] = T.p[wife]["line"]
-            T.p[wife]["line"] = T.p[husband]["line"]
-            if T.p[wife]["origin"] != OUTSIDE:
-                hist.append({"year": y, "text": f"{wife} of the {T.p[wife]['line_born']}s married {husband} {T.p[husband]['line']}",
-                             "kind": "marriage", "who": [husband, wife]})
-    return T, hist
-
-
 # ---------------------------------------------------------------------- kin from the tree
 def kin(T, a, b, deep=True) -> str | None:
     """The kin term for b as a sees it, derived from the tree (never stored)."""
@@ -198,69 +112,11 @@ def kin(T, a, b, deep=True) -> str | None:
 
 
 # ---------------------------------------------------------------------- the spec
-def build(base: dict, seed: int, tries=600) -> dict:
-    """The world's people: the family tree, then the world written from it. A world with `population: {build: backward}` has its
-    present pinned (or drawn) and its past built backward to fit it (cybertron2/peoplegen; generation_redesign.md §6, WV-2); every
-    other world simulates its tree forward and fits it to the bounds, as before."""
-    if (base.get("population") or {}).get("build") == "backward":
-        from cybertron2.peoplegen import world as PW
-        return PW.build(base, seed)
-    T, hist, k = tree_forward(base, seed, tries)
-    return spec_from_tree(base, seed, T, hist, {"seed": seed, "try": k})
-
-
-def tree_forward(base: dict, seed: int, tries=600) -> tuple:
-    """The tree simulated forward from founding couples, a place at a time, until it fits the lines' and the world's bounds.
-    Returns (tree, history, the try that fitted)."""
-    lines = base["lines"]
-    nodes = base.get("nodes") or {"home": base.get("node", {})}
-    houses_of = {bid: b for bid, b in (base.get("buildings") or {}).items() if b.get("household") and (b.get("fittings") or {}).get("beds")}
-    for line, d in lines.items():                                          # each line's place: the node of its house
-        hid = next((k for k, h in houses_of.items() if h["household"] == line), None)
-        pid = houses_of[hid]["parcel"] if hid else None
-        d["place"] = next((n["name"] for n in nodes.values() if pid in (n.get("parcels") or {})), "Millbrook")
-    bd = base.get("bounds") or {}
-    sim = dict(base.get("sim") or {})
-    places = {}                                                            # lines are simulated together within a place, and
-    for line, d in lines.items():                                          # places one after another (so a large region still fits)
-        places.setdefault(d["place"], []).append(line)
-
-    def fits(T, ls):
-        acting = [n for n in T.p if T.alive(n) and T.age(n) >= 12 and T.p[n]["line"] in ls]
-        per = [sum(1 for n in acting if T.p[n]["line"] == l) for l in ls]
-        size = lambda l: (lines[l] or {}).get("acting") or [0, 99]          # a line's own bounds on its working people, if given
-        return (all(any(T.p[n]["line"] == l and T.age(n) >= 18 for n in acting) for l in ls)
-                and all(size(l)[0] <= p <= size(l)[1] for l, p in zip(ls, per))
-                and min(per) >= bd.get("per_min", 2) and max(per) - min(per) <= bd.get("per_spread", 3)
-                and all(sum(1 for n in acting if T.p[n]["line"] == l and stage(T.age(n), base.get("lifespan")) == "adult") >= int((lines[l] or {}).get("min_adults", 0))
-                        for l in ls))                                  # each trade has people of working age to do it
-
-    for k in range(tries):
-        rng = random.Random(f"{seed}|tree|{k}")
-        start = int(sim.get("start", -62))
-        hard = sorted(rng.sample(range(start + 5, -1), 3)) + [-2]
-        T, hist, ok = Tree(rng), [], True
-        for place, ls in places.items():
-            for j in range(tries // 2):
-                T2 = copy.deepcopy(T)
-                T2, h = simulate({l: lines[l] for l in ls}, random.Random(f"{seed}|tree|{k}|{place}|{j}"), T=T2, hard=hard, **sim)
-                if fits(T2, ls):
-                    T, hist = T2, hist + [x for x in h if x.get("kind") != "winter" or place == next(iter(places))]
-                    break
-            else:
-                ok = False                                                 # this place never fit: start the region again
-                break
-        if not ok:
-            continue
-        living = [n for n in T.p if T.alive(n)]
-        acting = [n for n in living if T.age(n) >= 12]
-        lo, hi = bd.get("acting", [6, 9])
-        if (lo <= len(acting) <= hi and len(living) - len(acting) <= bd.get("children_max", 3)
-                and sum(stage(T.age(n), base.get("lifespan")) == "youth" for n in acting) >= bd.get("youths_min", 1)):
-            break
-    else:
-        raise RuntimeError("no tree fits; widen the bounds")
-    return T, hist, k
+def build(base: dict, seed: int) -> dict:
+    """The world's people: the present households pinned (or drawn) and their past built backward to fit them (cybertron2/peoplegen;
+    generation_redesign.md §6, WV-2), then the world written from the tree (spec_from_tree). The one build (DV-12)."""
+    from cybertron2.peoplegen import world as PW
+    return PW.build(base, seed)
 
 
 CLOSE = ("father", "mother", "son", "daughter", "brother", "sister", "husband", "wife", "grandfather", "grandmother")
@@ -272,7 +128,7 @@ def spec_from_tree(base: dict, seed: int, T, hist: list, generated: dict, heads:
     heads (the eldest adult man of each line unless `heads` names them), kin and the dead remembered, a feud, debts, friendships, an
     old love, crafts known and seen, models, tools, aims, beds and stores. `living_partners` keeps an agent's partner only if living,
     and names a dead one `widowed_of`; `close_kin` remembers only close kin's deaths (the backward build's tree holds every child
-    who died young); the forward build keeps today's output."""
+    who died young)."""
     lines = base["lines"]
     nodes = base.get("nodes") or {"home": base.get("node", {})}
     houses_of = {bid: b for bid, b in (base.get("buildings") or {}).items() if b.get("household") and (b.get("fittings") or {}).get("beds")}
@@ -388,8 +244,8 @@ def spec_from_tree(base: dict, seed: int, T, hist: list, generated: dict, heads:
     # knowledge, tools, models, aims
     for n, a in agents.items():
         p = T.p[n]
-        own = lines[p["line"]]["crafts"]
-        born = lines.get(p.get("line_born") or p["line"], {}).get("crafts", [])
+        own = lines[p["line"]].get("crafts") or []
+        born = lines.get(p.get("line_born") or p["line"], {}).get("crafts") or []
         age = T.age(n)
         for c in sorted(set(own) | set(born)):
             if a["stage"] in LF.MINOR:
@@ -400,7 +256,7 @@ def spec_from_tree(base: dict, seed: int, T, hist: list, generated: dict, heads:
                 a["knows"][c] = {"level": "known", "skill": round(min(1.5, 1.0 + 0.0125 * (age - 18)), 2) if TECHNIQUES[c].get("basic")
                                  else round(min(1.8, 0.8 + 0.025 * (age - 18)), 2)}           # seeded specialists start skilled (D2-52)
         for l, d in lines.items():
-            for c in d["crafts"]:
+            for c in d.get("crafts") or []:
                 if c not in a["knows"] and a["stage"] not in LF.MINOR:         # another line's craft: seen, not known
                     from cybertron2.engine.world import plural
                     a["aware_of"][c] = f"you have seen the {plural(l)} at it all your life"
@@ -450,7 +306,7 @@ def spec_from_tree(base: dict, seed: int, T, hist: list, generated: dict, heads:
             if feud:
                 a["aim"] += f" You will not be shamed by {feud} again."
         elif a["stage"] == "youth":
-            other_crafts = [(c, l) for l, d in lines.items() for c in d["crafts"] if c not in a["knows"]]
+            other_crafts = [(c, l) for l, d in lines.items() for c in d.get("crafts") or [] if c not in a["knows"]]
             c, l = rng.choice(other_crafts) if other_crafts else (None, None)
             a["aim"] = "Prove yourself to your family" + (f", and learn {TECHNIQUES[c]['label']} as the {l}s do it." if c else ".")
         elif a["stage"] == "elder":

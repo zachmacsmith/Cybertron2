@@ -1,0 +1,2061 @@
+[
+ {
+  "configuration": "basin in a ring of hills",
+  "seed": 1,
+  "set": "river and salt",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:on big river": true,
+   "A:fishes": true,
+   "B:by the sea": true,
+   "B:salt marsh": true
+  },
+  "fill_written": {
+   "A:on big river": true,
+   "A:fishes": true,
+   "B:by the sea": null,
+   "B:salt marsh": false
+  },
+  "today_cells": {
+   "A:on big river": true,
+   "A:fishes": true,
+   "B:by the sea": true,
+   "B:salt marsh": false
+  },
+  "today_written": {
+   "A:on big river": true,
+   "A:fishes": true,
+   "B:by the sea": null,
+   "B:salt marsh": false
+  }
+ },
+ {
+  "configuration": "basin in a ring of hills",
+  "seed": 1,
+  "set": "copper and grain",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": true,
+   "C:woods": true
+  },
+  "fill_written": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": true,
+   "C:woods": true
+  },
+  "today_cells": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": false,
+   "C:woods": true
+  },
+  "today_written": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": true,
+   "C:woods": true
+  }
+ },
+ {
+  "configuration": "basin in a ring of hills",
+  "seed": 1,
+  "set": "fen and downs",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:fen": true,
+   "A:fishes": true,
+   "B:downs": true,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  },
+  "fill_written": {
+   "A:fen": true,
+   "A:fishes": true,
+   "B:downs": false,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  },
+  "today_cells": {
+   "A:fen": false,
+   "A:fishes": true,
+   "B:downs": false,
+   "C:mill site": false,
+   "C:on river": false,
+   "D:stone": true
+  },
+  "today_written": {
+   "A:fen": true,
+   "A:fishes": true,
+   "B:downs": false,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  }
+ },
+ {
+  "configuration": "basin in a ring of hills",
+  "seed": 1,
+  "set": "lake and woods",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:lake": true,
+   "B:woods": true,
+   "C:on big river": true,
+   "D:copper": true
+  },
+  "fill_written": {
+   "A:lake": true,
+   "B:woods": true,
+   "C:on big river": true,
+   "D:copper": true
+  },
+  "today_cells": null,
+  "today_written": {
+   "refused": true
+  }
+ },
+ {
+  "configuration": "coast",
+  "seed": 1,
+  "set": "river and salt",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:on big river": true,
+   "A:fishes": true,
+   "B:by the sea": true,
+   "B:salt marsh": true
+  },
+  "fill_written": {
+   "A:on big river": true,
+   "A:fishes": true,
+   "B:by the sea": null,
+   "B:salt marsh": false
+  },
+  "today_cells": {
+   "A:on big river": true,
+   "A:fishes": true,
+   "B:by the sea": true,
+   "B:salt marsh": false
+  },
+  "today_written": {
+   "A:on big river": true,
+   "A:fishes": true,
+   "B:by the sea": null,
+   "B:salt marsh": false
+  }
+ },
+ {
+  "configuration": "coast",
+  "seed": 1,
+  "set": "copper and grain",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": true,
+   "C:woods": true
+  },
+  "fill_written": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": true,
+   "C:woods": true
+  },
+  "today_cells": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": true,
+   "C:woods": true
+  },
+  "today_written": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": true,
+   "C:woods": true
+  }
+ },
+ {
+  "configuration": "coast",
+  "seed": 1,
+  "set": "fen and downs",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:fen": true,
+   "A:fishes": true,
+   "B:downs": true,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  },
+  "fill_written": {
+   "A:fen": true,
+   "A:fishes": true,
+   "B:downs": false,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  },
+  "today_cells": {
+   "A:fen": false,
+   "A:fishes": false,
+   "B:downs": false,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  },
+  "today_written": {
+   "A:fen": true,
+   "A:fishes": false,
+   "B:downs": false,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  }
+ },
+ {
+  "configuration": "coast",
+  "seed": 1,
+  "set": "lake and woods",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:lake": true,
+   "B:woods": true,
+   "C:on big river": true,
+   "D:copper": true
+  },
+  "fill_written": {
+   "A:lake": true,
+   "B:woods": true,
+   "C:on big river": true,
+   "D:copper": true
+  },
+  "today_cells": null,
+  "today_written": {
+   "refused": true
+  }
+ },
+ {
+  "configuration": "coastal strip under mountains",
+  "seed": 1,
+  "set": "river and salt",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:on big river": true,
+   "A:fishes": true,
+   "B:by the sea": true,
+   "B:salt marsh": true
+  },
+  "fill_written": {
+   "A:on big river": true,
+   "A:fishes": true,
+   "B:by the sea": null,
+   "B:salt marsh": false
+  },
+  "today_cells": {
+   "A:on big river": true,
+   "A:fishes": true,
+   "B:by the sea": true,
+   "B:salt marsh": false
+  },
+  "today_written": {
+   "A:on big river": true,
+   "A:fishes": true,
+   "B:by the sea": null,
+   "B:salt marsh": false
+  }
+ },
+ {
+  "configuration": "coastal strip under mountains",
+  "seed": 1,
+  "set": "copper and grain",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": true,
+   "C:woods": true
+  },
+  "fill_written": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": true,
+   "C:woods": true
+  },
+  "today_cells": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": false,
+   "C:woods": true
+  },
+  "today_written": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": false,
+   "C:woods": true
+  }
+ },
+ {
+  "configuration": "coastal strip under mountains",
+  "seed": 1,
+  "set": "fen and downs",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:fen": true,
+   "A:fishes": true,
+   "B:downs": true,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  },
+  "fill_written": {
+   "A:fen": true,
+   "A:fishes": true,
+   "B:downs": false,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  },
+  "today_cells": {
+   "A:fen": false,
+   "A:fishes": false,
+   "B:downs": false,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  },
+  "today_written": {
+   "A:fen": true,
+   "A:fishes": false,
+   "B:downs": false,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  }
+ },
+ {
+  "configuration": "coastal strip under mountains",
+  "seed": 1,
+  "set": "lake and woods",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:lake": true,
+   "B:woods": true,
+   "C:on big river": true,
+   "D:copper": true
+  },
+  "fill_written": {
+   "A:lake": true,
+   "B:woods": true,
+   "C:on big river": true,
+   "D:copper": true
+  },
+  "today_cells": null,
+  "today_written": {
+   "refused": true
+  }
+ },
+ {
+  "configuration": "confluence plain",
+  "seed": 1,
+  "set": "river and salt",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:on big river": true,
+   "A:fishes": true,
+   "B:by the sea": true,
+   "B:salt marsh": true
+  },
+  "fill_written": {
+   "A:on big river": true,
+   "A:fishes": true,
+   "B:by the sea": null,
+   "B:salt marsh": false
+  },
+  "today_cells": null,
+  "today_written": {
+   "refused": true
+  }
+ },
+ {
+  "configuration": "confluence plain",
+  "seed": 1,
+  "set": "copper and grain",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": true,
+   "C:woods": true
+  },
+  "fill_written": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": true,
+   "C:woods": true
+  },
+  "today_cells": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": false,
+   "C:woods": true
+  },
+  "today_written": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": false,
+   "C:woods": true
+  }
+ },
+ {
+  "configuration": "confluence plain",
+  "seed": 1,
+  "set": "fen and downs",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:fen": true,
+   "A:fishes": true,
+   "B:downs": true,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  },
+  "fill_written": {
+   "A:fen": true,
+   "A:fishes": false,
+   "B:downs": false,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  },
+  "today_cells": {
+   "A:fen": false,
+   "A:fishes": true,
+   "B:downs": false,
+   "C:mill site": false,
+   "C:on river": true,
+   "D:stone": true
+  },
+  "today_written": {
+   "A:fen": true,
+   "A:fishes": true,
+   "B:downs": false,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  }
+ },
+ {
+  "configuration": "confluence plain",
+  "seed": 1,
+  "set": "lake and woods",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:lake": true,
+   "B:woods": true,
+   "C:on big river": true,
+   "D:copper": true
+  },
+  "fill_written": {
+   "A:lake": true,
+   "B:woods": true,
+   "C:on big river": true,
+   "D:copper": true
+  },
+  "today_cells": null,
+  "today_written": {
+   "refused": true
+  }
+ },
+ {
+  "configuration": "estuary and fens",
+  "seed": 1,
+  "set": "river and salt",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:on big river": true,
+   "A:fishes": true,
+   "B:by the sea": true,
+   "B:salt marsh": true
+  },
+  "fill_written": {
+   "A:on big river": true,
+   "A:fishes": true,
+   "B:by the sea": null,
+   "B:salt marsh": true
+  },
+  "today_cells": null,
+  "today_written": {
+   "refused": true
+  }
+ },
+ {
+  "configuration": "estuary and fens",
+  "seed": 1,
+  "set": "copper and grain",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": true,
+   "C:woods": true
+  },
+  "fill_written": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": true,
+   "C:woods": true
+  },
+  "today_cells": null,
+  "today_written": {
+   "refused": true
+  }
+ },
+ {
+  "configuration": "estuary and fens",
+  "seed": 1,
+  "set": "fen and downs",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:fen": true,
+   "A:fishes": true,
+   "B:downs": true,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  },
+  "fill_written": {
+   "A:fen": true,
+   "A:fishes": true,
+   "B:downs": false,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  },
+  "today_cells": {
+   "A:fen": false,
+   "A:fishes": true,
+   "B:downs": false,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  },
+  "today_written": {
+   "A:fen": true,
+   "A:fishes": true,
+   "B:downs": false,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  }
+ },
+ {
+  "configuration": "estuary and fens",
+  "seed": 1,
+  "set": "lake and woods",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:lake": true,
+   "B:woods": true,
+   "C:on big river": true,
+   "D:copper": true
+  },
+  "fill_written": {
+   "A:lake": true,
+   "B:woods": true,
+   "C:on big river": true,
+   "D:copper": true
+  },
+  "today_cells": null,
+  "today_written": {
+   "refused": true
+  }
+ },
+ {
+  "configuration": "fen with islands",
+  "seed": 1,
+  "set": "river and salt",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:on big river": true,
+   "A:fishes": true,
+   "B:by the sea": true,
+   "B:salt marsh": true
+  },
+  "fill_written": {
+   "A:on big river": true,
+   "A:fishes": true,
+   "B:by the sea": null,
+   "B:salt marsh": true
+  },
+  "today_cells": null,
+  "today_written": {
+   "refused": true
+  }
+ },
+ {
+  "configuration": "fen with islands",
+  "seed": 1,
+  "set": "copper and grain",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": true,
+   "C:woods": true
+  },
+  "fill_written": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": false,
+   "C:woods": true
+  },
+  "today_cells": null,
+  "today_written": {
+   "refused": true
+  }
+ },
+ {
+  "configuration": "fen with islands",
+  "seed": 1,
+  "set": "fen and downs",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:fen": true,
+   "A:fishes": true,
+   "B:downs": true,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  },
+  "fill_written": {
+   "A:fen": true,
+   "A:fishes": true,
+   "B:downs": true,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  },
+  "today_cells": {
+   "A:fen": false,
+   "A:fishes": true,
+   "B:downs": false,
+   "C:mill site": false,
+   "C:on river": false,
+   "D:stone": true
+  },
+  "today_written": {
+   "A:fen": true,
+   "A:fishes": true,
+   "B:downs": false,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  }
+ },
+ {
+  "configuration": "fen with islands",
+  "seed": 1,
+  "set": "lake and woods",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:lake": true,
+   "B:woods": true,
+   "C:on big river": true,
+   "D:copper": true
+  },
+  "fill_written": {
+   "A:lake": true,
+   "B:woods": true,
+   "C:on big river": true,
+   "D:copper": true
+  },
+  "today_cells": null,
+  "today_written": {
+   "refused": true
+  }
+ },
+ {
+  "configuration": "gated valley",
+  "seed": 1,
+  "set": "river and salt",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:on big river": true,
+   "A:fishes": true,
+   "B:by the sea": true,
+   "B:salt marsh": true
+  },
+  "fill_written": {
+   "A:on big river": true,
+   "A:fishes": true,
+   "B:by the sea": null,
+   "B:salt marsh": true
+  },
+  "today_cells": {
+   "A:on big river": false,
+   "A:fishes": true,
+   "B:by the sea": true,
+   "B:salt marsh": false
+  },
+  "today_written": {
+   "A:on big river": true,
+   "A:fishes": true,
+   "B:by the sea": null,
+   "B:salt marsh": false
+  }
+ },
+ {
+  "configuration": "gated valley",
+  "seed": 1,
+  "set": "copper and grain",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": true,
+   "C:woods": true
+  },
+  "fill_written": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": true,
+   "C:woods": true
+  },
+  "today_cells": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": false,
+   "C:woods": true
+  },
+  "today_written": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": false,
+   "C:woods": true
+  }
+ },
+ {
+  "configuration": "gated valley",
+  "seed": 1,
+  "set": "fen and downs",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:fen": true,
+   "A:fishes": true,
+   "B:downs": true,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  },
+  "fill_written": {
+   "A:fen": true,
+   "A:fishes": true,
+   "B:downs": true,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  },
+  "today_cells": {
+   "A:fen": false,
+   "A:fishes": true,
+   "B:downs": false,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  },
+  "today_written": {
+   "A:fen": true,
+   "A:fishes": true,
+   "B:downs": false,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  }
+ },
+ {
+  "configuration": "gated valley",
+  "seed": 1,
+  "set": "lake and woods",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:lake": true,
+   "B:woods": true,
+   "C:on big river": true,
+   "D:copper": true
+  },
+  "fill_written": {
+   "A:lake": true,
+   "B:woods": true,
+   "C:on big river": true,
+   "D:copper": true
+  },
+  "today_cells": null,
+  "today_written": {
+   "refused": true
+  }
+ },
+ {
+  "configuration": "isthmus",
+  "seed": 1,
+  "set": "river and salt",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:on big river": true,
+   "A:fishes": true,
+   "B:by the sea": true,
+   "B:salt marsh": true
+  },
+  "fill_written": {
+   "A:on big river": true,
+   "A:fishes": true,
+   "B:by the sea": null,
+   "B:salt marsh": false
+  },
+  "today_cells": null,
+  "today_written": {
+   "refused": true
+  }
+ },
+ {
+  "configuration": "isthmus",
+  "seed": 1,
+  "set": "copper and grain",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": true,
+   "C:woods": true
+  },
+  "fill_written": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": true,
+   "C:woods": true
+  },
+  "today_cells": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": false,
+   "C:woods": true
+  },
+  "today_written": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": false,
+   "C:woods": true
+  }
+ },
+ {
+  "configuration": "isthmus",
+  "seed": 1,
+  "set": "fen and downs",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:fen": true,
+   "A:fishes": true,
+   "B:downs": true,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  },
+  "fill_written": {
+   "refused": "A: no site meets its pins {'on': 'river', 'at': [2.7369549229491903, 14.552957352453216], 'within': 0.3} at least 16.5 km from the others"
+  },
+  "today_cells": null,
+  "today_written": {
+   "refused": true
+  }
+ },
+ {
+  "configuration": "isthmus",
+  "seed": 1,
+  "set": "lake and woods",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:lake": true,
+   "B:woods": true,
+   "C:on big river": true,
+   "D:copper": true
+  },
+  "fill_written": {
+   "A:lake": true,
+   "B:woods": true,
+   "C:on big river": true,
+   "D:copper": true
+  },
+  "today_cells": null,
+  "today_written": {
+   "refused": true
+  }
+ },
+ {
+  "configuration": "plain",
+  "seed": 1,
+  "set": "river and salt",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:on big river": true,
+   "A:fishes": true,
+   "B:by the sea": true,
+   "B:salt marsh": true
+  },
+  "fill_written": {
+   "A:on big river": true,
+   "A:fishes": true,
+   "B:by the sea": null,
+   "B:salt marsh": false
+  },
+  "today_cells": {
+   "A:on big river": true,
+   "A:fishes": true,
+   "B:by the sea": true,
+   "B:salt marsh": false
+  },
+  "today_written": {
+   "A:on big river": true,
+   "A:fishes": true,
+   "B:by the sea": null,
+   "B:salt marsh": false
+  }
+ },
+ {
+  "configuration": "plain",
+  "seed": 1,
+  "set": "copper and grain",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": true,
+   "C:woods": true
+  },
+  "fill_written": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": true,
+   "C:woods": true
+  },
+  "today_cells": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": false,
+   "C:woods": true
+  },
+  "today_written": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": true,
+   "C:woods": true
+  }
+ },
+ {
+  "configuration": "plain",
+  "seed": 1,
+  "set": "fen and downs",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:fen": true,
+   "A:fishes": true,
+   "B:downs": true,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  },
+  "fill_written": {
+   "A:fen": true,
+   "A:fishes": true,
+   "B:downs": false,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  },
+  "today_cells": {
+   "A:fen": false,
+   "A:fishes": false,
+   "B:downs": false,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  },
+  "today_written": {
+   "A:fen": true,
+   "A:fishes": false,
+   "B:downs": false,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  }
+ },
+ {
+  "configuration": "plain",
+  "seed": 1,
+  "set": "lake and woods",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:lake": true,
+   "B:woods": true,
+   "C:on big river": true,
+   "D:copper": true
+  },
+  "fill_written": {
+   "A:lake": true,
+   "B:woods": true,
+   "C:on big river": true,
+   "D:copper": true
+  },
+  "today_cells": null,
+  "today_written": {
+   "refused": true
+  }
+ },
+ {
+  "configuration": "plateau with few ascents",
+  "seed": 1,
+  "set": "river and salt",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:on big river": true,
+   "A:fishes": true,
+   "B:by the sea": true,
+   "B:salt marsh": true
+  },
+  "fill_written": {
+   "A:on big river": true,
+   "A:fishes": true,
+   "B:by the sea": null,
+   "B:salt marsh": true
+  },
+  "today_cells": {
+   "A:on big river": false,
+   "A:fishes": true,
+   "B:by the sea": true,
+   "B:salt marsh": false
+  },
+  "today_written": {
+   "A:on big river": true,
+   "A:fishes": true,
+   "B:by the sea": null,
+   "B:salt marsh": false
+  }
+ },
+ {
+  "configuration": "plateau with few ascents",
+  "seed": 1,
+  "set": "copper and grain",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": true,
+   "C:woods": true
+  },
+  "fill_written": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": true,
+   "C:woods": true
+  },
+  "today_cells": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": false,
+   "C:woods": true
+  },
+  "today_written": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": true,
+   "C:woods": true
+  }
+ },
+ {
+  "configuration": "plateau with few ascents",
+  "seed": 1,
+  "set": "fen and downs",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:fen": true,
+   "A:fishes": true,
+   "B:downs": true,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  },
+  "fill_written": {
+   "A:fen": true,
+   "A:fishes": true,
+   "B:downs": false,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  },
+  "today_cells": {
+   "A:fen": false,
+   "A:fishes": true,
+   "B:downs": false,
+   "C:mill site": false,
+   "C:on river": false,
+   "D:stone": true
+  },
+  "today_written": {
+   "A:fen": true,
+   "A:fishes": true,
+   "B:downs": false,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  }
+ },
+ {
+  "configuration": "plateau with few ascents",
+  "seed": 1,
+  "set": "lake and woods",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:lake": true,
+   "B:woods": true,
+   "C:on big river": true,
+   "D:copper": true
+  },
+  "fill_written": {
+   "A:lake": true,
+   "B:woods": true,
+   "C:on big river": true,
+   "D:copper": true
+  },
+  "today_cells": null,
+  "today_written": {
+   "refused": true
+  }
+ },
+ {
+  "configuration": "river through a range",
+  "seed": 1,
+  "set": "river and salt",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:on big river": true,
+   "A:fishes": true,
+   "B:by the sea": true,
+   "B:salt marsh": true
+  },
+  "fill_written": {
+   "A:on big river": true,
+   "A:fishes": true,
+   "B:by the sea": null,
+   "B:salt marsh": true
+  },
+  "today_cells": null,
+  "today_written": {
+   "refused": true
+  }
+ },
+ {
+  "configuration": "river through a range",
+  "seed": 1,
+  "set": "copper and grain",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": true,
+   "C:woods": true
+  },
+  "fill_written": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": true,
+   "C:woods": true
+  },
+  "today_cells": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": true,
+   "C:woods": true
+  },
+  "today_written": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": true,
+   "C:woods": true
+  }
+ },
+ {
+  "configuration": "river through a range",
+  "seed": 1,
+  "set": "fen and downs",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:fen": true,
+   "A:fishes": true,
+   "B:downs": true,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  },
+  "fill_written": {
+   "A:fen": true,
+   "A:fishes": true,
+   "B:downs": false,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  },
+  "today_cells": {
+   "A:fen": false,
+   "A:fishes": true,
+   "B:downs": false,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  },
+  "today_written": {
+   "A:fen": true,
+   "A:fishes": true,
+   "B:downs": false,
+   "C:mill site": false,
+   "C:on river": false,
+   "D:stone": true
+  }
+ },
+ {
+  "configuration": "river through a range",
+  "seed": 1,
+  "set": "lake and woods",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:lake": true,
+   "B:woods": true,
+   "C:on big river": true,
+   "D:copper": true
+  },
+  "fill_written": {
+   "A:lake": true,
+   "B:woods": true,
+   "C:on big river": true,
+   "D:copper": true
+  },
+  "today_cells": null,
+  "today_written": {
+   "refused": true
+  }
+ },
+ {
+  "configuration": "sand country",
+  "seed": 1,
+  "set": "river and salt",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:on big river": true,
+   "A:fishes": true,
+   "B:by the sea": true,
+   "B:salt marsh": true
+  },
+  "fill_written": {
+   "A:on big river": true,
+   "A:fishes": true,
+   "B:by the sea": null,
+   "B:salt marsh": false
+  },
+  "today_cells": {
+   "A:on big river": true,
+   "A:fishes": true,
+   "B:by the sea": true,
+   "B:salt marsh": false
+  },
+  "today_written": {
+   "A:on big river": true,
+   "A:fishes": true,
+   "B:by the sea": null,
+   "B:salt marsh": false
+  }
+ },
+ {
+  "configuration": "sand country",
+  "seed": 1,
+  "set": "copper and grain",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": true,
+   "C:woods": true
+  },
+  "fill_written": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": true,
+   "C:woods": true
+  },
+  "today_cells": null,
+  "today_written": {
+   "refused": true
+  }
+ },
+ {
+  "configuration": "sand country",
+  "seed": 1,
+  "set": "fen and downs",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:fen": true,
+   "A:fishes": true,
+   "B:downs": true,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  },
+  "fill_written": {
+   "A:fen": true,
+   "A:fishes": true,
+   "B:downs": false,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  },
+  "today_cells": {
+   "A:fen": false,
+   "A:fishes": true,
+   "B:downs": false,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  },
+  "today_written": {
+   "A:fen": true,
+   "A:fishes": true,
+   "B:downs": false,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  }
+ },
+ {
+  "configuration": "sand country",
+  "seed": 1,
+  "set": "lake and woods",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:lake": true,
+   "B:woods": true,
+   "C:on big river": true,
+   "D:copper": true
+  },
+  "fill_written": {
+   "A:lake": true,
+   "B:woods": true,
+   "C:on big river": true,
+   "D:copper": true
+  },
+  "today_cells": null,
+  "today_written": {
+   "refused": true
+  }
+ },
+ {
+  "configuration": "scarp and vale",
+  "seed": 1,
+  "set": "river and salt",
+  "fill_ok": false,
+  "today_cells": {
+   "A:on big river": false,
+   "A:fishes": true,
+   "B:by the sea": true,
+   "B:salt marsh": false
+  },
+  "today_written": {
+   "A:on big river": true,
+   "A:fishes": true,
+   "B:by the sea": null,
+   "B:salt marsh": false
+  }
+ },
+ {
+  "configuration": "scarp and vale",
+  "seed": 1,
+  "set": "copper and grain",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": true,
+   "C:woods": true
+  },
+  "fill_written": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": true,
+   "C:woods": true
+  },
+  "today_cells": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": true,
+   "C:woods": true
+  },
+  "today_written": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": false,
+   "C:woods": true
+  }
+ },
+ {
+  "configuration": "scarp and vale",
+  "seed": 1,
+  "set": "fen and downs",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:fen": true,
+   "A:fishes": true,
+   "B:downs": true,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  },
+  "fill_written": {
+   "A:fen": true,
+   "A:fishes": true,
+   "B:downs": false,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  },
+  "today_cells": {
+   "A:fen": false,
+   "A:fishes": true,
+   "B:downs": true,
+   "C:mill site": false,
+   "C:on river": true,
+   "D:stone": true
+  },
+  "today_written": {
+   "A:fen": false,
+   "A:fishes": true,
+   "B:downs": true,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  }
+ },
+ {
+  "configuration": "scarp and vale",
+  "seed": 1,
+  "set": "lake and woods",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:lake": true,
+   "B:woods": true,
+   "C:on big river": true,
+   "D:copper": true
+  },
+  "fill_written": {
+   "A:lake": true,
+   "B:woods": true,
+   "C:on big river": true,
+   "D:copper": true
+  },
+  "today_cells": null,
+  "today_written": {
+   "refused": true
+  }
+ },
+ {
+  "configuration": "settled lowland and frontier",
+  "seed": 1,
+  "set": "river and salt",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:on big river": true,
+   "A:fishes": true,
+   "B:by the sea": true,
+   "B:salt marsh": true
+  },
+  "fill_written": {
+   "A:on big river": true,
+   "A:fishes": true,
+   "B:by the sea": null,
+   "B:salt marsh": false
+  },
+  "today_cells": {
+   "A:on big river": true,
+   "A:fishes": true,
+   "B:by the sea": true,
+   "B:salt marsh": false
+  },
+  "today_written": {
+   "A:on big river": true,
+   "A:fishes": true,
+   "B:by the sea": null,
+   "B:salt marsh": false
+  }
+ },
+ {
+  "configuration": "settled lowland and frontier",
+  "seed": 1,
+  "set": "copper and grain",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": true,
+   "C:woods": true
+  },
+  "fill_written": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": true,
+   "C:woods": true
+  },
+  "today_cells": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": true,
+   "C:woods": true
+  },
+  "today_written": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": true,
+   "C:woods": true
+  }
+ },
+ {
+  "configuration": "settled lowland and frontier",
+  "seed": 1,
+  "set": "fen and downs",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:fen": true,
+   "A:fishes": true,
+   "B:downs": true,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  },
+  "fill_written": {
+   "A:fen": true,
+   "A:fishes": true,
+   "B:downs": false,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  },
+  "today_cells": {
+   "A:fen": false,
+   "A:fishes": true,
+   "B:downs": false,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  },
+  "today_written": {
+   "A:fen": true,
+   "A:fishes": true,
+   "B:downs": false,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  }
+ },
+ {
+  "configuration": "settled lowland and frontier",
+  "seed": 1,
+  "set": "lake and woods",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:lake": true,
+   "B:woods": true,
+   "C:on big river": true,
+   "D:copper": true
+  },
+  "fill_written": {
+   "A:lake": true,
+   "B:woods": true,
+   "C:on big river": true,
+   "D:copper": true
+  },
+  "today_cells": null,
+  "today_written": {
+   "refused": true
+  }
+ },
+ {
+  "configuration": "twin bays split by a spur",
+  "seed": 1,
+  "set": "river and salt",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:on big river": true,
+   "A:fishes": true,
+   "B:by the sea": true,
+   "B:salt marsh": true
+  },
+  "fill_written": {
+   "A:on big river": true,
+   "A:fishes": true,
+   "B:by the sea": null,
+   "B:salt marsh": false
+  },
+  "today_cells": {
+   "A:on big river": false,
+   "A:fishes": false,
+   "B:by the sea": true,
+   "B:salt marsh": false
+  },
+  "today_written": {
+   "A:on big river": true,
+   "A:fishes": true,
+   "B:by the sea": null,
+   "B:salt marsh": false
+  }
+ },
+ {
+  "configuration": "twin bays split by a spur",
+  "seed": 1,
+  "set": "copper and grain",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": true,
+   "C:woods": true
+  },
+  "fill_written": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": true,
+   "C:woods": true
+  },
+  "today_cells": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": true,
+   "C:woods": true
+  },
+  "today_written": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": true,
+   "C:woods": true
+  }
+ },
+ {
+  "configuration": "twin bays split by a spur",
+  "seed": 1,
+  "set": "fen and downs",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:fen": true,
+   "A:fishes": true,
+   "B:downs": true,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  },
+  "fill_written": {
+   "A:fen": true,
+   "A:fishes": true,
+   "B:downs": false,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  },
+  "today_cells": {
+   "A:fen": false,
+   "A:fishes": true,
+   "B:downs": false,
+   "C:mill site": false,
+   "C:on river": true,
+   "D:stone": true
+  },
+  "today_written": {
+   "A:fen": true,
+   "A:fishes": true,
+   "B:downs": false,
+   "C:mill site": false,
+   "C:on river": false,
+   "D:stone": true
+  }
+ },
+ {
+  "configuration": "twin bays split by a spur",
+  "seed": 1,
+  "set": "lake and woods",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:lake": true,
+   "B:woods": true,
+   "C:on big river": true,
+   "D:copper": true
+  },
+  "fill_written": {
+   "A:lake": true,
+   "B:woods": true,
+   "C:on big river": true,
+   "D:copper": true
+  },
+  "today_cells": null,
+  "today_written": {
+   "refused": true
+  }
+ },
+ {
+  "configuration": "two valleys over a pass",
+  "seed": 1,
+  "set": "river and salt",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:on big river": true,
+   "A:fishes": true,
+   "B:by the sea": true,
+   "B:salt marsh": true
+  },
+  "fill_written": {
+   "A:on big river": true,
+   "A:fishes": true,
+   "B:by the sea": null,
+   "B:salt marsh": false
+  },
+  "today_cells": null,
+  "today_written": {
+   "refused": true
+  }
+ },
+ {
+  "configuration": "two valleys over a pass",
+  "seed": 1,
+  "set": "copper and grain",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": true,
+   "C:woods": true
+  },
+  "fill_written": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": true,
+   "C:woods": true
+  },
+  "today_cells": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": true,
+   "C:woods": true
+  },
+  "today_written": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": true,
+   "C:woods": true
+  }
+ },
+ {
+  "configuration": "two valleys over a pass",
+  "seed": 1,
+  "set": "fen and downs",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:fen": true,
+   "A:fishes": true,
+   "B:downs": true,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  },
+  "fill_written": {
+   "A:fen": true,
+   "A:fishes": true,
+   "B:downs": false,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  },
+  "today_cells": {
+   "A:fen": false,
+   "A:fishes": true,
+   "B:downs": false,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  },
+  "today_written": {
+   "A:fen": true,
+   "A:fishes": true,
+   "B:downs": false,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  }
+ },
+ {
+  "configuration": "two valleys over a pass",
+  "seed": 1,
+  "set": "lake and woods",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:lake": true,
+   "B:woods": true,
+   "C:on big river": true,
+   "D:copper": true
+  },
+  "fill_written": {
+   "A:lake": true,
+   "B:woods": true,
+   "C:on big river": true,
+   "D:copper": true
+  },
+  "today_cells": null,
+  "today_written": {
+   "refused": true
+  }
+ },
+ {
+  "configuration": "upland and moor",
+  "seed": 1,
+  "set": "river and salt",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:on big river": true,
+   "A:fishes": true,
+   "B:by the sea": true,
+   "B:salt marsh": true
+  },
+  "fill_written": {
+   "A:on big river": true,
+   "A:fishes": true,
+   "B:by the sea": null,
+   "B:salt marsh": false
+  },
+  "today_cells": {
+   "A:on big river": true,
+   "A:fishes": true,
+   "B:by the sea": true,
+   "B:salt marsh": false
+  },
+  "today_written": {
+   "A:on big river": true,
+   "A:fishes": true,
+   "B:by the sea": null,
+   "B:salt marsh": false
+  }
+ },
+ {
+  "configuration": "upland and moor",
+  "seed": 1,
+  "set": "copper and grain",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": true,
+   "C:woods": true
+  },
+  "fill_written": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": true,
+   "C:woods": true
+  },
+  "today_cells": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": false,
+   "C:woods": true
+  },
+  "today_written": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": true,
+   "C:woods": true
+  }
+ },
+ {
+  "configuration": "upland and moor",
+  "seed": 1,
+  "set": "fen and downs",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:fen": true,
+   "A:fishes": true,
+   "B:downs": true,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  },
+  "fill_written": {
+   "A:fen": true,
+   "A:fishes": true,
+   "B:downs": true,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  },
+  "today_cells": {
+   "A:fen": false,
+   "A:fishes": true,
+   "B:downs": false,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  },
+  "today_written": {
+   "A:fen": true,
+   "A:fishes": true,
+   "B:downs": false,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  }
+ },
+ {
+  "configuration": "upland and moor",
+  "seed": 1,
+  "set": "lake and woods",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:lake": true,
+   "B:woods": true,
+   "C:on big river": true,
+   "D:copper": true
+  },
+  "fill_written": {
+   "A:lake": true,
+   "B:woods": true,
+   "C:on big river": true,
+   "D:copper": true
+  },
+  "today_cells": {
+   "A:lake": false,
+   "B:woods": true,
+   "C:on big river": true,
+   "D:copper": true
+  },
+  "today_written": {
+   "A:lake": true,
+   "B:woods": true,
+   "C:on big river": true,
+   "D:copper": true
+  }
+ },
+ {
+  "configuration": "watershed divide",
+  "seed": 1,
+  "set": "river and salt",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:on big river": true,
+   "A:fishes": true,
+   "B:by the sea": true,
+   "B:salt marsh": true
+  },
+  "fill_written": {
+   "A:on big river": true,
+   "A:fishes": true,
+   "B:by the sea": null,
+   "B:salt marsh": false
+  },
+  "today_cells": null,
+  "today_written": {
+   "refused": true
+  }
+ },
+ {
+  "configuration": "watershed divide",
+  "seed": 1,
+  "set": "copper and grain",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": true,
+   "C:woods": true
+  },
+  "fill_written": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": true,
+   "C:woods": true
+  },
+  "today_cells": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": true,
+   "C:woods": true
+  },
+  "today_written": {
+   "A:copper": true,
+   "A:in the hills": true,
+   "B:mill site": true,
+   "C:woods": true
+  }
+ },
+ {
+  "configuration": "watershed divide",
+  "seed": 1,
+  "set": "fen and downs",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:fen": true,
+   "A:fishes": true,
+   "B:downs": true,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  },
+  "fill_written": {
+   "A:fen": true,
+   "A:fishes": true,
+   "B:downs": false,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  },
+  "today_cells": {
+   "A:fen": false,
+   "A:fishes": true,
+   "B:downs": false,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  },
+  "today_written": {
+   "A:fen": true,
+   "A:fishes": true,
+   "B:downs": false,
+   "C:mill site": true,
+   "C:on river": true,
+   "D:stone": true
+  }
+ },
+ {
+  "configuration": "watershed divide",
+  "seed": 1,
+  "set": "lake and woods",
+  "fill_ok": true,
+  "fill_cells": {
+   "A:lake": true,
+   "B:woods": true,
+   "C:on big river": true,
+   "D:copper": true
+  },
+  "fill_written": {
+   "A:lake": true,
+   "B:woods": true,
+   "C:on big river": true,
+   "D:copper": true
+  },
+  "today_cells": null,
+  "today_written": {
+   "refused": true
+  }
+ }
+]

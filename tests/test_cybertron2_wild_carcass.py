@@ -216,7 +216,8 @@ def test_society_a_dead_cow_left_by_the_herd_draws_the_wolves_and_one_burned_doe
             for night in range(9):
                 rec = N.night(w)
                 w.s["day"] += 1
-                n += sum(1 for g, v in ((rec.get("wild") or {}).get("groups") or {}).items() if g.startswith("wolf") and v.get("ate", 0) > 0)
+                n += sum(1 for g, v in ((rec.get("wild") or {}).get("groups") or {}).items()      # at this carcass: a cow the pack
+                         if g.startswith("wolf") and v.get("at") == cid and v.get("ate", 0) > 0)       # kills itself is not drawn by it
         return n
     left, burned = came(True), came(False)
     if left is None:

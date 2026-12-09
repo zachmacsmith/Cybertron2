@@ -101,11 +101,12 @@ def people_checks(world: dict) -> list:
         if not a.get("household") or a.get("stage") not in ("youth", "adult", "elder", "child"):
             continue
         kept = kept_of(n)
-        if lines_on and kept:
-            made = [x for x in kept if not pinned(x)]                         # lines put in by hand, pinned and tagged, are
+        own = [x for x in kept if x.get("tag") not in ("custom", "lore")]   # customs and lore, written by the minds stage (DV-15),
+        if lines_on and own:                                                  # are outside the founders' cap and length, as at load
+            made = [x for x in own if not pinned(x)]                          # lines put in by hand, pinned and tagged, are
             if len(made) > 20:                                                # outside the cap (D5-19, Zach 28 Nov)
-                _f(out, "P5", "refuse", f"{n}: {len(made)} seeded lines, over the cap of 20 (and {len(kept) - len(made)} pinned)", n)
-            for x in kept:
+                _f(out, "P5", "refuse", f"{n}: {len(made)} seeded lines, over the cap of 20 (and {len(own) - len(made)} pinned)", n)
+            for x in own:
                 if pinned(x):                                                  # a pinned, tagged line: put in on purpose (D5-3)
                     continue
                 if len(str(x.get("text")).split()) > 40:
@@ -115,7 +116,7 @@ def people_checks(world: dict) -> list:
                 continue
             if PRICE.search(str(x.get("text") or "")):
                 _f(out, "P20", "refuse", f"{n}: a seeded line names a price, a score or a grade: {str(x.get('text'))[:80]}", n)
-        if a.get("role") == "head" and lines_on and kept:                      # P14 (D2-279): the head's management lines
+        if a.get("role") == "head" and lines_on and own:                       # P14 (D2-279): the head's management lines
             texts = " ".join(str(x.get("text")) for x in kept)
             if "Our store at" not in texts or "go first or go off" not in texts or "whoever heads it after me" not in texts:
                 _f(out, "P14", "refuse", f"{n}: a head without HH1, HH3 and HH7", n)
@@ -159,8 +160,10 @@ def people_checks(world: dict) -> list:
     return out
 
 
-def check(world: dict, probe=True) -> dict:
-    """The three passes on a world as written. Returns {"verdict": pass | refuse, "refuse", "warn", "report", "making", "probe"}."""
+def check(world: dict, probe=True, making_probe=True) -> dict:
+    """The three passes on a world as written. Returns {"verdict": pass | refuse, "refuse", "warn", "report", "making", "probe"}.
+    making_probe=False leaves out M8 (each make tried on a copy of the world, per village: nearly all of the gate's time, and
+    report-level: the code's gate, not the world's), for a caller that runs the gate on every world it makes (landgen/society.py)."""
     from cybertron2.engine.world import World
     from cybertron2.landgen import gates as G
     out = people_checks(world)
@@ -168,7 +171,10 @@ def check(world: dict, probe=True) -> dict:
         w = World(copy.deepcopy(world))
     from cybertron2.engine import run as R
     w.s["today"] = R.blank_today()
-    making = [f.__dict__ for f in G.making_gates(w)] + [f.__dict__ for f in G.probe_making(w)]
+    spec = dict(w.spec or {})                                              # M8 is run by making_gates (it was run twice here)
+    if not making_probe:
+        spec["gates"] = {**(spec.get("gates") or {}), "M8": False}
+    making = [f.__dict__ for f in G.making_gates(w, spec)]
     for f in making:
         out.append({"check": f["check"], "level": f["level"], "who": f.get("household"), "text": f["text"]})
     pr = None
@@ -197,10 +203,10 @@ def waivers(world: dict) -> dict:
     return {str(k): str(v) for k, v in w.items()}
 
 
-def at_start(world: dict) -> dict:
+def at_start(world: dict, making_probe=True) -> dict:
     """The gate at a run's start (Q-100, W-111 §4): the people and making checks (no dry probe), with the world's waivers applied.
     Returns the report with "waived" (the refusals the world waives, with their reasons) and the verdict over what is left."""
-    rep = check(world, probe=False)
+    rep = check(world, probe=False, making_probe=making_probe)
     wv = waivers(world)
     rep["waived"] = [{**x, "reason": wv[x["check"]]} for x in rep["refuse"] if x["check"] in wv]
     rep["refuse"] = [x for x in rep["refuse"] if x["check"] not in wv]

@@ -2,7 +2,7 @@
 pinned (a list or a mix of household forms), its past built backward to fit it as a graph of keyed decisions, weighted by a forward
 demographic model, repaired by conflict-directed backjumping and never rejected.
 
-A feature unit (D2-244): opt-in with `population: {build: backward}` (generate.build dispatches here); no verbs, signs or processes
+A feature unit (D2-244): every world's people (DV-12: the one build; generate.build calls it); no verbs, signs or processes
 of its own; the world it writes is generate.spec_from_tree's.
 
     world.py       the people stage for a world: households from its lines and houses, distances from its roads, the present,

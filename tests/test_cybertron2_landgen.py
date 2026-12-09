@@ -139,7 +139,7 @@ def test_hidden_ways_are_known_to_a_few_and_capacity_holds_for_the_people_made()
     knowers = [n for n, a in w["agents"].items() if a.get("ways")]
     hidden = [rd for rd in w["roads"] if any(e.get("hidden") for e in rd[3]["ends"].values())]
     assert (not hidden) or 1 <= len(knowers) <= 2 * 2 * len(hidden)
-    cap = r["checks"]["capacity, people as generated"]
+    cap = r["checks"]["capacity"]                                     # the land sized to the people made (one pass)
     assert cap["ok"], cap
 
 
@@ -334,3 +334,44 @@ def test_the_same_world_whatever_the_hash_seed():
         assert r.returncode == 0, r.stderr[-2000:]
         outs.append(json.loads(r.stdout.strip().splitlines()[-1]))
     assert outs[0] == outs[1]
+
+
+def test_a_stored_statement_is_the_same_world_whatever_the_hash_seed():
+    """The same statement gives the same world in any process (DV-5). ladder_b13_gen under hash seeds 0 and 23 gave two worlds
+    before a parcel's commonest position broke its ties by sorted value (WV-8, 8 Dec): Barrow differed. Compares the world, every
+    cell field and the report."""
+    import json
+    import os
+    import subprocess
+    import sys
+    code = ("import hashlib, json, sys, io, contextlib; sys.path.insert(0, '.'); import numpy as np, yaml;"
+            "from cybertron2.landgen import write as W;"
+            "p = 'tests/fixtures/ladder_b13_gen.yaml'; s = yaml.safe_load(open(p));"
+            "f = io.StringIO();\nwith contextlib.redirect_stdout(f): w, c, r = W.generate(s, p)\n"
+            "h = lambda b: hashlib.sha256(b).hexdigest();"
+            "out = {'world': h(json.dumps(w, sort_keys=True, default=str).encode()),"
+            " 'report': h(json.dumps({k: v for k, v in r.items() if not k.startswith('_')}, sort_keys=True, default=str).encode())};"
+            "out.update({k: h(np.asarray(v).tobytes()) for k, v in c.items()});"
+            "print(json.dumps(out))")
+    outs = []
+    for seed in ("0", "23"):
+        r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=600,
+                           env=dict(os.environ, PYTHONHASHSEED=seed), cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        assert r.returncode == 0, r.stderr[-2000:]
+        outs.append(json.loads(r.stdout.strip().splitlines()[-1]))
+    assert outs[0] == outs[1], [k for k in outs[0] if outs[0][k] != outs[1].get(k)]
+
+
+def test_people_are_made_once_and_the_land_is_sized_to_them():
+    """One pass (WV-8): the people are made for the households sited before any land is laid out, and each village's land is
+    sized to the number living, not to a planned household size and then made again."""
+    w, c, r = W.generate(spec(households=[2, 2]), people=True)
+    events = [e["event"] for e in r["_creation"]]
+    assert events.count("land made") == 1 and events.count("people planned") == 1
+    living = {}
+    for a in w["agents"].values():
+        place = next(n["name"] for n in w["nodes"].values()
+                     if w["buildings"][next(b for b, x in w["buildings"].items() if x.get("household") == a["household"])]["parcel"]
+                     in (n.get("parcels") or {}))
+        living[place] = living.get(place, 0) + 1
+    assert {k: v["people"] for k, v in r["targets"].items() if v["people"]} == living

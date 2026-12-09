@@ -41,7 +41,7 @@
     const items = [];
     for (const n of nids) {
       const pl = plan(V, n, day); let tx = 0, ty = 0, tn = 0;
-      const KW = 0.6;                                                                       // houses on the region's map: larger than its scale
+      const KW = G[n].cells ? 0.42 : 0.6;                                                   // houses on the region's map: larger than its scale (less so where a place stands on its own cells)
       const hs = Object.entries(pl.buildings).map(([bid, p]) => { const [x, y] = toWorld(n, p.x + p.w / 2, p.y + p.h / 2), S = styleOf(bid, p.b, KW); return { x, y, x0: x, y0: y, w: S.w, h: S.h, b: p.b, bid }; });
       for (let it = 0; it < 60; it++) { for (const a of hs) for (const c of hs) { if (a === c) continue; const ox = (a.w + c.w) / 2 + 2 - Math.abs(a.x - c.x), oy = (a.h + c.h) / 2 + 2 - Math.abs(a.y - c.y);
           if (ox > 0 && oy > 0) { if (ox < oy) { const s_ = Math.sign(a.x - c.x || 1) * ox / 2; a.x += s_; c.x -= s_; } else { const s_ = Math.sign(a.y - c.y || 1) * oy / 2; a.y += s_; c.y -= s_; } } }

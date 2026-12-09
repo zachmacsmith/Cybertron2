@@ -165,7 +165,8 @@ class Catalog:
             from c2viz import touch as E
             local = snapshot_download(repo_id=self.repo, repo_type="dataset", revision=r["revision"], cache_dir=self.hf_cache,
                                       allow_patterns=[f"{self.folder}/{r['name']}/journal/*", f"{self.folder}/{r['name']}/manifest.json",
-                                                      f"{self.folder}/{r['name']}/run.json"])
+                                                      f"{self.folder}/{r['name']}/run.json", f"{self.folder}/{r['name']}/land.npz",
+                                                      f"{self.folder}/{r['name']}/land.report.json"])      # the run's land, when it kept it (D2-208)
             E.import_run(Path(local) / self.folder / r["name"], out)
         for old in (self.cache / "hub").glob(f"*/{r['name']}/run"):     # one import of a run is kept: the others are older
             if old != out:

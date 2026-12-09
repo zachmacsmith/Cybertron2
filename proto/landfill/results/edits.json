@@ -1,0 +1,112 @@
+[
+ {
+  "configuration": "plain",
+  "seed": 1,
+  "set": "copper and grain",
+  "edit": "D + stone",
+  "same_twice": true,
+  "ok_before": true,
+  "ok_after": true,
+  "repairs_after": [
+   "copper",
+   "in the hills"
+  ],
+  "moved_km": {
+   "A": 0.0,
+   "B": 0.0,
+   "C": 0.0,
+   "D": 2.0
+  },
+  "others_moved": 0
+ },
+ {
+  "configuration": "scarp and vale",
+  "seed": 2,
+  "set": "fen and downs",
+  "edit": "A + woods",
+  "same_twice": true,
+  "ok_before": true,
+  "ok_after": true,
+  "repairs_after": [
+   "fen"
+  ],
+  "moved_km": {
+   "A": 0.0,
+   "B": 0.0,
+   "C": 0.0,
+   "D": 0.0
+  },
+  "others_moved": 0
+ },
+ {
+  "configuration": "upland and moor",
+  "seed": 1,
+  "set": "lake and woods",
+  "edit": "B + on river",
+  "same_twice": true,
+  "ok_before": true,
+  "ok_after": true,
+  "repairs_after": [],
+  "moved_km": {
+   "A": 0.0,
+   "B": 0.0,
+   "C": 0.0,
+   "D": 0.0
+  },
+  "others_moved": 0
+ },
+ {
+  "configuration": "confluence plain",
+  "seed": 3,
+  "set": "none",
+  "edit": "C + on big river",
+  "same_twice": true,
+  "ok_before": true,
+  "ok_after": true,
+  "repairs_after": [],
+  "moved_km": {
+   "A": 0.0,
+   "B": 0.0,
+   "C": 23.7,
+   "D": 24.3
+  },
+  "others_moved": 1
+ },
+ {
+  "configuration": "estuary and fens",
+  "seed": 1,
+  "set": "river and salt",
+  "edit": "D + fen",
+  "same_twice": true,
+  "ok_before": true,
+  "ok_after": true,
+  "repairs_after": [],
+  "moved_km": {
+   "A": 0.0,
+   "B": 0.0,
+   "C": 14.7,
+   "D": 28.7
+  },
+  "others_moved": 1
+ },
+ {
+  "configuration": "sand country",
+  "seed": 2,
+  "set": "copper and grain",
+  "edit": "C + on river",
+  "same_twice": true,
+  "ok_before": true,
+  "ok_after": true,
+  "repairs_after": [
+   "copper",
+   "in the hills"
+  ],
+  "moved_km": {
+   "A": 0.0,
+   "B": 0.0,
+   "C": 11.1,
+   "D": 0.0
+  },
+  "others_moved": 0
+ }
+]

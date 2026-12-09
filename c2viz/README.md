@@ -79,14 +79,15 @@ cybertron2 engine ── touch.py ──► source.py ─► extract.py ─► m
 | `source.py` | the run journal: meta, steps, the world at a step, changes, speech |
 | `extract.py` | a day's records (parcels, buildings, herds, things, people, roads, events) |
 | `timeline.py` | a day as it happened: the work step's changes replayed through the engine, act by act |
-| `ground.py` | a generated world's ground truth (the generator's cells beside its world file): layers, sites, rivers, roads by the generator's rule (ENGINE.md §12) |
+| `ground.py` | a generated world's ground truth (the run's `land.npz`, or the generator's cells beside its world file): layers, sites, rivers, roads by the generator's rule, each parcel fitted to its own cells (ENGINE.md §12) |
+| `land.py` | a world's cells checked (`check`), or remade by its generating script at the commit that made it (`remake`) |
 | `legacy/` | runs from before the journal, replayed to one from their recorded replies |
 | `video/` | a walk-through video of a run |
 | `spec_rooms.py` | the spec's building model (rooms, spaces, ground), derived until the engine has it |
 | `schema.py` | the contract's version and `validate` |
 | `model.py` | the run to `viz.json` (orchestration and the CLI) |
 | `layout.py` | presentation positions: places by travel days; parcel sites by side and neighbours |
-| `js/` | the renderer, one module a concern, loaded in `js/MANIFEST` order: core, vocab, palette, sprites, buildings, model, roads, geom (parcels), land, region, ground, village (roads, green, buildings), plan, node, day, world, api |
+| `js/` | the renderer, one module a concern, loaded in `js/MANIFEST` order: core, vocab, palette, sprites, buildings, water (weirs, monuments, set gear, the water's life), model, roads, geom (parcels), relief (a generated world's light from its heights at each pixel's grain), land, region, ground, village (roads, green, buildings), plan, node, day, world, api |
 | `preview.html`, `build.py` | the preview page with the bundled renderer and the data inlined (`--js` writes the bundle alone) |
 | `tests/` | the checks above |
 

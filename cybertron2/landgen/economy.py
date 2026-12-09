@@ -4,7 +4,7 @@ published cybertron2 runs). For any world file with people, hand-made or generat
     python -m cybertron2.landgen.economy <world.yaml>
 
 Each check is a heuristic read off what failed before (validated on the 48 published runs: review 02zl):
-- region food and heat: what the land keeps for good (capacity.py's flows) against everyone living there: a warning, as a run may
+- region food and heat: what the land keeps for good (the capacity interface's flows) against everyone living there: a warning, as a run may
   end before the land's shortfall arrives.
 - food and heat over the run: what the run's days need against store, crops ripening within it, milk, the wild's standing food and
   the land's flows for those days; heat refuses only when even the woods standing could not cover it.
@@ -33,7 +33,8 @@ import io
 import contextlib
 import sys
 
-from cybertron2.engine import capacity as CAP, farm as FM
+from cybertron2.capacity import interface as CI
+from cybertron2.engine import farm as FM
 from cybertron2.engine.data import ITEMS, TECHNIQUES
 
 THRESHOLDS = {
@@ -108,16 +109,18 @@ def run_balance(w, days: int, nid=None, folk=None) -> dict:
                for p in pars if isinstance(p.get("res"), dict))
     herds = [h for h in w.s["herds"].values() if nid is None or _herd_node(w, h) == nid]
     milk = sum(int(h.get("in_milk", 0)) for h in herds) * float(TECHNIQUES["milk"]["yield"]["each"]) * float(ITEMS["milk"]["food"]) * days
-    have_food = _stock(w, "food", nid) + crops * grain + wild + milk + woods * CAP.WILD * days / year \
-        + fields * (CAP.PLOT["grain"] - CAP.PLOT["seed"]) * grain * max(0, days - year) / year
-    hearths = max(1, -(-len(folk) // int(CAP.PEOPLE_A_HEARTH)))                # households keep a fire each; about 4.5 to a hearth
+    a_year = [(p["cover"], CI.parcel_a_year(p)) for p in pars]
+    wood_food = sum(y["food"] for c, y in a_year if c in ("forest", "scrub"))
+    field_food = sum(y["food"] for c, y in a_year if c == "field")
+    have_food = _stock(w, "food", nid) + crops * grain + wild + milk + wood_food * days / year \
+        + field_food * grain * max(0, days - year) / year
+    hearths = max(1, -(-len(folk) // int(CI.bearer("heat"))))                 # households keep a fire each; about 4.5 to a hearth
     homes = {h for n in folk for h in w.homes(n) if (w.s["buildings"][h].get("fittings") or {}).get("hearth")}
     hearths = max(hearths if not homes else 0, len(homes))
-    from cybertron2.capacity import cal as CL                                  # the cold where the people are (D4-111)
-    cold = sum(CL.cold_share(w, d, None if nid is None else {nid}) for d in range(w.d, w.d + days))
-    hp = w.p["heat"]
-    need_heat = hearths * ((days - cold) * float(hp["normal"]) + cold * float(hp["cold"]))
-    have_heat = _stock(w, "heat") + sum(CAP.wood_flow(p) for p in w.s["parcels"].values()) * CAP.FIREWOOD_HEAT * days / year
+    colds = CI.run_colds(w, days, None if nid is None else {nid})             # the cold where the people are (D4-111)
+    cold = sum(colds)
+    need_heat = hearths * CI.need_over("heat", colds, w.p)
+    have_heat = _stock(w, "heat") + sum(CI.parcel_a_year(p)["heat"] for p in w.s["parcels"].values()) * days / year
     # what the woods stand at: dead wood and young growth as firewood, trees as timber. A run may burn into them (the hearths of
     # a2, c1 and w1 stayed lit on less flow than they burned); it cannot burn more than stands
     standing = sum(float((p["res"].get("dead") or {}).get("S", 0)) * float(ITEMS["firewood"]["heat"])
@@ -138,10 +141,10 @@ def check(spec: dict) -> dict:
     people = {nid: [] for nid in w.s["nodes"]}
     for n in w.s["people"]:
         people.setdefault(_home_node(w, n), []).append(n)
-    caps = {nid: CAP.node(w, nid) for nid in w.s["nodes"]}
+    caps = {nid: CI.keeps(w, nid)["people"] for nid in w.s["nodes"]}
     P = sum(len(v) for v in people.values())
-    food = sum(c["food_people"] for c in caps.values())
-    heat = sum(c["heat_people"] for c in caps.values())
+    food = sum(c["food"] for c in caps.values())
+    heat = sum(c["heat"] for c in caps.values())
     days = int(spec.get("days", 0))
     year = w.year_days()
     rb = run_balance(w, days)
@@ -174,18 +177,15 @@ def check(spec: dict) -> dict:
         store = sum(float(q) * float((ITEMS.get(i) or {}).get("heat", 0.0) or 0.0)
                     for b in w.s["buildings"].values() if b["node"] == nid
                     for i, q in ((w.s["containers"].get(b.get("stock")) or {}).get("goods") or {}).items())
-        flow = sum(CAP.wood_flow(p) for p in pars) * CAP.FIREWOOD_HEAT * days / year
+        flow = sum(CI.parcel_a_year(p)["heat"] for p in pars) * days / year
         stand = sum(float((p["res"].get("dead") or {}).get("S", 0)) * float(ITEMS["firewood"]["heat"])
                     + float((p["res"].get("young") or {}).get("S", 0)) * float(ITEMS["firewood"]["heat"])
                     + float((p["res"].get("wood") or {}).get("S", 0)) * float(ITEMS["timber"]["heat"])
                     for p in pars if isinstance(p.get("res"), dict))
         return store + flow + stand
 
-    hp = w.p["heat"]
-
     def night(nid):                                                            # a hearth's heat a night at the node (D4-111)
-        cold_n = sum(1 for d in range(w.d, w.d + days) if w.cold(nid, d))
-        return ((days - cold_n) * float(hp["normal"]) + cold_n * float(hp["cold"])) / max(days, 1)
+        return CI.need_over("heat", CI.run_colds(w, days, {nid}), w.p) / max(days, 1)
     timber_weight = float(ITEMS["timber"]["weight"]) / float(ITEMS["timber"]["heat"])
     burdens = {}
     for nid, folk in people.items():
@@ -194,11 +194,11 @@ def check(spec: dict) -> dict:
         # the food short is the yearly flow's, not the run's: counting the store and the wild's standing food as the run's to eat
         # (run_balance by node) missed five of the ten failures (b1_wild, f1, h2, wb1, c2), as people do not live off a stock
         # they must gather and share; the land's flow against its people caught nine (02zl §3)
-        deficit = max(0.0, len(folk) - caps[nid]["food_people"])
+        deficit = max(0.0, len(folk) - caps[nid]["food"])
         need, have = run_balance(w, days, nid, folk)["food"]
         in_run = max(0.0, need - have) / max(days, 1)
         hearths = len({h for n in folk for h in w.homes(n) if (w.s["buildings"][h].get("fittings") or {}).get("hearth")}) \
-            or -(-len(folk) // int(CAP.PEOPLE_A_HEARTH))
+            or -(-len(folk) // int(CI.bearer("heat")))
         fuel_short = max(0.0, hearths * night(nid) * days - node_heat(nid)) / max(days, 1)       # heat a day to bring in
         if deficit < 0.5 and fuel_short <= 0:
             continue
@@ -256,7 +256,7 @@ def check(spec: dict) -> dict:
                 continue
             st = w.s["containers"].get(b.get("stock")) or {}
             heat_in = sum(float(q) * float((ITEMS.get(i) or {}).get("heat", 0.0) or 0.0) for i, q in (st.get("goods") or {}).items())
-            nights = heat_in / float(w.p["heat"]["normal"])
+            nights = heat_in / CI.need_a_night("heat", 0.0, w.p)
             if nights < T["fuel_nights"] and woods == 0:
                 lows[b["name"]] = round(nights, 1)
     out["fuel"] = {"level": "warn", "ok": not lows, "detail": lows or "every hearth has wood in store or woods at hand"}

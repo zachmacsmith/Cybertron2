@@ -327,7 +327,7 @@ def build(L: Land, conf: dict, settlements: list) -> tuple[list, list, dict]:
         for k, cs in enumerate(per):
             lm = landmarks(L, cs)
             if lm:
-                stretches[k + 1] = {"landmarks": lm}
+                stretches[str(k + 1)] = {"landmarks": lm}              # the stretch's number, as text (engine roads.build reads int)
         terr = _terrain(L, cov, path)
         ends = {a: _end(nodes[a], path, True), b: _end(nodes[b], path, False)}
         extra = {"terrain": terr, "way": WAY.get(terr, "the road"), "ends": ends}
