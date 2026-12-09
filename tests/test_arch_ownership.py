@@ -35,7 +35,7 @@ WRITES = {  # per record kind: places that change it from outside its owner
 READS = {  # per record kind: places that reach it from outside its owner
     "acts": 1,
     "agreements": 7,
-    "books": 12,
+    "books": 11,
     "buildings": 353,
     "claims": 6,
     "containers": 192,
@@ -117,7 +117,7 @@ READS = {  # per record kind: places that reach it from outside its owner
 # field) now count. The woods' stay 6 and 6. The core's reads of the packages leave out engine/features/.
 # imports inside functions 391 -> 393 (9 Dec, DA-23): life moved to engine/features/life/, so two imports inside functions that named
 # life and memory together (lore.seed, perceive.seed_knowledge) are two statements: a from-import names one package.
-OTHER = {"largest import cycle": 38, "imports inside functions": 393, "wild imports out of its folder": 141, "modules wild imports": 35, "wild slot kinds": 19,
+OTHER = {"largest import cycle": 38, "imports inside functions": 392, "wild imports out of its folder": 141, "modules wild imports": 35, "wild slot kinds": 19,
          "core reads of the packages": 48,
          "woods imports out of its folder": 6, "modules woods imports": 6, "woods slot kinds": 5}
 

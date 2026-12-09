@@ -24,12 +24,12 @@ PKG = ROOT / "cybertron2"
 
 CEILING = {
     "._w": 65,
-    "generic set": 188,
+    "generic set": 31,
     "mind writers": 2,
-    "world imports": 54,
-    "here imports": 64,
+    "world imports": 46,
+    "here imports": 58,
     "data layers": 15,
-    "data feature imports": 4,
+    "data feature imports": 1,
     "core names wild": 16,
 }
 
