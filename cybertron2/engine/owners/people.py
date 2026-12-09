@@ -8,6 +8,8 @@ owners meet (milestone 6). A leaf: it knows the store only.
 """
 from __future__ import annotations
 
+import copy
+
 
 def _set(w, at, name, field, value):
     w.apply("set", at, ref=("person", name), field=field, value=value)
@@ -15,6 +17,37 @@ def _set(w, at, name, field, value):
 
 def _way(w, at, name, **fields):
     w.apply("transit", at, person=name, fields=fields)
+
+
+# ---------------------------------------------------------------------------------------------------------------------- load
+def person(s, name, a, hands, stage, born, frailty, attack, defence, messages) -> dict:
+    """A person's record as the world file gives it (D2-139: `born` a day, negative before the run; the stage the caller found from
+    it): who one is, one's hands, one's body as at the start, where one is (nowhere yet), one's family; the livelihood line and its
+    crafts (u9 §2.2, §2.3; u11) and a seeded widow's late partner (WV-2) when given."""
+    rec = s["people"][name] = {
+        "stage": stage, "sex": a.get("sex", ""), "model": a.get("model"), "role": a.get("role", ""),
+        "born_line": a.get("born_line") or a.get("household"), "trade": a.get("trade", ""), "aim": a.get("aim", ""),
+        "concerns": list(a.get("concerns") or []), "hands": hands, "hunger": 0, "missed": 0, "wounded": False, "alive": True,
+        "died": None, "cause": None, "relations": dict(a.get("relations") or {}), "notes": {}, "pinned": None,
+        "frailty": frailty, "attack": attack, "defence": defence,
+        "messages": messages, "at": None, "transit": None, "home_seen": None,
+        "born": None if born is None else int(born), "parents": list(a.get("parents") or []), "partner": a.get("partner"),
+        "pregnant": a.get("pregnant"), "gap_until": a.get("gap_until"), "order": None}
+    for f in ("livelihood", "crafts_first", "widowed_of"):
+        if a.get(f):
+            rec[f] = copy.deepcopy(a[f])
+    return rec
+
+
+def placed(s, name, node) -> None:
+    """Where one is at the start (or as a probe or a tool sets one down, before a day)."""
+    s["people"][name]["at"] = node
+
+
+def seeded(w, name, notes, pinned, interests) -> None:
+    """What one has noted, keeps pinned, and is drawn to, as the world file gives it (D4-21)."""
+    a = w.s["people"][name]
+    a["notes"], a["pinned"], a["interests"] = notes, pinned, interests
 
 
 # ---------------------------------------------------------------------------------------------------------------------- primitives

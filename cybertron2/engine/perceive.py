@@ -15,6 +15,7 @@ import json
 import re
 from types import SimpleNamespace
 
+from cybertron2.engine.owners import people as PE
 from cybertron2.engine import minds as MD
 from cybertron2.engine import farm as FM, knowledge as KN, signs as SG
 from cybertron2.engine.data import COVERS, FITTINGS, NOTICING, TECHNIQUES
@@ -47,14 +48,11 @@ def _blank() -> dict:
 def seed(w, name, spec_agent) -> None:
     MD.new(w, name, {"days": [], "seeded": list(spec_agent.get("memories") or []), "lasting": [], "own": [], "beliefs": {},
                          "today": _blank(), "log": [], "kin": {}, "places": {}})
-    a = w.s["people"][name]
-    a["notes"] = {str(k)[:60]: str(v) for k, v in (spec_agent.get("notes") or {}).items()}
-    a["pinned"] = spec_agent.get("pinned")
     tags = set(spec_agent.get("interests") or [])
     for tech in (spec_agent.get("knows") or {}):
         if tech in TECHNIQUES:
             tags.update(TECHNIQUES[tech]["tags"])
-    a["interests"] = sorted(tags)
+    PE.seeded(w, name, {str(k)[:60]: str(v) for k, v in (spec_agent.get("notes") or {}).items()}, spec_agent.get("pinned"), sorted(tags))
 
 
 def seed_knowledge(w) -> None:

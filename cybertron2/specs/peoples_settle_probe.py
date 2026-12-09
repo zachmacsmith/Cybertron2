@@ -17,6 +17,7 @@ from cybertron2.engine import day as DY
 from cybertron2.engine import verbs as V  # noqa: E402
 from cybertron2.engine.here import Here, Mind  # noqa: E402
 from cybertron2.engine.owners import goods as GO  # noqa: E402
+from cybertron2.engine.owners import people as PE  # noqa: E402
 from cybertron2.engine.world import World, load_spec  # noqa: E402
 
 KIT = {"timber": 30, "stone": 12, "straw": 6, "grain": 20, "crude tool": 1, "firewood": 10}
@@ -47,7 +48,7 @@ def probe(spec):
         if nid in homes or not str(node.get("text", "")).startswith("land no one"):
             continue
         w = copy.deepcopy(base)
-        w.s["people"][settler]["at"] = nid
+        PE.placed(w.s, settler, nid)
         for item, q in KIT.items():
             GO.given(w, w.hands(settler), item, q)
         pars = {pid: p for pid, p in w.s["parcels"].items() if p["node"] == nid}
@@ -61,7 +62,7 @@ def probe(spec):
             """Repeat the act (a day's work at a time) until `done()` holds, or it refuses, or `times` runs out."""
             r, good = None, False
             if who:
-                w.s["people"][who]["at"] = nid                             # one who knows the craft walks in too
+                PE.placed(w.s, who, nid)                             # one who knows the craft walks in too
             for _ in range(times):
                 r = act(w, who or settler, a)
                 if not ok(r):

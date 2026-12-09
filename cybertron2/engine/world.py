@@ -160,21 +160,10 @@ class World:
         if born is not None:
             from cybertron2.engine import life as LF
             stage = LF.stage_of(-int(born), LF.lifespan(self))
-        s["people"][name] = {
-            "stage": stage, "sex": a.get("sex", ""), "model": a.get("model"), "role": a.get("role", ""),
-            "born_line": a.get("born_line") or a.get("household"), "trade": a.get("trade", ""), "aim": a.get("aim", ""),
-            "concerns": list(a.get("concerns") or []), "hands": cid, "hunger": 0, "missed": 0, "wounded": False, "alive": True,
-            "died": None, "cause": None, "relations": dict(a.get("relations") or {}), "notes": {}, "pinned": None,
-            "frailty": round(random.Random(f"{self.seed}|frailty|{name}").uniform(lo, hi), 4),
-            "attack": round(random.Random(f"{self.seed}|attack|{name}").uniform(blo, bhi), 4),
-            "defence": round(random.Random(f"{self.seed}|defence|{name}").uniform(blo, bhi), 4),
-            "messages": self._message_limit(name), "at": None, "transit": None, "home_seen": None,
-            "born": None if born is None else int(born), "parents": list(a.get("parents") or []), "partner": a.get("partner"),
-            "pregnant": a.get("pregnant"), "gap_until": a.get("gap_until"), "order": None}
-        for f_ in ("livelihood", "crafts_first", "widowed_of"):               # the livelihood line and its crafts (u9 §2.2, §2.3; u11);
-                                                                              # a seeded widow's late partner (WV-2)
-            if a.get(f_):
-                s["people"][name][f_] = copy.deepcopy(a[f_])
+        PE.person(s, name, a, cid, stage, born, frailty=round(random.Random(f"{self.seed}|frailty|{name}").uniform(lo, hi), 4),
+                  attack=round(random.Random(f"{self.seed}|attack|{name}").uniform(blo, bhi), 4),
+                  defence=round(random.Random(f"{self.seed}|defence|{name}").uniform(blo, bhi), 4),
+                  messages=self._message_limit(name))
 
     def _new_building(self, bid, b):
         from cybertron2.engine import buildings as BL
@@ -1040,7 +1029,7 @@ def seed_starting_places(w, spec) -> None:
     s = w.s
     for name, a in spec["agents"].items():                                 # everyone starts at its house's node
         home = w.homes(name)
-        s["people"][name]["at"] = a.get("at") or (s["buildings"][home[0]]["node"] if home else next(iter(s["nodes"])))
+        PE.placed(s, name, a.get("at") or (s["buildings"][home[0]]["node"] if home else next(iter(s["nodes"]))))
 
 
 def seed_heads(w, spec) -> None:
