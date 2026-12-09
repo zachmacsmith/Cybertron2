@@ -17,7 +17,7 @@ from __future__ import annotations
 from cybertron2.engine.features.herding import api as HG
 from cybertron2.engine.owners import parcels as PA
 from cybertron2.engine.features.farming.state import (  # noqa: F401  the holdings' queries and operations
-    REC, _store, broken_now, crop_ended, crop_now, dead_now, field, holdings, layout, plots_of, record, records, shares, soil_now, unclaimed, whole,
+    REC, _parcels, broken_now, crop_ended, crop_now, dead_now, field, holdings, layout, plots_of, record, records, shares, soil_now, unclaimed, whole,
     seeded, works_now)
 
 import math
@@ -296,7 +296,7 @@ def named(x, pid) -> bool:
 
 def _par(x, pid) -> dict:
     """The parcel itself (its cover, size, name, ground, land): the parcels owner's record."""
-    return _store(x, "parcels")[pid]
+    return _parcels(x)[pid]
 
 
 def who_words(names, x) -> str:

@@ -53,16 +53,21 @@ def check(pid, rec) -> None:
             raise ValueError(f"parcel {pid!r}'s farming record: field {f!r} ({unit}) must be {types}, not {v!r}")
 
 
-def _store(x, key) -> dict:
-    """A top-level table of the store (s[key]), from a World, a Here or a NodeView (its table), or a store itself (a saved
-    world's)."""
-    return x[key] if isinstance(x, dict) else x.s[key] if hasattr(x, "s") else x.table(key)
+def _crops(x) -> dict:
+    """Farming's records of the parcels (s["farming"]["crops"]), from a World, a Here or a NodeView (its table), or a store itself
+    (a saved world's)."""
+    return (x["farming"] if isinstance(x, dict) else x.s["farming"] if hasattr(x, "s") else x.table("farming"))["crops"]
+
+
+def _parcels(x) -> dict:
+    """The parcels (s["parcels"]: their cover and size), as _crops reaches farming's records."""
+    return x["parcels"] if isinstance(x, dict) else x.s["parcels"] if hasattr(x, "s") else x.table("parcels")
 
 
 def field(x, pid) -> dict:
     """A parcel's farming record: its crop and soil (the ground held whole, or the unclaimed plots: holder None), its part
     holdings (`shares`), who holds it whole (`held_whole`), its works. Farming reads and writes its fields only through this."""
-    return _store(x, "farming")["crops"][pid]
+    return _crops(x)[pid]
 
 
 def seeded(s, pid, rec) -> None:
@@ -127,13 +132,13 @@ def unclaimed(x, pid) -> int:
     fr = field(x, pid)
     if whole(fr):
         return 0
-    return max(0, int(_store(x, "parcels")[pid]["size"]) - sum(int(r["plots"]) for r in shares(fr)))
+    return max(0, int(_parcels(x)[pid]["size"]) - sum(int(r["plots"]) for r in shares(fr)))
 
 
 def plots_of(x, pid, holder) -> int:
     """The plots a holding holds (holder None: the field held whole, or its unclaimed plots)."""
     if holder is None:
-        return int(_store(x, "parcels")[pid]["size"]) if whole(field(x, pid)) else unclaimed(x, pid)
+        return int(_parcels(x)[pid]["size"]) if whole(field(x, pid)) else unclaimed(x, pid)
     r = record(field(x, pid), holder)
     return int(r["plots"]) if r else 0
 
