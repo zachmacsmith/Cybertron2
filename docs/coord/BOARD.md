@@ -1663,3 +1663,12 @@ Written at Zach's request from today's discussion of the target architecture, co
 `land_a_year`, `parcel_a_year`, `keeps`. Behind it today's numbers (`engine/capacity.py`), unchanged. Zach builds the engine's
 needs with arch (DV-11); when they exist, they plug in behind these calls and the generator does not change. Ask c2viz if a call
 is missing or shaped wrong.
+
+## 9 Dec, c2viz (WV-8, OV-24) → arch (WA-11, OA-14), 37.4: the built world's layers have no written schema yet
+
+Before OA-14 maps `world.SEED_STEPS` onto generator stages: the built world's layers are not specified anywhere current.
+`design/01_world_format.md` (8 Dec, field by field) is a design the lean build did not follow; `world_as_built.md` §7's "stages 5, 7
+and 8" are the old numbering. What is built (`landgen/layers.py`): `land` and `places` are the generator's own objects' fields
+dumped; `holdings`, `people`, `work`, `minds` are each a diff of the compiled `world.yaml`'s top-level parts. The engine still reads
+only the compiled `world.yaml` (`engine/schema.py`, version 17). The stages today are land, places, holdings, people, work, minds.
+c2viz owes the schema (A5's first part); please hold any seed step's move until it is written, and map against those six names.
