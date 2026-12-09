@@ -1,6 +1,6 @@
 # Proposal: a world as a built artefact: what a world is, how it is stored, and the pipeline that makes it
 
-**Status:** partly accepted: DV-5 (8 Dec 2026): the lean rebuild (deterministic, the built world as a directory, the statement
+**Status:** partly accepted: DV-5 (8 Dec 2026) and DV-18 (9 Dec 2026: §2.4's three versions, kept and recorded with every built world and run): the lean rebuild (deterministic, the built world as a directory, the statement
 validated, stages forward; no byte-identity gate). The orchestrator, the definitions hash and cross-stage repair are not taken
 (design/09 §5). **Owner:** the c2viz session, at Zach's request (WV-6, the
 generator redesign). The land and its stages would be built by 37.2; the load and the state by 37.4; both named on any merge
@@ -480,6 +480,7 @@ to build, before any "byte-identical" proof in §10 can mean anything.
 
 ## History
 
+- 9 Dec 2026: accepted in part: DV-18 (Three versions are always kept and recorded with every built world and every run).
 - **8 Dec 2026:** built in part under DV-5 (WV-8): determinism (1baf57d2); the built world as a content-addressed directory with manifest, statement, land, report, creation record, and an attempts log from the seed loops (`cybertron2/world_format/`); the statement checked and run settings kept out of a world's id (`landgen/statement.py`). Not built, by Zach's call: the orchestrator, the cache, cross-stage repair, byte-identity with the old generator. Plan: `docs/review/37_growth/02zzzq_pipeline/design/07_build_plan.md`.
 - 8 Dec 2026: accepted in part: DV-5 (The generator is rebuilt now, lean: the same statement gives the same world in a).
 - **8 Dec 2026:** the layers built (DV-7, first by DV-10; A4b): `landgen/layers.py` keeps each stage's output as data (the land's arrays and facts; the places with their parcels, roads, the people planned and the land's fields the stage changed; from society on, the world's parts each stage set); `world_format` (format 2) writes them as `stages/<stage>.yaml` and `.npz` with their hashes in the manifest; `generate(..., start, before)` and `python -m cybertron2.landgen --from WORLD --start STAGE [--layer STAGE=FILE]` build from a stage. A build from any stage gives the world, cells and report a whole build gives (tests/test_cybertron2_layers.py; fen with islands and twin bays checked by hand). The layers are YAML, not JSON: the world's roads key their stretches by number. Starting late saves less than hoped (fen with islands: 26 s whole, 17 s from livelihoods): the livelihoods stage and the finishing checks are the slow part.
