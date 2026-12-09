@@ -59,7 +59,7 @@ def world_for(spec: dict, state_json: str):
 def reset(w, state_json: str):
     """The world's state back to the toured one. What else a World holds is fixed by its spec (the climate's state and the wild's
     model are rebuilt from the spec and the land, not from the day)."""
-    from cybertron2.engine import waters as WA
+    from cybertron2.engine.features.waters import api as WA
     w.s = json.loads(state_json)
     w._cause, w._depth = [], 0
     WA.link(w)                                                       # a body's stock one record again (D2-229)

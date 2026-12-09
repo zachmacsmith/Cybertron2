@@ -338,7 +338,7 @@ def play(args) -> int:
     schemas = {}
     try:                                                     # the reply schema models answer in (arch, WA-8): enums can reorder
         from cybertron2.engine import prompt as PR          # when rows move, with no prompt line changed
-        from cybertron2.engine import waters as WA
+        from cybertron2.engine.features.waters import api as WA
         from cybertron2.engine.here import Here, Mind
         from cybertron2.engine.world import World
         w = World(run["spec"])

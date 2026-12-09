@@ -69,7 +69,7 @@ def classify(pat: str) -> tuple:
 def check(run_dir) -> dict:
     """{"steps": checked, "differences": {pattern: {"class", "why", "count", "first": [step, path]}}, "errors": [...]}."""
     from cybertron2.engine import journal as JN
-    from cybertron2.engine import waters as WA
+    from cybertron2.engine.features.waters import api as WA
     from cybertron2.engine.world import PRIMITIVES, World
     run_dir = Path(run_dir)
     con = sqlite3.connect(str(run_dir / "run.db"))
