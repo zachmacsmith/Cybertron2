@@ -102,9 +102,11 @@ READS = {  # per record kind: places that reach it from outside its owner
 # the woods moved out as a package (9 Dec, WA-19, QA-68): the core's reads of the packages 45 -> 46 (place.stocks, its seeding at a
 # world's making), the largest import cycle 39 -> 38 and imports inside functions 400 -> 399 (forests left the engine); the woods'
 # own measures start at its move: 6 import statements into 6 engine modules, 3 slot kinds.
+# woods slot kinds 3 -> 4 (9 Dec, LA-14): its rows (the trees, young growth and dead wood; felling, firewood, cutting) joined
+# through the rows slot from the package, where data.py held them; the core's reads of the packages stay 46.
 OTHER = {"largest import cycle": 38, "imports inside functions": 399, "wild imports into the engine": 146, "engine modules wild imports": 28, "wild slot kinds": 19,
          "core reads of the packages": 46,
-         "woods imports into the engine": 6, "engine modules woods imports": 6, "woods slot kinds": 3}
+         "woods imports into the engine": 6, "engine modules woods imports": 6, "woods slot kinds": 4}
 
 
 def test_writes_outside_each_owner_only_fall():
