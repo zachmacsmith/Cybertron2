@@ -223,3 +223,12 @@ def test_the_bots_gather_firewood_by_the_best_way_they_can_and_none_with_no_pack
     assert BL._fuel_way(Day(True), False) == "firewood"                        # no tool in hand
     monkeypatch.setattr(BL, "TECHNIQUES", {k: v for k, v in BL.TECHNIQUES.items() if v.get("gives") != "firewood"})
     assert BL._fuel_way(Day(True), True) is None                               # the woods not installed: no way to gather it
+
+
+def test_dead_wood_rots_slower_in_winter():
+    """QA-89 (DA-24 rule E.4 for the woods): a night's rot of dead wood is slowed in winter by the share that slows the trees'
+    growth (the night's `slow`); with nothing shed, summer's rot takes more."""
+    summer = FO.dead({}, {"S": 10.0}, {"trees": 0.0, "year": 32.0})
+    winter = FO.dead({}, {"S": 10.0}, {"trees": 0.0, "year": 32.0, "slow": 0.5})
+    assert summer < winter < 10.0
+    assert abs((10.0 - winter) - 0.5 * (10.0 - summer)) < 1e-3
