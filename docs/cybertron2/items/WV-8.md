@@ -7,7 +7,7 @@ state: active
 created: "2026-12-08"
 seq: 131
 parent: ["WV-6"]
-next: Schema first (DV-17). world_schema.md §6 revised after Fable's second review (fable_review_2.md). Waiting on Zach for QV-25 (target shape, and the gate change to DV-13), QV-24, OV-27 (two faults). Then measure rows-only bars on five worlds, agree sections with arch and 37.4, build §6.7 step 3 with no engine code.
+next: Schema first (DV-17). proposals/world_schema.md rewritten as one design (drafts in 02zzzq_pipeline/world_schema/drafts_to_9dec.md); shown to Zach. Waiting on QV-25, QV-27, OV-25, OV-27; then the bars measured on five worlds, the records agreed with arch and 37.4, and c2viz builds §9 step 3 with no engine code.
 notes: "8 Dec, arch's correction: Zach decided DA-11 (replacing DA-1; PR #11): a world is one artifact, which may be a folder of files with its reports alongside; world_format/'s directory (manifest, statement, land, report, creation record) is that shape."
 started: 8 Dec
 table: in_progress
