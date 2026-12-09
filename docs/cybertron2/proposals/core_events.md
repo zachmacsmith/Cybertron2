@@ -5,91 +5,75 @@
 
 ## Summary
 
-Four primitives in `engine/world.py` change several owners' records at once. Each writes those records itself:
+Four primitives in `engine/world.py` change several features' records at once, each writing them itself:
 
 | primitive | what it changes | deferral |
 |---|---|---|
-| `p_die` | the person; what they carried (to a killer, or to their remains); the household's head and heirs (`life.on_death`, in the import cycle); the partner, widowed | LA-6 |
-| `p_born` | a new person; the household's members; what a child knows (knowledge); what it perceives (perceive); its goal (memory); the places and kin it knows (mind), and its kin's knowledge of it | LA-6 |
-| `p_plots` | the giver's claims, the getter's new claim, the field's holdings (`holdings.sync`) | LA-10 |
-| `p_raise` | the building's record, its store (goods), its rooms (`engine/buildings.py`), a monument checked, a package's fields (`building.made`) | LA-11 |
+| `p_die` | the person; what they carried (to a killer, or to their remains); the household's head and heirs, and the dead's claims (`life.on_death`); the partner, widowed | LA-6 |
+| `p_born` | a new person; the household's members; what a child knows (knowledge); what it perceives (perceive); its goal (memory); the places and kin it knows (minds), and its kin's knowledge of it | LA-6 |
+| `p_plots` | the giver's claims, the getter's new claim, the field's holdings (farming's `sync`) | LA-10 |
+| `p_raise` | the building's record, its store, its rooms, a monument checked, a package's fields (`building.made`) | LA-11 |
 
-The proposal:
-- each primitive keeps only the change that is its own record's, made by that record's owner;
-- every other owner or feature **answers** it, through the after-hooks `World.apply` already runs for every primitive
-  (`w.hook("after", prim, fn)`, today used by the books, agreements and buildings' overflow);
-- the answers run in an order declared once, as data, and checked at load.
+The proposal (revised 9 Dec under DA-22 and DA-23): each primitive keeps only what is the kernel's (the person's core record, the
+goods, the claims); **every feature that answers the event declares its answer in its own manifest, as a package hook point the
+primitive calls where it now calls that feature's code** (`person.died`, `person.born`, `plots.moved`; `building.made` already is
+one). The feature's writes and its behaviour stay in one place, and `world.py` no longer imports it.
 
 ## The proposal
 
-1. **An answers table** (`engine/answers.py`, a leaf). It holds, for each of the four events, its answers in order, each by name and
-   reference:
-   ```python
-   ANSWERS = {
-       "die": (("remains", "cybertron2.engine.owners.dead:lay_down"),     # what one carried: to a killer, else the remains
-               ("household", "cybertron2.engine.life:on_death"),          # head and heirs (D2-143)
-               ("partner", "cybertron2.engine.owners.people:widowed")),   # free to partner again
-       "born": (("household", ...), ("knows", ...), ("perceives", ...), ("goal", ...), ("places", ...), ("kin", ...)),
-       "raise": (("store", ...), ("rooms", ...), ("monument", ...), ("package", "the building.made point")),
-       "plots": (("holdings", "cybertron2.engine.owners.holdings:sync"),),
-   }
-   ```
-   - The world registers them at set-up, in this order, as after-hooks.
-   - Each reference is checked at load the way the package hooks are: it exists, and it takes `(w, call, out)`. The source is read,
-     not imported.
-   - A package can answer too, through a hook point for that event (the `building.made` point already is one).
-2. **The primitive keeps its own record's change:**
-   - `die`: the person marked dead, by the people's owner;
-   - `born`: the person made;
-   - `plots`: the claims moved, by a claims owner (claims have none yet);
-   - `raise`: the building's record, by the buildings' owner.
-3. **Answers write through their owners' operations,** as every other change does (DA-20).
-4. **`world.py` no longer imports `life`, `generate`, `knowledge`, `perceive`, `memory` or `things`** for these four. That cuts the
-   edges that hold `life.on_death` in the import cycle.
-5. **Built one event at a time, each a pure move:** death first, then birth, then a building raised, then plots (after claims have
-   an owner). Each step leaves the world identical. Where an answer moves a direct write into an owner's operation, the journal
-   gains `within` entries; that is an instrument change, stated in its commit.
+1. **A hook point per event,** declared in `packages.py` with its arguments, checked at load like the others: `person.died`
+   `(w, person)`, and later `person.born`, `plots.moved`. The primitive calls each installed feature's answer in the packages' load
+   order, at the place in the primitive where the feature's code runs today, so the order of a death's effects is unchanged.
+2. **Each answering feature has a manifest,** so a core feature is carved into `engine/features/<name>/` first (life before death,
+   move only). A feature every world needs says so in its manifest (`required`), and the unplug test does not switch it off.
+3. **Death first:** life answers `person.died` with `on_death` and the widowing, moved verbatim; `p_die` keeps the death marked, what
+   one carried and the remains (whose owner is QA-70). Proof: the tests that kill someone, and a state dump of a forced death (a
+   household head with a partner, heirs and a field claim) before and after, since the behaviour check's six worlds may hold no
+   death.
+4. **Birth next,** when its answerers (knowledge, perceive, memory, minds) are features. With several answerers to one event, the
+   order is the packages' load order unless an answer names one to follow; that ordering is designed then, not now.
+5. **Plots and a building raised** follow: farming answers `plots.moved` with `sync` (and life's inheritance and the world's seeding
+   call the same answer); a building raised keeps `building.made`.
 
 ## Why
 
-- **Locality.** A change to what a death does to a household is life's alone, and today it is reached through `world.py`. The
-  answers table names every effect of an event in one place, and each effect lives with its owner.
-- **The writes from outside an owner fall.** The twelve writes to people (LA-6) come from these primitives, as do the one to parcels
-  (LA-10) and the three to buildings (LA-11).
-- **The import cycle (38 modules) loses edges** that run through `world.py` to `life`, `knowledge` and `perceive`.
-- **No new mechanism:**
-  - after-hooks per primitive exist, are journalled and are deterministic;
-  - the order is declared, the same as the night's parts and the seed steps;
-  - the check at load is the packages' check.
+- **Locality.** What a death does to a household is life's, and today it is reached through `world.py`.
+- **One mechanism.** The package hook points are already declared, checked at load and resolved from the installed packages each
+  time they are called; a second registry for core answers would be a second mechanism.
+- **Nothing is skipped silently.** An after-hook registered when a world is set up is missed by any world built another way, and a
+  death would then leave no heir with no error; a hook point is resolved from the installed packages at each call.
+- **The journal is unchanged:** the answer runs inside the primitive, where the feature's code runs today.
 
 ## Alternatives considered
 
-- **Leave the four in `world.py`** (as now). Every effect of a death stays edited in one place outside its owner, and the cycle stays.
-- **Move each into one owner** (death into the people's owner). That pulls the goods, the dead, life and the households into a
-  leaf, and puts the people's owner into the cycle (LA-6's reason for waiting).
-- **An event bus with subscribers registered from anywhere.** The order would be implicit (import order). The order of a death's
-  effects matters: the remains take what one carried before the household's heirs are named. Rejected for determinism.
-- **The package hooks (`HOOKS` in `packages.py`) for core owners too.** That is one mechanism, not two, but it makes the core's
-  own answers look like a package's, and HOOKS is a table of points the core calls. Kept as the way a *package* answers an event.
+- **Leave the four in `world.py`.** Every effect of a death stays outside its feature.
+- **After-hooks on the primitive** (`w.hook("after", "die", fn)`, registered at set-up, with an answers table in `engine/`). The
+  first version of this proposal. Rejected: a second registry beside the packages'; hooks registered per world can be skipped; an
+  after-hook runs outside the primitive, so changes it applies are journaled as top-level where they were inside.
+- **An event bus with subscribers registered from anywhere.** The order would be the import order. Rejected for determinism.
 
 ## Open questions
 
-- **May the journal change?** An answer that writes through an owner's operation adds `within` entries where `world.py` wrote
-  directly; the world's state stays identical. The default for a pure move would be to keep the direct writes in the answer first
-  (journal identical), then move each into its owner's operation in its own stated commit.
-- **Claims have no owner.** `plots` waits on one: a claims owner, or the holdings' owner taking claims.
-- **A package answering a core event.** The wild's crew, gap and sections already answer a building made (`building.made`). Should
-  every event get a hook point (`event.die`, `event.born`), so that packages answer the same way?
+- **The order of several answers to one event** (birth): the load order, or anchors (`after`) as the night's parts have. Designed
+  when birth is built.
+- **Claims have no owner.** `plots` waits on one: the kernel's (claims are society's record of who may use what).
+- **Whether `required` is a manifest field** or the installed list says it; default taken: a field, since DA-23 puts what a feature
+  is in its manifest.
 
 ## Affects
 
-`engine/world.py` (the four primitives); the owners in `engine/owners/`; `engine/life.py`; `engine/packages.py` (the check at load,
+`engine/world.py` (the four primitives); `engine/packages.py` (new hook points); life, farming and building as features answering;
 reused); deferrals LA-6, LA-10, LA-11 and LA-13.
 
 ## History
 
 - 9 Dec: proposed by arch (LA-13), after milestone 8. Milestones 6 to 8 showed how a package's own events move (hooks checked at
   load); these four are the core's own, answered by core owners.
+
+- 9 Dec (revised, after DA-22 and DA-23): the answers are each feature's, declared in its manifest as package hook points the
+  primitive calls in place; the answers table in `engine/` and the after-hooks dropped (one mechanism, nothing skipped, the
+  journal unchanged). Death first, after life is carved into its folder; the behaviour check may hold no death, so a forced death
+  is dumped before and after.
 
 ## Sources
 
