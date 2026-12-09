@@ -3,7 +3,9 @@ comes to the dead (the groups' carcass rows, the carrion pool, spillover, the be
 tallow and the tallow light."""
 import copy
 
-from cybertron2.engine import night as N, run as R, things as TH, wild as WL
+from cybertron2.engine import day as DY
+
+from cybertron2.engine import night as N, things as TH, wild as WL
 from cybertron2.engine.data import TECHNIQUES, THINGS
 from cybertron2.wild import kinds as WK
 
@@ -115,7 +117,7 @@ def test_a_fox_fed_at_the_dead_by_the_houses_tries_the_hens_more(generated):  # 
 
 def test_taking_at_a_bears_cached_carcass_meets_the_bear(generated):  # noqa: F811
     w = build(_with_people(generated))
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     cid = _dead(w)
     w.s["containers"][cid]["cached"] = {"kind": "brown bear", "until": w.d + 3}
     r = _do(w, "P0", {"do": "take", "item": "hide", "from": TH.parcel_name(w, w.s["containers"][cid])})
@@ -125,7 +127,7 @@ def test_taking_at_a_bears_cached_carcass_meets_the_bear(generated):  # noqa: F8
 
 def test_burning_a_carcass_leaves_nothing_for_what_comes(generated):  # noqa: F811
     w = build(_with_people(generated))
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     cid = _dead(w)
     from cybertron2.engine.here import Here
     hands = Here(w, "P0").hands
@@ -139,7 +141,7 @@ def test_burning_a_carcass_leaves_nothing_for_what_comes(generated):  # noqa: F8
 
 def test_a_deep_grave_draws_nothing_and_a_shallow_one_is_sometimes_dug(generated):  # noqa: F811
     w = build(_with_people(generated))
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     deep, shallow = _dead(w), _dead(w)
     for cid, depth in ((deep, "deep"), (shallow, "shallow")):
         w.s["containers"][cid].update(buried=w.d, depth=depth)
@@ -153,7 +155,7 @@ def test_a_deep_grave_draws_nothing_and_a_shallow_one_is_sometimes_dug(generated
 
 def test_a_shallow_burial_takes_half_the_digging(generated):  # noqa: F811
     w = build(_with_people(generated))
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     cid = _dead(w, "calf", "young")
     w.s["containers"][cid]["died"] = w.d
     for _ in range(6):
@@ -168,7 +170,7 @@ def test_slaughter_gives_tallow_and_tallow_makes_lights_that_light_night_pest_wo
     assert gives["cows"]["tallow"] > 0 and gives["young"]["tallow"] > 0
     assert TECHNIQUES["make tallow lights"]["gives"] == {"tallow light": 4}
     w = build(_with_people(generated))
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     from cybertron2.engine.here import Here
     here = Here(w, "P0")
     pid = next(p for p in sorted(here.parcels()) if here.parcels()[p]["cover"] == "field")

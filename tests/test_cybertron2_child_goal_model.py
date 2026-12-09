@@ -1,6 +1,7 @@
 """A child born in a run is given its mother's goal (D5-22), and in a world of peoples is played by its mother's model, whatever
 household raised it (D5-23)."""
-from cybertron2.engine import life as LF, memory as MEM, perceive as PC, run as R
+from cybertron2.engine import day as DY
+from cybertron2.engine import life as LF, memory as MEM, perceive as PC
 from cybertron2.engine.world import World, load_spec
 
 ARM = "cybertron2/specs/bicultural/marchwater_1_ash-sonnet55_reed-haiku55.yaml"   # Ash Sonnet 5.5, Reed Haiku 5.5
@@ -15,8 +16,8 @@ def _world(child_model=None):
     w = World(spec)
     w.s["day"] = 0
     w.s["events"] = []
-    w.s["today"] = R.blank_today()
-    R.dawn(w)
+    w.s["today"] = DY.blank_today()
+    DY.dawn(w)
     PC.dawn(w)
     return w
 

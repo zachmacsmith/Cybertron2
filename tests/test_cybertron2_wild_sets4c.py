@@ -5,7 +5,9 @@ unless seen so, and says when it was seen; lifting or checking the snares is tak
 1 - exp(-x) (§3.1)."""
 import math
 
-from cybertron2.engine import night as N, perceive as PC, run as R, signs as SG, things as TH, wild as WL
+from cybertron2.engine import day as DY
+
+from cybertron2.engine import night as N, perceive as PC, signs as SG, things as TH, wild as WL
 from cybertron2.engine.data import THINGS
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
@@ -19,7 +21,7 @@ SETTER, STRANGER = "Ellen", "Wat"                      # both an ordinary eye; H
 
 def _w():
     w = World(load_spec(SPEC))
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     return w
 
 
@@ -51,7 +53,7 @@ def _facts(w, cid, who=None):
 
 def _day(w, d, worked):
     w.s["day"] = d
-    w.s["today"] = t = R.blank_today()
+    w.s["today"] = t = DY.blank_today()
     for name, pid in worked.items():
         t["worked"][name] = [pid]
     return t
@@ -236,7 +238,7 @@ def test_a_night_catch_is_recorded_with_its_night_and_its_chance_has_no_clip(gen
     assert "chance(" in src and "min(0.95" not in src                         # 1 - e^(-x) (wild.chance), no clip
     world = _two(generated)
     w, _ = _summer_world(world)
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     m, ri = _ring(w, WL)
     w.s["wild"]["state"]["pop"]["brown hare"][ri] = 400.0 / m.km2[ri]
     par = next(pid for pid, p in sorted(w.s["parcels"].items()) if p["node"] == "s1" and p["cover"] in ("pasture", "meadow", "field"))
@@ -247,7 +249,7 @@ def test_a_night_catch_is_recorded_with_its_night_and_its_chance_has_no_clip(gen
         night = w.d
         N.night(w)
         w.s["day"] += 1
-        w.s["today"] = R.blank_today()
+        w.s["today"] = DY.blank_today()
         c = w.s["containers"][cid]
         if c.get("catch"):
             assert all(k["day"] == night for k in c["catch"]) and len(c["catch"]) == int(c["caught"])

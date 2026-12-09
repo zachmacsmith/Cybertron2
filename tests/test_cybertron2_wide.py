@@ -4,7 +4,9 @@ import os
 
 import pytest
 
-from cybertron2.engine import capacity as CP, run as R
+from cybertron2.engine import day as DY
+
+from cybertron2.engine import capacity as CP
 from cybertron2.engine import verbs as V
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
@@ -17,7 +19,7 @@ WAYS = {"Wynn": "land well kept", "Cotter": "Cotter way is to have as many", "As
 
 def world():
     w = World(copy.deepcopy(load_spec(PATH)))
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     return w
 
 

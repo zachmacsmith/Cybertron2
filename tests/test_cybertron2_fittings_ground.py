@@ -1,5 +1,6 @@
 """A fitting's work charged over days (02zg 1), and each parcel's ground shown used and free (D2-164; 02zg 2)."""
-from cybertron2.engine import night as N, prompt as PR, run as R, verbs as V
+from cybertron2.engine import day as DY
+from cybertron2.engine import night as N, prompt as PR, verbs as V
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
 
@@ -8,7 +9,7 @@ SPEC = "cybertron2/specs/combe.yaml"
 
 def _w():
     w = World(load_spec(SPEC))
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     hands = w.hands("Ivo")                                                       # materials in hand: the house's floor is full (D2-155)
     w.apply("create", "combe", dst=hands, item="timber", qty=200, why="test")
     w.apply("create", "combe", dst=hands, item="stone", qty=50, why="test")
@@ -79,7 +80,7 @@ def test_ground_is_shown_used_and_free_and_fields_by_their_plots():
                                                                       "rooms": [{"kind": "small room", "floor": 6, "storey": 1}], "unfinished": None})
     lines = PR._place_lines(Here(w, "Ivo"), Mind(w, "Ivo"))
     assert "built ground; 5 buildings, 48 of 48 spaces used, no room left" in next(x for x in lines if x.startswith("- the Green ("))
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     w.apply("create", "combe", dst=w.s["buildings"]["hobb_house"]["stock"], item="timber", qty=20, why="test")
     out = V.do(Here(w, "Ivo"), Mind(w, "Ivo"), {"do": "build", "what": "small room", "at": "the Green"})
     assert out.startswith("Refused: build: there is no room left to build on the Green: 48 of its 48 spaces are taken")

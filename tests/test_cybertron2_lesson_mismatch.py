@@ -1,7 +1,8 @@
 """A lesson where teacher and learner named different crafts (Zach, 19 Nov; D4-123): the runs world's Lambert taught 'boil salt' three
 days running while Saer asked for 'salt pan' (another craft), and nothing took. Now the lesson is in what the teacher teaches, and both
 are told what was taught and what was asked for; a learn with no teacher names the craft it was for."""
-from cybertron2.engine import run as R, settle as ST
+from cybertron2.engine import day as DY
+from cybertron2.engine import settle as ST
 from cybertron2.engine.world import World, load_spec
 
 
@@ -12,7 +13,7 @@ def _world():
     w.s["know"].setdefault(a, {})["boil salt"] = {"level": "known", "skill": 1.2}
     w.s["know"].setdefault(b, {}).pop("boil salt", None)
     w.s["know"][b].pop("salt pan", None)
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     return w, a, b
 
 
@@ -35,7 +36,7 @@ def test_a_matching_lesson_is_as_before_and_an_unanswered_learn_names_its_craft(
     out = ST.settle_teaching(w, w.s["today"])
     assert w.s["know"][b]["boil salt"]["level"] == "capable"
     assert not any("wanted to learn" in x for x in out[a] + out[b])
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     w.s["today"]["learn"].append({"by": a, "from": b, "tech": "salt pan"})
     out = ST.settle_teaching(w, w.s["today"])
     assert out[a] == [f"You meant to learn making salt in the saltmarsh pans from {b}, but {b} did not set aside "

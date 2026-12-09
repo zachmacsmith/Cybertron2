@@ -5,6 +5,8 @@ import io
 
 import pytest
 
+from cybertron2.engine import day as DY
+
 from cybertron2.engine import run as R
 from cybertron2.engine.world import load_spec
 from cybertron2.landgen import gate_check as GC
@@ -107,8 +109,8 @@ def test_m7_reads_the_weirs_withies_from_the_data():
 
 def test_the_generic_bots_take_their_candidates_a_verb_at_a_time():
     xs = ["gather cut withies", "gather fell", "gather firewood", "gather hay", "work clear", "work fence", "make rope"]
-    assert R.spread(xs)[:4] == ["gather cut withies", "work clear", "make rope", "gather fell"]   # L-188: not four gathers
-    assert sorted(R.spread(xs)) == sorted(xs)
+    assert DY.spread(xs)[:4] == ["gather cut withies", "work clear", "make rope", "gather fell"]   # L-188: not four gathers
+    assert sorted(DY.spread(xs)) == sorted(xs)
 
 
 def test_a_pinned_tagged_line_is_exempt_from_the_length_and_grade_checks():

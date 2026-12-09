@@ -3,7 +3,9 @@
 ways (D2-90, D2-92, D2-98)."""
 import copy
 
-from cybertron2.engine import agreements as AG, fuse as FU, night as N, prompt as PR, roads as RD, run as R, settle as ST
+from cybertron2.engine import day as DY
+
+from cybertron2.engine import agreements as AG, fuse as FU, night as N, prompt as PR, roads as RD, settle as ST
 from cybertron2.engine import view as VW
 from cybertron2.engine import verbs as V
 from cybertron2.engine.here import Here, Mind
@@ -18,7 +20,7 @@ def world(roads=None, **patch):
         s["roads"] = roads
     s.update(patch)
     w = World(s)
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     return w
 
 
@@ -29,8 +31,8 @@ def do(w, who, **a):
 def next_day(w):
     w.s["day"] += 1
     w.s["events"] = []
-    w.s["today"] = R.blank_today()
-    R.dawn(w)
+    w.s["today"] = DY.blank_today()
+    DY.dawn(w)
 
 
 def depart(w, who, to, **choices):
@@ -120,7 +122,7 @@ def barleyfield(**patch):
     s = copy.deepcopy(BF)
     s.update(patch)
     w = World(s)
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     return w
 
 
@@ -155,7 +157,7 @@ def test_attending_to_the_village_lists_neighbours_sides_and_road_ends_and_an_ar
     s = copy.deepcopy(SPEC)
     s["roads"] = [["millbrook", "ashwood", 1, {"ends": {"millbrook": {"side": "east"}}}]]
     w = World(s)
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     name = next(n for n in w.living() if w.at(n) == "millbrook")
     pid = next(p for p in w.s["parcels"] if w.s["parcels"][p]["node"] == "millbrook" and w.s["parcels"][p]["adj"])
     w.s["parcels"][pid].update(side="north", height=2)
@@ -213,7 +215,7 @@ def test_a_household_that_notices_its_open_gate_shuts_it():
     _fence(w, "west_field", gate="open")                                            # the Barrows' field
     barrows = [n for n in w.living() if w.household_of(n) == "Barrow" and w.s["people"][n]["stage"] == "adult"]
     for d in range(6):                                                              # each day some notice it, by the rule
-        w.s["today"] = R.blank_today()
+        w.s["today"] = DY.blank_today()
         for n in barrows:
             w.s["today"]["worked"][n] = ["west_field"]
         PC.evening(w, {}, w.s["today"])
@@ -378,7 +380,7 @@ def test_a_hidden_way_is_worn_by_use_and_told():
     LY.wear_way(w, rid, "millbrook")
     assert abs(LY.way_own(w, rid, "millbrook") - base - 0.05) < 1e-9
     LY.learn_way(w, "Edric", rid, "millbrook", "found")
-    R._mentions(w, Here(w, "Edric"), "Edric", ["Sibyl"], "There is a path out through Alder Copse, north.")
+    DY._mentions(w, Here(w, "Edric"), "Edric", ["Sibyl"], "There is a path out through Alder Copse, north.")
     assert LY.way_known(w, "Sibyl", rid, "millbrook")
 
 
@@ -484,7 +486,7 @@ def test_a_pack_ox_carries_100_goes_with_its_leader_grazes_or_eats_hay_and_comes
     RD.night(w, w.s["today"])                                                       # woodland: no grass, so 1 hay
     assert abs(w.goods(w.hands(lead))["hay"] - 1.0) < 1e-9
     next_day(w)
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     RD.night(w, w.s["today"])                                                       # farmland: it grazes
     assert abs(w.goods(w.hands(lead))["hay"] - 1.0) < 1e-9
     next_day(w)
@@ -519,7 +521,7 @@ def test_a_led_ox_is_let_go_when_turned_out_or_left_behind():
     N.departures(w2, w2.s["today"])
     ox2 = next(hid for hid, h in w2.s["herds"].items() if h.get("pack"))
     next_day(w2)
-    w2.s["today"] = R.blank_today()
+    w2.s["today"] = DY.blank_today()
     depart(w2, lead, "millbrook")                                                     # sets off without it
     N.departures(w2, w2.s["today"])
     HD.night(w2, {})
@@ -529,7 +531,7 @@ def test_a_led_ox_is_let_go_when_turned_out_or_left_behind():
 def test_an_offer_to_a_child_goes_to_the_childs_parent():
     from cybertron2.engine.world import World, load_spec
     w = World(load_spec("cybertron2/specs/region_c1.yaml"))
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     child = "Walter"
     kin = w.s["mind"][child]["kin"]
     parent = next(m for rel in ("your mother", "your father") for m, k in kin.items() if k["rel"] == rel and w.at(m) == w.at(child))
@@ -539,7 +541,7 @@ def test_an_offer_to_a_child_goes_to_the_childs_parent():
     replies = {n: {} for n in names}
     replies[offerer] = {"offers": [{"to": child, "give": "2 grain", "get": "1 timber"}]}
     results = {n: [] for n in names}
-    box = R.talk(w, names, replies, results)
+    box = DY.talk(w, names, replies, results)
     assert any("goes to" in x and child in x for x in results[offerer])
     assert box[parent]["offers"] and any(o["to"] in (parent,) for o in w.s["offers"].values() if o["by"] == offerer)
 
@@ -547,10 +549,10 @@ def test_an_offer_to_a_child_goes_to_the_childs_parent():
 def test_a_day_is_a_chain_of_parcels_in_the_order_of_ones_acts():
     """D4-62: from where one slept, to each worked parcel in act order, to where one ends the day; kept in the day's record."""
     import copy as _copy
-    from cybertron2.engine import layout as _LY, run as _R
+    from cybertron2.engine import day as _DY, layout as _LY
     from cybertron2.engine.world import World as _World, load_spec as _load
     w = _World(_copy.deepcopy(_load("cybertron2/specs/wide_s7.yaml")))
-    w.s["today"] = t = _R.blank_today()
+    w.s["today"] = t = _DY.blank_today()
     name = "Warin"                                                          # at Wynford, sleeps on the Green
     t["worked"][name] = ["wy_copse", "wy_meadow", "wy_copse"]               # the copse, the meadow, back to the copse
     r = _LY.route(w, name)

@@ -7,7 +7,8 @@ import copy
 import pytest
 
 from cybertron2.engine import core as CORE, founders as FD, learning as LR, livelihoods as LV, perceive as PC, prompt as PR
-from cybertron2.engine import run as R, shapes as SH, verbs as V, view as VW
+from cybertron2.engine import day as DY
+from cybertron2.engine import shapes as SH, verbs as V, view as VW
 from cybertron2.engine.data import WATER_WORKS
 from cybertron2.engine.here import Here, Mind, Refused
 from cybertron2.engine.world import World, load_spec
@@ -21,7 +22,7 @@ def world(spec, **patch):
     s = copy.deepcopy(spec)
     s.update(patch)
     w = World(s)
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     return w
 
 

@@ -3,7 +3,9 @@ door and, less often, two steps off; fog lowers the sight of it and not the soun
 worked there sees more than one passing; the ground shows it the next day; the doer feels it, and is seen bloodied."""
 import pytest
 
-from cybertron2.engine import perceive as PC, run as R, things as TH, verbs as V
+from cybertron2.engine import day as DY
+
+from cybertron2.engine import perceive as PC, things as TH, verbs as V
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
 
@@ -19,7 +21,7 @@ def _slaughter_day(weather="clear"):
     s = load_spec(SPEC)
     s["weather"] = {1: weather}
     w = World(s)
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     out = V.do(Here(w, "Ivo"), Mind(w, "Ivo"), {"do": "work", "what": "slaughter", "at": "the Common", "item": "cow"})
     assert out.startswith("You slaughtered a cow"), out
     assert V.do(Here(w, "Margery"), Mind(w, "Margery"), {"do": "work", "what": "herd", "at": "the Common"}).startswith("You watched")
@@ -105,7 +107,7 @@ def test_the_doer_feels_it_and_is_seen_bloodied_but_not_told_of_it():
 def test_the_ground_shows_it_the_next_day_and_not_after():
     w = _slaughter_day()
     w.s["day"] = w.d + 1
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     texts = [f["text"] for f in _facts(w)]
     assert texts and not any("killed a cow" in t for t in texts)
     assert any("blood" in t for t in texts)

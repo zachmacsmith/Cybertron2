@@ -7,7 +7,8 @@ import pytest
 import yaml
 
 from cybertron2.capacity import model as CM
-from cybertron2.engine import night as N, renewal as RN, run as R, verbs as V, waters as WA
+from cybertron2.engine import day as DY
+from cybertron2.engine import night as N, renewal as RN, verbs as V, waters as WA
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
 
@@ -21,7 +22,7 @@ def lake():
 
 def _world(spec):
     w = World(copy.deepcopy(spec))
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     return w
 
 

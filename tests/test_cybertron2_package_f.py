@@ -2,7 +2,9 @@
 (D2-156 to D2-161)."""
 import copy
 
-from cybertron2.engine import capacity as CP, forests as FO, night as N, run as R
+from cybertron2.engine import day as DY
+
+from cybertron2.engine import capacity as CP, forests as FO, night as N
 from cybertron2.engine import verbs as V
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
@@ -17,7 +19,7 @@ def world(**parcels):
         node = next(n for n, v in s["nodes"].items() if pid in v["parcels"])
         s["nodes"][node]["parcels"][pid].update(x)
     w = World(s)
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     return w
 
 
@@ -191,7 +193,7 @@ def test_clearing_turns_a_meadow_into_a_field_held_by_who_cleared_it():
     size = w.s["parcels"][pid]["size"]
     for d in range(40):
         w.s["day"] = d
-        w.s["today"] = R.blank_today()
+        w.s["today"] = DY.blank_today()
         r = do(w, n, do="work", what="clear", at=w.s["parcels"][pid]["name"])
         if "it is a field now" in r:
             break

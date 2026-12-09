@@ -32,7 +32,9 @@ import json
 import os
 import sys
 
-from cybertron2.engine import agreements as AG, labour as LA, night as N, process as PROC, run as R, verbs as V
+from cybertron2.engine import day as DY
+
+from cybertron2.engine import agreements as AG, labour as LA, night as N, process as PROC, verbs as V
 from cybertron2.engine.data import FITTINGS, ITEMS, TECHNIQUES
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
@@ -178,10 +180,10 @@ def run(world_path, days=None, smokehouse=None, salter=None, glut=40.0, every=8,
     for d in range(d0, d0 + days):
         w.s["day"] = d
         w.s["events"] = []
-        today = w.s["today"] = R.blank_today()
-        R.dawn(w)
+        today = w.s["today"] = DY.blank_today()
+        DY.dawn(w)
         names = w.agents_acting()
-        plans = {n: [x for x in (R.bot_plan(w, n).get("actions") or []) if str(x.get("do")) != "travel"
+        plans = {n: [x for x in (DY.bot_plan(w, n).get("actions") or []) if str(x.get("do")) != "travel"
                      and (fell or str(x.get("what")) not in ("fell", "cut", "charcoal"))] for n in names}
         for bid, b in sorted(w.s["buildings"].items()):                       # each household keeps its hearth in firewood
             if not (b["fittings"].get("hearth") and b["fittings"].get("beds")) or b.get("unfinished"):

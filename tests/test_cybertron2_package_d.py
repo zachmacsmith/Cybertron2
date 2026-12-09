@@ -4,7 +4,9 @@ import copy
 
 import pytest
 
-from cybertron2.engine import generate as G, life as LF, night as N, run as R
+from cybertron2.engine import day as DY
+
+from cybertron2.engine import generate as G, life as LF, night as N
 from cybertron2.engine import verbs as V
 from cybertron2.engine.data import LIFE
 from cybertron2.engine.here import Here, Mind
@@ -21,7 +23,7 @@ def world(seed=None, **patch):
         s["seed"] = seed
     s.update(patch)
     w = World(s)
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     return w
 
 
@@ -58,8 +60,8 @@ def night_life(w, missed=(), where=None):
 def next_day(w):
     w.s["day"] += 1
     w.s["events"] = []
-    w.s["today"] = R.blank_today()
-    R.dawn(w)
+    w.s["today"] = DY.blank_today()
+    DY.dawn(w)
 
 
 # ---------------------------------------------------------------------- trying (D2-138, D2-146, D2-152)
@@ -71,7 +73,7 @@ def test_no_conception_unless_both_try_and_same_sex_or_pregnant_refused(monkeypa
     assert do(w, f, do="try", **{"with": m, "units": 2}).startswith("You spent 2 units")
     night_life(w)
     assert w.s["people"][f]["pregnant"] is None                                  # only one of them tried
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     do(w, f, do="try", **{"with": m, "units": 1})
     do(w, m, do="try", **{"with": f, "units": 1})
     night_life(w)
@@ -113,7 +115,7 @@ def test_the_chance_a_night_matches_the_formula_and_hungry_or_apart_none(monkeyp
         for k in range(400):
             w.s["day"] = k
             w.s["people"][f].update(pregnant=None, gap_until=None)
-            w.s["today"] = R.blank_today()
+            w.s["today"] = DY.blank_today()
             do(w, f, do="try", **{"with": m, "units": u})
             do(w, m, do="try", **{"with": f, "units": u})
             LF._conceive(w, w.s["today"], {"missed": []}, {f: "x", m: "x"}, {"conceived": []})
@@ -191,7 +193,7 @@ def test_an_uncared_infant_dies_at_four_times_and_hunger_and_cold_double_it(monk
 
     def dies(x, care, missed=(), cold=False):
         w.s["people"][baby].update(alive=True)
-        w.s["today"] = R.blank_today()
+        w.s["today"] = DY.blank_today()
         if care:
             w.s["today"]["care"] = {baby: 1}
         monkeypatch.setattr(w, "cold", lambda day=None: cold)
@@ -308,7 +310,7 @@ def _births_a_woman(share, seeds=24):
         w, pick = world(seed=seed), random.Random(seed)
         for d in range(adult):
             w.s["day"] = d
-            w.s["today"] = R.blank_today()
+            w.s["today"] = DY.blank_today()
             LF.dawn(w)
             for f, m in COUPLES:
                 if pick.random() < share:
@@ -346,16 +348,16 @@ def test_nothing_is_paid_to_the_dead():
 def test_the_mother_and_father_are_told_of_a_birth_and_a_mother_of_a_loss():
     """Seen in w1: Lucy was never told she had given birth and went on believing she was with child (review 38.36)."""
     import copy as _copy
-    from cybertron2.engine import run as _R
+    from cybertron2.engine import day as _DY
     from cybertron2.engine.world import World as _World, load_spec as _load
     w = _World(_copy.deepcopy(_load("cybertron2/specs/wide_s7.yaml")))
-    w.s["today"] = _R.blank_today()
+    w.s["today"] = _DY.blank_today()
     mother = next(n for n, a in w.s["people"].items() if a["sex"] == "f" and a["stage"] == "adult" and a.get("partner"))
     father = w.s["people"][mother]["partner"]
     child = w.apply("born", w.at(mother), mother=mother, father=father)
     rec = {"missed": [], "short": [], "ate": {}, "cold_falls": [], "deaths": [], "hearth": {}, "breaks": [],
            "life": {"births": [{"mother": mother, "child": child}], "lost": [mother]}}
-    lines = _R.night_lines(w, rec)
+    lines = _DY.night_lines(w, rec)
     assert any(f"you gave birth to" in x and child in x for x in lines[mother])
     assert any(f"{mother} gave birth to your" in x for x in lines[father])
     assert "You lost the child you were carrying." in lines[mother]

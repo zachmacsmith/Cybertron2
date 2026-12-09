@@ -4,10 +4,10 @@ import json
 
 import pytest
 
-from cybertron2.engine import journal as JN, run as R, scheduler as SC
+from cybertron2.engine import day as DY, journal as JN, run as R
 
 SPEC = "cybertron2/specs/valley_s5.yaml"
-STEPS = SC.STEPS                                                             # the journal's steps, from the scheduler (DA-16)
+STEPS = DY.STEPS                                                             # the journal's steps, from the day (DA-16)
 
 
 @pytest.fixture(scope="module")
@@ -105,14 +105,14 @@ def _same_end(a, b):
 
 def test_a_run_killed_mid_step_resumes_to_the_same_end(tmp_path, monkeypatch):
     R.run(SPEC, tmp_path / "full", days=5, bots=True)
-    real, hit = R.N.night, []
+    real, hit = DY.N.begin, []
 
     def crash(w):
         if w.d == 2 and not hit:
             hit.append(1)
             raise KeyboardInterrupt("killed in the night")
         return real(w)
-    monkeypatch.setattr(R.N, "night", crash)
+    monkeypatch.setattr(DY.N, "begin", crash)
     with pytest.raises(KeyboardInterrupt):
         R.run(SPEC, tmp_path / "killed", days=5, bots=True)
     assert JN.read(tmp_path / "killed" / "run.db", "SELECT step FROM steps WHERE status = 'open'") == [("d2.night",)]

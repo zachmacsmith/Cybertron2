@@ -1,6 +1,7 @@
 """Goods in the open are seen by their bulk; a close look judges how much within a band, one who attends to them counts them; a large
 store spoiling in the open smells, then draws rats; a fitting begun shows on its building (heap-sizes proposal)."""
-from cybertron2.engine import buildings as BL, perceive as PC, run as R, signs as SG, things as TH
+from cybertron2.engine import day as DY
+from cybertron2.engine import buildings as BL, perceive as PC, signs as SG, things as TH
 from cybertron2.engine.here import Here
 from cybertron2.engine.world import World, load_spec
 
@@ -15,7 +16,7 @@ def _heap(w, qty, item="grain", parcel="wb_green"):
 
 def _w():
     w = World(load_spec(SPEC))
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     return w
 
 
@@ -52,7 +53,7 @@ def test_counting_is_only_for_one_attending_to_it():
     attend["Tom"] = "the Green"
     attend["Wat"] = tag                                                          # one may attend to a thing one knows of
     TH.remember(w, "Wat", cid, "saw", text="a large heap of something at the Green")
-    PC.evening(w, attend, R.blank_today())
+    PC.evening(w, attend, DY.blank_today())
     m = w.s["mind"]
     notice = lambda n: " ".join(m[n]["today"]["notice"] + (m[n]["today"]["attended"] or {}).get("lines", []))
     assert "about 60 grain" in notice("Tom")
@@ -116,13 +117,13 @@ def test_a_hearth_and_a_ring_in_one_room_are_one_fire_and_the_prompt_says_what_i
 
 
 def test_an_unlit_fire_names_the_fuel_it_lacked_and_a_theft_at_a_door_is_told_as_one():
-    from cybertron2.engine import night as N, run as RN
+    from cybertron2.engine import night as N
     w = _w()
     b = w.s["buildings"]["mason_cottage"]
     w.apply("destroy", "wenbridge", src=b["stock"], item="firewood", qty=w.goods(b["stock"]).get("firewood", 0), why="test")
     rec = N.night(w)
     assert "mason_cottage" in rec.get("fire_need", {})
-    src = open("cybertron2/engine/run.py").read()
+    src = open("cybertron2/engine/day.py").read()
     assert "fire could not be lit: not enough fuel in its store or its woodpile" in src and "no timber in its store" not in src
     s = open("cybertron2/engine/settle.py").read()
     assert "from what lay at the door of" in s

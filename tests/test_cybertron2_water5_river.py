@@ -7,7 +7,9 @@ import os
 import pytest
 import yaml
 
-from cybertron2.engine import night as N, run as R, verbs as V, wild as WL
+from cybertron2.engine import day as DY
+
+from cybertron2.engine import night as N, verbs as V, wild as WL
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World
 from cybertron2.wild import kinds as WK, runs as RU
@@ -30,9 +32,9 @@ def fresh(w0):
 
 def morning(w, d):
     w.s["day"] = d
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     w.s["events"] = []
-    R.dawn(w)
+    DY.dawn(w)
 
 
 def adults(w, node):
@@ -197,7 +199,7 @@ def test_the_weir_is_crew_work_built_on_a_river_and_its_gap_set_by_its_crew(rive
     for i in range(30):
         if not w.s["buildings"][bid].get("unfinished"):
             break
-        w.s["today"] = R.blank_today()
+        w.s["today"] = DY.blank_today()
         do(w, (a, b)[i % 2], {"do": "build", "what": "weir", "at": w.s["buildings"][bid]["name"]})
     assert not w.s["buildings"][bid].get("unfinished")
     refused(w, c, {"do": "set", "thing": "gap", "to": "open", "at": w.s["buildings"][bid]["name"]}, "its crew")
@@ -466,7 +468,7 @@ def test_the_weirs_ladder_adds_share_and_hold_a_section_at_a_time(river):
     for part, n in (("weir section", 3), ("stone footing", 1)):
         for _ in range(n):
             for i in range(30):
-                w.s["today"] = R.blank_today()
+                w.s["today"] = DY.blank_today()
                 r = do(w, (a, c)[i % 2], {"do": "build", "what": part, "at": b["name"]})
                 if r.startswith("You finished"):
                     break

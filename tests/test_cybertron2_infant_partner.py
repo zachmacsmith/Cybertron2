@@ -1,5 +1,6 @@
 """A baby sleeps where its mother sleeps; a partner's death far away does not show in one's partner line till it is learned."""
-from cybertron2.engine import night as N, prompt as PR, run as R
+from cybertron2.engine import day as DY
+from cybertron2.engine import night as N, prompt as PR
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
 
@@ -10,16 +11,16 @@ def _w():
     spec = load_spec(SPEC)
     spec["agents"]["Nell"] = {"household": "Newcome", "stage": "infant", "sex": "f", "model": "bot", "parents": ["Rob", "Mary"]}
     w = World(spec)
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     return w
 
 
 def test_a_baby_sleeps_where_its_mother_sleeps():
     w = _w()
-    today = R.blank_today()
+    today = DY.blank_today()
     where = N.sleeping_places(w, today)
     assert where["Nell"] == where["Mary"] == "new_camp"
-    today = R.blank_today()
+    today = DY.blank_today()
     today["travel"] = {"Mary": "holm"}                                          # she sleeps out: so does the baby, beside her
     where = N.sleeping_places(w, today)
     assert where["Mary"] is None and where["Nell"] is None

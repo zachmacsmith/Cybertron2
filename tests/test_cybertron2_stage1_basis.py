@@ -7,7 +7,9 @@ import copy
 
 import pytest
 
-from cybertron2.engine import knowledge as KN, prompt as PR, run as R
+from cybertron2.engine import day as DY
+
+from cybertron2.engine import knowledge as KN, prompt as PR
 from cybertron2.engine import view as VW
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
@@ -16,7 +18,7 @@ from cybertron2.engine.world import World, load_spec
 @pytest.fixture(scope="module")
 def hamlet():
     w = World(load_spec("cybertron2/specs/valley_s5.yaml"))
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     return w
 
 

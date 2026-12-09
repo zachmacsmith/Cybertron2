@@ -1,7 +1,8 @@
 """Five fixes from the refusals of wb2 and wb3 (D4-94): a fire in the open by heat; a thing named by its tag in a phrase, or by its
 door or place in a phrase; move into a full store leaves the rest at its door; offers say what the work is for and "every day"; a
 camp takes only beds and a fire ring, and the build list shows fittings apart."""
-from cybertron2.engine import agreements as AG, prompt as PR, run as R, verbs as V
+from cybertron2.engine import day as DY
+from cybertron2.engine import agreements as AG, prompt as PR, verbs as V
 from cybertron2.engine import view as VW
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
@@ -11,7 +12,7 @@ SPEC = "cybertron2/specs/wenbridge.yaml"
 
 def _w():
     w = World(load_spec(SPEC))
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     return w
 
 

@@ -2,6 +2,8 @@
 evening call with one wave of answers; the night settled there; setting off in the morning or at nightfall."""
 import json
 
+from cybertron2.engine import day as DY
+
 from cybertron2.engine import api as API, life as LF, run as R, tags as TG, verbs as V
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
@@ -128,7 +130,7 @@ def test_setting_off_in_the_morning_arrives_by_nightfall_and_at_nightfall_arrive
 
 def test_the_beast_to_slaughter_may_be_named_in_thing_when_tags_free_it():
     w = _world(tags=True)
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     hid = next(iter(w.s["herds"]))
     pid = w.s["herds"][hid]["parcel"]
     bulls = int(w.s["herds"][hid]["bulls"])
@@ -140,7 +142,7 @@ def test_the_beast_to_slaughter_may_be_named_in_thing_when_tags_free_it():
 def test_slaughter_says_where_the_meat_went_and_taking_from_a_place_searches_it():
     from cybertron2.engine import things as TH
     w = _world()
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     hid = next(iter(w.s["herds"]))
     pid = w.s["herds"][hid]["parcel"]
     pname = w.s["parcels"][pid]["name"]
@@ -180,7 +182,7 @@ def test_no_sign_invents_an_act_and_a_byre_has_no_dwellers():
     for t in ("was heard weeping", "grey-faced and silent", "short with everyone"):
         assert t not in src                                                     # an act or a feeling the person did not choose
     w = _world()
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     here = Here(w, "Ivo")
     byre = next(b for b, x in w.s["buildings"].items() if not x["fittings"].get("beds") and b in w.homes("Ivo"))
     texts = [f["text"] for f in __import__("cybertron2.engine.perceive", fromlist=["facts"]).facts(here)]
@@ -250,7 +252,7 @@ def test_with_the_plan_made_at_the_hearth_the_morning_call_is_skipped_unless_nee
 def test_the_thief_is_named_only_to_those_who_saw_and_the_house_finds_the_loss_by_its_signs():
     from cybertron2.engine import perceive as PC, settle as ST
     w = World(load_spec("cybertron2/specs/valley_s5.yaml"))
-    w.s["today"] = today = R.blank_today()
+    w.s["today"] = today = DY.blank_today()
     w.s["events"] = []
     owners = [n for n in w.agents_acting() if "reed_house" in w.homes(n)]
     for n in owners:

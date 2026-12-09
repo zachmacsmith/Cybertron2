@@ -4,7 +4,9 @@ import contextlib
 import copy
 import io
 
-from cybertron2.engine import book as BK, night as N, perceive as PC, prompt as PR, run as R, view as VW
+from cybertron2.engine import day as DY
+
+from cybertron2.engine import book as BK, night as N, perceive as PC, prompt as PR, view as VW
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
 
@@ -15,14 +17,14 @@ with contextlib.redirect_stdout(io.StringIO()):
 def eel():
     with contextlib.redirect_stdout(io.StringIO()):
         w = World(copy.deepcopy(EEL))
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     return w
 
 
 def night(w):
     rec = N.night(w)
     w.s["day"] += 1
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     return rec
 
 

@@ -11,6 +11,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import checkpoint_property as C  # noqa: E402
 
+from cybertron2.engine import day as DY
+
 from cybertron2.engine import run as R  # noqa: E402
 
 W0B = os.path.join(ROOT, "tests/fixtures/world0b_sonnet55.yaml")
@@ -32,14 +34,14 @@ def test_a_bot_run_holds_the_property(tmp_path):
 
 @pytest.mark.slow
 def test_a_write_outside_apply_is_named(tmp_path, monkeypatch):
-    real = R.dawn
+    real = DY.dawn
 
     def dawn(w):
         real(w)
         cid = sorted(c for c in w.s["containers"] if c.startswith("stock:"))[0]
         w.s["containers"][cid]["goods"]["timber"] = w.s["containers"][cid]["goods"].get("timber", 0.0) + 1.0   # not through apply
 
-    monkeypatch.setattr(R, "dawn", dawn)
+    monkeypatch.setattr(DY, "dawn", dawn)
     r = C.check(_run(tmp_path / "leak"))
     assert any(x.startswith("/containers/*/goods") for x in C.unexpected(r))
 

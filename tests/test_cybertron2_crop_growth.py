@@ -3,7 +3,8 @@ tender crop, winter grain wanting a winter, reaping green, turning under, sowing
 import copy
 
 from cybertron2.capacity import levels as LV, rotation as RO
-from cybertron2.engine import farm as FM, lore as LO, perceive as PC, prompt as PR, run as R, verbs as V
+from cybertron2.engine import day as DY
+from cybertron2.engine import farm as FM, lore as LO, perceive as PC, prompt as PR, verbs as V
 from cybertron2.engine.data import CROPS, ITEMS, PHYSICS
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import SEASONS, World, load_spec
@@ -18,7 +19,7 @@ def world(season=None, **patch):
     s = copy.deepcopy(SPEC)
     s.update(patch)
     w = World(s)
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     if season:
         w.start = (SEASONS.index(season), -w.d)
     return w
@@ -86,7 +87,7 @@ def test_reaping_green_gives_fodder_and_frees_the_plot():
         if not w.s["parcels"]["long_field"].get("crop"):
             break
         do(w, "Edric", do="work", what="reap", at="Long Field")
-        w.s["today"] = R.blank_today()
+        w.s["today"] = DY.blank_today()
         FM.night(w)
     assert not w.s["parcels"]["long_field"].get("crop")                         # all cut: the ground is free
     w.s["containers"][w.hands("Edric")]["goods"]["green grain"] = 20.0

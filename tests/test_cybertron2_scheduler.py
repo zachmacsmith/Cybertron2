@@ -1,9 +1,9 @@
-"""The scheduler (DA-16, wave 1.2): events at a day and a time within it, run in order; the day's steps recurring on it; its
-borders (only the run and branching use it)."""
+"""The scheduler (DA-16): events at a day and a time within it, run in order; the day's events recurring on it, grouped into the
+journal's steps; its borders (only the run uses it)."""
 import ast
 import pathlib
 
-from cybertron2.engine import branch as BR, scheduler as SC
+from cybertron2.engine import branch as BR, day as DY, scheduler as SC
 
 
 def test_events_run_by_day_then_time_then_the_order_they_were_put_on():
@@ -22,14 +22,16 @@ def test_a_recurring_event_comes_again_each_day_until_the_end():
     assert [(e.day, e.name) for e in s.run(5)] == [(2, "tick"), (3, "once"), (3, "tick"), (4, "tick")]
 
 
-def test_the_days_steps_keep_their_order_and_the_journal_reads_the_same_one():
+def test_the_days_events_keep_their_order_and_the_journal_reads_the_same_steps():
     s = SC.Scheduler()
-    s.daily(3)
-    got = [e.name for e in s.run(5)]
-    one = [n for n, _, _ in SC.DAY]
+    s.daily(3, [(n, t, st) for n, t, st, _ in DY.DAY])
+    got = [(e.name, e.step) for e in s.run(5)]
+    one = [(n, st) for n, _, st, _ in DY.DAY]
     assert got == one + one
-    assert SC.STEPS == ("dawn", "decide", "talk.0", "work", "evening", "settle", "night", "memory")     # the journal's keys
-    keys = [f"d{d}.{n}" for d in (0, 1) for n in SC.STEPS]
+    assert DY.STEPS == ("dawn", "decide", "talk.0", "work", "evening", "settle", "night", "memory")     # the journal's keys
+    night = [n for n, st in one if st == "night"]
+    assert night[0] == "nightfall" and night[-1] == "night's record" and len(night) == 25              # the night's parts inside it
+    keys = [f"d{d}.{n}" for d in (0, 1) for n in DY.STEPS]
     assert sorted(keys, key=BR.order) == keys                                                         # branching's order is the run's
 
 
@@ -47,8 +49,8 @@ def _imports_scheduler(path) -> bool:
     return False
 
 
-def test_only_the_run_and_branching_use_the_scheduler():
+def test_only_the_run_uses_the_scheduler():
     root = pathlib.Path(__file__).resolve().parents[1]
     users = sorted(str(p.relative_to(root)) for d in ("cybertron2", "c2viz", "tools") for p in (root / d).rglob("*.py")
                    if _imports_scheduler(p))
-    assert users == ["cybertron2/engine/branch.py", "cybertron2/engine/run.py"], users
+    assert users == ["cybertron2/engine/run.py"], users

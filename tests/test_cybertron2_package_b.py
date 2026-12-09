@@ -3,6 +3,8 @@ conversation, finds, "On the way", and an edge with no landmarks behaving as bef
 import copy
 import json
 
+from cybertron2.engine import day as DY
+
 from cybertron2.engine import fuse as FU, night as N, roads as RD, run as R
 from cybertron2.engine import verbs as V
 from cybertron2.engine.here import Here, Mind
@@ -17,7 +19,7 @@ def world(roads=None, **patch):
         s["roads"] = roads
     s.update(patch)
     w = World(s)
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     return w
 
 
@@ -29,8 +31,8 @@ def next_night(w):
     """Dawn of the next day (arrivals), then nightfall: departures, the roads."""
     w.s["day"] += 1
     w.s["events"] = []
-    w.s["today"] = R.blank_today()
-    R.dawn(w)
+    w.s["today"] = DY.blank_today()
+    DY.dawn(w)
 
 
 def depart(w, who, to, **choices):

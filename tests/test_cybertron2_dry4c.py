@@ -3,7 +3,9 @@ one's own house known without a roll, and the store line counting the door."""
 import copy
 import random
 
-from cybertron2.engine import night as N, process as PROC, prompt as PR, run as R, verbs as V, view as VW, wild as WL
+from cybertron2.engine import day as DY
+
+from cybertron2.engine import night as N, process as PROC, prompt as PR, verbs as V, view as VW, wild as WL
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
 
@@ -17,7 +19,7 @@ def world(**patch):
     s = copy.deepcopy(SPEC)
     s.update(patch)
     w = World(s)
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     return w
 
 
@@ -41,7 +43,7 @@ def racks(w):
 def night(w):
     rec = N.night(w)
     w.s["day"] += 1
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     return rec
 
 
@@ -134,7 +136,7 @@ def test_at_a_fire_ring_in_the_open_the_batch_hangs_outside_as_a_pile():
 # ---------------------------------------------------------------------- §6.2: the fox and the rats
 def test_at_a_hearth_a_fox_at_the_door_does_not_reach_the_rack_unless_it_gets_into_the_house(generated):  # noqa: F811
     w = build(_with_people(generated))
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     bid = next(bid for bid, b in w.s["buildings"].items() if b["node"] == "s1" and (b.get("fittings") or {}).get("hearth"))
     w.s["containers"][w.hands("P0")]["goods"]["meat"] = 8.0
     do(w, "P0", do="make", what="dry meat", at=w.s["buildings"][bid]["name"])

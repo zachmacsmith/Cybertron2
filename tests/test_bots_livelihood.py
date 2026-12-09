@@ -6,6 +6,8 @@ import os
 
 import pytest
 
+from cybertron2.engine import day as DY
+
 from cybertron2.engine import book as BK, bots_livelihood as BLV, night as N, process as PROC, run as R, verbs as V, wild as WL
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
@@ -30,14 +32,14 @@ def arms():
 def at_day(w0, d):
     w = copy.deepcopy(w0)
     w.s["day"] = d
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     w.s["events"] = []
-    R.dawn(w)
+    DY.dawn(w)
     return w
 
 
 def plan(w, who):
-    return R.bot_plan(w, who)["actions"]
+    return DY.bot_plan(w, who)["actions"]
 
 
 def play(w, names, chores=False):
@@ -84,8 +86,8 @@ def test_the_flag_selects_the_policy_and_a_run_without_it_keeps_the_smoke_test_b
     assert not BLV.on(old) and "bot_livelihood" not in old.spec                         # the world file carries nothing
     with pytest.raises(SystemExit):
         BLV.check("farming")
-    assert R.bot_plan(old, "Oliver")["why"] == "bot" and "fallback" not in R.bot_plan(old, "Oliver")
-    assert R.bot_plan(w, "Oliver", kind="evening")["actions"] == []                     # nothing at the hearth
+    assert DY.bot_plan(old, "Oliver")["why"] == "bot" and "fallback" not in DY.bot_plan(old, "Oliver")
+    assert DY.bot_plan(w, "Oliver", kind="evening")["actions"] == []                     # nothing at the hearth
 
 
 def _sets(acts):

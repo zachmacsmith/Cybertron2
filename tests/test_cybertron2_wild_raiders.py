@@ -3,7 +3,9 @@ woodpigeon flock, set snares and traps, doors, stores and fences by body size, a
 moles, the rooks' leatherjackets, markers' sayings, cattle gadding)."""
 import copy
 
-from cybertron2.engine import night as N, run as R, wild as WL
+from cybertron2.engine import day as DY
+
+from cybertron2.engine import night as N, wild as WL
 from cybertron2.engine.data import RESOURCES
 from cybertron2.wild import kinds as WK
 
@@ -80,7 +82,7 @@ def test_the_flock_gets_used_to_clappers_and_lands_where_the_corn_is_thickest(ge
 def test_a_set_snare_catches_with_nobody_there_can_be_robbed_and_ends_after_its_life(generated):  # noqa: F811
     world = _two(generated)
     w, _ = _summer_world(world)
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     m, ri = _ring(w, WL)
     w.s["wild"]["state"]["pop"]["brown hare"][ri] = 400.0 / m.km2[ri]
     par = next(p for p in w.s["parcels"].values() if p["node"] == "s1" and p["cover"] in ("pasture", "meadow", "field"))
@@ -90,7 +92,7 @@ def test_a_set_snare_catches_with_nobody_there_can_be_robbed_and_ends_after_its_
     cid = next(c for c, x in w.s["containers"].items() if x.get("kind") == "set")
     caught = False
     for _ in range(6):
-        N.night(w); w.s["day"] += 1; w.s["today"] = R.blank_today()
+        N.night(w); w.s["day"] += 1; w.s["today"] = DY.blank_today()
         caught = caught or bool(w.s["containers"][cid]["goods"])
         if caught:
             break
@@ -100,7 +102,7 @@ def test_a_set_snare_catches_with_nobody_there_can_be_robbed_and_ends_after_its_
         r = _do(w, "Tom", {"do": "take", "item": "meat", "from": par["name"]})
         assert "took" in r.lower() or "found no" in r.lower() or "looked" in r.lower()
     for _ in range(10):
-        N.night(w); w.s["day"] += 1; w.s["today"] = R.blank_today()
+        N.night(w); w.s["day"] += 1; w.s["today"] = DY.blank_today()
     assert w.s["containers"][cid]["set"].get("sprung") is not None                 # spent after its life
 
 

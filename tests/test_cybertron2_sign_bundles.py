@@ -2,7 +2,9 @@
 off), what lingers on later days, and what shows only under its conditions (snow, rain, frost, the dark, dogs kept)."""
 import pytest
 
-from cybertron2.engine import farm as FM, perceive as PC, run as R, settle as ST, things as TH, verbs as V
+from cybertron2.engine import day as DY
+
+from cybertron2.engine import farm as FM, perceive as PC, settle as ST, things as TH, verbs as V
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
 
@@ -20,7 +22,7 @@ def _world(weather="clear", spec=VALLEY, cold=False):
     if cold:
         s["cold_days"] = list(range(0, 8))
     w = World(s)
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     return w
 
 
@@ -49,7 +51,7 @@ def _one(F, word):
 
 def _next_day(w, n=1):
     w.s["day"] = w.d + n
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
 
 
 # ---- 1. a fight in the night; a raid on a house
@@ -94,7 +96,7 @@ def test_a_hunting_kill_is_felt_seen_gutted_and_draws_the_crows():
     got = ""
     for d in range(30):
         w.s["day"] = d
-        w.s["today"] = R.blank_today()
+        w.s["today"] = DY.blank_today()
         got = do(w, "Edric", do="gather", what="hunt", at="Alder Copse")
         if "caught nothing" not in got and not got.startswith("Refused"):
             break
@@ -268,7 +270,7 @@ def test_a_herd_is_plain_to_those_with_it_and_seen_now_and_then_from_next_door()
     s = load_spec("cybertron2/specs/goal_probe/food_none.yaml")
     s["weather"] = {d: "clear" for d in range(1, 8)}
     w = World(s)
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     got = []
     SG.facts(Here(w, "Hugh"), lambda about, text, p, tags, sense, **kw: got.append(dict(about=about, text=text, salience=p,
                                                                                         tags=tags, sense=sense, **kw)))
@@ -296,7 +298,7 @@ def test_an_unfinished_grave_shows_how_far_it_is_dug_and_what_the_weather_has_do
     assert any("a grave begun beside the body of Odo" in x and "about a third dug" in x for x in t)
     assert any("wants about 4 more units of digging in this frozen ground" in x for x in t)
     w.s["day"] += 2
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     t = texts()
     assert any("frozen hard again" in x for x in t) and any("nobody has dug at the grave for Odo" in x for x in t)
     assert "beside a grave about a third dug" in TH.describe(w, w.s["containers"][cid])

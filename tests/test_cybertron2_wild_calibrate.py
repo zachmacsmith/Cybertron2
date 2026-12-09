@@ -4,7 +4,9 @@ import copy
 
 import pytest
 
-from cybertron2.engine import buildings as BL, knowledge as KN, night as N, run as R, things as TH, wild as WL
+from cybertron2.engine import day as DY
+
+from cybertron2.engine import buildings as BL, knowledge as KN, night as N, things as TH, wild as WL
 from cybertron2.engine.data import ITEMS, PHYSICS, TECHNIQUES
 from cybertron2.wild import kinds as WK
 
@@ -156,7 +158,7 @@ def test_a_camp_is_flattened_by_a_gale_about_half_the_time(generated):  # noqa: 
 
 def test_mending_raises_a_level(generated):  # noqa: F811
     w = build(_with_people(generated))
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     bid = next(bid for bid, b in w.s["buildings"].items() if b["node"] == "s1" and b.get("stock"))
     BL.set_level(w, "s1", bid, 3)
     r = _do(w, "P0", {"do": "work", "what": "repair", "at": w.s["buildings"][bid]["name"]})
@@ -228,7 +230,7 @@ def test_the_pigeons_raid_takes_their_grazing_not_on_top(generated):  # noqa: F8
 # ---------------------------------------------------------------------------------------------------------------- stage D
 def test_meat_hung_on_a_rack_dries_in_three_nights_and_salt_meat_needs_salt(generated):  # noqa: F811
     w = build(_with_people(generated))
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     bid = next(bid for bid, b in w.s["buildings"].items() if b["node"] == "s1" and (b.get("fittings") or {}).get("hearth"))
     from cybertron2.engine.here import Here
     h = Here(w, "P0")

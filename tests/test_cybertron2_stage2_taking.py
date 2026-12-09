@@ -8,7 +8,9 @@ import copy
 
 import pytest
 
-from cybertron2.engine import clocks as CK, gear as GE, knowledge as KN, night as N, run as R, verbs as V
+from cybertron2.engine import day as DY
+
+from cybertron2.engine import clocks as CK, gear as GE, knowledge as KN, night as N, verbs as V
 from cybertron2.engine.data import ITEMS, TECHNIQUES
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
@@ -132,7 +134,7 @@ def test_a_kill_on_several_of_ones_own_needs_its_target():
     """D2-304: slaughtering from a herd when several of one's own stand there is refused, naming them."""
     from cybertron2.engine import farm as FM
     w = World(load_spec("cybertron2/specs/valley_s5.yaml"))
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     hid, h = next((k, x) for k, x in sorted(w.s["herds"].items()) if FM.head(x) > 1)
     holder = next(c["claimant"] for c in w.s["claims"].values() if tuple(c["thing"]) == ("herd", hid))
     who = next(m for m in w.s["institutions"][holder]["members"] if w.s["people"][m]["stage"] == "adult") \
@@ -191,7 +193,7 @@ def test_mending_never_gives_back_rot_and_a_rough_failure_spoils_only_the_materi
     outs = set()
     for d in range(12):                                                            # at rough, the class's odds
         w.s["day"] = 100 + d
-        w.s["today"] = R.blank_today()
+        w.s["today"] = DY.blank_today()
         r = do(w, who, {"do": "make", "what": "mend"})
         outs.add("went wrong" in r)
         if "went wrong" in r:
@@ -396,7 +398,7 @@ def test_willow_on_the_fen_and_the_banks_and_cut_withies_draws_it(river):
 def test_a_small_sowing_of_flax_is_a_strip_beside_the_main_crop():
     from cybertron2.engine import farm as FM, strips as STR
     w = World(load_spec("cybertron2/specs/valley_s5.yaml"))
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     pid, par = next((p, x) for p, x in sorted(w.s["parcels"].items()) if x["cover"] == "field" and FM.standing(x))
     h, rec, crop = FM.standing(par)[0]
     holder = h or next(c["claimant"] for c in w.s["claims"].values() if tuple(c["thing"]) == ("parcel", pid))

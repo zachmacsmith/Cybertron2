@@ -8,7 +8,8 @@ from cybertron2.capacity import food as FD, graph as GR, levels as LV, model as 
 from cybertron2.engine import farm as FM, night as N
 from cybertron2.engine.data import CROPS, ITEMS, PHYSICS, RESOURCES, TECHNIQUES
 from cybertron2.engine.here import Here, Mind
-from cybertron2.engine import run as R, verbs as V
+from cybertron2.engine import day as DY
+from cybertron2.engine import verbs as V
 from cybertron2.engine.world import World, load_spec
 
 WEN = yaml.safe_load(open("cybertron2/specs/wenbridge.yaml"))
@@ -81,7 +82,7 @@ def test_eating_raw_is_the_engines():
 def test_a_sowing_gives_what_the_model_expects():
     spec = load_spec("cybertron2/specs/valley_s5.yaml")
     w = World(copy.deepcopy(spec))
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     w.s["parcels"]["long_field"]["crop"] = None
     from cybertron2.engine.world import SEASONS
     w.start = (SEASONS.index("spring"), -w.d)                                       # grain's sowing window

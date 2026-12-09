@@ -5,7 +5,9 @@ import os
 
 import pytest
 
-from cybertron2.engine import night as N, run as R
+from cybertron2.engine import day as DY
+
+from cybertron2.engine import night as N
 from cybertron2.engine import verbs as V
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
@@ -18,7 +20,7 @@ def world(**patch):
     s = copy.deepcopy(load_spec(PATH))
     s.update(patch)
     w = World(s)
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     return w
 
 
@@ -55,8 +57,8 @@ def test_the_deep_forest_is_reached_only_from_hollins_and_shows_its_next_way_on_
     w.s["today"]["travel"] = {n: "fern_hollow"}
     N.departures(w, w.s["today"])
     w.s["day"] += 1
-    w.s["today"] = R.blank_today()
-    R.dawn(w)
+    w.s["today"] = DY.blank_today()
+    DY.dawn(w)
     assert w.at(n) == "fern_hollow"
     assert [x[1] for x in Here(w, n).roads()] == ["Hollins", "a climb north out of the hollow under big trees"]
 

@@ -4,7 +4,9 @@ import os
 
 import pytest
 
-from cybertron2.engine import run as R, roads as RD
+from cybertron2.engine import day as DY
+
+from cybertron2.engine import roads as RD
 from cybertron2.engine import verbs as V
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
@@ -17,7 +19,7 @@ def world(path=PATH, **patch):
     s = copy.deepcopy(load_spec(path))
     s.update(patch)
     w = World(s)
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     return w
 
 

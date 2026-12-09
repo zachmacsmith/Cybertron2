@@ -1,6 +1,7 @@
 """D5-26: a world's `seat_models` play each household's head with one model and every other grown member with another, set each
 dawn, so the head's model passes with the headship."""
-from cybertron2.engine import life as LF, perceive as PC, run as R
+from cybertron2.engine import day as DY
+from cybertron2.engine import life as LF, perceive as PC
 from cybertron2.engine.world import World, load_spec
 
 HEAD, REST = "claude-opus-5-5", "claude-haiku-5-5"
@@ -12,8 +13,8 @@ def _world():
     w = World(spec)
     w.s["day"] = 0
     w.s["events"] = []
-    w.s["today"] = R.blank_today()
-    R.dawn(w)
+    w.s["today"] = DY.blank_today()
+    DY.dawn(w)
     PC.dawn(w)
     LF.dawn(w)
     return w

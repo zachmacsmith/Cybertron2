@@ -6,6 +6,8 @@ import io
 
 import pytest
 
+from cybertron2.engine import day as DY
+
 from cybertron2.engine import book as BK, run as R, verbs as V
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.data import EDIBLE
@@ -16,7 +18,7 @@ from cybertron2.engine.world import Refused, World, load_spec
 def eel():
     with contextlib.redirect_stdout(io.StringIO()):
         w = World(load_spec("cybertron2/specs/nutrition/eelmouth.yaml"))
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     return w
 
 
@@ -137,7 +139,7 @@ def test_no_act_and_craft_share_a_name_and_the_hunting_drive_is_its_own():
     assert TECHNIQUES["hunting drive"]["label"] == "a hunting drive"
     with contextlib.redirect_stdout(io.StringIO()):
         w = World(load_spec("cybertron2/specs/nutrition/eelmouth.yaml"))
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     w.s["know"]["Peter"]["hunting drive"] = {"level": "known", "skill": 1.0}
     n = SH.normalize(Here(w, "Peter"), Mind(w, "Peter"), {"do": "hunting drive", "at": "the Spinney", "looking for": "deer"})
     assert (n["do"], n["what"]) == ("gather", "hunting drive"), n
@@ -219,7 +221,7 @@ def test_a_hungry_meal_names_the_rule_that_kept_the_food_back(eel):
     BK.act(Here(eel, "Peter"), {"rule": "keep", "goods": "grain", "at least": 50, "words": "keep the seed grain"})
     N.night(eel)
     eel.s["day"] += 1
-    eel.s["today"] = R.blank_today()
+    eel.s["today"] = DY.blank_today()
     line = Here(eel, "Peter").meal_lines()[0]
     assert "still hungry" in line and "kept back 40 grain" in line and "keep the seed grain" in line, line
 
@@ -237,7 +239,7 @@ def test_a_too_heavy_reply_that_says_go_sets_off(eel):
     """W-111 (bench's monoculture runs, 0 departures from 108 lighten calls): the interface's travel word is "go"; the lighten
     reply's acts are read as the interface writes them, so {"do": "go", "to": ...} is the setting off, and a give stays a give."""
     road = Here(eel, "Peter").roads()[0][1]
-    acts = R.lighten_acts(eel, "Peter", [{"do": "give", "to": "Nichola", "item": "timber", "qty": 5},
+    acts = DY.lighten_acts(eel, "Peter", [{"do": "give", "to": "Nichola", "item": "timber", "qty": 5},
                                          {"do": "go", "to": road}, {"do": "rest"}, "not an act"])
     assert [v for _, v in acts] == ["give", "travel"], acts
 

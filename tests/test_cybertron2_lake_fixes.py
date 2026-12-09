@@ -1,7 +1,9 @@
 """The lake runs' faults (38.75; WORK W-57) and fish on the hearth rack (D4-122)."""
 import copy
 
-from cybertron2.engine import life as LF, run as R, verbs as V, wild as WL, signs as SG
+from cybertron2.engine import day as DY
+
+from cybertron2.engine import life as LF, verbs as V, wild as WL, signs as SG
 from cybertron2.engine.data import TECHNIQUES
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
@@ -11,7 +13,7 @@ LAKE = load_spec("cybertron2/specs/water/lake.yaml")
 
 def world():
     w = World(copy.deepcopy(LAKE))
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     return w
 
 
@@ -260,7 +262,7 @@ def test_traps_crammed_full_in_a_run_are_seen_by_their_setter(monkeypatch):
     from cybertron2.engine import signs as SG2, wild as WL2
     from cybertron2.wild import runs as RU2
     w = World(copy.deepcopy(load_spec("cybertron2/specs/water/river.yaml")))
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     node = next(n for n in w.s["nodes"] if any(WL2._river_parcel(w, p) for p, x in w.s["parcels"].items() if x["node"] == n))
     pid = next(p for p, x in sorted(w.s["parcels"].items()) if x["node"] == node and WL2._river_parcel(w, p))
     who = next(n for n in w.living() if w.at(n) == node)

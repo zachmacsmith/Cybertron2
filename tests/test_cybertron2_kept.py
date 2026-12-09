@@ -4,6 +4,8 @@ those alive at the start; keep and drop at the memory request; passing on with c
 import copy
 import json
 
+from cybertron2.engine import day as DY
+
 from cybertron2.engine import life as LF, memory as MEM, night as N, run as R
 from cybertron2.engine import verbs as V
 from cybertron2.engine.here import Here, Mind
@@ -17,7 +19,7 @@ def world(**patch):
     s["children"] = {"on": True, "dial": "low"}
     s.update(patch)
     w = World(s)
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     return w
 
 
@@ -107,7 +109,7 @@ def test_the_most_food_feeds_the_child_and_every_carer_passes_on_a_line_while_it
     assert w.goods(w.hands(big)).get("bread", 0) < 1e-9
     assert MEM.kept(w, kid)["lines"][0]["text"] == "Big says this." and MEM.kept(w, kid)["lines"][0]["source"] == f"from {big}"
     assert MEM.kept(w, kid)["lines"][1]["text"] == "Small says this." and MEM.kept(w, kid)["lines"][1]["source"] == f"from {small}"
-    lines = R.night_lines(w, rec)                                              # every carer's pass is kept while there is room (D2-340)
+    lines = DY.night_lines(w, rec)                                              # every carer's pass is kept while there is room (D2-340)
     assert any("will keep what you passed on" in x for x in lines[big])
     assert any("will keep what you passed on: “Small says this.”" in x for x in lines[small])
 
@@ -146,7 +148,7 @@ def test_childhood_lines_add_places_up_to_the_limit_and_coming_of_age_counts_fro
     mom = next(n for n, a in w.s["people"].items() if a["stage"] == "adult" and a.get("sex") == "f")
     kid = w.apply("born", w.place_of(("person", mom)), mother=mom)
     for i in range(6):
-        w.s["today"] = R.blank_today()
+        w.s["today"] = DY.blank_today()
         w.s["people"][kid]["stage"] = "infant"
         do(w, mom, do="work", what="care", at=kid, **{"pass": f"Line {i}."})
         LF.care_gifts(w, w.s["today"])

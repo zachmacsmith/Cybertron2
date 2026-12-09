@@ -19,15 +19,16 @@ ARMS = {"main": "eelmouth.yaml"}                    # the old-prompt arm went wi
 
 
 def render(spec_path) -> dict:
-    from cybertron2.engine import perceive as PC, prompt as PR, run as R, tags as TG, view as VW
+    from cybertron2.engine import day as DY
+    from cybertron2.engine import perceive as PC, prompt as PR, tags as TG, view as VW
     from cybertron2.engine.here import Here, Mind
     from cybertron2.engine.world import World, load_spec
     with contextlib.redirect_stdout(io.StringIO()):
         w = World(load_spec(spec_path))
     w.s["day"] = 0
     w.s["events"] = []
-    w.s["today"] = R.blank_today()
-    R.dawn(w)
+    w.s["today"] = DY.blank_today()
+    DY.dawn(w)
     PC.dawn(w)
     turn = VW.turn
     out = {}

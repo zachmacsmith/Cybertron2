@@ -13,6 +13,8 @@ import numpy as np
 import pytest
 import yaml
 
+from cybertron2.engine import day as DY
+
 from cybertron2.engine import knowledge as KN, night as N, packs as PK, run as R, signs as SG, verbs as V, wild as WL
 from cybertron2.engine.data import CROPS, TECHNIQUES
 from cybertron2.engine.here import Here, Mind
@@ -94,11 +96,11 @@ def test_a_world_keeps_its_own_packs_when_another_is_built_after_it():
     and schema reading the first's packs, and there is no current world to fall back on."""
     from cybertron2.engine import prompt as P
     on = World(_spec(HAMLET))
-    on.s["today"] = R.blank_today()
+    on.s["today"] = DY.blank_today()
     who = sorted(on.living())[0]
     here, mind = Here(on, who), Mind(on, who)
     off = World(_spec(HAMLET, packs_off=["farming"]))                                  # built after: it changes nothing of on's
-    off.s["today"] = R.blank_today()
+    off.s["today"] = DY.blank_today()
     assert here.packs == mind.packs == on.packs and "-farming" in off.packs
     r = _do(off, sorted(off.living())[0], {"do": "work", "what": "sow"})
     assert "no way to work called 'sow'" in r, r
@@ -150,7 +152,7 @@ def test_with_game_off_no_deer_or_boar_exist_and_hunting_finds_nothing(game_off)
         folk = sorted(n for n in w.living() if w.s["people"][n]["stage"] == "adult")
         lines = []
         for d in range(3):
-            w.s["today"] = R.blank_today()
+            w.s["today"] = DY.blank_today()
             for n in folk:
                 lines.append(_do(w, n, {"do": "gather", "what": "hunt the wild", "at": wood, "range": "the wood around"}))
             N.night(w)
@@ -173,7 +175,7 @@ def test_with_plants_off_nothing_grows_to_gather():
     assert not any(RESOURCES.get(k, {}).get("plant") or k == "plants" for p in w.s["parcels"].values() for k in p["res"])
     who = sorted(w.living())[0]
     wood = next(p["name"] for p in w.s["parcels"].values() if p["cover"] == "forest" and p["node"] == w.s["people"][who]["at"])
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     r = _do(w, who, {"do": "gather", "what": "gather wild food", "at": wood})
     assert "nothing" in r or r.startswith("REFUSED"), r
     one = World(_spec(RUNS, wild={"history_years": 1, "kinds_off": ["mushrooms"]}))
@@ -211,7 +213,7 @@ def test_without_resident_fish_traps_take_only_from_a_run():
         w = World(_spec(RUNS, wild={"history_years": 1, "resident_fish": arm}))
         water = next(p["name"] for p in w.s["parcels"].values() if p["cover"] == "water")
         for _ in range(4):                                                    # late summer: no run yet
-            w.s["today"] = R.blank_today()
+            w.s["today"] = DY.blank_today()
             for n in sorted(n for n in w.living() if w.s["people"][n]["stage"] == "adult"):
                 w.apply("create", w.s["people"][n]["at"], dst=w.hands(n), item="wicker trap", qty=1.0, why="test")
                 _do(w, n, {"do": "set", "what": "wicker traps", "at": water})   # a trap laid from the hands each day (u2 §3)

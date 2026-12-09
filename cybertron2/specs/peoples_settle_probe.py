@@ -13,7 +13,8 @@ import json
 import sys
 
 sys.path.insert(0, __file__.rsplit("/cybertron2/", 1)[0])
-from cybertron2.engine import run as R, verbs as V  # noqa: E402
+from cybertron2.engine import day as DY
+from cybertron2.engine import verbs as V  # noqa: E402
 from cybertron2.engine.here import Here, Mind  # noqa: E402
 from cybertron2.engine.world import World, load_spec  # noqa: E402
 
@@ -37,7 +38,7 @@ def ok(r):
 def probe(spec):
     with contextlib.redirect_stdout(io.StringIO()):
         base = World(copy.deepcopy(spec))
-    base.s["today"] = R.blank_today()
+    base.s["today"] = DY.blank_today()
     settler = sorted(n for n, p in base.s["people"].items() if p.get("stage") == "adult")[0]
     homes = {b["node"] for b in base.s["buildings"].values()}
     out = {}

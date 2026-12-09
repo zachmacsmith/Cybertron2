@@ -5,6 +5,8 @@ import json
 
 import numpy as np
 
+from cybertron2.engine import day as DY
+
 from cybertron2.engine import climate as CL, environment as EV, night as N, run as R
 from cybertron2.engine.data import WEATHER
 from cybertron2.engine.world import World, load_spec
@@ -88,7 +90,7 @@ def test_eras_move_the_years_as_their_rows_say():
 
 def test_the_night_reads_each_places_own_weather_and_records_it():
     w = world()
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     rec = N.night(w)
     assert set(rec["weather"]) == set(w.s["nodes"]) and all(v["label"] in WEATHER for v in rec["weather"].values())
     days = [d for d in range(160) if len({CL.frost(w, n, d) for n in CL._nodes(w)}) > 1]

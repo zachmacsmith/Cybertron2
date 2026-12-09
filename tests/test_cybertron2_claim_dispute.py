@@ -1,6 +1,7 @@
 """The claim hole (D5-20, Q-232): a claim on a building or herd another holds is a dispute with no rights; a household that dies out
 leaves what it held unheld, and the first claim after succeeds."""
-from cybertron2.engine import life as LF, perceive as PC, run as R, verbs as V
+from cybertron2.engine import day as DY
+from cybertron2.engine import life as LF, perceive as PC, verbs as V
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
 
@@ -9,8 +10,8 @@ def _world():
     w = World(load_spec("cybertron2/specs/valley_s5.yaml"))
     w.s["day"] = 0
     w.s["events"] = []
-    w.s["today"] = R.blank_today()
-    R.dawn(w)
+    w.s["today"] = DY.blank_today()
+    DY.dawn(w)
     PC.dawn(w)
     return w
 

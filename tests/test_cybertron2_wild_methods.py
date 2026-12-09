@@ -4,6 +4,7 @@ import copy
 import json
 import re
 
+from cybertron2.engine import day as DY
 from cybertron2.engine.data import RESOURCES, TECHNIQUES
 from cybertron2.wild import methods as MT
 from cybertron2.wild.kinds import KINDS, TRAITS
@@ -94,8 +95,8 @@ def test_what_agents_see_has_no_multipliers_or_kinds_and_refusals_no_catalogue(g
     world["agents"] = {"Ann": {"household": "Ash", "stage": "adult", "sex": "f", "at": "s1",
                                "knows": {m: {"level": "known", "skill": 1.2} for m in MT.TAKE_METHODS}}}
     w = build(world, history=2)
-    from cybertron2.engine import run as R
-    w.s["today"] = R.blank_today()
+    from cybertron2.engine import day as DY
+    w.s["today"] = DY.blank_today()
     assert "- hunt the wild: " in PR.system_prompt(Here(w, "Ann"), Mind(w, "Ann"))   # a known method has its own line (core prompt)
     for m in MT.METHODS:
         note = MT.METHODS[m]["note"]
@@ -109,13 +110,13 @@ def test_what_agents_see_has_no_multipliers_or_kinds_and_refusals_no_catalogue(g
 
 
 def test_method_skill_is_one_record_for_every_kind_it_takes(generated):  # noqa: F811
-    from cybertron2.engine import knowledge as KN, run as R
+    from cybertron2.engine import knowledge as KN
     from cybertron2.engine.here import Mind
     world = copy.deepcopy(generated)
     world["agents"] = {f"H{i}": {"household": "Ash", "stage": "adult", "sex": "m", "at": "s1",
                                  "knows": {"stalk": {"level": "known", "skill": 1.0}}} for i in range(20)}
     w = build(world, history=2)
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     wood = next(p["name"] for p in w.s["parcels"].values() if p["node"] == "s1" and p["cover"] == "forest")
     before = KN.skill(Mind(w, "H0"), "stalk")
     for _ in range(3):

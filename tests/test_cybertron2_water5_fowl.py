@@ -6,7 +6,9 @@ import copy
 import pytest
 import yaml
 
-from cybertron2.engine import night as N, run as R, signs as SG, wild as WL
+from cybertron2.engine import day as DY
+
+from cybertron2.engine import night as N, signs as SG, wild as WL
 from cybertron2.engine.data import TECHNIQUES
 from cybertron2.engine.world import World
 from cybertron2.wild.kinds import OPEN_WATER, PUSHED, SITES
@@ -150,7 +152,7 @@ def _nets(lake, monkeypatch, n, rng_word=None, netters=20):
     meat, lines = 0.0, []
     at = _places(w)["name"]
     for i in range(netters):
-        w.s["today"] = R.blank_today()
+        w.s["today"] = DY.blank_today()
         lines.append(_do(w, f"N{i}", {"do": "gather", "what": "net", "at": at, **({"range": rng_word} if rng_word else {})}))
         meat += w.goods(w.s["people"][f"N{i}"]["hands"]).get("meat", 0.0)
     return meat, lines
@@ -245,7 +247,7 @@ def test_the_dam_cuts_the_meadows_hay_and_raises_the_fish_and_breaking_it_revers
         N.night(w)
         w.s["day"] += 1
     assert w.s["parcels"][BROOK]["res"]["fish"]["S"] > fish0["K"] * 1.1
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     who = next(iter(w.s["people"]))
     w.s["know"].setdefault(who, {})["break a dam"] = {"level": "known", "skill": 1.0}     # a village with a lodge knows it (methods)
     r = _do(w, who, {"do": "work", "what": "break a dam", "at": w.s["parcels"][LODGE]["name"]})

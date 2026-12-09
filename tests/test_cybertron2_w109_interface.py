@@ -10,7 +10,9 @@ import re
 
 import pytest
 
-from cybertron2.engine import iface as IF, knowledge as KN, perceive as PC, prompt as PR, run as R, shapes as SH, verbs as V
+from cybertron2.engine import day as DY
+
+from cybertron2.engine import iface as IF, knowledge as KN, perceive as PC, prompt as PR, shapes as SH, verbs as V
 from cybertron2.engine.data import MODIFIERS, TECHNIQUES
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
@@ -25,8 +27,8 @@ def build(path):
     w = World(load_spec(path))
     w.s["day"] = 0
     w.s["events"] = []
-    w.s["today"] = R.blank_today()
-    R.dawn(w)
+    w.s["today"] = DY.blank_today()
+    DY.dawn(w)
     PC.dawn(w)
     return w
 

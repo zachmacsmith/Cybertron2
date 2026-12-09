@@ -5,7 +5,9 @@ import io
 
 import pytest
 
-from cybertron2.engine import perceive as PC, run as R
+from cybertron2.engine import day as DY
+
+from cybertron2.engine import perceive as PC
 from cybertron2.engine.data import COVERS
 from cybertron2.engine.here import Here
 from cybertron2.engine.world import World, load_spec
@@ -15,7 +17,7 @@ from cybertron2.engine.world import World, load_spec
 def eel():
     with contextlib.redirect_stdout(io.StringIO()):
         w = World(load_spec("cybertron2/specs/nutrition/eelmouth.yaml"))
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     return w
 
 

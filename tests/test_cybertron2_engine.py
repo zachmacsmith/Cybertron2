@@ -7,6 +7,8 @@ import json
 
 import pytest
 
+from cybertron2.engine import day as DY
+
 from cybertron2.engine import agreements as AG, knowledge as KN, night as N, perceive as PC, prompt as PR, run as R, settle as ST
 from cybertron2.engine import view as VW
 from cybertron2.engine import farm as FM, verbs as V
@@ -20,7 +22,7 @@ def world(**over):
     s = copy.deepcopy(SPEC)
     s.update(over)
     w = World(s)
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     return w
 
 
@@ -32,8 +34,8 @@ def next_day(w):
     N.night(w)
     w.s["day"] += 1
     w.s["events"] = []
-    w.s["today"] = R.blank_today()
-    R.dawn(w)
+    w.s["today"] = DY.blank_today()
+    DY.dawn(w)
 
 
 # ---------------------------------------------------------------------- the core
@@ -68,10 +70,10 @@ def test_goods_are_conserved_except_by_create_and_destroy():
     for d in range(4):
         w.s["day"] = d
         w.s["events"] = []
-        w.s["today"] = R.blank_today()
-        R.dawn(w)
+        w.s["today"] = DY.blank_today()
+        DY.dawn(w)
         for n in w.agents_acting():
-            for a in R.bot_plan(w, n)["actions"]:
+            for a in DY.bot_plan(w, n)["actions"]:
                 if n not in w.s["today"]["travel"] and w.at(n):
                     V.do(Here(w, n), Mind(w, n), a)
         AG.settle(w)
@@ -258,11 +260,11 @@ def test_only_direct_speech_wakes_and_messages_are_rationed():
     replies = {n: {} for n in names}
     replies["Edric"] = {"say": [{"to": "everyone", "text": "hello"}], "tell": [{"to": "Sibyl", "text": "x"}] * 3}
     results = {n: [] for n in names}
-    woken = R.talk(w, names, replies, results)
+    woken = DY.talk(w, names, replies, results)
     assert set(woken) == {"Sibyl"}
     w.s["people"]["Edric"]["messages"] = 2
     results = {n: [] for n in names}
-    R.talk(w, names, replies, results)
+    DY.talk(w, names, replies, results)
     assert sum(x.startswith("You told") for x in results["Edric"]) == 2
 
 

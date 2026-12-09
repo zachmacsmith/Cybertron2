@@ -3,7 +3,9 @@ from the same stores. The smokehouse on the valley world (meat) and the river wo
 Saltwell's brine spring) and on a world with a spring placed by hand."""
 import copy
 
-from cybertron2.engine import agreements as AG, knowledge as KN, night as N, process as PROC, prompt as PR, run as R, verbs as V
+from cybertron2.engine import day as DY
+
+from cybertron2.engine import agreements as AG, knowledge as KN, night as N, process as PROC, prompt as PR, verbs as V
 from cybertron2.engine.data import ITEMS, PHYSICS, TECHNIQUES
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
@@ -18,7 +20,7 @@ def world(spec, buildings=None, **patch):
     s.update(patch)
     s["buildings"].update(buildings or {})
     w = World(s)
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     return w
 
 
@@ -47,7 +49,7 @@ def racks(w, bid=None):
 def night(w):
     rec = N.night(w)
     w.s["day"] += 1
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     return rec
 
 

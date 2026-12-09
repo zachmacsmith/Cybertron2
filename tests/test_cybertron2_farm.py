@@ -1,7 +1,9 @@
 """Farming, cattle, skill, food, field works, camps and unexplored places (D2-52 to D2-68, D4-38 to D4-47) on the rebuilt engine."""
 import copy
 
-from cybertron2.engine import farm as FM, knowledge as KN, night as N, perceive as PC, run as R
+from cybertron2.engine import day as DY
+
+from cybertron2.engine import farm as FM, knowledge as KN, night as N, perceive as PC
 from cybertron2.engine import view as VW
 from cybertron2.engine import verbs as V
 from cybertron2.engine.here import Here, Mind
@@ -23,7 +25,7 @@ def world(physics=None, **patch):
     for k, v in patch.items():
         s[k] = v
     w = World(s)
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     return w
 
 
@@ -300,17 +302,17 @@ def test_an_unexplored_place_is_a_way_until_someone_goes_there():
     N.night(w)
     w.s["day"] += 1
     w.s["events"] = []
-    w.s["today"] = R.blank_today()
-    R.dawn(w)
+    w.s["today"] = DY.blank_today()
+    DY.dawn(w)
     assert w.at("Warin") is None or w.at("Warin") == "grey_crag"
     while w.at("Warin") != "grey_crag":
         N.night(w)
         w.s["day"] += 1
-        w.s["today"] = R.blank_today()
-        R.dawn(w)
+        w.s["today"] = DY.blank_today()
+        DY.dawn(w)
     PC._update_known(Here(w, "Warin"), Mind(w, "Warin"), [])
     assert "grey_crag" in Mind(w, "Warin").places()
-    R._mentions(w, Here(w, "Warin"), "Warin", ["Osric"], "I found Grey Crag: good stone up there.")
+    DY._mentions(w, Here(w, "Warin"), "Warin", ["Osric"], "I found Grey Crag: good stone up there.")
     assert "grey_crag" in Mind(w, "Osric").places()
 
 
@@ -413,7 +415,7 @@ def test_a_missed_meal_with_grain_but_no_fire_says_why_and_the_carry_refusal_is_
     rec = N.night(w)
     assert rec["slept"]["Edric"] == "out" and "Edric" in rec["missed"] and rec["uncooked"]["Edric"] == ["grain"]
     if True:
-        assert any("no lit fire" in x for x in R.night_lines(w, rec)["Edric"])
+        assert any("no lit fire" in x for x in DY.night_lines(w, rec)["Edric"])
     give(w, "Warin", stone=20)
     r = do(w, "Warin", do="travel", to="the goat path up into the crags")
     assert "set down at least" in r
@@ -436,7 +438,7 @@ def test_a_bare_place_is_a_sign_some_never_read_and_trying_it_tells_anyone():
         w.s["people"][n]["at"] = "millbrook"
     if blind:                                                                          # one with no eye never sees it, over many days
         for d in range(10):
-            w.s["today"] = R.blank_today()
+            w.s["today"] = DY.blank_today()
             PC.evening(w, {}, w.s["today"])
         assert not any(k.startswith("mb_meadow|") and v["how"] == "saw" for k, v in (Mind(w, n).store.get("land") or {}).items())
     assert "picked bare" in do(w, n, do="gather", what="forage", at="Brook Meadow")

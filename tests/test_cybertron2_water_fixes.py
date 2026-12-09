@@ -64,9 +64,9 @@ def test_a_sections_cost_is_its_materials_and_the_firsts_adds_the_weirs_stakes()
 
 
 def _work_until_done(w, who, act, most=40):
-    from cybertron2.engine import run as R
+    from cybertron2.engine import day as DY
     for i in range(most):
-        w.s["today"] = R.blank_today()
+        w.s["today"] = DY.blank_today()
         r = do(w, who[i % len(who)], act)
         if r.startswith("You finished") or "now" in r and "section" in r:
             return r

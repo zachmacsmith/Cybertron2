@@ -2,6 +2,8 @@
 hiding, burying, decay by condition, fuse events (D2-80 to D2-103, D2-111)."""
 import copy
 
+from cybertron2.engine import day as DY
+
 from cybertron2.engine import environment as EV, fuse as FU, night as N, perceive as PC, prompt as PR, run as R, things as TH
 from cybertron2.engine import verbs as V
 from cybertron2.engine.here import Here, Mind
@@ -14,7 +16,7 @@ def world(**patch):
     s = copy.deepcopy(SPEC)
     s.update(patch)
     w = World(s)
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     return w
 
 
@@ -302,7 +304,7 @@ def test_a_grave_is_dug_by_several_and_over_days_and_a_thaw_makes_the_rest_easie
     assert c.get("buried") is None and abs(TH.grave_done(c) - 4 / 6) < 1e-6 and set(c["grave"]["by"]) == {a, b}
     assert TH.grave_left(w, cid) == 2
     w.s["day"] += 1                                                               # the next day, still frozen: the work kept
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     assert TH.grave_left(w, cid) == 2
     w.cold_days = set()                                                           # a thaw: a third of a soft grave is left
     assert TH.grave_left(w, cid) == 1 and V.cost(Here(w, a), {"do": "work", "what": "bury", "at": "Hamo"}) == 1

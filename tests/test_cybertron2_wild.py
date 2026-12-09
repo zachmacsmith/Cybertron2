@@ -9,6 +9,7 @@ import re
 import numpy as np
 import pytest
 
+from cybertron2.engine import day as DY
 from cybertron2.engine import night as N, schema as SC
 from cybertron2.engine.data import RESOURCES
 from cybertron2.engine.world import World
@@ -178,7 +179,8 @@ def test_the_same_scare_wears_off_on_a_kind_that_gets_used_to_it(generated):
 def test_a_trace_reads_one_way_to_a_practised_hunter_and_another_to_anyone_else(generated):
     """wild_layer.md §3.6: the same rooting is 'the turf turned over' to one who has not hunted, and 'fresh rooting: a sounder of
     about n' to one who has (the senses' knows/lay rows)."""
-    from cybertron2.engine import here as HR, perceive as PC, run as R, signs as SG
+    from cybertron2.engine import day as DY
+    from cybertron2.engine import here as HR, perceive as PC, signs as SG
     world = copy.deepcopy(generated)
     world["agents"] = {"Ann": {"household": "Ash", "stage": "adult", "sex": "f", "at": "s1", "knows": {"hunt": {"level": "known", "skill": 1.6}}},
                        "Tom": {"household": "Ash", "stage": "adult", "sex": "m", "at": "s1", "knows": {}}}
@@ -187,7 +189,7 @@ def test_a_trace_reads_one_way_to_a_practised_hunter_and_another_to_anyone_else(
     edge = WL._edge_of(w, WL._fields(w, "s1")[0])
     w.apply("set_wild", "s1", path=["traces"], value={edge: [{"kind": "wild boar", "what": "edge", "day": w.d, "n": 9}]})
     w.s["day"] += 1
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     read = {}
     for who in ("Ann", "Tom"):
         pr = PC.practised(HR.Mind(w, who))
@@ -201,8 +203,7 @@ def _hunters(generated, n=30, knows=("hunt the wild", "hunting drive", "stalk"))
     world["agents"] = {f"H{i}": {"household": "Ash", "stage": "adult", "sex": "m", "at": "s1",
                                  "knows": {t: {"level": "known", "skill": 1.4} for t in knows}} for i in range(n)}
     w, WL = _summer_world(world)
-    from cybertron2.engine import run as R
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     wood = next(p["name"] for p in w.s["parcels"].values() if p["node"] == "s1" and p["cover"] == "forest")
     return w, WL, wood
 
@@ -311,7 +312,6 @@ def test_a_hungry_pack_takes_a_beast_from_the_herd_and_leaves_its_carcass(genera
 
 
 def test_a_fox_takes_hens_left_out_and_fewer_shut_in(generated):
-    from cybertron2.engine import run as R
     def lost(shut):
         w, WL = _summer_world(generated)
         m, ri = _ring(w, WL)
@@ -342,14 +342,14 @@ def test_kept_hens_lay(generated):
 
 
 def test_the_voles_numbers_show_as_signs_read_two_ways(generated):
-    from cybertron2.engine import here as HR, perceive as PC, run as R, signs as SG
+    from cybertron2.engine import here as HR, perceive as PC, signs as SG
     world = copy.deepcopy(generated)
     world["agents"] = {"Ann": {"household": "Ash", "stage": "adult", "sex": "f", "at": "s1", "knows": {"hunt": {"level": "known", "skill": 1.6}}},
                        "Tom": {"household": "Ash", "stage": "adult", "sex": "m", "at": "s1", "knows": {}}}
     w, WL = _summer_world(world)
     m, ri = _ring(w, WL)
     w.s["wild"]["state"]["pop"]["voles and mice"][ri] = 4000.0
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     read = {}
     for who in ("Ann", "Tom"):
         pr = PC.practised(HR.Mind(w, who))
@@ -366,8 +366,8 @@ def _two(generated):
 
 
 def _read(w, who, mark):
-    from cybertron2.engine import here as HR, perceive as PC, run as R, signs as SG
-    w.s["today"] = R.blank_today()
+    from cybertron2.engine import here as HR, perceive as PC, signs as SG
+    w.s["today"] = DY.blank_today()
     pr = PC.practised(HR.Mind(w, who))
     return [f["text"] for f in PC.facts(HR.Here(w, who)) if mark in (f.get("sign") or "") and SG.readable(f, pr)
             and (not f.get("only") or who in f["only"])]
@@ -670,8 +670,8 @@ def _autumn_wood(generated, people=6, knows=None):
     world["calendar"] = {"season": "autumn", "day": 2, "season_days": 8}
     world["agents"] = {f"G{i}": {"household": "Ash", "stage": "adult", "sex": "f", "at": "s1", "knows": dict(knows or {})} for i in range(people)}
     w = build(world, history=2)
-    from cybertron2.engine import run as R, wild as WL
-    w.s["today"] = R.blank_today()
+    from cybertron2.engine import wild as WL
+    w.s["today"] = DY.blank_today()
     wood = next(p for p in w.s["parcels"].values() if p["node"] == "s1" and p["cover"] == "forest" and "hazel nuts" in p["res"])
     return w, WL, wood
 
@@ -846,8 +846,8 @@ def test_digging_out_the_earth_in_spring_takes_the_cubs(generated):
     world["calendar"] = {"season": "spring", "day": 3, "season_days": 8}
     world["agents"] = {f"D{i}": {"household": "Ash", "stage": "adult", "sex": "m", "at": "s1", "knows": {}} for i in range(20)}
     w = build(world, history=2)
-    from cybertron2.engine import run as R, wild as WL
-    w.s["today"] = R.blank_today()
+    from cybertron2.engine import wild as WL
+    w.s["today"] = DY.blank_today()
     m, ri = _ring(w, WL)
     w.s["wild"]["state"]["pop"]["fox"][ri] = 30.0 / m.km2[ri]
     wood = next(p["name"] for p in w.s["parcels"].values() if p["node"] == "s1" and p["cover"] in ("forest", "scrub"))
@@ -864,8 +864,8 @@ def test_mowing_in_early_summer_may_turn_up_a_roe_kid(generated):
     world["calendar"] = {"season": "spring", "day": 7, "season_days": 8}
     world["agents"] = {f"M{i}": {"household": "Ash", "stage": "adult", "sex": "m", "at": "s1", "knows": {}} for i in range(30)}
     w = build(world, history=2)
-    from cybertron2.engine import run as R, wild as WL
-    w.s["today"] = R.blank_today()
+    from cybertron2.engine import wild as WL
+    w.s["today"] = DY.blank_today()
     m, ri = _ring(w, WL)
     w.s["wild"]["state"]["pop"]["roe deer"][ri] = 60.0 / m.km2[ri]
     meadow = next((p["name"] for p in w.s["parcels"].values() if p["node"] == "s1" and p["cover"] in ("meadow", "pasture")), None)
@@ -897,9 +897,8 @@ def test_the_vermin_follow_the_harvest_in_and_a_terrier_keeps_the_store(generate
 
 
 def test_the_ladybird_grubs_misread_and_picked_off_leave_the_fly(generated):
-    from cybertron2.engine import run as R
     w, WL = _summer_world(_two(generated))
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     m, i = _home_i(w, WL)
     L = w.s["wild"]["state"]["loads"]
     L["level"]["ladybirds"][i] = 2.0
@@ -1054,12 +1053,11 @@ def test_rooks_pull_the_young_corn_beside_the_rookery_and_a_watch_keeps_them_off
 
 
 def test_a_beaver_dam_floods_the_meadow_breaking_it_drains_it_and_the_beavers_rebuild(generated):
-    from cybertron2.engine import run as R
     world = copy.deepcopy(generated)
     world["agents"] = {"Bo": {"household": "Ash", "stage": "adult", "sex": "m", "at": "s4", "knows": {}}}
     w = build(world, history=2)
     from cybertron2.engine import wild as WL, night as N
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     sid, site = next(((k, v) for k, v in w.s["wild"]["sites"].items() if v["kind"] == "lodge"), (None, None))
     if sid is None:
         pytest.skip("no lodge in this world")
@@ -1077,11 +1075,10 @@ def test_a_beaver_dam_floods_the_meadow_breaking_it_drains_it_and_the_beavers_re
 
 
 def test_trapping_the_last_beaver_ends_the_lodge_for_good(generated):
-    from cybertron2.engine import run as R
     world = copy.deepcopy(generated)
     world["agents"] = {"Bo": {"household": "Ash", "stage": "adult", "sex": "m", "at": "s4", "knows": {}}}
     w = build(world, history=2)
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     sid, site = next(((k, v) for k, v in w.s["wild"]["sites"].items() if v["kind"] == "lodge"), (None, None))
     if sid is None:
         pytest.skip("no lodge in this world")
@@ -1106,10 +1103,9 @@ def test_killing_the_old_sow_scatters_the_sounder(generated):
         w.s["containers"][w.s["people"][f"H{i}"]["hands"]]["goods"]["crude weapon"] = 1
         w.s["know"][f"H{i}"]["hunting drive"]["skill"] = 3.0
     rs = []
-    from cybertron2.engine import run as R
     day0 = w.s["day"]
     for d in range(10):                                                          # over days, not one day's draws (they are keyed by the
-        w.s["day"], w.s["today"] = day0 + d, R.blank_today()                     # method's name: W-111's rename changed them)
+        w.s["day"], w.s["today"] = day0 + d, DY.blank_today()                     # method's name: W-111's rename changed them)
         for i in range(30):                                                      # a drive is a party's (brief 4b)
             rs += _party_hunt(w, [f"H{2 * i}", f"H{2 * i + 1}"], {"do": "gather", "what": "hunting drive", "at": wood,
                                                                   "range": "the wood around", "looking for": "boar"})
@@ -1150,9 +1146,8 @@ def test_a_great_freeze_kills_the_fowl_and_the_old_remember_the_last(generated, 
 
 def test_a_watchs_scare_is_made_of_what_is_there(generated):
     """One-off 2 (02zq): a fire watch burns firewood, clappers and a horn must be in hand, a dog watch needs a dog at home."""
-    from cybertron2.engine import run as R
     w, WL = _summer_world(_two(generated))
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     field = w.s["parcels"][WL._fields(w, "s1")[0]]["name"]
     assert "needs 1 clappers" in _do(w, "Tom", {"do": "work", "what": "guard the field", "looking for": "clappers", "at": field})
     assert "keep no dog" in _do(w, "Tom", {"do": "work", "what": "guard the field", "looking for": "dog", "at": field}) or any(
@@ -1185,9 +1180,9 @@ def test_the_vole_phase_clock_steps_a_year_at_a_time_in_order():
 
 def test_a_night_on_watch_costs_food_and_tomorrows_work(generated):
     """D2-21: a field watch gives up the night's sleep: it eats the guard's food and leaves one tired tomorrow."""
-    from cybertron2.engine import run as R, labour as LB
+    from cybertron2.engine import labour as LB
     w, WL = _summer_world(_two(generated))
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     field = w.s["parcels"][WL._fields(w, "s1")[0]]["name"]
     w.apply("create", "s1", dst=w.hands("Tom"), item="firewood", qty=3)
     _do(w, "Tom", {"do": "work", "what": "guard the field", "looking for": "fire", "at": field})

@@ -7,6 +7,8 @@ import os
 
 import pytest
 
+from cybertron2.engine import day as DY
+
 from cybertron2.engine import agreements as AG, farm as FM, herds as HD, perceive as PC, prompt as PR, run as R, things as TH
 from cybertron2.engine import verbs as V
 from cybertron2.engine.here import Here, Mind
@@ -41,7 +43,7 @@ def spec(claims=(), crops=None, size=6, last="grain", fert=1.0, **extra):
 
 def world(*a, **k):
     w = World(spec(*a, **k))
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     return w
 
 
@@ -175,7 +177,7 @@ def _family(heirs):
     s["households"] = {"Reed": {"name": "the Reeds", "head": "Rafe", "rules": {"inheritance": "partible"}}}
     s["claims"] = [{"thing": ["parcel", "long_field"], "claimant": "Old", "rights": "all", "grounds": "seeded", "plots": 5}]
     w = World(s)
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     return w
 
 

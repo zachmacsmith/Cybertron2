@@ -3,7 +3,9 @@ the eye reads sight only; a body in one's own house is still found; a frost is s
 one's house, is read in full and the rest by the rule; an attended subject is mostly seen; dawn lines go through the rule."""
 import pytest
 
-from cybertron2.engine import perceive as PC, run as R, things as TH
+from cybertron2.engine import day as DY
+
+from cybertron2.engine import perceive as PC, things as TH
 from cybertron2.engine.data import NOTICING
 from cybertron2.engine.here import Here
 from cybertron2.engine.world import World, load_spec
@@ -20,7 +22,7 @@ def _world(weather="clear"):
     s = load_spec(SPEC)
     s["weather"] = {1: weather, 2: weather}
     w = World(s)
-    w.s["today"] = R.blank_today()
+    w.s["today"] = DY.blank_today()
     return w
 
 

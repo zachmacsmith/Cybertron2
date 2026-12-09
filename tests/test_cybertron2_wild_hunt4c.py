@@ -125,8 +125,8 @@ def test_a_party_hunt_practises_each_member_once_when_it_is_settled(generated): 
 
 # ---------------------------------------------------------------------------------------------------------------- §3.3 teaching
 def _teach_day(w, teacher, learner, tech):
-    from cybertron2.engine import run as R
-    w.s["today"] = R.blank_today()
+    from cybertron2.engine import day as DY
+    w.s["today"] = DY.blank_today()
     w.s["today"]["teach"].append({"by": teacher, "to": learner, "tech": tech})
     w.s["today"]["learn"].append({"by": learner, "from": teacher, "tech": tech})
     return ST.settle_teaching(w, w.s["today"])
