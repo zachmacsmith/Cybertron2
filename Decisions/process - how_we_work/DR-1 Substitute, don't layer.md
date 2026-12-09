@@ -28,6 +28,7 @@ conversation (8 Dec: "It doesn't matter that much if the worlds are 'byte-identi
 - [[QA-3 The replay policy|The replay policy (QA-3)]]
 - [[QA-6 Whether worlds off the standard settings|Whether worlds off the standard settings (QA-6)]]
 - [[QA-31 The old prompt and the old learning path|The old prompt and the old learning path (QA-31)]]
+- [[QV-30 Whether the world format is frozen while arch restructures the engine|Whether the world format is frozen while arch restructures the engine (QV-30)]]
 - [[WA-7 The overhaul's build plan|The overhaul's build plan (WA-7)]]
 - [[OV-16 Cut the people stage to one build|Cut the people stage to one build (OV-16)]]
 - [[OV-28 Before the world format's design is changed again|Before the world format's design is changed again (OV-28)]]
