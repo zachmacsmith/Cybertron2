@@ -22,6 +22,5 @@ conversation (9 Dec: "please dig into it and actually restrucutre now ... Maybe 
 
 ## Mentioned by
 - [[QV-25 The world format|The world format (QV-25)]]
-- [[WV-8 The lean generator rebuild, built|The lean generator rebuild, built (WV-8)]]
 - [[Proposal the world format's schema, written before anything else…|Proposal: the world format's schema, written before anything else…]]
 - [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]

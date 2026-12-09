@@ -9,7 +9,7 @@ updated: "2026-12-09"
 
 *active · c2viz · touched 9 Dec (today)*
 
-> **Next:** Schema first ([[DV-17 Schema first|DV-17]]). proposals/world_schema.md §6 is the target shape ([[QV-25 The world format|QV-25]]), revised against neon's critique; waiting on Zach for [[QV-25 The world format|QV-25]] and [[QV-24 The world format schema, revised after review|QV-24]]. Then the sections agreed with arch (whose engine work is on claude/arch-overhaul, [[DA-18 The engine's restructure is built on one long-lived branch|DA-18]]) and 37.4; then c2viz builds §6.7 step 2 with no engine code.
+> **Next:** Schema first ([[DV-17 Schema first|DV-17]]). Fable reviewing proposals/world_schema.md again, §6 the target shape (output: 02zzzq_pipeline/world_schema/fable_review_2.md); then its claims checked in the code, the proposal revised, and shown to Zach before any code. Waiting on Zach for [[QV-25 The world format|QV-25]] and [[QV-24 The world format schema, revised after review|QV-24]].
 
 ## What it is
 The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): determinism, the built world as a directory with its creation record and attempts log, the validated statement, then forward stages
