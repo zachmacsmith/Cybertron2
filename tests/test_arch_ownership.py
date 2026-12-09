@@ -111,9 +111,13 @@ READS = {  # per record kind: places that reach it from outside its owner
 # raise it with no new import. The woods' count stays 6.
 # imports inside functions 399 -> 391, wild imports into the engine 146 -> 139 (9 Dec, DA-22): wild/layer.py imports farming's farm
 # once at the top, where eleven of its functions imported it (three splitting from a things import when farm moved to its folder).
-OTHER = {"largest import cycle": 38, "imports inside functions": 391, "wild imports into the engine": 139, "engine modules wild imports": 33, "wild slot kinds": 19,
+# wild imports out of its folder 139 -> 141, modules wild imports 33 -> 35 (9 Dec, DA-23): a feature's imports are counted out of
+# its folder, into the core and into other features (and the generator), where they counted imports into cybertron2.engine only;
+# so a feature inside engine/features/ does not count its own modules. The wild's two imports of the generator (landgen's vocab and
+# field) now count. The woods' stay 6 and 6. The core's reads of the packages leave out engine/features/.
+OTHER = {"largest import cycle": 38, "imports inside functions": 391, "wild imports out of its folder": 141, "modules wild imports": 35, "wild slot kinds": 19,
          "core reads of the packages": 46,
-         "woods imports into the engine": 6, "engine modules woods imports": 6, "woods slot kinds": 5}
+         "woods imports out of its folder": 6, "modules woods imports": 6, "woods slot kinds": 5}
 
 
 def test_writes_outside_each_owner_only_fall():
@@ -131,10 +135,10 @@ def test_reads_outside_each_owner_only_fall():
 def test_the_structure_measures_only_fall():
     s, m = M.package_imports("wild")
     got = {"largest import cycle": M.largest_cycle(), "imports inside functions": M.imports_inside_functions(),
-           "wild imports into the engine": s, "engine modules wild imports": m, "wild slot kinds": M.slot_kinds(),
+           "wild imports out of its folder": s, "modules wild imports": m, "wild slot kinds": M.slot_kinds(),
            "core reads of the packages": M.package_reads()}
     ws, wm = M.package_imports("woods")
-    got.update({"woods imports into the engine": ws, "engine modules woods imports": wm,
+    got.update({"woods imports out of its folder": ws, "modules woods imports": wm,
                 "woods slot kinds": M.slot_kinds("cybertron2.woods.package")})
     over = {k: (n, OTHER[k]) for k, n in got.items() if n > OTHER[k]}
     assert not over, f"rose (now, ceiling): {over}"

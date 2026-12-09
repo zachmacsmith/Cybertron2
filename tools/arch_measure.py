@@ -409,18 +409,20 @@ def imports_inside_functions() -> int:
 
 
 def package_imports(folder="wild") -> tuple:
-    """(import statements, engine modules named) from a package's folder into cybertron2.engine; a module is a file, so a
-    subpackage (engine/owners/, engine/herding/) counts as the modules named in it."""
+    """(import statements, modules named) from a feature's folder (relative to cybertron2/) out of it: into the core and into other
+    features (DA-23). A module is a file, so a subpackage (engine/owners/, a feature's folder) counts as the modules named in it."""
+    own = "cybertron2." + folder.strip("/").replace("/", ".")
+    out = lambda x: x.startswith("cybertron2.") and x != own and not x.startswith(own + ".")
     stmts, named = 0, set()
     for p, rel in _files():
-        if not rel.startswith(folder + "/"):
+        if not rel.startswith(folder.strip("/") + "/"):
             continue
-        for n, x, _ in _imports(ast.parse(p.read_text()), _module(rel)):
-            if x.startswith("cybertron2.engine.") and (ROOT / (x.replace(".", "/") + ".py")).exists():
+        tree = ast.parse(p.read_text())
+        for n, x, _ in _imports(tree, _module(rel)):
+            if out(x) and (ROOT / (x.replace(".", "/") + ".py")).exists():
                 named.add(x)                                                 # a module, at any depth (a subpackage is its modules)
-        stmts += sum(1 for n in ast.walk(ast.parse(p.read_text())) if isinstance(n, (ast.Import, ast.ImportFrom))
-                     and any(x.startswith("cybertron2.engine") for x in ([a.name for a in n.names] if isinstance(n, ast.Import)
-                                                                        else [n.module or ""])))
+        stmts += sum(1 for n in ast.walk(tree) if isinstance(n, (ast.Import, ast.ImportFrom))
+                     and any(out(x) for x in ([a.name for a in n.names] if isinstance(n, ast.Import) else [n.module or ""])))
     return stmts, len(named)
 
 
@@ -430,7 +432,7 @@ def package_reads() -> int:
     n = 0
     for p in sorted((ROOT / "cybertron2").rglob("*.py")):
         rel = str(p.relative_to(ROOT))
-        if rel.endswith("engine/packages.py") or not rel.startswith("cybertron2/engine/"):
+        if rel.endswith("engine/packages.py") or not rel.startswith("cybertron2/engine/") or rel.startswith("cybertron2/engine/features/"):
             continue
         tree = ast.parse(p.read_text())
         names = {a.asname or a.name for x in ast.walk(tree) if isinstance(x, ast.ImportFrom) and x.module == "cybertron2.engine"
@@ -458,7 +460,7 @@ def main():
     s, m = package_imports()
     print(f"largest import cycle: {largest_cycle()} modules")
     print(f"imports inside functions: {imports_inside_functions()}")
-    print(f"wild's imports into the engine: {s} statements, {m} modules")
+    print(f"wild's imports out of its folder: {s} statements, {m} modules")
     print(f"wild's slot kinds: {slot_kinds()}")
 
 
