@@ -143,7 +143,7 @@ OTHER = {"largest import cycle": 39, "imports inside functions": 391, "wild impo
 # and modules outside the engine importing it; the names they use; the outside modules importing any module of it but its public
 # interface (every importer, until it has one); reads of its records from outside the folder. Each only falls.
 FEATURES = {
-    "herding": {"core": 11, "features": 2, "outside": 0, "names": 48, "past interface": 0, "reads": 21},
+    "herding": {"core": 11, "features": 2, "outside": 0, "names": 42, "past interface": 0, "reads": 21},
     "farming": {"core": 14, "features": 4, "outside": 6, "names": 51, "past interface": 24, "reads": 0},   # herding's husbandry and signs (item 2)
     "building": {"core": 10, "features": 3, "outside": 3, "names": 68, "past interface": 16, "reads": 347},
     "wild": {"core": 1, "features": 0, "outside": 3, "names": 21, "past interface": 4, "reads": 0},
