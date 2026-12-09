@@ -235,7 +235,7 @@ What moved into `features/building/`:
 Rules:
 - **C:** `state.py` declares 16 record fields and a world file's entry types; they are checked at seeding, not yet at a raise.
 - **E.1 and E.3:** met.
-- **E.2:** not met. Two named queries (`name_of`, `store_of`) replaced 36 reads, and 283 remain. Other features keep 15 fields on
+- **E.2:** not met. Two named queries (`name_of`, `store_of`) replaced 36 reads, and 283 remain. Other features keep 17 fields on
   the record (LA-20).
 - **E.4:** met: a painted line on wattle fades with a lost level (QA-90).
 
