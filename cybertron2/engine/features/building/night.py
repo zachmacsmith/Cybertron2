@@ -22,24 +22,31 @@ def camps_fall(w, levelled) -> None:
 
 
 def breaks(w, rec, levelled) -> None:
-    """Breaks (H-5) by structure (D2-168); in levels, wear and damage by the weather (brief 4 §3); a painted line on wattle fades."""
+    """Breaks (H-5) by structure (D2-168); in levels, wear and damage by the weather (brief 4 §3); with each break of a wattle
+    building, one painted line on it fades (building_lines.md), in levels as without."""
     s, p = w.s, w.p
     for bid, b in s["buildings"].items():
         if levelled:
             if not b.get("unfinished") and BL.level(b) > 0 and wear(w, bid, b, p):
                 rec["breaks"].append(bid)
+                _paint_fades(w, bid, b)
             continue
         q = float(p["breaks"]["cold" if w.cold(b["node"]) else "p"]) * float(p["breaks"]["structure"].get(b["structure"], 1.0))
         if not b.get("unfinished") and b["condition"] > 0 and w.rng("break", w.d, bid).random() < q:
             BL.lost_condition(w, b["node"], bid)
             BL.broke(w, b["node"], bid, to=b["condition"])
             rec["breaks"].append(bid)
-            painted = [ln for ln in b.get("lines") or [] if ln.get("how") == "paint"]
-            if b["structure"] == "wattle" and painted:
-                gone = sorted(painted, key=lambda ln: (int(ln.get("day", -1)), int(ln["slot"])))[0]
-                BL.line_faded(w, b["node"], bid, gone)
-                BL.changed(w, b["node"], bid, f"the painted words {BL.spot_words(b, int(gone['slot']))} of {b['name']} have faded "
-                           "away with the damp", None)
+            _paint_fades(w, bid, b)
+
+
+def _paint_fades(w, bid, b) -> None:
+    """A break of a wattle building: its oldest painted line fades away with the damp (carved lines last)."""
+    painted = [ln for ln in b.get("lines") or [] if ln.get("how") == "paint"]
+    if b["structure"] == "wattle" and painted:
+        gone = sorted(painted, key=lambda ln: (int(ln.get("day", -1)), int(ln["slot"])))[0]
+        BL.line_faded(w, b["node"], bid, gone)
+        BL.changed(w, b["node"], bid, f"the painted words {BL.spot_words(b, int(gone['slot']))} of {b['name']} have faded "
+                   "away with the damp", None)
 
 
 def wear(w, bid, b, p) -> bool:
