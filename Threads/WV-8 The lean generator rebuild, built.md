@@ -62,6 +62,7 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - under it: [[QV-25 The world format|The world format (QV-25)]] (open)
 - under it: [[QV-26 Whether three versions are a standing rule, each recorded with every…|Whether three versions are a standing rule, each recorded with every… (QV-26)]] (closed)
 - under it: [[QV-27 Whether the world format groups each person|Whether the world format groups each person (QV-27)]] (open)
+- under it: [[QV-28 The 53 world files under cybertron2specs|The 53 world files under cybertron2/specs/ (QV-28)]] (open)
 - under it: [[WV-9 A sweep of about 100 generated worlds, looked over for gaps|A sweep of about 100 generated worlds, looked over for gaps (WV-9)]] (queued)
 - under it: [[WV-10 Design (no build)|Design (no build) (WV-10)]] (queued)
 - under it: [[WV-11 The ensemble tool|The ensemble tool (WV-11)]] (queued)
@@ -91,6 +92,7 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - [[QV-25 The world format|The world format (QV-25)]]
 - [[QV-26 Whether three versions are a standing rule, each recorded with every…|Whether three versions are a standing rule, each recorded with every… (QV-26)]]
 - [[QV-27 Whether the world format groups each person|Whether the world format groups each person (QV-27)]]
+- [[QV-28 The 53 world files under cybertron2specs|The 53 world files under cybertron2/specs/ (QV-28)]]
 - [[WV-7 The generator redesign's design package|The generator redesign's design package (WV-7)]]
 - [[WV-9 A sweep of about 100 generated worlds, looked over for gaps|A sweep of about 100 generated worlds, looked over for gaps (WV-9)]]
 - [[WV-10 Design (no build)|Design (no build) (WV-10)]]
@@ -108,5 +110,4 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - [[OV-17 Design the one capacity model to grow with the engine|Design the one capacity model to grow with the engine (OV-17)]]
 - [[OV-18 Write the stage layers as JSON, as planned, not YAML|Write the stage layers as JSON, as planned, not YAML (OV-18)]]
 - [[OV-19 Propose to 37.4 and arch|Propose to 37.4 and arch (OV-19)]]
-- [[OV-20 Evaluate the two people builds|Evaluate the two people builds (OV-20)]]
-- … and 12 more
+- … and 13 more

@@ -21,6 +21,7 @@ conversation (8 Dec: "8 Dec: 'It doesn't matter that much if the worlds are byte
 
 
 ## Mentioned by
+- [[QV-25 The world format|The world format (QV-25)]]
 - [[WV-7 The generator redesign's design package|The generator redesign's design package (WV-7)]]
 - [[WV-12 Design (no build)|Design (no build) (WV-12)]]
 - [[OV-15 Build richness with A4|Build richness with A4 (OV-15)]]
