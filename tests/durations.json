@@ -78,6 +78,9 @@
   "tests/test_cybertron2_wild_sets4c.py": 17.7,
   "tests/test_cybertron2_world_checks.py": 0.0,
   "tests/test_nutrition_runs_world.py": 21.9,
-  "tests/test_records.py": 0.0
+  "tests/test_records.py": 0.0,
+  "tests/test_run_invariants.py": 190.0,
+  "tests/test_privacy_adversarial.py": 5.0,
+  "tests/test_records_land.py": 10.0
  }
 }

@@ -19,6 +19,10 @@ protected (default 1): each subcommand prints Markdown for the run's summary.
                        refused, deaths), kinds that fell to none, the prompts and the reply schemas that changed. A change in
                        behaviour needs a `Behaviour-Change:` trailer saying why; a change in what agents read, an
                        `Instrument-Change:` trailer. Reports; --strict fails. Nothing is stored.
+  determinism          the same code under two PYTHONHASHSEED values: bot runs of the behaviour worlds and the generator's
+                       worlds must come out the same (WB-4). Fails on a difference. Nightly.
+  selfcheck            faults planted in a scratch copy of this commit (FAULTS), each of which the check beside it must fail
+                       on: proof the checks are alive (WB-4). Fails on a fault not caught or no longer plantable. Nightly.
   shard --index I --of N
                        the test files of shard I of N, balanced by the seconds measured per file (tests/durations.json), so
                        CI runs the whole suite on every change in N parallel jobs (default 4, revised: builder_review.md §5).
@@ -364,12 +368,12 @@ def play(args) -> int:
     return 0
 
 
-def play_in(tree: Path, name: str, days: int, out: Path) -> dict:
+def play_in(tree: Path, name: str, days: int, out: Path, hashseed=None) -> dict:
     """Play `name` with the code of `tree`; the tree's own copy of the world when it has one, else this tree's."""
     import os
     rel, bots = BEHAVIOUR[name]
     spec = tree / rel if (tree / rel).exists() else ROOT / rel
-    env = dict(os.environ, PYTHONPATH=str(tree))
+    env = dict(os.environ, PYTHONPATH=str(tree), **({"PYTHONHASHSEED": str(hashseed)} if hashseed is not None else {}))
     r = subprocess.run([sys.executable, str(ROOT / "tools/arch_checks.py"), "_play", str(spec), str(out), "--days", str(days),
                         "--bots", "runs" if bots == "runs" else "true"], cwd=tree, env=env, capture_output=True, text=True)
     if r.returncode or not (out / "summary.json").exists():
@@ -408,6 +412,12 @@ def first_diff(a: dict, b: dict, keys: list, label: str) -> list:
     return ["", f"{label}, the first of {len(keys)}:", "```diff"] + d[:40] + (["..."] if len(d) > 40 else []) + ["```"]
 
 
+def prompt_length(run: dict) -> float:
+    """The mean length of what one request sends (the turn's text, system prompts aside): what a model reads and is paid for."""
+    xs = [len(t) for k, t in run["prompts"].items() if not k.startswith("system ")]
+    return sum(xs) / len(xs) if xs else 0.0
+
+
 def trailer(cs, name) -> list:
     return [m.group(1).strip() for _, _, body in cs for m in re.finditer(rf"^{name}:\s*(.+)$", body, re.M)]
 
@@ -443,8 +453,11 @@ def behaviour(args) -> int:
             first = "(the steps run differ)"
         dp = sorted(k for k in set(b["prompts"]) | set(h["prompts"]) if b["prompts"].get(k) != h["prompts"].get(k))
         ds = sorted(k for k in set(b["schemas"]) | set(h["schemas"]) if b["schemas"].get(k) != h["schemas"].get(k))
+        lb, lh = prompt_length(b), prompt_length(h)
+        grew = f" ({(lh - lb) / lb:+.1%})" if lb and lh != lb else ""
         lines.append(f"### `{n}`: world {'unchanged' if first is None else 'differs from ' + first}; prompts changed: {len(dp)} "
-                     f"of {len(h['prompts'])}; reply schemas changed: {len(ds)} of {len(h['schemas'])}"
+                     f"of {len(h['prompts'])}; reply schemas changed: {len(ds)} of {len(h['schemas'])}; prompt length "
+                     f"{lh:,.0f} characters a request{grew}"
                      + (" (the base played this tree's copy of the world)" if b.get("borrowed") else ""))
         if first is not None:
             changed.append(n)
@@ -508,6 +521,143 @@ def behaviour(args) -> int:
     return 1 if (probs and args.strict) else 0
 
 
+
+# ---- determinism ---------------------------------------------------------------------------------------------------------
+GENERATED = ("cybertron2/specs/ladder/ladder_b00_gen.yaml",)   # worlds the generator builds, people included
+HASHSEEDS = (1, 31337)
+
+
+def determinism(args) -> int:
+    """The same code, run twice under two different PYTHONHASHSEED values (neon's proposal §4D; WB-4): bot runs of the behaviour
+    worlds and the generator's worlds must come out the same. A difference is an order taken from a set or a dict of hashed keys
+    (a tie broken by iteration order, say) and makes a run depend on the process that ran it."""
+    import concurrent.futures as CF
+    import os
+    tmp = Path(tempfile.mkdtemp(prefix="c2det-"))
+
+    def gen(spec, seed):
+        out = tmp / f"gen-{seed}-{Path(spec).stem}.yaml"
+        env = dict(os.environ, PYTHONHASHSEED=str(seed))
+        r = subprocess.run([sys.executable, "-m", "cybertron2.landgen", spec, "--out", str(out), "--people"], cwd=ROOT, env=env,
+                           capture_output=True, text=True)
+        if r.returncode:
+            return {"error": ((r.stderr or r.stdout).strip().splitlines() or ["no world"])[-1]}
+        text = out.read_text().split("\n", 2)[-1]                         # the first two lines name the file itself
+        return {"world": text, "cells": (out.with_suffix("").with_suffix(".cells.npz")).read_bytes()
+                if out.with_suffix("").with_suffix(".cells.npz").exists() else b""}
+
+    try:
+        jobs = [("run", n, s) for n in args.worlds for s in HASHSEEDS] + [("gen", g, s) for g in GENERATED for s in HASHSEEDS]
+        with CF.ThreadPoolExecutor(max_workers=args.jobs or os.cpu_count() or 2) as ex:
+            got = list(ex.map(lambda j: play_in(ROOT, j[1], args.days, tmp / f"{j[2]}-{j[1]}", hashseed=j[2]) if j[0] == "run"
+                              else gen(j[1], j[2]), jobs))
+        res = {(k, n, s): r for (k, n, s), r in zip(jobs, got, strict=True)}
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    a, b = HASHSEEDS
+    lines, bad = [f"## Determinism: the same code under PYTHONHASHSEED {a} and {b}", ""], []
+    for n in args.worlds:
+        x, y = res[("run", n, a)], res[("run", n, b)]
+        if "error" in x or "error" in y:
+            lines.append(f"- `{n}`: does not run ({x.get('error') or y.get('error')})")
+            bad.append(n)
+            continue
+        first = next((st for st in x["steps"] if x["steps"][st] != y["steps"].get(st)), None)
+        dp = sorted(k for k in set(x["prompts"]) | set(y["prompts"]) if x["prompts"].get(k) != y["prompts"].get(k))
+        ds = sorted(k for k in set(x["schemas"]) | set(y["schemas"]) if x["schemas"].get(k) != y["schemas"].get(k))
+        same = first is None and not dp and not ds and list(x["steps"]) == list(y["steps"])
+        lines.append(f"- `{n}` ({args.days} days with bots): " + ("the same" if same else
+                     f"DIFFERS: world from {first}; prompts {len(dp)}; reply schemas {len(ds)}"))
+        if not same:
+            bad.append(n)
+            lines += [f"  - `{p}`" for p in paths(x["final"], y["final"], limit=6)]
+            if dp:
+                lines += first_diff(x["prompts"], y["prompts"], dp, "Prompts")
+    for g in GENERATED:
+        x, y = res[("gen", g, a)], res[("gen", g, b)]
+        if "error" in x or "error" in y:
+            lines.append(f"- generator `{g}`: does not build ({x.get('error') or y.get('error')})")
+            bad.append(g)
+            continue
+        same = x == y
+        lines.append(f"- generator `{g}`: " + ("the same" if same else "DIFFERS"))
+        if not same:
+            bad.append(g)
+            import difflib
+            d = list(difflib.unified_diff(x["world"].splitlines(), y["world"].splitlines(), f"hashseed {a}", f"hashseed {b}",
+                                          lineterm="", n=2))
+            lines += ["```diff"] + d[:30] + ["```"]
+    lines += ["", f"**determinism: {'FAIL' if bad else 'ok'}**"]
+    print("\n".join(lines))
+    return 1 if bad else 0
+
+
+
+# ---- selfcheck -----------------------------------------------------------------------------------------------------------
+# Faults planted to prove the checks are alive (neon's proposal §4G; WB-4): each check named beside a fault must pass on a scratch
+# copy of this commit and fail once the fault is put in (a check that fails on the clean tree proves nothing). A plant whose text is no longer in the file fails too: the code moved, and the plant
+# must move with it, or the check would go unproven without anyone seeing.
+FAULTS = [
+    ("a prompt heading renamed", "cybertron2/engine/view.py", 'f"## Now\\n{cal', 'f"## Today\\n{cal',
+     ["tools/arch_checks.py", "behaviour", "--base", "HEAD", "--worlds", "eelmouth", "--days", "2", "--strict"]),
+    ("a tie broken by hash order", "cybertron2/landgen/write.py", '"position": max(sorted(set(fields["position"][rc].tolist())),',
+     '"position": max(set(fields["position"][rc].tolist()),', ["tools/arch_checks.py", "determinism", "--worlds"]),
+    ("the water relink on load dropped", "cybertron2/engine/run.py", "        WA.link(w)  ", "        pass  ",
+     ["-m", "pytest", "-q", "-p", "no:cacheprovider", "tests/test_run_invariants.py", "-k", "shares and eelmouth"]),
+    ("a GitHub token kind no longer caught", "cybertron2/infra/privacy.py", "gh[pousr]_", "gh[po]_",
+     ["-m", "pytest", "-q", "-p", "no:cacheprovider", "tests/test_privacy_adversarial.py"]),
+    ("a waiver added to a world, unannounced", "cybertron2/specs/valley_s5.yaml", "\ndays: 20\n", "\ndays: 20\nwarn_only: true\n",
+     ["tools/arch_checks.py", "guard", "--base", "HEAD~1", "--strict"]),
+]
+
+
+def selfcheck(args) -> int:
+    import os
+    tmp = Path(tempfile.mkdtemp(prefix="c2self-"))
+    wt = tmp / "tree"
+    lines, bad = ["## Self-check: faults planted, each check must fail", ""], []
+    try:
+        head = git("rev-parse", "HEAD").strip()
+        git("worktree", "add", "--detach", "--quiet", str(wt), head)
+        env = dict(os.environ, PYTHONPATH=str(wt), GIT_AUTHOR_NAME="selfcheck", GIT_AUTHOR_EMAIL="selfcheck@example.invalid",
+                   GIT_COMMITTER_NAME="selfcheck", GIT_COMMITTER_EMAIL="selfcheck@example.invalid")
+        for name, rel, old, new, cmd in FAULTS:
+            if args.only and not any(o in name for o in args.only):
+                continue
+            subprocess.run(["git", "checkout", "--quiet", "--detach", "--force", head], cwd=wt, capture_output=True)   # clean again
+            f = wt / rel
+            text = f.read_text()
+            if text.count(old) != 1:
+                lines.append(f"- {name}: NOT PLANTED: `{old[:50]}` is not in `{rel}` once (move the plant with the code)")
+                bad.append(name)
+                continue
+            results = []
+            for planted in (False, True):                        # first the clean tree, where the check must pass; then the fault
+                subprocess.run(["git", "checkout", "--quiet", "--detach", "--force", head], cwd=wt, capture_output=True)
+                if planted:
+                    f.write_text(text.replace(old, new))
+                if "guard" in cmd:                               # the guard reads commits: the change goes in as one, unannounced
+                    subprocess.run(["git", "commit", "--quiet", "--no-verify", "--allow-empty", "-am", "build W-0: a change"],
+                                   cwd=wt, env=env, capture_output=True)
+                results.append(subprocess.run([sys.executable, *cmd], cwd=wt, env=env, capture_output=True, text=True))
+            clean, faulty = results
+            if clean.returncode != 0:
+                tail = ((clean.stdout + clean.stderr).strip().splitlines() or [""])[-1][:120]
+                lines.append(f"- {name}: CHECK BROKEN: `{' '.join(cmd[:3])}` fails on the clean tree too ({tail})")
+                bad.append(name)
+                continue
+            caught = faulty.returncode != 0
+            lines.append(f"- {name} (`{rel}`): " + ("caught" if caught else f"NOT CAUGHT by `{' '.join(cmd[:3])}`"))
+            if not caught:
+                bad.append(name)
+    finally:
+        subprocess.run(["git", "worktree", "remove", "--force", str(wt)], cwd=ROOT, capture_output=True)
+        shutil.rmtree(tmp, ignore_errors=True)
+    lines += ["", f"**selfcheck: {'FAIL' if bad else 'ok'}** ({len(bad)} of the planted faults not caught)"]
+    print("\n".join(lines))
+    return 1 if bad else 0
+
+
 # ---- shard ---------------------------------------------------------------------------------------------------------------
 
 def shard(args) -> int:
@@ -545,6 +695,12 @@ def main() -> int:
     a.add_argument("--days", type=int, default=BEHAVIOUR_DAYS)
     a.add_argument("--worlds", nargs="*", default=list(BEHAVIOUR), choices=list(BEHAVIOUR))
     a.add_argument("--jobs", type=int, default=0, help="runs at once; default one a core")
+    a = sub.add_parser("determinism")
+    a.add_argument("--days", type=int, default=3)
+    a.add_argument("--worlds", nargs="*", default=list(BEHAVIOUR), choices=list(BEHAVIOUR))
+    a.add_argument("--jobs", type=int, default=0)
+    a = sub.add_parser("selfcheck")
+    a.add_argument("--only", nargs="*", help="only the faults whose names hold one of these words")
     a = sub.add_parser("_play")                                     # internal: run inside a tree by behaviour
     a.add_argument("spec")
     a.add_argument("out")
@@ -554,7 +710,7 @@ def main() -> int:
     a.add_argument("--index", type=int, required=True)
     a.add_argument("--of", type=int, required=True)
     args = ap.parse_args()
-    return {"load": load, "guard": guard, "compare": compare, "stranded": stranded, "behaviour": behaviour, "_play": play,
+    return {"load": load, "guard": guard, "compare": compare, "stranded": stranded, "behaviour": behaviour, "determinism": determinism, "selfcheck": selfcheck, "_play": play,
             "shard": shard}[args.cmd](args)
 
 
