@@ -193,7 +193,9 @@ READS = {  # per record kind: places that reach it from outside its owner
 # import) and from outside the engine 6 -> 7 (landgen/gates.py asks standing for the ripe days it read off the parcel); names
 # 42 -> 46: field, fertility, became_field and built_over, where the callers read or wrote the parcel's crop fields themselves.
 # farming's names 46 -> 45 (landing B): world's seeding asks seed_record, where it asked seed_soil and seed_field; farming reads
-# 0 (FEATURE_RECORDS farming: s["farming"], read by nothing outside its folder).
+# 0 (FEATURE_RECORDS farming: s["farming"], read by nothing outside its folder). Names 45 -> 41: world registers farming's
+# primitives as one table (PRIMITIVES, for p_reap, p_set_share, p_shares); herding's trample asks trampled, where it read the
+# holding's record (field, record) and wrote its crop (crop_now) itself.
 OTHER = {"largest import cycle": 41, "imports inside functions": 316, "wild imports out of its folder": 107, "modules wild imports": 34, "wild slot kinds": 19,
          "core reads of the packages": 48,
          "woods imports out of its folder": 7, "modules woods imports": 7, "woods slot kinds": 5}
@@ -204,7 +206,7 @@ OTHER = {"largest import cycle": 41, "imports inside functions": 316, "wild impo
 # interface (every importer, until it has one); reads of its records from outside the folder. Each only falls.
 FEATURES = {
     "herding": {"core": 10, "features": 4, "outside": 0, "names": 37, "past interface": 0, "reads": 16},
-    "farming": {"core": 14, "features": 7, "outside": 7, "names": 45, "past interface": 0, "reads": 0},   # herding's husbandry and signs (item 2); names 45 -> 46: the seed step out of world (seed_soil, seed_field for normalise_crop), seed_soil goes with the state move
+    "farming": {"core": 14, "features": 7, "outside": 7, "names": 41, "past interface": 0, "reads": 0},   # herding's husbandry and signs (item 2); names 45 -> 46: the seed step out of world (seed_soil, seed_field for normalise_crop), seed_soil goes with the state move
     "building": {"core": 10, "features": 3, "outside": 3, "names": 68, "past interface": 16, "reads": 347},
     "wild": {"core": 1, "features": 0, "outside": 3, "names": 21, "past interface": 0, "reads": 0},
     "woods": {"core": 0, "features": 0, "outside": 2, "names": 4, "past interface": 2, "reads": 0},
