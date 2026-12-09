@@ -27,7 +27,7 @@ def model_run(tmp_path_factory):
         return raw, json.loads(raw), "", {"input_tokens": 3, "session": SECRET}
     llm._api = api
     gate = RUN.start_gate                     # conftest's gate stub is per test; this run is made once for the module, before it
-    RUN.start_gate = lambda spec, ungated=False: {"line": "gate: not checked (tests)", "verdict": "not checked", "ungated": False,
+    RUN.start_gate = lambda spec, ungated=False, checks=None: {"line": "gate: not checked (tests)", "verdict": "not checked", "ungated": False,
                                                 "refuse": [], "waived": []}
     try:
         RUN.run(SPEC, out, backend="api", days=3)

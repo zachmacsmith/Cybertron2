@@ -29,5 +29,5 @@ def _no_start_gate(request, monkeypatch):
     if request.node.get_closest_marker("gate") or request.module.__name__.endswith("test_cybertron2_start_gate"):
         return
     from cybertron2.engine import run as RUN
-    monkeypatch.setattr(RUN, "start_gate", lambda spec, ungated=False: {
+    monkeypatch.setattr(RUN, "start_gate", lambda spec, ungated=False, checks=None: {
         "line": "gate: not checked (tests)", "verdict": "not checked", "ungated": False, "refuse": [], "waived": []})
