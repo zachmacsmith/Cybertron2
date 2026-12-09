@@ -183,7 +183,11 @@ READS = {  # per record kind: places that reach it from outside its owner
 # farming's signs into farming (9 Dec, DA-24 item 3): the largest cycle 40 -> 41 (farming/signs.py, moved from signs.py, in the
 # same cycle, as herding's signs); imports inside functions 315 -> 316 (farming's interface loads its signs on first use).
 # Farming's names 46 -> 42: the core asks sign_view, crop_context and field_signs where it read the holdings and the crop itself.
-OTHER = {"largest import cycle": 41, "imports inside functions": 316, "wild imports out of its folder": 106, "modules wild imports": 34, "wild slot kinds": 19,
+# farming's fields through one accessor (9 Dec, DA-24 item 3, landing A of the state move): the wild 106 -> 107 (wild/foraging.py
+# asks farming's interface for a parcel's fertility, which it read off the parcel); farming reached from features 6 -> 7 (the same
+# import) and from outside the engine 6 -> 7 (landgen/gates.py asks standing for the ripe days it read off the parcel); names
+# 42 -> 46: field, fertility, became_field and built_over, where the callers read or wrote the parcel's crop fields themselves.
+OTHER = {"largest import cycle": 41, "imports inside functions": 316, "wild imports out of its folder": 107, "modules wild imports": 34, "wild slot kinds": 19,
          "core reads of the packages": 48,
          "woods imports out of its folder": 7, "modules woods imports": 7, "woods slot kinds": 5}
 
@@ -193,7 +197,7 @@ OTHER = {"largest import cycle": 41, "imports inside functions": 316, "wild impo
 # interface (every importer, until it has one); reads of its records from outside the folder. Each only falls.
 FEATURES = {
     "herding": {"core": 10, "features": 4, "outside": 0, "names": 37, "past interface": 0, "reads": 16},
-    "farming": {"core": 14, "features": 6, "outside": 6, "names": 42, "past interface": 0, "reads": 0},   # herding's husbandry and signs (item 2); names 45 -> 46: the seed step out of world (seed_soil, seed_field for normalise_crop), seed_soil goes with the state move
+    "farming": {"core": 14, "features": 7, "outside": 7, "names": 46, "past interface": 0, "reads": 0},   # herding's husbandry and signs (item 2); names 45 -> 46: the seed step out of world (seed_soil, seed_field for normalise_crop), seed_soil goes with the state move
     "building": {"core": 10, "features": 3, "outside": 3, "names": 68, "past interface": 16, "reads": 347},
     "wild": {"core": 1, "features": 0, "outside": 3, "names": 21, "past interface": 0, "reads": 0},
     "woods": {"core": 0, "features": 0, "outside": 2, "names": 4, "past interface": 2, "reads": 0},
