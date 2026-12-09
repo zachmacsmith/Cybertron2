@@ -80,3 +80,53 @@ measure's known blind spot).
   - the largest cycle stays 44: those edges existed inside functions; breaking it needs the owners, not moves.
 - Behaviour check identical on all six worlds (state, prompts, reply schemas, act tours); suite 988 passed.
 - Default taken: none.
+
+### Milestone 3 (WA-15): the herds' owner and its report, closed 9 Dec
+
+**The owner.** `cybertron2/engine/owners/herds.py`, a leaf module: it imports only `tags`, so it sits outside the import cycle
+and any module may import it. Every write to `s["herds"]` goes through it. Acts call an operation through `here.do(op, ...)`
+(acts do not reach the world behind `Here`); the night, the roads and the wild call it with the world.
+
+**Named operations (31), each a thing that happens to a herd:**
+
+| group | operations |
+|---|---|
+| load (defaults declared once: `DEFAULTS`, `ROLES`) | `seed`, `tags_at_start` |
+| coming to be | `p_new_herd`, `p_split_herd` (the store's primitives), `apart`, `break_off`, `tag_new` |
+| beasts come and go | `lose(n)`, `calve`, `part`, `merge`, `gone`, `recount` |
+| body | `hunger`, `gestate`, `lactate`, `sicken`, `ate` |
+| work on it | `watch`, `tend`, `milk`, `driven` |
+| where it is | `move`, `settle`, `along`, `strayed`, `onto_road`, `off_road`, `in_with` |
+| led as a pack beast (D2-136) | `pack`, `led`, `unled`, `on_road_again` |
+
+Queries: `head`, `herd_words`, `ROLE_OF`, `ROLE_WORD`.
+
+**Counts before and after** (`tools/arch_measure.py`):
+
+| measure | before | after | cause |
+|---|---|---|---|
+| herd writes outside the owner | 42 | **0** (banned: the ceiling is 0) | |
+| herd reads outside the owner | 85 | 109 | herds.py was the owner before; its 29 reads now count (QA-63) |
+| wild's imports into the engine | 137 statements, 27 modules | 138, 28 | its herd deaths call the owner (QA-62) |
+| largest import cycle | 44 | 44 | the owner is a leaf (QA-61) |
+| imports inside functions | 424 | 424 | |
+
+Where the 109 reads are: herds.py 29, farm 18, perceive 11, signs 11, wild/layer 10, roads 9, here 6, verbs 3, the rest 1 or 2.
+
+**Duplicated jobs made one (LR-1), each its own behaviour-change commit:**
+- `lose(n)` replaces `lose(dry=)` and `die_off`. A dead cow's milk now goes with her everywhere: predation, sickness and road
+  deaths left it behind (4 cows in milk, one killed: 3 cows, 4 in milk), and slaughter capped one cow too low (3 cows, 2 in milk),
+  an old bug. Now 3 and 3 (2e4ad4502).
+- `merge` replaces `round_up`: strays rounded up on the road now bring their milk back (before: the herd 4 cows, 2 in milk, the
+  empty group 2 in milk; after: 4 and 4) (9d524717e).
+- Both: the behaviour check's six worlds unchanged, none meets the case in six days; shown on a constructed herd.
+
+**Tests** go through the operations (a71b7363a): eighteen writes in seven files; three tests that gave the cattle oxen after
+load now load a world written with them. Kept: statistical tests that restore a herd to the same start before each sample.
+
+**Defaults taken:** QA-61 (a leaf module per record, acts through `here.do`), QA-62 (the wild's ceiling +1, with its cause),
+QA-63 (the reads ceiling +24, with its cause).
+
+**Next:** milestone 4, the body and goods (containers) owners, unifying their duplicated jobs: drawing a need from ordered stores
+(the night's eating, acting's consume, verbs' top-up, house fires, smoke, fodder, a pack ox's hay, an open fire), carry capacity,
+ration weights.
