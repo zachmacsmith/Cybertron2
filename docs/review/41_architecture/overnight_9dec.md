@@ -306,3 +306,67 @@ seeding, so a package's data and state keys are the next seam (LA-14).
 
 **Next:** milestone 8 (WA-20), the woods made a package a world can run without (LA-14): its rows through the rows slot, its
 state key taken by `place.stocks` and refused by name when it is off; then the core events design (LA-13).
+
+## Milestone 8 (WA-20): the woods a world can run without (LA-14)
+
+**What moved, each step its own commit:**
+- **The woods' rows** (the `wood`, `young` and `dead` stocks; felling, gathering firewood, cutting young growth) are in
+  `cybertron2/woods/rows.py`, joined through the `rows` slot.
+  - Appended at the end of their tables they changed behaviour in 5 of the 6 check worlds. The tables' order is load-bearing: the
+    scripted bots take the first ten candidates (`knowledge.doable`), and the crafts in the prompt follow the table.
+  - So a rows entry may now add its rows right after a named row, `("after", row)`, checked at load and at the join. The woods'
+    rows sit where they were, and every public name in `data.py` is identical.
+- **A parcel's stock that no package takes is refused by name:** "parcel X: no stock 'wood' (its package is not installed)". It
+  was a KeyError before, or a silent drop for an older world's `wood: {S, K, r}`.
+- **Felling's brash** (the branches left as dead wood) is the woods' `work.extra`, not `verbs._y_fixed`'s.
+- **The woods' stocks as work meets them** (none there, too little left to take, no standing timber) are the woods' `work.ready`,
+  not `knowledge.ready`'s.
+- **Fields on the rows now carry what the core used to name:**
+  - what working a stock leaves one remembering is the resource row's `remembered` (was `perceive.LAND_DRAWS`, a core table naming
+    timber and dead wood);
+  - a draw open to anyone is its technique's `open` (was `verbs` naming dead wood).
+- **The bots gather firewood by the best technique that gives it,** tagged fuel (`bots_livelihood._fuel_way`). Before, they named
+  `cut` and `firewood`, and would have raised a KeyError with the woods off as soon as a household ran short of fuel.
+- **Clearing ground has its own rows module** (`rows/clearing.py`). `rows/woods.py` holds FORESTS only.
+- **What a node keeps for good** (`engine/capacity.py`, with the woods' firewood flow) is a design-time model, read only by the
+  generator. It moved to `cybertron2/capacity/keeps.py`.
+
+**The test:** the unplug probe names the package it removes. With the woods off and any import of it refused:
+- `barleyfield_s1` and combe with its woods taken out each run two days;
+- combe as it is is refused at its wood.
+
+**What stays in the core:**
+
+| what | where | waits on |
+|---|---|---|
+| the woods' signs | 25 mentions in `signs.WILD` | stable sign names (LA-15): a sign's id is its row's place in its table |
+| the FORESTS table | `engine/rows/woods.py`, re-exported by `data.py`; read by founders' seeded lines (16 mentions), the clocks' paths and the package itself | founders frozen (OA-14) |
+| `cut withies` falling back to young growth | core row | tolerates the woods off |
+| content naming woods techniques | the livelihoods' work lists, the children's standing work, the scripted bots' defaults | nothing: a name refused when the package is off |
+
+**Counts:**
+- The woods' slot kinds 3 -> 5: `rows`, and the work hook's `extra` and `ready` points.
+- The core's reads of the packages stay 46.
+- Mentions of the woods' names and table in the engine fall:
+  - `data.py` 24 -> 11 (what is left is the firewood good and other features' rows);
+  - `verbs.py` 8 -> 4 (none the woods');
+  - `knowledge.py` 5 -> 0;
+  - `capacity.py` 5 -> gone from the engine.
+
+**Checks:**
+- **The row move:** proved by a dump of every public table, identical in order and content, then the behaviour check.
+- **Each later step:**
+  - the behaviour check, locally until 16:30, after that by CI;
+  - from Zach's word that afternoon ("you should be using CI so that the tests run while you move onto the next thing"), CI compares
+    each push with the one before it and gives each push its own run (OA-17).
+- **The full suite:** 1002 passed and 16 skipped, at the refusal step.
+
+**What it says:** the woods' code moved in milestone 7 with no new slot kind. Its data and its words needed three small general
+things:
+- rows placed in a table;
+- a stock's remembered word on its row;
+- a draw's openness on its technique.
+
+Each replaced a core table or branch that named the woods.
+
+The two things a hook cannot reach yet are signs, whose ids are positional, and founders, which is frozen. Both are recorded.
