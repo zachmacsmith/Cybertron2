@@ -22,5 +22,4 @@ Wave 1.2 (PR 92) put the day's eight steps on the scheduler; the night is still 
 
 
 ## Mentioned by
-- [[WA-11 Building wave 1 of the overhaul's build plan|Building wave 1 of the overhaul's build plan (WA-11)]]
 - *and 1 index or audit notes*

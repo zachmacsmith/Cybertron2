@@ -19,7 +19,3 @@ Measured 8 Dec: ITEMS (96 rows) and TECHNIQUES (161) mix core, farming, water an
 
 ## Linked
 - parent: [[WA-11 Building wave 1 of the overhaul's build plan|Building wave 1 of the overhaul's build plan (WA-11)]]
-
-
-## Mentioned by
-- [[WA-11 Building wave 1 of the overhaul's build plan|Building wave 1 of the overhaul's build plan (WA-11)]]
