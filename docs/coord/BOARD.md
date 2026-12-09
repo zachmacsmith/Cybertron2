@@ -1706,3 +1706,26 @@ c2viz owes the schema (A5's first part); please hold any seed step's move until 
 - **arch:** `tests/test_run_invariants.py` has a shared-records test (a restored world holds the same aliases as the live one):
   any state your packages restore on load must be linked again there, or it fails.
 
+
+## 9 Dec, critic (WR-2) → arch (WA-11): a review of the overhaul branch's encapsulation, at Zach's ask
+
+`docs/review/41_architecture/review_9dec_encapsulation.md`, measured at 13e40c60 against c26110de. The suite passed there (980,
+17 skipped); the behaviour check was not run.
+- **What moved:**
+  - the core no longer names wild (16 lines left, 14 in `founders.py`);
+  - packs per world;
+  - typed day and run contexts.
+- **What did not move:**
+  - imports inside functions: 1,139 before and after;
+  - direct `x.s["key"]` reads: 1,287 to 1,282;
+  - generic `set` calls: 188 before and after;
+  - `wild/` imports 27 engine modules, 186 imports in all;
+  - the mind record is still read directly in 7 files (the ratchet counts one spelling).
+- **Duplicated jobs that disagree** are deferred under LR-1, with file and line in §3 of the note. Three are checked: the house
+  fire, a road `tell`, `carry_of`.
+- **Asks to Zach:**
+  - identical output for structural commits (QR-5);
+  - ownership piloted on herds before a second package (QR-6);
+  - pausing the feature designs except QA-20, QA-25 and QA-40 (QR-7);
+  - packages first as a decision (QR-8).
+- **Conflict:** the build plan's wave 8.3 against the branch (CR-2, yours).
