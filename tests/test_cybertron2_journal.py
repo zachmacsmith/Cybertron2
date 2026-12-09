@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from cybertron2.engine import day as DY, journal as JN, run as R
+from cybertron2.engine import day as DY, journal as JN, run as RUN
 
 SPEC = "cybertron2/specs/valley_s5.yaml"
 STEPS = DY.STEPS                                                             # the journal's steps, from the day (DA-16)
@@ -13,7 +13,7 @@ STEPS = DY.STEPS                                                             # t
 @pytest.fixture(scope="module")
 def bot_run(tmp_path_factory):
     out = tmp_path_factory.mktemp("journal_bots")
-    R.run(SPEC, out, days=3, bots=True)
+    RUN.run(SPEC, out, days=3, bots=True)
     return out
 
 
@@ -61,7 +61,7 @@ def test_a_models_request_records_what_it_was_given(tmp_path, monkeypatch):
         raw = json.dumps({"why": "test", "actions": []})
         return raw, json.loads(raw), "", {"input_tokens": 1}
     monkeypatch.setattr(llm, "_api", api)
-    R.run(SPEC, tmp_path, backend="api", days=1)
+    RUN.run(SPEC, tmp_path, backend="api", days=1)
     db = tmp_path / "run.db"
     rows = JN.read(db, "SELECT key, conversation, idx, system_sha, schema_sha, message_sha, responder FROM requests WHERE kind = 'decision'")
     assert rows and len(JN.read(db, "SELECT key FROM requests")) == len(seen)   # the morning's decisions and the evening's calls
@@ -83,16 +83,16 @@ def test_a_day_with_half_its_calls_failed_is_abandoned_and_played_again_on_resum
         raw = json.dumps({"why": "steady", "actions": [{"do": "gather", "what": "forage"}]})
         return raw, json.loads(raw), "", {}
     monkeypatch.setattr(llm, "_api", api)
-    R.run(SPEC, tmp_path / "full", backend="api", days=3)
+    RUN.run(SPEC, tmp_path / "full", backend="api", days=3)
     limited["on"] = True
-    R.run(SPEC, tmp_path / "cut", backend="api", days=3)
+    RUN.run(SPEC, tmp_path / "cut", backend="api", days=3)
     stop = (tmp_path / "cut" / "STOPPED.md").read_text()
     assert "Day 2 of 3 was abandoned" in stop and "session limit" in stop and not (tmp_path / "cut" / "state.json").exists()
     db = tmp_path / "cut" / "run.db"
     assert JN.read(db, "SELECT COUNT(*) FROM abandoned")[0][0] > 0
     assert not JN.read(db, "SELECT step FROM steps WHERE step LIKE 'd1.%' AND status = 'committed'")
     limited["on"] = False                                                  # the limit has reset
-    R.run(None, tmp_path / "cut", backend="api", mode="resume")
+    RUN.run(None, tmp_path / "cut", backend="api", mode="resume")
     assert not (tmp_path / "cut" / "STOPPED.md").exists() and "Day 2" in (tmp_path / "cut" / "stop_history.md").read_text()
     _same_end(tmp_path / "full", tmp_path / "cut")
 
@@ -104,7 +104,7 @@ def _same_end(a, b):
 
 
 def test_a_run_killed_mid_step_resumes_to_the_same_end(tmp_path, monkeypatch):
-    R.run(SPEC, tmp_path / "full", days=5, bots=True)
+    RUN.run(SPEC, tmp_path / "full", days=5, bots=True)
     real, hit = DY.N.begin, []
 
     def crash(w):
@@ -114,9 +114,9 @@ def test_a_run_killed_mid_step_resumes_to_the_same_end(tmp_path, monkeypatch):
         return real(w)
     monkeypatch.setattr(DY.N, "begin", crash)
     with pytest.raises(KeyboardInterrupt):
-        R.run(SPEC, tmp_path / "killed", days=5, bots=True)
+        RUN.run(SPEC, tmp_path / "killed", days=5, bots=True)
     assert JN.read(tmp_path / "killed" / "run.db", "SELECT step FROM steps WHERE status = 'open'") == [("d2.night",)]
-    R.run(None, tmp_path / "killed", mode="resume")
+    RUN.run(None, tmp_path / "killed", mode="resume")
     _same_end(tmp_path / "full", tmp_path / "killed")
     steps = JN.read(tmp_path / "killed" / "run.db", "SELECT step, attempt, status FROM steps WHERE step = 'd2.night' ORDER BY attempt")
     assert steps == [("d2.night", 1, "aborted"), ("d2.night", 2, "committed")]
@@ -131,18 +131,18 @@ def test_paused_and_resumed_a_models_answers_are_never_asked_twice(tmp_path, mon
         raw = json.dumps({"why": "steady", "actions": [{"do": "gather", "what": "forage"}]})
         return raw, json.loads(raw), "", {"input_tokens": 1}
     monkeypatch.setattr(llm, "_api", api)
-    R.run(SPEC, tmp_path / "full", backend="api", days=2)
+    RUN.run(SPEC, tmp_path / "full", backend="api", days=2)
     whole = len(asked)
     asked.clear()
-    R.run(SPEC, tmp_path / "paused", backend="api", days=2, until="d1.decide")
-    R.run(None, tmp_path / "paused", backend="api", mode="resume")
+    RUN.run(SPEC, tmp_path / "paused", backend="api", days=2, until="d1.decide")
+    RUN.run(None, tmp_path / "paused", backend="api", mode="resume")
     assert len(asked) == whole
     _same_end(tmp_path / "full", tmp_path / "paused")
 
 
 def test_replay_checks_every_committed_step(tmp_path):
-    R.run(SPEC, tmp_path, days=3, bots=True)
-    rep = R.run(None, tmp_path, mode="replay")
+    RUN.run(SPEC, tmp_path, days=3, bots=True)
+    rep = RUN.run(None, tmp_path, mode="replay")
     assert rep["mismatches"] == [] and rep["checked"] == len(JN.read(tmp_path / "run.db", "SELECT step FROM steps"))
-    rep = R.run(None, tmp_path, mode="replay", until="d1.work")
+    rep = RUN.run(None, tmp_path, mode="replay", until="d1.work")
     assert rep["at"] == "d1.work"

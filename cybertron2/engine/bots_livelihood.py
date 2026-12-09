@@ -60,8 +60,8 @@ FOODS = tuple(sorted(i for i in EDIBLE))
 
 def _load() -> None:
     """The installed packages' policies, registered when their modules are read (`bot_policies`)."""
-    from cybertron2.engine import packages as PK
-    PK.calls("bot_policies")
+    from cybertron2.engine import packages as PKG
+    PKG.calls("bot_policies")
 
 
 def policy(name, **knobs):
@@ -268,6 +268,6 @@ def _gather_wood(day, p, units) -> None:
 def _common_b(day, p) -> None:
     """Units left: what the installed packages do with them (`bot_spare`: the wild package's wild food near home, or the woods);
     else rest, which costs no food."""
-    from cybertron2.engine import packages as PK
-    for f in PK.calls("bot_spare"):
+    from cybertron2.engine import packages as PKG
+    for f in PKG.calls("bot_spare"):
         f(day, p)

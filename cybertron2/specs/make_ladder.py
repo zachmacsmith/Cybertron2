@@ -21,7 +21,7 @@ import yaml
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.abspath(os.path.join(HERE, "..", "..")))
 
-from cybertron2.landgen import economy as EC, write as W  # noqa: E402
+from cybertron2.landgen import economy as ECO, write as W  # noqa: E402
 
 OUT = os.path.join(HERE, "ladder")
 SHORT = "Minehead"
@@ -71,7 +71,7 @@ def make(rung: float, food_share: float | None, keep_oxen: bool = False):
     if not keep_oxen:
         no_oxen(world)
     with contextlib.redirect_stdout(io.StringIO()):
-        c = EC.check({**world, "days": s["days"]})
+        c = ECO.check({**world, "days": s["days"]})
     b = (c["carrying burden"]["detail"] or {}).get(SHORT, {}).get("share_on_the_road", 0.0)
     return s, world, report, (b, c)
 
@@ -127,7 +127,7 @@ def main():
             {m: sum(1 for a in world["agents"].values() if a.get("model") == m) for m in {a.get("model") for a in world["agents"].values()}}.items(),
             key=lambda kv: str(kv[0])), "food_share": s["generate"]["places"][SHORT].get("food_share"),
             "capacity": {k: v["share"] for k, v in cap.items()},
-            "warnings": [k for k, v in c.items() if not v["ok"]], "refused": EC.refused(c)}))
+            "warnings": [k for k, v in c.items() if not v["ok"]], "refused": ECO.refused(c)}))
     # the transport arm (Zach, 2 Nov): the top rung's land, with the copper village keeping its oxen. The same food short, carried
     # by pack ox: if it holds where the rung on foot fails, transport is the lever; if both fail, it is coordination
     rung, share, base_tag = top
@@ -150,7 +150,7 @@ def main():
         f.write(f"# Generated from {tag}_gen.yaml (python cybertron2/specs/make_ladder.py): do not edit by hand.\n")
         yaml.safe_dump(world, f, sort_keys=False, width=140)
     rows.append((tag, rung, got[0], {"oxen in the copper village": oxen, "harness to": head, "food_share": share,
-                                     "warnings": [k for k, v in got[1].items() if not v["ok"]], "refused": EC.refused(got[1])}))
+                                     "warnings": [k for k, v in got[1].items() if not v["ok"]], "refused": ECO.refused(got[1])}))
     for r in rows:
         print(r)
     return rows

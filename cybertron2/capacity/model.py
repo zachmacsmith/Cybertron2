@@ -19,7 +19,7 @@ from dataclasses import dataclass, field
 
 from cybertron2.engine import farm as FM, life as LF
 from cybertron2.engine.data import CROPS, PHYSICS
-from cybertron2.capacity import food as FD, levels as LV, sources as SO
+from cybertron2.capacity import food as FD, levels as LVL, sources as SO
 
 YEARS = 5
 
@@ -28,8 +28,8 @@ YEARS = 5
 @dataclass
 class Ctx:
     w: object
-    level: LV.Level
-    reach: LV.Reach
+    level: LVL.Level
+    reach: LVL.Reach
     year: int
     season_len: int
     as_field: set = field(default_factory=set)
@@ -43,15 +43,15 @@ class Ctx:
     def cal(self, node) -> list:
         """[(season, cold)] a year day at a place (cal.table; D4-111)."""
         if node not in self._cals:
-            from cybertron2.capacity import cal as CL
-            self._cals[node] = CL.table(self.w, node)
+            from cybertron2.capacity import cal as CAL
+            self._cals[node] = CAL.table(self.w, node)
         return self._cals[node]
 
     def cold_mix(self) -> list:
         """The share of the people in scope whose night is cold, a year day (cal.cold_shares): for what is kept across places."""
         if None not in self._cals:
-            from cybertron2.capacity import cal as CL
-            self._cals[None] = CL.cold_shares(self.w, self.nodes)
+            from cybertron2.capacity import cal as CAL
+            self._cals[None] = CAL.cold_shares(self.w, self.nodes)
         return self._cals[None]
 
 
@@ -65,11 +65,11 @@ def world_of(spec_or_world):
 
 
 def context(w, level, as_field=(), nodes=None) -> Ctx:
-    r = LV.reach(w)
-    lv = (LV.LEVELS[level] if isinstance(level, str) else level).within(r)
-    from cybertron2.capacity import cal as CL
+    r = LVL.reach(w)
+    lv = (LVL.LEVELS[level] if isinstance(level, str) else level).within(r)
+    from cybertron2.capacity import cal as CAL
     return Ctx(w=w, level=lv, reach=r, year=w.year_days(), season_len=w.season_len, as_field=set(as_field),
-               window=CL.growing_window(w), nodes=nodes)
+               window=CAL.growing_window(w), nodes=nodes)
 
 
 def flows(ctx, nodes=None) -> list:
@@ -113,8 +113,8 @@ def _rate(ctx, form, store, d, node=None) -> float:
     if node:
         season, cold = ctx.cal(node)[d % ctx.year]
         return FD.rate(form, store, season, cold)
-    from cybertron2.capacity import cal as CL
-    season = CL.seasons(ctx.w)[d % ctx.year]
+    from cybertron2.capacity import cal as CAL
+    season = CAL.seasons(ctx.w)[d % ctx.year]
     k = ctx.cold_mix()[d % ctx.year]
     return k * FD.rate(form, store, season, True) + (1 - k) * FD.rate(form, store, season, False)
 
@@ -199,11 +199,11 @@ def start_rate(ctx, d):
 
 def _day_rate(w, form, store, day, node, nodes) -> float:
     """A form's loss on a day of the run kept at a place, or across the places in scope by who is where (node None)."""
-    from cybertron2.capacity import cal as CL
+    from cybertron2.capacity import cal as CAL
     season = w.calendar(day)["season"]
     if node:
         return FD.rate(form, store, season, w.cold(node, day))
-    k = CL.cold_share(w, day, nodes)
+    k = CAL.cold_share(w, day, nodes)
     return k * FD.rate(form, store, season, True) + (1 - k) * FD.rate(form, store, season, False)
 
 
@@ -229,9 +229,9 @@ def allocate(ls, budget) -> list:
 def mix(w, names=None) -> dict:
     """Food and work of the world's own people a head: {eats: a day, units: a year, n}. Units by the engine's calendar (PHYSICS
     units by season, youth and elder caps; children and infants none). With nobody, an adult's."""
-    from cybertron2.capacity import cal as CL
+    from cybertron2.capacity import cal as CAL
     names = [n for n in (names if names is not None else w.living())]
-    seasons = CL.seasons(w)
+    seasons = CAL.seasons(w)
     def units(stage):
         if stage in ("infant", "child"):
             return 0.0
@@ -449,7 +449,7 @@ def homes_by_node(w) -> dict:
     return out
 
 
-def analyse(spec_or_world, levels=LV.ORDER, horizon=None) -> dict:
+def analyse(spec_or_world, levels=LVL.ORDER, horizon=None) -> dict:
     """The capacity report: by level, for each node and the region (all nodes pooled, no carrying cost)."""
     from cybertron2.capacity import fuel as FU
     w = world_of(spec_or_world)
@@ -496,5 +496,5 @@ def analyse(spec_or_world, levels=LV.ORDER, horizon=None) -> dict:
             rec["horizon"] = {lvl: run_horizon(w, lvl, horizon, ns) for lvl in ("standing", "worked")}
         out["nodes"][nid] = rec
     for lvl in levels:
-        out["levels"][lvl] = LV.LEVELS[lvl].words
+        out["levels"][lvl] = LVL.LEVELS[lvl].words
     return out

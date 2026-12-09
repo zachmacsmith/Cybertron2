@@ -165,9 +165,9 @@ def response(key, res=None) -> float:
 def _packages() -> None:
     """The packages' renewal rules (the `renewal` slot: name, ref), regrown by night._grow as the core's nightly rules."""
     global NIGHTLY
-    from cybertron2.engine import packages as PK
-    for name, ref in PK.slot("renewal"):
-        RULES[name] = PK.ref(ref)
+    from cybertron2.engine import packages as PKG
+    for name, ref in PKG.slot("renewal"):
+        RULES[name] = PKG.ref(ref)
         NIGHTLY = NIGHTLY + (name,)
 
 

@@ -285,17 +285,17 @@ cybertron2.engine fetch <run>` downloads and rebuilds it as a local run that can
         return root
     if not os.environ.get("HF_TOKEN"):
         raise SystemExit("HF_TOKEN is not set: a token with write access to the dataset is needed to upload")
-    from cybertron2.infra import publish as P
+    from cybertron2.infra import publish as PUB
     from huggingface_hub import HfApi
-    HfApi().upload_folder(repo_id=repo or P.default_repo(), repo_type="dataset", folder_path=str(staging),
+    HfApi().upload_folder(repo_id=repo or PUB.default_repo(), repo_type="dataset", folder_path=str(staging),
                           allow_patterns=[f"{FOLDER}/**"], commit_message=f"runs ({', '.join(Path(r).name for r in runs)})")
     return root
 
 
 def fetch(run_id, out, revision=None, repo=None) -> Path:
     """A published run, downloaded at a pinned revision of the dataset and imported."""
-    from cybertron2.infra import publish as P
+    from cybertron2.infra import publish as PUB
     from huggingface_hub import snapshot_download
-    local = snapshot_download(repo_id=repo or P.default_repo(), repo_type="dataset", revision=revision,
+    local = snapshot_download(repo_id=repo or PUB.default_repo(), repo_type="dataset", revision=revision,
                               allow_patterns=[f"{FOLDER}/{run_id}/journal/*", f"{FOLDER}/{run_id}/manifest.json", f"{FOLDER}/{run_id}/run.json"])
     return import_(Path(local) / FOLDER / run_id, out)

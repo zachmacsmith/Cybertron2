@@ -14,7 +14,7 @@ from cybertron2.engine import farm as FM, night as N
 from cybertron2.wild import layer as WL
 from cybertron2.engine.world import World
 from cybertron2.landgen import write as W
-from cybertron2.wild import ecology as EC, kinds as WK
+from cybertron2.wild import ecology as WEC, kinds as WK
 
 
 @pytest.fixture(scope="module")
@@ -51,7 +51,7 @@ def _held_pack(monkeypatch, w, kind, where, heads):
     i = m.ids.index(where)
     pop = [0.0] * m.n
     pop[i] = heads / float(m.km2[i])
-    step = EC.step
+    step = WEC.step
 
     def held(m_, st, *a, **k):
         eff = step(m_, st, *a, **k)
@@ -59,7 +59,7 @@ def _held_pack(monkeypatch, w, kind, where, heads):
         st["cond"][kind] = [0.0] * m_.n
         st.setdefault("yearling", {})[kind] = [0.0] * m_.n
         return eff
-    monkeypatch.setattr(EC, "step", held)
+    monkeypatch.setattr(WEC, "step", held)
 
 
 def _areas(w):
@@ -135,14 +135,14 @@ def _scenario(monkeypatch):
     ri = next(i for i, a in enumerate(m.ids) if land["areas"][a]["kind"] == "ring" and land["areas"][a]["node"] == "s1")
     held = {kind: (heads / m.km2[ri], cond) for kind, heads, cond in (("wild boar", 12.0, 0.2), ("wolf", 8.0, 0.0), ("fox", 4.0, 0.5),
                                                                       ("red deer", 15.0, 0.3))}
-    step = EC.step
+    step = WEC.step
 
     def hold(m_, st_, *a, **k):
         eff = step(m_, st_, *a, **k)
         for kind, (d, c) in held.items():
             st_["pop"][kind][ri], st_["cond"][kind][ri] = d, c
         return eff
-    monkeypatch.setattr(EC, "step", hold)
+    monkeypatch.setattr(WEC, "step", hold)
     for kind, (d, c) in held.items():
         st["pop"][kind][ri], st["cond"][kind][ri] = d, c
     for pid, par in sorted(w.s["parcels"].items()):
@@ -203,14 +203,14 @@ def test_a_ranging_group_counts_its_grown_beasts_and_the_years_young_die_first(g
     heads = lambda s: float((np.asarray(s["pop"][kind]) * np.asarray(m.km2)).sum())
     k0 = Y * 3                                                                      # a spring's first day: the births
     grown0 = heads(st)
-    EC.step(m, st, k0, WL.weather(w, nodes, k0), WL.draws(w, k0, "t"))
+    WEC.step(m, st, k0, WL.weather(w, nodes, k0), WL.draws(w, k0, "t"))
     born = float((np.asarray(st["yearling"][kind]) * np.asarray(m.km2)).sum())
     assert born > 0.2 * grown0 and heads(st) > grown0 + 0.5 * born
     assert abs(float(WL._adults(m, st, kind).sum()) - (heads(st) - born)) < 1e-6 * max(1.0, heads(st))
     assert float(WL._adults(m, st, kind).sum()) <= grown0 + 1e-6                     # the young left out of the group's count
     at_births = float(WL._adults(m, st, kind).sum())
     for d in range(1, 6):                                                           # the cull falls on the young first
-        EC.step(m, st, k0 + d, WL.weather(w, nodes, k0 + d), WL.draws(w, k0 + d, "t"))
+        WEC.step(m, st, k0 + d, WL.weather(w, nodes, k0 + d), WL.draws(w, k0 + d, "t"))
     young = float((np.asarray(st["yearling"][kind]) * np.asarray(m.km2)).sum())
     grown = float(WL._adults(m, st, kind).sum())
     assert young < born and grown >= 0.9 * at_births                                 # the grown hold while the young die
@@ -219,7 +219,7 @@ def test_a_ranging_group_counts_its_grown_beasts_and_the_years_young_die_first(g
     assert abs(float(WL._adults(m, st, kind).sum()) - grown - 5.0) < 1e-6
     k1 = k0 + Y                                                                     # the next births: last year's young are grown
     before = heads(st)
-    EC.step(m, st, k1, WL.weather(w, nodes, k1), WL.draws(w, k1, "t"))
+    WEC.step(m, st, k1, WL.weather(w, nodes, k1), WL.draws(w, k1, "t"))
     assert float(WL._adults(m, st, kind).sum()) <= before + 1e-6 and float(WL._adults(m, st, kind).sum()) > 0.8 * before
 
 
@@ -236,14 +236,14 @@ def test_a_ranging_kinds_young_stay_at_home_and_disperse_grown_at_the_years_turn
     st.setdefault("yearling", {})[kind] = [0.0] * m.n
     st["yearling"][kind][i] = 0.5 * float(st["pop"][kind][i])
     last = 0.5 * float(st["pop"][kind][i]) * float(km2[i])
-    EC.step(m, st, k0, WL.weather(w, nodes, k0), WL.draws(w, k0, "t"))             # the year's turn: the births
+    WEC.step(m, st, k0, WL.weather(w, nodes, k0), WL.draws(w, k0, "t"))             # the year's turn: the births
     gone = np.asarray(st["young"][kind], float)                                     # heads setting out, from last year's young
     share = float(WK.DRIFT["young"])
     assert 0.7 * share * last <= float(gone.sum()) <= share * last + 1e-6 and float(gone[i]) == pytest.approx(float(gone.sum()))
     y1 = np.asarray(st["yearling"][kind], float)                                    # this year's young, where they were born
     assert float((y1 * km2).sum()) > 0
     for d in range(1, 8):                                                           # the season: the grown move, the young do not
-        EC.step(m, st, k0 + d, WL.weather(w, nodes, k0 + d), WL.draws(w, k0 + d, "t"))
+        WEC.step(m, st, k0 + d, WL.weather(w, nodes, k0 + d), WL.draws(w, k0 + d, "t"))
         y = np.asarray(st["yearling"][kind], float)
         assert np.all(y <= y1 + 1e-9) and not np.any((y > 1e-9) & (y1 <= 1e-12))   # never more, never anywhere new
         y1 = y

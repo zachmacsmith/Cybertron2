@@ -275,11 +275,11 @@ def with_rain(world: dict, cells: dict, spec: dict) -> dict:
     """The cells do not keep the generator's rain (mm a year); it is remade exactly from the seed by the land's own build."""
     if "rain" in cells:
         return cells
-    from cybertron2.landgen import field as F, macro as M, physical as P
+    from cybertron2.landgen import field as F, macro as MAC, physical as P
     from cybertron2.landgen.write import _conf
     conf = _conf(spec["generate"])
     g = F.grid(int(spec["generate"]["seed"]), conf["size_km"], conf["km"])
-    mf = M.compose(g, M.primitives(conf))
+    mf = MAC.compose(g, MAC.primitives(conf))
     h = P.elevation(g, conf, mf)
     sea = P._sea(g, h, conf["sea_level"], mf)
     h = np.where((h < conf["sea_level"]) & ~sea, conf["sea_level"] + 0.5, h)
@@ -291,7 +291,7 @@ def with_rain(world: dict, cells: dict, spec: dict) -> dict:
 # ---------------------------------------------------------------------- making
 def make_one(world_id: str, seed: int, force: bool = False) -> dict:
     """Generate one world at one seed (no people); write it under worlds/ and its summary under summary/. Returns its index row."""
-    from cybertron2.landgen import settle as ST, write as W
+    from cybertron2.landgen import settle as LST, write as W
     world = BY_ID[world_id]
     os.makedirs(WORLDS_DIR, exist_ok=True)
     os.makedirs(SUMMARY_DIR, exist_ok=True)
@@ -303,7 +303,7 @@ def make_one(world_id: str, seed: int, force: bool = False) -> dict:
         try:
             with contextlib.redirect_stdout(io.StringIO()):
                 w_, cells, report = W.generate(copy.deepcopy(spec), None)
-        except ST.Refused as e:
+        except LST.Refused as e:
             return {**row, "ok": False, "refused": f"refused: {e}", "seconds": round(time.time() - t0, 1)}
         except Exception as e:  # noqa: BLE001 (a crash is a collapse finding, reported)
             return {**row, "ok": False, "refused": f"crashed: {type(e).__name__}: {e}", "trace": traceback.format_exc()[-1500:],

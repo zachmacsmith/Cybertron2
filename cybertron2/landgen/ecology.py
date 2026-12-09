@@ -17,7 +17,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from cybertron2.landgen import field as F, vocab as V
+from cybertron2.landgen import field as F, vocab as VOC
 
 # name: (cover, words for descriptions, colour on the picture)
 ECOSYSTEMS = {
@@ -88,7 +88,7 @@ def natural(L) -> None:
     fen_edge = (L._sys["fen"] > 0.3) & ~fe & (wet >= 0.55) & (tn != "water")
     eco[fen_edge] = "alder carr"
     co = tn == "coast"
-    eco[co] = np.where((L.tex[co] == V.SAND) | (L.c[co] < 0.4), "dune grassland", "grassland")
+    eco[co] = np.where((L.tex[co] == VOC.SAND) | (L.c[co] < 0.4), "dune grassland", "grassland")
     sy = L.system if L.system is not None else np.full(L.g.shape, "river country", dtype=object)
     sea0 = float(L.conf["sea_level"])
     # a landscape system sets its own palette (temperate_landscapes.md §2)
@@ -122,7 +122,7 @@ def natural_forest(terrain: str) -> str:
 
 def wood_target(conf) -> float:
     s = conf.get("settled", "settled")
-    return float(s) if isinstance(s, (int, float)) else V.WOOD_SHARE[s]
+    return float(s) if isinstance(s, (int, float)) else VOC.WOOD_SHARE[s]
 
 
 def settled(L, sites: list) -> None:
@@ -135,7 +135,7 @@ def settled(L, sites: list) -> None:
     wood = np.isin(L.eco, FORESTS) & land & ~wild
     target = wood_target(conf)
     word = conf.get("settled", "settled")
-    near_w = V.NEAR_WEIGHT.get(word, 0.8) if isinstance(word, str) else (2.5 if target >= 0.5 else 0.8 if target >= 0.25 else 0.3)
+    near_w = VOC.NEAR_WEIGHT.get(word, 0.8) if isinstance(word, str) else (2.5 if target >= 0.5 else 0.8 if target >= 0.25 else 0.3)
     g = L.g
     if sites:
         src = np.zeros(g.shape, dtype=bool)

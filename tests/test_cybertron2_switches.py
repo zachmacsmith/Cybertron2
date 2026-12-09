@@ -15,7 +15,7 @@ import yaml
 
 from cybertron2.engine import day as DY
 
-from cybertron2.engine import knowledge as KN, night as N, packs as PK, run as R, signs as SG, verbs as V
+from cybertron2.engine import knowledge as KN, night as N, packs as PK, run as RUN, signs as SG, verbs as V
 from cybertron2.wild import layer as WL
 from cybertron2.engine.data import CROPS, TECHNIQUES
 from cybertron2.engine.here import Here, Mind
@@ -250,7 +250,7 @@ def _digest(path, tmp):
     w = World(yaml.safe_load(open(path)))
     load = json.dumps(w.s, sort_keys=True, default=str)
     with contextlib.redirect_stdout(io.StringIO()):
-        R.run(path, tmp, days=3, bots=True)
+        RUN.run(path, tmp, days=3, bots=True)
     con = sqlite3.connect(str(tmp / "run.db"))
     steps = [(s, json.loads(zlib.decompress(z))["world"]) for s, z in con.execute("SELECT step, z FROM checkpoints ORDER BY rowid")]
     con.close()

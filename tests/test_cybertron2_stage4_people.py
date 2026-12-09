@@ -6,9 +6,9 @@ import copy
 
 import pytest
 
-from cybertron2.engine import core as CORE, founders as FD, learning as LR, livelihoods as LV, perceive as PC, prompt as PR
+from cybertron2.engine import core as CORE, founders as FDR, learning as LR, livelihoods as LV, perceive as PC, prompt as PR
 from cybertron2.engine import day as DY
-from cybertron2.engine import shapes as SH, verbs as V, view as VW
+from cybertron2.engine import shapes as SH, verbs as V, view as VI
 from cybertron2.engine.data import WATER_WORKS
 from cybertron2.engine.here import Here, Mind, Refused
 from cybertron2.engine.world import World, load_spec
@@ -53,7 +53,7 @@ def test_the_core_prompt_is_the_system_prompt(eel):
     assert "How life goes:" in sp and "How life works here" not in sp and "Today you could" not in sp
     assert "What you can do. Name the craft or the act" in sp and "By trade" not in sp
     assert "You live by fishing, and you are best at the weir and its nets, and you keep the weir on the Isel." in sp
-    turn = VW.turn(Here(eel, "Peter"), Mind(eel, "Peter"), opening=True)
+    turn = VI.turn(Here(eel, "Peter"), Mind(eel, "Peter"), opening=True)
     assert turn.endswith(CORE.CLOSING)
     s = PR.schema_for(Here(eel, "Peter"), Mind(eel, "Peter"))
     assert "enum" not in s["properties"]["actions"]["items"]["properties"]["do"] and "look_up" in s["properties"]   # back (W-109)
@@ -252,8 +252,8 @@ def test_the_fill_places_bands_keepers_gear_and_the_cast_by_d2_270_and_d2_330():
 def test_every_founders_lines_fit_twenty_and_forty_words_and_state_their_figures():
     for n, a in EEL["agents"].items():
         k = a.get("kept") or []
-        assert len(k) <= FD.CAP_LINES, n
-        assert all(len(x["text"].split()) <= FD.LINE_WORDS for x in k), n
+        assert len(k) <= FDR.CAP_LINES, n
+        assert all(len(x["text"].split()) <= FDR.LINE_WORDS for x in k), n
     peter = [x["text"] for x in EEL["agents"]["Peter"]["kept"]]
     assert any(f"holds no more than about {WATER_WORKS['trap']['hold']:g} kilos" in t for t in peter)
     hh1 = next(t for t in peter if t.startswith("Our store at Marsh House"))
@@ -273,7 +273,7 @@ def test_the_cap_drops_in_order_and_keeps_the_protected_lines():
     lines = {f"NB-x{i}": "a neighbour line" for i in range(5)}
     lines.update({k: "a line" for k in ("BS1", "BS2", "BS3", "BS4", "BS5", "BS6", "BS7", "BS8", "BS9", "PE1", "PE2", "HH1", "HH3",
                                          "HH5", "HH6", "HH7", "HH8", "HH9", "FI12", "HL")})
-    ids, steps, over = FD.cap(w, "Peter", lines)
+    ids, steps, over = FDR.cap(w, "Peter", lines)
     assert len(ids) <= 20 and not over
     assert {"PE1", "HL", "FI12", "HH1", "HH3", "HH7", "HH9"} <= set(ids)
     assert steps[0] == "neighbours beyond one"
@@ -309,9 +309,9 @@ def test_heads_and_parents_hold_the_passing_on_line_and_bs8_is_the_craft_half_al
         k = [x["text"] for x in EEL["agents"][n]["kept"]]
         line = next((t for t in k if t.startswith("Our children know only what we tell them.")), None)
         assert line and "the Isel" in line and line.endswith("What I never pass on dies with me."), n
-        assert len(line.split()) <= FD.LINE_WORDS and len(k) <= FD.CAP_LINES
+        assert len(line.split()) <= FDR.LINE_WORDS and len(k) <= FDR.CAP_LINES
     assert not any("Our children know only" in x["text"] for x in EEL["agents"]["Nigel"]["kept"])       # a youth, no child
     nigel = [x["text"] for x in EEL["agents"]["Nigel"]["kept"]]
     bs8 = next(t for t in nigel if t.startswith("What I know of a craft"))
     assert bs8.endswith("many tries alone.") and "dies with me" not in bs8
-    assert FD.DROP[-1][0] == "BS8, when HH10 is held"
+    assert FDR.DROP[-1][0] == "BS8, when HH10 is held"

@@ -14,7 +14,7 @@ import numpy as np
 
 from cybertron2.engine import capacity as CAP, forests as FO
 from cybertron2.engine.data import PHYSICS
-from cybertron2.landgen import field as F, keyed, physical as P, vocab as V
+from cybertron2.landgen import field as F, keyed, physical as P, vocab as VOC
 from cybertron2.landgen.physical import Land
 
 FORBIDDEN = {"water", "rock", "fen", "moor", "saltmarsh"}
@@ -75,14 +75,14 @@ def site_score(L: Land) -> np.ndarray:
     _, wd = P._spread(g, water, np.ones(g.shape), 3, how="near")
     near_water = np.isfinite(wd)
     tn = np.array(P.TERRAIN_NAMES, dtype=object)[L.terrain]
-    field_ok = np.isin(tn, list(V.FIELD_OK))
+    field_ok = np.isin(tn, list(VOC.FIELD_OK))
     fertile = F.box_mean(np.where(field_ok, L.fert, 0.0), 7)
     _, xd = P._spread(g, (L.river >= 1) & (L.river <= 2), np.ones(g.shape), 3, how="near")
     fuel = F.box_mean((L.cover == "forest").astype(float), 15)
     kinds = sum((F.box_mean((L.terrain == i).astype(float), 10) > 0.05).astype(int) for i in range(len(P.TERRAIN_NAMES) - 1))
     score = (2.0 * near_water + 1.0 * (L.slope < 4) + 3.0 * fertile + 0.8 * np.isfinite(xd) + 1.5 * np.minimum(fuel * 4, 1)
              + 1.0 * (L.f >= 2) + 0.3 * np.minimum(kinds, 4))
-    bad = np.isin(tn, list(FORBIDDEN)) | ~np.isin(tn, list(V.BUILT_OK)) | L.sea | L.lake | (L.river >= 2)
+    bad = np.isin(tn, list(FORBIDDEN)) | ~np.isin(tn, list(VOC.BUILT_OK)) | L.sea | L.lake | (L.river >= 2)
     margin = int(2.0 / g.km)
     bad[:margin, :] = bad[-margin:, :] = bad[:, :margin] = bad[:, -margin:] = True
     return np.where(bad, -np.inf, score)
@@ -133,8 +133,8 @@ def _pin_mask(L: Land, pin: dict, name: str) -> np.ndarray:
         _, d = P._spread(g, src, np.ones(g.shape), int(lim), how="near")   # (_spread's steps can chain several cells, so the
         ok &= d <= lim                                                     # distance itself is the test: it was 4 km, and no mine)
     soil = pin.get("soil")                                                 # the vocabulary (stage 1 §11c)
-    if soil in V.WORDS["soil"]:
-        lo, hi = V.WORDS["soil"][soil]
+    if soil in VOC.WORDS["soil"]:
+        lo, hi = VOC.WORDS["soil"][soil]
         fert = F.box_mean(L.fert, 5)
         ok &= (fert >= lo - 0.15) if soil == "rich" else (fert <= hi + 0.05)
     land_ = ~(L.sea | L.lake)
@@ -149,7 +149,7 @@ def _pin_mask(L: Land, pin: dict, name: str) -> np.ndarray:
                 ok &= (rel <= -5) if word == "sheltered" else ((rel >= 5) & (L.h >= np.percentile(L.h[land_], 60)))
     for h in pin.get("has") or []:
         if h == "ford":
-            _, d = P._spread(g, (L.river >= 1) & (L.river <= V.FORD_MAX), np.ones(g.shape), 4, how="near")
+            _, d = P._spread(g, (L.river >= 1) & (L.river <= VOC.FORD_MAX), np.ones(g.shape), 4, how="near")
             ok &= np.isfinite(d)
         elif h == "mill site":
             _, d = P._spread(g, (L.river >= 2) & (L.slope >= 0.6), np.ones(g.shape), 6, how="near")
@@ -249,7 +249,7 @@ def _cost_from(L: Land, site, radius_km: float) -> dict:
                 continue
             if L.sea[rr, cc] or L.lake[rr, cc] or L.river[rr, cc] >= 3:
                 continue
-            pace = V.PACE_KMH.get(L.cover[rr, cc], 2.5)
+            pace = VOC.PACE_KMH.get(L.cover[rr, cc], 2.5)
             nt = t + d * g.km / pace * (1 + L.slope[rr, cc] / 10.0)
             if nt < best.get((rr, cc), math.inf):
                 best[(rr, cc)] = nt
@@ -298,7 +298,7 @@ def allocate(L: Land, conf: dict, base: dict, s: Settlement, claimed: np.ndarray
         return len(got)
 
     hh = s.households
-    take("built", max(2, math.ceil(1.5 * hh)), lambda rc: tn(rc) in V.BUILT_OK)   # a household's house and byre take about 18 of a
+    take("built", max(2, math.ceil(1.5 * hh)), lambda rc: tn(rc) in VOC.BUILT_OK)   # a household's house and byre take about 18 of a
                                                                                  # cell's 24 spaces: about half the ground left to build
                                                                                  # on (Zach, 10 Nov; it was a cell for three households)
     for res in s.pin.get("resources") or []:                                # a pinned seam or quarry first, as it cannot move: the nearest such ground
@@ -319,12 +319,12 @@ def allocate(L: Land, conf: dict, base: dict, s: Settlement, claimed: np.ndarray
     exact = s.pin.get("food_share") is not None                         # a pinned share is met as near as a plot allows, not rounded up
     plots = max(2, (round if exact else math.ceil)((keep_food * year - wild_food) / (CAP.PLOT["grain"] - CAP.PLOT["seed"])))
     s.facts["plots_wanted"] = plots
-    s.facts["fields"] = take("field", plots, lambda rc: tn(rc) in V.FIELD_OK, key=lambda rc: cost[rc] - 2.0 * L.fert[rc])
-    take("meadow", max(1, hh // 2), lambda rc: tn(rc) in V.MEADOW_OK or L.wet[rc] > 0.75)
+    s.facts["fields"] = take("field", plots, lambda rc: tn(rc) in VOC.FIELD_OK, key=lambda rc: cost[rc] - 2.0 * L.fert[rc])
+    take("meadow", max(1, hh // 2), lambda rc: tn(rc) in VOC.MEADOW_OK or L.wet[rc] > 0.75)
     take("pasture", hh + 1, lambda rc: tn(rc) not in ("rock",))
     s.facts["wood_wanted"] = units
-    s.facts["woods"] = take("wood", units, lambda rc: L.cover[rc] == "forest" or tn(rc) in V.WOOD_OK)
-    s.facts["waste"] = take("waste", waste_units, lambda rc: tn(rc) in V.WASTE_COVER or L.cover[rc] in ("heath", "moor", "fen"))
+    s.facts["woods"] = take("wood", units, lambda rc: L.cover[rc] == "forest" or tn(rc) in VOC.WOOD_OK)
+    s.facts["waste"] = take("waste", waste_units, lambda rc: tn(rc) in VOC.WASTE_COVER or L.cover[rc] in ("heath", "moor", "fen"))
     near_water = [rc for rc in order[:400] if (L.river[rc] >= 2 or L.lake[rc]) and not claimed[rc]]
     on = s.pin.get("on")
     own = {"big river": (L.river >= 3) & ~L.lake, "lake": lakes(L, s.pin), "sea": L.sea}.get(on)   # the sea too: a settled village
@@ -374,14 +374,14 @@ def allocate_vacant(L: Land, conf: dict, s: Settlement, claimed: np.ndarray) -> 
         s.facts[f"mine_{res}"] = take("mine", 2, want)
         if not s.facts[f"mine_{res}"]:
             raise Refused(f"{s.key}: its {res} is beyond the land it can work ({conf['field_km']} km)")
-    take("clearing", 1, lambda rc: tn(rc) in V.BUILT_OK)                    # a small clearing to build on first (one cell: a homestead's
+    take("clearing", 1, lambda rc: tn(rc) in VOC.BUILT_OK)                    # a small clearing to build on first (one cell: a homestead's
                                                                            # ground; clearing a whole pasture for building is days of work)
     mix = s.pin.get("mix") or VACANT_MIX.get(s.pin.get("land", "open"), VACANT_MIX["open"])
     total = int(s.pin.get("cells") or VACANT_CELLS * s.households)
-    is_wood = lambda rc: L.cover[rc] == "forest" or tn(rc) in V.WOOD_OK
+    is_wood = lambda rc: L.cover[rc] == "forest" or tn(rc) in VOC.WOOD_OK
     for use, ok in (("rock", lambda rc: tn(rc) in ("hills", "rock", "chalk down")),
                     ("wildwood", is_wood),
-                    ("waste", lambda rc: tn(rc) in V.WASTE_COVER or L.cover[rc] in ("heath", "moor", "fen", "saltmarsh")),
+                    ("waste", lambda rc: tn(rc) in VOC.WASTE_COVER or L.cover[rc] in ("heath", "moor", "fen", "saltmarsh")),
                     ("open", lambda rc: tn(rc) not in ("rock",))):
         key = {"wildwood": "wood"}.get(use, use)
         n = int(round(total * float(mix.get(key, 0.0))))
@@ -392,7 +392,7 @@ def allocate_vacant(L: Land, conf: dict, s: Settlement, claimed: np.ndarray) -> 
             take("open", n - got, lambda rc: tn(rc) not in ("rock",))
     for rc in list(out):                                                   # open ground: meadow where wet, else pasture
         if out[rc] == "open":
-            out[rc] = "meadow" if (tn(rc) in V.MEADOW_OK or L.wet[rc] > 0.75) else "pasture"
+            out[rc] = "meadow" if (tn(rc) in VOC.MEADOW_OK or L.wet[rc] > 0.75) else "pasture"
     fishy = bool(s.pin.get("fish"))                                          # a place with fish: a stream or a mere will do (pin `fish`)
     near_water = [rc for rc in order[:400] if (L.river[rc] >= (1 if fishy else 2) or L.lake[rc] or (L.sea[rc] and s.pin.get("on") == "sea")
                                                or (fishy and L.wet[rc] > 0.9)) and not claimed[rc]]
@@ -504,7 +504,7 @@ def parcels(L: Land, conf: dict, s: Settlement, land: dict) -> list:
         p.height = 0 if (use == "water" or f < 2 or wet > 0.8) else (3 if h > L.h[sr, sc] + 60 else (2 if sl > 5 else 1))
         ts = [P.TERRAIN_NAMES[int(L.terrain[r, c])] for r, c in cs]
         p.terrain = max(dict.fromkeys(ts), key=ts.count)
-        texs = [V.TEXTURE[int(L.tex[r, c])] for r, c in cs]
+        texs = [VOC.TEXTURE[int(L.tex[r, c])] for r, c in cs]
         p.soil = max(dict.fromkeys(texs), key=texs.count)
         p.fertility = round(float(L.fert[rr, cc].mean()), 2)
         ecos = [L.eco[r, c] for r, c in cs] if L.eco is not None else []
@@ -512,7 +512,7 @@ def parcels(L: Land, conf: dict, s: Settlement, land: dict) -> list:
         from cybertron2.landgen import ecology as EC
         waste = EC.ECOSYSTEMS.get(p.eco, ("scrub",))[0]                    # the waste as its ground has become (heath, moor, fen ...)
         if waste in ("forest", "field", "built", "water", "meadow"):          # grassland waste is the common's rough grazing
-            waste = V.WASTE_COVER.get(p.terrain, "scrub")
+            waste = VOC.WASTE_COVER.get(p.terrain, "scrub")
         p.cover = {"built": "built", "field": "field", "meadow": "meadow", "pasture": "pasture", "wood": "forest", "water": "water",
                    "waste": waste, "mine": "rock", "wildwood": "forest", "clearing": "meadow"}[use]
         if use == "wildwood":                                              # a vacant place's wood: wild, as deep as the land's
@@ -575,7 +575,7 @@ def settle(L: Land, conf: dict, base: dict, places: dict) -> list:
         hh = int(pin.get("room") or 2) if vacant else int(pin.get("households") or rg.randint(lo, hi))
         clo, chi = conf["capacity"]
         food = heat = rg.uniform(clo, chi)
-        land_word = V.WORDS["land"].get(pin.get("land", ""))
+        land_word = VOC.WORDS["land"].get(pin.get("land", ""))
         if land_word:
             food = heat = rg.uniform(*land_word)
         for x in (pin.get("short_of") or []):

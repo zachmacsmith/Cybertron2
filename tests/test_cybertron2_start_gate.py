@@ -7,7 +7,7 @@ import pytest
 
 from cybertron2.engine import day as DY
 
-from cybertron2.engine import run as R
+from cybertron2.engine import run as RUN
 from cybertron2.engine.world import load_spec
 from cybertron2.landgen import gate_check as GC
 
@@ -39,7 +39,7 @@ def test_waiver_needs_a_reason():
 def test_a_refused_world_is_refused_at_the_start():
     s = _spec()
     with pytest.raises(SystemExit, match="gate check refuses"):
-        _quiet(R.start_gate, s)
+        _quiet(RUN.start_gate, s)
 
 
 def test_waived_checks_are_listed_not_silent():
@@ -48,38 +48,38 @@ def test_waived_checks_are_listed_not_silent():
     checks = sorted({x["check"] for x in rep["refuse"]})
     assert checks, "the old world is expected to be refused by some check"
     s["gate"] = {"waive": {c: "a world from before the wave (test)" for c in checks}}
-    g, out = _quiet(R.start_gate, s)
+    g, out = _quiet(RUN.start_gate, s)
     assert g["verdict"] == "pass" and not g["ungated"]
     assert {x["check"] for x in g["waived"]} == set(checks)
     assert out.startswith("gate: pass;") and "waived (a world from before the wave (test))" in out
 
 
 def test_ungated_runs_and_says_so():
-    g, out = _quiet(R.start_gate, _spec(), ungated=True)
+    g, out = _quiet(RUN.start_gate, _spec(), ungated=True)
     assert g["ungated"] and g["refuse"]
     assert out.startswith("WARNING: gate: UNGATED:")
 
 
 def test_no_model_calls_no_check():
-    g, out = _quiet(R.start_gate, _spec(model="bot"))
+    g, out = _quiet(RUN.start_gate, _spec(model="bot"))
     assert g["verdict"] == "not checked" and out.startswith("gate: not checked")
 
 
 def test_run_refuses_before_writing(tmp_path, monkeypatch):
-    monkeypatch.setattr(R, "load_spec", lambda p: _spec())
+    monkeypatch.setattr(RUN, "load_spec", lambda p: _spec())
     with pytest.raises(SystemExit):
-        _quiet(R.run, SPEC, tmp_path / "out", days=1)
+        _quiet(RUN.run, SPEC, tmp_path / "out", days=1)
     assert not (tmp_path / "out").exists()
 
 
 def test_gear_wanted_in_hand_is_a_shut_gate_unless_it_can_be_had():
-    from cybertron2.landgen import gates as G
-    assert not G.situational("Refused: gather: You have no wicker traps in hand.")
-    assert G.situational("Refused: gather: You have no wicker traps in hand (wicker traps are made: make making wicker traps)")
-    assert G.situational("Refused: work: mending the pan takes 1 copper in hand")
+    from cybertron2.landgen import gates as GAT
+    assert not GAT.situational("Refused: gather: You have no wicker traps in hand.")
+    assert GAT.situational("Refused: gather: You have no wicker traps in hand (wicker traps are made: make making wicker traps)")
+    assert GAT.situational("Refused: work: mending the pan takes 1 copper in hand")
     res = {"gates": {"a": {"trap in water": {"result": "Refused: gather: You have no wicker traps in hand."},
                            "angle": {"result": "You took 1.2 fish at the Mere."}}}, "roads": []}
-    assert G.summary(res)["shut everywhere"] == ["trap in water"]
+    assert GAT.summary(res)["shut everywhere"] == ["trap in water"]
 
 
 def test_the_run_record_names_the_engine_tag():
@@ -92,7 +92,7 @@ def test_m7_reads_the_weirs_withies_from_the_data():
     import copy as _c
     from cybertron2.engine.data import WATER_WORKS
     from cybertron2.engine.world import World
-    from cybertron2.landgen import gates as G
+    from cybertron2.landgen import gates as GAT
     with contextlib.redirect_stdout(io.StringIO()):
         w = World(load_spec("cybertron2/specs/nutrition/eelmouth.yaml"))
     weirs = [b for b in w.s["buildings"].values() if b.get("monument") == "weir"]
@@ -102,8 +102,8 @@ def test_m7_reads_the_weirs_withies_from_the_data():
         par["res"].pop("willow", None)
     n = sum(1 for sc in weirs[0]["sections"] if sc.get("m") == "wattle")
     c = WATER_WORKS["weir"]["cost"]
-    want = G.WEIR_UPKEEP * (c["first"]["wattle"]["materials"]["withies"] + c["added"]["wattle"]["materials"]["withies"] * max(0, n - 1))
-    m7 = [f.text for f in G.making_gates(w, {"gates": {c_: False for c_ in ("M1", "M2", "M3", "M4", "M5", "M6", "M8")}}) if f.check == "M7"]
+    want = GAT.WEIR_UPKEEP * (c["first"]["wattle"]["materials"]["withies"] + c["added"]["wattle"]["materials"]["withies"] * max(0, n - 1))
+    m7 = [f.text for f in GAT.making_gates(w, {"gates": {c_: False for c_ in ("M1", "M2", "M3", "M4", "M5", "M6", "M8")}}) if f.check == "M7"]
     assert any(f"about {want:g} bundles" in t for t in m7), m7
 
 

@@ -71,8 +71,8 @@ def status(run) -> dict:
 
 def advance(run, backend=None, workers=12) -> dict:
     """Play on from the record (every answer reused) until a person's turn comes again or the run ends."""
-    from cybertron2.engine import run as R
-    R.run(None, run, backend, workers=workers, mode="resume")
+    from cybertron2.engine import run as RUN
+    RUN.run(None, run, backend, workers=workers, mode="resume")
     return status(run)
 
 
@@ -134,9 +134,9 @@ def serve(run, port=8765, backend=None, new=None, agent=None, days=None, bots=Fa
             advance(run, backend)
 
     def start():
-        from cybertron2.engine import run as R
+        from cybertron2.engine import run as RUN
         with lock:
-            R.run(new, run, backend, days, bots=bots, responders={agent: "human"})
+            RUN.run(new, run, backend, days, bots=bots, responders={agent: "human"})
 
     if new:
         if (run / "run.db").exists():

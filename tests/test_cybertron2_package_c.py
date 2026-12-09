@@ -5,8 +5,8 @@ import copy
 
 from cybertron2.engine import day as DY
 
-from cybertron2.engine import agreements as AG, fuse as FU, night as N, prompt as PR, roads as RD, settle as ST
-from cybertron2.engine import view as VW
+from cybertron2.engine import agreements as AG, fuse as FUS, night as N, prompt as PR, roads as RD, settle as ST
+from cybertron2.engine import view as VI
 from cybertron2.engine import verbs as V
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
@@ -78,12 +78,12 @@ def test_a_promise_made_in_a_meeting_is_an_open_agreement_settled_later_at_a_nod
     depart(w, "Simkin", "millbrook")
     N.departures(w, w.s["today"])
     RD.night(w, w.s["today"])
-    woke = FU.plan(w, w.s["today"])
+    woke = FUS.plan(w, w.s["today"])
     e = woke["Edric"]["events"][0]
     _, offers = RD.meeting_talk(w, e, {"Edric": {"offers": [{"to": "Simkin", "give": "1 timber", "get": "2 coin by day 6"}]}})
     oid = offers[0].split(":")[0]
     assert w.s["offers"][oid]["node"] == "road:millbrook-ashwood"                         # the road is the place (D2-120)
-    FU.answer(w, w.s["today"], "Simkin", woke["Simkin"], {"actions": [{"do": "accept", "offer": oid}, {"do": "go on"}]})
+    FUS.answer(w, w.s["today"], "Simkin", woke["Simkin"], {"actions": [{"do": "accept", "offer": oid}, {"do": "go on"}]})
     assert w.goods(w.hands("Simkin"))["timber"] == 1.0
     ag = next(a for a in w.s["agreements"].values() if a.get("offer") == oid)
     assert ag["status"] == "open" and ag["node"] == "road:millbrook-ashwood"
@@ -310,9 +310,9 @@ def test_a_found_herd_taken_along_arrives_with_the_party_and_is_held_by_the_take
     depart(w, "Simkin", "millbrook")                                                # from Ashwood
     N.departures(w, w.s["today"])
     RD.night(w, w.s["today"])
-    woke = FU.plan(w, w.s["today"])
+    woke = FUS.plan(w, w.s["today"])
     assert woke["Simkin"]["events"][0]["kind"] == "herd"
-    FU.answer(w, w.s["today"], "Simkin", woke["Simkin"], {"actions": [{"do": "accompany"}]})
+    FUS.answer(w, w.s["today"], "Simkin", woke["Simkin"], {"actions": [{"do": "accompany"}]})
     assert w.s["herds"]["cattle"]["with"] == "Simkin"
     assert any(c["claimant"] in ("Simkin", w.household_of("Simkin")) and c["grounds"] == "found" for c in w.claims_on(("herd", "cattle")))
     next_day(w)
@@ -391,7 +391,7 @@ def test_an_arriving_traveller_gets_an_overview_in_its_turn():
     N.departures(w, w.s["today"])
     next_day(w)
     assert w.at("Edric") == "ashwood"
-    text = VW.turn(Here(w, "Edric"), Mind(w, "Edric"))
+    text = VI.turn(Here(w, "Edric"), Mind(w, "Edric"))
     line = next(x for x in text.splitlines() if "Arriving, what you see first" in x or "Arriving, what you see first" in x)
     assert 3 <= line.count(";") + 1 <= 5                                          # D2-116
 
@@ -491,7 +491,7 @@ def test_a_pack_ox_carries_100_goes_with_its_leader_grazes_or_eats_hay_and_comes
     assert abs(w.goods(w.hands(lead))["hay"] - 1.0) < 1e-9
     next_day(w)
     assert w.at(lead) == "ashwood" and w.s["herds"][ox]["node"] == "ashwood" and w.s["herds"][ox]["with"] == lead   # still led
-    assert w.capacity(lead) == 100                                         # a pack ox about 100 kg (basis §5, W-97) and any("Leading:" in x for x in VW.turn(Here(w, lead), Mind(w, lead)).split("\n"))
+    assert w.capacity(lead) == 100                                         # a pack ox about 100 kg (basis §5, W-97) and any("Leading:" in x for x in VI.turn(Here(w, lead), Mind(w, lead)).split("\n"))
     rec = {}
     HD.night(w, rec)                                                                # held: it does not wander off
     assert w.s["herds"][ox]["with"] == lead

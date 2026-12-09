@@ -5,7 +5,7 @@ import json
 
 from cybertron2.engine import day as DY
 
-from cybertron2.engine import fuse as FU, night as N, roads as RD, run as R
+from cybertron2.engine import fuse as FUS, night as N, roads as RD, run as RUN
 from cybertron2.engine import verbs as V
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
@@ -134,18 +134,18 @@ def test_a_meeting_gives_each_one_call_a_conversation_and_an_offer_settles_from_
     depart(w, "Simkin", "millbrook")
     N.departures(w, w.s["today"])
     RD.night(w, w.s["today"])
-    woke = FU.plan(w, w.s["today"])
+    woke = FUS.plan(w, w.s["today"])
     assert set(woke) == {"Edric", "Simkin"} and all(x["acts"] == 3 for x in woke.values())
     e = woke["Edric"]["events"][0]
     said, offers = RD.meeting_talk(w, e, {"Edric": {"say": [{"to": "everyone", "text": "Good day."}],
                                                      "offers": [{"to": "Simkin", "give": "3 grain", "get": "2 timber"}]}})
     assert said == ["Edric: Good day."] and offers and "Edric offers 3 grain for 2 timber" in offers[0]
     oid = offers[0].split(":")[0]                                             # an offer of the agreement system (D2-120)
-    out = FU.answer(w, w.s["today"], "Simkin", woke["Simkin"], {"actions": [{"do": "accept", "offer": oid}, {"do": "turn back"}]})
+    out = FUS.answer(w, w.s["today"], "Simkin", woke["Simkin"], {"actions": [{"do": "accept", "offer": oid}, {"do": "turn back"}]})
     assert w.goods(w.hands("Simkin"))["grain"] == 3.0 and w.goods(w.hands("Edric"))["timber"] == 2.0
     t = w.s["people"]["Simkin"]["transit"]
     assert t["to"] == "ashwood" and t["arrive"] == w.d + 1                    # turned back: home at the next dawn
-    assert FU.plan(w, w.s["today"]) == {}                                      # one call a day on the road
+    assert FUS.plan(w, w.s["today"]) == {}                                      # one call a day on the road
 
 
 def test_a_find_on_the_road_is_a_call_only_if_noticed_and_the_finder_can_take_it(monkeypatch):
@@ -156,9 +156,9 @@ def test_a_find_on_the_road_is_a_call_only_if_noticed_and_the_finder_can_take_it
     depart(w, "Edric", "ashwood")
     N.departures(w, w.s["today"])
     RD.night(w, w.s["today"])
-    woke = FU.plan(w, w.s["today"])
+    woke = FUS.plan(w, w.s["today"])
     assert "Edric" in woke
-    FU.answer(w, w.s["today"], "Edric", woke["Edric"], {"actions": [{"do": "take"}]})
+    FUS.answer(w, w.s["today"], "Edric", woke["Edric"], {"actions": [{"do": "take"}]})
     assert w.goods(w.hands("Edric")).get("grain", 0) >= 6.0
 
 
@@ -175,9 +175,9 @@ def test_an_edge_with_no_landmarks_behaves_exactly_as_before(tmp_path, monkeypat
     p.write_text(yaml.safe_dump(spec))
     from cybertron2.engine.world import World                                 # the bots travel unladen (they gather withies and
     monkeypatch.setattr(World, "capacity", lambda self, name, track=False, oxen=None: 1e9)   # timber first since u3's willow)
-    R.run(str(p), str(tmp_path / "a"), workers=2)
+    RUN.run(str(p), str(tmp_path / "a"), workers=2)
     monkeypatch.setattr(RD, "night", lambda w, today: {"trouble": [], "meetings": [], "finds": [], "good": []})
-    R.run(str(p), str(tmp_path / "b"), workers=2)
+    RUN.run(str(p), str(tmp_path / "b"), workers=2)
     strip = lambda f: [json.dumps({k: v for k, v in json.loads(l).items() if k != "road"}) for l in open(f)]
     assert strip(tmp_path / "a" / "days.jsonl") == strip(tmp_path / "b" / "days.jsonl")
     assert any(d["departed"] for d in map(json.loads, open(tmp_path / "a" / "days.jsonl")))
@@ -223,7 +223,7 @@ def test_a_meeting_on_the_road_calls_llm_agents_in_their_own_conversation(tmp_pa
     import yaml
     p = tmp_path / "s.yaml"
     p.write_text(yaml.safe_dump(spec))
-    R.run(str(p), str(tmp_path / "out"), backend="api", workers=2)
+    RUN.run(str(p), str(tmp_path / "out"), backend="api", workers=2)
     rows = [json.loads(l) for l in open(tmp_path / "out" / "turns.jsonl")]
     calls = [x for r in rows if r["agent"] in ("Edric", "Simkin") for x in r.get("talk", []) if x.get("wave") == "fuse"]
     assert calls and all(not x.get("error") for x in calls)
@@ -240,9 +240,9 @@ def test_in_one_call_a_take_goes_to_the_find_not_the_meeting(monkeypatch):
     depart(w, "Simkin", "millbrook")
     N.departures(w, w.s["today"])
     RD.night(w, w.s["today"])
-    woke = FU.plan(w, w.s["today"])
+    woke = FUS.plan(w, w.s["today"])
     n = next(k for k, x in woke.items() if len(x["events"]) == 2)
-    out = FU.answer(w, w.s["today"], n, woke[n], {"actions": [{"do": "take"}, {"do": "go on"}]})
+    out = FUS.answer(w, w.s["today"], n, woke[n], {"actions": [{"do": "take"}, {"do": "go on"}]})
     assert out[0].startswith("You took") and w.goods(w.hands(n)).get("grain", 0) >= 4.0
 
 
@@ -253,7 +253,7 @@ def test_a_party_that_chose_not_to_stop_passes_a_meeting_on_its_own(monkeypatch)
     depart(w, "Simkin", "millbrook")
     N.departures(w, w.s["today"])
     RD.night(w, w.s["today"])
-    assert w.s["today"]["road"]["meetings"] == [] and FU.plan(w, w.s["today"]) == {}         # no call (D4-51)
+    assert w.s["today"]["road"]["meetings"] == [] and FUS.plan(w, w.s["today"]) == {}         # no call (D4-51)
     e, s = w.s["people"]["Edric"]["transit"]["notices"], w.s["people"]["Simkin"]["transit"]["notices"]
     assert any("you passed Simkin" in x or "Simkin" in x for x in e)
     assert any("Edric" in x and ("without stopping" in x or "did not stop" in x or "far side" in x or "loads" in x) for x in s)

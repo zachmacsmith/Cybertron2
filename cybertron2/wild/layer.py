@@ -36,10 +36,10 @@ def on(w) -> bool:
 def model(w):
     m = w.__dict__.get("_wild_model")                                     # not state: rebuilt from the land summary on demand
     if m is None:
-        from cybertron2.wild import ecology as EC
+        from cybertron2.wild import ecology as WEC
         from cybertron2.wild import switches as SW
         knobs = dict((w.spec.get("wild") or {}).get("knobs") or {})
-        m = EC.Model(w.s["wild"]["land"], Y=w.year_days(), knobs=knobs, off=SW.kinds_off(w.spec), runs_off=SW.runs_off(w.spec))
+        m = WEC.Model(w.s["wild"]["land"], Y=w.year_days(), knobs=knobs, off=SW.kinds_off(w.spec), runs_off=SW.runs_off(w.spec))
         w.__dict__["_wild_model"] = m
     return m
 
@@ -84,7 +84,7 @@ def draws(w, day, tag="run") -> dict:
 
 
 def seed(w) -> None:
-    from cybertron2.wild import ecology as EC
+    from cybertron2.wild import ecology as WEC
     land = (w.spec.get("wild") or {}).get("land")
     w.s["wild"] = {"land": land}
     if not land:                                                          # a hand-made world without land: nothing lives yet
@@ -105,7 +105,7 @@ def seed(w) -> None:
     for d in range(years * Y):                                            # the history before the run, ending on the run's season
         wx = wx_next
         wx_next = weather(w, nodes, off + d + 1)
-        EC.step(m, st, k0 + d, wx, draws(w, k0 + d, "history"), history=True)
+        WEC.step(m, st, k0 + d, wx, draws(w, k0 + d, "history"), history=True)
         if rivers:
             RU.advance(m, st, k0 + d, wx, wx_next, weather=_runs_cued(w))
     if rivers:                                                            # the run's own nights start with no run under way: the
@@ -139,7 +139,7 @@ def night(w, rec) -> None:
     """The ecology's day, then what wild kinds took of the people's crops and stores in each home area."""
     if not on(w) or not (w.s.get("wild") or {}).get("state"):
         return
-    from cybertron2.wild import ecology as EC, kinds as WK
+    from cybertron2.wild import ecology as WEC, kinds as WK
     import copy
     m = model(w)
     st = copy.deepcopy(w.s["wild"]["state"])
@@ -157,7 +157,7 @@ def night(w, rec) -> None:
     lent = _dead_to_pool(w, m, st)                                        # the dead lying open feed the carrion eaters (brief 3 §3)
     from cybertron2.engine import waters as WA
     WA.to_wild(w, m, st)                                                  # a water body's fish, as full as its stock (D2-229)
-    eff = EC.step(m, st, eco_day(w), weather(w, sorted(set(m.nodes)), w.d), draws(w, eco_day(w)), scale=scale)
+    eff = WEC.step(m, st, eco_day(w), weather(w, sorted(set(m.nodes)), w.d), draws(w, eco_day(w)), scale=scale)
     _dead_from_pool(w, m, st, eff, lent)
     _regime_kills(w, m, st)                                               # a great freeze (L4)
     place = m.nodes[0]
@@ -1760,8 +1760,8 @@ def _dead_from_pool(w, m, st, eff, lent) -> None:
             q = TH.eat_flesh(w, cid, f * share, "eaten by carrion birds and beasts")
             if q >= 0.05:                                                     # birds at it: their sign (a quarter kg and more)
                 w.apply("set_thing", TH.where(w, w.s["containers"][cid]), cid=cid, field="birds", value=w.d)
-        from cybertron2.wild import ecology as EC
-        st["carrion"][i] = round(max(0.0, float(st["carrion"][i]) - kg * (1.0 - share) * EC.carrion_keep()), 2)   # the step's own decay
+        from cybertron2.wild import ecology as WEC
+        st["carrion"][i] = round(max(0.0, float(st["carrion"][i]) - kg * (1.0 - share) * WEC.carrion_keep()), 2)   # the step's own decay
 
 
 def _did(res) -> bool:

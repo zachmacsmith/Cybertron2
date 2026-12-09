@@ -2,7 +2,7 @@
 tender crop, winter grain wanting a winter, reaping green, turning under, sowing turf, hay by the season, and the signs of each."""
 import copy
 
-from cybertron2.capacity import levels as LV, rotation as RO
+from cybertron2.capacity import levels as LVL, rotation as RO
 from cybertron2.engine import day as DY
 from cybertron2.engine import farm as FM, lore as LO, perceive as PC, prompt as PR, verbs as V
 from cybertron2.engine.data import CROPS, ITEMS, PHYSICS
@@ -173,6 +173,6 @@ def test_the_lore_is_the_engines_growth_and_the_rules_do_not_tell_it():
 
 
 def test_the_capacity_model_finds_the_best_sowing_day_from_the_engine():
-    yr = RO.best_year((0, 24), 32, LV.LEVELS["standing"])
+    yr = RO.best_year((0, 24), 32, LVL.LEVELS["standing"])
     sown = [(k, s) for k, s, d in yr.plan if k != "rest"]
     assert sown and sown[0][0] == "grain" and SEAS(sown[0][1]) == "spring"

@@ -14,12 +14,12 @@ from cybertron2.engine.world import CONDITION, STAGES, Refused, show  # noqa: F4
 class Here:
     def __getattr__(self, attr):
         """A package's reads at this place (`here.wild`; packages.py, the `here` slot)."""
-        from cybertron2.engine import packages as PK
-        for ns, ref in PK.slot("here"):
+        from cybertron2.engine import packages as PKG
+        for ns, ref in PKG.slot("here"):
             if ns == attr:
                 if "_w" not in self.__dict__:
                     break
-                view = PK.ref(ref)(self, self.__dict__["_w"])
+                view = PKG.ref(ref)(self, self.__dict__["_w"])
                 self.__dict__[attr] = view
                 return view
         raise AttributeError(attr)

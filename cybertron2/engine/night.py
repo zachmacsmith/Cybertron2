@@ -400,13 +400,13 @@ CORE = (("weather", weather), ("fights", fights), ("departed", departed), ("slee
 def parts() -> tuple:
     """The night's parts in order: the core's, and each installed package's right after the core part it names (packages.py, the
     `night` slot)."""
-    from cybertron2.engine import packages as PK
+    from cybertron2.engine import packages as PKG
     out = list(CORE)
-    for name, ref, after in PK.slot("night"):
+    for name, ref, after in PKG.slot("night"):
         at = next((i for i, (k, _) in enumerate(out) if k == after), None)
         if at is None:
             raise KeyError(f"package night part {name!r} names no part {after!r}")
-        out.insert(at + 1, (name, PK.ref(ref)))
+        out.insert(at + 1, (name, PKG.ref(ref)))
     return tuple(out)
 
 

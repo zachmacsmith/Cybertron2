@@ -3,7 +3,7 @@ door or place in a phrase; move into a full store leaves the rest at its door; o
 camp takes only beds and a fire ring, and the build list shows fittings apart."""
 from cybertron2.engine import day as DY
 from cybertron2.engine import agreements as AG, prompt as PR, verbs as V
-from cybertron2.engine import view as VW
+from cybertron2.engine import view as VI
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
 
@@ -128,5 +128,5 @@ def test_d4_97_mills_ovens_coppice_babies_repeats_and_walling():
     out = do(w, "Wat", do="build", what="oven", at="the Masons' cottage")
     assert "is built only in a stone building" in out
     assert LIFE["infant"]["shelter"] == {"house": 1.0, "camp": 1.5, "out": 2.0} and "camp" in LIFE["birth"]
-    lines = VW.turn(Here(w, "Tom"), Mind(w, "Tom"), opening=True)
+    lines = VI.turn(Here(w, "Tom"), Mind(w, "Tom"), opening=True)
     assert "fuel for about" in lines

@@ -2,7 +2,7 @@
 grows with age, largest rises early; nothing kept by the engine on the agent's behalf."""
 import json
 
-from cybertron2.engine import memory as M, run as R
+from cybertron2.engine import memory as M, run as RUN
 from cybertron2.engine.world import load_spec
 
 SPEC = "cybertron2/specs/valley_s5.yaml"
@@ -40,8 +40,8 @@ def test_in_rewrite_mode_the_memory_is_replaced_and_shown_alone(tmp_path, monkey
     spec["memory"] = {"mode": "rewrite", "chunk": 2}
     p = tmp_path / "spec.json"
     p.write_text(json.dumps(spec))
-    monkeypatch.setattr(R, "load_spec", lambda path: json.loads(open(path).read()))
-    R.run(str(p), tmp_path / "run", backend="api", days=5)
+    monkeypatch.setattr(RUN, "load_spec", lambda path: json.loads(open(path).read()))
+    RUN.run(str(p), tmp_path / "run", backend="api", days=5)
     st = json.loads((tmp_path / "run" / "state.json").read_text())
     mem = {n: m.get("memory") for n, m in st["mind"].items() if m.get("memory")}
     assert mem and all(x["text"].startswith("Version") for x in mem.values()) and all(not m.get("own") for m in st["mind"].values())

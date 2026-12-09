@@ -5,7 +5,7 @@ import copy
 import numpy as np
 import pytest
 
-from cybertron2.landgen import field as F, macro as M, physical as P, settle as ST, vocab as V, write as W
+from cybertron2.landgen import field as F, macro as MAC, physical as P, settle as LST, vocab as VOC, write as W
 
 SMALL = {"size_km": 30.0, "km": 0.2, "settlements": 2, "spacing_km": 12.0}
 
@@ -40,17 +40,17 @@ def test_pins_are_met(bays):
 
 
 def test_a_pin_the_land_cannot_meet_is_refused():
-    with pytest.raises(ST.Refused):
+    with pytest.raises(LST.Refused):
         W.generate(spec(places={"Nowhere": {"at": "no_such_anchor"}}))
-    with pytest.raises(ST.Refused):
+    with pytest.raises(LST.Refused):
         W.generate(spec(places={"Wetley": {"terrain": "saltmarsh"}}))          # no sea, so no saltmarsh
 
 
 def test_unknown_or_waiting_configuration_is_refused():
     with pytest.raises(ValueError):
-        M.primitives({"configuration": "archipelago"})
+        MAC.primitives({"configuration": "archipelago"})
     with pytest.raises(ValueError):
-        M.primitives({"configuration": "no such shape"})
+        MAC.primitives({"configuration": "no such shape"})
 
 
 def test_physics_checks_pass_and_roads_are_about_a_day(bays):
@@ -69,7 +69,7 @@ def test_parcels_per_node_and_graph_connected(bays):
         pars = n["parcels"]
         if n.get("unexplored") or len(pars) < 3:
             continue
-        assert 3 <= len(pars) <= V.DEFAULTS["parcels"][1]
+        assert 3 <= len(pars) <= VOC.DEFAULTS["parcels"][1]
         seen, todo = {next(iter(pars))}, [next(iter(pars))]
         while todo:
             for q in pars[todo.pop()]["adj"]:
@@ -87,13 +87,13 @@ def test_a_laid_river_runs_where_laid():
 
 
 def test_scarp_and_vale_gives_clay_below_and_chalk_above():
-    conf = {**V.DEFAULTS, **SMALL, "configuration": "scarp and vale"}
+    conf = {**VOC.DEFAULTS, **SMALL, "configuration": "scarp and vale"}
     g = F.grid(3, conf["size_km"], conf["km"])
-    L = P.build(conf, g, M.primitives(conf))
+    L = P.build(conf, g, MAC.primitives(conf))
     south = L.tex[: g.ny // 3]
     north = L.tex[2 * g.ny // 3:]
-    assert (south == V.CLAY).mean() > 0.6
-    assert (north == V.CHALK).mean() > 0.6
+    assert (south == VOC.CLAY).mean() > 0.6
+    assert (north == VOC.CHALK).mean() > 0.6
 
 
 def test_a_pin_changes_only_what_depends_on_it():
@@ -177,18 +177,18 @@ def _village(days=20, stock=None, fields=4, people=6, second=None):
 
 def test_economy_warns_of_a_short_village_that_must_carry_its_food_but_never_refuses_it():
     """Dependence is a warning, not a blocker (Zach, 2 Nov): flagged `high` above every past village that failed."""
-    from cybertron2.landgen import economy as EC
-    c = EC.check(_village(second=6))
+    from cybertron2.landgen import economy as ECO
+    c = ECO.check(_village(second=6))
     assert c["carrying burden"]["level"] == "warn" and not c["carrying burden"]["ok"] and c["carrying burden"]["high"]
-    assert "carrying burden" not in EC.refused(c)
+    assert "carrying burden" not in ECO.refused(c)
 
 
 def test_economy_refuses_a_run_its_food_cannot_reach():
-    from cybertron2.landgen import economy as EC
-    c = EC.check(_village(days=30, stock={"firewood": 40}, fields=0, people=6))
-    assert "food over the run" in EC.refused(c)
-    ok = EC.check(_village(days=4, stock={"grain": 60, "firewood": 40}, fields=4, people=6))
-    assert "food over the run" not in EC.refused(ok)
+    from cybertron2.landgen import economy as ECO
+    c = ECO.check(_village(days=30, stock={"firewood": 40}, fields=0, people=6))
+    assert "food over the run" in ECO.refused(c)
+    ok = ECO.check(_village(days=4, stock={"grain": 60, "firewood": 40}, fields=4, people=6))
+    assert "food over the run" not in ECO.refused(ok)
 
 
 def test_rough_grazing_on_the_new_covers():
@@ -207,16 +207,16 @@ def test_a_world_files_own_features_and_configuration_params_are_used():
     """`features:` and `configuration_params:` under generate: reach the land (once dropped as not being defaults)."""
     conf = W._conf({"features": [{"kind": "ore", "name": "lode", "box": [0.1, 0.1, 0.3, 0.3]}],
                     "configuration": "twin bays split by a spur", "configuration_params": {"spur": {"height": 999}}})
-    prims = M.primitives(conf)
+    prims = MAC.primitives(conf)
     assert any(p["kind"] == "ore" and p["name"] == "lode" for p in prims)
     assert next(p for p in prims if p.get("name") == "spur")["height"] == 999
 
 
 @pytest.mark.parametrize("side", ["west", "east", "south", "north"])
 def test_a_coast_on_any_side_has_sea_on_that_side(side):
-    conf = {**V.DEFAULTS, **SMALL, "features": [{"kind": "coast", "name": "coast", "side": side, "at": 0.15}]}
+    conf = {**VOC.DEFAULTS, **SMALL, "features": [{"kind": "coast", "name": "coast", "side": side, "at": 0.15}]}
     g = F.grid(3, conf["size_km"], conf["km"])
-    L = P.build(conf, g, M.primitives(conf))
+    L = P.build(conf, g, MAC.primitives(conf))
     edge = {"west": L.sea[:, :5], "east": L.sea[:, -5:], "south": L.sea[:5, :], "north": L.sea[-5:, :]}[side]
     far = {"west": L.sea[:, -5:], "east": L.sea[:, :5], "south": L.sea[-5:, :], "north": L.sea[:5, :]}[side]
     assert edge.mean() > 0.8 and far.mean() < 0.05
@@ -253,9 +253,9 @@ def test_how_long_settled_sets_the_wood_and_deep_forest_is_a_woods_core():
 def test_a_generated_world_has_no_gate_shut_for_everyone():
     """The dry run's findings (review 02zn): every craft the land offers is known by someone (a smith near a seam mines it, a mason
     near rock quarries it), rock holds stone, wild places are known to the households whose trade uses them, and every road opens."""
-    from cybertron2.landgen import gates as G
+    from cybertron2.landgen import gates as GAT
     w, c, r = W.generate(spec(households=[2, 2]), people=True)
-    s = G.summary(G.probe(copy.deepcopy(w)))
+    s = GAT.summary(GAT.probe(copy.deepcopy(w)))
     assert not s["shut everywhere"] and not s["crashes"] and not s["roads refused"], s
     rocks = [p for n in w["nodes"].values() for p in n["parcels"].values() if p["cover"] == "rock"]
     assert all((p.get("state") or {}).get("quarry") for p in rocks)
@@ -267,9 +267,9 @@ def test_a_generated_world_has_no_gate_shut_for_everyone():
 
 
 def _land(**over):
-    conf = dict(V.DEFAULTS); conf.update(SMALL); conf.update(over); conf["seed"] = 5
+    conf = dict(VOC.DEFAULTS); conf.update(SMALL); conf.update(over); conf["seed"] = 5
     g = F.grid(5, conf["size_km"], conf["km"])
-    return P.build(conf, g, M.primitives(conf))
+    return P.build(conf, g, MAC.primitives(conf))
 
 
 def test_the_climate_is_absolute_not_ranked_within_a_world():
@@ -304,7 +304,7 @@ def test_a_brine_spring_and_a_village_on_the_big_river():
     assert not report["refused"]
     node = next(v for v in world["nodes"].values() if v["name"] == "Saltby")
     springs = [p for p in node["parcels"].values() if p.get("spring") == "brine"]
-    assert len(springs) == 1 and springs[0]["state"]["brine"] == V.BRINE and "brine spring" in springs[0]["text"]
+    assert len(springs) == 1 and springs[0]["state"]["brine"] == VOC.BRINE and "brine spring" in springs[0]["text"]
     assert springs[0]["cover"] in ("meadow", "pasture", "scrub", "heath", "fen")
     water = [pid for pid, p in node["parcels"].items() if p["cover"] == "water"]
     assert water                                                         # every cell of the village's water is on the large river

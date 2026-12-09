@@ -8,7 +8,7 @@ import pytest
 
 from cybertron2.engine import day as DY
 
-from cybertron2.engine import book as BK, bots_livelihood as BLV, night as N, process as PROC, run as R, verbs as V
+from cybertron2.engine import book as BK, bots_livelihood as BLV, night as N, process as PROC, run as RUN, verbs as V
 from cybertron2.wild import bot as WB, layer as WL
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
@@ -317,7 +317,7 @@ def test_wild_food_is_gathered_only_where_it_is_worth_the_work(arms):
 def test_a_week_of_the_run_played_by_the_engine(tmp_path):
     """The engine's own day (run.run with --bots) through the eels' first nights: traps set and lifted, no one else's taken."""
     import json
-    R.run(os.path.join(DIR, "runs_medium.yaml"), str(tmp_path), days=7, workers=1, bots="runs")
+    RUN.run(os.path.join(DIR, "runs_medium.yaml"), str(tmp_path), days=7, workers=1, bots="runs")
     lines = [r for x in map(json.loads, open(tmp_path / "turns.jsonl")) for r in x["results"]]
     assert sum(r.startswith("You set") and "wicker traps" in r for r in lines) >= 6      # each setter's seeded six, laid
     assert any(r.startswith("You tended your wicker traps") for r in lines)

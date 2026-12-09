@@ -71,21 +71,21 @@ def main(argv=None):
     ap.add_argument("--png", action="store_true")
     ap.add_argument("--horizon", type=int, default=None)
     a = ap.parse_args(argv)
-    from cybertron2.capacity import figures as FG, model as M, space as SP
+    from cybertron2.capacity import figures as FG, model as MDL, space as SP
     for inp in a.inputs:
         name, spec = load(inp)
         if not spec.get("nodes") or not spec.get("agents"):
             print(f"{name}: skipped (a generator spec, or no people)")
             continue
-        w = M.world_of(spec)
-        rep = M.analyse(w, horizon=a.horizon or int(spec.get("days") or 0) or None)
+        w = MDL.world_of(spec)
+        rep = MDL.analyse(w, horizon=a.horizon or int(spec.get("days") or 0) or None)
         d = os.path.join(a.out, name)
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, "report.json"), "w") as f:
             json.dump(rep, f, indent=1, default=str)
-        from cybertron2.capacity import ladder as LD
+        from cybertron2.capacity import ladder as LAD
         home = max((k for k in rep["nodes"] if k != "(region)"), key=lambda k: rep["nodes"][k]["people"])
-        rungs = LD.climb(w, {home})
+        rungs = LAD.climb(w, {home})
         rep["ladder"] = {"node": home, "rungs": rungs}
         with open(os.path.join(d, "report.json"), "w") as f:
             json.dump(rep, f, indent=1, default=str)

@@ -4,7 +4,7 @@ import copy
 
 import yaml
 
-from cybertron2.capacity import food as FD, graph as GR, levels as LV, model as M, rotation as RO, sources as SO
+from cybertron2.capacity import food as FD, graph as GRA, levels as LVL, model as MDL, rotation as RO, sources as SO
 from cybertron2.engine import farm as FM, night as N
 from cybertron2.engine.data import CROPS, ITEMS, PHYSICS, RESOURCES, TECHNIQUES
 from cybertron2.engine.here import Here, Mind
@@ -31,7 +31,7 @@ def test_every_edible_good_has_a_source_or_a_route():
 
 def test_every_yield_kind_is_read_or_placed():
     kinds = {(d.get("yield") or {}).get("kind") for d in TECHNIQUES.values()} - {None}
-    unknown = kinds - set(GR.KINDS) - set(GR.ELSEWHERE)
+    unknown = kinds - set(GRA.KINDS) - set(GRA.ELSEWHERE)
     assert not unknown, f"yield kinds the capacity model does not read: {unknown} (proposals/process_model.md part 2)"
 
 
@@ -44,15 +44,15 @@ def test_every_resource_has_its_dynamics():
 
 # ---------------------------------------------------------------------------------------------------------- agreement
 def test_wild_take_at_the_models_rate_holds_the_stock():
-    w = M.world_of(WEN)
-    ctx = M.context(w, "standing")
+    w = MDL.world_of(WEN)
+    ctx = MDL.context(w, "standing")
     par = {**w.s["parcels"]["wb_mead"], "id": "wb_mead"}
     f = [x for x in SO.wild(ctx, par) if x.where == "wb_mead" and x.good == "wild food"][0]
     K = w.s["parcels"]["wb_mead"]["res"]["plants"]["K"]
     S = K * float(f.note.split("kept at ")[1].split("%")[0]) / 100
     w.s["parcels"]["wb_mead"]["res"]["plants"]["S"] = S
-    from cybertron2.capacity import cal as CL
-    now = CL.year_day_of(w, w.d)
+    from cybertron2.capacity import cal as CAL
+    now = CAL.year_day_of(w, w.d)
     for k in range(w.year_days()):
         r = w.s["parcels"]["wb_mead"]["res"]["plants"]
         r["S"] = max(0.0, r["S"] - f.profile[(now + k) % w.year_days()])
@@ -63,7 +63,7 @@ def test_wild_take_at_the_models_rate_holds_the_stock():
 
 
 def test_spoilage_is_the_engines():
-    w = M.world_of(WEN)
+    w = MDL.world_of(WEN)
     bid = next(iter(w.s["buildings"]))
     b = w.s["buildings"][bid]
     b["fittings"]["bins"] = 1
@@ -89,7 +89,7 @@ def test_a_sowing_gives_what_the_model_expects():
     w.s["containers"][w.hands("Edric")]["goods"]["grain"] = float(PHYSICS["farming"]["plot_seed"])
     V.do(Here(w, "Edric"), Mind(w, "Edric"), {"do": "work", "what": "sow", "at": "Long Field", "item": "grain"})
     c = w.s["parcels"]["long_field"]["crop"]
-    lv = LV.LEVELS["standing"]
+    lv = LVL.LEVELS["standing"]
     fert = w.s["parcels"]["long_field"]["fertility"]
     model = RO._sowing("grain", fert, lv, FM.ground_mult(w.p, w.s["parcels"]["long_field"]), None) / (1 - FM.fail_chance(PHYSICS["farming"], None, "grain"))
     engine = c["base"] / c["area"]
@@ -98,7 +98,7 @@ def test_a_sowing_gives_what_the_model_expects():
 
 # ---------------------------------------------------------------------------------------------------------- the model
 def test_levels_rise_in_order_and_the_frost_is_seen():
-    r = M.analyse(yaml.safe_load(open("cybertron2/specs/takeover/takeover.yaml")), levels=("bare", "standing", "worked", "best"))
+    r = MDL.analyse(yaml.safe_load(open("cybertron2/specs/takeover/takeover.yaml")), levels=("bare", "standing", "worked", "best"))
     reg = r["nodes"]["(region)"]["levels"]
     vals = [reg[l]["supported"] for l in ("bare", "standing", "worked", "best")]
     assert vals == sorted(vals) and vals[0] < vals[-1]
@@ -141,8 +141,8 @@ def test_fishing_appears_in_capacity_with_no_capacity_code():
     import pathlib
     src = "".join(p.read_text() for p in pathlib.Path("cybertron2/capacity").glob("*.py"))
     assert '"fish"' not in src and "'fish'" not in src and '"salt"' not in src
-    water = M.analyse(yaml.safe_load(open("cybertron2/specs/fishing/water.yaml")), levels=("standing",))
-    dry = M.analyse(yaml.safe_load(open("cybertron2/specs/fishing/dry.yaml")), levels=("standing",))
+    water = MDL.analyse(yaml.safe_load(open("cybertron2/specs/fishing/water.yaml")), levels=("standing",))
+    dry = MDL.analyse(yaml.safe_load(open("cybertron2/specs/fishing/dry.yaml")), levels=("standing",))
     w_food = water["nodes"]["(region)"]["levels"]["standing"]["food_a_year"]
     d_food = dry["nodes"]["(region)"]["levels"]["standing"]["food_a_year"]
     assert w_food.get("fish", 0) > 0 and "fish" not in d_food
@@ -164,10 +164,10 @@ def test_a_stock_may_name_its_own_renewal_and_response():
     spec = yaml.safe_load(open("cybertron2/specs/fishing/water.yaml"))
     spec2 = copy.deepcopy(spec)
     spec2["nodes"]["ferrybank"]["parcels"]["fb_mere"]["state"]["fish"]["response"] = "hyperstable"
-    w = M.world_of(spec2)
+    w = MDL.world_of(spec2)
     assert w.s["parcels"]["fb_mere"]["res"]["fish"]["response"] == "hyperstable"
     work = {}
     for name, sp in (("proportional", spec), ("hyperstable", spec2)):
-        fl = [f for f in M.flows(M.context(M.world_of(sp), "standing")) if f.where == "fb_mere"]
+        fl = [f for f in MDL.flows(MDL.context(MDL.world_of(sp), "standing")) if f.where == "fb_mere"]
         work[name] = sum(f.work for f in fl)
     assert 0 < work["hyperstable"] < work["proportional"]          # the same steady take, for less work

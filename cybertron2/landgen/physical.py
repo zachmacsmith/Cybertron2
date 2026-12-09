@@ -9,10 +9,10 @@ from dataclasses import dataclass, field as dfield
 
 import numpy as np
 
-from cybertron2.landgen import field as F, keyed, macro as M, vocab as V
+from cybertron2.landgen import field as F, keyed, macro as MAC, vocab as VOC
 from cybertron2.landgen.field import Grid
 
-TERRAIN_NAMES = list(V.TERRAINS) + ["water"]                           # the base environment (temperate_landscapes.md §2)
+TERRAIN_NAMES = list(VOC.TERRAINS) + ["water"]                           # the base environment (temperate_landscapes.md §2)
 WATER = TERRAIN_NAMES.index("water")
 
 
@@ -66,7 +66,7 @@ def elevation(g: Grid, conf: dict, mf: dict) -> np.ndarray:
     mf["laid"] = np.zeros(g.shape, dtype=bool)                            # the channels as carved (in the shapes' bent space)
     for rv in mf["rivers"]:                                                # a laid river: a channel that runs downhill all the way
         pts = [[a / g.size_km, b / g.size_km] for a, b in rv["through"]]
-        d, along = M._poly_dist(mf["px"], mf["py"], pts)                    # in the same bent space as the shapes
+        d, along = MAC._poly_dist(mf["px"], mf["py"], pts)                    # in the same bent space as the shapes
         dk = d * g.size_km
         r0, c0 = g.cell(*rv["through"][0])
         r1, c1 = g.cell(*rv["through"][-1])
@@ -256,7 +256,7 @@ def _floodplains(g: Grid, conf: dict, h: np.ndarray, acc: np.ndarray, recv, riv:
     return out
 
 def build(conf: dict, g: Grid, prims: list) -> Land:
-    mf = M.compose(g, prims)
+    mf = MAC.compose(g, prims)
     h = elevation(g, conf, mf)
     sea = _sea(g, h, conf["sea_level"], mf)                                # below sea level and joined to the ocean (02zp)
     h = np.where((h < conf["sea_level"]) & ~sea, conf["sea_level"] + 0.5, h)  # a closed hollow inland stays dry ground
@@ -339,17 +339,17 @@ def build(conf: dict, g: Grid, prims: list) -> Land:
     # soil: texture by belt, else by rules; depth by slope; fertility by texture, river silt, wetness, depth and height
     n = F.fbm(g.seed, "geology", g.x, g.y, 9.0, octaves=3)                  # regions of rock and soil under the land (a geology mask)
     n2 = F.fbm(g.seed, "geology-chalk", g.x, g.y, 14.0, octaves=2)
-    tex = np.full(g.shape, V.LOAM)
-    tex = np.where((h < 160) & (moist >= 0.4) & (n > conf["clay_n"]), V.CLAY, tex)
-    tex = np.where(n < conf["sand_n"], V.SAND, tex)
-    tex = np.where((n2 > conf["chalk_n"]) & (h > 80) & (n >= conf["sand_n"]), V.CHALK, tex)
+    tex = np.full(g.shape, VOC.LOAM)
+    tex = np.where((h < 160) & (moist >= 0.4) & (n > conf["clay_n"]), VOC.CLAY, tex)
+    tex = np.where(n < conf["sand_n"], VOC.SAND, tex)
+    tex = np.where((n2 > conf["chalk_n"]) & (h > 80) & (n >= conf["sand_n"]), VOC.CHALK, tex)
     tex = np.where(mf["tex"] >= 0, mf["tex"], tex)
-    tex = np.where((mf["systems"]["fen"] > 0.5) & (wet > 0.6) & ~sea, V.PEAT, tex)              # a fen's ground is peat
-    drain = np.select([tex == V.SAND, tex == V.CHALK, tex == V.CLAY, tex == V.PEAT], [-0.08, -0.12, 0.06, 0.08], 0.0)
+    tex = np.where((mf["systems"]["fen"] > 0.5) & (wet > 0.6) & ~sea, VOC.PEAT, tex)              # a fen's ground is peat
+    drain = np.select([tex == VOC.SAND, tex == VOC.CHALK, tex == VOC.CLAY, tex == VOC.PEAT], [-0.08, -0.12, 0.06, 0.08], 0.0)
     wet = np.where(sea | lake, wet, np.clip(wet + drain, 0, 1))             # sand and chalk drain; clay and peat hold water (02zp)
     wet[lake | (river >= 2) | sea] = 1.0
     depth = np.clip(1 - slope / 25.0, 0.1, 1.0)
-    base = np.select([tex == V.SAND, tex == V.CLAY, tex == V.CHALK, tex == V.PEAT], [0.7, 1.1, 0.75, 1.15], 1.0)
+    base = np.select([tex == VOC.SAND, tex == VOC.CLAY, tex == VOC.CHALK, tex == VOC.PEAT], [0.7, 1.1, 0.75, 1.15], 1.0)
     silt = np.where((f < 2) & (near >= 2), 1.25, 1.0)
     fert = base * silt * np.where(wet > 0.85, 0.8, 1.0) * (0.8 + 0.2 * depth) * (1 - np.clip((h - 300) / 600, 0, 0.5))
     land = Land(g, conf, h, sea, lake, slope, temp, moist, acc, recv, river.astype(int), spring, wet, tex.astype(int), depth,
@@ -380,12 +380,12 @@ def terrains(L: Land, pins: dict | None = None) -> None:
     """Each cell's terrain by the catalogue's scores (stage 1 §11a), ties broken by keyed noise; water where there is water.
     `pins` maps a terrain name to a boost field (a pin tilting the choice: RimWorld's way, generator.md §9)."""
     x = _Ctx(L)
-    names = list(V.TERRAINS)
+    names = list(VOC.TERRAINS)
     jitter = 0.05 * F.fbm(L.g.seed, "terrain-ties", L.g.x, L.g.y, 1.0, octaves=2)
     scores = []
     for nm in names:
         sc = np.zeros(L.g.shape)
-        for wgt, test in V.TERRAINS[nm]:
+        for wgt, test in VOC.TERRAINS[nm]:
             ok = test(x)
             sc += np.where(ok, wgt, -0.5 * wgt)
         if pins and nm in pins:
@@ -399,8 +399,8 @@ def systems(L: Land) -> None:
     """Each cell's landscape system: the strongest laid one, else coast near the sea, upland on high or hill ground, scarp and vale
     on chalk, sand country on sand, and river country for the rest (temperate_landscapes.md §2)."""
     sy = L._sys
-    names = np.array(M.SYSTEMS, dtype=object)
-    w = np.stack([sy[k] for k in M.SYSTEMS])
+    names = np.array(MAC.SYSTEMS, dtype=object)
+    w = np.stack([sy[k] for k in MAC.SYSTEMS])
     laid = w.max(0) > 0.5
     out = np.full(L.g.shape, "river country", dtype=object)
     tn = np.array(TERRAIN_NAMES, dtype=object)[L.terrain]

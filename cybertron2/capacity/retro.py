@@ -85,10 +85,10 @@ def one(d) -> dict:
         if not spec:
             return {"run": name, "error": "no spec"}
         out = {"run": name, "outcome": outcome(spec, st) if st else outcome_from_days(spec, d), "days_planned": spec.get("days")}
-        from cybertron2.capacity import model as M
-        w = M.world_of(spec)
+        from cybertron2.capacity import model as MDL
+        w = MDL.world_of(spec)
         days = int(spec.get("days") or 0) or 30
-        rep = M.analyse(w, horizon=days)
+        rep = MDL.analyse(w, horizon=days)
         reg = rep["nodes"]["(region)"]
         out["capacity"] = {l: {"supported": v["supported"], "ratio": v["ratio"], "labour_share": v["labour_share"]}
                            for l, v in reg["levels"].items()}

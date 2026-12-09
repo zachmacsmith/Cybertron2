@@ -12,7 +12,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import act_tour as T  # noqa: E402
 
-from cybertron2.engine import run as R  # noqa: E402
+from cybertron2.engine import run as RUN  # noqa: E402
 from cybertron2.engine import verbs as V  # noqa: E402
 from cybertron2.engine.data import TECHNIQUES  # noqa: E402
 
@@ -23,7 +23,7 @@ W0B = os.path.join(ROOT, "tests/fixtures/world0b_sonnet55.yaml")
 def run_dir(tmp_path_factory):
     out = tmp_path_factory.mktemp("tour")
     with contextlib.redirect_stdout(io.StringIO()):
-        R.run(W0B, out, days=2, bots=True)
+        RUN.run(W0B, out, days=2, bots=True)
     return out
 
 

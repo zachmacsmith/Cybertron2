@@ -428,16 +428,16 @@ def test_the_runs_world_is_water_only_with_small_resident_fish_shallows_and_seed
 
 # ---------------------------------------------------------------------- the making gate check (u3 §7)
 def test_the_making_gates_find_the_runs_worlds_missing_stone_and_can_be_switched_off():
-    from cybertron2.landgen import gates as G
+    from cybertron2.landgen import gates as GAT
     w = World(load_spec("cybertron2/specs/nutrition/runs_high.yaml"))
-    fs = G.making_gates(w)
+    fs = GAT.making_gates(w)
     assert any(f.check == "M4" for f in fs)                                        # no rock within a day of Eelmouth
     assert not [f for f in fs if f.check == "M8" and "CRASH" in f.text]             # every make tried: no code gate
-    assert G.making_gates(w, {"gates": {"making": False}}) == []
-    assert not [f for f in G.making_gates(w, {"gates": {"M4": False}}) if f.check == "M4"]
+    assert GAT.making_gates(w, {"gates": {"making": False}}) == []
+    assert not [f for f in GAT.making_gates(w, {"gates": {"M4": False}}) if f.check == "M4"]
 
 
 def test_a_setter_with_no_gear_and_no_time_to_make_it_is_warned():
-    from cybertron2.landgen import gates as G
+    from cybertron2.landgen import gates as GAT
     w = World(load_spec("cybertron2/specs/nutrition/runs_low.yaml"))
-    assert any(f.check == "M3" for f in G.making_gates(w, {"gates": {"M8": False}}))   # the low arm holds no traps
+    assert any(f.check == "M3" for f in GAT.making_gates(w, {"gates": {"M8": False}}))   # the low arm holds no traps

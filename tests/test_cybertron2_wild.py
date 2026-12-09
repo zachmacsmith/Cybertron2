@@ -14,7 +14,7 @@ from cybertron2.engine import night as N, schema as SC
 from cybertron2.engine.data import RESOURCES
 from cybertron2.engine.world import World
 from cybertron2.landgen import write as W
-from cybertron2.wild import ecology as EC, kinds as WK
+from cybertron2.wild import ecology as WEC, kinds as WK
 
 
 @pytest.fixture(scope="module")
@@ -113,13 +113,13 @@ def test_movement_keeps_the_count():
                                   "elevation": 60.0, "temp": 9.0, "texture": {"loam": 1.0}, "rock": 0.0, "river_km": 0.0,
                                   "big_river_km": 0.0, "lake_km2": 0.0}
     kinds = {"roe deer": dict(WK.KINDS["roe deer"], b=0.0, m=0.0, people=0.0)}
-    m = EC.Model(land, kinds=kinds, knobs={"disease": 0.0})
+    m = WEC.Model(land, kinds=kinds, knobs={"disease": 0.0})
     st = m.initial()
     st["pop"]["roe deer"] = [5.0, 0.0, 0.0]
     before = sum(np.asarray(st["pop"]["roe deer"]) * m.km2)
     wx = {"n": {"temp": 12.0, "low": 6.0, "rain": 2.0, "snow": False}}
     for d in range(1, 4):                                                       # spring days 1-3: no breeding day, no deaths
-        EC.step(m, st, d, wx, {"mast": 0.5})
+        WEC.step(m, st, d, wx, {"mast": 0.5})
     after = np.asarray(st["pop"]["roe deer"]) * m.km2
     imm = 3 * 0.002 / m.S * m.suit["roe deer"] * 15.0 * 10.0                  # the thin immigration from beyond
     assert abs(after.sum() - before - imm.sum()) < 0.01 * before
@@ -1160,7 +1160,7 @@ def test_a_watchs_scare_is_made_of_what_is_there(generated):
 
 
 def test_the_vole_phase_clock_steps_a_year_at_a_time_in_order():
-    from cybertron2.wild import ecology as EC, kinds as K
+    from cybertron2.wild import ecology as WEC, kinds as K
     from cybertron2.landgen import write as W_
     world = W_.generate({"name": "t", "seed": 7, "days": 10, "calendar": {"season": "spring", "day": 1, "season_days": 8},
                          "generate": {"seed": 7, "configuration": "settled lowland and frontier", "spacing_km": 8.0, "settlements": 4}})[0]
@@ -1173,7 +1173,7 @@ def test_the_vole_phase_clock_steps_a_year_at_a_time_in_order():
     seen = []
     for y in range(6):
         for d in range(Y):
-            EC.step(m, st, y * Y + d, WL.weather(w, sorted(set(m.nodes)), 300 * Y + y * Y + d), WL.draws(w, y * Y + d, "t"))
+            WEC.step(m, st, y * Y + d, WL.weather(w, sorted(set(m.nodes)), 300 * Y + y * Y + d), WL.draws(w, y * Y + d, "t"))
         seen.append(st["phase"]["voles and mice"])
     order = K.PHASES["voles and mice"]["order"]
     steps = [(order.index(b) - order.index(a)) % len(order) for a, b in zip(seen, seen[1:])]

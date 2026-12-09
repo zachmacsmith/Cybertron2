@@ -5,14 +5,14 @@ import threading
 import time
 import urllib.request
 
-from cybertron2.engine import api as API, run as R, views as VW
+from cybertron2.engine import api as API, run as RUN, views as VW
 
 SPEC = "cybertron2/specs/valley_s5.yaml"
 
 
 def _human_run(tmp_path, days=2):
     out = tmp_path / "play"
-    R.run(SPEC, out, days=days, bots=True, responders={"Edric": "human"})
+    RUN.run(SPEC, out, days=days, bots=True, responders={"Edric": "human"})
     return out
 
 
@@ -39,7 +39,7 @@ def test_a_person_is_shown_what_a_model_would_be_and_the_run_waits_for_them(tmp_
         assert API.answer(out, req["key"], reply) == []
         st = API.advance(out)
     assert "memory" in kinds and st["ended"]
-    assert R.run(None, out, mode="replay")["mismatches"] == []                # a person's answers replay like any other
+    assert RUN.run(None, out, mode="replay")["mismatches"] == []                # a person's answers replay like any other
 
 
 def test_the_same_over_http(tmp_path):

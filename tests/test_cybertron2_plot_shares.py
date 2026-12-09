@@ -9,7 +9,7 @@ import pytest
 
 from cybertron2.engine import day as DY
 
-from cybertron2.engine import agreements as AG, farm as FM, herds as HD, perceive as PC, prompt as PR, run as R, things as TH
+from cybertron2.engine import agreements as AG, farm as FM, herds as HD, perceive as PC, prompt as PR, run as RUN, things as TH
 from cybertron2.engine import verbs as V
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
@@ -249,11 +249,11 @@ def test_every_world_held_whole_loads_with_its_fields_as_before(path):
 
 @pytest.mark.parametrize("path", ["cybertron2/specs/valley_s5.yaml", "cybertron2/specs/hollins_s7.yaml"], ids=os.path.basename)
 def test_a_world_held_whole_runs_and_replays_with_its_fields_kept_whole(path, tmp_path):
-    R.run(path, tmp_path / "r", days=4, bots=True)
+    RUN.run(path, tmp_path / "r", days=4, bots=True)
     import json
     st = json.loads((tmp_path / "r" / "state.json").read_text())
     for pid, p in st["parcels"].items():
         if p["cover"] == "field":
             assert not p.get("shares"), pid                                            # nothing held in part, as before
-    rep = R.run(None, tmp_path / "r", mode="replay")
+    rep = RUN.run(None, tmp_path / "r", mode="replay")
     assert rep["mismatches"] == []

@@ -6,7 +6,7 @@ import io
 
 from cybertron2.engine import day as DY
 
-from cybertron2.engine import book as BK, night as N, perceive as PC, prompt as PR, view as VW
+from cybertron2.engine import book as BK, night as N, perceive as PC, prompt as PR, view as VI
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
 
@@ -65,9 +65,9 @@ def test_the_meal_line_is_in_the_beliefs_morning_and_the_old_morning():
     w = eel()
     night(w)
     PC.dawn(w)
-    msg = VW.turn(Here(w, "Peter"), Mind(w, "Peter"), opening=False)
+    msg = VI.turn(Here(w, "Peter"), Mind(w, "Peter"), opening=False)
     assert "Last night you ate " in msg.split("## You", 1)[1]
-    old = VW.turn(Here(w, "Peter"), Mind(w, "Peter"), opening=False)
+    old = VI.turn(Here(w, "Peter"), Mind(w, "Peter"), opening=False)
     assert "Last night you ate " in old.split("## You", 1)[1]
     assert Here(w, "Peter").meal_lines()[0] in old
 

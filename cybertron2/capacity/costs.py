@@ -21,17 +21,17 @@ from cybertron2.capacity import food as FD, rotation as RO
 
 
 def worker_day(w) -> float:
-    from cybertron2.capacity import cal as CL
-    t = CL.seasons(w)
+    from cybertron2.capacity import cal as CAL
+    t = CAL.seasons(w)
     return sum(float(PHYSICS["units"][s]) for s in t) / len(t)
 
 
 def _cold(w, b) -> list:
     """Each year day's cold at a building's place, or (a building not yet placed) the share of the people whose night is cold."""
-    from cybertron2.capacity import cal as CL
+    from cybertron2.capacity import cal as CAL
     if b.get("node"):
-        return [1.0 if c else 0.0 for _, c in CL.table(w, b["node"])]
-    return CL.cold_shares(w)
+        return [1.0 if c else 0.0 for _, c in CAL.table(w, b["node"])]
+    return CAL.cold_shares(w)
 
 
 def _add(d, k, q):
@@ -39,11 +39,11 @@ def _add(d, k, q):
 
 
 def capital(ctx, ls, scale, P, sim) -> dict:
-    from cybertron2.capacity import graph as GR
+    from cybertron2.capacity import graph as GRA
     w = ctx.w
     items, mats, units = [], {}, 0.0
     per_day = worker_day(w)
-    emb = GR.embodied(GR.processes(tools=ctx.level.tools, level=ctx.level, window=ctx.window, year=ctx.year))
+    emb = GRA.embodied(GRA.processes(tools=ctx.level.tools, level=ctx.level, window=ctx.window, year=ctx.year))
     embodied_total = 0.0
 
     def build(label, n, materials, u, why):

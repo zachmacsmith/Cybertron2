@@ -392,10 +392,10 @@ _NETS = {}
 
 def _run_net(land):
     """The world's river as the runs read it (wild.runs.Net from the land summary), built once a land."""
-    from cybertron2.wild import ecology as EC, runs as RU
+    from cybertron2.wild import ecology as WEC, runs as RU
     k = id(land)
     if k not in _NETS:
-        _NETS[k] = (land, RU.Net(land, EC.features(land)[0]))
+        _NETS[k] = (land, RU.Net(land, WEC.features(land)[0]))
     return _NETS[k][1]
 
 

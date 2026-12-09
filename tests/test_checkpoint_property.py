@@ -13,14 +13,14 @@ import checkpoint_property as C  # noqa: E402
 
 from cybertron2.engine import day as DY
 
-from cybertron2.engine import run as R  # noqa: E402
+from cybertron2.engine import run as RUN  # noqa: E402
 
 W0B = os.path.join(ROOT, "tests/fixtures/world0b_sonnet55.yaml")
 
 
 def _run(out):
     with contextlib.redirect_stdout(io.StringIO()):
-        R.run(W0B, out, days=2, bots=True)
+        RUN.run(W0B, out, days=2, bots=True)
     return out
 
 

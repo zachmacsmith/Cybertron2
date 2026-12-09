@@ -48,10 +48,10 @@ class Work:
 
 def handlers(core: dict) -> dict:
     """The yield kinds and their handlers: the core's, then each package's; a kind named twice is an error."""
-    from cybertron2.engine import packages as PK
+    from cybertron2.engine import packages as PKG
     out = dict(core)
-    for kind, ref in PK.slot("yields"):
+    for kind, ref in PKG.slot("yields"):
         if kind in out:
             raise KeyError(f"yield kind {kind!r} is registered twice")
-        out[kind] = PK.ref(ref)
+        out[kind] = PKG.ref(ref)
     return out

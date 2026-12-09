@@ -7,7 +7,7 @@ import numpy as np
 
 from cybertron2.engine import day as DY
 
-from cybertron2.engine import climate as CL, environment as EV, night as N, run as R
+from cybertron2.engine import climate as CL, environment as EV, night as N, run as RUN
 from cybertron2.engine.data import WEATHER
 from cybertron2.engine.world import World, load_spec
 
@@ -149,7 +149,7 @@ def test_a_run_with_the_scheduler_reads_every_place_it_touches(tmp_path):
     s["days"] = 6
     p = tmp_path / "s.yaml"
     p.write_text(yaml.safe_dump(s))
-    R.run(str(p), str(tmp_path / "out"), days=6, bots=True)                  # raises if any call site names no place
+    RUN.run(str(p), str(tmp_path / "out"), days=6, bots=True)                  # raises if any call site names no place
 
 
 def test_renewal_rules_get_the_weather_where_the_stock_is():

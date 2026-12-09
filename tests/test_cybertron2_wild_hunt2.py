@@ -10,7 +10,7 @@ from cybertron2.engine import verbs as V
 from cybertron2.wild import layer as WL
 from cybertron2.engine.data import TECHNIQUES
 from cybertron2.engine.here import Here, Mind
-from cybertron2.wild import ecology as EC, kinds as WK
+from cybertron2.wild import ecology as WEC, kinds as WK
 
 from tests.test_cybertron2_wild import _do, _hunters, build, generated  # noqa: F401
 
@@ -28,7 +28,7 @@ def _land_step(w, st, days, day0=None, history=False):
     m = WL.model(w)
     k0 = WL.eco_day(w) if day0 is None else day0
     for d in range(days):
-        EC.step(m, st, k0 + d, WL.weather(w, sorted(set(m.nodes)), w.d + d), WL.draws(w, k0 + d), history=history)
+        WEC.step(m, st, k0 + d, WL.weather(w, sorted(set(m.nodes)), w.d + d), WL.draws(w, k0 + d), history=history)
 
 
 # ---------------------------------------------------------------------------------------------------------------- stage A
@@ -54,7 +54,7 @@ def test_at_day_0_game_near_a_village_is_thinner_and_warier_than_a_days_walk_out
     near = [i for i in range(m.n) if m.busy[i] > 0.3]
     out = [i for i in range(m.n) if m.busy[i] < 0.05]
     for k in ("roe deer", "red deer"):
-        hab = EC.suitability(m.f, m.kinds[k])                                       # the land's own habitat, before people
+        hab = WEC.suitability(m.f, m.kinds[k])                                       # the land's own habitat, before people
         per = lambda idx: sum(float(st["pop"][k][i]) * float(m.km2[i]) for i in idx) / max(1e-9, sum(float(hab[i]) * float(m.km2[i]) for i in idx))
         wary = lambda idx: sum(float(st["wary"][k][i]) * float(m.km2[i]) for i in idx) / sum(float(m.km2[i]) for i in idx)
         assert per(near) < per(out), k                                             # thinner for the habitat there
@@ -89,13 +89,13 @@ def test_a_kind_that_keeps_a_home_range_refills_a_halved_wood_slowly_at_first(ge
     def inflow(fidelity, days):
         kinds = copy.deepcopy(WK.KINDS)
         kinds["roe deer"]["fidelity"] = fidelity
-        mm = EC.Model(land, kinds=kinds, Y=w.year_days(), knobs=m.knobs)
+        mm = WEC.Model(land, kinds=kinds, Y=w.year_days(), knobs=m.knobs)
         st = copy.deepcopy(w.s["wild"]["state"])
         st0 = float(st["pop"]["roe deer"][ring])
         p = list(st["pop"]["roe deer"]); p[ring] *= 0.5; st["pop"]["roe deer"] = p
         k0 = WL.eco_day(w)
         for d in range(days):
-            EC.step(mm, st, k0 + d, WL.weather(w, sorted(set(mm.nodes)), w.d + d), WL.draws(w, k0 + d))
+            WEC.step(mm, st, k0 + d, WL.weather(w, sorted(set(mm.nodes)), w.d + d), WL.draws(w, k0 + d))
         return float(st["pop"]["roe deer"][ring]) / st0
     assert inflow(0.8, 3) < inflow(0.0, 3)                                        # few come in in the first days
 
@@ -105,13 +105,13 @@ def test_fast_breeders_give_birth_through_the_season_and_once_a_year_breeders_in
     land = {"km": 0.15, "areas": {"a0": {"kind": "wild", "node": "s1", "km2": 10.0, "xy_km": [0, 0], "cover": {"pasture": 5.0, "forest": 5.0},
                                          "eco": {}, "old_wood_km2": 0, "wet": 0.2, "elevation": 50, "temp": 9, "rock": 0, "river_km": 0,
                                          "big_river_km": 0, "lake_km2": 0}}, "links": [], "home": {}}
-    m = EC.Model(land, Y=32)
+    m = WEC.Model(land, Y=32)
     st = m.initial()
     wx = {"s1": {"temp": 10.0, "low": 4.0, "rain": 3.0, "snow": False}}
     seen = {"brown hare": [], "roe deer": []}
     for d in range(4):                                                           # the first days of spring
         before = {k: float(st["pop"][k][0]) for k in seen}
-        EC.step(m, st, d, wx, {"mast": 0.5})
+        WEC.step(m, st, d, wx, {"mast": 0.5})
         for k in seen:
             seen[k].append(float(st["pop"][k][0]) / max(before[k], 1e-12))
     assert all(x > 1.0 for x in seen["brown hare"])                            # born each day

@@ -6,7 +6,7 @@ import pytest
 
 pytest.importorskip("pyarrow")
 
-from cybertron2.engine import exchange as EX, journal as JN, run as R, views as VW   # noqa: E402
+from cybertron2.engine import exchange as EX, journal as JN, run as RUN, views as VW   # noqa: E402
 
 SPEC = "cybertron2/specs/valley_s5.yaml"
 SECRET = "SESSION-5ec2e7-id"
@@ -26,14 +26,14 @@ def model_run(tmp_path_factory):
                           "tell": [{"to": "Edric", "text": "Meet me at the copse."}]})
         return raw, json.loads(raw), "", {"input_tokens": 3, "session": SECRET}
     llm._api = api
-    gate = R.start_gate                     # conftest's gate stub is per test; this run is made once for the module, before it
-    R.start_gate = lambda spec, ungated=False: {"line": "gate: not checked (tests)", "verdict": "not checked", "ungated": False,
+    gate = RUN.start_gate                     # conftest's gate stub is per test; this run is made once for the module, before it
+    RUN.start_gate = lambda spec, ungated=False: {"line": "gate: not checked (tests)", "verdict": "not checked", "ungated": False,
                                                 "refuse": [], "waived": []}
     try:
-        R.run(SPEC, out, backend="api", days=3)
+        RUN.run(SPEC, out, backend="api", days=3)
     finally:
         llm._api = real
-        R.start_gate = gate
+        RUN.start_gate = gate
     return out, seen
 
 
@@ -51,7 +51,7 @@ def test_export_import_and_replay_reproduce_the_run(model_run, tmp_path):
     assert man["journal"]["checkpoints"]["rows"] == len(VW.steps(run))
     back = EX.import_(exp, tmp_path / "back")
     assert _tables(back / "run.db") == _tables(run / "run.db")             # exactly
-    rep = R.run(None, back, backend="api", mode="replay")
+    rep = RUN.run(None, back, backend="api", mode="replay")
     assert rep["mismatches"] == [] and rep["checked"] == len(VW.steps(run))
     (exp / "journal" / "events.parquet").write_bytes(b"tampered")
     with pytest.raises(SystemExit):

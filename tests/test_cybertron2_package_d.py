@@ -6,7 +6,7 @@ import pytest
 
 from cybertron2.engine import day as DY
 
-from cybertron2.engine import generate as G, life as LF, night as N
+from cybertron2.engine import generate as GEN, life as LF, night as N
 from cybertron2.engine import verbs as V
 from cybertron2.engine.data import LIFE
 from cybertron2.engine.here import Here, Mind
@@ -261,7 +261,7 @@ def test_a_generated_world_is_dated_in_days():
     base = load_spec("cybertron2/specs/valley.yaml") if __import__("os").path.exists("cybertron2/specs/valley.yaml") else None
     if base is None:
         pytest.skip("no valley base")
-    spec = G.build(copy.deepcopy(base), 5)
+    spec = GEN.build(copy.deepcopy(base), 5)
     for n, a in spec["agents"].items():
         assert isinstance(a["born"], int) and a["born"] <= 0
         assert LF.stage_of(-a["born"], LF.lifespan()) == a["stage"]

@@ -264,7 +264,7 @@ def test_the_build_shapes_upgrade_face_is_read_from_the_registry(w0b):
 
 # ---------------------------------------------------------------------- the wave's regressions (wave_regressions.md 2, 3, 10, 11)
 def test_the_gear_line_reaches_the_beliefs_view_from_the_one_source():
-    from cybertron2.engine import gear as GE, view as VW
+    from cybertron2.engine import gear as GE, view as VI
     eel = build(EEL)
     c = eel.s["containers"][eel.hands("Peter")]
     for _ in range(400):                                                       # wear pieces down to broken (wave_regressions probe)
@@ -274,9 +274,9 @@ def test_the_gear_line_reaches_the_beliefs_view_from_the_one_source():
     here, mind = Here(eel, "Peter"), Mind(eel, "Peter")
     line = here.gear_line()
     assert line.startswith("Of your gear: ") and "wicker trap" in line, line
-    assert line in VW.turn(here, mind, opening=True)
-    assert line in VW.turn(Here(eel, "Peter"), Mind(eel, "Peter"), opening=False)
-    assert line in VW.turn(Here(eel, "Peter"), Mind(eel, "Peter"), True)
+    assert line in VI.turn(here, mind, opening=True)
+    assert line in VI.turn(Here(eel, "Peter"), Mind(eel, "Peter"), opening=False)
+    assert line in VI.turn(Here(eel, "Peter"), Mind(eel, "Peter"), True)
 
 
 def test_craft_lines_keep_where_they_came_from():
@@ -287,13 +287,13 @@ def test_craft_lines_keep_where_they_came_from():
 
 
 def test_waiting_today_is_shown_each_morning_in_a_beliefs_world(eel, monkeypatch):
-    from cybertron2.engine import view as VW
+    from cybertron2.engine import view as VI
     from cybertron2.engine.here import Here as H
     monkeypatch.setattr(H, "book_waiting_lines", lambda self: ["Waiting today: tend the Smokehouse (rule 1)."])
-    VW.turn(Here(eel, "Nichola"), Mind(eel, "Nichola"), opening=True)
+    VI.turn(Here(eel, "Nichola"), Mind(eel, "Nichola"), opening=True)
     m = eel.s["mind"]["Nichola"]
     m["view"] = m.pop("view_next")                                             # the morning's snapshot made current (perceive.py)
-    later = VW.turn(Here(eel, "Nichola"), Mind(eel, "Nichola"), opening=False)
+    later = VI.turn(Here(eel, "Nichola"), Mind(eel, "Nichola"), opening=False)
     assert "Waiting today: tend the Smokehouse (rule 1)." in later
 
 

@@ -125,9 +125,9 @@ def _steady(ctx, key, res):
     """The best steady take a night, and the stock it stands at, by the engine's own renewal step, for each year day."""
     from cybertron2.engine import renewal as RN, night as NI
     top = max(float(res["K"]), float(res.get("run_K", 0) or 0))
-    from cybertron2.capacity import cal as CL
+    from cybertron2.capacity import cal as CAL
     out, memo = [], {}
-    for season in CL.seasons(ctx.w):                                           # renewal reads the season (its ctx), not the frost
+    for season in CAL.seasons(ctx.w):                                           # renewal reads the season (its ctx), not the frost
         if season not in memo:
             c = {"winter": NI.slow_season(season), "season": season}
             memo[season] = msy(lambda S: RN.step(ctx.w.p, key, {**res, "S": S}, c), top)

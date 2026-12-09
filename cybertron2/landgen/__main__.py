@@ -6,7 +6,7 @@ import sys
 
 import yaml
 
-from cybertron2.landgen import settle as ST, write as W
+from cybertron2.landgen import settle as LST, write as W
 
 
 def main(argv=None) -> int:
@@ -23,7 +23,7 @@ def main(argv=None) -> int:
         spec = yaml.safe_load(f)
     try:
         world, cells, report = W.generate(spec, args.spec, people=args.people, describe=args.describe, out_path=args.out)
-    except ST.Refused as e:
+    except LST.Refused as e:
         print(f"refused: {e}", file=sys.stderr)
         return 2
     if report["refused"]:

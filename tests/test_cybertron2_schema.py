@@ -7,7 +7,7 @@ import zlib
 
 import pytest
 
-from cybertron2.engine import run as R, schema as S
+from cybertron2.engine import run as RUN, schema as S
 
 SPECS = ("cybertron2/specs/valley_s5.yaml", "cybertron2/specs/combe.yaml", "cybertron2/specs/wenbridge.yaml",
          "cybertron2/specs/goal_probe/harm_none.yaml", "cybertron2/specs/goal_probe/food_none.yaml")
@@ -23,7 +23,7 @@ def test_the_declared_shape_matches_its_version():
 @pytest.mark.parametrize("spec", SPECS)
 def test_every_checkpoint_of_a_bot_run_holds_only_declared_fields_and_its_version(spec, tmp_path):
     out = tmp_path / "run"
-    R.run(spec, out, days=3, bots=True)
+    RUN.run(spec, out, days=3, bots=True)
     con = sqlite3.connect(str(out / "run.db"))
     meta = dict(con.execute("SELECT key, value FROM meta"))
     assert json.loads(meta["world_schema"]) == S.WORLD_SCHEMA

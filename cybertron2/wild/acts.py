@@ -10,9 +10,9 @@ def take(w) -> None:
     (brief 4b §3.1), else one's own hunt; a hunt is practised by how it went (layer.practise, 4c §3.3), placed gear by having done it."""
     w.gives = None
     if w.t.get("set"):
-        from cybertron2.wild import placed as PL
-        w.word = PL.lay(w.here, w.mind, w.tech, w.key, w.place_name, w.a.get("qty")) if w.a.get("_new_set") else \
-            PL.named_alone(w.here, w.mind, w.tech, w.key, w.place_name, w.a)
+        from cybertron2.wild import placed as PLD
+        w.word = PLD.lay(w.here, w.mind, w.tech, w.key, w.place_name, w.a.get("qty")) if w.a.get("_new_set") else \
+            PLD.named_alone(w.here, w.mind, w.tech, w.key, w.place_name, w.a)
         w.success = True
         return
     w.self_practised = True

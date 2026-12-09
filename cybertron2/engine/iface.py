@@ -303,10 +303,10 @@ def craft_line(here, mind, tech, lvl, uni) -> str:
     """One craft on its own line, at the detail the person's familiarity gives (D2-352). Aware crafts are not lines: `known_of`."""
     from cybertron2.engine import knowledge as KN, shapes as SH
     from cybertron2.engine.data import TECHNIQUES
-    from cybertron2.engine import craft_lines as CL
+    from cybertron2.engine import craft_lines as CLN
     t = TECHNIQUES[tech]
     name = craft_name(tech)
-    written = CL.version(tech, lvl) if CL.on(here) else None              # the written lines, in place of does and hint (W-209)
+    written = CLN.version(tech, lvl) if CLN.on(here) else None              # the written lines, in place of does and hint (W-209)
     does = written or KN.doing(tech)
     if written:
         t = {k: v for k, v in t.items() if k != "hint"}
@@ -336,14 +336,14 @@ def craft_line(here, mind, tech, lvl, uni) -> str:
 def known_of(mind, techs, here=None) -> str:
     """Crafts and ways only known of (D2-352): their names and who does them, nothing more; with the written lines on (W-209),
     a craft's aware version after its name."""
-    from cybertron2.engine import craft_lines as CL
+    from cybertron2.engine import craft_lines as CLN
     from cybertron2.engine.data import TECHNIQUES
     out = []
     for t in techs:
         r = mind.know.get(t) or {}
         src = r.get("source") if isinstance(r, dict) else None
         name = TECHNIQUES[t]["label"] if TECHNIQUES[t].get("modifies") else craft_name(t)
-        gist = CL.version(t, "aware") if CL.on(here) and not TECHNIQUES[t].get("modifies") else None
+        gist = CLN.version(t, "aware") if CLN.on(here) and not TECHNIQUES[t].get("modifies") else None
         name = f"{name}: {gist}" if gist else name
         out.append(f"{name} ({src})" if src else name)
     return "; ".join(out)

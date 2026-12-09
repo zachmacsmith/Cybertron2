@@ -28,6 +28,6 @@ def pytest_collection_modifyitems(config, items):
 def _no_start_gate(request, monkeypatch):
     if request.node.get_closest_marker("gate") or request.module.__name__.endswith("test_cybertron2_start_gate"):
         return
-    from cybertron2.engine import run as R
-    monkeypatch.setattr(R, "start_gate", lambda spec, ungated=False: {
+    from cybertron2.engine import run as RUN
+    monkeypatch.setattr(RUN, "start_gate", lambda spec, ungated=False: {
         "line": "gate: not checked (tests)", "verdict": "not checked", "ungated": False, "refuse": [], "waived": []})

@@ -221,13 +221,13 @@ KNOBS = [("cook", "raw", "milled"), ("store", "open", "granary"), ("rotation", "
 
 def sensitivity_data(w, nodes=None) -> dict:
     from dataclasses import replace
-    from cybertron2.capacity import levels as LV, model as M
-    base = LV.LEVELS["worked"]
-    names = [n for k, v in M.homes_by_node(w).items() if nodes is None or k in nodes for n in v]
-    m = M.mix(w, names) if names else M.mix(w)
+    from cybertron2.capacity import levels as LVL, model as MDL
+    base = LVL.LEVELS["worked"]
+    names = [n for k, v in MDL.homes_by_node(w).items() if nodes is None or k in nodes for n in v]
+    m = MDL.mix(w, names) if names else MDL.mix(w)
     def P(lv):
-        ctx = M.context(w, lv)
-        return M.people_supported(ctx, M.lots(ctx, M.flows(ctx, nodes)), m)
+        ctx = MDL.context(w, lv)
+        return MDL.people_supported(ctx, MDL.lots(ctx, MDL.flows(ctx, nodes)), m)
     out = {"base": P(base), "knobs": []}
     for k, lo, hi in KNOBS:
         out["knobs"].append((k, lo, hi, P(replace(base, **{k: lo})), P(replace(base, **{k: hi}))))

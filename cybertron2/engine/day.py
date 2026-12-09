@@ -18,8 +18,8 @@ from dataclasses import dataclass
 
 from cybertron2.engine import minds as MD
 from cybertron2.engine import forests as FO
-from cybertron2.engine import agreements as AG, fuse as FU, knowledge as KN, life as LF, night as N, perceive as PC, prompt as PR, roads as RD, settle as ST, verbs as V
-from cybertron2.engine import evening as EVN, memory as MEM, tags as TG, view as VW
+from cybertron2.engine import agreements as AG, fuse as FUS, knowledge as KN, life as LF, night as N, perceive as PC, prompt as PR, roads as RD, settle as ST, verbs as V
+from cybertron2.engine import evening as EVN, memory as MEM, tags as TG, view as VI
 from cybertron2.engine import core as CORE
 from cybertron2.engine import shapes as SHAPES
 from cybertron2.engine.data import EDIBLE
@@ -466,8 +466,8 @@ def dawn(w) -> None:
             continue
         if t and t["arrive"] <= w.d:
             arrive(w, name, t, dawn=True)
-    from cybertron2.engine import packages as PK                           # the packages' dawn (the `dawn` slot): the river's cue
-    for f in PK.calls("dawn"):                                             # (u8 §2.2), before the day's acts
+    from cybertron2.engine import packages as PKG                           # the packages' dawn (the `dawn` slot): the river's cue
+    for f in PKG.calls("dawn"):                                             # (u8 §2.2), before the day's acts
         f(w)
     for sg in w.spec.get("signs") or []:
         if int(sg["day"]) - 1 == w.d:
@@ -761,7 +761,7 @@ def fuse_calls(w, today, woke, results, talk_log, openings, systems, backend, co
                                                offers, woke[n]["acts"], last=last) for n in members}   # not one's own words back
             replies.update(ask(texts))
     for n, x in woke.items():
-        lines = FU.answer(w, today, n, x, replies.get(n) or {})
+        lines = FUS.answer(w, today, n, x, replies.get(n) or {})
         results.setdefault(n, []).extend([("On the road: " if w.at(n) is None else "In the night: ") + y for y in lines])
     for e in meetings.values():
         for f in RD.settle_meeting(w, e):
@@ -857,7 +857,7 @@ def decide_step(r: Run, d: Day, day: int):
     d.names = w.agents_acting()
     d.at_day = {n: w.at(n) for n in d.names}
     d.systems = {n: PR.system_prompt(Here(w, n), Mind(w, n)) for n in d.names}
-    turn = VW.turn                                                      # the message from beliefs (38.40 §9)
+    turn = VI.turn                                                      # the message from beliefs (38.40 §9)
     d.openings = {n: TG.render(w, n, turn(Here(w, n), Mind(w, n), opening=True)) for n in d.names}
     d.users = {n: TG.render(w, n, turn(Here(w, n), Mind(w, n), opening=False)) for n in d.names}
     # a meeting called for this morning (D4-77)
@@ -1069,7 +1069,7 @@ def nightfall_step(r: Run, d: Day, day: int):
     w = r.w
     N.departures(w, d.today)                                              # nightfall: those leaving are on their first stretch
     d.road_rec = RD.night(w, d.today)                                       # the roads tonight (world/roads.md)
-    d.woke = FU.plan(w, d.today)                                            # fuse events: the urgent calls (D2-80 to D2-84)
+    d.woke = FUS.plan(w, d.today)                                            # fuse events: the urgent calls (D2-80 to D2-84)
     d.last_system.update(d.systems)
     if d.woke:
         fuse_calls(w, d.today, d.woke, d.results, d.talk_log, d.openings, d.last_system, r.backend, r.conv, r.workers, d.extra_cost,
@@ -1090,7 +1090,7 @@ def night_record_step(r: Run, d: Day, day: int):
     lines, and the day's turns written."""
     w = r.w
     d.rec = d.night.rec
-    d.rec["fuse"] = FU.record(d.today)
+    d.rec["fuse"] = FUS.record(d.today)
     d.rec["road"] = d.road_rec
     d.per = PC.evening(w, d.attend, d.today, skip=d.today.get("day_seen"))     # with an evening: only what came after it (D4-82)
     d.nights = night_lines(w, d.rec)

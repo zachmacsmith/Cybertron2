@@ -5,7 +5,7 @@ import copy
 from cybertron2.engine import day as DY
 
 from cybertron2.engine import knowledge as KN, labour as LA, needs as NE, night as N, verbs as V, wear as WE
-from cybertron2.engine import view as VW
+from cybertron2.engine import view as VI
 from cybertron2.engine.data import PHYSICS
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import SEASONS, World, load_spec
@@ -166,4 +166,4 @@ def test_hard_work_and_the_hunger_it_brings_are_felt():
     rec2 = N.night(w2)
     assert any("pushed past your strength" in x for x in DY.night_lines(w2, rec2)[n])
     w2.s["people"][n]["tired"] = {"day": w2.d, "units": 1}
-    assert "worn out from yesterday" in VW.turn(Here(w2, n), Mind(w2, n))
+    assert "worn out from yesterday" in VI.turn(Here(w2, n), Mind(w2, n))

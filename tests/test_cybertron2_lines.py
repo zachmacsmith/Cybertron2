@@ -6,7 +6,7 @@ import copy
 
 import pytest
 
-from cybertron2.engine import founders as FD, gear as GE, livelihoods as LV, process as PROC
+from cybertron2.engine import founders as FDR, gear as GE, livelihoods as LV, process as PROC
 from cybertron2.engine.data import CROPS, FITTINGS, HERDS, ITEMS, PHYSICS, TECHNIQUES as T, WATER_WORKS
 
 
@@ -149,7 +149,7 @@ def emptied():
 
 
 def line(world, rep, who, i):
-    return FD.render(world, who, rep, ids=[i])["lines"].get(i)
+    return FDR.render(world, who, rep, ids=[i])["lines"].get(i)
 
 
 def keeper_of(rep, hh, kind):
@@ -173,14 +173,14 @@ def _row_ids(r):
 
 
 def test_every_id_a_built_livelihood_names_has_a_template_and_every_livelihood_a_neighbour_line():
-    missing = sorted({i for lv in BUILT for i in _row_ids(LV.ROWS[lv]) if i not in FD.TEMPLATES})
+    missing = sorted({i for lv in BUILT for i in _row_ids(LV.ROWS[lv]) if i not in FDR.TEMPLATES})
     assert not missing, missing
-    assert sorted(set(BUILT) - set(FD.NB)) == []
+    assert sorted(set(BUILT) - set(FDR.NB)) == []
     for kind, h in LV.HOLDINGS.items():
         if h.get("keeper_line"):
-            assert h["keeper_line"] in FD.TEMPLATES and h["keeper_line"] in FD.KEEPER, kind
-    assert {p for lv in BUILT for i in _row_ids(LV.ROWS[lv]) for p in [i[:2]]} <= set(FD.SOURCE)
-    assert not any(k.startswith(("FO", "TA")) for k in FD.TEMPLATES)                      # D2-318, D2-327: deferred
+            assert h["keeper_line"] in FDR.TEMPLATES and h["keeper_line"] in FDR.KEEPER, kind
+    assert {p for lv in BUILT for i in _row_ids(LV.ROWS[lv]) for p in [i[:2]]} <= set(FDR.SOURCE)
+    assert not any(k.startswith(("FO", "TA")) for k in FDR.TEMPLATES)                      # D2-318, D2-327: deferred
 
 
 def test_the_fill_finds_fields_an_ox_team_and_a_herd_and_names_their_keepers(filled):
@@ -207,18 +207,18 @@ def test_every_id_wanted_can_produce_has_a_template(filled):
     ew, erep = M.remake()
     for world, r in ((w, rep), (ew, erep)):
         for n in world["agents"]:
-            for i in FD.wanted(world, n, r):
+            for i in FDR.wanted(world, n, r):
                 if i.startswith("NB-"):
-                    assert i[3:].split(":")[0] in FD.NB, (n, i)
+                    assert i[3:].split(":")[0] in FDR.NB, (n, i)
                 elif i.startswith("NV-"):                                      # D2-349: another village's household
                     assert i[3:].split(":")[0] in LV.ROWS, (n, i)
                 else:
-                    assert i in FD.TEMPLATES, (n, i)
+                    assert i in FDR.TEMPLATES, (n, i)
     import inspect
     import re
-    src = inspect.getsource(FD.wanted)
+    src = inspect.getsource(FDR.wanted)
     literal = set(re.findall(r'"((?:BS|PE|HH|HL)\d*)"', src)) | {"BS%d" % k for k in range(1, 10)}
-    assert sorted(i for i in literal if i not in FD.TEMPLATES) == []
+    assert sorted(i for i in literal if i not in FDR.TEMPLATES) == []
 
 
 @pytest.mark.parametrize("kind", [k for k, h in LV.HOLDINGS.items() if h.get("keeper_line")])
@@ -228,8 +228,8 @@ def test_each_holdings_keeper_gets_its_keeper_line(filled, kind):
     w, rep = filled
     hh = next(h for h, x in rep["households"].items() if x["holds"].get(kind) and (h != "Hobb" or kind != "herd"))
     k = keeper_of(rep, hh, kind)
-    kl = FD.keeper_line(kind, rep["households"][hh]["livelihoods"])
-    assert kl == LV.HOLDINGS[kind]["keeper_line"] and kl in FD.wanted(w, k, rep)
+    kl = FDR.keeper_line(kind, rep["households"][hh]["livelihoods"])
+    assert kl == LV.HOLDINGS[kind]["keeper_line"] and kl in FDR.wanted(w, k, rep)
     assert kl in rep["lines"][k]["ids"], (kind, k, rep["lines"][k])
     assert next(y for y in w["agents"][k]["kept"] if y["text"] == line(w, rep, k, kl))["source"] == "a holding"
     keeps = {who for ref, who in rep["households"][hh]["keepers"].items() if ref in rep["households"][hh]["holds"][kind]}
@@ -250,7 +250,7 @@ def test_the_heads_seed_and_stores_lines_and_the_elders_winters(filled, emptied)
     w2 = copy.deepcopy(w)
     w2["history"] += [{"text": "a hard winter", "kind": "winter", "who": [], "day": -12}]   # two in one world year: no facts
     assert line(w2, rep, "Osbert", "PE3") is None
-    assert "PE3" in FD.wanted(w, "Osbert", rep) and "HH2" in FD.wanted(w, "Ralph", rep) and "HH4" in FD.wanted(w, "Ralph", rep)
+    assert "PE3" in FDR.wanted(w, "Osbert", rep) and "HH2" in FDR.wanted(w, "Ralph", rep) and "HH4" in FDR.wanted(w, "Ralph", rep)
 
 
 # ---------------------------------------------------------------------- each line, rendered and checked against what it reads
@@ -258,12 +258,12 @@ def test_every_built_template_fires_on_the_fixture(filled):
     w, rep = filled
     fired = set()
     for n in w["agents"]:
-        r = FD.render(w, n, rep)
+        r = FDR.render(w, n, rep)
         fired |= {i.split("-")[0] if i.startswith("NB-") else i for i in r["lines"]}
         fired |= {f"NB-{i[3:].split(':')[0]}" for i in r["lines"] if i.startswith("NB-")}
     waits = {"FI13", "FI14", "HU8", "BU5", "WO3", "WO4", "BA2", "BA4", "BA5", "CO3"}     # [built: x] the engine lacks
     waits |= {"MI4"}                                    # a run going up past the mill: the fixture has no wild land (W-111; below)
-    mine = {i for i in FD.TEMPLATES if i[:2] in ("FA", "HE", "HU", "SM", "MI", "BU", "WO", "BA", "CO", "TR", "CT")} | {"SA6", "SA7"}
+    mine = {i for i in FDR.TEMPLATES if i[:2] in ("FA", "HE", "HU", "SM", "MI", "BU", "WO", "BA", "CO", "TR", "CT")} | {"SA6", "SA7"}
     assert sorted(mine - waits - fired) == []
     assert sorted(f"NB-{lv}" for lv in BUILT if f"NB-{lv}" not in fired) == []
     for i in waits:                                                                      # never rendered while the engine lacks them
@@ -308,7 +308,7 @@ def test_the_herders_lines_state_the_engines_figures(filled):
     assert "fen half as well" in line(w, rep, "Robert", "HE4") and PHYSICS["cattle"]["grazing"]["fen"] == 0.5
     he5 = line(w, rep, "Robert", "HE5")
     assert f"{T['cheese']['inputs']['milk']:g} kilos of it" in he5 and f"about {round(T['cheese']['gives']['cheese'])} of cheese" in he5
-    assert he5.endswith(f"cheese keeps {FD._keep('cheese')}.")
+    assert he5.endswith(f"cheese keeps {FDR._keep('cheese')}.")
     assert line(w, rep, "Robert", "HE6") is not None
     he7 = line(w, rep, keeper_of(rep, "Hayward", "herd"), "HE7")
     assert he7 == "Our herd is 4 cows, a bull and a calf, kept on the Common; 2 of the cows are in milk."
@@ -323,7 +323,7 @@ def test_the_hunters_lines_state_the_engines_figures(filled):
     hu3 = line(w, rep, "Godfrey", "HU3")
     assert hu3.startswith("In autumn the stags roar") and "early in summer the hinds drop their calves" in hu3
     hu4 = line(w, rep, "Godfrey", "HU4")
-    assert "the wolf and, in a hungry spring, the bear" in hu4 and f"goes off in {FD._keep('meat')}" in hu4
+    assert "the wolf and, in a hungry spring, the bear" in hu4 and f"goes off in {FDR._keep('meat')}" in hu4
     assert line(w, rep, "Godfrey", "HU6") == "The Holt, a day off, holds game; a camp there saves the walk home each night."
     hu7 = line(w, rep, "Godfrey", "HU7")
     assert f"about {round(1 / GE.RECIPES['snares']['inputs']['cord'])} to a kilo" in hu7
@@ -359,13 +359,13 @@ def test_the_smiths_lines_state_the_engines_figures(filled):
 def test_the_millers_lines_state_the_engines_figures(filled, monkeypatch):
     w, rep = filled
     mi1 = line(w, rep, "William", "MI1")
-    assert "about half as far again" in mi1 and f"flour keeps {FD._keep('flour')}, grain {FD._keep('grain')}" in mi1
+    assert "about half as far again" in mi1 and f"flour keeps {FDR._keep('flour')}, grain {FDR._keep('grain')}" in mi1
     assert "in summer" in line(w, rep, "William", "MI2")
     mi3 = line(w, rep, keeper_of(rep, "Miller", "mill"), "MI3")
     assert f"up to {T['water mill']['inputs']['grain']:g} kilos" in mi3 and "once a year" in mi3
     assert f"after about {FITTINGS['millstones']['wear']['life']:g} kilos ground" in mi3
     assert line(w, rep, keeper_of(rep, "Miller", "mill"), "MI4") is None     # no run passes a world without the wild land (W-111)
-    monkeypatch.setattr(FD, "_runs_at", lambda world, node, kind: True)         # with a run going up past the mill
+    monkeypatch.setattr(FDR, "_runs_at", lambda world, node, kind: True)         # with a run going up past the mill
     mi4 = line(w, rep, keeper_of(rep, "Miller", "mill"), "MI4")
     assert WATER_WORKS["mill"]["stop"] == 0.5 and "half the fish going up are held below" in mi4 and "turns at half" in mi4
     mi5 = line(w, rep, keeper_of(rep, "Miller", "oven"), "MI5")
@@ -419,7 +419,7 @@ def test_the_traders_and_cottagers_lines(filled):
     assert "the Marshs at the eel run in autumn" in ct2 or "at reaping in summer" in ct2
     assert line(w, rep, "Wat", "CT3").startswith("What Thorpe Common gives, grass for a beast")
     assert "spin and make baskets" in line(w, rep, "Wat", "CT4")
-    nb = FD.render(w, "Wat", rep, ids=["NB-trader:Carter"])["lines"]["NB-trader:Carter"]
+    nb = FDR.render(w, "Wat", rep, ids=["NB-trader:Carter"])["lines"]["NB-trader:Carter"]
     assert nb == "Gilbert of the Carters carries between Wendle and Thorpe; ask them for what is not made here."
 
 
@@ -427,7 +427,7 @@ def test_the_holdings_lines_name_every_holding_and_its_keeper(filled):
     w, rep = filled
     hl = line(w, rep, "Hugh", "HL")
     assert "the Long Field and the Infield, which" in hl and "the ox team and plough, which" in hl and "beasts on" not in hl
-    assert len(hl.split()) <= FD.LINE_WORDS
+    assert len(hl.split()) <= FDR.LINE_WORDS
     assert "Wendle Mill on Mill Mead, which" in line(w, rep, "Matilda", "HL") and "the Bakehouse, where" in line(w, rep, "Matilda", "HL")
 
 
@@ -441,12 +441,12 @@ def test_every_conditional_line_drops_on_the_bare_village(emptied):
     w, rep = emptied
     for i in CONDITIONAL:
         for n in w["agents"]:
-            r = FD.render(w, n, rep, ids=[i])
+            r = FDR.render(w, n, rep, ids=[i])
             assert i not in r["lines"] and r["skipped"] == [i], (i, n, r["lines"].get(i))
-    assert FD.render(w, "Wat", rep, ids=["NB-trader:Carter"])["skipped"] == ["NB-trader:Carter"]
+    assert FDR.render(w, "Wat", rep, ids=["NB-trader:Carter"])["skipped"] == ["NB-trader:Carter"]
     alone = {"households": {"Smith": rep["households"]["Smith"]}}                      # nobody in reach wants copper work
-    assert FD.render(w, "Simon", alone, ids=["SM6"])["skipped"] == ["SM6"]
-    assert FD.render(w, "John", {"households": {"Wright": rep["households"]["Wright"]}}, ids=["BU6"])["skipped"] == ["BU6"]
+    assert FDR.render(w, "Simon", alone, ids=["SM6"])["skipped"] == ["SM6"]
+    assert FDR.render(w, "John", {"households": {"Wright": rep["households"]["Wright"]}}, ids=["BU6"])["skipped"] == ["BU6"]
     hu4 = line(w, rep, "Godfrey", "HU4")
     assert "the fox and the crows" in hu4 and "wolf" not in hu4                          # a clause's condition, not the line's
 
@@ -462,9 +462,9 @@ def test_every_founder_of_the_fixture_fits_the_cap(filled):
     w, rep = filled
     for n, x in rep["lines"].items():
         assert not x["over"] and not x["long"], (n, x)
-        assert x["seeded"] <= FD.CAP_LINES and x["words"] <= FD.CAP_WORDS, (n, x)
+        assert x["seeded"] <= FDR.CAP_LINES and x["words"] <= FDR.CAP_WORDS, (n, x)
         k = w["agents"][n].get("kept") or []
-        assert len(k) == x["seeded"] and all(len(y["text"].split()) <= FD.LINE_WORDS for y in k), n
+        assert len(k) == x["seeded"] and all(len(y["text"].split()) <= FDR.LINE_WORDS for y in k), n
     for n in ("Ralph", "Simon", "William", "Robert"):                                    # the heads keep their protected lines
         ids = rep["lines"][n]["ids"]
         assert {"HH1", "HH3", "HH7", "HH9", "PE1"} <= set(ids), n

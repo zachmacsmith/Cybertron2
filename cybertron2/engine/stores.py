@@ -114,12 +114,12 @@ def suits(row, item) -> bool:
 
 def _cap(name, b, n) -> float:
     from cybertron2.engine import buildings as BL
-    from cybertron2.engine.data import FITTINGS as F
+    from cybertron2.engine.data import FITTINGS as FIT
     r = SPACES[name]
     if r["by"] == "footprint":
         return float(r["holds"]) * BL.footprint(b)
     if r["by"] == "space":
-        return float(r["holds"]) * int(F[name].get("spaces", 1)) * n
+        return float(r["holds"]) * int(FIT[name].get("spaces", 1)) * n
     if r["by"] == "floor":
         return float(r["holds"]) * BL.floor(b)
     return float(r["holds"]) * n
@@ -180,13 +180,13 @@ def portions(b, goods, book=None, season=None, cold=False) -> dict:
     import math
 
     from cybertron2.engine import buildings as BL
-    from cybertron2.engine.data import FITTINGS as F
+    from cybertron2.engine.data import FITTINGS as FIT
     from cybertron2.engine.data import ITEMS as I
     fit = b.get("fittings") or {}
     room = {}
     for name in SPACE_ORDER:
         n = int(fit.get(name, 0) or 0)
-        if n and name in F:
+        if n and name in FIT:
             room[name] = _cap(name, b, n)
     for k, n in containers_in(goods).items():
         room[k] = float(CONTAINERS[k]["holds"]) * n

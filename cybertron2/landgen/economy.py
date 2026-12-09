@@ -113,8 +113,8 @@ def run_balance(w, days: int, nid=None, folk=None) -> dict:
     hearths = max(1, -(-len(folk) // int(CAP.PEOPLE_A_HEARTH)))                # households keep a fire each; about 4.5 to a hearth
     homes = {h for n in folk for h in w.homes(n) if (w.s["buildings"][h].get("fittings") or {}).get("hearth")}
     hearths = max(hearths if not homes else 0, len(homes))
-    from cybertron2.capacity import cal as CL                                  # the cold where the people are (D4-111)
-    cold = sum(CL.cold_share(w, d, None if nid is None else {nid}) for d in range(w.d, w.d + days))
+    from cybertron2.capacity import cal as CAL                                  # the cold where the people are (D4-111)
+    cold = sum(CAL.cold_share(w, d, None if nid is None else {nid}) for d in range(w.d, w.d + days))
     hp = w.p["heat"]
     need_heat = hearths * ((days - cold) * float(hp["normal"]) + cold * float(hp["cold"]))
     have_heat = _stock(w, "heat") + sum(CAP.wood_flow(p) for p in w.s["parcels"].values()) * CAP.FIREWOOD_HEAT * days / year

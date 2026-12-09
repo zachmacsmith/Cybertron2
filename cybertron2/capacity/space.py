@@ -75,13 +75,13 @@ def frontier(w, report, level, home=None) -> dict:
     - carry: everyone stays at home and each node's food is carried home over the road, a share e(d) arriving.
     With the capital each step needs (the level's houses, fittings and stores, in units with their materials, for the people the
     step adds) and the road days to the new land."""
-    from cybertron2.capacity import levels as LV
+    from cybertron2.capacity import levels as LVL
     D = days_between(w)
     nodes = {k: v for k, v in report["nodes"].items() if k != "(region)"}
     if home is None:
         home = max(nodes, key=lambda k: (nodes[k]["people"], nodes[k]["levels"][level]["supported"]))
     order = sorted((n for n in nodes if n in D.get(home, {})), key=lambda n: (D[home][n], n))
-    load = carry(LV.reach(w))
+    load = carry(LVL.reach(w))
     steps, settle, carried = [], 0.0, 0.0
     for n in order:
         sup = nodes[n]["levels"][level]["supported"]

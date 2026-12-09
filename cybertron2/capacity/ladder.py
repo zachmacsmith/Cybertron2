@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from dataclasses import replace
 
-from cybertron2.capacity import costs as CO, levels as LV, model as M
+from cybertron2.capacity import costs as CO, levels as LVL, model as MDL
 
 AMORTISE = 1.0          # years over which a step's equipment is spread when ranking steps (an engine year); reported apart, never added
 DIALS = {"cook": ("raw", "boiled", "ground", "milled"), "store": ("open", "house", "bins", "cellar", "granary"),
@@ -27,14 +27,14 @@ WORDS = {"cook": "cook", "store": "keep in", "weed": "weed (units a plot)", "too
 
 
 def evaluate(w, lv, nodes, m, P_here) -> dict:
-    r = LV.reach(w)
+    r = LVL.reach(w)
     lv = lv.within(r)
-    from cybertron2.capacity import cal as CL
-    ctx = M.Ctx(w=w, level=lv, reach=r, year=w.year_days(), season_len=w.season_len, window=CL.growing_window(w), nodes=nodes)
-    ls = M.lots(ctx, M.flows(ctx, nodes))
-    sup = M.people_supported(ctx, ls, m)
-    scale = M.allocate(ls, sup * m["units"] * lv.labour_share)
-    sim = M.simulate(ctx, ls, scale, M.need(ctx, ls, scale, sup, m))
+    from cybertron2.capacity import cal as CAL
+    ctx = MDL.Ctx(w=w, level=lv, reach=r, year=w.year_days(), season_len=w.season_len, window=CAL.growing_window(w), nodes=nodes)
+    ls = MDL.lots(ctx, MDL.flows(ctx, nodes))
+    sup = MDL.people_supported(ctx, ls, m)
+    scale = MDL.allocate(ls, sup * m["units"] * lv.labour_share)
+    sim = MDL.simulate(ctx, ls, scale, MDL.need(ctx, ls, scale, sup, m))
     cap = CO.capital(ctx, ls, scale, sup, sim)
     rec = CO.recurring(ctx, ls, scale, sup, m)
     plots = sum(float(p["size"]) for p in w.s["parcels"].values() if (nodes is None or p["node"] in nodes) and p["cover"] == "field")
@@ -61,14 +61,14 @@ def moves(lv) -> list:
 
 
 def climb(w, nodes=None, start="bare", max_rungs=20) -> list:
-    hb = M.homes_by_node(w)
+    hb = MDL.homes_by_node(w)
     names = [n for k, v in hb.items() if nodes is None or k in nodes for n in v]
-    m = M.mix(w, names) if names else M.mix(w)
+    m = MDL.mix(w, names) if names else MDL.mix(w)
     P_here = len(names)
-    base = replace(LV.LEVELS[start], name="ladder", gave_up=(), rotation="once", fields=False, broken=False, weed=0.0, manure=False,
+    base = replace(LVL.LEVELS[start], name="ladder", gave_up=(), rotation="once", fields=False, broken=False, weed=0.0, manure=False,
                    master=False, selection=False, winter_crop=False, cook="raw", store="open", tools="bare", herds="none",
                    hunt=False)
-    r = LV.reach(w)
+    r = LVL.reach(w)
     cur = evaluate(w, base, nodes, m, P_here)
     rungs = [{"change": "nothing: wild food, raw, as gathered", **{k: v for k, v in cur.items() if k != "level"}}]
     lv = base

@@ -76,7 +76,7 @@ def node_of_household(w):
 
 def measure(w):
     from cybertron2.engine import livelihoods as LV
-    from cybertron2.landgen import economy as EC
+    from cybertron2.landgen import economy as ECO
     from cybertron2.landgen import gate_check as GC
     A = w["agents"]
     T = {t["name"]: t for t in w.get("tree") or []}
@@ -98,7 +98,7 @@ def measure(w):
            "most children to one mother": max(kids.values()) if kids else 0,
            "origins": len({t.get("origin") for t in T.values() if t.get("origin")}),
            "foundings": ((w.get("generated") or {}).get("people") or {}).get("foundings")}
-    out["economy failing"] = sorted(k for k, v in EC.check(w).items() if not v["ok"])
+    out["economy failing"] = sorted(k for k, v in ECO.check(w).items() if not v["ok"])
     w2 = copy.deepcopy(w)
     w2["skills"] = {"depth": "full", "households": {h: {"livelihoods": ["farmer"]} for h in hh}}
     with contextlib.redirect_stdout(io.StringIO()):

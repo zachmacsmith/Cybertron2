@@ -14,7 +14,7 @@ from __future__ import annotations
 from types import SimpleNamespace
 
 from cybertron2.engine import minds as MD
-from cybertron2.engine import environment as EV, fuse as FU, things as TH
+from cybertron2.engine import environment as EV, fuse as FUS, things as TH
 from cybertron2.engine.data import ITEMS, LANDMARKS, ROADS, TERRAIN
 from cybertron2.engine.world import Refused
 
@@ -515,27 +515,27 @@ def pass_by(w, m, passing):
 
 
 # ---------------------------------------------------------------------- fuse kinds on the road (fuse.py)
-@FU.source("meeting")
+@FUS.source("meeting")
 def _src_meetings(w, today):
     return [dict(m, structure="road") for m in (today.get("road") or {}).get("meetings", [])]
 
 
-@FU.source("find")
+@FUS.source("find")
 def _src_finds(w, today):
     return [dict(f, structure="road") for f in (today.get("road") or {}).get("finds", [])]
 
 
-@FU.source("crossing")
+@FUS.source("crossing")
 def _src_crossings(w, today):
     return [dict(c, structure="road") for c in (today.get("road") or {}).get("crossings", [])]
 
 
-@FU.source("herd")
+@FUS.source("herd")
 def _src_herds(w, today):
     return [dict(f, structure="road") for f in (today.get("road") or {}).get("herds", [])]
 
 
-@FU.source("split")
+@FUS.source("split")
 def _src_splits(w, today):
     return [dict(f, structure="road") for f in (today.get("road") or {}).get("splits", [])]
 
@@ -555,14 +555,14 @@ def whose_herd(w, name, hid) -> str:
     return " Whose they are you cannot tell."
 
 
-@FU.detector("herd")
+@FUS.detector("herd")
 def _det_herd(w, today, e):
     n = e["finder"]
     return {n: f"by the road, at {stretch_name(w, e['road'], e['pos'])}, you come upon beasts with nobody minding them: "
                f"{e['label']}.{whose_herd(w, n, e['herd'])} A herd loose on the road soon dies or is lost for good"}
 
 
-@FU.detector("split")
+@FUS.detector("split")
 def _det_split(w, today, e):
     return {e["finder"]: f"on the road, at {stretch_name(w, e['road'], e['pos'])}: {e['label']}, off into the {st_cover(w, e['road'], e['pos'])}"}
 
@@ -576,8 +576,8 @@ def _hold_found(w, name, e):
         w.apply("claim", e["road"], thing=("herd", hid), claimant=me, rights=["access", "withdrawal"], grounds="found")
 
 
-@FU.choice("herd", "drive on")
-@FU.choice("herd", "drive back")
+@FUS.choice("herd", "drive on")
+@FUS.choice("herd", "drive back")
 def _ch_drive(w, today, name, e, a):
     from cybertron2.engine import herds as HD
     h = w.s["herds"].get(e["herd"])
@@ -595,7 +595,7 @@ def _ch_drive(w, today, name, e, a):
     return f"You drove the beasts a stretch {word} and left them there."
 
 
-@FU.choice("herd", "accompany")
+@FUS.choice("herd", "accompany")
 def _ch_accompany(w, today, name, e, a):
     from cybertron2.engine import herds as HD
     h = w.s["herds"].get(e["herd"])
@@ -614,13 +614,13 @@ def _ch_accompany(w, today, name, e, a):
     return f"You took the beasts along with you, toward {dest}; they go at your pace."
 
 
-@FU.choice("herd", "leave")
+@FUS.choice("herd", "leave")
 def _ch_leave_herd(w, today, name, e, a):
     _note(w, name, f"you saw {FM_words(w, e['herd'])} loose by the road and left them", first=True)
     return "You left the beasts where they were."
 
 
-@FU.choice("split", "go after them")
+@FUS.choice("split", "go after them")
 def _ch_after(w, today, name, e, a):
     """Rounding them up costs the party a day; the group rejoins the herd it broke from."""
     new, hid = w.s["herds"].get(e["new"]), w.s["herds"].get(e["herd"])
@@ -638,7 +638,7 @@ def _ch_after(w, today, name, e, a):
     return "You went after them and brought them back; it cost the day."
 
 
-@FU.choice("split", "let them go")
+@FUS.choice("split", "let them go")
 def _ch_let_go(w, today, name, e, a):
     for n in e["members"]:
         _note(w, n, f"{e['label']} at {stretch_name(w, e['road'], e['pos'])}; you let them go", first=True)
@@ -660,7 +660,7 @@ def _party_words(w, members) -> str:
     return "; ".join(bits)
 
 
-@FU.detector("meeting")
+@FUS.detector("meeting")
 def _det_meeting(w, today, e):
     out = {}
     for i, party in enumerate(e["parties"]):
@@ -671,12 +671,12 @@ def _det_meeting(w, today, e):
     return out
 
 
-@FU.detector("find")
+@FUS.detector("find")
 def _det_find(w, today, e):
     return {e["finder"]: f"by the road, at {stretch_name(w, e['road'], e['pos'])}, you come upon this: {e['label']}"}
 
 
-@FU.detector("crossing")
+@FUS.detector("crossing")
 def _det_crossing(w, today, e):
     words = CHALLENGE_WORDS.get(e["challenge"], e["challenge"])
     danger = " A night on it in this weather could kill you." if e["risk"]["death"] else ""
@@ -690,10 +690,10 @@ def _members(e, name):
     return e["members"]
 
 
-@FU.choice("crossing", "push on")
-@FU.choice("crossing", "wait")
-@FU.choice("crossing", "turn back")
-@FU.choice("crossing", "go round")
+@FUS.choice("crossing", "push on")
+@FUS.choice("crossing", "wait")
+@FUS.choice("crossing", "turn back")
+@FUS.choice("crossing", "go round")
 def _ch_crossing(w, today, name, e, a):
     if e.get("settled"):
         return "The party had already chosen."
@@ -705,7 +705,7 @@ def _ch_crossing(w, today, name, e, a):
     return f"You chose to {do}."
 
 
-@FU.choice("find", "take")
+@FUS.choice("find", "take")
 def _ch_take(w, today, name, e, a):
     c = w.s["containers"].get(e["thing"])
     if not c:
@@ -730,7 +730,7 @@ def _ch_take(w, today, name, e, a):
     return ("You took " + ", ".join(took) + ".") if took else "You could carry nothing more."
 
 
-@FU.choice("find", "bury")
+@FUS.choice("find", "bury")
 def _ch_bury(w, today, name, e, a):
     c = w.s["containers"].get(e["thing"])
     if not c or not c.get("body"):
@@ -739,13 +739,13 @@ def _ch_bury(w, today, name, e, a):
     return f"You buried {c['of']} by the road."
 
 
-@FU.choice("find", "go on")
-@FU.choice("meeting", "go on")
+@FUS.choice("find", "go on")
+@FUS.choice("meeting", "go on")
 def _ch_go_on(w, today, name, e, a):
     return "You went on your way."
 
 
-@FU.choice("meeting", "turn back")
+@FUS.choice("meeting", "turn back")
 def _ch_turn(w, today, name, e, a):
     for n in _members(e, name):
         if not w.s["people"][n]["transit"].get("turned") or n == name:
@@ -753,7 +753,7 @@ def _ch_turn(w, today, name, e, a):
     return "You turned back the way you came."
 
 
-@FU.choice("meeting", "change course")
+@FUS.choice("meeting", "change course")
 def _ch_change(w, today, name, e, a):
     other = next(p for p in e["parties"] if name not in p)
     for n in _members(e, name):
@@ -761,7 +761,7 @@ def _ch_change(w, today, name, e, a):
     return f"You turned and went on with {', '.join(other)}."
 
 
-@FU.choice("meeting", "attack")
+@FUS.choice("meeting", "attack")
 def _ch_attack(w, today, name, e, a):
     other = next(p for p in e["parties"] if name not in p)
     tgt = str(a.get("target") or other[0])
@@ -770,13 +770,13 @@ def _ch_attack(w, today, name, e, a):
     return f"You set on {tgt}."
 
 
-@FU.choice("meeting", "flee")
+@FUS.choice("meeting", "flee")
 def _ch_flee(w, today, name, e, a):
     e.setdefault("fled", []).append(name)
     return "You tried to get away."
 
 
-@FU.choice("meeting", "give")
+@FUS.choice("meeting", "give")
 def _ch_give(w, today, name, e, a):
     other = [x for p in e["parties"] for x in p if x != name]
     to = next((x for x in other if x.lower() == str(a.get("to") or "").lower()), None)
@@ -789,7 +789,7 @@ def _ch_give(w, today, name, e, a):
     return f"You gave {q:g} {item} to {to}."
 
 
-@FU.choice("meeting", "accept")
+@FUS.choice("meeting", "accept")
 def _ch_accept(w, today, name, e, a):
     """Taking an offer made in the meeting: the agreement system as at a node, the road the place (D2-120); a promise stays open and
     is paid where the two are next at one node (D2-32)."""

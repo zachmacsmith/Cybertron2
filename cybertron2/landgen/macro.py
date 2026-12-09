@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from cybertron2.landgen import field as F, vocab as V
+from cybertron2.landgen import field as F, vocab as VOC
 from cybertron2.landgen.field import Grid
 
 SIDES = {"west": (1.0, 0.0), "east": (-1.0, 0.0), "south": (0.0, 1.0), "north": (0.0, -1.0)}   # inward normals
@@ -201,7 +201,7 @@ def compose(g: Grid, prims: list) -> dict:
             A(nm, None, p["at"])
         elif k == "geology":
             inside = _inbox(g, nm, px, py, p["box"])
-            code = {v: c for c, v in V.TEXTURE.items()}[p["texture"]]
+            code = {v: c for c, v in VOC.TEXTURE.items()}[p["texture"]]
             tex = np.where(inside, code, tex)
         elif k == "ore":                                                   # a belt of copper ore (stage 1 §11k: geology)
             x0, y0, x1, y1 = p["box"]
@@ -246,12 +246,12 @@ def primitives(gen: dict) -> list:
     out = []
     name = gen.get("configuration")
     if name:
-        if name in V.WAITING:
+        if name in VOC.WAITING:
             raise ValueError(f"the configuration {name!r} waits for a later system (D2-188)")
-        if name not in V.CONFIGS:
-            raise ValueError(f"no configuration called {name!r}; known: {', '.join(sorted(V.CONFIGS))}")
+        if name not in VOC.CONFIGS:
+            raise ValueError(f"no configuration called {name!r}; known: {', '.join(sorted(VOC.CONFIGS))}")
         over = gen.get("configuration_params") or {}
-        for p in V.CONFIGS[name]:
+        for p in VOC.CONFIGS[name]:
             out.append({**p, **(over.get(p.get("name")) or {})})
     out += list(gen.get("features") or [])
     return out

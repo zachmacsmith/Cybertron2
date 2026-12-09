@@ -4,7 +4,7 @@ import json
 
 from cybertron2.engine import day as DY
 
-from cybertron2.engine import api as API, life as LF, run as R, tags as TG, verbs as V
+from cybertron2.engine import api as API, life as LF, run as RUN, tags as TG, verbs as V
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
 
@@ -65,11 +65,11 @@ def _evening_run(tmp_path, days, reply, **extra):
     p = tmp_path / "spec.json"
     p.write_text(json.dumps(s))
     out = tmp_path / "run"
-    real = R.load_spec
-    R.load_spec = lambda path: json.loads(open(path).read())
+    real = RUN.load_spec
+    RUN.load_spec = lambda path: json.loads(open(path).read())
     seen = {}
     try:
-        R.run(str(p), out, days=days, bots=True, responders={"Ivo": "human", "Margery": "human"})
+        RUN.run(str(p), out, days=days, bots=True, responders={"Ivo": "human", "Margery": "human"})
         for _ in range(80):
             st = API.status(out)
             if st["ended"] or not st["waiting"]:
@@ -80,7 +80,7 @@ def _evening_run(tmp_path, days, reply, **extra):
                 assert API.answer(out, req["key"], reply(req["key"], req["agent"], ctx["message"])) == []
             API.advance(out)
     finally:
-        R.load_spec = real
+        RUN.load_spec = real
     return out, seen
 
 
@@ -105,7 +105,7 @@ def test_the_evening_wakes_only_those_asked_and_settles_trying_for_a_child(tmp_p
     res = {t["agent"]: t["results"] for t in T if t["day"] == 0}
     assert any(x.startswith("You spent 1 unit trying") for x in res["Ivo"]) and any(x.startswith("You spent 1 unit trying") for x in res["Margery"])
     assert "Margery is 52 days old" in next(seen[k] for k in seen if k.startswith("d0.decide.Ivo"))
-    assert R.run(None, out, mode="replay")["mismatches"] == []
+    assert RUN.run(None, out, mode="replay")["mismatches"] == []
 
 
 def test_setting_off_in_the_morning_arrives_by_nightfall_and_at_nightfall_arrives_at_midday_with_half(tmp_path):
@@ -199,7 +199,7 @@ def test_units_left_over_go_to_ones_own_fallback(tmp_path):
     T = {t["agent"]: t for t in (json.loads(x) for x in open(out / "turns.jsonl")) if "units" in t}
     ivo = T["Ivo"]
     assert any(r.endswith("(your fallback)") for r in ivo["results"]) and ivo["used"] == ivo["units"]
-    assert R.run(None, out, mode="replay")["mismatches"] == []
+    assert RUN.run(None, out, mode="replay")["mismatches"] == []
 
 
 def test_a_meeting_called_at_the_evening_is_held_next_morning_for_those_who_come(tmp_path):
@@ -218,7 +218,7 @@ def test_a_meeting_called_at_the_evening_is_held_next_morning_for_those_who_come
     assert any("Said so far" in seen[k] and "will reap" in seen[k] for k in met)  # a second round: what was said
     T = {(t["day"], t["agent"]): t for t in (json.loads(x) for x in open(out / "turns.jsonl")) if "units" in t}
     assert any(r.startswith("You went to the meeting") for r in T[(1, "Ivo")]["results"])
-    assert R.run(None, out, mode="replay")["mismatches"] == []
+    assert RUN.run(None, out, mode="replay")["mismatches"] == []
 
 
 def test_with_the_setting_the_memory_is_written_at_the_evening_on_the_last_day_of_a_stretch(tmp_path):
@@ -230,7 +230,7 @@ def test_with_the_setting_the_memory_is_written_at_the_evening_on_the_last_day_o
     M = [json.loads(x) for x in open(out / "memory.jsonl")]
     assert any(m["prompt"] == "(at the evening)" and m["memory"].endswith("remembers the days.") for m in M)
     assert not any(".memory." in k for k in seen)                                # no separate memory call
-    assert R.run(None, out, mode="replay")["mismatches"] == []
+    assert RUN.run(None, out, mode="replay")["mismatches"] == []
 
 
 def test_with_the_plan_made_at_the_hearth_the_morning_call_is_skipped_unless_needed(tmp_path):
@@ -246,7 +246,7 @@ def test_with_the_plan_made_at_the_hearth_the_morning_call_is_skipped_unless_nee
         assert any("firewood" in r for r in T[(d, a)]["results"])
     called = [(d, a) for (d, a) in T if d > 0 and (d, a) not in skipped and a in ("Ivo", "Margery")]
     assert skipped or called                                                     # either way, a day was played
-    assert R.run(None, out, mode="replay")["mismatches"] == []
+    assert RUN.run(None, out, mode="replay")["mismatches"] == []
 
 
 def test_the_thief_is_named_only_to_those_who_saw_and_the_house_finds_the_loss_by_its_signs():
@@ -283,7 +283,7 @@ def test_the_days_sightings_are_shown_at_the_hearth_and_not_again_next_morning(t
     morning = seen["d2.decide.Ivo.1"]
     assert "## Since last evening" in morning and "## What you saw yesterday" not in morning
     assert not any(x in morning for x in day_lines if len(x) > 12)               # what the hearth showed is not shown again
-    assert R.run(None, out, mode="replay")["mismatches"] == []
+    assert RUN.run(None, out, mode="replay")["mismatches"] == []
 
 
 def test_a_lesson_is_settled_before_the_evening_and_its_outcome_is_in_that_evenings_day(tmp_path):
@@ -306,4 +306,4 @@ def test_a_lesson_is_settled_before_the_evening_and_its_outcome_is_in_that_eveni
     eve = {who: seen[k] for k in seen if k.startswith("d0.evening.") for who in ("Ivo", "Margery") if f".{who}." in k}
     assert "You taught Margery " in eve["Ivo"].split("## Your day", 1)[1].split("\n\n")[0], eve["Ivo"][:2000]
     assert "Ivo taught you " in eve["Margery"].split("## Your day", 1)[1].split("\n\n")[0]
-    assert R.run(None, out, mode="replay")["mismatches"] == []
+    assert RUN.run(None, out, mode="replay")["mismatches"] == []

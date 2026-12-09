@@ -13,7 +13,7 @@ from cybertron2.engine.data import BLUEPRINTS, FITTINGS, ITEMS, LINES, MONUMENTS
 from cybertron2.engine.here import Refused, show
 from cybertron2.engine import clocks as CK
 from cybertron2.engine import process as PROC
-from cybertron2.engine import acting as AC, packages as PKG, work as WK
+from cybertron2.engine import acting as AC, packages as PKG, work as WRK
 from cybertron2.engine.data import CAPITAL
 from cybertron2.engine.data import LIFE as _LIFE
 from cybertron2.engine.data import SELF_NAMES
@@ -909,11 +909,11 @@ def _technique(here, mind, a, party, verb):
         tm *= float(t["gear_x"].get(line, 1.0)) if line else 1.0
     rng = here.rng("act", here.day, here.name, len(here.today()["worked"].get(here.name, [])))
     here.today()["worked"].setdefault(here.name, []).append(key)
-    w = WK.Work(here=here, mind=mind, verb=verb, tech=tech, t=t, y=y, a=a, kind=kind, key=key, place_name=place_name, out=out,
+    w = WRK.Work(here=here, mind=mind, verb=verb, tech=tech, t=t, y=y, a=a, kind=kind, key=key, place_name=place_name, out=out,
                 party=party, m=m, tm=tm, rng=rng, lead=lead, gives=t.get("gives"), thing=(kind, key),
                 note=_against(here, (kind, key)) if kind == "parcel" and t.get("draws") != "dead" else "")   # dead wood is anyone's (D2-158)
     if y["kind"] not in _YIELDS:
-        _YIELDS.update(WK.handlers(CORE_YIELDS))
+        _YIELDS.update(WRK.handlers(CORE_YIELDS))
     handler = _YIELDS.get(y["kind"])
     if handler is not None:
         handler(w)

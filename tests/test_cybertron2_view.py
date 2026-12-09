@@ -3,7 +3,7 @@ days only what changed; nothing computed for the agent (no "Today you could"); w
 and the weekly usage stop (run.UsageStop)."""
 import json
 
-from cybertron2.engine import api as API, run as R
+from cybertron2.engine import api as API, run as RUN
 from cybertron2.engine.world import load_spec
 
 SPEC = "cybertron2/specs/valley_s5.yaml"
@@ -16,10 +16,10 @@ def _played(tmp_path, days=4):
     p = tmp_path / "spec.json"
     p.write_text(json.dumps(s))
     out = tmp_path / "run"
-    real = R.load_spec
-    R.load_spec = lambda path: json.loads(open(path).read())
+    real = RUN.load_spec
+    RUN.load_spec = lambda path: json.loads(open(path).read())
     try:
-        R.run(str(p), out, days=days, bots=True, responders={"Rohese": "human"})
+        RUN.run(str(p), out, days=days, bots=True, responders={"Rohese": "human"})
         shown = {}
         for _ in range(40):
             st = API.status(out)
@@ -34,7 +34,7 @@ def _played(tmp_path, days=4):
             assert API.answer(out, req["key"], reply) == []
             API.advance(out)
     finally:
-        R.load_spec = real
+        RUN.load_spec = real
     return out, shown
 
 
@@ -46,7 +46,7 @@ def test_the_opening_shows_the_whole_and_later_days_only_what_changed(tmp_path):
     assert len(second) < len(first)
     assert "Looking after a child is work" in first and "Looking after a child is work" not in second
     assert "the Hillside" in shown["d0.evening.Rohese.1"]                      # what she worked, she saw at the hearth (acting channel, D4-82)
-    assert R.run(None, out, mode="replay")["mismatches"] == []
+    assert RUN.run(None, out, mode="replay")["mismatches"] == []
 
 
 def test_a_run_stops_cleanly_before_a_day_when_the_week_is_at_the_stop(tmp_path, monkeypatch):
@@ -54,8 +54,8 @@ def test_a_run_stops_cleanly_before_a_day_when_the_week_is_at_the_stop(tmp_path,
     monkeypatch.setattr(llm, "USAGE", {"windows": {"seven_day": 0.5, "five_hour": 0.1}, "status": "allowed"})
     monkeypatch.setenv("CYBERTRON2_WEEK_STOP", "0.4")
     out = tmp_path / "run"
-    R.run(SPEC, out, days=3, bots=True)
+    RUN.run(SPEC, out, days=3, bots=True)
     assert "weekly window is 50% used" in (out / "STOPPED.md").read_text()
     monkeypatch.setattr(llm, "USAGE", {})
-    R.run(None, out, mode="resume")                                            # resumed later, it goes on
+    RUN.run(None, out, mode="resume")                                            # resumed later, it goes on
     assert not (out / "STOPPED.md").exists() and (out / "state.json").exists()

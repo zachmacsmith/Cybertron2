@@ -20,7 +20,7 @@ ARMS = {"main": "eelmouth.yaml"}                    # the old-prompt arm went wi
 
 def render(spec_path) -> dict:
     from cybertron2.engine import day as DY
-    from cybertron2.engine import perceive as PC, prompt as PR, tags as TG, view as VW
+    from cybertron2.engine import perceive as PC, prompt as PR, tags as TG, view as VI
     from cybertron2.engine.here import Here, Mind
     from cybertron2.engine.world import World, load_spec
     with contextlib.redirect_stdout(io.StringIO()):
@@ -30,7 +30,7 @@ def render(spec_path) -> dict:
     w.s["today"] = DY.blank_today()
     DY.dawn(w)
     PC.dawn(w)
-    turn = VW.turn
+    turn = VI.turn
     out = {}
     for n in w.agents_acting():
         out[n] = {"model": w.s["people"][n].get("model"), "system": PR.system_prompt(Here(w, n), Mind(w, n)),

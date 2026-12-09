@@ -189,14 +189,14 @@ def test_society_a_dead_cow_left_by_the_herd_draws_the_wolves_and_one_burned_doe
     further expectation, that the herd then loses more, does not hold in this world as built: the wolves feed on the carcass
     instead of a cow while it lasts, and the spillover after does not make it up; 14 kills against 16 over 6 nights, 30 against
     33 over 12; reported at the gate, 02zx.)"""
-    from cybertron2.wild import ecology as EC
-    step = EC.step
+    from cybertron2.wild import ecology as WEC
+    step = WEC.step
 
     def held(m, st, *a, **k):                                                    # the pack held well fed, not hungry, night after
         eff = step(m, st, *a, **k)                                               # night (the step would fatten the few it leaves)
         st["cond"]["wolf"] = [0.9] * m.n
         return eff
-    monkeypatch.setattr(EC, "step", held)
+    monkeypatch.setattr(WEC, "step", held)
 
     def came(left):
         n = 0

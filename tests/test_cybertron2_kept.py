@@ -6,7 +6,7 @@ import json
 
 from cybertron2.engine import day as DY
 
-from cybertron2.engine import life as LF, memory as MEM, night as N, run as R
+from cybertron2.engine import life as LF, memory as MEM, night as N, run as RUN
 from cybertron2.engine import verbs as V
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
@@ -175,8 +175,8 @@ def test_in_a_run_the_memory_request_asks_and_the_opening_shows_what_is_kept(tmp
     spec["memory"] = {"mode": "rewrite", "chunk": 2}
     p = tmp_path / "spec.json"
     p.write_text(json.dumps(spec))
-    monkeypatch.setattr(R, "load_spec", lambda path: json.loads(open(path).read()))
-    R.run(str(p), tmp_path / "run", backend="api", days=5)
+    monkeypatch.setattr(RUN, "load_spec", lambda path: json.loads(open(path).read()))
+    RUN.run(str(p), tmp_path / "run", backend="api", days=5)
     asks = [c for c in calls if "## Your long-term memories (" in c]
     assert asks and all(c.rstrip().endswith("Reply with JSON only.") for c in asks)
     st = json.loads((tmp_path / "run" / "state.json").read_text())

@@ -12,7 +12,7 @@ import math
 import numpy as np
 
 from cybertron2.landgen import ecology as EC
-from cybertron2.landgen import field as F, keyed, physical as P, vocab as V
+from cybertron2.landgen import field as F, keyed, physical as P, vocab as VOC
 from cybertron2.landgen.physical import Land
 from cybertron2.landgen.settle import Parcel, Settlement
 
@@ -41,7 +41,7 @@ def fords(L: Land) -> set:
 
 def hours_grid(L: Land, cov: np.ndarray, ford: set) -> np.ndarray:
     g = L.g
-    pace = np.vectorize(lambda k: V.PACE_KMH.get(k, 2.5))(cov)
+    pace = np.vectorize(lambda k: VOC.PACE_KMH.get(k, 2.5))(cov)
     h = g.km / pace * (1 + L.slope / 10.0)
     h = h + np.where(L.river == 1, 0.1, 0.0) + np.where(L.river == 2, 0.3, 0.0)
     block = L.sea | L.lake | (L.river >= 3)
@@ -196,9 +196,9 @@ def landmarks(L: Land, cells: list) -> list:
     hs = [float(L.h[rc]) for rc in cells]
     if any(L.river[rc] >= 2 for rc in cells):
         out.append("ford")
-    if hs and max(hs) - min(hs[0], hs[-1]) >= V.PASS_M:
+    if hs and max(hs) - min(hs[0], hs[-1]) >= VOC.PASS_M:
         out.append("pass")
-    steep = [rc for rc in cells if L.slope[rc] >= V.NARROWS_DEG]
+    steep = [rc for rc in cells if L.slope[rc] >= VOC.NARROWS_DEG]
     if len(steep) >= 3 and "pass" not in out:
         out.append("narrows")
     mid = cells[len(cells) // 3: 2 * len(cells) // 3] or cells
@@ -218,7 +218,7 @@ def _terrain(L: Land, cov, cells: list) -> str:
         return "river valley"
     if np.mean([L.slope[rc] for rc in cells]) > 6:
         return "hills"
-    kinds = [V.ROAD_TERRAIN.get(cov[rc], "plain") for rc in cells]
+    kinds = [VOC.ROAD_TERRAIN.get(cov[rc], "plain") for rc in cells]
     return max(dict.fromkeys(kinds), key=kinds.count)
 
 

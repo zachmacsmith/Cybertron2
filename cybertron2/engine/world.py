@@ -859,7 +859,7 @@ def p_traces(w, add, day):
 def p_born(w, mother, father=None):
     """A child born (spec/life/birth_and_death.md, D2-141): a new person, an infant, where its mother is, in her household, named
     from its line's names (one of its forebears' not in use, else a name nobody here has), with both parents in the family tree."""
-    from cybertron2.engine import generate as G, knowledge as KN, perceive as PC
+    from cybertron2.engine import generate as GEN, knowledge as KN, perceive as PC
     m = w.s["people"][mother]
     rng = w.rng("born", w.d, mother)
     sex = rng.choice("mf")
@@ -867,7 +867,7 @@ def p_born(w, mother, father=None):
     used = set(w.s["people"])
     line = m.get("born_line") or hh
     forebears = [x["name"] for x in (w.spec.get("tree") or []) if x.get("sex") == sex and line in (x.get("line"), x.get("line_born"))]
-    pool = [n for n in forebears if n not in used] or [n for n in (G.MALE if sex == "m" else G.FEMALE) if n not in used]
+    pool = [n for n in forebears if n not in used] or [n for n in (GEN.MALE if sex == "m" else GEN.FEMALE) if n not in used]
     name = rng.choice(sorted(pool)) if pool else f"{mother}'s child {w.d}"
     while name in used:
         name += " the younger"

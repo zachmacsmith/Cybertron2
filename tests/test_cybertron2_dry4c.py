@@ -5,7 +5,7 @@ import random
 
 from cybertron2.engine import day as DY
 
-from cybertron2.engine import night as N, process as PROC, prompt as PR, verbs as V, view as VW
+from cybertron2.engine import night as N, process as PROC, prompt as PR, verbs as V, view as VI
 from cybertron2.wild import layer as WL
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
@@ -167,8 +167,8 @@ def test_a_household_member_sees_the_racks_state_each_morning_and_a_stranger_doe
     seen = []
     for _ in range(2):
         night(w)
-        seen.append(VW.turn(Here(w, "Isolde"), Mind(w, "Isolde")))     # of the household, not the maker
-        assert "rack" not in VW.turn(Here(w, "Hamo"), Mind(w, "Hamo"))  # of the village, another house
+        seen.append(VI.turn(Here(w, "Isolde"), Mind(w, "Isolde")))     # of the household, not the maker
+        assert "rack" not in VI.turn(Here(w, "Hamo"), Mind(w, "Hamo"))  # of the village, another house
     assert "On the rack by the hearth: 2.9 kg of dried meat, done last night, waiting to be taken down." in seen[0], seen[0]   # u4 §7
     assert "done 2 nights ago, waiting to be taken down." in seen[1], seen[1]
 
@@ -179,13 +179,13 @@ def test_the_belief_view_shows_the_house_every_day_to_its_household_only():
     hand(w, "Odo", meat=6)
     do(w, "Odo", do="make", what="dry meat")
     for who in ("Isolde", "Hamo"):                                             # the opening: the whole house
-        VW.turn(Here(w, who), Mind(w, who))
+        VI.turn(Here(w, who), Mind(w, who))
         m = Mind(w, who)
         m.store["view"] = m.store["view_next"]
     night(w)
-    mine = VW.turn(Here(w, "Isolde"), Mind(w, "Isolde"), opening=False)
+    mine = VI.turn(Here(w, "Isolde"), Mind(w, "Isolde"), opening=False)
     assert "Reed House this morning: the fire lit last night; on the rack by the hearth: 2.9 kg of dried meat, done last night" in mine, mine
-    assert "rack" not in VW.turn(Here(w, "Hamo"), Mind(w, "Hamo"), opening=False)
+    assert "rack" not in VI.turn(Here(w, "Hamo"), Mind(w, "Hamo"), opening=False)
 
 
 def test_goods_at_the_door_and_a_new_building_without_beds_are_in_the_house_lines():
@@ -199,7 +199,7 @@ def test_goods_at_the_door_and_a_new_building_without_beds_are_in_the_house_line
     w.s["buildings"]["hale_house"]["fittings"] = {"bins": 1}                   # built in the run, no beds, no hearth
     w.s["buildings"]["hale_house"]["built_day"] = 0
     assert "Hale House has no beds or hearth: no one can sleep there yet" in PR.house_known(Here(w, "Hamo"), "hale_house")
-    assert "it has no beds or hearth: no one can sleep there yet" in VW.turn(Here(w, "Hamo"), Mind(w, "Hamo"))
+    assert "it has no beds or hearth: no one can sleep there yet" in VI.turn(Here(w, "Hamo"), Mind(w, "Hamo"))
     assert "left at its door" not in "\n".join(PR._house_lines(Here(w, "Hamo"), Mind(w, "Hamo")))
 
 

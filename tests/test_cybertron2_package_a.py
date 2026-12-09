@@ -4,7 +4,7 @@ import copy
 
 from cybertron2.engine import day as DY
 
-from cybertron2.engine import environment as EV, fuse as FU, night as N, perceive as PC, prompt as PR, run as R, things as TH
+from cybertron2.engine import environment as EV, fuse as FUS, night as N, perceive as PC, prompt as PR, run as RUN, things as TH
 from cybertron2.engine import verbs as V
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
@@ -140,12 +140,12 @@ def _raid(w, structure, by="Warin", house="reed_house"):
 
 
 def test_a_raid_on_a_hut_gives_no_call_on_timber_one_act_on_stone_up_to_three_and_one_call_a_night(monkeypatch):
-    monkeypatch.setitem(FU.FUSE["raid"]["detect"], "watcher", 1.0)
+    monkeypatch.setitem(FUS.FUSE["raid"]["detect"], "watcher", 1.0)
     for structure, acts in (("wattle", 0), ("timber", 1), ("stone", 3)):
         w = world()
         _raid(w, structure)
         w.s["buildings"]["reed_house"]["fittings"]["dog"] = 1
-        woke = FU.plan(w, w.s["today"])
+        woke = FUS.plan(w, w.s["today"])
         if acts == 0:
             assert woke == {}
         else:
@@ -157,27 +157,27 @@ def test_a_raid_on_a_hut_gives_no_call_on_timber_one_act_on_stone_up_to_three_an
     _raid(w, "stone")
     w.s["people"]["Osric"]["at"] = "millbrook"
     w.s["today"]["fights"].append({"kind": "raid", "by": "Osric", "building": "reed_house", "node": "millbrook"})
-    woke = FU.plan(w, w.s["today"])
+    woke = FUS.plan(w, w.s["today"])
     assert "Sibyl" in woke and len(woke["Sibyl"]["events"]) == 2              # one call, seeing both (D2-82)
-    assert FU.plan(w, w.s["today"]).get("Sibyl") is None                       # no second call tonight (D2-80)
+    assert FUS.plan(w, w.s["today"]).get("Sibyl") is None                       # no second call tonight (D2-80)
 
 
 def test_defending_wakes_the_house_and_a_hand_over_ends_the_raid_without_a_fight(monkeypatch):
-    monkeypatch.setitem(FU.FUSE["raid"]["detect"], "watcher", 1.0)
+    monkeypatch.setitem(FUS.FUSE["raid"]["detect"], "watcher", 1.0)
     w = world()
     _raid(w, "stone")
     w.s["today"]["guards"] = {"Sibyl": "reed_house"}
-    woke = FU.plan(w, w.s["today"])
+    woke = FUS.plan(w, w.s["today"])
     x = woke["Sibyl"]
-    lines = FU.answer(w, w.s["today"], "Sibyl", x, {"actions": [{"do": "alarm"}, {"do": "defend"}, {"do": "stay"}, {"do": "flee"}]})
+    lines = FUS.answer(w, w.s["today"], "Sibyl", x, {"actions": [{"do": "alarm"}, {"do": "defend"}, {"do": "stay"}, {"do": "flee"}]})
     assert any("woke the house" in y for y in lines) and "There was time for only 3 things." in lines
     assert "Edric" in w.s["today"]["awake"]
     w2 = world()
     _raid(w2, "stone")
     w2.s["containers"][w2.s["buildings"]["reed_house"]["stock"]]["goods"]["grain"] = 20.0
     w2.s["today"]["guards"] = {"Sibyl": "reed_house"}
-    x = FU.plan(w2, w2.s["today"])["Sibyl"]
-    FU.answer(w2, w2.s["today"], "Sibyl", x, {"actions": [{"do": "hand over", "item": "grain", "qty": 5}]})
+    x = FUS.plan(w2, w2.s["today"])["Sibyl"]
+    FUS.answer(w2, w2.s["today"], "Sibyl", x, {"actions": [{"do": "hand over", "item": "grain", "qty": 5}]})
     rec = N.night(w2)
     assert any(f["outcome"] == "handed" for f in rec["fights"])
 
@@ -201,11 +201,11 @@ def test_the_urgent_call_is_appended_to_the_agents_conversation(tmp_path, monkey
     spec["script"] = [{"day": 1, "who": "Hamo", "do": {"do": "attack", "target": "Reed House", "aim": "rob"}},
                       {"day": 1, "who": "Sibyl", "do": {"do": "guard", "at": "Reed House"}}]
     spec["buildings"]["reed_house"]["structure"] = "stone"
-    monkeypatch.setitem(FU.FUSE["raid"]["detect"], "watcher", 1.0)
+    monkeypatch.setitem(FUS.FUSE["raid"]["detect"], "watcher", 1.0)
     import yaml, pathlib
     p = pathlib.Path(tmp_path) / "s.yaml"
     p.write_text(yaml.safe_dump(spec))
-    R.run(str(p), str(tmp_path / "out"), backend="api", workers=2)
+    RUN.run(str(p), str(tmp_path / "out"), backend="api", workers=2)
     night = [x for x in sent if "## In the night" in x]
     assert night and "Decide what to do" in night[0]                           # the day's turn is before it, in one conversation
 

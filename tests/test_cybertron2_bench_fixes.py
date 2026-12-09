@@ -8,7 +8,7 @@ import pytest
 
 from cybertron2.engine import day as DY
 
-from cybertron2.engine import book as BK, run as R, verbs as V
+from cybertron2.engine import book as BK, run as RUN, verbs as V
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.data import EDIBLE
 from cybertron2.engine.world import Refused, World, load_spec
@@ -100,7 +100,7 @@ def test_a_say_among_a_talk_waves_actions_is_moved_to_say(tmp_path, monkeypatch)
     p = tmp_path / "s.yaml"
     p.write_text(yaml.safe_dump(spec))
     with contextlib.redirect_stdout(io.StringIO()):
-        R.run(str(p), str(tmp_path / "out"), backend="api", workers=2)
+        RUN.run(str(p), str(tmp_path / "out"), backend="api", workers=2)
     rows = [_j.loads(x) for x in open(tmp_path / "out" / "turns.jsonl")]
     res = [x for r in rows if r["agent"] == "Nichola" for x in r["results"]]
     assert not any("craft called 'say'" in x for x in res), res

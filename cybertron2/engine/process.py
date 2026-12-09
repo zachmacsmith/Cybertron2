@@ -184,9 +184,9 @@ def held_kg(c) -> float:
 
 def capacity(b, proc) -> float:
     """A building's kg of room for a process: its fittings that run it, `holds_kg` each (u4 §4)."""
-    from cybertron2.engine.data import FITTINGS as F
+    from cybertron2.engine.data import FITTINGS as FIT
     fit = b.get("fittings") or {}
-    return sum(float(F[f].get("holds_kg", 0)) * int(fit.get(f) or 0) for f in F if proc in (F[f].get("process") or []))
+    return sum(float(FIT[f].get("holds_kg", 0)) * int(fit.get(f) or 0) for f in FIT if proc in (FIT[f].get("process") or []))
 
 
 def room(cs, bs, bid, proc) -> float:
@@ -196,8 +196,8 @@ def room(cs, bs, bid, proc) -> float:
     cap = capacity(b, proc)
     if cap <= 0:
         return 0.0
-    from cybertron2.engine.data import FITTINGS as F
-    procs = {p for f in F if proc in (F[f].get("process") or []) and (b.get("fittings") or {}).get(f) for p in F[f]["process"]}
+    from cybertron2.engine.data import FITTINGS as FIT
+    procs = {p for f in FIT if proc in (FIT[f].get("process") or []) and (b.get("fittings") or {}).get(f) for p in FIT[f]["process"]}
     used = sum(held_kg(c) for c in lots(cs, bid).values() if c["lot"]["process"] in procs)
     return max(0.0, cap - used)
 
@@ -606,9 +606,9 @@ def work_floor(b) -> int:
 
 def sets_fit(b, free) -> int:
     """How many more sets of racks a building's free floor takes, keeping its work floor (u4 §4)."""
-    from cybertron2.engine.data import FITTINGS as F
+    from cybertron2.engine.data import FITTINGS as FIT
     keep = work_floor(b)
-    return max(0, (int(free) - keep) // max(1, int(F["smoke racks"]["spaces"])))
+    return max(0, (int(free) - keep) // max(1, int(FIT["smoke racks"]["spaces"])))
 
 
 # ---------------------------------------------------------------------------------------------------------------------- what is known

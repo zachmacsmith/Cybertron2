@@ -10,7 +10,7 @@ import pytest
 from cybertron2.engine import day as DY
 
 from cybertron2.engine import knowledge as KN, prompt as PR
-from cybertron2.engine import view as VW
+from cybertron2.engine import view as VI
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
 
@@ -30,7 +30,7 @@ def test_no_prompt_contains_the_options_list(hamlet):
         if not p.get("alive", True) or p.get("stage") != "adult":
             continue
         for opening in (True, False):
-            text = VW.turn(Here(w, name), Mind(w, name), opening)
+            text = VI.turn(Here(w, name), Mind(w, name), opening)
             assert "Today you could" not in text and "Not yet:" not in text
 
 

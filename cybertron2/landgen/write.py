@@ -19,7 +19,7 @@ import os
 import numpy as np
 import yaml
 
-from cybertron2.landgen import field as F, keyed, macro as M, names as NM, physical as P, roads as R, settle as ST, vocab as V
+from cybertron2.landgen import field as F, keyed, macro as MAC, names as NM, physical as P, roads as RDS, settle as LST, vocab as VOC
 
 SURNAMES = ["Reed", "Barrow", "Hale", "Cole", "Moor", "Webb", "Thorne", "Hunt", "Fenn", "Ash", "Lowe", "Bell", "Wynn", "Cotter",
             "Rook", "Hobb", "Fletcher", "Cooper", "Carter", "Dyer", "Wright", "Brook", "Hayward", "Shepherd", "Gale", "Marsh", "Holt",
@@ -31,8 +31,8 @@ RES_R = {"plants": 0.3, "grass": 0.32, "game": 0.25}
 
 
 def _conf(gen: dict) -> dict:
-    conf = dict(V.DEFAULTS)
-    conf.update({k: v for k, v in gen.items() if k in V.DEFAULTS or k in ("features", "configuration_params", "roads")})   # the shapes a
+    conf = dict(VOC.DEFAULTS)
+    conf.update({k: v for k, v in gen.items() if k in VOC.DEFAULTS or k in ("features", "configuration_params", "roads")})   # the shapes a
     return conf                                                            # file adds or changes are not defaults (were dropped)
 
 
@@ -48,9 +48,9 @@ def _base_settings(spec: dict, path: str | None) -> dict:
 
 # the land a parcel carries (02zp; agreed with 37.4, D4-112, D4-113): fixed properties under `land:`, read by renewal rules through
 # renewal.context. Soil water by texture: plant-available water a metre of soil (mm) and the share of a surplus that drains a day.
-AWC_MM = {V.SAND: 70.0, V.LOAM: 170.0, V.CLAY: 150.0, V.CHALK: 140.0, V.PEAT: 300.0}
-DRAIN = {V.SAND: 0.5, V.LOAM: 0.25, V.CLAY: 0.08, V.CHALK: 0.4, V.PEAT: 0.05}
-NUTRIENT = {V.SAND: 0.7, V.LOAM: 1.0, V.CLAY: 1.05, V.CHALK: 0.85, V.PEAT: 1.1}   # nutrients only: water is soil_water's
+AWC_MM = {VOC.SAND: 70.0, VOC.LOAM: 170.0, VOC.CLAY: 150.0, VOC.CHALK: 140.0, VOC.PEAT: 300.0}
+DRAIN = {VOC.SAND: 0.5, VOC.LOAM: 0.25, VOC.CLAY: 0.08, VOC.CHALK: 0.4, VOC.PEAT: 0.05}
+NUTRIENT = {VOC.SAND: 0.7, VOC.LOAM: 1.0, VOC.CLAY: 1.05, VOC.CHALK: 0.85, VOC.PEAT: 1.1}   # nutrients only: water is soil_water's
 
 
 def _land_fields(L) -> dict:
@@ -76,7 +76,7 @@ def _land(L, fields, p, node_rain: float, owner: dict) -> dict:
     rain = float(np.mean(L.rain_mm[rc])) if getattr(L, "rain_mm", None) is not None else node_rain
     riv = int(L.river[rc].max())
     land = {"elevation": round(float(np.mean(L.h[rc])), 1), "exposure": round(float(np.mean(fields["exposure"][rc])), 2),
-            "texture": V.TEXTURE.get(t, "loam"), "held_mm": round(AWC_MM.get(t, 150.0) * depth_m, 1), "drain_rate": DRAIN.get(t, 0.25),
+            "texture": VOC.TEXTURE.get(t, "loam"), "held_mm": round(AWC_MM.get(t, 150.0) * depth_m, 1), "drain_rate": DRAIN.get(t, 0.25),
             "depth": round(depth_m, 2), "base_fertility": round(nutr, 3),
             "position": max(set(fields["position"][rc].tolist()), key=fields["position"][rc].tolist().count),
             "rain_factor": round(rain / max(node_rain, 1.0), 3), "sea_km": round(float(min(np.mean(L.c[rc]), 99.0)), 1),
@@ -108,23 +108,23 @@ def _state(p, seam: bool = False) -> dict:
     """A parcel's resources in the engine's form, per unit of size from the hand-made worlds (vocab.PER_UNIT, stage 1 §11b)."""
     st = {}
     from cybertron2.landgen import ecology as EC
-    for k, v in V.PER_UNIT.get(p.cover, {}).items():
+    for k, v in VOC.PER_UNIT.get(p.cover, {}).items():
         if k == "plants" and p.cover == "forest":                          # forage by the wood's depth: more at the edge, less in the core
             v = v * EC.PLANTS_BY_BAND.get(p.band, 1.0)
         K = round(v * p.size, 1)
         st[k] = {"K": K, "S": K, "r": RES_R[k]}
     if p.wood_kind:
         st["wood"] = {"kind": p.wood_kind}
-    g = V.GAME_PER_UNIT.get(p.wood_kind or "")
+    g = VOC.GAME_PER_UNIT.get(p.wood_kind or "")
     if g:
         g = g * EC.GAME_BY_TYPE.get(p.eco, 1.0) * EC.GAME_BY_BAND.get(p.band, 1.0)   # game by the wood's type and depth
         K = round(g * p.size, 1)
         st["game"] = {"K": K, "S": K, "r": RES_R["game"]}
     if p.cover == "rock":                                                  # stone to quarry wherever there is rock (the dry run: none)
-        K = float(V.QUARRY_PER_UNIT * p.size)
+        K = float(VOC.QUARRY_PER_UNIT * p.size)
         st["quarry"] = {"K": K, "S": K, "r": 0.0}
     if seam and p.cover == "rock":
-        st["seam"] = dict(V.SEAM)
+        st["seam"] = dict(VOC.SEAM)
     return st
 
 
@@ -270,7 +270,7 @@ def _generate(spec: dict, path, people: bool, describe: bool, out_path, provisio
         "cells saved as .npz, not parquet (pyarrow not installed)",
         "people: generate.py once for the region as it stands (no kin between villages yet: 37.4's, later)"]}
     g = F.grid(seed, conf["size_km"], conf["km"])
-    prims = M.primitives(conf)
+    prims = MAC.primitives(conf)
     kinds = {p_["kind"] for p_ in prims}
     pins = [dict(v or {}) for v in (gen.get("places") or {}).values()]
     if any(p_.get("on") == "sea" or "by the sea" in (p_.get("is") or []) for p_ in pins) and not kinds & {"sea", "coast"}:
@@ -282,8 +282,8 @@ def _generate(spec: dict, path, people: bool, describe: bool, out_path, provisio
         prims = [{"kind": "sea", "name": "sea"}, {"kind": "landmass", "name": "island", "at": [0.5, 0.5], "r": 0.36}] + prims
     L = P.build(conf, g, prims)
     places = {k: dict(v or {}) for k, v in (gen.get("places") or {}).items()}
-    settlements = ST.settle(L, conf, settings, places)
-    extra, roads, pic = R.build(L, conf, settlements)
+    settlements = LST.settle(L, conf, settings, places)
+    extra, roads, pic = RDS.build(L, conf, settlements)
     allnodes = settlements + extra
     villages = [s for s in settlements if s.kind != "vacant"]                # vacant places: land, no households (pin `vacant`)
     # names (D2-186): pinned places keep the name they were given
@@ -315,7 +315,7 @@ def _generate(spec: dict, path, people: bool, describe: bool, out_path, provisio
             entry = {"name": p.name, "cover": p.cover, "size": int(p.size), "side": p.side, "height": int(p.height),
                      "text": describer("parcel", facts, _text(p, s.name)), "adj": list(p.adj)}
             if p.cover == "field":
-                lo_hi = V.WORDS["soil"].get(s.pin.get("soil", ""))           # `soil: rich | poor` sets the fields' fertility in range
+                lo_hi = VOC.WORDS["soil"].get(s.pin.get("soil", ""))           # `soil: rich | poor` sets the fields' fertility in range
                 entry["fertility"] = float(min(max(p.fertility, lo_hi[0]), lo_hi[1]) if lo_hi else p.fertility)
             st = _state(p, seam=bool(s.facts.get("seam")) or (p.use == "mine" and bool(p.facts.get("seam"))))
             if st:
@@ -326,7 +326,7 @@ def _generate(spec: dict, path, people: bool, describe: bool, out_path, provisio
             if p.cover == "forest" and p.band:
                 entry["depth"] = {1: "edge", 2: "interior", 3: "core"}[p.band]
             land = _land(L, fields, p, node_rain, owner)
-            lo_hi = V.WORDS["soil"].get(s.pin.get("soil", ""))               # `soil: rich | poor`: the land's own fertility in range
+            lo_hi = VOC.WORDS["soil"].get(s.pin.get("soil", ""))               # `soil: rich | poor`: the land's own fertility in range
             if land and lo_hi and "base_fertility" in land:
                 land["base_fertility"] = round(min(max(float(land["base_fertility"]), lo_hi[0]), lo_hi[1]), 3)
             if land:
@@ -336,10 +336,10 @@ def _generate(spec: dict, path, people: bool, describe: bool, out_path, provisio
             open_ = sorted((p for p in s.parcels if p.cover in ("meadow", "pasture", "scrub", "heath", "fen")),   # lowest open ground,
                            key=lambda p: (p.height, p.pid))                # where springs rise; a stock the engine reads once it knows brine
             if not open_:
-                raise ST.Refused(f"{s.name}: a brine spring needs open ground (meadow, pasture or waste) on its land")
+                raise LST.Refused(f"{s.name}: a brine spring needs open ground (meadow, pasture or waste) on its land")
             e = pars[open_[0].pid]
-            e.setdefault("state", {})["brine"] = dict(V.BRINE)
-            e["text"] = (str(e["text"]).rstrip(" .") + ". " + V.BRINE_TEXT).strip()
+            e.setdefault("state", {})["brine"] = dict(VOC.BRINE)
+            e["text"] = (str(e["text"]).rstrip(" .") + ". " + VOC.BRINE_TEXT).strip()
             e["spring"] = "brine"
         kind_words = {"village": f"a village of {s.households} households", "stop": "a stopping place on the road",
                       "vacant": "land no one lives on or holds",
@@ -432,8 +432,8 @@ def _generate(spec: dict, path, people: bool, describe: bool, out_path, provisio
     world["roads"] = roads
     world["buildings"] = buildings
     world["herds"] = herds
-    from cybertron2.wild import areas as WA                                 # the land summary for the wild layer (wild_layer.md
-    world["wild"] = {"land": WA.build(L, allnodes, float(conf["km"]))}       # §3.1, D2-199); read only by a world with the wild pack
+    from cybertron2.wild import areas as WAR                                 # the land summary for the wild layer (wild_layer.md
+    world["wild"] = {"land": WAR.build(L, allnodes, float(conf["km"]))}       # §3.1, D2-199); read only by a world with the wild pack
     for body, wb in world["wild"]["land"]["waters"].items():               # each water parcel names its water body (D2-229)
         for pid in wb["parcels"]:
             for nd in nodes.values():
@@ -478,9 +478,9 @@ def _generate(spec: dict, path, people: bool, describe: bool, out_path, provisio
                 b["stock"] = {"grain": 8 * n, "beans": 2 * n, "timber": 8, "firewood": 6 * n}
         # the economic checks, on the world as it will run (review 02zl): a refuse-level failure refuses the world unless the file
         # allows it as a designed hardship (`allow: [carrying burden]`); the rest are warnings in the report
-        from cybertron2.landgen import economy as EC
+        from cybertron2.landgen import economy as ECO
         allowed = set(gen.get("allow") or [])
-        for k, v in EC.check(world).items():
+        for k, v in ECO.check(world).items():
             report["checks"][f"economy: {k}"] = {"kind": "economy", "level": v["level"], "ok": v["ok"], "detail": v["detail"]}
             if not v["ok"] and v["level"] == "refuse" and k not in allowed:
                 report["refused"].append(f"economy: {k}")
@@ -681,7 +681,7 @@ def landscape_checks(L, conf) -> dict:
     area = n * L.g.km ** 2
     out = {}
     got = {}
-    for key, want in V.PROMISES.get(conf.get("configuration") or "", {}).items():
+    for key, want in VOC.PROMISES.get(conf.get("configuration") or "", {}).items():
         kind, _, what = key.partition(":")
         if kind == "eco":
             v = float(np.isin(L.eco[land], what.split("|")).sum() / n)
@@ -704,7 +704,7 @@ def landscape_checks(L, conf) -> dict:
     lab, k = F.components(L.lake)
     stray = sum(1 for i in range(1, k + 1) if not L.lake_ok[lab == i].mean() > 0.5)
     per = stray / area * 1000
-    out["lakes where lakes belong"] = {"kind": "design", "ok": per <= V.PROMISE_ALL["lakes"],
+    out["lakes where lakes belong"] = {"kind": "design", "ok": per <= VOC.PROMISE_ALL["lakes"],
                                        "detail": f"{k} lakes; {stray} outside fen or upland systems ({per:.1f} a 1,000 km2)"}
     target, share = getattr(L, "wood_target", None), getattr(L, "wood_share", None)
     if target is not None:
