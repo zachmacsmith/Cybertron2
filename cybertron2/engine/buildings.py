@@ -22,6 +22,8 @@ from cybertron2.engine.data import COVERS, EDIBLE, FITTINGS, ITEMS, LINES, MONUM
 from cybertron2.engine import stores as SR
 from cybertron2.engine.data import PHYSICS
 from cybertron2.engine.layout import _count
+from cybertron2.engine.owners import buildings as BD
+from cybertron2.engine.owners.buildings import CAMP_LEVELS, LEVEL_OF_COND, LEVELS   # the owner's (DA-20)
 
 
 # ---------------------------------------------------------------------- rooms and floor
@@ -298,12 +300,6 @@ def tier_up(a, b) -> bool:
     return TIER_ORDER.index(a) > TIER_ORDER.index(b)
 
 
-LEVELS = {5: "sound", 4: "worn", 3: "gappy", 2: "holed", 1: "failing", 0: "ruined"}
-CAMP_LEVELS = {5: "standing", 2: "damaged", 0: "down"}
-COND_OF_LEVEL = {5: 2, 4: 2, 3: 2, 2: 1, 1: 1, 0: 0}
-LEVEL_OF_COND = {2: 5, 1: 2, 0: 0}
-
-
 def levels_on(w) -> bool:
     """Shelter in levels (brief 4 §3): worlds with the wild pack, or a world's `shelter_levels`; older worlds as before."""
     sp = getattr(w, "spec", None) or {}
@@ -325,10 +321,7 @@ def set_level(w, node, bid, lv, why=None) -> None:
     b = w.s["buildings"][bid]
     if b.get("structure") == "camp":
         lv = 5 if lv >= 5 else (2 if lv >= 1 else 0)
-    w.apply("set", node, ref=("building", bid), field="level", value=lv)
-    w.apply("set", node, ref=("building", bid), field="level_since", value=w.d)
-    if COND_OF_LEVEL[lv] != int(b["condition"]):
-        w.apply("set", node, ref=("building", bid), field="condition", value=COND_OF_LEVEL[lv])
+    BD.at_level(w, node, bid, lv)
 
 
 def repair_need(b) -> dict:

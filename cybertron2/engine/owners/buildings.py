@@ -1,0 +1,207 @@
+"""The buildings' owner (DA-20): a building's record (s["buildings"][bid]) apart from the fields a feature keeps on it (its facets:
+a fire row's smoke and the fire that hit it, process.py; a fitting's wear, wear.py; a raid or a theft, settle.py; vermin and a
+weir's sections, wild/layer.py; a weir's work and a gap, wild/weir.py). A change to a building goes through here: its shelter
+(level and condition, breaking, mending), the work on it (rooms, a rebuilding, a finer finish, fittings, the build finished), its
+words (description, lines, what changed), its door, its fire tonight, what went off in it. Raising one is world.p_raise's, through
+`building` here, until the parcels' owner meets it. A leaf: it knows the store only.
+
+`at` is the building's place (its node). Runtime operations take (w, at, bid, ...); load operations take the state.
+"""
+from __future__ import annotations
+
+# Shelter in levels (brief 4 §3): a building's level, its words, and the coarse condition that goes with it (2 sound to gappy,
+# 1 holed and failing, 0 ruined).
+LEVELS = {5: "sound", 4: "worn", 3: "gappy", 2: "holed", 1: "failing", 0: "ruined"}
+CAMP_LEVELS = {5: "standing", 2: "damaged", 0: "down"}
+COND_OF_LEVEL = {5: 2, 4: 2, 3: 2, 2: 1, 1: 1, 0: 0}
+LEVEL_OF_COND = {2: 5, 1: 2, 0: 0}
+
+
+def _set(w, at, bid, field, value):
+    w.apply("set", at, ref=("building", bid), field=field, value=value)
+
+
+# ---------------------------------------------------------------------------------------------------------------------- load
+def building(s, bid, node, parcel, name, structure, rooms, fittings, condition, door, stock, unfinished, tier) -> dict:
+    """A building's record as the world file gives it, or as one is raised (p_raise): where it stands, what it is built of, its
+    rooms (its size their floor), fittings, condition, door, store; unfinished while its work is left; no fire, words or changes yet."""
+    rec = s["buildings"][bid] = {"node": node, "parcel": parcel, "name": name, "structure": structure,
+                                 "size": sum(int(r["floor"]) for r in rooms), "rooms": rooms, "fittings": fittings,
+                                 "condition": condition, "door": door, "fire": False, "stock": stock, "unfinished": unfinished,
+                                 "tier": tier, "description": None, "lines": [], "changes": []}
+    return rec
+
+
+def monument(s, bid, kind) -> None:
+    """A monument's kind (D2-171), as a world file seeds it or as one is raised."""
+    s["buildings"][bid]["monument"] = kind
+
+
+def seeded(s, bid, description=None, by="", lines=(), fitting_work=None, lasts_until=None) -> None:
+    """What a world file gives a building beyond its record: words described on it (D2-169) and lines written on it, a fitting
+    begun with its work left, the night a seeded camp falls."""
+    b = s["buildings"][bid]
+    if description:
+        b["description"] = {"text": str(description), "by": by, "day": -1}
+    for i, ln in enumerate(lines or []):
+        ln = {"text": ln} if isinstance(ln, str) else dict(ln)
+        b["lines"].append({"slot": int(ln.get("slot", i)), "text": str(ln["text"]), "by": ln.get("by", ""), "day": -1,
+                           "how": ln.get("how", "paint"), "was": None})
+    if fitting_work:
+        b["fitting_work"] = {k: {"n": int(v.get("n", 1)), "units_left": float(v["units_left"])} for k, v in fitting_work.items()}
+    if lasts_until is not None:
+        b["lasts_until"] = int(lasts_until)
+
+
+def refloored(s, bid, rooms) -> None:
+    """Its rooms as seeded again (the free floor fitted to its parcel, D4-85): its size their floor."""
+    s["buildings"][bid].update(rooms=rooms, size=sum(int(r["floor"]) for r in rooms))
+
+
+def levelled(s, bid, lv) -> None:
+    """Its level at the start, with shelter in levels (brief 4 §3), unless it has one."""
+    s["buildings"][bid].setdefault("level", int(lv))
+
+
+def fitted_as(s, bid, fittings) -> None:
+    """Its fittings as a probe or a tool sets them, before a day."""
+    s["buildings"][bid]["fittings"] = fittings
+
+
+# ---------------------------------------------------------------------------------------------------------------------- shelter
+def at_level(w, at, bid, lv) -> None:
+    """Its level now (brief 4 §3), since today, and its coarse condition with it when that changes."""
+    b = w.s["buildings"][bid]
+    _set(w, at, bid, "level", lv)
+    _set(w, at, bid, "level_since", w.d)
+    if COND_OF_LEVEL[lv] != int(b["condition"]):
+        _set(w, at, bid, "condition", COND_OF_LEVEL[lv])
+
+
+def lost_condition(w, at, bid, n=1) -> None:
+    """Worse by n in its coarse condition (H-5), not below ruined."""
+    _set(w, at, bid, "condition", max(0, w.s["buildings"][bid]["condition"] - int(n)))
+
+
+def repaired(w, at, bid) -> None:
+    """Better by one in its coarse condition (D2-168)."""
+    _set(w, at, bid, "condition", w.s["buildings"][bid]["condition"] + 1)
+
+
+def fell_in(w, at, bid) -> None:
+    """A camp fallen in after its nights (D2-68): ruined, and broken tonight."""
+    _set(w, at, bid, "condition", 0)
+    broke(w, at, bid, to=0)
+
+
+def broke(w, at, bid, **how) -> None:
+    """Broken tonight, and how (to what condition or level, by what), for its signs and the night's line."""
+    _set(w, at, bid, "broke", {"day": w.d, **how})
+
+
+def mending(w, at, bid, left) -> None:
+    """The mending under way, its work left; None when it is done."""
+    _set(w, at, bid, "mending", left)
+
+
+# ---------------------------------------------------------------------------------------------------------------------- work on it
+def works(w, at, bid, wk) -> None:
+    """Works under way on it (a room, a rebuilding, a finer finish, 02zh §2), their work left; None when they are done."""
+    _set(w, at, bid, "works", wk)
+
+
+def rooms_now(w, at, bid, rooms) -> None:
+    """Its rooms with one added (02zh §1): its size their floor."""
+    _set(w, at, bid, "rooms", rooms)
+    _set(w, at, bid, "size", sum(int(r["floor"]) for r in rooms))
+
+
+def rebuilt_in(w, at, bid, structure) -> None:
+    """Rebuilt in a stronger structure (wattle to timber, timber to stone)."""
+    _set(w, at, bid, "structure", structure)
+
+
+def finer(w, at, bid, tier) -> None:
+    """Raised to a finer tier (D2-171)."""
+    _set(w, at, bid, "tier", tier)
+
+
+def fitting_work(w, at, bid, under) -> None:
+    """The fittings begun in it, each its count and work left (02zg)."""
+    _set(w, at, bid, "fitting_work", under)
+
+
+def fittings(w, at, bid, fit) -> None:
+    """Its fittings now: one finished and put in, or those a blueprint comes with."""
+    _set(w, at, bid, "fittings", fit)
+
+
+def unfinished(w, at, bid, left) -> None:
+    """The build's work left (D2-9)."""
+    _set(w, at, bid, "unfinished", left)
+
+
+def finished(w, at, bid, fit=None, lasts=None) -> None:
+    """The build done today: fitted as its blueprint comes (a camp, D2-68), and standing until a night when it lasts so long."""
+    _set(w, at, bid, "unfinished", None)
+    _set(w, at, bid, "built_day", w.d)
+    if fit:
+        fittings(w, at, bid, dict(fit))
+    if lasts:
+        _set(w, at, bid, "lasts_until", w.d + int(lasts))
+
+
+# ---------------------------------------------------------------------------------------------------------------------- its words
+def described(w, at, bid, text, by, **more) -> None:
+    """The words describing it (D2-169), by whom and when, and what they replaced."""
+    _set(w, at, bid, "description", {"text": text, "by": by, "day": w.d, **more})
+
+
+def line_written(w, at, bid, line) -> None:
+    """A line written in its place (building_lines.md), over what was there."""
+    k = int(line["slot"])
+    lines = [dict(x) for x in w.s["buildings"][bid].get("lines") or [] if int(x["slot"]) != k] + [line]
+    _set(w, at, bid, "lines", sorted(lines, key=lambda x: int(x["slot"])))
+
+
+def line_gone(w, at, bid, slot) -> None:
+    """The line in a place scratched out."""
+    _set(w, at, bid, "lines", [x for x in w.s["buildings"][bid]["lines"] if int(x["slot"]) != int(slot)])
+
+
+def line_faded(w, at, bid, line) -> None:
+    """A painted line faded away with the damp (that line itself, whatever place it shares)."""
+    _set(w, at, bid, "lines", [x for x in w.s["buildings"][bid]["lines"] if x is not line])
+
+
+def changed(w, at, bid, text, by) -> None:
+    """What its people will notice the next time they see it (building_lines.md §3), the last twenty kept."""
+    ch = list(w.s["buildings"][bid].get("changes") or []) + [{"day": w.d, "text": text, "by": by}]
+    _set(w, at, bid, "changes", ch[-20:])
+
+
+# ---------------------------------------------------------------------------------------------------------------------- its use
+def door(w, at, bid, to) -> None:
+    """Its door set open or barred by those who manage it."""
+    _set(w, at, bid, "door", to)
+
+
+def fire_died(w, at, bid) -> None:
+    """Its fire cooked on but went out before morning (D4-83)."""
+    _set(w, at, bid, "fire_out", w.d)
+
+
+def fire_tonight(w, at, bid, lit, warm) -> None:
+    """Whether its fire burned tonight, and how warm it kept its floor (D4-93)."""
+    _set(w, at, bid, "fire", lit)
+    _set(w, at, bid, "warm", warm)
+
+
+def went_off(w, at, bid, items) -> None:
+    """What went off in its store tonight, for its sign the morning after."""
+    _set(w, at, bid, "spoilt", {"day": w.d, "items": items})
+
+
+def boiled(w, at, bid) -> None:
+    """A pan boiled at its spring today, for the pan's rim (5 §4b.5)."""
+    _set(w, at, bid, "boiled", w.d)

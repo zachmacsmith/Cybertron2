@@ -41,6 +41,7 @@ import yaml
 from cybertron2.engine.errors import PlaceError, Refused  # noqa: F401  (read through world by most modules)
 from cybertron2.engine.amounts import show, show_fine  # noqa: F401  (read through world by most modules)
 from cybertron2.engine.owners import body as BO
+from cybertron2.engine.owners import buildings as BD
 from cybertron2.engine.owners import goods as GO
 from cybertron2.engine.owners import herds as HO
 from cybertron2.engine.owners import people as PE
@@ -172,31 +173,20 @@ class World:
         cid = GO.stock(s, bid, goods)
         fittings = {FITTING_ALIAS.get(k, k): v for k, v in (b.get("fittings") or {}).items()}
         rooms = BL.seed_rooms(b, fittings, goods)                              # floor enough for what is in it (02zh §1)
-        s["buildings"][bid] = {"node": self.node_of(b["parcel"]), "parcel": b["parcel"], "name": b.get("name", bid),
-                               "structure": b.get("structure", "wattle"), "size": sum(int(r["floor"]) for r in rooms),
-                               "rooms": rooms, "fittings": fittings, "condition": int(b.get("condition", 2)),
-                               "door": b.get("door", "open"), "fire": False, "stock": cid, "unfinished": b.get("unfinished"),
-                               "tier": b.get("tier", "plain"), "description": None, "lines": [], "changes": []}
+        BD.building(s, bid, self.node_of(b["parcel"]), b["parcel"], b.get("name", bid), b.get("structure", "wattle"), rooms, fittings,
+                    int(b.get("condition", 2)), b.get("door", "open"), cid, b.get("unfinished"), b.get("tier", "plain"))
         if b.get("monument"):
             from cybertron2.engine.data import MONUMENTS
             if b["monument"] not in MONUMENTS:                                  # a package's monument with the package off
                 raise ValueError(f"building {bid}: no monument {b['monument']!r} (its package is not installed: packages.INSTALLED)")
-            s["buildings"][bid]["monument"] = b["monument"]
+            BD.monument(s, bid, b["monument"])
         for k in ("crew", "gap", "sections"):                                   # a weir's crew, a weir's or a mill's gap (brief 5 §3), and a
-                                                                                # weir's sections (D2-210), so a world can seed a weir built
+                                                                                # weir's sections (D2-210), seeded or raised: the wild's fields,
+                                                                                # written here until a package's building hook (milestone 6)
             if b.get(k) is not None:
                 s["buildings"][bid][k] = list(b[k]) if isinstance(b[k], list) else b[k]
-        if b.get("description"):                                                # seeded words (a world file)
-            s["buildings"][bid]["description"] = {"text": str(b["description"]), "by": b.get("household") or "", "day": -1}
-        for i, ln in enumerate(b.get("lines") or []):
-            ln = {"text": ln} if isinstance(ln, str) else dict(ln)
-            s["buildings"][bid]["lines"].append({"slot": int(ln.get("slot", i)), "text": str(ln["text"]), "by": ln.get("by", ""),
-                                                 "day": -1, "how": ln.get("how", "paint"), "was": None})
-        if b.get("fitting_work"):                                               # a fitting begun, its work left (world file)
-            s["buildings"][bid]["fitting_work"] = {k: {"n": int(v.get("n", 1)), "units_left": float(v["units_left"])}
-                                                   for k, v in b["fitting_work"].items()}
-        if b.get("lasts_until") is not None:                                    # a seeded camp that will fall (world file)
-            s["buildings"][bid]["lasts_until"] = int(b["lasts_until"])
+        BD.seeded(s, bid, description=b.get("description"), by=b.get("household") or "", lines=b.get("lines"),
+                  fitting_work=b.get("fitting_work"), lasts_until=b.get("lasts_until"))
 
     def _fit_seed_free(self, specs) -> None:
         """The default free floor of seeded buildings (D4-85) only while each parcel keeps ground for a small room: where it would
@@ -216,8 +206,7 @@ class World:
                     break
                 x = specs[bid]
                 b = s["buildings"][bid]
-                rooms = BL.seed_rooms({**x, "free": 0}, b["fittings"], self.goods(b["stock"]))
-                b.update(rooms=rooms, size=sum(int(r["floor"]) for r in rooms))
+                BD.refloored(s, bid, BL.seed_rooms({**x, "free": 0}, b["fittings"], self.goods(b["stock"])))
 
     def _eldest(self, members):
         order = {"elder": 0, "adult": 1, "youth": 2, "child": 3, "infant": 4}
@@ -962,7 +951,7 @@ def seed_buildings(w, spec) -> None:
     from cybertron2.engine import buildings as BL
     if BL.levels_on(w):                                                  # shelter in levels (brief 4 §3): from the coarse condition
         for bid, b in s["buildings"].items():
-            b.setdefault("level", int((spec.get("buildings") or {}).get(bid, {}).get("level", BL.LEVEL_OF_COND.get(int(b["condition"]), 5))))
+            BD.levelled(s, bid, (spec.get("buildings") or {}).get(bid, {}).get("level", BD.LEVEL_OF_COND.get(int(b["condition"]), 5)))
 
 
 def seed_herds(w, spec) -> None:
