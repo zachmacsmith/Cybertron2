@@ -24,7 +24,6 @@ updated: "2026-12-08"
 
 
 ## Mentioned by
-- [[WA-11 Building wave 1 of the overhaul's build plan|Building wave 1 of the overhaul's build plan (WA-11)]]
 - [[The world rules features, shared mechanisms, write ownership, and…|The world rules: features, shared mechanisms, write ownership, and…]]
 - [[How the engine is built|How the engine is built]]
 - [[The world rules|The world rules]]

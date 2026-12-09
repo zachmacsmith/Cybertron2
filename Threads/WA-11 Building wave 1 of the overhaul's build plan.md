@@ -2,14 +2,14 @@
 id: WA-11
 kind: thread
 state: queued
-updated: "2026-12-08"
+updated: "2026-12-09"
 ---
 
 # Building wave 1 of the overhaul's build plan (WA-11)
 
-*queued · arch · touched 8 Dec (1 day ago)*
+*queued · arch · touched 9 Dec (today)*
 
-> **Next:** 1.1 merged (PR 88); 1.2 merged in part (PR 92; the night's parts wait on [[QA-58 How the night's parts go onto the scheduler|QA-58]]); 1.3 merged (PR 93); 1.4 first part merged (PR 99: single-feature tables in cybertron2/engine/rows/); next in 1.4: the buildings' tables (WORK_HOURS writes into ROOMS, FITTINGS, MONUMENTS, BLUEPRINTS at import) and the spoilage tables (write into ITEMS); ITEMS and TECHNIQUES wait on [[QA-59 Whether the item and craft tables' row order becomes explicit before…|QA-59]]; manifests on [[QA-5 Whether every feature declares a manifest|QA-5]]
+> **Next:** Course corrected after neon's critique (9 Dec): wave 1 so far wrapped the joins instead of cutting them. Now, in order: (1) report-only counters in the checks: here._w reaches outside here.py (69), generic set calls (188 in 18 files), files writing s[mind] (12), imports across a part map (report until [[QA-1 Whether the engine is split into six parts, each importing only the…|QA-1]]); (2) the run's day state as a typed day context instead of one SimpleNamespace; night._RATES, founders._NETS and world's _seed_things removed; (3) the night's parts on the scheduler ([[QA-58 How the night's parts go onto the scheduler|QA-58]], recommend now (b) under [[DR-1 Substitute, don't layer|DR-1]]); (4) 1.4 properly: explicit row order ([[QA-59 Whether the item and craft tables' row order becomes explicit before…|QA-59]]), one registry replacing the four import-time row mutators and the patch loops, side tables onto rows, the named-branch ratchet; then wave 2. Seed steps' input keys frozen until c2viz's world schema ([[OA-14 Correct the build plan's seed steps|OA-14]]).
 
 ## What it is
 Building wave 1 of the overhaul's build plan: the joins (1.1 per-world context, 1.2 the scheduler of [[DA-16 Time within the day runs on a more general scheduler with clear…|DA-16]], 1.3 seed steps, 1.4 rows by feature), structural, one short branch and pull request per step, each leaving the behaviour check's six worlds and the act tour unchanged
