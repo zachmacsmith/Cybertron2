@@ -132,3 +132,60 @@ farm.py only (working, own_or_free, names_at, not_ready, ROLE_WORD).
 World schema numbering on this branch (until the WV-8 branch's version 17, the weir fields, reaches main): the code counts
 on from main's 16 (grazed is 17 here; item 3's farming move will be 18 here); world_schema.md numbers them as they will stand
 after WV-8 (grazed 18, item 3's move 19). At the merge, the second to reach main renumbers its code and recomputes its fingerprint.
+
+## Item 3: farming (under way)
+
+Farming's measure (tools/arch_measure.feature_use), before and now. Its reads are not counted yet (`FEATURE_RECORDS["farming"]`
+is empty until its fields leave the parcel), so its outside reads are the open number.
+
+| step | core | features | outside | names | past interface |
+|---|---|---|---|---|---|
+| before item 3 (after item 2) | 14 | 3 | 6 | 46 | 23 |
+| its interface (api.py; CROP_OF from data) | 14 | 3 | 6 | 45 | 0 |
+| the seed step out of world.py (seed_soil, seed_field) | 14 | 3 | 6 | 46 | 0 |
+| lane 2 merged (the split's modules each counted) | 14 | 6 | 6 | 46 | 0 |
+| its signs into farming/signs.py | 14 | 6 | 6 | 42 | 0 |
+
+- **The seed step** (65ebc8191): the soil fields come from `seed_soil` in the parcel's own key order (the journal hash keeps key
+  order), the seeded works and standing crop from `seed_field`. Behaviour check identical. `seed_soil` goes with the state move.
+- **The signs** (d3731c6f0): CROP, FIELD, HOLDING_ROWS, the crop's part of a parcel's sign context (`crop_context`), the view of
+  a field as one holding shows it (`sign_view`) and their emitting (`field_signs`) in farming/signs.py; every sign keeps its key
+  (table `crop` or `field`) and its place. Behaviour check identical. The core asked twelve farming names for these; now three.
+- **knowledge.ready's crop checks** were unreachable (sow, crop and tend go to farming's `ready` first) and are removed, as
+  herding's `unready` was.
+- **Next, the state move** to `s["farming"]["crops"][pid]`, in two landings: (A) one accessor in farming/state.py for a parcel's
+  farming record, every live read through it and the functions that read live fields taking the world and the pid, hashes
+  identical; (B) the accessor flipped, the seeding, the schema (the fields leave the parcel's list, so `unknown()` names a missed
+  writer), the fields declared (rule C), `FEATURE_RECORDS`. Checked by a run with the accessor flipped and a tripwire on the
+  parcels for the eleven names, and by comparing the state projected back to the old shape (sorted keys) before and after.
+  Writers outside farming to move: the parcels owner's `cleared_to_field` and `built` (crop, shares, last_crop, broken,
+  fertility). Readers outside: c2viz's extract, the wild's plants (fertility, with farming off too), exchange, verbs' clearing,
+  landgen's gates, signs' context.
+
+## Item 5: the wild (lane 2, merged)
+
+Lane 2 (WA-22, claude/arch-wild-lane) split features/wild/layer.py along wild_split_map.md and gave the wild its interface
+(api.py, a table of 87 names loaded on first use). Merged at 20439c6ab; behaviour check identical to the commit before; the wide
+wild suite and the ownership ratchets pass (412 passed on the lane; 232 on the merge's subset).
+
+| measure | before the split | after the merge |
+|---|---|---|
+| layer.py lines | 3,477 | 311 |
+| the wild's imports out of its folder | 141 (Zach's figure: 143) | 106 |
+| modules the wild imports | 35 | 34 |
+| imports inside functions (the whole engine) | 388 | 315 (316 after farming's signs) |
+| core reads of the packages | 48 | 48 |
+| the core's modules reaching the wild | 1 | 1 |
+
+Modules: mills, vermin, conditions, foraging (plants.py existed), sites, site_acts, pests, beside the earlier groups, hunting,
+riverside, setgear, herd_sickness, carrion; layer.py keeps the ecology's core loop (the map's ECO unit). The fall in imports is
+mostly each wild module importing a core module once at its top rather than inside each function (149 -> 101); each module moved
+out adds its own imports back to the count (the measure counts per module), with no new dependency.
+
+Defaults taken: the module names and the sites split in two (QA-84); the wild's renewal still finds grazed parcels from herd
+records, not the parcel's grazed quantity, since switching changes behaviour (QA-85). The lane's 78376b32b and 3e3163d71 are not
+bisectable: signs.py read a name the commit had moved (fixed in fcbeedab8). The lane also corrected the measure's owner map (a
+building's vermin and sections fields: vermin.py and mills.py), so buildings writes from outside their owner read 3 again.
+
+Left: methods.py and rows.py keep their inner imports of data (data loads them while it is made, so a top import is a cycle);
+mills.py and weir.py import building's modules (building has no interface: item 4); bot.py imports life (no interface).
