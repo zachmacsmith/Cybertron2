@@ -242,7 +242,8 @@ def break_off(w, at, hid, take) -> str:
 
 
 def merge(w, at, into, hid) -> None:
-    """A group that split off back in its herd (the same parcel, held the same way): beasts and milk."""
+    """A group that split off back in its herd (on the same parcel, held the same way; or strays rounded up on the road: D2-128):
+    its beasts and their milk."""
     g, h = w.s["herds"][into], w.s["herds"][hid]
     for role in ROLES:
         _set(w, at, into, role, int(g.get(role, 0)) + int(h.get(role, 0)))
@@ -251,16 +252,6 @@ def merge(w, at, into, hid) -> None:
     _set(w, at, hid, "in_milk", 0.0)
     recount(w, at, into)
     _set(w, at, hid, "count", 0)
-
-
-def round_up(w, at, into, hid) -> None:
-    """Strays rounded up on the road, back in the herd they broke from (D2-128): the beasts only."""
-    g, h = w.s["herds"][into], w.s["herds"][hid]
-    for role in ROLES:
-        _set(w, at, into, role, int(g.get(role, 0)) + int(h.get(role, 0)))
-        _set(w, at, hid, role, 0)
-    _set(w, at, hid, "count", 0)
-    recount(w, at, into)
 
 
 def strayed(w, at, hid, day, frm, road) -> None:

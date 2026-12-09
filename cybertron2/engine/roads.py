@@ -626,7 +626,7 @@ def _ch_after(w, today, name, e, a):
     new, hid = w.s["herds"].get(e["new"]), w.s["herds"].get(e["herd"])
     if not new or not hid or new["node"] != e["road"]:
         raise Refused("they are gone")
-    HO.round_up(w, e["road"], e["herd"], e["new"])
+    HO.merge(w, e["road"], e["herd"], e["new"])
     for n in e["members"]:
         _delay(w, n, 1)
         _note(w, n, f"some of the beasts broke away at {stretch_name(w, e['road'], e['pos'])}; rounding them up cost a day", first=True)
