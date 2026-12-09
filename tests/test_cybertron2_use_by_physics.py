@@ -9,6 +9,7 @@ from cybertron2.engine.features.herding import herds as HD
 from cybertron2.engine.data import FENCES
 from cybertron2.engine.here import Here
 from cybertron2.engine.world import World, load_spec
+from cybertron2.engine.owners import parcels as PA
 
 SPEC = load_spec("cybertron2/specs/plenty/brookend.yaml")
 
@@ -36,7 +37,7 @@ def test_fences_wear_by_the_year_and_a_fallen_one_keeps_half():
     w = world()
     pid = "bk_west"
     par = w.s["parcels"][pid]
-    need = FM.fence_need(par, "wood")["units"]
+    need = PA.fence_need(par, "wood")["units"]
     par["fence"] = {"kind": "wood", "units": need, "level": 2, "built": True, "gate": "shut", "mend": 0.0, "pending": {}, "since": w.d}
     year = w.year_days()
     for _ in range(year):                                                    # a whole year: a new fence loses nothing in it

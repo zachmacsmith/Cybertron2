@@ -13,6 +13,7 @@ from cybertron2.engine.features.herding import state as HO
 from cybertron2.engine.features.herding import api as HG
 from cybertron2.engine.world import World, load_spec
 from cybertron2.engine.owners import people as PE
+from cybertron2.engine.owners import parcels as PA
 
 SPEC = load_spec("cybertron2/specs/valley_s5.yaml")
 
@@ -237,13 +238,12 @@ def test_a_household_that_notices_its_open_gate_shuts_it():
 
 
 def test_a_wood_fence_unmended_loses_a_level_a_year_and_a_finished_fence_needs_its_materials():
-    from cybertron2.engine.features.farming import farm as FM
     from cybertron2.engine.features.herding import herds as HD
     w = barleyfield()
     w.s["containers"][w.hands("Bennet")]["goods"]["timber"] = 20.0
     r = do(w, "Bennet", do="work", what="fence", at="West Field")
     assert "worked on a fence round West Field" in r
-    need = FM.fence_need(w.s["parcels"]["west_field"], "wood")
+    need = PA.fence_need(w.s["parcels"]["west_field"], "wood")
     used = 20.0 - w.goods(w.hands("Bennet"))["timber"]                              # in proportion to the work done (bare hands: half)
     assert 0 < used <= need["inputs"]["timber"] / need["units"] + 1e-6
     HD._fences(w, {"herds": []})
