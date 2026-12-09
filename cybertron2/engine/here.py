@@ -17,6 +17,7 @@ from cybertron2.engine import tags as TG
 from cybertron2.engine import packages as PKG
 from cybertron2.engine.features.herding import api as HG
 from cybertron2.engine.features.life import api as LF
+from cybertron2.engine.features.weather import api as EV
 
 
 class Here:
@@ -64,24 +65,19 @@ class Here:
         return self._w.cold(at or self.place, day)
 
     def weather(self, day=None, at=None) -> str:
-        from cybertron2.engine import environment as EV
         return EV.weather(self._w, at or self.place, day)
 
     def wet(self, day=None, at=None) -> bool:
-        from cybertron2.engine import environment as EV
         return EV.wet(self._w, at or self.place, day)
 
     def snow_lying(self, day=None, at=None) -> bool:
-        from cybertron2.engine import environment as EV
         return EV.snow_lying(self._w, at or self.place, day)
 
     def since_heavy_rain(self, day=None, at=None):
-        from cybertron2.engine import environment as EV
         return EV.since_heavy_rain(self._w, at or self.place, day)
 
     def weather_values(self, day=None, at=None) -> dict | None:
         """The physical weather here (temp, low, rain, wind, fog, storm) where the scheduler gives it, else None."""
-        from cybertron2.engine import environment as EV
         return EV.values(self._w, at or self.place, day)
 
     def rng(self, *parts):
@@ -441,7 +437,6 @@ class Here:
         return [f"{v['words']} (crossed {v['crossed']} time{'s' if v['crossed'] != 1 else ''})" for v in lm.values() if v.get("road") == r]
 
     def weather_words(self, day=None, at=None) -> str:
-        from cybertron2.engine import environment as EV
         return EV.words(self._w, at or self.place, day)
 
     def house_of(self, party):

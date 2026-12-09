@@ -40,6 +40,7 @@ from cybertron2.engine.features.wild import conditions as WCN
 from cybertron2.engine.features.wild import foraging as WFO
 from cybertron2.engine.features.wild import sites as WSI
 from cybertron2.engine.features.wild import pests as WPE
+from cybertron2.engine.features.weather import api as CL
 HISTORY_YEARS = 10              # the history before the run (calibrate)
 HISTORY_AHEAD_YEARS = 200       # the climate's days used for it: this many years past the run's start
 
@@ -59,7 +60,6 @@ def model(w):
 
 def weather(w, nodes, day) -> dict:
     """The weather at each node on a day: the climate's values (D4-109) when it is on, else the season's means."""
-    from cybertron2.engine import climate as CL
     out = {}
     for nd in nodes:
         if CL.on(w):

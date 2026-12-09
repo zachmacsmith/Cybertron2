@@ -20,6 +20,7 @@ from cybertron2.engine.rows.layers.stores import (CONTAINER_ORDER, CONTAINERS, C
                                            SPACES, VERMIN, WARM, WORDS)
 from cybertron2.engine.rows.layers.stores import GRAINS  # noqa: F401  (the stores' grains, read through this module by book)
 from cybertron2.engine import packages as PKG
+from cybertron2.engine.features.weather import api as EV
 
 # ---------------------------------------------------------------------------------------------------------------------- the sort
 def suits(row, item) -> bool:
@@ -177,7 +178,6 @@ def book_keeps(w, bid) -> list:
 
 def rates(w, bid) -> dict:
     """A store's goods tonight, spoiled by portion (u5 §3): {item: the share lost over all of it}."""
-    from cybertron2.engine import environment as EV
     from cybertron2.engine import night as N
     b = w.s["buildings"][bid]
     goods = w.goods(b["stock"])

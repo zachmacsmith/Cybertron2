@@ -19,10 +19,9 @@ Clocks: r is a rate a night (the day clock) unless the rule says otherwise; the 
 the woods' seeding (engine/features/woods/forests.seed) as a night's rate (proposals/process_model.md, "Clocks").
 """
 from __future__ import annotations
-from cybertron2.engine import climate as CL
-from cybertron2.engine import environment as EV
 from cybertron2.engine import packages as PKG
 from cybertron2.engine.data import RESOURCES
+from cybertron2.engine.features.weather import api as EV
 
 RULES = {}
 NIGHTLY = ("fast", "threshold", "periodic", "seasonal")          # regrown by night._grow; a package's rule not nightly by its own night
@@ -117,8 +116,8 @@ def context(w, par, **base) -> dict:
     if key not in cache:
         v = EV.values(w, node)
         anomaly = None
-        if CL.on(w):
-            y = CL.state(w).year(CL.state(w).day(w.d)["year"])
+        if EV.on(w):
+            y = EV.state(w).year(EV.state(w).day(w.d)["year"])
             anomaly = {"temp": round(float(y["temp_total"]), 3), "wet": round(float(y["wet_total"]), 3), "era": y["era"]}
         if len(cache) > 4096:
             cache.clear()

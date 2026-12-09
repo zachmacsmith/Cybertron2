@@ -15,10 +15,10 @@ from collections import deque
 from cybertron2.engine import minds as MD
 from cybertron2.engine.data import COVERS, LAYOUT, ROADS
 from cybertron2.engine.world import and_list, num_word
-from cybertron2.engine import environment as EV
 from cybertron2.engine.features.farming import api as FM
 from cybertron2.engine.features.herding import api as HG
 from cybertron2.engine.data import MONUMENTS
+from cybertron2.engine.features.weather import api as EV
 
 SIDES = ("centre", "north", "east", "south", "west")
 

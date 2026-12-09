@@ -12,6 +12,7 @@ from cybertron2.engine.features.wild.kinds import PUSHED
 from cybertron2.engine.features.wild.kinds import REGIMES
 from cybertron2.engine.features.wild.kinds import WHEN
 from cybertron2.engine.features.wild import layer as WL
+from cybertron2.engine.features.weather import api as EV
 
 
 def _seed_legends(w) -> None:
@@ -152,7 +153,6 @@ def _season_of(w, day):
 
 def cond(w, node, c, kind=None, m=None, st=None, ri=None, day=None, ctx=None) -> bool:
     """Whether a condition (kinds.WHEN's vocabulary) holds at a village on a day: every key must hold."""
-    from cybertron2.engine import environment as EV
     day = w.d if day is None else day
     st = st if st is not None else (w.s.get("wild") or {}).get("state") or {}
     for key, v in (c or {}).items():

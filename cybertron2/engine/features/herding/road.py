@@ -1,10 +1,11 @@
 """Herds on the road (D2-124, D2-125, D2-127, D2-128): a herd found loose on a stretch, a group breaking off a driven herd, and the
 calls they make (fuse kinds `herd` and `split`). The roads call `road_finds` and `road_splits` for each party each night (roads.night)."""
 from __future__ import annotations
-from cybertron2.engine import environment as EV, fuse as FUS, roads as RD, things as TH
+from cybertron2.engine import fuse as FUS, roads as RD, things as TH
 from cybertron2.engine.data import HERDS
 from cybertron2.engine.features.herding import herds as HE, state as HG
 from cybertron2.engine.world import Refused
+from cybertron2.engine.features.weather import api as EV
 
 
 # ---------------------------------------------------------------------- herds on the road (D2-124, D2-125, D2-127, D2-128)

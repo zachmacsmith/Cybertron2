@@ -33,6 +33,7 @@ from cybertron2.engine import stores as SR
 from cybertron2.engine.features.building import api as BL
 from cybertron2.engine.rows.layers.process import FIRE_HEAT, PROCESSES, WORK, WORK_FLOOR
 from cybertron2.engine import packages as PKG
+from cybertron2.engine.features.weather import api as EV
 
 # ---------------------------------------------------------------------------------------------------------------------- reads
 def row(proc) -> dict:
@@ -340,7 +341,6 @@ def night(w, rec) -> None:
     fire row's lots count a night when the fire was tended today and its fuel burns (all or none), and the building's keyed chance
     that it catches is rolled; a hearth's rack when the hearth was lit tonight (outside, a dry night); retting in water unless a spate
     washes a share away. A night not met is marked `out` (the lot spoils at its input's base: `decay`)."""
-    from cybertron2.engine import environment as EV
     from cybertron2.engine import fuel as FL
     from cybertron2.engine.data import PHYSICS
     P = PHYSICS["smokehouse"]

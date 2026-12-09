@@ -8,10 +8,10 @@ a forest's cover turns to scrub. Fuel, counted in heat, is the fire's (engine/fu
 from __future__ import annotations
 
 from cybertron2.engine.data import FORESTS
-from cybertron2.engine import environment as EV
 from cybertron2.engine.owners import parcels as PA
 from cybertron2.engine.features.herding import api as HG
 from cybertron2.engine.data import RESOURCES
+from cybertron2.engine.features.weather import api as EV
 
 KINDS = FORESTS["kinds"]
 

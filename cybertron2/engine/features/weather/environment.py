@@ -8,7 +8,7 @@ Other systems read it: perception and noticing (visibility), decay (wet or dry, 
 from __future__ import annotations
 
 from cybertron2.engine.data import COVERS, ENV, SPELLS, TERRAIN, WEATHER
-from cybertron2.engine import climate as CL
+from cybertron2.engine.features.weather import climate as CL
 from cybertron2.engine.features.farming import api as FM
 
 WET = tuple(k for k, v in WEATHER.items() if v["wet"])

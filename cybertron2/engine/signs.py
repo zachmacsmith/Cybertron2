@@ -22,6 +22,7 @@ from cybertron2.engine import packs as PK
 from cybertron2.engine import process as PROC
 from cybertron2.engine import packages as PKG
 from cybertron2.engine.features.life import api as LF
+from cybertron2.engine.features.weather import api as EV
 
 
 def _farming(packs) -> bool:
@@ -586,8 +587,7 @@ def person_context(here, who):
 
 
 def _storm_coming(w, node, day) -> bool:
-    from cybertron2.engine import climate as CL
-    return CL.on(w) and CL.storm_coming(w, node, day)
+    return EV.on(w) and EV.storm_coming(w, node, day)
 
 
 def sky_context(here):
@@ -601,14 +601,13 @@ def sky_context(here):
             break
         dry += 1
     names = lambda cover: next((p["name"] for p in here.parcels().values() if p["cover"] == cover), None)   # noqa: E731
-    from cybertron2.engine import climate as CL
     e = here.weather_values(d)                                                 # the day's values here, if the scheduler gives them
     on = e is not None
     e = e or {}
     e0 = (here.weather_values(d - 1) or e) if d > 0 else e
     return SimpleNamespace(climate=on, temp=e.get("temp", 10.0), low=e.get("low", 5.0), rain=e.get("rain", 0.0), wind=e.get("wind", 0.0),
                            turned=round(e.get("temp", 0.0) - e0.get("temp", 0.0), 2) if on else 0.0,
-                           gale=float(CL.state(w).P["gale"]) if on else 99.0,
+                           gale=float(EV.state(w).P["gale"]) if on else 99.0,
                            cold=here.cold(), first_cold=here.cold() and (d == 0 or not here.cold(d - 1)), season=cal["season"], left=cal["left"],
                            weather=here.weather(), snow=here.snow_lying(), since_heavy=here.since_heavy_rain(),
                            tomorrow=here.weather(d + 1), storm_coming=_storm_coming(w, here.place, d),
@@ -1098,7 +1097,7 @@ SEED_GOODS = ("grain", "rye", "beans", "flour", "bread", "wild food")
 
 
 def thing_context(w, c):
-    from cybertron2.engine import environment as EV, things as TH
+    from cybertron2.engine import things as TH
     from cybertron2.engine.data import ITEMS, THINGS
     st = TH.body_state(w, c)
     qty = sum(q * max(1, ITEMS.get(i, {}).get("weight", 1)) for i, q in c["goods"].items() if q > 1e-9)
@@ -1175,7 +1174,7 @@ def spot_rows(here, rows, x, about, node, parcel, add, concerns=(), only=None, w
 
 def carcass_context(w, c):
     """A dead beast at a spot (D4-52): how long dead, whether still fit to eat, how it died, the weather on it."""
-    from cybertron2.engine import environment as EV, things as TH
+    from cybertron2.engine import things as TH
     where = TH.parcel_name(w, c)
     on_road = c.get("node") not in w.s["nodes"]
     age = w.d - int(c.get("died", w.d))
@@ -1320,7 +1319,7 @@ def _road_coming(here, add) -> None:
 
 
 def road_context(w, name, t, pos):
-    from cybertron2.engine import environment as EV, roads as RD
+    from cybertron2.engine import roads as RD
     from cybertron2.engine.data import WEATHER
     st = RD.stretch(w, t["road"], pos)
     lm = [l["kind"] for l in st["landmarks"]]
@@ -1335,7 +1334,7 @@ def road_context(w, name, t, pos):
 
 def traveller_context(w, others, o, pos):
     """A party seen far off on one's stretch (roads._notices): how many, a cart, arms, beasts' loads, where bound, and the land."""
-    from cybertron2.engine import environment as EV, roads as RD
+    from cybertron2.engine import roads as RD
     from cybertron2.engine.data import ITEMS
     st = RD.stretch(w, o["road"], pos)
     load = sum(q * ITEMS[i]["weight"] for m in others for i, q in w.goods(w.hands(m)).items() if q > 1e-9)
@@ -1347,7 +1346,7 @@ def traveller_context(w, others, o, pos):
 
 
 def trace_context(w, x):
-    from cybertron2.engine import environment as EV, roads as RD
+    from cybertron2.engine import roads as RD
     age = w.d - x["day"]
     many = "a party's" if x["n"] > 2 else "a traveller's" if x["n"] == 1 else "two travellers'"
     try:
@@ -1364,7 +1363,6 @@ def trace_context(w, x):
 
 
 def night_context(w, e, role):
-    from cybertron2.engine import environment as EV
     b = w.s["buildings"][e["building"]]
     by = e.get("by")
     return SimpleNamespace(role=role, house=b["name"], structure=b["structure"], camp=b["structure"] == "camp",
@@ -1457,7 +1455,7 @@ PASSING = [
 
 
 def passing_context(w, party, other, m, we_passed, they_passed):
-    from cybertron2.engine import environment as EV, roads as RD
+    from cybertron2.engine import roads as RD
     from cybertron2.engine.data import ITEMS, LANDMARKS
     st = RD.stretch(w, m["road"], m["pos"])
     where = LANDMARKS[st["landmarks"][0]["kind"]]["words"] if st["landmarks"] else f"the {st['terrain'] or 'road'}"

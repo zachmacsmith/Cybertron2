@@ -203,7 +203,8 @@ class World:
     def cold(self, at, day=None) -> bool:
         """A cold night at a place (D4-111: the place is required, a node or a road): a spec's cold day; with the weather scheduler
         (climate.py, D4-109) a night that freezes there; without, every winter night."""
-        from cybertron2.engine import climate as CL, environment as EV
+        from cybertron2.engine.features.weather import api as CL
+        from cybertron2.engine.features.weather import api as EV
         EV.place(self, at)
         day = self.d if day is None else day
         if day in self.cold_days:

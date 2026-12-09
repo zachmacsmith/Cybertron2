@@ -6,8 +6,8 @@ from __future__ import annotations
 
 import math
 
-from cybertron2.engine import environment as EV
 from cybertron2.engine.features.building import api as BL
+from cybertron2.engine.features.weather import api as EV
 
 
 def camps_fall(w, levelled) -> None:

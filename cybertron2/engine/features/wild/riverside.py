@@ -20,11 +20,11 @@ from cybertron2.engine.features.wild import layer as WL
 from cybertron2.engine.features.wild import setgear as WSG
 from cybertron2.engine.features.wild import mills as WMI
 from cybertron2.engine.data import ITEMS, RESOURCES, WATER_WORKS
+from cybertron2.engine.features.weather import api as CL
 
 
 # ---------------------------------------------------------------------- the river: runs, weirs, the mill's gap (brief 5 §2, §3, §3a)
 def _climate(w) -> bool:
-    from cybertron2.engine import climate as CL
     return bool(CL.on(w))
 
 

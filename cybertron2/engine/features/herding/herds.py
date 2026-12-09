@@ -25,12 +25,12 @@ from cybertron2.engine.features.farming import api as FM
 from cybertron2.engine.features.herding import husbandry as HU
 from cybertron2.engine.data import FENCES, HERDS
 from cybertron2.engine.features.herding.state import ROLES
-from cybertron2.engine import environment as EV
 from cybertron2.engine import minds as MD
 from cybertron2.engine import tags as TG
 from cybertron2.engine import things as TH
 from cybertron2.engine.data import TECHNIQUES
 from cybertron2.engine.data import THINGS
+from cybertron2.engine.features.weather import api as EV
 
 
 def night(w, rec) -> None:

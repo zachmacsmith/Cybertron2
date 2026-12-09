@@ -12,13 +12,14 @@ import math
 
 from cybertron2.engine.owners import dead as DE
 from cybertron2.engine import minds as MD
-from cybertron2.engine import environment as EV, knowledge as KN
+from cybertron2.engine import knowledge as KN
 from cybertron2.engine.data import COVERS, ITEMS, NOTICING, TECHNIQUES, THINGS
 from cybertron2.engine.world import num_word
 from cybertron2.engine import gear as GE
 from cybertron2.engine import layout as LY
 from cybertron2.engine import tags as TG
 from cybertron2.engine.data import RESOURCES
+from cybertron2.engine.features.weather import api as EV
 
 KINDS = ("pile", "remains", "carcass", "set")                       # a set snare or trap (brief 2 §4, D2-207)
 

@@ -22,6 +22,7 @@ from cybertron2.engine.features.wild import layer as WL
 from cybertron2.engine.features.wild import riverside as WRS
 from cybertron2.engine.data import HERDS, ITEMS, NOTICING, PHYSICS, RESOURCES, SKILL, TECHNIQUES, THINGS
 from cybertron2.engine.features.wild import conditions as WCN
+from cybertron2.engine.features.weather import api as EV
 
 
 RANGE_AREAS = ("near", "the wood around", "far")
@@ -437,7 +438,7 @@ def _notices(here, mind, m, st, areas, key, effort) -> list:
     traveller's notices on the road. Each row by the one rule (D4-75): its own plainness x how likely the kind's sign is there (its
     numbers and how easily found) x the place's visibility for the sense x the eye; read by the practised or the rest (`knows`/`lay`).
     What was seen is remembered of the place (perceive.remember_land)."""
-    from cybertron2.engine import environment as EV, perceive as PC, signs as SG, things as TH
+    from cybertron2.engine import perceive as PC, signs as SG, things as TH
     from types import SimpleNamespace
     rng = here.rng("wild-notice", here.day, here.name)
     eye = TH.eye(here._w, here.name)

@@ -18,8 +18,6 @@ from cybertron2.engine.owners import parcels as PA
 from cybertron2.engine.owners import people as PE
 from cybertron2.engine.data import DECAY, EDIBLE, FITTINGS, ITEMS, THINGS
 from cybertron2.engine import book as BK
-from cybertron2.engine import climate as CL
-from cybertron2.engine import environment as EV
 from cybertron2.engine.features.farming import api as FM
 from cybertron2.engine import fuel as FL
 from cybertron2.engine import gear as GE
@@ -36,6 +34,7 @@ from cybertron2.engine import things as TH
 FIRE = tuple(f for f, d in FITTINGS.items() if d.get("fire"))
 from cybertron2.engine.world import show_fine
 from cybertron2.engine.world import and_list
+from cybertron2.engine.features.weather import api as EV
 
 GOING_OFF = ("fish", "dried fish", "salt fish")   # store goods whose going off is smelt the morning after (signs pass, 17 Nov)
 GOING_OFF_LEAST = 0.2                                # at least this much lost in the night to be smelt (calibrate)
@@ -76,9 +75,9 @@ def night(w) -> dict:
 def weather(n: Night) -> None:
     """The day's weather at each node: the truth (D4-109)."""
     w = n.w
-    if CL.on(w):
-        n.rec["weather"] = {nid: {**{k: v for k, v in CL.env(w, nid, w.d).items() if k in ("temp", "low", "rain", "wind", "type", "era")},
-                                  "label": CL.label(w, nid, w.d)} for nid in sorted(w.s["nodes"])}
+    if EV.on(w):
+        n.rec["weather"] = {nid: {**{k: v for k, v in EV.env(w, nid, w.d).items() if k in ("temp", "low", "rain", "wind", "type", "era")},
+                                  "label": EV.label(w, nid, w.d)} for nid in sorted(w.s["nodes"])}
 
 
 def fights(n: Night) -> None:

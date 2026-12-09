@@ -17,7 +17,7 @@ from cybertron2.engine.owners import people as PE
 from types import SimpleNamespace
 
 from cybertron2.engine import minds as MD
-from cybertron2.engine import environment as EV, fuse as FUS, things as TH
+from cybertron2.engine import fuse as FUS, things as TH
 from cybertron2.engine.data import ITEMS, LANDMARKS, ROADS, TERRAIN
 from cybertron2.engine.world import Refused
 from cybertron2.engine import agreements as AG
@@ -28,6 +28,7 @@ from cybertron2.engine import signs as SG
 from cybertron2.engine.data import NOTICING
 from cybertron2.engine.here import Here
 from cybertron2.engine.here import Mind
+from cybertron2.engine.features.weather import api as EV
 
 
 # ---------------------------------------------------------------------- the road's parts
