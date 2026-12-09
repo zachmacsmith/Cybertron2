@@ -8,7 +8,7 @@ Only Zach's decisions are written here, as current rules. The design that is sti
 |---|---|---|---|
 | [principles.md](principles.md) | how everything in the engine is built: data on shared mechanisms, substitute don't layer, the build's start | architecture_overhaul.md | **written** in part |
 | [kernel.md](kernel.md) | state, places and the one chokepoint | architecture_kernel.md, goods_with_identity.md | **written** in part (by reference) |
-| [world_rules.md](world_rules.md) | features, acts and techniques as data, registries checked at load | architecture_world_rules.md | **written** in part |
+| [world_rules.md](world_rules.md) | features, acts and techniques as data, registries checked at load; the body and needs (DA-14) | architecture_world_rules.md | **written** in part |
 | [society.md](society.md) | what the engine may know of a society, and who enforces | architecture_society.md | **written** in part |
 | [minds.md](minds.md) | what a person sees and how they reply | architecture_minds.md, architecture_levels.md | **written** in part |
 | [day.md](day.md) | time within a day | architecture_day.md, time_of_day.md, within_day_wakes.md | **written** in part |
@@ -22,4 +22,5 @@ The files follow the proposed parts (kernel, world rules, society, minds, the da
 Levels of behaviour and recipes (architecture_levels.md, WA-5) have no file: nothing is decided there but DA-6, written in
 society.md.
 
-The working design of 24 Nov to 8 Dec (`docs/review/41_architecture/target.md`) is superseded by the proposals above.
+The working design of 24 Nov to 8 Dec (`docs/review/41_architecture/target.md`) is superseded by the proposals above. The overhaul
+is the engine's rework (DA-13, in spec/process/how_we_work.md); its build order is [proposals/overhaul_build_plan.md](../../proposals/overhaul_build_plan.md).

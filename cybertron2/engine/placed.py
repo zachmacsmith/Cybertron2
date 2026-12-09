@@ -27,7 +27,7 @@ WORDS = {"trap in water": ("wicker trap", "wicker traps", "traps", "trap", "eel 
          "set line": ("set line", "set lines", "long line", "line of hooks", "hooks")}
 
 
-def method_of(what) -> str | None:
+def method_of(what, packs) -> str | None:
     """The set method a phrase names: the gear ("wicker traps", "my snares", "the net") or the method's own name or aliases."""
     from cybertron2.engine import knowledge as KN
     from cybertron2.engine.data import TECHNIQUES
@@ -37,7 +37,7 @@ def method_of(what) -> str | None:
     for tech in METHODS:
         if tech in TECHNIQUES and (low == tech or low in WORDS[tech]):
             return tech
-    t = KN.resolve(what, "gather")
+    t = KN.resolve(what, "gather", packs=packs)
     return t if t in METHODS else None
 
 
@@ -333,7 +333,7 @@ def tend_verb(here, mind, a) -> str:
         if to and (c.get("set") or {}).get("method") != "snare":
             raise Refused("only snares are moved as they are tended (\"to\"); traps and nets are taken up and set again")
         return tend_one(here, mind, cid, up=up, to=to)
-    tech = method_of(a.get("what")) if a.get("what") else None
+    tech = method_of(a.get("what"), here.packs) if a.get("what") else None
     if a.get("what") and tech is None and str(a.get("what")).strip().lower() in ("weir", "the weir", "weir traps", "the weir's traps"):
         cid = next((x for x, c in standing(here, None, None, own=True, include_weir=True) if (c.get("set") or {}).get("weir")), None)
         if cid is None:

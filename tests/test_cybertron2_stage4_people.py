@@ -101,7 +101,7 @@ def test_units_left_are_rest_said_next_morning_with_no_push(eel):
 
 # ---------------------------------------------------------------------- u9: learning as one record (D2-307, D2-326)
 def _rec(w, who, tech, **r):
-    w.s["know"].setdefault(who, {})[tech] = {"level": "rough", "skill": LR.curve_range(tech)[0], "seen": 0, "source": "", "since": 0, **r}
+    w.s["know"].setdefault(who, {})[tech] = {"level": "rough", "skill": LR.curve_range(tech, w.packs)[0], "seen": 0, "source": "", "since": 0, **r}
     return w.s["know"][who][tech]
 
 

@@ -8,7 +8,7 @@ created: "2026-12-08"
 seq: 134
 parent: ["W-112"]
 relates: ["OA-1", "OA-3"]
-next: "Order of the whole overhaul proposed in waves (docs/review/41_architecture/order.md; build plan History 8 Dec): Zach to read it; unblock wave 0 (who builds the act tour and property test), wave 2 (QA-12, QA-7, QA-38), wave 3 (QA-20, QA-25, QA-40); then rewrite the build plan from it (OA-7)"
+next: "Zach answered 8 Dec (DA-15 shelter, DA-16 scheduler, DA-17 society; QA-51 arch builds wave 0; OA-11 wave 1 starts; QA-52 arch writes the time spec; OA-13 outdated carries removed). Now: build wave 0 (act tour, checkpoint property test) and wave 1 beside it, starting with 1.1 per-world context. Open: heat (QA-48)"
 branch: claude/overhaul-build-plan
 notes: started
 relates_why: ["OA-1: phase 0 builds it", "OA-3: phase 0 builds it"]

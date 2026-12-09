@@ -221,11 +221,11 @@ def experts_for(working: int) -> int:
     return 0
 
 
-def skill_for(tech, band, key) -> float:
+def skill_for(tech, band, key, packs) -> float:
     """A founder's skill in a craft by band (u11 §3.1): an expert the top half of the class's range, a capable member the middle, the
     broad band the low end; keyed."""
     from cybertron2.engine import learning as LR
-    lo, hi = LR.curve_range(tech)
+    lo, hi = LR.curve_range(tech, packs)
     x = keyed(*key)
     if band == "expert":
         a, b = lo + 0.55 * (hi - lo), hi
@@ -236,11 +236,11 @@ def skill_for(tech, band, key) -> float:
     return round(a + x * (b - a), 3)
 
 
-def level_for(tech, band, in_band) -> str:
+def level_for(tech, band, in_band, packs) -> str:
     """The level a band gives a craft (u11 §3.1): experts know broad, capable and their specialism; a capable member knows the broad
     band and is capable in the capable band; the broad band knows its simple crafts, a rough idea of its practised ones."""
     from cybertron2.engine import learning as LR
-    c = LR.cls(tech)
+    c = LR.cls(tech, packs)
     if band == "expert":
         return "known"
     if band == "capable":
@@ -260,6 +260,8 @@ def fill(world: dict, skills: dict | None = None, seed=None, lines=True) -> dict
     from cybertron2.engine.data import TECHNIQUES
     skills = skills if skills is not None else (world.get("skills") or {})
     seed = world.get("seed", 0) if seed is None else seed
+    from cybertron2.engine import packs as PK
+    packs = PK.of_spec(world)                                                   # the crafts' classes are the world's (D4-103)
     agents = world["agents"]
     report = {"households": {}, "people": {}, "skipped": [], "refused": [], "capital": {}}
     hhs = {}
@@ -356,10 +358,10 @@ def fill(world: dict, skills: dict | None = None, seed=None, lines=True) -> dict
             for lv in core:
                 r = ROWS[lv]
                 for t in r["broad"]:
-                    k[t] = level_for(t, b, "broad")
+                    k[t] = level_for(t, b, "broad", packs)
                 if b in ("expert", "capable") and a.get("stage") != "youth":
                     for t in r["capable"]:
-                        k[t] = level_for(t, b, "capable")
+                        k[t] = level_for(t, b, "capable", packs)
                 for s, who in experts.items():
                     if who == n and s in r["specialisms"]:                 # a specialism is its own living's (two core livings:
                         for t in r["specialisms"][s]["crafts"]:          # a wright is the builder's, not the woodsman's; W-107)
@@ -374,7 +376,7 @@ def fill(world: dict, skills: dict | None = None, seed=None, lines=True) -> dict
                 if n in second_hands:
                     r = ROWS[lv]
                     for t in r["broad"]:
-                        k.setdefault(t, level_for(t, "broad", "broad"))
+                        k.setdefault(t, level_for(t, "broad", "broad", packs))
                     if n == second_hands[0] and a.get("stage") != "youth":
                         for t in r["capable"] + r["broad"]:
                             if k.get(t) in (None, "rough"):
@@ -385,7 +387,7 @@ def fill(world: dict, skills: dict | None = None, seed=None, lines=True) -> dict
                     report["skipped"].append(f"{n}: craft {t!r} is not in this engine")
                     continue
                 band_for = "expert" if lvl == "known" and b == "expert" else ("capable" if lvl in ("known", "capable") and b != "broad" else "broad")
-                new[t] = {"level": lvl, "skill": skill_for(t, band_for, (seed, "skill", n, t))}
+                new[t] = {"level": lvl, "skill": skill_for(t, band_for, (seed, "skill", n, t), packs)}
             for t in list(a["knows"]):                                         # the fill sets the livelihood crafts; others stay
                 if t in new or t in ("trap in water", "net", "weir", "smoke fish", "tend the smoke", "salt fish", "boil salt",
                                      "wicker trap", "gill net"):

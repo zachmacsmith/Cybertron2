@@ -15,11 +15,13 @@ import json
 import os
 import time
 from pathlib import Path
+from types import SimpleNamespace
 
 from cybertron2.engine import forests as FO
 from cybertron2.engine import agreements as AG, fuse as FU, knowledge as KN, life as LF, night as N, perceive as PC, prompt as PR, roads as RD, settle as ST, verbs as V
 from cybertron2.engine import branch as BR, evening as EVN, journal as JN, memory as MEM, tags as TG, view as VW
 from cybertron2.engine import core as CORE
+from cybertron2.engine import scheduler as SC
 from cybertron2.engine import shapes as SHAPES
 from cybertron2.engine.converse import Conversations
 from cybertron2.engine.data import EDIBLE
@@ -341,7 +343,7 @@ def talk(w, names, replies, results) -> dict:
             _mentions(w, here, n, [to], text)
             results[n].append(f"You told {to}: {text}" + (" (That was your last private message today.)" if sent + 1 >= lim else ""))
         for x in [x for x in (r.get("explain") or []) if isinstance(x, dict)][:2]:
-            to, tech = here.person(x.get("to")), KN.resolve(x.get("what"))
+            to, tech = here.person(x.get("to")), KN.resolve(x.get("what"), packs=w.packs)
             if not to or to not in names or tech is None:
                 results[n].append(f"Refused: explain: {x.get('to')!r} or {x.get('what')!r} not found")
                 continue
@@ -382,7 +384,7 @@ def talk(w, names, replies, results) -> dict:
             if title in a["notes"]:
                 box[n]["opened"].append((title, a["notes"][title]))
         for x in (r.get("look_up") or [])[:3]:
-            tech = KN.resolve(x)
+            tech = KN.resolve(x, packs=w.packs)
             box[n]["cards"].append(KN.card(here, mind, tech) if tech else f"{x}: you know nothing of it")
     return {n: b for n, b in box.items() if b["heard"] or b["offers"] or b["opened"] or b["cards"]}
 
@@ -411,7 +413,7 @@ def _mentions(w, here, speaker, hearers, text):
                     if LY.learn_way(w, h, rid, node, f"told by {speaker}"):
                         PC.store(w, h)["today"]["heard"].append(f"(You did not know of a way out from there: {speaker} has found one.)")
     for tech in KN.mentions(text):
-        if KN.basic(tech):
+        if KN.basic(tech, w.packs):
             continue
         for h in hearers:
             if KN.level(Mind(w, h), tech) is None:
@@ -1001,282 +1003,313 @@ def run(spec_path, out_dir, backend=None, days=None, workers=12, bots=False, see
         cost = float(r["cost"])
         conv.c = {n: {**c, "session": None} for n, c in r["conversations"].items()}
         last_system.update(r["carry"].get("last_system") or {})
+    d = SimpleNamespace(systems=systems, last_system=last_system, extra_cost=extra_cost)   # what the day's steps hand on
+    def _dawn(day):
+        """The day's dawn step."""
+        w.s["day"] = day
+        w.s["events"] = []
+        d.today = w.s["today"] = blank_today()
+        dawn(w)
+        PC.dawn(w)
+
+    def _decide(day):
+        """The day's decide step."""
+        d.names = w.agents_acting()
+        d.at_day = {n: w.at(n) for n in d.names}
+        d.systems = {n: PR.system_prompt(Here(w, n), Mind(w, n)) for n in d.names}
+        turn = VW.turn                                                      # the message from beliefs (38.40 §9)
+        d.openings = {n: TG.render(w, n, turn(Here(w, n), Mind(w, n), opening=True)) for n in d.names}
+        d.users = {n: TG.render(w, n, turn(Here(w, n), Mind(w, n), opening=False)) for n in d.names}
+        # a meeting called for this morning (D4-77)
+        for n in d.names:
+            blk = EVN.meeting_block(w, n)
+            if blk:
+                cl = CORE.CLOSING
+                d.users[n] = d.users[n].replace(cl, blk + "\n\n" + cl)
+                d.openings[n] = d.openings[n].replace(cl, blk + "\n\n" + cl)
+        planned = {}
+        if EVN.plans_at_hearth(w):                                          # planned at the hearth: asked at dawn only if needed
+            for n in d.names:
+                pn = w.s["people"][n].get("plan_next") or {}
+                if int(pn.get("day", -1)) == day and not EVN.needs_morning(w, n):
+                    planned[n] = {"why": "(planned at the hearth last night)", "actions": pn.get("actions") or [],
+                                  "fallback": pn.get("fallback") or []}
+                    d.today.setdefault("skipped_morning", {})[n] = d.users[n]
+        d.tally = Tally(float(((w.spec.get("llm") or {}).get("fail_stop_fraction")) or 0.5), len(d.names))
+        d.replies, d.meta, d.errors = _parallel(lambda n: decide(w, n, d.users[n], d.openings[n], d.systems[n], backend, conv),
+                                          {n: (n,) for n in d.names if n not in planned}, workers, d.tally)
+        for n, r in planned.items():
+            d.replies[n], d.meta[n] = r, {"sent": "(no morning call: planned at the hearth)"}
+        d.first = {n: dict(d.replies[n]) for n in d.names}
+        d.results = {n: ([f"(Your reply could not be used, so you did nothing: {d.errors[n][:160]})"] if n in d.errors else []) for n in d.names}
+        for n in d.names:
+            d.replies[n], moved = SHAPES.reply_fields(d.replies[n])            # a reply field put among the acts (L-189)
+            d.results[n] += moved
+            d.results[n] += PC.apply_notes(Mind(w, n), d.replies[n])
+            if (d.replies[n] or {}).get("rules"):                            # the reply's rules, free (D2-339)
+                from cybertron2.engine import book as BK
+                d.results[n] += BK.apply_rules(Here(w, n), d.replies[n]["rules"])
+
+    def _talk_0(day):
+        """The day's talk.0 step."""
+        d.woken = talk(w, d.names, d.replies, d.results)
+        d.talk_log = {n: [] for n in d.names}
+        d.talked = set()
+        if d.woken:                                                           # one wave of answers, then the evening (D4-65)
+            texts = {n: TG.render(w, n, PR.talk_prompt(Here(w, n), Mind(w, n), b["heard"], b["also"], b["offers"], b["opened"], b["cards"],
+                                       sum(1 for x in d.results[n] if x.startswith("You told ")))) for n, b in d.woken.items()}
+            rr, mm, ee = _parallel(lambda n: decide(w, n, texts[n], d.openings[n] + "\n\n" + texts[n], d.systems[n], backend, conv, d.woken[n],
+                                                    kind="talk"),
+                                   {n: (n,) for n in d.woken}, workers, d.tally)
+            late = {}
+            for n in d.woken:
+                d.talked.add(n)
+                r2 = rr[n]
+                d.talk_log[n].append({"wave": 0, "prompt": texts[n], "reply": r2, "usage": (mm.get(n) or {}).get("usage"),
+                                    "thinking": (mm.get(n) or {}).get("thinking"), "error": ee.get(n)})
+                if n in ee or not isinstance(r2.get("actions"), list):
+                    continue
+                r2, moved = SHAPES.reply_fields(r2)                        # a reply field put among the acts, here too (L-189; W-111:
+                d.results[n] += moved                                        # World 0b's live check refused a talk wave's "say" as a craft)
+                d.replies[n] = {**d.replies[n], **{k: v for k, v in r2.items() if v not in (None, "", [])}, "actions": r2["actions"]}
+                d.results[n] += PC.apply_notes(Mind(w, n), {k: r2.get(k) for k in ("note", "pin", "forget")})
+                if r2.get("rules"):                                         # the reply's rules, free (D2-339)
+                    from cybertron2.engine import book as BK
+                    d.results[n] += BK.apply_rules(Here(w, n), r2["rules"])
+                late[n] = {k: r2.get(k) for k in ("say", "tell", "explain", "offers")}
+            if late:
+                talk(w, d.names, {**{m: {} for m in d.names}, **late}, d.results)
+        meeting_step(w, d.names, d.replies, d.results, d.talk_log, d.openings, d.systems, backend, conv, workers, d.tally)
+
+    def _work(day):
+        """The day's work step."""
+        d.attend = {n: d.replies[n].get("attend") for n in d.names if d.replies[n].get("attend")}
+        d.plans = {n: [x for x in (d.replies[n].get("actions") or []) if isinstance(x, dict)][:MAX_ACTIONS] for n in d.names}
+        scripted = {}
+        for sc in w.spec.get("script") or []:                              # scripted acts (dry runs): done first that day, in order
+            if int(sc["day"]) - 1 == day and sc["who"] in d.plans:
+                scripted.setdefault(sc["who"], []).append(dict(sc["do"]))
+        for n, acts in scripted.items():
+            d.plans[n] = acts + d.plans[n]
+        from cybertron2.engine import parties as HP
+        HP.resolve(w, d.plans)                                               # who hunts with whom, declared (brief 4b §3.1)
+        order = list(d.names)
+        w.rng("order", day).shuffle(order)
+        spoke = {n: sum(1 for y in d.results[n] if y.startswith("You said (")) * int(w.p["say_units"]) for n in d.names}
+        d.budget = {n: max(0, w.units_for(n) - spoke[n]) for n in d.names}
+        d.used = {n: 0 for n in d.names}
+        LB = w.p.get("labour") or {}
+        over_ok = {n: max(0, min(int(LB.get("over_units", 0) or 0), int(_num(d.replies[n].get("overwork")))))
+                   for n in d.names}                                          # pushing on past the day's units (Q-2, D4-103)
+        d.rep = {n: {} for n in d.names}
+        refused_sig = {}
+        d.heavy = {}
+        for i in range(max((len(p) for p in d.plans.values()), default=0)):
+            for n in order:
+                if i >= len(d.plans[n]) or not w.s["people"][n]["alive"] or n in d.today["travel"] or n in d.heavy \
+                        or n in d.today.get("travel_morning", {}):
+                    continue
+                here, mind = Here(w, n), Mind(w, n)
+                a = d.plans[n][i]
+                a = SHAPES.quiet(here, a)                                   # the shapes: a craft or an act in "do" (D2-314)
+                morning = str(a.get("do", "")).lower() == "travel" and str(a.get("when") or "").lower() == "morning"
+                if morning and d.used[n] > 0:                                # setting off in the morning: the day's first act (D4-67)
+                    d.results[n].append("Refused: travel: to set off in the morning, make it your first act; to go after the day's "
+                                      "work, set off at nightfall")
+                    continue
+                sig = json.dumps(a, sort_keys=True, default=str)
+                if sig in refused_sig.setdefault(n, {}):                    # refused once today: not tried again (D4-97)
+                    d.rep[n][refused_sig[n][sig]] = d.rep[n].get(refused_sig[n][sig], 1) + 1
+                    continue
+                c = V.cost(here, a)
+                if a.get("_party"):                                       # a follower with fewer units turns back early
+                    c2 = HP.cost(here, a, c, d.budget[n] + over_ok[n] - d.used[n])
+                    a = {**a, "_units": c2} if c2 != c else a
+                    c = c2
+                if d.used[n] + c > d.budget[n] + over_ok[n]:
+                    if c and d.used[n] < d.budget[n] + over_ok[n]:
+                        d.results[n].append(f"Not done: {a.get('do')} {a.get('what') or ''}".rstrip() + f": it takes {c} units and you had "
+                                          f"{d.budget[n] + over_ok[n] - d.used[n]} left")
+                    continue
+                res = V.do(here, mind, a)
+                if res.startswith("Refused: travel: you carry"):
+                    d.heavy[n] = a
+                    continue
+                if not res.startswith("Refused"):
+                    d.used[n] += c
+                    if n in d.today.get("travel_morning", {}):
+                        d.used[n] = d.budget[n]                                 # the day spent walking
+                    d.results[n].append(res)
+                elif res in d.results[n]:
+                    d.rep[n][res] = d.rep[n].get(res, 1) + 1
+                    refused_sig[n][sig] = res
+                else:
+                    d.results[n].append(res)
+                    refused_sig[n][sig] = res
+        from cybertron2.engine import book as BK                         # units left over, after every plan (u6 §5; D2-301): one's
+        BK.spare_units(w, d.names, order, d.budget, d.used, d.results, d.replies,   # own rules and standing fallback, then the household's
+                       skip={n for n in d.names if n in d.today["travel"] or n in d.heavy or n in d.today.get("travel_morning", {})})   # chores
+        if d.heavy:                                                        # too heavy to set off: what to leave, and with whom (D4-32)
+            texts = {n: PR.lighten_prompt(Here(w, n), Mind(w, n), d.heavy[n], d.results[n]) for n in d.heavy}
+            lr, lm, le = _parallel(lambda n: decide(w, n, texts[n], d.openings[n] + "\n\n" + texts[n], d.systems[n], backend, conv,
+                                                    kind="lighten"),
+                                   {n: (n,) for n in d.heavy}, workers, d.tally)
+            for n in d.heavy:
+                d.talk_log[n].append({"wave": "lighten", "prompt": texts[n], "reply": lr.get(n) or {}, "usage": (lm.get(n) or {}).get("usage")})
+                acts = lighten_acts(w, n, (lr.get(n) or {}).get("actions") or [])
+                if not any(v == "travel" for _, v in acts):
+                    d.results[n].append(f"You did not set off for {d.heavy[n].get('to')}: too heavy to carry.")
+                for x, v in acts:
+                    res = V.do(Here(w, n), Mind(w, n), x)
+                    d.results[n].append(res)
+                    if v == "travel":
+                        break
+        for n in d.names:
+            d.results[n] = [(f"{x} (listed {d.rep[n][x]} times; tried once, not again)" if x.startswith("Refused") else f"{x} (x{d.rep[n][x]})")
+                          if x in d.rep[n] else x for x in d.results[n]]
+            if d.used[n] < d.budget[n]:                                          # units left are rest (D2-301)
+                k = d.budget[n] - d.used[n]
+                d.results[n].append(f"You rested {k} unit{'s' if k != 1 else ''}.")
+            elif d.used[n] > d.budget[n]:
+                d.results[n].append(f"You pushed on {d.used[n] - d.budget[n]} unit{'s' if d.used[n] - d.budget[n] != 1 else ''} past your strength: "
+                                  "it costs double food tonight, and you will be tired tomorrow.")
+        for n, lines in HP.settle(w).items():                              # the parties' hunts, after the day's acts (4b §3.1)
+            d.results.setdefault(n, []).extend(lines)
+        for n, lines in ST.settle_teaching(w, d.today).items():              # lessons, before the evening: talked over at it (D2-343)
+            d.results.setdefault(n, []).extend(lines)
+        if d.today.get("travel_morning"):                                    # set off this morning: in by nightfall (D4-67)
+            morning_departures(w, d.today)
+        from cybertron2.engine import layout as LY
+        LY.routes(w, d.today)                                             # each one's day as a chain of parcels (D4-62)
+
+    def _evening(day):
+        """The day's evening step."""
+        per_day = PC.evening(w, d.attend, d.today)                          # the day's noticing, shown at the hearth (D4-82)
+        d.today["day_seen"] = {node: sorted({f["text"] for f in F}) for node, F in per_day["facts"].items()}
+        for n, lg in per_day["agents"].items():
+            files["perception"].write(json.dumps({"day": day, "agent": n, "phase": "day", **lg}) + "\n")
+        folded = evening_step(w, d.names, d.results, d.budget, d.used, d.talk_log, d.openings, d.systems, backend, conv, workers, d.tally)
+        for n, mrec in folded.items():
+            files["memory"].write(json.dumps({"day": day, **mrec}) + "\n")
+
+    def _settle(day):
+        """The day's settle step."""
+        d.today["partners"] = LF.settle(w, d.today)                             # partnerships both chose (D2-140)
+        d.today["children_work"] = LF.children_work(w)                        # the head's standing order (D2-148)
+        d.settled = AG.settle(w)
+        for n, lines in ST.settle_joins(w, d.today).items():                 # joins and partnerships after the evening (D2-343)
+            d.results.setdefault(n, []).extend(lines)
+        ST.settle_thefts(w, d.today, d.attend)
+        w.s["left"] = [x for x in w.s.get("left", []) if x["day"] >= day - 1] + [{**x, "day": day} for x in d.today["left"]]
+
+    def _night(day):
+        """The day's night step."""
+        nonlocal cost
+        N.departures(w, d.today)                                              # nightfall: those leaving are on their first stretch
+        d.road_rec = RD.night(w, d.today)                                       # the roads tonight (world/roads.md)
+        d.woke = FU.plan(w, d.today)                                            # fuse events: the urgent calls (D2-80 to D2-84)
+        d.last_system.update(d.systems)
+        if d.woke:
+            fuse_calls(w, d.today, d.woke, d.results, d.talk_log, d.openings, d.last_system, backend, conv, workers, d.extra_cost, d.tally)
+        d.rec = N.night(w)
+        d.rec["fuse"] = FU.record(d.today)
+        d.rec["road"] = d.road_rec
+        d.per = PC.evening(w, d.attend, d.today, skip=d.today.get("day_seen"))     # with an evening: only what came after it (D4-82)
+        d.nights = night_lines(w, d.rec)
+        for n in d.names:
+            m = d.meta.get(n, {})
+            for u in [m.get("usage") or {}] + [x["usage"] or {} for x in d.talk_log[n]]:
+                cost += float(u.get("cc_equiv_usd") or 0.0)
+            files["turns"].write(json.dumps({
+                "day": day, "agent": n, "model": w.s["people"][n]["model"], "units": d.budget[n], "used": d.used[n], "at": d.at_day[n],
+                "household": w.household_of(n), "prompt": m.get("sent", d.users[n]), "opening": m.get("opening"), "reply": d.first[n],
+                "thinking": m.get("thinking"), "talk": d.talk_log[n], "plan": d.plans[n], "attend": d.attend.get(n), "results": d.results[n],
+                "night": d.nights.get(n, []), "usage": m.get("usage"), "seconds": m.get("seconds"), "error": d.errors.get(n)}) + "\n")
+            PC.close_day(w, n, d.results[n], d.nights.get(n, []))
+
+    def _memory(day):
+        """The day's memory step."""
+        nonlocal cost
+        ending = [n for n in d.names if w.s["people"][n]["alive"] and conv.ends(n, day) and day < w.days - 1
+                  and n not in d.today.get("memory_done", {})]                 # set off tonight too; not if written at the evening
+        if ending:
+            spans = {n: f"{PC._day(w, conv.c[n]['day0'] if n in conv.c else day)} to {PC._day(w, day)}" for n in ending}
+            rewrite = {n: MEM.rewriting(w, n) for n in ending}            # D4-61: one memory, rewritten (append for weak models)
+            texts = {n: memory_text(w, n, d.results[n], d.nights.get(n, []), spans[n]) + "\n\nReply with JSON only." for n in ending}
+            keep = {n: json.loads(conv.c[n]["schema"]) for n in ending if n in conv.c}   # the stretch's own schema: it continues
+            mr, mm, me = _parallel(lambda n: decide(w, n, texts[n], d.openings[n] + "\n\n" + texts[n], d.systems[n], backend, conv,
+                                                    schema=keep.get(n), transit=True, kind="memory"),
+                                   {n: (n,) for n in ending}, workers, d.tally)
+            for n in ending:
+                text = str((mr.get(n) or {}).get("memory") or "").strip()
+                if rewrite[n]:
+                    MEM.keep(w, n, text, spans[n])
+                elif text:
+                    PC.own_memory(w, n, spans[n], text)
+                kept_out = MEM.kept_apply(w, n, mr.get(n) or {})
+                u = (mm.get(n) or {}).get("usage") or {}
+                cost += float(u.get("cc_equiv_usd") or 0.0)
+                files["memory"].write(json.dumps({"day": day, "agent": n, "span": spans[n], "memory": text, "kept": kept_out,
+                                                  "kept_lines": MEM.kept_lines_text(w, n), "prompt": texts[n],
+                                                  "usage": u, "thinking": (mm.get(n) or {}).get("thinking"), "error": me.get(n)}) + "\n")
+        for n, lg in d.per["agents"].items():
+            files["perception"].write(json.dumps({"day": day, "agent": n, **lg}) + "\n")
+        files["perception"].write(json.dumps({"day": day, "facts": d.per["facts"]}) + "\n")
+        d.rec.update(cost_usd=round(cost, 4), talked=sorted(d.talked), offers={k: copy.deepcopy(v) for k, v in w.s["offers"].items() if v.get("day", day) == day},   # a copy: the live offer
+                   # closing later (its offerer dead) must not rewrite this day's record, or a run resumed from a day's end differs
+                   agreements_made=[k for k, v in w.s["agreements"].items() if v.get("day") == day and not v.get("seeded")], settled=d.settled,
+                   teaching=d.today["teach"], learning=d.today["learn"], joins=d.today["joins"], admits=d.today["admits"], watch=d.today["watch"],
+                   thefts=d.today["thefts"], attend=d.attend, errors=d.errors)
+        cost += d.extra_cost[0]
+        d.extra_cost[0] = 0.0
+        for n in set(d.talk_log) - set(d.names):                                # calls to travellers on the road
+            files["turns"].write(json.dumps({"day": day, "agent": n, "model": w.s["people"][n]["model"], "on_road": True,
+                                             "talk": d.talk_log[n], "results": d.results.get(n, [])}) + "\n")
+        files["days"].write(json.dumps(d.rec, default=str) + "\n")
+        for f in files.values():
+            f.flush()
+
+    def _weeks_stop(day):
+        """Before dawn: a run stopped for the week's use (not when the dawn is played again from the record)."""
+        if not (J.replaying and f"d{day}.dawn" in J.committed) and mode != "replay":
+            why = _week_stop(spec)
+            if why:
+                raise UsageStop(why)
+
+    def _work_closed(day):
+        """After the evening: work's food, fatigue, the walk (D4-103 phase 2)."""
+        from cybertron2.engine import labour as LA
+        LA.close_day(w, d.today, d.used, d.budget, d.names)
+
+    def _days_end(day):
+        """The day's line, and the end of the run when no one is left alive."""
+        print(f"day {day + 1}: alive {len(w.living())}, missed {d.rec['missed']}, deaths {d.rec['deaths']}, answered {len(d.talked)}, "
+              f"agreements {len(d.rec['agreements_made'])}, taught {len(d.today['teach'])}, thefts {len(d.today['thefts'])}, "
+              + (f"born {[b['child'] for b in d.rec['life']['births']]}, " if d.rec["life"]["births"] else "") +
+              f"errors {len(d.errors)}, cost ${cost:.2f}", flush=True)
+        return not w.living()
+
+    steps = {"week's stop": _weeks_stop, "dawn": _dawn, "decide": _decide, "talk.0": _talk_0, "work": _work, "evening": _evening,
+             "work closed": _work_closed, "settle": _settle, "night": _night, "memory": _memory, "day's end": _days_end}
     finished = False
     try:
-        for day in range(start_day, w.days):
-            if not (J.replaying and f"d{day}.dawn" in J.committed) and mode != "replay":
-                why = _week_stop(spec)
-                if why:
-                    raise UsageStop(why)
-            J.open_step(day, "dawn")
-            w.s["day"] = day
-            w.s["events"] = []
-            today = w.s["today"] = blank_today()
-            dawn(w)
-            PC.dawn(w)
-            J.commit(w.s, _runner(J, cost, conv, locals()))
-            J.open_step(day, "decide")
-            names = w.agents_acting()
-            at_day = {n: w.at(n) for n in names}
-            systems = {n: PR.system_prompt(Here(w, n), Mind(w, n)) for n in names}
-            turn = VW.turn                                                      # the message from beliefs (38.40 §9)
-            openings = {n: TG.render(w, n, turn(Here(w, n), Mind(w, n), opening=True)) for n in names}
-            users = {n: TG.render(w, n, turn(Here(w, n), Mind(w, n), opening=False)) for n in names}
-            # a meeting called for this morning (D4-77)
-            for n in names:
-                blk = EVN.meeting_block(w, n)
-                if blk:
-                    cl = CORE.CLOSING
-                    users[n] = users[n].replace(cl, blk + "\n\n" + cl)
-                    openings[n] = openings[n].replace(cl, blk + "\n\n" + cl)
-            planned = {}
-            if EVN.plans_at_hearth(w):                                          # planned at the hearth: asked at dawn only if needed
-                for n in names:
-                    pn = w.s["people"][n].get("plan_next") or {}
-                    if int(pn.get("day", -1)) == day and not EVN.needs_morning(w, n):
-                        planned[n] = {"why": "(planned at the hearth last night)", "actions": pn.get("actions") or [],
-                                      "fallback": pn.get("fallback") or []}
-                        today.setdefault("skipped_morning", {})[n] = users[n]
-            tally = Tally(float(((w.spec.get("llm") or {}).get("fail_stop_fraction")) or 0.5), len(names))
-            replies, meta, errors = _parallel(lambda n: decide(w, n, users[n], openings[n], systems[n], backend, conv),
-                                              {n: (n,) for n in names if n not in planned}, workers, tally)
-            for n, r in planned.items():
-                replies[n], meta[n] = r, {"sent": "(no morning call: planned at the hearth)"}
-            first = {n: dict(replies[n]) for n in names}
-            results = {n: ([f"(Your reply could not be used, so you did nothing: {errors[n][:160]})"] if n in errors else []) for n in names}
-            for n in names:
-                replies[n], moved = SHAPES.reply_fields(replies[n])            # a reply field put among the acts (L-189)
-                results[n] += moved
-                results[n] += PC.apply_notes(Mind(w, n), replies[n])
-                if (replies[n] or {}).get("rules"):                            # the reply's rules, free (D2-339)
-                    from cybertron2.engine import book as BK
-                    results[n] += BK.apply_rules(Here(w, n), replies[n]["rules"])
-            J.commit(w.s, _runner(J, cost, conv, locals()))
-            J.open_step(day, "talk.0")
-            woken = talk(w, names, replies, results)
-            talk_log = {n: [] for n in names}
-            talked = set()
-            if woken:                                                           # one wave of answers, then the evening (D4-65)
-                texts = {n: TG.render(w, n, PR.talk_prompt(Here(w, n), Mind(w, n), b["heard"], b["also"], b["offers"], b["opened"], b["cards"],
-                                           sum(1 for x in results[n] if x.startswith("You told ")))) for n, b in woken.items()}
-                rr, mm, ee = _parallel(lambda n: decide(w, n, texts[n], openings[n] + "\n\n" + texts[n], systems[n], backend, conv, woken[n],
-                                                        kind="talk"),
-                                       {n: (n,) for n in woken}, workers, tally)
-                late = {}
-                for n in woken:
-                    talked.add(n)
-                    r2 = rr[n]
-                    talk_log[n].append({"wave": 0, "prompt": texts[n], "reply": r2, "usage": (mm.get(n) or {}).get("usage"),
-                                        "thinking": (mm.get(n) or {}).get("thinking"), "error": ee.get(n)})
-                    if n in ee or not isinstance(r2.get("actions"), list):
-                        continue
-                    r2, moved = SHAPES.reply_fields(r2)                        # a reply field put among the acts, here too (L-189; W-111:
-                    results[n] += moved                                        # World 0b's live check refused a talk wave's "say" as a craft)
-                    replies[n] = {**replies[n], **{k: v for k, v in r2.items() if v not in (None, "", [])}, "actions": r2["actions"]}
-                    results[n] += PC.apply_notes(Mind(w, n), {k: r2.get(k) for k in ("note", "pin", "forget")})
-                    if r2.get("rules"):                                         # the reply's rules, free (D2-339)
-                        from cybertron2.engine import book as BK
-                        results[n] += BK.apply_rules(Here(w, n), r2["rules"])
-                    late[n] = {k: r2.get(k) for k in ("say", "tell", "explain", "offers")}
-                if late:
-                    talk(w, names, {**{m: {} for m in names}, **late}, results)
-            meeting_step(w, names, replies, results, talk_log, openings, systems, backend, conv, workers, tally)
-            J.commit(w.s, _runner(J, cost, conv, locals()))
-            J.open_step(day, "work")
-            attend = {n: replies[n].get("attend") for n in names if replies[n].get("attend")}
-            plans = {n: [x for x in (replies[n].get("actions") or []) if isinstance(x, dict)][:MAX_ACTIONS] for n in names}
-            scripted = {}
-            for sc in w.spec.get("script") or []:                              # scripted acts (dry runs): done first that day, in order
-                if int(sc["day"]) - 1 == day and sc["who"] in plans:
-                    scripted.setdefault(sc["who"], []).append(dict(sc["do"]))
-            for n, acts in scripted.items():
-                plans[n] = acts + plans[n]
-            from cybertron2.engine import parties as HP
-            HP.resolve(w, plans)                                               # who hunts with whom, declared (brief 4b §3.1)
-            order = list(names)
-            w.rng("order", day).shuffle(order)
-            spoke = {n: sum(1 for y in results[n] if y.startswith("You said (")) * int(w.p["say_units"]) for n in names}
-            budget = {n: max(0, w.units_for(n) - spoke[n]) for n in names}
-            used = {n: 0 for n in names}
-            LB = w.p.get("labour") or {}
-            over_ok = {n: max(0, min(int(LB.get("over_units", 0) or 0), int(_num(replies[n].get("overwork")))))
-                       for n in names}                                          # pushing on past the day's units (Q-2, D4-103)
-            rep = {n: {} for n in names}
-            refused_sig = {}
-            heavy = {}
-            for i in range(max((len(p) for p in plans.values()), default=0)):
-                for n in order:
-                    if i >= len(plans[n]) or not w.s["people"][n]["alive"] or n in today["travel"] or n in heavy \
-                            or n in today.get("travel_morning", {}):
-                        continue
-                    here, mind = Here(w, n), Mind(w, n)
-                    a = plans[n][i]
-                    a = SHAPES.quiet(here, a)                                   # the shapes: a craft or an act in "do" (D2-314)
-                    morning = str(a.get("do", "")).lower() == "travel" and str(a.get("when") or "").lower() == "morning"
-                    if morning and used[n] > 0:                                # setting off in the morning: the day's first act (D4-67)
-                        results[n].append("Refused: travel: to set off in the morning, make it your first act; to go after the day's "
-                                          "work, set off at nightfall")
-                        continue
-                    sig = json.dumps(a, sort_keys=True, default=str)
-                    if sig in refused_sig.setdefault(n, {}):                    # refused once today: not tried again (D4-97)
-                        rep[n][refused_sig[n][sig]] = rep[n].get(refused_sig[n][sig], 1) + 1
-                        continue
-                    c = V.cost(here, a)
-                    if a.get("_party"):                                       # a follower with fewer units turns back early
-                        c2 = HP.cost(here, a, c, budget[n] + over_ok[n] - used[n])
-                        a = {**a, "_units": c2} if c2 != c else a
-                        c = c2
-                    if used[n] + c > budget[n] + over_ok[n]:
-                        if c and used[n] < budget[n] + over_ok[n]:
-                            results[n].append(f"Not done: {a.get('do')} {a.get('what') or ''}".rstrip() + f": it takes {c} units and you had "
-                                              f"{budget[n] + over_ok[n] - used[n]} left")
-                        continue
-                    res = V.do(here, mind, a)
-                    if res.startswith("Refused: travel: you carry"):
-                        heavy[n] = a
-                        continue
-                    if not res.startswith("Refused"):
-                        used[n] += c
-                        if n in today.get("travel_morning", {}):
-                            used[n] = budget[n]                                 # the day spent walking
-                        results[n].append(res)
-                    elif res in results[n]:
-                        rep[n][res] = rep[n].get(res, 1) + 1
-                        refused_sig[n][sig] = res
-                    else:
-                        results[n].append(res)
-                        refused_sig[n][sig] = res
-            from cybertron2.engine import book as BK                         # units left over, after every plan (u6 §5; D2-301): one's
-            BK.spare_units(w, names, order, budget, used, results, replies,   # own rules and standing fallback, then the household's
-                           skip={n for n in names if n in today["travel"] or n in heavy or n in today.get("travel_morning", {})})   # chores
-            if heavy:                                                        # too heavy to set off: what to leave, and with whom (D4-32)
-                texts = {n: PR.lighten_prompt(Here(w, n), Mind(w, n), heavy[n], results[n]) for n in heavy}
-                lr, lm, le = _parallel(lambda n: decide(w, n, texts[n], openings[n] + "\n\n" + texts[n], systems[n], backend, conv,
-                                                        kind="lighten"),
-                                       {n: (n,) for n in heavy}, workers, tally)
-                for n in heavy:
-                    talk_log[n].append({"wave": "lighten", "prompt": texts[n], "reply": lr.get(n) or {}, "usage": (lm.get(n) or {}).get("usage")})
-                    acts = lighten_acts(w, n, (lr.get(n) or {}).get("actions") or [])
-                    if not any(v == "travel" for _, v in acts):
-                        results[n].append(f"You did not set off for {heavy[n].get('to')}: too heavy to carry.")
-                    for x, v in acts:
-                        res = V.do(Here(w, n), Mind(w, n), x)
-                        results[n].append(res)
-                        if v == "travel":
-                            break
-            for n in names:
-                results[n] = [(f"{x} (listed {rep[n][x]} times; tried once, not again)" if x.startswith("Refused") else f"{x} (x{rep[n][x]})")
-                              if x in rep[n] else x for x in results[n]]
-                if used[n] < budget[n]:                                          # units left are rest (D2-301)
-                    k = budget[n] - used[n]
-                    results[n].append(f"You rested {k} unit{'s' if k != 1 else ''}.")
-                elif used[n] > budget[n]:
-                    results[n].append(f"You pushed on {used[n] - budget[n]} unit{'s' if used[n] - budget[n] != 1 else ''} past your strength: "
-                                      "it costs double food tonight, and you will be tired tomorrow.")
-            for n, lines in HP.settle(w).items():                              # the parties' hunts, after the day's acts (4b §3.1)
-                results.setdefault(n, []).extend(lines)
-            for n, lines in ST.settle_teaching(w, today).items():              # lessons, before the evening: talked over at it (D2-343)
-                results.setdefault(n, []).extend(lines)
-            if today.get("travel_morning"):                                    # set off this morning: in by nightfall (D4-67)
-                morning_departures(w, today)
-            from cybertron2.engine import layout as LY
-            LY.routes(w, today)                                             # each one's day as a chain of parcels (D4-62)
-            J.commit(w.s, _runner(J, cost, conv, locals()))
-            # the evening at the hearth (D4-65, D4-66)
-            J.open_step(day, "evening")
-            per_day = PC.evening(w, attend, today)                          # the day's noticing, shown at the hearth (D4-82)
-            today["day_seen"] = {node: sorted({f["text"] for f in F}) for node, F in per_day["facts"].items()}
-            for n, lg in per_day["agents"].items():
-                files["perception"].write(json.dumps({"day": day, "agent": n, "phase": "day", **lg}) + "\n")
-            folded = evening_step(w, names, results, budget, used, talk_log, openings, systems, backend, conv, workers, tally)
-            for n, mrec in folded.items():
-                files["memory"].write(json.dumps({"day": day, **mrec}) + "\n")
-            J.commit(w.s, _runner(J, cost, conv, locals()))
-            from cybertron2.engine import labour as LA
-            LA.close_day(w, today, used, budget, names)                       # work's food, fatigue, the walk (D4-103 phase 2)
-            J.open_step(day, "settle")
-            today["partners"] = LF.settle(w, today)                             # partnerships both chose (D2-140)
-            today["children_work"] = LF.children_work(w)                        # the head's standing order (D2-148)
-            settled = AG.settle(w)
-            for n, lines in ST.settle_joins(w, today).items():                 # joins and partnerships after the evening (D2-343)
-                results.setdefault(n, []).extend(lines)
-            ST.settle_thefts(w, today, attend)
-            w.s["left"] = [x for x in w.s.get("left", []) if x["day"] >= day - 1] + [{**x, "day": day} for x in today["left"]]
-            J.commit(w.s, _runner(J, cost, conv, locals()))
-            J.open_step(day, "night")
-            N.departures(w, today)                                              # nightfall: those leaving are on their first stretch
-            road_rec = RD.night(w, today)                                       # the roads tonight (world/roads.md)
-            woke = FU.plan(w, today)                                            # fuse events: the urgent calls (D2-80 to D2-84)
-            last_system.update(systems)
-            if woke:
-                fuse_calls(w, today, woke, results, talk_log, openings, last_system, backend, conv, workers, extra_cost, tally)
-            rec = N.night(w)
-            rec["fuse"] = FU.record(today)
-            rec["road"] = road_rec
-            per = PC.evening(w, attend, today, skip=today.get("day_seen"))     # with an evening: only what came after it (D4-82)
-            nights = night_lines(w, rec)
-            for n in names:
-                m = meta.get(n, {})
-                for u in [m.get("usage") or {}] + [x["usage"] or {} for x in talk_log[n]]:
-                    cost += float(u.get("cc_equiv_usd") or 0.0)
-                files["turns"].write(json.dumps({
-                    "day": day, "agent": n, "model": w.s["people"][n]["model"], "units": budget[n], "used": used[n], "at": at_day[n],
-                    "household": w.household_of(n), "prompt": m.get("sent", users[n]), "opening": m.get("opening"), "reply": first[n],
-                    "thinking": m.get("thinking"), "talk": talk_log[n], "plan": plans[n], "attend": attend.get(n), "results": results[n],
-                    "night": nights.get(n, []), "usage": m.get("usage"), "seconds": m.get("seconds"), "error": errors.get(n)}) + "\n")
-                PC.close_day(w, n, results[n], nights.get(n, []))
-            J.commit(w.s, _runner(J, cost, conv, locals()))
-            J.open_step(day, "memory")
-            ending = [n for n in names if w.s["people"][n]["alive"] and conv.ends(n, day) and day < w.days - 1
-                      and n not in today.get("memory_done", {})]                 # set off tonight too; not if written at the evening
-            if ending:
-                spans = {n: f"{PC._day(w, conv.c[n]['day0'] if n in conv.c else day)} to {PC._day(w, day)}" for n in ending}
-                rewrite = {n: MEM.rewriting(w, n) for n in ending}            # D4-61: one memory, rewritten (append for weak models)
-                texts = {n: memory_text(w, n, results[n], nights.get(n, []), spans[n]) + "\n\nReply with JSON only." for n in ending}
-                keep = {n: json.loads(conv.c[n]["schema"]) for n in ending if n in conv.c}   # the stretch's own schema: it continues
-                mr, mm, me = _parallel(lambda n: decide(w, n, texts[n], openings[n] + "\n\n" + texts[n], systems[n], backend, conv,
-                                                        schema=keep.get(n), transit=True, kind="memory"),
-                                       {n: (n,) for n in ending}, workers, tally)
-                for n in ending:
-                    text = str((mr.get(n) or {}).get("memory") or "").strip()
-                    if rewrite[n]:
-                        MEM.keep(w, n, text, spans[n])
-                    elif text:
-                        PC.own_memory(w, n, spans[n], text)
-                    kept_out = MEM.kept_apply(w, n, mr.get(n) or {})
-                    u = (mm.get(n) or {}).get("usage") or {}
-                    cost += float(u.get("cc_equiv_usd") or 0.0)
-                    files["memory"].write(json.dumps({"day": day, "agent": n, "span": spans[n], "memory": text, "kept": kept_out,
-                                                      "kept_lines": MEM.kept_lines_text(w, n), "prompt": texts[n],
-                                                      "usage": u, "thinking": (mm.get(n) or {}).get("thinking"), "error": me.get(n)}) + "\n")
-            for n, lg in per["agents"].items():
-                files["perception"].write(json.dumps({"day": day, "agent": n, **lg}) + "\n")
-            files["perception"].write(json.dumps({"day": day, "facts": per["facts"]}) + "\n")
-            rec.update(cost_usd=round(cost, 4), talked=sorted(talked), offers={k: copy.deepcopy(v) for k, v in w.s["offers"].items() if v.get("day", day) == day},   # a copy: the live offer
-                       # closing later (its offerer dead) must not rewrite this day's record, or a run resumed from a day's end differs
-                       agreements_made=[k for k, v in w.s["agreements"].items() if v.get("day") == day and not v.get("seeded")], settled=settled,
-                       teaching=today["teach"], learning=today["learn"], joins=today["joins"], admits=today["admits"], watch=today["watch"],
-                       thefts=today["thefts"], attend=attend, errors=errors)
-            cost += extra_cost[0]
-            extra_cost[0] = 0.0
-            for n in set(talk_log) - set(names):                                # calls to travellers on the road
-                files["turns"].write(json.dumps({"day": day, "agent": n, "model": w.s["people"][n]["model"], "on_road": True,
-                                                 "talk": talk_log[n], "results": results.get(n, [])}) + "\n")
-            files["days"].write(json.dumps(rec, default=str) + "\n")
-            for f in files.values():
-                f.flush()
-            J.commit(w.s, _runner(J, cost, conv, locals()))
-            print(f"day {day + 1}: alive {len(w.living())}, missed {rec['missed']}, deaths {rec['deaths']}, answered {len(talked)}, "
-                  f"agreements {len(rec['agreements_made'])}, taught {len(today['teach'])}, thefts {len(today['thefts'])}, "
-                  + (f"born {[b['child'] for b in rec['life']['births']]}, " if rec["life"]["births"] else "") +
-                  f"errors {len(errors)}, cost ${cost:.2f}", flush=True)
-            if not w.living():
+        day = start_day
+        sched = SC.Scheduler()                                              # the day's steps as recurring events (DA-16)
+        sched.daily(start_day)
+        for ev in sched.run(w.days):
+            day = ev.day
+            if ev.journalled:
+                J.open_step(day, ev.name)
+            done = steps[ev.name](day)
+            if ev.journalled:
+                J.commit(w.s, _runner(J, cost, conv, vars(d)))
+            if done:
                 break
         finished = True
     except JN.Paused as e:
         print(str(e), flush=True)
     except Abandoned as e:
-        stopped = _abandon(J, out, day, w.days, tally, str(e))
+        stopped = _abandon(J, out, day, w.days, d.tally, str(e))
         print(stopped, flush=True)
     except HumanTurn as e:
         stopped = f"waiting for {e}: answer with `play {out} --as NAME` (or the api), then the run goes on"

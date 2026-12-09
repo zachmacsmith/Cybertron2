@@ -31,8 +31,8 @@ def _with_people(generated, n=3):
 
 # ---------------------------------------------------------------------------------------------------------------- stage A
 def test_the_hunt_has_its_own_hard_curve_and_the_meat_is_on_the_cows_scale():
-    assert KN.curve("stalk") == (1.0, 8.0) and KN.curve("hunt the wild") == (1.0, 8.0) and KN.curve("snare") != (1.0, 8.0)   # 4c §3.1
-    assert KN.skill_of_practice("stalk", 10) < 2.0 < KN.skill_of_practice("stalk", 40)       # a high ceiling, climbed by practice (4c §3.3)
+    assert KN.curve("stalk", ("wild",)) == (1.0, 8.0) and KN.curve("hunt the wild", ("wild",)) == (1.0, 8.0) and KN.curve("snare", ("wild",)) != (1.0, 8.0)   # 4c §3.1
+    assert KN.skill_of_practice("stalk", 10, ("wild",)) < 2.0 < KN.skill_of_practice("stalk", 40, ("wild",))       # a high ceiling, climbed by practice (4c §3.3)
     goods = {k: (WK.TAKEN[k].get("goods") or {}).get("meat") for k in ("red deer", "roe deer", "wild boar", "brown hare")}
     assert goods == {"red deer": 33.0, "roe deer": 8.1, "wild boar": 29.0, "brown hare": 1.25}   # on the 1,500 kcal unit (D2-258)
     assert WK.TAKEN["eel"]["goods"] == {"fish": 0.58}                              # eels are fish goods (D2-216); 0.58 (D2-258)

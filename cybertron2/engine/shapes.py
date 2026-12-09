@@ -81,7 +81,7 @@ def resolve(mind, word, verb=None) -> str | None:
     x = str(word or "").strip().lower()
     if not x:
         return None
-    live = PK.techniques()
+    live = PK.techniques(mind.packs)
     cands = [t for t in live if (verb is None or TECHNIQUES[t]["verb"] == verb)
              and (x == t or x in [y.lower() for y in TECHNIQUES[t].get("aliases", [])] or x == TECHNIQUES[t]["label"].lower()
                   or x == KN.titled(t).lower())]                              # the name, or the name with its fields (D2-356)
@@ -142,7 +142,7 @@ def craft_in(mind, text, verb=None) -> str | None:
         if t:
             return t
     hits = []
-    for t in PK.techniques():
+    for t in PK.techniques(mind.packs):
         d = TECHNIQUES[t]
         if d.get("modifies") or d["verb"] == "modifier":
             continue
@@ -342,7 +342,7 @@ def normalize(here, mind, a) -> dict:
         if what:
             t = resolve(mind, what, verbs[0]) if verbs else None
             if t is None and verbs and verbs[0] == "gather":
-                t = PL.method_of(what)
+                t = PL.method_of(what, mind.packs)
             if t is None and verbs:
                 t = craft_in(mind, what, verbs[0])
             fw = _first_word(what) if t is None else None
@@ -367,7 +367,7 @@ def normalize(here, mind, a) -> dict:
         return a
     if do in V.ALIASES and V.ALIASES[do](a) is not None:                     # a word read as giving, with the field it needs
         return a
-    m = PL.method_of(do)                                                     # a set technique named alone: by what stands
+    m = PL.method_of(do, mind.packs)                                                     # a set technique named alone: by what stands
     if m is not None:
         mk = resolve(mind, do, "make")                                       # "wicker trap" at a house: the making of it
         if mk and TECHNIQUES[mk]["verb"] == "make" and a.get("at") and here.building(a.get("at")) is not None:
@@ -420,12 +420,12 @@ def shape_of(tech) -> str | None:
 LEVEL_ORDER = {"known": 0, "capable": 1, "rough": 2, "aware": 3}
 
 
-def _universal(tech, stage) -> bool:
+def _universal(tech, stage, packs) -> bool:
     """A craft every person of the time can do (u9 §2.3: `universal`, read from `basic` until the rows carry the field)."""
     from cybertron2.engine import knowledge as KN
     from cybertron2.engine.data import TECHNIQUES
     t = TECHNIQUES[tech]
-    if not KN.basic(tech) or t.get("modifies"):
+    if not KN.basic(tech, packs) or t.get("modifies"):
         return False
     u = t.get("universal")
     if isinstance(u, dict) and stage not in (u.get("stages") or []):
@@ -448,14 +448,14 @@ def crafts_by_shape(here, mind, first=()) -> dict:
     first = tuple(first or (mind.person or {}).get("crafts_first") or ())
     out = {}
     for t in TECHNIQUES:
-        if not PK.on(TECHNIQUES[t], getattr(mind, "packs", None)):
+        if not PK.on(TECHNIQUES[t], mind.packs):
             continue
         sh = shape_of(t)
         if sh is None:
             continue
         r = mind.know.get(t)
         lvl = r.get("level") if isinstance(r, dict) else None
-        uni = _universal(t, stage)
+        uni = _universal(t, stage, mind.packs)
         if lvl is None and not uni:
             continue
         if sh == "build" and stage == "youth" and not lvl:
@@ -482,7 +482,7 @@ def example(here, mind, first=()) -> str:
     by = crafts_by_shape(here, mind, first)
     first = tuple(first or (mind.person or {}).get("crafts_first") or ())
     cands = [(sh, t, lvl) for sh in ("set", "gather", "make", "work") for t, lvl, uni in by.get(sh) or [] if not uni and lvl != "aware"
-             and not KN.basic(t)]
+             and not KN.basic(t, mind.packs)]
     cands.sort(key=lambda x: (first.index(x[1]) if x[1] in first else len(first), LEVEL_ORDER.get(x[2], 9)))   # one's own living first
     for sh, t, lvl in cands:
         if t:

@@ -59,7 +59,7 @@ Whether the day becomes a timeline that every act and event carries is still ope
 
 QA-1 (the day as a part); QA-8 (the player port and privileged bots); QA-20, QA-25, QA-21 (the timeline); QA-22, QA-23 (wakes);
 the refusal codes' names and whether an act's result reaches the person as today's sentence or as text built from its code (build
-plan phase 2, to be asked when that phase is reached).
+plan wave 3, to be asked when that wave is reached); the timeline runner against the phase lists (QA-53).
 
 ## Affects
 

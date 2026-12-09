@@ -72,12 +72,11 @@ def test_with_farming_off_nothing_farming_resolves_or_is_seeded():
     on, off = World(_spec(HAMLET)), World(_spec(HAMLET, packs_off=["farming"]))
     assert any(p["crop"] for p in on.s["parcels"].values())
     assert not any(p["crop"] or p["works"] for p in off.s["parcels"].values())         # the seeded crops are not there
-    PK.use(off)
     for t in FARMING:
-        assert KN.resolve(t) is None and t not in PK.techniques(), t
+        assert KN.resolve(t, packs=off.packs) is None and t not in PK.techniques(off.packs), t
         for al in TECHNIQUES[t].get("aliases") or []:
-            assert KN.resolve(al) not in FARMING, al
-    assert not {"wooden plough", "green grain", "green rye", "green beans"} & set(PK.items())
+            assert KN.resolve(al, packs=off.packs) not in FARMING, al
+    assert not {"wooden plough", "green grain", "green rye", "green beans"} & set(PK.items(off.packs))
     who = sorted(off.living())[0]
     for t in ("sow", "reap", "milk", "plough", "hay"):
         assert _do(off, who, {"do": "work", "what": t}).startswith("REFUSED"), t
@@ -86,9 +85,32 @@ def test_with_farming_off_nothing_farming_resolves_or_is_seeded():
                    if r.get("source") == "from your upbringing")                         # no one is given dibbling (D2-129)
     lines = json.dumps(off.s["mind"])
     assert "best sown" not in lines and "best sown" in json.dumps(on.s["mind"])          # no sowing lore (D4-105)
-    assert not SG._farming()
-    PK.use(on)
-    assert KN.resolve("sow") == "sow" and SG._farming()
+    assert not SG._farming(off.packs)
+    assert KN.resolve("sow", packs=on.packs) == "sow" and SG._farming(on.packs)
+
+
+def test_a_world_keeps_its_own_packs_when_another_is_built_after_it():
+    """Each world's packs are its own (build plan 1.1): building a second world with farming off leaves the first's acts, words
+    and schema reading the first's packs, and there is no current world to fall back on."""
+    from cybertron2.engine import prompt as P
+    on = World(_spec(HAMLET))
+    on.s["today"] = R.blank_today()
+    who = sorted(on.living())[0]
+    here, mind = Here(on, who), Mind(on, who)
+    off = World(_spec(HAMLET, packs_off=["farming"]))                                  # built after: it changes nothing of on's
+    off.s["today"] = R.blank_today()
+    assert here.packs == mind.packs == on.packs and "-farming" in off.packs
+    r = _do(off, sorted(off.living())[0], {"do": "work", "what": "sow"})
+    assert "no way to work called 'sow'" in r, r
+    try:                                                                               # on's view, made before off's: on still sows
+        r = V.do(here, mind, {"do": "work", "what": "sow"})                            # (the old module global read off's packs)
+    except Refused as e:
+        r = str(e)
+    assert "say which seed to sow" in r, r
+    assert KN.resolve("sow", packs=here.packs) == "sow" and V.item_of("green grain", here.packs) == "green grain"
+    assert "wooden plough" in P.schema_for(here, mind)["properties"]["actions"]["items"]["properties"]["item"]["enum"]
+    with pytest.raises(TypeError):
+        PK.on({"pack": "farming"}, None)
 
 
 def test_farming_off_keeps_no_hens():
@@ -202,8 +224,8 @@ def test_without_resident_fish_traps_take_only_from_a_run():
 # ---------------------------------------------------------------------- a world with no switch is as it was
 def _before(monkeypatch):
     """The engine as it was before W-69: packs read with the old rule and farming's tags taken away; every wild switch inert."""
-    def old_on(row, packs=None):
-        live = PK.CURRENT if packs is None else packs
+    def old_on(row, packs):
+        live = packs
         s = (row or {}).get("pack")
         if isinstance(s, (list, tuple)):
             s = next((x for x in s if x != "farming"), None)
@@ -218,7 +240,7 @@ def _before(monkeypatch):
         monkeypatch.setattr(SW, f, lambda spec: frozenset())
     monkeypatch.setattr(SW, "res_on", lambda spec, key: True)
     monkeypatch.setattr(SW, "resident", lambda spec, kind: 1.0)
-    monkeypatch.setattr(SG, "_farming", lambda: True)
+    monkeypatch.setattr(SG, "_farming", lambda packs: True)
 
 
 def _digest(path, tmp):

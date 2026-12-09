@@ -456,7 +456,7 @@ def eye_level(w, name) -> str:
     base = 0 if u < blind else (2 if u > 1 - keen else 1)
     pr = NOTICING["eye_practice"]
     know = w.s["know"].get(name, {})
-    practice = sum(KN.practice_of_skill(t, float(know[t].get("skill", KN.curve(t)[0]))) for t in pr["techs"] if t in know)
+    practice = sum(KN.practice_of_skill(t, float(know[t].get("skill", KN.curve(t, w.packs)[0])), w.packs) for t in pr["techs"] if t in know)
     practice += float(pr["find"]) * len((w.s["mind"].get(name) or {}).get("found", []))
     base += sum(1 for s in pr["steps"] if practice >= float(s))
     return ("none", "ordinary", "keen")[min(2, base)]

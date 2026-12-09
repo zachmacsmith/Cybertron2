@@ -114,6 +114,10 @@ area's owner.
 - From the 8 Dec review: a co-resident shared belief hides disagreement inside a group; keys for barred doors need seeding and an
   inside latch (with WA-1).
 - CA-1: holding.md and spec/institutions still give institutions a refusal; 37.4 to rewrite to DA-5.
+- QA-56: the split of claims and agreements as speech and acts changes D4-34 ("households, claims, hosting, offers and agreements
+  as records", spec/core/architecture.md, 37.4's), which no document flagged; 37.4 to propose the amendment with wave 8's design.
+- Carried from target.md §18c (8 Dec comparison): society's defaults bind only members, and each person is shown them and can act
+  otherwise.
 
 ## Affects
 
@@ -122,6 +126,7 @@ spec/world/holding.md, spec/institutions/ (37.4's); spec/economy/agreements.md (
 
 ## History
 
+- 8 Dec 2026: accepted in part: DA-17 (Society is separate from physics: D4-34's 'households, claims, hosting, offers a).
 - **7 Dec 2026:** explored as target.md §18 (the split), §18b (the layer in the engine), §18c (what a law may decide, against
   Cybertron 1), §18d (what the engine may know), §18e (media a growing society needs). DA-5 decided ("People enforce."). Asks QA-10,
   QA-15 (closed by DA-5), QA-16 to QA-18; LA-1 deferred; CA-1 raised.

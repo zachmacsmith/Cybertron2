@@ -302,7 +302,7 @@ def test_the_edge_draws_the_shallows_and_is_refused_only_when_stripped_with_no_r
     w.s["parcels"][pid]["res"]["shallows"]["S"] = 0.0
     r = do(w, who, {"do": "gather", "what": "fish by hand", "at": w.s["parcels"][pid]["name"]})
     assert r.startswith("Refused") and "fished out for now, and nothing is running" in r and "no fish" not in r, r
-    assert KN.resolve("fish", "gather") is None                                    # "fish" names no one way (u2 §4.6)
+    assert KN.resolve("fish", "gather", packs=w.packs) is None                                    # "fish" names no one way (u2 §4.6)
 
 
 def test_the_pinch_by_water(river):

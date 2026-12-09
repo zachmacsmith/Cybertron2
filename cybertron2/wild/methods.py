@@ -359,12 +359,12 @@ def seed_by_land(w) -> None:
         for n in members:
             k = w.s["know"].setdefault(n, {})
             for meth in sorted(methods):
-                if meth not in TECHNIQUES or KN.basic(meth):
+                if meth not in TECHNIQUES or KN.basic(meth, w.packs):
                     continue
                 if meth == "hunting drive" and n not in heads and over is None:          # the drive is led by the household's head (§6)
                     continue
                 if meth not in k:
-                    k[meth] = {"level": "known", "skill": KN.curve(meth)[0], "seen": 0, "wins": 0, "fails": 0,
+                    k[meth] = {"level": "known", "skill": KN.curve(meth, w.packs)[0], "seen": 0, "wins": 0, "fails": 0,
                                "source": "from your upbringing", "since": -1}
             start = float(FAMILIAR["start"].get(w.s["people"][n].get("stage", "adult"), 0.0))
             if start <= 0:

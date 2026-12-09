@@ -203,7 +203,7 @@ def test_partible_inheritance_of_5_plots_gives_3_and_2_to_two_heirs_and_to_six_f
 def test_an_offer_leg_of_2_plots_of_long_field_accepted_moves_the_claim_and_the_line_shows_the_new_holders():
     w = world(claims=[("Reed", 3), ("Webb", 2)])
     FM.record(par(w), "Reed")["fertility"], FM.record(par(w), "Webb")["fertility"] = 1.3, 0.9
-    assert AG.parse_legs("2 plots of Long Field", 0)[0]["plots"] == 2
+    assert AG.parse_legs("2 plots of Long Field", 0, packs=w.packs)[0]["plots"] == 2
     line_ = AG.make_offer(Here(w, "Rafe"), Mind(w, "Rafe"), {"to": "Wat", "give": "2 plots of Long Field", "get": "10 grain", "for": "my household"})
     assert line_.startswith("You offered"), line_
     oid = line_.split()[2].rstrip(":")

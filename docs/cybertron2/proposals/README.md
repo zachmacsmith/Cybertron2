@@ -508,3 +508,6 @@ Newest first. Ideas decided or rejected in conversation before 23 Oct are backfi
 | 8 Dec | world generation writes one built artifact, which may be a folder of files with the stages' reports (replaces DA-1) | accepted in part: DA-11 | [architecture_satellites.md](architecture_satellites.md) |
 | 8 Dec | the overhaul's pull requests merge on green checks in the stack's order, without waiting for Zach's look (replaces DA-9) | accepted in part: DA-12 | [overhaul_build_plan.md](overhaul_build_plan.md) |
 | 8 Dec | the architecture as one current text: the hub rewritten and one proposal per part, the decided rules in spec/architecture/ (OA-8) | discussion | [architecture_overhaul.md](architecture_overhaul.md) |
+| 8 Dec | shelter a need, met by a roof; its shortfall a modifier for now, later perhaps acting on the body directly | accepted in part: DA-15 | [architecture_overhaul.md](architecture_overhaul.md) |
+| 8 Dec | time within the day on a general scheduler with clear borders, the day's existing steps moved into it | accepted in part: DA-16 | [time_of_day.md](time_of_day.md) |
+| 8 Dec | society separate from physics; D4-34's line on claims and agreements as records outdated (the split itself still open) | accepted in part: DA-17 | [architecture_society.md](architecture_society.md) |

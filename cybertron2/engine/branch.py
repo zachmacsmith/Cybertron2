@@ -19,15 +19,13 @@ import shutil
 import sqlite3
 from pathlib import Path
 
-from cybertron2.engine import journal as JN
-
-STEPS = ("dawn", "decide", "talk.0", "work", "evening", "settle", "night", "memory")   # the order run.py opens them (D4-65)
+from cybertron2.engine import journal as JN, scheduler as SC
 
 
 def order(key: str) -> tuple:
-    """A step key's place in the run: (day, step)."""
+    """A step key's place in the run: (day, its time within the day), read from the scheduler's day as the run plays it (DA-16)."""
     day, step = key.split(".", 1)
-    return int(day[1:]), STEPS.index(step)
+    return int(day[1:]), SC.time_of(step)
 
 
 def _later(key, step) -> bool:

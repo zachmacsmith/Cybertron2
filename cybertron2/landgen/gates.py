@@ -198,7 +198,7 @@ def _crafts(w, ms, iid=None) -> dict:
     for m in ms:
         home = (w.s["people"].get(m) or {}).get("born_line") or iid
         for t, r in (w.s["know"].get(m) or {}).items():
-            if t in TECHNIQUES and r.get("level") in LEVELS and not KN.basic(t) and TECHNIQUES[t].get("verb") in ("make", "gather", "work"):
+            if t in TECHNIQUES and r.get("level") in LEVELS and not KN.basic(t, w.packs) and TECHNIQUES[t].get("verb") in ("make", "gather", "work"):
                 out[t] = "core" if r["level"] == "known" or out.get(t) == "core" else "secondary"
                 native[t] = native.get(t, False) or iid is None or home == iid
     for t in out:
@@ -324,7 +324,7 @@ def making_gates(w, spec=None) -> list:
         for tech in sorted(crafts):                                                                    # M6: the gear's making
             item = GEAR_OF.get(tech)
             craft = GE.craft_of(item) if item else None
-            if not on("M6") or not craft or KN.basic(craft):
+            if not on("M6") or not craft or KN.basic(craft, w.packs):
                 continue
             near = [m for m, p in w.s["people"].items() if p.get("alive", True) and p.get("at") in nodes]
             if not any(((w.s["know"].get(m) or {}).get(craft) or {}).get("level") in ("capable", "known") for m in near):

@@ -7,7 +7,7 @@ state: active
 created: "2026-12-08"
 seq: 135
 parent: ["WA-7"]
-next: "Trimming done (OA-9), 8 Dec: merged PR 34 (unused worlds), 36 (unused imports and locals), 43 and 51 (copies merged: one list joiner, season list, number-word table, cattle roles, strength helper, sowing line; eight wrappers and uncalled functions); all six behaviour worlds unchanged in world, prompts and schemas. Engine 37,814 to 37,192 lines, package 58,187 to 55,756. Stopped at the floor: what is left is restructure (draw-from-sources loops, verb name lists, resolvers), behaviour bugs (leftovers 13 to 19, 23), the cache TTL (21) and old-prompt data (22). Next: phase 0.3 (checkpoint property test); phase 2 waits on QA-35 and QA-1"
+next: "Wave 0 done: 0.1 the act tour merged (pull request 82); 0.2 the checkpoint property, pull request 84, merging on green. Wave 1 continues as WA-11."
 branch: main
 notes: started
 started: 8 Dec

@@ -188,7 +188,7 @@ def test_only_what_one_is_familiar_with_is_shown(w0b):
     here, mind = Here(w0b, "Osric"), Mind(w0b, "Osric")
     sp = PR.system_prompt(here, mind)
     for t, d in TECHNIQUES.items():
-        if SH.shape_of(t) is None or KN.level(mind, t) is not None or SH._universal(t, "adult"):
+        if SH.shape_of(t) is None or KN.level(mind, t) is not None or SH._universal(t, "adult", mind.packs):
             continue
         known_of = " ".join(x.split("taught): ", 1)[1] for x in section(sp).splitlines() if "known of, not how" in x)
         mine = [x for x in block(sp, SH.shape_of(t)).splitlines() if x.startswith((f"- {IF.craft_name(t)} {{", f"- {IF.craft_name(t)}:"))]
@@ -360,7 +360,7 @@ def test_foraged_greens_and_mushrooms_are_stored_as_wild_food():
     assert "2 greens" in r and "1.5 mushrooms" in r, r
     assert Here(w, "Osric").carried().get("greens", 0.0) == 0 and Here(w, "Osric").carried().get("mushrooms", 0.0) == 0
     w.apply("create", here.node, dst=here.hands, item="greens", qty=1.0, why="test")
-    assert V.item_of("greens") == "greens"                                    # a good of the world is itself, never "wild food"
+    assert V.item_of("greens", w.packs) == "greens"                                    # a good of the world is itself, never "wild food"
     assert _did(w, "Osric", {"do": "move", "item": "greens", "to": "store"}).startswith("You put 1 greens")
 
 

@@ -53,16 +53,16 @@ def test_no_wild_method_keeps_a_weapon_ceiling():
 
 # ---------------------------------------------------------------------------------------------------------------- §3.3 the pace
 def test_practice_raises_the_hunts_multiplier_from_one_toward_its_top():
-    lo, hi = KN.curve("stalk")
+    lo, hi = KN.curve("stalk", ("wild",))
     assert (lo, hi) == (1.0, 8.0) and not KN.hard("gather wild food")                          # gathering's curve unchanged
-    assert KN.skill_of_practice("gather wild food", 30) == round(KN.curve("gather wild food")[0] + (KN.curve("gather wild food")[1]
-                                                                 - KN.curve("gather wild food")[0]) * (1 - math.exp(-30 / SKILL["tau"])), 4)
+    assert KN.skill_of_practice("gather wild food", 30, ("wild",)) == round(KN.curve("gather wild food", ("wild",))[0] + (KN.curve("gather wild food", ("wild",))[1]
+                                                                 - KN.curve("gather wild food", ("wild",))[0]) * (1 - math.exp(-30 / SKILL["tau"])), 4)
     top = float(SKILL["top_hard"])
-    xs = [KN.skill_of_practice("stalk", p) for p in (0, 10, 20, top / 2, top * 0.8, top, 2 * top)]
+    xs = [KN.skill_of_practice("stalk", p, ("wild",)) for p in (0, 10, 20, top / 2, top * 0.8, top, 2 * top)]
     assert xs[0] == 1.0 and all(b > a for a, b in zip(xs, xs[1:-1])) and xs[-2] == xs[-1] == 8.0
-    assert 2.5 <= KN.skill_of_practice("stalk", top / 2) <= 3.5                                    # capable about half way
+    assert 2.5 <= KN.skill_of_practice("stalk", top / 2, ("wild",)) <= 3.5                                    # capable about half way
     for p in (5.0, 25.0, 40.0):
-        assert math.isclose(KN.practice_of_skill("stalk", KN.skill_of_practice("stalk", p)), p, rel_tol=1e-3)
+        assert math.isclose(KN.practice_of_skill("stalk", KN.skill_of_practice("stalk", p, ("wild",)), ("wild",)), p, rel_tol=1e-3)
 
 
 def test_hunting_practice_lifts_the_multiplier_and_a_youth_learns_twice_as_fast(generated):  # noqa: F811
@@ -74,7 +74,7 @@ def test_hunting_practice_lifts_the_multiplier_and_a_youth_learns_twice_as_fast(
         KN.tried(Here(w, n), Mind(w, n), "hunt the wild", True, units=10)
     adult, youth = (float(w.s["know"][n]["hunt the wild"]["skill"]) for n in ("H0", "H1"))
     assert adult > 1.0
-    assert math.isclose(KN.practice_of_skill("hunt the wild", youth), 2 * KN.practice_of_skill("hunt the wild", adult), rel_tol=1e-3)
+    assert math.isclose(KN.practice_of_skill("hunt the wild", youth, ("wild",)), 2 * KN.practice_of_skill("hunt the wild", adult, ("wild",)), rel_tol=1e-3)
 
 
 def test_the_hunts_pace_scales_with_the_lifespan(generated):  # noqa: F811
@@ -82,7 +82,7 @@ def test_the_hunts_pace_scales_with_the_lifespan(generated):  # noqa: F811
     w.s["know"]["H0"]["hunt the wild"]["skill"] = 1.0
     w.spec["lifespan"] = 64                                                                      # twice the default: half the pace
     KN.tried(Here(w, "H0"), Mind(w, "H0"), "hunt the wild", True, units=10)
-    assert math.isclose(KN.practice_of_skill("hunt the wild", w.s["know"]["H0"]["hunt the wild"]["skill"]), 5.0, rel_tol=1e-3)
+    assert math.isclose(KN.practice_of_skill("hunt the wild", w.s["know"]["H0"]["hunt the wild"]["skill"], ("wild",)), 5.0, rel_tol=1e-3)
 
 
 def test_a_hunt_is_practised_by_how_it_went(generated):  # noqa: F811
@@ -90,9 +90,9 @@ def test_a_hunt_is_practised_by_how_it_went(generated):  # noqa: F811
     w.s["know"]["H0"]["hunt the wild"]["skill"] = 1.0
     ms = [WL.member(Here(w, "H0"), Mind(w, "H0"), Here(w, "H0").hands, 1.0, 2.0)]
     WL.practise(ms, "hunt the wild", {"kills": {"H0": 0}, "t": {"H0": 2.0}})
-    miss = KN.practice_of_skill("hunt the wild", w.s["know"]["H0"]["hunt the wild"]["skill"])
+    miss = KN.practice_of_skill("hunt the wild", w.s["know"]["H0"]["hunt the wild"]["skill"], ("wild",))
     WL.practise(ms, "hunt the wild", {"kills": {"H0": 1}, "t": {"H0": 2.0}})
-    both = KN.practice_of_skill("hunt the wild", w.s["know"]["H0"]["hunt the wild"]["skill"])
+    both = KN.practice_of_skill("hunt the wild", w.s["know"]["H0"]["hunt the wild"]["skill"], ("wild",))
     assert math.isclose(miss, 2.0, rel_tol=1e-3) and math.isclose(both - miss, 2.0 * float(SKILL["kill_hard"]), rel_tol=1e-3)
 
 
@@ -106,7 +106,7 @@ def test_behind_a_master_a_novice_learns_about_twice_as_fast_as_alone(generated)
     for _ in range(5):                                                                           # the same trips: no kill on any
         WL.practise(party, "hunt the wild", {"kills": {"H0": 0, "H1": 0}, "t": {"H0": 2.0, "H1": 2.0}})
         WL.practise(alone, "hunt the wild", {"kills": {"H2": 0}, "t": {"H2": 2.0}})
-    pr = lambda n: KN.practice_of_skill("hunt the wild", w.s["know"][n]["hunt the wild"]["skill"])   # noqa: E731
+    pr = lambda n: KN.practice_of_skill("hunt the wild", w.s["know"][n]["hunt the wild"]["skill"], ("wild",))   # noqa: E731
     assert 1.7 <= pr("H1") / pr("H2") <= float(SKILL["lead_hard"]) + 1e-9
 
 
@@ -117,7 +117,7 @@ def test_a_party_hunt_practises_each_member_once_when_it_is_settled(generated): 
     for n in ("H0", "H1"):
         w.s["containers"][w.s["people"][n]["hands"]]["goods"]["crude weapon"] = 1
     _party_hunt(w, ["H0", "H1"], {"do": "gather", "what": "hunt the wild", "at": wood})
-    p = KN.practice_of_skill("hunt the wild", w.s["know"]["H1"]["hunt the wild"]["skill"])
+    p = KN.practice_of_skill("hunt the wild", w.s["know"]["H1"]["hunt the wild"]["skill"], ("wild",))
     t = float(TECHNIQUES["hunt the wild"]["units"])
     lead = min(float(SKILL["lead_hard"]), 1 + 7.0 / 8.0)
     assert math.isclose(p, t * lead, rel_tol=1e-3) or math.isclose(p, t * lead * float(SKILL["kill_hard"]), rel_tol=1e-3), p
@@ -146,7 +146,7 @@ def test_ten_days_teaching_bring_a_youth_near_the_teacher_with_no_level_cap(gene
             first = float(w.s["know"]["H1"]["stalk"]["skill"])
         assert not any("nothing more" in x for x in out.get("H1", [])), out                        # no refusal after the first day
     youth, adult = (float(w.s["know"][n]["stalk"]["skill"]) for n in ("H1", "H2"))
-    lo = KN.curve("stalk")[0]
+    lo = KN.curve("stalk", ("wild",))[0]
     assert first < 4.0                                                                           # a day gives a share, not a jump
     assert youth >= 8.0 - 0.1 * (8.0 - lo)                                                       # near the teacher: 97% of the gap
     assert lo + 0.7 * (8.0 - lo) <= adult < youth                                                # an adult about 80%

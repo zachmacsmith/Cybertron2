@@ -105,7 +105,7 @@ def own_rules(w, name) -> list:
 
 
 # ---------------------------------------------------------------------------------------------------------------------- reading
-def _goods(x) -> tuple:
+def _goods(x, packs) -> tuple:
     """A good, a kind of goods or everything: the items it names (a list: the union, in order)."""
     from cybertron2.engine.data import EDIBLE, ITEMS
     from cybertron2.engine.verbs import item_of
@@ -114,7 +114,7 @@ def _goods(x) -> tuple:
     if isinstance(x, (list, tuple)):
         out = []
         for y in x:
-            out += [g for g in _goods(y) if g not in out]
+            out += [g for g in _goods(y, packs) if g not in out]
         return tuple(out)
     t = str(x).strip().lower()
     t = GOOD_SYNONYMS.get(t, t)
@@ -131,14 +131,10 @@ def _goods(x) -> tuple:
         if t.rstrip("s") == k.rstrip("s"):
             return v
     try:
-        it = item_of(t)
+        it = item_of(t, packs)
     except Exception:                                                         # noqa: BLE001  (not a good)
         it = None
     return (it,) if it in ITEMS else ()
-
-
-def names(rule) -> tuple:
-    return _goods(rule.get("goods"))
 
 
 def _num(x, default=None):
@@ -300,7 +296,7 @@ def goods_of(w, name, x, depth=0) -> tuple:
     st = sets_of(w, name).get(str(x).strip().lower())
     if st is not None:
         return goods_of(w, name, st.get("goods") or [], depth + 1)
-    return _goods(x)
+    return _goods(x, w.packs)
 
 
 def people_of(w, name, x, depth=0) -> list | None:

@@ -120,7 +120,7 @@ def run(world_path, days=None, smokehouse=None, salter=None, glut=40.0, every=8,
         for t in ("boil salt", "brine pan"):
             w.apply("learn", w.at(who), person=who, tech=t, level="known", source="the fuel budget's salter")
     days = int(days or w.year_days())
-    water = "smoke fish" in __import__("cybertron2.engine.packs", fromlist=["techniques"]).techniques()
+    water = "smoke fish" in __import__("cybertron2.engine.packs", fromlist=["techniques"]).techniques(w.packs)
     catch = "fish" if water else "meat"
 
     burned = {"hearths": 0.0, "smokehouse": 0.0, "salt pan": 0.0}

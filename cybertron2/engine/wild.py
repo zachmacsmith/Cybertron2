@@ -1062,7 +1062,7 @@ def _set_night(w, m, st) -> dict:
         room = (per * line if placed else int(sp.get("holds", 1))) - held   # a snare holds one beast, a wicker trap several
         meet = float(TECHNIQUES[tech].get("set", {}).get("meet", HUNT["set_meet"]))
         tries = _poisson(rng, meet * total * effort, max(0, room)) if total > 0 else 0   # (brief 4 §2.10:
-        skill = float(((w.s["know"].get(c.get("by")) or {}).get(tech) or {}).get("skill", KN.curve(tech)[0]))   # the run shows)
+        skill = float(((w.s["know"].get(c.get("by")) or {}).get(tech) or {}).get("skill", KN.curve(tech, w.packs)[0]))   # the run shows)
         got = []
         cap = None
         passing = any(any(v[i] > 0 for i in areas) for k, v in run.items()) and reach > 0
