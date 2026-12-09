@@ -25,3 +25,4 @@ Milestone 6 merged the wild's slots into hooks; it did not build this. Death and
 - [[LA-6 Death and birth|Death and birth (LA-6)]]
 - [[LA-10 Plots changing hands|Plots changing hands (LA-10)]]
 - [[LA-11 A building raised in play|A building raised in play (LA-11)]]
+- [[Core events answered by their owners a death, a birth, plots…|Core events answered by their owners: a death, a birth, plots…]]

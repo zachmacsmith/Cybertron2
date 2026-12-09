@@ -21,3 +21,4 @@ _new_building makes the building's store (the goods' owner), seeds its rooms (en
 ## Mentioned by
 - [[WA-18 Overnight milestone 6|Overnight milestone 6 (WA-18)]]
 - [[LA-13 Events several core owners answer|Events several core owners answer (LA-13)]]
+- [[Core events answered by their owners a death, a birth, plots…|Core events answered by their owners: a death, a birth, plots…]]

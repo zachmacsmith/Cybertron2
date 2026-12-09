@@ -24,6 +24,7 @@ updated: "2026-12-08"
 
 
 ## Mentioned by
+- [[LA-15 The woods' signs|The woods' signs (LA-15)]]
 - [[The world rules features, shared mechanisms, write ownership, and…|The world rules: features, shared mechanisms, write ownership, and…]]
 - [[How the engine is built|How the engine is built]]
 - [[The world rules|The world rules]]

@@ -32,7 +32,7 @@
 - [[L-203 When W-111's gate-at-run|When W-111's gate-at-run (L-203)]]: closed by agent
 - [[L-3 (Closed 2 Nov|(Closed 2 Nov (L-3)]]: closed by agent
 
-## Active threads (35)
+## Active threads (34)
 
 **37.2**
 - [[W-29 Writing up the 10 Nov wild-region live run|Writing up the 10 Nov wild-region live run (W-29)]]  
@@ -84,9 +84,7 @@
 - [[WA-11 Building wave 1 of the overhaul's build plan|Building wave 1 of the overhaul's build plan (WA-11)]]  
   next: Zach's overnight order (9 Dec; DA-19, DA-20, DA-21; docs/review/41_architecture/overnight_9dec.md): 1)…
 - [[WA-12 Overnight run of 9 to 10 Dec on the restructure|Overnight run of 9 to 10 Dec on the restructure (WA-12)]]  
-  next: milestone 8 (WA-20): the woods made uninstallable (LA-14), then the core events design (LA-13); milestones 6…
-- [[WA-20 Overnight milestone 8|Overnight milestone 8 (WA-20)]]  
-  next: LA-14 resumed (QA-69): the woods' rows joined at their old places (a place anchor on the rows slot), the…
+  next: DA-22: move feature owners into their features with their behaviour, move-only: herds into a herding folder…
 
 **bench**
 - [[W-201 Monocultural benchmark worlds|Monocultural benchmark worlds (W-201)]]  
@@ -154,7 +152,8 @@
 ## Queued and paused (36)
 [[W-12 Forays trips out into the land and back, with what is found and told|W-12]] Forays: trips out into the land and back, with what is found and told, [[W-58 The runs world with a model to each household|W-58]] The runs world with a model to each household, [[W-67 Extending the wildlife economy|W-67]] Extending the wildlife economy, [[W-68 Writing 37.2's decisions into the spec (about 52 missing)|W-68]] Writing 37.2's decisions into the spec (about 52 missing), [[W-70 Verbs and livelihood archetypes, before the engine rework|W-70]] Verbs and livelihood archetypes, before the engine rework, [[W-76 The timber economy|W-76]] The timber economy, [[W-86 Households generalised into institutions and laws|W-86]] Households generalised into institutions and laws, [[W-87 Health, fatigue and illness|W-87]] Health, fatigue and illness, [[W-88 The coast and the sea|W-88]] The coast and the sea, [[W-89 Trade between villages markets, carriage, what flows where|W-89]] Trade between villages: markets, carriage, what flows where, [[W-90 Textiles and clothing|W-90]] Textiles and clothing, [[W-91 Pottery and clay crocks, ovens, daub, bricks|W-91]] Pottery and clay: crocks, ovens, daub, bricks, [[W-92 Boats, barrels and the cooper|W-92]] Boats, barrels and the cooper, [[W-93 Demography and growth|W-93]] Demography and growth, [[W-94 Timed actions|W-94]] Timed actions, [[W-95 Stone and quarrying|W-95]] Stone and quarrying, [[W-96 Space unified everywhere|W-96]] Space unified everywhere, [[W-106 Stage 5 of the wave, works|W-106]] Stage 5 of the wave, works, [[W-107 Stage 5b of the wave, the gaps closed|W-107]] Stage 5b of the wave, the gaps closed, [[W-209 Two arms on a cut-down Fallowmere|W-209]] Two arms on a cut-down Fallowmere, [[W-210 Design the first bicultural world|W-210]] Design the first bicultural world, [[W-211 Marchwater's first runs|W-211]] Marchwater's first runs, [[W-212 Narrowdale, the second bicultural world|W-212]] Narrowdale, the second bicultural world, [[W-213 Narrowdale's first arm|W-213]] Narrowdale's first arm, [[W-214 Narrowdale's swapped arm|W-214]] Narrowdale's swapped arm, [[W-215 The craft comparison's third arm|W-215]] The craft comparison's third arm, [[WA-4 The society layer and what the engine may know about a society|WA-4]] The society layer and what the engine may know about a society, [[WA-5 Levels of abstraction|WA-5]] Levels of abstraction, [[WA-6 Checks and CI for the overhaul|WA-6]] Checks and CI for the overhaul, [[WB-4 Direct-proof checks from neon's invariant proposal|WB-4]] Direct-proof checks from neon's invariant proposal, [[WV-4 The land generator redesigned, scoped|WV-4]] The land generator redesigned, scoped, [[WV-5 An audit for over-fitting|WV-5]] An audit for over-fitting, [[WV-9 A sweep of about 100 generated worlds, looked over for gaps|WV-9]] A sweep of about 100 generated worlds, looked over for gaps, [[WV-10 Design (no build)|WV-10]] Design (no build), [[WV-11 The ensemble tool|WV-11]] The ensemble tool, [[WV-12 Design (no build)|WV-12]] Design (no build)
 
-## Decided this week (41)
+## Decided this week (42)
+- [[DA-22 engineowners keeps only the owners of records the kernel holds for…|engine/owners/ keeps only the owners of records the kernel holds for… (DA-22)]]
 - [[DA-21 While the overhaul works on encapsulation, design work on goods with…|While the overhaul works on encapsulation, design work on goods with… (DA-21)]]
 - [[DA-20 Every record has one owner with named operations that mean something…|Every record has one owner with named operations that mean something… (DA-20)]]
 - [[DA-19 On the overhaul branch, a commit that only moves code leaves the…|On the overhaul branch, a commit that only moves code leaves the… (DA-19)]]
@@ -169,7 +168,6 @@
 - [[DA-14 The body and a person's needs are part of the architecture overhaul…|The body and a person's needs are part of the architecture overhaul… (DA-14)]]
 - [[DV-14 After work, a last stage, minds, writes what each person knows of the…|After work, a last stage, minds, writes what each person knows of the… (DV-14)]]
 - [[DA-13 The engine's rework is no longer postponed|The engine's rework is no longer postponed (DA-13)]]
-- [[DV-13 The society is made in two stages|The society is made in two stages (DV-13)]]
 
 ## The world, by area
 - **agents**: [[agents - actions|actions]], [[agents - aims|aims]], [[agents - models|models]], [[agents - modifiers|modifiers]], [[agents - standing_orders|standing_orders]], [[agents - work|work]]

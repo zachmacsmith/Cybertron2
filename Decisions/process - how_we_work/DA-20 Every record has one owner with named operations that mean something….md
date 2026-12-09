@@ -24,4 +24,5 @@ conversation (9 Dec: "One owner per record, with named operations. Writes from o
 ## Mentioned by
 - [[QR-6 Whether the overhaul builds record ownership|Whether the overhaul builds record ownership (QR-6)]]
 - [[WA-11 Building wave 1 of the overhaul's build plan|Building wave 1 of the overhaul's build plan (WA-11)]]
+- [[Core events answered by their owners a death, a birth, plots…|Core events answered by their owners: a death, a birth, plots…]]
 - [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
