@@ -5,6 +5,7 @@ for making, one for building.
 Each handler: (here, mind, a) -> result line. Refusals name what is short and cost nothing.
 """
 from __future__ import annotations
+from cybertron2.engine.owners import buildings as BD
 from cybertron2.engine.owners import goods as GO
 from cybertron2.engine.owners import dead as DE
 from cybertron2.engine.owners import herds as HO
@@ -1164,7 +1165,7 @@ def _make(here, mind, a, party):
                 full += _full_note(here, out, item, q)
                 here.apply("create", dst=out, item=item, qty=q, why=tech)
             if b is not None and any(FITTINGS.get(f, {}).get("spring") for f in fits):   # the pan's rim, for its signs (5 §4b.5)
-                here.apply("set", ref=("building", site[1]), field="boiled", value=here.day)
+                here.do(BD.boiled, site[1])
             worn = (" (" + WE.worn_words(here.p, b, fits, here.day, here.year_days()) + ")") if worn_fac < 1.0 else ""
             if fac < worn_fac:
                 worn += " (the mill's gap is open: the water runs past, and the wheel turns slow)"
@@ -1311,8 +1312,7 @@ def _new_building(here, mind, a, party, pid, what, owner):
            "unfinished": {"blueprint": what, "units_left": cost["units"]}}
     bid = here.apply("raise", node=here.node, parcel=pid, rec=rec)
     if a.get("describe"):                                                     # the description, written with the build (D2-169)
-        here.apply("set", ref=("building", bid), field="description",
-                   value={"text": BL.cap_text(a["describe"], "description"), "by": here.name, "day": here.day})
+        here.do(BD.described, bid, BL.cap_text(a["describe"], "description"), here.name)
     here.apply("claim", thing=("building", bid), claimant=owner, rights="all", grounds="built")
     tw = TIERS[how]["words"]
     here.event("build", f"{here.name} began building a {what} in {structure}" + (f", {tw}" if tw and how != "grand" else
@@ -1347,8 +1347,7 @@ def _monument(here, mind, a, party, pid, what):
                                                                  "unfinished": {"blueprint": what, "units_left": units * float(t["work"])},
                                                                  **(site["rec"] if site else {})})
     if a.get("describe"):
-        here.apply("set", ref=("building", bid), field="description",
-                   value={"text": BL.cap_text(a["describe"], "description"), "by": here.name, "day": here.day})
+        here.do(BD.described, bid, BL.cap_text(a["describe"], "description"), here.name)
     here.apply("claim", thing=("building", bid), claimant=party or here.name, rights="all", grounds="built")
     here.event("build", f"{here.name} began raising {d['label']} on {par['name']}", actor=here.name, about=[f"building:{bid}"],
                salience=0.5, tags=["building"])
@@ -1397,8 +1396,8 @@ def _add_room(here, mind, a, party, bid, what):
     cost = BL.room_cost(what, b["structure"], added=True, storey=storey, how=how)
     AC.consume(here, cost["materials"], TRY[lvl]["inputs"], b["stock"] if here.may_take(b["stock"]) else
              (here.party_container(party) if party else None))
-    here.apply("set", ref=("building", bid), field="works", value={"kind": "room", "room": what, "floor": floor, "storey": storey,
-                                                                     "units_left": cost["units"], "tech": what, "by": here.name})
+    here.do(BD.works, bid, {"kind": "room", "room": what, "floor": floor, "storey": storey, "units_left": cost["units"], "tech": what,
+                            "by": here.name})
     here.record("build", what, party)
     return _works_progress(here, mind, bid, started=True)
 
@@ -1431,8 +1430,7 @@ def _upgrade(here, mind, a, party):
         tech = b.get("monument") or (b["rooms"][0]["kind"] if b.get("rooms") else "small room")
         lvl = _lvl_for(mind, tech, b["structure"] if b["structure"] == "stone" else None)
         AC.consume(here, cost["materials"], TRY[lvl]["inputs"], b["stock"] if here.may_take(b["stock"]) else None)
-        here.apply("set", ref=("building", bid), field="works", value={"kind": "tier", "to": how, "units_left": cost["units"],
-                                                                         "tech": tech, "by": here.name})
+        here.do(BD.works, bid, {"kind": "tier", "to": how, "units_left": cost["units"], "tech": tech, "by": here.name})
         here.record("build", "upgrade", party)
         return _works_progress(here, mind, bid, started=True)
     for f in PKG.calls("upgrades"):                                           # a package's own upgrade: a weir's section in timber
@@ -1452,8 +1450,7 @@ def _upgrade(here, mind, a, party):
     big = next((r["kind"] for r in b["rooms"] if r["kind"] in ("hall", "medium room")), "small room")
     lvl = _mason(mind) if to == "stone" else AC.need_craft(mind, big)
     AC.consume(here, cost["materials"], TRY[lvl]["inputs"], b["stock"] if here.may_take(b["stock"]) else None)
-    here.apply("set", ref=("building", bid), field="works", value={"kind": "upgrade", "to": to, "units_left": cost["units"],
-                                                                     "tech": big, "by": here.name})
+    here.do(BD.works, bid, {"kind": "upgrade", "to": to, "units_left": cost["units"], "tech": big, "by": here.name})
     here.record("build", "upgrade", party)
     return _works_progress(here, mind, bid, started=True)
 
@@ -1495,21 +1492,19 @@ def _works_progress(here, mind, bid, started=False):
     wk["units_left"] = round(max(0.0, float(wk["units_left"]) - done), 2)
     words = _works_words(wk)
     if wk["units_left"] > 1e-9:
-        here.apply("set", ref=("building", bid), field="works", value=wk)
+        here.do(BD.works, bid, wk)
         here.event("build", f"{here.name} was working on {words} at {b['name']}", actor=here.name, about=[f"building:{bid}"],
                    salience=0.25, tags=["building"])
         return ("You began " if started else "You worked on ") + f"{words} at {b['name']}: about {show(wk['units_left'])} units of work left."
-    here.apply("set", ref=("building", bid), field="works", value=None)
+    here.do(BD.works, bid, None)
     if wk["kind"] == "room":
-        rooms = BL.rooms(b) + [{"kind": wk["room"], "floor": int(wk["floor"]), "storey": int(wk.get("storey", 1))}]
-        here.apply("set", ref=("building", bid), field="rooms", value=rooms)
-        here.apply("set", ref=("building", bid), field="size", value=sum(int(r["floor"]) for r in rooms))
+        here.do(BD.rooms_now, bid, BL.rooms(b) + [{"kind": wk["room"], "floor": int(wk["floor"]), "storey": int(wk.get("storey", 1))}])
         out = f"You finished {words} at {b['name']}: it has {BL.floor(here.buildings()[bid])} spaces of floor now."
     elif wk["kind"] == "upgrade":
-        here.apply("set", ref=("building", bid), field="structure", value=wk["to"])
+        here.do(BD.rebuilt_in, bid, wk["to"])
         out = f"You finished rebuilding {b['name']} in {wk['to']}: its rooms, fittings, stores and writing are as they were."
     else:
-        here.apply("set", ref=("building", bid), field="tier", value=wk["to"])
+        here.do(BD.finer, bid, wk["to"])
         out = f"You finished the work on {b['name']}: it is {TIERS[wk['to']]['words']} now."
     here.event("build", f"{here.name} finished {words} at {b['name']}", actor=here.name, about=[f"building:{bid}"], salience=0.5,
                tags=["building"])
@@ -1578,7 +1573,7 @@ def _fitting(here, mind, a, party, what):
         KN.tried(here, mind, what, False)
         return f"Your try at {f['label']} went wrong; the materials are spoilt."
     under[what] = {"n": n, "units_left": float(f["units"]) * n}                  # its work charged over days, as a building's
-    here.apply("set", ref=("building", bid), field="fitting_work", value=under)
+    here.do(BD.fitting_work, bid, under)
     here.record("build", what, party)
     return _fitting_work(here, mind, bid, what, lvl, started=True)
 
@@ -1596,19 +1591,17 @@ def _fitting_work(here, mind, bid, what, lvl, started=False):
     words = f"{str(n) + ' ' if f.get('per') else ''}{f['label']}"
     if u["units_left"] > 1e-9:
         under[what] = u
-        here.apply("set", ref=("building", bid), field="fitting_work", value=under)
+        here.do(BD.fitting_work, bid, under)
         here.event("build", f"{here.name} was working on {words} in {b['name']}", actor=here.name, about=[f"building:{bid}"],
                    salience=0.2, tags=["building"])
         return ("You began " if started else "You worked on ") + f"{words} in {b['name']}: about {show(u['units_left'])} units of work left."
     under.pop(what)
-    here.apply("set", ref=("building", bid), field="fitting_work", value=under or None)
+    here.do(BD.fitting_work, bid, under or None)
     fit = dict(b["fittings"])
     fit[what] = int(fit.get(what, 0)) + n
-    here.apply("set", ref=("building", bid), field="fittings", value=fit)
+    here.do(BD.fittings, bid, fit)
     if f.get("room"):                                                          # a vault: a stone room of its own (02zh §4)
-        rooms = BL.rooms(b) + [{"kind": what, "floor": int(f["room"]), "storey": 1} for _ in range(n)]
-        here.apply("set", ref=("building", bid), field="rooms", value=rooms)
-        here.apply("set", ref=("building", bid), field="size", value=sum(int(r["floor"]) for r in rooms))
+        here.do(BD.rooms_now, bid, BL.rooms(b) + [{"kind": what, "floor": int(f["room"]), "storey": 1} for _ in range(n)])
     here.event("build", f"{here.name} put {words} into {b['name']}", actor=here.name, about=[f"building:{bid}"], salience=0.3, tags=["building"])
     return f"You put {words} into {b['name']}."
 
@@ -1625,12 +1618,7 @@ def _build_work(here, mind, bid, lvl, started=False):
                    tags=["building"])
     if u["units_left"] <= 1e-9:
         bp = BLUEPRINTS.get(u["blueprint"]) or MONUMENTS.get(u["blueprint"]) or {}
-        here.apply("set", ref=("building", bid), field="unfinished", value=None)
-        here.apply("set", ref=("building", bid), field="built_day", value=here.day)
-        if bp.get("fittings"):                                                 # a blueprint that comes fitted (a camp: D2-68)
-            here.apply("set", ref=("building", bid), field="fittings", value=dict(bp["fittings"]))
-        if bp.get("lasts"):
-            here.apply("set", ref=("building", bid), field="lasts_until", value=here.day + int(bp["lasts"]))
+        here.do(BD.finished, bid, bp.get("fittings"), bp.get("lasts"))     # fitted as a blueprint comes (a camp: D2-68)
         here.event("build", f"{here.name} finished {b['name']}", actor=here.name, about=[f"building:{bid}"], salience=0.6, tags=["building", "shelter"])
         if bp.get("fittings"):
             return f"You made {b['name']}: shelter for {bp['size']} with a fire, for about {bp['lasts']} nights."
@@ -1639,7 +1627,7 @@ def _build_work(here, mind, bid, lvl, started=False):
                     "\"text\"}).")
         return (f"You finished {b['name']}: {BL.floor(b)} spaces of floor, all free. It has no fittings yet: beds, a hearth and bins "
                 "make it a house.")
-    here.apply("set", ref=("building", bid), field="unfinished", value=u)
+    here.do(BD.unfinished, bid, u)
     return ("You began " if started else "You worked on ") + f"{b['name']}: about {show(u['units_left'])} units of work left."
 
 
@@ -1715,10 +1703,9 @@ def _write(here, mind, a, party):
             raise Refused("say what to write (\"description\": text)")
         old = b.get("description") or {}
         AC.at_work(here, bid)
-        here.apply("set", ref=("building", bid), field="description",
-                   value={"text": text, "by": here.name, "day": here.day, "was": old.get("text")})
+        here.do(BD.described, bid, text, here.name, was=old.get("text"))
         if old and old.get("by") != here.name:
-            _changed(here, bid, b, f"the words describing {b['name']} have been changed")
+            here.do(BD.changed, bid, f"the words describing {b['name']} have been changed", here.name)
         here.event("write", f"{here.name} was painting new words on {b['name']}", actor=here.name, about=[f"building:{bid}"],
                    salience=0.6, tags=["building"], own=3.0)
         here.record("write", "description", party, site=bid)
@@ -1745,14 +1732,13 @@ def _write(here, mind, a, party):
         here.apply("wear", container=here.hands, item=tool, uses=float(LINES["carve_wear"]))
     old = next((x for x in lines if int(x["slot"]) == k), None)
     AC.at_work(here, bid)
-    lines = [x for x in lines if int(x["slot"]) != k] + [{"slot": k, "text": text, "by": here.name, "day": here.day, "how": how,
-                                                          "was": old["text"] if old else None, "was_by": old["by"] if old else None}]
-    here.apply("set", ref=("building", bid), field="lines", value=sorted(lines, key=lambda x: int(x["slot"])))
+    here.do(BD.line_written, bid, {"slot": k, "text": text, "by": here.name, "day": here.day, "how": how,
+                                   "was": old["text"] if old else None, "was_by": old["by"] if old else None})
     spot = BL.spot_words(b, k)
     verb = {"paint": "painting", "carve": "carving", "stone": "cutting"}[how]
     if old and old.get("by") != here.name:
-        _changed(here, bid, b, f"the line {spot} of {b['name']} has been " + ("painted over" if how == "paint" else "cut away")
-                 + " and new words put there")
+        here.do(BD.changed, bid, f"the line {spot} of {b['name']} has been " + ("painted over" if how == "paint" else "cut away")
+                + " and new words put there", here.name)
     here.event("write", f"{here.name} was {verb} words {spot} of {b['name']}", actor=here.name, about=[f"building:{bid}"],
                salience=0.6 if not old else 0.8, tags=["building"], own=3.0)
     here.record("write", how, party, site=bid)
@@ -1772,20 +1758,14 @@ def _erase(here, mind, a, party):
             raise Refused("scratching out a carved line needs a tool in your hands")
         here.apply("wear", container=here.hands, item=tool, uses=float(LINES["carve_wear"]))
     AC.at_work(here, bid)
-    here.apply("set", ref=("building", bid), field="lines", value=[x for x in b["lines"] if int(x["slot"]) != k])
+    here.do(BD.line_gone, bid, k)
     spot = BL.spot_words(b, k)
     if ln.get("by") != here.name:
-        _changed(here, bid, b, f"the line {spot} of {b['name']} has been scratched out")
+        here.do(BD.changed, bid, f"the line {spot} of {b['name']} has been scratched out", here.name)
     here.event("write", f"{here.name} was scratching out the words {spot} of {b['name']}", actor=here.name, about=[f"building:{bid}"],
                salience=0.9, tags=["building"], own=3.0)
     here.record("erase", ln.get("how"), party, site=bid, was=ln["text"], was_by=ln.get("by"))
     return f"You scratched out the line {spot} of {b['name']} (it said: “{ln['text']}”)."
-
-
-def _changed(here, bid, b, text):
-    """What its people will notice the next time they see it (building_lines.md §3)."""
-    ch = list(b.get("changes") or []) + [{"day": here.day, "text": text, "by": here.name}]
-    here.apply("set", ref=("building", bid), field="changes", value=ch[-20:])
 
 
 # ---------------------------------------------------------------------- goods
@@ -2489,7 +2469,7 @@ def _set(here, mind, a, party):
     to = str(a.get("to") or "").lower()
     if to not in ("open", "barred"):
         raise Refused('set {"thing": "door", "to": "open" or "barred"}')
-    here.apply("set", ref=("building", bid), field="door", value=to)
+    here.do(BD.door, bid, to)
     return f"{here.buildings()[bid]['name']}'s door is now {to}."
 
 
@@ -2689,17 +2669,13 @@ def _repair(here, bid, m) -> str:
         md = {"units_left": float(need["units"]), "day": here.day}
     md["units_left"] = round(max(0.0, float(md["units_left"]) - 2 * m), 2)
     if md["units_left"] > 1e-9:
-        here.apply("set", ref=("building", bid), field="mending", value=md)
+        here.do(BD.mending, bid, md)
         return f"You worked on mending {b['name']}: about {show(md['units_left'])} units of work left."
-    here.apply("set", ref=("building", bid), field="mending", value=None)
+    here.do(BD.mending, bid, None)
     if b.get("level") is not None:
-        lv = min(5, BL.level(b) + (3 if b.get("structure") == "camp" and BL.level(b) == 2 else 1))
-        here.apply("set", ref=("building", bid), field="level", value=lv)
-        here.apply("set", ref=("building", bid), field="level_since", value=here.day)
-        if BL.COND_OF_LEVEL[lv] != int(b["condition"]):
-            here.apply("set", ref=("building", bid), field="condition", value=BL.COND_OF_LEVEL[lv])
+        here.do(BD.at_level, bid, min(5, BL.level(b) + (3 if b.get("structure") == "camp" and BL.level(b) == 2 else 1)))
         return f"You mended {b['name']}: it is now {BL.level_word(here.buildings()[bid])}."
-    here.apply("set", ref=("building", bid), field="condition", value=b["condition"] + 1)
+    here.do(BD.repaired, bid)
     return f"You repaired {b['name']}: it is now {('ruined', 'damaged', 'sound')[b['condition']]}."
 
 
