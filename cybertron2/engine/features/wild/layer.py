@@ -24,7 +24,7 @@ import math
 import numpy as np
 
 from cybertron2.engine import packs as PK
-from cybertron2.engine.features.farming import farm as FM
+from cybertron2.engine.features.farming import api as FM
 from cybertron2.engine.features.wild import switches as SW
 from cybertron2.engine import gear as GE
 from cybertron2.engine import stores as SR

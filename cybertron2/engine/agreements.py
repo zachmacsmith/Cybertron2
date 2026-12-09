@@ -17,7 +17,7 @@ import re
 
 from cybertron2.engine.here import Refused, show
 from cybertron2.engine import acting as AC
-from cybertron2.engine.features.farming import farm as FM
+from cybertron2.engine.features.farming import api as FM
 from cybertron2.engine import knowledge as KN
 from cybertron2.engine.here import Here
 from cybertron2.engine.verbs import item_of

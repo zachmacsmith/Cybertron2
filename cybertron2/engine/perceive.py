@@ -20,7 +20,7 @@ from cybertron2.engine.owners import parcels as PA
 from cybertron2.engine import minds as MD
 from cybertron2.engine import knowledge as KN, signs as SG
 from cybertron2.engine.features.herding import api as HG
-from cybertron2.engine.features.farming import farm as FM
+from cybertron2.engine.features.farming import api as FM
 from cybertron2.engine.data import COVERS, FITTINGS, NOTICING, RESOURCES, TECHNIQUES
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.features.building import buildings as BL

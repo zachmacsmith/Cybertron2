@@ -16,7 +16,7 @@ from types import SimpleNamespace
 
 from cybertron2.engine.features.herding import api as HG
 
-from cybertron2.engine.features.farming import farm as FM
+from cybertron2.engine.features.farming import api as FM
 from cybertron2.engine.data import CROPS as CROPS_
 from cybertron2.engine.world import num_word
 from cybertron2.engine import packs as PK

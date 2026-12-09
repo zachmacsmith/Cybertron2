@@ -44,11 +44,12 @@ from cybertron2.engine.owners import body as BO
 from cybertron2.engine.features.building import state as BD
 from cybertron2.engine.owners import goods as GO
 from cybertron2.engine.features.herding import api as HG
-from cybertron2.engine.features.farming import state as HL
+from cybertron2.engine.features.farming import api as HL
+from cybertron2.engine.features.farming import api as FM
 from cybertron2.engine.owners import parcels as PA
 from cybertron2.engine.owners import people as PE
 from cybertron2.engine.owners import sets as SE
-from cybertron2.engine.data import FITTING_ALIAS, ITEMS, PHYSICS, RESOURCES, SEASONS, TOOLS, WEAPONS
+from cybertron2.engine.data import CROP_OF, FITTING_ALIAS, ITEMS, PHYSICS, RESOURCES, SEASONS, TOOLS, WEAPONS
 from cybertron2.engine import labour as LA
 from cybertron2.engine import packages as PKG
 from cybertron2.engine import packs as PK
@@ -859,7 +860,6 @@ def seed_places(w, spec) -> None:
                 par["ecosystem"] = p["ecosystem"]                                # (wild_layer.md §3.1, D2-199); only with its pack
             if p.get("fence"):                                                   # a fence round it (D2-130): {kind, level, gate}
                 fz = p["fence"]
-                from cybertron2.engine.features.farming import farm as FM
                 need = PA.fence_need(par, fz.get("kind", "wood"))["units"]
                 par["fence"] = {"kind": fz.get("kind", "wood"), "units": need, "level": int(fz.get("level", 2)), "built": True,
                                 "gate": fz.get("gate", "shut"), "mend": float(fz.get("mended", 0.25)) * need,   # kept this season
@@ -870,8 +870,7 @@ def seed_places(w, spec) -> None:
                 par["works"] = {"ground": p.get("ground"), "done": float(gw.get("done", par["size"])), "kept": 0.0, "pending": {},
                                 "units": float(gw.get("done", par["size"])) * tech_y}
             if st.get("crop") and farming:
-                from cybertron2.engine.features.farming import farm as FM
-                fam = FM.CROP_OF.get(str(st["crop"].get("kind", "grain")).lower(), "grain")
+                fam = CROP_OF.get(str(st["crop"].get("kind", "grain")).lower(), "grain")
                 par["crop"] = FM.normalise_crop(par, st["crop"], 0, FM.grow_days(w.year_days(), fam))
             PA.parcel(s, pid, par)
     for a, b in [(a, b) for a, p in s["parcels"].items() for b in p["adj"]]:
@@ -946,7 +945,6 @@ def seed_claims(w, spec) -> None:
 def seed_fields(w, spec) -> None:
     """A field's holdings, and its crops by holding."""
     s = w.s
-    from cybertron2.engine.features.farming import farm as FM
     for nd in spec["nodes"].values():                                      # a field's holdings, and its crops by holding (D2-163)
         for pid, p in (nd.get("parcels") or {}).items():
             if s["parcels"][pid]["cover"] == "field":

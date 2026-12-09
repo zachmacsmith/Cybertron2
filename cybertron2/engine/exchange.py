@@ -22,7 +22,7 @@ import zlib
 from pathlib import Path
 
 from cybertron2.engine import journal as JN, views as VW
-from cybertron2.engine.features.farming import farm as FM
+from cybertron2.engine.features.farming import api as FM
 from cybertron2.infra import publish as PUB
 
 FOLDER = "runs"
