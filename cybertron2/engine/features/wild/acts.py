@@ -2,7 +2,6 @@
 work.Work and leaves on it what came of it; the verb closes the act."""
 from __future__ import annotations
 
-from cybertron2.engine.features.wild import layer as WL
 from cybertron2.engine.features.wild import hunting as WHU
 from cybertron2.engine.features.wild import groups as WGR
 from cybertron2.engine.features.wild import carrion as WCA
@@ -11,6 +10,7 @@ from cybertron2.engine.features.wild import willow as WI
 from cybertron2.engine.features.wild import riverside as WRS
 from cybertron2.engine.features.wild import foraging as WFO
 from cybertron2.engine.features.wild import site_acts as WSA
+from cybertron2.engine.features.wild import pests as WPE
 
 
 def take(w) -> None:
@@ -45,7 +45,7 @@ def young(w) -> None:
 
 def pest(w) -> None:
     """Pest work: the pest named, else the worst (D2-204)."""
-    w.word, w.success = WL.pest(w.here, w.key, w.place_name, w.a), True
+    w.word, w.success = WPE.pest(w.here, w.key, w.place_name, w.a), True
 
 
 def forage(w) -> None:
@@ -66,7 +66,7 @@ def shut(w) -> None:
 
 def guard(w) -> None:
     """A guard on a field against a load (wave 3)."""
-    w.word, w.success = WL.guard(w.here, w.key, w.y, w.place_name), True
+    w.word, w.success = WPE.guard(w.here, w.key, w.y, w.place_name), True
 
 
 def watch(w) -> None:
