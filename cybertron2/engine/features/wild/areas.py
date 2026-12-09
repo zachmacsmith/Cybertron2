@@ -17,12 +17,11 @@ from __future__ import annotations
 
 import numpy as np
 
-from cybertron2.landgen import vocab as VOC
-from cybertron2.landgen import field as F
+from cybertron2.engine import land_grid as F
 
 RING_KM = 2.5
 BLOCK_KM = 8.0
-TEXTURE = VOC.TEXTURE
+TEXTURE = F.TEXTURE
 
 
 def build(L, nodes, km: float) -> dict:

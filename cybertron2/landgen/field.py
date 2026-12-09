@@ -13,7 +13,7 @@ import numpy as np
 
 from cybertron2.landgen import keyed
 
-N8 = [(-1, -1), (-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1), (1, 0), (1, 1)]      # the eight neighbours, as (drow, dcol)
+from cybertron2.engine.land_grid import N8, components  # noqa: E402,F401  the grid's format, below landgen and the wild (DA-24 item 6)
 D8 = np.array([np.hypot(a, b) for a, b in N8])                                     # their distances in cells
 
 
@@ -140,24 +140,3 @@ def travel(g: Grid, sources: np.ndarray, cost: np.ndarray, limit: float = np.inf
                     heapq.heappush(heap, (nt, j))
     out[out > limit] = np.inf
     return out.reshape(g.shape)
-
-
-def components(mask: np.ndarray) -> tuple[np.ndarray, int]:
-    """Label the eight-connected pieces of a mask: (labels, 0 outside; count)."""
-    lab = np.zeros(mask.shape, dtype=np.int32)
-    ny, nx = mask.shape
-    n = 0
-    for r0, c0 in zip(*np.nonzero(mask)):
-        if lab[r0, c0]:
-            continue
-        n += 1
-        lab[r0, c0] = n
-        st = [(r0, c0)]
-        while st:
-            r, c = st.pop()
-            for dr, dc in N8:
-                rr, cc = r + dr, c + dc
-                if 0 <= rr < ny and 0 <= cc < nx and mask[rr, cc] and not lab[rr, cc]:
-                    lab[rr, cc] = n
-                    st.append((rr, cc))
-    return lab, n
