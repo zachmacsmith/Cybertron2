@@ -94,7 +94,9 @@ READS = {  # per record kind: places that reach it from outside its owner
 # building's monument (packages.keyed), where five slots each asked every package; the core's five read sites stay five.
 # slot kinds 38 -> 33 (9 Dec, QA-67): the work hook, six points (lead, check, meet, extra, notices, ready) with their arguments
 # declared, in place of six slots; the core's seven read sites stay seven.
-OTHER = {"largest import cycle": 39, "imports inside functions": 412, "wild imports into the engine": 146, "engine modules wild imports": 28, "wild slot kinds": 33,
+# slot kinds 33 -> 19, imports inside functions 412 -> 400 (9 Dec, QA-67): the day, signs, building and place hooks (17 slots
+# as declared points; tend a point of work) and the packages imported at the top of each engine module; read sites stay 44.
+OTHER = {"largest import cycle": 39, "imports inside functions": 400, "wild imports into the engine": 146, "engine modules wild imports": 28, "wild slot kinds": 19,
          "core reads of the packages": 44}
 
 
