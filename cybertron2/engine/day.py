@@ -31,7 +31,7 @@ from cybertron2.engine.world import Refused
 from cybertron2.engine import book as BK
 from cybertron2.engine import bots_livelihood as BLV
 from cybertron2.engine.features.farming import api as FM
-from cybertron2.engine import keeping as KP
+from cybertron2.engine import process as PS
 from cybertron2.engine import labour as LA
 from cybertron2.engine import layout as LY
 from cybertron2.engine import packages as PKG
@@ -440,8 +440,8 @@ def dawn(w) -> None:
                 place = w.at(who)
                 w.apply("die", place, person=who, cause=inc.get("cause", "old age"))
                 w.event(place, "death", f"{who} died in the night", target=who, salience=1.0, tags=["death"], dawn=True)
-        if inc["kind"] == "fire":                                           # a fire in the night (keeping.burn_building)
-            KP.burn_building(w, node, inc["building"], float(inc.get("food", 0.85)), float(inc.get("other", 0.5)),
+        if inc["kind"] == "fire":                                           # a fire in the night (process.burn_building)
+            PS.burn_building(w, node, inc["building"], float(inc.get("food", 0.85)), float(inc.get("other", 0.5)),
                              int(inc.get("damage", 1)), w.d)
     for x in [x for x in w.s.get("left", []) if x["day"] == w.d - 1]:
         b = w.s["buildings"][x["building"]]

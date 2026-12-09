@@ -11,7 +11,6 @@ from cybertron2.engine.features.building import api as BL
 from cybertron2.engine import minds as MD
 from cybertron2.engine.world import CONDITION, STAGES, Refused, show  # noqa: F401  (re-exported for the agent-facing modules)
 from cybertron2.engine import gear as GE
-from cybertron2.engine import keeping as KP
 from cybertron2.engine import labour as LA
 from cybertron2.engine import packs as PK
 from cybertron2.engine import tags as TG
@@ -571,7 +570,10 @@ class Here:
         return Mind(self._w, self.name)
 
     def near_spring(self, pid, kind="brine") -> bool:
-        return KP.near_spring(self._w, pid, kind)
+        """A spring of `kind` (a brine spring: an endless stock) on a parcel or one beside it (brief 5 §4b.2; D2-209)."""
+        ps = self._w.s["parcels"]
+        return any(x in ps and kind in (ps[x].get("res") or {}) and float(ps[x]["res"][kind].get("S", 0.0)) > 1e-9
+                   for x in [pid] + list(ps[pid].get("adj") or []))
 
 
     def thing(self, cid) -> dict:

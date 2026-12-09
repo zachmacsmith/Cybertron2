@@ -103,7 +103,7 @@ BUILDING = [
          text=lambda x: f"{x.makers_any({'tent', 'bedroll', 'pack', 'harness'})} cutting and stitching hides at {x.nm}"),
     dict(when=lambda x: x.mended, own=0.8, sense="sound", tags=["building"],
          text=lambda x: f"mallets knocking at {x.nm}'s walls"),
-    # the smokehouse (brief 5 §4a; keeping.py): its fire last night with a batch on the racks, or the racks hung and the fire dead.
+    # the smokehouse (brief 5 §4a; process.py): its fire last night with a batch on the racks, or the racks hung and the fire dead.
     # Nearby: the smoke through the thatch, the smell (carries). Conditional: fog holds the smoke down. A change: the fire gone out.
     dict(when=lambda x: x.smoking and x.weather != "fog", own=3.6, sense="sight", tags=["food", "fuel"],   # u8 §5, §6: 0.45 next door
          text=lambda x: f"smoke rising from {x.nm} this morning"),

@@ -17,7 +17,7 @@ Three arms on the same land and people, differing only in skill and capital (D2-
 
 The smokehouses stand apart, as brief 5 §4a builds them ("its own building, apart ... on another parcel than the houses"; whose:
 its builder's household): each household's on a scrub parcel off the houses' Street, so a fire in one takes that smokehouse and what
-hangs or lies in it, never a house and its store (a fire spreads only within its parcel, keeping.catch). Until 20 Nov the racks were
+hangs or lies in it, never a house and its store (a fire spreads only within its parcel, process.catch). Until 20 Nov the racks were
 a fitting in each house on the Street, and the bot runs lost 253 to 283 food a run in the high arm to fires that spread house to
 house (02zzw_water_fixes.md).
 
