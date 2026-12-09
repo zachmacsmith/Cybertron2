@@ -8,7 +8,8 @@ import pytest
 
 from cybertron2.engine import day as DY
 
-from cybertron2.engine import book as BK, evening as EVN, roads as RD, stores as SR, things as TH, verbs as V
+from cybertron2.engine import book as BK, evening as EVN, roads as RD, things as TH, verbs as V
+from cybertron2.engine.features.stores import api as SR
 from cybertron2.engine.features.life import api as LF
 from cybertron2.engine.data import EDIBLE, ITEMS
 from cybertron2.engine.here import Here, Mind

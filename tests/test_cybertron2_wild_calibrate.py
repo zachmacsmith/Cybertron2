@@ -175,7 +175,7 @@ def test_mending_raises_a_level(generated):  # noqa: F811
 # ---------------------------------------------------------------------------------------------------------------- stage C
 def test_bins_cut_store_losses_by_about_a_third():
     # u5 §2, §5 (W-99): what the bins keep off is their exposure now (rats 0.5, mice 0.4 against loose 1.0), not a stop
-    from cybertron2.engine import stores as SR
+    from cybertron2.engine.features.stores import api as SR
     assert SR.exposure("bins", "rats") == 0.5 and SR.exposure("bins", "mice") == 0.4 and "bins" not in WK.STORE_STOPS
 
 
