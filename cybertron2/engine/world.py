@@ -832,6 +832,9 @@ def seed_places(w, spec) -> None:
             given = {}                                                     # a package's stocks seeded from the state (`place.stocks`):
             for f in PKG.hook("place.stocks"):                               # the woods' trees, young growth, dead wood (D2-156)
                 given.update(f(p["cover"], int(p.get("size", 1)), st, 4 * w.season_len))
+            for k, v in st.items():                                        # a stock no package took: its package is not installed
+                if isinstance(v, dict) and k not in RESOURCES and k not in ("crop", "works"):
+                    raise ValueError(f"parcel {pid}: no stock {k!r} (its package is not installed: packages.INSTALLED)")
             res = {k: {"S": float(v["S"]) * _unit(k), "K": float(v["K"]) * _unit(k), "r": float(v.get("r", 0.3)),
                        **{x: v[x] for x in ("run_K", "run_r", "run_seasons", "renewal", "response") if x in v}} if k != "seam" else
                    {"S": float(v.get("S", v.get("left", 0))), "K": float(v.get("K", v.get("S", v.get("left", 0)))), "r": 0.0}
