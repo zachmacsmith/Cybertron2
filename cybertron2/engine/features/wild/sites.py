@@ -5,7 +5,7 @@ from __future__ import annotations
 from cybertron2.engine.owners import parcels as PA
 from cybertron2.engine.features.farming import api as FM
 from cybertron2.engine.features.wild import switches as SW
-from cybertron2.engine import waters as WA
+from cybertron2.engine.features.waters import api as WA
 from cybertron2.engine.features.wild.kinds import REGIMES
 from cybertron2.engine.features.wild.kinds import SITES
 from cybertron2.engine.features.wild import conditions as WCN

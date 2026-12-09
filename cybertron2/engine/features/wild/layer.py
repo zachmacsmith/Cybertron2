@@ -19,7 +19,7 @@ import math
 
 from cybertron2.engine import packs as PK
 from cybertron2.engine.features.wild import switches as SW
-from cybertron2.engine import waters as WA
+from cybertron2.engine.features.waters import api as WA
 from cybertron2.engine.features.wild import ecology as WEC
 from cybertron2.engine.features.wild import kinds as WK
 from cybertron2.engine.features.wild import methods as MT

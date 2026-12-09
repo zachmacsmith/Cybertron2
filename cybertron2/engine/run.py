@@ -21,7 +21,7 @@ from cybertron2.engine.world import World, load_spec
 from cybertron2.engine import bots_livelihood as BLV
 from cybertron2.engine import exchange as EX
 from cybertron2.engine import views as VW
-from cybertron2.engine import waters as WA
+from cybertron2.engine.features.waters import api as WA
 
 
 def _runner(J, cost, conv, d) -> dict:

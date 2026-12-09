@@ -53,7 +53,7 @@ from cybertron2.engine.data import ITEMS, PHYSICS, RESOURCES, SEASONS, TOOLS, WE
 from cybertron2.engine import labour as LA
 from cybertron2.engine import packages as PKG
 from cybertron2.engine import packs as PK
-from cybertron2.engine import waters as WA
+from cybertron2.engine.features.waters import api as WA
 from cybertron2.engine.schema import WORLD_SCHEMA
 from cybertron2.engine.features.life import api as LF
 

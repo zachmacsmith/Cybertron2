@@ -19,7 +19,7 @@ from cybertron2.capacity.food import EDIBLE
 from cybertron2.engine import night as NI
 from cybertron2.engine import outcomes as OC
 from cybertron2.engine import renewal as RN
-from cybertron2.engine import waters as WA
+from cybertron2.engine.features.waters import api as WA
 from cybertron2.engine import yields as YD
 from cybertron2.engine.data import CLEARING
 

@@ -68,6 +68,11 @@ def body_of(w, pid) -> str | None:
     return None
 
 
+def body(w, bid) -> dict:
+    """A body's record (kind, parcels, areas, its shared stocks), or {} if the world holds no such body."""
+    return (w.s.get("waters") or {}).get(bid) or {}
+
+
 def lead(w, pid, key) -> bool:
     """True if this parcel stands for its stock `key` where stocks are summed or scaled over parcels: always, unless the stock is a
     body's and another parcel on it comes first."""

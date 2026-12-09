@@ -17,7 +17,7 @@ into the fen, the pinch where the edge meets a run, and the fen's and the thaw's
 from __future__ import annotations
 from cybertron2.engine.owners import parcels as PA
 from cybertron2.engine import packs as PK
-from cybertron2.engine import waters as WA
+from cybertron2.engine.features.waters import api as WA
 from cybertron2.engine.features.wild import riverside as WRS
 from cybertron2.engine.features.wild import mills as WMI
 from cybertron2.engine.features.wild import conditions as WCN
@@ -45,7 +45,7 @@ def _body(w, pid):
     if bid is None:
         return None, {}
     land = ((w.spec or {}).get("wild") or {}).get("land") or {}
-    return bid, ((land.get("waters") or {}).get(bid) or (w.s.get("waters") or {}).get(bid) or {})
+    return bid, ((land.get("waters") or {}).get(bid) or WA.body(w, bid))
 
 
 def _big_stretch(w, node) -> bool:
