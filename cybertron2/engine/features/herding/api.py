@@ -14,13 +14,15 @@ from cybertron2.engine.features.herding.state import (  # noqa: F401  the interf
     ROLE_OF, ROLE_WORD, ROLES,
     apart, ate, calve, driven, gestate, head, herd_words, hunger, lactate, lose, merge, milk, move, p_new_herd, p_split_herd,
     part, recount, seed, settle, sicken, strayed, tend, unled, watch,
+    at, by_tag, counted_at, exists, find, grazing_at, held_by, held_on, home_at, name_of, names_at, on_parcel, pack_with, parcel_of,
+    tag_of,
 )
 
 HERDS = ("night", "split", "follow", "accompany", "arrive_with", "drive_stretch", "on_stretch", "lead_ox", "led_by", "pack_ox_for",
-         "pack_oxen", "feed_pack")     # herding's behaviour, in herds.py
+         "pack_oxen", "feed_pack", "remember", "leading")     # herding's behaviour, in herds.py
 SIGNS = ("herd_signs", "driven_signs")   # herding's signs, in signs.py (the rows and their contexts)
 ROAD = ("road_finds", "road_splits", "searching_for", "herd_chance", "whose_herd", "register_fuse")   # herds met on the road and their calls, in road.py
-HUSBANDRY = ("KINDS", "act", "drive", "feed", "own_or_free", "herd_capacity")   # the acts on a herd and the herds' feeding, in husbandry.py
+HUSBANDRY = ("KINDS", "act", "drive", "feed", "own_or_free", "herd_capacity", "not_ready", "unready")   # the acts on a herd and the herds' feeding, in husbandry.py
 
 
 def __getattr__(name):

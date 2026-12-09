@@ -14,7 +14,6 @@ The acts (sow, hoe, plough, weed, manure, reap, herd, milk, slaughter, drive) se
 engine's.
 """
 from __future__ import annotations
-from cybertron2.engine.owners import goods as GO
 from cybertron2.engine.features.herding import api as HG
 from cybertron2.engine.owners import parcels as PA
 from cybertron2.engine.features.farming.state import (  # noqa: F401  the holdings' queries and operations
@@ -23,13 +22,11 @@ from cybertron2.engine.features.farming.state import (  # noqa: F401  the holdin
 import math
 
 from cybertron2.engine import knowledge as KN
-from cybertron2.engine.data import CROP_OF, CROPS, FENCES, FITTINGS, ITEMS, SEED_CROP, TECHNIQUES, TURF
+from cybertron2.engine.data import CROP_OF, CROPS, FENCES, ITEMS, SEED_CROP, TECHNIQUES, TURF
 from cybertron2.engine.here import Refused, show
-from cybertron2.engine.world import and_list
-from cybertron2.engine import tags as TG
 from cybertron2.engine.outcomes import Bern
 
-from cybertron2.engine.features.herding.api import ROLE_OF, ROLE_WORD, ROLES, head, herd_words  # the herds' queries farm reads
+from cybertron2.engine.features.herding.api import ROLE_WORD, head  # the herds' queries farm reads
 
 
 # ---------------------------------------------------------------------- crops: shared arithmetic
@@ -996,18 +993,7 @@ def ready(here, tech, key, a=None) -> str:
         except Refused as e:
             return str(e)
     if y in ("herd", "milk", "slaughter"):
-        hs = [h for h in here.herds().values() if h["parcel"] == key and head(h) > 0]
-        if not hs:
-            return f"there are no beasts on {p['name']}"
-        if y == "milk":
-            n = sum(int(round(h.get("in_milk", 0.0))) - (h["milked"]["n"] if h["milked"]["day"] == here.day else 0) for h in hs)
-            if n <= 0:
-                by = sorted({x for h in hs if h["milked"]["day"] == here.day for x in h["milked"].get("by") or []})
-                return "no cow there is in milk" if not any(h.get("in_milk", 0) >= 0.5 for h in hs) else \
-                    "the cows in milk are milked today" + (f": {and_list(by)} milked them" if by else "")
-        if y == "herd" and all(h.get("watched") == here.day and head(h) <= HG.herd_capacity(here.p, h, here.day) for h in hs):
-            by = sorted({x for h in hs if (h.get("herders") or {}).get("day") == here.day for x in (h["herders"].get("by") or [])})
-            return "the beasts there are watched today" + (f": {and_list(by)} {'is' if len(by) == 1 else 'are'} watching them" if by else "")
+        return HG.not_ready(here, y, key, p)
     return ""
 
 

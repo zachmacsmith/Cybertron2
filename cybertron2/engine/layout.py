@@ -17,6 +17,7 @@ from cybertron2.engine.data import COVERS, LAYOUT, ROADS
 from cybertron2.engine.world import and_list, num_word
 from cybertron2.engine import environment as EV
 from cybertron2.engine.features.farming import farm as FM
+from cybertron2.engine.features.herding import api as HG
 from cybertron2.engine.data import MONUMENTS
 
 SIDES = ("centre", "north", "east", "south", "west")
@@ -321,9 +322,8 @@ def overview(w, node, viewer=None) -> list:
     people = [n for n in w.present(node) if w.s["people"][n]["stage"] != "child" and n != viewer]
     if people:
         cands.append((0.9, f"{_count(len(people), 'person')} about the place" if len(people) > 1 else "one person about the place"))
-    for hid, h in w.s["herds"].items():
-        if h["node"] == node and h.get("parcel") and int(h.get("count", 0)) > 0:
-            cands.append((1.2 + 0.05 * int(h["count"]), f"{_count(int(h['count']), h.get('kind', 'cattle'))} on {w.s['parcels'][h['parcel']]['name']}"))
+    for n, kind, pid in HG.grazing_at(w, node):
+        cands.append((1.2 + 0.05 * n, f"{_count(n, kind)} on {w.s['parcels'][pid]['name']}"))
     cands.sort(key=lambda x: -x[0])
     lines = list(dict.fromkeys(t for _, t in cands))
     lo, hi = LAYOUT["overview"]

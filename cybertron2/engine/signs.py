@@ -805,7 +805,7 @@ def context(here, pid, h=None, holder=_MAIN):
     x = SimpleNamespace(here=here, pid=pid, p=p, c=c, h=h, nm=p["name"], day=here.day, season=cal["season"], cold=here.cold(),
                         weather=here.weather(), snow=here.snow_lying())
     x.worked = {s.split(":", 1)[1] for e in here.events() if e.get("kind") == "work" for s in e.get("about") or [] if s.startswith("parcel:")}
-    x.herds_on = lambda q: [k for k, g in here.herds().items() if g["parcel"] == q and HG.head(g) > 0]
+    x.herds_on = lambda q: here.herds_on(q, living=True)
     x.axes = {s.split(":", 1)[1] for e in here.events() if e.get("kind") == "work" and "fell" in str(e.get("tech") or e.get("text", ""))
               for s in e.get("about") or [] if s.startswith("parcel:")}
     x.charcoal = {s.split(":", 1)[1] for e in here.events() if e.get("kind") == "make" and e.get("tech") == "charcoal"
@@ -856,8 +856,7 @@ def context(here, pid, h=None, holder=_MAIN):
         tr = c.get("trampled") or {}
         x.trampled_days = here.day - int(tr["day"]) if tr.get("day") is not None else None
         x.trampled_qty = float(tr.get("qty", 0.0))
-        hh = here.herds().get(tr.get("by")) or {}
-        x.trampled_from = here.parcels().get(hh.get("home"), {}).get("name", "the pastures")
+        x.trampled_from = here.parcels().get(here.herd_home(tr.get("by")), {}).get("name", "the pastures")
     else:
         x.trampled_days, x.trampled_qty, x.trampled_from = None, 0.0, ""
         x.growing = x.ripe = x.rotting = x.failed = x.weeds = x.frost_first = False
@@ -965,7 +964,7 @@ def person_context(here, who):
     p = w.s["people"][who]
     x.babies = bool(LF.infants_of(w, who)) and p.get("sex") == "f"
     led = HG.led_by(w, who)
-    x.led = w.s["herds"][led[0]]["name"] if led else None
+    x.led = HG.name_of(w, led[0]) if led else None
     x.arrived = p.get("arrived") == here.day
     x.weather = here.weather()
     d, L = LF.days_old(w, who), LF.lifespan(w)
@@ -1766,7 +1765,7 @@ def traveller_context(w, others, o, pos):
     return SimpleNamespace(n=len(others), cart=any(w.goods(w.hands(m)).get("handcart", 0) >= 1 for m in others),
                            armed=any(w.weapon(m) for m in others), toward=w.s["nodes"][o["to"]]["name"], weather=EV.weather(w, o["road"]),
                            terrain=st["terrain"] or "plain", snow=EV.snow_lying(w, o["road"]), laden=load >= 8 * len(others), season=w.calendar()["season"],
-                           ox=any(h.get("with") in others and h.get("pack") for h in w.s["herds"].values()),
+                           ox=HG.pack_with(w, others),
                            baby=any(w.s["people"][m]["stage"] == "infant" for m in others))
 
 

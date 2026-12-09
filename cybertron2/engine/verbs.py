@@ -297,7 +297,7 @@ def verb_here(here, verb) -> bool:
 
 def when_holds(here, when) -> bool:
     """Whether a world condition an act's `when` names holds here (roads, herds, children, an evening)."""
-    return not when or (when == "roads" and bool(here.roads())) or (when == "herds" and any(HG.head(h) > 0 for h in here.herds().values())) \
+    return not when or (when == "roads" and bool(here.roads())) or (when == "herds" and bool(here.herd_names(living=True))) \
         or (when == "children" and here.children_on())
 
 
@@ -2587,10 +2587,10 @@ def _guard(here, mind, a, party):
     when = str(a.get("when") or "night").strip().lower()
     if at and not here.building(at):
         hid = here.herd(at)
-        pid = _parcel_named(here, at) if hid is None else here.herds()[hid].get("parcel")
+        pid = _parcel_named(here, at) if hid is None else here.herd_parcel(hid)
         if pid is None:
             raise Refused(f"there is no building, place or herd called {at!r} here to watch over")
-        name = here.herds()[hid]["name"] if hid else here.parcels()[pid]["name"]
+        name = here.herd_names()[hid] if hid else here.parcels()[pid]["name"]
         if when == "day":
             w_ = here.today()["worked"].setdefault(here.name, [])
             if pid not in w_:

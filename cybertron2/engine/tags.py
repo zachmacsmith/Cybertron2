@@ -82,9 +82,5 @@ def render(w, person, text: str) -> str:
     return re.sub(r"\(([HT]\d{1,4})\)", lambda m: f"({m.group(1)}: {names[m.group(1)]})" if m.group(1) in names else m.group(0), text)
 
 
-def herd_by_tag(w, tag) -> str | None:
-    return next((hid for hid, h in w.s["herds"].items() if h.get("tag") == tag), None)
-
-
 def thing_by_tag(w, tag) -> str | None:
     return next((cid for cid, c in w.s["containers"].items() if c.get("tag") == tag), None)

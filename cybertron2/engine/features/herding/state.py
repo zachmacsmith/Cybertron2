@@ -28,6 +28,91 @@ def herd_words(h) -> str:
     return ", ".join(bits) + (f" ({milk} in milk)" if milk else "") if bits else "no beasts"
 
 
+# ---------------------------------------------------------------------- named queries: what the rest of the engine asks of herds (DA-24)
+# Answers, not records: outside herding nothing reads a herd's record; these give the ids, names and places it asks for, in the
+# world's order. `living` is a herd with a beast in it (head > 0).
+def at(w, node) -> dict:
+    """The herds at a place, {id: record}: for herding's own modules (and Here.herds, which they use)."""
+    return {hid: h for hid, h in w.s["herds"].items() if h["node"] == node}
+
+
+def names_at(w, node, living=False) -> dict:
+    """{id: name} of the herds at a place."""
+    return {hid: h["name"] for hid, h in w.s["herds"].items() if h["node"] == node and (not living or head(h) > 0)}
+
+
+def on_parcel(w, node, pid, living=False) -> list:
+    """The ids of the herds at a place on this parcel."""
+    return [hid for hid, h in w.s["herds"].items() if h["node"] == node and h["parcel"] == pid and (not living or head(h) > 0)]
+
+
+def exists(w, hid) -> bool:
+    return hid in w.s["herds"]
+
+
+def name_of(w, hid) -> str:
+    return w.s["herds"][hid]["name"]
+
+
+def parcel_of(w, hid):
+    return w.s["herds"][hid].get("parcel")
+
+
+def tag_of(w, hid):
+    return w.s["herds"][hid].get("tag")
+
+
+def home_at(w, node, hid):
+    """The home pasture of a herd at this place, else None (a herd elsewhere, or none)."""
+    h = w.s["herds"].get(hid)
+    return h.get("home") if h and h["node"] == node else None
+
+
+def by_tag(w, tag) -> str | None:
+    return next((hid for hid, h in w.s["herds"].items() if h.get("tag") == tag), None)
+
+
+def pack_with(w, people) -> bool:
+    """Whether any of these people leads a pack ox (D2-136)."""
+    return any(h.get("with") in people and h.get("pack") for h in w.s["herds"].values())
+
+
+def counted_at(w, node) -> list:
+    """The herds at a place with a beast counted in them: [(kind, words)], for a place's line (perceive.describe)."""
+    return [(h["kind"], herd_words(h)) for h in w.s["herds"].values() if h["node"] == node and h["count"] > 0]
+
+
+def grazing_at(w, node) -> list:
+    """The herds at a place on a parcel with a beast counted: [(count, kind, parcel)], for a place's overview (layout)."""
+    return [(int(h["count"]), h.get("kind", "cattle"), h["parcel"]) for h in w.s["herds"].values()
+            if h["node"] == node and h.get("parcel") and int(h.get("count", 0)) > 0]
+
+
+def held_by(w, holders) -> list:
+    """The ids of the herds on a parcel that any of these holders has a claim on."""
+    return [hid for hid, h in w.s["herds"].items()
+            if holders & {c["claimant"] for c in w.claims_on(("herd", hid))} and h.get("parcel") in w.s["parcels"]]
+
+
+def held_on(w, holders, pid) -> list:
+    """The ids of the herds on this parcel that any of these holders has a claim on."""
+    return [hid for hid, h in w.s["herds"].items() if h.get("parcel") == pid and holders & {c["claimant"] for c in w.claims_on(("herd", hid))}]
+
+
+def find(w, name, node, x=None):
+    """The herd at a place one means by a word: a tag or a name one knows (D4-68), else its name, kind or a herd word; a living one
+    first."""
+    hs = at(w, node)
+    t = TG.resolve(w, name, x)                                                  # a tag, or a name one knows (D4-68)
+    if t:
+        return next((hid for hid, h in hs.items() if h.get("tag") == t), None)
+    x = TG.strip(str(x or "")).strip().lower()
+    hit = [hid for hid, h in hs.items() if not x or x in (hid.lower(), h["name"].lower(), TG.strip(h["name"]).lower(), h["kind"],
+                                                          "cattle", "the herd", "herd", str(h.get("base_name") or "").lower())
+           or TG.strip(h["name"]).lower().startswith(x)]
+    return next((hid for hid in hit if head(hs[hid]) > 0), hit[0] if hit else None)
+
+
 # ---------------------------------------------------------------------- the world file's herds, and their names
 def seed(w, spec) -> None:
     """Herds by role (D2-63; a bare count is cows), on a parcel or lost on a road ({road: [a, b], stretch, home}), and their tags."""

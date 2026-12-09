@@ -25,8 +25,9 @@ from cybertron2.engine import layout as LY
 from cybertron2.engine.features.farming import farm as FM
 from cybertron2.engine.features.herding import husbandry as HU
 from cybertron2.engine.data import FENCES, HERDS
-from cybertron2.engine.features.farming.farm import ROLES
+from cybertron2.engine.features.herding.state import ROLES
 from cybertron2.engine import environment as EV
+from cybertron2.engine import minds as MD
 from cybertron2.engine import tags as TG
 from cybertron2.engine import things as TH
 from cybertron2.engine.data import TECHNIQUES
@@ -503,3 +504,27 @@ def feed_pack(w) -> list:
             RD.note(w, lead, "no grass on the way and no hay: the ox went hungry", first=True)
             out.append((hid, "hungry"))
     return out
+
+
+def remember(w, name, hid, how) -> None:
+    """What one knows of one's household's beasts: how many, where, when last seen (memory, not the state: D4-35). Updated when one
+    notices them or works with them; their home pasture found empty says only that they are not there."""
+    h = w.s["herds"][hid]
+    k = MD.slot(w, name, "beasts", {})
+    if how == "missing":
+        r = k.get(hid) or {"name": h["name"], "words": HO.herd_words(h)}
+        home = w.s["parcels"].get(h.get("home") or "", {}).get("name", "their pasture")
+        k[hid] = {**r, "where": f"not on {home}; where they are you do not know", "day": w.d, "how": "missing"}
+        return
+    where = w.s["parcels"][h["parcel"]]["name"] if h.get("parcel") in w.s["parcels"] else "on the road"
+    k[hid] = {"name": h["name"], "words": HO.herd_words(h), "where": f"on {where}" if h.get("parcel") else where,
+              "day": -1 if how == "known" else w.d, "how": how}
+    root = hid.split("-")[0]                                                    # seeing the beasts, one counts them: groups that are
+    for other in [x for x in k if x != hid and x.split("-")[0] == root]:        # no more (rejoined, led off, dead) leave one's list
+        if HO.head(w.s["herds"].get(other) or {}) <= 0:
+            del k[other]
+
+
+def leading(w, name) -> list:
+    """The beasts one is leading, here with one (D2-136): [(id, name, oxen)]."""
+    return [(hid, w.s["herds"][hid]["name"], int(w.s["herds"][hid].get("oxen", 0))) for hid in led_by(w, name)]

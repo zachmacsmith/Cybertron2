@@ -155,7 +155,7 @@ class Here:
 
     def led(self) -> list:
         """The beasts one is leading, here with one (D2-136): [(id, name, oxen)]."""
-        return [(hid, self._w.s["herds"][hid]["name"], int(self._w.s["herds"][hid].get("oxen", 0))) for hid in HG.led_by(self._w, self.name)]
+        return HG.leading(self._w, self.name)
 
     def units(self) -> int:
         return self._w.units_for(self.name)
@@ -272,7 +272,25 @@ class Here:
         return None
 
     def herds(self) -> dict:
-        return {hid: h for hid, h in self._w.s["herds"].items() if h["node"] == self.node}
+        """The herds here, {id: record}: herding's own modules read these (DA-24); the rest asks herd_names and herds_on."""
+        return HG.at(self._w, self.node)
+
+    def herd_names(self, living=False) -> dict:
+        return HG.names_at(self._w, self.node, living)
+
+    def herds_on(self, pid, living=False) -> list:
+        return HG.on_parcel(self._w, self.node, pid, living)
+
+    def herd_parcel(self, hid):
+        """The parcel of a herd here."""
+        return HG.parcel_of(self._w, hid)
+
+    def herd_home(self, hid):
+        """The home pasture of a herd here, else None."""
+        return HG.home_at(self._w, self.node, hid)
+
+    def herd_lines(self) -> list:
+        return HG.counted_at(self._w, self.node)
 
     # ------------------------------------------------------------------ settings, tags and names, age (D4-65 to D4-69)
     def meeting_today(self):
@@ -299,13 +317,13 @@ class Here:
         t = TG.resolve(self._w, self.name, x)
         if t is None:
             hid = self.herd(x)
-            t = self._w.s["herds"][hid].get("tag") if hid else None
+            t = HG.tag_of(self._w, hid) if hid else None
         return t
 
     def tagged_here(self, tag) -> bool:
         """A group of beasts here, or a thing here one knows of, with this tag."""
         from cybertron2.engine import things as TH
-        return TG.herd_by_tag(self._w, tag) in self.herds() or TG.thing_by_tag(self._w, tag) in TH.known_here(self._w, self.name, self.node)
+        return HG.by_tag(self._w, tag) in self.herd_names() or TG.thing_by_tag(self._w, tag) in TH.known_here(self._w, self.name, self.node)
 
     def give_name(self, tag, name) -> list:
         return TG.give_name(self._w, self.name, tag, name)
@@ -315,15 +333,7 @@ class Here:
         return LF.age_line(self._w, self.name)
 
     def herd(self, x=None):
-        hs = self.herds()
-        t = TG.resolve(self._w, self.name, x)                                  # a tag, or a name one knows (D4-68)
-        if t:
-            return next((hid for hid, h in hs.items() if h.get("tag") == t), None)
-        x = TG.strip(str(x or "")).strip().lower()
-        hit = [hid for hid, h in hs.items() if not x or x in (hid.lower(), h["name"].lower(), TG.strip(h["name"]).lower(), h["kind"],
-                                                              "cattle", "the herd", "herd", str(h.get("base_name") or "").lower())
-               or TG.strip(h["name"]).lower().startswith(x)]
-        return next((hid for hid in hit if HG.head(hs[hid]) > 0), hit[0] if hit else None)
+        return HG.find(self._w, self.name, self.node, x)
 
     def fittings(self, kind) -> list:
         """Buildings here with this fitting that the agent can get into."""
@@ -704,8 +714,11 @@ class NodeView:
     def buildings(self):
         return {k: v for k, v in self._w.s["buildings"].items() if v["node"] == self.node}
 
-    def herds(self):
-        return {k: v for k, v in self._w.s["herds"].items() if v["node"] == self.node}
+    def herd_names(self, living=False) -> dict:
+        return HG.names_at(self._w, self.node, living)
+
+    def herd_lines(self) -> list:
+        return HG.counted_at(self._w, self.node)
 
     def household_name(self, bid):
         return _household_name(self._w, bid)

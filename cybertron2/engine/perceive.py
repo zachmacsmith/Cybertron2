@@ -73,9 +73,8 @@ def seed_knowledge(w) -> None:
             m["kin"][x] = {"rel": rel, "lives": lives, "household": hh, "alive": True, "seen": None}
         home = next((w.s["buildings"][b]["node"] for b in w.homes(name)), a["at"])
         mine = {name, w.household_of(name)}                                     # one's household's beasts, as one knows them at the
-        for hid, h in w.s["herds"].items():                                     # start (livestock.md "What agents see")
-            if mine & {c["claimant"] for c in w.claims_on(("herd", hid))} and h.get("parcel") in w.s["parcels"]:
-                remember_beasts(w, name, hid, "known")
+        for hid in HG.held_by(w, mine):                                          # start (livestock.md "What agents see")
+            HG.remember(w, name, hid, "known")
         from cybertron2.engine import memory as MEM
         from cybertron2.engine.features.life import life as LF
         for c in w.spec.get("customs") or []:                                   # customs are lines kept for good (D4-64), seeded to
@@ -126,7 +125,7 @@ def place_record(w, view, nid, days, text, seen, hidden=()) -> dict:
     return {"name": w.s["nodes"][nid]["name"], "days": days, "ways": ways, "text": text, "seen": seen,
             "buildings": sorted(b["name"] for b in view.buildings().values()),
             "parcels": sorted(p["name"] for p in view.parcels().values()),
-            "herds": sorted(h["name"] for h in view.herds().values())}
+            "herds": sorted(view.herd_names().values())}
 
 
 def describe(view) -> str:
@@ -150,9 +149,9 @@ def describe(view) -> str:
     fits = sorted({f for b in bs.values() for f in b["fittings"] if f in ("anvil", "cellar")})
     if fits:
         bits.append(", ".join(FITTINGS[f]["label"] for f in fits))
-    herds = [h for h in view.herds().values() if h["count"] > 0]
+    herds = view.herd_lines()
     if herds:
-        bits.append(", ".join(f"{h['kind']} ({HG.herd_words(h)})" for h in herds))
+        bits.append(", ".join(f"{kind} ({words})" for kind, words in herds))
     trades = view.born_trades()
     if trades:
         bits.append("its people know " + ", ".join(sorted(KN.label(t) for t in trades)))
@@ -328,25 +327,6 @@ def eye(here, name) -> float:
 def land_word(draws):
     """What working a stock leaves one remembering of the land (D4-50): its row's `remembered`, if it has one."""
     return (RESOURCES.get(draws) or {}).get("remembered")
-
-
-def remember_beasts(w, name, hid, how) -> None:
-    """What one knows of one's household's beasts: how many, where, when last seen (memory, not the state: D4-35). Updated when one
-    notices them or works with them; their home pasture found empty says only that they are not there."""
-    h = w.s["herds"][hid]
-    k = MD.slot(w, name, "beasts", {})
-    if how == "missing":
-        r = k.get(hid) or {"name": h["name"], "words": HG.herd_words(h)}
-        home = w.s["parcels"].get(h.get("home") or "", {}).get("name", "their pasture")
-        k[hid] = {**r, "where": f"not on {home}; where they are you do not know", "day": w.d, "how": "missing"}
-        return
-    where = w.s["parcels"][h["parcel"]]["name"] if h.get("parcel") in w.s["parcels"] else "on the road"
-    k[hid] = {"name": h["name"], "words": HG.herd_words(h), "where": f"on {where}" if h.get("parcel") else where,
-              "day": -1 if how == "known" else w.d, "how": how}
-    root = hid.split("-")[0]                                                    # seeing the beasts, one counts them: groups that are
-    for other in [x for x in k if x != hid and x.split("-")[0] == root]:        # no more (rejoined, led off, dead) leave one's list
-        if HG.head(w.s["herds"].get(other) or {}) <= 0:
-            del k[other]
 
 
 def remember_land(mind, day, pid, what, state, how) -> None:
@@ -571,15 +551,14 @@ def evening(w, attend: dict, today: dict, skip=None) -> dict:
                 TH.remember(w, name, f["thing"], "saw", text=text, close=f.get("reach") == "near")
         mine = {name, w.household_of(name)}                                     # what one saw of one's own beasts
         for f in con + notice + att:
-            if f.get("missing") and f["missing"] in w.s["herds"]:
-                remember_beasts(w, name, f["missing"], "missing")
+            if f.get("missing") and HG.exists(w, f["missing"]):
+                HG.remember(w, name, f["missing"], "missing")
             for sub in f.get("about") or []:
-                if sub.startswith("herd:") and sub[5:] in w.s["herds"] and mine & {c["claimant"] for c in w.claims_on(("herd", sub[5:]))}:
-                    remember_beasts(w, name, sub[5:], "saw")
+                if sub.startswith("herd:") and HG.exists(w, sub[5:]) and mine & {c["claimant"] for c in w.claims_on(("herd", sub[5:]))}:
+                    HG.remember(w, name, sub[5:], "saw")
         for key in today["worked"].get(name, []):                               # one worked with them: herding, milking, driving
-            for hid, h in w.s["herds"].items():
-                if h.get("parcel") == key and mine & {c["claimant"] for c in w.claims_on(("herd", hid))}:
-                    remember_beasts(w, name, hid, "with")
+            for hid in HG.held_on(w, mine, key):
+                HG.remember(w, name, hid, "with")
         for f in con + notice + att:
             if f.get("land"):
                 for sub in f["about"]:
@@ -630,7 +609,7 @@ def _update_known(here, mind, F) -> None:
     if pl is not None:
         pl["ways"] = sorted((n, d, t) for _, n, d, t in here.roads())
         pl.update(text=describe(here), seen=here.day, buildings=sorted(b["name"] for b in here.buildings().values()),
-                  parcels=sorted(p["name"] for p in here.parcels().values()), herds=sorted(h["name"] for h in here.herds().values()))
+                  parcels=sorted(p["name"] for p in here.parcels().values()), herds=sorted(here.herd_names().values()))
     for x in here.people(me=False):
         k = mind.store["kin"].get(x)
         if k:
@@ -701,7 +680,7 @@ def resolve_target(here, x):
         return f"parcel:{pid}", here.parcels()[pid]["name"]
     hid = here.herd(s)
     if hid and s:
-        return f"herd:{hid}", here.herds()[hid]["name"]
+        return f"herd:{hid}", here.herd_names()[hid]
     cid = TG.thing_by_tag(here._w, s.split()[-1].strip("()"))
     if cid and here.tagged_here(s.split()[-1].strip("()")):
         return f"thing:{cid}", f"what lies there ({here._w.s['containers'][cid].get('tag')})"
@@ -726,7 +705,7 @@ def named_in(here, low):
     kinds = [("person", {n: n for n in here.people(me=False)}),
              ("building", {bid: b["name"] for bid, b in here.buildings().items()}),
              ("parcel", {pid: p["name"] for pid, p in here.parcels().items()}),
-             ("herd", {hid: h["name"] for hid, h in here.herds().items()})]
+             ("herd", here.herd_names())]
     for kind, names in kinds:
         hits = [(_named(low, nm), -len(nm), key, nm) for key, nm in names.items()]
         hits = sorted(h for h in hits if h[0] >= 0)

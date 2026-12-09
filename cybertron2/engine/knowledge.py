@@ -15,6 +15,7 @@ from cybertron2.engine import learning as LR
 from cybertron2.engine import packs as PK
 from cybertron2.engine import process as PROC
 from cybertron2.engine import packages as PKG
+from cybertron2.engine.features.herding import api as HG
 
 
 def basic(tech, packs) -> bool:
@@ -294,18 +295,9 @@ def ready(here, tech, kind, key, a=None) -> str:
             if y == "tend" and c.get("weeded", 0) >= here.p["farming"]["weed_max"] - 1e-9:
                 return f"the {c.get('kind', 'crop')} in {p['name']} is as clean as weeding makes it"
         if d == "herd":
-            hs = [h for h in here.herds().values() if h["parcel"] == key]
-            if not hs:
-                return f"there are no beasts on {p['name']}"
-            if y == "milk":
-                h = hs[0]
-                if int(h.get("in_milk", 0)) <= 0:
-                    return "no cow there is in milk"
-                if h["milked"]["day"] == here.day and h["milked"]["n"] >= int(h["in_milk"]):
-                    by = h["milked"].get("by") or []
-                    return f"the cows in milk have all been milked today ({h['in_milk']} of them)" + (f", by {', '.join(by)}" if by else "")
-            if y == "slaughter" and hs[0]["count"] <= 0:
-                return "there are no beasts left"
+            why = HG.unready(here, y, key, p)
+            if why:
+                return why
     if kind == "thing":
         c = here.thing(key)
         if not c or not (c.get("body") or c.get("beast")):                    # a body, or a dead beast (brief 3 §4)

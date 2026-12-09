@@ -207,7 +207,7 @@ def _place_lines(here, mind=None) -> list:
     out = []
     for pid, p in here.parcels().items():
         adj = ", ".join(here.parcels()[q]["name"] for q in p["adj"] if q in here.parcels())
-        herds = [h for h in here.herds().values() if h["parcel"] == pid]
+        herds = here.herds_on(pid)
         what = sorted({t for t, d in TECHNIQUES.items() if p["cover"] in (d.get("at") or {}).get("covers", [])
                        and (d.get("draws") in (None, "plot", "crop") or d.get("draws") in p["res"] or (d.get("draws") == "herd" and herds))
                        and (d.get("yield") or {}).get("ground", p.get("ground")) == p.get("ground")
