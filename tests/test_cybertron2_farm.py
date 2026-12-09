@@ -197,7 +197,7 @@ def test_ditching_holds_only_when_one_who_knows_how_works_on_it():
     do(w, "Edric", do="work", what="ditch", at="Brook Field")
     NT.fields_night(w)
     assert w.s["parcels"]["brook_field"]["works"]["units"] > 1.5              # D2-66
-    assert FM.ground_mult(w.p, w.s["parcels"]["brook_field"]) > 0.75
+    assert FM.ground_mult(w.p, w, "brook_field") > 0.75
 
 
 # ---------------------------------------------------------------------- cattle
@@ -354,7 +354,7 @@ def test_a_plough_or_hoe_breaks_the_unbroken_ground_before_turning_a_crop_under(
         r = do(w, "Edric", do="work", what="hoe", at="Long Field")
         assert "under" not in r and "beside the" in r, r
     assert abs(par["crop"]["area_left"] - sown) < 1e-9                         # the seed spared
-    par["broken"] = float(FM.plots_of(par, None)) - float(par["crop"]["area"])  # every unsown plot broken
+    par["broken"] = float(FM.plots_of(w, "long_field", None)) - float(par["crop"]["area"])  # every unsown plot broken
     r = do(w, "Edric", do="work", what="hoe", at="Long Field")
     assert "under" in r, r                                                     # only now is the crop turned under
 

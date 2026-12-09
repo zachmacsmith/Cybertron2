@@ -92,7 +92,7 @@ def test_a_sowing_gives_what_the_model_expects():
     c = w.s["parcels"]["long_field"]["crop"]
     lv = LVL.LEVELS["standing"]
     fert = w.s["parcels"]["long_field"]["fertility"]
-    model = RO._sowing("grain", fert, lv, FM.ground_mult(w.p, w.s["parcels"]["long_field"]), None) / (1 - FM.fail_chance(PHYSICS["farming"], None, "grain"))
+    model = RO._sowing("grain", fert, lv, FM.ground_mult(w.p, w, "long_field"), None) / (1 - FM.fail_chance(PHYSICS["farming"], None, "grain"))
     engine = c["base"] / c["area"]
     assert model <= engine * 1.0001 and engine <= model * (1 + float(PHYSICS["master_yield"])) + 1e-6, (model, engine)
 

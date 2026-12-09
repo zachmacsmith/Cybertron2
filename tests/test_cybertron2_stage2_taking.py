@@ -398,8 +398,8 @@ def test_a_small_sowing_of_flax_is_a_strip_beside_the_main_crop():
     from cybertron2.engine.features.farming import farm as FM
     w = World(load_spec("cybertron2/specs/valley_s5.yaml"))
     w.s["today"] = DY.blank_today()
-    pid, par = next((p, x) for p, x in sorted(w.s["parcels"].items()) if x["cover"] == "field" and FM.standing(x))
-    h, rec, crop = FM.standing(par)[0]
+    pid, par = next((p, x) for p, x in sorted(w.s["parcels"].items()) if x["cover"] == "field" and FM.standing(w, p))
+    h, rec, crop = FM.standing(w, pid)[0]
     holder = h or next(c["claimant"] for c in w.s["claims"].values() if tuple(c["thing"]) == ("parcel", pid))
     who = next(m for m in w.s["institutions"][holder]["members"] if w.s["people"][m]["stage"] in ("adult", "elder")) \
         if holder in w.s["institutions"] else holder
@@ -408,9 +408,9 @@ def test_a_small_sowing_of_flax_is_a_strip_beside_the_main_crop():
     before = copy.deepcopy(rec["crop"])
     r = V.do(Here(w, who), Mind(w, who), {"do": "work", "what": "sow", "item": "flax seed", "qty": 0.3, "at": par["name"]})
     assert "in a strip of" in r and "of a plot" in r, r
-    rec = FM.record(w.s["parcels"][pid], h)
+    rec = FM.record(FM.field(w, pid), h)
     assert rec["crop"]["kind"] == before["kind"] and rec["crop"]["seed"] == before["seed"]   # the main crop stands
-    (s,) = STR.strips(w.s["parcels"][pid], h)
+    (s,) = STR.strips(FM.field(w, pid), h)
     assert s["crop"] == "flax" and s["area"] == pytest.approx(0.3 / 11, abs=1e-4)
     assert STR.is_strip("flax", 2.75) and not STR.is_strip("flax", 3.0)            # up to a quarter of a plot
 

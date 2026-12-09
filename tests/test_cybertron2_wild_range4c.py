@@ -149,7 +149,7 @@ def _scenario(monkeypatch):
     for kind, (d, c) in held.items():
         st["pop"][kind][ri], st["cond"][kind][ri] = d, c
     for pid, par in sorted(w.s["parcels"].items()):
-        if par["node"] == "s1" and par["cover"] == "field" and not FM.standing(par):
+        if par["node"] == "s1" and par["cover"] == "field" and not FM.standing(w, pid):
             par["crop"] = {"kind": "barley", "crop": "grain", "sown": -10, "ripe_day": 40, "window": 20, "seed": 1, "area": par["size"],
                            "area_left": par["size"], "broken": 0, "weeded": 0, "base": 10.0 * par["size"], "rot": 1.0, "left": 10.0 * par["size"]}
     log = []
@@ -159,7 +159,7 @@ def _scenario(monkeypatch):
                     (rec.get("wild") or {}).get("groups") or {}])
         w.s["day"] += 1
     log.append(sorted([h, HG.head(x)] for h, x in w.s["herds"].items()))
-    log.append(round(sum(float(c.get("left", 0)) for p in w.s["parcels"].values() for _, _, c in FM.standing(p)), 3))
+    log.append(round(sum(float(c.get("left", 0)) for pid in w.s["parcels"] for _, _, c in FM.standing(w, pid)), 3))
     return log
 
 
@@ -267,7 +267,7 @@ def test_a_node_with_nothing_to_come_for_is_no_village(neighbours, monkeypatch):
         del w.s["herds"][hid]
     for pid, par in w.s["parcels"].items():
         if par["node"] == other:
-            for _, r in FM.records(par):
+            for _, r in FM.records(FM.field(w, pid)):
                 r.pop("crop", None)
     for b in w.s["buildings"].values():
         if b.get("node") == other and b.get("stock") in w.s["containers"]:

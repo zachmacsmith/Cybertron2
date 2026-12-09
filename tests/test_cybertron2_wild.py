@@ -143,7 +143,7 @@ def _summer_world(generated, kind="wild boar"):
     st["cond"][kind][ring] = 0.2                                                     # hungry
     from cybertron2.engine.features.farming import farm as FM
     for pid, par in w.s["parcels"].items():
-        if par["node"] == "s1" and par["cover"] == "field" and not FM.standing(par):
+        if par["node"] == "s1" and par["cover"] == "field" and not FM.standing(w, pid):
             par["crop"] = {"kind": "barley", "crop": "grain", "sown": -10, "ripe_day": 40, "window": 20, "seed": 1, "area": par["size"],
                            "area_left": par["size"], "broken": 0, "weeded": 0, "base": 10.0 * par["size"], "rot": 1.0, "left": 10.0 * par["size"]}
     return w, WL
@@ -457,7 +457,7 @@ def _young_field(w, fam="grain", age=1):
     from cybertron2.engine.features.farming import farm as FM
     pid = next(p for p, x in sorted(w.s["parcels"].items()) if x["node"] == "s1" and x["cover"] == "field")
     par = w.s["parcels"][pid]
-    for _, _, c in FM.standing(par):
+    for _, _, c in FM.standing(w, pid):
         c.update(crop=fam, sown=w.d - age, left=10.0 * par["size"], area_left=par["size"])
     return pid, par
 
@@ -762,7 +762,7 @@ def test_a_hard_frost_sends_the_boar_to_the_stores_and_a_shut_door_keeps_most_ou
         w, WL = _summer_world(generated)
         monkeypatch.setattr(WCN, "frozen_run", lambda w_, node, day=None, most=6: 3)
         for pid, par in w.s["parcels"].items():                                      # no field to go to: only the stores
-            for _, _, c in __import__("cybertron2.engine.features.farming.farm", fromlist=["x"]).standing(par):
+            for _, _, c in __import__("cybertron2.engine.features.farming.farm", fromlist=["x"]).standing(w, pid):
                 c["left"], c["area_left"] = 0.0, 0.0
         houses = [b for b, x in w.s["buildings"].items() if x["node"] == "s1" and x.get("stock")]
         for b in houses:

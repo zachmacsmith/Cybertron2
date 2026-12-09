@@ -55,7 +55,8 @@ def do(w, who, **a):
 
 
 def par(w):
-    return w.s["parcels"]["long_field"]
+    """Long Field's farming record (its crop and soil held whole or unclaimed, its holdings)."""
+    return FM.field(w, "long_field")
 
 
 def line(w, who="Rafe"):
@@ -73,7 +74,7 @@ def sow_until_refused(w, who, item, **a):
 # ---------------------------------------------------------------------- 1. two holdings each sow their own
 def test_two_households_holding_3_and_2_plots_each_sow_their_own_and_the_line_shows_both_crops_and_the_unclaimed_plot():
     w = world(claims=[("Reed", 3), ("Webb", 2)])
-    assert FM.unclaimed(par(w)) == 1 and FM.plots_of(par(w), "Reed") == 3 and FM.plots_of(par(w), "Webb") == 2
+    assert FM.unclaimed(w, "long_field") == 1 and FM.plots_of(w, "long_field", "Reed") == 3 and FM.plots_of(w, "long_field", "Webb") == 2
     sow_until_refused(w, "Rafe", "barley", on="the Reeds")
     sow_until_refused(w, "Wat", "beans", on="the Webbs")
     reed, webb = FM.record(par(w), "Reed")["crop"], FM.record(par(w), "Webb")["crop"]
@@ -186,7 +187,7 @@ def _family(heirs):
 
 def test_partible_inheritance_of_5_plots_gives_3_and_2_to_two_heirs_and_to_six_five_single_plots_one_held_jointly():
     w = _family(2)
-    FM.record(par(w), "Old")["crop"] = FM.normalise_crop({**par(w), "size": 5}, {"kind": "barley", "left": 100, "ripe_day": 9}, 0, 8)
+    FM.record(par(w), "Old")["crop"] = FM.normalise_crop(5, {"kind": "barley", "left": 100, "ripe_day": 9}, 0, 8)
     w.apply("die", "ham", person="Old", cause="old age")
     held = {c["claimant"]: c.get("plots") for c in w.claims_on(("parcel", "long_field"))}
     assert held == {"Kid1": 3, "Kid2": 2}, held                                        # whole plots, eldest first
@@ -199,7 +200,7 @@ def test_partible_inheritance_of_5_plots_gives_3_and_2_to_two_heirs_and_to_six_f
     joint = [c for c in cl if c.get("joint")]
     assert single == ["Kid1", "Kid2", "Kid3", "Kid4"] and all(c["plots"] == 1 for c in cl)
     assert len(joint) == 1 and joint[0]["joint"] == ["Kid5", "Kid6"] and joint[0]["plots"] == 1   # five plots; the fifth held jointly
-    assert sum(c["plots"] for c in cl) == 5 and FM.unclaimed(par(w)) == 1
+    assert sum(c["plots"] for c in cl) == 5 and FM.unclaimed(w, "long_field") == 1
     assert "withdrawal" in w.rights("Kid6", ("parcel", "long_field"))                  # a co-heir holds it too
     assert FM.record(par(w), "Kid1")["fertility"] == 1.0
 
@@ -241,13 +242,13 @@ def test_every_world_held_whole_loads_with_its_fields_as_before(path):
         for pid, p in (nd.get("parcels") or {}).items():
             if p.get("cover") != "field":
                 continue
-            par_ = w.s["parcels"][pid]
+            fr, size = FM.field(w, pid), w.s["parcels"][pid]["size"]
             whole = [c["claimant"] for c in w.claims_on(("parcel", pid)) if c.get("plots") is None and c["grounds"] != "granted"]
-            assert FM.shares(par_) == [] and FM.whole(par_) == list(dict.fromkeys(whole))
-            assert FM.plots_of(par_, None) == par_["size"] and FM.unclaimed(par_) == (0 if whole else par_["size"])
+            assert FM.shares(fr) == [] and FM.whole(fr) == list(dict.fromkeys(whole))
+            assert FM.plots_of(w, pid, None) == size and FM.unclaimed(w, pid) == (0 if whole else size)
             if (p.get("state") or {}).get("crop"):
-                assert par_["crop"] and par_["crop"]["kind"] == p["state"]["crop"]["kind"]
-            assert not FM.named(par_)
+                assert fr["crop"] and fr["crop"]["kind"] == p["state"]["crop"]["kind"]
+            assert not FM.named(w, pid)
 
 
 @pytest.mark.parametrize("path", ["cybertron2/specs/valley_s5.yaml", "cybertron2/specs/hollins_s7.yaml"], ids=os.path.basename)

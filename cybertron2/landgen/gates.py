@@ -23,6 +23,7 @@ from cybertron2.engine.data import ITEMS, TECHNIQUES, WATER_WORKS
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
 from cybertron2.engine.features.building import state as BD
+from cybertron2.engine.features.farming import api as FM
 from cybertron2.engine.owners import people as PE
 from cybertron2.engine import clocks as CK
 from cybertron2.engine import gear as GE
@@ -92,7 +93,7 @@ def probe(spec: dict) -> dict:
             who = folk[0]
             if tech == "reap":                                             # try reaping on the day the first crop here ripens
                 ripe = [int(c["ripe_day"]) for pid, par in w.s["parcels"].items() if par["node"] == nid
-                        for c in ([par.get("crop")] + [sh.get("crop") for sh in par.get("shares") or []]) if c and c.get("ripe_day") is not None]
+                        for _, _, c in FM.standing(w, pid) if c.get("ripe_day") is not None]
                 if ripe:
                     w.s["day"] = max(w.s["day"], min(ripe))
             out = attempt(w, who, {"do": TECHNIQUES[tech]["verb"], "what": tech, **ARGS.get(tech, {})})

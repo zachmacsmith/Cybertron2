@@ -209,9 +209,9 @@ def test_society_a_watched_field_sends_the_loss_next_door(generated):  # noqa: F
             _ready(w, "wild boar", a, dict(WK.NEAR_PEOPLE["wild boar"]["targets"][0], what="crop"))
             if watch_a:
                 w.s["wild"]["watch"] = {a: {"day": w.d, "by": "x", "scare": "fire"}}
-            before = sum(float(c.get("left", 0)) for _, _, c in __import__("cybertron2.engine.features.farming.farm", fromlist=["x"]).standing(w.s["parcels"][b]))
+            before = sum(float(c.get("left", 0)) for _, _, c in __import__("cybertron2.engine.features.farming.farm", fromlist=["x"]).standing(w, b))
             N.night(w)
-            after = sum(float(c.get("left", 0)) for _, _, c in __import__("cybertron2.engine.features.farming.farm", fromlist=["x"]).standing(w.s["parcels"][b]))
+            after = sum(float(c.get("left", 0)) for _, _, c in __import__("cybertron2.engine.features.farming.farm", fromlist=["x"]).standing(w, b))
             tot += before - after
         return tot
     neither, watched = loss(False), loss(True)
