@@ -12,7 +12,7 @@ updated: "2026-12-09"
 ## The question
 
 
-**Recommended:** The target shape, agreed with arch and 37.4 before S2; declaring today's file first would enshrine its accidents and be redone when arch's features land
+**Recommended:** A target shape: sections by engine feature, each with one writing stage, entities split across them by id (01_world_format.md §3.7-3.9 already did this by stage), no compiled world.yaml, rules, settings and script declared apart; agreed with arch and 37.4 before S2
 
 **Default:** ask Zach
 
