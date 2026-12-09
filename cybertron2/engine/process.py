@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import math
 from cybertron2.engine import stores as SR
+from cybertron2.engine.owners import buildings as BD
 from cybertron2.engine.rows.layers.process import FIRE_HEAT, PROCESSES, WORK, WORK_FLOOR
 
 # ---------------------------------------------------------------------------------------------------------------------- reads
@@ -488,7 +489,7 @@ def burn_building(w, node, bid, food, other, damage, day, racks=False) -> None:
     if b.get("level") is not None:                                         # in levels: a fire takes it to holed or worse (brief 4 §3)
         BL.set_level(w, node, bid, min(BL.level(b), 2) - (int(damage) - 1))
     else:
-        w.apply("set", node, ref=("building", bid), field="condition", value=max(0, b["condition"] - int(damage)))
+        BD.lost_condition(w, node, bid, damage)
     w.apply("set", node, ref=("building", bid), field="fire_hit", value={"day": day})   # for its signs (D4-74)
     live = [m for m in w.living() if bid in w.homes(m)]
     w.event(node, "fire", f"fire broke out in {b['name']} in the night: the store is burnt, most of its food is gone and the roof "

@@ -11,6 +11,7 @@ from dataclasses import dataclass, field
 
 from cybertron2.engine import life as LF, needs as NE
 from cybertron2.engine.owners import body as BO
+from cybertron2.engine.owners import buildings as BD
 from cybertron2.engine.owners import goods as GO
 from cybertron2.engine.owners import people as PE
 from cybertron2.engine.data import DECAY, EDIBLE, FITTINGS, ITEMS, THINGS
@@ -127,7 +128,7 @@ def house_fires(n: Night) -> None:
                 lit = True
                 if b["structure"] == "camp" and fire_goes_out(w, ("camp", bid), rings > 0, b["node"]):
                     rec.setdefault("fire_out", []).extend(sleepers)              # cooked on, but cold by morning (D4-83)
-                    w.apply("set", b["node"], ref=("building", bid), field="fire_out", value=w.d)
+                    BD.fire_died(w, b["node"], bid)
                 spaces = float(hp["hearth_spaces"]) * hearths + float(hp["ring_spaces"]) * rings
                 warm = 1.0 if b["structure"] == "camp" else min(1.0, spaces / max(1.0, float(BL.floor(b) or 1)))   # spaces of floor
                 if not hearths and b["structure"] != "camp":
@@ -136,8 +137,7 @@ def house_fires(n: Night) -> None:
             warm = 0.0
         if sleepers and not lit and any(b["fittings"].get(f_) for f_ in FIRE):
             rec.setdefault("fire_need", {})[bid] = heat                       # what the fire wanted, for the night line (D4-93)
-        w.apply("set", b["node"], ref=("building", bid), field="fire", value=lit)
-        w.apply("set", b["node"], ref=("building", bid), field="warm", value=warm)
+        BD.fire_tonight(w, b["node"], bid, lit, warm)
         if sleepers:
             rec["hearth"][bid] = {"sleepers": len(sleepers), "lit": lit, "warm": round(warm, 2)}
 
@@ -321,8 +321,7 @@ def going_off(n: Night) -> None:
     w, s = n.w, n.w.s
     for bid, items in n.off.items():
         if bid in s["buildings"] and sum(items.values()) >= float(GOING_OFF_LEAST):
-            w.apply("set", s["buildings"][bid]["node"], ref=("building", bid), field="spoilt",
-                    value={"day": w.d, "items": {i: round(q, 3) for i, q in sorted(items.items())}})
+            BD.went_off(w, s["buildings"][bid]["node"], bid, {i: round(q, 3) for i, q in sorted(items.items())})
 
 
 def camps_fall(n: Night) -> None:
@@ -332,8 +331,7 @@ def camps_fall(n: Night) -> None:
         return
     for bid, b in s["buildings"].items():
         if b.get("lasts_until") is not None and w.d >= b["lasts_until"] and b["condition"] > 0:
-            w.apply("set", b["node"], ref=("building", bid), field="condition", value=0)
-            w.apply("set", b["node"], ref=("building", bid), field="broke", value={"day": w.d, "to": 0})
+            BD.fell_in(w, b["node"], bid)
             w.event(b["node"], "build", f"{b['name']} has fallen in", about=[f"building:{bid}"], salience=0.3, tags=["shelter"])
 
 
@@ -347,16 +345,15 @@ def breaks(n: Night) -> None:
             continue
         q = float(p["breaks"]["cold" if w.cold(b["node"]) else "p"]) * float(p["breaks"]["structure"].get(b["structure"], 1.0))
         if not b.get("unfinished") and b["condition"] > 0 and w.rng("break", w.d, bid).random() < q:
-            w.apply("set", b["node"], ref=("building", bid), field="condition", value=b["condition"] - 1)
-            w.apply("set", b["node"], ref=("building", bid), field="broke", value={"day": w.d, "to": b["condition"]})
+            BD.lost_condition(w, b["node"], bid)
+            BD.broke(w, b["node"], bid, to=b["condition"])
             rec["breaks"].append(bid)
             painted = [ln for ln in b.get("lines") or [] if ln.get("how") == "paint"]
             if b["structure"] == "wattle" and painted:
                 gone = sorted(painted, key=lambda ln: (int(ln.get("day", -1)), int(ln["slot"])))[0]
-                w.apply("set", b["node"], ref=("building", bid), field="lines", value=[ln for ln in b["lines"] if ln is not gone])
-                ch = list(b.get("changes") or []) + [{"day": w.d, "text": f"the painted words {BL.spot_words(b, int(gone['slot']))} of "
-                                                       f"{b['name']} have faded away with the damp", "by": None}]
-                w.apply("set", b["node"], ref=("building", bid), field="changes", value=ch[-20:])
+                BD.line_faded(w, b["node"], bid, gone)
+                BD.changed(w, b["node"], bid, f"the painted words {BL.spot_words(b, int(gone['slot']))} of {b['name']} have faded "
+                           "away with the damp", None)
 
 
 def growth(n: Night) -> None:
@@ -936,8 +933,7 @@ def _wear_night(w, bid, b, p) -> bool:
     if to >= lv:
         return False
     BL.set_level(w, node, bid, to)
-    w.apply("set", node, ref=("building", bid), field="broke", value={"day": w.d, "to": BL.COND_OF_LEVEL[to], "level": to,
-                                                                      "by": causes[:2]})
+    BD.broke(w, node, bid, to=BD.COND_OF_LEVEL[to], level=to, by=causes[:2])
     if to <= 0:
         w.event(node, "build", f"{b['name']} has fallen in" if st_ != "camp" else f"{b['name']} was blown flat in the night",
                 about=[f"building:{bid}"], salience=0.4, tags=["shelter"])
