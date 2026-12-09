@@ -30,7 +30,8 @@ def test_the_days_events_keep_their_order_and_the_journal_reads_the_same_steps()
     assert got == one + one
     assert DY.STEPS == ("dawn", "decide", "talk.0", "work", "evening", "settle", "night", "memory")     # the journal's keys
     night = [n for n, st in one if st == "night"]
-    assert night[0] == "nightfall" and night[-1] == "night's record" and len(night) == 25              # the night's parts inside it
+    assert night[0] == "nightfall" and night[-1] == "night's record" and len(night) == 26              # the night's parts inside it
+    assert night[night.index("night: growth") + 1] == "night: woods"                                  # the woods' own, after growth
     keys = [f"d{d}.{n}" for d in (0, 1) for n in DY.STEPS]
     assert sorted(keys, key=BR.order) == keys                                                         # branching's order is the run's
 
