@@ -26,3 +26,4 @@ conversation (9 Dec: "Zach, 9 Dec, asked 'Isn't that one of the core things that
 - [[Proposal a world as a built artefact what a world is, how it is…|Proposal: a world as a built artefact: what a world is, how it is…]]
 - [[Proposal the world format's schema, written before anything else…|Proposal: the world format's schema, written before anything else…]]
 - [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
+- [[Second review of the world format's schema §6, the target shape|Second review of the world format's schema: §6, the target shape]]

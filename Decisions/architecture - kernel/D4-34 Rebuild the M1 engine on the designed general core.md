@@ -36,6 +36,7 @@ the M1 slice as built (38.11-38.15)
 - [[The engine's architecture|The engine's architecture]]
 - [[Things in places putting down, hiding, the dead, burial|Things in places: putting down, hiding, the dead, burial]]
 - [[02zd cybertron2 as a response to cybertron 1|02zd: cybertron2 as a response to cybertron 1]]
+- [[Second review of the world format's schema §6, the target shape|Second review of the world format's schema: §6, the target shape]]
 - [[Review 38.17 the rebuilt engine (cybertron2engine), its model…|Review 38.17: the rebuilt engine (`cybertron2/engine/`), its model…]]
 - [[Review 38.18 the valley on the rebuilt engine (run v3)|Review 38.18: the valley on the rebuilt engine (run v3)]]
 - [[38.37 Everything an agent is shown inventory, origins, what it does…|38.37: Everything an agent is shown: inventory, origins, what it does…]]

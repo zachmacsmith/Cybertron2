@@ -28,4 +28,5 @@ updated: "2026-12-08"
 ## Mentioned by
 - [[DA-17 Society is separate from physics|Society is separate from physics (DA-17)]]
 - [[Society a thin part between the physical world and the minds, and…|Society: a thin part between the physical world and the minds, and…]]
+- [[Second review of the world format's schema §6, the target shape|Second review of the world format's schema: §6, the target shape]]
 - *and 1 index or audit notes*

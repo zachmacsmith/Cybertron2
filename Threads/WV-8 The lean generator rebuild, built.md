@@ -9,7 +9,7 @@ updated: "2026-12-09"
 
 *active · c2viz · touched 9 Dec (today)*
 
-> **Next:** Schema first ([[DV-17 Schema first|DV-17]]). Fable reviewing proposals/world_schema.md again, §6 the target shape (output: 02zzzq_pipeline/world_schema/fable_review_2.md); then its claims checked in the code, the proposal revised, and shown to Zach before any code. Waiting on Zach for [[QV-25 The world format|QV-25]] and [[QV-24 The world format schema, revised after review|QV-24]].
+> **Next:** Schema first ([[DV-17 Schema first|DV-17]]). world_schema.md §6 revised after Fable's second review (fable_review_2.md). Waiting on Zach for [[QV-25 The world format|QV-25]] (target shape, and the gate change to [[DV-13 The society is made in two stages|DV-13]]), [[QV-24 The world format schema, revised after review|QV-24]], [[OV-27 Fix two faults found in the second schema review|OV-27]] (two faults). Then measure rows-only bars on five worlds, agree sections with arch and 37.4, build §6.7 step 3 with no engine code.
 
 ## What it is
 The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): determinism, the built world as a directory with its creation record and attempts log, the validated statement, then forward stages
@@ -51,6 +51,7 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - under it: [[OV-24 A5 (the engine reads the built world), schema first|A5 (the engine reads the built world), schema first (OV-24)]] (closed)
 - under it: [[OV-25 Split PR 25 before any merge|Split PR #25 before any merge (OV-25)]] (open)
 - under it: [[OV-26 Fix the holdings and work stage boundary under the schema|Fix the holdings and work stage boundary under the schema (OV-26)]] (open)
+- under it: [[OV-27 Fix two faults found in the second schema review|Fix two faults found in the second schema review (OV-27)]] (open)
 - under it: [[QV-14 Whether a generated world whose households fail the run gate is…|Whether a generated world whose households fail the run gate is… (QV-14)]] (open)
 - under it: [[QV-15 Whether every farming household keeps a cow or two on the common, or…|Whether every farming household keeps a cow or two on the common, or… (QV-15)]] (open)
 - under it: [[QV-16 Whether knowledge|Whether knowledge (QV-16)]] (open)
@@ -107,4 +108,4 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - [[OV-19 Propose to 37.4 and arch|Propose to 37.4 and arch (OV-19)]]
 - [[OV-20 Evaluate the two people builds|Evaluate the two people builds (OV-20)]]
 - [[OV-21 Fix the backward people build's two faults found in the comparison|Fix the backward people build's two faults found in the comparison (OV-21)]]
-- … and 8 more
+- … and 10 more

@@ -24,3 +24,4 @@ conversation (9 Dec: "please dig into it and actually restrucutre now ... Maybe 
 - [[QV-25 The world format|The world format (QV-25)]]
 - [[Proposal the world format's schema, written before anything else…|Proposal: the world format's schema, written before anything else…]]
 - [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
+- [[Second review of the world format's schema §6, the target shape|Second review of the world format's schema: §6, the target shape]]

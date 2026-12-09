@@ -29,3 +29,4 @@ conversation (8 Dec: "Zach, 8 Dec, on [[QV-18 How an experiment arm varies what 
 - [[Sites and pins the code as it stands (WV-10, 8 Dec)|Sites and pins: the code as it stands (WV-10, 8 Dec)]]
 - [[What worlds the generator can and cannot make two sweeps (WV-9, 8…|What worlds the generator can and cannot make: two sweeps (WV-9, 8…]]
 - [[Independent review of proposalsworld_schema.md (the world format's…|Independent review of `proposals/world_schema.md` (the world format's…]]
+- [[Second review of the world format's schema §6, the target shape|Second review of the world format's schema: §6, the target shape]]
