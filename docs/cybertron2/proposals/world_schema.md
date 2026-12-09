@@ -72,13 +72,16 @@ design, said as such.
    would add.
 8. **Made by the generator, shaped by pins and edits.** A statement can pin any record or field; an edit to a built world is a
    stated layer kept in its provenance, replayed after the stage it follows. The stages fill the rest and honour every pin, or
-   refuse it by name. *Rules out:* a second, hand-written world form; edits that leave no record; a pin silently overridden.
+   refuse it by name. Pins are already a stage (DA-11: "a maker's pins"; DV-3: pinned households). *Rules out:* a second,
+   hand-written world form; edits that leave no record; a pin silently overridden.
 9. **Versions say what changed; change replaces.** The format's version is the core's and each fragment's, MAJOR.MINOR. A minor
    step adds what every older world still satisfies (a new optional field, a new feature's fragment); a major step changes a
    meaning or a unit, removes or renames, or requires a new field of the worlds that have that feature, and comes with a one-time
    migration or a rebuild. A new registry row is not a format change; it is the engine's, under its hash. Old runs replay at
    their commit; the three versions are recorded with every world and run. *Rules out:* renames at load, legacy fields,
-   compatibility shims (DR-1, DV-18); a format version for content.
+   compatibility shims (DR-1, DV-18); a format version for content. **This contradicts DV-18 as decided** ("one number for what
+   the engine reads ... hand-made world files included"); written 9 Dec without checking it, kept only as a proposal to change
+   DV-18, for Zach.
 
 **Tensions, and how the design settles them:** 1 against 8 (complete, yet shaped by hand): the stages fill whatever the pins
 and edits do not state. 2 against 9 (extensible, yet versioned): fragments version on their own, so one feature's change does
