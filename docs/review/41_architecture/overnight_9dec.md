@@ -172,3 +172,56 @@ wild's hunt (QA-66). Both kept as they are by default. A pack ox's hay is one de
 **Defaults taken:** QA-64 (an owner's primitive applied is a call of the owner), QA-65, QA-66.
 
 **Next:** milestone 5, the people, buildings and parcels owners.
+
+### Milestone 5 (WA-17): the people, buildings and parcels owners, closed 9 Dec
+
+Four more leaf owners, each the one writer of its record (or, with facets, of its fields on another's):
+
+| owner | holds | its operations |
+|---|---|---|
+| `engine/owners/people.py` | a person's record apart from the body | load person, placed, seeded; primitives depart, arrive, transit, partner; the way (chose, carried, by_day, noticed, delayed, stopped, turned_back, passed, came_in); saw_home, guarded, minded_by |
+| `engine/owners/buildings.py` | a building's record; the shelter levels' tables | load building, monument, seeded, refloored, levelled, fitted_as; at_level, lost_condition, repaired, fell_in, broke, mending; works, rooms_now, rebuilt_in, finer, fitting_work, fittings, unfinished, finished; described, line_written, line_gone, line_faded, changed; door, fire_died, fire_tonight, went_off, boiled |
+| `engine/owners/holdings.py` | a field's holdings (moved whole from farm.py) | the holdings' queries; sync; primitives set_share, shares; reaped; crop_now, soil_now, broken_now, dead_now, crop_ended, strip_dug_now, strips_now |
+| `engine/owners/parcels.py` | a parcel's ground, stocks, fence and the day's marks | load parcel, joined, stock_made, stock_gone, stock_seeded; primitives draw, add_res, set_res; stands, dead_wood, dunged, bears, year_swing; became, clearing, clearing_built, cleared_for_building, cleared_to_field; fence; hunted, slaughtered, fought |
+
+Facets (a feature the one writer of its fields on another's record): a building's smoke and the fire that hit it (process.py),
+a fitting's wear (wear.py), a raid or theft (settle.py), vermin and a weir's sections (wild/layer.py), a weir's work and gap
+(wild/weir.py); a field's works (farm.py).
+
+**Counts before and after** (`tools/arch_measure.py`):
+
+| measure | before | after | cause |
+|---|---|---|---|
+| people writes outside an owner | 70 | **12** | 21 were the measure mapping learn and the household primitives to people (now know, institutions); the 12 left are death and birth (LA-6) |
+| buildings writes outside the owner | 83 | **1** | a weir's crew, gap and sections, the wild's fields, written by world when a building is made (LA-7) |
+| parcels writes outside an owner | 105 | **1** | 17 were the measure (copies counted as records); the one left is plots changing hands, which moves claims and holdings at once (LA-10); three building raises now count under buildings |
+| buildings writes, after the raise remap | 1 | 4 | `raise` makes a building; world._new_building is not yet a leaf (LA-11) |
+| offers writes | 9 | 5 | the measure: an agreement's legs made anew from an offer's |
+| people reads | 222 | 218 | |
+| buildings reads | 352 | 353 | the measure: a comprehension's name no longer an alias outside it |
+| parcels reads | 382 | 378 | |
+| imports inside functions | 422 | 414 | the holdings' and the stocks' primitives out of world; the weir reads the levels from the owner |
+| wild's imports into the engine | 142 statements | 146 | the wild's writes to parcels now name the owner (four files) |
+| largest import cycle | 39 | 39 | the owners are leaves |
+
+**The measure, made truer twice:** a name bound in a comprehension stands for records only inside it; a name stands for what it
+was last bound to, and a new list of records is not a record (so `wk = dict(wk)` before a change, or today's kills gathered in a
+new list, is not a write). Both lowered counts only; no site appeared.
+
+**Duplicated jobs made one (LR-1):**
+- *A building's level and condition together*: `at_level`, used by the shelter's breaking (`set_level`, which keeps the camp's
+  clamp), a mend and a weir's mend; each had its own three writes.
+- *A building's rooms and its size*: `rooms_now` (four sites wrote both).
+- *Today's list of a mark on the ground* (a hunt's kills, a slaughter's, the night's fights): `_today`, used by four sites in
+  verbs, farm, settle and the wild that each rebuilt it.
+- *What a building's people will notice changed*: `changed`, used by the writing verbs and the night's fading (the verbs' own
+  `_changed` gone).
+- All: the behaviour check's six worlds unchanged and the full suite green at each verified step.
+
+**What routing did not finish (deferred):** several operations still take a shape the caller builds (a building's works, a
+fitting's work, a mending; a holding's crop; a fence), so a change to that shape still touches the caller (LA-8, LA-12); the
+fence is one feature spread over farm.py, herds.py and perceive.py (LA-12); tests set buildings' fields straight into the store
+(LA-9).
+
+**Next:** milestone 6, the wild's slots merged into general hooks, with death and birth, a building made and a parcel's plots
+changing hands as one event each that the owners answer.
