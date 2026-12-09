@@ -6,6 +6,7 @@ from cybertron2.engine import day as DY
 
 from cybertron2.engine import farm as FM, perceive as PC, settle as ST, things as TH, verbs as V
 from cybertron2.engine.here import Here, Mind
+from cybertron2.engine.owners import body as BO
 from cybertron2.engine.owners import herds as HO
 from cybertron2.engine.world import World, load_spec
 
@@ -203,7 +204,7 @@ def test_a_house_breaking_in_the_night_is_heard_and_its_roof_seen_in():
 # ---- 9. sleeping out
 def test_one_who_slept_out_in_the_frost_is_seen_so():
     w = _world(cold=True)
-    w.apply("set", "millbrook", ref=("person", "Edric"), field="slept_out", value={"day": w.d, "cold": True})
+    BO.slept_out(w, "millbrook", "Edric", w.d, True)
     rows = [f for f in PC.facts(Here(w, "Odo")) if f["about"] == ["person:Edric"] and "frost" in f["text"]]
     assert rows and _p(w, "Odo", rows[0]) >= 0.8                                    # his household
 
