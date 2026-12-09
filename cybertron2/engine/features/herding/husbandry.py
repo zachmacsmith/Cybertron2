@@ -4,6 +4,7 @@ the night (grass, what they ate in a crop, fodder from the holders' stores; hung
 from farming's farm.py, where it lived beside the crops.
 """
 from __future__ import annotations
+from cybertron2.engine.features.building import api as BL
 
 from cybertron2.engine.data import FITTINGS, ITEMS, TECHNIQUES
 from cybertron2.engine.features.herding import state as HG                          # the herds' records, inside the folder
@@ -129,7 +130,6 @@ def drive(here, a, party) -> str:
     if here.parcels()[to]["cover"] not in ("pasture", "meadow", "field", "scrub", "forest", "built", "heath", "moor", "fen", "saltmarsh"):
         raise Refused(f"beasts cannot be kept on {here.parcels()[to]['name']}")
     if here.calendar()["season"] == "winter":                                  # housed in stalls: not driven off without coming in
-        from cybertron2.engine.features.building import buildings as BL
         mine = {c["claimant"] for c in here.claims(("herd", hid))}
         held = {bid: b for bid, b in here.buildings().items() if mine & {c["claimant"] for c in here.claims(("building", bid))}}
         share, bid = BL.stall_share(h, held, head(h))
@@ -202,7 +202,6 @@ def feed(w, rec):
         got = 0.0
         stalled = 0.0
         if winter:                                                             # housed in stalls in winter (D2-45; 02zh §4)
-            from cybertron2.engine.features.building import buildings as BL
             mine = {c["claimant"] for c in w.claims_on(("herd", hid))}
             held = {bid: b for bid, b in w.s["buildings"].items() if b["node"] == node
                     and mine & {c["claimant"] for c in w.claims_on(("building", bid))}}

@@ -115,15 +115,15 @@ def ground_free(pid, p, buildings) -> int:
 
 
 # ---------------------------------------------------------------------- storage (D2-155; u5: stores.py)
-def _weight(item) -> float:
+def weight_of(item) -> float:
     return float(ITEMS.get(item, {}).get("weight", 1))
 
 
-def _floor_weight(item) -> float:
+def stacked_weight(item) -> float:
     """What a unit of a good takes of free floor, as loose weight: goods stacked by the wall (fuel, straw, hay, stone) take less than
     their kilograms (STORES `stack`: kg a space stacked, against `floor` loose; D2-288's handling units, W-97)."""
     st = (STORES.get("stack") or {}).get(item)
-    return _weight(item) * (float(STORES["floor"]) / float(st) if st else 1.0)
+    return weight_of(item) * (float(STORES["floor"]) / float(st) if st else 1.0)
 
 
 def stores(b) -> list:
@@ -145,7 +145,7 @@ def alloc(b, goods, book=None) -> dict:
             on[x["item"]] = on.get(x["item"], 0.0) + x["qty"]
     for i, q in pt["left"].items():
         on[i] = on.get(i, 0.0) + q
-    weight = pt["floor_kg"] + sum(q * _floor_weight(i) for i, q in pt["left"].items())
+    weight = pt["floor_kg"] + sum(q * stacked_weight(i) for i, q in pt["left"].items())
     spaces = int(math.ceil(weight / float(STORES["floor"]) - 1e-9)) + int(math.ceil(SR.container_spaces(goods) - 1e-9))
     return {"stores": used, "floor_weight": round(weight, 6), "floor_spaces": spaces, "on_floor": on, "portions": pt,
             "left": pt["left"]}
@@ -159,7 +159,7 @@ def free_floor(b, goods=None) -> int:
 
 
 def camp_weight(goods) -> float:
-    return sum(float(q) * _floor_weight(i) for i, q in (goods or {}).items() if q > 1e-9)
+    return sum(float(q) * stacked_weight(i) for i, q in (goods or {}).items() if q > 1e-9)
 
 
 def fits(b, goods) -> bool:
@@ -173,7 +173,7 @@ def fits(b, goods) -> bool:
 def room_for(b, goods, item) -> float:
     """How much more of a good its stores and free floor can take."""
     if b.get("structure") == "camp":                                        # D4-84
-        wt = _floor_weight(item)
+        wt = stacked_weight(item)
         return max(0.0, float(SPACE["camp_store"]) - camp_weight(goods)) / wt if wt > 0 else float("inf")
     if exempt(b):
         return float("inf")

@@ -166,6 +166,7 @@ def test_the_capacity_check_for_a_small_village():
 
 def test_every_sign_row_reads_its_context_and_the_new_ones_fire():
     from cybertron2.engine import signs as SG
+    from cybertron2.engine.features.building import api as BG
     w = world(alder_copse=COPSE)
     here = Here(w, "Edric")
     mother = next(n for n, a in w.s["people"].items() if a["sex"] == "f" and a["stage"] == "adult" and w.at(n) == "millbrook")
@@ -176,7 +177,7 @@ def test_every_sign_row_reads_its_context_and_the_new_ones_fire():
     b["unfinished"] = {"blueprint": "small room", "units_left": 3}
     w.s["parcels"]["alder_copse"].update(cover="scrub", was="forest")
     fired = set()
-    for rows, xs in ((SG.BUILDING, [SG.building_context(here, bid) for bid in here.buildings()]),
+    for rows, xs in ((BG.BUILDING, [BG.building_context(here, bid) for bid in here.buildings()]),
                      (SG.PERSON, [SG.person_context(here, n) for n in here.people()]),
                      (SG.WILD, [SG.context(here, pid) for pid in here.parcels()])):
         for x in xs:

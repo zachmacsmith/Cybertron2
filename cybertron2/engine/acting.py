@@ -11,6 +11,19 @@ from cybertron2.engine.here import Refused, show
 from cybertron2.engine.owners import goods as GO
 
 
+def qty(x, default=1.0) -> float:
+    """An act's quantity argument as a positive number (`default` when it is not given); a refusal otherwise."""
+    if x is None:
+        return default
+    try:
+        q = float(x)
+    except (TypeError, ValueError):
+        raise Refused("qty must be a number")
+    if q <= 0:
+        raise Refused("qty must be positive")
+    return q
+
+
 def names(x) -> list:
     """People named in an act's "with": a list, or words joined by commas or "and"."""
     if isinstance(x, (list, tuple)):

@@ -2,13 +2,12 @@
 """
 from __future__ import annotations
 
-from cybertron2.engine.features.building import state as BD
+from cybertron2.engine.features.building import api as BL
 from cybertron2.engine.features.wild import gear as GR
 from cybertron2.engine.features.wild import runs as RU
 from cybertron2.engine.features.wild import riverside as WRS
 from cybertron2.engine.features.wild import layer as WL
 from cybertron2.engine.data import WATER_WORKS
-from cybertron2.engine.features.building import buildings as BL
 
 
 def is_weir(b) -> bool:
@@ -110,7 +109,7 @@ def _weir_wear(w, m, bid, b, flow) -> list:
         best = max(int(sc["level"]) for sc in secs)
         if best != BL.level(b):
             BL.set_level(w, node, bid, best)
-        BD.broke(w, node, bid, level=best, by=[flow] + (["ice"] if ice > 1 else []), sections=lost)
+        BL.broke(w, node, bid, level=best, by=[flow] + (["ice"] if ice > 1 else []), sections=lost)
     return lost
 
 

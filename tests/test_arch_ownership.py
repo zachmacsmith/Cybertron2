@@ -37,7 +37,7 @@ READS = {  # per record kind: places that reach it from outside its owner
     "acts": 1,
     "agreements": 7,
     "books": 11,
-    "buildings": 353,
+    "buildings": 318,
     "claims": 6,
     "containers": 192,
     "events": 9,
@@ -49,7 +49,7 @@ READS = {  # per record kind: places that reach it from outside its owner
     "mind": 4,
     "nodes": 78,
     "offers": 9,
-    "parcels": 369,
+    "parcels": 367,
     "people": 218,
     "roads": 49,
     "unknown": 0,
@@ -95,6 +95,11 @@ READS = {  # per record kind: places that reach it from outside its owner
 # parcels' owner (four files), where they wrote through set_res, set and the store.
 # buildings writes 1 -> 4, parcels 4 -> 1 (9 Dec): raise makes a building on a parcel (world.p_raise, through world._new_building,
 # not yet a leaf), so the measure counts its three applications in verbs.py under buildings, where it counted them under parcels.
+# building's names 44 -> 46, reads 319 -> 283 (9 Dec, DA-24 item 4, rule E.2): a building's name and its store read through two
+# named queries (building's name_of, store_of) in verbs, prompt, perceive and process, where 36 sites read the record; the
+# buildings reads outside their owner 354 -> 318 with them.
+# buildings reads 353 -> 354 (9 Dec): a camp falling in, moved from night.py to building/night.py, reads the buildings through
+# w.s, which the measure follows, where night.py's part read them through n.w.s, which it does not: the same read, now seen.
 # slot kinds 44 -> 42, the core's reads of the packages 46 -> 44, imports inside functions 414 -> 412 (9 Dec, QA-67): a renewal
 # rule is one record (rule, context, after), read once by renewal.py, so night.py reads none; world.py imports the packages once.
 # slot kinds 42 -> 38 (9 Dec, QA-67): a monument kind is one record (site, upgrade, repair, sound, broke_signs), found by the
@@ -201,7 +206,26 @@ READS = {  # per record kind: places that reach it from outside its owner
 # 0 (FEATURE_RECORDS farming: s["farming"], read by nothing outside its folder). Names 45 -> 41: world registers farming's
 # primitives as one table (PRIMITIVES, for p_reap, p_set_share, p_shares); herding's trample asks trampled, where it read the
 # holding's record (field, record) and wrote its crop (crop_now) itself.
-OTHER = {"largest import cycle": 42, "imports inside functions": 306, "wild imports out of its folder": 107, "modules wild imports": 34, "wild slot kinds": 19,
+# building's interface (9 Dec, DA-24 item 4): the largest cycle 41 -> 42 (building/api.py, one more module in the cycle the core and
+# buildings.py already formed, no new dependency); imports inside functions 316 -> 305 (every inner building import hoisted, the
+# interface being a leaf); the wild 106 -> 105 and 34 -> 33 (mills.py imports building once, not state and buildings).
+# building's acts into building (9 Dec, DA-24 item 4): the largest cycle 42 -> 43 (building/acts.py, moved from verbs.py, in the
+# same cycle); imports inside functions 305 -> 306 (building's interface loads its acts on first use). Building's names 68 -> 57
+# and reads 347 -> 328: verbs hands build, write, erase and the repair yield to it; core importers 10 -> 11: shapes asks building
+# whether a build reads its own words (build_reads, which verbs answered).
+# building's signs into building (9 Dec, DA-24 item 4): the largest cycle 43 -> 44 (building/signs.py, moved from signs.py, in the
+# same cycle, as herding's and farming's signs); imports inside functions 306 -> 307 (its interface loads them on first use);
+# building's core importers 11 -> 12 and names 57 -> 58: signs.facts calls building_signs where it built and emitted them.
+# building's seed steps into building (9 Dec, DA-24 item 4): the largest cycle 44 -> 45 (building/seed.py, moved from world.py,
+# loaded on first use through building's interface and reading it, as its acts and signs do).
+# building's night into building (9 Dec, DA-24 item 4): the largest cycle 45 -> 46 (building/night.py, loaded on first use
+# through building's interface and reading it).
+# building's prompt words into building (9 Dec, DA-24 item 4): the largest cycle 46 -> 47 (building/words.py, loaded on first use
+# through building's interface and reading it); imports inside functions 307 -> 308 (that first use).
+# building merged onto farming (9 Dec, DA-24 item 4 onto item 3): the largest cycle 42 -> 48, building's six modules (api, acts,
+# signs, seed, night, words) in the cycle the core already formed, each counted as on its lane (41 -> 47); imports inside
+# functions 306 -> 298, the wild 107 -> 106 and 34 -> 33 and parcels reads 369 -> 367, both lanes' falls together.
+OTHER = {"largest import cycle": 48, "imports inside functions": 298, "wild imports out of its folder": 106, "modules wild imports": 33, "wild slot kinds": 19,
          "core reads of the packages": 48,
          "woods imports out of its folder": 7, "modules woods imports": 7, "woods slot kinds": 5}
 
@@ -212,7 +236,7 @@ OTHER = {"largest import cycle": 42, "imports inside functions": 306, "wild impo
 FEATURES = {
     "herding": {"core": 10, "features": 4, "outside": 0, "names": 37, "past interface": 0, "reads": 16},
     "farming": {"core": 14, "features": 7, "outside": 7, "names": 41, "past interface": 0, "reads": 0},   # herding's husbandry and signs (item 2); names 45 -> 46: the seed step out of world (seed_soil, seed_field for normalise_crop), seed_soil goes with the state move
-    "building": {"core": 10, "features": 3, "outside": 3, "names": 68, "past interface": 16, "reads": 347},
+    "building": {"core": 12, "features": 3, "outside": 3, "names": 46, "past interface": 0, "reads": 283},
     "wild": {"core": 1, "features": 0, "outside": 3, "names": 21, "past interface": 0, "reads": 0},
     "woods": {"core": 0, "features": 0, "outside": 2, "names": 4, "past interface": 0, "reads": 0},   # its interface (api.py), 9 Dec
     "life": {"core": 10, "features": 1, "outside": 3, "names": 23, "past interface": 0, "reads": 0},   # its interface (api.py)

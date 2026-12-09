@@ -461,3 +461,39 @@ def test_one_who_knows_nobody_gets_a_valid_schema_with_names_left_free():
                 yield from enums(v)
     assert [] not in list(enums(s))
     assert "enum" not in s["properties"]["tell"]["items"]["properties"]["to"]
+
+
+def test_a_buildings_fields_are_declared_once_and_checked_at_load():
+    """DA-24 rule C: a world file's building entry of the wrong type is refused, naming the building and the field; every seeded
+    record has building's declared fields, of their types (a raised one is not checked)."""
+    import pytest
+    from cybertron2.engine.features.building import api as BA
+    spec = load_spec(SPEC)
+    bid = next(iter(spec["buildings"]))
+    bad = copy.deepcopy(spec)
+    bad["buildings"][bid]["condition"] = "sound"
+    with pytest.raises(ValueError, match=f"building '{bid}' in the world file: field 'condition' must be int"):
+        World(bad)
+    w = world()
+    BA.check(w.s)
+    b = w.s["buildings"][bid]
+    w.s["buildings"]["x"] = {**b, "fire": 0}
+    with pytest.raises(ValueError, match="building 'x': field 'fire'"):
+        BA.check(w.s)
+
+
+def test_a_painted_line_on_wattle_fades_with_a_break_in_levels_as_without(monkeypatch):
+    """building_lines.md: one painted line on a wattle building fades with each break; with shelter in levels a lost level is the
+    break (DA-24 item 4, E.4: it faded only without levels)."""
+    from cybertron2.engine.features.building import api as BA, night as BN
+    w = world()
+    bid = next(b for b, x in w.s["buildings"].items() if x["name"] == "Hobb House")
+    w.s["buildings"][bid]["structure"] = "wattle"
+    assert do(w, "Margery", do="write", at="Hobb House", text="Margery's house").startswith("You painted over the door of Hobb House")
+    w.s["buildings"][bid]["level"] = 5
+    monkeypatch.setattr(BN, "wear", lambda w_, b_, x_, p_: b_ == bid)          # tonight's weather takes a level from it alone
+    rec = {"breaks": []}
+    BA.breaks(w, rec, True)
+    b = w.s["buildings"][bid]
+    assert rec["breaks"] == [bid] and not [ln for ln in b["lines"] if ln.get("how") == "paint"]
+    assert "have faded away with the damp" in b["changes"][-1]["text"]

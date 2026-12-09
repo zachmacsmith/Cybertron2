@@ -10,6 +10,7 @@ from cybertron2.engine import data as _DT, environment as _EV, journal as _JN, l
 from cybertron2.engine.features.life import api as _LF
 from cybertron2.engine.features.farming import api as _FM
 from cybertron2.engine.features.herding import api as _HG
+from cybertron2.engine.features.building import api as _BL
 from cybertron2.engine import things as _TH, verbs as _VB
 from cybertron2.engine.here import Here as _Here
 from cybertron2.engine.world import World as _World
@@ -79,7 +80,7 @@ def fresh_world(spec) -> _World:
 
 # ---------------------------------------------------------------------------------------------------- what the engine computes
 parcel_signs = _SG.context                         # (here, pid): what a parcel is like, as its signs are derived
-building_signs = _SG.building_context              # (here, bid)
+building_signs = _BL.building_context              # (here, bid)
 weather, words, wet, snow_lying = _EV.weather, _EV.words, _EV.wet, _EV.snow_lying
 from cybertron2.engine import climate as _CL                                # the weather scheduler (D4-109, D4-110, D4-111)
 climate_on, climate_env, climate_region, climate_storms, storm_coming, frost = _CL.on, _CL.env, _CL.region, _CL.storms, _CL.storm_coming, _CL.frost
@@ -211,7 +212,7 @@ def default_repo() -> str:
 TOUCHPOINTS = {
     "tables": ["ITEMS", "CLEARING", "BLUEPRINTS", "THINGS", "EVENT_EXTENT", "COVERS", "CROPS", "FITTINGS", "FENCES", "WEATHER", "LAYOUT", "TERRAIN",
                "LANDMARKS", "TECHNIQUES"],
-    "functions": [(_SG, "context"), (_SG, "building_context"), (_EV, "weather"), (_EV, "words"), (_EV, "wet"), (_EV, "snow_lying"), (_EV, "felled"),
+    "functions": [(_SG, "context"), (_BL, "building_context"), (_EV, "weather"), (_EV, "words"), (_EV, "wet"), (_EV, "snow_lying"), (_EV, "felled"),
                   (_EV, "smoky"), (_EV, "crop_high"), (_EV, "visibility"), (_FM, "soil_word"), (_HG, "head"), (_LF, "showing"), (_TH, "spot_of"),
                   (_TH, "at_node"), (_TH, "body_state"), (_TH, "rotting"), (_TH, "carcass_fresh"), (_TH, "KINDS"), (_RD, "position"), (_RD, "challenge"),
                   (_VB, "verb_units"), (_VB, "VERB"), (_JN, "checkpoint"), (_LY, "route"),

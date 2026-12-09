@@ -9,9 +9,9 @@ import math
 
 from cybertron2.engine import fuel as FL, knowledge as KN, perceive as PC, verbs as V
 from cybertron2.engine.features.farming import api as FM
-from cybertron2.engine.features.building import buildings as BL
+from cybertron2.engine.features.building import api as BL
 from cybertron2.engine import packs as PK
-from cybertron2.engine.data import FUSE, ITEMS, MODIFIERS, MONUMENTS, TECHNIQUES, TIERS
+from cybertron2.engine.data import FUSE, ITEMS, MODIFIERS, TECHNIQUES
 from cybertron2.engine.here import CONDITION, show
 from cybertron2.engine.world import show_fine
 from cybertron2.engine import night as N
@@ -171,21 +171,6 @@ def _kin_lines(mind) -> list:
     return out
 
 
-def _ground_words(here, pid, p) -> str:
-    """A parcel's ground as anyone there sees it (D2-164, D2-154): on built ground and scrub, its buildings and its ground in spaces,
-    used and free; on fields, pasture and meadow, its size in plots."""
-    total = BL.ground_total(p)
-    if total > 0:
-        n = sum(1 for b in here.buildings().values() if b["parcel"] == pid)
-        used = BL.ground_used(pid, p, here.buildings())
-        word = "built ground" if p["cover"] == "built" else p["cover"]
-        room = f"room for {total - used} more spaces" if used < total else "no room left"
-        return f"{word}; {n} building{'s' if n != 1 else ''}, {used} of {total} spaces used, {room}"
-    if p["cover"] in ("field", "pasture", "meadow"):
-        return f"{p['cover']}; {p['size']:g} plot{'s' if p['size'] != 1 else ''}"
-    return p["cover"]
-
-
 def _share_words(here, pid, p) -> list:
     """What stands on a field and who holds its plots (D2-163, D2-172): 'barley on 4 (Reeds 3, Webbs 1), beans on 1 (Coles), 1 fallow'
     and 'held: Reeds 3, Webbs 2, Coles 1' (with disputes: 'the Wynns claim 2 of the Reeds' plots'). A parcel held whole keeps its
@@ -215,7 +200,7 @@ def _place_lines(here, mind=None) -> list:
                        and ((d.get("yield") or {}).get("kind") != "gate" or not FM.ready(here, t, pid))})   # a gate only where one is
         shares = _share_words(here, pid, p)
         held = "" if any(x.startswith("held: ") for x in shares) else _holders(here, ("parcel", pid))
-        bits = [_ground_words(here, pid, p)] + shares + ([f"held by {held}"] if held else []) \
+        bits = [BL.ground_words(here, pid, p)] + shares + ([f"held by {held}"] if held else []) \
             + ([_fence_words(p["fence"])] if p.get("fence") else []) + (["here one can " + ", ".join(what)] if what else [])
         bs = [b["name"] + (" (half built)" if b.get("unfinished") else "") for b in here.buildings().values() if b["parcel"] == pid]
         if bs:
@@ -229,32 +214,8 @@ def _place_lines(here, mind=None) -> list:
     for bid, b in here.buildings().items():
         if b.get("unfinished"):
             continue
-        out.append(building_line(here, bid))
+        out.append(BL.building_line(here, bid, _holders(here, ("building", bid))))
     return out
-
-
-def building_line(here, bid) -> str:
-    """A building as anyone here sees it (02zh §9): what it is, its rooms and storeys, its floor used and free, its tier, who holds
-    it, and its description, quoted as its builders' words."""
-    b = here.buildings()[bid]
-    held = _holders(here, ("building", bid))
-    tw = TIERS[BL.tier(b)]["words"]
-    if b.get("monument"):
-        what = MONUMENTS[b["monument"]]["label"]
-        what = (f"a grand {what[2:]}" if BL.tier(b) == "grand" else f"{what}, {tw}") if tw else what
-        head = f"- {b['name']}: {what}"
-    else:
-        tier = ("grand" if BL.tier(b) == "grand" else tw)
-        rooms = BL.room_words(b) if b["structure"] != "camp" else ""
-        storeys = BL.storeys(b)
-        head = (f"- {b['name']}: {b['structure']}" + (f", {tier}" if tier else "") + (f", {rooms}" if rooms else "")
-                + (f" in {storeys} storeys" if storeys > 1 else "") + f"; {BL.space_words(b, here.stock(bid))}")
-        wk = b.get("works")
-        if wk:
-            head += f"; {V._works_words(wk)} under way"
-    head += "".join(f(here, b) for f in PKG.hook("building.line"))      # a package's own: a weir's gap and sections
-    desc = (b.get("description") or {}).get("text")
-    return head + (f"; held by {held}" if held else "") + (f"; its builders' words: \u201c{BL.cap_text(desc, 'description')}\u201d" if desc else "")
 
 
 def _beast_lines(here, mind) -> list:
@@ -407,15 +368,15 @@ def _house_lines(here, mind) -> list:
             out.append("Your household has no house here.")
         hosts = [b for b, x in here.buildings().items() if "access" in here.rights(("building", b))]
         feed = [b for b in hosts if "withdrawal" in here.rights(("building", b))]
-        out.append("Tonight: " + (f"you may sleep at {', '.join(here.buildings()[b]['name'] for b in hosts)}" if hosts else "nobody has let you in here yet")
-                   + (f", and eat from {', '.join(here.buildings()[b]['name'] for b in feed)}'s store" if feed else
+        out.append("Tonight: " + (f"you may sleep at {', '.join(BL.name_of(here, b) for b in hosts)}" if hosts else "nobody has let you in here yet")
+                   + (f", and eat from {', '.join(BL.name_of(here, b) for b in feed)}'s store" if feed else
                       "; away from a store you may take from, you eat only what you carry") + ".")
     others = [b for b in homes if not here.buildings()[b]["fittings"].get("beds")]
     if others:
-        out.append("Also yours here: " + "; ".join(f"{here.buildings()[b]['name']} (store: " + (", ".join(f"{show(q)} {i}" for i, q in
+        out.append("Also yours here: " + "; ".join(f"{BL.name_of(here, b)} (store: " + (", ".join(f"{show(q)} {i}" for i, q in
                    sorted(here.stock(b).items()) if q > 0.05) or "empty") + ")" for b in others) + ".")
         for bid in others:                                                     # known without a roll (brief 4c §6.4)
-            nm = here.buildings()[bid]["name"]
+            nm = BL.name_of(here, bid)
             kn = [x.replace(f"{nm} has no", "it has no", 1) for x in house_known(here, bid)]
             if kn:
                 out.append(f"{nm}: " + "; ".join(kn) + ".")

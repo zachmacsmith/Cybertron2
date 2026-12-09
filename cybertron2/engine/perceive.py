@@ -23,7 +23,7 @@ from cybertron2.engine.features.herding import api as HG
 from cybertron2.engine.features.farming import api as FM
 from cybertron2.engine.data import COVERS, FITTINGS, NOTICING, RESOURCES, TECHNIQUES
 from cybertron2.engine.here import Here, Mind
-from cybertron2.engine.features.building import buildings as BL
+from cybertron2.engine.features.building import api as BL
 from cybertron2.engine import layout as LY
 from cybertron2.engine import lore as LO
 from cybertron2.engine import packages as PKG
@@ -665,7 +665,7 @@ def resolve_target(here, x):
         return f"person:{who}", who
     bid = here.building(s)
     if bid:
-        return f"building:{bid}", here.buildings()[bid]["name"]
+        return f"building:{bid}", BL.name_of(here, bid)
     pid = here.parcel(s)
     if pid:
         return f"parcel:{pid}", here.parcels()[pid]["name"]

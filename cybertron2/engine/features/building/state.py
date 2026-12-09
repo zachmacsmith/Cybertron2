@@ -16,9 +16,88 @@ CAMP_LEVELS = {5: "standing", 2: "damaged", 0: "down"}
 COND_OF_LEVEL = {5: 2, 4: 2, 3: 2, 2: 1, 1: 1, 0: 0}
 LEVEL_OF_COND = {2: 5, 1: 2, 0: 0}
 
+# A building's fields, declared once (DA-24 rule C): every building has these, seeded or raised: {field: (type, unit, default)}. A
+# default of REQUIRED has none: the world file or the raise gives it. The rest are facets other features keep on it (a fire row's
+# smoke, a weir's crew), or it gains as it lives (level with shelter in levels, monument, lasts_until, fitting_work, works, ...).
+REQUIRED = object()
+_OR_NONE = type(None)
+FIELDS = {
+    "node": (str, "a place's id: the node it stands at", REQUIRED),
+    "parcel": (str, "a parcel's id: the lot it stands on", REQUIRED),
+    "name": (str, "words", REQUIRED),
+    "structure": (str, "what it is built of: wattle, timber, stone, camp; a monument's own", "wattle"),
+    "size": (int, "spaces of floor: its rooms' floor together", REQUIRED),
+    "rooms": (list, "[{kind, floor, storey}]", REQUIRED),
+    "fittings": (dict, "{fitting: how many}", {}),
+    "condition": (int, "2 sound, 1 damaged, 0 ruined", 2),
+    "door": (str, "open, shut or barred", "open"),
+    "fire": (bool, "a fire lit in it last night", False),
+    "stock": (str, "its store's container id", REQUIRED),
+    "unfinished": ((dict, _OR_NONE), "{blueprint, units_left} while its work is left; None once built", None),
+    "tier": (str, "plain, fine, rich or grand", "plain"),
+    "description": ((dict, _OR_NONE), "{text, by, day}: its builders' words; None without", None),
+    "lines": (list, "[{slot, text, by, day, how, was}]: lines written on it", []),
+    "changes": (list, "what its people will notice the next time they see it, the last twenty", []),
+}
+# A building's entry in a world file: {field: type}; checked when the world loads. A package's own fields (a weir's crew, gap and
+# sections) are its package's to check; others (size, keeper) the engine does not read.
+SPEC = {"name": str, "parcel": str, "structure": str, "rooms": list, "fittings": dict, "condition": int, "door": str, "stock": dict,
+        "unfinished": dict, "tier": str, "monument": str, "description": str, "household": str, "lines": list, "fitting_work": dict,
+        "lasts_until": int, "level": int, "free": (int, float)}
+
+
+def _name(t) -> str:
+    return " or ".join(x.__name__ for x in t) if isinstance(t, tuple) else t.__name__
+
+
+def _is(v, t) -> bool:
+    """Of type t; a bool counts as one only where t is bool."""
+    return isinstance(v, t) and (not isinstance(v, bool) or t is bool or (isinstance(t, tuple) and bool in t))
+
+
+def check_spec(spec) -> None:
+    """A world file's buildings, by the fields declared in SPEC: a wrong type is refused, naming the building and the field."""
+    for bid, b in (spec.get("buildings") or {}).items():
+        if not isinstance(b, dict):
+            raise ValueError(f"building {bid!r} in the world file: an entry of fields, not {b!r}")
+        for f, t in SPEC.items():
+            if f in b and not _is(b[f], t):
+                raise ValueError(f"building {bid!r} in the world file: field {f!r} must be {_name(t)}, not {b[f]!r}")
+        if not b.get("parcel"):
+            raise ValueError(f"building {bid!r} in the world file: field 'parcel' is required")
+
+
+def check(s) -> None:
+    """Every building's record has each field in FIELDS, of its type (after seeding): else refused, naming the building and the field."""
+    for bid, b in s["buildings"].items():
+        for f, (t, unit, _) in FIELDS.items():
+            if f not in b:
+                raise ValueError(f"building {bid!r}: field {f!r} ({unit}) is missing")
+            if not _is(b[f], t):
+                raise ValueError(f"building {bid!r}: field {f!r} ({unit}) must be {_name(t)}, not {b[f]!r}")
+
 
 def _set(w, at, bid, field, value):
     w.apply("set", at, ref=("building", bid), field=field, value=value)
+
+
+# ---------------------------------------------------------------------------------------------------------------------- queries
+def _rec(x, bid) -> dict:
+    """A building's record, read through x: a Here or a NodeView (one at its node only, as its buildings() gives them), a World or
+    the state."""
+    if callable(getattr(x, "buildings", None)):
+        return x.buildings()[bid]
+    return (x.s if hasattr(x, "s") else x)["buildings"][bid]
+
+
+def name_of(x, bid) -> str:
+    """A building's name (E.2: a named query, where the record was read)."""
+    return _rec(x, bid)["name"]
+
+
+def store_of(x, bid) -> str:
+    """A building's store: its container's id."""
+    return _rec(x, bid)["stock"]
 
 
 # ---------------------------------------------------------------------------------------------------------------------- load
