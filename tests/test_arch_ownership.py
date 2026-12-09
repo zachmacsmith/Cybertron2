@@ -227,7 +227,9 @@ READS = {  # per record kind: places that reach it from outside its owner
 # functions 306 -> 298, the wild 107 -> 106 and 34 -> 33 and parcels reads 369 -> 367, both lanes' falls together.
 # roads' interface (9 Dec, the roads carve): the largest cycle 48 -> 49 (roads/api.py, one more module in the cycle roads.py and the
 # core already formed); imports inside functions 298 -> 294 (every inner roads import hoisted, the interface being a leaf).
-OTHER = {"largest import cycle": 49, "imports inside functions": 294, "wild imports out of its folder": 106, "modules wild imports": 33, "wild slot kinds": 19,
+# roads' signs into roads (9 Dec, the roads carve): the largest cycle 49 -> 50 (roads/signs.py, moved from signs.py, loaded on first
+# use through roads' interface and reading it, as herding's, farming's and building's signs are).
+OTHER = {"largest import cycle": 50, "imports inside functions": 294, "wild imports out of its folder": 106, "modules wild imports": 33, "wild slot kinds": 19,
          "core reads of the packages": 42,
          "woods imports out of its folder": 7, "modules woods imports": 7, "woods slot kinds": 5}
 
@@ -236,7 +238,7 @@ OTHER = {"largest import cycle": 49, "imports inside functions": 294, "wild impo
 # and modules outside the engine importing it; the names they use; the outside modules importing any module of it but its public
 # interface (every importer, until it has one); reads of its records from outside the folder. Each only falls.
 FEATURES = {
-    "herding": {"core": 9, "features": 5, "outside": 0, "names": 37, "past interface": 0, "reads": 16},   # core 10 -> 9, features 4 -> 5: roads.py, which leads oxen on the road, moved into features/roads (its own folder)
+    "herding": {"core": 9, "features": 6, "outside": 0, "names": 37, "past interface": 0, "reads": 16},   # core 10 -> 9, features 4 -> 5: roads.py, which leads oxen on the road, moved into features/roads (its own folder); features 5 -> 6: roads/signs.py asks herding whether a party leads a pack ox
     "farming": {"core": 14, "features": 7, "outside": 7, "names": 41, "past interface": 0, "reads": 0},   # herding's husbandry and signs (item 2); names 45 -> 46: the seed step out of world (seed_soil, seed_field for normalise_crop), seed_soil goes with the state move
     "building": {"core": 12, "features": 3, "outside": 3, "names": 52, "past interface": 0, "reads": 281},   # names 46 -> 52: a fitting's wear moved in (QA-94), verbs asks six of its names through the interface where it imported engine/wear.py
     "wild": {"core": 1, "features": 0, "outside": 3, "names": 21, "past interface": 0, "reads": 0},

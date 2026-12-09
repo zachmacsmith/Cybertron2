@@ -203,7 +203,8 @@ def test_the_five_signs_that_directed_acts_are_observations():
     from cybertron2.engine import signs as SG
     from cybertron2.engine.features.wild import kinds as WK
     from cybertron2.engine.features.farming import signs as FSG          # the crop rows (farming's signs, DA-24 item 3)
-    text = inspect.getsource(WK) + inspect.getsource(SG) + inspect.getsource(FSG)
+    from cybertron2.engine.features.roads import signs as RSG             # the road's rows (roads' signs, the roads carve)
+    text = inspect.getsource(WK) + inspect.getsource(SG) + inspect.getsource(FSG) + inspect.getsource(RSG)
     for order in ("set the traps tonight", "net them, or draw the hatches", "the traps and the weirs on the river will fill",
                   "watch it or bring it in", "it must be cut tomorrow or lost"):
         assert order not in text
