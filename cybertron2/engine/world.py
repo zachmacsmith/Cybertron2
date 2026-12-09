@@ -43,6 +43,7 @@ from cybertron2.engine.amounts import show, show_fine  # noqa: F401  (read throu
 from cybertron2.engine.owners import body as BO
 from cybertron2.engine.owners import goods as GO
 from cybertron2.engine.owners import herds as HO
+from cybertron2.engine.owners import people as PE
 from cybertron2.engine.owners import sets as SE
 from cybertron2.engine.data import FITTING_ALIAS, ITEMS, PHYSICS, RESOURCES, SEASONS, TOOLS, WEAPONS
 from cybertron2.engine import labour as LA
@@ -657,21 +658,6 @@ def p_plots(w, parcel, frm, to, n, why="sold"):
     return cid
 
 
-def p_depart(w, person, road, to):
-    a = w.s["people"][person]
-    r = w.s["roads"][road]
-    a["transit"] = {"road": road, "from": a["at"], "to": to, "left": w.d, "arrive": w.d + r["days"]}
-    a["at"] = None
-    return a["transit"]
-
-
-def p_arrive(w, person):
-    a = w.s["people"][person]
-    t = a["transit"]
-    a["at"], a["transit"] = t["to"], None
-    return t
-
-
 def p_die(w, person, cause, to=None):
     """Death (09 §2d, D2-87, D2-96): the body lies where one died, at a parcel of the node or on the road, with what one carried (or
     a killer takes what one carried)."""
@@ -720,12 +706,6 @@ def p_set_res(w, parcel, key, fields, init=None):
         res[key] = dict(init or {"S": 0.0, "K": 0.0, "r": 0.0})
     res[key].update(fields)
     return dict(res[key])
-
-
-def p_transit(w, person, fields):
-    """A traveller's journey record updated (its choices, where it was last, what it noticed: world/roads.md)."""
-    w.s["people"][person]["transit"].update(fields)
-    return fields
 
 
 def p_traces(w, add, day):
@@ -779,20 +759,6 @@ def p_born(w, mother, father=None):
         w.s["mind"][name]["kin"][x] = {"rel": theirs, "lives": lives, "household": w.household_of(x), "alive": True, "seen": w.d}
         w.s["mind"][x]["kin"][name] = {"rel": mine, "lives": lives, "household": hh, "alive": True, "seen": w.d}
     return name
-
-
-def p_partner(w, person, other, on=True):
-    """A partnership made (both chose it) or ended (D2-140); it is in the family tree."""
-    a, b = w.s["people"][person], w.s["people"][other]
-    if on:
-        for x in (a, b):
-            if x.get("partner") in w.s["people"]:
-                w.s["people"][x["partner"]]["partner"] = None
-        a["partner"], b["partner"] = other, person
-        a.pop("widowed_of", None), b.pop("widowed_of", None)
-    else:
-        a["partner"] = b["partner"] = None
-    return on
 
 
 def p_office(w, inst, field, value, by=None):
@@ -888,12 +854,12 @@ PRIMITIVES = {
     "set_share": (p_set_share, _r("parcel", "parcel")),
     "shares": (p_shares, _r("parcel", "parcel")),
     "plots": (p_plots, _r("parcel", "parcel")),
-    "depart": (p_depart, _r("person", "person")),
-    "arrive": (p_arrive, lambda kw: []),                                   # checked by arrival: the person is on the road
+    "depart": (PE.p_depart, _r("person", "person")),
+    "arrive": (PE.p_arrive, lambda kw: []),                                   # checked by arrival: the person is on the road
     "harm": (BO.p_harm, _r("person", "person")),
     "die": (p_die, _r("person", "person")),
     "born": (p_born, _r("person", "mother")),
-    "partner": (p_partner, lambda kw: [("person", kw["person"]), ("person", kw["other"])]),
+    "partner": (PE.p_partner, lambda kw: [("person", kw["person"]), ("person", kw["other"])]),
     "office": (p_office, _r("person", "by")),
     "learn": (p_learn, _r("person", "person")),
     "new_thing": (GO.p_new_thing, _r("parcel", "parcel")),
@@ -905,7 +871,7 @@ PRIMITIVES = {
     "leg": (p_leg, lambda kw: []),
     "close_agreement": (p_close_agreement, lambda kw: []),
     "set_res": (p_set_res, _r("parcel", "parcel")),
-    "transit": (p_transit, _r("person", "person")),
+    "transit": (PE.p_transit, _r("person", "person")),
     "traces": (p_traces, lambda kw: []),                                   # at the road the party is on (checked by the caller)
     "set_wild": (p_set_wild, lambda kw: []),                               # the wild layer's state (D2-199), at the area's node
 }

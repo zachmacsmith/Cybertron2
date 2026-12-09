@@ -34,6 +34,7 @@ PKG = ROOT / "cybertron2"
 OWNERS = {
     "herds": ("engine/owners/herds.py",),
     "containers": ("engine/owners/goods.py",),
+    "people": ("engine/owners/people.py",),
     "wild": ("wild/",),
     "mind": ("engine/minds.py",),
 }
@@ -47,6 +48,7 @@ FACETS = {("containers", f): "engine/owners/dead.py" for f in ("cairn", "cairn_d
          {("containers", f): "engine/owners/sets.py" for f in ("set", "catch", "caught", "robbed", "robbed_by", "parcel", "gear", "pieces",
                                                                "lost")} | \
          {("containers", "lot"): "engine/process.py"} | \
+         {("people", "chore_carry"): "engine/book.py", ("people", "plan_next"): "engine/day.py"} | \
          {("people", f): "engine/owners/body.py" for f in ("walked", "tired", "slept_out", "stage", "pregnant", "father", "gap_until",
                                                            "cared")}
 

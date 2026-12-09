@@ -26,7 +26,7 @@ WRITES = {  # per record kind: places that change it from outside its owner
     "nodes": 2,
     "offers": 9,
     "parcels": 105,
-    "people": 49,
+    "people": 40,
     "roads": 4,
     "unknown": 5,
     "waters": 0,
