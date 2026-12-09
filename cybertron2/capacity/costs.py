@@ -20,7 +20,7 @@ from cybertron2.engine.data import CLEARING, FITTINGS, ITEMS, PHYSICS, ROOMS, TE
 from cybertron2.capacity import food as FD, rotation as RO
 from cybertron2.capacity import cal as CAL
 from cybertron2.capacity import graph as GRA
-from cybertron2.engine.features.building import buildings as BU
+from cybertron2.engine.features.building import api as BL
 
 
 def worker_day(w) -> float:
@@ -143,7 +143,7 @@ def upkeep_a_building(w, b, emb) -> float:
     p = PHYSICS["breaks"]
     k = float(p["structure"].get(b.get("structure"), 1.0))
     breaks = sum((float(p["cold"]) * c + float(p["p"]) * (1 - c)) * k for c in _cold(w, b))      # where it stands (D4-111)
-    need = BU.repair_need(b)
+    need = BL.repair_need(b)
     return breaks * (float(need["units"]) + sum(float(q) * emb.get(m_, (0.0, ""))[0] for m_, q in need["materials"].items()))
 
 

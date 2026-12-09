@@ -6,6 +6,7 @@ Here acts only through the chokepoint at its own node: `here.apply(primitive, ..
 primitive that touches anything elsewhere fails as an engine fault.
 """
 from __future__ import annotations
+from cybertron2.engine.features.building import api as BL
 
 from cybertron2.engine import minds as MD
 from cybertron2.engine.world import CONDITION, STAGES, Refused, show  # noqa: F401  (re-exported for the agent-facing modules)
@@ -307,7 +308,6 @@ class Here:
 
     def levels_on(self) -> bool:
         """Shelter in levels in this world (brief 4 §3)."""
-        from cybertron2.engine.features.building import buildings as BL
         return BL.levels_on(self._w)
 
     def place_name(self, nid) -> str:

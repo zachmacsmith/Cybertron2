@@ -30,6 +30,7 @@ One feature unit (D2-244; feature_packages.md §9.1, §10):
   - what each sees: `rules_block` (the system prompt), `reading`, `morning_lines`, the day's record in today["book"].
 """
 from __future__ import annotations
+from cybertron2.engine.features.building import api as BL
 
 import json
 import re
@@ -476,7 +477,6 @@ def cond_holds(w, hh, node, c, name, who=None) -> bool:
         if tg.get("kind") in ("racks", "tub", "hearth") or PROC.states(w, hh, bid).get("room", 0) or PROC.states(w, hh, bid).get("full"):
             s = PROC.states(w, hh, bid)
             return bool(s["full"]) if "full" in c else s["room"] > 1e-6
-        from cybertron2.engine.features.building import buildings as BL
         b = w.s["buildings"][bid]
         room = BL.room_for(b, w.goods(b["stock"]), gs[0] if gs else "firewood")
         return room <= 1e-6 if "full" in c else room > 1e-6
@@ -911,7 +911,6 @@ def _arrive(w, cid, item, q) -> None:
                 continue
             tg = target(w, hh, node, r.get("in"), (item,))
             if tg["kind"] in ("store", "racks") and tg.get("bid") and tg["bid"] != bid and _holds(w, hh, tg["bid"]):   # its store
-                from cybertron2.engine.features.building import buildings as BL
                 dst = w.s["buildings"][tg["bid"]]
                 k = min(float(q), float(w.goods(cid).get(item, 0.0)), BL.room_for(dst, w.goods(dst["stock"]), item))
                 if k > 1e-6:

@@ -15,6 +15,7 @@ One feature unit (D2-244; feature_packages.md §9.1, §10):
 Moving within a building is free, so the sort costs nothing; taking down a hung lot is u4's quantity work (process.take_down).
 """
 from __future__ import annotations
+from cybertron2.engine.features.building import api as BL
 from cybertron2.engine.rows.layers.stores import (CONTAINER_ORDER, CONTAINERS, CURED, DRY, FLIES, ILLNESS, PENALTY, ROOTS, SALTED, SPACE_ORDER,
                                            SPACES, VERMIN, WARM, WORDS)
 from cybertron2.engine.rows.layers.stores import GRAINS  # noqa: F401  (the stores' grains, read through this module by book)
@@ -27,7 +28,6 @@ def suits(row, item) -> bool:
 
 
 def _cap(name, b, n) -> float:
-    from cybertron2.engine.features.building import buildings as BL
     from cybertron2.engine.data import FITTINGS as FIT
     r = SPACES[name]
     if r["by"] == "footprint":
@@ -93,7 +93,6 @@ def portions(b, goods, book=None, season=None, cold=False) -> dict:
     is `left`."""
     import math
 
-    from cybertron2.engine.features.building import buildings as BL
     from cybertron2.engine.data import FITTINGS as FIT
     from cybertron2.engine.data import ITEMS as I
     fit = b.get("fittings") or {}
@@ -114,7 +113,7 @@ def portions(b, goods, book=None, season=None, cold=False) -> dict:
 
     def put(item, kind, q):
         floor_like = kind in ("floor", "upper floor")
-        wt = BL._floor_weight(item) if floor_like else BL._weight(item)
+        wt = BL.stacked_weight(item) if floor_like else BL.weight_of(item)
         take = min(q, room[kind] / wt) if wt > 0 else q
         if take <= 1e-9:
             return 0.0

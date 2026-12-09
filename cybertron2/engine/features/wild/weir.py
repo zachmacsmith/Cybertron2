@@ -4,7 +4,7 @@ state (its sections, its gap) is read by mills.is_weir, mills.sections and mills
 from __future__ import annotations
 
 from cybertron2.engine import acting as AC
-from cybertron2.engine.features.building import state as BD
+from cybertron2.engine.features.building import api as BL
 
 import math
 
@@ -164,14 +164,14 @@ def repair(here, bid, m):
         md = {"units_left": round(float(c["units"]) * float(W["mend"]), 2), "day": here.day, "section": j}
     md["units_left"] = round(max(0.0, float(md["units_left"]) - 2 * m), 2)
     if md["units_left"] > 1e-9:
-        here.do(BD.mending, bid, md)
+        here.do(BL.mending, bid, md)
         return f"You worked on mending {b['name']}: about {show(md['units_left'])} units of work left."
-    here.do(BD.mending, bid, None)
+    here.do(BL.mending, bid, None)
     j = int(md.get("section", 0))
     secs[j]["level"] = min(5, int(secs[j]["level"]) + 1)
     here.do(WMI.sections_now, bid, secs)
-    here.do(BD.at_level, bid, max(int(sc["level"]) for sc in secs))
-    return f"You mended a section of {b['name']}: it is now {BD.LEVELS[int(secs[j]['level'])]}."
+    here.do(BL.at_level, bid, max(int(sc["level"]) for sc in secs))
+    return f"You mended a section of {b['name']}: it is now {BL.LEVELS[int(secs[j]['level'])]}."
 
 
 # ---------------------------------------------------------------------- the gap (the `sets` slot)
@@ -244,7 +244,7 @@ def building_line(here, b) -> str:
                 "; its hatches " + ("shut, the water held above the dam" if WMI.gap(b) == "shut" else "drawn, the water let past"))
         if WMI.is_weir(b):
             secs = WMI.sections(b)
-            words = [("stone-footed " if sc.get("foot") else "") + sc["m"] + f" {BD.LEVELS[int(sc['level'])]}" for sc in secs]
+            words = [("stone-footed " if sc.get("foot") else "") + sc["m"] + f" {BL.LEVELS[int(sc['level'])]}" for sc in secs]
             out += f"; {len(secs)} section{'s' if len(secs) != 1 else ''} ({', '.join(words)})"
             if b.get("weir_work"):
                 out += f"; {PART_WORDS.get(b['weir_work']['part'], 'work')} under way"

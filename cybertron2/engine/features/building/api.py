@@ -1,0 +1,30 @@
+"""Building's public interface (DA-24, rule A): every name code outside engine/features/building/ may use. Nothing outside the
+folder imports any other module of it.
+
+Two halves, so that reading a building costs no import of the engine:
+- **a building's record** (`state`, a leaf: it knows only the store): its shelter in levels and condition, the work on it, its
+  words, its door and fire, and the load steps that make and seed it. Imported here at the top.
+- **building's behaviour** (`buildings`: rooms, floor and ground in spaces, stores and what fits, costs, levels, lines and their
+  reading): it imports the engine, so it is loaded the first time one of its names is read (`__getattr__`), and importing this
+  module stays a leaf.
+"""
+from __future__ import annotations
+
+from cybertron2.engine.features.building.state import (  # noqa: F401  the interface: a building's record
+    COND_OF_LEVEL, LEVEL_OF_COND, LEVELS, at_level, boiled, broke, building, changed, described, door, fell_in, finer, finished,
+    fire_died, fire_tonight, fitted_as, fitting_work, fittings, given, levelled, line_faded, line_gone, line_written, lost_condition,
+    mending, monument, rebuilt_in, refloored, repaired, rooms_now, seeded, unfinished, went_off, works,
+)
+
+BUILDINGS = ("cap_text", "entered", "fits", "fitting_spaces", "floor", "footprint", "free_floor", "full_words", "ground_free",
+             "ground_total", "ground_used", "install", "level", "level_word", "levels_on", "places", "read", "repair_need", "room_cost",
+             "room_for", "room_words", "rooms", "seed_rooms", "set_level", "space_words", "spot_words", "stacked_weight", "stall_share",
+             "storeys", "tier", "tier_cost", "tier_up", "upgrade_cost", "vaulted", "weight_of")   # buildings.py
+
+
+def __getattr__(name):
+    """Building's behaviour, loaded on first use (a plain import, so the import graph sees it)."""
+    if name in BUILDINGS:
+        from cybertron2.engine.features.building import buildings
+        return getattr(buildings, name)
+    raise AttributeError(f"building has no public {name!r} (engine/features/building/api.py)")

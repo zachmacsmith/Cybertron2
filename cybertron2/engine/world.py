@@ -41,7 +41,7 @@ import yaml
 from cybertron2.engine.errors import PlaceError, Refused  # noqa: F401  (read through world by most modules)
 from cybertron2.engine.amounts import show, show_fine  # noqa: F401  (read through world by most modules)
 from cybertron2.engine.owners import body as BO
-from cybertron2.engine.features.building import state as BD
+from cybertron2.engine.features.building import api as BL
 from cybertron2.engine.owners import goods as GO
 from cybertron2.engine.features.herding import api as HG
 from cybertron2.engine.features.farming import api as HL
@@ -171,28 +171,26 @@ class World:
                   messages=self._message_limit(name))
 
     def _new_building(self, bid, b):
-        from cybertron2.engine.features.building import buildings as BL
         s = self.s
         goods = _goods(b.get("stock"), f"building {bid}")
         cid = GO.stock(s, bid, goods)
         fittings = {FITTING_ALIAS.get(k, k): v for k, v in (b.get("fittings") or {}).items()}
         rooms = BL.seed_rooms(b, fittings, goods)                              # floor enough for what is in it (02zh §1)
-        BD.building(s, bid, self.node_of(b["parcel"]), b["parcel"], b.get("name", bid), b.get("structure", "wattle"), rooms, fittings,
+        BL.building(s, bid, self.node_of(b["parcel"]), b["parcel"], b.get("name", bid), b.get("structure", "wattle"), rooms, fittings,
                     int(b.get("condition", 2)), b.get("door", "open"), cid, b.get("unfinished"), b.get("tier", "plain"))
         if b.get("monument"):
             from cybertron2.engine.data import MONUMENTS
             if b["monument"] not in MONUMENTS:                                  # a package's monument with the package off
                 raise ValueError(f"building {bid}: no monument {b['monument']!r} (its package is not installed: packages.INSTALLED)")
-            BD.monument(s, bid, b["monument"])
+            BL.monument(s, bid, b["monument"])
         for f in PKG.hook("building.made"):                                     # a package's own fields (`building.made`): a weir's crew,
-            BD.given(s, bid, f(b))                                              # a weir's or a mill's gap, a weir's sections
-        BD.seeded(s, bid, description=b.get("description"), by=b.get("household") or "", lines=b.get("lines"),
+            BL.given(s, bid, f(b))                                              # a weir's or a mill's gap, a weir's sections
+        BL.seeded(s, bid, description=b.get("description"), by=b.get("household") or "", lines=b.get("lines"),
                   fitting_work=b.get("fitting_work"), lasts_until=b.get("lasts_until"))
 
     def _fit_seed_free(self, specs) -> None:
         """The default free floor of seeded buildings (D4-85) only while each parcel keeps ground for a small room: where it would
         not, those buildings are seeded with none, last first."""
-        from cybertron2.engine.features.building import buildings as BL
         from cybertron2.engine.data import SPACE
         s = self.s
         keep = int(SPACE["seed_keep_ground"])
@@ -207,7 +205,7 @@ class World:
                     break
                 x = specs[bid]
                 b = s["buildings"][bid]
-                BD.refloored(s, bid, BL.seed_rooms({**x, "free": 0}, b["fittings"], self.goods(b["stock"])))
+                BL.refloored(s, bid, BL.seed_rooms({**x, "free": 0}, b["fittings"], self.goods(b["stock"])))
 
     def _eldest(self, members):
         order = {"elder": 0, "adult": 1, "youth": 2, "child": 3, "infant": 4}
@@ -890,10 +888,9 @@ def seed_buildings(w, spec) -> None:
     for bid, b in (spec.get("buildings") or {}).items():
         w._new_building(bid, b)
     w._fit_seed_free(spec.get("buildings") or {})
-    from cybertron2.engine.features.building import buildings as BL
     if BL.levels_on(w):                                                  # shelter in levels (brief 4 §3): from the coarse condition
         for bid, b in s["buildings"].items():
-            BD.levelled(s, bid, (spec.get("buildings") or {}).get(bid, {}).get("level", BD.LEVEL_OF_COND.get(int(b["condition"]), 5)))
+            BL.levelled(s, bid, (spec.get("buildings") or {}).get(bid, {}).get("level", BL.LEVEL_OF_COND.get(int(b["condition"]), 5)))
 
 
 def seed_herds(w, spec) -> None:
@@ -1010,7 +1007,6 @@ def seed_knowledge(w, spec) -> None:
 
 def seed_stores(w, spec) -> None:
     """What does not fit in a store lies at its door."""
-    from cybertron2.engine.features.building import buildings as BL
     BL.install(w)                                                       # what does not fit in a store lies at its door (D2-155)
 
 

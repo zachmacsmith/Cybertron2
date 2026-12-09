@@ -30,7 +30,7 @@ from __future__ import annotations
 
 import math
 from cybertron2.engine import stores as SR
-from cybertron2.engine.features.building import state as BD
+from cybertron2.engine.features.building import api as BL
 from cybertron2.engine.rows.layers.process import FIRE_HEAT, PROCESSES, WORK, WORK_FLOOR
 from cybertron2.engine import packages as PKG
 
@@ -471,7 +471,6 @@ def catch(w, bid) -> dict:
 def burn_building(w, node, bid, food, other, damage, day, racks=False) -> None:
     """A fire in a building (run.py's fire incident, and a smokehouse's): its store burnt but for its vault (D2-49), its condition or
     level down, the record for its signs (D4-74), the event; with `racks`, what hangs inside it too."""
-    from cybertron2.engine.features.building import buildings as BL
     from cybertron2.engine.data import EDIBLE
     b = w.s["buildings"][bid]
     safe = BL.vaulted(b, w.goods(b["stock"]))
@@ -489,7 +488,7 @@ def burn_building(w, node, bid, food, other, damage, day, racks=False) -> None:
     if b.get("level") is not None:                                         # in levels: a fire takes it to holed or worse (brief 4 §3)
         BL.set_level(w, node, bid, min(BL.level(b), 2) - (int(damage) - 1))
     else:
-        BD.lost_condition(w, node, bid, damage)
+        BL.lost_condition(w, node, bid, damage)
     w.apply("set", node, ref=("building", bid), field="fire_hit", value={"day": day})   # for its signs (D4-74)
     live = [m for m in w.living() if bid in w.homes(m)]
     w.event(node, "fire", f"fire broke out in {b['name']} in the night: the store is burnt, most of its food is gone and the roof "
