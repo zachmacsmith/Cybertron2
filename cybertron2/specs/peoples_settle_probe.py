@@ -16,6 +16,7 @@ sys.path.insert(0, __file__.rsplit("/cybertron2/", 1)[0])
 from cybertron2.engine import day as DY
 from cybertron2.engine import verbs as V  # noqa: E402
 from cybertron2.engine.here import Here, Mind  # noqa: E402
+from cybertron2.engine.owners import goods as GO  # noqa: E402
 from cybertron2.engine.world import World, load_spec  # noqa: E402
 
 KIT = {"timber": 30, "stone": 12, "straw": 6, "grain": 20, "crude tool": 1, "firewood": 10}
@@ -48,7 +49,7 @@ def probe(spec):
         w = copy.deepcopy(base)
         w.s["people"][settler]["at"] = nid
         for item, q in KIT.items():
-            w.s["containers"][w.hands(settler)]["goods"][item] = q
+            GO.given(w, w.hands(settler), item, q)
         pars = {pid: p for pid, p in w.s["parcels"].items() if p["node"] == nid}
         name = lambda cover: next((p["name"] for p in pars.values() if p["cover"] == cover), None)
         clearing = min((p for p in pars.values() if p["cover"] in ("meadow", "pasture", "scrub")), key=lambda p: p["size"], default=None)
@@ -110,7 +111,7 @@ def probe(spec):
                     at = next((p["name"] for p in pars.values() if p["cover"] == "water" and "fish" in (p.get("res") or {})), at)
                 k = knower(tech)
                 if k != settler:
-                    w.s["containers"][w.hands(k)]["goods"]["crude tool"] = 1
+                    GO.given(w, w.hands(k), "crude tool", 1)
                 step(f"{tech} ({cover})", {"do": verb, "what": tech, "at": at}, who=k)
         out[node["name"]] = steps
     return out

@@ -43,6 +43,11 @@ def kept_from_the_start(w, cid, item, q) -> None:
     w.s["containers"][cid].setdefault("goods", {}).setdefault(item, q)
 
 
+def given(w, cid, item, q) -> None:
+    """A container given an amount of a good outright, as a world file gives it (a probe's or a tool's setting-up, before a day)."""
+    w.s["containers"][cid]["goods"][item] = q
+
+
 def tag_new(w, cid: str) -> None:
     """A thing that has just come to be: its tag (D4-68: T1, T2, ...)."""
     w.s["containers"][cid]["tag"] = TG.give(w, "T")

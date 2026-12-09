@@ -16,7 +16,7 @@ WRITES = {  # per record kind: places that change it from outside its owner
     "books": 1,
     "buildings": 83,
     "claims": 20,
-    "containers": 8,
+    "containers": 5,
     "events": 1,
     "herds": 0,
     "institutions": 8,

@@ -198,7 +198,7 @@ def run(world_path, days=None, smokehouse=None, salter=None, glut=40.0, every=8,
         if sm and sm["who"] in names:
             who, bid = sm["who"], sm["bid"]
             if (d - d0) % int(every) == 0:
-                w.s["containers"][w.hands(who)]["goods"][catch] = w.s["containers"][w.hands(who)]["goods"].get(catch, 0.0) + float(glut)
+                w.apply("create", w.place_of(("person", who)), dst=w.hands(who), item=catch, qty=float(glut), why="a glut")
                 made["gluts"] += 1
             name = w.s["buildings"][bid]["name"]
             acts = []
