@@ -26,6 +26,7 @@ Zach, 37.1 conversation ("compile these proposals into a spec"); spec/record/
 - [[A human playing as an agent|A human playing as an agent]]
 - [[The journal|The journal]]
 - [[Views of a run|Views of a run]]
+- [[The world format against Zach's decisions (9 Dec 2026)|The world format against Zach's decisions (9 Dec 2026)]]
 - [[38.32 R2 of the run record built (resume, pause, cancel, replay)|38.32: R2 of the run record built (resume, pause, cancel, replay)]]
 - [[38.33 R4 of the run record built (rewind, fork, replicates…|38.33: R4 of the run record built (rewind, fork, replicates…]]
 - [[38.34 R5 of the run record built (views, export, import, publish…|38.34: R5 of the run record built (views, export, import, publish…]]

@@ -22,6 +22,7 @@ conversation (8 Dec: "I agree")
 
 
 ## Mentioned by
+- [[QV-29 Where Zach's decisions on the world format disagree with each other|Where Zach's decisions on the world format disagree with each other (QV-29)]]
 - [[OV-14 Split the built world into one layer file per stage|Split the built world into one layer file per stage (OV-14)]]
 - [[OV-28 Before the world format's design is changed again|Before the world format's design is changed again (OV-28)]]
 - [[The satellites builders, analyses, players and readers outside the…|The satellites: builders, analyses, players and readers outside the…]]
@@ -32,5 +33,6 @@ conversation (8 Dec: "I agree")
 - [[The systems around the engine|The systems around the engine]]
 - [[Generating a landscape|Generating a landscape]]
 - [[07 The build plan (short)|07: The build plan (short)]]
+- [[The world format against Zach's decisions (9 Dec 2026)|The world format against Zach's decisions (9 Dec 2026)]]
 - [[world_schema.md as it stood before the rewrite of 9 Dec (drafts 1 to…|world_schema.md as it stood before the rewrite of 9 Dec (drafts 1 to…]]
 - [[Independent review of proposalsworld_schema.md (the world format's…|Independent review of `proposals/world_schema.md` (the world format's…]]

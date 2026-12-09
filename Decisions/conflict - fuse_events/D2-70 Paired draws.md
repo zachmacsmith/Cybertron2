@@ -34,4 +34,5 @@ environment.md §4
 - [[Birth and death partners, children, growing up, old age, succession|Birth and death: partners, children, growing up, old age, succession]]
 - [[The parcel graph where things are inside a node|The parcel graph: where things are inside a node]]
 - [[03 The orchestrator the stage contract, keys, cache, repair…|03: The orchestrator: the stage contract, keys, cache, repair…]]
+- [[The world format against Zach's decisions (9 Dec 2026)|The world format against Zach's decisions (9 Dec 2026)]]
 - *and 2 index or audit notes*

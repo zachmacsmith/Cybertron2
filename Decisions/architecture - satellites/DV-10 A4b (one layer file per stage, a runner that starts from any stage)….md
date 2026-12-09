@@ -26,3 +26,4 @@ conversation (8 Dec: "Why can't we make one capacity module, but it should alrea
 - [[The systems around the engine|The systems around the engine]]
 - [[Generating a landscape|Generating a landscape]]
 - [[07 The build plan (short)|07: The build plan (short)]]
+- [[The world format against Zach's decisions (9 Dec 2026)|The world format against Zach's decisions (9 Dec 2026)]]

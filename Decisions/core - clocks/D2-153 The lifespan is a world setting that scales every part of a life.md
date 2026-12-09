@@ -42,6 +42,7 @@ youth 12 and adult 50 days fixed
 - [[Fibre, cord, twine, line and net the supply chain (W-73)|Fibre, cord, twine, line and net: the supply chain (W-73)]]
 - [[How long crafts take to learn, how they fail at first, and three…|How long crafts take to learn, how they fail at first, and three…]]
 - [[05 The society the stages holdings, people, and livelihoods with…|05: The society: the stages holdings, people, and livelihoods with…]]
+- [[The world format against Zach's decisions (9 Dec 2026)|The world format against Zach's decisions (9 Dec 2026)]]
 - [[38.27 Package D (children and reproduction) built; the Hollins world|38.27: Package D (children and reproduction) built; the Hollins world]]
 - [[38.36 Memory rewritten each stretch live tests of the instruction…|38.36: Memory rewritten each stretch: live tests of the instruction…]]
 - *and 4 index or audit notes*

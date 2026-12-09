@@ -36,6 +36,7 @@ names in [[D4-103 The engine overhaul goes ahead, in phases|D4-103]]'s records
 - [[Crafts and techniques what the design meant to be, how it held up…|Crafts and techniques: what the design meant to be, how it held up…]]
 - [[Survey A the world's physics against the patterns (W-110)|Survey A: the world's physics against the patterns (W-110)]]
 - [[Survey C people and society against the patterns (W-110)|Survey C: people and society against the patterns (W-110)]]
+- [[The world format against Zach's decisions (9 Dec 2026)|The world format against Zach's decisions (9 Dec 2026)]]
 - [[38.63 The engine overhaul, phases 1 and 2 what was built, the…|38.63: The engine overhaul, phases 1 and 2: what was built, the…]]
 - [[38.64 The engine overhaul after phases 1 and 2 how the general…|38.64: The engine overhaul after phases 1 and 2: how the general…]]
 - *and 1 index or audit notes*

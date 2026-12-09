@@ -23,3 +23,4 @@ updated: "2026-11-20"
 - [[Goods|Goods]]
 - [[Production foraging, farming and tools|Production: foraging, farming and tools]]
 - [[02zze a wild region with dependence four villages, one rich…|02zze: a wild region with dependence: four villages, one rich…]]
+- [[The world format against Zach's decisions (9 Dec 2026)|The world format against Zach's decisions (9 Dec 2026)]]

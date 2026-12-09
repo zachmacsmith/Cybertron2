@@ -40,6 +40,7 @@ conversation (8 Dec: "It doesn't matter that much if the worlds are 'byte-identi
 - [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
 - [[07 The build plan (short)|07: The build plan (short)]]
 - [[The two people builds, side by side (OV-20, for Q-45 and OV-16)|The two people builds, side by side (OV-20, for Q-45 and OV-16)]]
+- [[The world format against Zach's decisions (9 Dec 2026)|The world format against Zach's decisions (9 Dec 2026)]]
 - [[world_schema.md as it stood before the rewrite of 9 Dec (drafts 1 to…|world_schema.md as it stood before the rewrite of 9 Dec (drafts 1 to…]]
 - [[Independent review of proposalsworld_schema.md (the world format's…|Independent review of `proposals/world_schema.md` (the world format's…]]
 - *and 2 index or audit notes*

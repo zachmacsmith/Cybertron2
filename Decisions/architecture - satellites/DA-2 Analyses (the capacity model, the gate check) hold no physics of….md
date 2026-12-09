@@ -31,6 +31,7 @@ conversation (6 Dec: "Zach, 6 Dec: "I agree that the generation should be a pipe
 - [[The world rules|The world rules]]
 - [[08 Independent design critique of the generator redesign package…|08: Independent design critique of the generator redesign package…]]
 - [[09 The integrator's answer to the critique (08)|09: The integrator's answer to the critique (08)]]
+- [[The world format against Zach's decisions (9 Dec 2026)|The world format against Zach's decisions (9 Dec 2026)]]
 - [[world_schema.md as it stood before the rewrite of 9 Dec (drafts 1 to…|world_schema.md as it stood before the rewrite of 9 Dec (drafts 1 to…]]
 - [[Independent review of proposalsworld_schema.md (the world format's…|Independent review of `proposals/world_schema.md` (the world format's…]]
 - *and 2 index or audit notes*

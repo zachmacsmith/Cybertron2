@@ -24,3 +24,4 @@ conversation (25 Nov: "All haiku should be a warning flag not a block")
 ## Mentioned by
 - [[Q-204 Whether the 'never an all-Haiku society' rule is noted as not…|Whether the 'never an all-Haiku society' rule is noted as not… (Q-204)]]
 - [[Aims|Aims]]
+- [[The world format against Zach's decisions (9 Dec 2026)|The world format against Zach's decisions (9 Dec 2026)]]

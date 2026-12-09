@@ -1,13 +1,13 @@
 ---
 id: OV-28
 kind: offer
-state: open
+state: closed
 updated: "2026-12-09"
 ---
 
 # Before the world format's design is changed again (OV-28)
 
-*open · c2viz*
+*closed, by agent (provisional) · c2viz*
 
 ## The offer
 
@@ -19,3 +19,7 @@ updated: "2026-12-09"
 
 ## Linked
 - parent: [[WV-8 The lean generator rebuild, built|The lean generator rebuild, built (WV-8)]]
+
+
+## Mentioned by
+- [[The world format against Zach's decisions (9 Dec 2026)|The world format against Zach's decisions (9 Dec 2026)]]

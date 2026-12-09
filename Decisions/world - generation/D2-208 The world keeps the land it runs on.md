@@ -42,4 +42,5 @@ world/generation.md
 - [[02 how the engine reads, holds, changes and saves a world (Fable)|02: how the engine reads, holds, changes and saves a world (Fable)]]
 - [[03 failures that trace, or may trace, to how a world is stored…|03: failures that trace, or may trace, to how a world is stored…]]
 - [[03 (Opus) failures that trace, or may trace, to how a world is…|03 (Opus): failures that trace, or may trace, to how a world is…]]
+- [[The world format against Zach's decisions (9 Dec 2026)|The world format against Zach's decisions (9 Dec 2026)]]
 - *and 4 index or audit notes*

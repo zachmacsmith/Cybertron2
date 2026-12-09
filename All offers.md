@@ -13,7 +13,6 @@
 - [[O-206 A separate session that only runs the 200-day monoculture arms|A separate session that only runs the 200-day monoculture arms (O-206)]] (open)
 - [[O-205 A salience test of the fixed prompt|A salience test of the fixed prompt (O-205)]] (open)
 - [[O-203 A pre-generation check in the monoculture maker|A pre-generation check in the monoculture maker (O-203)]] (open)
-- [[OV-28 Before the world format's design is changed again|Before the world format's design is changed again (OV-28)]] (open)
 - [[OV-27 Fix two faults found in the second schema review|Fix two faults found in the second schema review (OV-27)]] (open)
 - [[OV-26 Fix the holdings and work stage boundary under the schema|Fix the holdings and work stage boundary under the schema (OV-26)]] (open)
 - [[OV-25 Split PR 25 before any merge|Split PR #25 before any merge (OV-25)]] (open)
@@ -35,7 +34,7 @@
 - [[OA-2 Build the economy atlas as a reader|Build the economy atlas as a reader (OA-2)]] (open)
 - [[O-1 A first wiki generated from the spec as it stands, as a private page…|A first wiki generated from the spec as it stands, as a private page… (O-1)]] (open)
 
-## Closed (42)
+## Closed (43)
 - [[O-221 Rerun the Opus-heads arms on the code their worlds' 5.5 arms ran on|Rerun the Opus-heads arms on the code their worlds' 5.5 arms ran on (O-221)]]
 - [[O-220 Run all-Haiku 5.5 controls of Fallowmere|Run all-Haiku 5.5 controls of Fallowmere (O-220)]]
 - [[O-218 Publish the finished runs not yet on Hugging Face|Publish the finished runs not yet on Hugging Face (O-218)]]
@@ -46,6 +45,7 @@
 - [[O-204 Read World 0b's agents' own reasoning on days they could have tried…|Read World 0b's agents' own reasoning on days they could have tried… (O-204)]]
 - [[O-202 Build the farmer, herder and miller seeded lines|Build the farmer, herder and miller seeded lines (O-202)]]
 - [[O-201 Build World 0's maker|Build World 0's maker (O-201)]]
+- [[OV-28 Before the world format's design is changed again|Before the world format's design is changed again (OV-28)]]
 - [[OV-24 A5 (the engine reads the built world), schema first|A5 (the engine reads the built world), schema first (OV-24)]]
 - [[OV-23 Scope the broader generator build as one proposal|Scope the broader generator build as one proposal (OV-23)]]
 - [[OV-16 Cut the people stage to one build|Cut the people stage to one build (OV-16)]]

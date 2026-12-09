@@ -28,4 +28,5 @@ conversation (8 Dec: "Young worlds: less elders in seeding, should be possible. 
 - [[Proposal world generation as one history, with pins met in the loop|Proposal: world generation as one history, with pins met in the loop]]
 - [[Proposal the world format and its schema|Proposal: the world format and its schema]]
 - [[Seeded populations|Seeded populations]]
+- [[The world format against Zach's decisions (9 Dec 2026)|The world format against Zach's decisions (9 Dec 2026)]]
 - *and 2 index or audit notes*

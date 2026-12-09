@@ -22,6 +22,7 @@ conversation (8 Dec: "8 Dec: 'It doesn't matter that much if the worlds are byte
 
 ## Mentioned by
 - [[QV-25 The world format|The world format (QV-25)]]
+- [[QV-29 Where Zach's decisions on the world format disagree with each other|Where Zach's decisions on the world format disagree with each other (QV-29)]]
 - [[WV-7 The generator redesign's design package|The generator redesign's design package (WV-7)]]
 - [[WV-12 Design (no build)|Design (no build) (WV-12)]]
 - [[OV-15 Build richness with A4|Build richness with A4 (OV-15)]]
@@ -39,5 +40,6 @@ conversation (8 Dec: "8 Dec: 'It doesn't matter that much if the worlds are byte
 - [[The two people builds, side by side (OV-20, for Q-45 and OV-16)|The two people builds, side by side (OV-20, for Q-45 and OV-16)]]
 - [[Sites and pins the code as it stands (WV-10, 8 Dec)|Sites and pins: the code as it stands (WV-10, 8 Dec)]]
 - [[What worlds the generator can and cannot make two sweeps (WV-9, 8…|What worlds the generator can and cannot make: two sweeps (WV-9, 8…]]
+- [[The world format against Zach's decisions (9 Dec 2026)|The world format against Zach's decisions (9 Dec 2026)]]
 - [[world_schema.md as it stood before the rewrite of 9 Dec (drafts 1 to…|world_schema.md as it stood before the rewrite of 9 Dec (drafts 1 to…]]
 - [[Independent review of proposalsworld_schema.md (the world format's…|Independent review of `proposals/world_schema.md` (the world format's…]]

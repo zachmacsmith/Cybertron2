@@ -30,5 +30,6 @@ devlog #4
 - [[Resources and how they come back|Resources and how they come back]]
 - [[The scheduler external change|The scheduler: external change]]
 - [[02zd cybertron2 as a response to cybertron 1|02zd: cybertron2 as a response to cybertron 1]]
+- [[The world format against Zach's decisions (9 Dec 2026)|The world format against Zach's decisions (9 Dec 2026)]]
 - [[Review 38.16 where M1 was built too narrowly, system by system…|Review 38.16: where M1 was built too narrowly, system by system…]]
 - *and 2 index or audit notes*

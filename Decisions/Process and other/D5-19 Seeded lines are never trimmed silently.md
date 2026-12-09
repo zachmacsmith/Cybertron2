@@ -24,3 +24,4 @@ conversation (28 Nov: "They should just be allowed more than 20, don't silently 
 - [[W-210 Design the first bicultural world|Design the first bicultural world (W-210)]]
 - [[The first bicultural world Marchwater|The first bicultural world: Marchwater]]
 - [[The second bicultural world Narrowdale|The second bicultural world: Narrowdale]]
+- [[The world format against Zach's decisions (9 Dec 2026)|The world format against Zach's decisions (9 Dec 2026)]]

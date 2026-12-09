@@ -17,9 +17,11 @@ conversation ("build all five", after the c3 finding that the couple did not kno
 
 
 ## Mentioned by
+- [[QV-29 Where Zach's decisions on the world format disagree with each other|Where Zach's decisions on the world format disagree with each other (QV-29)]]
 - [[C-9 (Closed 2 Nov|(Closed 2 Nov (C-9)]]
 - [[Each person told their age and what lies ahead|Each person told their age and what lies ahead]]
 - [[Proposal what an agent is shown each round, attention, and…|Proposal: what an agent is shown each round, attention, and…]]
 - [[Prompts|Prompts]]
+- [[The world format against Zach's decisions (9 Dec 2026)|The world format against Zach's decisions (9 Dec 2026)]]
 - [[38.42 the paired Combe run, as now against the evening…|38.42: the paired Combe run, as now against the evening…]]
 - [[38.70b Twin Hollows run 1, what the agents said and did (qualitative)|38.70b: Twin Hollows run 1, what the agents said and did (qualitative)]]

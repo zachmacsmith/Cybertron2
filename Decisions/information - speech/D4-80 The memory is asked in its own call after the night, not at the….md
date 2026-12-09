@@ -21,7 +21,9 @@ conversation ("make sure there isn't a large degradation from the previous memor
 
 ## Mentioned by
 - [[D4-77 The evening's add-ons|The evening's add-ons (D4-77)]]
+- [[QV-29 Where Zach's decisions on the world format disagree with each other|Where Zach's decisions on the world format disagree with each other (QV-29)]]
 - [[When people talk, and what it costs by reach, with an evening at the…|When people talk, and what it costs: by reach, with an evening at the…]]
 - [[Speech at a node|Speech at a node]]
+- [[The world format against Zach's decisions (9 Dec 2026)|The world format against Zach's decisions (9 Dec 2026)]]
 - [[38.44 the memory asked at the evening against the memory asked on…|38.44: the memory asked at the evening against the memory asked on…]]
 - [[38.70 The first peoples run Twin Hollows, Opus against Sonnet, 100…|38.70: The first peoples run: Twin Hollows, Opus against Sonnet, 100…]]

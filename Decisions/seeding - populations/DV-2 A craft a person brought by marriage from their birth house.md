@@ -30,4 +30,5 @@ conversation (24 Nov: "[[QV-1 Whether a craft a spouse brings from their birth h
 - [[Seeded populations|Seeded populations]]
 - [[05 The society the stages holdings, people, and livelihoods with…|05: The society: the stages holdings, people, and livelihoods with…]]
 - [[When and where knowledge is seeded, and whether it should be its own…|When and where knowledge is seeded, and whether it should be its own…]]
+- [[The world format against Zach's decisions (9 Dec 2026)|The world format against Zach's decisions (9 Dec 2026)]]
 - *and 1 index or audit notes*

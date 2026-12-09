@@ -29,6 +29,7 @@ none
 - [[Proposal a world as a built artefact what a world is, how it is…|Proposal: a world as a built artefact: what a world is, how it is…]]
 - [[Generating a landscape|Generating a landscape]]
 - [[09 Mapping economic layers onto the engine, from foragers to the…|09: Mapping economic layers onto the engine, from foragers to the…]]
+- [[The world format against Zach's decisions (9 Dec 2026)|The world format against Zach's decisions (9 Dec 2026)]]
 - [[38.70 The first peoples run Twin Hollows, Opus against Sonnet, 100…|38.70: The first peoples run: Twin Hollows, Opus against Sonnet, 100…]]
 - [[38.71 From a world with these properties to a world what went…|38.71: From "a world with these properties" to a world: what went…]]
 - *and 3 index or audit notes*

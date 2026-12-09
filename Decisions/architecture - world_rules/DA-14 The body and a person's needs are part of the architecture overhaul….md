@@ -28,4 +28,5 @@ conversation (8 Dec: "8 Dec: "37.2 is outdated ok. that ownership is clearly sta
 - [[OA-12 Consolidate the architecture into one current text and one build plan|Consolidate the architecture into one current text and one build plan (OA-12)]]
 - [[The kernel|The kernel]]
 - [[The world rules|The world rules]]
+- [[The world format against Zach's decisions (9 Dec 2026)|The world format against Zach's decisions (9 Dec 2026)]]
 - *and 2 index or audit notes*

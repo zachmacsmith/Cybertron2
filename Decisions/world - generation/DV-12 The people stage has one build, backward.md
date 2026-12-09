@@ -28,3 +28,4 @@ conversation (8 Dec: "Zach, 8 Dec: 'Keep only backward and delete forward.'")
 - [[Generating a landscape|Generating a landscape]]
 - [[When and where knowledge is seeded, and whether it should be its own…|When and where knowledge is seeded, and whether it should be its own…]]
 - [[What worlds the generator can and cannot make two sweeps (WV-9, 8…|What worlds the generator can and cannot make: two sweeps (WV-9, 8…]]
+- [[The world format against Zach's decisions (9 Dec 2026)|The world format against Zach's decisions (9 Dec 2026)]]

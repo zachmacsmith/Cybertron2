@@ -12,7 +12,7 @@ updated: "2026-12-09"
 ## The question
 
 
-**Recommended:** move them once as stated layers; rebuild any that is used again from a statement with pins, as a new world
+**Recommended:** under [[DA-10 The peoples world w4 and the multi-model runs world move to the core…|DA-10]] the old world files are not migrated: each reproduces at its recorded commit; a world used again is rebuilt from a statement with pins (earlier recommendation, to move all 53, contradicted [[DA-10 The peoples world w4 and the multi-model runs world move to the core…|DA-10]]; decision_check.md §3)
 
 **Default:** ask Zach
 
@@ -25,3 +25,4 @@ updated: "2026-12-09"
 
 ## Mentioned by
 - [[Proposal the world format and its schema|Proposal: the world format and its schema]]
+- [[The world format against Zach's decisions (9 Dec 2026)|The world format against Zach's decisions (9 Dec 2026)]]

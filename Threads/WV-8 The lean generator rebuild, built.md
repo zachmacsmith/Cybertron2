@@ -9,7 +9,7 @@ updated: "2026-12-09"
 
 *active · c2viz · touched 9 Dec (today)*
 
-> **Next:** Schema first ([[DV-17 Schema first|DV-17]]). proposals/world_schema.md rewritten as one design (drafts in 02zzzq_pipeline/world_schema/drafts_to_9dec.md); shown to Zach. Waiting on [[QV-25 The world format|QV-25]], [[QV-27 Whether the world format groups each person|QV-27]], [[OV-25 Split PR 25 before any merge|OV-25]], [[OV-27 Fix two faults found in the second schema review|OV-27]]; then the bars measured on five worlds, the records agreed with arch and 37.4, and c2viz builds §9 step 3 with no engine code.
+> **Next:** Waiting on Zach: [[QV-29 Where Zach's decisions on the world format disagree with each other|QV-29]] (where his decisions on the world format disagree, decision_check.md §4). Then the principles become his decisions grouped and cited, and world_schema.md changes once against decision_check.md §3. Nothing built meanwhile ([[DV-17 Schema first|DV-17]]).
 
 ## What it is
 The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): determinism, the built world as a directory with its creation record and attempts log, the validated statement, then forward stages
@@ -52,7 +52,7 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - under it: [[OV-25 Split PR 25 before any merge|Split PR #25 before any merge (OV-25)]] (open)
 - under it: [[OV-26 Fix the holdings and work stage boundary under the schema|Fix the holdings and work stage boundary under the schema (OV-26)]] (open)
 - under it: [[OV-27 Fix two faults found in the second schema review|Fix two faults found in the second schema review (OV-27)]] (open)
-- under it: [[OV-28 Before the world format's design is changed again|Before the world format's design is changed again (OV-28)]] (open)
+- under it: [[OV-28 Before the world format's design is changed again|Before the world format's design is changed again (OV-28)]] (closed)
 - under it: [[QV-14 Whether a generated world whose households fail the run gate is…|Whether a generated world whose households fail the run gate is… (QV-14)]] (open)
 - under it: [[QV-15 Whether every farming household keeps a cow or two on the common, or…|Whether every farming household keeps a cow or two on the common, or… (QV-15)]] (open)
 - under it: [[QV-16 Whether knowledge|Whether knowledge (QV-16)]] (open)
@@ -64,6 +64,7 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - under it: [[QV-26 Whether three versions are a standing rule, each recorded with every…|Whether three versions are a standing rule, each recorded with every… (QV-26)]] (closed)
 - under it: [[QV-27 Whether the world format groups each person|Whether the world format groups each person (QV-27)]] (open)
 - under it: [[QV-28 The 53 world files under cybertron2specs|The 53 world files under cybertron2/specs/ (QV-28)]] (open)
+- under it: [[QV-29 Where Zach's decisions on the world format disagree with each other|Where Zach's decisions on the world format disagree with each other (QV-29)]] (open)
 - under it: [[WV-9 A sweep of about 100 generated worlds, looked over for gaps|A sweep of about 100 generated worlds, looked over for gaps (WV-9)]] (queued)
 - under it: [[WV-10 Design (no build)|Design (no build) (WV-10)]] (queued)
 - under it: [[WV-11 The ensemble tool|The ensemble tool (WV-11)]] (queued)
@@ -94,6 +95,7 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - [[QV-26 Whether three versions are a standing rule, each recorded with every…|Whether three versions are a standing rule, each recorded with every… (QV-26)]]
 - [[QV-27 Whether the world format groups each person|Whether the world format groups each person (QV-27)]]
 - [[QV-28 The 53 world files under cybertron2specs|The 53 world files under cybertron2/specs/ (QV-28)]]
+- [[QV-29 Where Zach's decisions on the world format disagree with each other|Where Zach's decisions on the world format disagree with each other (QV-29)]]
 - [[WV-7 The generator redesign's design package|The generator redesign's design package (WV-7)]]
 - [[WV-9 A sweep of about 100 generated worlds, looked over for gaps|A sweep of about 100 generated worlds, looked over for gaps (WV-9)]]
 - [[WV-10 Design (no build)|Design (no build) (WV-10)]]
@@ -110,5 +112,4 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - [[OV-16 Cut the people stage to one build|Cut the people stage to one build (OV-16)]]
 - [[OV-17 Design the one capacity model to grow with the engine|Design the one capacity model to grow with the engine (OV-17)]]
 - [[OV-18 Write the stage layers as JSON, as planned, not YAML|Write the stage layers as JSON, as planned, not YAML (OV-18)]]
-- [[OV-19 Propose to 37.4 and arch|Propose to 37.4 and arch (OV-19)]]
-- … and 14 more
+- … and 16 more

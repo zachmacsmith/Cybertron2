@@ -19,4 +19,5 @@ conversation ("don't go past 40% weekly usage"; a long run continued, c2_combe);
 ## Mentioned by
 - [[L-31 D4-79's rules|D4-79's rules (L-31)]]
 - [[Runs that stop before the weekly limit, and play on|Runs that stop before the weekly limit, and play on]]
+- [[The world format against Zach's decisions (9 Dec 2026)|The world format against Zach's decisions (9 Dec 2026)]]
 - *and 2 index or audit notes*
