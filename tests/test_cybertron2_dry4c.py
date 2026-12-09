@@ -7,6 +7,7 @@ from cybertron2.engine import day as DY
 
 from cybertron2.engine import night as N, process as PROC, prompt as PR, verbs as V, view as VI
 from cybertron2.engine.features.wild import layer as WL
+from cybertron2.engine.features.wild import groups as WGR
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
 
@@ -149,13 +150,13 @@ def test_at_a_hearth_a_fox_at_the_door_does_not_reach_the_rack_unless_it_gets_in
     g = {"kind": "fox", "node": "s1", "n": 1, "found": -99, "habit": {}}
     np_ = WL._near("fox")
     row = {"what": "left out", "share": 0.6}
-    took = WL._raid(w, g, np_, "fox", row, door, w.s["buildings"][bid]["parcel"], None, random.Random(1))
+    took = WGR._raid(w, g, np_, "fox", row, door, w.s["buildings"][bid]["parcel"], None, random.Random(1))
     assert took["took"] > 0 and abs(c["goods"]["drying meat"] - 8.0) < 1e-9     # what lay at the door taken; the rack untouched
     w.s["wild"].setdefault("shut", {})[bid] = {"day": w.d}                     # shut up for the night, the house sound
     w.s["buildings"][bid]["level"] = 5
-    assert WL._raid(w, g, np_, "fox", row, cid, w.s["buildings"][bid]["parcel"], None, random.Random(1))["took"] == 0
+    assert WGR._raid(w, g, np_, "fox", row, cid, w.s["buildings"][bid]["parcel"], None, random.Random(1))["took"] == 0
     w.s["buildings"][bid]["level"] = 2                                         # holed: the fox gets in, as to the store
-    assert WL._raid(w, g, np_, "fox", row, cid, w.s["buildings"][bid]["parcel"], None, random.Random(1))["took"] > 0
+    assert WGR._raid(w, g, np_, "fox", row, cid, w.s["buildings"][bid]["parcel"], None, random.Random(1))["took"] > 0
 
 
 # ---------------------------------------------------------------------- §6.4: one's own house known without a roll

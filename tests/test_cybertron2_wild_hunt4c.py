@@ -4,6 +4,7 @@ import math
 
 from cybertron2.engine import knowledge as KN, settle as ST
 from cybertron2.engine.features.wild import layer as WL
+from cybertron2.engine.features.wild import hunting as WHU
 from cybertron2.engine.data import SKILL, TECHNIQUES
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.features.wild.kinds import HUNT
@@ -16,36 +17,36 @@ from tests.test_cybertron2_wild import _hunters, _party_hunt, generated  # noqa:
 def test_the_chance_is_one_minus_e_to_the_baseline_times_the_multipliers():
     for tech in ("hunt the wild", "stalk", "hunting drive"):
         base = float(TECHNIQUES[tech]["take_base"])
-        assert math.isclose(WL.take_chance(tech, 1.0, 1.0, 0.0, 1.0), 1 - math.exp(-base))       # a bare-handed novice: at base
-        p0 = WL.take_chance(tech, 1.0, 1.0, 0.5, 1.0)
-        armed = WL.gear(tech, {"crude weapon": 1})
-        assert armed > 1.0 and WL.gear(tech, {}) == 1.0                                             # gear as a multiplier, by item
-        assert WL.take_chance(tech, 1.0, armed, 0.5, 1.0) > p0                                      # each multiplier raises it
-        assert WL.take_chance(tech, 3.0, 1.0, 0.5, 1.0) > p0
-        assert WL.take_chance(tech, 1.0, 1.0, 0.5, 1.35) > p0
-        assert WL.take_chance(tech, 1.0, 1.0, 0.8, 1.0) < p0                                        # a beast quicker to flee: less
-        top = WL.take_chance(tech, 8.0, armed, 0.0, 1.35)
-        assert 0.95 < top < 1.0 or top > WL.take_chance(tech, 7.0, armed, 0.0, 1.35)               # no clip at 0.95: still rising
+        assert math.isclose(WHU.take_chance(tech, 1.0, 1.0, 0.0, 1.0), 1 - math.exp(-base))       # a bare-handed novice: at base
+        p0 = WHU.take_chance(tech, 1.0, 1.0, 0.5, 1.0)
+        armed = WHU.gear(tech, {"crude weapon": 1})
+        assert armed > 1.0 and WHU.gear(tech, {}) == 1.0                                             # gear as a multiplier, by item
+        assert WHU.take_chance(tech, 1.0, armed, 0.5, 1.0) > p0                                      # each multiplier raises it
+        assert WHU.take_chance(tech, 3.0, 1.0, 0.5, 1.0) > p0
+        assert WHU.take_chance(tech, 1.0, 1.0, 0.5, 1.35) > p0
+        assert WHU.take_chance(tech, 1.0, 1.0, 0.8, 1.0) < p0                                        # a beast quicker to flee: less
+        top = WHU.take_chance(tech, 8.0, armed, 0.0, 1.35)
+        assert 0.95 < top < 1.0 or top > WHU.take_chance(tech, 7.0, armed, 0.0, 1.35)               # no clip at 0.95: still rising
     assert WL.chance(20.0) < 1.0 and WL.chance(3.0) > 0.95                                          # never certain, never clipped
 
 
 def test_the_crew_bonus_is_for_the_drive_only():
     flee, fam = 0.5, 1.0
     assert TECHNIQUES["hunting drive"].get("crew")
-    assert WL.take_chance("hunting drive", 1.0, 1.0, flee, fam, n_out=3) > WL.take_chance("hunting drive", 1.0, 1.0, flee, fam, n_out=1)
+    assert WHU.take_chance("hunting drive", 1.0, 1.0, flee, fam, n_out=3) > WHU.take_chance("hunting drive", 1.0, 1.0, flee, fam, n_out=1)
     x1 = float(TECHNIQUES["hunting drive"]["take_base"]) * (1 - flee)
-    assert math.isclose(WL.take_chance("hunting drive", 1.0, 1.0, flee, fam, n_out=3), 1 - math.exp(-x1 * (1 + 2 * float(HUNT["crew"]))))
+    assert math.isclose(WHU.take_chance("hunting drive", 1.0, 1.0, flee, fam, n_out=3), 1 - math.exp(-x1 * (1 + 2 * float(HUNT["crew"]))))
     for tech in ("hunt the wild", "stalk"):                                                         # a party's gain there is the carry,
-        assert WL.take_chance(tech, 1.0, 1.0, flee, fam, n_out=3) == WL.take_chance(tech, 1.0, 1.0, flee, fam, n_out=1)   # the eyes
+        assert WHU.take_chance(tech, 1.0, 1.0, flee, fam, n_out=3) == WHU.take_chance(tech, 1.0, 1.0, flee, fam, n_out=1)   # the eyes
 
 
 def test_skill_finds_more_game_only_above_the_capable():
     cap = float(SKILL["capable_hard"])
     for tech in ("hunt the wild", "stalk"):
-        assert WL.find_x(tech, 1.0) == WL.find_x(tech, cap) == 1.0                                # novice to capable: as found
-        assert WL.find_x(tech, 8.0) > WL.find_x(tech, 5.0) > 1.0                                    # a master comes on more
-        assert math.isclose(WL.find_x(tech, 8.0), (8.0 / cap) ** float(SKILL["find_hard"]))
-    assert WL.find_x("net", 8.0) == 1.0                                                             # not the hunt's curve: none
+        assert WHU.find_x(tech, 1.0) == WHU.find_x(tech, cap) == 1.0                                # novice to capable: as found
+        assert WHU.find_x(tech, 8.0) > WHU.find_x(tech, 5.0) > 1.0                                    # a master comes on more
+        assert math.isclose(WHU.find_x(tech, 8.0), (8.0 / cap) ** float(SKILL["find_hard"]))
+    assert WHU.find_x("net", 8.0) == 1.0                                                             # not the hunt's curve: none
 
 
 def test_no_wild_method_keeps_a_weapon_ceiling():
@@ -90,10 +91,10 @@ def test_the_hunts_pace_scales_with_the_lifespan(generated):  # noqa: F811
 def test_a_hunt_is_practised_by_how_it_went(generated):  # noqa: F811
     w, _, wood = _hunters(generated, n=1, knows=("hunt the wild",))
     w.s["know"]["H0"]["hunt the wild"]["skill"] = 1.0
-    ms = [WL.member(Here(w, "H0"), Mind(w, "H0"), Here(w, "H0").hands, 1.0, 2.0)]
-    WL.practise(ms, "hunt the wild", {"kills": {"H0": 0}, "t": {"H0": 2.0}})
+    ms = [WHU.member(Here(w, "H0"), Mind(w, "H0"), Here(w, "H0").hands, 1.0, 2.0)]
+    WHU.practise(ms, "hunt the wild", {"kills": {"H0": 0}, "t": {"H0": 2.0}})
     miss = KN.practice_of_skill("hunt the wild", w.s["know"]["H0"]["hunt the wild"]["skill"], ("wild",))
-    WL.practise(ms, "hunt the wild", {"kills": {"H0": 1}, "t": {"H0": 2.0}})
+    WHU.practise(ms, "hunt the wild", {"kills": {"H0": 1}, "t": {"H0": 2.0}})
     both = KN.practice_of_skill("hunt the wild", w.s["know"]["H0"]["hunt the wild"]["skill"], ("wild",))
     assert math.isclose(miss, 2.0, rel_tol=1e-3) and math.isclose(both - miss, 2.0 * float(SKILL["kill_hard"]), rel_tol=1e-3)
 
@@ -103,11 +104,11 @@ def test_behind_a_master_a_novice_learns_about_twice_as_fast_as_alone(generated)
     w.s["know"]["H0"]["hunt the wild"]["skill"] = 8.0                                          # the master leads
     for n in ("H1", "H2"):
         w.s["know"][n]["hunt the wild"]["skill"] = 1.0
-    party = [WL.member(Here(w, n), Mind(w, n), Here(w, n).hands, KN.skill(Mind(w, n), "hunt the wild"), 2.0) for n in ("H0", "H1")]
-    alone = [WL.member(Here(w, "H2"), Mind(w, "H2"), Here(w, "H2").hands, 1.0, 2.0)]
+    party = [WHU.member(Here(w, n), Mind(w, n), Here(w, n).hands, KN.skill(Mind(w, n), "hunt the wild"), 2.0) for n in ("H0", "H1")]
+    alone = [WHU.member(Here(w, "H2"), Mind(w, "H2"), Here(w, "H2").hands, 1.0, 2.0)]
     for _ in range(5):                                                                           # the same trips: no kill on any
-        WL.practise(party, "hunt the wild", {"kills": {"H0": 0, "H1": 0}, "t": {"H0": 2.0, "H1": 2.0}})
-        WL.practise(alone, "hunt the wild", {"kills": {"H2": 0}, "t": {"H2": 2.0}})
+        WHU.practise(party, "hunt the wild", {"kills": {"H0": 0, "H1": 0}, "t": {"H0": 2.0, "H1": 2.0}})
+        WHU.practise(alone, "hunt the wild", {"kills": {"H2": 0}, "t": {"H2": 2.0}})
     pr = lambda n: KN.practice_of_skill("hunt the wild", w.s["know"][n]["hunt the wild"]["skill"], ("wild",))   # noqa: E731
     assert 1.7 <= pr("H1") / pr("H2") <= float(SKILL["lead_hard"]) + 1e-9
 
@@ -179,7 +180,7 @@ def test_teaching_is_refused_only_when_nothing_is_left_to_give(generated):  # no
 # ---------------------------------------------------------------------------------------------------------------- the rule code
 def test_no_kind_or_method_is_named_in_the_take_rule():
     import inspect
-    src = (inspect.getsource(WL.take_chance) + inspect.getsource(WL.gear) + inspect.getsource(WL.practise)).lower()
+    src = (inspect.getsource(WHU.take_chance) + inspect.getsource(WHU.gear) + inspect.getsource(WHU.practise)).lower()
     import re
     assert not [k for k in ("deer", "hare", "boar", "pigeon", "hunting drive", "drive", "stalk", "hunt the wild", "crude weapon")
                 if re.search(r"\b" + k + r"s?\b", src)]

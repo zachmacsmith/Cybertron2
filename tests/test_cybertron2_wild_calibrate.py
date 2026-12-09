@@ -9,6 +9,7 @@ from cybertron2.engine import day as DY
 from cybertron2.engine import knowledge as KN, night as N, things as TH
 from cybertron2.engine.features.building import buildings as BL
 from cybertron2.engine.features.wild import layer as WL
+from cybertron2.engine.features.wild import groups as WGR
 from cybertron2.engine.data import ITEMS, PHYSICS, TECHNIQUES
 from cybertron2.engine.features.wild import kinds as WK
 
@@ -132,11 +133,11 @@ def test_a_wattle_house_wears_in_frost_and_a_gale_can_hole_it(generated):  # noq
 
 def test_a_shut_worn_house_keeps_the_fox_out_and_a_holed_one_does_not():
     b = {"structure": "wattle", "condition": 2, "level": 4}
-    assert not WL.gaps_pass(b, "fox")
+    assert not WGR.gaps_pass(b, "fox")
     b["level"] = 3
-    assert not WL.gaps_pass(b, "fox") and WL.gaps_pass(b, "stoat")             # gappy: the stoat through, not the fox
+    assert not WGR.gaps_pass(b, "fox") and WGR.gaps_pass(b, "stoat")             # gappy: the stoat through, not the fox
     b["level"] = 2
-    assert WL.gaps_pass(b, "fox")                                              # holed: a hole a fox can use
+    assert WGR.gaps_pass(b, "fox")                                              # holed: a hole a fox can use
 
 
 def test_a_camp_is_flattened_by_a_gale_about_half_the_time(generated):  # noqa: F811
@@ -184,7 +185,7 @@ def test_food_left_out_draws_the_fox_and_rats(generated):  # noqa: F811
     cid = w.apply("new_thing", "s1", node="s1", parcel=w.s["buildings"][bid]["parcel"], kind="pile", door=bid, by="x")
     w.apply("create", "s1", dst=cid, item="meat", qty=4.0, why="test")
     row = next(t for t in WK.NEAR_PEOPLE["fox"]["targets"] if t.get("what") == "left out")
-    assert [c for c, _ in WL._targets(w, "s1", row)] == [cid]
+    assert [c for c, _ in WGR._targets(w, "s1", row)] == [cid]
     WL._food_out_night(w)
     assert (w.s["wild"].get(WK.LEFT_OUT["record"]) or {}).get(bid) == w.d
     before = w.s["containers"][cid]["goods"]["meat"]
@@ -225,7 +226,7 @@ def test_the_pigeons_raid_takes_their_grazing_not_on_top(generated):  # noqa: F8
     w._flock_budget = {"s1": {"qty": 0.5, "standing": 100.0}}
     g = {"kind": "woodpigeon", "node": "s1", "n": 120, "found": -99, "habit": {}}
     np_ = WL._near("woodpigeon")
-    res = WL._raid(w, g, np_, "woodpigeon", {"what": "crop", "trample": 0.0004}, field, field, None, __import__("random").Random(1))
+    res = WGR._raid(w, g, np_, "woodpigeon", {"what": "crop", "trample": 0.0004}, field, field, None, __import__("random").Random(1))
     assert res["lost"] <= 0.5 + 1e-6 and w._flock_budget["s1"]["qty"] >= -1e-9
 
 

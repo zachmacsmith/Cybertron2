@@ -7,6 +7,7 @@ from cybertron2.engine import day as DY
 
 from cybertron2.engine import night as N
 from cybertron2.engine.features.wild import layer as WL
+from cybertron2.engine.features.wild import groups as WGR
 from cybertron2.engine.data import RESOURCES
 from cybertron2.engine.features.wild import kinds as WK
 
@@ -76,7 +77,7 @@ def test_the_flock_gets_used_to_clappers_and_lands_where_the_corn_is_thickest(ge
     assert np_["displace"] and np_["answer"]["type"] == "habituate" and np_["targets"][0]["pick"] == "most"
     import random
     g = {"habit": {}}
-    turned = [WL._answer(random.Random(i), g, np_, "clapper")[0] for i in range(12)]
+    turned = [WGR._answer(random.Random(i), g, np_, "clapper")[0] for i in range(12)]
     assert sum(turned[:4]) > sum(turned[-4:])                                      # a still scare is soon a post (D2-198)
 
 
@@ -110,14 +111,14 @@ def test_a_set_snare_catches_with_nobody_there_can_be_robbed_and_ends_after_its_
 def test_doors_and_fences_stop_what_their_gaps_stop(generated):  # noqa: F811
     wattle, stone = {"structure": "wattle", "condition": 2}, {"structure": "stone", "condition": 2}
     damaged = {"structure": "stone", "condition": 1}
-    assert not WL.gaps_pass(wattle, "fox") and WL.gaps_pass(wattle, "stoat") and WL.gaps_pass(wattle, "rats")
-    assert not WL.gaps_pass(stone, "stoat") and WL.gaps_pass(stone, "rats")
-    assert WL.gaps_pass(damaged, "stoat") and not WL.gaps_pass(damaged, "fox")
+    assert not WGR.gaps_pass(wattle, "fox") and WGR.gaps_pass(wattle, "stoat") and WGR.gaps_pass(wattle, "rats")
+    assert not WGR.gaps_pass(stone, "stoat") and WGR.gaps_pass(stone, "rats")
+    assert WGR.gaps_pass(damaged, "stoat") and not WGR.gaps_pass(damaged, "fox")
     import random
     w, _ = _summer_world(generated)
     pid = _fields(w)[0]
     w.s["parcels"][pid]["fence"] = {"kind": "wood", "level": 2, "built": True, "units": 99.0, "gate": "shut", "mend": 0.0, "pending": {}}
-    assert not WL._fenced(w, pid, WK.NEAR_PEOPLE["stoat"], random.Random(1), "stoat")    # a small kind passes any fence
+    assert not WGR._fenced(w, pid, WK.NEAR_PEOPLE["stoat"], random.Random(1), "stoat")    # a small kind passes any fence
 
 
 def test_stores_keep_out_what_their_fittings_stop():
