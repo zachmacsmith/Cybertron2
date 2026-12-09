@@ -125,6 +125,8 @@ READS = {  # per record kind: places that reach it from outside its owner
 # herding's signs into herding (9 Dec, DA-24): the largest cycle 40 -> 41 (herding/signs.py, moved from signs.py, in the same
 # cycle); imports inside functions 388 -> 390 (herding's interface loads its signs on first use; the run record finds each
 # feature's sign tables).
+# herding's named queries (9 Dec, DA-24 rule E.2): its outside reads 50 -> 21; the core asks it by name instead: importers 9 -> 11
+# (knowledge and layout, whose herd lines it now answers) and names 30 -> 46 (the queries, remember, leading, not_ready, unready).
 # herding's names 29 -> 30 (9 Dec): register_fuse, which the day calls so the road's fuse kinds are there from the start.
 # herds on the road into herding (9 Dec, DA-24): the largest cycle 41 -> 42 (herding/road.py, moved from roads.py, in the same
 # cycle); imports inside functions 390 -> 391 (herding's interface loads road.py on first use).
@@ -137,7 +139,7 @@ OTHER = {"largest import cycle": 42, "imports inside functions": 391, "wild impo
 # and modules outside the engine importing it; the names they use; the outside modules importing any module of it but its public
 # interface (every importer, until it has one); reads of its records from outside the folder. Each only falls.
 FEATURES = {
-    "herding": {"core": 9, "features": 2, "outside": 0, "names": 30, "past interface": 0, "reads": 50},
+    "herding": {"core": 11, "features": 2, "outside": 0, "names": 46, "past interface": 0, "reads": 21},
     "farming": {"core": 14, "features": 4, "outside": 6, "names": 51, "past interface": 24, "reads": 0},   # herding's husbandry and signs (item 2)
     "building": {"core": 10, "features": 3, "outside": 3, "names": 68, "past interface": 16, "reads": 347},
     "wild": {"core": 1, "features": 0, "outside": 3, "names": 21, "past interface": 4, "reads": 0},

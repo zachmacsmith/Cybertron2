@@ -8,6 +8,7 @@ from cybertron2.engine import api as API, run as RUN, tags as TG, verbs as V
 from cybertron2.engine.features.life import life as LF
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.features.herding import state as HO
+from cybertron2.engine.features.herding import api as HG
 from cybertron2.engine.world import World, load_spec
 
 SPEC = "cybertron2/specs/combe.yaml"
@@ -167,11 +168,11 @@ def test_groups_that_are_no_more_leave_the_list_of_ones_beasts():
     h1 = next(iter(w.s["herds"]))
     node = w.s["herds"][h1]["node"]
     new = HO.break_off(w, node, h1, {"cows": 1})
-    PC.remember_beasts(w, "Ivo", new, "saw")
-    PC.remember_beasts(w, "Ivo", h1, "saw")
+    HG.remember(w, "Ivo", new, "saw")
+    HG.remember(w, "Ivo", h1, "saw")
     assert set(w.s["mind"]["Ivo"]["beasts"]) == {h1, new}
     HO.merge(w, node, h1, new)                                                  # it rejoined: no beasts left in the group
-    PC.remember_beasts(w, "Ivo", h1, "saw")
+    HG.remember(w, "Ivo", h1, "saw")
     assert set(w.s["mind"]["Ivo"]["beasts"]) == {h1}
 
 
