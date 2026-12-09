@@ -409,14 +409,15 @@ def imports_inside_functions() -> int:
 
 
 def package_imports(folder="wild") -> tuple:
-    """(import statements, engine modules named) from a package's folder into cybertron2.engine."""
+    """(import statements, engine modules named) from a package's folder into cybertron2.engine; a module is a file, so a
+    subpackage (engine/owners/, engine/herding/) counts as the modules named in it."""
     stmts, named = 0, set()
     for p, rel in _files():
         if not rel.startswith(folder + "/"):
             continue
         for n, x, _ in _imports(ast.parse(p.read_text()), _module(rel)):
-            if x.startswith("cybertron2.engine.") and x.count(".") == 2:
-                named.add(x)
+            if x.startswith("cybertron2.engine.") and (ROOT / (x.replace(".", "/") + ".py")).exists():
+                named.add(x)                                                 # a module, at any depth (a subpackage is its modules)
         stmts += sum(1 for n in ast.walk(ast.parse(p.read_text())) if isinstance(n, (ast.Import, ast.ImportFrom))
                      and any(x.startswith("cybertron2.engine") for x in ([a.name for a in n.names] if isinstance(n, ast.Import)
                                                                         else [n.module or ""])))

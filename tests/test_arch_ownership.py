@@ -106,7 +106,10 @@ READS = {  # per record kind: places that reach it from outside its owner
 # through the rows slot from the package, where data.py held them; the core's reads of the packages stay 46.
 # woods slot kinds 4 -> 5 (9 Dec, LA-14): felling's brash left as dead wood is the woods' work.extra point, where verbs.py's
 # fixed yield named the felling and read FORESTS; the core's reads of the packages stay 46.
-OTHER = {"largest import cycle": 38, "imports inside functions": 399, "wild imports into the engine": 146, "engine modules wild imports": 28, "wild slot kinds": 19,
+# engine modules wild imports 28 -> 33 (9 Dec, DA-22): the measure counts a module as a file at any depth, where it counted a
+# subpackage (engine/owners/) as one module; wild imports the same modules. Owners moving into feature folders would otherwise
+# raise it with no new import. The woods' count stays 6.
+OTHER = {"largest import cycle": 38, "imports inside functions": 399, "wild imports into the engine": 146, "engine modules wild imports": 33, "wild slot kinds": 19,
          "core reads of the packages": 46,
          "woods imports into the engine": 6, "engine modules woods imports": 6, "woods slot kinds": 5}
 
