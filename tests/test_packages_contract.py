@@ -72,3 +72,20 @@ def test_a_package_gives_its_own_fields_to_a_building_made_and_never_the_cores()
     assert s["buildings"]["b1"] == {"name": "a weir", "gap": "open"}
     with pytest.raises(ValueError, match="core's fields"):
         BD.given(s, "b1", {"name": "taken"})
+
+
+def test_a_registry_entry_is_checked_at_load_for_its_key_and_what_it_names(tmp_path, monkeypatch):
+    _fake(tmp_path, monkeypatch, "TABLE = {}\ndef when(here, v):\n    return True\nclass View:\n    def __init__(self, here, w):\n"
+                                 "        pass\ndef reads(what):\n    return False\n")
+    PKG._check((PKG.Package(name="fake", when=(("flow", "fake_package_code:when"),), here=(("v", "fake_package_code:View"),),
+                            rows=(("ITEMS", "add", "fake_package_code:TABLE"),)),))
+    with pytest.raises(ValueError, match="twice"):
+        PKG._check((PKG.Package(name="fake", when=(("flow", "fake_package_code:when"), ("flow", "fake_package_code:when"))),))
+    with pytest.raises(TypeError, match="who"):
+        PKG._check((PKG.Package(name="fake", who=(("gap", "fake_package_code:when"),)),))
+    with pytest.raises(TypeError, match="not a class"):
+        PKG._check((PKG.Package(name="fake", here=(("v", "fake_package_code:when"),)),))
+    with pytest.raises(TypeError, match="not defined"):
+        PKG._check((PKG.Package(name="fake", rows=(("ITEMS", "add", "fake_package_code:NOTHING"),)),))
+    with pytest.raises(TypeError, match="build"):
+        PKG._check((PKG.Package(name="fake", builds=("fake_package_code",)),))
