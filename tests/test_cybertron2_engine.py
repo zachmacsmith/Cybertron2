@@ -12,7 +12,7 @@ from cybertron2.engine import day as DY
 from cybertron2.engine import agreements as AG, knowledge as KN, night as N, perceive as PC, prompt as PR, run as RUN, settle as ST
 from cybertron2.engine import view as VI
 from cybertron2.engine import verbs as V
-from cybertron2.engine.features.farming import farm as FM
+from cybertron2.engine.features.farming import api as FM
 from cybertron2.engine import night as NT
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import PlaceError, World, load_spec

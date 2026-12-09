@@ -1,7 +1,7 @@
 """The land's base fertility (D4-112): every level the soil comes back toward is the table's times the parcel's base, so dung
 raises poor ground by a share of what it can be; a world without `land` is as before."""
 from cybertron2.capacity import rotation as RO
-from cybertron2.engine.features.farming import farm as FM
+from cybertron2.engine.features.farming import api as FM
 from cybertron2.engine.data import PHYSICS
 
 F = PHYSICS["farming"]

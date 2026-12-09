@@ -11,7 +11,7 @@ import numpy as np
 import pytest
 
 from cybertron2.engine import night as N
-from cybertron2.engine.features.farming import farm as FM
+from cybertron2.engine.features.farming import api as FM
 from cybertron2.engine.features.wild import layer as WL
 from cybertron2.engine.features.wild import groups as WGR
 from cybertron2.engine.world import World

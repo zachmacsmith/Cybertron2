@@ -4,7 +4,7 @@ import copy
 
 from cybertron2.engine.features.farming import farm as FM
 
-from cybertron2.engine.features.herding import husbandry as HU
+from cybertron2.engine.features.herding import api as HU
 from cybertron2.engine.features.herding import herds as HD
 from cybertron2.engine.data import FENCES
 from cybertron2.engine.here import Here

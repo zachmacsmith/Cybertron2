@@ -762,7 +762,7 @@ def test_a_hard_frost_sends_the_boar_to_the_stores_and_a_shut_door_keeps_most_ou
         w, WL = _summer_world(generated)
         monkeypatch.setattr(WCN, "frozen_run", lambda w_, node, day=None, most=6: 3)
         for pid, par in w.s["parcels"].items():                                      # no field to go to: only the stores
-            for _, _, c in __import__("cybertron2.engine.features.farming.farm", fromlist=["x"]).standing(w, pid):
+            for _, _, c in __import__("cybertron2.engine.features.farming.api", fromlist=["x"]).standing(w, pid):
                 c["left"], c["area_left"] = 0.0, 0.0
         houses = [b for b, x in w.s["buildings"].items() if x["node"] == "s1" and x.get("stock")]
         for b in houses:
