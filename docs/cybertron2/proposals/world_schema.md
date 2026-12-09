@@ -43,7 +43,7 @@ world format???" (now DV-17).
   records its world.
 
 **§6 is the target shape** (QV-25): the format designed from the domain, not from today's file. If taken it replaces most of
-§1 to §3. **§1 to §5, as first written, declare today's file, in this order:**
+§1 to §3, and where they differ §6 holds. **§1 to §5 declare today's file as it is ("as today"), in this order:**
 1. **The contract** (§1): the world file's schema, with every top-level key in one of five kinds; one declaration assembled from
    fragments each feature registers; versioned in the file; two seeds; validated at named doors, never in the constructor.
 2. **The built world** (§2): the directory, the land's arrays split by stage, and each stage's layer as its declared reads and
@@ -340,147 +340,190 @@ S1 to S3 are format work and need nothing from the engine's owners but review. S
 
 ### 6. The target shape (QV-25): what the format should be, not what the file is
 
-§1 to §5 declare today's world file and mend it at the edges. This section designs the format the engine and the generator
-should share, from the domain rather than from today's reads. If QV-25 takes it, it replaces §1.1, §2.1 to §2.3 and §3.1 to §3.2,
-and §1.4's measurement becomes the checklist that every key the engine reads today has a home here. Built from
-`design/01_world_format.md` (its entity split, ids, rasters, run record), this file's review, and neon's critique of 9 Dec
-(pasted by Zach; weighed, not taken as his: DV-9). Where neon's critique changed the design it is said so.
+§1 to §5 declare today's world file and mend it at the edges ("as today"). This section designs the format the engine and the
+generator should share, from the domain rather than from today's reads. If QV-25 takes it, it replaces §1.1, §2.1 to §2.3 and §3,
+and §1.4's measurement becomes the checklist that every key the engine reads today has a home here (§6.8). Built from
+`design/01_world_format.md` (its entity split, ids, rasters, run record), the first review, neon's critique of 9 Dec (pasted by
+Zach; weighed, not taken as his: DV-9), and a second review of this section (`02zzzq_pipeline/world_schema/fable_review_2.md`).
 
 #### 6.1 Three things, never mixed in one file
 
 | Thing | Holds | Who reads it | Changes the world's id? |
 |---|---|---|---|
 | **the world** | the day-0 world: land, places, the living stocks, the people, what they hold, know and remember, the world's standing rules, its format version and `world_seed` | the engine (load and run), the generator's later stages, the viewer, analyses | it is the id |
-| **the run** | settings (`days`, the cast and every model setting, bots, view, memory but `kept`, `run_seed`) and the scenario's script (`incidents`, `signs`, `spells`, `weather`, `cold_days`, `script`) | the run loop, prompts, model calls, the day's script | never |
-| **the making** | `manifest.json`, `statement.yaml`, `report.json`, `creation.jsonl`, `picture.png`, and `gen/`: the generator's intermediates for a build started at a stage | the generator, the viewer, people | never; the engine never reads it (a test fails if `engine/` reads `gen/` or the report) |
+| **the run** | settings (`days`, the cast and every model setting, bots, view, memory but `kept`, `run_seed`, the gates waived) and the scenario's script (`incidents`, `signs`, `spells`, `weather`, `cold_days`, `script`) | the run loop, prompts, model calls; the script is handed to `World` with the run (`cold_days` is read at its construction, `world.py:142`) | never |
+| **the making** | `manifest.json`, `statement.yaml`, `report.json`, `creation.jsonl`, `picture.png`, and `gen/`: the generator's working outputs for a build started at a stage | the generator, the viewer, people; the run copies the manifest to record which world it ran (today it finds the world through `generated`, `run.py:878`) | never; the load never reads it (a test fails if `engine/` reads `gen/` or the report) |
 
 Scripted weather is the run's, not the world's (neon put it in the rules): one world under two weathers is one world played two
-ways, as two casts are.
+ways, as two casts are. Not checked: whether the ecology stage's spin-up reads scripted weather or `cold_days`; if it does, those
+keys are also a declared input of the ecology stage, and a world built under them records them.
 
-#### 6.2 Sections: coarse domains, one writer each
+#### 6.2 Sections and parts: coarse domains, one writer a part
 
-The world is thirteen sections. A section is a coarse domain of the world, not one of arch's feature files: features register
-their fields inside a section (the enclosure feature declares `farming.<parcel>.fence`, writing declares
-`buildings.<b>.lines`), and the schema is the union of those declarations, checked as one. So arch can split and merge feature
-files without moving the format (neon's point; it replaces "a section per feature" of my reply of 9 Dec, which would have
-tied the format to files still being cut).
+The world is twelve sections. A section is a coarse domain, not one of arch's feature files: features register their fields
+inside a section (enclosure declares `farming.<parcel>.fence`, writing declares `buildings.<b>.lines`), and the schema is the
+union of those declarations, checked as one. So arch can split and merge feature files without moving the format (neon's point).
 
-Each section has exactly one writing stage. Each fact is in one section. Every record is keyed by an id.
+**The unit of ownership is a part**, not a section: each part has exactly one writing stage; most sections are one part. A section
+may hold two parts where a domain is decided by two stages; `society` is the case, kept as one section because arch wants one
+section an arm can swap on the same land (`architecture_society.md` §1, DA-17). Each fact is in one part; every record is keyed
+by an id.
 
-| Section | Holds | Writer | Read in the engine by |
+| Section | Part: holds | Writer | Read in the engine by |
 |---|---|---|---|
-| `rules` | `format`, `world_seed`, calendar, physics overrides, climate settings, lifespan, children, ages, packs and packs off, shelter levels, `memory.kept` | stated | the kernel, all through the run |
-| `land` | `grid.json` (the grid; each array's dtype, unit and code table) and `cells.npz` (height, water, soil, temperature, rain, rivers, springs), SI units | land | not the engine today; the viewer, the later stages (whether 37.4's space engine will read the cells is not known) |
-| `places` | places (name, text, unexplored, xy, elevation, rain), parcels in one flat table (place, name, cover, size, side, height, adjacency, text, terrain, soil, ecosystem, land properties, base fertility, spring, water body), water bodies (kind, type, parcels), roads (ends, days, track, way, terrain, stretches), the wild land's areas, the mineral stocks fixed by the land (quarry, seam, brine), and the rasters places makes (`places/cells.npz`: parcel, area, settled cover and ecosystem) | places | places, roads, waters, the wild layer |
-| `ecology` | every living stock at day 0, in engine units: each parcel's trees, young growth, dead wood, grass, plants, game, willow, shallows; each water body's fish; the wild state after its spin-up (populations, sites, legends, runs) and the spin-up's history worth keeping | ecology | woods, grass, the wild layer, waters |
-| `kin` | households (name, place, members, head, rules), each person's parents and partner, the dead's genealogy (`tree`) and the family history | people | life, households |
-| `bodies` | each person's name, sex, born, starting place (optional: by default their house's), frailty, attack, defence, pregnancy, wounds, hunger | people | the body, life |
-| `rights` | claims (the only record of who holds a parcel, a building or a herd: no `holder` or `household` on the thing itself), agreements (seeded debts) | holdings | society |
-| `farming` | each worked parcel's state: crop and shares, last crop, fallow, broken ground, fertility where it differs from the base, fence, works | holdings | farming |
+| `rules` | `format`, `world_seed`, calendar, physics overrides, climate settings, lifespan, children, ages, packs and packs off, shelter levels, `memory.kept`, `runs_set_nights`; the wild's switches (`knobs`, `kinds_off`, `runs_off`, `resident_fish`, `history_years`, `legend_scale`, `methods_known`) | stated | the kernel, all through the run |
+| `land` | `grid.json` (the grid; each array's dtype, unit and code table) and `cells.npz` (height, water, soil, temperature, rain, rivers, springs), SI units | land | not the engine today; the viewer and the later stages |
+| `places` | places (name, text, unexplored, xy, elevation, rain); parcels in one flat table (place, name, cover, size, side, height, adjacency, text, terrain, soil, ground, ecosystem, land properties, base fertility, spring, water body); water bodies (kind, type, parcels); roads; the wild land's areas; the mineral stocks the land fixes (quarry, seam, brine); `places/cells.npz` (parcel, area, settled cover and ecosystem) | places | places, roads, waters, the wild layer |
+| `ecology` | each living stock at day 0 as amounts only (`S`, `K`, its kind, the willow's `K0`): each parcel's trees, young growth, dead wood, grass, plants, game, willow, shallows; each water body's fish; the wild state after its spin-up (populations, sites, legends, runs) and the history worth keeping | ecology | woods, grass, the wild layer, waters |
+| `kin` | each person's parents, partner, `born_line`, `widowed_of`; the dead's genealogy (`tree`) and the family history | people | life |
+| `bodies` | each person's name, sex, born, starting place (optional: by default their house's), frailty, attack, defence, pregnancy and `gap_until`, wounds, hunger | people | the body, life |
+| `society` | **membership:** households (name, place, members, head, role in the household, rules) | people | households (the home, life events) |
+| | **holding:** claims, agreements, and each building's and herd's household (until arch answers QA-18, §6.6) | holdings | society, farming, the houses |
+| `farming` | each worked parcel's state: crop and shares, last crop, fallow, broken ground, fertility where it has moved from the base, fence, works | holdings | farming |
 | `buildings` | each building: parcel, name, structure, tier, rooms, fittings, condition, door, crew, sections, unfinished work, inscriptions, description, and its store's goods (hens included) | holdings | buildings, stores |
 | `herds` | each herd: parcel, home, kind, cows, oxen, bulls, young, in milk | holdings | herds |
-| `things` | loose things lying on a parcel or a road (piles, carcasses, set gear, caches) | holdings, or stated | things |
-| `work` | each person's knowledge (`knows`, every method included, the load adding none), `aware_of`, livelihood, crafts first, trade, concerns, aim, band, specialism, apprentice; what each carries (coin, food, gear); each household's livelihood rows; who keeps which building or herd | work | knowledge, livelihoods, hands |
-| `minds` | each person's kept lines (the founders' lines, customs, family lore), places and hidden ways known, things known, relations, memories, notes; the customs as stated (DV-15) | minds | minds, noticing |
+| `things` | loose things on a parcel or a road (piles, carcasses, set gear, caches) | holdings, or stated | things |
+| `work` | each person's knowledge (`knows`, every method included, the load adding none), `aware_of`, livelihood and livelihoods, crafts first, trade, concerns, aim, band, specialism, apprentice; what each carries (coin, food, gear); each household's livelihood rows; who keeps which building or herd | work | knowledge, livelihoods, hands |
+| `minds` | each person's kept lines (the founders' lines, customs and family lore, rendered), places, hidden ways and things known, relations, memories, interests, notes, pinned; `skills.depth` (DV-15's arm) | minds | minds, noticing |
 
-Four boundaries changed from my reply of 9 Dec, three of them neon's catches:
-- **`kin` is not `bodies`.** Household and partner are society, not body (neon). But neon's own table then gave households to the
-  economy stage while its people stage makes the families (`peoplegen/world.py`: the households drawn and their pasts built back):
-  two writers for one section. So society is two sections by writer: `kin` (the people stage) and `rights` (holdings).
-- **`farming` was missing** (neon): crops, shares, fallow, fences and works are what holdings decides about the ground, not land or
-  ecology.
-- **Customs are the minds' section** (neon, and DV-15 already says so): an arm varies them from the world before minds.
-- **What a person carries is `work`'s,** since the fill decides each person's gear. Loose things are `things`.
+Changes from my reply of 9 Dec, with whose they are:
+- **`farming` was missing** (neon). **Customs are the minds'** (neon; DV-15): a built world holds them only as kept lines; a hand
+  world that states customs is built through the minds stage, which renders them.
+- **Society is one section with two parts** (the second review), not `kin` beside `rights` (mine) or one section with two writers
+  (neon's table, whose households the people stage makes while its economy stage writes them). `kin` keeps only descent and
+  marriage.
+- **What a person carries is `work`'s,** reading the purse holdings plans for each household from `gen/`.
+- **Coarse domains, not feature files** (neon).
 
-Relations and memories move from the people stage to minds: the people stage writes who is kin to whom; how each person holds
-those ties in mind is the minds stage's.
+**The people stage's ties.** The people build also draws the feuds and debts between households (`engine/generate.py:198-226`):
+a feud adds a second claim to a field, a debt adds an agreement, and both write relations and memories. Under §6.2 those have
+other writers, so the people stage writes them as a declared working output, `gen/ties.json` (who feuds with whom and over what,
+who owes whom what); holdings renders the claims and agreements into `society.holding`, minds the relations and memories. **A
+fault today, separate from §6:** the generated path copies back only `agents`, `tree`, `history` and `generated` from the people
+build (`landgen/write.py:617-618`), so the debts' agreements and the feuds' claims are dropped, and every generated world has
+people who remember a debt with no agreement behind it (OV-27).
 
-#### 6.3 The stages in the order the sections need
+#### 6.3 The stages in the order the parts need
 
 ```
-statement ─► land ─► places ─► ecology ─► people ─► holdings ─► work ─► minds
-              land    places    ecology    kin,      rights,     work    minds
-                                           bodies    farming,
-                                                     buildings,
-                                                     herds, things
+statement ─► land ─► places ─► ecology ─► people ─► holdings ─► work ─► minds ─► the whole gate
+              land    places    ecology    kin,      society.     work    minds     (refuses the build;
+                                           bodies,   holding,                        never redraws)
+                                           society.  farming,
+                                           membership buildings,
+                                           (+ ties)  herds, things
 ```
 
-- **People before holdings.** The people stage reads the households planned at places (their surnames, place and size: the land is
-  already sized to them, `write.py:615`) and, today, the houses only to find each household's place (`peoplegen/world.py:40-49`),
-  which the plan already holds. So it can run first, and holdings then sizes beds, stores and herds to the actual mouths, not the
-  planned ones (`_mouths`).
-- **Ecology before people and holdings.** The methods each household knows by its land are then read from the ecology section,
-  and the work stage's engine load (`by_land`) goes.
-- **Holdings is final when written.** With the people known, holdings runs the run gate's checks on its own draw inside its rounds
-  (the fill in memory as a check, the bars, the round with the fewest refusals kept) and writes only the kept draw. Work then reads
-  it and writes only `work`. No stage rewrites another's section, so "one writer a section" is a test that passes, not an exception
-  (this replaces §2.3's "work re-runs holdings", which neon rightly called a second writer). The fill's result can be handed to work
-  through `gen/` so it is not computed twice.
-- **This keeps DV-13's two stages but moves the gate's refusal inside holdings** instead of from work back to holdings. That is a
-  change to DV-13 as decided and is Zach's (QV-25). Neon's alternative, one `economy` stage for holdings and work, is simpler and
-  loses arms that vary work on fixed holdings.
-- **Minds last,** so an arm varying lines, customs, lore or ways is built from the sections before it, unchanged.
+- **People before holdings,** because the people's ties become claims and agreements: with holdings after them, holdings renders
+  the ties and stays the one writer of `society.holding`. The people build needs from holdings only each household's place,
+  which the places plan holds; its reads of `claims` (the feud) and `buildings` (house sizing, `generate.py:134, 325-332`) go with
+  the ties and with the `lines` form's sizing rule. Planned and actual mouths are equal either way (forced at `write.py:612-616`),
+  so the order buys nothing there.
+- **Ecology before people and holdings,** so the methods each household knows by its land come from the ecology section and the
+  work stage's engine load (`by_land`) goes.
+- **Holdings is final when written; the gate's refusals that redraw are taken from the rows, not the fill.** The two checks that
+  bar a living today need no person's knowledge: a living's fit to the land (P3, `gate_check.py:72-84`: the household's livings
+  and the parcels' covers and springs) and an input to be had within a day (M1, `gates.py:279-286`, over the crafts of the
+  household's own livelihood rows, `_own_crafts`, `gates.py:176-190`). Holdings applies them to its own draw, bars and redraws
+  inside its rounds, and writes the kept draw. Work fills, from the holdings as written. The whole gate runs after minds and
+  refuses the build; it never sends work back. So each stage is the one writer of its parts, and an arm that varies work on fixed
+  holdings is checked against those holdings.
+- **This changes DV-13's clause "the run gate, whose refusal of a living goes back to holdings":** the refusal is decided inside
+  holdings from the rows, and the gate after work refuses rather than redraws. That is Zach's (QV-25). **Measured before
+  deciding:** the households barred by the rows-only checks against those the full gate bars, on the five generated worlds (fen
+  with islands, twin bays, highlands, inlets, gates); if a check that bars needs a person's knowledge, the honest answer is
+  neon's one `economy` stage for holdings and work, and an arm on fixed holdings is given up.
+- **Minds last,** so an arm varying lines, customs, lore or ways is built from the parts before it, unchanged.
 
 #### 6.4 Two forms, one loader
 
 - **A built world is a directory:** `sections/` (one file a section; `land/` and `places/` with their arrays), beside the making's
   files and `gen/`.
 - **A hand-made or test world is one YAML file** with the same section keys, `format:` first.
-- **A hand file may write people whole:** a `people:` block keyed by person id. The schema already says which section owns each
-  person field, so the loader splits each person into `kin`, `bodies`, `work` and `minds`, and refuses an unknown field or a field
-  given twice (neon; about thirty lines, and it keeps hand worlds readable).
-- `world_format.load(path)` takes either form and returns the same validated sections; `World` is built from them. The engine keeps
-  `w.rules`, not `w.spec`: what is read through the run is declared as rules; the run's settings and script come from the run.
+- **A hand file may write people whole:** a `people:` block keyed by person id. The schema already says which part owns each
+  person field, so the loader splits each person into `kin`, `bodies`, `society.membership`, `work` and `minds`, and refuses an
+  unknown field or a field given twice (neon; about thirty lines).
+- `world_format.load(path)` takes either form and returns the same validated sections; `World` is built from them and the run's
+  settings and script. The engine keeps `w.rules`, not `w.spec`.
 
 #### 6.5 What is stored, what is derived
 
-Neon is right that my reply contradicted itself ("default stocks recomputed at load" beside "no load-time generation"), and the
-line falls on its side: **all content is stored.**
-- **Derived at load, never stored:** structure only. A building's size from its rooms and fittings, a person's stage from
-  `born`, a herd's head count, a building's or herd's place from its parcel, two-way adjacency, container ids, the state's
-  runtime scaffolding.
-- **Stored, never made at load:** every stock (the woods', grass, shallows and willow included), the wild state, the bodies' draws,
-  every person's knowledge and lines.
+- **Stored:** every amount the world starts with: each stock's `S` and `K` (the woods', grass, shallows and willow included, with
+  the willow's `K0`), the wild state, the bodies' draws, every person's knowledge and lines.
+- **Derived at load, never stored:** structure and rule parameters. A building's size from its rooms and fittings, a person's stage
+  from `born`, a herd's head count, a building's or herd's place from its parcel, two-way adjacency, container ids, the state's
+  runtime scaffolding; and each stock's growth rate and renewal (`r`, `renewal`, run settings), which the engine's rows give by the
+  stock's kind and the world's physics. Today's stock records carry `r` beside `S` and `K` (`forests.py:36-46`) and growth reads it
+  from the record (`renewal.py:38-97`); storing whole records would freeze rates into worlds, so the load attaches them.
+- **Why store the amounts** (the second review corrected my reason: DV-18's engine hash makes a derivation attributable, so it does
+  not by itself force storage): one implementation of each stock, read by holdings and the capacity model from the section
+  without building a `World`; a world that can be read and checked before a run; and a world id that is its content. Today the
+  capacity model and the engine already disagree: `capacity/interface.py:69` lays a wood with `forests.seed`'s default year of
+  24 days, the engine with `4 * season_len` (`world.py:1060`) (OV-27).
+- **Hand and test worlds** (117 test sites) need a fast default ecology part (woods, grass, willow, shallows, no history), callable
+  by a test without the generator: a wild-off world still has woods, grass and willow (the willow seed is unconditional,
+  `world.py:1296`). This corrects §3.4's "a test world with the wild off needs no ecology".
+- **Arms rebuild only what they change:** each part's hash covers its declared reads, so an arm that changes `physics.labour`
+  rebuilds only the parts that read it.
 
-This reverses §3.2's "derived" rows for the woods, grass, willow and shallows. The reason is DV-18: a stock derived at load depends
-on the engine's code, so the same world id would hold different stocks under two engines; stored, the id is the content. A
-world's physics override reaching the stocks is kept by the ecology stage reading `rules`; changing it builds a new world. A
-hand world that does not state its stocks or bodies is built through the stages from the sections it states (§3.4, QV-24 (5)),
-which is neon's `fill` command under another name.
-
-#### 6.6 Ids, units, versions, seeds, validation
+#### 6.6 Ids, units, versions, seeds, validation, and what waits on arch
 
 - **Ids:** readable, unique within the world, never a position or a cell index. Stated things: the stated name, slugged. Made
-  things: kind and parent, then a name or a number in content order (`northby.field-2`, `holt.house`, `holt.lucas`). Ids are not
-  promised across rebuilds under new code (old runs replay at their commit, DR-1); a world built from another's sections keeps them.
-- **Units:** engine units in every section but `land` (SI, declared in `grid.json`). No scaling and no renames at load: the 53 world
-  files are migrated once by a script, and the renames and `_unit` are deleted.
+  things: kind and parent, then a name or a number in content order (`northby.field-2`, `holt.house`, `holt.lucas`). Not promised
+  across rebuilds under new code (DR-1); a world built from another's parts keeps them.
+- **Units:** engine units in every section but `land` (SI, declared in `grid.json`). No scaling and no renames at load (`systems`
+  for `packs` among them): the 53 world files are migrated once by a script, and the renames and `_unit` deleted.
 - **Versions (DV-18):** `rules.format` is the one number for what the engine reads; the manifest also records the generator's hash
-  and release; the run records the engine's hash, the world's id and format, `world_seed` and `run_seed`.
+  and release and each part's hash; the run records the engine's hash, the world's id and format, `world_seed` and `run_seed`.
 - **Seeds:** §1.2.
-- **Validation at the doors, not in `World.__init__`:** neon puts it in the constructor; this file's review showed why not (the
-  viewer on old runs, resume, the generator's half-built worlds, 117 test sites). The doors are `world_format.load`, the run's
-  start, the generator's end and every writer, the statement, and the test over every world; resume and the viewer check the
-  version.
-- **The schema module** imports only the definitions' tables, for allowed values; the engine and the generator both import it; the
-  generator never builds a `World` to learn what the load adds (there is nothing left for it to add).
-- **The state's shape** where it meets the format (the wild state, the stocks) is declared once, by the engine's schema (§2.4).
+- **Validation at the doors, not in `World.__init__`** (neon proposed the constructor; the first review showed why not). The doors:
+  `world_format.load`, the run's start, the generator's end and every writer, the statement, the test over every world; resume and
+  the viewer check the version.
+- **The schema module** imports only the definitions' tables; the engine and the generator both import it; the generator never
+  builds a `World` to learn what the load adds.
+- **Waits on arch:** where claims and agreements sit (QA-18; DA-17 leaves the split open, and arch's candidate has no agreements
+  table), and so whether a building's or herd's `household` leaves the thing for a claim. That is not a format move alone: the
+  houses' seeding (`seed_houses`, `world.py:1199-1205`), the gate, the fill and the people build read it. Until then
+  `society.holding` keeps it.
 
 #### 6.7 Order of work, given DA-18
 
-Arch now restructures the engine on one long-lived branch (`claude/arch-overhaul`, DA-18, 9 Dec), and Zach said no one else should
-work on the engine meanwhile. So the engine's half of this is done on or with that branch:
+Arch restructures the engine on one long-lived branch (`claude/arch-overhaul`, DA-18, 9 Dec), and Zach said no one else should
+work on the engine meanwhile. So the engine's half is done on or with that branch:
 
-1. **The sections and their field tables agreed with arch in one pass** (with 37.4 for the wild state and the stocks), without
-   waiting for arch's later waves.
-2. **c2viz builds alone:** the schema module and its fragments, `world_format.load` for both forms and the `people:` router, the
-   validation and its test, the one-shot migration script for the 53 files (run, not yet committed over them), and the generator
-   writing `sections/` and `gen/` with the stage order of §6.3 (holdings final; `layers.py`'s dumps and diffs deleted).
-3. **The engine's cut, on arch's branch:** `World` built from the sections, the old loader, the renames and `_unit` deleted, the
+1. **Measure the gate** (§6.3): rows-only bars against the full gate on the five generated worlds. It decides between two stages
+   and one.
+2. **The sections and parts agreed with arch** in one pass (with 37.4 for the wild state and the stocks), §6.8's orphans and
+   doubles settled first.
+3. **c2viz builds alone:** the schema module and its fragments, `world_format.load` for both forms and the `people:` router, the
+   validation and its test, the one-shot migration script for the 53 files (run, not committed over them), the fast default
+   ecology part, and the generator writing `sections/` and `gen/` in §6.3's order (`layers.py`'s dumps and diffs deleted).
+4. **The engine's cut, on arch's branch:** `World` built from the sections, the old loader, the renames and `_unit` deleted, the
    migrated files committed, the load-time generation removed (each move deleting one of the generator's `World` calls).
-4. **Then** the range tool (WV-11) and the rest of the lean build go on against the format.
+5. **Then** the range tool (WV-11) and the rest of the lean build go on against the format.
 
-Step 2 can start once Zach has answered QV-25 and the sections are agreed; it touches no engine code.
+#### 6.8 Every key read today, and its home
+
+From the first review's survey (not walked again on this revision). The keys §6.2 first left without a home, now placed:
+
+| Key | Home |
+|---|---|
+| the wild's switches, `runs_set_nights` | `rules` |
+| `systems` | a rename of `packs`, migrated once |
+| `gate.waive`, `gates` | the run (the start gate is the run's door) |
+| `skills.depth`, `interests`, `pinned` | `minds` |
+| `generated` | the making's manifest |
+| a parcel's `ground` | `places` |
+| `born_line`, `widowed_of` | `kin` |
+| `role` | `society.membership` |
+| `gap_until` | `bodies` |
+| `cold_days` | the run's script |
+| `stock_mouths` | the `lines` form's sizing rule, retired |
+
+Doubles settled: claims, agreements, relations and memories (the ties, §6.2); the carried kit (work, from holdings' purse in
+`gen/`); fertility (base in `places`, moved in `farming`); mineral and living stocks (`places`, `ecology`); a water body and its
+fish (`places`, `ecology`); customs (kept lines only). Left to check against the walk: `known_by` and `children` (a rule here; the
+review found it read in two forms).
 
 ## Why
 
@@ -503,10 +546,12 @@ Step 2 can start once Zach has answered QV-25 and the sections are agreed; it to
 - **One `society` stage** for holdings and work (the review's first recommendation). True to the code, but drops DV-13's two
   stages. With ecology first, the redraw's only cause is the gate's bars, which §2.3 names as one exception; the reviewer withdrew
   it on that ground.
-- **Holdings after people.** Keeps the redraw (the bars still send work back) and needs houses split from holdings. Rejected.
-- **Moving every load-time content into the file as numbers,** the derived stocks included. A world's `physics` would stop
-  reaching them, the capacity model and the engine could disagree, and every hand world would state numbers a rule gives.
-  Rejected for the derived class.
+- **Holdings after people.** Rejected in §2.3 for today's file (the bars still send work back); taken in §6.3, where the bars are
+  decided inside holdings from the rows and the people's ties need holdings after them.
+- **Moving every load-time content into the file as numbers,** the derived stocks included. Rejected in §3.2 for today's file;
+  taken in §6.5 for the amounts (not the rates): the capacity model and the engine already disagree today
+  (`capacity/interface.py:69` against `world.py:1060`), so derivation does not keep them together, and the ecology stage reading
+  `rules` keeps a world's physics reaching its stocks.
 - **`01_world_format.md` as written** (a file format per stage, legacy ids, a byte-identical compile). Its field tables, grid file,
   `places.npz`, manifest and run record are reused; the legacy ids and byte-identity are dropped (DR-1).
 - **A JSON Schema file.** Possible later as an export; the module is first because allowed values come from the engine's tables.
@@ -515,7 +560,8 @@ Step 2 can start once Zach has answered QV-25 and the sections are agreed; it to
 
 1. The three parts (world, run settings, scenario script), each key in one; `model` out of `agents`; `days` a run setting.
 2. Two seeds: the built world fixes the world's draws (history, bodies, climate); `--seed` varies only the run.
-3. The stage order land, places, ecology, holdings, people, work, minds: ecology after places, not before as DA-11 lists it.
+3. The stage order land, places, ecology, people, holdings, work, minds (§6.3): ecology after places, not before as DA-11 lists
+   it; people before holdings.
 4. A pack's field in a world with that pack off: refused (recommended) or ignored.
 5. Hand-made worlds built through the stages once (recommended), or stating the moved content.
 6. Ids kept as today for now (recommended), or 01's stable ids as a separate change.
@@ -557,6 +603,19 @@ Step 2 can start once Zach has answered QV-25 and the sections are agreed; it to
   `World.__init__`, scripted weather in the world's rules. Checked in the code: the people stage reads houses only for each
   household's place (`peoplegen/world.py:40-49`); the engine reads no land arrays; DA-18 moves the engine's half onto arch's
   branch.
+- **9 Dec 2026:** §6 revised after a second review (`fable_review_2.md`, asked for by Zach), its claims checked in the code:
+  - the gate inside holdings was the single economy stage under two names (the fill writes all of `work`); replaced by the bars
+    taken from the household's rows (P3 and M1 need no person's knowledge, read at `gate_check.py:72-84`, `gates.py:176-190,
+    279-286`), the whole gate after minds refusing, never redrawing; to be measured on five worlds before Zach decides;
+  - the people stage's ties (feuds, debts, `generate.py:198-226`) as a declared output that holdings and minds render; the dropped
+    agreements and claims found as a present fault (OV-27);
+  - society one section with two parts (membership, holding), each with one writer, for arch's swap of the society (DA-17); the
+    removal of a building's `household` held for QA-18;
+  - amounts stored, rates derived; the reason for storing corrected (not DV-18); the capacity model's year found to differ from the
+    engine's (OV-27); a fast default ecology for test worlds; part hashes over declared reads for arms;
+  - the orphan keys placed and the doubles settled (§6.8); errors of fact fixed (planned and actual mouths are forced equal; the
+    run reads `generated`; a wild-off world still has woods, grass and willow); §1 to §5 marked "as today", the alternatives and
+    open question 3 brought in line.
 - **9 Dec 2026:** DV-18 (Zach: "Yes definitely"): the world format, the generator and the engine are three versions always kept
   and recorded with every built world and run (world_as_built.md §2.4, proposed 8 Dec and dropped from the lean build without a
   decision). Written into §0, §2.1 and §4.
