@@ -211,7 +211,7 @@ FEATURES = {
     "farming": {"core": 14, "features": 7, "outside": 7, "names": 41, "past interface": 0, "reads": 0},   # herding's husbandry and signs (item 2); names 45 -> 46: the seed step out of world (seed_soil, seed_field for normalise_crop), seed_soil goes with the state move
     "building": {"core": 10, "features": 3, "outside": 3, "names": 68, "past interface": 16, "reads": 347},
     "wild": {"core": 1, "features": 0, "outside": 3, "names": 21, "past interface": 0, "reads": 0},
-    "woods": {"core": 0, "features": 0, "outside": 2, "names": 4, "past interface": 2, "reads": 0},
+    "woods": {"core": 0, "features": 0, "outside": 2, "names": 4, "past interface": 0, "reads": 0},   # its interface (api.py), 9 Dec
     "life": {"core": 10, "features": 1, "outside": 3, "names": 23, "past interface": 14, "reads": 0},
 }
 
