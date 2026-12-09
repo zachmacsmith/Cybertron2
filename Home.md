@@ -84,9 +84,9 @@
 - [[WA-11 Building wave 1 of the overhaul's build plan|Building wave 1 of the overhaul's build plan (WA-11)]]  
   next: Zach's overnight order (9 Dec; DA-19, DA-20, DA-21; docs/review/41_architecture/overnight_9dec.md): 1)…
 - [[WA-12 Overnight run of 9 to 10 Dec on the restructure|Overnight run of 9 to 10 Dec on the restructure (WA-12)]]  
-  next: WA-15: milestone 3, the herds owner
-- [[WA-15 Overnight milestone 3|Overnight milestone 3 (WA-15)]]  
-  next: read every herd write; name the operations
+  next: milestone 4 (WA-16): the body and goods owners; milestone 3 (WA-15, herds) closed with its report
+- [[WA-16 Overnight milestone 4|Overnight milestone 4 (WA-16)]]  
+  next: read every write to containers and the body's needs; name the operations; find the duplicated jobs
 
 **bench**
 - [[W-201 Monocultural benchmark worlds|Monocultural benchmark worlds (W-201)]]  

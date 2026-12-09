@@ -140,7 +140,7 @@
 - [[Q-RR3 The human player's first interface|The human player's first interface (Q-RR3)]] (open)
 - [[Q-RR5 A replay test with shuffled completion order of model calls|A replay test with shuffled completion order of model calls (Q-RR5)]] (open)
 
-## Closed (131)
+## Closed (134)
 - [[Q-247 Opus heads and Haiku households in Fallowmere andor the Scattering|Opus heads and Haiku households in Fallowmere and/or the Scattering (Q-247)]]
 - [[Q-245 Whether to fix take's matching|Whether to fix take's matching (Q-245)]]
 - [[Q-237 Whether a child raised in the other people's household is played by…|Whether a child raised in the other people's household is played by… (Q-237)]]
@@ -187,7 +187,10 @@
 - [[Q-65 Delete the 16 empty branches|Delete the 16 empty branches (Q-65)]]
 - [[Q-64 The records as items with rendered views, one tool and a skill…|The records as items with rendered views, one tool and a skill… (Q-64)]]
 - [[Q-63 A commit schema|A commit schema (Q-63)]]
+- [[QA-63 Whether the herd reads outside the owner may rise when the owner…|Whether the herd reads outside the owner may rise when the owner… (QA-63)]]
+- [[QA-62 Whether the wild's imports into the engine may rise by one module|Whether the wild's imports into the engine may rise by one module (QA-62)]]
 - [[Q-61 What was started and left, and the mechanisms to catch it|What was started and left, and the mechanisms to catch it (Q-61)]]
+- [[QA-61 Where a record's owner lives and how acts reach it|Where a record's owner lives and how acts reach it (QA-61)]]
 - [[Q-60 The water worlds' people, and the runs world for the…|The water worlds' people, and the runs world for the… (Q-60)]]
 - [[Q-59 One fish stock per water body|One fish stock per water body (Q-59)]]
 - [[Q-58 The calibration worlds|The calibration worlds (Q-58)]]
