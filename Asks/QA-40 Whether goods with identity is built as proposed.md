@@ -24,6 +24,7 @@ target.md §21 redesign 1, corrected by the proposal (gear's pieces already exis
 
 
 ## Mentioned by
+- [[QR-7 Whether design work on goods with identity|Whether design work on goods with identity (QR-7)]]
 - [[The day one ordered list of phases, the act loop, and the player port|The day: one ordered list of phases, the act loop, and the player port]]
 - [[The kernel state, the chokepoint, goods, draws and the journal…|The kernel: state, the chokepoint, goods, draws and the journal…]]
 - [[Society a thin part between the physical world and the minds, and…|Society: a thin part between the physical world and the minds, and…]]

@@ -23,6 +23,7 @@ updated: "2026-12-08"
 
 ## Mentioned by
 - [[QA-47 Whether the world's spreading systems|Whether the world's spreading systems (QA-47)]]
+- [[QR-7 Whether design work on goods with identity|Whether design work on goods with identity (QR-7)]]
 - [[The day one ordered list of phases, the act loop, and the player port|The day: one ordered list of phases, the act loop, and the player port]]
 - [[The kernel state, the chokepoint, goods, draws and the journal…|The kernel: state, the chokepoint, goods, draws and the journal…]]
 - [[The minds the experiment's instrument (signs, memory, the prompt…|The minds: the experiment's instrument (signs, memory, the prompt…]]

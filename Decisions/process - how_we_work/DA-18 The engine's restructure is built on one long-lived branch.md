@@ -22,6 +22,7 @@ conversation (9 Dec: "please dig into it and actually restrucutre now ... Maybe 
 
 ## Mentioned by
 - [[QV-25 The world format|The world format (QV-25)]]
+- [[CR-2 The build plan against the overhaul branch|The build plan against the overhaul branch (CR-2)]]
 - [[Proposal the world format and its schema|Proposal: the world format and its schema]]
 - [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
 - [[The world format against Zach's decisions (9 Dec 2026)|The world format against Zach's decisions (9 Dec 2026)]]

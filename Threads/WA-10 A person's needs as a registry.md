@@ -44,6 +44,7 @@ started
 - [[L-9 Disease (mortality, the sick, immunity, nursing, a healer)|Disease (mortality, the sick, immunity, nursing, a healer) (L-9)]]
 - [[L-157 Rest days, with health, fatigue and illness|Rest days, with health, fatigue and illness (L-157)]]
 - [[L-168 Strength as an aptitude|Strength as an aptitude (L-168)]]
+- [[LR-1 Jobs written several times whose copies disagree, each to be made one…|Jobs written several times whose copies disagree, each to be made one… (LR-1)]]
 - [[OA-12 Consolidate the architecture into one current text and one build plan|Consolidate the architecture into one current text and one build plan (OA-12)]]
 - [[The world rules|The world rules]]
 - *and 2 index or audit notes*

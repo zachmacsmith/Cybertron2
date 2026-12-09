@@ -33,6 +33,7 @@ started
 - [[QA-41 When an act names no piece of an identity good|When an act names no piece of an identity good (QA-41)]]
 - [[QA-42 Whether a gear item may also be an identity kind|Whether a gear item may also be an identity kind (QA-42)]]
 - [[QA-43 Whether every per-unit state becomes explicit pieces|Whether every per-unit state becomes explicit pieces (QA-43)]]
+- [[QR-7 Whether design work on goods with identity|Whether design work on goods with identity (QR-7)]]
 - [[W-112 Priority thread b|Priority thread b (W-112)]]
 - [[WA-4 The society layer and what the engine may know about a society|The society layer and what the engine may know about a society (WA-4)]]
 - [[LA-2 Gear's wear is lost at death|Gear's wear is lost at death (LA-2)]]

@@ -78,6 +78,7 @@
 - [[WV-3 The c2viz map caught up to the engine|The c2viz map caught up to the engine (WV-3)]] (active)
 - [[WA-2 Time within a day as a spine seam|Time within a day as a spine seam (WA-2)]] (active)
 - [[WB-2 The replay safety net|The replay safety net (WB-2)]] (active)
+- [[WR-2 A review of the engine's overhaul against its design and build plan|A review of the engine's overhaul against its design and build plan (WR-2)]] (waiting)
 - [[WA-1 Goods with identity|Goods with identity (WA-1)]] (active)
 - [[WB-1 Report-only CI for code|Report-only CI for code (WB-1)]] (active)
 - [[WR-1 Record-keeping to enforcement redesign|Record-keeping to enforcement redesign (WR-1)]] (active)

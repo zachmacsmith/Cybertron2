@@ -114,7 +114,7 @@
 - [[W-111 Priority thread a|Priority thread a (W-111)]]  
   next: Zach: push the tag engine-runs-1 at 34afb75f (Q-110; this session cannot push tags); open: Q-108 vermin's…
 
-## Waiting threads (11)
+## Waiting threads (12)
 
 **37.2**
 - [[W-25 Keeping each world's full 150 m land with it|Keeping each world's full 150 m land with it (W-25)]]  
@@ -137,6 +137,10 @@
 **37.4**
 - [[W-34 Worlds for the peoples benchmark|Worlds for the peoples benchmark (W-34)]]  
   next: Zach: the peoples benchmark's design before any run (Q-42) and the fixes before a second run (Q-43); both…
+
+**critic**
+- [[WR-2 A review of the engine's overhaul against its design and build plan|A review of the engine's overhaul against its design and build plan (WR-2)]]  
+  next: Written: docs/review/41_architecture/review_9dec_encapsulation.md. Waiting on Zach's answers to the four asks…
 
 **lead**
 - [[W-43 The engine as feature packages|The engine as feature packages (W-43)]]
