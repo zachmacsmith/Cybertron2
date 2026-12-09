@@ -3,6 +3,7 @@ takes once the engine is imported."""
 import pytest
 
 from cybertron2.engine import packages as PKG
+from cybertron2.engine.features.wild import mills as WMI
 
 
 def test_the_installed_packages_parts_take_the_arguments_the_core_passes():
@@ -65,8 +66,7 @@ def test_a_hook_point_that_does_not_take_its_declared_arguments_or_is_not_a_func
 
 def test_a_package_gives_its_own_fields_to_a_building_made_and_never_the_cores():
     from cybertron2.engine.features.building import state as BD
-    from cybertron2.engine.features.wild import layer as WL
-    assert WL.made({"crew": ["Ada", "Bo"], "gap": "shut", "name": "x"}) == {"crew": ["Ada", "Bo"], "gap": "shut"}
+    assert WMI.made({"crew": ["Ada", "Bo"], "gap": "shut", "name": "x"}) == {"crew": ["Ada", "Bo"], "gap": "shut"}
     s = {"buildings": {"b1": {"name": "a weir"}}}
     BD.given(s, "b1", {"gap": "open"})
     assert s["buildings"]["b1"] == {"name": "a weir", "gap": "open"}

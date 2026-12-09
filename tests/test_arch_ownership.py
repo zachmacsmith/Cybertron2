@@ -129,7 +129,9 @@ READS = {  # per record kind: places that reach it from outside its owner
 # wild imports out of its folder 146 -> 148, imports inside functions 388 -> 384 (9 Dec, DA-24): wild/layer.py's river night and
 # set gear moved to riverside.py and setgear.py, move only; their imports of the core's gear and sets owners are counted per module
 # (layer.py already imported them), and inner imports of layer left unused by the move are gone. No new dependency.
-OTHER = {"largest import cycle": 39, "imports inside functions": 384, "wild imports out of its folder": 148, "modules wild imports": 35, "wild slot kinds": 19,
+# imports inside functions 384 -> 383 (9 Dec, DA-24): the weirs and mills moved to wild/mills.py, and water.py's inner import of
+# layer, unused after it, is gone.
+OTHER = {"largest import cycle": 39, "imports inside functions": 383, "wild imports out of its folder": 148, "modules wild imports": 35, "wild slot kinds": 19,
          "core reads of the packages": 48,
          "woods imports out of its folder": 6, "modules woods imports": 6, "woods slot kinds": 5}
 
