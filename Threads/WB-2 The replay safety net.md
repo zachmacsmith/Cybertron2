@@ -22,12 +22,14 @@ built 8 Dec (tools/arch_checks.py behaviour), removed the same day for arch's st
 - parent: [[WR-1 Record-keeping to enforcement redesign|Record-keeping to enforcement redesign (WR-1)]]
 - relates: [[L-188 Smaller regressions from the wave|Smaller regressions from the wave (L-188)]]
 - under it: [[LB-3 The behaviour CI job takes 10 to 15 minutes since 9 Dec|The behaviour CI job takes 10 to 15 minutes since 9 Dec (LB-3)]] (open)
+- under it: [[LR-4 The behaviour check compares against the merge base of --base and…|The behaviour check compares against the merge base of --base and… (LR-4)]] (open)
 - under it: [[OB-4 Build the builder's share of neon's invariant-testing proposal|Build the builder's share of neon's invariant-testing proposal (OB-4)]] (closed)
 - under it: [[OB-5 Cut the behaviour job back to about 3 minutes|Cut the behaviour job back to about 3 minutes (OB-5)]] (open)
 
 
 ## Mentioned by
 - [[LB-3 The behaviour CI job takes 10 to 15 minutes since 9 Dec|The behaviour CI job takes 10 to 15 minutes since 9 Dec (LB-3)]]
+- [[LR-4 The behaviour check compares against the merge base of --base and…|The behaviour check compares against the merge base of --base and… (LR-4)]]
 - [[OB-4 Build the builder's share of neon's invariant-testing proposal|Build the builder's share of neon's invariant-testing proposal (OB-4)]]
 - [[OB-5 Cut the behaviour job back to about 3 minutes|Cut the behaviour job back to about 3 minutes (OB-5)]]
 - [[The run harness, and the experiment as its own layer|The run harness, and the experiment as its own layer]]

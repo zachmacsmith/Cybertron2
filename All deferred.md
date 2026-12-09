@@ -168,6 +168,7 @@
 - [[LA-5 Gear's piece primitives|Gear's piece primitives (LA-5)]] (open)
 - [[L-4 Wind direction|Wind direction (L-4)]] (open)
 - [[LA-4 One-off events on the scheduler|One-off events on the scheduler (LA-4)]] (open)
+- [[LR-4 The behaviour check compares against the merge base of --base and…|The behaviour check compares against the merge base of --base and… (LR-4)]] (open)
 - [[LA-3 Rewinding or forking a run with an evening or a night's urgent call…|Rewinding or forking a run with an evening or a night's urgent call… (LA-3)]] (open)
 - [[LB-3 The behaviour CI job takes 10 to 15 minutes since 9 Dec|The behaviour CI job takes 10 to 15 minutes since 9 Dec (LB-3)]] (open)
 - [[LR-3 A thread has no log of reports|A thread has no log of reports (LR-3)]] (open)

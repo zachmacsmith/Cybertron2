@@ -55,6 +55,7 @@ started
 - [[WR-2 A review of the engine's overhaul against its design and build plan|A review of the engine's overhaul against its design and build plan (WR-2)]]
 - [[LR-1 Jobs written several times whose copies disagree, each to be made one…|Jobs written several times whose copies disagree, each to be made one… (LR-1)]]
 - [[LR-3 A thread has no log of reports|A thread has no log of reports (LR-3)]]
+- [[LR-4 The behaviour check compares against the merge base of --base and…|The behaviour check compares against the merge base of --base and… (LR-4)]]
 - [[OA-14 Correct the build plan's seed steps|Correct the build plan's seed steps (OA-14)]]
 - [[CR-2 The build plan against the overhaul branch|The build plan against the overhaul branch (CR-2)]]
 - [[Core events answered by their owners a death, a birth, plots…|Core events answered by their owners: a death, a birth, plots…]]
