@@ -245,7 +245,7 @@ def _source_within(w, nodes, ms, good, depth=0) -> bool:
 
 def _first_run_day(w) -> int | None:
     """The first ecology day a run's window opens from today (the fisher's year), or None without runs."""
-    from cybertron2.engine import wild as WL                           # a failure here raises: M3 is never skipped silently (W-111)
+    from cybertron2.wild import layer as WL                           # a failure here raises: M3 is never skipped silently (W-111)
     from cybertron2.wild import runs as RU
     if not WL.on(w) or not (w.s.get("wild") or {}).get("state"):
         return None
