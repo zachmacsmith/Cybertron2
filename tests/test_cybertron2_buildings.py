@@ -461,3 +461,22 @@ def test_one_who_knows_nobody_gets_a_valid_schema_with_names_left_free():
                 yield from enums(v)
     assert [] not in list(enums(s))
     assert "enum" not in s["properties"]["tell"]["items"]["properties"]["to"]
+
+
+def test_a_buildings_fields_are_declared_once_and_checked_at_load():
+    """DA-24 rule C: a world file's building entry of the wrong type is refused, naming the building and the field; every seeded
+    and raised record has building's declared fields, of their types."""
+    import pytest
+    from cybertron2.engine.features.building import api as BA
+    spec = load_spec(SPEC)
+    bid = next(iter(spec["buildings"]))
+    bad = copy.deepcopy(spec)
+    bad["buildings"][bid]["condition"] = "sound"
+    with pytest.raises(ValueError, match=f"building '{bid}' in the world file: field 'condition' must be int"):
+        World(bad)
+    w = world()
+    BA.check(w.s)
+    b = w.s["buildings"][bid]
+    w.s["buildings"]["x"] = {**b, "fire": 0}
+    with pytest.raises(ValueError, match="building 'x': field 'fire'"):
+        BA.check(w.s)
