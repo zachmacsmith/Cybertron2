@@ -14,7 +14,7 @@ WRITES = {  # per record kind: places that change it from outside its owner
     "acts": 1,
     "agreements": 10,
     "books": 1,
-    "buildings": 82,
+    "buildings": 1,
     "claims": 20,
     "containers": 5,
     "events": 1,
@@ -72,7 +72,12 @@ READS = {  # per record kind: places that reach it from outside its owner
 # view.py was counted as a write through a local dict's update.
 # wild 140 -> 142 statements (9 Dec): the wild's writes to its set things (a run's catch, a robbed trap; wild/layer.py and
 # wild/placed.py) go through the sets' owner (engine/owners/sets.py), where they wrote through set_thing and gear_night.
-OTHER = {"largest import cycle": 39, "imports inside functions": 422, "wild imports into the engine": 142, "engine modules wild imports": 28, "wild slot kinds": 44}
+# buildings writes 82 -> 1, imports inside functions 422 -> 420 (9 Dec): a building's record goes through its owner
+# (engine/owners/buildings.py), with the fields a feature keeps on it as facets (a fire row's smoke and the fire that hit it,
+# process.py; a fitting's wear, wear.py; a raid or theft, settle.py; vermin and a weir's sections, wild/layer.py; a weir's work and
+# gap, wild/weir.py); the one left is world.py writing a weir's crew, gap and sections (seeded or raised), the wild's fields, until
+# a package's building hook (milestone 6). The weir reads the levels' words from the owner, without importing engine/buildings.py inside its functions.
+OTHER = {"largest import cycle": 39, "imports inside functions": 420, "wild imports into the engine": 142, "engine modules wild imports": 28, "wild slot kinds": 44}
 
 
 def test_writes_outside_each_owner_only_fall():
