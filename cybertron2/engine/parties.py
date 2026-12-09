@@ -14,6 +14,7 @@ how it went together in the day's results. A hunter alone learns at once, as bef
 from __future__ import annotations
 
 from cybertron2.engine import knowledge as KN
+from cybertron2.engine import minds as MD
 from cybertron2.engine.data import TECHNIQUES
 
 
@@ -63,7 +64,7 @@ def _better(w, names, acts) -> str:
         a = acts[n]
         tech = hunting(a, w.packs)
         skill = float(((w.s["know"].get(n) or {}).get(tech) or {}).get("skill", 0.0))
-        fam = (w.s["mind"].get(n) or {}).get("familiar") or {}
+        fam = MD.get(w, n, "familiar") or {}
         named = WL._wanted(a.get("looking for"), kinds)
         f = max([float(fam.get(k, 0.0)) for k in named] or [0.0])
         elder = -float(w.s["people"][n].get("born") or 0)                     # born earlier: the elder

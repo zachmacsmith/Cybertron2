@@ -12,6 +12,7 @@ from __future__ import annotations
 
 from collections import deque
 
+from cybertron2.engine import minds as MD
 from cybertron2.engine.data import COVERS, LAYOUT, ROADS
 from cybertron2.engine.world import and_list, num_word
 
@@ -196,11 +197,11 @@ def way_known(w, name, rid, node) -> bool:
     hd = ROADS["hidden"]
     if not end.get("hidden") or float(hd["own"]) + float(end.get("worn", 0.0)) >= float(hd["exposed"]) - 1e-9:
         return True                                                            # worn to a path by use: everyone knows it
-    return f"{rid}@{node}" in ((w.s["mind"].get(name) or {}).get("ways") or {})
+    return f"{rid}@{node}" in (MD.get(w, name, "ways") or {})
 
 
 def learn_way(w, name, rid, node, how) -> bool:
-    ways = w.s["mind"][name].setdefault("ways", {})
+    ways = MD.slot(w, name, "ways", {})
     key = f"{rid}@{node}"
     if key in ways:
         return False

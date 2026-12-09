@@ -12,6 +12,8 @@ from __future__ import annotations
 
 import re
 
+from cybertron2.engine import minds as MD
+
 TAG = re.compile(r"\b([HT])(\d{1,4})\b", re.I)
 
 
@@ -61,12 +63,12 @@ def tag_in(text) -> str | None:
 # ---------------------------------------------------------------------- names: knowledge of who calls what by which name
 def names_of(w, person) -> dict:
     """{tag: name} this person knows."""
-    return (w.s["mind"].get(person) or {}).get("names") or {}
+    return MD.get(w, person, "names") or {}
 
 
 def _learn(w, person, tag, name) -> None:
-    if person in w.s["mind"]:
-        w.s["mind"][person].setdefault("names", {})[tag] = name
+    if MD.has(w, person):
+        MD.slot(w, person, "names", {})[tag] = name
 
 
 def give_name(w, namer, tag, name) -> list:

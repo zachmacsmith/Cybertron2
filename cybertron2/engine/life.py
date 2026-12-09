@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import math
 
+from cybertron2.engine import minds as MD
 from cybertron2.engine.data import LIFE
 
 STAGES = [s for s, _ in LIFE["shares"]] + ["elder"]
@@ -184,7 +185,7 @@ def come_of_age(w, name) -> None:
     w.apply("set", w.place_of(("person", name)), ref=("person", name), field="model", value=model)
     from cybertron2.engine import memory as MEM
     MEM.come_of_age(w, name)                                                    # its childhood lines and one place more (D4-64)
-    m = w.s["mind"][name]
+    m = MD.of(w, name)
     lines = list(dict.fromkeys((m.get("childhood") or [])))[-6:]
     if lines:
         m.setdefault("lasting", []).extend(f"From when you were small: {x}" for x in lines)
@@ -533,7 +534,7 @@ def _childhood(w, today, rec):
         a = w.s["people"][name]
         if a["stage"] not in MINOR or a["at"] is None:
             continue
-        m = w.s["mind"][name].setdefault("childhood", [])
+        m = MD.slot(w, name, "childhood", [])
         for who in care_by.get(name, []):
             m.append(f"{who} looked after you")
         if name in rec["missed"]:
@@ -541,7 +542,7 @@ def _childhood(w, today, rec):
         for e in w.s["events"]:
             if e.get("place") == a["at"] and e.get("day") == w.d and e["kind"] in ("death", "birth", "raid", "fire", "fight", "alarm"):
                 m.append(e["text"])
-        w.s["mind"][name]["childhood"] = m[-12:]
+        MD.put(w, name, "childhood", m[-12:])
 
 
 # ---------------------------------------------------------------------- death: succession and inheritance (D2-143)

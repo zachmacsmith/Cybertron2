@@ -7,6 +7,7 @@ primitive that touches anything elsewhere fails as an engine fault.
 """
 from __future__ import annotations
 
+from cybertron2.engine import minds as MD
 from cybertron2.engine.world import CONDITION, STAGES, Refused, show  # noqa: F401  (re-exported for the agent-facing modules)
 
 
@@ -408,7 +409,7 @@ class Here:
     def landmarks_known(self, nid) -> list:
         """The landmarks one knows on the road from here to `nid` (world/roads.md)."""
         r = next((rid for rid, x in self._w.s["roads"].items() if {x["a"], x["b"]} == {self.node, nid}), None)
-        lm = self._w.s["mind"][self.name].get("landmarks") or {}
+        lm = MD.get(self._w, self.name, "landmarks") or {}
         return [f"{v['words']} (crossed {v['crossed']} time{'s' if v['crossed'] != 1 else ''})" for v in lm.values() if v.get("road") == r]
 
     def weather_words(self, day=None, at=None) -> str:
@@ -771,7 +772,7 @@ class Mind:
         self.packs = PK.of(w)                                              # the world's switched-on packs (D4-103)
         self.name = name
         self.know = w.s["know"].setdefault(name, {})
-        self.store = w.s["mind"][name]
+        self.store = MD.of(w, name)
         self.person = w.s["people"][name]
         self._cal = w.calendar
         self.day = w.d

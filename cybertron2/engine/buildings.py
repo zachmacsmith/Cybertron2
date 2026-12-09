@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import math
 
+from cybertron2.engine import minds as MD
 from cybertron2.engine.world import show
 from cybertron2.engine.data import COVERS, EDIBLE, FITTINGS, ITEMS, LINES, MONUMENTS, ROOMS, SPACE, STORES, TIERS, TIER_ORDER
 
@@ -469,7 +470,7 @@ def read(w, name, bid, how) -> None:
     b = w.s["buildings"].get(bid)
     if not b or b.get("unfinished") or b.get("condition", 2) <= 0:            # a ruin cannot be read
         return
-    m = w.s["mind"][name]
+    m = MD.of(w, name)
     out = []
     if name in people_of(w, bid):                                              # each change once, the next time they see it
         done = set(m.get("read_changes") or [])

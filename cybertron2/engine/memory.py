@@ -19,6 +19,7 @@ import math
 import re
 
 from cybertron2.engine import life as LF
+from cybertron2.engine import minds as MD
 
 DEFAULTS = {"lo": 150, "hi": 800, "k": 3.0, "words_per_token": 0.75, "cap": 1.15, "prompt": "keep_change"}
 APPEND_MODELS = ("claude-haiku",)                                          # weak models keep the queue (review 38.36: Haiku rewrites
@@ -168,7 +169,7 @@ def is_goal(x: dict) -> bool:
 def inherit_goal(w, child, mother) -> None:
     """A child born in the run is given its mother's goal, kept for good (D5-22): its people, line or world are its mother's. Before,
     only the founders held a goal, and every youth born in a run came of age with none (Fallowmere, the Scattering, 28 Nov)."""
-    if mother not in w.s["mind"]:
+    if not MD.has(w, mother):
         return
     mine = kept(w, child)["lines"]
     goals = [x for x in kept(w, mother)["lines"] if is_goal(x) and x["text"] not in [y["text"] for y in mine]]

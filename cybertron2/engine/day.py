@@ -16,6 +16,7 @@ import os
 import time
 from dataclasses import dataclass
 
+from cybertron2.engine import minds as MD
 from cybertron2.engine import forests as FO
 from cybertron2.engine import agreements as AG, fuse as FU, knowledge as KN, life as LF, night as N, perceive as PC, prompt as PR, roads as RD, settle as ST, verbs as V
 from cybertron2.engine import evening as EVN, memory as MEM, tags as TG, view as VW
@@ -281,7 +282,7 @@ def _parallel(fn, jobs: dict, workers, tally=None) -> tuple[dict, dict, dict]:
 def _guardian(w, child, names, node):
     """Who answers for a child here (D4-55): a parent taking part in the talk at this node, else its household's head, else an adult
     of its household."""
-    kin = (w.s["mind"].get(child) or {}).get("kin") or {}
+    kin = MD.get(w, child, "kin") or {}
     here_ = [m for m in names if w.at(m) == node and w.s["people"][m]["alive"]]
     for rel in ("your mother", "your father"):
         p = next((m for m, k in kin.items() if k.get("rel") == rel and m in here_), None)
@@ -400,7 +401,7 @@ def _mentions(w, here, speaker, hearers, text):
                     PC.store(w, h)["today"]["heard"].append(f"(You had not heard of {pl['name']} before: {speaker} knows the way there.)")
     from cybertron2.engine import layout as LY                                 # a hidden way told (D2-98: the finder chooses whom)
     if any(x in low for x in (" way", " path", " trail", " track")) and here.node is not None:
-        for key in (w.s["mind"][speaker].get("ways") or {}):
+        for key in (MD.get(w, speaker, "ways") or {}):
             rid, node = key.rsplit("@", 1)
             if node != here.node:
                 continue

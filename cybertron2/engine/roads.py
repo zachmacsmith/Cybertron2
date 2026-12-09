@@ -13,6 +13,7 @@ from __future__ import annotations
 
 from types import SimpleNamespace
 
+from cybertron2.engine import minds as MD
 from cybertron2.engine import environment as EV, fuse as FU, things as TH
 from cybertron2.engine.data import ITEMS, LANDMARKS, ROADS, TERRAIN
 from cybertron2.engine.world import Refused
@@ -102,17 +103,17 @@ def parties(w) -> dict:
 
 def experience(w, name, key) -> float:
     """Trouble at a landmark halves after about five crossings (D2-106)."""
-    n = float((w.s["mind"][name].get("landmarks") or {}).get(key, {}).get("crossed", 0))
+    n = float((MD.get(w, name, "landmarks") or {}).get(key, {}).get("crossed", 0))
     return 0.5 ** (n / float(ROADS["experience"]))
 
 
 def knows(w, name, key) -> bool:
-    return key in (w.s["mind"][name].get("landmarks") or {})
+    return key in (MD.get(w, name, "landmarks") or {})
 
 
 def _learn(w, name, road_id, pos, lm, crossed=True):
     k = landmark_key(road_id, pos, lm["kind"])
-    rec = w.s["mind"][name].setdefault("landmarks", {}).setdefault(k, {"crossed": 0, "words": LANDMARKS[lm["kind"]]["words"],
+    rec = MD.slot(w, name, "landmarks", {}).setdefault(k, {"crossed": 0, "words": LANDMARKS[lm["kind"]]["words"],
                                                                          "road": road_id, "pos": pos, "kind": lm["kind"]})
     if crossed:
         rec["crossed"] += 1
@@ -723,7 +724,7 @@ def _ch_take(w, today, name, e, a):
         if x > 1e-9:
             w.apply("transfer", e["road"], src=e["thing"], dst=w.hands(name), item=item, qty=x)
             took.append(f"{x:g} {item}")
-    w.s["mind"][name].setdefault("found", []).append(e["thing"])
+    MD.slot(w, name, "found", []).append(e["thing"])
     if took:
         _note(w, name, "you found something by the road and took " + ", ".join(took), first=True)
     return ("You took " + ", ".join(took) + ".") if took else "You could carry nothing more."
@@ -860,4 +861,4 @@ def arrived(w, name, t) -> None:
     lines = list(t.get("notices") or [])
     if len(lines) > int(ROADS["notices"]):
         lines = lines[: int(ROADS["notices"]) - 1] + [f"and {len(lines) - int(ROADS['notices']) + 1} other things"]
-    w.s["mind"][name]["on_the_way"] = {"day": w.d, "lines": lines}
+    MD.put(w, name, "on_the_way", {"day": w.d, "lines": lines})

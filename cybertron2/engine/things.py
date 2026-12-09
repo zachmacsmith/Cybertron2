@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import math
 
+from cybertron2.engine import minds as MD
 from cybertron2.engine import environment as EV, knowledge as KN
 from cybertron2.engine.data import COVERS, ITEMS, NOTICING, TECHNIQUES, THINGS
 from cybertron2.engine.world import num_word
@@ -457,7 +458,7 @@ def eye_level(w, name) -> str:
     pr = NOTICING["eye_practice"]
     know = w.s["know"].get(name, {})
     practice = sum(KN.practice_of_skill(t, float(know[t].get("skill", KN.curve(t, w.packs)[0])), w.packs) for t in pr["techs"] if t in know)
-    practice += float(pr["find"]) * len((w.s["mind"].get(name) or {}).get("found", []))
+    practice += float(pr["find"]) * len(MD.get(w, name, "found") or [])
     base += sum(1 for s in pr["steps"] if practice >= float(s))
     return ("none", "ordinary", "keen")[min(2, base)]
 
@@ -630,7 +631,7 @@ def remember(w, name, cid, how, text=None, close=False) -> None:
     """One knows a thing is there: it put it there, or noticed it (with the day and the words it saw). What it shows in "Lying
     about" is its closest look so far, not merely the last line noticed."""
     c = w.s["containers"][cid]
-    k = w.s["mind"][name].setdefault("things", {})
+    k = MD.slot(w, name, "things", {})
     r = k.get(cid) or {"texts": []}
     text = text or describe(w, c)
     near = close or how in ("put", "took")
@@ -647,7 +648,7 @@ def look(w, name, cid, r=None) -> None:
     """One who knows a set thing looked it over: what it held then and the day, for the remembered line, and the look's words (a
     look shows again only when they change, brief 4c §4.1)."""
     c = w.s["containers"][cid]
-    r = r if r is not None else w.s["mind"][name].setdefault("things", {}).get(cid)
+    r = r if r is not None else MD.slot(w, name, "things", {}).get(cid)
     if r is None:
         return
     r["set_seen"] = {"words": seen_words(w, c), "day": w.d}
@@ -655,7 +656,7 @@ def look(w, name, cid, r=None) -> None:
 
 
 def known_here(w, name, node) -> dict:
-    return {cid: r for cid, r in (w.s["mind"].get(name) or {}).get("things", {}).items() if r.get("node") == node}
+    return {cid: r for cid, r in (MD.get(w, name, "things") or {}).items() if r.get("node") == node}
 
 
 def find(w, name, where, item=None):

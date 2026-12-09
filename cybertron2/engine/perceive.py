@@ -6,7 +6,7 @@ memory, beliefs and notes. Knowledge of other places and of kin lives in the Min
 A fact: {id, about: [subject keys], sense, text, salience, tags, concerns, skill?, tech?, actor?}. Subjects: "person:<name>",
 "building:<id>", "parcel:<id>", "herd:<id>", "sky".
 
-Mind store (w.s["mind"][name]): days, seeded, lasting, own, beliefs, today, log, kin {name: {rel, lives, alive, seen}},
+Mind store (minds.of(w, name)): days, seeded, lasting, own, beliefs, today, log, kin {name: {rel, lives, alive, seen}},
 places {node: {name, days, text, seen}}.
 """
 from __future__ import annotations
@@ -15,6 +15,7 @@ import json
 import re
 from types import SimpleNamespace
 
+from cybertron2.engine import minds as MD
 from cybertron2.engine import farm as FM, knowledge as KN, signs as SG
 from cybertron2.engine.data import COVERS, FITTINGS, NOTICING, TECHNIQUES
 from cybertron2.engine.here import Here, Mind
@@ -27,7 +28,7 @@ ROUTINE = ("work", "make", "store", "take", "give", "trade", "teach", "build")
 
 
 def store(w, name) -> dict:
-    return w.s["mind"][name]
+    return MD.of(w, name)
 
 
 def _blank() -> dict:
@@ -36,8 +37,8 @@ def _blank() -> dict:
 
 # ---------------------------------------------------------------------- seeding the mind (D4-21: from one's own position)
 def seed(w, name, spec_agent) -> None:
-    w.s["mind"][name] = {"days": [], "seeded": list(spec_agent.get("memories") or []), "lasting": [], "own": [], "beliefs": {},
-                         "today": _blank(), "log": [], "kin": {}, "places": {}}
+    MD.new(w, name, {"days": [], "seeded": list(spec_agent.get("memories") or []), "lasting": [], "own": [], "beliefs": {},
+                         "today": _blank(), "log": [], "kin": {}, "places": {}})
     a = w.s["people"][name]
     a["notes"] = {str(k)[:60]: str(v) for k, v in (spec_agent.get("notes") or {}).items()}
     a["pinned"] = spec_agent.get("pinned")
@@ -54,7 +55,7 @@ def seed_knowledge(w) -> None:
     views = {nid: NodeView(w, nid) for nid in w.s["nodes"]}
     texts = {nid: describe(v) for nid, v in views.items()}
     for name, a in w.s["people"].items():
-        m = w.s["mind"][name]
+        m = MD.of(w, name)
         for x, rel in a["relations"].items():
             if x not in w.s["people"]:
                 continue
@@ -339,7 +340,7 @@ def remember_beasts(w, name, hid, how) -> None:
     notices them or works with them; their home pasture found empty says only that they are not there."""
     from cybertron2.engine import farm as FM
     h = w.s["herds"][hid]
-    k = w.s["mind"][name].setdefault("beasts", {})
+    k = MD.slot(w, name, "beasts", {})
     if how == "missing":
         r = k.get(hid) or {"name": h["name"], "words": FM.herd_words(h)}
         home = w.s["parcels"].get(h.get("home") or "", {}).get("name", "their pasture")
