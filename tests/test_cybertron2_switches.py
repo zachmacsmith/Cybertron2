@@ -21,6 +21,7 @@ from cybertron2.engine.data import CROPS, TECHNIQUES
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import Refused, World
 from cybertron2.engine.features.wild import switches as SW
+from cybertron2.engine.features.wild import riverside as WRS
 
 COMBE = "cybertron2/specs/combe.yaml"
 HAMLET = "cybertron2/specs/hamlet_s1.yaml"
@@ -191,7 +192,7 @@ def _run_pulses(**wild):
     for _ in range(9):                                                        # into the autumn runs (the world starts late in summer)
         N.night(w)
         w.s["day"] += 1
-        for k, v in WL.run_density(w).items():
+        for k, v in WRS.run_density(w).items():
             seen[k] = seen.get(k, 0.0) + sum(v)
     return w, seen
 

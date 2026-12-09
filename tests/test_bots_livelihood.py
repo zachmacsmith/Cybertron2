@@ -12,6 +12,7 @@ from cybertron2.engine import book as BK, bots_livelihood as BLV, night as N, pr
 from cybertron2.engine.features.wild import bot as WB, layer as WL
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
+from cybertron2.engine.features.wild import riverside as WRS
 
 DIR = os.path.join(os.path.dirname(__file__), "..", "cybertron2", "specs", "nutrition")
 AUTUMN = 4                                  # the arms start on summer's 4th day: day 4 is autumn's first, the eels' window
@@ -102,7 +103,7 @@ def test_traps_are_set_on_the_rivers_water_in_a_run_window_and_not_before(arms):
     assert "eel" in WB.run_season(BLV.Day(w, fisher(w), BLV.setting(w)))
     acts = _sets(plan(w, fisher(w)))                                                    # laid from the hands, up to six a
     assert 0 < sum(int(a["qty"]) for a in acts) <= 6                                    # setting (u2 §3; fault 12)
-    river = {w.s["parcels"][p]["name"] for p in w.s["parcels"] if WL._river_parcel(w, p)}
+    river = {w.s["parcels"][p]["name"] for p in w.s["parcels"] if WRS._river_parcel(w, p)}
     assert {a["at"] for a in acts} <= river
     res = play(w, household(w, "Brook"))
     assert sum(r.startswith("You set") and "wicker traps" in r for r in res[fisher(w)]) == len(acts)

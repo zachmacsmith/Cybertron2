@@ -14,6 +14,7 @@ from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
 
 from tests.test_cybertron2_wild import _do, _ring, _summer_world, _two, generated  # noqa: F401
+from cybertron2.engine.features.wild import setgear as WSG
 
 SPEC = "cybertron2/specs/wenbridge.yaml"
 MEAD = "wb_mead"                                       # Mill Mead: the line's parcel
@@ -235,7 +236,7 @@ def test_what_a_set_does_says_come_back_and_take_what_is_in_them():
 # ---------------------------------------------------------------------- the catch by night (§3.1's form)
 def test_a_night_catch_is_recorded_with_its_night_and_its_chance_has_no_clip(generated):  # noqa: F811
     import inspect
-    src = inspect.getsource(WL._set_night)
+    src = inspect.getsource(WSG._set_night)
     assert "chance(" in src and "min(0.95" not in src                         # 1 - e^(-x) (wild.chance), no clip
     world = _two(generated)
     w, _ = _summer_world(world)

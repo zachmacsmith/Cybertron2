@@ -43,7 +43,7 @@ def adults(w, node):
 
 
 def water(w, node):
-    return sorted(pid for pid, p in w.s["parcels"].items() if p["node"] == node and WL._river_parcel(w, pid))[0]
+    return sorted(pid for pid, p in w.s["parcels"].items() if p["node"] == node and WRS._river_parcel(w, pid))[0]
 
 
 def do(w, who, act):
@@ -303,7 +303,7 @@ def test_a_trap_in_the_race_takes_the_weirs_share_of_a_run_going_down(river, mon
         pulse(w, "Millham", n=60.0)
         rec = N.night(w)
         got[trap] = ((rec["wild"].get("runs") or {}).get("race") or {}).get(bid, {}).get("eel", 0)
-    eel = WL._kg_of("eel")                                                         # half of 60, held to a trap's 10 kg (D2-213, D2-216, D2-258):
+    eel = WSG._kg_of("eel")                                                         # half of 60, held to a trap's 10 kg (D2-213, D2-216, D2-258):
     assert WATER_WORKS["trap"]["hold"] - 3 * eel <= got[True] * eel <= WATER_WORKS["trap"]["hold"] + 1e-9 and got[False] == 0
     # 15 eels on the old layout, 14 on the remade river world at 3 food; at 10 kg (D2-258) the trap's own night takes one or two of the
     # run's eels before the race's share comes (16 by the race, 17 in the trap)
@@ -442,6 +442,8 @@ def test_no_kind_is_named_in_the_run_rule():
 # ---------------------------------------------------------------------- the weir in sections, its cap and its upkeep (§3b, D2-210)
 from cybertron2.engine.data import ITEMS, WATER_WORKS                                   # noqa: E402
 from cybertron2.engine.owners import people as PE
+from cybertron2.engine.features.wild import riverside as WRS
+from cybertron2.engine.features.wild import setgear as WSG
 
 WW = WATER_WORKS["weir"]
 
@@ -491,8 +493,8 @@ def test_a_nights_catch_is_capped_by_what_the_weir_holds_less_what_is_unlifted(r
     bid = put_weir(w, "Saltwell")
     pulse(w, "Saltwell", n=800.0)                                                  # 30% is 240 eels, 139 kg: more than it holds
     N.night(w)                                                                     # (the hold in kg, D2-258; was 200 eels and food)
-    kg = lambda: WL.held_kg(w.s["containers"][WL.weir_trap(w, bid)])  # noqa: E731
-    eel = WL._kg_of("eel")
+    kg = lambda: WSG.held_kg(w.s["containers"][WL.weir_trap(w, bid)])  # noqa: E731
+    eel = WSG._kg_of("eel")
     assert kg() == pytest.approx(WL.weir_hold(w.s["buildings"][bid]), abs=eel)    # capped at about 100 kg
     morning(w, w.d + 1)
     pulse(w, "Saltwell", n=800.0)
@@ -504,9 +506,9 @@ def test_weirs_on_one_stretch_take_in_turn_from_upstream(river, monkeypatch):
     no_new_runs(monkeypatch)
     w = fresh(river)
     no_robbers(w)
-    waters = sorted((pid for pid, p in w.s["parcels"].items() if p["node"] == "Saltwell" and WL._river_parcel(w, pid)),
-                    key=lambda q: -WL._upstream(w, q))
-    assert len(waters) >= 2 and WL._upstream(w, waters[0]) > WL._upstream(w, waters[1])
+    waters = sorted((pid for pid, p in w.s["parcels"].items() if p["node"] == "Saltwell" and WRS._river_parcel(w, pid)),
+                    key=lambda q: -WRS._upstream(w, q))
+    assert len(waters) >= 2 and WRS._upstream(w, waters[0]) > WRS._upstream(w, waters[1])
     crew = adults(w, "Saltwell")[:2]
     ids = []
     for pid in reversed(waters[:2]):                                               # the downstream one built first: order is the river's
@@ -692,8 +694,8 @@ def test_a_set_trap_holds_about_ten_kg_in_the_river_or_the_race(river, monkeypat
     pulse(w, "Millham", n=200.0)
     rec = N.night(w)
     cid = next(c for c, x in w.s["containers"].items() if x.get("kind") == "set" and x.get("by") == who)
-    kg = WL.held_kg(w.s["containers"][cid])                                        # the hold in kg (D2-258; was 3 food)
-    eel = WL._kg_of("eel")                                                         # 100 eels came through the race; it held its 10 kg of them
+    kg = WSG.held_kg(w.s["containers"][cid])                                        # the hold in kg (D2-258; was 3 food)
+    eel = WSG._kg_of("eel")                                                         # 100 eels came through the race; it held its 10 kg of them
     assert kg <= WATER_WORKS["trap"]["hold"] + 1e-9 and kg >= WATER_WORKS["trap"]["hold"] - eel
     n = rec["wild"]["runs"]["race"][bid]["eel"]                                    # (D2-213, D2-216): the race's eels fill it, after the
     assert WATER_WORKS["trap"]["hold"] - 3 * eel <= n * eel <= WATER_WORKS["trap"]["hold"] + 1e-9   # one or two its own night took
