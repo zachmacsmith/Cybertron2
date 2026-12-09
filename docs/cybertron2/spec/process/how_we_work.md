@@ -58,6 +58,7 @@ decision, or the rule it was first written in. A new process decision is added h
 - DA-12: The overhaul's code reaches main one step at a time: each step's pull request merges on its own once its CI checks pass, merged by the arch session in the stack's order, without waiting for Zach's look; a step that changes behaviour says so in its pull request and in the reply to Zach.
 - DA-13: The engine's rework is no longer postponed: the architecture overhaul (W-112) replaces the 20 Nov postponement of the feature-package rework (D2-244) and is that rework, built now in phases.
 - DV-17: Schema first: no stage, generator change or engine change that touches the world format is built before the schema it reads and writes is written, with a test that checks built worlds against it
+- DA-18: The engine's restructure is built on one long-lived branch (claude/arch-overhaul), not merged to main step by step; it cuts the joins and the code nothing needs, behaviour changes allowed when each is its own commit and recorded; the branch is pushed after every commit and rebased onto main daily
 
 ## Sources
 
