@@ -38,6 +38,8 @@ from cybertron2.engine import agreements as AG, labour as LA, night as N, proces
 from cybertron2.engine.data import FITTINGS, ITEMS, TECHNIQUES
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
+from cybertron2.engine import buildings as BL
+from cybertron2.engine import knowledge as KN
 
 FUELS = ("firewood", "timber", "charcoal")
 WOOD = ("wood", "young", "dead")
@@ -70,7 +72,6 @@ def place_smokehouse(spec, w, node, avoid=None):
     hs = _households_at(w, node)
     hh = next((h for h in hs if h != avoid and _adult(w, h, node)), hs[0])
     homes = {b["parcel"] for b in w.s["buildings"].values() if b["node"] == node and b["fittings"].get("beds")}
-    from cybertron2.engine import buildings as BL
     lots = [p for p, x in sorted(w.s["parcels"].items()) if x["node"] == node and BL.ground_total(x) > 0]
     pid = next((p for p in lots if p not in homes), None) or next(iter(sorted(homes)))
     spec["buildings"]["fb_smokehouse"] = {"parcel": pid, "household": hh, "structure": "wattle", "name": f"the {hh} Smokehouse",
@@ -215,7 +216,6 @@ def run(world_path, days=None, smokehouse=None, salter=None, glut=40.0, every=8,
         if st and st["who"] in names:
             who = st["who"]
             here = Here(w, who)
-            from cybertron2.engine import knowledge as KN
             acts = [{"do": "make", "what": "boil salt"} for _ in range(int(boils))]
             if KN.available(here, "firewood") < 4 * int(boils) * 2:
                 acts += [{"do": "gather", "what": "firewood"}] * 3 + [{"do": "move", "item": "firewood", "to": "store",

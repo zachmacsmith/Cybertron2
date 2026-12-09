@@ -21,6 +21,8 @@ from cybertron2.engine import knowledge as KN
 from cybertron2.engine.data import CROP_OF, CROPS, FENCES, FITTINGS, ITEMS, SEED_CROP, TECHNIQUES, TURF
 from cybertron2.engine.here import Refused, show
 from cybertron2.engine.world import and_list
+from cybertron2.engine import tags as TG
+from cybertron2.engine.outcomes import Bern
 
 ROLES = ("cows", "oxen", "bulls", "young")
 ROLE_WORD = {"cows": ("cow", "cows"), "oxen": ("ox", "oxen"), "bulls": ("bull", "bulls"), "young": ("calf", "calves")}
@@ -815,7 +817,6 @@ def _herd_on(here, key, a, role=None, consume=False):
     anyone's herd killed a neighbour's calf in World 0b."""
     hs = [hid for hid, h in here.herds().items() if h["parcel"] == key and head(h) > 0 and (role is None or int(h.get(role, 0)) > 0)]
     want = str(a.get("thing") or "").strip().lower()
-    from cybertron2.engine import tags as TG
     named = TG.resolve(here._w, here.name, want) if want else None             # by its tag, or a name one gave it (D4-68)
     plain = TG.strip(want).strip()                                             # or by its name, with or without the tag
     pick = next((hid for hid in hs if want and (want == hid.lower() or plain in (TG.strip(here.herds()[hid]["name"]).lower(),
@@ -1005,7 +1006,6 @@ def _sow(here, mind, tech, key, place_name, out, m, a, f):
         if c is None:
             fail = fail_chance(f, rec.get("last_crop"), fam)
             salt = () if h is None or plots_of(par, h) >= int(par["size"]) else (h,)   # a field held whole draws as before
-            from cybertron2.engine.outcomes import Bern
             failed = Bern(fail).sample(here.rng("blight", here.day, key, *salt)) == 1         # blight as an outcome (D4-103)
             g = grow_days(year, fam)
             if KN.level(mind, "select seed") == "known":                      # seed selection (D2-65)

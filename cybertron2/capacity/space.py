@@ -10,6 +10,7 @@ from __future__ import annotations
 import heapq
 
 from cybertron2.engine.data import ITEMS, PHYSICS
+from cybertron2.capacity import levels as LVL
 
 
 def days_between(w) -> dict:
@@ -75,7 +76,6 @@ def frontier(w, report, level, home=None) -> dict:
     - carry: everyone stays at home and each node's food is carried home over the road, a share e(d) arriving.
     With the capital each step needs (the level's houses, fittings and stores, in units with their materials, for the people the
     step adds) and the road days to the new land."""
-    from cybertron2.capacity import levels as LVL
     D = days_between(w)
     nodes = {k: v for k, v in report["nodes"].items() if k != "(region)"}
     if home is None:

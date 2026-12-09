@@ -25,6 +25,15 @@ from cybertron2.engine import shapes as SHAPES
 from cybertron2.engine.data import EDIBLE
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import Refused
+from cybertron2.engine import book as BK
+from cybertron2.engine import bots_livelihood as BLV
+from cybertron2.engine import farm as FM
+from cybertron2.engine import herds as HD
+from cybertron2.engine import keeping as KP
+from cybertron2.engine import labour as LA
+from cybertron2.engine import layout as LY
+from cybertron2.engine import packages as PKG
+from cybertron2.infra import llm
 
 MAX_SAY = 3
 MAX_ACTIONS = 10
@@ -59,7 +68,6 @@ def spread(lines) -> list:
 
 
 def bot_plan(w, name, talk=None, kind="decision") -> dict:
-    from cybertron2.engine import bots_livelihood as BLV
     if BLV.on(w):                                                         # a world's livelihood bots (W-69, D2-256)
         return BLV.plan(w, name, talk, kind)
     here, mind = Here(w, name), Mind(w, name)
@@ -67,7 +75,6 @@ def bot_plan(w, name, talk=None, kind="decision") -> dict:
     acts = []
     can = sorted(can, key=lambda x: (not x.startswith(("work reap", "work milk")), x))
     if w.spec.get("bot_reap") == "ripe":                                  # a world's test bots leave a green crop standing
-        from cybertron2.engine import farm as FM
 
         ripe = any(float(c.get("progress", 0) or 0) >= 1.0 for par in here.parcels().values() for _, _, c in FM.standing(par))
         can = [x for x in can if ripe or not x.startswith("work reap")]
@@ -151,7 +158,6 @@ class UsageStop(Exception):
 
 def _week_stop(spec):
     """Why to stop before a live day, or None: the claude CLI reports each window's use with every call (cybertron2.infra.llm.USAGE)."""
-    from cybertron2.infra import llm
     v = os.environ.get("CYBERTRON2_WEEK_STOP")
     level = float(v) if v not in (None, "") else float(((spec.get("llm") or {}).get("week_stop")) or 0.9)
     wins = (llm.USAGE or {}).get("windows") or {}
@@ -230,7 +236,6 @@ def decide(w, name, text, opening, system, backend, conv, talk=None, schema=None
         c = ctx["conv"]
         J.request(key, name, kind, f"{name}@{c['day0']}", len(c["messages"]) // 2, c["system"], schema, ctx["text"], "human")
         raise HumanTurn([(key, name)])
-    from cybertron2.infra import llm
     t0 = time.monotonic()
     attempts = []
     schema = schema or PR.schema_for(Here(w, name, transit=transit or fuse is not None), Mind(w, name))
@@ -399,7 +404,6 @@ def _mentions(w, here, speaker, hearers, text):
                     PC.store(w, h)["places"][nid] = {**{k: v for k, v in pl.items() if k != "seen"}, "seen": None, "days": None,
                                                      "told": speaker}
                     PC.store(w, h)["today"]["heard"].append(f"(You had not heard of {pl['name']} before: {speaker} knows the way there.)")
-    from cybertron2.engine import layout as LY                                 # a hidden way told (D2-98: the finder chooses whom)
     if any(x in low for x in (" way", " path", " trail", " track")) and here.node is not None:
         for key in (MD.get(w, speaker, "ways") or {}):
             rid, node = key.rsplit("@", 1)
@@ -429,7 +433,6 @@ def dawn(w) -> None:
             hid, pid = inc["herd"], inc["into"]
             h = w.s["herds"][hid]
             w.apply("set", node, ref=("herd", hid), field="parcel", value=pid)
-            from cybertron2.engine import farm as FM
             par = w.s["parcels"][pid]
             crops = [(hd, c) for hd, _, c in FM.standing(par) if c.get("area_left", 0) > 1e-6]
             tot = sum(float(c["left"]) for _, c in crops)
@@ -448,7 +451,6 @@ def dawn(w) -> None:
                 w.apply("die", place, person=who, cause=inc.get("cause", "old age"))
                 w.event(place, "death", f"{who} died in the night", target=who, salience=1.0, tags=["death"], dawn=True)
         if inc["kind"] == "fire":                                           # a fire in the night (keeping.burn_building)
-            from cybertron2.engine import keeping as KP
             KP.burn_building(w, node, inc["building"], float(inc.get("food", 0.85)), float(inc.get("other", 0.5)),
                              int(inc.get("damage", 1)), w.d)
     for x in [x for x in w.s.get("left", []) if x["day"] == w.d - 1]:
@@ -466,7 +468,6 @@ def dawn(w) -> None:
             continue
         if t and t["arrive"] <= w.d:
             arrive(w, name, t, dawn=True)
-    from cybertron2.engine import packages as PKG                           # the packages' dawn (the `dawn` slot): the river's cue
     for f in PKG.calls("dawn"):                                             # (u8 §2.2), before the day's acts
         f(w)
     for sg in w.spec.get("signs") or []:
@@ -484,7 +485,6 @@ def arrive(w, name, t, dawn=True) -> None:
     w.apply("set", t["to"], ref=("person", name), field="arrived", value=w.d)
     w.apply("set", t["to"], ref=("person", name), field="arrived_by", value="nightfall" if t.get("by_day") else "midday")
     w.apply("set", t["to"], ref=("person", name), field="came_from", value=t["from"])
-    from cybertron2.engine import herds as HD, layout as LY
     HD.arrive_with(w, name, t["to"])                                        # beasts it accompanied come in with it (D2-127)
     LY.learn_way(w, name, t["road"], t["to"], "came")                        # one knows the end one came in by (D2-90)
     LY.wear_way(w, t["road"], t["to"])
@@ -549,7 +549,6 @@ def evening_step(w, names, results, budget, used, talk_log, openings, systems, b
                                                      "with JSON only.")
         skipped = (w.s["today"].get("skipped_morning") or {}).get(n)
         if skipped:                                                              # what the morning would have shown, not asked then
-            from cybertron2.engine import core as CORE
             t = skipped.replace(CORE.CLOSING, "").rstrip() + "\n\n" + t
         if n in mem_texts:
             t = t.replace(" Reply with JSON only.", "") + "\n\n" + mem_texts[n] + "\n\nReply with JSON only."
@@ -887,7 +886,6 @@ def decide_step(r: Run, d: Day, day: int):
         d.results[n] += moved
         d.results[n] += PC.apply_notes(Mind(w, n), d.replies[n])
         if (d.replies[n] or {}).get("rules"):                            # the reply's rules, free (D2-339)
-            from cybertron2.engine import book as BK
             d.results[n] += BK.apply_rules(Here(w, n), d.replies[n]["rules"])
 
 
@@ -919,7 +917,6 @@ def talk_step(r: Run, d: Day, day: int):
             d.replies[n] = {**d.replies[n], **{k: v for k, v in r2.items() if v not in (None, "", [])}, "actions": r2["actions"]}
             d.results[n] += PC.apply_notes(Mind(w, n), {k: r2.get(k) for k in ("note", "pin", "forget")})
             if r2.get("rules"):                                         # the reply's rules, free (D2-339)
-                from cybertron2.engine import book as BK
                 d.results[n] += BK.apply_rules(Here(w, n), r2["rules"])
             late[n] = {k: r2.get(k) for k in ("say", "tell", "explain", "offers")}
         if late:
@@ -941,7 +938,6 @@ def work_step(r: Run, d: Day, day: int):
             scripted.setdefault(sc["who"], []).append(dict(sc["do"]))
     for n, acts in scripted.items():
         d.plans[n] = acts + d.plans[n]
-    from cybertron2.engine import packages as PKG
     for f in PKG.calls("plans"):                                         # the day's plans read before the acts (`plans`): who hunts
         f(w, d.plans)                                                    # with whom, declared (brief 4b §3.1)
     order = list(d.names)
@@ -997,7 +993,6 @@ def work_step(r: Run, d: Day, day: int):
             else:
                 d.results[n].append(res)
                 refused_sig[n][sig] = res
-    from cybertron2.engine import book as BK                         # units left over, after every plan (u6 §5; D2-301): one's
     BK.spare_units(w, d.names, order, d.budget, d.used, d.results, d.replies,   # own rules and standing fallback, then the household's
                    skip={n for n in d.names if n in d.today["travel"] or n in d.heavy or n in d.today.get("travel_morning", {})})   # chores
     if d.heavy:                                                        # too heavy to set off: what to leave, and with whom (D4-32)
@@ -1031,7 +1026,6 @@ def work_step(r: Run, d: Day, day: int):
         d.results.setdefault(n, []).extend(lines)
     if d.today.get("travel_morning"):                                    # set off this morning: in by nightfall (D4-67)
         morning_departures(w, d.today)
-    from cybertron2.engine import layout as LY
     LY.routes(w, d.today)                                             # each one's day as a chain of parcels (D4-62)
 
 
@@ -1167,7 +1161,6 @@ def weeks_stop_step(r: Run, d: Day, day: int):
 def work_closed_step(r: Run, d: Day, day: int):
     """After the evening: work's food, fatigue, the walk (D4-103 phase 2)."""
     w = r.w
-    from cybertron2.engine import labour as LA
     LA.close_day(w, d.today, d.used, d.budget, d.names)
 
 

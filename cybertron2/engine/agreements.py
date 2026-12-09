@@ -16,6 +16,11 @@ from __future__ import annotations
 import re
 
 from cybertron2.engine.here import Refused, show
+from cybertron2.engine import acting as AC
+from cybertron2.engine import farm as FM
+from cybertron2.engine import knowledge as KN
+from cybertron2.engine.here import Here
+from cybertron2.engine.verbs import item_of
 
 
 # ---------------------------------------------------------------------- reading legs from what agents write
@@ -60,7 +65,6 @@ def parse_legs(text, day, cal=None, *, packs) -> list:
                           f"'2 grain every 3 days for 4 times', work as 'work 2 days' or 'work 2 days on the water wheel', land as "
                           f"'2 plots of Long Field'")
         qty, item = float(m.group(1)), m.group(2).strip()
-        from cybertron2.engine.verbs import item_of
         item = item_of(item, packs)
         if m.group(3):
             when = {"by": int(m.group(3)) - 1}
@@ -98,7 +102,6 @@ def leg_text(leg, viewer=None, day=0, names=None) -> str:
 
 def _land(here, legs) -> None:
     """A land leg names a field, pasture or meadow here (D2-163); its id goes on the leg."""
-    from cybertron2.engine import farm as FM
     for leg in legs:
         if "plots" in leg:
             pid = here.parcel(leg["of"])
@@ -109,7 +112,6 @@ def _land(here, legs) -> None:
 
 def _plots_short(here, who, leg, n=1) -> str:
     """'' if `who` holds the plots a land leg gives (and, being a household's, the person may part with them), else why not."""
-    from cybertron2.engine import farm as FM
     par = here.parcels()[leg["parcel"]]
     have = FM.holdings(here.claims(("parcel", leg["parcel"])), par["size"]).get(who, 0)
     if have < leg["plots"] * n:
@@ -119,7 +121,6 @@ def _plots_short(here, who, leg, n=1) -> str:
 
 def _offer_goods(here, legs, party) -> str:
     """'' if the offerer has the goods due now, here (carried, or in stores it may take from, or its party's)."""
-    from cybertron2.engine import knowledge as KN
     extra = here.party_container(party) if party else None
     for leg in legs:
         if "plots" in leg:
@@ -134,7 +135,6 @@ def _offer_goods(here, legs, party) -> str:
 
 def make_offer(here, mind, o) -> str:
     """An offer from the talk step (D2-25, D2-26): {to, give, get, lots?, for?, until?}. Returns the result line."""
-    from cybertron2.engine import acting as AC
     to_raw = str(o.get("to") or "anyone").strip()
     to = None if to_raw.lower() in ("anyone", "all", "everyone", "") else here.person(to_raw)
     if to_raw.lower() not in ("anyone", "all", "everyone", "") and to is None:
@@ -193,7 +193,6 @@ def accept(here, mind, a, party) -> str:
     me = party or here.name
     src_them = here.party_container(o["for"]) if o.get("for") else None
     src_me = here.party_container(party) if party else None
-    from cybertron2.engine import knowledge as KN
     for leg in o["give"]:
         if "item" in leg and leg["when"].get("now") and KN.available(here, leg["item"], who=by, extra=src_them) + 1e-9 < leg["qty"] * lots:
             raise Refused(f"{by} no longer has {leg['qty'] * lots:g} {leg['item']}; nothing was exchanged")
@@ -319,7 +318,6 @@ def _met(leg) -> bool:
 def settle(w) -> list:
     """At the end of the day's work: every leg due, or in arrears, is paid where there is a path (payer and payee at one node), from
     what the payer carries and stores it may take from; else it falls into arrears. Work legs count days of work done for the payee."""
-    from cybertron2.engine.here import Here
     out = []
     for aid, ag in w.s["agreements"].items():
         if ag["status"] != "open":
@@ -339,7 +337,6 @@ def settle(w) -> list:
             paid = 0.0
             if payer and node is not None and _present_for(w, leg["to"], node):
                 here = Here(w, payer)
-                from cybertron2.engine import knowledge as KN
                 extra = here.party_container(leg["from"]) if leg["from"] != payer else None
                 q = min(KN.available(here, leg["item"], extra=extra), due)
                 if q > 1e-9:

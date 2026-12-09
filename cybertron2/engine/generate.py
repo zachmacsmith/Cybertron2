@@ -20,6 +20,7 @@ import yaml
 
 from cybertron2.engine import life as LF
 from cybertron2.engine.data import TECHNIQUES
+from cybertron2.engine.world import plural
 
 MALE = ["Osric", "Wat", "Hob", "Aldric", "Edric", "Godwin", "Ralf", "Piers", "Hamo", "Simkin", "Tobin", "Alard", "Durand", "Hugh",
         "Ivo", "Jory", "Lambert", "Odo", "Roger", "Warin", "Adam", "Baldwin", "Colin", "Drew", "Elias", "Fulk", "Gervase", "Hamon",
@@ -402,7 +403,6 @@ def spec_from_tree(base: dict, seed: int, T, hist: list, generated: dict, heads:
         for l, d in lines.items():
             for c in d["crafts"]:
                 if c not in a["knows"] and a["stage"] not in LF.MINOR:         # another line's craft: seen, not known
-                    from cybertron2.engine.world import plural
                     a["aware_of"][c] = f"you have seen the {plural(l)} at it all your life"
         for c in a["knows"]:
             a["concerns"] += [t for t in TECHNIQUES[c]["tags"] if t not in a["concerns"]]

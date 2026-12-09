@@ -41,6 +41,7 @@ from __future__ import annotations
 import math
 
 from cybertron2.engine.data import EDIBLE, TECHNIQUES
+from cybertron2.engine import process as PROC
 
 POLICIES = {}
 
@@ -145,7 +146,6 @@ class Day:
     def smokehouse(self):
         """The household's smoke racks here: its smokehouse, a building of its own apart from the houses (brief 5 §4a), else racks
         in the house itself (an older world); None without."""
-        from cybertron2.engine import process as PROC
         own = [b for b in self.w.homes(self.name) if self.w.s["buildings"][b]["node"] == self.node
                and PROC.is_smokehouse(self.w.s["buildings"][b])]
         return sorted(own, key=lambda b: (b == self.home, b))[0] if own else None

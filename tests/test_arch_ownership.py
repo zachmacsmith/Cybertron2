@@ -54,7 +54,7 @@ READS = {  # per record kind: places that reach it from outside its owner
     "waters": 8,
     "wild": 8,
 }
-OTHER = {"largest import cycle": 44, "imports inside functions": 1135, "wild imports into the engine": 146, "engine modules wild imports": 27, "wild slot kinds": 44}
+OTHER = {"largest import cycle": 44, "imports inside functions": 424, "wild imports into the engine": 137, "engine modules wild imports": 27, "wild slot kinds": 44}
 
 
 def test_writes_outside_each_owner_only_fall():

@@ -12,6 +12,12 @@ from __future__ import annotations
 
 from cybertron2.engine.data import FUSE, ITEMS
 from cybertron2.engine.world import Refused
+from cybertron2.engine import signs as SG
+from cybertron2.engine import things as TH
+from cybertron2.engine import verbs as V
+from cybertron2.engine.here import Here
+from cybertron2.engine.here import Mind
+from cybertron2.engine.night import sleeping_places
 
 SOURCES, DETECT, CHOICES, WORDS = {}, {}, {}, {}
 
@@ -76,7 +82,6 @@ def plan(w, today) -> dict:
             x["events"].append(e)
             x["signs"].append(sign)
             x["acts"] = max(x["acts"], acts_for(e))
-    from cybertron2.engine.night import sleeping_places
     where = sleeping_places(w, today)
     for name, x in out.items():
         called[name] = w.d
@@ -97,8 +102,6 @@ def record(today) -> list:
 def answer(w, today, name, x, reply) -> list:
     """Do what the woken agent chose, up to its acts. Choices of the event's kind act on the event; ordinary verbs (taking a weapon
     into one's hands) go through the verbs as by day. Returns the result lines."""
-    from cybertron2.engine import verbs as V
-    from cybertron2.engine.here import Here, Mind
     acts = [a for a in (reply.get("actions") or []) if isinstance(a, dict)][: x["acts"]]
     lines = []
     for a in acts:
@@ -148,12 +151,10 @@ def _raids(w, today) -> list:
 @detector("raid")
 def _detect_raid(w, today, e) -> dict:
     """A chance only: a watcher, a dog, those inside, neighbours who hear it; heard through the night's sound (D2-99)."""
-    from cybertron2.engine.night import sleeping_places
     d = FUSE["raid"]["detect"]
     bid, node = e["building"], e["node"]
     b = w.s["buildings"][bid]
     where = sleeping_places(w, today)
-    from cybertron2.engine import things as TH                                 # by the one rule (D4-75): own by role (D2-81)
     riders = float(FUSE["raid"]["riders"]["detect"]) if e.get("riders") else 1.0
     out = {}
     for n in w.present(node):
@@ -170,7 +171,6 @@ def _detect_raid(w, today, e) -> dict:
         else:
             continue
         if w.rng("fuse-detect", w.d, e["id"], n).random() < min(1.0, p * riders):    # what it senses: signs.NIGHT (D4-48)
-            from cybertron2.engine import signs as SG
             out[n] = "; ".join(SG.roll(SG.NIGHT, SG.night_context(w, e, role), w.rng("fuse-sign", w.d, e["id"], n), least=True))
     return out
 
@@ -190,7 +190,6 @@ def _flee(w, today, name, e, a) -> str:
 
 @choice("raid", "alarm")
 def _alarm(w, today, name, e, a) -> str:
-    from cybertron2.engine.night import sleeping_places
     where = sleeping_places(w, today)
     woke = [n for n in w.present(e["node"]) if where.get(n) == e["building"] and n != e["by"]]
     today.setdefault("awake", []).extend(woke)

@@ -17,6 +17,17 @@ from cybertron2.engine import minds as MD
 from cybertron2.engine import environment as EV, fuse as FUS, things as TH
 from cybertron2.engine.data import ITEMS, LANDMARKS, ROADS, TERRAIN
 from cybertron2.engine.world import Refused
+from cybertron2.engine import agreements as AG
+from cybertron2.engine import farm as FM
+from cybertron2.engine import herds as HD
+from cybertron2.engine import layout as LY
+from cybertron2.engine import perceive as PC
+from cybertron2.engine import settle as ST
+from cybertron2.engine import signs as SG
+from cybertron2.engine.data import HERDS
+from cybertron2.engine.data import NOTICING
+from cybertron2.engine.here import Here
+from cybertron2.engine.here import Mind
 
 
 # ---------------------------------------------------------------------- the road's parts
@@ -142,7 +153,6 @@ def night(w, today) -> dict:
     today["road"] = {"meetings": [], "finds": [], "crossings": [], "fed": {}}
     today["road"].update(herds=[], splits=[])
     ps = parties(w)
-    from cybertron2.engine import herds as HD
     HD.follow(w)                                                            # herds a party accompanies go with it (D2-127)
     rec["pack"] = HD.feed_pack(w)                                           # a pack ox grazes or eats hay from the load (D2-136)
     for key, members in ps.items():
@@ -315,8 +325,6 @@ def travel_with(w, name, other):
 # ---------------------------------------------------------------------- daily notices (D2-97)
 def _notices(w, members, t, pos, ps):
     """What each traveller notices on its stretch tonight, from the bundles in signs.py (ROAD, THING, TRACE, TRAVELLER; D2-97)."""
-    from cybertron2.engine import perceive as PC, signs as SG
-    from cybertron2.engine.data import NOTICING
     road_id = t["road"]
     cover = stretch(w, road_id, pos)["terrain"] or "plain"
     sight = EV.visibility(w, road_id, sense="sight", cover=cover)
@@ -344,7 +352,6 @@ def _notices(w, members, t, pos, ps):
             for text in SG.roll(SG.TRACE, SG.trace_context(w, x), rng, mult=0.3 * fade * snow * sight * eye, know=know):
                 _note(w, n, text)
         if stretch_of(w, t) >= int(w.s["roads"][road_id]["days"]):        # the last stretch coming in: a grand building ahead (D2-171)
-            from cybertron2.engine import layout as LY
             for bid, b in sorted(w.s["buildings"].items()):
                 if b["node"] == t["to"] and (b.get("tier") or "plain") == "grand" and not b.get("unfinished") and b["condition"] > 0:
                     x = SimpleNamespace(nm=b["name"], place=w.s["nodes"][t["to"]]["name"], what=LY.tier_words(b).split(", ", 1)[-1])
@@ -378,7 +385,6 @@ def _finds(w, today, rec, members, t, pos):
             continue
         finder = next((n for n in members if w.rng("road-find", w.d, n, cid).random() < min(1.0, TH.own(w, c) * sight * TH.eye(w, n))), None)
         if finder:
-            from cybertron2.engine import signs as SG
             rows, x = SG.bundle(w, c)
             look = SG.roll(rows, x, w.rng("road-find-look", w.d, finder, cid), mult=0.0, near=True, at_node=False,
                            least=True)                                       # the finder's close look, not the glimpse again
@@ -403,13 +409,11 @@ def herd_chance(w, name, hid, pos) -> float:
     """The noticing rule on a stretch (information/noticing.md): own x the terrain's sight x presence (1.0) x the eye, x5 searching."""
     h = w.s["herds"][hid]
     sight = EV.visibility(w, h["node"], sense="sight", cover=st_cover(w, h["node"], pos))
-    from cybertron2.engine.data import HERDS
     att = float(HERDS["road"]["search"]) if searching_for(w, name, hid) else 1.0
     return min(1.0, float(HERDS["own"]) * sight * TH.eye(w, name) * att)
 
 
 def _herd_finds(w, today, rec, members, t, pos):
-    from cybertron2.engine import farm as FM, herds as HD
     for hid, h in HD.on_stretch(w, t["road"], pos).items():
         if h.get("with"):
             continue
@@ -423,8 +427,6 @@ def _herd_finds(w, today, rec, members, t, pos):
 def _driven_splits(w, today, rec, members, t, pos):
     """A group breaking off a herd the party accompanies (D2-128): a call only if it is a quarter of the herd or 3 head or more and a
     drover notices it (D2-127)."""
-    from cybertron2.engine import farm as FM, herds as HD
-    from cybertron2.engine.data import HERDS
     for hid, h in list(w.s["herds"].items()):
         if h.get("with") not in members or FM.head(h) <= 0:
             continue
@@ -505,7 +507,6 @@ def passes(w, party) -> bool:
 
 def pass_by(w, m, passing):
     """A meeting that passes on its own: each side is told what it saw, from signs.PASSING (D4-51)."""
-    from cybertron2.engine import signs as SG
     for i, party in enumerate(m["parties"]):
         other = m["parties"][1 - i]
         x = SG.passing_context(w, party, other, m, we_passed=i in passing, they_passed=(1 - i) in passing)
@@ -579,7 +580,6 @@ def _hold_found(w, name, e):
 @FUS.choice("herd", "drive on")
 @FUS.choice("herd", "drive back")
 def _ch_drive(w, today, name, e, a):
-    from cybertron2.engine import herds as HD
     h = w.s["herds"].get(e["herd"])
     if not h or h["node"] != e["road"] or h.get("with"):
         raise Refused("the beasts are not there to drive")
@@ -597,7 +597,6 @@ def _ch_drive(w, today, name, e, a):
 
 @FUS.choice("herd", "accompany")
 def _ch_accompany(w, today, name, e, a):
-    from cybertron2.engine import herds as HD
     h = w.s["herds"].get(e["herd"])
     if not h or h["node"] != e["road"] or h.get("with"):
         raise Refused("the beasts are not there to take")
@@ -630,7 +629,6 @@ def _ch_after(w, today, name, e, a):
         w.apply("set", e["road"], ref=("herd", e["herd"]), field=role, value=int(hid.get(role, 0)) + int(new.get(role, 0)))
         w.apply("set", e["road"], ref=("herd", e["new"]), field=role, value=0)
     w.apply("set", e["road"], ref=("herd", e["new"]), field="count", value=0)
-    from cybertron2.engine import farm as FM
     w.apply("set", e["road"], ref=("herd", e["herd"]), field="count", value=FM.head(w.s["herds"][e["herd"]]))
     for n in e["members"]:
         _delay(w, n, 1)
@@ -646,7 +644,6 @@ def _ch_let_go(w, today, name, e, a):
 
 
 def FM_words(w, hid) -> str:
-    from cybertron2.engine import farm as FM
     return FM.herd_words(w.s["herds"][hid])
 
 
@@ -793,8 +790,6 @@ def _ch_give(w, today, name, e, a):
 def _ch_accept(w, today, name, e, a):
     """Taking an offer made in the meeting: the agreement system as at a node, the road the place (D2-120); a promise stays open and
     is paid where the two are next at one node (D2-32)."""
-    from cybertron2.engine import agreements as AG
-    from cybertron2.engine.here import Here, Mind
     out = AG.accept(Here(w, name, transit=True), Mind(w, name), a, None)
     e.setdefault("deals", []).append(out.split(": ", 1)[-1].split(". Agreement")[0].rstrip("."))
     return out
@@ -803,8 +798,6 @@ def _ch_accept(w, today, name, e, a):
 def meeting_talk(w, e, replies) -> tuple:
     """A wave of a meeting's conversation (D2-110): what each said (to all in the meeting: speech is free in transit) and the offers
     made, through the agreement system with the road as the place (D2-120). Returns (lines, offers) for the next wave."""
-    from cybertron2.engine import agreements as AG
-    from cybertron2.engine.here import Here, Mind
     said, offers = [], []
     for n, r in replies.items():
         for x in [x for x in (r.get("say") or []) + (r.get("tell") or []) if isinstance(x, dict) and str(x.get("text", "")).strip()][:3]:
@@ -824,7 +817,6 @@ def meeting_talk(w, e, replies) -> tuple:
 def settle_meeting(w, e) -> list:
     """Attacks on the road, fought as at a node (conflict/combat.md); the other side's choice is its response (flee: a chance to
     get away). Returns lines for the record."""
-    from cybertron2.engine import settle as ST
     out = []
     for i, party in enumerate(e["parties"]):                                  # remembered on arrival (D2-97)
         other = e["parties"][1 - i]

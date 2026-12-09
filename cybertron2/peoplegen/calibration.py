@@ -19,6 +19,12 @@ import multiprocessing as mp
 import os
 import statistics as st
 import time
+from cybertron2.engine import generate as GEN
+from cybertron2.engine import livelihoods as LV
+from cybertron2.landgen import economy as ECO
+from cybertron2.landgen import gate_check as GC
+from cybertron2.landgen import write as W
+from cybertron2.specs.calibration import make_calibration_worlds as CW
 
 ARMS = {
     "forward": None,                                                     # the old generator, the comparison
@@ -34,8 +40,6 @@ OUT = os.path.join("proto", "peoplegen", "results")
 
 
 def land(world_id, seed):
-    from cybertron2.landgen import write as W
-    from cybertron2.specs.calibration import make_calibration_worlds as CW
     wd = next(x for x in CW.WORLDS if x["id"] == world_id)
     spec = CW.spec_for(wd, seed)
     with contextlib.redirect_stdout(io.StringIO()):
@@ -45,8 +49,6 @@ def land(world_id, seed):
 
 def people(world, settings, seed, pop):
     """The people seeded as landgen seeds them (write.py's people step), into a copy of the land."""
-    from cybertron2.engine import generate as GEN
-    from cybertron2.landgen import write as W
     w = copy.deepcopy(world)
     base = W._merged_for_people(w, settings)
     if pop:
@@ -75,9 +77,6 @@ def node_of_household(w):
 
 
 def measure(w):
-    from cybertron2.engine import livelihoods as LV
-    from cybertron2.landgen import economy as ECO
-    from cybertron2.landgen import gate_check as GC
     A = w["agents"]
     T = {t["name"]: t for t in w.get("tree") or []}
     hh = collections.Counter(a["household"] for a in A.values())
@@ -171,7 +170,6 @@ def summary(rows) -> str:
 
 
 def main(argv=None):
-    from cybertron2.specs.calibration import make_calibration_worlds as CW
     ap = argparse.ArgumentParser()
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--worlds", default="")

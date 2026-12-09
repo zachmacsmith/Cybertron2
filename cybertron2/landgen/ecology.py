@@ -18,6 +18,7 @@ from __future__ import annotations
 import numpy as np
 
 from cybertron2.landgen import field as F, vocab as VOC
+from cybertron2.landgen.physical import TERRAIN_NAMES
 
 # name: (cover, words for descriptions, colour on the picture)
 ECOSYSTEMS = {
@@ -60,7 +61,6 @@ BAND_NAMES = {0: "", 1: "edge", 2: "interior", 3: "core"}
 
 
 def _tn(L):
-    from cybertron2.landgen.physical import TERRAIN_NAMES
     return np.array(TERRAIN_NAMES, dtype=object)[L.terrain]
 
 

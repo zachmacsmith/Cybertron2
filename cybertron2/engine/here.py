@@ -9,6 +9,11 @@ from __future__ import annotations
 
 from cybertron2.engine import minds as MD
 from cybertron2.engine.world import CONDITION, STAGES, Refused, show  # noqa: F401  (re-exported for the agent-facing modules)
+from cybertron2.engine import gear as GE
+from cybertron2.engine import keeping as KP
+from cybertron2.engine import labour as LA
+from cybertron2.engine import packs as PK
+from cybertron2.engine import tags as TG
 
 
 class Here:
@@ -26,7 +31,6 @@ class Here:
 
     def __init__(self, w, name, transit=False):
         self._w = w
-        from cybertron2.engine import packs as PK
         self.packs = PK.of(w)                                                   # the world's switched-on packs (D4-103)
         self.name = name
         self.node = w.at(name)
@@ -159,7 +163,6 @@ class Here:
 
     def tired(self) -> int:
         """Units off today from yesterday's pushing on and walking (labour.py, D4-108)."""
-        from cybertron2.engine import labour as LA
         return LA.tired_units(self._w, self.name)
 
     def yield_mult(self) -> float:
@@ -294,7 +297,6 @@ class Here:
 
     def tag_of(self, x):
         """The tag meant by a tag, a name one knows, or a herd here."""
-        from cybertron2.engine import tags as TG
         t = TG.resolve(self._w, self.name, x)
         if t is None:
             hid = self.herd(x)
@@ -303,11 +305,10 @@ class Here:
 
     def tagged_here(self, tag) -> bool:
         """A group of beasts here, or a thing here one knows of, with this tag."""
-        from cybertron2.engine import tags as TG, things as TH
+        from cybertron2.engine import things as TH
         return TG.herd_by_tag(self._w, tag) in self.herds() or TG.thing_by_tag(self._w, tag) in TH.known_here(self._w, self.name, self.node)
 
     def give_name(self, tag, name) -> list:
-        from cybertron2.engine import tags as TG
         return TG.give_name(self._w, self.name, tag, name)
 
     def age_line(self) -> str:
@@ -316,7 +317,7 @@ class Here:
 
     def herd(self, x=None):
         hs = self.herds()
-        from cybertron2.engine import farm as FM, tags as TG
+        from cybertron2.engine import farm as FM
         t = TG.resolve(self._w, self.name, x)                                  # a tag, or a name one knows (D4-68)
         if t:
             return next((hid for hid, h in hs.items() if h.get("tag") == t), None)
@@ -521,7 +522,6 @@ class Here:
 
     def gear_words(self) -> list:
         """One's own gear in hand and its state: ['6 wicker traps: 2 broken, wanting mending; the rest good for about 8 more nights set']."""
-        from cybertron2.engine import gear as GE
         return GE.held_words(self._w, self.hands)
 
     def owns_thing(self, c) -> bool:
@@ -534,11 +534,9 @@ class Here:
 
     def sound_held(self, item) -> int:
         """Whole pieces of a good in one's hands fit to use (gear worn past use is not; u3 §3.2)."""
-        from cybertron2.engine import gear as GE
         return GE.sound_count(self._w.s["containers"][self.hands], item, self._w)
 
     def pieces(self, cid, item) -> list:
-        from cybertron2.engine import gear as GE
         return GE.pieces(self._w.s["containers"][cid], item, self._w)
 
     def day_words(self, day) -> str:
@@ -558,7 +556,6 @@ class Here:
         return Mind(self._w, self.name)
 
     def near_spring(self, pid, kind="brine") -> bool:
-        from cybertron2.engine import keeping as KP
         return KP.near_spring(self._w, pid, kind)
 
 
@@ -716,7 +713,6 @@ class Mind:
     is the agent's own; reading it never reads the world."""
 
     def __init__(self, w, name):
-        from cybertron2.engine import packs as PK
         self.packs = PK.of(w)                                              # the world's switched-on packs (D4-103)
         self.name = name
         self.know = w.s["know"].setdefault(name, {})

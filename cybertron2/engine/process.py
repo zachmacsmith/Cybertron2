@@ -29,6 +29,7 @@ from __future__ import annotations
 
 
 import math
+from cybertron2.engine import stores as SR
 
 # ---------------------------------------------------------------------------------------------------------------------- data
 # The rows (u4 §2; basis.md §1, §3; D2-271, D2-283, D2-284, D2-291, D2-295). `in`: input good -> (waiting good, output good, ratio);
@@ -679,7 +680,6 @@ def salt(here, tech, bid, kg) -> str:
     building's store, where the sort puts it in a salting tub or a barrel if one has room (in brine), else packed in its salt on the
     floor (u5: out of brine it keeps worse). As much as the salt to hand allows."""
     from cybertron2.engine import knowledge as KN
-    from cybertron2.engine import stores as SR
     from cybertron2.engine import verbs as V
     from cybertron2.engine.data import TECHNIQUES as T
     from cybertron2.engine.world import Refused

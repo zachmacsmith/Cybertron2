@@ -9,12 +9,16 @@ from __future__ import annotations
 import math
 
 from cybertron2.engine.data import RESOURCES, FITTINGS, LEVELS, SKILL, SKILL_WORDS, TECHNIQUES, TRY
+from cybertron2.engine import clocks as CK
+from cybertron2.engine import gear as GE
+from cybertron2.engine import learning as LR
+from cybertron2.engine import packs as PK
+from cybertron2.engine import process as PROC
 
 
 def basic(tech, packs) -> bool:
     """Known to everyone: a basic craft of a pack the world has on (D4-103). `packs` is the world's (PK.of(w), here.packs,
     mind.packs)."""
-    from cybertron2.engine import packs as PK
     return bool(TECHNIQUES[tech].get("basic")) and PK.on(TECHNIQUES[tech], packs)
 
 
@@ -51,7 +55,6 @@ def doing(tech) -> str:
 def resolve(x, verb=None, *, packs):
     """A technique from what an agent wrote: its name, an alias, or a word of its label (one done by `verb` first); only those of
     the world's packs (D4-103)."""
-    from cybertron2.engine import packs as PK
     x = str(x or "").strip().lower()
     live = PK.techniques(packs)
     order = sorted(live, key=lambda t: TECHNIQUES[t]["verb"] != verb) if verb else list(live)
@@ -113,7 +116,6 @@ def practice_x(here, tech) -> float:
 
 # ---------------------------------------------------------------------- the store (engine side: seeding and the learn primitive)
 def seed(w, name, spec_agent) -> None:
-    from cybertron2.engine import packs as PK
     k = w.s["know"].setdefault(name, {})
     for tech, v in (spec_agent.get("knows") or {}).items():
         if tech in TECHNIQUES:                                                  # basic work too, for its practice (D2-52)
@@ -135,7 +137,6 @@ def seed_world(w) -> list:
     """D2-129: each technique in KNOWN_SOMEWHERE that nobody knows is given to one person, chosen by a keyed draw among the adults whose
     trade fits (else any adult). Returns [(tech, person)] seeded."""
     from cybertron2.engine.data import KNOWN_SOMEWHERE
-    from cybertron2.engine import packs as PK
     out = []
     for tech, words in KNOWN_SOMEWHERE.items():
         if not PK.on(TECHNIQUES[tech], PK.of(w)):                              # a craft of a pack off (W-69: dibbling, with farming)
@@ -173,7 +174,6 @@ def rec(mind, tech):
 def level(mind, tech):
     if tech not in TECHNIQUES:
         return None
-    from cybertron2.engine import packs as PK
     if not PK.on(TECHNIQUES[tech], mind.packs):                             # not a craft of this world (D4-103)
         return None
     if basic(tech, mind.packs):
@@ -193,7 +193,6 @@ def skill_word(x, tech=None, w=None) -> str:
     """The word for a skill. Read without a world (`w` None: a card shown on its own), no pack is on."""
     packs = w.packs if w is not None else ()
     lo, hi = curve(tech, packs) if tech else SKILL["trade"]
-    from cybertron2.engine import learning as LR
     if tech and w is not None and not hard(tech):                            # the class's range (u9 §4.2)
         lo, hi = LR.curve_range(tech, w.packs)
     share = max(0.0, (x - lo) / (hi - lo))
@@ -324,7 +323,6 @@ def ready(here, tech, kind, key, a=None) -> str:
                                                       "(method cairn, 3 stone)")
         return ""
     if kind == "building" and t.get("process") and t["process"] in ("keeping smoke", "hard cure", "hearth rack"):   # u4: the room,
-        from cybertron2.engine import process as PROC                                                              # the structure
         why = PROC.refuse_load(here, tech, key)
         if why:
             return why
@@ -493,7 +491,6 @@ def craft_parts(tech, lvl, rec=None, w=None) -> tuple:
     and where; at known also its life and its season (D2-251); at capable the odds and the extra materials; at rough its inputs as
     the card has them; aware, its name and where one heard of it. Returned as (what doing it does, the words in its brackets). Numbers come from the data at the world's factor (`w`). The
     season is left out (D5-2: seasons are the world's), and "anywhere" (W-109)."""
-    from cybertron2.engine import clocks as CK, gear as GE
     t = TECHNIQUES[tech]
     lab = doing(tech)
     rec = rec or {}
@@ -543,7 +540,6 @@ def doable(here, mind) -> list:
         if t.get("modifies"):
             continue
         lvl = level(mind, tech)
-        from cybertron2.engine import packs as PK
         if t.get("crew") and lvl not in ("rough", "capable", "known") and PK.on(t, mind.packs):
             lvl = "known"                                                     # anyone can work on a crew (D2-66), of this world's packs
         if lvl not in ("rough", "capable", "known") or t["verb"] == "build" or (t.get("yield") or {}).get("kind") == "clear_built":
@@ -570,7 +566,6 @@ def mentions(text) -> list:
 def tried(here, mind, tech, ok, units=1) -> str:
     """Practice: two successes a level (a failure counts half) from rough to capable to known; skill grows with the units of work
     spent at it, on all work (D2-52). Learning.py's one record, but for a hard craft (u9 §4; D2-307, D2-326)."""
-    from cybertron2.engine import learning as LR
     if not hard(tech):
         return LR.tried(here, mind, tech, ok, units)
     r = rec(mind, tech)

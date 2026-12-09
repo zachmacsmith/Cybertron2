@@ -16,6 +16,8 @@ from __future__ import annotations
 import html
 import math
 import os
+from cybertron2.capacity import levels as LVL
+from cybertron2.capacity import model as MDL
 
 SURFACE, INK, INK2, MUTED, GRID, AXIS = "#fcfcfb", "#0b0b0b", "#52514e", "#898781", "#e1e0d9", "#c3c2b7"
 FOOD = {"bare": "#9ec5f4", "standing": "#5598e7", "worked": "#2a78d6", "best": "#1c5cab", "ceiling": "#0d366b"}
@@ -221,7 +223,6 @@ KNOBS = [("cook", "raw", "milled"), ("store", "open", "granary"), ("rotation", "
 
 def sensitivity_data(w, nodes=None) -> dict:
     from dataclasses import replace
-    from cybertron2.capacity import levels as LVL, model as MDL
     base = LVL.LEVELS["worked"]
     names = [n for k, v in MDL.homes_by_node(w).items() if nodes is None or k in nodes for n in v]
     m = MDL.mix(w, names) if names else MDL.mix(w)

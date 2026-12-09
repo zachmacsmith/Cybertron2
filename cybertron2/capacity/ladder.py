@@ -15,6 +15,7 @@ from __future__ import annotations
 from dataclasses import replace
 
 from cybertron2.capacity import costs as CO, levels as LVL, model as MDL
+from cybertron2.capacity import cal as CAL
 
 AMORTISE = 1.0          # years over which a step's equipment is spread when ranking steps (an engine year); reported apart, never added
 DIALS = {"cook": ("raw", "boiled", "ground", "milled"), "store": ("open", "house", "bins", "cellar", "granary"),
@@ -29,7 +30,6 @@ WORDS = {"cook": "cook", "store": "keep in", "weed": "weed (units a plot)", "too
 def evaluate(w, lv, nodes, m, P_here) -> dict:
     r = LVL.reach(w)
     lv = lv.within(r)
-    from cybertron2.capacity import cal as CAL
     ctx = MDL.Ctx(w=w, level=lv, reach=r, year=w.year_days(), season_len=w.season_len, window=CAL.growing_window(w), nodes=nodes)
     ls = MDL.lots(ctx, MDL.flows(ctx, nodes))
     sup = MDL.people_supported(ctx, ls, m)

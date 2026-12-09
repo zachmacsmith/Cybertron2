@@ -17,6 +17,18 @@ batch, what a tool does to it, the ways learnt). No list of what one could do to
 from __future__ import annotations
 
 import re
+from cybertron2.engine import buildings as BL
+from cybertron2.engine import craft_lines as CLN
+from cybertron2.engine import knowledge as KN
+from cybertron2.engine import packages as PKG
+from cybertron2.engine import packs as PK
+from cybertron2.engine import shapes as SH
+from cybertron2.engine.data import BLUEPRINTS
+from cybertron2.engine.data import FITTINGS
+from cybertron2.engine.data import MODIFIERS
+from cybertron2.engine.data import MONUMENTS
+from cybertron2.engine.data import ROOMS
+from cybertron2.engine.data import TECHNIQUES
 
 LEVEL_ORDER = {"known": 0, "capable": 1, "rough": 2, "aware": 3}
 
@@ -37,14 +49,11 @@ def _head(here) -> bool:
 
 def _sets(here) -> bool:
     """Whether one has gear to go back to: a set craft one can do, set gear standing, or a household's processing container here."""
-    from cybertron2.engine import knowledge as KN
-    from cybertron2.engine.data import TECHNIQUES
     mind = here.mind()
     if any(t.get("set") and KN.level(mind, k) in ("rough", "capable", "known") for k, t in TECHNIQUES.items()):
         return True
     if any(here.owns_set(c) for c in here.sets().values()):
         return True
-    from cybertron2.engine import shapes as SH
     return SH._containers(here)
 
 
@@ -63,7 +72,6 @@ WHO = {
 
 def allowed(here, who) -> bool:
     """Whether one meets a shape's conditions: the core's (WHO) and the packages' (the `who` slot: the wild package's "gap")."""
-    from cybertron2.engine import packages as PKG
     extra = {k: PKG.ref(r) for k, r in PKG.slot("who")}
     return all((WHO.get(w) or extra.get(w) or (lambda here: False))(here) for w in (who or []))
 
@@ -114,7 +122,6 @@ def check(verbs=None, techniques=None, shapes=None) -> None:
                 if k not in f:
                     raise RegistryError(f"{where}: no {k!r}")
             _check_args(where, f["args"])
-            from cybertron2.engine import packages as PKG
             for w in f["who"]:
                 if w not in WHO and w not in dict(PKG.slot("who")):
                     raise RegistryError(f"{where}: unknown condition {w!r} in who")
@@ -180,16 +187,12 @@ def _way_value(d) -> str:
 
 def way_shown(mind, m) -> bool:
     """A way is shown to one who knows it (a rough idea or more; everyone's are known) or who may try it untaught."""
-    from cybertron2.engine import knowledge as KN
-    from cybertron2.engine.data import TECHNIQUES
     d = TECHNIQUES[m]
     return not d.get("shown_in") and (KN.level(mind, m) in ("rough", "capable", "known") or d.get("untaught") == "tryable")
 
 
 def ways_words(here, mind, mods) -> list:
     """The ways one knows, grouped by their key: '"range"?: near (on the village's own land) | far (a long day, 3 units more)'."""
-    from cybertron2.engine import knowledge as KN
-    from cybertron2.engine.data import TECHNIQUES
     by = {}
     for m in mods:
         d = TECHNIQUES[m]
@@ -231,15 +234,12 @@ def _needs_words(t) -> str:
 
 # ---------------------------------------------------------------------- the crafts by familiarity
 def craft_name(tech) -> str:
-    from cybertron2.engine.data import TECHNIQUES
     return TECHNIQUES[tech]["set_noun"][1] if TECHNIQUES[tech].get("set") and TECHNIQUES[tech].get("set_noun") else tech
 
 
 def familiar(here, mind) -> dict:
     """{shape: [(tech, level, everyone's)]}: the crafts the person is familiar with (D2-351: aware or above, never otherwise), and the
     crafts everyone knows of their stage (`basic`), their household's livelihood crafts first, by level, then everyone's."""
-    from cybertron2.engine import packs as PK, shapes as SH
-    from cybertron2.engine.data import TECHNIQUES
     stage = (mind.person or {}).get("stage", "adult")
     first = tuple((mind.person or {}).get("crafts_first") or ())
     out = {}
@@ -265,8 +265,6 @@ def familiar(here, mind) -> dict:
 def build_words(tech) -> str:
     """A build's recipe in its line (D2-263; D2-356): its materials and work, then its floor, its store and where it may stand; a
     room's floor, then its cost in each structure it can be built in (02zh §9)."""
-    from cybertron2.engine import buildings as BL
-    from cybertron2.engine.data import BLUEPRINTS, FITTINGS, MONUMENTS, ROOMS
     if tech in ROOMS:
         r = ROOMS[tech]
         by = []
@@ -301,9 +299,6 @@ def build_words(tech) -> str:
 
 def craft_line(here, mind, tech, lvl, uni) -> str:
     """One craft on its own line, at the detail the person's familiarity gives (D2-352). Aware crafts are not lines: `known_of`."""
-    from cybertron2.engine import knowledge as KN, shapes as SH
-    from cybertron2.engine.data import TECHNIQUES
-    from cybertron2.engine import craft_lines as CLN
     t = TECHNIQUES[tech]
     name = craft_name(tech)
     written = CLN.version(tech, lvl) if CLN.on(here) else None              # the written lines, in place of does and hint (W-209)
@@ -336,8 +331,6 @@ def craft_line(here, mind, tech, lvl, uni) -> str:
 def known_of(mind, techs, here=None) -> str:
     """Crafts and ways only known of (D2-352): their names and who does them, nothing more; with the written lines on (W-209),
     a craft's aware version after its name."""
-    from cybertron2.engine import craft_lines as CLN
-    from cybertron2.engine.data import TECHNIQUES
     out = []
     for t in techs:
         r = mind.know.get(t) or {}
@@ -351,14 +344,12 @@ def known_of(mind, techs, here=None) -> str:
 
 def ways_for(targets) -> list:
     """The ways (modifiers) whose `modifies` names one of the targets a face or a shape row declares ("travel", "give:place")."""
-    from cybertron2.engine.data import MODIFIERS, TECHNIQUES
     return [m for m in sorted(MODIFIERS) if set(TECHNIQUES[m]["modifies"]) & set(targets)]
 
 
 def _craft_ways(here, mind, full, stated) -> list:
     """The ways one knows for the crafts one does in full (known, capable or everyone's): one line for the shape, each way's key
     once with the crafts it is said on; a key stated under an earlier shape is named, not said again (`stated`: key -> shape)."""
-    from cybertron2.engine.data import TECHNIQUES
     keys = {}
     for t in full:
         tag = f"{TECHNIQUES[t]['verb']}:{t}"
@@ -426,8 +417,6 @@ def acts_of(here, shape) -> list:
 def lines(here, mind, first=()) -> list:
     """The "What you can do" section (D2-350): each of the eleven shapes with its grammar line, then each act and each of the
     person's crafts on a line of its own at their familiarity's detail; crafts only known of apart, by name."""
-    from cybertron2.engine import knowledge as KN, shapes as SH
-    from cybertron2.engine.data import MODIFIERS, TECHNIQUES
     by = familiar(here, mind)
     stated = {}
     out = ['What you can do. Name the craft or the act in "do", and what it acts on ("?": you may leave it out):']

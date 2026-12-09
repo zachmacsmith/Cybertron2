@@ -19,6 +19,14 @@ from cybertron2.engine import minds as MD
 from cybertron2.engine import farm as FM, knowledge as KN, signs as SG
 from cybertron2.engine.data import COVERS, FITTINGS, NOTICING, TECHNIQUES
 from cybertron2.engine.here import Here, Mind
+from cybertron2.engine import buildings as BL
+from cybertron2.engine import layout as LY
+from cybertron2.engine import lore as LO
+from cybertron2.engine import packages as PKG
+from cybertron2.engine import tags as TG
+from cybertron2.engine import things as TH
+from cybertron2.engine.data import EVENT_EXTENT
+from cybertron2.engine.here import NodeView
 
 NOTICE_MAX = 5
 ATTEND_MAX = 9
@@ -51,7 +59,6 @@ def seed(w, name, spec_agent) -> None:
 
 def seed_knowledge(w) -> None:
     """After everyone exists: where one's kin live, and the places one knows of (their roads and repute), as of the start."""
-    from cybertron2.engine.here import NodeView
     views = {nid: NodeView(w, nid) for nid in w.s["nodes"]}
     texts = {nid: describe(v) for nid, v in views.items()}
     for name, a in w.s["people"].items():
@@ -74,13 +81,11 @@ def seed_knowledge(w) -> None:
                 continue
             if c.get("nodes") in (None, "all") or home in c["nodes"]:
                 MEM.seed_line(w, name, c["text"], "a custom", c.get("fixed"))
-        from cybertron2.engine import lore as LO
         LO.seed(w, name)                                                        # what one's family knows (D4-105)
         for wy in ((w.spec.get("agents") or {}).get(name) or {}).get("ways") or []:  # hidden ways one knows from the start (D2-187):
             a_, b_ = wy["road"]                                                      # {road: [a, b], end: node}
             rid = f"road:{a_}-{b_}" if f"road:{a_}-{b_}" in w.s["roads"] else f"road:{b_}-{a_}"
             if rid in w.s["roads"]:
-                from cybertron2.engine import layout as LY
                 LY.learn_way(w, name, rid, wy["end"], "seeded")
         for x in ((w.spec.get("agents") or {}).get(name) or {}).get("kept") or []:   # one's own seeded lines
             MEM.seed_line(w, name, x if isinstance(x, str) else x.get("text"),
@@ -173,9 +178,7 @@ def facts(here) -> list:
             if len(row) > 3 and not ambient_holds(here, pid, p, row[3]):
                 continue
             add([sub], tpl.format(name=nm), sal, ["place"], sense, ambient=True, spot={"node": here.node, "parcel": pid, "own": 1.0})
-    from cybertron2.engine import signs as SG                                  # fields, pastures and herds: bundles of signs
     SG.facts(here, add)
-    from cybertron2.engine import things as TH                                 # things at a spot: their bundles (D2-85, D4-48)
     for cid, c in TH.at_node(here._w, here.node).items():
         about = ([f"parcel:{c['parcel']}"] if c.get("parcel") else []) + [f"thing:{cid}"]
         rows, x = SG.bundle(here._w, c)
@@ -202,8 +205,6 @@ def facts(here) -> list:
 def _event_at(here, e, about) -> dict:
     """Where an event happens and how far it reaches (D4-53, data.EVENT_EXTENT): the whole node, a building (those inside it, and its
     parcel), or a parcel (the one it names, else where its actor was)."""
-    from cybertron2.engine import things as TH
-    from cybertron2.engine.data import EVENT_EXTENT
     w = here._w
     ext = next((k for k, kinds in EVENT_EXTENT.items() if e["kind"] in kinds), "parcel")
     parcel, inside = None, []
@@ -226,7 +227,6 @@ def chance_of(w, name, f, target=None, mind=None, attending=False, focus=1.0) ->
     chance (its row's p, 1 unless set) x its knack x things.spot_chance (own x visibility x presence x attention x eye), capped at 1
     only then. Every line
     about the world goes through here: signs at a spot, things, events, dawn lines, ambient lines, the attended subject."""
-    from cybertron2.engine import things as TH
     base = f["salience"] * (knack(mind, f) if mind is not None else 1.0)
     reach = f.get("reach") if f.get("reach") in ("near", "around") else ("near" if f.get("reach") == "count" else None)
     if f.get("thing"):
@@ -298,7 +298,6 @@ def practised(mind) -> set:
     """The techniques one reads signs by (a row's `knows`): trades one knows, and basic work long practised, with the work a
     technique `reads_as` (one who stalks deer reads a hunter's signs)."""
     out = {"elder"} if (getattr(mind, "person", None) or {}).get("stage") == "elder" else set()   # the old remember (L4)
-    from cybertron2.engine import packages as PKG
     for f in PKG.calls("practised"):                                           # a package's readings (`practised`): one who fishes,
         out |= f(mind)                                                         # a kind one knows well
     for t, r in mind.know.items():
@@ -315,14 +314,12 @@ def practised(mind) -> set:
 
 
 def _when_keys() -> dict:
-    from cybertron2.engine import packages as PKG
     return {k: PKG.ref(r) for k, r in PKG.slot("when")}
 
 
 def eye(here, name) -> float:
     """One's eye for the land on how bare a place is (D4-50, D2-91): none (learns only by finding nothing), ordinary or keen; drawn
     once and raised by roaming work (things.eye_level)."""
-    from cybertron2.engine import things as TH
     return TH.eye(here._w, name, on="bare")
 
 
@@ -332,7 +329,6 @@ LAND_DRAWS = {"plants": "wild food", "wood": "timber", "game": "game", "dead": "
 def remember_beasts(w, name, hid, how) -> None:
     """What one knows of one's household's beasts: how many, where, when last seen (memory, not the state: D4-35). Updated when one
     notices them or works with them; their home pasture found empty says only that they are not there."""
-    from cybertron2.engine import farm as FM
     h = w.s["herds"][hid]
     k = MD.slot(w, name, "beasts", {})
     if how == "missing":
@@ -385,7 +381,6 @@ def dawn(w) -> None:
             f = {"concerns": e.get("concerns", []), "about": about or ["sky"], "tags": e["tags"], "salience": e["salience"],
                  "sense": e.get("sense", "sight"), "actor": e.get("actor"), "at": _event_at(here, e, about)}
             if name in f["concerns"] and happened_to(w, name, f):
-                from cybertron2.engine import things as TH
                 p = TH.spot_chance(w, name, here.node, None, 1.0, inside=[name])  # it happened to one: full presence
             else:
                 p = chance_of(w, name, f, mind=mind)
@@ -418,7 +413,6 @@ def evening(w, attend: dict, today: dict, skip=None) -> dict:
         subject, label = resolve_target(here, tgt_raw)
         place = subject == "place"
         nothing = subject == "nothing"
-        from cybertron2.engine import things as TH
         con = []                                                                # what concerns one (D4-75): by the rule; what
         for f in F:                                                             # happened to one, or in one's house, in full
             if name not in f["concerns"] or not f.get("event") or f.get("actor") == name or f.get("dawn") and f["text"] in t["dawn"]:
@@ -486,7 +480,6 @@ def evening(w, attend: dict, today: dict, skip=None) -> dict:
         cand.sort(key=lambda x: -x[0])
         notice = [f for _, f in cand[:NOTICE_MAX + (2 if place else 0)]]
         t["notice"] = list(dict.fromkeys(f["text"] for f in notice))
-        from cybertron2.engine import layout as LY                             # hidden ways, by the noticing rule (D2-98)
         for rid, other, pid, end in LY.find_ways(w, name, rng, tgt_raw):
             x = SimpleNamespace(nm=w.s["parcels"][pid]["name"], side=LY.side_words(end["side"]), opened=LY.opened(w, pid),
                                 worn=float(end.get("worn", 0.0)) >= 0.1, way=w.s["roads"][rid].get("way", "an unexplored way"))
@@ -612,7 +605,6 @@ def evening(w, attend: dict, today: dict, skip=None) -> dict:
                         b["ids"].append(f["id"])
                         b["lines"].append(f["text"])
         _update_known(here, mind, F)
-        from cybertron2.engine import buildings as BL                          # what is written where one went in today (D2-169)
         went = BL.entered(w, name) | {k for k in today["worked"].get(name, []) if k in w.s["buildings"]}
         if subject and str(subject).startswith("building:") and subject[9:] in w.s["buildings"]:
             went.add(subject[9:])
@@ -706,7 +698,6 @@ def resolve_target(here, x):
     hid = here.herd(s)
     if hid and s:
         return f"herd:{hid}", here.herds()[hid]["name"]
-    from cybertron2.engine import tags as TG                                    # a thing one knows of here, by its tag (D4-68)
     cid = TG.thing_by_tag(here._w, s.split()[-1].strip("()"))
     if cid and here.tagged_here(s.split()[-1].strip("()")):
         return f"thing:{cid}", f"what lies there ({here._w.s['containers'][cid].get('tag')})"

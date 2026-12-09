@@ -17,6 +17,21 @@ from cybertron2.engine import acting as AC, packages as PKG, work as WRK
 from cybertron2.engine.data import CAPITAL
 from cybertron2.engine.data import LIFE as _LIFE
 from cybertron2.engine.data import SELF_NAMES
+from cybertron2.engine import book as BK
+from cybertron2.engine import forests as FO
+from cybertron2.engine import gear as GE
+from cybertron2.engine import learning as LR
+from cybertron2.engine import packs as PK
+from cybertron2.engine import shapes as SH
+from cybertron2.engine import tags as TG
+from cybertron2.engine import wear as WE
+from cybertron2.engine.data import CLEARING
+from cybertron2.engine.data import FITTING_ALIAS
+from cybertron2.engine.data import FORESTS
+from cybertron2.engine.data import HERDS
+from cybertron2.engine.data import LIFE
+from cybertron2.engine.data import PHYSICS
+from cybertron2.engine.world import show_fine
 
 # The registry (cybertron 1's action_registry): arguments, cost (units, a physics path, or "craft"), the line in the manual, and
 # `when` (only in a world with roads). The prompt's verb list and the reply schema are generated from it.
@@ -291,7 +306,6 @@ def verb_units(p, verb):
 
 
 def cost(here, a) -> int:
-    from cybertron2.engine import shapes as SH
     a = SH.quiet(here, a)
     v = str((a or {}).get("do", "")).lower().strip()
     if v not in VERB:
@@ -385,7 +399,6 @@ def _build_left(here, a):
     what = str(a.get("what") or "").strip().lower()
     what = MONUMENT_ALIAS.get(what, what)
     if what not in BLUEPRINTS and what not in FITTINGS and what not in MONUMENTS:
-        from cybertron2.engine.data import FITTING_ALIAS
         what = FITTING_ALIAS.get(what, what)
     bid = here.building(a.get("at")) if a.get("at") else None
     bp = _builder(what)
@@ -432,7 +445,6 @@ def _bury(here, cid, cairn, a) -> str:
     """Burying (D2-96, D4-99). A cairn of stones (its stone and units) covers the body at once, or is raised over a grave already
     dug. Otherwise the act digs: it puts in up to the act's units, as a share of the grave the ground wants now (soft, stony,
     frozen), and the share keeps between days and adds up across diggers; the body is buried when the grave is whole."""
-    from cybertron2.engine import things as TH
     c = here.thing(cid)
     spot = here.spot_name(c)
     if cairn:
@@ -520,7 +532,6 @@ def _thing_site(here, at, graves=False, kinds=("body",)):
 
 
 def do(here, mind, a) -> str:
-    from cybertron2.engine import shapes as SH
     try:                                                                      # the shapes (u9 §3; D2-314): a craft or an act in "do"
         a = SH.normalize(here, mind, a)
     except Refused as e:
@@ -575,7 +586,6 @@ def _qty(x, default=1.0) -> float:
 
 
 def item_of(x, packs) -> str:
-    from cybertron2.engine import packs as PK
     i = str(x or "").strip().lower()
     if i not in ITEMS or not PK.on(ITEMS[i], packs):                                 # a good of the world's is itself (L-189: "greens" was read
         i = {"loaves": "bread", "loaf": "bread", "greens": "wild food", "food": "wild food", "weapon": "crude weapon",   # as "wild food")
@@ -795,7 +805,6 @@ def _y_fixed(w) -> None:
     w.got = here.apply("draw", parcel=key, key=dk, qty=round(q, 2)) if dk in res and res[dk]["K"] > 0 and \
         RN.of(dk, res[dk]) != "endless" else round(q, 2)
     if w.tech == "fell" and w.got > 0:                                         # its branches left as dead wood (D2-156), a quarter
-        from cybertron2.engine.data import FORESTS                             # of its mass (D2-288)
         here.apply("add_res", parcel=key, key="dead", qty=round(w.got * float(FORESTS["brash"]), 2))
 
 
@@ -842,7 +851,6 @@ def _y_burn(w) -> None:                                                        #
 
 
 def _y_mend(w) -> None:                                                        # a worn fitting set right (D4-103 phase 2)
-    from cybertron2.engine import wear as WE
     here, y = w.here, w.y
     need = y.get("inputs") or {}
     if any(here.carried().get(i, 0.0) + 1e-9 < q for i, q in need.items()):
@@ -872,7 +880,6 @@ _DONE_IS_PRACTICE = ("sow", "tend", "repair", "slaughter", "break", "manure", "h
 def _technique(here, mind, a, party, verb):
     tech = KN.resolve(a.get("what"), verb, packs=here.packs)
     if tech is None or TECHNIQUES[tech]["verb"] != verb:
-        from cybertron2.engine import packs as PK
         if "wild" in here.packs:                                               # the catalogue is not listed (D2-204 §7)
             raise Refused(f"{a.get('what')!r} is not a way of working you know; you {verb} by the ways your crafts list names")
         names = PK.techniques(here.packs, verb=verb)
@@ -963,7 +970,6 @@ def _technique(here, mind, a, party, verb):
         return f"You fished the shallows of {place_name}{note} and took nothing.{suffix}" + after
     via = f" with your {tool}" if tool else (" with your bare hands" if t.get("tools") else "")
     dest = "" if out == here.hands else f" into {here.buildings()[out[len('stock:'):]]['name']}" if out.startswith("stock:") else f" to {party}"
-    from cybertron2.engine.world import show_fine                            # a small yield shown, not "0" (W-104)
     return (f"You {verb}ed {show_fine(got)} {gives}{extra_got} at {place_name}{note}{via}{dest}.{suffix}".replace("You gathered", "You took")
             .replace("You worked", "You got")) + after
 
@@ -976,7 +982,6 @@ def _mend_gear(here, mind, a):
     """Mending (u3 §3.4): the thing named (an item, or a set of one's own by its tag), else every piece of one's own gear in hand that
     wants it, one kind an act: half its full uses back, never above full, never any rot; a tenth of its materials a piece; the making's
     craft is the mending's (known and capable mend at no risk; rough at the class's odds, a failure spoiling only the materials)."""
-    from cybertron2.engine import gear as GE, tags as TG
     item = item_of(a.get("item"), here.packs) if a.get("item") else None
     cid = None
     ref = a.get("thing") or ""
@@ -1066,7 +1071,6 @@ def _load_lot(here, mind, a, party, tech, lvl):
         raise Refused(f"there is no {item} to hand" + AC.short_note(here, item) if have <= 1e-9 else
                       f"there is too little to make a batch ({round(have, 2):g} {item}): it takes at least {BATCH_LEAST:g}")
     used_units = max(1, int(math.ceil(kg / float(need) - 1e-9)))
-    from cybertron2.engine import learning as LR
     mult = LR.try_row(here, tech, lvl)["inputs"]
     start = _drew_reset(here)
     AC.consume(here, {item: kg}, 1.0, extra)
@@ -1097,7 +1101,6 @@ def _n1(q) -> str:
 def _make(here, mind, a, party):
     tech = KN.resolve(a.get("what"), "make", packs=here.packs)
     if tech is None or TECHNIQUES[tech]["verb"] != "make":
-        from cybertron2.engine import packs as PK
         names = PK.techniques(here.packs, verb="make")
         raise Refused(f"{a.get('what')!r} is not something you make (recipes: {', '.join(names)})")
     if TECHNIQUES[tech].get("mend_gear"):
@@ -1123,7 +1126,6 @@ def _make(here, mind, a, party):
     extra = AC.source(here, party, out)
     qty = max(1, int(_qty(a.get("qty"), 1)))
     res = []
-    from cybertron2.engine import wear as WE
     fits = WE.worked((t.get("at") or {}).get("fittings") or [])
     per = CK.batch_of(t, here) if t.get("hours") else 1                   # pieces an act makes, up to its batch (u3 §2.1)
     acts = math.ceil(qty / per) if t.get("hours") else qty                   # `qty` is pieces for a row with hours, else acts
@@ -1138,7 +1140,6 @@ def _make(here, mind, a, party):
         worn_fac = fac
         for f in PKG.calls("fitting_rate") if b is not None else ():          # a package's own (`fitting_rate`): a mill's head of water
             fac *= f(here, b, fits)
-        from cybertron2.engine import learning as LR
         mult = LR.try_row(here, tech, lvl)["inputs"] * (1.0 if fac == 1.0 else fac)
         while k > 1 and KN.shortfall(here, mind, tech, mult * k, extra=extra):   # as many pieces as the materials to hand allow
             k -= 1
@@ -1174,7 +1175,6 @@ def _make(here, mind, a, party):
                 worn += " (the mill's gap is open: the water runs past, and the wheel turns slow)"
             if t.get("animals"):                                               # others' beasts: allowed and seen (D4-114)
                 worn += FM.beasts_note(here, t)
-            from cybertron2.engine import gear as GE
             made = [it for it in gives if GE.pieced(it) or (GE.LIVES.get(it) or {}).get("count") == "used"]
             if made and t.get("hours"):                                        # gear (u3 §3.5): its materials, units, batch and life
                 it = made[0]
@@ -1245,7 +1245,6 @@ def _build(here, mind, a, party):
     what = str(a.get("what") or "").strip().lower()
     what = MONUMENT_ALIAS.get(what, what)
     if what not in BLUEPRINTS and what not in FITTINGS and what not in MONUMENTS:
-        from cybertron2.engine.data import FITTING_ALIAS
         what = FITTING_ALIAS.get(what, what)                                  # "salt pan": the brine pan (brief 5 §4b)
     if what in UPGRADE:
         return _upgrade(here, mind, a, party)
@@ -1292,7 +1291,6 @@ def _new_building(here, mind, a, party, pid, what, owner):
             raise Refused("you cannot camp on water")
         if BL.ground_total(par) > 0 and BL.ground_free(pid, par, here.buildings()) < int(SPACE["camp_floor"]):
             raise Refused(f"there is no room left to camp on {par['name']}")
-        from cybertron2.engine.data import PHYSICS
         mats = dict(PHYSICS["wear"]["camp_build"]) if here.levels_on() else bp["materials"]   # cheap in levels (brief 4 §3)
         AC.consume(here, mats, TRY[lvl]["inputs"], here.party_container(party) if party else None)
         name = str(a.get("name") or "").strip()[:40] or f"{who}'s camp on {par['name']}"
@@ -1476,7 +1474,6 @@ def _works_words(wk) -> str:
 def build_reads(what) -> bool:
     """Whether `_build` reads this "what" itself: a room, fitting, monument (or an alias of one), an upgrade, a weir's part, a
     storey. The core reader passes these to build as they are, before reading the words as a craft."""
-    from cybertron2.engine.data import FITTING_ALIAS
     w = str(what or "").strip().lower()
     w = FITTING_ALIAS.get(MONUMENT_ALIAS.get(w, w), MONUMENT_ALIAS.get(w, w))
     return (w in BLUEPRINTS or w in FITTINGS or w in MONUMENTS or w in UPGRADE or _builder(w) is not None
@@ -1916,7 +1913,6 @@ def _of_kind(here, a, fn, mind, party):
     """An act on goods that names a kind of them ("wild food" for the greens and mushrooms one gathered; book.kind_goods, L-189)
     when the hands hold none of a good of that name but some of the kind: the act done for each good of the kind held, all of it
     (or "qty" in all, the first first); None when the word is not such a kind."""
-    from cybertron2.engine import book as BK
     word = str(a.get("item") or "").strip().lower()
     goods = [g for g in BK._goods(word, here.packs) if g != "*"] if word else []
     if len(goods) < 2 or a.get("from") or here.own_word(a.get("to")) == "hands" or here.carried().get(word, 0.0) > 1e-9:
@@ -2076,7 +2072,6 @@ def _take(here, mind, a, party):
     if not src_name.strip() and not a.get("_thing"):
         raise Refused('take needs "from": the building, or the place where the things lie (a field, the Green, the Street)')
     rem = a.get("_thing") or here.find_thing(src_name, item)    # what one knows lies here (D2-87: nobody's)
-    from cybertron2.engine import tags as TG
     tag = TG.tag_in(src_name)
     if rem is None and tag and here.building(src_name) is None:              # a thing named by its tag: say why not (D4-94)
         if not here.tagged_here(tag):
@@ -2279,7 +2274,6 @@ LIFT = {f"{v} {o}".strip() for v in ("lift", "check", "empty", "walk", "collect"
 def _as_tend(a):
     """A lift, check, empty, walk or collect of set gear, as a tend (D2-294): of the thing it names (a tag), else of the gear it names
     at the place it names."""
-    from cybertron2.engine import tags as TG
     what = str(a.get("what") or a.get("do") or "").strip().lower()
     src = a.get("from") or a.get("at") or a.get("thing") or a.get("target")
     gear = next((g for g in ("snare", "net", "set line", "trap") if g in what or g in str(src or "").lower()), None)
@@ -2514,7 +2508,6 @@ def _travel(here, mind, a, party):
     r = here.road_to(a.get("to"))
     if r is None:
         pid = here.parcel(a.get("to"))
-        from cybertron2.engine import shapes as SH
         spot = SH._place_here(here, a.get("to"))                                # the shapes (u9 §3.1; W-102 fault 3): going to a part
         if spot is not None:                                                    # of this place is no move and no refusal: the day's
             nm = here.parcels()[spot[1]]["name"] if spot[0] == "parcel" else here.buildings()[spot[1]]["name"]   # acts take one
@@ -2655,7 +2648,6 @@ def _rest(here, mind, a, party):
 def _fire(here, mind, a, party):
     """A fire in the open for one night (D4-49): cooking where one sleeps out, from carried fuel by its heat, firewood first, as the
     night burns it (D2-157; D4-94)."""
-    from cybertron2.engine import forests as FO
     need, have = float(here.p["heat"]["open"]), FO.heat_of(here.carried())
     if have + 1e-9 < need:
         raise Refused(f"a fire in the open takes {need:g} heat from what you carry ({FO.fuel_words(need)}); "
@@ -2690,7 +2682,6 @@ def _repair(here, bid, m) -> str:
             return said
     md = dict(b.get("mending") or {})
     if not md and b.get("level") is not None:
-        from cybertron2.engine.data import PHYSICS
         W = PHYSICS["wear"]
         n = max(1, int((BL.floor(b) or 4) // int(W["mend_per"])))
         need = {"materials": {k: v * n for k, v in (W["mend"].get(b.get("structure", "wattle")) or {}).items()}, "units": n}
@@ -2720,7 +2711,6 @@ def _repair(here, bid, m) -> str:
 def _clear_built(here, pid, name, done, party) -> str:
     """A unit of clearing for building (02zh §8): a field, pasture or meadow (4 units a unit of size), or scrub (10: grubbing out the
     roots of a felled wood) becomes built ground, and stops being farmland; held by whoever cleared it if nobody held it (D4-60)."""
-    from cybertron2.engine.data import CLEARING
     p = here.parcels()[pid]
     need = float(CLEARING["built"][p["cover"]]) * float(p["size"])
     got = round(float(p.get("clearing_built") or 0.0) + done, 2)
@@ -2747,7 +2737,6 @@ def _clear_built(here, pid, name, done, party) -> str:
 def _clear(here, pid, name, done, party) -> str:
     """A unit of clearing: progress on the parcel; when its work is done it is a field, fallow, held by whoever cleared it by the
     custom of the land if nobody held it (a claim, grounds "cleared")."""
-    from cybertron2.engine.data import CLEARING
     p = here.parcels()[pid]
     need = float(CLEARING[p["cover"]]) * float(p["size"])
     got = round(float(p.get("clearing") or 0.0) + done, 2)
@@ -2947,7 +2936,6 @@ def _come(here, mind, a, party):
 
 
 def _order(here, mind, a, party):
-    from cybertron2.engine.data import LIFE
     hh = here.household()
     if hh is None or here.head(hh) != here.name:
         raise Refused("only the head of a household sets its children's work")
@@ -2957,7 +2945,6 @@ def _order(here, mind, a, party):
         return "Your household's children do no work now."
     tech = KN.resolve(what, None, packs=here.packs)
     if tech not in LIFE["children_work"]:
-        from cybertron2.engine import packs as PK
         raise Refused(f"children can do only {', '.join(t for t in LIFE['children_work'] if PK.on(TECHNIQUES[t], here.packs))}")
     at = a.get("at")
     if at:
@@ -2984,7 +2971,6 @@ _IFC.check(VERB)
 def _tell_carry_on_the_road() -> None:
     """The travel act says what one can carry, from the data (W-111, D5-2: the system prompt's carry line reached no model; the limit
     was learnt only from refusals): on foot, a pack basket, a handcart on a track, a pack ox."""
-    from cybertron2.engine.data import HERDS, ITEMS, PHYSICS
     foot = float(PHYSICS["carry"]["foot"])
     bits = [f"a pack basket {float(ITEMS['pack']['carry']):g} kg more" if ITEMS.get("pack", {}).get("carry") else "",
             f"a handcart {float(ITEMS['handcart']['carry']):g} kg more on a track" if ITEMS.get("handcart", {}).get("carry") else "",
@@ -3001,7 +2987,6 @@ _tell_carry_on_the_road()
 def _check_names() -> None:
     """No act and craft share a name (D2-353: every registry checked when it loads; W-111, Q-109: "drive" was both the herd act and
     the hunting drive, and the act won wherever a craft is named alone in "do")."""
-    from cybertron2.engine.data import TECHNIQUES
     CRAFT_VERBS = {t["verb"] for t in TECHNIQUES.values() if t.get("verb") != "modifier"}   # gather, make, work, build: crafts by name
     clash = sorted(set(VERB) & set(TECHNIQUES))
     if clash:

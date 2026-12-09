@@ -16,6 +16,7 @@ from cybertron2.engine import capacity as CAP, forests as FO
 from cybertron2.engine.data import PHYSICS
 from cybertron2.landgen import field as F, keyed, physical as P, vocab as VOC
 from cybertron2.landgen.physical import Land
+from cybertron2.landgen import ecology as EC
 
 FORBIDDEN = {"water", "rock", "fen", "moor", "saltmarsh"}
 
@@ -509,7 +510,6 @@ def parcels(L: Land, conf: dict, s: Settlement, land: dict) -> list:
         p.fertility = round(float(L.fert[rr, cc].mean()), 2)
         ecos = [L.eco[r, c] for r, c in cs] if L.eco is not None else []
         p.eco = max(dict.fromkeys(ecos), key=ecos.count) if ecos else ""
-        from cybertron2.landgen import ecology as EC
         waste = EC.ECOSYSTEMS.get(p.eco, ("scrub",))[0]                    # the waste as its ground has become (heath, moor, fen ...)
         if waste in ("forest", "field", "built", "water", "meadow"):          # grassland waste is the common's rough grazing
             waste = VOC.WASTE_COVER.get(p.terrain, "scrub")

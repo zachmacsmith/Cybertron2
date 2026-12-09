@@ -18,17 +18,18 @@ import math
 from cybertron2.engine import capacity as CAP
 from cybertron2.engine.data import CLEARING, FITTINGS, ITEMS, PHYSICS, ROOMS, TECHNIQUES
 from cybertron2.capacity import food as FD, rotation as RO
+from cybertron2.capacity import cal as CAL
+from cybertron2.capacity import graph as GRA
+from cybertron2.engine import buildings as BU
 
 
 def worker_day(w) -> float:
-    from cybertron2.capacity import cal as CAL
     t = CAL.seasons(w)
     return sum(float(PHYSICS["units"][s]) for s in t) / len(t)
 
 
 def _cold(w, b) -> list:
     """Each year day's cold at a building's place, or (a building not yet placed) the share of the people whose night is cold."""
-    from cybertron2.capacity import cal as CAL
     if b.get("node"):
         return [1.0 if c else 0.0 for _, c in CAL.table(w, b["node"])]
     return CAL.cold_shares(w)
@@ -39,7 +40,6 @@ def _add(d, k, q):
 
 
 def capital(ctx, ls, scale, P, sim) -> dict:
-    from cybertron2.capacity import graph as GRA
     w = ctx.w
     items, mats, units = [], {}, 0.0
     per_day = worker_day(w)
@@ -140,7 +140,6 @@ def upkeep_a_building(w, b, emb) -> float:
     """Work a year to keep a building sound: its expected breaks a year (night.py: PHYSICS breaks by night, cold nights by world.cold,
     by structure) x its repair (buildings.repair_need), with its materials' embodied work. Fittings themselves do not wear in the
     engine; the buildings that hold them do (counted for houses only, for now)."""
-    from cybertron2.engine import buildings as BU
     p = PHYSICS["breaks"]
     k = float(p["structure"].get(b.get("structure"), 1.0))
     breaks = sum((float(p["cold"]) * c + float(p["p"]) * (1 - c)) * k for c in _cold(w, b))      # where it stands (D4-111)

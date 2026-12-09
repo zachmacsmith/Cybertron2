@@ -14,6 +14,10 @@ perceive.practised); the expert (`expert:fish`); the elder; the weir's crew.
 from __future__ import annotations
 
 from types import SimpleNamespace
+from cybertron2.wild import runs as RU
+from cybertron2.wild import water as WT
+from cybertron2.wild.kinds import ROB_SETS
+from cybertron2.wild.kinds import RUNS
 
 BANDS = ((0.02, "trickle"), (0.08, "running"), (0.20, "thick"))      # u8 §1: a share of the station's year of that run; above, a glut
 ORDER = ("none", "trickle", "running", "thick", "glut")
@@ -42,7 +46,6 @@ def band(n, basis) -> str:
 def year_basis(m, st, kind, g, day) -> float:
     """The station's year of a run (u8 §1): last year's tally here; in the first year, this year's tally so far, what is still to
     start upstream of it (the eels' quota by area, the salmon's dues) and what is on the way."""
-    from cybertron2.wild import runs as RU
     R = (st.get("runs") or {})
     yr = int(day) // int(m.Y)
     ty = ((R.get("tally") or {}).get(kind) or {}).get(g) or {}
@@ -51,7 +54,6 @@ def year_basis(m, st, kind, g, day) -> float:
         return last
     nt = RU.net(m)
     this = float(ty.get(str(yr), 0.0))
-    from cybertron2.wild.kinds import RUNS
     r = RUNS.get(kind) or {}
     left = 0.0
     if r.get("dir") == "down":
@@ -78,7 +80,6 @@ def flow_today(w, node) -> str | None:
     which is drawn before the day starts, as the night reads it (wild._runs_night), so a sign and a wreck cannot disagree."""
     from cybertron2.wild import layer as WL
     from cybertron2.engine.data import WATER_WORKS
-    from cybertron2.wild import runs as RU
     st = (w.s.get("wild") or {}).get("state") or {}
     if not st.get("runs"):
         return None
@@ -101,7 +102,6 @@ def river_now(w, node) -> dict:
 
 def passing(m, st, node, day) -> dict:
     """{kind: heads} passing a village's stretch on an ecology day (the pulses there, before any take)."""
-    from cybertron2.wild import runs as RU
     g = f"v:{node}"
     out = {}
     for p in RU.today(m, st, day):
@@ -115,8 +115,6 @@ def record(w, m, st, day, before, flows, out) -> None:
     heads that passed and their band against the station's year, the year's best night here, what each gear took and what the weir
     turned away, the ice and what it held, and the year's first and last nights."""
     from cybertron2.wild import layer as WL
-    from cybertron2.wild import runs as RU, water as WT
-    from cybertron2.wild.kinds import RUNS
     nt = RU.net(m)
     old = (w.s["wild"].get("river") or {})
     new = {}
@@ -275,7 +273,6 @@ def _knows(read):
 def _places(w, node):
     """The village's water parcel on the river (the largest), and the fen beside it, if any."""
     from cybertron2.wild import layer as WL
-    from cybertron2.wild import water as WT
     ps = [pid for pid, p in sorted(w.s["parcels"].items()) if p["node"] == node]
     water = sorted((pid for pid in ps if WL._river_parcel(w, pid)), key=lambda q: (-int(w.s["parcels"][q].get("size", 1)), q))
     fen = next((pid for pid in ps if w.s["parcels"][pid]["cover"] == "fen" and WT.run_reach(w, pid) > 0), None)
@@ -288,16 +285,12 @@ def _heronry(w, node) -> bool:
 
 
 def _window_near(m, day, days=2) -> bool:
-    from cybertron2.wild import runs as RU
-    from cybertron2.wild.kinds import RUNS
     r = RUNS["eel"]
     now = RU._window(m, day, r["seasons"])[0]
     return not now and any(RU._window(m, day + k, r["seasons"])[0] for k in range(1, days + 1))
 
 
 def _in_window(m, day, kind="eel") -> bool:
-    from cybertron2.wild import runs as RU
-    from cybertron2.wild.kinds import RUNS
     return bool(RU._window(m, day, RUNS[kind]["seasons"])[0])
 
 
@@ -321,8 +314,6 @@ def dawn_events(w) -> None:
     """The dawn cue (u8 §2.2) and the dawn rows of the flow and the ice (§3.1, §3.3): written as events for this morning at each
     village on a river, before the day's acts, from last night's record, today's pulses and the day's flow."""
     from cybertron2.wild import layer as WL
-    from cybertron2.wild import runs as RU
-    from cybertron2.wild import water as WT
     st = (w.s.get("wild") or {}).get("state") or {}
     if not st.get("runs"):
         return
@@ -396,7 +387,6 @@ def day_context(w, node, here_day=None):
     the flow and last night's, the year's best night, the first and the ended runs, otters, a heronry, set traps, the weir's overflow,
     the fen, the resident fish."""
     from cybertron2.wild import layer as WL
-    from cybertron2.wild.kinds import ROB_SETS
     st = (w.s.get("wild") or {}).get("state") or {}
     m = WL.model(w)
     day = WL.eco_day(w)

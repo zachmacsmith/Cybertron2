@@ -27,6 +27,12 @@ import time
 import traceback
 
 import numpy as np
+from cybertron2.landgen import field as F
+from cybertron2.landgen import macro as MAC
+from cybertron2.landgen import physical as P
+from cybertron2.landgen import settle as LST
+from cybertron2.landgen import write as W
+from cybertron2.landgen.write import _conf
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.environ.get("CYB_ROOT") or os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -202,7 +208,6 @@ def land_summary(world_id: str, world: dict, cells) -> dict:
                         "highest wood (p99), m": _q(h[wood], 99) if wood.any() else None,
                         "land above the tree line share": _share(cold, land)}
     lab_n = 0
-    from cybertron2.landgen import field as F
     lab, lab_n = F.components(lake)
     sizes = np.bincount(lab.ravel())[1:] * 0.0225 if lab_n else np.array([])
     out["water"] = {"lake share": _share(lake, notsea), "lakes": int(lab_n), "largest lake km2": round(float(sizes.max()), 2) if lab_n else 0.0,
@@ -275,8 +280,6 @@ def with_rain(world: dict, cells: dict, spec: dict) -> dict:
     """The cells do not keep the generator's rain (mm a year); it is remade exactly from the seed by the land's own build."""
     if "rain" in cells:
         return cells
-    from cybertron2.landgen import field as F, macro as MAC, physical as P
-    from cybertron2.landgen.write import _conf
     conf = _conf(spec["generate"])
     g = F.grid(int(spec["generate"]["seed"]), conf["size_km"], conf["km"])
     mf = MAC.compose(g, MAC.primitives(conf))
@@ -291,7 +294,6 @@ def with_rain(world: dict, cells: dict, spec: dict) -> dict:
 # ---------------------------------------------------------------------- making
 def make_one(world_id: str, seed: int, force: bool = False) -> dict:
     """Generate one world at one seed (no people); write it under worlds/ and its summary under summary/. Returns its index row."""
-    from cybertron2.landgen import settle as LST, write as W
     world = BY_ID[world_id]
     os.makedirs(WORLDS_DIR, exist_ok=True)
     os.makedirs(SUMMARY_DIR, exist_ok=True)

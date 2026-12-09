@@ -24,6 +24,8 @@ import copy
 import json
 import os
 import sys
+from cybertron2.engine import livelihoods as LV
+from cybertron2.landgen import gate_check as GC
 
 ROOT = os.environ.get("CYB_ROOT") or os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, ROOT)
@@ -48,7 +50,6 @@ QUARRY_TO = "head"                             # C2's rock is reached only by on
 
 
 def remake(src=SRC) -> tuple:
-    from cybertron2.engine import livelihoods as LV
     w = yaml.safe_load(open(src))
     w["name"] = "eelmouth"
     w["days"] = DAYS
@@ -99,7 +100,6 @@ def arms(world) -> dict:
 def main():
     out = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else os.path.join(os.path.dirname(__file__), "nutrition")
     world, report = remake()
-    from cybertron2.landgen import gate_check as GC
     for name, w in arms(world).items():
         path = os.path.join(out, f"{name}.yaml")
         with open(path, "w") as f:

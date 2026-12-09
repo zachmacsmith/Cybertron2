@@ -19,6 +19,9 @@ import math
 from cybertron2.engine import minds as MD
 from cybertron2.engine.world import show
 from cybertron2.engine.data import COVERS, EDIBLE, FITTINGS, ITEMS, LINES, MONUMENTS, ROOMS, SPACE, STORES, TIERS, TIER_ORDER
+from cybertron2.engine import stores as SR
+from cybertron2.engine.data import PHYSICS
+from cybertron2.engine.layout import _count
 
 
 # ---------------------------------------------------------------------- rooms and floor
@@ -80,7 +83,6 @@ def room_words(b) -> str:
         if r["kind"] in ROOMS:
             key = r["kind"] + (f" on storey {r['storey']}" if int(r.get("storey", 1)) > 1 else "")
             kinds[key] = kinds.get(key, 0) + 1
-    from cybertron2.engine.layout import _count
     return ", ".join(_count(n, k) for k, n in kinds.items())
 
 
@@ -124,7 +126,6 @@ def _floor_weight(item) -> float:
 
 def stores(b) -> list:
     """[(store, kind, capacity kg)] of a building's fitted stores (u5 §1: real capacities in kg, D2-279)."""
-    from cybertron2.engine import stores as SR
     if exempt(b):
         return []
     fit = b.get("fittings") or {}
@@ -134,7 +135,6 @@ def stores(b) -> list:
 def alloc(b, goods, book=None) -> dict:
     """Where its goods lie (u5 §4: stores.portions): {"stores": {store or container: kg}, "floor_weight": kg loose and what found no
     room, "floor_spaces": the floor that takes (with the containers' own), "on_floor": {item: qty}, "portions": the sort}."""
-    from cybertron2.engine import stores as SR
     pt = SR.portions(b, goods, book)
     used = {k: v for k, v in pt["used"].items() if k not in ("floor", "upper floor")}
     on = {}
@@ -192,8 +192,6 @@ def room_for(b, goods, item) -> float:
 
 def full_words(b, goods, item) -> str:
     """What is full, for a refusal: "the bins hold 300 kg; 298 are in them; the free floor (2 spaces) holds 60 kg; 55 lie on it"."""
-    from cybertron2.engine.world import show
-    from cybertron2.engine import stores as SR
     if b.get("structure") == "camp":                                        # D4-84
         return f"a camp keeps {show(float(SPACE['camp_store']))} weight; {show(camp_weight(goods))} lie in it"
     a = alloc(b, goods)
@@ -335,7 +333,6 @@ def set_level(w, node, bid, lv, why=None) -> None:
 
 def repair_need(b) -> dict:
     """D2-168: 1 timber (stone for a stone building) and 1 unit for every 4 spaces of floor, at least 2 and 2."""
-    from cybertron2.engine.data import PHYSICS
     rp = PHYSICS["repair"]
     n = max(int(rp["min"]), int((floor(b) or (4 if b.get("structure") == "camp" else 0)) // int(rp["per"])))
     return {"materials": {("stone" if b.get("structure") == "stone" else "timber"): n}, "units": n}

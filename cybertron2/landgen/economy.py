@@ -35,6 +35,11 @@ import sys
 
 from cybertron2.engine import capacity as CAP, farm as FM
 from cybertron2.engine.data import ITEMS, TECHNIQUES
+from cybertron2.capacity import cal as CAL
+from cybertron2.engine import life as LF
+from cybertron2.engine.data import LIFE
+from cybertron2.engine.world import World
+from cybertron2.engine.world import load_spec
 
 THRESHOLDS = {
     "region_share_refuse": 1.0,     # people / what the land keeps: above this, the region cannot feed itself in a year
@@ -52,7 +57,6 @@ CARRY = {"foot": 10, "pack": 20, "pack ox": 60}
 
 
 def _world(spec: dict):
-    from cybertron2.engine.world import World
     with contextlib.redirect_stdout(io.StringIO()):
         return World(copy.deepcopy(spec))
 
@@ -113,7 +117,6 @@ def run_balance(w, days: int, nid=None, folk=None) -> dict:
     hearths = max(1, -(-len(folk) // int(CAP.PEOPLE_A_HEARTH)))                # households keep a fire each; about 4.5 to a hearth
     homes = {h for n in folk for h in w.homes(n) if (w.s["buildings"][h].get("fittings") or {}).get("hearth")}
     hearths = max(hearths if not homes else 0, len(homes))
-    from cybertron2.capacity import cal as CAL                                  # the cold where the people are (D4-111)
     cold = sum(CAL.cold_share(w, d, None if nid is None else {nid}) for d in range(w.d, w.d + days))
     hp = w.p["heat"]
     need_heat = hearths * ((days - cold) * float(hp["normal"]) + cold * float(hp["cold"]))
@@ -279,8 +282,6 @@ def check(spec: dict) -> dict:
     # succession: someone grown a household leans on likely dies in the run (c2_combe: the head turned elder on day 44, died on day
     # 62 of 80, and the two he had fed starved within a week, on land that kept sixteen). The engine's own hazard (life._old_age,
     # D2-149): an adult 0.001 a night; an elder 0.01, doubling every 20 days of old age (scaled to the lifespan)
-    from cybertron2.engine import life as LF
-    from cybertron2.engine.data import LIFE
     L = LF.lifespan(w)
     eld = LF.elder_from(L)
     oa = LIFE["old_age"]
@@ -317,7 +318,6 @@ def refused(checks: dict) -> list:
 
 def main(argv=None) -> int:
     argv = argv or sys.argv[1:]
-    from cybertron2.engine.world import load_spec
     spec = load_spec(argv[0])
     c = check(spec)
     for k, v in c.items():

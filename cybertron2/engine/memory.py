@@ -20,6 +20,7 @@ import re
 
 from cybertron2.engine import life as LF
 from cybertron2.engine import minds as MD
+from cybertron2.engine import perceive as PC
 
 DEFAULTS = {"lo": 150, "hi": 800, "k": 3.0, "words_per_token": 0.75, "cap": 1.15, "prompt": "keep_change"}
 APPEND_MODELS = ("claude-haiku",)                                          # weak models keep the queue (review 38.36: Haiku rewrites
@@ -92,7 +93,6 @@ def current(mind) -> str:
 
 def request(w, name, mind, did, night, span, variant=None) -> str:
     """The end of a stretch: what happened last, the memory as it stands, and the instruction."""
-    from cybertron2.engine import perceive as PC
     b = budget(w, name)
     L = ["## The day is over", "You did: " + (" ".join(x for x in did if not x.startswith(PC.SPEECH)) or "nothing")]
     if night:
@@ -118,7 +118,6 @@ def cut(text, words) -> str:
 
 def keep(w, name, text, span) -> dict:
     """The rewritten memory replaces the old (an empty reply keeps the old)."""
-    from cybertron2.engine import perceive as PC
     m = PC.store(w, name)
     b = budget(w, name)
     text = str(text or "").strip()
@@ -145,7 +144,6 @@ def kept_settings(w) -> dict:
 
 def kept(w, name) -> dict:
     """One's kept lines and where its places are counted from: {lines: [{text, source, day, fixed}], start, from, shown}."""
-    from cybertron2.engine import perceive as PC
     return PC.store(w, name).setdefault("kept", {"lines": [], "start": None, "from": None, "shown": None, "refused": 0})
 
 

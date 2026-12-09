@@ -19,6 +19,11 @@ Clocks: r is a rate a night (the day clock) unless the rule says otherwise; the 
 forests.seed as a night's rate (proposals/process_model.md, "Clocks").
 """
 from __future__ import annotations
+from cybertron2.engine import climate as CL
+from cybertron2.engine import environment as EV
+from cybertron2.engine import forests as FO
+from cybertron2.engine import packages as PKG
+from cybertron2.engine.data import RESOURCES
 
 RULES = {}
 NIGHTLY = ("fast", "threshold", "periodic", "seasonal")          # regrown by night._grow; the woods' three by forests.night
@@ -77,19 +82,16 @@ def seasonal(p, res, ctx):
 
 @rule("slow")
 def slow(p, res, ctx):
-    from cybertron2.engine import forests as FO
     return FO.trees_step(res["S"], res["K"], res["r"], ctx.get("slow", 1.0))
 
 
 @rule("young")
 def young(p, res, ctx):
-    from cybertron2.engine import forests as FO
     return FO.young_step(res["S"], res["K"], res["r"], ctx.get("slow", 1.0))
 
 
 @rule("dead")
 def dead(p, res, ctx):
-    from cybertron2.engine import forests as FO
     return FO.dead_step(res["S"], ctx.get("trees", 0.0), ctx.get("year", 32.0))
 
 
@@ -129,7 +131,6 @@ def context(w, par, **base) -> dict:
     cache = w.__dict__.setdefault("_renewal_ctx", {})
     key = (w.d, node)
     if key not in cache:
-        from cybertron2.engine import climate as CL, environment as EV
         v = EV.values(w, node)
         anomaly = None
         if CL.on(w):
@@ -145,7 +146,6 @@ def context(w, par, **base) -> dict:
 
 def of(key, res=None) -> str | None:
     """The stock's renewal rule: its own record's, else its resource's."""
-    from cybertron2.engine.data import RESOURCES
     return (res or {}).get("renewal") or (RESOURCES.get(key) or {}).get("renewal")
 
 
@@ -155,7 +155,6 @@ def step(p, key, res, ctx) -> float:
 
 def response(key, res=None) -> float:
     """The exponent b of the take's answer to density, (S/K) ** b: the stock's own, else its resource's, else 1."""
-    from cybertron2.engine.data import RESOURCES
     b = (res or {}).get("response")
     if b is None:
         b = (RESOURCES.get(key) or {}).get("response", 1.0)
@@ -165,7 +164,6 @@ def response(key, res=None) -> float:
 def _packages() -> None:
     """The packages' renewal rules (the `renewal` slot: name, ref), regrown by night._grow as the core's nightly rules."""
     global NIGHTLY
-    from cybertron2.engine import packages as PKG
     for name, ref in PKG.slot("renewal"):
         RULES[name] = PKG.ref(ref)
         NIGHTLY = NIGHTLY + (name,)

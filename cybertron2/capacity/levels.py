@@ -9,6 +9,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field, replace
 
 from cybertron2.engine.data import FITTINGS, RESOURCES, TECHNIQUES
+from cybertron2.engine import farm as FM
+from cybertron2.engine import packs as PK
 
 COOK = ("raw", "boiled", "ground", "milled")          # fittings allowed for food: none; a hearth; + a hand mill; + mills and an oven
 STORE = ("open", "house", "bins", "cellar", "granary")
@@ -133,7 +135,6 @@ class Reach:
         return tr is None or tr in self.trades
 
     def knows(self, tech) -> bool:
-        from cybertron2.engine import packs as PK
         if not PK.on(TECHNIQUES.get(tech, {}), self.packs):
             return False
         return bool(TECHNIQUES.get(tech, {}).get("basic")) or tech in self.known
@@ -154,7 +155,6 @@ def reach(w) -> Reach:
             goods |= {"copper ore", "copper"}
         if res.get("game"):
             goods.add("hide")
-    from cybertron2.engine import packs as PK
     for t, d in TECHNIQUES.items():                                           # what the land here gives to gathering (any pack on)
         if d.get("verb") != "gather" or not PK.on(d, PK.of(w)) or not isinstance(d.get("gives"), str):
             continue
@@ -174,7 +174,6 @@ def reach(w) -> Reach:
     trades = {TECHNIQUES[t].get("trade") for t in known if TECHNIQUES[t].get("trade")}
     built = {f for b in w.s["buildings"].values() for f, n in (b.get("fittings") or {}).items() if n}
     seed = {g for g in ("grain", "rye", "beans") if g in goods}
-    from cybertron2.engine import farm as FM
     for p in w.s["parcels"].values():
         for _, _, c in FM.standing(p):
             seed.add({"grain": "grain", "winter grain": "rye", "legumes": "beans"}.get(c.get("crop"), "grain"))

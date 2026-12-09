@@ -12,6 +12,10 @@ from cybertron2.engine import packs as PK
 from cybertron2.engine.data import FUSE, ITEMS, MODIFIERS, MONUMENTS, TECHNIQUES, TIERS
 from cybertron2.engine.here import CONDITION, show
 from cybertron2.engine.world import show_fine
+from cybertron2.engine import night as N
+from cybertron2.engine import packages as PKG
+from cybertron2.engine import process as PROC
+from cybertron2.engine import stores as SR
 
 SCHEMA = {
     "type": "object",
@@ -74,7 +78,6 @@ def _known(mind):
 def schema_for(here, mind) -> dict:
     """The reply schema with closed arguments as enums of what the agent knows; free text stays free."""
     people, buildings, parcels, herds, nodes, holds = _known(mind)
-    from cybertron2.engine import packs as PK
     techs = sorted(t for t in TECHNIQUES if KN.level(mind, t) is not None and t not in MODIFIERS) or sorted(t for t in PK.techniques(here.packs) if t not in MODIFIERS)
     s = copy.deepcopy(SCHEMA)
     a = s["properties"]["actions"]["items"]["properties"]
@@ -247,7 +250,6 @@ def building_line(here, bid) -> str:
         wk = b.get("works")
         if wk:
             head += f"; {V._works_words(wk)} under way"
-    from cybertron2.engine import packages as PKG
     head += "".join(f(here, b) for f in PKG.calls("building_lines"))      # a package's own: a weir's gap and sections
     desc = (b.get("description") or {}).get("text")
     return head + (f"; held by {held}" if held else "") + (f"; its builders' words: \u201c{BL.cap_text(desc, 'description')}\u201d" if desc else "")
@@ -375,7 +377,6 @@ def house_known(here, bid, daily=False) -> list:
         if not c.get("lot"):
             for i, q in c["goods"].items():
                 door[i] = door.get(i, 0.0) + float(q)
-    from cybertron2.engine import process as PROC                              # its containers: what waits, what is done, the fire
     out += PROC.house_lines(here, bid)                                         # and its fuel, the room (u4 §7)
     door = {i: q for i, q in door.items() if q > 0.05}
     if door:
@@ -420,11 +421,9 @@ def _house_lines(here, mind) -> list:
         b = here.buildings()[bid]
         st = here.stock(bid)
         who = [x for x in here.people(me=False) if bid in here.homes_here(x)]
-        from cybertron2.engine import stores as SR                             # by portion: where each good lies (u5 §7)
         stock = SR.store_line(b, st) or "empty"
         beds = int(b['fittings'].get('beds', 0))
         need = sum(float(here.p["beds"].get(here.person_stage(x), 1.0)) for x in [here.name] + who)
-        from cybertron2.engine import buildings as BL
         out.append(f"{b['name']} is {BL.level_word(b) if b.get('level') is not None else CONDITION[b['condition']]}; door {b['door']}" + ((f"; fire {'lit' if b['fire'] else 'out'} last night" if here.day else "")
                    if b['fittings'].get('hearth') else "; no hearth")
                    + f". Sleeping there: you{', ' + ', '.join(who) if who else ''} ({beds} beds"
@@ -472,7 +471,6 @@ def saw_lines(mind) -> list:
 
 def _heat(here, b) -> float:
     """What its fire burns tonight, by the night's own rule (D4-93)."""
-    from cybertron2.engine import night as N
     return N.house_heat(here.p, b, here.cold())
 
 

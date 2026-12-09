@@ -8,6 +8,13 @@ import math
 
 from cybertron2.engine.bots_livelihood import _gather_wood, _store_moves, _wood_units, policy
 from cybertron2.engine.data import EDIBLE, ITEMS, RESOURCES, TECHNIQUES, WATER_WORKS
+from cybertron2.engine import clocks as CK
+from cybertron2.engine import gear as GE
+from cybertron2.engine import process as PROC
+from cybertron2.wild import layer as WL
+from cybertron2.wild import plants as PL
+from cybertron2.wild import runs as RU
+from cybertron2.wild.kinds import TRAITS
 
 WATER_WORKS_UNITS = WATER_WORKS["weir"]["units"]                     # a gap shut (2 units) or opened (1)
 
@@ -29,8 +36,6 @@ def _forage_plan(day, units) -> list:
     0.04 in food tonight, labour.work_need, so scraping a bare common is worse than resting). What one sees standing is read as
     wild.forage takes it (half of what stands at most, more where it stands thick), its own gathers drawing it down; the household's
     members start at different parcels of the best few, so they spread. [(act, food it looks to give)]."""
-    from cybertron2.wild import layer as WL
-    from cybertron2.wild import plants as PL
     t = TECHNIQUES.get("gather wild food") or {}
     if units <= 0 or not t or not day.knows("gather wild food"):
         return []
@@ -86,8 +91,6 @@ def _forage_plan(day, units) -> list:
 
 # ---------------------------------------------------------------------- the runs (fishing the river)
 def _runners(day) -> dict:
-    from cybertron2.wild import layer as WL
-    from cybertron2.wild import runs as RU
     if not WL.on(day.w) or not (day.w.s.get("wild") or {}).get("state"):
         return {}
     m = WL.model(day.w)
@@ -97,8 +100,6 @@ def _runners(day) -> dict:
 def run_season(day, ahead=1) -> list:
     """The kinds whose run window is open today or within `ahead` days (what a fisher knows of the year: D2-231's set nights fall
     inside the windows)."""
-    from cybertron2.wild import layer as WL
-    from cybertron2.wild import runs as RU
     out = []
     m = WL.model(day.w)
     d = WL.eco_day(day.w)
@@ -110,7 +111,6 @@ def run_season(day, ahead=1) -> list:
 
 def _shoals(day) -> list:
     """The running kinds a net takes (a shoal: wild.methods `net` needs a flock)."""
-    from cybertron2.wild.kinds import TRAITS
     return [k for k in _runners(day) if (TRAITS.get(k) or {}).get("social") == "flock"]
 
 
@@ -121,8 +121,6 @@ def run_here(day) -> dict:
     """The run at the village's water today and tonight, {kind: heads}, as its sign shows it (signs._wild_river, brief 5 §3.5): only a
     kind there in 3 heads or more. A pulse at the village at dawn stays through the night (wild/runs.py), so a fisher who sees the
     run at the water in the morning knows it is there tonight."""
-    from cybertron2.wild import layer as WL
-    from cybertron2.wild import runs as RU
     if not _runners(day):
         return {}
     st = day.w.s["wild"]["state"]
@@ -136,9 +134,6 @@ def run_here(day) -> dict:
 def river_tonight(day) -> str:
     """How high the river runs tonight at the village (low, normal, high, spate, flood): what one sees of it rising through the day,
     from the catchment's rain today and yesterday (as wild._runs_night reads it)."""
-    from cybertron2.wild import layer as WL
-    from cybertron2.engine.data import WATER_WORKS
-    from cybertron2.wild import runs as RU
     if not _runners(day):
         return "normal"
     m = WL.model(day.w)
@@ -156,14 +151,12 @@ def spate(day) -> bool:
 
 
 def river_parcels(day) -> list:
-    from cybertron2.wild import layer as WL
     return [pid for pid in sorted(day.here.parcels()) if WL._river_parcel(day.w, pid)]
 
 
 def traps(day, who=None, live=False) -> list:
     """A person's traps in the water here (not a weir's), [(cid, thing)]; `live`: those still fishing tonight (placed gear: with a
     sound piece standing, u2 §3; an older world's set: within its life)."""
-    from cybertron2.engine import gear as GE
     who = who or day.name
     out = []
     for cid, c in sorted(day.w.s["containers"].items()):
@@ -179,7 +172,6 @@ def traps(day, who=None, live=False) -> list:
 
 def traps_standing(day, who=None) -> int:
     """The sound wicker traps a person has standing in the water here."""
-    from cybertron2.engine import gear as GE
     return sum(GE.fishing(c) for _, c in traps(day, who, live=True))
 
 
@@ -204,7 +196,7 @@ def _lifts(day, who) -> list:
     """The takes that lift a person's catch this morning: one for each set thing and food item in it, named by its tag where the
     world has tags (so it is that thing, not a neighbour's at the same place); a weir's traps by the first of the household who
     knows them. [(act, item, qty)]."""
-    from cybertron2.engine import gear as GE, things as TH
+    from cybertron2.engine import things as TH
     out = []
     before = day.members[:day.members.index(who)] if who in day.members else []
     for cid, c in known_sets(day, who):
@@ -236,7 +228,6 @@ def _pan(day):
 
 def _weir(day, who=None):
     """The finished weir at the village's water whose gap a person may set (its holder's head manages it), or (None, None)."""
-    from cybertron2.wild import layer as WL
     for bid, b in WL.weirs(day.w, day.node):
         if "management" in day.here.rights(("building", bid), who or day.name):
             return bid, b
@@ -247,7 +238,6 @@ def _weir_search(day, who):
     """A lift of the weir's traps by the one who manages it but has not found them yet (a weir whose crew is no one knows no traps):
     a take of fish from its water, which looks the place over (things.search). Returns (act, qty) or None."""
     from cybertron2.engine import things as TH
-    from cybertron2.wild import layer as WL
     bid, b = _weir(day, who)
     if bid is None:
         return None
@@ -333,7 +323,6 @@ def _gap(day, p, season, run, flow) -> None:
     """The weir's gap, by its holder's head: shut when a run is at the water today (the weir takes a share of every run passing,
     a tenth of it with the gap open), and through a window while the river is not high; opened on a high night with no run at the
     water (a shut gap in high water wears the weir half as fast again, D2-210) and outside the windows."""
-    from cybertron2.wild import layer as WL
     bid, b = _weir(day)
     if bid is None or not day.s.get("gap"):
         return
@@ -370,7 +359,6 @@ def _keeper(day, p, coming, season, flow, supper) -> None:
     meat = float(day.store().get("meat", 0.0)) + float(day.here.carried().get("meat", 0.0)) + float(coming.get("meat", 0.0))
     fish -= supper
     if day.home_b:
-        from cybertron2.engine import process as PROC
         home = day.home
         sh = day.smokehouse()
         _book(day, p, sh)
@@ -466,7 +454,6 @@ def _mend_weir(day, p, flow) -> None:
     """The weir mended, a level of its worst section an act (2 units and a timber, weir.repair), by the household that holds it,
     on any night the river is not in spate or flood (a mend torn out tonight is work lost): the members after the head first, then
     the head, at most `mend_most` acts each, until it is sound or the timber to hand runs out. Every member reckons the same split."""
-    from cybertron2.wild import layer as WL
     bid, b = _weir(day, day.members[0])
     if bid is None or flow in ("spate", "flood"):
         return
@@ -518,7 +505,6 @@ def _trap_gear(day, p, want, ahead=True) -> None:
     """A fisher's traps kept in repair (u3 §3.4) and made (u3 §2.2): the broken in hand mended when withies are to hand; more traps
     made, up to the batch a unit, while those standing and in hand fall short of `want` and the run is near; withies cut on the
     willow when short (wild/willow.py), else from young growth."""
-    from cybertron2.engine import gear as GE
     hands = day.w.s["containers"][day.here.hands]
     broken = sum(1 for x in GE.pieces(hands, "wicker trap", day.w) if not GE.sound(x))
     withies = day.reach("withies")
@@ -530,7 +516,6 @@ def _trap_gear(day, p, want, ahead=True) -> None:
     short = want - traps_standing(day) - day.here.sound_held("wicker trap") - broken
     if short <= 0:
         return
-    from cybertron2.engine import clocks as CK
     batch = CK.batch_of(TECHNIQUES["wicker trap"], day.here)
     lvl = ((day.w.s["know"].get(day.name) or {}).get("wicker trap") or {}).get("level", "known")
     need = 0.45 * (1.7 if lvl == "rough" else 1.3 if lvl == "capable" else 1.0)

@@ -8,6 +8,9 @@ Those without it learn by trying, by being told, or by watching others.
 from __future__ import annotations
 
 from cybertron2.engine.data import CROPS, LORE, SEASONS
+from cybertron2.engine import farm as FM
+from cybertron2.engine import packs as PK
+from cybertron2.engine.data import PHYSICS
 
 
 def text(key) -> str:
@@ -48,8 +51,6 @@ def sowing_times(season_days=8, well=0.75) -> dict:
     over a year of `season_days` seasons (farm.season_run). Best: within 5% of its best half; well: at least `well` of a full crop.
     A family knows more than one window: barley in spring, and well early in summer; beans best early in summer. The lore is the
     engine, as a family has learnt it."""
-    from cybertron2.engine import farm as FM
-    from cybertron2.engine.data import PHYSICS
     year = 4 * season_days
     season_of = lambda d: SEASONS[(d // season_days) % 4]                # noqa: E731
     out = {}
@@ -100,7 +101,6 @@ def seed(w, name) -> None:
                                     for x in ((w.spec.get("agents") or {}).get(name) or {}).get("kept") or []):
         return                                                            # a filled founder: the farmer's FA1, FA2 carry it (W-105)
     holders = None
-    from cybertron2.engine import packs as PK
     for key, row in LORE.items():
         if isinstance(off, dict) and off.get(key) is False or not PK.on(row, PK.of(w)):   # turned off, or its pack is (W-69)
             continue

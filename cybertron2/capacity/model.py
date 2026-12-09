@@ -20,6 +20,12 @@ from dataclasses import dataclass, field
 from cybertron2.engine import farm as FM, life as LF
 from cybertron2.engine.data import CROPS, PHYSICS
 from cybertron2.capacity import food as FD, levels as LVL, sources as SO
+from cybertron2.capacity import cal as CAL
+from cybertron2.capacity import costs as CO
+from cybertron2.capacity import fuel as FU
+from cybertron2.engine.data import CLEARING
+from cybertron2.engine.world import World
+from cybertron2.landgen import economy as E
 
 YEARS = 5
 
@@ -43,21 +49,18 @@ class Ctx:
     def cal(self, node) -> list:
         """[(season, cold)] a year day at a place (cal.table; D4-111)."""
         if node not in self._cals:
-            from cybertron2.capacity import cal as CAL
             self._cals[node] = CAL.table(self.w, node)
         return self._cals[node]
 
     def cold_mix(self) -> list:
         """The share of the people in scope whose night is cold, a year day (cal.cold_shares): for what is kept across places."""
         if None not in self._cals:
-            from cybertron2.capacity import cal as CAL
             self._cals[None] = CAL.cold_shares(self.w, self.nodes)
         return self._cals[None]
 
 
 def world_of(spec_or_world):
     """A World from a spec dict, a world record dict ({'world': ...} or the state) or a World."""
-    from cybertron2.engine.world import World
     if hasattr(spec_or_world, "s"):
         return spec_or_world
     with contextlib.redirect_stdout(io.StringIO()):
@@ -67,7 +70,6 @@ def world_of(spec_or_world):
 def context(w, level, as_field=(), nodes=None) -> Ctx:
     r = LVL.reach(w)
     lv = (LVL.LEVELS[level] if isinstance(level, str) else level).within(r)
-    from cybertron2.capacity import cal as CAL
     return Ctx(w=w, level=lv, reach=r, year=w.year_days(), season_len=w.season_len, as_field=set(as_field),
                window=CAL.growing_window(w), nodes=nodes)
 
@@ -113,7 +115,6 @@ def _rate(ctx, form, store, d, node=None) -> float:
     if node:
         season, cold = ctx.cal(node)[d % ctx.year]
         return FD.rate(form, store, season, cold)
-    from cybertron2.capacity import cal as CAL
     season = CAL.seasons(ctx.w)[d % ctx.year]
     k = ctx.cold_mix()[d % ctx.year]
     return k * FD.rate(form, store, season, True) + (1 - k) * FD.rate(form, store, season, False)
@@ -199,7 +200,6 @@ def start_rate(ctx, d):
 
 def _day_rate(w, form, store, day, node, nodes) -> float:
     """A form's loss on a day of the run kept at a place, or across the places in scope by who is where (node None)."""
-    from cybertron2.capacity import cal as CAL
     season = w.calendar(day)["season"]
     if node:
         return FD.rate(form, store, season, w.cold(node, day))
@@ -229,7 +229,6 @@ def allocate(ls, budget) -> list:
 def mix(w, names=None) -> dict:
     """Food and work of the world's own people a head: {eats: a day, units: a year, n}. Units by the engine's calendar (PHYSICS
     units by season, youth and elder caps; children and infants none). With nobody, an adult's."""
-    from cybertron2.capacity import cal as CAL
     names = [n for n in (names if names is not None else w.living())]
     seasons = CAL.seasons(w)
     def units(stage):
@@ -306,7 +305,6 @@ def labour_share(ctx, ls, P, m) -> float | None:
 # ---------------------------------------------------------------------------------------------------------------- stores and timing
 def stores_food(w, nodes=None, cook="boiled", r=None) -> float:
     """Food value of what is in store and in hand (of these nodes), eaten by the cook level's best route."""
-    from cybertron2.landgen import economy as E
     tot = 0.0
     for c in w.s["containers"].values():
         if nodes is not None and E._container_node(w, c) not in nodes:
@@ -363,7 +361,6 @@ def run_horizon(w, level, days, nodes=None) -> dict:
     fl = flows(ctx, nodes)
     seed_need = sum(float(PHYSICS["farming"]["plot_seed"]) * float(par["size"]) for par in w.s["parcels"].values()
                     if par["cover"] == "field" and (nodes is None or par["node"] in nodes)) if ctx.level.fields else 0.0
-    from cybertron2.landgen import economy as E
     seed_have = sum(float(q) for c in w.s["containers"].values() if nodes is None or E._container_node(w, c) in nodes
                     for g_, q in (c.get("goods") or {}).items() if g_ in ("grain", "rye", "beans"))
     seed_share = min(1.0, seed_have / seed_need) if seed_need else 1.0
@@ -418,8 +415,6 @@ def ceiling_fields(w, nodes=None) -> tuple:
     """Ground turned to field for the ceiling: meadow, pasture and scrub (CLEARING), and forest (felled, then cleared as scrub), the
     parcels losing least firewood first, while the region's woods (fuel can be carried) still keep warm the people the food would
     feed; ground that gives no fuel is always turned. Grazing lost to the herds is not counted (stated). Returns (turned, note)."""
-    from cybertron2.capacity import fuel as FU
-    from cybertron2.engine.data import CLEARING
     cands = [pid for pid, par in w.s["parcels"].items() if (nodes is None or par["node"] in nodes)
              and (par["cover"] in CLEARING and par["cover"] not in ("fertility", "built") or par["cover"] == "forest")]
     cands.sort(key=lambda pid: FU.parcel_heat(w, w.s["parcels"][pid]))
@@ -451,7 +446,6 @@ def homes_by_node(w) -> dict:
 
 def analyse(spec_or_world, levels=LVL.ORDER, horizon=None) -> dict:
     """The capacity report: by level, for each node and the region (all nodes pooled, no carrying cost)."""
-    from cybertron2.capacity import fuel as FU
     w = world_of(spec_or_world)
     people = homes_by_node(w)
     groups = {nid: {nid} for nid in w.s["nodes"]}
@@ -478,7 +472,6 @@ def analyse(spec_or_world, levels=LVL.ORDER, horizon=None) -> dict:
             for l in ls:
                 by_src[l.flow.source] = by_src.get(l.flow.source, 0.0) + l.flow.qty * l.value
                 by_par[l.flow.where] = round(by_par.get(l.flow.where, 0.0) + l.flow.qty * l.value, 1)
-            from cybertron2.capacity import costs as CO
             at = sup if sup > 0 else 0.0
             scale = allocate(ls, at * m_here["units"] * ctx.level.labour_share)
             sim = simulate(ctx, ls, scale, need(ctx, ls, scale, at, m_here))

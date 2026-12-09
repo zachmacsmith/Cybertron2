@@ -21,6 +21,9 @@ import io
 import json
 import os
 import sys
+from cybertron2.capacity import food as FD
+from cybertron2.capacity import model as CM
+from cybertron2.engine.data import TECHNIQUES
 
 ROOT = os.environ.get("CYB_ROOT") or os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, ROOT)
@@ -99,7 +102,6 @@ def wild_summary(world: dict) -> dict:
 
 def capacity(world: dict) -> dict:
     """The capacity ladder (cybertron2/capacity, D4-102): people supported and the ratio to the people there, by node and region."""
-    from cybertron2.capacity import model as CM
     r = CM.analyse(copy.deepcopy(world), levels=("standing", "worked", "best"))
     return {nid: {"people": v.get("people"), **{lvl: {"supported": round(float(x.get("supported", 0)), 1), "ratio": round(float(x.get("ratio", 0)), 2)}
                                                for lvl, x in (v.get("levels") or {}).items()}}
@@ -111,8 +113,6 @@ def stores_by_land(world: dict) -> dict:
     ladder's "standing") times the days to its next harvest, so a village that feeds more has more in store, and one that feeds
     less runs short before the harvest (the generator gives every village about a week's stores, D2-13). Added as grain to the
     village's houses by their beds; the seed for the next sowing is in it, so eating it all leaves nothing to sow."""
-    from cybertron2.capacity import model as CM
-    from cybertron2.capacity import food as FD
     r = CM.analyse(copy.deepcopy(world), levels=("standing",))
     worth = FD.worth("grain", "boiled", None)[0]
     out = {}
@@ -138,7 +138,6 @@ def stores_by_land(world: dict) -> dict:
 
 def horizon(world: dict) -> dict:
     """The run's food horizon by village at standing practice, from the stores (the capacity tool's run_horizon)."""
-    from cybertron2.capacity import model as CM
     r = CM.analyse(copy.deepcopy(world), levels=("standing",), horizon=DAYS)
     return {k: {kk: v["horizon"]["standing"].get(kk) for kk in ("first_short", "short_days", "short_meals", "store_food")}
             for k, v in r["nodes"].items() if v.get("people") and (v.get("horizon") or {}).get("standing")}
@@ -269,7 +268,6 @@ def cast_and_memories(world: dict) -> dict:
     world["agents"][head]["model"] = MODELS["fable"]
     out["fable"] = head
     work = {"Stanmoor": ["mine", "smelt", "quarry"], "Holtham": ["hunt the wild", "fell", "stalk"], "Weirford": ["fish by hand", "net", "angle"]}
-    from cybertron2.engine.data import TECHNIQUES
     for node, techs in work.items():
         for h, ps in _households(world, node).items():
             for n in ps:

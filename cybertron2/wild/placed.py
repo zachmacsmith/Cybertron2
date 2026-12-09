@@ -16,6 +16,7 @@ from __future__ import annotations
 from cybertron2.engine import acting as AC, gear as GE, knowledge as KN
 from cybertron2.engine.here import Refused, show
 from cybertron2.wild.rows import NOUN
+from cybertron2.engine import tags as TG
 
 METHODS = ("trap in water", "snare", "gill net", "set line")
 WATER = ("trap in water", "gill net", "set line")
@@ -57,7 +58,6 @@ def count_words(here, c) -> str:
 
 def fishes(mind) -> bool:
     """One who fishes (u8 §0): any water craft from a rough idea up."""
-    from cybertron2.engine import knowledge as KN
     return any(KN.level(mind, t) in ("rough", "capable", "known") for t in ("trap in water", "gill net", "set line", "weir", "net",
                                                                            "fish by hand", "angle") if t in mind.know)
 
@@ -111,7 +111,6 @@ def lay(here, mind, tech, key, place_name, qty=None) -> str:
         else:
             if GE.count({"goods": here.carried()}, item):
                 why += " sound enough to set: they want mending"
-            from cybertron2.engine import knowledge as KN
             craft = GE.craft_of(item)
             if craft and KN.level(mind, craft) in ("rough", "capable", "known"):
                 why += f" ({noun(tech)} are made: make {craft})"
@@ -275,7 +274,6 @@ def tend_one(here, mind, cid, up=False, to=None, theft=False) -> str:
 def tend_verb(here, mind, a) -> str:
     """The `tend` act (u2 §3): {thing?: a tag, at?: place, what?: the gear, up?: true, to?: a place}. With a tag, that thing (another's,
     as theft); else all of one's own of that kind at the place (D2-304)."""
-    from cybertron2.engine import tags as TG
     up = str(a.get("up") or "").strip().lower() in ("true", "yes", "1", "up")
     to = None
     if a.get("to"):

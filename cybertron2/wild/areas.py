@@ -18,6 +18,7 @@ from __future__ import annotations
 import numpy as np
 
 from cybertron2.landgen import vocab as VOC
+from cybertron2.landgen import field as F
 
 RING_KM = 2.5
 BLOCK_KM = 8.0
@@ -137,7 +138,6 @@ def waters(L, nodes, label, areas, km: float) -> dict:
     A body holds its water's resident fish as one stock; every water parcel on it fishes that stock, and the wild layer's fish in its
     areas are the same stock. {id: {kind, km2 (a lake's whole area) or river_km, areas {area: km2 or river km}, parcels [ids]}}; a
     water parcel goes to the lake its cells are most in, else to the reach of the area its cells are most in."""
-    from cybertron2.landgen import field as F
     cell_km2 = km * km
     lake = np.asarray(L.lake, dtype=bool)
     lab, n = F.components(lake)

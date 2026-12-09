@@ -17,6 +17,7 @@ import json
 import math
 import os
 import sys
+from cybertron2.capacity import model as CM
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
@@ -296,7 +297,6 @@ def water_stocks(world: dict) -> dict:
 
 def capacity(world: dict) -> dict:
     """Each home's capacity ladder (cybertron2/capacity, D4-102): people, and how many its land keeps at standing, worked and best."""
-    from cybertron2.capacity import model as CM
     r = CM.analyse(copy.deepcopy(world), levels=("standing", "worked", "best"))
     return {nid: {"people": v.get("people"), **{lvl: round(float(x.get("supported", 0)), 1) for lvl, x in (v.get("levels") or {}).items()}}
             for nid, v in r["nodes"].items() if v.get("people") or nid == "(region)"}

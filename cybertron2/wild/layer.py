@@ -19,6 +19,54 @@ import numpy as np
 
 from cybertron2.engine import packs as PK
 from cybertron2.wild import switches as SW
+from cybertron2.engine import gear as GE
+from cybertron2.engine import stores as SR
+from cybertron2.engine import waters as WA
+from cybertron2.wild import ecology as WEC
+from cybertron2.wild import gear as GR
+from cybertron2.wild import kinds as WK
+from cybertron2.wild import methods as MT
+from cybertron2.wild import plants as PL
+from cybertron2.wild import river as RV
+from cybertron2.wild import runs as RU
+from cybertron2.wild import water as WT
+from cybertron2.wild import water as WT_
+from cybertron2.wild.ecology import RAIN_MEAN
+from cybertron2.wild.ecology import SEASON_T
+from cybertron2.wild.kinds import CARCASS_PULL
+from cybertron2.wild.kinds import CAT
+from cybertron2.wild.kinds import DISEASES
+from cybertron2.wild.kinds import FAT_WORDS
+from cybertron2.wild.kinds import FOLLOW_HARVEST
+from cybertron2.wild.kinds import GAPS
+from cybertron2.wild.kinds import HUNGER_WORDS
+from cybertron2.wild.kinds import HUNT
+from cybertron2.wild.kinds import HUNTED
+from cybertron2.wild.kinds import HUNT_NOTICES
+from cybertron2.wild.kinds import LEAD
+from cybertron2.wild.kinds import LEADERS
+from cybertron2.wild.kinds import LEFT_OUT
+from cybertron2.wild.kinds import LEGENDS
+from cybertron2.wild.kinds import LIGHT
+from cybertron2.wild.kinds import LOADS
+from cybertron2.wild.kinds import MAST
+from cybertron2.wild.kinds import OPEN_WATER
+from cybertron2.wild.kinds import OWL
+from cybertron2.wild.kinds import PUSHED
+from cybertron2.wild.kinds import REGIMES
+from cybertron2.wild.kinds import ROB_SETS
+from cybertron2.wild.kinds import RUN
+from cybertron2.wild.kinds import SITES
+from cybertron2.wild.kinds import STORE_KIND
+from cybertron2.wild.kinds import STORE_STOPS
+from cybertron2.wild.kinds import TAKEN
+from cybertron2.wild.kinds import WARY
+from cybertron2.wild.kinds import WARY_WORDS
+from cybertron2.wild.kinds import WATER_ROBBERS
+from cybertron2.wild.kinds import WHEN
+from cybertron2.wild.kinds import WORK_NOTICES
+from cybertron2.wild.methods import LOAD_NAMES
+from cybertron2.wild.plants import EXPERT as PEX
 
 KG_PER_FOOD = 10.0             # an engine food (365/Y real person-days, node_ecology.md) as kg of grain or forage (calibrate)
 from cybertron2.engine.stores import VERMIN as DRY_STORES             # what wild kinds get at in a store: ITEMS `vermin` (u5 §5)
@@ -36,8 +84,6 @@ def on(w) -> bool:
 def model(w):
     m = w.__dict__.get("_wild_model")                                     # not state: rebuilt from the land summary on demand
     if m is None:
-        from cybertron2.wild import ecology as WEC
-        from cybertron2.wild import switches as SW
         knobs = dict((w.spec.get("wild") or {}).get("knobs") or {})
         m = WEC.Model(w.s["wild"]["land"], Y=w.year_days(), knobs=knobs, off=SW.kinds_off(w.spec), runs_off=SW.runs_off(w.spec))
         w.__dict__["_wild_model"] = m
@@ -47,7 +93,6 @@ def model(w):
 def weather(w, nodes, day) -> dict:
     """The weather at each node on a day: the climate's values (D4-109) when it is on, else the season's means."""
     from cybertron2.engine import climate as CL
-    from cybertron2.wild.ecology import SEASON_T
     out = {}
     for nd in nodes:
         if CL.on(w):
@@ -75,7 +120,6 @@ def draws(w, day, tag="run") -> dict:
         for k in m.names:
             r = w.rng("wild-epi", tag, y, k)
             out["epi"][k] = [r.random() for _ in range(m.n)]
-    from cybertron2.wild.kinds import DISEASES
     for name, d in sorted(DISEASES.items()):                              # a disease's season's first day: its seeds are drawn
         if day % w.year_days() == int(d.get("season", 1)) * (w.year_days() // 4):
             r = w.rng("wild-dis", tag, y, name)
@@ -84,7 +128,6 @@ def draws(w, day, tag="run") -> dict:
 
 
 def seed(w) -> None:
-    from cybertron2.wild import ecology as WEC
     land = (w.spec.get("wild") or {}).get("land")
     w.s["wild"] = {"land": land}
     if not land:                                                          # a hand-made world without land: nothing lives yet
@@ -96,7 +139,6 @@ def seed(w) -> None:
     years = int((w.spec.get("wild") or {}).get("history_years", HISTORY_YEARS))
     off = HISTORY_AHEAD_YEARS * Y
     k0 = eco_day(w, 0)
-    from cybertron2.wild import runs as RU
     rivers = RU.active(m)                                                 # the runs along the river (brief 5 §2), where it has any
     if rivers:
         RU.seed(m, st)
@@ -120,7 +162,6 @@ def seed(w) -> None:
     for name, k in w.s["know"].items():                                   # the old hunt is the wild one's basic hunt, renamed (D2-204)
         if "hunt" in k:
             k.setdefault("hunt the wild", dict(k["hunt"]))
-    from cybertron2.wild import methods as MT
     MT.seed_by_land(w)                                                     # methods by upbringing and the land (D2-204 §6)
     for bid, b in w.s["buildings"].items():                               # each household's hens, in its house's store; kept hens
         if not PK.on({"pack": "farming"}, PK.of(w)):                        # are farming's (W-69)
@@ -139,7 +180,6 @@ def night(w, rec) -> None:
     """The ecology's day, then what wild kinds took of the people's crops and stores in each home area."""
     if not on(w) or not (w.s.get("wild") or {}).get("state"):
         return
-    from cybertron2.wild import ecology as WEC, kinds as WK
     import copy
     m = model(w)
     st = copy.deepcopy(w.s["wild"]["state"])
@@ -155,7 +195,6 @@ def night(w, rec) -> None:
     scale, pools = _shared_pre(w, m, st)                                  # what the land's plants hold for the wild kinds (D2-202)
     scale["stores"] = harvest
     lent = _dead_to_pool(w, m, st)                                        # the dead lying open feed the carrion eaters (brief 3 §3)
-    from cybertron2.engine import waters as WA
     WA.to_wild(w, m, st)                                                  # a water body's fish, as full as its stock (D2-229)
     eff = WEC.step(m, st, eco_day(w), weather(w, sorted(set(m.nodes)), w.d), draws(w, eco_day(w)), scale=scale)
     _dead_from_pool(w, m, st, eff, lent)
@@ -225,7 +264,6 @@ def _loads(w, m, st) -> dict:
     """The loads' harm on each home's fields tonight (crops of a family at an age, a share for each unit of the level over its
     mark, cut by a guard on the field) and what a load feeds (a parcel resource, up to its cap). Hits kept for the signs."""
     from cybertron2.engine import farm as FM
-    from cybertron2.wild.kinds import LOADS
     lv = (st.get("loads") or {}).get("level") or {}
     guard = {pid: v for pid, v in ((w.s["wild"].get("guard")) or {}).items() if int(v.get("until", -9)) >= w.d}
     hits, fed = {}, {}
@@ -240,7 +278,6 @@ def _loads(w, m, st) -> dict:
                 rook = 1.0
                 se = spec.get("site_eats")                                    # a colony that works the load off near it (brief 2 K1)
                 if se:
-                    from cybertron2.wild.kinds import SITES
                     for s_ in (w.s["wild"].get("sites") or {}).values():
                         d_ = layout_steps(w, s_["parcel"], pid) if s_.get("kind") == se["site"] and s_.get("gone") is None else None
                         if d_ is not None and d_ <= int(se["reach"]):
@@ -301,7 +338,6 @@ def _herds_sick(w, m, st) -> dict:
     sickness where it is driven, so it travels between villages with the beasts. All through `set` and the engine's carcasses."""
     from cybertron2.engine import farm as FM, things as TH
     from cybertron2.engine.data import TECHNIQUES
-    from cybertron2.wild.kinds import DISEASES
     land = w.s["wild"]["land"]
     dis = st.get("dis") or {}
     out = {}
@@ -366,7 +402,6 @@ def _herds_sick(w, m, st) -> dict:
 
 def guard(here, pid, y, place_name) -> str:
     """A guard on a field against a load (picking slugs by lantern, topping the beans): cuts its harm there for some days."""
-    from cybertron2.wild.kinds import LIGHT
     lit = bool(y.get("night")) and here.carried().get(LIGHT["item"], 0.0) >= 1          # work at night by a tallow light (brief 3
     if lit:                                                                               # §5): it does more, and the light is used
         here.apply("destroy", src=here.hands, item=LIGHT["item"], qty=1, why="burned down")
@@ -405,7 +440,6 @@ def work_notices(here, mind, tech, key) -> str:
     the expert or anyone; a find picked up. A process of its own, as the road's notices and the hunt's."""
     from cybertron2.engine import environment as EV, perceive as PC, signs as SG, things as TH
     from cybertron2.engine.data import NOTICING, TECHNIQUES
-    from cybertron2.wild.kinds import WORK_NOTICES, MAST
     from types import SimpleNamespace
     w = here._w
     if not on(w) or not (w.s.get("wild") or {}).get("state"):
@@ -450,7 +484,6 @@ def work_notices(here, mind, tech, key) -> str:
             rows.append((row, n_.get("find")))
 
     if tech == "gather wild food":                                         # an expert gatherer reads each kind's year here
-        from cybertron2.wild.plants import EXPERT as PEX
         season = here.calendar()["season"]
         for k, r in sorted(par["res"].items()):
             ex = PEX.get(k)
@@ -481,7 +514,6 @@ def work_notices(here, mind, tech, key) -> str:
 def _seed_plants(w) -> None:
     """At world build: each parcel's single `plants` capacity becomes the wild plant kinds that suit it (wild/plants.niche), each
     at its season's level now. A parcel no kind suits keeps its `plants`."""
-    from cybertron2.wild import plants as PL, switches as SW
     season = w.calendar()["season"]
     off = SW.plants_off(w.spec)
     for pid, par in sorted(w.s["parcels"].items()):
@@ -516,7 +548,6 @@ def in_season(here, pid) -> bool:
 def _plant_year(w, m, st) -> None:
     """Each plant kind's year at each village (its `f`): a keyed draw, the trees' mast, the fungus load or the spring's warmth, by
     the kind's data; written to the parcels' stocks when it changes."""
-    from cybertron2.wild import plants as PL
     Y = w.year_days()
     k0 = eco_day(w)
     year, si = k0 // Y, (k0 % Y) // (Y // 4)
@@ -549,7 +580,6 @@ def _plant_year(w, m, st) -> None:
 
 
 def _food_stocks(w, nd, food):
-    from cybertron2.wild import plants as PL
     for pid, par in sorted(w.s["parcels"].items()):
         if par["node"] != nd:
             continue
@@ -563,7 +593,6 @@ def _shared_pre(w, m, st):
     """D2-202: on a village's own land the wild kinds eat the parcels' stocks. Each shared food's availability there is the share
     of its stocks standing against their level for the season (gathered or grazed down, it is less; none on the land, none): it
     scales what the ecology lets them eat. Returns that scale and the ecology's pools before the step."""
-    from cybertron2.wild import plants as PL
     season = w.calendar()["season"]
     scale, pools = {}, {}
     for food in PL.SHARED:
@@ -587,7 +616,6 @@ def _shared_post(w, m, scale, pools, eff) -> dict:
     parcels' stocks (D2-202): foods that are the same stock (grass and sward are both the pasture) drawn once, at most SHARED_MOST a
     night (a village's land is busy: its wild grazers are few and shy), a fence keeping out its share (FENCES' through)."""
     from cybertron2.engine.data import FENCES
-    from cybertron2.wild import plants as PL
     out = {}
     stocks = {}
     for food in pools:
@@ -617,7 +645,6 @@ SHARED_MOST = 0.03
 
 def _wanted_plants(target, kinds) -> set:
     """The plant kinds a gatherer's words name: a kind, its good, or a word of what it is (nuts, berries, mushrooms); none for any."""
-    from cybertron2.wild import plants as PL
     t = str(target or "").strip().lower()
     if not t or t in ("anything", "whatever", "food", "any", "wild food"):
         return set()
@@ -636,7 +663,6 @@ def forage(here, mind, tech, key, place_name, out, mult, y, a) -> tuple:
     seldom, an expert never."""
     from cybertron2.engine import perceive as PC
     from cybertron2.engine.data import RESOURCES
-    from cybertron2.wild import plants as PL
     par = here.parcels()[key]
     kinds = {k: r for k, r in sorted(par["res"].items()) if (RESOURCES.get(k) or {}).get("plant")}
     want = _wanted_plants(a.get("looking for"), kinds)
@@ -685,7 +711,6 @@ def _follow_harvest(w, m, st, real) -> dict:
     """Within days of the harvest coming in, rats and mice move from the hedges to the barns (wild_systems.md §6, followers): the
     stores the ecology's kinds find on a village's land follow its real stores against their running mean, so a full barn after the
     harvest feeds (and draws) more of them. Returns that scale for the step."""
-    from cybertron2.wild.kinds import FOLLOW_HARVEST
     seen = st.setdefault("stores_seen", [0.0] * m.n)
     a = np.ones(m.n)
     for i, nd in enumerate(m.nodes):
@@ -716,8 +741,6 @@ def _site_candidates(w, node, where) -> list:
 
 def _seed_sites(w) -> None:
     """At world build: each village's sites where its land suits them (kinds.SITES), by a keyed draw; a beaver's dam is standing."""
-    from cybertron2.wild.kinds import SITES
-    from cybertron2.wild import switches as SW
     off = SW.sites_off(w.spec)                                            # sites a world switches off (W-69)
     sites = {}
     for node in sorted({p["node"] for p in w.s["parcels"].values()}):
@@ -743,7 +766,6 @@ def _seed_sites(w) -> None:
 def _dam(w, sid, site, up, direct=False) -> None:
     """A beaver's dam up or down: the low ground beside it flooded (its grass's capacity cut), the water's fish raised, the drowned
     trees dead wood; down, all as it was."""
-    from cybertron2.wild.kinds import SITES
     d = SITES[site["kind"]]["dam"]
     par = w.s["parcels"][site["parcel"]]
     near = [q for q in [site["parcel"]] + list(par.get("adj") or []) if q in w.s["parcels"]]
@@ -777,7 +799,6 @@ def _sites_night(w, m, st) -> dict:
     (or a great freeze); worked or hunted on in its season it may leave for good; it eats or harms the land about it; a broken dam
     is rebuilt in days while the family lives."""
     from cybertron2.engine import farm as FM
-    from cybertron2.wild.kinds import SITES, REGIMES
     import copy
     sites = copy.deepcopy(w.s["wild"].get("sites") or {})
     if not sites:
@@ -858,7 +879,6 @@ def _sites_night(w, m, st) -> dict:
 
 def _site_stock(w, node, e_) -> dict:
     """{parcel: stock standing} of a site's `eats` stock on the village's parcels of its covers."""
-    from cybertron2.engine import waters as WA
     out = {}
     for q, par in sorted(w.s["parcels"].items()):
         r = (par.get("res") or {}).get(e_["res"])
@@ -869,7 +889,6 @@ def _site_stock(w, node, e_) -> dict:
 
 def site_work(here, key, y, place_name, mult) -> str:
     """Taking from a site (the young from a heronry or rookery, in their season), trapping at a lodge, or breaking a dam."""
-    from cybertron2.wild.kinds import SITES
     import copy
     w = here._w
     sid, site = next(((k, v) for k, v in sorted((w.s["wild"].get("sites") or {}).items()) if v["parcel"] == key and v["kind"] == y["site"]
@@ -911,7 +930,6 @@ def site_work(here, key, y, place_name, mult) -> str:
 
 
 def _site_at(w, key, homes) -> tuple:
-    from cybertron2.wild.kinds import SITES
     return next(((k, v) for k, v in sorted((w.s["wild"].get("sites") or {}).items()) if v["parcel"] == key and v.get("gone") is None
                  and SITES[v["kind"]].get("home") in homes), (None, None))
 
@@ -928,7 +946,6 @@ def _head_goods(k) -> dict:
 def _snare_untended(w, cid, c) -> dict:
     """A snare line's untended night (u2 §4.2): a catch still alive breaks free 1 in 3, tearing its noose; a dead one is taken by a
     fox, crows or a stoat 1 in 4 a night (1 in 3 in a hard frost). Returns {"freed": n, "scavenged": n}."""
-    from cybertron2.engine import gear as GE
     out = {"freed": 0, "scavenged": 0}
     catch = list(c.get("catch") or [])
     if not catch or not any(float(q) > 1e-9 for q in c["goods"].values()):
@@ -983,10 +1000,8 @@ def _set_night(w, m, st) -> dict:
     (the fen beside the river half); a gill net and a set line draw the water's own fish too; a snare line's catch is dead by morning
     4 in 5 and is scavenged or breaks free while untended; each night set is a night of its pieces' lives. A set with no gear record
     (a world saved before this) springs by age as before."""
-    from cybertron2.engine import gear as GE, knowledge as KN
+    from cybertron2.engine import knowledge as KN
     from cybertron2.engine.data import RESOURCES, TECHNIQUES, WATER_WORKS
-    from cybertron2.wild import methods as MT, water as WT
-    from cybertron2.wild.kinds import HUNT
     land = w.s["wild"]["land"]
     out = {}
     pop = {k: [float(x) for x in v] for k, v in st["pop"].items()}
@@ -1153,8 +1168,6 @@ def young(here, key, place_name, mult) -> str:
 def pest(here, key, place_name, a) -> str:
     """Pest work (D2-204): the pest named with `looking for`, else the worst on this field's village's land: its guard row (on the
     load: cut, days, what it kills) as the old rows had it."""
-    from cybertron2.wild.kinds import LOADS
-    from cybertron2.wild.methods import LOAD_NAMES
     from cybertron2.engine.here import Refused
     w = here._w
     crop = [k for k, r in LOADS.items() if r.get("on_crop") and r.get("guard")]
@@ -1191,7 +1204,6 @@ def pest(here, key, place_name, a) -> str:
 
 def _seed_legends(w) -> None:
     """At world build, seldom: a legendary beast of a kind present in the world (D2-195), in the area its kind is thickest."""
-    from cybertron2.wild.kinds import LEGENDS
     st = w.s["wild"].get("state") or {}
     if not st.get("pop"):
         return
@@ -1211,7 +1223,6 @@ def _seed_legends(w) -> None:
 
 def REGIMES_ON(w, node) -> dict:
     """The rare regimes holding at a village today (kinds.REGIMES)."""
-    from cybertron2.wild.kinds import REGIMES
     st = (w.s.get("wild") or {}).get("state") or {}
     land = (w.s.get("wild") or {}).get("land") or {}
     out = {}
@@ -1301,7 +1312,6 @@ LEVEL_NAMES = None
 
 
 def _level_name(x) -> str:
-    from cybertron2.wild.kinds import MAST
     L = MAST["levels"]
     return min(L, key=lambda k: abs(float(L[k]) - float(x)))
 
@@ -1344,7 +1354,6 @@ def open_water(w, m, i, node, day=None, kind=None) -> float:
     """The cold's push at area i (brief 5 §4; kinds.OPEN_WATER, PUSHED): what a pushed kind's density at the water is multiplied by.
     1 with no hard frost at the node or no water in the area; on a frost of n nights in a row, its wet ground and water over the
     water still open (each part open while n is within its `hold`), at most the kind's `most`; 0 when all of it is frozen over."""
-    from cybertron2.wild.kinds import OPEN_WATER, PUSHED
     parts = _water_parts(m, i)
     total = sum(parts.values())
     if total <= 1e-9:
@@ -1373,7 +1382,6 @@ def at_water(w, pid):
 def pushed(w, m, node, pid, kind, i, day=None) -> float:
     """A kind's density at a parcel in area i by the cold's push (open_water): 1 for a kind not pushed, or off the water; at a brook
     only while the small waters are open."""
-    from cybertron2.wild.kinds import OPEN_WATER, PUSHED
     if kind not in PUSHED:
         return 1.0
     how = at_water(w, pid)
@@ -1393,7 +1401,6 @@ def _season_of(w, day):
 def cond(w, node, c, kind=None, m=None, st=None, ri=None, day=None, ctx=None) -> bool:
     """Whether a condition (kinds.WHEN's vocabulary) holds at a village on a day: every key must hold."""
     from cybertron2.engine import environment as EV
-    from cybertron2.wild.ecology import RAIN_MEAN
     day = w.d if day is None else day
     st = st if st is not None else (w.s.get("wild") or {}).get("state") or {}
     for key, v in (c or {}).items():
@@ -1451,7 +1458,6 @@ def cond(w, node, c, kind=None, m=None, st=None, ri=None, day=None, ctx=None) ->
             if not any(k_.startswith(f"{kind}@") and day - int(d_) <= 2 for k_, d_ in wd.items()):
                 return False
         elif key == "river_run":                                          # the village's water on a river that runs (brief 5 §2)
-            from cybertron2.wild import runs as RU
             if not (w.s.get("wild") or {}).get("land") or not st.get("pop"):
                 here_run = False
             else:
@@ -1467,7 +1473,6 @@ def cond(w, node, c, kind=None, m=None, st=None, ri=None, day=None, ctx=None) ->
 def effects(w, node, kind, m=None, st=None, ri=None, day=None) -> dict:
     """What a kind's conditional layers do at a village today (kinds.WHEN): drive, bold, danger, flee and detect multiply; targets
     add; lone allows a group of one."""
-    from cybertron2.wild.kinds import WHEN
     out = {"drive": 1.0, "bold": 0.0, "danger": 1.0, "flee": 1.0, "detect": 1.0, "targets": [], "lone": False}
     for row in WHEN.get(kind) or []:
         if not cond(w, node, row.get("if"), kind, m, st, ri, day):
@@ -1547,7 +1552,6 @@ def gaps_pass(b, kind) -> bool:
     """Whether a kind gets through a building's own gaps (brief 2 §4): its structure's gaps (wattle and timber small, stone tiny; a
     damaged building one size larger) against the smallest gap the kind passes."""
     from cybertron2.engine.data import RESOURCES
-    from cybertron2.wild.kinds import GAPS
     kg = ((RESOURCES.get(kind) or {}).get("body") or {}).get("gap")
     if kg not in SIZE_ORDER:
         return False
@@ -1614,7 +1618,6 @@ def _raid(w, g, np_, kind, t, tgt, parcel, scare, rng) -> dict:
                 tags=["animals", "danger"])
         return {"killed": role}
     if what == "left out":                                                # food at a door: taken as it lies (brief 4 §4.1)
-        from cybertron2.wild.kinds import LEFT_OUT
         c = w.s["containers"].get(tgt) or {}
         took = 0.0
         if c.get("in") in w.s["buildings"] and not _gets_in(w, c["in"], kind, rng):   # inside: only as into the store (4c §6.2)
@@ -1760,7 +1763,6 @@ def _dead_from_pool(w, m, st, eff, lent) -> None:
             q = TH.eat_flesh(w, cid, f * share, "eaten by carrion birds and beasts")
             if q >= 0.05:                                                     # birds at it: their sign (a quarter kg and more)
                 w.apply("set_thing", TH.where(w, w.s["containers"][cid]), cid=cid, field="birds", value=w.d)
-        from cybertron2.wild import ecology as WEC
         st["carrion"][i] = round(max(0.0, float(st["carrion"][i]) - kg * (1.0 - share) * WEC.carrion_keep()), 2)   # the step's own decay
 
 
@@ -1794,7 +1796,6 @@ def _carcass_pull(w, node, t) -> float:
     """How strongly the dead at a node draw a carcass row (brief 3 §3): the most flesh there against kinds.CARCASS_PULL's ref, a
     shallow grave its `dig` share of that."""
     from cybertron2.engine import things as TH
-    from cybertron2.wild.kinds import CARCASS_PULL
     best = 0.0
     for cid, c in _dead_at(w, node, t):
         x = min(1.0, TH.flesh(w, c) / float(CARCASS_PULL["ref"]))
@@ -1925,7 +1926,6 @@ def group_at(w, kind, node):
 
 def _leader(w, g, gid, kind, count, new) -> float:
     """A group's leader, named on demand (D2-195), and what it does to the drive."""
-    from cybertron2.wild.kinds import LEADERS
     ld = LEADERS.get(kind)
     if new and ld and count >= float(ld["least"]) and rng_l(w, gid) < float(ld["p"]):
         g["leader"] = {"name": ld["name"], "alive": True}
@@ -2042,7 +2042,6 @@ def _groups(w, m, st) -> dict:
             if w.d - g["t"] >= int(np_["lead_nights"]) - 1:
                 g["pos"], g["raid"] = "ready", w.d + 1
         elif g["pos"] == "home" and w.d >= g["rest"] and w.d >= g["wary"] and attr > 0:
-            from cybertron2.wild.kinds import CARCASS_PULL
             fed = g.get("fed_at") or {}                                    # fed at the dead here lately: bolder, and any of its
             spill = fed.get("node") == node and 0 <= w.d - int(fed.get("day", -99)) <= int(CARCASS_PULL["spill_nights"])   # rows
             trow = max(rows, key=lambda t: t["attr"])
@@ -2064,7 +2063,6 @@ def _groups(w, m, st) -> dict:
             tg = _targets(w, node, trow)
             if not tg:
                 return
-            from cybertron2.wild.kinds import WARY
             lw = learned(float(((st.get("wary") or {}).get(kind) or [0.0] * m.n)[ri]))   # hunted game is less bold (4b §2.1)
             p = min(1.0, attr * (float(np_["drive"]["base"]) + float(np_["drive"]["hunger"]) * hunger) * ef["drive"] * lmul
                     * (float(CARCASS_PULL["spill_drive"]) if spill else 1.0) / (1.0 + float(WARY["raid"]) * lw))
@@ -2308,7 +2306,6 @@ def _ground(m, land, node, areas, rng_word, km2) -> dict:
     """The ground a search covers, by area (brief 4 §2.2): all of it in the farthest areas the range reaches (home for near, the
     ring for the wood around, the bordering wild areas for far, shared), the areas crossed on the way at a fifth; none above an
     area's own size."""
-    from cybertron2.wild.kinds import HUNT
     kind = {i: land["areas"][m.ids[i]]["kind"] for i in areas}
     far = {"near": "home", "the wood around": "ring", "far": "wild"}[rng_word]
     ends = [i for i in areas if kind[i] == far] or list(areas)
@@ -2325,7 +2322,6 @@ WARY_SEEN = 0.3      # the learned wariness at which an ordinary hunter sees the
 def learned(wary) -> float:
     """What a kind's wariness does (brief 4b §2.1): it grows with the wariness and tops out (WARY `most`): game hunted hard is very
     shy, never impossible to come on."""
-    from cybertron2.wild.kinds import WARY
     x = max(0.0, float(wary))
     return x / (1.0 + x / float(WARY["most"]))
 
@@ -2365,7 +2361,6 @@ def take_chance(tech, skill, gear_x, flee, fam_x, n_out=1) -> float:
     skill and familiarity, and the kind's (1 - flee), as 1 - e^(-x); for a crew's method x (1 + `crew` a member past the first) of
     those out (brief 4c §5)."""
     from cybertron2.engine.data import TECHNIQUES
-    from cybertron2.wild.kinds import HUNT
     crew_x = (1.0 + float(HUNT["crew"]) * (int(n_out) - 1)) if TECHNIQUES[tech].get("crew") else 1.0
     base = float(TECHNIQUES[tech].get("take_base", HUNT["take_k"]))
     return chance(base * float(skill) * float(gear_x) * (1.0 - float(flee)) * float(fam_x) * crew_x)
@@ -2416,8 +2411,6 @@ def hunt(here, members, tech, key, place_name, y, a) -> dict:
     rng_word = (mods.get("range") if isinstance(mods.get("range"), str) else None) or "near"
     areas = _reach(m, land, here.node, rng_word)
     takes = dict(y["takes"])
-    from cybertron2.wild import methods as MT
-    from cybertron2.wild.kinds import HUNT, HUNTED, LEAD, LEGENDS, LEADERS, WARY
     if a.get("looking for") and str(a.get("looking for")).strip().lower() not in ("anything", "whatever comes", "game", "any") \
             and not _wanted(a.get("looking for"), [k for k, r in RESOURCES.items() if r.get("taken")]):
         from cybertron2.engine.here import Refused
@@ -2558,7 +2551,6 @@ def hunt(here, members, tech, key, place_name, y, a) -> dict:
             pressure[k][i] = round(pressure[k][i] + float(HUNTED["kill"]) * min(1.0, ground[i] / float(m.km2[i])), 4)   # on the ground hunted
             wary[k][i] = round(wary[k][i] + float(WARY["take"]) / max(1.0, pop[i] * float(m.km2[i])), 4)   # the share of them taken
         if of_run:                                                          # one of the run's (brief 5 §2.4; W-69)
-            from cybertron2.wild import runs as RU
             import copy
             runs = runs if runs is not None else {"runs": copy.deepcopy(st["runs"])}
             if RU.take_one(m, runs, eco_day(w), k, i):
@@ -2721,7 +2713,6 @@ def _word(table, x) -> str:
 
 def _state_words(m, st, k, areas, count) -> dict:
     """What an expert reads of a kind in the areas hunted: about how many, its condition, its wariness, its hunger (kinds' words)."""
-    from cybertron2.wild.kinds import FAT_WORDS, WARY_WORDS, HUNGER_WORDS
     import numpy as np
     w8 = [float(st["pop"][k][i]) * float(m.km2[i]) for i in areas]
     tot = sum(w8) or 1.0
@@ -2738,7 +2729,6 @@ def _notices(here, mind, m, st, areas, key, effort) -> list:
     What was seen is remembered of the place (perceive.remember_land)."""
     from cybertron2.engine import environment as EV, perceive as PC, signs as SG, things as TH
     from cybertron2.engine.data import NOTICING, RESOURCES
-    from cybertron2.wild.kinds import HUNT_NOTICES
     from types import SimpleNamespace
     rng = here.rng("wild-notice", here.day, here.name)
     eye = TH.eye(here._w, here.name)
@@ -2761,7 +2751,6 @@ def _notices(here, mind, m, st, areas, key, effort) -> list:
                 row["knows"] = f"familiar:{k}"                                    # one who knows this kind well (D2-204 §5)
             rows.append(row)
 
-    from cybertron2.wild.kinds import LEGENDS
     for k, lg in sorted((here._w.s["wild"].get("legends") or {}).items()):
         if lg.get("alive") and lg["area"] in [m.ids[i] for i in areas]:
             for r in LEGENDS[k]["rows"]:
@@ -2773,7 +2762,6 @@ def _notices(here, mind, m, st, areas, key, effort) -> list:
         vis = EV.visibility(here._w, here.node, parcel=key, sense=sense, cover=par.get("cover"))
         return float(row["own"]) * vis * (eye if sense in NOTICING["eye_senses"] else 1.0)
     got = SG.roll(rows, SimpleNamespace(), rng, know=PC.practised(mind), rule=rule)[:NOTICE_MOST]
-    from cybertron2.wild import methods as MT
     for k in sorted({r["kind"] for r in rows if r["text"](None) in got}):  # a sign noticed while working teaches a little (§5)
         MT.raise_familiar(here, mind, k, MT.FAMILIAR["notice"])
     if got and key in here.parcels():
@@ -2843,8 +2831,6 @@ def _crop_food(w, node) -> float:
 def _store_food(w, node) -> float:
     """The exposed store the ecology reads (u5 §5): each building's vermin goods by where they lie, and what is left at the doors
     (x1.5): grain heaped on floors and at doors feeds and draws the rats; a village of chests starves them down."""
-    from cybertron2.engine import stores as SR
-    from cybertron2.wild.kinds import LEFT_OUT
     out = sum(SR.exposed(w, bid) for bid, b in sorted(w.s["buildings"].items()) if b["node"] == node and b.get("stock")
               and b.get("stock") in w.s["containers"] and not b.get("monument"))
     out += sum(float(q) * float(LEFT_OUT["exposure"]) for _, c in _left_out(w, node, vermin=True)
@@ -2875,7 +2861,6 @@ def _stops(b, kind, w=None) -> float:
     """What a building's beasts leave of a kind's take from its store (u5 §5; STORE_STOPS, storage §6 from Elton 1953, est.): a cat
     mice x0.4 and rats x0.7, a barn owl in its hole mice x0.6 and rats x0.9, a dog rats x0.5 and mice x0.8 (what the granary and the
     bins stop is in their exposure now, so it is not counted twice)."""
-    from cybertron2.wild.kinds import STORE_KIND, STORE_STOPS
     col = STORE_KIND.get(kind, "other")
     keep = 1.0
     for f_, row in STORE_STOPS.items():
@@ -2893,7 +2878,6 @@ def _stops(b, kind, w=None) -> float:
 def _left_out(w, node, vermin=False) -> list:
     """Food lying at the doors of a node's houses (D2-85 things there, D4-89): [(thing id, thing)] (brief 4 §4.1); with `vermin`, the
     piles of the goods vermin take (u5 §5: dry goods at a door too)."""
-    from cybertron2.wild.kinds import LEFT_OUT
     items = DRY_STORES if vermin else LEFT_OUT["items"]
     out = []
     for cid, c in sorted(w.s["containers"].items()):
@@ -2906,7 +2890,6 @@ def _left_out(w, node, vermin=False) -> list:
 def _racks_in(w, node) -> list:
     """Racks of food hanging inside a node's houses, at a hearth (brief 4c §6.2): [(thing id, thing)]. Part of the house: what comes
     for them comes as for its store."""
-    from cybertron2.wild.kinds import LEFT_OUT
     return [(cid, c) for cid, c in sorted(w.s["containers"].items()) if c.get("kind") == "pile" and c.get("node") == node
             and c.get("in") in w.s["buildings"] and c.get("lot")
             and any(float((c.get("goods") or {}).get(i, 0.0)) > 1e-9 for i in LEFT_OUT["items"])]
@@ -2914,7 +2897,6 @@ def _racks_in(w, node) -> list:
 
 def _food_out_night(w) -> None:
     """Which houses had food left out at the door tonight, for the cats that come to it (brief 4 §4.1)."""
-    from cybertron2.wild.kinds import LEFT_OUT
     rec = dict(w.s["wild"].get(LEFT_OUT["record"]) or {})
     for node in sorted(w.s["nodes"]):
         for cid, c in _left_out(w, node):
@@ -2926,7 +2908,6 @@ def _food_out_night(w) -> None:
 def _store_beasts(w, m, st) -> dict:
     """At a season's turn (D2-206; brief 2 K1): a cat (kinds.CAT) settles at a store with dry food and its prey about (no dog), or
     leaves one with none or with a dog; in its season a barn owl (kinds.OWL) takes an empty owl hole in a building nobody sleeps in."""
-    from cybertron2.wild.kinds import CAT, LEFT_OUT, OWL
     out = {}
     if w.calendar(w.d + 1)["season"] == w.calendar()["season"]:
         return out
@@ -2970,8 +2951,6 @@ def _stores(w, node, share) -> float:
     vermin goods, q x share x its exposure (where it lies: loose 1.0, sacks 0.8 and 0.7, a chest 0.2 and 0.15, hung 0.3; the space's
     factor with it) x what its beasts stop x a plague; at the doors x1.5, dry goods too. Each building keeps where it lost most, for
     its signs (`vermin`)."""
-    from cybertron2.engine import stores as SR
-    from cybertron2.wild.kinds import LEFT_OUT, STORE_KIND
     shares = share if isinstance(share, dict) else {None: share}
     total = 0.0
     plague = 1.0 + sum(float(r.get("stores", 0.0)) for name, r in REGIMES_ON(w, node).items())
@@ -3057,7 +3036,6 @@ def has_gap(w, b) -> bool:
         return True
     if not (b.get("fittings") or {}).get("water wheel") or not on(w) or not (w.s.get("wild") or {}).get("state"):
         return False
-    from cybertron2.wild import runs as RU
     return mill_water(w, b) is not None and RU.on_river(model(w), b.get("node"))
 
 
@@ -3076,7 +3054,6 @@ def sections(b) -> list:
     share and hold, material wear and cost (wild/gear.py, W-69). A material's name alone is a sound section of it at the building's
     level (an old world's list); a weir built before the sections is one wattle section, at the building's level."""
     from cybertron2.engine import buildings as BL
-    from cybertron2.wild import gear as GR
     if b.get("sections"):
         return GR.normal(b["sections"], BL.level(b))
     return [{"m": "wattle", "foot": False, "level": BL.level(b)}]
@@ -3085,13 +3062,11 @@ def sections(b) -> list:
 def weir_share(b) -> float:
     """What a weir takes of each run passing tonight (D2-210): each section's share by its place and condition, all of it x `open`
     with the gap open (wild/gear.py)."""
-    from cybertron2.wild import gear as GR
     return GR.share(sections(b), gap(b))
 
 
 def weir_hold(b) -> float:
     """What a weir's traps hold a night, in kg (D2-210, D2-258): each section's by its place and condition."""
-    from cybertron2.wild import gear as GR
     return GR.hold(sections(b))
 
 
@@ -3109,7 +3084,6 @@ def _upstream(w, pid) -> int:
 def water_kind(w, m, pid) -> str:
     """A weir's water (D2-210): an upland beck (a brook high up), a large river (the stretch holds big river), else a lowland river."""
     from cybertron2.engine.data import WATER_WORKS
-    from cybertron2.wild import runs as RU
     land = (w.s["parcels"].get(pid) or {}).get("land") or {}
     if land.get("river") == "brook" and float(land.get("elevation", 0.0)) >= float(WATER_WORKS["weir"]["wear"]["beck_m"]):
         return "beck"
@@ -3136,7 +3110,6 @@ def _weir_wear(w, m, bid, b, flow) -> list:
     levels; the building's level is its best section's. Returns the levels each lost."""
     from cybertron2.engine import buildings as BL
     from cybertron2.engine.data import WATER_WORKS
-    from cybertron2.wild import gear as GR
     W = WATER_WORKS["weir"]
     E = W["wear"]
     node = b["node"]
@@ -3220,7 +3193,6 @@ def _runs_night(w, m) -> dict:
     water; the river's flow wears the weirs and a spate wrecks the traps; and the runs move on (with tomorrow's cue, and the dams shut
     tonight holding a run going up as it arrives)."""
     from cybertron2.engine.data import WATER_WORKS
-    from cybertron2.wild import runs as RU
     import copy
     st = w.s["wild"]["state"]
     if not RU.active(m):
@@ -3229,7 +3201,6 @@ def _runs_night(w, m) -> dict:
     day = eco_day(w)
     out = {}
     nt = RU.net(m)
-    from cybertron2.wild import river as RV                               # the river's record (u8 §1): what passed, before any take
     before = {nd: RV.passing(m, st, nd, day) for nd in sorted({p_["node"] for p_ in w.s["parcels"].values()}) if f"v:{nd}" in nt.members}
     wants = getattr(w, "_set_run_wants", None) or {}                     # the set things' draws on the run tonight (_set_night)
     w._set_run_wants = {}
@@ -3267,7 +3238,6 @@ def _runs_night(w, m) -> dict:
         if sh:
             gear_at.setdefault(c["node"], []).append({"id": ("set", cid), "parcel": c.get("parcel"), "pos": _upstream(w, c.get("parcel")),
                                                       "share": sh, "dirs": ("down", "up"), "worth": worth, "room": None, "cid": cid})
-    from cybertron2.wild import gear as GR, water as WT_
     why = {"weir": "the weir", "race": "the mill race", "set": "caught in a set"}
     for node, gear in sorted(gear_at.items()):
         g = f"v:{node}"
@@ -3306,8 +3276,6 @@ def _runs_night(w, m) -> dict:
                 out.setdefault("wear", {})[bid] = {"flow": fl, "lost": lost}
         wreck = float((WATER_WORKS["trap"]["wreck"]).get(fl, 0.0))
         if wreck > 0:                                                     # placed gear torn away piece by piece, its share of the
-            from cybertron2.engine import gear as GE                      # catch with it: in the river at D2-218's rate, in the fen
-            from cybertron2.wild import water as WT                       # beside it at its own (u2 §4.1; u1 §6)
             for cid, c in sorted(w.s["containers"].items()):
                 sp = c.get("set") or {}
                 if c.get("kind") != "set" or c.get("node") != node or "gear" not in sp or sp.get("weir") \
@@ -3339,8 +3307,6 @@ def _runs_night(w, m) -> dict:
                     w.apply("set_thing", node, cid=cid, field="catch", value=[])
                     w.apply("set_thing", node, cid=cid, field="set", value=dict(sp, sprung=w.d, wrecked=fl))
                     out.setdefault("wrecked", []).append(cid)
-    from cybertron2.engine import gear as GE                              # the thaw: traps crushed or torn as the ice goes out (u1 §4)
-    from cybertron2.wild import water as WT
     for cid, c in sorted(w.s["containers"].items()):
         sp = c.get("set") or {}
         if c.get("kind") != "set" or "gear" not in sp or sp.get("weir") or sp.get("state") in ("up", "spent") \
@@ -3377,7 +3343,6 @@ def _robbers(w, m, st) -> dict:
     """An otter at the set things in the water at night (brief 5 §4): at a village with otters about (in its home area and ring), each
     set thing in water holding a catch, unwatched tonight, is robbed at 1 - e^(-rob x otters) of `share` of its heads (at most `most`),
     leaving its sign."""
-    from cybertron2.wild.kinds import ROB_SETS, TAKEN, WATER_ROBBERS
     land = w.s["wild"]["land"]
     robbers = [k for k in WATER_ROBBERS if k in st["pop"]]
     if not robbers:
@@ -3422,8 +3387,6 @@ def _robbers(w, m, st) -> dict:
 
 def run_density(w, m=None, st=None) -> dict:
     """{kind: [heads a km2 by area]} of the runs at their stretches today, thickened in the water people fish (RUN `dense`)."""
-    from cybertron2.wild import runs as RU
-    from cybertron2.wild.kinds import RUN
     m = m if m is not None else model(w)
     st = st if st is not None else w.s["wild"]["state"]
     if not st.get("runs"):
@@ -3433,7 +3396,6 @@ def run_density(w, m=None, st=None) -> dict:
 
 def run_here(w, node, pid) -> bool:
     """A run passes this village's water at this river parcel today (Q-79 bug 1: the edge reaches a run where no resident fish live)."""
-    from cybertron2.wild import runs as RU
     if not on(w) or not (w.s.get("wild") or {}).get("state") or not _river_parcel(w, pid):
         return False
     st = w.s["wild"]["state"]
@@ -3446,7 +3408,6 @@ def run_here(w, node, pid) -> bool:
 
 def run_kinds(w, node, pid) -> list:
     """The kinds of a run passing this village's water at a river parcel today (u2 §4.1's water axis)."""
-    from cybertron2.wild import runs as RU
     if not on(w) or not (w.s.get("wild") or {}).get("state") or not _river_parcel(w, pid):
         return []
     st = w.s["wild"]["state"]
@@ -3461,7 +3422,6 @@ def flow_tonight(w, node) -> str:
     """The river's flow tonight at a village (normal, high, spate, flood), from the catchment's rain today and before (as
     `_runs_night` reads it); normal where no river runs."""
     from cybertron2.engine.data import WATER_WORKS
-    from cybertron2.wild import runs as RU
     try:
         if not on(w) or not (w.s.get("wild") or {}).get("state"):
             return "normal"
@@ -3485,8 +3445,6 @@ def run_take(here, mind, tech, key, units, x=1.0) -> tuple:
     density on the village's water (meetings over `units`, a fifth of a km2 a unit; each taken at the method's chance). Returns
     (food, words)."""
     from cybertron2.engine.data import ITEMS, RESOURCES
-    from cybertron2.wild import methods as MT, runs as RU
-    from cybertron2.wild.kinds import HUNT
     w = here._w
     if not on(w) or not (w.s.get("wild") or {}).get("state") or not _river_parcel(w, key):
         return 0.0, ""

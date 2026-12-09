@@ -81,7 +81,6 @@ def _meander(g, key, pts, flow):
 def compose(g: Grid, prims: list) -> dict:
     """Fields from primitives, applied in order: land (0 sea to 1 land), height to add (m), texture by belt (-1 none), a wild
     preference (0 to 1), wetness and moisture boosts, rivers laid (polylines in km), lakes, and the anchors."""
-    from cybertron2.landgen import field as F
     warp = 0.05                                                            # shapes bent by noise at two scales, so no shape is a ruled
     px = g.x / g.size_km + warp * (F.fbm(g.seed, "macro-wx", g.x, g.y, 12.0, octaves=3)        # line or a circle (G-34)
                                    + 0.35 * F.fbm(g.seed, "macro-wx2", g.x, g.y, 3.5, octaves=3))

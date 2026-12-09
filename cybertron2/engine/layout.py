@@ -15,6 +15,9 @@ from collections import deque
 from cybertron2.engine import minds as MD
 from cybertron2.engine.data import COVERS, LAYOUT, ROADS
 from cybertron2.engine.world import and_list, num_word
+from cybertron2.engine import environment as EV
+from cybertron2.engine import farm as FM
+from cybertron2.engine.data import MONUMENTS
 
 SIDES = ("centre", "north", "east", "south", "west")
 
@@ -176,7 +179,6 @@ def build_ends(w, extra, a, b) -> dict:
 # ---------------------------------------------------------------------- hidden ways (D2-90, D2-92, D2-98)
 def opened(w, pid) -> bool:
     """Whether a parcel's land shows a way: its cover lets sight through (more than `hides`), or its wood is felled."""
-    from cybertron2.engine import environment as EV
     par = w.s["parcels"][pid]
     return float(COVERS.get(par["cover"], {}).get("sight", 1.0)) > float(ROADS["hidden"]["hides"]) or EV.felled(w, pid)
 
@@ -280,7 +282,6 @@ def layout_lines(w, name) -> list:
 
 def tier_words(b) -> str:
     """A rich or grand building or monument, as it is named on arrival and in the village (D2-171): "" for plain and fine."""
-    from cybertron2.engine.data import MONUMENTS
     t = b.get("tier") or "plain"
     if t not in ("rich", "grand"):
         return ""
@@ -309,7 +310,6 @@ def overview(w, node, viewer=None) -> list:
         houses = [b for b in w.s["buildings"].values() if b["parcel"] == pid and not b.get("unfinished")]
         if p["cover"] == "built" and houses:
             cands.append((2.5 + 0.1 * len(houses), f"{p['name']}, with {_count(len(houses), 'house')}"))
-        from cybertron2.engine import farm as FM
         c = FM.main_crop(p)                                                    # the field's largest standing crop (D2-172)
         if c and c.get("area_left", 0) > 1e-6:
             stage = "ripe" if w.d >= int(c.get("ripe_day", 10 ** 9)) else ("green" if w.d - int(c.get("sown", w.d)) > 3 else "new sown")

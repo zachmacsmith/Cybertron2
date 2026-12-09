@@ -14,6 +14,28 @@ from __future__ import annotations
 import re
 from cybertron2.engine.data import SEASONS
 from cybertron2.engine.world import and_list
+from cybertron2.engine import farm as FM
+from cybertron2.engine import gear as GE
+from cybertron2.engine import learning as LR
+from cybertron2.engine import lore as LO
+from cybertron2.engine import process as PROC
+from cybertron2.engine import stores as SR
+from cybertron2.engine.data import CROPS
+from cybertron2.engine.data import CROP_OF
+from cybertron2.engine.data import FITTINGS
+from cybertron2.engine.data import FORESTS
+from cybertron2.engine.data import HERDS
+from cybertron2.engine.data import ITEMS
+from cybertron2.engine.data import KEEP_DAYS
+from cybertron2.engine.data import LIFE
+from cybertron2.engine.data import MONUMENTS
+from cybertron2.engine.data import PHYSICS
+from cybertron2.engine.data import STORES
+from cybertron2.engine.data import TECHNIQUES
+from cybertron2.engine.data import TECHNIQUES as T
+from cybertron2.engine.data import WATER_WORKS
+from cybertron2.engine.data import keep_nights
+from cybertron2.engine.world import plural
 
 CAP_LINES = 20                                    # B9-2; D2-308
 CAP_WORDS = 800
@@ -31,7 +53,6 @@ def keep_words(nights) -> str:
 
 
 def _keep(good) -> str:
-    from cybertron2.engine.data import KEEP_DAYS, keep_nights
     return keep_words(keep_nights(KEEP_DAYS[good]))
 
 
@@ -69,7 +90,6 @@ class Ctx:
     def line_name(self, hh=None):
         """The household as the engine names it ("the Brooks": world.py), without its article."""
         hh = hh or self.hh
-        from cybertron2.engine.world import plural
         return str((self.world.get("institutions") or {}).get(hh, {}).get("name") or plural(hh)).removeprefix("the ")
 
     def members(self, hh=None):
@@ -85,7 +105,6 @@ class Ctx:
 
     def ration(self, n):
         """D2-292 and D2-330 C6: an adult 1, a youth 0.8, an elder 0.8, a child by the dial (0.7 low), an infant 0.5."""
-        from cybertron2.engine.data import LIFE
         st = self.world["agents"][n].get("stage")
         dial = (self.world.get("children") or {}).get("dial", "low")
         return {"infant": float(LIFE["infant"]["eats"]), "child": float(LIFE["dial"][dial]["child_eats"]), "youth": 0.8,
@@ -115,7 +134,6 @@ def BS2(c):
 
 
 def BS3(c):
-    from cybertron2.engine.data import ITEMS
     raw = ITEMS["fish"]["raw"] / ITEMS["fish"]["food"]
     share = "half" if 0.4 <= raw < 0.67 else ("two thirds" if raw >= 0.67 else "a third")
     return (f"Fresh meat and fish go off in {_keep('fish')}, faster in the hand; dry grain and beans keep {_keep('grain')}. Dried, "
@@ -218,7 +236,6 @@ def PE3(c):
 
 
 def _store_food(c):
-    from cybertron2.engine.data import ITEMS
     b = c.world["buildings"].get(c.house() or "") or {}
     return sum(float(q) * float((ITEMS.get(i) or {}).get("food", 0.0)) for i, q in (b.get("stock") or {}).items())
 
@@ -235,7 +252,6 @@ def HH1(c):
 def HH2(c):
     """Next year's seed (u9 §5.4): the plots of the fields the household holds (a field's size in plots, farm.plots_of) at `plot_seed`;
     the book's keep rule that holds goods back and its `first` rule (book.py, D2-339)."""
-    from cybertron2.engine.data import PHYSICS
     fields = _held(c, c.hh, "field")
     if not fields:
         return None
@@ -254,7 +270,6 @@ def HH4(c):
     """Stores and vermin (u9 §5.4, U5 built: stores.py): grain loose on a floor or in sacks draws the mice more than bins or a granary
     floor (SPACES and CONTAINERS vermin), a cat or an owl keeps them down (kinds.STORE_STOPS); what the house's own store holds
     (stores._cap)."""
-    from cybertron2.engine import stores as SR
     from cybertron2.wild.kinds import STORE_STOPS
     sp, ct = SR.SPACES, SR.CONTAINERS
     mice = lambda r: r["vermin"]["mice"] if isinstance(r["vermin"], dict) else float(r["vermin"])   # noqa: E731
@@ -344,7 +359,6 @@ def FI1(c):
 
 
 def FI2(c):
-    from cybertron2.engine.data import WATER_WORKS
     if not _runs_here(c, "eel"):
         return None
     return (f"One wicker trap takes a few eels on a run night and holds no more than about {WATER_WORKS['trap']['hold']:g} kilos. A house "
@@ -352,7 +366,6 @@ def FI2(c):
 
 
 def _rack_kg():
-    from cybertron2.engine import process as PROC
     return PROC.PROCESSES["hearth rack"]["load"]
 
 
@@ -362,7 +375,6 @@ def FI3(c):
 
 
 def FI4(c):
-    from cybertron2.engine.data import WATER_WORKS
     w = WATER_WORKS["trap"]["wreck"]
     half = "about half" if 0.4 <= float(w["spate"]) <= 0.6 else f"about {round(float(w['spate']) * 10)} in 10"
     from cybertron2.wild.kinds import RUNS
@@ -459,7 +471,6 @@ def FI9(c):
 
 
 def FI10(c):
-    from cybertron2.engine.data import WATER_WORKS
     cost = WATER_WORKS["weir"]["cost"]                                   # D2-302: upkeep a quarter of a wattle section's build a year
     t = ((cost.get("first") or {}).get("timber") or {}).get("materials", {}).get("timber")
     w = ((cost.get("first") or {}).get("wattle") or {}).get("materials", {}).get("withies")
@@ -470,7 +481,6 @@ def FI10(c):
 
 
 def FI11(c):
-    from cybertron2.engine import gear as GE
     life = GE.LIVES.get("gill net", {}).get("wet") or 16
     return ("A net of a kilo of cord, set overnight in open water, takes fish the traps miss. Mend it before it rots: it lasts about "
             f"{int(life) if isinstance(life, (int, float)) else 16} nights in the water.")
@@ -494,7 +504,6 @@ def FI15(c):
 
 
 def FI16(c):
-    from cybertron2.engine.data import FITTINGS
     return (f"A hearth's rack dries {_rack_kg():g} kilos at a time over a night; a set of smoke racks takes about "
             f"{FITTINGS['smoke racks']['holds_kg']:g} kilos for a night's keeping smoke; a kilo of salt keeps four of fish.")
 
@@ -508,7 +517,6 @@ def _smokehouse_kept(c):
 
 
 def FI17(c, bid=None):
-    from cybertron2.engine.data import FITTINGS
     bid = bid or _smokehouse_kept(c)
     if not bid:
         return None
@@ -546,7 +554,6 @@ def SA1(c):
 
 
 def SA2(c):
-    from cybertron2.engine.data import FITTINGS, TECHNIQUES
     t = TECHNIQUES["boil salt"]
     fw = (t.get("inputs") or {}).get("firewood")
     salt = (t.get("gives") or {}).get("salt")
@@ -580,7 +587,6 @@ def SA5(c):
 def SA6(c):
     """Carrying salt (u9 §5.5.6): the carry on foot and with a pack basket (PHYSICS carry, ITEMS pack); a village within 2 days that
     makes no salt, and what it has (its households' livelihoods' gives)."""
-    from cybertron2.engine.data import ITEMS, PHYSICS
     foot = float(PHYSICS["carry"]["foot"])
     for nid, d in _reach(c, 2):
         hhs = _hhs_at(c, nid)
@@ -596,7 +602,6 @@ def SA6(c):
 
 def SA7(c):
     """The saltmarsh pans (u9 §5.5.6): `salt pan`'s season, on a saltmarsh the household holds."""
-    from cybertron2.engine.data import TECHNIQUES
     marsh = next((p["name"] for _, p in _held(c, c.hh, "saltmarsh")), None)
     if not marsh:
         return None
@@ -744,7 +749,6 @@ def _wild_kind(c, kind) -> bool:
 
 def _built_bone() -> bool:
     """Whether anything in the engine gives bone (a technique's gives or yield goods, a wild kind's goods)."""
-    from cybertron2.engine.data import TECHNIQUES
     from cybertron2.wild.kinds import TAKEN
     for t in TECHNIQUES.values():
         gv = t.get("gives")
@@ -754,18 +758,15 @@ def _built_bone() -> bool:
 
 
 def _built_technique(*names) -> bool:
-    from cybertron2.engine.data import TECHNIQUES
     return any(n in TECHNIQUES for n in names)
 
 
 # the farmer (u9 §5.5.2)
 def _sowing(c):
-    from cybertron2.engine import lore as LO
     return LO.sowing_times(_season_days(c))
 
 
 def _sow_bit(c, fam) -> str:
-    from cybertron2.engine import lore as LO
     return LO.sow_line(fam, *_sowing(c)[fam])
 
 
@@ -779,7 +780,6 @@ def FA1(c):
 
 def FA2(c):
     """The sowing lore for rye and beans; rye's winter from CROPS needs_winter."""
-    from cybertron2.engine.data import CROPS
     if not _has_fields(c):
         return None
     rye, beans = _sow_bit(c, "winter grain"), _sow_bit(c, "legumes")
@@ -790,7 +790,6 @@ def FA2(c):
 def FA3(c):
     """`plot_seed` (kg of seed a plot: grain weighs 1 kg a unit) and `select seed` (D2-65: seed chosen from the best of a ripe crop
     ripens sooner)."""
-    from cybertron2.engine.data import PHYSICS, TECHNIQUES
     seed = float(PHYSICS["farming"]["plot_seed"])
     sel = ("; seed chosen from the best ears of a ripe crop ripens sooner" if "select seed" in TECHNIQUES
            and float(PHYSICS.get("seed_selection", 1.0)) < 1.0 else "")
@@ -799,7 +798,6 @@ def FA3(c):
 
 def FA4(c):
     """CROPS needs_winter and hardy; the farming frost loss a cold night (frost_loss) and seed lost lying in cold ground (lie_loss)."""
-    from cybertron2.engine.data import CROPS, PHYSICS
     f = PHYSICS["farming"]
     tender = [CROPS[k]["names"][0] for k in ("grain", "legumes") if not CROPS[k]["hardy"]]
     rye = CROPS["winter grain"]
@@ -811,7 +809,6 @@ def FA4(c):
 
 def FA5(c):
     """The farming window (days ripe before it rots), the rot a night past it, and the green good a crop reaped unripe gives."""
-    from cybertron2.engine.data import CROPS, PHYSICS
     f = PHYSICS["farming"]
     return (f"Ripe corn will not wait: left standing more than {int(f['window'])} days it sheds and rots, {_share_words(f['rot'])} "
             f"each night, and ears reaped too soon give only {CROPS['grain']['green']}, fit for fodder.")
@@ -819,7 +816,6 @@ def FA5(c):
 
 def FA6(c):
     """The tool grades of `reap` and `fell`, and `plough`'s plots a unit against `hoe`'s with a crude tool."""
-    from cybertron2.engine.data import TECHNIQUES as T
     reap = T["reap"]["tools"]["copper"] / T["reap"]["tools"]["crude"]
     fell = T["fell"]["tools"]["copper"] / T["fell"]["tools"]["crude"]
     plough = T["plough"]["yield"]["plots"] / (T["hoe"]["yield"]["plots"] * T["hoe"]["tools"]["crude"])
@@ -830,7 +826,6 @@ def FA6(c):
 
 def FA7(c):
     """The ox pair's keeper (u9 §5.6): a plot's units at the plough against the hoe; the beasts' winter fodder (stalls: FITTINGS)."""
-    from cybertron2.engine.data import FITTINGS, TECHNIQUES as T
     refs = _kept_refs(c, "ox pair")
     if not refs:
         return None
@@ -843,7 +838,6 @@ def FA7(c):
 
 def FA8(c):
     """CROPS takes and restores: the crops that tire the ground and the one that gives it back; fallow and manure (PHYSICS farming)."""
-    from cybertron2.engine.data import CROPS
     tire = [CROPS[k]["names"][0] for k in ("grain", "winter grain") if float(CROPS[k]["takes"]) > 0]
     give = [CROPS[k]["names"][0] for k in ("legumes",) if float(CROPS[k]["takes"]) <= 0 and float(CROPS[k]["restores"][0]) > 0]
     if not tire or not give:
@@ -854,8 +848,6 @@ def FA8(c):
 
 def FA9(c):
     """The fields' keeper (u9 §5.6): each field the household holds, its crop standing or its last, its soil (farm.soil_word)."""
-    from cybertron2.engine import farm as FM
-    from cybertron2.engine.data import CROP_OF, CROPS
     refs = _kept_refs(c, "fields")
     if not refs:
         return None
@@ -896,7 +888,6 @@ def _mills_within(c, most):
 def FA10(c):
     """The food rows: flour against boiled grain, bread against flour (ITEMS food; `bread` gives as much as it takes); a mill within a
     day."""
-    from cybertron2.engine.data import ITEMS
     mills = _mills_within(c, 1)
     if not mills:
         return None
@@ -924,7 +915,6 @@ def FA11(c):
 # the herder (u9 §5.5.3)
 def HE1(c):
     """`hay`'s season; cattle hungry `starve_nights` nights running begin to die (farm._herds)."""
-    from cybertron2.engine.data import PHYSICS, TECHNIQUES
     by = TECHNIQUES["hay"]["by_season"]
     return (f"Hay is cut {_by_season_words(by)}; beasts on bare winter grass without it begin to die after about "
             f"{int(PHYSICS['cattle']['starve_nights'])} hungry nights.")
@@ -958,7 +948,6 @@ def HE3(c):
 
 def HE4(c):
     """Grazing by cover (PHYSICS cattle grazing); the murrain's spread on shared grass and from the deer (kinds.DISEASES)."""
-    from cybertron2.engine.data import PHYSICS
     from cybertron2.wild.kinds import DISEASES
     g = PHYSICS["cattle"]["grazing"]
     best = [k for k in ("pasture", "meadow") if float(g.get(k, 0)) >= 1.0]
@@ -974,7 +963,6 @@ def _cellar(c):
 
 def HE5(c):
     """`milk` keeps the day (ITEMS spoil 1.0); `cheese`'s inputs and gives at a cellar; cheese's keeping in words."""
-    from cybertron2.engine.data import TECHNIQUES
     if not _cellar(c):
         return None
     t = TECHNIQUES["cheese"]
@@ -985,7 +973,6 @@ def HE5(c):
 
 def HE6(c):
     """`plough` wants two oxen; breeding wants a bull with the cows (farm._herds)."""
-    from cybertron2.engine.data import TECHNIQUES
     hs = [h for _, h in _herds_of(c, c.hh)]
     if not any(int(h.get("oxen", 0)) > 0 or int(h.get("bulls", 0)) > 0 for h in hs):
         return None
@@ -1014,8 +1001,6 @@ def HE7(c):
 def HE8(c):
     """Fodder a head a night (farm._herds: a beast's need is 1, a bundle of hay is 1 fodder: ITEMS hay); stalls' saving; the herd's
     head and winter's nights."""
-    from cybertron2.engine import farm as FM
-    from cybertron2.engine.data import FITTINGS, ITEMS
     hs = [h for _, h in _herds_of(c, c.hh)]
     n = sum(FM.head(h) if "count" not in h else int(h["count"]) for h in hs) if hs else 0
     if not n:
@@ -1030,7 +1015,6 @@ def HE8(c):
 # the hunter and trapper (u9 §5.5.4)
 def HU1(c):
     """`snare`'s covers; a catch left a night untended breaks free or is scavenged (wild.SNARE_NIGHT)."""
-    from cybertron2.engine.data import TECHNIQUES
     from cybertron2.wild.layer import SNARE_NIGHT
     cov = [x for x in TECHNIQUES["snare"]["at"]["covers"]]
     wood = "forest" not in cov
@@ -1042,7 +1026,6 @@ def HU1(c):
 
 def HU2(c):
     """Wariness where hunted (kinds.WARY); the carry on foot (PHYSICS carry)."""
-    from cybertron2.engine.data import PHYSICS
     return (f"Game near home grows wary when it is hunted hard; fresh ground a day or two out gives far more, but one carries home only "
             f"about {float(PHYSICS['carry']['foot']):g} kilos.")
 
@@ -1082,7 +1065,6 @@ def HU4(c):
 
 def HU5(c):
     """`stalk` (slow: its units; wood and heath: its covers; a weapon), `drive` (a crew; dangerous), `hunt the wild` (what comes)."""
-    from cybertron2.engine.data import TECHNIQUES as T
     if not T["hunting drive"].get("crew") or T["stalk"]["units"] <= T["hunt the wild"]["units"]:
         return None
     return ("Stalking is slow work in wood and heath, downwind and close; a drive wants beaters and spears and is dangerous; one "
@@ -1101,7 +1083,6 @@ def HU6(c):
 
 def HU7(c):
     """`snares`' cord a snare (gear.RECIPES), a set snare's loss a night (gear.LIVES snare torn), wariness on a run snared hard."""
-    from cybertron2.engine import gear as GE
     cord = float(GE.RECIPES["snares"]["inputs"]["cord"])
     torn = float(GE.LIVES["snare"]["torn"])
     return (f"Snares are twisted from a little cord, about {round(1 / cord)} to a kilo; a set snare is lost or torn about one night in "
@@ -1119,7 +1100,6 @@ def HU8(c):
 # the smith and miner (u9 §5.5.7)
 def SM1(c):
     """`charcoal`'s timber a sack; `smelt`'s fuel (a sack of charcoal or so many loads of timber)."""
-    from cybertron2.engine.data import TECHNIQUES as T
     t = float(T["charcoal"]["inputs"]["timber"])
     fuel = T["smelt"]["inputs"]["fuel"]
     return (f"{_num(t).capitalize()} loads of timber burnt slow in the wood make one sack of charcoal; at the anvil a sack of it smelts "
@@ -1129,7 +1109,6 @@ def SM1(c):
 def SM2(c):
     """Tool grades (`hoe`, `reap`, `fell`), tool lives (ITEMS life), and what wants copper (`wooden plough`'s inputs, the brine pan's
     materials, `copper hook`)."""
-    from cybertron2.engine.data import FITTINGS, ITEMS, TECHNIQUES as T
     most = T["reap"]["tools"]["copper"] / T["reap"]["tools"]["crude"]
     fell = T["fell"]["tools"]["copper"] / T["fell"]["tools"]["crude"]
     life = float(ITEMS["copper tool"]["life"]) / float(ITEMS["crude tool"]["life"])
@@ -1147,7 +1126,6 @@ def SM2(c):
 
 def SM3(c):
     """The skilled class (learning.cls) and practice alone against teaching (learning.ALONE, D2-326)."""
-    from cybertron2.engine import learning as LR
     if LR.cls("smelt", ()) != "skilled":                                       # smelting is of no pack
         return None
     k = {2: "twice", 3: "three times"}.get(int(round(LR.ALONE)), f"{LR.ALONE:g} times")
@@ -1156,7 +1134,6 @@ def SM3(c):
 
 def SM4(c):
     """The forge's keeper (u9 §5.6): its anvil and bellows on a hearth (FITTINGS anvil needs hearth), its charcoal now."""
-    from cybertron2.engine.data import FITTINGS
     bid = next(iter(_kept_refs(c, "forge")), None)
     if not bid:
         return None
@@ -1178,7 +1155,6 @@ def _rock_within(c, most, res):
 
 def SM5(c):
     """`mine` at rock with a seam; `smelt`'s ore and charcoal for one copper (ITEMS weights: kilos)."""
-    from cybertron2.engine.data import ITEMS, TECHNIQUES as T
     got = _rock_within(c, 2, "seam")
     if not got:
         return None
@@ -1193,7 +1169,6 @@ def SM5(c):
 def SM6(c):
     """The households in reach whose holdings want copper work: a brine pan (its materials and mending), a plough (its inputs), a water
     wheel (its materials), and the fishers' hooks."""
-    from cybertron2.engine.data import FITTINGS
     near = [c.node] + [n for n, _ in _reach(c, 1)]
     bits = []
     for hh in c.rep["households"]:
@@ -1222,7 +1197,6 @@ def SM6(c):
 # the miller and baker (u9 §5.5.8)
 def MI1(c):
     """The food rows (flour against boiled grain, bread); flour's, grain's and bread's keeping in words."""
-    from cybertron2.engine.data import ITEMS
     up = ITEMS["flour"]["food"] / ITEMS["grain"]["food"]
     more = "about half as far again" if 1.35 <= up <= 1.65 else f"{up:.1f} times as far"
     return (f"Grain ground to flour feeds {more} as boiled grain, and bread further still; flour keeps {_keep('flour')}, grain "
@@ -1231,8 +1205,6 @@ def MI1(c):
 
 def _harvest_seasons(c) -> list:
     """The seasons the field grain ripens in when sown at its best time (farm.season_run on lore.sowing_times)."""
-    from cybertron2.engine import farm as FM
-    from cybertron2.engine.data import PHYSICS
     sd = _season_days(c)
 
     def season_of(d):
@@ -1264,7 +1236,6 @@ def _mill_kept(c):
 def MI3(c):
     """The mill's keeper (u9 §5.6): its batch (`water mill` or `mill`'s grain), the wheel's wear by the year (FITTINGS water wheel
     years), the stones' wear by grain ground (millstones life), their state now (the building's `worn`, wear.py)."""
-    from cybertron2.engine.data import FITTINGS, TECHNIQUES as T
     bid = _mill_kept(c)
     if not bid:
         return None
@@ -1285,7 +1256,6 @@ def MI3(c):
 
 def MI4(c):
     """The water wheel's gap (WATER_WORKS mill: shut, full and half a run going up held; open, `open_rate`), on a river a run passes."""
-    from cybertron2.engine.data import WATER_WORKS
     bid = _mill_kept(c)
     if not bid or not (c.world["buildings"][bid].get("fittings") or {}).get("water wheel") or not c.water() or not _up_run_here(c):
         return None
@@ -1296,7 +1266,6 @@ def MI4(c):
 
 def MI5(c):
     """The oven's keeper (u9 §5.6): `oven bread`'s batch and fuel, the oven's wear (FITTINGS oven life) and its relining's stone."""
-    from cybertron2.engine.data import FITTINGS, TECHNIQUES as T
     bid = next(iter(_kept_refs(c, "oven")), None)
     if not bid:
         return None
@@ -1311,7 +1280,6 @@ def MI5(c):
 # the builder: wright and mason (u9 §5.5.9)
 def BU1(c):
     """Building wear by structure (PHYSICS wear minor) and weather (frost, wind, snow); repair's materials (buildings.repair_need)."""
-    from cybertron2.engine.data import PHYSICS
     m = PHYSICS["wear"]["minor"]
     if not (m["wattle"] > m["timber"] > m["stone"]):
         return None
@@ -1321,7 +1289,6 @@ def BU1(c):
 
 def BU2(c):
     """`fell` (timber a unit, with a tool) against `firewood` (dead wood by hand); `crude tool`'s inputs."""
-    from cybertron2.engine.data import TECHNIQUES as T
     if not T["crude tool"]["inputs"].get("stone"):
         return None
     return ("Felling with a tool gives far more than gathering dead wood by hand; a crude tool wants only a little wood and stone.")
@@ -1329,8 +1296,6 @@ def BU2(c):
 
 def BU3(c):
     """U5's stores (stores.SPACES, stores._cap): what the household's house holds in its stores; a full store takes no more."""
-    from cybertron2.engine import stores as SR
-    from cybertron2.engine.data import STORES
     hid = c.house()
     if not hid:
         return None
@@ -1352,7 +1317,6 @@ def BU3(c):
 def BU4(c):
     """D2-324: building work is units times skill (verbs._build_act); an expert's skill against a beginner's (livelihoods.skill_for's
     bands on the class range of a timber room)."""
-    from cybertron2.engine import learning as LR
     lo, hi = LR.curve_range("medium room", ())                              # building is of no pack
     expert, beginner = lo + 0.775 * (hi - lo), lo + 0.125 * (hi - lo)
     r = expert / beginner
@@ -1364,7 +1328,6 @@ def BU4(c):
 
 def BU5(c):
     """[built: seasoning] (W-76): timber does not season in the engine yet, so the line waits."""
-    from cybertron2.engine.data import ITEMS
     if "seasoned timber" not in ITEMS:
         return None
     return "Timber felled in winter and seasoned before it is worked splits less and lasts longer; green timber warps in the frame."
@@ -1373,7 +1336,6 @@ def BU5(c):
 def BU6(c):
     """The wright's work (the carpenter's trade on the water wheel, the plough, the handcart) and who in reach holds or needs which:
     a mill with a wheel, an ox team, a carrier."""
-    from cybertron2.engine.data import FITTINGS, TECHNIQUES as T
     works = []
     if FITTINGS["water wheel"].get("trade") == "carpenter":
         works.append(("the mill's wheel", lambda hh, holds: any((c.world["buildings"][b].get("fittings") or {}).get("water wheel")
@@ -1400,7 +1362,6 @@ def BU6(c):
 
 def BU7(c):
     """`quarry` at rock with a quarry stock (needs a tool: no bare hands in its tools)."""
-    from cybertron2.engine.data import TECHNIQUES as T
     got = _rock_within(c, 2, "quarry")
     if not got:
         return None
@@ -1412,7 +1373,6 @@ def BU7(c):
 def BU8(c):
     """The hearth's and the oven's stone (FITTINGS materials); the oven only in a stone house (its structure); stone's wear against
     wattle's (PHYSICS wear minor)."""
-    from cybertron2.engine.data import FITTINGS, PHYSICS
     m = PHYSICS["wear"]["minor"]
     r = float(m["wattle"]) / float(m["stone"])
     frac = "a tenth" if 8 <= r <= 12 else f"1 in {round(r)}"
@@ -1430,7 +1390,6 @@ def WO1(c):
     """Young growth's regrowth (FORESTS kinds regrow, a year's rate: logistic back from a twentieth to most of it) and dead wood's
     coming back only as the trees shed it (FORESTS shed)."""
     import math
-    from cybertron2.engine.data import FORESTS
     pid, p = _home_wood(c)
     if not p:
         return None
@@ -1447,7 +1406,6 @@ def WO1(c):
 def WO2(c):
     """`charcoal`'s timber a sack; the smith's anvil (`smelt`'s fuel); a hearth burns it last, by heat (ITEMS heat, PHYSICS heat
     order)."""
-    from cybertron2.engine.data import ITEMS, TECHNIQUES as T
     t = float(T["charcoal"]["inputs"]["timber"])
     k = float(ITEMS["charcoal"]["heat"]) / float(ITEMS["firewood"]["heat"])
     return (f"{_num(t).capitalize()} loads of timber burnt slow in the wood make a sack of charcoal; the smith wants it at the anvil, "
@@ -1456,7 +1414,6 @@ def WO2(c):
 
 def WO3(c):
     """[built: the burn as a process] (U4 or W-76): charcoal is made in one act, not watched over nights, so the line waits."""
-    from cybertron2.engine import process as PROC
     if "charcoal" not in PROC.PROCESSES:
         return None
     return "A burn takes nights of watching; left, it flares to ash."
@@ -1464,7 +1421,6 @@ def WO3(c):
 
 def WO4(c):
     """[built: coppice] (W-76): no coppice cycle in the woods yet, so the line waits."""
-    from cybertron2.engine.data import FORESTS
     if "coppice" not in FORESTS["kinds"]:
         return None
     return "A coppice cut over in its turn gives poles and withies again; the standards left to grow give timber for building."
@@ -1472,7 +1428,6 @@ def WO4(c):
 
 def WO5(c):
     """A fuel-hungry household within 2 days: a salt house (`boil salt` burns firewood) or a forge (`smelt` burns charcoal)."""
-    from cybertron2.engine.data import TECHNIQUES as T
     near = dict([(c.node, 0)] + _reach(c, 2))
     for hh in c.rep["households"]:
         if hh == c.hh or _hh_node(c, hh) not in near:
@@ -1493,7 +1448,6 @@ def WO5(c):
 # the basket maker (u9 §5.5.11)
 def BA1(c):
     """`cut withies`' season and willow's summer harm (wild/willow.py WILLOW summer_harm)."""
-    from cybertron2.engine.data import TECHNIQUES as T
     from cybertron2.wild.willow import WILLOW
     by = T["cut withies"]["by_season"]
     harm = ", and summer cutting harms the stools" if float(WILLOW.get("summer_harm", 0)) > 0 else ""
@@ -1502,7 +1456,6 @@ def BA1(c):
 
 def BA2(c):
     """[built: hurdles' uses]: hurdles are made (gear.RECIPES) but nothing folds beasts or fences with them yet, so the line waits."""
-    from cybertron2.engine.data import TECHNIQUES as T
     if not any("hurdle" in str(t.get("inputs") or {}) or "hurdle" in str((t.get("yield") or {}).get("fence", "")) for t in T.values()):
         return None
     return "Hurdles of withies fold beasts and fence a garden, and are lighter to move than posts and rails."
@@ -1510,8 +1463,6 @@ def BA2(c):
 
 def BA3(c):
     """The creel's and the pack basket's carry (gear ITEMS creel carry; ITEMS pack carry) over the carry on foot."""
-    from cybertron2.engine import gear as GE
-    from cybertron2.engine.data import ITEMS, PHYSICS
     foot = float(PHYSICS["carry"]["foot"])
     return (f"A creel carries the catch on the back, {float(GE.ITEMS['creel']['carry']):g} kilos more than the hands; a pack basket "
             f"carries about {foot + float(ITEMS['pack']['carry']):g} kilos where hands carry {foot:g}.")
@@ -1519,7 +1470,6 @@ def BA3(c):
 
 def BA4(c):
     """[built: the withy bed] (U7): a planted bed is stage 5's (wild/willow.py), so the line waits."""
-    from cybertron2.engine.data import FITTINGS, MONUMENTS, TECHNIQUES
     if not any("withy bed" in t for t in (MONUMENTS, FITTINGS, TECHNIQUES)):
         return None
     return "A withy bed takes three years to bear and then gives for thirty, if beasts are kept off it."
@@ -1535,7 +1485,6 @@ def BA5(c):
 # cord and nets (u9 §5.5.12)
 def CO1(c):
     """`twist cord`'s rate a unit and season; a summer day's units (PHYSICS units)."""
-    from cybertron2.engine.data import PHYSICS, TECHNIQUES as T
     t = T["twist cord"]
     days = 1.0 / (float(t["yield"]["base"]) * float(PHYSICS["units"]["summer"]))
     return (f"Nettle and bast twisted into cord give {_by_season_words(t['by_season'])}; it is slow work, a kilo in about "
@@ -1544,7 +1493,6 @@ def CO1(c):
 
 def CO2(c):
     """Flax as a strip crop (CROPS flax strip, takes against grain's), pulled by the root (`pull flax`)."""
-    from cybertron2.engine.data import CROPS
     fx = CROPS.get("flax")
     if not fx or not _has_fields(c):
         return None
@@ -1555,7 +1503,6 @@ def CO2(c):
 
 def CO3(c):
     """[built: pollution from retting] (U10): retting fouls no water in the engine yet, so the line waits."""
-    from cybertron2.engine import process as PROC
     if not any(k in (PROC.PROCESSES.get("retting") or {}) for k in ("fouls", "pollution", "foul")):
         return None
     return "Retted in the river, flax fouls the water for the fishers below; retted on the grass or in a pit, it fouls nothing."
@@ -1564,8 +1511,6 @@ def CO3(c):
 def CO4(c):
     """Retting's nights in water and on the grass (process.PROCESSES retting), `dress and spin` under a roof, its retted flax a kilo of
     cord."""
-    from cybertron2.engine import process as PROC
-    from cybertron2.engine.data import TECHNIQUES as T
     r = PROC.PROCESSES.get("retting")
     if not r:
         return None
@@ -1578,7 +1523,6 @@ def CO4(c):
 
 def CO5(c):
     """`gill nets`' cord (gear.RECIPES) and the net's rot in the water (gear.LIVES gill net: world years wet, a year of 32 nights)."""
-    from cybertron2.engine import gear as GE
     cord = float(GE.RECIPES["gill nets"]["inputs"]["cord"])
     wet = (GE.LIVES["gill net"].get("rot") or (None, None))[0]
     if not wet:
@@ -1612,7 +1556,6 @@ def TR1(c):
 
 def TR2(c):
     """The pack ox's carry and its grazing (HERDS pack_ox), the carry on foot, the handcart's carry on a track (ITEMS handcart)."""
-    from cybertron2.engine.data import HERDS, ITEMS, PHYSICS
     foot = float(PHYSICS["carry"]["foot"])
     ox = float(HERDS["pack_ox"]["carry"])
     cart = foot + float(ITEMS["handcart"]["carry"])
@@ -1687,7 +1630,6 @@ _BUSY = {"farmer": "reaping", "herder": "haymaking", "fisher": "the eel run", "m
 def _busy_season(c, lv, hh):
     """The season a livelihood wants hands (engine reads): the harvest (farm), hay's best season (`hay` by_season), the eel run
     (RUNS eel), the milling after the harvest."""
-    from cybertron2.engine.data import TECHNIQUES as T
     holds, _ = c.holdings(hh)
     if lv == "farmer" and not holds.get("fields") or lv == "miller" and not holds.get("mill") or lv == "herder" and not holds.get("herd"):
         return None
@@ -1727,8 +1669,6 @@ def CT3(c):
 
 def CT4(c):
     """[built: spinning, baskets]: `dress and spin` and the basket (gear.RECIPES); winter's fewer units (PHYSICS units)."""
-    from cybertron2.engine import gear as GE
-    from cybertron2.engine.data import PHYSICS
     u = PHYSICS["units"]
     if not _built_technique("dress and spin") or "basket" not in GE.RECIPES or not u["winter"] < u["summer"]:
         return None
@@ -1845,7 +1785,6 @@ def HL(c):
     if not holds:
         return None
     names, facts = [], []
-    from cybertron2.engine.data import FITTINGS
     for kind in ("weir", "salt house", "smokehouse", "mill", "oven", "forge"):
         for bid in holds.get(kind) or []:
             b = c.world["buildings"][bid]
@@ -1883,7 +1822,6 @@ def HL(c):
         names.append(f"the ox team and plough, which {keepers.get(ref)} keeps")
         facts.append("they break the ground far faster than a hoe")
     for ref in holds.get("herd") or []:
-        from cybertron2.engine import farm as FM
         h = (c.world.get("herds") or {})[ref.split(":", 1)[1]]
         p = next((n["parcels"][h["parcel"]] for n in c.world["nodes"].values() if h.get("parcel") in (n.get("parcels") or {})), {})
         names.append(f"{FM.head(h)} beasts on {p.get('name', 'the common')}, which {keepers.get(ref)} herds")

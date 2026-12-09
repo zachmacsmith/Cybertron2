@@ -11,6 +11,7 @@ import os
 import sys
 
 import yaml
+from cybertron2.landgen import gate_check as GC
 
 HERE = os.path.join(os.path.dirname(__file__), "nutrition")
 GONE_HOUSEHOLD = "Shepherd"
@@ -49,7 +50,6 @@ def shrink(w: dict, name: str, days: int) -> dict:
 
 def main():
     days = int(sys.argv[sys.argv.index("--days") + 1]) if "--days" in sys.argv else 40
-    from cybertron2.landgen import gate_check as GC
     for src, name, d in (("eelmouth", "eelmouth_small", days),):
         with open(os.path.join(HERE, f"{src}.yaml")) as f:
             w = yaml.safe_load(f)

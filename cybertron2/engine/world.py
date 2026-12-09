@@ -40,6 +40,12 @@ import random
 import yaml
 
 from cybertron2.engine.data import FITTING_ALIAS, ITEMS, PHYSICS, RESOURCES, SEASONS, TOOLS, WEAPONS
+from cybertron2.engine import gear as GE
+from cybertron2.engine import labour as LA
+from cybertron2.engine import packs as PK
+from cybertron2.engine import tags as TG
+from cybertron2.engine import waters as WA
+from cybertron2.engine.schema import WORLD_SCHEMA
 
 STAGES = {0: "fed", -1: "hungry", -2: "starving"}
 CONDITION = {2: "sound", 1: "damaged", 0: "ruined"}
@@ -140,7 +146,6 @@ def load_spec(path) -> dict:
 class World:
     def __init__(self, spec: dict):
         self.spec = renamed(spec)
-        from cybertron2.engine import packs as PK
         PK.of(self)                                                             # a world's packs_off is checked when it is built
         self.seed = int(spec.get("seed", 1))
         self.days = int(spec["days"])
@@ -156,7 +161,6 @@ class World:
         s = self.s = {"day": 0, "seq": 0, "nodes": {}, "roads": {}, "parcels": {}, "buildings": {}, "herds": {}, "containers": {},
                       "people": {}, "institutions": {}, "claims": {}, "offers": {}, "agreements": {}, "know": {}, "mind": {},
                       "events": [], "acts": [], "log": [], "left": []}
-        from cybertron2.engine.schema import WORLD_SCHEMA
         s["world_schema"] = WORLD_SCHEMA                                   # the shape of this record (spec/core/world_schema.md, D4-100)
         for _, step in seed_steps():                                       # the world's seeding, step by step (build plan 1.3)
             step(self, spec)
@@ -259,7 +263,6 @@ class World:
     @property
     def packs(self) -> tuple:
         """The world's switched-on packs (D4-103), read from its file each time: the world's own, never a module's (build plan 1.1)."""
-        from cybertron2.engine import packs as PK
         return PK.of(self)
 
     @property
@@ -534,7 +537,7 @@ class World:
             base = max(1, base - 2)
         if a.get("arrived") == self.d and a.get("arrived_by") == "midday":     # in at midday from a night on the road (D4-67)
             base = max(1, base // 2)
-        from cybertron2.engine import life as LF, labour as LA
+        from cybertron2.engine import life as LF
         base = base - LA.tired_units(self, name) if LA.tired_units(self, name) else base    # tired from yesterday (D4-103 phase 2)
         return max(1, base - LF.unit_penalty(self, name))                     # late in a pregnancy, a unit fewer (D2-141)
 
@@ -558,7 +561,6 @@ def p_transfer(w, src, dst, item, qty):
     b_src, b_dst = g[item], w.goods(dst).get(item, 0.0)
     g[item] = round(g[item] - qty, 6)
     _add(w.goods(dst), item, qty)
-    from cybertron2.engine import gear as GE                              # gear's pieces go with it (u3 §3.1)
     if GE.pieced(item):
         GE.on_transfer(w, w.s["containers"][src], w.s["containers"][dst], item, b_src, b_dst, qty)
     wear = w.s["containers"][src]["wear"]
@@ -570,7 +572,6 @@ def p_transfer(w, src, dst, item, qty):
 def p_create(w, dst, item, qty, why=""):
     before = w.goods(dst).get(item, 0.0)
     _add(w.goods(dst), item, qty)
-    from cybertron2.engine import gear as GE                              # new gear at full life (u3 §3.1)
     if GE.pieced(item):
         GE.on_create(w, w.s["containers"][dst], item, before, w.goods(dst)[item])
     return qty
@@ -581,7 +582,6 @@ def p_destroy(w, src, item, qty, why=""):
     q = min(qty, g.get(item, 0.0))
     before = g.get(item, 0.0)
     g[item] = round(g.get(item, 0.0) - q, 6)
-    from cybertron2.engine import gear as GE                              # the most worn pieces go first (u3 §3.1)
     if GE.pieced(item):
         GE.on_destroy(w, w.s["containers"][src], item, before, g[item])
     return q
@@ -607,7 +607,6 @@ def p_wear(w, container, item, uses):
     """Wear on a tool or weapon (D2-46): a use's wear in standard uses; at its life the tool breaks and one is gone. Pieced gear wears
     its piece in use, which at 0 uses is broken and kept, wanting mending (u3 §3.2); the older tools' lives are converted (D2-310)."""
     c = w.s["containers"][container]
-    from cybertron2.engine import gear as GE
     if GE.pieced(item):
         return GE.wear(w, c, item, uses)
     c["wear"][item] = round(c["wear"].get(item, 0.0) + uses, 4)
@@ -649,7 +648,6 @@ def p_new_herd(w, like, parcel):
     w.s["herds"][hid] = {**{x: v for x, v in h.items() if x not in ("cows", "oxen", "bulls", "young", "in_milk", "count", "births")},
                          "parcel": parcel, "home": parcel, "name": f"{h.get('base_name') or h['name']} on {pname}", "cows": 0, "oxen": 0, "bulls": 0, "young": 0,
                          "in_milk": 0.0, "count": 0, "births": 0.0, "milked": {"day": -1, "n": 0}, "hungry": 0, "watched": -1}
-    from cybertron2.engine import tags as TG
     TG.new_herd(w, hid)
     return hid
 
@@ -673,7 +671,6 @@ def p_split_herd(w, like, take):
     h["in_milk"] = round(float(h.get("in_milk", 0.0)) - milk, 4)
     h["count"] = sum(int(h.get(r, 0)) for r in ("cows", "oxen", "bulls", "young"))
     w.s["herds"][hid]["count"] = n
-    from cybertron2.engine import tags as TG
     TG.new_herd(w, hid)
     return hid
 
@@ -939,7 +936,6 @@ def p_new_thing(w, node, parcel, kind, **fields):
     w.s["seq"] += 1
     cid = f"{kind}:{w.s['seq']}"
     w.s["containers"][cid] = {"kind": kind, "node": node, "parcel": parcel, "goods": {}, "wear": {}, "day": w.d, **fields}
-    from cybertron2.engine import tags as TG
     TG.new_thing(w, cid)
     return cid
 
@@ -1059,7 +1055,6 @@ PRIMITIVES.update({                                                            #
 def seed_places(w, spec) -> None:
     """Places, their parcels and what lies on them; parcels adjoin both ways."""
     s = w.s
-    from cybertron2.engine import packs as PK
     from cybertron2.engine import packages as PKG
     stocked = PKG.calls("stocked")                                     # a package's switches on what is stocked (`stocked`)
     farming = PK.on({"pack": "farming"}, PK.of(w))                   # farming switched off: no field works or crop (W-69)
@@ -1160,7 +1155,6 @@ def seed_herds(w, spec) -> None:
                            "kind": h.get("kind", "cattle"), **roles, "count": sum(roles.values()),
                            "in_milk": float(min(roles["cows"], int(h.get("in_milk", 0)))), "milked": {"day": -1, "n": 0},
                            "births": 0.0, "hungry": 0, "watched": -1}
-    from cybertron2.engine import tags as TG
     TG.herds_at_start(w)                                                 # H1, H2, ... (D4-68)
 
 
@@ -1290,7 +1284,6 @@ def seed_book(w, spec) -> None:
 
 def seed_waters(w, spec) -> None:
     """One fish stock a water body."""
-    from cybertron2.engine import waters as WA
     WA.seed(w, spec)                                                    # one fish stock a water body (D2-229)
 
 

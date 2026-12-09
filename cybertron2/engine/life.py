@@ -16,6 +16,14 @@ import math
 
 from cybertron2.engine import minds as MD
 from cybertron2.engine.data import LIFE
+from cybertron2.engine import farm as FM
+from cybertron2.engine import knowledge as KN
+from cybertron2.engine import stores as SR
+from cybertron2.engine import verbs as V
+from cybertron2.engine.data import ITEMS
+from cybertron2.engine.data import TECHNIQUES
+from cybertron2.engine.here import Here
+from cybertron2.engine.here import Mind
 
 STAGES = [s for s, _ in LIFE["shares"]] + ["elder"]
 MINOR = ("infant", "child")
@@ -189,8 +197,6 @@ def come_of_age(w, name) -> None:
     lines = list(dict.fromkeys((m.get("childhood") or [])))[-6:]
     if lines:
         m.setdefault("lasting", []).extend(f"From when you were small: {x}" for x in lines)
-    from cybertron2.engine import knowledge as KN
-    from cybertron2.engine.data import TECHNIQUES
     k = w.s["know"].setdefault(name, {})
     for other in w.members(hh) if hh else []:
         for tech, r in (w.s["know"].get(other) or {}).items():
@@ -208,7 +214,6 @@ def care_gifts(w, today) -> dict:
     sentence passed on is kept as one of the child's lines while it has room (D2-340), the most food's first (a tie by a keyed draw);
     each line adds a place, up to the world's limit. Returns {fed: {child: meals}, passed: [{child, by, text, kept, why}]}."""
     from cybertron2.engine import memory as MEM
-    from cybertron2.engine.data import ITEMS
     out = {"fed": {}, "passed": []}
     gifts = today.get("care_gift") or {}
     for child in sorted(gifts):
@@ -262,8 +267,6 @@ def settle(w, today) -> list:
 def children_work(w) -> dict:
     """Each child does its household's standing order (D2-148), up to the dial's units: at the high setting half a unit, so every
     other day. Returns {child: result line}."""
-    from cybertron2.engine import verbs as V
-    from cybertron2.engine.here import Here, Mind
     out = {}
     share = float(dial(w)["child_works"])
     for name in w.living():
@@ -276,7 +279,6 @@ def children_work(w) -> dict:
             continue
         if share < 1 and w.rng("child-work", w.d, name).random() >= share:
             continue
-        from cybertron2.engine.data import TECHNIQUES
         act = {"do": TECHNIQUES[order["what"]]["verb"], "what": order["what"], "for": "my household"}
         if order.get("at"):
             act["at"] = order["at"]
@@ -505,7 +507,6 @@ def _old_age(w, out, where=None):
     for name in w.living():
         a = w.s["people"][name]
         if a["stage"] == "adult":
-            from cybertron2.engine import stores as SR                          # vermin raise it (u5 §6; G11, a first magnitude)
             p = float(oa["adult"]) * SR.illness(w, name)
         elif a["stage"] == "elder":
             d, L = days_old(w, name), lifespan(w)
@@ -592,7 +593,6 @@ def on_death(w, person) -> None:
                 c["until"] = w.d - 1
                 if tuple(c["thing"])[0] == "parcel":
                     fields.add(tuple(c["thing"])[1])
-    from cybertron2.engine import farm as FM
     for pid in sorted(fields):
         FM.sync(w, pid, carry=True)                                             # the soil and the standing crop go with the plots
 

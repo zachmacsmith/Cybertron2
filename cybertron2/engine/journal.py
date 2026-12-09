@@ -16,6 +16,9 @@ import threading
 import time
 import zlib
 from pathlib import Path
+from cybertron2.engine import data as D
+from cybertron2.engine import signs as SG
+from cybertron2.engine.schema import WORLD_SCHEMA
 
 SCHEMA = 1
 TABLES = {
@@ -70,7 +73,6 @@ def provenance(root=None) -> dict:
 
 def frozen_tables() -> dict:
     """Every engine data table the run reads, as it stood at the start (journal.md, Inputs)."""
-    from cybertron2.engine import data as D, signs as SG
     out = {k: v for k, v in vars(D).items() if k.isupper() and isinstance(v, (dict, list, tuple))}
     out.update({f"signs.{k}": v for k, v in vars(SG).items() if k.isupper() and isinstance(v, (dict, list, tuple))})
     return out
@@ -183,7 +185,6 @@ class Journal:
         """A run's inputs at its start: provenance, the frozen data, the resolved spec and seed; its first segment."""
         prov = provenance()
         self.meta("schema", SCHEMA)
-        from cybertron2.engine.schema import WORLD_SCHEMA
         self.meta("world_schema", WORLD_SCHEMA)                             # the world record's shape (D4-100)
         self.meta("provenance", prov)
         self.meta("spec", spec)

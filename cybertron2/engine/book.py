@@ -36,6 +36,9 @@ import re
 
 from cybertron2.engine.data import SEASONS, SELF_NAMES
 from cybertron2.engine.stores import GRAINS
+from cybertron2.engine import process as PROC
+from cybertron2.engine import stores as SR
+from cybertron2.engine.stores import DRY
 
 KINDS = ("set", "keep", "first", "share", "do", "drop")
 ROUNDS = 3                                           # cascades: at most three rounds of the household's rules a day
@@ -131,7 +134,6 @@ def _goods(x, packs) -> tuple:
     if t in ("food",):
         return tuple(sorted(EDIBLE))
     if t in ("dry goods",):
-        from cybertron2.engine.stores import DRY
         return DRY
     kinds = kind_goods()
     if t in kinds:
@@ -247,7 +249,6 @@ def _building(w, node, words) -> str | None:
 def target(w, hh, node, words, goods=()) -> dict:
     """A rule's `to`/`in`/`from` read as a place (u6 §2): {"bid", "kind": store | racks | tub | hearth | a container kind | a space,
     "proc"?}. A smokehouse named alone is its racks; "the salting tub" or "salt" is salting at the house named, or at home."""
-    from cybertron2.engine import stores as SR
     t = str(words or "").strip().lower()
     bid = _building(w, node, t)
     b = w.s["buildings"].get(bid) if bid else None
@@ -439,7 +440,6 @@ def cond(here, x, field):
 def cond_holds(w, hh, node, c, name, who=None) -> bool:
     """Whether a condition object holds now (u6 §3), read only from what the household knows: its own containers and stores, its
     members' hunger and whereabouts, the calendar, what its members noticed. Lasting states hold until they end (the latch)."""
-    from cybertron2.engine import process as PROC
     if not c:
         return False
     if "season" in c:

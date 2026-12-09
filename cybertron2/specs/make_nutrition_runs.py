@@ -35,6 +35,9 @@ import io
 import json
 import os
 import sys
+from cybertron2.engine.data import ITEMS
+from cybertron2.engine.world import World
+from cybertron2.specs import make_peoples as MP
 
 ROOT = os.environ.get("CYB_ROOT") or os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, ROOT)
@@ -151,7 +154,6 @@ def water_only(world: dict, arm: str) -> dict:
     """D2-316 and D2-330's C5 on a made arm: a small resident fish stock on the village's river water (no switch takes the fish
     away: the shallows come with the water pack), each trap-setter's craft of making the traps at their level, six traps in the
     hands of each who is capable or knows the setting, and a gill net to the weir's expert."""
-    from cybertron2.specs import make_peoples as MP
     nid = _node(world)
     out = {"fish": {}, "traps": {}, "net": None}
     for pid, p in world["nodes"][nid]["parcels"].items():
@@ -207,7 +209,6 @@ def larder(world: dict) -> dict:
     """Each house's larder replaced by LARDER_DAYS of its people's food (a person about 1.1 food a day with work), as LARDER's goods
     by their food value: enough to reach the runs, not a winter. (The first maker's larder, the runs world's RUNS_STORE, fed 12
     people for five days.)"""
-    from cybertron2.engine.data import ITEMS
     nid = _node(world)
     out = {}
     for hh, members in WW._households(world, nid).items():
@@ -230,7 +231,6 @@ def larder(world: dict) -> dict:
 
 def check(world: dict) -> dict:
     """The village is on the large river, its water has a parcel for a weir, and the runs pass it."""
-    from cybertron2.engine.world import World
     w = World(copy.deepcopy(world))
     land = w.s["wild"]["land"]
     nid = _node(world)

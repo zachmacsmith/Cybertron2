@@ -6,6 +6,12 @@ from __future__ import annotations
 
 from cybertron2.engine import knowledge as KN
 from cybertron2.engine.data import EDIBLE, ITEMS, TECHNIQUES
+from cybertron2.engine import learning as LR
+from cybertron2.engine import packages as PKG
+from cybertron2.engine import perceive as PC
+from cybertron2.engine import things as TH
+from cybertron2.engine.data import LEVELS
+from cybertron2.engine.data import NOTICING
 
 
 def _strength(w, n, base) -> float:
@@ -81,7 +87,6 @@ def settle_fights(w, today) -> list:
             continue
         helpers = [g for g in guards if g not in (t, by) and w.at(g) == node]
         r = duel(w, node, by, t, f["aim"], helpers=helpers, guarding=t in guards, rng=rng, wear_attacker=False)
-        from cybertron2.engine import things as TH
         home = [x for x in w.homes(t) if w.s["buildings"][x]["node"] == node]
         pid = w.s["buildings"][home[0]]["parcel"] if home else TH.spot_of(w, t)
         if pid in w.s["parcels"]:                                               # where it happened, for its signs (D4-74)
@@ -187,7 +192,6 @@ def settle_teaching(w, today) -> dict:
 
 def _teach_day(w, t, label, out) -> None:
     """A craft taught in a day: a lesson session by learning.py (u9 §4.6; D2-326)."""
-    from cybertron2.engine import learning as LR
     r = LR.taught(w, t["by"], t["to"], t["tech"])
     _taught(w, t)
     node = w.at(t["by"])
@@ -201,7 +205,6 @@ def _teach_day(w, t, label, out) -> None:
 
 def _taught(w, t) -> None:
     """What a package passes on with a lesson (`taught`): the kinds the teacher knows by a method (D2-204 §5)."""
-    from cybertron2.engine import packages as PKG
     for f in PKG.calls("taught"):
         f(w, t["by"], t["to"], t["tech"])
 
@@ -210,7 +213,6 @@ def _teach_days(w, t, label, out) -> None:
     """The hunt taught over many days (brief 4c §3.3): a day lifts the learner to a working level (capable; a youth to known) and
     closes `hunt_share` of the gap between their skill and the teacher's (twice for a youth), so each day gives less as the gap
     closes; no cap of level, refused only when the learner has the level and nothing of the gap is left."""
-    from cybertron2.engine.data import LEVELS
     youth = w.s["people"][t["to"]]["stage"] == "youth"
     target = "known" if youth else "capable"
     k = w.s["know"].setdefault(t["to"], {})
@@ -263,7 +265,6 @@ def settle_joins(w, today) -> dict:
 
 def settle_thefts(w, today, attend) -> None:
     """Who saw a theft: those of the house at home, anyone attending to it or the place, a small chance for the rest."""
-    from cybertron2.engine import perceive as PC
     for st in today["thefts"]:
         if st.get("thing"):                                                 # from another's set gear (u2 §6 fault 7)
             _set_theft_seen(w, today, attend, st)
@@ -277,8 +278,6 @@ def settle_thefts(w, today, attend) -> None:
                 continue
             tgt = str(today["watch"].get(x) or attend.get(x) or "").lower()
             at_home = st["building"] in w.homes(x) and not today["worked"].get(x) and not today["watch"].get(x)
-            from cybertron2.engine import things as TH                      # by the one rule (D4-75): one slipping into a house
-            from cybertron2.engine.data import NOTICING
             p = TH.spot_chance(w, x, node, b["parcel"], float(NOTICING["theft"]), tgt, inside=[x] if at_home else (),
                                attending=b["name"].lower() in tgt or tgt in ("place", "the place"))
             if w.rng("steal-seen", w.d, x, st["by"]).random() < p:
@@ -296,8 +295,6 @@ def settle_thefts(w, today, attend) -> None:
 def _set_theft_seen(w, today, attend, st) -> None:
     """Who saw one take from another's set gear: anyone at the place, or attending to it, by the one rule (D4-75); the setter learns
     of the robbing from the gear itself (its `robbed` mark), the thief's name only if seen."""
-    from cybertron2.engine import things as TH
-    from cybertron2.engine.data import NOTICING
     c = w.s["containers"].get(st["thing"]) or {}
     node, pid = c.get("node"), c.get("parcel")
     if node is None:

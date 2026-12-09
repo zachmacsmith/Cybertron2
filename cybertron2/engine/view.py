@@ -13,6 +13,7 @@ from __future__ import annotations
 
 from cybertron2.engine import agreements as AG, perceive as PC, prompt as PR
 from cybertron2.engine.here import STAGES, show
+from cybertron2.engine import core as CORE
 
 PRESENT_MAX = 10                                                               # people named here before "and N others"
 
@@ -99,7 +100,6 @@ def _self(here, mind, a, full) -> str:
     age = here.age_line()                                                      # one's age and what lies ahead (D4-69)
     if age:
         you.append(age)
-    from cybertron2.engine import core as CORE
     rest = CORE.rest_line(mind)                                             # units left yesterday were rest (u9 §1.5; D2-301)
     if rest:
         you.append(rest)
@@ -222,7 +222,6 @@ def turn(here, mind, opening=True) -> str:
         if rest:
             nl.append("Other notes (open them to read): " + "; ".join(f"“{k}”" for k in rest))
         L.append("## Your notes\n" + "\n".join(nl))
-    from cybertron2.engine import core as CORE
     L.append(CORE.CLOSING)
     mind.store["view_next"] = _snapshot(here, mind)
     return "\n\n".join(L)

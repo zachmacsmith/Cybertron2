@@ -14,6 +14,10 @@ from cybertron2.engine import minds as MD
 from cybertron2.engine import environment as EV, knowledge as KN
 from cybertron2.engine.data import COVERS, ITEMS, NOTICING, TECHNIQUES, THINGS
 from cybertron2.engine.world import num_word
+from cybertron2.engine import gear as GE
+from cybertron2.engine import layout as LY
+from cybertron2.engine import tags as TG
+from cybertron2.engine.data import RESOURCES
 
 KINDS = ("pile", "remains", "carcass", "set")                       # a set snare or trap (brief 2 §4, D2-207)
 
@@ -353,7 +357,6 @@ def set_state(w, c) -> dict:
 
 def _plural(kind) -> str:
     """A kind's plural from its own family words ('hares' for a brown hare); else the kind as it is (roe deer, wildfowl)."""
-    from cybertron2.engine.data import RESOURCES
     fam = ((RESOURCES.get(kind) or {}).get("taken") or {}).get("family") or []
     last = kind.split()[-1]
     for f in fam:
@@ -414,7 +417,6 @@ def set_line(w, name, c, r, daystr) -> str:
     where = f"{where} ({tag})" if tag else where              # one's own sets with their tags (u2 §6 fault 8)
     sp = c.get("set") or {}
     if sp.get("gear") is not None and not is_weir(c):                         # placed gear: its count and whose (u2 §3)
-        from cybertron2.engine import gear as GE
         n = GE.fishing(c)
         noun = SET_NOUN.get(sp.get("method"), "snares")
         hh = c.get("household")
@@ -478,7 +480,6 @@ def night_spot(w, name):
 def steps(w, name, parcel, night=False):
     """Steps in the parcel graph from where one was today (the parcels one worked, crossed, or one's spot; in the night, where one
     sleeps) to `parcel` (D4-75); None if it is not at one's node."""
-    from cybertron2.engine import layout as LY
     a = w.s["people"][name]
     par = w.s["parcels"].get(parcel)
     if par is None or a["at"] is None or par["node"] != a["at"]:
@@ -525,7 +526,6 @@ def _presence_here(w, name, parcel, own_x) -> float:
             continue
         d = TECHNIQUES.get(e.get("tech"), {}).get("draws")
         best = max(best, float(pr.get(d, pr["work"])))
-    from cybertron2.engine import layout as LY
     if not best and parcel in LY.worked_parcels(w, name):                 # worked there, on a herd or a building on it (D4-75)
         best = float(pr["work"])
     if best:
@@ -662,7 +662,6 @@ def known_here(w, name, node) -> dict:
 def find(w, name, where, item=None):
     """A thing one knows of here, by its place's name or its dead person's name (and holding `item`, if named)."""
     low = str(where or "").strip().lower()
-    from cybertron2.engine import tags as TG
     t = TG.resolve(w, name, where)
     if t:                                                                      # by its tag, or a name one knows (D4-68)
         cid = TG.thing_by_tag(w, t)

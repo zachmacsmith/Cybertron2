@@ -23,6 +23,7 @@ To extend: a new food source is one function registered with @source in sources.
 being in TECHNIQUES (verb make, tag food); a new knob is a field on Level. tests/test_cybertron2_capacity.py fails when the engine
 gains an edible good or a food technique that no source or method accounts for.
 """
+from cybertron2.capacity import levels
 
 
 def __getattr__(name):                     # lazy, so the submodules import without each other
@@ -30,6 +31,5 @@ def __getattr__(name):                     # lazy, so the submodules import with
         from cybertron2.capacity import model
         return getattr(model, name)
     if name in ("LEVELS", "Level"):
-        from cybertron2.capacity import levels
         return getattr(levels, name)
     raise AttributeError(name)

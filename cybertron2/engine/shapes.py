@@ -17,6 +17,11 @@ from __future__ import annotations
 
 
 from cybertron2.engine.here import Refused
+from cybertron2.engine import gear as GE
+from cybertron2.engine import knowledge as KN
+from cybertron2.engine import packs as PK
+from cybertron2.engine.data import FITTINGS
+from cybertron2.engine.data import TECHNIQUES
 
 # Each shape: its arguments, the grammar line, the registry handlers its faces map to (face word -> verb), and which technique verbs
 # sit under it (u9 §3.1). The order is the prompt's.
@@ -66,7 +71,6 @@ KEEP = ("rest", "watch", "meet", "give", "take", "travel", "sleep", "come", "fir
 
 
 def _known_first(mind, cands) -> str | None:
-    from cybertron2.engine import knowledge as KN
     order = {"known": 0, "capable": 1, "rough": 2, "aware": 3}
     best = sorted(cands, key=lambda t: (order.get(KN.level(mind, t), 9) if KN.level(mind, t) else 9, cands.index(t)))
     return best[0] if best else None
@@ -75,8 +79,6 @@ def _known_first(mind, cands) -> str | None:
 def resolve(mind, word, verb=None) -> str | None:
     """A technique from a word (u9 §3.2): by name, alias, label or its short label, preferring one the person knows, then one done by
     `verb` (a shape named with its craft)."""
-    from cybertron2.engine import knowledge as KN, packs as PK
-    from cybertron2.engine.data import TECHNIQUES
     x = str(word or "").strip().lower()
     if not x:
         return None
@@ -91,8 +93,6 @@ def resolve(mind, word, verb=None) -> str | None:
 
 def _nearest(mind, word) -> str:
     """The person's own crafts nearest a word that named none: those sharing a word with it, else their crafts (u9 §3.2)."""
-    from cybertron2.engine import knowledge as KN
-    from cybertron2.engine.data import TECHNIQUES
     mine = [t for t, r in sorted(mind.know.items()) if t in TECHNIQUES and isinstance(r, dict) and r.get("level") in ("rough", "capable", "known")
             and not TECHNIQUES[t].get("modifies")]
     ws = {y for y in str(word).lower().replace("ing", "").split() if len(y) > 2}
@@ -125,8 +125,6 @@ def _first_word(do):
 def craft_in(mind, text, verb=None) -> str | None:
     """A craft named in a reply's words (u9 §3.2): the words as a craft, else without a leading verb word ("teach cut withies",
     "how to make wicker traps"), else the longest craft name, alias or label inside them, one the person knows first."""
-    from cybertron2.engine import packs as PK
-    from cybertron2.engine.data import TECHNIQUES
     x = str(text or "").strip().lower().rstrip(".")
     if not x:
         return None
@@ -158,7 +156,6 @@ def _lesson(here, mind, a, face) -> dict:
     """A lesson (the agree shape's teach or learn, u9 §3.1): the other person from "with", "person", "to", "from" or "target", the
     craft from "what", "line", "craft", "thing" or the words (fault 4 of live run 1, W-102); a craft named without "teach" or
     "learn" is taught if one knows it, else learnt."""
-    from cybertron2.engine import knowledge as KN
     who = next((str(a[k]) for k in PEOPLE_KEYS if a.get(k) and here.person(a.get(k)) and here.person(a.get(k)) != here.name), None)
     words = [str(a.get(k) or "") for k in CRAFT_KEYS if a.get(k)]
     if face is None:
@@ -236,7 +233,6 @@ def _rule(a, kind=None) -> dict:
 
 def _set_gear(here, a) -> dict:
     """`set` with no gear named, at a place: the one kind of set gear one holds (the set shape's own reading)."""
-    from cybertron2.engine import gear as GE
     held = [tech for tech, item in (getattr(GE, "SET_GEAR", {}) or {}).items() if here.sound_held(item) > 0]
     if len(held) == 1 and a.get("at") and not a.get("thing") and here.building(a.get("at")) is None:
         return {**a, "do": "set", "what": held[0]}
@@ -264,8 +260,6 @@ def normalize(here, mind, a) -> dict:
     from "what" (or "thing", "as"); a craft named alone takes its handler's verb (a set technique named alone: by what stands,
     through the gather handler, placed.named_alone); a shape or verb word put first in "do" is read as the shape with the rest as
     what it acts on. Raises Refused for a word that is none of these, naming the person's nearest crafts."""
-    from cybertron2.engine import knowledge as KN
-    from cybertron2.engine.data import TECHNIQUES
     a = _keys(a)
     do = str(a.get("do") or "").strip().lower()
     if not do:
@@ -407,7 +401,6 @@ def quiet(here, a) -> dict:
 
 # ---------------------------------------------------------------------- the lines (u9 §2.3, §2.4)
 def shape_of(tech) -> str | None:
-    from cybertron2.engine.data import TECHNIQUES
     t = TECHNIQUES[tech]
     if t.get("modifies") or t["verb"] == "modifier":
         return None
@@ -421,8 +414,6 @@ LEVEL_ORDER = {"known": 0, "capable": 1, "rough": 2, "aware": 3}
 
 def _universal(tech, stage, packs) -> bool:
     """A craft every person of the time can do (u9 §2.3: `universal`, read from `basic` until the rows carry the field)."""
-    from cybertron2.engine import knowledge as KN
-    from cybertron2.engine.data import TECHNIQUES
     t = TECHNIQUES[tech]
     if not KN.basic(tech, packs) or t.get("modifies"):
         return False
@@ -433,7 +424,6 @@ def _universal(tech, stage, packs) -> bool:
 
 
 def _holds_gear(here, tech) -> bool:
-    from cybertron2.engine import gear as GE
     item = (getattr(GE, "SET_GEAR", {}) or {}).get(tech)
     return bool(item) and here.sound_held(item) > 0
 
@@ -441,8 +431,6 @@ def _holds_gear(here, tech) -> bool:
 def crafts_by_shape(here, mind, first=()) -> dict:
     """{shape: [(tech, level)]}: the person's crafts at aware or above, and the universal ones of their stage, in u9 §2.3's order:
     their household's livelihood crafts first (`first`), by level, then universal ones."""
-    from cybertron2.engine import packs as PK
-    from cybertron2.engine.data import TECHNIQUES
     stage = (mind.person or {}).get("stage", "adult")
     first = tuple(first or (mind.person or {}).get("crafts_first") or ())
     out = {}
@@ -469,7 +457,6 @@ def crafts_by_shape(here, mind, first=()) -> dict:
 
 def _containers(here) -> bool:
     """Whether one's household holds a processing container here (a smokehouse's racks): tend keeps its fire (B41)."""
-    from cybertron2.engine.data import FITTINGS
     return any(any((FITTINGS.get(f) or {}).get("process") or f == "smoke racks" for f, n in (here.buildings()[b].get("fittings") or {}).items() if n)
                for b in here.homes_here())
 
@@ -477,8 +464,6 @@ def _containers(here) -> bool:
 def example(here, mind, first=()) -> str:
     """The reply's example act (u9 §1.3): the person's own first craft that is not universal and is done at a place they know, with
     that place; else their first universal craft; never a craft of another's living by construction."""
-    from cybertron2.engine import knowledge as KN
-    from cybertron2.engine.data import TECHNIQUES
     by = crafts_by_shape(here, mind, first)
     first = tuple(first or (mind.person or {}).get("crafts_first") or ())
     cands = [(sh, t, lvl) for sh in ("set", "gather", "make", "work") for t, lvl, uni in by.get(sh) or [] if not uni and lvl != "aware"

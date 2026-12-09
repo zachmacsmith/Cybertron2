@@ -15,6 +15,10 @@ import re
 from cybertron2.engine import perceive as PC, verbs as V
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import Refused
+from cybertron2.engine import agreements as AG
+from cybertron2.engine import book as BK
+from cybertron2.engine import core as CORE
+from cybertron2.engine import shapes as SH
 
 NIGHT_VERBS = V.FREE + ("try",)          # at the evening talk: the free acts (rules among them, D2-319; W-102) and trying something
 MAX = 3
@@ -60,13 +64,11 @@ def _requests(w, n, since=None) -> list:
     here = Here(w, n)
     for oid, o in here.offers().items():
         if o["by"] != n and o["to"] == n and (since is None or o.get("day") == w.d):
-            from cybertron2.engine import agreements as AG
             out.append(f"An offer to you: {AG.offer_text(here, oid)} (\"accept\" it, or leave it).")
     return out
 
 
 def prompt(w, n, results, left, place, others, arrived, saw=None) -> str:
-    from cybertron2.engine import core as CORE
     L = ["## This evening"]
     L.append(f"You are {place} for the evening" + (f", having come in at nightfall from {arrived}" if arrived else "") + ". "
              + (f"With you: {', '.join(others)}." if others else "Nobody else is with you."))
@@ -74,7 +76,6 @@ def prompt(w, n, results, left, place, others, arrived, saw=None) -> str:
     L.append("## Your day\n" + ("\n".join(f"- {x}" for x in did) if did else "You did nothing today."))
     if saw is not None:                                                        # what one noticed today (D4-82)
         L.append("## What you saw today\n" + ("\n".join(saw) if saw else "Nothing stood out today."))
-    from cybertron2.engine import book as BK                                   # the book, with what it did today (u6 §9; D2-319)
     rl = [x for x in BK.rules_block(w, n) if x != BK.GRAMMAR]
     did_b = BK.day_lines(w, (w.s.get("today") or {}).get("book"), n, when="today")
     if BK.household_rules(w, w.household_of(n)) or BK.own_rules(w, n) or did_b:
@@ -107,12 +108,10 @@ def answer_prompt(w, n, heard, asked, left) -> str:
 def apply(w, n, reply, gather, names, results, left, box) -> int:
     """One evening reply: speech to the hearth (free), private words, the night's acts. Returns units spent (trying for a child)."""
     here, mind = Here(w, n), Mind(w, n)
-    from cybertron2.engine import shapes as SH
     reply, moved = SH.reply_fields(reply)                                      # a reply field put among the acts (L-189)
     results.extend(moved)
     results.extend(PC.apply_notes(mind, {k: reply.get(k) for k in ("note", "pin", "forget")}))
     if reply.get("rules"):                                                     # the evening is a time to set rules (D2-319, D2-339)
-        from cybertron2.engine import book as BK
         results.extend(BK.apply_rules(here, reply["rules"]))
     hearth = [m for m in names if m != n and gather.get(m) == gather.get(n)]
     for x in [x for x in (reply.get("say") or []) if isinstance(x, dict) and str(x.get("text", "")).strip()][:MAX]:
@@ -136,7 +135,6 @@ def apply(w, n, reply, gather, names, results, left, box) -> int:
         PC.store(w, to)["today"]["heard"].append(f"{PC.DIRECT}{n} told you in the evening: {text}")
         results.append(f"You told {to}: {text}")
     spent = 0
-    from cybertron2.engine import shapes as SH
     for a in [a for a in (reply.get("actions") or []) if isinstance(a, dict)][:8]:
         try:                                                                    # the shapes: a free act is read before it is judged
             a = SH.normalize(here, mind, a)                                     # (W-102: "change" a door, a rule, "put" were refused

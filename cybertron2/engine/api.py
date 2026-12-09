@@ -21,6 +21,8 @@ from pathlib import Path
 from urllib.parse import unquote
 
 from cybertron2.engine import journal as JN, views as VW
+from cybertron2.engine import run as RUN
+from cybertron2.engine import verbs as V
 
 
 def pending(run, agent=None) -> list:
@@ -71,7 +73,6 @@ def status(run) -> dict:
 
 def advance(run, backend=None, workers=12) -> dict:
     """Play on from the record (every answer reused) until a person's turn comes again or the run ends."""
-    from cybertron2.engine import run as RUN
     RUN.run(None, run, backend, workers=workers, mode="resume")
     return status(run)
 
@@ -117,7 +118,6 @@ PAGE = Path(__file__).with_name("play.html")
 def verbs() -> dict:
     """The verbs' arguments from the registry, for a front end's form: {verb: {args, doc, fields: [[name, optional]]}}."""
     import re
-    from cybertron2.engine import verbs as V
     return {v: {"args": d["args"], "doc": d["doc"].replace(": {crafts}", "").replace("{crafts}", ""),
                 "fields": [[m.group(1), bool(m.group(2))] for m in re.finditer(r'"([^"]+)"(\?)?', d["args"])]}
             for v, d in V.VERB.items()}
@@ -134,7 +134,6 @@ def serve(run, port=8765, backend=None, new=None, agent=None, days=None, bots=Fa
             advance(run, backend)
 
     def start():
-        from cybertron2.engine import run as RUN
         with lock:
             RUN.run(new, run, backend, days, bots=bots, responders={agent: "human"})
 

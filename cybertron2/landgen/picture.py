@@ -3,6 +3,8 @@ by relief, rivers and lakes in blue, and, once settled, the parcels, sites and r
 from __future__ import annotations
 
 import numpy as np
+from cybertron2.landgen.ecology import ECOSYSTEMS
+from cybertron2.landgen.physical import TERRAIN_NAMES
 
 COLOURS = {"river floodplain": (150, 190, 110), "river terrace": (190, 200, 120), "clay vale": (140, 160, 90),
            "lowland loam": (110, 150, 80), "sandy ground": (190, 170, 120), "chalk down": (200, 210, 160), "woodland": (60, 110, 60),
@@ -14,11 +16,9 @@ COVER_TINT = {"field": (230, 210, 120), "built": (200, 80, 60), "meadow": (170, 
 
 def render(L, path: str, world=None, scale: int = 2) -> None:
     from PIL import Image
-    from cybertron2.landgen.physical import TERRAIN_NAMES
     ny, nx = L.g.shape
     img = np.zeros((ny, nx, 3))
     if getattr(L, "eco", None) is not None:                                # colour by ecosystem, darker deeper in a wood
-        from cybertron2.landgen.ecology import ECOSYSTEMS
         for nm, (_, _, col) in ECOSYSTEMS.items():
             img[L.eco == nm] = col
         img[L.band == 3] *= 0.7

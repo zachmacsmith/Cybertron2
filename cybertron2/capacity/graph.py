@@ -20,6 +20,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 from cybertron2.engine.data import FITTINGS, ITEMS, ROOMS, TECHNIQUES
+from cybertron2.capacity import rotation as RO
 
 KINDS = ("fixed", "pool", "stock", "chance", "milk", "break")     # yield kinds read here as processes
 ELSEWHERE = {"crop": "rotation.py (a plot's year)", "sow": "rotation.py", "tend": "rotation.py (weeding)",
@@ -94,7 +95,6 @@ def processes(tools="crude", stock_share=0.5, armed=True, level=None, window=Non
                 out.append(Process(tag + " (fieldstone)", {}, {"stone": float(y["plots"]) * mult * float(y["stone"]) * units}, units,
                                    **common))
     if level is not None and window is not None and year is not None:
-        from cybertron2.capacity import rotation as RO
         yr = RO.best_year(window, year, level)
         net = {}
         for _, g, q in yr.harvests:

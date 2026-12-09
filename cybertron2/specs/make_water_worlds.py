@@ -25,6 +25,8 @@ import io
 import json
 import os
 import sys
+from cybertron2.engine.data import TECHNIQUES
+from cybertron2.engine.world import World
 
 ROOT = os.environ.get("CYB_ROOT") or os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, ROOT)
@@ -200,7 +202,6 @@ def spring_and_mill(world: dict, spring_at: str = "Saltwell", mill_at: str = "Mi
     the salter's craft is given once the engine has `boil salt` (brief 5 §4b), so the world stands on either branch. The mill is
     the generator's (pin `mill site`: millstones and a water wheel, held by the miller's household). The river world's spring is at
     Saltwell and its mill at Millham; the runs world's at Highpool and Middleham."""
-    from cybertron2.engine.data import TECHNIQUES
     out = {}
     up = node_of(world, spring_at)
     spring = next((pid for pid, p in world["nodes"][up]["parcels"].items() if p.get("spring") == "brine"), None)
@@ -369,7 +370,6 @@ def runs_frontier(world: dict) -> dict:
 
 def runs_check(world: dict) -> dict:
     """Each station's water on the large river and the chain of areas from each station down to the next (the runs' path)."""
-    from cybertron2.engine.world import World
     w = World(copy.deepcopy(world))
     land = w.s["wild"]["land"]
     names = list(RUNS_PLACES)

@@ -13,11 +13,11 @@ from __future__ import annotations
 import json
 import threading
 import zlib
+from cybertron2.infra import llm
 
 
 class Conversations:
     def __init__(self, out_dir, chunk=3, backend="claude_code"):
-        from cybertron2.infra import llm
         self.llm = llm
         self.sessions = llm.Sessions(out_dir) if backend == "claude_code" else None
         self.chunk = max(1, int(chunk))

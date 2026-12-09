@@ -3,6 +3,7 @@ work.Work and leaves on it what came of it; the verb closes the act."""
 from __future__ import annotations
 
 from cybertron2.wild import layer as WL
+from cybertron2.wild import willow as WI
 
 
 def take(w) -> None:
@@ -81,7 +82,6 @@ def extra(w) -> None:
         _, words = WL.run_take(here, w.mind, w.tech, w.key, int(w.t["units"]), x=rx)
         w.suffix += words
     if w.y["kind"] == "fixed" and w.dk == "willow" and w.got > 0:
-        from cybertron2.wild import willow as WI
         WI.harm(here, w.key, w.got)
 
 

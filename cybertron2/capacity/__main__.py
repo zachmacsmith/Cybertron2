@@ -11,6 +11,11 @@ import os
 import sqlite3
 
 import yaml
+from cybertron2.capacity import figures as FG
+from cybertron2.capacity import ladder as LAD
+from cybertron2.capacity import model as MDL
+from cybertron2.capacity import space as SP
+from cybertron2.capacity.figures import WORDS
 
 
 def load(path) -> tuple:
@@ -28,7 +33,6 @@ def load(path) -> tuple:
 
 
 def summary(name, rep) -> str:
-    from cybertron2.capacity.figures import WORDS
     lines = [f"# Carrying capacity: {name}", "",
              f"Year {rep['year']} days; day {rep['day']} is {rep['calendar']['season']} day {rep['calendar']['day']}. {rep['ceiling']}.", "",
              "| Where | People | " + " | ".join(WORDS[l] for l in rep["levels"]) + " | fuel (dead wood / + young / + trees) | buffer days | first harvest |",
@@ -71,7 +75,6 @@ def main(argv=None):
     ap.add_argument("--png", action="store_true")
     ap.add_argument("--horizon", type=int, default=None)
     a = ap.parse_args(argv)
-    from cybertron2.capacity import figures as FG, model as MDL, space as SP
     for inp in a.inputs:
         name, spec = load(inp)
         if not spec.get("nodes") or not spec.get("agents"):
@@ -83,7 +86,6 @@ def main(argv=None):
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, "report.json"), "w") as f:
             json.dump(rep, f, indent=1, default=str)
-        from cybertron2.capacity import ladder as LAD
         home = max((k for k in rep["nodes"] if k != "(region)"), key=lambda k: rep["nodes"][k]["people"])
         rungs = LAD.climb(w, {home})
         rep["ladder"] = {"node": home, "rungs": rungs}

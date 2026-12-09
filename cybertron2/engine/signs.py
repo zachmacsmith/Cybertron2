@@ -17,11 +17,12 @@ from types import SimpleNamespace
 from cybertron2.engine import farm as FM
 from cybertron2.engine.data import CROPS as CROPS_
 from cybertron2.engine.world import num_word
+from cybertron2.engine import packs as PK
+from cybertron2.engine import process as PROC
 
 
 def _farming(packs) -> bool:
     """Farming's pack is on in the world in hand (W-69: a world may switch it off)."""
-    from cybertron2.engine import packs as PK
     return PK.on({"pack": "farming"}, packs)
 
 
@@ -1101,7 +1102,6 @@ def building_context(here, bid):
     sp = b.get("spoilt") or {}
     x.going_off = " and ".join(i for i in (sp.get("items") or {}) if i in st and st.get(i, 0.0) > 0.05) \
         if sp.get("day") is not None and here.day - int(sp["day"]) == 0 else ""
-    from cybertron2.engine import process as PROC                              # the smokehouse (u4's lots) and the brine pan (5 §4)
     sm = b.get("smoke") or {}                                                  # what waited in its smoke last night
     rs = {k: c for k, c in PROC.lots(here.at_building(bid), bid).items() if c["lot"].get("done") is None or int(c["lot"]["done"]) == here.day - 1} \
         if b["fittings"].get("smoke racks") else {}

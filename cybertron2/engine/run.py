@@ -18,6 +18,11 @@ from cybertron2.engine.converse import Conversations
 from cybertron2.engine.day import Abandoned, HumanTurn, UsageStop
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
+from cybertron2.engine import bots_livelihood as BLV
+from cybertron2.engine import exchange as EX
+from cybertron2.engine import views as VW
+from cybertron2.engine import waters as WA
+from cybertron2.landgen import gate_check as GC
 
 
 def _runner(J, cost, conv, d) -> dict:
@@ -96,7 +101,6 @@ def start_gate(spec, ungated=False) -> dict:
     """The gate check before a new run in which anyone acts by a model (Q-100, W-111 §4): a world it refuses is not run, unless the
     world waives the check with a reason (`gate.waive`) or the run is started --ungated; either way the run's first lines and its
     run.json say so. A run with no model calls (bots, people at the keyboard) is not checked, and says that."""
-    from cybertron2.landgen import gate_check as GC
     paid = any(a.get("model") not in (None, "bot", "human") for a in (spec.get("agents") or {}).values())
     rep = GC.at_start(spec) if paid else None
     line = GC.start_line(rep, ungated)
@@ -129,7 +133,6 @@ def run(spec_path, out_dir, backend=None, days=None, workers=12, bots=False, see
         if bots:
             spec["bots"] = True                                             # those who come of age are bots too
             if isinstance(bots, str):                                       # --bots POLICY: a livelihood's bots (W-69)
-                from cybertron2.engine import bots_livelihood as BLV
                 spec["bot_livelihood"] = BLV.check(bots)
             for a in spec["agents"].values():
                 if a.get("model"):
@@ -168,7 +171,6 @@ def run(spec_path, out_dir, backend=None, days=None, workers=12, bots=False, see
     start_day = 0
     if mode in ("continue", "resume_last"):                                 # the world as it was at the end of that day
         w.s = restored["world"]
-        from cybertron2.engine import waters as WA
         WA.link(w)                                                          # a body's stock one record again (D2-229)
         start_day = int(at.split(".")[0][1:]) + 1
     backend = backend or os.environ.get("LLM_BACKEND") or "claude_code"
@@ -367,7 +369,6 @@ def main(argv=None):
     elif args.cmd == "branches":
         print(json.dumps(BR.branches(args.run), indent=1))
     elif args.cmd in ("export", "import", "publish", "fetch"):
-        from cybertron2.engine import exchange as EX
         if args.cmd == "export":
             for r in args.runs:
                 print(EX.export(r, args.out))
@@ -379,11 +380,9 @@ def main(argv=None):
         else:
             print(EX.fetch(args.run_id, args.out, args.revision, args.repo))
     elif args.cmd == "context":
-        from cybertron2.engine import views as VW
         key = args.key or [r for r in VW.requests(args.run, agent=args.agent)][-1]["key"]
         print(json.dumps(VW.context(args.run, key), indent=1))
     elif args.cmd == "frames":
-        from cybertron2.engine import views as VW
         Path(args.out).mkdir(parents=True, exist_ok=True)
         (Path(args.out) / "layout.json").write_text(json.dumps(VW.layout(args.run)))
         (Path(args.out) / "frames.json").write_text(json.dumps(VW.frames(args.run)))
@@ -395,7 +394,6 @@ def main(argv=None):
         from cybertron2.engine import api as API
         API.serve(args.run, args.port, args.backend, new=args.new, agent=args.agent, days=args.days, bots=args.bots)
     elif args.cmd == "dump":
-        from cybertron2.engine import views as VW
         rows = {"events": VW.events, "changes": VW.changes, "calls": VW.calls, "steps": VW.steps}[args.table](args.run)
         for r in rows:
             print(json.dumps(r))

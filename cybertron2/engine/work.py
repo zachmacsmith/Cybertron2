@@ -11,6 +11,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from typing import Any
+from cybertron2.engine import packages as PKG
 
 
 @dataclass
@@ -48,7 +49,6 @@ class Work:
 
 def handlers(core: dict) -> dict:
     """The yield kinds and their handlers: the core's, then each package's; a kind named twice is an error."""
-    from cybertron2.engine import packages as PKG
     out = dict(core)
     for kind, ref in PKG.slot("yields"):
         if kind in out:

@@ -23,6 +23,7 @@ The tools of the older engine (crude and copper tools, the crude weapon, the plo
 map (D2-46) with their lives converted by `life_of` (D2-310); they are not pieced in this stage.
 """
 from __future__ import annotations
+from cybertron2.engine import clocks as CK
 
 # ---------------------------------------------------------------------------------------------------------------------- data
 # Goods and gear of the wave (basis §2; u3 §2.2, §2.3, §10): weight in kg a unit; keeping in real days (D2-289's curve), where it
@@ -176,7 +177,6 @@ def craft_of(item) -> str | None:
 # ---------------------------------------------------------------------------------------------------------------------- lives
 def full_uses(item, w=None) -> float | None:
     """A new piece's uses in the engine (D2-310): nights at the calendar's 32/365, acts at the world's capital factor."""
-    from cybertron2.engine import clocks as CK
     lv = LIVES.get(item) or {}
     if lv.get("count") == "nights":
         return float(CK.night_life(lv["uses"]))
@@ -187,7 +187,6 @@ def full_uses(item, w=None) -> float | None:
 
 def life_of(item, w=None) -> float:
     """The wear-map life of an older tool (D2-46), converted (D2-310); the item's own `life` where it has no row here."""
-    from cybertron2.engine import clocks as CK
     from cybertron2.engine.data import ITEMS as _I
     kind, n = TOOL_LIVES.get(item, (None, None))
     if kind == "acts":

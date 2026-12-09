@@ -17,6 +17,10 @@ from __future__ import annotations
 
 from cybertron2.engine.data import CROPS
 from cybertron2.engine.here import Refused, show
+from cybertron2.engine import acting as AC
+from cybertron2.engine import farm as FM
+from cybertron2.engine import knowledge as KN
+from cybertron2.engine.data import TECHNIQUES
 
 PULL = {"plots": 0.05}           # plots pulled a unit (u3 §1.2: 15 to 25 person-days a hectare, a plot read as 0.1 ha)
 DIG = {"plots": 1 / 6}           # plots of turf broken a unit for a strip (u3 §1.3)
@@ -28,7 +32,6 @@ def strip_crops() -> list:
 
 
 def _rec(par, holder):
-    from cybertron2.engine import farm as FM
     return FM.record(par, holder) or {}
 
 
@@ -52,8 +55,6 @@ def is_strip(fam, kg) -> bool:
 
 def sow(here, mind, tech, key, place_name, out, fam, a, f) -> tuple:
     """A strip sown on one's holding (u3 §1.3): its own crop record beside the main crop. Returns farm.act's (got, gives, word, thing)."""
-    from cybertron2.engine import farm as FM, knowledge as KN
-    from cybertron2.engine import acting as AC
     par = here.parcels()[key]
     seed_good = CROPS[fam]["seed"]
     targets = FM.sow_targets(here, key, a)
@@ -106,7 +107,6 @@ def _share_words(area) -> str:
 def pull(here, mind, tech, key, place_name, out, m, a, f) -> tuple:
     """Pulling a ripe strip of flax by the root (u3 §1.2): up to PULL plots a unit; its straw, and seed rippled from it, to the puller.
     The holding's soil steps by the strip's share when it is all pulled."""
-    from cybertron2.engine import farm as FM
     par = here.parcels()[key]
     fam = next(iter(strip_crops()), None)
     h, c = _ripe_strip(here, key, a, fam)
@@ -135,7 +135,6 @@ def pull(here, mind, tech, key, place_name, out, m, a, f) -> tuple:
 
 
 def _ripe_strip(here, key, a, fam):
-    from cybertron2.engine import farm as FM
     par = here.parcels()[key]
     for h in FM.own_records(here, key, a) + ([None] if None not in FM.own_records(here, key, a) else []):
         c = strip_of(par, h, fam)
@@ -150,7 +149,6 @@ def _ripe_strip(here, key, a, fam):
 def dig(here, mind, tech, key, place_name, m, a, f) -> tuple:
     """Breaking the turf of a meadow or pasture plot one's household holds for a strip (u3 §1.3): up to DIG plots a unit, to the
     largest strip a holding may have; the parcel stays meadow or pasture."""
-    from cybertron2.engine import farm as FM
     par = here.parcels()[key]
     held = [x for x in FM.own_records(here, key, a) if FM.plots_of(par, x) > 0]
     if not held:
@@ -167,8 +165,6 @@ def dig(here, mind, tech, key, place_name, m, a, f) -> tuple:
 
 
 def ready(here, tech, key, a=None) -> str:
-    from cybertron2.engine import farm as FM
-    from cybertron2.engine.data import TECHNIQUES
     y = TECHNIQUES[tech]["yield"]["kind"]
     par = here.parcels()[key]
     if y == "pull":
@@ -188,7 +184,6 @@ def ready(here, tech, key, a=None) -> str:
 def night(w, rec_) -> None:
     """Each strip grows on the night as a crop does (u3 §1.3): farm.grow_night; frost thins or kills a tender one; past its window it
     rots; a strip that has gone to nothing is gone."""
-    from cybertron2.engine import farm as FM
     f = w.p["farming"]
     season = w.calendar()["season"]
     for pid in sorted(w.s["parcels"]):

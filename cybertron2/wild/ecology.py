@@ -21,6 +21,8 @@ import math
 import numpy as np
 
 from cybertron2.wild import kinds as WK
+from cybertron2.wild import diseases as DS
+from cybertron2.wild import loads as LD
 
 SEASON_T = (9.0, 16.0, 10.0, 3.0)        # the climate's seasonal means (02zp §15): warmth beyond them speeds plant growth
 SEASON_DAYS_REAL = 91.0
@@ -250,7 +252,6 @@ def step(m: Model, st: dict, day: int, weather: dict, draws: dict, take: dict | 
     soil = 0.75 * np.asarray(st.get("soil", [1.0] * n), float) + 0.25 * np.clip(rain / RAIN_MEAN, 0, 3)   # a slow bucket (an
                                                                           # engine day is about 11 real days): 1 at the mean rain
     st["soil"] = [round(float(x), 3) for x in soil]
-    from cybertron2.wild import loads as LD
     LD.step(m, st, day, temp, low, frozen, soil, soil_prev)                          # the fast kinds and the year's warmth (wave 3)
     warm = np.clip(1 + 0.08 * (temp - SEASON_T[si]), 0.4, 1.6) * np.where(frozen, 0.3, 1.0)
     dry = np.clip(0.35 + 0.65 * np.minimum(soil / 0.8, 1.2), 0.3, 1.25)
@@ -346,7 +347,6 @@ def step(m: Model, st: dict, day: int, weather: dict, draws: dict, take: dict | 
     dis = knobs.get("disease", 0.15)
     wary = {k: np.asarray(v, float) for k, v in (st.get("wary") or {}).items()}
     fade = 0.5 ** (1.0 / float(WK.WARY["half_life_days"]))
-    from cybertron2.wild import diseases as DS
     extra = DS.step(m, st, day, N, draws)                                 # named diseases spreading by host and area (wave 4)
     named = DS.hosts_of()
     for k in m.names:

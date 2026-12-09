@@ -1,6 +1,10 @@
 """The wild layer's rows in the shared tables (W-112: moved from engine/data.py into the package; data.py joins them through the
 `rows` slot, packages.py). They are on only in a world with the `wild` pack (each row's `pack`)."""
 from __future__ import annotations
+from cybertron2.wild import kinds as KD
+from cybertron2.wild import methods as MT
+from cybertron2.wild import plants as PL
+from cybertron2.wild.plants import PLANTS
 
 ITEMS = {
     "hen": {"weight": 2, "food": 0.0, "spoil": 0.0, "pack": ["wild", "farming"]},
@@ -37,7 +41,6 @@ FITTINGS = {
 
 def wild_food() -> tuple:
     """A book's "wild food" (L-189): what gathering wild food gives (the plants' goods) with the old worlds' own good of that name."""
-    from cybertron2.wild.plants import PLANTS
     return ("wild food",) + tuple(dict.fromkeys(p["item"] for p in PLANTS.values()))
 
 
@@ -143,19 +146,16 @@ TECHNIQUES = {
 def methods(_table) -> dict:
     """The wild methods (D2-204; methods.py): general rows whose take tables come from the kinds' traits."""
     from cybertron2.engine.data import RESOURCES
-    from cybertron2.wild import methods as MT
     return MT.technique_rows(RESOURCES)
 
 
 def kinds(_table) -> dict:
     """The wild kinds (wild_layer.md §3.2, D2-199): RESOURCES rows with population fields."""
-    from cybertron2.wild import kinds as KD
     return KD.rows()
 
 
 def plants(_table) -> dict:
     """The wild plants (D2-200) as RESOURCES rows."""
-    from cybertron2.wild import plants as PL
     return {k: {"renewal": "seasonal", "pack": "wild", "plant": True, "low": f"{{name}} has been picked over: few {v['words']} left",
                 "high": f"{{name}} is thick with {v['words']}"} for k, v in PL.PLANTS.items()}
 

@@ -20,6 +20,15 @@ import numpy as np
 import yaml
 
 from cybertron2.landgen import field as F, keyed, macro as MAC, names as NM, physical as P, roads as RDS, settle as LST, vocab as VOC
+from cybertron2.engine import capacity as CAP
+from cybertron2.engine import generate as GEN
+from cybertron2.engine.world import World
+from cybertron2.engine.world import load_spec
+from cybertron2.engine.world import merge
+from cybertron2.infra import llm
+from cybertron2.landgen import ecology as EC
+from cybertron2.landgen import economy as ECO
+from cybertron2.landgen import picture as PIC
 
 SURNAMES = ["Reed", "Barrow", "Hale", "Cole", "Moor", "Webb", "Thorne", "Hunt", "Fenn", "Ash", "Lowe", "Bell", "Wynn", "Cotter",
             "Rook", "Hobb", "Fletcher", "Cooper", "Carter", "Dyer", "Wright", "Brook", "Hayward", "Shepherd", "Gale", "Marsh", "Holt",
@@ -39,7 +48,6 @@ def _conf(gen: dict) -> dict:
 def _base_settings(spec: dict, path: str | None) -> dict:
     """The settings the generated world sits in: the file's own keys over its `base:` (read, not copied)."""
     if spec.get("base") and path:
-        from cybertron2.engine.world import load_spec, merge
         b = spec["base"]
         bp = b if os.path.exists(b) else os.path.join(os.path.dirname(path), os.path.basename(b))
         return merge(load_spec(bp), {k: v for k, v in spec.items() if k not in ("base", "generate")})
@@ -107,7 +115,6 @@ def _down(L, p, owner: dict) -> str:
 def _state(p, seam: bool = False) -> dict:
     """A parcel's resources in the engine's form, per unit of size from the hand-made worlds (vocab.PER_UNIT, stage 1 §11b)."""
     st = {}
-    from cybertron2.landgen import ecology as EC
     for k, v in VOC.PER_UNIT.get(p.cover, {}).items():
         if k == "plants" and p.cover == "forest":                          # forage by the wood's depth: more at the edge, less in the core
             v = v * EC.PLANTS_BY_BAND.get(p.band, 1.0)
@@ -149,7 +156,6 @@ def _words(p) -> dict:
     if f.get("slope", 0) > 8:
         out["slope"] = "steep"
     if p.eco:
-        from cybertron2.landgen import ecology as EC
         out["growing"] = EC.ECOSYSTEMS.get(p.eco, ("", p.eco))[1]
     if p.cover == "forest" and p.band:
         out["depth"] = {1: "the wood's edge", 2: "inside the wood", 3: "deep in the forest"}[p.band]
@@ -167,7 +173,6 @@ def _water_words(p) -> str:
 
 def _text(p, node_name: str) -> str:
     """A template description from a parcel's facts (the fallback when no model writes it, D2-179)."""
-    from cybertron2.landgen import ecology as EC
     tree = EC.ECOSYSTEMS.get(p.eco, ("", ""))[1] if p.eco in EC.FORESTS else ""
     words = {"built": "houses round a trodden green", "field": "ploughland", "meadow": "hay meadow", "pasture": "grazing",
              "forest": {"old forest": (tree or "old oak and beech") + (", deep and dim" if p.band == 3 else ", old and tall"),
@@ -201,7 +206,6 @@ class Describer:
         key = hashlib.sha256(json.dumps([kind, facts, self.model], sort_keys=True).encode()).hexdigest()[:16]
         if key in self.cache:
             return self.cache[key]
-        from cybertron2.infra import llm
         length = "one sentence of at most 25 words" if kind != "node" else "two or three short sentences"
         system = ("You write short descriptions of places for a world of medieval villages, as a local would see them: plain and "
                   "concrete. Say only what is there: never mention what is absent, never give numbers or measurements, no names of "
@@ -458,7 +462,6 @@ def _generate(spec: dict, path, people: bool, describe: bool, out_path, provisio
         failed += [k for k, v in report["checks"].items() if v["kind"] == "design" and not v["ok"] and k in required]
     report["refused"] = failed
     if people and not failed:
-        from cybertron2.engine import generate as GEN
         built = GEN.build(_merged_for_people(world, settings), seed)
         for k in ("agents", "tree", "history", "generated"):
             if k in built:
@@ -478,7 +481,6 @@ def _generate(spec: dict, path, people: bool, describe: bool, out_path, provisio
                 b["stock"] = {"grain": 8 * n, "beans": 2 * n, "timber": 8, "firewood": 6 * n}
         # the economic checks, on the world as it will run (review 02zl): a refuse-level failure refuses the world unless the file
         # allows it as a designed hardship (`allow: [carrying burden]`); the rest are warnings in the report
-        from cybertron2.landgen import economy as ECO
         allowed = set(gen.get("allow") or [])
         for k, v in ECO.check(world).items():
             report["checks"][f"economy: {k}"] = {"kind": "economy", "level": v["level"], "ok": v["ok"], "detail": v["detail"]}
@@ -504,7 +506,6 @@ def _predators(world: dict, settings: dict) -> dict:
     import contextlib
     import io
     from cybertron2.wild import layer as WL
-    from cybertron2.engine.world import World
     try:
         with contextlib.redirect_stdout(io.StringIO()):
             w = World({**settings, **copy.deepcopy(world), "days": int(settings.get("days", 24))})
@@ -569,8 +570,6 @@ def _seed_ways(world: dict, settlements: list, seed: int) -> None:
 def _capacity_as_generated(world: dict, settings: dict, settlements: list) -> dict:
     """The capacity check again, with the people generate.py actually made (D2-161): a warning if a village's people are far from
     its land's target."""
-    from cybertron2.engine import capacity as CAP
-    from cybertron2.engine.world import World
     w = World({**settings, **copy.deepcopy(world), "days": int(settings.get("days", 24))})
     out = {}
     for s in settlements:
@@ -725,5 +724,4 @@ def write(world: dict, cells: dict, report: dict, out_path: str, picture: str | 
     with open(stem + ".report.json", "w") as f:
         json.dump(rep, f, indent=1, sort_keys=False, default=str)
     if picture:
-        from cybertron2.landgen import picture as PIC
         PIC.render(report["_land"], picture, report["_picture"], scale=2)

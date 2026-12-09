@@ -11,6 +11,10 @@ dies unless taught, or an example act or good (u9 §1.2: those are lore, seeded 
 (questions B40; scenario_design §3).
 """
 from __future__ import annotations
+from cybertron2.engine import book as BK
+from cybertron2.engine import iface as IF
+from cybertron2.engine import prompt as PR
+from cybertron2.engine import shapes as SH
 
 CORE = [
     "Each day you plan in the morning and may talk with those here; then you work.",
@@ -65,7 +69,6 @@ def core_text(spec) -> str:
 def reply_text(here, mind, first=()) -> str:
     """The reply format (u9 §1.3), its example the person's own first craft at a place they know, and their own tag when they have
     set gear standing; offers in placeholders (steering F6)."""
-    from cybertron2.engine import shapes as SH
     ex = SH.example(here, mind, first)
     mine = [c for _, c in sorted(here.sets().items()) if c.get("tag") and here.owns_set(c)]
     tend = f', or {{"do": "tend", "thing": "{mine[0]["tag"]}"}}' if mine else ""
@@ -99,7 +102,6 @@ def livelihood_line(person) -> str:
 def system_prompt(here, mind) -> str:
     """The core system prompt (u9 §2.1): who you are and your living; the place; your people; how life goes; the rules; what you can
     do (the shapes, crafts under them); other places as you know them; the reply."""
-    from cybertron2.engine import iface as IF, prompt as PR
     a = mind.person
     stage = {"youth": "a youth, not yet grown", "adult": "a grown adult", "elder": "an elder"}.get(a["stage"], a["stage"])
     home = next((nid for nid, x in mind.places().items() if x["days"] == 0), here.node)
@@ -111,7 +113,6 @@ def system_prompt(here, mind) -> str:
     lines += ["", "Your people:"] + PR._kin_lines(mind)
     lines += ["", core_text({k: here.setting(k) for k in ("evening", "children", "view", "households")})]
     rb = [x for x in here.rules_block()]
-    from cybertron2.engine import book as BK
     rb = [GRAMMAR if x == BK.GRAMMAR else x for x in rb]
     lines += [""] + rb
     first = tuple(a.get("crafts_first") or ())

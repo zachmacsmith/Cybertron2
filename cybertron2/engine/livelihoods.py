@@ -12,6 +12,11 @@ Technique names are the engine's (TECHNIQUES keys); `wicker traps (set)` is "tra
 from __future__ import annotations
 
 import hashlib
+from cybertron2.engine import founders as FDR
+from cybertron2.engine import learning as LR
+from cybertron2.engine import packs as PK
+from cybertron2.engine.data import TECHNIQUES
+from cybertron2.engine.world import plural
 
 # ---------------------------------------------------------------------- the rows (u11 §1.2; ★ crafts of this wave named by key)
 ROWS = {
@@ -174,7 +179,6 @@ def _held_parcels(world, hh, cover) -> list:
 
 def _ox_pairs(world, hh) -> list:
     """A household's herds that make a plough team (`plough`'s oxen), with a plough and its harness held by the household."""
-    from cybertron2.engine.data import TECHNIQUES
     t = TECHNIQUES.get("plough") or {}
     need = int((t.get("animals") or {}).get("oxen", 2))
     held = {}
@@ -224,7 +228,6 @@ def experts_for(working: int) -> int:
 def skill_for(tech, band, key, packs) -> float:
     """A founder's skill in a craft by band (u11 §3.1): an expert the top half of the class's range, a capable member the middle, the
     broad band the low end; keyed."""
-    from cybertron2.engine import learning as LR
     lo, hi = LR.curve_range(tech, packs)
     x = keyed(*key)
     if band == "expert":
@@ -239,7 +242,6 @@ def skill_for(tech, band, key, packs) -> float:
 def level_for(tech, band, in_band, packs) -> str:
     """The level a band gives a craft (u11 §3.1): experts know broad, capable and their specialism; a capable member knows the broad
     band and is capable in the capable band; the broad band knows its simple crafts, a rough idea of its practised ones."""
-    from cybertron2.engine import learning as LR
     c = LR.cls(tech, packs)
     if band == "expert":
         return "known"
@@ -257,10 +259,8 @@ def fill(world: dict, skills: dict | None = None, seed=None, lines=True) -> dict
     (bands, specialisms, levels, skills, keepers, apprentices), 8 (neighbours aware), 9 (the seeded lines, founders.py) and 11 (the
     cast and the livelihood line). Steps 1, 3, 5, 7 are the generator's (landgen; unpinned households are not drawn here: report).
     Returns the fill's report (u11 §5's P4 skips, the cap's steps, the keepers)."""
-    from cybertron2.engine.data import TECHNIQUES
     skills = skills if skills is not None else (world.get("skills") or {})
     seed = world.get("seed", 0) if seed is None else seed
-    from cybertron2.engine import packs as PK
     packs = PK.of_spec(world)                                                   # the crafts' classes are the world's (D4-103)
     agents = world["agents"]
     report = {"households": {}, "people": {}, "skipped": [], "refused": [], "capital": {}}
@@ -461,8 +461,6 @@ def fill(world: dict, skills: dict | None = None, seed=None, lines=True) -> dict
                 a["model"] = cast["rest"]
     # neighbours (u11 §3.3): aware of each other household's broad band, in one's own village (D2-349's rule, W-111: "seen them at
     # it all your life" is false of a household in another village)
-    from cybertron2.engine import founders as FDR
-    from cybertron2.engine.world import plural
     home = {hh: FDR._hh_node(FDR.Ctx(world, ms[0], report, report["households"].get(hh) or {}), hh)
             for hh, ms in hhs.items() if ms}
     for n, a in agents.items():
@@ -478,7 +476,6 @@ def fill(world: dict, skills: dict | None = None, seed=None, lines=True) -> dict
                             continue                                             # everyone's crafts need no seeing
                         a.setdefault("aware_of", {})[t] = f"you have seen the {plural(hh)} at it all your life"
     if lines:
-        from cybertron2.engine import founders as FDR
         report["lines"] = FDR.seed_world(world, report, seed)
     return report
 

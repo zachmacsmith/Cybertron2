@@ -5,6 +5,36 @@ Moved whole from engine/signs.py (W-112): the feature's signs live with the feat
 from __future__ import annotations
 
 from cybertron2.engine.signs import event_context, spot_rows
+from cybertron2.wild import layer as WL
+from cybertron2.wild import methods as MT
+from cybertron2.wild import river as RV
+from cybertron2.wild import runs as RU
+from cybertron2.wild.kinds import DISEASE_SIGNS
+from cybertron2.wild.kinds import EATEN_SIGNS
+from cybertron2.wild.kinds import EXPERT_KILL
+from cybertron2.wild.kinds import EXPERT_SIGNS
+from cybertron2.wild.kinds import KILL_READINGS
+from cybertron2.wild.kinds import LEADERS
+from cybertron2.wild.kinds import LEGENDS
+from cybertron2.wild.kinds import LOADS
+from cybertron2.wild.kinds import LOAD_READ
+from cybertron2.wild.kinds import LOAD_SIGNS
+from cybertron2.wild.kinds import MARKERS
+from cybertron2.wild.kinds import MAST
+from cybertron2.wild.kinds import MAST_SIGNS
+from cybertron2.wild.kinds import MAST_WINDOWS
+from cybertron2.wild.kinds import OPEN_WATER
+from cybertron2.wild.kinds import RAID_SIGNS
+from cybertron2.wild.kinds import RAVENS_OVER
+from cybertron2.wild.kinds import REGIMES
+from cybertron2.wild.kinds import RUNS
+from cybertron2.wild.kinds import RUN_SIGNS
+from cybertron2.wild.kinds import SCARE_WORDS
+from cybertron2.wild.kinds import SIGNS
+from cybertron2.wild.kinds import SITE_SIGNS
+from cybertron2.wild.kinds import WATCH_SIGNS
+from cybertron2.wild.kinds import WEATHER_LEADS
+from cybertron2.wild.kinds import WHEN
 
 
 def presence(here, add) -> None:
@@ -14,9 +44,7 @@ def presence(here, add) -> None:
     wild = w.s.get("wild") or {}
     if not wild.get("state"):
         return
-    from cybertron2.wild import layer as WL
     from cybertron2.engine.data import RESOURCES
-    from cybertron2.wild.kinds import RAVENS_OVER
     import numpy as np
     m = WL.model(w)
     land = wild["land"]
@@ -93,7 +121,6 @@ def _kinds_word(kind) -> str:
 def traces(here, pid, p, sub, add) -> None:
     """What wild groups left on this parcel (wild_layer.md §3.5-3.6, D2-197): the kind's bundle for each trace (at the wood's edge,
     a raid, turned by a watch), and a watch's own night; read two ways by `knows`/`lay`, in the kinds' data."""
-    from cybertron2.wild.kinds import SIGNS, WATCH_SIGNS, SCARE_WORDS, RAID_SIGNS, EXPERT_SIGNS
     for i, tr in enumerate(((here._w.s.get("wild") or {}).get("traces") or {}).get(pid, [])):
         age = here.day - int(tr["day"])
         if not 0 <= age <= 3:
@@ -107,9 +134,7 @@ def traces(here, pid, p, sub, add) -> None:
         rows = (by_kind.get(tr.get("kind")) or by_kind.get("*") if sort else None) or (SIGNS.get(tr.get("kind")) or {}).get(what) \
             or WATCH_SIGNS.get(what) or []
         rows = list(rows) + list((EXPERT_SIGNS.get(tr.get("kind")) or {}).get(what) or [])
-        from cybertron2.wild import layer as WL
         g = WL.group_at(here._w, tr.get("kind"), here.node)[1] or {}        # its group, or the ranging one there (brief 4c §7.2)
-        from cybertron2.wild.kinds import LEADERS
         ld = LEADERS.get(tr.get("kind"))
         if ld and what in ("edge", "raid"):
             lr = g.get("leader") or {}
@@ -122,8 +147,6 @@ def traces(here, pid, p, sub, add) -> None:
 def eaten(here, add) -> None:
     """What the wild kinds ate of this village's crops and stores in the night (the bridge's losses, kept in `wild.eaten`): on its
     fields and in its stores, plainer the more was lost."""
-    from cybertron2.wild import layer as WL
-    from cybertron2.wild.kinds import EATEN_SIGNS
     rec = ((here._w.s.get("wild") or {}).get("eaten") or {}).get(here.node)
     if not rec:
         return
@@ -156,7 +179,6 @@ def eaten(here, add) -> None:
 def mast(here, add) -> None:
     """The oaks' mast on this village's woods, as it comes (kinds.MAST_WINDOWS): heavy catkins or frost-blackened flowers in the
     spring, acorns thick or none in the autumn; the practised read what follows for the boar and the swine."""
-    from cybertron2.wild.kinds import MAST_SIGNS, MAST_WINDOWS, MAST
     w = here._w
     wild = w.s.get("wild") or {}
     st, land = wild.get("state"), wild.get("land") or {}
@@ -167,7 +189,6 @@ def mast(here, add) -> None:
         return
     cal = here.calendar()
     si, sd = ["spring", "summer", "autumn", "winter"].index(cal["season"]), int(cal["day"]) - 1
-    from cybertron2.wild import layer as WL
     m = WL.model(w)
     i = m.ids.index(land["home"][here.node])
     L = MAST["levels"]
@@ -196,8 +217,6 @@ def loads(here, add) -> None:
     """The fast kinds round this village (wild/loads.py): a load's level as it rises past its mark, read by the practised in the
     work it bears on (kinds.LOAD_READ) and by anyone; its harm on the field it fell on; and the year's markers on the day each comes,
     with the lore the practised hold of it (some of which holds and some not: kinds.MARKERS)."""
-    from cybertron2.wild import layer as WL
-    from cybertron2.wild.kinds import LOADS, LOAD_SIGNS, LOAD_READ, MARKERS
     w = here._w
     wild = w.s.get("wild") or {}
     st, land = wild.get("state"), wild.get("land") or {}
@@ -258,8 +277,6 @@ def when(here, add) -> None:
     shown the day a row starts to hold (a change, not a standing fact; on a run's first day all that holds is news), for kinds
     about the village; and the signs that lead the
     weather (kinds.WEATHER_LEADS) on the day they hold."""
-    from cybertron2.wild import layer as WL
-    from cybertron2.wild.kinds import WHEN, WEATHER_LEADS
     w = here._w
     wild = w.s.get("wild") or {}
     st, land = wild.get("state") or {}, wild.get("land") or {}
@@ -304,7 +321,6 @@ def when(here, add) -> None:
 def sites(here, add) -> None:
     """A village's sites (kinds.SITE_SIGNS): back at the start of their season (an expert reads the size against last year's and
     why), gone (empty that season), a dam standing (on a run's first day and when rebuilt) or broken, a rookery at the young corn."""
-    from cybertron2.wild.kinds import SITE_SIGNS
     w = here._w
     for sid, site in sorted(((w.s.get("wild") or {}).get("sites") or {}).items()):
         if site["node"] != here.node or site["parcel"] not in here.parcels():
@@ -364,8 +380,6 @@ def thaw(here, add) -> None:
     """Fowl back on the water with the thaw (brief 5 §4; kinds.OPEN_WATER; signs pass, 17 Nov): the first day not frozen after a frost
     that froze some of the village's water over; for fowlers, fewer than before when the great freeze held (REGIMES, frozen_run 4,
     which killed a share of them)."""
-    from cybertron2.wild import layer as WL
-    from cybertron2.wild.kinds import OPEN_WATER, REGIMES
     w = here._w
     wild = w.s.get("wild") or {}
     st = wild.get("state") or {}
@@ -403,9 +417,6 @@ def river(here, add) -> None:
     night); fish held below a shut dam, plain to anyone at its water; a weir's or a mill's gap set, that day and the next; the year's
     run against last year's, for the practised, the day after its window; a robber's traces at the traps in the water."""
     from cybertron2.engine import things as TH
-    from cybertron2.wild import layer as WL
-    from cybertron2.wild import runs as RU
-    from cybertron2.wild.kinds import RUN_SIGNS, RUNS
     w = here._w
     wild = w.s.get("wild") or {}
     st = wild.get("state") or {}
@@ -427,7 +438,6 @@ def river(here, add) -> None:
         if p["g"] == g:
             key = "held" if p.get("held") else p["dir"]
             now[(p["k"], key)] = now.get((p["k"], key), 0.0) + float(p["n"])
-    from cybertron2.wild import river as RV                                    # the run itself in bands, the flow, slackening,
     RV.day_signs(here, add)                                                    # otters and the fen (u8 §2.3, §3)
     for (k, key), n in sorted(now.items()):
         if n < 3.0 or key in ("down", "up"):                                   # a few fish are no run; the run's own rows are u8's
@@ -502,8 +512,6 @@ def river(here, add) -> None:
 def rare(here, add) -> None:
     """A rare regime the day it begins (and on a run's first day), with what the elders remember; and the legends' tales the old tell,
     on a run's first day, of a legendary beast alive in the world (D2-195)."""
-    from cybertron2.wild import layer as WL
-    from cybertron2.wild.kinds import LEGENDS
     w = here._w
     if not (w.s.get("wild") or {}).get("state"):
         return
@@ -527,8 +535,6 @@ def rare(here, add) -> None:
 def sick(here, add) -> None:
     """Disease (wild/diseases.py): a herd's new sick beasts the day they fall ill and the next, read by the practised in herding and
     by anyone; a disease rising past its mark among the wild hosts on the village's land, read by its practice (kinds.DISEASE_SIGNS)."""
-    from cybertron2.wild import layer as WL
-    from cybertron2.wild.kinds import DISEASE_SIGNS
     w = here._w
     for hid, h in sorted(here.herds().items()):
         for name, rec in sorted((h.get("ill") or {}).items()):
@@ -570,7 +576,6 @@ WEIR_BROKE = [
 
 def broke(b):
     """A weir's own signs of a break (`broke_signs`): (rows, context fields), or None for any other building."""
-    from cybertron2.wild import layer as WL
     if not WL.is_weir(b):
         return None
     return WEIR_BROKE, {"ice": "ice" in ((b.get("broke") or {}).get("by") or [])}
@@ -587,7 +592,6 @@ def practised(mind) -> set:
     only practised; the expert's reading at the expert's skill, u8 §0); a kind one knows well, its expert readings (D2-204 §5)."""
     from cybertron2.engine import knowledge as KN
     from cybertron2.engine.data import NOTICING, TECHNIQUES
-    from cybertron2.wild import methods as MT, river as RV
     out = set()
     for t in RV.WATER_CRAFTS:
         r = mind.know.get(t)
@@ -606,13 +610,11 @@ def practised(mind) -> set:
 
 def flow_is(here, v) -> bool:
     """A sign row's `when: {flow: [...]}`: the river's flow at the place today."""
-    from cybertron2.wild import river as RV
     return RV.flow_today(here._w, here.node) in v
 
 
 def spate(w, pid) -> bool:
     """The river in spate or flood tonight on a parcel on it."""
-    from cybertron2.wild import layer as WL
     return WL.flow_tonight(w, w.s["parcels"][pid]["node"]) in ("spate", "flood") and bool(WL._river_parcel(w, pid))
 
 
@@ -622,7 +624,6 @@ def rats(w, node) -> float:
     st = wild.get("state") or {}
     if "rats" not in (st.get("pop") or {}):
         return 0.0
-    from cybertron2.wild import layer as WL
     m = WL.model(w)
     home = (wild.get("land") or {}).get("home", {}).get(node)
     if home not in m.ids:
@@ -633,7 +634,6 @@ def rats(w, node) -> float:
 def kill_reading(kind):
     """How the practised read a beast a wild kind killed (kinds.KILL_READINGS) or a disease (kinds.DISEASE_SIGNS), and the expert's
     reading (kinds.EXPERT_KILL); None for a killer the wild does not know."""
-    from cybertron2.wild.kinds import DISEASE_SIGNS, EXPERT_KILL, KILL_READINGS
     r = KILL_READINGS.get(kind) or (DISEASE_SIGNS.get(kind) or {}).get("carcass")
     x = EXPERT_KILL.get(kind)
     return (r, x) if (r or x) else None

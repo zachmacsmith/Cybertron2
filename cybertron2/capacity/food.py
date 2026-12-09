@@ -11,6 +11,7 @@ from __future__ import annotations
 
 from cybertron2.engine.data import ITEMS, PHYSICS, TECHNIQUES
 from cybertron2.capacity.levels import COOK_FITTINGS
+from cybertron2.engine import night as NI
 
 EDIBLE = tuple(sorted(i for i, d in ITEMS.items() if float(d.get("food", 0) or 0) > 0))
 FOOD_TECHS = tuple(sorted(t for t, d in TECHNIQUES.items() if d.get("verb") == "make" and "food" in (d.get("tags") or [])
@@ -18,7 +19,6 @@ FOOD_TECHS = tuple(sorted(t for t, d in TECHNIQUES.items() if d.get("verb") == "
 
 
 def base(good, hearth=True) -> float:
-    from cybertron2.engine import night as NI
     return NI.eaten_worth(good, hearth)
 
 
@@ -74,7 +74,6 @@ WHERE = {"open": ("open_dry", ()), "hand": ("hand", ()), "house": ("store", ()),
 
 def rate(good, store, season="spring", cold=False) -> float:
     """The share of a good lost a night kept this way: night.spoil_rate, the engine's own rule."""
-    from cybertron2.engine import night as NI
     where, fits = WHERE[store]
     return min(1.0, NI.spoil_rate(PHYSICS, good, where, season, cold, fittings=fits))
 

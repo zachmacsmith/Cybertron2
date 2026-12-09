@@ -15,6 +15,8 @@ into the fen, the pinch where the edge meets a run, and the fen's and the thaw's
   big river.
 """
 from __future__ import annotations
+from cybertron2.engine import packs as PK
+from cybertron2.engine import waters as WA
 
 # K a unit of size of each water type (u1 §2, from fishing_ladder's anchors; default, calibrate); a unit of size read as the
 # generator's cell (basis §2, A7's default)
@@ -35,7 +37,6 @@ def _parcel(w, pid) -> dict:
 
 
 def _body(w, pid):
-    from cybertron2.engine import waters as WA
     bid = WA.body_of(w, pid) or (_parcel(w, pid).get("land") or {}).get("water_body")
     if bid is None:
         return None, {}
@@ -86,7 +87,6 @@ def shallows_K(w, pid) -> float:
 def seed_shallows(w) -> int:
     """At a world's making (D2-316, D2-317): every water and fen parcel of a world with the water pack gets its shallows, full; no
     switch takes them away. A parcel whose spec gives `shallows` keeps its own. Returns the parcels seeded."""
-    from cybertron2.engine import packs as PK
     if "water" not in PK.of(w):
         return 0
     n = 0

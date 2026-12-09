@@ -14,6 +14,14 @@ from dataclasses import dataclass, field
 from cybertron2.engine import farm as FM
 from cybertron2.engine.data import PHYSICS, TECHNIQUES
 from cybertron2.capacity import rotation as RO
+from cybertron2.capacity import cal as CAL
+from cybertron2.capacity.food import EDIBLE
+from cybertron2.engine import night as NI
+from cybertron2.engine import outcomes as OC
+from cybertron2.engine import renewal as RN
+from cybertron2.engine import waters as WA
+from cybertron2.engine import yields as YD
+from cybertron2.engine.data import CLEARING
 
 SOURCES = []                     # [(name, over, fn)]
 
@@ -59,7 +67,6 @@ def fields(ctx, par):
     plots = float(par["size"])
     ground = 1.0 if lv.name in ("best", "ceiling") else FM.ground_mult(ctx.w.p, par)
     if par["id"] in ctx.as_field:
-        from cybertron2.engine.data import CLEARING
         ground = float(CLEARING.get("fertility", {}).get(par["cover"], 1.0))
     yr = RO.best_year(ctx.window, ctx.year, lv, ground=ground, cal=list(ctx.cal(par["node"])), worth=ctx.worth_of, oxen_ok=ctx.reach.oxen >= 2
                       and ctx.reach.knows("plough"), crops_ok=tuple(ctx.reach.seed) or ("grain",), base=FM.base(par))
@@ -93,8 +100,6 @@ def msy(step, K) -> tuple:
 
 def _gatherers(key):
     """The gathering techniques that take this stock and give a food (TECHNIQUES: draws, gives, a yield kind yields.py reads)."""
-    from cybertron2.engine import yields as YD
-    from cybertron2.capacity.food import EDIBLE
     return [(t, d) for t, d in TECHNIQUES.items() if d.get("verb") == "gather" and d.get("draws") == key
             and (d.get("yield") or {}).get("kind") in YD.KINDS and d.get("gives") in EDIBLE]
 
@@ -102,8 +107,6 @@ def _gatherers(key):
 def _per_unit(ctx, t, d, S, K, b=1.0):
     """Food a unit of work at stock S: the mean of the act's own outcome (yields.dist), with the best tool and weapon the level and
     the world reach."""
-    from cybertron2.engine import yields as YD, outcomes as OC
-    from cybertron2.capacity import rotation as RO
     tm = RO.tool_mult(t, ctx.level.tools) if d.get("tools") else 1.0
     wpn = d.get("weapon") or {}
     armed = ctx.reach.tool("crude") and ("crude weapon" in ctx.reach.goods or "timber" in ctx.reach.goods) and ctx.level.tools != "bare"
@@ -123,9 +126,7 @@ def _usable(ctx, t, d) -> bool:
 
 def _steady(ctx, key, res):
     """The best steady take a night, and the stock it stands at, by the engine's own renewal step, for each year day."""
-    from cybertron2.engine import renewal as RN, night as NI
     top = max(float(res["K"]), float(res.get("run_K", 0) or 0))
-    from cybertron2.capacity import cal as CAL
     out, memo = [], {}
     for season in CAL.seasons(ctx.w):                                           # renewal reads the season (its ctx), not the frost
         if season not in memo:
@@ -140,11 +141,9 @@ def wild(ctx, par):
     """Every renewable stock on the parcel that a known gathering technique takes for food: plants, game, fish and whatever the data
     adds. Its steady take comes from the stock's own renewal rule (renewal.py), its yield a unit of work from the act's own outcome
     (yields.py), at the stock it stands at each day. Nothing here is particular to a stock."""
-    from cybertron2.engine import renewal as RN
     if par["id"] in ctx.as_field:
         return []
     out = []
-    from cybertron2.engine import waters as WA
     for key, res in (par.get("res") or {}).items():
         if RN.of(key, res) not in RN.NIGHTLY or float(res.get("K", 0)) <= 0 or not WA.lead(ctx.w, par["id"], key):
             continue                                                            # a water body's stock counted once (D2-229)

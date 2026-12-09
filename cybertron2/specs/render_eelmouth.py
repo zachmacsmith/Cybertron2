@@ -10,6 +10,15 @@ import contextlib
 import io
 import os
 import sys
+from cybertron2.engine import day as DY
+from cybertron2.engine import perceive as PC
+from cybertron2.engine import prompt as PR
+from cybertron2.engine import tags as TG
+from cybertron2.engine import view as VI
+from cybertron2.engine.here import Here
+from cybertron2.engine.here import Mind
+from cybertron2.engine.world import World
+from cybertron2.engine.world import load_spec
 
 ROOT = os.environ.get("CYB_ROOT") or os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, ROOT)
@@ -19,10 +28,6 @@ ARMS = {"main": "eelmouth.yaml"}                    # the old-prompt arm went wi
 
 
 def render(spec_path) -> dict:
-    from cybertron2.engine import day as DY
-    from cybertron2.engine import perceive as PC, prompt as PR, tags as TG, view as VI
-    from cybertron2.engine.here import Here, Mind
-    from cybertron2.engine.world import World, load_spec
     with contextlib.redirect_stdout(io.StringIO()):
         w = World(load_spec(spec_path))
     w.s["day"] = 0

@@ -26,6 +26,7 @@ import math
 import numpy as np
 
 from cybertron2.engine.data import CLIMATE
+from cybertron2.engine.world import merge
 
 
 def on(w) -> bool:
@@ -33,7 +34,6 @@ def on(w) -> bool:
 
 
 def params(w) -> dict:
-    from cybertron2.engine.world import merge
     over = dict((w.spec.get("climate") or {}))
     for k in ("era", "shocks", "moves", "era_pace", "reference"):       # `reference` is no longer read (D4-111)
         over.pop(k, None)

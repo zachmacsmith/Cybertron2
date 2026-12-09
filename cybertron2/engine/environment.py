@@ -8,6 +8,8 @@ Other systems read it: perception and noticing (visibility), decay (wet or dry, 
 from __future__ import annotations
 
 from cybertron2.engine.data import COVERS, ENV, SPELLS, TERRAIN, WEATHER
+from cybertron2.engine import climate as CL
+from cybertron2.engine import farm as FM
 
 WET = tuple(k for k, v in WEATHER.items() if v["wet"])
 
@@ -19,7 +21,6 @@ def spell(w, day=None) -> str:
     for sp in w.spec.get("spells") or []:
         if int(sp["from"]) - 1 <= day <= int(sp["to"]) - 1:
             return sp["kind"]
-    from cybertron2.engine import climate as CL
     if CL.on(w):
         return CL.spell(w, day)
     return "normal"
@@ -32,7 +33,6 @@ def _fixed(w, day):
 def scheduled(w, day=None) -> bool:
     """Whether a day's weather comes from the weather scheduler (climate.py, D4-109): the world has one, and neither a fixed day
     nor a hand-written spell overrides it."""
-    from cybertron2.engine import climate as CL
     day = w.d if day is None else day
     return CL.on(w) and not _fixed(w, day) and not any(int(sp["from"]) - 1 <= day <= int(sp["to"]) - 1 for sp in w.spec.get("spells") or [])
 
@@ -54,7 +54,6 @@ def weather(w, at, day=None) -> str:
     fixed = _fixed(w, day)
     if fixed:
         return fixed
-    from cybertron2.engine import climate as CL
     if scheduled(w, day):
         return CL.label(w, at, day)
     table = SPELLS[spell(w, day)]
@@ -73,7 +72,6 @@ def weather(w, at, day=None) -> str:
 
 def values(w, at, day=None) -> dict | None:
     """The day's physical weather at a place (temp, low, rain, wind, fog, storm) where the scheduler gives it, else None."""
-    from cybertron2.engine import climate as CL
     place(w, at)
     return CL.env(w, at, day) if scheduled(w, day) else None
 
@@ -112,7 +110,6 @@ def _today_events(w, node):
 
 def crop_high(w, parcel) -> bool:
     p = w.s["parcels"][parcel]
-    from cybertron2.engine import farm as FM
     c = FM.main_crop(p)                                                        # the field's largest standing crop (D2-172)
     if not c or c.get("area_left", 0) <= 1e-6 or p["cover"] != "field":
         return False
@@ -171,7 +168,6 @@ def visibility(w, node, parcel=None, sense="sight", night=False, moon=False, qui
 def weather_lets(w, at, sense="sight") -> float:
     """How much the day's weather at a place lets a sense through: from its values with the scheduler (rain by the mm, falling snow,
     fog; wind and rain masking sound: D4-111), else from the day's label."""
-    from cybertron2.engine import climate as CL
     if sense not in ("sight", "sound"):
         return 1.0
     place(w, at)

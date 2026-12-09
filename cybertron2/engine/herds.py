@@ -21,6 +21,11 @@ import math
 from cybertron2.engine import farm as FM, layout as LY
 from cybertron2.engine.data import FENCES, HERDS
 from cybertron2.engine.farm import ROLES
+from cybertron2.engine import environment as EV
+from cybertron2.engine import tags as TG
+from cybertron2.engine import things as TH
+from cybertron2.engine.data import TECHNIQUES
+from cybertron2.engine.data import THINGS
 
 
 def night(w, rec) -> None:
@@ -132,8 +137,6 @@ def target(w, h, pid) -> str:
 def gadding(w, h) -> bool:
     """Cattle gadding in the heat (brief 2 K1): a hot, still summer day (the place's weather values, D4-109) with the herd on open
     grazing and no water or wood on its parcel or next to it: the flies drive them through their fence."""
-    from cybertron2.engine import environment as EV
-    from cybertron2.engine.data import HERDS
     gd = HERDS.get("gad")
     if not gd or h.get("kind", "cattle") != "cattle" or w.calendar()["season"] != "summer":
         return False
@@ -303,8 +306,6 @@ def _on_road(w, hid, rec):
 
 
 def _road_carcass(w, hid, role, rid, pos, rng) -> str:
-    from cybertron2.engine import things as TH
-    from cybertron2.engine.data import TECHNIQUES, THINGS
     cr = THINGS["carcass_road"]
     u = rng.random()
     if u < float(cr["none"]):
@@ -487,7 +488,6 @@ def lead_ox(w, name, hid, rid, pos) -> str:
         w.apply("claim", node, thing=("herd", new), claimant=cl["claimant"], rights=cl["rights"], grounds=cl["grounds"])
     base = w.s["herds"][hid].get("base_name") or w.s["herds"][hid]["name"]
     led = base if FM.head(w.s["herds"][hid]) == 0 else f"an ox of {base}"           # the whole herd, or one ox from it
-    from cybertron2.engine import tags as TG
     led = TG.label(led, w.s["herds"][new].get("tag"))                          # its own tag (D4-68)
     for f, v in (("name", led), ("pack", True), ("with", name), ("parcel", None),
                  ("pos", pos), ("node", rid)):

@@ -10,6 +10,9 @@ household's order.
 from __future__ import annotations
 
 from cybertron2.engine.data import FORESTS, ITEMS
+from cybertron2.engine import environment as EV
+from cybertron2.engine.data import PHYSICS
+from cybertron2.engine.data import RESOURCES
 
 KINDS = FORESTS["kinds"]
 
@@ -33,7 +36,6 @@ def seed(cover: str, size: int, state: dict, year: float = 24.0) -> dict:
         return out
     if isinstance(w, dict) and "K" in w:                                       # an older world: its trees as given
         c = KINDS["copse"]
-        from cybertron2.engine.data import RESOURCES
         K = float(w["K"]) * float(RESOURCES["wood"].get("spec_unit", 1.0))   # its old timber in 25 kg ones (D2-288)
         out["young"] = {"S": round(K * c["young"] / c["trees"], 4), "K": round(K * c["young"] / c["trees"], 4), "r": c["regrow"] / year}
         out["dead"] = {"S": round(K * c["dead"] / c["trees"], 4), "K": round(K * c["dead"] / c["trees"], 4), "r": 0.0}
@@ -72,7 +74,6 @@ def night(w) -> list:
     year = float(w.year_days())
     from cybertron2.engine import night as NI, renewal as RN
     slow = float(w.p["regrow_winter"]) if NI.slow_season(w.calendar()["season"]) else 1.0
-    from cybertron2.engine import environment as EV
     gale_at = {}                                                                # the gale where each wood stands (D4-109)
     grazed = {h.get("parcel") for h in w.s["herds"].values() if h.get("count", 0) > 0}
     changed = []
@@ -122,7 +123,6 @@ def heat_of(goods: dict, order=None) -> float:
 
 
 def fuel_order() -> list:
-    from cybertron2.engine.data import PHYSICS
     return list(PHYSICS["heat"]["order"])
 
 
