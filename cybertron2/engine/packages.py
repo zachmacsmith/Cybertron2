@@ -8,8 +8,8 @@ each named function is checked, from its source, to take the arguments the core 
 A manifest fills three kinds of slot (QA-67):
 
 - **hooks** (`HOOKS`): {point: ref or refs}, each point's arguments declared once; the core reads `hook("work.lead")`.
-  `work` (a technique's work, the tend act), `day` (the day's steps), `signs` (what is sensed), `building` (a building's line, a
-  rate at its fittings), `place` (spate, rats, what is stocked).
+  `work` (a technique's work, the tend act), `day` (the day's steps), `signs` (what is sensed), `building` (its own fields as it
+  is made, its line, a rate at its fittings), `place` (spate, rats, what is stocked).
 - **keyed records** (`RECORDS`): (key, {part: ref}), each part's arguments declared; the core reads `records(name)` or
   `keyed(name, key)`. `renewal` (a nightly rule: rule, context, after), `monuments` (a monument kind: site, upgrade, repair, sound,
   broke_signs).
@@ -102,7 +102,8 @@ HOOKS = {
               "facts": 2,              # (here, add): signs after the place's own facts
               "kill_reading": 1,       # (killer) -> (reading, expert's reading) or None: how a beast killed by it is read
               "practised": 1},         # (mind) -> set: readings a package gives one (a row's knows)
-    "building": {"line": 2,             # (here, building) -> words: added to a building's line as anyone sees it
+    "building": {"made": 1,             # (building as given) -> {field: value}: a package's own fields on a building made or raised
+                 "line": 2,             # (here, building) -> words: added to a building's line as anyone sees it
                  "fitting_rate": 3},    # (here, building, fittings) -> factor: a rate on work at a building's fittings
     "place": {"spate": 2,       # (w, parcel id) -> bool: water in spate or flood on a parcel tonight
               "rats": 2,        # (w, node) -> rats a km2 about a place

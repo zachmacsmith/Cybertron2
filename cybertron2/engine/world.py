@@ -183,11 +183,8 @@ class World:
             if b["monument"] not in MONUMENTS:                                  # a package's monument with the package off
                 raise ValueError(f"building {bid}: no monument {b['monument']!r} (its package is not installed: packages.INSTALLED)")
             BD.monument(s, bid, b["monument"])
-        for k in ("crew", "gap", "sections"):                                   # a weir's crew, a weir's or a mill's gap (brief 5 §3), and a
-                                                                                # weir's sections (D2-210), seeded or raised: the wild's fields,
-                                                                                # written here until a package's building hook (milestone 6)
-            if b.get(k) is not None:
-                s["buildings"][bid][k] = list(b[k]) if isinstance(b[k], list) else b[k]
+        for f in PKG.hook("building.made"):                                     # a package's own fields (`building.made`): a weir's crew,
+            BD.given(s, bid, f(b))                                              # a weir's or a mill's gap, a weir's sections
         BD.seeded(s, bid, description=b.get("description"), by=b.get("household") or "", lines=b.get("lines"),
                   fitting_work=b.get("fitting_work"), lasts_until=b.get("lasts_until"))
 

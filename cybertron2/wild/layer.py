@@ -3040,6 +3040,12 @@ def mills(w, node) -> list:
             and (b.get("fittings") or {}).get("water wheel") and has_gap(w, b)]
 
 
+def made(b) -> dict:
+    """The wild's fields on a building as it is made, seeded or raised (`building.made`): a weir's crew, a weir's or a mill's gap
+    (brief 5 §3), a weir's sections (D2-210)."""
+    return {k: list(b[k]) if isinstance(b[k], list) else b[k] for k in ("crew", "gap", "sections") if b.get(k) is not None}
+
+
 def sections_now(w, at, bid, secs) -> None:
     """A weir's sections now (D2-210): worn tonight, mended, built or rebuilt in timber."""
     w.apply("set", at, ref=("building", bid), field="sections", value=secs)

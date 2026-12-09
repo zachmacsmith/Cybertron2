@@ -37,6 +37,15 @@ def monument(s, bid, kind) -> None:
     s["buildings"][bid]["monument"] = kind
 
 
+def given(s, bid, fields: dict) -> None:
+    """A package's own fields on a building as it is made, seeded or raised (the `building.made` point): a weir's crew, gap and
+    sections; never a core field."""
+    clash = set(fields) & set(s["buildings"][bid])
+    if clash:
+        raise ValueError(f"building {bid}: a package may not set the core's fields {sorted(clash)}")
+    s["buildings"][bid].update(fields)
+
+
 def seeded(s, bid, description=None, by="", lines=(), fitting_work=None, lasts_until=None) -> None:
     """What a world file gives a building beyond its record: words described on it (D2-169) and lines written on it, a fitting
     begun with its work left, the night a seeded camp falls."""
