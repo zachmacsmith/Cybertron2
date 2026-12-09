@@ -270,3 +270,15 @@ def test_the_structure_measures_only_fall():
                 "woods slot kinds": M.slot_kinds("cybertron2.engine.features.woods.package")})
     over = {k: (n, OTHER[k]) for k, n in got.items() if n > OTHER[k]}
     assert not over, f"rose (now, ceiling): {over}"
+
+
+# A feature's underscore names used from outside its folder (9 Dec, DA-24 section 3): none from the engine or the tools; the tests'
+# uses are counted per feature and may only fall (QA-93: they move to the public path or into the feature's own tests).
+PRIVATE = {"cybertron2": {}, "tools": {}, "tests": {"wild": 88, "herding": 9, "life": 8, "farming": 1}}
+
+
+def test_private_uses_only_fall():
+    for where, ceiling in PRIVATE.items():
+        got = M.private_uses(where)
+        over = {f: (n, ceiling.get(f, 0)) for f, n in got.items() if n > ceiling.get(f, 0)}
+        assert not over, f"{where}: rose (now, ceiling): {over}"

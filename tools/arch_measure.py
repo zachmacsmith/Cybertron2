@@ -510,6 +510,32 @@ def feature_use(feat) -> dict:
             "outside": sum(1 for m in importers if not m.startswith(eng)),
             "names": len(names), "past interface": len(past) if iface else len(importers), "reads": reads}
 
+def private_uses(where="tests") -> dict:
+    """Per feature, the uses of its underscore names from outside its folder (an import of one, or an attribute through an alias of
+    one of its modules), in `where` ("cybertron2", "tools" or "tests"): the conventions Python does not enforce, counted."""
+    pre = "cybertron2.engine.features"
+    out = collections.Counter()
+    for p in sorted((ROOT / where).rglob("*.py")):
+        rel = str(p.relative_to(ROOT))
+        tree = ast.parse(p.read_text())
+        alias = {}
+        for n in ast.walk(tree):
+            if isinstance(n, ast.ImportFrom) and n.module and (n.module == pre or n.module.startswith(pre + ".")):
+                sub = n.module[len(pre) + 1:].split(".")[0] if n.module != pre else None
+                for a in n.names:
+                    feat = sub or a.name
+                    if f"engine/features/{feat}/" in rel:
+                        continue
+                    if a.name.startswith("_") and not a.name.startswith("__"):
+                        out[feat] += 1
+                    alias[a.asname or a.name] = feat
+        for n in ast.walk(tree):
+            if (isinstance(n, ast.Attribute) and isinstance(n.value, ast.Name) and n.value.id in alias
+                    and n.attr.startswith("_") and not n.attr.startswith("__")):
+                out[alias[n.value.id]] += 1
+    return dict(out)
+
+
 def main():
     o = outside()
     print("| record | writes outside its owner | reads outside its owner | owner |")
