@@ -13,7 +13,7 @@ import os
 import time
 from pathlib import Path
 
-from cybertron2.engine import branch as BR, day as DY, journal as JN, prompt as PR, scheduler as SC
+from cybertron2.engine import branch as BR, day as DY, journal as JN, prompt as PR, scheduler as SCH
 from cybertron2.engine.converse import Conversations
 from cybertron2.engine.day import Abandoned, HumanTurn, UsageStop
 from cybertron2.engine.here import Here, Mind
@@ -217,7 +217,7 @@ def run(spec_path, out_dir, backend=None, days=None, workers=12, bots=False, see
     day = start_day
     step = None                                                             # the journal step open, if any
     try:
-        sched = SC.Scheduler()                                              # the day as recurring events (DA-16)
+        sched = SCH.Scheduler()                                              # the day as recurring events (DA-16)
         sched.daily(start_day, [(name, t, s) for name, t, s, _ in DY.DAY])
         for ev in sched.run(w.days):
             day = ev.day
