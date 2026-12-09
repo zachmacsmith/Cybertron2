@@ -575,3 +575,14 @@ def test_a_day_is_a_chain_of_parcels_in_the_order_of_ones_acts():
     assert r2[-1] == end
     _LY.routes(w, t)
     assert t["route"][name] == r2 and _LY.passed(w, name) == set(r2) - {"wy_copse", "wy_meadow"}
+
+
+def test_the_day_registers_the_fuse_kinds_of_herds_on_the_road_as_it_loads():
+    """Herds on the road live in herding (road.py); the day loads them, so a fresh process has their fuse kinds before any night."""
+    import subprocess
+    import sys
+    code = ("import cybertron2.engine.day, cybertron2.engine.fuse as F; "
+            "assert {'herd', 'split'} <= set(F.SOURCES) & set(F.DETECT); "
+            "assert {('herd', 'drive on'), ('herd', 'accompany'), ('split', 'let them go')} <= set(F.CHOICES)")
+    r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr[-2000:]
