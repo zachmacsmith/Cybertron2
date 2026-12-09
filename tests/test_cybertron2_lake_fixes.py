@@ -141,6 +141,7 @@ def test_fish_go_on_the_hearth_rack_as_a_batch_and_dry_to_half():
 from cybertron2.engine import perceive as PC
 from cybertron2.engine.owners import body as BO
 from cybertron2.engine.features.wild import riverside as WRS
+from cybertron2.engine.features.wild import conditions as WCN
 
 
 def texts(w, who="Ralf"):
@@ -249,7 +250,7 @@ def test_fowl_come_back_on_the_thaw_and_fowlers_see_fewer_after_a_great_freeze(m
     from cybertron2.engine.features.wild import layer as WL2
     w = world()
     w.s["day"] = max(1, w.d)
-    monkeypatch.setattr(WL2, "frozen_run", lambda w_, node, day=None, most=6: 0 if day == w.d else 6)
+    monkeypatch.setattr(WCN, "frozen_run", lambda w_, node, day=None, most=6: 0 if day == w.d else 6)
     m, land = WL2.model(w), w.s["wild"]["land"]
     ri = next(i for i, a in enumerate(m.ids) if land["areas"][a]["kind"] == "ring" and land["areas"][a]["node"] == "Meresby")
     w.s["wild"]["state"]["pop"]["wildfowl"][ri] = 40.0                          # fowl in the ring, water in it

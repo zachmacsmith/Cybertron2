@@ -17,6 +17,7 @@ from cybertron2.engine.features.herding import state as HO
 from cybertron2.landgen import write as W
 from cybertron2.engine.features.wild import ecology as WEC, kinds as WK
 from cybertron2.engine.features.wild import groups as WGR
+from cybertron2.engine.features.wild import conditions as WCN
 
 
 @pytest.fixture(scope="module")
@@ -757,7 +758,7 @@ def test_a_hard_frost_sends_the_boar_to_the_stores_and_a_shut_door_keeps_most_ou
     from cybertron2.engine import night as N
     def store_lost(shut):
         w, WL = _summer_world(generated)
-        monkeypatch.setattr(WL, "frozen_run", lambda w_, node, day=None, most=6: 3)
+        monkeypatch.setattr(WCN, "frozen_run", lambda w_, node, day=None, most=6: 3)
         for pid, par in w.s["parcels"].items():                                      # no field to go to: only the stores
             for _, _, c in __import__("cybertron2.engine.features.farming.farm", fromlist=["x"]).standing(par):
                 c["left"], c["area_left"] = 0.0, 0.0
@@ -780,8 +781,8 @@ def test_the_rut_makes_red_deer_bold_and_easier_to_come_on(generated):
     m, ri = _ring(w, WL)
     st = w.s["wild"]["state"]
     autumn = next(d for d in range(40) if w.calendar(w.d + d)["season"] == "autumn")
-    e0 = WL.effects(w, "s1", "red deer", m, st, ri)
-    e1 = WL.effects(w, "s1", "red deer", m, st, ri, day=w.d + autumn)
+    e0 = WCN.effects(w, "s1", "red deer", m, st, ri)
+    e1 = WCN.effects(w, "s1", "red deer", m, st, ri, day=w.d + autumn)
     assert e1["bold"] > e0["bold"] and e1["detect"] > e0["detect"]
 
 
@@ -795,7 +796,7 @@ def test_a_hunted_wood_empties_of_deer_and_keeps_their_group_off_the_fields(gene
     before = float(w.s["wild"]["state"]["pop"]["red deer"][ri])
     N.night(w)
     assert float(w.s["wild"]["state"]["pop"]["red deer"][ri]) < before                   # they moved out
-    assert WL.effects(w, "s1", "red deer", m, w.s["wild"]["state"], ri)["drive"] < 1.0       # and keep off the fields
+    assert WCN.effects(w, "s1", "red deer", m, w.s["wild"]["state"], ri)["drive"] < 1.0       # and keep off the fields
 
 
 def test_a_watch_at_the_gap_meets_the_sounder_before_it_reaches_the_field(generated):
@@ -1033,8 +1034,8 @@ def test_a_heronry_troubled_in_spring_leaves_for_good_and_a_hard_winter_halves_i
     assert w.s["wild"]["sites"][sid].get("gone") is not None
     w2 = build(world, history=2)
     sid2, pid2 = _a_site(w2, "heronry")
-    real = WL.cond
-    monkeypatch.setattr(WL, "cond", lambda w_, node, c, *a, **k: True if "hard_winter" in (c or {}) else real(w_, node, c, *a, **k))
+    real = WCN.cond
+    monkeypatch.setattr(WCN, "cond", lambda w_, node, c, *a, **k: True if "hard_winter" in (c or {}) else real(w_, node, c, *a, **k))
     w2.s["day"] = next(d for d in range(1, 40) if w2.calendar(d)["season"] == "spring" and w2.calendar(d)["day"] == 1)
     WL._sites_night(w2, WL.model(w2), w2.s["wild"]["state"])
     assert w2.s["wild"]["sites"][sid2]["size"] < 20.0 and w2.s["wild"]["sites"][sid2]["why"] == "crash"
@@ -1141,11 +1142,11 @@ def test_a_great_freeze_kills_the_fowl_and_the_old_remember_the_last(generated, 
     world = _two(generated)
     world["agents"]["Tom"]["stage"] = "elder"
     w, WL = _summer_world(world)
-    monkeypatch.setattr(WL, "frozen_run", lambda w_, node, day=None, most=6: 5)
+    monkeypatch.setattr(WCN, "frozen_run", lambda w_, node, day=None, most=6: 5)
     m = WL.model(w)
     st = w.s["wild"]["state"]
     st["pop"]["wildfowl"] = [10.0] * m.n
-    WL._regime_kills(w, m, st)
+    WCN._regime_kills(w, m, st)
     assert max(st["pop"]["wildfowl"]) < 10.0
     w.s["day"] = 0
     tom, ann = _read(w, "Tom", "#wildrare"), _read(w, "Ann", "#wildrare")

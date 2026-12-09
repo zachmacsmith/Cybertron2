@@ -19,6 +19,7 @@ from cybertron2.engine.features.wild import runs as RU, water as WT
 from cybertron2.engine.owners import people as PE
 from tests.test_cybertron2_water5_river import adults, do, fresh, morning, pulse, river, water   # noqa: F401
 from cybertron2.engine.features.wild import riverside as WRS
+from cybertron2.engine.features.wild import conditions as WCN
 
 
 def _knows(w, who, tech, level="known"):
@@ -324,9 +325,8 @@ def test_shallows_signs_read_the_parcels_own_stock(river):
 @pytest.mark.parametrize("run,river_ice,big_ice", [(0, "open", "open"), (1, "edges", "open"), (2, "edges", "edges"),
                                                    (4, "over", "edges"), (5, "over", "over")])
 def test_ice_by_water_type(river, monkeypatch, run, river_ice, big_ice):
-    from cybertron2.engine.features.wild import layer as WL
     w = fresh(river)
-    monkeypatch.setattr(WL, "frozen_run", lambda w_, node, day=None, most=6: run)
+    monkeypatch.setattr(WCN, "frozen_run", lambda w_, node, day=None, most=6: run)
     pid = water(w, "Saltwell")
     monkeypatch.setattr(WT, "_big_stretch", lambda w_, node: False)
     assert WT.ice(w, pid) == river_ice

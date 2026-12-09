@@ -138,7 +138,9 @@ READS = {  # per record kind: places that reach it from outside its owner
 # module once, at its top (the data tables, things, signs, a building's buildings), not again inside each function that reads it
 # (149 -> 102); the vermin's dry stores are read from the stores module it already imports, and unused imports are gone (102 -> 101).
 # methods.py and rows.py keep their inner imports of data: data loads them while it is made.
-OTHER = {"largest import cycle": 39, "imports inside functions": 319, "wild imports out of its folder": 101, "modules wild imports": 35, "wild slot kinds": 19,
+# imports inside functions 319 -> 317 (9 Dec, DA-24): the conditions moved to wild/conditions.py, and water.py's two inner imports
+# of layer, unused after it, are gone.
+OTHER = {"largest import cycle": 39, "imports inside functions": 317, "wild imports out of its folder": 101, "modules wild imports": 35, "wild slot kinds": 19,
          "core reads of the packages": 48,
          "woods imports out of its folder": 6, "modules woods imports": 6, "woods slot kinds": 5}
 
