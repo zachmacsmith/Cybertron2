@@ -3,6 +3,8 @@ work.Work and leaves on it what came of it; the verb closes the act."""
 from __future__ import annotations
 
 from cybertron2.engine.features.wild import layer as WL
+from cybertron2.engine.features.wild import carrion as WCA
+from cybertron2.engine.features.wild import notices as WNO
 from cybertron2.engine.features.wild import willow as WI
 
 
@@ -69,7 +71,7 @@ def watch(w) -> None:
 
 def meet(here, pid):
     """A beast lying up by its kill at the site (brief 3 §3): met before the work."""
-    return WL.cache_meet(here, pid)
+    return WCA.cache_meet(here, pid)
 
 
 def extra(w) -> None:
@@ -86,7 +88,7 @@ def extra(w) -> None:
 
 
 def notices(here, mind, tech, key) -> str:
-    return WL.work_notices(here, mind, tech, key)
+    return WNO.work_notices(here, mind, tech, key)
 
 
 def lead(here, t, a):

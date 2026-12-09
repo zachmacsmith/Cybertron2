@@ -71,12 +71,12 @@ from cybertron2.engine.features.wild.kinds import WARY
 from cybertron2.engine.features.wild.kinds import WARY_WORDS
 from cybertron2.engine.features.wild.kinds import WATER_ROBBERS
 from cybertron2.engine.features.wild.kinds import WHEN
-from cybertron2.engine.features.wild.kinds import WORK_NOTICES
 from cybertron2.engine.features.wild.methods import LOAD_NAMES
-from cybertron2.engine.features.wild.plants import EXPERT as PEX
 
 KG_PER_FOOD = 10.0             # an engine food (365/Y real person-days, node_ecology.md) as kg of grain or forage (calibrate)
 from cybertron2.engine.stores import VERMIN as DRY_STORES             # what wild kinds get at in a store: ITEMS `vermin` (u5 §5)
+from cybertron2.engine.features.wild import herd_sickness as WHS
+from cybertron2.engine.features.wild import carrion as WCA
 EGG_KG = 0.045                  # an egg in shell, kg (a medieval hen's small egg): the egg good is a kg of eggs (D2-258), so an egg is
                                 # 0.027 food at its 0.6 a kg (was EGG_FOOD 0.02 an egg on a 0.1-weight good of 0.6 food)
 HENS_A_HOUSE = 6                # hens a household keeps, seeded with the wild pack (calibrate)
@@ -200,10 +200,10 @@ def night(w, rec) -> None:
     harvest = _follow_harvest(w, m, st, real)                             # the vermin come in to full stores
     scale, pools = _shared_pre(w, m, st)                                  # what the land's plants hold for the wild kinds (D2-202)
     scale["stores"] = harvest
-    lent = _dead_to_pool(w, m, st)                                        # the dead lying open feed the carrion eaters (brief 3 §3)
+    lent = WCA._dead_to_pool(w, m, st)                                        # the dead lying open feed the carrion eaters (brief 3 §3)
     WA.to_wild(w, m, st)                                                  # a water body's fish, as full as its stock (D2-229)
     eff = WEC.step(m, st, eco_day(w), weather(w, sorted(set(m.nodes)), w.d), draws(w, eco_day(w)), scale=scale)
-    _dead_from_pool(w, m, st, eff, lent)
+    WCA._dead_from_pool(w, m, st, eff, lent)
     _regime_kills(w, m, st)                                               # a great freeze (L4)
     place = m.nodes[0]
     w.apply("set_wild", place, path=["state"], value=st)
@@ -244,7 +244,7 @@ def night(w, rec) -> None:
     if eaten or (w.s["wild"].get("eaten") or {}):
         w.apply("set_wild", place, path=["eaten"], value=eaten)
     out["loads"] = _loads(w, m, st)
-    out["sick"] = _herds_sick(w, m, st)
+    out["sick"] = WHS._herds_sick(w, m, st)
     w._flock_budget = flock_budget
     out["groups"] = _groups(w, m, st)
     for node, fb in sorted(flock_budget.items()):                         # what the flock did not take in a raid it grazed as before
@@ -336,74 +336,6 @@ def _loads(w, m, st) -> dict:
     return {"hits": hits, "fed": fed}
 
 
-def _herds_sick(w, m, st) -> dict:
-    """Disease in kept herds (kinds.DISEASES with `kept`): each night a herd's healthy beasts are infected from the sick share of
-    the herds on its parcel, beside it and in its village, from the wild hosts' prevalence on its village's land, and now and then
-    from beyond; after its course a sick beast dies (a carcass that reads as the disease's) or recovers, immune. A herd carries its
-    sickness where it is driven, so it travels between villages with the beasts. All through `set` and the engine's carcasses."""
-    from cybertron2.engine import things as TH
-    from cybertron2.engine.data import TECHNIQUES
-    land = w.s["wild"]["land"]
-    dis = st.get("dis") or {}
-    out = {}
-    herds = {hid: h for hid, h in sorted(w.s["herds"].items()) if HG.head(h) > 0 and h.get("node") in w.s["nodes"]}
-    for name, d in sorted(DISEASES.items()):
-        if not d.get("kept"):
-            continue
-        hosts = {hid: h for hid, h in herds.items() if h.get("kind") in d["kept"]}
-        sick = {hid: sum(int(c["n"]) for c in ((h.get("ill") or {}).get(name) or {}).get("sick", [])) for hid, h in hosts.items()}
-        share = lambda pick: (sum(sick[x] for x in pick) / max(1, sum(HG.head(hosts[x]) for x in pick))) if pick else 0.0
-        for hid, h in hosts.items():
-            node, par = h["node"], h.get("parcel")
-            rec = dict(((h.get("ill") or {}).get(name)) or {"sick": [], "immune": 0})
-            rng = w.rng("wild-sick", w.d, hid, name)
-            same = [x for x, o in hosts.items() if o["node"] == node and o.get("parcel") == par]
-            near = [x for x, o in hosts.items() if o["node"] == node and o.get("parcel") in (w.s["parcels"].get(par) or {}).get("adj", [])]
-            town = [x for x, o in hosts.items() if o["node"] == node]
-            ai = land.get("home", {}).get(node)
-            wild_i = float((dis.get(name) or [0.0] * m.n)[m.ids.index(ai)]) if ai in m.ids else 0.0
-            press = float(d["beta"]) * share(same) + float(d["near"]) * share(near) + float(d["node"]) * share(town) + float(d["wild_beta"]) * wild_i
-            n = HG.head(h)
-            healthy = max(0, n - sick[hid] - int(rec["immune"]))
-            new = sum(1 for _ in range(healthy) if rng.random() < 1 - math.exp(-press))
-            if not any(sick[x] for x in town) and not new and hid == town[0] and rng.random() < float(d["arrive"]) / w.year_days():
-                new = 1 if healthy else 0                                      # from beyond: a beast bought, a drove passing
-            cohorts, died = [], 0
-            for c in rec["sick"]:
-                if w.d - int(c["day"]) >= int(d["course"]):
-                    k = sum(1 for _ in range(int(c["n"])) if rng.random() < float(d["mortality"]))
-                    died += k
-                    rec["immune"] = int(rec["immune"]) + int(c["n"]) - k
-                else:
-                    cohorts.append(c)
-            if new:
-                cohorts.append({"day": w.d, "n": new})
-            for _ in range(died):
-                h = w.s["herds"][hid]
-                roles = [r for r in ("young", "cows", "oxen", "bulls") if int(h.get(r, 0)) > 0]
-                if not roles:
-                    break
-                role = roles[int(rng.random() * len(roles))]
-                HG.lose(w, node, hid, role)
-                TH.leave_carcass(w, node, HG.ROLE_WORD[role][0], h["name"], [c["claimant"] for c in w.claims_on(("herd", hid))], "sick",
-                                 TECHNIQUES["slaughter"]["yield"]["gives"][role], parcel=h.get("parcel"), by=name)
-            rec["immune"] = min(int(rec["immune"]), HG.head(w.s["herds"][hid]))
-            rec["sick"] = cohorts
-            if new:
-                rec["new"] = w.d
-            ill = dict(w.s["herds"][hid].get("ill") or {})
-            if rec["sick"] or rec["immune"] or name in ill:
-                ill[name] = rec
-                if ill != (w.s["herds"][hid].get("ill") or {}):
-                    HG.sicken(w, node, hid, ill)
-            if new or died:
-                out[hid] = {"disease": name, "new": new, "died": died}
-                if died:
-                    w.event(node, "herd", f"{died} of {h['name']} died of a sickness in the night", about=[f"herd:{hid}"], salience=0.6,
-                            tags=["animals", "danger"])
-    return out
-
-
 def guard(here, pid, y, place_name) -> str:
     """A guard on a field against a load (picking slugs by lantern, topping the beans): cuts its harm there for some days."""
     lit = bool(y.get("night")) and here.carried().get(LIGHT["item"], 0.0) >= 1          # work at night by a tallow light (brief 3
@@ -433,85 +365,6 @@ def _thin(here, pid, load, share) -> None:
     lv = list(L["level"][load])
     lv[i] = round(float(lv[i]) * (1 - share * part), 4)
     here.apply("set_wild", path=["state", "loads", "level", load], value=lv)
-
-
-WATER_COVERS = ("water", "fen", "saltmarsh")
-
-
-def work_notices(here, mind, tech, key) -> str:
-    """What one notices while working a parcel (kinds.WORK_NOTICES): by the technique (any wild hunt reads "hunt"), for a kind about
-    the village (in its ring), under a condition; each row by the one rule (D4-75: own x visibility x the eye), read by the practised,
-    the expert or anyone; a find picked up. A process of its own, as the road's notices and the hunt's."""
-    from cybertron2.engine import environment as EV, perceive as PC, signs as SG, things as TH
-    from cybertron2.engine.data import NOTICING, TECHNIQUES
-    from types import SimpleNamespace
-    w = here._w
-    if not on(w) or not (w.s.get("wild") or {}).get("state"):
-        return ""
-    y = (TECHNIQUES[tech].get("yield") or {}).get("kind")
-    par = here.parcels()[key]
-    group = tech if tech in WORK_NOTICES else ("hunt" if y == "wild_take" else None)
-    if group == "hunt" and par.get("cover") in WATER_COVERS:               # set gear in water and the edge: the water's own rows,
-        group = "water"                                                    # never the wood's finds (u2 §6 fault 15)
-    if group is None or not WORK_NOTICES.get(group):
-        return ""
-    st, land = w.s["wild"]["state"], w.s["wild"]["land"]
-    m = model(w)
-    ri = next((i for i, a in enumerate(m.ids) if land["areas"][a]["kind"] == "ring" and land["areas"][a]["node"] == here.node), None)
-    rng = here.rng("wild-work-notice", here.day, here.name, tech)
-    eye = TH.eye(w, here.name)
-    know = PC.practised(mind)
-    rows = []
-    for n_ in WORK_NOTICES[group]:
-        k = n_.get("kind")
-        if k is not None and (ri is None or k not in st["pop"] or float(st["pop"][k][ri]) * float(m.km2[ri]) < 1.0
-                              or float(st["pop"][k][ri]) < float(n_.get("least", 0.0))):
-            continue
-        if not cond(w, here.node, n_.get("if"), k, m, st, ri):
-            continue
-        if n_.get("cover") and par["cover"] not in n_["cover"]:
-            continue
-        if n_.get("mast_coming"):
-            M = st.get("mast") or {}
-            prev = (M.get("years") or {}).get(str(eco_day(w) // w.year_days() - 1))
-            if prev == MAST["levels"]["heavy"] or int(M.get("budget", 0)) + 1 < int(M.get("th", 3)) or any(st.get("flower_frost") or []):
-                continue
-        if n_.get("berries_heavy") and float(((par.get("res") or {}).get("berries") or {}).get("f", 1.0)) < 1.25 \
-                and float(((par.get("res") or {}).get("hedge fruit") or {}).get("f", 1.0)) < 1.25:
-            continue
-        for r in n_["rows"]:
-            row = dict(when=lambda x: True, own=float(r["own"]), sense=r["sense"], text=lambda x, t=r["text"]: t)
-            if r["read"] in ("lay", "knows"):
-                row[r["read"]] = "hunt" if group == "hunt" else tech
-            elif r["read"] == "expert":
-                row["knows"] = f"familiar:{k}" if k is not None else f"expert:{'hunt' if group == 'hunt' else tech}"
-            rows.append((row, n_.get("find")))
-
-    if tech == "gather wild food":                                         # an expert gatherer reads each kind's year here
-        season = here.calendar()["season"]
-        for k, r in sorted(par["res"].items()):
-            ex = PEX.get(k)
-            if not ex or float((r.get("seasons") or {}).get(season, 0.0)) <= 0:
-                continue
-            f = float(r.get("f", 1.0))
-            txt = ex["heavy"] if f >= 1.3 else (ex["light"] if f <= 0.6 else None)
-            if txt:
-                rows.append((dict(when=lambda x: True, own=0.7, sense="sight", text=lambda x, t=txt: t, knows=f"expert:{tech}"), None))
-
-    def rule(row):
-        sense = row.get("sense", "sight")
-        return float(row["own"]) * EV.visibility(w, here.node, parcel=key, sense=sense, cover=par.get("cover")) * (eye if sense in NOTICING["eye_senses"] else 1.0)
-    seen = []
-    for row, find in rows:
-        got = SG.roll([row], SimpleNamespace(), rng, know=know, rule=rule)
-        if got:
-            seen += got
-            if find and rng.random() < float(find["p"]):
-                here.apply("create", dst=here.hands, item=find["item"], qty=1, why="found")
-                seen[-1] += (f"; {find['took']}" if find.get("took") else "") + f" (you picked up the {find['item']})"
-            elif find and find.get("left"):                                     # the find did not come: said as what happened
-                seen[-1] += f"; {find['left']}"
-    return (" You noticed " + "; and ".join(seen[:2]) + ".") if seen else ""
 
 
 # ---------------------------------------------------------------------- wild plants (wild_plants.md; D2-200, D2-202)
@@ -1509,7 +1362,7 @@ def _targets(w, node, t) -> list:
         return [(cid, w.s["buildings"][c.get("door") or c["in"]]["parcel"])  # a rack inside, reached as the store is (4c §6.2)
                 for cid, c in _left_out(w, node) + _racks_in(w, node)]
     if what == "carcass":                                                 # the dead lying open, or shallow for a digger (brief 3 §3)
-        return [(cid, c["parcel"]) for cid, c in _dead_at(w, node, t if isinstance(t, dict) else {})]
+        return [(cid, c["parcel"]) for cid, c in WCA._dead_at(w, node, t if isinstance(t, dict) else {})]
     return []
 
 
@@ -1691,108 +1544,9 @@ def rng_l(w, gid) -> float:
     return w.rng("wild-leader", gid, w.d).random()
 
 
-def cache_meet(here, pid):
-    """Taking at or working the parcel of a carcass a beast has cached and lies up near (brief 3 §3): it is met by the hunters'
-    danger rule (D2-193) with that kind's danger, the more for one alone. Returns the line for the one who met it, else None."""
-    from cybertron2.engine.data import RESOURCES
-    from cybertron2.engine import things as TH
-    w = here._w
-    if not pid:
-        return None
-    for cid, c in sorted(TH.at_node(w, here.node).items()):
-        cc = c.get("cached") or {}
-        if c.get("parcel") != pid or int(cc.get("until", -1)) < here.day:
-            continue
-        kind = cc["kind"]
-        dg = ((RESOURCES.get(kind) or {}).get("taken") or {}).get("danger") or {}
-        others = sum(1 for e in here.events() if e.get("day") == here.day and e.get("actor") not in (here.name, None)
-                     and f"parcel:{pid}" in (e.get("about") or []))
-        alone = 1.5 if others == 0 else 1.0 / (1 + others)
-        rng = w.rng("wild-cache", here.day, here.name, cid)
-        place = TH.parcel_name(w, c)
-        if rng.random() < min(0.95, float(dg.get("wound", 0.3)) * alone):
-            if rng.random() < min(0.5, float(dg.get("kill", 0.0)) * alone):
-                here.apply("die", person=here.name, cause=f"killed by {_a(kind)} at its kill")
-                return f"At {place}, {_a(kind)} rose from where it lay by its kill and was on you."
-            here.apply("harm", person=here.name, wounded=True)
-            return f"At {place}, {_a(kind)} rose from where it lay by its kill; it struck you before it went back to cover. You were hurt."
-        return f"At {place}, {_a(kind)} rose from where it lay by its kill and stood over it; you backed away and did nothing there."
-    return None
-
-
-def _dead_to_pool(w, m, st) -> dict:
-    """Lend the dead lying open at each village to its home area's carrion for the night (brief 3 §3): their flesh as kg a km2
-    (THINGS carcass_kg a unit). Returns {area index: (kg a km2 lent, the pool before, [(thing id, flesh)])}."""
-    from cybertron2.engine import things as TH
-    from cybertron2.engine.data import THINGS
-    land = w.s["wild"]["land"]
-    ix = {a: i for i, a in enumerate(m.ids)}
-    lent = {}
-    for node, aid in sorted((land.get("home") or {}).items()):
-        if aid not in ix or node not in w.s["nodes"]:
-            continue
-        i = ix[aid]
-        dead = [(cid, TH.flesh(w, c)) for cid, c in sorted(TH.open_dead(w, node).items()) if c.get("depth") != "shallow"]
-        kg = sum(f for _, f in dead) * float(THINGS["carcass_kg"]) / max(1e-9, float(m.km2[i]))
-        if kg > 1e-9:
-            before = float(st["carrion"][i])
-            st["carrion"][i] = before + kg
-            lent[i] = (kg, before, dead)
-    return lent
-
-
-def _dead_from_pool(w, m, st, eff, lent) -> None:
-    """What the carrion eaters ate of an area's pool comes off the dead lent to it in proportion; birds were over those that lost
-    enough to show (`birds`, for the ravens' sign); what is left of the loan is taken back out of the pool."""
-    from cybertron2.engine import things as TH
-    eaten = eff["eaten"].get("carrion")
-    for i, (kg, before, dead) in sorted(lent.items()):
-        pool = (kg + before) * float(m.km2[i])
-        share = min(1.0, float(eaten[i]) / pool) if eaten is not None and pool > 1e-9 else 0.0
-        for cid, f in dead:
-            q = TH.eat_flesh(w, cid, f * share, "eaten by carrion birds and beasts")
-            if q >= 0.05:                                                     # birds at it: their sign (a quarter kg and more)
-                DE.birds(w, TH.where(w, w.s["containers"][cid]), cid, w.d)
-        st["carrion"][i] = round(max(0.0, float(st["carrion"][i]) - kg * (1.0 - share) * WEC.carrion_keep()), 2)   # the step's own decay
-
-
 def _did(res) -> bool:
     return res.get("lost", 0) > 1e-6 or bool(res.get("killed")) or res.get("took", 0) > 0 or res.get("stripped", 0) > 1e-6 \
         or res.get("ate", 0) > 1e-6
-
-
-def _dead_stage(w, c) -> str:
-    """fresh, rotting or bones (brief 3 §2); a body fresh its first day, then rotting."""
-    from cybertron2.engine import things as TH
-    if c.get("body"):
-        return "fresh" if w.d - int(c.get("died", w.d)) <= 1 else "rotting"
-    return "bones" if TH.carcass_bones(w, c) else ("fresh" if TH.carcass_fresh(w, c) else "rotting")
-
-
-def _dead_at(w, node, t) -> list:
-    """The dead a carcass row can come to at a node (brief 3 §3): open or, for a kind that digs, shallow; in the row's stages."""
-    from cybertron2.engine import things as TH
-    out = []
-    for cid, c in sorted(TH.open_dead(w, node).items()):
-        if c.get("depth") == "shallow" and c.get("dug") is None and not t.get("digs"):
-            continue
-        if t.get("stages") and _dead_stage(w, c) not in t["stages"]:
-            continue
-        out.append((cid, c))
-    return out
-
-
-def _carcass_pull(w, node, t) -> float:
-    """How strongly the dead at a node draw a carcass row (brief 3 §3): the most flesh there against kinds.CARCASS_PULL's ref, a
-    shallow grave its `dig` share of that."""
-    from cybertron2.engine import things as TH
-    best = 0.0
-    for cid, c in _dead_at(w, node, t):
-        x = min(1.0, TH.flesh(w, c) / float(CARCASS_PULL["ref"]))
-        if c.get("depth") == "shallow" and c.get("dug") is None:
-            x *= float(CARCASS_PULL["dig"])
-        best = max(best, x)
-    return best
 
 
 RANGE_PICK = {"memory": 3.0}    # a ranging group's pull to the village it remembers (raided unopposed, a herd seen; calibrate, 4c);
@@ -1929,7 +1683,7 @@ def _leader(w, g, gid, kind, count, new) -> float:
 def _rows_at(w, node, np_, ef) -> list:
     """A kind's target rows in season at a village tonight, the dead weighted by their pull there."""
     rows = [t for t in list(np_["targets"]) + ef["targets"] if _season_window(w, w.d, t["seasons"])]
-    return [dict(t, attr=float(t["attr"]) * _carcass_pull(w, node, t)) if t.get("what") == "carcass" else t for t in rows]
+    return [dict(t, attr=float(t["attr"]) * WCA._carcass_pull(w, node, t)) if t.get("what") == "carcass" else t for t in rows]
 
 
 def _groups(w, m, st) -> dict:
