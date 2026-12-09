@@ -770,7 +770,7 @@ PRIMITIVES = {
     "create": (GO.p_create, _rc("dst")),
     "destroy": (GO.p_destroy, _rc("src")),
     "draw": (PA.p_draw, _r("parcel", "parcel")),
-    "reap": (HL.p_reap, _r("parcel", "parcel")),
+    **HL.PRIMITIVES,                                                            # reap, set_share, shares (farming's records)
     "add_res": (PA.p_add_res, _r("parcel", "parcel")),
     "wear": (GO.p_wear, _rc("container")),
     "set": (p_set, lambda kw: [tuple(kw["ref"])]),
@@ -780,8 +780,6 @@ PRIMITIVES = {
     "found": (p_found, _r("person", "person")),
     "claim": (p_claim, lambda kw: [tuple(kw["thing"])] if kw["thing"][0] in ("parcel", "building", "herd") else []),
     "end_claim": (p_end_claim, lambda kw: []),
-    "set_share": (HL.p_set_share, _r("parcel", "parcel")),
-    "shares": (HL.p_shares, _r("parcel", "parcel")),
     "plots": (p_plots, _r("parcel", "parcel")),
     "depart": (PE.p_depart, _r("person", "person")),
     "arrive": (PE.p_arrive, lambda kw: []),                                   # checked by arrival: the person is on the road

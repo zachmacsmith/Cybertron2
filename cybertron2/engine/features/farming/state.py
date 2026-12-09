@@ -279,9 +279,26 @@ def reaped(w, parcel, holder, qty) -> float:
     return q
 
 
+def _on_parcel(kw):
+    return [("parcel", kw["parcel"])] if kw.get("parcel") is not None else []
+
+
+PRIMITIVES = {"reap": (p_reap, _on_parcel), "set_share": (p_set_share, _on_parcel), "shares": (p_shares, _on_parcel)}
+"""Farming's primitives (world.PRIMITIVES): a crop reaped, a holding's field set, the holdings following the claims."""
+
+
 # ---------------------------------------------------------------------------------------------------------------------- a holding
 def _share(w, at, pid, holder, field, value):
     w.apply("set_share", at, parcel=pid, holder=holder, field=field, value=value)
+
+
+def trampled(w, at, pid, holder, qty, by, holders) -> None:
+    """A herd ate and trampled qty of a holding's standing crop (D2-123): reaped from it, and the crop marks who did it and how
+    much it has lost so far (`trampled`: day, by, the herd's holders, qty)."""
+    w.apply("reap", at, parcel=pid, qty=qty, **({"holder": holder} if holder is not None else {}))
+    c = dict(record(field(w, pid), holder)["crop"])
+    c["trampled"] = {"day": w.d, "by": by, "holders": holders, "qty": round(float((c.get("trampled") or {}).get("qty", 0.0)) + qty, 4)}
+    crop_now(w, at, pid, holder, c)
 
 
 def crop_now(w, at, pid, holder, c) -> None:
