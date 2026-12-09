@@ -91,7 +91,6 @@
 - [[QA-24 Whether levels of abstraction|Whether levels of abstraction (QA-24)]] (open)
 - [[QV-24 The world format's schema|The world format's schema (QV-24)]] (open)
 - [[QA-23 Whether reacting within the day is designed as the fuse registry made…|Whether reacting within the day is designed as the fuse registry made… (QA-23)]] (open)
-- [[QV-23 Whether Zach's expectation becomes a rule|Whether Zach's expectation becomes a rule (QV-23)]] (open)
 - [[QA-22 Whether reacting within the day goes into the target as the third use…|Whether reacting within the day goes into the target as the third use… (QA-22)]] (open)
 - [[QV-22 The range tool's scope|The range tool's scope (QV-22)]] (open)
 - [[QA-21 Whether new code reads the season and daylight through a per-place…|Whether new code reads the season and daylight through a per-place… (QA-21)]] (open)
@@ -134,7 +133,7 @@
 - [[Q-RR3 The human player's first interface|The human player's first interface (Q-RR3)]] (open)
 - [[Q-RR5 A replay test with shuffled completion order of model calls|A replay test with shuffled completion order of model calls (Q-RR5)]] (open)
 
-## Closed (126)
+## Closed (127)
 - [[Q-247 Opus heads and Haiku households in Fallowmere andor the Scattering|Opus heads and Haiku households in Fallowmere and/or the Scattering (Q-247)]]
 - [[Q-245 Whether to fix take's matching|Whether to fix take's matching (Q-245)]]
 - [[Q-237 Whether a child raised in the other people's household is played by…|Whether a child raised in the other people's household is played by… (Q-237)]]
@@ -224,6 +223,7 @@
 - [[Q-25 Zach's decisions now open, in one list|Zach's decisions now open, in one list (Q-25)]]
 - [[Q-24 Built for the building package|Built for the building package (Q-24)]]
 - [[Q-23 Built for Package F|Built for Package F (Q-23)]]
+- [[QV-23 Whether Zach's expectation becomes a rule|Whether Zach's expectation becomes a rule (QV-23)]]
 - [[Q-22 Built for Package D|Built for Package D (Q-22)]]
 - [[Q-21 Built for Package C|Built for Package C (Q-21)]]
 - [[Q-20 Built for Package A and B|Built for Package A and B (Q-20)]]

@@ -22,6 +22,5 @@ updated: "2026-12-09"
 
 
 ## Mentioned by
-- [[WV-8 The lean generator rebuild, built|The lean generator rebuild, built (WV-8)]]
 - [[OV-24 A5 (the engine reads the built world), schema first|A5 (the engine reads the built world), schema first (OV-24)]]
 - [[Proposal the world format's schema, written before anything else…|Proposal: the world format's schema, written before anything else…]]

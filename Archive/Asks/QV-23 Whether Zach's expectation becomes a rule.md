@@ -1,13 +1,13 @@
 ---
 id: QV-23
 kind: ask
-state: open
+state: closed
 updated: "2026-12-09"
 ---
 
 # Whether Zach's expectation becomes a rule (QV-23)
 
-*open · c2viz*
+*closed, by zach · c2viz*
 
 ## The question
 
@@ -18,11 +18,13 @@ updated: "2026-12-09"
 
 **Default applies on:** 2026-12-10
 
+**Zach's answer:** Yes shcema first is the rule.
+
 
 ## Linked
 - parent: [[WV-8 The lean generator rebuild, built|The lean generator rebuild, built (WV-8)]]
 
 
 ## Mentioned by
-- [[WV-8 The lean generator rebuild, built|The lean generator rebuild, built (WV-8)]]
+- [[DV-17 Schema first|Schema first (DV-17)]]
 - [[Proposal the world format's schema, written before anything else…|Proposal: the world format's schema, written before anything else…]]

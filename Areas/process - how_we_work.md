@@ -4,7 +4,7 @@
 
 > Every rule Zach has set about how the work is done, in one place (D2-253): how things are recorded and tracked, how he is asked and shown things, how code, commits and branches go, what may be built or run without him, where documents go. Each line cites its decision, or the rule it was first writte
 
-## Decided (34)
+## Decided (35)
 - [[D2-232 The records as items|The records as items (D2-232)]]
 - [[D2-233 One tool for the records|One tool for the records (D2-233)]]
 - [[D2-234 Documents in the web|Documents in the web (D2-234)]]
@@ -39,6 +39,7 @@
 - [[DV-4 A failed check is evidence|A failed check is evidence (DV-4)]]
 - [[DV-6 All generator code|All generator code (DV-6)]]
 - [[DV-9 Text Zach pastes from another model|Text Zach pastes from another model (DV-9)]]
+- [[DV-17 Schema first|Schema first (DV-17)]]
 
 *Replaced: [[D2-244 The engine's reworking into feature packages|D2-244]]*
 

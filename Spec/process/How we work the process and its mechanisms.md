@@ -1,7 +1,7 @@
 ---
 id: docs/cybertron2/spec/process/how_we_work.md
 kind: spec
-updated: "2026-12-08"
+updated: "2026-12-09"
 ---
 # How we work: the process and its mechanisms
 
@@ -67,6 +67,7 @@ decision, or the rule it was first written in. A new process decision is added h
 - [[DR-2 Shared records and decisions live on main, never stranded on feature…|DR-2]]: Shared records and decisions live on main, never stranded on feature branches (amends [[D2-233 One tool for the records|D2-233]] for multi-branch work): (1) Separate record commits from code commits — code branches carry code and tests referencing item ids in commit trailers (Thread/Builds/Closes), while decisions (D*), asks (Q*), conflicts (C*), threads (W*), spec/process rules, proposals, and BOARD.md go straight to main. (2) Sessions that can push to main push record-only commits directly; sessions restricted to claude/* branches open a records-only PR auto-merged to main by GitHub Actions once records.py check passes. (3) nightly.yml warns if any remote branch holds unmerged decision, ask, conflict, or thread items not yet on main.
 - [[DA-12 The overhaul's code reaches main one step at a time|DA-12]]: The overhaul's code reaches main one step at a time: each step's pull request merges on its own once its CI checks pass, merged by the arch session in the stack's order, without waiting for Zach's look; a step that changes behaviour says so in its pull request and in the reply to Zach.
 - [[DA-13 The engine's rework is no longer postponed|DA-13]]: The engine's rework is no longer postponed: the architecture overhaul ([[W-112 Priority thread b|W-112]]) replaces the 20 Nov postponement of the feature-package rework ([[D2-244 The engine's reworking into feature packages|D2-244]]) and is that rework, built now in phases.
+- [[DV-17 Schema first|DV-17]]: Schema first: no stage, generator change or engine change that touches the world format is built before the schema it reads and writes is written, with a test that checks built worlds against it
 
 ## Sources
 

@@ -9,7 +9,7 @@ updated: "2026-12-09"
 
 *active · c2viz · touched 9 Dec (today)*
 
-> **Next:** Schema first: proposals/world_schema.md written 9 Dec (measured: 02zzzq_pipeline/world_schema/), waits on Zach: [[QV-23 Whether Zach's expectation becomes a rule|QV-23]] (the rule), [[QV-24 The world format's schema|QV-24]] (the design). Then S1 the walk made exact, S2 the schema module and its test, S3 validation at both ends, S4 layers as owned fields, S5 the seed steps' generation moved with arch ([[OA-14 Correct the build plan's seed steps|OA-14]]). Branch merged with main 9 Dec (3cb7b1b6, 70 tests pass). [[WV-11 The ensemble tool|WV-11]], [[WV-12 Design (no build)|WV-12]] paused behind it.
+> **Next:** Schema first ([[DV-17 Schema first|DV-17]]). Fable reviewing proposals/world_schema.md independently against every reader and writer of the format and the earlier designs (output: 02zzzq_pipeline/world_schema/fable_review.md); then the proposal revised with the gaps it finds and those listed by c2viz (run-time reads, other readers, 01's dropped parts, 02-09 design notes, arch's specs), shown to Zach before code. [[QV-24 The world format's schema|QV-24]] open.
 
 ## What it is
 The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): determinism, the built world as a directory with its creation record and attempts log, the validated statement, then forward stages
@@ -33,6 +33,7 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - under it: [[DV-13 The society is made in two stages|The society is made in two stages (DV-13)]] (live)
 - under it: [[DV-14 After work, a last stage, minds, writes what each person knows of the…|After work, a last stage, minds, writes what each person knows of the… (DV-14)]] (live)
 - under it: [[DV-15 The minds stage reads its own words in the statement, under…|The minds stage reads its own words in the statement, under… (DV-15)]] (live)
+- under it: [[DV-17 Schema first|Schema first (DV-17)]] (live)
 - under it: [[LV-1 Generator caching|Generator caching (LV-1)]] (open)
 - under it: [[LV-2 A lake or river village draws no fisher|A lake or river village draws no fisher (LV-2)]] (open)
 - under it: [[OV-11 Add a cut step to the lean rebuild's plan|Add a cut step to the lean rebuild's plan (OV-11)]] (closed)
@@ -52,7 +53,7 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - under it: [[QV-16 Whether knowledge|Whether knowledge (QV-16)]] (open)
 - under it: [[QV-17 Whether what each person knows of the world|Whether what each person knows of the world (QV-17)]] (closed)
 - under it: [[QV-18 How an experiment arm varies what people know of the world|How an experiment arm varies what people know of the world (QV-18)]] (closed)
-- under it: [[QV-23 Whether Zach's expectation becomes a rule|Whether Zach's expectation becomes a rule (QV-23)]] (open)
+- under it: [[QV-23 Whether Zach's expectation becomes a rule|Whether Zach's expectation becomes a rule (QV-23)]] (closed)
 - under it: [[QV-24 The world format's schema|The world format's schema (QV-24)]] (open)
 - under it: [[WV-9 A sweep of about 100 generated worlds, looked over for gaps|A sweep of about 100 generated worlds, looked over for gaps (WV-9)]] (queued)
 - under it: [[WV-10 Design (no build)|Design (no build) (WV-10)]] (queued)
@@ -71,6 +72,7 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - [[DV-13 The society is made in two stages|The society is made in two stages (DV-13)]]
 - [[DV-14 After work, a last stage, minds, writes what each person knows of the…|After work, a last stage, minds, writes what each person knows of the… (DV-14)]]
 - [[DV-15 The minds stage reads its own words in the statement, under…|The minds stage reads its own words in the statement, under… (DV-15)]]
+- [[DV-17 Schema first|Schema first (DV-17)]]
 - [[QV-14 Whether a generated world whose households fail the run gate is…|Whether a generated world whose households fail the run gate is… (QV-14)]]
 - [[QV-15 Whether every farming household keeps a cow or two on the common, or…|Whether every farming household keeps a cow or two on the common, or… (QV-15)]]
 - [[QV-16 Whether knowledge|Whether knowledge (QV-16)]]
@@ -100,5 +102,4 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - [[OV-24 A5 (the engine reads the built world), schema first|A5 (the engine reads the built world), schema first (OV-24)]]
 - [[Proposal a world as a built artefact what a world is, how it is…|Proposal: a world as a built artefact: what a world is, how it is…]]
 - [[Proposal the world format's schema, written before anything else…|Proposal: the world format's schema, written before anything else…]]
-- [[The world record's shape and its version|The world record's shape and its version]]
-- … and 2 more
+- … and 3 more
