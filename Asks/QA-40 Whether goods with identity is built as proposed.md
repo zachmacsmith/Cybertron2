@@ -24,10 +24,12 @@ target.md §21 redesign 1, corrected by the proposal (gear's pieces already exis
 
 
 ## Mentioned by
+- [[DA-21 While the overhaul works on encapsulation, design work on goods with…|While the overhaul works on encapsulation, design work on goods with… (DA-21)]]
 - [[QR-7 Whether design work on goods with identity|Whether design work on goods with identity (QR-7)]]
 - [[The day one ordered list of phases, the act loop, and the player port|The day: one ordered list of phases, the act loop, and the player port]]
 - [[The kernel state, the chokepoint, goods, draws and the journal…|The kernel: state, the chokepoint, goods, draws and the journal…]]
 - [[Society a thin part between the physical world and the minds, and…|Society: a thin part between the physical world and the minds, and…]]
 - [[Goods with identity pieces in the kernel|Goods with identity: pieces in the kernel]]
 - [[The kernel|The kernel]]
+- [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
 - *and 2 index or audit notes*

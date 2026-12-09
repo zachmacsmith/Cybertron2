@@ -128,11 +128,8 @@
 - [[QR-8 Whether moving features into packages first|Whether moving features into packages first (QR-8)]] (open)
 - [[QV-8 Whether a place is stated by its livelihoods|Whether a place is stated by its livelihoods (QV-8)]] (open)
 - [[QA-7 Whether each feature declares the state keys it writes and reads…|Whether each feature declares the state keys it writes and reads… (QA-7)]] (open)
-- [[QR-7 Whether design work on goods with identity|Whether design work on goods with identity (QR-7)]] (open)
 - [[QV-7 Whether the generator may shape the land, near where it is wanted, to…|Whether the generator may shape the land, near where it is wanted, to… (QV-7)]] (open)
-- [[QR-6 Whether the overhaul builds record ownership|Whether the overhaul builds record ownership (QR-6)]] (open)
 - [[QA-5 Whether every feature declares a manifest|Whether every feature declares a manifest (QA-5)]] (open)
-- [[QR-5 Whether commits on the overhaul branch that claim only to move code…|Whether commits on the overhaul branch that claim only to move code… (QR-5)]] (open)
 - [[QV-5 Whether the generator should keep each parcel in one piece|Whether the generator should keep each parcel in one piece (QV-5)]] (open)
 - [[QA-4 Whether the overdue promotions|Whether the overdue promotions (QA-4)]] (open)
 - [[QV-3 Whether the generator's roads should cost the grade along the way|Whether the generator's roads should cost the grade along the way (QV-3)]] (open)
@@ -143,7 +140,7 @@
 - [[Q-RR3 The human player's first interface|The human player's first interface (Q-RR3)]] (open)
 - [[Q-RR5 A replay test with shuffled completion order of model calls|A replay test with shuffled completion order of model calls (Q-RR5)]] (open)
 
-## Closed (128)
+## Closed (131)
 - [[Q-247 Opus heads and Haiku households in Fallowmere andor the Scattering|Opus heads and Haiku households in Fallowmere and/or the Scattering (Q-247)]]
 - [[Q-245 Whether to fix take's matching|Whether to fix take's matching (Q-245)]]
 - [[Q-237 Whether a child raised in the other people's household is played by…|Whether a child raised in the other people's household is played by… (Q-237)]]
@@ -251,10 +248,13 @@
 - [[Q-10 (Closed 2 Nov|(Closed 2 Nov (Q-10)]]
 - [[Q-8 (Closed 2 Nov|(Closed 2 Nov (Q-8)]]
 - [[Q-7 (Closed 2 Nov|(Closed 2 Nov (Q-7)]]
+- [[QR-7 Whether design work on goods with identity|Whether design work on goods with identity (QR-7)]]
 - [[Q-6 (Closed 2 Nov|(Closed 2 Nov (Q-6)]]
 - [[QA-6 Whether worlds off the standard settings|Whether worlds off the standard settings (QA-6)]]
+- [[QR-6 Whether the overhaul builds record ownership|Whether the overhaul builds record ownership (QR-6)]]
 - [[QV-6 What the world generator is for|What the world generator is for (QV-6)]]
 - [[Q-5 (Closed 2 Nov|(Closed 2 Nov (Q-5)]]
+- [[QR-5 Whether commits on the overhaul branch that claim only to move code…|Whether commits on the overhaul branch that claim only to move code… (QR-5)]]
 - [[Q-4 (Closed 2 Nov|(Closed 2 Nov (Q-4)]]
 - [[QR-4 Whether to convert hygiene.py into a diff-only CI ratchet|Whether to convert hygiene.py into a diff-only CI ratchet (QR-4)]]
 - [[QV-4 The close-up's scale|The close-up's scale (QV-4)]]

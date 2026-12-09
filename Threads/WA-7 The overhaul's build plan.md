@@ -40,7 +40,7 @@ started
 - under it: [[QA-55 Whether code comparing a row's own name to a literal is caught by a…|Whether code comparing a row's own name to a literal is caught by a… (QA-55)]] (closed)
 - under it: [[WA-8 Building phase 0 of the overhaul's build plan|Building phase 0 of the overhaul's build plan (WA-8)]] (active)
 - under it: [[WA-10 A person's needs as a registry|A person's needs as a registry (WA-10)]] (active)
-- under it: [[WA-11 Building wave 1 of the overhaul's build plan|Building wave 1 of the overhaul's build plan (WA-11)]] (queued)
+- under it: [[WA-11 Building wave 1 of the overhaul's build plan|Building wave 1 of the overhaul's build plan (WA-11)]] (active)
 
 
 ## Mentioned by

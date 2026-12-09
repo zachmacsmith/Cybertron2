@@ -22,6 +22,7 @@ updated: "2026-12-08"
 
 
 ## Mentioned by
+- [[DA-21 While the overhaul works on encapsulation, design work on goods with…|While the overhaul works on encapsulation, design work on goods with… (DA-21)]]
 - [[QA-47 Whether the world's spreading systems|Whether the world's spreading systems (QA-47)]]
 - [[QR-7 Whether design work on goods with identity|Whether design work on goods with identity (QR-7)]]
 - [[The day one ordered list of phases, the act loop, and the player port|The day: one ordered list of phases, the act loop, and the player port]]
@@ -29,4 +30,5 @@ updated: "2026-12-08"
 - [[The minds the experiment's instrument (signs, memory, the prompt…|The minds: the experiment's instrument (signs, memory, the prompt…]]
 - [[Time within a day a timeline as a spine seam|Time within a day: a timeline as a spine seam]]
 - [[Time within a day|Time within a day]]
+- [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
 - *and 2 index or audit notes*
