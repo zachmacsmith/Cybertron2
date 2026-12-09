@@ -10,6 +10,7 @@ from cybertron2.engine.features.wild import notices as WNO
 from cybertron2.engine.features.wild import willow as WI
 from cybertron2.engine.features.wild import riverside as WRS
 from cybertron2.engine.features.wild import foraging as WFO
+from cybertron2.engine.features.wild import site_acts as WSA
 
 
 def take(w) -> None:
@@ -32,14 +33,14 @@ def take(w) -> None:
 
 def den(w) -> None:
     """Den work: a den's take or a lodge's trap (D2-204)."""
-    _, w.word, w.after = WL.den_work(w.here, w.mind, w.tech, w.key, w.place_name, w.out, w.m, w.y, w.a)
+    _, w.word, w.after = WSA.den_work(w.here, w.mind, w.tech, w.key, w.place_name, w.out, w.m, w.y, w.a)
     w.gives = None
     w.self_practised = not w.t.get("set")
 
 
 def young(w) -> None:
     """A colony's young gathered (D2-204)."""
-    w.word, w.success = WL.young(w.here, w.key, w.place_name, w.m * w.tm), True
+    w.word, w.success = WSA.young(w.here, w.key, w.place_name, w.m * w.tm), True
 
 
 def pest(w) -> None:
@@ -55,7 +56,7 @@ def forage(w) -> None:
 
 def site(w) -> None:
     """A heronry, rookery or lodge worked (wave 5)."""
-    w.word, w.success = WL.site_work(w.here, w.key, w.y, w.place_name, w.m * w.tm), True
+    w.word, w.success = WSA.site_work(w.here, w.key, w.y, w.place_name, w.m * w.tm), True
 
 
 def shut(w) -> None:
