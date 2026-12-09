@@ -91,9 +91,9 @@ def shed_a_night(trees, year) -> float:
     return FORESTS["shed"] / year * trees * FORESTS["per_timber"]
 
 
-def dead_step(S, trees, year) -> float:
-    """A night of dead wood: what the trees shed comes in, a share rots (D2-156)."""
-    return round(max(0.0, S + shed_a_night(trees, year) - FORESTS["rot"] / year * S), 4)
+def dead_step(S, trees, year, slow=1.0) -> float:
+    """A night of dead wood: what the trees shed comes in, a share rots (D2-156), slower in winter as growth is (QA-89)."""
+    return round(max(0.0, S + shed_a_night(trees, year) - FORESTS["rot"] * slow / year * S), 4)
 
 
 def slow(p, res, ctx):
@@ -108,7 +108,7 @@ def young(p, res, ctx):
 
 def dead(p, res, ctx):
     """Dead wood's renewal rule (`dead`), run by the woods' night."""
-    return dead_step(res["S"], ctx.get("trees", 0.0), ctx.get("year", 32.0))
+    return dead_step(res["S"], ctx.get("trees", 0.0), ctx.get("year", 32.0), ctx.get("slow", 1.0))
 
 
 def night_part(n) -> None:
@@ -138,7 +138,7 @@ def night(w) -> list:
                 PA.stands(w, node, pid, "young", yS)
         gale = gale_at.setdefault(node, EV.weather(w, node) == "gale")
         if d is not None:
-            dS = RN.RULES["dead"](w.p, d, RN.context(w, par, trees=tS if t else 0.0, year=year))
+            dS = RN.RULES["dead"](w.p, d, RN.context(w, par, trees=tS if t else 0.0, year=year, slow=slow))
             if t and gale:
                 down = tS * FORESTS["gale"]
                 tS = round(tS - down, 4)
