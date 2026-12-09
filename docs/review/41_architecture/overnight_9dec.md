@@ -262,3 +262,47 @@ package code imported to check it; QA-67, amended to what was built):
 skipped at the last); the five hook moves and the source check were verified as one batch before they were pushed.
 
 **Next:** milestone 7, the second package: report the new slots it needed and the edits outside its own folder.
+
+### Milestone 7 (WA-19): the second package, the woods, closed 9 Dec
+
+**What moved (QA-68):** engine/forests.py is cybertron2/woods/forests.py: the forest stocks seeded on a parcel at a world's making,
+the trees' growth, young growth's regrowth, dead wood shed and rotting, a gale's throw, a forest thinned to scrub and back, and the
+woods' three renewal rules (slow, young, dead), moved in from renewal.py. Its manifest is eleven lines (woods/package.py).
+
+**First, a core move:** the fire's fuel (heat_of, fuel_order, burn, fuel_words) left forests.py for engine/fuel.py. It was the
+fire's, the smoke's and the open fire's (day, process, prompt, night, verbs), not the woods'; five core files changed their import.
+
+**The count Zach asked for:**
+
+| | Count | What |
+|---|---|---|
+| new slots | 0 | none: the woods fills existing slots (`place` hook, `renewal` records, `night` registry) |
+| new points or parts in existing slots | 2 | `place.stocks` (stocks seeded from a parcel's state at a world's making); the renewal record's `nightly` flag (a value part: the woods' own night runs its rules, as forests.night did) |
+| edits outside its folder, in the core | 4 files | packages.py (the point, the part, INSTALLED), world.py (the stocks point in place of forests.seed), night.py (the call gone), renewal.py (three rules gone, the flag read) |
+| edits outside its folder, beyond the core | 2 files | landgen/settle.py and capacity/fuel.py import the growth steps from the package (generators and the capacity model) |
+| tests changed | 4 files | the fuel test's module, the woods' module, the unplug test removing only the wild, the night's parts (26: the woods' own, after growth) |
+| the core move before it | 6 files | engine/fuel.py made; day, process, prompt, night, verbs import it |
+
+**What stays in the core, and what that costs:**
+- *The woods' tables* (FORESTS, engine/rows/woods.py): founders (frozen, OA-14) and the capacity model read them.
+- *The woods' rows in the data* (the `wood`, `young` and `dead` resources; felling and gathering): the core's goods and verbs name
+  them.
+- *So the woods cannot be uninstalled yet:* with it off, making a world whose parcels carry `wood: {kind, ...}` fails in
+  world.seed_places (the core reads the key as a stock of its own resource and finds no S). Checked by hand; recorded as a deferred
+  item (LA-14). The wild can be uninstalled (its unplug test passes); the woods is a package in where its code lives and how the
+  core reaches it, not yet in whether a world can run without it.
+
+**Checks:** the fuel move and the woods' move verified as one batch before they were pushed: behaviour identical on the six
+worlds; the full suite's one failure was the night's parts counted 25 (now 26, the woods' night its own part), fixed in its own
+commit; 996 passed, 16 skipped otherwise.
+
+**Measures:** the core's read sites of the packages 45 -> 46 (`place.stocks`); the largest import cycle 39 -> 38 (forests left the
+engine); imports inside functions 400 -> 399; the woods' own: 6 import statements into 6 engine modules, 3 slot kinds.
+
+**What it says about the hooks:** a feature with its own seeding, renewal and night moved with no new slot kind and two declared
+additions, each checked at load; the core edits were the call sites the feature had in it (one each in world, night and renewal).
+The cost is in data, not code: a feature's tables and rows still live in the core's data, and its world-file state is read by core
+seeding, so a package's data and state keys are the next seam (LA-14).
+
+**Next:** milestone 8 (WA-20), the woods made a package a world can run without (LA-14): its rows through the rows slot, its
+state key taken by `place.stocks` and refused by name when it is off; then the core events design (LA-13).
