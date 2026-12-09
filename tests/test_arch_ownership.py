@@ -145,7 +145,9 @@ READS = {  # per record kind: places that reach it from outside its owner
 # wild imports out of its folder 103 -> 106, farming reached from features 4 -> 5 and past its interface 24 -> 25 (9 Dec, DA-24): the
 # sites moved to wild/sites.py and the acts at them to wild/site_acts.py, move only; sites.py reads the crops standing through
 # farming's farm (farming has no interface yet) and the core's parcels and waters, as layer.py does, counted per module.
-OTHER = {"largest import cycle": 39, "imports inside functions": 317, "wild imports out of its folder": 106, "modules wild imports": 35, "wild slot kinds": 19,
+# wild imports out of its folder 106 -> 107 (9 Dec, DA-24): the crop loads and pest work moved to wild/pests.py, move only; it
+# imports the core's data tables, which layer.py still imports too; its read of farming's farm left layer.py with it.
+OTHER = {"largest import cycle": 39, "imports inside functions": 317, "wild imports out of its folder": 107, "modules wild imports": 35, "wild slot kinds": 19,
          "core reads of the packages": 48,
          "woods imports out of its folder": 6, "modules woods imports": 6, "woods slot kinds": 5}
 

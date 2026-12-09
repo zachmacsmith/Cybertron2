@@ -14,6 +14,7 @@ from cybertron2.engine.features.wild import kinds as WK
 
 from tests.test_cybertron2_wild import _do, _summer_world, build, generated  # noqa: F401
 from tests.test_cybertron2_wild_raiders import _ready
+from cybertron2.engine.features.wild import pests as WPE
 
 
 def _with_people(generated, n=3):
@@ -178,10 +179,10 @@ def test_slaughter_gives_tallow_and_tallow_makes_lights_that_light_night_pest_wo
     here = Here(w, "P0")
     pid = next(p for p in sorted(here.parcels()) if here.parcels()[p]["cover"] == "field")
     y = {"load": "slugs", **WK.LOADS["slugs"]["guard"]}
-    plain = WL.guard(here, pid, dict(y), "the field")
+    plain = WPE.guard(here, pid, dict(y), "the field")
     cut0 = w.s["wild"]["guard"][pid]["cut"]
     w.s["containers"][here.hands]["goods"]["tallow light"] = 2
-    lit = WL.guard(here, pid, dict(y), "the field")
+    lit = WPE.guard(here, pid, dict(y), "the field")
     assert w.s["wild"]["guard"][pid]["cut"] > cut0 and "tallow light" in lit and "tallow light" not in plain
     assert w.s["containers"][here.hands]["goods"]["tallow light"] == 1
 
