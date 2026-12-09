@@ -368,9 +368,20 @@ def fading(n: Night) -> None:
     LA.fade(n.w)
 
 
+def fields_night(w) -> dict:
+    """The fields' and the herds' night, in this order: crops, soil, works and strips (farming); fences, splitting, wandering and
+    the roads (herding); hidden ways grow back unused (D2-92); the herds feed, calve and drop dung (herding). One record."""
+    rec = {"crops": [], "herds": []}
+    FM.night(w, rec)
+    HG.night(w, rec)                                                          # fences, splitting, wandering, roads (D2-117 to D2-131)
+    LY.regrow(w)                                                              # hidden ways grow back unused (D2-92)
+    HG.feed(w, rec)
+    return rec
+
+
 def fields(n: Night) -> None:
-    """The fields' night: crops, soil, works."""
-    n.rec["farm"] = FM.night(n.w)
+    """The fields' night: crops, soil, works; the herds'."""
+    n.rec["farm"] = fields_night(n.w)
 
 
 def gear_rot(n: Night) -> None:

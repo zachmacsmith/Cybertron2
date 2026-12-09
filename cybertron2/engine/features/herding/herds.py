@@ -23,6 +23,7 @@ import math
 
 from cybertron2.engine import layout as LY
 from cybertron2.engine.features.farming import farm as FM
+from cybertron2.engine.features.herding import husbandry as HU
 from cybertron2.engine.data import FENCES, HERDS
 from cybertron2.engine.features.farming.farm import ROLES
 from cybertron2.engine import environment as EV
@@ -388,7 +389,7 @@ def split(w, hid, rec, drove=0) -> str:
     n = HO.head(h)
     if n < 2:
         return ""
-    cap = FM.herd_capacity(w.p, h, w.d, drovers=drove)
+    cap = HU.herd_capacity(w.p, h, w.d, drovers=drove)
     rng = w.rng("herd-split", w.d, hid)
     if rng.random() >= split_chance(n, cap):
         return ""

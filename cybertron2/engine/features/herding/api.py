@@ -4,7 +4,8 @@ imports any other module of it.
 Two halves, so that reading a herd costs no import of the engine:
 - **the herds' records** (`state`, a leaf: it knows only the store): the herd's words and counts, and the operations that change a
   herd, each a thing that happens to it in the world (DA-20). Imported here at the top.
-- **herding's behaviour** (`herds`: fences, wandering, splitting, herds on the roads, pack oxen): it imports the engine, so it is
+- **herding's behaviour** (`herds`: fences, wandering, splitting, herds on the roads, pack oxen; `husbandry`: the acts on a herd
+  and the herds' feeding): it imports the engine, so it is
   loaded the first time one of its names is read (`__getattr__`), and importing this module stays a leaf.
 """
 from __future__ import annotations
@@ -17,6 +18,7 @@ from cybertron2.engine.features.herding.state import (  # noqa: F401  the interf
 
 HERDS = ("night", "split", "follow", "accompany", "arrive_with", "drive_stretch", "on_stretch", "lead_ox", "led_by", "pack_ox_for",
          "pack_oxen", "feed_pack")     # herding's behaviour, in herds.py
+HUSBANDRY = ("KINDS", "act", "drive", "feed", "own_or_free")   # the acts on a herd and the herds' feeding, in husbandry.py
 
 
 def __getattr__(name):
@@ -24,4 +26,7 @@ def __getattr__(name):
     if name in HERDS:
         from cybertron2.engine.features.herding import herds
         return getattr(herds, name)
+    if name in HUSBANDRY:
+        from cybertron2.engine.features.herding import husbandry
+        return getattr(husbandry, name)
     raise AttributeError(f"herding has no public {name!r} (engine/features/herding/api.py)")

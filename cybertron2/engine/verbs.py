@@ -287,7 +287,7 @@ EVERYONE = ("move", "take", "give", "accept", "withdraw", "release", "host", "gr
             "claim", "drive", "sleep", "set", "tend", "travel", "watch", "teach", "learn", "attack", "guard", "fire", "partner", "part",
             "try", "name", "order", "meet", "come", "write", "erase", "rest", "build")
 VERBS = tuple(VERB)
-FM_KINDS = ("sow", "break", "tend", "manure", "crop", "herd", "milk", "slaughter", "works", "select", "fence", "gate", "pull", "dig_strip")
+FM_KINDS = ("sow", "break", "tend", "manure", "crop", "works", "select", "fence", "gate", "pull", "dig_strip")
 FREE = tuple(v for v, d in VERB.items() if d["cost"] == 0)
 
 
@@ -815,9 +815,13 @@ def _y_pool(w) -> None:                                                        #
     w.got = w.here.apply("draw", parcel=w.key, key=w.t["draws"], qty=round(YD.dist(w.y, r, w.m).sample(w.rng), 2))
 
 
-def _y_farm(w) -> None:                                                        # farming and cattle (farm.py)
+def _y_herd(w) -> None:                                                        # the acts on a herd (herding's husbandry)
+    _y_farm(w, HG.act)
+
+
+def _y_farm(w, act=None) -> None:                                              # farming (farm.py), and cattle (herding)
     here, key = w.here, w.key
-    w.got, g, word, w.thing = FM.act(here, w.mind, w.tech, key, w.place_name, w.out, w.m, w.tm, w.a)
+    w.got, g, word, w.thing = (act or FM.act)(here, w.mind, w.tech, key, w.place_name, w.out, w.m, w.tm, w.a)
     w.gives = g or w.gives
     w.note = _against(here, w.thing) if w.thing[0] in ("parcel", "herd") else w.note
     if "_on" in w.a and FM.named(here.parcels()[key]):                         # a field held in shares: whose plots (D2-172)
@@ -865,7 +869,7 @@ def _y_repair(w) -> None:                                                      #
 
 CORE_YIELDS = {"stock": _y_stock, "chance": _y_chance, "fixed": _y_fixed, "clear": _y_clear, "clear_built": _y_clear_built,
                "pool": _y_pool, "bury": _y_bury, "burn": _y_burn, "mend": _y_mend, "smoke_tend": _y_smoke_tend, "repair": _y_repair,
-               **{k: _y_farm for k in FM_KINDS}}
+               **{k: _y_farm for k in FM_KINDS}, **{k: _y_herd for k in HG.KINDS}}
 _YIELDS: dict = {}                                                             # the core's and the packages', joined at first use
 _DONE_IS_PRACTICE = ("sow", "tend", "repair", "slaughter", "break", "manure", "herd", "bury", "fence", "gate", "smoke_tend")
 
@@ -2497,7 +2501,7 @@ def _travel(here, mind, a, party):
         ox = here.pack_ox(a.get("lead"))
         if ox is None:
             raise Refused("to lead a pack ox you need an ox here and a harness in your hands")
-        if not FM._own_or_free(here, ox):                                       # another's ox: allowed and seen (D4-114)
+        if not HG.own_or_free(here, ox):                                       # another's ox: allowed and seen (D4-114)
             FM.beasts_note(here, {"animals": {"oxen": 1}})
     load, cap = here.load(), here.capacity(track, oxen=1 if ox else None)
     if load > cap + 1e-9:
@@ -2918,7 +2922,7 @@ HANDLERS = {"gather": _gather, "work": _work, "make": _make, "build": _build, "m
             "accept": _accept, "withdraw": _withdraw, "release": _release, "host": _host, "grant": _grant, "revoke": _revoke, "join": _join, "admit": _admit,
             "leave_household": _leave_household, "found": _found, "claim": _claim, "sleep": _sleep, "set": _set, "travel": _travel,
             "watch": _watch, "teach": _teach, "learn": _learn, "attack": _attack, "guard": _guard, "fire": _fire, "rest": _rest,
-            "drive": lambda here, mind, a, party: FM.drive(here, a, party), "partner": _partner, "part": _part, "try": _try,
+            "drive": lambda here, mind, a, party: HG.drive(here, a, party), "partner": _partner, "part": _part, "try": _try,
             "name": _name, "order": _order, "meet": _meet, "come": _come, "write": _write, "erase": _erase, "tend": _tend,
             "rule": lambda here, mind, a, party: __import__("cybertron2.engine.book", fromlist=["act"]).act(here, a)}
 assert set(HANDLERS) == set(VERB)
