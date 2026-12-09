@@ -36,6 +36,9 @@ SEASONS = ("spring", "summer", "autumn", "winter")
 
 # The tables of one feature each, in their own row files (build plan 1.4), re-exported: this module stays the one readers import.
 # (roads imports conflict itself: the roads add their fuse events to FUSE)
+from cybertron2.engine import gear as _GEAR
+from cybertron2.engine import process as _PROC
+from cybertron2.engine import stores as _STORES
 from cybertron2.engine.rows.animals import HERDS  # noqa: F401
 from cybertron2.engine.rows.conflict import FUSE  # noqa: F401
 from cybertron2.engine.rows.enclosure import FENCES  # noqa: F401
@@ -53,6 +56,33 @@ from cybertron2.engine.rows.things import THINGS  # noqa: F401
 from cybertron2.engine.rows.weather import CLIMATE, ENV, SPELLS, WEATHER  # noqa: F401
 from cybertron2.engine.rows.woods import CLEARING, FORESTS  # noqa: F401
 from cybertron2.engine.rows.writing import LINES  # noqa: F401
+from cybertron2.wild import kinds as _WILD_KINDS
+from cybertron2.wild import methods as _WILD_METHODS
+from cybertron2.wild import plants as _WILD_PLANTS
+
+
+# The composition (W-112, knot 1): each shared table is one statement, its own rows joined with the layers on it, in order. A
+# feature hands over its rows and its fields; it never writes into these tables, and nothing writes into them after their join.
+def _joined(table: dict, *layers) -> dict:
+    """The table with its layers on it, in order. A layer is (how, rows): 'add' new rows (a row already there is kept), 'put' rows
+    written over (their lists and dicts copied), 'over' rows written over as they are, 'fields' fields on rows already there (None
+    drops one). Rows may be a function of the table so far."""
+    for how, rows in layers:
+        for k, v in (rows(table) if callable(rows) else rows).items():
+            if how == "add":
+                table.setdefault(k, dict(v))
+            elif how == "put":
+                table[k] = {kk: (list(vv) if isinstance(vv, list) else dict(vv) if isinstance(vv, dict) else vv) for kk, vv in v.items()}
+            elif how == "over":
+                table[k] = v
+            else:
+                for kk, vv in v.items():
+                    if vv is None:
+                        table[k].pop(kk, None)
+                    else:
+                        table[k][kk] = vv
+    return table
+
 
 ITEMS = {
     # the grain ladder, kept under D2-259 (within 1% of FDC SR Legacy, 02zzu_lookup.md): bread is the grain's whole energy at
@@ -159,13 +189,6 @@ ITEMS = {
     "hot-smoked meat": {"weight": 1, "food": 0.9, "spoil": 0.0, "decay": "dried meat"},
     "hard-cured meat": {"weight": 1, "food": 0.67, "spoil": 0.0, "decay": "dried meat"},                       # bacon, ham
 }
-# The wave's made gear and its materials in real kilograms (u3 §2.2, §10; the gear unit, engine/gear.py, D2-244)
-from cybertron2.engine import gear as _GEAR                             # noqa: E402
-_GEAR.register_items(ITEMS)
-from cybertron2.engine import process as _PROC_I                        # noqa: E402
-_PROC_I.register_items(ITEMS)
-from cybertron2.engine import stores as _STORES_I                      # noqa: E402
-_STORES_I.register_items(ITEMS)
 # The keeping curve (D2-289; basis §3; wave1 §2.2): a food that keeps d real days well kept loses about a quarter by
 # nights = min(d, 2) + (d - 2) / 11.4, so its base rate a night (`spoil`: well kept, D2-272) is 1 - 0.75 ** (1 / nights). The real
 # days are wave1 §2.2's. A lot in the smoke or at the hearth spoils at 0.12 out of it, 0.03 in it (DECAY smoke 0.25; basis §3).
@@ -200,11 +223,13 @@ def base_spoil(d, goes_off=False) -> float:
     return round(1.0 - (0.5 if goes_off else 0.75) ** (1.0 / keep_nights(d)), 4)
 
 
-for _i, _d in KEEP_DAYS.items():
-    ITEMS[_i]["spoil"] = base_spoil(_d, _i in GOES_OFF)
-# Milk is not on the curve: it is gone the same day (D2-273's floor, "milk the same day"; D2-42), its row's 1.0 kept.
-for _i, _of in IN_PROCESS_OF.items():
-    ITEMS[_i]["spoil"] = ITEMS[_of]["spoil"]
+# ITEMS joined: the wave's made gear and its materials in real kilograms (u3 §2.2, §10; engine/gear.py), the goods that wait in the
+# processing containers (u4; engine/process.py), the stores' containers and their vermin and container fields (u5; engine/stores.py;
+# D2-244); then each good's night rate from the keeping curve, a lot in a container keeping as its input. Milk is not on the curve:
+# it is gone the same day (D2-273's floor, "milk the same day"; D2-42), its row's 1.0 kept.
+ITEMS = _joined(ITEMS, ("add", _GEAR.item_rows()), ("add", _PROC.ITEMS), ("add", _STORES.ITEMS), ("fields", _STORES.item_fields),
+                ("fields", {i: {"spoil": base_spoil(d, i in GOES_OFF)} for i, d in KEEP_DAYS.items()}),
+                ("fields", lambda items: {i: {"spoil": items[of]["spoil"]} for i, of in IN_PROCESS_OF.items()}))
 
 # Decay by condition (economy/goods.md "Decay", D2-87; calibrate): multipliers on an item's rate in a house, for a thing at a spot
 # (open, dry or wet; buried), and for the season and the frost; `abs` is a share lost a day where the house rate is none (hides);
@@ -272,12 +297,10 @@ RESOURCES = {
     "brine": {"pack": "water", "renewal": "endless", "low": "", "high": "a spring at {name} whose water tastes of salt"},   # a brine spring (brief 5 §4b)
     "dung": {"renewal": "accrues", "low": "", "high": "dung lies thick where the beasts have been on {name}"},
 }
-# the wild kinds (wild_layer.md §3.2, D2-199): RESOURCES rows with population fields, in the `wild` pack; one registry
-from cybertron2.wild import kinds as _WILD_KINDS                       # noqa: E402
-RESOURCES.update(_WILD_KINDS.rows())
-from cybertron2.wild import plants as _WILD_PLANTS                     # noqa: E402
-RESOURCES.update({k: {"renewal": "seasonal", "pack": "wild", "plant": True, "low": f"{{name}} has been picked over: few {v['words']} left",
-                      "high": f"{{name}} is thick with {v['words']}"} for k, v in _WILD_PLANTS.PLANTS.items()})   # wild plants (D2-200)
+# RESOURCES joined: the wild kinds (wild_layer.md §3.2, D2-199), rows with population fields in the `wild` pack, and the wild
+# plants (D2-200); one registry
+RESOURCES = _joined(RESOURCES, ("over", _WILD_KINDS.rows()), ("over", {k: {"renewal": "seasonal", "pack": "wild", "plant": True, "low": f"{{name}} has been picked over: few {v['words']} left",
+                      "high": f"{{name}} is thick with {v['words']}"} for k, v in _WILD_PLANTS.PLANTS.items()}))
 
 
 # Fittings and blueprints: recipes.md §3 (a proposal; calibrate). A building is its structure, its rooms and its fittings (D2-9).
@@ -784,14 +807,13 @@ TECHNIQUES = {
              "units_by": "burn", "gives": "", "tags": ["death"], "args": [_arg("at", "the dead beast", True)]},                 # brief 3 §4
 }
 
-# Building and fitting are techniques too, for knowledge (basic or a trade), with their costs in BLUEPRINTS and FITTINGS.
-for _k, _b in list(BLUEPRINTS.items()) + list(FITTINGS.items()) + list(MONUMENTS.items()):
-    TECHNIQUES.setdefault(_k, {"verb": "build", "label": "building " + _b["label"], **({"hint": _b["about"]} if _b.get("about") else {}),
-                               "aliases": [], "basic": _b.get("basic", False),
-                               "units": _b["units"], "gives": "", "tags": ["building", "shelter"], "trade": _b.get("trade"),
-                               **({"pack": _b["pack"]} if _b.get("pack") else {})})
-# the weir is built by a crew (W-109): its derived row says who
-TECHNIQUES["weir"]["args"] = [_arg("with", "one or more people here: the crew who build it with you", True)]
+# Building and fitting are techniques too, for knowledge (basic or a trade), with their costs in BLUEPRINTS and FITTINGS (the stores'
+# fittings bring their own); the weir is built by a crew (W-109), so its row says who.
+_BUILDS = {k: {"verb": "build", "label": "building " + b["label"], **({"hint": b["about"]} if b.get("about") else {}),
+               "aliases": [], "basic": b.get("basic", False),
+               "units": b["units"], "gives": "", "tags": ["building", "shelter"], "trade": b.get("trade"),
+               **({"pack": b["pack"]} if b.get("pack") else {})}
+           for k, b in list(BLUEPRINTS.items()) + list(FITTINGS.items()) + list(MONUMENTS.items())}
 
 # Techniques at least one person in the world knows (D2-129): when no one in a world file does, one is chosen by a keyed draw among the
 # adults whose trade has one of these words (else among all adults), and knows it from its upbringing.
@@ -943,7 +965,7 @@ LAYOUT = {
 
 
 # Travel's choices at departure (D2-105, D2-109, D2-113) are modifiers known to all.
-TECHNIQUES.update({
+_TRAVEL = {
     "on trouble": {"verb": "modifier", "label": "what to do if the road gives trouble", "basic": True, "modifies": ["travel"],
                    "key": "on trouble", "value": "*", "changes": {}, "units": 0, "gives": "", "tags": ["travel"],
                    "values": ["push on", "wait", "turn back", "go round"], "does": "what to do if the road gives trouble"},
@@ -962,35 +984,32 @@ TECHNIQUES.update({
                          "changes": {"units": 1, "lead": True}, "units": 1, "gives": "", "tags": ["hunting", "animals"], "takes": "the ox", "does": "a pack ox carries the kill home (an ox here, a harness in hand)"},   # brief 4b §3.2
     "searching": {"verb": "modifier", "label": "searching the road for a herd or a person", "basic": True, "modifies": ["travel"],
                   "key": "searching", "value": "*", "changes": {}, "units": 0, "gives": "", "tags": ["travel", "animals"], "takes": "a herd or a person lost on that road", "does": "searching the road"},   # D2-125
-})
-MODIFIERS = {t for t, d in TECHNIQUES.items() if d.get("modifies")}
-# The wave's recipes in kg at real hours (u3 §2.2), and mending (u3 §3.4): the gear unit's (engine/gear.py)
-_GEAR.register_techniques(TECHNIQUES)
-# The processing containers (u4; engine/process.py, D2-244): their acts, the racks' fields, the goods that wait in them
-from cybertron2.engine import process as _PROC                          # noqa: E402
-_PROC.register_techniques(TECHNIQUES)
-_PROC.register_fittings(FITTINGS)
+}
 
 
-def _tell_carry(techniques, items) -> None:
+def _carry_words(techniques) -> dict:
     """What a made thing that carries does, read from its item's `carry` (W-111, D5-2: the pack basket's line said only what it
     took, so no one made one): 'make a pack basket: you carry 15 kg more on the road'."""
-    for t in techniques.values():
+    out = {}
+    for k, t in techniques.items():
         gives = t.get("gives")
         if t.get("verb") != "make" or t.get("does") or not isinstance(gives, dict) or len(gives) != 1:
             continue
         item = next(iter(gives))
-        c = (items.get(item) or {}).get("carry")
+        c = (ITEMS.get(item) or {}).get("carry")
         if c:
             what = str(t.get("label") or item).removeprefix("making ")
-            t["does"] = f"make {what}: you carry {c:g} kg more on the road" + (" (on a track)" if items[item].get("track") else "")
+            out[k] = {"does": f"make {what}: you carry {c:g} kg more on the road" + (" (on a track)" if ITEMS[item].get("track") else "")}
+    return out
 
 
-_tell_carry(TECHNIQUES, ITEMS)
-# Stores and containers (u5; engine/stores.py, D2-244): the spaces' real capacities, the containers, the vermin goods
-from cybertron2.engine import stores as _STORES                         # noqa: E402
-_STORES.register_fittings(FITTINGS)
-_STORES.register_techniques(TECHNIQUES)
-# The wild methods (D2-204, cybertron2/wild/methods.py): general rows whose take tables are generated from the kinds' traits.
-from cybertron2.wild import methods as _WILD_METHODS                   # noqa: E402
-_WILD_METHODS.build(TECHNIQUES, RESOURCES)
+# TECHNIQUES joined: the builds, travel's choices, the wave's recipes in kg at real hours (u3 §2.2) and mending (u3 §3.4) from the
+# gear unit (engine/gear.py), the processing containers' acts (u4; engine/process.py, D2-244), what carrying gear does, the stores'
+# acts (u5; engine/stores.py), and the wild methods, whose take tables come from the kinds' traits (D2-204; wild/methods.py).
+TECHNIQUES = _joined(TECHNIQUES, ("add", _BUILDS),
+                     ("fields", {"weir": {"args": [_arg("with", "one or more people here: the crew who build it with you", True)]}}), ("over", _TRAVEL), ("put", _GEAR.technique_rows()), ("put", _PROC.TECHNIQUES),
+                     ("fields", _carry_words), ("add", _STORES.TECHNIQUES), ("over", _WILD_METHODS.technique_rows(RESOURCES)))
+MODIFIERS = {t for t, d in TECHNIQUES.items() if d.get("modifies")}
+# FITTINGS joined: the racks' fields (u4; engine/process.py), the stores' containers and the spaces' real capacities (u5;
+# engine/stores.py, D2-244)
+FITTINGS = _joined(FITTINGS, ("fields", _PROC.FITTINGS), ("add", _STORES.FITTINGS), ("fields", _STORES.fitting_fields))

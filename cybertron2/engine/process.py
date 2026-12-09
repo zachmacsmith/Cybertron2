@@ -124,26 +124,6 @@ FITTINGS = {
 }
 
 
-def register_items(items) -> None:
-    for k, v in ITEMS.items():
-        items.setdefault(k, dict(v))
-
-
-def register_techniques(techniques) -> None:
-    for k, v in TECHNIQUES.items():
-        techniques[k] = {kk: (list(vv) if isinstance(vv, list) else dict(vv) if isinstance(vv, dict) else vv) for kk, vv in v.items()}
-
-
-def register_fittings(fittings) -> None:
-    for k, v in FITTINGS.items():
-        row = fittings[k]
-        for kk, vv in v.items():
-            if vv is None:
-                row.pop(kk, None)
-            else:
-                row[kk] = vv
-
-
 # ---------------------------------------------------------------------------------------------------------------------- reads
 def row(proc) -> dict:
     return PROCESSES[proc]
@@ -452,7 +432,8 @@ def night(w, rec) -> None:
     fire row's lots count a night when the fire was tended today and its fuel burns (all or none), and the building's keyed chance
     that it catches is rolled; a hearth's rack when the hearth was lit tonight (outside, a dry night); retting in water unless a spate
     washes a share away. A night not met is marked `out` (the lot spoils at its input's base: `decay`)."""
-    from cybertron2.engine import environment as EV, forests as FO
+    from cybertron2.engine import environment as EV
+    from cybertron2.engine import forests as FO
     from cybertron2.engine.data import PHYSICS
     P = PHYSICS["smokehouse"]
     by_b = {}
@@ -700,7 +681,9 @@ def salt(here, tech, bid, kg) -> str:
     """Salting at once (u4 §2, §6; D2-283; Departure 7): fish or meat with salt at 1 to 4 (meat 1 to 8), gutting included, into the
     building's store, where the sort puts it in a salting tub or a barrel if one has room (in brine), else packed in its salt on the
     floor (u5: out of brine it keeps worse). As much as the salt to hand allows."""
-    from cybertron2.engine import knowledge as KN, stores as SR, verbs as V
+    from cybertron2.engine import knowledge as KN
+    from cybertron2.engine import stores as SR
+    from cybertron2.engine import verbs as V
     from cybertron2.engine.data import TECHNIQUES as T
     from cybertron2.engine.world import Refused
     r = PROCESSES["salting"]

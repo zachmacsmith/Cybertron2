@@ -108,7 +108,7 @@
    "stores.py rates: PHYSICS wear damp by level (gappy, holed); level 1 or less spoils as the open",
    "verbs.py _fitting: free floor check, TRY chance"
   ],
-  "doubts": "basic: everyone knows it at known (knowledge.level), so its rough and capable lines are almost never shown. FITTINGS['bins'] holds {'food': 60} is replaced by 300 kg at load (stores.register_fittings); buildings.py's module docstring still says 'bins 60 food, a cellar 40 food'. FAULT: the rough line reads 'a rough idea: no materials' because build rows have no inputs (knowledge.craft_parts), though the build takes materials. the TECHNIQUES row has no does (data.py:849 builds it from the FITTINGS/BLUEPRINTS/MONUMENTS row and carries only about as hint), so DOES falls back to the label.",
+  "doubts": "basic: everyone knows it at known (knowledge.level), so its rough and capable lines are almost never shown. FITTINGS['bins'] holds {'food': 60} is replaced by 300 kg at load (stores.fitting_fields); buildings.py's module docstring still says 'bins 60 food, a cellar 40 food'. FAULT: the rough line reads 'a rough idea: no materials' because build rows have no inputs (knowledge.craft_parts), though the build takes materials. the TECHNIQUES row has no does (data.py:849 builds it from the FITTINGS/BLUEPRINTS/MONUMENTS row and carries only about as hint), so DOES falls back to the label.",
   "cut": "rewritten to D5-14 by bench: the need it answers and its edge"
  },
  "boil salt": {

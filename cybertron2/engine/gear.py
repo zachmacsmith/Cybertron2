@@ -24,7 +24,6 @@ map (D2-46) with their lives converted by `life_of` (D2-310); they are not piece
 """
 from __future__ import annotations
 
-
 # ---------------------------------------------------------------------------------------------------------------------- data
 # Goods and gear of the wave (basis §2; u3 §2.2, §2.3, §10): weight in kg a unit; keeping in real days (D2-289's curve), where it
 # keeps less than for ever. `carry`: kg more one carries (basis §5: a creel +5). Packs: the water's gear with the water pack, snares
@@ -129,18 +128,21 @@ def _keep_spoil(d) -> float:
     return round(1.0 - 0.75 ** (1.0 / n), 4)
 
 
-def register_items(items) -> None:
-    """The wave's goods and gear into the engine's ITEMS (at load)."""
+def item_rows() -> dict:
+    """The wave's goods and gear as rows of the engine's ITEMS (data.py adds them)."""
+    out = {}
     for k, v in ITEMS.items():
         row = {"weight": v["weight"], "food": 0.0, "spoil": _keep_spoil(v["keep"]) if v.get("keep") else 0.0}
         for f in ("seen", "carry", "pack"):
             if f in v:
                 row[f] = v[f]
-        items.setdefault(k, row)
+        out[k] = row
+    return out
 
 
-def register_techniques(techniques) -> None:
-    """The recipes into the engine's TECHNIQUES (at load), and the mending act."""
+def technique_rows() -> dict:
+    """The recipes as rows of the engine's TECHNIQUES, and the mending act (data.py writes them)."""
+    techniques = {}
     for k, r in RECIPES.items():
         row = {"verb": "make", "label": r["label"], "aliases": list(r.get("aliases", [])), "basic": r["class"] == "simple",
                "inputs": dict(r["inputs"]), "units": 1, "gives": {r.get("gives", k): 1}, "tags": list(r.get("tags", ["craft"])),
@@ -160,6 +162,7 @@ def register_techniques(techniques) -> None:
                                        "materials a piece",
                                "args": [{"key": "item", "is": "the gear to mend (else the most worn in your hands)", "req": False,
                                          "opts": {}, "who": []}]}
+    return techniques
 
 
 def craft_of(item) -> str | None:
@@ -456,7 +459,9 @@ def tear(w, cid, share_or_rng, why) -> int:
 def rot_night(w) -> dict:
     """Rot, the second life (u3 §3.2; D2-276: real years as world years): each piece's `rot` rises by 1 / (its rot years x the year's
     days), at the wet rate while it is set in water and the dry rate elsewhere; at 1 it is gone. Returns {cid: {item: n gone}}."""
-    from cybertron2.engine.data import COVERS  # noqa: F401  (the covers a set thing lies in)
+    from cybertron2.engine.data import (
+        COVERS,  # noqa: F401  (the covers a set thing lies in)
+    )
     Y = float(w.year_days())
     out = {}
     for cid in sorted(w.s["containers"]):

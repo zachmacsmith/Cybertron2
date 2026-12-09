@@ -84,31 +84,26 @@ ILLNESS = {"most": 2.0, "rats": 1200.0}   # D5-15 (Zach, 28 Nov; Q-108): scaled 
                                           # everywhere from night 1); D2-149's base kept
 
 
-def register_items(items) -> None:
-    for k, v in ITEMS.items():
-        items.setdefault(k, dict(v))
+def item_fields(items) -> dict:
+    """The stores' fields on the goods (data.py sets them): what vermin take, and what a container holds."""
+    out = {}
     for k in VERMIN:
         if k in items:
-            items[k]["vermin"] = True
+            out.setdefault(k, {})["vermin"] = True
     for k, v in CONTAINERS.items():
         if k in items:
-            items[k]["container"] = {"holds_kg": v["holds"], "per_space": v["per_space"]}
+            out.setdefault(k, {})["container"] = {"holds_kg": v["holds"], "per_space": v["per_space"]}
+    return out
 
 
-def register_fittings(fittings) -> None:
-    for k, v in FITTINGS.items():
-        fittings.setdefault(k, dict(v))
+def fitting_fields(fittings) -> dict:
+    """The stores' fields on the fittings that are spaces (data.py sets them; None drops a field)."""
+    out = {}
     for k, v in SPACES.items():
         if k in fittings:
-            fittings[k].pop("spoil", None)                              # no store slows a food below its base (D2-272)
-            fittings[k]["holds"] = {"kg": v["holds"]}
-            if v["by"] in ("footprint", "space", "floor"):
-                fittings[k]["by"] = v["by"]
-
-
-def register_techniques(techniques) -> None:
-    for k, v in TECHNIQUES.items():
-        techniques.setdefault(k, dict(v))
+            out[k] = {"spoil": None,                                    # no store slows a food below its base (D2-272)
+                      "holds": {"kg": v["holds"]}, **({"by": v["by"]} if v["by"] in ("footprint", "space", "floor") else {})}
+    return out
 
 
 # ---------------------------------------------------------------------------------------------------------------------- the sort
@@ -183,8 +178,10 @@ def portions(b, goods, book=None, season=None, cold=False) -> dict:
     perishable first, then by name; then loose on the free floor (the upper storey first for what the damp spoils); what does not fit
     is `left`."""
     import math
+
     from cybertron2.engine import buildings as BL
-    from cybertron2.engine.data import FITTINGS as F, ITEMS as I
+    from cybertron2.engine.data import FITTINGS as F
+    from cybertron2.engine.data import ITEMS as I
     fit = b.get("fittings") or {}
     room = {}
     for name in SPACE_ORDER:
@@ -241,7 +238,8 @@ def _hazard(r, k) -> float:
 def rate(p, item, kind, season, cold) -> float:
     """A good's share lost a night in a portion (u5 §3): its base (well kept, D2-272) with the season (the warm and the frost,
     removed by a cellar for the goods they ruin) and every penalty its place leaves."""
-    from cybertron2.engine.data import DECAY, ITEMS as I
+    from cybertron2.engine.data import DECAY
+    from cybertron2.engine.data import ITEMS as I
     base = float(I.get(item, {}).get("spoil", 0.0))
     if base <= 0:
         return 0.0
@@ -266,7 +264,8 @@ def book_keeps(w, bid) -> list:
 
 def rates(w, bid) -> dict:
     """A store's goods tonight, spoiled by portion (u5 §3): {item: the share lost over all of it}."""
-    from cybertron2.engine import environment as EV, night as N
+    from cybertron2.engine import environment as EV
+    from cybertron2.engine import night as N
     b = w.s["buildings"][bid]
     goods = w.goods(b["stock"])
     season, cold = w.calendar()["season"], w.cold(b["node"])
@@ -291,7 +290,8 @@ def rates(w, bid) -> dict:
 def in_hand_rate(w, name, item, season, cold) -> float:
     """In hand (u5 §3): fresh foods x1.5, unless carried in a creel or basket."""
     from cybertron2.engine import night as N
-    from cybertron2.engine.data import ITEMS as I, KEEP_DAYS
+    from cybertron2.engine.data import ITEMS as I
+    from cybertron2.engine.data import KEEP_DAYS
     r = N.spoil_rate(w.p, item, "hand", season, cold)
     fresh = float(KEEP_DAYS.get(item, 99)) <= 4 and float(I.get(item, {}).get("food", 0.0)) > 0
     if fresh and not any(float(w.goods(w.hands(name)).get(x, 0.0)) >= 1 for x in ("creel", "basket")):

@@ -216,8 +216,9 @@ def takes(method_row, kinds_traits, calibrate=None) -> dict:
     return out
 
 
-def build(TECHNIQUES, RESOURCES) -> None:
-    """At load: the methods into TECHNIQUES, each take method's `yield.takes` generated from the kinds' traits (§4)."""
+def technique_rows(RESOURCES) -> dict:
+    """The methods as rows of TECHNIQUES (data.py writes them), each take method's `yield.takes` generated from the kinds' traits (§4)."""
+    out = {}
     traits = {k: (r.get("taken") or {}).get("traits") for k, r in RESOURCES.items() if (r.get("taken") or {}).get("traits")}
     cal = {k: (r.get("taken") or {}).get("calibrate") for k, r in RESOURCES.items() if (r.get("taken") or {}).get("calibrate")}
     for name, row in METHODS.items():
@@ -225,7 +226,8 @@ def build(TECHNIQUES, RESOURCES) -> None:
         if name in TAKE_METHODS:
             row["yield"] = dict(row["yield"], takes=takes(row, traits, cal))
         row.pop("_name")
-        TECHNIQUES[name] = row
+        out[name] = row
+    return out
 
 
 # ---------------------------------------------------------------------- familiarity by kind (§5; calibrate)
@@ -309,7 +311,8 @@ def seed_by_land(w) -> None:
     """At world build (§6): each household knows the methods its land holds a target for (a kind with numbers in its village's home
     area or ring, or a site at the village), and its members start familiar with those kinds; `wild.methods_known` (a household to
     methods map) overrides it. The generator's experts keep their levels."""
-    from cybertron2.engine import knowledge as KN, wild as WL
+    from cybertron2.engine import knowledge as KN
+    from cybertron2.engine import wild as WL
     from cybertron2.engine.data import TECHNIQUES
     st = (w.s.get("wild") or {}).get("state")
     land = (w.s.get("wild") or {}).get("land") or {}

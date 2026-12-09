@@ -5,8 +5,9 @@ one, lower its number here in the same commit; a change that raises one is refus
 - generic set: writes through the untyped `apply("set", ...)` primitive instead of a named one.
 - mind writers: files that touch `s["mind"]` (the target is one, the Minds owner).
 - world imports: engine modules world.py imports.
-- data mutations: top-level statements in data.py that change a table after it is written (a patch, an update, a registration).
-- data feature imports: feature modules data.py imports to fill its tables.
+- data layers: writes onto a table in data.py after its own rows: each layer of a `_joined` composition, and any top-level patch
+  (a call, a loop, a write into a subscript).
+- data feature imports: names data.py imports from feature modules to fill its tables.
 """
 from __future__ import annotations
 
@@ -22,8 +23,8 @@ CEILING = {
     "generic set": 188,
     "mind writers": 2,
     "world imports": 55,
-    "data mutations": 17,
-    "data feature imports": 8,
+    "data layers": 19,
+    "data feature imports": 6,
 }
 
 
@@ -64,8 +65,16 @@ def _mutates(s) -> bool:
     return isinstance(s, (ast.For, ast.While))
 
 
-def count_data_mutations() -> int:
-    return sum(1 for s in _data_tree().body if _mutates(s))
+def _layers(s) -> int:
+    """The layers of a `TABLE = _joined(TABLE, *layers)` statement."""
+    v = s.value if isinstance(s, ast.Assign) else None
+    if isinstance(v, ast.Call) and isinstance(v.func, ast.Name) and v.func.id == "_joined":
+        return len(v.args) - 1
+    return 0
+
+
+def count_data_layers() -> int:
+    return sum(_layers(s) + (1 if _mutates(s) else 0) for s in _data_tree().body)
 
 
 def count_data_feature_imports() -> int:
@@ -81,7 +90,7 @@ COUNTS = {
     "generic set": count_set,
     "mind writers": count_mind_writers,
     "world imports": count_world_imports,
-    "data mutations": count_data_mutations,
+    "data layers": count_data_layers,
     "data feature imports": count_data_feature_imports,
 }
 
