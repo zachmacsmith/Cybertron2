@@ -32,4 +32,5 @@ started
 - [[LV-3 Make generation fast|Make generation fast (LV-3)]]
 - [[OV-23 Scope the broader generator build as one proposal|Scope the broader generator build as one proposal (OV-23)]]
 - [[Proposal the range tool what worlds a statement makes, read over…|Proposal: the range tool: what worlds a statement makes, read over…]]
+- [[Proposal the world format's schema, written before anything else…|Proposal: the world format's schema, written before anything else…]]
 - [[Where a world's build time goes (8 Dec; WV-11, LV-3)|Where a world's build time goes (8 Dec; WV-11, LV-3)]]

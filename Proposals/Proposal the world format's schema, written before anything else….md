@@ -52,7 +52,8 @@ world format???" (now [[DV-17 Schema first|DV-17]]).
   well as writes, a reader column beyond the load, one door for loading, named migrations, the ecology stage in parts, how a run
   records its world.
 
-**The proposal, in this order:**
+**§6 is the target shape** ([[QV-25 The world format|QV-25]]): the format designed from the domain, not from today's file. If taken it replaces most of
+§1 to §3. **§1 to §5, as first written, declare today's file, in this order:**
 1. **The contract** (§1): the world file's schema, with every top-level key in one of five kinds; one declaration assembled from
    fragments each feature registers; versioned in the file; two seeds; validated at named doors, never in the constructor.
 2. **The built world** (§2): the directory, the land's arrays split by stage, and each stage's layer as its declared reads and
@@ -205,7 +206,7 @@ version to the next, run at `load_spec`; nothing else changes a file's keys.
 
 `world_format.FORMAT` (3 today) versions the directory and the layers and is hashed into the world id; the file the engine reads
 has no version today. Under [[DV-18 Three versions are always kept and recorded with every built world…|DV-18]] the world format is one number for what the engine reads, in the world itself; if the target
-shape of [[QV-25 Whether the world format's schema declares today's file as the engine…|QV-25]] is taken (the sections are the world), the directory's number and the file's number are the same number.
+shape of [[QV-25 The world format|QV-25]] is taken (the sections are the world), the directory's number and the file's number are the same number.
 
 #### 2.2 A stage's layer: declared reads and writes
 
@@ -347,6 +348,150 @@ export carries the land only (`exchange.py:153`); nothing is compared on resume.
 
 S1 to S3 are format work and need nothing from the engine's owners but review. S5 is shared.
 
+### 6. The target shape ([[QV-25 The world format|QV-25]]): what the format should be, not what the file is
+
+§1 to §5 declare today's world file and mend it at the edges. This section designs the format the engine and the generator
+should share, from the domain rather than from today's reads. If [[QV-25 The world format|QV-25]] takes it, it replaces §1.1, §2.1 to §2.3 and §3.1 to §3.2,
+and §1.4's measurement becomes the checklist that every key the engine reads today has a home here. Built from
+`design/01_world_format.md` (its entity split, ids, rasters, run record), this file's review, and neon's critique of 9 Dec
+(pasted by Zach; weighed, not taken as his: [[DV-9 Text Zach pastes from another model|DV-9]]). Where neon's critique changed the design it is said so.
+
+#### 6.1 Three things, never mixed in one file
+
+| Thing | Holds | Who reads it | Changes the world's id? |
+|---|---|---|---|
+| **the world** | the day-0 world: land, places, the living stocks, the people, what they hold, know and remember, the world's standing rules, its format version and `world_seed` | the engine (load and run), the generator's later stages, the viewer, analyses | it is the id |
+| **the run** | settings (`days`, the cast and every model setting, bots, view, memory but `kept`, `run_seed`) and the scenario's script (`incidents`, `signs`, `spells`, `weather`, `cold_days`, `script`) | the run loop, prompts, model calls, the day's script | never |
+| **the making** | `manifest.json`, `statement.yaml`, `report.json`, `creation.jsonl`, `picture.png`, and `gen/`: the generator's intermediates for a build started at a stage | the generator, the viewer, people | never; the engine never reads it (a test fails if `engine/` reads `gen/` or the report) |
+
+Scripted weather is the run's, not the world's (neon put it in the rules): one world under two weathers is one world played two
+ways, as two casts are.
+
+#### 6.2 Sections: coarse domains, one writer each
+
+The world is thirteen sections. A section is a coarse domain of the world, not one of arch's feature files: features register
+their fields inside a section (the enclosure feature declares `farming.<parcel>.fence`, writing declares
+`buildings.<b>.lines`), and the schema is the union of those declarations, checked as one. So arch can split and merge feature
+files without moving the format (neon's point; it replaces "a section per feature" of my reply of 9 Dec, which would have
+tied the format to files still being cut).
+
+Each section has exactly one writing stage. Each fact is in one section. Every record is keyed by an id.
+
+| Section | Holds | Writer | Read in the engine by |
+|---|---|---|---|
+| `rules` | `format`, `world_seed`, calendar, physics overrides, climate settings, lifespan, children, ages, packs and packs off, shelter levels, `memory.kept` | stated | the kernel, all through the run |
+| `land` | `grid.json` (the grid; each array's dtype, unit and code table) and `cells.npz` (height, water, soil, temperature, rain, rivers, springs), SI units | land | not the engine today; the viewer, the later stages (whether 37.4's space engine will read the cells is not known) |
+| `places` | places (name, text, unexplored, xy, elevation, rain), parcels in one flat table (place, name, cover, size, side, height, adjacency, text, terrain, soil, ecosystem, land properties, base fertility, spring, water body), water bodies (kind, type, parcels), roads (ends, days, track, way, terrain, stretches), the wild land's areas, the mineral stocks fixed by the land (quarry, seam, brine), and the rasters places makes (`places/cells.npz`: parcel, area, settled cover and ecosystem) | places | places, roads, waters, the wild layer |
+| `ecology` | every living stock at day 0, in engine units: each parcel's trees, young growth, dead wood, grass, plants, game, willow, shallows; each water body's fish; the wild state after its spin-up (populations, sites, legends, runs) and the spin-up's history worth keeping | ecology | woods, grass, the wild layer, waters |
+| `kin` | households (name, place, members, head, rules), each person's parents and partner, the dead's genealogy (`tree`) and the family history | people | life, households |
+| `bodies` | each person's name, sex, born, starting place (optional: by default their house's), frailty, attack, defence, pregnancy, wounds, hunger | people | the body, life |
+| `rights` | claims (the only record of who holds a parcel, a building or a herd: no `holder` or `household` on the thing itself), agreements (seeded debts) | holdings | society |
+| `farming` | each worked parcel's state: crop and shares, last crop, fallow, broken ground, fertility where it differs from the base, fence, works | holdings | farming |
+| `buildings` | each building: parcel, name, structure, tier, rooms, fittings, condition, door, crew, sections, unfinished work, inscriptions, description, and its store's goods (hens included) | holdings | buildings, stores |
+| `herds` | each herd: parcel, home, kind, cows, oxen, bulls, young, in milk | holdings | herds |
+| `things` | loose things lying on a parcel or a road (piles, carcasses, set gear, caches) | holdings, or stated | things |
+| `work` | each person's knowledge (`knows`, every method included, the load adding none), `aware_of`, livelihood, crafts first, trade, concerns, aim, band, specialism, apprentice; what each carries (coin, food, gear); each household's livelihood rows; who keeps which building or herd | work | knowledge, livelihoods, hands |
+| `minds` | each person's kept lines (the founders' lines, customs, family lore), places and hidden ways known, things known, relations, memories, notes; the customs as stated ([[DV-15 The minds stage reads its own words in the statement, under…|DV-15]]) | minds | minds, noticing |
+
+Four boundaries changed from my reply of 9 Dec, three of them neon's catches:
+- **`kin` is not `bodies`.** Household and partner are society, not body (neon). But neon's own table then gave households to the
+  economy stage while its people stage makes the families (`peoplegen/world.py`: the households drawn and their pasts built back):
+  two writers for one section. So society is two sections by writer: `kin` (the people stage) and `rights` (holdings).
+- **`farming` was missing** (neon): crops, shares, fallow, fences and works are what holdings decides about the ground, not land or
+  ecology.
+- **Customs are the minds' section** (neon, and [[DV-15 The minds stage reads its own words in the statement, under…|DV-15]] already says so): an arm varies them from the world before minds.
+- **What a person carries is `work`'s,** since the fill decides each person's gear. Loose things are `things`.
+
+Relations and memories move from the people stage to minds: the people stage writes who is kin to whom; how each person holds
+those ties in mind is the minds stage's.
+
+#### 6.3 The stages in the order the sections need
+
+```
+statement ─► land ─► places ─► ecology ─► people ─► holdings ─► work ─► minds
+              land    places    ecology    kin,      rights,     work    minds
+                                           bodies    farming,
+                                                     buildings,
+                                                     herds, things
+```
+
+- **People before holdings.** The people stage reads the households planned at places (their surnames, place and size: the land is
+  already sized to them, `write.py:615`) and, today, the houses only to find each household's place (`peoplegen/world.py:40-49`),
+  which the plan already holds. So it can run first, and holdings then sizes beds, stores and herds to the actual mouths, not the
+  planned ones (`_mouths`).
+- **Ecology before people and holdings.** The methods each household knows by its land are then read from the ecology section,
+  and the work stage's engine load (`by_land`) goes.
+- **Holdings is final when written.** With the people known, holdings runs the run gate's checks on its own draw inside its rounds
+  (the fill in memory as a check, the bars, the round with the fewest refusals kept) and writes only the kept draw. Work then reads
+  it and writes only `work`. No stage rewrites another's section, so "one writer a section" is a test that passes, not an exception
+  (this replaces §2.3's "work re-runs holdings", which neon rightly called a second writer). The fill's result can be handed to work
+  through `gen/` so it is not computed twice.
+- **This keeps [[DV-13 The society is made in two stages|DV-13]]'s two stages but moves the gate's refusal inside holdings** instead of from work back to holdings. That is a
+  change to [[DV-13 The society is made in two stages|DV-13]] as decided and is Zach's ([[QV-25 The world format|QV-25]]). Neon's alternative, one `economy` stage for holdings and work, is simpler and
+  loses arms that vary work on fixed holdings.
+- **Minds last,** so an arm varying lines, customs, lore or ways is built from the sections before it, unchanged.
+
+#### 6.4 Two forms, one loader
+
+- **A built world is a directory:** `sections/` (one file a section; `land/` and `places/` with their arrays), beside the making's
+  files and `gen/`.
+- **A hand-made or test world is one YAML file** with the same section keys, `format:` first.
+- **A hand file may write people whole:** a `people:` block keyed by person id. The schema already says which section owns each
+  person field, so the loader splits each person into `kin`, `bodies`, `work` and `minds`, and refuses an unknown field or a field
+  given twice (neon; about thirty lines, and it keeps hand worlds readable).
+- `world_format.load(path)` takes either form and returns the same validated sections; `World` is built from them. The engine keeps
+  `w.rules`, not `w.spec`: what is read through the run is declared as rules; the run's settings and script come from the run.
+
+#### 6.5 What is stored, what is derived
+
+Neon is right that my reply contradicted itself ("default stocks recomputed at load" beside "no load-time generation"), and the
+line falls on its side: **all content is stored.**
+- **Derived at load, never stored:** structure only. A building's size from its rooms and fittings, a person's stage from
+  `born`, a herd's head count, a building's or herd's place from its parcel, two-way adjacency, container ids, the state's
+  runtime scaffolding.
+- **Stored, never made at load:** every stock (the woods', grass, shallows and willow included), the wild state, the bodies' draws,
+  every person's knowledge and lines.
+
+This reverses §3.2's "derived" rows for the woods, grass, willow and shallows. The reason is [[DV-18 Three versions are always kept and recorded with every built world…|DV-18]]: a stock derived at load depends
+on the engine's code, so the same world id would hold different stocks under two engines; stored, the id is the content. A
+world's physics override reaching the stocks is kept by the ecology stage reading `rules`; changing it builds a new world. A
+hand world that does not state its stocks or bodies is built through the stages from the sections it states (§3.4, [[QV-24 The world format schema, revised after review|QV-24]] (5)),
+which is neon's `fill` command under another name.
+
+#### 6.6 Ids, units, versions, seeds, validation
+
+- **Ids:** readable, unique within the world, never a position or a cell index. Stated things: the stated name, slugged. Made
+  things: kind and parent, then a name or a number in content order (`northby.field-2`, `holt.house`, `holt.lucas`). Ids are not
+  promised across rebuilds under new code (old runs replay at their commit, [[DR-1 Substitute, don't layer|DR-1]]); a world built from another's sections keeps them.
+- **Units:** engine units in every section but `land` (SI, declared in `grid.json`). No scaling and no renames at load: the 53 world
+  files are migrated once by a script, and the renames and `_unit` are deleted.
+- **Versions ([[DV-18 Three versions are always kept and recorded with every built world…|DV-18]]):** `rules.format` is the one number for what the engine reads; the manifest also records the generator's hash
+  and release; the run records the engine's hash, the world's id and format, `world_seed` and `run_seed`.
+- **Seeds:** §1.2.
+- **Validation at the doors, not in `World.__init__`:** neon puts it in the constructor; this file's review showed why not (the
+  viewer on old runs, resume, the generator's half-built worlds, 117 test sites). The doors are `world_format.load`, the run's
+  start, the generator's end and every writer, the statement, and the test over every world; resume and the viewer check the
+  version.
+- **The schema module** imports only the definitions' tables, for allowed values; the engine and the generator both import it; the
+  generator never builds a `World` to learn what the load adds (there is nothing left for it to add).
+- **The state's shape** where it meets the format (the wild state, the stocks) is declared once, by the engine's schema (§2.4).
+
+#### 6.7 Order of work, given [[DA-18 The engine's restructure is built on one long-lived branch|DA-18]]
+
+Arch now restructures the engine on one long-lived branch (`claude/arch-overhaul`, [[DA-18 The engine's restructure is built on one long-lived branch|DA-18]], 9 Dec), and Zach said no one else should
+work on the engine meanwhile. So the engine's half of this is done on or with that branch:
+
+1. **The sections and their field tables agreed with arch in one pass** (with 37.4 for the wild state and the stocks), without
+   waiting for arch's later waves.
+2. **c2viz builds alone:** the schema module and its fragments, `world_format.load` for both forms and the `people:` router, the
+   validation and its test, the one-shot migration script for the 53 files (run, not yet committed over them), and the generator
+   writing `sections/` and `gen/` with the stage order of §6.3 (holdings final; `layers.py`'s dumps and diffs deleted).
+3. **The engine's cut, on arch's branch:** `World` built from the sections, the old loader, the renames and `_unit` deleted, the
+   migrated files committed, the load-time generation removed (each move deleting one of the generator's `World` calls).
+4. **Then** the range tool ([[WV-11 The ensemble tool|WV-11]]) and the rest of the lean build go on against the format.
+
+Step 2 can start once Zach has answered [[QV-25 The world format|QV-25]] and the sections are agreed; it touches no engine code.
+
 ## Why
 
 - Zach asked for it as the first thing, and made it a rule ([[DV-17 Schema first|DV-17]]).
@@ -413,6 +558,15 @@ S1 to S3 are format work and need nothing from the engine's owners but review. S
   - errors of fact fixed: `_society` is never in the finished world file; `wild.land.version`, `ring_km`, `block_km` and `tree` are
     read; the work stage's fields are read by the gate, the founders' lines and the fill.
 
+- **9 Dec 2026:** §6, the target shape ([[QV-25 The world format|QV-25]]), after Zach asked what the ideal schema would be and how 01_world_format.md
+  stands: sections by coarse domain with one writer each, no compiled `world.yaml`, engine units, all content stored, two forms
+  with one loader. Revised the same day against neon's critique (pasted by Zach, [[DV-9 Text Zach pastes from another model|DV-9]]): taken: `farming`, customs to minds,
+  coarse domains not feature files, all stocks stored, the `people:` router for hand files, `gen/` walled off from the engine;
+  changed: society split into `kin` and `rights` by writer (neon's table gave households two writers), people before holdings
+  with the gate inside holdings, which keeps [[DV-13 The society is made in two stages|DV-13]]'s two stages (neon proposed one economy stage); refused: validation in
+  `World.__init__`, scripted weather in the world's rules. Checked in the code: the people stage reads houses only for each
+  household's place (`peoplegen/world.py:40-49`); the engine reads no land arrays; [[DA-18 The engine's restructure is built on one long-lived branch|DA-18]] moves the engine's half onto arch's
+  branch.
 - **9 Dec 2026:** [[DV-18 Three versions are always kept and recorded with every built world…|DV-18]] (Zach: "Yes definitely"): the world format, the generator and the engine are three versions always kept
   and recorded with every built world and run (world_as_built.md §2.4, proposed 8 Dec and dropped from the lean build without a
   decision). Written into §0, §2.1 and §4.

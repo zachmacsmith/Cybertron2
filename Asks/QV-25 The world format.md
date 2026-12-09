@@ -1,0 +1,28 @@
+---
+id: QV-25
+kind: ask
+state: open
+updated: "2026-12-09"
+---
+
+# The world format (QV-25)
+
+*open · c2viz*
+
+## The question
+**Whether the world format's schema declares today's file as the engine reads it (the current proposals/world_schema.md, measured) or a target shape designed from the engine's model and arch's target (sections by feature and by stage: land and places, each feature's physical fragment in engine units, society apart, people's body, work and mind apart, rules; settings and script as their own files), with the measurement kept as the checklist that every current read has a home and the load rewritten to read it as arch moves seed steps by feature**
+
+**Recommended:** Take §6; agree the sections with arch and 37.4 in one pass; then c2viz builds the schema, loader, validation, migration script and the generator writing sections, with no engine code
+
+**Default:** ask Zach
+
+**Default applies on:** 2026-12-11
+
+
+## Linked
+- parent: [[WV-8 The lean generator rebuild, built|The lean generator rebuild, built (WV-8)]]
+
+
+## Mentioned by
+- [[WV-8 The lean generator rebuild, built|The lean generator rebuild, built (WV-8)]]
+- [[Proposal the world format's schema, written before anything else…|Proposal: the world format's schema, written before anything else…]]

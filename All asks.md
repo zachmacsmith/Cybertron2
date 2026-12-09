@@ -87,7 +87,7 @@
 - [[QA-28 Whether the reply schema is held fixed for a whole stretch|Whether the reply schema is held fixed for a whole stretch (QA-28)]] (open)
 - [[QA-27 Landing the overhaul's work|Landing the overhaul's work (QA-27)]] (open)
 - [[QA-25 Whether the timeline is always on in one engine|Whether the timeline is always on in one engine (QA-25)]] (open)
-- [[QV-25 Whether the world format's schema declares today's file as the engine…|Whether the world format's schema declares today's file as the engine… (QV-25)]] (open)
+- [[QV-25 The world format|The world format (QV-25)]] (open)
 - [[Q-24a Q-24 settled in part by Zach|Q-24 settled in part by Zach (Q-24a)]] (open)
 - [[QA-24 Whether levels of abstraction|Whether levels of abstraction (QA-24)]] (open)
 - [[QV-24 The world format schema, revised after review|The world format schema, revised after review (QV-24)]] (open)

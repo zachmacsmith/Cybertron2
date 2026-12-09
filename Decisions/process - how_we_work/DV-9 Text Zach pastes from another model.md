@@ -21,4 +21,5 @@ conversation (8 Dec: "Also I don't think I rejected the layers, Gemini did.make 
 
 
 ## Mentioned by
+- [[Proposal the world format's schema, written before anything else…|Proposal: the world format's schema, written before anything else…]]
 - [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
