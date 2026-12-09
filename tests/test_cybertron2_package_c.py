@@ -307,8 +307,7 @@ def test_a_herd_on_a_road_drifts_loses_head_and_a_searcher_finds_it_far_more_oft
 
 
 def FM_head(h):
-    from cybertron2.engine.features.farming import farm as FM
-    return FM.head(h)
+    return HG.head(h)
 
 
 def test_a_found_herd_taken_along_arrives_with_the_party_and_is_held_by_the_taker(monkeypatch):

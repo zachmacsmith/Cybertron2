@@ -16,6 +16,7 @@ from cybertron2.engine.features.wild import layer as WL
 from cybertron2.engine.world import World
 from cybertron2.landgen import write as W
 from cybertron2.engine.features.wild import ecology as WEC, kinds as WK
+from cybertron2.engine.features.herding import api as HG
 
 
 @pytest.fixture(scope="module")
@@ -83,7 +84,7 @@ def _nights(w, n=16):
 
 
 def _s1_herds(w):
-    return {h: FM.head(x) for h, x in w.s["herds"].items() if x.get("node") == "s1"}
+    return {h: HG.head(x) for h, x in w.s["herds"].items() if x.get("node") == "s1"}
 
 
 def test_a_pack_next_to_a_village_with_it_in_range_raids_its_unwatched_herd(neighbours, monkeypatch):
@@ -156,7 +157,7 @@ def _scenario(monkeypatch):
         log.append([w.d, sorted([g, v["n"], v["pos"], v.get("target")] for g, v in w.s["wild"]["groups"].items()),
                     (rec.get("wild") or {}).get("groups") or {}])
         w.s["day"] += 1
-    log.append(sorted([h, FM.head(x)] for h, x in w.s["herds"].items()))
+    log.append(sorted([h, HG.head(x)] for h, x in w.s["herds"].items()))
     log.append(round(sum(float(c.get("left", 0)) for p in w.s["parcels"].values() for _, _, c in FM.standing(p)), 3))
     return log
 

@@ -16,6 +16,7 @@ from cybertron2.engine.world import World
 from cybertron2.engine.features.herding import state as HO
 from cybertron2.landgen import write as W
 from cybertron2.engine.features.wild import ecology as WEC, kinds as WK
+from cybertron2.engine.features.herding import api as HG
 
 
 @pytest.fixture(scope="module")
@@ -290,7 +291,7 @@ def test_a_hungry_pack_takes_a_beast_from_the_herd_and_leaves_its_carcass(genera
     from cybertron2.engine.features.farming import farm as FM
     herds = [hid for hid, h in w.s["herds"].items() if h["node"] == "s1"]
     assert herds
-    before = sum(FM.head(w.s["herds"][h]) for h in herds)
+    before = sum(HG.head(w.s["herds"][h]) for h in herds)
     carcasses = lambda: sum(1 for c in w.s["containers"].values() if c.get("kind") == "carcass")
     c0 = carcasses()
     from cybertron2.engine import signs as SG
@@ -308,7 +309,7 @@ def test_a_hungry_pack_takes_a_beast_from_the_herd_and_leaves_its_carcass(genera
         else:
             w.s["day"] += 1
     assert formed
-    assert sum(FM.head(w.s["herds"][h]) for h in herds) < before and carcasses() > c0
+    assert sum(HG.head(w.s["herds"][h]) for h in herds) < before and carcasses() > c0
     assert any("torn at the throat" in t for t in true) and not any("no mark" in t for t in true)
     assert any("wolves killed" in t for t in true)                                  # the hunter's reading, from the kinds' data
 
@@ -557,7 +558,7 @@ def test_a_marker_shows_on_the_day_it_comes_with_the_sowers_lore(generated):
 def _sicken(w, hid, name="murrain"):
     from cybertron2.engine.features.farming import farm as FM
     h = w.s["herds"][hid]
-    HO.sicken(w, h["node"], hid, {name: {"sick": [{"day": w.d, "n": FM.head(h)}], "immune": 0, "new": w.d}})
+    HO.sicken(w, h["node"], hid, {name: {"sick": [{"day": w.d, "n": HG.head(h)}], "immune": 0, "new": w.d}})
 
 
 def _sick_n(w, hid, name="murrain"):

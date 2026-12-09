@@ -17,6 +17,7 @@ from cybertron2.engine.features.herding import state as HO
 from cybertron2.engine.world import World, load_spec
 from cybertron2.engine.features.wild import runs as RU, water as WT
 from cybertron2.engine.owners import people as PE
+from cybertron2.engine.features.herding import api as HG
 from tests.test_cybertron2_water5_river import adults, do, fresh, morning, pulse, river, water   # noqa: F401
 
 
@@ -137,7 +138,7 @@ def test_a_kill_on_several_of_ones_own_needs_its_target():
     from cybertron2.engine.features.farming import farm as FM
     w = World(load_spec("cybertron2/specs/valley_s5.yaml"))
     w.s["today"] = DY.blank_today()
-    hid, h = next((k, x) for k, x in sorted(w.s["herds"].items()) if FM.head(x) > 1)
+    hid, h = next((k, x) for k, x in sorted(w.s["herds"].items()) if HG.head(x) > 1)
     holder = next(c["claimant"] for c in w.s["claims"].values() if tuple(c["thing"]) == ("herd", hid))
     who = next(m for m in w.s["institutions"][holder]["members"] if w.s["people"][m]["stage"] == "adult") \
         if holder in w.s["institutions"] else holder
