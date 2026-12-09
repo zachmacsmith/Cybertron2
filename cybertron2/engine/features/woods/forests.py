@@ -10,6 +10,7 @@ from __future__ import annotations
 from cybertron2.engine.data import FORESTS
 from cybertron2.engine import environment as EV
 from cybertron2.engine.owners import parcels as PA
+from cybertron2.engine.features.herding import api as HG
 from cybertron2.engine.data import RESOURCES
 
 KINDS = FORESTS["kinds"]
@@ -122,7 +123,7 @@ def night(w) -> list:
     from cybertron2.engine import night as NI, renewal as RN
     slow = float(w.p["regrow_winter"]) if NI.slow_season(w.calendar()["season"]) else 1.0
     gale_at = {}                                                                # the gale where each wood stands (D4-109)
-    grazed = {h.get("parcel") for h in w.s["herds"].values() if h.get("count", 0) > 0}
+    grazed = {pid for _, _, pid in HG.grazing_at(w)}                           # parcels with beasts on them (herding's query)
     changed = []
     for pid, par in w.s["parcels"].items():
         res = par["res"]

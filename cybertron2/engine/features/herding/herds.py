@@ -248,6 +248,25 @@ def trample(w, hid, rec) -> float:
     return total
 
 
+def stray(w, node, inc) -> None:
+    """A world file's incident (day.dawn): a herd broke through into a crop at dawn and is trampling it (D2-123); every holding's
+    crop loses its share of what it eats, by what stands (D2-172)."""
+    hid, pid = inc["herd"], inc["into"]
+    h = w.s["herds"][hid]
+    HO.move(w, node, hid, pid)
+    par = w.s["parcels"][pid]
+    crops = [(hd, c) for hd, _, c in FM.standing(par) if c.get("area_left", 0) > 1e-6]
+    tot = sum(float(c["left"]) for _, c in crops)
+    for hd, c_ in crops:                                            # every holding's crop, by what stands (D2-172)
+        share = float(inc.get("eats", 2)) * (float(c_["left"]) / tot if tot > 1e-9 else 1.0 / len(crops))
+        w.apply("reap", node, parcel=pid, qty=round(min(c_["left"], share), 4), **({"holder": hd} if hd is not None else {}))
+    c = FM.main_crop(par)
+    holders = [m for m in w.living() if any(cl["claimant"] in (m, w.household_of(m)) for cl in w.claims_on(("parcel", pid)))]
+    w.event(node, "stray", f"{h['name']} broke through into {w.s['parcels'][pid]['name']} at dawn and are trampling the "
+            f"{c.get('kind', 'crop') if c else 'ground'}", about=[f"parcel:{pid}"], salience=0.7, tags=["farming", "animals", "food"],
+            concerns=holders, dawn=True)
+
+
 # ---------------------------------------------------------------------- herds on a road (D2-124, D2-127)
 def onto_road(w, hid, rid, node, rec):
     r = w.s["roads"][rid]

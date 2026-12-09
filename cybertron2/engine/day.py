@@ -432,21 +432,8 @@ def dawn(w) -> None:
         if int(inc["day"]) - 1 != w.d:
             continue
         node = inc["node"]
-        if inc["kind"] == "stray":
-            hid, pid = inc["herd"], inc["into"]
-            h = w.s["herds"][hid]
-            HG.move(w, node, hid, pid)
-            par = w.s["parcels"][pid]
-            crops = [(hd, c) for hd, _, c in FM.standing(par) if c.get("area_left", 0) > 1e-6]
-            tot = sum(float(c["left"]) for _, c in crops)
-            for hd, c_ in crops:                                            # every holding's crop, by what stands (D2-172)
-                share = float(inc.get("eats", 2)) * (float(c_["left"]) / tot if tot > 1e-9 else 1.0 / len(crops))
-                w.apply("reap", node, parcel=pid, qty=round(min(c_["left"], share), 4), **({"holder": hd} if hd is not None else {}))
-            c = FM.main_crop(par)
-            holders = [m for m in w.living() if any(cl["claimant"] in (m, w.household_of(m)) for cl in w.claims_on(("parcel", pid)))]
-            w.event(node, "stray", f"{h['name']} broke through into {w.s['parcels'][pid]['name']} at dawn and are trampling the "
-                    f"{c.get('kind', 'crop') if c else 'ground'}", about=[f"parcel:{pid}"], salience=0.7, tags=["farming", "animals", "food"],
-                    concerns=holders, dawn=True)
+        if inc["kind"] == "stray":                                         # a herd broke into a crop at dawn (herding)
+            HG.stray(w, node, inc)
         if inc["kind"] == "death":                                          # a death in the night (old age; life.md, later)
             who = inc["person"]
             if w.s["people"][who]["alive"]:

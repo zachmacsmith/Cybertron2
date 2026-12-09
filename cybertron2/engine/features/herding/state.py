@@ -119,10 +119,11 @@ def counted_at(w, node) -> list:
     return [(h["kind"], herd_words(h)) for h in w.s["herds"].values() if h["node"] == node and h["count"] > 0]
 
 
-def grazing_at(w, node) -> list:
-    """The herds at a place on a parcel with a beast counted: [(count, kind, parcel)], for a place's overview (layout)."""
+def grazing_at(w, node=None) -> list:
+    """The herds at a place (at every place, if none is given) on a parcel with a beast counted: [(count, kind, parcel)], for a
+    place's overview (layout) and the young growth beasts keep down (the woods)."""
     return [(int(h["count"]), h["kind"], h["parcel"]) for h in w.s["herds"].values()
-            if h["node"] == node and h["parcel"] and int(h["count"]) > 0]
+            if (node is None or h["node"] == node) and h["parcel"] and int(h["count"]) > 0]
 
 
 def held_by(w, holders) -> list:
