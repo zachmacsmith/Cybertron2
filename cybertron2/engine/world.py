@@ -39,6 +39,7 @@ import random
 
 import yaml
 
+from cybertron2.engine.owners import herds as HO
 from cybertron2.engine.data import FITTING_ALIAS, ITEMS, PHYSICS, RESOURCES, SEASONS, TOOLS, WEAPONS
 from cybertron2.engine import gear as GE
 from cybertron2.engine import labour as LA
@@ -637,44 +638,6 @@ def p_set_wild(w, path, value):
     return value
 
 
-def p_new_herd(w, like, parcel):
-    """A herd split off another (beasts driven apart: D4-44), at a parcel of the same node, with no beasts yet."""
-    h = w.s["herds"][like]
-    k = 2
-    while f"{like}-{k}" in w.s["herds"]:
-        k += 1
-    hid = f"{like}-{k}"
-    pname = w.s["parcels"][parcel]["name"]
-    w.s["herds"][hid] = {**{x: v for x, v in h.items() if x not in ("cows", "oxen", "bulls", "young", "in_milk", "count", "births")},
-                         "parcel": parcel, "home": parcel, "name": f"{h.get('base_name') or h['name']} on {pname}", "cows": 0, "oxen": 0, "bulls": 0, "young": 0,
-                         "in_milk": 0.0, "count": 0, "births": 0.0, "milked": {"day": -1, "n": 0}, "hungry": 0, "watched": -1}
-    TG.new_herd(w, hid)
-    return hid
-
-
-def p_split_herd(w, like, take):
-    """A group broken off a herd (D2-128, D2-131), where the herd is (a parcel, or a stretch of road): the owner's still."""
-    h = w.s["herds"][like]
-    base = h.get("base_name") or h["name"]
-    k = 2
-    while f"{like}-{k}" in w.s["herds"]:
-        k += 1
-    hid = f"{like}-{k}"
-    n = sum(int(v) for v in take.values())
-    milk = min(float(h.get("in_milk", 0.0)), float(take.get("cows", 0)))
-    w.s["herds"][hid] = {**{x: v for x, v in h.items() if x not in ("cows", "oxen", "bulls", "young", "in_milk", "count", "births")},
-                         "name": f"{base}: {n} strays", "base_name": base, "split_of": like, "split_day": w.d, "cows": 0, "oxen": 0, "bulls": 0, "young": 0,
-                         "in_milk": milk, "births": 0.0, "milked": {"day": -1, "n": 0}, "watched": -1, "with": None}
-    for r, q in take.items():
-        w.s["herds"][hid][r] = int(q)
-        h[r] = int(h.get(r, 0)) - int(q)
-    h["in_milk"] = round(float(h.get("in_milk", 0.0)) - milk, 4)
-    h["count"] = sum(int(h.get(r, 0)) for r in ("cows", "oxen", "bulls", "young"))
-    w.s["herds"][hid]["count"] = n
-    TG.new_herd(w, hid)
-    return hid
-
-
 def p_admit(w, person, inst):
     old = w.household_of(person)
     if old and old != inst:
@@ -1004,8 +967,8 @@ PRIMITIVES = {
     "add_res": (p_add_res, _r("parcel", "parcel")),
     "wear": (p_wear, _rc("container")),
     "set": (p_set, lambda kw: [tuple(kw["ref"])]),
-    "new_herd": (p_new_herd, lambda kw: [("herd", kw["like"]), ("parcel", kw["parcel"])]),
-    "split_herd": (p_split_herd, lambda kw: [("herd", kw["like"])]),
+    "new_herd": (HO.p_new_herd, lambda kw: [("herd", kw["like"]), ("parcel", kw["parcel"])]),
+    "split_herd": (HO.p_split_herd, lambda kw: [("herd", kw["like"])]),
     "admit": (p_admit, _r("person", "person")),
     "leave": (p_leave, _r("person", "person")),
     "found": (p_found, _r("person", "person")),
@@ -1137,25 +1100,8 @@ def seed_buildings(w, spec) -> None:
 
 
 def seed_herds(w, spec) -> None:
-    """Herds by role, and their tags."""
-    s = w.s
-    for hid, h in (spec.get("herds") or {}).items():                       # cattle by role (D2-63); a bare count is cows
-        roles = {r: int(h.get(r, 0)) for r in ("cows", "oxen", "bulls", "young")}
-        if not any(roles.values()):
-            roles["cows"] = int(h.get("count", 6))
-        if h.get("road"):                                                   # a herd lost on a road: {road: [a, b], stretch, home}
-            a, b = h["road"]
-            rid = f"road:{a}-{b}" if f"road:{a}-{b}" in s["roads"] else f"road:{b}-{a}"
-            s["herds"][hid] = {"node": rid, "parcel": None, "home": h.get("home"), "pos": int(h.get("stretch", 1)),
-                               "lost": {"day": -1, "from": a, "road": rid}, "name": h.get("name", hid), "kind": h.get("kind", "cattle"),
-                               **roles, "count": sum(roles.values()), "in_milk": float(min(roles["cows"], int(h.get("in_milk", 0)))),
-                               "milked": {"day": -1, "n": 0}, "births": 0.0, "hungry": 0, "watched": -1}
-            continue
-        s["herds"][hid] = {"node": w.node_of(h["parcel"]), "parcel": h["parcel"], "home": h["parcel"], "name": h.get("name", hid),
-                           "kind": h.get("kind", "cattle"), **roles, "count": sum(roles.values()),
-                           "in_milk": float(min(roles["cows"], int(h.get("in_milk", 0)))), "milked": {"day": -1, "n": 0},
-                           "births": 0.0, "hungry": 0, "watched": -1}
-    TG.herds_at_start(w)                                                 # H1, H2, ... (D4-68)
+    """Herds by role, and their tags (the herds' owner)."""
+    HO.seed(w, spec)
 
 
 def seed_households(w, spec) -> None:

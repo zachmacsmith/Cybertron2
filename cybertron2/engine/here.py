@@ -647,6 +647,10 @@ class Here:
     def apply(self, prim, **kw):
         return self._w.apply(prim, self.place, **kw)
 
+    def do(self, op, *a, **kw):
+        """A record owner's operation, done here: op(world, this place, ...) (DA-20; engine/owners/)."""
+        return op(self._w, self.place, *a, **kw)
+
     def event(self, kind, text, **kw):
         return self._w.event(self.place, kind, text, **kw)
 

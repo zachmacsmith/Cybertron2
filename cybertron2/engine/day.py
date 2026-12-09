@@ -8,6 +8,7 @@ Logs in the run directory: run.json, turns.jsonl, days.jsonl, perception.jsonl, 
 """
 
 from __future__ import annotations
+from cybertron2.engine.owners import herds as HO
 
 import concurrent.futures as cf
 import copy
@@ -432,7 +433,7 @@ def dawn(w) -> None:
         if inc["kind"] == "stray":
             hid, pid = inc["herd"], inc["into"]
             h = w.s["herds"][hid]
-            w.apply("set", node, ref=("herd", hid), field="parcel", value=pid)
+            HO.move(w, node, hid, pid)
             par = w.s["parcels"][pid]
             crops = [(hd, c) for hd, _, c in FM.standing(par) if c.get("area_left", 0) > 1e-6]
             tot = sum(float(c["left"]) for _, c in crops)

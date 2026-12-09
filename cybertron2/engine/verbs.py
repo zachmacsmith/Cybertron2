@@ -5,6 +5,7 @@ for making, one for building.
 Each handler: (here, mind, a) -> result line. Refusals name what is short and cost nothing.
 """
 from __future__ import annotations
+from cybertron2.engine.owners import herds as HO
 
 import math
 from cybertron2.engine import renewal as RN, yields as YD
@@ -2622,7 +2623,7 @@ def _guard(here, mind, a, party):
             here.today().setdefault("day_watch", {})[here.name] = {"parcel": pid, "herd": hid}
             return f"You keep watch over {name} by day, at {here.parcels()[pid]['name']}."
         if hid:
-            here.apply("set", ref=("herd", hid), field="watched", value=here.day)
+            here.do(HO.watch, hid, here.day)
         else:
             here.apply("set_wild", path=["watch", pid], value={"day": here.day, "by": here.name, "scare": "watch"})
         here.today().setdefault("night_watch", {})[here.name] = pid

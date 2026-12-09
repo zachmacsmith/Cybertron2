@@ -1,0 +1,312 @@
+"""The herds' owner (DA-20): the one place a herd record changes. Every write to `s["herds"]` goes through an operation here, each
+a thing that happens to a herd in the world; the rest of the engine reads herds and calls these. A leaf: it knows the store
+(`w.s`, `w.apply`) and the data tables, nothing of the features that use herds, so any module may import it.
+
+`at` is where the act happens (the place the primitive is applied at: the node, or the road); each operation applies the same
+primitives, in the same order, the engine applied before it had an owner.
+"""
+from __future__ import annotations
+
+from cybertron2.engine import tags as TG
+
+ROLES = ("cows", "oxen", "bulls", "young")
+ROLE_WORD = {"cows": ("cow", "cows"), "oxen": ("ox", "oxen"), "bulls": ("bull", "bulls"), "young": ("calf", "calves")}
+ROLE_OF = {w: r for r, ws in ROLE_WORD.items() for w in ws} | {r: r for r in ROLES} | {"steer": "young", "heifer": "young"}
+
+# A herd's fields from its world file, declared once (the rest a herd gains as it lives: herders, milked by, driven, lost, ...).
+DEFAULTS = {"in_milk": 0.0, "milked": {"day": -1, "n": 0}, "births": 0.0, "hungry": 0, "watched": -1}
+
+
+# ---------------------------------------------------------------------- queries
+def head(h) -> int:
+    return int(sum(int(h.get(r, 0)) for r in ROLES))
+
+
+def herd_words(h) -> str:
+    bits = [f"{int(h[r])} {ROLE_WORD[r][0 if int(h[r]) == 1 else 1]}" for r in ROLES if int(h.get(r, 0)) > 0]
+    milk = int(round(h.get("in_milk", 0.0)))
+    return ", ".join(bits) + (f" ({milk} in milk)" if milk else "") if bits else "no beasts"
+
+
+# ---------------------------------------------------------------------- the world file's herds, and their names
+def seed(w, spec) -> None:
+    """Herds by role (D2-63; a bare count is cows), on a parcel or lost on a road ({road: [a, b], stretch, home}), and their tags."""
+    s = w.s
+    for hid, h in (spec.get("herds") or {}).items():
+        roles = {r: int(h.get(r, 0)) for r in ROLES}
+        if not any(roles.values()):
+            roles["cows"] = int(h.get("count", 6))
+        if h.get("road"):
+            a, b = h["road"]
+            rid = f"road:{a}-{b}" if f"road:{a}-{b}" in s["roads"] else f"road:{b}-{a}"
+            s["herds"][hid] = {"node": rid, "parcel": None, "home": h.get("home"), "pos": int(h.get("stretch", 1)),
+                               "lost": {"day": -1, "from": a, "road": rid}, "name": h.get("name", hid), "kind": h.get("kind", "cattle"),
+                               **roles, "count": sum(roles.values()), "in_milk": float(min(roles["cows"], int(h.get("in_milk", 0)))),
+                               "milked": dict(DEFAULTS["milked"]), "births": DEFAULTS["births"], "hungry": DEFAULTS["hungry"],
+                               "watched": DEFAULTS["watched"]}
+            continue
+        s["herds"][hid] = {"node": w.node_of(h["parcel"]), "parcel": h["parcel"], "home": h["parcel"], "name": h.get("name", hid),
+                           "kind": h.get("kind", "cattle"), **roles, "count": sum(roles.values()),
+                           "in_milk": float(min(roles["cows"], int(h.get("in_milk", 0)))), "milked": dict(DEFAULTS["milked"]),
+                           "births": DEFAULTS["births"], "hungry": DEFAULTS["hungry"], "watched": DEFAULTS["watched"]}
+    tags_at_start(w)
+
+
+def tags_at_start(w) -> None:
+    """Tags for the herds a world starts with, in a fixed order; each herd's name carries its tag (D4-68: H1, H2, ...)."""
+    for hid in sorted(w.s["herds"]):
+        h = w.s["herds"][hid]
+        if h.get("tag"):
+            continue
+        h["tag"] = TG.give(w, "H")
+        h["base_name"] = h.get("base_name") or h["name"]
+        h["name"] = TG.label(h["name"], h["tag"])
+
+
+def tag_new(w, hid: str) -> None:
+    """A herd that has just come to be (split off, driven apart, an ox led away): its own tag and its name with it."""
+    h = w.s["herds"][hid]
+    h["tag"] = TG.give(w, "H")
+    h["name"] = TG.label(TG.strip(h["name"]), h["tag"])
+
+
+# ---------------------------------------------------------------------- the primitives that make a herd (world.PRIMITIVES)
+def p_new_herd(w, like, parcel):
+    """A herd split off another (beasts driven apart: D4-44), at a parcel of the same node, with no beasts yet."""
+    h = w.s["herds"][like]
+    k = 2
+    while f"{like}-{k}" in w.s["herds"]:
+        k += 1
+    hid = f"{like}-{k}"
+    pname = w.s["parcels"][parcel]["name"]
+    w.s["herds"][hid] = {**{x: v for x, v in h.items() if x not in ("cows", "oxen", "bulls", "young", "in_milk", "count", "births")},
+                         "parcel": parcel, "home": parcel, "name": f"{h.get('base_name') or h['name']} on {pname}", "cows": 0, "oxen": 0, "bulls": 0, "young": 0,
+                         "in_milk": 0.0, "count": 0, "births": 0.0, "milked": {"day": -1, "n": 0}, "hungry": 0, "watched": -1}
+    tag_new(w, hid)
+    return hid
+
+
+def p_split_herd(w, like, take):
+    """A group broken off a herd (D2-128, D2-131), where the herd is (a parcel, or a stretch of road): the owner's still."""
+    h = w.s["herds"][like]
+    base = h.get("base_name") or h["name"]
+    k = 2
+    while f"{like}-{k}" in w.s["herds"]:
+        k += 1
+    hid = f"{like}-{k}"
+    n = sum(int(v) for v in take.values())
+    milk = min(float(h.get("in_milk", 0.0)), float(take.get("cows", 0)))
+    w.s["herds"][hid] = {**{x: v for x, v in h.items() if x not in ("cows", "oxen", "bulls", "young", "in_milk", "count", "births")},
+                         "name": f"{base}: {n} strays", "base_name": base, "split_of": like, "split_day": w.d, "cows": 0, "oxen": 0, "bulls": 0, "young": 0,
+                         "in_milk": milk, "births": 0.0, "milked": {"day": -1, "n": 0}, "watched": -1, "with": None}
+    for r, q in take.items():
+        w.s["herds"][hid][r] = int(q)
+        h[r] = int(h.get(r, 0)) - int(q)
+    h["in_milk"] = round(float(h.get("in_milk", 0.0)) - milk, 4)
+    h["count"] = sum(int(h.get(r, 0)) for r in ("cows", "oxen", "bulls", "young"))
+    w.s["herds"][hid]["count"] = n
+    tag_new(w, hid)
+    return hid
+
+
+# ---------------------------------------------------------------------- what happens to a herd
+def _set(w, at, hid, field, value):
+    w.apply("set", at, ref=("herd", hid), field=field, value=value)
+
+
+def recount(w, at, hid) -> None:
+    """Its head counted again, after beasts came or went."""
+    _set(w, at, hid, "count", head(w.s["herds"][hid]))
+
+
+def watch(w, at, hid, day) -> None:
+    """Someone kept watch over it (by day or by night: D2-128, D4-95)."""
+    _set(w, at, hid, "watched", day)
+
+
+def tend(w, at, hid, day, by) -> None:
+    """A herder with it today (each holds about 30 head: D2-128), and who, for the next one's refusal (D4-95)."""
+    hd = w.s["herds"][hid].get("herders") or {}
+    n = int(hd.get("n", 0)) + 1 if hd.get("day") == day else 1
+    who = (list(hd.get("by") or []) if hd.get("day") == day else []) + [by]
+    _set(w, at, hid, "herders", {"day": day, "n": n, "by": who})
+
+
+def milk(w, at, hid, day, n, by) -> None:
+    """n more of its cows milked today, by someone."""
+    h = w.s["herds"][hid]
+    mk = h["milked"] if h["milked"]["day"] == day else {"day": day, "n": 0}
+    _set(w, at, hid, "milked", {"day": day, "n": mk["n"] + n, "by": list(mk.get("by") or []) + [by]})
+
+
+def lose(w, at, hid, role, dry=False, recount_=True) -> None:
+    """A beast of a role gone (slaughtered, killed, starved, dead of sickness). `dry`: a cow's milk goes with her (slaughter);
+    `recount_`: its head counted at once (the night counts its herds after all else)."""
+    h = w.s["herds"][hid]
+    _set(w, at, hid, role, int(h[role]) - 1)
+    if dry and role == "cows" and h.get("in_milk", 0) > int(h["cows"]) - 1:
+        _set(w, at, hid, "in_milk", float(max(0, int(h["cows"]) - 1)))
+    if recount_:
+        recount(w, at, hid)
+
+
+def hunger(w, at, hid, nights) -> None:
+    """The nights in a row it has gone without enough (0: fed)."""
+    _set(w, at, hid, "hungry", nights)
+
+
+def calve(w, at, hid, day) -> None:
+    """A calf born to it (D4-44)."""
+    _set(w, at, hid, "young", int(w.s["herds"][hid].get("young", 0)) + 1)
+    _set(w, at, hid, "last_calf", day + 1)
+
+
+def gestate(w, at, hid, acc) -> None:
+    """How far its cows are toward the next calf (D4-44)."""
+    _set(w, at, hid, "births", acc)
+
+
+def lactate(w, at, hid, cows) -> None:
+    """How many of its cows are in milk."""
+    _set(w, at, hid, "in_milk", cows)
+
+
+def sicken(w, at, hid, ill) -> None:
+    """Its sicknesses: each disease's record (u5)."""
+    _set(w, at, hid, "ill", ill)
+
+
+def ate(w, at, hid, day, q) -> None:
+    """What it ate of a standing crop today (herds.trample; farm reads it at night)."""
+    _set(w, at, hid, "ate", {"day": day, "q": q})
+
+
+def move(w, at, hid, pid) -> None:
+    """It went onto another parcel of the place (wandered, came home at dusk, strayed)."""
+    _set(w, at, hid, "parcel", pid)
+
+
+def settle(w, at, hid, pid) -> None:
+    """Driven to a parcel and kept there: its parcel and its home."""
+    _set(w, at, hid, "parcel", pid)
+    _set(w, at, hid, "home", pid)
+
+
+def unled(w, at, hid) -> None:
+    """No longer led: an ordinary herd where it stands (D2-136)."""
+    for f in ("with", "pack"):
+        _set(w, at, hid, f, None)
+
+
+def led(w, at, hid, lead) -> None:
+    """Going with a party (D2-127), or no longer (None)."""
+    _set(w, at, hid, "with", lead)
+
+
+def along(w, at, hid, pos) -> None:
+    """Where it is on its road: the stretch."""
+    _set(w, at, hid, "pos", pos)
+
+
+def driven(w, at, hid, day, frm, to, by) -> None:
+    """The record of its last drive (D4-44)."""
+    _set(w, at, hid, "driven", {"day": day, "from": frm, "to": to, "by": by})
+
+
+def part(w, at, hid, dest, moving, milk_) -> None:
+    """Beasts driven from one herd into another (D4-44): by role, with the cows' milk, both counted again."""
+    h, g = w.s["herds"][hid], w.s["herds"][dest]
+    for r, n in moving.items():
+        _set(w, at, hid, r, int(h.get(r, 0)) - n)
+        _set(w, at, dest, r, int(g.get(r, 0)) + n)
+    _set(w, at, hid, "in_milk", round(float(h.get("in_milk", 0.0)) - milk_, 4))
+    _set(w, at, dest, "in_milk", round(float(g.get("in_milk", 0.0)) + milk_, 4))
+    for x in (hid, dest):
+        recount(w, at, x)
+
+
+def apart(w, at, hid, to) -> str:
+    """A new herd at a parcel, apart from the one it came from, with no beasts yet (the primitive new_herd)."""
+    return w.apply("new_herd", at, like=hid, parcel=to)
+
+
+def break_off(w, at, hid, take) -> str:
+    """A group broken off it (the primitive split_herd)."""
+    return w.apply("split_herd", at, like=hid, take=take)
+
+
+def merge(w, at, into, hid) -> None:
+    """A group that split off back in its herd (the same parcel, held the same way): beasts and milk."""
+    g, h = w.s["herds"][into], w.s["herds"][hid]
+    for role in ROLES:
+        _set(w, at, into, role, int(g.get(role, 0)) + int(h.get(role, 0)))
+        _set(w, at, hid, role, 0)
+    _set(w, at, into, "in_milk", round(float(g.get("in_milk", 0)) + float(h.get("in_milk", 0)), 4))
+    _set(w, at, hid, "in_milk", 0.0)
+    recount(w, at, into)
+    _set(w, at, hid, "count", 0)
+
+
+def round_up(w, at, into, hid) -> None:
+    """Strays rounded up on the road, back in the herd they broke from (D2-128): the beasts only."""
+    g, h = w.s["herds"][into], w.s["herds"][hid]
+    for role in ROLES:
+        _set(w, at, into, role, int(g.get(role, 0)) + int(h.get(role, 0)))
+        _set(w, at, hid, role, 0)
+    _set(w, at, hid, "count", 0)
+    recount(w, at, into)
+
+
+def strayed(w, at, hid, day, frm, road) -> None:
+    """Lost: it broke away on a road (D2-124, D2-128)."""
+    _set(w, at, hid, "lost", {"day": day, "from": frm, "road": road})
+
+
+def onto_road(w, at, hid, rid, pos, day) -> None:
+    """It took a road from a road-end parcel (D2-124): lost, on the first or last stretch."""
+    _set(w, at, hid, "parcel", None)
+    strayed(w, at, hid, day, at, rid)
+    _set(w, at, hid, "pos", pos)
+    _set(w, at, hid, "node", rid)
+
+
+def off_road(w, rid, node, hid, pid, day, stray) -> None:
+    """Off the end of its road onto a node's parcel: home, or a stray there (it came in that day)."""
+    _set(w, rid, hid, "node", node)
+    _set(w, node, hid, "parcel", pid)
+    for f in ("pos", "with", "lost"):
+        _set(w, node, hid, f, None)
+    if stray:
+        _set(w, node, hid, "strayed_in", day)
+
+
+def in_with(w, rid, node, hid, pid) -> None:
+    """A led ox in off the road with its leader, still led (D2-136)."""
+    _set(w, rid, hid, "node", node)
+    _set(w, node, hid, "parcel", pid)
+    _set(w, node, hid, "pos", None)
+
+
+def gone(w, at, hid, day) -> None:
+    """Wandered beyond finding (D2-124): no beasts left, and the day."""
+    for role in ROLES:
+        _set(w, at, hid, role, 0)
+    _set(w, at, hid, "count", 0)
+    _set(w, at, hid, "gone", day)
+
+
+def die_off(w, at, hid, role, left) -> None:
+    """Some of a role died (on the road: D2-124), leaving `left`."""
+    _set(w, at, hid, role, left)
+
+
+def on_road_again(w, at, hid, rid, pos) -> None:
+    """A led ox that goes on with its party as it is (D2-136)."""
+    for f, v in (("parcel", None), ("pos", pos), ("node", rid)):
+        _set(w, at, hid, f, v)
+
+
+def pack(w, at, hid, name, lead, rid, pos) -> None:
+    """An ox newly led as a pack beast (D2-136): its name, packed, its leader, on the road."""
+    for f, v in (("name", name), ("pack", True), ("with", lead), ("parcel", None), ("pos", pos), ("node", rid)):
+        _set(w, at, hid, f, v)

@@ -12,6 +12,7 @@
 Hunts, groups near people, traces and signs come in phase 3 (wild_layer.md §6).
 """
 from __future__ import annotations
+from cybertron2.engine.owners import herds as HO
 
 import math
 
@@ -379,8 +380,7 @@ def _herds_sick(w, m, st) -> dict:
                 if not roles:
                     break
                 role = roles[int(rng.random() * len(roles))]
-                w.apply("set", node, ref=("herd", hid), field=role, value=int(h[role]) - 1)
-                w.apply("set", node, ref=("herd", hid), field="count", value=FM.head(w.s["herds"][hid]))
+                HO.lose(w, node, hid, role)
                 TH.leave_carcass(w, node, FM.ROLE_WORD[role][0], h["name"], [c["claimant"] for c in w.claims_on(("herd", hid))], "sick",
                                  TECHNIQUES["slaughter"]["yield"]["gives"][role], parcel=h.get("parcel"), by=name)
             rec["immune"] = min(int(rec["immune"]), FM.head(w.s["herds"][hid]))
@@ -391,7 +391,7 @@ def _herds_sick(w, m, st) -> dict:
             if rec["sick"] or rec["immune"] or name in ill:
                 ill[name] = rec
                 if ill != (w.s["herds"][hid].get("ill") or {}):
-                    w.apply("set", node, ref=("herd", hid), field="ill", value=ill)
+                    HO.sicken(w, node, hid, ill)
             if new or died:
                 out[hid] = {"disease": name, "new": new, "died": died}
                 if died:
@@ -1610,8 +1610,7 @@ def _raid(w, g, np_, kind, t, tgt, parcel, scare, rng) -> dict:
         role = next((r for r in ("young", "cows", "oxen", "bulls") if int(h.get(r, 0)) > 0), None)
         if role is None:
             return {"killed": None}
-        w.apply("set", node, ref=("herd", tgt), field=role, value=int(h[role]) - 1)
-        w.apply("set", node, ref=("herd", tgt), field="count", value=FM.head(w.s["herds"][tgt]))
+        HO.lose(w, node, tgt, role)
         TH.leave_carcass(w, node, FM.ROLE_WORD[role][0], h["name"], [c["claimant"] for c in w.claims_on(("herd", tgt))], "killed",
                          TECHNIQUES["slaughter"]["yield"]["gives"][role], parcel=parcel, by=kind)
         w.event(node, "herd", f"a {FM.ROLE_WORD[role][0]} of {h['name']} was killed in the night", about=[f"herd:{tgt}"], salience=0.6,

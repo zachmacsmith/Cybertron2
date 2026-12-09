@@ -29,7 +29,7 @@ PKG = ROOT / "cybertron2"
 # Each record kind's owner: the modules (relative to cybertron2/) allowed to write it. A kind with no owner yet has none: every
 # access to it is outside.
 OWNERS = {
-    "herds": ("engine/herds.py",),
+    "herds": ("engine/owners/herds.py",),
     "wild": ("wild/",),
     "mind": ("engine/minds.py",),
 }

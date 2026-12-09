@@ -33,24 +33,6 @@ def strip(name: str) -> str:
     return re.sub(r"\s*\([HT]\d{1,4}(:[^)]*)?\)\s*$", "", str(name or ""))
 
 
-def herds_at_start(w) -> None:
-    """Tags for the herds a world starts with, in a fixed order; each herd's name carries its tag."""
-    for hid in sorted(w.s["herds"]):
-        h = w.s["herds"][hid]
-        if h.get("tag"):
-            continue
-        h["tag"] = give(w, "H")
-        h["base_name"] = h.get("base_name") or h["name"]
-        h["name"] = label(h["name"], h["tag"])
-
-
-def new_herd(w, hid: str) -> None:
-    """A herd that has just come to be (split off, driven apart, an ox led away): its own tag and its name with it."""
-    h = w.s["herds"][hid]
-    h["tag"] = give(w, "H")
-    h["name"] = label(strip(h["name"]), h["tag"])
-
-
 def new_thing(w, cid: str) -> None:
     w.s["containers"][cid]["tag"] = give(w, "T")
 

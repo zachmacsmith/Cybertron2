@@ -15,6 +15,7 @@ Finds of a herd on the road and a split noticed while driving are fuse calls (ro
 an open gate, a fence's state and one's own pasture empty are signs read by the noticing rule (signs.py ASTRAY).
 """
 from __future__ import annotations
+from cybertron2.engine.owners import herds as HO
 
 import math
 
@@ -177,7 +178,7 @@ def wander(w, hid, rec) -> list:
             break
         if pid in road_at and rng.random() < float(HERDS["onto_road"]):     # a step from a road-end parcel may take the road
             if way:
-                w.apply("set", node, ref=("herd", hid), field="parcel", value=pid)
+                HO.move(w, node, hid, pid)
             onto_road(w, hid, road_at[pid][0], node, rec)
             return way
         step = LY.path(w, pid, goal, (hid,))[1]
@@ -186,7 +187,7 @@ def wander(w, hid, rec) -> list:
         pid = step
         way.append(pid)
     if way:
-        w.apply("set", node, ref=("herd", hid), field="parcel", value=pid)
+        HO.move(w, node, hid, pid)
         rec["herds"].append((hid, "wandered", way))
     trample(w, hid, rec)
     home_at_dusk(w, hid, rec, rng)
@@ -211,7 +212,7 @@ def home_at_dusk(w, hid, rec, rng) -> bool:
     way = LY.path(w, h["parcel"], home, (hid, "dusk"))
     if not way or (through(w, home) < 1.0 and rng.random() >= through(w, home)):
         return False
-    w.apply("set", h["node"], ref=("herd", hid), field="parcel", value=home)
+    HO.move(w, h["node"], hid, home)
     rec["herds"].append((hid, "home at dusk", way[1:]))
     return True
 
@@ -237,7 +238,7 @@ def trample(w, hid, rec) -> float:
         total = round(total + q, 4)
     if total <= 1e-9:
         return 0.0
-    w.apply("set", h["node"], ref=("herd", hid), field="ate", value={"day": w.d, "q": total})    # what it ate there (farm._herds)
+    HO.ate(w, h["node"], hid, w.d, total)                                        # what it ate there (farm._herds)
     rec["herds"].append((hid, "trampled", pid, total))
     return total
 
@@ -246,10 +247,7 @@ def trample(w, hid, rec) -> float:
 def onto_road(w, hid, rid, node, rec):
     r = w.s["roads"][rid]
     pos = 1 if node == r["a"] else int(r["days"])
-    w.apply("set", node, ref=("herd", hid), field="parcel", value=None)
-    w.apply("set", node, ref=("herd", hid), field="lost", value={"day": w.d, "from": node, "road": rid})
-    w.apply("set", node, ref=("herd", hid), field="pos", value=pos)
-    w.apply("set", node, ref=("herd", hid), field="node", value=rid)
+    HO.onto_road(w, node, hid, rid, pos, w.d)
     rec["herds"].append((hid, "onto the road", rid))
 
 
@@ -260,13 +258,9 @@ def off_road(w, hid, node, rec, why="came"):
     end = (w.s["roads"][rid].get("ends") or {}).get(node) or LY.default_end(w, node)
     home = h.get("home") if h.get("home") in w.s["parcels"] and w.s["parcels"][h["home"]]["node"] == node else None
     pid = home or (end["parcels"] or LY.parcels_of(w, node))[0]
-    w.apply("set", rid, ref=("herd", hid), field="node", value=node)
-    w.apply("set", node, ref=("herd", hid), field="parcel", value=pid)
-    for f in ("pos", "with", "lost"):
-        w.apply("set", node, ref=("herd", hid), field=f, value=None)
+    HO.off_road(w, rid, node, hid, pid, w.d, stray=not home)
     rec["herds"].append((hid, "home" if home else "strayed to", node))
     if not home:
-        w.apply("set", node, ref=("herd", hid), field="strayed_in", value=w.d)
         w.event(node, "herd", f"{FM.herd_words(h)} that nobody here knows wandered in off the road onto {w.s['parcels'][pid]['name']}",
                 about=[f"herd:{hid}", f"parcel:{pid}"], salience=0.6, tags=["animals"])
 
@@ -278,10 +272,7 @@ def _on_road(w, hid, rec):
     rd = HERDS["road"]
     rng = w.rng("herd-road", w.d, hid)
     if rng.random() < float(rd["gone"]):                                      # wandered beyond finding (D2-124)
-        for role in ROLES:
-            w.apply("set", rid, ref=("herd", hid), field=role, value=0)
-        w.apply("set", rid, ref=("herd", hid), field="count", value=0)
-        w.apply("set", rid, ref=("herd", hid), field="gone", value=w.d)
+        HO.gone(w, rid, hid, w.d)
         rec["herds"].append((hid, "gone", rid))
         return
     die = float(rd["die_winter" if w.calendar()["season"] == "winter" else "die"])
@@ -289,11 +280,11 @@ def _on_road(w, hid, rec):
         n = int(h.get(role, 0))
         dead = sum(1 for _ in range(n) if rng.random() < die)
         if dead:
-            w.apply("set", rid, ref=("herd", hid), field=role, value=n - dead)
+            HO.die_off(w, rid, hid, role, n - dead)
             rec["herds"].append((hid, "died on the road", role, dead))
             for k in range(dead):                                               # by the road, off it out of sight, or nowhere (D4-52)
                 _road_carcass(w, hid, role, rid, int(h["pos"]), w.rng("carcass", w.d, hid, role, k))
-    w.apply("set", rid, ref=("herd", hid), field="count", value=FM.head(w.s["herds"][hid]))
+    HO.recount(w, rid, hid)
     if FM.head(w.s["herds"][hid]) <= 0:
         return
     pos = int(h["pos"]) + (1 if rng.random() < 0.5 else -1)                 # a stretch a day, either way (keyed)
@@ -302,7 +293,7 @@ def _on_road(w, hid, rec):
     elif pos > int(r["days"]):
         off_road(w, hid, r["b"], rec)
     else:
-        w.apply("set", rid, ref=("herd", hid), field="pos", value=pos)
+        HO.along(w, rid, hid, pos)
 
 
 def _road_carcass(w, hid, role, rid, pos, rng) -> str:
@@ -329,11 +320,11 @@ def drive_stretch(w, hid, toward) -> None:
     if pos < 1 or pos > int(r["days"]):
         off_road(w, hid, toward, {"herds": []})
     else:
-        w.apply("set", h["node"], ref=("herd", hid), field="pos", value=pos)
+        HO.along(w, h["node"], hid, pos)
 
 
 def accompany(w, hid, lead) -> None:
-    w.apply("set", w.s["herds"][hid]["node"], ref=("herd", hid), field="with", value=lead)
+    HO.led(w, w.s["herds"][hid]["node"], hid, lead)
 
 
 def follow(w) -> None:
@@ -345,9 +336,9 @@ def follow(w) -> None:
             continue
         t = w.s["people"][lead].get("transit")
         if t and t["road"] == h["node"] and w.s["people"][lead]["alive"]:
-            w.apply("set", h["node"], ref=("herd", hid), field="pos", value=RD.position(w, t))
+            HO.along(w, h["node"], hid, RD.position(w, t))
         elif not t or not w.s["people"][lead]["alive"]:
-            w.apply("set", h["node"], ref=("herd", hid), field="with", value=None)
+            HO.led(w, h["node"], hid, None)
 
 
 def arrive_with(w, name, node) -> list:
@@ -358,9 +349,7 @@ def arrive_with(w, name, node) -> list:
             if h.get("pack"):                                                   # it stays led: with its leader, where they came in
                 rid = h["node"]
                 end = (w.s["roads"][rid].get("ends") or {}).get(node) or LY.default_end(w, node)
-                w.apply("set", rid, ref=("herd", hid), field="node", value=node)
-                w.apply("set", node, ref=("herd", hid), field="parcel", value=(end["parcels"] or LY.parcels_of(w, node))[0])
-                w.apply("set", node, ref=("herd", hid), field="pos", value=None)
+                HO.in_with(w, rid, node, hid, (end["parcels"] or LY.parcels_of(w, node))[0])
                 w.event(node, "arrive", f"{h['name']} came in, led by {name}", actor=name, about=[f"herd:{hid}"], salience=0.5,
                         tags=["animals", "travel"], dawn=True)
             else:
@@ -407,7 +396,7 @@ def split(w, hid, rec, drove=0) -> str:
         if q:
             take[role] = q
             left -= q
-    new = w.apply("split_herd", w.place_of(("herd", hid)), like=hid, take=take)
+    new = HO.break_off(w, w.place_of(("herd", hid)), hid, take)
     for cl in w.claims_on(("herd", hid)):
         w.apply("claim", w.place_of(("herd", hid)), thing=("herd", new), claimant=cl["claimant"], rights=cl["rights"], grounds=cl["grounds"])
     rec["herds"].append((hid, "split", new, k))
@@ -421,14 +410,7 @@ def _merge(w, rec):
         g = w.s["herds"].get(of)
         if not of or not g or FM.head(h) <= 0 or h.get("with") or int(h.get("split_day", -1)) >= w.d or h["node"] != g["node"] or h.get("parcel") is None or h.get("parcel") != g.get("parcel"):
             continue
-        node = h["node"]
-        for role in ROLES:
-            w.apply("set", node, ref=("herd", of), field=role, value=int(g.get(role, 0)) + int(h.get(role, 0)))
-            w.apply("set", node, ref=("herd", hid), field=role, value=0)
-        w.apply("set", node, ref=("herd", of), field="in_milk", value=round(float(g.get("in_milk", 0)) + float(h.get("in_milk", 0)), 4))
-        w.apply("set", node, ref=("herd", hid), field="in_milk", value=0.0)
-        w.apply("set", node, ref=("herd", of), field="count", value=FM.head(w.s["herds"][of]))
-        w.apply("set", node, ref=("herd", hid), field="count", value=0)
+        HO.merge(w, h["node"], of, hid)
         rec["herds"].append((hid, "rejoined", of))
 
 
@@ -462,8 +444,7 @@ def pack_oxen(w, name) -> int:
 def let_go(w, hid, rec=None, why="let go") -> None:
     """A led beast let go (turned out, or its leader gone): an ordinary herd where it stands, known by memory and noticing (D4-56)."""
     h = w.s["herds"][hid]
-    for f in ("with", "pack"):
-        w.apply("set", h["node"], ref=("herd", hid), field=f, value=None)
+    HO.unled(w, h["node"], hid)
     if rec is not None:
         rec.setdefault("herds", []).append((hid, "let go", why))
 
@@ -480,18 +461,15 @@ def lead_ox(w, name, hid, rid, pos) -> str:
     node = w.s["herds"][hid]["node"]
     h0 = w.s["herds"][hid]
     if h0.get("with") == name and h0.get("pack"):
-        for f, v in (("parcel", None), ("pos", pos), ("node", rid)):
-            w.apply("set", node, ref=("herd", hid), field=f, value=v)
+        HO.on_road_again(w, node, hid, rid, pos)
         return hid
-    new = w.apply("split_herd", node, like=hid, take={"oxen": 1})
+    new = HO.break_off(w, node, hid, {"oxen": 1})
     for cl in w.claims_on(("herd", hid)):
         w.apply("claim", node, thing=("herd", new), claimant=cl["claimant"], rights=cl["rights"], grounds=cl["grounds"])
     base = w.s["herds"][hid].get("base_name") or w.s["herds"][hid]["name"]
     led = base if FM.head(w.s["herds"][hid]) == 0 else f"an ox of {base}"           # the whole herd, or one ox from it
     led = TG.label(led, w.s["herds"][new].get("tag"))                          # its own tag (D4-68)
-    for f, v in (("name", led), ("pack", True), ("with", name), ("parcel", None),
-                 ("pos", pos), ("node", rid)):
-        w.apply("set", node if f != "node" else node, ref=("herd", new), field=f, value=v)
+    HO.pack(w, node, new, led, name, rid, pos)
     return new
 
 
@@ -507,17 +485,17 @@ def feed_pack(w) -> list:
         grass = (st["terrain"] or "plain") in po["graze"] or any(l["kind"] in po["graze_landmarks"] for l in st["landmarks"])
         lead = h["with"]
         if grass:
-            w.apply("set", h["node"], ref=("herd", hid), field="hungry", value=0)
+            HO.hunger(w, h["node"], hid, 0)
             out.append((hid, "grazed"))
             continue
         need = float(po["hay"]) * FM.head(h)
         have = w.goods(w.hands(lead)).get("hay", 0.0)
         if have + 1e-9 >= need:
             w.apply("destroy", h["node"], src=w.hands(lead), item="hay", qty=need, why="the pack ox's fodder")
-            w.apply("set", h["node"], ref=("herd", hid), field="hungry", value=0)
+            HO.hunger(w, h["node"], hid, 0)
             out.append((hid, "hay"))
         else:
-            w.apply("set", h["node"], ref=("herd", hid), field="hungry", value=int(h.get("hungry", 0)) + 1)
+            HO.hunger(w, h["node"], hid, int(h.get("hungry", 0)) + 1)
             RD._note(w, lead, "no grass on the way and no hay: the ox went hungry", first=True)
             out.append((hid, "hungry"))
     return out

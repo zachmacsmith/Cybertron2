@@ -18,7 +18,7 @@ WRITES = {  # per record kind: places that change it from outside its owner
     "claims": 20,
     "containers": 175,
     "events": 1,
-    "herds": 42,
+    "herds": 0,
     "institutions": 8,
     "know": 23,
     "life": 1,
@@ -40,7 +40,7 @@ READS = {  # per record kind: places that reach it from outside its owner
     "claims": 6,
     "containers": 196,
     "events": 9,
-    "herds": 85,
+    "herds": 109,
     "institutions": 44,
     "know": 18,
     "life": 0,
@@ -54,7 +54,10 @@ READS = {  # per record kind: places that reach it from outside its owner
     "waters": 8,
     "wild": 8,
 }
-OTHER = {"largest import cycle": 44, "imports inside functions": 424, "wild imports into the engine": 137, "engine modules wild imports": 27, "wild slot kinds": 44}
+# wild 137 -> 138 statements, 27 -> 28 modules (9 Dec): wild's writes to herds now go through their owner (engine/owners/herds.py),
+# a dependency the scan could not see while wild wrote w.s["herds"] through the store. herds reads 85 -> 109: the owner moved from
+# engine/herds.py (the herds' behaviour, now outside) to the leaf engine/owners/herds.py.
+OTHER = {"largest import cycle": 44, "imports inside functions": 424, "wild imports into the engine": 138, "engine modules wild imports": 28, "wild slot kinds": 44}
 
 
 def test_writes_outside_each_owner_only_fall():

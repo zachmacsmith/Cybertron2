@@ -10,6 +10,7 @@ track unless its world says otherwise (D2-122); a road made bare holds nothing (
 Positions are counted from the road's `a` end: a party on its k-th stretch from its own start is at k (from a) or n+1-k (from b).
 """
 from __future__ import annotations
+from cybertron2.engine.owners import herds as HO
 
 from types import SimpleNamespace
 
@@ -435,7 +436,7 @@ def _driven_splits(w, today, rec, members, t, pos):
         new = HD.split(w, hid, r, drove=len(members))
         if not new:
             continue
-        w.apply("set", t["road"], ref=("herd", new), field="lost", value={"day": w.d, "from": t["from"], "road": t["road"]})
+        HO.strayed(w, t["road"], new, w.d, t["from"], t["road"])
         k = FM.head(w.s["herds"][new])
         rec.setdefault("splits", []).append({"herd": hid, "new": new, "head": k})
         big = k >= float(HERDS["call"]["share"]) * n or k >= int(HERDS["call"]["head"])
@@ -625,11 +626,7 @@ def _ch_after(w, today, name, e, a):
     new, hid = w.s["herds"].get(e["new"]), w.s["herds"].get(e["herd"])
     if not new or not hid or new["node"] != e["road"]:
         raise Refused("they are gone")
-    for role in ("cows", "oxen", "bulls", "young"):
-        w.apply("set", e["road"], ref=("herd", e["herd"]), field=role, value=int(hid.get(role, 0)) + int(new.get(role, 0)))
-        w.apply("set", e["road"], ref=("herd", e["new"]), field=role, value=0)
-    w.apply("set", e["road"], ref=("herd", e["new"]), field="count", value=0)
-    w.apply("set", e["road"], ref=("herd", e["herd"]), field="count", value=FM.head(w.s["herds"][e["herd"]]))
+    HO.round_up(w, e["road"], e["herd"], e["new"])
     for n in e["members"]:
         _delay(w, n, 1)
         _note(w, n, f"some of the beasts broke away at {stretch_name(w, e['road'], e['pos'])}; rounding them up cost a day", first=True)
