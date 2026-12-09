@@ -54,7 +54,7 @@ FACETS = {("containers", f): "engine/owners/dead.py" for f in ("cairn", "cairn_d
          {("people", "chore_carry"): "engine/book.py", ("people", "plan_next"): "engine/day.py"} | \
          {("people", f): "engine/owners/body.py" for f in ("walked", "tired", "slept_out", "stage", "pregnant", "father", "gap_until",
                                                            "cared")} | \
-         {("buildings", f): "engine/process.py" for f in ("smoke", "fire_hit")} | {("buildings", "worn"): "engine/wear.py"} | \
+         {("buildings", f): "engine/process.py" for f in ("smoke", "fire_hit")} | {("buildings", "worn"): "engine/features/building/fitting_wear.py"} | \
          {("buildings", f): "engine/settle.py" for f in ("raided", "theft")} | \
          {("buildings", "vermin"): "engine/features/wild/vermin.py", ("buildings", "sections"): "engine/features/wild/mills.py"} | \
          {("buildings", f): "engine/features/wild/weir.py" for f in ("weir_work", "gap", "gap_set")} | \

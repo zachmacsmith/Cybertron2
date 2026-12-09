@@ -4,9 +4,10 @@ import copy
 
 from cybertron2.engine import day as DY
 
-from cybertron2.engine import knowledge as KN, labour as LA, needs as NE, night as N, verbs as V, wear as WE
+from cybertron2.engine import knowledge as KN, labour as LA, needs as NE, night as N, verbs as V
 from cybertron2.engine import view as VI
-from cybertron2.engine.data import PHYSICS
+from cybertron2.engine.data import FITTINGS, PHYSICS
+from cybertron2.engine.features.building import api as BL
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import SEASONS, World, load_spec
 from cybertron2.engine.owners import body as BO
@@ -114,24 +115,24 @@ def test_a_worn_mill_grinds_half_until_dressed():
     bid = "reed_house"
     b = w.s["buildings"][bid]
     b["fittings"]["millstones"] = 1
-    life = WE.FITTINGS["millstones"]["wear"]["life"]
-    assert WE.worked(["water wheel"]) == ["water wheel", "millstones"]            # the river turns the same stones
+    life = FITTINGS["millstones"]["wear"]["life"]
+    assert BL.fittings_worked(["water wheel"]) == ["water wheel", "millstones"]            # the river turns the same stones
     b["worn"] = {"millstones": {"used": life, "since": 0}}
-    assert WE.is_worn(w.p, b, "millstones", w.d, w.year_days())
-    assert WE.factor(w.p, b, ["millstones"], w.d, w.year_days()) == 0.5
-    assert not WE.is_worn(world(ZERO).p, b, "millstones", w.d, w.year_days())   # off: no wear
+    assert BL.is_worn(w.p, b, "millstones", w.d, w.year_days())
+    assert BL.wear_factor(w.p, b, ["millstones"], w.d, w.year_days()) == 0.5
+    assert not BL.is_worn(world(ZERO).p, b, "millstones", w.d, w.year_days())   # off: no wear
     here = Here(w, "Edric")
-    WE.mend(here, bid, "millstones")
-    assert not WE.is_worn(w.p, w.s["buildings"][bid], "millstones", w.d, w.year_days())
+    BL.mend_fitting(here, bid, "millstones")
+    assert not BL.is_worn(w.p, w.s["buildings"][bid], "millstones", w.d, w.year_days())
 
 
 def test_a_leat_silts_with_time():
     w = world()
     b = {"built_day": 0}
     year = w.year_days()
-    days = WE.FITTINGS["water wheel"]["wear"]["years"] * year
-    assert not WE.is_worn(w.p, b, "water wheel", int(days) - 1, year)
-    assert WE.is_worn(w.p, b, "water wheel", int(days) + 1, year)
+    days = FITTINGS["water wheel"]["wear"]["years"] * year
+    assert not BL.is_worn(w.p, b, "water wheel", int(days) - 1, year)
+    assert BL.is_worn(w.p, b, "water wheel", int(days) + 1, year)
 
 
 def test_farming_families_start_with_the_sowing_lore_and_others_do_not():
