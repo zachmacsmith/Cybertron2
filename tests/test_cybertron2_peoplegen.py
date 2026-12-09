@@ -8,7 +8,7 @@ import sys
 import pytest
 import yaml
 
-from cybertron2.engine import generate as GEN
+from cybertron2.peoplegen import generate as GEN
 from cybertron2.engine import livelihoods as LV
 from cybertron2.peoplegen import world as PW
 

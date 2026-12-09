@@ -68,8 +68,7 @@ NEAR_WEIGHT = {"frontier": 2.5, "settled": 0.8, "long settled": 0.3}
 # Each terrain: conditions on a cell's context, as (weight, test). h height m, s slope degrees, m moisture 0-1, w wetness 0-1,
 # tex texture (0 sand, 1 loam, 2 clay, 3 chalk), f height above the nearest river m, river (a river's class 0-3 within 1.5 km),
 # c distance to the sea km. The best total wins; a test missed costs half its weight.
-SAND, LOAM, CLAY, CHALK, PEAT = 0, 1, 2, 3, 4
-TEXTURE = {SAND: "sand", LOAM: "loam", CLAY: "clay", CHALK: "chalk", PEAT: "peat"}
+from cybertron2.engine.land_grid import CHALK, CLAY, LOAM, PEAT, SAND, TEXTURE  # noqa: E402,F401  the soil codes, the land grid's format
 TERRAINS = {
     "river floodplain": [(2.0, lambda x: x.f < 2), (1.5, lambda x: x.near_river >= 2), (1.0, lambda x: x.s < 2)],
     "river terrace": [(1.5, lambda x: (x.f >= 2) & (x.f < 8)), (1.0, lambda x: x.near_river >= 1), (1.0, lambda x: x.s < 4),

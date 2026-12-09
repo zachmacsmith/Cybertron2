@@ -24,7 +24,7 @@ from __future__ import annotations
 
 import heapq
 
-from cybertron2.engine import generate as GEN
+from cybertron2.peoplegen import generate as GEN
 
 from . import demog as D
 from . import present as PR

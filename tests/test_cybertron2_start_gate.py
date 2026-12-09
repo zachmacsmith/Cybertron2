@@ -7,6 +7,7 @@ import pytest
 
 from cybertron2.engine import day as DY
 
+from cybertron2 import start_checks as SC
 from cybertron2.engine import run as RUN
 from cybertron2.engine.world import load_spec
 from cybertron2.landgen import gate_check as GC
@@ -39,7 +40,7 @@ def test_waiver_needs_a_reason():
 def test_a_refused_world_is_refused_at_the_start():
     s = _spec()
     with pytest.raises(SystemExit, match="gate check refuses"):
-        _quiet(RUN.start_gate, s)
+        _quiet(RUN.start_gate, s, checks=SC)
 
 
 def test_waived_checks_are_listed_not_silent():
@@ -48,27 +49,27 @@ def test_waived_checks_are_listed_not_silent():
     checks = sorted({x["check"] for x in rep["refuse"]})
     assert checks, "the old world is expected to be refused by some check"
     s["gate"] = {"waive": {c: "a world from before the wave (test)" for c in checks}}
-    g, out = _quiet(RUN.start_gate, s)
+    g, out = _quiet(RUN.start_gate, s, checks=SC)
     assert g["verdict"] == "pass" and not g["ungated"]
     assert {x["check"] for x in g["waived"]} == set(checks)
     assert out.startswith("gate: pass;") and "waived (a world from before the wave (test))" in out
 
 
 def test_ungated_runs_and_says_so():
-    g, out = _quiet(RUN.start_gate, _spec(), ungated=True)
+    g, out = _quiet(RUN.start_gate, _spec(), ungated=True, checks=SC)
     assert g["ungated"] and g["refuse"]
     assert out.startswith("WARNING: gate: UNGATED:")
 
 
 def test_no_model_calls_no_check():
-    g, out = _quiet(RUN.start_gate, _spec(model="bot"))
+    g, out = _quiet(RUN.start_gate, _spec(model="bot"), checks=SC)
     assert g["verdict"] == "not checked" and out.startswith("gate: not checked")
 
 
 def test_run_refuses_before_writing(tmp_path, monkeypatch):
     monkeypatch.setattr(RUN, "load_spec", lambda p: _spec())
     with pytest.raises(SystemExit):
-        _quiet(RUN.run, SPEC, tmp_path / "out", days=1)
+        _quiet(RUN.run, SPEC, tmp_path / "out", days=1, checks=SC)
     assert not (tmp_path / "out").exists()
 
 
@@ -135,3 +136,10 @@ def test_an_all_weak_society_is_flagged_whatever_the_version():
         s["cast"] = {"allow_weak": True}
         assert "P17" not in {x["check"] for x in GC.people_checks(s)}, model
     assert "P17" not in {x["check"] for x in GC.people_checks(_spec("claude-sonnet-5-5"))}
+
+
+def test_a_run_without_its_start_checks_says_so():
+    """The engine imports no tool (DA-24 item 6): a run started without the start checks is not gated and says so."""
+    g, out = _quiet(RUN.start_gate, _spec())
+    assert g["verdict"] == "not checked" and out.startswith("gate: not checked (the run was started without its start checks)")
+    assert "not measured" in RUN.day0_capacity(_spec())["error"]

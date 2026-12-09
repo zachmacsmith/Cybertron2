@@ -21,7 +21,7 @@ import yaml
 
 from cybertron2.landgen import field as F, keyed, macro as MAC, names as NM, physical as P, roads as RDS, settle as LST, vocab as VOC
 from cybertron2.capacity import keeps as CAP
-from cybertron2.engine import generate as GEN
+from cybertron2.peoplegen import generate as GEN
 from cybertron2.engine.world import World
 from cybertron2.engine.world import load_spec
 from cybertron2.engine.world import merge

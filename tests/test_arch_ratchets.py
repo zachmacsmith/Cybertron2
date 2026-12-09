@@ -10,6 +10,9 @@ one, lower its number here in the same commit; a change that raises one is refus
 - data layers: writes onto a table in data.py after its own rows: each layer of a `_joined` composition, and any top-level patch
   (a call, a loop, a write into a subscript).
 - data feature imports: names data.py imports from feature modules to fill its tables.
+- engine imports tools: import statements in engine/ (features included) that name a tool above the engine (the land generator,
+  the people generator, the capacity model, the world specs' makers); the target is none, the tools importing the engine and the
+  engine none of them (DA-24, item 6).
 - core names wild: lines in engine/ that import or call the wild package (cybertron2.engine.features.wild, its layer as WL); the target is none,
   the package reaching the core only through its slots (engine/packages.py).
 """
@@ -31,6 +34,7 @@ CEILING = {
     "data layers": 15,
     "data feature imports": 1,
     "core names wild": 16,
+    "engine imports tools": 0,
 }
 
 
@@ -104,6 +108,21 @@ def count_data_feature_imports() -> int:
     return n
 
 
+TOOLS = ("cybertron2.landgen", "cybertron2.peoplegen", "cybertron2.capacity", "cybertron2.specs")
+
+
+def count_engine_imports_tools() -> int:
+    """Import statements anywhere in engine/ (inside functions too) naming one of the tools above it."""
+    n = 0
+    for p in sorted((PKG / "engine").rglob("*.py")):
+        for s in ast.walk(ast.parse(p.read_text())):
+            names = [s.module or ""] if isinstance(s, ast.ImportFrom) else [a.name for a in s.names] if isinstance(s, ast.Import) else []
+            if isinstance(s, ast.ImportFrom) and s.module == "cybertron2":
+                names = [f"cybertron2.{a.name}" for a in s.names]
+            n += sum(1 for m in names if any(m == t or m.startswith(t + ".") for t in TOOLS))
+    return n
+
+
 COUNTS = {
     "._w": count_w,
     "generic set": count_set,
@@ -113,6 +132,7 @@ COUNTS = {
     "data layers": count_data_layers,
     "data feature imports": count_data_feature_imports,
     "core names wild": count_core_names_wild,
+    "engine imports tools": count_engine_imports_tools,
 }
 
 

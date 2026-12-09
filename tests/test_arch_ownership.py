@@ -130,7 +130,10 @@ READS = {  # per record kind: places that reach it from outside its owner
 # herding's names 29 -> 30 (9 Dec): register_fuse, which the day calls so the road's fuse kinds are there from the start.
 # herds on the road into herding (9 Dec, DA-24): the largest cycle 41 -> 42 (herding/road.py, moved from roads.py, in the same
 # cycle); imports inside functions 390 -> 391 (herding's interface loads road.py on first use).
-OTHER = {"largest import cycle": 42, "imports inside functions": 391, "wild imports out of its folder": 141, "modules wild imports": 35, "wild slot kinds": 19,
+# the people generator's society builder left the engine (9 Dec, DA-24 item 6): the largest import cycle 39 -> 36 (generate.py was
+# in it); life's importers: core 11 -> 10, outside the engine 2 -> 3 (the same module, now peoplegen/generate.py).
+# lanes merged (9 Dec): herding's carve and the tools lane together: the largest cycle 42 -> 39, the wild 141 -> 140 and 35 -> 34.
+OTHER = {"largest import cycle": 39, "imports inside functions": 391, "wild imports out of its folder": 140, "modules wild imports": 34, "wild slot kinds": 19,
          "core reads of the packages": 48,
          "woods imports out of its folder": 6, "modules woods imports": 6, "woods slot kinds": 5}
 
@@ -144,7 +147,7 @@ FEATURES = {
     "building": {"core": 10, "features": 3, "outside": 3, "names": 68, "past interface": 16, "reads": 347},
     "wild": {"core": 1, "features": 0, "outside": 3, "names": 21, "past interface": 4, "reads": 0},
     "woods": {"core": 0, "features": 0, "outside": 2, "names": 4, "past interface": 2, "reads": 0},
-    "life": {"core": 11, "features": 1, "outside": 2, "names": 23, "past interface": 14, "reads": 0},
+    "life": {"core": 10, "features": 1, "outside": 3, "names": 23, "past interface": 14, "reads": 0},
 }
 
 

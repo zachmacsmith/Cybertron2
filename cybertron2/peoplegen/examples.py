@@ -5,7 +5,7 @@ from __future__ import annotations
 import copy
 import os
 
-from cybertron2.engine import generate as GEN
+from cybertron2.peoplegen import generate as GEN
 
 from . import forward as FW
 from . import present as PR
