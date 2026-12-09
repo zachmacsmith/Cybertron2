@@ -11,6 +11,7 @@ from cybertron2.engine.features.wild.kinds import HUNT
 from cybertron2.engine.features.wild import riverside as WRS
 from cybertron2.engine.features.wild import layer as WL
 from cybertron2.engine.data import ITEMS, RESOURCES, TECHNIQUES, WATER_WORKS
+from cybertron2.engine.features.wild import conditions as WCN
 
 
 SET_HOLD_KG = {"trap in water": None, "gill net": {"run": 15.0, "open": 6.0}, "set line": {"run": 3.0, "open": 1.0}}   # u2 §4.4, §4.5
@@ -123,7 +124,7 @@ def _set_night(w, m, st) -> dict:
         if ri is None:
             continue
         reach = WT.run_reach(w, c.get("parcel")) if placed and tech != "snare" else 1.0   # a run by the parcel's reach (u1 §6)
-        rows = [r for r in (y.get("when") or []) if WL.cond(w, node, r.get("if"), None, m, st, ri)]
+        rows = [r for r in (y.get("when") or []) if WCN.cond(w, node, r.get("if"), None, m, st, ri)]
         mind = SimpleMind(w, c.get("by"))
         cand = []
         for k, tw in sorted((y.get("takes") or {}).items()):

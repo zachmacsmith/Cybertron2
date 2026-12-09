@@ -6,6 +6,7 @@ from cybertron2.engine.features.wild.kinds import MAST
 from cybertron2.engine.features.wild.kinds import WORK_NOTICES
 from cybertron2.engine.features.wild.plants import EXPERT as PEX
 from cybertron2.engine.features.wild import layer as WL
+from cybertron2.engine.features.wild import conditions as WCN
 
 
 WATER_COVERS = ("water", "fen", "saltmarsh")
@@ -40,7 +41,7 @@ def work_notices(here, mind, tech, key) -> str:
         if k is not None and (ri is None or k not in st["pop"] or float(st["pop"][k][ri]) * float(m.km2[ri]) < 1.0
                               or float(st["pop"][k][ri]) < float(n_.get("least", 0.0))):
             continue
-        if not WL.cond(w, here.node, n_.get("if"), k, m, st, ri):
+        if not WCN.cond(w, here.node, n_.get("if"), k, m, st, ri):
             continue
         if n_.get("cover") and par["cover"] not in n_["cover"]:
             continue

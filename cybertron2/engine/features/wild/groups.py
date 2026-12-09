@@ -18,6 +18,7 @@ from cybertron2.engine.features.wild import layer as WL
 from cybertron2.engine.features.wild import vermin as WVE
 from cybertron2.engine.data import FENCES, RESOURCES, TECHNIQUES
 from cybertron2.engine import things as TH
+from cybertron2.engine.features.wild import conditions as WCN
 
 
 def _fields(w, node) -> list:
@@ -365,7 +366,7 @@ def _leader(w, g, gid, kind, count, new) -> float:
 
 def _rows_at(w, node, np_, ef) -> list:
     """A kind's target rows in season at a village tonight, the dead weighted by their pull there."""
-    rows = [t for t in list(np_["targets"]) + ef["targets"] if WL._season_window(w, w.d, t["seasons"])]
+    rows = [t for t in list(np_["targets"]) + ef["targets"] if WCN._season_window(w, w.d, t["seasons"])]
     return [dict(t, attr=float(t["attr"]) * WCA._carcass_pull(w, node, t)) if t.get("what") == "carcass" else t for t in rows]
 
 
@@ -524,7 +525,7 @@ def _groups(w, m, st) -> dict:
             if kind in ranging:
                 continue
             gid = f"{kind}@{node}"
-            ef = WL.effects(w, node, kind, m, st, ri)
+            ef = WCN.effects(w, node, kind, m, st, ri)
             count = _count(m, st, kind, land, node, ri, np_.get("gather"))
             lo, hi = np_.get("flock") or (spec.get("group") or {}).get("size", [2, 10])
             lo = 1 if ef["lone"] else lo
@@ -556,7 +557,7 @@ def _groups(w, m, st) -> dict:
 
         def ef_at(nd, kind=kind):
             if nd not in efs:
-                efs[nd] = WL.effects(w, nd, kind, m, st, rings[nd])
+                efs[nd] = WCN.effects(w, nd, kind, m, st, rings[nd])
             return efs[nd]
 
         hn = list(homes)

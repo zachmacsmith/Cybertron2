@@ -20,6 +20,7 @@ from cybertron2.engine import packs as PK
 from cybertron2.engine import waters as WA
 from cybertron2.engine.features.wild import riverside as WRS
 from cybertron2.engine.features.wild import mills as WMI
+from cybertron2.engine.features.wild import conditions as WCN
 
 # K a unit of size of each water type (u1 §2, from fishing_ladder's anchors; default, calibrate); a unit of size read as the
 # generator's cell (basis §2, A7's default)
@@ -126,7 +127,7 @@ def ice(w, pid, day=None) -> str:
     node = _parcel(w, pid).get("node")
     day = w.d if day is None else day
     try:
-        fr = WL.frozen_run(w, node, day, most=max(ICE["over"].values()) + 1)
+        fr = WCN.frozen_run(w, node, day, most=max(ICE["over"].values()) + 1)
     except Exception:
         return "open"
     if fr >= int(ICE["over"][t]):
@@ -140,25 +141,23 @@ def ice(w, pid, day=None) -> str:
 
 def thawing(w, pid, day=None) -> bool:
     """The first day not frozen after a freeze of two nights or more: the ice going out (u1 §4)."""
-    from cybertron2.engine.features.wild import layer as WL
     node = _parcel(w, pid).get("node")
     day = w.d if day is None else day
     try:
-        return day >= 1 and WL.frozen_run(w, node, day) == 0 and WL.frozen_run(w, node, day - 1) >= 2
+        return day >= 1 and WCN.frozen_run(w, node, day) == 0 and WCN.frozen_run(w, node, day - 1) >= 2
     except Exception:
         return False
 
 
 def froze_over(w, pid, day=None) -> bool:
     """The freeze before today's thaw had frozen this water over."""
-    from cybertron2.engine.features.wild import layer as WL
     t = water_type(w, pid)
     if t is None:
         return False
     node = _parcel(w, pid).get("node")
     day = w.d if day is None else day
     try:
-        return WL.frozen_run(w, node, day - 1, most=max(ICE["over"].values()) + 1) >= int(ICE["over"][t])
+        return WCN.frozen_run(w, node, day - 1, most=max(ICE["over"].values()) + 1) >= int(ICE["over"][t])
     except Exception:
         return False
 

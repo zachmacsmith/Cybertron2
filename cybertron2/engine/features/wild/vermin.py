@@ -11,7 +11,7 @@ from cybertron2.engine.features.wild.kinds import LEFT_OUT
 from cybertron2.engine.features.wild.kinds import OWL
 from cybertron2.engine.features.wild.kinds import STORE_KIND
 from cybertron2.engine.features.wild.kinds import STORE_STOPS
-from cybertron2.engine.features.wild import layer as WL
+from cybertron2.engine.features.wild import conditions as WCN
 
 DRY_STORES = SR.VERMIN                # the goods the wild kinds take from stores (the core's stores)
 
@@ -193,7 +193,7 @@ def _stores(w, node, share) -> float:
     its signs (`vermin`)."""
     shares = share if isinstance(share, dict) else {None: share}
     total = 0.0
-    plague = 1.0 + sum(float(r.get("stores", 0.0)) for name, r in WL.REGIMES_ON(w, node).items())
+    plague = 1.0 + sum(float(r.get("stores", 0.0)) for name, r in WCN.REGIMES_ON(w, node).items())
     for bid, b in sorted(w.s["buildings"].items()):
         if b["node"] != node or not b.get("stock") or b.get("stock") not in w.s["containers"] or b.get("monument"):
             continue

@@ -21,6 +21,7 @@ from cybertron2.engine.features.wild.kinds import WARY_WORDS
 from cybertron2.engine.features.wild import layer as WL
 from cybertron2.engine.features.wild import riverside as WRS
 from cybertron2.engine.data import HERDS, ITEMS, NOTICING, PHYSICS, RESOURCES, SKILL, TECHNIQUES, THINGS
+from cybertron2.engine.features.wild import conditions as WCN
 
 
 RANGE_AREAS = ("near", "the wood around", "far")
@@ -132,10 +133,10 @@ def hunt(here, members, tech, key, place_name, y, a) -> dict:
     want = _wanted(a.get("looking for"), takes)
     rng = here.rng("wild-take", here.day, here.name, tech)
     ring_i = next((i for i in areas if land["areas"][m.ids[i]]["kind"] == "ring"), areas[0] if areas else None)
-    efx = {k: WL.effects(w, here.node, k, m, st, ring_i) for k in sorted(takes)}
+    efx = {k: WCN.effects(w, here.node, k, m, st, ring_i) for k in sorted(takes)}
     run = WRS.run_density(w, m, st)
     runs = None
-    when_rows = [row for row in (y.get("when") or []) if WL.cond(w, here.node, row.get("if"), None, m, st, ring_i)]
+    when_rows = [row for row in (y.get("when") or []) if WCN.cond(w, here.node, row.get("if"), None, m, st, ring_i)]
 
     def when_for(k):                                                      # a way of taking that pays on its nights, for the kinds that
         tr = ((RESOURCES.get(k) or {}).get("taken") or {}).get("traits") or {}     # move on that cue (an eel night: D2-204)
@@ -154,7 +155,7 @@ def hunt(here, members, tech, key, place_name, y, a) -> dict:
     pressure0 = {k: list(v) for k, v in pressure.items()}
     wary = {k: [float(x) for x in ((st.get("wary") or {}).get(k) or [0.0] * m.n)] for k in takes if k in st["pop"]}
     wary0 = {k: list(v) for k, v in wary.items()}
-    parts = {(k, i): (float(st["pop"][k][i]) * WL.pushed(w, m, here.node, key, k, i) * SW.resident(w.spec, k),   # resident heads, and
+    parts = {(k, i): (float(st["pop"][k][i]) * WCN.pushed(w, m, here.node, key, k, i) * SW.resident(w.spec, k),   # resident heads, and
                       run[k][i] if k in run else 0.0) for k in pressure for i in areas}                      # a run passing (W-69)
 
     def resident_share(k, i):                                             # wariness and pressure are the residents' only (u1 §7a)
@@ -274,7 +275,7 @@ def hunt(here, members, tech, key, place_name, y, a) -> dict:
         lit = tk.get("litter")                                             # young taken with it (cubs at the earth in spring): the kind's
         home_need = (TECHNIQUES[tech].get("needs") or {}).get("home")       # own row, by a method that works its home (D2-204)
         if lit and home_need and lit.get("home") in (home_need if isinstance(home_need, list) else [home_need]) \
-                and WL.cond(w, here.node, lit.get("if"), k, m, st, ring_i):
+                and WCN.cond(w, here.node, lit.get("if"), k, m, st, ring_i):
             pop[i] = max(0.0, pop[i] - float(lit["n"]) / float(m.km2[i]))
         MT.raise_familiar(best["here"], best["mind"], k, MT.FAMILIAR["take"], tech)   # the one whose shot took it learns the kind (§5)
         for mb in here_out:                                                 # and those out with them see it done (brief 4c §3.3)

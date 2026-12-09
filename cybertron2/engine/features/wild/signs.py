@@ -42,6 +42,7 @@ from cybertron2.engine.features.wild import mills as WMI
 from cybertron2.engine.features.wild import vermin as WVE
 from cybertron2.engine.data import CROPS, NOTICING, RESOURCES, TECHNIQUES, WATER_WORKS
 from cybertron2.engine import things as TH
+from cybertron2.engine.features.wild import conditions as WCN
 
 
 def presence(here, add) -> None:
@@ -305,19 +306,19 @@ def when(here, add) -> None:
                 continue
             at, xa = spot, x
             if row.get("at") == "water":                                  # seen at the village's water (brief 5 §4), or not at all
-                at = next((pid for pid, p in sorted(here.parcels().items()) if WL.at_water(w, pid) == "water"),
-                          next((pid for pid, p in sorted(here.parcels().items()) if WL.at_water(w, pid)), None))
+                at = next((pid for pid, p in sorted(here.parcels().items()) if WCN.at_water(w, pid) == "water"),
+                          next((pid for pid, p in sorted(here.parcels().items()) if WCN.at_water(w, pid)), None))
                 if at is None:
                     continue
                 xa = event_context(here, here.parcels()[at]["name"], here.day)
-            if WL.cond(w, here.node, row.get("if"), kind, m, st, ri) and (here.day == 0 or not WL.cond(w, here.node, row.get("if"), kind,
+            if WCN.cond(w, here.node, row.get("if"), kind, m, st, ri) and (here.day == 0 or not WCN.cond(w, here.node, row.get("if"), kind,
                                                                                                       m, st, ri, day=here.day - 1)):   # news on the first day too
                 _emit(here, row["rows"], xa, [f"parcel:{at}"], at, add, f"wildwhen{kind[:4]}{j}", dict(place=here.parcels()[at]["name"]),
                            0, tags=("animals",), key="hunt")
     for j, lead in enumerate(WEATHER_LEADS):
         if lead.get("kind") and not about(lead["kind"]):
             continue
-        if WL.cond(w, here.node, lead["if"], None, m, st, ri):
+        if WCN.cond(w, here.node, lead["if"], None, m, st, ri):
             _emit(here, lead["rows"], x, [f"parcel:{spot}"], spot, add, f"wildlead{j}", dict(place=here.parcels()[spot]["name"]), 0,
                        tags=("weather", "animals"), key=lead.get("read", "hunt"))
 
@@ -390,14 +391,14 @@ def thaw(here, add) -> None:
     land = wild.get("land") or {}
     if "wildfowl" not in (st.get("pop") or {}) or here.node not in (land.get("home") or {}) or not here.day:
         return
-    if WL.frozen_run(w, here.node, here.day) > 0:
+    if WCN.frozen_run(w, here.node, here.day) > 0:
         return
-    before = WL.frozen_run(w, here.node, here.day - 1, most=8)
+    before = WCN.frozen_run(w, here.node, here.day - 1, most=8)
     m = WL.model(w)
     ri = next((i for i, a in enumerate(m.ids) if land["areas"][a]["kind"] == "ring" and land["areas"][a]["node"] == here.node), None)
     if ri is None or float(st["pop"]["wildfowl"][ri]) <= 0:
         return
-    parts = {k: v for k, v in WL._water_parts(m, ri).items() if v > 1e-9}
+    parts = {k: v for k, v in WCN._water_parts(m, ri).items() if v > 1e-9}
     if not parts or before <= min(int(OPEN_WATER["hold"][k]) for k in parts):
         return                                                                 # none of its water froze over: nothing came back
     water = [pid for pid, p in sorted(here.parcels().items()) if p["cover"] == "water"]
@@ -522,9 +523,9 @@ def rare(here, add) -> None:
     if spot is None:
         return
     x = event_context(here, here.parcels()[spot]["name"], here.day)
-    on = WL.REGIMES_ON(w, here.node)
+    on = WCN.REGIMES_ON(w, here.node)
     for name, rg in sorted(on.items()):
-        if here.day == 0 or not WL.cond(w, here.node, rg.get("if"), day=here.day - 1):
+        if here.day == 0 or not WCN.cond(w, here.node, rg.get("if"), day=here.day - 1):
             _emit(here, rg["rows"], x, [f"parcel:{spot}"], spot, add, f"wildrare{name[:4]}", {"place": here.parcels()[spot]["name"]}, 0,
                        tags=("animals", "danger"), key="hunt")
     if here.day == 0:
