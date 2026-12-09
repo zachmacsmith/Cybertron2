@@ -30,6 +30,7 @@ conversation (9 Dec: "Redirect for the restructure. Work through this queue in o
 - [[WA-21 The locality queue|The locality queue (WA-21)]]
 - [[WA-22 Locality queue item 5, a parallel lane|Locality queue item 5, a parallel lane (WA-22)]]
 - [[WA-23 Locality queue item 6, a parallel lane|Locality queue item 6, a parallel lane (WA-23)]]
+- [[WA-24 Locality queue item 4, a parallel lane|Locality queue item 4, a parallel lane (WA-24)]]
 - [[LA-18 Farming is marked required in its manifest only because the core…|Farming is marked required in its manifest only because the core… (LA-18)]]
 - [[The kernel|The kernel]]
 - [[The world record's shape and its version|The world record's shape and its version]]

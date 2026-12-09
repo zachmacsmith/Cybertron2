@@ -21,6 +21,7 @@ conversation ("Surely they should be able to sow whenever they want just the far
 
 ## Mentioned by
 - [[Q-49 Engine bugs found by the package inventory|Engine bugs found by the package inventory (Q-49)]]
+- [[QA-88 Beasts grazing a field eat down a dead crop standing|Beasts grazing a field eat down a dead crop standing (QA-88)]]
 - [[Proposal crops grow by the season; can apart from works; what a…|Proposal: crops grow by the season; "can" apart from "works"; what a…]]
 - [[The engine overhaul the process model, its calibration, and the…|The engine overhaul: the process model, its calibration, and the…]]
 - [[Proposal phase 3 of the engine overhaul, variance and risk (the…|Proposal: phase 3 of the engine overhaul, variance and risk (the…]]

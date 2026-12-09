@@ -9,7 +9,7 @@ updated: "2026-12-09"
 
 *queued · arch · touched 9 Dec (today)*
 
-> **Next:** Items 1, 2, 5 and 6 done; item 3 under way (notes: locality_queue.md). Item 3 so far: farming's interface (past it 23 -> 0, the wild's four imports too after lane 2's merge), the seed step out of world.py, its signs into farming/signs.py (names 46 -> 42), knowledge's unreachable crop checks removed. Next: the state move to s['farming']['crops'][pid] in two landings (A: one accessor, signatures to (w, pid), hashes identical; B: the accessor flipped, seeding, schema, rule C fields, FEATURE_RECORDS), checked by a flipped run with a tripwire on the parcels. Then item 4 (building).
+> **Next:** Items 1, 2, 3, 5 and 6 done (notes: docs/review/41_architecture/locality_queue.md). Item 3: farming's fields in s['farming']['crops'] (world schema 18 here, 19 in the spec), rule E met ([[QA-88 Beasts grazing a field eat down a dead crop standing|QA-88]]), names 46 -> 41; its surface still wide (verbs' 12 names, capacity's 8 formulas): section 3. Item 4 (building) running as lane [[WA-24 Locality queue item 4, a parallel lane|WA-24]]: merge it when it reports (expect a conflict in verbs.py's clearing: landing A's built_over and became_field). Then the remaining physical features, the interfaces on society, minds, the day and the body, section 3, and the end-of-day report. Asks from item 3: [[QA-86 Every parcel has a farming record, whatever its cover and whether…|QA-86]], [[QA-87 A feature's own records declared in the world's shape|QA-87]], [[QA-88 Beasts grazing a field eat down a dead crop standing|QA-88]].
 
 ## What it is
 Zach's redirect of 9 Dec ([[DA-24 The restructure's goal is locality|DA-24]]), from a review. Worktree scratchpad/ov, branch claude/arch-overhaul. Notes: docs/review/41_architecture/locality_queue.md (before and after numbers per item).
@@ -46,8 +46,12 @@ started
 - under it: [[QA-83 The woods ask herding which parcels are grazed|The woods ask herding which parcels are grazed (QA-83)]] (open)
 - under it: [[QA-84 The wild's layer.py split into named modules|The wild's layer.py split into named modules (QA-84)]] (open)
 - under it: [[QA-85 The wild's renewal still finds grazed parcels from herd records, not…|The wild's renewal still finds grazed parcels from herd records, not… (QA-85)]] (open)
+- under it: [[QA-86 Every parcel has a farming record, whatever its cover and whether…|Every parcel has a farming record, whatever its cover and whether… (QA-86)]] (open)
+- under it: [[QA-87 A feature's own records declared in the world's shape|A feature's own records declared in the world's shape (QA-87)]] (open)
+- under it: [[QA-88 Beasts grazing a field eat down a dead crop standing|Beasts grazing a field eat down a dead crop standing (QA-88)]] (open)
 - under it: [[WA-22 Locality queue item 5, a parallel lane|Locality queue item 5, a parallel lane (WA-22)]] (done)
 - under it: [[WA-23 Locality queue item 6, a parallel lane|Locality queue item 6, a parallel lane (WA-23)]] (done)
+- under it: [[WA-24 Locality queue item 4, a parallel lane|Locality queue item 4, a parallel lane (WA-24)]] (queued)
 
 
 ## Mentioned by
@@ -63,9 +67,13 @@ started
 - [[QA-83 The woods ask herding which parcels are grazed|The woods ask herding which parcels are grazed (QA-83)]]
 - [[QA-84 The wild's layer.py split into named modules|The wild's layer.py split into named modules (QA-84)]]
 - [[QA-85 The wild's renewal still finds grazed parcels from herd records, not…|The wild's renewal still finds grazed parcels from herd records, not… (QA-85)]]
+- [[QA-86 Every parcel has a farming record, whatever its cover and whether…|Every parcel has a farming record, whatever its cover and whether… (QA-86)]]
+- [[QA-87 A feature's own records declared in the world's shape|A feature's own records declared in the world's shape (QA-87)]]
+- [[QA-88 Beasts grazing a field eat down a dead crop standing|Beasts grazing a field eat down a dead crop standing (QA-88)]]
 - [[WA-12 Overnight run of 9 to 10 Dec on the restructure|Overnight run of 9 to 10 Dec on the restructure (WA-12)]]
 - [[WA-22 Locality queue item 5, a parallel lane|Locality queue item 5, a parallel lane (WA-22)]]
 - [[WA-23 Locality queue item 6, a parallel lane|Locality queue item 6, a parallel lane (WA-23)]]
+- [[WA-24 Locality queue item 4, a parallel lane|Locality queue item 4, a parallel lane (WA-24)]]
 - [[LA-6 Death and birth|Death and birth (LA-6)]]
 - [[LA-8 Seven of the buildings' owner's operations set one field whose shape…|Seven of the buildings' owner's operations set one field whose shape… (LA-8)]]
 - [[LA-9 Tests set a building's fields straight into the store|Tests set a building's fields straight into the store (LA-9)]]
