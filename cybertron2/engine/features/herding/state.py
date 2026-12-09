@@ -99,18 +99,14 @@ def name_of(w, hid) -> str:
     return w.s["herds"][hid]["name"]
 
 
-def parcel_of(w, hid):
-    return w.s["herds"][hid].get("parcel")
-
-
 def tag_of(w, hid):
     return w.s["herds"][hid].get("tag")
 
 
-def home_at(w, node, hid):
-    """The home pasture of a herd at this place, else None (a herd elsewhere, or none)."""
+def place(w, hid):
+    """Where a herd is: (place, parcel, home pasture), or None if there is no such herd."""
     h = w.s["herds"].get(hid)
-    return h["home"] if h and h["node"] == node else None
+    return (h["node"], h.get("parcel"), h["home"]) if h else None
 
 
 def by_tag(w, tag) -> str | None:

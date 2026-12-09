@@ -39,6 +39,9 @@ def act(here, mind, tech, key, place_name, out, m, tm, a) -> tuple:
     raise Refused(f"{tech} cannot be done that way")
 
 
+YIELDS = dict.fromkeys(KINDS, act)              # herding's yields for the act table (verbs): kind -> act
+
+
 def herd_capacity(p, h, day, drovers=0) -> int:
     """How many head the people with a herd hold together (D2-128): 10 a drover on a road, 30 a herder on pasture, about 6 unherded."""
     from cybertron2.engine.data import HERDS

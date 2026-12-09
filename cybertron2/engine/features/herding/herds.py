@@ -548,9 +548,3 @@ def notice_own(w, name, mine, facts, worked) -> None:
     for key in worked:
         for hid in HO.held_on(w, mine, key):
             remember(w, name, hid, "with")
-
-
-def led_name(w, who):
-    """The name of the beasts one leads first (D2-136), else None."""
-    led = led_by(w, who)
-    return HO.name_of(w, led[0]) if led else None

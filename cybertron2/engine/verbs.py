@@ -811,10 +811,6 @@ def _y_pool(w) -> None:                                                        #
     w.got = w.here.apply("draw", parcel=w.key, key=w.t["draws"], qty=round(YD.dist(w.y, r, w.m).sample(w.rng), 2))
 
 
-def _y_herd(w) -> None:                                                        # the acts on a herd (herding's husbandry)
-    _y_farm(w, HG.act)
-
-
 def _y_farm(w, act=None) -> None:                                              # farming (farm.py), and cattle (herding)
     here, key = w.here, w.key
     w.got, g, word, w.thing = (act or FM.act)(here, w.mind, w.tech, key, w.place_name, w.out, w.m, w.tm, w.a)
@@ -865,7 +861,8 @@ def _y_repair(w) -> None:                                                      #
 
 CORE_YIELDS = {"stock": _y_stock, "chance": _y_chance, "fixed": _y_fixed, "clear": _y_clear, "clear_built": _y_clear_built,
                "pool": _y_pool, "bury": _y_bury, "burn": _y_burn, "mend": _y_mend, "smoke_tend": _y_smoke_tend, "repair": _y_repair,
-               **{k: _y_farm for k in FM_KINDS}, **{k: _y_herd for k in HG.KINDS}}
+               **{k: _y_farm for k in FM_KINDS},
+               **{k: (lambda w, act=act: _y_farm(w, act)) for k, act in HG.YIELDS.items()}}   # herding's (husbandry.YIELDS)
 _YIELDS: dict = {}                                                             # the core's and the packages', joined at first use
 _DONE_IS_PRACTICE = ("sow", "tend", "repair", "slaughter", "break", "manure", "herd", "bury", "fence", "gate", "smoke_tend")
 

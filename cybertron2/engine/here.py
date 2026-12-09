@@ -283,11 +283,12 @@ class Here:
 
     def herd_parcel(self, hid):
         """The parcel of a herd here."""
-        return HG.parcel_of(self._w, hid)
+        return HG.place(self._w, hid)[1]
 
     def herd_home(self, hid):
         """The home pasture of a herd here, else None."""
-        return HG.home_at(self._w, self.node, hid)
+        p = HG.place(self._w, hid)
+        return p[2] if p and p[0] == self.node else None
 
     def herd_lines(self) -> list:
         return HG.counted_at(self._w, self.node)

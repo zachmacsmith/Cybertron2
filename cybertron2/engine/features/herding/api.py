@@ -12,15 +12,14 @@ from __future__ import annotations
 
 from cybertron2.engine.features.herding.state import (  # noqa: F401  the interface: the herds' records
     ROLE_WORD, ROLES, apart, calve, head, hunger, lose, merge, move, part, seed, settle, sicken, watch, at, by_tag, counted_at,
-    find, grazing_at, home_at, names_at, on_parcel, pack_with, parcel_of, tag_of, PRIMITIVES,
+    find, grazing_at, names_at, on_parcel, pack_with, place, tag_of, PRIMITIVES,
 )
 from cybertron2.engine.features.herding.rows import DRIVE_VERB, drive_shapes  # noqa: F401  herding's act rows (data)
 
-HERDS = ("night", "arrive_with", "lead_ox", "pack_ox_for", "pack_oxen", "remember", "leading", "remember_at_start", "notice_own",
-         "led_name")                       # herding's behaviour, in herds.py
+HERDS = ("night", "arrive_with", "lead_ox", "pack_ox_for", "pack_oxen", "remember", "leading", "remember_at_start", "notice_own")                       # herding's behaviour, in herds.py
 SIGNS = ("herd_signs", "driven_signs")   # herding's signs, in signs.py (the rows and their contexts)
 ROAD = ("searching_for", "herd_chance", "whose_herd", "register_fuse", "road_morning", "on_the_road")   # herds on the road (road.py)
-HUSBANDRY = ("KINDS", "act", "drive", "feed", "own_or_free", "not_ready", "unready")   # the acts on a herd, feeding (husbandry.py)
+HUSBANDRY = ("YIELDS", "drive", "feed", "own_or_free", "not_ready", "unready")   # the acts on a herd, feeding (husbandry.py)
 
 
 def __getattr__(name):
