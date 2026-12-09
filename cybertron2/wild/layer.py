@@ -15,6 +15,7 @@ from __future__ import annotations
 from cybertron2.engine.owners import dead as DE
 from cybertron2.engine.owners import goods as GO
 from cybertron2.engine.owners import herds as HO
+from cybertron2.engine.owners import sets as SE
 
 import math
 
@@ -978,14 +979,10 @@ def _snare_untended(w, cid, c) -> dict:
         gear["snare"] = max(0, int(gear.get("snare", 0)) - out["freed"])
         if not gear["snare"]:
             gear.pop("snare")
-        w.apply("gear_night", node, cid=cid, field="gear", value=gear)
+        SE.gear_left(w, node, cid, gear)
     if out["freed"] or out["scavenged"]:
-        w.apply("set_thing", node, cid=cid, field="catch", value=keep)
-        note = dict(w.s["containers"][cid]["set"].get("lost") or {})
-        for k_, v in out.items():
-            if v:
-                note[k_] = int(note.get(k_, 0)) + v
-        w.apply("gear_night", node, cid=cid, field="lost", value=note)
+        SE.catch_now(w, node, cid, keep)
+        SE.lost(w, node, cid, out)
     return out
 
 
@@ -1018,7 +1015,7 @@ def _set_night(w, m, st) -> dict:
         tech = sp["method"]
         if not placed:
             if w.d - int(sp["set_day"]) >= int(sp.get("life", 8)):
-                w.apply("set_thing", node, cid=cid, field="set", value=dict(sp, sprung=w.d))
+                SE.sprung(w, node, cid, w.d)
                 continue
             line = int(sp.get("line", 1))
         else:
@@ -1026,15 +1023,15 @@ def _set_night(w, m, st) -> dict:
                 continue
             line = GE.fishing(c)
             if line <= 0:
-                w.apply("set_thing", node, cid=cid, field="set", value=dict(sp, state="spent", sprung=w.d))
+                SE.spent(w, node, cid, w.d)
                 continue
             if tech in ("trap in water", "gill net", "set line") and WT.iced(w, c.get("parcel")):   # idle under ice (u1 §4)
                 if sp.get("state") != "idle":
-                    w.apply("set_thing", node, cid=cid, field="set", value=dict(sp, state="idle"))
+                    SE.iced(w, node, cid)
                 GE.worn_night(w, cid)
                 continue
             if sp.get("state") == "idle":
-                w.apply("set_thing", node, cid=cid, field="set", value=dict(sp, state="fishing"))
+                SE.thawed(w, node, cid)
             if tech == "snare":
                 _snare_untended(w, cid, c)
                 c = w.s["containers"][cid]
@@ -1123,20 +1120,18 @@ def _set_night(w, m, st) -> dict:
                         if cap is not None:
                             cap -= drew
         if got:
-            w.apply("set_thing", node, cid=cid, field="caught", value=held + len(got))
             had = list(c.get("catch") or []) if held else []                   # what it holds, by the night caught (brief 4c §4)
             new = [{"kind": k, "day": w.d} for k in got]
             if tech == "snare":                                               # dead by morning 4 in 5 (u2 §4.2)
                 new = [dict(x, alive=rng.random() >= SNARE_NIGHT["dead"]) for x in new]
-            w.apply("set_thing", node, cid=cid, field="catch", value=had + new)
+            SE.caught(w, node, cid, had + new, held + len(got))
             out[cid] = got[0] if len(got) == 1 else got
         elif drew > 0:
             out[cid] = "fish"
         if placed:
             sp = w.s["containers"][cid]["set"]
             full = cap is not None and cap0 is not None and cap0 > 0 and cap < 0.5 * min([_kg_of(k) for k, _, _ in cand] or [1.0])
-            w.apply("set_thing", node, cid=cid, field="set", value=dict(sp, night={"day": w.d, "run": bool(passing)},
-                                                                        **({"full": w.d} if full else {})))
+            SE.night(w, node, cid, w.d, passing, full)
             GE.worn_night(w, cid)
     return out
 
@@ -3178,8 +3173,7 @@ def _catch_into(w, node, cid, kind, heads, why) -> None:
     for item, q in sorted((tk.get("goods") or {}).items()):
         w.apply("create", node, dst=cid, item=item, qty=round(float(q) * heads, 4), why=why)
     had = list(c.get("catch") or []) if held else []
-    w.apply("set_thing", node, cid=cid, field="catch", value=had + [{"kind": kind, "day": w.d, "n": int(heads)}])
-    w.apply("set_thing", node, cid=cid, field="caught", value=int(c.get("caught", 0) or 0) * held + int(heads))
+    SE.caught(w, node, cid, had + [{"kind": kind, "day": w.d, "n": int(heads)}], int(c.get("caught", 0) or 0) * held + int(heads))
 
 
 def _runs_night(w, m) -> dict:
@@ -3301,8 +3295,8 @@ def _runs_night(w, m) -> dict:
                     for item, q in sorted(c["goods"].items()):
                         if float(q) > 1e-9:
                             w.apply("destroy", node, src=cid, item=item, qty=float(q), why="swept away in the spate")
-                    w.apply("set_thing", node, cid=cid, field="catch", value=[])
-                    w.apply("set_thing", node, cid=cid, field="set", value=dict(sp, sprung=w.d, wrecked=fl))
+                    SE.catch_gone(w, node, cid)
+                    SE.sprung(w, node, cid, w.d, wrecked=fl)
                     out.setdefault("wrecked", []).append(cid)
     for cid, c in sorted(w.s["containers"].items()):
         sp = c.get("set") or {}
@@ -3376,8 +3370,7 @@ def _robbers(w, m, st) -> dict:
                     w.apply("destroy", node, src=cid, item=item, qty=round(min(have, float(q) * t), 4), why="robbed in the night")
             if n - t > 0:
                 left.append(dict(x, n=n - t))
-        w.apply("set_thing", node, cid=cid, field="catch", value=left)
-        w.apply("set_thing", node, cid=cid, field="robbed_by", value={"day": w.d, "n": gone, "kind": robbers[0]})
+        SE.robbed_in_the_night(w, node, cid, left, w.d, gone, robbers[0])
         out[cid] = gone
     return out
 

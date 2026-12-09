@@ -16,7 +16,7 @@ WRITES = {  # per record kind: places that change it from outside its owner
     "books": 1,
     "buildings": 83,
     "claims": 20,
-    "containers": 49,
+    "containers": 14,
     "events": 1,
     "herds": 0,
     "institutions": 8,
@@ -38,7 +38,7 @@ READS = {  # per record kind: places that reach it from outside its owner
     "books": 12,
     "buildings": 352,
     "claims": 6,
-    "containers": 197,
+    "containers": 195,
     "events": 9,
     "herds": 109,
     "institutions": 44,
@@ -62,7 +62,9 @@ READS = {  # per record kind: places that reach it from outside its owner
 # wild 139 -> 140 statements, and containers reads 196 -> 197 (9 Dec): the wild's writes to the dead (dug open, cached, birds) go
 # through the dead's owner (engine/owners/dead.py); things.eat_flesh's read of a body's `eaten` share stood on the line of its
 # write and was not counted until the write moved into the owner.
-OTHER = {"largest import cycle": 39, "imports inside functions": 422, "wild imports into the engine": 140, "engine modules wild imports": 28, "wild slot kinds": 44}
+# wild 140 -> 142 statements (9 Dec): the wild's writes to its set things (a run's catch, a robbed trap; wild/layer.py and
+# wild/placed.py) go through the sets' owner (engine/owners/sets.py), where they wrote through set_thing and gear_night.
+OTHER = {"largest import cycle": 39, "imports inside functions": 422, "wild imports into the engine": 142, "engine modules wild imports": 28, "wild slot kinds": 44}
 
 
 def test_writes_outside_each_owner_only_fall():

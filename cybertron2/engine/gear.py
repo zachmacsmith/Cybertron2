@@ -27,6 +27,7 @@ from cybertron2.engine import clocks as CK
 from cybertron2.engine.errors import Refused
 from cybertron2.engine.rows.layers.gear import LIVES, MEND, PIECED, TOOL_LIVES, plural
 from cybertron2.engine.rows.layers.gear import ITEMS, RECIPES, SET_GEAR, SET_MOST  # noqa: F401  (gear's rows, read through this module)
+from cybertron2.engine.owners import sets as SE
 
 
 
@@ -265,7 +266,7 @@ def worn_night(w, cid) -> dict:
                     p = dict(p, life=round(max(0.0, float(p["life"]) - 1.0), 4))
                     out["broken"] += 1 if float(p["life"]) <= 1e-9 else 0
                 ps.append(p)
-            w.apply("gear_night", node, cid=cid, field="pieces", value={**(sp.get("pieces") or {}), item: ps})
+            SE.worn(w, node, cid, item, ps)
             sp = w.s["containers"][cid]["set"]
         elif lv.get("count") == "used":
             rng = w.rng("gear-torn", w.d, cid, item)
@@ -275,7 +276,7 @@ def worn_night(w, cid) -> dict:
                 gear[item] = int(gear[item]) - k
                 if gear[item] <= 0:
                     gear.pop(item)
-                w.apply("gear_night", node, cid=cid, field="gear", value=gear)
+                SE.gear_left(w, node, cid, gear)
                 sp = w.s["containers"][cid]["set"]
                 out["torn"] += k
     return out
@@ -309,11 +310,9 @@ def tear(w, cid, share_or_rng, why) -> int:
             gear.pop(item)
             pcs.pop(item, None)
     if lost:
-        w.apply("gear_night", node, cid=cid, field="pieces", value=pcs)
-        w.apply("gear_night", node, cid=cid, field="gear", value=gear)
-        note = dict(w.s["containers"][cid]["set"].get("lost") or {})
-        note[why] = int(note.get(why, 0)) + lost
-        w.apply("gear_night", node, cid=cid, field="lost", value=note)
+        SE.pieces_now(w, node, cid, pcs)
+        SE.gear_left(w, node, cid, gear)
+        SE.lost(w, node, cid, {why: lost})
     return lost
 
 
@@ -352,12 +351,10 @@ def rot_night(w) -> dict:
                     gear.pop(item, None)
                     pcs.pop(item, None)
             place = c["node"]
-            w.apply("gear_night", place, cid=cid, field="pieces", value=pcs)
+            SE.pieces_now(w, place, cid, pcs)
             if gone_any:
-                w.apply("gear_night", place, cid=cid, field="gear", value=gear)
-                note = dict(w.s["containers"][cid]["set"].get("lost") or {})
-                note["rotted"] = int(note.get("rotted", 0)) + sum(out[cid].values())
-                w.apply("gear_night", place, cid=cid, field="lost", value=note)
+                SE.gear_left(w, place, cid, gear)
+                SE.lost(w, place, cid, {"rotted": sum(out[cid].values())})
             continue
         held = [i for i in sorted(c.get("goods") or {}) if pieced(i) and count(c, i) > 0]
         if not held:

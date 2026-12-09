@@ -7,6 +7,7 @@ Each handler: (here, mind, a) -> result line. Refusals name what is short and co
 from __future__ import annotations
 from cybertron2.engine.owners import dead as DE
 from cybertron2.engine.owners import herds as HO
+from cybertron2.engine.owners import sets as SE
 
 import math
 from cybertron2.engine import renewal as RN, yields as YD
@@ -2126,9 +2127,9 @@ def _take(here, mind, a, party):
     c = here.thing(src) or {"kind": "stock"}
     if c["kind"] == "set":                                                     # emptied: its catch gone; another's emptying it shows
         if not any(x > 1e-9 for x in c["goods"].values()):                     # to those who know the line (brief 4c §4.2)
-            here.apply("set_thing", cid=src, field="catch", value=[])
+            here.do(SE.catch_gone, src)
         if c.get("by") not in (here.name, None) and not here.owns_set(c):
-            here.apply("set_thing", cid=src, field="robbed", value={"day": here.day, "by": here.name})
+            here.do(SE.robbed, src, here.day, here.name)
     if c["kind"] == "set" and c.get("by") not in (here.name, None) and not here.owns_set(c):   # another's robbed: seen
         whose = (f"the weir {', '.join(c.get('crew') or [c['by']])} work" if TH.is_weir(c) else f"the "
                  f"{'traps' if (c.get('set') or {}).get('method') == 'trap in water' else 'snares'} {c['by']} set")

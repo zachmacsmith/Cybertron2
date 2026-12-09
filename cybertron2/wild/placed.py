@@ -17,6 +17,7 @@ from cybertron2.engine import acting as AC, gear as GE, knowledge as KN
 from cybertron2.engine.here import Refused, show
 from cybertron2.wild.rows import NOUN
 from cybertron2.engine import tags as TG
+from cybertron2.engine.owners import sets as SE
 
 METHODS = ("trap in water", "snare", "gill net", "set line")
 WATER = ("trap in water", "gill net", "set line")
@@ -195,14 +196,13 @@ def tend_one(here, mind, cid, up=False, to=None, theft=False) -> str:
     tended(here, c)
     for it, q in sorted(goods.items()):
         here.apply("transfer", src=cid, dst=here.hands, item=it, qty=q)
-    here.apply("set_thing", cid=cid, field="catch", value=[])
-    here.apply("set_thing", cid=cid, field="caught", value=0)
+    here.do(SE.emptied, cid)
     got = (f"{catch}, " if catch else "") + (f"about {show(kg)} kg of {'fish' if tech in WATER else 'meat'} (food worth "
                                               f"{AC.meals(food)})" if kg > 0 else
                                               ", ".join(f"{show(q)} {i}" for i, q in sorted(goods.items())) or "")
     if theft:
         owner = c.get("by") or "another"
-        here.apply("set_thing", cid=cid, field="robbed", value={"day": here.day, "by": here.name})
+        here.do(SE.robbed, cid, here.day, here.name)
         for it, q in sorted(goods.items()):
             here.today()["thefts"].append({"by": here.name, "thing": cid, "item": it, "qty": round(q, 2)})
         here.event("take", f"{here.name} emptied the {noun(tech)} {owner} set at {name}", actor=here.name, salience=0.55,
@@ -212,7 +212,7 @@ def tend_one(here, mind, cid, up=False, to=None, theft=False) -> str:
         return (f"You emptied {owner}'s {noun(tech)} in {name}" + (f" ({tag})" if tag else "") + ", which are not yours to take from: "
                 + (got or "nothing was in them") + ". Whether anyone saw, you will learn.")
     if "gear" not in sp:                                                       # an older world's set: its catch, and it stands as it was
-        here.apply("set_thing", cid=cid, field="set", value=dict(sp, tended=here.day))
+        here.do(SE.tended, cid, here.day)
         here.remember_thing(cid, "put")
         return (f"You tended your {noun(tech)} in {name}" + (f" ({tag})" if tag else "") + ": " + (got or "nothing in them")
                 + ". You set them again.")
@@ -244,29 +244,24 @@ def tend_one(here, mind, cid, up=False, to=None, theft=False) -> str:
         out += " The water is frozen at the edges: nothing has come to them."
     item = GE.SET_GEAR.get(tech)
     if not gear:
-        here.apply("set_thing", cid=cid, field="set", value=dict(sp, state="spent", sprung=here.day, lost={}, tended=here.day))
+        here.do(SE.spent, cid, here.day, lost={}, tended=here.day)
         return out + f" Nothing of {tag or 'them'} is left standing."
     broken = sum(1 for p in GE.laid_pieces(c, item) if not GE.sound(p)) if GE.pieced(item) else 0
     if up:
         k = here.apply("unlay", src=cid, dst=here.hands, item=item, qty=gear.get(item, 0))
-        here.apply("set_thing", cid=cid, field="set", value=dict(here.thing(cid)["set"], state="up", sprung=here.day, lost={},
-                                                                tended=here.day))
+        here.do(SE.taken_up, cid, here.day)
         return out + f" You took them up: {_n_words(tech, k)} in hand" + (f" ({broken} worn past use, wanting mending)" if broken else "") + "."
     if broken:
         here.apply("unlay", src=cid, dst=here.hands, item=item, qty=broken, broken=True)
         out += f" {broken} {'is' if broken == 1 else 'are'} worn past use and want{'s' if broken == 1 else ''} mending: you took " \
                f"{'it' if broken == 1 else 'them'} home."
-    sp2 = here.thing(cid)["set"]
     left = GE.fishing(here.thing(cid))
     if to:
-        here.apply("set_thing", cid=cid, field="parcel", value=to)
+        here.do(SE.moved, cid, to)
         out += f" You moved them to {here.parcels()[to]['name']} and set them again."
     elif left:
         out += " You set them again." if left > 1 or tech != "gill net" else " You set it again."
-    here.apply("set_thing", cid=cid, field="set", value=dict(sp2, tended=here.day, lost={}, full=None,
-                                                            state="fishing" if left else "spent",
-                                                            **({"sprung": here.day} if not left else {})))
-    here.apply("set_thing", cid=cid, field="robbed_by", value=None)
+    here.do(SE.set_again, cid, here.day, bool(left))
     here.remember_thing(cid, "put")
     return out
 
@@ -340,8 +335,7 @@ def tend_weir(here, mind, cid) -> str:
     tended(here, c)
     for it, q in sorted(goods.items()):
         here.apply("transfer", src=cid, dst=here.hands, item=it, qty=q)
-    here.apply("set_thing", cid=cid, field="catch", value=[])
-    here.apply("set_thing", cid=cid, field="caught", value=0)
+    here.do(SE.emptied, cid)
     here.remember_thing(cid, "took")
     if not goods:
         return f"You emptied the weir's traps at {name}" + (f" ({tag})" if tag else "") + ": nothing was in them."

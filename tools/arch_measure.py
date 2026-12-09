@@ -38,9 +38,10 @@ OWNERS = {
 }
 
 # Fields of a thing (a container of another kind than hands or a stock) that are another record's, written by the generic setters
-# (set_thing, gear_night) only from that record's owner: the dead's (remains, carcasses).
+# (set_thing, gear_night) only from that record's owner: the dead's (remains, carcasses), the set things' (snares, traps, nets).
 FACETS = {f: "engine/owners/dead.py" for f in ("cairn", "cairn_day", "cairn_by", "buried", "grave", "depth", "eaten", "burnt",
-                                                "dug", "cached", "birds")}
+                                                "dug", "cached", "birds")} | \
+         {f: "engine/owners/sets.py" for f in ("set", "catch", "caught", "robbed", "robbed_by", "parcel", "gear", "pieces", "lost")}
 
 # The world's state keys that are records.
 KINDS = ("acts", "agreements", "books", "buildings", "claims", "containers", "events", "herds", "institutions", "know", "life",
