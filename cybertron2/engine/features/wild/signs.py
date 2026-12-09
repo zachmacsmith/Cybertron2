@@ -176,7 +176,7 @@ def eaten(here, add) -> None:
                     _emit(here, rows_b, x, [f"building:{bid}"], b["parcel"], add, "wildeat",
                                dict(place=b["name"], what=vm.get("what") or "food"), age)
                 elif b.get("stock") and WVE._store_food(here._w, here.node) > 0 and any(
-                        it in WL.DRY_STORES and q > 0 for it, q in (here._w.s["containers"].get(b["stock"], {}).get("goods") or {}).items()):
+                        it in WVE.DRY_STORES and q > 0 for it, q in (here._w.s["containers"].get(b["stock"], {}).get("goods") or {}).items()):
                     x = event_context(here, b["name"], rec["day"])
                     _emit(here, rows, x, [f"building:{bid}"], b["parcel"], add, "wildeat", dict(place=b["name"]), age)
 
