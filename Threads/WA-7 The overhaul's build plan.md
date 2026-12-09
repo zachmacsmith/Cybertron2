@@ -30,6 +30,7 @@ started
 - under it: [[OA-11 Start wave 1 of the overhaul's order|Start wave 1 of the overhaul's order (OA-11)]] (closed)
 - under it: [[OA-12 Consolidate the architecture into one current text and one build plan|Consolidate the architecture into one current text and one build plan (OA-12)]] (closed)
 - under it: [[OA-13 Undo the comparison's carries that are outdated|Undo the comparison's carries that are outdated (OA-13)]] (closed)
+- under it: [[OA-15 Revise the overhaul's first knot|Revise the overhaul's first knot (OA-15)]] (open)
 - under it: [[QA-35 Whether the architecture overhaul Zach opened on 24 Nov|Whether the architecture overhaul Zach opened on 24 Nov (QA-35)]] (closed)
 - under it: [[QA-45 Whether confinement to Here and Mind is enforced by a check rather…|Whether confinement to Here and Mind is enforced by a check rather… (QA-45)]] (open)
 - under it: [[QA-46 Whether some signs may reach another place by a physical channel|Whether some signs may reach another place by a physical channel (QA-46)]] (closed)
@@ -61,4 +62,5 @@ started
 - [[OA-11 Start wave 1 of the overhaul's order|Start wave 1 of the overhaul's order (OA-11)]]
 - [[OA-12 Consolidate the architecture into one current text and one build plan|Consolidate the architecture into one current text and one build plan (OA-12)]]
 - [[OA-13 Undo the comparison's carries that are outdated|Undo the comparison's carries that are outdated (OA-13)]]
+- [[OA-15 Revise the overhaul's first knot|Revise the overhaul's first knot (OA-15)]]
 - *and 2 index or audit notes*
