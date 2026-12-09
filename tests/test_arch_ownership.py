@@ -1,0 +1,77 @@
+"""The overhaul's ownership ratchets (Zach, 9 Dec, point 1; DA-20), counted on the syntax tree by tools/arch_measure.py. Each
+number may only fall: when a change lowers one, lower it here in the same commit. Writes to a record from outside its owner are
+banned once the record has an owner with its operations (a ceiling of 0); reads from outside are counted and may only fall.
+"""
+from __future__ import annotations
+
+import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "tools"))
+import arch_measure as M
+
+WRITES = {  # per record kind: places that change it from outside its owner
+    "acts": 1,
+    "agreements": 10,
+    "books": 1,
+    "buildings": 83,
+    "claims": 20,
+    "containers": 175,
+    "events": 1,
+    "herds": 42,
+    "institutions": 8,
+    "know": 23,
+    "life": 1,
+    "mind": 4,
+    "nodes": 2,
+    "offers": 9,
+    "parcels": 105,
+    "people": 86,
+    "roads": 4,
+    "unknown": 5,
+    "waters": 0,
+    "wild": 1,
+}
+READS = {  # per record kind: places that reach it from outside its owner
+    "acts": 1,
+    "agreements": 7,
+    "books": 12,
+    "buildings": 352,
+    "claims": 6,
+    "containers": 196,
+    "events": 9,
+    "herds": 85,
+    "institutions": 44,
+    "know": 18,
+    "life": 0,
+    "mind": 4,
+    "nodes": 78,
+    "offers": 9,
+    "parcels": 382,
+    "people": 221,
+    "roads": 49,
+    "unknown": 0,
+    "waters": 8,
+    "wild": 8,
+}
+OTHER = {"largest import cycle": 44, "imports inside functions": 1135, "wild imports into the engine": 146, "engine modules wild imports": 27, "wild slot kinds": 44}
+
+
+def test_writes_outside_each_owner_only_fall():
+    got = {k: v["write"] for k, v in M.outside().items()}
+    over = {k: (n, WRITES.get(k, 0)) for k, n in got.items() if n > WRITES.get(k, 0)}
+    assert not over, f"writes to a record from outside its owner rose (now, ceiling): {over}; go through the owner's operations"
+
+
+def test_reads_outside_each_owner_only_fall():
+    got = {k: v["read"] for k, v in M.outside().items()}
+    over = {k: (n, READS.get(k, 0)) for k, n in got.items() if n > READS.get(k, 0)}
+    assert not over, f"reads of a record from outside its owner rose (now, ceiling): {over}"
+
+
+def test_the_structure_measures_only_fall():
+    s, m = M.package_imports("wild")
+    got = {"largest import cycle": M.largest_cycle(), "imports inside functions": M.imports_inside_functions(),
+           "wild imports into the engine": s, "engine modules wild imports": m, "wild slot kinds": M.slot_kinds()}
+    over = {k: (n, OTHER[k]) for k, n in got.items() if n > OTHER[k]}
+    assert not over, f"rose (now, ceiling): {over}"

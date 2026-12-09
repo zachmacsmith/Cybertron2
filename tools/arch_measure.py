@@ -1,0 +1,361 @@
+#!/usr/bin/env python3
+"""The overhaul's measures of encapsulation, counted on the syntax tree (Zach, 9 Dec, point 1; DA-20). tests/test_arch_ownership.py
+holds their ceilings, which may only fall.
+
+- writes outside the owner, per record kind: a state record (a key of the world's state: herds, people, containers, ...) changed
+  from a module that is not its owner, in any spelling: a store or delete through `w.s["herds"]`, `w.s.get("herds")`, an alias of
+  `w.s`, a view's live records (`here.herds()`, `w.goods(cid)`) or a local name bound from any of these; a mutating method on them
+  (`pop`, `update`, `append`, ...); or a primitive (`w.apply("set", ref=("herd", ...))`, `w.apply("new_herd", ...)`), mapped to the
+  kind it changes. The primitives themselves (functions registered in world.PRIMITIVES, named `p_*`) are the store, not counted.
+- reads outside the owner, per record kind: each other place that reaches a record of that kind.
+- the largest import cycle: the largest strongly connected set of cybertron2 modules, counting imports inside functions.
+- imports inside functions: import statements of cybertron2 modules placed inside a function or method.
+- a package's imports into the engine: import statements in the package's folder that name a cybertron2.engine module, and how
+  many engine modules they name.
+- slot kinds per package: the slots its manifest fills.
+
+Run from the repository root:  python3 tools/arch_measure.py   (prints every measure)
+"""
+from __future__ import annotations
+
+import ast
+import collections
+import pathlib
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+PKG = ROOT / "cybertron2"
+
+# Each record kind's owner: the modules (relative to cybertron2/) allowed to write it. A kind with no owner yet has none: every
+# access to it is outside.
+OWNERS = {
+    "herds": ("engine/herds.py",),
+    "wild": ("wild/",),
+    "mind": ("engine/minds.py",),
+}
+
+# The world's state keys that are records.
+KINDS = ("acts", "agreements", "books", "buildings", "claims", "containers", "events", "herds", "institutions", "know", "life",
+         "mind", "nodes", "offers", "parcels", "people", "roads", "waters", "wild")
+
+# A view's live records, by the method that returns them.
+VIEWS = {"herds": "herds", "parcels": "parcels", "buildings": "buildings", "offers": "offers", "goods": "containers",
+         "agreements": "agreements"}
+
+# What each primitive changes (world.PRIMITIVES); "set" by its ref's kind.
+PRIMS = {
+    "transfer": "containers", "create": "containers", "destroy": "containers", "wear": "containers", "new_thing": "containers",
+    "set_thing": "containers", "lay": "containers", "unlay": "containers", "gear_night": "containers", "rot": "containers",
+    "mend": "containers",
+    "draw": "parcels", "add_res": "parcels", "set_res": "parcels", "set_share": "parcels", "shares": "parcels", "plots": "parcels",
+    "raise": "parcels",
+    "new_herd": "herds", "split_herd": "herds",
+    "admit": "people", "leave": "people", "found": "people", "depart": "people", "arrive": "people", "harm": "people",
+    "die": "people", "born": "people", "partner": "people", "office": "people", "learn": "people", "transit": "people",
+    "claim": "claims", "end_claim": "claims", "offer": "offers", "close_offer": "offers", "agree": "agreements",
+    "leg": "agreements", "close_agreement": "agreements", "traces": "roads", "set_wild": "wild", "book": "books",
+}
+SET_KINDS = {"building": "buildings", "parcel": "parcels", "herd": "herds", "person": "people", "offer": "offers"}
+MUTATORS = {"pop", "update", "setdefault", "append", "extend", "insert", "remove", "clear", "popitem", "add", "discard", "sort",
+            "reverse"}
+
+
+def _files():
+    for p in sorted(PKG.rglob("*.py")):
+        yield p, p.relative_to(PKG).as_posix()
+
+
+def _owner(kind, rel) -> bool:
+    return any(rel == o or (o.endswith("/") and rel.startswith(o)) for o in OWNERS.get(kind, ()))
+
+
+def _const(n):
+    return n.value if isinstance(n, ast.Constant) and isinstance(n.value, str) else None
+
+
+def _is_state(n, s_names) -> bool:
+    """`x.s` (the world's state), or a local name bound to it."""
+    return (isinstance(n, ast.Attribute) and n.attr == "s") or (isinstance(n, ast.Name) and n.id in s_names)
+
+
+def _access(n, s_names):
+    """The record kind this expression reaches directly, else None."""
+    if isinstance(n, ast.Subscript) and _is_state(n.value, s_names) and _const(n.slice) in KINDS:
+        return _const(n.slice)
+    if (isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr in ("get", "setdefault")
+            and _is_state(n.func.value, s_names) and n.args and _const(n.args[0]) in KINDS):
+        return _const(n.args[0])
+    if (isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr in VIEWS
+            and not (isinstance(n.func.value, ast.Name) and n.func.value.id.isupper())):
+        return VIEWS[n.func.attr]
+    return None
+
+
+def _chain_kind(n, s_names, alias):
+    """The kind a chain is rooted at: an access somewhere along it, or an aliased name at its root."""
+    m = n
+    while True:
+        k = _access(m, s_names)
+        if k:
+            return k
+        if isinstance(m, (ast.Subscript, ast.Attribute)):
+            m = m.value
+        elif isinstance(m, ast.Call) and isinstance(m.func, ast.Attribute):
+            m = m.func.value
+        elif isinstance(m, ast.Name):
+            return alias.get(m.id)
+        else:
+            return None
+
+
+def _value_kind(v, s_names, alias):
+    """The kind of the records a value holds by reference (so a write through a name bound to it writes them): the chain itself,
+    either branch of a conditional, the element of a comprehension, or the first argument of next, list, sorted, reversed, iter."""
+    if isinstance(v, ast.IfExp):
+        return _value_kind(v.body, s_names, alias) or _value_kind(v.orelse, s_names, alias)
+    if isinstance(v, ast.BoolOp):
+        return next((k for x in v.values if (k := _value_kind(x, s_names, alias))), None)
+    if isinstance(v, (ast.ListComp, ast.GeneratorExp, ast.SetComp)):
+        return _value_kind(v.elt, s_names, alias)
+    if isinstance(v, ast.DictComp):
+        return _value_kind(v.value, s_names, alias)
+    if isinstance(v, ast.Call) and isinstance(v.func, ast.Name):
+        if v.func.id in ("next", "list", "sorted", "reversed", "iter", "tuple") and v.args:
+            return _value_kind(v.args[0], s_names, alias)
+        return None
+    if isinstance(v, ast.Call) and isinstance(v.func, ast.Attribute) and v.func.attr == "copy":
+        return None
+    if isinstance(v, (ast.Subscript, ast.Attribute, ast.Name, ast.Call)):
+        return _chain_kind(v, s_names, alias)
+    return None
+
+
+def _targets(t):
+    if isinstance(t, ast.Name):
+        yield t.id
+    elif isinstance(t, (ast.Tuple, ast.List)):
+        for e in t.elts:
+            yield from _targets(e)
+    elif isinstance(t, ast.Starred):
+        yield from _targets(t.value)
+
+
+def _scopes(tree):
+    """Each function (and the module body) with the nodes that belong to it, nested functions excluded."""
+    out = [(tree, None)]
+    for n in ast.walk(tree):
+        if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda)):
+            out.append((n, n))
+    for scope, fn in out:
+        nodes = []
+        stack = list(ast.iter_child_nodes(scope))
+        while stack:
+            x = stack.pop()
+            if isinstance(x, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda, ast.ClassDef)) and x is not scope:
+                if isinstance(x, ast.ClassDef):
+                    stack.extend(y for y in ast.iter_child_nodes(x) if not isinstance(y, (ast.FunctionDef, ast.AsyncFunctionDef)))
+                continue
+            nodes.append(x)
+            stack.extend(ast.iter_child_nodes(x))
+        yield fn, nodes
+
+
+def _primitive_fns(tree):
+    return {n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef) and n.name.startswith("p_")}
+
+
+def access_sites(only=None):
+    """Every (kind, rel path, line, "read" | "write") outside the kind's owner."""
+    sites = []
+    for p, rel in _files():
+        if only and rel not in only:
+            continue
+        tree = ast.parse(p.read_text())
+        prims = _primitive_fns(tree)
+        skip = set()
+        for f in prims:
+            skip |= {id(x) for x in ast.walk(f)}
+        for fn, nodes in _scopes(tree):
+            if fn is not None and id(fn) in skip:
+                continue
+            s_names = {t for n in nodes if isinstance(n, ast.Assign) and _is_state(n.value, ()) for tt in n.targets for t in _targets(tt)}
+            alias = {}
+            for _ in range(2):                                           # names bound from records, and names bound from those
+                for n in nodes:
+                    pairs = []
+                    if isinstance(n, ast.Assign):
+                        pairs = [(t, n.value) for t in n.targets]
+                    elif isinstance(n, (ast.AnnAssign, ast.NamedExpr)) and n.value is not None:
+                        pairs = [(n.target, n.value)]
+                    elif isinstance(n, (ast.For, ast.comprehension)):
+                        pairs = [(n.target, n.iter)]
+                    for t, v in pairs:
+                        k = _value_kind(v, s_names, alias)
+                        if k:
+                            for name in _targets(t):
+                                alias.setdefault(name, k)
+            writes, reads = set(), set()
+            for n in nodes:
+                tgts = []
+                if isinstance(n, (ast.Assign, ast.Delete)):
+                    tgts = n.targets
+                elif isinstance(n, (ast.AugAssign, ast.AnnAssign)):
+                    tgts = [n.target]
+                for t in tgts:
+                    for tt in ([t] if not isinstance(t, (ast.Tuple, ast.List)) else t.elts):
+                        if isinstance(tt, (ast.Subscript, ast.Attribute)):
+                            k = _chain_kind(tt.value, s_names, alias)
+                            if k:
+                                writes.add((k, tt.lineno))
+                if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute):
+                    if n.func.attr in MUTATORS:
+                        if n.func.attr == "setdefault" and _is_state(n.func.value, s_names) and n.args and _const(n.args[0]) in KINDS:
+                            writes.add((_const(n.args[0]), n.lineno))
+                        else:
+                            k = _chain_kind(n.func.value, s_names, alias)
+                            if k:
+                                writes.add((k, n.lineno))
+                    elif n.func.attr == "apply" and n.args and _const(n.args[0]):
+                        prim = _const(n.args[0])
+                        k = PRIMS.get(prim)
+                        if prim == "set":
+                            ref = next((kw.value for kw in n.keywords if kw.arg == "ref"), None)
+                            k = SET_KINDS.get(_const(ref.elts[0])) if isinstance(ref, ast.Tuple) and ref.elts else "unknown"
+                        if k:
+                            writes.add((k, n.lineno))
+                k = _access(n, s_names)
+                if k:
+                    reads.add((k, n.lineno))
+            for k, line in writes:
+                if not _owner(k, rel):
+                    sites.append((k, rel, line, "write"))
+            for k, line in reads - writes:
+                if not _owner(k, rel):
+                    sites.append((k, rel, line, "read"))
+    return sorted(set(sites))
+
+
+def outside(kind_filter=None) -> dict:
+    """{kind: {"write": n, "read": n}} outside each kind's owner."""
+    out = collections.defaultdict(lambda: {"write": 0, "read": 0})
+    for k, _, _, how in access_sites():
+        if kind_filter is None or k == kind_filter:
+            out[k][how] += 1
+    return dict(out)
+
+
+def _module(rel):
+    return "cybertron2." + rel[:-3].replace("/", ".").removesuffix(".__init__")
+
+
+def _imports(tree, mod):
+    """(module named, inside a function) for each cybertron2 import in a tree."""
+    fn_nodes = set()
+    for f in ast.walk(tree):
+        if isinstance(f, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            fn_nodes |= {id(x) for x in ast.walk(f) if x is not f}
+    pkg = mod.rsplit(".", 1)[0]
+    for n in ast.walk(tree):
+        names = []
+        if isinstance(n, ast.Import):
+            names = [a.name for a in n.names]
+        elif isinstance(n, ast.ImportFrom):
+            base = n.module or ""
+            if n.level:
+                base = ".".join(pkg.split(".")[: len(pkg.split(".")) - n.level + 1]) + ("." + base if base else "")
+            names = [base] + [f"{base}.{a.name}" for a in n.names]
+        for x in names:
+            if x.startswith("cybertron2"):
+                yield n, x, id(n) in fn_nodes
+
+
+def import_graph():
+    mods = {_module(rel): p for p, rel in _files()}
+    g = collections.defaultdict(set)
+    inside = 0
+    for m, p in mods.items():
+        seen = set()
+        for n, x, inner in _imports(ast.parse(p.read_text()), m):
+            if x in mods and x != m:
+                g[m].add(x)
+            if inner and id(n) not in seen:
+                seen.add(id(n))
+                inside += 1
+    return mods, g, inside
+
+
+def largest_cycle() -> int:
+    mods, g, _ = import_graph()
+    index, low, on, stack, best, i = {}, {}, set(), [], [0], [0]
+
+    def strong(v):
+        index[v] = low[v] = i[0]
+        i[0] += 1
+        stack.append(v)
+        on.add(v)
+        for w in g[v]:
+            if w not in index:
+                strong(w)
+                low[v] = min(low[v], low[w])
+            elif w in on:
+                low[v] = min(low[v], index[w])
+        if low[v] == index[v]:
+            n = 0
+            while True:
+                x = stack.pop()
+                on.discard(x)
+                n += 1
+                if x == v:
+                    break
+            best[0] = max(best[0], n)
+
+    sys.setrecursionlimit(10000)
+    for v in sorted(mods):
+        if v not in index:
+            strong(v)
+    return best[0]
+
+
+def imports_inside_functions() -> int:
+    return import_graph()[2]
+
+
+def package_imports(folder="wild") -> tuple:
+    """(import statements, engine modules named) from a package's folder into cybertron2.engine."""
+    stmts, named = 0, set()
+    for p, rel in _files():
+        if not rel.startswith(folder + "/"):
+            continue
+        for n, x, _ in _imports(ast.parse(p.read_text()), _module(rel)):
+            if x.startswith("cybertron2.engine.") and x.count(".") == 2:
+                named.add(x)
+        stmts += sum(1 for n in ast.walk(ast.parse(p.read_text())) if isinstance(n, (ast.Import, ast.ImportFrom))
+                     and any(x.startswith("cybertron2.engine") for x in ([a.name for a in n.names] if isinstance(n, ast.Import)
+                                                                        else [n.module or ""])))
+    return stmts, len(named)
+
+
+def slot_kinds(module="cybertron2.wild.package") -> int:
+    sys.path.insert(0, str(ROOT))
+    import dataclasses
+    import importlib
+    pk = importlib.import_module(module).PACKAGE
+    return sum(1 for f in dataclasses.fields(pk) if f.name != "name" and getattr(pk, f.name))
+
+
+def main():
+    o = outside()
+    print("| record | writes outside its owner | reads outside its owner | owner |")
+    print("|---|---|---|---|")
+    for k in sorted(o, key=lambda k: -(o[k]["write"] + o[k]["read"])):
+        print(f"| {k} | {o[k]['write']} | {o[k]['read']} | {', '.join(OWNERS.get(k, ())) or 'none yet'} |")
+    print()
+    s, m = package_imports()
+    print(f"largest import cycle: {largest_cycle()} modules")
+    print(f"imports inside functions: {imports_inside_functions()}")
+    print(f"wild's imports into the engine: {s} statements, {m} modules")
+    print(f"wild's slot kinds: {slot_kinds()}")
+
+
+if __name__ == "__main__":
+    main()
