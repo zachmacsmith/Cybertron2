@@ -50,11 +50,14 @@ def _fit_free(w, specs) -> None:
 
 
 def seed(w, spec) -> None:
-    """A world file's buildings, the free floor that fits, and shelter in levels."""
+    """A world file's buildings (their entries checked, DA-24 rule C), the free floor that fits, shelter in levels; every record
+    checked."""
     s = w.s
+    BL.check_spec(spec)
     for bid, b in (spec.get("buildings") or {}).items():
         made(w, bid, b)
     _fit_free(w, spec.get("buildings") or {})
     if BL.levels_on(w):                                                  # shelter in levels (brief 4 §3): from the coarse condition
         for bid, b in s["buildings"].items():
             BL.levelled(s, bid, (spec.get("buildings") or {}).get(bid, {}).get("level", BL.LEVEL_OF_COND.get(int(b["condition"]), 5)))
+    BL.check(s)
