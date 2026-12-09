@@ -26,7 +26,7 @@ The rules shared by every livelihood (`_common`): the catch and hand food moved 
 perishable first: night.eat_order), firewood kept for the hearth and the smoke, the children set to gather firewood, wild food
 worth the work with what is left. A livelihood adds its own acts: a package registers its policies through the `bot_policies` slot (the wild
 package's `runs`, in wild/bot.py: the river's runs, traps in the water, nets, the weir and its gap, smoking, drying at the hearth,
-salting, boiling salt, mending the weir), and what a person does with units left through `bot_spare` (the wild package's: wild food
+salting, boiling salt, mending the weir), and what a person does with units left through `day.bot_spare` (the wild package's: wild food
 worth the work).
 
 Adding a livelihood (farming, herding, hunting with trips to wild nodes, gathering, foraging): write a function
@@ -269,8 +269,8 @@ def _gather_wood(day, p, units) -> None:
 
 
 def _common_b(day, p) -> None:
-    """Units left: what the installed packages do with them (`bot_spare`: the wild package's wild food near home, or the woods);
+    """Units left: what the installed packages do with them (`day.bot_spare`: the wild package's wild food near home, or the woods);
     else rest, which costs no food."""
     from cybertron2.engine import packages as PKG
-    for f in PKG.calls("bot_spare"):
+    for f in PKG.hook("day.bot_spare"):
         f(day, p)

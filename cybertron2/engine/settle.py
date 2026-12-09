@@ -200,8 +200,8 @@ def _teach_day(w, t, label, out) -> None:
 
 
 def _taught(w, t) -> None:
-    """What a package passes on with a lesson (`taught`): the kinds the teacher knows by a method (D2-204 §5)."""
-    for f in PKG.calls("taught"):
+    """What a package passes on with a lesson (`day.taught`): the kinds the teacher knows by a method (D2-204 §5)."""
+    for f in PKG.hook("day.taught"):
         f(w, t["by"], t["to"], t["tech"])
 
 

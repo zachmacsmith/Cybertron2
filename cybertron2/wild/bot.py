@@ -1,4 +1,4 @@
-"""The wild package's livelihood bots (W-69; D2-256; the `bot_policies` and `bot_spare` slots): the `runs` policy, fishing the
+"""The wild package's livelihood bots (W-69; D2-256; the `bot_policies` and `day.bot_spare` slots): the `runs` policy, fishing the
 river's runs, and what any bot does with units left, wild food near home worth the work (or, with the knob `fallback: hunt`, the
 woods). The bots' framework (the policies' registry, the day's view, the plan, the rules every livelihood shares) is
 engine/bots_livelihood.py."""
@@ -20,7 +20,7 @@ WATER_WORKS_UNITS = WATER_WORKS["weir"]["units"]                     # a gap shu
 
 
 def spare(day, p) -> None:
-    """Units left (`bot_spare`): with the knob `fallback: hunt`, hunting the woods near home first (a reading of what the land's game
+    """Units left (`day.bot_spare`): with the knob `fallback: hunt`, hunting the woods near home first (a reading of what the land's game
     gives, not the runs livelihood); then wild food near home where a gather is worth its work (`_forage_plan`)."""
     if day.s.get("fallback") == "hunt" and day.knows("hunt the wild"):
         ps = day.parcels(TECHNIQUES["hunt the wild"]["at"]["covers"])

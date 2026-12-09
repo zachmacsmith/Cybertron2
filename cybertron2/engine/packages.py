@@ -12,9 +12,9 @@ The slots, each built when a feature first needed it (target.md §15 item 6), an
 | `place_signs` | (here, add) sources: what a place shows someone there | signs._aftermath |
 | `parcel_signs` | (here, pid, parcel, about, add) sources, for each parcel here | signs._aftermath |
 | `night` | (name, ref, after): a part of the night, run after the named core part | night.parts |
-| `dawn` | refs (w): run at dawn, after the arrivals, before the spec's signs | day.dawn |
 | `here` | (namespace, ref): a class (here, world) giving the package's reads at a place: `here.<namespace>` | here.Here |
 | `work` | {point: ref or refs}: a package's parts of a technique's work, each point's arguments declared (`HOOKS`) | verbs._technique, verbs (take), knowledge.ready |
+| `day` | {point: ref or refs}: a package's parts of the day: at dawn, the plans, an act's cost, after the acts, a lesson, a bot's units left |
 | `yields` | (kind, ref): a technique's yield kind and its handler (work.Work) | verbs._technique |
 | `parcel_context` | refs (here, parcel id, parcel, context): fields a package sets on a parcel's sign context | signs |
 | `facts` | refs (here, add): signs a package adds after the place's own facts | signs.facts |
@@ -25,7 +25,6 @@ The slots, each built when a feature first needed it (target.md §15 item 6), an
 | `when` | (key, ref (here, value) -> bool): a condition a sign row's `when` may name | perceive |
 | `spate` | refs (w, parcel id) -> bool: water in spate or flood on a parcel tonight | process._ground_night |
 | `rats` | refs (w, node) -> rats a km2 about a place | stores.rats_at |
-| `taught` | refs (w, teacher, learner, tech): what a package passes on with a lesson | settle |
 | `kill_readings` | refs (killer) -> (reading, expert's reading) or None: how a beast killed by it is read | signs (carcass) |
 | `faces` | (verb, ref (argument maker) -> [faces]): faces a package adds to a core act | verbs.VERB |
 | `tends` | refs (here, mind, act) -> words: what a package's tend act does (set gear) | verbs._tend |
@@ -37,10 +36,6 @@ The slots, each built when a feature first needed it (target.md §15 item 6), an
 | `seed` | (name, ref (w, spec), after): a step of a world's making, after the named core step | world.seed_steps |
 | `stocked` | refs (spec, stock key) -> bool: whether a parcel's stock is stocked at a world's making | world.seed_places |
 | `bot_policies` | modules registering livelihood policies (bots_livelihood.policy) when read | bots_livelihood |
-| `bot_spare` | refs (day, plan): what a livelihood bot does with units left | bots_livelihood._common_b |
-| `plans` | refs (w, plans): the day's plans read before the acts | day.acts |
-| `act_cost` | refs (here, act, cost, units left) -> cost: a package's own cost of an act | day.acts |
-| `after_acts` | refs (w) -> {person: [lines]}: settled after the day's acts | day.acts |
 """
 from __future__ import annotations
 
@@ -60,9 +55,9 @@ class Package:
     place_signs: tuple = ()
     parcel_signs: tuple = ()
     night: tuple = ()
-    dawn: tuple = ()
     here: tuple = ()
     yields: tuple = ()
+    day: dict = field(default_factory=dict)
     work: dict = field(default_factory=dict)
     parcel_context: tuple = ()
     facts: tuple = ()
@@ -73,7 +68,6 @@ class Package:
     when: tuple = ()
     spate: tuple = ()
     rats: tuple = ()
-    taught: tuple = ()
     kill_readings: tuple = ()
     faces: tuple = ()
     tends: tuple = ()
@@ -85,10 +79,6 @@ class Package:
     seed: tuple = ()
     stocked: tuple = ()
     bot_policies: tuple = ()
-    bot_spare: tuple = ()
-    plans: tuple = ()
-    act_cost: tuple = ()
-    after_acts: tuple = ()
 
 
 # The keyed records (QA-67): a slot whose entries are (key, {part: ref}), each part declared once here with the positional
@@ -114,6 +104,12 @@ HOOKS = {
              "extra": 1,       # (work): more that a technique's work gave, after its yield
              "notices": 4,     # (here, mind, tech, parcel id) -> words: what working a parcel showed of it
              "ready": 6},      # (here, tech, technique row, parcel id, parcel, draws) -> words, '' (ready) or None
+    "day": {"dawn": 1,           # (w): at dawn, after the arrivals, before the spec's signs
+            "plans": 2,          # (w, plans): the day's plans read before the acts
+            "act_cost": 4,       # (here, act, cost, units left) -> cost: a package's own cost of an act
+            "after_acts": 1,     # (w) -> {person: [lines]}: settled after the day's acts
+            "taught": 4,         # (w, teacher, learner, tech): what a package passes on with a lesson
+            "bot_spare": 2},     # (day, plan): what a livelihood bot does with units left
 }
 
 _LOADED: tuple | None = None

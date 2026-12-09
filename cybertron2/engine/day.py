@@ -470,7 +470,7 @@ def dawn(w) -> None:
             continue
         if t and t["arrive"] <= w.d:
             arrive(w, name, t, dawn=True)
-    for f in PKG.calls("dawn"):                                             # (u8 §2.2), before the day's acts
+    for f in PKG.hook("day.dawn"):                                             # (u8 §2.2), before the day's acts
         f(w)
     for sg in w.spec.get("signs") or []:
         if int(sg["day"]) - 1 == w.d:
@@ -938,7 +938,7 @@ def work_step(r: Run, d: Day, day: int):
             scripted.setdefault(sc["who"], []).append(dict(sc["do"]))
     for n, acts in scripted.items():
         d.plans[n] = acts + d.plans[n]
-    for f in PKG.calls("plans"):                                         # the day's plans read before the acts (`plans`): who hunts
+    for f in PKG.hook("day.plans"):                                         # the day's plans read before the acts (`day.plans`): who hunts
         f(w, d.plans)                                                    # with whom, declared (brief 4b §3.1)
     order = list(d.names)
     w.rng("order", day).shuffle(order)
@@ -969,7 +969,7 @@ def work_step(r: Run, d: Day, day: int):
                 d.rep[n][refused_sig[n][sig]] = d.rep[n].get(refused_sig[n][sig], 1) + 1
                 continue
             c = V.cost(here, a)
-            for f in PKG.calls("act_cost"):                           # a package's own cost (`act_cost`): a follower turns back early
+            for f in PKG.hook("day.act_cost"):                           # a package's own cost (`day.act_cost`): a follower turns back early
                 c2 = f(here, a, c, d.budget[n] + over_ok[n] - d.used[n])
                 a = {**a, "_units": c2} if c2 != c else a
                 c = c2
@@ -1019,7 +1019,7 @@ def work_step(r: Run, d: Day, day: int):
         elif d.used[n] > d.budget[n]:
             d.results[n].append(f"You pushed on {d.used[n] - d.budget[n]} unit{'s' if d.used[n] - d.budget[n] != 1 else ''} past your strength: "
                               "it costs double food tonight, and you will be tired tomorrow.")
-    for f in PKG.calls("after_acts"):                                  # after the day's acts (`after_acts`): the parties' hunts (4b §3.1)
+    for f in PKG.hook("day.after_acts"):                                  # after the day's acts (`day.after_acts`): the parties' hunts (4b §3.1)
         for n, lines in f(w).items():
             d.results.setdefault(n, []).extend(lines)
     for n, lines in ST.settle_teaching(w, d.today).items():              # lessons, before the evening: talked over at it (D2-343)
