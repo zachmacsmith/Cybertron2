@@ -210,7 +210,8 @@ def _hunters(generated, n=30, knows=("hunt the wild", "hunting drive", "stalk"))
 
 def _party_hunt(w, names, act):
     """A hunting party (brief 4b §3.1): the first leads, the rest hunt with them; settled after the acts. Returns the lines."""
-    from cybertron2.engine import parties as HP, verbs as V
+    from cybertron2.wild import parties as HP
+    from cybertron2.engine import verbs as V
     from cybertron2.engine.here import Here, Mind
     plans = {names[0]: [dict(act)], **{n: [dict(act, **{"with": names[0]})] for n in names[1:]}}
     HP.resolve(w, plans)

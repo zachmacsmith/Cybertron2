@@ -986,18 +986,12 @@ def _technique(here, mind, a, party, verb):
         raise Refused(f"{a.get('what')!r} is not something you {verb} ({verb}: {', '.join(names)})")
     tech, a = _as_modified(tech, verb, a)
     t = TECHNIQUES[tech]
-    from cybertron2.engine import parties as HP
-    lead = HP.member_of(here) if a.get("_party") and (t.get("yield") or {}).get("kind") == "wild_take" else None
+    lead = next((x for f in PKG.calls("work_lead") if (x := f(here, t, a))), None)   # who leads it (`work_lead`): a party's hunt
     if not t.get("crew") and not (lead and lead != here.name):              # crew work: anyone may dig, led by one who knows how;
         _level(mind, tech)                                                  # a hunting party, led by its leader (brief 4b §3.1)
     a = {**a, "_mods": MOD.resolve(here, mind, verb, a, tech=tech)}           # ways of doing it (D2-93)
-    if a["_mods"].get("lead") and (t.get("yield") or {}).get("kind") == "wild_take":   # a beast led to carry the kill (brief 4b §3.2)
-        ox = here.pack_ox(a.get("lead"))
-        if ox is None:
-            raise Refused("to lead a pack ox on the hunt you need an ox here and a harness in your hands")
-        a["_mods"] = {**a["_mods"], "_ox": ox}
-    if t.get("crew") and (t.get("yield") or {}).get("kind") == "wild_take" and not lead:
-        raise Refused(f"{KN.label(tech)} needs others with you: hunt with someone (\"with\": who leads), or have others hunt with you")
+    for f in PKG.calls("work_check"):                                          # a package's checks once the ways are known (`work_check`)
+        a = f(here, tech, t, a, lead)
     kind, key, place_name = _site(here, mind, tech, a.get("at"), a)
     if kind in ("parcel", "thing"):                                           # what meets one at the site (the `work_meet` slot)
         pid = key if kind == "parcel" else (here.thing(key) or {}).get("parcel")

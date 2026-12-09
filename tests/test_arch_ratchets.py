@@ -30,7 +30,7 @@ CEILING = {
     "here imports": 64,
     "data layers": 16,
     "data feature imports": 4,
-    "core names wild": 77,
+    "core names wild": 42,
 }
 
 

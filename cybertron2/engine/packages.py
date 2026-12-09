@@ -24,6 +24,13 @@ The slots, each built when a feature first needed it (target.md §15 item 6), an
 | `repairs` | refs (here, building id, skill) -> words or None: a package's own mending | verbs._repair |
 | `sets` | modules with sets(thing), set_gap(here, mind, a), set_cost(here, a): things a package sets | verbs._set, verbs.cost |
 | `building_lines` | refs (here, building) -> words: added to a building's line as anyone sees it | prompt.building_line |
+| `bot_policies` | modules registering livelihood policies (bots_livelihood.policy) when read | bots_livelihood |
+| `bot_spare` | refs (day, plan): what a livelihood bot does with units left | bots_livelihood._common_b |
+| `plans` | refs (w, plans): the day's plans read before the acts | day.acts |
+| `act_cost` | refs (here, act, cost, units left) -> cost: a package's own cost of an act | day.acts |
+| `after_acts` | refs (w) -> {person: [lines]}: settled after the day's acts | day.acts |
+| `work_lead` | refs (here, technique row, act) -> leader or None: who leads one's work | verbs._technique |
+| `work_check` | refs (here, tech, technique row, act, leader) -> act: a package's checks once the ways are known | verbs._technique |
 """
 from __future__ import annotations
 
@@ -52,6 +59,13 @@ class Package:
     repairs: tuple = ()
     sets: tuple = ()
     building_lines: tuple = ()
+    bot_policies: tuple = ()
+    bot_spare: tuple = ()
+    plans: tuple = ()
+    act_cost: tuple = ()
+    after_acts: tuple = ()
+    work_lead: tuple = ()
+    work_check: tuple = ()
 
 
 _LOADED: tuple | None = None

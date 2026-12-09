@@ -9,7 +9,7 @@ import pytest
 from cybertron2.engine import day as DY
 
 from cybertron2.engine import book as BK, bots_livelihood as BLV, night as N, process as PROC, run as R, verbs as V
-from cybertron2.wild import layer as WL
+from cybertron2.wild import bot as WB, layer as WL
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
 
@@ -99,7 +99,7 @@ def test_traps_are_set_on_the_rivers_water_in_a_run_window_and_not_before(arms):
     w = at_day(arms["medium"], 0)                                                       # summer: no run due
     assert not _sets(plan(w, fisher(w)))
     w = at_day(arms["medium"], AUTUMN)
-    assert "eel" in BLV.run_season(BLV.Day(w, fisher(w), BLV.setting(w)))
+    assert "eel" in WB.run_season(BLV.Day(w, fisher(w), BLV.setting(w)))
     acts = _sets(plan(w, fisher(w)))                                                    # laid from the hands, up to six a
     assert 0 < sum(int(a["qty"]) for a in acts) <= 6                                    # setting (u2 §3; fault 12)
     river = {w.s["parcels"][p]["name"] for p in w.s["parcels"] if WL._river_parcel(w, p)}
@@ -122,8 +122,8 @@ def test_the_morning_lifts_ones_own_traps_into_the_store_and_not_a_neighbours(ar
     play(w, w.agents_acting())
     w = at_day(w, AUTUMN + 1)
     me, other = fisher(w, "Brook"), fisher(w, "Shepherd")
-    mine = [cid for cid, _ in BLV.traps(BLV.Day(w, me, BLV.setting(w)))]
-    theirs = [cid for cid, _ in BLV.traps(BLV.Day(w, other, BLV.setting(w)))]
+    mine = [cid for cid, _ in WB.traps(BLV.Day(w, me, BLV.setting(w)))]
+    theirs = [cid for cid, _ in WB.traps(BLV.Day(w, other, BLV.setting(w)))]
     for cid in mine[:2] + theirs[:1]:
         put_fish(w, cid, 0.4)
     from cybertron2.engine import things as TH
@@ -196,7 +196,7 @@ def test_a_smokehouse_fire_reaches_no_house_and_its_smoked_fish_is_brought_home(
 
 
 def supper(w, head):
-    return BLV._suppers(BLV.Day(w, head, BLV.setting(w)))
+    return WB._suppers(BLV.Day(w, head, BLV.setting(w)))
 
 
 def test_fish_the_house_eats_tonight_are_not_kept(arms):
@@ -240,13 +240,13 @@ def test_the_weirs_gap_is_shut_on_a_run_night_whatever_the_river_and_opened_only
     assert gap_acts(w, head) == ["open"]                                                  # out of the windows
     w.s["buildings"]["marsh_weir"]["gap"] = "open"
     w = at_day(w, AUTUMN)
-    monkeypatch.setattr(BLV, "run_here", lambda day: {})
-    monkeypatch.setattr(BLV, "river_tonight", lambda day: "normal")
+    monkeypatch.setattr(WB, "run_here", lambda day: {})
+    monkeypatch.setattr(WB, "river_tonight", lambda day: "normal")
     assert gap_acts(w, head) == ["shut"]                                                  # the window, the river as usual
     w.s["buildings"]["marsh_weir"]["gap"] = "shut"
-    monkeypatch.setattr(BLV, "river_tonight", lambda day: "flood")
+    monkeypatch.setattr(WB, "river_tonight", lambda day: "flood")
     assert gap_acts(w, head) == ["open"]                                                  # high water and no run: spare the weir
-    monkeypatch.setattr(BLV, "run_here", lambda day: {"eel": 40.0})
+    monkeypatch.setattr(WB, "run_here", lambda day: {"eel": 40.0})
     assert gap_acts(w, head) == []                                                        # the run is here: it stays shut
     assert not gap_acts(w, fisher(w, "Brook"))                                            # only the weir's holder sets it
 
@@ -258,14 +258,14 @@ def test_a_run_is_seen_at_the_water_only_at_three_heads_or_more(arms):
     d = WL.eco_day(w)
     st["runs"]["pulses"] = [{"k": "eel", "g": "v:Eelmouth", "d": d, "n": 2.5, "dir": "down"},
                             {"k": "salmon", "g": "v:Eelmouth", "d": d, "n": 4.0, "dir": "up"}]
-    assert BLV.run_here(day) == {"salmon": 4.0}
+    assert WB.run_here(day) == {"salmon": 4.0}
 
 
 def test_a_worn_weir_is_mended_by_its_household_split_among_them_and_not_on_a_spate_night(arms, monkeypatch):
     w = at_day(arms["high"], AUTUMN)
     b = w.s["buildings"]["marsh_weir"]
     b["sections"] = [dict(sc, level=3) for sc in WL.sections(b)]                          # six levels short
-    monkeypatch.setattr(BLV, "river_tonight", lambda day: "normal")
+    monkeypatch.setattr(WB, "river_tonight", lambda day: "normal")
     marsh = household(w, "Marsh")
     mends = {m: sum(a.get("what") == "repair" for a in plan(w, m)) for m in marsh}
     most = BLV.setting(w)["mend_most"]
@@ -274,7 +274,7 @@ def test_a_worn_weir_is_mended_by_its_household_split_among_them_and_not_on_a_sp
     assert not any(a.get("what") == "repair" for a in plan(w, fisher(w, "Brook")))        # another household's weir
     play(w, marsh)
     assert sum(int(sc["level"]) for sc in WL.sections(w.s["buildings"]["marsh_weir"])) == 9 + sum(mends.values())
-    monkeypatch.setattr(BLV, "river_tonight", lambda day: "spate")
+    monkeypatch.setattr(WB, "river_tonight", lambda day: "spate")
     assert not any(a.get("what") == "repair" for m in marsh for a in plan(w, m))
 
 
@@ -293,7 +293,7 @@ def test_the_weirs_traps_are_lifted_once_by_its_household(arms):
 
 def test_traps_are_set_whatever_the_river_unless_the_knob_says(arms, monkeypatch):
     w = at_day(arms["medium"], AUTUMN)
-    monkeypatch.setattr(BLV, "river_tonight", lambda day: "flood")
+    monkeypatch.setattr(WB, "river_tonight", lambda day: "flood")
     assert any(_sets(plan(w, m)) for m in w.agents_acting())
     w.spec = dict(w.spec, bot_livelihood={"policy": "runs", "trap_stop": ["spate", "flood"]})
     assert not any(_sets(plan(w, m)) for m in w.agents_acting())
@@ -303,14 +303,14 @@ def test_wild_food_is_gathered_only_where_it_is_worth_the_work(arms):
     w = at_day(arms["low"], AUTUMN)
     who = fisher(w)
     day = BLV.Day(w, who, BLV.setting(w))
-    acts = BLV._forage_plan(day, 6)
+    acts = WB._forage_plan(day, 6)
     assert acts and all(f >= day.s["forage_least"] for _, f in acts)
     assert all(a["what"] == "gather wild food" and a.get("looking for") for a, _ in acts)
     for pid in w.s["parcels"]:                                                            # the land stripped bare
         for r in w.s["parcels"][pid]["res"].values():
             if "S" in r:
                 r["S"] = 0.0
-    assert BLV._forage_plan(BLV.Day(w, who, BLV.setting(w)), 6) == []
+    assert WB._forage_plan(BLV.Day(w, who, BLV.setting(w)), 6) == []
 
 
 @pytest.mark.slow

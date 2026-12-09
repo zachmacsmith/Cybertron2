@@ -115,7 +115,7 @@ def part(here, mind, a, party, part):
 def river_site(here, mind, a, pid, d) -> dict:
     """A weir begun across a river by a declared crew (brief 5 §3): its crew, its first section's material and cost by its water
     (W-69, D2-302), and the fields it is raised with."""
-    from cybertron2.engine import parties as PT
+    from cybertron2.wild import parties as PT
     from cybertron2.engine.world import and_list
     V = _V()
     par = here.parcels()[pid]

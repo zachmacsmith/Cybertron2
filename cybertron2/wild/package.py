@@ -31,4 +31,11 @@ PACKAGE = Package(
     repairs=("cybertron2.wild.weir:repair",),
     sets=("cybertron2.wild.weir",),
     building_lines=("cybertron2.wild.weir:building_line",),
+    bot_policies=("cybertron2.wild.bot",),
+    bot_spare=("cybertron2.wild.bot:spare",),
+    plans=("cybertron2.wild.parties:resolve",),
+    act_cost=("cybertron2.wild.parties:cost",),
+    after_acts=("cybertron2.wild.parties:settle",),
+    work_lead=("cybertron2.wild.acts:lead",),
+    work_check=("cybertron2.wild.acts:check",),
 )

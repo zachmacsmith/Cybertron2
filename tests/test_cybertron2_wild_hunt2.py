@@ -5,7 +5,8 @@ import copy
 
 import numpy as np
 
-from cybertron2.engine import parties as HP, verbs as V
+from cybertron2.wild import parties as HP
+from cybertron2.engine import verbs as V
 from cybertron2.wild import layer as WL
 from cybertron2.engine.data import TECHNIQUES
 from cybertron2.engine.here import Here, Mind
@@ -134,7 +135,7 @@ def test_carrion_lying_in_an_area_draws_its_eaters(generated):  # noqa: F811
 
 
 def test_no_kind_is_named_in_the_party_code():
-    src = open("cybertron2/engine/parties.py").read().lower()
+    src = open("cybertron2/wild/parties.py").read().lower()
     assert not any(k in src for k in WK.KINDS if len(k) > 3)
 
 

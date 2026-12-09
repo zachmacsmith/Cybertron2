@@ -941,8 +941,9 @@ def work_step(r: Run, d: Day, day: int):
             scripted.setdefault(sc["who"], []).append(dict(sc["do"]))
     for n, acts in scripted.items():
         d.plans[n] = acts + d.plans[n]
-    from cybertron2.engine import parties as HP
-    HP.resolve(w, d.plans)                                               # who hunts with whom, declared (brief 4b §3.1)
+    from cybertron2.engine import packages as PKG
+    for f in PKG.calls("plans"):                                         # the day's plans read before the acts (`plans`): who hunts
+        f(w, d.plans)                                                    # with whom, declared (brief 4b §3.1)
     order = list(d.names)
     w.rng("order", day).shuffle(order)
     spoke = {n: sum(1 for y in d.results[n] if y.startswith("You said (")) * int(w.p["say_units"]) for n in d.names}
@@ -972,8 +973,8 @@ def work_step(r: Run, d: Day, day: int):
                 d.rep[n][refused_sig[n][sig]] = d.rep[n].get(refused_sig[n][sig], 1) + 1
                 continue
             c = V.cost(here, a)
-            if a.get("_party"):                                       # a follower with fewer units turns back early
-                c2 = HP.cost(here, a, c, d.budget[n] + over_ok[n] - d.used[n])
+            for f in PKG.calls("act_cost"):                           # a package's own cost (`act_cost`): a follower turns back early
+                c2 = f(here, a, c, d.budget[n] + over_ok[n] - d.used[n])
                 a = {**a, "_units": c2} if c2 != c else a
                 c = c2
             if d.used[n] + c > d.budget[n] + over_ok[n]:
@@ -1023,8 +1024,9 @@ def work_step(r: Run, d: Day, day: int):
         elif d.used[n] > d.budget[n]:
             d.results[n].append(f"You pushed on {d.used[n] - d.budget[n]} unit{'s' if d.used[n] - d.budget[n] != 1 else ''} past your strength: "
                               "it costs double food tonight, and you will be tired tomorrow.")
-    for n, lines in HP.settle(w).items():                              # the parties' hunts, after the day's acts (4b §3.1)
-        d.results.setdefault(n, []).extend(lines)
+    for f in PKG.calls("after_acts"):                                  # after the day's acts (`after_acts`): the parties' hunts (4b §3.1)
+        for n, lines in f(w).items():
+            d.results.setdefault(n, []).extend(lines)
     for n, lines in ST.settle_teaching(w, d.today).items():              # lessons, before the evening: talked over at it (D2-343)
         d.results.setdefault(n, []).extend(lines)
     if d.today.get("travel_morning"):                                    # set off this morning: in by nightfall (D4-67)

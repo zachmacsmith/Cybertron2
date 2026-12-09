@@ -17,7 +17,7 @@ def take(w) -> None:
         return
     w.self_practised = True
     if w.lead:
-        from cybertron2.engine import parties as HP
+        from cybertron2.wild import parties as HP
         w.word = HP.record(w.here, w.mind, w.tech, w.key, w.place_name, w.out, w.m, w.a)
         return
     _, w.word, w.after = WL.take(w.here, w.mind, w.tech, w.key, w.place_name, w.out, w.m, w.y, w.a)
@@ -87,3 +87,28 @@ def extra(w) -> None:
 
 def notices(here, mind, tech, key) -> str:
     return WL.work_notices(here, mind, tech, key)
+
+
+def lead(here, t, a):
+    """Who leads one's hunt (`work_lead`): the party's leader, for a hunting act in a party (brief 4b §3.1)."""
+    if a.get("_party") and (t.get("yield") or {}).get("kind") == "wild_take":
+        from cybertron2.wild import parties as HP
+        return HP.member_of(here)
+    return None
+
+
+def check(here, tech, t, a, lead) -> dict:
+    """A hunt's checks once its ways are known (`work_check`): a beast led to carry the kill needs an ox and a harness (brief 4b
+    §3.2); crew work needs a party."""
+    from cybertron2.engine.here import Refused
+    from cybertron2.engine import knowledge as KN
+    if (t.get("yield") or {}).get("kind") != "wild_take":
+        return a
+    if a["_mods"].get("lead"):
+        ox = here.pack_ox(a.get("lead"))
+        if ox is None:
+            raise Refused("to lead a pack ox on the hunt you need an ox here and a harness in your hands")
+        a = {**a, "_mods": {**a["_mods"], "_ox": ox}}
+    if t.get("crew") and not lead:
+        raise Refused(f"{KN.label(tech)} needs others with you: hunt with someone (\"with\": who leads), or have others hunt with you")
+    return a
