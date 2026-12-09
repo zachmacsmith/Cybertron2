@@ -11,6 +11,7 @@ from dataclasses import dataclass, field
 
 from cybertron2.engine import life as LF, needs as NE
 from cybertron2.engine.owners import body as BO
+from cybertron2.engine.owners import goods as GO
 from cybertron2.engine.data import DECAY, EDIBLE, FITTINGS, ITEMS, THINGS
 from cybertron2.engine import book as BK
 from cybertron2.engine import buildings as BL
@@ -795,24 +796,14 @@ def _eat(w, place, stores, need, hearth=True, first=(), who=None, skip=(), log=N
     """Up to `need` in food value, from the stores in order, most perishable first; what is better cooked is eaten raw, for less,
     without a lit fire (D2-160: grain 0.2, flour 0.5, beans nothing, fresh meat 0.8), after what needs no fire. The book's `first`
     goes before (u6 §4), and what it holds back is not eaten. `log` gets (store, good, qty) for each good eaten (D2-342)."""
-    got = 0.0
     order = [i for i in first if i in EDIBLE] + [i for i in eat_order(EDIBLE, hearth) if i not in first]
     order = [i for i in order if i not in skip]                               # goods a share keeps for others (D2-339)
     books = bool(w.s.get("books")) and who is not None
-    for cid in stores:
-        g = w.goods(cid)
-        for item in order:
-            v = eaten_worth(item, hearth)
-            if v <= 0:
-                continue
-            have = BK.free(w, who, cid, item) if books else g.get(item, 0.0)
-            if got + 1e-9 < need and have > 1e-9:
-                q = min(have, (need - got) / v)
-                gone = w.apply("destroy", place, src=cid, item=item, qty=q, why="eaten")
-                got += gone * v
-                if log is not None and gone > 1e-9:
-                    log.append((cid, item, float(gone)))
-    return round(got, 6)
+    got, took = GO.use_up(w, place, stores, order, need, worth=lambda i: eaten_worth(i, hearth),
+                          free=(lambda cid, i: BK.free(w, who, cid, i)) if books else None, why="eaten")
+    if log is not None:
+        log.extend(took)
+    return got
 
 
 def slow_season(season) -> bool:

@@ -114,3 +114,24 @@ def p_new_thing(w, node, parcel, kind, **fields):
     w.s["containers"][cid] = {"kind": kind, "node": node, "parcel": parcel, "goods": {}, "wear": {}, "day": w.d, **fields}
     tag_new(w, cid)
     return cid
+
+
+# ---------------------------------------------------------------------------------------------------------------------- using up
+def use_up(w, at, stores, items, need, worth=None, free=None, why="") -> tuple:
+    """A need met from stores in order (LR-1): each store in turn, its goods in `items`' order, each good worth `worth(item)` a unit
+    (1 if not given; a good worth nothing is passed over), up to `need` in worth, used up (destroyed, with `why`). `free(cid, item)`
+    is what of a good one may take (all it holds if not given: a book's holding back is the caller's). Returns (the worth got, rounded
+    to the millionth; [(store, good, qty)] for each good used)."""
+    got, took = 0.0, []
+    for cid in stores:
+        for item in items:
+            v = worth(item) if worth else 1.0
+            if v <= 0:
+                continue
+            have = free(cid, item) if free else w.goods(cid).get(item, 0.0)
+            if got + 1e-9 < need and have > 1e-9:
+                gone = w.apply("destroy", at, src=cid, item=item, qty=min(have, (need - got) / v), why=why)
+                got += gone * v
+                if gone > 1e-9:
+                    took.append((cid, item, float(gone)))
+    return round(got, 6), took
