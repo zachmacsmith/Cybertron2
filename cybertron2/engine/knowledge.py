@@ -15,7 +15,6 @@ from cybertron2.engine import learning as LR
 from cybertron2.engine import packs as PK
 from cybertron2.engine import process as PROC
 from cybertron2.engine import packages as PKG
-from cybertron2.engine.features.herding import api as HG
 
 
 def basic(tech, packs) -> bool:
@@ -294,10 +293,6 @@ def ready(here, tech, kind, key, a=None) -> str:
                 return f"the {c.get('kind', 'crop')} in {p['name']} is ripe: past weeding"
             if y == "tend" and c.get("weeded", 0) >= here.p["farming"]["weed_max"] - 1e-9:
                 return f"the {c.get('kind', 'crop')} in {p['name']} is as clean as weeding makes it"
-        if d == "herd":
-            why = HG.unready(here, y, key, p)
-            if why:
-                return why
     if kind == "thing":
         c = here.thing(key)
         if not c or not (c.get("body") or c.get("beast")):                    # a body, or a dead beast (brief 3 §4)

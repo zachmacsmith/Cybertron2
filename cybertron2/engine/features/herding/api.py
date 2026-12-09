@@ -19,7 +19,7 @@ from cybertron2.engine.features.herding.rows import DRIVE_VERB, drive_shapes  # 
 HERDS = ("night", "arrive_with", "lead_ox", "pack_ox_for", "pack_oxen", "remember", "leading", "remember_at_start", "notice_own")                       # herding's behaviour, in herds.py
 SIGNS = ("herd_signs", "driven_signs")   # herding's signs, in signs.py (the rows and their contexts)
 ROAD = ("searching_for", "herd_chance", "whose_herd", "register_fuse", "road_morning", "on_the_road")   # herds on the road (road.py)
-HUSBANDRY = ("YIELDS", "drive", "feed", "own_or_free", "not_ready", "unready")   # the acts on a herd, feeding (husbandry.py)
+HUSBANDRY = ("YIELDS", "drive", "feed", "own_or_free", "not_ready")   # the acts on a herd, feeding (husbandry.py)
 
 
 def __getattr__(name):
