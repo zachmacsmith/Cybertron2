@@ -30,3 +30,11 @@ def test_a_renewal_rule_record_gives_its_rule_context_and_after():
     from cybertron2.engine import renewal as RN
     assert {"shallows", "willow"} <= set(RN.NIGHTLY)
     assert set(RN.CONTEXT) == {"shallows", "willow"} and set(RN.AFTER) == {"willow"}
+
+
+def test_a_monument_record_names_a_monument_row_and_is_found_by_its_kind():
+    from cybertron2.engine.data import MONUMENTS
+    for kind, _ in PKG.slot("monuments"):
+        assert kind in MONUMENTS
+    assert set(PKG.keyed("monuments", "weir")) == {"site", "upgrade", "repair", "sound", "broke_signs"}
+    assert PKG.keyed("monuments", None) == {} and PKG.keyed("monuments", "no such kind") == {}

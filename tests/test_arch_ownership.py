@@ -90,7 +90,9 @@ READS = {  # per record kind: places that reach it from outside its owner
 # not yet a leaf), so the measure counts its three applications in verbs.py under buildings, where it counted them under parcels.
 # slot kinds 44 -> 42, the core's reads of the packages 46 -> 44, imports inside functions 414 -> 412 (9 Dec, QA-67): a renewal
 # rule is one record (rule, context, after), read once by renewal.py, so night.py reads none; world.py imports the packages once.
-OTHER = {"largest import cycle": 39, "imports inside functions": 412, "wild imports into the engine": 146, "engine modules wild imports": 28, "wild slot kinds": 42,
+# slot kinds 42 -> 38 (9 Dec, QA-67): a monument kind is one record (site, upgrade, repair, sound, broke_signs), found by the
+# building's monument (packages.keyed), where five slots each asked every package; the core's five read sites stay five.
+OTHER = {"largest import cycle": 39, "imports inside functions": 412, "wild imports into the engine": 146, "engine modules wild imports": 28, "wild slot kinds": 38,
          "core reads of the packages": 44}
 
 
