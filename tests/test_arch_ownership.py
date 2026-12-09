@@ -24,8 +24,8 @@ WRITES = {  # per record kind: places that change it from outside its owner
     "life": 1,
     "mind": 4,
     "nodes": 2,
-    "offers": 9,
-    "parcels": 104,
+    "offers": 5,
+    "parcels": 87,
     "people": 12,
     "roads": 4,
     "unknown": 5,
@@ -77,6 +77,9 @@ READS = {  # per record kind: places that reach it from outside its owner
 # process.py; a fitting's wear, wear.py; a raid or theft, settle.py; vermin and a weir's sections, wild/layer.py; a weir's work and
 # gap, wild/weir.py); the one left is world.py writing a weir's crew, gap and sections (seeded or raised), the wild's fields, until
 # a package's building hook (milestone 6). The weir reads the levels' words from the owner, without importing engine/buildings.py inside its functions.
+# parcels writes 104 -> 87, offers 9 -> 5 (9 Dec): a name stands for what it was last bound to, and a new list of records is not
+# a record (the measure): a field's works and a fence copied before the night changes them (farm.py, herds.py), today's kills and
+# fights gathered in a new list (farm.py, verbs.py, settle.py, wild/layer.py), and an agreement's legs made anew from an offer's.
 OTHER = {"largest import cycle": 39, "imports inside functions": 420, "wild imports into the engine": 142, "engine modules wild imports": 28, "wild slot kinds": 44}
 
 
