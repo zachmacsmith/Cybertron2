@@ -145,6 +145,7 @@ READS = {  # per record kind: places that reach it from outside its owner
 # woods imports out of its folder 6 -> 7, modules 6 -> 7 (9 Dec): the same import, herding's interface (forests.py).
 # herding's names 37 -> 38, reads 18 -> 16 (9 Dec): the beasts one may work (working, from farm.usable_herds), so farming reads
 # no herd record.
+# herding's names 38 -> 37 (9 Dec): the far party's ox asks pack_oxen (pack_with removed).
 OTHER = {"largest import cycle": 39, "imports inside functions": 391, "wild imports out of its folder": 140, "modules wild imports": 34, "wild slot kinds": 19,
          "core reads of the packages": 48,
          "woods imports out of its folder": 7, "modules woods imports": 7, "woods slot kinds": 5}
@@ -154,7 +155,7 @@ OTHER = {"largest import cycle": 39, "imports inside functions": 391, "wild impo
 # and modules outside the engine importing it; the names they use; the outside modules importing any module of it but its public
 # interface (every importer, until it has one); reads of its records from outside the folder. Each only falls.
 FEATURES = {
-    "herding": {"core": 10, "features": 3, "outside": 0, "names": 38, "past interface": 0, "reads": 16},
+    "herding": {"core": 10, "features": 3, "outside": 0, "names": 37, "past interface": 0, "reads": 16},
     "farming": {"core": 14, "features": 3, "outside": 6, "names": 46, "past interface": 23, "reads": 0},   # herding's husbandry and signs (item 2)
     "building": {"core": 10, "features": 3, "outside": 3, "names": 68, "past interface": 16, "reads": 347},
     "wild": {"core": 1, "features": 0, "outside": 3, "names": 21, "past interface": 4, "reads": 0},
