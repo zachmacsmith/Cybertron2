@@ -9,6 +9,7 @@ from __future__ import annotations
 from cybertron2.engine import data as _DT, environment as _EV, journal as _JN, layout as _LY, roads as _RD, signs as _SG
 from cybertron2.engine.features.life import life as _LF
 from cybertron2.engine.features.farming import farm as _FM
+from cybertron2.engine.features.herding import api as _HG
 from cybertron2.engine import things as _TH, verbs as _VB
 from cybertron2.engine.here import Here as _Here
 from cybertron2.engine.world import World as _World
@@ -89,7 +90,7 @@ def climate_layout(w) -> dict:
     st = _CL.state(w)
     return {n: [round(float(x), 2) for x in st.pos[i]] for i, n in enumerate(st.nodes)}
 felled, smoky, crop_high, visibility = _EV.felled, _EV.smoky, _EV.crop_high, _EV.visibility
-soil_word, herd_head = _FM.soil_word, _FM.head
+soil_word, herd_head = _FM.soil_word, _HG.head
 showing = _LF.showing
 spot_of, at_node, body_state, rotting, carcass_fresh = _TH.spot_of, _TH.at_node, _TH.body_state, _TH.rotting, _TH.carcass_fresh
 road_position, challenge = _RD.position, _RD.challenge
@@ -211,7 +212,7 @@ TOUCHPOINTS = {
     "tables": ["ITEMS", "CLEARING", "BLUEPRINTS", "THINGS", "EVENT_EXTENT", "COVERS", "CROPS", "FITTINGS", "FENCES", "WEATHER", "LAYOUT", "TERRAIN",
                "LANDMARKS", "TECHNIQUES"],
     "functions": [(_SG, "context"), (_SG, "building_context"), (_EV, "weather"), (_EV, "words"), (_EV, "wet"), (_EV, "snow_lying"), (_EV, "felled"),
-                  (_EV, "smoky"), (_EV, "crop_high"), (_EV, "visibility"), (_FM, "soil_word"), (_FM, "head"), (_LF, "showing"), (_TH, "spot_of"),
+                  (_EV, "smoky"), (_EV, "crop_high"), (_EV, "visibility"), (_FM, "soil_word"), (_HG, "head"), (_LF, "showing"), (_TH, "spot_of"),
                   (_TH, "at_node"), (_TH, "body_state"), (_TH, "rotting"), (_TH, "carcass_fresh"), (_TH, "KINDS"), (_RD, "position"), (_RD, "challenge"),
                   (_VB, "verb_units"), (_VB, "VERB"), (_JN, "checkpoint"), (_LY, "route"),
                   (_CL, "on"), (_CL, "env"), (_CL, "region"), (_CL, "storms"), (_CL, "storm_coming"), (_CL, "frost"), (_CL, "state")],
