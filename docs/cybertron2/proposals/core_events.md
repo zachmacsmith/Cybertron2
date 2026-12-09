@@ -33,8 +33,10 @@ import cycle: `world.py` still imports life for a person's stage, weight carried
    death.
 4. **Birth next,** when its answerers (knowledge, perceive, memory, minds) are features. With several answerers to one event, the
    order is the packages' load order unless an answer names one to follow; that ordering is designed then, not now.
-5. **Plots and a building raised** follow: farming answers `plots.moved` with `sync` (and life's inheritance and the world's seeding
-   call the same answer); a building raised keeps `building.made`.
+5. **Plots and a building raised** follow. The event is wider than plots changing hands: a claim made or ended on a parcel moves
+   its holdings too, so the hook point is `parcel.claims` `(w, parcel, carry)`, "the claims on this parcel changed", raised by one
+   kernel call (`w.claims_changed`) from the claim primitives (`p_claim`, `p_end_claim`, `p_plots`), the world's seeding and
+   life's inheritance; farming answers it with `sync`, from its manifest. A building raised keeps `building.made`.
 
 ## Why
 
@@ -75,6 +77,9 @@ deferrals LA-6, LA-10, LA-11 and LA-13.
   primitive calls in place; the answers table in `engine/` and the after-hooks dropped (one mechanism, nothing skipped, the
   journal unchanged). Death first, after life is carved into its folder; the behaviour check may hold no death, so a forced death
   is dumped before and after.
+- 9 Dec (death built): life answers `person.died` from its manifest (marked `required`); the widowing is a people-owner operation
+  (`people.widowed`) that life calls. Plots revised: the hook is `parcel.claims`, raised whenever the claims on a parcel change
+  (a claim made or ended, plots moving, seeding, inheritance), since all of these move a field's holdings, not only a sale.
 
 ## Sources
 
