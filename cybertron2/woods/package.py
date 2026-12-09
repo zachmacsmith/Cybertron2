@@ -6,6 +6,7 @@ from cybertron2.engine.packages import Package
 PACKAGE = Package(
     name="woods",
     place={"stocks": "cybertron2.woods.forests:stocks"},
+    work={"extra": "cybertron2.woods.forests:extra"},
     rows=(("RESOURCES", "add", "cybertron2.woods.rows:RESOURCES", ("after", "game")),
           ("TECHNIQUES", "add", "cybertron2.woods.rows:FELLING", ("after", "hunt")),
           ("TECHNIQUES", "add", "cybertron2.woods.rows:CUTTING", ("after", "clear"))),

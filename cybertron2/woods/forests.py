@@ -54,6 +54,14 @@ def stocks(cover: str, size: int, state: dict, year: float) -> dict:
     return out
 
 
+
+# ---------------------------------------------------------------------- the work
+def extra(w) -> None:
+    """What felling leaves (`work.extra`): its branches as dead wood on the parcel (D2-156), a quarter of the timber got."""
+    if w.tech == "fell" and w.got > 0:
+        w.here.apply("add_res", parcel=w.key, key="dead", qty=round(w.got * float(FORESTS["brash"]), 2))
+
+
 # ---------------------------------------------------------------------- the night
 def trees_step(S, K, r, slow=1.0) -> float:
     """A night's growth of the trees (D2-156): logistic at their rate, slowed in winter. Pure: the engine and the capacity model."""

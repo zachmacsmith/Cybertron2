@@ -34,7 +34,6 @@ from cybertron2.engine import tags as TG
 from cybertron2.engine import wear as WE
 from cybertron2.engine.data import CLEARING
 from cybertron2.engine.data import FITTING_ALIAS
-from cybertron2.engine.data import FORESTS
 from cybertron2.engine.data import HERDS
 from cybertron2.engine.data import LIFE
 from cybertron2.engine.data import PHYSICS
@@ -798,8 +797,6 @@ def _y_fixed(w) -> None:
     res = here.parcels()[key]["res"]
     w.got = here.apply("draw", parcel=key, key=dk, qty=round(q, 2)) if dk in res and res[dk]["K"] > 0 and \
         RN.of(dk, res[dk]) != "endless" else round(q, 2)
-    if w.tech == "fell" and w.got > 0:                                         # its branches left as dead wood (D2-156), a quarter
-        here.apply("add_res", parcel=key, key="dead", qty=round(w.got * float(FORESTS["brash"]), 2))
 
 
 def _y_clear(w) -> None:                                                       # new ground for a field (CLEARING)
