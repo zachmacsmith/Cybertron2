@@ -14,6 +14,7 @@ The acts (sow, hoe, plough, weed, manure, reap, herd, milk, slaughter, drive) se
 engine's.
 """
 from __future__ import annotations
+from cybertron2.engine.owners import goods as GO
 from cybertron2.engine.owners import herds as HO
 
 import math
@@ -1484,13 +1485,10 @@ def _herds(w, rec):
         g = par["res"].get("grass")
         if g and got < need:
             got += w.apply("draw", node, parcel=pid, key="grass", qty=round(min(need - got, max(0.0, g["S"] - 0.05 * g["K"])), 4))
-        for cid in _fodder_stores(w, hid):                                     # then fodder from the holders' stores (D4-42)
-            for item in sorted((i for i, d in ITEMS.items() if d.get("fodder")), key=lambda i: (-float(ITEMS[i].get("spoil", 0)), i)):   # the perishable first
-                if got + 1e-9 < need:
-                    have = w.goods(cid).get(item, 0.0)
-                    if have > 1e-9:
-                        q = min(have, (need - got) / ITEMS[item]["fodder"])
-                        got += w.apply("destroy", node, src=cid, item=item, qty=round(q, 4), why="fodder") * ITEMS[item]["fodder"]
+        if got + 1e-9 < need:                                                  # then fodder from the holders' stores (D4-42),
+            fodder = sorted((i for i, d in ITEMS.items() if d.get("fodder")), key=lambda i: (-float(ITEMS[i].get("spoil", 0)), i))
+            got += GO.use_up(w, node, _fodder_stores(w, hid), fodder, need - got, worth=lambda i: float(ITEMS[i]["fodder"]),   # the
+                             why="fodder")[0]                                                                                   # perishable first
         fed = got + 1e-6 >= 0.9 * need
         hungry = 0 if fed else int(h.get("hungry", 0)) + 1
         HO.hunger(w, node, hid, hungry)
