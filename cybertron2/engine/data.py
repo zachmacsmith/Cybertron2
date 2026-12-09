@@ -273,8 +273,8 @@ COVERS = _joined({
 
 # How each resource comes back (D4-7) and how it is seen (in words, never numbers: environment/resources.md).
 RESOURCES = {
-    "plants": {"renewal": "fast", "low": "{name} has been picked over: little wild food left", "high": "{name} is thick with berries, nuts and greens"},
-    "game": {"renewal": "threshold", "off_with": ["wild"], "low": "few fresh tracks in {name}: the game is thin", "high": "fresh deer slots and droppings along the rides of {name}",
+    "plants": {"renewal": "fast", "remembered": "wild food", "low": "{name} has been picked over: little wild food left", "high": "{name} is thick with berries, nuts and greens"},
+    "game": {"renewal": "threshold", "off_with": ["wild"], "remembered": "game", "low": "few fresh tracks in {name}: the game is thin", "high": "fresh deer slots and droppings along the rides of {name}",
              # a spec counts its game in the old meat unit (1.5 food, 3,750 kcal): its K and S are x 2.5 into the meat unit (0.6 food)
              # when the world is built (D2-261), so the hand-made specs, the makers and the generator keep their woods' food unedited
              "spec_unit": 2.5},
@@ -282,10 +282,10 @@ RESOURCES = {
     "quarry": {"renewal": "endless", "low": "", "high": "a face of good stone at {name}"},
     "grass": {"renewal": "fast", "low": "{name} is grazed bare", "high": "good grass on {name}"},             # D4-45
     # fish in a water parcel (D4-103; water_and_preservation.md §3): resident fish regrow; a river's run comes in its seasons
-    "fish": {"pack": "water", "renewal": "periodic", "low": "the water at {name} is quiet: few fish rising", "high": "fish rising all along {name}"},
+    "fish": {"pack": "water", "renewal": "periodic", "remembered": "fish", "low": "the water at {name} is quiet: few fish rising", "high": "fish rising all along {name}"},
     # the shallows of a water or fen parcel (u1 §2; D2-317): small fish, crayfish and yellow eels at the edge, one stock a parcel; its
     # signs are its own rows (signs.WILD)
-    "shallows": {"pack": "water", "renewal": "shallows", "low": "", "high": ""},
+    "shallows": {"pack": "water", "renewal": "shallows", "remembered": "shallows", "low": "", "high": ""},
     # wild willow's rods on fen and bank parcels (u3 §1.1): cut as withies
     "willow": {"renewal": "willow", "low": "", "high": ""},
     "salt": {"pack": "water", "renewal": "endless", "low": "", "high": "white crusts of salt drying in the pans at {name}"},   # a saltmarsh's pans

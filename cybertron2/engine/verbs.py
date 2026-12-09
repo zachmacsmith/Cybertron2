@@ -704,7 +704,7 @@ def _site(here, mind, tech, at, a=None):
     ok = [s for s in sites if not KN.ready(here, tech, s[0], s[1], a)]
     if not ok:
         why = KN.ready(here, tech, sites[0][0], sites[0][1], a) if sites else f"there is nowhere here for {KN.label(tech)}"
-        what = PC.LAND_DRAWS.get(TECHNIQUES[tech].get("draws"))
+        what = PC.land_word(TECHNIQUES[tech].get("draws"))
         if sites and what and sites[0][0] == "parcel" and ("picked bare" in why or "no standing timber" in why):
             PC.remember_land(mind, here.day, sites[0][1], what, "bare", "found")         # found out by trying (D4-50)
         if at and sites and sites[0][0] == "parcel":                           # one went and tried: one sees the place (D4-95)
@@ -909,7 +909,7 @@ def _technique(here, mind, a, party, verb):
     here.today()["worked"].setdefault(here.name, []).append(key)
     w = WRK.Work(here=here, mind=mind, verb=verb, tech=tech, t=t, y=y, a=a, kind=kind, key=key, place_name=place_name, out=out,
                 party=party, m=m, tm=tm, rng=rng, lead=lead, gives=t.get("gives"), thing=(kind, key),
-                note=_against(here, (kind, key)) if kind == "parcel" and t.get("draws") != "dead" else "")   # dead wood is anyone's (D2-158)
+                note=_against(here, (kind, key)) if kind == "parcel" and not t.get("open") else "")   # a draw open to anyone (D2-158)
     if y["kind"] not in _YIELDS:
         _YIELDS.update(WRK.handlers(CORE_YIELDS))
     handler = _YIELDS.get(y["kind"])
@@ -921,7 +921,7 @@ def _technique(here, mind, a, party, verb):
         here.apply("wear", container=here.hands, item=line, uses=1)
     got, gives, word, extra_got, suffix, after = w.got, w.gives, w.word, w.extra_got, w.suffix, w.after
     thing, note, holding = w.thing, w.note, w.holding
-    what = PC.LAND_DRAWS.get(t.get("draws")) if kind == "parcel" and y["kind"] in ("stock", "chance") else None
+    what = PC.land_word(t.get("draws")) if kind == "parcel" and y["kind"] in ("stock", "chance") else None
     if what:                                                                    # what working it showed of the place (D4-50)
         if y["kind"] == "chance":
             PC.remember_land(mind, here.day, key, what, "good" if got > 0 else "nothing caught", "found")
