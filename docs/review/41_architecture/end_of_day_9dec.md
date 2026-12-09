@@ -23,7 +23,7 @@ imports out of its folder 141 -> 106.
 - The cycle grew because each new interface joins it. Building added six modules to it (api, acts, signs, seed, night, words).
   Each module moved out of the core still calls back into the core, and the core reaches it through building's interface.
 - It is one cycle growing, not new dependencies, but it is the wrong direction. A feature's inner modules should depend on small
-  core interfaces, not the whole core.
+  core interfaces, not the whole core. Deferred as LA-21.
 Item 6 (the engine's imports of its tools) is done.
 
 ## Herding against the bar you set
@@ -56,7 +56,7 @@ has not achieved what it was for."
 - **Building is read everywhere.** Its record (name, store, structure, levels, fittings) is the engine's place-inside-a-place, so
   283 outside reads remain after its acts, signs, seed steps, night and prompt words moved in.
   - Two named queries (`name_of`, `store_of`) replaced 36 reads.
-  - Other features keep 15 of their own fields on a building: smoke, fire, worn, raided, vermin, the weir's and the mill's
+  - Other features keep 17 of their own fields on a building: smoke, fire, worn, raided, vermin, the weir's and the mill's
     fields, and others. Those fields belong to those features, not to building, and the record is shared ground.
   - Rule E.2 for building needs those fields moved to their owners' records first, as farming's moved off the parcel.
 - **CI failures I caused:** two red runs, both found by CI and not by my local runs: a test that read sign text only from signs.py,
@@ -79,6 +79,7 @@ has not achieved what it was for."
 - QA-88: beasts grazing a field eat down a dead crop standing (farming's rule E.4).
 - QA-89: dead wood rots slower in winter (the woods' rule E.4).
 - QA-90: with shelter in levels, a lost level fades a painted line on wattle, as a break does without levels (building's rule E.4).
+  The four check worlds do not exercise it, since their hashes are unchanged, so its only evidence is its test.
 - QA-91: building's smaller choices: goods listed in owners, the wear made public, house fires left in night.py, the world
   file's unread size and keeper accepted.
 
@@ -106,4 +107,5 @@ has not achieved what it was for."
   - Ratchets: lowered to the measure at each merge.
 - **World schema numbering:** this branch is at 18. The spec lists 18 as the grazing field and 19 as farming's record, pending
   WV-8's 17 reaching main.
-- **The hourly scheduled task** for the old WA-11 run still points at it, and it needs your word to stop or move.
+- **The hourly scheduled task** still fires with the old WA-11 overnight prompt. It is left running and ignored until you say to delete
+  it or point it at WA-21 (QA-92).
