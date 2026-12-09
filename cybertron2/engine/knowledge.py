@@ -261,7 +261,7 @@ def ready(here, tech, kind, key, a=None) -> str:
         p = here.parcels()[key]
         d = draws_at(here, tech, key)
         from cybertron2.engine import packages as PKG
-        for f in PKG.calls("ready"):                                           # a package's own (`ready`): ice, a run passing, a season
+        for f in PKG.hook("work.ready"):                                      # a package's own (`work.ready`): ice, a run passing, a season
             why = f(here, tech, t, key, p, d)
             if why is not None:
                 return why

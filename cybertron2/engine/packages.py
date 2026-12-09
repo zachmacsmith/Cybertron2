@@ -14,16 +14,13 @@ The slots, each built when a feature first needed it (target.md §15 item 6), an
 | `night` | (name, ref, after): a part of the night, run after the named core part | night.parts |
 | `dawn` | refs (w): run at dawn, after the arrivals, before the spec's signs | day.dawn |
 | `here` | (namespace, ref): a class (here, world) giving the package's reads at a place: `here.<namespace>` | here.Here |
+| `work` | {point: ref or refs}: a package's parts of a technique's work, each point's arguments declared (`HOOKS`) | verbs._technique, verbs (take), knowledge.ready |
 | `yields` | (kind, ref): a technique's yield kind and its handler (work.Work) | verbs._technique |
-| `work_meet` | refs (here, parcel) -> words or None: what meets one at a site before the work, ending the act | verbs._technique |
-| `work_extra` | refs (work): more that a technique's work gave, after its yield | verbs._technique |
-| `work_notices` | refs (here, mind, tech, parcel) -> words: what working a parcel showed of it | verbs._technique |
 | `parcel_context` | refs (here, parcel id, parcel, context): fields a package sets on a parcel's sign context | signs |
 | `facts` | refs (here, add): signs a package adds after the place's own facts | signs.facts |
 | `practised` | refs (mind) -> set: readings a package gives one (a row's `knows`) | perceive.practised |
 | `renewal` | (name, {rule, context?, after?}): a nightly renewal rule, one record (`RECORDS`) | renewal |
 | `monuments` | (monument, {site?, upgrade?, repair?, sound?, broke_signs?}): a monument kind's own parts, one record (`RECORDS`) | verbs, knowledge, signs (`keyed`) |
-| `ready` | refs (here, tech, row, parcel id, parcel, draws) -> words, '' (ready) or None: a package's readiness of a parcel | knowledge.ready |
 | `fitting_rate` | refs (here, building, fittings) -> factor: a package's rate on work at a building's fittings | verbs (make) |
 | `when` | (key, ref (here, value) -> bool): a condition a sign row's `when` may name | perceive |
 | `spate` | refs (w, parcel id) -> bool: water in spate or flood on a parcel tonight | process._ground_night |
@@ -44,13 +41,11 @@ The slots, each built when a feature first needed it (target.md §15 item 6), an
 | `plans` | refs (w, plans): the day's plans read before the acts | day.acts |
 | `act_cost` | refs (here, act, cost, units left) -> cost: a package's own cost of an act | day.acts |
 | `after_acts` | refs (w) -> {person: [lines]}: settled after the day's acts | day.acts |
-| `work_lead` | refs (here, technique row, act) -> leader or None: who leads one's work | verbs._technique |
-| `work_check` | refs (here, tech, technique row, act, leader) -> act: a package's checks once the ways are known | verbs._technique |
 """
 from __future__ import annotations
 
 import importlib
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 INSTALLED = ("cybertron2.wild",)
 
@@ -65,15 +60,12 @@ class Package:
     dawn: tuple = ()
     here: tuple = ()
     yields: tuple = ()
-    work_meet: tuple = ()
-    work_extra: tuple = ()
-    work_notices: tuple = ()
+    work: dict = field(default_factory=dict)
     parcel_context: tuple = ()
     facts: tuple = ()
     practised: tuple = ()
     renewal: tuple = ()
     monuments: tuple = ()
-    ready: tuple = ()
     fitting_rate: tuple = ()
     when: tuple = ()
     spate: tuple = ()
@@ -94,8 +86,6 @@ class Package:
     plans: tuple = ()
     act_cost: tuple = ()
     after_acts: tuple = ()
-    work_lead: tuple = ()
-    work_check: tuple = ()
 
 
 # The keyed records (QA-67): a slot whose entries are (key, {part: ref}), each part declared once here with the positional
@@ -110,6 +100,17 @@ RECORDS = {
                   "repair": (3, False),                # (here, building id, skill) -> words: its own mending
                   "sound": (1, False),                 # (building) -> bool: sound by its own measure
                   "broke_signs": (1, False)},          # (building) -> (rows, context fields): its own signs of a break
+}
+
+# The hooks (QA-67): a slot that is a mapping {point: ref, or a tuple of refs}, each point declared once here with the positional
+# arguments the core calls it with. A core site reads `hook("work.lead")`: the point's callables from every package, in load order.
+HOOKS = {
+    "work": {"lead": 3,        # (here, technique row, act) -> leader or None: who leads one's work (a party's hunt)
+             "check": 5,       # (here, tech, technique row, act, leader) -> act: a package's checks once the ways are known
+             "meet": 2,        # (here, parcel id) -> words or None: what meets one at a site, ending the act (also at a heap)
+             "extra": 1,       # (work): more that a technique's work gave, after its yield
+             "notices": 4,     # (here, mind, tech, parcel id) -> words: what working a parcel showed of it
+             "ready": 6},      # (here, tech, technique row, parcel id, parcel, draws) -> words, '' (ready) or None
 }
 
 _LOADED: tuple | None = None
@@ -127,6 +128,11 @@ def packages() -> tuple:
             raise ValueError(f"two packages share a name: {names}")
         for name, parts in RECORDS.items():
             _shape(name, parts, [x for p in _LOADED for x in getattr(p, name)])
+        for p in _LOADED:
+            for name, points in HOOKS.items():
+                unknown = set(getattr(p, name)) - set(points)
+                if unknown:
+                    raise ValueError(f"package {p.name!r}, hook {name!r}: unknown points {sorted(unknown)}")
     return _LOADED
 
 
@@ -153,6 +159,13 @@ def check() -> None:
                     inspect.signature(ref(path)).bind(*range(n))
                 except TypeError as e:
                     raise TypeError(f"slot {name!r}, {k!r}: {part} {path} does not take {n} arguments: {e}") from None
+    for name, points in HOOKS.items():
+        for point, n in points.items():
+            for path in _paths(name, point):
+                try:
+                    inspect.signature(ref(path)).bind(*range(n))
+                except TypeError as e:
+                    raise TypeError(f"hook {name}.{point}: {path} does not take {n} arguments: {e}") from None
 
 
 def ref(path: str):
@@ -179,6 +192,23 @@ def calls(name: str) -> list:
 def records(name: str) -> list:
     """A keyed slot's records, each part resolved: [(key, {part: object})]."""
     return [(k, {part: ref(path) for part, path in rec.items()}) for k, rec in slot(name)]
+
+
+def _paths(name: str, point: str) -> list:
+    """A hook point's references from every package, in load order."""
+    out = []
+    for p in packages():
+        x = getattr(p, name).get(point, ())
+        out += [x] if isinstance(x, str) else list(x)
+    return out
+
+
+def hook(path: str) -> list:
+    """A hook point ("work.lead"), resolved: its callables from every package, in load order."""
+    name, _, point = path.partition(".")
+    if point not in HOOKS.get(name, {}):
+        raise KeyError(f"no hook point {path!r}")
+    return [ref(x) for x in _paths(name, point)]
 
 
 def keyed(name: str, key) -> dict:

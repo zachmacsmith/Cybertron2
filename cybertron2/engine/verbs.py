@@ -880,16 +880,16 @@ def _technique(here, mind, a, party, verb):
         raise Refused(f"{a.get('what')!r} is not something you {verb} ({verb}: {', '.join(names)})")
     tech, a = _as_modified(tech, verb, a)
     t = TECHNIQUES[tech]
-    lead = next((x for f in PKG.calls("work_lead") if (x := f(here, t, a))), None)   # who leads it (`work_lead`): a party's hunt
+    lead = next((x for f in PKG.hook("work.lead") if (x := f(here, t, a))), None)   # who leads it (`work.lead`): a party's hunt
     if not t.get("crew") and not (lead and lead != here.name):              # crew work: anyone may dig, led by one who knows how;
         AC.need_craft(mind, tech)                                                  # a hunting party, led by its leader (brief 4b §3.1)
     a = {**a, "_mods": MOD.resolve(here, mind, verb, a, tech=tech)}           # ways of doing it (D2-93)
-    for f in PKG.calls("work_check"):                                          # a package's checks once the ways are known (`work_check`)
+    for f in PKG.hook("work.check"):                                           # a package's checks once the ways are known (`work.check`)
         a = f(here, tech, t, a, lead)
     kind, key, place_name = _site(here, mind, tech, a.get("at"), a)
-    if kind in ("parcel", "thing"):                                           # what meets one at the site (the `work_meet` slot)
+    if kind in ("parcel", "thing"):                                           # what meets one at the site (`work.meet`)
         pid = key if kind == "parcel" else (here.thing(key) or {}).get("parcel")
-        for f in PKG.calls("work_meet"):
+        for f in PKG.hook("work.meet"):
             met = f(here, pid)
             if met:
                 return met
@@ -918,7 +918,7 @@ def _technique(here, mind, a, party, verb):
     handler = _YIELDS.get(y["kind"])
     if handler is not None:
         handler(w)
-    for f in PKG.calls("work_extra"):                                           # more the same work gave (the `work_extra` slot)
+    for f in PKG.hook("work.extra"):                                            # more the same work gave (`work.extra`)
         f(w)
     if line and y["kind"] == "stock":
         here.apply("wear", container=here.hands, item=line, uses=1)
@@ -945,8 +945,8 @@ def _technique(here, mind, a, party, verb):
                tech=tech, concerns=(_holding_people(here, holding) if holding is not None else _holders_people(here, thing)) if note else [],
                **({"holding": holding} if holding is not None else {}))
     here.record(verb, tech, party, site=key)
-    if kind == "parcel":                                                      # what the work showed of the place (`work_notices`)
-        after += "".join(f(here, mind, tech, key) for f in PKG.calls("work_notices"))
+    if kind == "parcel":                                                      # what the work showed of the place (`work.notices`)
+        after += "".join(f(here, mind, tech, key) for f in PKG.hook("work.notices"))
     if word:
         if y["kind"] == "slaughter":                                          # where the meat and hide went (D4-70)
             word = word.rstrip(".") + (" (now in your hands)." if out == here.hands else
@@ -2065,7 +2065,7 @@ def _take(here, mind, a, party):
                           + ", ".join(here.thing(x).get("tag") or x for x in sorted(mine)))
     if rem:
         c = here.thing(rem)
-        for f in PKG.calls("work_meet") if c.get("cached") else ():             # what lies up by its kill (`work_meet`)
+        for f in PKG.hook("work.meet") if c.get("cached") else ():              # what lies up by its kill (`work.meet`)
             met = f(here, c.get("parcel"))
             if met:
                 return met

@@ -1,4 +1,4 @@
-"""The wild layer's work (the `yields`, `work_meet`, `work_extra` and `work_notices` slots): each yield kind's handler takes a
+"""The wild layer's work (the `yields` slot and the `work` hook): each yield kind's handler takes a
 work.Work and leaves on it what came of it; the verb closes the act."""
 from __future__ import annotations
 
@@ -90,7 +90,7 @@ def notices(here, mind, tech, key) -> str:
 
 
 def lead(here, t, a):
-    """Who leads one's hunt (`work_lead`): the party's leader, for a hunting act in a party (brief 4b §3.1)."""
+    """Who leads one's hunt (`work.lead`): the party's leader, for a hunting act in a party (brief 4b §3.1)."""
     if a.get("_party") and (t.get("yield") or {}).get("kind") == "wild_take":
         from cybertron2.wild import parties as HP
         return HP.member_of(here)
@@ -98,7 +98,7 @@ def lead(here, t, a):
 
 
 def check(here, tech, t, a, lead) -> dict:
-    """A hunt's checks once its ways are known (`work_check`): a beast led to carry the kill needs an ox and a harness (brief 4b
+    """A hunt's checks once its ways are known (`work.check`): a beast led to carry the kill needs an ox and a harness (brief 4b
     §3.2); crew work needs a party."""
     from cybertron2.engine.here import Refused
     from cybertron2.engine import knowledge as KN
@@ -120,7 +120,7 @@ def gap_here(here) -> bool:
 
 
 def ready(here, tech, t, key, p, d):
-    """The wild's readiness of a parcel (`ready`): its edges iced (u1 §4; D2-265), a run passing today (Q-79 bug 1; u1 §5: ready
+    """The wild's readiness of a parcel (`work.ready`): its edges iced (u1 §4; D2-265), a run passing today (Q-79 bug 1; u1 §5: ready
     whatever its stock), wild plants out of season (D2-200)."""
     if t.get("ice") and here.wild.ice(key) != "open":
         return (f"the edges of {p['name']} are ice" if t["ice"] == "edge" else
