@@ -25,3 +25,20 @@ def test_every_seeded_road_has_its_declared_fields_and_a_bad_one_is_refused():
     with pytest.raises(ValueError, match="stretches for"):
         RD.check(rid, {**r, "stretches": r["stretches"] + [copy.deepcopy(r["stretches"][0])]})
 
+
+
+def test_tracks_on_a_marsh_stretch_are_sunk_deep_in_the_mud():
+    """Roads' rule E.4 (DA-24, the roads carve): tracks a party left on a marsh stretch read as sunk deep in the mud; on firm ground
+    as before."""
+    from cybertron2.engine import signs as SG
+    w = World(load_spec(SPEC))
+    rid = next(iter(w.s["roads"]))
+    tr = {"road": rid, "pos": 1, "day": w.d, "kind": "tracks", "n": 2, "toward": "the next place", "by": []}
+    seen = {}
+    for terrain in ("marsh", "farmland"):
+        w.s["roads"][rid]["stretches"][0]["terrain"] = terrain
+        x = RD.trace_context(w, tr)
+        x.snow, x.heavy, x.snowed_over = False, False, False
+        seen[terrain] = [r["text"](x) for _, r in SG.true_rows(RD.TRACE, x) if r.get("knows") is None]
+    assert any("sunk deep in the mud" in t for t in seen["marsh"])
+    assert any("tracks going toward" in t for t in seen["farmland"]) and not any("mud" in t for t in seen["farmland"])
