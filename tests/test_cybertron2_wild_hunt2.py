@@ -135,7 +135,7 @@ def test_carrion_lying_in_an_area_draws_its_eaters(generated):  # noqa: F811
 
 
 def test_no_kind_is_named_in_the_party_code():
-    src = open("cybertron2/wild/parties.py").read().lower()
+    src = open("cybertron2/engine/features/wild/parties.py").read().lower()
     assert not any(k in src for k in WK.KINDS if len(k) > 3)
 
 

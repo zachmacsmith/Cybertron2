@@ -39,7 +39,7 @@ def test_no_kind_is_named_in_the_rule_code():
     """One registry, rules written once (wild_layer.md §3.2): the step, the engine's side and the land summary name no kind."""
     words = {w for name in list(WK.KINDS) + list(WK.LOADS) + list(WK.MARKERS) for w in re.findall(r"[a-z]+", name)
              if len(w) > 3 and w not in ("wild", "mice", "brown", "first", "frost")}
-    for path in ("cybertron2/wild/ecology.py", "cybertron2/wild/layer.py", "cybertron2/wild/areas.py", "cybertron2/wild/loads.py"):
+    for path in ("cybertron2/engine/features/wild/ecology.py", "cybertron2/engine/features/wild/layer.py", "cybertron2/engine/features/wild/areas.py", "cybertron2/engine/features/wild/loads.py"):
         tree = ast.parse(open(path).read())
         for node in ast.walk(tree):
             if isinstance(node, (ast.Module, ast.FunctionDef, ast.ClassDef)) and node.body and isinstance(node.body[0], ast.Expr) \
