@@ -140,7 +140,9 @@ READS = {  # per record kind: places that reach it from outside its owner
 # methods.py and rows.py keep their inner imports of data: data loads them while it is made.
 # imports inside functions 319 -> 317 (9 Dec, DA-24): the conditions moved to wild/conditions.py, and water.py's two inner imports
 # of layer, unused after it, are gone.
-OTHER = {"largest import cycle": 39, "imports inside functions": 317, "wild imports out of its folder": 101, "modules wild imports": 35, "wild slot kinds": 19,
+# wild imports out of its folder 101 -> 103 (9 Dec, DA-24): the wild plants and foraging moved to wild/foraging.py, move only; it
+# imports the core's parcels owner and data tables, which layer.py still needs too, counted per module. No new dependency.
+OTHER = {"largest import cycle": 39, "imports inside functions": 317, "wild imports out of its folder": 103, "modules wild imports": 35, "wild slot kinds": 19,
          "core reads of the packages": 48,
          "woods imports out of its folder": 6, "modules woods imports": 6, "woods slot kinds": 5}
 
