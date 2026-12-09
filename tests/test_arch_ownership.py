@@ -189,6 +189,9 @@ READS = {  # per record kind: places that reach it from outside its owner
 # (groups, pests, sites, vermin; herd_sickness) each counted, where layer.py was one; no new dependency.
 # farming's signs into farming (9 Dec, DA-24 item 3): the largest cycle 40 -> 41 (farming/signs.py, moved from signs.py, in the
 # same cycle, as herding's signs); imports inside functions 315 -> 316 (farming's interface loads its signs on first use).
+# life's interface (9 Dec, after the queue): the largest cycle 41 -> 42 (life/api.py joins it, as farming's api did: its lazy
+# load is an edge to life.py, which imports the engine); imports inside functions 316 -> 306 (the interface is a leaf, so the
+# thirteen modules that imported life.py inside functions import its interface at their top; learning.py keeps its own, a leaf).
 # Farming's names 46 -> 42: the core asks sign_view, crop_context and field_signs where it read the holdings and the crop itself.
 # farming's fields through one accessor (9 Dec, DA-24 item 3, landing A of the state move): the wild 106 -> 107 (wild/foraging.py
 # asks farming's interface for a parcel's fertility, which it read off the parcel); farming reached from features 6 -> 7 (the same
@@ -198,7 +201,7 @@ READS = {  # per record kind: places that reach it from outside its owner
 # 0 (FEATURE_RECORDS farming: s["farming"], read by nothing outside its folder). Names 45 -> 41: world registers farming's
 # primitives as one table (PRIMITIVES, for p_reap, p_set_share, p_shares); herding's trample asks trampled, where it read the
 # holding's record (field, record) and wrote its crop (crop_now) itself.
-OTHER = {"largest import cycle": 41, "imports inside functions": 316, "wild imports out of its folder": 107, "modules wild imports": 34, "wild slot kinds": 19,
+OTHER = {"largest import cycle": 42, "imports inside functions": 306, "wild imports out of its folder": 107, "modules wild imports": 34, "wild slot kinds": 19,
          "core reads of the packages": 48,
          "woods imports out of its folder": 7, "modules woods imports": 7, "woods slot kinds": 5}
 
@@ -212,7 +215,7 @@ FEATURES = {
     "building": {"core": 10, "features": 3, "outside": 3, "names": 68, "past interface": 16, "reads": 347},
     "wild": {"core": 1, "features": 0, "outside": 3, "names": 21, "past interface": 0, "reads": 0},
     "woods": {"core": 0, "features": 0, "outside": 2, "names": 4, "past interface": 0, "reads": 0},   # its interface (api.py), 9 Dec
-    "life": {"core": 10, "features": 1, "outside": 3, "names": 23, "past interface": 14, "reads": 0},
+    "life": {"core": 10, "features": 1, "outside": 3, "names": 23, "past interface": 0, "reads": 0},   # its interface (api.py)
 }
 
 

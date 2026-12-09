@@ -465,7 +465,7 @@ def slot_kinds(module="cybertron2.engine.features.wild.package") -> int:
 # The locality queue (DA-24): a feature carved whole has one public interface module; code outside its folder imports only that,
 # and reads none of its records. Counted per feature from the syntax tree.
 FEATURE_RECORDS = {"herding": ("herds",), "farming": ("farming",), "building": ("buildings",), "wild": (), "woods": (), "life": ()}
-FEATURE_INTERFACE = {"herding": "api", "farming": "api", "wild": "api", "woods": "api"}           # feature -> its interface module's name in its folder (e.g. "herding": "api"), once it has one
+FEATURE_INTERFACE = {"herding": "api", "farming": "api", "wild": "api", "woods": "api", "life": "api"}           # feature -> its interface module's name in its folder (e.g. "herding": "api"), once it has one
 
 
 def feature_use(feat) -> dict:
