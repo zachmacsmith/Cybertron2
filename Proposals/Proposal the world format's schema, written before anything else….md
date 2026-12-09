@@ -580,6 +580,33 @@ the world's layers before it, an edited layer among them. Under this design:
 - **Arch's society swap** (`architecture_society.md` §1, an arm with common land against held plots on the same land) is this:
   the society's fields rebuilt from `people` or `holdings` with other words.
 
+#### 6.11 Problems criticised and patched rather than solved (audit, 9 Dec)
+
+Zach asked, after the person spread (§6.9), which other criticisms were answered with a patch instead of a change of design. Four,
+and two smaller:
+1. **`gen/` as a channel between stages.** The first review's rule was that the report must not carry what a stage needs, and that
+   "declared working outputs" is where the dump comes back. §6 then sent the people's ties (feuds, debts) and holdings' purse for
+   each household through `gen/` for later stages to render: the report's fault under another name. The ties are world facts (a
+   debt is an agreement; a feud is a disputed claim and a line of history): the stage that decides them should write them where
+   they live. Better: holdings draws the feuds and debts as it makes the claims and agreements; minds renders the relations and
+   memories from the claims, agreements and history in the world; work reads the purse from the household's holding. `gen/` keeps
+   only what is truly the generator's: the places plan (site cells, households planned) and the like, for a build started at a
+   stage.
+2. **`skills.depth` moved, not removed.** Neon called it the `lore: false` pattern; §6.8 moved it from the world to the manifest
+   for the gate to read. The need goes instead: the build's gate reads the minds stage's words in the statement, and a run's start
+   does not re-run the generator's design checks on a built world (it checks the version and the world's id); a hand world has no
+   founders' lines to check.
+3. **Holdings and work patched three times to keep two stages** (a named exception; the gate inside holdings; the bars from the
+   rows). Each kept [[DV-13 The society is made in two stages|DV-13]]'s shape; none asked whether the gate's bars belong to holdings' own draw, which is what the rows-only
+   version finally says. The measurement (§6.7 step 1) decides it; if it fails, one stage, said plainly.
+4. **No generation at load, moved into a test helper.** Storing every amount means the 117 test sites that build worlds from dicts
+   need stocks from somewhere; "a fast default ecology part" is that generation again, called by tests. It is the right place for
+   it, but the cost (every such test calls it, or states its stocks) is not sized.
+5. Smaller: **readable ids numbered in content order** (`northby.field-2`) renumber when a parcel is added, the reason 07z took 01's
+   ids over 04's; acceptable only because a kept stage keeps its ids, which §6.6 should say as the reason. **`lines`** (each
+   household's planned crafts, tools and coin) has no home in §6.2 since people moved before holdings: it is holdings' purse and
+   tools, in the household's holding.
+
 ## Why
 
 - Zach asked for it as the first thing, and made it a rule ([[DV-17 Schema first|DV-17]]).
@@ -658,6 +685,7 @@ the world's layers before it, an edited layer among them. Under this design:
   `World.__init__`, scripted weather in the world's rules. Checked in the code: the people stage reads houses only for each
   household's place (`peoplegen/world.py:40-49`); the engine reads no land arrays; [[DA-18 The engine's restructure is built on one long-lived branch|DA-18]] moves the engine's half onto arch's
   branch.
+- **9 Dec 2026:** §6.11, an audit of criticisms patched rather than solved, after Zach asked.
 - **9 Dec 2026:** §6.9 and §6.10 after Zach asked whether a person spread across sections was decided or wanted, and whether a
   world can be rebuilt from a stage: the spread was never chosen; whole records with field ownership recommended ([[QV-27 Whether the world format groups each person|QV-27]]); rebuilding
   from a stage written down, with a variant key per stage.
