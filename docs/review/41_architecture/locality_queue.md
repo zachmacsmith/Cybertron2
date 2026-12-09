@@ -29,40 +29,69 @@ grazing, fodder, breeding, dung), `herd_capacity`; and the two-sided plough team
 
 ## Item 1: herding
 
-State on 9 Dec, evening (claude/arch-overhaul; the per-feature measure is tools/arch_measure.feature_use, the ratchet
+State on 9 Dec, night (claude/arch-overhaul at dc8361981; the measure is tools/arch_measure.feature_use, the ratchet
 tests/test_arch_ownership.py FEATURES).
 
-| measure | before (ef8ccf157) | now (5af24d864) |
-|---|---|---|
-| core modules importing herding | 9 (7 by the baseline script) | 11 (knowledge and layout ask its queries) |
-| other features importing herding | 2 (farming, the wild) | 2 (the same: item 2's pair, the wild's layer) |
-| outside the engine | 0 | 0 |
-| names used from outside | 38 | 48 (the queries, register_fuse, the act rows, not_ready, unready, remember, leading) |
-| modules imported past its interface | 0 (no interface) | 0: everything outside imports `herding.api` only |
-| outside direct reads of `s["herds"]` | 80 | 21 |
+| measure | before (ef8ccf157) | peak (mid-carve) | now |
+|---|---|---|---|
+| core modules importing herding | 9 | 11 | 10 |
+| other features importing herding | 2 (farming, the wild) | 2 | 3 (farming, the wild, the woods: the woods read herd records before, a dependency the measure did not see) |
+| outside the engine | 0 | 0 | 0 |
+| names used from outside | 38 | 48 | 37 |
+| modules imported past its interface | 0 (no interface: every importer reached its modules) | 0 | 0: everything outside imports `herding.api` only |
+| outside direct reads of `s["herds"]` | 80 | | 16 |
 
-What moved into engine/features/herding/ (each move only, behaviour check identical):
-- `api.py`: the one interface; the records at the top, behaviour loaded on first use.
-- `husbandry.py`: the acts on a herd (herd, milk, slaughter), driving, herd capacity, the herds' feeding, the herd readiness checks
-  (from farming's farm.py and knowledge.py).
-- `signs.py`: the herd, fence and slaughter sign rows and contexts, and the driven signs (from engine/signs.py).
-- `road.py`: herds met on the road, groups breaking off a driven herd, their fuse kinds and calls (from roads.py).
+Rule by rule (E):
+1. Outside imports only the interface: yes (0 past it).
+2. Nothing outside reads its records: 16 left. 12 are the wild's (layer 10, renewal 1, signs 1), on lane 2's split (wild_split_map.md).
+   4 are tools reading a saved world's herds (capacity/levels.py 167, capacity/model.py 86, landgen/economy.py 114 and 213); the
+   saved state is the published shape (world_schema.md), so they read it as c2viz does.
+3. The core reaches it through its interface or a slot: yes; the core calls it by name (rule D).
+4. A small behaviour change touching only its folder: beasts housed in stalls in winter are not counted as grazing (f945700f6;
+   its test 004c719f0 is in tests/, where herding's tests stay for now). The whole diff:
+
+```diff
+@@ -244,7 +244,9 @@ def feed(w, rec):   (engine/features/herding/husbandry.py)
+         PA.dunged(w, node, pid, round(dS + n * float(cp["dung"]) * kept / year, 4))
+-        PA.grazed(w, node, pid, n)
++        out = int(round(n * (1 - stalled)))                                    # the beasts out on it, not those in the stalls (D2-45)
++        if out > 0:
++            PA.grazed(w, node, pid, out)
+         HG.recount(w, node, hid)
+```
+
+Typed fields (rule C): a herd's fields declared once with type, unit and default (state.FIELDS, SPEC for the world file),
+checked at load naming the herd and field; the per-read defaults removed.
+
+What moved into engine/features/herding/ (each move only, behaviour check identical, unless stated):
+- `api.py`: the one interface; the records' queries at the top, behaviour loaded on first use.
+- `husbandry.py`: the acts on a herd (herd, milk, slaughter) as one yield table (YIELDS), driving, herd capacity, feeding, the
+  readiness check, the beasts one may work (from farming's farm.py).
+- `signs.py`: the herd, fence, slaughter and driven sign rows and contexts (from engine/signs.py).
+- `road.py`: herds met on the road, groups breaking off a driven herd, their fuse kinds (from roads.py).
 - `rows.py`: the drive act's verb row and act shape (from verbs.py).
-- `state.py`: named queries answering ids, names and places (QA-76), finding a herd by a word (from Here.herd).
-- `herds.py`: remembering one's beasts (from perceive.py), the beasts one leads (from Here.led).
+- `state.py`: named queries answering ids, names and places (QA-76): where a herd is (place), the herds at a place or on a
+  parcel (names_at), grazed parcels (grazing_at), a herd by a word (find).
+- `herds.py`: remembering one's beasts (from perceive.py), the beasts one leads (from Here.led), a herd straying into a crop at
+  dawn (from day.py).
 
-The 21 reads left: the wild's layer 10, renewal 1 and signs 1 (after the wild's split, lane 2); farming's plough team (2) and
-grazing (1), the woods' grazing (1), the night's stray into a crop in day.py (1): item 2's pair; capacity (2) and landgen (2),
-the tools.
+How the names came down from 48: merges of names that answered one question (parcel_of and home_at into place; on_parcel into
+names_at; led_name into leading; KINDS and act into YIELDS; pack_with into pack_oxen, a stated behaviour change in a rare case);
+dead code removed (unready, unreachable: knowledge.ready hands herd, milk and slaughter to farming's ready before its own
+branch). One name added (working) to take two record reads and a herd's roles out of farming.
 
-Found and fixed on the way: the husbandry move left farm.ready calling `herd_capacity` (NameError when every herd on a field
-was watched today, untested); the sign move made the run record import the wild's signs when the wild is off (the unplug
-test); the road move registered the herd fuse kinds only on the first night on a road (now when the day loads).
+What is left of herding's 37 names, by who uses them (a name used in two files counts in each): Here 9 (its herd forwarders),
+verbs 6 (the drive act's row, shapes and handler, the yields, watch, own_or_free), farming 5 (ROLE_WORD, names_at, not_ready,
+own_or_free, working), the wild's layer 4 (lane 2), the night 4, signs 4, the day 3, the world 3 (seed, primitives, pack oxen),
+perceive 2, roads 2, layout 1, the woods 1, founders 1 (frozen, OA-14).
 
-Left for item 1: typed fields (rule C, in hand: FIELDS in state.py, checked at load); the demonstration change (rule E.4);
-herding's tests stay in tests/ for now (they share modules with farming and roads).
+Found and fixed on the way: farm.ready called `herd_capacity` after the husbandry move (NameError, untested); the run record
+imported the wild's signs with the wild off (the unplug test); the road's fuse kinds registered only on the first night on a road;
+farm.py's dropped re-export of `head` broke four tests and c2viz (fixed in d1a4bc332 and 4a2db5f31).
 
-## Item 2: farming and herding uncoupled through the parcel (in hand)
+Withdrawn: QA-80 (the wild's renewal asking a herd's 'count': herds do carry it).
+
+## Item 2: farming and herding uncoupled through the parcel
 
 The smallest form (DA-24): a physical quantity at the parcel, written by one feature through a named operation of the parcels'
 owner, with a unit, read by the other without importing it.
@@ -82,5 +111,13 @@ Left as imports, and why (they do not fit a quantity at the parcel):
   amount eaten depends on what stands. A quantity would need farming to answer "what stands" before herding writes, a two-way
   exchange inside one night step.
 - the trampled sign (herding/signs.py): reads farming's crop for its kind and what was trampled.
-- the plough team (farm.py): farming asks which oxen it may use (`own_or_free`, `ROLE_WORD`) and reads herd records.
-- the readiness dispatch: farming's `ready` hands herd acts to herding's `not_ready`.
+- the stray at dawn (now herding's `stray`): reaps the crop it broke into, by what stands in each holding.
+- the plough team: farming asks herding's `working` for the beasts it may use, `own_or_free` for whose they are, and `ROLE_WORD`
+  for their words. It reads no herd record now, but it imports herding: a team is beasts, and their number and holders are
+  herding's.
+- the readiness dispatch: farming's `ready` hands herd acts to herding's `not_ready` (the act table sends a parcel's acts to
+  farming first).
+
+The pair's imports after item 2: herding imports farming in herds.py (trampling, the stray: FM.standing, FM.record, HL.crop_now)
+and signs.py (the trampled sign: FM.standing, FM.main_crop); husbandry.py no longer imports farming. Farming imports herding in
+farm.py only (working, own_or_free, names_at, not_ready, ROLE_WORD).
