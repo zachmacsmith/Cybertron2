@@ -370,7 +370,7 @@ keys are also a declared input of the ecology stage, and a world built under the
 
 #### 6.2 Sections and parts: coarse domains, one writer a part
 
-The world is twelve sections. A section is a coarse domain, not one of arch's feature files: features register their fields
+The world is thirteen sections. A section is a coarse domain, not one of arch's feature files: features register their fields
 inside a section (enclosure declares `farming.<parcel>.fence`, writing declares `buildings.<b>.lines`), and the schema is the
 union of those declarations, checked as one. So arch can split and merge feature files without moving the format (neon's point).
 
@@ -383,8 +383,8 @@ by an id.
 |---|---|---|---|
 | `rules` | `format`, `world_seed`, calendar, physics overrides, climate settings, lifespan, children, ages, packs and packs off, shelter levels, `memory.kept`, `runs_set_nights`; the wild's switches (`knobs`, `kinds_off`, `runs_off`, `resident_fish`, `history_years`, `legend_scale`, `methods_known`) | stated | the kernel, all through the run |
 | `land` | `grid.json` (the grid; each array's dtype, unit and code table) and `cells.npz` (height, water, soil, temperature, rain, rivers, springs), SI units | land | not the engine today; the viewer and the later stages |
-| `places` | places (name, text, unexplored, xy, elevation, rain); parcels in one flat table (place, name, cover, size, side, height, adjacency, text, terrain, soil, ground, ecosystem, land properties, base fertility, spring, water body); water bodies (kind, type, parcels); roads; the wild land's areas; the mineral stocks the land fixes (quarry, seam, brine); `places/cells.npz` (parcel, area, settled cover and ecosystem) | places | places, roads, waters, the wild layer |
-| `ecology` | each living stock at day 0 as amounts only (`S`, `K`, its kind, the willow's `K0`): each parcel's trees, young growth, dead wood, grass, plants, game, willow, shallows; each water body's fish; the wild state after its spin-up (populations, sites, legends, runs) and the history worth keeping | ecology | woods, grass, the wild layer, waters |
+| `places` | places (name, text, unexplored, xy, elevation, rain); parcels in one flat table (place, name, cover, size, side, height, adjacency, text, terrain, soil, ground, ecosystem, land properties, base fertility, spring, water body); water bodies (kind, water type from the land, parcels); roads; the wild land's areas; the mineral stocks the land fixes (quarry, seam, brine); `places/cells.npz` (parcel, area, settled cover and ecosystem) | places | places, roads, waters, the wild layer |
+| `ecology` | each living stock at day 0 as amounts only (`S`, `K`, its kind, the willow's `K0`): each parcel's trees, young growth, dead wood, grass, plants, game, willow, shallows; each water body's fish, held once on the body and on none of its parcels ([[D2-229 One fish stock per water body|D2-229]]); the wild state after its spin-up (populations, sites, legends, runs) and the history worth keeping | ecology | woods, grass, the wild layer, waters |
 | `kin` | each person's parents, partner, `born_line`, `widowed_of`; the dead's genealogy (`tree`) and the family history | people | life |
 | `bodies` | each person's name, sex, born, starting place (optional: by default their house's), frailty, attack, defence, pregnancy and `gap_until`, wounds, hunger | people | the body, life |
 | `society` | **membership:** households (name, place, members, head, role in the household, rules) | people | households (the home, life events) |
@@ -394,7 +394,7 @@ by an id.
 | `herds` | each herd: parcel, home, kind, cows, oxen, bulls, young, in milk | holdings | herds |
 | `things` | loose things on a parcel or a road (piles, carcasses, set gear, caches) | holdings, or stated | things |
 | `work` | each person's knowledge (`knows`, every method included, the load adding none), `aware_of`, livelihood and livelihoods, crafts first, trade, concerns, aim, band, specialism, apprentice; what each carries (coin, food, gear); each household's livelihood rows; who keeps which building or herd | work | knowledge, livelihoods, hands |
-| `minds` | each person's kept lines (the founders' lines, customs and family lore, rendered), places, hidden ways and things known, relations, memories, interests, notes, pinned; `skills.depth` ([[DV-15 The minds stage reads its own words in the statement, under…|DV-15]]'s arm) | minds | minds, noticing |
+| `minds` | each person's kept lines (the founders' lines, customs and family lore, rendered), places, hidden ways and things known, relations, memories, interests, notes, pinned | minds | minds, noticing |
 
 Changes from my reply of 9 Dec, with whose they are:
 - **`farming` was missing** (neon). **Customs are the minds'** (neon; [[DV-15 The minds stage reads its own words in the statement, under…|DV-15]]): a built world holds them only as kept lines; a hand
@@ -404,6 +404,13 @@ Changes from my reply of 9 Dec, with whose they are:
   marriage.
 - **What a person carries is `work`'s,** reading the purse holdings plans for each household from `gen/`.
 - **Coarse domains, not feature files** (neon).
+- **One shape for goods** (neon's final note): a building's store, a thing lying somewhere and what a person carries are three
+  parts with three writers, so each holds its goods in one declared sub-schema, `goods` (`{goods: {item: amount}, wear, pieces}`,
+  the shape of today's containers), and a conservation check sums one shape.
+- **The water type is the places stage's,** from the land (the body's kind and the big river's measure), not the ecology's as
+  §3.2 has it for today's file; the shallows are stored amounts (§6.5), so nothing at load needs the wild model for it.
+- **`children` is one record,** `{active: bool, dial}`: today's files write `children: {on: ...}`, which YAML reads as a boolean key
+  (`combe.yaml` loads as `{True: True, dial: low}`); no key in the format is named `on`, `off`, `yes` or `no`. Migrated once.
 
 **The people stage's ties.** The people build also draws the feuds and debts between households (`engine/generate.py:198-226`):
 a feud adds a second claim to a field, a debt adds an agreement, and both write relations and memories. Under §6.2 those have
@@ -501,14 +508,19 @@ statement ─► land ─► places ─► ecology ─► people ─► holdings
 Arch restructures the engine on one long-lived branch (`claude/arch-overhaul`, [[DA-18 The engine's restructure is built on one long-lived branch|DA-18]], 9 Dec), and Zach said no one else should
 work on the engine meanwhile. So the engine's half is done on or with that branch:
 
+0. **When [[QV-25 The world format|QV-25]] is decided,** §1 to §5 move to the session notes (`02zzzq_pipeline/world_schema/as_today.md`) with a line here
+   pointing to them, so the file holds one design; and PR #25 is split first ([[OV-25 Split PR 25 before any merge|OV-25]]), so §6 is not built on the prototypes' dumps.
 1. **Measure the gate** (§6.3): rows-only bars against the full gate on the five generated worlds. It decides between two stages
-   and one.
+   and one. Today only P3 and M1 bar a living (`society.py:500-502`); the checks that read people (M2, M6, P1, P2) refuse at the
+   end and never redraw, so they are counted too, to see whether a rows-only holdings would leave more worlds refused at the end.
 2. **The sections and parts agreed with arch** in one pass (with 37.4 for the wild state and the stocks), §6.8's orphans and
    doubles settled first.
-3. **c2viz builds alone:** the schema module and its fragments, `world_format.load` for both forms and the `people:` router, the
+3. **c2viz builds, from arch's branch, with no engine code:** the schema module and its fragments, `world_format.load` for both forms and the `people:` router, the
    validation and its test, the one-shot migration script for the 53 files (run, not committed over them), the fast default
    ecology part, and the generator writing `sections/` and `gen/` in §6.3's order (`layers.py`'s dumps and diffs deleted).
-4. **The engine's cut, on arch's branch:** `World` built from the sections, the old loader, the renames and `_unit` deleted, the
+4. **The engine's cut, on arch's branch, at the same time as 3, not after it:** arch wires `World` to `world_format.load` once the
+   sections are agreed (step 2), so the generator's new output can run the engine and the gate from the start, and no bridge from
+   sections back to today's `world.yaml` is ever written (neon's final note). Then: `World` built from the sections, the old loader, the renames and `_unit` deleted, the
    migrated files committed, the load-time generation removed (each move deleting one of the generator's `World` calls).
 5. **Then** the range tool ([[WV-11 The ensemble tool|WV-11]]) and the rest of the lean build go on against the format.
 
@@ -521,7 +533,8 @@ From the first review's survey (not walked again on this revision). The keys §6
 | the wild's switches, `runs_set_nights` | `rules` |
 | `systems` | a rename of `packs`, migrated once |
 | `gate.waive`, `gates` | the run (the start gate is the run's door) |
-| `skills.depth`, `interests`, `pinned` | `minds` |
+| `interests`, `pinned` | `minds` |
+| `skills.depth` | the making: the minds stage's own words ([[DV-15 The minds stage reads its own words in the statement, under…|DV-15]]), recorded in the manifest; the gates that turn the founders' checks to report read it there (`gate_check.py:46`); not a world key (a flag that only says how the world was made is `lore: false` again, neon's point) and not a waiver each run must remember |
 | `generated` | the making's manifest |
 | a parcel's `ground` | `places` |
 | `born_line`, `widowed_of` | `kin` |
@@ -613,6 +626,11 @@ review found it read in two forms).
   `World.__init__`, scripted weather in the world's rules. Checked in the code: the people stage reads houses only for each
   household's place (`peoplegen/world.py:40-49`); the engine reads no land arrays; [[DA-18 The engine's restructure is built on one long-lived branch|DA-18]] moves the engine's half onto arch's
   branch.
+- **9 Dec 2026:** neon's final notes (pasted by Zach, [[DV-9 Text Zach pastes from another model|DV-9]]), checked: the section count corrected to thirteen; the water type given
+  to places; fish held once on the body; one `goods` sub-schema; `children` as `{active, dial}` (checked: `combe.yaml` loads with a
+  boolean key); `skills.depth` out of the world into the making (neon proposed a run waiver; kept with the world's making instead,
+  so an arm does not depend on each run); §1 to §5 to move out once [[QV-25 The world format|QV-25]] is decided; the engine's cut at the same time as c2viz's
+  build, so no bridge is written; PR #25 split first.
 - **9 Dec 2026:** §6 revised after a second review (`fable_review_2.md`, asked for by Zach), its claims checked in the code:
   - the gate inside holdings was the single economy stage under two names (the fill writes all of `work`); replaced by the bars
     taken from the household's rows (P3 and M1 need no person's knowledge, read at `gate_check.py:72-84`, `gates.py:176-190,

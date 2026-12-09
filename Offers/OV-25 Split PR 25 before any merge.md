@@ -19,3 +19,7 @@ updated: "2026-12-09"
 
 ## Linked
 - parent: [[WV-8 The lean generator rebuild, built|The lean generator rebuild, built (WV-8)]]
+
+
+## Mentioned by
+- [[Proposal the world format's schema, written before anything else…|Proposal: the world format's schema, written before anything else…]]
