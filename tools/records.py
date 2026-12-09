@@ -1239,15 +1239,13 @@ def cmd_land(main="main", push_main=False, to=None, pr=True, dry=False) -> int:
     git("worktree", "add", "--detach", "-q", wt, ref, check=True)
     try:
         made = 0
-        for c, rec, other in picks:
-            wgit("cherry-pick", "--no-commit", "--allow-empty", c, check=False)
-            for f in other:                                 # code stays on its branch
-                if wgit("cat-file", "-e", f"HEAD:{f}", check=False).returncode == 0:
-                    wgit("checkout", "HEAD", "--", f)
-                else:
-                    wgit("rm", "-q", "--cached", "-f", "--ignore-unmatch", "--", f)
-                    if os.path.exists(os.path.join(wt, f)):
-                        os.remove(os.path.join(wt, f))
+        for c, rec, other in picks:                         # its record files' changes only: code stays on its branch (a code
+            files_ = [f for f in rec if f not in views]       # file moved on the branch is never matched to main's old path;
+            diff = git("diff", "--binary", f"{c}^", c, "--", *files_) if files_ else ""   # the views are rendered after)
+            if diff.strip():
+                r = subprocess.run(["git", *cfg, "apply", "--3way", "--index"], cwd=wt, input=diff, capture_output=True, text=True)
+                if r.returncode and not wgit("diff", "--name-only", "--diff-filter=U").stdout.strip():
+                    raise SystemExit(f"land: {c[:8]}'s record files do not apply to {main}: {(r.stderr or r.stdout).strip()[-300:]}")
             for v in views:
                 wgit("checkout", "HEAD", "--", v, check=False)
             stuck = [f for f in wgit("diff", "--name-only", "--diff-filter=U").stdout.split("\n") if f]
