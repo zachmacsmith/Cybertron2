@@ -47,6 +47,15 @@ ALL_RIGHTS = ("access", "withdrawal", "management", "exclusion", "alienation")
 MEMBER_RIGHTS = ("access", "withdrawal")                        # holding.md: members work it; the head manages it
 
 
+
+def _goods(rows, whose) -> dict:
+    """A world file's goods for a container, each a known item: a package's goods with the package off are refused by name."""
+    out = {k: float(v) for k, v in (rows or {}).items()}
+    unknown = sorted(k for k in out if k not in ITEMS)
+    if unknown:
+        raise ValueError(f"{whose}: no item {', '.join(map(repr, unknown))} (its package is not installed: packages.INSTALLED)")
+    return out
+
 class Refused(Exception):
     """An act the world does not allow (the agent is told why)."""
 
@@ -158,7 +167,7 @@ class World:
         lo, hi = self.p["frailty"]
         blo, bhi = self.p["combat"]["base"]
         cid = f"hands:{name}"
-        s["containers"][cid] = {"kind": "hands", "of": name, "goods": {k: float(v) for k, v in (a.get("holdings") or {}).items()}, "wear": {}}
+        s["containers"][cid] = {"kind": "hands", "of": name, "goods": _goods(a.get("holdings"), name), "wear": {}}
         born = a.get("born")
         stage = a.get("stage", "adult")
         if born is not None:
@@ -184,7 +193,7 @@ class World:
         from cybertron2.engine import buildings as BL
         s = self.s
         cid = f"stock:{bid}"
-        goods = {k: float(v) for k, v in (b.get("stock") or {}).items()}
+        goods = _goods(b.get("stock"), f"building {bid}")
         s["containers"][cid] = {"kind": "stock", "of": bid, "goods": goods, "wear": {}}
         fittings = {FITTING_ALIAS.get(k, k): v for k, v in (b.get("fittings") or {}).items()}
         rooms = BL.seed_rooms(b, fittings, goods)                              # floor enough for what is in it (02zh §1)
@@ -1240,7 +1249,7 @@ def seed_things(w, spec) -> None:
         for k in ("of", "body", "died", "cause"):                         # a body lying there (seeded remains)
             if k in t:
                 w.s["containers"][cid][k] = t[k] if k != "died" else -int(t[k])
-        w.s["containers"][cid]["goods"] = {k: float(v) for k, v in (t.get("goods") or {}).items()}
+        w.s["containers"][cid]["goods"] = _goods(t.get("goods"), cid)
         w.s["containers"][cid]["day"] = -int(t.get("age", 1))
         for who in t.get("known_by") or []:
             w.s.setdefault("_seed_things", []).append((who, cid))
