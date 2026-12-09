@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PROBE = '''
 import builtins, sys
 from cybertron2.engine import packages as PK
-PK.INSTALLED = ()
+PK.INSTALLED = tuple(m for m in PK.INSTALLED if m != "cybertron2.wild")
 real = builtins.__import__
 def guard(name, globals=None, locals=None, fromlist=(), level=0):
     if name.startswith("cybertron2.wild") or (name == "cybertron2" and fromlist and "wild" in fromlist):

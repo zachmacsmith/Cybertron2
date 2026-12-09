@@ -99,8 +99,12 @@ READS = {  # per record kind: places that reach it from outside its owner
 # buildings writes 4 -> 3, the core's reads of the packages 44 -> 45 (9 Dec, LA-7): a weir's crew, gap and sections are the wild's
 # fields, given by its building.made point and written by the buildings' owner (given), where world.py wrote them: one read site
 # more for the one write gone.
-OTHER = {"largest import cycle": 39, "imports inside functions": 400, "wild imports into the engine": 146, "engine modules wild imports": 28, "wild slot kinds": 19,
-         "core reads of the packages": 45}
+# the woods moved out as a package (9 Dec, WA-19, QA-68): the core's reads of the packages 45 -> 46 (place.stocks, its seeding at a
+# world's making), the largest import cycle 39 -> 38 and imports inside functions 400 -> 399 (forests left the engine); the woods'
+# own measures start at its move: 6 import statements into 6 engine modules, 3 slot kinds.
+OTHER = {"largest import cycle": 38, "imports inside functions": 399, "wild imports into the engine": 146, "engine modules wild imports": 28, "wild slot kinds": 19,
+         "core reads of the packages": 46,
+         "woods imports into the engine": 6, "engine modules woods imports": 6, "woods slot kinds": 3}
 
 
 def test_writes_outside_each_owner_only_fall():
@@ -120,5 +124,8 @@ def test_the_structure_measures_only_fall():
     got = {"largest import cycle": M.largest_cycle(), "imports inside functions": M.imports_inside_functions(),
            "wild imports into the engine": s, "engine modules wild imports": m, "wild slot kinds": M.slot_kinds(),
            "core reads of the packages": M.package_reads()}
+    ws, wm = M.package_imports("woods")
+    got.update({"woods imports into the engine": ws, "engine modules woods imports": wm,
+                "woods slot kinds": M.slot_kinds("cybertron2.woods.package")})
     over = {k: (n, OTHER[k]) for k, n in got.items() if n > OTHER[k]}
     assert not over, f"rose (now, ceiling): {over}"
