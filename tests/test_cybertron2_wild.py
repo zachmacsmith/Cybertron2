@@ -38,7 +38,7 @@ def test_no_kind_is_named_in_the_rule_code():
     """One registry, rules written once (wild_layer.md §3.2): the step, the engine's side and the land summary name no kind."""
     words = {w for name in list(WK.KINDS) + list(WK.LOADS) + list(WK.MARKERS) for w in re.findall(r"[a-z]+", name)
              if len(w) > 3 and w not in ("wild", "mice", "brown", "first", "frost")}
-    for path in ("cybertron2/wild/ecology.py", "cybertron2/engine/wild.py", "cybertron2/wild/areas.py", "cybertron2/wild/loads.py"):
+    for path in ("cybertron2/wild/ecology.py", "cybertron2/wild/layer.py", "cybertron2/wild/areas.py", "cybertron2/wild/loads.py"):
         tree = ast.parse(open(path).read())
         for node in ast.walk(tree):
             if isinstance(node, (ast.Module, ast.FunctionDef, ast.ClassDef)) and node.body and isinstance(node.body[0], ast.Expr) \
@@ -92,7 +92,7 @@ def test_with_the_pack_the_ecology_runs_each_night_and_replays(generated):
 
 def test_wild_kinds_eat_from_the_crops_in_a_home_area(generated):
     w = build(generated)
-    m = __import__("cybertron2.engine.wild", fromlist=["model"]).model(w)
+    m = __import__("cybertron2.wild.layer", fromlist=["model"]).model(w)
     st = w.s["wild"]["state"]
     home = [i for i in range(m.n) if m.home[i]]
     st["pop"]["brown hare"] = [x * (40.0 if i in home else 1.0) for i, x in enumerate(st["pop"]["brown hare"])]
@@ -129,7 +129,7 @@ def test_movement_keeps_the_count():
 def _summer_world(generated, kind="wild boar"):
     """A wooded village in summer with a group of the kind near it and a standing crop on its fields."""
     w = build(generated, history=2)
-    from cybertron2.engine import wild as WL
+    from cybertron2.wild import layer as WL
     m = WL.model(w)
     st = w.s["wild"]["state"]
     land = w.s["wild"]["land"]
@@ -670,7 +670,7 @@ def _autumn_wood(generated, people=6, knows=None):
     world["calendar"] = {"season": "autumn", "day": 2, "season_days": 8}
     world["agents"] = {f"G{i}": {"household": "Ash", "stage": "adult", "sex": "f", "at": "s1", "knows": dict(knows or {})} for i in range(people)}
     w = build(world, history=2)
-    from cybertron2.engine import wild as WL
+    from cybertron2.wild import layer as WL
     w.s["today"] = DY.blank_today()
     wood = next(p for p in w.s["parcels"].values() if p["node"] == "s1" and p["cover"] == "forest" and "hazel nuts" in p["res"])
     return w, WL, wood
@@ -846,7 +846,7 @@ def test_digging_out_the_earth_in_spring_takes_the_cubs(generated):
     world["calendar"] = {"season": "spring", "day": 3, "season_days": 8}
     world["agents"] = {f"D{i}": {"household": "Ash", "stage": "adult", "sex": "m", "at": "s1", "knows": {}} for i in range(20)}
     w = build(world, history=2)
-    from cybertron2.engine import wild as WL
+    from cybertron2.wild import layer as WL
     w.s["today"] = DY.blank_today()
     m, ri = _ring(w, WL)
     w.s["wild"]["state"]["pop"]["fox"][ri] = 30.0 / m.km2[ri]
@@ -859,12 +859,12 @@ def test_digging_out_the_earth_in_spring_takes_the_cubs(generated):
 
 
 def test_mowing_in_early_summer_may_turn_up_a_roe_kid(generated):
-    from cybertron2.engine import wild as WL0
+    from cybertron2.wild import layer as WL0
     world = copy.deepcopy(generated)
     world["calendar"] = {"season": "spring", "day": 7, "season_days": 8}
     world["agents"] = {f"M{i}": {"household": "Ash", "stage": "adult", "sex": "m", "at": "s1", "knows": {}} for i in range(30)}
     w = build(world, history=2)
-    from cybertron2.engine import wild as WL
+    from cybertron2.wild import layer as WL
     w.s["today"] = DY.blank_today()
     m, ri = _ring(w, WL)
     w.s["wild"]["state"]["pop"]["roe deer"][ri] = 60.0 / m.km2[ri]
@@ -1010,7 +1010,7 @@ def test_a_heronry_troubled_in_spring_leaves_for_good_and_a_hard_winter_halves_i
     world["calendar"] = {"season": "spring", "day": 2, "season_days": 8}
     world["agents"] = {}
     w = build(world, history=2)
-    from cybertron2.engine import wild as WL
+    from cybertron2.wild import layer as WL
     sid, pid = _a_site(w, "heronry")
     for _ in range(6):                                                                 # quiet work: they stay
         w.s["events"] = [{"kind": "work", "actor": "x", "about": [f"parcel:{pid}"], "tech": "firewood"}]
@@ -1039,7 +1039,7 @@ def test_rooks_pull_the_young_corn_beside_the_rookery_and_a_watch_keeps_them_off
         world["calendar"] = {"season": "spring", "day": 2, "season_days": 8}
         world["agents"] = {}
         w = build(world, history=2)
-        from cybertron2.engine import wild as WL
+        from cybertron2.wild import layer as WL
         sid, site = next((k, v) for k, v in w.s["wild"]["sites"].items() if v["kind"] == "rookery")
         field = next(q for q in w.s["parcels"][site["parcel"]]["adj"] if w.s["parcels"][q]["cover"] == "field")
         par = w.s["parcels"][field]
@@ -1056,7 +1056,8 @@ def test_a_beaver_dam_floods_the_meadow_breaking_it_drains_it_and_the_beavers_re
     world = copy.deepcopy(generated)
     world["agents"] = {"Bo": {"household": "Ash", "stage": "adult", "sex": "m", "at": "s4", "knows": {}}}
     w = build(world, history=2)
-    from cybertron2.engine import wild as WL, night as N
+    from cybertron2.engine import night as N
+    from cybertron2.wild import layer as WL
     w.s["today"] = DY.blank_today()
     sid, site = next(((k, v) for k, v in w.s["wild"]["sites"].items() if v["kind"] == "lodge"), (None, None))
     if sid is None:
@@ -1164,7 +1165,7 @@ def test_the_vole_phase_clock_steps_a_year_at_a_time_in_order():
                          "generate": {"seed": 7, "configuration": "settled lowland and frontier", "spacing_km": 8.0, "settlements": 4}})[0]
     world.setdefault("agents", {})
     w = build(world, history=1)
-    from cybertron2.engine import wild as WL
+    from cybertron2.wild import layer as WL
     m = WL.model(w)
     st = copy.deepcopy(w.s["wild"]["state"])
     Y = w.year_days()

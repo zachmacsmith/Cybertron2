@@ -1,9 +1,9 @@
 """The river's gear (proposals/river_and_water.md §3b; D2-210, D2-213; W-69, 20 Nov): the weir in sections, and the gear sharing a run.
 
-Unit seams (D2-244, feature_packages.md §9): pure functions over the state's records and WATER_WORKS; the engine (engine/wild.py,
+Unit seams (D2-244, feature_packages.md §9): pure functions over the state's records and WATER_WORKS; the engine (wild/layer.py,
 engine/verbs.py) calls them, so the cut into feature packages can move this whole.
   - data: WATER_WORKS["weir"] (`position`, `material`, `footing`) and ["trap"]; a weir's `sections` record on its building;
-  - verbs: none of its own (verbs._monument, _weir_part and _weir_mend cost a section by `cost`);
+  - verbs: none of its own (weir.py: river_site, part and repair cost a section by `cost`);
   - signs: none (signs read a weir's `sections` and `broke` as before);
   - processes: `share_run`, called by wild._runs_night for each village's stretch of river.
 

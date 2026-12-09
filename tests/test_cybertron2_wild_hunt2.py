@@ -5,7 +5,8 @@ import copy
 
 import numpy as np
 
-from cybertron2.engine import parties as HP, verbs as V, wild as WL
+from cybertron2.engine import parties as HP, verbs as V
+from cybertron2.wild import layer as WL
 from cybertron2.engine.data import TECHNIQUES
 from cybertron2.engine.here import Here, Mind
 from cybertron2.wild import ecology as EC, kinds as WK

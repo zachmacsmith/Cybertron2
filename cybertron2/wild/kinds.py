@@ -264,7 +264,7 @@ EXPERT_KILL = {"wolf": "by the tracks a pack of four or five; they will be back 
                "murrain": "the murrain: the beasts that live through it will not take it again; burn this one and keep the rest from it",
                "swine fever": "swine fever: the carcass keeps it; burn it, and keep the pigs from the wood"}
 # ---------------------------------------------------------------------- the conditional layers (wild_systems.md §6, L0-L3; 02zq)
-# Conditions (engine/wild.cond): seasons {si: (first day, last)}; frozen_run n (engine days frozen in a row); snow; mast [levels]
+# Conditions (wild/layer.cond): seasons {si: (first day, last)}; frozen_run n (engine days frozen in a row); snow; mast [levels]
 # (this autumn's; mast_last: last autumn's); hungry x (1 - condition in the ring); pressure x (hunting on the ring); hard_winter n
 # (frozen days last winter); rain_after_dry; tomorrow {frozen | rain}; wet; open_water ("open" | "crowded" | "frozen over": the cold's
 # push on the village's land, OPEN_WATER); not {...}. Effects while true: drive (x), bold (scares
@@ -391,7 +391,7 @@ EXPERT_SIGNS = {
 }
 # the cold's push (brief 5 §4, D2-209): frost on the land drives a kind of the wet ground and the water (PUSHED) onto the water still
 # open at the village. Of an area's water (wild/areas.py), the small waters (the marsh's pools, brooks, ponds) freeze over after
-# `hold` hard nights in a row (engine/wild.frozen_run), a big river (big_river_km) later, a lake (lake_km2) last. Taken at the
+# `hold` hard nights in a row (wild/layer.frozen_run), a big river (big_river_km) later, a lake (lake_km2) last. Taken at the
 # water (a water parcel, or a parcel a river runs through; a brook's only while the small waters are open), such a kind is at its
 # land's density times its wet ground and water over the water still open, at most `most`: crowded; with no open water left none
 # are on it (gone to open water further off), and they come back on the thaw, fewer by what the great freeze took (REGIMES). An
@@ -447,7 +447,7 @@ PHASES = {"voles and mice": {"order": ["low", "increase", "peak", "crash"],
                              "breed": {"low": 0.4, "increase": 1.6, "peak": 1.0, "crash": 0.1},
                              "die": {"low": 0.08, "increase": 0.0, "peak": 0.04, "crash": 0.5},
                              "hard_winter": 3, "mast_ahead": True}}
-# kinds that follow the harvest into the stores: how far a full barn can raise what they find there (engine/wild._follow_harvest)
+# kinds that follow the harvest into the stores: how far a full barn can raise what they find there (wild/layer._follow_harvest)
 FOLLOW_HARVEST = {"rats": 1.0, "voles and mice": 0.5}
 # hunted kinds leaving a hunted area (a share a day for each unit of pressure); pressure added by a hunt, a kill, a crew; its fading
 HUNTED = {"flee": {"red deer": 0.18, "roe deer": 0.12, "wild boar": 0.09}, "hunt": 0.25, "kill": 0.3, "crew": 0.5, "fade": 0.75}   # brief 4 §2.8
@@ -601,7 +601,7 @@ HUNT_NOTICES = {
     "brown bear": [R("knows", "sight", 0.7, (0, 0), "great claw marks high on a beech, and a stone rolled over"),
                    R("expert", "sight", 0.7, (0, 0), "one bear ranges these woods, {fat}: {hunger}")],
 }
-# the state an expert reads in a hunt's notices: a kind's condition, its wariness, its hunger (engine/wild._notices)
+# the state an expert reads in a hunt's notices: a kind's condition, its wariness, its hunger (wild/layer._notices)
 FAT_WORDS = ((0.75, "fat and in good fettle"), (0.45, "in fair condition"), (0.25, "lean"), (0.0, "starving"))
 WARY_WORDS = ((1.0, "wary from the hunting, lying up by day"), (0.3, "a little wary"), (0.0, "unwary"))
 HUNGER_WORDS = ((0.5, "hungry enough to come in to the herds and the hens"), (0.0, "with game enough out here not to come near"))

@@ -130,6 +130,11 @@ def seed(w) -> None:
             g.setdefault("hen", float(HENS_A_HOUSE))
 
 
+def night_part(n) -> None:
+    """The wild layer's part of the night (the `night` slot), after the fields'."""
+    night(n.w, n.rec)
+
+
 def night(w, rec) -> None:
     """The ecology's day, then what wild kinds took of the people's crops and stores in each home area."""
     if not on(w) or not (w.s.get("wild") or {}).get("state"):

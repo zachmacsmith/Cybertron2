@@ -36,7 +36,7 @@ def _head(here) -> bool:
 
 
 def _gap(here) -> bool:
-    return any(not b.get("unfinished") and here.has_gap(b) for b in here.buildings().values())
+    return any(not b.get("unfinished") and here.wild.has_gap(b) for b in here.buildings().values())
 
 
 def _sets(here) -> bool:

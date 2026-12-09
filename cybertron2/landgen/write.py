@@ -503,7 +503,7 @@ def _predators(world: dict, settings: dict) -> dict:
     least group."""
     import contextlib
     import io
-    from cybertron2.engine import wild as WL
+    from cybertron2.wild import layer as WL
     from cybertron2.engine.world import World
     try:
         with contextlib.redirect_stdout(io.StringIO()):

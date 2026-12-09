@@ -1031,7 +1031,7 @@ def HE8(c):
 def HU1(c):
     """`snare`'s covers; a catch left a night untended breaks free or is scavenged (wild.SNARE_NIGHT)."""
     from cybertron2.engine.data import TECHNIQUES
-    from cybertron2.engine.wild import SNARE_NIGHT
+    from cybertron2.wild.layer import SNARE_NIGHT
     cov = [x for x in TECHNIQUES["snare"]["at"]["covers"]]
     wood = "forest" not in cov
     if not SNARE_NIGHT.get("scavenged") or not SNARE_NIGHT.get("free"):

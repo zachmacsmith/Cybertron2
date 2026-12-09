@@ -47,7 +47,7 @@ def begin(w) -> Night:
 def night(w) -> dict:
     """The whole night at once, its parts in order: for tests and tools; the run puts each part on the scheduler (DA-16)."""
     n = begin(w)
-    for _, part in NIGHT:
+    for _, part in parts():
         part(n)
     return n.rec
 
@@ -366,12 +366,6 @@ def fields(n: Night) -> None:
     n.rec["farm"] = FM.night(n.w)
 
 
-def wild(n: Night) -> None:
-    """The wild layer, with its pack only (D2-199)."""
-    from cybertron2.engine import wild as WL
-    WL.night(n.w, n.rec)
-
-
 def gear_rot(n: Night) -> None:
     """Gear rots by time and condition (u3 §3.2)."""
     from cybertron2.engine import gear as GE
@@ -396,11 +390,24 @@ def logged(n: Night) -> None:
     n.w.s["log"].append(n.rec)
 
 
-NIGHT = (("weather", weather), ("fights", fights), ("departed", departed), ("sleep", sleep), ("house fires", house_fires),
+CORE = (("weather", weather), ("fights", fights), ("departed", departed), ("sleep", sleep), ("house fires", house_fires),
          ("containers", containers), ("outdoor fires", outdoor_fires), ("care", care), ("meals", meals),
          ("starvation", starvation), ("life", life), ("spoilage", spoilage), ("lots", lots), ("going off", going_off),
          ("camps fall", camps_fall), ("breaks", breaks), ("growth", growth), ("fading", fading), ("fields", fields),
-         ("wild", wild), ("gear rot", gear_rot), ("offers lapse", offers_lapse), ("logged", logged))   # the night's parts, in order
+         ("gear rot", gear_rot), ("offers lapse", offers_lapse), ("logged", logged))   # the core's parts of the night, in order
+
+
+def parts() -> tuple:
+    """The night's parts in order: the core's, and each installed package's right after the core part it names (packages.py, the
+    `night` slot)."""
+    from cybertron2.engine import packages as PK
+    out = list(CORE)
+    for name, ref, after in PK.slot("night"):
+        at = next((i for i, (k, _) in enumerate(out) if k == after), None)
+        if at is None:
+            raise KeyError(f"package night part {name!r} names no part {after!r}")
+        out.insert(at + 1, (name, PK.ref(ref)))
+    return tuple(out)
 
 
 def departures(w, today) -> list:

@@ -5,7 +5,8 @@ import copy
 
 from cybertron2.engine import day as DY
 
-from cybertron2.engine import night as N, wild as WL
+from cybertron2.engine import night as N
+from cybertron2.wild import layer as WL
 from cybertron2.engine.data import RESOURCES
 from cybertron2.wild import kinds as WK
 

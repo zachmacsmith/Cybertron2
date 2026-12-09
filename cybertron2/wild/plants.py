@@ -1,5 +1,5 @@
 """Wild plant kinds (wild_plants.md §2 and §6a; D2-200): the food plants as stocks on parcels, each in its season, swinging between
-years, placed on the land by conditions. Data and pure functions; the engine seeds them (engine/wild.py) and their renewal is the
+years, placed on the land by conditions. Data and pure functions; the engine seeds them (wild/layer.py) and their renewal is the
 `seasonal` rule (engine/renewal.py). The wild kinds and the people draw the same stocks (D2-202): `SHARED` maps the ecology's foods
 to them.
 

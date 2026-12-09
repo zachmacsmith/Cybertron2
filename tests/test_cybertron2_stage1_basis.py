@@ -35,7 +35,8 @@ def test_no_prompt_contains_the_options_list(hamlet):
 
 
 # ---------------------------------------------------------------------- the fishing faults (u2 §6)
-from cybertron2.engine import verbs as V, wild as WL                                     # noqa: E402
+from cybertron2.engine import verbs as V                                     # noqa: E402
+from cybertron2.wild import layer as WL
 from tests.test_cybertron2_water5_river import adults, do, fresh, no_new_runs, pulse, river, water   # noqa: E402,F401
 
 

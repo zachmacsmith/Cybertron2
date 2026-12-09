@@ -248,10 +248,10 @@ def ready(here, tech, kind, key, a=None) -> str:
     if kind == "parcel":
         p = here.parcels()[key]
         d = draws_at(here, tech, key)
-        if t.get("ice") and here.ice(key) != "open":                          # a freeze (u1 §4; D2-265)
+        if t.get("ice") and here.wild.ice(key) != "open":                          # a freeze (u1 §4; D2-265)
             return (f"the edges of {p['name']} are ice" if t["ice"] == "edge" else
                     f"{p['name']} is frozen at its edges: there is no open water to fish from the bank")
-        if t.get("run") and here.run_here(key) and here.pinch(key) > 0:      # a run passing there today (Q-79 bug 1; u1 §5)
+        if t.get("run") and here.wild.run_here(key) and here.wild.pinch(key) > 0:      # a run passing there today (Q-79 bug 1; u1 §5)
             return ""
         if d in RESOURCES and d not in p["res"]:                              # any stock the data names (D4-103)
             return f"there is no {({'plants': 'wild food', 'grass': 'grass to cut', 'dead': 'dead wood', 'young': 'young growth', 'willow': 'willow to cut', 'shallows': 'shallow water to fish'}).get(d, d)} at {p['name']}"
@@ -266,7 +266,7 @@ def ready(here, tech, kind, key, a=None) -> str:
         if d in ("seam",) and p["res"][d]["S"] <= 1e-9:
             return f"the seam at {p['name']} is worked out"
         if d == "wild plants":                                                # the wild plants in season here (D2-200)
-            from cybertron2.engine import wild as WL
+            from cybertron2.wild import layer as WL
             if not WL.in_season(here, key):
                 return f"there is nothing in season to gather at {p['name']}"
         if d == "plants" and p["res"][d]["S"] <= (here.p["refuge"] + 0.02) * p["res"][d]["K"]:
@@ -324,7 +324,7 @@ def ready(here, tech, kind, key, a=None) -> str:
         if not here.near_spring(here.buildings()[key]["parcel"], sp):
             return f"there is no {sp} spring at or beside {here.buildings()[key]['name']} to draw from"
     if kind == "building" and y == "repair" and here.buildings()[key].get("monument") == "weir":   # a weir: by its sections (D2-210)
-        from cybertron2.engine import wild as WL
+        from cybertron2.wild import layer as WL
         if all(int(sc["level"]) >= 5 for sc in WL.sections(here.buildings()[key])) and not here.buildings()[key].get("mending"):
             return f"{here.buildings()[key]['name']} is sound"
     elif kind == "building" and y == "repair" and (here.buildings()[key]["level"] >= 5 if here.buildings()[key].get("level") is not None

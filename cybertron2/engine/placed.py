@@ -1,6 +1,6 @@
 """Placed gear: set from the hands and tended (u2_taking.md §2, §3, §4.1, §5; D2-294, D2-304, D2-305; fault 12): the acts of the
 placed-gear unit (D2-244). Its data are the set methods' rows (wild/methods.py `SETS`) and the gear's (engine/gear.py); its night is
-engine/wild.py's `_set_night` and the river's wreck; its words are here. It reads the world only through `Here` (D4-35).
+wild/layer.py's `_set_night` and the river's wreck; its words are here. It reads the world only through `Here` (D4-35).
 
 - **set** lays gear one holds (wicker traps, snares, a gill net, a set line) at a place: up to six traps or 25 snares an act (D2-264),
   a net or a set line; refused with none in hand, naming one's gear already standing and how to tend it. The set thing is the
@@ -156,7 +156,7 @@ def lay(here, mind, tech, key, place_name, qty=None) -> str:
     if tech in WATER and here.parcels()[key]["cover"] not in ("water", "fen"):
         waters = ", ".join(p["name"] for p in here.parcels().values() if p["cover"] in ("water", "fen")) or "nowhere"
         raise Refused(f"{noun(tech, 2).capitalize()} are set in water: here that is {waters}.")
-    if tech in WATER and here.ice(key) != "open":
+    if tech in WATER and here.wild.ice(key) != "open":
         raise Refused(_iced_words(here, key, tech))
     most = int(GE.SET_MOST.get(item, 1))
     want = most if qty in (None, "", 0) else max(1, int(float(qty)))
@@ -191,17 +191,17 @@ def water_tonight(here, mind, key) -> str:
     name = here.parcels()[key]["name"]
     out = ""
     if fishes(mind):
-        run = here.run_kinds(key)
+        run = here.wild.run_kinds(key)
         if "eel" in run:
             out += f" Eels are going down {name} tonight."
         elif run:
             out += f" {', '.join(k.capitalize() if i == 0 else k for i, k in enumerate(sorted(here.plural(x) for x in run)))} " \
                    f"{'are' if len(run) > 1 or True else 'is'} running in {name}."
-    flow = here.flow_tonight()
+    flow = here.wild.flow_tonight()
     name = name[:1].upper() + name[1:]
-    if flow == "spate" and here.river_parcel(key):
+    if flow == "spate" and here.wild.river_parcel(key):
         out += f" {name} is in spate: traps in its main stream are torn away in water like this, half of them or more."
-    elif flow == "flood" and here.river_parcel(key):
+    elif flow == "flood" and here.wild.river_parcel(key):
         out += f" {name} is in flood: traps in its main stream are torn away in water like this, nearly all of them."
     return out
 

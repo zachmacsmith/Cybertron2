@@ -2,7 +2,8 @@
 worth learning (the pace, learning behind a better hunter, teaching over days), and the crew's kill bonus for the drive only."""
 import math
 
-from cybertron2.engine import knowledge as KN, settle as ST, wild as WL
+from cybertron2.engine import knowledge as KN, settle as ST
+from cybertron2.wild import layer as WL
 from cybertron2.engine.data import SKILL, TECHNIQUES
 from cybertron2.engine.here import Here, Mind
 from cybertron2.wild.kinds import HUNT

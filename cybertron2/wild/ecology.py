@@ -45,7 +45,7 @@ def features(land: dict) -> tuple:
     field = cov("field")
     wet = np.clip(cov("fen", "saltmarsh") + eco("alder carr", "wet grassland", "reedbed"), 0, 1)
     # water as a share of the land: the water cover (lakes and the large river's cells are water already) less what of the large
-    # river's cells is bank (its channel fills about 0.6 of a 150 m cell, as the fowl's split reads it: engine/wild.py _water_parts),
+    # river's cells is bank (its channel fills about 0.6 of a 150 m cell, as the fowl's split reads it: wild/layer.py _water_parts),
     # plus the small streams, which run under meadow and wood (about 0.12 of a cell's width). Lakes and the large river were
     # counted twice before (in the cover and again by length and area: 37.4's finding, 16 Nov)
     water = np.clip(np.maximum(cov("water") * km2 - np.array([0.4 * a["big_river_km"] * km for a in A]),

@@ -76,7 +76,7 @@ def year_basis(m, st, kind, g, day) -> float:
 def flow_today(w, node) -> str | None:
     """The river's flow class tonight at a village (u8 §1, `river_now`): from the catchment's rain memory and the day's own weather,
     which is drawn before the day starts, as the night reads it (wild._runs_night), so a sign and a wreck cannot disagree."""
-    from cybertron2.engine import wild as WL
+    from cybertron2.wild import layer as WL
     from cybertron2.engine.data import WATER_WORKS
     from cybertron2.wild import runs as RU
     st = (w.s.get("wild") or {}).get("state") or {}
@@ -114,7 +114,7 @@ def record(w, m, st, day, before, flows, out) -> None:
     """The river's night record at each village on a river (u8 §1), written at the end of the night: the flow (and last night's), the
     heads that passed and their band against the station's year, the year's best night here, what each gear took and what the weir
     turned away, the ice and what it held, and the year's first and last nights."""
-    from cybertron2.engine import wild as WL
+    from cybertron2.wild import layer as WL
     from cybertron2.wild import runs as RU, water as WT
     from cybertron2.wild.kinds import RUNS
     nt = RU.net(m)
@@ -274,7 +274,7 @@ def _knows(read):
 
 def _places(w, node):
     """The village's water parcel on the river (the largest), and the fen beside it, if any."""
-    from cybertron2.engine import wild as WL
+    from cybertron2.wild import layer as WL
     from cybertron2.wild import water as WT
     ps = [pid for pid, p in sorted(w.s["parcels"].items()) if p["node"] == node]
     water = sorted((pid for pid in ps if WL._river_parcel(w, pid)), key=lambda q: (-int(w.s["parcels"][q].get("size", 1)), q))
@@ -303,7 +303,8 @@ def _in_window(m, day, kind="eel") -> bool:
 
 def _fishers_with_traps(w, node) -> list:
     """Those with set traps of their own (or their household's) in a river parcel (u8 §2.2's spate reading)."""
-    from cybertron2.engine import things as TH, wild as WL
+    from cybertron2.engine import things as TH
+    from cybertron2.wild import layer as WL
     out = set()
     for c in w.s["containers"].values():
         sp = c.get("set") or {}
@@ -319,7 +320,7 @@ def _fishers_with_traps(w, node) -> list:
 def dawn_events(w) -> None:
     """The dawn cue (u8 §2.2) and the dawn rows of the flow and the ice (§3.1, §3.3): written as events for this morning at each
     village on a river, before the day's acts, from last night's record, today's pulses and the day's flow."""
-    from cybertron2.engine import wild as WL
+    from cybertron2.wild import layer as WL
     from cybertron2.wild import runs as RU
     from cybertron2.wild import water as WT
     st = (w.s.get("wild") or {}).get("state") or {}
@@ -394,7 +395,7 @@ def day_context(w, node, here_day=None):
     """The evening's reading of the river at a village (u8 §2.3, §3): tonight's bands from today's pulses against the station's year,
     the flow and last night's, the year's best night, the first and the ended runs, otters, a heronry, set traps, the weir's overflow,
     the fen, the resident fish."""
-    from cybertron2.engine import wild as WL
+    from cybertron2.wild import layer as WL
     from cybertron2.wild.kinds import ROB_SETS
     st = (w.s.get("wild") or {}).get("state") or {}
     m = WL.model(w)

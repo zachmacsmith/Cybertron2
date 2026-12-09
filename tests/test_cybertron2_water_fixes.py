@@ -8,7 +8,8 @@ import os
 import pytest
 import yaml
 
-from cybertron2.engine import night as N, wild as WL
+from cybertron2.engine import night as N
+from cybertron2.wild import layer as WL
 from cybertron2.engine.data import MONUMENTS, WATER_WORKS
 from cybertron2.engine.here import Here
 from cybertron2.wild import gear as GR, runs as RU

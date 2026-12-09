@@ -6,7 +6,7 @@ A load's level (1 an ordinary year) moves each day toward a target: its ground (
 weather drivers (wet soil, warmth over the season's mean, dryness), in its seasons; out of them it falls toward `rest`. A load that
 `follows` another moves toward that one's level (ladybirds after the fly); one `eaten_by` another loses a share a day for each unit
 of the eater's level. A frozen night kills a share. The harm a load does (to crops of a family at an age) and what it feeds (a
-parcel resource) are the engine's side (engine/wild.py). Every number is the kinds' data (kinds.LOADS, kinds.MARKERS).
+parcel resource) are the engine's side (wild/layer.py). Every number is the kinds' data (kinds.LOADS, kinds.MARKERS).
 """
 from __future__ import annotations
 

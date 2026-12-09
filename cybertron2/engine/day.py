@@ -466,8 +466,9 @@ def dawn(w) -> None:
             continue
         if t and t["arrive"] <= w.d:
             arrive(w, name, t, dawn=True)
-    from cybertron2.wild import river as RV                                # the river's dawn cue (u8 §2.2): before the day's acts
-    RV.dawn_events(w)
+    from cybertron2.engine import packages as PK                           # the packages' dawn (the `dawn` slot): the river's cue
+    for f in PK.calls("dawn"):                                             # (u8 §2.2), before the day's acts
+        f(w)
     for sg in w.spec.get("signs") or []:
         if int(sg["day"]) - 1 == w.d:
             for node in (list(w.s["nodes"]) if sg.get("node") in (None, "all") else [sg["node"]]):
@@ -1190,7 +1191,7 @@ DAY = (("week's stop", 0, None, weeks_stop_step),
        ("work closed", 1170, None, work_closed_step),
        ("settle", 1200, "settle", settle_step),
        ("nightfall", 1260, "night", nightfall_step),
-       *((f"night: {name}", 1261 + i, "night", night_part(part)) for i, (name, part) in enumerate(N.NIGHT)),
+       *((f"night: {name}", 1261 + i, "night", night_part(part)) for i, (name, part) in enumerate(N.parts())),
        ("night's record", 1300, "night", night_record_step),
        ("memory", 1380, "memory", memory_step),
        ("day's end", 1439, None, days_end_step))

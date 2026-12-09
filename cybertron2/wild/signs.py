@@ -14,7 +14,7 @@ def presence(here, add) -> None:
     wild = w.s.get("wild") or {}
     if not wild.get("state"):
         return
-    from cybertron2.engine import wild as WL
+    from cybertron2.wild import layer as WL
     from cybertron2.engine.data import RESOURCES
     from cybertron2.wild.kinds import RAVENS_OVER
     import numpy as np
@@ -107,7 +107,7 @@ def traces(here, pid, p, sub, add) -> None:
         rows = (by_kind.get(tr.get("kind")) or by_kind.get("*") if sort else None) or (SIGNS.get(tr.get("kind")) or {}).get(what) \
             or WATCH_SIGNS.get(what) or []
         rows = list(rows) + list((EXPERT_SIGNS.get(tr.get("kind")) or {}).get(what) or [])
-        from cybertron2.engine import wild as WL
+        from cybertron2.wild import layer as WL
         g = WL.group_at(here._w, tr.get("kind"), here.node)[1] or {}        # its group, or the ranging one there (brief 4c §7.2)
         from cybertron2.wild.kinds import LEADERS
         ld = LEADERS.get(tr.get("kind"))
@@ -122,7 +122,7 @@ def traces(here, pid, p, sub, add) -> None:
 def eaten(here, add) -> None:
     """What the wild kinds ate of this village's crops and stores in the night (the bridge's losses, kept in `wild.eaten`): on its
     fields and in its stores, plainer the more was lost."""
-    from cybertron2.engine import wild as WL
+    from cybertron2.wild import layer as WL
     from cybertron2.wild.kinds import EATEN_SIGNS
     rec = ((here._w.s.get("wild") or {}).get("eaten") or {}).get(here.node)
     if not rec:
@@ -167,7 +167,7 @@ def mast(here, add) -> None:
         return
     cal = here.calendar()
     si, sd = ["spring", "summer", "autumn", "winter"].index(cal["season"]), int(cal["day"]) - 1
-    from cybertron2.engine import wild as WL
+    from cybertron2.wild import layer as WL
     m = WL.model(w)
     i = m.ids.index(land["home"][here.node])
     L = MAST["levels"]
@@ -196,7 +196,7 @@ def loads(here, add) -> None:
     """The fast kinds round this village (wild/loads.py): a load's level as it rises past its mark, read by the practised in the
     work it bears on (kinds.LOAD_READ) and by anyone; its harm on the field it fell on; and the year's markers on the day each comes,
     with the lore the practised hold of it (some of which holds and some not: kinds.MARKERS)."""
-    from cybertron2.engine import wild as WL
+    from cybertron2.wild import layer as WL
     from cybertron2.wild.kinds import LOADS, LOAD_SIGNS, LOAD_READ, MARKERS
     w = here._w
     wild = w.s.get("wild") or {}
@@ -258,7 +258,7 @@ def when(here, add) -> None:
     shown the day a row starts to hold (a change, not a standing fact; on a run's first day all that holds is news), for kinds
     about the village; and the signs that lead the
     weather (kinds.WEATHER_LEADS) on the day they hold."""
-    from cybertron2.engine import wild as WL
+    from cybertron2.wild import layer as WL
     from cybertron2.wild.kinds import WHEN, WEATHER_LEADS
     w = here._w
     wild = w.s.get("wild") or {}
@@ -364,7 +364,7 @@ def thaw(here, add) -> None:
     """Fowl back on the water with the thaw (brief 5 §4; kinds.OPEN_WATER; signs pass, 17 Nov): the first day not frozen after a frost
     that froze some of the village's water over; for fowlers, fewer than before when the great freeze held (REGIMES, frozen_run 4,
     which killed a share of them)."""
-    from cybertron2.engine import wild as WL
+    from cybertron2.wild import layer as WL
     from cybertron2.wild.kinds import OPEN_WATER, REGIMES
     w = here._w
     wild = w.s.get("wild") or {}
@@ -402,7 +402,8 @@ def river(here, add) -> None:
     """The river's signs (brief 5 §3.5, §3a.5, §4; kinds.RUN_SIGNS): a run at the village's water today (the practised read it as a run
     night); fish held below a shut dam, plain to anyone at its water; a weir's or a mill's gap set, that day and the next; the year's
     run against last year's, for the practised, the day after its window; a robber's traces at the traps in the water."""
-    from cybertron2.engine import things as TH, wild as WL
+    from cybertron2.engine import things as TH
+    from cybertron2.wild import layer as WL
     from cybertron2.wild import runs as RU
     from cybertron2.wild.kinds import RUN_SIGNS, RUNS
     w = here._w
@@ -501,7 +502,7 @@ def river(here, add) -> None:
 def rare(here, add) -> None:
     """A rare regime the day it begins (and on a run's first day), with what the elders remember; and the legends' tales the old tell,
     on a run's first day, of a legendary beast alive in the world (D2-195)."""
-    from cybertron2.engine import wild as WL
+    from cybertron2.wild import layer as WL
     from cybertron2.wild.kinds import LEGENDS
     w = here._w
     if not (w.s.get("wild") or {}).get("state"):
@@ -526,7 +527,7 @@ def rare(here, add) -> None:
 def sick(here, add) -> None:
     """Disease (wild/diseases.py): a herd's new sick beasts the day they fall ill and the next, read by the practised in herding and
     by anyone; a disease rising past its mark among the wild hosts on the village's land, read by its practice (kinds.DISEASE_SIGNS)."""
-    from cybertron2.engine import wild as WL
+    from cybertron2.wild import layer as WL
     from cybertron2.wild.kinds import DISEASE_SIGNS
     w = here._w
     for hid, h in sorted(here.herds().items()):

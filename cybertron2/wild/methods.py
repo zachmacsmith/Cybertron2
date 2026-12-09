@@ -312,7 +312,7 @@ def seed_by_land(w) -> None:
     area or ring, or a site at the village), and its members start familiar with those kinds; `wild.methods_known` (a household to
     methods map) overrides it. The generator's experts keep their levels."""
     from cybertron2.engine import knowledge as KN
-    from cybertron2.engine import wild as WL
+    from cybertron2.wild import layer as WL
     from cybertron2.engine.data import TECHNIQUES
     st = (w.s.get("wild") or {}).get("state")
     land = (w.s.get("wild") or {}).get("land") or {}

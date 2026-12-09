@@ -1,7 +1,7 @@
 """Disease by host and area (wild_layer.md §6 phase 8, wave 4): each disease's prevalence among its wild hosts in every area,
 rising with the hosts' crowding among those not immune, falling as the sick recover (immune a while: `wane`) or die, spreading along the land's links, seeded in its season by
 keyed draws. Pure, called from the ecology step: it returns each host's extra death rate for the day. The kept hosts (herds) are
-the engine's side (engine/wild.py), infected from the sick herds near them and from the wild hosts on their village's land.
+the engine's side (wild/layer.py), infected from the sick herds near them and from the wild hosts on their village's land.
 Every number is the diseases' data (kinds.DISEASES).
 """
 from __future__ import annotations

@@ -257,7 +257,7 @@ def _forage_plan(day, units) -> list:
     0.04 in food tonight, labour.work_need, so scraping a bare common is worse than resting). What one sees standing is read as
     wild.forage takes it (half of what stands at most, more where it stands thick), its own gathers drawing it down; the household's
     members start at different parcels of the best few, so they spread. [(act, food it looks to give)]."""
-    from cybertron2.engine import wild as WL
+    from cybertron2.wild import layer as WL
     from cybertron2.wild import plants as PL
     t = TECHNIQUES.get("gather wild food") or {}
     if units <= 0 or not t or not day.knows("gather wild food"):
@@ -325,7 +325,7 @@ def _common_b(day, p) -> None:
 
 # ---------------------------------------------------------------------- the runs (fishing the river)
 def _runners(day) -> dict:
-    from cybertron2.engine import wild as WL
+    from cybertron2.wild import layer as WL
     from cybertron2.wild import runs as RU
     if not WL.on(day.w) or not (day.w.s.get("wild") or {}).get("state"):
         return {}
@@ -336,7 +336,7 @@ def _runners(day) -> dict:
 def run_season(day, ahead=1) -> list:
     """The kinds whose run window is open today or within `ahead` days (what a fisher knows of the year: D2-231's set nights fall
     inside the windows)."""
-    from cybertron2.engine import wild as WL
+    from cybertron2.wild import layer as WL
     from cybertron2.wild import runs as RU
     out = []
     m = WL.model(day.w)
@@ -360,7 +360,7 @@ def run_here(day) -> dict:
     """The run at the village's water today and tonight, {kind: heads}, as its sign shows it (signs._wild_river, brief 5 §3.5): only a
     kind there in 3 heads or more. A pulse at the village at dawn stays through the night (wild/runs.py), so a fisher who sees the
     run at the water in the morning knows it is there tonight."""
-    from cybertron2.engine import wild as WL
+    from cybertron2.wild import layer as WL
     from cybertron2.wild import runs as RU
     if not _runners(day):
         return {}
@@ -375,7 +375,7 @@ def run_here(day) -> dict:
 def river_tonight(day) -> str:
     """How high the river runs tonight at the village (low, normal, high, spate, flood): what one sees of it rising through the day,
     from the catchment's rain today and yesterday (as wild._runs_night reads it)."""
-    from cybertron2.engine import wild as WL
+    from cybertron2.wild import layer as WL
     from cybertron2.engine.data import WATER_WORKS
     from cybertron2.wild import runs as RU
     if not _runners(day):
@@ -395,7 +395,7 @@ def spate(day) -> bool:
 
 
 def river_parcels(day) -> list:
-    from cybertron2.engine import wild as WL
+    from cybertron2.wild import layer as WL
     return [pid for pid in sorted(day.here.parcels()) if WL._river_parcel(day.w, pid)]
 
 
@@ -475,7 +475,7 @@ def _pan(day):
 
 def _weir(day, who=None):
     """The finished weir at the village's water whose gap a person may set (its holder's head manages it), or (None, None)."""
-    from cybertron2.engine import wild as WL
+    from cybertron2.wild import layer as WL
     for bid, b in WL.weirs(day.w, day.node):
         if "management" in day.here.rights(("building", bid), who or day.name):
             return bid, b
@@ -485,7 +485,8 @@ def _weir(day, who=None):
 def _weir_search(day, who):
     """A lift of the weir's traps by the one who manages it but has not found them yet (a weir whose crew is no one knows no traps):
     a take of fish from its water, which looks the place over (things.search). Returns (act, qty) or None."""
-    from cybertron2.engine import things as TH, wild as WL
+    from cybertron2.engine import things as TH
+    from cybertron2.wild import layer as WL
     bid, b = _weir(day, who)
     if bid is None:
         return None
@@ -571,7 +572,7 @@ def _gap(day, p, season, run, flow) -> None:
     """The weir's gap, by its holder's head: shut when a run is at the water today (the weir takes a share of every run passing,
     a tenth of it with the gap open), and through a window while the river is not high; opened on a high night with no run at the
     water (a shut gap in high water wears the weir half as fast again, D2-210) and outside the windows."""
-    from cybertron2.engine import wild as WL
+    from cybertron2.wild import layer as WL
     bid, b = _weir(day)
     if bid is None or not day.s.get("gap"):
         return
@@ -701,10 +702,10 @@ def _set_net(day, p, season, flow) -> None:
 
 
 def _mend_weir(day, p, flow) -> None:
-    """The weir mended, a level of its worst section an act (2 units and a timber, verbs._weir_mend), by the household that holds it,
+    """The weir mended, a level of its worst section an act (2 units and a timber, weir.repair), by the household that holds it,
     on any night the river is not in spate or flood (a mend torn out tonight is work lost): the members after the head first, then
     the head, at most `mend_most` acts each, until it is sound or the timber to hand runs out. Every member reckons the same split."""
-    from cybertron2.engine import wild as WL
+    from cybertron2.wild import layer as WL
     bid, b = _weir(day, day.members[0])
     if bid is None or flow in ("spate", "flood"):
         return

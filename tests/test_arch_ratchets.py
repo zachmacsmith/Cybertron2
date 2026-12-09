@@ -10,6 +10,8 @@ one, lower its number here in the same commit; a change that raises one is refus
 - data layers: writes onto a table in data.py after its own rows: each layer of a `_joined` composition, and any top-level patch
   (a call, a loop, a write into a subscript).
 - data feature imports: names data.py imports from feature modules to fill its tables.
+- core names wild: lines in engine/ that import or call the wild package (cybertron2.wild, its layer as WL); the target is none,
+  the package reaching the core only through its slots (engine/packages.py).
 """
 from __future__ import annotations
 
@@ -25,9 +27,10 @@ CEILING = {
     "generic set": 188,
     "mind writers": 2,
     "world imports": 55,
-    "here imports": 74,
-    "data layers": 19,
-    "data feature imports": 6,
+    "here imports": 64,
+    "data layers": 16,
+    "data feature imports": 4,
+    "core names wild": 77,
 }
 
 
@@ -80,12 +83,17 @@ def _layers(s) -> int:
     """The layers of a `TABLE = _joined(TABLE, *layers)` statement."""
     v = s.value if isinstance(s, ast.Assign) else None
     if isinstance(v, ast.Call) and isinstance(v.func, ast.Name) and v.func.id == "_joined":
-        return len(v.args) - 1
+        return sum(1 for a in v.args[1:] if not isinstance(a, ast.Starred))     # a package's layers are its own
     return 0
 
 
 def count_data_layers() -> int:
     return sum(_layers(s) + (1 if _mutates(s) else 0) for s in _data_tree().body)
+
+
+def count_core_names_wild() -> int:
+    pat = re.compile(r"cybertron2\.wild\b|\b_?WL\d?\.")
+    return sum(1 for p in (PKG / "engine").glob("*.py") for line in p.read_text().splitlines() if pat.search(line))
 
 
 def count_data_feature_imports() -> int:
@@ -104,6 +112,7 @@ COUNTS = {
     "here imports": count_here_imports,
     "data layers": count_data_layers,
     "data feature imports": count_data_feature_imports,
+    "core names wild": count_core_names_wild,
 }
 
 

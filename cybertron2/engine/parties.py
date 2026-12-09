@@ -56,7 +56,7 @@ def _alone(a) -> bool:
 def _better(w, names, acts) -> str:
     """A circle's leader: the highest skill at its own chosen method, then familiarity with what it named, then the elder, then a
     keyed draw."""
-    from cybertron2.engine import wild as WL
+    from cybertron2.wild import layer as WL
     from cybertron2.engine.data import RESOURCES
     kinds = [k for k, r in RESOURCES.items() if r.get("taken")]
 
@@ -186,7 +186,7 @@ def _cost_full(here, a) -> int:
 def settle(w) -> dict:
     """Each party's hunt, once, after the day's acts (brief 4b §3.1): led by its leader (if the leader's hunt was not done, each
     follower hunts alone as it went out). Returns {person: [lines]} for the day's results."""
-    from cybertron2.engine import wild as WL
+    from cybertron2.wild import layer as WL
     from cybertron2.engine.here import Here, Mind
     today = w.s["today"]
     out = {}

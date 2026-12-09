@@ -12,6 +12,18 @@ from cybertron2.engine.world import CONDITION, STAGES, Refused, show  # noqa: F4
 
 
 class Here:
+    def __getattr__(self, attr):
+        """A package's reads at this place (`here.wild`; packages.py, the `here` slot)."""
+        from cybertron2.engine import packages as PK
+        for ns, ref in PK.slot("here"):
+            if ns == attr:
+                if "_w" not in self.__dict__:
+                    break
+                view = PK.ref(ref)(self, self.__dict__["_w"])
+                self.__dict__[attr] = view
+                return view
+        raise AttributeError(attr)
+
     def __init__(self, w, name, transit=False):
         self._w = w
         from cybertron2.engine import packs as PK
@@ -493,16 +505,6 @@ class Here:
 
 
 
-    def river_parcel(self, pid) -> bool:
-        """Whether a parcel here is water on a river (brief 5 §3)."""
-        from cybertron2.engine import wild as WL
-        return bool(WL._river_parcel(self._w, pid))
-
-    def run_here(self, pid) -> bool:
-        """A run passes this place's water at that parcel today (Q-79 bug 1; W-97)."""
-        from cybertron2.engine import wild as WL
-        return WL.run_here(self._w, self.node, pid)
-
     def owns_set(self, c) -> bool:
         """A set thing one's own or one's household's (D2-305; W-97)."""
         from cybertron2.engine import things as TH
@@ -539,19 +541,6 @@ class Here:
         from cybertron2.engine import gear as GE
         return GE.pieces(self._w.s["containers"][cid], item, self._w)
 
-    def ice(self, pid) -> str:
-        """The ice on a water or fen parcel here today: open, edges or over (u1 §4)."""
-        from cybertron2.wild import water as WT
-        return WT.ice(self._w, pid)
-
-    def water_type(self, pid):
-        from cybertron2.wild import water as WT
-        return WT.water_type(self._w, pid)
-
-    def pinch(self, pid) -> float:
-        from cybertron2.wild import water as WT
-        return WT.pinch(self._w, pid)
-
     def day_words(self, day) -> str:
         c = self._w.calendar(day)
         return f"{c['season']} day {c['day']}"
@@ -564,42 +553,9 @@ class Here:
         from cybertron2.engine import things as TH
         return TH._plural(kind)
 
-    def run_kinds(self, pid) -> list:
-        """The kinds of a run passing this place's water at that parcel today (u2 §4.1's water axis)."""
-        from cybertron2.engine import wild as WL
-        return WL.run_kinds(self._w, self.node, pid)
-
-    def flow_tonight(self) -> str:
-        """The river's flow tonight at this place, from the catchment's rain (normal, high, spate, flood; normal without a river)."""
-        from cybertron2.engine import wild as WL
-        return WL.flow_tonight(self._w, self.node)
-
-    def weir_water(self, pid) -> str:
-        """A weir's water for its cost (D2-302): beck, lowland or large (wild.water_kind); lowland without the wild layer."""
-        from cybertron2.engine import wild as WL
-        try:
-            return WL.water_kind(self._w, WL.model(self._w), pid) if WL.on(self._w) else "lowland"
-        except Exception:                                                      # a world with no river network: as lowland
-            return "lowland"
-
     def mind(self):
         from cybertron2.engine.here import Mind
         return Mind(self._w, self.name)
-
-    def has_gap(self, b) -> bool:
-        """Whether a building is a weir or a water mill with a gap (brief 5 §3, §3a)."""
-        from cybertron2.engine import wild as WL
-        return bool(WL.has_gap(self._w, b))
-
-    def mill_water(self, b):
-        """The water parcel a mill holds (brief 5 §3a)."""
-        from cybertron2.engine import wild as WL
-        return WL.mill_water(self._w, b)
-
-    def mill_rate(self, b) -> float:
-        """The water wheel's grinding rate by its gap (brief 5 §3a)."""
-        from cybertron2.engine import wild as WL
-        return WL.mill_rate(self._w, b)
 
     def near_spring(self, pid, kind="brine") -> bool:
         from cybertron2.engine import keeping as KP

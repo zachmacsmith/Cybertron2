@@ -100,7 +100,7 @@ def runs_spec(seed: int) -> dict:
     s["days"] = RUNS_DAYS
     s["lifespan"] = RUNS_LIFESPAN
     s["runs_set_nights"] = True               # the runs on their windows' set nights though the climate is on (Zach, 17 Nov: the cue
-                                              # by the river's level, D2-215, is not built; read by engine/wild.py, 37.4's)
+                                              # by the river's level, D2-215, is not built; read by wild/layer.py, 37.4's)
     s["cast"] = {"head": "claude-sonnet-5-5", "middle": "claude-sonnet-5-5", "rest": "claude-haiku-5-5", "youth": "claude-haiku-5-5"}
     s["generate"] = {
         "seed": seed, "settlements": 3, "household_size": 3, "spacing_km": 11.0, "warn_only": ["capacity"],

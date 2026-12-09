@@ -1042,7 +1042,7 @@ def context(here, pid, h=None, holder=_MAIN):
     g = p["res"].get("grass")
     x.grass = g["S"] / g["K"] if g and g["K"] > 0 else None
     x.r = lambda key: (p["res"][key]["S"] / p["res"][key]["K"]) if key in p["res"] and p["res"][key]["K"] > 0 else None
-    x.ice = here.ice(pid) if p["cover"] in ("water", "fen") and "shallows" in p["res"] else "open"   # the shallows' signs (u1 §4)
+    x.ice = here.wild.ice(pid) if p["cover"] in ("water", "fen") and "shallows" in p["res"] else "open"   # the shallows' signs (u1 §4)
     x.dung = (p["res"].get("dung") or {}).get("S", 0.0)
     return x
 
@@ -1919,7 +1919,7 @@ def _dwellers(here, bid) -> list:
 def _aftermath(here, add) -> None:
     """The bundles of events and their aftermath at this place (D4-74), each read by the one rule at its spot: fights, hunting kills,
     burials on parcels; fires, raids, thefts, breaks, births and guards at houses; beasts driven; the wild layer's signs (wild/signs.py)."""
-    from cybertron2.wild import signs as WS
+    from cybertron2.engine import packages as PK
     w = here._w
     people = here.people()
     dog_houses = sorted(bid for bid, b in here.buildings().items() if b["fittings"].get("dog"))
@@ -1946,7 +1946,8 @@ def _aftermath(here, add) -> None:
             x = event_context(here, p["name"], rec["day"], by=" and ".join(doers))
             spot_rows(here, HUNTED, x, sub, here.node, pid, add, name="hunted",
                       who={"others": [m for m in people if m not in doers], "doer": doers})
-        WS.traces(here, pid, p, sub, add)                                    # what wild groups left (wild_layer.md, D2-199)
+        for f in PK.calls("parcel_signs"):                                   # the packages' signs on a parcel (wild traces)
+            f(here, pid, p, sub, add)                                    # what wild groups left (wild_layer.md, D2-199)
         diggers = sorted({e["actor"] for e in here.events() if e.get("kind") == "work" and e.get("tech") == "bury"
                           and f"parcel:{pid}" in (e.get("about") or []) and e.get("actor")})
         if diggers:
@@ -1961,21 +1962,12 @@ def _aftermath(here, add) -> None:
                                       and c.get("cairn_day") != here.day) for c in here_bodies))
             spot_rows(here, BURIAL, x, sub, here.node, pid, add, name="burial",
                       who={"others": [m for m in people if m not in diggers], "doer": diggers})
-    WS.presence(here, add)                                                  # what the wild kinds' numbers show (D2-199)
-    WS.eaten(here, add)                                                     # what they ate of the crops and stores
-    WS.mast(here, add)                                                      # the oaks' mast as it comes
-    WS.loads(here, add)                                                     # the fast kinds and the year's markers (wave 3)
-    WS.sick(here, add)                                                      # disease in the herds and the wild (wave 4)
-    WS.when(here, add)                                                      # the kinds' conditional layers and phases as they start
-    WS.sites(here, add)                                                     # heronries, rookeries, lodges (wave 5)
-    WS.river(here, add)                                                     # the runs, the weirs and the mill's gap (brief 5)
-    WS.thaw(here, add)                                                      # fowl back on the water with the thaw (signs pass)
-    WS.wary(here, add)                                                      # game grown shy where it is hunted (signs pass)
+    for f in PK.calls("place_signs"):                                        # the packages' signs at a place (the wild layer's)
+        f(here, add)
     _road_coming(here, add)                                                    # a party on the last stretch in (signs pass)
-    WS.rare(here, add)                                                      # rare regimes and the elders' tales (L4)
     for bid, b in here.buildings().items():
         sub, live = [f"building:{bid}"], _dwellers(here, bid)
-        from cybertron2.engine import wild as _WL
+        from cybertron2.wild import layer as _WL
         weir = _WL.is_weir(b)
         for field, rows, most, extra in (("fire_hit", FIRE, 3, {}), ("raided", RAID, 1, {}), ("theft", THEFT, 1, {}),
                                          ("broke", WEIR_BROKE if weir else BROKE, 2,

@@ -95,7 +95,7 @@ def test_a_world_without_waters_is_unchanged():
 def test_the_wild_fish_on_a_body_follow_its_stock(lake):
     """The default taken (OPEN L-116): before the night's food web, each area on the body holds fish at its cap x the body's
     fullness, so people's fishing thins the fish the wild kinds find there."""
-    from cybertron2.engine import wild as WL
+    from cybertron2.wild import layer as WL
     w = _world(lake)
     bid, b, pids = _mere(w)
     m = WL.model(w)

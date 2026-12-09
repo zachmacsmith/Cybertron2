@@ -6,7 +6,8 @@ import pytest
 
 from cybertron2.engine import day as DY
 
-from cybertron2.engine import buildings as BL, knowledge as KN, night as N, things as TH, wild as WL
+from cybertron2.engine import buildings as BL, knowledge as KN, night as N, things as TH
+from cybertron2.wild import layer as WL
 from cybertron2.engine.data import ITEMS, PHYSICS, TECHNIQUES
 from cybertron2.wild import kinds as WK
 

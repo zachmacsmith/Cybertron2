@@ -301,7 +301,7 @@ def test_salt_fish_keeps_at_its_base_in_a_tub_and_worse_out_of_brine():
 
 def test_vermin_take_by_where_the_grain_lies_and_a_cat_cuts_mice_more_than_rats():
     assert SR.exposure("floor", "rats") / SR.exposure("chest", "rats") == pytest.approx(5.0)
-    from cybertron2.engine import wild as WL
+    from cybertron2.wild import layer as WL
     b = {"stock": "x", "fittings": {}}
 
     class _W:

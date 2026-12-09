@@ -13,6 +13,7 @@ from cybertron2.engine.data import BLUEPRINTS, FITTINGS, ITEMS, LINES, MONUMENTS
 from cybertron2.engine.here import Refused, show
 from cybertron2.engine import clocks as CK
 from cybertron2.engine import process as PROC
+from cybertron2.engine import packages as PKG, work as WK
 from cybertron2.engine.data import CAPITAL
 from cybertron2.engine.data import LIFE as _LIFE
 from cybertron2.engine.data import SELF_NAMES
@@ -304,17 +305,10 @@ def cost(here, a) -> int:
             return max(1, int(float(a.get("units") or 2)))
         except (TypeError, ValueError):
             return 2
-    if v == "set" and str(a.get("thing") or "").strip().lower() in ("gap", "the gap", "hatches", "sluice", "weir", "the weir"):
-        from cybertron2.engine.data import WATER_WORKS                         # the traps or hatches put in or out (brief 5 §3)
-        to = {"closed": "shut", "close": "shut"}.get(str(a.get("to") or "").strip().lower(), str(a.get("to") or "").strip().lower())
-        try:
-            from cybertron2.engine import wild as WL
-            b = here.buildings()[_gap_site(here, a.get("at"))]
-            if WL.gap(b) == to:
-                return 0
-            return int(WATER_WORKS["weir" if WL.is_weir(b) else "mill"]["units"].get(to, 1))
-        except Refused:
-            return 0
+    if v == "set":                                                            # a thing a package sets (`sets`): its own cost
+        st = _setter(a)
+        if st is not None:
+            return st.set_cost(here, a)
     if v == "set" and a.get("what") and not a.get("thing"):                  # gear laid from the hands: 1 unit (u2 §3)
         from cybertron2.engine import placed as PL
         tech = PL.method_of(a.get("what"), here.packs)
@@ -404,12 +398,9 @@ def _build_left(here, a):
         from cybertron2.engine.data import FITTING_ALIAS
         what = FITTING_ALIAS.get(what, what)
     bid = here.building(a.get("at")) if a.get("at") else None
-    if what in WEIR_PARTS:
-        from cybertron2.engine import wild as WL
-        if bid is None:
-            bid = next((x for x, b in sorted(here.buildings().items()) if WL.is_weir(b) and not b.get("unfinished")), None)
-        wk = (here.buildings().get(bid) or {}).get("weir_work") if bid else None
-        return (float(wk["units_left"]), "weir") if wk else None
+    bp = _builder(what)
+    if bp is not None:                                                         # a part a package builds (`builds`)
+        return bp.left(here, what, a)
     if what in FITTINGS:
         if bid is None:
             bid = (here.homes_here() or [None])[0]
@@ -867,6 +858,124 @@ def _work(here, mind, a, party):
     return _technique(here, mind, a, party, "work")
 
 
+# The core's yield kinds (work.Work): each takes the work and leaves on it what came of it; a package adds its own (`yields`).
+
+def _y_stock(w) -> None:
+    here, t, y, key = w.here, w.t, w.y, w.key
+    w.dk = dk = KN.draws_at(here, w.tech, key)                                 # the edge: the shallows (u1 §2)
+    r = here.parcels()[key]["res"].get(dk)
+    if r is None or (t.get("run") and r["S"] <= (here.p["refuge"] + 0.02) * r["K"]):
+        w.got = 0.0                                                             # no resident fish to take: only the run (Q-79 bug 1)
+    else:
+        w.got = here.apply("draw", parcel=key, key=dk, qty=round(YD.dist(y, r, w.m, w.tm, refuge=here.p["refuge"],
+                                                                                b=RN.response(dk, r)).sample(w.rng), 2))
+
+
+def _y_chance(w) -> None:
+    here, t, y, key = w.here, w.t, w.y, w.key
+    w.dk = t["draws"]
+    r = here.parcels()[key]["res"][t["draws"]]
+    armed = here.weapon()
+    v = YD.dist(y, r, w.m, weapon=t["weapon"]["armed"] if armed else t["weapon"]["none"], b=RN.response(t["draws"], r)).sample(w.rng)
+    if isinstance(v, dict):                                                     # a catch (outcomes.If took its branch)
+        w.got = here.apply("draw", parcel=key, key=t["draws"], qty=round(v["got"], 2))
+        for by, n in v["by"].items():
+            if n:
+                here.apply("create", dst=w.out, item=by, qty=1, why=w.tech)
+                w.extra_got = f" and a {by}"
+        if w.got > 0:                                                           # the day's kills on this ground, for its signs (D4-74)
+            rec = here.parcels()[key].get("hunted") or {}
+            kills = list(rec.get("kills") or []) if rec.get("day") == here.day else []
+            kills.append({"by": here.name, "meat": w.got, "hide": bool(w.extra_got)})
+            here.apply("set", ref=("parcel", key), field="hunted", value={"day": here.day, "kills": kills})
+    if armed and t.get("wear"):
+        here.apply("wear", container=here.hands, item=armed, uses=t["wear"])
+
+
+def _y_fixed(w) -> None:
+    here, t, key = w.here, w.t, w.key
+    q = YD.dist(w.y, None, w.m, w.tm).sample(w.rng)
+    if t.get("by_season"):                                                      # what the season gives (D4-106), never refused
+        q *= float(t["by_season"].get(here.calendar()["season"], 1.0))
+    w.dk = dk = KN.draws_at(here, w.tech, key)                                 # willow, else young growth (u3 §1.1)
+    res = here.parcels()[key]["res"]
+    w.got = here.apply("draw", parcel=key, key=dk, qty=round(q, 2)) if dk in res and res[dk]["K"] > 0 and \
+        RN.of(dk, res[dk]) != "endless" else round(q, 2)
+    if w.tech == "fell" and w.got > 0:                                         # its branches left as dead wood (D2-156), a quarter
+        from cybertron2.engine.data import FORESTS                             # of its mass (D2-288)
+        here.apply("add_res", parcel=key, key="dead", qty=round(w.got * float(FORESTS["brash"]), 2))
+
+
+def _y_clear(w) -> None:                                                       # new ground for a field (CLEARING)
+    w.word = _clear(w.here, w.key, w.place_name, w.m * w.tm, w.party)
+
+
+def _y_clear_built(w) -> None:                                                 # new ground for building (02zh §8)
+    w.word = _clear_built(w.here, w.key, w.place_name, w.m * w.tm, w.party)
+
+
+def _y_pool(w) -> None:                                                        # dead wood: less to find as it thins (D2-156)
+    w.dk = w.t["draws"]
+    r = w.here.parcels()[w.key]["res"][w.t["draws"]]
+    w.got = w.here.apply("draw", parcel=w.key, key=w.t["draws"], qty=round(YD.dist(w.y, r, w.m).sample(w.rng), 2))
+
+
+def _y_farm(w) -> None:                                                        # farming and cattle (farm.py)
+    here, key = w.here, w.key
+    w.got, g, word, w.thing = FM.act(here, w.mind, w.tech, key, w.place_name, w.out, w.m, w.tm, w.a)
+    w.gives = g or w.gives
+    w.note = _against(here, w.thing) if w.thing[0] in ("parcel", "herd") else w.note
+    if "_on" in w.a and FM.named(here.parcels()[key]):                         # a field held in shares: whose plots (D2-172)
+        w.note = FM.against(here, key, w.a["_on"])
+        w.holding = w.a["_on"]
+    if word and not word.startswith("You"):
+        w.suffix, word = word, ""                                               # a note to the plain result
+    w.word = word
+
+
+def _on_its_parcel(w) -> None:
+    c = w.here.thing(w.key)
+    w.thing = ("parcel", c["parcel"]) if c.get("parcel") else w.thing
+
+
+def _y_bury(w) -> None:                                                        # D2-96; a grave dug by many, over days (D4-99)
+    w.word = _bury(w.here, w.key, "method: cairn" in w.a["_mods"]["_used"], w.a)
+    _on_its_parcel(w)
+
+
+def _y_burn(w) -> None:                                                        # a carcass burned (brief 3 §4)
+    w.word = _burn(w.here, w.key)
+    _on_its_parcel(w)
+
+
+def _y_mend(w) -> None:                                                        # a worn fitting set right (D4-103 phase 2)
+    from cybertron2.engine import wear as WE
+    here, y = w.here, w.y
+    need = y.get("inputs") or {}
+    if any(here.carried().get(i, 0.0) + 1e-9 < q for i, q in need.items()):
+        raise Refused(f"{KN.label(w.tech)} takes " + ", ".join(f"{q:g} {i}" for i, q in need.items()) + " in hand")
+    for i, q in need.items():
+        here.apply("destroy", src=here.hands, item=i, qty=q, why=w.tech)
+    w.word = f"You worked on the {y['fitting']} at {w.place_name}: {WE.mend(here, w.key, y['fitting'])}."
+
+
+def _y_smoke_tend(w) -> None:                                                  # a smokehouse's fire, once a day (brief 5 §4a.3)
+    w.word, w.thing = PROC.tend(w.here, w.key), ("building", w.key)
+
+
+def _y_repair(w) -> None:                                                      # by its size and structure (D2-168)
+    if w.here.buildings()[w.key]["structure"] == "stone":
+        _mason(w.mind)                                                          # mending stone is walling (D4-97)
+    w.word, w.thing = _repair(w.here, w.key, w.m), ("building", w.key)
+
+
+CORE_YIELDS = {"stock": _y_stock, "chance": _y_chance, "fixed": _y_fixed, "clear": _y_clear, "clear_built": _y_clear_built,
+               "pool": _y_pool, "bury": _y_bury, "burn": _y_burn, "mend": _y_mend, "smoke_tend": _y_smoke_tend, "repair": _y_repair,
+               **{k: _y_farm for k in FM_KINDS}}
+_YIELDS: dict = {}                                                             # the core's and the packages', joined at first use
+_DONE_IS_PRACTICE = ("sow", "tend", "repair", "slaughter", "break", "manure", "herd", "bury", "fence", "gate", "smoke_tend")
+
+
 def _technique(here, mind, a, party, verb):
     tech = KN.resolve(a.get("what"), verb, packs=here.packs)
     if tech is None or TECHNIQUES[tech]["verb"] != verb:
@@ -890,11 +999,12 @@ def _technique(here, mind, a, party, verb):
     if t.get("crew") and (t.get("yield") or {}).get("kind") == "wild_take" and not lead:
         raise Refused(f"{KN.label(tech)} needs others with you: hunt with someone (\"with\": who leads), or have others hunt with you")
     kind, key, place_name = _site(here, mind, tech, a.get("at"), a)
-    if kind in ("parcel", "thing"):                                           # a bear lying up by its kill there (brief 3 §3)
-        from cybertron2.engine import wild as WL
-        met = WL.cache_meet(here, key if kind == "parcel" else (here.thing(key) or {}).get("parcel"))
-        if met:
-            return met
+    if kind in ("parcel", "thing"):                                           # what meets one at the site (the `work_meet` slot)
+        pid = key if kind == "parcel" else (here.thing(key) or {}).get("parcel")
+        for f in PKG.calls("work_meet"):
+            met = f(here, pid)
+            if met:
+                return met
     why = KN.shortfall(here, mind, tech, 1.0, key, a=a)
     if why:
         if kind == "parcel":                                                   # one went and tried: one sees the place (D4-95)
@@ -912,136 +1022,20 @@ def _technique(here, mind, a, party, verb):
         tm *= float(t["gear_x"].get(line, 1.0)) if line else 1.0
     rng = here.rng("act", here.day, here.name, len(here.today()["worked"].get(here.name, [])))
     here.today()["worked"].setdefault(here.name, []).append(key)
-    thing = (kind, key)
-    note = _against(here, thing) if kind == "parcel" and t.get("draws") != "dead" else ""   # dead wood is anyone's (D2-158)
-    got, gives, word, extra_got, suffix = 0.0, t.get("gives"), "", "", ""
-    holding = None
-    after = ""                                                                 # what was noticed on the way, after the outcome
-    if y["kind"] == "stock":
-        dk = KN.draws_at(here, tech, key)                                      # the edge: the shallows (u1 §2)
-        r = here.parcels()[key]["res"].get(dk)
-        if r is None or (t.get("run") and r["S"] <= (here.p["refuge"] + 0.02) * r["K"]):
-            got = 0.0                                                           # no resident fish to take: only the run (Q-79 bug 1)
-        else:
-            got = here.apply("draw", parcel=key, key=dk, qty=round(YD.dist(y, r, m, tm, refuge=here.p["refuge"],
-                                                                                    b=RN.response(dk, r)).sample(rng), 2))
-        if t.get("run"):                                                        # a run in the water there, by the pinch (u1 §5)
-            from cybertron2.engine import wild as WL
-            rx = here.pinch(key) * max([float(v) for g, v in (t.get("run_gear") or {}).items() if here.sound_held(g) > 0] or [1.0])
-            _, run_words = WL.run_take(here, mind, tech, key, int(t["units"]), x=rx)
-            suffix += run_words
-        if line:
-            here.apply("wear", container=here.hands, item=line, uses=1)
-    elif y["kind"] == "chance":
-        r = here.parcels()[key]["res"][t["draws"]]
-        armed = here.weapon()
-        v = YD.dist(y, r, m, weapon=t["weapon"]["armed"] if armed else t["weapon"]["none"], b=RN.response(t["draws"], r)).sample(rng)
-        if isinstance(v, dict):                                                 # a catch (outcomes.If took its branch)
-            got = here.apply("draw", parcel=key, key=t["draws"], qty=round(v["got"], 2))
-            for by, n in v["by"].items():
-                if n:
-                    here.apply("create", dst=out, item=by, qty=1, why=tech)
-                    extra_got = f" and a {by}"
-            if got > 0:                                                         # the day's kills on this ground, for its signs (D4-74)
-                rec = here.parcels()[key].get("hunted") or {}
-                kills = list(rec.get("kills") or []) if rec.get("day") == here.day else []
-                kills.append({"by": here.name, "meat": got, "hide": bool(extra_got)})
-                here.apply("set", ref=("parcel", key), field="hunted", value={"day": here.day, "kills": kills})
-        if armed and t.get("wear"):
-            here.apply("wear", container=here.hands, item=armed, uses=t["wear"])
-    elif y["kind"] == "fixed":
-        q = YD.dist(y, None, m, tm).sample(rng)
-        if t.get("by_season"):                                                  # what the season gives (D4-106), never refused
-            q *= float(t["by_season"].get(here.calendar()["season"], 1.0))
-        dk = KN.draws_at(here, tech, key)                                      # willow, else young growth (u3 §1.1)
-        got = here.apply("draw", parcel=key, key=dk, qty=round(q, 2)) if dk in here.parcels()[key]["res"] and \
-            here.parcels()[key]["res"][dk]["K"] > 0 and RN.of(dk, here.parcels()[key]["res"][dk]) != "endless" else round(q, 2)
-        if dk == "willow" and got > 0:                                         # a summer cut harms the stools (u3 §1.1)
-            from cybertron2.wild import willow as WI
-            WI.harm(here, key, got)
-        if tech == "fell" and got > 0:                                         # its branches left as dead wood (D2-156), a quarter
-            from cybertron2.engine.data import FORESTS                         # of its mass (D2-288)
-            here.apply("add_res", parcel=key, key="dead", qty=round(got * float(FORESTS["brash"]), 2))
-    elif y["kind"] == "clear":                                                # new ground for a field (CLEARING)
-        word = _clear(here, key, place_name, m * tm, party)
-    elif y["kind"] == "pool":                                                 # dead wood: less to find as it thins (D2-156)
-        r = here.parcels()[key]["res"][t["draws"]]
-        got = here.apply("draw", parcel=key, key=t["draws"], qty=round(YD.dist(y, r, m).sample(rng), 2))
-    elif y["kind"] in FM_KINDS:                                                 # farming and cattle (farm.py)
-        got, g, word, thing = FM.act(here, mind, tech, key, place_name, out, m, tm, a)
-        gives = g or gives
-        note = _against(here, thing) if thing[0] in ("parcel", "herd") else note
-        if "_on" in a and FM.named(here.parcels()[key]):                       # a field held in shares: whose plots (D2-172)
-            note = FM.against(here, key, a["_on"])
-            holding = a["_on"]
-        if word and not word.startswith("You"):
-            suffix, word = word, ""                                             # a note to the plain result, below
-    elif y["kind"] == "bury":                                                 # D2-96; a grave dug by many, over days (D4-99)
-        word = _bury(here, key, "method: cairn" in a["_mods"]["_used"], a)
-        c = here.thing(key)
-        thing = ("parcel", c["parcel"]) if c.get("parcel") else thing
-    elif y["kind"] == "burn":                                                 # a carcass burned (brief 3 §4)
-        word = _burn(here, key)
-        c = here.thing(key)
-        thing = ("parcel", c["parcel"]) if c.get("parcel") else thing
-    elif y["kind"] == "mend":                                                # a worn fitting set right (D4-103 phase 2)
-        from cybertron2.engine import wear as WE
-        need = y.get("inputs") or {}
-        short = {i: q for i, q in need.items() if here.carried().get(i, 0.0) + 1e-9 < q}
-        if short:
-            raise Refused(f"{KN.label(tech)} takes " + ", ".join(f"{q:g} {i}" for i, q in need.items()) + " in hand")
-        for i, q in need.items():
-            here.apply("destroy", src=here.hands, item=i, qty=q, why=tech)
-        word = f"You worked on the {y['fitting']} at {place_name}: {WE.mend(here, key, y['fitting'])}."
-    elif y["kind"] == "smoke_tend":                                          # a smokehouse's fire, once a day (brief 5 §4a.3)
-        from cybertron2.engine import process as PROC
-        word = PROC.tend(here, key)
-        thing = ("building", key)
-    elif y["kind"] == "repair":                                              # by its size and structure (D2-168)
-        if here.buildings()[key]["structure"] == "stone":
-            _mason(mind)                                                       # mending stone is walling (D4-97)
-        word = _repair(here, key, m)
-        thing = ("building", key)
-    elif y["kind"] == "wild_take" and t.get("set"):                           # placed gear (u2 §3): named alone, one's own standing
-        from cybertron2.engine import placed as PL                             # is tended, else gear in hand is laid (fault 12)
-        word = PL.lay(here, mind, tech, key, place_name, a.get("qty")) if a.get("_new_set") else \
-            PL.named_alone(here, mind, tech, key, place_name, a)
-        gives = None
-    elif y["kind"] == "wild_take" and lead:                                  # a party's hunt: settled after the day's acts (4b §3.1)
-        word = HP.record(here, mind, tech, key, place_name, out, m, a)
-        gives = None
-    elif y["kind"] == "wild_take":                                           # a hunt in the wild layer (wild_layer.md, D2-199)
-        from cybertron2.engine import wild as WL
-        _, word, after = WL.take(here, mind, tech, key, place_name, out, m, y, a)
-        gives = None                                                            # its goods are made by the hunt, by kind
-    elif y["kind"] == "wild_den":                                            # den work: a den's take or a lodge's trap (D2-204)
-        from cybertron2.engine import wild as WL
-        _, word, after = WL.den_work(here, mind, tech, key, place_name, out, m, y, a)
-        gives = None
-    elif y["kind"] == "wild_young":                                          # gather young: a colony's (D2-204)
-        from cybertron2.engine import wild as WL
-        word = WL.young(here, key, place_name, m * tm)
-    elif y["kind"] == "wild_pest":                                           # pest work: the pest named, else the worst (D2-204)
-        from cybertron2.engine import wild as WL
-        word = WL.pest(here, key, place_name, a)
-    elif y["kind"] == "wild_forage":                                         # wild plants in season (D2-200, D2-201)
-        from cybertron2.engine import wild as WL
-        got, word = WL.forage(here, mind, tech, key, place_name, out, m * tm, y, a)
-        gives = None
-    elif y["kind"] == "wild_site":                                           # a heronry, rookery or lodge (wave 5)
-        from cybertron2.engine import wild as WL
-        word = WL.site_work(here, key, y, place_name, m * tm)
-    elif y["kind"] == "wild_shut":                                           # hens shut in for the night (wild_layer.md, wave 2)
-        from cybertron2.engine import wild as WL
-        word = WL.shut(here)
-    elif y["kind"] == "wild_guard":                                          # a guard on a field against a load (wave 3)
-        from cybertron2.engine import wild as WL
-        word = WL.guard(here, key, y, place_name)
-    elif y["kind"] == "wild_watch":                                          # a night watch over a field (wild_layer.md, D2-199)
-        from cybertron2.engine import wild as WL
-        word = WL.watch(here, key, y, place_name, a)
-    elif y["kind"] == "clear_built":                                          # new ground for building (02zh §8)
-        word = _clear_built(here, key, place_name, m * tm, party)
+    w = WK.Work(here=here, mind=mind, verb=verb, tech=tech, t=t, y=y, a=a, kind=kind, key=key, place_name=place_name, out=out,
+                party=party, m=m, tm=tm, rng=rng, lead=lead, gives=t.get("gives"), thing=(kind, key),
+                note=_against(here, (kind, key)) if kind == "parcel" and t.get("draws") != "dead" else "")   # dead wood is anyone's (D2-158)
+    if y["kind"] not in _YIELDS:
+        _YIELDS.update(WK.handlers(CORE_YIELDS))
+    handler = _YIELDS.get(y["kind"])
+    if handler is not None:
+        handler(w)
+    for f in PKG.calls("work_extra"):                                           # more the same work gave (the `work_extra` slot)
+        f(w)
+    if line and y["kind"] == "stock":
+        here.apply("wear", container=here.hands, item=line, uses=1)
+    got, gives, word, extra_got, suffix, after = w.got, w.gives, w.word, w.extra_got, w.suffix, w.after
+    thing, note, holding = w.thing, w.note, w.holding
     what = PC.LAND_DRAWS.get(t.get("draws")) if kind == "parcel" and y["kind"] in ("stock", "chance") else None
     if what:                                                                    # what working it showed of the place (D4-50)
         if y["kind"] == "chance":
@@ -1053,10 +1047,8 @@ def _technique(here, mind, a, party, verb):
         here.apply("create", dst=out, item=gives, qty=got, why=tech)
     if tool and t.get("wear"):
         here.apply("wear", container=here.hands, item=tool, uses=t["wear"])
-    if not (y["kind"] in ("wild_take", "wild_den") and not t.get("set")):   # a hunt is practised by how it went (wild.practise, 4c §3.3)
-        KN.tried(here, mind, tech, got > 0 or y["kind"] in ("sow", "tend", "repair", "slaughter", "break", "manure", "herd", "bury", "fence",
-                                                           "gate", "wild_watch", "wild_take", "wild_shut", "wild_guard", "wild_forage", "smoke_tend",
-                                                           "wild_site", "wild_young", "wild_pest"),
+    if not w.self_practised:                                                   # a handler may practise it itself (a hunt, 4c §3.3)
+        KN.tried(here, mind, tech, w.success if w.success is not None else (got > 0 or y["kind"] in _DONE_IS_PRACTICE),
                  units=t["units"])
     MOD.practise(here, mind, a["_mods"])
     for_txt = f" for {here.households()[party]['name'] if party in here.households() else party}" if party and party != here.name else ""
@@ -1065,9 +1057,8 @@ def _technique(here, mind, a, party, verb):
                tech=tech, concerns=(_holding_people(here, holding) if holding is not None else _holders_people(here, thing)) if note else [],
                **({"holding": holding} if holding is not None else {}))
     here.record(verb, tech, party, site=key)
-    if kind == "parcel":                                                      # what the work showed of the wild about it (02zq)
-        from cybertron2.engine import wild as WL
-        after += WL.work_notices(here, mind, tech, key)
+    if kind == "parcel":                                                      # what the work showed of the place (`work_notices`)
+        after += "".join(f(here, mind, tech, key) for f in PKG.calls("work_notices"))
     if word:
         if y["kind"] == "slaughter":                                          # where the meat and hide went (D4-70)
             word = word.rstrip(".") + (" (now in your hands)." if out == here.hands else
@@ -1260,7 +1251,7 @@ def _make(here, mind, a, party):
         fac = WE.factor(here.p, b, fits, here.day, here.year_days()) if fits else 1.0    # a worn fitting works at half (D4-103)
         worn_fac = fac
         if b is not None and "water wheel" in fits:                            # its gap open: the head of water lost (brief 5 §3a)
-            fac *= here.mill_rate(b)
+            fac *= here.wild.mill_rate(b)
         from cybertron2.engine import learning as LR
         mult = LR.try_row(here, tech, lvl)["inputs"] * (1.0 if fac == 1.0 else fac)
         while k > 1 and KN.shortfall(here, mind, tech, mult * k, extra=extra):   # as many pieces as the materials to hand allow
@@ -1374,8 +1365,9 @@ def _build(here, mind, a, party):
         what = FITTING_ALIAS.get(what, what)                                  # "salt pan": the brine pan (brief 5 §4b)
     if what in UPGRADE:
         return _upgrade(here, mind, a, party)
-    if what in WEIR_PARTS:                                                     # a weir's further section or a stone footing (D2-210)
-        return _weir_part(here, mind, a, party, WEIR_PARTS[what])
+    bp = _builder(what)
+    if bp is not None:                                                         # a part a package builds (`builds`): a weir's section
+        return bp.build(here, mind, a, party, what)
     if what in ("storey", "upper storey", "second storey", "third storey"):
         what = str(a.get("room") or "small room").strip().lower()
         a = {**a, "storey": a.get("storey") or (3 if "third" in str(a.get("what")) else 2)}
@@ -1456,24 +1448,12 @@ def _new_building(here, mind, a, party, pid, what, owner):
 def _monument(here, mind, a, party, pid, what):
     d = MONUMENTS[what]
     par = here.parcels()[pid]
-    crew = []
-    if d.get("site") == "river":                                              # a weir: across a river, by a declared crew (brief 5 §3)
-        from cybertron2.engine import parties as PT, wild as WL
-        if not here.river_parcel(pid):
-            raise Refused(f"{d['label'][2:]} is built across a river: at a place of water on a river here")
-        have = next((b for b in here.buildings().values() if WL.is_weir(b) and b["parcel"] == pid), None)
-        if have is not None:                                                  # what one may build at it instead, from the parts' words
-            from cybertron2.wild import gear as GR                            # (W-111: Fallowmere's "second weir" was refused unexplained)
-            full = len(WL.sections(have)) - 1 >= GR.most_added()
-            raise Refused(f"there is a weir across {par['name']} already" + (
-                f": to add to it, build {and_list(sorted(set(WEIR_PART_WORDS.values())), 'or')} at it" if not full else
-                f"; it has all its sections, but you can build {WEIR_PART_WORDS['footing']} or {WEIR_PART_WORDS['upgrade']} at it"))
-        for x in PT._names(a.get("with")):
-            n_ = here.person(x)                                            # a living person here (at the node)
-            if n_ and n_ != here.name and n_ not in crew:
-                crew.append(n_)
-        if len(crew) + 1 < int(d.get("crew", 1)):
-            raise Refused(f"{d['label'][2:]} is crew work: name who builds it with you (\"with\": one or more people here)")
+    site = None
+    if d.get("site"):                                                         # a monument's own site (`sites`): a weir across a river
+        fn = dict(PKG.slot("sites")).get(d["site"])
+        if fn is None:
+            raise Refused(f"{d['label'][2:]} cannot be built here")
+        site = PKG.ref(fn)(here, mind, a, pid, d)
     elif par["cover"] == "water":
         raise Refused("a monument cannot stand in water")
     how, mods = _how(here, mind, a)
@@ -1481,23 +1461,14 @@ def _monument(here, mind, a, party, pid, what):
     if BL.ground_total(par) > 0:
         _ground_check(here, pid, int(SPACE["monument_ground"]), d["label"])
     t = TIERS[how]
-    mats, units, first = dict(d["materials"]), float(d["units"]), None
-    if d.get("site") == "river":                                              # a weir's first section in either material (W-69),
-        from cybertron2.wild import gear as GR                                # its cost by its water (D2-302)
-        first = STRUCTURE_WORDS.get(str(a.get("structure") or a.get("material") or "wattle").strip().lower())
-        if first not in GR.MATERIALS:
-            raise Refused(f"a weir's section is wattle or timber, not {a.get('structure') or a.get('material')!r}")
-        c = GR.cost(0, first, water=_weir_water(here, pid))
-        mats, units = c["materials"], float(c["units"])
+    mats, units = (dict(site["materials"]), float(site["units"])) if site else (dict(d["materials"]), float(d["units"]))
     _consume(here, {i: q * float(t["materials"]) for i, q in mats.items()}, TRY[lvl]["inputs"],
              here.party_container(party) if party else None)
     name = str(a.get("name") or "").strip()[:40] or f"the {what} on {par['name']}"
     bid = here.apply("raise", node=here.node, parcel=pid, rec={"name": name, "structure": d["structure"], "fittings": {}, "rooms": [],
                                                                  "monument": what, "tier": how,
                                                                  "unfinished": {"blueprint": what, "units_left": units * float(t["work"])},
-                                                                 **({"crew": [here.name] + crew, "gap": "shut"} if d.get("site") == "river" else {}),
-                                                                 **({"sections": [{"m": first, "foot": False, "level": 5}]}
-                                                                    if first and first != "wattle" else {})})
+                                                                 **(site["rec"] if site else {})})
     if a.get("describe"):
         here.apply("set", ref=("building", bid), field="description",
                    value={"text": BL.cap_text(a["describe"], "description"), "by": here.name, "day": here.day})
@@ -1587,8 +1558,10 @@ def _upgrade(here, mind, a, party):
                                                                          "tech": tech, "by": here.name})
         here.record("build", "upgrade", party)
         return _works_progress(here, mind, bid, started=True)
-    if b.get("monument") == "weir" and to == "timber":                       # a weir's wattle section rebuilt in timber (W-69)
-        return _weir_part(here, mind, a, party, "upgrade")
+    for f in PKG.calls("upgrades"):                                           # a package's own upgrade: a weir's section in timber
+        said = f(here, mind, a, party, b, to)
+        if said is not None:
+            return said
     if b.get("monument"):
         raise Refused(f"{b['name']} is a monument: raise its tier (\"how\") instead")
     order = SPACE["order"]
@@ -1616,127 +1589,25 @@ def _works_words(wk) -> str:
     return f"work to make it {TIERS[wk['to']]['words']}"
 
 
-# a weir's parts (D2-210; W-69): a further section (timber unless "structure" says wattle; "wattle section" one of wattle), a stone
-# footing under the next section without one, or the first wattle section rebuilt in timber for the difference
-WEIR_PARTS = {"weir section": "section", "a weir section": "section", "timber section": "timber", "section": "section",
-              "another section": "section", "wattle section": "wattle", "a wattle section": "wattle", "a timber section": "timber",
-              "weir footing": "footing", "stone footing": "footing", "footing": "footing", "a stone footing": "footing",
-              "section upgrade": "upgrade", "upgrade section": "upgrade", "upgrade a section": "upgrade", "weir upgrade": "upgrade",
-              "upgrade the weir": "upgrade", "timber upgrade": "upgrade", "rebuild a section in timber": "upgrade"}
 def build_reads(what) -> bool:
     """Whether `_build` reads this "what" itself: a room, fitting, monument (or an alias of one), an upgrade, a weir's part, a
     storey. The core reader passes these to build as they are, before reading the words as a craft."""
     from cybertron2.engine.data import FITTING_ALIAS
     w = str(what or "").strip().lower()
     w = FITTING_ALIAS.get(MONUMENT_ALIAS.get(w, w), MONUMENT_ALIAS.get(w, w))
-    return (w in BLUEPRINTS or w in FITTINGS or w in MONUMENTS or w in UPGRADE or w in WEIR_PARTS
+    return (w in BLUEPRINTS or w in FITTINGS or w in MONUMENTS or w in UPGRADE or _builder(w) is not None
             or w in ("storey", "upper storey", "second storey", "third storey"))
 
 
-WEIR_PART_WORDS = {"timber": "a timber section", "wattle": "a wattle section", "footing": "a stone footing",
-                   "upgrade": "a section rebuilt in timber"}
+def _builder(what):
+    """The package that builds this "what" itself (the `builds` slot), or None."""
+    return next((m for m in PKG.calls("builds") if m.reads(what)), None)
 
 
-def _weir_part(here, mind, a, party, part):
-    """Adding to a weir (D2-210; wild/gear.py, W-69): its materials when the part is begun, then its work, two units an action (more
-    with skill), by anyone who builds at it: a further section of wattle or timber (up to `most` added), a stone footing for the next
-    section without one, or the first wattle section rebuilt in timber, for the difference of the two materials (its level kept).
-    A part begun is finished before another is begun."""
-    from cybertron2.engine import wild as WL
-    from cybertron2.wild import gear as GR
-    bid = here.building(a.get("at")) if a.get("at") else None
-    if bid is None:
-        bid = next((x for x, b in sorted(here.buildings().items()) if WL.is_weir(b) and not b.get("unfinished")), None)
-    b = here.buildings().get(bid) if bid else None
-    if b is None or not WL.is_weir(b) or b.get("unfinished"):
-        raise Refused("say which weir here to add to (\"at\": the weir)")
-    if part == "section":
-        part = STRUCTURE_WORDS.get(str(a.get("structure") or a.get("material") or "timber").strip().lower())
-        if part not in GR.MATERIALS:
-            raise Refused(f"a weir's section is wattle or timber, not {a.get('structure') or a.get('material')!r}")
-    if here.name not in (b.get("crew") or []):                                # its crew works on it under one who knows it (bug 4)
-        _level(mind, "weir")
-    wk = dict(b.get("weir_work") or {})
-    secs = WL.sections(b)
-    if not wk:
-        if part in GR.MATERIALS:
-            if len(secs) - 1 >= GR.most_added():
-                raise Refused(f"{b['name']} has all its sections: {len(secs)}")
-            c = GR.cost(len(secs), part, water=_weir_water(here, b["parcel"]))
-        elif part == "footing":
-            if all(sc.get("foot") for sc in secs):
-                raise Refused(f"every section of {b['name']} stands on a stone footing")
-            from cybertron2.engine.data import WATER_WORKS
-            c = {"materials": WATER_WORKS["weir"]["footing"]["materials"], "units": WATER_WORKS["weir"]["footing"]["units"]}
-        else:
-            if not any(sc["m"] == "wattle" for sc in secs):
-                raise Refused(f"every section of {b['name']} is timber already")
-            c = GR.upgrade_cost("wattle", "timber", j=next(i for i, sc in enumerate(secs) if sc["m"] == "wattle"),
-                                water=_weir_water(here, b["parcel"]))
-        _consume(here, c["materials"], 1.0, here.party_container(party) if party else None)
-        wk = {"part": part, "units_left": float(c["units"])}
-    elif wk["part"] != part:
-        raise Refused(f"{b['name']} has {WEIR_PART_WORDS.get(wk['part'], 'a part')} under way: finish that first")
-    _at_work(here, bid)
-    wk["units_left"] = round(max(0.0, float(wk["units_left"]) - _build_act(here, mind, "weir", wk["units_left"])), 2)
-    what = WEIR_PART_WORDS[part]
-    if wk["units_left"] > 1e-9:
-        here.apply("set", ref=("building", bid), field="weir_work", value=wk)
-        here.event("build", f"{here.name} was working on {b['name']}", actor=here.name, about=[f"building:{bid}"], salience=0.2,
-                   tags=["building"])
-        return f"You worked on {what} for {b['name']}: about {show(wk['units_left'])} units of work left."
-    here.apply("set", ref=("building", bid), field="weir_work", value=None)
-    if part in GR.MATERIALS:
-        secs.append({"m": part, "foot": False, "level": 5})
-    elif part == "footing":
-        next(sc for sc in secs if not sc.get("foot"))["foot"] = True
-    else:
-        next(sc for sc in secs if sc["m"] == "wattle")["m"] = "timber"
-    here.apply("set", ref=("building", bid), field="sections", value=secs)
-    here.event("build", f"{here.name} finished {what} on {b['name']}", actor=here.name, about=[f"building:{bid}"], salience=0.4,
-               tags=["building", "fishing"])
-    return f"You finished {what} on {b['name']}: it now has {len(secs)} section{'s' if len(secs) != 1 else ''}."
-
-
-def _weir_water(here, pid) -> str:
-    return here.weir_water(pid)
-
-
-def _weir_mend(here, bid, m) -> str:
-    """Mending a weir (D2-210): its worst section a level, for `mend` of that section's build (by its place and material, with its
-    footing: wild/gear.py) in materials (at least one of each) when the mending starts, and its work, two units an action."""
-    import math as _m
-    from cybertron2.engine import buildings as BL, wild as WL
-    from cybertron2.engine.data import WATER_WORKS
-    from cybertron2.wild import gear as GR
-    W = WATER_WORKS["weir"]
-    b = here.buildings()[bid]
-    secs = WL.sections(b)
-    md = dict(b.get("mending") or {})
-    if not md:
-        j = min(range(len(secs)), key=lambda i: (int(secs[i]["level"]), i))
-        if int(secs[j]["level"]) >= 5:
-            return f"{b['name']} is sound: there is nothing to mend."
-        sc = secs[j]
-        c = GR.cost(j, sc["m"], bool(sc.get("foot")), water=_weir_water(here, b["parcel"]))
-        build, units = c["materials"], float(c["units"])
-        need = {k: max(1, _m.ceil(float(v) * float(W["mend"]) - 1e-9)) for k, v in build.items()}
-        _consume(here, need, extra=b["stock"] if here.may_take(b["stock"]) else None)
-        md = {"units_left": round(units * float(W["mend"]), 2), "day": here.day, "section": j}
-    md["units_left"] = round(max(0.0, float(md["units_left"]) - 2 * m), 2)
-    if md["units_left"] > 1e-9:
-        here.apply("set", ref=("building", bid), field="mending", value=md)
-        return f"You worked on mending {b['name']}: about {show(md['units_left'])} units of work left."
-    here.apply("set", ref=("building", bid), field="mending", value=None)
-    j = int(md.get("section", 0))
-    secs[j]["level"] = min(5, int(secs[j]["level"]) + 1)
-    here.apply("set", ref=("building", bid), field="sections", value=secs)
-    best = max(int(sc["level"]) for sc in secs)
-    here.apply("set", ref=("building", bid), field="level", value=best)
-    here.apply("set", ref=("building", bid), field="level_since", value=here.day)
-    if BL.COND_OF_LEVEL[best] != int(b["condition"]):
-        here.apply("set", ref=("building", bid), field="condition", value=BL.COND_OF_LEVEL[best])
-    return f"You mended a section of {b['name']}: it is now {BL.LEVELS[int(secs[j]['level'])]}."
+def _setter(a):
+    """The package that sets this "thing" itself (the `sets` slot), or None."""
+    thing = str(a.get("thing") or "").strip().lower()
+    return next((m for m in PKG.calls("sets") if m.sets(thing)), None) if thing else None
 
 
 def _at_work(here, bid):
@@ -2345,10 +2216,10 @@ def _take(here, mind, a, party):
                           + ", ".join(here.thing(x).get("tag") or x for x in sorted(mine)))
     if rem:
         c = here.thing(rem)
-        from cybertron2.engine import wild as WL
-        met = WL.cache_meet(here, c.get("parcel")) if c.get("cached") else None   # a bear lying up by its kill (brief 3 §3)
-        if met:
-            return met
+        for f in PKG.calls("work_meet") if c.get("cached") else ():             # what lies up by its kill (`work_meet`)
+            met = f(here, c.get("parcel"))
+            if met:
+                return met
         door = c.get("door") if c.get("door") in here.buildings() else None         # left at a door: the house's (D4-89)
         src, theft = rem, bool(door) and not here.may_take(here.buildings()[door]["stock"])
         bid = door
@@ -2727,8 +2598,9 @@ def _sleep(here, mind, a, party):
 
 
 def _set(here, mind, a, party):
-    if str(a.get("thing") or "").strip().lower() in ("gap", "the gap", "hatches", "sluice", "weir", "the weir"):
-        return _set_gap(here, mind, a)
+    st = _setter(a)
+    if st is not None:                                                        # a thing a package sets (`sets`): a weir's gap
+        return st.set_gap(here, mind, a)
     if a.get("what") and not a.get("thing"):                                  # lay gear from the hands (u2 §3; fault 12)
         from cybertron2.engine import placed as PL
         tech = PL.method_of(a.get("what"), here.packs)
@@ -2750,47 +2622,6 @@ def _set(here, mind, a, party):
         raise Refused('set {"thing": "door", "to": "open" or "barred"}')
     here.apply("set", ref=("building", bid), field="door", value=to)
     return f"{here.buildings()[bid]['name']}'s door is now {to}."
-
-
-def _gap_site(here, at):
-    """The weir or water mill a gap is set at: named, or the one at the place named, or the only one here."""
-    gaps = [bid for bid, b in sorted(here.buildings().items()) if not b.get("unfinished") and here.has_gap(b)]
-    bid = here.building(at) if at else None
-    if bid is None and at:
-        pid = here.parcel(at)
-        bid = next((x for x in gaps if here.buildings()[x]["parcel"] == pid or here.mill_water(here.buildings()[x]) == pid), None)
-    if bid is None and not at and len(gaps) == 1:
-        bid = gaps[0]
-    if bid is None or bid not in gaps:
-        names = ", ".join(here.buildings()[x]["name"] for x in gaps) or "none here"
-        raise Refused(f"say which weir or mill's gap (\"at\"): {names}")
-    return bid
-
-
-def _set_gap(here, mind, a):
-    """A weir's or a water mill's gap, open or shut (brief 5 §3.2, §3a.1): a weir's by its crew or those who manage it; a mill's by
-    those who manage the water wheel. It takes the work of putting the traps or the hatches in, or out."""
-    from cybertron2.engine import wild as WL
-    bid = _gap_site(here, a.get("at"))
-    b = here.buildings()[bid]
-    to = str(a.get("to") or "").strip().lower()
-    to = {"closed": "shut", "close": "shut", "down": "shut", "up": "open"}.get(to, to)
-    if to not in ("open", "shut"):
-        raise Refused('set {"thing": "gap", "to": "open" or "shut", "at": the weir or the mill}')
-    weir = WL.is_weir(b)
-    may = "management" in here.rights(("building", bid)) or (weir and here.name in (b.get("crew") or []))
-    if not may:
-        who = "its crew or those who manage it" if weir else "those who manage the water wheel"
-        raise Refused(f"the gap of {b['name']} is set by {who}")
-    if WL.gap(b) == to:
-        return f"The gap of {b['name']} is already {to}."
-    here.apply("set", ref=("building", bid), field="gap", value=to)
-    here.apply("set", ref=("building", bid), field="gap_set", value={"day": here.day, "by": here.name, "to": to})
-    what = ("the traps put into the weir's gap" if to == "shut" else "the traps taken out of the weir's gap") if weir else \
-        ("the hatches shut, the water held above the dam" if to == "shut" else "the hatches drawn, the water let past the wheel")
-    here.event("work", f"{here.name} {'shut' if to == 'shut' else 'opened'} the gap of {b['name']}", actor=here.name,
-               about=[f"building:{bid}"], salience=0.4, tags=["food", "fishing"])
-    return f"The gap of {b['name']} is now {to}: {what}."
 
 
 # ---------------------------------------------------------------------- travel (D4-8, D4-32)
@@ -2973,9 +2804,10 @@ def _repair(here, bid, m) -> str:
     least 2), then its work, two units an action, until it is mended a step. In levels (brief 4 §3) a step is a level, and cheap:
     wattle earth and work, timber or stone one of its stuff, for every `mend_per` spaces of floor."""
     b = here.buildings()[bid]
-    from cybertron2.engine import wild as WL
-    if WL.is_weir(b):                                                          # a weir mends a section at a time (D2-210)
-        return _weir_mend(here, bid, m)
+    for f in PKG.calls("repairs"):                                            # a package's own mending: a weir's, a section at a time
+        said = f(here, bid, m)
+        if said is not None:
+            return said
     md = dict(b.get("mending") or {})
     if not md and b.get("level") is not None:
         from cybertron2.engine.data import PHYSICS

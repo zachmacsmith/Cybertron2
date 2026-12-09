@@ -3,7 +3,8 @@ import copy
 
 from cybertron2.engine import day as DY
 
-from cybertron2.engine import life as LF, verbs as V, wild as WL, signs as SG
+from cybertron2.engine import life as LF, verbs as V, signs as SG
+from cybertron2.wild import layer as WL
 from cybertron2.engine.data import TECHNIQUES
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
@@ -243,7 +244,7 @@ def test_a_party_on_the_last_stretch_in_is_seen_from_the_village():
 
 
 def test_fowl_come_back_on_the_thaw_and_fowlers_see_fewer_after_a_great_freeze(monkeypatch):
-    from cybertron2.engine import wild as WL2
+    from cybertron2.wild import layer as WL2
     w = world()
     w.s["day"] = max(1, w.d)
     monkeypatch.setattr(WL2, "frozen_run", lambda w_, node, day=None, most=6: 0 if day == w.d else 6)
@@ -260,7 +261,7 @@ def test_fowl_come_back_on_the_thaw_and_fowlers_see_fewer_after_a_great_freeze(m
 
 
 def test_traps_crammed_full_in_a_run_are_seen_by_their_setter(monkeypatch):
-    from cybertron2.engine import wild as WL2
+    from cybertron2.wild import layer as WL2
     from cybertron2.wild import runs as RU2
     w = World(copy.deepcopy(load_spec("cybertron2/specs/water/river.yaml")))
     w.s["today"] = DY.blank_today()

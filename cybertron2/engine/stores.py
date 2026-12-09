@@ -349,7 +349,7 @@ def rats_at(w, node) -> float:
     st = wild.get("state") or {}
     if node is None or "rats" not in (st.get("pop") or {}):
         return 0.0
-    from cybertron2.engine import wild as WL
+    from cybertron2.wild import layer as WL
     m = WL.model(w)
     home = (wild.get("land") or {}).get("home", {}).get(node)
     if home not in m.ids:

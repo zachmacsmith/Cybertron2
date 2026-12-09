@@ -480,7 +480,7 @@ def night(w, rec) -> None:
 
 def _ground_night(w, rec, pid, cids) -> None:
     """Retting on a parcel: in water a spate or flood at the river washes a share away (the night not counted); on the grass none."""
-    from cybertron2.engine import wild as WL
+    from cybertron2.wild import layer as WL
     par = w.s["parcels"][pid]
     node = par["node"]
     spate = WL.flow_tonight(w, node) in ("spate", "flood") and bool(WL._river_parcel(w, pid))

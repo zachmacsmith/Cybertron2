@@ -8,7 +8,8 @@ import yaml
 
 from cybertron2.engine import day as DY
 
-from cybertron2.engine import night as N, wild as WL
+from cybertron2.engine import night as N
+from cybertron2.wild import layer as WL
 from cybertron2.engine.data import TECHNIQUES
 from cybertron2.engine.world import World
 from cybertron2.wild.kinds import OPEN_WATER, PUSHED, SITES

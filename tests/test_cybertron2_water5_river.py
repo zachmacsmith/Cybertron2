@@ -9,7 +9,8 @@ import yaml
 
 from cybertron2.engine import day as DY
 
-from cybertron2.engine import night as N, verbs as V, wild as WL
+from cybertron2.engine import night as N, verbs as V
+from cybertron2.wild import layer as WL
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World
 from cybertron2.wild import kinds as WK, runs as RU

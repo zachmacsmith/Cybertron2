@@ -37,6 +37,7 @@ SEASONS = ("spring", "summer", "autumn", "winter")
 # The tables of one feature each, in their own row files (build plan 1.4), re-exported: this module stays the one readers import.
 # (roads imports conflict itself: the roads add their fuse events to FUSE)
 from cybertron2.engine import gear as _GEAR
+from cybertron2.engine import packages as _PK
 from cybertron2.engine import process as _PROC
 from cybertron2.engine import stores as _STORES
 from cybertron2.engine.rows.animals import HERDS  # noqa: F401
@@ -56,9 +57,6 @@ from cybertron2.engine.rows.things import THINGS  # noqa: F401
 from cybertron2.engine.rows.weather import CLIMATE, ENV, SPELLS, WEATHER  # noqa: F401
 from cybertron2.engine.rows.woods import CLEARING, FORESTS  # noqa: F401
 from cybertron2.engine.rows.writing import LINES  # noqa: F401
-from cybertron2.wild import kinds as _WILD_KINDS
-from cybertron2.wild import methods as _WILD_METHODS
-from cybertron2.wild import plants as _WILD_PLANTS
 
 
 # The composition (W-112, knot 1): each shared table is one statement, its own rows joined with the layers on it, in order. A
@@ -82,6 +80,12 @@ def _joined(table: dict, *layers) -> dict:
                     else:
                         table[k][kk] = vv
     return table
+
+
+def _packages(table: str) -> list:
+    """The installed packages' layers on a table (packages.py, the `rows` slot), in load order: joined right after the table's own
+    rows, before anything is derived from it."""
+    return [(how, _PK.ref(r)) for t, how, r in _PK.slot("rows") if t == table]
 
 
 ITEMS = {
@@ -128,30 +132,6 @@ ITEMS = {
     # 0.53 (fire matters: a design factor, kept)
     "meat": {"weight": 1, "food": 0.6, "spoil": 0.30, "cook": True, "raw": 0.32, "decay": "fresh meat"},                # dense, spoils fresh (D2-41)
     "milk": {"weight": 1, "food": 0.256, "spoil": 1.0},                # the same day (D2-42); a kg, FDC 64 kcal (D2-258)
-    "hen": {"weight": 2, "food": 0.0, "spoil": 0.0, "pack": ["wild", "farming"]},
-    "cat": {"weight": 3.5, "food": 0.0, "spoil": 0.0, "pack": "wild"},   # a cat in a store keeps the mice down (D2-206; brief 2 K1)   # kept hens in a house's store: they lay (wild_layer.md, wave 2)
-    # a kg of eggs in shell (wild.EGG_KG an egg, D2-258): 0.6 kept under D2-259 (+19% of FDC's 0.50, borderline)
-    "egg": {"weight": 1, "food": 0.6, "spoil": 0.05, "cook": True, "raw": 0.5, "pack": "wild"},
-    # wild plants' goods (wild_plants.md §2, D2-200): fresh ones spoil fast, nuts keep for months; acorns are bitter until leached
-    # the wild plants: a kg as gathered (in shell, unleached), on FDC SR Legacy (02zzu_lookup.md, D2-258); the raw values at the
-    # game's raw/cooked ratio (a design factor, kept)
-    "greens": {"weight": 1, "food": 0.098, "spoil": 0.3, "pack": "wild"},                                     # nettles and dock, 22 to 42 kcal
-    "roots": {"weight": 1, "food": 0.263, "spoil": 0.05, "cook": True, "raw": 0.13, "pack": "wild"},          # on SR proxies (parsnip, burdock, salsify)
-    "mushrooms": {"weight": 1, "food": 0.107, "spoil": 0.3, "cook": True, "raw": 0.053, "pack": "wild"},
-    "watercress": {"weight": 1, "food": 0.041, "spoil": 0.3, "pack": "wild"},                                 # 11 kcal: water
-    "samphire": {"weight": 1, "food": 0.061, "spoil": 0.2, "cook": True, "raw": 0.049, "pack": "wild"},       # on an SR proxy (purslane)
-    "berries": {"weight": 1, "food": 0.167, "spoil": 0.25, "pack": "wild"},
-    "hedge fruit": {"weight": 1, "food": 0.33, "spoil": 0.03, "cook": True, "raw": 0.165, "pack": "wild"},
-    "hazel nuts": {"weight": 1, "food": 1.03, "spoil": 0.004, "pack": "wild"},                                # in shell: the kernel 0.41
-    "beech nuts": {"weight": 1, "food": 1.2, "spoil": 0.006, "pack": "wild"},                                 # kept: -15% of FDC's 1.41
-    # raw acorns: FDC's 0.96 x 0.035, a design factor for the tannin (inedible unleached), so leaching is the way in (02zzu)
-    "acorns": {"weight": 1, "food": 0.034, "spoil": 0.01, "pack": "wild"},
-    "acorn meal": {"weight": 1, "food": 1.0, "spoil": 0.02, "cook": True, "raw": 0.3, "pack": "wild"},       # kept: -18% of 1.22 (borderline)
-    "antler": {"weight": 1.5, "food": 0.0, "spoil": 0.0, "pack": "wild"},   # a cast antler: horn for handles and combs
-    "beaver pelt": {"weight": 0.7, "food": 0.0, "spoil": 0.0, "pack": "wild"},   # a fine fur for trade
-    "clappers": {"weight": 0.5, "food": 0.0, "spoil": 0.0, "pack": "wild"},
-    "horn": {"weight": 0.5, "food": 0.0, "spoil": 0.0, "pack": "wild"},
-    "castoreum": {"weight": 0.2, "food": 0.0, "spoil": 0.0, "pack": "wild"},   # the beaver's scent glands: a physician's good
     "timber": {"weight": 25, "food": 0.0, "spoil": 0.0, "heat": 1.25},  # a 25 kg pole or hewn length (D2-288, D2-303); heat by mass
                                                                         # as firewood (wave1 §1.3; was 2 at "240 kg")
     "stone": {"weight": 25, "food": 0.0, "spoil": 0.0},                # a 25 kg building stone (D2-288; was 3)
@@ -227,7 +207,7 @@ def base_spoil(d, goes_off=False) -> float:
 # processing containers (u4; engine/process.py), the stores' containers and their vermin and container fields (u5; engine/stores.py;
 # D2-244); then each good's night rate from the keeping curve, a lot in a container keeping as its input. Milk is not on the curve:
 # it is gone the same day (D2-273's floor, "milk the same day"; D2-42), its row's 1.0 kept.
-ITEMS = _joined(ITEMS, ("add", _GEAR.item_rows()), ("add", _PROC.ITEMS), ("add", _STORES.ITEMS), ("fields", _STORES.item_fields),
+ITEMS = _joined(ITEMS, *_packages("ITEMS"), ("add", _GEAR.item_rows()), ("add", _PROC.ITEMS), ("add", _STORES.ITEMS), ("fields", _STORES.item_fields),
                 ("fields", {i: {"spoil": base_spoil(d, i in GOES_OFF)} for i, d in KEEP_DAYS.items()}),
                 ("fields", lambda items: {i: {"spoil": items[of]["spoil"]} for i, of in IN_PROCESS_OF.items()}))
 
@@ -299,8 +279,7 @@ RESOURCES = {
 }
 # RESOURCES joined: the wild kinds (wild_layer.md §3.2, D2-199), rows with population fields in the `wild` pack, and the wild
 # plants (D2-200); one registry
-RESOURCES = _joined(RESOURCES, ("over", _WILD_KINDS.rows()), ("over", {k: {"renewal": "seasonal", "pack": "wild", "plant": True, "low": f"{{name}} has been picked over: few {v['words']} left",
-                      "high": f"{{name}} is thick with {v['words']}"} for k, v in _WILD_PLANTS.PLANTS.items()}))
+RESOURCES = _joined(RESOURCES, *_packages("RESOURCES"))
 
 
 # Fittings and blueprints: recipes.md §3 (a proposal; calibrate). A building is its structure, its rooms and its fittings (D2-9).
@@ -314,8 +293,6 @@ FITTINGS = {
              "does": "housed when sleeping here, one a bed", "capital": "fittings", "hours": 6.5},                                                  # D2-56; 02zh §4 (proposed)
     "hearth": {"label": "a hearth", "materials": {"stone": 20}, "units": 3, "basic": False, "trade": "mason", "fire": True, "spaces": 1,
                "does": "warmth (burns timber), porridge and baking", "capital": "fittings", "hours": 13.5},
-    "owl hole": {"label": "an owl hole", "about": "a gap left high in a barn's gable", "materials": {"timber": 0.1}, "units": 1, "basic": True,
-                 "spaces": 0, "pack": "wild", "does": "a way in for a barn owl, which keeps the mice in the store down", "capital": "fittings", "hours": 2.5},   # brief 2 K1
     "bins": {"label": "bins", "materials": {"timber": 3}, "units": 1, "basic": True, "does": "a store for dry goods (300 kg), off the damp floor",
              "spaces": 1, "holds": {"food": 60}, "capital": "fittings", "hours": 13.5},
     "hand mill": {"label": "a hand mill", "materials": {"stone": 2}, "units": 2, "basic": True, "spaces": 1,
@@ -360,6 +337,7 @@ FITTINGS = {
               "heavy": True, "holds": {"weight": 30}, "by": "space", "fireproof": True,
               "does": "a stone room of its own on the ground floor: 30 kg a space kept, safe from fire (D2-49)", "capital": "fittings", "hours": 1350},
 }
+FITTINGS = _joined(FITTINGS, *_packages("FITTINGS"))
 FITTING_ALIAS = {a: f for f, d in FITTINGS.items() for a in d.get("aliases", [])}
 # Rooms by structure (spec/economy/buildings.md "Rooms and structures"; D2-154 floors, D2-166 the large and stone ones; calibrate).
 # Materials in real kilograms on the handling units (D2-288; u7 §2.1, wave1 §3.5); units held at today's (D2-309).
@@ -471,16 +449,8 @@ MONUMENTS = {
                        "structure": "stone", "aliases": ["stone", "a stone", "menhir"], "capital": "monuments"},
     "cairn": {"label": "a cairn", "materials": {"stone": 6}, "units": 3, "basic": True, "structure": "stone",   # 6 stone until site material is built (D2-306, stage 5; L-186)
               "aliases": ["a cairn", "heap of stones"], "capital": "monuments", "hours": 9},
-    # a fish weir (brief 5 §3, D2-209; calibrate): a standing work across a river at a water parcel, built by a declared crew
-    # (`with`), with a condition (floods and ice wear it, mended like a building) and a gap set open or shut (WATER_WORKS); its
-    # materials and units are its first section's in wattle (WATER_WORKS weir: position.first + material.wattle, W-69); built with
-    # "structure": timber, the first section is timber and costs the difference more (wild/gear.py)
-    "weir": {"label": "a fish weir", "about": "stakes and wattle across the river, wicker traps in its gap",   # its cost: WATER_WORKS (D2-302)
-             "basic": False, "structure": "timber", "site": "river", "crew": 2, "pack": "wild",   # a craft (u2 §6 bug 4)
-             "aliases": ["fish weir", "a weir", "a fish weir", "eel weir", "build a weir", "build weir"],
-             "materials": dict(WATER_WORKS["weir"]["cost"]["first"]["wattle"]["materials"]),   # read from the one copy
-             "units": WATER_WORKS["weir"]["cost"]["first"]["wattle"]["units"], "capital": "weir"},             # (D2-302), never held twice
 }
+MONUMENTS = _joined(MONUMENTS, *_packages("MONUMENTS"))
 # Extravagance in tiers (D2-171; calibrate): materials and work multiplied; noticed further (signs.BUILDING, layout, roads).
 TIERS = {
     "plain": {"materials": 1.0, "work": 1.0, "words": ""},
@@ -588,47 +558,9 @@ TECHNIQUES = {
              "yield": {"kind": "care"}, "units": 1, "gives": "", "tags": ["family"], "args": [_arg("at", "the child", True), _arg("item", "food from your hands to give it tonight"), _arg("qty", "how much"),
                       _arg("pass", "a sentence for the child to keep")], "who": ["children"]},                                       # D2-142, D2-150
     # Fences round a parcel and gates (livestock.md "Fences and gates": D2-130, D2-132): a field work on the parcel; FENCES has the numbers
-    "gather wild food": {"verb": "gather", "label": "gathering wild food", "world": "what is in season where you are: greens, berries, nuts, fungi, roots",
-                         "aliases": ["forage", "foraging", "gather food", "gather", "pick", "gather nuts", "gather berries", "gather mushrooms",
-                                     "gather acorns", "pick berries", "pick mushrooms"], "basic": True, "pack": "wild",
-                         "at": {"covers": ["forest", "meadow", "pasture", "scrub", "heath", "moor", "fen", "saltmarsh"]}, "draws": "wild plants",
-                         "yield": {"kind": "wild_forage", "base": 1.2}, "units": 1, "gives": "", "tags": ["food"], "does": "gathering the wild food there is where you are"},
-    "make clappers": {"verb": "make", "label": "making clappers for scaring beasts off a field", "hint": "two boards on a cord", "basic": True, "pack": "wild",
-                      "aliases": ["clappers", "make a clapper"], "inputs": {"timber": 0.04}, "units": 1, "gives": {"clappers": 1}, "tags": ["farming"]},   # two boards, 1 kg
     "make tallow lights": {"verb": "make", "label": "dipping rushes in tallow for lights to work by at night", "basic": True,
                            "aliases": ["tallow lights", "make lights", "make a light", "rushlights", "dip rushes"],
                            "inputs": {"tallow": 1}, "units": 1, "gives": {"tallow light": 4}, "tags": ["light"]},   # brief 3 §5
-    "make a horn": {"verb": "make", "label": "making a horn to blow from a cast antler's base", "basic": True, "pack": "wild",
-                    "aliases": ["horn", "make horn"], "inputs": {"antler": 1}, "units": 2, "gives": {"horn": 1}, "tags": ["farming"]},
-    "leach acorns": {"verb": "make", "label": "boiling acorns in changes of water at a hearth till the bitterness is gone", "basic": True,
-                     "aliases": ["leach", "leaching acorns", "acorn meal"], "pack": "wild", "at": {"fittings": ["hearth"]},
-                     "inputs": {"acorns": 3}, "units": 1, "gives": {"acorn meal": 2}, "tags": ["food", "cooking"], "batch": True},
-    "burn the stubble": {"verb": "work", "label": "burning the stubble after the harvest", "basic": True, "pack": ["wild", "farming"],
-                         "aliases": ["burn stubble", "fire the stubble"], "at": {"covers": ["field"]}, "draws": "guard",
-                         "yield": {"kind": "wild_guard", "load": "slugs", "cut": 0.3, "days": 16, "thin": {"slugs": 0.3},
-                                   "done": "You burned off the stubble in {place}."}, "units": 2, "gives": "", "tags": ["farming"]},
-    "range: near": {"verb": "modifier", "label": "hunting on the village's own land", "aliases": [], "basic": True, "pack": "wild",
-                     "modifies": ["gather:hunt the wild", "gather:stalk", "gather:hunting drive", "gather:snare", "gather:net", "gather:den work", "gather:trap in water"],
-                     "key": "range", "value": "near", "untaught": "tryable", "changes": {"range": "near", "units": 0}, "units": 0,
-                     "gives": "", "tags": ["hunting"], "does": "on the village's own land"},
-    "range: the wood around": {"verb": "modifier", "label": "hunting out through the woods and wastes around", "hint": "about 2.5 km", "aliases": [], "basic": True, "pack": "wild",
-                     "modifies": ["gather:hunt the wild", "gather:stalk", "gather:hunting drive", "gather:snare", "gather:net", "gather:den work", "gather:trap in water"],
-                     "key": "range", "value": "the wood around", "untaught": "tryable", "changes": {"range": "the wood around", "units": 1}, "units": 1,
-                     "gives": "", "tags": ["hunting"], "does": "out through the woods and wastes around (about 2.5 km)"},
-    "range: far": {"verb": "modifier", "label": "hunting far out into the wild land beyond", "hint": "a long day", "aliases": [], "basic": True, "pack": "wild",
-                     "modifies": ["gather:hunt the wild", "gather:stalk", "gather:hunting drive", "gather:snare", "gather:net", "gather:den work", "gather:trap in water"],
-                     "key": "range", "value": "far", "untaught": "tryable", "changes": {"range": "far", "units": 3}, "units": 3,
-                     "gives": "", "tags": ["hunting"], "does": "far out into the wild land beyond, a long day"},
-    "hunt with": {"verb": "modifier", "label": "hunting in another's party: name who leads; you go their way, to their place and range, after what they are after", "aliases": [], "basic": True, "pack": "wild",
-                  "modifies": ["gather:hunt the wild", "gather:stalk", "gather:hunting drive", "gather:net"], "key": "with", "value": "*", "changes": {}, "units": 0, "gives": "", "tags": ["hunting"], "takes": "who leads", "does": "in another's party: you go their way, to their place and range, after what they are after"},   # brief 4b §3.1
-    "hunt alone": {"verb": "modifier", "label": "hunting alone: no one joins your hunt", "hint": "others may join it unless you say so", "aliases": [], "basic": True, "pack": "wild",
-                   "modifies": ["gather:hunt the wild", "gather:stalk", "gather:hunting drive", "gather:net"], "key": "alone", "value": "*", "changes": {}, "units": 0, "gives": "", "tags": ["hunting"], "takes": "true", "does": "no one joins your hunt (others may, unless you say so)"},
-    "hunt only with": {"verb": "modifier", "label": "taking into your hunting party only those you name", "aliases": [], "basic": True, "pack": "wild",
-                       "modifies": ["gather:hunt the wild", "gather:stalk", "gather:hunting drive", "gather:net"], "key": "only", "value": "*", "changes": {}, "units": 0, "gives": "", "tags": ["hunting"], "takes": "[the people you take]", "does": "only those you name join your party"},
-    "looking for": {"verb": "modifier", "label": "looking for one thing in particular: name it, a kind or a sort", "world": "boar, deer, hares, fowl, small game", "aliases": [], "basic": True, "pack": "wild",
-                    "modifies": ["gather:hunt the wild", "gather:stalk", "gather:hunting drive", "gather:snare", "gather:net", "gather:den work", "gather:trap in water",
-                                 "gather:gather wild food", "work:guard the field", "work:pest work"],
-                    "key": "looking for", "value": "*", "untaught": "tryable", "changes": {}, "units": 0, "gives": "", "tags": ["hunting"], "does": "looking for one thing in particular", "takes": "a kind or a sort"},
     "fence": {"verb": "work", "label": "fencing a parcel round", "hint": "wattle or post and rail", "basic": True,
               "aliases": ["fencing", "put up a fence", "wattle fence", "mend the fence", "build a fence", "a fence"],
               "at": {"covers": ["pasture", "meadow", "field", "scrub"]}, "draws": "plot", "yield": {"kind": "fence", "fence": "wood"},
@@ -978,10 +910,6 @@ _TRAVEL = {
                           "key": "gather", "value": "*", "changes": {}, "units": 0, "gives": "", "tags": ["travel"], "takes": "true", "does": "gathering at good places you pass"},
     "lead": {"verb": "modifier", "label": "leading a pack ox", "requires": "an ox of your household's, with a harness", "basic": True,
              "modifies": ["travel"], "key": "lead", "value": "*", "changes": {}, "units": 0, "gives": "", "tags": ["travel", "animals"], "takes": "a herd of yours here with an ox", "does": "a pack ox of your household's, with a harness"},   # D2-136
-    "lead on the hunt": {"verb": "modifier", "label": "leading a pack ox on the hunt, to carry the kill home", "requires": "an ox here, a harness in hand",
-                         "basic": True, "pack": "wild", "aliases": [],
-                         "modifies": ["gather:hunt the wild", "gather:stalk", "gather:hunting drive"], "key": "lead", "value": "*",
-                         "changes": {"units": 1, "lead": True}, "units": 1, "gives": "", "tags": ["hunting", "animals"], "takes": "the ox", "does": "a pack ox carries the kill home (an ox here, a harness in hand)"},   # brief 4b §3.2
     "searching": {"verb": "modifier", "label": "searching the road for a herd or a person", "basic": True, "modifies": ["travel"],
                   "key": "searching", "value": "*", "changes": {}, "units": 0, "gives": "", "tags": ["travel", "animals"], "takes": "a herd or a person lost on that road", "does": "searching the road"},   # D2-125
 }
@@ -1006,9 +934,9 @@ def _carry_words(techniques) -> dict:
 # TECHNIQUES joined: the builds, travel's choices, the wave's recipes in kg at real hours (u3 §2.2) and mending (u3 §3.4) from the
 # gear unit (engine/gear.py), the processing containers' acts (u4; engine/process.py, D2-244), what carrying gear does, the stores'
 # acts (u5; engine/stores.py), and the wild methods, whose take tables come from the kinds' traits (D2-204; wild/methods.py).
-TECHNIQUES = _joined(TECHNIQUES, ("add", _BUILDS),
+TECHNIQUES = _joined(TECHNIQUES, *_packages("TECHNIQUES"), ("add", _BUILDS),
                      ("fields", {"weir": {"args": [_arg("with", "one or more people here: the crew who build it with you", True)]}}), ("over", _TRAVEL), ("put", _GEAR.technique_rows()), ("put", _PROC.TECHNIQUES),
-                     ("fields", _carry_words), ("add", _STORES.TECHNIQUES), ("over", _WILD_METHODS.technique_rows(RESOURCES)))
+                     ("fields", _carry_words), ("add", _STORES.TECHNIQUES))
 MODIFIERS = {t for t, d in TECHNIQUES.items() if d.get("modifies")}
 # FITTINGS joined: the racks' fields (u4; engine/process.py), the stores' containers and the spaces' real capacities (u5;
 # engine/stores.py, D2-244)

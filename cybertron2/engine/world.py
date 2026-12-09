@@ -1285,7 +1285,7 @@ def seed_wild(w, spec) -> None:
     """The wild layer's land summary and starting populations, with its pack."""
     from cybertron2.engine import packs as PK
     if "wild" in PK.of(w):                                              # the wild layer (wild_layer.md, D2-199): its land
-        from cybertron2.engine import wild as WL                           # summary and starting populations; no other world
+        from cybertron2.wild import layer as WL                           # summary and starting populations; no other world
         WL.seed(w)                                                      # holds the key
 
 
