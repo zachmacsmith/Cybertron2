@@ -8,6 +8,7 @@ import math
 from cybertron2.engine import knowledge as KN
 from cybertron2.engine.data import SELF_NAMES, TECHNIQUES
 from cybertron2.engine.here import Refused, show
+from cybertron2.engine.owners import goods as GO
 
 
 def names(x) -> list:
@@ -63,20 +64,13 @@ def consume(here, needs: dict, mult=1.0, extra=None):
         have = KN.available(here, item, extra=extra)
         if have + 1e-9 < q * mult:
             raise Refused(f"it needs {q * mult:g} {item}; you have {show(have)} to hand" + short_note(here, item))
-    for item, q in needs.items():
-        left = round(q * mult, 6)
-        for cid in order:
-            if left <= 1e-9:
-                break
-            have = here.free(cid, item)                                      # hands, a store, or what lies at its door (D4-89),
-                                                                             # less what the book holds back (u6 §4 moment 3)
-            take = min(have, left)
-            if take > 1e-9:
-                here.apply("destroy", src=cid, item=item, qty=take, why="used")
-                if cid != here.hands:
-                    drawn(here, cid, item, take)
-                left -= take
-        if left > 1e-6:
+    for item, q in needs.items():                                            # from hands, a store, or what lies at its door (D4-89),
+        need = round(q * mult, 6)                                            # less what the book holds back (u6 §4 moment 3)
+        got, took = here.do(GO.use_up, order, [item], need, free=here.free, why="used")
+        for cid, _, take in took:
+            if cid != here.hands:
+                drawn(here, cid, item, take)
+        if need - got > 1e-6:
             raise Refused(f"it needs {q * mult:g} {item}")
 
 

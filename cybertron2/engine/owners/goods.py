@@ -125,11 +125,13 @@ def use_up(w, at, stores, items, need, worth=None, free=None, why="") -> tuple:
     got, took = 0.0, []
     for cid in stores:
         for item in items:
+            if got + 1e-9 >= need:                                            # met: the stores after are not looked in
+                return round(got, 6), took
             v = worth(item) if worth else 1.0
             if v <= 0:
                 continue
             have = free(cid, item) if free else w.goods(cid).get(item, 0.0)
-            if got + 1e-9 < need and have > 1e-9:
+            if have > 1e-9:
                 gone = w.apply("destroy", at, src=cid, item=item, qty=min(have, (need - got) / v), why=why)
                 got += gone * v
                 if gone > 1e-9:
