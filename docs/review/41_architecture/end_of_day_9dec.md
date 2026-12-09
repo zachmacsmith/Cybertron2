@@ -13,13 +13,17 @@ of its modules other than the interface. "Reads" is how many places outside the 
 |---|---|---|---|---|
 | herding (item 1) | 40 -> 37 (peak 48) | (no interface) -> 0 | 80 -> 16 | 1, 3, 4 met; 2 not: 16 reads left (LA-19) |
 | farming (items 2, 3) | 56 -> 41 | 23 -> 0 | (not countable) -> 0 | all four met; the surface is still wide |
-| building (item 4, lane) | 68 -> BUILDING_NAMES | 16 -> BUILDING_PAST | 347 -> BUILDING_READS | BUILDING_E |
+| building (item 4, lane) | 68 -> 46 | 16 -> 0 | 347 -> 283 | 1, 3, 4 met; 2 not: 283 reads left; C at seeding only |
 | the wild (item 5, lane) | 27 -> 21 | -> 0 | 0 | layer.py 3,477 lines -> 311, split by named modules (QA-84) |
 | woods (after the queue) | 5 -> 4 | 2 -> 0 | none of its own | all four met (QA-89) |
 | life (after the queue) | 24 -> 23 | 14 -> 0 | not countable | rule A only |
 
-Whole engine, from the queue's start (178affd91): largest import cycle 38 -> 42 (each new interface joins it); imports inside
-functions 392 -> 306; the wild's imports out of its folder 141 -> 107.
+Whole engine, from the queue's start (178affd91): largest import cycle 38 -> 48; imports inside functions 392 -> 298; the wild's
+imports out of its folder 141 -> 106.
+- The cycle grew because each new interface joins it. Building added six modules to it (api, acts, signs, seed, night, words).
+  Each module moved out of the core still calls back into the core, and the core reaches it through building's interface.
+- It is one cycle growing, not new dependencies, but it is the wrong direction. A feature's inner modules should depend on small
+  core interfaces, not the whole core.
 Item 6 (the engine's imports of its tools) is done.
 
 ## Herding against the bar you set
@@ -49,6 +53,12 @@ has not achieved what it was for."
   - A view's `table(key)` hid a read until the measure learned to see it.
   - Rule E.2 holds by the measure but not fully in substance: `standing()` and `sign_view` hand live crop records to 13 outside
     modules.
+- **Building is read everywhere.** Its record (name, store, structure, levels, fittings) is the engine's place-inside-a-place, so
+  283 outside reads remain after its acts, signs, seed steps, night and prompt words moved in.
+  - Two named queries (`name_of`, `store_of`) replaced 36 reads.
+  - Other features keep 15 of their own fields on a building: smoke, fire, worn, raided, vermin, the weir's and the mill's
+    fields, and others. Those fields belong to those features, not to building, and the record is shared ground.
+  - Rule E.2 for building needs those fields moved to their owners' records first, as farming's moved off the parcel.
 - **CI failures I caused:** two red runs, both found by CI and not by my local runs: a test that read sign text only from signs.py,
   and the `._w` ratchet. Both fixed the same hour.
 - **Pushes rewrite commit hashes** on this branch. Notes written before a push cited eight hashes that don't exist; they are
@@ -68,7 +78,9 @@ has not achieved what it was for."
 - QA-87: schema.NESTED declares a feature's records in the world's shape (37.4's file: posted on the board).
 - QA-88: beasts grazing a field eat down a dead crop standing (farming's rule E.4).
 - QA-89: dead wood rots slower in winter (the woods' rule E.4).
-- LANE4_DEFAULTS
+- QA-90: with shelter in levels, a lost level fades a painted line on wattle, as a break does without levels (building's rule E.4).
+- QA-91: building's smaller choices: goods listed in owners, the wear made public, house fires left in night.py, the world
+  file's unread size and keeper accepted.
 
 ## What is left
 
@@ -79,13 +91,19 @@ has not achieved what it was for."
     lane does for its acts.
   - The live crop records handed out by `standing()` and `sign_view` should become copies or named queries.
 - **Life:** its state is on the people records, so rule E.2 waits on the body and needs interfaces; E.4 was not tried.
-- **Building:** BUILDING_LEFT
+- **Building:**
+  - Rule E.2: 283 reads, and other features' fields on its record. The deferred record for this is LA-20.
+  - Rule C at a raise: the declared field defaults are not yet used where records are built, and a raised building is not checked.
+  - House fires are still in night.py.
+  - Named queries are still missing in day.py, knowledge.py, view.py, signs.py and the wild.
+  - craft_lines.json still cites `verbs._new_building`.
 - **After the queue, not started:** interfaces on society, minds, the day and the body.
-- **Section 3, not started:**
-  - Tests rewritten onto the interfaces: herding's and farming's tests still import their modules.
-  - Underscore uses removed.
-  - Inner imports hoisted: life's were, 316 -> 306.
-  - Ratchets lowered.
+- **Section 3, begun:**
+  - Tests onto the interfaces: 14 test files now import only farming's and life's interfaces. Herding's and building's tests
+    still import some of their modules.
+  - Underscore uses: not yet removed.
+  - Inner imports: life's and building's are hoisted, 316 -> 298.
+  - Ratchets: lowered to the measure at each merge.
 - **World schema numbering:** this branch is at 18. The spec lists 18 as the grazing field and 19 as farming's record, pending
   WV-8's 17 reaching main.
 - **The hourly scheduled task** for the old WA-11 run still points at it, and it needs your word to stop or move.
