@@ -71,6 +71,11 @@ def tag_new(w, hid: str) -> None:
 
 
 # ---------------------------------------------------------------------- the primitives that make a herd (world.PRIMITIVES)
+def _kept(h) -> dict:
+    """What a new herd keeps of the one it came from: all but its beasts, their milk and their count."""
+    return {x: v for x, v in h.items() if x not in (*ROLES, "in_milk", "count", "births")}
+
+
 def p_new_herd(w, like, parcel):
     """A herd split off another (beasts driven apart: D4-44), at a parcel of the same node, with no beasts yet."""
     h = w.s["herds"][like]
@@ -79,9 +84,9 @@ def p_new_herd(w, like, parcel):
         k += 1
     hid = f"{like}-{k}"
     pname = w.s["parcels"][parcel]["name"]
-    w.s["herds"][hid] = {**{x: v for x, v in h.items() if x not in ("cows", "oxen", "bulls", "young", "in_milk", "count", "births")},
-                         "parcel": parcel, "home": parcel, "name": f"{h.get('base_name') or h['name']} on {pname}", "cows": 0, "oxen": 0, "bulls": 0, "young": 0,
-                         "in_milk": 0.0, "count": 0, "births": 0.0, "milked": {"day": -1, "n": 0}, "hungry": 0, "watched": -1}
+    w.s["herds"][hid] = {**_kept(h), "parcel": parcel, "home": parcel, "name": f"{h.get('base_name') or h['name']} on {pname}",
+                         **dict.fromkeys(ROLES, 0), "in_milk": DEFAULTS["in_milk"], "count": 0, "births": DEFAULTS["births"],
+                         "milked": dict(DEFAULTS["milked"]), "hungry": DEFAULTS["hungry"], "watched": DEFAULTS["watched"]}
     tag_new(w, hid)
     return hid
 
@@ -96,14 +101,14 @@ def p_split_herd(w, like, take):
     hid = f"{like}-{k}"
     n = sum(int(v) for v in take.values())
     milk = min(float(h.get("in_milk", 0.0)), float(take.get("cows", 0)))
-    w.s["herds"][hid] = {**{x: v for x, v in h.items() if x not in ("cows", "oxen", "bulls", "young", "in_milk", "count", "births")},
-                         "name": f"{base}: {n} strays", "base_name": base, "split_of": like, "split_day": w.d, "cows": 0, "oxen": 0, "bulls": 0, "young": 0,
-                         "in_milk": milk, "births": 0.0, "milked": {"day": -1, "n": 0}, "watched": -1, "with": None}
+    w.s["herds"][hid] = {**_kept(h), "name": f"{base}: {n} strays", "base_name": base, "split_of": like, "split_day": w.d,
+                         **dict.fromkeys(ROLES, 0), "in_milk": milk, "births": DEFAULTS["births"], "milked": dict(DEFAULTS["milked"]),
+                         "watched": DEFAULTS["watched"], "with": None}
     for r, q in take.items():
         w.s["herds"][hid][r] = int(q)
         h[r] = int(h.get(r, 0)) - int(q)
     h["in_milk"] = round(float(h.get("in_milk", 0.0)) - milk, 4)
-    h["count"] = sum(int(h.get(r, 0)) for r in ("cows", "oxen", "bulls", "young"))
+    h["count"] = head(h)
     w.s["herds"][hid]["count"] = n
     tag_new(w, hid)
     return hid
