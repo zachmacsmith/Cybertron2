@@ -18,6 +18,7 @@ from cybertron2.engine import minds as MD
 from cybertron2.engine.data import LIFE
 from cybertron2.engine.rows.life import lifespan
 from cybertron2.engine.owners import body as BO
+from cybertron2.engine.owners import people as PE
 from cybertron2.engine import farm as FM
 from cybertron2.engine import knowledge as KN
 from cybertron2.engine import stores as SR
@@ -161,7 +162,7 @@ def seat_models(w) -> list:
             continue
         want = sm.get("head") if name in heads else sm.get("rest")
         if want and a.get("model") != want:
-            w.apply("set", w.place_of(("person", name)), ref=("person", name), field="model", value=want)
+            PE.minded_by(w, w.place_of(("person", name)), name, want)
             out.append(("seat", name, want))
     return out
 
@@ -187,7 +188,7 @@ def come_of_age(w, name) -> None:
             model = mm
     if w.spec.get("bots"):
         model = "bot"
-    w.apply("set", w.place_of(("person", name)), ref=("person", name), field="model", value=model)
+    PE.minded_by(w, w.place_of(("person", name)), name, model)
     from cybertron2.engine import memory as MEM
     MEM.come_of_age(w, name)                                                    # its childhood lines and one place more (D4-64)
     m = MD.of(w, name)

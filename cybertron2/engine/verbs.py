@@ -8,6 +8,7 @@ from __future__ import annotations
 from cybertron2.engine.owners import goods as GO
 from cybertron2.engine.owners import dead as DE
 from cybertron2.engine.owners import herds as HO
+from cybertron2.engine.owners import people as PE
 from cybertron2.engine.owners import sets as SE
 
 import math
@@ -2631,7 +2632,7 @@ def _guard(here, mind, a, party):
         return f"You keep watch over {here.buildings()[bid]['name']} by day."
     bid = here.building(a.get("at")) if a.get("at") else (here.homes_here() or [None])[0]
     here.today()["guards"][here.name] = bid
-    here.apply("set", ref=("person", here.name), field="guarded", value={"day": here.day, "at": bid})   # for its signs (D4-74)
+    here.do(PE.guarded, here.name, here.day, bid)                                  # for its signs (D4-74)
     return "You stand guard tonight" + (f" over {here.buildings()[bid]['name']}." if bid else ".")
 
 

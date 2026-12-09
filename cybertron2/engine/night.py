@@ -12,6 +12,7 @@ from dataclasses import dataclass, field
 from cybertron2.engine import life as LF, needs as NE
 from cybertron2.engine.owners import body as BO
 from cybertron2.engine.owners import goods as GO
+from cybertron2.engine.owners import people as PE
 from cybertron2.engine.data import DECAY, EDIBLE, FITTINGS, ITEMS, THINGS
 from cybertron2.engine import book as BK
 from cybertron2.engine import buildings as BL
@@ -428,20 +429,19 @@ def departures(w, today) -> list:
             homes = w.homes(name)
             h = next((b for b in homes if s["buildings"][b]["node"] == here), None)
             if h:                                                            # the house as last seen (D4-35: not watched from afar)
-                w.apply("set", here, ref=("person", name), field="home_seen", value={
-                    "day": w.d, "building": h, "stock": dict(w.goods(s["buildings"][h]["stock"])),
-                    "condition": s["buildings"][h]["condition"], "door": s["buildings"][h]["door"]})
+                PE.saw_home(w, here, name, {"day": w.d, "building": h, "stock": dict(w.goods(s["buildings"][h]["stock"])),
+                                            "condition": s["buildings"][h]["condition"], "door": s["buildings"][h]["door"]})
             lead = ((today.get("travel_choices") or {}).get(name) or {}).get("lead")
             ox = HD.pack_ox_for(w, name, lead) if lead else None               # the pack ox chosen at departure (D2-136)
             w.apply("depart", here, person=name, road=road, to=to)
             LY.wear_way(w, road, here)                                       # a hidden end worn by use (D2-92)
-            w.apply("transit", road, person=name, fields={"choices": dict((today.get("travel_choices") or {}).get(name) or {})})
+            PE.chose(w, road, name, dict((today.get("travel_choices") or {}).get(name) or {}))
             if ox:                                                           # one ox goes with the party, carrying (D2-136)
                 from cybertron2.engine import roads as RD
                 HD.lead_ox(w, name, ox, road, RD.position(w, a["transit"]))
             for baby in LF.infants_of(w, name, here):                        # her infants go with her (D2-141)
                 w.apply("depart", here, person=baby, road=road, to=to)
-                w.apply("transit", road, person=baby, fields={"carried_by": name})
+                PE.carried(w, road, baby, name)
             out.append({"agent": name, "from": here, "to": to})
     today["_departed"] = out
     return out

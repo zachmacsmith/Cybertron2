@@ -20,6 +20,7 @@ import sqlite3
 from pathlib import Path
 
 from cybertron2.engine import day as DY, journal as JN
+from cybertron2.engine.owners import people as PE
 
 
 def order(key: str) -> tuple:
@@ -143,7 +144,7 @@ def after_commit(w, J, step) -> None:
         for name, responder in (fk.get("responders") or {}).items():
             if name in w.s["people"]:
                 model = responder.split(":", 1)[1] if responder.startswith("model:") else responder
-                w.apply("set", w.place_of(("person", name)), ref=("person", name), field="model", value=model)
+                PE.minded_by(w, w.place_of(("person", name)), name, model)
     for iid, x, applied in J.interventions_after(step):
         quiet, J.quiet = J.quiet, J.quiet and bool(applied)                # its first application is written, even in a replay
         with w.cause(actor="(intervention)", verb="intervention", for_=x.get("note")):

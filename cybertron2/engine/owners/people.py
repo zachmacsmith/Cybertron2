@@ -9,6 +9,14 @@ owners meet (milestone 6). A leaf: it knows the store only.
 from __future__ import annotations
 
 
+def _set(w, at, name, field, value):
+    w.apply("set", at, ref=("person", name), field=field, value=value)
+
+
+def _way(w, at, name, **fields):
+    w.apply("transit", at, person=name, fields=fields)
+
+
 # ---------------------------------------------------------------------------------------------------------------------- primitives
 def p_depart(w, person, road, to):
     a = w.s["people"][person]
@@ -43,3 +51,81 @@ def p_partner(w, person, other, on=True):
     else:
         a["partner"] = b["partner"] = None
     return on
+
+
+
+# ---------------------------------------------------------------------------------------------------------------------- the way
+def chose(w, at, name, choices) -> None:
+    """What one chose for the way at setting out (where to stop, a beast to lead: D2-109, D2-136)."""
+    _way(w, at, name, choices=choices)
+
+
+def carried(w, at, name, by) -> None:
+    """An infant carried on the way by its mother (D2-141)."""
+    _way(w, at, name, carried_by=by)
+
+
+def by_day(w, at, name, arrive) -> None:
+    """Set off in the morning (D4-67): on the road by day, in at nightfall of a day."""
+    _way(w, at, name, by_day=True, arrive=arrive)
+
+
+def noticed(w, at, name, text, first=False) -> None:
+    """A line for "On the way" (D2-97), once: what happened (`first`) before what was merely seen."""
+    t = w.s["people"][name]["transit"]
+    if t is None:
+        return
+    notices = list(t.get("notices") or [])
+    if text in notices:
+        return
+    if first:
+        k = int(t.get("notices_first", 0))
+        notices.insert(k, text)
+        _way(w, at, name, notices=notices, notices_first=k + 1)
+    else:
+        _way(w, at, name, notices=notices + [text])
+
+
+def delayed(w, at, name, days) -> None:
+    """Held up on the way: in so many days later."""
+    _way(w, at, name, arrive=w.s["people"][name]["transit"]["arrive"] + days)
+
+
+def stopped(w, name, until, days) -> None:
+    """Stopped at a good place on the way until a day, in that many days later (D2-109)."""
+    t = w.s["people"][name]["transit"]
+    t.update(stopped=True, stop_until=until, arrive=t["arrive"] + days)
+
+
+def turned_back(w, name, arrive) -> None:
+    """Turned back the way one came, home on a day (D2-110)."""
+    t = w.s["people"][name]["transit"]
+    t.update({"from": t["to"], "to": t["from"], "arrive": arrive, "turned": True})
+
+
+def passed(w, at, name, pos) -> None:
+    """Where on the road one was last (its stretch tonight)."""
+    _way(w, at, name, last_pos=pos)
+
+
+def came_in(w, at, name, day, by, came_from) -> None:
+    """In from the road on a day, by midday or nightfall, and from where (D4-67)."""
+    _set(w, at, name, "arrived", day)
+    _set(w, at, name, "arrived_by", by)
+    _set(w, at, name, "came_from", came_from)
+
+
+# ---------------------------------------------------------------------------------------------------------------------- one's own
+def saw_home(w, at, name, seen) -> None:
+    """The house as last seen at leaving (D4-35: not watched from afar): day, building, stock, condition, door."""
+    _set(w, at, name, "home_seen", seen)
+
+
+def guarded(w, at, name, day, bid) -> None:
+    """Standing guard tonight, over a building or none (D4-74)."""
+    _set(w, at, name, "guarded", {"day": day, "at": bid})
+
+
+def minded_by(w, at, name, model) -> None:
+    """The mind that speaks for one: a model, a bot, a person."""
+    _set(w, at, name, "model", model)

@@ -12,6 +12,7 @@ Positions are counted from the road's `a` end: a party on its k-th stretch from 
 from __future__ import annotations
 from cybertron2.engine.owners import dead as DE
 from cybertron2.engine.owners import herds as HO
+from cybertron2.engine.owners import people as PE
 
 from types import SimpleNamespace
 
@@ -135,18 +136,7 @@ def _learn(w, name, road_id, pos, lm, crossed=True):
 def _note(w, name, text, first=False):
     """A line for "On the way" (D2-97). What happened (trouble, a stop, a meeting, a find) goes before what was merely seen, so the
     arrival lines keep it when there are many."""
-    t = w.s["people"][name]["transit"]
-    if t is None:
-        return
-    notices = list(t.get("notices") or [])
-    if text in notices:
-        return
-    if first:
-        k = int(t.get("notices_first", 0))
-        notices.insert(k, text)
-        w.apply("transit", w.place_of(("person", name)), person=name, fields={"notices": notices, "notices_first": k + 1})
-    else:
-        w.apply("transit", w.place_of(("person", name)), person=name, fields={"notices": notices + [text]})
+    PE.noticed(w, w.place_of(("person", name)), name, text, first)
 
 
 def night(w, today) -> dict:
@@ -177,8 +167,7 @@ def night(w, today) -> dict:
 
 def _delay(w, n, days):
     """A traveller held up on the way: it arrives later."""
-    t = w.s["people"][n]["transit"]
-    w.apply("transit", t["road"], person=n, fields={"arrive": t["arrive"] + days})
+    PE.delayed(w, w.s["people"][n]["transit"]["road"], n, days)
 
 
 # ---------------------------------------------------------------------- traces (D2-88)
@@ -203,8 +192,7 @@ def _landmark(w, today, rec, members, t, pos, lm):
         if stop and stop in (d["words"].lower(), lm["kind"]) and not t.get("stopped") and knows(w, members[0], lkey):
             days = max(1, int((t.get("choices") or {}).get("days") or 1))   # stopping only by choice, only where known (D2-109)
             for n in members:
-                tt = w.s["people"][n]["transit"]
-                tt.update(stopped=True, stop_until=w.d + days - 1, arrive=tt["arrive"] + days)
+                PE.stopped(w, n, w.d + days - 1, days)
                 _note(w, n, f"you stopped {days} day{'s' if days > 1 else ''} at {d['words']}", first=True)
         if t.get("stop_until") is not None and w.d <= t["stop_until"]:
             for n in members:
@@ -313,9 +301,7 @@ def apply_choice(w, rec, members, t, pos, lm, ch, choice, exp=1.0, by_call=False
 def turn_back(w, name):
     """Back over the stretches covered: a party on its k-th stretch tonight spends k-1 more nights going back and is home at the
     dawn after (D2-110)."""
-    t = w.s["people"][name]["transit"]
-    k = stretch_of(w, t)
-    t.update({"from": t["to"], "to": t["from"], "arrive": w.d + k, "turned": True})
+    PE.turned_back(w, name, w.d + stretch_of(w, w.s["people"][name]["transit"]))
 
 
 def travel_with(w, name, other):
@@ -486,7 +472,7 @@ def _meetings(w, today, rec, ps):
         for n in members:
             t = w.s["people"][n]["transit"]
             if t is not None:
-                w.apply("transit", t["road"], person=n, fields={"last_pos": position(w, t)})
+                PE.passed(w, t["road"], n, position(w, t))
 
 
 def meeting_stretch(w, road_id, pa, pb, a, b) -> int:

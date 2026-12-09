@@ -9,6 +9,7 @@ Logs in the run directory: run.json, turns.jsonl, days.jsonl, perception.jsonl, 
 
 from __future__ import annotations
 from cybertron2.engine.owners import herds as HO
+from cybertron2.engine.owners import people as PE
 
 import concurrent.futures as cf
 import copy
@@ -483,9 +484,7 @@ def arrive(w, name, t, dawn=True) -> None:
     (set off in the morning)."""
     RD.arrived(w, name, t)                                                  # its notices on the way, remembered (D2-97)
     w.apply("arrive", t["to"], person=name)
-    w.apply("set", t["to"], ref=("person", name), field="arrived", value=w.d)
-    w.apply("set", t["to"], ref=("person", name), field="arrived_by", value="nightfall" if t.get("by_day") else "midday")
-    w.apply("set", t["to"], ref=("person", name), field="came_from", value=t["from"])
+    PE.came_in(w, t["to"], name, w.d, "nightfall" if t.get("by_day") else "midday", t["from"])
     HD.arrive_with(w, name, t["to"])                                        # beasts it accompanied come in with it (D2-127)
     LY.learn_way(w, name, t["road"], t["to"], "came")                        # one knows the end one came in by (D2-90)
     LY.wear_way(w, t["road"], t["to"])
@@ -504,7 +503,7 @@ def morning_departures(w, today) -> None:
             continue
         due = w.d + int(w.s["roads"][t["road"]]["days"]) - 1
         for m in [name] + [b for b, x in w.s["people"].items() if (x.get("transit") or {}).get("carried_by") == name]:
-            w.apply("transit", t["road"], person=m, fields={"by_day": True, "arrive": due})
+            PE.by_day(w, t["road"], m, due)
     arrive_evening(w)
 
 
