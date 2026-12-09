@@ -44,6 +44,7 @@ from cybertron2.engine.owners import body as BO
 from cybertron2.engine.owners import buildings as BD
 from cybertron2.engine.owners import goods as GO
 from cybertron2.engine.owners import herds as HO
+from cybertron2.engine.owners import holdings as HL
 from cybertron2.engine.owners import people as PE
 from cybertron2.engine.owners import sets as SE
 from cybertron2.engine.data import FITTING_ALIAS, ITEMS, PHYSICS, RESOURCES, SEASONS, TOOLS, WEAPONS
@@ -512,14 +513,7 @@ class World:
 # ---------------------------------------------------------------------------------------------------------------- primitives
 def p_draw(w, parcel, key, qty, holder=None):
     if key == "crop":                                                          # taken from the standing crop: its ground with it
-        from cybertron2.engine import farm as FM
-        c = FM.record(w.s["parcels"][parcel], holder)["crop"]                  # a holding's crop (D2-172); none: the unclaimed plots'
-        q = min(qty, c["left"])
-        if c["left"] > 1e-9 and "area_left" in c:
-            c["area_left"] = round(c["area_left"] * (1 - q / c["left"]), 6)
-        c["left"] = round(c["left"] - q, 4)
-        c["reaped"] = True
-        return q
+        return HL.reaped(w, parcel, holder, qty)
     r = w.s["parcels"][parcel]["res"][key]
     q = min(qty, r["S"])
     r["S"] = round(r["S"] - q, 4)
@@ -584,8 +578,7 @@ def p_found(w, person, name):
 def p_claim(w, thing, claimant, rights, grounds, until=None, by=None, plots=None, of=None, over=None, joint=None):
     cid = w._claim(tuple(thing), claimant, rights, grounds, until=until, by=by, plots=plots, of=of, over=over, joint=joint)
     if tuple(thing)[0] == "parcel":
-        from cybertron2.engine import farm as FM
-        FM.sync(w, thing[1])                                                   # the field's holdings follow (D2-163)
+        HL.sync(w, thing[1])                                                   # the field's holdings follow (D2-163)
     return cid
 
 
@@ -593,23 +586,8 @@ def p_end_claim(w, claim):
     w.s["claims"][claim]["until"] = w.d - 1
     thing = w.s["claims"][claim]["thing"]
     if thing[0] == "parcel":
-        from cybertron2.engine import farm as FM
-        FM.sync(w, thing[1])
+        HL.sync(w, thing[1])
     return claim
-
-
-def p_set_share(w, parcel, holder, field, value):
-    """A field holding's record (D2-172): its crop, soil, broken ground; holder None is the unclaimed plots (the parcel's own)."""
-    from cybertron2.engine import farm as FM
-    FM.record(w.s["parcels"][parcel], holder)[field] = value
-    return value
-
-
-def p_shares(w, parcel, carry=False):
-    """A field's holdings brought in line with its claims (farm.sync)."""
-    from cybertron2.engine import farm as FM
-    FM.sync(w, parcel, carry)
-    return len(FM.shares(w.s["parcels"][parcel]))
 
 
 def p_plots(w, parcel, frm, to, n, why="sold"):
@@ -631,8 +609,7 @@ def p_plots(w, parcel, frm, to, n, why="sold"):
             c["plots"] = have - k
         left -= k
     cid = w._claim(("parcel", parcel), to, rights, "bought" if why == "sold" else why, by=frm, plots=int(n) - left)
-    from cybertron2.engine import farm as FM
-    FM.sync(w, parcel)
+    HL.sync(w, parcel)
     return cid
 
 
@@ -829,8 +806,8 @@ PRIMITIVES = {
     "found": (p_found, _r("person", "person")),
     "claim": (p_claim, lambda kw: [tuple(kw["thing"])] if kw["thing"][0] in ("parcel", "building", "herd") else []),
     "end_claim": (p_end_claim, lambda kw: []),
-    "set_share": (p_set_share, _r("parcel", "parcel")),
-    "shares": (p_shares, _r("parcel", "parcel")),
+    "set_share": (HL.p_set_share, _r("parcel", "parcel")),
+    "shares": (HL.p_shares, _r("parcel", "parcel")),
     "plots": (p_plots, _r("parcel", "parcel")),
     "depart": (PE.p_depart, _r("person", "person")),
     "arrive": (PE.p_arrive, lambda kw: []),                                   # checked by arrival: the person is on the road
@@ -999,7 +976,7 @@ def seed_fields(w, spec) -> None:
     for nd in spec["nodes"].values():                                      # a field's holdings, and its crops by holding (D2-163)
         for pid, p in (nd.get("parcels") or {}).items():
             if s["parcels"][pid]["cover"] == "field":
-                FM.sync(w, pid, carry=True)                            # a seeded crop goes with the plots to a whole holder
+                HL.sync(w, pid, carry=True)                            # a seeded crop goes with the plots to a whole holder
                 if (p.get("state") or {}).get("crops"):
                     FM.seed_crops(w, pid, p["state"]["crops"])
 

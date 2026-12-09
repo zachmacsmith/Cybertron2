@@ -16,6 +16,7 @@ an open gate, a fence's state and one's own pasture empty are signs read by the 
 """
 from __future__ import annotations
 from cybertron2.engine.owners import herds as HO
+from cybertron2.engine.owners import holdings as HL
 
 import math
 
@@ -234,7 +235,7 @@ def trample(w, hid, rec) -> float:
         w.apply("draw", h["node"], parcel=pid, key="crop", qty=q, **({"holder": hd} if hd is not None else {}))
         c = dict(FM.record(par, hd)["crop"])
         c["trampled"] = {"day": w.d, "by": hid, "holders": holders, "qty": round(float((c.get("trampled") or {}).get("qty", 0.0)) + q, 4)}
-        w.apply("set_share", h["node"], parcel=pid, holder=hd, field="crop", value=c)
+        HL.crop_now(w, h["node"], pid, hd, c)
         total = round(total + q, 4)
     if total <= 1e-9:
         return 0.0

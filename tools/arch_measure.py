@@ -36,6 +36,7 @@ OWNERS = {
     "containers": ("engine/owners/goods.py",),
     "people": ("engine/owners/people.py",),
     "buildings": ("engine/owners/buildings.py",),
+    "parcels": ("engine/owners/holdings.py",),                             # a field's holdings; its stocks and ground to come
     "wild": ("wild/",),
     "mind": ("engine/minds.py",),
 }

@@ -15,6 +15,8 @@ Retting (a processing container, u4) and the spinning of retted flax are stage 3
 """
 from __future__ import annotations
 
+from cybertron2.engine.owners import holdings as HL
+
 from cybertron2.engine.data import CROPS
 from cybertron2.engine.here import Refused, show
 from cybertron2.engine import acting as AC
@@ -76,7 +78,7 @@ def sow(here, mind, tech, key, place_name, out, fam, a, f) -> tuple:
     rec = _rec(par, h)
     dug = min(area, float(rec.get("strip_dug") or 0.0))
     if dug > 0:
-        FM._set(here, key, h, "strip_dug", round(float(rec.get("strip_dug") or 0.0) - dug, 4))
+        here.do(HL.strip_dug_now, key, h, round(float(rec.get("strip_dug") or 0.0) - dug, 4))
     eq = area * float(f["plot_seed"])
     turf = float(f["turf"]) if par["cover"] != "field" and dug < area - 1e-9 else 1.0
     g = FM.grow_days(here.year_days(), fam)
@@ -88,7 +90,7 @@ def sow(here, mind, tech, key, place_name, out, fam, a, f) -> tuple:
                       * turf, 4)
     c = FM.set_projection(c, here._w, par["node"], here.day, f)
     c["left"] = FM.crop_left(f, c)
-    FM._set(here, key, h, "strips", strips(par, h) + [c])
+    here.do(HL.strips_now, key, h, strips(par, h) + [c])
     main = (rec.get("crop") or {}).get("kind")
     word = (f"You sowed {show(kg)} kg of {seed_good} in a strip of {place_name} (about {_share_words(area)} of a plot)"
             + (f", beside the {main}" if main else "") + ".")
@@ -122,11 +124,11 @@ def pull(here, mind, tech, key, place_name, out, m, a, f) -> tuple:
         share = float(c["area"]) / max(1.0, float(FM.plots_of(par, h)))
         fert = float(rec.get("fertility", 1.0))
         step = FM.soil_step(f, fert, fam, FM.base(par)) - fert
-        FM._set(here, key, h, "fertility", round(fert + step * share, 4))
-        FM._set(here, key, h, "strips", left)
+        here.do(HL.soil_now, key, h, round(fert + step * share, 4))
+        here.do(HL.strips_now, key, h, left)
         word = " The strip is pulled."
     else:
-        FM._set(here, key, h, "strips", left + [c])
+        here.do(HL.strips_now, key, h, left + [c])
     seed = round(got * SEED_BACK, 2)
     if seed > 0:
         here.apply("create", dst=out, item=CROPS[fam]["seed"], qty=seed, why="pulled")
@@ -160,7 +162,7 @@ def dig(here, mind, tech, key, place_name, m, a, f) -> tuple:
     if have >= most - 1e-9:
         raise Refused(f"a strip of {par['name']} is dug already, as large as a strip is")
     add = min(most - have, float(DIG["plots"]) * m)
-    FM._set(here, key, h, "strip_dug", round(have + add, 4))
+    here.do(HL.strip_dug_now, key, h, round(have + add, 4))
     return 0.0, None, f"You broke the turf of a strip of {place_name}, about {_share_words(have + add)} of a plot, ready to sow.", ("parcel", key)
 
 
@@ -209,7 +211,7 @@ def night(w, rec_) -> None:
                 if c["area_left"] > 1e-6 and c["left"] > 0.05:
                     new.append(c)
             if new != ss:
-                w.apply("set_share", node, parcel=pid, holder=hd, field="strips", value=new or None)
+                HL.strips_now(w, node, pid, hd, new or None)
 
 
 def words(par, holder, names=None) -> str:

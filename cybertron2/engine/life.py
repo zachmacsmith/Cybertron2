@@ -18,8 +18,8 @@ from cybertron2.engine import minds as MD
 from cybertron2.engine.data import LIFE
 from cybertron2.engine.rows.life import lifespan
 from cybertron2.engine.owners import body as BO
+from cybertron2.engine.owners import holdings as HL
 from cybertron2.engine.owners import people as PE
-from cybertron2.engine import farm as FM
 from cybertron2.engine import knowledge as KN
 from cybertron2.engine import stores as SR
 from cybertron2.engine import verbs as V
@@ -589,7 +589,7 @@ def on_death(w, person) -> None:
                 if tuple(c["thing"])[0] == "parcel":
                     fields.add(tuple(c["thing"])[1])
     for pid in sorted(fields):
-        FM.sync(w, pid, carry=True)                                             # the soil and the standing crop go with the plots
+        HL.sync(w, pid, carry=True)                                             # the soil and the standing crop go with the plots
 
 
 def plot_heirs(n, heirs, hh=None) -> list:
