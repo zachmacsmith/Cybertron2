@@ -24,12 +24,14 @@ started
 - under it: [[OA-14 Correct the build plan's seed steps|Correct the build plan's seed steps (OA-14)]] (open)
 - under it: [[QA-58 How the night's parts go onto the scheduler|How the night's parts go onto the scheduler (QA-58)]] (open)
 - under it: [[QA-59 Whether the item and craft tables' row order becomes explicit before…|Whether the item and craft tables' row order becomes explicit before… (QA-59)]] (open)
+- under it: [[QA-60 Which engine features and standalone tools to delete, since the…|Which engine features and standalone tools to delete, since the… (QA-60)]] (open)
 
 
 ## Mentioned by
 - [[DA-18 The engine's restructure is built on one long-lived branch|The engine's restructure is built on one long-lived branch (DA-18)]]
 - [[QA-58 How the night's parts go onto the scheduler|How the night's parts go onto the scheduler (QA-58)]]
 - [[QA-59 Whether the item and craft tables' row order becomes explicit before…|Whether the item and craft tables' row order becomes explicit before… (QA-59)]]
+- [[QA-60 Which engine features and standalone tools to delete, since the…|Which engine features and standalone tools to delete, since the… (QA-60)]]
 - [[WA-2 Time within a day as a spine seam|Time within a day as a spine seam (WA-2)]]
 - [[WA-8 Building phase 0 of the overhaul's build plan|Building phase 0 of the overhaul's build plan (WA-8)]]
 - [[OA-14 Correct the build plan's seed steps|Correct the build plan's seed steps (OA-14)]]
