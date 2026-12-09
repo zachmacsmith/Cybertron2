@@ -37,15 +37,17 @@ tests/test_arch_ownership.py FEATURES).
 | core modules importing herding | 9 | 11 | 10 |
 | other features importing herding | 2 (farming, the wild) | 2 | 3 (farming, the wild, the woods: the woods read herd records before, a dependency the measure did not see) |
 | outside the engine | 0 | 0 | 0 |
-| names used from outside | 38 | 48 | 37 |
+| names used from outside | 38 before it had an interface; 30 once it had one (the figure Zach quoted) | 48 | 37 |
 | modules imported past its interface | 0 (no interface: every importer reached its modules) | 0 | 0: everything outside imports `herding.api` only |
 | outside direct reads of `s["herds"]` | 80 | | 16 |
 
 Rule by rule (E):
 1. Outside imports only the interface: yes (0 past it).
 2. Nothing outside reads its records: 16 left. 12 are the wild's (layer 10, renewal 1, signs 1), on lane 2's split (wild_split_map.md).
-   4 are tools reading a saved world's herds (capacity/levels.py 167, capacity/model.py 86, landgen/economy.py 114 and 213); the
-   saved state is the published shape (world_schema.md), so they read it as c2viz does.
+   4 are tools reading a live world's herd records (capacity/levels.py 167 and landgen/economy.py 114 and 213 sum oxen, cows and
+   cows in milk, by place; capacity/model.py 86 hands each herd's record to capacity's flow sources). Not fixed: they want one
+   aggregate query (head by role, by place, with the tools' own rule for a herd on a road), and capacity's sources take a herd
+   record by design. Left for section 3 (tests and tools onto interfaces).
 3. The core reaches it through its interface or a slot: yes; the core calls it by name (rule D).
 4. A small behaviour change touching only its folder: beasts housed in stalls in winter are not counted as grazing (f945700f6;
    its test 004c719f0 is in tests/, where herding's tests stay for now). The whole diff:
@@ -74,6 +76,11 @@ What moved into engine/features/herding/ (each move only, behaviour check identi
   parcel (names_at), grazed parcels (grazing_at), a herd by a word (find).
 - `herds.py`: remembering one's beasts (from perceive.py), the beasts one leads (from Here.led), a herd straying into a crop at
   dawn (from day.py).
+
+Against the 30 Zach quoted, 37 is 7 more. What the 7 bought: the core asks herding by name where it read herd records (reads
+50 at that point, 16 now), the act rows, the yields table, the road's fuse registration, the beasts one may work. Several cuts
+below merged names by giving one query a parameter (names_at's parcel, grazing_at's place); the count is not pushed further that
+way.
 
 How the names came down from 48: merges of names that answered one question (parcel_of and home_at into place; on_parcel into
 names_at; led_name into leading; KINDS and act into YIELDS; pack_with into pack_oxen, a stated behaviour change in a rare case);
@@ -121,3 +128,7 @@ Left as imports, and why (they do not fit a quantity at the parcel):
 The pair's imports after item 2: herding imports farming in herds.py (trampling, the stray: FM.standing, FM.record, HL.crop_now)
 and signs.py (the trampled sign: FM.standing, FM.main_crop); husbandry.py no longer imports farming. Farming imports herding in
 farm.py only (working, own_or_free, names_at, not_ready, ROLE_WORD).
+
+World schema numbering on this branch (until the WV-8 branch's version 17, the weir fields, reaches main): the code counts
+on from main's 16 (grazed is 17 here; item 3's farming move will be 18 here); world_schema.md numbers them as they will stand
+after WV-8 (grazed 18, item 3's move 19). At the merge, the second to reach main renumbers its code and recomputes its fingerprint.
