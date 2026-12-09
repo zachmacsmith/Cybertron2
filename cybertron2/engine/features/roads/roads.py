@@ -25,6 +25,7 @@ from cybertron2.engine import layout as LY
 from cybertron2.engine import perceive as PC
 from cybertron2.engine import settle as ST
 from cybertron2.engine import signs as SG
+from cybertron2.engine.features.roads import signs as RS
 from cybertron2.engine.data import NOTICING
 from cybertron2.engine.here import Here
 from cybertron2.engine.here import Mind
@@ -321,7 +322,7 @@ def _notices(w, members, t, pos, ps):
             o = row.get("own")                                          # the eye for sight
             o = own if o is None else o
             return float(o) * EV.visibility(w, road_id, sense=sense, cover=cover) * (eye if sense in NOTICING["eye_senses"] else 1.0)
-        for text in SG.roll(SG.ROAD, SG.road_context(w, n, t, pos), rng, know=know):   # the road underfoot: one is in it
+        for text in SG.roll(RS.ROAD, RS.road_context(w, n, t, pos), rng, know=know):   # the road underfoot: one is in it
             note(w, n, text)
         for c in things_on(w, road_id, pos).values():
             rows, x = SG.bundle(w, c)
@@ -332,13 +333,13 @@ def _notices(w, members, t, pos, ps):
                 continue                                                # a fight's: seen the same day too (signs pass)
             fade = 1 - (w.d - x["day"]) / float(ROADS["trace_days"][x["kind"]])
             snow = 3.0 if EV.snow_lying(w, road_id) and x["kind"] == "tracks" else 1.0
-            for text in SG.roll(SG.TRACE, SG.trace_context(w, x), rng, mult=0.3 * fade * snow * sight * eye, know=know):
+            for text in SG.roll(RS.TRACE, RS.trace_context(w, x), rng, mult=0.3 * fade * snow * sight * eye, know=know):
                 note(w, n, text)
         if stretch_of(w, t) >= int(w.s["roads"][road_id]["days"]):        # the last stretch coming in: a grand building ahead (D2-171)
             for bid, b in sorted(w.s["buildings"].items()):
                 if b["node"] == t["to"] and (b.get("tier") or "plain") == "grand" and not b.get("unfinished") and b["condition"] > 0:
                     x = SimpleNamespace(nm=b["name"], place=w.s["nodes"][t["to"]]["name"], what=LY.tier_words(b).split(", ", 1)[-1])
-                    for text in SG.roll(SG.GRAND_AHEAD, x, rng, know=know, rule=rule):
+                    for text in SG.roll(RS.GRAND_AHEAD, x, rng, know=know, rule=rule):
                         note(w, n, text)
         for key, others in ps.items():                                  # other travellers seen far off on the same stretch
             if others == members or key[0] != road_id:
@@ -346,7 +347,7 @@ def _notices(w, members, t, pos, ps):
             o = w.s["people"][others[0]]["transit"]
             if position(w, o) != pos or (o["from"], o["to"]) == (t["from"], t["to"]):
                 continue
-            for text in SG.roll(SG.TRAVELLER, SG.traveller_context(w, others, o, pos), rng, know=know, rule=rule):
+            for text in SG.roll(RS.TRAVELLER, RS.traveller_context(w, others, o, pos), rng, know=know, rule=rule):
                 note(w, n, text)
 
 
@@ -436,9 +437,9 @@ def pass_by(w, m, passing):
     """A meeting that passes on its own: each side is told what it saw, from signs.PASSING (D4-51)."""
     for i, party in enumerate(m["parties"]):
         other = m["parties"][1 - i]
-        x = SG.passing_context(w, party, other, m, we_passed=i in passing, they_passed=(1 - i) in passing)
+        x = RS.passing_context(w, party, other, m, we_passed=i in passing, they_passed=(1 - i) in passing)
         for n in party:
-            for text in SG.roll(SG.PASSING, x, w.rng("pass", w.d, n, m["id"]), least=True)[:2]:
+            for text in SG.roll(RS.PASSING, x, w.rng("pass", w.d, n, m["id"]), least=True)[:2]:
                 note(w, n, text, first=True)
 
 
