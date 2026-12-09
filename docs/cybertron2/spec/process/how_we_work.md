@@ -58,9 +58,10 @@ decision, or the rule it was first written in. A new process decision is added h
 - DA-12: The overhaul's code reaches main one step at a time: each step's pull request merges on its own once its CI checks pass, merged by the arch session in the stack's order, without waiting for Zach's look; a step that changes behaviour says so in its pull request and in the reply to Zach.
 - DA-13: The engine's rework is no longer postponed: the architecture overhaul (W-112) replaces the 20 Nov postponement of the feature-package rework (D2-244) and is that rework, built now in phases.
 - DV-17: Schema first: no stage, generator change or engine change that touches the world format is built before the schema it reads and writes is written, with a test that checks built worlds against it
+- DV-18: Three versions are always kept and recorded with every built world and every run: the world format (one number for what the engine reads, carried in the world itself, hand-made world files included, and refused at validation when unknown), the generator (a hash of its own modules only, and a release number bumped with a reason whenever a reference world's hash changes), and the engine (a hash of the engine's own modules only, so a generator change does not read as an engine change); resume compares the engine's hash, the world's id and its format
 
 ## Sources
 
 docs/cybertron2/proposals/records_and_workflow.md; proposals/thread_tracking.md; docs/cybertron2/README.md; CLAUDE.md.
 
-*Current as of 8 Dec 2026: D2-232 to D2-240, D2-243, D2-253, D2-254, DV-1, DV-4, DV-6, DV-9, DR-1, DR-2, DA-4, DA-12, DA-13.*
+*Current as of 9 Dec 2026: D2-232 to D2-240, D2-243, D2-253, D2-254, DV-1, DV-4, DV-6, DV-9, DR-1, DR-2, DA-4, DA-12, DA-13, DV-17, DV-18.*
