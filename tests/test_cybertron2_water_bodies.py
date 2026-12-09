@@ -107,3 +107,15 @@ def test_the_wild_fish_on_a_body_follow_its_stock(lake):
     for a in b["areas"]:
         i = m.ids.index(a)
         assert st["stock"]["fish"][i] == pytest.approx(float(cap[i]) * 0.25, abs=0.01)
+
+
+def test_a_water_body_record_is_checked_when_seeded():
+    """Rule C (DA-24): a body's fields are declared once (waters' FIELDS) and a wrong one is refused, naming the body and the field."""
+    import pytest
+    from cybertron2.engine.features.waters import api as WAI
+    good = {"kind": "lake", "parcels": ["p1"], "areas": {}, "fish": {"S": 10.0, "K": 20.0, "r": 0.1}}
+    WAI.check("mere", good)
+    for bad, field in ((dict(good, kind=None), "kind"), (dict(good, parcels=[]), "parcels"), (dict(good, areas=[]), "areas"),
+                       (dict(good, fish={"S": "ten", "K": 20.0}), "'S'")):
+        with pytest.raises(ValueError, match=field):
+            WAI.check("mere", bad)
