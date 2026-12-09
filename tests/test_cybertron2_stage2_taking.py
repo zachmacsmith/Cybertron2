@@ -137,7 +137,7 @@ def test_anothers_gear_named_is_emptied_as_theft(river):
 
 def test_a_kill_on_several_of_ones_own_needs_its_target():
     """D2-304: slaughtering from a herd when several of one's own stand there is refused, naming them."""
-    from cybertron2.engine.features.farming import farm as FM
+    from cybertron2.engine.features.farming import api as FM
     w = World(load_spec("cybertron2/specs/valley_s5.yaml"))
     w.s["today"] = DY.blank_today()
     hid, h = next((k, x) for k, x in sorted(w.s["herds"].items()) if HG.head(x) > 1)
@@ -352,7 +352,7 @@ def test_set_gear_is_idle_under_ice_and_setting_is_refused(river, monkeypatch):
 
 def test_eels_are_held_at_an_iced_stretch_and_salmon_pass_under_edge_ice(river):
     w = fresh(river)
-    from cybertron2.engine.features.wild import layer as WL
+    from cybertron2.engine.features.wild import api as WL
     m = WL.model(w)
     st = copy.deepcopy(w.s["wild"]["state"])
     d = WL.eco_day(w)
@@ -395,7 +395,7 @@ def test_willow_on_the_fen_and_the_banks_and_cut_withies_draws_it(river):
 # ---------------------------------------------------------------------- the flax strip (u3 §1.3; B35)
 def test_a_small_sowing_of_flax_is_a_strip_beside_the_main_crop():
     from cybertron2.engine.features.farming import strips as STR
-    from cybertron2.engine.features.farming import farm as FM
+    from cybertron2.engine.features.farming import api as FM
     w = World(load_spec("cybertron2/specs/valley_s5.yaml"))
     w.s["today"] = DY.blank_today()
     pid, par = next((p, x) for p, x in sorted(w.s["parcels"].items()) if x["cover"] == "field" and FM.standing(w, p))

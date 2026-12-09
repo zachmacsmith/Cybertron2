@@ -16,7 +16,7 @@ import yaml
 from cybertron2.engine import day as DY
 
 from cybertron2.engine import knowledge as KN, night as N, packs as PK, run as RUN, signs as SG, verbs as V
-from cybertron2.engine.features.wild import layer as WL
+from cybertron2.engine.features.wild import api as WL
 from cybertron2.engine.data import CROPS, TECHNIQUES
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import Refused, World

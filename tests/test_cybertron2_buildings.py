@@ -4,7 +4,7 @@ import copy
 from cybertron2.engine import day as DY
 
 from cybertron2.engine import night as N, perceive as PC, prompt as PR, roads as RD, verbs as V
-from cybertron2.engine.features.building import buildings as BL
+from cybertron2.engine.features.building import api as BL
 from cybertron2.engine import view as VI
 from cybertron2.engine.data import BLUEPRINTS, FITTINGS, ROOMS, TECHNIQUES
 from cybertron2.engine.here import Here, Mind
@@ -427,7 +427,7 @@ def test_tiers_multiply_materials_and_work_and_a_rich_building_is_named_on_arriv
 
 def test_a_camp_keeps_little():
     from cybertron2.engine import night as N
-    from cybertron2.engine.features.building import buildings as BL
+    from cybertron2.engine.features.building import api as BL
     from cybertron2.engine.data import SPACE
     from cybertron2.engine.world import World, load_spec
     w = World(load_spec("cybertron2/specs/wild_bands.yaml"))
@@ -438,7 +438,7 @@ def test_a_camp_keeps_little():
 
 
 def test_a_seeded_house_has_some_free_floor_by_default():
-    from cybertron2.engine.features.building import buildings as BL
+    from cybertron2.engine.features.building import api as BL
     from cybertron2.engine.world import World, load_spec
     w = World(load_spec("cybertron2/specs/combe.yaml"))
     b = w.s["buildings"]["hobb_house"]

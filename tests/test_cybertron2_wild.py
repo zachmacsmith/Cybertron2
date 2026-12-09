@@ -141,7 +141,7 @@ def _summer_world(generated, kind="wild boar"):
     ring = next(i for i, a in enumerate(m.ids) if land["areas"][a]["kind"] == "ring" and land["areas"][a]["node"] == "s1")
     st["pop"][kind][ring] = 2.0 * 20.0 / m.km2[ring] * 3
     st["cond"][kind][ring] = 0.2                                                     # hungry
-    from cybertron2.engine.features.farming import farm as FM
+    from cybertron2.engine.features.farming import api as FM
     for pid, par in w.s["parcels"].items():
         if par["node"] == "s1" and par["cover"] == "field" and not FM.standing(w, pid):
             FM.field(w, pid)["crop"] = {"kind": "barley", "crop": "grain", "sown": -10, "ripe_day": 40, "window": 20, "seed": 1, "area": par["size"],
@@ -215,7 +215,7 @@ def _hunters(generated, n=30, knows=("hunt the wild", "hunting drive", "stalk"))
 
 def _party_hunt(w, names, act):
     """A hunting party (brief 4b §3.1): the first leads, the rest hunt with them; settled after the acts. Returns the lines."""
-    from cybertron2.engine.features.wild import parties as HP
+    from cybertron2.engine.features.wild import api as HP
     from cybertron2.engine import verbs as V
     from cybertron2.engine.here import Here, Mind
     plans = {names[0]: [dict(act)], **{n: [dict(act, **{"with": names[0]})] for n in names[1:]}}
@@ -291,7 +291,7 @@ def test_a_hungry_pack_takes_a_beast_from_the_herd_and_leaves_its_carcass(genera
     for i in np.flatnonzero(rw > 0):                                                # hungry
         st["pop"]["wolf"][i], st["cond"]["wolf"][i] = 8.0 / tot, 0.0
         st.setdefault("yearling", {}).setdefault("wolf", [0.0] * m.n)[i] = 0.0
-    from cybertron2.engine.features.farming import farm as FM
+    from cybertron2.engine.features.farming import api as FM
     herds = [hid for hid, h in w.s["herds"].items() if h["node"] == "s1"]
     assert herds
     before = sum(HG.head(w.s["herds"][h]) for h in herds)
@@ -454,7 +454,7 @@ def _home_i(w, WL, node="s1"):
 
 
 def _young_field(w, fam="grain", age=1):
-    from cybertron2.engine.features.farming import farm as FM
+    from cybertron2.engine.features.farming import api as FM
     pid = next(p for p, x in sorted(w.s["parcels"].items()) if x["node"] == "s1" and x["cover"] == "field")
     par = w.s["parcels"][pid]
     for _, _, c in FM.standing(w, pid):
@@ -464,7 +464,7 @@ def _young_field(w, fam="grain", age=1):
 
 def test_a_slug_year_grazes_the_young_corn_and_picking_by_lantern_saves_some(generated):
     from cybertron2.engine import night as N
-    from cybertron2.engine.features.farming import farm as FM
+    from cybertron2.engine.features.farming import api as FM
     from cybertron2.engine.features.wild.kinds import LOADS
     lost = {}
     for guarded in (False, True):
@@ -484,7 +484,7 @@ def test_a_slug_year_grazes_the_young_corn_and_picking_by_lantern_saves_some(gen
 
 def test_an_old_crop_is_out_of_the_slugs_window(generated):
     from cybertron2.engine import night as N
-    from cybertron2.engine.features.farming import farm as FM
+    from cybertron2.engine.features.farming import api as FM
     w, WL = _summer_world(generated)
     m, i = _home_i(w, WL)
     pid, par = _young_field(w, age=20)
@@ -559,7 +559,7 @@ def test_a_marker_shows_on_the_day_it_comes_with_the_sowers_lore(generated):
 
 # ---------------------------------------------------------------------- wave 4: disease by host and area
 def _sicken(w, hid, name="murrain"):
-    from cybertron2.engine.features.farming import farm as FM
+    from cybertron2.engine.features.farming import api as FM
     h = w.s["herds"][hid]
     HO.sicken(w, h["node"], hid, {name: {"sick": [{"day": w.d, "n": HG.head(h)}], "immune": 0, "new": w.d}})
 
@@ -870,7 +870,7 @@ def test_digging_out_the_earth_in_spring_takes_the_cubs(generated):
 
 
 def test_mowing_in_early_summer_may_turn_up_a_roe_kid(generated):
-    from cybertron2.engine.features.wild import layer as WL0
+    from cybertron2.engine.features.wild import api as WL0
     world = copy.deepcopy(generated)
     world["calendar"] = {"season": "spring", "day": 7, "season_days": 8}
     world["agents"] = {f"M{i}": {"household": "Ash", "stage": "adult", "sex": "m", "at": "s1", "knows": {}} for i in range(30)}
@@ -1044,7 +1044,7 @@ def test_a_heronry_troubled_in_spring_leaves_for_good_and_a_hard_winter_halves_i
 
 
 def test_rooks_pull_the_young_corn_beside_the_rookery_and_a_watch_keeps_them_off(generated):
-    from cybertron2.engine.features.farming import farm as FM
+    from cybertron2.engine.features.farming import api as FM
     def lost(watched):
         world = copy.deepcopy(generated)
         world["calendar"] = {"season": "spring", "day": 2, "season_days": 8}

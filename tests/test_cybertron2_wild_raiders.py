@@ -6,7 +6,7 @@ import copy
 from cybertron2.engine import day as DY
 
 from cybertron2.engine import night as N
-from cybertron2.engine.features.wild import layer as WL
+from cybertron2.engine.features.wild import api as WL
 from cybertron2.engine.features.wild import groups as WGR
 from cybertron2.engine.features.wild import kinds as WK
 

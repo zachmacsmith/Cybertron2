@@ -9,7 +9,7 @@ import yaml
 from cybertron2.engine import day as DY
 
 from cybertron2.engine import night as N
-from cybertron2.engine.features.wild import layer as WL
+from cybertron2.engine.features.wild import api as WL
 from cybertron2.engine.data import TECHNIQUES
 from cybertron2.engine.world import World
 from cybertron2.engine.features.wild.kinds import OPEN_WATER, PUSHED, SITES
@@ -205,7 +205,7 @@ def test_the_push_shows_at_the_water_the_day_it_begins(lake, monkeypatch):
         w.s["day"] = WINTER
         _frost(monkeypatch, WINTER, n)
         out = []
-        from cybertron2.engine.features.wild import signs as WS
+        from cybertron2.engine.features.wild import api as WS
         WS.when(Here(w, who), lambda about, text, *a, **k: out.append((text, k["spot"]["parcel"])))
         return out
     pl = _places(w)
@@ -244,7 +244,7 @@ def test_the_dam_cuts_the_meadows_hay_and_raises_the_fish_and_breaking_it_revers
     assert abs(f["K"] - fish0["K"] * d["fish"]) < 1e-6
     out = []
     from cybertron2.engine.here import Here
-    from cybertron2.engine.features.wild import signs as WS
+    from cybertron2.engine.features.wild import api as WS
     WS.sites(Here(w, next(iter(w.s["people"]))), lambda about, text, *a, **k: out.append((text, k["spot"]["parcel"])))
     assert any("lies drowned behind the beavers' dam" in t and pid in pl["flooded"] for t, pid in out)
     assert any("backed up the water" in t and pid == BROOK for t, pid in out)

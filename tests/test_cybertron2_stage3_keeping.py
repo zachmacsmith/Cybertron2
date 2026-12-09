@@ -7,7 +7,7 @@ import pytest
 from cybertron2.engine import day as DY
 
 from cybertron2.engine import book as BK, night as N, process as PROC, prompt as PR, stores as SR, verbs as V
-from cybertron2.engine.features.building import buildings as BL
+from cybertron2.engine.features.building import api as BL
 from cybertron2.engine.data import ITEMS, PHYSICS
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec

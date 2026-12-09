@@ -74,7 +74,7 @@ def test_ways_of_the_same_name_are_told_apart_by_where_they_lead():
 def test_herding_unnamed_takes_ones_own_households_herd():
     w = world()
     assert {w.s["herds"][h]["parcel"] for h in ("ward_cattle", "marsh_cattle")} == {"Meresby_5"}
-    from cybertron2.engine.features.farming import farm as FM
+    from cybertron2.engine.features.farming import api as FM
     from cybertron2.engine.features.herding import husbandry as HU
     hid = HU._herd_on(Here(w, "Ralf"), "Meresby_5", {})
     assert hid == "marsh_cattle"
@@ -248,7 +248,7 @@ def test_a_party_on_the_last_stretch_in_is_seen_from_the_village():
 
 
 def test_fowl_come_back_on_the_thaw_and_fowlers_see_fewer_after_a_great_freeze(monkeypatch):
-    from cybertron2.engine.features.wild import layer as WL2
+    from cybertron2.engine.features.wild import api as WL2
     w = world()
     w.s["day"] = max(1, w.d)
     monkeypatch.setattr(WCN, "frozen_run", lambda w_, node, day=None, most=6: 0 if day == w.d else 6)
@@ -256,7 +256,7 @@ def test_fowl_come_back_on_the_thaw_and_fowlers_see_fewer_after_a_great_freeze(m
     ri = next(i for i, a in enumerate(m.ids) if land["areas"][a]["kind"] == "ring" and land["areas"][a]["node"] == "Meresby")
     w.s["wild"]["state"]["pop"]["wildfowl"][ri] = 40.0                          # fowl in the ring, water in it
     out = []
-    from cybertron2.engine.features.wild import signs as WS
+    from cybertron2.engine.features.wild import api as WS
     WS.thaw(Here(w, "Ralf"), lambda about, text, sal, *a, **k: out.append((text, k)))
     assert out
     if True:
@@ -275,7 +275,7 @@ def test_traps_crammed_full_in_a_run_are_seen_by_their_setter(monkeypatch):
     w.s["containers"][cid]["goods"]["fish"] = 10.0                             # a trap's hold, 10 kg (D2-258; was 3 food)
     monkeypatch.setattr(RU2, "today", lambda m, st, day: [{"g": f"v:{node}", "k": "eel", "dir": "down", "n": 9.0}])
     out = []
-    from cybertron2.engine.features.wild import signs as WS
+    from cybertron2.engine.features.wild import api as WS
     WS.river(Here(w, who), lambda about, text, sal, *a, **k: out.append((text, k)))
     full = [(t, k) for t, k in out if "crammed full" in t]
     assert full and full[0][1].get("only") == [who]

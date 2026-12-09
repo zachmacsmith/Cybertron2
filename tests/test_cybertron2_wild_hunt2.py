@@ -5,7 +5,7 @@ import copy
 
 import numpy as np
 
-from cybertron2.engine.features.wild import parties as HP
+from cybertron2.engine.features.wild import api as HP
 from cybertron2.engine import verbs as V
 from cybertron2.engine.features.wild import layer as WL
 from cybertron2.engine.features.wild import hunting as WHU
