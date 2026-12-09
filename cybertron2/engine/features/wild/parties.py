@@ -17,8 +17,8 @@ from cybertron2.engine import acting as AC
 
 from cybertron2.engine import knowledge as KN
 from cybertron2.engine import minds as MD
-from cybertron2.engine.data import TECHNIQUES
-from cybertron2.engine.features.wild import layer as WL
+from cybertron2.engine.data import RESOURCES, TECHNIQUES
+from cybertron2.engine.features.wild import hunting as WHU
 
 
 def hunting(a, packs) -> str | None:
@@ -53,7 +53,6 @@ def _alone(a) -> bool:
 def _better(w, names, acts) -> str:
     """A circle's leader: the highest skill at its own chosen method, then familiarity with what it named, then the elder, then a
     keyed draw."""
-    from cybertron2.engine.data import RESOURCES
     kinds = [k for k, r in RESOURCES.items() if r.get("taken")]
 
     def key(n):
@@ -61,7 +60,7 @@ def _better(w, names, acts) -> str:
         tech = hunting(a, w.packs)
         skill = float(((w.s["know"].get(n) or {}).get(tech) or {}).get("skill", 0.0))
         fam = MD.get(w, n, "familiar") or {}
-        named = WL._wanted(a.get("looking for"), kinds)
+        named = WHU._wanted(a.get("looking for"), kinds)
         f = max([float(fam.get(k, 0.0)) for k in named] or [0.0])
         elder = -float(w.s["people"][n].get("born") or 0)                     # born earlier: the elder
         return (skill, f, elder, w.rng("party-circle", w.d, n).random())
@@ -193,10 +192,10 @@ def settle(w) -> dict:
                 continue
             first = acts[names[0]]
             here0 = Here(w, names[0])
-            ms = [WL.member(Here(w, n), Mind(w, n), acts[n]["out"], acts[n]["skill"], acts[n]["t"], acts[n].get("ox")) for n in names]
+            ms = [WHU.member(Here(w, n), Mind(w, n), acts[n]["out"], acts[n]["skill"], acts[n]["t"], acts[n].get("ox")) for n in names]
             tech = first["tech"]
-            r = WL.hunt(here0, ms, tech, first["key"], first["place"], TECHNIQUES[tech]["yield"], first["a"])
-            WL.practise(ms, tech, r)                                          # practised by how it went, behind the leader (4c §3.3)
+            r = WHU.hunt(here0, ms, tech, first["key"], first["place"], TECHNIQUES[tech]["yield"], first["a"])
+            WHU.practise(ms, tech, r)                                          # practised by how it went, behind the leader (4c §3.3)
             for n in names:
                 out.setdefault(n, []).append(r["lines"][n] + r["tails"][n])
     if today.get("party_acts"):

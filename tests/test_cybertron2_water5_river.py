@@ -43,7 +43,7 @@ def adults(w, node):
 
 
 def water(w, node):
-    return sorted(pid for pid, p in w.s["parcels"].items() if p["node"] == node and WL._river_parcel(w, pid))[0]
+    return sorted(pid for pid, p in w.s["parcels"].items() if p["node"] == node and WRS._river_parcel(w, pid))[0]
 
 
 def do(w, who, act):
@@ -168,7 +168,7 @@ def test_a_shut_weir_takes_about_its_share_and_an_open_one_little(river, monkeyp
         pulse(w, "Saltwell", n=40.0)
         w.s["wild"]["state"]["pop"]["otter"] = [0.0] * WL.model(w).n
         N.night(w)
-        c = w.s["containers"][WL.weir_trap(w, bid)]
+        c = w.s["containers"][WMI.weir_trap(w, bid)]
         got[gap] = round(float(c["goods"].get("fish", 0.0)) / float(WK.TAKEN["eel"]["goods"]["fish"]))
     assert got["shut"] == 12                                                       # a section's 30% (D2-210)
     assert got["open"] <= 2
@@ -182,7 +182,7 @@ def test_a_worn_weir_takes_less(river, monkeypatch):
     pulse(w, "Saltwell", n=100.0)
     w.s["wild"]["state"]["pop"]["otter"] = [0.0] * WL.model(w).n
     N.night(w)
-    c = w.s["containers"][WL.weir_trap(w, bid)]
+    c = w.s["containers"][WMI.weir_trap(w, bid)]
     assert round(float(c["goods"]["fish"]) / float(WK.TAKEN["eel"]["goods"]["fish"])) == 9   # 0.3 x 0.3 of the run at a holed weir
                                                                                    # (D2-210); the eel's fish from the data (D2-258)
 
@@ -206,7 +206,7 @@ def test_the_weir_is_crew_work_built_on_a_river_and_its_gap_set_by_its_crew(rive
     refused(w, c, {"do": "set", "thing": "gap", "to": "open", "at": w.s["buildings"][bid]["name"]}, "its crew")
     assert V.cost(Here(w, b), {"do": "set", "thing": "gap", "to": "open", "at": w.s["buildings"][bid]["name"]}) == 1
     assert "now open" in do(w, b, {"do": "set", "thing": "gap", "to": "open", "at": w.s["buildings"][bid]["name"]})
-    assert WL.gap(w.s["buildings"][bid]) == "open"
+    assert WMI.gap(w.s["buildings"][bid]) == "open"
     assert V.cost(Here(w, b), {"do": "set", "thing": "gap", "to": "shut", "at": w.s["buildings"][bid]["name"]}) == 2
 
 
@@ -222,7 +222,7 @@ def test_a_weirs_traps_emptied_by_another_leave_a_trace(river, monkeypatch):
     w.s["wild"]["state"]["pop"]["otter"] = [0.0] * WL.model(w).n
     N.night(w)
     morning(w, w.d + 1)
-    cid = WL.weir_trap(w, bid)
+    cid = WMI.weir_trap(w, bid)
     assert cid in (w.s["mind"][crew[1]].get("things") or {}) or True              # the crew know it from the night it was made
     r = do(w, crew[1], {"do": "take", "from": "the weir"})
     assert "your weir's traps" in r and not w.s["containers"][cid].get("robbed")
@@ -247,7 +247,7 @@ def test_a_shut_dam_holds_about_its_share_of_a_run_going_up_and_they_can_be_take
     held = {}
     for gap in ("shut", "open"):
         w = fresh(river)
-        mill = next(b for _, b in WL.mills(w, "Millham"))
+        mill = next(b for _, b in WMI.mills(w, "Millham"))
         mill["gap"] = gap
         dest = next(h for h in nt.heads("big river") if "v:Millham" in nt.path_up(h))
         st = w.s["wild"]["state"]
@@ -265,7 +265,7 @@ def test_a_shut_dam_holds_about_its_share_of_a_run_going_up_and_they_can_be_take
                         o = w2.rng
                         w2.rng = lambda *k, o=o, s_=s_: o(*k, "t", s_)
                         before = float(w2.s["containers"][Here(w2, who).hands]["goods"].get("fish", 0.0))
-                        do(w2, who, {"do": "gather", "what": "fish by hand", "at": w2.s["parcels"][WL.mill_water(w2, mill)]["name"]})
+                        do(w2, who, {"do": "gather", "what": "fish by hand", "at": w2.s["parcels"][WMI.mill_water(w2, mill)]["name"]})
                         tries += float(w2.s["containers"][Here(w2, who).hands]["goods"].get("fish", 0.0)) > before
                     assert tries >= 3
                 break
@@ -278,7 +278,7 @@ def test_an_open_mill_grinds_at_half_and_a_shut_one_at_full(river):
     out = {}
     for gap in ("shut", "open"):
         w = fresh(river)
-        bid, mill = WL.mills(w, "Millham")[0]
+        bid, mill = WMI.mills(w, "Millham")[0]
         mill["gap"] = gap
         who = sorted(n for n in adults(w, "Millham") if "management" in Here(w, n).rights(("building", bid)))[0]
         w.s["containers"][Here(w, who).hands]["goods"]["grain"] = 400
@@ -294,16 +294,16 @@ def test_a_trap_in_the_race_takes_the_weirs_share_of_a_run_going_down(river, mon
     got = {}
     for trap in (True, False):
         w = fresh(river)
-        bid, mill = WL.mills(w, "Millham")[0]
+        bid, mill = WMI.mills(w, "Millham")[0]
         w.s["wild"]["state"]["pop"]["otter"] = [0.0] * WL.model(w).n
         who = adults(w, "Millham")[0]
         if trap:                                                                   # one trap, laid from the hands (u2 §3)
             w.apply("create", "Millham", dst=w.hands(who), item="wicker trap", qty=1.0, why="test")
-            do(w, who, {"do": "gather", "what": "trap in water", "at": w.s["parcels"][WL.mill_water(w, mill)]["name"]})
+            do(w, who, {"do": "gather", "what": "trap in water", "at": w.s["parcels"][WMI.mill_water(w, mill)]["name"]})
         pulse(w, "Millham", n=60.0)
         rec = N.night(w)
         got[trap] = ((rec["wild"].get("runs") or {}).get("race") or {}).get(bid, {}).get("eel", 0)
-    eel = WL._kg_of("eel")                                                         # half of 60, held to a trap's 10 kg (D2-213, D2-216, D2-258):
+    eel = WSG._kg_of("eel")                                                         # half of 60, held to a trap's 10 kg (D2-213, D2-216, D2-258):
     assert WATER_WORKS["trap"]["hold"] - 3 * eel <= got[True] * eel <= WATER_WORKS["trap"]["hold"] + 1e-9 and got[False] == 0
     # 15 eels on the old layout, 14 on the remade river world at 3 food; at 10 kg (D2-258) the trap's own night takes one or two of the
     # run's eels before the race's share comes (16 by the race, 17 in the trap)
@@ -311,7 +311,7 @@ def test_a_trap_in_the_race_takes_the_weirs_share_of_a_run_going_down(river, mon
 
 def test_the_mills_gap_is_set_by_those_who_manage_it(river):
     w = fresh(river)
-    bid, mill = WL.mills(w, "Millham")[0]
+    bid, mill = WMI.mills(w, "Millham")[0]
     mgr = [n for n in adults(w, "Millham") if "management" in Here(w, n).rights(("building", bid))]
     other = [n for n in adults(w, "Millham") if n not in mgr][0]
     refused(w, other, {"do": "set", "thing": "gap", "to": "open", "at": mill["name"]}, "manage the water wheel")
@@ -347,7 +347,7 @@ def test_a_dam_kept_shut_lowers_the_salmon_that_reach_the_heads_above_it(river):
     spawned = {}
     for gap in ("shut", "open"):
         w = fresh(river)
-        WL.mills(w, "Millham")[0][1]["gap"] = gap
+        WMI.mills(w, "Millham")[0][1]["gap"] = gap
         for d in range(w.d, w.d + 26):
             morning(w, d)
             N.night(w)
@@ -419,10 +419,10 @@ def test_a_world_without_rivers_has_no_runs_and_is_as_it_was(river, monkeypatch)
         morning(w, 0)
         N.night(w)
     assert a.s["wild"]["state"]["pop"] == b.s["wild"]["state"]["pop"]
-    mill = WL.mills(a, "Millham")
+    mill = WMI.mills(a, "Millham")
     assert mill == []                                                              # a mill with no run: no gap
     bid = next(x for x, bb in a.s["buildings"].items() if (bb.get("fittings") or {}).get("water wheel"))
-    assert WL.mill_rate(a, a.s["buildings"][bid]) == 1.0 and not WL.has_gap(a, a.s["buildings"][bid])
+    assert WMI.mill_rate(a, a.s["buildings"][bid]) == 1.0 and not WMI.has_gap(a, a.s["buildings"][bid])
 
 
 def test_no_kind_is_named_in_the_run_rule():
@@ -442,6 +442,9 @@ def test_no_kind_is_named_in_the_run_rule():
 # ---------------------------------------------------------------------- the weir in sections, its cap and its upkeep (§3b, D2-210)
 from cybertron2.engine.data import ITEMS, WATER_WORKS                                   # noqa: E402
 from cybertron2.engine.owners import people as PE
+from cybertron2.engine.features.wild import riverside as WRS
+from cybertron2.engine.features.wild import setgear as WSG
+from cybertron2.engine.features.wild import mills as WMI
 
 WW = WATER_WORKS["weir"]
 
@@ -461,11 +464,11 @@ def test_the_weirs_ladder_adds_share_and_hold_a_section_at_a_time(river):
     w = fresh(river)
     bid = put_weir(w, "Saltwell")
     b = w.s["buildings"][bid]
-    assert WL.weir_share(b) == pytest.approx(0.30) and WL.weir_hold(b) == pytest.approx(100.0)    # kg (D2-258; was 10 food)
+    assert WMI.weir_share(b) == pytest.approx(0.30) and WMI.weir_hold(b) == pytest.approx(100.0)    # kg (D2-258; was 10 food)
     a, c = b["crew"]
     hands = w.s["containers"][Here(w, a).hands]["goods"]
     from cybertron2.engine.features.wild import gear as GR
-    x = GR.water_x(WL.water_kind(w, WL.model(w), b["parcel"]))                       # D2-302's cost by the water (W-97)
+    x = GR.water_x(WMI.water_kind(w, WL.model(w), b["parcel"]))                       # D2-302's cost by the water (W-97)
     hands["timber"], hands["stone"] = 3 * 15 * x + 10, 20
     for part, n in (("weir section", 3), ("stone footing", 1)):
         for _ in range(n):
@@ -476,12 +479,12 @@ def test_the_weirs_ladder_adds_share_and_hold_a_section_at_a_time(river):
                     break
                 assert "units of work left" in r, r
     b = w.s["buildings"][bid]
-    assert len(WL.sections(b)) == 4 and WL.sections(b)[0]["foot"] and not WL.sections(b)[1]["foot"]
-    assert WL.weir_share(b) == pytest.approx(0.51) and WL.weir_hold(b) == pytest.approx(310.0)  # about half and 310 kg (D2-258)
+    assert len(WMI.sections(b)) == 4 and WMI.sections(b)[0]["foot"] and not WMI.sections(b)[1]["foot"]
+    assert WMI.weir_share(b) == pytest.approx(0.51) and WMI.weir_hold(b) == pytest.approx(310.0)  # about half and 310 kg (D2-258)
     assert hands["timber"] == pytest.approx(10) and hands["stone"] == pytest.approx(10)          # each part its own cost: the difference
     refused(w, a, {"do": "build", "what": "weir section", "at": b["name"]}, "all its sections")
     b["gap"] = "open"
-    assert WL.weir_share(b) == pytest.approx(0.051)
+    assert WMI.weir_share(b) == pytest.approx(0.051)
 
 
 def test_a_nights_catch_is_capped_by_what_the_weir_holds_less_what_is_unlifted(river, monkeypatch):
@@ -491,9 +494,9 @@ def test_a_nights_catch_is_capped_by_what_the_weir_holds_less_what_is_unlifted(r
     bid = put_weir(w, "Saltwell")
     pulse(w, "Saltwell", n=800.0)                                                  # 30% is 240 eels, 139 kg: more than it holds
     N.night(w)                                                                     # (the hold in kg, D2-258; was 200 eels and food)
-    kg = lambda: WL.held_kg(w.s["containers"][WL.weir_trap(w, bid)])  # noqa: E731
-    eel = WL._kg_of("eel")
-    assert kg() == pytest.approx(WL.weir_hold(w.s["buildings"][bid]), abs=eel)    # capped at about 100 kg
+    kg = lambda: WSG.held_kg(w.s["containers"][WMI.weir_trap(w, bid)])  # noqa: E731
+    eel = WSG._kg_of("eel")
+    assert kg() == pytest.approx(WMI.weir_hold(w.s["buildings"][bid]), abs=eel)    # capped at about 100 kg
     morning(w, w.d + 1)
     pulse(w, "Saltwell", n=800.0)
     N.night(w)
@@ -504,9 +507,9 @@ def test_weirs_on_one_stretch_take_in_turn_from_upstream(river, monkeypatch):
     no_new_runs(monkeypatch)
     w = fresh(river)
     no_robbers(w)
-    waters = sorted((pid for pid, p in w.s["parcels"].items() if p["node"] == "Saltwell" and WL._river_parcel(w, pid)),
-                    key=lambda q: -WL._upstream(w, q))
-    assert len(waters) >= 2 and WL._upstream(w, waters[0]) > WL._upstream(w, waters[1])
+    waters = sorted((pid for pid, p in w.s["parcels"].items() if p["node"] == "Saltwell" and WRS._river_parcel(w, pid)),
+                    key=lambda q: -WRS._upstream(w, q))
+    assert len(waters) >= 2 and WRS._upstream(w, waters[0]) > WRS._upstream(w, waters[1])
     crew = adults(w, "Saltwell")[:2]
     ids = []
     for pid in reversed(waters[:2]):                                               # the downstream one built first: order is the river's
@@ -523,11 +526,11 @@ def test_weirs_on_one_stretch_take_in_turn_from_upstream(river, monkeypatch):
 
 def _mean_lost(w, m, b, bid, flow, n=600):
     tot = 0
-    secs0 = [dict(x) for x in WL.sections(b)]
+    secs0 = [dict(x) for x in WMI.sections(b)]
     for d in range(n):
         w.s["day"] = 1000 + d
         b["sections"] = [dict(x, level=5) for x in secs0]
-        tot += sum(WL._weir_wear(w, m, bid, b, flow))
+        tot += sum(WMI._weir_wear(w, m, bid, b, flow))
     return tot / n / len(secs0)
 
 
@@ -536,7 +539,7 @@ def test_the_river_wears_a_weir_by_flow_and_material(river, monkeypatch):
     monkeypatch.setattr(type(river), "cold", lambda self, at, day=None: False)
     w = fresh(river)
     m = WL.model(w)
-    monkeypatch.setattr(WL, "water_kind", lambda w_, m_, pid: "lowland")
+    monkeypatch.setattr(WMI, "water_kind", lambda w_, m_, pid: "lowland")
     E = WW["wear"]
     bid = put_weir(w, "Saltwell", gap="open")
     b = w.s["buildings"][bid]
@@ -559,7 +562,7 @@ def test_a_flood_with_the_gap_shut_wears_a_section_clearly_more_than_with_it_ope
     monkeypatch.setattr(type(river), "cold", lambda self, at, day=None: False)
     w = fresh(river)
     m = WL.model(w)
-    monkeypatch.setattr(WL, "water_kind", lambda w_, m_, pid: "large")
+    monkeypatch.setattr(WMI, "water_kind", lambda w_, m_, pid: "large")
     res = {}
     for gap in ("shut", "open"):
         bid = put_weir(w, "Millham", gap=gap)
@@ -568,7 +571,7 @@ def test_a_flood_with_the_gap_shut_wears_a_section_clearly_more_than_with_it_ope
         for d in range(300):
             w.s["day"] = 2000 + d
             b["sections"] = [{"m": "wattle", "foot": False, "level": 5}]
-            n = WL._weir_wear(w, m, bid, b, "flood")[0]
+            n = WMI._weir_wear(w, m, bid, b, "flood")[0]
             lost += n
             taken += n >= 5
         res[gap] = (taken / 300, lost / 300)
@@ -620,10 +623,10 @@ def test_a_weir_is_mended_a_section_and_a_level_at_a_time(river):
     w.s["containers"][Here(w, a).hands]["goods"]["timber"] = 5
     w.s["know"].setdefault(a, {})
     r = do(w, a, {"do": "work", "what": "repair", "at": b["name"]})
-    assert "mended a section" in r and WL.sections(w.s["buildings"][bid])[1]["level"] == 3
+    assert "mended a section" in r and WMI.sections(w.s["buildings"][bid])[1]["level"] == 3
     import math
     from cybertron2.engine.features.wild import gear as GR
-    need = max(1, math.ceil(GR.cost(1, "timber", water=WL.water_kind(w, WL.model(w), b["parcel"]))["materials"]["timber"] * WW["mend"] - 1e-9))
+    need = max(1, math.ceil(GR.cost(1, "timber", water=WMI.water_kind(w, WL.model(w), b["parcel"]))["materials"]["timber"] * WW["mend"] - 1e-9))
     assert w.s["containers"][Here(w, a).hands]["goods"]["timber"] == pytest.approx(5 - need)   # 3% of its timber, at least one (D2-302)
 
 
@@ -635,7 +638,7 @@ def test_fish_alive_in_a_weir_or_a_trap_do_not_spoil_until_lifted(river, monkeyp
     bid = put_weir(w, "Saltwell")
     pulse(w, "Saltwell", n=20.0)
     N.night(w)
-    cid = WL.weir_trap(w, bid)
+    cid = WMI.weir_trap(w, bid)
     had = dict(w.s["containers"][cid]["goods"])
     for d in range(w.d + 1, w.d + 4):
         morning(w, d)
@@ -685,15 +688,15 @@ def test_a_set_trap_holds_about_ten_kg_in_the_river_or_the_race(river, monkeypat
     no_new_runs(monkeypatch)
     w = fresh(river)
     no_robbers(w)
-    bid, mill = WL.mills(w, "Millham")[0]
+    bid, mill = WMI.mills(w, "Millham")[0]
     who = adults(w, "Millham")[0]
     w.apply("create", "Millham", dst=w.hands(who), item="wicker trap", qty=1.0, why="test")   # one trap (u2 §3)
-    do(w, who, {"do": "gather", "what": "trap in water", "at": w.s["parcels"][WL.mill_water(w, mill)]["name"]})
+    do(w, who, {"do": "gather", "what": "trap in water", "at": w.s["parcels"][WMI.mill_water(w, mill)]["name"]})
     pulse(w, "Millham", n=200.0)
     rec = N.night(w)
     cid = next(c for c, x in w.s["containers"].items() if x.get("kind") == "set" and x.get("by") == who)
-    kg = WL.held_kg(w.s["containers"][cid])                                        # the hold in kg (D2-258; was 3 food)
-    eel = WL._kg_of("eel")                                                         # 100 eels came through the race; it held its 10 kg of them
+    kg = WSG.held_kg(w.s["containers"][cid])                                        # the hold in kg (D2-258; was 3 food)
+    eel = WSG._kg_of("eel")                                                         # 100 eels came through the race; it held its 10 kg of them
     assert kg <= WATER_WORKS["trap"]["hold"] + 1e-9 and kg >= WATER_WORKS["trap"]["hold"] - eel
     n = rec["wild"]["runs"]["race"][bid]["eel"]                                    # (D2-213, D2-216): the race's eels fill it, after the
     assert WATER_WORKS["trap"]["hold"] - 3 * eel <= n * eel <= WATER_WORKS["trap"]["hold"] + 1e-9   # one or two its own night took

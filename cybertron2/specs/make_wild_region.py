@@ -73,7 +73,7 @@ def wild_summary(world: dict) -> dict:
     """Each village's game and fish where the wild pack is on the branch: heads in its home area and ring, and its water."""
     try:
         from cybertron2.engine.world import World
-        from cybertron2.engine.features.wild import layer as WLY
+        from cybertron2.engine.features.wild import api as WLY
     except Exception as e:  # noqa: BLE001
         return {"error": str(e)}
     w = World(copy.deepcopy(world))

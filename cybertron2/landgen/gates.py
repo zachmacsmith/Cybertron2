@@ -249,8 +249,8 @@ def _source_within(w, nodes, ms, good, depth=0) -> bool:
 
 def _first_run_day(w) -> int | None:
     """The first ecology day a run's window opens from today (the fisher's year), or None without runs."""
-    from cybertron2.engine.features.wild import layer as WL                           # a failure here raises: M3 is never skipped silently (W-111)
-    from cybertron2.engine.features.wild import runs as RU
+    from cybertron2.engine.features.wild import api as WL                             # a failure here raises: M3 is never skipped silently (W-111)
+    from cybertron2.engine.features.wild import api as RU
     if not WL.on(w) or not (w.s.get("wild") or {}).get("state"):
         return None
     m = WL.model(w)
@@ -258,7 +258,7 @@ def _first_run_day(w) -> int | None:
         return None
     d0 = WL.eco_day(w)
     for j in range(int(w.year_days()) + 1):
-        if any(RU._window(m, d0 + j, r["seasons"])[0] for r in RU.runners_of(m).values()):
+        if any(RU.run_window(m, d0 + j, r["seasons"])[0] for r in RU.runners_of(m).values()):
             return j
     return None
 

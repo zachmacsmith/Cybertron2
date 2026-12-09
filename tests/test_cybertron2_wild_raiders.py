@@ -7,10 +7,11 @@ from cybertron2.engine import day as DY
 
 from cybertron2.engine import night as N
 from cybertron2.engine.features.wild import layer as WL
-from cybertron2.engine.data import RESOURCES
+from cybertron2.engine.features.wild import groups as WGR
 from cybertron2.engine.features.wild import kinds as WK
 
 from tests.test_cybertron2_wild import _do, _ring, _summer_world, _two, build, generated  # noqa: F401
+from cybertron2.engine.features.wild import vermin as WVE
 
 
 def _fields(w, node="s1"):
@@ -76,7 +77,7 @@ def test_the_flock_gets_used_to_clappers_and_lands_where_the_corn_is_thickest(ge
     assert np_["displace"] and np_["answer"]["type"] == "habituate" and np_["targets"][0]["pick"] == "most"
     import random
     g = {"habit": {}}
-    turned = [WL._answer(random.Random(i), g, np_, "clapper")[0] for i in range(12)]
+    turned = [WGR._answer(random.Random(i), g, np_, "clapper")[0] for i in range(12)]
     assert sum(turned[:4]) > sum(turned[-4:])                                      # a still scare is soon a post (D2-198)
 
 
@@ -110,14 +111,14 @@ def test_a_set_snare_catches_with_nobody_there_can_be_robbed_and_ends_after_its_
 def test_doors_and_fences_stop_what_their_gaps_stop(generated):  # noqa: F811
     wattle, stone = {"structure": "wattle", "condition": 2}, {"structure": "stone", "condition": 2}
     damaged = {"structure": "stone", "condition": 1}
-    assert not WL.gaps_pass(wattle, "fox") and WL.gaps_pass(wattle, "stoat") and WL.gaps_pass(wattle, "rats")
-    assert not WL.gaps_pass(stone, "stoat") and WL.gaps_pass(stone, "rats")
-    assert WL.gaps_pass(damaged, "stoat") and not WL.gaps_pass(damaged, "fox")
+    assert not WGR.gaps_pass(wattle, "fox") and WGR.gaps_pass(wattle, "stoat") and WGR.gaps_pass(wattle, "rats")
+    assert not WGR.gaps_pass(stone, "stoat") and WGR.gaps_pass(stone, "rats")
+    assert WGR.gaps_pass(damaged, "stoat") and not WGR.gaps_pass(damaged, "fox")
     import random
     w, _ = _summer_world(generated)
     pid = _fields(w)[0]
     w.s["parcels"][pid]["fence"] = {"kind": "wood", "level": 2, "built": True, "units": 99.0, "gate": "shut", "mend": 0.0, "pending": {}}
-    assert not WL._fenced(w, pid, WK.NEAR_PEOPLE["stoat"], random.Random(1), "stoat")    # a small kind passes any fence
+    assert not WGR._fenced(w, pid, WK.NEAR_PEOPLE["stoat"], random.Random(1), "stoat")    # a small kind passes any fence
 
 
 def test_stores_keep_out_what_their_fittings_stop():
@@ -125,8 +126,8 @@ def test_stores_keep_out_what_their_fittings_stop():
     from cybertron2.engine import stores as SR
     gran = {"fittings": {"granary": 1}}
     dog = {"fittings": {"dog": 1}}
-    assert WL._stops(gran, "rats") == 1.0 and SR.exposure("granary", "rats") < SR.exposure("floor", "rats")
-    assert WL._stops(dog, "rats") < 1.0 and WL._stops(dog, "wild boar") < 1.0
+    assert WVE._stops(gran, "rats") == 1.0 and SR.exposure("granary", "rats") < SR.exposure("floor", "rats")
+    assert WVE._stops(dog, "rats") < 1.0 and WVE._stops(dog, "wild boar") < 1.0
 
 
 def test_the_stoat_takes_hens_through_a_shut_wattle_door_and_not_a_mended_stone_one(generated):  # noqa: F811
@@ -156,7 +157,7 @@ def test_a_cat_or_an_owl_keeps_the_mice_off_a_store_and_a_dog_keeps_cats_away():
     b = {"stock": "s:1", "_id": "b1", "fittings": {}}
     class W:
         s = {"containers": {"s:1": {"goods": {"cat": 1}}}, "wild": {"nests": {"b1": 3}}}
-    assert WL._stops(b, "voles and mice", W()) < 0.5 and WL._stops(b, "wild boar", W()) == 1.0
+    assert WVE._stops(b, "voles and mice", W()) < 0.5 and WVE._stops(b, "wild boar", W()) == 1.0
     assert WK.STORE_STOPS["cat"]["in_store"] and WK.CAT["settle_p"] > 0
 
 

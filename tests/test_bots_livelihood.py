@@ -12,6 +12,8 @@ from cybertron2.engine import book as BK, bots_livelihood as BLV, night as N, pr
 from cybertron2.engine.features.wild import bot as WB, layer as WL
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
+from cybertron2.engine.features.wild import riverside as WRS
+from cybertron2.engine.features.wild import mills as WMI
 
 DIR = os.path.join(os.path.dirname(__file__), "..", "cybertron2", "specs", "nutrition")
 AUTUMN = 4                                  # the arms start on summer's 4th day: day 4 is autumn's first, the eels' window
@@ -102,7 +104,7 @@ def test_traps_are_set_on_the_rivers_water_in_a_run_window_and_not_before(arms):
     assert "eel" in WB.run_season(BLV.Day(w, fisher(w), BLV.setting(w)))
     acts = _sets(plan(w, fisher(w)))                                                    # laid from the hands, up to six a
     assert 0 < sum(int(a["qty"]) for a in acts) <= 6                                    # setting (u2 §3; fault 12)
-    river = {w.s["parcels"][p]["name"] for p in w.s["parcels"] if WL._river_parcel(w, p)}
+    river = {w.s["parcels"][p]["name"] for p in w.s["parcels"] if WRS._river_parcel(w, p)}
     assert {a["at"] for a in acts} <= river
     res = play(w, household(w, "Brook"))
     assert sum(r.startswith("You set") and "wicker traps" in r for r in res[fisher(w)]) == len(acts)
@@ -264,7 +266,7 @@ def test_a_run_is_seen_at_the_water_only_at_three_heads_or_more(arms):
 def test_a_worn_weir_is_mended_by_its_household_split_among_them_and_not_on_a_spate_night(arms, monkeypatch):
     w = at_day(arms["high"], AUTUMN)
     b = w.s["buildings"]["marsh_weir"]
-    b["sections"] = [dict(sc, level=3) for sc in WL.sections(b)]                          # six levels short
+    b["sections"] = [dict(sc, level=3) for sc in WMI.sections(b)]                          # six levels short
     monkeypatch.setattr(WB, "river_tonight", lambda day: "normal")
     marsh = household(w, "Marsh")
     mends = {m: sum(a.get("what") == "repair" for a in plan(w, m)) for m in marsh}
@@ -273,7 +275,7 @@ def test_a_worn_weir_is_mended_by_its_household_split_among_them_and_not_on_a_sp
     assert mends[w.head("Marsh")] <= min(mends[m] for m in marsh if m != w.head("Marsh") and w.s["people"][m]["stage"] == "adult")
     assert not any(a.get("what") == "repair" for a in plan(w, fisher(w, "Brook")))        # another household's weir
     play(w, marsh)
-    assert sum(int(sc["level"]) for sc in WL.sections(w.s["buildings"]["marsh_weir"])) == 9 + sum(mends.values())
+    assert sum(int(sc["level"]) for sc in WMI.sections(w.s["buildings"]["marsh_weir"])) == 9 + sum(mends.values())
     monkeypatch.setattr(WB, "river_tonight", lambda day: "spate")
     assert not any(a.get("what") == "repair" for m in marsh for a in plan(w, m))
 
@@ -281,7 +283,7 @@ def test_a_worn_weir_is_mended_by_its_household_split_among_them_and_not_on_a_sp
 def test_the_weirs_traps_are_lifted_once_by_its_household(arms):
     from cybertron2.engine import things as TH
     w = at_day(arms["high"], AUTUMN)
-    cid = WL._weir_trap_make(w, "marsh_weir", w.s["buildings"]["marsh_weir"])       # made the first night the weir stands
+    cid = WMI._weir_trap_make(w, "marsh_weir", w.s["buildings"]["marsh_weir"])       # made the first night the weir stands
     put_fish(w, cid, 2.0)
     marsh = household(w, "Marsh")
     for m in marsh:

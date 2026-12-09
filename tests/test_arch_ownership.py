@@ -149,7 +149,38 @@ READS = {  # per record kind: places that reach it from outside its owner
 # farming's interface (9 Dec, DA-24 item 3): past its interface 23 -> 0, names 46 -> 45 (CROP_OF from data); the largest import
 # cycle 39 -> 40 (api.py, one more module in the cycle the core and farm.py already formed, no new dependency); imports inside
 # functions 391 -> 386 (world's and knowledge's farming imports hoisted, the interface being a leaf; one added in api.py).
-OTHER = {"largest import cycle": 40, "imports inside functions": 386, "wild imports out of its folder": 140, "modules wild imports": 34, "wild slot kinds": 19,
+# wild imports out of its folder 141 -> 143, herding reached from features 2 -> 3 (9 Dec, DA-24): wild/layer.py split, move only;
+# the moved code's imports are counted per module, so herd_sickness.py and carrion.py import herding's api and the core's owners
+# that layer.py already imported. No new dependency.
+# wild imports out of its folder 143 -> 146, farming reached from features 2 -> 3 and past its interface 22 -> 23 (9 Dec, DA-24):
+# wild/layer.py's groups and hunting moved to groups.py and hunting.py, move only; groups.py imports farming's farm and the core's
+# owners that layer.py already imported, counted per module. No new dependency.
+# wild imports out of its folder 146 -> 148, imports inside functions 388 -> 384 (9 Dec, DA-24): wild/layer.py's river night and
+# set gear moved to riverside.py and setgear.py, move only; their imports of the core's gear and sets owners are counted per module
+# (layer.py already imported them), and inner imports of layer left unused by the move are gone. No new dependency.
+# imports inside functions 384 -> 383 (9 Dec, DA-24): the weirs and mills moved to wild/mills.py, and water.py's inner import of
+# layer, unused after it, is gone.
+# wild imports out of its folder 148 -> 149, farming reached from features 3 -> 4 and past its interface 23 -> 24 (9 Dec, DA-24):
+# the vermin at the crops and stores moved to wild/vermin.py, move only; it reads the crops standing through farming's farm (farming
+# has no interface yet) and the core's stores, as layer.py already did, counted per module. No new dependency.
+# wild imports out of its folder 149 -> 101, imports inside functions 383 -> 319 (9 Dec, DA-24): each wild module imports a core
+# module once, at its top (the data tables, things, signs, a building's buildings), not again inside each function that reads it
+# (149 -> 102); the vermin's dry stores are read from the stores module it already imports, and unused imports are gone (102 -> 101).
+# methods.py and rows.py keep their inner imports of data: data loads them while it is made.
+# imports inside functions 319 -> 317 (9 Dec, DA-24): the conditions moved to wild/conditions.py, and water.py's two inner imports
+# of layer, unused after it, are gone.
+# wild imports out of its folder 101 -> 103 (9 Dec, DA-24): the wild plants and foraging moved to wild/foraging.py, move only; it
+# imports the core's parcels owner and data tables, which layer.py still needs too, counted per module. No new dependency.
+# wild imports out of its folder 103 -> 106, farming reached from features 4 -> 5 and past its interface 24 -> 25 (9 Dec, DA-24): the
+# sites moved to wild/sites.py and the acts at them to wild/site_acts.py, move only; sites.py reads the crops standing through
+# farming's farm (farming has no interface yet) and the core's parcels and waters, as layer.py does, counted per module.
+# wild imports out of its folder 106 -> 107 (9 Dec, DA-24): the crop loads and pest work moved to wild/pests.py, move only; it
+# imports the core's data tables, which layer.py still imports too; its read of farming's farm left layer.py with it.
+# the wild's split merged with farming's interface (9 Dec, DA-24 items 3 and 5): the largest cycle 39 -> 40 (farming's api.py, as on
+# this branch), imports inside functions 317 -> 315, the wild 107 -> 106 and 35 -> 34 (its four farming importers now import the
+# interface: farming reached past it 25 -> 0). Farming reached from features 3 -> 6 and herding 3 -> 4: the split's modules
+# (groups, pests, sites, vermin; herd_sickness) each counted, where layer.py was one; no new dependency.
+OTHER = {"largest import cycle": 40, "imports inside functions": 315, "wild imports out of its folder": 106, "modules wild imports": 34, "wild slot kinds": 19,
          "core reads of the packages": 48,
          "woods imports out of its folder": 7, "modules woods imports": 7, "woods slot kinds": 5}
 
@@ -158,10 +189,10 @@ OTHER = {"largest import cycle": 40, "imports inside functions": 386, "wild impo
 # and modules outside the engine importing it; the names they use; the outside modules importing any module of it but its public
 # interface (every importer, until it has one); reads of its records from outside the folder. Each only falls.
 FEATURES = {
-    "herding": {"core": 10, "features": 3, "outside": 0, "names": 37, "past interface": 0, "reads": 16},
-    "farming": {"core": 14, "features": 3, "outside": 6, "names": 46, "past interface": 0, "reads": 0},   # herding's husbandry and signs (item 2); names 45 -> 46: the seed step out of world (seed_soil, seed_field for normalise_crop), seed_soil goes with the state move
+    "herding": {"core": 10, "features": 4, "outside": 0, "names": 37, "past interface": 0, "reads": 16},
+    "farming": {"core": 14, "features": 6, "outside": 6, "names": 46, "past interface": 0, "reads": 0},   # herding's husbandry and signs (item 2); names 45 -> 46: the seed step out of world (seed_soil, seed_field for normalise_crop), seed_soil goes with the state move
     "building": {"core": 10, "features": 3, "outside": 3, "names": 68, "past interface": 16, "reads": 347},
-    "wild": {"core": 1, "features": 0, "outside": 3, "names": 21, "past interface": 4, "reads": 0},
+    "wild": {"core": 1, "features": 0, "outside": 3, "names": 21, "past interface": 0, "reads": 0},
     "woods": {"core": 0, "features": 0, "outside": 2, "names": 4, "past interface": 2, "reads": 0},
     "life": {"core": 10, "features": 1, "outside": 3, "names": 23, "past interface": 14, "reads": 0},
 }

@@ -18,6 +18,11 @@ from cybertron2.engine.features.wild import runs as RU
 from cybertron2.engine.features.wild import water as WT
 from cybertron2.engine.features.wild.kinds import ROB_SETS
 from cybertron2.engine.features.wild.kinds import RUNS
+from cybertron2.engine.features.wild import riverside as WRS
+from cybertron2.engine.features.wild import setgear as WSG
+from cybertron2.engine.features.wild import mills as WMI
+from cybertron2.engine.data import ITEMS, WATER_WORKS
+from cybertron2.engine import signs as SG
 
 BANDS = ((0.02, "trickle"), (0.08, "running"), (0.20, "thick"))      # u8 §1: a share of the station's year of that run; above, a glut
 ORDER = ("none", "trickle", "running", "thick", "glut")
@@ -79,7 +84,6 @@ def flow_today(w, node) -> str | None:
     """The river's flow class tonight at a village (u8 §1, `river_now`): from the catchment's rain memory and the day's own weather,
     which is drawn before the day starts, as the night reads it (wild._runs_night), so a sign and a wreck cannot disagree."""
     from cybertron2.engine.features.wild import layer as WL
-    from cybertron2.engine.data import WATER_WORKS
     st = (w.s.get("wild") or {}).get("state") or {}
     if not st.get("runs"):
         return None
@@ -139,12 +143,12 @@ def record(w, m, st, day, before, flows, out) -> None:
                     if c.get("node") == node:
                         taken[str(gid)] = {k: int(q) for k, q in got.items()}
         turned = {}
-        for bid, b in WL.weirs(w, node):                                    # what the weir's traps had no room for (u8 §3.4)
-            if WL.gap(b) != "shut":
+        for bid, b in WMI.weirs(w, node):                                    # what the weir's traps had no room for (u8 §3.4)
+            if WMI.gap(b) != "shut":
                 continue
-            share = float(WL.weir_share(b))
-            want = sum(float(n) * share * float(WL._kg_of(k)) for k, n in passed.items())
-            got = sum(float(q) * float(WL._kg_of(k)) for k, q in (taken.get(bid) or {}).items())
+            share = float(WMI.weir_share(b))
+            want = sum(float(n) * share * float(WSG._kg_of(k)) for k, n in passed.items())
+            got = sum(float(q) * float(WSG._kg_of(k)) for k, q in (taken.get(bid) or {}).items())
             if want - got > 1.0:
                 turned[bid] = round(want - got, 1)
         ended = [k for k, r in sorted(RUNS.items()) if RU.ended(m, day + 1, r["seasons"])]
@@ -272,9 +276,8 @@ def _knows(read):
 
 def _places(w, node):
     """The village's water parcel on the river (the largest), and the fen beside it, if any."""
-    from cybertron2.engine.features.wild import layer as WL
     ps = [pid for pid, p in sorted(w.s["parcels"].items()) if p["node"] == node]
-    water = sorted((pid for pid in ps if WL._river_parcel(w, pid)), key=lambda q: (-int(w.s["parcels"][q].get("size", 1)), q))
+    water = sorted((pid for pid in ps if WRS._river_parcel(w, pid)), key=lambda q: (-int(w.s["parcels"][q].get("size", 1)), q))
     fen = next((pid for pid in ps if w.s["parcels"][pid]["cover"] == "fen" and WT.run_reach(w, pid) > 0), None)
     return (water[0] if water else None), fen
 
@@ -297,12 +300,11 @@ def _in_window(m, day, kind="eel") -> bool:
 def _fishers_with_traps(w, node) -> list:
     """Those with set traps of their own (or their household's) in a river parcel (u8 §2.2's spate reading)."""
     from cybertron2.engine import things as TH
-    from cybertron2.engine.features.wild import layer as WL
     out = set()
     for c in w.s["containers"].values():
         sp = c.get("set") or {}
         if c.get("kind") != "set" or c.get("node") != node or sp.get("method") != "trap in water" or sp.get("weir") \
-                or sp.get("state") in ("up", "spent") or not WL._river_parcel(w, c.get("parcel")):
+                or sp.get("state") in ("up", "spent") or not WRS._river_parcel(w, c.get("parcel")):
             continue
         for n in w.living():
             if w.at(n) == node and TH.owns_set(c, n, w):
@@ -352,7 +354,7 @@ def dawn_events(w) -> None:
                 fire.append(("spate_traps", "water", who))
             if rain < RU.RAIN_MEAN:
                 fire.append(("upriver", "water", None))
-            if fl in ("high", "spate", "flood") and any(WL.gap(b) == "shut" for _, b in WL.weirs(w, node)):
+            if fl in ("high", "spate", "flood") and any(WMI.gap(b) == "shut" for _, b in WMI.weirs(w, node)):
                 fire.append(("gap_spate", "water", None))
         if at_least(lb.get("salmon"), "running"):
             fire.append(("splash", "water", None))
@@ -367,7 +369,7 @@ def dawn_events(w) -> None:
             fire.append(("frozen", "water", None))
         if WT.thawing(w, water):
             fire += [("thaw_sight", "water", None), ("thaw_sound", "water", None)]
-            if WL.weirs(w, node):
+            if WMI.weirs(w, node):
                 fire.append(("thaw_weir", "water", None))
         for key, spot, only in fire:
             r = DAWN[key]
@@ -418,7 +420,6 @@ def day_context(w, node, here_day=None):
 
 def day_signs(here, add) -> None:
     """The run itself and the other states of the water (u8 §2.3, §3), at the village's water, by the one rule."""
-    from cybertron2.engine import signs as SG
     w = here._w
     water, fen = _places(w, here.node)
     if water is None:
@@ -462,8 +463,6 @@ def carried(here, add) -> None:
     fish at evening is seen with it at their house's ground (a presentation choice: the engine does not place a person in the evening;
     the house's ground is where a load is carried to; deterministic), by others, never by the carrier (guide rule 7); fresh meat after a
     hunt the same. The household inside sees it."""
-    from cybertron2.engine import signs as SG
-    from cybertron2.engine.data import ITEMS
     w = here._w
     water, _ = _places(w, here.node)
     wname = here.parcels()[water]["name"] if water else "the water"

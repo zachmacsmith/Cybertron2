@@ -5,7 +5,6 @@ from cybertron2.engine import day as DY
 
 from cybertron2.engine import verbs as V, signs as SG
 from cybertron2.engine.features.life import life as LF
-from cybertron2.engine.features.wild import layer as WL
 from cybertron2.engine.data import TECHNIQUES
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
@@ -142,6 +141,8 @@ def test_fish_go_on_the_hearth_rack_as_a_batch_and_dry_to_half():
 # ---------------------------------------------------------------------- the signs pass (17 Nov): 1, 2, 4 to 8, 10 to 13
 from cybertron2.engine import perceive as PC
 from cybertron2.engine.owners import body as BO
+from cybertron2.engine.features.wild import riverside as WRS
+from cybertron2.engine.features.wild import conditions as WCN
 
 
 def texts(w, who="Ralf"):
@@ -250,7 +251,7 @@ def test_fowl_come_back_on_the_thaw_and_fowlers_see_fewer_after_a_great_freeze(m
     from cybertron2.engine.features.wild import layer as WL2
     w = world()
     w.s["day"] = max(1, w.d)
-    monkeypatch.setattr(WL2, "frozen_run", lambda w_, node, day=None, most=6: 0 if day == w.d else 6)
+    monkeypatch.setattr(WCN, "frozen_run", lambda w_, node, day=None, most=6: 0 if day == w.d else 6)
     m, land = WL2.model(w), w.s["wild"]["land"]
     ri = next(i for i, a in enumerate(m.ids) if land["areas"][a]["kind"] == "ring" and land["areas"][a]["node"] == "Meresby")
     w.s["wild"]["state"]["pop"]["wildfowl"][ri] = 40.0                          # fowl in the ring, water in it
@@ -264,12 +265,11 @@ def test_fowl_come_back_on_the_thaw_and_fowlers_see_fewer_after_a_great_freeze(m
 
 
 def test_traps_crammed_full_in_a_run_are_seen_by_their_setter(monkeypatch):
-    from cybertron2.engine.features.wild import layer as WL2
     from cybertron2.engine.features.wild import runs as RU2
     w = World(copy.deepcopy(load_spec("cybertron2/specs/water/river.yaml")))
     w.s["today"] = DY.blank_today()
-    node = next(n for n in w.s["nodes"] if any(WL2._river_parcel(w, p) for p, x in w.s["parcels"].items() if x["node"] == n))
-    pid = next(p for p, x in sorted(w.s["parcels"].items()) if x["node"] == node and WL2._river_parcel(w, p))
+    node = next(n for n in w.s["nodes"] if any(WRS._river_parcel(w, p) for p, x in w.s["parcels"].items() if x["node"] == n))
+    pid = next(p for p, x in sorted(w.s["parcels"].items()) if x["node"] == node and WRS._river_parcel(w, p))
     who = next(n for n in w.living() if w.at(n) == node)
     cid = w.apply("new_thing", node, node=node, parcel=pid, kind="set", by=who, set={"method": "trap in water", "set_day": w.d - 1})
     w.s["containers"][cid]["goods"]["fish"] = 10.0                             # a trap's hold, 10 kg (D2-258; was 3 food)

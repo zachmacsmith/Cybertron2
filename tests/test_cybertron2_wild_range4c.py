@@ -13,6 +13,7 @@ import pytest
 from cybertron2.engine import night as N
 from cybertron2.engine.features.farming import farm as FM
 from cybertron2.engine.features.wild import layer as WL
+from cybertron2.engine.features.wild import groups as WGR
 from cybertron2.engine.world import World
 from cybertron2.landgen import write as W
 from cybertron2.engine.features.wild import ecology as WEC, kinds as WK
@@ -90,7 +91,7 @@ def _s1_herds(w):
 def test_a_pack_next_to_a_village_with_it_in_range_raids_its_unwatched_herd(neighbours, monkeypatch):
     w = build(neighbours)
     m, land, home = _areas(w)
-    R = math.sqrt(WL._range_km2(m, "wolf") / math.pi)
+    R = math.sqrt(WGR._range_km2(m, "wolf") / math.pi)
     near = [a for a in m.ids if land["areas"][a]["kind"] == "wild" and land["areas"][a]["node"] != "s1"
             and math.dist(land["areas"][a]["xy_km"], home["s1"]) < R - 1.0]           # beside the village, nearer another node
     assert near
@@ -113,7 +114,7 @@ def test_a_pack_next_to_a_village_with_it_in_range_raids_its_unwatched_herd(neig
 def test_a_pack_at_a_node_out_of_range_does_not_raid_the_village(generated, monkeypatch):
     w = build(generated)
     m, land, home = _areas(w)
-    R = math.sqrt(WL._range_km2(m, "wolf") / math.pi)
+    R = math.sqrt(WGR._range_km2(m, "wolf") / math.pi)
     rings = [a for a in m.ids if land["areas"][a]["kind"] == "ring" and land["areas"][a]["node"] != "s1"
              and math.dist(land["areas"][a]["xy_km"], home["s1"]) > R + 0.5]
     where = min(rings, key=lambda a: math.dist(land["areas"][a]["xy_km"], home["s1"]))   # the next node, just beyond the range
@@ -198,7 +199,7 @@ def test_a_ranging_group_counts_its_grown_beasts_and_the_years_young_die_first(g
     """§7.1: the season's young are left out of a ranging group's count until the year's turn; deaths fall on them first."""
     w = build(generated)
     m, st = WL.model(w), copy.deepcopy(w.s["wild"]["state"])
-    kind = next(k for k in m.names if WL._range_km2(m, k) > 0 and m.kinds[k]["count"] == "whole"
+    kind = next(k for k in m.names if WGR._range_km2(m, k) > 0 and m.kinds[k]["count"] == "whole"
                 and m.kinds[k].get("litters") != "through" and float(m.kinds[k]["b"]) >= 1.0)
     Y = w.year_days()
     nodes = sorted(set(m.nodes))
@@ -208,21 +209,21 @@ def test_a_ranging_group_counts_its_grown_beasts_and_the_years_young_die_first(g
     WEC.step(m, st, k0, WL.weather(w, nodes, k0), WL.draws(w, k0, "t"))
     born = float((np.asarray(st["yearling"][kind]) * np.asarray(m.km2)).sum())
     assert born > 0.2 * grown0 and heads(st) > grown0 + 0.5 * born
-    assert abs(float(WL._adults(m, st, kind).sum()) - (heads(st) - born)) < 1e-6 * max(1.0, heads(st))
-    assert float(WL._adults(m, st, kind).sum()) <= grown0 + 1e-6                     # the young left out of the group's count
-    at_births = float(WL._adults(m, st, kind).sum())
+    assert abs(float(WGR._adults(m, st, kind).sum()) - (heads(st) - born)) < 1e-6 * max(1.0, heads(st))
+    assert float(WGR._adults(m, st, kind).sum()) <= grown0 + 1e-6                     # the young left out of the group's count
+    at_births = float(WGR._adults(m, st, kind).sum())
     for d in range(1, 6):                                                           # the cull falls on the young first
         WEC.step(m, st, k0 + d, WL.weather(w, nodes, k0 + d), WL.draws(w, k0 + d, "t"))
     young = float((np.asarray(st["yearling"][kind]) * np.asarray(m.km2)).sum())
-    grown = float(WL._adults(m, st, kind).sum())
+    grown = float(WGR._adults(m, st, kind).sum())
     assert young < born and grown >= 0.9 * at_births                                 # the grown hold while the young die
     i = int(np.argmax(m.km2))
     st["pop"][kind][i] = float(st["pop"][kind][i]) + 5.0 / float(m.km2[i])          # beasts that come in are grown
-    assert abs(float(WL._adults(m, st, kind).sum()) - grown - 5.0) < 1e-6
+    assert abs(float(WGR._adults(m, st, kind).sum()) - grown - 5.0) < 1e-6
     k1 = k0 + Y                                                                     # the next births: last year's young are grown
     before = heads(st)
     WEC.step(m, st, k1, WL.weather(w, nodes, k1), WL.draws(w, k1, "t"))
-    assert float(WL._adults(m, st, kind).sum()) <= before + 1e-6 and float(WL._adults(m, st, kind).sum()) > 0.8 * before
+    assert float(WGR._adults(m, st, kind).sum()) <= before + 1e-6 and float(WGR._adults(m, st, kind).sum()) > 0.8 * before
 
 
 def test_a_ranging_kinds_young_stay_at_home_and_disperse_grown_at_the_years_turn(generated):
@@ -230,7 +231,7 @@ def test_a_ranging_kinds_young_stay_at_home_and_disperse_grown_at_the_years_turn
     are grown and the dispersing share of them sets out (the kind's `young` drift), as yearlings do, not as pups of the season."""
     w = build(generated)
     m, st = WL.model(w), copy.deepcopy(w.s["wild"]["state"])
-    kind = next(k for k in m.names if WL._range_km2(m, k) > 0 and m.kinds[k]["count"] == "whole"
+    kind = next(k for k in m.names if WGR._range_km2(m, k) > 0 and m.kinds[k]["count"] == "whole"
                 and m.kinds[k].get("litters") != "through" and m.kinds[k].get("fidelity"))
     Y, nodes, km2 = w.year_days(), sorted(set(m.nodes)), np.asarray(m.km2, float)
     k0 = Y * 3
@@ -256,7 +257,7 @@ def test_a_node_with_nothing_to_come_for_is_no_village(neighbours, monkeypatch):
     with a crop, a store with goods, the dead); a node stripped of all of them is left out."""
     w = build(neighbours)
     m, land, home = _areas(w)
-    R = math.sqrt(WL._range_km2(m, "wolf") / math.pi)
+    R = math.sqrt(WGR._range_km2(m, "wolf") / math.pi)
     near = [a for a in m.ids if land["areas"][a]["kind"] == "wild" and land["areas"][a]["node"] != "s1"
             and math.dist(land["areas"][a]["xy_km"], home["s1"]) < R - 1.0]
     where = min(near, key=lambda a: math.dist(land["areas"][a]["xy_km"], home["s1"]))
@@ -274,8 +275,8 @@ def test_a_node_with_nothing_to_come_for_is_no_village(neighbours, monkeypatch):
     from cybertron2.engine import things as TH
     for cid in TH.open_dead(w, other):
         w.s["containers"][cid]["burnt"] = w.d
-    assert not WL._raidable(w, other) and WL._raidable(w, "s1")
-    assert w.s["nodes"][other].get("name", other) not in WL.within_range(w)
+    assert not WGR._raidable(w, other) and WGR._raidable(w, "s1")
+    assert w.s["nodes"][other].get("name", other) not in WGR.within_range(w)
     _held_pack(monkeypatch, w, "wolf", where, 6.0)
     raids, traced = _nights(w, 6)
     packs = [g for g in w.s["wild"]["groups"].values() if g["kind"] == "wolf"]

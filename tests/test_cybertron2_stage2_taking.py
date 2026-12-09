@@ -19,6 +19,8 @@ from cybertron2.engine.features.wild import runs as RU, water as WT
 from cybertron2.engine.owners import people as PE
 from cybertron2.engine.features.herding import api as HG
 from tests.test_cybertron2_water5_river import adults, do, fresh, morning, pulse, river, water   # noqa: F401
+from cybertron2.engine.features.wild import riverside as WRS
+from cybertron2.engine.features.wild import conditions as WCN
 
 
 def _knows(w, who, tech, level="known"):
@@ -324,9 +326,8 @@ def test_shallows_signs_read_the_parcels_own_stock(river):
 @pytest.mark.parametrize("run,river_ice,big_ice", [(0, "open", "open"), (1, "edges", "open"), (2, "edges", "edges"),
                                                    (4, "over", "edges"), (5, "over", "over")])
 def test_ice_by_water_type(river, monkeypatch, run, river_ice, big_ice):
-    from cybertron2.engine.features.wild import layer as WL
     w = fresh(river)
-    monkeypatch.setattr(WL, "frozen_run", lambda w_, node, day=None, most=6: run)
+    monkeypatch.setattr(WCN, "frozen_run", lambda w_, node, day=None, most=6: run)
     pid = water(w, "Saltwell")
     monkeypatch.setattr(WT, "_big_stretch", lambda w_, node: False)
     assert WT.ice(w, pid) == river_ice
@@ -367,10 +368,9 @@ def test_eels_are_held_at_an_iced_stretch_and_salmon_pass_under_edge_ice(river):
 # ---------------------------------------------------------------------- the fen (u1 §6)
 def test_a_fen_beside_the_river_meets_half_the_run_and_one_away_none(river):
     w = fresh(river)
-    from cybertron2.engine.features.wild import layer as WL
     fens = [p for p, x in w.s["parcels"].items() if x["cover"] == "fen" and x["node"] == "Saltwell"]
     reach = {p: WT.run_reach(w, p) for p in fens}
-    beside = [p for p in fens if any(WL._river_parcel(w, q) for q in w.s["parcels"][p]["adj"])]
+    beside = [p for p in fens if any(WRS._river_parcel(w, q) for q in w.s["parcels"][p]["adj"])]
     for p in fens:
         assert reach[p] == (0.5 if p in beside else 0.0)
     assert WT.run_reach(w, water(w, "Saltwell")) == 1.0

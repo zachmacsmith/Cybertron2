@@ -16,6 +16,7 @@ from cybertron2.engine.features.wild import gear as GR, runs as RU
 
 from tests.test_cybertron2_water5_river import (adults, do, fresh, no_new_runs, no_robbers, pulse, put_weir, refused, river,  # noqa: F401
                                                 water)
+from cybertron2.engine.features.wild import mills as WMI
 
 WW = WATER_WORKS["weir"]
 RUNS_HIGH = os.path.join(os.path.dirname(__file__), "..", "cybertron2", "specs", "nutrition", "runs_high.yaml")
@@ -41,11 +42,11 @@ def test_an_old_list_of_sections_means_what_it_did():
     assert GR.share(old) == pytest.approx(0.51) and GR.hold(old) == pytest.approx(310.0)
     assert [GR.wear_of(sc) for sc in old] == [1.0, 0.5, 0.5, 0.5]
     b = {"monument": "weir", "level": 4, "condition": 2, "sections": ["wattle", "timber", "timber"]}
-    secs = WL.sections(b)
+    secs = WMI.sections(b)
     assert secs == [{"m": "wattle", "foot": False, "level": 4}, {"m": "timber", "foot": False, "level": 4},
                     {"m": "timber", "foot": False, "level": 4}]
-    assert WL.weir_share(b) == pytest.approx(0.8 * 0.44) and WL.weir_hold(b) == pytest.approx(0.8 * 240.0)
-    assert WL.sections({"monument": "weir", "level": 3, "condition": 1}) == [{"m": "wattle", "foot": False, "level": 3}]
+    assert WMI.weir_share(b) == pytest.approx(0.8 * 0.44) and WMI.weir_hold(b) == pytest.approx(0.8 * 240.0)
+    assert WMI.sections({"monument": "weir", "level": 3, "condition": 1}) == [{"m": "wattle", "foot": False, "level": 3}]
 
 
 def test_a_sections_cost_is_its_materials_and_the_firsts_adds_the_weirs_stakes():
@@ -84,24 +85,24 @@ def test_a_weir_built_in_timber_and_a_wattle_section_upgraded_for_the_difference
     hands["timber"] = 200
     hands["withies"] = 20
     pid = water(w, node)
-    x = GR.water_x(WL.water_kind(w, WL.model(w), pid))                                 # Saltwell's water (D2-302: x 2.5 on a large river)
+    x = GR.water_x(WMI.water_kind(w, WL.model(w), pid))                                 # Saltwell's water (D2-302: x 2.5 on a large river)
     r = do(w, a, {"do": "build", "what": "weir", "at": w.s["parcels"][pid]["name"], "with": c, "structure": "timber"})
     assert not r.startswith("Refused"), r
     assert hands["timber"] == pytest.approx(200 - 40 * x)                              # the first section in timber (D2-302)
-    bid = next(x_ for x_, b in w.s["buildings"].items() if WL.is_weir(b) and b["parcel"] == pid)
+    bid = next(x_ for x_, b in w.s["buildings"].items() if WMI.is_weir(b) and b["parcel"] == pid)
     b = w.s["buildings"][bid]
     assert b["unfinished"]["units_left"] < 20 * x                                     # its units, less the first action's work
     b["unfinished"] = None
-    assert WL.sections(b)[0]["m"] == "timber" and WL.weir_share(b) == pytest.approx(0.30)
+    assert WMI.sections(b)[0]["m"] == "timber" and WMI.weir_share(b) == pytest.approx(0.30)
     t0 = hands["timber"]
     r = _work_until_done(w, (a, c), {"do": "build", "what": "wattle section", "at": b["name"]})
     assert hands["timber"] == pytest.approx(t0 - 8 * x)                                # an added wattle section: 8 timber, 5 withies
-    assert [sc["m"] for sc in WL.sections(w.s["buildings"][bid])] == ["timber", "wattle"]
+    assert [sc["m"] for sc in WMI.sections(w.s["buildings"][bid])] == ["timber", "wattle"]
     w.s["buildings"][bid]["sections"][1]["level"] = 3
     t0 = hands["timber"]
     r = _work_until_done(w, (a, c), {"do": "build", "what": "section upgrade", "at": b["name"]})
     assert hands["timber"] == pytest.approx(t0 - 7 * x)                                # the difference: 15 - 8
-    secs = WL.sections(w.s["buildings"][bid])
+    secs = WMI.sections(w.s["buildings"][bid])
     assert [sc["m"] for sc in secs] == ["timber", "timber"] and secs[1]["level"] == 3   # rebuilt in timber, its wear kept
     refused(w, a, {"do": "build", "what": "section upgrade", "at": b["name"]}, "timber already")
     w.s["buildings"][bid]["sections"] += [{"m": "timber", "foot": False, "level": 5}] * 2
@@ -114,9 +115,9 @@ def test_the_upgrade_verb_rebuilds_a_weirs_wattle_section_in_timber(river):
     b = w.s["buildings"][bid]
     a, c = b["crew"]
     w.s["containers"][Here(w, a).hands]["goods"]["timber"] = 60
-    up = GR.upgrade_cost("wattle", "timber", water=WL.water_kind(w, WL.model(w), b["parcel"]))   # the difference (D2-302)
+    up = GR.upgrade_cost("wattle", "timber", water=WMI.water_kind(w, WL.model(w), b["parcel"]))   # the difference (D2-302)
     _work_until_done(w, (a, c), {"do": "build", "what": "upgrade", "at": b["name"], "to": "timber"})
-    assert WL.sections(w.s["buildings"][bid])[0]["m"] == "timber"
+    assert WMI.sections(w.s["buildings"][bid])[0]["m"] == "timber"
     assert w.s["containers"][Here(w, a).hands]["goods"]["timber"] == pytest.approx(60 - up["materials"]["timber"])
 
 
@@ -207,8 +208,8 @@ def test_a_full_weirs_yearly_upkeep_on_the_runs_world_is_in_d2_210s_band(runs_wo
     nodes = sorted(set(m.nodes))
     Y, yrs = w.year_days(), 6
     wx = [WL.weather(w, nodes, d) for d in range(0, yrs * Y + 1)]
-    pid = WL.weirs(w, "Eelmouth")[0][1]["parcel"]
-    kind = WL.water_kind(w, m, pid)
+    pid = WMI.weirs(w, "Eelmouth")[0][1]["parcel"]
+    kind = WMI.water_kind(w, m, pid)
     assert kind == "large"
 
     def year(mat, shut_high):

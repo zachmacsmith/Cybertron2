@@ -6,6 +6,7 @@ from __future__ import annotations
 
 from cybertron2.engine.signs import event_context, spot_rows
 from cybertron2.engine.features.wild import layer as WL
+from cybertron2.engine.features.wild import groups as WGR
 from cybertron2.engine.features.wild import methods as MT
 from cybertron2.engine.features.wild import river as RV
 from cybertron2.engine.features.wild import runs as RU
@@ -35,6 +36,13 @@ from cybertron2.engine.features.wild.kinds import SITE_SIGNS
 from cybertron2.engine.features.wild.kinds import WATCH_SIGNS
 from cybertron2.engine.features.wild.kinds import WEATHER_LEADS
 from cybertron2.engine.features.wild.kinds import WHEN
+from cybertron2.engine.features.wild import riverside as WRS
+from cybertron2.engine.features.wild import setgear as WSG
+from cybertron2.engine.features.wild import mills as WMI
+from cybertron2.engine.features.wild import vermin as WVE
+from cybertron2.engine.data import CROPS, NOTICING, RESOURCES, TECHNIQUES, WATER_WORKS
+from cybertron2.engine import things as TH
+from cybertron2.engine.features.wild import conditions as WCN
 
 
 def presence(here, add) -> None:
@@ -44,7 +52,6 @@ def presence(here, add) -> None:
     wild = w.s.get("wild") or {}
     if not wild.get("state"):
         return
-    from cybertron2.engine.data import RESOURCES
     import numpy as np
     m = WL.model(w)
     land = wild["land"]
@@ -108,7 +115,6 @@ def _emit(here, rows, x, sub, pid, add, name, fmt, age, who=None, tags=("animals
 
 def _kinds_word(kind) -> str:
     """A wild kind as many: 'wolves', 'foxes', 'wild boar', 'brown bears' (signs pass, 17 Nov)."""
-    from cybertron2.engine import things as TH
     same = {"wild boar", "red deer", "roe deer", "fallow deer", "deer", "sheep"}
     if kind in same:
         return kind
@@ -158,7 +164,7 @@ def eaten(here, add) -> None:
         scale = min(1.5, share / 0.01)
         rows = [dict(r, own=r["own"] * scale) for r in EATEN_SIGNS[food]]
         if food == "crops":
-            for pid in WL._fields(here._w, here.node)[:2]:
+            for pid in WGR._fields(here._w, here.node)[:2]:
                 p = here.parcels()[pid]
                 x = event_context(here, p["name"], rec["day"])
                 _emit(here, rows, x, [f"parcel:{pid}"], pid, add, "wildeat", dict(place=p["name"]), age)
@@ -170,8 +176,8 @@ def eaten(here, add) -> None:
                     rows_b = [dict(r, own=r["own"] * scale) for r in EATEN_SIGNS[vm["where"]]]
                     _emit(here, rows_b, x, [f"building:{bid}"], b["parcel"], add, "wildeat",
                                dict(place=b["name"], what=vm.get("what") or "food"), age)
-                elif b.get("stock") and WL._store_food(here._w, here.node) > 0 and any(
-                        it in WL.DRY_STORES and q > 0 for it, q in (here._w.s["containers"].get(b["stock"], {}).get("goods") or {}).items()):
+                elif b.get("stock") and WVE._store_food(here._w, here.node) > 0 and any(
+                        it in WVE.DRY_STORES and q > 0 for it, q in (here._w.s["containers"].get(b["stock"], {}).get("goods") or {}).items()):
                     x = event_context(here, b["name"], rec["day"])
                     _emit(here, rows, x, [f"building:{bid}"], b["parcel"], add, "wildeat", dict(place=b["name"]), age)
 
@@ -261,7 +267,6 @@ def loads(here, add) -> None:
             rows = list(mk["rows"])
             if mk.get("times"):                                             # the saying it times, from the families' lore (brief 2 K1)
                 from cybertron2.engine import lore as LO
-                from cybertron2.engine.data import CROPS
                 cal = here.calendar()
                 half = ("early" if int(cal["day"]) <= max(1, w.season_len // 2) else "late", cal["season"])
                 best, good = LO.sowing_times(w.season_len).get(mk["times"], ([], []))
@@ -301,19 +306,19 @@ def when(here, add) -> None:
                 continue
             at, xa = spot, x
             if row.get("at") == "water":                                  # seen at the village's water (brief 5 §4), or not at all
-                at = next((pid for pid, p in sorted(here.parcels().items()) if WL.at_water(w, pid) == "water"),
-                          next((pid for pid, p in sorted(here.parcels().items()) if WL.at_water(w, pid)), None))
+                at = next((pid for pid, p in sorted(here.parcels().items()) if WCN.at_water(w, pid) == "water"),
+                          next((pid for pid, p in sorted(here.parcels().items()) if WCN.at_water(w, pid)), None))
                 if at is None:
                     continue
                 xa = event_context(here, here.parcels()[at]["name"], here.day)
-            if WL.cond(w, here.node, row.get("if"), kind, m, st, ri) and (here.day == 0 or not WL.cond(w, here.node, row.get("if"), kind,
+            if WCN.cond(w, here.node, row.get("if"), kind, m, st, ri) and (here.day == 0 or not WCN.cond(w, here.node, row.get("if"), kind,
                                                                                                       m, st, ri, day=here.day - 1)):   # news on the first day too
                 _emit(here, row["rows"], xa, [f"parcel:{at}"], at, add, f"wildwhen{kind[:4]}{j}", dict(place=here.parcels()[at]["name"]),
                            0, tags=("animals",), key="hunt")
     for j, lead in enumerate(WEATHER_LEADS):
         if lead.get("kind") and not about(lead["kind"]):
             continue
-        if WL.cond(w, here.node, lead["if"], None, m, st, ri):
+        if WCN.cond(w, here.node, lead["if"], None, m, st, ri):
             _emit(here, lead["rows"], x, [f"parcel:{spot}"], spot, add, f"wildlead{j}", dict(place=here.parcels()[spot]["name"]), 0,
                        tags=("weather", "animals"), key=lead.get("read", "hunt"))
 
@@ -386,14 +391,14 @@ def thaw(here, add) -> None:
     land = wild.get("land") or {}
     if "wildfowl" not in (st.get("pop") or {}) or here.node not in (land.get("home") or {}) or not here.day:
         return
-    if WL.frozen_run(w, here.node, here.day) > 0:
+    if WCN.frozen_run(w, here.node, here.day) > 0:
         return
-    before = WL.frozen_run(w, here.node, here.day - 1, most=8)
+    before = WCN.frozen_run(w, here.node, here.day - 1, most=8)
     m = WL.model(w)
     ri = next((i for i, a in enumerate(m.ids) if land["areas"][a]["kind"] == "ring" and land["areas"][a]["node"] == here.node), None)
     if ri is None or float(st["pop"]["wildfowl"][ri]) <= 0:
         return
-    parts = {k: v for k, v in WL._water_parts(m, ri).items() if v > 1e-9}
+    parts = {k: v for k, v in WCN._water_parts(m, ri).items() if v > 1e-9}
     if not parts or before <= min(int(OPEN_WATER["hold"][k]) for k in parts):
         return                                                                 # none of its water froze over: nothing came back
     water = [pid for pid, p in sorted(here.parcels().items()) if p["cover"] == "water"]
@@ -416,7 +421,6 @@ def river(here, add) -> None:
     """The river's signs (brief 5 §3.5, §3a.5, §4; kinds.RUN_SIGNS): a run at the village's water today (the practised read it as a run
     night); fish held below a shut dam, plain to anyone at its water; a weir's or a mill's gap set, that day and the next; the year's
     run against last year's, for the practised, the day after its window; a robber's traces at the traps in the water."""
-    from cybertron2.engine import things as TH
     w = here._w
     wild = w.s.get("wild") or {}
     st = wild.get("state") or {}
@@ -426,7 +430,7 @@ def river(here, add) -> None:
     g = f"v:{here.node}"
     if g not in RU.net(m).members:
         return
-    water = [pid for pid in sorted(here.parcels()) if WL._river_parcel(w, pid)]
+    water = [pid for pid in sorted(here.parcels()) if WRS._river_parcel(w, pid)]
     if not water:
         return
     spot = water[0]
@@ -444,8 +448,8 @@ def river(here, add) -> None:
             continue
         at = spot
         if key == "held":
-            mill = next((b for _, b in WL.mills(w, here.node) if WL.gap(b) == "shut"), None)
-            at = WL.mill_water(w, mill) if mill else spot
+            mill = next((b for _, b in WMI.mills(w, here.node) if WMI.gap(b) == "shut"), None)
+            at = WMI.mill_water(w, mill) if mill else spot
         _emit(here, RUN_SIGNS[key], x, [f"parcel:{at}"], at, add, f"wildrun{k[:4]}{key}",
                    dict(fmt0, place=here.parcels()[at]["name"], kind=TH._plural(k)), 0, tags=("animals", "food"), key="trap in water")
     for k, r in sorted(RUNS.items()):                                          # the year's run, the day after its window
@@ -463,10 +467,10 @@ def river(here, add) -> None:
                    tags=("animals", "food"), key="trap in water")
     for bid, b in sorted(here.buildings().items()):                           # a gap set, today and the day after
         gs = b.get("gap_set") or {}
-        if not gs or not WL.has_gap(w, b) or here.day - int(gs.get("day", -9)) not in (0, 1):
+        if not gs or not WMI.has_gap(w, b) or here.day - int(gs.get("day", -9)) not in (0, 1):
             continue
-        at = b["parcel"] if WL.is_weir(b) else (WL.mill_water(w, b) or b["parcel"])
-        rows = RUN_SIGNS["gap"]["weir" if WL.is_weir(b) else "mill"][WL.gap(b)]
+        at = b["parcel"] if WMI.is_weir(b) else (WMI.mill_water(w, b) or b["parcel"])
+        rows = RUN_SIGNS["gap"]["weir" if WMI.is_weir(b) else "mill"][WMI.gap(b)]
         _emit(here, rows, x, [f"building:{bid}", f"parcel:{at}"], at, add, f"wildgap{bid}", dict(fmt0, work=b["name"]),
                    here.day - int(gs["day"]), tags=("food",), key="trap in water")
     for cid, c in sorted(w.s["containers"].items()):                         # a robber at the traps in the water
@@ -478,7 +482,6 @@ def river(here, add) -> None:
         if 0 <= age <= 1 and rows:
             _emit(here, rows, x, [f"parcel:{c['parcel']}"], c["parcel"], add, f"wildrob{cid}",
                        dict(fmt0, place=here.parcels()[c["parcel"]]["name"]), age, tags=("animals", "food"), key="trap in water")
-    from cybertron2.engine.data import WATER_WORKS
     run_now = any(n >= 3.0 for n in now.values())
     for cid, c in sorted(w.s["containers"].items()):                         # traps full in a run; smashed in a spate (signs pass)
         sp = c.get("set") or {}
@@ -488,11 +491,11 @@ def river(here, add) -> None:
         sub = [f"parcel:{c['parcel']}"]
         if sp.get("weir"):
             b = w.s["buildings"].get(sp["weir"]) or {}
-            hold, keepers = WL.weir_hold(b) if b else 0.0, list(b.get("crew") or [])
+            hold, keepers = WMI.weir_hold(b) if b else 0.0, list(b.get("crew") or [])
         else:
             hold, keepers = float(WATER_WORKS["trap"]["hold"]), [c.get("by")]
-        held = WL.held_kg(c)                                                   # holds in kg (D2-258): full when the
-        least = min([WL._kg_of(k) for (k, _), n in now.items() if n >= 1.0] or [0.25])   # smallest head running would not fit
+        held = WSG.held_kg(c)                                                   # holds in kg (D2-258): full when the
+        least = min([WSG._kg_of(k) for (k, _), n in now.items() if n >= 1.0] or [0.25])   # smallest head running would not fit
         if run_now and sp.get("sprung") is None and hold > 0 and held > hold - max(0.25, least):
             row = dict(when=lambda x: True, own=1.0, sense="sight", tags=["fishing", "food"],
                        text=lambda x, t=f"the traps at {pname} crammed full: whatever comes down now goes past": t)
@@ -520,9 +523,9 @@ def rare(here, add) -> None:
     if spot is None:
         return
     x = event_context(here, here.parcels()[spot]["name"], here.day)
-    on = WL.REGIMES_ON(w, here.node)
+    on = WCN.REGIMES_ON(w, here.node)
     for name, rg in sorted(on.items()):
-        if here.day == 0 or not WL.cond(w, here.node, rg.get("if"), day=here.day - 1):
+        if here.day == 0 or not WCN.cond(w, here.node, rg.get("if"), day=here.day - 1):
             _emit(here, rg["rows"], x, [f"parcel:{spot}"], spot, add, f"wildrare{name[:4]}", {"place": here.parcels()[spot]["name"]}, 0,
                        tags=("animals", "danger"), key="hunt")
     if here.day == 0:
@@ -589,7 +592,6 @@ def practised(mind) -> set:
     """The readings the wild gives one (`signs.practised`): one who fishes, by any water craft from a rough idea up (D2-325; a basic one
     only practised; the expert's reading at the expert's skill, u8 §0); a kind one knows well, its expert readings (D2-204 §5)."""
     from cybertron2.engine import knowledge as KN
-    from cybertron2.engine.data import NOTICING, TECHNIQUES
     out = set()
     for t in RV.WATER_CRAFTS:
         r = mind.know.get(t)
@@ -613,7 +615,7 @@ def flow_is(here, v) -> bool:
 
 def spate(w, pid) -> bool:
     """The river in spate or flood tonight on a parcel on it."""
-    return WL.flow_tonight(w, w.s["parcels"][pid]["node"]) in ("spate", "flood") and bool(WL._river_parcel(w, pid))
+    return WRS.flow_tonight(w, w.s["parcels"][pid]["node"]) in ("spate", "flood") and bool(WRS._river_parcel(w, pid))
 
 
 def rats(w, node) -> float:

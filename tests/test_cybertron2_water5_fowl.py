@@ -14,6 +14,8 @@ from cybertron2.engine.data import TECHNIQUES
 from cybertron2.engine.world import World
 from cybertron2.engine.features.wild.kinds import OPEN_WATER, PUSHED, SITES
 from tests.test_cybertron2_wild import _do, build, generated  # noqa: F401
+from cybertron2.engine.features.wild import conditions as WCN
+from cybertron2.engine.features.wild import sites as WSI
 
 NODE = "Meresby"
 WINTER = 14                                                     # the lake world starts on summer's 4th day of 8: day 14 is winter
@@ -39,7 +41,7 @@ def _places(w):
     P = w.s["parcels"]
     ours = sorted(pid for pid, p in P.items() if p["node"] == NODE)
     water = next(pid for pid in ours if P[pid]["cover"] == "water" and "fish" in P[pid]["res"])   # the mere's water parcel
-    wood = next(pid for pid in ours if P[pid]["cover"] == "forest" and WL.at_water(w, pid) is None)
+    wood = next(pid for pid in ours if P[pid]["cover"] == "forest" and WCN.at_water(w, pid) is None)
     return {"water": water, "wood": wood, "name": P[water]["name"]}
 
 
@@ -61,18 +63,18 @@ def _lodge(w, pl):
 
 def _no_frost(monkeypatch):
     """The real weather pinned mild: no hard night anywhere (no hard winter, no great freeze)."""
-    monkeypatch.setattr(WL, "_frozen_day", lambda w, node, d: False)
+    monkeypatch.setattr(WCN, "_frozen_day", lambda w, node, d: False)
 
 
 def _frost(monkeypatch, day, n):
     """The last n days up to `day` frozen hard at every node, and no others."""
-    monkeypatch.setattr(WL, "_frozen_day", lambda w, node, d: day - n < d <= day)
+    monkeypatch.setattr(WCN, "_frozen_day", lambda w, node, d: day - n < d <= day)
 
 
 def _areas(w):
     m = WL.model(w)
     land = w.s["wild"]["land"]
-    hi = WL._home_i(w, m, NODE)
+    hi = WCN._home_i(w, m, NODE)
     ri = next(i for i, a in enumerate(m.ids) if land["areas"][a].get("node") == NODE and land["areas"][a]["kind"] == "ring")
     return m, hi, ri
 
@@ -88,11 +90,11 @@ def _fowl(w, density=60.0):
 def test_the_lake_world_sits_its_village_on_the_mere(lake):
     w = _world(lake)
     m, hi, ri = _areas(w)
-    home, ring = WL._water_parts(m, hi), WL._water_parts(m, ri)
+    home, ring = WCN._water_parts(m, hi), WCN._water_parts(m, ri)
     assert home["lake"] > 0 and ring["lake"] > 0                                    # the mere on the village's own land
     assert ring["small"] > 0                                                         # and small waters beside it
     pl = _places(w)
-    assert WL.at_water(w, pl["water"]) == "water" and WL.at_water(w, pl["wood"]) is None
+    assert WCN.at_water(w, pl["water"]) == "water" and WCN.at_water(w, pl["wood"]) is None
 
 
 def test_frost_freezes_the_small_waters_first_and_the_lake_last(lake, monkeypatch):
@@ -106,7 +108,7 @@ def test_frost_freezes_the_small_waters_first_and_the_lake_last(lake, monkeypatc
         _frost(monkeypatch, WINTER, n)
         if cap is not None:
             monkeypatch.setitem(PUSHED, "wildfowl", {**PUSHED["wildfowl"], "most": cap})
-        out = tuple(WL.open_water(w, m, i, NODE, kind="wildfowl") for i in (hi, ri))
+        out = tuple(WCN.open_water(w, m, i, NODE, kind="wildfowl") for i in (hi, ri))
         monkeypatch.setitem(PUSHED, "wildfowl", {**PUSHED["wildfowl"], "most": most})
         return out
     assert at(0) == (1.0, 1.0)                                                      # no frost: as before
@@ -115,7 +117,7 @@ def test_frost_freezes_the_small_waters_first_and_the_lake_last(lake, monkeypatc
     assert at(h["lake"] + 1) == (0.0, 0.0)                                          # a long freeze: all of it frozen over
     free = [at(n, cap=1e9)[1] for n in range(1, h["lake"] + 1)]                     # uncapped: the open water shrinks as the
     assert free[h["small"]] > free[h["small"] - 1]                                  # small waters freeze first,
-    if WL._water_parts(m, ri)["big river"] > 0:                                     # then the big river, where the ring has
+    if WCN._water_parts(m, ri)["big river"] > 0:                                     # then the big river, where the ring has
         assert free[h["big river"]] > free[h["big river"] - 1]                      # one (the remade mere has none, D2-226),
     assert free[h["lake"] - 1] == free[max(h["small"], h["big river"])]              # and the mere holds longest
 
@@ -126,9 +128,9 @@ def test_only_a_pushed_kind_at_the_water_is_crowded(lake, monkeypatch):
     m, hi, ri = _areas(w)
     _frost(monkeypatch, WINTER, 1)
     pl = _places(w)
-    assert WL.pushed(w, m, NODE, pl["water"], "wildfowl", hi) > 1.0
-    assert WL.pushed(w, m, NODE, pl["wood"], "wildfowl", hi) == 1.0                 # off the water: as before
-    assert WL.pushed(w, m, NODE, pl["water"], "eel", hi) == 1.0                     # not a kind the cold pushes
+    assert WCN.pushed(w, m, NODE, pl["water"], "wildfowl", hi) > 1.0
+    assert WCN.pushed(w, m, NODE, pl["wood"], "wildfowl", hi) == 1.0                 # off the water: as before
+    assert WCN.pushed(w, m, NODE, pl["water"], "eel", hi) == 1.0                     # not a kind the cold pushes
 
 
 def test_worlds_without_water_are_as_before(generated, monkeypatch):  # noqa: F811
@@ -139,8 +141,8 @@ def test_worlds_without_water_are_as_before(generated, monkeypatch):  # noqa: F8
     assert dry
     for n in (1, 3, 7):
         _frost(monkeypatch, w.d, n)
-        assert all(WL.open_water(w, m, i, "s1", kind="wildfowl") == 1.0 for i in dry)
-        assert all(WL.pushed(w, m, "s1", pid, "wildfowl", i) == 1.0 for i in dry for pid, p in w.s["parcels"].items() if p["node"] == "s1")
+        assert all(WCN.open_water(w, m, i, "s1", kind="wildfowl") == 1.0 for i in dry)
+        assert all(WCN.pushed(w, m, "s1", pid, "wildfowl", i) == 1.0 for i in dry for pid, p in w.s["parcels"].items() if p["node"] == "s1")
     # s1 now has a floodplain meadow by water (D2-226): its parcels may be at water, but in s1's dry areas nothing is pushed (above)
 
 
@@ -176,13 +178,13 @@ def test_a_long_freeze_empties_the_water_and_the_survivors_return(lake, monkeypa
         w.s["day"] = WINTER - 8
         _fowl(w)
         days = set(range(WINTER - 8, WINTER - 8 + n_frost))
-        monkeypatch.setattr(WL, "_frozen_day", lambda w_, node, d: d in days)
+        monkeypatch.setattr(WCN, "_frozen_day", lambda w_, node, d: d in days)
         m, hi, ri = _areas(w)
         for _ in range(8):
             N.night(w)
             w.s["day"] += 1
         w.s["day"] -= 1                                                              # the last frozen day
-        empty = WL.open_water(w, m, ri, NODE, kind="wildfowl")
+        empty = WCN.open_water(w, m, ri, NODE, kind="wildfowl")
         w.s["day"] += 1
         return w, m, ri, empty
     cold, m, ri, empty = winter(8)
@@ -190,7 +192,7 @@ def test_a_long_freeze_empties_the_water_and_the_survivors_return(lake, monkeypa
     assert empty == 0.0                                                              # the mere frozen over: none on the water
     left = float(cold.s["wild"]["state"]["pop"]["wildfowl"][ri])
     assert 0 < left < 0.7 * float(mild.s["wild"]["state"]["pop"]["wildfowl"][ri])     # the great freeze took many
-    assert WL.open_water(cold, m, ri, NODE, kind="wildfowl") == 1.0                  # the thaw: the survivors back on the water
+    assert WCN.open_water(cold, m, ri, NODE, kind="wildfowl") == 1.0                  # the thaw: the survivors back on the water
 
 
 def test_the_push_shows_at_the_water_the_day_it_begins(lake, monkeypatch):
@@ -234,7 +236,7 @@ def test_the_dam_cuts_the_meadows_hay_and_raises_the_fish_and_breaking_it_revers
     _small_water(w, BROOK)                                                  # the dam's pond on a small water's stock
     sid = _site(w, "lodge", LODGE, 3)
     hay0, fish0 = (dict(w.s["parcels"][LEAZE]["res"]["grass"]), dict(w.s["parcels"][BROOK]["res"]["fish"]))
-    WL._dam(w, sid, w.s["wild"]["sites"][sid], True, direct=True)
+    WSI._dam(w, sid, w.s["wild"]["sites"][sid], True, direct=True)
     d = SITES["lodge"]["dam"]
     assert TECHNIQUES["hay"]["draws"] == "grass"                                     # hay is cut from the grass the flood drowns
     g, f = w.s["parcels"][LEAZE]["res"]["grass"], w.s["parcels"][BROOK]["res"]["fish"]
@@ -300,7 +302,7 @@ def test_the_heronry_follows_the_fish(lake, monkeypatch):
         sid = _site(w, "heronry", pl["wood"], 20)
         w.s["parcels"][pl["water"]]["res"]["fish"].update(K=float(fish_k), S=float(fish_k))
         w.s["day"] = next(d for d in range(1, 40) if w.calendar(d)["season"] == "spring" and w.calendar(d)["day"] == 1)
-        WL._sites_night(w, WL.model(w), w.s["wild"]["state"])
+        WSI._sites_night(w, WL.model(w), w.s["wild"]["state"])
         return w.s["wild"]["sites"][sid]
     few, many = spring(8), spring(200)
     assert few["size"] < 20 and few["why"] == "few"                                  # 8 fish keep 8 nests: it falls toward them

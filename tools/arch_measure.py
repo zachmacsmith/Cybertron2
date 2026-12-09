@@ -55,7 +55,7 @@ FACETS = {("containers", f): "engine/owners/dead.py" for f in ("cairn", "cairn_d
                                                            "cared")} | \
          {("buildings", f): "engine/process.py" for f in ("smoke", "fire_hit")} | {("buildings", "worn"): "engine/wear.py"} | \
          {("buildings", f): "engine/settle.py" for f in ("raided", "theft")} | \
-         {("buildings", f): "engine/features/wild/layer.py" for f in ("vermin", "sections")} | \
+         {("buildings", "vermin"): "engine/features/wild/vermin.py", ("buildings", "sections"): "engine/features/wild/mills.py"} | \
          {("buildings", f): "engine/features/wild/weir.py" for f in ("weir_work", "gap", "gap_set")} | \
          {("parcels", "works"): "engine/features/farming/farm.py"}
 
@@ -355,6 +355,12 @@ def _imports(tree, mod):
         for x in names:
             if x.startswith("cybertron2"):
                 yield n, x, id(n) in fn_nodes
+    for n in tree.body:                                                  # an interface's names loaded on first use (`LAZY`): its imports
+        if (isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "LAZY" for t in n.targets)
+                and isinstance(n.value, ast.Dict)):
+            for v in n.value.values:
+                if isinstance(v, ast.Constant) and isinstance(v.value, str):
+                    yield n, f"{pkg}.{v.value.partition(':')[0]}", False
 
 
 def import_graph():
@@ -455,7 +461,7 @@ def slot_kinds(module="cybertron2.engine.features.wild.package") -> int:
 # The locality queue (DA-24): a feature carved whole has one public interface module; code outside its folder imports only that,
 # and reads none of its records. Counted per feature from the syntax tree.
 FEATURE_RECORDS = {"herding": ("herds",), "farming": (), "building": ("buildings",), "wild": (), "woods": (), "life": ()}
-FEATURE_INTERFACE = {"herding": "api", "farming": "api"}           # feature -> its interface module's name in its folder (e.g. "herding": "api"), once it has one
+FEATURE_INTERFACE = {"herding": "api", "farming": "api", "wild": "api"}           # feature -> its interface module's name in its folder (e.g. "herding": "api"), once it has one
 
 
 def feature_use(feat) -> dict:

@@ -15,6 +15,10 @@ from cybertron2.engine.features.wild import layer as WL
 from cybertron2.engine.features.wild import plants as PL
 from cybertron2.engine.features.wild import runs as RU
 from cybertron2.engine.features.wild.kinds import TRAITS
+from cybertron2.engine.features.wild import riverside as WRS
+from cybertron2.engine.features.wild import mills as WMI
+from cybertron2.engine import things as TH
+from cybertron2.engine.features.wild import foraging as WFO
 
 WATER_WORKS_UNITS = WATER_WORKS["weir"]["units"]                     # a gap shut (2 units) or opened (1)
 
@@ -43,7 +47,7 @@ def _forage_plan(day, units) -> list:
     base = float((t.get("yield") or {}).get("base", 1.2))
     stands = {}
     for pid in day.parcels((t.get("at") or {}).get("covers") or []):
-        if not WL.in_season(day.here, pid):
+        if not WFO.in_season(day.here, pid):
             continue
         res = day.w.s["parcels"][pid]["res"]
         kinds = {k: r for k, r in sorted(res.items()) if (RESOURCES.get(k) or {}).get("plant") and k in PL.PLANTS}
@@ -151,7 +155,7 @@ def spate(day) -> bool:
 
 
 def river_parcels(day) -> list:
-    return [pid for pid in sorted(day.here.parcels()) if WL._river_parcel(day.w, pid)]
+    return [pid for pid in sorted(day.here.parcels()) if WRS._river_parcel(day.w, pid)]
 
 
 def traps(day, who=None, live=False) -> list:
@@ -177,7 +181,6 @@ def traps_standing(day, who=None) -> int:
 
 def known_sets(day, who) -> list:
     """The set things here a person may lift without robbing anyone: their own, and a weir's they know of. [(cid, thing)]."""
-    from cybertron2.engine import things as TH
     known = TH.known_here(day.w, who, day.node)
     out = []
     for cid, c in sorted(day.w.s["containers"].items()):
@@ -196,7 +199,6 @@ def _lifts(day, who) -> list:
     """The takes that lift a person's catch this morning: one for each set thing and food item in it, named by its tag where the
     world has tags (so it is that thing, not a neighbour's at the same place); a weir's traps by the first of the household who
     knows them. [(act, item, qty)]."""
-    from cybertron2.engine import things as TH
     out = []
     before = day.members[:day.members.index(who)] if who in day.members else []
     for cid, c in known_sets(day, who):
@@ -228,7 +230,7 @@ def _pan(day):
 
 def _weir(day, who=None):
     """The finished weir at the village's water whose gap a person may set (its holder's head manages it), or (None, None)."""
-    for bid, b in WL.weirs(day.w, day.node):
+    for bid, b in WMI.weirs(day.w, day.node):
         if "management" in day.here.rights(("building", bid), who or day.name):
             return bid, b
     return None, None
@@ -237,11 +239,10 @@ def _weir(day, who=None):
 def _weir_search(day, who):
     """A lift of the weir's traps by the one who manages it but has not found them yet (a weir whose crew is no one knows no traps):
     a take of fish from its water, which looks the place over (things.search). Returns (act, qty) or None."""
-    from cybertron2.engine import things as TH
     bid, b = _weir(day, who)
     if bid is None:
         return None
-    cid = WL.weir_trap(day.w, bid)
+    cid = WMI.weir_trap(day.w, bid)
     if cid is None or cid in TH.known_here(day.w, who, day.node):
         return None
     q = float(day.w.s["containers"][cid]["goods"].get("fish", 0.0))
@@ -332,7 +333,7 @@ def _gap(day, p, season, run, flow) -> None:
         want = "open"
     else:
         want = "shut"
-    if WL.gap(b) != want:
+    if WMI.gap(b) != want:
         p.add("b", {"do": "set", "thing": "gap", "to": want, "at": day.bname(bid)}, int(WATER_WORKS_UNITS[want]))
 
 
@@ -457,7 +458,7 @@ def _mend_weir(day, p, flow) -> None:
     bid, b = _weir(day, day.members[0])
     if bid is None or flow in ("spate", "flood"):
         return
-    short = sum(5 - int(sc["level"]) for sc in WL.sections(b))
+    short = sum(5 - int(sc["level"]) for sc in WMI.sections(b))
     short = min(short, int(day.reach("timber")) + (1 if b.get("mending") else 0))
     if short <= 0:
         return

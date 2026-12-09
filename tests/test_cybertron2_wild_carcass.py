@@ -7,11 +7,14 @@ from cybertron2.engine import day as DY
 
 from cybertron2.engine import night as N, things as TH
 from cybertron2.engine.features.wild import layer as WL
+from cybertron2.engine.features.wild import groups as WGR
+from cybertron2.engine.features.wild import carrion as WCA
 from cybertron2.engine.data import TECHNIQUES, THINGS
 from cybertron2.engine.features.wild import kinds as WK
 
 from tests.test_cybertron2_wild import _do, _summer_world, build, generated  # noqa: F401
 from tests.test_cybertron2_wild_raiders import _ready
+from cybertron2.engine.features.wild import pests as WPE
 
 
 def _with_people(generated, n=3):
@@ -75,9 +78,9 @@ def test_a_fox_group_comes_to_a_carcass_and_eats_of_it(generated):  # noqa: F811
 def test_the_dead_draw_their_kinds_and_a_carcass_row_has_no_pull_without_them(generated):  # noqa: F811
     w = build(generated)
     trow = next(t for t in WK.NEAR_PEOPLE["wolf"]["targets"] if t.get("what") == "carcass")
-    assert WL._carcass_pull(w, "s1", trow) == 0.0 and WL._targets(w, "s1", trow) == []
+    assert WCA._carcass_pull(w, "s1", trow) == 0.0 and WGR._targets(w, "s1", trow) == []
     cid = _dead(w)
-    assert WL._carcass_pull(w, "s1", trow) > 0.5 and WL._targets(w, "s1", trow)[0][0] == cid
+    assert WCA._carcass_pull(w, "s1", trow) > 0.5 and WGR._targets(w, "s1", trow)[0][0] == cid
 
 
 def test_the_carrion_eaters_eat_of_a_carcass_and_birds_show_over_it(generated):  # noqa: F811
@@ -147,11 +150,11 @@ def test_a_deep_grave_draws_nothing_and_a_shallow_one_is_sometimes_dug(generated
     for cid, depth in ((deep, "deep"), (shallow, "shallow")):
         w.s["containers"][cid].update(buried=w.d, depth=depth)
     trow = next(t for t in WK.NEAR_PEOPLE["fox"]["targets"] if t.get("what") == "carcass")
-    found = [cid for cid, _ in WL._targets(w, "s1", trow)]
+    found = [cid for cid, _ in WGR._targets(w, "s1", trow)]
     assert deep not in found and shallow in found
-    assert WL._carcass_pull(w, "s1", trow) <= float(WK.CARCASS_PULL["dig"]) + 1e-9   # a tenth of an open one
+    assert WCA._carcass_pull(w, "s1", trow) <= float(WK.CARCASS_PULL["dig"]) + 1e-9   # a tenth of an open one
     boar = next(t for t in WK.NEAR_PEOPLE["wild boar"]["targets"] if t.get("what") == "carcass")
-    assert shallow not in [cid for cid, _ in WL._targets(w, "s1", boar)]          # only diggers find it
+    assert shallow not in [cid for cid, _ in WGR._targets(w, "s1", boar)]          # only diggers find it
 
 
 def test_a_shallow_burial_takes_half_the_digging(generated):  # noqa: F811
@@ -176,10 +179,10 @@ def test_slaughter_gives_tallow_and_tallow_makes_lights_that_light_night_pest_wo
     here = Here(w, "P0")
     pid = next(p for p in sorted(here.parcels()) if here.parcels()[p]["cover"] == "field")
     y = {"load": "slugs", **WK.LOADS["slugs"]["guard"]}
-    plain = WL.guard(here, pid, dict(y), "the field")
+    plain = WPE.guard(here, pid, dict(y), "the field")
     cut0 = w.s["wild"]["guard"][pid]["cut"]
     w.s["containers"][here.hands]["goods"]["tallow light"] = 2
-    lit = WL.guard(here, pid, dict(y), "the field")
+    lit = WPE.guard(here, pid, dict(y), "the field")
     assert w.s["wild"]["guard"][pid]["cut"] > cut0 and "tallow light" in lit and "tallow light" not in plain
     assert w.s["containers"][here.hands]["goods"]["tallow light"] == 1
 

@@ -17,6 +17,9 @@ from cybertron2.engine.features.herding import state as HO
 from cybertron2.landgen import write as W
 from cybertron2.engine.features.wild import ecology as WEC, kinds as WK
 from cybertron2.engine.features.herding import api as HG
+from cybertron2.engine.features.wild import groups as WGR
+from cybertron2.engine.features.wild import conditions as WCN
+from cybertron2.engine.features.wild import sites as WSI
 
 
 @pytest.fixture(scope="module")
@@ -164,7 +167,7 @@ def test_the_same_scare_wears_off_on_a_kind_that_gets_used_to_it(generated):
     g = {"kind": "wild boar", "node": "s1", "pos": "home", "t": -1, "raid": -1, "found": -99, "habit": {}, "wary": -1, "rest": -1,
          "pref": None, "target": None}
     turned = []
-    fields = WL._fields(w, "s1")
+    fields = WGR._fields(w, "s1")
     for k in range(10):
         st = w.s["wild"]
         st.setdefault("groups", {})["wild boar@s1"] = dict(st.get("groups", {}).get("wild boar@s1") or g, pos="ready", raid=w.d, target=fields[0],
@@ -188,7 +191,7 @@ def test_a_trace_reads_one_way_to_a_practised_hunter_and_another_to_anyone_else(
                        "Tom": {"household": "Ash", "stage": "adult", "sex": "m", "at": "s1", "knows": {}}}
     world.setdefault("wild", {})["methods_known"] = {}                              # nobody raised to the wild methods (D2-204 §6)
     w, WL = _summer_world(world)
-    edge = WL._edge_of(w, WL._fields(w, "s1")[0])
+    edge = WGR._edge_of(w, WGR._fields(w, "s1")[0])
     w.apply("set_wild", "s1", path=["traces"], value={edge: [{"kind": "wild boar", "what": "edge", "day": w.d, "n": 9}]})
     w.s["day"] += 1
     w.s["today"] = DY.blank_today()
@@ -283,7 +286,7 @@ def test_a_hungry_pack_takes_a_beast_from_the_herd_and_leaves_its_carcass(genera
     w, WL = _summer_world(generated)
     m, ri = _ring(w, WL)
     st = w.s["wild"]["state"]
-    rw = WL._range_geom(m, WL._range_km2(m, "wolf"))[0][ri]                          # a pack ranges (brief 4c §7.2): about 8 grown
+    rw = WGR._range_geom(m, WGR._range_km2(m, "wolf"))[0][ri]                          # a pack ranges (brief 4c §7.2): about 8 grown
     tot = float((rw * np.asarray(m.km2)).sum())                                     # wolves spread over the range about the village,
     for i in np.flatnonzero(rw > 0):                                                # hungry
         st["pop"]["wolf"][i], st["cond"]["wolf"][i] = 8.0 / tot, 0.0
@@ -398,7 +401,7 @@ def test_a_quiet_watch_is_known_to_the_watcher_only(generated):
     w, WL = _summer_world(_two(generated))
     for k in ("wild boar", "red deer", "wolf", "fox"):                                # nothing comes tonight
         w.s["wild"]["state"]["pop"][k] = [0.0] * len(w.s["wild"]["state"]["pop"][k])
-    field = WL._fields(w, "s1")[0]
+    field = WGR._fields(w, "s1")[0]
     w.apply("set_wild", "s1", path=["watch", field], value={"day": w.d, "by": "Tom", "scare": "fire"})
     N.night(w)
     assert any(t["what"] == "watched" and t.get("by") == "Tom" for t in w.s["wild"]["traces"][field])
@@ -757,7 +760,7 @@ def test_a_hard_frost_sends_the_boar_to_the_stores_and_a_shut_door_keeps_most_ou
     from cybertron2.engine import night as N
     def store_lost(shut):
         w, WL = _summer_world(generated)
-        monkeypatch.setattr(WL, "frozen_run", lambda w_, node, day=None, most=6: 3)
+        monkeypatch.setattr(WCN, "frozen_run", lambda w_, node, day=None, most=6: 3)
         for pid, par in w.s["parcels"].items():                                      # no field to go to: only the stores
             for _, _, c in __import__("cybertron2.engine.features.farming.farm", fromlist=["x"]).standing(par):
                 c["left"], c["area_left"] = 0.0, 0.0
@@ -780,8 +783,8 @@ def test_the_rut_makes_red_deer_bold_and_easier_to_come_on(generated):
     m, ri = _ring(w, WL)
     st = w.s["wild"]["state"]
     autumn = next(d for d in range(40) if w.calendar(w.d + d)["season"] == "autumn")
-    e0 = WL.effects(w, "s1", "red deer", m, st, ri)
-    e1 = WL.effects(w, "s1", "red deer", m, st, ri, day=w.d + autumn)
+    e0 = WCN.effects(w, "s1", "red deer", m, st, ri)
+    e1 = WCN.effects(w, "s1", "red deer", m, st, ri, day=w.d + autumn)
     assert e1["bold"] > e0["bold"] and e1["detect"] > e0["detect"]
 
 
@@ -795,7 +798,7 @@ def test_a_hunted_wood_empties_of_deer_and_keeps_their_group_off_the_fields(gene
     before = float(w.s["wild"]["state"]["pop"]["red deer"][ri])
     N.night(w)
     assert float(w.s["wild"]["state"]["pop"]["red deer"][ri]) < before                   # they moved out
-    assert WL.effects(w, "s1", "red deer", m, w.s["wild"]["state"], ri)["drive"] < 1.0       # and keep off the fields
+    assert WCN.effects(w, "s1", "red deer", m, w.s["wild"]["state"], ri)["drive"] < 1.0       # and keep off the fields
 
 
 def test_a_watch_at_the_gap_meets_the_sounder_before_it_reaches_the_field(generated):
@@ -803,7 +806,7 @@ def test_a_watch_at_the_gap_meets_the_sounder_before_it_reaches_the_field(genera
     w, WL = _summer_world(generated)
     g = _group_ready(w, WL, "wild boar")
     assert g and g["pos"] == "ready"
-    gap = WL._edge_of(w, g["parcel"])
+    gap = WGR._edge_of(w, g["parcel"])
     assert gap != g["parcel"]
     w.apply("set_wild", "s1", path=["watch", gap], value={"day": w.d, "by": "x", "scare": "fire"})
     w.s["groups_raid_day"] = None
@@ -830,7 +833,7 @@ def test_an_expert_reads_the_gap_the_practised_reads_the_sounder(generated):
     world["agents"]["Ann"]["knows"] = {"hunt the wild": {"level": "known", "skill": 7.0}}             # expert on the hunt's curve (4c: x1 to x8)
     world["agents"]["Tom"]["knows"] = {"hunt the wild": {"level": "known", "skill": 3.0}}             # practised
     w, WL = _summer_world(world)
-    edge = WL._edge_of(w, WL._fields(w, "s1")[0])
+    edge = WGR._edge_of(w, WGR._fields(w, "s1")[0])
     w.apply("set_wild", "s1", path=["traces"], value={edge: [{"kind": "wild boar", "what": "edge", "day": w.d, "n": 9}]})
     w.s["day"] += 1
     ann, tom = _read(w, "Ann", "#wild"), _read(w, "Tom", "#wild")
@@ -1033,10 +1036,10 @@ def test_a_heronry_troubled_in_spring_leaves_for_good_and_a_hard_winter_halves_i
     assert w.s["wild"]["sites"][sid].get("gone") is not None
     w2 = build(world, history=2)
     sid2, pid2 = _a_site(w2, "heronry")
-    real = WL.cond
-    monkeypatch.setattr(WL, "cond", lambda w_, node, c, *a, **k: True if "hard_winter" in (c or {}) else real(w_, node, c, *a, **k))
+    real = WCN.cond
+    monkeypatch.setattr(WCN, "cond", lambda w_, node, c, *a, **k: True if "hard_winter" in (c or {}) else real(w_, node, c, *a, **k))
     w2.s["day"] = next(d for d in range(1, 40) if w2.calendar(d)["season"] == "spring" and w2.calendar(d)["day"] == 1)
-    WL._sites_night(w2, WL.model(w2), w2.s["wild"]["state"])
+    WSI._sites_night(w2, WL.model(w2), w2.s["wild"]["state"])
     assert w2.s["wild"]["sites"][sid2]["size"] < 20.0 and w2.s["wild"]["sites"][sid2]["why"] == "crash"
 
 
@@ -1055,7 +1058,7 @@ def test_rooks_pull_the_young_corn_beside_the_rookery_and_a_watch_keeps_them_off
                        "area_left": par["size"], "broken": 0, "weeded": 0, "base": 10.0 * par["size"], "rot": 1.0, "left": 10.0 * par["size"]}
         if watched:
             w.apply("set_wild", site["node"], path=["watch", field], value={"day": w.d, "by": "x", "scare": "clapper"})
-        out = WL._sites_night(w, WL.model(w), w.s["wild"]["state"])
+        out = WSI._sites_night(w, WL.model(w), w.s["wild"]["state"])
         return (out.get(sid) or {}).get("harm", 0.0)
     assert lost(False) > 0 and lost(True) == 0
 
@@ -1141,11 +1144,11 @@ def test_a_great_freeze_kills_the_fowl_and_the_old_remember_the_last(generated, 
     world = _two(generated)
     world["agents"]["Tom"]["stage"] = "elder"
     w, WL = _summer_world(world)
-    monkeypatch.setattr(WL, "frozen_run", lambda w_, node, day=None, most=6: 5)
+    monkeypatch.setattr(WCN, "frozen_run", lambda w_, node, day=None, most=6: 5)
     m = WL.model(w)
     st = w.s["wild"]["state"]
     st["pop"]["wildfowl"] = [10.0] * m.n
-    WL._regime_kills(w, m, st)
+    WCN._regime_kills(w, m, st)
     assert max(st["pop"]["wildfowl"]) < 10.0
     w.s["day"] = 0
     tom, ann = _read(w, "Tom", "#wildrare"), _read(w, "Ann", "#wildrare")
@@ -1157,7 +1160,7 @@ def test_a_watchs_scare_is_made_of_what_is_there(generated):
     """One-off 2 (02zq): a fire watch burns firewood, clappers and a horn must be in hand, a dog watch needs a dog at home."""
     w, WL = _summer_world(_two(generated))
     w.s["today"] = DY.blank_today()
-    field = w.s["parcels"][WL._fields(w, "s1")[0]]["name"]
+    field = w.s["parcels"][WGR._fields(w, "s1")[0]]["name"]
     assert "needs 1 clappers" in _do(w, "Tom", {"do": "work", "what": "guard the field", "looking for": "clappers", "at": field})
     assert "keep no dog" in _do(w, "Tom", {"do": "work", "what": "guard the field", "looking for": "dog", "at": field}) or any(
         (b.get("fittings") or {}).get("dog") for b in w.s["buildings"].values())
@@ -1192,7 +1195,7 @@ def test_a_night_on_watch_costs_food_and_tomorrows_work(generated):
     from cybertron2.engine import labour as LB
     w, WL = _summer_world(_two(generated))
     w.s["today"] = DY.blank_today()
-    field = w.s["parcels"][WL._fields(w, "s1")[0]]["name"]
+    field = w.s["parcels"][WGR._fields(w, "s1")[0]]["name"]
     w.apply("create", "s1", dst=w.hands("Tom"), item="firewood", qty=3)
     _do(w, "Tom", {"do": "work", "what": "guard the field", "looking for": "fire", "at": field})
     assert "Tom" in w.s["today"]["night_watch"]

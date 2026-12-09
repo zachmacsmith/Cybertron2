@@ -18,6 +18,9 @@ from __future__ import annotations
 from cybertron2.engine.owners import parcels as PA
 from cybertron2.engine import packs as PK
 from cybertron2.engine import waters as WA
+from cybertron2.engine.features.wild import riverside as WRS
+from cybertron2.engine.features.wild import mills as WMI
+from cybertron2.engine.features.wild import conditions as WCN
 
 # K a unit of size of each water type (u1 §2, from fishing_ladder's anchors; default, calibrate); a unit of size read as the
 # generator's cell (basis §2, A7's default)
@@ -124,7 +127,7 @@ def ice(w, pid, day=None) -> str:
     node = _parcel(w, pid).get("node")
     day = w.d if day is None else day
     try:
-        fr = WL.frozen_run(w, node, day, most=max(ICE["over"].values()) + 1)
+        fr = WCN.frozen_run(w, node, day, most=max(ICE["over"].values()) + 1)
     except Exception:
         return "open"
     if fr >= int(ICE["over"][t]):
@@ -138,25 +141,23 @@ def ice(w, pid, day=None) -> str:
 
 def thawing(w, pid, day=None) -> bool:
     """The first day not frozen after a freeze of two nights or more: the ice going out (u1 §4)."""
-    from cybertron2.engine.features.wild import layer as WL
     node = _parcel(w, pid).get("node")
     day = w.d if day is None else day
     try:
-        return day >= 1 and WL.frozen_run(w, node, day) == 0 and WL.frozen_run(w, node, day - 1) >= 2
+        return day >= 1 and WCN.frozen_run(w, node, day) == 0 and WCN.frozen_run(w, node, day - 1) >= 2
     except Exception:
         return False
 
 
 def froze_over(w, pid, day=None) -> bool:
     """The freeze before today's thaw had frozen this water over."""
-    from cybertron2.engine.features.wild import layer as WL
     t = water_type(w, pid)
     if t is None:
         return False
     node = _parcel(w, pid).get("node")
     day = w.d if day is None else day
     try:
-        return WL.frozen_run(w, node, day - 1, most=max(ICE["over"].values()) + 1) >= int(ICE["over"][t])
+        return WCN.frozen_run(w, node, day - 1, most=max(ICE["over"].values()) + 1) >= int(ICE["over"][t])
     except Exception:
         return False
 
@@ -176,12 +177,11 @@ def thaw_wreck(w, pid) -> float:
 # ---------------------------------------------------------------------------------------------------------------------- runs
 def run_reach(w, pid) -> float:
     """A trap's share of a run's density where it stands (u1 §6): a water parcel on the river 1.0; a fen beside one 0.5; else 0."""
-    from cybertron2.engine.features.wild import layer as WL
     par = _parcel(w, pid)
     if par.get("cover") == "water":
-        return float(RUN_REACH["river"]) if WL._river_parcel(w, pid) else 0.0
+        return float(RUN_REACH["river"]) if WRS._river_parcel(w, pid) else 0.0
     if par.get("cover") == "fen":
-        return float(RUN_REACH["fen"]) if any(WL._river_parcel(w, q) for q in par.get("adj") or []) else 0.0
+        return float(RUN_REACH["fen"]) if any(WRS._river_parcel(w, q) for q in par.get("adj") or []) else 0.0
     return 0.0
 
 
@@ -192,16 +192,15 @@ def fen_wreck(flow) -> float:
 def pinch(w, pid) -> float:
     """The edge's share of a run passing a parcel (u1 §5): full below a shut weir or dam (the fish held, crowding the gap) or at a ford;
     0.3 on a brook or a lowland river; 0.1 on a big river."""
-    from cybertron2.engine.features.wild import layer as WL
     par = _parcel(w, pid)
     if (par.get("land") or {}).get("ford"):
         return float(PINCH["ford"])
     node = par.get("node")
-    for _, b in WL.weirs(w, node):
-        if WL.gap(b) == "shut" and b.get("parcel") == pid:
+    for _, b in WMI.weirs(w, node):
+        if WMI.gap(b) == "shut" and b.get("parcel") == pid:
             return float(PINCH["held"])
-    for _, b in WL.mills(w, node):
-        if WL.gap(b) == "shut" and WL.mill_water(w, b) == pid:
+    for _, b in WMI.mills(w, node):
+        if WMI.gap(b) == "shut" and WMI.mill_water(w, b) == pid:
             return float(PINCH["held"])
     t = water_type(w, pid)
     return float(PINCH.get(t or "river", PINCH["river"]))
@@ -209,9 +208,8 @@ def pinch(w, pid) -> float:
 
 def stretch_ice(w, node) -> str:
     """The ice where a village's runs pass: at its first river water parcel (u1 §4), else `open`."""
-    from cybertron2.engine.features.wild import layer as WL
     for pid in sorted(w.s["parcels"]):
         par = w.s["parcels"][pid]
-        if par.get("node") == node and par.get("cover") == "water" and WL._river_parcel(w, pid):
+        if par.get("node") == node and par.get("cover") == "water" and WRS._river_parcel(w, pid):
             return ice(w, pid)
     return "open"

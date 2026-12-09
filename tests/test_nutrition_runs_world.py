@@ -7,8 +7,8 @@ import yaml
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, ROOT)
 
-from cybertron2.engine.features.wild import layer as WL  # noqa: E402
 from cybertron2.engine.world import World  # noqa: E402
+from cybertron2.engine.features.wild import mills as WMI
 
 DIR = os.path.join(ROOT, "cybertron2", "specs", "nutrition")
 
@@ -22,7 +22,7 @@ def test_seeded_weir_keeps_its_sections():
     w = _world("high")
     weirs = [b for b in w.s["buildings"].values() if b.get("monument") == "weir"]
     assert len(weirs) == 1
-    assert [s["m"] for s in WL.sections(weirs[0])] == ["timber", "timber", "timber"]   # the first in timber too (W-69, 20 Nov)
+    assert [s["m"] for s in WMI.sections(weirs[0])] == ["timber", "timber", "timber"]   # the first in timber too (W-69, 20 Nov)
     crew = weirs[0]["crew"]                                                              # its crew: the holders' adults who know it
     assert crew and all(w.s["know"][n].get("weir") and w.s["people"][n]["stage"] == "adult" for n in crew)
 

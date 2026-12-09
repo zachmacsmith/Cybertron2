@@ -8,6 +8,7 @@ import numpy as np
 from cybertron2.engine.features.wild import parties as HP
 from cybertron2.engine import verbs as V
 from cybertron2.engine.features.wild import layer as WL
+from cybertron2.engine.features.wild import hunting as WHU
 from cybertron2.engine.data import TECHNIQUES
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.features.wild import ecology as WEC, kinds as WK
@@ -156,10 +157,10 @@ def _deer_hunt(w, names, ox=None, day=0):
     w.s["day"] = day
     wood = next(p for p, x in w.s["parcels"].items() if x["node"] == "s1" and x["cover"] == "forest")
     y = dict(TECHNIQUES["stalk"]["yield"], takes={"red deer": 1.0})
-    ms = [WL.member(Here(w, n), Mind(w, n), Here(w, n).hands, 3.0, float(TECHNIQUES["stalk"]["units"]), ox if j == 0 else None)
+    ms = [WHU.member(Here(w, n), Mind(w, n), Here(w, n).hands, 3.0, float(TECHNIQUES["stalk"]["units"]), ox if j == 0 else None)
           for j, n in enumerate(names)]
     a = {"do": "gather", "what": "stalk", "range": "far", "_mods": {"range": "far", "_ox": ox}}
-    return WL.hunt(Here(w, names[0]), ms, "stalk", wood, "the wood", y, a)
+    return WHU.hunt(Here(w, names[0]), ms, "stalk", wood, "the wood", y, a)
 
 
 def test_a_party_of_four_brings_a_red_deer_home_whole_and_one_alone_leaves_most_of_it(generated):  # noqa: F811
@@ -255,9 +256,9 @@ def test_a_follower_with_fewer_units_turns_back_and_knows_only_what_came_before(
         w.s["day"] = d
         wood = next(p for p, x in w.s["parcels"].items() if x["node"] == "s1" and x["cover"] == "forest")
         y = dict(TECHNIQUES["stalk"]["yield"], takes={"red deer": 1.0})
-        ms = [WL.member(Here(w, "H0"), Mind(w, "H0"), Here(w, "H0").hands, 3.0, 3.0),
-              WL.member(Here(w, "H1"), Mind(w, "H1"), Here(w, "H1").hands, 3.0, 1.0)]
-        r = WL.hunt(Here(w, "H0"), ms, "stalk", wood, "the wood", y, {"do": "gather", "what": "stalk", "_mods": {"range": "far"}})
+        ms = [WHU.member(Here(w, "H0"), Mind(w, "H0"), Here(w, "H0").hands, 3.0, 3.0),
+              WHU.member(Here(w, "H1"), Mind(w, "H1"), Here(w, "H1").hands, 3.0, 1.0)]
+        r = WHU.hunt(Here(w, "H0"), ms, "stalk", wood, "the wood", y, {"do": "gather", "what": "stalk", "_mods": {"range": "far"}})
         if "H1 turned back" in r["lines"]["H0"] and r["lines"]["H0"].count("came on") > r["lines"]["H1"].count("came on"):
             found = r
             break

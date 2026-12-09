@@ -36,7 +36,7 @@ def test_no_prompt_contains_the_options_list(hamlet):
 
 # ---------------------------------------------------------------------- the fishing faults (u2 §6)
 from cybertron2.engine import verbs as V                                     # noqa: E402
-from cybertron2.engine.features.wild import layer as WL
+from cybertron2.engine.features.wild import notices as WNO
 from tests.test_cybertron2_water5_river import adults, do, fresh, no_new_runs, pulse, river, water   # noqa: E402,F401
 
 
@@ -52,7 +52,7 @@ def test_the_edge_reaches_a_run_where_the_water_holds_no_resident_fish(river, mo
     r = do(w, who, {"do": "gather", "what": "fish by hand", "at": w.s["parcels"][pid]["name"]})
     assert r.startswith("Refused") and "fished out for now, and nothing is running" in r   # no run: the water's own reason
     pulse(w, node, kind="eel", n=400.0)
-    assert WL.run_here(w, node, pid)
+    assert WRS.run_here(w, node, pid)
     r = do(w, who, {"do": "gather", "what": "fish by hand", "at": w.s["parcels"][pid]["name"]})
     assert not r.startswith("Refused"), r
 
@@ -193,7 +193,7 @@ def test_a_trap_set_turns_up_no_antler(river):
     pid = water(w, node)
     who = adults(w, node)[0]
     for n in range(30):
-        out = WL.work_notices(Here(w, who), Mind(w, who), "trap in water", pid)
+        out = WNO.work_notices(Here(w, who), Mind(w, who), "trap in water", pid)
         assert "antler" not in out and "cat" not in out
 
 
@@ -211,6 +211,7 @@ def test_the_five_signs_that_directed_acts_are_observations():
 
 # ---------------------------------------------------------------------- the clocks (u0 §4; u7 §1)
 from cybertron2.engine import clocks as CK                                                # noqa: E402
+from cybertron2.engine.features.wild import riverside as WRS
 
 
 def test_the_capital_factor_and_its_conversions():
