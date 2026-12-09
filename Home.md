@@ -84,9 +84,9 @@
 - [[WA-11 Building wave 1 of the overhaul's build plan|Building wave 1 of the overhaul's build plan (WA-11)]]  
   next: Zach's overnight order (9 Dec; DA-19, DA-20, DA-21; docs/review/41_architecture/overnight_9dec.md): 1)…
 - [[WA-12 Overnight run of 9 to 10 Dec on the restructure|Overnight run of 9 to 10 Dec on the restructure (WA-12)]]  
-  next: WA-13: milestone 1, the ratchets
-- [[WA-13 Overnight milestone 1|Overnight milestone 1 (WA-13)]]  
-  next: write tests/test_arch_ownership.py
+  next: WA-14: milestone 2, the cheap cleanups
+- [[WA-14 Overnight milestone 2|Overnight milestone 2 (WA-14)]]  
+  next: hoist imports
 
 **bench**
 - [[W-201 Monocultural benchmark worlds|Monocultural benchmark worlds (W-201)]]  
