@@ -1,0 +1,1663 @@
+{
+ "land": {
+  "doc": {
+   "stage": "str",
+   "facts": {
+    "conf": {
+     "size_km": "float",
+     "km": "float",
+     "settlements": "int",
+     "spacing_km": "float",
+     "configuration": "str",
+     "wind": "str",
+     "sea_level": "float",
+     "datum": "float",
+     "carr_wet": "float",
+     "wet_grass": "float",
+     "treeline_c": "float",
+     "rain_mm": "float",
+     "base_m": "float",
+     "relief_m": "float",
+     "temperature_c": "float",
+     "lapse_c_km": "float",
+     "stream_km2": "float",
+     "river_km2": "float",
+     "medium_km2": "float",
+     "large_km2": "float",
+     "channel_m": "float",
+     "channel_max_m": "float",
+     "floodplain_km": "float",
+     "floodplain_max_km": "float",
+     "floodplain_grad": "float",
+     "floodplain_rise_m": "list[2] of float",
+     "valley_side_m_km": "float",
+     "valley_side_reach_km": "float",
+     "breach_max_m": "float",
+     "lake_cut_max_m": "float",
+     "lake_m": "float",
+     "tilt_m_km": "float",
+     "capacity": "list[2] of float",
+     "households": "list[2] of int",
+     "household_size": "int",
+     "parcels": "list[2] of int",
+     "field_km": "float",
+     "wild_node_km2": "float",
+     "wild_node_hours": "float",
+     "wild_nodes": "NoneType",
+     "wild_shore": "bool",
+     "clay_n": "float",
+     "sand_n": "float",
+     "chalk_n": "float",
+     "ore_belt": "float",
+     "road_day_hours": "float",
+     "settled": "str",
+     "core_km": "float",
+     "edge_km": "float",
+     "lake_min_km2": "float",
+     "lakes_per_1000km2": "float"
+    },
+    "anchors": {
+     "ring.pass": "list[2] of float",
+     "ring.gate": "list[2] of float",
+     "basin": "list[2] of float",
+     "basin_river.source": "list[2] of float",
+     "basin_river.mouth": "list[2] of float",
+     "basin_river.point_1": "list[2] of float",
+     "basin_river.point_2": "list[2] of float"
+    },
+    "rivers": "list[1] of dict",
+    "stated_lakes": "list[0]"
+   },
+   "grid": {
+    "seed": "int",
+    "size_km": "float",
+    "km": "float",
+    "ny": "int",
+    "nx": "int"
+   },
+   "kinds": {
+    "h": "str",
+    "sea": "str",
+    "lake": "str",
+    "slope": "str",
+    "temp": "str",
+    "moist": "str",
+    "acc": "str",
+    "recv": "str",
+    "river": "str",
+    "spring": "str",
+    "wet": "str",
+    "tex": "str",
+    "depth": "str",
+    "fert": "str",
+    "f": "str",
+    "near_river": "str",
+    "c": "str",
+    "wild": "str",
+    "ore": "str",
+    "terrain": "str",
+    "cover": "str",
+    "system": "str",
+    "eco": "str",
+    "band": "str",
+    "lake_ok": "str",
+    "rain_mm": "str",
+    "laid": "str",
+    "_sys/river country": "str",
+    "_sys/scarp and vale": "str",
+    "_sys/sand country": "str",
+    "_sys/upland": "str",
+    "_sys/fen": "str",
+    "_sys/coast": "str",
+    "_sys/wildwood": "str",
+    "g.x": "str",
+    "g.y": "str"
+   }
+  },
+  "arrays": {
+   "h": "(334, 334) float64",
+   "sea": "(334, 334) bool",
+   "lake": "(334, 334) bool",
+   "slope": "(334, 334) float64",
+   "temp": "(334, 334) float64",
+   "moist": "(334, 334) float64",
+   "acc": "(334, 334) float64",
+   "recv": "(111556,) int64",
+   "river": "(334, 334) int64",
+   "spring": "(334, 334) bool",
+   "wet": "(334, 334) float64",
+   "tex": "(334, 334) int64",
+   "depth": "(334, 334) float64",
+   "fert": "(334, 334) float64",
+   "f": "(334, 334) float64",
+   "near_river": "(334, 334) int64",
+   "c": "(334, 334) float64",
+   "wild": "(334, 334) float64",
+   "ore": "(334, 334) bool",
+   "terrain": "(334, 334) int64",
+   "cover": "(334, 334) <U6",
+   "system": "(334, 334) <U14",
+   "eco": "(334, 334) <U19",
+   "band": "(334, 334) int8",
+   "lake_ok": "(334, 334) bool",
+   "rain_mm": "(334, 334) float64",
+   "laid": "(334, 334) bool",
+   "_sys/river country": "(334, 334) float64",
+   "_sys/scarp and vale": "(334, 334) float64",
+   "_sys/sand country": "(334, 334) float64",
+   "_sys/upland": "(334, 334) float64",
+   "_sys/fen": "(334, 334) float64",
+   "_sys/coast": "(334, 334) float64",
+   "_sys/wildwood": "(334, 334) float64",
+   "g.x": "(334, 334) float64",
+   "g.y": "(334, 334) float64"
+  },
+  "json_bytes": 4610
+ },
+ "places": {
+  "doc": {
+   "stage": "str",
+   "land_changed": {
+    "facts": {
+     "wood_target": "float",
+     "wood_share": "float"
+    },
+    "kinds": {
+     "cover": "str",
+     "eco": "str",
+     "band": "str",
+     "km_in": "str"
+    }
+   },
+   "carry": {
+    "settlements": "list[4] of dict",
+    "extra": "list[5] of dict",
+    "roads": "list[8] of list",
+    "pic": {
+     "road_cells": "list[8] of list",
+     "fords": "list[4] of list"
+    },
+    "tree": {
+     "count": {
+      "Brook": "int",
+      "Dyer": "int",
+      "Fletcher": "int",
+      "Holt": "int",
+      "Lamb": "int",
+      "Marsh": "int",
+      "Mason": "int",
+      "Reed": "int",
+      "Sayer": "int",
+      "Tanner": "int",
+      "Thorne": "int",
+      "Webb": "int"
+     },
+     "working": {
+      "Brook": "int",
+      "Dyer": "int",
+      "Fletcher": "int",
+      "Holt": "int",
+      "Lamb": "int",
+      "Marsh": "int",
+      "Mason": "int",
+      "Reed": "int",
+      "Sayer": "int",
+      "Tanner": "int",
+      "Thorne": "int",
+      "Webb": "int"
+     }
+    },
+    "nodes": {
+     "s1": {
+      "name": "str",
+      "text": "str",
+      "parcels": "dict[8]",
+      "xy": "list[2] of float",
+      "elevation": "float",
+      "rain_mm": "float"
+     },
+     "s2": {
+      "name": "str",
+      "text": "str",
+      "parcels": "dict[8]",
+      "xy": "list[2] of float",
+      "elevation": "float",
+      "rain_mm": "float"
+     },
+     "s3": {
+      "name": "str",
+      "text": "str",
+      "parcels": "dict[9]",
+      "xy": "list[2] of float",
+      "elevation": "float",
+      "rain_mm": "float"
+     },
+     "s4": {
+      "name": "str",
+      "text": "str",
+      "parcels": "dict[9]",
+      "xy": "list[2] of float",
+      "elevation": "float",
+      "rain_mm": "float"
+     },
+     "w1": {
+      "name": "str",
+      "text": "str",
+      "parcels": "dict[2]",
+      "unexplored": "bool",
+      "xy": "list[2] of float",
+      "elevation": "float",
+      "rain_mm": "float"
+     },
+     "w2": {
+      "name": "str",
+      "text": "str",
+      "parcels": "dict[2]",
+      "unexplored": "bool",
+      "xy": "list[2] of float",
+      "elevation": "float",
+      "rain_mm": "float"
+     },
+     "w3": {
+      "name": "str",
+      "text": "str",
+      "parcels": "dict[2]",
+      "unexplored": "bool",
+      "xy": "list[2] of float",
+      "elevation": "float",
+      "rain_mm": "float"
+     },
+     "w4": {
+      "name": "str",
+      "text": "str",
+      "parcels": "dict[2]",
+      "unexplored": "bool",
+      "xy": "list[2] of float",
+      "elevation": "float",
+      "rain_mm": "float"
+     },
+     "t1": {
+      "name": "str",
+      "text": "str",
+      "parcels": "dict[1]",
+      "xy": "list[2] of float",
+      "elevation": "float",
+      "rain_mm": "float"
+     }
+    }
+   },
+   "report": {
+    "seed": "int",
+    "pins": {},
+    "targets": {},
+    "checks": {},
+    "generated": "list[0]",
+    "deviations": "list[3] of str",
+    "_creation": "list[4] of dict",
+    "descriptions": {
+     "model": "NoneType",
+     "written": "int",
+     "failed": "int"
+    }
+   }
+  },
+  "arrays": {
+   "cover": "(334, 334) <U7",
+   "eco": "(334, 334) <U19",
+   "band": "(334, 334) int8",
+   "km_in": "(334, 334) float64"
+  },
+  "json_bytes": 56431
+ },
+ "holdings": {
+  "doc": {
+   "stage": "str",
+   "set": {
+    "agents": {},
+    "days": "int",
+    "calendar": {
+     "season_days": "int"
+    },
+    "climate": {
+     "era": "str"
+    },
+    "packs": "list[2] of str",
+    "generated": {
+     "by": "str",
+     "seed": "int",
+     "configuration": "str"
+    },
+    "nodes": {
+     "s1": {
+      "name": "str",
+      "text": "str",
+      "parcels": "dict[8]",
+      "xy": "list[2] of float",
+      "elevation": "float",
+      "rain_mm": "float"
+     },
+     "s2": {
+      "name": "str",
+      "text": "str",
+      "parcels": "dict[8]",
+      "xy": "list[2] of float",
+      "elevation": "float",
+      "rain_mm": "float"
+     },
+     "s3": {
+      "name": "str",
+      "text": "str",
+      "parcels": "dict[9]",
+      "xy": "list[2] of float",
+      "elevation": "float",
+      "rain_mm": "float"
+     },
+     "s4": {
+      "name": "str",
+      "text": "str",
+      "parcels": "dict[9]",
+      "xy": "list[2] of float",
+      "elevation": "float",
+      "rain_mm": "float"
+     },
+     "w1": {
+      "name": "str",
+      "text": "str",
+      "parcels": "dict[2]",
+      "unexplored": "bool",
+      "xy": "list[2] of float",
+      "elevation": "float",
+      "rain_mm": "float"
+     },
+     "w2": {
+      "name": "str",
+      "text": "str",
+      "parcels": "dict[2]",
+      "unexplored": "bool",
+      "xy": "list[2] of float",
+      "elevation": "float",
+      "rain_mm": "float"
+     },
+     "w3": {
+      "name": "str",
+      "text": "str",
+      "parcels": "dict[2]",
+      "unexplored": "bool",
+      "xy": "list[2] of float",
+      "elevation": "float",
+      "rain_mm": "float"
+     },
+     "w4": {
+      "name": "str",
+      "text": "str",
+      "parcels": "dict[2]",
+      "unexplored": "bool",
+      "xy": "list[2] of float",
+      "elevation": "float",
+      "rain_mm": "float"
+     },
+     "t1": {
+      "name": "str",
+      "text": "str",
+      "parcels": "dict[1]",
+      "xy": "list[2] of float",
+      "elevation": "float",
+      "rain_mm": "float"
+     }
+    },
+    "roads": "list[8] of list",
+    "buildings": {
+     "<19 ids, e.g. holt_byre>": {
+      "name": "str",
+      "parcel": "str",
+      "household": "str",
+      "structure": "str",
+      "size": "int",
+      "fittings": "dict[1]",
+      "stock": "dict[5]"
+     }
+    },
+    "herds": {
+     "holt_cattle": {
+      "name": "str",
+      "kind": "str",
+      "parcel": "str",
+      "cows": "int",
+      "oxen": "int",
+      "bulls": "int",
+      "young": "int",
+      "in_milk": "int",
+      "holder": "str"
+     },
+     "brook_cattle": {
+      "name": "str",
+      "kind": "str",
+      "parcel": "str",
+      "cows": "int",
+      "oxen": "int",
+      "bulls": "int",
+      "young": "int",
+      "in_milk": "int",
+      "holder": "str"
+     },
+     "tanner_cattle": {
+      "name": "str",
+      "kind": "str",
+      "parcel": "str",
+      "cows": "int",
+      "oxen": "int",
+      "bulls": "int",
+      "young": "int",
+      "in_milk": "int",
+      "holder": "str"
+     },
+     "reed_cattle": {
+      "name": "str",
+      "kind": "str",
+      "parcel": "str",
+      "cows": "int",
+      "oxen": "int",
+      "bulls": "int",
+      "young": "int",
+      "in_milk": "int",
+      "holder": "str"
+     },
+     "lamb_cattle": {
+      "name": "str",
+      "kind": "str",
+      "parcel": "str",
+      "cows": "int",
+      "oxen": "int",
+      "bulls": "int",
+      "young": "int",
+      "in_milk": "int",
+      "holder": "str"
+     }
+    },
+    "wild": {
+     "land": {
+      "version": "int",
+      "km": "float",
+      "ring_km": "float",
+      "block_km": "float",
+      "areas": "dict[67]",
+      "links": "list[114] of list",
+      "down": "dict[45]",
+      "home": "dict[9]",
+      "waters": "dict[42]"
+     }
+    },
+    "claims": "list[0]",
+    "lines": {
+     "Holt": {
+      "place": "str",
+      "acting": "list[2] of int",
+      "min_adults": "int"
+     },
+     "Marsh": {
+      "place": "str",
+      "acting": "list[2] of int",
+      "min_adults": "int"
+     },
+     "Sayer": {
+      "place": "str",
+      "acting": "list[2] of int",
+      "min_adults": "int"
+     },
+     "Brook": {
+      "place": "str",
+      "acting": "list[2] of int",
+      "min_adults": "int"
+     },
+     "Webb": {
+      "place": "str",
+      "acting": "list[2] of int",
+      "min_adults": "int"
+     },
+     "Dyer": {
+      "place": "str",
+      "acting": "list[2] of int",
+      "min_adults": "int"
+     },
+     "Tanner": {
+      "place": "str",
+      "acting": "list[2] of int",
+      "min_adults": "int"
+     },
+     "Mason": {
+      "place": "str",
+      "acting": "list[2] of int",
+      "min_adults": "int"
+     },
+     "Reed": {
+      "place": "str",
+      "acting": "list[2] of int",
+      "min_adults": "int"
+     },
+     "Lamb": {
+      "place": "str",
+      "acting": "list[2] of int",
+      "min_adults": "int"
+     },
+     "Fletcher": {
+      "place": "str",
+      "acting": "list[2] of int",
+      "min_adults": "int"
+     },
+     "Thorne": {
+      "place": "str",
+      "acting": "list[2] of int",
+      "min_adults": "int"
+     }
+    },
+    "_society": {
+     "buildings": "list[19] of str",
+     "herds": "list[5] of str",
+     "holders": "list[16] of str",
+     "crops": "list[10] of str",
+     "kit": {
+      "Holt": "dict[2]",
+      "Marsh": "dict[2]",
+      "Sayer": "dict[2]",
+      "Brook": "dict[2]",
+      "Webb": "dict[2]",
+      "Dyer": "dict[2]",
+      "Tanner": "dict[2]",
+      "Mason": "dict[2]",
+      "Reed": "dict[2]",
+      "Lamb": "dict[2]",
+      "Fletcher": "dict[2]",
+      "Thorne": "dict[2]"
+     }
+    }
+   },
+   "removed": "list[0]",
+   "report": {
+    "seed": "int",
+    "pins": {},
+    "targets": {
+     "Welford": {
+      "households": "int",
+      "people": "int",
+      "food": "float",
+      "heat": "float",
+      "plots_wanted": "int",
+      "fields": "int",
+      "wood_wanted": "int",
+      "woods": "int",
+      "waste": "int"
+     },
+     "Meadwick": {
+      "households": "int",
+      "people": "int",
+      "food": "float",
+      "heat": "float",
+      "plots_wanted": "int",
+      "fields": "int",
+      "wood_wanted": "int",
+      "woods": "int",
+      "waste": "int"
+     },
+     "Brookford": {
+      "households": "int",
+      "people": "int",
+      "food": "float",
+      "heat": "float",
+      "plots_wanted": "int",
+      "fields": "int",
+      "wood_wanted": "int",
+      "woods": "int",
+      "waste": "int"
+     },
+     "Marworth": {
+      "households": "int",
+      "people": "int",
+      "food": "float",
+      "heat": "float",
+      "plots_wanted": "int",
+      "fields": "int",
+      "wood_wanted": "int",
+      "woods": "int",
+      "waste": "int"
+     }
+    },
+    "checks": {
+     "rivers run downhill": {
+      "kind": "str",
+      "ok": "bool",
+      "detail": "str"
+     },
+     "laid rivers run where laid": {
+      "kind": "str",
+      "ok": "bool",
+      "detail": "str"
+     },
+     "settlements placed": {
+      "kind": "str",
+      "ok": "bool",
+      "detail": "str"
+     },
+     "capacity": {
+      "kind": "str",
+      "ok": "bool",
+      "detail": "dict[4]"
+     },
+     "dependence": {
+      "kind": "str",
+      "ok": "bool",
+      "detail": "dict[4]"
+     },
+     "reachable by land": {
+      "kind": "str",
+      "ok": "bool",
+      "detail": "list[0]"
+     },
+     "chokepoint": {
+      "kind": "str",
+      "ok": "bool",
+      "detail": "list[5] of str"
+     },
+     "roads about a day": {
+      "kind": "str",
+      "ok": "bool",
+      "detail": "dict[1]"
+     },
+     "parcels per node": {
+      "kind": "str",
+      "ok": "bool",
+      "detail": "dict[4]"
+     },
+     "makes its own landscape": {
+      "kind": "str",
+      "ok": "bool",
+      "detail": "dict[1]"
+     },
+     "lakes where lakes belong": {
+      "kind": "str",
+      "ok": "bool",
+      "detail": "str"
+     },
+     "wood share by how long settled": {
+      "kind": "str",
+      "ok": "bool",
+      "detail": "str"
+     }
+    },
+    "generated": "list[0]",
+    "deviations": "list[3] of str",
+    "_creation": "list[6] of dict",
+    "descriptions": {
+     "model": "NoneType",
+     "written": "int",
+     "failed": "int"
+    },
+    "nodes": {
+     "s1": {
+      "name": "str",
+      "kind": "str",
+      "site_km": "list[2] of float",
+      "parcels": "int"
+     },
+     "s2": {
+      "name": "str",
+      "kind": "str",
+      "site_km": "list[2] of float",
+      "parcels": "int"
+     },
+     "s3": {
+      "name": "str",
+      "kind": "str",
+      "site_km": "list[2] of float",
+      "parcels": "int"
+     },
+     "s4": {
+      "name": "str",
+      "kind": "str",
+      "site_km": "list[2] of float",
+      "parcels": "int"
+     },
+     "w1": {
+      "name": "str",
+      "kind": "str",
+      "site_km": "list[2] of float",
+      "parcels": "int"
+     },
+     "w2": {
+      "name": "str",
+      "kind": "str",
+      "site_km": "list[2] of float",
+      "parcels": "int"
+     },
+     "w3": {
+      "name": "str",
+      "kind": "str",
+      "site_km": "list[2] of float",
+      "parcels": "int"
+     },
+     "w4": {
+      "name": "str",
+      "kind": "str",
+      "site_km": "list[2] of float",
+      "parcels": "int"
+     },
+     "t1": {
+      "name": "str",
+      "kind": "str",
+      "site_km": "list[2] of float",
+      "parcels": "int"
+     }
+    },
+    "anchors": {
+     "ring.pass": "list[2] of float",
+     "ring.gate": "list[2] of float",
+     "basin": "list[2] of float",
+     "basin_river.source": "list[2] of float",
+     "basin_river.mouth": "list[2] of float",
+     "basin_river.point_1": "list[2] of float",
+     "basin_river.point_2": "list[2] of float"
+    },
+    "refused": "list[0]"
+   },
+   "failed": "list[0]"
+  },
+  "arrays": {},
+  "json_bytes": 84612
+ },
+ "people": {
+  "doc": {
+   "stage": "str",
+   "set": {
+    "agents": {
+     "<55 ids, e.g. Thomas>": {
+      "household": "str",
+      "born": "int",
+      "stage": "str",
+      "sex": "str",
+      "relations": "dict[54]",
+      "memories": "list[8] of str",
+      "knows": "dict[0]",
+      "aware_of": "dict[0]",
+      "holdings": "dict[0]",
+      "concerns": "list[0]",
+      "parents": "list[2] of str",
+      "partner": "str",
+      "role": "str",
+      "model": "str",
+      "born_line": "str",
+      "trade": "str",
+      "aim": "str"
+     }
+    },
+    "generated": {
+     "by": "str",
+     "seed": "int",
+     "configuration": "str",
+     "people": {
+      "seed": "int",
+      "build": "str",
+      "span": "int",
+      "foundings": "dict[4]",
+      "budded_from": "dict[3]",
+      "forms": "dict[12]",
+      "decisions": "int",
+      "backjumps": "int"
+     }
+    },
+    "tree": "list[134] of dict",
+    "history": "list[93] of dict"
+   },
+   "removed": "list[1] of str",
+   "report": {
+    "seed": "int",
+    "pins": {},
+    "targets": {
+     "Welford": {
+      "households": "int",
+      "people": "int",
+      "food": "float",
+      "heat": "float",
+      "plots_wanted": "int",
+      "fields": "int",
+      "wood_wanted": "int",
+      "woods": "int",
+      "waste": "int"
+     },
+     "Meadwick": {
+      "households": "int",
+      "people": "int",
+      "food": "float",
+      "heat": "float",
+      "plots_wanted": "int",
+      "fields": "int",
+      "wood_wanted": "int",
+      "woods": "int",
+      "waste": "int"
+     },
+     "Brookford": {
+      "households": "int",
+      "people": "int",
+      "food": "float",
+      "heat": "float",
+      "plots_wanted": "int",
+      "fields": "int",
+      "wood_wanted": "int",
+      "woods": "int",
+      "waste": "int"
+     },
+     "Marworth": {
+      "households": "int",
+      "people": "int",
+      "food": "float",
+      "heat": "float",
+      "plots_wanted": "int",
+      "fields": "int",
+      "wood_wanted": "int",
+      "woods": "int",
+      "waste": "int"
+     }
+    },
+    "checks": {
+     "rivers run downhill": {
+      "kind": "str",
+      "ok": "bool",
+      "detail": "str"
+     },
+     "laid rivers run where laid": {
+      "kind": "str",
+      "ok": "bool",
+      "detail": "str"
+     },
+     "settlements placed": {
+      "kind": "str",
+      "ok": "bool",
+      "detail": "str"
+     },
+     "capacity": {
+      "kind": "str",
+      "ok": "bool",
+      "detail": "dict[4]"
+     },
+     "dependence": {
+      "kind": "str",
+      "ok": "bool",
+      "detail": "dict[4]"
+     },
+     "reachable by land": {
+      "kind": "str",
+      "ok": "bool",
+      "detail": "list[0]"
+     },
+     "chokepoint": {
+      "kind": "str",
+      "ok": "bool",
+      "detail": "list[5] of str"
+     },
+     "roads about a day": {
+      "kind": "str",
+      "ok": "bool",
+      "detail": "dict[1]"
+     },
+     "parcels per node": {
+      "kind": "str",
+      "ok": "bool",
+      "detail": "dict[4]"
+     },
+     "makes its own landscape": {
+      "kind": "str",
+      "ok": "bool",
+      "detail": "dict[1]"
+     },
+     "lakes where lakes belong": {
+      "kind": "str",
+      "ok": "bool",
+      "detail": "str"
+     },
+     "wood share by how long settled": {
+      "kind": "str",
+      "ok": "bool",
+      "detail": "str"
+     }
+    },
+    "generated": "list[0]",
+    "deviations": "list[3] of str",
+    "_creation": "list[7] of dict",
+    "descriptions": {
+     "model": "NoneType",
+     "written": "int",
+     "failed": "int"
+    },
+    "nodes": {
+     "s1": {
+      "name": "str",
+      "kind": "str",
+      "site_km": "list[2] of float",
+      "parcels": "int"
+     },
+     "s2": {
+      "name": "str",
+      "kind": "str",
+      "site_km": "list[2] of float",
+      "parcels": "int"
+     },
+     "s3": {
+      "name": "str",
+      "kind": "str",
+      "site_km": "list[2] of float",
+      "parcels": "int"
+     },
+     "s4": {
+      "name": "str",
+      "kind": "str",
+      "site_km": "list[2] of float",
+      "parcels": "int"
+     },
+     "w1": {
+      "name": "str",
+      "kind": "str",
+      "site_km": "list[2] of float",
+      "parcels": "int"
+     },
+     "w2": {
+      "name": "str",
+      "kind": "str",
+      "site_km": "list[2] of float",
+      "parcels": "int"
+     },
+     "w3": {
+      "name": "str",
+      "kind": "str",
+      "site_km": "list[2] of float",
+      "parcels": "int"
+     },
+     "w4": {
+      "name": "str",
+      "kind": "str",
+      "site_km": "list[2] of float",
+      "parcels": "int"
+     },
+     "t1": {
+      "name": "str",
+      "kind": "str",
+      "site_km": "list[2] of float",
+      "parcels": "int"
+     }
+    },
+    "anchors": {
+     "ring.pass": "list[2] of float",
+     "ring.gate": "list[2] of float",
+     "basin": "list[2] of float",
+     "basin_river.source": "list[2] of float",
+     "basin_river.mouth": "list[2] of float",
+     "basin_river.point_1": "list[2] of float",
+     "basin_river.point_2": "list[2] of float"
+    },
+    "refused": "list[0]"
+   }
+  },
+  "arrays": {},
+  "json_bytes": 171607
+ },
+ "work": {
+  "doc": {
+   "stage": "str",
+   "set": {
+    "agents": {
+     "<55 ids, e.g. Thomas>": {
+      "household": "str",
+      "born": "int",
+      "stage": "str",
+      "sex": "str",
+      "relations": "dict[54]",
+      "memories": "list[8] of str",
+      "knows": "dict[18]",
+      "aware_of": "dict[2]",
+      "holdings": "dict[2]",
+      "concerns": "list[4] of str",
+      "parents": "list[2] of str",
+      "partner": "str",
+      "role": "str",
+      "model": "str",
+      "born_line": "str",
+      "trade": "str",
+      "aim": "str",
+      "band": "str",
+      "specialism": "str",
+      "livelihoods": "list[1] of str",
+      "crafts_first": "list[12] of str",
+      "livelihood": "str"
+     }
+    },
+    "nodes": {
+     "s1": {
+      "name": "str",
+      "text": "str",
+      "parcels": "dict[8]",
+      "xy": "list[2] of float",
+      "elevation": "float",
+      "rain_mm": "float"
+     },
+     "s2": {
+      "name": "str",
+      "text": "str",
+      "parcels": "dict[8]",
+      "xy": "list[2] of float",
+      "elevation": "float",
+      "rain_mm": "float"
+     },
+     "s3": {
+      "name": "str",
+      "text": "str",
+      "parcels": "dict[9]",
+      "xy": "list[2] of float",
+      "elevation": "float",
+      "rain_mm": "float"
+     },
+     "s4": {
+      "name": "str",
+      "text": "str",
+      "parcels": "dict[9]",
+      "xy": "list[2] of float",
+      "elevation": "float",
+      "rain_mm": "float"
+     },
+     "w1": {
+      "name": "str",
+      "text": "str",
+      "parcels": "dict[2]",
+      "unexplored": "bool",
+      "xy": "list[2] of float",
+      "elevation": "float",
+      "rain_mm": "float"
+     },
+     "w2": {
+      "name": "str",
+      "text": "str",
+      "parcels": "dict[2]",
+      "unexplored": "bool",
+      "xy": "list[2] of float",
+      "elevation": "float",
+      "rain_mm": "float"
+     },
+     "w3": {
+      "name": "str",
+      "text": "str",
+      "parcels": "dict[2]",
+      "unexplored": "bool",
+      "xy": "list[2] of float",
+      "elevation": "float",
+      "rain_mm": "float"
+     },
+     "w4": {
+      "name": "str",
+      "text": "str",
+      "parcels": "dict[2]",
+      "unexplored": "bool",
+      "xy": "list[2] of float",
+      "elevation": "float",
+      "rain_mm": "float"
+     },
+     "t1": {
+      "name": "str",
+      "text": "str",
+      "parcels": "dict[1]",
+      "xy": "list[2] of float",
+      "elevation": "float",
+      "rain_mm": "float"
+     }
+    },
+    "buildings": {
+     "<19 ids, e.g. holt_byre>": {
+      "name": "str",
+      "parcel": "str",
+      "household": "str",
+      "structure": "str",
+      "size": "int",
+      "fittings": "dict[1]",
+      "stock": "dict[5]"
+     }
+    },
+    "herds": {
+     "holt_cattle": {
+      "name": "str",
+      "kind": "str",
+      "parcel": "str",
+      "cows": "int",
+      "oxen": "int",
+      "bulls": "int",
+      "young": "int",
+      "in_milk": "int",
+      "holder": "str"
+     },
+     "brook_cattle": {
+      "name": "str",
+      "kind": "str",
+      "parcel": "str",
+      "cows": "int",
+      "oxen": "int",
+      "bulls": "int",
+      "young": "int",
+      "in_milk": "int",
+      "holder": "str"
+     },
+     "dyer_cattle": {
+      "name": "str",
+      "kind": "str",
+      "parcel": "str",
+      "cows": "int",
+      "oxen": "int",
+      "bulls": "int",
+      "young": "int",
+      "in_milk": "int",
+      "holder": "str"
+     },
+     "tanner_cattle": {
+      "name": "str",
+      "kind": "str",
+      "parcel": "str",
+      "cows": "int",
+      "oxen": "int",
+      "bulls": "int",
+      "young": "int",
+      "in_milk": "int",
+      "holder": "str"
+     },
+     "lamb_cattle": {
+      "name": "str",
+      "kind": "str",
+      "parcel": "str",
+      "cows": "int",
+      "oxen": "int",
+      "bulls": "int",
+      "young": "int",
+      "in_milk": "int",
+      "holder": "str"
+     }
+    },
+    "skills": {
+     "households": {
+      "Holt": "dict[1]",
+      "Brook": "dict[1]",
+      "Tanner": "dict[1]",
+      "Lamb": "dict[1]",
+      "Mason": "dict[1]",
+      "Fletcher": "dict[1]",
+      "Webb": "dict[1]",
+      "Thorne": "dict[1]",
+      "Reed": "dict[1]",
+      "Marsh": "dict[1]",
+      "Dyer": "dict[1]",
+      "Sayer": "dict[1]"
+     }
+    }
+   },
+   "removed": "list[1] of str",
+   "report": {
+    "seed": "int",
+    "pins": {},
+    "targets": {
+     "Welford": {
+      "households": "int",
+      "people": "int",
+      "food": "float",
+      "heat": "float",
+      "plots_wanted": "int",
+      "fields": "int",
+      "wood_wanted": "int",
+      "woods": "int",
+      "waste": "int"
+     },
+     "Meadwick": {
+      "households": "int",
+      "people": "int",
+      "food": "float",
+      "heat": "float",
+      "plots_wanted": "int",
+      "fields": "int",
+      "wood_wanted": "int",
+      "woods": "int",
+      "waste": "int"
+     },
+     "Brookford": {
+      "households": "int",
+      "people": "int",
+      "food": "float",
+      "heat": "float",
+      "plots_wanted": "int",
+      "fields": "int",
+      "wood_wanted": "int",
+      "woods": "int",
+      "waste": "int"
+     },
+     "Marworth": {
+      "households": "int",
+      "people": "int",
+      "food": "float",
+      "heat": "float",
+      "plots_wanted": "int",
+      "fields": "int",
+      "wood_wanted": "int",
+      "woods": "int",
+      "waste": "int"
+     }
+    },
+    "checks": {
+     "rivers run downhill": {
+      "kind": "str",
+      "ok": "bool",
+      "detail": "str"
+     },
+     "laid rivers run where laid": {
+      "kind": "str",
+      "ok": "bool",
+      "detail": "str"
+     },
+     "settlements placed": {
+      "kind": "str",
+      "ok": "bool",
+      "detail": "str"
+     },
+     "capacity": {
+      "kind": "str",
+      "ok": "bool",
+      "detail": "dict[4]"
+     },
+     "dependence": {
+      "kind": "str",
+      "ok": "bool",
+      "detail": "dict[4]"
+     },
+     "reachable by land": {
+      "kind": "str",
+      "ok": "bool",
+      "detail": "list[0]"
+     },
+     "chokepoint": {
+      "kind": "str",
+      "ok": "bool",
+      "detail": "list[5] of str"
+     },
+     "roads about a day": {
+      "kind": "str",
+      "ok": "bool",
+      "detail": "dict[1]"
+     },
+     "parcels per node": {
+      "kind": "str",
+      "ok": "bool",
+      "detail": "dict[4]"
+     },
+     "makes its own landscape": {
+      "kind": "str",
+      "ok": "bool",
+      "detail": "dict[1]"
+     },
+     "lakes where lakes belong": {
+      "kind": "str",
+      "ok": "bool",
+      "detail": "str"
+     },
+     "wood share by how long settled": {
+      "kind": "str",
+      "ok": "bool",
+      "detail": "str"
+     }
+    },
+    "generated": "list[0]",
+    "deviations": "list[3] of str",
+    "_creation": "list[8] of dict",
+    "descriptions": {
+     "model": "NoneType",
+     "written": "int",
+     "failed": "int"
+    },
+    "nodes": {
+     "s1": {
+      "name": "str",
+      "kind": "str",
+      "site_km": "list[2] of float",
+      "parcels": "int"
+     },
+     "s2": {
+      "name": "str",
+      "kind": "str",
+      "site_km": "list[2] of float",
+      "parcels": "int"
+     },
+     "s3": {
+      "name": "str",
+      "kind": "str",
+      "site_km": "list[2] of float",
+      "parcels": "int"
+     },
+     "s4": {
+      "name": "str",
+      "kind": "str",
+      "site_km": "list[2] of float",
+      "parcels": "int"
+     },
+     "w1": {
+      "name": "str",
+      "kind": "str",
+      "site_km": "list[2] of float",
+      "parcels": "int"
+     },
+     "w2": {
+      "name": "str",
+      "kind": "str",
+      "site_km": "list[2] of float",
+      "parcels": "int"
+     },
+     "w3": {
+      "name": "str",
+      "kind": "str",
+      "site_km": "list[2] of float",
+      "parcels": "int"
+     },
+     "w4": {
+      "name": "str",
+      "kind": "str",
+      "site_km": "list[2] of float",
+      "parcels": "int"
+     },
+     "t1": {
+      "name": "str",
+      "kind": "str",
+      "site_km": "list[2] of float",
+      "parcels": "int"
+     }
+    },
+    "anchors": {
+     "ring.pass": "list[2] of float",
+     "ring.gate": "list[2] of float",
+     "basin": "list[2] of float",
+     "basin_river.source": "list[2] of float",
+     "basin_river.mouth": "list[2] of float",
+     "basin_river.point_1": "list[2] of float",
+     "basin_river.point_2": "list[2] of float"
+    },
+    "refused": "list[0]",
+    "living": {
+     "affords": {
+      "s1": "list[7] of str",
+      "s2": "list[8] of str",
+      "s3": "list[8] of str",
+      "s4": "list[9] of str"
+     },
+     "drew": {
+      "Holt": "list[1] of str",
+      "Brook": "list[1] of str",
+      "Tanner": "list[1] of str",
+      "Lamb": "list[1] of str",
+      "Mason": "list[1] of str",
+      "Fletcher": "list[2] of str",
+      "Webb": "list[1] of str",
+      "Thorne": "list[2] of str",
+      "Reed": "list[2] of str",
+      "Marsh": "list[2] of str",
+      "Dyer": "list[2] of str",
+      "Sayer": "list[2] of str"
+     },
+     "gaps": "list[11] of dict",
+     "why": {
+      "Holt: herd": "str",
+      "Holt: stores": "str",
+      "Marsh: stores": "str",
+      "Sayer: stores": "str",
+      "Brook: herd": "str",
+      "Dyer: herd": "str",
+      "Brook: stores": "str",
+      "Webb: stores": "str",
+      "Dyer: stores": "str",
+      "Tanner: herd": "str",
+      "Tanner: stores": "str",
+      "Mason: stores": "str",
+      "Reed: stores": "str",
+      "Lamb: herd": "str",
+      "Lamb: stores": "str",
+      "Fletcher: stores": "str",
+      "Thorne: stores": "str"
+     },
+     "rounds": "list[1] of dict",
+     "kept_round": "int",
+     "fill": {
+      "refused": "list[0]",
+      "skipped": "list[5] of str",
+      "households": "dict[12]"
+     },
+     "gate": {
+      "verdict": "str",
+      "refuse": "dict[1]",
+      "warn": "dict[5]",
+      "refuse_text": "list[4] of str"
+     }
+    }
+   }
+  },
+  "arrays": {},
+  "json_bytes": 224181
+ },
+ "minds": {
+  "doc": {
+   "stage": "str",
+   "set": {
+    "agents": {
+     "<55 ids, e.g. Thomas>": {
+      "household": "str",
+      "born": "int",
+      "stage": "str",
+      "sex": "str",
+      "relations": "dict[54]",
+      "memories": "list[8] of str",
+      "knows": "dict[18]",
+      "aware_of": "dict[2]",
+      "holdings": "dict[2]",
+      "concerns": "list[4] of str",
+      "parents": "list[2] of str",
+      "partner": "str",
+      "role": "str",
+      "model": "str",
+      "born_line": "str",
+      "trade": "str",
+      "aim": "str",
+      "band": "str",
+      "specialism": "str",
+      "livelihoods": "list[1] of str",
+      "crafts_first": "list[12] of str",
+      "livelihood": "str",
+      "kept": "list[20] of dict"
+     }
+    },
+    "lore": "bool"
+   },
+   "removed": "list[0]",
+   "report": {
+    "seed": "int",
+    "pins": {},
+    "targets": {
+     "Welford": {
+      "households": "int",
+      "people": "int",
+      "food": "float",
+      "heat": "float",
+      "plots_wanted": "int",
+      "fields": "int",
+      "wood_wanted": "int",
+      "woods": "int",
+      "waste": "int"
+     },
+     "Meadwick": {
+      "households": "int",
+      "people": "int",
+      "food": "float",
+      "heat": "float",
+      "plots_wanted": "int",
+      "fields": "int",
+      "wood_wanted": "int",
+      "woods": "int",
+      "waste": "int"
+     },
+     "Brookford": {
+      "households": "int",
+      "people": "int",
+      "food": "float",
+      "heat": "float",
+      "plots_wanted": "int",
+      "fields": "int",
+      "wood_wanted": "int",
+      "woods": "int",
+      "waste": "int"
+     },
+     "Marworth": {
+      "households": "int",
+      "people": "int",
+      "food": "float",
+      "heat": "float",
+      "plots_wanted": "int",
+      "fields": "int",
+      "wood_wanted": "int",
+      "woods": "int",
+      "waste": "int"
+     }
+    },
+    "checks": {
+     "<22 ids, e.g. rivers run downhill>": {
+      "kind": "str",
+      "ok": "bool",
+      "detail": "str"
+     }
+    },
+    "generated": "list[0]",
+    "deviations": "list[3] of str",
+    "_creation": "list[10] of dict",
+    "descriptions": {
+     "model": "NoneType",
+     "written": "int",
+     "failed": "int"
+    },
+    "nodes": {
+     "s1": {
+      "name": "str",
+      "kind": "str",
+      "site_km": "list[2] of float",
+      "parcels": "int"
+     },
+     "s2": {
+      "name": "str",
+      "kind": "str",
+      "site_km": "list[2] of float",
+      "parcels": "int"
+     },
+     "s3": {
+      "name": "str",
+      "kind": "str",
+      "site_km": "list[2] of float",
+      "parcels": "int"
+     },
+     "s4": {
+      "name": "str",
+      "kind": "str",
+      "site_km": "list[2] of float",
+      "parcels": "int"
+     },
+     "w1": {
+      "name": "str",
+      "kind": "str",
+      "site_km": "list[2] of float",
+      "parcels": "int"
+     },
+     "w2": {
+      "name": "str",
+      "kind": "str",
+      "site_km": "list[2] of float",
+      "parcels": "int"
+     },
+     "w3": {
+      "name": "str",
+      "kind": "str",
+      "site_km": "list[2] of float",
+      "parcels": "int"
+     },
+     "w4": {
+      "name": "str",
+      "kind": "str",
+      "site_km": "list[2] of float",
+      "parcels": "int"
+     },
+     "t1": {
+      "name": "str",
+      "kind": "str",
+      "site_km": "list[2] of float",
+      "parcels": "int"
+     }
+    },
+    "anchors": {
+     "ring.pass": "list[2] of float",
+     "ring.gate": "list[2] of float",
+     "basin": "list[2] of float",
+     "basin_river.source": "list[2] of float",
+     "basin_river.mouth": "list[2] of float",
+     "basin_river.point_1": "list[2] of float",
+     "basin_river.point_2": "list[2] of float"
+    },
+    "refused": "list[0]",
+    "living": {
+     "affords": {
+      "s1": "list[7] of str",
+      "s2": "list[8] of str",
+      "s3": "list[8] of str",
+      "s4": "list[9] of str"
+     },
+     "drew": {
+      "Holt": "list[1] of str",
+      "Brook": "list[1] of str",
+      "Tanner": "list[1] of str",
+      "Lamb": "list[1] of str",
+      "Mason": "list[1] of str",
+      "Fletcher": "list[2] of str",
+      "Webb": "list[1] of str",
+      "Thorne": "list[2] of str",
+      "Reed": "list[2] of str",
+      "Marsh": "list[2] of str",
+      "Dyer": "list[2] of str",
+      "Sayer": "list[2] of str"
+     },
+     "gaps": "list[11] of dict",
+     "why": {
+      "Holt: herd": "str",
+      "Holt: stores": "str",
+      "Marsh: stores": "str",
+      "Sayer: stores": "str",
+      "Brook: herd": "str",
+      "Dyer: herd": "str",
+      "Brook: stores": "str",
+      "Webb: stores": "str",
+      "Dyer: stores": "str",
+      "Tanner: herd": "str",
+      "Tanner: stores": "str",
+      "Mason: stores": "str",
+      "Reed: stores": "str",
+      "Lamb: herd": "str",
+      "Lamb: stores": "str",
+      "Fletcher: stores": "str",
+      "Thorne: stores": "str"
+     },
+     "rounds": "list[1] of dict",
+     "kept_round": "int",
+     "fill": {
+      "refused": "list[0]",
+      "skipped": "list[5] of str",
+      "households": "dict[12]"
+     },
+     "gate": {
+      "verdict": "str",
+      "refuse": "dict[0]",
+      "warn": "dict[5]",
+      "refuse_text": "list[0]"
+     }
+    }
+   }
+  },
+  "arrays": {},
+  "json_bytes": 336401
+ }
+}

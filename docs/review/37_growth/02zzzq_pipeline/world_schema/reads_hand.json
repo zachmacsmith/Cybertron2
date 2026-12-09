@@ -1,0 +1,970 @@
+{
+"w.agents": [
+"(init)",
+"knowledge",
+"people",
+"starting places"
+],
+"w.agents.*": [
+"(init)",
+"knowledge",
+"people",
+"starting places"
+],
+"w.agents.*.aim": [
+"people"
+],
+"w.agents.*.at": [
+"starting places"
+],
+"w.agents.*.aware_of": [
+"(init)",
+"knowledge"
+],
+"w.agents.*.aware_of.*": [
+"(init)",
+"knowledge"
+],
+"w.agents.*.born": [
+"people"
+],
+"w.agents.*.born_line": [
+"people"
+],
+"w.agents.*.concerns": [
+"people"
+],
+"w.agents.*.crafts_first": [
+"people"
+],
+"w.agents.*.gap_until": [
+"people"
+],
+"w.agents.*.holdings": [
+"people"
+],
+"w.agents.*.holdings.*": [
+"people"
+],
+"w.agents.*.household": [
+"people"
+],
+"w.agents.*.interests": [
+"knowledge"
+],
+"w.agents.*.kept": [
+"knowledge"
+],
+"w.agents.*.knows": [
+"(init)",
+"knowledge"
+],
+"w.agents.*.knows.*": [
+"(init)",
+"knowledge"
+],
+"w.agents.*.knows.*.level": [
+"knowledge"
+],
+"w.agents.*.knows.*.skill": [
+"knowledge"
+],
+"w.agents.*.livelihood": [
+"people"
+],
+"w.agents.*.memories": [
+"knowledge"
+],
+"w.agents.*.model": [
+"people"
+],
+"w.agents.*.notes": [
+"knowledge"
+],
+"w.agents.*.parents": [
+"people"
+],
+"w.agents.*.partner": [
+"people"
+],
+"w.agents.*.pinned": [
+"knowledge"
+],
+"w.agents.*.places": [
+"knowledge"
+],
+"w.agents.*.pregnant": [
+"people"
+],
+"w.agents.*.relations": [
+"people"
+],
+"w.agents.*.role": [
+"people"
+],
+"w.agents.*.sex": [
+"people"
+],
+"w.agents.*.stage": [
+"people"
+],
+"w.agents.*.trade": [
+"people"
+],
+"w.agents.*.ways": [
+"knowledge"
+],
+"w.agents.*.widowed_of": [
+"people"
+],
+"w.agreements": [
+"agreements"
+],
+"w.agreements[].legs": [
+"agreements"
+],
+"w.agreements[].parties": [
+"agreements"
+],
+"w.agreements[].seeded": [
+"agreements"
+],
+"w.agreements[].status": [
+"agreements"
+],
+"w.buildings": [
+"buildings",
+"houses"
+],
+"w.buildings.*": [
+"buildings",
+"houses"
+],
+"w.buildings.*.condition": [
+"buildings"
+],
+"w.buildings.*.crew": [
+"buildings"
+],
+"w.buildings.*.description": [
+"buildings"
+],
+"w.buildings.*.door": [
+"buildings"
+],
+"w.buildings.*.fitting_work": [
+"buildings"
+],
+"w.buildings.*.fitting_work.water wheel": [
+"buildings"
+],
+"w.buildings.*.fitting_work.water wheel.n": [
+"buildings"
+],
+"w.buildings.*.fitting_work.water wheel.units_left": [
+"buildings"
+],
+"w.buildings.*.fittings": [
+"buildings"
+],
+"w.buildings.*.fittings.*": [
+"buildings"
+],
+"w.buildings.*.free": [
+"buildings"
+],
+"w.buildings.*.gap": [
+"buildings"
+],
+"w.buildings.*.household": [
+"houses"
+],
+"w.buildings.*.lasts_until": [
+"buildings"
+],
+"w.buildings.*.lines": [
+"buildings"
+],
+"w.buildings.*.monument": [
+"buildings"
+],
+"w.buildings.*.name": [
+"buildings"
+],
+"w.buildings.*.parcel": [
+"buildings"
+],
+"w.buildings.*.rooms": [
+"buildings"
+],
+"w.buildings.*.sections": [
+"buildings"
+],
+"w.buildings.*.stock": [
+"buildings"
+],
+"w.buildings.*.stock.*": [
+"buildings"
+],
+"w.buildings.*.structure": [
+"buildings"
+],
+"w.buildings.*.tier": [
+"buildings"
+],
+"w.buildings.*.unfinished": [
+"buildings"
+],
+"w.calendar": [
+"(init)"
+],
+"w.calendar.day": [
+"(init)"
+],
+"w.calendar.season": [
+"(init)"
+],
+"w.calendar.season_days": [
+"(init)"
+],
+"w.claims": [
+"claims"
+],
+"w.claims[].claimant": [
+"claims"
+],
+"w.claims[].grounds": [
+"claims"
+],
+"w.claims[].joint": [
+"claims"
+],
+"w.claims[].of": [
+"claims"
+],
+"w.claims[].over": [
+"claims"
+],
+"w.claims[].plots": [
+"claims"
+],
+"w.claims[].rights": [
+"claims"
+],
+"w.claims[].thing": [
+"claims"
+],
+"w.cold_days": [
+"(init)"
+],
+"w.customs": [
+"knowledge"
+],
+"w.customs[].fixed": [
+"knowledge"
+],
+"w.customs[].households": [
+"knowledge"
+],
+"w.customs[].nodes": [
+"knowledge"
+],
+"w.customs[].text": [
+"knowledge"
+],
+"w.days": [
+"(init)"
+],
+"w.edges": [
+"roads"
+],
+"w.herds": [
+"claims",
+"herds"
+],
+"w.herds.*": [
+"claims",
+"herds"
+],
+"w.herds.*.bulls": [
+"herds"
+],
+"w.herds.*.count": [
+"herds"
+],
+"w.herds.*.cows": [
+"herds"
+],
+"w.herds.*.holder": [
+"claims"
+],
+"w.herds.*.in_milk": [
+"herds"
+],
+"w.herds.*.kind": [
+"herds"
+],
+"w.herds.*.name": [
+"herds"
+],
+"w.herds.*.oxen": [
+"herds"
+],
+"w.herds.*.parcel": [
+"herds"
+],
+"w.herds.*.road": [
+"herds"
+],
+"w.herds.*.young": [
+"herds"
+],
+"w.households": [
+"households"
+],
+"w.lifespan": [
+"knowledge",
+"people"
+],
+"w.lore": [
+"knowledge"
+],
+"w.memory": [
+"knowledge"
+],
+"w.nodes": [
+"claims",
+"fields",
+"places"
+],
+"w.nodes.*": [
+"claims",
+"fields",
+"places"
+],
+"w.nodes.*.name": [
+"places"
+],
+"w.nodes.*.parcels": [
+"claims",
+"fields",
+"places"
+],
+"w.nodes.*.parcels.*": [
+"claims",
+"fields",
+"places"
+],
+"w.nodes.*.parcels.*.adj": [
+"places"
+],
+"w.nodes.*.parcels.*.cover": [
+"places"
+],
+"w.nodes.*.parcels.*.ecosystem": [
+"places"
+],
+"w.nodes.*.parcels.*.fence": [
+"places"
+],
+"w.nodes.*.parcels.*.fence.gate": [
+"places"
+],
+"w.nodes.*.parcels.*.fence.kind": [
+"places"
+],
+"w.nodes.*.parcels.*.fence.level": [
+"places"
+],
+"w.nodes.*.parcels.*.fence.mended": [
+"places"
+],
+"w.nodes.*.parcels.*.fertility": [
+"places"
+],
+"w.nodes.*.parcels.*.ground": [
+"places"
+],
+"w.nodes.*.parcels.*.height": [
+"places"
+],
+"w.nodes.*.parcels.*.holder": [
+"claims"
+],
+"w.nodes.*.parcels.*.land": [
+"places"
+],
+"w.nodes.*.parcels.*.name": [
+"places"
+],
+"w.nodes.*.parcels.*.side": [
+"places"
+],
+"w.nodes.*.parcels.*.size": [
+"places"
+],
+"w.nodes.*.parcels.*.state": [
+"fields",
+"places"
+],
+"w.nodes.*.parcels.*.state.broken": [
+"places"
+],
+"w.nodes.*.parcels.*.state.crop": [
+"places"
+],
+"w.nodes.*.parcels.*.state.crop.area": [
+"places"
+],
+"w.nodes.*.parcels.*.state.crop.broken": [
+"places"
+],
+"w.nodes.*.parcels.*.state.crop.failed": [
+"places"
+],
+"w.nodes.*.parcels.*.state.crop.kind": [
+"places"
+],
+"w.nodes.*.parcels.*.state.crop.left": [
+"places"
+],
+"w.nodes.*.parcels.*.state.crop.ripe_day": [
+"places"
+],
+"w.nodes.*.parcels.*.state.crop.seed": [
+"places"
+],
+"w.nodes.*.parcels.*.state.crop.sower": [
+"places"
+],
+"w.nodes.*.parcels.*.state.crop.sown": [
+"places"
+],
+"w.nodes.*.parcels.*.state.crop.window": [
+"places"
+],
+"w.nodes.*.parcels.*.state.crops": [
+"fields"
+],
+"w.nodes.*.parcels.*.state.game": [
+"places"
+],
+"w.nodes.*.parcels.*.state.game.K": [
+"places"
+],
+"w.nodes.*.parcels.*.state.game.S": [
+"places"
+],
+"w.nodes.*.parcels.*.state.game.r": [
+"places"
+],
+"w.nodes.*.parcels.*.state.game.renewal": [
+"places"
+],
+"w.nodes.*.parcels.*.state.game.response": [
+"places"
+],
+"w.nodes.*.parcels.*.state.game.run_K": [
+"places"
+],
+"w.nodes.*.parcels.*.state.game.run_r": [
+"places"
+],
+"w.nodes.*.parcels.*.state.game.run_seasons": [
+"places"
+],
+"w.nodes.*.parcels.*.state.grass": [
+"places"
+],
+"w.nodes.*.parcels.*.state.grass.K": [
+"places"
+],
+"w.nodes.*.parcels.*.state.grass.S": [
+"places"
+],
+"w.nodes.*.parcels.*.state.grass.r": [
+"places"
+],
+"w.nodes.*.parcels.*.state.grass.renewal": [
+"places"
+],
+"w.nodes.*.parcels.*.state.grass.response": [
+"places"
+],
+"w.nodes.*.parcels.*.state.grass.run_K": [
+"places"
+],
+"w.nodes.*.parcels.*.state.grass.run_r": [
+"places"
+],
+"w.nodes.*.parcels.*.state.grass.run_seasons": [
+"places"
+],
+"w.nodes.*.parcels.*.state.last_crop": [
+"places"
+],
+"w.nodes.*.parcels.*.state.last_kind": [
+"places"
+],
+"w.nodes.*.parcels.*.state.plants": [
+"places"
+],
+"w.nodes.*.parcels.*.state.plants.K": [
+"places"
+],
+"w.nodes.*.parcels.*.state.plants.S": [
+"places"
+],
+"w.nodes.*.parcels.*.state.plants.r": [
+"places"
+],
+"w.nodes.*.parcels.*.state.plants.renewal": [
+"places"
+],
+"w.nodes.*.parcels.*.state.plants.response": [
+"places"
+],
+"w.nodes.*.parcels.*.state.plants.run_K": [
+"places"
+],
+"w.nodes.*.parcels.*.state.plants.run_r": [
+"places"
+],
+"w.nodes.*.parcels.*.state.plants.run_seasons": [
+"places"
+],
+"w.nodes.*.parcels.*.state.quarry": [
+"places"
+],
+"w.nodes.*.parcels.*.state.quarry.K": [
+"places"
+],
+"w.nodes.*.parcels.*.state.quarry.S": [
+"places"
+],
+"w.nodes.*.parcels.*.state.quarry.r": [
+"places"
+],
+"w.nodes.*.parcels.*.state.quarry.renewal": [
+"places"
+],
+"w.nodes.*.parcels.*.state.quarry.response": [
+"places"
+],
+"w.nodes.*.parcels.*.state.quarry.run_K": [
+"places"
+],
+"w.nodes.*.parcels.*.state.quarry.run_r": [
+"places"
+],
+"w.nodes.*.parcels.*.state.quarry.run_seasons": [
+"places"
+],
+"w.nodes.*.parcels.*.state.seam": [
+"places"
+],
+"w.nodes.*.parcels.*.state.seam.K": [
+"places"
+],
+"w.nodes.*.parcels.*.state.seam.S": [
+"places"
+],
+"w.nodes.*.parcels.*.state.seam.left": [
+"places"
+],
+"w.nodes.*.parcels.*.state.wood": [
+"places"
+],
+"w.nodes.*.parcels.*.state.wood.K": [
+"places"
+],
+"w.nodes.*.parcels.*.state.wood.S": [
+"places"
+],
+"w.nodes.*.parcels.*.state.wood.dead": [
+"places"
+],
+"w.nodes.*.parcels.*.state.wood.kind": [
+"places"
+],
+"w.nodes.*.parcels.*.state.wood.r": [
+"places"
+],
+"w.nodes.*.parcels.*.state.wood.renewal": [
+"places"
+],
+"w.nodes.*.parcels.*.state.wood.response": [
+"places"
+],
+"w.nodes.*.parcels.*.state.wood.run_K": [
+"places"
+],
+"w.nodes.*.parcels.*.state.wood.run_r": [
+"places"
+],
+"w.nodes.*.parcels.*.state.wood.run_seasons": [
+"places"
+],
+"w.nodes.*.parcels.*.state.wood.trees": [
+"places"
+],
+"w.nodes.*.parcels.*.state.wood.young": [
+"places"
+],
+"w.nodes.*.parcels.*.state.works": [
+"places"
+],
+"w.nodes.*.parcels.*.state.works.done": [
+"places"
+],
+"w.nodes.*.parcels.*.text": [
+"places"
+],
+"w.nodes.*.text": [
+"places"
+],
+"w.nodes.*.unexplored": [
+"places"
+],
+"w.nodes.*.xy": [
+"places"
+],
+"w.packs": [
+"(init)",
+"buildings",
+"knowledge",
+"places",
+"shallows and willow",
+"wild"
+],
+"w.packs_off": [
+"(init)",
+"knowledge",
+"places",
+"shallows and willow",
+"wild"
+],
+"w.physics": [
+"(init)"
+],
+"w.roads": [
+"roads"
+],
+"w.roads[][].bare": [
+"roads"
+],
+"w.roads[][].ends": [
+"roads"
+],
+"w.roads[][].ends.alder_carr": [
+"roads"
+],
+"w.roads[][].ends.ashwood": [
+"roads"
+],
+"w.roads[][].ends.ashwood.hidden": [
+"roads"
+],
+"w.roads[][].ends.ashwood.parcels": [
+"roads"
+],
+"w.roads[][].ends.ashwood.side": [
+"roads"
+],
+"w.roads[][].ends.barleyfield": [
+"roads"
+],
+"w.roads[][].ends.barleyfield.hidden": [
+"roads"
+],
+"w.roads[][].ends.barleyfield.parcels": [
+"roads"
+],
+"w.roads[][].ends.barleyfield.side": [
+"roads"
+],
+"w.roads[][].ends.birchmoss": [
+"roads"
+],
+"w.roads[][].ends.blackthorn": [
+"roads"
+],
+"w.roads[][].ends.coldharbour": [
+"roads"
+],
+"w.roads[][].ends.combe": [
+"roads"
+],
+"w.roads[][].ends.combe.hidden": [
+"roads"
+],
+"w.roads[][].ends.combe.parcels": [
+"roads"
+],
+"w.roads[][].ends.combe.side": [
+"roads"
+],
+"w.roads[][].ends.coppergate": [
+"roads"
+],
+"w.roads[][].ends.coppergate.hidden": [
+"roads"
+],
+"w.roads[][].ends.coppergate.parcels": [
+"roads"
+],
+"w.roads[][].ends.coppergate.side": [
+"roads"
+],
+"w.roads[][].ends.deepdene": [
+"roads"
+],
+"w.roads[][].ends.elmdale": [
+"roads"
+],
+"w.roads[][].ends.fern_hollow": [
+"roads"
+],
+"w.roads[][].ends.grey_crag": [
+"roads"
+],
+"w.roads[][].ends.greystone": [
+"roads"
+],
+"w.roads[][].ends.high_moor": [
+"roads"
+],
+"w.roads[][].ends.high_tor": [
+"roads"
+],
+"w.roads[][].ends.high_tor.hidden": [
+"roads"
+],
+"w.roads[][].ends.high_tor.parcels": [
+"roads"
+],
+"w.roads[][].ends.high_tor.side": [
+"roads"
+],
+"w.roads[][].ends.hollins": [
+"roads"
+],
+"w.roads[][].ends.hollins.hidden": [
+"roads"
+],
+"w.roads[][].ends.hollins.parcels": [
+"roads"
+],
+"w.roads[][].ends.hollins.side": [
+"roads"
+],
+"w.roads[][].ends.holloway": [
+"roads"
+],
+"w.roads[][].ends.holloway.hidden": [
+"roads"
+],
+"w.roads[][].ends.holloway.parcels": [
+"roads"
+],
+"w.roads[][].ends.holloway.side": [
+"roads"
+],
+"w.roads[][].ends.holtwood": [
+"roads"
+],
+"w.roads[][].ends.holtwood.hidden": [
+"roads"
+],
+"w.roads[][].ends.holtwood.parcels": [
+"roads"
+],
+"w.roads[][].ends.holtwood.side": [
+"roads"
+],
+"w.roads[][].ends.millford": [
+"roads"
+],
+"w.roads[][].ends.millford.hidden": [
+"roads"
+],
+"w.roads[][].ends.millford.parcels": [
+"roads"
+],
+"w.roads[][].ends.millford.side": [
+"roads"
+],
+"w.roads[][].ends.ockley": [
+"roads"
+],
+"w.roads[][].ends.ockley.hidden": [
+"roads"
+],
+"w.roads[][].ends.ockley.parcels": [
+"roads"
+],
+"w.roads[][].ends.ockley.side": [
+"roads"
+],
+"w.roads[][].ends.redscar": [
+"roads"
+],
+"w.roads[][].ends.riversmeet": [
+"roads"
+],
+"w.roads[][].ends.stannick": [
+"roads"
+],
+"w.roads[][].ends.stannick.hidden": [
+"roads"
+],
+"w.roads[][].ends.stannick.parcels": [
+"roads"
+],
+"w.roads[][].ends.stannick.side": [
+"roads"
+],
+"w.roads[][].ends.weald": [
+"roads"
+],
+"w.roads[][].ends.weald.hidden": [
+"roads"
+],
+"w.roads[][].ends.weald.parcels": [
+"roads"
+],
+"w.roads[][].ends.weald.side": [
+"roads"
+],
+"w.roads[][].ends.wealdmere": [
+"roads"
+],
+"w.roads[][].ends.wenmoor": [
+"roads"
+],
+"w.roads[][].ends.wenmoor.hidden": [
+"roads"
+],
+"w.roads[][].ends.wenmoor.parcels": [
+"roads"
+],
+"w.roads[][].ends.wenmoor.side": [
+"roads"
+],
+"w.roads[][].ends.westmere": [
+"roads"
+],
+"w.roads[][].ends.westmere.hidden": [
+"roads"
+],
+"w.roads[][].ends.westmere.parcels": [
+"roads"
+],
+"w.roads[][].ends.westmere.side": [
+"roads"
+],
+"w.roads[][].ends.wynford": [
+"roads"
+],
+"w.roads[][].ends.wynford.hidden": [
+"roads"
+],
+"w.roads[][].ends.wynford.parcels": [
+"roads"
+],
+"w.roads[][].ends.wynford.side": [
+"roads"
+],
+"w.roads[][].stretches": [
+"roads"
+],
+"w.roads[][].stretches.1": [
+"roads"
+],
+"w.roads[][].stretches.1.landmarks": [
+"roads"
+],
+"w.roads[][].stretches.1.terrain": [
+"roads"
+],
+"w.roads[][].stretches.2": [
+"roads"
+],
+"w.roads[][].stretches.2.landmarks": [
+"roads"
+],
+"w.roads[][].stretches.2.terrain": [
+"roads"
+],
+"w.roads[][].terrain": [
+"roads"
+],
+"w.roads[][].way": [
+"roads"
+],
+"w.seed": [
+"(init)"
+],
+"w.shelter_levels": [
+"buildings"
+],
+"w.skills": [
+"knowledge"
+],
+"w.systems": [
+"(init)",
+"knowledge",
+"places",
+"shallows and willow",
+"wild"
+],
+"w.things": [
+"things"
+],
+"w.things[].age": [
+"things"
+],
+"w.things[].body": [
+"things"
+],
+"w.things[].by": [
+"things"
+],
+"w.things[].cause": [
+"things"
+],
+"w.things[].died": [
+"things"
+],
+"w.things[].goods": [
+"things"
+],
+"w.things[].goods.*": [
+"things"
+],
+"w.things[].hidden": [
+"things"
+],
+"w.things[].kind": [
+"things"
+],
+"w.things[].known_by": [
+"things"
+],
+"w.things[].of": [
+"things"
+],
+"w.things[].parcel": [
+"things"
+],
+"w.things[].road": [
+"things"
+],
+"w.things[].untaught": [
+"things"
+],
+"w.wild": [
+"places",
+"waters"
+]
+}
