@@ -140,7 +140,7 @@
 - [[Q-RR3 The human player's first interface|The human player's first interface (Q-RR3)]] (open)
 - [[Q-RR5 A replay test with shuffled completion order of model calls|A replay test with shuffled completion order of model calls (Q-RR5)]] (open)
 
-## Closed (137)
+## Closed (138)
 - [[Q-247 Opus heads and Haiku households in Fallowmere andor the Scattering|Opus heads and Haiku households in Fallowmere and/or the Scattering (Q-247)]]
 - [[Q-245 Whether to fix take's matching|Whether to fix take's matching (Q-245)]]
 - [[Q-237 Whether a child raised in the other people's household is played by…|Whether a child raised in the other people's household is played by… (Q-237)]]
@@ -183,6 +183,7 @@
 - [[Q-71 Whether the older generic game stocks are counted in the new meat unit|Whether the older generic game stocks are counted in the new meat unit (Q-71)]]
 - [[Q-70 Adopt the food values on one basis, and fix the runs, the weir and…|Adopt the food values on one basis, and fix the runs, the weir and… (Q-70)]]
 - [[Q-69 The basis for food and work|The basis for food and work (Q-69)]]
+- [[QA-67 The shape of the packages' general hooks (milestone 6)|The shape of the packages' general hooks (milestone 6) (QA-67)]]
 - [[Q-66 The nutrition worlds|The nutrition worlds (Q-66)]]
 - [[QA-66 Whether what one can carry is the best of foot, a pack, a cart and a…|Whether what one can carry is the best of foot, a pack, a cart and a… (QA-66)]]
 - [[Q-65 Delete the 16 empty branches|Delete the 16 empty branches (Q-65)]]

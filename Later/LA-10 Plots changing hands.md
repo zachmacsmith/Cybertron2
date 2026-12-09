@@ -14,9 +14,10 @@ p_plots gives up the giver's claims (newest first), makes the getter's claim of 
 
 
 ## Linked
-- parent: [[WA-18 Overnight milestone 6|Overnight milestone 6 (WA-18)]]
-- waits on: [[WA-18 Overnight milestone 6|Overnight milestone 6 (WA-18)]]
+- parent: [[WA-12 Overnight run of 9 to 10 Dec on the restructure|Overnight run of 9 to 10 Dec on the restructure (WA-12)]]
+- waits on: [[LA-13 Events several core owners answer|Events several core owners answer (LA-13)]]
 
 
 ## Mentioned by
 - [[WA-18 Overnight milestone 6|Overnight milestone 6 (WA-18)]]
+- [[LA-13 Events several core owners answer|Events several core owners answer (LA-13)]]

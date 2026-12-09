@@ -147,6 +147,7 @@
 - [[L-15 Hiding in a building|Hiding in a building (L-15)]] (open)
 - [[L-14 Clothing|Clothing (L-14)]] (open)
 - [[L-13 Economy options kept out of the first worlds|Economy options kept out of the first worlds (L-13)]] (open)
+- [[LA-13 Events several core owners answer|Events several core owners answer (LA-13)]] (open)
 - [[LA-12 The fence is one feature spread over three modules, and several…|The fence is one feature spread over three modules, and several… (LA-12)]] (open)
 - [[L-11 Fences, hedges and walls for herds|Fences, hedges and walls for herds (L-11)]] (open)
 - [[LA-11 A building raised in play|A building raised in play (LA-11)]] (open)
@@ -157,7 +158,6 @@
 - [[L-8 Herds wandering onto edges|Herds wandering onto edges (L-8)]] (open)
 - [[LA-8 Seven of the buildings' owner's operations set one field whose shape…|Seven of the buildings' owner's operations set one field whose shape… (LA-8)]] (open)
 - [[L-7 Waiting on a road for camps, tolls, patrols and ambushes|Waiting on a road for camps, tolls, patrols and ambushes (L-7)]] (open)
-- [[LA-7 A weir's crew, gap and sections|A weir's crew, gap and sections (LA-7)]] (open)
 - [[L-6 Overlapping fuse events in depth|Overlapping fuse events in depth (L-6)]] (open)
 - [[LA-6 Death and birth|Death and birth (LA-6)]] (open)
 - [[L-5 Building on landmarks|Building on landmarks (L-5)]] (open)
@@ -179,7 +179,7 @@
 - [[LR-1 Jobs written several times whose copies disagree, each to be made one…|Jobs written several times whose copies disagree, each to be made one… (LR-1)]] (open)
 - [[LV-1 Generator caching|Generator caching (LV-1)]] (open)
 
-## Closed (10)
+## Closed (11)
 - [[L-203 When W-111's gate-at-run|When W-111's gate-at-run (L-203)]]
 - [[L-189 Interface and resolver faults from World 0b's refusals|Interface and resolver faults from World 0b's refusals (L-189)]]
 - [[L-179 Every take's line says 'food worth about 1 meal' at the least|Every take's line says 'food worth about 1 meal' at the least (L-179)]]
@@ -189,4 +189,5 @@
 - [[L-137 Stores may be too strong against preserving|Stores may be too strong against preserving (L-137)]]
 - [[L-133 The engine as feature packages postponed, kept in mind|The engine as feature packages: postponed, kept in mind (L-133)]]
 - [[L-12 (Closed 2 Nov|(Closed 2 Nov (L-12)]]
+- [[LA-7 A weir's crew, gap and sections|A weir's crew, gap and sections (LA-7)]]
 - [[L-3 (Closed 2 Nov|(Closed 2 Nov (L-3)]]

@@ -24,5 +24,4 @@ done 9 Dec: done 9 Dec: people writes 70 -> 12, buildings 83 -> 4 (raise now cou
 
 
 ## Mentioned by
-- [[WA-12 Overnight run of 9 to 10 Dec on the restructure|Overnight run of 9 to 10 Dec on the restructure (WA-12)]]
 - [[WA-18 Overnight milestone 6|Overnight milestone 6 (WA-18)]]

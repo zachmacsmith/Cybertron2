@@ -56,7 +56,7 @@
 - [[W-29 Writing up the 10 Nov wild-region live run|Writing up the 10 Nov wild-region live run (W-29)]] (active)
 - [[W-28 The Cybertron 2 website|The Cybertron 2 website (W-28)]] (waiting)
 - [[W-25 Keeping each world's full 150 m land with it|Keeping each world's full 150 m land with it (W-25)]] (waiting)
-- [[WA-18 Overnight milestone 6|Overnight milestone 6 (WA-18)]] (queued)
+- [[WA-19 Overnight milestone 7|Overnight milestone 7 (WA-19)]] (active)
 - [[W-12 Forays trips out into the land and back, with what is found and told|Forays: trips out into the land and back, with what is found and told (W-12)]] (queued)
 - [[WA-12 Overnight run of 9 to 10 Dec on the restructure|Overnight run of 9 to 10 Dec on the restructure (WA-12)]] (active)
 - [[WV-12 Design (no build)|Design (no build) (WV-12)]] (paused)
@@ -84,7 +84,7 @@
 - [[WB-1 Report-only CI for code|Report-only CI for code (WB-1)]] (active)
 - [[WR-1 Record-keeping to enforcement redesign|Record-keeping to enforcement redesign (WR-1)]] (active)
 
-## Closed (91)
+## Closed (92)
 - [[W-219 Fallowmere with each household head on Fable 5.2 and the rest on…|Fallowmere with each household head on Fable 5.2 and the rest on… (W-219)]]
 - [[W-218 Opus-heads arms rerun on the code their worlds' 5.5 arms ran on|Opus-heads arms rerun on the code their worlds' 5.5 arms ran on (W-218)]]
 - [[W-217 All-Haiku 5.5 controls of Fallowmere|All-Haiku 5.5 controls of Fallowmere (W-217)]]
@@ -149,6 +149,7 @@
 - [[W-20 Paired probes, round 3|Paired probes, round 3 (W-20)]]
 - [[W-19 Paired probes, round 2 a full LLM cast, Fable 5.2 (02zzc)|Paired probes, round 2: a full LLM cast, Fable 5.2 (02zzc) (W-19)]]
 - [[W-18 Small paired probes, Fable 5.2 against Opus 5.5, three situations|Small paired probes, Fable 5.2 against Opus 5.5, three situations (W-18)]]
+- [[WA-18 Overnight milestone 6|Overnight milestone 6 (WA-18)]]
 - [[W-17 A Fable 5.2 probe in run 6's world|A Fable 5.2 probe in run 6's world (W-17)]]
 - [[WA-17 Overnight milestone 5|Overnight milestone 5 (WA-17)]]
 - [[W-16 The engine overhaul|The engine overhaul (W-16)]]
