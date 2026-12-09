@@ -227,6 +227,24 @@ def test_stalls_house_beasts_in_winter_and_they_are_not_driven_off_without_comin
     assert BL.fitting_spaces(w.s["buildings"][bid]) == 12
 
 
+
+def test_beasts_housed_in_stalls_graze_nothing_where_they_stand():
+    """The head that grazed a parcel tonight (PA.grazed, read by farming's stubble) counts the beasts out on it, not those housed
+    in stalls in winter (D2-45): a byre that houses them all leaves no grazing on its parcel; out of winter all of them graze."""
+    from cybertron2.engine.features.herding import api as HG
+    for season, grazed in (("winter", None), ("summer", "all")):
+        w = world()
+        hid, h = next(iter(sorted(w.s["herds"].items())))
+        n = HG.head(h)
+        house(w, "Byre Two", ["medium room"], structure="timber", parcel="cb_green", fittings={"stalls": n})
+        w.apply("claim", "combe", thing=("herd", hid), claimant="Hobb", rights="all", grounds="test")
+        h["node"], h["parcel"] = "combe", "cb_green"
+        cal = w.calendar
+        w.calendar = lambda *a, cal=cal, season=season, **k: {**cal(*a, **k), "season": season}
+        HG.feed(w, {"herds": []})
+        g = w.s["parcels"]["cb_green"].get("grazed")
+        assert (g is None) if grazed is None else (g["head"] == n and g["day"] == w.d), (season, g)
+
 # ---------------------------------------------------------------------- §5: beds for everyone
 def _family(infant=False):
     spec = load_spec(SPEC)
