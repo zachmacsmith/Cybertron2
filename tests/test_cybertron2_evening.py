@@ -4,7 +4,8 @@ import json
 
 from cybertron2.engine import day as DY
 
-from cybertron2.engine import api as API, life as LF, run as RUN, tags as TG, verbs as V
+from cybertron2.engine import api as API, run as RUN, tags as TG, verbs as V
+from cybertron2.engine.features.life import life as LF
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.features.herding import state as HO
 from cybertron2.engine.world import World, load_spec

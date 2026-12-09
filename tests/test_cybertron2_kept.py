@@ -6,7 +6,8 @@ import json
 
 from cybertron2.engine import day as DY
 
-from cybertron2.engine import life as LF, memory as MEM, night as N, run as RUN
+from cybertron2.engine import memory as MEM, night as N, run as RUN
+from cybertron2.engine.features.life import life as LF
 from cybertron2.engine import verbs as V
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec

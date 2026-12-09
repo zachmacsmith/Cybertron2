@@ -298,7 +298,7 @@ def test_the_gate_check_passes_eelmouth_and_refuses_todays_runs_world():
 
 
 def test_a_youth_eats_eight_tenths(eel):
-    from cybertron2.engine import life as LF
+    from cybertron2.engine.features.life import life as LF
     assert LF.ration_factor(eel, "Nigel") == (0.8, 0.0)
 
 

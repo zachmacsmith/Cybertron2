@@ -6,7 +6,8 @@ import pytest
 
 from cybertron2.engine import day as DY
 
-from cybertron2.engine import generate as GEN, life as LF, night as N
+from cybertron2.engine import generate as GEN, night as N
+from cybertron2.engine.features.life import life as LF
 from cybertron2.engine import verbs as V
 from cybertron2.engine.data import LIFE
 from cybertron2.engine.here import Here, Mind

@@ -3,7 +3,8 @@ import copy
 
 from cybertron2.engine import day as DY
 
-from cybertron2.engine import life as LF, verbs as V, signs as SG
+from cybertron2.engine import verbs as V, signs as SG
+from cybertron2.engine.features.life import life as LF
 from cybertron2.engine.features.wild import layer as WL
 from cybertron2.engine.data import TECHNIQUES
 from cybertron2.engine.here import Here, Mind

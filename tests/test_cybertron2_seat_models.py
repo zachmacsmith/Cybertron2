@@ -1,7 +1,8 @@
 """D5-26: a world's `seat_models` play each household's head with one model and every other grown member with another, set each
 dawn, so the head's model passes with the headship."""
 from cybertron2.engine import day as DY
-from cybertron2.engine import life as LF, perceive as PC
+from cybertron2.engine import perceive as PC
+from cybertron2.engine.features.life import life as LF
 from cybertron2.engine.world import World, load_spec
 
 HEAD, REST = "claude-opus-5-5", "claude-haiku-5-5"

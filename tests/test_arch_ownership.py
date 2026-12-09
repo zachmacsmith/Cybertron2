@@ -115,7 +115,9 @@ READS = {  # per record kind: places that reach it from outside its owner
 # its folder, into the core and into other features (and the generator), where they counted imports into cybertron2.engine only;
 # so a feature inside engine/features/ does not count its own modules. The wild's two imports of the generator (landgen's vocab and
 # field) now count. The woods' stay 6 and 6. The core's reads of the packages leave out engine/features/.
-OTHER = {"largest import cycle": 38, "imports inside functions": 391, "wild imports out of its folder": 141, "modules wild imports": 35, "wild slot kinds": 19,
+# imports inside functions 391 -> 393 (9 Dec, DA-23): life moved to engine/features/life/, so two imports inside functions that named
+# life and memory together (lore.seed, perceive.seed_knowledge) are two statements: a from-import names one package.
+OTHER = {"largest import cycle": 38, "imports inside functions": 393, "wild imports out of its folder": 141, "modules wild imports": 35, "wild slot kinds": 19,
          "core reads of the packages": 46,
          "woods imports out of its folder": 6, "modules woods imports": 6, "woods slot kinds": 5}
 
