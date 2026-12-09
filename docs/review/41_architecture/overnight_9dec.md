@@ -130,3 +130,45 @@ QA-63 (the reads ceiling +24, with its cause).
 **Next:** milestone 4, the body and goods (containers) owners, unifying their duplicated jobs: drawing a need from ordered stores
 (the night's eating, acting's consume, verbs' top-up, house fires, smoke, fodder, a pack ox's hay, an open fire), carry capacity,
 ration weights.
+
+### Milestone 4 (WA-16): the goods, the dead, the set things and the body, closed 9 Dec
+
+Four leaf owners, each the one writer of its record or of its fields on another's (a facet, counted by `(kind, field)` in
+`tools/arch_measure.py`):
+
+| owner | holds | its operations |
+|---|---|---|
+| `engine/owners/goods.py` | containers, their goods, wear and pieces | primitives transfer, create, destroy, wear, new_thing; load hands, stock, lying, kept_from_the_start, given; query amount; `use_up`, `fetch` |
+| `engine/owners/dead.py` | what becomes of remains and carcasses | cairn, under_cairn, in_grave, by_the_road, dug_at, burnt, eaten, dug_open, cached, birds |
+| `engine/owners/sets.py` | a set thing's state, catch and laid gear | sprung, spent, iced, thawed, night, tended, taken_up, set_again, moved; caught, catch_now, catch_gone, emptied, robbed, robbed_in_the_night; worn, pieces_now, gear_left, lost, laid_now; primitive gear_night |
+| `engine/owners/body.py` | a person's body | primitive harm; walked, tired, slept_out, grew, conceived, lost_child, delivered, cared |
+
+**Counts before and after** (`tools/arch_measure.py`):
+
+| measure | before | after | cause |
+|---|---|---|---|
+| container writes outside the owner | 175 | **5** | the five left are gear's pieces (lay, unlay, rot, mend), deferred to goods with identity (LA-5) |
+| container reads outside the owner | 196 | 192 | |
+| people writes outside an owner | 86 | 70 | the body's fields and harm |
+| people reads outside an owner | 221 | 222 | a hunger read on a harm line, uncounted while harm was a write |
+| wild's imports into the engine | 138 statements | 142 | the wild's writes to goods, the dead and set things now name their owners |
+| largest import cycle | 39 | 39 | the owners are leaves |
+| imports inside functions | 422 | 422 | |
+
+**Duplicated jobs made one (LR-1):**
+- *What one may take from a store* (goods less what the book holds back), written in six places: `book.free`, `here.free` (pure).
+- *A need met from stores in order*: `goods.use_up`, used by the night's eating, a craft's inputs (`acting.consume`), fuel
+  (`forests.burn`: house, open and smoke fires; the smoke fire's own loop gone) and a herd's fodder. Stated changes: fuel's and
+  fodder's amounts are no longer rounded (to six and four places) before they are destroyed; the stores are still rounded.
+- *Goods brought to hand from stores*: `goods.fetch`, the top-up before giving (pure).
+- *Ration weights*: the bots plan by the night's rule (`life.ration_factor`) where they had their own (a youth 0.6 against the
+  night's 0.8 since D2-330; no child, infant or pregnancy). A stated change to the bots' plans.
+- All: the behaviour check's six worlds unchanged; the full suite 988 passed at each step.
+
+**Not made one, asked:** a house fire burns from one store alone while the smoke fire pools store and woodpile, and the person is
+told the pooled figure (QA-65); what one can carry is the best of foot, pack, cart and ox in the engine but added together in the
+wild's hunt (QA-66). Both kept as they are by default. A pack ox's hay is one destroy, not a loop: left.
+
+**Defaults taken:** QA-64 (an owner's primitive applied is a call of the owner), QA-65, QA-66.
+
+**Next:** milestone 5, the people, buildings and parcels owners.
