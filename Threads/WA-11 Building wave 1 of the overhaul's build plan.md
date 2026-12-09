@@ -9,7 +9,7 @@ updated: "2026-12-09"
 
 *queued · arch · touched 9 Dec (today)*
 
-> **Next:** Zach's go (9 Dec): 'do that next and start moving features over to it'. Building the new spine on claude/arch-overhaul: a package loader and composition root that name no feature, kernel kept (state, apply, draws, journal); then wild moved in as the first package, slot by slot, its old wiring deleted in the same commits; then animals and the rest. Behaviour may change in its own commits ([[DA-18 The engine's restructure is built on one long-lived branch|DA-18]], [[DR-1 Substitute, don't layer|DR-1]]); identical hashes only for pure moves.
+> **Next:** Zach (9 Dec): he never asked for identical checkpoint hashes; we are restructuring. The bar for the branch is now: the suite passes (tests updated where behaviour is meant to change, said in the commit), runs stay deterministic, worlds run end to end and a few days of output are read. Hashes are information, not a gate. Next: the package loader and wild as the first package, once Zach confirms.
 
 ## What it is
 Building wave 1 of the overhaul's build plan: the joins (1.1 per-world context, 1.2 the scheduler of [[DA-16 Time within the day runs on a more general scheduler with clear…|DA-16]], 1.3 seed steps, 1.4 rows by feature), structural, one short branch and pull request per step, each leaving the behaviour check's six worlds and the act tour unchanged
