@@ -13,7 +13,7 @@ from cybertron2.engine import day as DY
 from cybertron2.engine import night as N, schema as SC
 from cybertron2.engine.data import RESOURCES
 from cybertron2.engine.world import World
-from cybertron2.engine.herding import state as HO
+from cybertron2.engine.features.herding import state as HO
 from cybertron2.landgen import write as W
 from cybertron2.wild import ecology as WEC, kinds as WK
 
@@ -137,7 +137,7 @@ def _summer_world(generated, kind="wild boar"):
     ring = next(i for i, a in enumerate(m.ids) if land["areas"][a]["kind"] == "ring" and land["areas"][a]["node"] == "s1")
     st["pop"][kind][ring] = 2.0 * 20.0 / m.km2[ring] * 3
     st["cond"][kind][ring] = 0.2                                                     # hungry
-    from cybertron2.engine.farming import farm as FM
+    from cybertron2.engine.features.farming import farm as FM
     for pid, par in w.s["parcels"].items():
         if par["node"] == "s1" and par["cover"] == "field" and not FM.standing(par):
             par["crop"] = {"kind": "barley", "crop": "grain", "sown": -10, "ripe_day": 40, "window": 20, "seed": 1, "area": par["size"],
@@ -287,7 +287,7 @@ def test_a_hungry_pack_takes_a_beast_from_the_herd_and_leaves_its_carcass(genera
     for i in np.flatnonzero(rw > 0):                                                # hungry
         st["pop"]["wolf"][i], st["cond"]["wolf"][i] = 8.0 / tot, 0.0
         st.setdefault("yearling", {}).setdefault("wolf", [0.0] * m.n)[i] = 0.0
-    from cybertron2.engine.farming import farm as FM
+    from cybertron2.engine.features.farming import farm as FM
     herds = [hid for hid, h in w.s["herds"].items() if h["node"] == "s1"]
     assert herds
     before = sum(FM.head(w.s["herds"][h]) for h in herds)
@@ -450,7 +450,7 @@ def _home_i(w, WL, node="s1"):
 
 
 def _young_field(w, fam="grain", age=1):
-    from cybertron2.engine.farming import farm as FM
+    from cybertron2.engine.features.farming import farm as FM
     pid = next(p for p, x in sorted(w.s["parcels"].items()) if x["node"] == "s1" and x["cover"] == "field")
     par = w.s["parcels"][pid]
     for _, _, c in FM.standing(par):
@@ -460,7 +460,7 @@ def _young_field(w, fam="grain", age=1):
 
 def test_a_slug_year_grazes_the_young_corn_and_picking_by_lantern_saves_some(generated):
     from cybertron2.engine import night as N
-    from cybertron2.engine.farming import farm as FM
+    from cybertron2.engine.features.farming import farm as FM
     from cybertron2.wild.kinds import LOADS
     lost = {}
     for guarded in (False, True):
@@ -480,7 +480,7 @@ def test_a_slug_year_grazes_the_young_corn_and_picking_by_lantern_saves_some(gen
 
 def test_an_old_crop_is_out_of_the_slugs_window(generated):
     from cybertron2.engine import night as N
-    from cybertron2.engine.farming import farm as FM
+    from cybertron2.engine.features.farming import farm as FM
     w, WL = _summer_world(generated)
     m, i = _home_i(w, WL)
     pid, par = _young_field(w, age=20)
@@ -555,7 +555,7 @@ def test_a_marker_shows_on_the_day_it_comes_with_the_sowers_lore(generated):
 
 # ---------------------------------------------------------------------- wave 4: disease by host and area
 def _sicken(w, hid, name="murrain"):
-    from cybertron2.engine.farming import farm as FM
+    from cybertron2.engine.features.farming import farm as FM
     h = w.s["herds"][hid]
     HO.sicken(w, h["node"], hid, {name: {"sick": [{"day": w.d, "n": FM.head(h)}], "immune": 0, "new": w.d}})
 
@@ -758,7 +758,7 @@ def test_a_hard_frost_sends_the_boar_to_the_stores_and_a_shut_door_keeps_most_ou
         w, WL = _summer_world(generated)
         monkeypatch.setattr(WL, "frozen_run", lambda w_, node, day=None, most=6: 3)
         for pid, par in w.s["parcels"].items():                                      # no field to go to: only the stores
-            for _, _, c in __import__("cybertron2.engine.farming.farm", fromlist=["x"]).standing(par):
+            for _, _, c in __import__("cybertron2.engine.features.farming.farm", fromlist=["x"]).standing(par):
                 c["left"], c["area_left"] = 0.0, 0.0
         houses = [b for b, x in w.s["buildings"].items() if x["node"] == "s1" and x.get("stock")]
         for b in houses:
@@ -1040,7 +1040,7 @@ def test_a_heronry_troubled_in_spring_leaves_for_good_and_a_hard_winter_halves_i
 
 
 def test_rooks_pull_the_young_corn_beside_the_rookery_and_a_watch_keeps_them_off(generated):
-    from cybertron2.engine.farming import farm as FM
+    from cybertron2.engine.features.farming import farm as FM
     def lost(watched):
         world = copy.deepcopy(generated)
         world["calendar"] = {"season": "spring", "day": 2, "season_days": 8}

@@ -2,7 +2,7 @@
 store spoiling in the open smells, then draws rats; a fitting begun shows on its building (heap-sizes proposal)."""
 from cybertron2.engine import day as DY
 from cybertron2.engine import perceive as PC, signs as SG, things as TH
-from cybertron2.engine.building import buildings as BL
+from cybertron2.engine.features.building import buildings as BL
 from cybertron2.engine.here import Here
 from cybertron2.engine.world import World, load_spec
 

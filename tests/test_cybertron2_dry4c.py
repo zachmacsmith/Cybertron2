@@ -105,7 +105,7 @@ def test_a_dry_batch_stays_on_the_rack_until_taken_and_a_full_store_leaves_the_r
     hand(w, "Odo", meat=8)
     do(w, "Odo", do="make", what="dry meat")
     (cid, c), = racks(w).items()
-    from cybertron2.engine.building import buildings as BL
+    from cybertron2.engine.features.building import buildings as BL
     b = w.s["buildings"]["reed_house"]
     b["fittings"].pop("bins")
     for who in w.living():                                                     # fed from their own hands, the store left alone

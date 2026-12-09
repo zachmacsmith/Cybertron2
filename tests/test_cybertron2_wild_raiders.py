@@ -176,7 +176,7 @@ def test_a_marker_tells_its_sowing_saying_from_the_lore():
 
 def test_cattle_gad_on_a_hot_still_day_far_from_water_and_shade(generated):  # noqa: F811
     from cybertron2.engine import environment as EV
-    from cybertron2.engine.herding import herds as HD
+    from cybertron2.engine.features.herding import herds as HD
     w, _ = _summer_world(generated)
     hid = next(iter(w.s["herds"]), None)
     if hid is None:
@@ -208,9 +208,9 @@ def test_society_a_watched_field_sends_the_loss_next_door(generated):  # noqa: F
             _ready(w, "wild boar", a, dict(WK.NEAR_PEOPLE["wild boar"]["targets"][0], what="crop"))
             if watch_a:
                 w.s["wild"]["watch"] = {a: {"day": w.d, "by": "x", "scare": "fire"}}
-            before = sum(float(c.get("left", 0)) for _, _, c in __import__("cybertron2.engine.farming.farm", fromlist=["x"]).standing(w.s["parcels"][b]))
+            before = sum(float(c.get("left", 0)) for _, _, c in __import__("cybertron2.engine.features.farming.farm", fromlist=["x"]).standing(w.s["parcels"][b]))
             N.night(w)
-            after = sum(float(c.get("left", 0)) for _, _, c in __import__("cybertron2.engine.farming.farm", fromlist=["x"]).standing(w.s["parcels"][b]))
+            after = sum(float(c.get("left", 0)) for _, _, c in __import__("cybertron2.engine.features.farming.farm", fromlist=["x"]).standing(w.s["parcels"][b]))
             tot += before - after
         return tot
     neither, watched = loss(False), loss(True)

@@ -2,8 +2,8 @@
 millstones, the plough, a pack ox) whoever holds them; fences wear by the year and a fallen one keeps half its build."""
 import copy
 
-from cybertron2.engine.farming import farm as FM
-from cybertron2.engine.herding import herds as HD
+from cybertron2.engine.features.farming import farm as FM
+from cybertron2.engine.features.herding import herds as HD
 from cybertron2.engine.data import FENCES
 from cybertron2.engine.here import Here
 from cybertron2.engine.world import World, load_spec

@@ -74,7 +74,7 @@ def test_ways_of_the_same_name_are_told_apart_by_where_they_lead():
 def test_herding_unnamed_takes_ones_own_households_herd():
     w = world()
     assert {w.s["herds"][h]["parcel"] for h in ("ward_cattle", "marsh_cattle")} == {"Meresby_5"}
-    from cybertron2.engine.farming import farm as FM
+    from cybertron2.engine.features.farming import farm as FM
     hid = FM._herd_on(Here(w, "Ralf"), "Meresby_5", {})
     assert hid == "marsh_cattle"
     assert FM._herd_on(Here(w, "Baldwin"), "Meresby_5", {}) == "ward_cattle"
