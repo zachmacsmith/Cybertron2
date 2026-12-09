@@ -14,7 +14,7 @@ def searching_for(w, name, hid) -> bool:
     if not want:
         return False
     h = w.s["herds"][hid]
-    names = {h["name"].lower(), str(h.get("base_name") or "").lower(), h.get("kind", "cattle"), "herd", "beasts", "cattle", "cows"}
+    names = {h["name"].lower(), str(h["base_name"] or "").lower(), h["kind"], "herd", "beasts", "cattle", "cows"}
     owners = {str(w.s["institutions"].get(c["claimant"], {}).get("name") or c["claimant"]).lower() for c in w.claims_on(("herd", hid))}
     return want in names or any(want in x or x in want for x in names | owners if x)
 
@@ -80,7 +80,7 @@ def whose_herd(w, name, hid) -> str:
     holders = [c["claimant"] for c in w.claims_on(("herd", hid)) if c.get("grounds") != "found"]
     if {name, w.household_of(name)} & set(holders):
         return f" They are your own: {h.get('base_name') or h['name']}."
-    home = w.s["parcels"].get(h.get("home") or "", {}).get("node")
+    home = w.s["parcels"].get(h["home"] or "", {}).get("node")
     mine = {w.s["buildings"][b]["node"] for b in w.homes(name)}                # the village one lives in
     if home and home in mine:
         names = sorted({w.s["institutions"].get(c, {}).get("name", c) for c in holders})

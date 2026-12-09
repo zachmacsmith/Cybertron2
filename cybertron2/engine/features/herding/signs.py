@@ -48,31 +48,31 @@ HERD = [
          tags=["animals"], text=lambda x: f"the afterbirth in the grass on {x.nm}, crows at it"),
     dict(when=lambda x: x.h.get("last_calf") == x.day and x.cold, reach="near", own=0.7, sense="sight", tags=["animals", "season"],
          text=lambda x: f"the new calf among {x.h['name']} steaming in the cold, its mother licking it dry"),
-    dict(when=lambda x: (x.h.get("milked") or {}).get("day") == x.day and (x.h.get("milked") or {}).get("n", 0) > 0, own=0.5,
+    dict(when=lambda x: (x.h["milked"] or {}).get("day") == x.day and (x.h["milked"] or {}).get("n", 0) > 0, own=0.5,
          sense="sound", tags=["animals", "food"], text=lambda x: f"the hiss of milk into a pail on {x.nm}"),
-    dict(when=lambda x: x.h.get("watched") == x.day, own=0.6, sense="sight", tags=["animals"],
+    dict(when=lambda x: x.h["watched"] == x.day, own=0.6, sense="sight", tags=["animals"],
          text=lambda x: f"someone is out minding {x.h['name']} on {x.nm}"),
-    dict(when=lambda x: x.h.get("hungry", 0) >= 1, sense="sound", p=0.3, tags=["animals", "food"],
+    dict(when=lambda x: x.h["hungry"] >= 1, sense="sound", p=0.3, tags=["animals", "food"],
          text=lambda x: f"{x.h['name']} lowing and restless: they want feeding"),
-    dict(when=lambda x: x.h.get("hungry", 0) >= 2, sense="sight", p=0.45, tags=["animals", "food"], knack="herd",
+    dict(when=lambda x: x.h["hungry"] >= 2, sense="sight", p=0.45, tags=["animals", "food"], knack="herd",
          text=lambda x: f"ribs showing on {x.h['name']}: they are not getting enough to eat"),
-    dict(when=lambda x: x.h.get("hungry", 0) >= 3, sense="sight", p=0.5, tags=["animals", "food", "danger"], knack="herd",
+    dict(when=lambda x: x.h["hungry"] >= 3, sense="sight", p=0.5, tags=["animals", "food", "danger"], knack="herd",
          text=lambda x: f"{x.h['name']} are failing: one will die soon if they are not fed"),
-    dict(when=lambda x: x.h.get("bulls", 0) > 0 and x.h.get("cows", 0) > 0 and float(x.h.get("births", 0.0)) >= 0.75, sense="sight",
+    dict(when=lambda x: x.h["bulls"] > 0 and x.h["cows"] > 0 and float(x.h["births"]) >= 0.75, sense="sight",
          p=0.2, tags=["animals"], knack="herd", text=lambda x: f"one of the cows of {x.h['name']} is heavy in calf and near her time"),
-    dict(when=lambda x: x.h.get("young", 0) > 0 and x.season in ("spring", "summer") and not x.h.get("hungry"), sense="sight", p=0.06,
+    dict(when=lambda x: x.h["young"] > 0 and x.season in ("spring", "summer") and not x.h["hungry"], sense="sight", p=0.06,
          tags=["animals"], text=lambda x: f"calves kicking up their heels among {x.h['name']}"),
     dict(when=lambda x: x.weather in ("gale", "heavy rain", "snow"), sense="sight", p=0.1, tags=["animals", "season"],
          text=lambda x: f"{x.h['name']} stand bunched with their backs to the weather"),
-    dict(when=lambda x: x.h.get("bulls", 0) > 0 and x.h.get("cows", 0) > 0, sense="sight", p=0.12, tags=["animals"], knack="herd",
+    dict(when=lambda x: x.h["bulls"] > 0 and x.h["cows"] > 0, sense="sight", p=0.12, tags=["animals"], knack="herd",
          text=lambda x: f"the bull is running with the cows on {x.nm}"),
-    dict(when=lambda x: x.h.get("bulls", 0) > 0 and x.h.get("cows", 0) == 0, sense="sight", p=0.15, tags=["animals"],
+    dict(when=lambda x: x.h["bulls"] > 0 and x.h["cows"] == 0, sense="sight", p=0.15, tags=["animals"],
          text=lambda x: f"a bull kept on his own on {x.nm}"),
-    dict(when=lambda x: x.h.get("in_milk", 0) >= 0.5, sense="sight", p=0.1, tags=["animals", "food"], knack="milk",
+    dict(when=lambda x: x.h["in_milk"] >= 0.5, sense="sight", p=0.1, tags=["animals", "food"], knack="milk",
          text=lambda x: f"{max(1, round(x.h['in_milk']))} cow{'s' if round(x.h['in_milk']) > 1 else ''} of {x.h['name']} heavy with milk"),
-    dict(when=lambda x: x.h.get("watched") != x.day and x.adj_crop and not x.fenced, sense="sight", p=0.2, tags=["animals", "farming"],
+    dict(when=lambda x: x.h["watched"] != x.day and x.adj_crop and not x.fenced, sense="sight", p=0.2, tags=["animals", "farming"],
          text=lambda x: f"nobody is watching {x.h['name']}, and only open ground lies between them and {x.adj_crop}"),
-    dict(when=lambda x: x.h.get("watched") != x.day and x.adj_crop and x.fenced == "gappy", sense="sight", p=0.25, tags=["animals", "farming"],
+    dict(when=lambda x: x.h["watched"] != x.day and x.adj_crop and x.fenced == "gappy", sense="sight", p=0.25, tags=["animals", "farming"],
          text=lambda x: f"nobody is watching {x.h['name']}, and the fence between them and {x.adj_crop} has gaps in it"),
 ]
 
@@ -113,7 +113,7 @@ ASTRAY = [
     dict(when=lambda x: x.whose, own=0.7, sense="sight", p=0.5, tags=["animals"], knack="herd",
          text=lambda x: f"you know those beasts on {x.nm}: {x.whose}"),
     dict(when=lambda x: x.strays, own=0.8, sense="sight", p=0.6, tags=["animals"],
-         text=lambda x: f"a few head broken off from {x.base} are on {x.nm} on their own" + (f" ({x.h['tag']})" if x.h.get("tag") else "")),
+         text=lambda x: f"a few head broken off from {x.base} are on {x.nm} on their own" + (f" ({x.h['tag']})" if x.h["tag"] else "")),
     dict(when=lambda x: x.from_road, own=0.9, sense="sight", p=1.0, tags=["animals"],
          text=lambda x: f"beasts nobody here knows are on {x.nm}: {x.words}, come in off the road"),
 ]
@@ -214,13 +214,13 @@ def _herds_out(here, add) -> None:
     """Herds off their home ground and empty home pastures, fences and gates: by the noticing rule (D2-117, D2-130, D2-132)."""
     w = here._w
     for hid, h in here.herds().items():
-        if HG.head(h) <= 0 or h.get("parcel") is None:
+        if HG.head(h) <= 0 or h["parcel"] is None:
             continue
-        if h["parcel"] != h.get("home"):
+        if h["parcel"] != h["home"]:
             x = herd_context(w, hid)
             spot_rows(here, ASTRAY, x, [f"herd:{hid}", f"parcel:{h['parcel']}"], here.node, h["parcel"], add)
     for hid, h in w.s["herds"].items():                                         # home pastures of herds that are away (or lost)
-        if HG.head(h) <= 0 or h.get("home") not in here.parcels() or h.get("parcel") == h.get("home"):
+        if HG.head(h) <= 0 or h["home"] not in here.parcels() or h["parcel"] == h["home"]:
             continue
         holders = [cl["claimant"] for cl in w.claims_on(("herd", hid))]
         people = sorted({m for x in holders for m in ([x] if x in w.s["people"] else w.members(x) if x in w.s["institutions"] else [])})
@@ -236,20 +236,20 @@ def _herds_out(here, add) -> None:
 def herd_context(w, hid):
     """A herd off its home ground (ASTRAY), or its home pasture without it (EMPTY)."""
     h = w.s["herds"][hid]
-    par = w.s["parcels"][h["parcel"]] if h.get("parcel") in w.s["parcels"] else None
-    home = w.s["parcels"].get(h.get("home")) or {}
+    par = w.s["parcels"][h["parcel"]] if h["parcel"] in w.s["parcels"] else None
+    home = w.s["parcels"].get(h["home"]) or {}
     c = (FM.main_crop(par) if par else None) or {}
     in_crop = bool(c) and c.get("area_left", 0) > 1e-6
     holders = [cl["claimant"] for cl in w.claims_on(("herd", hid))]
     hh = {iid: x["name"] for iid, x in w.s["institutions"].items()}
     whose = " and ".join(sorted({hh.get(x, x) for x in holders}))
     hfc = home.get("fence") or {}
-    return SimpleNamespace(h=h, name=h["name"], base=h.get("base_name") or h["name"], words=HG.herd_words(h),
+    return SimpleNamespace(h=h, name=h["name"], base=h["base_name"] or h["name"], words=HG.herd_words(h),
                            nm=(par or {}).get("name", ""), nm_cover=(par or {}).get("cover", ""), home=home.get("name", "their pasture"),
                            in_crop=in_crop, crop=c.get("kind", "crop"), ripe=in_crop and w.d >= int(c.get("ripe_day", 10 ** 9)),
                            trampled=sum(float((cq.get("trampled") or {}).get("qty", 0.0)) for _, _, cq in FM.standing(par or {"cover": ""})
                                         if (cq.get("trampled") or {}).get("by") == hid),
-                           hungry=int(h.get("hungry", 0)) > 0, whose=(f"they are {whose}'s" if whose else ""),
+                           hungry=int(h["hungry"]) > 0, whose=(f"they are {whose}'s" if whose else ""),
                            strays=bool(h.get("split_of")), from_road=bool(h.get("strayed_in")),
                            gap=bool(hfc.get("built")) and 0 < int(hfc.get("level", 0)) < 2, gate_open=hfc.get("gate") == "open")
 
@@ -263,7 +263,7 @@ def fence_context(w, pid):
     built = bool(fc.get("built"))
     lvl = int(fc.get("level", 0))
     frac = min(1.0, float(fc.get("units", 0.0)) / need) if need else 0.0
-    herd_in = next((h["name"] for h in w.s["herds"].values() if h.get("parcel") == pid and HG.head(h) > 0), "")
+    herd_in = next((h["name"] for h in w.s["herds"].values() if h["parcel"] == pid and HG.head(h) > 0), "")
     return SimpleNamespace(nm=par["name"], kind=kind, word=FENCES[kind]["words"][0], building=not built and frac > 0,
                            done=("barely begun" if frac < 0.25 else "half done" if frac < 0.75 else "nearly done"),
                            whole=built and lvl >= 2, gappy=built and lvl == 1, down=built and lvl <= 0,
@@ -282,7 +282,7 @@ def slaughter_context(here, pid):
     beast = kills[-1]["beast"] if kills else "beast"
     herds = list(dict.fromkeys(k["herd"] for k in kills))
     of = (f"a {beast}" if n == 1 else f"{num_word(n)} beasts") + (f" of {herds[0]}" if len(herds) == 1 else "")
-    herd_here = next((h["name"] for h in here.herds().values() if h.get("parcel") == pid and HG.head(h) > 0), "")
+    herd_here = next((h["name"] for h in here.herds().values() if h["parcel"] == pid and HG.head(h) > 0), "")
     return SimpleNamespace(nm=p["name"], n=n, beast=beast, of=of, by=" and ".join(dict.fromkeys(k["by"] for k in kills)),
                            doers=sorted({k["by"] for k in kills}), today=age == 0, yesterday=age == 1,
                            it=f"the {beast}" if n == 1 else "the beasts", they="it" if n == 1 else "they", its="its" if n == 1 else "their",

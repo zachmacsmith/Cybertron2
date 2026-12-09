@@ -13,8 +13,53 @@ ROLES = ("cows", "oxen", "bulls", "young")
 ROLE_WORD = {"cows": ("cow", "cows"), "oxen": ("ox", "oxen"), "bulls": ("bull", "bulls"), "young": ("calf", "calves")}
 ROLE_OF = {w: r for r, ws in ROLE_WORD.items() for w in ws} | {r: r for r in ROLES} | {"steer": "young", "heifer": "young"}
 
-# A herd's fields from its world file, declared once (the rest a herd gains as it lives: herders, milked by, driven, lost, ...).
-DEFAULTS = {"in_milk": 0.0, "milked": {"day": -1, "n": 0}, "births": 0.0, "hungry": 0, "watched": -1}
+# A herd's fields, declared once (DA-24 rule C): every herd has these, seeded, split or new: {field: (type, unit, default)}. A
+# default of REQUIRED has none: the world file or the herd it came from gives it. The rest a herd gains as it lives (herders,
+# driven, lost, with, pack, ...) and is read with care where it is read.
+REQUIRED = object()
+_ID = (str, type(None))
+FIELDS = {
+    "node": (str, "a place's id: a node, or a road while on it", REQUIRED),
+    "parcel": (_ID, "a parcel's id; None on a road", REQUIRED),
+    "home": (_ID, "a parcel's id: the pasture it belongs on; None if it has none", REQUIRED),
+    "name": (str, "words, with its tag", REQUIRED),
+    "base_name": (str, "words, without its tag", REQUIRED),
+    "tag": (str, "a tag (H1, H2, ...)", REQUIRED),
+    "kind": (str, "a kind of beast", "cattle"),
+    "cows": (int, "head", 0), "oxen": (int, "head", 0), "bulls": (int, "head", 0), "young": (int, "head", 0),
+    "count": (int, "head", 0),
+    "in_milk": (float, "cows (a share of a cow carries over)", 0.0),
+    "milked": (dict, "{day, n}: the day it was last milked and how many cows then", {"day": -1, "n": 0}),
+    "births": (float, "calves accrued toward the next birth", 0.0),
+    "hungry": (int, "nights without enough to eat", 0),
+    "watched": (int, "the day it was last watched; -1 never", -1),
+}
+DEFAULTS = {k: FIELDS[k][2] for k in ("in_milk", "milked", "births", "hungry", "watched")}
+# A herd's entry in a world file: {field: type}; checked when the world loads (a bare count is cows; on a road: road, stretch).
+SPEC = {"name": str, "kind": str, "parcel": str, "home": str, "holder": str, "road": list, "stretch": int, "count": int, "in_milk": int,
+        "cows": int, "oxen": int, "bulls": int, "young": int}
+
+
+def check_spec(spec) -> None:
+    """A world file's herds, by the fields declared in SPEC: a wrong type is refused, naming the herd and the field."""
+    for hid, h in (spec.get("herds") or {}).items():
+        if not isinstance(h, dict):
+            raise ValueError(f"herd {hid!r} in the world file: an entry of fields, not {h!r}")
+        for f, t in SPEC.items():
+            if f in h and not (isinstance(h[f], t) and not isinstance(h[f], bool)):
+                raise ValueError(f"herd {hid!r} in the world file: field {f!r} must be {t.__name__}, not {h[f]!r}")
+        if not h.get("parcel") and not h.get("road"):
+            raise ValueError(f"herd {hid!r} in the world file: field 'parcel' (or 'road') is required")
+
+
+def check(w) -> None:
+    """Every herd's record has each field in FIELDS, of its type (after seeding): else refused, naming the herd and the field."""
+    for hid, h in w.s["herds"].items():
+        for f, (t, unit, _) in FIELDS.items():
+            if f not in h:
+                raise ValueError(f"herd {hid!r}: field {f!r} ({unit}) is missing")
+            if not isinstance(h[f], t) or isinstance(h[f], bool):
+                raise ValueError(f"herd {hid!r}: field {f!r} ({unit}) must be {getattr(t, '__name__', t)}, not {h[f]!r}")
 
 
 # ---------------------------------------------------------------------- queries
@@ -65,11 +110,11 @@ def tag_of(w, hid):
 def home_at(w, node, hid):
     """The home pasture of a herd at this place, else None (a herd elsewhere, or none)."""
     h = w.s["herds"].get(hid)
-    return h.get("home") if h and h["node"] == node else None
+    return h["home"] if h and h["node"] == node else None
 
 
 def by_tag(w, tag) -> str | None:
-    return next((hid for hid, h in w.s["herds"].items() if h.get("tag") == tag), None)
+    return next((hid for hid, h in w.s["herds"].items() if h["tag"] == tag), None)
 
 
 def pack_with(w, people) -> bool:
@@ -84,19 +129,19 @@ def counted_at(w, node) -> list:
 
 def grazing_at(w, node) -> list:
     """The herds at a place on a parcel with a beast counted: [(count, kind, parcel)], for a place's overview (layout)."""
-    return [(int(h["count"]), h.get("kind", "cattle"), h["parcel"]) for h in w.s["herds"].values()
-            if h["node"] == node and h.get("parcel") and int(h.get("count", 0)) > 0]
+    return [(int(h["count"]), h["kind"], h["parcel"]) for h in w.s["herds"].values()
+            if h["node"] == node and h["parcel"] and int(h["count"]) > 0]
 
 
 def held_by(w, holders) -> list:
     """The ids of the herds on a parcel that any of these holders has a claim on."""
     return [hid for hid, h in w.s["herds"].items()
-            if holders & {c["claimant"] for c in w.claims_on(("herd", hid))} and h.get("parcel") in w.s["parcels"]]
+            if holders & {c["claimant"] for c in w.claims_on(("herd", hid))} and h["parcel"] in w.s["parcels"]]
 
 
 def held_on(w, holders, pid) -> list:
     """The ids of the herds on this parcel that any of these holders has a claim on."""
-    return [hid for hid, h in w.s["herds"].items() if h.get("parcel") == pid and holders & {c["claimant"] for c in w.claims_on(("herd", hid))}]
+    return [hid for hid, h in w.s["herds"].items() if h["parcel"] == pid and holders & {c["claimant"] for c in w.claims_on(("herd", hid))}]
 
 
 def find(w, name, node, x=None):
@@ -105,10 +150,10 @@ def find(w, name, node, x=None):
     hs = at(w, node)
     t = TG.resolve(w, name, x)                                                  # a tag, or a name one knows (D4-68)
     if t:
-        return next((hid for hid, h in hs.items() if h.get("tag") == t), None)
+        return next((hid for hid, h in hs.items() if h["tag"] == t), None)
     x = TG.strip(str(x or "")).strip().lower()
     hit = [hid for hid, h in hs.items() if not x or x in (hid.lower(), h["name"].lower(), TG.strip(h["name"]).lower(), h["kind"],
-                                                          "cattle", "the herd", "herd", str(h.get("base_name") or "").lower())
+                                                          "cattle", "the herd", "herd", str(h["base_name"] or "").lower())
            or TG.strip(h["name"]).lower().startswith(x)]
     return next((hid for hid in hit if head(hs[hid]) > 0), hit[0] if hit else None)
 
@@ -117,6 +162,7 @@ def find(w, name, node, x=None):
 def seed(w, spec) -> None:
     """Herds by role (D2-63; a bare count is cows), on a parcel or lost on a road ({road: [a, b], stretch, home}), and their tags."""
     s = w.s
+    check_spec(spec)
     for hid, h in (spec.get("herds") or {}).items():
         roles = {r: int(h.get(r, 0)) for r in ROLES}
         if not any(roles.values()):
@@ -135,6 +181,7 @@ def seed(w, spec) -> None:
                            "in_milk": float(min(roles["cows"], int(h.get("in_milk", 0)))), "milked": dict(DEFAULTS["milked"]),
                            "births": DEFAULTS["births"], "hungry": DEFAULTS["hungry"], "watched": DEFAULTS["watched"]}
     tags_at_start(w)
+    check(w)
 
 
 def tags_at_start(w) -> None:
@@ -179,20 +226,20 @@ def p_new_herd(w, like, parcel):
 def p_split_herd(w, like, take):
     """A group broken off a herd (D2-128, D2-131), where the herd is (a parcel, or a stretch of road): the owner's still."""
     h = w.s["herds"][like]
-    base = h.get("base_name") or h["name"]
+    base = h["base_name"] or h["name"]
     k = 2
     while f"{like}-{k}" in w.s["herds"]:
         k += 1
     hid = f"{like}-{k}"
     n = sum(int(v) for v in take.values())
-    milk = min(float(h.get("in_milk", 0.0)), float(take.get("cows", 0)))
+    milk = min(float(h["in_milk"]), float(take.get("cows", 0)))
     w.s["herds"][hid] = {**_kept(h), "name": f"{base}: {n} strays", "base_name": base, "split_of": like, "split_day": w.d,
                          **dict.fromkeys(ROLES, 0), "in_milk": milk, "births": DEFAULTS["births"], "milked": dict(DEFAULTS["milked"]),
                          "watched": DEFAULTS["watched"], "with": None}
     for r, q in take.items():
         w.s["herds"][hid][r] = int(q)
         h[r] = int(h.get(r, 0)) - int(q)
-    h["in_milk"] = round(float(h.get("in_milk", 0.0)) - milk, 4)
+    h["in_milk"] = round(float(h["in_milk"]) - milk, 4)
     h["count"] = head(h)
     w.s["herds"][hid]["count"] = n
     tag_new(w, hid)
@@ -235,7 +282,7 @@ def lose(w, at, hid, role, n=1, recount_=True) -> None:
     h = w.s["herds"][hid]
     left = int(h[role]) - n
     _set(w, at, hid, role, left)
-    if role == "cows" and h.get("in_milk", 0) > left:
+    if role == "cows" and h["in_milk"] > left:
         _set(w, at, hid, "in_milk", float(max(0, left)))
     if recount_:
         recount(w, at, hid)
@@ -310,8 +357,8 @@ def part(w, at, hid, dest, moving, milk_) -> None:
     for r, n in moving.items():
         _set(w, at, hid, r, int(h.get(r, 0)) - n)
         _set(w, at, dest, r, int(g.get(r, 0)) + n)
-    _set(w, at, hid, "in_milk", round(float(h.get("in_milk", 0.0)) - milk_, 4))
-    _set(w, at, dest, "in_milk", round(float(g.get("in_milk", 0.0)) + milk_, 4))
+    _set(w, at, hid, "in_milk", round(float(h["in_milk"]) - milk_, 4))
+    _set(w, at, dest, "in_milk", round(float(g["in_milk"]) + milk_, 4))
     for x in (hid, dest):
         recount(w, at, x)
 
@@ -333,7 +380,7 @@ def merge(w, at, into, hid) -> None:
     for role in ROLES:
         _set(w, at, into, role, int(g.get(role, 0)) + int(h.get(role, 0)))
         _set(w, at, hid, role, 0)
-    _set(w, at, into, "in_milk", round(float(g.get("in_milk", 0)) + float(h.get("in_milk", 0)), 4))
+    _set(w, at, into, "in_milk", round(float(g["in_milk"]) + float(h["in_milk"]), 4))
     _set(w, at, hid, "in_milk", 0.0)
     recount(w, at, into)
     _set(w, at, hid, "count", 0)

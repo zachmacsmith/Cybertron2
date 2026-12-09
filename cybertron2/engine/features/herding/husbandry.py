@@ -33,7 +33,7 @@ def act(here, mind, tech, key, place_name, out, m, tm, a) -> tuple:
         hid = _herd_on(here, key, a, role="cows")
         h = here.herds()[hid]
         mk = h["milked"] if h["milked"]["day"] == here.day else {"day": here.day, "n": 0}
-        n = min(int(y["cows"]), int(round(h.get("in_milk", 0.0))) - mk["n"])
+        n = min(int(y["cows"]), int(round(h["in_milk"])) - mk["n"])
         here.do(HG.milk, hid, here.day, n, here.name)
         return round(n * float(y["each"]) * m, 2), "milk", "", ("herd", hid)
     if k == "slaughter":
@@ -140,7 +140,7 @@ def drive(here, a, party) -> str:
     dest = next((x for x, g in here.herds().items() if x != hid and g["parcel"] == to and g["kind"] == h["kind"]
                  and sorted((c["claimant"], tuple(c["rights"])) for c in here.claims(("herd", x)))
                  == sorted((c[0], tuple(c[1])) for c in claims)), None)
-    milk = min(float(h.get("in_milk", 0.0)), float(moving.get("cows", 0)))
+    milk = min(float(h["in_milk"]), float(moving.get("cows", 0)))
     if whole and dest is None:
         here.do(HG.settle, hid, to)
         if h.get("with"):                                                    # a led beast turned out: let go there (D2-136)
@@ -213,9 +213,9 @@ def feed(w, rec):
             got += GO.use_up(w, node, _fodder_stores(w, hid), fodder, need - got, worth=lambda i: float(ITEMS[i]["fodder"]),   # the
                              why="fodder")[0]                                                                                   # perishable first
         fed = got + 1e-6 >= 0.9 * need
-        hungry = 0 if fed else int(h.get("hungry", 0)) + 1
+        hungry = 0 if fed else int(h["hungry"]) + 1
         HG.hunger(w, node, hid, hungry)
-        milk = float(h.get("in_milk", 0.0))
+        milk = float(h["in_milk"])
         milk -= milk / max(1.0, float(cp["in_milk_share"]) * year)              # a cow is in milk 0.6 of the year after calving
         if hungry >= 2:
             milk *= float(cp["hungry_milk"])
@@ -231,8 +231,8 @@ def feed(w, rec):
             w.event(node, "herd", f"a {ROLE_WORD[role][0]} of {h['name']} died of hunger in the night", about=[f"herd:{hid}"],
                     salience=0.6, tags=["animals", "death"])
             rec["herds"].append((hid, "starved", role))
-        if fed and int(h.get("bulls", 0)) > 0 and int(h.get("cows", 0)) > 0:  # breeding where a bull is with the cows (D4-44)
-            acc = float(h.get("births", 0.0)) + int(h["cows"]) * float(cp["births"]) * float(cp["survive"]) / year
+        if fed and int(h["bulls"]) > 0 and int(h["cows"]) > 0:  # breeding where a bull is with the cows (D4-44)
+            acc = float(h["births"]) + int(h["cows"]) * float(cp["births"]) * float(cp["survive"]) / year
             while acc >= 1.0:
                 acc -= 1.0
                 HG.calve(w, node, hid, w.d)
@@ -260,12 +260,12 @@ def not_ready(here, y, key, p) -> str:
     if not hs:
         return f"there are no beasts on {p['name']}"
     if y == "milk":
-        n = sum(int(round(h.get("in_milk", 0.0))) - (h["milked"]["n"] if h["milked"]["day"] == here.day else 0) for h in hs)
+        n = sum(int(round(h["in_milk"])) - (h["milked"]["n"] if h["milked"]["day"] == here.day else 0) for h in hs)
         if n <= 0:
             by = sorted({x for h in hs if h["milked"]["day"] == here.day for x in h["milked"].get("by") or []})
-            return "no cow there is in milk" if not any(h.get("in_milk", 0) >= 0.5 for h in hs) else \
+            return "no cow there is in milk" if not any(h["in_milk"] >= 0.5 for h in hs) else \
                 "the cows in milk are milked today" + (f": {and_list(by)} milked them" if by else "")
-    if y == "herd" and all(h.get("watched") == here.day and head(h) <= herd_capacity(here.p, h, here.day) for h in hs):
+    if y == "herd" and all(h["watched"] == here.day and head(h) <= herd_capacity(here.p, h, here.day) for h in hs):
         by = sorted({x for h in hs if (h.get("herders") or {}).get("day") == here.day for x in (h["herders"].get("by") or [])})
         return "the beasts there are watched today" + (f": {and_list(by)} {'is' if len(by) == 1 else 'are'} watching them" if by else "")
     return ""
@@ -278,7 +278,7 @@ def unready(here, y, key, p) -> str:
         return f"there are no beasts on {p['name']}"
     if y == "milk":
         h = hs[0]
-        if int(h.get("in_milk", 0)) <= 0:
+        if int(h["in_milk"]) <= 0:
             return "no cow there is in milk"
         if h["milked"]["day"] == here.day and h["milked"]["n"] >= int(h["in_milk"]):
             by = h["milked"].get("by") or []

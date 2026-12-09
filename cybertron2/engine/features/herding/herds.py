@@ -101,7 +101,7 @@ def _fences(w, rec):
 # ---------------------------------------------------------------------- wandering on the node (D2-117, D2-123)
 def held(w, h) -> bool:
     """Herded today: someone did herding work with it."""
-    return h.get("watched") == w.d
+    return h["watched"] == w.d
 
 
 def value(w, h, pid) -> float:
@@ -110,7 +110,7 @@ def value(w, h, pid) -> float:
     dr = HERDS["draw"]
     par = w.s["parcels"][pid]
     n = max(1, HO.head(h))
-    hungry = int(h.get("hungry", 0)) > 0
+    hungry = int(h["hungry"]) > 0
     food = 0.0
     crops = [c for _, _, c in FM.standing(par) if c.get("area_left", 0) > 1e-6]  # every holding's crop (D2-172)
     food += sum(float(c.get("left", 0.0)) for c in crops) * float(HERDS["trample"])
@@ -144,9 +144,9 @@ def gadding(w, h) -> bool:
     """Cattle gadding in the heat (brief 2 K1): a hot, still summer day (the place's weather values, D4-109) with the herd on open
     grazing and no water or wood on its parcel or next to it: the flies drive them through their fence."""
     gd = HERDS.get("gad")
-    if not gd or h.get("kind", "cattle") != "cattle" or w.calendar()["season"] != "summer":
+    if not gd or h["kind"] != "cattle" or w.calendar()["season"] != "summer":
         return False
-    par = w.s["parcels"].get(h.get("parcel")) or {}
+    par = w.s["parcels"].get(h["parcel"]) or {}
     if par.get("cover") not in ("pasture", "meadow"):
         return False
     v = EV.values(w, h["node"])
@@ -170,7 +170,7 @@ def wander(w, hid, rec) -> list:
         return []                                                             # the fence held them
     if gad:
         rec["herds"].append((hid, "gadding", pid))
-    hungry = int(h.get("hungry", 0)) > 0 or gad
+    hungry = int(h["hungry"]) > 0 or gad
     g = w.s["parcels"][pid]["res"].get("grass")
     good = bool(g and g["K"] > 0 and g["S"] / g["K"] >= float(HERDS["good_grass"]))
     far = hungry or drawn(w, h) or not good
@@ -204,13 +204,13 @@ def home_at_dusk(w, hid, rec, rng) -> bool:
     better it is feeding where it stands, so a herd in good feed often stays the night; a shut fence round home lets it back in only at
     its odds."""
     h = w.s["herds"][hid]
-    home = h.get("home")
-    if h.get("parcel") in (None, home) or home not in w.s["parcels"] or w.s["parcels"][home]["node"] != h["node"]:
+    home = h["home"]
+    if h["parcel"] in (None, home) or home not in w.s["parcels"] or w.s["parcels"][home]["node"] != h["node"]:
         return False
-    if int(h.get("hungry", 0)) > 0:
+    if int(h["hungry"]) > 0:
         return False                                                            # a hungry herd stays out after food
     d = HERDS["dusk"]
-    base = float(d["milk"] if float(h.get("in_milk", 0.0)) >= 0.5 else d["dry"])
+    base = float(d["milk"] if float(h["in_milk"]) >= 0.5 else d["dry"])
     fed_here = min(1.0, value(w, h, h["parcel"]))
     if rng.random() >= base * (1.0 - float(d["fed_here"]) * fed_here):
         return False
@@ -261,7 +261,7 @@ def off_road(w, hid, node, rec, why="came"):
     h = w.s["herds"][hid]
     rid = h["node"]
     end = (w.s["roads"][rid].get("ends") or {}).get(node) or LY.default_end(w, node)
-    home = h.get("home") if h.get("home") in w.s["parcels"] and w.s["parcels"][h["home"]]["node"] == node else None
+    home = h["home"] if h["home"] in w.s["parcels"] and w.s["parcels"][h["home"]]["node"] == node else None
     pid = home or (end["parcels"] or LY.parcels_of(w, node))[0]
     HO.off_road(w, rid, node, hid, pid, w.d, stray=not home)
     rec["herds"].append((hid, "home" if home else "strayed to", node))
@@ -308,7 +308,7 @@ def _road_carcass(w, hid, role, rid, pos, rng) -> str:
         return ""                                                               # it wandered off to die where nobody will find it
     h = w.s["herds"][hid]
     holders = [c["claimant"] for c in w.claims_on(("herd", hid))]
-    return TH.leave_carcass(w, rid, HO.ROLE_WORD[role][0], h.get("base_name") or h["name"], holders, "road",
+    return TH.leave_carcass(w, rid, HO.ROLE_WORD[role][0], h["base_name"] or h["name"], holders, "road",
                             TECHNIQUES["slaughter"]["yield"]["gives"][role], stretch=pos,
                             hidden="off the road" if u < float(cr["none"]) + float(cr["hidden"]) else None)
 
@@ -413,7 +413,7 @@ def _merge(w, rec):
     for hid, h in sorted(w.s["herds"].items()):
         of = h.get("split_of")
         g = w.s["herds"].get(of)
-        if not of or not g or HO.head(h) <= 0 or h.get("with") or int(h.get("split_day", -1)) >= w.d or h["node"] != g["node"] or h.get("parcel") is None or h.get("parcel") != g.get("parcel"):
+        if not of or not g or HO.head(h) <= 0 or h.get("with") or int(h.get("split_day", -1)) >= w.d or h["node"] != g["node"] or h["parcel"] is None or h["parcel"] != g["parcel"]:
             continue
         HO.merge(w, h["node"], of, hid)
         rec["herds"].append((hid, "rejoined", of))
@@ -433,9 +433,9 @@ def pack_ox_for(w, name, want=None):
         holders = {c["claimant"] for c in w.claims_on(("herd", hid))}
         return bool(holders) and not (mine & holders)
     for hid, h in sorted(w.s["herds"].items(), key=lambda kv: (others(kv[0]), kv[0])):
-        if h["node"] != node or int(h.get("oxen", 0)) < 1:
+        if h["node"] != node or int(h["oxen"]) < 1:
             continue
-        names = {h["name"].lower().removeprefix("the "), str(h.get("base_name") or "").lower().removeprefix("the "), "ox", "the ox",
+        names = {h["name"].lower().removeprefix("the "), str(h["base_name"] or "").lower().removeprefix("the "), "ox", "the ox",
                  "pack ox", "oxen", hid}
         if not want or want in names or want in ("yes", "true", "an ox", "the pack ox") or any(want in x for x in names if x):
             return hid
@@ -443,7 +443,7 @@ def pack_ox_for(w, name, want=None):
 
 
 def pack_oxen(w, name) -> int:
-    return sum(int(h.get("oxen", 0)) for h in w.s["herds"].values() if h.get("with") == name and h.get("pack") and HO.head(h) > 0)
+    return sum(int(h["oxen"]) for h in w.s["herds"].values() if h.get("with") == name and h.get("pack") and HO.head(h) > 0)
 
 
 def let_go(w, hid, rec=None, why="let go") -> None:
@@ -500,7 +500,7 @@ def feed_pack(w) -> list:
             HO.hunger(w, h["node"], hid, 0)
             out.append((hid, "hay"))
         else:
-            HO.hunger(w, h["node"], hid, int(h.get("hungry", 0)) + 1)
+            HO.hunger(w, h["node"], hid, int(h["hungry"]) + 1)
             RD.note(w, lead, "no grass on the way and no hay: the ox went hungry", first=True)
             out.append((hid, "hungry"))
     return out
@@ -513,11 +513,11 @@ def remember(w, name, hid, how) -> None:
     k = MD.slot(w, name, "beasts", {})
     if how == "missing":
         r = k.get(hid) or {"name": h["name"], "words": HO.herd_words(h)}
-        home = w.s["parcels"].get(h.get("home") or "", {}).get("name", "their pasture")
+        home = w.s["parcels"].get(h["home"] or "", {}).get("name", "their pasture")
         k[hid] = {**r, "where": f"not on {home}; where they are you do not know", "day": w.d, "how": "missing"}
         return
-    where = w.s["parcels"][h["parcel"]]["name"] if h.get("parcel") in w.s["parcels"] else "on the road"
-    k[hid] = {"name": h["name"], "words": HO.herd_words(h), "where": f"on {where}" if h.get("parcel") else where,
+    where = w.s["parcels"][h["parcel"]]["name"] if h["parcel"] in w.s["parcels"] else "on the road"
+    k[hid] = {"name": h["name"], "words": HO.herd_words(h), "where": f"on {where}" if h["parcel"] else where,
               "day": -1 if how == "known" else w.d, "how": how}
     root = hid.split("-")[0]                                                    # seeing the beasts, one counts them: groups that are
     for other in [x for x in k if x != hid and x.split("-")[0] == root]:        # no more (rejoined, led off, dead) leave one's list
