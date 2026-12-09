@@ -122,7 +122,10 @@ READS = {  # per record kind: places that reach it from outside its owner
 # 392 -> 388, the imports of herds inside world, here and farm replaced by the interface at each file's top.
 # herd husbandry into herding (9 Dec, DA-24): the largest import cycle 39 -> 40, husbandry.py one more module in the same cycle
 # (moved from farm.py, which was in it), no new dependency.
-OTHER = {"largest import cycle": 40, "imports inside functions": 388, "wild imports out of its folder": 141, "modules wild imports": 35, "wild slot kinds": 19,
+# herding's signs into herding (9 Dec, DA-24): the largest cycle 40 -> 41 (herding/signs.py, moved from signs.py, in the same
+# cycle); imports inside functions 388 -> 390 (herding's interface loads its signs on first use; the run record finds each
+# feature's sign tables).
+OTHER = {"largest import cycle": 41, "imports inside functions": 390, "wild imports out of its folder": 141, "modules wild imports": 35, "wild slot kinds": 19,
          "core reads of the packages": 48,
          "woods imports out of its folder": 6, "modules woods imports": 6, "woods slot kinds": 5}
 
@@ -131,8 +134,8 @@ OTHER = {"largest import cycle": 40, "imports inside functions": 388, "wild impo
 # and modules outside the engine importing it; the names they use; the outside modules importing any module of it but its public
 # interface (every importer, until it has one); reads of its records from outside the folder. Each only falls.
 FEATURES = {
-    "herding": {"core": 9, "features": 2, "outside": 0, "names": 31, "past interface": 0, "reads": 66},
-    "farming": {"core": 14, "features": 3, "outside": 6, "names": 51, "past interface": 23, "reads": 0},   # herding's husbandry: grazed stubble (item 2)
+    "herding": {"core": 9, "features": 2, "outside": 0, "names": 33, "past interface": 0, "reads": 59},
+    "farming": {"core": 14, "features": 4, "outside": 6, "names": 51, "past interface": 24, "reads": 0},   # herding's husbandry and signs (item 2)
     "building": {"core": 10, "features": 3, "outside": 3, "names": 68, "past interface": 16, "reads": 347},
     "wild": {"core": 1, "features": 0, "outside": 3, "names": 21, "past interface": 4, "reads": 0},
     "woods": {"core": 0, "features": 0, "outside": 2, "names": 4, "past interface": 2, "reads": 0},
