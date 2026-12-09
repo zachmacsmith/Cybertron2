@@ -20,6 +20,7 @@ review 02u
 
 
 ## Mentioned by
+- [[QA-66 Whether what one can carry is the best of foot, a pack, a cart and a…|Whether what one can carry is the best of foot, a pack, a cart and a… (QA-66)]]
 - [[C-1 Carrying capacity|Carrying capacity (C-1)]]
 - [[Proposal the economy plan for cybertron2|Proposal: the economy plan for cybertron2]]
 - [[The engine overhaul the process model, its calibration, and the…|The engine overhaul: the process model, its calibration, and the…]]

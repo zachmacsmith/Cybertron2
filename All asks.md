@@ -140,7 +140,7 @@
 - [[Q-RR3 The human player's first interface|The human player's first interface (Q-RR3)]] (open)
 - [[Q-RR5 A replay test with shuffled completion order of model calls|A replay test with shuffled completion order of model calls (Q-RR5)]] (open)
 
-## Closed (134)
+## Closed (137)
 - [[Q-247 Opus heads and Haiku households in Fallowmere andor the Scattering|Opus heads and Haiku households in Fallowmere and/or the Scattering (Q-247)]]
 - [[Q-245 Whether to fix take's matching|Whether to fix take's matching (Q-245)]]
 - [[Q-237 Whether a child raised in the other people's household is played by…|Whether a child raised in the other people's household is played by… (Q-237)]]
@@ -184,8 +184,11 @@
 - [[Q-70 Adopt the food values on one basis, and fix the runs, the weir and…|Adopt the food values on one basis, and fix the runs, the weir and… (Q-70)]]
 - [[Q-69 The basis for food and work|The basis for food and work (Q-69)]]
 - [[Q-66 The nutrition worlds|The nutrition worlds (Q-66)]]
+- [[QA-66 Whether what one can carry is the best of foot, a pack, a cart and a…|Whether what one can carry is the best of foot, a pack, a cart and a… (QA-66)]]
 - [[Q-65 Delete the 16 empty branches|Delete the 16 empty branches (Q-65)]]
+- [[QA-65 Whether a house's fire burns from its store and the woodpile at its…|Whether a house's fire burns from its store and the woodpile at its… (QA-65)]]
 - [[Q-64 The records as items with rendered views, one tool and a skill…|The records as items with rendered views, one tool and a skill… (Q-64)]]
+- [[QA-64 Whether applying a primitive that an owner defines|Whether applying a primitive that an owner defines (QA-64)]]
 - [[Q-63 A commit schema|A commit schema (Q-63)]]
 - [[QA-63 Whether the herd reads outside the owner may rise when the owner…|Whether the herd reads outside the owner may rise when the owner… (QA-63)]]
 - [[QA-62 Whether the wild's imports into the engine may rise by one module|Whether the wild's imports into the engine may rise by one module (QA-62)]]

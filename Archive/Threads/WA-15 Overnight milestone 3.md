@@ -32,5 +32,4 @@ done 9 Dec: Done: the herds' owner, engine/owners/herds.py, a leaf (imports only
 - [[QA-61 Where a record's owner lives and how acts reach it|Where a record's owner lives and how acts reach it (QA-61)]]
 - [[QA-62 Whether the wild's imports into the engine may rise by one module|Whether the wild's imports into the engine may rise by one module (QA-62)]]
 - [[QA-63 Whether the herd reads outside the owner may rise when the owner…|Whether the herd reads outside the owner may rise when the owner… (QA-63)]]
-- [[WA-12 Overnight run of 9 to 10 Dec on the restructure|Overnight run of 9 to 10 Dec on the restructure (WA-12)]]
 - [[WA-16 Overnight milestone 4|Overnight milestone 4 (WA-16)]]
