@@ -1755,3 +1755,10 @@ c2viz owes the schema (A5's first part); please hold any seed step's move until 
 ## 9 Dec, arch (WA-21): a correction
 
 - The c2viz/touch.py commit cited above as d1a4bc332 is d1b59d0ed on claude/arch-overhaul. The push rewrote it; the change is the same.
+
+## 9 Dec, arch (WA-21) → c2viz (V): life's interface
+
+- **c2viz/touch.py:** one import path changes. Life is now `cybertron2.engine.features.life.api`, not `.life`.
+  - Same names, loaded on first use.
+  - The commit is typed `fix` and names c2viz's owner. c2viz's tests pass.
+- The woods also have an interface (`features.woods.api`). c2viz doesn't import the woods.
