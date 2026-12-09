@@ -1,7 +1,8 @@
 """Goods in the open are seen by their bulk; a close look judges how much within a band, one who attends to them counts them; a large
 store spoiling in the open smells, then draws rats; a fitting begun shows on its building (heap-sizes proposal)."""
 from cybertron2.engine import day as DY
-from cybertron2.engine import buildings as BL, perceive as PC, signs as SG, things as TH
+from cybertron2.engine import perceive as PC, signs as SG, things as TH
+from cybertron2.engine.building import buildings as BL
 from cybertron2.engine.here import Here
 from cybertron2.engine.world import World, load_spec
 
