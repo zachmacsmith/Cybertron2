@@ -73,8 +73,7 @@ def seed_knowledge(w) -> None:
             m["kin"][x] = {"rel": rel, "lives": lives, "household": hh, "alive": True, "seen": None}
         home = next((w.s["buildings"][b]["node"] for b in w.homes(name)), a["at"])
         mine = {name, w.household_of(name)}                                     # one's household's beasts, as one knows them at the
-        for hid in HG.held_by(w, mine):                                          # start (livestock.md "What agents see")
-            HG.remember(w, name, hid, "known")
+        HG.remember_at_start(w, name, mine)                                     # start (livestock.md "What agents see")
         from cybertron2.engine import memory as MEM
         from cybertron2.engine.features.life import life as LF
         for c in w.spec.get("customs") or []:                                   # customs are lines kept for good (D4-64), seeded to
@@ -550,15 +549,7 @@ def evening(w, attend: dict, today: dict, skip=None) -> dict:
                     text = min(rows, key=lambda g: int(str(g.get("sign", "#0")).rsplit("#", 1)[-1] or 0))["text"] if rows else text
                 TH.remember(w, name, f["thing"], "saw", text=text, close=f.get("reach") == "near")
         mine = {name, w.household_of(name)}                                     # what one saw of one's own beasts
-        for f in con + notice + att:
-            if f.get("missing") and HG.exists(w, f["missing"]):
-                HG.remember(w, name, f["missing"], "missing")
-            for sub in f.get("about") or []:
-                if sub.startswith("herd:") and HG.exists(w, sub[5:]) and mine & {c["claimant"] for c in w.claims_on(("herd", sub[5:]))}:
-                    HG.remember(w, name, sub[5:], "saw")
-        for key in today["worked"].get(name, []):                               # one worked with them: herding, milking, driving
-            for hid in HG.held_on(w, mine, key):
-                HG.remember(w, name, hid, "with")
+        HG.notice_own(w, name, mine, con + notice + att, today["worked"].get(name, []))
         for f in con + notice + att:
             if f.get("land"):
                 for sub in f["about"]:

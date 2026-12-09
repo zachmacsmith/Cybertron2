@@ -528,3 +528,29 @@ def remember(w, name, hid, how) -> None:
 def leading(w, name) -> list:
     """The beasts one is leading, here with one (D2-136): [(id, name, oxen)]."""
     return [(hid, w.s["herds"][hid]["name"], int(w.s["herds"][hid].get("oxen", 0))) for hid in led_by(w, name)]
+
+
+def remember_at_start(w, name, mine) -> None:
+    """One's household's beasts, as one knows them at the start (livestock.md "What agents see")."""
+    for hid in HO.held_by(w, mine):
+        remember(w, name, hid, "known")
+
+
+def notice_own(w, name, mine, facts, worked) -> None:
+    """What one saw today of one's own beasts (a fact about them, or their pasture found empty) and the beasts one worked with
+    (herding, milking, driving: the parcels one worked)."""
+    for f in facts:
+        if f.get("missing") and HO.exists(w, f["missing"]):
+            remember(w, name, f["missing"], "missing")
+        for sub in f.get("about") or []:
+            if sub.startswith("herd:") and HO.exists(w, sub[5:]) and mine & {c["claimant"] for c in w.claims_on(("herd", sub[5:]))}:
+                remember(w, name, sub[5:], "saw")
+    for key in worked:
+        for hid in HO.held_on(w, mine, key):
+            remember(w, name, hid, "with")
+
+
+def led_name(w, who):
+    """The name of the beasts one leads first (D2-136), else None."""
+    led = led_by(w, who)
+    return HO.name_of(w, led[0]) if led else None

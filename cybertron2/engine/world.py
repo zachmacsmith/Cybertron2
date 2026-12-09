@@ -773,8 +773,7 @@ PRIMITIVES = {
     "add_res": (PA.p_add_res, _r("parcel", "parcel")),
     "wear": (GO.p_wear, _rc("container")),
     "set": (p_set, lambda kw: [tuple(kw["ref"])]),
-    "new_herd": (HG.p_new_herd, lambda kw: [("herd", kw["like"]), ("parcel", kw["parcel"])]),
-    "split_herd": (HG.p_split_herd, lambda kw: [("herd", kw["like"])]),
+    **HG.PRIMITIVES,                                                            # new_herd, split_herd (herding's records)
     "admit": (p_admit, _r("person", "person")),
     "leave": (p_leave, _r("person", "person")),
     "found": (p_found, _r("person", "person")),

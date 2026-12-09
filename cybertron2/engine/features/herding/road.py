@@ -179,3 +179,16 @@ def register_fuse() -> tuple:
     """The fuse kinds of herds on the road: registered by the decorators above when this module loads. The day calls this as it loads,
     so the kinds are there before any night's fuse, as when they lived in roads.py."""
     return ("herd", "split")
+
+
+def road_morning(w) -> list:
+    """The herds on the roads before the parties move: herds a party accompanies go with it (D2-127); a pack ox grazes or eats hay
+    from the load (D2-136). What the pack oxen ate, for the night's record."""
+    HE.follow(w)
+    return HE.feed_pack(w)
+
+
+def on_the_road(w, today, rec, members, t, pos) -> None:
+    """A party's herds on its stretch tonight: a herd found loose, then groups breaking off a herd it drives."""
+    road_finds(w, today, rec, members, t, pos)
+    road_splits(w, today, rec, members, t, pos)

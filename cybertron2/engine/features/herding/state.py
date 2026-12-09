@@ -246,6 +246,11 @@ def p_split_herd(w, like, take):
     return hid
 
 
+
+# The primitives that make a herd, as the store's table holds them: {name: (primitive, the records it touches)}.
+PRIMITIVES = {"new_herd": (p_new_herd, lambda kw: [("herd", kw["like"]), ("parcel", kw["parcel"])]),
+              "split_herd": (p_split_herd, lambda kw: [("herd", kw["like"])])}
+
 # ---------------------------------------------------------------------- what happens to a herd
 def _set(w, at, hid, field, value):
     w.apply("set", at, ref=("herd", hid), field=field, value=value)

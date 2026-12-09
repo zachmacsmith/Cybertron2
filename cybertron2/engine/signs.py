@@ -963,8 +963,7 @@ def person_context(here, who):
     from cybertron2.engine.features.life import life as LF
     p = w.s["people"][who]
     x.babies = bool(LF.infants_of(w, who)) and p.get("sex") == "f"
-    led = HG.led_by(w, who)
-    x.led = HG.name_of(w, led[0]) if led else None
+    x.led = HG.led_name(w, who)
     x.arrived = p.get("arrived") == here.day
     x.weather = here.weather()
     d, L = LF.days_old(w, who), LF.lifespan(w)

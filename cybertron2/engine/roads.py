@@ -142,8 +142,7 @@ def night(w, today) -> dict:
     today["road"] = {"meetings": [], "finds": [], "crossings": [], "fed": {}}
     today["road"].update(herds=[], splits=[])
     ps = parties(w)
-    HG.follow(w)                                                            # herds a party accompanies go with it (D2-127)
-    rec["pack"] = HG.feed_pack(w)                                           # a pack ox grazes or eats hay from the load (D2-136)
+    rec["pack"] = HG.road_morning(w)                                        # herds go with their party; pack oxen eat (D2-127, D2-136)
     for key, members in ps.items():
         t = w.s["people"][members[0]]["transit"]
         pos = position(w, t)
@@ -152,8 +151,7 @@ def night(w, today) -> dict:
             _landmark(w, today, rec, members, t, pos, lm)
         _notices(w, members, t, pos, ps)
         _finds(w, today, rec, members, t, pos)
-        HG.road_finds(w, today, rec, members, t, pos)
-        HG.road_splits(w, today, rec, members, t, pos)
+        HG.on_the_road(w, today, rec, members, t, pos)                      # herds found, and groups breaking off (herding)
     _meetings(w, today, rec, ps)
     for key, members in ps.items():                                         # what each party leaves behind it (D2-88)
         t = w.s["people"][members[0]]["transit"]
