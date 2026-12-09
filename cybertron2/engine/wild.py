@@ -13,6 +13,7 @@ Hunts, groups near people, traces and signs come in phase 3 (wild_layer.md §6).
 """
 from __future__ import annotations
 
+import copy
 import math
 
 import numpy as np
@@ -2079,7 +2080,7 @@ def _groups(w, m, st) -> dict:
                 pick = tg[0] if (g.get("target") in dict(tg) or rng.random() < 0.75) else tg[int(rng.random() * len(tg))]
                 if g.get("target") in dict(tg) and knows:
                     pick = (g["target"], dict(tg)[g["target"]])
-                g["target"], g["parcel"], g["what"], g["trow"] = pick[0], pick[1], trow.get("what", "crop"), {"what": "crop", **trow}
+                g["target"], g["parcel"], g["what"], g["trow"] = pick[0], pick[1], trow.get("what", "crop"), {"what": "crop", **copy.deepcopy(trow)}   # its own (WB-4)
                 if knows:
                     g["pos"], g["raid"] = "ready", w.d + 1                  # straight back; the damage was the sign
                 else:
