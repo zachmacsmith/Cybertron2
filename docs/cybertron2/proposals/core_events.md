@@ -17,7 +17,8 @@ Four primitives in `engine/world.py` change several features' records at once, e
 The proposal (revised 9 Dec under DA-22 and DA-23): each primitive keeps only what is the kernel's (the person's core record, the
 goods, the claims); **every feature that answers the event declares its answer in its own manifest, as a package hook point the
 primitive calls where it now calls that feature's code** (`person.died`, `person.born`, `plots.moved`; `building.made` already is
-one). The feature's writes and its behaviour stay in one place, and `world.py` no longer imports it.
+one). The feature's writes and its behaviour stay in one place, and `world.py` no longer calls it for the event. It does not cut the
+import cycle: `world.py` still imports life for a person's stage, weight carried and units (checked 9 Dec).
 
 ## The proposal
 
