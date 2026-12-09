@@ -142,9 +142,10 @@ READS = {  # per record kind: places that reach it from outside its owner
 # answers the herds on a parcel too (on_parcel).
 # herding's features 2 -> 3, reads 20 -> 18 (9 Dec): the woods ask grazing_at where they read herd records (a dependency the
 # reads hid, now an import of herding's interface); the stray incident moved from day.py into herding.
+# woods imports out of its folder 6 -> 7, modules 6 -> 7 (9 Dec): the same import, herding's interface (forests.py).
 OTHER = {"largest import cycle": 39, "imports inside functions": 391, "wild imports out of its folder": 140, "modules wild imports": 34, "wild slot kinds": 19,
          "core reads of the packages": 48,
-         "woods imports out of its folder": 6, "modules woods imports": 6, "woods slot kinds": 5}
+         "woods imports out of its folder": 7, "modules woods imports": 7, "woods slot kinds": 5}
 
 
 # Each feature as code outside its folder reaches it (DA-24; tools/arch_measure.feature_use): the core's modules, other features'
