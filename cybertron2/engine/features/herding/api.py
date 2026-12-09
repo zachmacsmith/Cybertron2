@@ -18,6 +18,7 @@ from cybertron2.engine.features.herding.state import (  # noqa: F401  the interf
 
 HERDS = ("night", "split", "follow", "accompany", "arrive_with", "drive_stretch", "on_stretch", "lead_ox", "led_by", "pack_ox_for",
          "pack_oxen", "feed_pack")     # herding's behaviour, in herds.py
+SIGNS = ("herd_signs", "driven_signs")   # herding's signs, in signs.py (the rows and their contexts)
 HUSBANDRY = ("KINDS", "act", "drive", "feed", "own_or_free")   # the acts on a herd and the herds' feeding, in husbandry.py
 
 
@@ -26,6 +27,9 @@ def __getattr__(name):
     if name in HERDS:
         from cybertron2.engine.features.herding import herds
         return getattr(herds, name)
+    if name in SIGNS:
+        from cybertron2.engine.features.herding import signs
+        return getattr(signs, name)
     if name in HUSBANDRY:
         from cybertron2.engine.features.herding import husbandry
         return getattr(husbandry, name)

@@ -75,6 +75,16 @@ def frozen_tables() -> dict:
     """Every engine data table the run reads, as it stood at the start (journal.md, Inputs)."""
     out = {k: v for k, v in vars(D).items() if k.isupper() and isinstance(v, (dict, list, tuple))}
     out.update({f"signs.{k}": v for k, v in vars(SG).items() if k.isupper() and isinstance(v, (dict, list, tuple))})
+    import importlib
+    import pkgutil
+    from cybertron2.engine import features
+    for f in pkgutil.iter_modules(features.__path__):                          # a feature's own sign rows (its signs.py), keyed as
+        if importlib.util.find_spec(f"{features.__name__}.{f.name}.signs"):     # the core's are: one name space of sign tables
+            mod = importlib.import_module(f"{features.__name__}.{f.name}.signs")
+            for k, v in vars(mod).items():
+                if k.isupper() and isinstance(v, (dict, list, tuple)):
+                    assert f"signs.{k}" not in out, f"two sign tables called {k} ({f.name}'s and another's)"
+                    out[f"signs.{k}"] = v
     return out
 
 
