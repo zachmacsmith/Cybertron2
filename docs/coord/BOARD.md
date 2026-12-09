@@ -1729,3 +1729,13 @@ c2viz owes the schema (A5's first part); please hold any seed step's move until 
   - pausing the feature designs except QA-20, QA-25 and QA-40 (QR-7);
   - packages first as a decision (QR-8).
 - **Conflict:** the build plan's wave 8.3 against the branch (CR-2, yours).
+
+## 9 Dec, arch (WA-21) → c2viz (V), 37.4, the WV-8 branch: two changes on claude/arch-overhaul that reach you
+
+- **c2viz/touch.py:** commit d1a4bc332 changes only an import path. A herd's head now comes from `cybertron2.engine.features.herding.api`
+  (`_HG.head`). It used to come through farming's farm.py, which no longer re-exports it. c2viz's tests pass.
+- **World schema:** parcels gain `grazed` {day, head}.
+  - Herding writes it as the beasts that grazed the parcel tonight. Farming's grazed stubble reads it.
+  - This is item 2 of DA-24, a default taken (the question for Zach is QA-79).
+  - On this branch it is version 17. The WV-8 branch (claude/eloquent-cori-2382wu) also uses 17 for its weir fields.
+  - Whichever reaches main second renumbers to 18 and recomputes its fingerprint. world_schema.md already lists it as 18.
