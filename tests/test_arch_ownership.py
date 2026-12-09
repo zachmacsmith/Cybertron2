@@ -42,7 +42,7 @@ READS = {  # per record kind: places that reach it from outside its owner
     "containers": 192,
     "events": 9,
     "farming": 0,
-    "herds": 109,
+    "herds": 81,
     "institutions": 44,
     "know": 18,
     "life": 0,
@@ -226,7 +226,7 @@ READS = {  # per record kind: places that reach it from outside its owner
 # signs, seed, night, words) in the cycle the core already formed, each counted as on its lane (41 -> 47); imports inside
 # functions 306 -> 298, the wild 107 -> 106 and 34 -> 33 and parcels reads 369 -> 367, both lanes' falls together.
 OTHER = {"largest import cycle": 48, "imports inside functions": 298, "wild imports out of its folder": 106, "modules wild imports": 33, "wild slot kinds": 19,
-         "core reads of the packages": 48,
+         "core reads of the packages": 42,
          "woods imports out of its folder": 7, "modules woods imports": 7, "woods slot kinds": 5}
 
 
