@@ -48,6 +48,7 @@ started
 - [[WA-6 Checks and CI for the overhaul|Checks and CI for the overhaul (WA-6)]]
 - [[WA-9 Behaviour fixes for leftovers 13 to 18|Behaviour fixes for leftovers 13 to 18 (WA-9)]]
 - [[WB-2 The replay safety net|The replay safety net (WB-2)]]
+- [[LB-3 The behaviour CI job takes 10 to 15 minutes since 9 Dec|The behaviour CI job takes 10 to 15 minutes since 9 Dec (LB-3)]]
 - [[OA-6 Trimming the codebase further|Trimming the codebase further (OA-6)]]
 - [[OA-9 Two further cuts for Zach's yes|Two further cuts for Zach's yes (OA-9)]]
 - [[OA-10 One behaviour-fix PR for leftovers 13, 14, 15 and 18|One behaviour-fix PR for leftovers 13, 14, 15 and 18 (OA-10)]]
