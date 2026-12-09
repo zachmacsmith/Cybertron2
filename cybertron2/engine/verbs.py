@@ -5,6 +5,7 @@ for making, one for building.
 Each handler: (here, mind, a) -> result line. Refusals name what is short and cost nothing.
 """
 from __future__ import annotations
+from cybertron2.engine.owners import dead as DE
 from cybertron2.engine.owners import herds as HO
 
 import math
@@ -450,13 +451,10 @@ def _bury(here, cid, cairn, a) -> str:
     spot = here.spot_name(c)
     if cairn:
         AC.consume(here, a["_mods"].get("inputs") or {})
-        here.apply("set_thing", cid=cid, field="cairn", value=True)
-        here.apply("set_thing", cid=cid, field="cairn_day", value=here.day)   # for its signs
-        here.apply("set_thing", cid=cid, field="cairn_by", value=here.name)
+        here.do(DE.cairn, cid, here.day, here.name)
         if c.get("buried") is not None:
             return f"You raised a cairn of stones over the grave of {c['of']} at {spot}."
-        here.apply("set_thing", cid=cid, field="buried", value=here.day)
-        here.apply("set_thing", cid=cid, field="grave", value=None)
+        here.do(DE.under_cairn, cid, here.day)
         return f"You buried {c['of']} at {spot} under a cairn of stones."
     need = here.bury_units(cid)
     g = dict(c.get("grave") or {})
@@ -466,14 +464,11 @@ def _bury(here, cid, cairn, a) -> str:
     by = list(dict.fromkeys(list(g.get("by") or []) + [here.name]))
     others = [x for x in by if x != here.name]
     if done >= (0.5 if shallow else 1.0) - 1e-6:
-        here.apply("set_thing", cid=cid, field="buried", value=here.day)
-        here.apply("set_thing", cid=cid, field="cairn", value=False)
-        here.apply("set_thing", cid=cid, field="grave", value=None)
-        here.apply("set_thing", cid=cid, field="depth", value="shallow" if done < 1.0 - 1e-6 else "deep")
+        here.do(DE.in_grave, cid, here.day, "shallow" if done < 1.0 - 1e-6 else "deep")
         return (f"You finished the grave and buried {c['of']} at {spot}" + (f"; {', '.join(others)} dug it with you" if others else "")
                 + (", shallow: beasts may dig it up" if done < 1.0 - 1e-6 else "")
                 + ". A cairn of stones can be raised over it later (3 stone).")
-    here.apply("set_thing", cid=cid, field="grave", value={"done": done, "by": by, "day": here.day, "began": g.get("began", here.day)})
+    here.do(DE.dug_at, cid, {"done": done, "by": by, "day": here.day, "began": g.get("began", here.day)})
     left = here.grave_left(cid)
     return (f"You dug at the grave of {c['of']} at {spot}: {TH.grave_words(done)} (about {left} more unit{'s' if left != 1 else ''} "
             f"of digging{' in the frozen ground' if here.cold() else ''}). Anyone can help dig it, and the work keeps for another day.")
@@ -506,7 +501,7 @@ def _burn(here, cid) -> str:
     for item, q in sorted(c["goods"].items()):
         if q > 1e-9:
             here.apply("destroy", src=cid, item=item, qty=q, why="burned")
-    here.apply("set_thing", cid=cid, field="burnt", value=here.day)
+    here.do(DE.burnt, cid, here.day)
     spot = here.spot_name(c)
     here.event("work", f"{here.name} burned the dead {c['beast']} at {spot}; the smoke of it went up", salience=0.4,
                tags=["animals"], about=[f"parcel:{c['parcel']}"] if c.get("parcel") else [])

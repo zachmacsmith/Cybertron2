@@ -310,6 +310,7 @@ takes L-100 and up. Rows below L-60 keep their numbers.
 | ~~QA-61~~<!--r:f60c91--> | **Where a record's owner lives and how acts reach it: (a) a leaf module per record under engine/owners/, knowing only the store, which acts call through here.do(op, ...) and the night and the wild call directly; (b) methods on World; (c) a class per record holding the world** | | arch |
 | ~~QA-62~~<!--r:490501--> | **Whether the wild's imports into the engine may rise by one module (27 to 28, 137 to 138 statements) when its herd writes go through the herds' owner: the ceiling raised with the cause, or the wild's herd deaths routed through a slot** | | arch |
 | ~~QA-63~~<!--r:ab4307--> | **Whether the herd reads outside the owner may rise when the owner moves out of engine/herds.py (85 to 109: herds.py's own reads of herds now count as outside), or the reads ceiling counts from the new owner** | | arch |
+| ~~QA-64~~<!--r:294ef3--> | **Whether applying a primitive that an owner defines (w.apply('create', ...), 'destroy', 'transfer', 'wear', 'new_thing'; 'new_herd', 'split_herd') is a call of that owner's operation, or each call must be wrapped in a named function of the owner; generic setters (set, set_thing, gear_night) count as writes either way** | | arch |
 
 ## Offers and promises
 

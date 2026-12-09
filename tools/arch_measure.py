@@ -37,6 +37,11 @@ OWNERS = {
     "mind": ("engine/minds.py",),
 }
 
+# Fields of a thing (a container of another kind than hands or a stock) that are another record's, written by the generic setters
+# (set_thing, gear_night) only from that record's owner: the dead's (remains, carcasses).
+FACETS = {f: "engine/owners/dead.py" for f in ("cairn", "cairn_day", "cairn_by", "buried", "grave", "depth", "eaten", "burnt",
+                                                "dug", "cached", "birds")}
+
 # The world's state keys that are records.
 KINDS = ("acts", "agreements", "books", "buildings", "claims", "containers", "events", "herds", "institutions", "know", "life",
          "mind", "nodes", "offers", "parcels", "people", "roads", "waters", "wild")
@@ -209,7 +214,7 @@ def access_sites(only=None):
                         if k:
                             for name in _targets(t):
                                 alias.setdefault(name, k)
-            writes, reads = set(), set()
+            writes, reads, facet = set(), set(), {}
             for n in nodes:
                 tgts = []
                 if isinstance(n, (ast.Assign, ast.Delete)):
@@ -236,13 +241,17 @@ def access_sites(only=None):
                         if prim == "set":
                             ref = next((kw.value for kw in n.keywords if kw.arg == "ref"), None)
                             k = SET_KINDS.get(_const(ref.elts[0])) if isinstance(ref, ast.Tuple) and ref.elts else "unknown"
+                        if prim in ("set_thing", "gear_night"):
+                            fo = FACETS.get(_const(next((kw.value for kw in n.keywords if kw.arg == "field"), None)))
+                            if fo:
+                                facet[n.lineno] = fo
                         if k:
                             writes.add((k, n.lineno))
                 k = _access(n, s_names)
                 if k:
                     reads.add((k, n.lineno))
             for k, line in writes:
-                if not _owner(k, rel):
+                if not (rel == facet[line] if line in facet else _owner(k, rel)):
                     sites.append((k, rel, line, "write"))
             for k, line in reads - writes:
                 if not _owner(k, rel):

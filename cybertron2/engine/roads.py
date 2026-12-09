@@ -10,6 +10,7 @@ track unless its world says otherwise (D2-122); a road made bare holds nothing (
 Positions are counted from the road's `a` end: a party on its k-th stretch from its own start is at k (from a) or n+1-k (from b).
 """
 from __future__ import annotations
+from cybertron2.engine.owners import dead as DE
 from cybertron2.engine.owners import herds as HO
 
 from types import SimpleNamespace
@@ -729,7 +730,7 @@ def _ch_bury(w, today, name, e, a):
     c = w.s["containers"].get(e["thing"])
     if not c or not c.get("body"):
         raise Refused("there is no body to bury")
-    w.apply("set_thing", e["road"], cid=e["thing"], field="buried", value=w.d)
+    DE.by_the_road(w, e["road"], e["thing"], w.d)
     return f"You buried {c['of']} by the road."
 
 

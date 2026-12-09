@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import math
 
+from cybertron2.engine.owners import dead as DE
 from cybertron2.engine import minds as MD
 from cybertron2.engine import environment as EV, knowledge as KN
 from cybertron2.engine.data import COVERS, ITEMS, NOTICING, TECHNIQUES, THINGS
@@ -254,7 +255,7 @@ def eat_flesh(w, cid, q, why) -> float:
     if q <= 1e-9:
         return 0.0
     if c.get("body"):
-        w.apply("set_thing", place, cid=cid, field="eaten", value=round(float(c.get("eaten", 0.0)) + q / float(THINGS["body_mass"]), 4))
+        DE.eaten(w, place, cid, round(float(c.get("eaten", 0.0)) + q / float(THINGS["body_mass"]), 4))
         return q
     for item in FLESH:
         x = float(c["goods"].get(item, 0.0))

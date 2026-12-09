@@ -12,6 +12,7 @@
 Hunts, groups near people, traces and signs come in phase 3 (wild_layer.md §6).
 """
 from __future__ import annotations
+from cybertron2.engine.owners import dead as DE
 from cybertron2.engine.owners import goods as GO
 from cybertron2.engine.owners import herds as HO
 
@@ -1634,17 +1635,14 @@ def _raid(w, g, np_, kind, t, tgt, parcel, scare, rng) -> dict:
             return {"ate": 0.0}
         out = {}
         if c.get("depth") == "shallow" and c.get("dug") is None:          # a shallow grave dug open: what is left of it lies open
-            w.apply("set_thing", node, cid=tgt, field="dug", value=w.d)
-            w.apply("set_thing", node, cid=tgt, field="buried", value=None)
-            w.apply("set_thing", node, cid=tgt, field="depth", value="dug")
+            DE.dug_open(w, node, tgt, w.d)
             w.event(node, "death", f"something dug into the grave at {TH.parcel_name(w, c)} in the night", about=[f"parcel:{parcel}"],
                     salience=0.5, tags=["animals", "death"])
             out["dug"] = True
         ate = TH.eat_flesh(w, tgt, float(t.get("eat", 1.0)) * g["n"] * met, f"eaten by {_a(kind)}")
         if t.get("cache") and ate > 0:                                    # a bear covers its find and lies up near (brief 3 §3)
             lo, hi = t["cache"]
-            w.apply("set_thing", node, cid=tgt, field="cached",
-                    value={"kind": kind, "until": w.d + int(lo + rng.random() * (int(hi) - int(lo) + 1))})
+            DE.cached(w, node, tgt, kind, w.d + int(lo + rng.random() * (int(hi) - int(lo) + 1)))
         g["fed_at"] = {"node": node, "day": w.d}
         herd_rows = [r for r in (np_.get("targets") or []) if r.get("what") == "herd"]
         if herd_rows and ate > 0:                                         # the herd seen from the dead: remembered (brief 4 §4.5)
@@ -1761,7 +1759,7 @@ def _dead_from_pool(w, m, st, eff, lent) -> None:
         for cid, f in dead:
             q = TH.eat_flesh(w, cid, f * share, "eaten by carrion birds and beasts")
             if q >= 0.05:                                                     # birds at it: their sign (a quarter kg and more)
-                w.apply("set_thing", TH.where(w, w.s["containers"][cid]), cid=cid, field="birds", value=w.d)
+                DE.birds(w, TH.where(w, w.s["containers"][cid]), cid, w.d)
         st["carrion"][i] = round(max(0.0, float(st["carrion"][i]) - kg * (1.0 - share) * WEC.carrion_keep()), 2)   # the step's own decay
 
 
