@@ -20,7 +20,7 @@ from cybertron2.engine import book as BK
 from cybertron2.engine.building import buildings as BL
 from cybertron2.engine import climate as CL
 from cybertron2.engine import environment as EV
-from cybertron2.engine import farm as FM
+from cybertron2.engine.farming import farm as FM
 from cybertron2.engine import fuel as FL
 from cybertron2.engine import gear as GE
 from cybertron2.engine.herding import herds as HD

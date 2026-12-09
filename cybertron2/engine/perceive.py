@@ -18,7 +18,8 @@ from types import SimpleNamespace
 from cybertron2.engine.owners import people as PE
 from cybertron2.engine.owners import parcels as PA
 from cybertron2.engine import minds as MD
-from cybertron2.engine import farm as FM, knowledge as KN, signs as SG
+from cybertron2.engine import knowledge as KN, signs as SG
+from cybertron2.engine.farming import farm as FM
 from cybertron2.engine.data import COVERS, FITTINGS, NOTICING, RESOURCES, TECHNIQUES
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.building import buildings as BL

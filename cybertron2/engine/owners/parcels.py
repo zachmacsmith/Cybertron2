@@ -1,4 +1,4 @@
-"""The parcels' owner (DA-20): a parcel's record (s["parcels"][pid]) apart from its field holdings (engine/owners/holdings.py) and the
+"""The parcels' owner (DA-20): a parcel's record (s["parcels"][pid]) apart from its field holdings (engine/farming/state.py) and the
 fields a feature keeps on it (a field's works, farm.py): its ground (what covers it, what it was, the clearing of it), the stocks it
 holds (`res`: grass, wood, dead wood, fish, wild plants, dung; drawn from, added to, grown, borne), its fence, and the marks a day
 leaves on it for its signs (a hunt, a slaughter, a fight). A change to a parcel goes through here. A building raised on it is the
@@ -9,7 +9,7 @@ those owners meet. A leaf: it knows the store only.
 """
 from __future__ import annotations
 
-from cybertron2.engine.owners import holdings as HL
+from cybertron2.engine.farming import state as HL
 
 
 def _set(w, at, pid, field, value):

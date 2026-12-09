@@ -1,4 +1,4 @@
-"""The field holdings' owner (D2-163, D2-172): who holds which plots of a field, and each holding's record (its crop and soil),
+"""The field holdings' owner (D2-163, D2-172; with farming, DA-22): who holds which plots of a field, and each holding's record (its crop and soil),
 kept in line with the claims. The parcel's own crop and soil fields are the record of the ground held whole, or of its unclaimed
 plots (holder None); each holding of part of a field has its own record in the parcel's `shares` list. A change to a holding goes
 through here: the holdings following the claims (sync), a crop drawn from (reaped), a holding's fields set (set_share). A leaf: it

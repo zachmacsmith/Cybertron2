@@ -317,7 +317,7 @@ class Here:
 
     def herd(self, x=None):
         hs = self.herds()
-        from cybertron2.engine import farm as FM
+        from cybertron2.engine.farming import farm as FM
         t = TG.resolve(self._w, self.name, x)                                  # a tag, or a name one knows (D4-68)
         if t:
             return next((hid for hid, h in hs.items() if h.get("tag") == t), None)

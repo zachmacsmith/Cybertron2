@@ -6,7 +6,8 @@ the engine no longer has, and the tests run it.
 """
 from __future__ import annotations
 
-from cybertron2.engine import data as _DT, environment as _EV, farm as _FM, journal as _JN, layout as _LY, life as _LF, roads as _RD, signs as _SG
+from cybertron2.engine import data as _DT, environment as _EV, journal as _JN, layout as _LY, life as _LF, roads as _RD, signs as _SG
+from cybertron2.engine.farming import farm as _FM
 from cybertron2.engine import things as _TH, verbs as _VB
 from cybertron2.engine.here import Here as _Here
 from cybertron2.engine.world import World as _World

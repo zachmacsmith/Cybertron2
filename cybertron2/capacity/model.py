@@ -17,7 +17,8 @@ import contextlib
 import math
 from dataclasses import dataclass, field
 
-from cybertron2.engine import farm as FM, life as LF
+from cybertron2.engine import life as LF
+from cybertron2.engine.farming import farm as FM
 from cybertron2.engine.data import CROPS, PHYSICS
 from cybertron2.capacity import food as FD, levels as LVL, sources as SO
 from cybertron2.capacity import cal as CAL

@@ -18,7 +18,7 @@ from cybertron2.engine import minds as MD
 from cybertron2.engine.data import LIFE
 from cybertron2.engine.rows.life import lifespan
 from cybertron2.engine.owners import body as BO
-from cybertron2.engine.owners import holdings as HL
+from cybertron2.engine.farming import state as HL
 from cybertron2.engine.owners import people as PE
 from cybertron2.engine import knowledge as KN
 from cybertron2.engine import stores as SR

@@ -5,7 +5,7 @@ season and the frost come from world.calendar and world.cold at a day that falls
 lengths or cold days set by its file is read as it is.
 """
 from __future__ import annotations
-from cybertron2.engine import farm as FM
+from cybertron2.engine.farming import farm as FM
 
 def _day(w, yd) -> int:
     year = w.year_days()

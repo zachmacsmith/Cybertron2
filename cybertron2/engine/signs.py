@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from types import SimpleNamespace
 
-from cybertron2.engine import farm as FM
+from cybertron2.engine.farming import farm as FM
 from cybertron2.engine.herding import herds as HD
 from cybertron2.engine.data import CROPS as CROPS_
 from cybertron2.engine.world import num_word

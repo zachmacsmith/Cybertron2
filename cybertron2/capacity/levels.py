@@ -9,7 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field, replace
 
 from cybertron2.engine.data import FITTINGS, RESOURCES, TECHNIQUES
-from cybertron2.engine import farm as FM
+from cybertron2.engine.farming import farm as FM
 from cybertron2.engine import packs as PK
 
 COOK = ("raw", "boiled", "ground", "milled")          # fittings allowed for food: none; a hearth; + a hand mill; + mills and an oven

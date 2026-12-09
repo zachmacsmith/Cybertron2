@@ -21,7 +21,7 @@ from cybertron2.engine import environment as EV, fuse as FUS, things as TH
 from cybertron2.engine.data import ITEMS, LANDMARKS, ROADS, TERRAIN
 from cybertron2.engine.world import Refused
 from cybertron2.engine import agreements as AG
-from cybertron2.engine import farm as FM
+from cybertron2.engine.farming import farm as FM
 from cybertron2.engine.herding import herds as HD
 from cybertron2.engine import layout as LY
 from cybertron2.engine import perceive as PC

@@ -16,14 +16,15 @@ an open gate, a fence's state and one's own pasture empty are signs read by the 
 """
 from __future__ import annotations
 from cybertron2.engine.herding import state as HO
-from cybertron2.engine.owners import holdings as HL
+from cybertron2.engine.farming import state as HL
 from cybertron2.engine.owners import parcels as PA
 
 import math
 
-from cybertron2.engine import farm as FM, layout as LY
+from cybertron2.engine import layout as LY
+from cybertron2.engine.farming import farm as FM
 from cybertron2.engine.data import FENCES, HERDS
-from cybertron2.engine.farm import ROLES
+from cybertron2.engine.farming.farm import ROLES
 from cybertron2.engine import environment as EV
 from cybertron2.engine import tags as TG
 from cybertron2.engine import things as TH

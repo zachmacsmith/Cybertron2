@@ -16,7 +16,7 @@ from cybertron2.engine import minds as MD
 from cybertron2.engine.data import COVERS, LAYOUT, ROADS
 from cybertron2.engine.world import and_list, num_word
 from cybertron2.engine import environment as EV
-from cybertron2.engine import farm as FM
+from cybertron2.engine.farming import farm as FM
 from cybertron2.engine.data import MONUMENTS
 
 SIDES = ("centre", "north", "east", "south", "west")

@@ -15,7 +15,8 @@ from cybertron2.engine.owners import sets as SE
 
 import math
 from cybertron2.engine import renewal as RN, yields as YD
-from cybertron2.engine import farm as FM, knowledge as KN, modifiers as MOD, perceive as PC, things as TH
+from cybertron2.engine import knowledge as KN, modifiers as MOD, perceive as PC, things as TH
+from cybertron2.engine.farming import farm as FM
 from cybertron2.engine.building import buildings as BL
 from cybertron2.engine.data import BLUEPRINTS, FITTINGS, ITEMS, LINES, MONUMENTS, ROOMS, SPACE, TECHNIQUES, THINGS, TIERS, TRY
 from cybertron2.engine.here import Refused, show

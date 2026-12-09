@@ -24,6 +24,7 @@ import math
 import numpy as np
 
 from cybertron2.engine import packs as PK
+from cybertron2.engine.farming import farm as FM
 from cybertron2.wild import switches as SW
 from cybertron2.engine import gear as GE
 from cybertron2.engine import stores as SR
@@ -268,7 +269,6 @@ def night(w, rec) -> None:
 def _loads(w, m, st) -> dict:
     """The loads' harm on each home's fields tonight (crops of a family at an age, a share for each unit of the level over its
     mark, cut by a guard on the field) and what a load feeds (a parcel resource, up to its cap). Hits kept for the signs."""
-    from cybertron2.engine import farm as FM
     lv = (st.get("loads") or {}).get("level") or {}
     guard = {pid: v for pid, v in ((w.s["wild"].get("guard")) or {}).items() if int(v.get("until", -9)) >= w.d}
     hits, fed = {}, {}
@@ -341,7 +341,7 @@ def _herds_sick(w, m, st) -> dict:
     the herds on its parcel, beside it and in its village, from the wild hosts' prevalence on its village's land, and now and then
     from beyond; after its course a sick beast dies (a carcass that reads as the disease's) or recovers, immune. A herd carries its
     sickness where it is driven, so it travels between villages with the beasts. All through `set` and the engine's carcasses."""
-    from cybertron2.engine import farm as FM, things as TH
+    from cybertron2.engine import things as TH
     from cybertron2.engine.data import TECHNIQUES
     land = w.s["wild"]["land"]
     dis = st.get("dis") or {}
@@ -802,7 +802,6 @@ def _sites_night(w, m, st) -> dict:
     """Each site's night (kinds.SITES): at the start of its season it comes back grown toward its cap, or crashed after a hard winter
     (or a great freeze); worked or hunted on in its season it may leave for good; it eats or harms the land about it; a broken dam
     is rebuilt in days while the family lives."""
-    from cybertron2.engine import farm as FM
     import copy
     sites = copy.deepcopy(w.s["wild"].get("sites") or {})
     if not sites:
@@ -1186,7 +1185,6 @@ def pest(here, key, place_name, a) -> str:
         aid = (w.s["wild"].get("land") or {}).get("home", {}).get(here.node) if m else None
         L = ((w.s["wild"].get("state") or {}).get("loads") or {}).get("level") or {}
         i = m.ids.index(aid) if m and aid in m.ids else None
-        from cybertron2.engine import farm as FM
         par = w.s["parcels"].get(key) or {}
         kinds = {c.get("crop") for _, _, c in FM.standing(par)}
 
@@ -1274,7 +1272,6 @@ def _season_window(w, day, seasons) -> bool:
 
 def _fields(w, node) -> list:
     """The node's fields with a standing crop, the parcel ids in order."""
-    from cybertron2.engine import farm as FM
     return [pid for pid, par in sorted(w.s["parcels"].items()) if par["node"] == node and any(
         c.get("area_left", 0) > 1e-6 and float(c.get("left", 0)) > 1e-9 for _, _, c in FM.standing(par))]
 
@@ -1495,7 +1492,6 @@ def _items_of(spec) -> list:
 def _targets(w, node, t) -> list:
     """What a target row names at a node: [(target id, the parcel it is on)]. A field with a standing crop; a herd at a parcel (not
     on the road, not led); a building whose store holds one of the row's items; a parcel of the row's covers holding its stock."""
-    from cybertron2.engine import farm as FM
     what = t.get("what", "crop") if isinstance(t, dict) else t
     if what == "crop":
         return [(pid, pid) for pid in _fields(w, node)]
@@ -1583,7 +1579,7 @@ def _fenced(w, pid, np_, rng, kind=None) -> bool:
 def _raid(w, g, np_, kind, t, tgt, parcel, scare, rng) -> dict:
     """What a group does at its target when nothing turns it, by the target row: eats and tramples a field, kills a beast of a herd,
     takes from a store (hens, grain, hay: a door shut keeps most out), strips a parcel's stock (bark and young growth)."""
-    from cybertron2.engine import farm as FM, things as TH
+    from cybertron2.engine import things as TH
     from cybertron2.engine.data import TECHNIQUES
     node = g["node"]
     what = t.get("what", "crop")
@@ -1806,7 +1802,7 @@ RANGE_PICK = {"memory": 3.0}    # a ranging group's pull to the village it remem
 def _raidable(w, node) -> bool:
     """Whether a node has anything a group could come for (brief 4c §7.2): a herd out, a field with a standing crop, a store with
     goods in it, the dead lying open. Only such a node is a village to a ranging group, and to the generator's check."""
-    from cybertron2.engine import farm as FM, things as TH
+    from cybertron2.engine import things as TH
     if any(h.get("node") == node and h.get("parcel") and not h.get("with") and FM.head(h) > 0 for h in w.s["herds"].values()):
         return True
     if _fields(w, node):
@@ -2065,7 +2061,6 @@ def _groups(w, m, st) -> dict:
                 p = max(p, float(np_["return_p"]) * attr)
             if rng.random() < p:
                 if trow.get("pick") == "most":                             # a flock lands where the most of its crop stands (§3)
-                    from cybertron2.engine import farm as FM
                     tg = sorted(tg, key=lambda x: -sum(float(c.get("left", 0.0)) for _, _, c in FM.standing(w.s["parcels"][x[1]])))
                 pick = tg[0] if (g.get("target") in dict(tg) or rng.random() < 0.75) else tg[int(rng.random() * len(tg))]
                 if g.get("target") in dict(tg) and knows:
@@ -2814,7 +2809,6 @@ def watch(here, pid, y, place_name, a=None) -> str:
 
 def _crop_food(w, node) -> float:
     """The standing crop on a node's fields, in its own units (what `_crops` draws a share of)."""
-    from cybertron2.engine import farm as FM
     return sum(float(c.get("left", 0.0)) for pid, par in w.s["parcels"].items() if par["node"] == node
                for _, _, c in FM.standing(par) if c.get("area_left", 0) > 1e-6)
 
@@ -2831,7 +2825,6 @@ def _store_food(w, node) -> float:
 
 def _crops(w, node, share) -> float:
     """Draw a share of every standing crop on the node's fields (as herds trample, D2-123): what wild kinds ate in the night."""
-    from cybertron2.engine import farm as FM
     total = 0.0
     for pid, par in sorted(w.s["parcels"].items()):
         if par["node"] != node:
