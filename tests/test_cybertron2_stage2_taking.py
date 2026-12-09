@@ -16,6 +16,7 @@ from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.owners import herds as HO
 from cybertron2.engine.world import World, load_spec
 from cybertron2.wild import runs as RU, water as WT
+from cybertron2.engine.owners import people as PE
 from tests.test_cybertron2_water5_river import adults, do, fresh, morning, pulse, river, water   # noqa: F401
 
 
@@ -143,7 +144,7 @@ def test_a_kill_on_several_of_ones_own_needs_its_target():
     new = HO.apart(w, h["node"], hid, h["parcel"])
     HO.part(w, h["node"], hid, new, {"cows": 1}, 0.0)                            # a cow driven apart, on the same parcel
     w.apply("claim", h["node"], thing=("herd", new), claimant=holder, rights="all", grounds="seeded")
-    w.s["people"][who]["at"] = h["node"]
+    PE.placed(w.s, who, h["node"])
     r = V.do(Here(w, who), Mind(w, who), {"do": "work", "what": "slaughter", "at": w.s["parcels"][h["parcel"]]["name"]})
     assert r.startswith("Refused") and ("more than one herd" in r or "say which" in r), r   # unnamed: refused, listing them (D2-304)
 
@@ -400,7 +401,7 @@ def test_a_small_sowing_of_flax_is_a_strip_beside_the_main_crop():
     holder = h or next(c["claimant"] for c in w.s["claims"].values() if tuple(c["thing"]) == ("parcel", pid))
     who = next(m for m in w.s["institutions"][holder]["members"] if w.s["people"][m]["stage"] in ("adult", "elder")) \
         if holder in w.s["institutions"] else holder
-    w.s["people"][who]["at"] = par["node"]
+    PE.placed(w.s, who, par["node"])
     _give(w, who, "flax seed", 1.0)
     before = copy.deepcopy(rec["crop"])
     r = V.do(Here(w, who), Mind(w, who), {"do": "work", "what": "sow", "item": "flax seed", "qty": 0.3, "at": par["name"]})

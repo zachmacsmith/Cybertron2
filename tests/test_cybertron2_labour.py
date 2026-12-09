@@ -9,6 +9,7 @@ from cybertron2.engine import view as VI
 from cybertron2.engine.data import PHYSICS
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import SEASONS, World, load_spec
+from cybertron2.engine.owners import body as BO
 
 SPEC = load_spec("cybertron2/specs/valley_s5.yaml")
 ZERO = {"work_food": 0, "guard_food": 0, "over_units": 0, "fade_rate": 0, "step": 0, "wear": False}
@@ -165,5 +166,5 @@ def test_hard_work_and_the_hunger_it_brings_are_felt():
     w2.s["today"]["units"] = {n: {"used": 7, "over": 1}}
     rec2 = N.night(w2)
     assert any("pushed past your strength" in x for x in DY.night_lines(w2, rec2)[n])
-    w2.s["people"][n]["tired"] = {"day": w2.d, "units": 1}
+    BO.tired(w2, w2.place_of(("person", n)), n, w2.d, 1)
     assert "worn out from yesterday" in VI.turn(Here(w2, n), Mind(w2, n))

@@ -11,6 +11,8 @@ from cybertron2.engine import verbs as V
 from cybertron2.engine.data import LIFE
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
+from cybertron2.engine.owners import people as PE
+from cybertron2.engine.owners import body as BO
 
 SPEC = load_spec("cybertron2/specs/valley_s5.yaml")
 COUPLES = [("Rohese", "Warin"), ("Sibyl", "Edric"), ("Edith", "Simkin")]
@@ -211,7 +213,7 @@ def test_care_by_work_and_the_dial(monkeypatch):
     assert do(w, "Warin", do="work", what="care", at=baby).startswith("You looked after")
     assert w.s["today"]["care"][baby] == 1 and "Warin" in w.s["today"]["care_by"][baby]
     assert LF.ration_factor(w, baby) == (0.5, 0.0)
-    w.s["people"][baby]["stage"] = "child"
+    BO.grew(w, w.place_of(("person", baby)), baby, "child")
     assert LF.ration_factor(w, baby)[0] == 0.7 and LF.dial(w)["child_works"] == 1.0
     hi = world(children={"on": True, "dial": "high"})
     assert LF.dial(hi)["infant_care"] == 3 and LF.ration_factor(hi, "Piers")[0] == 1.0
@@ -339,7 +341,7 @@ def test_nothing_is_paid_to_the_dead():
     a, b = "Warin", "Edric"
     w.s["containers"][w.hands(a)]["goods"]["grain"] = 5.0
     w.apply("agree", w.at(a), node=w.at(a), rec={"parties": [a, b], "legs": [{"from": a, "to": b, "item": "grain", "qty": 2, "when": {"by": 0}, "paid": 0, "arrears": 0}]})
-    w.s["people"][b]["at"] = w.at(a)
+    PE.placed(w.s, b, w.at(a))
     w.apply("die", w.at(b), person=b, cause="old age")
     AG.settle(w)
     assert w.goods(w.hands(a))["grain"] == 5.0

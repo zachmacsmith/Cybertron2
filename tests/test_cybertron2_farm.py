@@ -9,6 +9,7 @@ from cybertron2.engine import verbs as V
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.owners import herds as HO
 from cybertron2.engine.world import World, load_spec
+from cybertron2.engine.owners import people as PE
 
 SPEC = load_spec("cybertron2/specs/valley_s5.yaml")
 
@@ -287,7 +288,7 @@ def test_a_camp_and_a_bedroll_make_a_night_out_cheaper():
     assert w.s["buildings"][bid]["fittings"].get("fire ring") and w.s["buildings"][bid]["lasts_until"] == w.d + 10
     w.s["today"]["sleep"]["Edric"] = bid
     give(w, "Alard", bedroll=1)
-    w.s["people"]["Alard"]["at"] = "millbrook"
+    PE.placed(w.s, "Alard", "millbrook")
     rec = N.night(w)
     assert rec["camped"].get("Edric") == "camp" and rec["camped"].get("Alard") == "bedroll"
 
@@ -360,7 +361,7 @@ def test_a_hired_worker_puts_the_work_into_the_employers_store():
     from cybertron2.engine import agreements as AG
     w = world()
     give(w, "Simkin", crude_tool=1)
-    w.s["people"]["Simkin"]["at"] = "millbrook"
+    PE.placed(w.s, "Simkin", "millbrook")
     w.s["day"] = w.s["parcels"]["long_field"]["crop"]["ripe_day"]
     assert "into Reed House" in do(w, "Simkin", do="work", what="reap", at="Long Field", **{"for": "the Reeds"})   # a gift of work
     w.s["parcels"]["brook_field"]["crop"] = None
@@ -385,7 +386,7 @@ def test_anyone_can_give_to_a_household_and_leave_goods_anywhere():
 def test_work_owed_to_a_person_counts_for_their_household():
     w = world()
     give(w, "Simkin", crude_tool=1)
-    w.s["people"]["Simkin"]["at"] = "millbrook"
+    PE.placed(w.s, "Simkin", "millbrook")
     w.s["day"] = w.s["parcels"]["long_field"]["crop"]["ripe_day"]
     w.s["agreements"]["A1"] = {"node": "millbrook", "day": w.d, "status": "open", "parties": ["Simkin", "Edric"],
                                "legs": [{"work": 1, "done": 0, "by": None, "from": "Simkin", "to": "Edric", "when": {}}]}
@@ -402,7 +403,7 @@ def test_the_turn_prompt_lists_the_roads_from_here_and_names_an_unexplored_way()
 
 def test_working_for_ones_household_away_from_home_carries_it_oneself():
     w = world()
-    w.s["people"]["Simkin"]["at"] = "millbrook"
+    PE.placed(w.s, "Simkin", "millbrook")
     r = do(w, "Simkin", do="gather", what="forage", at="Brook Meadow", **{"for": "my household"})
     assert r.startswith("You took") and "into" not in r, r
 
@@ -412,7 +413,7 @@ def test_a_missed_meal_with_grain_but_no_fire_says_why_and_the_carry_refusal_is_
     for k in list(w.s["containers"][w.hands("Edric")]["goods"]):
         w.s["containers"][w.hands("Edric")]["goods"][k] = 0.0
     give(w, "Edric", grain=2)                                                      # raw, 0.4 of a meal (D2-160)
-    w.s["people"]["Edric"]["at"] = "grey_crag"                                     # nowhere to sleep but the open
+    PE.placed(w.s, "Edric", "grey_crag")                                     # nowhere to sleep but the open
     rec = N.night(w)
     assert rec["slept"]["Edric"] == "out" and "Edric" in rec["missed"] and rec["uncooked"]["Edric"] == ["grain"]
     if True:
@@ -436,7 +437,7 @@ def test_a_bare_place_is_a_sign_some_never_read_and_trying_it_tells_anyone():
     assert sharp                                                                       # most have an eye for the land
     n = (blind or sharp)[0]
     if w.at(n) != "millbrook":
-        w.s["people"][n]["at"] = "millbrook"
+        PE.placed(w.s, n, "millbrook")
     if blind:                                                                          # one with no eye never sees it, over many days
         for d in range(10):
             w.s["today"] = DY.blank_today()
@@ -450,7 +451,7 @@ def test_a_bare_place_is_a_sign_some_never_read_and_trying_it_tells_anyone():
 
 def test_a_fire_in_the_open_cooks_for_its_heat_and_a_camp_burns_less():
     w = world()
-    w.s["people"]["Edric"]["at"] = "grey_crag"
+    PE.placed(w.s, "Edric", "grey_crag")
     hands = w.s["containers"][w.hands("Edric")]["goods"]
     for k in list(hands):
         hands[k] = 0.0

@@ -38,7 +38,7 @@ def test_a_death_in_the_night_is_told_to_the_whole_household_and_who_slept_there
     assert set(others) <= set(told["concerns"]) and guest in told["concerns"] and dead not in told["concerns"]
     assert told["about"] == [f"building:{house(w, 'Marsh')}"]
     w.s["people"][dead]["born"] = -400                                          # far into old age: dies tonight
-    w.s["people"][dead]["stage"] = "elder"
+    BO.grew(w, w.place_of(("person", dead)), dead, "elder")
     out = {"old_age": []}
     LF._old_age(w, out, where)
     assert dead in out["old_age"]
@@ -139,6 +139,7 @@ def test_fish_go_on_the_hearth_rack_as_a_batch_and_dry_to_half():
 
 # ---------------------------------------------------------------------- the signs pass (17 Nov): 1, 2, 4 to 8, 10 to 13
 from cybertron2.engine import perceive as PC
+from cybertron2.engine.owners import body as BO
 
 
 def texts(w, who="Ralf"):

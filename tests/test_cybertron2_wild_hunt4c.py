@@ -7,6 +7,7 @@ from cybertron2.wild import layer as WL
 from cybertron2.engine.data import SKILL, TECHNIQUES
 from cybertron2.engine.here import Here, Mind
 from cybertron2.wild.kinds import HUNT
+from cybertron2.engine.owners import body as BO
 
 from tests.test_cybertron2_wild import _hunters, _party_hunt, generated  # noqa: F401
 
@@ -70,7 +71,7 @@ def test_hunting_practice_lifts_the_multiplier_and_a_youth_learns_twice_as_fast(
     w, _, wood = _hunters(generated, n=2, knows=("hunt the wild",))
     for n in ("H0", "H1"):
         w.s["know"][n]["hunt the wild"]["skill"] = 1.0
-    w.s["people"]["H1"]["stage"] = "youth"
+    BO.grew(w, w.place_of(("person", "H1")), "H1", "youth")
     for n in ("H0", "H1"):
         KN.tried(Here(w, n), Mind(w, n), "hunt the wild", True, units=10)
     adult, youth = (float(w.s["know"][n]["hunt the wild"]["skill"]) for n in ("H0", "H1"))
@@ -136,7 +137,7 @@ def _teach_day(w, teacher, learner, tech):
 def test_ten_days_teaching_bring_a_youth_near_the_teacher_with_no_level_cap(generated):  # noqa: F811
     w, _, wood = _hunters(generated, n=3, knows=("stalk",))
     w.s["know"]["H0"]["stalk"]["skill"] = 8.0
-    w.s["people"]["H1"]["stage"] = "youth"
+    BO.grew(w, w.place_of(("person", "H1")), "H1", "youth")
     for n in ("H1", "H2"):
         w.s["know"][n].pop("stalk", None)
     first = None

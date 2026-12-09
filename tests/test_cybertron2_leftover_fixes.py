@@ -12,6 +12,7 @@ from cybertron2.engine import book as BK, evening as EVN, life as LF, roads as R
 from cybertron2.engine.data import EDIBLE, ITEMS
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
+from cybertron2.engine.owners import people as PE
 
 
 @pytest.fixture()
@@ -26,7 +27,7 @@ def test_a_road_pick_up_counts_a_carried_infant(eel, monkeypatch):
     road = sorted(eel.s["roads"])[0]
     n = next(n for n, a in sorted(eel.s["people"].items()) if a.get("sex") == "f" and a.get("alive"))
     eel.s["containers"][eel.hands(n)]["goods"] = {}
-    eel.s["people"][n]["at"] = road                                              # on the road, where the thing lies
+    PE.placed(eel.s, n, road)                                              # on the road, where the thing lies
     eel.s["containers"]["thing:test"] = {"kind": TH.KINDS[0], "node": road, "stretch": 1, "goods": {"timber": 50.0}, "wear": {}}
     e = {"thing": "thing:test", "road": road}
     cap = eel.capacity(n, eel.s["roads"][road].get("track", False))

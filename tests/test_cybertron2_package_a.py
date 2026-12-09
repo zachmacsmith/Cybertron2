@@ -8,6 +8,7 @@ from cybertron2.engine import environment as EV, fuse as FUS, night as N, percei
 from cybertron2.engine import verbs as V
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
+from cybertron2.engine.owners import people as PE
 
 SPEC = load_spec("cybertron2/specs/valley_s5.yaml")
 
@@ -89,7 +90,7 @@ def test_give_to_someone_not_here_is_left_at_their_door_and_a_passer_by_can_take
     give(w, "Edric", grain=5)
     out = do(w, "Edric", do="give", to="Elena", item="grain", qty=5)            # Elena lives at Coppergate, not here
     assert out.startswith("Refused")
-    w.s["people"]["Hamo"]["at"] = "ashwood"                                      # Hamo away: his house is here
+    PE.placed(w.s, "Hamo", "ashwood")                                      # Hamo away: his house is here
     out = do(w, "Edric", do="give", to="Hamo", item="grain", qty=5)
     assert "door of Hale House" in out and "open" in out or "door" in out
     pile = next(cid for cid, c in w.s["containers"].items() if c["kind"] == "pile")
@@ -135,7 +136,7 @@ def test_grain_in_the_open_on_a_wet_day_loses_ten_times_its_base():
 # ---------------------------------------------------------------------- fuse events (D2-80 to D2-84)
 def _raid(w, structure, by="Warin", house="reed_house"):
     w.s["buildings"][house]["structure"] = structure
-    w.s["people"][by]["at"] = "millbrook"
+    PE.placed(w.s, by, "millbrook")
     w.s["today"]["fights"].append({"kind": "raid", "by": by, "building": house, "node": "millbrook"})
 
 
@@ -155,7 +156,7 @@ def test_a_raid_on_a_hut_gives_no_call_on_timber_one_act_on_stone_up_to_three_an
     w.s["buildings"]["hale_house"]["structure"] = "stone"
     w.s["today"]["guards"] = {"Sibyl": "reed_house"}
     _raid(w, "stone")
-    w.s["people"]["Osric"]["at"] = "millbrook"
+    PE.placed(w.s, "Osric", "millbrook")
     w.s["today"]["fights"].append({"kind": "raid", "by": "Osric", "building": "reed_house", "node": "millbrook"})
     woke = FUS.plan(w, w.s["today"])
     assert "Sibyl" in woke and len(woke["Sibyl"]["events"]) == 2              # one call, seeing both (D2-82)

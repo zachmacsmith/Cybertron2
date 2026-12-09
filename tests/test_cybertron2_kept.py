@@ -10,6 +10,7 @@ from cybertron2.engine import life as LF, memory as MEM, night as N, run as RUN
 from cybertron2.engine import verbs as V
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
+from cybertron2.engine.owners import body as BO
 
 SPEC = load_spec("cybertron2/specs/valley_s5.yaml")
 
@@ -95,7 +96,7 @@ def test_the_most_food_feeds_the_child_and_every_carer_passes_on_a_line_while_it
         if a["stage"] == "adult" and a.get("sex") == "f":
             kid = w.apply("born", w.place_of(("person", n)), mother=n)
             break
-    w.s["people"][kid]["stage"] = "infant"
+    BO.grew(w, w.place_of(("person", kid)), kid, "infant")
     here = w.at(kid)
     carers = [x for x in w.present(here) if w.s["people"][x]["stage"] == "adult"][:2]
     big, small = carers
@@ -118,7 +119,7 @@ def test_a_pass_beyond_the_childs_room_is_not_kept_and_its_giver_is_told():
     w = world()
     mom = next(n for n, a in w.s["people"].items() if a["stage"] == "adult" and a.get("sex") == "f")
     kid = w.apply("born", w.place_of(("person", mom)), mother=mom)
-    w.s["people"][kid]["stage"] = "infant"
+    BO.grew(w, w.place_of(("person", kid)), kid, "infant")
     for i in range(MEM.KEPT["childhood"] - 1):
         MEM.seed_line(w, kid, f"Old {i}.", f"from {mom}")
     other = next(x for x in w.present(w.at(kid)) if x not in (mom, kid) and w.s["people"][x]["stage"] == "adult")
@@ -149,11 +150,11 @@ def test_childhood_lines_add_places_up_to_the_limit_and_coming_of_age_counts_fro
     kid = w.apply("born", w.place_of(("person", mom)), mother=mom)
     for i in range(6):
         w.s["today"] = DY.blank_today()
-        w.s["people"][kid]["stage"] = "infant"
+        BO.grew(w, w.place_of(("person", kid)), kid, "infant")
         do(w, mom, do="work", what="care", at=kid, **{"pass": f"Line {i}."})
         LF.care_gifts(w, w.s["today"])
     assert len(MEM.kept(w, kid)["lines"]) == MEM.KEPT["childhood"]               # four, then no more
-    w.s["people"][kid]["stage"] = "youth"
+    BO.grew(w, w.place_of(("person", kid)), kid, "youth")
     LF.come_of_age(w, kid)
     assert MEM.kept(w, kid)["start"] == MEM.KEPT["childhood"] + 1 and MEM.places(w, kid) == MEM.KEPT["childhood"] + 1
 

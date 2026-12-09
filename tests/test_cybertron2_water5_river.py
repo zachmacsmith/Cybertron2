@@ -399,7 +399,7 @@ def test_the_run_and_the_held_fish_are_seen_at_the_water(river, monkeypatch):
     st["runs"]["pulses"].append({"k": "salmon", "g": "v:Millham", "d": WL.eco_day(w), "n": 20.0, "dir": "up", "to": "x", "held": True})
     lines = []
     who = adults(w, "Millham")[0]
-    w.s["people"][who]["at"] = "Millham"
+    PE.placed(w.s, who, "Millham")
     here = Here(w, who)
     from cybertron2.wild import signs as WS
     WS.river(here, lambda *a, **k: lines.append((a, k)))
@@ -441,6 +441,7 @@ def test_no_kind_is_named_in_the_run_rule():
 
 # ---------------------------------------------------------------------- the weir in sections, its cap and its upkeep (§3b, D2-210)
 from cybertron2.engine.data import ITEMS, WATER_WORKS                                   # noqa: E402
+from cybertron2.engine.owners import people as PE
 
 WW = WATER_WORKS["weir"]
 

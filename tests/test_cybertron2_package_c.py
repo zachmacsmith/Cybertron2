@@ -11,6 +11,7 @@ from cybertron2.engine import verbs as V
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.owners import herds as HO
 from cybertron2.engine.world import World, load_spec
+from cybertron2.engine.owners import people as PE
 
 SPEC = load_spec("cybertron2/specs/valley_s5.yaml")
 
@@ -103,7 +104,7 @@ def test_a_promise_made_in_a_meeting_is_an_open_agreement_settled_later_at_a_nod
         AG.settle(w)
     leg = next(l for l in ag["legs"] if l.get("item") == "coin")
     assert leg["arrears"] == 2.0                                                          # due on day 6, nobody to pay: in arrears
-    w.s["people"]["Edric"]["at"] = w.at("Simkin")                                         # Edric comes to Millbrook
+    PE.placed(w.s, "Edric", w.at("Simkin"))                                         # Edric comes to Millbrook
     w.s["containers"][w.hands("Simkin")]["goods"]["coin"] = 5.0
     next_day(w)
     AG.settle(w)

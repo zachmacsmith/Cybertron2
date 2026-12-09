@@ -12,6 +12,7 @@ from cybertron2.engine import book as BK, run as RUN, verbs as V
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.data import EDIBLE
 from cybertron2.engine.world import Refused, World, load_spec
+from cybertron2.engine.owners import people as PE
 
 
 @pytest.fixture()
@@ -204,7 +205,7 @@ def test_the_arrival_view_counts_the_others_not_oneself(eel):
     node = eel.s["people"]["Peter"]["at"]
     for n in list(eel.present(node)):
         if n != "Peter":
-            eel.s["people"][n]["at"] = None
+            PE.placed(eel.s, n, None)
     assert not any("about the place" in x for x in LY.overview(eel, node, viewer="Peter"))
     assert not any("about the place" in x for x in Here(eel, "Peter").overview())
 

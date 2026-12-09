@@ -14,6 +14,7 @@ from cybertron2.engine import view as VI
 from cybertron2.engine import farm as FM, verbs as V
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import PlaceError, World, load_spec
+from cybertron2.engine.owners import people as PE
 
 SPEC = load_spec("cybertron2/specs/valley_s5.yaml")
 
@@ -175,7 +176,7 @@ def test_building_a_house_and_living_in_it():
 # ---------------------------------------------------------------------- households and hosting (09 §2d, 05 §3; D4-36)
 def test_joining_a_household_by_asking_and_being_admitted():
     w = world()
-    w.s["people"]["Warin"]["at"] = "ashwood"
+    PE.placed(w.s, "Warin", "ashwood")
     assert do(w, "Warin", do="join", household="Fenn").startswith("You asked")
     assert do(w, "Edith", do="admit", person="Warin").startswith("Refused")   # only the head admits, by default
     assert do(w, "Simkin", do="admit", person="Warin").startswith("You agreed")
@@ -190,7 +191,7 @@ def test_hosting_shelters_and_feeds_only_if_asked():
     st.update({"meat": 13.25, "wild food": 6.6})                               # wild food x 2.5 and 2.44 under D2-258 (the world is not
                                                                                # regenerated; it was 5.3 and 2.7)
     for x in ("Warin", "Osric"):
-        w.s["people"][x]["at"] = "ashwood"
+        PE.placed(w.s, x, "ashwood")
         w.s["containers"][w.hands(x)]["goods"] = {}
     assert do(w, "Simkin", do="host", person="Warin", feed=True).startswith("You let")
     assert do(w, "Simkin", do="host", person="Osric").startswith("You let")
@@ -202,7 +203,7 @@ def test_hosting_shelters_and_feeds_only_if_asked():
 def test_a_guest_needs_a_free_bed():
     w = world()
     w.s["buildings"]["hale_house"]["fittings"]["beds"] = 2
-    w.s["people"]["Warin"]["at"] = "millbrook"
+    PE.placed(w.s, "Warin", "millbrook")
     assert do(w, "Hamo", do="host", person="Warin").startswith("You let")
     assert N.sleeping_places(w, w.s["today"])["Warin"] is None           # Hamo and Tiffany fill both beds
     w.s["buildings"]["hale_house"]["fittings"]["beds"] = 3
@@ -276,7 +277,7 @@ def test_bot_run_is_deterministic(tmp_path):
 
 def test_accepting_reads_the_offerers_goods_not_ones_own():
     w = world()
-    w.s["people"]["Warin"]["at"] = "ashwood"
+    PE.placed(w.s, "Warin", "ashwood")
     line = AG.make_offer(Here(w, "Warin"), Mind(w, "Warin"), {"to": "anyone", "give": "1 copper tool", "get": "4 wild food"})
     oid = line.split()[2].rstrip(":")
     w.s["containers"][w.hands("Simkin")]["goods"]["wild food"] = 4
@@ -293,7 +294,7 @@ def test_a_tool_in_the_store_is_named_when_refused():
 
 def test_giving_or_leaving_goods_pays_a_debt():
     w = world()
-    w.s["people"]["Simkin"]["at"] = "coppergate"
+    PE.placed(w.s, "Simkin", "coppergate")
     aid = w.apply("agree", None, node="coppergate", rec={"parties": ["Simkin", "Elena"], "status": "open",
                   "legs": [{"from": "Simkin", "to": "Elena", "item": "wild food", "qty": 8, "when": {"by": 3}, "paid": 0, "arrears": 0.0}]})
     w.s["containers"][w.hands("Simkin")]["goods"]["wild food"] = 10
@@ -312,7 +313,7 @@ def test_promises_read_season_dates():
 
 def test_the_one_owed_can_count_a_debt_paid():
     w = world()
-    w.s["people"]["Simkin"]["at"] = "coppergate"
+    PE.placed(w.s, "Simkin", "coppergate")
     aid = w.apply("agree", None, node="coppergate", rec={"parties": ["Simkin", "Elena"], "status": "open",
                   "legs": [{"from": "Simkin", "to": "Elena", "item": "wild food", "qty": 8, "when": {"by": 0}, "paid": 1, "arrears": 8.0}]})
     assert do(w, "Simkin", do="release", agreement=aid).startswith("Refused")           # the debtor cannot release itself
