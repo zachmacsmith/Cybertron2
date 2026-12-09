@@ -13,7 +13,7 @@ A manifest fills three kinds of slot (QA-67):
 - **keyed records** (`RECORDS`): (key, {part: ref}), each part's arguments declared; the core reads `records(name)` or
   `keyed(name, key)`. `renewal` (a nightly rule: rule, context, after), `monuments` (a monument kind: site, upgrade, repair, sound,
   broke_signs).
-- **registries**: declarative entries the core joins or orders by their own key:
+- **registries** (`REGISTRIES`): declarative entries the core joins or orders by their own key, each checked at load:
 
 | Slot | Holds | Read by |
 |---|---|---|
@@ -110,6 +110,26 @@ HOOKS = {
               "stocked": 2},    # (spec, stock key) -> bool: whether a parcel's stock is stocked at a world's making
 }
 
+# The registries (QA-67): entries the core joins or orders by their own key. Each is declared with whether its key is unique
+# across the packages, where its reference stands in the entry, and what that reference must be: a function taking n arguments, a
+# class whose instances take n, a name at the top of its module (a table, or a function of the table), or a module with the
+# named functions and their arguments. A night part's or a seed step's anchor is checked where the core builds its order
+# (night.parts, world.seed_steps), which holds the core's names.
+REGISTRIES = {
+    "rows": {"unique": False, "ref": 2, "is": "name"},                  # (table, how, ref, [late])
+    "night": {"unique": True, "ref": 1, "is": ("function", 1)},         # (name, ref (night), after)
+    "here": {"unique": True, "ref": 1, "is": ("class", 2)},             # (namespace, class (here, world))
+    "yields": {"unique": True, "ref": 1, "is": ("function", 1)},        # (kind, ref (work))
+    "when": {"unique": True, "ref": 1, "is": ("function", 2)},          # (key, ref (here, value))
+    "faces": {"unique": False, "ref": 1, "is": ("function", 1)},        # (verb, ref (argument maker))
+    "who": {"unique": True, "ref": 1, "is": ("function", 1)},           # (name, ref (here))
+    "goods_kinds": {"unique": True, "ref": 1, "is": ("function", 0)},   # (kind, ref ())
+    "seed": {"unique": True, "ref": 1, "is": ("function", 2)},          # (name, ref (w, spec), after)
+    "builds": {"unique": False, "ref": None, "is": ("module", {"reads": 1, "build": 5, "left": 3})},
+    "sets": {"unique": False, "ref": None, "is": ("module", {"sets": 1, "set_gap": 3, "set_cost": 2})},
+    "bot_policies": {"unique": False, "ref": None, "is": ("module", {})},
+}
+
 _LOADED: tuple | None = None
 _REFS: dict = {}
 _DEFS: dict = {}
@@ -145,6 +165,16 @@ def _check(loaded) -> None:
                 why = _takes(path, parts[part][0])
                 if why:
                     raise TypeError(f"slot {name!r}, {k!r}: {part}: {why}")
+    for name, reg in REGISTRIES.items():
+        entries = [x for p in loaded for x in getattr(p, name)]
+        if reg["unique"]:
+            keys = [x[0] for x in entries]
+            if len(set(keys)) != len(keys):
+                raise ValueError(f"slot {name!r}: a key given twice: {keys}")
+        for x in entries:
+            why = _is(x if reg["ref"] is None else x[reg["ref"]], reg["is"])
+            if why:
+                raise TypeError(f"slot {name!r}: {why}")
     for p in loaded:
         for name, points in HOOKS.items():
             unknown = set(getattr(p, name)) - set(points)
@@ -157,25 +187,68 @@ def _check(loaded) -> None:
                         raise TypeError(f"hook {name}.{point}: {why}")
 
 
-def _takes(path: str, n: int) -> str:
-    """'' if the function a manifest names takes `n` positional arguments, else why not: read from its module's source, so no
-    package code is imported to check it."""
-    mod, _, attr = path.partition(":")
+def _defs(mod: str) -> dict | None:
+    """The names defined at the top of a module, from its source ({name: its ast node}), or None if there is no such module."""
     if mod not in _DEFS:
         spec = importlib.util.find_spec(mod)
         if spec is None or not spec.origin or not spec.origin.endswith(".py"):
-            return f"{path}: no module {mod!r}"
-        _DEFS[mod] = {x.name: x for x in ast.parse(pathlib.Path(spec.origin).read_text()).body
-                      if isinstance(x, (ast.FunctionDef, ast.AsyncFunctionDef))}
-    fn = _DEFS[mod].get(attr)
-    if fn is None:
-        return f"{path} is not a function defined at the top of its module"
+            _DEFS[mod] = None
+        else:
+            out = {}
+            for x in ast.parse(pathlib.Path(spec.origin).read_text()).body:
+                if isinstance(x, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                    out[x.name] = x
+                elif isinstance(x, (ast.Assign, ast.AnnAssign)):
+                    for t in (x.targets if isinstance(x, ast.Assign) else [x.target]):
+                        if isinstance(t, ast.Name):
+                            out[t.id] = x
+            _DEFS[mod] = out
+    return _DEFS[mod]
+
+
+def _arity(fn, n: int, skip: int = 0) -> str:
+    """'' if a function's node takes `n` positional arguments (after `skip`: a method's self), else what it takes."""
     a = fn.args
-    most = len(a.posonlyargs) + len(a.args)
+    most = len(a.posonlyargs) + len(a.args) - skip
     least = most - len(a.defaults)
     if n < least or (n > most and a.vararg is None) or any(d is None for d in a.kw_defaults):
-        return f"{path} does not take {n} arguments (it takes {least} to {most if a.vararg is None else 'any'})"
+        return f"does not take {n} arguments (it takes {least} to {most if a.vararg is None else 'any'})"
     return ""
+
+
+def _takes(path: str, n: int) -> str:
+    """'' if the function a manifest names takes `n` positional arguments, else why not: read from its module's source, so no
+    package code is imported to check it."""
+    return _is(path, ("function", n))
+
+
+def _is(path: str, what) -> str:
+    """'' if a manifest's reference is what its slot declares (a function or class taking n, a name, a module with its functions),
+    else why not; read from the source."""
+    mod, _, attr = path.partition(":")
+    defs = _defs(mod)
+    if defs is None:
+        return f"{path}: no module {mod!r}"
+    if what == "name":
+        return "" if attr in defs else f"{path} is not defined at the top of its module"
+    kind, n = what
+    if kind == "module":
+        for fn, k in n.items():
+            why = _is(f"{mod}:{fn}", ("function", k))
+            if why:
+                return why
+        return ""
+    node = defs.get(attr)
+    if kind == "function":
+        if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            return f"{path} is not a function defined at the top of its module"
+        why = _arity(node, n)
+    else:
+        if not isinstance(node, ast.ClassDef):
+            return f"{path} is not a class defined at the top of its module"
+        init = next((x for x in node.body if isinstance(x, ast.FunctionDef) and x.name == "__init__"), None)
+        why = _arity(init, n, skip=1) if init is not None else ("" if n == 0 else f"has no __init__ taking {n} arguments")
+    return f"{path} {why}" if why else ""
 
 
 def _shape(name, parts, entries) -> None:
