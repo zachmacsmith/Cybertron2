@@ -46,3 +46,25 @@ def check(rid, r) -> None:
             raise ValueError(f"road {rid!r}: field {f!r} ({unit}) must be {_name(t)}, not {r[f]!r}")
     if len(r["stretches"]) != r["days"]:
         raise ValueError(f"road {rid!r}: {len(r['stretches'])} stretches for {r['days']} days")
+
+
+# ---------------------------------------------------------------------------------------------------------------------- queries
+# Named queries (DA-24 rule E.2): what the core asks of a road, answered with ids and numbers, not the record.
+def between(s, a, b):
+    """The road joining places a and b (the first in the roads' order), or None."""
+    return next((rid for rid, r in s["roads"].items() if {r["a"], r["b"]} == {a, b}), None)
+
+
+def days_of(s, rid) -> int:
+    """A road's length in days: one stretch a day."""
+    return int(s["roads"][rid]["days"])
+
+
+def end_of(s, rid, node) -> dict:
+    """Where a road meets a place: {side, parcels} (layout's, D2-90)."""
+    return s["roads"][rid]["ends"][node]
+
+
+def is_road(s, at) -> bool:
+    """Whether a place's id is a road's."""
+    return at in s["roads"]

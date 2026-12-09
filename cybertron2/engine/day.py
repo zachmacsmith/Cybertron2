@@ -414,7 +414,7 @@ def _mentions(w, here, speaker, hearers, text):
             rid, node = key.rsplit("@", 1)
             if node != here.node:
                 continue
-            end = w.s["roads"][rid]["ends"][node]
+            end = RD.end_of(w.s, rid, node)
             if any(w.s["parcels"][p]["name"].lower().removeprefix("the ") in low for p in end.get("parcels") or []):
                 for h in hearers:
                     if LY.learn_way(w, h, rid, node, f"told by {speaker}"):
@@ -491,7 +491,7 @@ def morning_departures(w, today) -> None:
         t = w.s["people"][name]["transit"]
         if not t:
             continue
-        due = w.d + int(w.s["roads"][t["road"]]["days"]) - 1
+        due = w.d + RD.days_of(w.s, t["road"]) - 1
         for m in [name] + [b for b, x in w.s["people"].items() if (x.get("transit") or {}).get("carried_by") == name]:
             PE.by_day(w, t["road"], m, due)
     arrive_evening(w)

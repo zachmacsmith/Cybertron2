@@ -9,7 +9,9 @@ crossing) are registered by `register_fuse`, which the day calls once at load, b
 """
 from __future__ import annotations
 
-from cybertron2.engine.features.roads.state import FIELDS, OPTIONAL, check  # noqa: F401  a road's record (a leaf)
+from cybertron2.engine.features.roads.state import (  # noqa: F401  a road's record (a leaf) and its queries
+    FIELDS, OPTIONAL, between, check, days_of, end_of, is_road,
+)
 
 ROADS = ("active", "arrived", "build", "challenge", "delay", "experience", "landmark_key", "meeting_stretch", "meeting_talk", "night",
          "note", "position", "settle_meeting", "st_cover", "stretch", "stretch_name", "stretch_of", "things_on", "turn_back")   # roads.py

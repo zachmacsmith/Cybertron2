@@ -295,7 +295,7 @@ class World:
 
     def event(self, place, kind, text, actor=None, target=None, about=(), salience=0.3, tags=(), sense="sight", concerns=(), **extra):
         """Something that happened, at a place (D4-35): a node or a road. Perception reads it there."""
-        if place is None or (place not in self.s["nodes"] and place not in self.s["roads"]):
+        if place is None or (place not in self.s["nodes"] and not RD.is_road(self.s, place)):
             raise PlaceError(f"event {kind!r} without a place")
         self.s["seq"] += 1
         e = {"id": f"E{self.s['seq']}", "day": self.d, "place": place, "kind": kind, "actor": actor, "target": target,
@@ -906,7 +906,7 @@ def seed_things(w, spec) -> None:
     s = w.s
     for t in spec.get("things") or []:                                     # things lying at a spot from the start (D2-85)
         if t.get("road"):                                                  # on a stretch of road (world/roads.md)
-            rid = next(r for r, x in s["roads"].items() if {x["a"], x["b"]} == set(t["road"]))
+            rid = RD.between(s, *t["road"])
             cid = GO.p_new_thing(w, rid, None, t.get("kind", "pile"), by=t.get("by"), hidden=t.get("hidden"),
                               stretch=int(t.get("stretch", 1)))
         else:

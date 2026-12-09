@@ -415,7 +415,7 @@ def departures(w, today) -> list:
         a = s["people"][name]
         if a["alive"] and a["at"] is not None:
             here = a["at"]
-            road = next(r for r, x in s["roads"].items() if {x["a"], x["b"]} == {here, to})
+            road = RD.between(s, here, to)
             homes = w.homes(name)
             h = next((b for b in homes if s["buildings"][b]["node"] == here), None)
             if h:                                                            # the house as last seen (D4-35: not watched from afar)
