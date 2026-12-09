@@ -339,7 +339,7 @@ def _gap(day, p, season, run, flow) -> None:
 def _suppers(day) -> float:
     """What the household eats tonight: `ration` (a ration and a working day's share) for each living member, an infant's and a
     child's less (life.ration_factor)."""
-    from cybertron2.engine import life as LF
+    from cybertron2.engine.features.life import life as LF
     out = 0.0
     for m in (day.w.members(day.hh) if day.hh else [day.name]):
         if day.w.s["people"][m].get("alive", True):

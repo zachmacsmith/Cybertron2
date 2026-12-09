@@ -10,7 +10,7 @@ removed with the old prompt (DA-10, 8 Dec 2026); it reproduces at commit 2fa038f
 
 What the remaking changes (D2-330): the Salt House and the Fen's spring to the Brooks (C1); a rock source in reach (C2: a rock parcel,
 the Scar, beside the Spinney and Hazel Copse); no other village in reach (C3, as before); six wicker traps for each capable or expert
-setter and a gill net to the weir's expert (C5); a youth eats about 0.8 a night (C6, engine/life.py). Water-only (D2-316): the
+setter and a gill net to the weir's expert (C5); a youth eats about 0.8 a night (C6, engine/features/life/life.py). Water-only (D2-316): the
 resident fish and the shallows small, the runs the main part, as the runs world already is. The smoke huts are wattle huts of one
 set of racks each (D2-284, D2-291), a hut room of 2 spaces (its work floor 1, u4 §4). From stage 2's gate check: the weir expert
 knows the net's making with cord to be twisted within reach (M6), the rock is within a day (M4), and each who fishes by line holds a

@@ -75,7 +75,8 @@ def seed_knowledge(w) -> None:
         for hid, h in w.s["herds"].items():                                     # start (livestock.md "What agents see")
             if mine & {c["claimant"] for c in w.claims_on(("herd", hid))} and h.get("parcel") in w.s["parcels"]:
                 remember_beasts(w, name, hid, "known")
-        from cybertron2.engine import life as LF, memory as MEM
+        from cybertron2.engine import memory as MEM
+        from cybertron2.engine.features.life import life as LF
         for c in w.spec.get("customs") or []:                                   # customs are lines kept for good (D4-64), seeded to
             if c.get("households") and not {w.household_of(name), a.get("born_line")} & set(c["households"]):   # those alive now
                 continue

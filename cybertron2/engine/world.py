@@ -162,7 +162,7 @@ class World:
         born = a.get("born")
         stage = a.get("stage", "adult")
         if born is not None:
-            from cybertron2.engine import life as LF
+            from cybertron2.engine.features.life import life as LF
             stage = LF.stage_of(-int(born), LF.lifespan(self))
         PE.person(s, name, a, cid, stage, born, frailty=round(random.Random(f"{self.seed}|frailty|{name}").uniform(lo, hi), 4),
                   attack=round(random.Random(f"{self.seed}|attack|{name}").uniform(blo, bhi), 4),
@@ -377,7 +377,7 @@ class World:
         return cap
 
     def load(self, name) -> float:
-        from cybertron2.engine import life as LF                              # an infant carried weighs 2 (D2-141)
+        from cybertron2.engine.features.life import life as LF                              # an infant carried weighs 2 (D2-141)
         return sum(ITEMS[i]["weight"] * q for i, q in self.goods(self.hands(name)).items() if q > 1e-9) + LF.carried_weight(self, name)
 
     def best_tool(self, name, table):
@@ -497,7 +497,7 @@ class World:
             base = max(1, base - 2)
         if a.get("arrived") == self.d and a.get("arrived_by") == "midday":     # in at midday from a night on the road (D4-67)
             base = max(1, base // 2)
-        from cybertron2.engine import life as LF
+        from cybertron2.engine.features.life import life as LF
         base = base - LA.tired_units(self, name) if LA.tired_units(self, name) else base    # tired from yesterday (D4-103 phase 2)
         return max(1, base - LF.unit_penalty(self, name))                     # late in a pregnancy, a unit fewer (D2-141)
 
@@ -626,7 +626,7 @@ def p_die(w, person, cause, to=None):
                                   "stretch": _stretch_of(w, a) if place not in w.s["nodes"] else None}
     for i in list(hands):
         hands[i] = 0.0
-    from cybertron2.engine import life as LF
+    from cybertron2.engine.features.life import life as LF
     LF.on_death(w, person)                                                    # the household's rules: head and heirs (D2-143)
     if a.get("partner") in w.s["people"]:                                       # free to partner again; the line stays till known
         w.s["people"][a["partner"]]["partner"] = None

@@ -18,7 +18,7 @@ import random
 
 import yaml
 
-from cybertron2.engine import life as LF
+from cybertron2.engine.features.life import life as LF
 from cybertron2.engine.data import TECHNIQUES
 from cybertron2.engine.world import plural
 

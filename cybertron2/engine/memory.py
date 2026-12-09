@@ -18,7 +18,7 @@ from __future__ import annotations
 import math
 import re
 
-from cybertron2.engine import life as LF
+from cybertron2.engine.features.life import life as LF
 from cybertron2.engine import minds as MD
 from cybertron2.engine import perceive as PC
 
