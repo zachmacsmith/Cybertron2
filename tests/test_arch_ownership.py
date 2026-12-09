@@ -49,7 +49,7 @@ READS = {  # per record kind: places that reach it from outside its owner
     "mind": 4,
     "nodes": 78,
     "offers": 9,
-    "parcels": 368,
+    "parcels": 369,
     "people": 218,
     "roads": 49,
     "unknown": 0,
@@ -58,7 +58,9 @@ READS = {  # per record kind: places that reach it from outside its owner
 }
 # farming's record of each parcel off the parcel (9 Dec, DA-24 item 3, landing B): a new kind, s["farming"], owned by
 # engine/features/farming/state.py, its primitives (reap, shares, set_share) with it; no place outside reaches it, by write or
-# read. parcels reads 379 -> 368: the places that read a parcel's crop fields now ask farming.
+# read. parcels reads 379 -> 368: the places that read a parcel's crop fields now ask farming. 368 -> 369: the measure now sees
+# a view's table by key (Here.table, NodeView.table: farming/state.py's _parcels reads the parcels' sizes through it), which
+# it could not see, so a feature's table reached through a view counts as reaching it.
 # wild 137 -> 138 statements, 27 -> 28 modules (9 Dec): wild's writes to herds now go through their owner (engine/owners/herds.py),
 # a dependency the scan could not see while wild wrote w.s["herds"] through the store. herds reads 85 -> 109: the owner moved from
 # engine/herds.py (the herds' behaviour, now outside) to the leaf engine/owners/herds.py.

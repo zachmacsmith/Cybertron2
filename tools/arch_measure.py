@@ -115,6 +115,9 @@ def _access(n, s_names):
     if (isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr in ("get", "setdefault")
             and _is_state(n.func.value, s_names) and n.args and _const(n.args[0]) in KINDS):
         return _const(n.args[0])
+    if (isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr == "table" and n.args
+            and _const(n.args[0]) in KINDS):                             # a view's table by key (Here.table, NodeView.table)
+        return _const(n.args[0])
     if (isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr in VIEWS
             and not (isinstance(n.func.value, ast.Name) and n.func.value.id.isupper())):
         return VIEWS[n.func.attr]
