@@ -48,6 +48,8 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - under it: [[OV-20 Evaluate the two people builds|Evaluate the two people builds (OV-20)]] (open)
 - under it: [[OV-21 Fix the backward people build's two faults found in the comparison|Fix the backward people build's two faults found in the comparison (OV-21)]] (open)
 - under it: [[OV-24 A5 (the engine reads the built world), schema first|A5 (the engine reads the built world), schema first (OV-24)]] (closed)
+- under it: [[OV-25 Split PR 25 before any merge|Split PR #25 before any merge (OV-25)]] (open)
+- under it: [[OV-26 Fix the holdings and work stage boundary under the schema|Fix the holdings and work stage boundary under the schema (OV-26)]] (open)
 - under it: [[QV-14 Whether a generated world whose households fail the run gate is…|Whether a generated world whose households fail the run gate is… (QV-14)]] (open)
 - under it: [[QV-15 Whether every farming household keeps a cow or two on the common, or…|Whether every farming household keeps a cow or two on the common, or… (QV-15)]] (open)
 - under it: [[QV-16 Whether knowledge|Whether knowledge (QV-16)]] (open)
@@ -100,6 +102,6 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - [[OV-20 Evaluate the two people builds|Evaluate the two people builds (OV-20)]]
 - [[OV-21 Fix the backward people build's two faults found in the comparison|Fix the backward people build's two faults found in the comparison (OV-21)]]
 - [[OV-24 A5 (the engine reads the built world), schema first|A5 (the engine reads the built world), schema first (OV-24)]]
-- [[Proposal a world as a built artefact what a world is, how it is…|Proposal: a world as a built artefact: what a world is, how it is…]]
-- [[Proposal the world format's schema, written before anything else…|Proposal: the world format's schema, written before anything else…]]
-- … and 3 more
+- [[OV-25 Split PR 25 before any merge|Split PR #25 before any merge (OV-25)]]
+- [[OV-26 Fix the holdings and work stage boundary under the schema|Fix the holdings and work stage boundary under the schema (OV-26)]]
+- … and 5 more
