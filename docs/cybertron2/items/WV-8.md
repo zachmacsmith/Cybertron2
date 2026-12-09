@@ -7,7 +7,7 @@ state: active
 created: "2026-12-08"
 seq: 131
 parent: ["WV-6"]
-next: "Schema first (DV-17). Fable reviewing proposals/world_schema.md independently against every reader and writer of the format and the earlier designs (output: 02zzzq_pipeline/world_schema/fable_review.md); then the proposal revised with the gaps it finds and those listed by c2viz (run-time reads, other readers, 01's dropped parts, 02-09 design notes, arch's specs), shown to Zach before code. QV-24 open."
+next: Schema first (DV-17). proposals/world_schema.md revised after Fable review (fable_review.md, with its answers to four points); waiting on Zach for QV-24 (parts, two seeds, stage order, packs, hand worlds, ids). Then S1 walks exact, S2 schema by feature with a test listing faults, S2b clean-up, S3 doors; no code before his go.
 notes: "8 Dec, arch's correction: Zach decided DA-11 (replacing DA-1; PR #11): a world is one artifact, which may be a folder of files with its reports alongside; world_format/'s directory (manifest, statement, land, report, creation record) is that shape."
 started: 8 Dec
 table: in_progress

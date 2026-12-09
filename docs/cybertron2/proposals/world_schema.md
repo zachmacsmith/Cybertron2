@@ -1,298 +1,411 @@
 # Proposal: the world format's schema, written before anything else that touches it
 
-**Status:** discussion (nothing built). **Owner:** the c2viz session (the world format: CA-2, provisionally agreed by arch on 8 Dec;
-the generator: DV-6). **Thread:** WV-8 (step A5, the engine reads the built world), OV-24; QV-23 (whether schema-first is the rule).
-The engine's side (load) is 37.4's and arch's: named on every merge that touches `engine/` (D2-237).
+**Status:** discussion, revised 9 Dec after an independent review (nothing built). **Owner:** the c2viz session (the world
+format: CA-2, provisionally agreed by arch on 8 Dec; the generator: DV-6). **Thread:** WV-8 (step A5, the engine reads the built
+world), OV-24, OV-26; QV-24 (the choices in this file). **Rule:** DV-17 (schema first). The engine's side (the load, the state's
+shape, the wild layer) is 37.4's and arch's, named on every merge that touches `engine/` (D2-237).
 
 **Affects:**
-- `cybertron2/world_format/` (the schema module, new);
-- `cybertron2/landgen/layers.py`, `write.py` (layers written to the schema);
-- `cybertron2/engine/world.py` (`World.__init__` and `SEED_STEPS`: validation at load; generation moved out, later);
-- `engine/schema.py` and `spec/core/world_schema.md` (the state's shape, D4-100: unchanged, and named as the other half);
-- `docs/review/37_growth/02zzzq_pipeline/design/01_world_format.md` (marked superseded where this differs).
+- `cybertron2/world_format/` (the schema, assembled from fragments by feature; the doors; the layers' file form);
+- `cybertron2/landgen/` (`statement.py`, `layers.py`, `write.py`, `society.py`: layers written as declared reads and writes);
+- `cybertron2/engine/world.py` (`load_spec`: a door; `SEED_STEPS`: generation moved out, later), `engine/run.py` (the start's
+  door, the two seeds, the run's record), `engine/journal.py` (the format version recorded);
+- `engine/schema.py` and `spec/core/world_schema.md` (D4-100: extended where the two halves meet, by 37.4 and arch);
+- the 53 world files under `cybertron2/specs/` (cleaned before refusal is switched on);
+- `docs/review/37_growth/02zzzq_pipeline/design/01_world_format.md`, `03`, `06` (parts kept, marked where this differs).
 
 ## Summary
 
 **Zach, 8 Dec:** "the generator should properly be pulled out from the engine, with just shared schema for the input / output".
 **Zach, 9 Dec:** "I thought literally step 1 of building anyhting, anything at all or touching anything at all was a schema for the
-world format???"
+world format???" (now DV-17).
 
 **What exists:**
-- **The state's shape is declared** (D4-100): `engine/schema.py` lists the fields of `World.s`, the engine's state after load, at
-  version 17, with a test. That is the engine's output and its checkpoints.
-- **The world file, the engine's input, has no declared schema.** What `World.__init__` and its 19 seed steps read is defined only by
-  the code that reads it. A key nothing reads is silently ignored.
-- **The built world's directory** (`world_format/`, DV-5) has a manifest, the statement, the land, the report and the creation record,
-  as built and documented in its docstring.
-- **Its stage layers have no schema** (`landgen/layers.py`, DV-7). Measured on one build (basin in a ring of hills, seed 12):
-  - `land` and `places` are the generator's own objects with their fields dumped. `places` also carries the generator's working
-    lists (`carry`: settlements, extra places, roads, the picture's road cells, the people's counts by surname).
-  - `holdings`, `people`, `work` and `minds` are each a diff of the compiled world file's top-level parts. The diff is by whole part:
-    `holdings` sets the whole file (84 KB); `people` sets `agents` whole again (172 KB); `work` sets `agents`, `nodes`, `buildings`
-    and `herds` whole again (224 KB); `minds` sets `agents` whole a third time to add lore lines (336 KB).
-  - So a layer says nothing about which fields a stage owns, and a stage can change anything an earlier one wrote.
-- **A field-by-field design was written on 8 Dec** (`design/01_world_format.md`) and not followed: the lean build kept its directory
-  and manifest and dropped the rest without a decision.
+- **The state's shape is declared** (D4-100, `engine/schema.py`, version 17), but not where the generator will meet it: `wild` and
+  `waters` are top-level names with no fields, and a parcel's `res` is one name.
+- **The world file has no declared schema.** It is defined by the code that reads it. And it is not read only at load:
+  `World.__init__` keeps it whole as `w.spec` (`world.py:133`), and about 60 lines read it during the run, at resume, in the
+  viewer, in the gate and in the generator's own stages. A three-day bot run over three worlds reads 17 top-level keys that the
+  load never reads (`incidents`, `llm`, `weather`, ...), and reading the code finds more that no run touched (`tree`, read at every
+  birth, `world.py:857`).
+- **The split of world from run settings is built and broken.** `world_format.RUN_SETTINGS` lists 13 keys, and the store's
+  `world.yaml` is written without them, so the engine cannot load it (`int(spec["days"])`, `world.py:137`); nothing does today. The
+  split also leaks: `cast` decides each person's `model`, which is written into `agents` and hashed into the world's id; `memory`
+  changes how each person's lines are kept at day 0.
+- **The built world's layers have no schema** (`landgen/layers.py`): land and places are object dumps; holdings to minds are
+  diffs by whole top-level part, so `agents` is rewritten three times and a layer says nothing about who decided what.
+- **Holdings and work are not two stages in the code** (OV-26): work plans the holdings again with a different input, deletes the
+  first draw through the working key `_society` and replaces the whole world; the checks judge the first draw.
+- **Most world files hold keys nothing reads:** 44 of the 53 world files (`tags`, `bounds`, `sim`, `learning`, `prompt`,
+  `made_by_maker`, `peoples`).
+- **Three earlier designs had parts the first draft of this file dropped** (`01_world_format.md`, `03`, `06`): declared reads as
+  well as writes, a reader column beyond the load, one door for loading, named migrations, the ecology stage in parts, how a run
+  records its world.
 
-**The proposal, in three parts, in this order:**
-1. **The world file's schema** (§1): every key the engine reads, declared in one module both sides import, versioned, with one
-   validation the generator runs on what it writes, the engine runs on what it loads, and a test runs on every world in the
-   repository. Unknown keys refused.
-2. **The built world's schema** (§2): the directory, the manifest, the land's arrays, and each stage's layer as the world-file fields
-   that stage owns, by an ownership table. No dumps, no diffs.
-3. **Load as a read** (§3, A5 proper): the 19 seed steps sorted into conversion (stays in the engine), defaults (stays, declared in
-   the schema), runtime installs (stays), and generation (moves to a generator stage, as world-file fields that stage owns). Done
-   after 1 and 2, step by step, with arch.
-
-**The rule asked (QV-23):** no stage, generator change or engine change that touches the world format is built before the schema
-it reads and writes is written, with a test that checks built worlds against it.
+**The proposal, in this order:**
+1. **The contract** (§1): the world file's schema, with every top-level key in one of five kinds; one declaration assembled from
+   fragments each feature registers; versioned in the file; two seeds; validated at named doors, never in the constructor.
+2. **The built world** (§2): the directory, the land's arrays split by stage, and each stage's layer as its declared reads and
+   writes, measured per stage; the report output only; holdings and work kept as two stages with the barring loop as one named
+   exception.
+3. **Load as a read** (§3): the seed steps sorted into six classes; generation that is drawn or costly moves to a generator stage
+   (a new ecology stage, people, holdings, work); what is a cheap rule over declared fields stays at load, declared as derived.
+4. **The run's side** (§4): what a run records of its world, and what resume and the viewer check.
 
 ## The proposal
 
 ### 0. Principles
 
-- **Two schemas, two owners, one boundary.** The world file (input) is the format's, c2viz's (CA-2). The state (`World.s`) is the
-  engine's (D4-100). Load converts one into the other. Neither side reads the other's code to know a shape.
-- **Declared, not inferred.** A field exists when the schema lists it, with its type, unit, meaning and owner. Code that writes or
-  reads a field not listed fails a test.
-- **Refused, not ignored.** An unknown key in a world file is refused by name at load, as the statement already refuses unknown
-  words (DV-5, `landgen/statement.py`).
-- **One validation, three callers:** the generator's last step (it never writes what fails), the engine's load (it never reads what
-  fails), the test over every world in the repository.
-- **Versioned on change.** Any change to a field (added, removed, renamed, a meaning or unit changed) moves the format's version,
-  with a line in the spec, as D4-100 does for the state. Additive changes and breaking changes are told apart (OV-19's proposal for
-  the state, applied here too).
-- **Substitute, don't layer (DR-1).** No legacy ids, no byte-identical compile to today's file as a goal; old worlds are built again
-  or refused, never migrated silently.
+- **Two schemas meet at day-0 fragments.** The world file is the format's (CA-2). The state (`World.s`) is the engine's (D4-100).
+  Where the generator writes content that is the state by shape (the wild layer's day-0 state, a parcel's stocks), the format's
+  schema names the engine's declared fragment and its version; it does not copy it (§2.4).
+- **Declared reads and writes.** A field exists when the schema lists it, with its kind, type, unit, key type, pack, writer and
+  readers. A stage declares what it reads and what it writes; a test checks both (03 §3.3).
+- **Refused at doors, not in the constructor.** `World(spec)` stays a constructor, called from about twenty kinds of place and 117
+  test sites. The doors (§1.5) validate; resume and the viewer check the version only.
+- **By feature.** Each field carries its pack, and the schema is assembled from fragments registered by feature in arch's fixed
+  order (build plan 1.4), so the later cut into packages moves them whole.
+- **The report is output only.** No stage reads anything it needs from the report; a working output a later stage reads is a
+  declared field of a layer.
+- **Versioned on change, in the file.** A `format:` key in every world file (absent means 0); additive means an older file still
+  validates; a breaking change moves the version, with a line in the spec.
+- **Substitute, don't layer (DR-1).** A rule that moves to the generator is deleted from the load, never switched off by a key
+  (`lore: false` goes). Old worlds are built again or refused whole; old runs are read at their recorded commit.
 
-### 1. The world file's schema
+### 1. The contract
 
-#### 1.1 What it declares
+#### 1.1 Five kinds of key, three parts
 
-One module, `cybertron2/world_format/schema.py`, importing nothing of the engine or the generator:
+Every top-level key is one kind, and the kind decides who reads it, who owns it and how it may change:
 
-| Part | Holds |
+| Kind | Examples | Read | Owner | Part |
+|---|---|---|---|---|
+| seeded content | `nodes`, `roads`, `buildings`, `herds`, `households`, `agents`, `claims`, `things`, `agreements` | at load; made state | the format (written by a stage or stated) | world |
+| standing rules | `calendar`, `physics`, `climate`, `lifespan`, `children`, `ages`, `packs`, `packs_off`, `wild.knobs`, `wild.kinds_off`, `shelter_levels`, `tree`, `memory.kept` | at load and all through the run | the format | world |
+| the scenario's script | `incidents`, `signs`, `spells`, `weather`, `cold_days`, `script` | by the day, in the run | the experiment | script |
+| run settings | `days`, `cast`, `llm`, `memory` (but `kept`), `view`, `bots`, `bot_*`, `household_models`, `seat_models`, `child_model`, `evening`, `memory_at_evening`, `prompt`, `describe` | the run loop, prompts, model calls | the run | settings |
+| the record of the making | `generated`, `history`, `lines`, `bounds`, `sim`, `made_by_maker` | the viewer, the people build, the record | the generator | world (as record) |
+
+**Three parts, each key in exactly one** (02 §3.1's rule: a key is the world's if any stage or the load reads it; the run's if only
+the run loop, prompts or model calls read it). A hand-made world file may hold all three parts in one file, as today; the schema
+says which part each key is in. The built world's `world.yaml` holds the world part only; a run is world + settings + script, put
+together at the run's start.
+
+Two leaks are mended at the source:
+- **`model` leaves `agents`.** It is resolved from the cast at the run's start (01 §3.8 called it transitional). Then one world
+  under two casts has one world id.
+- **`memory.kept.words` becomes a world key** (`memory.kept`), because it shapes each person's lines at day 0
+  (`society.py:433`, `memory.py:156-160`). The rest of `memory` stays a run setting.
+
+`days` moves to the settings part and `World` takes it from them, so the store's `world.yaml` is loadable with any run's settings.
+
+#### 1.2 Two seeds
+
+One `seed` key does two jobs today (`world.py:136`): it keys the world's draws (the climate, `climate.py:128`; the wild history,
+`wild.py:46-83`; sites, legends and plant amounts, `wild.py:528, 725, 1206`; each person's frailty, attack and defence,
+`world.py:172-174`) and the run's own draws (`w.rng`). Replicates (`rep<k>`, forks with a salt, `branch.py:116-118`) already share
+the world's draws; `--seed` (`run.py:915`) changes both and so makes, in effect, another world from the same file.
+
+- **`world_seed`**, a world key, fixed in the built world: keys the climate, the history, sites, legends, plant amounts and bodies.
+  For a generated world it is the generator's seed (`generate.seed`, falling back to the top-level `seed`, `write.py:367`).
+- **`run_seed`**, a run setting: keys the run's own draws. `--seed` sets it and nothing else.
+
+So replicates of one built world share its history and its people's bodies, and vary only the run. That is today's behaviour for
+proper replicates; what changes is that `--seed` no longer makes a different world. A different world is built.
+
+#### 1.3 What the schema declares
+
+The schema lives in `cybertron2/world_format/schema/`: a core (the parts, the five kinds, the version, `validate`) and one fragment
+a feature, registered in arch's feature order. Each fragment declares, for its top-level keys and tables:
+
+| For each | Declares |
 |---|---|
-| `FORMAT` | the version |
-| `TOP` | each top-level key: its kind (table, list, record, value), required or optional, its owner, the seed step that reads it |
-| `TABLES` | for each table (nodes, parcels within a node, roads, buildings, herds, households, agents, things, claims, agreements, customs, lore, wild, ...), each field: type, unit, allowed values, required or optional, default if optional, owner, meaning in one line, the decision it comes from |
-| `REFS` | which fields refer to which table's ids (a parcel's `adj`, a building's `parcel`, an agent's `household`), so dangling references are refused |
-| `validate(world) -> list[problem]` | every problem, each naming its path (`nodes.s1.parcels.s1_3.cover: 'feild' not a cover`) |
+| key | kind (§1.1), part, required or optional, pack |
+| table | key type (text, integer, boolean: `children: {true: ...}`, a road's `stretches`, `weather` by day; the layers refuse non-text keys today, `layers.py:44-54`), id form |
+| field | type, unit, allowed values (by the engine's table: `cover: one of COVERS`), required or optional with its default, pack, writer (`stated` or a stage), readers (`load`, `run`, `gate`, `viewer`, `record`, a stage), derived-by-rule (§3) with the rule named, the decision it comes from |
+| reference | which fields name which table's ids, so a dangling reference is refused |
 
-**Owner** is one of: `stated` (written by hand in a world file), or a generator stage (`land`, `places`, `holdings`, `people`,
-`work`, `minds`, and the new ones §3 adds). A field may have both (a hand world states what a stage would make).
+**Units.** Stated stocks are in the file's units and scaled at load (`_unit`, `world.py:97, 1063`). The schema declares the file's
+unit for each stock, and the scaling becomes a named migration (06 §3.13), until a format version puts the file in the engine's
+units.
 
-**Definitions are not repeated.** Allowed values that come from the engine's tables (covers, items, techniques, fittings, building
-kinds, livelihood rows) are named by table (`cover: one of COVERS`), and the validation reads those tables through the shared
-definitions, not copies of them. Where the definitions live is the package question (world_as_built.md §2.5, CR-1); until it is
-settled the validation imports `engine/data.py`'s tables and the engine's `rows/` files read-only, the one exception to "imports
-nothing of the engine", named in the module.
+**Packs.** A field of a pack switched off is refused (recommended: a world that switches the wild off and states wild fields is
+contradicting itself), or ignored by rule; this is QV-24 (4).
 
-#### 1.2 How it is written: measured from the load, then read
+**Imports.** The fragments name the engine's tables for allowed values, through the shared definitions (CR-1, world_as_built.md
+§2.5). The dependency today runs the wrong way (`world_format` imports `engine.journal` and `landgen.layers`); the layers' file form
+moves into `world_format`, the stage objects stay in `landgen`.
 
-The first draft is measured, not remembered:
-1. **Every key the load reads.** `World(spec)` run on worlds whose dicts record each key read, step by step (`02zzzq_pipeline/world_schema/reads.py`, to be kept as a tool). On the repository's 13 hand-made world files that load, it
-   records 310 distinct key paths, by seed step. On generated worlds: §1.4.
-2. **Every key the generator writes.** The same walk over generated worlds' files.
-3. **Read each seed step** for meaning, unit and default (the code: `engine/world.py` 1047 to 1296 on main).
-4. **The difference between 1 and 2** is the first finding: keys written that nothing reads (refused from then on, or given a reader),
-   and keys read that no generator stage writes (stated only, or a gap).
+#### 1.4 How it is written: measured, then read
 
-Keys read during a run (not at load), through `w.spec` (the climate, the calendar, the wild layer's settings), are caught by the
-same walk over a one-day bot run.
+Measurement first, then reading, because the walk alone misses keys:
+1. **The load walk** (exists: `02zzzq_pipeline/world_schema/reads.py`): `World(spec)` on dicts that record each key read, by seed
+   step. Made exact (keys read by whole-dict copies at the C level are missed today) and kept as a tool.
+2. **The run walk** (the reviewer's `runreads.py`, to be rebuilt beside it): the same over bot runs.
+3. **The static pass:** every `w.spec`, `spec.get`, `here.setting(...)`, `w.setting(...)`, and the readers outside the engine (the
+   gate, capacity, the viewer, the founders' lines, the people build; `fable_review.md` §6), for the paths no bot run takes (a
+   birth's `tree`, the model calls' `cast` and `household_models`).
+4. **The stage walk:** the same recording over each generator stage, giving each stage's measured reads and writes (§2.2).
+5. **Read each step's code** for meaning, unit and default (`engine/world.py` 1047 to 1296).
 
-#### 1.3 What validates, and when
+The walks become tests (§2.2), not one-off measurements.
 
-| Caller | When | On a problem |
+#### 1.5 Where it is validated: the doors
+
+| Door | Validates | On a fault |
 |---|---|---|
-| the generator | its last stage, before writing | the build fails, naming the field and the stage that wrote it (a generator fault, never a statement's) |
-| the engine | `World.__init__`, before the first seed step | refused by name; a run never starts on a world that fails |
-| the test | every world file in `cybertron2/specs/`, every world the tests build, every golden world | fails, naming the file and the path |
+| `load_spec` (`world.py:118-128`), after the `base:` merge | the file against the schema, by its form | refused by name; covers the run, capacity, `fuel_budget`, the viewer on a world file, the world-making scripts |
+| the run's start (`run.py`, where `start_gate` sits) | again, after the run's own edits (`run.py:915-928`: the seed, `days`, `bots`, the models), which become declared settings it may set | refused by name |
+| the generator's end (`finish`), `world_format.write`, `landgen.write.write` | the whole built world; the writers validate what they are given, since scripts patch the dict after generating (`specs/make_*.py`) | the build or write fails, naming the field and the stage that wrote it |
+| the statement's top level (`statement.py`) | the stated keys and the settings, against the same schema (today only `generate:` is checked, so `calender:` passes into the world) | refused by name |
+| the test | every world file in `cybertron2/specs/` (53, subfolders included), every built world in the tests | fails, naming file and path |
+| resume, continue, replay, the viewer on runs, tools | the version only; a journal from before the schema is "version absent", a named case | a different version is named; read by its own version or refused whole, never key by key |
 
-**Four forms of file sit in `cybertron2/specs/` today** (26 files): 13 full world files (they load); 9 people-less files in the
-`lines` form, which `engine/generate.build` turns into full files (most `_s<n>` files are their outputs: hamlet_s1, hollins_s7, valley_s5); 3 parts merged over a
-`base:`; 1 generate statement. Only the first is a world file. The schema names the other three as inputs (to the people build,
-to the merge, to the generator), each validated by its own reader: the statement by `landgen/statement.py`, the `lines` form and
-the `base:` merge to be given theirs, or folded into the statement (02_statement.md §4).
+Worlds built from dicts in tests, and the generator's half-built worlds, pass no door. They are not world files.
 
-#### 1.4 The generated world's file, measured
+#### 1.6 The clean-up before refusal
 
-Two generated worlds (basin in a ring of hills and coast, seed 12, with people), walked as written and as loaded (record
-ids generalised to `*`):
+The order is: the schema; the test over every world, listing faults; the files cleaned; then refusal on. 44 of the 53 world files
+hold keys nothing reads; each is cut or given a reader. `calibration/expectations.yaml` is not a world and leaves the world test.
+No warning release is needed with this order.
 
-- **They write 358 key paths; the load reads 256 of them.**
-- **102 written and not read at load:**
-  - the generator's own record (`generated.*`, 35 paths: its seed, configuration, the people build's foundings and forms);
-  - the genealogy (`tree[]`, `history[]`, 17);
-  - fields the work stage writes that no seed step reads: `buildings.*.keeper`, `buildings.*.size`, `agents.*.band`,
-    `agents.*.livelihoods`, `agents.*.specialism`, `skills.households`;
-  - `nodes.*.rain_mm`, `wild.land.version`, `ring_km`, `block_km`.
+#### 1.7 Migrations
 
-  Some are read later in a run through `w.spec` (the walk's next pass) and some are read by nothing: each gets a reader, moves to
-  the report, or is cut.
-- **96 paths the load asks for that generated worlds never write:** optional fields with defaults, among them a building's
-  condition, level, rooms, door and tier; a parcel's fence and ground; a stock's run settings; `physics`, `lifespan`, `memory`,
-  `customs`, `cold_days`, `shelter_levels`; the wild layer's `knobs`, `kinds_off`, `history_years`. Each needs its default declared,
-  or its owner named.
-- **The 13 hand-made world files** that load read 310 paths; 130 of them appear in no generated world (claims, agreements,
-  customs, fences, seeded works, road ends at named places): the hand-made half of the schema.
+Named, each with its version: the renames applied on every load (`renamed`, `world.py:106-115`, which also changes the caller's
+dict in place, so `run.json` records the renamed spec) and the stocks' unit scaling (§1.3). A migration is a function from one
+version to the next, run at `load_spec`; nothing else changes a file's keys.
 
-**The walk's limits:** it misses keys copied wholesale at the C level (`dict(a["relations"])` reads no key through Python), so a
-few fields shown as unread are read; and road ends keyed by place ids are not yet generalised. Making the walk exact is step S1.
+### 2. The built world
 
-### 2. The built world's schema
-
-#### 2.1 The directory and the manifest
-
-As built (`world_format/__init__.py`), now declared in the same module:
+#### 2.1 The directory
 
 ```
 <store>/<world id>/
     manifest.json       format, world id, hashes of every file, the code that made it, layers a script changed, the attempt
     statement.yaml      the statement as given
-    world.yaml          the world file (§1), complete; the only thing the engine reads
-    land/grid.json      the grid and each array's dtype, unit and code table           (new: from 01 §3.5)
-    land/cells.npz      the land's arrays, each declared in grid.json                    (as built; declared)
+    world.yaml          the world part (§1.1), with format and world_seed; loadable with any run's settings
+    land/grid.json      the grid and each array's dtype, unit and code table               (01 §3.5)
+    land/cells.npz      the land stage's arrays; never rewritten by a later stage
+    places/cells.npz    the arrays places changes (cover, eco, band; layers.py:150-163)   (01 §3.1)
     stages/<stage>.json each stage's layer (§2.2)
     report.json, creation.jsonl, picture.png
 ```
 
-The manifest's fields are declared (from 01 §3.3, cut to what is built: no per-stage cache, no release numbers, DV-5).
+`world_format.FORMAT` (3 today) versions the directory and the layers and is hashed into the world id. The world file's version
+(§0) is its own number, in the file; the manifest records both.
 
-#### 2.2 A stage's layer: the fields it owns
+#### 2.2 A stage's layer: declared reads and writes
 
-Each stage's layer holds exactly the world-file fields the schema gives that stage as owner, as records keyed by their ids, plus
-the stage's own declared working outputs that later stages read and the world file does not hold (a settlement's site cell, its
-household targets, the surnames planned). Nothing else.
+Each stage declares the paths it reads (from the statement and the layers before it) and the paths it writes; its layer holds its
+writes, as world-file fields keyed by id, plus declared working outputs, each with a named later reader. Three tests (03 §3.3):
+what a stage read is within what it declared (the stage walk, §1.4); every read has an earlier writer and every write a later
+reader or a declared reader outside the generator; a layer holds exactly its declared writes. And the union of the layers'
+world-file fields is `world.yaml`.
 
-**The ownership table** (first cut, to be completed from §1.2):
+The table is measured per stage by the walk, not written from memory. Its expected shape, from the code:
 
-| Stage | Owns in the world file | Owns as working outputs |
+| Stage | Reads | Writes to the world | Working outputs |
+|---|---|---|---|
+| land | statement | (none) | `land/`; the anchors; the resolved settings |
+| places | land | `nodes`, each parcel's place fields, `roads`, `wild.land`; `places/cells.npz` | each place's site cell, kind, targets; the households planned with surnames |
+| ecology (new, §3.3) | land, places, the world's rules, `world_seed` | the day-0 wild state, plant kinds, sites, legends, water bodies' types and fish (§2.4) | the static stocks and capacities holdings reads |
+| holdings | places, ecology; and `bars` when re-run by work (§2.3) | `buildings` (houses sized by planned mouths, `society.py:294-306`), `herds`, `claims`, each parcel's holder and crops, `households`, `lines`; hens in each store | the livings drawn |
+| people | holdings (houses, `lines`), the world's rules | `agents`' person fields, frailty, attack, defence (drawn from `world_seed`), `tree`, `history` | |
+| work | holdings, people, ecology | `agents`' work fields (`knows`, `aware_of`, `trade`, `band`, `livelihoods`, `specialism`, ...), `buildings.*.keeper`, `skills`; and the holdings layer whole, when the gate bars a living (§2.3) | the fill per household, as declared fields |
+| minds | work's declared fields (not its report) | `agents.*.kept` lines (lore and customs, DV-15), each person's known places | the run gate's verdict |
+
+`lore` and `customs` as top-level keys are stated-only (refused in a statement with `generate:`, `statement.py:99`); for a
+generated world they are in each person's kept lines, and the load adds none because its rule for generated worlds is deleted,
+not because `lore: false` says so.
+
+**Minds reads the work stage's report today** (`st.report["living"]["fill"]`, `write.py:650`), and the report passes through
+`json.dumps(default=str)` (`layers.py:199-201`). Under "the report is output only" it reads the declared fields instead: most are
+already in the world (`agents.*.band`, `livelihoods`, `specialism`, `buildings.*.keeper`, `skills.households`). The report is still
+written per stage, for people and the viewer.
+
+#### 2.3 Holdings and work: two stages, one named exception
+
+Kept as DV-13 decided: holdings, people, work, minds. The barring loop is written down as an exception, not hidden in a rewrite:
+
+- **Ecology runs before holdings** (§3.3), so the methods each household knows by its land (`known`) come from the ecology layer
+  before the first draw, and `by_land`'s engine load goes. Holdings' draw and the work stage's round 0 are then the same draw.
+- **Holdings declares an input `bars`**, empty when it runs as a stage. `plan` already takes `barred` (`society.py:201, 493`).
+- **Work re-runs holdings with the bars** when the gate refuses a living, and replaces the holdings layer whole with the kept
+  round's. The kept round is the one with the fewest refusals, not the last (`society.py:505-510`); a build started at minds
+  reads that layer.
+- **`check_world` runs on the kept draw**, not only after round 0 (`write.py:299-301`); the report's targets describe the kept
+  draw.
+- **`_society` goes.** It is the list of what to delete before a redraw (`society.py:333, 346-360`); a whole-layer replace needs none.
+- **The people stage writes no buildings** in the generated path (`make_people` copies back only `agents`, `tree`, `history`,
+  `generated`, `write.py:616-618`). `generate.py:325-332`'s house sizing applies only to the hand `lines` form, and is retired: one
+  sizing rule, holdings'.
+
+The later step, named and not proposed here: the gate's refusals as constraints inside the draw, so holdings is final when written
+and the exception goes (05's design). That changes DV-13 and is Zach's.
+
+#### 2.4 Where the built world is the state
+
+Once ecology runs in the generator, part of the built world is day-0 state by shape (`wild.state`, a parcel's `res` stocks in
+engine units, a water body's stock). Those are declared once, by the engine's schema (D4-100), extended by 37.4 and arch to give
+`wild`, `waters` and `res` their fields; the format's schema names the fragment and its version. The ecology stage writes them by
+calling the engine's own functions (DV-16, DA-2), never a copy. The state must also stop aliasing the file (`wild.land` is put into
+the state by reference, `wild.py:88-89`; a weir's `sections`, `world.py:201`).
+
+### 3. Load as a read (A5)
+
+#### 3.1 Six classes
+
+| Class | Meaning | Where it goes |
 |---|---|---|
-| land | (nothing in the world file) | `land/cells.npz` and `grid.json`; the anchors; the resolved settings |
-| places | `nodes` (name, text, unexplored, xy, elevation, rain_mm), each parcel's place fields (name, cover, size, side, height, adj, text, terrain, soil, ecosystem, land, fertility, spring), `roads`, `wild.land` | each place's site cell, kind, targets; the households planned with their surnames |
-| holdings | `buildings`, `herds`, `claims`, each parcel's `holder` and its crop state, `households`, `lines` | the livings drawn and why |
-| people | `agents`' person fields (household, born, stage, sex, role, parents, partner, relations, memories, born_line), `tree`, `history` | |
-| work | `agents`' work fields (knows, aware_of, trade, concerns, aim, livelihood, crafts_first, kept, band), `skills` | the fill's report |
-| minds | `agents`' minds fields (places, ways, the seeded lines), `lore`, `customs` | the run gate's verdict |
+| conversion | the file's records into the state's | stays in the load |
+| default | a value the file may omit | stays; the default declared in the schema |
+| derived by rule | a cheap, deterministic function of declared fields | stays in the load, declared as derived, with the rule named and callable by the generator and the capacity model (DA-2) |
+| install | the engine's own processes and rules | stays |
+| migration | renames, unit scaling | named, versioned, at `load_spec` (§1.7) |
+| generation | drawn, costly, or a choice to read and check before a run | moves to a generator stage; deleted from the load (DR-1) |
 
-**Composition is by field, not by part:** `world.yaml` is the union of the layers' fields; two stages owning one field is a schema
-error, caught by the test. A later stage that needs to change an earlier stage's field (today: `work` rewriting `buildings` and
-`herds`; `minds` rewriting all of `agents`) is either given that field as owner, if it is really its decision, or asks for it as an
-input and leaves it alone. Each such case today is listed and settled one by one (§2.3).
+#### 3.2 What stays and what moves
 
-**The land and places layers stop dumping objects.** Each is written as declared fields (the land as arrays in `grid.json`, the places
-as their world-file records plus the declared working outputs); reading them back builds the generator's objects from those fields.
-The `carry` block goes: what later stages read from it becomes declared working outputs, the rest (the picture's road cells) moves
-to the report.
+From `engine/world.py`'s `SEED_STEPS` (arch's wave 1.3) and `engine/wild.py:86-130`, with the line each claim rests on in
+`fable_review.md` §1.7 and the reviewer's answers of 9 Dec:
 
-#### 2.3 What changes in today's code, found by the measurement
-
-- `work` writes `nodes`, `buildings`, `herds` (the keepers of buildings and herds, and parcels' works): either `holdings` decides
-  keepers, or keepers become a `work`-owned field, not a rewrite of the parts.
-- `minds` rewrites all of `agents` to add each person's seeded lines and lore: these become `minds`-owned person fields.
-- `holdings` writes `days`, `calendar`, `climate`, `packs`, `generated`: run settings and statement facts, owned by `stated` (the
-  statement), copied by the generator's first stage, not by holdings.
-- `_society`: a working key in the world file, to move to the holdings layer's working outputs.
-
-### 3. Load as a read (A5): the 19 seed steps sorted
-
-From `engine/world.py` on main (`SEED_STEPS`, arch's wave 1.3, PR 93). **Conversion** turns the file's records into the state's.
-**Default** fills a field the file may omit, with a declared default. **Install** sets up the engine's own processes. **Generation**
-makes content the file does not state (stocks, draws, histories), which the principle (world_as_built.md §7) moves to a generator
-stage.
-
-| Step | Conversion | Default | Install | Generation |
-|---|---|---|---|---|
-| places | nodes, parcels, units (`_unit`), adjacency both ways, fences' need, works, crops normalised | `side`, `height`, `fertility` from the land | | forest stocks (`forests.seed`: trees, young growth, dead wood); grass on pasture and meadow |
-| roads | roads, ends (`layout.build_ends`) | terrain, stretches (`roads.build`), `way` | | |
-| buildings | buildings, free floor that fits | shelter level from condition | | |
-| herds | herds by role, lost herds | six cows when none given | tags (H1, H2) | |
-| households | households | name, rules | | |
-| people | people, hands | stage from `born` | | each person's frailty, attack and defence, drawn by name |
-| claims | claims; `holder` as a claim | | | |
-| fields | a field's holdings, crops by holding | | | |
-| houses | | a house claimed by its household | | |
-| starting places | | a person at their house's place | | |
-| heads | | the eldest adult member | | |
-| things | things lying at a spot | | | |
-| agreements | seeded debts | | agreements' processes | |
-| knowledge | what each person knows (`knowledge.seed`), noticing (`perceive.seed`) | | | dibbling known to someone (`seed_world`); for a generated world the work and minds stages already write what this adds (DV-13, DV-14) |
-| stores | | | the store's overflow rule | |
-| book | | | the household's book | |
-| waters | one fish stock a water body, summed from its parcels | | | (the parcels' fish are generation today: four scripts) |
-| wild | | | | the wild layer's land summary and starting populations: ten years of history (the 79 to 86% of a build, `ranges/profile.md`) |
-| shallows and willow | | | | the shallows on water and fen parcels by water type; wild willow |
-
-**What moves, and to which stage** (each a new world-file field, owned by the stage named; a hand world either states it or is
-built through the stages once, as world_as_built.md §8 proposes):
-
-| Generation now at load | Moves to | As |
+| Content now made at load | Class | Goes to |
 |---|---|---|
-| forest stocks, grass | places (or a new `ecology` stage after places) | each parcel's `state` stocks, at day 0 |
-| shallows, willow | the same | each parcel's `state` stocks |
-| the wild history and starting populations | a new `ecology` stage after places (it reads only land, places, calendar, climate and the seed) | `wild.state` at day 0 |
-| a water body's fish | the same | the body's stock |
-| frailty, attack, defence | people | person fields |
-| dibbling known to someone | work (already, for generated worlds) | a person's `knows` |
+| woods' stocks (`forests.py:19-44`) | derived | stays: a rule of cover, size, kind and the year's length; a world's `physics` reaches it |
+| default grass (`world.py:1068-1073`) | derived | stays |
+| rooms, size, free floor (`world.py:190-192, 1124`; `buildings.py:363-377`) | derived | stays |
+| willow (`wild/willow.py:36-49`) | derived | stays |
+| shallows (`wild/water.py:86-102`) | derived, once the body's water type is a declared field | stays, once ecology writes each water body's type; today the rule builds the wild model at load and `_big_stretch` swallows every exception |
+| frailty, attack, defence (`world.py:172-174`) | generation (drawn) | people, from `world_seed` |
+| the wild history and starting populations (3.8 of 3.85 s of Eelmouth's load) | generation | ecology |
+| plant kinds on parcels, sites (a dam's edits to grass and fish declared), legends | generation | ecology |
+| a water body's fish | generation | ecology |
+| six hens in every house's store | generation | holdings |
+| the knowledge the load invents: dibbling, the mason's walling, the methods by the land, `hunt` copied to `hunt the wild`, the customs to those they fit, family lore, places known by distance | generation | work and minds (they already write it for generated worlds, by building an engine world to see what the load would add, `society.py:392, 401-444`; that load and the load's own rule both go) |
+| renames, stocks' units | migration | §1.7 |
 
-The `ecology` stage is the one new stage: 01 §3.9 designed its layer (`ecology.json`); its content is 37.4's wild layer, run by the
-generator instead of at every load.
+The generator's engine loads go with this: `by_land`, `known_at_load` and `customs_and_lore` each build a whole `World`, ten-year
+history included; with ecology a layer and the load's knowledge rules moved, the work and minds stages read layers instead.
 
-**Order with arch.** arch offered (OA-14) to mark these steps in its build plan. This table is that marking from the format's side;
-arch checks it against the engine and the moves are made one step at a time, each with its owner named (D2-237).
+#### 3.3 The ecology stage
 
-### 4. Order of work and acceptance (each written before the step)
+DA-11 already names it; this proposal places it. DA-11's list puts ecology before settlement (places). The code needs it after:
+the wild land summary is built from the nodes (`write.py:575`), and the history reads no holdings (settled areas only), as the
+critic's review and its reply argued (08 §2.4, 09 item 5). So: land, places, ecology, holdings, people, work, minds. That differs
+from DA-11's order and is put to Zach (QV-24).
+
+It is built in parts, each owning its section (06 §3.2): stated stocks, water bodies, populations and history, plants, sites,
+legends. Its reads (`engine/wild.py:41-42, 96, 1205`): land, places, the packs, `wild.knobs`, `kinds_off`, `runs_off`,
+`history_years`, `legend_scale`, the calendar, the climate, `world_seed`, and the roads where nodes have no positions
+(`climate.py:75-`). It runs the engine's wild model, which today needs a `World` (`model(w)`, `weather(w, ...)`, `w.rng`): making it
+callable on the layers is the engine's side of the move (37.4, arch: OA-14).
+
+#### 3.4 Hand-made worlds
+
+53 hand files and 65 test files build worlds without the generator, and a test cannot wait for a ten-year history. Recommended:
+hand world files are built through the stages from places onward once, and their built form is what runs; a test's small dict
+world with the wild pack off needs no ecology. The alternative (hand files state the moved content) puts numbers a rule would
+give into every file. QV-24 (5).
+
+### 4. The run's side
+
+A run writes the spec whole into `run.json` and the journal's meta (`run.py:969`, `journal.py:189`); resume rebuilds from it; the
+export carries the land only (`exchange.py:153`); nothing is compared on resume.
+
+- The run records: the world's id, the world file's version, the directory's `FORMAT`, `world_seed`, `run_seed`, and the three
+  parts as given (01 §3.12, 06 §3.14).
+- Resume and the viewer check the versions and the world id, and read an old run by its own version or refuse it whole (§1.5).
+- A run started from the store's built world records which built world it is; a world file edited after the generator is marked
+  in the manifest, as today (`world_format/__init__.py:179-183`).
+
+### 5. Order of work and acceptance (each written before the step)
 
 | Step | What | Accepted when |
 |---|---|---|
-| S1 | The read and write walk as a kept tool; the measured key lists | run on every world file in the repository and two generated worlds; its output committed as the evidence |
-| S2 | `world_format/schema.py`: the world file's schema, the validation; the test over every world | every world file in `cybertron2/specs/` and every generated world validates, or its problems are listed and each is answered (fixed, or the schema changed with a reason); a key not in the schema fails the test |
-| S3 | Validation at the generator's end and at the engine's load | a world with an unknown key or a dangling reference is refused at load, by name; the generator refuses its own faulty output |
-| S4 | The built world's schema: manifest, `grid.json`, the ownership table; layers written as owned fields | every stage writes only the fields it owns (test); the union of layers equals `world.yaml`; layers read back give the same world (DV-7's test, kept) |
-| S5 | The moves of §3, one step at a time, with arch and 37.4 | each move: the field declared first, written by its stage, the seed step's generation deleted (DR-1), the six behaviour worlds checked as arch's wave rules ask |
+| S0 | Zach's decisions: QV-24 (the parts, the seeds, the stage order, packs, hand worlds) | answered, or defaults stated and taken |
+| S1 | The walks (load, run, stage) exact and kept; the static pass | run on all 53 world files, three bot runs and two generated worlds; output committed; every key placed in a kind and a part |
+| S2 | The schema core and fragments; the test over every world, listing faults | every file and built world validates, or each fault is listed |
+| S2b | The clean-up (§1.6), `model` out of `agents`, `memory.kept`, the two seeds | the test passes on every world |
+| S3 | The doors (§1.5), the migrations (§1.7), the run's record (§4) | an unknown key or dangling reference is refused at each door, by name; resume of a run from another version is named |
+| S4 | The layers as declared reads and writes; `places/cells.npz`; the report output only; holdings and work as §2.3 | the three tests of §2.2 pass; layers read back give the same world (DV-7's test, kept) |
+| S5 | The moves of §3.2, one at a time, with arch and 37.4 | each: the field declared first, written by its stage, the load's rule deleted, the behaviour worlds checked as arch's wave rules ask |
 
-**Size:** S1 small (the walk exists as a scratch script); S2 the largest (about 900 key paths to declare, most in tables of the same
-shape); S3 small; S4 medium; S5 one short branch a move.
+S1 to S3 are format work and need nothing from the engine's owners but review. S5 is shared.
 
 ## Why
 
-- Zach asked for it, twice, as the first thing.
-- Without it, two sessions changed the same boundary in two directions in one day (the generator's layers and arch's seed steps),
-  and neither had a document to check against.
-- The measurement already shows what an undeclared format lets happen: whole parts rewritten by later stages, a working key
-  (`_society`) in the world file, the generator's internals in the layers, and load-time generation that costs most of a build.
+- Zach asked for it as the first thing, and made it a rule (DV-17).
+- Two sessions changed the same boundary in two directions in one day (the generator's layers and arch's seed steps), with no
+  document to check against.
+- What an undeclared format allows is already in the code: whole parts rewritten by later stages; a stage reading another's
+  report; generation duplicated in the generator and silenced at load by a key; a store file the engine cannot load; a world id
+  that changes with the cast; most of a build's time spent rebuilding the engine's world to learn what the load would add.
 
 ## Alternatives considered
 
-- **The built world as the day-0 state (`World.s`), already declared by D4-100.** The generator would write the state directly and
-  load would be a plain read. It removes a schema, but the state holds engine detail (containers, hands' ids, processes' records)
-  the generator should not make, and hand-made worlds are written as world files. Kept as a later possibility once load is only
-  conversion.
-- **01_world_format.md as written** (separate files per stage: places.json, society.json, people.json, livelihoods.json,
-  ecology.json, legacy ids, a byte-identical compile). Its field tables are the best starting point and are reused; its legacy ids and
-  byte-identical compile are dropped (DR-1), and its separate file formats are replaced by "a layer is the world-file fields its stage
-  owns", so there is one schema, not six.
-- **A JSON Schema file** instead of a Python module. Possible later as an export for other tools; the module is first because the
-  validation reads the engine's tables for allowed values.
+- **The built world as the day-0 state (`World.s`).** Removes a schema, but the state holds engine detail (containers, hands,
+  processes' records) the generator should not make, and people write world files by hand. Taken in part: where the built world is
+  state by shape, the engine's declaration is used (§2.4).
+- **Validation inside `World.__init__`** (this file's first draft). Stops the viewer on old runs, resume across a version, the
+  generator's half-built worlds and 117 test sites. Rejected for the doors.
+- **One flat schema module owned by the format** (the first draft). The overhaul moves to features contributing their own rows;
+  a flat list of about 900 paths would have to be cut up again. Rejected for fragments by feature.
+- **One `society` stage** for holdings and work (the review's first recommendation). True to the code, but drops DV-13's two
+  stages. With ecology first, the redraw's only cause is the gate's bars, which §2.3 names as one exception; the reviewer withdrew
+  it on that ground.
+- **Holdings after people.** Keeps the redraw (the bars still send work back) and needs houses split from holdings. Rejected.
+- **Moving every load-time content into the file as numbers,** the derived stocks included. A world's `physics` would stop
+  reaching them, the capacity model and the engine could disagree, and every hand world would state numbers a rule gives.
+  Rejected for the derived class.
+- **`01_world_format.md` as written** (a file format per stage, legacy ids, a byte-identical compile). Its field tables, grid file,
+  `places.npz`, manifest and run record are reused; the legacy ids and byte-identity are dropped (DR-1).
+- **A JSON Schema file.** Possible later as an export; the module is first because allowed values come from the engine's tables.
 
-## Open questions (for Zach)
+## Open questions (for Zach: QV-24)
 
-1. Schema-first as the rule (QV-23).
-2. Unknown keys refused at load (recommended), or warned for a release first.
-3. A new `ecology` stage after places for the wild history and stocks (recommended), or folded into places.
-4. Hand-made worlds: state what the moved generation made, or be built through the stages once (world_as_built.md §8).
-5. Ids: keep today's (recommended for now), or 01's stable ids (a separate change, with its own version).
+1. The three parts (world, run settings, scenario script), each key in one; `model` out of `agents`; `days` a run setting.
+2. Two seeds: the built world fixes the world's draws (history, bodies, climate); `--seed` varies only the run.
+3. The stage order land, places, ecology, holdings, people, work, minds: ecology after places, not before as DA-11 lists it.
+4. A pack's field in a world with that pack off: refused (recommended) or ignored.
+5. Hand-made worlds built through the stages once (recommended), or stating the moved content.
+6. Ids kept as today for now (recommended), or 01's stable ids as a separate change.
 
 ## History
 
-- **9 Dec 2026:** written after Zach asked why the format had no schema, and what had happened to A5. Built on `01_world_format.md`
-  (8 Dec), `world_as_built.md` §2.5 and §7, the layers as built (measured), and main's `SEED_STEPS`.
+- **9 Dec 2026:** written after Zach asked why the format had no schema and what had happened to A5. Built on `01_world_format.md`,
+  `world_as_built.md` §2.5, §7 and §8, the layers as built (measured) and main's `SEED_STEPS`.
+- **9 Dec 2026, revised after an independent review** (`02zzzq_pipeline/world_schema/fable_review.md`, asked for by Zach), its
+  main claims checked against the code, and four points argued back and settled:
+  - the world file is read through the run, not only at load: five kinds of key and three parts, in place of one reader column;
+  - the run-settings split already existed and the store's `world.yaml` is unloadable: `days` to the settings, `model` out of
+    `agents`, `memory.kept` a world key;
+  - validation moved from `World.__init__` to named doors, the engine's at `load_spec` (the reviewer's answer: every file path
+    passes it) and again at the run's start after its edits; resume and the viewer check the version only;
+  - the clean-up of 44 of 53 files put before refusal (the first draft counted 26 files, the top folder only);
+  - the schema assembled from fragments by feature, each field with its pack, key type and readers;
+  - two seeds: the review raised the replicate question; argued back that fixing the world's draws in the built world is the right
+    default; the reviewer agreed and found the single key's double job, hence `world_seed` and `run_seed`;
+  - the ownership table replaced by declared reads and writes measured per stage, with three tests; the report output only;
+  - holdings and work: the review recommended one `society` stage; argued back for DV-13's two with ecology first and the barring
+    loop as one exception (work re-runs holdings with `bars` and replaces its layer whole); the reviewer withdrew its choice and
+    named four conditions (§2.3). Its claim that the people stage writes buildings in the generated path was withdrawn on reading
+    `write.py:616-618`;
+  - six classes of load content in place of four; what is derived by rule stays at load; frailty moves (drawn), the review having
+    first placed it as derived; shallows stays derived only once water bodies' types are declared;
+  - the ecology stage placed after places, citing DA-11 and the order it lists;
+  - `places/cells.npz` for the arrays places changes; the run's record of its world (§4); migrations named;
+  - minds' lore and customs as kept lines (DV-15), not top-level keys; `lore: false` deleted, not kept as a switch;
+  - errors of fact fixed: `_society` is never in the finished world file; `wild.land.version`, `ring_km`, `block_km` and `tree` are
+    read; the work stage's fields are read by the gate, the founders' lines and the fill.
 
 ## Sources
 
-- `cybertron2/world_format/__init__.py`, `landgen/layers.py`, `landgen/write.py`; `engine/world.py` (`SEED_STEPS`, main);
-  `engine/schema.py`, `spec/core/world_schema.md` (D4-100).
-- `docs/review/37_growth/02zzzq_pipeline/design/01_world_format.md`; `proposals/world_as_built.md` §2.5, §7, §8.
-- The measurement: `docs/review/37_growth/02zzzq_pipeline/world_schema/` (the walk and its output).
-- Decisions and records: DV-5, DV-6, DV-7, DV-13, DV-14, D4-100, DR-1, CA-2, CR-1, OA-14, OV-19, OV-24, QV-12, QV-23.
+- Code: `cybertron2/world_format/__init__.py`; `landgen/statement.py`, `layers.py`, `write.py`, `society.py`; `engine/world.py`
+  (`load_spec`, `World.__init__`, `SEED_STEPS`), `engine/run.py`, `engine/wild.py`, `engine/climate.py`, `engine/branch.py`,
+  `engine/journal.py`, `engine/generate.py`; `engine/schema.py`, `spec/core/world_schema.md` (D4-100).
+- Designs: `docs/review/37_growth/02zzzq_pipeline/design/01_world_format.md`, `02_statement.md` §3.1, `03` §3.3 and §3.5, `05`, `06`
+  §2.1, §3.2, §3.8, §3.12 to §3.14, `08` §2.4, `09` item 5; `proposals/world_as_built.md` §2.5, §7, §8;
+  `proposals/architecture_overhaul.md` §3, `overhaul_build_plan.md` 1.4.
+- The measurement and the review: `docs/review/37_growth/02zzzq_pipeline/world_schema/` (the walks, their output, `fable_review.md`).
+- Decisions and records: DV-5, DV-6, DV-7, DV-13, DV-14, DV-15, DV-16, DV-17, DA-2, DA-11, D4-100, DR-1, CA-2, CR-1, OA-14, OV-19,
+  OV-24, OV-26, QV-24.
