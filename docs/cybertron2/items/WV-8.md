@@ -7,7 +7,7 @@ state: active
 created: "2026-12-08"
 seq: 131
 parent: ["WV-6"]
-next: Schema first (DV-17). proposals/world_schema.md §6 is the target shape (QV-25), revised against neon's critique; waiting on Zach for QV-25 and QV-24. Then the sections agreed with arch (whose engine work is on claude/arch-overhaul, DA-18) and 37.4; then c2viz builds §6.7 step 2 with no engine code.
+next: "Schema first (DV-17). Fable reviewing proposals/world_schema.md again, §6 the target shape (output: 02zzzq_pipeline/world_schema/fable_review_2.md); then its claims checked in the code, the proposal revised, and shown to Zach before any code. Waiting on Zach for QV-25 and QV-24."
 notes: "8 Dec, arch's correction: Zach decided DA-11 (replacing DA-1; PR #11): a world is one artifact, which may be a folder of files with its reports alongside; world_format/'s directory (manifest, statement, land, report, creation record) is that shape."
 started: 8 Dec
 table: in_progress
