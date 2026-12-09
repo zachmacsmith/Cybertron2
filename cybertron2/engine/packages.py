@@ -17,7 +17,7 @@ A manifest fills three kinds of slot (QA-67):
 
 | Slot | Holds | Read by |
 |---|---|---|
-| `rows` | (table, how, ref): rows or fields joined onto a shared table (`_joined`'s layers) | data.py |
+| `rows` | (table, how, ref, [late or ("after", row)]): rows or fields joined onto a shared table (`_joined`'s layers); rows added right after a row of it | data.py |
 | `night` | (name, ref, after): a part of the night, run after the named core part | night.parts |
 | `here` | (namespace, ref): a class (here, world) giving the package's reads at a place: `here.<namespace>` | here.Here |
 | `yields` | (kind, ref): a technique's yield kind and its handler (work.Work) | work.handlers |
@@ -119,7 +119,7 @@ HOOKS = {
 # named functions and their arguments. A night part's or a seed step's anchor is checked where the core builds its order
 # (night.parts, world.seed_steps), which holds the core's names.
 REGISTRIES = {
-    "rows": {"unique": False, "ref": 2, "is": "name"},                  # (table, how, ref, [late])
+    "rows": {"unique": False, "ref": 2, "is": "name"},                  # (table, how, ref, [late or ("after", row)])
     "night": {"unique": True, "ref": 1, "is": ("function", 1)},         # (name, ref (night), after)
     "here": {"unique": True, "ref": 1, "is": ("class", 2)},             # (namespace, class (here, world))
     "yields": {"unique": True, "ref": 1, "is": ("function", 1)},        # (kind, ref (work))
@@ -179,6 +179,9 @@ def _check(loaded) -> None:
             if len(set(keys)) != len(keys):
                 raise ValueError(f"slot {name!r}: a key given twice: {keys}")
         for x in entries:
+            if name == "rows" and len(x) > 3 and x[3] != "late" and not (
+                    isinstance(x[3], tuple) and len(x[3]) == 2 and x[3][0] == "after" and isinstance(x[3][1], str) and x[1] == "add"):
+                raise TypeError(f"slot 'rows': {x[2]}: the fourth part is \"late\" or (\"after\", a row), on rows added: {x[3]!r}")
             why = _is(x if reg["ref"] is None else x[reg["ref"]], reg["is"])
             if why:
                 raise TypeError(f"slot {name!r}: {why}")

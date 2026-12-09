@@ -62,11 +62,23 @@ from cybertron2.engine.rows.writing import LINES  # noqa: F401
 # The composition (W-112, knot 1): each shared table is one statement, its own rows joined with the layers on it, in order. A
 # feature hands over its rows and its fields; it never writes into these tables, and nothing writes into them after their join.
 def _joined(table: dict, *layers) -> dict:
-    """The table with its layers on it, in order. A layer is (how, rows): 'add' new rows (a row already there is kept), 'put' rows
-    written over (their lists and dicts copied), 'over' rows written over as they are, 'fields' fields on rows already there (None
-    drops one). Rows may be a function of the table so far."""
-    for how, rows in layers:
-        for k, v in (rows(table) if callable(rows) else rows).items():
+    """The table with its layers on it, in order. A layer is (how, rows) or ('add', rows, after): 'add' new rows (a row already
+    there is kept), at the end or right after the row `after`; 'put' rows written over (their lists and dicts copied), 'over' rows
+    written over as they are, 'fields' fields on rows already there (None drops one). Rows may be a function of the table so far."""
+    for how, rows, *after in layers:
+        rows = rows(table) if callable(rows) else rows
+        if after:                                                        # added in place: right after an existing row
+            if after[0] not in table:
+                raise KeyError(f"rows to add after {after[0]!r}: no such row")
+            new = [(k, dict(v)) for k, v in rows.items() if k not in table]
+            old = list(table.items())
+            table.clear()
+            for k, v in old:
+                table[k] = v
+                if k == after[0]:
+                    table.update(new)
+            continue
+        for k, v in rows.items():
             if how == "add":
                 table.setdefault(k, dict(v))
             elif how == "put":
@@ -84,8 +96,10 @@ def _joined(table: dict, *layers) -> dict:
 
 def _packages(table: str, late: bool = False) -> list:
     """The installed packages' layers on a table (packages.py, the `rows` slot), in load order: joined right after the table's own
-    rows, before anything is derived from it; or, marked "late", after everything else (fields on rows the core derives)."""
-    return [(x[1], _PK.ref(x[2])) for x in _PK.slot("rows") if x[0] == table and (len(x) > 3 and x[3] == "late") == late]
+    rows, before anything is derived from it; or, marked "late", after everything else (fields on rows the core derives). Rows
+    added with ("after", row) go in right after that row."""
+    return [(x[1], _PK.ref(x[2]), *([x[3][1]] if len(x) > 3 and isinstance(x[3], tuple) else []))
+            for x in _PK.slot("rows") if x[0] == table and (len(x) > 3 and x[3] == "late") == late]
 
 
 ITEMS = {
@@ -264,10 +278,6 @@ RESOURCES = {
              # a spec counts its game in the old meat unit (1.5 food, 3,750 kcal): its K and S are x 2.5 into the meat unit (0.6 food)
              # when the world is built (D2-261), so the hand-made specs, the makers and the generator keep their woods' food unedited
              "spec_unit": 2.5},
-    "wood": {"renewal": "slow", "low": "{name} is thinned out: stumps where the big trees stood", "high": "",     # the trees (D2-156)
-             "spec_unit": 9.6},                                         # a world file's old 240 kg timber in 25 kg ones (D2-288)
-    "young": {"renewal": "young", "low": "", "high": "", "spec_unit": 6.0},   # young growth: cut for firewood (D2-156); old 60 kg
-    "dead": {"renewal": "dead", "low": "", "high": "", "spec_unit": 6.0},     # dead wood: gathered for firewood (D2-156)
     "seam": {"renewal": "finite", "low": "the seam at {name} is nearly worked out", "high": "a green-stained seam in {name}"},
     "quarry": {"renewal": "endless", "low": "", "high": "a face of good stone at {name}"},
     "grass": {"renewal": "fast", "low": "{name} is grazed bare", "high": "good grass on {name}"},             # D4-45
@@ -480,23 +490,12 @@ TECHNIQUES = {
              "draws": "game", "yield": {"kind": "chance", "p": 0.35, "range": [5, 15], "by": {"hide": 0.25}},   # a kill's meat x 2.5 on the 1,500 kcal unit (D2-258), its stock
              # x 2.5 too (RESOURCES game spec_unit, D2-261): a kill takes the share of the wood's game it took, as often, for the food
              "weapon": {"none": 0.3, "armed": 1.0}, "wear": 0.3, "units": 2, "gives": "meat", "tags": ["food", "hunting", "animals"]},
-    "fell": {"verb": "gather", "label": "felling timber", "aliases": ["felling", "chop timber", "cut wood"], "basic": True,
-             "at": {"covers": ["forest"]}, "draws": "wood", "yield": {"kind": "fixed", "base": 8.0},   # 4 timber a unit with a crude tool
-             "tools": {"bare": 0.25, "crude": 1.0, "copper": 2.0}, "wear": 1, "units": 2, "gives": "timber", "tags": ["timber", "woodland"]},   # (basis §1; was 3 an act)
-    "firewood": {"verb": "gather", "label": "gathering firewood", "hint": "dead wood, by hand", "basic": True,
-                 "aliases": ["gather firewood", "gathering firewood", "sticks", "dead wood", "kindling"],
-                 "at": {"covers": ["forest", "scrub"]}, "draws": "dead", "yield": {"kind": "pool", "base": 3.0}, "units": 1,
-                 "gives": "firewood", "tags": ["timber", "woodland", "fuel"]},                                   # D2-156, D2-157
     # clearing new ground for a field (Zach, 24 Oct: "Can they not clear land at all and make new plots?"): grass or scrub broken
     # up, stones and roots got out; a wood must be felled to scrub first. The whole parcel becomes a field when its work is done
     "clear": {"pack": "farming", "verb": "work", "label": "clearing new ground for a field", "hint": "turf, roots and stones out", "basic": True,
               "aliases": ["clear ground", "clear land", "clearing", "make a field", "break new ground", "grub up"],
               "at": {"covers": ["meadow", "pasture", "scrub"]}, "draws": "plot", "yield": {"kind": "clear"},
               "tools": {"bare": 0.4, "crude": 1.0, "copper": 1.5}, "wear": 1, "units": 1, "gives": "", "tags": ["farming", "building"]},
-    "cut": {"verb": "gather", "label": "cutting young growth for firewood", "basic": True,
-            "aliases": ["cut young growth", "coppice", "coppicing", "cut brush", "cut poles"],
-            "at": {"covers": ["forest", "scrub"]}, "draws": "young", "yield": {"kind": "fixed", "base": 5.0},
-            "tools": {"crude": 1.0, "copper": 1.5}, "wear": 0.5, "units": 1, "gives": "firewood", "tags": ["timber", "woodland", "fuel"]},
     # withies (u3 §1.1; D2-288: a 10 kg bundle of green rods): cut from the wild willow on the fen and the banks (wild/willow.py), or
     # where none grows from young growth in a wood or scrub (crooked rods), 1.5 bundles a unit with a crude tool, by the season
     "cut withies": {"verb": "gather", "label": "cutting withies", "hint": "green rods for wattle and wicker", "basic": True,
