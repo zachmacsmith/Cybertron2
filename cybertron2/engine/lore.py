@@ -8,7 +8,7 @@ Those without it learn by trying, by being told, or by watching others.
 from __future__ import annotations
 
 from cybertron2.engine.data import CROPS, LORE, SEASONS
-from cybertron2.engine.farming import farm as FM
+from cybertron2.engine.features.farming import farm as FM
 from cybertron2.engine import packs as PK
 from cybertron2.engine.data import PHYSICS
 

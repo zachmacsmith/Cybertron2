@@ -12,10 +12,10 @@
 Hunts, groups near people, traces and signs come in phase 3 (wild_layer.md §6).
 """
 from __future__ import annotations
-from cybertron2.engine.building import state as BD
+from cybertron2.engine.features.building import state as BD
 from cybertron2.engine.owners import dead as DE
 from cybertron2.engine.owners import goods as GO
-from cybertron2.engine.herding import state as HO
+from cybertron2.engine.features.herding import state as HO
 from cybertron2.engine.owners import parcels as PA
 from cybertron2.engine.owners import sets as SE
 
@@ -24,7 +24,7 @@ import math
 import numpy as np
 
 from cybertron2.engine import packs as PK
-from cybertron2.engine.farming import farm as FM
+from cybertron2.engine.features.farming import farm as FM
 from cybertron2.wild import switches as SW
 from cybertron2.engine import gear as GE
 from cybertron2.engine import stores as SR
@@ -3048,7 +3048,7 @@ def sections(b) -> list:
     """A weir's sections (D2-210) as [{"m": wattle | timber, "foot": a stone footing, "level": 5 to 0}], first to last: position decides
     share and hold, material wear and cost (wild/gear.py, W-69). A material's name alone is a sound section of it at the building's
     level (an old world's list); a weir built before the sections is one wattle section, at the building's level."""
-    from cybertron2.engine.building import buildings as BL
+    from cybertron2.engine.features.building import buildings as BL
     if b.get("sections"):
         return GR.normal(b["sections"], BL.level(b))
     return [{"m": "wattle", "foot": False, "level": BL.level(b)}]
@@ -3103,7 +3103,7 @@ def held_kg(c) -> float:
 def _weir_wear(w, m, bid, b, flow) -> list:
     """A weir's sections worn tonight (D2-210): each loses Poisson(base x material x water x flow x the gap shut in high water x ice)
     levels; the building's level is its best section's. Returns the levels each lost."""
-    from cybertron2.engine.building import buildings as BL
+    from cybertron2.engine.features.building import buildings as BL
     from cybertron2.engine.data import WATER_WORKS
     W = WATER_WORKS["weir"]
     E = W["wear"]

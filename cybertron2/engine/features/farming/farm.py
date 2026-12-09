@@ -15,9 +15,9 @@ engine's.
 """
 from __future__ import annotations
 from cybertron2.engine.owners import goods as GO
-from cybertron2.engine.herding import state as HO
+from cybertron2.engine.features.herding import state as HO
 from cybertron2.engine.owners import parcels as PA
-from cybertron2.engine.farming.state import (  # noqa: F401  the holdings' queries and operations
+from cybertron2.engine.features.farming.state import (  # noqa: F401  the holdings' queries and operations
     REC, broken_now, crop_ended, crop_now, dead_now, holdings, layout, plots_of, record, records, shares, soil_now, unclaimed, whole)
 
 import math
@@ -29,7 +29,7 @@ from cybertron2.engine.world import and_list
 from cybertron2.engine import tags as TG
 from cybertron2.engine.outcomes import Bern
 
-from cybertron2.engine.herding.state import ROLE_OF, ROLE_WORD, ROLES, head, herd_words  # noqa: F401  the herds' queries
+from cybertron2.engine.features.herding.state import ROLE_OF, ROLE_WORD, ROLES, head, herd_words  # noqa: F401  the herds' queries
 
 
 # ---------------------------------------------------------------------- crops: shared arithmetic
@@ -560,7 +560,7 @@ def act(here, mind, tech, key, place_name, out, m, tm, a) -> tuple:
     if k == "gate":
         return _gate(here, key, place_name, y["gate"])
     if k in ("pull", "dig_strip"):                                              # the strip (u3 §1.3; farming/strips.py)
-        from cybertron2.engine.farming import strips as STR
+        from cybertron2.engine.features.farming import strips as STR
         return STR.pull(here, mind, tech, key, place_name, out, m * tm, a, f) if k == "pull" else STR.dig(here, mind, tech, key, place_name, m * tm, a, f)
     if k in ("select", "break", "tend", "manure", "crop"):                      # on whose holding (D2-172)
         h = target(here, key, k, a, f)
@@ -760,7 +760,7 @@ def _sow(here, mind, tech, key, place_name, out, m, a, f):
         raise Refused(f"{seed_good!r} is not seed; one sows {', '.join(sorted(SEED_CROP))}")
     seed_good = CROPS[fam]["seed"]
     if CROPS[fam].get("strip"):                                                # a strip's worth or less: a strip (u3 §1.3; farming/strips.py)
-        from cybertron2.engine.farming import strips as STR
+        from cybertron2.engine.features.farming import strips as STR
         from cybertron2.engine import acting as AC
         amount = float(a["qty"]) if a.get("qty") not in (None, "") else KN.available(here, seed_good, extra=AC.source(here, AC.party_of(here, a["for"]) if a.get("for") else None, out))
         if STR.is_strip(fam, amount):
@@ -883,7 +883,7 @@ def _sow_why(here, key, a) -> str:
     why = ""
     fam = SEED_CROP.get(str(a.get("item") or "").lower())
     if fam and CROPS[fam].get("strip") and a.get("qty") not in (None, ""):      # a strip beside the main crop (u3 §1.3)
-        from cybertron2.engine.farming import strips as STR
+        from cybertron2.engine.features.farming import strips as STR
         if STR.is_strip(fam, float(a["qty"])) and any(plots_of(par, h) > 0 for h in targets):
             return ""
     for h in targets:
@@ -1036,7 +1036,7 @@ def ready(here, tech, key, a=None) -> str:
     if t.get("seasons") and here.calendar()["season"] not in t["seasons"]:
         return f"{KN.label(tech)} is done in {' and '.join(t['seasons'])}"
     if y in ("pull", "dig_strip"):                                              # the strip (u3 §1.3)
-        from cybertron2.engine.farming import strips as STR
+        from cybertron2.engine.features.farming import strips as STR
         return STR.ready(here, tech, key, a)
     if y == "sow" and (p["cover"] == "field" or p["cover"] in TURF):
         return _sow_why(here, key, a)
@@ -1103,7 +1103,7 @@ def drive(here, a, party) -> str:
     if here.parcels()[to]["cover"] not in ("pasture", "meadow", "field", "scrub", "forest", "built", "heath", "moor", "fen", "saltmarsh"):
         raise Refused(f"beasts cannot be kept on {here.parcels()[to]['name']}")
     if here.calendar()["season"] == "winter":                                  # housed in stalls: not driven off without coming in
-        from cybertron2.engine.building import buildings as BL
+        from cybertron2.engine.features.building import buildings as BL
         mine = {c["claimant"] for c in here.claims(("herd", hid))}
         held = {bid: b for bid, b in here.buildings().items() if mine & {c["claimant"] for c in here.claims(("building", bid))}}
         share, bid = BL.stall_share(h, held, head(h))
@@ -1149,9 +1149,9 @@ def night(w) -> dict:
     """Crops grow, fail, die of the cold, ripen and rot; fields rest; herds graze, eat fodder, breed, drop dung and stray."""
     rec = {"crops": [], "herds": []}
     _crops(w, rec)
-    from cybertron2.engine.farming import strips as STR                              # strips below a plot (u3 §1.3)
+    from cybertron2.engine.features.farming import strips as STR                              # strips below a plot (u3 §1.3)
     STR.night(w, rec)
-    from cybertron2.engine.herding import herds as HD
+    from cybertron2.engine.features.herding import herds as HD
     HD.night(w, rec)                                                         # fences, splitting, wandering, roads (D2-117 to D2-131)
     from cybertron2.engine import layout as LY
     LY.regrow(w)                                                             # hidden ways grow back unused (D2-92)
@@ -1282,7 +1282,7 @@ def _herds(w, rec):
         got = 0.0
         stalled = 0.0
         if winter:                                                             # housed in stalls in winter (D2-45; 02zh §4)
-            from cybertron2.engine.building import buildings as BL
+            from cybertron2.engine.features.building import buildings as BL
             mine = {c["claimant"] for c in w.claims_on(("herd", hid))}
             held = {bid: b for bid, b in w.s["buildings"].items() if b["node"] == node
                     and mine & {c["claimant"] for c in w.claims_on(("building", bid))}}

@@ -11,7 +11,7 @@ Positions are counted from the road's `a` end: a party on its k-th stretch from 
 """
 from __future__ import annotations
 from cybertron2.engine.owners import dead as DE
-from cybertron2.engine.herding import state as HO
+from cybertron2.engine.features.herding import state as HO
 from cybertron2.engine.owners import people as PE
 
 from types import SimpleNamespace
@@ -21,8 +21,8 @@ from cybertron2.engine import environment as EV, fuse as FUS, things as TH
 from cybertron2.engine.data import ITEMS, LANDMARKS, ROADS, TERRAIN
 from cybertron2.engine.world import Refused
 from cybertron2.engine import agreements as AG
-from cybertron2.engine.farming import farm as FM
-from cybertron2.engine.herding import herds as HD
+from cybertron2.engine.features.farming import farm as FM
+from cybertron2.engine.features.herding import herds as HD
 from cybertron2.engine import layout as LY
 from cybertron2.engine import perceive as PC
 from cybertron2.engine import settle as ST

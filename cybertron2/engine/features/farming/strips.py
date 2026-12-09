@@ -15,12 +15,12 @@ Retting (a processing container, u4) and the spinning of retted flax are stage 3
 """
 from __future__ import annotations
 
-from cybertron2.engine.farming import state as HL
+from cybertron2.engine.features.farming import state as HL
 
 from cybertron2.engine.data import CROPS
 from cybertron2.engine.here import Refused, show
 from cybertron2.engine import acting as AC
-from cybertron2.engine.farming import farm as FM
+from cybertron2.engine.features.farming import farm as FM
 from cybertron2.engine import knowledge as KN
 from cybertron2.engine.data import TECHNIQUES
 

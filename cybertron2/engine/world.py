@@ -41,10 +41,10 @@ import yaml
 from cybertron2.engine.errors import PlaceError, Refused  # noqa: F401  (read through world by most modules)
 from cybertron2.engine.amounts import show, show_fine  # noqa: F401  (read through world by most modules)
 from cybertron2.engine.owners import body as BO
-from cybertron2.engine.building import state as BD
+from cybertron2.engine.features.building import state as BD
 from cybertron2.engine.owners import goods as GO
-from cybertron2.engine.herding import state as HO
-from cybertron2.engine.farming import state as HL
+from cybertron2.engine.features.herding import state as HO
+from cybertron2.engine.features.farming import state as HL
 from cybertron2.engine.owners import parcels as PA
 from cybertron2.engine.owners import people as PE
 from cybertron2.engine.owners import sets as SE
@@ -170,7 +170,7 @@ class World:
                   messages=self._message_limit(name))
 
     def _new_building(self, bid, b):
-        from cybertron2.engine.building import buildings as BL
+        from cybertron2.engine.features.building import buildings as BL
         s = self.s
         goods = _goods(b.get("stock"), f"building {bid}")
         cid = GO.stock(s, bid, goods)
@@ -191,7 +191,7 @@ class World:
     def _fit_seed_free(self, specs) -> None:
         """The default free floor of seeded buildings (D4-85) only while each parcel keeps ground for a small room: where it would
         not, those buildings are seeded with none, last first."""
-        from cybertron2.engine.building import buildings as BL
+        from cybertron2.engine.features.building import buildings as BL
         from cybertron2.engine.data import SPACE
         s = self.s
         keep = int(SPACE["seed_keep_ground"])
@@ -369,7 +369,7 @@ class World:
         cap = float(self.p["carry"]["foot"]) + max((ITEMS[i].get("carry", 0) for i in g if g[i] >= 1 and ITEMS[i].get("carry")
                                                     and (track or not ITEMS[i].get("track"))), default=0)
         if oxen is None:
-            from cybertron2.engine.herding import herds as HD
+            from cybertron2.engine.features.herding import herds as HD
             oxen = HD.pack_oxen(self, name)
         if oxen:
             from cybertron2.engine.data import HERDS
@@ -858,7 +858,7 @@ def seed_places(w, spec) -> None:
                 par["ecosystem"] = p["ecosystem"]                                # (wild_layer.md §3.1, D2-199); only with its pack
             if p.get("fence"):                                                   # a fence round it (D2-130): {kind, level, gate}
                 fz = p["fence"]
-                from cybertron2.engine.farming import farm as FM
+                from cybertron2.engine.features.farming import farm as FM
                 need = FM.fence_need(par, fz.get("kind", "wood"))["units"]
                 par["fence"] = {"kind": fz.get("kind", "wood"), "units": need, "level": int(fz.get("level", 2)), "built": True,
                                 "gate": fz.get("gate", "shut"), "mend": float(fz.get("mended", 0.25)) * need,   # kept this season
@@ -869,7 +869,7 @@ def seed_places(w, spec) -> None:
                 par["works"] = {"ground": p.get("ground"), "done": float(gw.get("done", par["size"])), "kept": 0.0, "pending": {},
                                 "units": float(gw.get("done", par["size"])) * tech_y}
             if st.get("crop") and farming:
-                from cybertron2.engine.farming import farm as FM
+                from cybertron2.engine.features.farming import farm as FM
                 fam = FM.CROP_OF.get(str(st["crop"].get("kind", "grain")).lower(), "grain")
                 par["crop"] = FM.normalise_crop(par, st["crop"], 0, FM.grow_days(w.year_days(), fam))
             PA.parcel(s, pid, par)
@@ -898,7 +898,7 @@ def seed_buildings(w, spec) -> None:
     for bid, b in (spec.get("buildings") or {}).items():
         w._new_building(bid, b)
     w._fit_seed_free(spec.get("buildings") or {})
-    from cybertron2.engine.building import buildings as BL
+    from cybertron2.engine.features.building import buildings as BL
     if BL.levels_on(w):                                                  # shelter in levels (brief 4 §3): from the coarse condition
         for bid, b in s["buildings"].items():
             BD.levelled(s, bid, (spec.get("buildings") or {}).get(bid, {}).get("level", BD.LEVEL_OF_COND.get(int(b["condition"]), 5)))
@@ -945,7 +945,7 @@ def seed_claims(w, spec) -> None:
 def seed_fields(w, spec) -> None:
     """A field's holdings, and its crops by holding."""
     s = w.s
-    from cybertron2.engine.farming import farm as FM
+    from cybertron2.engine.features.farming import farm as FM
     for nd in spec["nodes"].values():                                      # a field's holdings, and its crops by holding (D2-163)
         for pid, p in (nd.get("parcels") or {}).items():
             if s["parcels"][pid]["cover"] == "field":
@@ -1019,7 +1019,7 @@ def seed_knowledge(w, spec) -> None:
 
 def seed_stores(w, spec) -> None:
     """What does not fit in a store lies at its door."""
-    from cybertron2.engine.building import buildings as BL
+    from cybertron2.engine.features.building import buildings as BL
     BL.install(w)                                                       # what does not fit in a store lies at its door (D2-155)
 
 

@@ -150,12 +150,12 @@ class Here:
 
     def pack_ox(self, want=None):
         """A herd of one's household here with an ox one could lead as a pack ox (one must carry a harness), else None (D2-136)."""
-        from cybertron2.engine.herding import herds as HD
+        from cybertron2.engine.features.herding import herds as HD
         return HD.pack_ox_for(self._w, self.name, want)
 
     def led(self) -> list:
         """The beasts one is leading, here with one (D2-136): [(id, name, oxen)]."""
-        from cybertron2.engine.herding import herds as HD
+        from cybertron2.engine.features.herding import herds as HD
         return [(hid, self._w.s["herds"][hid]["name"], int(self._w.s["herds"][hid].get("oxen", 0))) for hid in HD.led_by(self._w, self.name)]
 
     def units(self) -> int:
@@ -289,7 +289,7 @@ class Here:
 
     def levels_on(self) -> bool:
         """Shelter in levels in this world (brief 4 §3)."""
-        from cybertron2.engine.building import buildings as BL
+        from cybertron2.engine.features.building import buildings as BL
         return BL.levels_on(self._w)
 
     def place_name(self, nid) -> str:
@@ -317,7 +317,7 @@ class Here:
 
     def herd(self, x=None):
         hs = self.herds()
-        from cybertron2.engine.farming import farm as FM
+        from cybertron2.engine.features.farming import farm as FM
         t = TG.resolve(self._w, self.name, x)                                  # a tag, or a name one knows (D4-68)
         if t:
             return next((hid for hid, h in hs.items() if h.get("tag") == t), None)

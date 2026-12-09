@@ -22,8 +22,8 @@ from cybertron2.engine.data import COVERS, EDIBLE, FITTINGS, ITEMS, LINES, MONUM
 from cybertron2.engine import stores as SR
 from cybertron2.engine.data import PHYSICS
 from cybertron2.engine.layout import _count
-from cybertron2.engine.building import state as BD
-from cybertron2.engine.building.state import CAMP_LEVELS, LEVEL_OF_COND, LEVELS   # the owner's (DA-20)
+from cybertron2.engine.features.building import state as BD
+from cybertron2.engine.features.building.state import CAMP_LEVELS, LEVEL_OF_COND, LEVELS   # the owner's (DA-20)
 
 
 # ---------------------------------------------------------------------- rooms and floor

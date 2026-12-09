@@ -4,7 +4,7 @@ state (its sections, its gap) is read by layer.is_weir, layer.sections and layer
 from __future__ import annotations
 
 from cybertron2.engine import acting as AC
-from cybertron2.engine.building import state as BD
+from cybertron2.engine.features.building import state as BD
 
 import math
 

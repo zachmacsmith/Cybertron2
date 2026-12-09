@@ -14,7 +14,7 @@ from __future__ import annotations
 import re
 from cybertron2.engine.data import SEASONS
 from cybertron2.engine.world import and_list
-from cybertron2.engine.farming import farm as FM
+from cybertron2.engine.features.farming import farm as FM
 from cybertron2.engine import gear as GE
 from cybertron2.engine import learning as LR
 from cybertron2.engine import lore as LO

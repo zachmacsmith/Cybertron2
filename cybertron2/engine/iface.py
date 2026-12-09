@@ -17,7 +17,7 @@ batch, what a tool does to it, the ways learnt). No list of what one could do to
 from __future__ import annotations
 
 import re
-from cybertron2.engine.building import buildings as BL
+from cybertron2.engine.features.building import buildings as BL
 from cybertron2.engine import craft_lines as CLN
 from cybertron2.engine import knowledge as KN
 from cybertron2.engine import packages as PKG

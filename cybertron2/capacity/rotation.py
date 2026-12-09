@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from cybertron2.engine.farming import farm as FM
+from cybertron2.engine.features.farming import farm as FM
 from cybertron2.engine.data import CROPS, PHYSICS, TECHNIQUES
 
 F = PHYSICS["farming"]

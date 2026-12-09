@@ -32,11 +32,11 @@ PKG = ROOT / "cybertron2"
 # Each record kind's owner: the modules (relative to cybertron2/) allowed to write it. A kind with no owner yet has none: every
 # access to it is outside.
 OWNERS = {
-    "herds": ("engine/herding/state.py",),
+    "herds": ("engine/features/herding/state.py",),
     "containers": ("engine/owners/goods.py",),
     "people": ("engine/owners/people.py",),
-    "buildings": ("engine/building/state.py",),
-    "parcels": ("engine/owners/parcels.py", "engine/farming/state.py"),  # its stocks and ground; a field's holdings (farming's)
+    "buildings": ("engine/features/building/state.py",),
+    "parcels": ("engine/owners/parcels.py", "engine/features/farming/state.py"),  # its stocks and ground; a field's holdings (farming's)
     "wild": ("wild/",),
     "mind": ("engine/minds.py",),
 }
@@ -57,7 +57,7 @@ FACETS = {("containers", f): "engine/owners/dead.py" for f in ("cairn", "cairn_d
          {("buildings", f): "engine/settle.py" for f in ("raided", "theft")} | \
          {("buildings", f): "wild/layer.py" for f in ("vermin", "sections")} | \
          {("buildings", f): "wild/weir.py" for f in ("weir_work", "gap", "gap_set")} | \
-         {("parcels", "works"): "engine/farming/farm.py"}
+         {("parcels", "works"): "engine/features/farming/farm.py"}
 
 # The world's state keys that are records.
 KINDS = ("acts", "agreements", "books", "buildings", "claims", "containers", "events", "herds", "institutions", "know", "life",

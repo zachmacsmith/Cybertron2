@@ -30,7 +30,7 @@ from __future__ import annotations
 
 import math
 from cybertron2.engine import stores as SR
-from cybertron2.engine.building import state as BD
+from cybertron2.engine.features.building import state as BD
 from cybertron2.engine.rows.layers.process import FIRE_HEAT, PROCESSES, WORK, WORK_FLOOR
 from cybertron2.engine import packages as PKG
 
@@ -471,7 +471,7 @@ def catch(w, bid) -> dict:
 def burn_building(w, node, bid, food, other, damage, day, racks=False) -> None:
     """A fire in a building (run.py's fire incident, and a smokehouse's): its store burnt but for its vault (D2-49), its condition or
     level down, the record for its signs (D4-74), the event; with `racks`, what hangs inside it too."""
-    from cybertron2.engine.building import buildings as BL
+    from cybertron2.engine.features.building import buildings as BL
     from cybertron2.engine.data import EDIBLE
     b = w.s["buildings"][bid]
     safe = BL.vaulted(b, w.goods(b["stock"]))

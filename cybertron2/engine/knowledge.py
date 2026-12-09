@@ -256,7 +256,7 @@ def ready(here, tech, kind, key, a=None) -> str:
         return f"{label(tech)} is done in {' and '.join(t['seasons'])}"
     if kind == "parcel" and y in ("sow", "break", "tend", "manure", "crop", "herd", "milk", "slaughter", "works", "select", "fence", "gate",
                                   "pull", "dig_strip"):
-        from cybertron2.engine.farming import farm as FM
+        from cybertron2.engine.features.farming import farm as FM
         return FM.ready(here, tech, key, a)                                  # on whose holding (D2-172)
     if kind == "parcel":
         p = here.parcels()[key]
@@ -334,7 +334,7 @@ def ready(here, tech, kind, key, a=None) -> str:
             sound = b["level"] >= 5 if b.get("level") is not None else b["condition"] >= 2
         if sound:
             return f"{b['name']} is sound"
-    from cybertron2.engine.farming import farm as FM
+    from cybertron2.engine.features.farming import farm as FM
     if kind == "parcel" and y == "clear_built" and any(c.get("left", 0) > 1e-9 for _, _, c in FM.standing(here.parcels()[key])):
         return f"{here.parcels()[key]['name']} has a crop standing in it"
     return ""
@@ -401,7 +401,7 @@ def shortfall(here, mind, tech, mult=1.0, at=None, extra=None, a=None) -> str:
     if t.get("gear_x") and not any(here.sound_held(g) > 0 for g in t["gear_x"]):   # a line to fish with (u2 §4.5)
         return "you have no line to fish with (a hand line, or a rod and line)"
     if t.get("animals") or t.get("uses"):
-        from cybertron2.engine.farming import farm as FM
+        from cybertron2.engine.features.farming import farm as FM
         why = FM.team_shortfall(here, t)
         if why:
             return why

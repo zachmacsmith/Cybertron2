@@ -27,7 +27,7 @@ def suits(row, item) -> bool:
 
 
 def _cap(name, b, n) -> float:
-    from cybertron2.engine.building import buildings as BL
+    from cybertron2.engine.features.building import buildings as BL
     from cybertron2.engine.data import FITTINGS as FIT
     r = SPACES[name]
     if r["by"] == "footprint":
@@ -93,7 +93,7 @@ def portions(b, goods, book=None, season=None, cold=False) -> dict:
     is `left`."""
     import math
 
-    from cybertron2.engine.building import buildings as BL
+    from cybertron2.engine.features.building import buildings as BL
     from cybertron2.engine.data import FITTINGS as FIT
     from cybertron2.engine.data import ITEMS as I
     fit = b.get("fittings") or {}
