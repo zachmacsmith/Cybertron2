@@ -24,6 +24,7 @@ conversation (8 Dec: "yes that it outdated isn;t hte whole ooint to separate soc
 ## Mentioned by
 - [[QA-56 Whether D4-34's 'claims, hosting, offers and agreements as records'…|Whether D4-34's 'claims, hosting, offers and agreements as records'… (QA-56)]]
 - [[WA-7 The overhaul's build plan|The overhaul's build plan (WA-7)]]
+- [[OV-28 Before the world format's design is changed again|Before the world format's design is changed again (OV-28)]]
 - [[CA-3 speccorearchitecture.md|spec/core/architecture.md (CA-3)]]
 - [[Society a thin part between the physical world and the minds, and…|Society: a thin part between the physical world and the minds, and…]]
 - [[Proposal the world format and its schema|Proposal: the world format and its schema]]

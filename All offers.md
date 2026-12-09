@@ -13,6 +13,7 @@
 - [[O-206 A separate session that only runs the 200-day monoculture arms|A separate session that only runs the 200-day monoculture arms (O-206)]] (open)
 - [[O-205 A salience test of the fixed prompt|A salience test of the fixed prompt (O-205)]] (open)
 - [[O-203 A pre-generation check in the monoculture maker|A pre-generation check in the monoculture maker (O-203)]] (open)
+- [[OV-28 Before the world format's design is changed again|Before the world format's design is changed again (OV-28)]] (open)
 - [[OV-27 Fix two faults found in the second schema review|Fix two faults found in the second schema review (OV-27)]] (open)
 - [[OV-26 Fix the holdings and work stage boundary under the schema|Fix the holdings and work stage boundary under the schema (OV-26)]] (open)
 - [[OV-25 Split PR 25 before any merge|Split PR #25 before any merge (OV-25)]] (open)

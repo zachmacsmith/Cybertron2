@@ -24,6 +24,8 @@ conversation (8 Dec: "Young worlds: less elders in seeding, should be possible. 
 ## Mentioned by
 - [[QV-2 What share of a backward-built population should be elders|What share of a backward-built population should be elders (QV-2)]]
 - [[WV-2 The backward family-tree build bridged into world generation as an…|The backward family-tree build bridged into world generation as an… (WV-2)]]
+- [[OV-28 Before the world format's design is changed again|Before the world format's design is changed again (OV-28)]]
 - [[Proposal world generation as one history, with pins met in the loop|Proposal: world generation as one history, with pins met in the loop]]
+- [[Proposal the world format and its schema|Proposal: the world format and its schema]]
 - [[Seeded populations|Seeded populations]]
 - *and 2 index or audit notes*

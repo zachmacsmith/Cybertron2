@@ -22,6 +22,7 @@ none (the world's shape was unversioned; only the journal's tables had a schema)
 ## Mentioned by
 - [[Q-48 The engine as feature packages|The engine as feature packages (Q-48)]]
 - [[OV-19 Propose to 37.4 and arch|Propose to 37.4 and arch (OV-19)]]
+- [[OV-28 Before the world format's design is changed again|Before the world format's design is changed again (OV-28)]]
 - [[The engine as a small core and feature packages design specification|The engine as a small core and feature packages: design specification]]
 - [[A fixed data interface for runs versioned shapes, one read layer…|A fixed data interface for runs: versioned shapes, one read layer…]]
 - [[Proposal the wild layer, one general system for ecosystems and…|Proposal: the wild layer, one general system for ecosystems and…]]

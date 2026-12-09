@@ -23,6 +23,7 @@ conversation (8 Dec: "Zach, 8 Dec, on knowledge_seeding.md §5 (the household ag
 ## Mentioned by
 - [[QV-17 Whether what each person knows of the world|Whether what each person knows of the world (QV-17)]]
 - [[QV-25 The world format|The world format (QV-25)]]
+- [[OV-28 Before the world format's design is changed again|Before the world format's design is changed again (OV-28)]]
 - [[Proposal sites as data, land shaped by pinned places, and one pin…|Proposal: sites as data, land shaped by pinned places, and one pin…]]
 - [[Proposal a world as a built artefact what a world is, how it is…|Proposal: a world as a built artefact: what a world is, how it is…]]
 - [[Proposal the world format and its schema|Proposal: the world format and its schema]]
