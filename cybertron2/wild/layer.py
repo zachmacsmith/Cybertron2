@@ -16,6 +16,7 @@ from cybertron2.engine.owners import buildings as BD
 from cybertron2.engine.owners import dead as DE
 from cybertron2.engine.owners import goods as GO
 from cybertron2.engine.owners import herds as HO
+from cybertron2.engine.owners import parcels as PA
 from cybertron2.engine.owners import sets as SE
 
 import math
@@ -528,11 +529,11 @@ def _seed_plants(w) -> None:
         kinds = {k: K for k, K in kinds.items() if k not in off}            # a plant kind a world switches off (W-69)
         if not kinds:
             continue
-        del par["res"]["plants"]
+        PA.stock_gone(w.s, pid, "plants")
         for k, K in sorted(kinds.items()):
             sp = PL.PLANTS[k]
-            par["res"][k] = {"S": round(K * float(sp["seasons"].get(season, 0.0)), 4), "K": K, "r": float(sp["r"]), "rot": float(sp["rot"]),
-                             "seasons": dict(sp["seasons"]), "f": 1.0}
+            PA.stock_made(w.s, pid, k, {"S": round(K * float(sp["seasons"].get(season, 0.0)), 4), "K": K, "r": float(sp["r"]),
+                                        "rot": float(sp["rot"]), "seasons": dict(sp["seasons"]), "f": 1.0})
 
 
 def _plant_target(r, season) -> float:
@@ -579,7 +580,7 @@ def _plant_year(w, m, st) -> None:
             for k, f in fs.items():
                 r = par["res"].get(k)
                 if r is not None and abs(float(r.get("f", 1.0)) - f) > 0.005:
-                    w.apply("set_res", node, parcel=pid, key=k, fields={"f": f})
+                    PA.year_swing(w, node, pid, k, f)
 
 
 def _food_stocks(w, nd, food):
@@ -786,12 +787,12 @@ def _dam(w, sid, site, up, direct=False) -> None:
             K = round(base * (float(mult) if up else 1.0), 4)
             fields = {"K": K, "S": round(min(float(r["S"]), K), 4)} if K < float(r["K"]) else {"K": K}
             if direct:
-                r.update(fields)
+                PA.stock_seeded(w.s, q, key, **fields)
             else:
-                w.apply("set_res", site["node"], parcel=q, key=key, fields=fields)
+                PA.at_most(w, site["node"], q, key, fields["K"], fields.get("S"))
     if up and "dead" in (par.get("res") or {}):
         if direct:
-            par["res"]["dead"]["S"] = round(float(par["res"]["dead"]["S"]) + float(d["dead"]), 4)
+            PA.stock_seeded(w.s, site["parcel"], "dead", S=round(float(par["res"]["dead"]["S"]) + float(d["dead"]), 4))
         else:
             w.apply("add_res", site["node"], parcel=site["parcel"], key="dead", qty=float(d["dead"]))
     site["k0"], site["dam"] = k0, bool(up)
@@ -2603,10 +2604,7 @@ def hunt(here, members, tech, key, place_name, y, a) -> dict:
         ev.append((tau, found + " and took it: " + (", ".join(f"{q:g} {it}" for it, q in sorted(got.items())) or "nothing that could be carried"),
                    best["name"], False))
         if rng_word == "near" and key in here.parcels():                    # the kill's signs (signs.HUNTED)
-            rec = here.parcels()[key].get("hunted") or {}
-            on_ground = list(rec.get("kills") or []) if rec.get("day") == here.day else []    # not `kills`, the members' count
-            on_ground.append({"by": best["name"], "meat": got.get("meat", 0.0), "hide": "hide" in got, "kind": k})
-            here.apply("set", ref=("parcel", key), field="hunted", value={"day": here.day, "kills": on_ground})
+            here.do(PA.hunted, key, {"by": best["name"], "meat": got.get("meat", 0.0), "hide": "hide" in got, "kind": k})
     for k, pop in sorted(pops.items()):
         here.apply("set_wild", path=["state", "pop", k], value=pop)
     if runs is not None:

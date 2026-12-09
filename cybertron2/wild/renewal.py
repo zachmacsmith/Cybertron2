@@ -1,6 +1,7 @@
 """The wild package's nightly renewal (the `renewal`, `renewal_context` and `renewal_after` slots): the shallows (u1 §2; D2-317) and
 wild willow (u3 §1.1)."""
 from __future__ import annotations
+from cybertron2.engine.owners import parcels as PA
 from cybertron2.wild import water as WT
 from cybertron2.wild import willow as WI
 
@@ -32,4 +33,4 @@ def willow_after(w, par, pid, key, r, extra) -> None:
     """The stools' K back each spring (u3 §1.1)."""
     if extra.get("first_spring"):
         if WI.spring_K(r) != r["K"]:
-            w.apply("set_res", par["node"], parcel=pid, key=key, fields={"K": WI.spring_K(r)})
+            PA.at_most(w, par["node"], pid, key, WI.spring_K(r))

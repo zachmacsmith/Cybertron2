@@ -13,6 +13,7 @@ A withy bed (a work, U7) is stage 5's.
 """
 from __future__ import annotations
 
+from cybertron2.engine.owners import parcels as PA
 WILLOW = {"K": {"fen": 60.0, "bank": 20.0},           # bundles a unit of size a year (u3 §1.1; est.: the lever whether wild willow binds, W2-9)
           "summer_harm": 0.1,                         # K lost a bundle cut in summer (the stools harmed)
           "mend": 0.1,                                # the share of the loss K gets back each spring
@@ -42,7 +43,7 @@ def seed(w) -> int:
         K = K_of(w, pid)
         if K <= 0:
             continue
-        par["res"]["willow"] = {"S": K, "K": K, "K0": K, "r": 0.0, "renewal": "willow"}
+        PA.stock_made(w.s, pid, "willow", {"S": K, "K": K, "K0": K, "r": 0.0, "renewal": "willow"})
         n += 1
     return n
 
@@ -70,4 +71,4 @@ def harm(here, pid, bundles) -> None:
     if not r or here.calendar()["season"] != "summer" or bundles <= 0:
         return
     k = round(max(0.0, float(r["K"]) - float(WILLOW["summer_harm"]) * float(bundles)), 4)
-    here.apply("set_res", parcel=pid, key="willow", fields={"K": k, "S": min(float(r["S"]), k)})
+    here.do(PA.at_most, pid, "willow", k, min(float(r["S"]), k))

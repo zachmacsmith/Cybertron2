@@ -18,6 +18,7 @@ share of the village's stock, a beaver dam's raise.
 A world without a waters list (every world before D2-229) holds no s["waters"] and is unchanged, so its replays stay exact."""
 from __future__ import annotations
 
+from cybertron2.engine.owners import parcels as PA
 SHARED = ("fish",)                       # the stocks a body holds (D2-229: its resident fish)
 
 
@@ -56,7 +57,7 @@ def link(w) -> None:
             if key in b:
                 for p in b["parcels"]:
                     if p in w.s["parcels"]:
-                        w.s["parcels"][p]["res"][key] = b[key]
+                        PA.stock_made(w.s, p, key, b[key])
 
 
 def body_of(w, pid) -> str | None:

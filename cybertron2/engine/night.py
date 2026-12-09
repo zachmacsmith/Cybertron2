@@ -13,6 +13,7 @@ from cybertron2.engine import life as LF, needs as NE
 from cybertron2.engine.owners import body as BO
 from cybertron2.engine.owners import buildings as BD
 from cybertron2.engine.owners import goods as GO
+from cybertron2.engine.owners import parcels as PA
 from cybertron2.engine.owners import people as PE
 from cybertron2.engine.data import DECAY, EDIBLE, FITTINGS, ITEMS, THINGS
 from cybertron2.engine import book as BK
@@ -838,7 +839,7 @@ def _grow(w):
             if rule in after_of:                                                         # after it (willow's K back in spring)
                 after_of[rule](w, par, pid, key, r, extra)
             if S != r["S"]:
-                w.apply("set_res", par["node"], parcel=pid, key=key, fields={"S": S})
+                PA.stands(w, par["node"], pid, key, S)
         # crops: farm.night (D2-53, D4-39)
     FO.night(w)
 

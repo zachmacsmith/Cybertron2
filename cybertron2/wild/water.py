@@ -15,6 +15,7 @@ into the fen, the pinch where the edge meets a run, and the fen's and the thaw's
   big river.
 """
 from __future__ import annotations
+from cybertron2.engine.owners import parcels as PA
 from cybertron2.engine import packs as PK
 from cybertron2.engine import waters as WA
 
@@ -97,7 +98,7 @@ def seed_shallows(w) -> int:
         K = shallows_K(w, pid)
         if K <= 0:
             continue
-        par["res"]["shallows"] = {"S": K, "K": K, "r": float(SHALLOWS["r"]["summer"]), "renewal": "shallows"}
+        PA.stock_made(w.s, pid, "shallows", {"S": K, "K": K, "r": float(SHALLOWS["r"]["summer"]), "renewal": "shallows"})
         n += 1
     return n
 

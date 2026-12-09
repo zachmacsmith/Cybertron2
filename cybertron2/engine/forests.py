@@ -12,6 +12,7 @@ from __future__ import annotations
 from cybertron2.engine.data import FORESTS, ITEMS
 from cybertron2.engine import environment as EV
 from cybertron2.engine.owners import goods as GO
+from cybertron2.engine.owners import parcels as PA
 from cybertron2.engine.data import PHYSICS
 from cybertron2.engine.data import RESOURCES
 
@@ -88,7 +89,7 @@ def night(w) -> list:
         if y and y["K"] > 0 and pid not in grazed:
             yS = RN.RULES["young"](w.p, y, RN.context(w, par, slow=slow))
             if yS != y["S"]:
-                w.apply("set_res", node, parcel=pid, key="young", fields={"S": yS})
+                PA.stands(w, node, pid, "young", yS)
         gale = gale_at.setdefault(node, EV.weather(w, node) == "gale")
         if d is not None:
             dS = RN.RULES["dead"](w.p, d, RN.context(w, par, trees=tS if t else 0.0, year=year))
@@ -97,17 +98,16 @@ def night(w) -> list:
                 tS = round(tS - down, 4)
                 dS = round(dS + down * FORESTS["per_timber"], 4)
             if dS != d["S"] or max(d["K"], dS) != d["K"]:
-                w.apply("set_res", node, parcel=pid, key="dead", fields={"S": dS, "K": max(d["K"], dS)})
+                PA.dead_wood(w, node, pid, dS)
         if t and tS != t["S"]:
-            w.apply("set_res", node, parcel=pid, key="wood", fields={"S": tS})
+            PA.stands(w, node, pid, "wood", tS)
         if t and t["K"] > 0 and par["cover"] in ("forest", "scrub") and t.get("kind") != "scrub":
             share = t["S"] / t["K"]
             if par["cover"] == "forest" and share < FORESTS["scrub_below"]:
-                w.apply("set", node, ref=("parcel", pid), field="cover", value="scrub")
-                w.apply("set", node, ref=("parcel", pid), field="was", value="forest")
+                PA.became(w, node, pid, "scrub", was="forest")
                 changed.append(pid)
             elif par["cover"] == "scrub" and par.get("was") == "forest" and share >= FORESTS["scrub_below"] + 0.05:
-                w.apply("set", node, ref=("parcel", pid), field="cover", value="forest")
+                PA.became(w, node, pid, "forest")
                 changed.append(pid)
     return changed
 
