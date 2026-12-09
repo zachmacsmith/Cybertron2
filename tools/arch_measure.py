@@ -118,8 +118,34 @@ def _access(n, s_names):
     return None
 
 
+class _Alias:
+    """Names bound to records, by where each is bound: a name stands for what it was last bound to before the line read (`at`), so
+    one rebound to a copy (wk = dict(wk)) no longer stands for the record. A binding to a container of records (a list, a sorted
+    list, a comprehension) marks the name `elems`: changing the container itself (kills.append) is not a write to the records,
+    changing one of them (kills[0]["x"] = ...) is."""
+
+    def __init__(self):
+        self.binds, self.at = {}, 0
+
+    def bind(self, name, line, kind, elems):
+        bs = self.binds.setdefault(name, {})
+        if bs.get(line, (None,))[0] is None:                    # a later pass may know the kind an earlier could not
+            bs[line] = (kind, elems)
+
+    def lookup(self, name):
+        bs = self.binds.get(name)
+        if not bs:
+            return None, False
+        before = [ln for ln in bs if ln < self.at]
+        return bs[max(before) if before else min(bs)]
+
+    def get(self, name):
+        return self.lookup(name)[0]
+
+
 def _chain_kind(n, s_names, alias):
-    """The kind a chain is rooted at: an access somewhere along it, or an aliased name at its root."""
+    """The kind a chain is rooted at: an access somewhere along it, or an aliased name at its root (not a container of records
+    changed itself)."""
     m = n
     while True:
         k = _access(m, s_names)
@@ -130,9 +156,21 @@ def _chain_kind(n, s_names, alias):
         elif isinstance(m, ast.Call) and isinstance(m.func, ast.Attribute):
             m = m.func.value
         elif isinstance(m, ast.Name):
-            return alias.get(m.id)
+            kind, elems = alias.lookup(m.id)
+            return None if elems and m is n else kind
         else:
             return None
+
+
+def _holds_elems(v) -> bool:
+    """A value that is a new container of records (their references), not a record itself."""
+    if isinstance(v, ast.IfExp):
+        return _holds_elems(v.body) or _holds_elems(v.orelse)
+    if isinstance(v, ast.BoolOp):
+        return any(_holds_elems(x) for x in v.values)
+    if isinstance(v, (ast.ListComp, ast.GeneratorExp, ast.SetComp, ast.DictComp)):
+        return True
+    return isinstance(v, ast.Call) and isinstance(v.func, ast.Name) and v.func.id in ("list", "sorted", "reversed", "tuple")
 
 
 def _value_kind(v, s_names, alias):
@@ -218,23 +256,24 @@ def access_sites(only=None):
             if fn is not None and id(fn) in skip:
                 continue
             s_names = {t for n in nodes if isinstance(n, ast.Assign) and _is_state(n.value, ()) for tt in n.targets for t in _targets(tt)}
-            alias = {}
+            alias = _Alias()
             for _ in range(2):                                           # names bound from records, and names bound from those
                 for n in nodes:
                     pairs = []
                     if isinstance(n, ast.Assign):
-                        pairs = [(t, n.value) for t in n.targets]
+                        pairs = [(t, n.value, None) for t in n.targets]
                     elif isinstance(n, (ast.AnnAssign, ast.NamedExpr)) and n.value is not None:
-                        pairs = [(n.target, n.value)]
+                        pairs = [(n.target, n.value, None)]
                     elif isinstance(n, ast.For):                  # a comprehension's name lives in it alone: not an alias
-                        pairs = [(n.target, n.iter)]
-                    for t, v in pairs:
+                        pairs = [(n.target, n.iter, False)]       # a loop's name: each element, a record
+                    for t, v, elems in pairs:
+                        alias.at = n.lineno
                         k = _value_kind(v, s_names, alias)
-                        if k:
-                            for name in _targets(t):
-                                alias.setdefault(name, k)
+                        for name in _targets(t):
+                            alias.bind(name, n.lineno, k, _holds_elems(v) if elems is None else elems)
             writes, reads, facet = set(), set(), {}
             for n in nodes:
+                alias.at = getattr(n, "lineno", 0)
                 tgts = []
                 if isinstance(n, (ast.Assign, ast.Delete)):
                     tgts = n.targets
