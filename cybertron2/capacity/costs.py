@@ -15,7 +15,7 @@ from __future__ import annotations
 
 import math
 
-from cybertron2.engine import capacity as CAP
+from cybertron2.capacity import keeps as CAP
 from cybertron2.engine.data import CLEARING, FITTINGS, ITEMS, PHYSICS, ROOMS, TECHNIQUES
 from cybertron2.capacity import food as FD, rotation as RO
 from cybertron2.capacity import cal as CAL

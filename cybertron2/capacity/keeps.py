@@ -1,5 +1,6 @@
 """What a node keeps for good (D2-161; 02za's method): the people its land feeds and its woods keep warm each year from their flows,
 not their stocks; worlds are seeded at about 60 to 70% of the scarcest. Used by the capacity check (review 38.21) and world design.
+A design-time model, never read by a running world (moved from engine/capacity.py, LA-14: it held the woods' firewood flow).
 """
 from __future__ import annotations
 

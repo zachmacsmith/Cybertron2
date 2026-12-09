@@ -20,7 +20,7 @@ import numpy as np
 import yaml
 
 from cybertron2.landgen import field as F, keyed, macro as MAC, names as NM, physical as P, roads as RDS, settle as LST, vocab as VOC
-from cybertron2.engine import capacity as CAP
+from cybertron2.capacity import keeps as CAP
 from cybertron2.engine import generate as GEN
 from cybertron2.engine.world import World
 from cybertron2.engine.world import load_spec
@@ -620,7 +620,7 @@ def checks(L, conf, gen, settlements, extra, roads, world, settings) -> dict:
                                  "detail": f"{len(settlements)} of {want} at {conf['spacing_km']} km apart"}
     caps = {}
     try:
-        from cybertron2.engine import capacity as CAP
+        from cybertron2.capacity import keeps as CAP
         from cybertron2.engine.world import World
         w = World({**settings, **{k: v for k, v in world.items() if k not in ("lines", "bounds", "sim")}, "agents": {},
                    "days": int(settings.get("days", 24))})

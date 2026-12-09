@@ -33,7 +33,8 @@ import io
 import contextlib
 import sys
 
-from cybertron2.engine import capacity as CAP, farm as FM
+from cybertron2.capacity import keeps as CAP
+from cybertron2.engine import farm as FM
 from cybertron2.engine.data import ITEMS, TECHNIQUES
 from cybertron2.capacity import cal as CAL
 from cybertron2.engine import life as LF
