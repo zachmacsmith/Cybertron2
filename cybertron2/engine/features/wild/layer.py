@@ -22,7 +22,6 @@ import numpy as np
 from cybertron2.engine import packs as PK
 from cybertron2.engine.features.farming import farm as FM
 from cybertron2.engine.features.wild import switches as SW
-from cybertron2.engine import stores as SR
 from cybertron2.engine import waters as WA
 from cybertron2.engine.features.wild import ecology as WEC
 from cybertron2.engine.features.wild import kinds as WK
@@ -31,36 +30,27 @@ from cybertron2.engine.features.wild import plants as PL
 from cybertron2.engine.features.wild import runs as RU
 from cybertron2.engine.features.wild.ecology import RAIN_MEAN
 from cybertron2.engine.features.wild.ecology import SEASON_T
-from cybertron2.engine.features.wild.kinds import CAT
 from cybertron2.engine.features.wild.kinds import DISEASES
-from cybertron2.engine.features.wild.kinds import FOLLOW_HARVEST
-from cybertron2.engine.features.wild.kinds import LEFT_OUT
 from cybertron2.engine.features.wild.kinds import LEGENDS
 from cybertron2.engine.features.wild.kinds import LIGHT
 from cybertron2.engine.features.wild.kinds import LOADS
 from cybertron2.engine.features.wild.kinds import MAST
 from cybertron2.engine.features.wild.kinds import OPEN_WATER
-from cybertron2.engine.features.wild.kinds import OWL
 from cybertron2.engine.features.wild.kinds import PUSHED
 from cybertron2.engine.features.wild.kinds import REGIMES
 from cybertron2.engine.features.wild.kinds import SITES
-from cybertron2.engine.features.wild.kinds import STORE_KIND
-from cybertron2.engine.features.wild.kinds import STORE_STOPS
 from cybertron2.engine.features.wild.kinds import WARY
 from cybertron2.engine.features.wild.kinds import WHEN
 from cybertron2.engine.features.wild.methods import LOAD_NAMES
 
 KG_PER_FOOD = 10.0             # an engine food (365/Y real person-days, node_ecology.md) as kg of grain or forage (calibrate)
-from cybertron2.engine.stores import VERMIN as DRY_STORES             # what wild kinds get at in a store: ITEMS `vermin` (u5 §5)
 from cybertron2.engine.features.wild import herd_sickness as WHS
 from cybertron2.engine.features.wild import carrion as WCA
 from cybertron2.engine.features.wild import groups as WGR
 from cybertron2.engine.features.wild import hunting as WHU
 from cybertron2.engine.features.wild import riverside as WRS
 from cybertron2.engine.features.wild import setgear as WSG
-EGG_KG = 0.045                  # an egg in shell, kg (a medieval hen's small egg): the egg good is a kg of eggs (D2-258), so an egg is
-                                # 0.027 food at its 0.6 a kg (was EGG_FOOD 0.02 an egg on a 0.1-weight good of 0.6 food)
-HENS_A_HOUSE = 6                # hens a household keeps, seeded with the wild pack (calibrate)
+from cybertron2.engine.features.wild import vermin as WVE
 HISTORY_YEARS = 10              # the history before the run (calibrate)
 HISTORY_AHEAD_YEARS = 200       # the climate's days used for it: this many years past the run's start
 
@@ -155,7 +145,7 @@ def seed(w) -> None:
         if not PK.on({"pack": "farming"}, PK.of(w)):                        # are farming's (W-69)
             break
         if (b.get("fittings") or {}).get("beds") and b.get("stock") and b["stock"] in w.s["containers"]:
-            GO.kept_from_the_start(w, b["stock"], "hen", float(HENS_A_HOUSE))
+            GO.kept_from_the_start(w, b["stock"], "hen", float(WVE.HENS_A_HOUSE))
 
 
 def night_part(n) -> None:
@@ -174,11 +164,11 @@ def night(w, rec) -> None:
     for i, aid in enumerate(m.ids):                                       # the wild kinds see a real field and a real store (the
         if m.home[i]:                                                     # food web's crop at real yield); none when the engine
             nd = m.nodes[i]                                               # has none standing or stored
-            real["crops"][i], real["stores"][i] = _crop_food(w, nd), _store_food(w, nd)
+            real["crops"][i], real["stores"][i] = WVE._crop_food(w, nd), WVE._store_food(w, nd)
             for food in ("crops", "stores"):
                 if real[food][i] <= 1e-9:
                     st["pulse"][food][i] = 0.0
-    harvest = _follow_harvest(w, m, st, real)                             # the vermin come in to full stores
+    harvest = WVE._follow_harvest(w, m, st, real)                             # the vermin come in to full stores
     scale, pools = _shared_pre(w, m, st)                                  # what the land's plants hold for the wild kinds (D2-202)
     scale["stores"] = harvest
     lent = WCA._dead_to_pool(w, m, st)                                        # the dead lying open feed the carrion eaters (brief 3 §3)
@@ -205,23 +195,23 @@ def night(w, rec) -> None:
                 by = (eff.get("eaten_by") or {}).get("stores") or {}
                 tot_k = sum(float(v[i]) for v in by.values()) or 0.0
                 shares = {k: share * float(v[i]) / tot_k for k, v in by.items() if float(v[i]) > 0} if tot_k > 0 else {None: share}
-                lost = _stores(w, node, shares)
+                lost = WVE._stores(w, node, shares)
                 if lost > 1e-6:
                     out[food][node] = round(lost, 4)
             elif share > 1e-6 and food == "crops":                        # a flock's part is kept for its raid (brief 4 §4.3): a
                 by = (eff.get("eaten_by") or {}).get("crops") or {}            # raid takes it where the flock lands, not on top of it
                 tot_k = sum(float(v[i]) for v in by.values()) or 0.0
                 fl = sum(float(v[i]) for k, v in by.items() if (_near(k) or {}).get("flock")) / tot_k if tot_k > 0 else 0.0
-                standing = _crop_food(w, node)
+                standing = WVE._crop_food(w, node)
                 flock_budget[node] = {"qty": share * fl * standing, "standing": standing}
-                lost = _crops(w, node, share * (1.0 - fl))
+                lost = WVE._crops(w, node, share * (1.0 - fl))
                 if lost > 1e-6:
                     out[food][node] = round(lost, 4)
             elif share > 1e-6:
-                lost = (_crops if food == "crops" else _stores)(w, node, share)
+                lost = (WVE._crops if food == "crops" else WVE._stores)(w, node, share)
                 if lost > 1e-6:
                     out[food][node] = round(lost, 4)
-    eaten = {nd: dict(v, day=w.d) for nd, v in _shares(out, real, m).items()}
+    eaten = {nd: dict(v, day=w.d) for nd, v in WVE._shares(out, real, m).items()}
     if eaten or (w.s["wild"].get("eaten") or {}):
         w.apply("set_wild", place, path=["eaten"], value=eaten)
     out["loads"] = _loads(w, m, st)
@@ -230,7 +220,7 @@ def night(w, rec) -> None:
     out["groups"] = WGR._groups(w, m, st)
     for node, fb in sorted(flock_budget.items()):                         # what the flock did not take in a raid it grazed as before
         if fb["qty"] > 1e-6 and fb["standing"] > 1e-9:
-            lost = _crops(w, node, min(0.5, fb["qty"] / fb["standing"]))
+            lost = WVE._crops(w, node, min(0.5, fb["qty"] / fb["standing"]))
             if lost > 1e-6:
                 out["crops"][node] = round(out["crops"].get(node, 0.0) + lost, 4)
     w._flock_budget = {}
@@ -239,11 +229,11 @@ def night(w, rec) -> None:
     runs = WRS._runs_night(w, m)                                              # the weirs, the race, the otters, the runs on (brief 5)
     if runs:
         out["runs"] = runs
-    _food_out_night(w)                                                    # food left out at the doors (brief 4 §4.1)
-    out["store_beasts"] = _store_beasts(w, m, w.s["wild"]["state"])      # a cat at a store, a barn owl in its hole (D2-206; K1)
+    WVE._food_out_night(w)                                                    # food left out at the doors (brief 4 §4.1)
+    out["store_beasts"] = WVE._store_beasts(w, m, w.s["wild"]["state"])      # a cat at a store, a barn owl in its hole (D2-206; K1)
     out["near"] = {gid: {"n": g["n"], "pos": g["pos"], "what": g.get("what"), **({"at": g["node"], "range": g["range"]} if g.get("range") else {})}
                    for gid, g in sorted((w.s["wild"].get("groups") or {}).items())}
-    _hens_lay(w)
+    WVE._hens_lay(w)
     rec["wild"] = out
 
 
@@ -543,22 +533,6 @@ def forage(here, mind, tech, key, place_name, out, mult, y, a) -> tuple:
                 here.apply("die", person=here.name, cause=f"poisoned by {PL.PLANTS[k]['item']} gathered at {place_name}")
                 sick = " Some of them were deadly."
     return food, word + "." + sick
-
-
-def _follow_harvest(w, m, st, real) -> dict:
-    """Within days of the harvest coming in, rats and mice move from the hedges to the barns (wild_systems.md §6, followers): the
-    stores the ecology's kinds find on a village's land follow its real stores against their running mean, so a full barn after the
-    harvest feeds (and draws) more of them. Returns that scale for the step."""
-    seen = st.setdefault("stores_seen", [0.0] * m.n)
-    a = np.ones(m.n)
-    for i, nd in enumerate(m.nodes):
-        if not m.home[i]:
-            continue
-        now = float(real["stores"].get(i, 0.0))
-        base = float(seen[i]) if seen[i] > 1e-9 else now
-        a[i] = 1.0 if base <= 1e-9 else float(np.clip(now / base, 0.2, 1.0 + 2.0 * max(FOLLOW_HARVEST.values())))
-        seen[i] = round(0.9 * base + 0.1 * now, 4)
-    return a
 
 
 # ---------------------------------------------------------------------- wave 5: sites, individuals, rare regimes
@@ -872,19 +846,6 @@ def _regime_kills(w, m, st) -> None:
                     st["pop"][k] = [float(x) * (1 - float(share)) if m.nodes[i] == node else float(x) for i, x in enumerate(st["pop"][k])]
 
 
-def _shares(out, real, m) -> dict:
-    """What share of each home's standing crop and store the wild kinds ate tonight, for the signs (engine/features/wild/signs.py eaten)."""
-    res = {}
-    for i, nd in enumerate(m.nodes):
-        if not m.home[i]:
-            continue
-        for food in ("crops", "stores"):
-            lost, have = float(out[food].get(nd, 0.0)), float(real[food].get(i, 0.0))
-            if lost > 1e-6 and have > 1e-9:
-                res.setdefault(nd, {})[food] = round(lost / have, 4)
-    return res
-
-
 # ---------------------------------------------------------------------- groups near people (wild_layer.md §3.4, D2-197, D2-198)
 def _near(kind):
     from cybertron2.engine.data import RESOURCES
@@ -1106,19 +1067,6 @@ def group_at(w, kind, node):
     return gid, gs.get(gid)
 
 
-def _hens_lay(w) -> None:
-    """Kept hens lay (wild_layer.md, wave 2): an engine day is about 11 real days, so a hen lays about five eggs a day (calibrate)."""
-    for bid, b in sorted(w.s["buildings"].items()):
-        if not b.get("stock"):
-            continue
-        n = float((w.s["containers"].get(b["stock"], {}).get("goods") or {}).get("hen", 0))
-        if n >= 1:
-            si = ["spring", "summer", "autumn", "winter"].index(w.calendar()["season"])
-            eggs = round(n * (5.0, 4.0, 2.0, 0.5)[si] * EGG_KG, 2)          # kg laid (eggs a hen on the old clock: OPEN L-138)
-            if eggs > 0:
-                w.apply("create", b["node"], dst=b["stock"], item="egg", qty=eggs, why="laid")
-
-
 def _reach(m, land, node, rng_word) -> list:
     """The areas a hunt from a node covers: its own land (near), with the ring around (the wood around), and the wild areas that
     border the ring (far)."""
@@ -1162,176 +1110,5 @@ def chance(x) -> float:
 
 def _a(kind) -> str:
     return ("an " if kind[0] in "aeiou" else "a ") + kind
-
-
-def _crop_food(w, node) -> float:
-    """The standing crop on a node's fields, in its own units (what `_crops` draws a share of)."""
-    return sum(float(c.get("left", 0.0)) for pid, par in w.s["parcels"].items() if par["node"] == node
-               for _, _, c in FM.standing(par) if c.get("area_left", 0) > 1e-6)
-
-
-def _store_food(w, node) -> float:
-    """The exposed store the ecology reads (u5 §5): each building's vermin goods by where they lie, and what is left at the doors
-    (x1.5): grain heaped on floors and at doors feeds and draws the rats; a village of chests starves them down."""
-    out = sum(SR.exposed(w, bid) for bid, b in sorted(w.s["buildings"].items()) if b["node"] == node and b.get("stock")
-              and b.get("stock") in w.s["containers"] and not b.get("monument"))
-    out += sum(float(q) * float(LEFT_OUT["exposure"]) for _, c in _left_out(w, node, vermin=True)
-               for item, q in (c.get("goods") or {}).items() if item in DRY_STORES)
-    return out
-
-
-def _crops(w, node, share) -> float:
-    """Draw a share of every standing crop on the node's fields (as herds trample, D2-123): what wild kinds ate in the night."""
-    total = 0.0
-    for pid, par in sorted(w.s["parcels"].items()):
-        if par["node"] != node:
-            continue
-        for hd, _, c in FM.standing(par):
-            left = float(c.get("left", 0.0))
-            if c.get("area_left", 0) <= 1e-6 or left <= 1e-9:
-                continue
-            q = round(left * share, 4)
-            if q <= 1e-9:
-                continue
-            w.apply("reap", node, parcel=pid, qty=q, **({"holder": hd} if hd is not None else {}))
-            total += q
-    return total
-
-
-def _stops(b, kind, w=None) -> float:
-    """What a building's beasts leave of a kind's take from its store (u5 §5; STORE_STOPS, storage §6 from Elton 1953, est.): a cat
-    mice x0.4 and rats x0.7, a barn owl in its hole mice x0.6 and rats x0.9, a dog rats x0.5 and mice x0.8 (what the granary and the
-    bins stop is in their exposure now, so it is not counted twice)."""
-    col = STORE_KIND.get(kind, "other")
-    keep = 1.0
-    for f_, row in STORE_STOPS.items():
-        if row.get("in_store"):                                            # a cat: a beast in the store, not a fitting (D2-206)
-            have = w is not None and float((w.s["containers"].get(b.get("stock"), {}).get("goods") or {}).get(f_, 0)) >= 1
-        elif row.get("occupied"):                                          # an owl in its hole
-            have = w is not None and ((w.s["wild"].get(row["occupied"]) or {}).get(b.get("_id")) is not None)
-        else:
-            have = bool((b.get("fittings") or {}).get(f_))
-        if have:
-            keep *= float(row["keep"].get(col, row["keep"].get("other", 1.0)) if kind is not None else min(row["keep"].values()))
-    return keep
-
-
-def _left_out(w, node, vermin=False) -> list:
-    """Food lying at the doors of a node's houses (D2-85 things there, D4-89): [(thing id, thing)] (brief 4 §4.1); with `vermin`, the
-    piles of the goods vermin take (u5 §5: dry goods at a door too)."""
-    items = DRY_STORES if vermin else LEFT_OUT["items"]
-    out = []
-    for cid, c in sorted(w.s["containers"].items()):
-        if c.get("kind") == "pile" and c.get("node") == node and c.get("door") in w.s["buildings"] and not c.get("hidden") \
-                and not c.get("lot") and any(float((c.get("goods") or {}).get(i, 0.0)) > 1e-9 for i in items):
-            out.append((cid, c))
-    return out
-
-
-def _racks_in(w, node) -> list:
-    """Racks of food hanging inside a node's houses, at a hearth (brief 4c §6.2): [(thing id, thing)]. Part of the house: what comes
-    for them comes as for its store."""
-    return [(cid, c) for cid, c in sorted(w.s["containers"].items()) if c.get("kind") == "pile" and c.get("node") == node
-            and c.get("in") in w.s["buildings"] and c.get("lot")
-            and any(float((c.get("goods") or {}).get(i, 0.0)) > 1e-9 for i in LEFT_OUT["items"])]
-
-
-def _food_out_night(w) -> None:
-    """Which houses had food left out at the door tonight, for the cats that come to it (brief 4 §4.1)."""
-    rec = dict(w.s["wild"].get(LEFT_OUT["record"]) or {})
-    for node in sorted(w.s["nodes"]):
-        for cid, c in _left_out(w, node):
-            rec[c["door"]] = w.d
-    if rec != (w.s["wild"].get(LEFT_OUT["record"]) or {}):
-        w.apply("set_wild", sorted(w.s["nodes"])[0], path=[LEFT_OUT["record"]], value=rec)
-
-
-def _store_beasts(w, m, st) -> dict:
-    """At a season's turn (D2-206; brief 2 K1): a cat (kinds.CAT) settles at a store with dry food and its prey about (no dog), or
-    leaves one with none or with a dog; in its season a barn owl (kinds.OWL) takes an empty owl hole in a building nobody sleeps in."""
-    out = {}
-    if w.calendar(w.d + 1)["season"] == w.calendar()["season"]:
-        return out
-    land = w.s["wild"]["land"]
-    sleeping = set((w.s.get("today") or {}).get("sleep", {}).values())
-    nests = dict(w.s["wild"].get(OWL["record"]) or {})
-    beast = CAT["item"]
-    for bid, b in sorted(w.s["buildings"].items()):
-        cid = b.get("stock")
-        if not cid or cid not in w.s["containers"]:
-            continue
-        goods = w.s["containers"][cid].get("goods") or {}
-        dry = sum(float(goods.get(i, 0)) for i in DRY_STORES)
-        dog = bool((b.get("fittings") or {}).get("dog"))
-        have = float(goods.get(beast, 0)) >= 1
-        aid = land.get("home", {}).get(b["node"])
-        i = m.ids.index(aid) if aid in m.ids else None
-        prey = float(st["pop"][CAT["prey"]][i]) * float(m.km2[i]) if i is not None and CAT["prey"] in st["pop"] else 0.0
-        rng = w.rng("wild-cat", w.d, bid)
-        fed = w.d - int(((w.s["wild"].get(LEFT_OUT["record"]) or {}).get(bid) or -99)) <= int(CAT["fed_days"])   # food left out lately
-        mice = dry > 1e-6 and prey >= float(CAT["prey_least"])
-        S = w.year_days() // 4
-        if have and (dog or (not mice and w.d - int(((w.s["wild"].get(LEFT_OUT["record"]) or {}).get(bid) or -99)) > S)):
-            w.apply("destroy", b["node"], src=cid, item=beast, qty=float(goods[beast]), why="it went off")
-            out[bid] = "left"                                               # no mice and no food left out for a season (cats.md §3)
-        elif not have and not dog and (mice or fed) and rng.random() < float(CAT["fed_p" if fed else "settle_p"]):
-            w.apply("create", b["node"], dst=cid, item=beast, qty=1.0, why="it came in after the prey in the store")
-            w.event(b["node"], beast, f"a {beast} has taken up at {b['name']}", about=[f"building:{bid}"], salience=0.3, tags=["animals"])
-            out[bid] = "came"
-        if (b.get("fittings") or {}).get(OWL["fitting"]) and nests.get(bid) is None and w.calendar(w.d + 1)["season"] == OWL["season"] \
-                and bid not in sleeping and w.rng("wild-nest", w.d, bid).random() < float(OWL["take_p"]):
-            nests[bid] = w.d
-            out[bid] = "nested"
-    if nests != (w.s["wild"].get(OWL["record"]) or {}):
-        w.apply("set_wild", m.nodes[0], path=[OWL["record"]], value=nests)
-    return out
-
-
-def _stores(w, node, share) -> float:
-    """What wild kinds took tonight from a node's stores (u5 §5), kind by kind ({kind: share}): from each portion of each building's
-    vermin goods, q x share x its exposure (where it lies: loose 1.0, sacks 0.8 and 0.7, a chest 0.2 and 0.15, hung 0.3; the space's
-    factor with it) x what its beasts stop x a plague; at the doors x1.5, dry goods too. Each building keeps where it lost most, for
-    its signs (`vermin`)."""
-    shares = share if isinstance(share, dict) else {None: share}
-    total = 0.0
-    plague = 1.0 + sum(float(r.get("stores", 0.0)) for name, r in REGIMES_ON(w, node).items())
-    for bid, b in sorted(w.s["buildings"].items()):
-        if b["node"] != node or not b.get("stock") or b.get("stock") not in w.s["containers"] or b.get("monument"):
-            continue
-        cid = b["stock"]
-        lost_by, items_by = {}, {}
-        racks = {r: c for r, c in _racks_in(w, node) if c["in"] == bid}
-        for item, q, kind in SR.vermin_portions(w, bid):
-            f = sum(sh * SR.exposure(kind, STORE_KIND.get(k, "other")) * _stops(dict(b, _id=bid), k, w) for k, sh in shares.items())
-            take = round(float(q) * f * plague, 4)
-            if take <= 1e-6:
-                continue
-            src = cid
-            if kind == "smoke loft" and item not in w.goods(cid):              # hung in a lot inside (u4)
-                src = next((r for r, c in racks.items() if float(c["goods"].get(item, 0.0)) > 1e-9), None)
-                if src is None:
-                    continue
-            take = min(take, float(w.goods(src).get(item, 0.0)))
-            if take > 1e-6:
-                w.apply("destroy", node, src=src, item=item, qty=take, why="eaten in store by wild kinds")
-                total += take
-                key = "hung" if kind == "smoke loft" else kind
-                lost_by[key] = lost_by.get(key, 0.0) + take
-                items_by.setdefault(key, set()).add(item)
-        if lost_by:
-            where = max(sorted(lost_by), key=lambda k: lost_by[k])
-            w.apply("set", node, ref=("building", bid), field="vermin", value={"day": w.d, "where": where, "lost": round(sum(lost_by.values()), 4),
-                                                                              "what": " and ".join(sorted(items_by[where]))})   # what was at it (W-111)
-    door = float(LEFT_OUT["exposure"])
-    for pid_, c in _left_out(w, node, vermin=True) + [x for x in _left_out(w, node) if x not in _left_out(w, node, vermin=True)]:
-        for item in sorted(set(LEFT_OUT["items"]) | set(DRY_STORES)):
-            q = float((c.get("goods") or {}).get(item, 0.0))
-            take = round(q * min(1.0, door * sum(shares.values())), 4)
-            if take > 1e-6:
-                w.apply("destroy", node, src=pid_, item=item, qty=take, why="eaten by vermin at the door")
-                total += take
-                if c.get("door") in w.s["buildings"]:
-                    w.apply("set", node, ref=("building", c["door"]), field="vermin", value={"day": w.d, "where": "door", "lost": round(take, 4)})
-    return total
 
 

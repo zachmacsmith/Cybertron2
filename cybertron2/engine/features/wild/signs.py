@@ -39,6 +39,7 @@ from cybertron2.engine.features.wild.kinds import WHEN
 from cybertron2.engine.features.wild import riverside as WRS
 from cybertron2.engine.features.wild import setgear as WSG
 from cybertron2.engine.features.wild import mills as WMI
+from cybertron2.engine.features.wild import vermin as WVE
 
 
 def presence(here, add) -> None:
@@ -174,7 +175,7 @@ def eaten(here, add) -> None:
                     rows_b = [dict(r, own=r["own"] * scale) for r in EATEN_SIGNS[vm["where"]]]
                     _emit(here, rows_b, x, [f"building:{bid}"], b["parcel"], add, "wildeat",
                                dict(place=b["name"], what=vm.get("what") or "food"), age)
-                elif b.get("stock") and WL._store_food(here._w, here.node) > 0 and any(
+                elif b.get("stock") and WVE._store_food(here._w, here.node) > 0 and any(
                         it in WL.DRY_STORES and q > 0 for it, q in (here._w.s["containers"].get(b["stock"], {}).get("goods") or {}).items()):
                     x = event_context(here, b["name"], rec["day"])
                     _emit(here, rows, x, [f"building:{bid}"], b["parcel"], add, "wildeat", dict(place=b["name"]), age)

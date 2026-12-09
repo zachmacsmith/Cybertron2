@@ -15,6 +15,7 @@ from cybertron2.engine.features.wild.kinds import WARY
 from cybertron2.engine.stores import VERMIN as DRY_STORES
 from cybertron2.engine.features.wild import carrion as WCA
 from cybertron2.engine.features.wild import layer as WL
+from cybertron2.engine.features.wild import vermin as WVE
 
 
 def _fields(w, node) -> list:
@@ -71,7 +72,7 @@ def _targets(w, node, t) -> list:
                 and float(((par.get("res") or {}).get(t["res"]) or {}).get("S", 0)) > 1.0]
     if what == "left out":                                                # food left out at a house's door (brief 4 §4.1), and
         return [(cid, w.s["buildings"][c.get("door") or c["in"]]["parcel"])  # a rack inside, reached as the store is (4c §6.2)
-                for cid, c in WL._left_out(w, node) + WL._racks_in(w, node)]
+                for cid, c in WVE._left_out(w, node) + WVE._racks_in(w, node)]
     if what == "carcass":                                                 # the dead lying open, or shallow for a digger (brief 3 §3)
         return [(cid, c["parcel"]) for cid, c in WCA._dead_at(w, node, t if isinstance(t, dict) else {})]
     return []
