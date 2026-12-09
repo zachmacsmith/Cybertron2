@@ -20,12 +20,13 @@ from dataclasses import dataclass
 
 from cybertron2.engine import minds as MD
 from cybertron2.engine import fuel as FL
-from cybertron2.engine import agreements as AG, fuse as FUS, knowledge as KN, night as N, perceive as PC, prompt as PR, roads as RD, settle as ST, verbs as V
+from cybertron2.engine.features.roads import api as RD
+from cybertron2.engine import agreements as AG, fuse as FUS, knowledge as KN, night as N, perceive as PC, prompt as PR, settle as ST, verbs as V
 from cybertron2.engine.features.life import api as LF
 from cybertron2.engine import evening as EVN, memory as MEM, tags as TG, view as VI
 from cybertron2.engine import core as CORE
 from cybertron2.engine import shapes as SHAPES
-from cybertron2.engine.data import EDIBLE
+from cybertron2.engine.data import EDIBLE, ROADS
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import Refused
 from cybertron2.engine import book as BK
@@ -39,6 +40,7 @@ from cybertron2.infra import llm
 
 MAX_SAY = 3
 MAX_ACTIONS = 10
+RD.register_fuse()                       # the roads' fuse kinds (meeting, find, crossing: roads/roads.py), first
 HG.register_fuse()                       # herds on the road register their fuse kinds (herd, split: herding/road.py) before any night
 
 
@@ -739,11 +741,11 @@ def fuse_calls(w, today, woke, results, talk_log, openings, systems, backend, co
     meetings = {e["id"]: e for x in woke.values() for e in x["events"] if e["kind"] == "meeting"}
     for e in meetings.values():
         members = [n for p in e["parties"] for n in p if n in woke]
-        for wave in range(1, int(RD.ROADS["waves"])):
+        for wave in range(1, int(ROADS["waves"])):
             said, offers = RD.meeting_talk(w, e, {n: replies.get(n) or {} for n in members})
             if not said and not offers:
                 break
-            last = wave == int(RD.ROADS["waves"]) - 1
+            last = wave == int(ROADS["waves"]) - 1
             texts = {n: PR.meeting_wave_prompt(Here(w, n, transit=True), Mind(w, n), [x for x in said if not x.startswith(f"{n}: ")],
                                                offers, woke[n]["acts"], last=last) for n in members}   # not one's own words back
             replies.update(ask(texts))

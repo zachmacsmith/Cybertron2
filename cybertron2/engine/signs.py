@@ -22,6 +22,7 @@ from cybertron2.engine import packs as PK
 from cybertron2.engine import process as PROC
 from cybertron2.engine import packages as PKG
 from cybertron2.engine.features.life import api as LF
+from cybertron2.engine.features.roads import api as RD
 
 
 def _farming(packs) -> bool:
@@ -1293,7 +1294,6 @@ def _road_coming(here, add) -> None:
     rule lowering sight in fog and the dark. Where it is seen from, the village's built parcel, is a presentation choice: the engine
     does not place a road's end within the village; the built ground is where people stand and look out (deterministic: the first
     built parcel)."""
-    from cybertron2.engine import roads as RD
     w = here._w
     if here.wet() or here.weather() in ("snow", "heavy rain"):
         return
@@ -1320,7 +1320,7 @@ def _road_coming(here, add) -> None:
 
 
 def road_context(w, name, t, pos):
-    from cybertron2.engine import environment as EV, roads as RD
+    from cybertron2.engine import environment as EV
     from cybertron2.engine.data import WEATHER
     st = RD.stretch(w, t["road"], pos)
     lm = [l["kind"] for l in st["landmarks"]]
@@ -1335,7 +1335,7 @@ def road_context(w, name, t, pos):
 
 def traveller_context(w, others, o, pos):
     """A party seen far off on one's stretch (roads._notices): how many, a cart, arms, beasts' loads, where bound, and the land."""
-    from cybertron2.engine import environment as EV, roads as RD
+    from cybertron2.engine import environment as EV
     from cybertron2.engine.data import ITEMS
     st = RD.stretch(w, o["road"], pos)
     load = sum(q * ITEMS[i]["weight"] for m in others for i, q in w.goods(w.hands(m)).items() if q > 1e-9)
@@ -1347,7 +1347,7 @@ def traveller_context(w, others, o, pos):
 
 
 def trace_context(w, x):
-    from cybertron2.engine import environment as EV, roads as RD
+    from cybertron2.engine import environment as EV
     age = w.d - x["day"]
     many = "a party's" if x["n"] > 2 else "a traveller's" if x["n"] == 1 else "two travellers'"
     try:
@@ -1457,7 +1457,7 @@ PASSING = [
 
 
 def passing_context(w, party, other, m, we_passed, they_passed):
-    from cybertron2.engine import environment as EV, roads as RD
+    from cybertron2.engine import environment as EV
     from cybertron2.engine.data import ITEMS, LANDMARKS
     st = RD.stretch(w, m["road"], m["pos"])
     where = LANDMARKS[st["landmarks"][0]["kind"]]["words"] if st["landmarks"] else f"the {st['terrain'] or 'road'}"

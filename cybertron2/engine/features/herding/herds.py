@@ -31,6 +31,7 @@ from cybertron2.engine import tags as TG
 from cybertron2.engine import things as TH
 from cybertron2.engine.data import TECHNIQUES
 from cybertron2.engine.data import THINGS
+from cybertron2.engine.features.roads import api as RD
 
 
 def night(w, rec) -> None:
@@ -347,7 +348,6 @@ def accompany(w, hid, lead) -> None:
 
 def follow(w) -> None:
     """Herds a party accompanies are where the party is tonight (D2-127)."""
-    from cybertron2.engine import roads as RD
     for hid, h in w.s["herds"].items():
         lead = h.get("with")
         if not lead or h["node"] not in w.s["roads"]:
@@ -493,7 +493,6 @@ def lead_ox(w, name, hid, rid, pos) -> str:
 
 def feed_pack(w) -> list:
     """Each night on the road a pack ox grazes where the stretch passes grass, else eats hay from its leader's load (D2-136)."""
-    from cybertron2.engine import roads as RD
     po = HERDS["pack_ox"]
     out = []
     for hid, h in sorted(w.s["herds"].items()):

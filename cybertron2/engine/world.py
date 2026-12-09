@@ -56,6 +56,7 @@ from cybertron2.engine import packs as PK
 from cybertron2.engine import waters as WA
 from cybertron2.engine.schema import WORLD_SCHEMA
 from cybertron2.engine.features.life import api as LF
+from cybertron2.engine.features.roads import api as RD
 
 STAGES = {0: "fed", -1: "hungry", -2: "starving"}
 CONDITION = {2: "sound", 1: "damaged", 0: "ruined"}
@@ -656,7 +657,6 @@ def p_office(w, inst, field, value, by=None):
 
 
 def _stretch_of(w, a):
-    from cybertron2.engine import roads as RD
     return RD.position(w, a["transit"]) if a.get("transit") else None
 
 
@@ -823,7 +823,6 @@ def seed_roads(w, spec) -> None:
     for i, e in enumerate(spec.get("roads") or spec.get("edges") or []):
         a, b, k = e[0], e[1], int(e[2]) if len(e) > 2 else 1
         extra = next((x for x in e[3:] if isinstance(x, dict)), {})
-        from cybertron2.engine import roads as RD
         s["roads"][f"road:{a}-{b}"] = {"a": a, "b": b, "days": k, "track": "track" in e[3:],     # a track lets carts pass
                                        "way": extra.get("way", "an unexplored way"),             # seen from the known end (D4-47)
                                        **RD.build(extra, k)}                                    # terrain, stretches (D2-104)
