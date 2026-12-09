@@ -88,7 +88,10 @@ READS = {  # per record kind: places that reach it from outside its owner
 # parcels' owner (four files), where they wrote through set_res, set and the store.
 # buildings writes 1 -> 4, parcels 4 -> 1 (9 Dec): raise makes a building on a parcel (world.p_raise, through world._new_building,
 # not yet a leaf), so the measure counts its three applications in verbs.py under buildings, where it counted them under parcels.
-OTHER = {"largest import cycle": 39, "imports inside functions": 414, "wild imports into the engine": 146, "engine modules wild imports": 28, "wild slot kinds": 44}
+# slot kinds 44 -> 42, the core's reads of the packages 46 -> 44, imports inside functions 414 -> 412 (9 Dec, QA-67): a renewal
+# rule is one record (rule, context, after), read once by renewal.py, so night.py reads none; world.py imports the packages once.
+OTHER = {"largest import cycle": 39, "imports inside functions": 412, "wild imports into the engine": 146, "engine modules wild imports": 28, "wild slot kinds": 42,
+         "core reads of the packages": 44}
 
 
 def test_writes_outside_each_owner_only_fall():
@@ -106,6 +109,7 @@ def test_reads_outside_each_owner_only_fall():
 def test_the_structure_measures_only_fall():
     s, m = M.package_imports("wild")
     got = {"largest import cycle": M.largest_cycle(), "imports inside functions": M.imports_inside_functions(),
-           "wild imports into the engine": s, "engine modules wild imports": m, "wild slot kinds": M.slot_kinds()}
+           "wild imports into the engine": s, "engine modules wild imports": m, "wild slot kinds": M.slot_kinds(),
+           "core reads of the packages": M.package_reads()}
     over = {k: (n, OTHER[k]) for k, n in got.items() if n > OTHER[k]}
     assert not over, f"rose (now, ceiling): {over}"

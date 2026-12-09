@@ -423,6 +423,22 @@ def package_imports(folder="wild") -> tuple:
     return stmts, len(named)
 
 
+def package_reads() -> int:
+    """The core's read sites of the packages (QA-67): calls of packages.slot, calls or records outside packages.py, so a slot
+    nested in a mapping is not counted lower than the places that read it."""
+    n = 0
+    for p in sorted((ROOT / "cybertron2").rglob("*.py")):
+        rel = str(p.relative_to(ROOT))
+        if rel.endswith("engine/packages.py") or not rel.startswith("cybertron2/engine/"):
+            continue
+        tree = ast.parse(p.read_text())
+        names = {a.asname or a.name for x in ast.walk(tree) if isinstance(x, ast.ImportFrom) and x.module == "cybertron2.engine"
+                 for a in x.names if a.name == "packages"}
+        n += sum(1 for x in ast.walk(tree) if isinstance(x, ast.Call) and isinstance(x.func, ast.Attribute)
+                 and isinstance(x.func.value, ast.Name) and x.func.value.id in names and x.func.attr in ("slot", "calls", "records"))
+    return n
+
+
 def slot_kinds(module="cybertron2.wild.package") -> int:
     sys.path.insert(0, str(ROOT))
     import dataclasses
