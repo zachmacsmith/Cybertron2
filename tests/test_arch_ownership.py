@@ -104,9 +104,11 @@ READS = {  # per record kind: places that reach it from outside its owner
 # own measures start at its move: 6 import statements into 6 engine modules, 3 slot kinds.
 # woods slot kinds 3 -> 4 (9 Dec, LA-14): its rows (the trees, young growth and dead wood; felling, firewood, cutting) joined
 # through the rows slot from the package, where data.py held them; the core's reads of the packages stay 46.
+# woods slot kinds 4 -> 5 (9 Dec, LA-14): felling's brash left as dead wood is the woods' work.extra point, where verbs.py's
+# fixed yield named the felling and read FORESTS; the core's reads of the packages stay 46.
 OTHER = {"largest import cycle": 38, "imports inside functions": 399, "wild imports into the engine": 146, "engine modules wild imports": 28, "wild slot kinds": 19,
          "core reads of the packages": 46,
-         "woods imports into the engine": 6, "engine modules woods imports": 6, "woods slot kinds": 4}
+         "woods imports into the engine": 6, "engine modules woods imports": 6, "woods slot kinds": 5}
 
 
 def test_writes_outside_each_owner_only_fall():
