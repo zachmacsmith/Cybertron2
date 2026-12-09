@@ -132,6 +132,7 @@ READS = {  # per record kind: places that reach it from outside its owner
 # cycle); imports inside functions 390 -> 391 (herding's interface loads road.py on first use).
 # the people generator's society builder left the engine (9 Dec, DA-24 item 6): the largest import cycle 39 -> 36 (generate.py was
 # in it); life's importers: core 11 -> 10, outside the engine 2 -> 3 (the same module, now peoplegen/generate.py).
+# herding's names 46 -> 48 (9 Dec): its act rows (DRIVE_VERB, drive_shapes), which verbs' tables take by name.
 # lanes merged (9 Dec): herding's carve and the tools lane together: the largest cycle 42 -> 39, the wild 141 -> 140 and 35 -> 34.
 OTHER = {"largest import cycle": 39, "imports inside functions": 391, "wild imports out of its folder": 140, "modules wild imports": 34, "wild slot kinds": 19,
          "core reads of the packages": 48,
@@ -142,7 +143,7 @@ OTHER = {"largest import cycle": 39, "imports inside functions": 391, "wild impo
 # and modules outside the engine importing it; the names they use; the outside modules importing any module of it but its public
 # interface (every importer, until it has one); reads of its records from outside the folder. Each only falls.
 FEATURES = {
-    "herding": {"core": 11, "features": 2, "outside": 0, "names": 46, "past interface": 0, "reads": 21},
+    "herding": {"core": 11, "features": 2, "outside": 0, "names": 48, "past interface": 0, "reads": 21},
     "farming": {"core": 14, "features": 4, "outside": 6, "names": 51, "past interface": 24, "reads": 0},   # herding's husbandry and signs (item 2)
     "building": {"core": 10, "features": 3, "outside": 3, "names": 68, "past interface": 16, "reads": 347},
     "wild": {"core": 1, "features": 0, "outside": 3, "names": 21, "past interface": 4, "reads": 0},
