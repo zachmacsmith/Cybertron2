@@ -122,7 +122,7 @@ READS = {  # per record kind: places that reach it from outside its owner
 # 392 -> 388, the imports of herds inside world, here and farm replaced by the interface at each file's top.
 # the people generator's society builder left the engine (9 Dec, DA-24 item 6): the largest import cycle 39 -> 36 (generate.py was
 # in it); life's importers: core 11 -> 10, outside the engine 2 -> 3 (the same module, now peoplegen/generate.py).
-OTHER = {"largest import cycle": 36, "imports inside functions": 388, "wild imports out of its folder": 141, "modules wild imports": 35, "wild slot kinds": 19,
+OTHER = {"largest import cycle": 36, "imports inside functions": 388, "wild imports out of its folder": 140, "modules wild imports": 34, "wild slot kinds": 19,
          "core reads of the packages": 48,
          "woods imports out of its folder": 6, "modules woods imports": 6, "woods slot kinds": 5}
 
