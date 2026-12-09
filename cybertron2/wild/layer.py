@@ -2826,8 +2826,8 @@ def watch(here, pid, y, place_name, a=None) -> str:
     if y.get("scares"):
         y = {**y, **pick_scare(here, y, a)}
     if y.get("burns"):                                                    # a fire burns its wood (one-off 2 in 02zq)
-        from cybertron2.engine.verbs import _consume
-        _consume(here, y["burns"])
+        from cybertron2.engine import acting as AC
+        AC.consume(here, y["burns"])
     here.apply("set_wild", path=["watch", pid], value={"day": here.day, "by": here.name, "scare": y["scare"]})
     here.today().setdefault("night_watch", {})[here.name] = pid           # D2-21: the night given up, more food, tired tomorrow
     return f"You set yourself to watch {place_name} tonight with {y.get('with', y['scare'])}, and will lose the night's sleep."

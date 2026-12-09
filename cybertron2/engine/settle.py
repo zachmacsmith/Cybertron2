@@ -189,8 +189,7 @@ def _teach_day(w, t, label, out) -> None:
     """A craft taught in a day: a lesson session by learning.py (u9 §4.6; D2-326)."""
     from cybertron2.engine import learning as LR
     r = LR.taught(w, t["by"], t["to"], t["tech"])
-    from cybertron2.wild import methods as MT
-    MT.teach_familiar(w, t["by"], t["to"], t["tech"])
+    _taught(w, t)
     node = w.at(t["by"])
     rose = f" ({r['before']} -> {r['after']})" if r["after"] != r["before"] else ""
     out.setdefault(t["by"], []).append(f"You taught {t['to']} {label}.")
@@ -200,12 +199,18 @@ def _teach_day(w, t, label, out) -> None:
             tags=TECHNIQUES[t["tech"]]["tags"], concerns=[t["to"]])
 
 
+def _taught(w, t) -> None:
+    """What a package passes on with a lesson (`taught`): the kinds the teacher knows by a method (D2-204 §5)."""
+    from cybertron2.engine import packages as PKG
+    for f in PKG.calls("taught"):
+        f(w, t["by"], t["to"], t["tech"])
+
+
 def _teach_days(w, t, label, out) -> None:
     """The hunt taught over many days (brief 4c §3.3): a day lifts the learner to a working level (capable; a youth to known) and
     closes `hunt_share` of the gap between their skill and the teacher's (twice for a youth), so each day gives less as the gap
     closes; no cap of level, refused only when the learner has the level and nothing of the gap is left."""
     from cybertron2.engine.data import LEVELS
-    from cybertron2.wild import methods as MT
     youth = w.s["people"][t["to"]]["stage"] == "youth"
     target = "known" if youth else "capable"
     k = w.s["know"].setdefault(t["to"], {})
@@ -222,7 +227,7 @@ def _teach_days(w, t, label, out) -> None:
     node = w.at(t["by"])
     if rises:
         w.apply("learn", node, person=t["to"], tech=t["tech"], level=target, source=f"taught by {t['by']}")
-    MT.teach_familiar(w, t["by"], t["to"], t["tech"])                   # taught a method: the kinds the teacher knows by it (D2-204 §5)
+    _taught(w, t)                                                       # taught a method: the kinds the teacher knows by it (D2-204 §5)
     r = k[t["tech"]]
     share = float(w.p["teach"]["hunt_share"]) * (2 if youth else 1)
     r["skill"] = round(sk_l + min(1.0, share) * max(0.0, gap), 3)

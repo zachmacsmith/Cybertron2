@@ -558,3 +558,82 @@ def sick(here, add) -> None:
             _emit(here, sg["wild"], x, [f"parcel:{spot}"], spot, add, f"wilddis{name[:4]}", dict(place=here.parcels()[spot]["name"]), 0,
                        tags=("animals",), key=sg.get("wild_read", sg["read"]))
 
+
+# a weir broken by the river or the ice (D2-210): in place of a building's break
+WEIR_BROKE = [
+    dict(when=lambda x: x.age <= 2 and not x.ice, own=1.0, sense="sight", tags=["fishing", "building"],
+         text=lambda x: f"stakes torn out of {x.nm}, a stretch of wattle gone: the river runs through the hole"),
+    dict(when=lambda x: x.age <= 2 and x.ice, own=1.0, sense="sight", tags=["fishing", "building"],
+         text=lambda x: f"ice piled against {x.nm}, the stakes leaning"),
+]
+
+
+def broke(b):
+    """A weir's own signs of a break (`broke_signs`): (rows, context fields), or None for any other building."""
+    from cybertron2.wild import layer as WL
+    if not WL.is_weir(b):
+        return None
+    return WEIR_BROKE, {"ice": "ice" in ((b.get("broke") or {}).get("by") or [])}
+
+
+def ice(here, pid, p, x) -> None:
+    """A parcel's ice for its signs (`parcel_context`): where the shallows are (u1 §4)."""
+    if p["cover"] in ("water", "fen") and "shallows" in p["res"]:
+        x.ice = here.wild.ice(pid)
+
+
+def practised(mind) -> set:
+    """The readings the wild gives one (`practised`): one who fishes, by any water craft from a rough idea up (D2-325; a basic one
+    only practised; the expert's reading at the expert's skill, u8 §0); a kind one knows well, its expert readings (D2-204 §5)."""
+    from cybertron2.engine import knowledge as KN
+    from cybertron2.engine.data import NOTICING, TECHNIQUES
+    from cybertron2.wild import methods as MT, river as RV
+    out = set()
+    for t in RV.WATER_CRAFTS:
+        r = mind.know.get(t)
+        if t not in TECHNIQUES or not isinstance(r, dict) or r.get("level") not in ("rough", "capable", "known"):
+            continue
+        lo, hi = KN.curve(t, mind.packs)
+        if KN.basic(t, mind.packs) and float(r.get("skill", lo)) < lo + 0.1:
+            continue
+        out.add("fish")
+        if r.get("level") == "known" and float(r.get("skill", lo)) >= lo + float(NOTICING.get("expert_at", 0.8)) * (hi - lo):
+            out.add("expert:fish")
+    out.update(f"familiar:{k}" for k, x in MT.familiar_of(getattr(mind, "store", None)).items()
+               if not k.startswith("_") and float(x) >= float(MT.FAMILIAR["expert"]))
+    return out
+
+
+def flow_is(here, v) -> bool:
+    """A sign row's `when: {flow: [...]}`: the river's flow at the place today."""
+    from cybertron2.wild import river as RV
+    return RV.flow_today(here._w, here.node) in v
+
+
+def spate(w, pid) -> bool:
+    """The river in spate or flood tonight on a parcel on it."""
+    from cybertron2.wild import layer as WL
+    return WL.flow_tonight(w, w.s["parcels"][pid]["node"]) in ("spate", "flood") and bool(WL._river_parcel(w, pid))
+
+
+def rats(w, node) -> float:
+    """The rats a km2 in a place's home area (u5 §6), from the wild layer's populations; 0 without them."""
+    wild = w.s.get("wild") or {}
+    st = wild.get("state") or {}
+    if "rats" not in (st.get("pop") or {}):
+        return 0.0
+    from cybertron2.wild import layer as WL
+    m = WL.model(w)
+    home = (wild.get("land") or {}).get("home", {}).get(node)
+    if home not in m.ids:
+        return 0.0
+    return float(st["pop"]["rats"][m.ids.index(home)])
+
+
+def kill_reading(kind):
+    """How the practised read a beast a wild kind killed (kinds.KILL_READINGS) or a disease (kinds.DISEASE_SIGNS), and the expert's
+    reading (kinds.EXPERT_KILL); None for a killer the wild does not know."""
+    from cybertron2.wild.kinds import DISEASE_SIGNS, EXPERT_KILL, KILL_READINGS
+    r = KILL_READINGS.get(kind) or (DISEASE_SIGNS.get(kind) or {}).get("carcass")
+    x = EXPERT_KILL.get(kind)
+    return (r, x) if (r or x) else None

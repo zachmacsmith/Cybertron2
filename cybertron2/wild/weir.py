@@ -3,6 +3,8 @@ do with a weir, through the slots `builds`, `sites`, `upgrades`, `repairs`, `set
 state (its sections, its gap) is read by layer.is_weir, layer.sections and layer.gap; its costs are gear.py's."""
 from __future__ import annotations
 
+from cybertron2.engine import acting as AC
+
 import math
 
 from cybertron2.engine.here import Refused, show
@@ -19,11 +21,6 @@ PARTS = {"weir section": "section", "a weir section": "section", "timber section
 PART_WORDS = {"timber": "a timber section", "wattle": "a wattle section", "footing": "a stone footing",
               "upgrade": "a section rebuilt in timber"}
 GAP_WORDS = ("gap", "the gap", "hatches", "sluice", "weir", "the weir")
-
-
-def _V():
-    from cybertron2.engine import verbs as V
-    return V
 
 
 def _water(here, pid) -> str:
@@ -58,17 +55,16 @@ def part(here, mind, a, party, part):
     with skill), by anyone who builds at it: a further section of wattle or timber (up to `most` added), a stone footing for the next
     section without one, or the first wattle section rebuilt in timber, for the difference of the two materials (its level kept).
     A part begun is finished before another is begun."""
-    V = _V()
     bid = _the_weir(here, a.get("at"))
     b = here.buildings().get(bid) if bid else None
     if b is None or not WL.is_weir(b) or b.get("unfinished"):
         raise Refused("say which weir here to add to (\"at\": the weir)")
     if part == "section":
-        part = V.STRUCTURE_WORDS.get(str(a.get("structure") or a.get("material") or "timber").strip().lower())
+        part = AC.STRUCTURE_WORDS.get(str(a.get("structure") or a.get("material") or "timber").strip().lower())
         if part not in GR.MATERIALS:
             raise Refused(f"a weir's section is wattle or timber, not {a.get('structure') or a.get('material')!r}")
     if here.name not in (b.get("crew") or []):                                # its crew works on it under one who knows it (bug 4)
-        V._level(mind, "weir")
+        AC.need_craft(mind, "weir")
     wk = dict(b.get("weir_work") or {})
     secs = WL.sections(b)
     if not wk:
@@ -86,12 +82,12 @@ def part(here, mind, a, party, part):
                 raise Refused(f"every section of {b['name']} is timber already")
             c = GR.upgrade_cost("wattle", "timber", j=next(i for i, sc in enumerate(secs) if sc["m"] == "wattle"),
                                 water=_water(here, b["parcel"]))
-        V._consume(here, c["materials"], 1.0, here.party_container(party) if party else None)
+        AC.consume(here, c["materials"], 1.0, here.party_container(party) if party else None)
         wk = {"part": part, "units_left": float(c["units"])}
     elif wk["part"] != part:
         raise Refused(f"{b['name']} has {PART_WORDS.get(wk['part'], 'a part')} under way: finish that first")
-    V._at_work(here, bid)
-    wk["units_left"] = round(max(0.0, float(wk["units_left"]) - V._build_act(here, mind, "weir", wk["units_left"])), 2)
+    AC.at_work(here, bid)
+    wk["units_left"] = round(max(0.0, float(wk["units_left"]) - AC.build_act(here, mind, "weir", wk["units_left"])), 2)
     what = PART_WORDS[part]
     if wk["units_left"] > 1e-9:
         here.apply("set", ref=("building", bid), field="weir_work", value=wk)
@@ -115,9 +111,7 @@ def part(here, mind, a, party, part):
 def river_site(here, mind, a, pid, d) -> dict:
     """A weir begun across a river by a declared crew (brief 5 §3): its crew, its first section's material and cost by its water
     (W-69, D2-302), and the fields it is raised with."""
-    from cybertron2.wild import parties as PT
     from cybertron2.engine.world import and_list
-    V = _V()
     par = here.parcels()[pid]
     if not here.wild.river_parcel(pid):
         raise Refused(f"{d['label'][2:]} is built across a river: at a place of water on a river here")
@@ -128,13 +122,13 @@ def river_site(here, mind, a, pid, d) -> dict:
             f": to add to it, build {and_list(sorted(set(PART_WORDS.values())), 'or')} at it" if not full else
             f"; it has all its sections, but you can build {PART_WORDS['footing']} or {PART_WORDS['upgrade']} at it"))
     crew = []
-    for x in PT._names(a.get("with")):
+    for x in AC.names(a.get("with")):
         n_ = here.person(x)                                                   # a living person here (at the node)
         if n_ and n_ != here.name and n_ not in crew:
             crew.append(n_)
     if len(crew) + 1 < int(d.get("crew", 1)):
         raise Refused(f"{d['label'][2:]} is crew work: name who builds it with you (\"with\": one or more people here)")
-    first = V.STRUCTURE_WORDS.get(str(a.get("structure") or a.get("material") or "wattle").strip().lower())
+    first = AC.STRUCTURE_WORDS.get(str(a.get("structure") or a.get("material") or "wattle").strip().lower())
     if first not in GR.MATERIALS:
         raise Refused(f"a weir's section is wattle or timber, not {a.get('structure') or a.get('material')!r}")
     c = GR.cost(0, first, water=_water(here, pid))
@@ -170,7 +164,7 @@ def repair(here, bid, m):
         sc = secs[j]
         c = GR.cost(j, sc["m"], bool(sc.get("foot")), water=_water(here, b["parcel"]))
         need = {k: max(1, math.ceil(float(v) * float(W["mend"]) - 1e-9)) for k, v in c["materials"].items()}
-        _V()._consume(here, need, extra=b["stock"] if here.may_take(b["stock"]) else None)
+        AC.consume(here, need, extra=b["stock"] if here.may_take(b["stock"]) else None)
         md = {"units_left": round(float(c["units"]) * float(W["mend"]), 2), "day": here.day, "section": j}
     md["units_left"] = round(max(0.0, float(md["units_left"]) - 2 * m), 2)
     if md["units_left"] > 1e-9:
@@ -267,3 +261,15 @@ def building_line(here, b) -> str:
         if WL.is_weir(b) and b.get("crew"):
             out += f"; worked by {', '.join(b['crew'])}"
     return out
+
+
+def sound(b):
+    """A weir is sound by its sections (D2-210), none of them worn and none being mended (`sound`); None for any other building."""
+    if b.get("monument") != "weir":
+        return None
+    return all(int(sc["level"]) >= 5 for sc in WL.sections(b)) and not b.get("mending")
+
+
+def mill_rate(here, b, fits) -> float:
+    """A water mill grinds at full with its gap shut, at half with it open: the head of water lost (brief 5 §3a)."""
+    return here.wild.mill_rate(b) if "water wheel" in fits else 1.0

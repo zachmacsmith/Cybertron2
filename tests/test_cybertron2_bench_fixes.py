@@ -44,7 +44,7 @@ def test_a_households_rules_read_through_its_eldest_while_no_head(eel):
 
 def test_food_in_meals_is_said_as_it_is():
     """L-179 (W-111): a small take is a mouthful or a part of a meal, never 'about 1 meal' at the least."""
-    from cybertron2.engine.placed import meals
+    from cybertron2.engine.acting import meals
     assert meals(0.02) == "hardly a mouthful" and meals(0.2) == "about a quarter of a meal"
     assert meals(0.5) == "about half a meal" and meals(1.2) == "about 1 meal" and meals(3.6) == "about 4 meals"
 

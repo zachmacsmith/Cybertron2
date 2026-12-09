@@ -13,6 +13,8 @@ how it went together in the day's results. A hunter alone learns at once, as bef
 """
 from __future__ import annotations
 
+from cybertron2.engine import acting as AC
+
 from cybertron2.engine import knowledge as KN
 from cybertron2.engine import minds as MD
 from cybertron2.engine.data import TECHNIQUES
@@ -30,12 +32,6 @@ def hunting(a, packs) -> str | None:
         base = next((x.split(":", 1)[1] for x in d["modifies"] if x.startswith("gather:")), None)
         tech, d = base, TECHNIQUES.get(base) or {}
     return tech if (d.get("yield") or {}).get("kind") == "wild_take" and not d.get("set") else None
-
-
-def _names(x) -> list:
-    if isinstance(x, (list, tuple)):
-        return [str(v).strip() for v in x if str(v).strip()]
-    return [v.strip() for v in str(x or "").replace(" and ", ",").split(",") if v.strip()]
 
 
 def _person(w, x) -> str | None:
@@ -117,7 +113,7 @@ def resolve(w, plans: dict) -> dict:
         for n in sorted(follow):
             r = root(n)
             ra = acts[r]
-            only = {_person(w, x) for x in _names(ra.get("only"))} if ra.get("only") not in (None, "", False) else None
+            only = {_person(w, x) for x in AC.names(ra.get("only"))} if ra.get("only") not in (None, "", False) else None
             if _alone(ra) or (only is not None and n not in only):
                 drop = n
                 break

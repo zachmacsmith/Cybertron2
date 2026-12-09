@@ -35,10 +35,6 @@ def _head(here) -> bool:
     return bool(hh) and here.head(hh) == here.name
 
 
-def _gap(here) -> bool:
-    return any(not b.get("unfinished") and here.wild.has_gap(b) for b in here.buildings().values())
-
-
 def _sets(here) -> bool:
     """Whether one has gear to go back to: a set craft one can do, set gear standing, or a household's processing container here."""
     from cybertron2.engine import knowledge as KN
@@ -60,14 +56,16 @@ WHO = {
     "children": lambda here: bool(here.children_on()),
     "roads": lambda here: bool(here.roads()),
     "herds": lambda here: __import__("cybertron2.engine.verbs", fromlist=["when_holds"]).when_holds(here, "herds"),
-    "gap": _gap,
     "sets": _sets,
     "never": lambda here: False,
 }
 
 
 def allowed(here, who) -> bool:
-    return all(WHO[w](here) for w in (who or []))
+    """Whether one meets a shape's conditions: the core's (WHO) and the packages' (the `who` slot: the wild package's "gap")."""
+    from cybertron2.engine import packages as PKG
+    extra = {k: PKG.ref(r) for k, r in PKG.slot("who")}
+    return all((WHO.get(w) or extra.get(w) or (lambda here: False))(here) for w in (who or []))
 
 
 # ---------------------------------------------------------------------- the check at load
@@ -116,8 +114,9 @@ def check(verbs=None, techniques=None, shapes=None) -> None:
                 if k not in f:
                     raise RegistryError(f"{where}: no {k!r}")
             _check_args(where, f["args"])
+            from cybertron2.engine import packages as PKG
             for w in f["who"]:
-                if w not in WHO:
+                if w not in WHO and w not in dict(PKG.slot("who")):
                     raise RegistryError(f"{where}: unknown condition {w!r} in who")
             if d["cost"] in ("craft", "units", "write") and not f.get("cost"):
                 raise RegistryError(f"{where}: its cost is not a number, and the face says none")
@@ -232,9 +231,8 @@ def _needs_words(t) -> str:
 
 # ---------------------------------------------------------------------- the crafts by familiarity
 def craft_name(tech) -> str:
-    from cybertron2.engine import placed as PL
     from cybertron2.engine.data import TECHNIQUES
-    return PL.NOUN[tech][1] if TECHNIQUES[tech].get("set") and tech in PL.NOUN else tech
+    return TECHNIQUES[tech]["set_noun"][1] if TECHNIQUES[tech].get("set") and TECHNIQUES[tech].get("set_noun") else tech
 
 
 def familiar(here, mind) -> dict:

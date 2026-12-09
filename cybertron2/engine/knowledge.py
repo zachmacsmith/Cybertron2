@@ -235,6 +235,19 @@ def draws_at(here, tech, pid) -> str | None:
     return d
 
 
+def set_method(what, packs) -> str | None:
+    """The set method a phrase names (u2 §3): the gear ("wicker traps", "my snares", "the net") or the method's own name or aliases,
+    by the rows' `set_words` (a package's set methods)."""
+    low = str(what or "").strip().lower()
+    for pre in ("my ", "the ", "our ", "a ", "some "):
+        low = low.removeprefix(pre)
+    for tech, t in TECHNIQUES.items():
+        if t.get("set_words") and (low == tech or low in t["set_words"]):
+            return tech
+    t = resolve(what, "gather", packs=packs)
+    return t if t and (TECHNIQUES.get(t) or {}).get("set_words") else None
+
+
 def ready(here, tech, kind, key, a=None) -> str:
     """'' if the site can be worked by this technique now, else why not (what it draws on, in its state)."""
     t = TECHNIQUES[tech]
@@ -248,11 +261,11 @@ def ready(here, tech, kind, key, a=None) -> str:
     if kind == "parcel":
         p = here.parcels()[key]
         d = draws_at(here, tech, key)
-        if t.get("ice") and here.wild.ice(key) != "open":                          # a freeze (u1 §4; D2-265)
-            return (f"the edges of {p['name']} are ice" if t["ice"] == "edge" else
-                    f"{p['name']} is frozen at its edges: there is no open water to fish from the bank")
-        if t.get("run") and here.wild.run_here(key) and here.wild.pinch(key) > 0:      # a run passing there today (Q-79 bug 1; u1 §5)
-            return ""
+        from cybertron2.engine import packages as PKG
+        for f in PKG.calls("ready"):                                           # a package's own (`ready`): ice, a run passing, a season
+            why = f(here, tech, t, key, p, d)
+            if why is not None:
+                return why
         if d in RESOURCES and d not in p["res"]:                              # any stock the data names (D4-103)
             return f"there is no {({'plants': 'wild food', 'grass': 'grass to cut', 'dead': 'dead wood', 'young': 'young growth', 'willow': 'willow to cut', 'shallows': 'shallow water to fish'}).get(d, d)} at {p['name']}"
         if d == "willow" and p["res"][d]["S"] < 0.5:
@@ -265,10 +278,6 @@ def ready(here, tech, kind, key, a=None) -> str:
             return f"there is little dung on {p['name']}"
         if d in ("seam",) and p["res"][d]["S"] <= 1e-9:
             return f"the seam at {p['name']} is worked out"
-        if d == "wild plants":                                                # the wild plants in season here (D2-200)
-            from cybertron2.wild import layer as WL
-            if not WL.in_season(here, key):
-                return f"there is nothing in season to gather at {p['name']}"
         if d == "plants" and p["res"][d]["S"] <= (here.p["refuge"] + 0.02) * p["res"][d]["K"]:
             return f"{p['name']} is picked bare"
         if d == "fish" and p["res"][d]["S"] <= (here.p["refuge"] + 0.02) * p["res"][d]["K"]:
@@ -323,13 +332,14 @@ def ready(here, tech, kind, key, a=None) -> str:
         sp = next(FITTINGS[f]["spring"] for f in t["at"]["fittings"] if FITTINGS.get(f, {}).get("spring"))   # brine drawn there (5 §4b.3)
         if not here.near_spring(here.buildings()[key]["parcel"], sp):
             return f"there is no {sp} spring at or beside {here.buildings()[key]['name']} to draw from"
-    if kind == "building" and y == "repair" and here.buildings()[key].get("monument") == "weir":   # a weir: by its sections (D2-210)
-        from cybertron2.wild import layer as WL
-        if all(int(sc["level"]) >= 5 for sc in WL.sections(here.buildings()[key])) and not here.buildings()[key].get("mending"):
-            return f"{here.buildings()[key]['name']} is sound"
-    elif kind == "building" and y == "repair" and (here.buildings()[key]["level"] >= 5 if here.buildings()[key].get("level") is not None
-                                                    else here.buildings()[key]["condition"] >= 2):
-        return f"{here.buildings()[key]['name']} is sound"
+    if kind == "building" and y == "repair":
+        from cybertron2.engine import packages as PKG
+        b = here.buildings()[key]
+        sound = next((x for f in PKG.calls("sound") if (x := f(b)) is not None), None)   # a package's own measure (a weir's sections)
+        if sound is None:
+            sound = b["level"] >= 5 if b.get("level") is not None else b["condition"] >= 2
+        if sound:
+            return f"{b['name']} is sound"
     from cybertron2.engine import farm as FM
     if kind == "parcel" and y == "clear_built" and any(c.get("left", 0) > 1e-9 for _, _, c in FM.standing(here.parcels()[key])):
         return f"{here.parcels()[key]['name']} has a crop standing in it"
@@ -405,17 +415,17 @@ def shortfall(here, mind, tech, mult=1.0, at=None, extra=None, a=None) -> str:
         alts = q if isinstance(q, dict) else {item: q}
         if t.get("batch") and not any(available(here, i, extra=extra) > 1e-6 for i in alts):    # any amount, up to the batch (4c §6.1)
             i, n = next(iter(alts.items()))
-            from cybertron2.engine.verbs import _short_note
-            return f"it takes up to {round(n * mult, 2):g} {i}, and you have none to hand" + _short_note(here, i)
+            from cybertron2.engine import acting as AC
+            return f"it takes up to {round(n * mult, 2):g} {i}, and you have none to hand" + AC.short_note(here, i)
         if t.get("batch"):
             continue
         if not any(available(here, i, extra=extra) + 1e-9 >= round(n * mult, 2) for i, n in alts.items()):
             i, n = next(iter(alts.items()))
             more = "".join(f" or {round(n2 * mult, 2):g} {i2}" for i2, n2 in list(alts.items())[1:])
-            from cybertron2.engine.verbs import _short_note                    # who took it today; where it comes from (D4-95)
+            from cybertron2.engine import acting as AC                         # who took it today; where it comes from (D4-95)
             return f"it needs {round(n * mult, 2):g} {i}{more}; you have " + " and ".join(
                 f"{available(here, i2, extra=extra):.1f} {i2}" if len(alts) > 1 else f"{available(here, i2, extra=extra):.1f}" for i2 in alts) \
-                + " to hand" + _short_note(here, i)
+                + " to hand" + AC.short_note(here, i)
     if sites[0][0] != "anywhere":
         why = [ready(here, tech, k, key, a) for k, key, _ in sites]
         if all(why):

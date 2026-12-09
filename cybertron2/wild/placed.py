@@ -13,34 +13,12 @@ wild/layer.py's `_set_night` and the river's wreck; its words are here. It reads
 """
 from __future__ import annotations
 
-from cybertron2.engine import gear as GE
+from cybertron2.engine import acting as AC, gear as GE, knowledge as KN
 from cybertron2.engine.here import Refused, show
+from cybertron2.wild.rows import NOUN
 
 METHODS = ("trap in water", "snare", "gill net", "set line")
 WATER = ("trap in water", "gill net", "set line")
-NOUN = {"trap in water": ("wicker trap", "wicker traps", "traps"), "snare": ("snare", "snares", "snares"),
-        "gill net": ("gill net", "gill nets", "net"), "set line": ("set line", "set lines", "set line")}
-WORDS = {"trap in water": ("wicker trap", "wicker traps", "traps", "trap", "eel traps", "eel trap", "trap in water", "traps in the water",
-                           "wicker"),
-         "snare": ("snare", "snares", "nooses", "noose", "snare line", "a line of snares"),
-         "gill net": ("gill net", "gill nets", "net", "nets", "fish net"),
-         "set line": ("set line", "set lines", "long line", "line of hooks", "hooks")}
-
-
-def method_of(what, packs) -> str | None:
-    """The set method a phrase names: the gear ("wicker traps", "my snares", "the net") or the method's own name or aliases."""
-    from cybertron2.engine import knowledge as KN
-    from cybertron2.engine.data import TECHNIQUES
-    low = str(what or "").strip().lower()
-    for pre in ("my ", "the ", "our ", "a ", "some "):
-        low = low.removeprefix(pre)
-    for tech in METHODS:
-        if tech in TECHNIQUES and (low == tech or low in WORDS[tech]):
-            return tech
-    t = KN.resolve(what, "gather", packs=packs)
-    return t if t in METHODS else None
-
-
 def noun(tech, n=2) -> str:
     one, many, _ = NOUN.get(tech, ("thing", "things", "things"))
     return one if n == 1 else many
@@ -119,21 +97,6 @@ def _iced_words(here, pid, tech) -> str:
     return f"The edges of {name} are ice: {noun(tech, 1)} set there now would take nothing until the thaw."
 
 
-def meals(food) -> str:
-    """Food in meals, as people say it: a mouthful, a quarter or half a meal, else about n meals (L-179, W-111: at least "1 meal"
-    had read 0.1 kg of small fish as a meal)."""
-    f = float(food)
-    if f < 0.1:
-        return "hardly a mouthful"
-    if f < 0.375:
-        return "about a quarter of a meal"
-    if f < 0.75:
-        return "about half a meal"
-    n = max(1, round(f))
-    return f"about {n} meal{'s' if n != 1 else ''}"
-
-
-# ---------------------------------------------------------------------------------------------------------------------- set
 def lay(here, mind, tech, key, place_name, qty=None) -> str:
     """Set: lay gear one holds at a place (u2 §3; fault 12). Refused with none in hand, naming one's gear standing."""
     from cybertron2.engine.data import TECHNIQUES
@@ -236,7 +199,7 @@ def tend_one(here, mind, cid, up=False, to=None, theft=False) -> str:
     here.apply("set_thing", cid=cid, field="catch", value=[])
     here.apply("set_thing", cid=cid, field="caught", value=0)
     got = (f"{catch}, " if catch else "") + (f"about {show(kg)} kg of {'fish' if tech in WATER else 'meat'} (food worth "
-                                              f"{meals(food)})" if kg > 0 else
+                                              f"{AC.meals(food)})" if kg > 0 else
                                               ", ".join(f"{show(q)} {i}" for i, q in sorted(goods.items())) or "")
     if theft:
         owner = c.get("by") or "another"
@@ -333,7 +296,7 @@ def tend_verb(here, mind, a) -> str:
         if to and (c.get("set") or {}).get("method") != "snare":
             raise Refused("only snares are moved as they are tended (\"to\"); traps and nets are taken up and set again")
         return tend_one(here, mind, cid, up=up, to=to)
-    tech = method_of(a.get("what"), here.packs) if a.get("what") else None
+    tech = KN.set_method(a.get("what"), here.packs) if a.get("what") else None
     if a.get("what") and tech is None and str(a.get("what")).strip().lower() in ("weir", "the weir", "weir traps", "the weir's traps"):
         cid = next((x for x, c in standing(here, None, None, own=True, include_weir=True) if (c.get("set") or {}).get("weir")), None)
         if cid is None:
@@ -385,7 +348,7 @@ def tend_weir(here, mind, cid) -> str:
     if not goods:
         return f"You emptied the weir's traps at {name}" + (f" ({tag})" if tag else "") + ": nothing was in them."
     return (f"You emptied the weir's traps at {name}" + (f" ({tag})" if tag else "") + f": about {show(_kg(goods))} kg of fish"
-            + (f", {catch}" if catch else "") + f" (food worth {meals(_food(goods))}).")
+            + (f", {catch}" if catch else "") + f" (food worth {AC.meals(_food(goods))}).")
 
 
 # ---------------------------------------------------------------------------------------------------------------------- named alone

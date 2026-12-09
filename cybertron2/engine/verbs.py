@@ -13,11 +13,10 @@ from cybertron2.engine.data import BLUEPRINTS, FITTINGS, ITEMS, LINES, MONUMENTS
 from cybertron2.engine.here import Refused, show
 from cybertron2.engine import clocks as CK
 from cybertron2.engine import process as PROC
-from cybertron2.engine import packages as PKG, work as WK
+from cybertron2.engine import acting as AC, packages as PKG, work as WK
 from cybertron2.engine.data import CAPITAL
 from cybertron2.engine.data import LIFE as _LIFE
 from cybertron2.engine.data import SELF_NAMES
-from cybertron2.engine.world import and_list
 
 # The registry (cybertron 1's action_registry): arguments, cost (units, a physics path, or "craft"), the line in the manual, and
 # `when` (only in a world with roads). The prompt's verb list and the reply schema are generated from it.
@@ -180,12 +179,7 @@ _IFACE = {
     "set": [{"shape": "set", "via": "techniques"},
             {"shape": "change", "word": "set", "does": "open or bar the door of a building you manage", "needs": "",
              "args": [_a("thing", None, True, {"door": ""}), _a("to", None, True, {"open": "", "barred": "only those it lets in get in"}),
-                      _a("at", "the building")], "cost": "free", "who": []},
-            {"shape": "change", "word": "set", "does": "the gap of a fish weir you work or a water mill you manage", "needs": "",
-             "args": [_a("thing", None, True, {"gap": ""}),
-                      _a("to", None, True, {"shut": "the weir's traps take what passes; a mill grinds at full and holds the fish back",
-                                            "open": "what runs passes; a mill grinds at half"}),
-                      _a("at", "the weir or the mill")], "cost": "free", "who": ["gap"]}],
+                      _a("at", "the building")], "cost": "free", "who": []}],
     "tend": [{"shape": "tend", "word": "tend", "does": "go back to your set gear there: take what it caught and set again what was "
               "sprung; with no tag, all of yours of that kind there; or keep a smokehouse's fire for tonight", "needs": "",
               "args": [_a("thing", "a tag (T7)"), _a("what", "the gear (traps, snares, net, set line, weir) or the fire"),
@@ -259,6 +253,8 @@ _IFACE = {
               "who": []}],
     "rule": [{"shape": "change", "retired": "a standing rule is written in \"rules\" (D2-339)"}],
 }
+for _verb, _ref in PKG.slot("faces"):                                    # the packages' faces of the core's acts (`faces`)
+    _IFACE[_verb] = _IFACE[_verb] + list(PKG.ref(_ref)(_a))
 for _v, _faces in _IFACE.items():
     VERB[_v]["iface"] = _faces
 # The acts everyone knows (D2-351): shown to each person their conditions allow (iface.WHO), with their full description. The
@@ -310,8 +306,7 @@ def cost(here, a) -> int:
         if st is not None:
             return st.set_cost(here, a)
     if v == "set" and a.get("what") and not a.get("thing"):                  # gear laid from the hands: 1 unit (u2 §3)
-        from cybertron2.engine import placed as PL
-        tech = PL.method_of(a.get("what"), here.packs)
+        tech = KN.set_method(a.get("what"), here.packs)
         return int(TECHNIQUES[tech]["units"]) if tech and TECHNIQUES[tech].get("set") else 0
     if v == "build":                                                         # what is left of the work, 1 or 2 units (D2-324)
         return _build_cost(here, a)
@@ -385,11 +380,6 @@ def _load_units(here, tech, a) -> int:
     return max(1, min(units, int(math.ceil(kg / float(need) - 1e-9))))
 
 
-def build_units(left, sk, ym=1.0) -> int:
-    """A build act's units (D2-324; u7 §5.4): what is left of the work at one's skill, at least 1 and at most 2."""
-    return max(1, min(2, math.ceil(float(left) / max(1e-9, float(sk) * float(ym)) - 1e-9)))
-
-
 def _build_left(here, a):
     """(units left, technique whose skill builds it) of the work a build act would carry on, or None for a work begun now."""
     what = str(a.get("what") or "").strip().lower()
@@ -425,16 +415,7 @@ def _build_cost(here, a) -> int:
     if got is None:
         return 2
     left, tech = got
-    return build_units(left, KN.skill(here.mind(), tech), here.yield_mult())
-
-
-def _build_act(here, mind, tech, left):
-    """One act on a work (D2-324, u7 §5.2): its units (what is left, 1 or 2), the work it puts in (units x skill), and its practice
-    (every act counts its units, not only the finishing one)."""
-    sk, ym = KN.skill(mind, tech), here.yield_mult()
-    n = build_units(left, sk, ym)
-    KN.tried(here, mind, tech, True, units=n)
-    return round(n * sk * ym, 2)
+    return AC.build_units(left, KN.skill(here.mind(), tech), here.yield_mult())
 
 
 def _as_modified(tech, verb, a):
@@ -455,7 +436,7 @@ def _bury(here, cid, cairn, a) -> str:
     c = here.thing(cid)
     spot = here.spot_name(c)
     if cairn:
-        _consume(here, a["_mods"].get("inputs") or {})
+        AC.consume(here, a["_mods"].get("inputs") or {})
         here.apply("set_thing", cid=cid, field="cairn", value=True)
         here.apply("set_thing", cid=cid, field="cairn_day", value=here.day)   # for its signs
         here.apply("set_thing", cid=cid, field="cairn_by", value=here.name)
@@ -508,7 +489,7 @@ def _burn(here, cid) -> str:
     burn, and nothing comes to it after; the smoke is seen."""
     c = here.thing(cid)
     size = THINGS["carcass_sizes"][here.carcass_size(cid)]["burn"]
-    _consume(here, {"firewood": float(size["firewood"])})
+    AC.consume(here, {"firewood": float(size["firewood"])})
     for item, q in sorted(c["goods"].items()):
         if q > 1e-9:
             here.apply("destroy", src=cid, item=item, qty=q, why="burned")
@@ -555,7 +536,7 @@ def do(here, mind, a) -> str:
             raise Refused(f"unknown verb {v!r}; the verbs are {', '.join(VERBS)}")
         if not verb_here(here, v):
             raise Refused(f"there is no {v} in this world")
-        party = _party(here, a.get("for")) if a.get("for") and v in ("gather", "work", "make", "build", "give", "accept", "claim") else None
+        party = AC.party_of(here, a.get("for")) if a.get("for") and v in ("gather", "work", "make", "build", "give", "accept", "claim") else None
         drew = _drew_reset(here)
         with here.cause(v, party):
             out = HANDLERS[v](here, mind, a, party)
@@ -605,24 +586,6 @@ def item_of(x, packs) -> str:
     return i
 
 
-def _party(here, x):
-    """Whom an act is done for (D2-37): a person here, or a household (its own name, or 'my household')."""
-    s = str(x or "").strip()
-    low = s.lower()
-    if low in SELF_NAMES["home"]:                                             # one's own words for it (data.SELF_NAMES)
-        hh = here.household()
-        if not hh:
-            raise Refused("you belong to no household")
-        return hh
-    who = here.person(s)
-    if who:
-        return who
-    for iid, h in here.households().items():
-        if low in (iid.lower(), iid.lower() + "s", h["name"].lower(), h["name"].lower().removeprefix("the ")):
-            return iid
-    raise Refused(f"there is no one called {s!r} to act for")
-
-
 def _out(here, party) -> str:
     """Where an act's output goes: one's hands, or the party's container here, if one may use it (D2-37)."""
     if party is None or party == here.name:
@@ -647,56 +610,6 @@ def _full_note(here, out, item, q) -> str:
         return ""
     return (f" ({show(room)} {item} went into {b['name']}; it is full ({BL.full_words(b, here.stock(bid), item)}), and the rest goes into "
             "the household's next store here with room, else lies outside its door)")                    # u5 §4; store_rules D3
-
-
-def _src(here, party, out):
-    """A party's store as a source of inputs: only if one may take from it, or works for the party (D2-37, D2-38)."""
-    if out == here.hands or not out.startswith("stock:"):
-        return None
-    return out if (here.may_take(out) or here.works_for(party)) else None
-
-
-def _level(mind, tech) -> str:
-    lvl = KN.level(mind, tech)
-    if lvl is None:
-        raise Refused(f"{KN.label(tech)} is not among your crafts: you have never learned it")
-    if lvl == "aware":
-        raise Refused(f"you know of {KN.label(tech)}, but have no idea how it is done (watch someone, ask to be taught, or have it explained)")
-    return lvl
-
-
-def _consume(here, needs: dict, mult=1.0, extra=None):
-    """Take inputs from what one carries, then from stores here one may take from (or a party's, acting for it)."""
-    order = [here.hands] + ([extra] if extra and extra != here.hands else []) + [c for c in here.takeable() if c not in (here.hands, extra)]
-    needs = KN.pick_inputs(here, needs, mult, extra)
-    for item, q in needs.items():                                            # all or nothing: check before taking any
-        have = KN.available(here, item, extra=extra)
-        if have + 1e-9 < q * mult:
-            raise Refused(f"it needs {q * mult:g} {item}; you have {show(have)} to hand" + _short_note(here, item))
-    for item, q in needs.items():
-        left = round(q * mult, 6)
-        for cid in order:
-            if left <= 1e-9:
-                break
-            have = here.contents(cid).get(item, 0.0)                         # hands, a store, or what lies at its door (D4-89),
-            have = max(0.0, have - here.held_back(cid, item))                # less what the book holds back (u6 §4 moment 3)
-            take = min(have, left)
-            if take > 1e-9:
-                here.apply("destroy", src=cid, item=item, qty=take, why="used")
-                if cid != here.hands:
-                    _drawn(here, cid, item, take)
-                left -= take
-        if left > 1e-6:
-            raise Refused(f"it needs {q * mult:g} {item}")
-
-
-def _drawn(here, cid, item, q) -> None:
-    """Who drew what from a store today, so the next one who finds it gone is told by whom (D4-95)."""
-    try:
-        today = here.today()
-    except KeyError:                                                           # outside a day (a test, a tool): nothing to tell later
-        return
-    today.setdefault("drawn", []).append({"by": here.name, "cid": cid, "item": item, "qty": round(q, 2)})
 
 
 def _store_name(here, cid) -> str:
@@ -738,28 +651,8 @@ def _top_up(here, item, q) -> None:
         take = min(short, max(0.0, here.contents(cid).get(item, 0.0) - here.held_back(cid, item)))   # less what the book holds back
         if take > 1e-9:
             here.apply("transfer", src=cid, dst=here.hands, item=item, qty=round(take, 6))
-            _drawn(here, cid, item, take)
+            AC.drawn(here, cid, item, take)
             short -= take
-
-
-def _short_note(here, item) -> str:
-    """Why a good is short: who else drew it from the stores one shares today, and where it comes from (D4-95)."""
-    mine = set(here.takeable())
-    took = {}
-    try:
-        drawn = here.today().get("drawn") or []
-    except KeyError:
-        drawn = []
-    for d in drawn:
-        if d["item"] == item and d["cid"] in mine and d["by"] != here.name:
-            took[d["by"]] = took.get(d["by"], 0.0) + d["qty"]
-    out = ""
-    if took:
-        out += "; " + ", ".join(f"{who} took {show(q)} from the store today" for who, q in took.items())
-    src = next((t for t, d in TECHNIQUES.items() if isinstance(d.get("gives"), dict) and item in d["gives"] and d.get("inputs")), None)
-    if src:                                                                    # where it comes from: the recipe that makes it
-        out += f"; {item} is made by {KN.label(src)}"
-    return out
 
 
 def _skill_mult(here, mind, tech) -> float:
@@ -988,7 +881,7 @@ def _technique(here, mind, a, party, verb):
     t = TECHNIQUES[tech]
     lead = next((x for f in PKG.calls("work_lead") if (x := f(here, t, a))), None)   # who leads it (`work_lead`): a party's hunt
     if not t.get("crew") and not (lead and lead != here.name):              # crew work: anyone may dig, led by one who knows how;
-        _level(mind, tech)                                                  # a hunting party, led by its leader (brief 4b §3.1)
+        AC.need_craft(mind, tech)                                                  # a hunting party, led by its leader (brief 4b §3.1)
     a = {**a, "_mods": MOD.resolve(here, mind, verb, a, tech=tech)}           # ways of doing it (D2-93)
     for f in PKG.calls("work_check"):                                          # a package's checks once the ways are known (`work_check`)
         a = f(here, tech, t, a, lead)
@@ -1065,9 +958,8 @@ def _technique(here, mind, a, party, verb):
     if y["kind"] == "stock" and KN.draws_at(here, tech, key) == "shallows":     # the edge's own words (u2 §4.6)
         food = got * float(ITEMS[gives]["food"]) if gives in ITEMS else 0.0
         if got > 0:
-            from cybertron2.engine.placed import meals
             return (f"You took small fish from the shallows of {place_name}{note}, about {show(got)} kg (food worth "
-                    f"{meals(food)}).{suffix}") + after
+                    f"{AC.meals(food)}).{suffix}") + after
         return f"You fished the shallows of {place_name}{note} and took nothing.{suffix}" + after
     via = f" with your {tool}" if tool else (" with your bare hands" if t.get("tools") else "")
     dest = "" if out == here.hands else f" into {here.buildings()[out[len('stock:'):]]['name']}" if out.startswith("stock:") else f" to {party}"
@@ -1112,10 +1004,10 @@ def _mend_gear(here, mind, a):
     it = sorted(worn, key=lambda x: (-worn[x], x))[0]
     n = worn[it]
     craft = GE.craft_of(it)
-    lvl = _level(mind, craft) if craft and not KN.basic(craft, mind.packs) else "known"
+    lvl = AC.need_craft(mind, craft) if craft and not KN.basic(craft, mind.packs) else "known"
     need = GE.mend_cost(it)
-    extra = _src(here, None, here.hands)
-    _consume(here, need, float(n), extra)                                     # all or nothing, refused naming what is short
+    extra = AC.source(here, None, here.hands)
+    AC.consume(here, need, float(n), extra)                                     # all or nothing, refused naming what is short
     ok = lvl in ("known", "capable") or here.rng("mend", here.day, here.name, it).random() < TRY[lvl]["chance"]
     rose = KN.tried(here, mind, craft, ok, units=1) if craft else ""
     mats = ", ".join(f"{round(float(q) * n, 3):g} {i}" if not isinstance(q, dict) else
@@ -1140,7 +1032,7 @@ def _load_lot(here, mind, a, party, tech, lvl):
     proc = t["process"]
     r = PROC.PROCESSES[proc]
     out = _out(here, party)
-    extra = _src(here, party, out)
+    extra = AC.source(here, party, out)
     units = max(1, int(_qty(a.get("qty"), 1)))
     sites = KN.where(here, tech)
     if not sites:
@@ -1171,13 +1063,13 @@ def _load_lot(here, mind, a, party, tech, lvl):
     if site[0] == "building":
         kg = min(kg, PROC.room(here.at_building(site[1]), here.buildings(), site[1], proc))
     if kg < float(BATCH_LEAST) - 1e-9:
-        raise Refused(f"there is no {item} to hand" + _short_note(here, item) if have <= 1e-9 else
+        raise Refused(f"there is no {item} to hand" + AC.short_note(here, item) if have <= 1e-9 else
                       f"there is too little to make a batch ({round(have, 2):g} {item}): it takes at least {BATCH_LEAST:g}")
     used_units = max(1, int(math.ceil(kg / float(need) - 1e-9)))
     from cybertron2.engine import learning as LR
     mult = LR.try_row(here, tech, lvl)["inputs"]
     start = _drew_reset(here)
-    _consume(here, {item: kg}, 1.0, extra)
+    AC.consume(here, {item: kg}, 1.0, extra)
     ok = here.rng("make", here.day, here.name, tech, 0).random() < LR.try_row(here, tech, lvl)["chance"]
     rose = KN.tried(here, mind, tech, ok, units=used_units)
     here.event("make", f"{here.name} was {KN.label(tech)}" + ("" if ok else ", and it went wrong"), actor=here.name,
@@ -1210,7 +1102,7 @@ def _make(here, mind, a, party):
         raise Refused(f"{a.get('what')!r} is not something you make (recipes: {', '.join(names)})")
     if TECHNIQUES[tech].get("mend_gear"):
         return _mend_gear(here, mind, a)
-    lvl = _level(mind, tech)
+    lvl = AC.need_craft(mind, tech)
     t = TECHNIQUES[tech]
     if t.get("process") and PROC.PROCESSES[t["process"]].get("lot"):          # a loading of a processing container (u4 §6)
         return _load_lot(here, mind, a, party, tech, lvl)
@@ -1228,7 +1120,7 @@ def _make(here, mind, a, party):
         here.record("make", tech, party)
         return res
     out = _out(here, party)
-    extra = _src(here, party, out)
+    extra = AC.source(here, party, out)
     qty = max(1, int(_qty(a.get("qty"), 1)))
     res = []
     from cybertron2.engine import wear as WE
@@ -1244,8 +1136,8 @@ def _make(here, mind, a, party):
         b = here.buildings().get(site[1]) if site and site[0] == "building" else None
         fac = WE.factor(here.p, b, fits, here.day, here.year_days()) if fits else 1.0    # a worn fitting works at half (D4-103)
         worn_fac = fac
-        if b is not None and "water wheel" in fits:                            # its gap open: the head of water lost (brief 5 §3a)
-            fac *= here.wild.mill_rate(b)
+        for f in PKG.calls("fitting_rate") if b is not None else ():          # a package's own (`fitting_rate`): a mill's head of water
+            fac *= f(here, b, fits)
         from cybertron2.engine import learning as LR
         mult = LR.try_row(here, tech, lvl)["inputs"] * (1.0 if fac == 1.0 else fac)
         while k > 1 and KN.shortfall(here, mind, tech, mult * k, extra=extra):   # as many pieces as the materials to hand allow
@@ -1262,7 +1154,7 @@ def _make(here, mind, a, party):
                 have = ", ".join(f"{round(q, 2):g} {i}" for i, q in ins.items())
                 res.append(f"Refused: make {tech}: there is too little to make a batch ({have}): it takes at least {BATCH_LEAST:g}")
                 break
-        _consume(here, t.get("inputs") or {}, mult * share, extra)
+        AC.consume(here, t.get("inputs") or {}, mult * share, extra)
         if b is not None and fits and WE.on(here.p):
             WE.use(here, site[1], fits, sum(v for v in (t.get("inputs") or {}).values() if isinstance(v, (int, float))) * fac * share)
         ok = here.rng("make", here.day, here.name, tech, i).random() < LR.try_row(here, tech, lvl)["chance"]
@@ -1305,8 +1197,6 @@ def _make(here, mind, a, party):
 
 
 # ---------------------------------------------------------------------- building (D2-9, recipes.md §3; review 02zh, D2-154 to D2-171)
-STRUCTURE_WORDS = {"wattle": "wattle", "wattle and daub": "wattle", "timber": "timber", "wood": "timber", "wooden": "timber",
-                   "stone": "stone", "masonry": "stone"}
 MONUMENT_ALIAS = {x: k for k, d in MONUMENTS.items() for x in [k] + d.get("aliases", [])}
 UPGRADE = ("upgrade", "rebuild", "raise", "improve")
 
@@ -1329,7 +1219,7 @@ def _lvl_for(mind, tech, structure=None):
     if TECHNIQUES.get(tech, {}).get("trade") == "mason":
         lv = KN.level(mind, tech)
         return lv if lv in ("rough", "capable", "known") else _mason(mind)
-    return _level(mind, tech)
+    return AC.need_craft(mind, tech)
 
 
 def _how(here, mind, a):
@@ -1397,14 +1287,14 @@ def _new_building(here, mind, a, party, pid, what, owner):
     par = here.parcels()[pid]
     who = here.households()[party]['name'] if party in here.households() else here.name
     if bp.get("structure") == "camp":                                        # a camp goes up anywhere but on water (D2-68)
-        lvl = _level(mind, what)
+        lvl = AC.need_craft(mind, what)
         if par["cover"] == "water":
             raise Refused("you cannot camp on water")
         if BL.ground_total(par) > 0 and BL.ground_free(pid, par, here.buildings()) < int(SPACE["camp_floor"]):
             raise Refused(f"there is no room left to camp on {par['name']}")
         from cybertron2.engine.data import PHYSICS
         mats = dict(PHYSICS["wear"]["camp_build"]) if here.levels_on() else bp["materials"]   # cheap in levels (brief 4 §3)
-        _consume(here, mats, TRY[lvl]["inputs"], here.party_container(party) if party else None)
+        AC.consume(here, mats, TRY[lvl]["inputs"], here.party_container(party) if party else None)
         name = str(a.get("name") or "").strip()[:40] or f"{who}'s camp on {par['name']}"
         bid = here.apply("raise", node=here.node, parcel=pid, rec={"name": name, "structure": "camp", "fittings": {},
                                                                      "unfinished": {"blueprint": what, "units_left": bp["units"]}})
@@ -1412,7 +1302,7 @@ def _new_building(here, mind, a, party, pid, what, owner):
         here.event("build", f"{here.name} began building {bp['label']} on {par['name']}", actor=here.name, about=[f"building:{bid}"],
                    salience=0.5, tags=["building"])
         return _build_work(here, mind, bid, lvl, started=True)
-    structure = STRUCTURE_WORDS.get(str(a.get("structure") or bp["structure"]).strip().lower())
+    structure = AC.STRUCTURE_WORDS.get(str(a.get("structure") or bp["structure"]).strip().lower())
     if structure is None:
         raise Refused(f"a building is wattle, timber or stone, not {a.get('structure')!r}")
     if structure not in ROOMS[what]:
@@ -1422,7 +1312,7 @@ def _new_building(here, mind, a, party, pid, what, owner):
     floor = int(ROOMS[what]["floor"])
     _ground_check(here, pid, floor, f"a {what}")
     cost = BL.room_cost(what, structure, how=how)
-    _consume(here, cost["materials"], TRY[lvl]["inputs"], here.party_container(party) if party else None)
+    AC.consume(here, cost["materials"], TRY[lvl]["inputs"], here.party_container(party) if party else None)
     name = str(a.get("name") or "").strip()[:40] or f"{who}'s new house"
     rec = {"name": name, "structure": structure, "fittings": {}, "tier": how, "rooms": [{"kind": what, "floor": floor, "storey": 1}],
            "unfinished": {"blueprint": what, "units_left": cost["units"]}}
@@ -1456,7 +1346,7 @@ def _monument(here, mind, a, party, pid, what):
         _ground_check(here, pid, int(SPACE["monument_ground"]), d["label"])
     t = TIERS[how]
     mats, units = (dict(site["materials"]), float(site["units"])) if site else (dict(d["materials"]), float(d["units"]))
-    _consume(here, {i: q * float(t["materials"]) for i, q in mats.items()}, TRY[lvl]["inputs"],
+    AC.consume(here, {i: q * float(t["materials"]) for i, q in mats.items()}, TRY[lvl]["inputs"],
              here.party_container(party) if party else None)
     name = str(a.get("name") or "").strip()[:40] or f"the {what} on {par['name']}"
     bid = here.apply("raise", node=here.node, parcel=pid, rec={"name": name, "structure": d["structure"], "fittings": {}, "rooms": [],
@@ -1512,7 +1402,7 @@ def _add_room(here, mind, a, party, bid, what):
     how = BL.tier(b)
     lvl = _lvl_for(mind, what, b["structure"])
     cost = BL.room_cost(what, b["structure"], added=True, storey=storey, how=how)
-    _consume(here, cost["materials"], TRY[lvl]["inputs"], b["stock"] if here.may_take(b["stock"]) else
+    AC.consume(here, cost["materials"], TRY[lvl]["inputs"], b["stock"] if here.may_take(b["stock"]) else
              (here.party_container(party) if party else None))
     here.apply("set", ref=("building", bid), field="works", value={"kind": "room", "room": what, "floor": floor, "storey": storey,
                                                                      "units_left": cost["units"], "tech": what, "by": here.name})
@@ -1530,7 +1420,7 @@ def _upgrade(here, mind, a, party):
     if b["structure"] == "camp":
         raise Refused(f"{b['name']} is a camp: it cannot be rebuilt")
     wk = b.get("works")
-    to = STRUCTURE_WORDS.get(str(a.get("to") or a.get("structure") or "").strip().lower())
+    to = AC.STRUCTURE_WORDS.get(str(a.get("to") or a.get("structure") or "").strip().lower())
     how = str(a.get("how") or "").strip().lower() or None
     if wk:
         if wk.get("kind") in ("upgrade", "tier"):
@@ -1547,7 +1437,7 @@ def _upgrade(here, mind, a, party):
         cost = BL.tier_cost(b, how)
         tech = b.get("monument") or (b["rooms"][0]["kind"] if b.get("rooms") else "small room")
         lvl = _lvl_for(mind, tech, b["structure"] if b["structure"] == "stone" else None)
-        _consume(here, cost["materials"], TRY[lvl]["inputs"], b["stock"] if here.may_take(b["stock"]) else None)
+        AC.consume(here, cost["materials"], TRY[lvl]["inputs"], b["stock"] if here.may_take(b["stock"]) else None)
         here.apply("set", ref=("building", bid), field="works", value={"kind": "tier", "to": how, "units_left": cost["units"],
                                                                          "tech": tech, "by": here.name})
         here.record("build", "upgrade", party)
@@ -1567,8 +1457,8 @@ def _upgrade(here, mind, a, party):
         raise Refused(f"{b['name']} is {b['structure']} already")
     cost = BL.upgrade_cost(b, to)
     big = next((r["kind"] for r in b["rooms"] if r["kind"] in ("hall", "medium room")), "small room")
-    lvl = _mason(mind) if to == "stone" else _level(mind, big)
-    _consume(here, cost["materials"], TRY[lvl]["inputs"], b["stock"] if here.may_take(b["stock"]) else None)
+    lvl = _mason(mind) if to == "stone" else AC.need_craft(mind, big)
+    AC.consume(here, cost["materials"], TRY[lvl]["inputs"], b["stock"] if here.may_take(b["stock"]) else None)
     here.apply("set", ref=("building", bid), field="works", value={"kind": "upgrade", "to": to, "units_left": cost["units"],
                                                                      "tech": big, "by": here.name})
     here.record("build", "upgrade", party)
@@ -1604,17 +1494,12 @@ def _setter(a):
     return next((m for m in PKG.calls("sets") if m.sets(thing)), None) if thing else None
 
 
-def _at_work(here, bid):
-    """Building work, writing: a day's work at the building (its parcel: presence, glimpses, the day's route)."""
-    here.today()["worked"].setdefault(here.name, []).append(bid)
-
-
 def _works_progress(here, mind, bid, started=False):
     """Work on a room, a rebuilding or a finer finish, two units an action (more with skill), until done; it counts when done."""
-    _at_work(here, bid)
+    AC.at_work(here, bid)
     b = here.buildings()[bid]
     wk = dict(b["works"])
-    done = _build_act(here, mind, wk.get("tech") or "small room", wk["units_left"])
+    done = AC.build_act(here, mind, wk.get("tech") or "small room", wk["units_left"])
     wk["units_left"] = round(max(0.0, float(wk["units_left"]) - done), 2)
     words = _works_words(wk)
     if wk["units_left"] > 1e-9:
@@ -1695,7 +1580,7 @@ def _fitting(here, mind, a, party, what):
         raise Refused(f"{f['label']} goes on the ground floor, and {b['name']}'s ground floor has no room for it")
     if f.get("ground") or f.get("room"):
         _ground_check(here, b["parcel"], int(f.get("ground", 0)) + int(f.get("room", 0)) * n, f["label"])
-    _consume(here, f["materials"], TRY[lvl]["inputs"] * n, b["stock"] if here.may_take(b["stock"]) else None)
+    AC.consume(here, f["materials"], TRY[lvl]["inputs"] * n, b["stock"] if here.may_take(b["stock"]) else None)
     ok = here.rng("build", here.day, here.name, what).random() < TRY[lvl]["chance"]
     if not ok:                                                                 # a spoilt start is a try that failed (its practice)
         KN.tried(here, mind, what, False)
@@ -1708,12 +1593,12 @@ def _fitting(here, mind, a, party, what):
 
 def _fitting_work(here, mind, bid, what, lvl, started=False):
     """A fitting's work, two units an action (more with skill), until it is done; it counts only when finished (02zg)."""
-    _at_work(here, bid)
+    AC.at_work(here, bid)
     f = FITTINGS[what]
     b = here.buildings()[bid]
     under = dict(b.get("fitting_work") or {})
     u = dict(under[what])
-    done = _build_act(here, mind, what, u["units_left"])
+    done = AC.build_act(here, mind, what, u["units_left"])
     u["units_left"] = round(max(0.0, float(u["units_left"]) - done), 2)
     n = int(u["n"])
     words = f"{str(n) + ' ' if f.get('per') else ''}{f['label']}"
@@ -1737,10 +1622,10 @@ def _fitting_work(here, mind, bid, what, lvl, started=False):
 
 
 def _build_work(here, mind, bid, lvl, started=False):
-    _at_work(here, bid)
+    AC.at_work(here, bid)
     b = here.buildings()[bid]
     u = dict(b["unfinished"])
-    done = _build_act(here, mind, u["blueprint"], u["units_left"])
+    done = AC.build_act(here, mind, u["blueprint"], u["units_left"])
     u["units_left"] = round(max(0.0, u["units_left"] - done), 2)
     here.record("build", u["blueprint"], None)
     if u["units_left"] > 1e-9:                                                 # heard and seen at work (signs.BUILDING)
@@ -1837,7 +1722,7 @@ def _write(here, mind, a, party):
         if not text:
             raise Refused("say what to write (\"description\": text)")
         old = b.get("description") or {}
-        _at_work(here, bid)
+        AC.at_work(here, bid)
         here.apply("set", ref=("building", bid), field="description",
                    value={"text": text, "by": here.name, "day": here.day, "was": old.get("text")})
         if old and old.get("by") != here.name:
@@ -1867,7 +1752,7 @@ def _write(here, mind, a, party):
             _mason(mind)
         here.apply("wear", container=here.hands, item=tool, uses=float(LINES["carve_wear"]))
     old = next((x for x in lines if int(x["slot"]) == k), None)
-    _at_work(here, bid)
+    AC.at_work(here, bid)
     lines = [x for x in lines if int(x["slot"]) != k] + [{"slot": k, "text": text, "by": here.name, "day": here.day, "how": how,
                                                           "was": old["text"] if old else None, "was_by": old["by"] if old else None}]
     here.apply("set", ref=("building", bid), field="lines", value=sorted(lines, key=lambda x: int(x["slot"])))
@@ -1894,7 +1779,7 @@ def _erase(here, mind, a, party):
         if tool is None:
             raise Refused("scratching out a carved line needs a tool in your hands")
         here.apply("wear", container=here.hands, item=tool, uses=float(LINES["carve_wear"]))
-    _at_work(here, bid)
+    AC.at_work(here, bid)
     here.apply("set", ref=("building", bid), field="lines", value=[x for x in b["lines"] if int(x["slot"]) != k])
     spot = BL.spot_words(b, k)
     if ln.get("by") != here.name:
@@ -1993,18 +1878,18 @@ def _move_from_store(here, a, src_bid):
         return _take(here, here.mind(), {"item": item, "qty": a.get("qty"), "from": b["name"]}, None)
     have = max(0.0, here.stock(src_bid).get(item, 0.0) - here.held_back(b["stock"], item))
     if have <= 1e-9:
-        raise Refused(f"there is no {item} in {b['name']}" + _short_note(here, item))
+        raise Refused(f"there is no {item} in {b['name']}" + AC.short_note(here, item))
     if dst == src_bid:
         return f"The {item} is already in {b['name']}."
     q = round(min(_qty(a.get("qty"), have), have), 6)
     if dst is None:
         here.apply("transfer", src=b["stock"], dst=here.hands, item=item, qty=q)
-        _drawn(here, b["stock"], item, q)
+        AC.drawn(here, b["stock"], item, q)
         return f"You took {show(q)} {item} from {b['name']} (it holds {show(here.stock(src_bid).get(item, 0.0))})."
     d = here.buildings()[dst]
     full = _full_note(here, d["stock"], item, q)
     here.apply("transfer", src=b["stock"], dst=d["stock"], item=item, qty=q)
-    _drawn(here, b["stock"], item, q)
+    AC.drawn(here, b["stock"], item, q)
     here.event("store", f"{here.name} carried {item} from {b['name']} to {d['name']}", actor=here.name,
                about=[f"building:{src_bid}", f"building:{dst}"], salience=0.1, tags=["food"] if ITEMS[item]["food"] else [])
     return f"You moved {show(q)} {item} from {b['name']} to {d['name']}{full} (it holds {show(here.stock(dst).get(item, 0.0))})."
@@ -2028,7 +1913,7 @@ def move_from(here, a):
 
 
 def _of_kind(here, a, fn, mind, party):
-    """An act on goods that names a kind of them ("wild food" for the greens and mushrooms one gathered; book.KIND_GOODS, L-189)
+    """An act on goods that names a kind of them ("wild food" for the greens and mushrooms one gathered; book.kind_goods, L-189)
     when the hands hold none of a good of that name but some of the kind: the act done for each good of the kind held, all of it
     (or "qty" in all, the first first); None when the word is not such a kind."""
     from cybertron2.engine import book as BK
@@ -2092,13 +1977,13 @@ def _move(here, mind, a, party):
             where = [(c, q) for c, q in where if q > 1e-9]
             raise Refused(f"there is no {item} in your hands" + (
                 "; " + ", ".join(f"{_store_name(here, c)} holds {show(q)}" for c, q in where)
-                + " (work done for your household puts what it gives straight into its store)" if where else _short_note(here, item)))
-        raise Refused(f"there is no {item} in {b['name']}" + _short_note(here, item))
+                + " (work done for your household puts what it gives straight into its store)" if where else AC.short_note(here, item)))
+        raise Refused(f"there is no {item} in {b['name']}" + AC.short_note(here, item))
     q = round(min(_qty(a.get("qty"), have), have), 6)
     full = _full_note(here, b["stock"], item, q) if verb == "put" else ""      # what does not fit lies at its door (D2-155, D4-94)
     here.apply("transfer", src=src, dst=dst, item=item, qty=q)
     if verb == "took":
-        _drawn(here, src, item, q)
+        AC.drawn(here, src, item, q)
     here.event("store", f"{here.name} {verb} {item} {'into' if verb == 'put' else 'from'} {b['name']}", actor=here.name,
                about=[f"building:{bid}"], salience=0.1, tags=["food"] if ITEMS[item]["food"] else [])
     return (f"You {verb} {show(q)} {item} {'into' if verb == 'put' else 'from'} {b['name']}" + full
@@ -2150,9 +2035,11 @@ def _tend(here, mind, a, party):
         out = PROC.tend(here, bid)
         here.record("tend", "tend the smoke", party)
         return out
-    from cybertron2.engine import placed as PL
-    tech = PL.method_of(a.get("what"), here.packs) if a.get("what") else None              # one's own gear is tended by its owners, craft or none
-    out = PL.tend_verb(here, mind, a)
+    tech = KN.set_method(a.get("what"), here.packs) if a.get("what") else None              # one's own gear is tended by its owners, craft or none
+    fns = PKG.calls("tends")                                                   # a package's placed things (`tends`): set gear
+    if not fns:
+        raise Refused("there is nothing here that you tend")
+    out = fns[0](here, mind, a)
     here.record("tend", tech, party)
     return out
 
@@ -2237,10 +2124,10 @@ def _take(here, mind, a, party):
         have = here.stock(bid).get(item, 0.0)
     q = round(min(_qty(a.get("qty"), have), have), 6)
     if q <= 1e-9:
-        raise Refused(f"you find no {item} in {label}" + (_short_note(here, item) if not rem else ""))
+        raise Refused(f"you find no {item} in {label}" + (AC.short_note(here, item) if not rem else ""))
     here.apply("transfer", src=src, dst=here.hands, item=item, qty=q)
     if not rem:
-        _drawn(here, src, item, q)
+        AC.drawn(here, src, item, q)
     if theft:
         here.today()["thefts"].append({"by": here.name, "building": bid, "item": item, "qty": round(q, 2), "door": bool(rem)})
         here.record("take", None, None, theft=True)
@@ -2286,7 +2173,7 @@ def _give(here, mind, a, party):
             _top_up(here, item, q)                                             # from the stores here one may use (D4-96)
         have = here.carried().get(item, 0.0) if src == here.hands else here.stock(src[len("stock:"):]).get(item, 0.0)
         if have + 1e-9 < q:
-            raise Refused(f"there is only {show(have)} {item} to give" + _short_note(here, item))
+            raise Refused(f"there is only {show(have)} {item} to give" + AC.short_note(here, item))
         here.apply("transfer", src=src, dst=here.hands_of(to), item=item, qty=q)
         here.event("give", f"{here.name} gave {q:g} {item} to {to}", actor=here.name, target=to, about=[f"person:{to}"], salience=0.35,
                    tags=["food"] if ITEMS[item]["food"] else [], concerns=[to])
@@ -2309,7 +2196,7 @@ def _give(here, mind, a, party):
     hh = None
     if bid is None:
         try:
-            hh = _party(here, to_raw)
+            hh = AC.party_of(here, to_raw)
         except Refused:
             hh = here.someone(to_raw)
         if hh in here.households():
@@ -2438,7 +2325,7 @@ def _host(here, mind, a, party):
 def _grant(here, mind, a, party):
     bid = _house_for_grant(here, a.get("at"))
     to_raw = str(a.get("to") or "").strip()
-    who = "anyone" if to_raw.lower() in ("anyone", "everyone", "all") else (here.person(to_raw) or _party(here, to_raw))
+    who = "anyone" if to_raw.lower() in ("anyone", "everyone", "all") else (here.person(to_raw) or AC.party_of(here, to_raw))
     what = str(a.get("what") or "shelter").lower()
     rights = ["access", "withdrawal"] if "food" in what or "store" in what else ["access"]
     days = a.get("days")
@@ -2464,7 +2351,7 @@ def _revoke(here, mind, a, party):
 
 # ---------------------------------------------------------------------- households (09 §2d; D4-36)
 def _join(here, mind, a, party):
-    hh = _party(here, a.get("household"))
+    hh = AC.party_of(here, a.get("household"))
     if hh not in here.households():
         raise Refused(f"{a.get('household')!r} is not a household")
     if hh == here.household():
@@ -2596,8 +2483,7 @@ def _set(here, mind, a, party):
     if st is not None:                                                        # a thing a package sets (`sets`): a weir's gap
         return st.set_gap(here, mind, a)
     if a.get("what") and not a.get("thing"):                                  # lay gear from the hands (u2 §3; fault 12)
-        from cybertron2.engine import placed as PL
-        tech = PL.method_of(a.get("what"), here.packs)
+        tech = KN.set_method(a.get("what"), here.packs)
         if tech is None or not TECHNIQUES[tech].get("set"):
             raise Refused(f"{a.get('what')!r} is not set gear: set wicker traps, snares, a gill net or a set line, or a door or a gap")
         return _technique(here, mind, {**a, "what": tech, "_new_set": True}, party, "gather")
@@ -2809,11 +2695,11 @@ def _repair(here, bid, m) -> str:
         n = max(1, int((BL.floor(b) or 4) // int(W["mend_per"])))
         need = {"materials": {k: v * n for k, v in (W["mend"].get(b.get("structure", "wattle")) or {}).items()}, "units": n}
         if need["materials"]:
-            _consume(here, need["materials"], extra=b["stock"] if here.may_take(b["stock"]) else None)
+            AC.consume(here, need["materials"], extra=b["stock"] if here.may_take(b["stock"]) else None)
         md = {"units_left": float(need["units"]), "day": here.day}
     if not md:
         need = BL.repair_need(b)
-        _consume(here, need["materials"], extra=b["stock"] if here.may_take(b["stock"]) else None)
+        AC.consume(here, need["materials"], extra=b["stock"] if here.may_take(b["stock"]) else None)
         md = {"units_left": float(need["units"]), "day": here.day}
     md["units_left"] = round(max(0.0, float(md["units_left"]) - 2 * m), 2)
     if md["units_left"] > 1e-9:

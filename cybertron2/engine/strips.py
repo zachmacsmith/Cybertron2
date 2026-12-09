@@ -53,11 +53,11 @@ def is_strip(fam, kg) -> bool:
 def sow(here, mind, tech, key, place_name, out, fam, a, f) -> tuple:
     """A strip sown on one's holding (u3 §1.3): its own crop record beside the main crop. Returns farm.act's (got, gives, word, thing)."""
     from cybertron2.engine import farm as FM, knowledge as KN
-    from cybertron2.engine.verbs import _consume, _party, _src
+    from cybertron2.engine import acting as AC
     par = here.parcels()[key]
     seed_good = CROPS[fam]["seed"]
     targets = FM.sow_targets(here, key, a)
-    extra = _src(here, _party(here, a["for"]) if a.get("for") else None, out)
+    extra = AC.source(here, AC.party_of(here, a["for"]) if a.get("for") else None, out)
     have = KN.available(here, seed_good, extra=extra)
     want = min(float(a.get("qty") or have), have)
     if want <= 1e-9:
@@ -71,7 +71,7 @@ def sow(here, mind, tech, key, place_name, out, fam, a, f) -> tuple:
     room = float(CROPS[fam]["strip"])
     kg = round(min(want, room * float(CROPS[fam]["seed_kg"])), 3)
     area = area_of(fam, kg)
-    _consume(here, {seed_good: kg}, extra=extra)
+    AC.consume(here, {seed_good: kg}, extra=extra)
     rec = _rec(par, h)
     dug = min(area, float(rec.get("strip_dug") or 0.0))
     if dug > 0:

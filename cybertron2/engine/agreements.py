@@ -134,12 +134,12 @@ def _offer_goods(here, legs, party) -> str:
 
 def make_offer(here, mind, o) -> str:
     """An offer from the talk step (D2-25, D2-26): {to, give, get, lots?, for?, until?}. Returns the result line."""
-    from cybertron2.engine.verbs import _party
+    from cybertron2.engine import acting as AC
     to_raw = str(o.get("to") or "anyone").strip()
     to = None if to_raw.lower() in ("anyone", "all", "everyone", "") else here.person(to_raw)
     if to_raw.lower() not in ("anyone", "all", "everyone", "") and to is None:
         raise Refused(f"{to_raw} is not here; an offer is made face to face")
-    party = _party(here, o["for"]) if o.get("for") else None
+    party = AC.party_of(here, o["for"]) if o.get("for") else None
     give, get = parse_legs(o.get("give"), here.day, here.calendar, packs=here.packs), parse_legs(o.get("get"), here.day, here.calendar, packs=here.packs)
     _land(here, give + get)
     if not give and not get:

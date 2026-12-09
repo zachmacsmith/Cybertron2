@@ -6,22 +6,22 @@ ITEMS = {
     "hen": {"weight": 2, "food": 0.0, "spoil": 0.0, "pack": ["wild", "farming"]},
     "cat": {"weight": 3.5, "food": 0.0, "spoil": 0.0, "pack": "wild"},   # a cat in a store keeps the mice down (D2-206; brief 2 K1)   # kept hens in a house's store: they lay (wild_layer.md, wave 2)
     # a kg of eggs in shell (wild.EGG_KG an egg, D2-258): 0.6 kept under D2-259 (+19% of FDC's 0.50, borderline)
-    "egg": {"weight": 1, "food": 0.6, "spoil": 0.05, "cook": True, "raw": 0.5, "pack": "wild"},
+    "egg": {"keep_days": 30, "weight": 1, "food": 0.6, "cook": True, "raw": 0.5, "pack": "wild"},
     # wild plants' goods (wild_plants.md §2, D2-200): fresh ones spoil fast, nuts keep for months; acorns are bitter until leached
     # the wild plants: a kg as gathered (in shell, unleached), on FDC SR Legacy (02zzu_lookup.md, D2-258); the raw values at the
     # game's raw/cooked ratio (a design factor, kept)
-    "greens": {"weight": 1, "food": 0.098, "spoil": 0.3, "pack": "wild"},                                     # nettles and dock, 22 to 42 kcal
-    "roots": {"weight": 1, "food": 0.263, "spoil": 0.05, "cook": True, "raw": 0.13, "pack": "wild"},          # on SR proxies (parsnip, burdock, salsify)
-    "mushrooms": {"weight": 1, "food": 0.107, "spoil": 0.3, "cook": True, "raw": 0.053, "pack": "wild"},
-    "watercress": {"weight": 1, "food": 0.041, "spoil": 0.3, "pack": "wild"},                                 # 11 kcal: water
-    "samphire": {"weight": 1, "food": 0.061, "spoil": 0.2, "cook": True, "raw": 0.049, "pack": "wild"},       # on an SR proxy (purslane)
-    "berries": {"weight": 1, "food": 0.167, "spoil": 0.25, "pack": "wild"},
-    "hedge fruit": {"weight": 1, "food": 0.33, "spoil": 0.03, "cook": True, "raw": 0.165, "pack": "wild"},
-    "hazel nuts": {"weight": 1, "food": 1.03, "spoil": 0.004, "pack": "wild"},                                # in shell: the kernel 0.41
-    "beech nuts": {"weight": 1, "food": 1.2, "spoil": 0.006, "pack": "wild"},                                 # kept: -15% of FDC's 1.41
+    "greens": {"keep_days": 2, "goes_off": True, "weight": 1, "food": 0.098, "pack": "wild"},                                     # nettles and dock, 22 to 42 kcal
+    "roots": {"keep_days": 60, "weight": 1, "food": 0.263, "cook": True, "raw": 0.13, "pack": "wild"},          # on SR proxies (parsnip, burdock, salsify)
+    "mushrooms": {"keep_days": 2, "goes_off": True, "weight": 1, "food": 0.107, "cook": True, "raw": 0.053, "pack": "wild"},
+    "watercress": {"keep_days": 2, "goes_off": True, "weight": 1, "food": 0.041, "pack": "wild"},                                 # 11 kcal: water
+    "samphire": {"keep_days": 4, "goes_off": True, "weight": 1, "food": 0.061, "cook": True, "raw": 0.049, "pack": "wild"},       # on an SR proxy (purslane)
+    "berries": {"keep_days": 2, "goes_off": True, "weight": 1, "food": 0.167, "pack": "wild"},
+    "hedge fruit": {"keep_days": 30, "weight": 1, "food": 0.33, "cook": True, "raw": 0.165, "pack": "wild"},
+    "hazel nuts": {"keep_days": 365, "weight": 1, "food": 1.03, "pack": "wild"},                                # in shell: the kernel 0.41
+    "beech nuts": {"keep_days": 120, "weight": 1, "food": 1.2, "pack": "wild"},                                 # kept: -15% of FDC's 1.41
     # raw acorns: FDC's 0.96 x 0.035, a design factor for the tannin (inedible unleached), so leaching is the way in (02zzu)
-    "acorns": {"weight": 1, "food": 0.034, "spoil": 0.01, "pack": "wild"},
-    "acorn meal": {"weight": 1, "food": 1.0, "spoil": 0.02, "cook": True, "raw": 0.3, "pack": "wild"},       # kept: -18% of 1.22 (borderline)
+    "acorns": {"keep_days": 180, "weight": 1, "food": 0.034, "pack": "wild"},
+    "acorn meal": {"keep_days": 120, "weight": 1, "food": 1.0, "cook": True, "raw": 0.3, "pack": "wild"},       # kept: -18% of 1.22 (borderline)
     "antler": {"weight": 1.5, "food": 0.0, "spoil": 0.0, "pack": "wild"},   # a cast antler: horn for handles and combs
     "beaver pelt": {"weight": 0.7, "food": 0.0, "spoil": 0.0, "pack": "wild"},   # a fine fur for trade
     "clappers": {"weight": 0.5, "food": 0.0, "spoil": 0.0, "pack": "wild"},
@@ -33,6 +33,48 @@ FITTINGS = {
     "owl hole": {"label": "an owl hole", "about": "a gap left high in a barn's gable", "materials": {"timber": 0.1}, "units": 1, "basic": True,
                  "spaces": 0, "pack": "wild", "does": "a way in for a barn owl, which keeps the mice in the store down", "capital": "fittings", "hours": 2.5},   # brief 2 K1
 }
+
+
+def wild_food() -> tuple:
+    """A book's "wild food" (L-189): what gathering wild food gives (the plants' goods) with the old worlds' own good of that name."""
+    from cybertron2.wild.plants import PLANTS
+    return ("wild food",) + tuple(dict.fromkeys(p["item"] for p in PLANTS.values()))
+
+
+def fresh_food() -> tuple:
+    return ("greens", "berries", "mushrooms", "watercress")
+
+
+# the set methods' gear, as people name it (u2 §3; placed.py)
+NOUN = {"trap in water": ("wicker trap", "wicker traps", "traps"), "snare": ("snare", "snares", "snares"),
+        "gill net": ("gill net", "gill nets", "net"), "set line": ("set line", "set lines", "set line")}
+WORDS = {"trap in water": ("wicker trap", "wicker traps", "traps", "trap", "eel traps", "eel trap", "trap in water", "traps in the water",
+                           "wicker"),
+         "snare": ("snare", "snares", "nooses", "noose", "snare line", "a line of snares"),
+         "gill net": ("gill net", "gill nets", "net", "nets", "fish net"),
+         "set line": ("set line", "set lines", "long line", "line of hooks", "hooks")}
+
+
+def set_words(_table) -> dict:
+    """The set methods' gear words (placed.py: NOUN and WORDS), on their technique rows: the core reads a set method from them
+    (knowledge.set_method), naming no gear."""
+    return {tech: {"set_noun": list(NOUN[tech]), "set_words": list(WORDS[tech])} for tech in NOUN if tech in _table}
+
+
+def gap_face(a) -> list:
+    """The set act's face for a weir's or a water mill's gap (brief 5 §3, §3a), shown to those where a gap is (`who`: gap). `a` is
+    the verbs' argument maker."""
+    return [{"shape": "change", "word": "set", "does": "the gap of a fish weir you work or a water mill you manage", "needs": "",
+             "args": [a("thing", None, True, {"gap": ""}),
+                      a("to", None, True, {"shut": "the weir's traps take what passes; a mill grinds at full and holds the fish back",
+                                           "open": "what runs passes; a mill grinds at half"}),
+                      a("at", "the weir or the mill")], "cost": "free", "who": ["gap"]}]
+
+
+def weir_args(_table) -> dict:
+    """The weir's build names its crew (brief 5 §3): a late layer, on the build technique the core derives from the monument."""
+    from cybertron2.engine.data import _arg
+    return {"weir": {"args": [_arg("with", "one or more people here: the crew who build it with you", True)]}}
 
 
 def monuments(_table) -> dict:
@@ -116,3 +158,9 @@ def plants(_table) -> dict:
     from cybertron2.wild import plants as PL
     return {k: {"renewal": "seasonal", "pack": "wild", "plant": True, "low": f"{{name}} has been picked over: few {v['words']} left",
                 "high": f"{{name}} is thick with {v['words']}"} for k, v in PL.PLANTS.items()}
+
+
+def covers(table) -> dict:
+    """A river's sound on its water parcels at low and normal flow (D2-346): the flow is the wild's river record."""
+    return {"water": {"ambient": list(table["water"]["ambient"]) + [("sound", "{name} running quick over its stones", 0.3,
+                                                                     {"river": ("brook", "river"), "flow": ("low", "normal")})]}}

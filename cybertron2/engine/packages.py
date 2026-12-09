@@ -18,12 +18,33 @@ The slots, each built when a feature first needed it (target.md §15 item 6), an
 | `work_meet` | refs (here, parcel) -> words or None: what meets one at a site before the work, ending the act | verbs._technique |
 | `work_extra` | refs (work): more that a technique's work gave, after its yield | verbs._technique |
 | `work_notices` | refs (here, mind, tech, parcel) -> words: what working a parcel showed of it | verbs._technique |
+| `parcel_context` | refs (here, parcel id, parcel, context): fields a package sets on a parcel's sign context | signs |
+| `facts` | refs (here, add): signs a package adds after the place's own facts | signs.facts |
+| `practised` | refs (mind) -> set: readings a package gives one (a row's `knows`) | perceive.practised |
+| `renewal` | (name, ref (params, res, ctx) -> S): a nightly renewal rule | renewal.RULES |
+| `renewal_context` | (rule, ref (w, parcel id, season) -> fields): a package rule's context at night | night._grow |
+| `renewal_after` | (rule, ref (w, parcel, parcel id, key, res, context)): after a package rule's night | night._grow |
+| `ready` | refs (here, tech, row, parcel id, parcel, draws) -> words, '' (ready) or None: a package's readiness of a parcel | knowledge.ready |
+| `sound` | refs (building) -> bool or None: whether a building is sound by a package's own measure | knowledge.ready |
+| `fitting_rate` | refs (here, building, fittings) -> factor: a package's rate on work at a building's fittings | verbs (make) |
+| `when` | (key, ref (here, value) -> bool): a condition a sign row's `when` may name | perceive |
+| `spate` | refs (w, parcel id) -> bool: water in spate or flood on a parcel tonight | process._ground_night |
+| `rats` | refs (w, node) -> rats a km2 about a place | stores.rats_at |
+| `taught` | refs (w, teacher, learner, tech): what a package passes on with a lesson | settle |
+| `kill_readings` | refs (killer) -> (reading, expert's reading) or None: how a beast killed by it is read | signs (carcass) |
+| `broke_signs` | refs (building) -> (rows, context) or None: a building's own signs of a break | signs._aftermath |
+| `faces` | (verb, ref (argument maker) -> [faces]): faces a package adds to a core act | verbs.VERB |
+| `tends` | refs (here, mind, act) -> words: what a package's tend act does (set gear) | verbs._tend |
+| `who` | (name, ref (here) -> bool): a condition a shape may name | iface.allowed |
 | `builds` | modules with reads(what), build(here, mind, a, party, what), left(here, what, a): parts a package builds | verbs._build |
 | `sites` | (site, ref (here, mind, a, parcel, row) -> {materials, units, rec}): a monument's site, checked and costed | verbs._monument |
 | `upgrades` | refs (here, mind, a, party, building, to) -> words or None: a package's own upgrade | verbs._upgrade |
 | `repairs` | refs (here, building id, skill) -> words or None: a package's own mending | verbs._repair |
 | `sets` | modules with sets(thing), set_gap(here, mind, a), set_cost(here, a): things a package sets | verbs._set, verbs.cost |
 | `building_lines` | refs (here, building) -> words: added to a building's line as anyone sees it | prompt.building_line |
+| `goods_kinds` | (kind, ref () -> goods): goods added to a kind a book's rule may name, or a kind added | book.kind_goods |
+| `seed` | (name, ref (w, spec), after): a step of a world's making, after the named core step | world.seed_steps |
+| `stocked` | refs (spec, stock key) -> bool: whether a parcel's stock is stocked at a world's making | world.seed_places |
 | `bot_policies` | modules registering livelihood policies (bots_livelihood.policy) when read | bots_livelihood |
 | `bot_spare` | refs (day, plan): what a livelihood bot does with units left | bots_livelihood._common_b |
 | `plans` | refs (w, plans): the day's plans read before the acts | day.acts |
@@ -53,12 +74,33 @@ class Package:
     work_meet: tuple = ()
     work_extra: tuple = ()
     work_notices: tuple = ()
+    parcel_context: tuple = ()
+    facts: tuple = ()
+    practised: tuple = ()
+    renewal: tuple = ()
+    renewal_context: tuple = ()
+    renewal_after: tuple = ()
+    ready: tuple = ()
+    sound: tuple = ()
+    fitting_rate: tuple = ()
+    when: tuple = ()
+    spate: tuple = ()
+    rats: tuple = ()
+    taught: tuple = ()
+    kill_readings: tuple = ()
+    broke_signs: tuple = ()
+    faces: tuple = ()
+    tends: tuple = ()
+    who: tuple = ()
     builds: tuple = ()
     sites: tuple = ()
     upgrades: tuple = ()
     repairs: tuple = ()
     sets: tuple = ()
     building_lines: tuple = ()
+    goods_kinds: tuple = ()
+    seed: tuple = ()
+    stocked: tuple = ()
     bot_policies: tuple = ()
     bot_spare: tuple = ()
     plans: tuple = ()

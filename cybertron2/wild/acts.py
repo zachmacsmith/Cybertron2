@@ -10,7 +10,7 @@ def take(w) -> None:
     (brief 4b §3.1), else one's own hunt; a hunt is practised by how it went (layer.practise, 4c §3.3), placed gear by having done it."""
     w.gives = None
     if w.t.get("set"):
-        from cybertron2.engine import placed as PL
+        from cybertron2.wild import placed as PL
         w.word = PL.lay(w.here, w.mind, w.tech, w.key, w.place_name, w.a.get("qty")) if w.a.get("_new_set") else \
             PL.named_alone(w.here, w.mind, w.tech, w.key, w.place_name, w.a)
         w.success = True
@@ -112,3 +112,21 @@ def check(here, tech, t, a, lead) -> dict:
     if t.get("crew") and not lead:
         raise Refused(f"{KN.label(tech)} needs others with you: hunt with someone (\"with\": who leads), or have others hunt with you")
     return a
+
+
+def gap_here(here) -> bool:
+    """A weir's or a mill's gap here (the shape condition "gap")."""
+    return any(not b.get("unfinished") and here.wild.has_gap(b) for b in here.buildings().values())
+
+
+def ready(here, tech, t, key, p, d):
+    """The wild's readiness of a parcel (`ready`): its edges iced (u1 §4; D2-265), a run passing today (Q-79 bug 1; u1 §5: ready
+    whatever its stock), wild plants out of season (D2-200)."""
+    if t.get("ice") and here.wild.ice(key) != "open":
+        return (f"the edges of {p['name']} are ice" if t["ice"] == "edge" else
+                f"{p['name']} is frozen at its edges: there is no open water to fish from the bank")
+    if t.get("run") and here.wild.run_here(key) and here.wild.pinch(key) > 0:
+        return ""
+    if d == "wild plants" and not WL.in_season(here, key):
+        return f"there is nothing in season to gather at {p['name']}"
+    return None

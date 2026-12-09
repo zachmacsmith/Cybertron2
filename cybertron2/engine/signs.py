@@ -527,13 +527,6 @@ BROKE = [
 
 # A weir's wear (brief 5 §3.1; signs pass 17 Nov): its sections torn by a flood, or by ice. Nearby: the hole seen, the morning after;
 # conditional: in ice. Not the house's roof coming in (wild.weir_wear writes `broke` with its sections lost).
-WEIR_BROKE = [
-    dict(when=lambda x: x.age <= 2 and not x.ice, own=1.0, sense="sight", tags=["fishing", "building"],
-         text=lambda x: f"stakes torn out of {x.nm}, a stretch of wattle gone: the river runs through the hole"),
-    dict(when=lambda x: x.age <= 2 and x.ice, own=1.0, sense="sight", tags=["fishing", "building"],
-         text=lambda x: f"ice piled against {x.nm}, the stakes leaning"),
-]
-
 # A burial (the day's bury acts at a parcel). Doer: the work of it (frozen ground, or the weight). Nearby: the digging seen and heard.
 # Lingering: the grave (THING). Conditional: frost.
 BURIAL = [
@@ -1042,7 +1035,10 @@ def context(here, pid, h=None, holder=_MAIN):
     g = p["res"].get("grass")
     x.grass = g["S"] / g["K"] if g and g["K"] > 0 else None
     x.r = lambda key: (p["res"][key]["S"] / p["res"][key]["K"]) if key in p["res"] and p["res"][key]["K"] > 0 else None
-    x.ice = here.wild.ice(pid) if p["cover"] in ("water", "fen") and "shallows" in p["res"] else "open"   # the shallows' signs (u1 §4)
+    x.ice = "open"
+    from cybertron2.engine import packages as PK
+    for f in PK.calls("parcel_context"):                                       # a package's fields (`parcel_context`): the ice (u1 §4)
+        f(here, pid, p, x)
     x.dung = (p["res"].get("dung") or {}).get("S", 0.0)
     return x
 
@@ -1280,8 +1276,9 @@ def facts(here, add) -> None:
         hh = w.household_of(who)
         home = [m for m in here.people() if hh and w.household_of(m) == hh]
         emit(PERSON, person_context(here, who), [f"person:{who}"], parcel=TH.spot_of(w, who), inside=home, concerns=[who])
-    from cybertron2.wild import river as RV                                    # the catch carried home (u8 §2.4)
-    RV.carried(here, add)
+    from cybertron2.engine import packages as PK
+    for f in PK.calls("facts"):                                                # a package's own (`facts`): the catch carried home (u8 §2.4)
+        f(here, add)
 
 
 # =====================================================================================================================================
@@ -1848,22 +1845,17 @@ def carcass_context(w, c):
                            at=("by the road" if on_road else f"at {where}") + (f" ({c['tag']})" if c.get("tag") else ""), off_road=c.get("hidden") == "off the road",
                            age=age, fresh=fresh, rotten=not fresh and not bones and not burnt,
                            bones=bones, starved=c.get("cause") == "starved", killed=c.get("cause") == "killed",
-                           sick=c.get("cause") == "sick", kill_reading=_kill_reading(c.get("by")),
-                           expert_reading=_expert_kill(c.get("by")), hide=c["goods"].get("hide", 0) > 0,
+                           sick=c.get("cause") == "sick", kill_reading=_kill_reading(c.get("by"))[0],
+                           expert_reading=_kill_reading(c.get("by"))[1], hide=c["goods"].get("hide", 0) > 0,
                            meat=c["goods"].get("meat", 0) > 0, cold=w.cold(TH.where(w, c)), warm=not w.cold(TH.where(w, c)), weather=EV.weather(w, TH.where(w, c)),
                            snow=EV.snow_lying(w, TH.where(w, c)), dogs=not on_road and any(b["node"] == c.get("node") and b["fittings"].get("dog")
                                                                             for b in w.s["buildings"].values()))
 
 
 def _kill_reading(kind):
-    """How the practised read a beast a wild kind killed (kinds.KILL_READINGS) or a disease (kinds.DISEASE_SIGNS)."""
-    from cybertron2.wild.kinds import KILL_READINGS, DISEASE_SIGNS
-    return (KILL_READINGS.get(kind) or (DISEASE_SIGNS.get(kind) or {}).get("carcass")) if kind else None
-
-
-def _expert_kill(kind):
-    from cybertron2.wild.kinds import EXPERT_KILL
-    return EXPERT_KILL.get(kind) if kind else None
+    """How the practised read a beast killed by `kind` (the `kill_readings` slot: (reading, expert's reading) or None)."""
+    from cybertron2.engine import packages as PK
+    return next((r for f in PK.calls("kill_readings") if (r := f(kind))), (None, None)) if kind else (None, None)
 
 
 def slaughter_context(here, pid):
@@ -1967,11 +1959,9 @@ def _aftermath(here, add) -> None:
     _road_coming(here, add)                                                    # a party on the last stretch in (signs pass)
     for bid, b in here.buildings().items():
         sub, live = [f"building:{bid}"], _dwellers(here, bid)
-        from cybertron2.wild import layer as _WL
-        weir = _WL.is_weir(b)
+        broke = next((x for f in PK.calls("broke_signs") if (x := f(b))), (BROKE, {}))   # a package's own (`broke_signs`): a weir
         for field, rows, most, extra in (("fire_hit", FIRE, 3, {}), ("raided", RAID, 1, {}), ("theft", THEFT, 1, {}),
-                                         ("broke", WEIR_BROKE if weir else BROKE, 2,
-                                          {"ice": "ice" in ((b.get("broke") or {}).get("by") or [])} if weir else {})):
+                                         ("broke", broke[0], 2, broke[1])):
             rec = b.get(field) or {}
             if rec_age(rec, most):
                 x = event_context(here, b["name"], rec["day"], outcome=rec.get("outcome"), item=rec.get("item", "food"),

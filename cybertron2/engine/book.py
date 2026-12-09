@@ -48,13 +48,23 @@ SEEN = {"run": ("running", "the run", "eels", "salmon", "lamprey", "shoal", "fis
         "frost": ("frost", "ice on", "iced", "frozen"), "river rising": ("river is up", "rising", "spate", "flood", "brown and fast"),
         "rats": ("rats", "droppings", "gnaw", "mice")}
 KIND_GOODS = {"fish": ("fish",), "meat": ("meat",), "grain": GRAINS, "fuel": ("firewood", "timber", "charcoal"),
-              "fresh food": ("fish", "meat", "milk", "greens", "berries", "mushrooms", "watercress"),
+              "fresh food": ("fish", "meat", "milk"),
               "keeping food": ("smoked fish", "smoked meat", "salt fish", "salt meat", "dried fish", "dried meat", "hard-cured fish",
                                "hard-cured meat"),
-              "fodder": ("hay", "straw"),
-              "wild food": ("wild food",) + tuple(dict.fromkeys(p["item"] for p in __import__("cybertron2.wild.plants",
-                                                                                              fromlist=["PLANTS"]).PLANTS.values()))}
-# "wild food" (L-189): what gathering wild food gives (the plants' goods, wild/plants.py) with the old worlds' own good of that name
+              "fodder": ("hay", "straw")}
+_KINDS: dict = {}
+
+
+def kind_goods() -> dict:
+    """The kinds of goods a rule may name: KIND_GOODS, with the goods the packages add to a kind or the kinds they add (the
+    `goods_kinds` slot: the wild package's "wild food" (L-189) and its fresh goods)."""
+    if not _KINDS:
+        from cybertron2.engine import packages as PKG
+        out = {k: tuple(v) for k, v in KIND_GOODS.items()}
+        for kind, ref in PKG.slot("goods_kinds"):
+            out[kind] = tuple(dict.fromkeys(out.get(kind, ()) + tuple(PKG.ref(ref)())))
+        _KINDS.update(out)
+    return _KINDS
 PEOPLE_SETS = ("everyone", "adults", "children", "elders", "the head", "whoever has time")
 GOOD_SYNONYMS = {"fresh fish": "fish", "fresh meat": "meat", "eggs": "egg", "hens": "hen", "root": "roots", "salted fish": "salt fish",
                  "salted meat": "salt meat", "dry fish": "dried fish", "dry meat": "dried meat", "eels": "fish", "eel": "fish",
@@ -123,9 +133,10 @@ def _goods(x, packs) -> tuple:
     if t in ("dry goods",):
         from cybertron2.engine.stores import DRY
         return DRY
-    if t in KIND_GOODS:
-        return KIND_GOODS[t]
-    for k, v in KIND_GOODS.items():
+    kinds = kind_goods()
+    if t in kinds:
+        return kinds[t]
+    for k, v in kinds.items():
         if t.rstrip("s") == k.rstrip("s"):
             return v
     try:
@@ -547,14 +558,14 @@ def _act_field(here, act, a):
 
 def _whose(here, x):
     """A rule's "for" in the person's words: "me" for themselves, "household" for their household (its words or its name)."""
-    from cybertron2.engine import verbs as V
     t = str(x or "").strip().lower()
     if t in SELF_NAMES["self"] or t == here.name.lower():
         return "me"
     if t in SELF_NAMES["home"]:
         return "household"
     try:
-        who = V._party(here, t)
+        from cybertron2.engine import acting as AC
+        who = AC.party_of(here, t)
     except Exception:                                                         # noqa: BLE001  (not a party: left as written)
         return x
     return "household" if who == here.household() else "me" if who == here.name else x
@@ -589,7 +600,7 @@ def read(here, a) -> dict:
         raise Refused(f"could not read \"for\": {r['for']!r} (household or me)")
     if kind == "set":
         nm = str(a["name"]).strip()
-        if nm.lower() in PEOPLE_SETS or nm.lower() in KIND_GOODS:
+        if nm.lower() in PEOPLE_SETS or nm.lower() in kind_goods():
             raise Refused(f"could not read \"name\": {nm!r} is a set the engine has already")
         r["name"] = nm
         if not any(a.get(f) for f in ("people", "goods", "places")):

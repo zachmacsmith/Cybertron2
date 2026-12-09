@@ -27,6 +27,7 @@ the room by the share of its output still on it. Salting and the hot smoke make 
 """
 from __future__ import annotations
 
+
 import math
 
 # ---------------------------------------------------------------------------------------------------------------------- data
@@ -480,10 +481,9 @@ def night(w, rec) -> None:
 
 def _ground_night(w, rec, pid, cids) -> None:
     """Retting on a parcel: in water a spate or flood at the river washes a share away (the night not counted); on the grass none."""
-    from cybertron2.wild import layer as WL
-    par = w.s["parcels"][pid]
-    node = par["node"]
-    spate = WL.flow_tonight(w, node) in ("spate", "flood") and bool(WL._river_parcel(w, pid))
+    from cybertron2.engine import packages as PKG
+    spate = any(f(w, pid) for f in PKG.calls("spate"))                      # a package's own (`spate`): the river in spate there
+    node = w.s["parcels"][pid]["node"]
     for x in cids:
         c = w.s["containers"][x]
         lt = c["lot"]
@@ -694,7 +694,8 @@ def salt(here, tech, bid, kg) -> str:
         raise Refused(f"there is no {item} to hand" if have_i <= 1e-9 else f"there is no salt to hand: it takes 1 kg of salt to {1 / per:g} of {item}")
     b = here.buildings()[bid] if bid else None
     start = V._drew_reset(here)
-    V._consume(here, {item: kg, "salt": round(kg * per, 4)}, 1.0, None)
+    from cybertron2.engine import acting as AC
+    AC.consume(here, {item: kg, "salt": round(kg * per, 4)}, 1.0, None)
     dst = b["stock"] if b is not None else here.hands
     here.apply("create", dst=dst, item=into, qty=kg, why=tech)
     units = max(1, int(math.ceil(kg / float(r["load"]) - 1e-9)))

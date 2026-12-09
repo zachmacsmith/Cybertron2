@@ -26,11 +26,11 @@ CEILING = {
     "._w": 65,
     "generic set": 188,
     "mind writers": 2,
-    "world imports": 55,
+    "world imports": 54,
     "here imports": 64,
-    "data layers": 16,
+    "data layers": 15,
     "data feature imports": 4,
-    "core names wild": 42,
+    "core names wild": 16,
 }
 
 
@@ -92,7 +92,7 @@ def count_data_layers() -> int:
 
 
 def count_core_names_wild() -> int:
-    pat = re.compile(r"cybertron2\.wild\b|\b_?WL\d?\.")
+    pat = re.compile(r"cybertron2\.wild\b|\b_?WL\d?\.|\bhere_?\.wild\b")
     return sum(1 for p in (PKG / "engine").glob("*.py") for line in p.read_text().splitlines() if pat.search(line))
 
 

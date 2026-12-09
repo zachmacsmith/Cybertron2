@@ -149,7 +149,7 @@ class World:
                       "events": [], "acts": [], "log": [], "left": []}
         from cybertron2.engine.schema import WORLD_SCHEMA
         s["world_schema"] = WORLD_SCHEMA                                   # the shape of this record (spec/core/world_schema.md, D4-100)
-        for _, step in SEED_STEPS:                                         # the world's seeding, step by step (build plan 1.3)
+        for _, step in seed_steps():                                       # the world's seeding, step by step (build plan 1.3)
             step(self, spec)
 
     def _person(self, name, a):
@@ -194,6 +194,9 @@ class World:
                                "door": b.get("door", "open"), "fire": False, "stock": cid, "unfinished": b.get("unfinished"),
                                "tier": b.get("tier", "plain"), "description": None, "lines": [], "changes": []}
         if b.get("monument"):
+            from cybertron2.engine.data import MONUMENTS
+            if b["monument"] not in MONUMENTS:                                  # a package's monument with the package off
+                raise ValueError(f"building {bid}: no monument {b['monument']!r} (its package is not installed: packages.INSTALLED)")
             s["buildings"][bid]["monument"] = b["monument"]
         for k in ("crew", "gap", "sections"):                                   # a weir's crew, a weir's or a mill's gap (brief 5 §3), and a
                                                                                 # weir's sections (D2-210), so a world can seed a weir built
@@ -1048,7 +1051,8 @@ def seed_places(w, spec) -> None:
     """Places, their parcels and what lies on them; parcels adjoin both ways."""
     s = w.s
     from cybertron2.engine import packs as PK
-    from cybertron2.wild import switches as SW
+    from cybertron2.engine import packages as PKG
+    stocked = PKG.calls("stocked")                                     # a package's switches on what is stocked (`stocked`)
     farming = PK.on({"pack": "farming"}, PK.of(w))                   # farming switched off: no field works or crop (W-69)
     for nid, n in spec["nodes"].items():
         s["nodes"][nid] = {"name": n["name"], "text": n.get("text", ""), "unexplored": bool(n.get("unexplored"))}      # D4-47
@@ -1063,7 +1067,7 @@ def seed_places(w, spec) -> None:
             res = {k: {"S": float(v["S"]) * _unit(k), "K": float(v["K"]) * _unit(k), "r": float(v.get("r", 0.3)),
                        **{x: v[x] for x in ("run_K", "run_r", "run_seasons", "renewal", "response") if x in v}} if k != "seam" else
                    {"S": float(v.get("S", v.get("left", 0))), "K": float(v.get("K", v.get("S", v.get("left", 0)))), "r": 0.0}
-                   for k, v in st.items() if k in RESOURCES and PK.on(RESOURCES[k], PK.of(w)) and SW.res_on(spec, k)}   # a pack
+                   for k, v in st.items() if k in RESOURCES and PK.on(RESOURCES[k], PK.of(w)) and all(f(spec, k) for f in stocked)}   # a pack
                                                                    # off: no stock (D4-103); nor a food source switched off (W-69)
             res.update(woods)
             cp = w.p["cattle"]
@@ -1281,21 +1285,6 @@ def seed_waters(w, spec) -> None:
     WA.seed(w, spec)                                                    # one fish stock a water body (D2-229)
 
 
-def seed_wild(w, spec) -> None:
-    """The wild layer's land summary and starting populations, with its pack."""
-    from cybertron2.engine import packs as PK
-    if "wild" in PK.of(w):                                              # the wild layer (wild_layer.md, D2-199): its land
-        from cybertron2.wild import layer as WL                           # summary and starting populations; no other world
-        WL.seed(w)                                                      # holds the key
-
-
-def seed_shallows_and_willow(w, spec) -> None:
-    """The shallows on water and fen parcels, and wild willow."""
-    from cybertron2.wild import water as WT, willow as WI
-    WT.seed_shallows(w)                                                 # the shallows on every water and fen parcel, by its
-    WI.seed(w)                                                          # water type (D2-316, D2-317); wild willow (u3 §1.1)
-
-
 SEED_STEPS = (
     ("places", seed_places),
     ("roads", seed_roads),
@@ -1314,6 +1303,16 @@ SEED_STEPS = (
     ("stores", seed_stores),
     ("book", seed_book),
     ("waters", seed_waters),
-    ("wild", seed_wild),
-    ("shallows and willow", seed_shallows_and_willow),
 )
+
+
+def seed_steps() -> tuple:
+    """The seed steps in order: the core's, with each package's (the `seed` slot: name, ref, after) after the step it names."""
+    from cybertron2.engine import packages as PKG
+    out = list(SEED_STEPS)
+    for name, ref, after in PKG.slot("seed"):
+        at = next((i for i, (k, _) in enumerate(out) if k == after), None)
+        if at is None:
+            raise KeyError(f"seed step {name!r} follows {after!r}, which is not a seed step")
+        out.insert(at + 1, (name, PKG.ref(ref)))
+    return tuple(out)

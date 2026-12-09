@@ -848,24 +848,19 @@ def _grow(w):
     from cybertron2.engine import renewal as RN
     season = w.calendar()["season"]
     done = set()                                                                         # a body's stock is renewed once (D2-229)
+    from cybertron2.engine import packages as PKG
+    ctx_of = {k: PKG.ref(r) for k, r in PKG.slot("renewal_context")}
+    after_of = {k: PKG.ref(r) for k, r in PKG.slot("renewal_after")}
     for pid, par in w.s["parcels"].items():
         for key, r in par["res"].items():
             rule = RN.of(key, r)                                                         # woods: forests.night (D2-156)
             if rule not in RN.NIGHTLY or r["K"] <= 0 or id(r) in done:
                 continue
             done.add(id(r))
-            extra = {}
-            if rule == "shallows":                                                       # none under ice (u1 §4)
-                from cybertron2.wild import water as WT
-                extra["iced"] = WT.iced(w, pid)
-            elif rule == "willow":                                                       # the rods' year (u3 §1.1)
-                extra["first_spring"] = season == "spring" and int(w.calendar()["day"]) == 1
-                extra["grazed"] = any(h.get("parcel") == pid and int(h.get("count", 0)) > 0 for h in w.s["herds"].values())
+            extra = ctx_of[rule](w, pid, season) if rule in ctx_of else {}            # a package rule's context (the shallows' ice)
             S = RN.RULES[rule](p, r, RN.context(w, par, winter=winter, season=season, **extra))   # with its place's weather (D4-113)
-            if rule == "willow" and extra.get("first_spring"):
-                from cybertron2.wild import willow as WI
-                if WI.spring_K(r) != r["K"]:
-                    w.apply("set_res", par["node"], parcel=pid, key=key, fields={"K": WI.spring_K(r)})
+            if rule in after_of:                                                         # after it (willow's K back in spring)
+                after_of[rule](w, par, pid, key, r, extra)
             if S != r["S"]:
                 w.apply("set_res", par["node"], parcel=pid, key=key, fields={"S": S})
         # crops: farm.night (D2-53, D4-39)

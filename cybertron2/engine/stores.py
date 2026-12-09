@@ -345,16 +345,8 @@ def illness(w, name) -> float:
 
 
 def rats_at(w, node) -> float:
-    wild = w.s.get("wild") or {}
-    st = wild.get("state") or {}
-    if node is None or "rats" not in (st.get("pop") or {}):
-        return 0.0
-    from cybertron2.wild import layer as WL
-    m = WL.model(w)
-    home = (wild.get("land") or {}).get("home", {}).get(node)
-    if home not in m.ids:
-        return 0.0
-    return float(st["pop"]["rats"][m.ids.index(home)])
+    from cybertron2.engine import packages as PKG
+    return sum(f(w, node) for f in PKG.calls("rats")) if node is not None else 0.0   # the packages' rats there (`rats`)
 
 
 # ---------------------------------------------------------------------------------------------------------------------- words

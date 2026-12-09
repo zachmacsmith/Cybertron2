@@ -298,17 +298,9 @@ def practised(mind) -> set:
     """The techniques one reads signs by (a row's `knows`): trades one knows, and basic work long practised, with the work a
     technique `reads_as` (one who stalks deer reads a hunter's signs)."""
     out = {"elder"} if (getattr(mind, "person", None) or {}).get("stage") == "elder" else set()   # the old remember (L4)
-    from cybertron2.wild import river as RV                                    # one who fishes: any water craft from a rough idea up
-    for t in RV.WATER_CRAFTS:                                                  # (D2-325); a basic one only practised; the expert's
-        r = mind.know.get(t)                                                   # reading at the expert's skill (u8 §0)
-        if t not in TECHNIQUES or not isinstance(r, dict) or r.get("level") not in ("rough", "capable", "known"):
-            continue
-        lo, hi = KN.curve(t, mind.packs)
-        if KN.basic(t, mind.packs) and float(r.get("skill", lo)) < lo + 0.1:
-            continue
-        out.add("fish")
-        if r.get("level") == "known" and float(r.get("skill", lo)) >= lo + float(NOTICING.get("expert_at", 0.8)) * (hi - lo):
-            out.add("expert:fish")
+    from cybertron2.engine import packages as PKG
+    for f in PKG.calls("practised"):                                           # a package's readings (`practised`): one who fishes,
+        out |= f(mind)                                                         # a kind one knows well
     for t, r in mind.know.items():
         if t not in TECHNIQUES or not isinstance(r, dict) or r.get("level") != "known":
             continue
@@ -319,10 +311,12 @@ def practised(mind) -> set:
             if float(r.get("skill", lo)) >= lo + float(NOTICING.get("expert_at", 0.8)) * (hi - lo):   # the expert's reading (L3)
                 out.add(f"expert:{t}")
                 out.update(f"expert:{x}" for x in (TECHNIQUES[t].get("reads_as") or []))
-    from cybertron2.wild import methods as MT                                  # a kind one knows well: its expert readings (D2-204 §5)
-    out.update(f"familiar:{k}" for k, x in MT.familiar_of(getattr(mind, "store", None)).items()
-               if not k.startswith("_") and float(x) >= float(MT.FAMILIAR["expert"]))
     return out
+
+
+def _when_keys() -> dict:
+    from cybertron2.engine import packages as PKG
+    return {k: PKG.ref(r) for k, r in PKG.slot("when")}
 
 
 def eye(here, name) -> float:
@@ -673,9 +667,8 @@ def ambient_holds(here, pid, p, when) -> bool:
         if k == "river":
             if (p.get("land") or {}).get("river") not in v:
                 return False
-        elif k == "flow":
-            from cybertron2.wild import river as RV
-            if RV.flow_today(here._w, here.node) not in v:
+        elif k in _when_keys():                                          # a package's condition (`when`): the river's flow
+            if not _when_keys()[k](here, v):
                 return False
         elif k == "people":                                              # people at the place today (the engine holds no spot
             if len(here.people()) < int(v):                              # within a parcel)

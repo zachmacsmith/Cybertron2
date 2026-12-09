@@ -264,7 +264,7 @@ def normalize(here, mind, a) -> dict:
     from "what" (or "thing", "as"); a craft named alone takes its handler's verb (a set technique named alone: by what stands,
     through the gather handler, placed.named_alone); a shape or verb word put first in "do" is read as the shape with the rest as
     what it acts on. Raises Refused for a word that is none of these, naming the person's nearest crafts."""
-    from cybertron2.engine import placed as PL
+    from cybertron2.engine import knowledge as KN
     from cybertron2.engine.data import TECHNIQUES
     a = _keys(a)
     do = str(a.get("do") or "").strip().lower()
@@ -341,7 +341,7 @@ def normalize(here, mind, a) -> dict:
         if what:
             t = resolve(mind, what, verbs[0]) if verbs else None
             if t is None and verbs and verbs[0] == "gather":
-                t = PL.method_of(what, mind.packs)
+                t = KN.set_method(what, mind.packs)
             if t is None and verbs:
                 t = craft_in(mind, what, verbs[0])
             fw = _first_word(what) if t is None else None
@@ -366,7 +366,7 @@ def normalize(here, mind, a) -> dict:
         return a
     if do in V.ALIASES and V.ALIASES[do](a) is not None:                     # a word read as giving, with the field it needs
         return a
-    m = PL.method_of(do, mind.packs)                                                     # a set technique named alone: by what stands
+    m = KN.set_method(do, mind.packs)                                                     # a set technique named alone: by what stands
     if m is not None:
         mk = resolve(mind, do, "make")                                       # "wicker trap" at a house: the making of it
         if mk and TECHNIQUES[mk]["verb"] == "make" and a.get("at") and here.building(a.get("at")) is not None:
@@ -478,6 +478,7 @@ def example(here, mind, first=()) -> str:
     """The reply's example act (u9 §1.3): the person's own first craft that is not universal and is done at a place they know, with
     that place; else their first universal craft; never a craft of another's living by construction."""
     from cybertron2.engine import knowledge as KN
+    from cybertron2.engine.data import TECHNIQUES
     by = crafts_by_shape(here, mind, first)
     first = tuple(first or (mind.person or {}).get("crafts_first") or ())
     cands = [(sh, t, lvl) for sh in ("set", "gather", "make", "work") for t, lvl, uni in by.get(sh) or [] if not uni and lvl != "aware"
@@ -486,8 +487,7 @@ def example(here, mind, first=()) -> str:
     for sh, t, lvl in cands:
         if t:
             sites = [s for s in KN.where(here, t) if s[0] in ("parcel", "building")]
-            from cybertron2.engine import placed as PL
-            name = PL.NOUN[t][1] if sh == "set" and t in PL.NOUN else t
+            name = TECHNIQUES[t]["set_noun"][1] if sh == "set" and TECHNIQUES[t].get("set_noun") else t
             if sites:
                 return '{"do": "%s", "at": "%s"}' % (name, sites[0][2])
             return '{"do": "%s"}' % name

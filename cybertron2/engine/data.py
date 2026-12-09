@@ -82,10 +82,10 @@ def _joined(table: dict, *layers) -> dict:
     return table
 
 
-def _packages(table: str) -> list:
+def _packages(table: str, late: bool = False) -> list:
     """The installed packages' layers on a table (packages.py, the `rows` slot), in load order: joined right after the table's own
-    rows, before anything is derived from it."""
-    return [(how, _PK.ref(r)) for t, how, r in _PK.slot("rows") if t == table]
+    rows, before anything is derived from it; or, marked "late", after everything else (fields on rows the core derives)."""
+    return [(x[1], _PK.ref(x[2])) for x in _PK.slot("rows") if x[0] == table and (len(x) > 3 and x[3] == "late") == late]
 
 
 ITEMS = {
@@ -173,12 +173,10 @@ ITEMS = {
 # nights = min(d, 2) + (d - 2) / 11.4, so its base rate a night (`spoil`: well kept, D2-272) is 1 - 0.75 ** (1 / nights). The real
 # days are wave1 §2.2's. A lot in the smoke or at the hearth spoils at 0.12 out of it, 0.03 in it (DECAY smoke 0.25; basis §3).
 KEEP_DAYS = {
-    "fish": 1.5, "offal": 1, "meat": 3, "green grain": 1.5, "green rye": 1.5, "green beans": 1.5, "greens": 2,
-    "watercress": 2, "mushrooms": 2, "berries": 2, "samphire": 4, "hot-smoked fish": 7, "hot-smoked meat": 7, "bread": 5,
-    "wild food": 14, "egg": 30, "hedge fruit": 30, "roots": 60, "flour": 90, "meal": 90, "smoked fish": 90, "smoked meat": 90,
-    "cheese": 120, "acorn meal": 120, "beech nuts": 120, "acorns": 180, "hard-cured fish": 270, "salt fish": 365, "salt meat": 365,
-    "hard-cured meat": 365, "hazel nuts": 365, "tallow": 365, "hide": 365, "withies": 365, "dried fish": 450, "dried meat": 450,
-    "grain": 2500, "rye": 2500, "beans": 2500, "hay": 4900, "straw": 4900,
+    "fish": 1.5, "offal": 1, "meat": 3, "green grain": 1.5, "green rye": 1.5, "green beans": 1.5, "hot-smoked fish": 7,
+    "hot-smoked meat": 7, "bread": 5, "wild food": 14, "flour": 90, "meal": 90, "smoked fish": 90, "smoked meat": 90,
+    "cheese": 120, "hard-cured fish": 270, "salt fish": 365, "salt meat": 365, "hard-cured meat": 365, "tallow": 365, "hide": 365,
+    "withies": 365, "dried fish": 450, "dried meat": 450, "grain": 2500, "rye": 2500, "beans": 2500, "hay": 4900, "straw": 4900,
 }
 # A lot waiting in a container (u4 §3, §5): off its fire it keeps as its input (fresh fish 0.175, meat 0.129); in the smoke or at the
 # hearth at its row's in-process base, 0.03 a night (process.PROCESSES `in_rate`; wave1 §2.2, est.)
@@ -193,8 +191,15 @@ def keep_nights(d) -> float:
 # "Keeps for d days" against "goes off after d days" (D2-336): a preserved good keeps for its days, about a quarter lost by then
 # (D2-289); a fresh, perishable food goes off after its days, about half gone by then, so fresh fish and meat go off within a few
 # nights as before the rebuild. GOES_OFF names the perishables.
-GOES_OFF = {"fish", "offal", "meat", "green grain", "green rye", "green beans", "greens", "watercress", "mushrooms", "berries",
-            "samphire", "bread", "hot-smoked fish", "hot-smoked meat"}
+GOES_OFF = {"fish", "offal", "meat", "green grain", "green rye", "green beans", "hot-smoked fish", "hot-smoked meat", "bread"}
+
+
+def _keeping(items) -> dict:
+    """Each good's (days it keeps, whether it goes off): KEEP_DAYS and GOES_OFF, and a package's goods by their own rows'
+    `keep_days` and `goes_off`."""
+    out = {i: (d, i in GOES_OFF) for i, d in KEEP_DAYS.items()}
+    out.update({i: (r["keep_days"], bool(r.get("goes_off"))) for i, r in items.items() if "keep_days" in r})
+    return out
 
 
 def base_spoil(d, goes_off=False) -> float:
@@ -208,8 +213,9 @@ def base_spoil(d, goes_off=False) -> float:
 # D2-244); then each good's night rate from the keeping curve, a lot in a container keeping as its input. Milk is not on the curve:
 # it is gone the same day (D2-273's floor, "milk the same day"; D2-42), its row's 1.0 kept.
 ITEMS = _joined(ITEMS, *_packages("ITEMS"), ("add", _GEAR.item_rows()), ("add", _PROC.ITEMS), ("add", _STORES.ITEMS), ("fields", _STORES.item_fields),
-                ("fields", {i: {"spoil": base_spoil(d, i in GOES_OFF)} for i, d in KEEP_DAYS.items()}),
+                ("fields", lambda items: {i: {"spoil": base_spoil(d, g)} for i, (d, g) in _keeping(items).items()}),
                 ("fields", lambda items: {i: {"spoil": items[of]["spoil"]} for i, of in IN_PROCESS_OF.items()}))
+KEEP_DAYS = {i: d for i, (d, _) in _keeping(ITEMS).items()}                    # with the packages' goods, for its readers
 
 # Decay by condition (economy/goods.md "Decay", D2-87; calibrate): multipliers on an item's rate in a house, for a thing at a spot
 # (open, dry or wet; buried), and for the season and the frost; `abs` is a share lost a day where the house rate is none (hides);
@@ -233,15 +239,14 @@ EDIBLE = tuple(i for i, v in ITEMS.items() if v["food"] > 0)
 TOOLS = tuple(sorted((i for i, v in ITEMS.items() if v.get("tool")), key=lambda i: -("crude", "copper").index(ITEMS[i]["tool"])))
 WEAPONS = tuple(i for i, v in ITEMS.items() if v.get("weapon"))
 
-COVERS = {
+COVERS = _joined({
     "forest": {"words": "woodland", "ground": 0, "sight": 0.35, "sound": 0.7, "dig": "soft",
                "ambient": [("sound", "birdsong and the creak of trees from {name}", 0.2), ("smell", "leaf mould on the air from {name}", 0.15)]},
     "field": {"words": "fields", "ground": 0, "sight": 1.0, "sound": 1.0, "dig": "soft", "ambient": [("sight", "{name} stretching out beyond the houses", 0.1)]},
     "pasture": {"words": "pasture", "ground": 0, "sight": 1.0, "sound": 1.0, "dig": "soft",
                 "ambient": []},           # cattle lowing and dung only with a herd there: the herd's bundle (D2-346)
     "meadow": {"words": "meadow", "ground": 0, "sight": 1.0, "sound": 1.0, "dig": "soft", "ambient": [("sound", "insects in the long grass of {name}", 0.15)]},
-    "water": {"words": "water", "ground": 0, "sight": 1.0, "sound": 1.0, "dig": "soft", "ambient": [("sound", "{name} running quick over its stones", 0.3,
-                                                                                                 {"river": ("brook", "river"), "flow": ("low", "normal")})]},   # D2-346
+    "water": {"words": "water", "ground": 0, "sight": 1.0, "sound": 1.0, "dig": "soft", "ambient": []},   # the river's own sound: the wild's (D2-346)
     "built": {"words": "built ground", "ground": 24, "sight": 0.7, "sound": 1.0, "dig": "soft", "ambient": [("sound", "voices and work about the houses", 0.2, {"people": 3})]},   # D2-346
     "scrub": {"words": "scrub", "ground": 16, "sight": 0.5, "sound": 0.9, "dig": "stony", "ambient": []},
     "rock": {"words": "rock", "ground": 0, "sight": 0.5, "sound": 0.9, "dig": "stony", "ambient": []},   # the ring of picks only when someone quarries: the wild's quarrying rows (D2-346)
@@ -250,7 +255,7 @@ COVERS = {
     "moor": {"words": "moor", "ground": 0, "sight": 0.9, "sound": 1.0, "dig": "soft", "ambient": [("sound", "curlews calling over {name}", 0.15)]},
     "fen": {"words": "fen", "ground": 0, "sight": 0.6, "sound": 1.0, "dig": "soft", "ambient": [("sound", "reeds hissing in the wind on {name}", 0.15)]},
     "saltmarsh": {"words": "saltmarsh", "ground": 0, "sight": 1.0, "sound": 1.0, "dig": "soft", "ambient": [("smell", "salt mud from {name}", 0.15)]},
-}
+}, *_packages("COVERS"))
 
 # How each resource comes back (D4-7) and how it is seen (in words, never numbers: environment/resources.md).
 RESOURCES = {
@@ -935,8 +940,8 @@ def _carry_words(techniques) -> dict:
 # gear unit (engine/gear.py), the processing containers' acts (u4; engine/process.py, D2-244), what carrying gear does, the stores'
 # acts (u5; engine/stores.py), and the wild methods, whose take tables come from the kinds' traits (D2-204; wild/methods.py).
 TECHNIQUES = _joined(TECHNIQUES, *_packages("TECHNIQUES"), ("add", _BUILDS),
-                     ("fields", {"weir": {"args": [_arg("with", "one or more people here: the crew who build it with you", True)]}}), ("over", _TRAVEL), ("put", _GEAR.technique_rows()), ("put", _PROC.TECHNIQUES),
-                     ("fields", _carry_words), ("add", _STORES.TECHNIQUES))
+                     ("over", _TRAVEL), ("put", _GEAR.technique_rows()), ("put", _PROC.TECHNIQUES),
+                     ("fields", _carry_words), ("add", _STORES.TECHNIQUES), *_packages("TECHNIQUES", late=True))
 MODIFIERS = {t for t, d in TECHNIQUES.items() if d.get("modifies")}
 # FITTINGS joined: the racks' fields (u4; engine/process.py), the stores' containers and the spaces' real capacities (u5;
 # engine/stores.py, D2-244)
