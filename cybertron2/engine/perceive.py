@@ -19,7 +19,7 @@ from cybertron2.engine.owners import people as PE
 from cybertron2.engine.owners import parcels as PA
 from cybertron2.engine import minds as MD
 from cybertron2.engine import knowledge as KN, signs as SG
-from cybertron2.engine.features.herding import state as HO
+from cybertron2.engine.features.herding import api as HG
 from cybertron2.engine.features.farming import farm as FM
 from cybertron2.engine.data import COVERS, FITTINGS, NOTICING, RESOURCES, TECHNIQUES
 from cybertron2.engine.here import Here, Mind
@@ -152,7 +152,7 @@ def describe(view) -> str:
         bits.append(", ".join(FITTINGS[f]["label"] for f in fits))
     herds = [h for h in view.herds().values() if h["count"] > 0]
     if herds:
-        bits.append(", ".join(f"{h['kind']} ({HO.herd_words(h)})" for h in herds))
+        bits.append(", ".join(f"{h['kind']} ({HG.herd_words(h)})" for h in herds))
     trades = view.born_trades()
     if trades:
         bits.append("its people know " + ", ".join(sorted(KN.label(t) for t in trades)))
@@ -336,16 +336,16 @@ def remember_beasts(w, name, hid, how) -> None:
     h = w.s["herds"][hid]
     k = MD.slot(w, name, "beasts", {})
     if how == "missing":
-        r = k.get(hid) or {"name": h["name"], "words": HO.herd_words(h)}
+        r = k.get(hid) or {"name": h["name"], "words": HG.herd_words(h)}
         home = w.s["parcels"].get(h.get("home") or "", {}).get("name", "their pasture")
         k[hid] = {**r, "where": f"not on {home}; where they are you do not know", "day": w.d, "how": "missing"}
         return
     where = w.s["parcels"][h["parcel"]]["name"] if h.get("parcel") in w.s["parcels"] else "on the road"
-    k[hid] = {"name": h["name"], "words": HO.herd_words(h), "where": f"on {where}" if h.get("parcel") else where,
+    k[hid] = {"name": h["name"], "words": HG.herd_words(h), "where": f"on {where}" if h.get("parcel") else where,
               "day": -1 if how == "known" else w.d, "how": how}
     root = hid.split("-")[0]                                                    # seeing the beasts, one counts them: groups that are
     for other in [x for x in k if x != hid and x.split("-")[0] == root]:        # no more (rejoined, led off, dead) leave one's list
-        if HO.head(w.s["herds"].get(other) or {}) <= 0:
+        if HG.head(w.s["herds"].get(other) or {}) <= 0:
             del k[other]
 
 

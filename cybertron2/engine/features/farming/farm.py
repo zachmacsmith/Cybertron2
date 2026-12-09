@@ -15,7 +15,7 @@ engine's.
 """
 from __future__ import annotations
 from cybertron2.engine.owners import goods as GO
-from cybertron2.engine.features.herding import state as HO
+from cybertron2.engine.features.herding import api as HG
 from cybertron2.engine.owners import parcels as PA
 from cybertron2.engine.features.farming.state import (  # noqa: F401  the holdings' queries and operations
     REC, broken_now, crop_ended, crop_now, dead_now, holdings, layout, plots_of, record, records, shares, soil_now, unclaimed, whole)
@@ -29,7 +29,7 @@ from cybertron2.engine.world import and_list
 from cybertron2.engine import tags as TG
 from cybertron2.engine.outcomes import Bern
 
-from cybertron2.engine.features.herding.state import ROLE_OF, ROLE_WORD, ROLES, head, herd_words  # the herds' queries farm reads
+from cybertron2.engine.features.herding.api import ROLE_OF, ROLE_WORD, ROLES, head, herd_words  # the herds' queries farm reads
 
 
 # ---------------------------------------------------------------------- crops: shared arithmetic
@@ -599,15 +599,15 @@ def act(here, mind, tech, key, place_name, out, m, tm, a) -> tuple:
         return _reap(here, tech, key, place_name, out, m * tm, f, y, h)
     if k == "herd":
         hid = _herd_on(here, key, a)
-        here.do(HO.watch, hid, here.day)
-        here.do(HO.tend, hid, here.day, here.name)                # herders today: each holds about 30 head (D2-128)
+        here.do(HG.watch, hid, here.day)
+        here.do(HG.tend, hid, here.day, here.name)                # herders today: each holds about 30 head (D2-128)
         return 0.0, None, f"You watched {here.herds()[hid]['name']} on {place_name} today.", ("herd", hid)
     if k == "milk":
         hid = _herd_on(here, key, a, role="cows")
         h = here.herds()[hid]
         mk = h["milked"] if h["milked"]["day"] == here.day else {"day": here.day, "n": 0}
         n = min(int(y["cows"]), int(round(h.get("in_milk", 0.0))) - mk["n"])
-        here.do(HO.milk, hid, here.day, n, here.name)
+        here.do(HG.milk, hid, here.day, n, here.name)
         return round(n * float(y["each"]) * m, 2), "milk", "", ("herd", hid)
     if k == "slaughter":
         return _slaughter(here, key, out, a, y)
@@ -1017,7 +1017,7 @@ def _slaughter(here, key, out, a, y):
     role = want or next(r for r in ("young", "cows", "oxen", "bulls") if int(h.get(r, 0)) > 0)
     if int(h.get(role, 0)) <= 0:
         raise Refused(f"there is no {ROLE_WORD[role][0]} in {h['name']} ({herd_words(h)})")
-    here.do(HO.lose, hid, role)
+    here.do(HG.lose, hid, role)
     gives = y["gives"][role]
     for item, q in gives.items():
         here.apply("create", dst=out, item=item, qty=q, why="slaughter")
@@ -1124,19 +1124,19 @@ def drive(here, a, party) -> str:
                  == sorted((c[0], tuple(c[1])) for c in claims)), None)
     milk = min(float(h.get("in_milk", 0.0)), float(moving.get("cows", 0)))
     if whole and dest is None:
-        here.do(HO.settle, hid, to)
+        here.do(HG.settle, hid, to)
         if h.get("with"):                                                    # a led beast turned out: let go there (D2-136)
-            here.do(HO.unled, hid)
+            here.do(HG.unled, hid)
         moved_to = hid
     else:
         if dest is None:
-            dest = here.do(HO.apart, hid, to)
+            dest = here.do(HG.apart, hid, to)
             for claimant, rights, grounds in claims:
                 here.apply("claim", thing=("herd", dest), claimant=claimant, rights=rights, grounds=grounds)
-        here.do(HO.part, hid, dest, moving, milk)
+        here.do(HG.part, hid, dest, moving, milk)
         moved_to = dest
     what = ", ".join(f"{n} {ROLE_WORD[r][0 if n == 1 else 1]}" for r, n in moving.items() if n)
-    here.do(HO.driven, moved_to, here.day, h["parcel"], to, here.name)
+    here.do(HG.driven, moved_to, here.day, h["parcel"], to, here.name)
     pname = here.parcels()[to]["name"]
     here.event("work", f"{here.name} drove {what} of {h['name']} to {pname}", actor=here.name, about=[f"herd:{moved_to}", f"parcel:{to}"],
                salience=0.3, tags=["animals"])
@@ -1151,8 +1151,7 @@ def night(w) -> dict:
     _crops(w, rec)
     from cybertron2.engine.features.farming import strips as STR                              # strips below a plot (u3 §1.3)
     STR.night(w, rec)
-    from cybertron2.engine.features.herding import herds as HD
-    HD.night(w, rec)                                                         # fences, splitting, wandering, roads (D2-117 to D2-131)
+    HG.night(w, rec)                                                         # fences, splitting, wandering, roads (D2-117 to D2-131)
     from cybertron2.engine import layout as LY
     LY.regrow(w)                                                             # hidden ways grow back unused (D2-92)
     _herds(w, rec)
@@ -1300,7 +1299,7 @@ def _herds(w, rec):
                              why="fodder")[0]                                                                                   # perishable first
         fed = got + 1e-6 >= 0.9 * need
         hungry = 0 if fed else int(h.get("hungry", 0)) + 1
-        HO.hunger(w, node, hid, hungry)
+        HG.hunger(w, node, hid, hungry)
         milk = float(h.get("in_milk", 0.0))
         milk -= milk / max(1.0, float(cp["in_milk_share"]) * year)              # a cow is in milk 0.6 of the year after calving
         if hungry >= 2:
@@ -1309,7 +1308,7 @@ def _herds(w, rec):
                     tags=["animals", "food"])
         if hungry >= int(cp["starve_nights"]):
             role = next(r for r in ("young", "cows", "oxen", "bulls") if int(h.get(r, 0)) > 0)
-            HO.lose(w, node, hid, role, recount_=False)
+            HG.lose(w, node, hid, role, recount_=False)
             from cybertron2.engine import things as TH                         # it lies where it fell (D4-52)
             TH.leave_carcass(w, node, ROLE_WORD[role][0], h["name"], [c["claimant"] for c in w.claims_on(("herd", hid))], "starved",
                              TECHNIQUES["slaughter"]["yield"]["gives"][role], parcel=pid)
@@ -1321,13 +1320,13 @@ def _herds(w, rec):
             acc = float(h.get("births", 0.0)) + int(h["cows"]) * float(cp["births"]) * float(cp["survive"]) / year
             while acc >= 1.0:
                 acc -= 1.0
-                HO.calve(w, node, hid, w.d)
+                HG.calve(w, node, hid, w.d)
                 milk = min(float(w.s["herds"][hid]["cows"]), milk + 1.0)
                 w.event(node, "herd", f"a calf was born to {h['name']} on {par['name']}", about=[f"herd:{hid}"], salience=0.4,
                         tags=["animals"])
                 rec["herds"].append((hid, "calf"))
-            HO.gestate(w, node, hid, round(acc, 4))
-        HO.lactate(w, node, hid, round(max(0.0, milk), 4))
+            HG.gestate(w, node, hid, round(acc, 4))
+        HG.lactate(w, node, hid, round(max(0.0, milk), 4))
         dS = (par["res"].get("dung") or {}).get("S", 0.0)                       # dung where they stand
         kept = 1 + stalled * (float(FITTINGS["stalls"]["dung"]) - 1)             # dung kept in the stalls (D2-45)
         PA.dunged(w, node, pid, round(dS + n * float(cp["dung"]) * kept / year, 4))
@@ -1337,4 +1336,4 @@ def _herds(w, rec):
             for hd, rc in records(par):
                 if not rc.get("crop") and plots_of(par, hd) > 0:
                     soil_now(w, node, pid, hd, round(rc["fertility"] + dd * max(0.0, float(level) * base(par) - rc["fertility"]), 4))
-        HO.recount(w, node, hid)
+        HG.recount(w, node, hid)

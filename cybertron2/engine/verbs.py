@@ -8,7 +8,7 @@ from __future__ import annotations
 from cybertron2.engine.features.building import state as BD
 from cybertron2.engine.owners import goods as GO
 from cybertron2.engine.owners import dead as DE
-from cybertron2.engine.features.herding import state as HO
+from cybertron2.engine.features.herding import api as HG
 from cybertron2.engine.owners import parcels as PA
 from cybertron2.engine.owners import people as PE
 from cybertron2.engine.owners import sets as SE
@@ -297,7 +297,7 @@ def verb_here(here, verb) -> bool:
 
 def when_holds(here, when) -> bool:
     """Whether a world condition an act's `when` names holds here (roads, herds, children, an evening)."""
-    return not when or (when == "roads" and bool(here.roads())) or (when == "herds" and any(HO.head(h) > 0 for h in here.herds().values())) \
+    return not when or (when == "roads" and bool(here.roads())) or (when == "herds" and any(HG.head(h) > 0 for h in here.herds().values())) \
         or (when == "children" and here.children_on())
 
 
@@ -2594,7 +2594,7 @@ def _guard(here, mind, a, party):
             here.today().setdefault("day_watch", {})[here.name] = {"parcel": pid, "herd": hid}
             return f"You keep watch over {name} by day, at {here.parcels()[pid]['name']}."
         if hid:
-            here.do(HO.watch, hid, here.day)
+            here.do(HG.watch, hid, here.day)
         else:
             here.apply("set_wild", path=["watch", pid], value={"day": here.day, "by": here.name, "scare": "watch"})
         here.today().setdefault("night_watch", {})[here.name] = pid

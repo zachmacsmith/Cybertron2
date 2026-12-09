@@ -43,7 +43,7 @@ from cybertron2.engine.amounts import show, show_fine  # noqa: F401  (read throu
 from cybertron2.engine.owners import body as BO
 from cybertron2.engine.features.building import state as BD
 from cybertron2.engine.owners import goods as GO
-from cybertron2.engine.features.herding import state as HO
+from cybertron2.engine.features.herding import api as HG
 from cybertron2.engine.features.farming import state as HL
 from cybertron2.engine.owners import parcels as PA
 from cybertron2.engine.owners import people as PE
@@ -369,8 +369,7 @@ class World:
         cap = float(self.p["carry"]["foot"]) + max((ITEMS[i].get("carry", 0) for i in g if g[i] >= 1 and ITEMS[i].get("carry")
                                                     and (track or not ITEMS[i].get("track"))), default=0)
         if oxen is None:
-            from cybertron2.engine.features.herding import herds as HD
-            oxen = HD.pack_oxen(self, name)
+            oxen = HG.pack_oxen(self, name)
         if oxen:
             from cybertron2.engine.data import HERDS
             cap = max(cap, float(HERDS["pack_ox"]["carry"]) * oxen)
@@ -774,8 +773,8 @@ PRIMITIVES = {
     "add_res": (PA.p_add_res, _r("parcel", "parcel")),
     "wear": (GO.p_wear, _rc("container")),
     "set": (p_set, lambda kw: [tuple(kw["ref"])]),
-    "new_herd": (HO.p_new_herd, lambda kw: [("herd", kw["like"]), ("parcel", kw["parcel"])]),
-    "split_herd": (HO.p_split_herd, lambda kw: [("herd", kw["like"])]),
+    "new_herd": (HG.p_new_herd, lambda kw: [("herd", kw["like"]), ("parcel", kw["parcel"])]),
+    "split_herd": (HG.p_split_herd, lambda kw: [("herd", kw["like"])]),
     "admit": (p_admit, _r("person", "person")),
     "leave": (p_leave, _r("person", "person")),
     "found": (p_found, _r("person", "person")),
@@ -909,7 +908,7 @@ def seed_buildings(w, spec) -> None:
 
 def seed_herds(w, spec) -> None:
     """Herds by role, and their tags (the herds' owner)."""
-    HO.seed(w, spec)
+    HG.seed(w, spec)
 
 
 def seed_households(w, spec) -> None:

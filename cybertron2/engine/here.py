@@ -15,6 +15,7 @@ from cybertron2.engine import labour as LA
 from cybertron2.engine import packs as PK
 from cybertron2.engine import tags as TG
 from cybertron2.engine import packages as PKG
+from cybertron2.engine.features.herding import api as HG
 
 
 class Here:
@@ -150,13 +151,11 @@ class Here:
 
     def pack_ox(self, want=None):
         """A herd of one's household here with an ox one could lead as a pack ox (one must carry a harness), else None (D2-136)."""
-        from cybertron2.engine.features.herding import herds as HD
-        return HD.pack_ox_for(self._w, self.name, want)
+        return HG.pack_ox_for(self._w, self.name, want)
 
     def led(self) -> list:
         """The beasts one is leading, here with one (D2-136): [(id, name, oxen)]."""
-        from cybertron2.engine.features.herding import herds as HD
-        return [(hid, self._w.s["herds"][hid]["name"], int(self._w.s["herds"][hid].get("oxen", 0))) for hid in HD.led_by(self._w, self.name)]
+        return [(hid, self._w.s["herds"][hid]["name"], int(self._w.s["herds"][hid].get("oxen", 0))) for hid in HG.led_by(self._w, self.name)]
 
     def units(self) -> int:
         return self._w.units_for(self.name)
@@ -317,7 +316,6 @@ class Here:
 
     def herd(self, x=None):
         hs = self.herds()
-        from cybertron2.engine.features.herding import state as HO
         t = TG.resolve(self._w, self.name, x)                                  # a tag, or a name one knows (D4-68)
         if t:
             return next((hid for hid, h in hs.items() if h.get("tag") == t), None)
@@ -325,7 +323,7 @@ class Here:
         hit = [hid for hid, h in hs.items() if not x or x in (hid.lower(), h["name"].lower(), TG.strip(h["name"]).lower(), h["kind"],
                                                               "cattle", "the herd", "herd", str(h.get("base_name") or "").lower())
                or TG.strip(h["name"]).lower().startswith(x)]
-        return next((hid for hid in hit if HO.head(hs[hid]) > 0), hit[0] if hit else None)
+        return next((hid for hid in hit if HG.head(hs[hid]) > 0), hit[0] if hit else None)
 
     def fittings(self, kind) -> list:
         """Buildings here with this fitting that the agent can get into."""

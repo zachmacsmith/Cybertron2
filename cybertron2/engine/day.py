@@ -8,7 +8,7 @@ Logs in the run directory: run.json, turns.jsonl, days.jsonl, perception.jsonl, 
 """
 
 from __future__ import annotations
-from cybertron2.engine.features.herding import state as HO
+from cybertron2.engine.features.herding import api as HG
 from cybertron2.engine.owners import people as PE
 
 import concurrent.futures as cf
@@ -31,7 +31,6 @@ from cybertron2.engine.world import Refused
 from cybertron2.engine import book as BK
 from cybertron2.engine import bots_livelihood as BLV
 from cybertron2.engine.features.farming import farm as FM
-from cybertron2.engine.features.herding import herds as HD
 from cybertron2.engine import keeping as KP
 from cybertron2.engine import labour as LA
 from cybertron2.engine import layout as LY
@@ -435,7 +434,7 @@ def dawn(w) -> None:
         if inc["kind"] == "stray":
             hid, pid = inc["herd"], inc["into"]
             h = w.s["herds"][hid]
-            HO.move(w, node, hid, pid)
+            HG.move(w, node, hid, pid)
             par = w.s["parcels"][pid]
             crops = [(hd, c) for hd, _, c in FM.standing(par) if c.get("area_left", 0) > 1e-6]
             tot = sum(float(c["left"]) for _, c in crops)
@@ -486,7 +485,7 @@ def arrive(w, name, t, dawn=True) -> None:
     RD.arrived(w, name, t)                                                  # its notices on the way, remembered (D2-97)
     w.apply("arrive", t["to"], person=name)
     PE.came_in(w, t["to"], name, w.d, "nightfall" if t.get("by_day") else "midday", t["from"])
-    HD.arrive_with(w, name, t["to"])                                        # beasts it accompanied come in with it (D2-127)
+    HG.arrive_with(w, name, t["to"])                                        # beasts it accompanied come in with it (D2-127)
     LY.learn_way(w, name, t["road"], t["to"], "came")                        # one knows the end one came in by (D2-90)
     LY.wear_way(w, t["road"], t["to"])
     w.event(t["to"], "arrive", f"{name} arrived from {w.s['nodes'][t['from']]['name']}" + ("" if dawn else " at nightfall"), actor=name,

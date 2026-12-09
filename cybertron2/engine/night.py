@@ -24,7 +24,7 @@ from cybertron2.engine import environment as EV
 from cybertron2.engine.features.farming import farm as FM
 from cybertron2.engine import fuel as FL
 from cybertron2.engine import gear as GE
-from cybertron2.engine.features.herding import herds as HD
+from cybertron2.engine.features.herding import api as HG
 from cybertron2.engine import labour as LA
 from cybertron2.engine import layout as LY
 from cybertron2.engine import packages as PKG
@@ -431,13 +431,13 @@ def departures(w, today) -> list:
                 PE.saw_home(w, here, name, {"day": w.d, "building": h, "stock": dict(w.goods(s["buildings"][h]["stock"])),
                                             "condition": s["buildings"][h]["condition"], "door": s["buildings"][h]["door"]})
             lead = ((today.get("travel_choices") or {}).get(name) or {}).get("lead")
-            ox = HD.pack_ox_for(w, name, lead) if lead else None               # the pack ox chosen at departure (D2-136)
+            ox = HG.pack_ox_for(w, name, lead) if lead else None               # the pack ox chosen at departure (D2-136)
             w.apply("depart", here, person=name, road=road, to=to)
             LY.wear_way(w, road, here)                                       # a hidden end worn by use (D2-92)
             PE.chose(w, road, name, dict((today.get("travel_choices") or {}).get(name) or {}))
             if ox:                                                           # one ox goes with the party, carrying (D2-136)
                 from cybertron2.engine import roads as RD
-                HD.lead_ox(w, name, ox, road, RD.position(w, a["transit"]))
+                HG.lead_ox(w, name, ox, road, RD.position(w, a["transit"]))
             for baby in LF.infants_of(w, name, here):                        # her infants go with her (D2-141)
                 w.apply("depart", here, person=baby, road=road, to=to)
                 PE.carried(w, road, baby, name)

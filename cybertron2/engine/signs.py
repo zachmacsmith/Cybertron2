@@ -14,10 +14,9 @@ from __future__ import annotations
 
 from types import SimpleNamespace
 
-from cybertron2.engine.features.herding import state as HO
+from cybertron2.engine.features.herding import api as HG
 
 from cybertron2.engine.features.farming import farm as FM
-from cybertron2.engine.features.herding import herds as HD
 from cybertron2.engine.data import CROPS as CROPS_
 from cybertron2.engine.world import num_word
 from cybertron2.engine import packs as PK
@@ -193,7 +192,7 @@ PASTURE = [
 # ---------------------------------------------------------------------- a herd
 HERD = [
     dict(when=lambda x: True, own=0.95, sense="sight", tags=["animals"],                  # a herd: own 0.95 (noticing.md)
-         text=lambda x: f"{x.h['name']} on {x.nm}: {HO.herd_words(x.h)}"),
+         text=lambda x: f"{x.h['name']} on {x.nm}: {HG.herd_words(x.h)}"),
     dict(when=lambda x: x.h.get("with") and x.h.get("pack"), sense="sight", p=0.5, tags=["animals", "travel"],
          text=lambda x: f"{x.h['name']} on a halter on {x.nm}, kept close by {x.h['with']}"),
     dict(when=lambda x: x.h.get("last_calf") is not None and x.day - x.h["last_calf"] <= 1, sense="sight", p=0.45, tags=["animals"],
@@ -975,7 +974,7 @@ def context(here, pid, h=None, holder=_MAIN):
     x = SimpleNamespace(here=here, pid=pid, p=p, c=c, h=h, nm=p["name"], day=here.day, season=cal["season"], cold=here.cold(),
                         weather=here.weather(), snow=here.snow_lying())
     x.worked = {s.split(":", 1)[1] for e in here.events() if e.get("kind") == "work" for s in e.get("about") or [] if s.startswith("parcel:")}
-    x.herds_on = lambda q: [k for k, g in here.herds().items() if g["parcel"] == q and HO.head(g) > 0]
+    x.herds_on = lambda q: [k for k, g in here.herds().items() if g["parcel"] == q and HG.head(g) > 0]
     x.axes = {s.split(":", 1)[1] for e in here.events() if e.get("kind") == "work" and "fell" in str(e.get("tech") or e.get("text", ""))
               for s in e.get("about") or [] if s.startswith("parcel:")}
     x.charcoal = {s.split(":", 1)[1] for e in here.events() if e.get("kind") == "make" and e.get("tech") == "charcoal"
@@ -1134,7 +1133,7 @@ def person_context(here, who):
     from cybertron2.engine.features.life import life as LF
     p = w.s["people"][who]
     x.babies = bool(LF.infants_of(w, who)) and p.get("sex") == "f"
-    led = HD.led_by(w, who)
+    led = HG.led_by(w, who)
     x.led = w.s["herds"][led[0]]["name"] if led else None
     x.arrived = p.get("arrived") == here.day
     x.weather = here.weather()
@@ -1195,13 +1194,13 @@ def _herds_out(here, add) -> None:
     """Herds off their home ground and empty home pastures, fences and gates: by the noticing rule (D2-117, D2-130, D2-132)."""
     w = here._w
     for hid, h in here.herds().items():
-        if HO.head(h) <= 0 or h.get("parcel") is None:
+        if HG.head(h) <= 0 or h.get("parcel") is None:
             continue
         if h["parcel"] != h.get("home"):
             x = herd_context(w, hid)
             spot_rows(here, ASTRAY, x, [f"herd:{hid}", f"parcel:{h['parcel']}"], here.node, h["parcel"], add)
     for hid, h in w.s["herds"].items():                                         # home pastures of herds that are away (or lost)
-        if HO.head(h) <= 0 or h.get("home") not in here.parcels() or h.get("parcel") == h.get("home"):
+        if HG.head(h) <= 0 or h.get("home") not in here.parcels() or h.get("parcel") == h.get("home"):
             continue
         holders = [cl["claimant"] for cl in w.claims_on(("herd", hid))]
         people = sorted({m for x in holders for m in ([x] if x in w.s["people"] else w.members(x) if x in w.s["institutions"] else [])})
@@ -1262,7 +1261,7 @@ def facts(here, add) -> None:
         if p["cover"] in ("pasture", "meadow") or "grass" in p["res"] or (p["res"].get("dung") or {}).get("S", 0) > 5:   # D2-189
             emit(PASTURE, x, [f"parcel:{pid}"], parcel=pid)
     for hid, h in here.herds().items():
-        if HO.head(h) > 0:
+        if HG.head(h) > 0:
             emit(HERD, context(here, h["parcel"], h), [f"herd:{hid}", f"parcel:{h['parcel']}"], parcel=h["parcel"])
     _herds_out(here, add)
     _slaughtered(here, add)
@@ -1789,7 +1788,7 @@ def herd_context(w, hid):
     hh = {iid: x["name"] for iid, x in w.s["institutions"].items()}
     whose = " and ".join(sorted({hh.get(x, x) for x in holders}))
     hfc = home.get("fence") or {}
-    return SimpleNamespace(h=h, name=h["name"], base=h.get("base_name") or h["name"], words=HO.herd_words(h),
+    return SimpleNamespace(h=h, name=h["name"], base=h.get("base_name") or h["name"], words=HG.herd_words(h),
                            nm=(par or {}).get("name", ""), nm_cover=(par or {}).get("cover", ""), home=home.get("name", "their pasture"),
                            in_crop=in_crop, crop=c.get("kind", "crop"), ripe=in_crop and w.d >= int(c.get("ripe_day", 10 ** 9)),
                            trampled=sum(float((cq.get("trampled") or {}).get("qty", 0.0)) for _, _, cq in FM.standing(par or {"cover": ""})
@@ -1808,7 +1807,7 @@ def fence_context(w, pid):
     built = bool(fc.get("built"))
     lvl = int(fc.get("level", 0))
     frac = min(1.0, float(fc.get("units", 0.0)) / need) if need else 0.0
-    herd_in = next((h["name"] for h in w.s["herds"].values() if h.get("parcel") == pid and HO.head(h) > 0), "")
+    herd_in = next((h["name"] for h in w.s["herds"].values() if h.get("parcel") == pid and HG.head(h) > 0), "")
     return SimpleNamespace(nm=par["name"], kind=kind, word=FENCES[kind]["words"][0], building=not built and frac > 0,
                            done=("barely begun" if frac < 0.25 else "half done" if frac < 0.75 else "nearly done"),
                            whole=built and lvl >= 2, gappy=built and lvl == 1, down=built and lvl <= 0,
@@ -1870,7 +1869,7 @@ def slaughter_context(here, pid):
     beast = kills[-1]["beast"] if kills else "beast"
     herds = list(dict.fromkeys(k["herd"] for k in kills))
     of = (f"a {beast}" if n == 1 else f"{num_word(n)} beasts") + (f" of {herds[0]}" if len(herds) == 1 else "")
-    herd_here = next((h["name"] for h in here.herds().values() if h.get("parcel") == pid and HO.head(h) > 0), "")
+    herd_here = next((h["name"] for h in here.herds().values() if h.get("parcel") == pid and HG.head(h) > 0), "")
     return SimpleNamespace(nm=p["name"], n=n, beast=beast, of=of, by=" and ".join(dict.fromkeys(k["by"] for k in kills)),
                            doers=sorted({k["by"] for k in kills}), today=age == 0, yesterday=age == 1,
                            it=f"the {beast}" if n == 1 else "the beasts", they="it" if n == 1 else "they", its="its" if n == 1 else "their",
@@ -1982,7 +1981,7 @@ def _aftermath(here, add) -> None:
                       inside=_dwellers(here, rec["at"]), who={"others": [m for m in people if m != g], "doer": [g]})
     for hid, h in here.herds().items():
         rec = h.get("driven") or {}
-        if rec_age(rec, 2) and rec.get("to") in here.parcels() and rec.get("from") in here.parcels() and HO.head(h) > 0:
+        if rec_age(rec, 2) and rec.get("to") in here.parcels() and rec.get("from") in here.parcels() and HG.head(h) > 0:
             x = event_context(here, here.parcels()[rec["to"]]["name"], rec["day"], herd=h["name"], by=rec.get("by", "someone"),
                               frm=here.parcels()[rec["from"]]["name"], to=here.parcels()[rec["to"]]["name"])
             spot_rows(here, DRIVEN, x, [f"herd:{hid}", f"parcel:{rec['to']}"], here.node, rec["to"], add, name="driven",

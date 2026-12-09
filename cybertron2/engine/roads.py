@@ -11,7 +11,7 @@ Positions are counted from the road's `a` end: a party on its k-th stretch from 
 """
 from __future__ import annotations
 from cybertron2.engine.owners import dead as DE
-from cybertron2.engine.features.herding import state as HO
+from cybertron2.engine.features.herding import api as HG
 from cybertron2.engine.owners import people as PE
 
 from types import SimpleNamespace
@@ -21,7 +21,6 @@ from cybertron2.engine import environment as EV, fuse as FUS, things as TH
 from cybertron2.engine.data import ITEMS, LANDMARKS, ROADS, TERRAIN
 from cybertron2.engine.world import Refused
 from cybertron2.engine import agreements as AG
-from cybertron2.engine.features.herding import herds as HD
 from cybertron2.engine import layout as LY
 from cybertron2.engine import perceive as PC
 from cybertron2.engine import settle as ST
@@ -144,8 +143,8 @@ def night(w, today) -> dict:
     today["road"] = {"meetings": [], "finds": [], "crossings": [], "fed": {}}
     today["road"].update(herds=[], splits=[])
     ps = parties(w)
-    HD.follow(w)                                                            # herds a party accompanies go with it (D2-127)
-    rec["pack"] = HD.feed_pack(w)                                           # a pack ox grazes or eats hay from the load (D2-136)
+    HG.follow(w)                                                            # herds a party accompanies go with it (D2-127)
+    rec["pack"] = HG.feed_pack(w)                                           # a pack ox grazes or eats hay from the load (D2-136)
     for key, members in ps.items():
         t = w.s["people"][members[0]]["transit"]
         pos = position(w, t)
@@ -401,13 +400,13 @@ def herd_chance(w, name, hid, pos) -> float:
 
 
 def _herd_finds(w, today, rec, members, t, pos):
-    for hid, h in HD.on_stretch(w, t["road"], pos).items():
+    for hid, h in HG.on_stretch(w, t["road"], pos).items():
         if h.get("with"):
             continue
         finder = next((n for n in members if w.rng("herd-find", w.d, n, hid).random() < herd_chance(w, n, hid, pos)), None)
         if finder:
             today["road"]["herds"].append({"id": f"herd:{hid}:{finder}:{w.d}", "kind": "herd", "road": t["road"], "pos": pos, "herd": hid,
-                                           "members": members, "finder": finder, "label": f"{HO.herd_words(h)} loose by the road"})
+                                           "members": members, "finder": finder, "label": f"{HG.herd_words(h)} loose by the road"})
             rec.setdefault("herds", []).append({"by": finder, "herd": hid})
 
 
@@ -415,15 +414,15 @@ def _driven_splits(w, today, rec, members, t, pos):
     """A group breaking off a herd the party accompanies (D2-128): a call only if it is a quarter of the herd or 3 head or more and a
     drover notices it (D2-127)."""
     for hid, h in list(w.s["herds"].items()):
-        if h.get("with") not in members or HO.head(h) <= 0:
+        if h.get("with") not in members or HG.head(h) <= 0:
             continue
-        n = HO.head(h)
+        n = HG.head(h)
         r = {"herds": []}
-        new = HD.split(w, hid, r, drove=len(members))
+        new = HG.split(w, hid, r, drove=len(members))
         if not new:
             continue
-        HO.strayed(w, t["road"], new, w.d, t["from"], t["road"])
-        k = HO.head(w.s["herds"][new])
+        HG.strayed(w, t["road"], new, w.d, t["from"], t["road"])
+        k = HG.head(w.s["herds"][new])
         rec.setdefault("splits", []).append({"herd": hid, "new": new, "head": k})
         big = k >= float(HERDS["call"]["share"]) * n or k >= int(HERDS["call"]["head"])
         saw = next((m for m in members if w.rng("split-see", w.d, m, new).random() < herd_chance(w, m, new, pos)), None)
@@ -573,7 +572,7 @@ def _ch_drive(w, today, name, e, a):
     t = w.s["people"][name]["transit"]
     back = str(a.get("do")).lower() == "drive back"
     toward = t["from"] if back else t["to"]
-    HD.drive_stretch(w, e["herd"], toward)
+    HG.drive_stretch(w, e["herd"], toward)
     if back:                                                                    # a stretch back and a stretch again: two days more
         for n in e["members"]:
             _delay(w, n, 2)
@@ -594,7 +593,7 @@ def _ch_accompany(w, today, name, e, a):
             if not w.s["people"][n]["transit"].get("turned"):
                 turn_back(w, n)
     _hold_found(w, name, e)
-    HD.accompany(w, e["herd"], name)
+    HG.accompany(w, e["herd"], name)
     dest = w.s["nodes"][w.s["people"][name]["transit"]["to"]]["name"]
     _note(w, name, f"you found {FM_words(w, e['herd'])} loose by the road and took them along to {dest}", first=True)
     return f"You took the beasts along with you, toward {dest}; they go at your pace."
@@ -612,7 +611,7 @@ def _ch_after(w, today, name, e, a):
     new, hid = w.s["herds"].get(e["new"]), w.s["herds"].get(e["herd"])
     if not new or not hid or new["node"] != e["road"]:
         raise Refused("they are gone")
-    HO.merge(w, e["road"], e["herd"], e["new"])
+    HG.merge(w, e["road"], e["herd"], e["new"])
     for n in e["members"]:
         _delay(w, n, 1)
         _note(w, n, f"some of the beasts broke away at {stretch_name(w, e['road'], e['pos'])}; rounding them up cost a day", first=True)
@@ -627,7 +626,7 @@ def _ch_let_go(w, today, name, e, a):
 
 
 def FM_words(w, hid) -> str:
-    return HO.herd_words(w.s["herds"][hid])
+    return HG.herd_words(w.s["herds"][hid])
 
 
 def _party_words(w, members) -> str:

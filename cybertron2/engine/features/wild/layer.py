@@ -15,7 +15,7 @@ from __future__ import annotations
 from cybertron2.engine.features.building import state as BD
 from cybertron2.engine.owners import dead as DE
 from cybertron2.engine.owners import goods as GO
-from cybertron2.engine.features.herding import state as HO
+from cybertron2.engine.features.herding import api as HG
 from cybertron2.engine.owners import parcels as PA
 from cybertron2.engine.owners import sets as SE
 
@@ -346,13 +346,13 @@ def _herds_sick(w, m, st) -> dict:
     land = w.s["wild"]["land"]
     dis = st.get("dis") or {}
     out = {}
-    herds = {hid: h for hid, h in sorted(w.s["herds"].items()) if HO.head(h) > 0 and h.get("node") in w.s["nodes"]}
+    herds = {hid: h for hid, h in sorted(w.s["herds"].items()) if HG.head(h) > 0 and h.get("node") in w.s["nodes"]}
     for name, d in sorted(DISEASES.items()):
         if not d.get("kept"):
             continue
         hosts = {hid: h for hid, h in herds.items() if h.get("kind") in d["kept"]}
         sick = {hid: sum(int(c["n"]) for c in ((h.get("ill") or {}).get(name) or {}).get("sick", [])) for hid, h in hosts.items()}
-        share = lambda pick: (sum(sick[x] for x in pick) / max(1, sum(HO.head(hosts[x]) for x in pick))) if pick else 0.0
+        share = lambda pick: (sum(sick[x] for x in pick) / max(1, sum(HG.head(hosts[x]) for x in pick))) if pick else 0.0
         for hid, h in hosts.items():
             node, par = h["node"], h.get("parcel")
             rec = dict(((h.get("ill") or {}).get(name)) or {"sick": [], "immune": 0})
@@ -363,7 +363,7 @@ def _herds_sick(w, m, st) -> dict:
             ai = land.get("home", {}).get(node)
             wild_i = float((dis.get(name) or [0.0] * m.n)[m.ids.index(ai)]) if ai in m.ids else 0.0
             press = float(d["beta"]) * share(same) + float(d["near"]) * share(near) + float(d["node"]) * share(town) + float(d["wild_beta"]) * wild_i
-            n = HO.head(h)
+            n = HG.head(h)
             healthy = max(0, n - sick[hid] - int(rec["immune"]))
             new = sum(1 for _ in range(healthy) if rng.random() < 1 - math.exp(-press))
             if not any(sick[x] for x in town) and not new and hid == town[0] and rng.random() < float(d["arrive"]) / w.year_days():
@@ -384,10 +384,10 @@ def _herds_sick(w, m, st) -> dict:
                 if not roles:
                     break
                 role = roles[int(rng.random() * len(roles))]
-                HO.lose(w, node, hid, role)
-                TH.leave_carcass(w, node, HO.ROLE_WORD[role][0], h["name"], [c["claimant"] for c in w.claims_on(("herd", hid))], "sick",
+                HG.lose(w, node, hid, role)
+                TH.leave_carcass(w, node, HG.ROLE_WORD[role][0], h["name"], [c["claimant"] for c in w.claims_on(("herd", hid))], "sick",
                                  TECHNIQUES["slaughter"]["yield"]["gives"][role], parcel=h.get("parcel"), by=name)
-            rec["immune"] = min(int(rec["immune"]), HO.head(w.s["herds"][hid]))
+            rec["immune"] = min(int(rec["immune"]), HG.head(w.s["herds"][hid]))
             rec["sick"] = cohorts
             if new:
                 rec["new"] = w.d
@@ -395,7 +395,7 @@ def _herds_sick(w, m, st) -> dict:
             if rec["sick"] or rec["immune"] or name in ill:
                 ill[name] = rec
                 if ill != (w.s["herds"][hid].get("ill") or {}):
-                    HO.sicken(w, node, hid, ill)
+                    HG.sicken(w, node, hid, ill)
             if new or died:
                 out[hid] = {"disease": name, "new": new, "died": died}
                 if died:
@@ -1497,7 +1497,7 @@ def _targets(w, node, t) -> list:
         return [(pid, pid) for pid in _fields(w, node)]
     if what == "herd":
         return [(hid, h["parcel"]) for hid, h in sorted(w.s["herds"].items()) if h.get("node") == node and h.get("parcel")
-                and not h.get("with") and HO.head(h) > 0]
+                and not h.get("with") and HG.head(h) > 0]
     if what in ("items", "hens"):
         items = _items_of(t.get("items", ["hen"])) if isinstance(t, dict) else ["hen"]
         return [(bid, b["parcel"]) for bid, b in sorted(w.s["buildings"].items()) if b.get("node") == node and b.get("stock")
@@ -1604,10 +1604,10 @@ def _raid(w, g, np_, kind, t, tgt, parcel, scare, rng) -> dict:
         role = next((r for r in ("young", "cows", "oxen", "bulls") if int(h.get(r, 0)) > 0), None)
         if role is None:
             return {"killed": None}
-        HO.lose(w, node, tgt, role)
-        TH.leave_carcass(w, node, HO.ROLE_WORD[role][0], h["name"], [c["claimant"] for c in w.claims_on(("herd", tgt))], "killed",
+        HG.lose(w, node, tgt, role)
+        TH.leave_carcass(w, node, HG.ROLE_WORD[role][0], h["name"], [c["claimant"] for c in w.claims_on(("herd", tgt))], "killed",
                          TECHNIQUES["slaughter"]["yield"]["gives"][role], parcel=parcel, by=kind)
-        w.event(node, "herd", f"a {HO.ROLE_WORD[role][0]} of {h['name']} was killed in the night", about=[f"herd:{tgt}"], salience=0.6,
+        w.event(node, "herd", f"a {HG.ROLE_WORD[role][0]} of {h['name']} was killed in the night", about=[f"herd:{tgt}"], salience=0.6,
                 tags=["animals", "danger"])
         return {"killed": role}
     if what == "left out":                                                # food at a door: taken as it lies (brief 4 §4.1)
@@ -1803,7 +1803,7 @@ def _raidable(w, node) -> bool:
     """Whether a node has anything a group could come for (brief 4c §7.2): a herd out, a field with a standing crop, a store with
     goods in it, the dead lying open. Only such a node is a village to a ranging group, and to the generator's check."""
     from cybertron2.engine import things as TH
-    if any(h.get("node") == node and h.get("parcel") and not h.get("with") and HO.head(h) > 0 for h in w.s["herds"].values()):
+    if any(h.get("node") == node and h.get("parcel") and not h.get("with") and HG.head(h) > 0 for h in w.s["herds"].values()):
         return True
     if _fields(w, node):
         return True
