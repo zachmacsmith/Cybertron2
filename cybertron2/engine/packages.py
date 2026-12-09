@@ -44,7 +44,10 @@ The slots, each built when a feature first needed it (target.md §15 item 6), an
 """
 from __future__ import annotations
 
+import ast
 import importlib
+import importlib.util
+import pathlib
 from dataclasses import dataclass, field
 
 INSTALLED = ("cybertron2.wild",)
@@ -90,7 +93,7 @@ class Package:
 
 # The keyed records (QA-67): a slot whose entries are (key, {part: ref}), each part declared once here with the positional
 # arguments the core calls it with and whether a record must have it. `packages()` checks the shape with no import; `check()`
-# resolves every part and checks it takes those arguments.
+# reads every part's source and checks it takes those arguments, still with no import.
 RECORDS = {
     "renewal": {"rule": (3, True),                     # (params, res, context) -> S
                 "context": (3, False),                 # (w, parcel id, season) -> fields for the rule's context
@@ -103,7 +106,7 @@ RECORDS = {
 }
 
 # The hooks (QA-67): a slot that is a mapping {point: ref, or a tuple of refs}, each point declared once here with the positional
-# arguments the core calls it with. A core site reads `hook("work.lead")`: the point's callables from every package, in load order.
+# arguments the core calls it with, checked at load from the source. A core site reads `hook("work.lead")`: the point's callables from every package, in load order.
 HOOKS = {
     "work": {"lead": 3,        # (here, technique row, act) -> leader or None: who leads one's work (a party's hunt)
              "check": 5,       # (here, tech, technique row, act, leader) -> act: a package's checks once the ways are known
@@ -115,6 +118,7 @@ HOOKS = {
 
 _LOADED: tuple | None = None
 _REFS: dict = {}
+_DEFS: dict = {}
 _KEYED: dict = {}
 
 
@@ -122,18 +126,62 @@ def packages() -> tuple:
     """The installed packages' manifests, in load order."""
     global _LOADED
     if _LOADED is None:
-        _LOADED = tuple(importlib.import_module(m + ".package").PACKAGE for m in INSTALLED)
-        names = [p.name for p in _LOADED]
-        if len(set(names)) != len(names):
-            raise ValueError(f"two packages share a name: {names}")
-        for name, parts in RECORDS.items():
-            _shape(name, parts, [x for p in _LOADED for x in getattr(p, name)])
-        for p in _LOADED:
-            for name, points in HOOKS.items():
-                unknown = set(getattr(p, name)) - set(points)
-                if unknown:
-                    raise ValueError(f"package {p.name!r}, hook {name!r}: unknown points {sorted(unknown)}")
+        loaded = tuple(importlib.import_module(m + ".package").PACKAGE for m in INSTALLED)
+        _check(loaded)
+        _LOADED = loaded
     return _LOADED
+
+
+def check() -> None:
+    """The installed packages checked again (a test's)."""
+    _check(packages())
+
+
+def _check(loaded) -> None:
+    """At load, with no import of a package's code: names once, a keyed slot's records in shape, a hook's points declared, and each
+    part or point a function taking the arguments the core passes it, read from its source."""
+    names = [p.name for p in loaded]
+    if len(set(names)) != len(names):
+        raise ValueError(f"two packages share a name: {names}")
+    for name, parts in RECORDS.items():
+        entries = [x for p in loaded for x in getattr(p, name)]
+        _shape(name, parts, entries)
+        for k, rec in entries:
+            for part, path in rec.items():
+                why = _takes(path, parts[part][0])
+                if why:
+                    raise TypeError(f"slot {name!r}, {k!r}: {part}: {why}")
+    for p in loaded:
+        for name, points in HOOKS.items():
+            unknown = set(getattr(p, name)) - set(points)
+            if unknown:
+                raise ValueError(f"package {p.name!r}, hook {name!r}: unknown points {sorted(unknown)}")
+            for point, x in getattr(p, name).items():
+                for path in [x] if isinstance(x, str) else x:
+                    why = _takes(path, points[point])
+                    if why:
+                        raise TypeError(f"hook {name}.{point}: {why}")
+
+
+def _takes(path: str, n: int) -> str:
+    """'' if the function a manifest names takes `n` positional arguments, else why not: read from its module's source, so no
+    package code is imported to check it."""
+    mod, _, attr = path.partition(":")
+    if mod not in _DEFS:
+        spec = importlib.util.find_spec(mod)
+        if spec is None or not spec.origin or not spec.origin.endswith(".py"):
+            return f"{path}: no module {mod!r}"
+        _DEFS[mod] = {x.name: x for x in ast.parse(pathlib.Path(spec.origin).read_text()).body
+                      if isinstance(x, (ast.FunctionDef, ast.AsyncFunctionDef))}
+    fn = _DEFS[mod].get(attr)
+    if fn is None:
+        return f"{path} is not a function defined at the top of its module"
+    a = fn.args
+    most = len(a.posonlyargs) + len(a.args)
+    least = most - len(a.defaults)
+    if n < least or (n > most and a.vararg is None) or any(d is None for d in a.kw_defaults):
+        return f"{path} does not take {n} arguments (it takes {least} to {most if a.vararg is None else 'any'})"
+    return ""
 
 
 def _shape(name, parts, entries) -> None:
@@ -146,26 +194,6 @@ def _shape(name, parts, entries) -> None:
         missing = {x for x, (_, req) in parts.items() if req} - set(rec)
         if unknown or missing:
             raise ValueError(f"slot {name!r}, {k!r}: unknown parts {sorted(unknown)}, missing {sorted(missing)}")
-
-
-def check() -> None:
-    """Every declared part resolved and taking the arguments the core passes it (run once the engine is imported)."""
-    import inspect
-    for name, parts in RECORDS.items():
-        for k, rec in slot(name):
-            for part, path in rec.items():
-                n = parts[part][0]
-                try:
-                    inspect.signature(ref(path)).bind(*range(n))
-                except TypeError as e:
-                    raise TypeError(f"slot {name!r}, {k!r}: {part} {path} does not take {n} arguments: {e}") from None
-    for name, points in HOOKS.items():
-        for point, n in points.items():
-            for path in _paths(name, point):
-                try:
-                    inspect.signature(ref(path)).bind(*range(n))
-                except TypeError as e:
-                    raise TypeError(f"hook {name}.{point}: {path} does not take {n} arguments: {e}") from None
 
 
 def ref(path: str):

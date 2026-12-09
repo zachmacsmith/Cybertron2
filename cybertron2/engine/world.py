@@ -135,7 +135,6 @@ class World:
     def __init__(self, spec: dict):
         self.spec = renamed(spec)
         PK.of(self)                                                             # a world's packs_off is checked when it is built
-        PKG.check()                                                             # and the packages' declared parts (QA-67)
         self.seed = int(spec.get("seed", 1))
         self.days = int(spec["days"])
         self.p = merge(PHYSICS, spec.get("physics") or {})
