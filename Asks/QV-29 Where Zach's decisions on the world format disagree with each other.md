@@ -24,4 +24,5 @@ updated: "2026-12-09"
 
 
 ## Mentioned by
+- [[QV-30 Whether the world format is frozen while arch restructures the engine|Whether the world format is frozen while arch restructures the engine (QV-30)]]
 - [[WV-8 The lean generator rebuild, built|The lean generator rebuild, built (WV-8)]]

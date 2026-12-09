@@ -83,6 +83,7 @@
 - [[QA-33 Whether simple crafts should start lower now every world learns by…|Whether simple crafts should start lower now every world learns by… (QA-33)]] (open)
 - [[QA-32 Whether to rebuild the people of the peoples world w4 and the…|Whether to rebuild the people of the peoples world w4 and the… (QA-32)]] (open)
 - [[Q-30 livestock.md's fence upkeep (D2-130) and D4-114|livestock.md's fence upkeep (D2-130) and D4-114 (Q-30)]] (open)
+- [[QV-30 Whether the world format is frozen while arch restructures the engine|Whether the world format is frozen while arch restructures the engine (QV-30)]] (open)
 - [[Q-29 scheduler.md and the weather scheduler (D4-109)|scheduler.md and the weather scheduler (D4-109) (Q-29)]] (open)
 - [[QV-29 Where Zach's decisions on the world format disagree with each other|Where Zach's decisions on the world format disagree with each other (QV-29)]] (open)
 - [[Q-28 The economy check counts crops that winter will clear|The economy check counts crops that winter will clear (Q-28)]] (open)

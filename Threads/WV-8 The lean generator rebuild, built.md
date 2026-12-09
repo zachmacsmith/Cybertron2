@@ -65,6 +65,7 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - under it: [[QV-27 Whether the world format groups each person|Whether the world format groups each person (QV-27)]] (open)
 - under it: [[QV-28 The 53 world files under cybertron2specs|The 53 world files under cybertron2/specs/ (QV-28)]] (open)
 - under it: [[QV-29 Where Zach's decisions on the world format disagree with each other|Where Zach's decisions on the world format disagree with each other (QV-29)]] (open)
+- under it: [[QV-30 Whether the world format is frozen while arch restructures the engine|Whether the world format is frozen while arch restructures the engine (QV-30)]] (open)
 - under it: [[WV-9 A sweep of about 100 generated worlds, looked over for gaps|A sweep of about 100 generated worlds, looked over for gaps (WV-9)]] (queued)
 - under it: [[WV-10 Design (no build)|Design (no build) (WV-10)]] (queued)
 - under it: [[WV-11 The ensemble tool|The ensemble tool (WV-11)]] (queued)
@@ -96,6 +97,7 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - [[QV-27 Whether the world format groups each person|Whether the world format groups each person (QV-27)]]
 - [[QV-28 The 53 world files under cybertron2specs|The 53 world files under cybertron2/specs/ (QV-28)]]
 - [[QV-29 Where Zach's decisions on the world format disagree with each other|Where Zach's decisions on the world format disagree with each other (QV-29)]]
+- [[QV-30 Whether the world format is frozen while arch restructures the engine|Whether the world format is frozen while arch restructures the engine (QV-30)]]
 - [[WV-7 The generator redesign's design package|The generator redesign's design package (WV-7)]]
 - [[WV-9 A sweep of about 100 generated worlds, looked over for gaps|A sweep of about 100 generated worlds, looked over for gaps (WV-9)]]
 - [[WV-10 Design (no build)|Design (no build) (WV-10)]]
@@ -111,5 +113,4 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - [[OV-15 Build richness with A4|Build richness with A4 (OV-15)]]
 - [[OV-16 Cut the people stage to one build|Cut the people stage to one build (OV-16)]]
 - [[OV-17 Design the one capacity model to grow with the engine|Design the one capacity model to grow with the engine (OV-17)]]
-- [[OV-18 Write the stage layers as JSON, as planned, not YAML|Write the stage layers as JSON, as planned, not YAML (OV-18)]]
-- … and 16 more
+- … and 17 more

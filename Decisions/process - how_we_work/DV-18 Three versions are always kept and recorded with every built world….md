@@ -24,6 +24,7 @@ conversation (9 Dec: "Zach, 9 Dec, asked 'Isn't that one of the core things that
 ## Mentioned by
 - [[QV-26 Whether three versions are a standing rule, each recorded with every…|Whether three versions are a standing rule, each recorded with every… (QV-26)]]
 - [[QV-29 Where Zach's decisions on the world format disagree with each other|Where Zach's decisions on the world format disagree with each other (QV-29)]]
+- [[QV-30 Whether the world format is frozen while arch restructures the engine|Whether the world format is frozen while arch restructures the engine (QV-30)]]
 - [[OV-28 Before the world format's design is changed again|Before the world format's design is changed again (OV-28)]]
 - [[Proposal a world as a built artefact what a world is, how it is…|Proposal: a world as a built artefact: what a world is, how it is…]]
 - [[Proposal the world format and its schema|Proposal: the world format and its schema]]

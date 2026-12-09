@@ -23,6 +23,7 @@ conversation (8 Dec: "Zach, 8 Dec, on [[QV-18 How an experiment arm varies what 
 
 ## Mentioned by
 - [[QV-18 How an experiment arm varies what people know of the world|How an experiment arm varies what people know of the world (QV-18)]]
+- [[QV-30 Whether the world format is frozen while arch restructures the engine|Whether the world format is frozen while arch restructures the engine (QV-30)]]
 - [[Proposal the world format and its schema|Proposal: the world format and its schema]]
 - [[Generating a landscape|Generating a landscape]]
 - [[07 The build plan (short)|07: The build plan (short)]]
