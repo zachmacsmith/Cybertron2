@@ -27,6 +27,8 @@ ACTS = ("build", "build_cost", "build_reads", "erase", "works_words", "write", "
 
 SIGNS = ("BUILDING", "building_context", "building_signs")   # signs.py: what a building shows, its rows and context
 
+WORDS = ("building_line", "ground_words")   # words.py: a building and a parcel's ground in the prompt's words
+
 NIGHT = ("breaks", "camps_fall", "wear")   # night.py: a building's night, breaks, wear in levels, a camp falling in
 
 SEED = ("made", "seed")   # seed.py: a building made from its record (seeding, a raise), the world file's buildings
@@ -43,6 +45,9 @@ def __getattr__(name):
     if name in SIGNS:
         from cybertron2.engine.features.building import signs
         return getattr(signs, name)
+    if name in WORDS:
+        from cybertron2.engine.features.building import words
+        return getattr(words, name)
     if name in NIGHT:
         from cybertron2.engine.features.building import night
         return getattr(night, name)
