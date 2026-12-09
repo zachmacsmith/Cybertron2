@@ -49,7 +49,7 @@ from cybertron2.engine.features.farming import api as FM
 from cybertron2.engine.owners import parcels as PA
 from cybertron2.engine.owners import people as PE
 from cybertron2.engine.owners import sets as SE
-from cybertron2.engine.data import CROP_OF, FITTING_ALIAS, ITEMS, PHYSICS, RESOURCES, SEASONS, TOOLS, WEAPONS
+from cybertron2.engine.data import FITTING_ALIAS, ITEMS, PHYSICS, RESOURCES, SEASONS, TOOLS, WEAPONS
 from cybertron2.engine import labour as LA
 from cybertron2.engine import packages as PKG
 from cybertron2.engine import packs as PK
@@ -850,10 +850,8 @@ def seed_places(w, spec) -> None:
                 g_ = float(cp["grass_per_plot"]) * int(p.get("size", 1)) * share
                 res["grass"] = {"S": g_, "K": g_, "r": float(cp["grass_r"])}
             par = {"node": nid, "name": p.get("name", pid), "cover": p["cover"], "size": int(p.get("size", 1)),
-                   "adj": list(p.get("adj") or []), "text": p.get("text", ""), "res": res, "crop": None,
-                   "fertility": float(p.get("fertility", (p.get("land") or {}).get("base_fertility", 1.0))), "broken": float(st.get("broken", 0.0)),
-                   "last_crop": st.get("last_crop"), "last_kind": st.get("last_kind"), "ground": p.get("ground"),
-                   "works": None, "side": p.get("side", "centre"), "height": int(p.get("height", 1))}   # D2-114
+                   "adj": list(p.get("adj") or []), "text": p.get("text", ""), "res": res, **FM.seed_soil(p, st),
+                   "ground": p.get("ground"), "works": None, "side": p.get("side", "centre"), "height": int(p.get("height", 1))}   # D2-114
             if p.get("land"):                                                    # the land's fixed properties (D4-112)
                 par["land"] = dict(p["land"])
             if p.get("ecosystem") and "wild" in PK.of(w):                     # what grows there, for the wild layer
@@ -864,14 +862,8 @@ def seed_places(w, spec) -> None:
                 par["fence"] = {"kind": fz.get("kind", "wood"), "units": need, "level": int(fz.get("level", 2)), "built": True,
                                 "gate": fz.get("gate", "shut"), "mend": float(fz.get("mended", 0.25)) * need,   # kept this season
                                 "pending": {}, "since": -1}
-            if st.get("works") and farming:                                      # seeded field works (D2-66): {done: plots}
-                gw = st["works"]
-                tech_y = 40.0 if p.get("ground") == "wet" else 60.0
-                par["works"] = {"ground": p.get("ground"), "done": float(gw.get("done", par["size"])), "kept": 0.0, "pending": {},
-                                "units": float(gw.get("done", par["size"])) * tech_y}
-            if st.get("crop") and farming:
-                fam = CROP_OF.get(str(st["crop"].get("kind", "grain")).lower(), "grain")
-                par["crop"] = FM.normalise_crop(par, st["crop"], 0, FM.grow_days(w.year_days(), fam))
+            if farming:                                                          # seeded field works and crop (D2-66)
+                FM.seed_field(w, par, st)
             PA.parcel(s, pid, par)
     for a, b in [(a, b) for a, p in s["parcels"].items() for b in p["adj"]]:
         if a not in s["parcels"][b]["adj"]:

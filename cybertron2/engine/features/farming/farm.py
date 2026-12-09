@@ -355,6 +355,25 @@ def crop_words(names, par) -> str:
     return ", ".join(bits)
 
 
+def seed_soil(p, st) -> dict:
+    """A parcel's soil and crop fields from its world-file entry, in the parcel's key order (D2-114); no crop yet. Goes when the
+    fields move to farming's own record (item 3's state move): seed_field then writes them all."""
+    return {"crop": None, "fertility": float(p.get("fertility", (p.get("land") or {}).get("base_fertility", 1.0))),
+            "broken": float(st.get("broken", 0.0)), "last_crop": st.get("last_crop"), "last_kind": st.get("last_kind")}
+
+
+def seed_field(w, par, st) -> None:
+    """A parcel's seeded field works (D2-66: `works: {done: plots}`) and standing crop, with farming switched on."""
+    if st.get("works"):
+        gw = st["works"]
+        tech_y = 40.0 if par.get("ground") == "wet" else 60.0
+        par["works"] = {"ground": par.get("ground"), "done": float(gw.get("done", par["size"])), "kept": 0.0, "pending": {},
+                        "units": float(gw.get("done", par["size"])) * tech_y}
+    if st.get("crop"):
+        fam = CROP_OF.get(str(st["crop"].get("kind", "grain")).lower(), "grain")
+        par["crop"] = normalise_crop(par, st["crop"], 0, grow_days(w.year_days(), fam))
+
+
 def seed_crops(w, pid, rows) -> None:
     """A world file's crops by holding (`state: {crops: [{holder, kind, left, ripe_day, plots?}]}`), after the claims are in."""
     par = w.s["parcels"][pid]
