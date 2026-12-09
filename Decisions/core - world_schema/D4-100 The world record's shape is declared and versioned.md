@@ -21,6 +21,7 @@ none (the world's shape was unversioned; only the journal's tables had a schema)
 
 ## Mentioned by
 - [[Q-48 The engine as feature packages|The engine as feature packages (Q-48)]]
+- [[QV-30 Whether the world format is frozen while arch restructures the engine|Whether the world format is frozen while arch restructures the engine (QV-30)]]
 - [[OV-19 Propose to 37.4 and arch|Propose to 37.4 and arch (OV-19)]]
 - [[OV-28 Before the world format's design is changed again|Before the world format's design is changed again (OV-28)]]
 - [[The engine as a small core and feature packages design specification|The engine as a small core and feature packages: design specification]]
