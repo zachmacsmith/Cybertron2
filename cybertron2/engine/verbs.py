@@ -5,6 +5,7 @@ for making, one for building.
 Each handler: (here, mind, a) -> result line. Refusals name what is short and cost nothing.
 """
 from __future__ import annotations
+from cybertron2.engine.owners import goods as GO
 from cybertron2.engine.owners import dead as DE
 from cybertron2.engine.owners import herds as HO
 from cybertron2.engine.owners import sets as SE
@@ -650,16 +651,12 @@ def _drew_words(here, start) -> str:
 
 
 def _top_up(here, item, q) -> None:
-    """Before giving from one's hands: take what is short from the stores here one may take from, as a craft does (D4-96)."""
-    short = q - here.carried().get(item, 0.0)
-    for cid in [c for c in here.takeable() if c != here.hands]:
-        if short <= 1e-9:
-            break
-        take = min(short, here.free(cid, item))                                   # less what the book holds back
-        if take > 1e-9:
-            here.apply("transfer", src=cid, dst=here.hands, item=item, qty=round(take, 6))
-            AC.drawn(here, cid, item, take)
-            short -= take
+    """Before giving from one's hands: take what is short from the stores here one may take from, as a craft does (D4-96), less what
+    the book holds back."""
+    took = here.do(GO.fetch, [c for c in here.takeable() if c != here.hands], here.hands, item, q - here.carried().get(item, 0.0),
+                   free=here.free)
+    for cid, _, take in took:
+        AC.drawn(here, cid, item, take)
 
 
 def _skill_mult(here, mind, tech) -> float:

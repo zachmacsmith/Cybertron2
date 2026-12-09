@@ -137,3 +137,18 @@ def use_up(w, at, stores, items, need, worth=None, free=None, why="") -> tuple:
                 if gone > 1e-9:
                     took.append((cid, item, float(gone)))
     return round(got, 6), took
+
+
+def fetch(w, at, stores, dst, item, qty, free=None) -> list:
+    """Up to `qty` of a good brought into a container (one's hands) from stores in order, moved whole (LR-1). `free(cid, item)` is
+    what of it one may take (all a store holds if not given). Returns [(store, good, qty)] for each store drawn from."""
+    took, left = [], qty
+    for cid in stores:
+        if left <= 1e-9:
+            break
+        take = min(left, free(cid, item) if free else w.goods(cid).get(item, 0.0))
+        if take > 1e-9:
+            w.apply("transfer", at, src=cid, dst=dst, item=item, qty=round(take, 6))
+            took.append((cid, item, take))
+            left -= take
+    return took
