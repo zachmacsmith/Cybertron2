@@ -11,10 +11,20 @@ from __future__ import annotations
 from cybertron2.engine import gear as GE
 from cybertron2.engine import tags as TG
 from cybertron2.engine.amounts import show
+from cybertron2.engine.data import ITEMS
 from cybertron2.engine.errors import Refused
 
 
 # ---------------------------------------------------------------------------------------------------------------------- load
+def listed(rows, whose) -> dict:
+    """A world file's goods for a container, each a known item: a package's goods with the package off are refused by name."""
+    out = {k: float(v) for k, v in (rows or {}).items()}
+    unknown = sorted(k for k in out if k not in ITEMS)
+    if unknown:
+        raise ValueError(f"{whose}: no item {', '.join(map(repr, unknown))} (its package is not installed: packages.INSTALLED)")
+    return out
+
+
 def hands(s, name, goods) -> str:
     """A person's hands, with what they hold from the start."""
     cid = f"hands:{name}"

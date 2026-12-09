@@ -27,6 +27,8 @@ ACTS = ("build", "build_cost", "build_reads", "erase", "works_words", "write", "
 
 SIGNS = ("BUILDING", "building_context", "building_signs")   # signs.py: what a building shows, its rows and context
 
+SEED = ("made", "seed")   # seed.py: a building made from its record (seeding, a raise), the world file's buildings
+
 
 def __getattr__(name):
     """Building's behaviour, loaded on first use (a plain import, so the import graph sees it)."""
@@ -39,4 +41,7 @@ def __getattr__(name):
     if name in SIGNS:
         from cybertron2.engine.features.building import signs
         return getattr(signs, name)
+    if name in SEED:
+        from cybertron2.engine.features.building import seed
+        return getattr(seed, name)
     raise AttributeError(f"building has no public {name!r} (engine/features/building/api.py)")

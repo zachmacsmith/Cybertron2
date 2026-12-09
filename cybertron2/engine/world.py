@@ -49,7 +49,7 @@ from cybertron2.engine.features.farming import api as FM
 from cybertron2.engine.owners import parcels as PA
 from cybertron2.engine.owners import people as PE
 from cybertron2.engine.owners import sets as SE
-from cybertron2.engine.data import FITTING_ALIAS, ITEMS, PHYSICS, RESOURCES, SEASONS, TOOLS, WEAPONS
+from cybertron2.engine.data import ITEMS, PHYSICS, RESOURCES, SEASONS, TOOLS, WEAPONS
 from cybertron2.engine import labour as LA
 from cybertron2.engine import packages as PKG
 from cybertron2.engine import packs as PK
@@ -62,14 +62,6 @@ ALL_RIGHTS = ("access", "withdrawal", "management", "exclusion", "alienation")
 MEMBER_RIGHTS = ("access", "withdrawal")                        # holding.md: members work it; the head manages it
 
 
-
-def _goods(rows, whose) -> dict:
-    """A world file's goods for a container, each a known item: a package's goods with the package off are refused by name."""
-    out = {k: float(v) for k, v in (rows or {}).items()}
-    unknown = sorted(k for k in out if k not in ITEMS)
-    if unknown:
-        raise ValueError(f"{whose}: no item {', '.join(map(repr, unknown))} (its package is not installed: packages.INSTALLED)")
-    return out
 
 def plural(surname) -> str:
     """A household's name from its surname: the Fenns, the Marshes (L-178, W-111: "the Marshs")."""
@@ -159,7 +151,7 @@ class World:
         s = self.s
         lo, hi = self.p["frailty"]
         blo, bhi = self.p["combat"]["base"]
-        cid = GO.hands(s, name, _goods(a.get("holdings"), name))
+        cid = GO.hands(s, name, GO.listed(a.get("holdings"), name))
         born = a.get("born")
         stage = a.get("stage", "adult")
         if born is not None:
@@ -169,43 +161,6 @@ class World:
                   attack=round(random.Random(f"{self.seed}|attack|{name}").uniform(blo, bhi), 4),
                   defence=round(random.Random(f"{self.seed}|defence|{name}").uniform(blo, bhi), 4),
                   messages=self._message_limit(name))
-
-    def _new_building(self, bid, b):
-        s = self.s
-        goods = _goods(b.get("stock"), f"building {bid}")
-        cid = GO.stock(s, bid, goods)
-        fittings = {FITTING_ALIAS.get(k, k): v for k, v in (b.get("fittings") or {}).items()}
-        rooms = BL.seed_rooms(b, fittings, goods)                              # floor enough for what is in it (02zh §1)
-        BL.building(s, bid, self.node_of(b["parcel"]), b["parcel"], b.get("name", bid), b.get("structure", "wattle"), rooms, fittings,
-                    int(b.get("condition", 2)), b.get("door", "open"), cid, b.get("unfinished"), b.get("tier", "plain"))
-        if b.get("monument"):
-            from cybertron2.engine.data import MONUMENTS
-            if b["monument"] not in MONUMENTS:                                  # a package's monument with the package off
-                raise ValueError(f"building {bid}: no monument {b['monument']!r} (its package is not installed: packages.INSTALLED)")
-            BL.monument(s, bid, b["monument"])
-        for f in PKG.hook("building.made"):                                     # a package's own fields (`building.made`): a weir's crew,
-            BL.given(s, bid, f(b))                                              # a weir's or a mill's gap, a weir's sections
-        BL.seeded(s, bid, description=b.get("description"), by=b.get("household") or "", lines=b.get("lines"),
-                  fitting_work=b.get("fitting_work"), lasts_until=b.get("lasts_until"))
-
-    def _fit_seed_free(self, specs) -> None:
-        """The default free floor of seeded buildings (D4-85) only while each parcel keeps ground for a small room: where it would
-        not, those buildings are seeded with none, last first."""
-        from cybertron2.engine.data import SPACE
-        s = self.s
-        keep = int(SPACE["seed_keep_ground"])
-        for pid, par in s["parcels"].items():
-            total = BL.ground_total(par)
-            if not total:
-                continue
-            mine = [bid for bid, x in specs.items() if x.get("parcel") == pid and "free" not in x and bid in s["buildings"]
-                    and not x.get("rooms") and x.get("structure") != "camp" and not x.get("monument")]
-            for bid in reversed(mine):
-                if BL.ground_used(pid, par, s["buildings"]) <= total - keep:
-                    break
-                x = specs[bid]
-                b = s["buildings"][bid]
-                BL.refloored(s, bid, BL.seed_rooms({**x, "free": 0}, b["fittings"], self.goods(b["stock"])))
 
     def _eldest(self, members):
         order = {"elder": 0, "adult": 1, "youth": 2, "child": 3, "infant": 4}
@@ -721,7 +676,7 @@ def p_raise(w, node, parcel, rec):
     """A new building on a lot (D2-9): unfinished until its work is done."""
     w.s["seq"] += 1
     bid = f"b{w.s['seq']}"
-    w._new_building(bid, {"parcel": parcel, **rec})
+    BL.made(w, bid, {"parcel": parcel, **rec})
     return bid
 
 
@@ -883,14 +838,8 @@ def seed_roads(w, spec) -> None:
 
 
 def seed_buildings(w, spec) -> None:
-    """Buildings, the free floor that fits, and shelter in levels."""
-    s = w.s
-    for bid, b in (spec.get("buildings") or {}).items():
-        w._new_building(bid, b)
-    w._fit_seed_free(spec.get("buildings") or {})
-    if BL.levels_on(w):                                                  # shelter in levels (brief 4 §3): from the coarse condition
-        for bid, b in s["buildings"].items():
-            BL.levelled(s, bid, (spec.get("buildings") or {}).get(bid, {}).get("level", BL.LEVEL_OF_COND.get(int(b["condition"]), 5)))
+    """Buildings, the free floor that fits, and shelter in levels (building's seed step)."""
+    BL.seed(w, spec)
 
 
 def seed_herds(w, spec) -> None:
@@ -979,7 +928,7 @@ def seed_things(w, spec) -> None:
             node = s["parcels"][t["parcel"]]["node"]
             cid = GO.p_new_thing(w, node, t["parcel"], t.get("kind", "pile"), by=t.get("by"), hidden=t.get("hidden"),
                               untaught=bool(t.get("untaught")))
-        GO.lying(w, cid, t, _goods(t.get("goods"), cid))                  # a body lying there (seeded remains), its goods, its age
+        GO.lying(w, cid, t, GO.listed(t.get("goods"), cid))                  # a body lying there (seeded remains), its goods, its age
         for who in t.get("known_by") or []:
             w.s.setdefault("_seed_things", []).append((who, cid))
 
