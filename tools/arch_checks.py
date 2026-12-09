@@ -354,13 +354,19 @@ def play(args) -> int:
         tour = act_tour.tour(out)
     except Exception as e:  # noqa: BLE001 -- a tour that cannot run says so in the comparison
         tour = {"error": f"{type(e).__name__}: {e}"}
+    try:                                                     # the event tour (WA-12): a death, a birth, plots changing hands and
+        import event_tour                                    # a building raised, which the worlds' six days hold none or few of
+        events = event_tour.tour(out)
+    except Exception as e:  # noqa: BLE001 -- a tour that cannot run says so in the comparison
+        events = {"error": f"{type(e).__name__}: {e}"}
     try:                                                     # the checkpoint property (WA-8, wave 0.2)
         import checkpoint_property
         prop = checkpoint_property.check(out)
     except Exception as e:  # noqa: BLE001 -- a check that cannot run says so
         prop = {"error": f"{type(e).__name__}: {e}"}
     (out / "summary.json").write_text(canonical({"steps": steps, "final": final, "counts": counts, "prompts": prompts,
-                                                 "schemas": schemas, "tour": tour, "property": prop}))
+                                                 "schemas": schemas, "tour": tour, "events": events,
+                                                 "property": prop}))
     return 0
 
 
@@ -469,6 +475,21 @@ def behaviour(args) -> int:
             for k, x, y in tc["shown"]:
                 lines.append(f"- `{k[:140]}`: {str(x['r'])[:100]!r} -> {str(y['r'])[:100]!r}"
                              + ("" if x["r"] != y["r"] else f" (cost {x['c']} -> {y['c']}; state {x['h']} -> {y['h']})"))
+        eb, eh = b.get("events") or {}, h.get("events") or {}
+        if "error" in eb or "error" in eh or not eh:
+            lines += ["", "Event tour: does not run" + "".join(f"; {side}: {t.get('error', 'missing')}" for side, t in
+                                                              (("base", eb), ("here", eh)) if "error" in t or not t)]
+        else:
+            import event_tour
+            ec = event_tour.compare(eb, eh)
+            lines += ["", f"Event tour ({'; '.join(k + ': ' + str(v.get('who')) for k, v in eh['results'].items())}): "
+                          + (f"{len(ec['changed'])} of {len(eh['results'])} changed" if ec["changed"] else "unchanged")
+                          + (f"; not toured: {', '.join(eh['missing'])}" if eh.get("missing") else "")]
+            for k, x, y in ec["shown"]:
+                lines.append(f"- `{k}`: " + ("; ".join(f"`{q}`" for q in paths(x.get("delta") or x, y.get("delta") or y, limit=6))
+                                             or f"{x.get('error') or x.get('out')} -> {y.get('error') or y.get('out')}"))
+            if ec["changed"] and n not in changed:
+                changed.append(n)
         pr = h.get("property") or {}
         if "error" in pr or not pr:
             lines += ["", f"Checkpoint property: does not run ({pr.get('error', 'missing')})"]
