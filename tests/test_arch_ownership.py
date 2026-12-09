@@ -47,7 +47,7 @@ READS = {  # per record kind: places that reach it from outside its owner
     "mind": 4,
     "nodes": 78,
     "offers": 9,
-    "parcels": 378,
+    "parcels": 379,
     "people": 218,
     "roads": 49,
     "unknown": 0,
@@ -134,6 +134,10 @@ READS = {  # per record kind: places that reach it from outside its owner
 # in it); life's importers: core 11 -> 10, outside the engine 2 -> 3 (the same module, now peoplegen/generate.py).
 # herding's names 46 -> 48 (9 Dec): its act rows (DRIVE_VERB, drive_shapes), which verbs' tables take by name.
 # lanes merged (9 Dec): herding's carve and the tools lane together: the largest cycle 42 -> 39, the wild 141 -> 140 and 35 -> 34.
+# parcels reads 378 -> 379 (9 Dec, DA-24 item 2, QA-79): farming's grazed stubble reads the head that grazed each field from the
+# parcel (its 'grazed' quantity), where herding wrote farming's soil itself; the quantity at the parcel is the uncoupling.
+# herding's names 42 -> 39, reads 21 -> 20; farming's features 4 -> 3, names 51 -> 46, past its interface 24 -> 23 (9 Dec): the
+# fences at the parcels' owner, herding's husbandry no longer imports farming; one query for where a herd is, leading, YIELDS.
 OTHER = {"largest import cycle": 39, "imports inside functions": 391, "wild imports out of its folder": 140, "modules wild imports": 34, "wild slot kinds": 19,
          "core reads of the packages": 48,
          "woods imports out of its folder": 6, "modules woods imports": 6, "woods slot kinds": 5}
@@ -143,8 +147,8 @@ OTHER = {"largest import cycle": 39, "imports inside functions": 391, "wild impo
 # and modules outside the engine importing it; the names they use; the outside modules importing any module of it but its public
 # interface (every importer, until it has one); reads of its records from outside the folder. Each only falls.
 FEATURES = {
-    "herding": {"core": 11, "features": 2, "outside": 0, "names": 42, "past interface": 0, "reads": 21},
-    "farming": {"core": 14, "features": 4, "outside": 6, "names": 51, "past interface": 24, "reads": 0},   # herding's husbandry and signs (item 2)
+    "herding": {"core": 11, "features": 2, "outside": 0, "names": 39, "past interface": 0, "reads": 20},
+    "farming": {"core": 14, "features": 3, "outside": 6, "names": 46, "past interface": 23, "reads": 0},   # herding's husbandry and signs (item 2)
     "building": {"core": 10, "features": 3, "outside": 3, "names": 68, "past interface": 16, "reads": 347},
     "wild": {"core": 1, "features": 0, "outside": 3, "names": 21, "past interface": 4, "reads": 0},
     "woods": {"core": 0, "features": 0, "outside": 2, "names": 4, "past interface": 2, "reads": 0},
