@@ -119,3 +119,22 @@ def test_a_water_body_record_is_checked_when_seeded():
                        (dict(good, fish={"S": "ten", "K": 20.0}), "'S'")):
         with pytest.raises(ValueError, match=field):
             WAI.check("mere", bad)
+
+
+def test_a_body_grows_at_its_parcels_rates_weighted_by_size(lake):
+    """Waters' rule E.4 (QA-95): a body's parcels under one renewal rule grow at their rates weighted by K, not the largest parcel's
+    alone; a parcel under another rule (the mere's edge, fast, beside its threshold water) lends no rate, its r meaning another thing."""
+    spec = copy.deepcopy(lake)
+    w0 = _world(spec)
+    bid, b, pids = _mere(w0)
+    own = {p: spec["nodes"][w0.s["parcels"][p]["node"]]["parcels"][p]["state"]["fish"] for p in pids}
+    top = max(pids, key=lambda p: float(own[p]["K"]))
+    assert b["fish"]["r"] == own[top]["r"]                                             # other rules: the largest's rate
+    for p in pids:
+        own[p]["renewal"] = own[top].get("renewal")
+    own[pids[0]]["r"], own[pids[1]]["r"] = 0.1, 0.5
+    w = _world(spec)
+    _, b2, _ = _mere(w)
+    ks = {p: float(own[p]["K"]) for p in pids}
+    want = sum(float(own[p]["r"]) * ks[p] for p in pids) / sum(ks.values())
+    assert b2["fish"]["r"] == pytest.approx(want, abs=1e-6)
