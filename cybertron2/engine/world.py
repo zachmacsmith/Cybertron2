@@ -408,6 +408,12 @@ class World:
         thing = tuple(thing)
         return [c for c in self.s["claims"].values() if tuple(c["thing"]) == thing and (c.get("until") is None or c["until"] >= self.d)]
 
+    def claims_changed(self, parcel, carry=False) -> None:
+        """The claims on a parcel changed (one made or ended, plots moved, seeded, inherited): its features answer
+        (`parcel.claims`: farming's holdings follow the claims, D2-163). Called inside the primitive that changed them."""
+        for f in PKG.hook("parcel.claims"):
+            f(self, parcel, carry)
+
     def _claim(self, thing, claimant, rights, grounds, since=None, until=None, by=None, plots=None, **extra):
         """A claim; on a field, pasture or meadow it may name a number of plots (D2-163; none: all of them), and `of`/`over` say
         whose plots it overlaps (a dispute), `joint` who hold it together."""
@@ -568,7 +574,7 @@ def p_found(w, person, name):
 def p_claim(w, thing, claimant, rights, grounds, until=None, by=None, plots=None, of=None, over=None, joint=None):
     cid = w._claim(tuple(thing), claimant, rights, grounds, until=until, by=by, plots=plots, of=of, over=over, joint=joint)
     if tuple(thing)[0] == "parcel":
-        HL.sync(w, thing[1])                                                   # the field's holdings follow (D2-163)
+        w.claims_changed(thing[1])                                             # the field's holdings follow (D2-163)
     return cid
 
 
@@ -576,14 +582,14 @@ def p_end_claim(w, claim):
     w.s["claims"][claim]["until"] = w.d - 1
     thing = w.s["claims"][claim]["thing"]
     if thing[0] == "parcel":
-        HL.sync(w, thing[1])
+        w.claims_changed(thing[1])
     return claim
 
 
 def p_plots(w, parcel, frm, to, n, why="sold"):
     """n plots of a parcel move from one party to another (D2-163; an agreement's leg): the giver's claims there give them up, the
     newest first (a claim of all the plots becomes one of the rest), and the getter has a claim of n plots; the soil goes with them
-    (farm.sync), a crop standing stays its sower's until reaped."""
+    (`parcel.claims`), a crop standing stays its sower's until reaped."""
     size = int(w.s["parcels"][parcel]["size"])
     left = int(n)
     rights = sorted({r for c in w.claims_on(("parcel", parcel)) for r in c["rights"] if c["claimant"] == frm}, key=ALL_RIGHTS.index) or "all"
@@ -599,7 +605,7 @@ def p_plots(w, parcel, frm, to, n, why="sold"):
             c["plots"] = have - k
         left -= k
     cid = w._claim(("parcel", parcel), to, rights, "bought" if why == "sold" else why, by=frm, plots=int(n) - left)
-    HL.sync(w, parcel)
+    w.claims_changed(parcel)
     return cid
 
 
@@ -946,7 +952,7 @@ def seed_fields(w, spec) -> None:
     for nd in spec["nodes"].values():                                      # a field's holdings, and its crops by holding (D2-163)
         for pid, p in (nd.get("parcels") or {}).items():
             if s["parcels"][pid]["cover"] == "field":
-                HL.sync(w, pid, carry=True)                            # a seeded crop goes with the plots to a whole holder
+                w.claims_changed(pid, carry=True)                      # a seeded crop goes with the plots to a whole holder
                 if (p.get("state") or {}).get("crops"):
                     FM.seed_crops(w, pid, p["state"]["crops"])
 
