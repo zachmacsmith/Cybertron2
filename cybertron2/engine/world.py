@@ -605,7 +605,7 @@ def p_plots(w, parcel, frm, to, n, why="sold"):
 
 def p_die(w, person, cause, to=None):
     """Death (09 §2d, D2-87, D2-96): the body lies where one died, at a parcel of the node or on the road, with what one carried (or
-    a killer takes what one carried)."""
+    a killer takes what one carried); then the features answer it (`person.died`: life's household rules and the partner)."""
     from cybertron2.engine import things as TH
     a = w.s["people"][person]
     place = w.place_of(("person", person))
@@ -626,11 +626,8 @@ def p_die(w, person, cause, to=None):
                                   "stretch": _stretch_of(w, a) if place not in w.s["nodes"] else None}
     for i in list(hands):
         hands[i] = 0.0
-    from cybertron2.engine.features.life import life as LF
-    LF.on_death(w, person)                                                    # the household's rules: head and heirs (D2-143)
-    if a.get("partner") in w.s["people"]:                                       # free to partner again; the line stays till known
-        w.s["people"][a["partner"]]["partner"] = None
-        w.s["people"][a["partner"]]["widowed_of"] = person
+    for f in PKG.hook("person.died"):                                          # its features' answers: life's household rules,
+        f(w, person)                                                           # head and heirs (D2-143), and the partner widowed
     return place
 
 

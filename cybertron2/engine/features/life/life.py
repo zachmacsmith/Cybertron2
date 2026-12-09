@@ -542,6 +542,13 @@ def _childhood(w, today, rec):
 
 
 # ---------------------------------------------------------------------- death: succession and inheritance (D2-143)
+def died(w, person) -> None:
+    """Life's answer to a death (the `person.died` point): the household's rules, head and heirs (D2-143); the partner free to
+    partner again, the line staying till known."""
+    on_death(w, person)
+    PE.widowed(w, person)
+
+
 def on_death(w, person) -> None:
     """The head's succession by the household's rules: the named heir; else the eldest adult for now, while the adult members have 2
     days to name a head; the dead's own claims pass by the inheritance rule (eldest, partible, household)."""

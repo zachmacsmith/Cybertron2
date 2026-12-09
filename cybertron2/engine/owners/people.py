@@ -86,6 +86,15 @@ def p_partner(w, person, other, on=True):
     return on
 
 
+def widowed(w, person) -> None:
+    """One who died: their partner free to partner again, the line kept till it is known (called within the die primitive,
+    from life's answer to a death: `person.died`)."""
+    a = w.s["people"][person]
+    if a.get("partner") in w.s["people"]:
+        w.s["people"][a["partner"]]["partner"] = None
+        w.s["people"][a["partner"]]["widowed_of"] = person
+
+
 
 # ---------------------------------------------------------------------------------------------------------------------- the way
 def chose(w, at, name, choices) -> None:

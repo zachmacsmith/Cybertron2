@@ -9,7 +9,8 @@ A manifest fills three kinds of slot (QA-67):
 
 - **hooks** (`HOOKS`): {point: ref or refs}, each point's arguments declared once; the core reads `hook("work.lead")`.
   `work` (a technique's work, the tend act), `day` (the day's steps), `signs` (what is sensed), `building` (its own fields as it
-  is made, its line, a rate at its fittings), `place` (spate, rats, what is stocked).
+  is made, its line, a rate at its fittings), `place` (spate, rats, what is stocked), `person` (a feature's answer to a death,
+  called inside the primitive where the feature's code ran: the core events design, LA-13).
 - **keyed records** (`RECORDS`): (key, {part: ref}), each part's arguments declared; the core reads `records(name)` or
   `keyed(name, key)`. `renewal` (a nightly rule: rule, context, after), `monuments` (a monument kind: site, upgrade, repair, sound,
   broke_signs).
@@ -38,7 +39,7 @@ import importlib.util
 import pathlib
 from dataclasses import dataclass, field
 
-INSTALLED = ("cybertron2.engine.features.woods", "cybertron2.engine.features.wild")
+INSTALLED = ("cybertron2.engine.features.life", "cybertron2.engine.features.woods", "cybertron2.engine.features.wild")
 
 
 @dataclass(frozen=True)
@@ -63,6 +64,8 @@ class Package:
     goods_kinds: tuple = ()
     seed: tuple = ()
     bot_policies: tuple = ()
+    person: dict = field(default_factory=dict)
+    required: bool = False             # a feature every world needs: the unplug test does not switch it off (DA-23)
 
 
 # The keyed records (QA-67): a slot whose entries are (key, {part: ref}), each part declared once here with the positional
@@ -106,6 +109,7 @@ HOOKS = {
     "building": {"made": 1,             # (building as given) -> {field: value}: a package's own fields on a building made or raised
                  "line": 2,             # (here, building) -> words: added to a building's line as anyone sees it
                  "fitting_rate": 3},    # (here, building, fittings) -> factor: a rate on work at a building's fittings
+    "person": {"died": 2},      # (w, person): a feature's answer to a death, inside the die primitive after the remains are laid
     "place": {"stocks": 4,      # (cover, size, state, year) -> {key: stock}: stocks seeded on a parcel at a world's making, taking
                                 # from the parcel's state what they read (the woods' trees, young growth and dead wood)
               "spate": 2,       # (w, parcel id) -> bool: water in spate or flood on a parcel tonight
