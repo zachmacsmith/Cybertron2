@@ -25,7 +25,6 @@ from cybertron2.engine import layout as LY
 from cybertron2.engine import perceive as PC
 from cybertron2.engine import settle as ST
 from cybertron2.engine import signs as SG
-from cybertron2.engine.data import HERDS
 from cybertron2.engine.data import NOTICING
 from cybertron2.engine.here import Here
 from cybertron2.engine.here import Mind
@@ -131,7 +130,7 @@ def _learn(w, name, road_id, pos, lm, crossed=True):
         rec["crossed"] += 1
 
 
-def _note(w, name, text, first=False):
+def note(w, name, text, first=False):
     """A line for "On the way" (D2-97). What happened (trouble, a stop, a meeting, a find) goes before what was merely seen, so the
     arrival lines keep it when there are many."""
     PE.noticed(w, w.place_of(("person", name)), name, text, first)
@@ -153,8 +152,8 @@ def night(w, today) -> dict:
             _landmark(w, today, rec, members, t, pos, lm)
         _notices(w, members, t, pos, ps)
         _finds(w, today, rec, members, t, pos)
-        _herd_finds(w, today, rec, members, t, pos)
-        _driven_splits(w, today, rec, members, t, pos)
+        HG.road_finds(w, today, rec, members, t, pos)
+        HG.road_splits(w, today, rec, members, t, pos)
     _meetings(w, today, rec, ps)
     for key, members in ps.items():                                         # what each party leaves behind it (D2-88)
         t = w.s["people"][members[0]]["transit"]
@@ -163,7 +162,7 @@ def night(w, today) -> dict:
     return rec
 
 
-def _delay(w, n, days):
+def delay(w, n, days):
     """A traveller held up on the way: it arrives later."""
     PE.delayed(w, w.s["people"][n]["transit"]["road"], n, days)
 
@@ -191,7 +190,7 @@ def _landmark(w, today, rec, members, t, pos, lm):
             days = max(1, int((t.get("choices") or {}).get("days") or 1))   # stopping only by choice, only where known (D2-109)
             for n in members:
                 PE.stopped(w, n, w.d + days - 1, days)
-                _note(w, n, f"you stopped {days} day{'s' if days > 1 else ''} at {d['words']}", first=True)
+                note(w, n, f"you stopped {days} day{'s' if days > 1 else ''} at {d['words']}", first=True)
         if t.get("stop_until") is not None and w.d <= t["stop_until"]:
             for n in members:
                 today["road"].setdefault("camp", {})[n] = True
@@ -204,10 +203,10 @@ def _landmark(w, today, rec, members, t, pos, lm):
                 if (t.get("choices") or {}).get("gather"):
                     q = round(min(2.0, float(g["gather"][0]) * mult), 2)
                     w.apply("create", road_id, dst=w.hands(n), item="wild food", qty=q, why="gathered on the way")
-                    _note(w, n, f"you gathered {q:g} wild food at {d['words']}", first=True)
+                    note(w, n, f"you gathered {q:g} wild food at {d['words']}", first=True)
                 else:
                     today["road"]["fed"][n] = float(g["fed"])
-                    _note(w, n, f"you ate well on the way, at {d['words']}")
+                    note(w, n, f"you ate well on the way, at {d['words']}")
                 rec["good"].append(n)
         for n in members:
             _learn(w, n, road_id, pos, lm, crossed=True)
@@ -217,7 +216,7 @@ def _landmark(w, today, rec, members, t, pos, lm):
         _learn(w, n, road_id, pos, lm, crossed=not ch)
     if not ch:
         for n in members:
-            _note(w, n, f"you passed {d['words']}")
+            note(w, n, f"you passed {d['words']}")
         return
     choice = str((t.get("choices") or {}).get("on trouble") or d.get("default") or "wait").lower()
     lead = members[0]
@@ -259,18 +258,18 @@ def apply_choice(w, rec, members, t, pos, lm, ch, choice, exp=1.0, by_call=False
         choice = "go round" if other else "turn back"
     if choice.startswith("wait"):
         for n in members:
-            _delay(w, n, 1)
-            _note(w, n, f"{words}: you waited a day", first=True)
+            delay(w, n, 1)
+            note(w, n, f"{words}: you waited a day", first=True)
         rec["trouble"].append({"members": members, "at": d["words"], "what": ch, "did": "waited"})
     elif choice.startswith("go round"):
         for n in members:
-            _delay(w, n, 1)
-            _note(w, n, f"{words}: you went round by another way, a day longer", first=True)
+            delay(w, n, 1)
+            note(w, n, f"{words}: you went round by another way, a day longer", first=True)
         rec["trouble"].append({"members": members, "at": d["words"], "what": ch, "did": "went round"})
     elif choice.startswith("turn back"):
         for n in members:
             turn_back(w, n)
-            _note(w, n, f"{words}: you turned back", first=True)
+            note(w, n, f"{words}: you turned back", first=True)
         rec["trouble"].append({"members": members, "at": d["words"], "what": ch, "did": "turned back"})
     else:                                                                      # push on: cross anyway
         push = d.get("push") or {}
@@ -284,11 +283,11 @@ def apply_choice(w, rec, members, t, pos, lm, ch, choice, exp=1.0, by_call=False
                         if ITEMS[item]["weight"] > 0 and item != "handcart" and q > 1e-9:
                             w.apply("destroy", road_id, src=w.hands(n), item=item, qty=round(q * share, 6), why="lost at the ford")
                     lost.append(n)
-                    _note(w, n, f"{words}: you crossed anyway, and the water took part of your load", first=True)
+                    note(w, n, f"{words}: you crossed anyway, and the water took part of your load", first=True)
             elif push.get("foot") == "soaked":
                 today_soaked = w.s["today"].setdefault("soaked", [])
                 today_soaked.append(n)
-                _note(w, n, f"{words}: you crossed anyway and were soaked to the skin", first=True)
+                note(w, n, f"{words}: you crossed anyway and were soaked to the skin", first=True)
             if push.get("death") and EV.weather(w, road_id) == "snow" and w.rng("road-death", w.d, n).random() < float(push["death"]) * exp:
                 w.apply("die", road_id, person=n, cause="the cold on the pass")
                 lost.append(n)
@@ -325,24 +324,24 @@ def _notices(w, members, t, pos, ps):
             o = own if o is None else o
             return float(o) * EV.visibility(w, road_id, sense=sense, cover=cover) * (eye if sense in NOTICING["eye_senses"] else 1.0)
         for text in SG.roll(SG.ROAD, SG.road_context(w, n, t, pos), rng, know=know):   # the road underfoot: one is in it
-            _note(w, n, text)
+            note(w, n, text)
         for c in things_on(w, road_id, pos).values():
             rows, x = SG.bundle(w, c)
             for text in SG.roll(rows, x, rng, know=know, rule=lambda row, c=c: rule(row, TH.own(w, c))):
-                _note(w, n, text)
+                note(w, n, text)
         for x in w.s.get("traces", []):                                 # traces of others who passed (D2-88): fading
             if x["road"] != road_id or x["pos"] != pos or n in x["by"] or (w.d - x["day"] < 1 and x["kind"] != "fight"):
                 continue                                                # a fight's: seen the same day too (signs pass)
             fade = 1 - (w.d - x["day"]) / float(ROADS["trace_days"][x["kind"]])
             snow = 3.0 if EV.snow_lying(w, road_id) and x["kind"] == "tracks" else 1.0
             for text in SG.roll(SG.TRACE, SG.trace_context(w, x), rng, mult=0.3 * fade * snow * sight * eye, know=know):
-                _note(w, n, text)
+                note(w, n, text)
         if stretch_of(w, t) >= int(w.s["roads"][road_id]["days"]):        # the last stretch coming in: a grand building ahead (D2-171)
             for bid, b in sorted(w.s["buildings"].items()):
                 if b["node"] == t["to"] and (b.get("tier") or "plain") == "grand" and not b.get("unfinished") and b["condition"] > 0:
                     x = SimpleNamespace(nm=b["name"], place=w.s["nodes"][t["to"]]["name"], what=LY.tier_words(b).split(", ", 1)[-1])
                     for text in SG.roll(SG.GRAND_AHEAD, x, rng, know=know, rule=rule):
-                        _note(w, n, text)
+                        note(w, n, text)
         for key, others in ps.items():                                  # other travellers seen far off on the same stretch
             if others == members or key[0] != road_id:
                 continue
@@ -350,7 +349,7 @@ def _notices(w, members, t, pos, ps):
             if position(w, o) != pos or (o["from"], o["to"]) == (t["from"], t["to"]):
                 continue
             for text in SG.roll(SG.TRAVELLER, SG.traveller_context(w, others, o, pos), rng, know=know, rule=rule):
-                _note(w, n, text)
+                note(w, n, text)
 
 
 def things_on(w, road_id, pos) -> dict:
@@ -377,62 +376,6 @@ def _finds(w, today, rec, members, t, pos):
             today["road"]["finds"].append({"id": f"find:{cid}:{finder}:{w.d}", "kind": "find", "road": road_id, "pos": pos, "thing": cid,
                                            "members": members, "finder": finder, "label": "; ".join(look) or TH.describe(w, c)})
             rec["finds"].append({"by": finder, "thing": cid})
-
-
-# ---------------------------------------------------------------------- herds on the road (D2-124, D2-125, D2-127, D2-128)
-def searching_for(w, name, hid) -> bool:
-    """Whether one set out searching for this herd (`travel {searching: ...}`, D2-125): its name, its owners', or any beasts."""
-    want = str((w.s["people"][name]["transit"].get("choices") or {}).get("searching") or "").strip().lower().removeprefix("the ")
-    if not want:
-        return False
-    h = w.s["herds"][hid]
-    names = {h["name"].lower(), str(h.get("base_name") or "").lower(), h.get("kind", "cattle"), "herd", "beasts", "cattle", "cows"}
-    owners = {str(w.s["institutions"].get(c["claimant"], {}).get("name") or c["claimant"]).lower() for c in w.claims_on(("herd", hid))}
-    return want in names or any(want in x or x in want for x in names | owners if x)
-
-
-def herd_chance(w, name, hid, pos) -> float:
-    """The noticing rule on a stretch (information/noticing.md): own x the terrain's sight x presence (1.0) x the eye, x5 searching."""
-    h = w.s["herds"][hid]
-    sight = EV.visibility(w, h["node"], sense="sight", cover=st_cover(w, h["node"], pos))
-    att = float(HERDS["road"]["search"]) if searching_for(w, name, hid) else 1.0
-    return min(1.0, float(HERDS["own"]) * sight * TH.eye(w, name) * att)
-
-
-def _herd_finds(w, today, rec, members, t, pos):
-    for hid, h in HG.on_stretch(w, t["road"], pos).items():
-        if h.get("with"):
-            continue
-        finder = next((n for n in members if w.rng("herd-find", w.d, n, hid).random() < herd_chance(w, n, hid, pos)), None)
-        if finder:
-            today["road"]["herds"].append({"id": f"herd:{hid}:{finder}:{w.d}", "kind": "herd", "road": t["road"], "pos": pos, "herd": hid,
-                                           "members": members, "finder": finder, "label": f"{HG.herd_words(h)} loose by the road"})
-            rec.setdefault("herds", []).append({"by": finder, "herd": hid})
-
-
-def _driven_splits(w, today, rec, members, t, pos):
-    """A group breaking off a herd the party accompanies (D2-128): a call only if it is a quarter of the herd or 3 head or more and a
-    drover notices it (D2-127)."""
-    for hid, h in list(w.s["herds"].items()):
-        if h.get("with") not in members or HG.head(h) <= 0:
-            continue
-        n = HG.head(h)
-        r = {"herds": []}
-        new = HG.split(w, hid, r, drove=len(members))
-        if not new:
-            continue
-        HG.strayed(w, t["road"], new, w.d, t["from"], t["road"])
-        k = HG.head(w.s["herds"][new])
-        rec.setdefault("splits", []).append({"herd": hid, "new": new, "head": k})
-        big = k >= float(HERDS["call"]["share"]) * n or k >= int(HERDS["call"]["head"])
-        saw = next((m for m in members if w.rng("split-see", w.d, m, new).random() < herd_chance(w, m, new, pos)), None)
-        if big and saw:
-            today["road"]["splits"].append({"id": f"split:{new}:{w.d}", "kind": "split", "road": t["road"], "pos": pos, "herd": hid,
-                                            "new": new, "members": members, "finder": saw,
-                                            "label": f"{k} head breaking away from {h['name']}"})
-        elif saw:
-            for m in members:
-                _note(w, m, f"{k} head strayed off from {h['name']} at {stretch_name(w, t['road'], pos)}", first=True)
 
 
 # ---------------------------------------------------------------------- meetings (D2-110)
@@ -498,7 +441,7 @@ def pass_by(w, m, passing):
         x = SG.passing_context(w, party, other, m, we_passed=i in passing, they_passed=(1 - i) in passing)
         for n in party:
             for text in SG.roll(SG.PASSING, x, w.rng("pass", w.d, n, m["id"]), least=True)[:2]:
-                _note(w, n, text, first=True)
+                note(w, n, text, first=True)
 
 
 # ---------------------------------------------------------------------- fuse kinds on the road (fuse.py)
@@ -515,118 +458,6 @@ def _src_finds(w, today):
 @FUS.source("crossing")
 def _src_crossings(w, today):
     return [dict(c, structure="road") for c in (today.get("road") or {}).get("crossings", [])]
-
-
-@FUS.source("herd")
-def _src_herds(w, today):
-    return [dict(f, structure="road") for f in (today.get("road") or {}).get("herds", [])]
-
-
-@FUS.source("split")
-def _src_splits(w, today):
-    return [dict(f, structure="road") for f in (today.get("road") or {}).get("splits", [])]
-
-
-def whose_herd(w, name, hid) -> str:
-    """What a finder makes of whose beasts these are: its own household's it knows; a neighbour's from its own village it knows by
-    sight; strangers' it cannot tell."""
-    h = w.s["herds"][hid]
-    holders = [c["claimant"] for c in w.claims_on(("herd", hid)) if c.get("grounds") != "found"]
-    if {name, w.household_of(name)} & set(holders):
-        return f" They are your own: {h.get('base_name') or h['name']}."
-    home = w.s["parcels"].get(h.get("home") or "", {}).get("node")
-    mine = {w.s["buildings"][b]["node"] for b in w.homes(name)}                # the village one lives in
-    if home and home in mine:
-        names = sorted({w.s["institutions"].get(c, {}).get("name", c) for c in holders})
-        return f" You know them: {h.get('base_name') or h['name']}" + (f", {' and '.join(names)}'s" if names else "") + "."
-    return " Whose they are you cannot tell."
-
-
-@FUS.detector("herd")
-def _det_herd(w, today, e):
-    n = e["finder"]
-    return {n: f"by the road, at {stretch_name(w, e['road'], e['pos'])}, you come upon beasts with nobody minding them: "
-               f"{e['label']}.{whose_herd(w, n, e['herd'])} A herd loose on the road soon dies or is lost for good"}
-
-
-@FUS.detector("split")
-def _det_split(w, today, e):
-    return {e["finder"]: f"on the road, at {stretch_name(w, e['road'], e['pos'])}: {e['label']}, off into the {st_cover(w, e['road'], e['pos'])}"}
-
-
-def _hold_found(w, name, e):
-    """Whoever takes a found herd holds it (D4-23): a claim for the taker's household (or itself); the owner's claim stays, for custom and
-    law."""
-    hid = e["herd"]
-    me = w.household_of(name) or name
-    if not any(c["claimant"] == me for c in w.claims_on(("herd", hid))):
-        w.apply("claim", e["road"], thing=("herd", hid), claimant=me, rights=["access", "withdrawal"], grounds="found")
-
-
-@FUS.choice("herd", "drive on")
-@FUS.choice("herd", "drive back")
-def _ch_drive(w, today, name, e, a):
-    h = w.s["herds"].get(e["herd"])
-    if not h or h["node"] != e["road"] or h.get("with"):
-        raise Refused("the beasts are not there to drive")
-    t = w.s["people"][name]["transit"]
-    back = str(a.get("do")).lower() == "drive back"
-    toward = t["from"] if back else t["to"]
-    HG.drive_stretch(w, e["herd"], toward)
-    if back:                                                                    # a stretch back and a stretch again: two days more
-        for n in e["members"]:
-            _delay(w, n, 2)
-    word = f"back toward {w.s['nodes'][toward]['name']}" if back else f"on toward {w.s['nodes'][toward]['name']}"
-    _note(w, name, f"you found {FM_words(w, e['herd'])} loose by the road and drove them a stretch {word}", first=True)
-    return f"You drove the beasts a stretch {word} and left them there."
-
-
-@FUS.choice("herd", "accompany")
-def _ch_accompany(w, today, name, e, a):
-    h = w.s["herds"].get(e["herd"])
-    if not h or h["node"] != e["road"] or h.get("with"):
-        raise Refused("the beasts are not there to take")
-    t = w.s["people"][name]["transit"]
-    to = str(a.get("to") or "").strip().lower()
-    if to in ("back", "home", w.s["nodes"][t["from"]]["name"].lower()):
-        for n in e["members"]:
-            if not w.s["people"][n]["transit"].get("turned"):
-                turn_back(w, n)
-    _hold_found(w, name, e)
-    HG.accompany(w, e["herd"], name)
-    dest = w.s["nodes"][w.s["people"][name]["transit"]["to"]]["name"]
-    _note(w, name, f"you found {FM_words(w, e['herd'])} loose by the road and took them along to {dest}", first=True)
-    return f"You took the beasts along with you, toward {dest}; they go at your pace."
-
-
-@FUS.choice("herd", "leave")
-def _ch_leave_herd(w, today, name, e, a):
-    _note(w, name, f"you saw {FM_words(w, e['herd'])} loose by the road and left them", first=True)
-    return "You left the beasts where they were."
-
-
-@FUS.choice("split", "go after them")
-def _ch_after(w, today, name, e, a):
-    """Rounding them up costs the party a day; the group rejoins the herd it broke from."""
-    new, hid = w.s["herds"].get(e["new"]), w.s["herds"].get(e["herd"])
-    if not new or not hid or new["node"] != e["road"]:
-        raise Refused("they are gone")
-    HG.merge(w, e["road"], e["herd"], e["new"])
-    for n in e["members"]:
-        _delay(w, n, 1)
-        _note(w, n, f"some of the beasts broke away at {stretch_name(w, e['road'], e['pos'])}; rounding them up cost a day", first=True)
-    return "You went after them and brought them back; it cost the day."
-
-
-@FUS.choice("split", "let them go")
-def _ch_let_go(w, today, name, e, a):
-    for n in e["members"]:
-        _note(w, n, f"{e['label']} at {stretch_name(w, e['road'], e['pos'])}; you let them go", first=True)
-    return "You let them go and kept the rest together."
-
-
-def FM_words(w, hid) -> str:
-    return HG.herd_words(w.s["herds"][hid])
 
 
 def _party_words(w, members) -> str:
@@ -705,7 +536,7 @@ def _ch_take(w, today, name, e, a):
             took.append(f"{x:g} {item}")
     MD.slot(w, name, "found", []).append(e["thing"])
     if took:
-        _note(w, name, "you found something by the road and took " + ", ".join(took), first=True)
+        note(w, name, "you found something by the road and took " + ", ".join(took), first=True)
     return ("You took " + ", ".join(took) + ".") if took else "You could carry nothing more."
 
 
@@ -807,7 +638,7 @@ def settle_meeting(w, e) -> list:
         deals = "".join(f"; agreed: {d}" for d in e.get("deals", []))
         for n in party:
             if w.s["people"][n]["alive"] and w.s["people"][n]["transit"] is not None:
-                _note(w, n, f"you met {', '.join(other)} at {where}{deals}", first=True)
+                note(w, n, f"you met {', '.join(other)} at {where}{deals}", first=True)
     for at in e.get("attacks", []):
         tgt = at["target"]
         if tgt in e.get("fled", []) and w.rng("flee", w.d, tgt).random() < float(ROADS["flee"]):

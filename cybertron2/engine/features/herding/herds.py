@@ -500,6 +500,6 @@ def feed_pack(w) -> list:
             out.append((hid, "hay"))
         else:
             HO.hunger(w, h["node"], hid, int(h.get("hungry", 0)) + 1)
-            RD._note(w, lead, "no grass on the way and no hay: the ox went hungry", first=True)
+            RD.note(w, lead, "no grass on the way and no hay: the ox went hungry", first=True)
             out.append((hid, "hungry"))
     return out
