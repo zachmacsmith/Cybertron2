@@ -465,7 +465,7 @@ def test_one_who_knows_nobody_gets_a_valid_schema_with_names_left_free():
 
 def test_a_buildings_fields_are_declared_once_and_checked_at_load():
     """DA-24 rule C: a world file's building entry of the wrong type is refused, naming the building and the field; every seeded
-    and raised record has building's declared fields, of their types."""
+    record has building's declared fields, of their types (a raised one is not checked)."""
     import pytest
     from cybertron2.engine.features.building import api as BA
     spec = load_spec(SPEC)
