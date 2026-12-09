@@ -450,6 +450,56 @@ def slot_kinds(module="cybertron2.engine.features.wild.package") -> int:
     return sum(1 for f in dataclasses.fields(pk) if f.name != "name" and getattr(pk, f.name))
 
 
+
+# ---------------------------------------------------------------------------------------------------------------------- features
+# The locality queue (DA-24): a feature carved whole has one public interface module; code outside its folder imports only that,
+# and reads none of its records. Counted per feature from the syntax tree.
+FEATURE_RECORDS = {"herding": ("herds",), "farming": (), "building": ("buildings",), "wild": (), "woods": (), "life": ()}
+FEATURE_INTERFACE = {"herding": "api"}           # feature -> its interface module's name in its folder (e.g. "herding": "api"), once it has one
+
+
+def feature_use(feat) -> dict:
+    """How code outside a feature's folder reaches it: the modules importing it (core, other features, outside the engine), the
+    names they use from it, the outside modules importing any of its modules but its interface, and the reads of its records."""
+    pre = f"cybertron2.engine.features.{feat}"
+    folder = f"engine/features/{feat}/"
+    iface = FEATURE_INTERFACE.get(feat)
+    importers, names, past = collections.defaultdict(set), set(), set()
+    for p, rel in _files():
+        if rel.startswith(folder):
+            continue
+        mod = _module(rel)
+        tree = ast.parse(p.read_text())
+        aliases = {}
+        for n in ast.walk(tree):
+            if isinstance(n, ast.ImportFrom) and n.module and (n.module == pre or n.module.startswith(pre + ".")):
+                if n.module == pre:                                          # from features.x import mod as A
+                    for a in n.names:
+                        aliases[a.asname or a.name] = a.name
+                        importers[mod].add(a.name)
+                else:                                                        # from features.x.mod import name
+                    sub = n.module[len(pre) + 1:].split(".")[0]
+                    importers[mod].add(sub)
+                    names.update(f"{sub}.{a.name}" for a in n.names)
+            elif isinstance(n, ast.Import):
+                for a in n.names:
+                    if a.name.startswith(pre + "."):
+                        sub = a.name[len(pre) + 1:].split(".")[0]
+                        aliases[a.asname or a.name] = sub
+                        importers[mod].add(sub)
+        for n in ast.walk(tree):
+            if isinstance(n, ast.Attribute) and isinstance(n.value, ast.Name) and n.value.id in aliases:
+                names.add(f"{aliases[n.value.id]}.{n.attr}")
+        if iface and importers.get(mod, set()) - {iface}:
+            past.add(mod)
+    kinds = FEATURE_RECORDS.get(feat, ())
+    reads = sum(1 for k, rel, _, how in access_sites() if k in kinds and how == "read" and not rel.startswith(folder))
+    eng = "cybertron2.engine."
+    return {"core": sum(1 for m in importers if m.startswith(eng) and not m.startswith(eng + "features.")),
+            "features": sum(1 for m in importers if m.startswith(eng + "features.")),
+            "outside": sum(1 for m in importers if not m.startswith(eng)),
+            "names": len(names), "past interface": len(past) if iface else len(importers), "reads": reads}
+
 def main():
     o = outside()
     print("| record | writes outside its owner | reads outside its owner | owner |")

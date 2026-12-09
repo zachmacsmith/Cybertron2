@@ -117,9 +117,30 @@ READS = {  # per record kind: places that reach it from outside its owner
 # field) now count. The woods' stay 6 and 6. The core's reads of the packages leave out engine/features/.
 # imports inside functions 391 -> 393 (9 Dec, DA-23): life moved to engine/features/life/, so two imports inside functions that named
 # life and memory together (lore.seed, perceive.seed_knowledge) are two statements: a from-import names one package.
-OTHER = {"largest import cycle": 38, "imports inside functions": 392, "wild imports out of its folder": 141, "modules wild imports": 35, "wild slot kinds": 19,
+# herding's interface (9 Dec, DA-24): the largest import cycle 38 -> 39, its one new module (api.py) inside the cycle the core and
+# herding's behaviour already formed, no new dependency (the core calls herding's behaviour through it); imports inside functions
+# 392 -> 388, the imports of herds inside world, here and farm replaced by the interface at each file's top.
+OTHER = {"largest import cycle": 39, "imports inside functions": 388, "wild imports out of its folder": 141, "modules wild imports": 35, "wild slot kinds": 19,
          "core reads of the packages": 48,
          "woods imports out of its folder": 6, "modules woods imports": 6, "woods slot kinds": 5}
+
+
+# Each feature as code outside its folder reaches it (DA-24; tools/arch_measure.feature_use): the core's modules, other features'
+# and modules outside the engine importing it; the names they use; the outside modules importing any module of it but its public
+# interface (every importer, until it has one); reads of its records from outside the folder. Each only falls.
+FEATURES = {
+    "herding": {"core": 9, "features": 2, "outside": 0, "names": 38, "past interface": 0, "reads": 80},
+    "farming": {"core": 14, "features": 2, "outside": 6, "names": 51, "past interface": 22, "reads": 0},
+    "building": {"core": 10, "features": 3, "outside": 3, "names": 68, "past interface": 16, "reads": 347},
+    "wild": {"core": 1, "features": 0, "outside": 3, "names": 21, "past interface": 4, "reads": 0},
+    "woods": {"core": 0, "features": 0, "outside": 2, "names": 4, "past interface": 2, "reads": 0},
+    "life": {"core": 11, "features": 1, "outside": 2, "names": 23, "past interface": 14, "reads": 0},
+}
+
+
+def test_each_feature_is_reached_less():
+    over = {(f, k): (n, FEATURES[f][k]) for f in FEATURES for k, n in M.feature_use(f).items() if n > FEATURES[f][k]}
+    assert not over, f"a feature reached more from outside its folder (now, ceiling): {over}; go through its public interface"
 
 
 def test_writes_outside_each_owner_only_fall():
