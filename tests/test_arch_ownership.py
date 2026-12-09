@@ -14,7 +14,7 @@ WRITES = {  # per record kind: places that change it from outside its owner
     "acts": 1,
     "agreements": 10,
     "books": 1,
-    "buildings": 4,
+    "buildings": 3,
     "claims": 20,
     "containers": 5,
     "events": 1,
@@ -96,8 +96,11 @@ READS = {  # per record kind: places that reach it from outside its owner
 # declared, in place of six slots; the core's seven read sites stay seven.
 # slot kinds 33 -> 19, imports inside functions 412 -> 400 (9 Dec, QA-67): the day, signs, building and place hooks (17 slots
 # as declared points; tend a point of work) and the packages imported at the top of each engine module; read sites stay 44.
+# buildings writes 4 -> 3, the core's reads of the packages 44 -> 45 (9 Dec, LA-7): a weir's crew, gap and sections are the wild's
+# fields, given by its building.made point and written by the buildings' owner (given), where world.py wrote them: one read site
+# more for the one write gone.
 OTHER = {"largest import cycle": 39, "imports inside functions": 400, "wild imports into the engine": 146, "engine modules wild imports": 28, "wild slot kinds": 19,
-         "core reads of the packages": 44}
+         "core reads of the packages": 45}
 
 
 def test_writes_outside_each_owner_only_fall():
