@@ -66,3 +66,17 @@ Largest import cycle 44 modules; imports inside functions 1135; wild into the en
 kinds 44. What counts as a write: any store, delete or mutating call through `w.s`, an alias of it, a view's live records or a name
 bound to any of these, and every primitive by the kind it changes; a write through a function's parameter is not seen (the
 measure's known blind spot).
+
+### Milestone 2 (WA-14): cheap structural cleanups, closed 9 Dec
+
+- **Aliases, one module each.** 29 clashing short names renamed on their minority side (`packages` is now `PKG`, `packs` keeps `PK`;
+  `craft_lines` CLN, `wild.ecology` WEC, `scheduler` SCH, ...). Commits f9e4755d5, e157b488c, ecad36944 (tests alone), check
+  e75a7380a.
+- **Imports to the top.** Every function-level import that can sit at its module's top without closing a cycle in the top-level
+  graph moved there (the package manifests' dotted paths count as edges). Commits cd690541d and check 48f8a7829.
+  - imports inside functions 1135 -> 424; repeats deleted 19; kept 464 names (would close a cycle, in a try, or the engine's
+    imports of wild);
+  - wild's import statements into the engine 146 -> 137;
+  - the largest cycle stays 44: those edges existed inside functions; breaking it needs the owners, not moves.
+- Behaviour check identical on all six worlds (state, prompts, reply schemas, act tours); suite 988 passed.
+- Default taken: none.
