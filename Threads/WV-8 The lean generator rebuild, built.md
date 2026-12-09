@@ -57,6 +57,7 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - under it: [[QV-18 How an experiment arm varies what people know of the world|How an experiment arm varies what people know of the world (QV-18)]] (closed)
 - under it: [[QV-23 Whether Zach's expectation becomes a rule|Whether Zach's expectation becomes a rule (QV-23)]] (closed)
 - under it: [[QV-24 The world format schema, revised after review|The world format schema, revised after review (QV-24)]] (open)
+- under it: [[QV-25 Whether the world format's schema declares today's file as the engine…|Whether the world format's schema declares today's file as the engine… (QV-25)]] (open)
 - under it: [[WV-9 A sweep of about 100 generated worlds, looked over for gaps|A sweep of about 100 generated worlds, looked over for gaps (WV-9)]] (queued)
 - under it: [[WV-10 Design (no build)|Design (no build) (WV-10)]] (queued)
 - under it: [[WV-11 The ensemble tool|The ensemble tool (WV-11)]] (queued)
@@ -82,6 +83,7 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - [[QV-18 How an experiment arm varies what people know of the world|How an experiment arm varies what people know of the world (QV-18)]]
 - [[QV-23 Whether Zach's expectation becomes a rule|Whether Zach's expectation becomes a rule (QV-23)]]
 - [[QV-24 The world format schema, revised after review|The world format schema, revised after review (QV-24)]]
+- [[QV-25 Whether the world format's schema declares today's file as the engine…|Whether the world format's schema declares today's file as the engine… (QV-25)]]
 - [[WV-7 The generator redesign's design package|The generator redesign's design package (WV-7)]]
 - [[WV-9 A sweep of about 100 generated worlds, looked over for gaps|A sweep of about 100 generated worlds, looked over for gaps (WV-9)]]
 - [[WV-10 Design (no build)|Design (no build) (WV-10)]]
@@ -103,5 +105,4 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - [[OV-21 Fix the backward people build's two faults found in the comparison|Fix the backward people build's two faults found in the comparison (OV-21)]]
 - [[OV-24 A5 (the engine reads the built world), schema first|A5 (the engine reads the built world), schema first (OV-24)]]
 - [[OV-25 Split PR 25 before any merge|Split PR #25 before any merge (OV-25)]]
-- [[OV-26 Fix the holdings and work stage boundary under the schema|Fix the holdings and work stage boundary under the schema (OV-26)]]
-- … and 5 more
+- … and 6 more
