@@ -532,3 +532,20 @@ def test_taking_from_a_building_never_empties_anothers_set_trap():
     assert w.goods(w.hands("Edric")).get("meat", 0) == 2.0
     assert w.s["containers"]["set:t1"]["goods"]["meat"] == 5.0                 # the snare untouched
     assert not w.s["today"]["thefts"]
+
+
+def test_beasts_grazing_a_field_eat_down_a_dead_crop_standing():
+    """QA-88 (DA-24 rule E.4): a dead crop standing (D4-106) on a field beasts grazed tonight is eaten and trodden down, holding
+    by holding; on a field no beasts grazed it stands until its ground is worked."""
+    from cybertron2.engine.owners import parcels as PA
+    for grazed in (True, False):
+        w = world()
+        clear(w, "long_field")
+        held = [(h, r) for h, r in FM.records(FM.field(w, "long_field")) if FM.plots_of(w, "long_field", h) > 0]
+        assert held
+        for _, r in held:
+            r["crop"], r["dead"] = None, {"kind": "barley", "day": w.d - 1}
+        if grazed:
+            PA.grazed(w, w.s["parcels"]["long_field"]["node"], "long_field", 4)
+        FM.grazed_stubble(w)
+        assert all((r.get("dead") is None) == grazed for _, r in held), (grazed, held)
