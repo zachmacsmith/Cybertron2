@@ -173,3 +173,9 @@ def _ch_let_go(w, today, name, e, a):
 
 def _words(w, hid) -> str:
     return HG.herd_words(w.s["herds"][hid])
+
+
+def register_fuse() -> tuple:
+    """The fuse kinds of herds on the road: registered by the decorators above when this module loads. The day calls this as it loads,
+    so the kinds are there before any night's fuse, as when they lived in roads.py."""
+    return ("herd", "split")

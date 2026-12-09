@@ -39,6 +39,7 @@ from cybertron2.infra import llm
 
 MAX_SAY = 3
 MAX_ACTIONS = 10
+HG.register_fuse()                       # herds on the road register their fuse kinds (herd, split: herding/road.py) before any night
 
 
 
