@@ -14,5 +14,5 @@ As with the people's tests (a person placed, grown, tired), those with an operat
 
 
 ## Linked
-- parent: [[WA-12 Overnight run of 9 to 10 Dec on the restructure|Overnight run of 9 to 10 Dec on the restructure (WA-12)]]
+- parent: [[WA-21 The locality queue|The locality queue (WA-21)]]
 - waits on: [[WA-12 Overnight run of 9 to 10 Dec on the restructure|Overnight run of 9 to 10 Dec on the restructure (WA-12)]]

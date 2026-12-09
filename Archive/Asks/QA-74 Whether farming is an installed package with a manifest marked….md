@@ -17,3 +17,7 @@ To answer parcel.claims, farming needs a manifest in INSTALLED. Worlds switch fa
 
 ## Linked
 - parent: [[WA-12 Overnight run of 9 to 10 Dec on the restructure|Overnight run of 9 to 10 Dec on the restructure (WA-12)]]
+
+
+## Mentioned by
+- [[QA-75 Whether the hook points built today for life and farming|Whether the hook points built today for life and farming (QA-75)]]

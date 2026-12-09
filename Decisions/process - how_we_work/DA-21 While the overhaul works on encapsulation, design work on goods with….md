@@ -22,6 +22,7 @@ conversation (9 Dec: "PAUSED: Design work on goods with identity, society and wi
 
 
 ## Mentioned by
+- [[DA-24 The restructure's goal is locality|The restructure's goal is locality (DA-24)]]
 - [[QR-7 Whether design work on goods with identity|Whether design work on goods with identity (QR-7)]]
 - [[WA-11 Building wave 1 of the overhaul's build plan|Building wave 1 of the overhaul's build plan (WA-11)]]
 - [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]

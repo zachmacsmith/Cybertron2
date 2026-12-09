@@ -48,10 +48,17 @@
 - [[Q-100 Old water worlds|Old water worlds (Q-100)]] (open)
 - [[Q-99 How much of the waters made general comes before live run 2|How much of the waters made general comes before live run 2 (Q-99)]] (open)
 - [[Q-90 The signs design's eight choices|The signs design's eight choices (Q-90)]] (open)
+- [[QA-83 The woods ask herding which parcels are grazed|The woods ask herding which parcels are grazed (QA-83)]] (open)
 - [[Q-82 Trying and learning|Trying and learning (Q-82)]] (open)
+- [[QA-82 A party seen far off shows a pack ox only while the ox lives|A party seen far off shows a pack ox only while the ox lives (QA-82)]] (open)
 - [[Q-81 Knowledge in their own words|Knowledge in their own words (Q-81)]] (open)
+- [[QA-81 Herding's tests stay in tests while its code is carved into its…|Herding's tests stay in tests/ while its code is carved into its… (QA-81)]] (open)
+- [[QA-79 Grazed stubble once a night per field, not once per herd|Grazed stubble once a night per field, not once per herd (QA-79)]] (open)
 - [[Q-78 Whether to build the fishing legibility fixes|Whether to build the fishing legibility fixes (Q-78)]] (open)
+- [[QA-78 Where the generator's society builder and the land format live after…|Where the generator's society builder and the land format live after… (QA-78)]] (open)
 - [[Q-77 Whether to tune how often the river reads spate or flood now|Whether to tune how often the river reads spate or flood now (Q-77)]] (open)
+- [[QA-77 Where the engine's start checks come from|Where the engine's start checks come from (QA-77)]] (open)
+- [[QA-76 How a feature answers the rest of the engine|How a feature answers the rest of the engine (QA-76)]] (open)
 - [[Q-75 Whether D2-210's yearly upkeep band wins over the river proposal's…|Whether D2-210's yearly upkeep band wins over the river proposal's… (Q-75)]] (open)
 - [[QA-70 Where the dead's owner goes|Where the dead's owner goes (QA-70)]] (open)
 - [[Q-68 How high the surplus can go in the medieval worlds, against the…|How high the surplus can go in the medieval worlds, against the… (Q-68)]] (open)
@@ -141,7 +148,7 @@
 - [[Q-RR3 The human player's first interface|The human player's first interface (Q-RR3)]] (open)
 - [[Q-RR5 A replay test with shuffled completion order of model calls|A replay test with shuffled completion order of model calls (Q-RR5)]] (open)
 
-## Closed (144)
+## Closed (146)
 - [[Q-247 Opus heads and Haiku households in Fallowmere andor the Scattering|Opus heads and Haiku households in Fallowmere and/or the Scattering (Q-247)]]
 - [[Q-245 Whether to fix take's matching|Whether to fix take's matching (Q-245)]]
 - [[Q-237 Whether a child raised in the other people's household is played by…|Whether a child raised in the other people's household is played by… (Q-237)]]
@@ -176,8 +183,10 @@
 - [[Q-84 The building scale|The building scale (Q-84)]]
 - [[Q-83 Whether the smoke racks hold a real hut's load|Whether the smoke racks hold a real hut's load (Q-83)]]
 - [[Q-80 Whether acts on owned things default to one's own|Whether acts on owned things default to one's own (Q-80)]]
+- [[QA-80 The wild's willow never sees grazing|The wild's willow never sees grazing (QA-80)]]
 - [[Q-79 Whether to fix the fishing bugs the live runs exposed|Whether to fix the fishing bugs the live runs exposed (Q-79)]]
 - [[Q-76 Whether the runs world's medium arm needs more keeping capital|Whether the runs world's medium arm needs more keeping capital (Q-76)]]
+- [[QA-75 Whether the hook points built today for life and farming|Whether the hook points built today for life and farming (QA-75)]]
 - [[Q-74 Whether a weir's first section costs a base of 6 timber and 8 units…|Whether a weir's first section costs a base of 6 timber and 8 units… (Q-74)]]
 - [[QA-74 Whether farming is an installed package with a manifest marked…|Whether farming is an installed package with a manifest marked… (QA-74)]]
 - [[Q-73 Whether salting fish and meat stays at 4 kg a unit of work|Whether salting fish and meat stays at 4 kg a unit of work (Q-73)]]

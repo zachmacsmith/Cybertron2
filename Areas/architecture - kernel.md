@@ -4,7 +4,7 @@
 
 > The kernel holds the world's state by place, the one chokepoint every change passes, and the views that agent-facing code reads. Its decided rules are in spec/core/architecture.md (owner 37.4); this file points to them and lists what is open. These rules are grouped here by the proposed parts, which
 
-## Decided (7)
+## Decided (8)
 - [[D2-72 Fires spread with the node's conditions, and between nodes|Fires spread with the node's conditions, and between nodes (D2-72)]]
 - [[D2-74 Some signs carry between nodes|Some signs carry between nodes (D2-74)]]
 - [[D4-34 Rebuild the M1 engine on the designed general core|Rebuild the M1 engine on the designed general core (D4-34)]]
@@ -12,6 +12,7 @@
 - [[DA-14 The body and a person's needs are part of the architecture overhaul…|The body and a person's needs are part of the architecture overhaul… (DA-14)]]
 - [[DA-22 engineowners keeps only the owners of records the kernel holds for…|engine/owners/ keeps only the owners of records the kernel holds for… (DA-22)]]
 - [[DA-23 Every feature lives in one folder under the engine…|Every feature lives in one folder under the engine… (DA-23)]]
+- [[DA-24 The restructure's goal is locality|The restructure's goal is locality (DA-24)]]
 
 ## Open here
 - [[QA-1 Whether the engine is split into six parts, each importing only the…|Whether the engine is split into six parts, each importing only the… (QA-1)]] (open)

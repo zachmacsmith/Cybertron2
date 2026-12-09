@@ -14,7 +14,7 @@ _new_building makes the building's store (the goods' owner), seeds its rooms (en
 
 
 ## Linked
-- parent: [[WA-12 Overnight run of 9 to 10 Dec on the restructure|Overnight run of 9 to 10 Dec on the restructure (WA-12)]]
+- parent: [[WA-21 The locality queue|The locality queue (WA-21)]]
 - waits on: [[LA-13 Events several core owners answer|Events several core owners answer (LA-13)]]
 
 

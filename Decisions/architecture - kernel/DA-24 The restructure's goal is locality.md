@@ -1,0 +1,35 @@
+---
+id: DA-24
+kind: decision
+state: live
+updated: "2026-12-09"
+---
+
+# The restructure's goal is locality (DA-24)
+
+*live · 9 Dec · spec: [[architecture - kernel|architecture/kernel]]*
+
+## The rule
+**The restructure's goal is locality: an agent changing one feature reads that feature's folder and a few small interfaces, nothing else; being able to switch a feature off matters less. The work follows the locality queue (herding carved; farming and herding uncoupled through physical quantities at the parcel; farming carved with its fields moved to s['farming'] keyed by parcel; building carved; the wild behind a public interface and its layer split; the engine's imports of its tools removed), then the remaining physical features carved one at a time (smallest import count first), then interfaces on the parts that are not features (society, minds, the day, the body and needs). Every feature carved keeps rules A to E: one public interface module (enforced by a syntax-tree ratchet), carved whole (its acts, sign rows, night steps, prompt lines, seed steps, forwarders and tests in its folder), typed fields declared once and checked at load, no new slot for a feature every world has (the core may call its interface by name; only the wild and the woods need be removable), and done when outside code imports only its interface, reads none of its records, reaches it only through the interface or a slot, and one small real change touches only its folder. These features are not packages: no manifest, no unplug test. No new general structure beyond the pair's physical quantities. This queue replaces [[DA-20 Every record has one owner with named operations that mean something…|DA-20]]'s order where they differ; [[DA-19 On the overhaul branch, a commit that only moves code leaves the…|DA-19]] and [[DA-21 While the overhaul works on encapsulation, design work on goods with…|DA-21]] still hold.**
+
+## Where it came from
+conversation (9 Dec: "Redirect for the restructure. Work through this queue in order, all day, without waiting for me. ... Locality. An agent changing one feature should need to read that feature's folder and a few small interfaces, and nothing else. ... This queue replaces [[DA-20 Every record has one owner with named operations that mean something…|DA-20]]'s order where they differ. Record that as my decision. The features below are not packages: they need no manifest and no unplug test.")
+
+
+## Linked
+- parent: [[WA-11 Building wave 1 of the overhaul's build plan|Building wave 1 of the overhaul's build plan (WA-11)]]
+
+
+## Mentioned by
+- [[DA-20 Every record has one owner with named operations that mean something…|Every record has one owner with named operations that mean something… (DA-20)]]
+- [[QA-75 Whether the hook points built today for life and farming|Whether the hook points built today for life and farming (QA-75)]]
+- [[QA-78 Where the generator's society builder and the land format live after…|Where the generator's society builder and the land format live after… (QA-78)]]
+- [[QA-79 Grazed stubble once a night per field, not once per herd|Grazed stubble once a night per field, not once per herd (QA-79)]]
+- [[QA-81 Herding's tests stay in tests while its code is carved into its…|Herding's tests stay in tests/ while its code is carved into its… (QA-81)]]
+- [[WA-12 Overnight run of 9 to 10 Dec on the restructure|Overnight run of 9 to 10 Dec on the restructure (WA-12)]]
+- [[WA-21 The locality queue|The locality queue (WA-21)]]
+- [[WA-22 Locality queue item 5, a parallel lane|Locality queue item 5, a parallel lane (WA-22)]]
+- [[WA-23 Locality queue item 6, a parallel lane|Locality queue item 6, a parallel lane (WA-23)]]
+- [[LA-18 Farming is marked required in its manifest only because the core…|Farming is marked required in its manifest only because the core… (LA-18)]]
+- [[The kernel|The kernel]]
+- [[The world record's shape and its version|The world record's shape and its version]]

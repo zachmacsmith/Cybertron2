@@ -142,7 +142,6 @@
 - [[L-20 The catalogue's later kinds|The catalogue's later kinds (L-20)]] (open)
 - [[L-19 Further verb modifiers (going quietly, working carefully)|Further verb modifiers (going quietly, working carefully) (L-19)]] (open)
 - [[L-18 An institution's stamp on coin|An institution's stamp on coin (L-18)]] (open)
-- [[LA-18 Farming is marked required in its manifest only because the core…|Farming is marked required in its manifest only because the core… (LA-18)]] (open)
 - [[L-17 Aims (cybertron 1's goals, edited)|Aims (cybertron 1's goals, edited) (L-17)]] (open)
 - [[LA-17 The set things' owner into the wild, with the laid gear and the take…|The set things' owner into the wild, with the laid gear and the take… (LA-17)]] (open)
 - [[L-16 Reflexes, fallbacks and policies as standing orders|Reflexes, fallbacks and policies as standing orders (L-16)]] (open)
@@ -184,7 +183,7 @@
 - [[LR-1 Jobs written several times whose copies disagree, each to be made one…|Jobs written several times whose copies disagree, each to be made one… (LR-1)]] (open)
 - [[LV-1 Generator caching|Generator caching (LV-1)]] (open)
 
-## Closed (12)
+## Closed (13)
 - [[L-203 When W-111's gate-at-run|When W-111's gate-at-run (L-203)]]
 - [[L-189 Interface and resolver faults from World 0b's refusals|Interface and resolver faults from World 0b's refusals (L-189)]]
 - [[L-179 Every take's line says 'food worth about 1 meal' at the least|Every take's line says 'food worth about 1 meal' at the least (L-179)]]
@@ -193,6 +192,7 @@
 - [[L-148 The wild's clock|The wild's clock (L-148)]]
 - [[L-137 Stores may be too strong against preserving|Stores may be too strong against preserving (L-137)]]
 - [[L-133 The engine as feature packages postponed, kept in mind|The engine as feature packages: postponed, kept in mind (L-133)]]
+- [[LA-18 Farming is marked required in its manifest only because the core…|Farming is marked required in its manifest only because the core… (LA-18)]]
 - [[LA-14 The woods cannot be uninstalled yet|The woods cannot be uninstalled yet (LA-14)]]
 - [[L-12 (Closed 2 Nov|(Closed 2 Nov (L-12)]]
 - [[LA-7 A weir's crew, gap and sections|A weir's crew, gap and sections (LA-7)]]

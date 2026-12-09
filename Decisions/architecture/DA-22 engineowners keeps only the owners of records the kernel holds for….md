@@ -25,7 +25,6 @@ conversation (9 Dec: "[[QA-61 Where a record's owner lives and how acts reach it
 - [[QA-70 Where the dead's owner goes|Where the dead's owner goes (QA-70)]]
 - [[QA-71 Where the holdings' owner goes|Where the holdings' owner goes (QA-71)]]
 - [[QA-72 Where features live|Where features live (QA-72)]]
-- [[WA-12 Overnight run of 9 to 10 Dec on the restructure|Overnight run of 9 to 10 Dec on the restructure (WA-12)]]
 - [[LA-17 The set things' owner into the wild, with the laid gear and the take…|The set things' owner into the wild, with the laid gear and the take… (LA-17)]]
 - [[The world rules features, shared mechanisms, write ownership, and…|The world rules: features, shared mechanisms, write ownership, and…]]
 - [[Core events answered by their owners a death, a birth, plots…|Core events answered by their owners: a death, a birth, plots…]]

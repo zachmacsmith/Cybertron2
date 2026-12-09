@@ -4,7 +4,7 @@
 
 > The world record (`World.s`) has a version, `world_schema`. - It is stored in every world, and so in every checkpoint of the journal. - It is stored in the journal's meta. - `cybertron2/engine/schema.py` declares the shape that version means: the top-level keys, the keys of the day's record, and the
 
-## Decided (42)
+## Decided (43)
 - [[D2-21 The watch|The watch (D2-21)]]
 - [[D2-117 Herds can wander far|Herds can wander far (D2-117)]]
 - [[D2-132 Gates open and close by themselves|Gates open and close by themselves (D2-132)]]
@@ -46,7 +46,10 @@
 - [[D4-112 The land's base fertility, multiplicative|The land's base fertility, multiplicative (D4-112)]]
 - [[D4-117 A youth's model is its household's|A youth's model is its household's (D4-117)]]
 - [[D4-122 Fish on the hearth rack|Fish on the hearth rack (D4-122)]]
+- [[DA-24 The restructure's goal is locality|The restructure's goal is locality (DA-24)]]
 - [[DV-6 All generator code|All generator code (DV-6)]]
 
 ## Open here
+- [[QA-79 Grazed stubble once a night per field, not once per herd|Grazed stubble once a night per field, not once per herd (QA-79)]] (open)
+- [[WA-21 The locality queue|The locality queue (WA-21)]] (queued)
 - [[WV-8 The lean generator rebuild, built|The lean generator rebuild, built (WV-8)]] (active)

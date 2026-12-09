@@ -22,6 +22,7 @@ conversation (9 Dec: "Commits that only move code leave the behaviour check iden
 
 
 ## Mentioned by
+- [[DA-24 The restructure's goal is locality|The restructure's goal is locality (DA-24)]]
 - [[QR-5 Whether commits on the overhaul branch that claim only to move code…|Whether commits on the overhaul branch that claim only to move code… (QR-5)]]
 - [[WA-11 Building wave 1 of the overhaul's build plan|Building wave 1 of the overhaul's build plan (WA-11)]]
 - [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
