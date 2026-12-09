@@ -1,5 +1,5 @@
-"""The wild package unplugged (WA-11; feature_packages.md §9): with no package installed and any import of cybertron2.wild refused,
-worlds without the wild's own things run, and a world that seeds one (a weir, wild goods) is refused at it, by name."""
+"""A package unplugged (WA-11; feature_packages.md §9): with the package not installed and any import of it refused, worlds without
+its own things run, and a world that seeds one (the wild's weir or wild goods, the woods' trees) is refused at it, by name."""
 from __future__ import annotations
 
 import os
@@ -12,13 +12,14 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 PROBE = '''
-import builtins, sys
+import builtins, os, sys
 from cybertron2.engine import packages as PK
-PK.INSTALLED = tuple(m for m in PK.INSTALLED if m != "cybertron2.wild")
+OFF = os.environ["C2_OFF"]
+PK.INSTALLED = tuple(m for m in PK.INSTALLED if m != f"cybertron2.{OFF}")
 real = builtins.__import__
 def guard(name, globals=None, locals=None, fromlist=(), level=0):
-    if name.startswith("cybertron2.wild") or (name == "cybertron2" and fromlist and "wild" in fromlist):
-        raise ImportError(f"the core imported {name} with no package installed")
+    if name.startswith(f"cybertron2.{OFF}") or (name == "cybertron2" and fromlist and OFF in fromlist):
+        raise ImportError(f"the core imported {name} with its package not installed")
     return real(name, globals, locals, fromlist, level)
 builtins.__import__ = guard
 from cybertron2.engine.run import main
@@ -27,15 +28,15 @@ main()
 '''
 
 
-def _run(spec, out, days=2):
-    env = {**os.environ, "PYTHONPATH": str(ROOT), "PYTHONHASHSEED": "0"}
+def _run(spec, out, days=2, off="wild"):
+    env = {**os.environ, "PYTHONPATH": str(ROOT), "PYTHONHASHSEED": "0", "C2_OFF": off}
     spec = spec if Path(spec).is_absolute() else ROOT / "cybertron2/specs" / spec
     return subprocess.run([sys.executable, "-c", PROBE, str(spec), "--out", str(out), "--days", str(days),
                            "--bots"], capture_output=True, text=True, env=env, cwd=ROOT, timeout=600)
 
 
 @pytest.mark.parametrize("spec", ["combe.yaml", "wild_bands.yaml", "water/river.yaml"])
-def test_a_world_runs_with_no_package(spec, tmp_path):
+def test_a_world_runs_without_the_wild(spec, tmp_path):
     r = _run(spec, tmp_path / "out")
     assert r.returncode == 0, r.stderr[-3000:]
     assert "day 2: alive" in r.stdout
@@ -54,3 +55,27 @@ def test_a_world_with_wild_goods_is_refused_without_the_wild(tmp_path):
     r = _run("water/runs.yaml", tmp_path / "out", days=1)
     assert r.returncode != 0
     assert "no item 'acorns', 'berries', 'roots' (its package is not installed" in r.stderr
+
+
+def _woodless(tmp_path):
+    """Combe with its parcels' woods taken out of the world file."""
+    w = yaml.safe_load((ROOT / "cybertron2/specs/combe.yaml").read_text())
+    for n in w["nodes"].values():
+        for p in (n.get("parcels") or {}).values():
+            for k in ("wood", "young", "dead"):
+                (p.get("state") or {}).pop(k, None)
+    (tmp_path / "woodless.yaml").write_text(yaml.safe_dump(w))
+    return str(tmp_path / "woodless.yaml")
+
+
+@pytest.mark.parametrize("spec", ["barleyfield_s1.yaml", "woodless"])
+def test_a_world_runs_without_the_woods(spec, tmp_path):
+    r = _run(_woodless(tmp_path) if spec == "woodless" else spec, tmp_path / "out", off="woods")
+    assert r.returncode == 0, r.stderr[-3000:]
+    assert "day 2: alive" in r.stdout
+
+
+def test_a_world_with_woods_is_refused_without_the_woods(tmp_path):
+    r = _run("combe.yaml", tmp_path / "out", days=1, off="woods")
+    assert r.returncode != 0
+    assert "no stock 'wood' (its package is not installed" in r.stderr
