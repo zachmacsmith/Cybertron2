@@ -77,9 +77,11 @@ def frozen_tables() -> dict:
     out.update({f"signs.{k}": v for k, v in vars(SG).items() if k.isupper() and isinstance(v, (dict, list, tuple))})
     import importlib
     import pkgutil
-    from cybertron2.engine import features
+    from cybertron2.engine import features, packages as PK
+    on = {m.rsplit(".", 1)[-1] for m in PK.INSTALLED}
     for f in pkgutil.iter_modules(features.__path__):                          # a feature's own sign rows (its signs.py), keyed as
-        if importlib.util.find_spec(f"{features.__name__}.{f.name}.signs"):     # the core's are: one name space of sign tables
+        here = Path(f.module_finder.path) / f.name                              # the core's are: one name space of sign tables; a
+        if (here / "signs.py").exists() and (f.name in on or not (here / "package.py").exists()):    # package's only when installed
             mod = importlib.import_module(f"{features.__name__}.{f.name}.signs")
             for k, v in vars(mod).items():
                 if k.isupper() and isinstance(v, (dict, list, tuple)):
