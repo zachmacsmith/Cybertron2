@@ -7,6 +7,8 @@ may take from, the one slept in first (38.17 §9: to confirm).
 """
 from __future__ import annotations
 
+from dataclasses import dataclass, field
+
 from cybertron2.engine import life as LF, needs as NE
 from cybertron2.engine.data import DECAY, EDIBLE, FITTINGS, ITEMS, THINGS
 
@@ -18,47 +20,95 @@ GOING_OFF = ("fish", "dried fish", "salt fish")   # store goods whose going off 
 GOING_OFF_LEAST = 0.2                                # at least this much lost in the night to be smelt (calibrate)
 
 
+@dataclass
+class Night:
+    """What the night's parts hand on to each other (the record the run reads after, where each sleeps, the fires): one night's
+    context, made by `begin` and passed to each part in NIGHT's order."""
+    w: object
+    today: dict
+    rec: dict
+    where: dict = field(default_factory=dict)                                 # who sleeps in which building (None: out)
+    floor: set = field(default_factory=set)                                   # in a house without a bed: on its floor (D2-165)
+    levelled: bool = False                                                    # shelter in levels (brief 4 §3)
+    fires: set = field(default_factory=set)                                   # who sleeps at a fire in the open (D2-159)
+    off: dict = field(default_factory=dict)                                   # store goods going off tonight, by building
+    rates: dict = field(default_factory=dict)                                 # each store's portions' rates, read once (u5)
+
+
+def begin(w) -> Night:
+    """The night's record, opened (D4-111: a cold night somewhere is the record's flag)."""
+    s = w.s
+    cold = any(w.cold(nid) for nid in sorted(s["nodes"]))
+    rec = {"day": w.d, "book": dict((s.get("today") or {}).get("book") or {}), "cold": cold, "ate": {}, "short": [], "missed": [],
+           "deaths": [], "cold_falls": [], "breaks": [], "hearth": {}, "spoiled": {}, "fights": [], "departed": [], "slept": {}}
+    return Night(w=w, today=s.get("today") or {}, rec=rec)
+
+
 def night(w) -> dict:
-    s, p = w.s, w.p
-    today = s.get("today") or {}
-    cold = any(w.cold(nid) for nid in sorted(s["nodes"]))                      # the record's flag: a cold night somewhere (D4-111)
-    rec = {"day": w.d, "book": dict(today.get("book") or {}), "cold": cold, "ate": {}, "short": [], "missed": [], "deaths": [], "cold_falls": [], "breaks": [], "hearth": {},
-           "spoiled": {}, "fights": [], "departed": [], "slept": {}}
+    """The whole night at once, its parts in order: for tests and tools; the run puts each part on the scheduler (DA-16)."""
+    n = begin(w)
+    for _, part in NIGHT:
+        part(n)
+    return n.rec
+
+
+def weather(n: Night) -> None:
+    """The day's weather at each node: the truth (D4-109)."""
+    w = n.w
     from cybertron2.engine import climate as CL
-    if CL.on(w):                                                                # the day's weather at each node: the truth (D4-109)
-        rec["weather"] = {nid: {**{k: v for k, v in CL.env(w, nid, w.d).items() if k in ("temp", "low", "rain", "wind", "type", "era")},
-                                "label": CL.label(w, nid, w.d)} for nid in sorted(w.s["nodes"])}
+    if CL.on(w):
+        n.rec["weather"] = {nid: {**{k: v for k, v in CL.env(w, nid, w.d).items() if k in ("temp", "low", "rain", "wind", "type", "era")},
+                                  "label": CL.label(w, nid, w.d)} for nid in sorted(w.s["nodes"])}
+
+
+def fights(n: Night) -> None:
+    """The day's fights settled, and who they killed (D4-101)."""
     from cybertron2.engine import settle as ST
-    rec["fights"] = ST.settle_fights(w, today)
+    rec = n.rec
+    rec["fights"] = ST.settle_fights(n.w, n.today)
     rec["deaths"] += [f["killed"] for f in rec["fights"] if f.get("killed")]
-    rec["deaths"] += [x["target"] for f in rec["fights"] for x in f.get("fights") or [] if x.get("outcome") == "killed"]   # D4-101
-    rec["departed"] = today["_departed"] if "_departed" in today else departures(w, today)
-    where = sleeping_places(w, today)
-    floor_ = set(today.get("_floor") or [])                                     # in a house without a bed: on its floor (D2-165)
-    rec["slept"] = {n: (s["buildings"][b]["name"] if b else "out") for n, b in where.items()}
-    if floor_:
-        rec["floor"] = sorted(floor_)
+    rec["deaths"] += [x["target"] for f in rec["fights"] for x in f.get("fights") or [] if x.get("outcome") == "killed"]
+
+
+def departed(n: Night) -> None:
+    """Who left at nightfall (the run sends them before the night's record opens)."""
+    n.rec["departed"] = n.today["_departed"] if "_departed" in n.today else departures(n.w, n.today)
+
+
+def sleep(n: Night) -> None:
+    """Where each sleeps; those inside read what is written there (D2-169); who slept in the open, for its signs (D4-74)."""
+    w, s = n.w, n.w.s
     from cybertron2.engine import buildings as BL
-    levelled = BL.levels_on(w)                                                 # shelter in levels (brief 4 §3)
-    for n, b in sorted(where.items()):                                          # those inside read what is written there (D2-169)
+    n.where = sleeping_places(w, n.today)
+    n.floor = set(n.today.get("_floor") or [])
+    n.rec["slept"] = {x: (s["buildings"][b]["name"] if b else "out") for x, b in n.where.items()}
+    if n.floor:
+        n.rec["floor"] = sorted(n.floor)
+    n.levelled = BL.levels_on(w)
+    for x, b in sorted(n.where.items()):
         if b:
-            BL.read(w, n, b, "slept")
-    for n, b in where.items():                                                  # who slept in the open, for its signs (D4-74)
-        if b is None and s["people"][n]["at"] is not None:
-            w.apply("set", s["people"][n]["at"], ref=("person", n), field="slept_out", value={"day": w.d, "cold": w.cold(s["people"][n]["at"])})
-    from cybertron2.engine import forests as FO
+            BL.read(w, x, b, "slept")
+    for x, b in n.where.items():
+        if b is None and s["people"][x]["at"] is not None:
+            w.apply("set", s["people"][x]["at"], ref=("person", x), field="slept_out", value={"day": w.d, "cold": w.cold(s["people"][x]["at"])})
+
+
+def house_fires(n: Night) -> None:
+    """Fires in buildings with sleepers, in heat (D2-157, D2-159): fuelled from the store then the woodpile at the door (D4-89)."""
+    w, s, p, rec = n.w, n.w.s, n.w.p, n.rec
+    from cybertron2.engine import buildings as BL, forests as FO
     hp = p["heat"]
-    for bid, b in s["buildings"].items():                                     # fires in heat (D2-157, D2-159)
-        sleepers = [n for n, x in where.items() if x == bid]
+    for bid, b in s["buildings"].items():
+        sleepers = [x for x, y in n.where.items() if y == bid]
         lit, warm = False, 0.0
         if sleepers and any(b["fittings"].get(f_) for f_ in FIRE):
             hearths, rings = int(b["fittings"].get("hearth") or 0), int(b["fittings"].get("fire ring") or 0)
             if b["structure"] == "camp":                                      # a camp's fire (D4-49), in the weather (D4-83)
-                heat = float(hp["camp"]) * weather_fuel(w, b["node"]) * (float(p["wear"]["camp_fire"]) if levelled else 1.0)
+                heat = float(hp["camp"]) * weather_fuel(w, b["node"]) * (float(p["wear"]["camp_fire"]) if n.levelled else 1.0)
             else:
                 heat = house_heat(p, b, w.cold(b["node"]))               # one room, one fire (D4-93); the node's night (D4-109)
             piles = [cid for cid, c in s["containers"].items() if c.get("kind") == "pile" and c.get("door") == bid and not c.get("hidden")]
-            if any(FO.burn(w, b["node"], cid, heat) for cid in [b["stock"]] + piles):   # its store, then its woodpile at the door (D4-89)
+            if any(FO.burn(w, b["node"], cid, heat) for cid in [b["stock"]] + piles):
                 lit = True
                 if b["structure"] == "camp" and fire_goes_out(w, ("camp", bid), rings > 0, b["node"]):
                     rec.setdefault("fire_out", []).extend(sleepers)              # cooked on, but cold by morning (D4-83)
@@ -75,30 +125,47 @@ def night(w) -> dict:
         w.apply("set", b["node"], ref=("building", bid), field="warm", value=warm)
         if sleepers:
             rec["hearth"][bid] = {"sleepers": len(sleepers), "lit": lit, "warm": round(warm, 2)}
+
+
+def containers(n: Night) -> None:
+    """The containers' conditions: fires tended, fuelled, caught; hearths lit; water without a spate (u4 §5)."""
     from cybertron2.engine import process as PROC
-    PROC.night(w, rec)                                                          # the containers' conditions: fires tended, fuelled,
-                                                                                # caught; hearths lit; water without a spate (u4 §5)
-    fires = open_fires(w, today, where, rec)                                  # fires in the open, shared by 4 (D2-159)
-    rec["care"] = LF.care_gifts(w, today)                                       # the largest care's food, and what is passed on (D4-64)
+    PROC.night(n.w, n.rec)
+
+
+def outdoor_fires(n: Night) -> None:
+    """Fires in the open, shared by four (D2-159)."""
+    n.fires = open_fires(n.w, n.today, n.where, n.rec)
+
+
+def care(n: Night) -> None:
+    """The largest care's food, and what is passed on (D4-64)."""
+    n.rec["care"] = LF.care_gifts(n.w, n.today)
+
+
+def meals(n: Night) -> None:
+    """Each eats in the book's order, fed first when short (D2-339): need by shelter, cold, work and stage; from hands, then the
+    stores one may take from, the one slept in first, then a minor's carers; a cold fall out in the open."""
+    w, s, p, rec, today, where = n.w, n.w.s, n.w.p, n.rec, n.today, n.where
+    from cybertron2.engine import book as BK, buildings as BL, labour as LA
     tents = {}                                                                  # a tent sleeps two (D2-68): who shares whose
-    from cybertron2.engine import book as BK
     shares = even_shares(w, where)                                              # short and no share rule: an even split (W-111)
-    for name in BK.meal_order(w, w.living()):                                   # a share's order: fed first when short (D2-339)
+    for name in BK.meal_order(w, w.living()):
         a = s["people"][name]
         bid = where.get(name)
         b = s["buildings"][bid] if bid else None
         cold = w.cold(b["node"] if b is not None else w.place_of(("person", name)))         # the night where one sleeps (D4-109)
         state = "unsheltered" if b is None or b["condition"] == 0 else ("damaged" if b["condition"] == 1 else "housed")
-        if b is not None and levelled and b.get("structure") != "camp":       # in levels: worn and gappy cost warmth too (brief 4 §3)
+        if b is not None and n.levelled and b.get("structure") != "camp":     # in levels: worn and gappy cost warmth too (brief 4 §3)
             state = {5: "housed", 4: "worn", 3: "gappy", 2: "damaged", 1: "unsheltered", 0: "unsheltered"}[BL.level(b)]
-        if state == "housed" and (name in floor_ or (b.get("works") or {}).get("kind") == "upgrade"):
+        if state == "housed" and (name in n.floor or (b.get("works") or {}).get("kind") == "upgrade"):
             state = p["beds"]["floor"]                                          # no bed, or the structure being rebuilt (02zh §2, §5)
         if cold and state == "housed" and not b["fire"]:
             state = "no_fuel"
         gear = None
         if state == "housed" and b["structure"] == "camp":                     # a camp (D2-68)
             gear = "camp"
-        elif levelled and b is not None and b["structure"] == "camp" and BL.level(b) == 2:   # a damaged camp: a bedroll's shelter
+        elif n.levelled and b is not None and b["structure"] == "camp" and BL.level(b) == 2:   # a damaged camp: a bedroll's shelter
             state, gear = "unsheltered", "bedroll"                              # (brief 4 §3)
         elif state == "unsheltered":                                            # out, with what one carries (D2-68)
             gear = _gear(w, name, where, tents)
@@ -108,13 +175,12 @@ def night(w) -> dict:
         if gear:
             rec.setdefault("camped", {})[name] = gear
         mult, extra = LF.ration_factor(w, name)                                 # an infant, a child, a pregnancy (D2-141, D2-145)
-        from cybertron2.engine import labour as LA
         wk = LA.work_need(p, today, name)                                       # work costs food (D4-103 phase 2)
         need, fall = NE.food(p, {"state": state, "cold": cold, "structure": b["structure"] if b is not None else None,
                                  "warm": b.get("warm", 1.0) if b is not None else 1.0,
                                  "hearth": bool(b["fittings"].get("hearth")) if b is not None else False,
                                  "fire": bool(b["fire"]) if b is not None else False, "gear": gear,
-                                 "open_fire": name in fires, "fire_gone": name in (rec.get("fire_out") or []),
+                                 "open_fire": name in n.fires, "fire_gone": name in (rec.get("fire_out") or []),
                                  "fed_on_road": (road.get("fed") or {}).get(name), "mult": mult, "extra": extra,
                                  "care_fed": rec["care"]["fed"].get(name), **({"work": wk} if wk else {})})
         place = w.place_of(("person", name))
@@ -125,11 +191,10 @@ def night(w) -> dict:
         if a["stage"] in LF.MINOR:                                             # then from its carers' hands (D2-141)
             stores += [w.hands(x) for x in LF.feeders(w, name) if w.hands(x) not in stores]
         hearth = b is not None and any(b["fittings"].get(f_) for f_ in FIRE) and bool(b["fire"])   # grain boiled at a lit fire (D2-60)
-        if state == "unsheltered" and name in fires:                          # at a fire in the open (D4-49, D2-159)
+        if state == "unsheltered" and name in n.fires:                        # at a fire in the open (D4-49, D2-159)
             hearth = True
         rawf = sorted({i for cid in stores for i, q in w.goods(cid).items() if q > 1e-9 and ITEMS.get(i, {}).get("cook")}) if not hearth else []
-        from cybertron2.engine import book as BK                                # the book at the meal: what first, the rations,
-        bm = BK.meal(w, name) if w.s.get("books") else {"first": [], "ration": 1.0, "skip": []}   # what is kept back (moment 4)
+        bm = BK.meal(w, name) if w.s.get("books") else {"first": [], "ration": 1.0, "skip": []}   # the book at the meal (moment 4)
         took = []                                                               # what was eaten, from where: the morning's line (D2-342)
         part = shares.get(w.household_of(name), 1.0) if float(bm["ration"]) >= 1.0 else 1.0
         want = need * float(bm["ration"])
@@ -171,33 +236,46 @@ def night(w) -> dict:
         if (cold or soaked) and state == "unsheltered" and w.rng("cold", w.d, name).random() < float(p["cold_starving"]) * max(fall, 0.5 if soaked else 0):
             w.apply("harm", place, person=name, hunger=-2)
             rec["cold_falls"].append(name)
-    if w.d < w.days - 1:
-        for name in w.living():
-            a = s["people"][name]
-            if a["missed"] >= 3:
-                k = a["missed"] - 2
-                hz = min(1.0, a["frailty"] + float(p["hazard"]["step"]) * (k - 1))
-                if w.rng("hazard", w.d, name).random() < hz or k >= int(p["hazard"]["max_rounds"]):
-                    place = w.place_of(("person", name))
-                    told = LF.death_told(w, name, where)                        # the household and the housemates (38.75)
-                    w.apply("die", place, person=name, cause="starvation")
-                    rec["deaths"].append(name)
-                    if place in s["nodes"]:
-                        w.event(place, "death", f"{name} died in the night, of hunger", target=name, salience=1.0,
-                                tags=["death", "food", "family"], **told)
-    rec["life"] = LF.night(w, today, rec, where)                              # conception, births, the young, old age (D2-138 to D2-150)
-    rec["deaths"] += rec["life"]["deaths"] + rec["life"]["old_age"]
-    off = {}
+
+
+def starvation(n: Night) -> None:
+    """Three nights missed and on: a death by hunger, by frailty, the step and the rounds (not on the run's last night)."""
+    w, s, p = n.w, n.w.s, n.w.p
+    if w.d >= w.days - 1:
+        return
+    for name in w.living():
+        a = s["people"][name]
+        if a["missed"] >= 3:
+            k = a["missed"] - 2
+            hz = min(1.0, a["frailty"] + float(p["hazard"]["step"]) * (k - 1))
+            if w.rng("hazard", w.d, name).random() < hz or k >= int(p["hazard"]["max_rounds"]):
+                place = w.place_of(("person", name))
+                told = LF.death_told(w, name, n.where)                        # the household and the housemates (38.75)
+                w.apply("die", place, person=name, cause="starvation")
+                n.rec["deaths"].append(name)
+                if place in s["nodes"]:
+                    w.event(place, "death", f"{name} died in the night, of hunger", target=name, salience=1.0,
+                            tags=["death", "food", "family"], **told)
+
+
+def life(n: Night) -> None:
+    """Conception, births, the young, old age (D2-138 to D2-150)."""
+    n.rec["life"] = LF.night(n.w, n.today, n.rec, n.where)
+    n.rec["deaths"] += n.rec["life"]["deaths"] + n.rec["life"]["old_age"]
+
+
+def spoilage(n: Night) -> None:
+    """Goods lost by condition in every container (D2-58, D2-87); a dead beast's flesh by its size (D4-52); a store's fish going
+    off kept for its smell (signs pass)."""
+    w, s = n.w, n.w.s
     from cybertron2.engine import stores as SR                                  # each store's portions read once, before the loss
-    _RATES.clear()
-    _RATES.update({bid: SR.rates(w, bid) for bid, b in sorted(s["buildings"].items()) if b.get("stock") in s["containers"]})
-    _RATES["_day"] = (id(w), w.d)
-    for cid, c in list(s["containers"].items()):                              # spoilage, by condition (D2-58, D2-87)
+    n.rates = {bid: SR.rates(w, bid) for bid, b in sorted(s["buildings"].items()) if b.get("stock") in s["containers"]}
+    for cid, c in list(s["containers"].items()):
         if c["kind"] == "hands" and not s["people"][c["of"]]["alive"]:
             continue
         flesh_by_size = c["kind"] == "carcass" and c.get("beast")
-        if flesh_by_size:                                                      # a dead beast's flesh by its size (D4-52, brief 3 §2);
-            _carcass_night(w, cid, c)                                          # its hide and tallow as goods are
+        if flesh_by_size:                                                      # its hide and tallow as goods are below
+            _carcass_night(w, cid, c)
         for item, q in list(c["goods"].items()):
             if flesh_by_size and item in ("meat", "rotting meat", "offal"):
                 continue
@@ -209,30 +287,51 @@ def night(w) -> dict:
                 continue
             if c["kind"] == "set" and (c.get("set") or {}).get("method") == "trap in water":   # alive in the water until
                 continue                                                                        # lifted (D2-211)
-            r, becomes = decay_rate(w, c, item)
+            r, becomes = decay_rate(w, c, item, n.rates)
             if q > 1e-9 and r > 0:
                 place = w.place_of(("container", cid))
                 lost = w.apply("destroy", place, src=cid, item=item, qty=round(q * min(1.0, r), 6), why="spoilt")
-                rec["spoiled"][item] = round(rec["spoiled"].get(item, 0.0) + lost, 4)
-                if c["kind"] == "stock" and item in GOING_OFF and lost > 1e-9:       # fish going off in a store: its smell, the
-                    off.setdefault(c["of"], {})[item] = off.get(c["of"], {}).get(item, 0.0) + lost   # morning after (signs pass)
+                n.rec["spoiled"][item] = round(n.rec["spoiled"].get(item, 0.0) + lost, 4)
+                if c["kind"] == "stock" and item in GOING_OFF and lost > 1e-9:
+                    n.off.setdefault(c["of"], {})[item] = n.off.get(c["of"], {}).get(item, 0.0) + lost
                 if becomes and lost > 1e-9:
                     w.apply("create", place, dst=cid, item=becomes, qty=lost, why="rot")
-    _RATES.clear()
-    PROC.finish(w, rec)                                                         # lots done after their nights, in their containers (u4 §5)
-    for bid, items in off.items():                                            # what went off, kept for its sign
+    n.rates = {}
+
+
+def lots(n: Night) -> None:
+    """Lots done after their nights, in their containers (u4 §5)."""
+    from cybertron2.engine import process as PROC
+    PROC.finish(n.w, n.rec)
+
+
+def going_off(n: Night) -> None:
+    """What went off in a store, kept for its sign the morning after."""
+    w, s = n.w, n.w.s
+    for bid, items in n.off.items():
         if bid in s["buildings"] and sum(items.values()) >= float(GOING_OFF_LEAST):
             w.apply("set", s["buildings"][bid]["node"], ref=("building", bid), field="spoilt",
                     value={"day": w.d, "items": {i: round(q, 3) for i, q in sorted(items.items())}})
-    for bid, b in s["buildings"].items():                                       # a camp falls in after its nights (D2-68)
-        if levelled:                                                            # shelter in levels: no fixed life (brief 4 §3)
-            break
+
+
+def camps_fall(n: Night) -> None:
+    """A camp falls in after its nights (D2-68); not with shelter in levels, which has no fixed life (brief 4 §3)."""
+    w, s = n.w, n.w.s
+    if n.levelled:
+        return
+    for bid, b in s["buildings"].items():
         if b.get("lasts_until") is not None and w.d >= b["lasts_until"] and b["condition"] > 0:
             w.apply("set", b["node"], ref=("building", bid), field="condition", value=0)
             w.apply("set", b["node"], ref=("building", bid), field="broke", value={"day": w.d, "to": 0})
             w.event(b["node"], "build", f"{b['name']} has fallen in", about=[f"building:{bid}"], salience=0.3, tags=["shelter"])
-    for bid, b in s["buildings"].items():                                       # breaks (H-5), by structure (D2-168)
-        if levelled:                                                            # in levels: wear and damage by the weather (brief 4 §3)
+
+
+def breaks(n: Night) -> None:
+    """Breaks (H-5) by structure (D2-168); in levels, wear and damage by the weather (brief 4 §3); a painted line on wattle fades."""
+    w, s, p, rec = n.w, n.w.s, n.w.p, n.rec
+    from cybertron2.engine import buildings as BL
+    for bid, b in s["buildings"].items():
+        if n.levelled:
             if not b.get("unfinished") and BL.level(b) > 0 and _wear_night(w, bid, b, p):
                 rec["breaks"].append(bid)
             continue
@@ -242,31 +341,66 @@ def night(w) -> dict:
             w.apply("set", b["node"], ref=("building", bid), field="broke", value={"day": w.d, "to": b["condition"]})
             rec["breaks"].append(bid)
             painted = [ln for ln in b.get("lines") or [] if ln.get("how") == "paint"]
-            if b["structure"] == "wattle" and painted:                         # a painted line on wattle fades with each break
+            if b["structure"] == "wattle" and painted:
                 gone = sorted(painted, key=lambda ln: (int(ln.get("day", -1)), int(ln["slot"])))[0]
                 w.apply("set", b["node"], ref=("building", bid), field="lines", value=[ln for ln in b["lines"] if ln is not gone])
                 ch = list(b.get("changes") or []) + [{"day": w.d, "text": f"the painted words {BL.spot_words(b, int(gone['slot']))} of "
                                                        f"{b['name']} have faded away with the damp", "by": None}]
                 w.apply("set", b["node"], ref=("building", bid), field="changes", value=ch[-20:])
-    _grow(w)
+
+
+def growth(n: Night) -> None:
+    """The land's growth and renewal."""
+    _grow(n.w)
+
+
+def fading(n: Night) -> None:
+    """Skill unpractised fades (D4-103 phase 2)."""
     from cybertron2.engine import labour as LA
-    LA.fade(w)                                                                  # skill unpractised fades (D4-103 phase 2)
+    LA.fade(n.w)
+
+
+def fields(n: Night) -> None:
+    """The fields' night: crops, soil, works."""
     from cybertron2.engine import farm as FM
-    rec["farm"] = FM.night(w)
-    from cybertron2.engine import wild as WL                                    # the wild layer, with its pack only (D2-199)
-    WL.night(w, rec)
-    from cybertron2.engine import gear as GE                                    # gear rots by time and condition (u3 §3.2)
-    gone = GE.rot_night(w)
+    n.rec["farm"] = FM.night(n.w)
+
+
+def wild(n: Night) -> None:
+    """The wild layer, with its pack only (D2-199)."""
+    from cybertron2.engine import wild as WL
+    WL.night(n.w, n.rec)
+
+
+def gear_rot(n: Night) -> None:
+    """Gear rots by time and condition (u3 §3.2)."""
+    from cybertron2.engine import gear as GE
+    gone = GE.rot_night(n.w)
     if gone:
-        rec["gear"] = gone
-    for oid, o in s["offers"].items():                                          # offers lapse (money_and_markets.md)
+        n.rec["gear"] = gone
+
+
+def offers_lapse(n: Night) -> None:
+    """Offers lapse (money_and_markets.md): to a person at nightfall when the offerer has gone; to anyone, until its day."""
+    w, s = n.w, n.w.s
+    for oid, o in s["offers"].items():
         if not o["open"]:
             continue
         gone = s["people"][o["by"]]["at"] != o["node"] or not s["people"][o["by"]]["alive"]
-        if gone or (o.get("until") is not None and o["until"] <= w.d):         # to a person: at nightfall; to anyone: while
-            w.apply("close_offer", o["node"], offer=oid, why="lapsed")        # the offerer stays, or until its day
-    s["log"].append(rec)
-    return rec
+        if gone or (o.get("until") is not None and o["until"] <= w.d):
+            w.apply("close_offer", o["node"], offer=oid, why="lapsed")
+
+
+def logged(n: Night) -> None:
+    """The night's record kept in the world's log."""
+    n.w.s["log"].append(n.rec)
+
+
+NIGHT = (("weather", weather), ("fights", fights), ("departed", departed), ("sleep", sleep), ("house fires", house_fires),
+         ("containers", containers), ("outdoor fires", outdoor_fires), ("care", care), ("meals", meals),
+         ("starvation", starvation), ("life", life), ("spoilage", spoilage), ("lots", lots), ("going off", going_off),
+         ("camps fall", camps_fall), ("breaks", breaks), ("growth", growth), ("fading", fading), ("fields", fields),
+         ("wild", wild), ("gear rot", gear_rot), ("offers lapse", offers_lapse), ("logged", logged))   # the night's parts, in order
 
 
 def departures(w, today) -> list:
@@ -304,7 +438,7 @@ def departures(w, today) -> list:
     return out
 
 
-def decay_rate(w, c, item) -> tuple:
+def decay_rate(w, c, item, rates=None) -> tuple:
     """A good's loss tonight in its container (economy/goods.md "Decay", D2-87): its rate in a house, times the keeping fittings (D2-45,
     D2-58) in a store, the conditions of a thing at a spot (open, dry or wet; buried) and the season and the frost; and what the lost
     share becomes in the open. Hands keep the rate in hand. Returns (share, becomes)."""
@@ -313,7 +447,7 @@ def decay_rate(w, c, item) -> tuple:
     season, cold = w.calendar()["season"], w.cold(node)
     if c["kind"] == "stock":                                                    # by portion: its space and container (u5 §3)
         from cybertron2.engine import stores as SR
-        rr = (_RATES.get(c["of"]) if _RATES.get("_day") == (id(w), w.d) else None)
+        rr = (rates or {}).get(c["of"])                                    # read once a store for the night's spoilage
         if rr is None:
             rr = SR.rates(w, c["of"])
         return rr.get(item, 0.0), None
@@ -328,9 +462,6 @@ def decay_rate(w, c, item) -> tuple:
         return spoil_rate(w.p, item, cond, season, cold), table.get("becomes")
     from cybertron2.engine import stores as SR                                  # in hand: fresh foods x1.5 without a creel (u5 §3)
     return SR.in_hand_rate(w, c["of"], item, season, cold) if c["kind"] == "hands" else spoil_rate(w.p, item, "hand", season, cold), None
-
-
-_RATES = {}                                                                     # a night's store rates, read once a store (u5)
 
 
 def spoil_rate(p, item, where, season, cold, fittings=()) -> float:
