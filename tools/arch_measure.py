@@ -36,7 +36,8 @@ OWNERS = {
     "containers": ("engine/owners/goods.py",),
     "people": ("engine/owners/people.py",),
     "buildings": ("engine/features/building/state.py",),
-    "parcels": ("engine/owners/parcels.py", "engine/features/farming/state.py"),  # its stocks and ground; a field's holdings (farming's)
+    "parcels": ("engine/owners/parcels.py",),                    # its stocks and ground
+    "farming": ("engine/features/farming/state.py",),            # each parcel's crop, soil and holdings (s["farming"]["crops"], DA-24)
     "wild": ("engine/features/wild/",),
     "mind": ("engine/minds.py",),
 }
@@ -60,7 +61,7 @@ FACETS = {("containers", f): "engine/owners/dead.py" for f in ("cairn", "cairn_d
          {("parcels", "works"): "engine/features/farming/farm.py"}
 
 # The world's state keys that are records.
-KINDS = ("acts", "agreements", "books", "buildings", "claims", "containers", "events", "herds", "institutions", "know", "life",
+KINDS = ("acts", "agreements", "books", "buildings", "claims", "containers", "events", "farming", "herds", "institutions", "know", "life",
          "mind", "nodes", "offers", "parcels", "people", "roads", "waters", "wild")
 
 # A view's live records, by the method that returns them.
@@ -72,7 +73,7 @@ PRIMS = {
     "transfer": "containers", "create": "containers", "destroy": "containers", "wear": "containers", "new_thing": "containers",
     "set_thing": "containers", "lay": "containers", "unlay": "containers", "gear_night": "containers", "rot": "containers",
     "mend": "containers",
-    "draw": "parcels", "reap": "parcels", "add_res": "parcels", "set_res": "parcels", "set_share": "parcels", "shares": "parcels", "plots": "parcels",
+    "draw": "parcels", "reap": "farming", "add_res": "parcels", "set_res": "parcels", "set_share": "farming", "shares": "farming", "plots": "parcels",
     "raise": "buildings",
     "new_herd": "herds", "split_herd": "herds",
     "admit": "institutions", "leave": "institutions", "found": "institutions", "office": "institutions", "learn": "know",
@@ -460,7 +461,7 @@ def slot_kinds(module="cybertron2.engine.features.wild.package") -> int:
 # ---------------------------------------------------------------------------------------------------------------------- features
 # The locality queue (DA-24): a feature carved whole has one public interface module; code outside its folder imports only that,
 # and reads none of its records. Counted per feature from the syntax tree.
-FEATURE_RECORDS = {"herding": ("herds",), "farming": (), "building": ("buildings",), "wild": (), "woods": (), "life": ()}
+FEATURE_RECORDS = {"herding": ("herds",), "farming": ("farming",), "building": ("buildings",), "wild": (), "woods": (), "life": ()}
 FEATURE_INTERFACE = {"herding": "api", "farming": "api", "wild": "api"}           # feature -> its interface module's name in its folder (e.g. "herding": "api"), once it has one
 
 
