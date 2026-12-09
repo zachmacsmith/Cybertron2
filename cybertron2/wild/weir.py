@@ -4,6 +4,7 @@ state (its sections, its gap) is read by layer.is_weir, layer.sections and layer
 from __future__ import annotations
 
 from cybertron2.engine import acting as AC
+from cybertron2.engine.owners import buildings as BD
 
 import math
 
@@ -101,7 +102,7 @@ def part(here, mind, a, party, part):
         next(sc for sc in secs if not sc.get("foot"))["foot"] = True
     else:
         next(sc for sc in secs if sc["m"] == "wattle")["m"] = "timber"
-    here.apply("set", ref=("building", bid), field="sections", value=secs)
+    here.do(WL.sections_now, bid, secs)
     here.event("build", f"{here.name} finished {what} on {b['name']}", actor=here.name, about=[f"building:{bid}"], salience=0.4,
                tags=["building", "fishing"])
     return f"You finished {what} on {b['name']}: it now has {len(secs)} section{'s' if len(secs) != 1 else ''}."
@@ -149,7 +150,6 @@ def repair(here, bid, m):
     """Mending a weir (D2-210): its worst section a level, for `mend` of that section's build (by its place and material, with its
     footing: gear.py) in materials (at least one of each) when the mending starts, and its work, two units an action. None for a
     building that is not a weir."""
-    from cybertron2.engine import buildings as BL
     from cybertron2.engine.data import WATER_WORKS
     b = here.buildings()[bid]
     if not WL.is_weir(b):
@@ -168,18 +168,14 @@ def repair(here, bid, m):
         md = {"units_left": round(float(c["units"]) * float(W["mend"]), 2), "day": here.day, "section": j}
     md["units_left"] = round(max(0.0, float(md["units_left"]) - 2 * m), 2)
     if md["units_left"] > 1e-9:
-        here.apply("set", ref=("building", bid), field="mending", value=md)
+        here.do(BD.mending, bid, md)
         return f"You worked on mending {b['name']}: about {show(md['units_left'])} units of work left."
-    here.apply("set", ref=("building", bid), field="mending", value=None)
+    here.do(BD.mending, bid, None)
     j = int(md.get("section", 0))
     secs[j]["level"] = min(5, int(secs[j]["level"]) + 1)
-    here.apply("set", ref=("building", bid), field="sections", value=secs)
-    best = max(int(sc["level"]) for sc in secs)
-    here.apply("set", ref=("building", bid), field="level", value=best)
-    here.apply("set", ref=("building", bid), field="level_since", value=here.day)
-    if BL.COND_OF_LEVEL[best] != int(b["condition"]):
-        here.apply("set", ref=("building", bid), field="condition", value=BL.COND_OF_LEVEL[best])
-    return f"You mended a section of {b['name']}: it is now {BL.LEVELS[int(secs[j]['level'])]}."
+    here.do(WL.sections_now, bid, secs)
+    here.do(BD.at_level, bid, max(int(sc["level"]) for sc in secs))
+    return f"You mended a section of {b['name']}: it is now {BD.LEVELS[int(secs[j]['level'])]}."
 
 
 # ---------------------------------------------------------------------- the gap (the `sets` slot)
@@ -247,14 +243,13 @@ def set_gap(here, mind, a):
 # ---------------------------------------------------------------------- as a building is seen (the `building_lines` slot)
 def building_line(here, b) -> str:
     """A weir's or a mill's gap as it stands, a weir's sections and its crew (brief 5 §3, §3a; D2-210)."""
-    from cybertron2.engine import buildings as BL
     out = ""
     if here.wild.has_gap(b):
         out += (f"; its gap {WL.gap(b)}" if WL.is_weir(b) else
                 "; its hatches " + ("shut, the water held above the dam" if WL.gap(b) == "shut" else "drawn, the water let past"))
         if WL.is_weir(b):
             secs = WL.sections(b)
-            words = [("stone-footed " if sc.get("foot") else "") + sc["m"] + f" {BL.LEVELS[int(sc['level'])]}" for sc in secs]
+            words = [("stone-footed " if sc.get("foot") else "") + sc["m"] + f" {BD.LEVELS[int(sc['level'])]}" for sc in secs]
             out += f"; {len(secs)} section{'s' if len(secs) != 1 else ''} ({', '.join(words)})"
             if b.get("weir_work"):
                 out += f"; {PART_WORDS.get(b['weir_work']['part'], 'work')} under way"

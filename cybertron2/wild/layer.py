@@ -12,6 +12,7 @@
 Hunts, groups near people, traces and signs come in phase 3 (wild_layer.md §6).
 """
 from __future__ import annotations
+from cybertron2.engine.owners import buildings as BD
 from cybertron2.engine.owners import dead as DE
 from cybertron2.engine.owners import goods as GO
 from cybertron2.engine.owners import herds as HO
@@ -3041,6 +3042,11 @@ def mills(w, node) -> list:
             and (b.get("fittings") or {}).get("water wheel") and has_gap(w, b)]
 
 
+def sections_now(w, at, bid, secs) -> None:
+    """A weir's sections now (D2-210): worn tonight, mended, built or rebuilt in timber."""
+    w.apply("set", at, ref=("building", bid), field="sections", value=secs)
+
+
 def sections(b) -> list:
     """A weir's sections (D2-210) as [{"m": wattle | timber, "foot": a stone footing, "level": 5 to 0}], first to last: position decides
     share and hold, material wear and cost (wild/gear.py, W-69). A material's name alone is a sound section of it at the building's
@@ -3117,12 +3123,11 @@ def _weir_wear(w, m, bid, b, flow) -> list:
         lost.append(n)
         sc["level"] = max(0, int(sc["level"]) - n)
     if any(lost):
-        w.apply("set", node, ref=("building", bid), field="sections", value=secs)
+        sections_now(w, node, bid, secs)
         best = max(int(sc["level"]) for sc in secs)
         if best != BL.level(b):
             BL.set_level(w, node, bid, best)
-        w.apply("set", node, ref=("building", bid), field="broke", value={"day": w.d, "level": best, "by": [flow] + (["ice"] if ice > 1 else []),
-                                                                          "sections": lost})
+        BD.broke(w, node, bid, level=best, by=[flow] + (["ice"] if ice > 1 else []), sections=lost)
     return lost
 
 
