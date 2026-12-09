@@ -826,8 +826,7 @@ def _grow(w):
     p = w.p
     season = w.calendar()["season"]
     done = set()                                                                         # a body's stock is renewed once (D2-229)
-    ctx_of = {k: PKG.ref(r) for k, r in PKG.slot("renewal_context")}
-    after_of = {k: PKG.ref(r) for k, r in PKG.slot("renewal_after")}
+    ctx_of, after_of = RN.CONTEXT, RN.AFTER                                             # a package rule's own (renewal)
     for pid, par in w.s["parcels"].items():
         for key, r in par["res"].items():
             rule = RN.of(key, r)                                                         # woods: forests.night (D2-156)

@@ -161,11 +161,20 @@ def response(key, res=None) -> float:
     return float(RESPONSES.get(b, b)) if isinstance(b, str) else float(b)
 
 
+CONTEXT: dict = {}                                                  # a package rule's context at night: (w, parcel id, season) -> fields
+AFTER: dict = {}                                                    # after a package rule's night (willow's K back in spring)
+
+
 def _packages() -> None:
-    """The packages' renewal rules (the `renewal` slot: name, ref), regrown by night._grow as the core's nightly rules."""
+    """The packages' renewal rules (the `renewal` slot: a record per rule, QA-67), regrown by night._grow as the core's nightly
+    rules."""
     global NIGHTLY
-    for name, ref in PKG.slot("renewal"):
-        RULES[name] = PKG.ref(ref)
+    for name, rec in PKG.records("renewal"):
+        RULES[name] = rec["rule"]
+        if "context" in rec:
+            CONTEXT[name] = rec["context"]
+        if "after" in rec:
+            AFTER[name] = rec["after"]
         NIGHTLY = NIGHTLY + (name,)
 
 

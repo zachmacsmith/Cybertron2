@@ -50,6 +50,7 @@ from cybertron2.engine.owners import people as PE
 from cybertron2.engine.owners import sets as SE
 from cybertron2.engine.data import FITTING_ALIAS, ITEMS, PHYSICS, RESOURCES, SEASONS, TOOLS, WEAPONS
 from cybertron2.engine import labour as LA
+from cybertron2.engine import packages as PKG
 from cybertron2.engine import packs as PK
 from cybertron2.engine import waters as WA
 from cybertron2.engine.schema import WORLD_SCHEMA
@@ -134,6 +135,7 @@ class World:
     def __init__(self, spec: dict):
         self.spec = renamed(spec)
         PK.of(self)                                                             # a world's packs_off is checked when it is built
+        PKG.check()                                                             # and the packages' declared parts (QA-67)
         self.seed = int(spec.get("seed", 1))
         self.days = int(spec["days"])
         self.p = merge(PHYSICS, spec.get("physics") or {})
@@ -823,7 +825,6 @@ PRIMITIVES.update({                                                            #
 def seed_places(w, spec) -> None:
     """Places, their parcels and what lies on them; parcels adjoin both ways."""
     s = w.s
-    from cybertron2.engine import packages as PKG
     stocked = PKG.calls("stocked")                                     # a package's switches on what is stocked (`stocked`)
     farming = PK.on({"pack": "farming"}, PK.of(w))                   # farming switched off: no field works or crop (W-69)
     for nid, n in spec["nodes"].items():
@@ -1057,7 +1058,6 @@ SEED_STEPS = (
 
 def seed_steps() -> tuple:
     """The seed steps in order: the core's, with each package's (the `seed` slot: name, ref, after) after the step it names."""
-    from cybertron2.engine import packages as PKG
     out = list(SEED_STEPS)
     for name, ref, after in PKG.slot("seed"):
         at = next((i for i, (k, _) in enumerate(out) if k == after), None)

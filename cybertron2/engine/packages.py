@@ -21,9 +21,7 @@ The slots, each built when a feature first needed it (target.md §15 item 6), an
 | `parcel_context` | refs (here, parcel id, parcel, context): fields a package sets on a parcel's sign context | signs |
 | `facts` | refs (here, add): signs a package adds after the place's own facts | signs.facts |
 | `practised` | refs (mind) -> set: readings a package gives one (a row's `knows`) | perceive.practised |
-| `renewal` | (name, ref (params, res, ctx) -> S): a nightly renewal rule | renewal.RULES |
-| `renewal_context` | (rule, ref (w, parcel id, season) -> fields): a package rule's context at night | night._grow |
-| `renewal_after` | (rule, ref (w, parcel, parcel id, key, res, context)): after a package rule's night | night._grow |
+| `renewal` | (name, {rule, context?, after?}): a nightly renewal rule, one record (`RECORDS`) | renewal |
 | `ready` | refs (here, tech, row, parcel id, parcel, draws) -> words, '' (ready) or None: a package's readiness of a parcel | knowledge.ready |
 | `sound` | refs (building) -> bool or None: whether a building is sound by a package's own measure | knowledge.ready |
 | `fitting_rate` | refs (here, building, fittings) -> factor: a package's rate on work at a building's fittings | verbs (make) |
@@ -78,8 +76,6 @@ class Package:
     facts: tuple = ()
     practised: tuple = ()
     renewal: tuple = ()
-    renewal_context: tuple = ()
-    renewal_after: tuple = ()
     ready: tuple = ()
     sound: tuple = ()
     fitting_rate: tuple = ()
@@ -110,6 +106,15 @@ class Package:
     work_check: tuple = ()
 
 
+# The keyed records (QA-67): a slot whose entries are (key, {part: ref}), each part declared once here with the positional
+# arguments the core calls it with and whether a record must have it. `packages()` checks the shape with no import; `check()`
+# resolves every part and checks it takes those arguments.
+RECORDS = {
+    "renewal": {"rule": (3, True),                     # (params, res, context) -> S
+                "context": (3, False),                 # (w, parcel id, season) -> fields for the rule's context
+                "after": (6, False)},                  # (w, parcel, parcel id, key, res, fields): after the rule's night
+}
+
 _LOADED: tuple | None = None
 _REFS: dict = {}
 
@@ -122,7 +127,34 @@ def packages() -> tuple:
         names = [p.name for p in _LOADED]
         if len(set(names)) != len(names):
             raise ValueError(f"two packages share a name: {names}")
+        for name, parts in RECORDS.items():
+            _shape(name, parts, [x for p in _LOADED for x in getattr(p, name)])
     return _LOADED
+
+
+def _shape(name, parts, entries) -> None:
+    """A keyed slot's entries: each (key, {part: ref}) with known parts, the required ones there, and no key twice."""
+    keys = [k for k, _ in entries]
+    if len(set(keys)) != len(keys):
+        raise ValueError(f"slot {name!r}: a key given twice: {keys}")
+    for k, rec in entries:
+        unknown = set(rec) - set(parts)
+        missing = {x for x, (_, req) in parts.items() if req} - set(rec)
+        if unknown or missing:
+            raise ValueError(f"slot {name!r}, {k!r}: unknown parts {sorted(unknown)}, missing {sorted(missing)}")
+
+
+def check() -> None:
+    """Every declared part resolved and taking the arguments the core passes it (run once the engine is imported)."""
+    import inspect
+    for name, parts in RECORDS.items():
+        for k, rec in slot(name):
+            for part, path in rec.items():
+                n = parts[part][0]
+                try:
+                    inspect.signature(ref(path)).bind(*range(n))
+                except TypeError as e:
+                    raise TypeError(f"slot {name!r}, {k!r}: {part} {path} does not take {n} arguments: {e}") from None
 
 
 def ref(path: str):
@@ -144,3 +176,8 @@ def slot(name: str) -> list:
 def calls(name: str) -> list:
     """A slot of references, resolved."""
     return [ref(x) for x in slot(name)]
+
+
+def records(name: str) -> list:
+    """A keyed slot's records, each part resolved: [(key, {part: object})]."""
+    return [(k, {part: ref(path) for part, path in rec.items()}) for k, rec in slot(name)]

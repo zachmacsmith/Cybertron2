@@ -1,4 +1,4 @@
-"""The wild package's nightly renewal (the `renewal`, `renewal_context` and `renewal_after` slots): the shallows (u1 §2; D2-317) and
+"""The wild package's nightly renewal (the `renewal` slot: a record per rule): the shallows (u1 §2; D2-317) and
 wild willow (u3 §1.1)."""
 from __future__ import annotations
 from cybertron2.engine.owners import parcels as PA
