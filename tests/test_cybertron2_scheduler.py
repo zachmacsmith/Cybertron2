@@ -3,11 +3,11 @@ journal's steps; its borders (only the run uses it)."""
 import ast
 import pathlib
 
-from cybertron2.engine import branch as BR, day as DY, scheduler as SC
+from cybertron2.engine import branch as BR, day as DY, scheduler as SCH
 
 
 def test_events_run_by_day_then_time_then_the_order_they_were_put_on():
-    s = SC.Scheduler()
+    s = SCH.Scheduler()
     s.at(1, 500, "b")
     s.at(0, 900, "a")
     s.at(1, 500, "c")
@@ -16,14 +16,14 @@ def test_events_run_by_day_then_time_then_the_order_they_were_put_on():
 
 
 def test_a_recurring_event_comes_again_each_day_until_the_end():
-    s = SC.Scheduler()
+    s = SCH.Scheduler()
     s.at(2, 10, "tick", every=1)
     s.at(3, 5, "once")
     assert [(e.day, e.name) for e in s.run(5)] == [(2, "tick"), (3, "once"), (3, "tick"), (4, "tick")]
 
 
 def test_the_days_events_keep_their_order_and_the_journal_reads_the_same_steps():
-    s = SC.Scheduler()
+    s = SCH.Scheduler()
     s.daily(3, [(n, t, st) for n, t, st, _ in DY.DAY])
     got = [(e.name, e.step) for e in s.run(5)]
     one = [(n, st) for n, _, st, _ in DY.DAY]

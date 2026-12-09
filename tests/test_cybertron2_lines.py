@@ -202,9 +202,9 @@ def test_the_fill_finds_fields_an_ox_team_and_a_herd_and_names_their_keepers(fil
 def test_every_id_wanted_can_produce_has_a_template(filled):
     """G66: nothing is skipped silently: every id `wanted` gives anyone on the fixture or in Eelmouth (base, people, head's, the
     livelihoods' bands and specialisms, keeper lines, HL, neighbours) is a template or a neighbour line of a built livelihood."""
-    from cybertron2.specs import make_eelmouth as M
+    from cybertron2.specs import make_eelmouth as MKE
     w, rep = filled
-    ew, erep = M.remake()
+    ew, erep = MKE.remake()
     for world, r in ((w, rep), (ew, erep)):
         for n in world["agents"]:
             for i in FDR.wanted(world, n, r):
@@ -488,8 +488,8 @@ def test_eelmouth_is_unchanged_by_the_new_templates():
     """Eelmouth's founders hold the same lines (its fisher and salter wiring as it was): FI13 and FI14 wait on bone and dressing,
     SA7 on a saltmarsh the Brooks do not hold."""
     import yaml
-    from cybertron2.specs import make_eelmouth as M
-    w, rep = M.remake()
+    from cybertron2.specs import make_eelmouth as MKE
+    w, rep = MKE.remake()
     old = yaml.safe_load(open("cybertron2/specs/nutrition/eelmouth.yaml"))
     for n, a in w["agents"].items():
         assert [x["text"] for x in a.get("kept") or []] == [x["text"] for x in old["agents"][n].get("kept") or []], n

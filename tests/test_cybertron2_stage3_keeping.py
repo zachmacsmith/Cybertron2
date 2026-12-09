@@ -510,8 +510,8 @@ def test_the_rules_block_and_the_evening_carry_the_book():
     sys_ = PR.system_prompt(Here(w, head), Mind(w, head))
     assert "standing rules" in sys_ and "1. whoever has time: tend at the Smokehouse" in sys_ and BK.GRAMMAR in sys_
     assert "(say, gather firewood)" not in sys_
-    from cybertron2.engine import evening as EV
-    assert "rule" in EV.NIGHT_VERBS
+    from cybertron2.engine import evening as EVE
+    assert "rule" in EVE.NIGHT_VERBS
 
 
 def test_old_kinds_are_dropped_and_old_conditions_read():

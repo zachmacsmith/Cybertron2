@@ -158,8 +158,8 @@ def test_a_stranger_who_takes_the_catch_leaves_a_trace_for_the_setter():
 
 # ---------------------------------------------------------------------- the remembered line (§4.3)
 def _lying(w, who):
-    from cybertron2.engine import prompt as P
-    return P._things_lines(Here(w, who), Mind(w, who))
+    from cybertron2.engine import prompt as PR
+    return PR._things_lines(Here(w, who), Mind(w, who))
 
 
 def test_a_remembered_set_thing_never_says_empty_unless_seen_so_and_says_when_it_was_seen():

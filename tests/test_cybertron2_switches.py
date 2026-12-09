@@ -95,7 +95,7 @@ def test_with_farming_off_nothing_farming_resolves_or_is_seeded():
 def test_a_world_keeps_its_own_packs_when_another_is_built_after_it():
     """Each world's packs are its own (build plan 1.1): building a second world with farming off leaves the first's acts, words
     and schema reading the first's packs, and there is no current world to fall back on."""
-    from cybertron2.engine import prompt as P
+    from cybertron2.engine import prompt as PR
     on = World(_spec(HAMLET))
     on.s["today"] = DY.blank_today()
     who = sorted(on.living())[0]
@@ -111,7 +111,7 @@ def test_a_world_keeps_its_own_packs_when_another_is_built_after_it():
         r = str(e)
     assert "say which seed to sow" in r, r
     assert KN.resolve("sow", packs=here.packs) == "sow" and V.item_of("green grain", here.packs) == "green grain"
-    assert "wooden plough" in P.schema_for(here, mind)["properties"]["actions"]["items"]["properties"]["item"]["enum"]
+    assert "wooden plough" in PR.schema_for(here, mind)["properties"]["actions"]["items"]["properties"]["item"]["enum"]
     with pytest.raises(TypeError):
         PK.on({"pack": "farming"}, None)
 
