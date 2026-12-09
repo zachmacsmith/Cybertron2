@@ -15,7 +15,7 @@ grouped here by the proposed parts, which are not decided (QA-1).
 - DA-14 (written in world_rules.md): the body and a person's needs are the overhaul's, built by arch.
 - DA-22: the kernel's records are the ones it holds for everyone; a feature's records are owned inside that feature.
 - DA-23: every feature lives in one folder under the engine.
-- DA-24: The restructure's goal is locality: an agent changing one feature reads that feature's folder and a few small interfaces, nothing else; being able to switch a feature off matters less. The work follows the locality queue (herding carved; farming and herding uncoupled through physical quantities at the parcel; farming carved with its fields moved to s['farming'] keyed by parcel; building carved; the wild behind a public interface and its layer split; the engine's imports of its tools removed), then the remaining physical features carved one at a time (smallest import count first), then interfaces on the parts that are not features (society, minds, the day, the body and needs). Every feature carved keeps rules A to E: one public interface module (enforced by a syntax-tree ratchet), carved whole (its acts, sign rows, night steps, prompt lines, seed steps, forwarders and tests in its folder), typed fields declared once and checked at load, no new slot for a feature every world has (the core may call its interface by name; only the wild and the woods need be removable), and done when outside code imports only its interface, reads none of its records, reaches it only through the interface or a slot, and one small real change touches only its folder. These features are not packages: no manifest, no unplug test. No new general structure beyond the pair's physical quantities. This queue replaces DA-20's order where they differ; DA-19 and DA-21 still hold. **(replaced by DA-24: rewrite this line)**
+- DA-24: a feature is carved whole into its folder with one public interface module; code outside imports only that module, reads none of the feature's records, and reaches it only through the interface (the core may call it by name) or a slot. Its rows' and records' fields are declared once, typed, and checked at load. Only the wild and the woods must be removable; other features have no manifest and no unplug test. The parts every feature passes through (society, minds, the day, the body and needs) get one public interface each and hold no feature's code.
 
 ## Mechanics
 
@@ -42,4 +42,4 @@ grouped here by the proposed parts, which are not decided (QA-1).
 - Goods with identity (WA-1): whether it is built as proposed (QA-40); an act naming no piece (QA-41); a gear item as an identity
   kind (QA-42); every per-unit state as explicit pieces (QA-43).
 
-*Current as of 9 Dec 2026: D4-34, D4-35, D2-72, D2-74, DA-14, DA-22, DA-23.*
+*Current as of 9 Dec 2026: D4-34, D4-35, D2-72, D2-74, DA-14, DA-22, DA-23, DA-24.*
