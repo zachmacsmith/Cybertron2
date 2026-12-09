@@ -363,14 +363,7 @@ def night(w, rec) -> None:
             have = fuel_have(w.s["containers"], w.s["buildings"], bid)
             lit = sm.get("tended") == w.d and have + 1e-9 >= need
             if lit:                                                           # its store first, then the woodpile at its door
-                left = need
-                for fc in fuel_cids(w.s["containers"], w.s["buildings"], bid):
-                    h = min(left, FO.heat_of(w.goods(fc)))
-                    if h > 1e-9:
-                        FO.burn(w, node, fc, round(h, 6), why="smoke fire")
-                        left -= h
-                    if left <= 1e-9:
-                        break
+                FO.burn(w, node, fuel_cids(w.s["containers"], w.s["buildings"], bid), need, why="smoke fire")
             w.apply("set", node, ref=("building", bid), field="smoke", value={**sm, "night": w.d, "lit": bool(lit), "had": True,
                                                                              "fuel": round(need, 4)})
             for x in fire:

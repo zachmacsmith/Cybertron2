@@ -122,7 +122,7 @@ def house_fires(n: Night) -> None:
             else:
                 heat = house_heat(p, b, w.cold(b["node"]))               # one room, one fire (D4-93); the node's night (D4-109)
             piles = [cid for cid, c in s["containers"].items() if c.get("kind") == "pile" and c.get("door") == bid and not c.get("hidden")]
-            if any(FO.burn(w, b["node"], cid, heat) for cid in [b["stock"]] + piles):
+            if any(FO.burn(w, b["node"], [cid], heat) for cid in [b["stock"]] + piles):
                 lit = True
                 if b["structure"] == "camp" and fire_goes_out(w, ("camp", bid), rings > 0, b["node"]):
                     rec.setdefault("fire_out", []).extend(sleepers)              # cooked on, but cold by morning (D4-83)
@@ -592,7 +592,7 @@ def open_fires(w, today, where, rec) -> set:
             if not queue or n in warmed:
                 continue
             place = w.place_of(("person", n))
-            if FO.burn(w, place, w.hands(n), float(hp["open"]) * weather_fuel(w, place), why="fire"):
+            if FO.burn(w, place, [w.hands(n)], float(hp["open"]) * weather_fuel(w, place), why="fire"):
                 rec.setdefault("open_fire", []).append(n)
                 by = [n] + [x for x in queue if x != n and x not in warmed][: int(hp["share"]) - 1]
                 warmed.update(by)

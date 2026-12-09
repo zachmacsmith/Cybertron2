@@ -11,6 +11,7 @@ from __future__ import annotations
 
 from cybertron2.engine.data import FORESTS, ITEMS
 from cybertron2.engine import environment as EV
+from cybertron2.engine.owners import goods as GO
 from cybertron2.engine.data import PHYSICS
 from cybertron2.engine.data import RESOURCES
 
@@ -126,22 +127,13 @@ def fuel_order() -> list:
     return list(PHYSICS["heat"]["order"])
 
 
-def burn(w, place, cid, heat, why="fire", order=None) -> float:
-    """Burn fuel from a container for `heat`, by the order (firewood, then timber, then charcoal: D2-157); all or nothing. Returns
-    the heat got (0 if there was not enough)."""
-    g = w.goods(cid)
+def burn(w, place, stores, heat, why="fire", order=None) -> float:
+    """Burn fuel for `heat` from containers in order, each by the fuel order (firewood, then timber, then charcoal: D2-157), all or
+    nothing: used up through the goods' owner (LR-1). Returns the heat got (0 if there was not enough)."""
     order = order or fuel_order()
-    if heat_of(g, order) + 1e-9 < heat:
+    if sum(heat_of(w.goods(cid), order) for cid in stores) + 1e-9 < heat:
         return 0.0
-    left = heat
-    for item in order:
-        if left <= 1e-9:
-            break
-        h = float(ITEMS[item]["heat"])
-        q = min(g.get(item, 0.0), left / h)
-        if q > 1e-9:
-            w.apply("destroy", place, src=cid, item=item, qty=round(q, 6), why=why)
-            left -= q * h
+    GO.use_up(w, place, stores, order, heat, worth=lambda i: float(ITEMS[i]["heat"]), why=why)
     return heat
 
 
