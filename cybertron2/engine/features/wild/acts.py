@@ -3,6 +3,8 @@ work.Work and leaves on it what came of it; the verb closes the act."""
 from __future__ import annotations
 
 from cybertron2.engine.features.wild import layer as WL
+from cybertron2.engine.features.wild import hunting as WHU
+from cybertron2.engine.features.wild import groups as WGR
 from cybertron2.engine.features.wild import carrion as WCA
 from cybertron2.engine.features.wild import notices as WNO
 from cybertron2.engine.features.wild import willow as WI
@@ -23,7 +25,7 @@ def take(w) -> None:
         from cybertron2.engine.features.wild import parties as HP
         w.word = HP.record(w.here, w.mind, w.tech, w.key, w.place_name, w.out, w.m, w.a)
         return
-    _, w.word, w.after = WL.take(w.here, w.mind, w.tech, w.key, w.place_name, w.out, w.m, w.y, w.a)
+    _, w.word, w.after = WHU.take(w.here, w.mind, w.tech, w.key, w.place_name, w.out, w.m, w.y, w.a)
 
 
 def den(w) -> None:
@@ -56,7 +58,7 @@ def site(w) -> None:
 
 def shut(w) -> None:
     """Hens shut in for the night (wild_layer.md, wave 2)."""
-    w.word, w.success = WL.shut(w.here), True
+    w.word, w.success = WGR.shut(w.here), True
 
 
 def guard(w) -> None:
@@ -66,7 +68,7 @@ def guard(w) -> None:
 
 def watch(w) -> None:
     """A night watch over a field (wild_layer.md, D2-199)."""
-    w.word, w.success = WL.watch(w.here, w.key, w.y, w.place_name, w.a), True
+    w.word, w.success = WGR.watch(w.here, w.key, w.y, w.place_name, w.a), True
 
 
 def meet(here, pid):

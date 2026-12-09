@@ -6,6 +6,7 @@ from __future__ import annotations
 
 from cybertron2.engine.signs import event_context, spot_rows
 from cybertron2.engine.features.wild import layer as WL
+from cybertron2.engine.features.wild import groups as WGR
 from cybertron2.engine.features.wild import methods as MT
 from cybertron2.engine.features.wild import river as RV
 from cybertron2.engine.features.wild import runs as RU
@@ -158,7 +159,7 @@ def eaten(here, add) -> None:
         scale = min(1.5, share / 0.01)
         rows = [dict(r, own=r["own"] * scale) for r in EATEN_SIGNS[food]]
         if food == "crops":
-            for pid in WL._fields(here._w, here.node)[:2]:
+            for pid in WGR._fields(here._w, here.node)[:2]:
                 p = here.parcels()[pid]
                 x = event_context(here, p["name"], rec["day"])
                 _emit(here, rows, x, [f"parcel:{pid}"], pid, add, "wildeat", dict(place=p["name"]), age)
