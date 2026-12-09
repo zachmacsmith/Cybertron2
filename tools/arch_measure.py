@@ -40,6 +40,7 @@ OWNERS = {
     "farming": ("engine/features/farming/state.py",),            # each parcel's crop, soil and holdings (s["farming"]["crops"], DA-24)
     "wild": ("engine/features/wild/",),
     "mind": ("engine/minds.py",),
+    "roads": ("engine/features/roads/",),                     # a road's record (s["roads"]): roads' folder (the roads carve)
 }
 
 # Fields of a record that are another owner's, by (kind, field), written by the generic setters (set, set_thing, gear_night) only

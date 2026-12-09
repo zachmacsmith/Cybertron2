@@ -28,7 +28,7 @@ WRITES = {  # per record kind: places that change it from outside its owner
     "offers": 5,
     "parcels": 1,
     "people": 12,
-    "roads": 4,
+    "roads": 0,
     "unknown": 5,
     "waters": 0,
     "wild": 1,
@@ -51,7 +51,7 @@ READS = {  # per record kind: places that reach it from outside its owner
     "offers": 9,
     "parcels": 367,
     "people": 218,
-    "roads": 49,
+    "roads": 38,
     "unknown": 0,
     "waters": 8,
     "wild": 8,
@@ -229,7 +229,9 @@ READS = {  # per record kind: places that reach it from outside its owner
 # core already formed); imports inside functions 298 -> 294 (every inner roads import hoisted, the interface being a leaf).
 # roads' signs into roads (9 Dec, the roads carve): the largest cycle 49 -> 50 (roads/signs.py, moved from signs.py, loaded on first
 # use through roads' interface and reading it, as herding's, farming's and building's signs are).
-OTHER = {"largest import cycle": 50, "imports inside functions": 294, "wild imports out of its folder": 106, "modules wild imports": 33, "wild slot kinds": 19,
+# roads' seed step into roads (9 Dec, the roads carve): the largest cycle 50 -> 51 (roads/seed.py, moved from world.py, loaded on first
+# use through roads' interface and reading it).
+OTHER = {"largest import cycle": 51, "imports inside functions": 294, "wild imports out of its folder": 106, "modules wild imports": 33, "wild slot kinds": 19,
          "core reads of the packages": 42,
          "woods imports out of its folder": 7, "modules woods imports": 7, "woods slot kinds": 5}
 
@@ -244,7 +246,7 @@ FEATURES = {
     "wild": {"core": 1, "features": 0, "outside": 3, "names": 21, "past interface": 0, "reads": 0},
     "woods": {"core": 0, "features": 0, "outside": 2, "names": 4, "past interface": 0, "reads": 0},   # its interface (api.py), 9 Dec
     "life": {"core": 10, "features": 1, "outside": 3, "names": 23, "past interface": 0, "reads": 0},   # its interface (api.py)
-    "roads": {"core": 4, "features": 2, "outside": 0, "names": 15, "past interface": 0, "reads": 41},   # its interface (api.py), the roads carve: past it 6 -> 0
+    "roads": {"core": 4, "features": 2, "outside": 0, "names": 14, "past interface": 0, "reads": 38},   # its interface (api.py), the roads carve: past it 6 -> 0; its seed step in (names 15 -> 14, reads 41 -> 38)
 }
 
 
