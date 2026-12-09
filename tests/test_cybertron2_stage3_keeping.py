@@ -44,7 +44,7 @@ def store(w, bid):
 
 
 def lots(w, bid=None):
-    return PROC.lots(w, bid)
+    return PROC.lots(w.s["containers"], bid)
 
 
 def night(w):
@@ -116,13 +116,13 @@ def test_room_is_250_kg_a_set_and_a_done_lot_holds_it_until_taken_down():
     assert "You hung 250 kg of fish" in r and "(9 units)" in r and "The rest (50 kg) is still to hand" in r, r
     assert V.cost(Here(w, me), {"do": "make", "what": "smoke fish", "qty": 5}) == 1     # the room left takes nothing: the floor
     night(w)
-    assert PROC.room(w, "smokehouse", "keeping smoke") < 1e-6                   # done, still on the racks
+    assert PROC.room(w.s["containers"], w.s["buildings"], "smokehouse", "keeping smoke") < 1e-6                   # done, still on the racks
     r = do(w, me, do="make", what="smoke fish")
     assert r.startswith("Refused") and "the smoke racks in the Smokehouse are full" in r and "waiting to be taken down" in r, r
     assert V.cost(Here(w, me), {"do": "move", "from": "the Smokehouse", "item": "smoked fish"}) == 2   # 121 kg at 120 a unit
     r = do(w, me, do="move", item="smoked fish", **{"from": "the Smokehouse"})
     assert r.startswith("You took down 121.2 kg of smoked fish from the racks in the Smokehouse into its store"), r
-    assert PROC.room(w, "smokehouse", "keeping smoke") > 249.9
+    assert PROC.room(w.s["containers"], w.s["buildings"], "smokehouse", "keeping smoke") > 249.9
 
 
 def test_the_fuel_is_by_the_kg_loaded_and_short_fuel_kills_the_night():
@@ -131,7 +131,7 @@ def test_the_fuel_is_by_the_kg_loaded_and_short_fuel_kills_the_night():
     hand(w, me, fish=250)
     r = do(w, me, do="make", what="smoke fish", qty=9)
     assert "only 10 bundles of firewood are there of about 37.5 it wants" in r, r
-    assert abs(PROC.fuel_tonight(w, "smokehouse") - 37.5 * 0.5) < 1e-9
+    assert abs(PROC.fuel_tonight(w.s["containers"], "smokehouse") - 37.5 * 0.5) < 1e-9
     rec = night(w)
     assert rec["smokehouse"]["smokehouse"]["lit"] is False
     assert store(w, "smokehouse")["firewood"] == 10.0                           # all or none
@@ -248,7 +248,7 @@ def test_flax_rets_in_water_a_night_and_on_the_grass_three():
     r = do(w, me, do="make", what="ret flax", at=w.s["parcels"][water]["name"])
     assert "50 kg of flax to ret: done after 1 night" in r and "(1 unit)" in r, r
     night(w)
-    c = next(iter(PROC.lots(w, pid=water).values()))
+    c = next(iter(PROC.lots(w.s["containers"], pid=water).values()))
     assert c["lot"]["done"] == 0 and abs(c["goods"]["retted flax"] - 40.0) < 1e-6 or c["lot"]["out"] == 0
 
 

@@ -161,9 +161,9 @@ def test_a_surplus_is_smoked_at_the_racks_and_the_fire_tended_after(arms):
     out = play(w, [head], chores=True)[head]
     assert any(r.startswith("By the household's rule 1: You hung") for r in out), out
     assert any(r.startswith("By the household's rule 4: You moved") and "firewood" in r for r in out), out
-    lots = PROC.lots(w, sh, done=False)
+    lots = PROC.lots(w.s["containers"], sh, done=False)
     assert lots and sum(PROC.waiting_kg(c) for c in lots.values()) == pytest.approx(30, abs=0.5)
-    assert PROC.fuel_have(w, sh) >= PROC.fuel_tonight(w, sh)
+    assert PROC.fuel_have(w.s["containers"], w.s["buildings"], sh) >= PROC.fuel_tonight(w.s["containers"], sh)
     w.s["buildings"][sh]["smoke"]["tended"] = -1                               # a day on: the fire wants tending again
     out = play(w, [head], chores=True)[head]
     assert any("By the household's rule 2: You tended the fire" in r for r in out), out
@@ -187,7 +187,7 @@ def test_a_smokehouse_fire_reaches_no_house_and_its_smoked_fish_is_brought_home(
     V.do(Here(w, head), Mind(w, head), {"do": "make", "what": "smoke fish"})
     N.night(w)                                                                # done: it stays on the racks (u4 B8)
     w = at_day(w, AUTUMN + 1)
-    done = sum(PROC.done_kg(c) for c in PROC.lots(w, sh, done=True).values())
+    done = sum(PROC.done_kg(c) for c in PROC.lots(w.s["containers"], sh, done=True).values())
     assert done > 11.0
     out = play(w, [head], chores=True)[head]                                   # the book's rule 3 takes it down into the house
     assert any("rule 3: You took down" in r for r in out), out

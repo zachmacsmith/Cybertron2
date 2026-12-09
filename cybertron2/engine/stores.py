@@ -308,7 +308,7 @@ def vermin_portions(w, bid) -> list:
     pt = portions(b, goods, book_keeps(w, bid), w.calendar()["season"], w.cold(b["node"]))
     out = [(x["item"], x["qty"], x["kind"]) for x in pt["portions"] if x["item"] in VERMIN]
     out += [(i, q, "floor") for i, q in pt["left"].items() if i in VERMIN]
-    for cid, c in PROC.lots(w, bid).items():
+    for cid, c in PROC.lots(w.s["containers"], bid).items():
         if c.get("in") == bid:
             out += [(i, float(q), "smoke loft") for i, q in sorted(c["goods"].items()) if i in VERMIN and q > 1e-9]
     return out

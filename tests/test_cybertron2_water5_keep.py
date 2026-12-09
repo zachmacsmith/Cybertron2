@@ -43,7 +43,7 @@ def store(w, bid):
 
 def racks(w, bid=None):
     """The lots in the processing containers (u4, W-99: a lot record in place of the rack)."""
-    return PROC.lots(w, bid)
+    return PROC.lots(w.s["containers"], bid)
 
 
 def night(w):
@@ -100,7 +100,7 @@ def test_a_40_meat_glut_loses_far_more_with_only_the_hearth_rack():
     fed(w, "Reed")
     store(w, "reed_house").update({"meat": 40.0})
     for d in range(6):                                                         # a batch of 8 a night, as the rack allows, taken down
-        if PROC.lots(w, "reed_house", done=True):                              # each morning (u4: a done lot stays on its rack)
+        if PROC.lots(w.s["containers"], "reed_house", done=True):                              # each morning (u4: a done lot stays on its rack)
             do(w, "Odo", do="move", item="dried meat", **{"from": "Reed House"})
         if KN.available(Here(w, "Odo"), "meat") > 1e-6:
             do(w, "Odo", do="make", what="dry meat")

@@ -5,6 +5,8 @@ one, lower its number here in the same commit; a change that raises one is refus
 - generic set: writes through the untyped `apply("set", ...)` primitive instead of a named one.
 - mind writers: files that touch `s["mind"]` (the target is one, the Minds owner).
 - world imports: engine modules world.py imports.
+- here imports: names here.py imports from the package's other modules (the view is the kernel's gateway and should name no
+  feature; each forwarder to a feature adds one).
 - data layers: writes onto a table in data.py after its own rows: each layer of a `_joined` composition, and any top-level patch
   (a call, a loop, a write into a subscript).
 - data feature imports: names data.py imports from feature modules to fill its tables.
@@ -19,10 +21,11 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 PKG = ROOT / "cybertron2"
 
 CEILING = {
-    "._w": 74,
+    "._w": 65,
     "generic set": 188,
     "mind writers": 2,
     "world imports": 55,
+    "here imports": 74,
     "data layers": 19,
     "data feature imports": 6,
 }
@@ -44,6 +47,14 @@ def count_set() -> int:
 
 def count_mind_writers() -> int:
     return sum(1 for p in _py() if 's["mind"]' in p.read_text())
+
+
+def count_here_imports() -> int:
+    n = 0
+    for s in ast.walk(ast.parse((PKG / "engine" / "here.py").read_text())):
+        if isinstance(s, ast.ImportFrom) and s.module and s.module.startswith("cybertron2"):
+            n += len(s.names)
+    return n
 
 
 def count_world_imports() -> int:
@@ -90,6 +101,7 @@ COUNTS = {
     "generic set": count_set,
     "mind writers": count_mind_writers,
     "world imports": count_world_imports,
+    "here imports": count_here_imports,
     "data layers": count_data_layers,
     "data feature imports": count_data_feature_imports,
 }

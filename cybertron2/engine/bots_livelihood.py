@@ -614,10 +614,10 @@ def _keeper(day, p, coming, season, flow, supper) -> None:
         _book(day, p, sh)
         work = 0.0
         if sh:
-            room = PROC.room(w, sh, "keeping smoke")
+            room = PROC.room(w.s["containers"], w.s["buildings"], sh, "keeping smoke")
             hang = min(max(0.0, fish), room)
-            work += hang / 30.0 + (1.0 if hang > 1e-6 or PROC.lots(w, sh, done=False) else 0.0)
-            work += sum(PROC.done_kg(c) for c in PROC.lots(w, sh, done=True).values()) / 120.0
+            work += hang / 30.0 + (1.0 if hang > 1e-6 or PROC.lots(w.s["containers"], sh, done=False) else 0.0)
+            work += sum(PROC.done_kg(c) for c in PROC.lots(w.s["containers"], sh, done=True).values()) / 120.0
             fish -= hang
         salt = day.reach("salt")
         if fish >= float(s["salt_least"]) and salt >= 1:
@@ -625,7 +625,7 @@ def _keeper(day, p, coming, season, flow, supper) -> None:
             fish -= min(fish, salt * 4)
         p.reserve = int(math.ceil(work - 1e-9))
         if day.fits("hearth"):
-            room = PROC.room(w, home, "hearth rack")
+            room = PROC.room(w.s["containers"], w.s["buildings"], home, "hearth rack")
             if fish >= float(s["dry_least"]) and room >= float(s["dry_least"]) and day.knows("dry fish"):
                 p.add("b", {"do": "make", "what": "dry fish"}, 1)
                 fish -= min(fish, room)

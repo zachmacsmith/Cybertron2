@@ -322,6 +322,11 @@ class Here:
     def stock(self, bid) -> dict:
         return dict(self._w.goods(self.buildings()[bid]["stock"]))
 
+    def at_building(self, bid) -> dict:
+        """The containers of a building here: its store, and what lies in it or at its door: {container id: container}."""
+        b = self.buildings()[bid]
+        return {cid: c for cid, c in self._w.s["containers"].items() if cid == b["stock"] or c.get("in") == bid or c.get("door") == bid}
+
     def remains(self) -> dict:
         return {cid: c for cid, c in self._w.s["containers"].items() if c["kind"] == "remains" and c["node"] == self.node
                 and any(q > 1e-9 for q in c["goods"].values())}
@@ -486,19 +491,6 @@ class Here:
         log = self._w.s.get("log") or []
         return BK.morning_lines(self._w, self.name) + BK.day_lines(self._w, (log[-1].get("book") if log else None) or {}, self.name)
 
-    def take_down_units(self, bid, item=None, qty=None) -> int:
-        from cybertron2.engine import process as PROC
-        return PROC.take_down_units(self._w, bid, item, qty)
-
-    # the processing containers (u4; process.py) and the brine spring (brief 5 §4b; keeping.py)
-    def lot_room(self, bid, proc) -> float:
-        from cybertron2.engine import process as PROC
-        return PROC.room(self._w, bid, proc)
-
-    def done_lots(self, bid) -> dict:
-        """The done lots in or at a building here (u4): {thing id: thing} (W-102: a `move` from it takes one down)."""
-        from cybertron2.engine import process as PROC
-        return PROC.lots(self._w, bid, done=True)
 
 
     def river_parcel(self, pid) -> bool:

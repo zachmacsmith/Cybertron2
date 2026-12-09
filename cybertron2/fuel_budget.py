@@ -201,13 +201,13 @@ def run(world_path, days=None, smokehouse=None, salter=None, glut=40.0, every=8,
                 made["gluts"] += 1
             name = w.s["buildings"][bid]["name"]
             acts = []
-            if PROC.lots(w, bid, done=True):                                   # a done lot taken down (u4: it stays on the racks)
+            if PROC.lots(w.s["containers"], bid, done=True):                                   # a done lot taken down (u4: it stays on the racks)
                 acts.append({"do": "move", "item": f"smoked {catch}", **{"from": name}})
-            if PROC.lots(w, bid, done=False):
+            if PROC.lots(w.s["containers"], bid, done=False):
                 acts.append({"do": "work", "what": "tend the smoke"})
             elif w.goods(w.hands(who)).get(catch, 0.0) > 1e-6:
                 acts.append({"do": "make", "what": f"smoke {catch}"})
-            if PROC.fuel_have(w, bid) < 4 * max(PROC.fuel_tonight(w, bid), 1.0):
+            if PROC.fuel_have(w.s["containers"], w.s["buildings"], bid) < 4 * max(PROC.fuel_tonight(w.s["containers"], bid), 1.0):
                 acts += [{"do": "gather", "what": "firewood"}, {"do": "gather", "what": "firewood"},
                          {"do": "move", "item": "firewood", "to": "store", "at": name}]
             plans[who] = acts + plans[who]

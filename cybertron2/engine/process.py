@@ -144,10 +144,11 @@ def waiting(item) -> bool:
     return any(x[0] == item for r in PROCESSES.values() for x in r["in"].values())
 
 
-def lots(w, bid=None, pid=None, done=None) -> dict:
-    """The lots in or at a building (or on a parcel), not hidden: {thing id: thing}; `done` True or False to choose."""
+def lots(cs, bid=None, pid=None, done=None) -> dict:
+    """The lots among some containers (the world's, or a building's here) in or at a building (or on a parcel), not hidden:
+    {thing id: thing}; `done` True or False to choose."""
     out = {}
-    for cid, c in w.s["containers"].items():
+    for cid, c in cs.items():
         lt = c.get("lot")
         if not lt or c.get("hidden") or c.get("kind") != "pile":
             continue
@@ -187,16 +188,16 @@ def capacity(b, proc) -> float:
     return sum(float(F[f].get("holds_kg", 0)) * int(fit.get(f) or 0) for f in F if proc in (F[f].get("process") or []))
 
 
-def room(w, bid, proc) -> float:
+def room(cs, bs, bid, proc) -> float:
     """kg more the containers of a building take for a process: their capacity less what every lot there holds (one set of racks is
-    shared by a keeping smoke and a hard cure)."""
-    b = w.s["buildings"][bid]
+    shared by a keeping smoke and a hard cure). `cs`, `bs`: the containers and buildings to read (the world's, or here's)."""
+    b = bs[bid]
     cap = capacity(b, proc)
     if cap <= 0:
         return 0.0
     from cybertron2.engine.data import FITTINGS as F
     procs = {p for f in F if proc in (F[f].get("process") or []) and (b.get("fittings") or {}).get(f) for p in F[f]["process"]}
-    used = sum(held_kg(c) for c in lots(w, bid).values() if c["lot"]["process"] in procs)
+    used = sum(held_kg(c) for c in lots(cs, bid).values() if c["lot"]["process"] in procs)
     return max(0.0, cap - used)
 
 
@@ -204,27 +205,27 @@ def is_smokehouse(b) -> bool:
     return bool((b.get("fittings") or {}).get("smoke racks"))
 
 
-def fuel_cids(w, bid) -> list:
+def fuel_cids(cs, bs, bid) -> list:
     """Where a smokehouse's fire takes its wood: its store, then the woodpile at its door (as a hearth's, D4-89)."""
-    b = w.s["buildings"][bid]
-    return [b["stock"]] + [cid for cid, c in sorted(w.s["containers"].items()) if c.get("kind") == "pile" and c.get("door") == bid
+    b = bs[bid]
+    return [b["stock"]] + [cid for cid, c in sorted(cs.items()) if c.get("kind") == "pile" and c.get("door") == bid
                            and not c.get("hidden") and not c.get("lot")]
 
 
-def fuel_tonight(w, bid) -> float:
+def fuel_tonight(cs, bid) -> float:
     """The heat tonight's fire wants: over the building's lots of a fire row still waiting, kg loaded x the row's fuel / its nights,
     in bundles of firewood at their heat (u4 §4, Departure 11)."""
     out = 0.0
-    for c in lots(w, bid, done=False).values():
+    for c in lots(cs, bid, done=False).values():
         r = PROCESSES[c["lot"]["process"]]
         if r.get("fire"):
             out += float(c["lot"]["kg"]) * float(r["fuel"]) / max(1, int(c["lot"]["nights"]))
     return round(out * FIRE_HEAT, 4)
 
 
-def fuel_have(w, bid) -> float:
+def fuel_have(cs, bs, bid) -> float:
     from cybertron2.engine import forests as FO
-    return sum(FO.heat_of(w.goods(cid)) for cid in fuel_cids(w, bid))
+    return sum(FO.heat_of(cs[cid]["goods"]) for cid in fuel_cids(cs, bs, bid))
 
 
 def bundles(heat) -> float:
@@ -240,7 +241,7 @@ def _nights(n) -> str:
     return f"{n} night{'s' if n != 1 else ''}"
 
 
-def _left_words(c, day) -> str:
+def _left_words(c) -> str:
     lt = c["lot"]
     left = max(1, int(lt["nights"]) - int(lt.get("had", 0)))
     return "done tomorrow" if left == 1 else f"{left} nights left"
@@ -259,22 +260,22 @@ def refuse_load(here, tech, bid) -> str:
     if r.get("structures") and b.get("structure") not in r["structures"]:
         return (f"a hard cure needs the long cool smoke of a timber or stone smokehouse; the fire in {b['name']} hangs too close and "
                 "hot")
-    if room(here._w, bid, process_of(tech)) <= 1e-6:
-        return full_words(here._w, bid, process_of(tech))
+    if room(here.at_building(bid), here.buildings(), bid, process_of(tech)) <= 1e-6:
+        return full_words(here.at_building(bid), here.buildings(), bid, process_of(tech))
     return ""
 
 
-def full_words(w, bid, proc) -> str:
+def full_words(cs, bs, bid, proc) -> str:
     """'the smoke racks in the Smoke Hut are full: 160 kg of fish smoking, done tomorrow; 90 kg smoked, waiting to be taken down'."""
-    b = w.s["buildings"][bid]
-    on = lots(w, bid)
+    b = bs[bid]
+    on = lots(cs, bid)
     wait = [c for c in on.values() if c["lot"].get("done") is None]
     done = [c for c in on.values() if c["lot"].get("done") is not None and done_kg(c) > 1e-6]
     what = "smoke racks" if is_smokehouse(b) else "rack at its fire"
     bits = []
     if wait:
         bits.append(f"{_n(sum(waiting_kg(c) for c in wait))} kg of {what_of(wait)} {'smoking' if is_smokehouse(b) else 'drying'}, "
-                    f"{min((_left_words(c, w.d) for c in wait), key=len)}")
+                    f"{min((_left_words(c) for c in wait), key=len)}")
     if done:
         bits.append(f"{_n(sum(done_kg(c) for c in done))} kg {PROCESSES[done[0]['lot']['process']]['word']}, waiting to be taken down")
     return f"the {what} in {b['name']} {'are' if what.endswith('s') else 'is'} full" + (": " + "; ".join(bits) if bits else "")
@@ -283,7 +284,6 @@ def full_words(w, bid, proc) -> str:
 def load(here, tech, bid, gives, site_name) -> tuple:
     """A loading (u4 §6): the goods `gives` (the waiting good, kg) hung as one lot in the building's container; the fire lit for
     tonight for a fire row. Returns (thing id, head, tail): "You hung {head} (n units){tail}"."""
-    w = here._w
     proc = process_of(tech)
     r = PROCESSES[proc]
     b = here.buildings()[bid]
@@ -299,10 +299,10 @@ def load(here, tech, bid, gives, site_name) -> tuple:
     if bid not in here.homes_here():                                           # one's own house is known without it (4c §6.4)
         here.remember_thing(dst, "put")
     here.apply("create", dst=dst, item=wait, qty=kg, why=tech)
-    left = room(w, bid, proc)
+    left = room(here.at_building(bid), here.buildings(), bid, proc)
     if r.get("fire"):
         light(here, bid)
-        need, have = fuel_tonight(w, bid), fuel_have(w, bid)
+        need, have = fuel_tonight(here.at_building(bid), bid), fuel_have(here.at_building(bid), here.buildings(), bid)
         fuel = (f"The fire is lit for tonight and wants about {_n(bundles(need))} bundles of firewood ({_n(bundles(have))} there)."
                 if have + 1e-9 >= need else
                 f"The fire is lit for tonight, but {'there is no firewood in it or at its door' if have <= 1e-9 else f'only {_n(bundles(have))} bundles of firewood are there of about {_n(bundles(need))} it wants'}: "
@@ -348,17 +348,16 @@ def tend(here, bid) -> str:
     and finds too little there for tonight puts what is short in from their hands (u4 §6)."""
     from cybertron2.engine import forests as FO
     from cybertron2.engine.world import Refused
-    w = here._w
     b = here.buildings()[bid]
-    wait = [c for c in lots(w, bid, done=False).values() if PROCESSES[c["lot"]["process"]].get("fire")]
+    wait = [c for c in lots(here.at_building(bid), bid, done=False).values() if PROCESSES[c["lot"]["process"]].get("fire")]
     if not wait:
-        if lots(w, bid):
+        if lots(here.at_building(bid), bid):
             raise Refused(f"nothing is smoking in {b['name']}: what hangs there is done, and needs no fire")
         raise Refused(f"nothing is hanging in the smoke in {b['name']}: hang a lot first (make smoke fish, or smoke meat)")
     if (b.get("smoke") or {}).get("tended") == here.day:
         raise Refused(f"the fire in {b['name']} is already tended for tonight")
-    need, fed = fuel_tonight(w, bid), ""
-    short = need - fuel_have(w, bid)
+    need, fed = fuel_tonight(here.at_building(bid), bid), ""
+    short = need - fuel_have(here.at_building(bid), here.buildings(), bid)
     if short > 1e-9:
         for item in FO.fuel_order():
             have = float(here.carried().get(item, 0.0))
@@ -371,12 +370,12 @@ def tend(here, bid) -> str:
                 if short <= 1e-9:
                     break
     light(here, bid)
-    have = fuel_have(w, bid)
+    have = fuel_have(here.at_building(bid), here.buildings(), bid)
     fuel = (f"firewood there for tonight ({_n(bundles(need))} bundles of {_n(bundles(have))})" if have + 1e-9 >= need else
             f"but not enough firewood there for tonight ({_n(bundles(need))} bundles needed, {_n(bundles(have))} there): the fire will "
             "die unless some is brought")
     return (f"You tended the fire in {b['name']} and banked it for the night{fed}: {_n(sum(waiting_kg(c) for c in wait))} kg of "
-            f"{what_of(wait)} smoking, {min((_left_words(c, here.day) for c in wait), key=len)}; {fuel}.")
+            f"{what_of(wait)} smoking, {min((_left_words(c) for c in wait), key=len)}; {fuel}.")
 
 
 def take_down(here, bid, item=None, qty=None, to=None, units=None) -> tuple:
@@ -384,10 +383,9 @@ def take_down(here, bid, item=None, qty=None, to=None, units=None) -> tuple:
     household's buildings here), at 120 kg a unit. Only one's household's lots, unless named (Q-80: then it is taking).
     Returns (kg taken down, words). `units`: at most so much work (a chore's spare), else all."""
     from cybertron2.engine.world import Refused
-    w = here._w
     b = here.buildings()[bid]
     mine = here.household()
-    on = [(cid, c) for cid, c in lots(w, bid, done=True).items() if done_kg(c) > 1e-6 and (item is None or c["lot"]["into"] == item)]
+    on = [(cid, c) for cid, c in lots(here.at_building(bid), bid, done=True).items() if done_kg(c) > 1e-6 and (item is None or c["lot"]["into"] == item)]
     if not on:
         raise Refused(f"nothing done hangs in {b['name']} to take down" + (f" ({item})" if item else ""))
     own = [(cid, c) for cid, c in on if c["lot"].get("household") == mine or c["lot"].get("by") == here.name]
@@ -418,9 +416,9 @@ def take_down(here, bid, item=None, qty=None, to=None, units=None) -> tuple:
     return got, f"You took down {_n(got)} kg of {what} from the racks in {b['name']} {dname} ({round(got / WORK['take down'], 2):g} units of work)."
 
 
-def take_down_units(w, bid, item=None, qty=None) -> int:
+def take_down_units(cs, bid, item=None, qty=None) -> int:
     """The act's units (the 1-unit floor, O-2): ceil(kg / 120)."""
-    kg = sum(done_kg(c) for c in lots(w, bid, done=True).values() if item is None or c["lot"]["into"] == item)
+    kg = sum(done_kg(c) for c in lots(cs, bid, done=True).values() if item is None or c["lot"]["into"] == item)
     if qty is not None:
         kg = min(kg, float(qty))
     return max(1, int(math.ceil(kg / WORK["take down"] - 1e-9)))
@@ -437,7 +435,7 @@ def night(w, rec) -> None:
     from cybertron2.engine.data import PHYSICS
     P = PHYSICS["smokehouse"]
     by_b = {}
-    for cid, c in lots(w, done=False).items():
+    for cid, c in lots(w.s["containers"], done=False).items():
         by_b.setdefault(c.get("in") or c.get("door") or ("parcel", c.get("parcel")), []).append(cid)
     for key in sorted(by_b, key=str):
         cids = by_b[key]
@@ -453,12 +451,12 @@ def night(w, rec) -> None:
         rest = [x for x in cids if x not in fire]
         if fire and not b.get("unfinished"):
             sm = dict(b.get("smoke") or {})
-            need = fuel_tonight(w, bid)
-            have = fuel_have(w, bid)
+            need = fuel_tonight(w.s["containers"], bid)
+            have = fuel_have(w.s["containers"], w.s["buildings"], bid)
             lit = sm.get("tended") == w.d and have + 1e-9 >= need
             if lit:                                                           # its store first, then the woodpile at its door
                 left = need
-                for fc in fuel_cids(w, bid):
+                for fc in fuel_cids(w.s["containers"], w.s["buildings"], bid):
                     h = min(left, FO.heat_of(w.goods(fc)))
                     if h > 1e-9:
                         FO.burn(w, node, fc, round(h, 6), why="smoke fire")
@@ -512,7 +510,7 @@ def finish(w, rec) -> None:
     """A lot that has had its nights becomes its output (u4 §5 step 5), after the night's loss: its waiting good destroyed and the
     output created at the row's ratio; it stays in its container (Departure 6); `done` and `got` recorded for the book's states and the
     morning lines; rec["lots"] for the record."""
-    for cid, c in lots(w, done=False).items():
+    for cid, c in lots(w.s["containers"], done=False).items():
         lt = c["lot"]
         if int(lt.get("had", 0)) < int(lt["nights"]):
             continue
@@ -618,9 +616,8 @@ def house_lines(here, bid) -> list:
     """What a household knows of its containers in a building without a roll (u4 §7; brief 4c §6.4): what waits and its nights, what is
     done and waiting to be taken down, the fire tended today and its fuel, a night it died; the room. Facts, never advice; lower case,
     without a full stop."""
-    w = here._w
     b = here.buildings()[bid]
-    on = lots(w, bid)
+    on = lots(here.at_building(bid), bid)
     out = []
     smoke = is_smokehouse(b)
     at = "on the smoke racks" if smoke else "on the rack by the hearth" if (b.get("fittings") or {}).get("hearth") else "on the rack by the fire at its door"
@@ -633,7 +630,7 @@ def house_lines(here, bid) -> list:
             if q > 1e-6:
                 what = f"{lt['item']} smoking" if lt["process"] == "keeping smoke" else (
                     f"{lt['item']} on the racks for a hard cure" if lt["process"] == "hard cure" else f"{lt['item']} drying")
-                out.append(f"{at}: {_n(q)} kg of {what}, {_left_words(c, here.day)}{by}")
+                out.append(f"{at}: {_n(q)} kg of {what}, {_left_words(c)}{by}")
         else:
             q = done_kg(c)
             if q > 1e-6:
@@ -648,13 +645,13 @@ def house_lines(here, bid) -> list:
     if smoke and wait:
         out.append("the fire tended today" if sm.get("tended") == here.day else
                    "the fire not tended today: it dies tonight unless someone tends it")
-        need, have = fuel_tonight(w, bid), fuel_have(w, bid)
+        need, have = fuel_tonight(here.at_building(bid), bid), fuel_have(here.at_building(bid), here.buildings(), bid)
         out.append(f"firewood for tonight's fire ({_n(bundles(need))} bundles needed, {_n(bundles(have))} there)" if have + 1e-9 >= need else
                    f"not enough firewood for tonight's fire ({_n(bundles(need))} bundles needed, {_n(bundles(have))} there)")
     elif smoke and on and sm.get("tended") == here.day:
         out.append(f"the {what_of(list(on.values()))} on the racks have had their smoke: more fire does them no good")   # W-111
     if smoke:
-        left = room(w, bid, "keeping smoke")
+        left = room(here.at_building(bid), here.buildings(), bid, "keeping smoke")
         cap = capacity(b, "keeping smoke")
         out.append("the racks are empty" if left >= cap - 1e-6 else "the racks are full" if left <= 1e-6 else f"room on the racks for {_n(left)} kg more")
     return out
@@ -665,12 +662,12 @@ def states(w, household, bid) -> dict:
     {"done": kg done waiting, "in process": kg waiting, "room": kg of room on its racks, "full": bool, "fire out": the fire died last
     night with something waiting}."""
     b = w.s["buildings"][bid]
-    on = lots(w, bid)
+    on = lots(w.s["containers"], bid)
     wait = sum(waiting_kg(c) for c in on.values() if c["lot"].get("done") is None)
     done = sum(done_kg(c) for c in on.values() if c["lot"].get("done") is not None and c["lot"].get("household") == household)
     procs = sorted({p for f, d in __import__("cybertron2.engine.data", fromlist=["FITTINGS"]).FITTINGS.items()
                     if (b.get("fittings") or {}).get(f) for p in (d.get("process") or [])})
-    rm = max([room(w, bid, p) for p in procs] or [0.0])
+    rm = max([room(w.s["containers"], w.s["buildings"], bid, p) for p in procs] or [0.0])
     sm = b.get("smoke") or {}
     return {"done": round(done, 4), "in process": round(wait, 4), "room": round(rm, 4), "full": bool(procs) and rm <= 1e-6,
             "fire out": bool(sm.get("night") == w.d - 1 and not sm.get("lit") and any(c["lot"].get("out") == w.d - 1 for c in on.values()))}
@@ -706,10 +703,10 @@ def salt(here, tech, bid, kg) -> str:
     head = f"You salted {_n(kg)} kg of {item}{short} ({work}): {_n(kg)} kg of {into}"
     if b is None:
         return head + ", in your hands, packed in its salt." + V._drew_words(here, start)
-    pt = SR.portions(b, here._w.goods(b["stock"]))
+    pt = SR.portions(b, here.stock(bid))
     tub = sum(x["qty"] for x in pt["portions"] if x["item"] == into and x["kind"] in ("salting tub", "barrel"))
     if tub > 1e-6:
-        cs = SR.containers_in(here._w.goods(b["stock"]))
+        cs = SR.containers_in(here.stock(bid))
         cap = sum(SR.CONTAINERS[k]["holds"] * n for k, n in cs.items() if k in ("salting tub", "barrel"))
         used = sum(x["qty"] * float(__import__("cybertron2.engine.data", fromlist=["ITEMS"]).ITEMS.get(x["item"], {}).get("weight", 1))
                    for x in pt["portions"] if x["kind"] in ("salting tub", "barrel"))

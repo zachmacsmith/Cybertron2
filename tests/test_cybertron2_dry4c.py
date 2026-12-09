@@ -37,7 +37,7 @@ def store(w, bid):
 
 def racks(w):
     """The lots on the racks (u4, W-99: a lot record in place of the rack)."""
-    return PROC.lots(w)
+    return PROC.lots(w.s["containers"])
 
 
 def night(w):
