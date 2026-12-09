@@ -188,6 +188,7 @@ Rebuilt from the files on 5 Nov (status and owner as each file states them; 37.2
 | [stable_engine_for_runs.md](stable_engine_for_runs.md) | the engine as it stands tidied, usable and pinned for comparative runs between models: faults fixed with module tests, no silent failure, other sessions' fixes merged, the records reconciled, a tag | stable (from 37.2) | discussion (24 Nov); scope settled by Zach (Q-101, Q-100); being built on W-111 |
 | [enforcement_redesign.md](enforcement_redesign.md) | record-keeping to enforcement redesign: three-layer CI/hooks architecture (write-time ruff, required path-aware ci-gate PR workflow, deep bot replays/snapshots/nightly), mechanical anti-overfitting guard (DV-4), bot-rendered views on main, diff-only hygiene ratchet, and two-tier ask filter; folds W-65, WA-6, and WV-5 | critic | discussion (8 Dec, thread WR-1). Design only; nothing built. |
 | [wild_split.md](wild_split.md) | the wild split by what calls what: ecology, near, plants, taking, river (with the weir), willow out; four package capabilities first | arch | discussion |
+| [core_events.md](core_events.md) | a death, a birth, plots changing hands and a building raised: each primitive keeps its own record, every other owner answers through after-hooks in an order declared once | arch | discussion |
 
 ## Log of ideas and their outcomes
 
