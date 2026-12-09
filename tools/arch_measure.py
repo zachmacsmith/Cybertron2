@@ -37,11 +37,17 @@ OWNERS = {
     "mind": ("engine/minds.py",),
 }
 
-# Fields of a thing (a container of another kind than hands or a stock) that are another record's, written by the generic setters
-# (set_thing, gear_night) only from that record's owner: the dead's (remains, carcasses), the set things' (snares, traps, nets).
-FACETS = {f: "engine/owners/dead.py" for f in ("cairn", "cairn_day", "cairn_by", "buried", "grave", "depth", "eaten", "burnt",
-                                                "dug", "cached", "birds")} | \
-         {f: "engine/owners/sets.py" for f in ("set", "catch", "caught", "robbed", "robbed_by", "parcel", "gear", "pieces", "lost")}
+# Fields of a record that are another owner's, by (kind, field), written by the generic setters (set, set_thing, gear_night) only
+# from that owner: of things (containers other than hands or a stock), the dead's (remains, carcasses), the set things' (snares,
+# traps, nets) and a process's lot (process.py: its lots are written by it alone); of a person, the body's. An owner's own generic
+# setter, its field a variable, is inside it.
+FACETS = {("containers", f): "engine/owners/dead.py" for f in ("cairn", "cairn_day", "cairn_by", "buried", "grave", "depth", "eaten",
+                                                               "burnt", "dug", "cached", "birds")} | \
+         {("containers", f): "engine/owners/sets.py" for f in ("set", "catch", "caught", "robbed", "robbed_by", "parcel", "gear", "pieces",
+                                                               "lost")} | \
+         {("containers", "lot"): "engine/process.py"} | \
+         {("people", f): "engine/owners/body.py" for f in ("walked", "tired", "slept_out", "stage", "pregnant", "father", "gap_until",
+                                                           "cared")}
 
 # The world's state keys that are records.
 KINDS = ("acts", "agreements", "books", "buildings", "claims", "containers", "events", "herds", "institutions", "know", "life",
@@ -176,12 +182,12 @@ def _primitive_fns(tree):
 def owned_primitives() -> set:
     """The primitives an owner defines (`def p_<name>` in an owner's module): applying one calls the owner."""
     out = set()
-    for kind, paths in OWNERS.items():
-        for o in paths:
-            if o.endswith(".py"):
-                tree = ast.parse((PKG / o).read_text())
-                out |= {n.name[2:] for n in tree.body if isinstance(n, ast.FunctionDef) and n.name.startswith("p_")
-                        and PRIMS.get(n.name[2:]) == kind}
+    files = {(kind, o) for kind, paths in OWNERS.items() for o in paths} | {(kind, o) for (kind, _), o in FACETS.items()}
+    for kind, o in sorted(files):
+        if o.endswith(".py"):
+            tree = ast.parse((PKG / o).read_text())
+            out |= {n.name[2:] for n in tree.body if isinstance(n, ast.FunctionDef) and n.name.startswith("p_")
+                    and PRIMS.get(n.name[2:]) == kind}
     return out
 
 
@@ -242,10 +248,14 @@ def access_sites(only=None):
                         if prim == "set":
                             ref = next((kw.value for kw in n.keywords if kw.arg == "ref"), None)
                             k = SET_KINDS.get(_const(ref.elts[0])) if isinstance(ref, ast.Tuple) and ref.elts else "unknown"
-                        if prim in ("set_thing", "gear_night"):
-                            fo = FACETS.get(_const(next((kw.value for kw in n.keywords if kw.arg == "field"), None)))
-                            if fo:
-                                facet[n.lineno] = fo
+                        if prim in ("set", "set_thing", "gear_night") and k:
+                            fv = next((kw.value for kw in n.keywords if kw.arg == "field"), None)
+                            if _const(fv) is not None:
+                                fo = FACETS.get((k, _const(fv)))
+                                if fo:
+                                    facet[n.lineno] = fo
+                            elif rel in {o for (kk, _), o in FACETS.items() if kk == k}:
+                                facet[n.lineno] = rel             # an owner's own generic setter
                         if k:
                             writes.add((k, n.lineno))
                 k = _access(n, s_names)

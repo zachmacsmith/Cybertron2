@@ -40,6 +40,7 @@ import yaml
 
 from cybertron2.engine.errors import PlaceError, Refused  # noqa: F401  (read through world by most modules)
 from cybertron2.engine.amounts import show, show_fine  # noqa: F401  (read through world by most modules)
+from cybertron2.engine.owners import body as BO
 from cybertron2.engine.owners import goods as GO
 from cybertron2.engine.owners import herds as HO
 from cybertron2.engine.data import FITTING_ALIAS, ITEMS, PHYSICS, RESOURCES, SEASONS, TOOLS, WEAPONS
@@ -670,15 +671,6 @@ def p_arrive(w, person):
     return t
 
 
-def p_harm(w, person, wounded=None, hunger=None):
-    a = w.s["people"][person]
-    if wounded is not None:
-        a["wounded"] = wounded
-    if hunger is not None:
-        a["hunger"] = hunger
-    return a
-
-
 def p_die(w, person, cause, to=None):
     """Death (09 §2d, D2-87, D2-96): the body lies where one died, at a parcel of the node or on the road, with what one carried (or
     a killer takes what one carried)."""
@@ -897,7 +889,7 @@ PRIMITIVES = {
     "plots": (p_plots, _r("parcel", "parcel")),
     "depart": (p_depart, _r("person", "person")),
     "arrive": (p_arrive, lambda kw: []),                                   # checked by arrival: the person is on the road
-    "harm": (p_harm, _r("person", "person")),
+    "harm": (BO.p_harm, _r("person", "person")),
     "die": (p_die, _r("person", "person")),
     "born": (p_born, _r("person", "mother")),
     "partner": (p_partner, lambda kw: [("person", kw["person"]), ("person", kw["other"])]),

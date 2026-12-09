@@ -10,6 +10,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 from cybertron2.engine import life as LF, needs as NE
+from cybertron2.engine.owners import body as BO
 from cybertron2.engine.data import DECAY, EDIBLE, FITTINGS, ITEMS, THINGS
 from cybertron2.engine import book as BK
 from cybertron2.engine import buildings as BL
@@ -103,7 +104,7 @@ def sleep(n: Night) -> None:
             BL.read(w, x, b, "slept")
     for x, b in n.where.items():
         if b is None and s["people"][x]["at"] is not None:
-            w.apply("set", s["people"][x]["at"], ref=("person", x), field="slept_out", value={"day": w.d, "cold": w.cold(s["people"][x]["at"])})
+            BO.slept_out(w, s["people"][x]["at"], x, w.d, w.cold(s["people"][x]["at"]))
 
 
 def house_fires(n: Night) -> None:

@@ -16,7 +16,7 @@ WRITES = {  # per record kind: places that change it from outside its owner
     "books": 1,
     "buildings": 83,
     "claims": 20,
-    "containers": 14,
+    "containers": 8,
     "events": 1,
     "herds": 0,
     "institutions": 8,
@@ -26,7 +26,7 @@ WRITES = {  # per record kind: places that change it from outside its owner
     "nodes": 2,
     "offers": 9,
     "parcels": 105,
-    "people": 86,
+    "people": 70,
     "roads": 4,
     "unknown": 5,
     "waters": 0,
@@ -48,7 +48,7 @@ READS = {  # per record kind: places that reach it from outside its owner
     "nodes": 78,
     "offers": 9,
     "parcels": 382,
-    "people": 221,
+    "people": 222,
     "roads": 49,
     "unknown": 0,
     "waters": 8,
@@ -62,6 +62,10 @@ READS = {  # per record kind: places that reach it from outside its owner
 # wild 139 -> 140 statements, and containers reads 196 -> 197 (9 Dec): the wild's writes to the dead (dug open, cached, birds) go
 # through the dead's owner (engine/owners/dead.py); things.eat_flesh's read of a body's `eaten` share stood on the line of its
 # write and was not counted until the write moved into the owner.
+# people writes 86 -> 70, reads 221 -> 222 (9 Dec): the body's fields (walked, tired, slept out, stage, a pregnancy, care) and harm
+# go through the body's owner (engine/owners/body.py); a read of hunger in wild/layer.py stood on the line of a harm write and was
+# not counted until harm became the owner's. containers writes 14 -> 8: a process's lot is process.py's facet, and an owner's own
+# setter is inside it.
 # wild 140 -> 142 statements (9 Dec): the wild's writes to its set things (a run's catch, a robbed trap; wild/layer.py and
 # wild/placed.py) go through the sets' owner (engine/owners/sets.py), where they wrote through set_thing and gear_night.
 OTHER = {"largest import cycle": 39, "imports inside functions": 422, "wild imports into the engine": 142, "engine modules wild imports": 28, "wild slot kinds": 44}

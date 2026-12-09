@@ -16,6 +16,7 @@ Every value at 0 is the engine before phase 2, and then nothing here writes to t
 """
 from __future__ import annotations
 from cybertron2.engine import learning as LR
+from cybertron2.engine.owners import body as BO
 
 
 def L(p) -> dict:
@@ -59,9 +60,9 @@ def close_day(w, today, used, budget, names) -> None:
                 off += whole
                 walked = round(walked - whole, 4)
             if walked != float(a.get("walked", 0.0)):
-                w.apply("set", w.place_of(("person", n)), ref=("person", n), field="walked", value=walked)
+                BO.walked(w, w.place_of(("person", n)), n, walked)
         if off:
-            w.apply("set", w.place_of(("person", n)), ref=("person", n), field="tired", value={"day": w.d + 1, "units": off})
+            BO.tired(w, w.place_of(("person", n)), n, w.d + 1, off)
     if eat:
         today["units"] = units
 

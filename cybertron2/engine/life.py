@@ -17,6 +17,7 @@ import math
 from cybertron2.engine import minds as MD
 from cybertron2.engine.data import LIFE
 from cybertron2.engine.rows.life import lifespan
+from cybertron2.engine.owners import body as BO
 from cybertron2.engine import farm as FM
 from cybertron2.engine import knowledge as KN
 from cybertron2.engine import stores as SR
@@ -125,7 +126,7 @@ def dawn(w) -> list:
         new = stage_of(d, lifespan(w))
         if new != a["stage"]:
             old = a["stage"]
-            w.apply("set", w.place_of(("person", name)), ref=("person", name), field="stage", value=new)
+            BO.grew(w, w.place_of(("person", name)), name, new)
             out.append((name, old, new))
             if old in MINOR and new == "youth":
                 come_of_age(w, name)
@@ -397,8 +398,7 @@ def _conceive(w, today, rec, where, out):
         u = min(int(units), int(back["units"]))
         if w.rng("conceive", w.d, a, b).random() < chance(u):
             her = w.place_of(("person", wom))
-            w.apply("set", her, ref=("person", wom), field="pregnant", value=w.d)
-            w.apply("set", her, ref=("person", wom), field="father", value=b if wom == a else a)
+            BO.conceived(w, her, wom, w.d, b if wom == a else a)
             out["conceived"].append(wom)
 
 
@@ -409,7 +409,7 @@ def _pregnancies(w, today, rec, where, out):
         if a.get("pregnant") is None:
             continue
         if late_pregnancy(w, name) and a["at"] is None and w.rng("road-loss", w.d, name).random() < float(pg["road_loss"]):
-            w.apply("set", w.place_of(("person", name)), ref=("person", name), field="pregnant", value=None)
+            BO.lost_child(w, w.place_of(("person", name)), name)
             out["lost"].append(name)
             continue
         if w.d - int(a["pregnant"]) >= pregnancy_days(w):                      # the night ending its last day
@@ -431,8 +431,7 @@ def _birth(w, mother, where, rec, out):
     rng = w.rng("birth", w.d, mother)
     place = w.place_of(("person", mother))
     father = a.get("father")
-    for field, value in (("pregnant", None), ("gap_until", w.d + 1 + scaled(LIFE["gap"], lifespan(w))), ("father", None)):
-        w.apply("set", place, ref=("person", mother), field=field, value=value)
+    BO.delivered(w, place, mother, w.d + 1 + scaled(LIFE["gap"], lifespan(w)))
     child = w.apply("born", place, mother=mother, father=father)
     out["births"].append({"mother": mother, "child": child, "helped": helped, "housed": housed, "camp": camp})
     hh = w.household_of(mother)
@@ -456,8 +455,7 @@ def _young(w, today, rec, where, out):
         if a["stage"] not in MINOR or a.get("born") == w.d:                  # born tonight: the birth's own risk only
             continue
         units = float(care.get(name, 0.0))
-        w.apply("set", w.place_of(("person", name)), ref=("person", name), field="cared",
-                value={"day": w.d, "units": units, "by": list((today.get("care_by") or {}).get(name, []))})
+        BO.cared(w, w.place_of(("person", name)), name, w.d, units, list((today.get("care_by") or {}).get(name, [])))
         if a["stage"] == "infant":
             inf = LIFE["infant"]
             p = float(inf["dies"]["cared" if units + 1e-9 >= float(d["infant_care"]) else "not"])
