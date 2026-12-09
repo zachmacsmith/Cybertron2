@@ -45,6 +45,7 @@ from cybertron2.engine.owners import buildings as BD
 from cybertron2.engine.owners import goods as GO
 from cybertron2.engine.owners import herds as HO
 from cybertron2.engine.owners import holdings as HL
+from cybertron2.engine.owners import parcels as PA
 from cybertron2.engine.owners import people as PE
 from cybertron2.engine.owners import sets as SE
 from cybertron2.engine.data import FITTING_ALIAS, ITEMS, PHYSICS, RESOURCES, SEASONS, TOOLS, WEAPONS
@@ -511,15 +512,6 @@ class World:
 
 
 # ---------------------------------------------------------------------------------------------------------------- primitives
-def p_draw(w, parcel, key, qty, holder=None):
-    if key == "crop":                                                          # taken from the standing crop: its ground with it
-        return HL.reaped(w, parcel, holder, qty)
-    r = w.s["parcels"][parcel]["res"][key]
-    q = min(qty, r["S"])
-    r["S"] = round(r["S"] - q, 4)
-    return q
-
-
 def p_set(w, ref, field, value):
     kind, key = ref
     table = {"building": "buildings", "parcel": "parcels", "herd": "herds", "person": "people", "offer": "offers"}[kind]
@@ -642,25 +634,6 @@ def p_die(w, person, cause, to=None):
         w.s["people"][a["partner"]]["partner"] = None
         w.s["people"][a["partner"]]["widowed_of"] = person
     return place
-
-
-def p_add_res(w, parcel, key, qty):
-    """A resource stock added to (brash left as dead wood: D2-156)."""
-    r = w.s["parcels"][parcel]["res"].get(key)
-    if r is None:
-        return 0.0
-    r["S"] = round(r["S"] + float(qty), 4)
-    r["K"] = max(r["K"], r["S"])
-    return qty
-
-
-def p_set_res(w, parcel, key, fields, init=None):
-    """A resource stock's fields set by nature's night (regrowth, shedding, rot, dung): D4-7, D2-156; `init` makes it if missing."""
-    res = w.s["parcels"][parcel]["res"]
-    if key not in res:
-        res[key] = dict(init or {"S": 0.0, "K": 0.0, "r": 0.0})
-    res[key].update(fields)
-    return dict(res[key])
 
 
 def p_traces(w, add, day):
@@ -795,8 +768,8 @@ PRIMITIVES = {
     "transfer": (GO.p_transfer, _rc("src", "dst")),
     "create": (GO.p_create, _rc("dst")),
     "destroy": (GO.p_destroy, _rc("src")),
-    "draw": (p_draw, _r("parcel", "parcel")),
-    "add_res": (p_add_res, _r("parcel", "parcel")),
+    "draw": (PA.p_draw, _r("parcel", "parcel")),
+    "add_res": (PA.p_add_res, _r("parcel", "parcel")),
     "wear": (GO.p_wear, _rc("container")),
     "set": (p_set, lambda kw: [tuple(kw["ref"])]),
     "new_herd": (HO.p_new_herd, lambda kw: [("herd", kw["like"]), ("parcel", kw["parcel"])]),
@@ -825,7 +798,7 @@ PRIMITIVES = {
     "agree": (p_agree, lambda kw: []),                                     # made at a node by parties present (checked by the verb)
     "leg": (p_leg, lambda kw: []),
     "close_agreement": (p_close_agreement, lambda kw: []),
-    "set_res": (p_set_res, _r("parcel", "parcel")),
+    "set_res": (PA.p_set_res, _r("parcel", "parcel")),
     "transit": (PE.p_transit, _r("person", "person")),
     "traces": (p_traces, lambda kw: []),                                   # at the road the party is on (checked by the caller)
     "set_wild": (p_set_wild, lambda kw: []),                               # the wild layer's state (D2-199), at the area's node
@@ -899,10 +872,10 @@ def seed_places(w, spec) -> None:
                 from cybertron2.engine import farm as FM
                 fam = FM.CROP_OF.get(str(st["crop"].get("kind", "grain")).lower(), "grain")
                 par["crop"] = FM.normalise_crop(par, st["crop"], 0, FM.grow_days(w.year_days(), fam))
-            s["parcels"][pid] = par
+            PA.parcel(s, pid, par)
     for a, b in [(a, b) for a, p in s["parcels"].items() for b in p["adj"]]:
         if a not in s["parcels"][b]["adj"]:
-            s["parcels"][b]["adj"].append(a)
+            PA.joined(s, a, b)
 
 
 def seed_roads(w, spec) -> None:

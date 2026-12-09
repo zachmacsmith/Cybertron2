@@ -36,7 +36,7 @@ OWNERS = {
     "containers": ("engine/owners/goods.py",),
     "people": ("engine/owners/people.py",),
     "buildings": ("engine/owners/buildings.py",),
-    "parcels": ("engine/owners/holdings.py",),                             # a field's holdings; its stocks and ground to come
+    "parcels": ("engine/owners/parcels.py", "engine/owners/holdings.py"),  # its stocks and ground; a field's holdings
     "wild": ("wild/",),
     "mind": ("engine/minds.py",),
 }
@@ -56,7 +56,8 @@ FACETS = {("containers", f): "engine/owners/dead.py" for f in ("cairn", "cairn_d
          {("buildings", f): "engine/process.py" for f in ("smoke", "fire_hit")} | {("buildings", "worn"): "engine/wear.py"} | \
          {("buildings", f): "engine/settle.py" for f in ("raided", "theft")} | \
          {("buildings", f): "wild/layer.py" for f in ("vermin", "sections")} | \
-         {("buildings", f): "wild/weir.py" for f in ("weir_work", "gap", "gap_set")}
+         {("buildings", f): "wild/weir.py" for f in ("weir_work", "gap", "gap_set")} | \
+         {("parcels", "works"): "engine/farm.py"}
 
 # The world's state keys that are records.
 KINDS = ("acts", "agreements", "books", "buildings", "claims", "containers", "events", "herds", "institutions", "know", "life",
