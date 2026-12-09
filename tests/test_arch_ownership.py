@@ -225,7 +225,9 @@ READS = {  # per record kind: places that reach it from outside its owner
 # building merged onto farming (9 Dec, DA-24 item 4 onto item 3): the largest cycle 42 -> 48, building's six modules (api, acts,
 # signs, seed, night, words) in the cycle the core already formed, each counted as on its lane (41 -> 47); imports inside
 # functions 306 -> 298, the wild 107 -> 106 and 34 -> 33 and parcels reads 369 -> 367, both lanes' falls together.
-OTHER = {"largest import cycle": 48, "imports inside functions": 298, "wild imports out of its folder": 106, "modules wild imports": 33, "wild slot kinds": 19,
+# roads' interface (9 Dec, the roads carve): the largest cycle 48 -> 49 (roads/api.py, one more module in the cycle roads.py and the
+# core already formed); imports inside functions 298 -> 294 (every inner roads import hoisted, the interface being a leaf).
+OTHER = {"largest import cycle": 49, "imports inside functions": 294, "wild imports out of its folder": 106, "modules wild imports": 33, "wild slot kinds": 19,
          "core reads of the packages": 42,
          "woods imports out of its folder": 7, "modules woods imports": 7, "woods slot kinds": 5}
 
@@ -234,12 +236,13 @@ OTHER = {"largest import cycle": 48, "imports inside functions": 298, "wild impo
 # and modules outside the engine importing it; the names they use; the outside modules importing any module of it but its public
 # interface (every importer, until it has one); reads of its records from outside the folder. Each only falls.
 FEATURES = {
-    "herding": {"core": 10, "features": 4, "outside": 0, "names": 37, "past interface": 0, "reads": 16},
+    "herding": {"core": 9, "features": 5, "outside": 0, "names": 37, "past interface": 0, "reads": 16},   # core 10 -> 9, features 4 -> 5: roads.py, which leads oxen on the road, moved into features/roads (its own folder)
     "farming": {"core": 14, "features": 7, "outside": 7, "names": 41, "past interface": 0, "reads": 0},   # herding's husbandry and signs (item 2); names 45 -> 46: the seed step out of world (seed_soil, seed_field for normalise_crop), seed_soil goes with the state move
     "building": {"core": 12, "features": 3, "outside": 3, "names": 52, "past interface": 0, "reads": 281},   # names 46 -> 52: a fitting's wear moved in (QA-94), verbs asks six of its names through the interface where it imported engine/wear.py
     "wild": {"core": 1, "features": 0, "outside": 3, "names": 21, "past interface": 0, "reads": 0},
     "woods": {"core": 0, "features": 0, "outside": 2, "names": 4, "past interface": 0, "reads": 0},   # its interface (api.py), 9 Dec
     "life": {"core": 10, "features": 1, "outside": 3, "names": 23, "past interface": 0, "reads": 0},   # its interface (api.py)
+    "roads": {"core": 4, "features": 2, "outside": 0, "names": 15, "past interface": 0, "reads": 41},   # its interface (api.py), the roads carve: past it 6 -> 0
 }
 
 
@@ -274,7 +277,7 @@ def test_the_structure_measures_only_fall():
 
 # A feature's underscore names used from outside its folder (9 Dec, DA-24 section 3): none from the engine or the tools; the tests'
 # uses are counted per feature and may only fall (QA-93: they move to the public path or into the feature's own tests).
-PRIVATE = {"cybertron2": {}, "tools": {}, "tests": {"wild": 88, "herding": 9, "life": 8, "farming": 1}}
+PRIVATE = {"cybertron2": {}, "tools": {}, "tests": {"wild": 88, "herding": 9, "life": 8, "farming": 1, "roads": 3}}
 
 
 def test_private_uses_only_fall():

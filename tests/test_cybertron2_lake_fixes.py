@@ -221,7 +221,8 @@ def test_game_grown_wary_is_read_by_a_hunter_on_that_ground():
 
 
 def test_a_fight_on_the_road_leaves_a_trace_that_day_and_the_next():
-    from cybertron2.engine import roads as RD, signs as SG2
+    from cybertron2.engine import signs as SG2
+    from cybertron2.engine.features.roads import roads as RD
     w = world()
     rid = next(iter(w.s["roads"]))
     RD._fight_trace(w, {"road": rid, "pos": 1}, "Ralf", "Baldwin")

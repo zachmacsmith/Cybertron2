@@ -5,7 +5,8 @@ import copy
 
 from cybertron2.engine import day as DY
 
-from cybertron2.engine import agreements as AG, fuse as FUS, night as N, prompt as PR, roads as RD, settle as ST
+from cybertron2.engine import agreements as AG, fuse as FUS, night as N, prompt as PR, settle as ST
+from cybertron2.engine.features.roads import roads as RD
 from cybertron2.engine import view as VI
 from cybertron2.engine import verbs as V
 from cybertron2.engine.here import Here, Mind
@@ -312,7 +313,7 @@ def FM_head(h):
 
 
 def test_a_found_herd_taken_along_arrives_with_the_party_and_is_held_by_the_taker(monkeypatch):
-    from cybertron2.engine import roads as RD
+    from cybertron2.engine.features.roads import roads as RD
     from cybertron2.engine.features.herding import herds as HD
     w = world(roads=[["millbrook", "ashwood", 1, {"terrain": "plain"}]])
     rid = "road:millbrook-ashwood"
@@ -461,7 +462,7 @@ def test_beasts_dying_on_the_road_leave_nothing_a_hidden_carcass_or_one_by_the_r
 
 
 def RD_things(w, rid, pos):
-    from cybertron2.engine import roads as RD
+    from cybertron2.engine.features.roads import roads as RD
     return list(RD.things_on(w, rid, pos).values())
 
 
@@ -480,7 +481,7 @@ def test_a_trampled_field_shows_it_after_the_beasts_have_gone_home():
 
 # ---------------------------------------------------------------------- the pack ox (D2-135, D2-136)
 def test_a_pack_ox_carries_100_goes_with_its_leader_grazes_or_eats_hay_and_comes_in_with_it():
-    from cybertron2.engine import roads as RD
+    from cybertron2.engine.features.roads import roads as RD
     from cybertron2.engine.features.herding import herds as HD
     w = world(roads=[["millbrook", "ashwood", 2, {"terrain": "woodland", "stretches": {2: {"terrain": "farmland"}}}]], herds=oxen(2))
     holder = w.claims_on(("herd", "cattle"))[0]["claimant"]

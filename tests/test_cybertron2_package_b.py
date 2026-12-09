@@ -5,7 +5,8 @@ import json
 
 from cybertron2.engine import day as DY
 
-from cybertron2.engine import fuse as FUS, night as N, roads as RD, run as RUN
+from cybertron2.engine import fuse as FUS, night as N, run as RUN
+from cybertron2.engine.features.roads import roads as RD
 from cybertron2.engine import verbs as V
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
