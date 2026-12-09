@@ -212,7 +212,7 @@ def _defs(mod: str) -> dict | None:
         if spec is None or not spec.origin or not spec.origin.endswith(".py"):
             _DEFS[mod] = None
         else:
-            out = {}
+            out, lazy = {}, {}
             for x in ast.parse(pathlib.Path(spec.origin).read_text()).body:
                 if isinstance(x, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
                     out[x.name] = x
@@ -220,7 +220,16 @@ def _defs(mod: str) -> dict | None:
                     for t in (x.targets if isinstance(x, ast.Assign) else [x.target]):
                         if isinstance(t, ast.Name):
                             out[t.id] = x
+                            if t.id == "LAZY" and isinstance(x.value, ast.Dict):
+                                lazy = {k.value: v.value for k, v in zip(x.value.keys, x.value.values)
+                                        if isinstance(k, ast.Constant) and isinstance(v, ast.Constant)}
             _DEFS[mod] = out
+            pkg = mod.rsplit(".", 1)[0]
+            for name, at in lazy.items():                               # an interface's names loaded on first use (`LAZY`):
+                src, _, attr = at.partition(":")                        # each name's own definition, in the module that holds it
+                node = (_defs(f"{pkg}.{src}") or {}).get(attr or name)
+                if node is not None:
+                    out[name] = node
     return _DEFS[mod]
 
 
