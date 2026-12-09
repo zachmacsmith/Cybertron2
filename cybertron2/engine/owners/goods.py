@@ -48,6 +48,12 @@ def tag_new(w, cid: str) -> None:
     w.s["containers"][cid]["tag"] = TG.give(w, "T")
 
 
+# ---------------------------------------------------------------------------------------------------------------------- queries
+def amount(w, cid, item) -> float:
+    """How much of a good a container holds."""
+    return float(w.goods(cid).get(item, 0.0))
+
+
 # ---------------------------------------------------------------------------------------------------------------------- primitives
 def add(goods, item, q):
     """The store's sum: an amount added to a container's goods, rounded to the millionth."""

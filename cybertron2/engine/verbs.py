@@ -655,7 +655,7 @@ def _top_up(here, item, q) -> None:
     for cid in [c for c in here.takeable() if c != here.hands]:
         if short <= 1e-9:
             break
-        take = min(short, max(0.0, here.contents(cid).get(item, 0.0) - here.held_back(cid, item)))   # less what the book holds back
+        take = min(short, here.free(cid, item))                                   # less what the book holds back
         if take > 1e-9:
             here.apply("transfer", src=cid, dst=here.hands, item=item, qty=round(take, 6))
             AC.drawn(here, cid, item, take)
@@ -1870,7 +1870,7 @@ def _move_from_store(here, a, src_bid):
     b = here.buildings()[src_bid]
     if not here.may_take(b["stock"]):
         return _take(here, here.mind(), {"item": item, "qty": a.get("qty"), "from": b["name"]}, None)
-    have = max(0.0, here.stock(src_bid).get(item, 0.0) - here.held_back(b["stock"], item))
+    have = here.free(b["stock"], item)
     if have <= 1e-9:
         raise Refused(f"there is no {item} in {b['name']}" + AC.short_note(here, item))
     if dst == src_bid:

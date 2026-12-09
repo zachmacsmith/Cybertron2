@@ -461,6 +461,10 @@ class Here:
         from cybertron2.engine import book as BK
         return BK.held(self._w, self.name, cid, item)
 
+    def free(self, cid, item) -> float:
+        """What of a good in a container here one may draw: what it holds, less what the book holds back from this person."""
+        return max(0.0, self.contents(cid).get(item, 0.0) - self.held_back(cid, item))
+
     def rules_block(self) -> list:
         from cybertron2.engine import book as BK
         return BK.rules_block(self._w, self.name)

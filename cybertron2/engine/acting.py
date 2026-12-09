@@ -68,8 +68,8 @@ def consume(here, needs: dict, mult=1.0, extra=None):
         for cid in order:
             if left <= 1e-9:
                 break
-            have = here.contents(cid).get(item, 0.0)                         # hands, a store, or what lies at its door (D4-89),
-            have = max(0.0, have - here.held_back(cid, item))                # less what the book holds back (u6 §4 moment 3)
+            have = here.free(cid, item)                                      # hands, a store, or what lies at its door (D4-89),
+                                                                             # less what the book holds back (u6 §4 moment 3)
             take = min(have, left)
             if take > 1e-9:
                 here.apply("destroy", src=cid, item=item, qty=take, why="used")

@@ -347,7 +347,7 @@ def ready(here, tech, kind, key, a=None) -> str:
 def available(here, item, who=None, extra=None) -> float:
     """How much of a good one can use here: what one carries and the stores here one may take from (and a party's, acting for it)."""
     cids = here.takeable(who) + ([extra] if extra and extra not in here.takeable(who) else [])
-    return sum(max(0.0, here.contents(cid).get(item, 0.0) - here.held_back(cid, item)) for cid in cids)   # whose ever they are, less
+    return sum(here.free(cid, item) for cid in cids)   # whose ever they are, less
                                                                               # what the household's book holds back (u6 §4)
 
 

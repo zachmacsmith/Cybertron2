@@ -37,6 +37,7 @@ import re
 from cybertron2.engine.data import SEASONS, SELF_NAMES
 from cybertron2.engine.stores import GRAINS
 from cybertron2.engine import process as PROC
+from cybertron2.engine.owners import goods as GO
 from cybertron2.engine import stores as SR
 from cybertron2.engine.stores import DRY
 
@@ -970,6 +971,12 @@ def holding(w, name, cid, item) -> list:
         if q > 1e-9:
             out.append((r, q))
     return out
+
+
+def free(w, name, cid, item) -> float:
+    """What of a good in a container one may draw, eat or use: what it holds, less what the household's book holds back (u6 §4)."""
+    q = GO.amount(w, cid, item)
+    return max(0.0, q - held(w, name, cid, item)) if w.s.get("books") else max(0.0, q)
 
 
 def held(w, name, cid, item) -> float:

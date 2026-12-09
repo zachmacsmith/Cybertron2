@@ -643,8 +643,8 @@ def _meal_record(w, rec, name, took, bm, need, full, ate, stores, hearth, part=1
     why = ""
     if how == "hungry":
         others = {cid for cid in stores if cid != w.hands(name)}
-        left = sum(max(0.0, float(q) - (BK.held(w, name, cid, i) if w.s.get("books") else 0.0)) for cid in stores
-                   for i, q in w.goods(cid).items() if i in EDIBLE and i not in (bm.get("skip") or ()) and eaten_worth(i, hearth) > 0)
+        left = sum(BK.free(w, name, cid, i) for cid in stores
+                   for i in w.goods(cid) if i in EDIBLE and i not in (bm.get("skip") or ()) and eaten_worth(i, hearth) > 0)
         shared = any(cid in others for x in (rec.get("meal") or {}).values() for cid, _, _ in x["ate"]) if others else False
         kept = []                                                              # what a keep rule held back from one, at or under
         if w.s.get("books"):                                                   # its floor too (W-111: the Meades starved behind
@@ -778,7 +778,7 @@ def even_shares(w, where) -> dict:
             mult, extra = LF.ration_factor(w, n)
             bid = where.get(n)
             hearth = bool(bid and w.s["buildings"][bid].get("fire"))
-            worth = lambda cid: sum(eaten_worth(i, hearth) * max(0.0, float(q) - (BK.held(w, n, cid, i) if w.s.get("books") else 0.0))
+            worth = lambda cid: sum(eaten_worth(i, hearth) * BK.free(w, n, cid, i)
                                     for i, q in w.goods(cid).items() if i in EDIBLE and q > 1e-9)   # noqa: E731
             need += max(0.0, float(w.p["ration"]) * mult + extra - worth(w.hands(n)))
             for cid in w.takeable(n, place):
@@ -805,7 +805,7 @@ def _eat(w, place, stores, need, hearth=True, first=(), who=None, skip=(), log=N
             v = eaten_worth(item, hearth)
             if v <= 0:
                 continue
-            have = g.get(item, 0.0) - (BK.held(w, who, cid, item) if books else 0.0)
+            have = BK.free(w, who, cid, item) if books else g.get(item, 0.0)
             if got + 1e-9 < need and have > 1e-9:
                 q = min(have, (need - got) / v)
                 gone = w.apply("destroy", place, src=cid, item=item, qty=q, why="eaten")
