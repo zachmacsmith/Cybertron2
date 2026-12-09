@@ -225,3 +225,40 @@ fence is one feature spread over farm.py, herds.py and perceive.py (LA-12); test
 
 **Next:** milestone 6, the wild's slots merged into general hooks, with death and birth, a building made and a parcel's plots
 changing hands as one event each that the owners answer.
+
+### Milestone 6 (WA-18): the wild's slots merged into general hooks, closed 9 Dec
+
+**What a manifest fills now (engine/packages.py):** three kinds of slot, every reference checked at load from its source (no
+package code imported to check it; QA-67, amended to what was built):
+- **5 hooks, 25 declared points**, each with the positional arguments the core passes: `work` 7 (lead, check, meet, extra,
+  notices, ready, tend), `day` 6 (dawn, plans, act_cost, after_acts, taught, bot_spare), `signs` 6 (place, parcel, parcel_context,
+  facts, kill_reading, practised), `building` 3 (made, line, fitting_rate), `place` 3 (spate, rats, stocked). The core reads
+  `hook("work.lead")`.
+- **2 keyed records, 8 declared parts:** `renewal` (a rule: rule, context, after) and `monuments` (a monument kind: site, upgrade,
+  repair, sound, broke_signs), found by `keyed(name, key)`: a weir's five parts are one record, found by the building's monument,
+  where five slots each asked every package and each weir function tested "is this a weir" itself.
+- **12 registries**, declared with their key's uniqueness and what each reference is (a function of n arguments, a class, a name,
+  a module with its protocol): rows, night, here, yields, when, faces, who, goods_kinds, seed, builds, sets, bot_policies.
+
+| Measure | Before | After | Note |
+|---|---|---|---|
+| slot kinds the wild fills | 44 | 19 | mostly nesting: the same 45 extension points are now 25 points, 8 parts and 12 registries |
+| extension points checked at load against declared arguments | 0 | all 45 | the instruction's gate |
+| the core's read sites of the packages (new measure) | 46 | 45 | night.py reads none (the renewal record); one more for `building.made` (LA-7), which took a write away |
+| buildings writes from outside the owner | 4 | 3 | the wild's crew, gap and sections given through `building.made` and written by the owner (LA-7 closed) |
+| imports inside functions | 414 | 400 | the packages imported once at the top of each engine module (packages.py imports nothing from the engine) |
+| largest import cycle | 39 | 39 | |
+| a world's making imports package code to check it | yes (first form) | no | the check reads the source |
+
+**What was not built, and why:**
+- *How a point's results combine* is not declared: the core's sites keep their own (first truthy, first not-None, fold, sum, any,
+  union, concatenate); declaring them would have needed a variant for each test of an answer, and the moves had to stay identical.
+- *The parties' steps as one group*: the hooks are grouped by the core's point; the parties' functions sit in one wild file.
+- *Death and birth, plots changing hands, a building raised as one event each that the owners answer* (LA-6, LA-10, LA-11): not a
+  package's slots. Each changes several core owners at once, and life.on_death sits in the import cycle; they wait on a core
+  events design of their own (LA-13), proposed after the second package.
+
+**Checks:** every step's behaviour check identical on the six worlds; full suite green at each verified step (996 passed, 16
+skipped at the last); the five hook moves and the source check were verified as one batch before they were pushed.
+
+**Next:** milestone 7, the second package: report the new slots it needed and the edits outside its own folder.
