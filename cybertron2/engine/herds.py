@@ -368,15 +368,6 @@ def arrive_with(w, name, node) -> list:
     return out
 
 
-def drovers(w, h) -> list:
-    lead = h.get("with")
-    if not lead:
-        return []
-    t = w.s["people"][lead].get("transit") or {}
-    key = lambda n: tuple((w.s["people"][n].get("transit") or {}).get(k) for k in ("road", "from", "to", "left", "arrive"))
-    return [n for n in w.living() if w.s["people"][n].get("transit") and key(n) == key(lead)] if t else []
-
-
 # ---------------------------------------------------------------------- size and splitting (D2-128, D2-131)
 def split_chance(head, cap) -> float:
     sp = HERDS["split"]

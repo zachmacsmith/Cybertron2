@@ -911,12 +911,6 @@ def _site_at(w, key, homes) -> tuple:
                  and SITES[v["kind"]].get("home") in homes), (None, None))
 
 
-def set_work(here, mind, tech, key, place_name) -> str:
-    """Setting gear (u2 §3): laid from the hands, placed.lay (fault 12: no set is made from nothing)."""
-    from cybertron2.engine import placed as PL
-    return PL.lay(here, mind, tech, key, place_name)
-
-
 SET_HOLD_KG = {"trap in water": None, "gill net": {"run": 15.0, "open": 6.0}, "set line": {"run": 3.0, "open": 1.0}}   # u2 §4.4, §4.5
 SNARE_NIGHT = {"dead": 0.8, "free": 1 / 3, "scavenged": 0.25, "scavenged_frost": 1 / 3}   # u2 §4.2 (default, est.; calibrate)
 

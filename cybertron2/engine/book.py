@@ -24,7 +24,7 @@ One feature unit (D2-244; feature_packages.md §9.1, §10):
     the `book` primitive (world.py);
   - acts: the reply's "rules" field (`apply_rules`), the `rule` act (`act`); the reply's `fallback` field sets one's standing
     fallback (`set_fallback`: an own `do` with no condition), which stands until changed (L-142);
-  - the store moments: `where_to` and `_arrive` (goods arriving go where a `keep` puts them), `keeps` (the sort), `held` (the floor a
+  - the store moments: `_arrive` (goods arriving go where a `keep` puts them), `keeps` (the sort), `held` (the floor a
     `keep` sets, at drawing and the meal), `meal` and `meal_order` (first, share);
   - processes: `spare_units` after every plan (D2-301: person by person, their own `do` rules first, then the household's);
   - what each sees: `rules_block` (the system prompt), `reading`, `morning_lines`, the day's record in today["book"].
@@ -73,8 +73,6 @@ EXAMPLE = '{"rule": "first", "goods": ["fish", "keeping food"], "words": "we eat
 
 
 # ---------------------------------------------------------------------------------------------------------------------- records
-def key_of(w, whose) -> str:
-    return whose if whose.startswith(("household:", "person:")) else (f"household:{whose}" if whose in w.s["institutions"] else f"person:{whose}")
 
 
 def book(w, key) -> dict:
@@ -198,15 +196,6 @@ def _state_of(t) -> dict | None:
     if "seen" in t or "see" in t:
         return {"state": "seen", "set": "run"}
     return {"state": "words", "what": t}
-
-
-def state_words(st) -> str:
-    if not st:
-        return ""
-    k = st["state"]
-    if st.get("of") and st.get("text") and k != "words":                      # a state of a named container: their own words
-        return re.sub(r"^(when|while|if|unless)\s+", "", str(st["text"]).strip())
-    return _state_bare(st)
 
 
 def _state_bare(st) -> str:
@@ -886,23 +875,6 @@ def _keep_in(w, hh, node, r, name):
     return tg
 
 
-def where_to(w, name, item) -> str | None:
-    """Goods arriving for one's household (moment 1): the store a `keep` with "in" names (one's own first, then the household's).
-    None: no rule."""
-    hh = w.household_of(name)
-    node = w.at(name)
-    for r in _ranked(w, own_rules(w, name)) + _ranked(w, household_rules(w, hh)):
-        if r["rule"] != "keep" or not r.get("in") or not _applies(w, hh, node, r, name):
-            continue
-        gs = goods_of(w, name, r.get("goods"))
-        if item not in gs and "*" not in gs:
-            continue
-        tg = _keep_in(w, hh, node, r, name)
-        if tg.get("bid") and tg["kind"] in ("store", "floor", "racks") and _holds(w, hh, tg["bid"]):
-            return w.s["buildings"][tg["bid"]]["stock"]
-    return None
-
-
 def install(w) -> None:
     """Moment 1: goods coming into a household's store go where its `keep` rules put them, to another of its stores here."""
     w.hook("after", "create", lambda w_, call, out: _arrive(w_, call["kw"]["dst"], call["kw"]["item"], out))
@@ -1155,9 +1127,6 @@ class Day:
 
     def can(self, n) -> bool:
         return self.spare(n) >= 1.0 - 1e-9
-
-    def charge(self, n, f) -> None:
-        self.work[n] += float(f)
 
     def close(self) -> None:
         for n, x in self.work.items():
