@@ -10,6 +10,7 @@ from cybertron2.engine import view as VI
 from cybertron2.engine import verbs as V
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.features.herding import state as HO
+from cybertron2.engine.features.herding import api as HG
 from cybertron2.engine.world import World, load_spec
 from cybertron2.engine.owners import people as PE
 
@@ -300,10 +301,9 @@ def test_a_herd_on_a_road_drifts_loses_head_and_a_searcher_finds_it_far_more_oft
     w.s["herds"]["cattle"] = dict(start)
     depart(w, "Edric", "ashwood", searching="the Millbrook cattle")
     depart(w, "Sibyl", "ashwood")
-    from cybertron2.engine import roads as RD
     N.departures(w, w.s["today"])
-    assert RD.searching_for(w, "Edric", "cattle") and not RD.searching_for(w, "Sibyl", "cattle")
-    assert RD.herd_chance(w, "Edric", "cattle", 2) >= 3 * RD.herd_chance(w, "Sibyl", "cattle", 2)   # x5, capped at 1 (D2-125)
+    assert HG.searching_for(w, "Edric", "cattle") and not HG.searching_for(w, "Sibyl", "cattle")
+    assert HG.herd_chance(w, "Edric", "cattle", 2) >= 3 * HG.herd_chance(w, "Sibyl", "cattle", 2)   # x5, capped at 1 (D2-125)
 
 
 def FM_head(h):
@@ -408,22 +408,20 @@ def test_an_arriving_traveller_gets_an_overview_in_its_turn():
 
 
 def test_a_finder_knows_its_own_beasts_and_its_neighbours_but_not_strangers():
-    from cybertron2.engine import roads as RD
     w = world()
     hid = "cattle"
     holder = w.claims_on(("herd", hid))[0]["claimant"]
     own = next(n for n in w.living() if holder in (n, w.household_of(n)))
-    assert "your own" in RD.whose_herd(w, own, hid)
+    assert "your own" in HG.whose_herd(w, own, hid)
     neighbour = next(n for n in w.living() if w.at(n) == w.at(own) and holder not in (n, w.household_of(n)))
-    assert "You know them" in RD.whose_herd(w, neighbour, hid)
+    assert "You know them" in HG.whose_herd(w, neighbour, hid)
     stranger = next(n for n in w.living() if w.at(n) != w.at(own))
-    assert "cannot tell" in RD.whose_herd(w, stranger, hid)
+    assert "cannot tell" in HG.whose_herd(w, stranger, hid)
 
 
 # ---------------------------------------------------------------------- dead beasts (D4-52)
 def test_a_beast_that_starves_leaves_a_carcass_fit_to_eat_for_a_day_then_gone_off():
     from cybertron2.engine import things as TH
-    from cybertron2.engine.features.farming import farm as FM
     from cybertron2.engine import night as NT
     w = world()
     h = w.s["herds"]["cattle"]
