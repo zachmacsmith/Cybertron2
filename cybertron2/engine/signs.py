@@ -653,8 +653,7 @@ _MAIN = object()
 def context(here, pid, h=None, holder=_MAIN):
     """A parcel's state for its signs; on a field, one holding's (default: the one standing for the field; farming's sign_view).
     Farming fills the crop's and the field's part (farming/signs.py: crop_context)."""
-    par = here.parcels()[pid]
-    holder, p = FM.sign_view(par, holder, holder is _MAIN)
+    holder, p = FM.sign_view(here, pid, holder, holder is _MAIN)
     cal = here.calendar()
     x = SimpleNamespace(here=here, pid=pid, p=p, c=p.get("crop"), h=h, nm=p["name"], day=here.day, season=cal["season"], cold=here.cold(),
                         weather=here.weather(), snow=here.snow_lying())
@@ -670,7 +669,7 @@ def context(here, pid, h=None, holder=_MAIN):
     fc = p.get("fence") or {}                                                  # the parcel's own fence (livestock.md, D2-130)
     x.fenced = None if not fc.get("built") or int(fc.get("level", 0)) <= 0 or fc.get("gate") == "open" else (
         "whole" if int(fc["level"]) >= 2 else "gappy")
-    FM.crop_context(here, pid, par, p, holder, x)                              # the crop and the field (farming/signs.py)
+    FM.crop_context(here, pid, p, holder, x)                              # the crop and the field (farming/signs.py)
     g = p["res"].get("grass")
     x.grass = g["S"] / g["K"] if g and g["K"] > 0 else None
     x.r = lambda key: (p["res"][key]["S"] / p["res"][key]["K"]) if key in p["res"] and p["res"][key]["K"] > 0 else None

@@ -193,7 +193,7 @@ def _share_words(here, pid, p) -> list:
     names = FM.names_of(here)
     out = []
     if p["cover"] == "field":
-        cw = FM.crop_words(names, p)
+        cw = FM.crop_words(names, here, pid)
         if cw:
             out.append(cw)
     if p["cover"] in FM.LAND:

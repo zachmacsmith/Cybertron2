@@ -110,7 +110,7 @@ def _today_events(w, node):
 
 def crop_high(w, parcel) -> bool:
     p = w.s["parcels"][parcel]
-    c = FM.main_crop(p)                                                        # the field's largest standing crop (D2-172)
+    c = FM.main_crop(w, parcel)                                                # the field's largest standing crop (D2-172)
     if not c or c.get("area_left", 0) <= 1e-6 or p["cover"] != "field":
         return False
     sown, ripe = int(c.get("sown", c.get("day", 0)) or 0), int(c.get("ripe_day", 0))

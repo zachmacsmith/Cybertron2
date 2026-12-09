@@ -79,7 +79,7 @@ def bot_plan(w, name, talk=None, kind="decision") -> dict:
     can = sorted(can, key=lambda x: (not x.startswith(("work reap", "work milk")), x))
     if w.spec.get("bot_reap") == "ripe":                                  # a world's test bots leave a green crop standing
 
-        ripe = any(float(c.get("progress", 0) or 0) >= 1.0 for par in here.parcels().values() for _, _, c in FM.standing(par))
+        ripe = any(float(c.get("progress", 0) or 0) >= 1.0 for pid in here.parcels() for _, _, c in FM.standing(here, pid))
         can = [x for x in can if ripe or not x.startswith("work reap")]
     scripted = any(int(sc["day"]) - 1 == w.d and sc["who"] == name for sc in w.spec.get("script") or [])
     for line in spread(can)[:4]:                                         # across verbs, so a smoke run works and makes too (L-188)

@@ -52,7 +52,7 @@ def _loads(w, m, st) -> dict:
                         share *= 1 - float(g["cut"])
                     if share <= 1e-6:
                         continue
-                    for hd, _, c in FM.standing(par):
+                    for hd, _, c in FM.standing(w, pid):
                         age = w.d - int(c.get("sown", w.d))
                         q = round(float(c.get("left", 0.0)) * share, 4)
                         if c.get("crop") in h["crops"] and h["age"][0] <= age <= h["age"][1] and c.get("area_left", 0) > 1e-6 and q > 1e-9:
@@ -135,7 +135,7 @@ def pest(here, key, place_name, a) -> str:
         L = ((w.s["wild"].get("state") or {}).get("loads") or {}).get("level") or {}
         i = m.ids.index(aid) if m and aid in m.ids else None
         par = w.s["parcels"].get(key) or {}
-        kinds = {c.get("crop") for _, _, c in FM.standing(par)}
+        kinds = {c.get("crop") for _, _, c in (FM.standing(w, key) if key in w.s["parcels"] else [])}
 
         def fits(k):                                                       # a pest of this ground: of its standing crop, or of
             r = LOADS[k]                                                   # its grass (moles on a meadow)

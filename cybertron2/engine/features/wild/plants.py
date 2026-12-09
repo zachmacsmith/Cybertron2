@@ -93,7 +93,7 @@ def mean_season(kind: str) -> float:
     return sum(PLANTS[kind]["seasons"].get(s, 0.0) for s in SEASONS) / 4.0
 
 
-def suit(kind: str, par: dict) -> float:
+def suit(kind: str, par: dict, fertility: float = 1.0) -> float:
     """How well a kind grows on a parcel (0 to about 2): its cover, its ecosystem, what it needs (wet ground, the coast), fertility."""
     k = PLANTS[kind]
     s = float(k["covers"].get(par.get("cover"), 0.0))
@@ -112,17 +112,17 @@ def suit(kind: str, par: dict) -> float:
     if k.get("coppice") and ((par.get("res") or {}).get("wood") or {}).get("kind") == "managed wood":
         s *= float(k["coppice"])
     if k.get("fertile"):
-        s *= max(0.3, float(par.get("fertility", 1.0) or 1.0)) ** float(k["fertile"])
+        s *= max(0.3, float(fertility or 1.0)) ** float(k["fertile"])       # the soil (farming's record of every parcel)
     return s
 
 
-def niche(par: dict, total: float, food=None) -> dict:
+def niche(par: dict, total: float, food=None, fertility: float = 1.0) -> dict:
     """The parcel's plant kinds and their peak capacities (K), from its total plant food: layers by cover, kinds within a layer by
     suitability squared, each scaled by its seasons and by its good's food so a year's mean keeps the total as food (the canopy's mast
-    on top); `food`: a good's food a unit (ITEMS)."""
+    on top); `food`: a good's food a unit (ITEMS); `fertility`: the parcel's soil (farming's)."""
     out = {}
     for layer, share in (LAYERS.get(par.get("cover")) or {}).items():
-        s = {k: suit(k, par) for k, v in PLANTS.items() if v["layer"] == layer}
+        s = {k: suit(k, par, fertility) for k, v in PLANTS.items() if v["layer"] == layer}
         s = {k: v for k, v in s.items() if v > 0}
         tot = sum(v * v for v in s.values())
         for k, v in s.items():

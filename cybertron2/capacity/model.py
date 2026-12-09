@@ -326,7 +326,7 @@ def first_harvest(w, nodes=None, level=None) -> dict:
     for pid, par in w.s["parcels"].items():
         if nodes is not None and par["node"] not in nodes:
             continue
-        for _, _, c in FM.standing(par):
+        for _, _, c in FM.standing(w, pid):
             c = FM.started(c, w.d)                                             # its own nights from now (D4-106)
             ripe = FM.projected_ripe(c, season_of, at(par["node"]), w.d, f) if c.get("progress", 0.0) < 1.0 else w.d
             if ripe is None:
@@ -378,7 +378,7 @@ def run_horizon(w, level, days, nodes=None) -> dict:
     for pid, par in w.s["parcels"].items():
         if nodes is not None and par["node"] not in nodes:
             continue
-        for _, _, c in FM.standing(par):
+        for _, _, c in FM.standing(w, pid):
             c = FM.started(c, w.d)                                             # its own nights from now (D4-106)
             r = w.d if c.get("progress", 0.0) >= 1.0 else FM.projected_ripe(c, lambda d: w.calendar(d)["season"],
                                                                                  lambda d, n=par["node"]: w.cold(n, d), w.d, w.p["farming"])

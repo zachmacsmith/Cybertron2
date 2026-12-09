@@ -33,16 +33,17 @@ def strip_crops() -> list:
     return sorted(k for k, d in CROPS.items() if d.get("strip"))
 
 
-def _rec(par, holder):
-    return FM.record(par, holder) or {}
+def _rec(fr, holder):
+    return FM.record(fr, holder) or {}
 
 
-def strips(par, holder) -> list:
-    return list(_rec(par, holder).get("strips") or [])
+def strips(fr, holder) -> list:
+    """A holding's strips; `fr` the field's farming record (FM.field)."""
+    return list(_rec(fr, holder).get("strips") or [])
 
 
-def strip_of(par, holder, fam):
-    return next((c for c in strips(par, holder) if c.get("crop") == fam), None)
+def strip_of(fr, holder, fam):
+    return next((c for c in strips(fr, holder) if c.get("crop") == fam), None)
 
 
 def area_of(fam, kg) -> float:
@@ -57,7 +58,7 @@ def is_strip(fam, kg) -> bool:
 
 def sow(here, mind, tech, key, place_name, out, fam, a, f) -> tuple:
     """A strip sown on one's holding (u3 §1.3): its own crop record beside the main crop. Returns farm.act's (got, gives, word, thing)."""
-    par = here.parcels()[key]
+    par, fr = here.parcels()[key], FM.field(here, key)
     seed_good = CROPS[fam]["seed"]
     targets = FM.sow_targets(here, key, a)
     extra = AC.source(here, AC.party_of(here, a["for"]) if a.get("for") else None, out)
@@ -65,17 +66,17 @@ def sow(here, mind, tech, key, place_name, out, fam, a, f) -> tuple:
     want = min(float(a.get("qty") or have), have)
     if want <= 1e-9:
         raise Refused(f"you have no {seed_good} to sow")
-    held = [x for x in targets if FM.plots_of(par, x) > 0 and (x is not None or FM.whole(par))]   # None: the field held whole
+    held = [x for x in targets if FM.plots_of(here, key, x) > 0 and (x is not None or FM.whole(fr))]   # None: the field held whole
     if not held:
         raise Refused(f"you hold no plots of {par['name']} to sow a strip on")
     h = held[0]
-    if strip_of(par, h, fam):
-        raise Refused(f"there is a strip of {fam} on {FM.the_part(FM.names_of(here), par, h)} already")
+    if strip_of(fr, h, fam):
+        raise Refused(f"there is a strip of {fam} on {FM.the_part(FM.names_of(here), here, key, h)} already")
     room = float(CROPS[fam]["strip"])
     kg = round(min(want, room * float(CROPS[fam]["seed_kg"])), 3)
     area = area_of(fam, kg)
     AC.consume(here, {seed_good: kg}, extra=extra)
-    rec = _rec(par, h)
+    rec = _rec(fr, h)
     dug = min(area, float(rec.get("strip_dug") or 0.0))
     if dug > 0:
         here.do(HL.strip_dug_now, key, h, round(float(rec.get("strip_dug") or 0.0) - dug, 4))
@@ -86,11 +87,11 @@ def sow(here, mind, tech, key, place_name, out, fam, a, f) -> tuple:
          "area": round(area, 4), "area_left": round(area, 4), "broken": 0.0, "weeded": 0.0, "rot": 1.0, "failed": False,
          "hardy": CROPS[fam]["hardy"], "sower": here.name, "g": g, "progress": 0.0, "q": 0.0, "n": 0, "lying": True, "stand": 1.0,
          "wintered": False, "strip": True}
-    c["base"] = round(FM.crop_base(f, eq, 0.0, float(rec.get("fertility", 1.0)), FM.ground_mult(here.p, par)) * float(CROPS[fam].get("yield", 1.0))
+    c["base"] = round(FM.crop_base(f, eq, 0.0, float(rec.get("fertility", 1.0)), FM.ground_mult(here.p, here, key)) * float(CROPS[fam].get("yield", 1.0))
                       * turf, 4)
     c = FM.set_projection(c, here._w, par["node"], here.day, f)
     c["left"] = FM.crop_left(f, c)
-    here.do(HL.strips_now, key, h, strips(par, h) + [c])
+    here.do(HL.strips_now, key, h, strips(fr, h) + [c])
     main = (rec.get("crop") or {}).get("kind")
     word = (f"You sowed {show(kg)} kg of {seed_good} in a strip of {place_name} (about {_share_words(area)} of a plot)"
             + (f", beside the {main}" if main else "") + ".")
@@ -109,7 +110,7 @@ def _share_words(area) -> str:
 def pull(here, mind, tech, key, place_name, out, m, a, f) -> tuple:
     """Pulling a ripe strip of flax by the root (u3 §1.2): up to PULL plots a unit; its straw, and seed rippled from it, to the puller.
     The holding's soil steps by the strip's share when it is all pulled."""
-    par = here.parcels()[key]
+    par, fr = here.parcels()[key], FM.field(here, key)
     fam = next(iter(strip_crops()), None)
     h, c = _ripe_strip(here, key, a, fam)
     c = dict(c)
@@ -117,11 +118,11 @@ def pull(here, mind, tech, key, place_name, out, m, a, f) -> tuple:
     got = round(float(c["left"]) * plots / max(1e-9, float(c["area_left"])), 2)
     c["area_left"] = round(float(c["area_left"]) - plots, 6)
     c["left"] = round(float(c["left"]) - got, 4)
-    left = [x for x in strips(par, h) if x.get("crop") != fam]
+    left = [x for x in strips(fr, h) if x.get("crop") != fam]
     word = ""
     if c["area_left"] <= 1e-6:
-        rec = _rec(par, h)
-        share = float(c["area"]) / max(1.0, float(FM.plots_of(par, h)))
+        rec = _rec(fr, h)
+        share = float(c["area"]) / max(1.0, float(FM.plots_of(here, key, h)))
         fert = float(rec.get("fertility", 1.0))
         step = FM.soil_step(f, fert, fam, FM.base(par)) - fert
         here.do(HL.soil_now, key, h, round(fert + step * share, 4))
@@ -137,12 +138,12 @@ def pull(here, mind, tech, key, place_name, out, m, a, f) -> tuple:
 
 
 def _ripe_strip(here, key, a, fam):
-    par = here.parcels()[key]
+    par, fr = here.parcels()[key], FM.field(here, key)
     for h in FM.own_records(here, key, a) + ([None] if None not in FM.own_records(here, key, a) else []):
-        c = strip_of(par, h, fam)
+        c = strip_of(fr, h, fam)
         if c and c.get("progress", 0.0) >= 1.0 and c.get("area_left", 0) > 1e-6:
             return h, c
-    c = next((strip_of(par, h, fam) for h in FM.own_records(here, key, a) if strip_of(par, h, fam)), None)
+    c = next((strip_of(fr, h, fam) for h in FM.own_records(here, key, a) if strip_of(fr, h, fam)), None)
     if c:
         raise Refused(f"the {c['kind']} in {par['name']} is not ripe yet")
     raise Refused(f"there is no strip of {fam} of yours in {par['name']}")
@@ -151,13 +152,13 @@ def _ripe_strip(here, key, a, fam):
 def dig(here, mind, tech, key, place_name, m, a, f) -> tuple:
     """Breaking the turf of a meadow or pasture plot one's household holds for a strip (u3 §1.3): up to DIG plots a unit, to the
     largest strip a holding may have; the parcel stays meadow or pasture."""
-    par = here.parcels()[key]
-    held = [x for x in FM.own_records(here, key, a) if FM.plots_of(par, x) > 0]
+    par, fr = here.parcels()[key], FM.field(here, key)
+    held = [x for x in FM.own_records(here, key, a) if FM.plots_of(here, key, x) > 0]
     if not held:
         raise Refused(f"you hold no plots of {par['name']}")
     h = held[0]
     most = max(float(CROPS[x]["strip"]) for x in strip_crops())
-    rec = _rec(par, h)
+    rec = _rec(fr, h)
     have = float(rec.get("strip_dug") or 0.0)
     if have >= most - 1e-9:
         raise Refused(f"a strip of {par['name']} is dug already, as large as a strip is")
@@ -178,7 +179,7 @@ def ready(here, tech, key, a=None) -> str:
     if y == "dig_strip":
         if par["cover"] not in ("meadow", "pasture"):
             return f"a strip is dug on a meadow or pasture you hold; {par['name']} is {par['cover']}"
-        if not any(FM.plots_of(par, x) > 0 for x in FM.own_records(here, key, a or {})):
+        if not any(FM.plots_of(here, key, x) > 0 for x in FM.own_records(here, key, a or {})):
             return f"you hold no plots of {par['name']}"
     return ""
 
@@ -190,7 +191,7 @@ def night(w, rec_) -> None:
     season = w.calendar()["season"]
     for pid in sorted(w.s["parcels"]):
         par = w.s["parcels"][pid]
-        for hd, rec in FM.records(par):
+        for hd, rec in FM.records(FM.field(w, pid)):
             ss = rec.get("strips")
             if not ss:
                 continue
@@ -214,9 +215,9 @@ def night(w, rec_) -> None:
                 HL.strips_now(w, node, pid, hd, new or None)
 
 
-def words(par, holder, names=None) -> str:
+def words(fr, holder, names=None) -> str:
     """'a strip of flax (about a fortieth of a plot), sown spring day 3' for a holding's line."""
     out = []
-    for c in strips(par, holder):
+    for c in strips(fr, holder):
         out.append(f"a strip of {c['kind']} (about {_share_words(float(c['area']))} of a plot)" + (", ripe" if c.get("progress", 0) >= 1 else ""))
     return "; ".join(out)

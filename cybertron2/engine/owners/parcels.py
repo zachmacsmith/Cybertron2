@@ -121,19 +121,19 @@ def clearing_built(w, at, pid, done) -> None:
 
 
 def cleared_for_building(w, at, pid) -> None:
-    """Cleared for building (02zh §8): built ground, no longer farmland (no crop, no holdings, no grass)."""
+    """Cleared for building (02zh §8): built ground, no longer pasture (no grass); farming's crop and holdings go with it
+    (farming's built_over)."""
     cover = w.s["parcels"][pid]["cover"]
-    for f, v in (("cover", "built"), ("clearing_built", None), ("clearing", None), ("was", cover), ("crop", None), ("shares", None)):
+    for f, v in (("cover", "built"), ("clearing_built", None), ("clearing", None), ("was", cover)):
         _set(w, at, pid, f, v)
     if "grass" in w.s["parcels"][pid]["res"]:
         _res(w, at, pid, "grass", {"S": 0.0, "K": 0.0})
 
 
-def cleared_to_field(w, at, pid, fertility) -> None:
-    """Cleared to a field (Zach, 24 Oct): fallow, unbroken, its soil as the clearing leaves it."""
+def cleared_to_field(w, at, pid) -> None:
+    """Cleared to a field (Zach, 24 Oct): its cover; its soil and crop are farming's (farming's became_field)."""
     cover = w.s["parcels"][pid]["cover"]
-    for f, v in (("cover", "field"), ("clearing", None), ("was", cover), ("crop", None), ("last_crop", "fallow"), ("broken", 0.0),
-                 ("fertility", fertility)):
+    for f, v in (("cover", "field"), ("clearing", None), ("was", cover)):
         _set(w, at, pid, f, v)
 
 

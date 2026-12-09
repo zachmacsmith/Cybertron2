@@ -66,7 +66,7 @@ def _hens_lay(w) -> None:
 def _crop_food(w, node) -> float:
     """The standing crop on a node's fields, in its own units (what `_crops` draws a share of)."""
     return sum(float(c.get("left", 0.0)) for pid, par in w.s["parcels"].items() if par["node"] == node
-               for _, _, c in FM.standing(par) if c.get("area_left", 0) > 1e-6)
+               for _, _, c in FM.standing(w, pid) if c.get("area_left", 0) > 1e-6)
 
 
 def _store_food(w, node) -> float:
@@ -85,7 +85,7 @@ def _crops(w, node, share) -> float:
     for pid, par in sorted(w.s["parcels"].items()):
         if par["node"] != node:
             continue
-        for hd, _, c in FM.standing(par):
+        for hd, _, c in FM.standing(w, pid):
             left = float(c.get("left", 0.0))
             if c.get("area_left", 0) <= 1e-6 or left <= 1e-9:
                 continue

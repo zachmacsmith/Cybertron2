@@ -22,13 +22,13 @@ def _k(n) -> str:
     return f"{n} day{'s' if n != 1 else ''}"
 
 
-def sign_view(par, holder, main):
-    """(holder, the parcel as its signs read it): on a field, one holding's view (`main`: the holding standing for the field,
-    farm.main_rec); any other parcel as it is."""
-    if par["cover"] == "field":
-        holder = FA.main_rec(par)[0] if main else holder
-        return holder, FA.view(par, holder)
-    return None, par
+def sign_view(here, pid, holder, main):
+    """(holder, the parcel as its signs read it, with its farming record): on a field, one holding's view (`main`: the holding
+    standing for the field, farm.main_rec); any other ground with its own (seed sown on turf, its soil)."""
+    if here.parcels()[pid]["cover"] == "field":
+        holder = FA.main_rec(here, pid)[0] if main else holder
+        return holder, FA.view(here, pid, holder)
+    return None, FA.view(here, pid, None)
 
 
 def _worked_by(here, techs) -> set:
@@ -37,23 +37,24 @@ def _worked_by(here, techs) -> set:
             for s in e.get("about") or [] if s.startswith("parcel:")}
 
 
-def crop_context(here, pid, par, p, holder, x) -> None:
+def crop_context(here, pid, p, holder, x) -> None:
     """The crop's and the field's part of a parcel's sign context `x` (signs.context): the field work today, the crop standing next
     door, whose crop it is, how it grows, the works on the ground."""
     c = p.get("crop")
     f = here.p["farming"]
     cal = here.calendar()
     x.ploughed, x.hoed, x.reaping = _worked_by(here, {"plough"}), _worked_by(here, {"hoe"}), _worked_by(here, {"reap"})
-    if FA.named(par):                                                          # a field in shares: the holding reaped (D2-172)
+    par = here.parcels()[pid]
+    if FA.named(here, pid):                                                    # a field in shares: the holding reaped (D2-172)
         x.reaping = {pid} if any(e.get("kind") == "work" and e.get("tech") == "reap" and f"parcel:{pid}" in (e.get("about") or [])
                                  and e.get("holding") == holder for e in here.events()) else set()
     standing = [here.parcels()[q]["name"] for q in p["adj"]
-                if any(cq.get("area_left", 0) > 1e-6 for _, _, cq in FA.standing(here.parcels()[q]))]
+                if any(cq.get("area_left", 0) > 1e-6 for _, _, cq in FA.standing(here, q))]
     x.adj_crop = standing[0] if standing else None
     names = FA.names_of(here)
     x.holder = holder
-    x.the = FA.the_crop(names, par, holder, c) if c else ""
-    x.part = FA.the_part(names, par, holder) if par["cover"] == "field" else p["name"]
+    x.the = FA.the_crop(names, here, pid, holder, c) if c else ""
+    x.part = FA.the_part(names, here, pid, holder) if par["cover"] == "field" else p["name"]
     plural = bool(c) and str(c.get("kind", "")).endswith("s")
     x.be, x.stands = ("are", "stand") if plural else ("is", "stands")
     x.sowing = _worked_by(here, {"sow"})
@@ -234,18 +235,18 @@ def field_signs(here, emit, x, pid, par) -> None:
     """A crop (CROP, table "crop") and a field's ground (FIELD, table "field"), by signs.facts' emitter, where it emitted them: seed
     sown on turf (D4-106); on a field a crop for each holding (D2-172), and the ground and soil of each holding in its own words."""
     about = [f"parcel:{pid}"]
-    if par["cover"] != "field" and par.get("crop"):
+    if par["cover"] != "field" and FA.field(here, pid).get("crop"):
         emit(CROP, x, about, parcel=pid, table="crop")
     if par["cover"] != "field":
         return
-    for hd, _, _ in FA.standing(par):
+    for hd, _, _ in FA.standing(here, pid):
         emit(CROP, context(here, pid, holder=hd), about, parcel=pid, table="crop")
-    if not FA.named(par):
+    if not FA.named(here, pid):
         emit(FIELD, x, about, parcel=pid, table="field")
         return
     emit(FIELD, x, about, parcel=pid, only=set(range(len(FIELD))) - HOLDING_ROWS, table="field")
-    for hd, _ in FA.records(par):
-        if FA.plots_of(par, hd) > 0:
+    for hd, _ in FA.records(FA.field(here, pid)):
+        if FA.plots_of(here, pid, hd) > 0:
             xh = context(here, pid, holder=hd)
             xh.nm = xh.part
             emit(FIELD, xh, about, parcel=pid, only=HOLDING_ROWS, table="field")

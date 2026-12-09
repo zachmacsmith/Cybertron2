@@ -816,7 +816,7 @@ def _y_farm(w, act=None) -> None:                                              #
     w.got, g, word, w.thing = (act or FM.act)(here, w.mind, w.tech, key, w.place_name, w.out, w.m, w.tm, w.a)
     w.gives = g or w.gives
     w.note = _against(here, w.thing) if w.thing[0] in ("parcel", "herd") else w.note
-    if "_on" in w.a and FM.named(here.parcels()[key]):                         # a field held in shares: whose plots (D2-172)
+    if "_on" in w.a and FM.named(here, key):                         # a field held in shares: whose plots (D2-172)
         w.note = FM.against(here, key, w.a["_on"])
         w.holding = w.a["_on"]
     if word and not word.startswith("You"):
@@ -2682,6 +2682,7 @@ def _clear_built(here, pid, name, done, party) -> str:
         here.do(PA.clearing_built, pid, got)
         return f"You cleared ground for building at {name}: about {max(0, round(need - got, 1)):g} units of work left before it is built ground."
     here.do(PA.cleared_for_building, pid)
+    here.do(FM.built_over, pid)
     who = party or here.household() or here.name
     held = bool(here.claims(("parcel", pid)))
     if not held:
@@ -2703,8 +2704,10 @@ def _clear(here, pid, name, done, party) -> str:
     if got + 1e-9 < need:
         here.do(PA.clearing, pid, got)
         return f"You cleared ground at {name}: about {max(0, round(need - got))} units of work left before it is a field."
-    here.do(PA.cleared_to_field, pid, p.get("fertility") if p.get("fertility", 1.0) != FM.base(p)
-            else float(CLEARING["fertility"][p["cover"]]) * FM.base(p))
+    fert = FM.fertility(here, pid)                                            # the soil as the clearing leaves it, from the ground it was
+    fert = fert if fert != FM.base(p) else float(CLEARING["fertility"][p["cover"]]) * FM.base(p)
+    here.do(PA.cleared_to_field, pid)
+    here.do(FM.became_field, pid, fert)
     who = party or here.household() or here.name
     held = bool(here.claims(("parcel", pid)))
     if not held:

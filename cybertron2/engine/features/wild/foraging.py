@@ -6,6 +6,7 @@ from cybertron2.engine.owners import parcels as PA
 import numpy as np
 from cybertron2.engine.features.wild import switches as SW
 from cybertron2.engine.features.wild import plants as PL
+from cybertron2.engine.features.farming import api as FM                    # the soil the wild plants grow in (farming's record)
 from cybertron2.engine.data import FENCES, ITEMS, RESOURCES
 from cybertron2.engine.features.wild import layer as WL
 
@@ -20,7 +21,7 @@ def _seed_plants(w) -> None:
         pr = par["res"].get("plants")
         if not pr or float(pr.get("K", 0) or 0) <= 0:
             continue
-        kinds = PL.niche(par, float(pr["K"]), food={k: v.get("food", 1.0) for k, v in ITEMS.items()})
+        kinds = PL.niche(par, float(pr["K"]), food={k: v.get("food", 1.0) for k, v in ITEMS.items()}, fertility=FM.fertility(w, pid))
         kinds = {k: K for k, K in kinds.items() if k not in off}            # a plant kind a world switches off (W-69)
         if not kinds:
             continue

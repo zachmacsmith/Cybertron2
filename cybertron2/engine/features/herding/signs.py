@@ -229,7 +229,7 @@ def _herds_out(here, add) -> None:
     for pid, p in here.parcels().items():
         if p.get("fence"):
             spot_rows(here, FENCE, fence_context(w, pid), [f"parcel:{pid}"], here.node, pid, add)
-        for hd, _, c in FM.standing(p):
+        for hd, _, c in FM.standing(here, pid):
             if c.get("trampled"):
                 spot_rows(here, TRAMPLED, context(here, pid, holder=hd), [f"parcel:{pid}"], here.node, pid, add)
 
@@ -239,7 +239,7 @@ def herd_context(w, hid):
     h = w.s["herds"][hid]
     par = w.s["parcels"][h["parcel"]] if h["parcel"] in w.s["parcels"] else None
     home = w.s["parcels"].get(h["home"]) or {}
-    c = (FM.main_crop(par) if par else None) or {}
+    c = (FM.main_crop(w, h["parcel"]) if par else None) or {}
     in_crop = bool(c) and c.get("area_left", 0) > 1e-6
     holders = [cl["claimant"] for cl in w.claims_on(("herd", hid))]
     hh = {iid: x["name"] for iid, x in w.s["institutions"].items()}
@@ -248,7 +248,7 @@ def herd_context(w, hid):
     return SimpleNamespace(h=h, name=h["name"], base=h["base_name"] or h["name"], words=HG.herd_words(h),
                            nm=(par or {}).get("name", ""), nm_cover=(par or {}).get("cover", ""), home=home.get("name", "their pasture"),
                            in_crop=in_crop, crop=c.get("kind", "crop"), ripe=in_crop and w.d >= int(c.get("ripe_day", 10 ** 9)),
-                           trampled=sum(float((cq.get("trampled") or {}).get("qty", 0.0)) for _, _, cq in FM.standing(par or {"cover": ""})
+                           trampled=sum(float((cq.get("trampled") or {}).get("qty", 0.0)) for _, _, cq in (FM.standing(w, h["parcel"]) if par else [])
                                         if (cq.get("trampled") or {}).get("by") == hid),
                            hungry=int(h["hungry"]) > 0, whose=(f"they are {whose}'s" if whose else ""),
                            strays=bool(h.get("split_of")), from_road=bool(h.get("strayed_in")),

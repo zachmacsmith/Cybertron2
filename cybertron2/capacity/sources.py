@@ -65,7 +65,7 @@ def fields(ctx, par):
     if not is_field or not lv.fields:
         return []
     plots = float(par["size"])
-    ground = 1.0 if lv.name in ("best", "ceiling") else FM.ground_mult(ctx.w.p, par)
+    ground = 1.0 if lv.name in ("best", "ceiling") else FM.ground_mult(ctx.w.p, ctx.w, par["id"])
     if par["id"] in ctx.as_field:
         ground = float(CLEARING.get("fertility", {}).get(par["cover"], 1.0))
     yr = RO.best_year(ctx.window, ctx.year, lv, ground=ground, cal=list(ctx.cal(par["node"])), worth=ctx.worth_of, oxen_ok=ctx.reach.oxen >= 2

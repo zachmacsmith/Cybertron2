@@ -24,7 +24,7 @@ from cybertron2.engine.features.wild import conditions as WCN
 def _fields(w, node) -> list:
     """The node's fields with a standing crop, the parcel ids in order."""
     return [pid for pid, par in sorted(w.s["parcels"].items()) if par["node"] == node and any(
-        c.get("area_left", 0) > 1e-6 and float(c.get("left", 0)) > 1e-9 for _, _, c in FM.standing(par))]
+        c.get("area_left", 0) > 1e-6 and float(c.get("left", 0)) > 1e-9 for _, _, c in FM.standing(w, pid))]
 
 
 def _edge_of(w, pid) -> str:
@@ -151,10 +151,10 @@ def _raid(w, g, np_, kind, t, tgt, parcel, scare, rng) -> dict:
         share = min(0.5, float(t.get("trample", 0.0)) * g["n"] * met)
         fb = (getattr(w, "_flock_budget", None) or {}).get(node) if np_.get("flock") else None
         if fb is not None:                                                # a flock eats its night's part here (brief 4 §4.3)
-            here_left = sum(float(c.get("left", 0.0)) for _, _, c in FM.standing(w.s["parcels"][tgt]))
+            here_left = sum(float(c.get("left", 0.0)) for _, _, c in FM.standing(w, tgt))
             share = min(share, fb["qty"] / here_left) if here_left > 1e-9 else 0.0
         lost = 0.0
-        for hd, _, c in FM.standing(w.s["parcels"][tgt]):
+        for hd, _, c in FM.standing(w, tgt):
             q = round(float(c.get("left", 0.0)) * share, 4)
             if c.get("area_left", 0) > 1e-6 and q > 1e-9:
                 w.apply("reap", node, parcel=tgt, qty=q, **({"holder": hd} if hd is not None else {}))
@@ -498,7 +498,7 @@ def _groups(w, m, st) -> dict:
                 p = max(p, float(np_["return_p"]) * attr)
             if rng.random() < p:
                 if trow.get("pick") == "most":                             # a flock lands where the most of its crop stands (§3)
-                    tg = sorted(tg, key=lambda x: -sum(float(c.get("left", 0.0)) for _, _, c in FM.standing(w.s["parcels"][x[1]])))
+                    tg = sorted(tg, key=lambda x: -sum(float(c.get("left", 0.0)) for _, _, c in FM.standing(w, x[1])))
                 pick = tg[0] if (g.get("target") in dict(tg) or rng.random() < 0.75) else tg[int(rng.random() * len(tg))]
                 if g.get("target") in dict(tg) and knows:
                     pick = (g["target"], dict(tg)[g["target"]])

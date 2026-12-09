@@ -309,7 +309,7 @@ def ready(here, tech, kind, key, a=None) -> str:
             sound = b["level"] >= 5 if b.get("level") is not None else b["condition"] >= 2
         if sound:
             return f"{b['name']} is sound"
-    if kind == "parcel" and y == "clear_built" and any(c.get("left", 0) > 1e-9 for _, _, c in FM.standing(here.parcels()[key])):
+    if kind == "parcel" and y == "clear_built" and any(c.get("left", 0) > 1e-9 for _, _, c in FM.standing(here, key)):
         return f"{here.parcels()[key]['name']} has a crop standing in it"
     return ""
 

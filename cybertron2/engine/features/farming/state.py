@@ -15,6 +15,20 @@ from __future__ import annotations
 # field has its own record in the parcel's `shares` list: {holder, plots, crop, fertility, broken, last_crop, last_kind,
 # fallow_since}. A field held whole therefore keeps its state exactly where it always was.
 REC = ("crop", "fertility", "broken", "last_crop", "last_kind", "fallow_since")
+
+
+def _store(x) -> dict:
+    """The store, from a World or a Here (or a NodeView): its world's; a store itself (a saved world's) as it is."""
+    return x if isinstance(x, dict) else x.s if hasattr(x, "s") else x._w.s
+
+
+def field(x, pid) -> dict:
+    """A parcel's farming record: its crop and soil (the ground held whole, or the unclaimed plots: holder None), its part
+    holdings (`shares`), who holds it whole (`held_whole`), its works. Farming reads and writes its fields only through this."""
+    return _store(x)["parcels"][pid]
+
+
+_field = field                     # for the primitive below, whose own argument is named `field`
 SPLIT = ("seed", "area", "area_left", "broken", "weeded", "base", "left")  # a crop's quantities that go with its ground
 
 
@@ -46,36 +60,38 @@ def holdings(claims, size) -> dict:
     return {h: n for h, n in out.items() if n > 0}
 
 
-def shares(par) -> list:
-    return par.get("shares") or []
+def shares(fr) -> list:
+    return fr.get("shares") or []
 
 
-def whole(par) -> list:
+def whole(fr) -> list:
     """Those whose claims cover all of a field (its own record is theirs)."""
-    return list(par.get("held_whole") or [])
+    return list(fr.get("held_whole") or [])
 
 
-def records(par) -> list:
+def records(fr) -> list:
     """[(holder, record)]: the parcel's own record first (holder None: the ground held whole, or the unclaimed plots), then each
     part holding's record."""
-    return [(None, par)] + [(r["holder"], r) for r in shares(par)]
+    return [(None, fr)] + [(r["holder"], r) for r in shares(fr)]
 
 
-def record(par, holder):
-    return par if holder is None else next((r for r in shares(par) if r["holder"] == holder), None)
+def record(fr, holder):
+    return fr if holder is None else next((r for r in shares(fr) if r["holder"] == holder), None)
 
 
-def unclaimed(par) -> int:
+def unclaimed(x, pid) -> int:
     """The plots no claim covers, at least 0 (claims may overlap: a dispute)."""
-    if whole(par):
+    fr = field(x, pid)
+    if whole(fr):
         return 0
-    return max(0, int(par["size"]) - sum(int(r["plots"]) for r in shares(par)))
+    return max(0, int(_store(x)["parcels"][pid]["size"]) - sum(int(r["plots"]) for r in shares(fr)))
 
 
-def plots_of(par, holder) -> int:
+def plots_of(x, pid, holder) -> int:
+    """The plots a holding holds (holder None: the field held whole, or its unclaimed plots)."""
     if holder is None:
-        return int(par["size"]) if whole(par) else unclaimed(par)
-    r = record(par, holder)
+        return int(_store(x)["parcels"][pid]["size"]) if whole(field(x, pid)) else unclaimed(x, pid)
+    r = record(field(x, pid), holder)
     return int(r["plots"]) if r else 0
 
 
@@ -101,13 +117,13 @@ def sync(w, pid, carry=False) -> None:
     follow the plots (D2-163). With `carry` (seeding, inheritance), a holding that lost all its plots hands its standing crop on to
     those who took them, split by plots; otherwise a crop stays with its sower's holding until reaped (the away-going crop), save
     that a holder of the whole who comes to hold only part keeps the crop it had on the whole."""
-    par = w.s["parcels"][pid]
-    if par.get("cover") != "field":
+    if w.s["parcels"][pid].get("cover") != "field":
         return
-    size = int(par["size"])
+    size = int(w.s["parcels"][pid]["size"])
+    fr = field(w, pid)                                                         # the field's own record (holder None)
     w_new, new = layout(w.claims_on(("parcel", pid)), size)
-    w_old = whole(par)
-    recs = [dict(r) for r in shares(par)]
+    w_old = whole(fr)
+    recs = [dict(r) for r in shares(fr)]
     old = {r["holder"]: int(r["plots"]) for r in recs}
     if w_new == w_old and {h: n for h, n in old.items() if n > 0} == new and all(int(r["plots"]) > 0 or r.get("crop") for r in recs):
         return
@@ -121,7 +137,7 @@ def sync(w, pid, carry=False) -> None:
             pool.append([r["holder"], lost, float(r["fertility"]), b, r.get("last_crop"), r.get("last_kind")])
             r["broken"] = round(float(r.get("broken") or 0.0) - b, 4)
             r["plots"] = new.get(r["holder"], 0)
-    unc = [None, 0 if w_new else u0, float(par["fertility"]), float(par.get("broken") or 0.0), par.get("last_crop"), par.get("last_kind")]
+    unc = [None, 0 if w_new else u0, float(fr["fertility"]), float(fr.get("broken") or 0.0), fr.get("last_crop"), fr.get("last_kind")]
     took = {}
     for h, n in new.items():
         gain = n - old.get(h, 0)
@@ -129,8 +145,8 @@ def sync(w, pid, carry=False) -> None:
             continue
         r = by.get(h)
         if r is None:
-            r = by[h] = {"holder": h, "plots": 0, "crop": None, "fertility": float(par["fertility"]), "broken": 0.0,
-                         "last_crop": None, "last_kind": None, "fallow_since": par.get("fallow_since")}
+            r = by[h] = {"holder": h, "plots": 0, "crop": None, "fertility": float(fr["fertility"]), "broken": 0.0,
+                         "last_crop": None, "last_kind": None, "fallow_since": fr.get("fallow_since")}
             recs.append(r)
         got = []
         for src in pool + [unc]:
@@ -145,7 +161,7 @@ def sync(w, pid, carry=False) -> None:
             if gain <= 0:
                 break
         if gain > 0:                                                           # plots others already hold (a dispute)
-            got.append((gain, float(par["fertility"]), 0.0, par.get("last_crop"), par.get("last_kind"), "_held"))
+            got.append((gain, float(fr["fertility"]), 0.0, fr.get("last_crop"), fr.get("last_kind"), "_held"))
         had = int(r["plots"])
         tot = had + sum(g[0] for g in got)
         r["fertility"] = round((had * float(r["fertility"]) + sum(g[0] * g[1] for g in got)) / tot, 4)
@@ -158,14 +174,14 @@ def sync(w, pid, carry=False) -> None:
     if left:
         keep = size if w_new else unc[1]
         tot = keep + sum(s_[1] for s_ in left)
-        par["fertility"] = round((keep * unc[2] + sum(s_[1] * s_[2] for s_ in left)) / tot, 4)
+        fr["fertility"] = round((keep * unc[2] + sum(s_[1] * s_[2] for s_ in left)) / tot, 4)
         if keep == 0:
-            par["last_crop"], par["last_kind"] = left[0][4], left[0][5]
+            fr["last_crop"], fr["last_kind"] = left[0][4], left[0][5]
     if not w_new:
-        par["broken"] = round(unc[3] + sum(s_[3] for s_ in left), 4)
+        fr["broken"] = round(unc[3] + sum(s_[3] for s_ in left), 4)
     lost_own = u0 > 0 and not w_new and unc[1] == 0                             # the parcel's own record gave up all its plots
     if carry:                                                                  # crops carried with the plots (seeding, inheritance)
-        srcs = [(r["holder"], r) for r in recs if int(r["plots"]) == 0 and old.get(r["holder"], 0) > 0] + ([(None, par)] if lost_own else [])
+        srcs = [(r["holder"], r) for r in recs if int(r["plots"]) == 0 and old.get(r["holder"], 0) > 0] + ([(None, fr)] if lost_own else [])
         for sh, sr in srcs:
             c = sr.get("crop")
             parts = [(h, g[0]) for h, gs in took.items() for g in gs if g[5] == sh]
@@ -183,25 +199,25 @@ def sync(w, pid, carry=False) -> None:
                 else:
                     back = piece if back is None else merge_crop(back, piece)
             sr["crop"] = back
-    elif w_old and not w_new and par.get("crop"):                              # the whole's holder now holds part: its crop with it
+    elif w_old and not w_new and fr.get("crop"):                              # the whole's holder now holds part: its crop with it
         h = next((x for x in w_old if x in by), None)
         if h is not None and not by[h].get("crop"):
-            by[h]["crop"], par["crop"] = par["crop"], None
-    par["held_whole"] = list(w_new)
-    par["shares"] = [by[h] for h in new] + [r for r in recs if r["holder"] not in new and r.get("crop")]
+            by[h]["crop"], fr["crop"] = fr["crop"], None
+    fr["held_whole"] = list(w_new)
+    fr["shares"] = [by[h] for h in new] + [r for r in recs if r["holder"] not in new and r.get("crop")]
 
 
 # ---------------------------------------------------------------------------------------------------------------------- primitives
 def p_set_share(w, parcel, holder, field, value):
     """A field holding's record (D2-172): its crop, soil, broken ground; holder None is the unclaimed plots (the parcel's own)."""
-    record(w.s["parcels"][parcel], holder)[field] = value
+    record(_field(w, parcel), holder)[field] = value
     return value
 
 
 def p_shares(w, parcel, carry=False):
     """A field's holdings brought in line with its claims (sync)."""
     sync(w, parcel, carry)
-    return len(shares(w.s["parcels"][parcel]))
+    return len(shares(field(w, parcel)))
 
 
 def p_reap(w, parcel, qty, holder=None) -> float:
@@ -211,7 +227,7 @@ def p_reap(w, parcel, qty, holder=None) -> float:
 
 def reaped(w, parcel, holder, qty) -> float:
     """Taken from a holding's standing crop (D2-172; none: the unclaimed plots'), its ground with it: what was there to take."""
-    c = record(w.s["parcels"][parcel], holder)["crop"]
+    c = record(field(w, parcel), holder)["crop"]
     q = min(qty, c["left"])
     if c["left"] > 1e-9 and "area_left" in c:
         c["area_left"] = round(c["area_left"] * (1 - q / c["left"]), 6)
@@ -264,3 +280,22 @@ def strip_dug_now(w, at, pid, holder, units) -> None:
 def strips_now(w, at, pid, holder, strips) -> None:
     """A holding's strips (u3 §1.3), or none."""
     _share(w, at, pid, holder, "strips", strips)
+
+
+def works_now(w, at, pid, wk) -> None:
+    """A field's works (D2-66: ditches and banks, terraces): the work done, kept, waiting on a leader."""
+    _share(w, at, pid, None, "works", wk)
+
+
+def became_field(w, at, pid, fertility) -> None:
+    """Ground cleared to a field (Zach, 24 Oct): fallow, unbroken, its soil as the clearing leaves it."""
+    crop_now(w, at, pid, None, None)
+    _share(w, at, pid, None, "last_crop", "fallow")
+    broken_now(w, at, pid, None, 0.0)
+    soil_now(w, at, pid, None, fertility)
+
+
+def built_over(w, at, pid) -> None:
+    """Ground cleared for building (02zh §8): no crop, no holdings."""
+    crop_now(w, at, pid, None, None)
+    _share(w, at, pid, None, "shares", None)

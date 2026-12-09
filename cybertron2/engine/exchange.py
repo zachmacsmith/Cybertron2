@@ -171,8 +171,8 @@ def view_tables(run) -> dict:
                               "fire": b.get("fire"), "warm": b.get("warm"), "fittings": b.get("fittings")})
         for pid, p in w["parcels"].items():
             parcels.append({"day": day, "id": pid, "node": p.get("node"), "cover": p.get("cover"), "size": p.get("size"),
-                            "crop": (FM.main_crop(p) or {}).get("kind"),
-                            "fertility": FM.field_fertility(p) if p.get("cover") == "field" else p.get("fertility"),
+                            "crop": (FM.main_crop(w, pid) or {}).get("kind"),
+                            "fertility": FM.field_fertility(w, pid) if p.get("cover") == "field" else FM.fertility(w, pid),
                             "res": {k: r.get("S") for k, r in (p.get("res") or {}).items()}})
         for cl in (w.get("claims") or {}).values():
             claims.append({"day": day, "thing": cl.get("thing"), "claimant": cl.get("claimant"), "rights": cl.get("rights"),

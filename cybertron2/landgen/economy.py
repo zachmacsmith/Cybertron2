@@ -101,7 +101,7 @@ def run_balance(w, days: int, nid=None, folk=None) -> dict:
         folk = [n for n, a in w.s["people"].items() if a.get("alive", True)]
     pars = [p for p in w.s["parcels"].values() if nid is None or p["node"] == nid]
     need_food = _eaters(w, folk) * days
-    crops = sum(float(c.get("left", 0.0)) for p in pars for _, _, c in FM.standing(p)            # every holding's crop (D2-172)
+    crops = sum(float(c.get("left", 0.0)) for pid, p in w.s["parcels"].items() if nid is None or p["node"] == nid for _, _, c in FM.standing(w, pid)            # every holding's crop (D2-172)
                 if c.get("ripe_day") is not None and int(c["ripe_day"]) <= w.d + days)
     woods = sum(p["size"] for p in pars if p["cover"] in ("forest", "scrub"))
     fields = sum(p["size"] for p in pars if p["cover"] == "field")
@@ -227,7 +227,7 @@ def check(spec: dict) -> dict:
     # households: food a member against their own first harvest
     first_ripe = {}
     for pid, par in w.s["parcels"].items():
-        for hd, _, crop in FM.standing(par):                                  # each holding's crop is its holder's (D2-172)
+        for hd, _, crop in FM.standing(w, pid):                               # each holding's crop is its holder's (D2-172)
             holders = [hd] if hd is not None else [c["claimant"] for c in w.claims_on(("parcel", pid))]
             rd = crop.get("ripe_day")
             for h in holders:

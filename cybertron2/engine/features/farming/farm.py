@@ -17,7 +17,8 @@ from __future__ import annotations
 from cybertron2.engine.features.herding import api as HG
 from cybertron2.engine.owners import parcels as PA
 from cybertron2.engine.features.farming.state import (  # noqa: F401  the holdings' queries and operations
-    REC, broken_now, crop_ended, crop_now, dead_now, holdings, layout, plots_of, record, records, shares, soil_now, unclaimed, whole)
+    REC, _store, broken_now, crop_ended, crop_now, dead_now, field, holdings, layout, plots_of, record, records, shares, soil_now, unclaimed, whole,
+    works_now)
 
 import math
 
@@ -43,10 +44,10 @@ def crop_left(f, c) -> float:
     return round(c["base"] * (1 + gain) * (c["area_left"] / area) * c.get("rot", 1.0), 4)
 
 
-def normalise_crop(par, c, day, grow) -> dict:
-    """A seeded crop ({kind, left, ripe_day}) in the full record."""
+def normalise_crop(size, c, day, grow) -> dict:
+    """A seeded crop ({kind, left, ripe_day}) in the full record, on `size` plots unless it says its area."""
     fam = CROP_OF.get(str(c.get("kind", "grain")).lower(), "grain")
-    area = float(c.get("area", par["size"]))
+    area = float(c.get("area", size))
     left = float(c.get("left", 0.0))
     out = {"kind": c.get("kind", fam), "crop": fam, "sown": int(c.get("sown", int(c.get("ripe_day", day)) - grow)),
            "ripe_day": int(c.get("ripe_day", day + grow)), "window": int(c.get("window", 2)),
@@ -231,48 +232,70 @@ def soil_word(fert) -> str:
 LAND = ("field", "pasture", "meadow")                                      # covers whose claims may name plots
 
 
-def standing(par) -> list:
-    """[(holder, record, crop)] for each crop on the field."""
-    return [(h, r, r["crop"]) for h, r in records(par) if r.get("crop")]
+def _standing(fr) -> list:
+    return [(h, r, r["crop"]) for h, r in records(fr) if r.get("crop")]
 
 
-def main_rec(par) -> tuple:
+def standing(x, pid) -> list:
+    """[(holder, record, crop)] for each crop on a parcel (`x`: the world, or a Here)."""
+    return _standing(field(x, pid))
+
+
+def main_rec(x, pid) -> tuple:
     """The holding that stands for the whole field where one is wanted (a view, the village's overview): the one with the most crop
     standing, else the one with the most plots."""
-    st = [(h, r) for h, r, c in standing(par)]
+    fr = field(x, pid)
+    st = [(h, r) for h, r, c in _standing(fr)]
     if st:
         return max(st, key=lambda hr: float(hr[1]["crop"].get("area_left", 0.0)))
-    return max(records(par), key=lambda hr: plots_of(par, hr[0]))
+    return max(records(fr), key=lambda hr: plots_of(x, pid, hr[0]))
 
 
-def main_crop(par):
-    return main_rec(par)[1].get("crop") if par.get("cover") == "field" else par.get("crop")
+def main_crop(x, pid):
+    """The field's largest standing crop (D2-172); on other ground, the seed sown on it (D4-106)."""
+    return main_rec(x, pid)[1].get("crop") if _par(x, pid).get("cover") == "field" else field(x, pid).get("crop")
 
 
-def view(par, holder) -> dict:
-    """The field as one holding shows it: the parcel with that holding's crop and soil."""
-    if holder is None:
-        return par
-    r = record(par, holder) or {}
-    return {**par, **{k: r.get(k) for k in REC}}
+def view(x, pid, holder) -> dict:
+    """The parcel as one holding shows it (holder None: the field held whole, or its unclaimed plots; any other ground as it is):
+    the parcel with its farming record, that holding's crop and soil over it. A copy, for reading."""
+    fr = field(x, pid)
+    out = {**_par(x, pid), **fr}
+    if holder is not None:
+        r = record(fr, holder) or {}
+        out.update({k: r.get(k) for k in REC})
+    return out
 
 
-def field_fertility(par) -> float:
+def field_fertility(x, pid) -> float:
     """The field's soil over all its plots (an export, a summary)."""
-    parts = [(plots_of(par, h), float(r["fertility"])) for h, r in records(par) if plots_of(par, h) > 0]
+    fr = field(x, pid)
+    parts = [(plots_of(x, pid, h), float(r["fertility"])) for h, r in records(fr) if plots_of(x, pid, h) > 0]
     tot = sum(n for n, _ in parts)
-    return round(sum(n * f for n, f in parts) / tot, 4) if tot else float(par.get("fertility", 1.0))
+    return round(sum(n * f for n, f in parts) / tot, 4) if tot else float(fr.get("fertility", 1.0))
 
 
-def named(par) -> bool:
+def fertility(x, pid) -> float:
+    """A parcel's soil (the field held whole or its unclaimed plots; any other ground's own), for those outside farming who read
+    it (wild plants, a clearing): every parcel has a farming record."""
+    return float(field(x, pid).get("fertility", 1.0))
+
+
+def named(x, pid) -> bool:
     """Whether a field's holdings are told apart in words: more than one crop on it, or a holding of only part of it. A field held
     whole, by one claim or several, reads as before."""
-    if par.get("cover") != "field":
+    if _par(x, pid).get("cover") != "field":
         return False
-    if len(standing(par)) > 1:
+    fr = field(x, pid)
+    if len(_standing(fr)) > 1:
         return True
-    size = int(par["size"])
-    return any(0 < plots_of(par, h) < size for h, _ in records(par))
+    size = int(_par(x, pid)["size"])
+    return any(0 < plots_of(x, pid, h) < size for h, _ in records(fr))
+
+
+def _par(x, pid) -> dict:
+    """The parcel itself (its cover, size, name, ground, land): the parcels owner's record."""
+    return _store(x)["parcels"][pid]
 
 
 def who_words(names, x) -> str:
@@ -289,28 +312,29 @@ def possessive(names, x) -> str:
     return w_ + ("'" if w_.endswith("s") else "'s")
 
 
-def owner(par, holder):
-    """Who a record is: a part holder, the first holder of the whole, or None (the unclaimed plots)."""
+def owner(fr, holder):
+    """Who a record is: a part holder, the first holder of the whole, or None (the unclaimed plots). `fr`: the field's record."""
     if holder is not None:
         return holder
-    w_ = whole(par)
+    w_ = whole(fr)
     return w_[0] if w_ else None
 
 
-def the_crop(names, par, holder, c) -> str:
+def the_crop(names, x, pid, holder, c) -> str:
     """'the barley', or on a field held in shares 'the Reeds' barley' (the unclaimed plots' crop: 'the barley on the unclaimed plots')."""
-    if not named(par):
+    if not named(x, pid):
         return f"the {c['kind']}"
-    o = owner(par, holder)
+    o = owner(field(x, pid), holder)
     return f"the {c['kind']} on the unclaimed plots" if o is None else f"{possessive(names, o)} {c['kind']}"
 
 
-def the_part(names, par, holder) -> str:
+def the_part(names, x, pid, holder) -> str:
     """The field, or on a field held in shares one holding's part of it."""
-    if not named(par):
-        return par["name"]
-    o = owner(par, holder)
-    return f"the unclaimed part of {par['name']}" if o is None else f"{possessive(names, o)} part of {par['name']}"
+    nm = _par(x, pid)["name"]
+    if not named(x, pid):
+        return nm
+    o = owner(field(x, pid), holder)
+    return f"the unclaimed part of {nm}" if o is None else f"{possessive(names, o)} part of {nm}"
 
 
 def held_words(names, par, claims) -> str:
@@ -331,11 +355,12 @@ def held_words(names, par, claims) -> str:
     return out
 
 
-def crop_words(names, par) -> str:
+def crop_words(names, x, pid) -> str:
     """'barley on 4 (Reeds 3, Webbs 1), beans on 1 (Coles), 1 fallow': what stands on a field, by holding where it is held in shares."""
-    size = float(par["size"])
+    size = float(_par(x, pid)["size"])
+    fr = field(x, pid)
     kinds = {}
-    for h, r, c in standing(par):
+    for h, r, c in _standing(fr):
         if c.get("area_left", 0.0) <= 1e-6:
             continue
         kinds.setdefault(c["kind"], []).append((h, float(c["area"])))
@@ -344,8 +369,8 @@ def crop_words(names, par) -> str:
         tot = sum(a for _, a in parts)
         used += tot
         who = ""
-        if named(par):
-            who = " (" + ", ".join((short_words(names, owner(par, h)) if owner(par, h) is not None else "unclaimed")
+        if named(x, pid):
+            who = " (" + ", ".join((short_words(names, owner(fr, h)) if owner(fr, h) is not None else "unclaimed")
                                    + (f" {round(a, 1):g}" if len(parts) > 1 else "")
                                    for h, a in parts) + ")"
         bits.append(f"{kind} on {round(tot, 1):g}{who}")
@@ -371,21 +396,21 @@ def seed_field(w, par, st) -> None:
                         "units": float(gw.get("done", par["size"])) * tech_y}
     if st.get("crop"):
         fam = CROP_OF.get(str(st["crop"].get("kind", "grain")).lower(), "grain")
-        par["crop"] = normalise_crop(par, st["crop"], 0, grow_days(w.year_days(), fam))
+        par["crop"] = normalise_crop(par["size"], st["crop"], 0, grow_days(w.year_days(), fam))
 
 
 def seed_crops(w, pid, rows) -> None:
     """A world file's crops by holding (`state: {crops: [{holder, kind, left, ripe_day, plots?}]}`), after the claims are in."""
-    par = w.s["parcels"][pid]
+    fr = field(w, pid)
     for row in rows:
         h = row.get("holder")
-        h = None if h in whole(par) else h
-        rec = record(par, h)
+        h = None if h in whole(fr) else h
+        rec = record(fr, h)
         if rec is None:
             raise ValueError(f"{pid}: a crop for {h!r}, who holds no plots of it")
         fam = CROP_OF.get(str(row.get("kind", "grain")).lower(), "grain")
-        area = float(row.get("plots", plots_of(par, h)))
-        rec["crop"] = normalise_crop({**par, "size": area}, {**row, "area": area}, 0, grow_days(w.year_days(), fam))
+        area = float(row.get("plots", plots_of(w, pid, h)))
+        rec["crop"] = normalise_crop(area, {**row, "area": area}, 0, grow_days(w.year_days(), fam))
         rec["crop"]["sower"] = row.get("sower", h)
 
 
@@ -410,36 +435,36 @@ def _mine(here, a, key=None) -> list:
 def own_records(here, key, a) -> list:
     """The holders' keys of one's own records on a field, in order: one's part holdings, and the field's own record (None) where it
     is held whole by one's own."""
-    par = here.parcels()[key]
+    fr = field(here, key)
     mine = _mine(here, a, key)
-    out = [h for h in mine if record(par, h) is not None]
-    if any(x in mine for x in whole(par)):
+    out = [h for h in mine if record(fr, h) is not None]
+    if any(x in mine for x in whole(fr)):
         out.append(None)
     return out
 
 
 def on_holder(here, key, x):
     """The holding named by `on`: a household or a person holding plots of this field (or "unclaimed")."""
-    par = here.parcels()[key]
+    par, fr = here.parcels()[key], field(here, key)
     low = str(x or "").strip().lower().removeprefix("the ").removesuffix("'s").removesuffix("'").removesuffix(" plots")
     if low in ("unclaimed", "unclaimed plots", "nobody", "no one"):
         return None
     names = names_of(here)
-    for h in [r["holder"] for r in shares(par)] + whole(par):
+    for h in [r["holder"] for r in shares(fr)] + whole(fr):
         nm = names.get(h, h).lower()
         if low in {h.lower(), h.lower() + "s", nm, nm.removeprefix("the ")}:
-            return None if h in whole(par) else h
-    held = ", ".join(who_words(names, h) for h in whole(par) + [r["holder"] for r in shares(par)])
+            return None if h in whole(fr) else h
+    held = ", ".join(who_words(names, h) for h in whole(fr) + [r["holder"] for r in shares(fr)])
     raise Refused(f"nobody called {x!r} holds plots of {par['name']}" + (f" (it is held by {held})" if held else " (nobody holds any of it)"))
 
 
-def _why(here, par, holder, y, f) -> str:
+def _why(here, key, holder, y, f) -> str:
     """'' if this field work can be done on this holding's plots now, else why not."""
-    rec = record(par, holder) or {}
+    rec = record(field(here, key), holder) or {}
     c = rec.get("crop")
     names = names_of(here)
-    part = the_part(names, par, holder)
-    n = plots_of(par, holder)
+    part = the_part(names, here, key, holder)
+    n = plots_of(here, key, holder)
     if y == "break":
         if c and c.get("area_left", 0.0) > 1e-6:
             return ""                                                          # it is turned under (D4-106)
@@ -450,7 +475,7 @@ def _why(here, par, holder, y, f) -> str:
         return "" if n > 0 else f"there is no ground of {part} to manure"
     if not c or c["area_left"] <= 1e-6:
         return f"there is no ripe crop in {part} to choose seed from" if y == "select" else f"there is no crop in {part}"
-    the = the_crop(names, par, holder, c)
+    the = the_crop(names, here, key, holder, c)
     if y == "select":
         if here.day < int(c["ripe_day"]):
             return f"there is no ripe crop in {part} to choose seed from"
@@ -458,7 +483,7 @@ def _why(here, par, holder, y, f) -> str:
             return f"you have chosen the seed from {part} already"
         return ""
     if c.get("failed") and c.get("shown_failed"):
-        return f"{the} in {par['name']} has failed"
+        return f"{the} in {here.parcels()[key]['name']} has failed"
     return ""                                                                  # green, ripe, clean: all done, and work by what is there
 
 
@@ -466,32 +491,32 @@ def target(here, key, y, a, f):
     """Whose holding a field work falls on (D2-172): the one named by `on`; else one's own (the party's, one's own, one's
     household's) where one has one with something to work; else the unclaimed plots; else, where only one holding has work of
     this kind to do, that one (a field held whole by others, as before); else one must say whose."""
-    par = here.parcels()[key]
+    par, fr = here.parcels()[key], field(here, key)
     if a.get("on"):
         h = on_holder(here, key, a["on"])
-        why = _why(here, par, h, y, f)
+        why = _why(here, key, h, y, f)
         if why:
             raise Refused(why)
         return h
     crop_work = y in ("crop", "tend", "select")
-    relevant = (lambda h, r: bool(r.get("crop"))) if crop_work else (lambda h, r: plots_of(par, h) > 0)
+    relevant = (lambda h, r: bool(r.get("crop"))) if crop_work else (lambda h, r: plots_of(here, key, h) > 0)
     mine = own_records(here, key, a)
-    recs = records(par)
-    own = [(h, record(par, h)) for h in mine if relevant(h, record(par, h))]
+    recs = records(fr)
+    own = [(h, record(fr, h)) for h in mine if relevant(h, record(fr, h))]
     if own:
         for h, _ in own:
-            if not _why(here, par, h, y, f):
+            if not _why(here, key, h, y, f):
                 return h
-        raise Refused(_why(here, par, own[0][0], y, f))
+        raise Refused(_why(here, key, own[0][0], y, f))
     rest = [(h, r) for h, r in recs if relevant(h, r) and h not in mine]
-    ok = [h for h, _ in rest if not _why(here, par, h, y, f)]
+    ok = [h for h, _ in rest if not _why(here, key, h, y, f)]
     if None in ok:
         return None
     if len(ok) == 1:
         return ok[0]
     if not ok:
         if rest:
-            raise Refused(_why(here, par, rest[0][0], y, f))
+            raise Refused(_why(here, key, rest[0][0], y, f))
         raise Refused(f"there is no crop in {par['name']}" if crop_work else f"there is no ground of {par['name']} to work")
     names = names_of(here)
     raise Refused(f"more than one holding in {par['name']} could be worked so: say whose with \"on\" ("
@@ -500,7 +525,7 @@ def target(here, key, y, a, f):
 
 def against(here, key, holder) -> str:
     """Working another's holding is allowed and seen (D2-172): the words for it ('' for one's own or the unclaimed plots)."""
-    o = owner(here.parcels()[key], holder)
+    o = owner(field(here, key), holder)
     if o is None or holder in own_records(here, key, {}):
         return ""
     return f" on {possessive(names_of(here), o)} plots"
@@ -561,20 +586,20 @@ def act(here, mind, tech, key, place_name, out, m, tm, a) -> tuple:
     if k in ("select", "break", "tend", "manure", "crop"):                      # on whose holding (D2-172)
         h = target(here, key, k, a, f)
         a["_on"] = h
-        par = here.parcels()[key]
+        par, fr = here.parcels()[key], field(here, key)
         names = names_of(here)
     if k == "select":
-        c = dict(record(par, h)["crop"])
+        c = dict(record(fr, h)["crop"])
         c["selected_by"] = here.name
         here.do(crop_now, key, h, c)
-        return 0.0, None, f"You went through {the_crop(names, par, h, c)} in {place_name}, marking the best ears to keep for seed.", ("parcel", key)
+        return 0.0, None, f"You went through {the_crop(names, here, key, h, c)} in {place_name}, marking the best ears to keep for seed.", ("parcel", key)
     if k == "break":
         got, g, word, thing = _break(here, tech, key, place_name, out, m * tm, f, h)
         note = beasts_note(here, TECHNIQUES[tech]) if TECHNIQUES[tech].get("animals") else ""   # others' oxen: seen (D4-114)
         return got, g, (word[:-1] + note + "." if note and word.endswith(".") else word + note), thing
     if k == "tend":
-        c = started(dict(record(par, h)["crop"]), here.day)
-        the = the_crop(names, par, h, c)
+        c = started(dict(record(fr, h)["crop"]), here.day)
+        the = the_crop(names, here, key, h, c)
         if c.get("progress", 0.0) >= 1.0:                                      # done, and to no purpose (D4-106)
             return 0.0, None, f"You weeded {the} in {place_name}, but it is ripe: weeding now does it no good.", ("parcel", key)
         clean = weed_gain(f, c.get("weeded", 0.0) / max(1e-9, c["area"])) >= float(f["weed_max"]) * 0.95
@@ -585,21 +610,22 @@ def act(here, mind, tech, key, place_name, out, m, tm, a) -> tuple:
             return 0.0, None, f"You weeded {the} in {place_name}, but it was as clean as weeding makes it: your work gained nothing.", ("parcel", key)
         return 0.0, None, f"You weeded {the} in {place_name}: it will bear more.", ("parcel", key)
     if k == "manure":
-        rec = record(par, h)
-        n = float(plots_of(par, h))
+        rec = record(fr, h)
+        n = float(plots_of(here, key, h))
         plots = min(n, float(y["plots"]) * m)
         new = manure_gain(f, rec["fertility"], plots, n, base(par))
         here.do(soil_now, key, h, new)
-        return 0.0, None, f"You spread dung on {the_part(names, par, h)}: the soil will be the better for it.", ("parcel", key)
+        return 0.0, None, f"You spread dung on {the_part(names, here, key, h)}: the soil will be the better for it.", ("parcel", key)
     if k == "crop":
         return _reap(here, tech, key, place_name, out, m * tm, f, y, h)
     raise Refused(f"{tech} cannot be done that way")
 
 
-def ground_mult(p, par) -> float:
+def ground_mult(p, x, pid) -> float:
     """A plot's yield from its ground (D2-66): wet or hill ground yields less until field works bring it to 1.0."""
+    par = _par(x, pid)
     pen = float(p["ground"].get(par.get("ground") or "", 1.0))
-    wk = par.get("works") or {}
+    wk = field(x, pid).get("works") or {}
     done = min(1.0, float(wk.get("done", 0.0)) / max(1.0, float(par["size"]))) if wk.get("ground") == par.get("ground") else 0.0
     return round(pen + (1 - pen) * done, 4)
 
@@ -612,7 +638,7 @@ def master_share(here, mind, tech) -> float:
 def _works(here, mind, tech, key, place_name, out, mult, a, y):
     """A field work as a project on the plot (D2-66): work by anyone counts on a day one who knows the technique works on it."""
     par = here.parcels()[key]
-    wk = dict(par.get("works") or {"ground": y["ground"], "units": 0.0, "done": 0.0, "kept": 0.0, "pending": {}})
+    wk = dict(field(here, key).get("works") or {"ground": y["ground"], "units": 0.0, "done": 0.0, "kept": 0.0, "pending": {}})
     size = float(par["size"])
     leads = KN.level(mind, tech) in ("capable", "known")
     stone = float(y.get("stone", 0.0)) / float(y["units"]) * mult
@@ -621,7 +647,7 @@ def _works(here, mind, tech, key, place_name, out, mult, a, y):
         AC.consume(here, {"stone": round(stone, 3)}, extra=AC.source(here, a.get("for") and here.household(), out))
     if wk["done"] >= size - 1e-6:                                              # finished: this is upkeep (mending)
         wk["kept"] = round(wk.get("kept", 0.0) + mult, 3)
-        here.apply("set", ref=("parcel", key), field="works", value=wk)
+        here.do(works_now, key, wk)
         return 0.0, None, f"You mended the {_works_word(y)} of {place_name}.", ("parcel", key)
     day = str(here.day)
     pend = dict(wk.get("pending") or {})
@@ -629,7 +655,7 @@ def _works(here, mind, tech, key, place_name, out, mult, a, y):
     p = {"units": round(p["units"] + mult, 3), "led": p["led"] or leads}
     pend = {day: p}                                                          # only today's work waits for a leader
     wk["pending"] = pend
-    here.apply("set", ref=("parcel", key), field="works", value=wk)
+    here.do(works_now, key, wk)
     how = "" if leads else " (it holds only if someone who knows how to lay them out works on them today)"
     return 0.0, None, f"You worked on the {_works_word(y)} of {place_name}{how}.", ("parcel", key)
 
@@ -685,7 +711,7 @@ def _works_word(y) -> str:
 
 
 def _sow(here, mind, tech, key, place_name, out, m, a, f):
-    par = here.parcels()[key]
+    par, fr = here.parcels()[key], field(here, key)
     if not a.get("item"):
         raise Refused(f"say which seed to sow (item: {', '.join(sorted(SEED_CROP))})")
     seed_good = str(a.get("item")).lower()
@@ -704,7 +730,7 @@ def _sow(here, mind, tech, key, place_name, out, m, a, f):
     ps = float(f["plot_seed"])
     worth = float(y["worth"]) * (ps / float(CROPS[fam]["seed_kg"]) if CROPS[fam].get("seed_kg") else 1.0)   # flax by its kg a plot
     targets = sow_targets(here, key, a)
-    phys = float(par["size"]) * ps - sum(float(c["seed"]) for _, _, c in standing(par))   # the field's ground, all holdings
+    phys = float(par["size"]) * ps - sum(float(c["seed"]) for _, _, c in _standing(fr))   # the field's ground, all holdings
     cap = float(a["plots"]) * ps if a.get("plots") not in (None, "") else float("inf")
     from cybertron2.engine import acting as AC
     extra = AC.source(here, AC.party_of(here, a["for"]) if a.get("for") else None, out)
@@ -713,18 +739,18 @@ def _sow(here, mind, tech, key, place_name, out, m, a, f):
     names = names_of(here)
     parts, why = [], ""
     for h in targets:                                                          # one's own unsown plots, then the unclaimed (D2-172)
-        rec = record(par, h)
+        rec = record(fr, h)
         c = rec.get("crop")
         if c and (c["crop"] != fam or here.day >= c["ripe_day"]):
-            why = why or (f"{the_part(names, par, h)} has {c['kind']} in it: reap it, or turn it under with a hoe or plough, "
+            why = why or (f"{the_part(names, here, key, h)} has {c['kind']} in it: reap it, or turn it under with a hoe or plough, "
                           f"before sowing {seed_good}")
             continue
-        if plots_of(par, h) <= 0 and not c:
+        if plots_of(here, key, h) <= 0 and not c:
             continue
-        room = min(plots_of(par, h) * ps - (c["seed"] if c else 0.0), phys, cap)   # in plot-seed equivalents
+        room = min(plots_of(here, key, h) * ps - (c["seed"] if c else 0.0), phys, cap)   # in plot-seed equivalents
         seed = round(min(want, room / worth), 2)
         if seed <= 1e-9:
-            why = why or (f"you have no {seed_good} to sow" if room > 1e-9 else f"{the_part(names, par, h)} is sown as thick as it will take")
+            why = why or (f"you have no {seed_good} to sow" if room > 1e-9 else f"{the_part(names, here, key, h)} is sown as thick as it will take")
             continue
         parts.append((h, seed))
         want -= seed
@@ -739,11 +765,11 @@ def _sow(here, mind, tech, key, place_name, out, m, a, f):
     year = here.year_days()
     words = []
     for h, seed in parts:
-        rec = record(par, h)
+        rec = record(fr, h)
         c = rec.get("crop")
         if c is None:
             fail = fail_chance(f, rec.get("last_crop"), fam)
-            salt = () if h is None or plots_of(par, h) >= int(par["size"]) else (h,)   # a field held whole draws as before
+            salt = () if h is None or plots_of(here, key, h) >= int(par["size"]) else (h,)   # a field held whole draws as before
             failed = Bern(fail).sample(here.rng("blight", here.day, key, *salt)) == 1         # blight as an outcome (D4-103)
             g = grow_days(year, fam)
             if KN.level(mind, "select seed") == "known":                      # seed selection (D2-65)
@@ -767,7 +793,7 @@ def _sow(here, mind, tech, key, place_name, out, m, a, f):
         c["broken"] = round(c["broken"] + broken_here, 4)
         skill_yield = 1 + float(here.p["master_yield"]) * master_share(here, mind, tech)       # D2-64
         turf = float(f["turf"]) if par["cover"] != "field" else 1.0              # seed thrown on uncleared turf (D4-106)
-        c["base"] = round(c["base"] + crop_base(f, eq, broken_here / area, float(rec.get("fertility", 1.0)), ground_mult(here.p, par), skill_yield)
+        c["base"] = round(c["base"] + crop_base(f, eq, broken_here / area, float(rec.get("fertility", 1.0)), ground_mult(here.p, here, key), skill_yield)
                           * float(CROPS[fam].get("yield", 1.0)) * turf, 4)
         c = set_projection(c, here._w, par["node"], here.day, f)
         c["left"] = crop_left(f, c)
@@ -781,10 +807,10 @@ def _sow(here, mind, tech, key, place_name, out, m, a, f):
     c = words[0][4]
     soil = " on broken ground" if any(x[3] > 0 for x in words) else ""
     where = ""
-    if named(par):
+    if named(here, key):
         own = set(own_records(here, key, a))
-        where = " (" + ", ".join(f"{show(x[2])} on " + ("your plots" if x[0] in own else "the unclaimed plots" if owner(par, x[0]) is None
-                                                         else f"{possessive(names, owner(par, x[0]))} plots") for x in words) + ")"
+        where = " (" + ", ".join(f"{show(x[2])} on " + ("your plots" if x[0] in own else "the unclaimed plots" if owner(fr, x[0]) is None
+                                                         else f"{possessive(names, owner(fr, x[0]))} plots") for x in words) + ")"
     word = f"You {how} {show(seed)} {seed_good} in {place_name}{soil} (about {show(area)} of a plot){where}."
     if par["cover"] != "field":
         word += " The seed lies on the turf among the grass."
@@ -796,20 +822,19 @@ def _sow(here, mind, tech, key, place_name, out, m, a, f):
 def sow_targets(here, key, a) -> list:
     """Whose plots a sowing falls on (D2-172): those named by `on` (another's: allowed, and seen); else one's own (the party's, or
     one's own and one's household's) that are unsown, then the unclaimed plots."""
-    par = here.parcels()[key]
     if a.get("on"):
         return [on_holder(here, key, a["on"])]
-    mine = [h for h in own_records(here, key, a) if plots_of(par, h) > 0]
-    return mine + ([None] if None not in mine and not whole(par) else [])
+    mine = [h for h in own_records(here, key, a) if plots_of(here, key, h) > 0]
+    return mine + ([None] if None not in mine and not whole(field(here, key)) else [])
 
 
 def _sow_why(here, key, a) -> str:
     """'' if there is ground this sowing could take (any seed), else why not."""
-    par = here.parcels()[key]
+    par, fr = here.parcels()[key], field(here, key)
     f = here.p["farming"]
     names = names_of(here)
     ps = float(f["plot_seed"])
-    phys = float(par["size"]) * ps - sum(float(c["seed"]) for _, _, c in standing(par))
+    phys = float(par["size"]) * ps - sum(float(c["seed"]) for _, _, c in _standing(fr))
     try:
         targets = sow_targets(here, key, a)
     except Refused as e:
@@ -818,24 +843,24 @@ def _sow_why(here, key, a) -> str:
     fam = SEED_CROP.get(str(a.get("item") or "").lower())
     if fam and CROPS[fam].get("strip") and a.get("qty") not in (None, ""):      # a strip beside the main crop (u3 §1.3)
         from cybertron2.engine.features.farming import strips as STR
-        if STR.is_strip(fam, float(a["qty"])) and any(plots_of(par, h) > 0 for h in targets):
+        if STR.is_strip(fam, float(a["qty"])) and any(plots_of(here, key, h) > 0 for h in targets):
             return ""
     for h in targets:
-        c = record(par, h).get("crop")
-        n = plots_of(par, h)
+        c = record(fr, h).get("crop")
+        n = plots_of(here, key, h)
         if c and ((fam and c["crop"] != fam) or here.day >= c["ripe_day"]):
-            why = why or (f"{the_part(names, par, h)} has {c['kind']} in it: reap it, or turn it under with a hoe or plough, "
-                          f"before sowing {a.get('item')}" if fam else f"{the_part(names, par, h)} has {c['kind']} standing in it")
+            why = why or (f"{the_part(names, here, key, h)} has {c['kind']} in it: reap it, or turn it under with a hoe or plough, "
+                          f"before sowing {a.get('item')}" if fam else f"{the_part(names, here, key, h)} has {c['kind']} standing in it")
             continue
         if n <= 0 and not c:
             continue
         if c and c["seed"] >= n * ps - 1e-6 or phys <= 1e-6:
-            why = why or f"{the_part(names, par, h)} is sown as thick as it will take"
+            why = why or f"{the_part(names, here, key, h)} is sown as thick as it will take"
             continue
         return ""
     if why:
         return why
-    held = whole(par) + [h for h, _ in records(par) if h is not None and plots_of(par, h) > 0]
+    held = whole(fr) + [h for h, _ in records(fr) if h is not None and plots_of(here, key, h) > 0]
     return (f"{par['name']} is all held by {', '.join(who_words(names, h) for h in held)}: to sow their plots, say whose with \"on\""
             if held else f"{par['name']} is sown as thick as it will take")
 
@@ -843,12 +868,11 @@ def _sow_why(here, key, a) -> str:
 def _turn_under(here, tech, key, place_name, mult, f, h, y):
     """A hoe or plough over a standing crop turns it under (D4-106): the crop is gone from the ground worked, the soil gains a
     little by how far it had grown, and that ground is broken and free for seed."""
-    par = here.parcels()[key]
-    rec = record(par, h)
+    rec = record(field(here, key), h)
     c = started(dict(rec["crop"]), here.day)
     t = round(min(c["area_left"], float(y["plots"]) * mult), 4)
     share = t / max(1e-9, c["area_left"])
-    n = max(1.0, float(plots_of(par, h)))
+    n = max(1.0, float(plots_of(here, key, h)))
     fert = round(float(rec.get("fertility", 1.0)) + float(f["turned_under"]) * min(1.0, c.get("progress", 0.0)) * t / n, 4)
     here.do(soil_now, key, h, fert)
     here.do(broken_now, key, h, round(float(rec.get("broken") or 0.0) + t, 4))
@@ -870,12 +894,11 @@ def _turn_under(here, tech, key, place_name, mult, f, h, y):
 
 
 def _break(here, tech, key, place_name, out, mult, f, h=None):
-    par = here.parcels()[key]
-    rec = record(par, h)
+    rec = record(field(here, key), h)
     y = TECHNIQUES[tech]["yield"]
     crop = rec.get("crop") or {}
     sown = float(crop.get("area", 0.0))                                         # break only the ground not yet sown
-    room = float(plots_of(par, h)) - float(rec.get("broken") or 0.0) - sown
+    room = float(plots_of(here, key, h)) - float(rec.get("broken") or 0.0) - sown
     if crop.get("area_left", 0.0) > 1e-6 and room < 0.01:                      # a standing crop and no ground unbroken beside it (a
                                                                                 # sowing's rounding leaves a ten-thousandth unsown):
         return _turn_under(here, tech, key, place_name, mult, f, h, y)           # turned under (D4-106); the unbroken ground first,
@@ -884,7 +907,7 @@ def _break(here, tech, key, place_name, out, mult, f, h=None):
         here.do(dead_now, key, h, None)
     plots = round(min(room, float(y["plots"]) * mult), 4)
     if plots <= 1e-9:
-        raise Refused(f"{the_part(names_of(here), par, h)} is already broken and ready for sowing")
+        raise Refused(f"{the_part(names_of(here), here, key, h)} is already broken and ready for sowing")
     here.do(broken_now, key, h, round(float(rec.get("broken") or 0.0) + plots, 4))
     stone = round(float(y.get("stone", 0.0)) * plots, 2)
     if stone > 0:
@@ -895,8 +918,8 @@ def _break(here, tech, key, place_name, out, mult, f, h=None):
             if src:
                 here.apply("wear", container=src, item=item, uses=plots if item == "wooden plough" else 1.0 / n)
     how = "ploughed" if tech == "plough" else "hoed"
-    left = float(plots_of(par, h)) - float(rec.get("broken") or 0.0) - sown - plots   # the holding's ground (D2-172)
-    where = the_part(names_of(here), par, h) if named(par) else place_name
+    left = float(plots_of(here, key, h)) - float(rec.get("broken") or 0.0) - sown - plots   # the holding's ground (D2-172)
+    where = the_part(names_of(here), here, key, h) if named(here, key) else place_name
     word = f"You {how} {show(plots)} of a plot of {where}" + (f", turning up {show(stone)} stone" if stone >= 0.05 else "")
     word += "; the field is ready for sowing" if left <= 1e-6 else f"; {show(left)} plots still unbroken"
     word += (f", beside the {crop['kind']} sown there." if crop.get("area_left", 0.0) > 1e-6 and crop.get("kind") else ".")
@@ -906,11 +929,10 @@ def _break(here, tech, key, place_name, out, mult, f, h=None):
 def _reap(here, tech, key, place_name, out, mult, f, y, h=None):
     """Reaping a holding's crop: the grain goes to the reaper, whoever's plots it stood on (production.md: a crop is nobody's until
     reaped; D2-172)."""
-    par = here.parcels()[key]
     names = names_of(here)
-    c = dict(record(par, h)["crop"])
+    c = dict(record(field(here, key), h)["crop"])
     if c.get("failed") and c.get("shown_failed"):
-        raise Refused(f"{the_crop(names, par, h, c)} in {place_name} has failed: there is nothing to reap")
+        raise Refused(f"{the_crop(names, here, key, h, c)} in {place_name} has failed: there is nothing to reap")
     c = started(c, here.day)
     plots = min(c["area_left"], float(y["plots"]) * mult)
     left = crop_left(f, c)
@@ -920,16 +942,16 @@ def _reap(here, tech, key, place_name, out, mult, f, y, h=None):
         here.apply("reap", parcel=key, qty=got, **({"holder": h} if h is not None else {}))
         g0, g1 = (float(x) for x in f["green"])
         green = round(got * (g0 + g1 * c["progress"]), 2)
-        c = dict(record(here.parcels()[key], h)["crop"])
+        c = dict(record(field(here, key), h)["crop"])
         c["left"] = crop_left(f, c)
         here.do(crop_now, key, h, c)
         here.today().setdefault("green_cut", {})[key] = c["kind"]
         word = " The ears are soft and milky: it was not ready."
         if c["area_left"] <= 1e-6:
-            word += f" {the_part(names, par, h)} is cut." if named(par) else f" {place_name} is cut."
+            word += f" {the_part(names, here, key, h)} is cut." if named(here, key) else f" {place_name} is cut."
         return green, CROPS[c["crop"]]["green"], word, ("parcel", key)
     here.apply("reap", parcel=key, qty=got, **({"holder": h} if h is not None else {}))
-    c = dict(record(here.parcels()[key], h)["crop"])                           # the reaping took its ground with it (state.reaped)
+    c = dict(record(field(here, key), h)["crop"])                              # the reaping took its ground with it (state.reaped)
     c["left"] = crop_left(f, c)
     here.do(crop_now, key, h, c)
     gives = CROPS[c["crop"]]["gives"]
@@ -940,7 +962,7 @@ def _reap(here, tech, key, place_name, out, mult, f, y, h=None):
     if c.get("quality", 1.0) * c.get("stand", 1.0) < 0.6:                       # felt in the hand (D4-106)
         word += " The ears are light in your hand and thin in the grain."
     if c["area_left"] <= 1e-6:
-        word += f" {the_part(names, par, h)} is reaped." if named(par) else f" {place_name} is reaped."
+        word += f" {the_part(names, here, key, h)} is reaped." if named(here, key) else f" {place_name} is reaped."
     return got, gives, word, ("parcel", key)
 
 
@@ -984,7 +1006,7 @@ def ready(here, tech, key, a=None) -> str:
         yy = t["yield"]
         if p.get("ground") != yy["ground"]:
             return f"{p['name']} is not {'wet' if yy['ground'] == 'wet' else 'hill'} ground"
-        wk = p.get("works") or {}
+        wk = field(here, key).get("works") or {}
         if wk.get("done", 0) >= float(p["size"]) - 1e-6 and wk.get("kept", 0) >= float(yy["upkeep"]) * float(p["size"]) - 1e-6:
             return f"the {_works_word(yy)} of {p['name']} are whole and kept this season"
     if y == "select":
@@ -1007,8 +1029,8 @@ def grazed_stubble(w) -> None:
         g = par.get("grazed") or {}
         if par["cover"] != "field" or g.get("day") != w.d or int(g.get("head", 0)) <= 0:
             continue
-        for hd, rc in records(par):
-            if not rc.get("crop") and plots_of(par, hd) > 0:
+        for hd, rc in records(field(w, pid)):
+            if not rc.get("crop") and plots_of(w, pid, hd) > 0:
                 soil_now(w, par["node"], pid, hd, round(rc["fertility"] + dd * max(0.0, float(level) * base(par) - rc["fertility"]), 4))
 
 
@@ -1026,7 +1048,7 @@ def _works_night(w, rec):
     """Field works (D2-66): today's work holds if one who knew how worked on it; each season's upkeep, or the works decay a level."""
     new_season = w.calendar(w.d + 1)["season"] != w.calendar()["season"]
     for pid, par in w.s["parcels"].items():
-        wk = par.get("works")
+        wk = field(w, pid).get("works")
         if not wk:
             continue
         wk = dict(wk)
@@ -1047,7 +1069,7 @@ def _works_night(w, rec):
             wk["kept"] = 0.0
         if wk["done"] >= float(par["size"]) - 1e-6 and not wk.get("finished_season"):
             wk["finished_season"] = w.calendar()["season"]
-        w.apply("set", par["node"], ref=("parcel", pid), field="works", value=wk)
+        works_now(w, par["node"], pid, wk)
 
 
 def _crops(w, rec_):
@@ -1057,19 +1079,20 @@ def _crops(w, rec_):
     slot = grow_days(year, "grain")
     names = names_of(w)
     for pid, par in w.s["parcels"].items():
+        fr = field(w, pid)
         turf = par["cover"] != "field"                                          # seed sown on uncleared ground (D4-106)
-        if turf and not par.get("crop"):
+        if turf and not fr.get("crop"):
             continue
         node = par["node"]
-        if not turf and layout(w.claims_on(("parcel", pid)), par["size"]) != (whole(par), {r["holder"]: int(r["plots"]) for r in shares(par) if int(r["plots"]) > 0}):
+        if not turf and layout(w.claims_on(("parcel", pid)), par["size"]) != (whole(fr), {r["holder"]: int(r["plots"]) for r in shares(fr) if int(r["plots"]) > 0}):
             w.apply("shares", node, parcel=pid)                                # a claim ran out: the holdings follow (D2-163)
         grazed = bool(HG.names_at(w, node, living=True, parcel=pid))          # beasts on it now (herding's query)
         gone = False
-        for hd, rec in records(par):                                           # a crop for each holding (D2-172)
+        for hd, rec in records(fr):                                            # a crop for each holding (D2-172)
             c = rec.get("crop")
             if c:
                 c = started(dict(c), w.d)
-                the = the_crop(names, par, hd, c)
+                the = the_crop(names, w, pid, hd, c)
                 growing = c.get("progress", 0.0) < 1.0 and c["area_left"] > 1e-6
                 if growing and c.get("failed") and not c.get("shown_failed") and c.get("progress", 0.0) >= 0.5:
                     c["shown_failed"] = True
@@ -1106,7 +1129,7 @@ def _crops(w, rec_):
                     gone = gone or (hd is not None and int(rec["plots"]) <= 0)
                 else:
                     crop_now(w, node, pid, hd, c)
-            elif not turf and not grazed and plots_of(par, hd) > 0:            # resting: fallow restores (grazed: in _herds)
+            elif not turf and not grazed and plots_of(w, pid, hd) > 0:            # resting: fallow restores (grazed: in _herds)
                 fert = fallow_gain(f, rec["fertility"], slot, base(par))
                 soil_now(w, node, pid, hd, fert)
         if gone:

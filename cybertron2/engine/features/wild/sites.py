@@ -148,7 +148,7 @@ def _sites_night(w, m, st) -> dict:
                 par = w.s["parcels"].get(q) or {}
                 if par.get("node") != node or par.get("cover") != "field" or (h.get("watch_stops") and q in watch):
                     continue
-                for hd, _, c in FM.standing(par):
+                for hd, _, c in FM.standing(w, q):
                     age = w.d - int(c.get("sown", w.d))
                     qty = round(float(c.get("left", 0.0)) * min(0.2, float(h["share"]) * float(site["size"])), 4)
                     if c.get("crop") in h["crops"] and h["age"][0] <= age <= h["age"][1] and qty > 1e-9 and c.get("area_left", 0) > 1e-6:

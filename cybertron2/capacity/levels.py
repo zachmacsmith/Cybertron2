@@ -174,8 +174,8 @@ def reach(w) -> Reach:
     trades = {TECHNIQUES[t].get("trade") for t in known if TECHNIQUES[t].get("trade")}
     built = {f for b in w.s["buildings"].values() for f, n in (b.get("fittings") or {}).items() if n}
     seed = {g for g in ("grain", "rye", "beans") if g in goods}
-    for p in w.s["parcels"].values():
-        for _, _, c in FM.standing(p):
+    for pid in w.s["parcels"]:
+        for _, _, c in FM.standing(w, pid):
             seed.add({"grain": "grain", "winter grain": "rye", "legumes": "beans"}.get(c.get("crop"), "grain"))
     return Reach(goods=goods, trades=trades, known=known, fittings_built=built, oxen=oxen, cows=cows, seed=seed, dung=bool(herds),
                  packs=PK.of(w))

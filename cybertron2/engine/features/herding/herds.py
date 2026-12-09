@@ -112,7 +112,7 @@ def value(w, h, pid) -> float:
     n = max(1, HO.head(h))
     hungry = int(h["hungry"]) > 0
     food = 0.0
-    crops = [c for _, _, c in FM.standing(par) if c.get("area_left", 0) > 1e-6]  # every holding's crop (D2-172)
+    crops = [c for _, _, c in FM.standing(w, pid) if c.get("area_left", 0) > 1e-6]  # every holding's crop (D2-172)
     food += sum(float(c.get("left", 0.0)) for c in crops) * float(HERDS["trample"])
     g = par["res"].get("grass")
     if g and g["K"] > 0:
@@ -129,7 +129,7 @@ def drawn(w, h) -> bool:
     """A ripe crop within reach pulls even a fed herd far (D2-123)."""
     reach = LY._layers(w, h["parcel"])
     return any(d <= int(HERDS["steps"]["drawn"]) and q != h["parcel"] and any(
-        c.get("area_left", 0) > 1e-6 and w.d >= int(c["ripe_day"]) for _, _, c in FM.standing(w.s["parcels"][q])) for q, d in reach.items())
+        c.get("area_left", 0) > 1e-6 and w.d >= int(c["ripe_day"]) for _, _, c in FM.standing(w, q)) for q, d in reach.items())
 
 
 def target(w, h, pid) -> str:
@@ -227,17 +227,16 @@ def trample(w, hid, rec) -> float:
     On a field held in shares every holding's crop loses that share of what stands, so the loss falls by their plots (D2-172)."""
     h = w.s["herds"][hid]
     pid = h["parcel"]
-    par = w.s["parcels"][pid]
     total = 0.0
     holders = sorted({cl["claimant"] for cl in w.claims_on(("herd", hid))})
-    for hd, _, c in FM.standing(par):
+    for hd, _, c in FM.standing(w, pid):
         if c.get("area_left", 0) <= 1e-6 or c.get("left", 0) <= 1e-9:
             continue
         q = round(float(c["left"]) * min(1.0, float(HERDS["trample"]) * HO.head(h)), 4)
         if q <= 1e-9:
             continue
         w.apply("reap", h["node"], parcel=pid, qty=q, **({"holder": hd} if hd is not None else {}))
-        c = dict(FM.record(par, hd)["crop"])
+        c = dict(FM.record(FM.field(w, pid), hd)["crop"])
         c["trampled"] = {"day": w.d, "by": hid, "holders": holders, "qty": round(float((c.get("trampled") or {}).get("qty", 0.0)) + q, 4)}
         HL.crop_now(w, h["node"], pid, hd, c)
         total = round(total + q, 4)
@@ -254,13 +253,12 @@ def stray(w, node, inc) -> None:
     hid, pid = inc["herd"], inc["into"]
     h = w.s["herds"][hid]
     HO.move(w, node, hid, pid)
-    par = w.s["parcels"][pid]
-    crops = [(hd, c) for hd, _, c in FM.standing(par) if c.get("area_left", 0) > 1e-6]
+    crops = [(hd, c) for hd, _, c in FM.standing(w, pid) if c.get("area_left", 0) > 1e-6]
     tot = sum(float(c["left"]) for _, c in crops)
     for hd, c_ in crops:                                            # every holding's crop, by what stands (D2-172)
         share = float(inc.get("eats", 2)) * (float(c_["left"]) / tot if tot > 1e-9 else 1.0 / len(crops))
         w.apply("reap", node, parcel=pid, qty=round(min(c_["left"], share), 4), **({"holder": hd} if hd is not None else {}))
-    c = FM.main_crop(par)
+    c = FM.main_crop(w, pid)
     holders = [m for m in w.living() if any(cl["claimant"] in (m, w.household_of(m)) for cl in w.claims_on(("parcel", pid)))]
     w.event(node, "stray", f"{h['name']} broke through into {w.s['parcels'][pid]['name']} at dawn and are trampling the "
             f"{c.get('kind', 'crop') if c else 'ground'}", about=[f"parcel:{pid}"], salience=0.7, tags=["farming", "animals", "food"],
