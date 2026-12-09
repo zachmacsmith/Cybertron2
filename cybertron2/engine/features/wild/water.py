@@ -19,6 +19,7 @@ from cybertron2.engine.owners import parcels as PA
 from cybertron2.engine import packs as PK
 from cybertron2.engine import waters as WA
 from cybertron2.engine.features.wild import riverside as WRS
+from cybertron2.engine.features.wild import mills as WMI
 
 # K a unit of size of each water type (u1 §2, from fishing_ladder's anchors; default, calibrate); a unit of size read as the
 # generator's cell (basis §2, A7's default)
@@ -192,16 +193,15 @@ def fen_wreck(flow) -> float:
 def pinch(w, pid) -> float:
     """The edge's share of a run passing a parcel (u1 §5): full below a shut weir or dam (the fish held, crowding the gap) or at a ford;
     0.3 on a brook or a lowland river; 0.1 on a big river."""
-    from cybertron2.engine.features.wild import layer as WL
     par = _parcel(w, pid)
     if (par.get("land") or {}).get("ford"):
         return float(PINCH["ford"])
     node = par.get("node")
-    for _, b in WL.weirs(w, node):
-        if WL.gap(b) == "shut" and b.get("parcel") == pid:
+    for _, b in WMI.weirs(w, node):
+        if WMI.gap(b) == "shut" and b.get("parcel") == pid:
             return float(PINCH["held"])
-    for _, b in WL.mills(w, node):
-        if WL.gap(b) == "shut" and WL.mill_water(w, b) == pid:
+    for _, b in WMI.mills(w, node):
+        if WMI.gap(b) == "shut" and WMI.mill_water(w, b) == pid:
             return float(PINCH["held"])
     t = water_type(w, pid)
     return float(PINCH.get(t or "river", PINCH["river"]))

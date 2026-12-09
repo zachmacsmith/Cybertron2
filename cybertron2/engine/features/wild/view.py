@@ -4,6 +4,7 @@ from __future__ import annotations
 from cybertron2.engine.features.wild import layer as WL
 from cybertron2.engine.features.wild import water as WT
 from cybertron2.engine.features.wild import riverside as WRS
+from cybertron2.engine.features.wild import mills as WMI
 
 
 class View:
@@ -29,21 +30,21 @@ class View:
     def weir_water(self, pid) -> str:
         """A weir's water for its cost (D2-302): beck, lowland or large (wild.water_kind); lowland without the wild layer."""
         try:
-            return WL.water_kind(self.w, WL.model(self.w), pid) if WL.on(self.w) else "lowland"
+            return WMI.water_kind(self.w, WL.model(self.w), pid) if WL.on(self.w) else "lowland"
         except Exception:                                                      # a world with no river network: as lowland
             return "lowland"
 
     def has_gap(self, b) -> bool:
         """Whether a building is a weir or a water mill with a gap (brief 5 §3, §3a)."""
-        return bool(WL.has_gap(self.w, b))
+        return bool(WMI.has_gap(self.w, b))
 
     def mill_water(self, b):
         """The water parcel a mill holds (brief 5 §3a)."""
-        return WL.mill_water(self.w, b)
+        return WMI.mill_water(self.w, b)
 
     def mill_rate(self, b) -> float:
         """The water wheel's grinding rate by its gap (brief 5 §3a)."""
-        return WL.mill_rate(self.w, b)
+        return WMI.mill_rate(self.w, b)
 
     def ice(self, pid) -> str:
         """The ice on a water or fen parcel here today: open, edges or over (u1 §4)."""

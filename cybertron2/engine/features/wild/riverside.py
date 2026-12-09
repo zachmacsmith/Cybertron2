@@ -18,6 +18,7 @@ from cybertron2.engine.features.wild.kinds import TAKEN
 from cybertron2.engine.features.wild.kinds import WATER_ROBBERS
 from cybertron2.engine.features.wild import layer as WL
 from cybertron2.engine.features.wild import setgear as WSG
+from cybertron2.engine.features.wild import mills as WMI
 
 
 # ---------------------------------------------------------------------- the river: runs, weirs, the mill's gap (brief 5 §2, §3, §3a)
@@ -81,17 +82,17 @@ def _runs_night(w, m) -> dict:
     worth = {k: WSG._kg_of(k) for k in RU.runners_of(m)}                       # the holds in kg (D2-258)
     gear_at = {}                                                           # the river's gear by village: weirs, the race, set traps
     for node in sorted({b.get("node") for b in w.s["buildings"].values() if b.get("node") in w.s["nodes"]}):
-        for bid, b in WL.weirs(w, node):
+        for bid, b in WMI.weirs(w, node):
             if not _river_parcel(w, b["parcel"]):
                 continue
-            cid = WL._weir_trap_make(w, bid, b)
+            cid = WMI._weir_trap_make(w, bid, b)
             gear_at.setdefault(node, []).append({"id": ("weir", bid), "parcel": b["parcel"], "pos": _upstream(w, b["parcel"]),
-                                                 "share": WL.weir_share(b), "dirs": ("down", "up"), "worth": worth,
-                                                 "room": max(0.0, WL.weir_hold(b) - WSG.held_kg(w.s["containers"][cid])), "cid": cid})
-        for bid, b in WL.mills(w, node):                                     # the race (§3a.2)
-            if WL.gap(b) != "shut":
+                                                 "share": WMI.weir_share(b), "dirs": ("down", "up"), "worth": worth,
+                                                 "room": max(0.0, WMI.weir_hold(b) - WSG.held_kg(w.s["containers"][cid])), "cid": cid})
+        for bid, b in WMI.mills(w, node):                                     # the race (§3a.2)
+            if WMI.gap(b) != "shut":
                 continue
-            water = WL.mill_water(w, b)
+            water = WMI.mill_water(w, b)
             trap = next((cid for cid, c in sorted(w.s["containers"].items()) if c.get("kind") == "set" and c.get("parcel") == water
                          and (c.get("set") or {}).get("method") == "trap in water" and not (c.get("set") or {}).get("weir")
                          and (c.get("set") or {}).get("sprung") is None), None)
@@ -144,8 +145,8 @@ def _runs_night(w, m) -> dict:
         if g in nt.members:
             flows[node] = RU.flow(nt, g, mem, WATER_WORKS["weir"]["wear"]["flow_at"])
     for node, fl in sorted(flows.items()):
-        for bid, b in WL.weirs(w, node):                                     # the river wears the weirs (D2-210)
-            lost = WL._weir_wear(w, m, bid, b, fl)
+        for bid, b in WMI.weirs(w, node):                                     # the river wears the weirs (D2-210)
+            lost = WMI._weir_wear(w, m, bid, b, fl)
             if any(lost):
                 out.setdefault("wear", {})[bid] = {"flow": fl, "lost": lost}
         wreck = float((WATER_WORKS["trap"]["wreck"]).get(fl, 0.0))
@@ -199,7 +200,7 @@ def _runs_night(w, m) -> dict:
     if iced:
         out["iced"] = iced
     RV.record(w, m, st, day, before, flows, out)                          # the river's night record (u8 §1), before the runs move on
-    eff = RU.advance(m, st, day, wx_today, WL.weather(w, nodes, w.d + 1), stops=WL._dam_stops(w, m), weather=_runs_cued(w), iced=iced)
+    eff = RU.advance(m, st, day, wx_today, WL.weather(w, nodes, w.d + 1), stops=WMI._dam_stops(w, m), weather=_runs_cued(w), iced=iced)
     if any(eff.values()):
         out["moved"] = eff
     held = {p["g"]: True for p in RU.today(m, st, day + 1) if p.get("held")}

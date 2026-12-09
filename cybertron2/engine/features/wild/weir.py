@@ -1,6 +1,6 @@
 """The weir and the water mill's gap as the verbs meet them (brief 5 §3, §3a; D2-210; W-69): what the build, set and repair verbs
 do with a weir, through the slots `builds`, `sites`, `upgrades`, `repairs`, `sets` and `building_lines` (packages.py). The weir's
-state (its sections, its gap) is read by layer.is_weir, layer.sections and layer.gap; its costs are gear.py's."""
+state (its sections, its gap) is read by mills.is_weir, mills.sections and mills.gap; its costs are gear.py's."""
 from __future__ import annotations
 
 from cybertron2.engine import acting as AC
@@ -10,7 +10,7 @@ import math
 
 from cybertron2.engine.here import Refused, show
 from cybertron2.engine.features.wild import gear as GR
-from cybertron2.engine.features.wild import layer as WL
+from cybertron2.engine.features.wild import mills as WMI
 
 # a weir's parts (D2-210; W-69): a further section (timber unless "structure" says wattle; "wattle section" one of wattle), a stone
 # footing under the next section without one, or the first wattle section rebuilt in timber for the difference
@@ -31,7 +31,7 @@ def _water(here, pid) -> str:
 def _the_weir(here, at):
     bid = here.building(at) if at else None
     if bid is None:
-        bid = next((x for x, b in sorted(here.buildings().items()) if WL.is_weir(b) and not b.get("unfinished")), None)
+        bid = next((x for x, b in sorted(here.buildings().items()) if WMI.is_weir(b) and not b.get("unfinished")), None)
     return bid
 
 
@@ -58,7 +58,7 @@ def part(here, mind, a, party, part):
     A part begun is finished before another is begun."""
     bid = _the_weir(here, a.get("at"))
     b = here.buildings().get(bid) if bid else None
-    if b is None or not WL.is_weir(b) or b.get("unfinished"):
+    if b is None or not WMI.is_weir(b) or b.get("unfinished"):
         raise Refused("say which weir here to add to (\"at\": the weir)")
     if part == "section":
         part = AC.STRUCTURE_WORDS.get(str(a.get("structure") or a.get("material") or "timber").strip().lower())
@@ -67,7 +67,7 @@ def part(here, mind, a, party, part):
     if here.name not in (b.get("crew") or []):                                # its crew works on it under one who knows it (bug 4)
         AC.need_craft(mind, "weir")
     wk = dict(b.get("weir_work") or {})
-    secs = WL.sections(b)
+    secs = WMI.sections(b)
     if not wk:
         if part in GR.MATERIALS:
             if len(secs) - 1 >= GR.most_added():
@@ -102,7 +102,7 @@ def part(here, mind, a, party, part):
         next(sc for sc in secs if not sc.get("foot"))["foot"] = True
     else:
         next(sc for sc in secs if sc["m"] == "wattle")["m"] = "timber"
-    here.do(WL.sections_now, bid, secs)
+    here.do(WMI.sections_now, bid, secs)
     here.event("build", f"{here.name} finished {what} on {b['name']}", actor=here.name, about=[f"building:{bid}"], salience=0.4,
                tags=["building", "fishing"])
     return f"You finished {what} on {b['name']}: it now has {len(secs)} section{'s' if len(secs) != 1 else ''}."
@@ -116,9 +116,9 @@ def river_site(here, mind, a, pid, d) -> dict:
     par = here.parcels()[pid]
     if not here.wild.river_parcel(pid):
         raise Refused(f"{d['label'][2:]} is built across a river: at a place of water on a river here")
-    have = next((b for b in here.buildings().values() if WL.is_weir(b) and b["parcel"] == pid), None)
+    have = next((b for b in here.buildings().values() if WMI.is_weir(b) and b["parcel"] == pid), None)
     if have is not None:                                                      # what one may build at it instead, from the parts' words
-        full = len(WL.sections(have)) - 1 >= GR.most_added()                 # (W-111: Fallowmere's "second weir" was refused unexplained)
+        full = len(WMI.sections(have)) - 1 >= GR.most_added()                 # (W-111: Fallowmere's "second weir" was refused unexplained)
         raise Refused(f"there is a weir across {par['name']} already" + (
             f": to add to it, build {and_list(sorted(set(PART_WORDS.values())), 'or')} at it" if not full else
             f"; it has all its sections, but you can build {PART_WORDS['footing']} or {PART_WORDS['upgrade']} at it"))
@@ -152,7 +152,7 @@ def repair(here, bid, m):
     from cybertron2.engine.data import WATER_WORKS
     b = here.buildings()[bid]
     W = WATER_WORKS["weir"]
-    secs = WL.sections(b)
+    secs = WMI.sections(b)
     md = dict(b.get("mending") or {})
     if not md:
         j = min(range(len(secs)), key=lambda i: (int(secs[i]["level"]), i))
@@ -170,7 +170,7 @@ def repair(here, bid, m):
     here.do(BD.mending, bid, None)
     j = int(md.get("section", 0))
     secs[j]["level"] = min(5, int(secs[j]["level"]) + 1)
-    here.do(WL.sections_now, bid, secs)
+    here.do(WMI.sections_now, bid, secs)
     here.do(BD.at_level, bid, max(int(sc["level"]) for sc in secs))
     return f"You mended a section of {b['name']}: it is now {BD.LEVELS[int(secs[j]['level'])]}."
 
@@ -208,9 +208,9 @@ def set_cost(here, a) -> int:
         b = here.buildings()[gap_site(here, a.get("at"))]
     except Refused:
         return 0
-    if WL.gap(b) == to:
+    if WMI.gap(b) == to:
         return 0
-    return int(WATER_WORKS["weir" if WL.is_weir(b) else "mill"]["units"].get(to, 1))
+    return int(WATER_WORKS["weir" if WMI.is_weir(b) else "mill"]["units"].get(to, 1))
 
 
 def set_gap(here, mind, a):
@@ -221,12 +221,12 @@ def set_gap(here, mind, a):
     to = _to(a)
     if to not in ("open", "shut"):
         raise Refused('set {"thing": "gap", "to": "open" or "shut", "at": the weir or the mill}')
-    weir = WL.is_weir(b)
+    weir = WMI.is_weir(b)
     may = "management" in here.rights(("building", bid)) or (weir and here.name in (b.get("crew") or []))
     if not may:
         who = "its crew or those who manage it" if weir else "those who manage the water wheel"
         raise Refused(f"the gap of {b['name']} is set by {who}")
-    if WL.gap(b) == to:
+    if WMI.gap(b) == to:
         return f"The gap of {b['name']} is already {to}."
     here.apply("set", ref=("building", bid), field="gap", value=to)
     here.apply("set", ref=("building", bid), field="gap_set", value={"day": here.day, "by": here.name, "to": to})
@@ -242,22 +242,22 @@ def building_line(here, b) -> str:
     """A weir's or a mill's gap as it stands, a weir's sections and its crew (brief 5 §3, §3a; D2-210)."""
     out = ""
     if here.wild.has_gap(b):
-        out += (f"; its gap {WL.gap(b)}" if WL.is_weir(b) else
-                "; its hatches " + ("shut, the water held above the dam" if WL.gap(b) == "shut" else "drawn, the water let past"))
-        if WL.is_weir(b):
-            secs = WL.sections(b)
+        out += (f"; its gap {WMI.gap(b)}" if WMI.is_weir(b) else
+                "; its hatches " + ("shut, the water held above the dam" if WMI.gap(b) == "shut" else "drawn, the water let past"))
+        if WMI.is_weir(b):
+            secs = WMI.sections(b)
             words = [("stone-footed " if sc.get("foot") else "") + sc["m"] + f" {BD.LEVELS[int(sc['level'])]}" for sc in secs]
             out += f"; {len(secs)} section{'s' if len(secs) != 1 else ''} ({', '.join(words)})"
             if b.get("weir_work"):
                 out += f"; {PART_WORDS.get(b['weir_work']['part'], 'work')} under way"
-        if WL.is_weir(b) and b.get("crew"):
+        if WMI.is_weir(b) and b.get("crew"):
             out += f"; worked by {', '.join(b['crew'])}"
     return out
 
 
 def sound(b):
     """A weir is sound by its sections (D2-210), none of them worn and none being mended (the weir's `sound`)."""
-    return all(int(sc["level"]) >= 5 for sc in WL.sections(b)) and not b.get("mending")
+    return all(int(sc["level"]) >= 5 for sc in WMI.sections(b)) and not b.get("mending")
 
 
 def mill_rate(here, b, fits) -> float:

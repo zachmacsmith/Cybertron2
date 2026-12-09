@@ -29,7 +29,7 @@ LAZY = {
     # a livelihood bot's spare units
     "spare": "bot",
     # its night and its fields on a building made
-    "made": "layer", "night_part": "layer",
+    "made": "mills", "night_part": "layer",
     # what a lesson passes on
     "teach_familiar": "methods",
     # parties of hunters

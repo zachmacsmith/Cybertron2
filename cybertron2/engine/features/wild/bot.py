@@ -16,6 +16,7 @@ from cybertron2.engine.features.wild import plants as PL
 from cybertron2.engine.features.wild import runs as RU
 from cybertron2.engine.features.wild.kinds import TRAITS
 from cybertron2.engine.features.wild import riverside as WRS
+from cybertron2.engine.features.wild import mills as WMI
 
 WATER_WORKS_UNITS = WATER_WORKS["weir"]["units"]                     # a gap shut (2 units) or opened (1)
 
@@ -229,7 +230,7 @@ def _pan(day):
 
 def _weir(day, who=None):
     """The finished weir at the village's water whose gap a person may set (its holder's head manages it), or (None, None)."""
-    for bid, b in WL.weirs(day.w, day.node):
+    for bid, b in WMI.weirs(day.w, day.node):
         if "management" in day.here.rights(("building", bid), who or day.name):
             return bid, b
     return None, None
@@ -242,7 +243,7 @@ def _weir_search(day, who):
     bid, b = _weir(day, who)
     if bid is None:
         return None
-    cid = WL.weir_trap(day.w, bid)
+    cid = WMI.weir_trap(day.w, bid)
     if cid is None or cid in TH.known_here(day.w, who, day.node):
         return None
     q = float(day.w.s["containers"][cid]["goods"].get("fish", 0.0))
@@ -333,7 +334,7 @@ def _gap(day, p, season, run, flow) -> None:
         want = "open"
     else:
         want = "shut"
-    if WL.gap(b) != want:
+    if WMI.gap(b) != want:
         p.add("b", {"do": "set", "thing": "gap", "to": want, "at": day.bname(bid)}, int(WATER_WORKS_UNITS[want]))
 
 
@@ -458,7 +459,7 @@ def _mend_weir(day, p, flow) -> None:
     bid, b = _weir(day, day.members[0])
     if bid is None or flow in ("spate", "flood"):
         return
-    short = sum(5 - int(sc["level"]) for sc in WL.sections(b))
+    short = sum(5 - int(sc["level"]) for sc in WMI.sections(b))
     short = min(short, int(day.reach("timber")) + (1 if b.get("mending") else 0))
     if short <= 0:
         return

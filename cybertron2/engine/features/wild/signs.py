@@ -38,6 +38,7 @@ from cybertron2.engine.features.wild.kinds import WEATHER_LEADS
 from cybertron2.engine.features.wild.kinds import WHEN
 from cybertron2.engine.features.wild import riverside as WRS
 from cybertron2.engine.features.wild import setgear as WSG
+from cybertron2.engine.features.wild import mills as WMI
 
 
 def presence(here, add) -> None:
@@ -447,8 +448,8 @@ def river(here, add) -> None:
             continue
         at = spot
         if key == "held":
-            mill = next((b for _, b in WL.mills(w, here.node) if WL.gap(b) == "shut"), None)
-            at = WL.mill_water(w, mill) if mill else spot
+            mill = next((b for _, b in WMI.mills(w, here.node) if WMI.gap(b) == "shut"), None)
+            at = WMI.mill_water(w, mill) if mill else spot
         _emit(here, RUN_SIGNS[key], x, [f"parcel:{at}"], at, add, f"wildrun{k[:4]}{key}",
                    dict(fmt0, place=here.parcels()[at]["name"], kind=TH._plural(k)), 0, tags=("animals", "food"), key="trap in water")
     for k, r in sorted(RUNS.items()):                                          # the year's run, the day after its window
@@ -466,10 +467,10 @@ def river(here, add) -> None:
                    tags=("animals", "food"), key="trap in water")
     for bid, b in sorted(here.buildings().items()):                           # a gap set, today and the day after
         gs = b.get("gap_set") or {}
-        if not gs or not WL.has_gap(w, b) or here.day - int(gs.get("day", -9)) not in (0, 1):
+        if not gs or not WMI.has_gap(w, b) or here.day - int(gs.get("day", -9)) not in (0, 1):
             continue
-        at = b["parcel"] if WL.is_weir(b) else (WL.mill_water(w, b) or b["parcel"])
-        rows = RUN_SIGNS["gap"]["weir" if WL.is_weir(b) else "mill"][WL.gap(b)]
+        at = b["parcel"] if WMI.is_weir(b) else (WMI.mill_water(w, b) or b["parcel"])
+        rows = RUN_SIGNS["gap"]["weir" if WMI.is_weir(b) else "mill"][WMI.gap(b)]
         _emit(here, rows, x, [f"building:{bid}", f"parcel:{at}"], at, add, f"wildgap{bid}", dict(fmt0, work=b["name"]),
                    here.day - int(gs["day"]), tags=("food",), key="trap in water")
     for cid, c in sorted(w.s["containers"].items()):                         # a robber at the traps in the water
@@ -491,7 +492,7 @@ def river(here, add) -> None:
         sub = [f"parcel:{c['parcel']}"]
         if sp.get("weir"):
             b = w.s["buildings"].get(sp["weir"]) or {}
-            hold, keepers = WL.weir_hold(b) if b else 0.0, list(b.get("crew") or [])
+            hold, keepers = WMI.weir_hold(b) if b else 0.0, list(b.get("crew") or [])
         else:
             hold, keepers = float(WATER_WORKS["trap"]["hold"]), [c.get("by")]
         held = WSG.held_kg(c)                                                   # holds in kg (D2-258): full when the

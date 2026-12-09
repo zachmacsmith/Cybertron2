@@ -20,6 +20,7 @@ from cybertron2.engine.features.wild.kinds import ROB_SETS
 from cybertron2.engine.features.wild.kinds import RUNS
 from cybertron2.engine.features.wild import riverside as WRS
 from cybertron2.engine.features.wild import setgear as WSG
+from cybertron2.engine.features.wild import mills as WMI
 
 BANDS = ((0.02, "trickle"), (0.08, "running"), (0.20, "thick"))      # u8 §1: a share of the station's year of that run; above, a glut
 ORDER = ("none", "trickle", "running", "thick", "glut")
@@ -141,10 +142,10 @@ def record(w, m, st, day, before, flows, out) -> None:
                     if c.get("node") == node:
                         taken[str(gid)] = {k: int(q) for k, q in got.items()}
         turned = {}
-        for bid, b in WL.weirs(w, node):                                    # what the weir's traps had no room for (u8 §3.4)
-            if WL.gap(b) != "shut":
+        for bid, b in WMI.weirs(w, node):                                    # what the weir's traps had no room for (u8 §3.4)
+            if WMI.gap(b) != "shut":
                 continue
-            share = float(WL.weir_share(b))
+            share = float(WMI.weir_share(b))
             want = sum(float(n) * share * float(WSG._kg_of(k)) for k, n in passed.items())
             got = sum(float(q) * float(WSG._kg_of(k)) for k, q in (taken.get(bid) or {}).items())
             if want - got > 1.0:
@@ -352,7 +353,7 @@ def dawn_events(w) -> None:
                 fire.append(("spate_traps", "water", who))
             if rain < RU.RAIN_MEAN:
                 fire.append(("upriver", "water", None))
-            if fl in ("high", "spate", "flood") and any(WL.gap(b) == "shut" for _, b in WL.weirs(w, node)):
+            if fl in ("high", "spate", "flood") and any(WMI.gap(b) == "shut" for _, b in WMI.weirs(w, node)):
                 fire.append(("gap_spate", "water", None))
         if at_least(lb.get("salmon"), "running"):
             fire.append(("splash", "water", None))
@@ -367,7 +368,7 @@ def dawn_events(w) -> None:
             fire.append(("frozen", "water", None))
         if WT.thawing(w, water):
             fire += [("thaw_sight", "water", None), ("thaw_sound", "water", None)]
-            if WL.weirs(w, node):
+            if WMI.weirs(w, node):
                 fire.append(("thaw_weir", "water", None))
         for key, spot, only in fire:
             r = DAWN[key]
