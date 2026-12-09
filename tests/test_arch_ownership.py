@@ -138,6 +138,8 @@ READS = {  # per record kind: places that reach it from outside its owner
 # parcel (its 'grazed' quantity), where herding wrote farming's soil itself; the quantity at the parcel is the uncoupling.
 # herding's names 42 -> 39, reads 21 -> 20; farming's features 4 -> 3, names 51 -> 46, past its interface 24 -> 23 (9 Dec): the
 # fences at the parcels' owner, herding's husbandry no longer imports farming; one query for where a herd is, leading, YIELDS.
+# herding's core importers 11 -> 10, names 39 -> 37 (9 Dec): knowledge's unreachable herd branch removed (unready); names_at
+# answers the herds on a parcel too (on_parcel).
 OTHER = {"largest import cycle": 39, "imports inside functions": 391, "wild imports out of its folder": 140, "modules wild imports": 34, "wild slot kinds": 19,
          "core reads of the packages": 48,
          "woods imports out of its folder": 6, "modules woods imports": 6, "woods slot kinds": 5}
@@ -147,7 +149,7 @@ OTHER = {"largest import cycle": 39, "imports inside functions": 391, "wild impo
 # and modules outside the engine importing it; the names they use; the outside modules importing any module of it but its public
 # interface (every importer, until it has one); reads of its records from outside the folder. Each only falls.
 FEATURES = {
-    "herding": {"core": 11, "features": 2, "outside": 0, "names": 39, "past interface": 0, "reads": 20},
+    "herding": {"core": 10, "features": 2, "outside": 0, "names": 37, "past interface": 0, "reads": 20},
     "farming": {"core": 14, "features": 3, "outside": 6, "names": 46, "past interface": 23, "reads": 0},   # herding's husbandry and signs (item 2)
     "building": {"core": 10, "features": 3, "outside": 3, "names": 68, "past interface": 16, "reads": 347},
     "wild": {"core": 1, "features": 0, "outside": 3, "names": 21, "past interface": 4, "reads": 0},
