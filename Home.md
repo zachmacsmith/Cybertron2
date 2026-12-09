@@ -84,9 +84,9 @@
 - [[WA-11 Building wave 1 of the overhaul's build plan|Building wave 1 of the overhaul's build plan (WA-11)]]  
   next: Zach's overnight order (9 Dec; DA-19, DA-20, DA-21; docs/review/41_architecture/overnight_9dec.md): 1)…
 - [[WA-12 Overnight run of 9 to 10 Dec on the restructure|Overnight run of 9 to 10 Dec on the restructure (WA-12)]]  
-  next: WA-14: milestone 2, the cheap cleanups
-- [[WA-14 Overnight milestone 2|Overnight milestone 2 (WA-14)]]  
-  next: hoist imports
+  next: WA-15: milestone 3, the herds owner
+- [[WA-15 Overnight milestone 3|Overnight milestone 3 (WA-15)]]  
+  next: read every herd write; name the operations
 
 **bench**
 - [[W-201 Monocultural benchmark worlds|Monocultural benchmark worlds (W-201)]]  
