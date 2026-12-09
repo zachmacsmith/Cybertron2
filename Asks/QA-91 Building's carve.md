@@ -20,3 +20,7 @@ default taken (lane 4's smaller choices).
 
 ## Linked
 - parent: [[WA-21 The locality queue|The locality queue (WA-21)]]
+
+
+## Mentioned by
+- [[WA-24 Locality queue item 4, a parallel lane|Locality queue item 4, a parallel lane (WA-24)]]

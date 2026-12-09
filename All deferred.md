@@ -139,6 +139,7 @@
 - [[L-23 Water as a need, and the land's hidden state|Water as a need, and the land's hidden state (L-23)]] (open)
 - [[L-22 Raiders and other outside agents arriving with goals|Raiders and other outside agents arriving with goals (L-22)]] (open)
 - [[L-21 Fire house fire and wildfire in the scheduler, spreading along the…|Fire: house fire and wildfire in the scheduler, spreading along the… (L-21)]] (open)
+- [[LA-21 The largest import cycle grew 38 - 48|The largest import cycle grew 38 -> 48 (LA-21)]] (open)
 - [[L-20 The catalogue's later kinds|The catalogue's later kinds (L-20)]] (open)
 - [[LA-20 Building's last outside reads|Building's last outside reads (LA-20)]] (open)
 - [[L-19 Further verb modifiers (going quietly, working carefully)|Further verb modifiers (going quietly, working carefully) (L-19)]] (open)

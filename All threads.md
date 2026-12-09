@@ -56,7 +56,6 @@
 - [[W-29 Writing up the 10 Nov wild-region live run|Writing up the 10 Nov wild-region live run (W-29)]] (active)
 - [[W-28 The Cybertron 2 website|The Cybertron 2 website (W-28)]] (waiting)
 - [[W-25 Keeping each world's full 150 m land with it|Keeping each world's full 150 m land with it (W-25)]] (waiting)
-- [[WA-24 Locality queue item 4, a parallel lane|Locality queue item 4, a parallel lane (WA-24)]] (queued)
 - [[WA-21 The locality queue|The locality queue (WA-21)]] (queued)
 - [[W-12 Forays trips out into the land and back, with what is found and told|Forays: trips out into the land and back, with what is found and told (W-12)]] (queued)
 - [[WV-12 Design (no build)|Design (no build) (WV-12)]] (paused)
@@ -84,7 +83,7 @@
 - [[WB-1 Report-only CI for code|Report-only CI for code (WB-1)]] (active)
 - [[WR-1 Record-keeping to enforcement redesign|Record-keeping to enforcement redesign (WR-1)]] (active)
 
-## Closed (97)
+## Closed (98)
 - [[W-219 Fallowmere with each household head on Fable 5.2 and the rest on…|Fallowmere with each household head on Fable 5.2 and the rest on… (W-219)]]
 - [[W-218 Opus-heads arms rerun on the code their worlds' 5.5 arms ran on|Opus-heads arms rerun on the code their worlds' 5.5 arms ran on (W-218)]]
 - [[W-217 All-Haiku 5.5 controls of Fallowmere|All-Haiku 5.5 controls of Fallowmere (W-217)]]
@@ -143,6 +142,7 @@
 - [[W-27 Build brief 4|Build brief 4 (W-27)]]
 - [[W-26 Build brief 5 river and water (K4 without fen and boats)|Build brief 5: river and water (K4 without fen and boats) (W-26)]]
 - [[W-24 Build brief 4 written (hunt_and_fixes.md)|Build brief 4 written (hunt_and_fixes.md) (W-24)]]
+- [[WA-24 Locality queue item 4, a parallel lane|Locality queue item 4, a parallel lane (WA-24)]]
 - [[W-23 A benchmark by living descendants on a ladder of worlds|A benchmark by living descendants on a ladder of worlds (W-23)]]
 - [[WA-23 Locality queue item 6, a parallel lane|Locality queue item 6, a parallel lane (WA-23)]]
 - [[W-22 Hunting against farming and gathering in generated worlds|Hunting against farming and gathering in generated worlds (W-22)]]

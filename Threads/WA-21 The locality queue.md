@@ -9,7 +9,7 @@ updated: "2026-12-09"
 
 *queued · arch · touched 9 Dec (today)*
 
-> **Next:** Queue items 1-6 done (building merged 934f54a1d; [[LA-20 Building's last outside reads|LA-20]] its reads). Next: section 3 (herding's and building's tests onto interfaces, underscore uses), interfaces on society, minds, the day and the body; Zach reads end_of_day_9dec.md.
+> **Next:** Queue items 1-6 merged; rule E met for farming and woods; herding ([[LA-19 Herding's last outside reads|LA-19]]) and building ([[LA-20 Building's last outside reads|LA-20]]) not E.2; building merged 934f54a1d. Next: section 3 (herding's and building's tests onto interfaces, underscore uses), the cycle ([[LA-21 The largest import cycle grew 38 - 48|LA-21]]), interfaces on society, minds, the day and the body; Zach reads end_of_day_9dec.md.
 
 ## What it is
 Zach's redirect of 9 Dec ([[DA-24 The restructure's goal is locality|DA-24]]), from a review. Worktree scratchpad/ov, branch claude/arch-overhaul. Notes: docs/review/41_architecture/locality_queue.md (before and after numbers per item).
@@ -36,6 +36,7 @@ started
 - under it: [[LA-18 Farming is marked required in its manifest only because the core…|Farming is marked required in its manifest only because the core… (LA-18)]] (closed)
 - under it: [[LA-19 Herding's last outside reads|Herding's last outside reads (LA-19)]] (open)
 - under it: [[LA-20 Building's last outside reads|Building's last outside reads (LA-20)]] (open)
+- under it: [[LA-21 The largest import cycle grew 38 - 48|The largest import cycle grew 38 -> 48 (LA-21)]] (open)
 - under it: [[QA-70 Where the dead's owner goes|Where the dead's owner goes (QA-70)]] (open)
 - under it: [[QA-75 Whether the hook points built today for life and farming|Whether the hook points built today for life and farming (QA-75)]] (closed)
 - under it: [[QA-76 How a feature answers the rest of the engine|How a feature answers the rest of the engine (QA-76)]] (open)
@@ -54,9 +55,10 @@ started
 - under it: [[QA-89 Dead wood rots slower in winter|Dead wood rots slower in winter (QA-89)]] (open)
 - under it: [[QA-90 A painted line on wattle fades when the building loses a level|A painted line on wattle fades when the building loses a level (QA-90)]] (open)
 - under it: [[QA-91 Building's carve|Building's carve (QA-91)]] (open)
+- under it: [[QA-92 The hourly scheduled task still wakes this session with the old WA-11…|The hourly scheduled task still wakes this session with the old WA-11… (QA-92)]] (open)
 - under it: [[WA-22 Locality queue item 5, a parallel lane|Locality queue item 5, a parallel lane (WA-22)]] (done)
 - under it: [[WA-23 Locality queue item 6, a parallel lane|Locality queue item 6, a parallel lane (WA-23)]] (done)
-- under it: [[WA-24 Locality queue item 4, a parallel lane|Locality queue item 4, a parallel lane (WA-24)]] (queued)
+- under it: [[WA-24 Locality queue item 4, a parallel lane|Locality queue item 4, a parallel lane (WA-24)]] (done)
 
 
 ## Mentioned by
@@ -78,6 +80,7 @@ started
 - [[QA-89 Dead wood rots slower in winter|Dead wood rots slower in winter (QA-89)]]
 - [[QA-90 A painted line on wattle fades when the building loses a level|A painted line on wattle fades when the building loses a level (QA-90)]]
 - [[QA-91 Building's carve|Building's carve (QA-91)]]
+- [[QA-92 The hourly scheduled task still wakes this session with the old WA-11…|The hourly scheduled task still wakes this session with the old WA-11… (QA-92)]]
 - [[WA-12 Overnight run of 9 to 10 Dec on the restructure|Overnight run of 9 to 10 Dec on the restructure (WA-12)]]
 - [[WA-22 Locality queue item 5, a parallel lane|Locality queue item 5, a parallel lane (WA-22)]]
 - [[WA-23 Locality queue item 6, a parallel lane|Locality queue item 6, a parallel lane (WA-23)]]
@@ -95,4 +98,5 @@ started
 - [[LA-18 Farming is marked required in its manifest only because the core…|Farming is marked required in its manifest only because the core… (LA-18)]]
 - [[LA-19 Herding's last outside reads|Herding's last outside reads (LA-19)]]
 - [[LA-20 Building's last outside reads|Building's last outside reads (LA-20)]]
+- [[LA-21 The largest import cycle grew 38 - 48|The largest import cycle grew 38 -> 48 (LA-21)]]
 - [[The world record's shape and its version|The world record's shape and its version]]

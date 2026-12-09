@@ -26,6 +26,7 @@ conversation (9 Dec: "Redirect for the restructure. Work through this queue in o
 - [[QA-78 Where the generator's society builder and the land format live after…|Where the generator's society builder and the land format live after… (QA-78)]]
 - [[QA-79 Grazed stubble once a night per field, not once per herd|Grazed stubble once a night per field, not once per herd (QA-79)]]
 - [[QA-81 Herding's tests stay in tests while its code is carved into its…|Herding's tests stay in tests/ while its code is carved into its… (QA-81)]]
+- [[QA-92 The hourly scheduled task still wakes this session with the old WA-11…|The hourly scheduled task still wakes this session with the old WA-11… (QA-92)]]
 - [[WA-12 Overnight run of 9 to 10 Dec on the restructure|Overnight run of 9 to 10 Dec on the restructure (WA-12)]]
 - [[WA-21 The locality queue|The locality queue (WA-21)]]
 - [[WA-22 Locality queue item 5, a parallel lane|Locality queue item 5, a parallel lane (WA-22)]]

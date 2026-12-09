@@ -22,3 +22,7 @@ Waits on: a herd's illness being taken as herding's (the sickness move), and sec
 
 ## Linked
 - parent: [[WA-21 The locality queue|The locality queue (WA-21)]]
+
+
+## Mentioned by
+- [[WA-21 The locality queue|The locality queue (WA-21)]]

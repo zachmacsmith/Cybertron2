@@ -15,3 +15,7 @@ default taken (building's rule E.4, lane 4). With shelter in levels (the wild pa
 
 ## Linked
 - parent: [[WA-21 The locality queue|The locality queue (WA-21)]]
+
+
+## Mentioned by
+- [[WA-24 Locality queue item 4, a parallel lane|Locality queue item 4, a parallel lane (WA-24)]]
