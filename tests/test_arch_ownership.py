@@ -120,7 +120,9 @@ READS = {  # per record kind: places that reach it from outside its owner
 # herding's interface (9 Dec, DA-24): the largest import cycle 38 -> 39, its one new module (api.py) inside the cycle the core and
 # herding's behaviour already formed, no new dependency (the core calls herding's behaviour through it); imports inside functions
 # 392 -> 388, the imports of herds inside world, here and farm replaced by the interface at each file's top.
-OTHER = {"largest import cycle": 39, "imports inside functions": 388, "wild imports out of its folder": 141, "modules wild imports": 35, "wild slot kinds": 19,
+# the people generator's society builder left the engine (9 Dec, DA-24 item 6): the largest import cycle 39 -> 36 (generate.py was
+# in it); life's importers: core 11 -> 10, outside the engine 2 -> 3 (the same module, now peoplegen/generate.py).
+OTHER = {"largest import cycle": 36, "imports inside functions": 388, "wild imports out of its folder": 141, "modules wild imports": 35, "wild slot kinds": 19,
          "core reads of the packages": 48,
          "woods imports out of its folder": 6, "modules woods imports": 6, "woods slot kinds": 5}
 
@@ -134,7 +136,7 @@ FEATURES = {
     "building": {"core": 10, "features": 3, "outside": 3, "names": 68, "past interface": 16, "reads": 347},
     "wild": {"core": 1, "features": 0, "outside": 3, "names": 21, "past interface": 4, "reads": 0},
     "woods": {"core": 0, "features": 0, "outside": 2, "names": 4, "past interface": 2, "reads": 0},
-    "life": {"core": 11, "features": 1, "outside": 2, "names": 23, "past interface": 14, "reads": 0},
+    "life": {"core": 10, "features": 1, "outside": 3, "names": 23, "past interface": 14, "reads": 0},
 }
 
 
