@@ -15,9 +15,9 @@ One feature unit (D2-244; feature_packages.md §9.1, §10):
 Moving within a building is free, so the sort costs nothing; taking down a hung lot is u4's quantity work (process.take_down).
 """
 from __future__ import annotations
-from cybertron2.engine.rows.stores import (CONTAINER_ORDER, CONTAINERS, CURED, DRY, FLIES, ILLNESS, PENALTY, ROOTS, SALTED, SPACE_ORDER,
+from cybertron2.engine.rows.layers.stores import (CONTAINER_ORDER, CONTAINERS, CURED, DRY, FLIES, ILLNESS, PENALTY, ROOTS, SALTED, SPACE_ORDER,
                                            SPACES, VERMIN, WARM, WORDS)
-from cybertron2.engine.rows.stores import GRAINS  # noqa: F401  (the stores' grains, read through this module by book)
+from cybertron2.engine.rows.layers.stores import GRAINS  # noqa: F401  (the stores' grains, read through this module by book)
 
 # ---------------------------------------------------------------------------------------------------------------------- the sort
 def suits(row, item) -> bool:

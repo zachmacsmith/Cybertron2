@@ -30,7 +30,7 @@ from __future__ import annotations
 
 import math
 from cybertron2.engine import stores as SR
-from cybertron2.engine.rows.process import FIRE_HEAT, PROCESSES, WORK, WORK_FLOOR
+from cybertron2.engine.rows.layers.process import FIRE_HEAT, PROCESSES, WORK, WORK_FLOOR
 
 # ---------------------------------------------------------------------------------------------------------------------- reads
 def row(proc) -> dict:

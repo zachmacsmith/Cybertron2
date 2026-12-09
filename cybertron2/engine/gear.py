@@ -25,8 +25,8 @@ map (D2-46) with their lives converted by `life_of` (D2-310); they are not piece
 from __future__ import annotations
 from cybertron2.engine import clocks as CK
 from cybertron2.engine.errors import Refused
-from cybertron2.engine.rows.gear import LIVES, MEND, PIECED, TOOL_LIVES, plural
-from cybertron2.engine.rows.gear import ITEMS, RECIPES, SET_GEAR, SET_MOST  # noqa: F401  (gear's rows, read through this module)
+from cybertron2.engine.rows.layers.gear import LIVES, MEND, PIECED, TOOL_LIVES, plural
+from cybertron2.engine.rows.layers.gear import ITEMS, RECIPES, SET_GEAR, SET_MOST  # noqa: F401  (gear's rows, read through this module)
 
 
 
