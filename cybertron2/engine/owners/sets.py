@@ -1,7 +1,8 @@
 """The set things' owner (DA-20): snares, traps, nets and lines set at a spot (containers of kind set, u2 §2), and a weir's traps.
 What one is doing (its `set`: method, state, when it sprang, what the night did, its laid gear and the pieces of it), what it has
 caught (`catch`, `caught`), and who robbed it, are written here, each by a thing that happens to it. Its goods are the goods'
-owner's. A leaf: it knows the store only (the laid gear's primitive, gear_night, is gear.py's, applied by name).
+owner's; the pieces' wear is gear.py's, whose laying and taking up (p_lay, p_unlay) set the laid gear here (laid_now). A leaf: it
+knows the store only.
 """
 from __future__ import annotations
 
@@ -16,6 +17,23 @@ def _laid(w, at, cid, field, value):
 
 def _set(w, cid) -> dict:
     return w.s["containers"][cid]["set"]
+
+
+# ---------------------------------------------------------------------------------------------------------------------- primitive
+def p_gear_night(w, cid, field, value):
+    """A set thing's laid gear changed by the night (worn, torn, rotted): `field` "pieces" or "gear" of its `set`."""
+    c = w.s["containers"][cid]
+    sp = dict(c.get("set") or {})
+    sp[field] = value
+    c["set"] = sp
+    return value
+
+
+def laid_now(w, cid, gear, pieces) -> None:
+    """Its laid gear as it is now, from within laying and taking up (gear.p_lay, p_unlay; inside a primitive, so the primitive's body
+    is called, not applied): {item: n} and the pieces of each."""
+    p_gear_night(w, cid, "gear", gear)
+    p_gear_night(w, cid, "pieces", pieces)
 
 
 # ---------------------------------------------------------------------------------------------------------------------- its state

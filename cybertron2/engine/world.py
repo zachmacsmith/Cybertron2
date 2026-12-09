@@ -43,6 +43,7 @@ from cybertron2.engine.amounts import show, show_fine  # noqa: F401  (read throu
 from cybertron2.engine.owners import body as BO
 from cybertron2.engine.owners import goods as GO
 from cybertron2.engine.owners import herds as HO
+from cybertron2.engine.owners import sets as SE
 from cybertron2.engine.data import FITTING_ALIAS, ITEMS, PHYSICS, RESOURCES, SEASONS, TOOLS, WEAPONS
 from cybertron2.engine import labour as LA
 from cybertron2.engine import packs as PK
@@ -914,7 +915,7 @@ from cybertron2.engine import gear as _GE                                      #
 PRIMITIVES.update({                                                            # mended (u2 §3, u3 §3; the gear unit, D2-244)
     "lay": (_GE.p_lay, _rc("src", "dst")),
     "unlay": (_GE.p_unlay, _rc("src", "dst")),
-    "gear_night": (_GE.p_gear_night, _rc("cid")),
+    "gear_night": (SE.p_gear_night, _rc("cid")),
     "rot": (_GE.p_rot, _rc("container")),
     "mend": (_GE.p_mend, _rc("container")),
 })

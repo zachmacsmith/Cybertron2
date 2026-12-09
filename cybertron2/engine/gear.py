@@ -180,8 +180,7 @@ def p_lay(w, src, dst, item, qty):
     else:
         s["goods"][item] = round(s["goods"].get(item, 0.0) - n, 6)
     gear[item] = int(gear.get(item, 0)) + n
-    sp["gear"], sp["pieces"] = gear, pcs
-    d["set"] = sp
+    SE.laid_now(w, dst, gear, pcs)
     return n
 
 
@@ -214,18 +213,8 @@ def p_unlay(w, src, dst, item, qty, broken=False):
     gear[item] = int(gear.get(item, 0)) - n
     if gear[item] <= 0:
         gear.pop(item)
-    sp["gear"], sp["pieces"] = gear, pcs
-    s["set"] = sp
+    SE.laid_now(w, src, gear, pcs)
     return n
-
-
-def p_gear_night(w, cid, field, value):
-    """A set thing's laid gear changed by the night (worn, torn, rotted): `field` "pieces" or "gear" of its `set`."""
-    c = w.s["containers"][cid]
-    sp = dict(c.get("set") or {})
-    sp[field] = value
-    c["set"] = sp
-    return value
 
 
 # ---------------------------------------------------------------------------------------------------------------------- set gear
