@@ -21,6 +21,30 @@ from __future__ import annotations
 from cybertron2.engine.owners import parcels as PA
 SHARED = ("fish",)                       # the stocks a body holds (D2-229: its resident fish)
 
+# A body's record, s["waters"][body id] (rule C, DA-24): {field: (type, unit)}, declared once and checked when the world is seeded.
+# A shared stock (SHARED) is the parcels' own stock record ({S, K, r, renewal, ...}), present when the body's parcels hold it.
+FIELDS = {
+    "kind": (str, "lake or river, as the land summary names it"),
+    "parcels": (list, "the water parcels on it, sorted: the first stands for its stocks (lead)"),
+    "areas": (dict, "the wild layer's areas on it: {area: share}"),
+}
+STOCK = {"S": (int, float), "K": (int, float)}
+
+
+def check(bid, rec) -> None:
+    """A body's record has each field in FIELDS, of its type, and each shared stock its S and K as numbers: else refused, naming
+    the body and the field."""
+    for f, (t, unit) in FIELDS.items():
+        if not isinstance(rec.get(f), t):
+            raise ValueError(f"water body {bid!r}: field {f!r} ({unit}) must be {t.__name__}, not {rec.get(f)!r}")
+    if not rec["parcels"]:
+        raise ValueError(f"water body {bid!r}: no water parcels")
+    for key in SHARED:
+        if key in rec:
+            for f, t in STOCK.items():
+                if not isinstance(rec[key].get(f), t) or isinstance(rec[key].get(f), bool):
+                    raise ValueError(f"water body {bid!r}: its {key} stock's {f!r} must be a number, not {rec[key].get(f)!r}")
+
 
 def seed(w, spec) -> None:
     """At a world's making: each body with water parcels in this world gets one record a stock, seeded from its parcels' own: K and
@@ -44,6 +68,7 @@ def seed(w, spec) -> None:
             r["S"] = round(sum(float(x["S"]) for _, x in own), 4)
             r["K"] = round(sum(float(x["K"]) for _, x in own), 4)
             rec[key] = r
+        check(bid, rec)
         bodies[bid] = rec
     if bodies:
         w.s["waters"] = bodies
