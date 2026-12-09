@@ -66,8 +66,9 @@ PRIMS = {
     "draw": "parcels", "add_res": "parcels", "set_res": "parcels", "set_share": "parcels", "shares": "parcels", "plots": "parcels",
     "raise": "parcels",
     "new_herd": "herds", "split_herd": "herds",
-    "admit": "people", "leave": "people", "found": "people", "depart": "people", "arrive": "people", "harm": "people",
-    "die": "people", "born": "people", "partner": "people", "office": "people", "learn": "people", "transit": "people",
+    "admit": "institutions", "leave": "institutions", "found": "institutions", "office": "institutions", "learn": "know",
+    "depart": "people", "arrive": "people", "harm": "people", "die": "people", "born": "people", "partner": "people",
+    "transit": "people",
     "claim": "claims", "end_claim": "claims", "offer": "offers", "close_offer": "offers", "agree": "agreements",
     "leg": "agreements", "close_agreement": "agreements", "traces": "roads", "set_wild": "wild", "book": "books",
 }

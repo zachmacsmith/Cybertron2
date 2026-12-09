@@ -19,14 +19,14 @@ WRITES = {  # per record kind: places that change it from outside its owner
     "containers": 5,
     "events": 1,
     "herds": 0,
-    "institutions": 8,
-    "know": 23,
+    "institutions": 17,
+    "know": 35,
     "life": 1,
     "mind": 4,
     "nodes": 2,
     "offers": 9,
     "parcels": 105,
-    "people": 70,
+    "people": 49,
     "roads": 4,
     "unknown": 5,
     "waters": 0,
@@ -66,6 +66,8 @@ READS = {  # per record kind: places that reach it from outside its owner
 # go through the body's owner (engine/owners/body.py); a read of hunger in wild/layer.py stood on the line of a harm write and was
 # not counted until harm became the owner's. containers writes 14 -> 8: a process's lot is process.py's facet, and an owner's own
 # setter is inside it.
+# people writes 70 -> 49, know 23 -> 35, institutions 8 -> 17 (9 Dec): the measure mapped learn and the household primitives
+# (admit, leave, found, office) to people; learn writes what one knows (w.s["know"]), and the others a household's record.
 # wild 140 -> 142 statements (9 Dec): the wild's writes to its set things (a run's catch, a robbed trap; wild/layer.py and
 # wild/placed.py) go through the sets' owner (engine/owners/sets.py), where they wrote through set_thing and gear_night.
 OTHER = {"largest import cycle": 39, "imports inside functions": 422, "wild imports into the engine": 142, "engine modules wild imports": 28, "wild slot kinds": 44}
