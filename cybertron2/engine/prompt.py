@@ -9,7 +9,7 @@ import math
 
 from cybertron2.engine import buildings as BL, forests as FO, farm as FM, knowledge as KN, perceive as PC, verbs as V
 from cybertron2.engine import packs as PK
-from cybertron2.engine.data import BLUEPRINTS, FITTINGS, FUSE, ITEMS, MODIFIERS, MONUMENTS, ROOMS, TECHNIQUES, TIERS
+from cybertron2.engine.data import FUSE, ITEMS, MODIFIERS, MONUMENTS, TECHNIQUES, TIERS
 from cybertron2.engine.here import CONDITION, show
 from cybertron2.engine.world import show_fine
 
@@ -132,67 +132,6 @@ def _drop_empty_enums(node) -> None:
     elif isinstance(node, list):
         for v in node:
             _drop_empty_enums(v)
-
-
-def _craft_note(tech) -> str:
-    inner = craft_note_words(tech)
-    return tech + (f" ({inner})" if inner else "")
-
-
-def craft_note_words(tech) -> str:
-    """The words of the old prompt's note on a craft (in its brackets), joined from its parts (`craft_bits`; D2-356)."""
-    return ("; " if TECHNIQUES[tech]["verb"] == "build" and tech in ROOMS else ", ").join(craft_bits(tech))
-
-
-def craft_bits(tech) -> list:
-    """The old prompt's note on a craft, as its parts (a room's: its floor, then each structure's cost); `_craft_note` joins them."""
-    t = TECHNIQUES[tech]
-    if t.get("note"):                                                          # a wild method: what it is, no multipliers, no kinds (D2-204)
-        return [t["note"]]
-    bits = []
-    at = t.get("at") or {}
-    if at.get("fittings"):
-        bits.append("at " + " or ".join(KN.thing_titled(FITTINGS[f]) for f in at["fittings"]))
-    tools = t.get("tools")
-    if tools:
-        bits.append("bare hands cannot" if "bare" not in tools else f"bare hands x{tools['bare']:g}")
-        if "copper" in tools:
-            bits.append(f"a copper tool x{tools['copper']:g}")
-    if t.get("weapon"):
-        bits.append("a weapon helps")
-    if t["verb"] == "build":
-        if tech in ROOMS:                                                      # every structure it can be built in (02zh §9)
-            r = ROOMS[tech]
-            by = []
-            for st in ("wattle", "timber", "stone"):
-                if st in r:
-                    c = BL.room_cost(tech, st)
-                    by.append(f"{st}{' (a mason' + chr(39) + 's)' if st == 'stone' else ''}: " + ", ".join(f"{q:g} {i}" for i, q in c["materials"].items())
-                              + f", {c['units']:g} units")
-            return [f"{r['floor']} spaces of floor"] + by
-        b = BLUEPRINTS.get(tech) or FITTINGS.get(tech) or MONUMENTS.get(tech)
-        f = FITTINGS.get(tech) or {}
-        mats = ", ".join(f"{q:g} {i}" for i, q in b["materials"].items()) + (f" a {b['per']}" if b.get("per") else "")
-        bits.append(", ".join(x for x in (mats, f"{b['units']} units of work") if x))
-        if f:
-            sp = int(f.get("spaces", 0)) - int(f.get("room", 0))
-            bits.append(f"{int(f.get('spaces', 0))} space{'s' if f.get('spaces') != 1 else ''} of floor" + (f" a {f['per']}" if f.get("per") else "")
-                        + (" (its own room)" if f.get("room") else "") + (f", {f['ground']} of ground" if f.get("ground") else "") if sp or f.get("ground") or f.get("room") else "no floor")
-            if f.get("holds"):
-                k, q = next(iter(f["holds"].items()))
-                bits.append(f"holds {q:g} {k}" + (" a space of the building's ground" if f.get("by") == "footprint" else
-                                                    " a space" if f.get("by") == "space" else " a space of its floor" if f.get("by") == "floor" else ""))
-            if f.get("heavy"):
-                bits.append("ground floor only")
-        if tech in MONUMENTS:
-            bits.append("a monument: no room, 3 lines")
-        if f.get("apart"):                                                     # a smokehouse (brief 5 §4a)
-            bits.append("in a building of its own, with no beds or hearth")
-        if f.get("spring"):                                                    # a brine pan (brief 5 §4b)
-            bits.append(f"only in a building at or beside a {f['spring']} spring")
-    if t.get("manual"):                                                        # how it is done, for those who know it (brief 5 §6)
-        bits.append(t["manual"])
-    return bits
 
 
 REPLY_LINES = """Reply with JSON:

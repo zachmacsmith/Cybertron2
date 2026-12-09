@@ -22,7 +22,7 @@ CEILING = {
     "generic set": 188,
     "mind writers": 12,
     "world imports": 55,
-    "data mutations": 18,
+    "data mutations": 17,
     "data feature imports": 8,
 }
 

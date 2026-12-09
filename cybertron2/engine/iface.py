@@ -139,7 +139,7 @@ def check(verbs=None, techniques=None, shapes=None) -> None:
             raise RegistryError(f"{where}: no verb a shape lists")
         if "units" not in d and "hours" not in d:
             raise RegistryError(f"{where}: no cost (units)")
-        if any(d.get(k) for k in ("set", "process", "crew", "note", "manual")) and not str(d.get("does") or "").strip():
+        if any(d.get(k) for k in ("set", "process", "crew", "note")) and not str(d.get("does") or "").strip():
             raise RegistryError(f"{where}: set, processed, crew or noted, but no 'does' saying what doing it does")
         _check_args(where, d.get("args") or [])
         for w in d.get("who") or []:
@@ -264,6 +264,43 @@ def familiar(here, mind) -> dict:
     return out
 
 
+def build_words(tech) -> str:
+    """A build's recipe in its line (D2-263; D2-356): its materials and work, then its floor, its store and where it may stand; a
+    room's floor, then its cost in each structure it can be built in (02zh §9)."""
+    from cybertron2.engine import buildings as BL
+    from cybertron2.engine.data import BLUEPRINTS, FITTINGS, MONUMENTS, ROOMS
+    if tech in ROOMS:
+        r = ROOMS[tech]
+        by = []
+        for st in ("wattle", "timber", "stone"):
+            if st in r:
+                c = BL.room_cost(tech, st)
+                by.append(f"{st}{' (a mason' + chr(39) + 's)' if st == 'stone' else ''}: " + ", ".join(f"{q:g} {i}" for i, q in c["materials"].items())
+                          + f", {c['units']:g} units")
+        return "; ".join([f"{r['floor']} spaces of floor"] + by)
+    b = BLUEPRINTS.get(tech) or FITTINGS.get(tech) or MONUMENTS.get(tech)
+    f = FITTINGS.get(tech) or {}
+    mats = ", ".join(f"{q:g} {i}" for i, q in b["materials"].items()) + (f" a {b['per']}" if b.get("per") else "")
+    bits = [", ".join(x for x in (mats, f"{b['units']} units of work") if x)]
+    if f:
+        sp = int(f.get("spaces", 0)) - int(f.get("room", 0))
+        bits.append(f"{int(f.get('spaces', 0))} space{'s' if f.get('spaces') != 1 else ''} of floor" + (f" a {f['per']}" if f.get("per") else "")
+                    + (" (its own room)" if f.get("room") else "") + (f", {f['ground']} of ground" if f.get("ground") else "") if sp or f.get("ground") or f.get("room") else "no floor")
+        if f.get("holds"):
+            k, q = next(iter(f["holds"].items()))
+            bits.append(f"holds {q:g} {k}" + (" a space of the building's ground" if f.get("by") == "footprint" else
+                                                " a space" if f.get("by") == "space" else " a space of its floor" if f.get("by") == "floor" else ""))
+        if f.get("heavy"):
+            bits.append("ground floor only")
+    if tech in MONUMENTS:
+        bits.append("a monument: no room, 3 lines")
+    if f.get("apart"):                                                         # a smokehouse (brief 5 §4a)
+        bits.append("in a building of its own, with no beds or hearth")
+    if f.get("spring"):                                                        # a brine pan (brief 5 §4b)
+        bits.append(f"only in a building at or beside a {f['spring']} spring")
+    return ", ".join(bits)
+
+
 def craft_line(here, mind, tech, lvl, uni) -> str:
     """One craft on its own line, at the detail the person's familiarity gives (D2-352). Aware crafts are not lines: `known_of`."""
     from cybertron2.engine import knowledge as KN, shapes as SH
@@ -284,10 +321,9 @@ def craft_line(here, mind, tech, lvl, uni) -> str:
                 + "; you could try: about half the time it works, and it takes more)")
     rec = mind.know.get(tech) if isinstance(mind.know.get(tech), dict) else None
     if SH.SHAPES[SH.shape_of(tech)].get("recipe") == "blueprint":             # a build's recipe: its materials and work (D2-263)
-        from cybertron2.engine import prompt as PR
         head = ("known" + (f", {KN.skill_word(float(rec['skill']), tech, here)}" if rec and rec.get("skill") is not None else "")
                 if lvl == "known" else "capable") if rec else ""
-        inner = PR.craft_note_words(tech)
+        inner = build_words(tech)
         body = "; ".join(x for x in (head, inner, t.get("hint")) if x)
         return f"- {name}: {does}" + (f" ({body})" if body else "")
     inner = KN.craft_parts(tech, "capable" if lvl == "capable" else "known", rec, here, iface=True)[1]

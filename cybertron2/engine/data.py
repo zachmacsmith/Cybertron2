@@ -704,8 +704,7 @@ TECHNIQUES = {
     "boil salt": {"pack": "water", "verb": "make", "label": "boiling salt from brine over a fire", "aliases": ["boil brine", "boiling salt",
                   "salt boiling", "boil the brine"], "basic": False, "trade": "salter", "at": {"fittings": ["brine pan"]},
                   "inputs": {"firewood": 4}, "units": 1, "gives": {"salt": 4}, "tags": ["salt", "fuel"],
-                  "manual": "brine drawn from the spring beside the pan and boiled dry over a fire: about 1 firewood a salt, in any "
-                            "season; a pan burns through with use and is mended", "does": "boil brine drawn from the spring beside a brine pan dry over a fire; the pan burns through with use and is "
+                  "does": "boil brine drawn from the spring beside a brine pan dry over a fire; the pan burns through with use and is "
                           "mended"},
     "mend the brine pan": {"pack": "water", "verb": "work", "label": "mending a burnt-through brine pan", "hint": "patching and resetting it",
                            "aliases": ["mend the pan", "patch the pan", "mend the salt pan"], "basic": True, "at": {"fittings": ["brine pan"]},
@@ -971,7 +970,6 @@ _GEAR.register_techniques(TECHNIQUES)
 from cybertron2.engine import process as _PROC                          # noqa: E402
 _PROC.register_techniques(TECHNIQUES)
 _PROC.register_fittings(FITTINGS)
-_PROC.tell_fire_risk(TECHNIQUES)                                          # the smokehouse's fire, in the manual (W-111)
 
 
 def _tell_carry(techniques, items) -> None:
