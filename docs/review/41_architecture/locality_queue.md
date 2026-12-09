@@ -238,3 +238,31 @@ building's vermin and sections fields: vermin.py and mills.py), so buildings wri
 
 Left: methods.py and rows.py keep their inner imports of data (data loads them while it is made, so a top import is a cycle);
 mills.py and weir.py import building's modules (building has no interface: item 4); bot.py imports life (no interface).
+
+## After the queue: the woods and life (9 Dec)
+
+| feature | step | core | features | outside | names | past interface | reads |
+|---|---|---|---|---|---|---|---|
+| woods | before | 0 | 0 | 2 | 4 | 2 | (none of its own) |
+| woods | its interface (api.py) | 0 | 0 | 2 | 4 | 0 | (none of its own) |
+| life | before | 10 | 1 | 3 | 23 | 14 | not counted |
+| life | its interface (api.py, loaded on first use) | 10 | 1 | 3 | 23 | 0 | not counted |
+
+**The woods, by rule E:**
+1. Outside imports only its interface: yes. landgen's settling and capacity's fuel take seed and the stocks' growth from
+   woods.api.
+2. Nothing outside reads its records: it has none of its own. Its stocks (wood, young, dead) are the parcels' resources, read
+   through the general resource model (S, K, r) by the wild's bot, landgen and capacity (rule D: the resource model is the core's).
+3. The core reaches it only through its package's slots (place.stocks, work.ready and work.extra, renewal, the night).
+4. A small behaviour change touching only its folder: dead wood rots slower in winter (QA-89). Also removed: forests.brash, which
+   nothing called.
+
+**Life, rule A only.** Its interface loads life.py on first use, so importing it is a leaf. The thirteen modules that imported
+life.py inside functions (here.py 4, world.py 3, perceive, signs, lore, the wild's bot, learning 2) import the interface at their
+top. learning.py keeps its own, being a leaf. Imports inside functions 316 -> 306; the largest cycle 41 -> 42 (the interface sits
+in it, as farming's does).
+
+What life does not meet:
+- **E.2:** its state (stage, born, pregnant, partner, cared and the rest) is on the people records, owned by owners/people.py. A
+  state move like farming's belongs with the body and needs interfaces (after the queue).
+- **E.4:** not tried. A change made only to pass the test would be a design choice with nothing asking for it.
