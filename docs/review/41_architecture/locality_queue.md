@@ -135,16 +135,18 @@ after WV-8 (grazed 18, item 3's move 19). At the merge, the second to reach main
 
 ## Item 3: farming (under way)
 
-Farming's measure (tools/arch_measure.feature_use), before and now. Its reads are not counted yet (`FEATURE_RECORDS["farming"]`
-is empty until its fields leave the parcel), so its outside reads are the open number.
+Farming's measure (tools/arch_measure.feature_use), before and now. Its reads were not counted until its fields left the parcel
+(landing B: `FEATURE_RECORDS["farming"] = ("farming",)`, and `farming` a record kind owned by farming/state.py).
 
-| step | core | features | outside | names | past interface |
-|---|---|---|---|---|---|
-| before item 3 (after item 2) | 14 | 3 | 6 | 46 | 23 |
-| its interface (api.py; CROP_OF from data) | 14 | 3 | 6 | 45 | 0 |
-| the seed step out of world.py (seed_soil, seed_field) | 14 | 3 | 6 | 46 | 0 |
-| lane 2 merged (the split's modules each counted) | 14 | 6 | 6 | 46 | 0 |
-| its signs into farming/signs.py | 14 | 6 | 6 | 42 | 0 |
+| step | core | features | outside | names | past interface | reads |
+|---|---|---|---|---|---|---|
+| before item 3 (after item 2) | 14 | 3 | 6 | 46 | 23 | not counted |
+| its interface (api.py; CROP_OF from data) | 14 | 3 | 6 | 45 | 0 | not counted |
+| the seed step out of world.py (seed_soil, seed_field) | 14 | 3 | 6 | 46 | 0 | not counted |
+| lane 2 merged (the split's modules each counted) | 14 | 6 | 6 | 46 | 0 | not counted |
+| its signs into farming/signs.py | 14 | 6 | 6 | 42 | 0 | not counted |
+| landing A: one accessor, field(x, pid) | 14 | 7 | 7 | 46 | 0 | not counted |
+| landing B: the fields off the parcel | 14 | 7 | 7 | 45 | 0 | 0 |
 
 - **The seed step** (65ebc8191): the soil fields come from `seed_soil` in the parcel's own key order (the journal hash keeps key
   order), the seeded works and standing crop from `seed_field`. Behaviour check identical. `seed_soil` goes with the state move.
@@ -153,7 +155,27 @@ is empty until its fields leave the parcel), so its outside reads are the open n
   (table `crop` or `field`) and its place. Behaviour check identical. The core asked twelve farming names for these; now three.
 - **knowledge.ready's crop checks** were unreachable (sow, crop and tend go to farming's `ready` first) and are removed, as
   herding's `unready` was.
-- **Next, the state move** to `s["farming"]["crops"][pid]`, in two landings: (A) one accessor in farming/state.py for a parcel's
+- **Landing A** (7259b1558, tests 3612c7053, ratchet 0718dd9ba): every read and write of a parcel's crop and soil fields goes
+  through `field(x, pid)`, which then returned the parcel itself; farming's helpers take (x, pid). Writers outside farming moved
+  in: `works_now`, `became_field`, `built_over` (the parcels owner's clearing now sets only the cover and the clearing); the
+  wild's plants take fertility as an argument (foraging asks `FM.fertility`); landgen's gates ask `standing`. Behaviour check
+  identical. Features 6 -> 7 and the wild's imports 106 -> 107 (foraging imports farming's interface); outside 6 -> 7 (gates);
+  names 42 -> 46 (field, fertility, became_field, built_over). CI then found `._w` 65 -> 66 (the accessor reached a view's world):
+  fixed in landing B by `Here.table(key)` and `NodeView.table(key)`.
+- **Landing B**: `field(x, pid)` reads `s["farming"]["crops"][pid]`. The twelve fields (crop, fertility, broken, last_crop,
+  last_kind, fallow_since, shares, held_whole, works, strips, strip_dug, dead) leave the parcel's list in the world's shape
+  (WORLD_SCHEMA 18 here, 19 in the spec; `schema.NESTED` declares a table inside a top-level record, QA-87); their types are
+  declared in farming/state.py (FIELDS, LATER: rule C) and checked as each record is seeded. Every parcel has a record (QA-86).
+  World's seeding asks `seed_record` (the pack check moved into farming with it): names 46 -> 45. Measure: farming a record
+  kind owned by farming/state.py, its primitives (reap, shares, set_share) with it; outside reads and writes of it 0; parcels
+  reads 379 -> 368.
+  - Checked by a run of the four worlds with a tripwire on every parcel (a dict that raises on any read or write of the twelve
+    names): none. The checkpoints projected back to the old shape (farming's records folded onto the parcels, sorted keys) are
+    identical to landing A's, all 128; the change journal, the events, perception, memory and turn logs byte-identical.
+  - The whole suite with the tripwire: every hit was a test writing a crop onto a parcel (test_wild's `_summer_world`, which
+    eight wild test files share, and four others). No engine path. Without the tripwire those tests failed quietly (the crop
+    written where nothing reads it), as the raiders' and the range digest's did.
+- **The state move, as planned**: to `s["farming"]["crops"][pid]`, in two landings: (A) one accessor in farming/state.py for a parcel's
   farming record, every live read through it and the functions that read live fields taking the world and the pid, hashes
   identical; (B) the accessor flipped, the seeding, the schema (the fields leave the parcel's list, so `unknown()` names a missed
   writer), the fields declared (rule C), `FEATURE_RECORDS`. Checked by a run with the accessor flipped and a tripwire on the

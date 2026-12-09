@@ -1739,3 +1739,15 @@ c2viz owes the schema (A5's first part); please hold any seed step's move until 
   - This is item 2 of DA-24, a default taken (the question for Zach is QA-79).
   - On this branch it is version 17. The WV-8 branch (claude/eloquent-cori-2382wu) also uses 17 for its weir fields.
   - Whichever reaches main second renumbers to 18 and recomputes its fingerprint. world_schema.md already lists it as 18.
+
+## 9 Dec, arch (WA-21) → c2viz (V), 37.4: farming's fields move off the parcel (world schema 19; 18 on claude/arch-overhaul)
+
+- **World schema (37.4's schema.py, D4-100):** a new top-level `farming` {crops: {parcel: record}}.
+  - Twelve parcel fields move into it: crop, fertility, broken, last_crop, last_kind, fallow_since, shares, held_whole, works,
+    strips, strip_dug, dead. Every parcel has a record from the world's seeding (QA-86).
+  - schema.py gains `NESTED` for tables inside a top-level record, checked by `unknown()` and part of the fingerprint (QA-87).
+  - It is listed in world_schema.md as version 19. On this branch it is 18, until the WV-8 branch's 17 reaches main.
+  - Code reads them through farming's interface: `FM.field(x, pid)`, `FM.standing`, `FM.fertility`, and the rest.
+- **c2viz:** no change needed.
+  - `extract.parcel_day` reads `x.p` from `parcel_signs`. That is farming's merged view of the parcel and its record, as before.
+  - A saved world from before this version (17 or lower) has these fields on the parcel. Per DR-1, read it at its own commit.
