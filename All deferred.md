@@ -142,6 +142,7 @@
 - [[L-20 The catalogue's later kinds|The catalogue's later kinds (L-20)]] (open)
 - [[L-19 Further verb modifiers (going quietly, working carefully)|Further verb modifiers (going quietly, working carefully) (L-19)]] (open)
 - [[L-18 An institution's stamp on coin|An institution's stamp on coin (L-18)]] (open)
+- [[LA-18 Farming is marked required in its manifest only because the core…|Farming is marked required in its manifest only because the core… (LA-18)]] (open)
 - [[L-17 Aims (cybertron 1's goals, edited)|Aims (cybertron 1's goals, edited) (L-17)]] (open)
 - [[LA-17 The set things' owner into the wild, with the laid gear and the take…|The set things' owner into the wild, with the laid gear and the take… (LA-17)]] (open)
 - [[L-16 Reflexes, fallbacks and policies as standing orders|Reflexes, fallbacks and policies as standing orders (L-16)]] (open)

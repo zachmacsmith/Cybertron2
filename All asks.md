@@ -141,7 +141,7 @@
 - [[Q-RR3 The human player's first interface|The human player's first interface (Q-RR3)]] (open)
 - [[Q-RR5 A replay test with shuffled completion order of model calls|A replay test with shuffled completion order of model calls (Q-RR5)]] (open)
 
-## Closed (142)
+## Closed (144)
 - [[Q-247 Opus heads and Haiku households in Fallowmere andor the Scattering|Opus heads and Haiku households in Fallowmere and/or the Scattering (Q-247)]]
 - [[Q-245 Whether to fix take's matching|Whether to fix take's matching (Q-245)]]
 - [[Q-237 Whether a child raised in the other people's household is played by…|Whether a child raised in the other people's household is played by… (Q-237)]]
@@ -179,7 +179,9 @@
 - [[Q-79 Whether to fix the fishing bugs the live runs exposed|Whether to fix the fishing bugs the live runs exposed (Q-79)]]
 - [[Q-76 Whether the runs world's medium arm needs more keeping capital|Whether the runs world's medium arm needs more keeping capital (Q-76)]]
 - [[Q-74 Whether a weir's first section costs a base of 6 timber and 8 units…|Whether a weir's first section costs a base of 6 timber and 8 units… (Q-74)]]
+- [[QA-74 Whether farming is an installed package with a manifest marked…|Whether farming is an installed package with a manifest marked… (QA-74)]]
 - [[Q-73 Whether salting fish and meat stays at 4 kg a unit of work|Whether salting fish and meat stays at 4 kg a unit of work (Q-73)]]
+- [[QA-73 Whether the plots event is any change of a parcel's claims|Whether the plots event is any change of a parcel's claims (QA-73)]]
 - [[Q-72 Whether milking gets 02zzu's rate fix|Whether milking gets 02zzu's rate fix (Q-72)]]
 - [[QA-72 Where features live|Where features live (QA-72)]]
 - [[Q-71 Whether the older generic game stocks are counted in the new meat unit|Whether the older generic game stocks are counted in the new meat unit (Q-71)]]
