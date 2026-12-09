@@ -77,8 +77,7 @@ VERB = {
     "found": {"args": '{"name"}', "cost": 0, "doc": "start a household of your own, with you at its head"},
     "claim": {"args": '{"thing": a field, building or herd here, "plots"?: of a field, pasture or meadow, how many of its plots (else all of them), "for"?: your household}', "cost": 0,
               "doc": "claim it as yours: others will know, and may agree or dispute it"},
-    "drive": {"args": '{"thing": a herd here, "item"?: cows | oxen | bulls | calves | all, "qty"?, "to": a place here}', "cost": 1,
-              "when": "herds", "doc": "move beasts to another place here (a bull kept apart from the cows does not breed)"},
+    "drive": HG.DRIVE_VERB,                                                      # herding's act (herding/rows.py)
     "sleep": {"args": '{"at": building}', "cost": 0, "doc": "sleep there tonight, if you can get in and a bed is free"},
     "set": {"args": '{"what": gear you carry (wicker traps | snares | a gill net | a set line), "at": place, "qty"?: how many} or {"thing": door | gap, "to": open | barred (a door) or open | shut (a gap), "at"?: building}', "cost": 0,
             "doc": "lay gear you hold where it catches by night; it stays, yours, until you take it up (1 unit; up to 6 traps or 25 "
@@ -193,10 +192,7 @@ _IFACE = {
                "needs": "", "args": [_a("thing", "a field, building or herd here", True),
                                      _a("plots", "of a field, pasture or meadow: how many of its plots (else all of them)"),
                                      _a("for", "your household")], "who": ["grown"]}],
-    "drive": [{"shape": "move", "word": "drive", "does": "move beasts to another place here", "needs": "",
-               "args": [_a("thing", "a herd here", True), _a("item", None, False, {"cows": "", "oxen": "", "bulls": "", "calves": "",
-                                                                                   "all": "the default"}),
-                        _a("qty", "how many"), _a("to", "a place here", True)], "who": ["herds"]}],
+    "drive": HG.drive_shapes(_a),                                                # herding's act (herding/rows.py)
     "sleep": [{"shape": "go", "word": "sleep", "does": "sleep there tonight, if you can get in and a bed is free; you sleep at home "
                "unless you say otherwise", "needs": "", "args": [_a("at", "a building here (else your home here)")], "who": []}],
     "set": [{"shape": "set", "via": "techniques"},
@@ -2383,7 +2379,7 @@ def _claim(here, mind, a, party):
         here.apply("claim", thing=(kind, key), claimant=claimant, rights=[], grounds="disputed")   # a member's own claim on the
     else:                                                                     # household's, the same)
         here.apply("claim", thing=(kind, key), claimant=claimant, rights="all", grounds="claimed")
-    name = {"parcel": here.parcels, "building": here.buildings, "herd": here.herds}[kind]()[key]["name"]
+    name = here.herd_names()[key] if kind == "herd" else {"parcel": here.parcels, "building": here.buildings}[kind]()[key]["name"]
     own = {claimant, here.household(), "anyone"}
     hh = here.households()
     others = sorted({hh[c["claimant"]]["name"] if c["claimant"] in hh else c["claimant"] for c in here.claims((kind, key))

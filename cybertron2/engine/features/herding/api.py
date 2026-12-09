@@ -17,6 +17,7 @@ from cybertron2.engine.features.herding.state import (  # noqa: F401  the interf
     at, by_tag, counted_at, exists, find, grazing_at, held_by, held_on, home_at, name_of, names_at, on_parcel, pack_with, parcel_of,
     tag_of,
 )
+from cybertron2.engine.features.herding.rows import DRIVE_VERB, drive_shapes  # noqa: F401  herding's act rows (data)
 
 HERDS = ("night", "split", "follow", "accompany", "arrive_with", "drive_stretch", "on_stretch", "lead_ox", "led_by", "pack_ox_for",
          "pack_oxen", "feed_pack", "remember", "leading")     # herding's behaviour, in herds.py
