@@ -825,7 +825,6 @@ def seed_places(w, spec) -> None:
     """Places, their parcels and what lies on them; parcels adjoin both ways."""
     s = w.s
     stocked = PKG.hook("place.stocked")                                     # a package's switches on what is stocked (`place.stocked`)
-    farming = PK.on({"pack": "farming"}, PK.of(w))                   # farming switched off: no field works or crop (W-69)
     for nid, n in spec["nodes"].items():
         s["nodes"][nid] = {"name": n["name"], "text": n.get("text", ""), "unexplored": bool(n.get("unexplored"))}      # D4-47
         if n.get("xy"):                                                # where the place lies, km (y north), as the generator
@@ -850,8 +849,8 @@ def seed_places(w, spec) -> None:
                 g_ = float(cp["grass_per_plot"]) * int(p.get("size", 1)) * share
                 res["grass"] = {"S": g_, "K": g_, "r": float(cp["grass_r"])}
             par = {"node": nid, "name": p.get("name", pid), "cover": p["cover"], "size": int(p.get("size", 1)),
-                   "adj": list(p.get("adj") or []), "text": p.get("text", ""), "res": res, **FM.seed_soil(p, st),
-                   "ground": p.get("ground"), "works": None, "side": p.get("side", "centre"), "height": int(p.get("height", 1))}   # D2-114
+                   "adj": list(p.get("adj") or []), "text": p.get("text", ""), "res": res,
+                   "ground": p.get("ground"), "side": p.get("side", "centre"), "height": int(p.get("height", 1))}   # D2-114
             if p.get("land"):                                                    # the land's fixed properties (D4-112)
                 par["land"] = dict(p["land"])
             if p.get("ecosystem") and "wild" in PK.of(w):                     # what grows there, for the wild layer
@@ -862,9 +861,8 @@ def seed_places(w, spec) -> None:
                 par["fence"] = {"kind": fz.get("kind", "wood"), "units": need, "level": int(fz.get("level", 2)), "built": True,
                                 "gate": fz.get("gate", "shut"), "mend": float(fz.get("mended", 0.25)) * need,   # kept this season
                                 "pending": {}, "since": -1}
-            if farming:                                                          # seeded field works and crop (D2-66)
-                FM.seed_field(w, par, st)
             PA.parcel(s, pid, par)
+            FM.seed_record(w, pid, par, p, st)                                    # farming's record of it: soil, works, crop
     for a, b in [(a, b) for a, p in s["parcels"].items() for b in p["adj"]]:
         if a not in s["parcels"][b]["adj"]:
             PA.joined(s, a, b)

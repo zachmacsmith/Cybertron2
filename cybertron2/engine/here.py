@@ -39,6 +39,11 @@ class Here:
             raise Refused(f"{name} is on the road")
         self.place = self.node if self.node is not None else w.place_of(("person", name))   # a node, or the road one is on
 
+    def table(self, key) -> dict:
+        """A top-level table of the world's record (s[key]), for the feature that owns it, through its own accessor (farming's
+        field(x, pid) reads s["farming"] this way from a view)."""
+        return self._w.s[key]
+
     # ------------------------------------------------------------------ time and rules
     @property
     def day(self):
@@ -708,6 +713,10 @@ class NodeView:
 
     def __init__(self, w, node):
         self._w, self.node = w, node
+
+    def table(self, key) -> dict:
+        """A top-level table of the world's record (s[key]), as Here.table."""
+        return self._w.s[key]
 
     def parcels(self):
         return {k: v for k, v in self._w.s["parcels"].items() if v["node"] == self.node}

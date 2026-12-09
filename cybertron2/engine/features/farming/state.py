@@ -1,6 +1,7 @@
 """The field holdings' owner (D2-163, D2-172; with farming, DA-22): who holds which plots of a field, and each holding's record (its crop and soil),
-kept in line with the claims. The parcel's own crop and soil fields are the record of the ground held whole, or of its unclaimed
-plots (holder None); each holding of part of a field has its own record in the parcel's `shares` list. A change to a holding goes
+kept in line with the claims. Farming keeps its own record of each parcel, s["farming"]["crops"][pid] (DA-24 item 3): its crop and
+soil fields are the record of the ground held whole, or of its unclaimed plots (holder None); each holding of part of a field has
+its own record in that record's `shares` list. A change to a holding goes
 through here: the holdings following the claims (sync), a crop drawn from (reaped), a holding's fields set (set_share). A leaf: it
 knows the store only (the claims through the world's view of them).
 
@@ -9,23 +10,65 @@ knows the store only (the claims through the world's view of them).
 from __future__ import annotations
 
 
-# A field's ground is held in whole plots by claims (a claim without `plots` covers all of them). The parcel's own crop and soil
-# fields (crop, fertility, broken, last_crop, last_kind, fallow_since) are the record of the ground held whole (by those whose claims
-# cover all of it, `held_whole`), or, where nobody holds it whole, of its unclaimed plots: holder None. Each holding of part of a
-# field has its own record in the parcel's `shares` list: {holder, plots, crop, fertility, broken, last_crop, last_kind,
-# fallow_since}. A field held whole therefore keeps its state exactly where it always was.
+# A field's ground is held in whole plots by claims (a claim without `plots` covers all of them). Farming's record of a parcel
+# (field(x, pid): every parcel has one, whatever its cover) holds the crop and soil fields (crop, fertility, broken, last_crop,
+# last_kind, fallow_since) of the ground held whole (by those whose claims cover all of it, `held_whole`), or, where nobody holds
+# it whole, of its unclaimed plots: holder None. Each holding of part of a field has its own record in the `shares` list:
+# {holder, plots, crop, fertility, broken, last_crop, last_kind, fallow_since}. With them: the field's works, its strips
+# (`strips`, `strip_dug`) and a dead crop standing (`dead`). The parcel itself holds none of these.
 REC = ("crop", "fertility", "broken", "last_crop", "last_kind", "fallow_since")
 
+# Farming's record of a parcel, its fields declared once (DA-24 rule C): {field: (types, unit)}. Every record has those in FIELDS
+# from the world's seeding on; those in LATER it gains as the ground is worked (a part holding's record in `shares` has REC's and
+# `holder`, `plots`). schema.NESTED lists them all for the world's shape (WORLD_SCHEMA 18).
+_OR_NONE = lambda t: (t, type(None))                                            # noqa: E731
+FIELDS = {
+    "crop": (_OR_NONE(dict), "the standing crop: {kind, crop, sown, ripe, seed, area, area_left, left, ...}; None when bare"),
+    "fertility": ((float,), "the soil's fertility, a multiplier on the yield (1.0 the land's base)"),
+    "broken": ((float,), "plots of ground broken, ready to sow"),
+    "last_crop": (_OR_NONE(str), "the family of the last crop it bore, or 'fallow'"),
+    "last_kind": (_OR_NONE(str), "the kind of the last crop it bore"),
+    "works": (_OR_NONE(dict), "the field's works (D2-66): {ground, done, kept, pending, units}"),
+}
+LATER = {
+    "fallow_since": (_OR_NONE(int), "the day it was left to rest"),
+    "shares": (_OR_NONE(list), "the part holdings' records: [{holder, plots, crop, fertility, ...}]"),
+    "held_whole": ((list,), "those whose claims cover all of it"),
+    "strips": ((list,), "its strips (strips.py)"),
+    "strip_dug": ((float,), "plots dug toward the next strip"),
+    "dead": (_OR_NONE(dict), "a dead crop standing until its ground is worked (D4-106): {kind, day, ...}"),
+}
 
-def _store(x) -> dict:
-    """The store, from a World or a Here (or a NodeView): its world's; a store itself (a saved world's) as it is."""
-    return x if isinstance(x, dict) else x.s if hasattr(x, "s") else x._w.s
+
+def check(pid, rec) -> None:
+    """A parcel's farming record has each field in FIELDS, and any in LATER it holds, of its type: else refused, naming both."""
+    for f, (types, unit) in FIELDS.items():
+        if f not in rec:
+            raise ValueError(f"parcel {pid!r}'s farming record: field {f!r} ({unit}) is missing")
+    for f, v in rec.items():
+        types, unit = FIELDS.get(f) or LATER.get(f) or (None, None)
+        if types is None:
+            raise ValueError(f"parcel {pid!r}'s farming record: field {f!r} is not declared (farming/state.py FIELDS, LATER)")
+        if not isinstance(v, types) or isinstance(v, bool):
+            raise ValueError(f"parcel {pid!r}'s farming record: field {f!r} ({unit}) must be {types}, not {v!r}")
+
+
+def _store(x, key) -> dict:
+    """A top-level table of the store (s[key]), from a World, a Here or a NodeView (its table), or a store itself (a saved
+    world's)."""
+    return x[key] if isinstance(x, dict) else x.s[key] if hasattr(x, "s") else x.table(key)
 
 
 def field(x, pid) -> dict:
     """A parcel's farming record: its crop and soil (the ground held whole, or the unclaimed plots: holder None), its part
     holdings (`shares`), who holds it whole (`held_whole`), its works. Farming reads and writes its fields only through this."""
-    return _store(x)["parcels"][pid]
+    return _store(x, "farming")["crops"][pid]
+
+
+def seeded(s, pid, rec) -> None:
+    """A parcel's farming record as the world is made (its seeding writes the store directly, as the parcels' owner does)."""
+    check(pid, rec)
+    s.setdefault("farming", {"crops": {}})["crops"][pid] = rec
 
 
 _field = field                     # for the primitive below, whose own argument is named `field`
@@ -84,13 +127,13 @@ def unclaimed(x, pid) -> int:
     fr = field(x, pid)
     if whole(fr):
         return 0
-    return max(0, int(_store(x)["parcels"][pid]["size"]) - sum(int(r["plots"]) for r in shares(fr)))
+    return max(0, int(_store(x, "parcels")[pid]["size"]) - sum(int(r["plots"]) for r in shares(fr)))
 
 
 def plots_of(x, pid, holder) -> int:
     """The plots a holding holds (holder None: the field held whole, or its unclaimed plots)."""
     if holder is None:
-        return int(_store(x)["parcels"][pid]["size"]) if whole(field(x, pid)) else unclaimed(x, pid)
+        return int(_store(x, "parcels")[pid]["size"]) if whole(field(x, pid)) else unclaimed(x, pid)
     r = record(field(x, pid), holder)
     return int(r["plots"]) if r else 0
 

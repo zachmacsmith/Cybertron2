@@ -16,7 +16,7 @@ from cybertron2.engine.features.farming.state import (  # noqa: F401  the interf
 
 FARM = ("LAND", "act", "against", "base", "beasts_note", "crop_base", "crop_words", "fail_chance", "fallow_gain", "fertility", "field_fertility",
         "frost_kills", "grazed_stubble", "ground_mult", "grow_days", "held_words", "main_crop", "main_rec", "manure_gain", "named",
-        "names_of", "night", "normalise_crop", "possessive", "projected_ripe", "rate", "ready", "season_run", "seed_crops", "seed_field", "seed_soil",
+        "names_of", "night", "normalise_crop", "possessive", "projected_ripe", "rate", "ready", "season_run", "seed_crops", "seed_record",
         "soil_step", "soil_word", "standing", "started", "team_shortfall", "the_crop", "the_part", "view", "weed_gain")
 """Farming's behaviour, in farm.py."""
 

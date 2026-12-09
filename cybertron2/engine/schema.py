@@ -14,16 +14,16 @@ stores) are versioned with the memory and knowledge code, not here; `today` is t
 import hashlib
 import json
 
-WORLD_SCHEMA = 17
+WORLD_SCHEMA = 18
 
-TOP = ["acts", "agreements", "books", "buildings", "claims", "containers", "day", "events", "fuse_calls", "herds", "institutions", "know", "left", "life", "log", "mind", "nodes", "offers", "parcels", "people", "roads", "seq", "tag_seq", "today", "traces", "waters", "wild", "world_schema"]
+TOP = ["acts", "agreements", "books", "buildings", "claims", "containers", "day", "events", "farming", "fuse_calls", "herds", "institutions", "know", "left", "life", "log", "mind", "nodes", "offers", "parcels", "people", "roads", "seq", "tag_seq", "today", "traces", "waters", "wild", "world_schema"]
 
 TODAY = ["_departed", "_floor", "admits", "awake", "book", "care", "care_by", "care_gift", "children_work", "day_seen", "day_watch", "drawn", "fights", "fire", "fled", "fuse", "green_cut", "guards", "heard", "joins", "learn", "left", "memory_done", "night_watch", "partner", "partners", "parties", "party_acts", "road", "route", "skipped_morning", "sleep", "soaked", "teach", "thefts", "travel", "travel_choices", "travel_morning", "try", "turned", "units", "watch", "worked"]
 
 FIELDS = {
     "nodes": ["name", "text", "unexplored", "xy"],
     "roads": ["a", "b", "days", "ends", "stretches", "terrain", "track", "way"],
-    "parcels": ["adj", "broken", "clearing", "clearing_built", "cover", "crop", "dead", "ecosystem", "fallow_since", "fence", "fertility", "fight", "grazed", "ground", "height", "held_whole", "hunted", "land", "last_crop", "last_kind", "meeting", "name", "node", "res", "shares", "side", "size", "slaughter", "strip_dug", "strips", "text", "was", "works"],
+    "parcels": ["adj", "clearing", "clearing_built", "cover", "ecosystem", "fence", "fight", "grazed", "ground", "height", "hunted", "land", "meeting", "name", "node", "res", "side", "size", "slaughter", "text", "was"],
     "buildings": ["boiled", "broke", "built_day", "changes", "condition", "description", "door", "fire", "fire_hit", "fire_out", "fitting_work", "fittings", "keeper", "lasts_until", "level", "level_since", "lines", "mending", "monument", "name", "node", "parcel", "raided", "rooms", "size", "smoke", "spoilt", "stock", "structure", "theft", "tier", "unfinished", "vermin", "warm", "works", "worn"],
     "herds": ["ate", "base_name", "births", "bulls", "count", "cows", "driven", "gone", "herders", "home", "hungry", "in_milk", "kind", "last_calf", "lost", "milked", "name", "node", "oxen", "pack", "parcel", "pos", "split_day", "split_of", "strayed_in", "tag", "watched", "with", "young"],
     "containers": ["beast", "birds", "body", "buried", "burnt", "by", "cached", "cairn", "cairn_by", "cairn_day", "catch", "caught", "cause", "crew", "day", "depth", "died", "door", "dug", "eaten", "goods", "grave", "hidden", "holders", "household", "in", "kind", "mass0", "node", "of", "on_road", "parcel", "pieces", "lot", "robbed", "robbed_by", "rot", "set", "stretch", "tag", "thing", "untaught", "wear"],
@@ -34,14 +34,22 @@ FIELDS = {
     "agreements": ["day", "legs", "made_by", "node", "offer", "parties", "seeded", "status", "witnesses"],
 }
 
+# Tables kept inside a feature's own top-level record: {(key, table): fields} (farming's record of each parcel, DA-24 item 3;
+# their types are declared in farming/state.py FIELDS and LATER).
+NESTED = {
+    ("farming", "crops"): ["broken", "crop", "dead", "fallow_since", "fertility", "held_whole", "last_crop", "last_kind", "shares",
+                           "strip_dug", "strips", "works"],
+}
+
 
 def fingerprint() -> str:
-    """A short hash of the declared shape: it changes whenever TOP, TODAY or FIELDS change."""
-    text = json.dumps({"top": TOP, "today": TODAY, "fields": FIELDS}, sort_keys=True)
+    """A short hash of the declared shape: it changes whenever TOP, TODAY, FIELDS or NESTED change."""
+    text = json.dumps({"top": TOP, "today": TODAY, "fields": FIELDS, "nested": {".".join(k): v for k, v in NESTED.items()}},
+                      sort_keys=True)
     return hashlib.sha256(text.encode()).hexdigest()[:16]
 
 
-FINGERPRINTS = {1: "e1d55a118a64e158", 2: "a421982d8386594d", 3: "c601af88f077aa24", 4: "b08305180595888d", 5: "9c6e6d410f57a40c", 6: "6597e0afc9349ad3", 7: "7fefb87aabce2038", 8: "aba44cca82e7403d", 9: "bf685e5d5b3959ea", 10: "04526b5802ec003f", 11: "e6cef8cc799bf08e", 12: "0b3aabf5c07811fc", 13: "c4765748a2239f23", 14: "28089d8ec7a1cbf0", 15: "ff7414a7d71df0ee", 16: "a7f08639154c1c8e", 17: "aff2ca634c6b790a"}                                                    # the declared shape of each version
+FINGERPRINTS = {1: "e1d55a118a64e158", 2: "a421982d8386594d", 3: "c601af88f077aa24", 4: "b08305180595888d", 5: "9c6e6d410f57a40c", 6: "6597e0afc9349ad3", 7: "7fefb87aabce2038", 8: "aba44cca82e7403d", 9: "bf685e5d5b3959ea", 10: "04526b5802ec003f", 11: "e6cef8cc799bf08e", 12: "0b3aabf5c07811fc", 13: "c4765748a2239f23", 14: "28089d8ec7a1cbf0", 15: "ff7414a7d71df0ee", 16: "a7f08639154c1c8e", 17: "aff2ca634c6b790a", 18: "e2e768556b477440"}                                                    # the declared shape of each version
 
 
 def unknown(s) -> list:
@@ -52,6 +60,9 @@ def unknown(s) -> list:
         for rec in (s.get(t) or {}).values():
             if isinstance(rec, dict):
                 out += [(t, k) for k in rec if k not in allowed]
+    for (top, t), allowed in NESTED.items():
+        for rec in ((s.get(top) or {}).get(t) or {}).values():
+            out += [(f"{top}.{t}", k) for k in rec if k not in allowed]
     return sorted(set(out))
 
 
