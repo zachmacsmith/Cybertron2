@@ -36,7 +36,7 @@ def test_no_prompt_contains_the_options_list(hamlet):
 
 # ---------------------------------------------------------------------- the fishing faults (u2 §6)
 from cybertron2.engine import verbs as V                                     # noqa: E402
-from cybertron2.wild import layer as WL
+from cybertron2.engine.features.wild import layer as WL
 from tests.test_cybertron2_water5_river import adults, do, fresh, no_new_runs, pulse, river, water   # noqa: E402,F401
 
 
@@ -201,7 +201,7 @@ def test_a_trap_set_turns_up_no_antler(river):
 def test_the_five_signs_that_directed_acts_are_observations():
     import inspect
     from cybertron2.engine import signs as SG
-    from cybertron2.wild import kinds as WK
+    from cybertron2.engine.features.wild import kinds as WK
     text = inspect.getsource(WK) + inspect.getsource(SG)
     for order in ("set the traps tonight", "net them, or draw the hatches", "the traps and the weirs on the river will fill",
                   "watch it or bring it in", "it must be cut tomorrow or lost"):

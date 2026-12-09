@@ -15,7 +15,7 @@ from cybertron2.engine.data import ITEMS, TECHNIQUES
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.features.herding import state as HO
 from cybertron2.engine.world import World, load_spec
-from cybertron2.wild import runs as RU, water as WT
+from cybertron2.engine.features.wild import runs as RU, water as WT
 from cybertron2.engine.owners import people as PE
 from tests.test_cybertron2_water5_river import adults, do, fresh, morning, pulse, river, water   # noqa: F401
 
@@ -323,7 +323,7 @@ def test_shallows_signs_read_the_parcels_own_stock(river):
 @pytest.mark.parametrize("run,river_ice,big_ice", [(0, "open", "open"), (1, "edges", "open"), (2, "edges", "edges"),
                                                    (4, "over", "edges"), (5, "over", "over")])
 def test_ice_by_water_type(river, monkeypatch, run, river_ice, big_ice):
-    from cybertron2.wild import layer as WL
+    from cybertron2.engine.features.wild import layer as WL
     w = fresh(river)
     monkeypatch.setattr(WL, "frozen_run", lambda w_, node, day=None, most=6: run)
     pid = water(w, "Saltwell")
@@ -350,7 +350,7 @@ def test_set_gear_is_idle_under_ice_and_setting_is_refused(river, monkeypatch):
 
 def test_eels_are_held_at_an_iced_stretch_and_salmon_pass_under_edge_ice(river):
     w = fresh(river)
-    from cybertron2.wild import layer as WL
+    from cybertron2.engine.features.wild import layer as WL
     m = WL.model(w)
     st = copy.deepcopy(w.s["wild"]["state"])
     d = WL.eco_day(w)
@@ -366,7 +366,7 @@ def test_eels_are_held_at_an_iced_stretch_and_salmon_pass_under_edge_ice(river):
 # ---------------------------------------------------------------------- the fen (u1 §6)
 def test_a_fen_beside_the_river_meets_half_the_run_and_one_away_none(river):
     w = fresh(river)
-    from cybertron2.wild import layer as WL
+    from cybertron2.engine.features.wild import layer as WL
     fens = [p for p, x in w.s["parcels"].items() if x["cover"] == "fen" and x["node"] == "Saltwell"]
     reach = {p: WT.run_reach(w, p) for p in fens}
     beside = [p for p in fens if any(WL._river_parcel(w, q) for q in w.s["parcels"][p]["adj"])]
@@ -385,7 +385,7 @@ def test_willow_on_the_fen_and_the_banks_and_cut_withies_draws_it(river):
     S0 = w.s["parcels"][fen]["res"]["willow"]["S"]
     r = do(w, who, {"do": "gather", "what": "cut withies", "at": w.s["parcels"][fen]["name"]})
     assert "withies" in r and w.s["parcels"][fen]["res"]["willow"]["S"] < S0, r
-    from cybertron2.wild import willow as WI
+    from cybertron2.engine.features.wild import willow as WI
     res = {"S": 2.0, "K": 50.0, "K0": 60.0}
     assert WI.renew(res, {"first_spring": False}) == 2.0
     assert WI.renew(res, {"first_spring": True}) == pytest.approx(51.0)            # back to K in spring, K mending a tenth

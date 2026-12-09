@@ -6,9 +6,9 @@ import copy
 from cybertron2.engine import day as DY
 
 from cybertron2.engine import night as N
-from cybertron2.wild import layer as WL
+from cybertron2.engine.features.wild import layer as WL
 from cybertron2.engine.data import RESOURCES
-from cybertron2.wild import kinds as WK
+from cybertron2.engine.features.wild import kinds as WK
 
 from tests.test_cybertron2_wild import _do, _ring, _summer_world, _two, build, generated  # noqa: F401
 
@@ -163,7 +163,7 @@ def test_a_cat_or_an_owl_keeps_the_mice_off_a_store_and_a_dog_keeps_cats_away():
 def test_moles_cost_hay_grass_and_leatherjackets_are_fewer_near_a_rookery(generated):  # noqa: F811
     assert WK.LOADS["moles"]["harm_res"][0]["res"] == "grass" and WK.LOADS["moles"]["on_crop"]
     assert WK.LOADS["leatherjackets"]["site_eats"]["site"] == "rookery"
-    from cybertron2.wild.methods import LOAD_NAMES
+    from cybertron2.engine.features.wild.methods import LOAD_NAMES
     assert "moles" in LOAD_NAMES and "leatherjackets" in LOAD_NAMES
 
 

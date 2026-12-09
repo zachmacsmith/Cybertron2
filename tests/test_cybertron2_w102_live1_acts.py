@@ -262,14 +262,14 @@ def test_day_9s_run_offers_the_run_rows_and_the_weirs_catch_is_seen_carried_home
     rec = w.s["wild"]["river"]["Eelmouth"]
     assert rec["band"] == {"eel": "thick", "salmon": "glut"} and rec["day"] == 8       # last night's run, in its bands
     got = []
-    from cybertron2.wild import signs as WS
+    from cybertron2.engine.features.wild import signs as WS
     WS.river(Here(w, "Peter"), lambda about, text, p, tags, sense, **kw: got.append(text))
     assert any(t.startswith("dark eels moving in the slack water under the banks of the Isel") for t in got), got
     assert any(t.startswith("an eel run in the Isel") for t in got), got
     w = at(OLD, "d9.talk.0")                                                    # Peter empties the weir (his day 9), then is seen
     r = V.do(Here(w, "Peter"), Mind(w, "Peter"), {"do": "tend", "what": "weir", "at": "the Isel"})
     assert r.startswith("You emptied the weir's traps at the Isel"), r
-    from cybertron2.wild import river as RV
+    from cybertron2.engine.features.wild import river as RV
     seen = []
     RV.carried(Here(w, "Peter"), lambda about, text, p, tags, sense, **kw: seen.append((text, kw.get("only"))))
     assert seen and seen[0][0] == "Peter came up from the Isel with as much fresh fish as they can carry", seen

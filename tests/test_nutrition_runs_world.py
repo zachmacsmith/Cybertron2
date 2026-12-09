@@ -7,7 +7,7 @@ import yaml
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, ROOT)
 
-from cybertron2.wild import layer as WL  # noqa: E402
+from cybertron2.engine.features.wild import layer as WL  # noqa: E402
 from cybertron2.engine.world import World  # noqa: E402
 
 DIR = os.path.join(ROOT, "cybertron2", "specs", "nutrition")

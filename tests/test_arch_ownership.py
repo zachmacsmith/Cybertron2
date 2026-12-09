@@ -133,7 +133,7 @@ def test_reads_outside_each_owner_only_fall():
 
 
 def test_the_structure_measures_only_fall():
-    s, m = M.package_imports("wild")
+    s, m = M.package_imports("engine/features/wild")
     got = {"largest import cycle": M.largest_cycle(), "imports inside functions": M.imports_inside_functions(),
            "wild imports out of its folder": s, "modules wild imports": m, "wild slot kinds": M.slot_kinds(),
            "core reads of the packages": M.package_reads()}

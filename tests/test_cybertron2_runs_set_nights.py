@@ -5,9 +5,9 @@ import copy
 import yaml
 
 from cybertron2.engine import night as N
-from cybertron2.wild import layer as WL
+from cybertron2.engine.features.wild import layer as WL
 from cybertron2.engine.world import World
-from cybertron2.wild import runs as RU
+from cybertron2.engine.features.wild import runs as RU
 
 RIVER = "cybertron2/specs/water/river.yaml"
 

@@ -1,5 +1,5 @@
 """Stage 4 of the fishing, hunting and materials wave (W-100): signs, people and worlds. Interface tests (D2-298): u8's river record,
-leads and carried catch (wild/river.py); u9's prompt core (core.py), the eleven shapes (shapes.py), learning as one record
+leads and carried catch (engine/features/wild/river.py); u9's prompt core (core.py), the eleven shapes (shapes.py), learning as one record
 (learning.py), the watch act (verbs guard); u11's livelihoods and fill (livelihoods.py), the founders' lines (founders.py), the
 gate check (landgen/gate_check.py) and Eelmouth remade (specs/make_eelmouth.py). Behaviour is read in live runs."""
 import copy
@@ -12,7 +12,7 @@ from cybertron2.engine import shapes as SH, verbs as V, view as VI
 from cybertron2.engine.data import WATER_WORKS
 from cybertron2.engine.here import Here, Mind, Refused
 from cybertron2.engine.world import World, load_spec
-from cybertron2.wild import river as RV
+from cybertron2.engine.features.wild import river as RV
 
 HIGH = load_spec("cybertron2/specs/nutrition/runs_high.yaml")
 EEL = load_spec("cybertron2/specs/nutrition/eelmouth.yaml")
@@ -221,7 +221,7 @@ def test_the_carried_catch_reaches_the_others_and_never_the_carrier():
 
 
 def test_no_sign_directs_an_act():
-    from cybertron2.wild.kinds import RUN_SIGNS
+    from cybertron2.engine.features.wild.kinds import RUN_SIGNS
     texts = [r["text"] for r in RV.DAY] + [r["text"] for r in RV.DAWN.values()] + [x for xs in RV.CARRIED.values() for x in xs if x]
     for rows in RUN_SIGNS.values():
         if isinstance(rows, list):

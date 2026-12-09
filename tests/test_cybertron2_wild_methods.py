@@ -6,8 +6,8 @@ import re
 
 from cybertron2.engine import day as DY
 from cybertron2.engine.data import RESOURCES, TECHNIQUES
-from cybertron2.wild import methods as MT
-from cybertron2.wild.kinds import KINDS, TRAITS
+from cybertron2.engine.features.wild import methods as MT
+from cybertron2.engine.features.wild.kinds import KINDS, TRAITS
 
 from tests.test_cybertron2_wild import _do, build, generated  # noqa: F401  (the generated world fixture)
 
@@ -65,7 +65,7 @@ def test_familiarity_with_hares_raises_the_snares_hares_and_not_its_foxes_and_ca
 
 def test_methods_are_known_by_the_land_and_basic_ones_by_all(generated):  # noqa: F811
     from cybertron2.engine import knowledge as KN
-    from cybertron2.wild import layer as WL
+    from cybertron2.engine.features.wild import layer as WL
     world = copy.deepcopy(generated)
     world["agents"] = {"Ann": {"household": "Ash", "stage": "adult", "sex": "f", "at": "s1", "knows": {}}}
     w = build(world, history=2)

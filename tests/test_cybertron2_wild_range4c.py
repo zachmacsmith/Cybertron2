@@ -12,10 +12,10 @@ import pytest
 
 from cybertron2.engine import night as N
 from cybertron2.engine.features.farming import farm as FM
-from cybertron2.wild import layer as WL
+from cybertron2.engine.features.wild import layer as WL
 from cybertron2.engine.world import World
 from cybertron2.landgen import write as W
-from cybertron2.wild import ecology as WEC, kinds as WK
+from cybertron2.engine.features.wild import ecology as WEC, kinds as WK
 
 
 @pytest.fixture(scope="module")

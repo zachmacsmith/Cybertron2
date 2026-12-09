@@ -10,7 +10,7 @@ one, lower its number here in the same commit; a change that raises one is refus
 - data layers: writes onto a table in data.py after its own rows: each layer of a `_joined` composition, and any top-level patch
   (a call, a loop, a write into a subscript).
 - data feature imports: names data.py imports from feature modules to fill its tables.
-- core names wild: lines in engine/ that import or call the wild package (cybertron2.wild, its layer as WL); the target is none,
+- core names wild: lines in engine/ that import or call the wild package (cybertron2.engine.features.wild, its layer as WL); the target is none,
   the package reaching the core only through its slots (engine/packages.py).
 """
 from __future__ import annotations
@@ -92,7 +92,7 @@ def count_data_layers() -> int:
 
 
 def count_core_names_wild() -> int:
-    pat = re.compile(r"cybertron2\.wild\b|\b_?WL\d?\.|\bhere_?\.wild\b")
+    pat = re.compile(r"cybertron2\.(?:engine\.features\.)?wild\b|\b_?WL\d?\.|\bhere_?\.wild\b")
     return sum(1 for p in (PKG / "engine").glob("*.py") for line in p.read_text().splitlines() if pat.search(line))
 
 

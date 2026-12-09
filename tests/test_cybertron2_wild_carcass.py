@@ -6,9 +6,9 @@ import copy
 from cybertron2.engine import day as DY
 
 from cybertron2.engine import night as N, things as TH
-from cybertron2.wild import layer as WL
+from cybertron2.engine.features.wild import layer as WL
 from cybertron2.engine.data import TECHNIQUES, THINGS
-from cybertron2.wild import kinds as WK
+from cybertron2.engine.features.wild import kinds as WK
 
 from tests.test_cybertron2_wild import _do, _summer_world, build, generated  # noqa: F401
 from tests.test_cybertron2_wild_raiders import _ready
@@ -189,7 +189,7 @@ def test_society_a_dead_cow_left_by_the_herd_draws_the_wolves_and_one_burned_doe
     further expectation, that the herd then loses more, does not hold in this world as built: the wolves feed on the carcass
     instead of a cow while it lasts, and the spillover after does not make it up; 14 kills against 16 over 6 nights, 30 against
     33 over 12; reported at the gate, 02zx.)"""
-    from cybertron2.wild import ecology as WEC
+    from cybertron2.engine.features.wild import ecology as WEC
     step = WEC.step
 
     def held(m, st, *a, **k):                                                    # the pack held well fed, not hungry, night after

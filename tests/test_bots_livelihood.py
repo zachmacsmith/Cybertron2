@@ -9,7 +9,7 @@ import pytest
 from cybertron2.engine import day as DY
 
 from cybertron2.engine import book as BK, bots_livelihood as BLV, night as N, process as PROC, run as RUN, verbs as V
-from cybertron2.wild import bot as WB, layer as WL
+from cybertron2.engine.features.wild import bot as WB, layer as WL
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
 

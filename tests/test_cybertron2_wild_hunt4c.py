@@ -3,10 +3,10 @@ worth learning (the pace, learning behind a better hunter, teaching over days), 
 import math
 
 from cybertron2.engine import knowledge as KN, settle as ST
-from cybertron2.wild import layer as WL
+from cybertron2.engine.features.wild import layer as WL
 from cybertron2.engine.data import SKILL, TECHNIQUES
 from cybertron2.engine.here import Here, Mind
-from cybertron2.wild.kinds import HUNT
+from cybertron2.engine.features.wild.kinds import HUNT
 from cybertron2.engine.owners import body as BO
 
 from tests.test_cybertron2_wild import _hunters, _party_hunt, generated  # noqa: F401

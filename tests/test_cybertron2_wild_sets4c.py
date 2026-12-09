@@ -8,7 +8,7 @@ import math
 from cybertron2.engine import day as DY
 
 from cybertron2.engine import night as N, perceive as PC, signs as SG, things as TH
-from cybertron2.wild import layer as WL
+from cybertron2.engine.features.wild import layer as WL
 from cybertron2.engine.data import THINGS
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec

@@ -9,10 +9,10 @@ import pytest
 import yaml
 
 from cybertron2.engine import night as N
-from cybertron2.wild import layer as WL
+from cybertron2.engine.features.wild import layer as WL
 from cybertron2.engine.data import MONUMENTS, WATER_WORKS
 from cybertron2.engine.here import Here
-from cybertron2.wild import gear as GR, runs as RU
+from cybertron2.engine.features.wild import gear as GR, runs as RU
 
 from tests.test_cybertron2_water5_river import (adults, do, fresh, no_new_runs, no_robbers, pulse, put_weir, refused, river,  # noqa: F401
                                                 water)

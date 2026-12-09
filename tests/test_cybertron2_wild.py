@@ -15,7 +15,7 @@ from cybertron2.engine.data import RESOURCES
 from cybertron2.engine.world import World
 from cybertron2.engine.features.herding import state as HO
 from cybertron2.landgen import write as W
-from cybertron2.wild import ecology as WEC, kinds as WK
+from cybertron2.engine.features.wild import ecology as WEC, kinds as WK
 
 
 @pytest.fixture(scope="module")
@@ -93,7 +93,7 @@ def test_with_the_pack_the_ecology_runs_each_night_and_replays(generated):
 
 def test_wild_kinds_eat_from_the_crops_in_a_home_area(generated):
     w = build(generated)
-    m = __import__("cybertron2.wild.layer", fromlist=["model"]).model(w)
+    m = __import__("cybertron2.engine.features.wild.layer", fromlist=["model"]).model(w)
     st = w.s["wild"]["state"]
     home = [i for i in range(m.n) if m.home[i]]
     st["pop"]["brown hare"] = [x * (40.0 if i in home else 1.0) for i, x in enumerate(st["pop"]["brown hare"])]
@@ -130,7 +130,7 @@ def test_movement_keeps_the_count():
 def _summer_world(generated, kind="wild boar"):
     """A wooded village in summer with a group of the kind near it and a standing crop on its fields."""
     w = build(generated, history=2)
-    from cybertron2.wild import layer as WL
+    from cybertron2.engine.features.wild import layer as WL
     m = WL.model(w)
     st = w.s["wild"]["state"]
     land = w.s["wild"]["land"]
@@ -211,7 +211,7 @@ def _hunters(generated, n=30, knows=("hunt the wild", "hunting drive", "stalk"))
 
 def _party_hunt(w, names, act):
     """A hunting party (brief 4b §3.1): the first leads, the rest hunt with them; settled after the acts. Returns the lines."""
-    from cybertron2.wild import parties as HP
+    from cybertron2.engine.features.wild import parties as HP
     from cybertron2.engine import verbs as V
     from cybertron2.engine.here import Here, Mind
     plans = {names[0]: [dict(act)], **{n: [dict(act, **{"with": names[0]})] for n in names[1:]}}
@@ -409,7 +409,7 @@ def test_hunting_a_range_shows_its_kinds_signs_read_two_ways_and_remembered(gene
     """A hunt is a noticing process of its own: the kinds in the range show their signs, met or not; one practised in any way of
     hunting (`reads_as`) reads them as a hunter, the rest as anyone; what was seen is remembered of the place."""
     from cybertron2.engine.here import Mind
-    from cybertron2.wild.kinds import HUNT_NOTICES
+    from cybertron2.engine.features.wild.kinds import HUNT_NOTICES
     w, WL, wood = _hunters(generated, n=80, knows=("stalk",))
     m, ri = _ring(w, WL)
     w.s["wild"]["state"]["pop"]["wild boar"][ri] = 60.0 / m.km2[ri]
@@ -433,7 +433,7 @@ def test_what_the_wild_kinds_ate_shows_on_the_fields_and_in_the_stores(generated
 
 
 def test_a_mast_year_shows_under_the_oaks_in_the_autumn(generated):
-    from cybertron2.wild.kinds import MAST
+    from cybertron2.engine.features.wild.kinds import MAST
     w, WL = _summer_world(_two(generated))
     if not any(p["node"] == "s1" and p["cover"] == "forest" for p in w.s["parcels"].values()):
         pytest.skip("no wood at s1")
@@ -461,7 +461,7 @@ def _young_field(w, fam="grain", age=1):
 def test_a_slug_year_grazes_the_young_corn_and_picking_by_lantern_saves_some(generated):
     from cybertron2.engine import night as N
     from cybertron2.engine.features.farming import farm as FM
-    from cybertron2.wild.kinds import LOADS
+    from cybertron2.engine.features.wild.kinds import LOADS
     lost = {}
     for guarded in (False, True):
         w, WL = _summer_world(generated)
@@ -517,7 +517,7 @@ def test_a_rising_slug_load_reads_two_ways_by_the_practice_of_sowing(generated):
 
 
 def test_the_years_markers_come_earlier_in_a_warm_spring():
-    from cybertron2.wild import loads as LD, kinds as K
+    from cybertron2.engine.features.wild import loads as LD, kinds as K
     from types import SimpleNamespace
     m = SimpleNamespace(n=1, Y=32, S=8, land={"areas": {"a0": {"kind": "home", "km2": 1.0, "cover": {"field": 1.0}, "texture": {"loam": 1.0}}}},
                         ids=["a0"])
@@ -596,7 +596,7 @@ def test_a_herd_carries_its_sickness_to_another_village(generated):
 
 def test_beasts_dead_of_the_murrain_leave_carcasses_read_as_sickness_and_by_a_herder_as_murrain(generated, monkeypatch):
     from cybertron2.engine import night as N, signs as SG
-    from cybertron2.wild import kinds as K
+    from cybertron2.engine.features.wild import kinds as K
     monkeypatch.setitem(K.DISEASES["murrain"], "mortality", 1.0)
     w, WL, sick, mate, apart = _herd_world(generated)
     _sicken(w, sick)
@@ -626,7 +626,7 @@ def test_a_sick_herd_reads_two_ways_by_the_practice_of_herding(generated):
 
 
 def test_a_wild_disease_spreads_along_the_lands_links_and_burns_out_into_immunity(generated):
-    from cybertron2.wild import diseases as DS
+    from cybertron2.engine.features.wild import diseases as DS
     w, WL = _summer_world(generated)
     m = WL.model(w)
     st = {"dis": {"mange": [0.0] * m.n}}
@@ -643,7 +643,7 @@ def test_a_wild_disease_spreads_along_the_lands_links_and_burns_out_into_immunit
 
 # ---------------------------------------------------------------------- wild plants (D2-200 to D2-202)
 def test_plant_kinds_take_the_place_of_plants_where_their_conditions_are(generated):
-    from cybertron2.wild import plants as PL
+    from cybertron2.engine.features.wild import plants as PL
     w, WL = _summer_world(generated)
     pars = w.s["parcels"].values()
     assert not any("plants" in p["res"] and p["cover"] in PL.LAYERS for p in pars)        # replaced wherever a kind suits
@@ -677,7 +677,7 @@ def _autumn_wood(generated, people=6, knows=None):
     world["calendar"] = {"season": "autumn", "day": 2, "season_days": 8}
     world["agents"] = {f"G{i}": {"household": "Ash", "stage": "adult", "sex": "f", "at": "s1", "knows": dict(knows or {})} for i in range(people)}
     w = build(world, history=2)
-    from cybertron2.wild import layer as WL
+    from cybertron2.engine.features.wild import layer as WL
     w.s["today"] = DY.blank_today()
     wood = next(p for p in w.s["parcels"].values() if p["node"] == "s1" and p["cover"] == "forest" and "hazel nuts" in p["res"])
     return w, WL, wood
@@ -697,7 +697,7 @@ def test_gathering_in_autumn_takes_whats_in_season_and_more_of_what_one_looks_fo
 
 
 def test_mushrooms_harm_the_gatherer_who_does_not_know_them_and_never_the_expert(generated, monkeypatch):
-    from cybertron2.wild import plants as PL
+    from cybertron2.engine.features.wild import plants as PL
     monkeypatch.setitem(PL.PLANTS["mushrooms"], "poison", 1.0)
     w, WL, wood = _autumn_wood(generated, people=12)
     for p in w.s["parcels"].values():
@@ -853,7 +853,7 @@ def test_digging_out_the_earth_in_spring_takes_the_cubs(generated):
     world["calendar"] = {"season": "spring", "day": 3, "season_days": 8}
     world["agents"] = {f"D{i}": {"household": "Ash", "stage": "adult", "sex": "m", "at": "s1", "knows": {}} for i in range(20)}
     w = build(world, history=2)
-    from cybertron2.wild import layer as WL
+    from cybertron2.engine.features.wild import layer as WL
     w.s["today"] = DY.blank_today()
     m, ri = _ring(w, WL)
     w.s["wild"]["state"]["pop"]["fox"][ri] = 30.0 / m.km2[ri]
@@ -866,12 +866,12 @@ def test_digging_out_the_earth_in_spring_takes_the_cubs(generated):
 
 
 def test_mowing_in_early_summer_may_turn_up_a_roe_kid(generated):
-    from cybertron2.wild import layer as WL0
+    from cybertron2.engine.features.wild import layer as WL0
     world = copy.deepcopy(generated)
     world["calendar"] = {"season": "spring", "day": 7, "season_days": 8}
     world["agents"] = {f"M{i}": {"household": "Ash", "stage": "adult", "sex": "m", "at": "s1", "knows": {}} for i in range(30)}
     w = build(world, history=2)
-    from cybertron2.wild import layer as WL
+    from cybertron2.engine.features.wild import layer as WL
     w.s["today"] = DY.blank_today()
     m, ri = _ring(w, WL)
     w.s["wild"]["state"]["pop"]["roe deer"][ri] = 60.0 / m.km2[ri]
@@ -915,7 +915,7 @@ def test_the_ladybird_grubs_misread_and_picked_off_leave_the_fly(generated):
 
 
 def test_the_first_rain_after_a_dry_spell_brings_the_slugs_out():
-    from cybertron2.wild import loads as LD
+    from cybertron2.engine.features.wild import loads as LD
     from types import SimpleNamespace
     m = SimpleNamespace(n=1, Y=32, S=8, land={"areas": {"a0": {"kind": "home", "km2": 1.0, "cover": {"field": 1.0}, "texture": {"clay": 1.0}}}},
                         ids=["a0"])
@@ -1003,7 +1003,7 @@ def test_sites_are_placed_where_the_land_suits_them(generated):
 
 
 def _a_site(w, kind, node="s1"):
-    from cybertron2.wild.kinds import SITES
+    from cybertron2.engine.features.wild.kinds import SITES
     cover = SITES[kind]["where"]["covers"][0]
     pid = next(p for p, x in sorted(w.s["parcels"].items()) if x["node"] == node and x["cover"] == cover)
     w.s["wild"].setdefault("sites", {})[f"{kind}@{pid}"] = {"kind": kind, "node": node, "parcel": pid, "size": 20.0, "last": None, "gone": None,
@@ -1017,7 +1017,7 @@ def test_a_heronry_troubled_in_spring_leaves_for_good_and_a_hard_winter_halves_i
     world["calendar"] = {"season": "spring", "day": 2, "season_days": 8}
     world["agents"] = {}
     w = build(world, history=2)
-    from cybertron2.wild import layer as WL
+    from cybertron2.engine.features.wild import layer as WL
     sid, pid = _a_site(w, "heronry")
     for _ in range(6):                                                                 # quiet work: they stay
         w.s["events"] = [{"kind": "work", "actor": "x", "about": [f"parcel:{pid}"], "tech": "firewood"}]
@@ -1046,7 +1046,7 @@ def test_rooks_pull_the_young_corn_beside_the_rookery_and_a_watch_keeps_them_off
         world["calendar"] = {"season": "spring", "day": 2, "season_days": 8}
         world["agents"] = {}
         w = build(world, history=2)
-        from cybertron2.wild import layer as WL
+        from cybertron2.engine.features.wild import layer as WL
         sid, site = next((k, v) for k, v in w.s["wild"]["sites"].items() if v["kind"] == "rookery")
         field = next(q for q in w.s["parcels"][site["parcel"]]["adj"] if w.s["parcels"][q]["cover"] == "field")
         par = w.s["parcels"][field]
@@ -1064,7 +1064,7 @@ def test_a_beaver_dam_floods_the_meadow_breaking_it_drains_it_and_the_beavers_re
     world["agents"] = {"Bo": {"household": "Ash", "stage": "adult", "sex": "m", "at": "s4", "knows": {}}}
     w = build(world, history=2)
     from cybertron2.engine import night as N
-    from cybertron2.wild import layer as WL
+    from cybertron2.engine.features.wild import layer as WL
     w.s["today"] = DY.blank_today()
     sid, site = next(((k, v) for k, v in w.s["wild"]["sites"].items() if v["kind"] == "lodge"), (None, None))
     if sid is None:
@@ -1126,7 +1126,7 @@ def test_killing_the_old_sow_scatters_the_sounder(generated):
 
 
 def test_a_legend_is_rare_hard_to_take_and_told_of_by_the_old(generated, monkeypatch):
-    from cybertron2.wild import kinds as K
+    from cybertron2.engine.features.wild import kinds as K
     monkeypatch.setitem(K.LEGENDS["wild boar"], "p", 1.0)
     world = _two(generated)
     world["agents"]["Tom"]["stage"] = "elder"
@@ -1166,13 +1166,13 @@ def test_a_watchs_scare_is_made_of_what_is_there(generated):
 
 
 def test_the_vole_phase_clock_steps_a_year_at_a_time_in_order():
-    from cybertron2.wild import ecology as WEC, kinds as K
+    from cybertron2.engine.features.wild import ecology as WEC, kinds as K
     from cybertron2.landgen import write as W_
     world = W_.generate({"name": "t", "seed": 7, "days": 10, "calendar": {"season": "spring", "day": 1, "season_days": 8},
                          "generate": {"seed": 7, "configuration": "settled lowland and frontier", "spacing_km": 8.0, "settlements": 4}})[0]
     world.setdefault("agents", {})
     w = build(world, history=1)
-    from cybertron2.wild import layer as WL
+    from cybertron2.engine.features.wild import layer as WL
     m = WL.model(w)
     st = copy.deepcopy(w.s["wild"]["state"])
     Y = w.year_days()

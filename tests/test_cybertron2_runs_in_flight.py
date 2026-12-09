@@ -3,7 +3,7 @@ ends are counted as spawned where they were bound, so no spawning stretch is lef
 import contextlib
 import io
 
-from cybertron2.wild import runs as RU
+from cybertron2.engine.features.wild import runs as RU
 
 
 def test_up_pulses_in_flight_land_where_bound():
@@ -18,7 +18,7 @@ def test_up_pulses_in_flight_land_where_bound():
 
 
 def test_every_spawning_stretch_keeps_spawners_at_build():
-    from cybertron2.wild import layer as WL
+    from cybertron2.engine.features.wild import layer as WL
     from cybertron2.engine.world import World, load_spec
     with contextlib.redirect_stdout(io.StringIO()):
         w = World(load_spec("cybertron2/specs/nutrition/eelmouth.yaml"))

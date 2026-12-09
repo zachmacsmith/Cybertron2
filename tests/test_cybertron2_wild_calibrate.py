@@ -8,9 +8,9 @@ from cybertron2.engine import day as DY
 
 from cybertron2.engine import knowledge as KN, night as N, things as TH
 from cybertron2.engine.features.building import buildings as BL
-from cybertron2.wild import layer as WL
+from cybertron2.engine.features.wild import layer as WL
 from cybertron2.engine.data import ITEMS, PHYSICS, TECHNIQUES
-from cybertron2.wild import kinds as WK
+from cybertron2.engine.features.wild import kinds as WK
 
 from tests.test_cybertron2_wild import _do, _hunters, _summer_world, build, generated  # noqa: F401
 from tests.test_cybertron2_wild_raiders import _ready

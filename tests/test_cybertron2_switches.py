@@ -1,5 +1,5 @@
 """Per-world switches that turn a food source off (W-69; OPEN O-3, accepted 20 Nov): farming as a pack on by default and switched
-off by `packs_off: [farming]` (engine/packs.py), and the wild's sources switched off in the world's `wild:` table (wild/switches.py):
+off by `packs_off: [farming]` (engine/packs.py), and the wild's sources switched off in the world's `wild:` table (engine/features/wild/switches.py):
 `kinds_off` (classes or names), `runs_off` and `resident_fish: false`. Each switch does what it says, and a world that sets none
 is exactly as it was."""
 import contextlib
@@ -16,11 +16,11 @@ import yaml
 from cybertron2.engine import day as DY
 
 from cybertron2.engine import knowledge as KN, night as N, packs as PK, run as RUN, signs as SG, verbs as V
-from cybertron2.wild import layer as WL
+from cybertron2.engine.features.wild import layer as WL
 from cybertron2.engine.data import CROPS, TECHNIQUES
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import Refused, World
-from cybertron2.wild import switches as SW
+from cybertron2.engine.features.wild import switches as SW
 
 COMBE = "cybertron2/specs/combe.yaml"
 HAMLET = "cybertron2/specs/hamlet_s1.yaml"

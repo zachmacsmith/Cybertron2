@@ -10,10 +10,10 @@ import yaml
 from cybertron2.engine import day as DY
 
 from cybertron2.engine import night as N, verbs as V
-from cybertron2.wild import layer as WL
+from cybertron2.engine.features.wild import layer as WL
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World
-from cybertron2.wild import kinds as WK, runs as RU
+from cybertron2.engine.features.wild import kinds as WK, runs as RU
 
 RIVER = os.path.join(os.path.dirname(__file__), "..", "cybertron2", "specs", "water", "river.yaml")
 
@@ -401,7 +401,7 @@ def test_the_run_and_the_held_fish_are_seen_at_the_water(river, monkeypatch):
     who = adults(w, "Millham")[0]
     PE.placed(w.s, who, "Millham")
     here = Here(w, who)
-    from cybertron2.wild import signs as WS
+    from cybertron2.engine.features.wild import signs as WS
     WS.river(here, lambda *a, **k: lines.append((a, k)))
     assert lines
 
@@ -464,7 +464,7 @@ def test_the_weirs_ladder_adds_share_and_hold_a_section_at_a_time(river):
     assert WL.weir_share(b) == pytest.approx(0.30) and WL.weir_hold(b) == pytest.approx(100.0)    # kg (D2-258; was 10 food)
     a, c = b["crew"]
     hands = w.s["containers"][Here(w, a).hands]["goods"]
-    from cybertron2.wild import gear as GR
+    from cybertron2.engine.features.wild import gear as GR
     x = GR.water_x(WL.water_kind(w, WL.model(w), b["parcel"]))                       # D2-302's cost by the water (W-97)
     hands["timber"], hands["stone"] = 3 * 15 * x + 10, 20
     for part, n in (("weir section", 3), ("stone footing", 1)):
@@ -622,7 +622,7 @@ def test_a_weir_is_mended_a_section_and_a_level_at_a_time(river):
     r = do(w, a, {"do": "work", "what": "repair", "at": b["name"]})
     assert "mended a section" in r and WL.sections(w.s["buildings"][bid])[1]["level"] == 3
     import math
-    from cybertron2.wild import gear as GR
+    from cybertron2.engine.features.wild import gear as GR
     need = max(1, math.ceil(GR.cost(1, "timber", water=WL.water_kind(w, WL.model(w), b["parcel"]))["materials"]["timber"] * WW["mend"] - 1e-9))
     assert w.s["containers"][Here(w, a).hands]["goods"]["timber"] == pytest.approx(5 - need)   # 3% of its timber, at least one (D2-302)
 

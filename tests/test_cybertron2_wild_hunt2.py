@@ -5,12 +5,12 @@ import copy
 
 import numpy as np
 
-from cybertron2.wild import parties as HP
+from cybertron2.engine.features.wild import parties as HP
 from cybertron2.engine import verbs as V
-from cybertron2.wild import layer as WL
+from cybertron2.engine.features.wild import layer as WL
 from cybertron2.engine.data import TECHNIQUES
 from cybertron2.engine.here import Here, Mind
-from cybertron2.wild import ecology as WEC, kinds as WK
+from cybertron2.engine.features.wild import ecology as WEC, kinds as WK
 
 from tests.test_cybertron2_wild import _do, _hunters, build, generated  # noqa: F401
 
