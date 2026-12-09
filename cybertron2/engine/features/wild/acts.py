@@ -8,6 +8,7 @@ from cybertron2.engine.features.wild import groups as WGR
 from cybertron2.engine.features.wild import carrion as WCA
 from cybertron2.engine.features.wild import notices as WNO
 from cybertron2.engine.features.wild import willow as WI
+from cybertron2.engine.features.wild import riverside as WRS
 
 
 def take(w) -> None:
@@ -83,7 +84,7 @@ def extra(w) -> None:
     if w.y["kind"] == "stock" and w.t.get("run"):
         rx = here.wild.pinch(w.key) * max([float(v) for g, v in (w.t.get("run_gear") or {}).items() if here.sound_held(g) > 0]
                                           or [1.0])
-        _, words = WL.run_take(here, w.mind, w.tech, w.key, int(w.t["units"]), x=rx)
+        _, words = WRS.run_take(here, w.mind, w.tech, w.key, int(w.t["units"]), x=rx)
         w.suffix += words
     if w.y["kind"] == "fixed" and w.dk == "willow" and w.got > 0:
         WI.harm(here, w.key, w.got)

@@ -14,7 +14,7 @@ from cybertron2.engine.features.wild.kinds import (  # noqa: F401  the interface
 
 LAZY = {
     # the layer: whether a world has the wild, its model and day, how far one ranges
-    "on": "layer", "model": "layer", "eco_day": "layer", "within_range": "groups", "SNARE_NIGHT": "layer",
+    "on": "layer", "model": "layer", "eco_day": "layer", "within_range": "groups", "SNARE_NIGHT": "setgear",
     # the runs of fish
     "Net": "runs", "active": "runs", "runners_of": "runs", "run_window": "runs:_window",
     # a world's ecology read from its land, and the switches a world gives

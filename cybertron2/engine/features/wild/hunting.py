@@ -19,6 +19,7 @@ from cybertron2.engine.features.wild.kinds import LEGENDS
 from cybertron2.engine.features.wild.kinds import WARY
 from cybertron2.engine.features.wild.kinds import WARY_WORDS
 from cybertron2.engine.features.wild import layer as WL
+from cybertron2.engine.features.wild import riverside as WRS
 
 
 RANGE_AREAS = ("near", "the wood around", "far")
@@ -138,7 +139,7 @@ def hunt(here, members, tech, key, place_name, y, a) -> dict:
     rng = here.rng("wild-take", here.day, here.name, tech)
     ring_i = next((i for i in areas if land["areas"][m.ids[i]]["kind"] == "ring"), areas[0] if areas else None)
     efx = {k: WL.effects(w, here.node, k, m, st, ring_i) for k in sorted(takes)}
-    run = WL.run_density(w, m, st)
+    run = WRS.run_density(w, m, st)
     runs = None
     when_rows = [row for row in (y.get("when") or []) if WL.cond(w, here.node, row.get("if"), None, m, st, ring_i)]
 

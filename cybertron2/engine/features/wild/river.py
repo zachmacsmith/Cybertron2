@@ -18,6 +18,8 @@ from cybertron2.engine.features.wild import runs as RU
 from cybertron2.engine.features.wild import water as WT
 from cybertron2.engine.features.wild.kinds import ROB_SETS
 from cybertron2.engine.features.wild.kinds import RUNS
+from cybertron2.engine.features.wild import riverside as WRS
+from cybertron2.engine.features.wild import setgear as WSG
 
 BANDS = ((0.02, "trickle"), (0.08, "running"), (0.20, "thick"))      # u8 §1: a share of the station's year of that run; above, a glut
 ORDER = ("none", "trickle", "running", "thick", "glut")
@@ -143,8 +145,8 @@ def record(w, m, st, day, before, flows, out) -> None:
             if WL.gap(b) != "shut":
                 continue
             share = float(WL.weir_share(b))
-            want = sum(float(n) * share * float(WL._kg_of(k)) for k, n in passed.items())
-            got = sum(float(q) * float(WL._kg_of(k)) for k, q in (taken.get(bid) or {}).items())
+            want = sum(float(n) * share * float(WSG._kg_of(k)) for k, n in passed.items())
+            got = sum(float(q) * float(WSG._kg_of(k)) for k, q in (taken.get(bid) or {}).items())
             if want - got > 1.0:
                 turned[bid] = round(want - got, 1)
         ended = [k for k, r in sorted(RUNS.items()) if RU.ended(m, day + 1, r["seasons"])]
@@ -272,9 +274,8 @@ def _knows(read):
 
 def _places(w, node):
     """The village's water parcel on the river (the largest), and the fen beside it, if any."""
-    from cybertron2.engine.features.wild import layer as WL
     ps = [pid for pid, p in sorted(w.s["parcels"].items()) if p["node"] == node]
-    water = sorted((pid for pid in ps if WL._river_parcel(w, pid)), key=lambda q: (-int(w.s["parcels"][q].get("size", 1)), q))
+    water = sorted((pid for pid in ps if WRS._river_parcel(w, pid)), key=lambda q: (-int(w.s["parcels"][q].get("size", 1)), q))
     fen = next((pid for pid in ps if w.s["parcels"][pid]["cover"] == "fen" and WT.run_reach(w, pid) > 0), None)
     return (water[0] if water else None), fen
 
@@ -297,12 +298,11 @@ def _in_window(m, day, kind="eel") -> bool:
 def _fishers_with_traps(w, node) -> list:
     """Those with set traps of their own (or their household's) in a river parcel (u8 §2.2's spate reading)."""
     from cybertron2.engine import things as TH
-    from cybertron2.engine.features.wild import layer as WL
     out = set()
     for c in w.s["containers"].values():
         sp = c.get("set") or {}
         if c.get("kind") != "set" or c.get("node") != node or sp.get("method") != "trap in water" or sp.get("weir") \
-                or sp.get("state") in ("up", "spent") or not WL._river_parcel(w, c.get("parcel")):
+                or sp.get("state") in ("up", "spent") or not WRS._river_parcel(w, c.get("parcel")):
             continue
         for n in w.living():
             if w.at(n) == node and TH.owns_set(c, n, w):

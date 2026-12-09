@@ -15,6 +15,7 @@ from cybertron2.engine.features.wild import layer as WL
 from cybertron2.engine.features.wild import plants as PL
 from cybertron2.engine.features.wild import runs as RU
 from cybertron2.engine.features.wild.kinds import TRAITS
+from cybertron2.engine.features.wild import riverside as WRS
 
 WATER_WORKS_UNITS = WATER_WORKS["weir"]["units"]                     # a gap shut (2 units) or opened (1)
 
@@ -151,7 +152,7 @@ def spate(day) -> bool:
 
 
 def river_parcels(day) -> list:
-    return [pid for pid in sorted(day.here.parcels()) if WL._river_parcel(day.w, pid)]
+    return [pid for pid in sorted(day.here.parcels()) if WRS._river_parcel(day.w, pid)]
 
 
 def traps(day, who=None, live=False) -> list:

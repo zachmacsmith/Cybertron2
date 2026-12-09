@@ -36,6 +36,8 @@ from cybertron2.engine.features.wild.kinds import SITE_SIGNS
 from cybertron2.engine.features.wild.kinds import WATCH_SIGNS
 from cybertron2.engine.features.wild.kinds import WEATHER_LEADS
 from cybertron2.engine.features.wild.kinds import WHEN
+from cybertron2.engine.features.wild import riverside as WRS
+from cybertron2.engine.features.wild import setgear as WSG
 
 
 def presence(here, add) -> None:
@@ -427,7 +429,7 @@ def river(here, add) -> None:
     g = f"v:{here.node}"
     if g not in RU.net(m).members:
         return
-    water = [pid for pid in sorted(here.parcels()) if WL._river_parcel(w, pid)]
+    water = [pid for pid in sorted(here.parcels()) if WRS._river_parcel(w, pid)]
     if not water:
         return
     spot = water[0]
@@ -492,8 +494,8 @@ def river(here, add) -> None:
             hold, keepers = WL.weir_hold(b) if b else 0.0, list(b.get("crew") or [])
         else:
             hold, keepers = float(WATER_WORKS["trap"]["hold"]), [c.get("by")]
-        held = WL.held_kg(c)                                                   # holds in kg (D2-258): full when the
-        least = min([WL._kg_of(k) for (k, _), n in now.items() if n >= 1.0] or [0.25])   # smallest head running would not fit
+        held = WSG.held_kg(c)                                                   # holds in kg (D2-258): full when the
+        least = min([WSG._kg_of(k) for (k, _), n in now.items() if n >= 1.0] or [0.25])   # smallest head running would not fit
         if run_now and sp.get("sprung") is None and hold > 0 and held > hold - max(0.25, least):
             row = dict(when=lambda x: True, own=1.0, sense="sight", tags=["fishing", "food"],
                        text=lambda x, t=f"the traps at {pname} crammed full: whatever comes down now goes past": t)
@@ -614,7 +616,7 @@ def flow_is(here, v) -> bool:
 
 def spate(w, pid) -> bool:
     """The river in spate or flood tonight on a parcel on it."""
-    return WL.flow_tonight(w, w.s["parcels"][pid]["node"]) in ("spate", "flood") and bool(WL._river_parcel(w, pid))
+    return WRS.flow_tonight(w, w.s["parcels"][pid]["node"]) in ("spate", "flood") and bool(WRS._river_parcel(w, pid))
 
 
 def rats(w, node) -> float:
