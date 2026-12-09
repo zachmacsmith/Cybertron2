@@ -221,7 +221,7 @@ def access_sites(only=None):
                         pairs = [(t, n.value) for t in n.targets]
                     elif isinstance(n, (ast.AnnAssign, ast.NamedExpr)) and n.value is not None:
                         pairs = [(n.target, n.value)]
-                    elif isinstance(n, (ast.For, ast.comprehension)):
+                    elif isinstance(n, ast.For):                  # a comprehension's name lives in it alone: not an alias
                         pairs = [(n.target, n.iter)]
                     for t, v in pairs:
                         k = _value_kind(v, s_names, alias)

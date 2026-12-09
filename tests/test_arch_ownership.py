@@ -14,7 +14,7 @@ WRITES = {  # per record kind: places that change it from outside its owner
     "acts": 1,
     "agreements": 10,
     "books": 1,
-    "buildings": 83,
+    "buildings": 82,
     "claims": 20,
     "containers": 5,
     "events": 1,
@@ -25,8 +25,8 @@ WRITES = {  # per record kind: places that change it from outside its owner
     "mind": 4,
     "nodes": 2,
     "offers": 9,
-    "parcels": 105,
-    "people": 13,
+    "parcels": 104,
+    "people": 12,
     "roads": 4,
     "unknown": 5,
     "waters": 0,
@@ -36,7 +36,7 @@ READS = {  # per record kind: places that reach it from outside its owner
     "acts": 1,
     "agreements": 7,
     "books": 12,
-    "buildings": 352,
+    "buildings": 353,
     "claims": 6,
     "containers": 192,
     "events": 9,
@@ -68,6 +68,8 @@ READS = {  # per record kind: places that reach it from outside its owner
 # setter is inside it.
 # people writes 70 -> 49, know 23 -> 35, institutions 8 -> 17 (9 Dec): the measure mapped learn and the household primitives
 # (admit, leave, found, office) to people; learn writes what one knows (w.s["know"]), and the others a household's record.
+# buildings reads 352 -> 353 (9 Dec): a comprehension's name no longer stands for records outside it (the measure); a read in
+# view.py was counted as a write through a local dict's update.
 # wild 140 -> 142 statements (9 Dec): the wild's writes to its set things (a run's catch, a robbed trap; wild/layer.py and
 # wild/placed.py) go through the sets' owner (engine/owners/sets.py), where they wrote through set_thing and gear_night.
 OTHER = {"largest import cycle": 39, "imports inside functions": 422, "wild imports into the engine": 142, "engine modules wild imports": 28, "wild slot kinds": 44}
