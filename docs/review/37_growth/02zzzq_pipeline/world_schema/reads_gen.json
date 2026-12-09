@@ -1,0 +1,1102 @@
+{
+"w.agents": [
+"(init)",
+"knowledge",
+"people",
+"starting places"
+],
+"w.agents.*": [
+"(init)",
+"knowledge",
+"people",
+"starting places"
+],
+"w.agents.*.aim": [
+"people"
+],
+"w.agents.*.at": [
+"starting places"
+],
+"w.agents.*.aware_of": [
+"(init)",
+"knowledge"
+],
+"w.agents.*.aware_of.*": [
+"(init)",
+"knowledge"
+],
+"w.agents.*.born": [
+"people"
+],
+"w.agents.*.born_line": [
+"people"
+],
+"w.agents.*.concerns": [
+"people"
+],
+"w.agents.*.crafts_first": [
+"people"
+],
+"w.agents.*.gap_until": [
+"people"
+],
+"w.agents.*.holdings": [
+"people"
+],
+"w.agents.*.holdings.*": [
+"people"
+],
+"w.agents.*.household": [
+"people"
+],
+"w.agents.*.interests": [
+"knowledge"
+],
+"w.agents.*.kept": [
+"knowledge"
+],
+"w.agents.*.kept[].fixed": [
+"knowledge"
+],
+"w.agents.*.kept[].source": [
+"knowledge"
+],
+"w.agents.*.kept[].tag": [
+"knowledge"
+],
+"w.agents.*.kept[].text": [
+"knowledge"
+],
+"w.agents.*.knows": [
+"(init)",
+"knowledge"
+],
+"w.agents.*.knows.*": [
+"(init)",
+"knowledge"
+],
+"w.agents.*.knows.*.level": [
+"knowledge"
+],
+"w.agents.*.knows.*.skill": [
+"knowledge"
+],
+"w.agents.*.livelihood": [
+"people"
+],
+"w.agents.*.memories": [
+"knowledge"
+],
+"w.agents.*.model": [
+"people"
+],
+"w.agents.*.notes": [
+"knowledge"
+],
+"w.agents.*.parents": [
+"people"
+],
+"w.agents.*.partner": [
+"people"
+],
+"w.agents.*.pinned": [
+"knowledge"
+],
+"w.agents.*.places": [
+"knowledge"
+],
+"w.agents.*.pregnant": [
+"people"
+],
+"w.agents.*.relations": [
+"people"
+],
+"w.agents.*.role": [
+"people"
+],
+"w.agents.*.sex": [
+"people"
+],
+"w.agents.*.stage": [
+"people"
+],
+"w.agents.*.trade": [
+"people"
+],
+"w.agents.*.ways": [
+"knowledge"
+],
+"w.agents.*.widowed_of": [
+"people"
+],
+"w.agreements": [
+"agreements"
+],
+"w.buildings": [
+"buildings",
+"houses"
+],
+"w.buildings.*": [
+"buildings",
+"houses"
+],
+"w.buildings.*.condition": [
+"buildings"
+],
+"w.buildings.*.crew": [
+"buildings"
+],
+"w.buildings.*.description": [
+"buildings"
+],
+"w.buildings.*.door": [
+"buildings"
+],
+"w.buildings.*.fitting_work": [
+"buildings"
+],
+"w.buildings.*.fittings": [
+"buildings"
+],
+"w.buildings.*.fittings.*": [
+"buildings"
+],
+"w.buildings.*.free": [
+"buildings"
+],
+"w.buildings.*.gap": [
+"buildings"
+],
+"w.buildings.*.household": [
+"houses"
+],
+"w.buildings.*.lasts_until": [
+"buildings"
+],
+"w.buildings.*.level": [
+"buildings"
+],
+"w.buildings.*.lines": [
+"buildings"
+],
+"w.buildings.*.monument": [
+"buildings"
+],
+"w.buildings.*.name": [
+"buildings"
+],
+"w.buildings.*.parcel": [
+"buildings"
+],
+"w.buildings.*.rooms": [
+"buildings"
+],
+"w.buildings.*.sections": [
+"buildings"
+],
+"w.buildings.*.stock": [
+"buildings"
+],
+"w.buildings.*.stock.*": [
+"buildings"
+],
+"w.buildings.*.structure": [
+"buildings"
+],
+"w.buildings.*.tier": [
+"buildings"
+],
+"w.buildings.*.unfinished": [
+"buildings"
+],
+"w.calendar": [
+"(init)"
+],
+"w.calendar.day": [
+"(init)"
+],
+"w.calendar.season": [
+"(init)"
+],
+"w.calendar.season_days": [
+"(init)"
+],
+"w.claims": [
+"claims"
+],
+"w.climate": [
+"wild"
+],
+"w.climate.era": [
+"wild"
+],
+"w.climate.era_pace": [
+"wild"
+],
+"w.climate.moves": [
+"wild"
+],
+"w.climate.shocks": [
+"wild"
+],
+"w.cold_days": [
+"(init)"
+],
+"w.customs": [
+"knowledge"
+],
+"w.days": [
+"(init)"
+],
+"w.herds": [
+"claims",
+"herds"
+],
+"w.herds.*": [
+"claims",
+"herds"
+],
+"w.herds.*.bulls": [
+"herds"
+],
+"w.herds.*.cows": [
+"herds"
+],
+"w.herds.*.holder": [
+"claims"
+],
+"w.herds.*.in_milk": [
+"herds"
+],
+"w.herds.*.kind": [
+"herds"
+],
+"w.herds.*.name": [
+"herds"
+],
+"w.herds.*.oxen": [
+"herds"
+],
+"w.herds.*.parcel": [
+"herds"
+],
+"w.herds.*.road": [
+"herds"
+],
+"w.herds.*.young": [
+"herds"
+],
+"w.households": [
+"households"
+],
+"w.lifespan": [
+"people"
+],
+"w.lore": [
+"knowledge"
+],
+"w.memory": [
+"knowledge"
+],
+"w.nodes": [
+"claims",
+"fields",
+"places",
+"wild"
+],
+"w.nodes.*": [
+"claims",
+"fields",
+"places",
+"wild"
+],
+"w.nodes.*.elevation": [
+"wild"
+],
+"w.nodes.*.name": [
+"places"
+],
+"w.nodes.*.parcels": [
+"claims",
+"fields",
+"places"
+],
+"w.nodes.*.parcels.*": [
+"claims",
+"fields",
+"places"
+],
+"w.nodes.*.parcels.*.adj": [
+"places"
+],
+"w.nodes.*.parcels.*.cover": [
+"places"
+],
+"w.nodes.*.parcels.*.ecosystem": [
+"places"
+],
+"w.nodes.*.parcels.*.fence": [
+"places"
+],
+"w.nodes.*.parcels.*.fertility": [
+"places"
+],
+"w.nodes.*.parcels.*.ground": [
+"places"
+],
+"w.nodes.*.parcels.*.height": [
+"places"
+],
+"w.nodes.*.parcels.*.holder": [
+"claims"
+],
+"w.nodes.*.parcels.*.land": [
+"places"
+],
+"w.nodes.*.parcels.*.land.base_fertility": [
+"places"
+],
+"w.nodes.*.parcels.*.name": [
+"places"
+],
+"w.nodes.*.parcels.*.side": [
+"places"
+],
+"w.nodes.*.parcels.*.size": [
+"places"
+],
+"w.nodes.*.parcels.*.state": [
+"fields",
+"places"
+],
+"w.nodes.*.parcels.*.state.broken": [
+"places"
+],
+"w.nodes.*.parcels.*.state.crop": [
+"places"
+],
+"w.nodes.*.parcels.*.state.crop.area": [
+"places"
+],
+"w.nodes.*.parcels.*.state.crop.broken": [
+"places"
+],
+"w.nodes.*.parcels.*.state.crop.failed": [
+"places"
+],
+"w.nodes.*.parcels.*.state.crop.kind": [
+"places"
+],
+"w.nodes.*.parcels.*.state.crop.left": [
+"places"
+],
+"w.nodes.*.parcels.*.state.crop.ripe_day": [
+"places"
+],
+"w.nodes.*.parcels.*.state.crop.seed": [
+"places"
+],
+"w.nodes.*.parcels.*.state.crop.sower": [
+"places"
+],
+"w.nodes.*.parcels.*.state.crop.sown": [
+"places"
+],
+"w.nodes.*.parcels.*.state.crop.window": [
+"places"
+],
+"w.nodes.*.parcels.*.state.crops": [
+"fields"
+],
+"w.nodes.*.parcels.*.state.game": [
+"places"
+],
+"w.nodes.*.parcels.*.state.grass": [
+"places"
+],
+"w.nodes.*.parcels.*.state.grass.K": [
+"places"
+],
+"w.nodes.*.parcels.*.state.grass.S": [
+"places"
+],
+"w.nodes.*.parcels.*.state.grass.r": [
+"places"
+],
+"w.nodes.*.parcels.*.state.grass.renewal": [
+"places"
+],
+"w.nodes.*.parcels.*.state.grass.response": [
+"places"
+],
+"w.nodes.*.parcels.*.state.grass.run_K": [
+"places"
+],
+"w.nodes.*.parcels.*.state.grass.run_r": [
+"places"
+],
+"w.nodes.*.parcels.*.state.grass.run_seasons": [
+"places"
+],
+"w.nodes.*.parcels.*.state.last_crop": [
+"places"
+],
+"w.nodes.*.parcels.*.state.last_kind": [
+"places"
+],
+"w.nodes.*.parcels.*.state.plants": [
+"places"
+],
+"w.nodes.*.parcels.*.state.plants.K": [
+"places"
+],
+"w.nodes.*.parcels.*.state.plants.S": [
+"places"
+],
+"w.nodes.*.parcels.*.state.plants.r": [
+"places"
+],
+"w.nodes.*.parcels.*.state.plants.renewal": [
+"places"
+],
+"w.nodes.*.parcels.*.state.plants.response": [
+"places"
+],
+"w.nodes.*.parcels.*.state.plants.run_K": [
+"places"
+],
+"w.nodes.*.parcels.*.state.plants.run_r": [
+"places"
+],
+"w.nodes.*.parcels.*.state.plants.run_seasons": [
+"places"
+],
+"w.nodes.*.parcels.*.state.quarry": [
+"places"
+],
+"w.nodes.*.parcels.*.state.quarry.K": [
+"places"
+],
+"w.nodes.*.parcels.*.state.quarry.S": [
+"places"
+],
+"w.nodes.*.parcels.*.state.quarry.r": [
+"places"
+],
+"w.nodes.*.parcels.*.state.quarry.renewal": [
+"places"
+],
+"w.nodes.*.parcels.*.state.quarry.response": [
+"places"
+],
+"w.nodes.*.parcels.*.state.quarry.run_K": [
+"places"
+],
+"w.nodes.*.parcels.*.state.quarry.run_r": [
+"places"
+],
+"w.nodes.*.parcels.*.state.quarry.run_seasons": [
+"places"
+],
+"w.nodes.*.parcels.*.state.seam": [
+"places"
+],
+"w.nodes.*.parcels.*.state.seam.K": [
+"places"
+],
+"w.nodes.*.parcels.*.state.seam.S": [
+"places"
+],
+"w.nodes.*.parcels.*.state.seam.left": [
+"places"
+],
+"w.nodes.*.parcels.*.state.wood": [
+"places"
+],
+"w.nodes.*.parcels.*.state.wood.dead": [
+"places"
+],
+"w.nodes.*.parcels.*.state.wood.kind": [
+"places"
+],
+"w.nodes.*.parcels.*.state.wood.trees": [
+"places"
+],
+"w.nodes.*.parcels.*.state.wood.young": [
+"places"
+],
+"w.nodes.*.parcels.*.state.works": [
+"places"
+],
+"w.nodes.*.parcels.*.text": [
+"places"
+],
+"w.nodes.*.text": [
+"places"
+],
+"w.nodes.*.unexplored": [
+"places"
+],
+"w.nodes.*.xy": [
+"places",
+"wild"
+],
+"w.packs": [
+"(init)",
+"buildings",
+"knowledge",
+"places",
+"shallows and willow",
+"wild"
+],
+"w.packs_off": [
+"(init)",
+"knowledge",
+"places",
+"shallows and willow",
+"wild"
+],
+"w.physics": [
+"(init)"
+],
+"w.roads": [
+"roads"
+],
+"w.roads[][].bare": [
+"roads"
+],
+"w.roads[][].ends": [
+"roads"
+],
+"w.roads[][].ends.s1": [
+"roads"
+],
+"w.roads[][].ends.s1.hidden": [
+"roads"
+],
+"w.roads[][].ends.s1.parcels": [
+"roads"
+],
+"w.roads[][].ends.s1.side": [
+"roads"
+],
+"w.roads[][].ends.s2": [
+"roads"
+],
+"w.roads[][].ends.s2.hidden": [
+"roads"
+],
+"w.roads[][].ends.s2.parcels": [
+"roads"
+],
+"w.roads[][].ends.s2.side": [
+"roads"
+],
+"w.roads[][].ends.s3": [
+"roads"
+],
+"w.roads[][].ends.s3.hidden": [
+"roads"
+],
+"w.roads[][].ends.s3.parcels": [
+"roads"
+],
+"w.roads[][].ends.s3.side": [
+"roads"
+],
+"w.roads[][].ends.s4": [
+"roads"
+],
+"w.roads[][].ends.s4.hidden": [
+"roads"
+],
+"w.roads[][].ends.s4.parcels": [
+"roads"
+],
+"w.roads[][].ends.s4.side": [
+"roads"
+],
+"w.roads[][].ends.t1": [
+"roads"
+],
+"w.roads[][].ends.t1.hidden": [
+"roads"
+],
+"w.roads[][].ends.t1.parcels": [
+"roads"
+],
+"w.roads[][].ends.t1.side": [
+"roads"
+],
+"w.roads[][].ends.w1": [
+"roads"
+],
+"w.roads[][].ends.w1.hidden": [
+"roads"
+],
+"w.roads[][].ends.w1.parcels": [
+"roads"
+],
+"w.roads[][].ends.w1.side": [
+"roads"
+],
+"w.roads[][].ends.w2": [
+"roads"
+],
+"w.roads[][].ends.w2.hidden": [
+"roads"
+],
+"w.roads[][].ends.w2.parcels": [
+"roads"
+],
+"w.roads[][].ends.w2.side": [
+"roads"
+],
+"w.roads[][].ends.w3": [
+"roads"
+],
+"w.roads[][].ends.w3.hidden": [
+"roads"
+],
+"w.roads[][].ends.w3.parcels": [
+"roads"
+],
+"w.roads[][].ends.w3.side": [
+"roads"
+],
+"w.roads[][].ends.w4": [
+"roads"
+],
+"w.roads[][].ends.w4.hidden": [
+"roads"
+],
+"w.roads[][].ends.w4.parcels": [
+"roads"
+],
+"w.roads[][].ends.w4.side": [
+"roads"
+],
+"w.roads[][].stretches": [
+"roads"
+],
+"w.roads[][].stretches.1": [
+"roads"
+],
+"w.roads[][].stretches.1.landmarks": [
+"roads"
+],
+"w.roads[][].stretches.1.terrain": [
+"roads"
+],
+"w.roads[][].terrain": [
+"roads"
+],
+"w.roads[][].way": [
+"roads"
+],
+"w.runs_set_nights": [
+"wild"
+],
+"w.seed": [
+"(init)"
+],
+"w.shelter_levels": [
+"buildings"
+],
+"w.things": [
+"things"
+],
+"w.wild": [
+"places",
+"shallows and willow",
+"waters",
+"wild"
+],
+"w.wild.history_years": [
+"wild"
+],
+"w.wild.kinds_off": [
+"places",
+"wild"
+],
+"w.wild.knobs": [
+"wild"
+],
+"w.wild.land": [
+"shallows and willow",
+"waters",
+"wild"
+],
+"w.wild.land.areas": [
+"wild"
+],
+"w.wild.land.areas.*": [
+"wild"
+],
+"w.wild.land.areas.*.big_river_km": [
+"wild"
+],
+"w.wild.land.areas.*.cover": [
+"wild"
+],
+"w.wild.land.areas.*.cover.built": [
+"wild"
+],
+"w.wild.land.areas.*.cover.fen": [
+"wild"
+],
+"w.wild.land.areas.*.cover.field": [
+"wild"
+],
+"w.wild.land.areas.*.cover.forest": [
+"wild"
+],
+"w.wild.land.areas.*.cover.heath": [
+"wild"
+],
+"w.wild.land.areas.*.cover.meadow": [
+"wild"
+],
+"w.wild.land.areas.*.cover.moor": [
+"wild"
+],
+"w.wild.land.areas.*.cover.pasture": [
+"wild"
+],
+"w.wild.land.areas.*.cover.saltmarsh": [
+"wild"
+],
+"w.wild.land.areas.*.cover.scrub": [
+"wild"
+],
+"w.wild.land.areas.*.cover.water": [
+"wild"
+],
+"w.wild.land.areas.*.eco": [
+"wild"
+],
+"w.wild.land.areas.*.eco.alder carr": [
+"wild"
+],
+"w.wild.land.areas.*.eco.beech wood": [
+"wild"
+],
+"w.wild.land.areas.*.eco.birch and pine wood": [
+"wild"
+],
+"w.wild.land.areas.*.eco.oak-ash wood": [
+"wild"
+],
+"w.wild.land.areas.*.eco.reedbed": [
+"wild"
+],
+"w.wild.land.areas.*.eco.upland oak wood": [
+"wild"
+],
+"w.wild.land.areas.*.eco.wet grassland": [
+"wild"
+],
+"w.wild.land.areas.*.elevation": [
+"wild"
+],
+"w.wild.land.areas.*.kind": [
+"wild"
+],
+"w.wild.land.areas.*.km2": [
+"wild"
+],
+"w.wild.land.areas.*.lake_km2": [
+"wild"
+],
+"w.wild.land.areas.*.node": [
+"wild"
+],
+"w.wild.land.areas.*.old_wood_km2": [
+"wild"
+],
+"w.wild.land.areas.*.river_km": [
+"wild"
+],
+"w.wild.land.areas.*.rock": [
+"wild"
+],
+"w.wild.land.areas.*.settled": [
+"wild"
+],
+"w.wild.land.areas.*.temp": [
+"wild"
+],
+"w.wild.land.areas.*.texture": [
+"wild"
+],
+"w.wild.land.areas.*.texture.chalk": [
+"wild"
+],
+"w.wild.land.areas.*.texture.clay": [
+"wild"
+],
+"w.wild.land.areas.*.texture.loam": [
+"wild"
+],
+"w.wild.land.areas.*.texture.peat": [
+"wild"
+],
+"w.wild.land.areas.*.texture.sand": [
+"wild"
+],
+"w.wild.land.areas.*.xy_km": [
+"wild"
+],
+"w.wild.land.down": [
+"wild"
+],
+"w.wild.land.down.a0": [
+"wild"
+],
+"w.wild.land.down.a1": [
+"wild"
+],
+"w.wild.land.down.a10": [
+"wild"
+],
+"w.wild.land.down.a11": [
+"wild"
+],
+"w.wild.land.down.a12": [
+"wild"
+],
+"w.wild.land.down.a13": [
+"wild"
+],
+"w.wild.land.down.a14": [
+"wild"
+],
+"w.wild.land.down.a15": [
+"wild"
+],
+"w.wild.land.down.a16": [
+"wild"
+],
+"w.wild.land.down.a17": [
+"wild"
+],
+"w.wild.land.down.a18": [
+"wild"
+],
+"w.wild.land.down.a19": [
+"wild"
+],
+"w.wild.land.down.a2": [
+"wild"
+],
+"w.wild.land.down.a20": [
+"wild"
+],
+"w.wild.land.down.a21": [
+"wild"
+],
+"w.wild.land.down.a22": [
+"wild"
+],
+"w.wild.land.down.a23": [
+"wild"
+],
+"w.wild.land.down.a24": [
+"wild"
+],
+"w.wild.land.down.a25": [
+"wild"
+],
+"w.wild.land.down.a26": [
+"wild"
+],
+"w.wild.land.down.a27": [
+"wild"
+],
+"w.wild.land.down.a28": [
+"wild"
+],
+"w.wild.land.down.a29": [
+"wild"
+],
+"w.wild.land.down.a3": [
+"wild"
+],
+"w.wild.land.down.a30": [
+"wild"
+],
+"w.wild.land.down.a32": [
+"wild"
+],
+"w.wild.land.down.a33": [
+"wild"
+],
+"w.wild.land.down.a34": [
+"wild"
+],
+"w.wild.land.down.a35": [
+"wild"
+],
+"w.wild.land.down.a36": [
+"wild"
+],
+"w.wild.land.down.a37": [
+"wild"
+],
+"w.wild.land.down.a38": [
+"wild"
+],
+"w.wild.land.down.a39": [
+"wild"
+],
+"w.wild.land.down.a4": [
+"wild"
+],
+"w.wild.land.down.a40": [
+"wild"
+],
+"w.wild.land.down.a41": [
+"wild"
+],
+"w.wild.land.down.a42": [
+"wild"
+],
+"w.wild.land.down.a43": [
+"wild"
+],
+"w.wild.land.down.a44": [
+"wild"
+],
+"w.wild.land.down.a45": [
+"wild"
+],
+"w.wild.land.down.a46": [
+"wild"
+],
+"w.wild.land.down.a48": [
+"wild"
+],
+"w.wild.land.down.a49": [
+"wild"
+],
+"w.wild.land.down.a50": [
+"wild"
+],
+"w.wild.land.down.a51": [
+"wild"
+],
+"w.wild.land.down.a52": [
+"wild"
+],
+"w.wild.land.down.a53": [
+"wild"
+],
+"w.wild.land.down.a54": [
+"wild"
+],
+"w.wild.land.down.a55": [
+"wild"
+],
+"w.wild.land.down.a56": [
+"wild"
+],
+"w.wild.land.down.a57": [
+"wild"
+],
+"w.wild.land.down.a58": [
+"wild"
+],
+"w.wild.land.down.a59": [
+"wild"
+],
+"w.wild.land.down.a6": [
+"wild"
+],
+"w.wild.land.down.a61": [
+"wild"
+],
+"w.wild.land.down.a63": [
+"wild"
+],
+"w.wild.land.down.a64": [
+"wild"
+],
+"w.wild.land.down.a65": [
+"wild"
+],
+"w.wild.land.down.a7": [
+"wild"
+],
+"w.wild.land.down.a8": [
+"wild"
+],
+"w.wild.land.down.a9": [
+"wild"
+],
+"w.wild.land.home": [
+"wild"
+],
+"w.wild.land.home.s1": [
+"wild"
+],
+"w.wild.land.home.s2": [
+"wild"
+],
+"w.wild.land.home.s3": [
+"wild"
+],
+"w.wild.land.home.s4": [
+"wild"
+],
+"w.wild.land.home.t1": [
+"wild"
+],
+"w.wild.land.home.w1": [
+"wild"
+],
+"w.wild.land.home.w2": [
+"wild"
+],
+"w.wild.land.home.w3": [
+"wild"
+],
+"w.wild.land.home.w4": [
+"wild"
+],
+"w.wild.land.km": [
+"wild"
+],
+"w.wild.land.links": [
+"wild"
+],
+"w.wild.land.waters": [
+"shallows and willow",
+"waters"
+],
+"w.wild.land.waters.*": [
+"shallows and willow",
+"waters"
+],
+"w.wild.land.waters.*.areas": [
+"waters"
+],
+"w.wild.land.waters.*.big_river_km": [
+"shallows and willow"
+],
+"w.wild.land.waters.*.kind": [
+"shallows and willow",
+"waters"
+],
+"w.wild.land.waters.*.parcels": [
+"waters"
+],
+"w.wild.legend_scale": [
+"wild"
+],
+"w.wild.methods_known": [
+"wild"
+],
+"w.wild.runs_off": [
+"wild"
+]
+}
