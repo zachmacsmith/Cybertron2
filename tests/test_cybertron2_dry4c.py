@@ -13,6 +13,7 @@ from cybertron2.engine.world import World, load_spec
 
 from tests.test_cybertron2_wild import build, generated  # noqa: F401
 from tests.test_cybertron2_wild_calibrate import _with_people
+from cybertron2.engine.features.wild import vermin as WVE
 
 SPEC = load_spec("cybertron2/specs/valley_s5.yaml")
 
@@ -144,7 +145,7 @@ def test_at_a_hearth_a_fox_at_the_door_does_not_reach_the_rack_unless_it_gets_in
     do(w, "P0", do="make", what="dry meat", at=w.s["buildings"][bid]["name"])
     (cid, c), = racks(w).items()
     assert c.get("in") == bid
-    assert cid not in dict(WL._left_out(w, "s1"))                              # not food left out at the door
+    assert cid not in dict(WVE._left_out(w, "s1"))                              # not food left out at the door
     door = w.apply("new_thing", "s1", node="s1", parcel=w.s["buildings"][bid]["parcel"], kind="pile", by="P0", door=bid)
     w.apply("create", "s1", dst=door, item="meat", qty=2.0)
     g = {"kind": "fox", "node": "s1", "n": 1, "found": -99, "habit": {}}

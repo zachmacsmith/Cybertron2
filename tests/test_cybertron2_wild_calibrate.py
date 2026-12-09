@@ -15,6 +15,7 @@ from cybertron2.engine.features.wild import kinds as WK
 
 from tests.test_cybertron2_wild import _do, _hunters, _summer_world, build, generated  # noqa: F401
 from tests.test_cybertron2_wild_raiders import _ready
+from cybertron2.engine.features.wild import vermin as WVE
 
 
 _CACHE = {}
@@ -186,10 +187,10 @@ def test_food_left_out_draws_the_fox_and_rats(generated):  # noqa: F811
     w.apply("create", "s1", dst=cid, item="meat", qty=4.0, why="test")
     row = next(t for t in WK.NEAR_PEOPLE["fox"]["targets"] if t.get("what") == "left out")
     assert [c for c, _ in WGR._targets(w, "s1", row)] == [cid]
-    WL._food_out_night(w)
+    WVE._food_out_night(w)
     assert (w.s["wild"].get(WK.LEFT_OUT["record"]) or {}).get(bid) == w.d
     before = w.s["containers"][cid]["goods"]["meat"]
-    WL._stores(w, "s1", {"rats": 0.05})
+    WVE._stores(w, "s1", {"rats": 0.05})
     assert w.s["containers"][cid]["goods"]["meat"] < before                   # rats at the door, nothing stopping them
 
 

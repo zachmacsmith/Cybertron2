@@ -131,7 +131,10 @@ READS = {  # per record kind: places that reach it from outside its owner
 # (layer.py already imported them), and inner imports of layer left unused by the move are gone. No new dependency.
 # imports inside functions 384 -> 383 (9 Dec, DA-24): the weirs and mills moved to wild/mills.py, and water.py's inner import of
 # layer, unused after it, is gone.
-OTHER = {"largest import cycle": 39, "imports inside functions": 383, "wild imports out of its folder": 148, "modules wild imports": 35, "wild slot kinds": 19,
+# wild imports out of its folder 148 -> 149, farming reached from features 3 -> 4 and past its interface 23 -> 24 (9 Dec, DA-24):
+# the vermin at the crops and stores moved to wild/vermin.py, move only; it reads the crops standing through farming's farm (farming
+# has no interface yet) and the core's stores, as layer.py already did, counted per module. No new dependency.
+OTHER = {"largest import cycle": 39, "imports inside functions": 383, "wild imports out of its folder": 149, "modules wild imports": 35, "wild slot kinds": 19,
          "core reads of the packages": 48,
          "woods imports out of its folder": 6, "modules woods imports": 6, "woods slot kinds": 5}
 
@@ -141,7 +144,7 @@ OTHER = {"largest import cycle": 39, "imports inside functions": 383, "wild impo
 # interface (every importer, until it has one); reads of its records from outside the folder. Each only falls.
 FEATURES = {
     "herding": {"core": 9, "features": 3, "outside": 0, "names": 38, "past interface": 0, "reads": 80},
-    "farming": {"core": 14, "features": 3, "outside": 6, "names": 51, "past interface": 23, "reads": 0},
+    "farming": {"core": 14, "features": 4, "outside": 6, "names": 51, "past interface": 24, "reads": 0},
     "building": {"core": 10, "features": 3, "outside": 3, "names": 68, "past interface": 16, "reads": 347},
     "wild": {"core": 1, "features": 0, "outside": 3, "names": 21, "past interface": 0, "reads": 0},
     "woods": {"core": 0, "features": 0, "outside": 2, "names": 4, "past interface": 2, "reads": 0},

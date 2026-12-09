@@ -55,7 +55,7 @@ FACETS = {("containers", f): "engine/owners/dead.py" for f in ("cairn", "cairn_d
                                                            "cared")} | \
          {("buildings", f): "engine/process.py" for f in ("smoke", "fire_hit")} | {("buildings", "worn"): "engine/wear.py"} | \
          {("buildings", f): "engine/settle.py" for f in ("raided", "theft")} | \
-         {("buildings", f): "engine/features/wild/layer.py" for f in ("vermin", "sections")} | \
+         {("buildings", "vermin"): "engine/features/wild/vermin.py", ("buildings", "sections"): "engine/features/wild/mills.py"} | \
          {("buildings", f): "engine/features/wild/weir.py" for f in ("weir_work", "gap", "gap_set")} | \
          {("parcels", "works"): "engine/features/farming/farm.py"}
 

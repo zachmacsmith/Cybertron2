@@ -12,6 +12,7 @@ from cybertron2.engine.data import RESOURCES
 from cybertron2.engine.features.wild import kinds as WK
 
 from tests.test_cybertron2_wild import _do, _ring, _summer_world, _two, build, generated  # noqa: F401
+from cybertron2.engine.features.wild import vermin as WVE
 
 
 def _fields(w, node="s1"):
@@ -126,8 +127,8 @@ def test_stores_keep_out_what_their_fittings_stop():
     from cybertron2.engine import stores as SR
     gran = {"fittings": {"granary": 1}}
     dog = {"fittings": {"dog": 1}}
-    assert WL._stops(gran, "rats") == 1.0 and SR.exposure("granary", "rats") < SR.exposure("floor", "rats")
-    assert WL._stops(dog, "rats") < 1.0 and WL._stops(dog, "wild boar") < 1.0
+    assert WVE._stops(gran, "rats") == 1.0 and SR.exposure("granary", "rats") < SR.exposure("floor", "rats")
+    assert WVE._stops(dog, "rats") < 1.0 and WVE._stops(dog, "wild boar") < 1.0
 
 
 def test_the_stoat_takes_hens_through_a_shut_wattle_door_and_not_a_mended_stone_one(generated):  # noqa: F811
@@ -157,7 +158,7 @@ def test_a_cat_or_an_owl_keeps_the_mice_off_a_store_and_a_dog_keeps_cats_away():
     b = {"stock": "s:1", "_id": "b1", "fittings": {}}
     class W:
         s = {"containers": {"s:1": {"goods": {"cat": 1}}}, "wild": {"nests": {"b1": 3}}}
-    assert WL._stops(b, "voles and mice", W()) < 0.5 and WL._stops(b, "wild boar", W()) == 1.0
+    assert WVE._stops(b, "voles and mice", W()) < 0.5 and WVE._stops(b, "wild boar", W()) == 1.0
     assert WK.STORE_STOPS["cat"]["in_store"] and WK.CAT["settle_p"] > 0
 
 

@@ -11,6 +11,7 @@ from cybertron2.engine.features.building import buildings as BL
 from cybertron2.engine.data import ITEMS, PHYSICS
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
+from cybertron2.engine.features.wild import vermin as WVE
 
 VALLEY = load_spec("cybertron2/specs/valley_s5.yaml")
 RIVER = load_spec("cybertron2/specs/water/river.yaml")
@@ -302,12 +303,11 @@ def test_salt_fish_keeps_at_its_base_in_a_tub_and_worse_out_of_brine():
 
 def test_vermin_take_by_where_the_grain_lies_and_a_cat_cuts_mice_more_than_rats():
     assert SR.exposure("floor", "rats") / SR.exposure("chest", "rats") == pytest.approx(5.0)
-    from cybertron2.engine.features.wild import layer as WL
     b = {"stock": "x", "fittings": {}}
 
     class _W:
         s = {"containers": {"x": {"goods": {"cat": 1}}}, "wild": {}}
-    assert WL._stops(b, "voles and mice", _W) < WL._stops(b, "rats", _W)
+    assert WVE._stops(b, "voles and mice", _W) < WVE._stops(b, "rats", _W)
 
 
 def test_a_village_of_chests_shows_less_exposed_store_than_one_of_floors():
