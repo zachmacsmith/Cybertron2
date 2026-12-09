@@ -157,8 +157,3 @@ def night(w) -> list:
                 changed.append(pid)
     return changed
 
-
-def brash(w, parcel, timber) -> None:
-    """Felling leaves its branches as dead wood: 1 firewood a timber (D2-156)."""
-    if w.s["parcels"][parcel]["res"].get("dead") is not None and timber > 0:
-        w.apply("add_res", w.s["parcels"][parcel]["node"], parcel=parcel, key="dead", qty=float(FORESTS["brash"]) * timber)
