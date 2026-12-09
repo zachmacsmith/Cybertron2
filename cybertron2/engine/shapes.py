@@ -3,8 +3,7 @@ unit of the act shapes (D2-244): its data (`SHAPES`: each shape's arguments, its
 its one act (`normalize`: a free `do` to one of the 40 registry handlers of verbs.py, which stay as code) and its lines (`lines`,
 the "What you can do" section of the core prompt, prompt.CORE).
 
-A world turns the shapes on with `prompt: core` (u9 §1; the old system prompt and its verb list stay as `prompt: old`, D2-331;
-a world without the setting keeps the old one, so old worlds replay: D2-314 "old worlds keep the 38"). With the shapes on:
+Every world reads its acts through the shapes (u9 §1; the old system prompt and its verb list are gone, DA-10):
 
 - **the agent names the craft or the act in "do", and what it acts on** (`{"do": "wicker traps", "at": "the Isel"}`); the engine
   knows its shape. A shape word is read with its face or craft in "what" (`{"do": "make", "what": "smoke fish"}`), and the old

@@ -24,9 +24,9 @@ def label(tech) -> str:
 
 
 def titled(tech, world=True) -> str:
-    """A craft's name with what it needs (`requires`) and its working hints (`hint`), rendered together (D2-356), as the cards and the
-    old prompt show it: 'milking (a cow in milk)'. `world` adds the row's world words (`world`: what grows, what it gives), which
-    the old prompt carried in its labels and the interface leaves to memory (D5-2)."""
+    """A craft's name with what it needs (`requires`) and its working hints (`hint`), rendered together (D2-356), as a reply may
+    name it: 'milking (a cow in milk)'. `world` adds the row's world words (`world`: what grows, what it gives), which the interface
+    leaves to memory (D5-2)."""
     t = TECHNIQUES[tech]
     bits = [t[k] for k in ("requires", "hint", "world") if t.get(k) and (world or k != "world")]
     return t["label"] + (f" ({'; '.join(bits)})" if bits else "")
@@ -41,17 +41,11 @@ def named(tech, lvl) -> str:
     return t["label"] + (f" ({'; '.join(bits)})" if bits else "")
 
 
-def thing_titled(row) -> str:
-    """A fitting's, room's or monument's name with what it is (`about`, D2-356): 'smoke racks (hurdles over a smouldering fire)'."""
-    return row["label"] + (f" ({row['about']})" if row.get("about") else "")
-
-
-def doing(tech, iface=False) -> str:
-    """What doing a craft does (W-109; wave_regressions finding 3): the registry's `does`; else, in the interface, its name (what it
-    needs and its hints are said beside it, by level: D2-352, D2-356), and in the old prompt its name with them ('milking (a cow in
-    milk)')."""
+def doing(tech) -> str:
+    """What doing a craft does (W-109; wave_regressions finding 3): the registry's `does`; else its name (what it needs and its hints
+    are said beside it, by level: D2-352, D2-356)."""
     d = TECHNIQUES[tech]
-    return str(d.get("does") or (d["label"] if iface else titled(tech)))
+    return str(d.get("does") or d["label"])
 
 
 def resolve(x, verb=None, *, packs):
@@ -451,25 +445,24 @@ def card(here, mind, tech) -> str:
     return line
 
 
-def _or(xs, commas=False) -> str:
+def _or(xs) -> str:
     xs = list(xs)
-    return ", ".join(xs[:-1]) + " or " + xs[-1] if commas and len(xs) > 2 else " or ".join(xs)
+    return ", ".join(xs[:-1]) + " or " + xs[-1] if len(xs) > 2 else " or ".join(xs)
 
 
-def _place_words(t, commas=False) -> str:
-    """Where a craft is done, from the data (u3 §4.1): 'at a smoke racks', 'at a house', 'on water or fen', 'anywhere'; `commas`:
-    'on water, fen or meadow' (the interface's, W-109)."""
+def _place_words(t) -> str:
+    """Where a craft is done, from the data (u3 §4.1): 'at a smoke racks', 'at a house', 'on water, fen or meadow', 'anywhere'."""
     at = t.get("at") or {}
     if at.get("fittings"):
         labs = [FITTINGS.get(f, {}).get("label", f).removeprefix("a ").removeprefix("an ").removeprefix("the ")
                 for f in at["fittings"]]
-        return "at " + _or((("an " if x[:1] in "aeiou" else "a ") + x for x in labs), commas)
+        return "at " + _or(("an " if x[:1] in "aeiou" else "a ") + x for x in labs)
     if at.get("building"):
         return "at a house"
     if at.get("covers"):
-        return "on " + _or(at["covers"], commas)
+        return "on " + _or(at["covers"])
     if at.get("things"):
-        return "at " + _or(at["things"], commas)
+        return "at " + _or(at["things"])
     return "anywhere"
 
 
@@ -485,36 +478,26 @@ def _gives_words(t) -> str:
     return g if isinstance(g, str) else " and ".join(f"{q:g} {i}" for i, q in g.items())
 
 
-def craft_line(tech, lvl, rec=None, w=None, iface=False) -> str:
-    """A craft as one at `lvl` is shown it: what doing it does, and its level's words in brackets (`craft_parts`)."""
-    lab, inner = craft_parts(tech, lvl, rec, w, iface)
-    return f"{lab} ({inner})"
-
-
-def craft_parts(tech, lvl, rec=None, w=None, iface=False) -> tuple:
+def craft_parts(tech, lvl, rec=None, w=None) -> tuple:
     """A craft as one at `lvl` is shown it (D2-263; u3 §4): at known and capable its inputs with their batch, what it gives, its units
     and where; at known also its life and its season (D2-251); at capable the odds and the extra materials; at rough its inputs as
     the card has them; aware, its name and where one heard of it. Returned as (what doing it does, the words in its brackets). Numbers come from the data at the world's factor (`w`). The
-    interface (`iface`, W-109) leaves the season out (D5-2: seasons are the world's) and "anywhere", and lists places with commas."""
+    season is left out (D5-2: seasons are the world's), and "anywhere" (W-109)."""
     from cybertron2.engine import clocks as CK, gear as GE
     t = TECHNIQUES[tech]
-    lab = doing(tech, iface)
+    lab = doing(tech)
     rec = rec or {}
     src = f"{rec['source']}; " if rec.get("source") and lvl in ("rough", "capable") else ""   # whom to ask (finding 3)
     if lvl == "aware":
         return lab, rec.get('source') or 'you know of it'
     ins = t.get("inputs") or {}
-    place = _place_words(t, commas=iface)
+    place = _place_words(t)
     gives = _gives_words(t)
     hours = bool(t.get("hours"))
     units = CK.act_units(t, w) if hours else int(t.get("units", 1) or 0)
-    season = ""
-    if t.get("by_season"):
-        best = max(t["by_season"].items(), key=lambda kv: (kv[1], kv[0]))[0]
-        season = f"best in {best}"
     if lvl == "rough":
         body = _ins_words(ins) or "no materials"
-        return lab, f"{src}a rough idea: {body}" + (f", {place}" if place != "anywhere" or (ins and not iface) else "")
+        return lab, f"{src}a rough idea: {body}" + (f", {place}" if place != "anywhere" else "")
     if hours and isinstance(t.get("gives"), dict) and len(t["gives"]) == 1:
         item = next(iter(t["gives"]))
         b = CK.batch_of(t, w)
@@ -532,8 +515,7 @@ def craft_parts(tech, lvl, rec=None, w=None, iface=False) -> tuple:
     else:
         body = f"{units} unit{'s' if units != 1 else ''}" if units else ""
         life = ""
-    bits = [x for x in (body, place if place != "anywhere" or (ins and not iface) else "", life,
-                        season if lvl == "known" and not iface else "") if x]
+    bits = [x for x in (body, place if place != "anywhere" else "", life) if x]
     head = "known" if lvl == "known" else "capable"
     if lvl == "known" and rec.get("skill") is not None:
         head += f", {skill_word(float(rec['skill']), tech, w)}"

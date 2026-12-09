@@ -3,8 +3,7 @@
 (`tried`: a try or practice; `taught`: a lesson session; `fade_params`: fading on the life clock) and the try's odds and materials by
 class (`try_row`).
 
-On in a world with `learning: record`; a world without it keeps knowledge.py's rules (two successes a level, one day's teaching to
-capable, fading on the year clock), so old worlds replay.
+Every world learns by the record (DA-10: the old rules, two successes a level and fading on the year clock, are gone).
 
 The record (knowledge.py's `Mind.know[tech]`, widened): level, score (toward the next level), practice (the curve's x, stored),
 skill, peak, tries {ok, failed}, taught (lesson sessions had), with seen, source, since and practised as before.

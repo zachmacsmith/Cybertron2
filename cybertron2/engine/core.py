@@ -3,8 +3,7 @@ needs to measure society rather than confusion, the facts of the body), the repl
 and the system prompt in u9 §2.1's order. The feature unit of the prompt core (D2-244): its data (`CORE`, `REPLY`, `GRAMMAR`, the
 fixed lines), its builder (`system_prompt`) and the words the turn, the evening and memory take from it when it is on.
 
-On in a world with `prompt: core`; `prompt: old` (and a world without the setting) keeps today's system prompt and its verb list
-(D2-331: live run 1's comparison arm; D2-314: old worlds keep the 38). The options list is gone in both (D2-286).
+Every world's system prompt is the core (DA-10: the old prompt and its verb list are gone); the options list is gone too (D2-286).
 
 No line of the core names a season, a food's worth, a fuel figure, that a store keeps food, that the land renews, that knowledge
 dies unless taught, or an example act or good (u9 §1.2: those are lore, seeded or learnt). No intent line names a horizon

@@ -254,17 +254,13 @@ def test_a_make_of_n_pieces_costs_units_by_its_batch(river):
 
 # ---------------------------------------------------------------------- what each level is shown (D2-263; u3 §4)
 def test_a_craft_line_renders_at_each_level():
-    known = KN.craft_line("wicker trap", "known", {"skill": 1.0})
+    known = KN.craft_parts("wicker trap", "known", {"skill": 1.0})[1]
     assert "up to 5 wicker traps a unit, each from 0.45 withies" in known and "20 nights set" in known
-    capable = KN.craft_line("wicker trap", "capable", {"skill": 1.0})
+    capable = KN.craft_parts("wicker trap", "capable", {"skill": 1.0})[1]
     assert "up to 5 wicker traps a unit" in capable and "times in 4" in capable and "20 nights" not in capable
-    rough = KN.craft_line("gill nets", "rough", {})
-    assert rough == "making a gill net (netting twine, with sinkers) (a rough idea: 1 cord and 0.1 stone, at a house)"   # its hint
-    # back (wave_regressions finding 3), from its own field (D2-356)
-    assert KN.craft_line("gill nets", "aware", {"source": "you have seen one at the Marshs'"}) == \
-        "making a gill net (netting twine, with sinkers) (you have seen one at the Marshs')"
-    assert "up to 40 fish and 10 salt" in KN.craft_line("salt fish", "known", {"skill": 1.0})
-    assert "best in winter" in KN.craft_line("cut withies", "known", {"skill": 1.0})
+    assert KN.craft_parts("gill nets", "rough", {}) == ("making a gill net", "a rough idea: 1 cord and 0.1 stone, at a house")
+    assert KN.craft_parts("gill nets", "aware", {"source": "you have seen one at the Marshs'"})[1] == "you have seen one at the Marshs'"
+    assert "up to 40 fish and 10 salt" in KN.craft_parts("salt fish", "known", {"skill": 1.0})[1]
 
 
 # ---------------------------------------------------------------------- the shallows (u1 §2; D2-316, D2-317)

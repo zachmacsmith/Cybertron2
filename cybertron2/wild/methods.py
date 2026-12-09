@@ -25,14 +25,14 @@ SCARES = [
 ]
 
 
-def _take_row(label, aliases, covers, needs, favours, base, gear, units, note, basic=False, untaught=True, crew=False, when=None,
+def _take_row(label, aliases, covers, needs, favours, base, gear, units, basic=False, untaught=True, crew=False, when=None,
               hint=None, requires=None):
     """`label` is the method's name only; `hint` its working hints and `requires` what it needs, in words (D2-356)."""
     row = {"verb": "gather", "label": label, **({"hint": hint} if hint else {}), **({"requires": requires} if requires else {}),
            "aliases": aliases, "basic": basic, "pack": "wild", "at": {"covers": covers},
            "draws": "wild", "reads_as": ["hunt"], "needs": needs, "favours": favours, "base": base,
            "yield": {"kind": "wild_take", **({"when": when} if when else {})}, "gear": gear, "wear": 0.3, "units": units,
-           "gives": "meat", "tags": ["food", "hunting", "animals"], "note": note}
+           "gives": "meat", "tags": ["food", "hunting", "animals"]}
     if not basic and untaught:
         row["untaught"] = "tryable"
     if crew:
@@ -49,57 +49,52 @@ METHODS = {
     "hunt the wild": _take_row(
         "hunting in the wild, taking what comes",
         ["hunt", "hunting", "go hunting", "hunt the wood", "hunting the wild", "hunt in the wild"],
-        HUNT_COVERS, {"size": ("small", "large"), "water": False}, [({"runs": True}, 3.0)], 0.33, {"crude weapon": 2.0}, 2,
-        "go out after whatever game the place holds; a weapon helps", basic=True),
+        HUNT_COVERS, {"size": ("small", "large"), "water": False}, [({"runs": True}, 3.0)], 0.33, {"crude weapon": 2.0}, 2, basic=True),
     "stalk": _take_row(
         "stalking a beast that keeps to its paths",
         ["stalking", "stalk deer", "stalk the deer", "still-hunting"],
         ["forest", "scrub", "heath", "moor"], {"size": ("medium", "large"), "runs": True, "home": "none"}, [],
-        2.5, {"crude weapon": 5.0}, 3, "go quietly after a beast that keeps to its paths, and take it with a weapon",
+        2.5, {"crude weapon": 5.0}, 3,
         hint="slow, downwind, close in for the shot"),
     "hunting drive": _take_row(                                               # not "drive", the herd act (W-111, Q-109)
         "a hunting drive",
         ["boar hunt", "hunt the boar", "hunting boar", "spear the boar", "boar hunting", "drive the wood", "a drive"],
-        ["forest", "scrub", "fen"], {"size": ("medium", "large"), "social": "group"}, [], 3.0, {"crude weapon": 6.0}, 4,
-        "beat a wood with others to drive a herd or sounder onto waiting spears; dangerous alone", untaught=False, crew=True,
+        ["forest", "scrub", "fen"], {"size": ("medium", "large"), "social": "group"}, [], 3.0, {"crude weapon": 6.0}, 4, untaught=False, crew=True,
         hint="beaters and spears; dangerous", requires="others with you"),
     "snare": _take_row(
         "setting snares on the runs",
         ["snaring", "set snares", "snare hares", "snare the runs", "snares", "my snares", "the snares"],
         ["pasture", "meadow", "heath", "field", "scrub"], {"runs": True, "size": ("small", "medium"), "water": False},   # land only:
         [({"home": "form"}, 1.5)],                                                         # no otters in snares (u2 §6 fault 14)
-        2.0, {}, 1, "set nooses where small beasts run, and come back for what is caught", basic=True),
+        2.0, {}, 1, basic=True),
     # set and left (brief 2 §4): a snare line catches by night for some nights; whoever finds it takes the catch
     "net": _take_row(
         "netting birds with nets and decoys",
         ["fowling", "fowl", "net fowl", "catch fowl", "wildfowling", "netting", "net birds"],
         ["fen", "water", "meadow", "saltmarsh"], {"size": ("small", "medium"), "flies": True}, [({"water": True}, 1.5)],   # what flies,
-        2.0, {}, 2, "spread nets and decoys where flocks come down, best at the water"),   # never fish (u2 §6 fault 3)
+        2.0, {}, 2),   # never fish (u2 §6 fault 3)
     "trap in water": _take_row(
         "setting wicker traps in the water overnight",
         ["set eel traps", "eel traps", "trap eels", "set traps for eels", "eeling", "set traps in the water", "wicker traps", "traps",
          "my traps", "the traps"],
-        ["water", "fen"], {"water": True, "size": ("small", "small")}, [], 3.0, {}, 1,
-        "set wicker traps in the water overnight and lift them in the morning; best on the nights things run", when=EEL_NIGHTS),
+        ["water", "fen"], {"water": True, "size": ("small", "small")}, [], 3.0, {}, 1, when=EEL_NIGHTS),
     # set gear in the water (u2 §4.4, §4.5): a gill net meets what swims at a salmon's size in a run, and draws the water's own fish
     # (wild._set_night); a set line the eels at the edge, as a trap does, and the open water too
     "gill net": _take_row(
         "setting a gill net in open water overnight",
         ["gill net", "gill nets", "set a gill net", "set the net", "set nets", "a gill net"],
-        ["water"], {"swims": True, "size": ("medium", "medium")}, [], 3.0, {}, 1,
-        "set a gill net across open water at dusk; it takes the water's own fish and the bigger fish running, and stays until you take it up"),
+        ["water"], {"swims": True, "size": ("medium", "medium")}, [], 3.0, {}, 1),
     "set line": _take_row(
         "setting a line of baited hooks in the water overnight",
         ["set line", "set lines", "a set line", "long line", "set a line", "night lines"],
-        ["water", "fen"], {"water": True, "swims": True, "size": ("small", "small")}, [], 3.0, {}, 1,
-        "set a line of hooks in the water at dusk; it takes what feeds at the edge and the water's own fish by night, until you take it up"),
+        ["water", "fen"], {"water": True, "swims": True, "size": ("small", "small")}, [], 3.0, {}, 1),
     "den work": _take_row(
         "digging out a den or trapping at a lodge",
         ["dig out the fox earth", "dig out the earth", "dig out the foxes", "dig out the cubs", "earth stopping",
          "trap beavers", "trap the beavers", "trap beaver", "dig out the den"],
         ["forest", "scrub", "heath", "pasture", "meadow", "water", "fen"], {"home": ["den", "burrow", "lodge", "holt"]}, [], 4.0,
         {"crude weapon": 1.25},                                                   # the otter at its holt (u2 §6 fault 14)
-        3, "dig out a beast's den, or trap at a lodge, where you know one to be", untaught=False,
+        3, untaught=False,
         hint="spades and a dog help"),
 }
 METHODS["den work"]["yield"]["kind"] = "wild_den"
@@ -124,31 +119,25 @@ for _k in ("stalk", "hunt the wild", "hunting drive"):
 TAKE_BASE = {"hunt the wild": 0.25, "stalk": 0.06, "hunting drive": 0.1, "net": 0.25, "den work": 0.2}   # calibrate (4c), and the gear rows
 for _k, _v in TAKE_BASE.items():
     METHODS[_k]["take_base"] = _v
-METHODS["snare"]["note"] = ("set a line of nooses where small beasts run; it catches by night for a few nights: come back to your snares and "
-                            "take what is in them, or it rots there or another finds it")       # brief 4c §4.4
-METHODS["trap in water"]["note"] = ("set wicker traps in the water at dusk; they fish by night for some nights, best when things run: come back "
-                                    "to your traps and take what is in them, or it rots there or another finds it")                      # at a den, a take; at a lodge, the site's trap (wild.den_work)
 
 METHODS.update({
     "gather young": {"verb": "gather", "label": "taking the young from the nests of a colony", "basic": False, "pack": "wild",
                      "aliases": ["take the young herons", "take herons", "take the herons", "rob the heronry", "take the young rooks",
                                  "take rooks", "take the rooks", "rook shooting", "take the young", "rob the nests"],
                      "at": {"covers": ["forest", "scrub"]}, "draws": "site", "needs": {"site_home": "colony"},
-                     "yield": {"kind": "wild_young"}, "units": 1, "gives": "", "tags": ["food", "hunting"],
-                     "note": "take the young from a heronry or rookery in their season"},
+                     "yield": {"kind": "wild_young"}, "units": 1, "gives": "", "tags": ["food", "hunting"]},
     "pest work": {"verb": "work", "label": "working the pests off a crop", "hint": "picking them off, pinching out the tops", "basic": True,
                   "pack": ["wild", "farming"], "aliases": ["pick slugs at dusk", "pick slugs", "slug the field", "go slugging", "pick off the slugs",
                                               "pick slugs by lantern", "top the beans", "top beans", "pinch out the beans",
                                               "pinch the bean tops", "clear the grubs off the beans", "clear the grubs",
                                               "pick off the grubs", "kill the grubs", "pests", "pest the field"],
                   "at": {"covers": ["field", "meadow", "pasture"]}, "draws": "guard", "needs": {"on_crop": True}, "yield": {"kind": "wild_pest"},
-                  "units": 1, "gives": "", "tags": ["farming"],
-                  "note": "go over a crop and take off what is eating it; name the pest with \"looking for\", else the worst there"},
+                  "units": 1, "gives": "", "tags": ["farming"]},
     "break a dam": {"verb": "work", "label": "breaking open a dam to drain a flooded meadow", "basic": False, "pack": "wild",
                     "aliases": ["break the beaver dam", "break the dam", "pull down the dam", "drain the meadow"],
                     "at": {"covers": ["forest", "scrub", "meadow"]}, "draws": "site",
                     "yield": {"kind": "wild_site", "site": "lodge", "do": "break"}, "units": 2, "gives": "", "tags": ["farming"],
-                    "untaught": "tryable", "note": "pull open a dam that floods a meadow"},
+                    "untaught": "tryable"},
     # the key is not "guard": that is the verb that stands guard over a building at night
     "guard the field": {"verb": "work", "label": "guarding a field by night against beasts", "basic": True, "pack": "wild",
                         "aliases": ["guard", "watch the field", "watch the corn", "a night watch", "watch the field (fire)",
@@ -158,18 +147,16 @@ METHODS.update({
                                     "watch the corn with a horn", "blow a horn at them", "watch the field (dog)",
                                     "watch the field with the dog", "watch the corn with the dog", "set the dog on them"],
                         "at": {"covers": FIELD_COVERS + ["water"]}, "draws": "watch", "yield": {"kind": "wild_watch", "scares": SCARES},
-                        "units": 2, "gives": "", "tags": ["farming", "animals"],
-                        "note": "sit up by a field all night to scare beasts off, with a fire, clappers, a horn or the dog; you lose the night's sleep"},
+                        "units": 2, "gives": "", "tags": ["farming", "animals"]},
     "shut": {"verb": "work", "label": "shutting the hens and the store up for the night", "hint": "the doors wedged, the gaps stopped",
              "basic": True, "pack": "wild", "aliases": ["shut the hens in", "shut in the hens", "close up the hens", "shut the hens",
                                                         "shut up the store", "bar the doors", "shut the store", "shut up for the night",
                                                         "shut up"],
-             "at": {"covers": ["built"]}, "draws": "hens", "yield": {"kind": "wild_shut"}, "units": 1, "gives": "", "tags": ["animals"],
-             "note": "shut up your house, store and hens for the night against whatever comes"},
+             "at": {"covers": ["built"]}, "draws": "hens", "yield": {"kind": "wild_shut"}, "units": 1, "gives": "", "tags": ["animals"]},
 })
 
 # What doing each does, in interface terms (W-109; D2-350, D5-2): what happens when one does it, never what the land holds or when
-# (the `note` stays for the old prompt); the set ones take how many one act lays ("qty").
+# the set ones take how many one act lays ("qty").
 for _k, _v in {
     "hunt the wild": "go out after whatever game the place holds, and take what you meet",
     "stalk": "go quietly after a beast that keeps to its paths, and take it with a weapon",

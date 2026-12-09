@@ -279,11 +279,11 @@ def test_the_gear_line_reaches_the_beliefs_view_from_the_one_source():
     assert line in VW.turn(Here(eel, "Peter"), Mind(eel, "Peter"), True)
 
 
-def test_craft_lines_keep_their_working_hint_and_where_they_came_from():
-    milk = KN.craft_line("milk", "rough", {"source": "from your upbringing"})
-    assert milk.startswith("milking (a cow in milk) (") and "from your upbringing" in milk
-    assert KN.craft_line("hunting drive", "known", {}).startswith(KN.doing("hunting drive"))
-    assert "Brook" in KN.craft_line("stalk", "capable", {"source": "taught by Hamon Brook"})
+def test_craft_lines_keep_where_they_came_from():
+    milk = KN.craft_parts("milk", "rough", {"source": "from your upbringing"})
+    assert milk[0] == "milking" and milk[1].startswith("from your upbringing; a rough idea")
+    assert KN.craft_parts("hunting drive", "known", {})[0] == KN.doing("hunting drive")
+    assert "Brook" in KN.craft_parts("stalk", "capable", {"source": "taught by Hamon Brook"})[1]
 
 
 def test_waiting_today_is_shown_each_morning_in_a_beliefs_world(eel, monkeypatch):

@@ -224,11 +224,11 @@ def test_a_stranger_may_lift_a_line_found_by_naming_its_place():
     assert w.s["containers"][cid]["robbed"]["by"] == STRANGER
 
 
-def test_the_manual_says_come_back_and_take_what_is_in_them():
+def test_what_a_set_does_says_come_back_and_take_what_is_in_them():
     from cybertron2.engine.data import TECHNIQUES
-    assert "come back to your snares and take what is in them" in TECHNIQUES["snare"]["note"]
-    assert "come back to your traps and take what is in them" in TECHNIQUES["trap in water"]["note"]
-    assert "whoever's finds" not in TECHNIQUES["snare"]["note"]
+    for m in ("snare", "trap in water"):
+        assert "come back (tend) and take what is in them" in TECHNIQUES[m]["does"], m
+        assert "whoever's finds" not in TECHNIQUES[m]["does"], m
 
 
 # ---------------------------------------------------------------------- the catch by night (§3.1's form)

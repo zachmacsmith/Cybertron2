@@ -111,7 +111,7 @@ VERB = {
 # you do it; never what the world yields), what it needs, its cost when the registry's `cost` is not a number, and who is shown it
 # (the names of iface.WHO's conditions: the world's settings, the person's stage and office). A face `via: techniques` lists the
 # person's crafts under its shape (data.TECHNIQUES); `retired` names where its work is said now. iface.check raises for an act
-# without them, at load. The `args` and `doc` above stay as they were for the old prompt (D2-314, D2-331: old worlds keep it).
+# without them, at load. The `args` and `doc` above are the act list a human player is given (api.py).
 def _a(key, what=None, req=False, opts=None, who=None) -> dict:
     """An argument: its key, what it is, whether it must be said, its options ({value: what it does}) and who is shown it."""
     return {"key": key, "is": what, "req": req, "opts": opts or {}, "who": list(who or [])}

@@ -139,8 +139,8 @@ def check(verbs=None, techniques=None, shapes=None) -> None:
             raise RegistryError(f"{where}: no verb a shape lists")
         if "units" not in d and "hours" not in d:
             raise RegistryError(f"{where}: no cost (units)")
-        if any(d.get(k) for k in ("set", "process", "crew", "note")) and not str(d.get("does") or "").strip():
-            raise RegistryError(f"{where}: set, processed, crew or noted, but no 'does' saying what doing it does")
+        if any(d.get(k) for k in ("set", "process", "crew")) and not str(d.get("does") or "").strip():
+            raise RegistryError(f"{where}: set, processed or crew, but no 'does' saying what doing it does")
         _check_args(where, d.get("args") or [])
         for w in d.get("who") or []:
             if w not in WHO:
@@ -309,12 +309,12 @@ def craft_line(here, mind, tech, lvl, uni) -> str:
     t = TECHNIQUES[tech]
     name = craft_name(tech)
     written = CL.version(tech, lvl) if CL.on(here) else None              # the written lines, in place of does and hint (W-209)
-    does = written or KN.doing(tech, iface=True)
+    does = written or KN.doing(tech)
     if written:
         t = {k: v for k, v in t.items() if k != "hint"}
     args = t.get("args") or []
     if lvl == "rough":
-        inner = KN.craft_parts(tech, "rough", mind.know.get(tech), here, iface=True)[1]
+        inner = KN.craft_parts(tech, "rough", mind.know.get(tech), here)[1]
         need = _needs_words(t)
         a = args_words(here, args, required_only=True)
         return (f"- {name}{' ' + a if a else ''}: {does} ({inner}" + (f", needs {need}" if need else "")
@@ -326,7 +326,7 @@ def craft_line(here, mind, tech, lvl, uni) -> str:
         inner = build_words(tech)
         body = "; ".join(x for x in (head, inner, t.get("hint")) if x)
         return f"- {name}: {does}" + (f" ({body})" if body else "")
-    inner = KN.craft_parts(tech, "capable" if lvl == "capable" else "known", rec, here, iface=True)[1]
+    inner = KN.craft_parts(tech, "capable" if lvl == "capable" else "known", rec, here)[1]
     if uni and not rec:
         inner = inner.replace("known: ", "", 1).replace("known", "", 1).strip(" :") or ""
     extra = [x for x in (_needs_words(t), _tools_words(t), t.get("hint")) if x]          # its hints: know-how (D2-356)

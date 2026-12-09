@@ -25,7 +25,7 @@ Fields written in the rows themselves, no longer patched in at load:
   doing it does in interface terms (never what the world yields; for a way, its key and value are said beside it); `args`, what the
   craft takes beyond its shape's ("req": it must be said; "opts": each option and what it does); `who`, the conditions (iface.WHO)
   under which it is shown; `takes`, what the reply writes after a way's key. Each feature unit writes its own rows' (gear, process,
-  the wild methods); iface.check refuses a set, processed, crew or noted craft without `does`.
+  the wild methods); iface.check refuses a set, processed or crew craft without `does`.
 
 A table of one feature only lives in rows/<feature>.py (build plan 1.4: CROPS in rows/farming.py, the weather's in
 rows/weather.py, and so on) and is read through this module as before.
