@@ -22,4 +22,6 @@ conversation (8 Dec: "It can be an economy simulator, as long as the economy bei
 
 ## Mentioned by
 - [[Proposal the range tool what worlds a statement makes, read over…|Proposal: the range tool: what worlds a statement makes, read over…]]
+- [[Proposal the world format's schema, written before anything else…|Proposal: the world format's schema, written before anything else…]]
 - [[Generating a landscape|Generating a landscape]]
+- [[Independent review of proposalsworld_schema.md (the world format's…|Independent review of `proposals/world_schema.md` (the world format's…]]

@@ -24,3 +24,4 @@ updated: "2026-12-09"
 ## Mentioned by
 - [[OV-24 A5 (the engine reads the built world), schema first|A5 (the engine reads the built world), schema first (OV-24)]]
 - [[Proposal the world format's schema, written before anything else…|Proposal: the world format's schema, written before anything else…]]
+- [[Independent review of proposalsworld_schema.md (the world format's…|Independent review of `proposals/world_schema.md` (the world format's…]]

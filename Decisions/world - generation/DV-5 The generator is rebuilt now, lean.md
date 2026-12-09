@@ -37,3 +37,4 @@ conversation (8 Dec: "8 Dec: 'It doesn't matter that much if the worlds are byte
 - [[The two people builds, side by side (OV-20, for Q-45 and OV-16)|The two people builds, side by side (OV-20, for Q-45 and OV-16)]]
 - [[Sites and pins the code as it stands (WV-10, 8 Dec)|Sites and pins: the code as it stands (WV-10, 8 Dec)]]
 - [[What worlds the generator can and cannot make two sweeps (WV-9, 8…|What worlds the generator can and cannot make: two sweeps (WV-9, 8…]]
+- [[Independent review of proposalsworld_schema.md (the world format's…|Independent review of `proposals/world_schema.md` (the world format's…]]

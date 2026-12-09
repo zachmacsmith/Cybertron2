@@ -62,5 +62,5 @@ conversation (20 Nov: "This is still postponed but I think we should flag it so 
 - [[03 The orchestrator the stage contract, keys, cache, repair…|03: The orchestrator: the stage contract, keys, cache, repair…]]
 - [[05 The society the stages holdings, people, and livelihoods with…|05: The society: the stages holdings, people, and livelihoods with…]]
 - [[06 The ecology stage at day 0, and the engine's side load as a…|06: The ecology stage at day 0, and the engine's side: load as a…]]
-- … and 3 more
+- … and 4 more
 - *and 6 index or audit notes*

@@ -30,3 +30,4 @@ conversation (8 Dec: "Go. And all of the generator code is now assigned to you o
 - [[The world record's shape and its version|The world record's shape and its version]]
 - [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
 - [[07 The build plan (short)|07: The build plan (short)]]
+- [[Independent review of proposalsworld_schema.md (the world format's…|Independent review of `proposals/world_schema.md` (the world format's…]]

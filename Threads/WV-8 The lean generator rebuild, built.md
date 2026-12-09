@@ -9,7 +9,7 @@ updated: "2026-12-09"
 
 *active · c2viz · touched 9 Dec (today)*
 
-> **Next:** Schema first ([[DV-17 Schema first|DV-17]]). Fable reviewing proposals/world_schema.md independently against every reader and writer of the format and the earlier designs (output: 02zzzq_pipeline/world_schema/fable_review.md); then the proposal revised with the gaps it finds and those listed by c2viz (run-time reads, other readers, 01's dropped parts, 02-09 design notes, arch's specs), shown to Zach before code. [[QV-24 The world format's schema|QV-24]] open.
+> **Next:** Schema first ([[DV-17 Schema first|DV-17]]). proposals/world_schema.md revised after Fable review (fable_review.md, with its answers to four points); waiting on Zach for [[QV-24 The world format schema, revised after review|QV-24]] (parts, two seeds, stage order, packs, hand worlds, ids). Then S1 walks exact, S2 schema by feature with a test listing faults, S2b clean-up, S3 doors; no code before his go.
 
 ## What it is
 The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): determinism, the built world as a directory with its creation record and attempts log, the validated statement, then forward stages
@@ -56,7 +56,7 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - under it: [[QV-17 Whether what each person knows of the world|Whether what each person knows of the world (QV-17)]] (closed)
 - under it: [[QV-18 How an experiment arm varies what people know of the world|How an experiment arm varies what people know of the world (QV-18)]] (closed)
 - under it: [[QV-23 Whether Zach's expectation becomes a rule|Whether Zach's expectation becomes a rule (QV-23)]] (closed)
-- under it: [[QV-24 The world format's schema|The world format's schema (QV-24)]] (open)
+- under it: [[QV-24 The world format schema, revised after review|The world format schema, revised after review (QV-24)]] (open)
 - under it: [[WV-9 A sweep of about 100 generated worlds, looked over for gaps|A sweep of about 100 generated worlds, looked over for gaps (WV-9)]] (queued)
 - under it: [[WV-10 Design (no build)|Design (no build) (WV-10)]] (queued)
 - under it: [[WV-11 The ensemble tool|The ensemble tool (WV-11)]] (queued)
@@ -81,7 +81,7 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - [[QV-17 Whether what each person knows of the world|Whether what each person knows of the world (QV-17)]]
 - [[QV-18 How an experiment arm varies what people know of the world|How an experiment arm varies what people know of the world (QV-18)]]
 - [[QV-23 Whether Zach's expectation becomes a rule|Whether Zach's expectation becomes a rule (QV-23)]]
-- [[QV-24 The world format's schema|The world format's schema (QV-24)]]
+- [[QV-24 The world format schema, revised after review|The world format schema, revised after review (QV-24)]]
 - [[WV-7 The generator redesign's design package|The generator redesign's design package (WV-7)]]
 - [[WV-9 A sweep of about 100 generated worlds, looked over for gaps|A sweep of about 100 generated worlds, looked over for gaps (WV-9)]]
 - [[WV-10 Design (no build)|Design (no build) (WV-10)]]

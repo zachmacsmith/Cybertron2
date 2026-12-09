@@ -104,7 +104,7 @@
 - [[WV-6 The generator redesign|The generator redesign (WV-6)]]  
   next: Zach reads design/07_build_plan.md (the package's summary) and decides the go for M0, QV-12 and QV-13
 - [[WV-8 The lean generator rebuild, built|The lean generator rebuild, built (WV-8)]]  
-  next: Schema first (DV-17). Fable reviewing proposals/world_schema.md independently against every reader and writer…
+  next: Schema first (DV-17). proposals/world_schema.md revised after Fable review (fable_review.md, with its answers…
 
 **critic**
 - [[WR-1 Record-keeping to enforcement redesign|Record-keeping to enforcement redesign (WR-1)]]  

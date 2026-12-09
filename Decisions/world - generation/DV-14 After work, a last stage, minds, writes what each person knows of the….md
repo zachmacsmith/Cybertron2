@@ -26,3 +26,4 @@ conversation (8 Dec: "Zach, 8 Dec, on knowledge_seeding.md §6 (a last stage for
 - [[Proposal the world format's schema, written before anything else…|Proposal: the world format's schema, written before anything else…]]
 - [[Generating a landscape|Generating a landscape]]
 - [[07 The build plan (short)|07: The build plan (short)]]
+- [[Independent review of proposalsworld_schema.md (the world format's…|Independent review of `proposals/world_schema.md` (the world format's…]]

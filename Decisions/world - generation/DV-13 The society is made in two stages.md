@@ -28,3 +28,4 @@ conversation (8 Dec: "Zach, 8 Dec, on knowledge_seeding.md §5 (the household ag
 - [[Generating a landscape|Generating a landscape]]
 - [[07 The build plan (short)|07: The build plan (short)]]
 - [[When and where knowledge is seeded, and whether it should be its own…|When and where knowledge is seeded, and whether it should be its own…]]
+- [[Independent review of proposalsworld_schema.md (the world format's…|Independent review of `proposals/world_schema.md` (the world format's…]]

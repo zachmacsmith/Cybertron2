@@ -89,7 +89,7 @@
 - [[QA-25 Whether the timeline is always on in one engine|Whether the timeline is always on in one engine (QA-25)]] (open)
 - [[Q-24a Q-24 settled in part by Zach|Q-24 settled in part by Zach (Q-24a)]] (open)
 - [[QA-24 Whether levels of abstraction|Whether levels of abstraction (QA-24)]] (open)
-- [[QV-24 The world format's schema|The world format's schema (QV-24)]] (open)
+- [[QV-24 The world format schema, revised after review|The world format schema, revised after review (QV-24)]] (open)
 - [[QA-23 Whether reacting within the day is designed as the fuse registry made…|Whether reacting within the day is designed as the fuse registry made… (QA-23)]] (open)
 - [[QA-22 Whether reacting within the day goes into the target as the third use…|Whether reacting within the day goes into the target as the third use… (QA-22)]] (open)
 - [[QV-22 The range tool's scope|The range tool's scope (QV-22)]] (open)

@@ -21,3 +21,4 @@ Zach, 8 Dec: 'Why did adding a weir fully change the world shape? Surely that is
 
 ## Mentioned by
 - [[Proposal the world format's schema, written before anything else…|Proposal: the world format's schema, written before anything else…]]
+- [[Independent review of proposalsworld_schema.md (the world format's…|Independent review of `proposals/world_schema.md` (the world format's…]]

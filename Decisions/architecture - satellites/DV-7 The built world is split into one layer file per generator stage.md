@@ -31,3 +31,4 @@ conversation (8 Dec: "I agree")
 - [[The systems around the engine|The systems around the engine]]
 - [[Generating a landscape|Generating a landscape]]
 - [[07 The build plan (short)|07: The build plan (short)]]
+- [[Independent review of proposalsworld_schema.md (the world format's…|Independent review of `proposals/world_schema.md` (the world format's…]]

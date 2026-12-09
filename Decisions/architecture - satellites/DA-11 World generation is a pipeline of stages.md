@@ -26,8 +26,11 @@ conversation (8 Dec: "Zach, 8 Dec: "I didn't say it has to necessarily just writ
 
 ## Mentioned by
 - [[DA-1 World generation is a pipeline of stages, each adding to one world…|World generation is a pipeline of stages, each adding to one world… (DA-1)]]
+- [[QV-24 The world format schema, revised after review|The world format schema, revised after review (QV-24)]]
 - [[WV-8 The lean generator rebuild, built|The lean generator rebuild, built (WV-8)]]
 - [[The run harness, and the experiment as its own layer|The run harness, and the experiment as its own layer]]
 - [[The satellites builders, analyses, players and readers outside the…|The satellites: builders, analyses, players and readers outside the…]]
+- [[Proposal the world format's schema, written before anything else…|Proposal: the world format's schema, written before anything else…]]
 - [[The systems around the engine|The systems around the engine]]
+- [[Independent review of proposalsworld_schema.md (the world format's…|Independent review of `proposals/world_schema.md` (the world format's…]]
 - *and 1 index or audit notes*

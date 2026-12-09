@@ -27,4 +27,4 @@ updated: "2026-12-09"
 
 ## Mentioned by
 - [[DV-17 Schema first|Schema first (DV-17)]]
-- [[Proposal the world format's schema, written before anything else…|Proposal: the world format's schema, written before anything else…]]
+- [[Independent review of proposalsworld_schema.md (the world format's…|Independent review of `proposals/world_schema.md` (the world format's…]]
