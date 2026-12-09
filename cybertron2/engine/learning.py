@@ -162,7 +162,7 @@ def taught(w, teacher, learner, tech) -> dict:
     """One lesson session (u9 §4.6): score +2 x s; a simple or practised craft to capable at once, a skilled one to rough, then capable
     at the second; skill toward the teacher's peak by f'. Returns {before, after, skill, gain} for the words."""
     from cybertron2.engine.data import LEVELS
-    s = scale(__import__("cybertron2.engine.features.life.life", fromlist=["lifespan"]).lifespan(w))
+    s = scale(__import__("cybertron2.engine.features.life.api", fromlist=["lifespan"]).lifespan(w))
     k = w.s["know"].setdefault(learner, {})
     lo, hi = curve_range(tech, w.packs)
     r = k.get(tech)
@@ -195,6 +195,6 @@ def taught(w, teacher, learner, tech) -> dict:
 
 def fade_params(w) -> tuple:
     """(after, rate a night) on the life clock (u9 §4.3): 16 days and half of what can be lost each 32, at lifespan 64; / s."""
-    from cybertron2.engine.features.life import life as LF
+    from cybertron2.engine.features.life import api as LF
     s = scale(LF.lifespan(w))
     return FADE["after"] / s, FADE["rate"] / (FADE["span"] / s)

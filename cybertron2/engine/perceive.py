@@ -31,6 +31,7 @@ from cybertron2.engine import tags as TG
 from cybertron2.engine import things as TH
 from cybertron2.engine.data import EVENT_EXTENT
 from cybertron2.engine.here import NodeView
+from cybertron2.engine.features.life import api as LF
 
 NOTICE_MAX = 5
 ATTEND_MAX = 9
@@ -75,7 +76,6 @@ def seed_knowledge(w) -> None:
         mine = {name, w.household_of(name)}                                     # one's household's beasts, as one knows them at the
         HG.remember_at_start(w, name, mine)                                     # start (livestock.md "What agents see")
         from cybertron2.engine import memory as MEM
-        from cybertron2.engine.features.life import life as LF
         for c in w.spec.get("customs") or []:                                   # customs are lines kept for good (D4-64), seeded to
             if c.get("households") and not {w.household_of(name), a.get("born_line")} & set(c["households"]):   # those alive now
                 continue

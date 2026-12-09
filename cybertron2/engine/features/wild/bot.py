@@ -19,6 +19,7 @@ from cybertron2.engine.features.wild import riverside as WRS
 from cybertron2.engine.features.wild import mills as WMI
 from cybertron2.engine import things as TH
 from cybertron2.engine.features.wild import foraging as WFO
+from cybertron2.engine.features.life import api as LF
 
 WATER_WORKS_UNITS = WATER_WORKS["weir"]["units"]                     # a gap shut (2 units) or opened (1)
 
@@ -340,7 +341,6 @@ def _gap(day, p, season, run, flow) -> None:
 def _suppers(day) -> float:
     """What the household eats tonight: `ration` (a ration and a working day's share) for each living member, an infant's and a
     child's less (life.ration_factor)."""
-    from cybertron2.engine.features.life import life as LF
     out = 0.0
     for m in (day.w.members(day.hh) if day.hh else [day.name]):
         if day.w.s["people"][m].get("alive", True):

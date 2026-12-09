@@ -55,6 +55,7 @@ from cybertron2.engine import packages as PKG
 from cybertron2.engine import packs as PK
 from cybertron2.engine import waters as WA
 from cybertron2.engine.schema import WORLD_SCHEMA
+from cybertron2.engine.features.life import api as LF
 
 STAGES = {0: "fed", -1: "hungry", -2: "starving"}
 CONDITION = {2: "sound", 1: "damaged", 0: "ruined"}
@@ -163,7 +164,6 @@ class World:
         born = a.get("born")
         stage = a.get("stage", "adult")
         if born is not None:
-            from cybertron2.engine.features.life import life as LF
             stage = LF.stage_of(-int(born), LF.lifespan(self))
         PE.person(s, name, a, cid, stage, born, frailty=round(random.Random(f"{self.seed}|frailty|{name}").uniform(lo, hi), 4),
                   attack=round(random.Random(f"{self.seed}|attack|{name}").uniform(blo, bhi), 4),
@@ -377,7 +377,6 @@ class World:
         return cap
 
     def load(self, name) -> float:
-        from cybertron2.engine.features.life import life as LF                              # an infant carried weighs 2 (D2-141)
         return sum(ITEMS[i]["weight"] * q for i, q in self.goods(self.hands(name)).items() if q > 1e-9) + LF.carried_weight(self, name)
 
     def best_tool(self, name, table):
@@ -503,7 +502,6 @@ class World:
             base = max(1, base - 2)
         if a.get("arrived") == self.d and a.get("arrived_by") == "midday":     # in at midday from a night on the road (D4-67)
             base = max(1, base // 2)
-        from cybertron2.engine.features.life import life as LF
         base = base - LA.tired_units(self, name) if LA.tired_units(self, name) else base    # tired from yesterday (D4-103 phase 2)
         return max(1, base - LF.unit_penalty(self, name))                     # late in a pregnancy, a unit fewer (D2-141)
 

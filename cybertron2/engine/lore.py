@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from cybertron2.engine.data import CROPS, LORE, SEASONS
 from cybertron2.engine.features.farming import api as FM
+from cybertron2.engine.features.life import api as LF
 from cybertron2.engine import packs as PK
 from cybertron2.engine.data import PHYSICS
 
@@ -91,7 +92,6 @@ def fits(w, name, to, holders) -> bool:
 
 def seed(w, name) -> None:
     from cybertron2.engine import memory as MEM
-    from cybertron2.engine.features.life import life as LF
     off = w.spec.get("lore")
     if off is False:
         return

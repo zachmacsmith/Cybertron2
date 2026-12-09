@@ -20,6 +20,7 @@ from cybertron2.engine.world import num_word
 from cybertron2.engine import packs as PK
 from cybertron2.engine import process as PROC
 from cybertron2.engine import packages as PKG
+from cybertron2.engine.features.life import api as LF
 
 
 def _farming(packs) -> bool:
@@ -764,7 +765,6 @@ def person_context(here, who):
                                 and n in w.s["institutions"][hh]["members"] for n, q in w.s["people"].items())
     x = SimpleNamespace(who=who, a=a, stage=w.s["people"][who].get("stage", "adult"), cold=here.cold(), bereaved=bereaved,
                         weapon=bool(w.weapon(who)))
-    from cybertron2.engine.features.life import life as LF
     p = w.s["people"][who]
     x.babies = bool(LF.infants_of(w, who)) and p.get("sex") == "f"
     x.led = next((n for _, n, _ in HG.leading(w, who)), None)              # the beasts one leads first (D2-136)

@@ -16,6 +16,7 @@ from cybertron2.engine import packs as PK
 from cybertron2.engine import tags as TG
 from cybertron2.engine import packages as PKG
 from cybertron2.engine.features.herding import api as HG
+from cybertron2.engine.features.life import api as LF
 
 
 class Here:
@@ -203,7 +204,6 @@ class Here:
         if x not in self.people():
             raise Refused(f"{x} is not here")
         a = self._w.s["people"][x]
-        from cybertron2.engine.features.life import life as LF
         return {"stage": a["stage"], "hunger": a["hunger"], "wounded": a["wounded"], "carried": dict(self._w.goods(a["hands"])),
                 "sex": a.get("sex", ""), "with_child": LF.showing(self._w, x), "partner": a.get("partner"), "widowed_of": a.get("widowed_of"),
                 "parents": list(a.get("parents") or []), "cared": dict(a.get("cared") or {}),
@@ -220,12 +220,10 @@ class Here:
                             - sum(1 for l in k["lines"] if str(l.get("source", "")).startswith("from ")))}
 
     def children_on(self) -> bool:
-        from cybertron2.engine.features.life import life as LF
         return LF.on(self._w)
 
     def life(self) -> dict:
         """The world's life settings, for the verbs: the cost dial, whether children come, the spans (D2-145, D2-153)."""
-        from cybertron2.engine.features.life import life as LF
         inst = self._w.s["institutions"].get(self.household() or "", {})
         return {"on": LF.on(self._w), "dial": LF.dial(self._w), "gap": LF.in_gap(self._w, self.name), "succession": inst.get("succession"),
                 "order": inst.get("order"), "heir": inst.get("heir"), "lifespan": LF.lifespan(self._w)}
@@ -335,7 +333,6 @@ class Here:
         return TG.give_name(self._w, self.name, tag, name)
 
     def age_line(self) -> str:
-        from cybertron2.engine.features.life import life as LF
         return LF.age_line(self._w, self.name)
 
     def herd(self, x=None):

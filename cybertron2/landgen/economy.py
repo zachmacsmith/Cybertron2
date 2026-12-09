@@ -37,7 +37,7 @@ from cybertron2.capacity import keeps as CAP
 from cybertron2.engine.features.farming import api as FM
 from cybertron2.engine.data import ITEMS, TECHNIQUES
 from cybertron2.capacity import cal as CAL
-from cybertron2.engine.features.life import life as LF
+from cybertron2.engine.features.life import api as LF
 from cybertron2.engine.data import LIFE
 from cybertron2.engine.world import World
 from cybertron2.engine.world import load_spec

@@ -10,7 +10,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 from cybertron2.engine import needs as NE
-from cybertron2.engine.features.life import life as LF
+from cybertron2.engine.features.life import api as LF
 from cybertron2.engine.owners import body as BO
 from cybertron2.engine.features.building import state as BD
 from cybertron2.engine.owners import goods as GO

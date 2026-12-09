@@ -21,7 +21,7 @@ from dataclasses import dataclass
 from cybertron2.engine import minds as MD
 from cybertron2.engine import fuel as FL
 from cybertron2.engine import agreements as AG, fuse as FUS, knowledge as KN, night as N, perceive as PC, prompt as PR, roads as RD, settle as ST, verbs as V
-from cybertron2.engine.features.life import life as LF
+from cybertron2.engine.features.life import api as LF
 from cybertron2.engine import evening as EVN, memory as MEM, tags as TG, view as VI
 from cybertron2.engine import core as CORE
 from cybertron2.engine import shapes as SHAPES
