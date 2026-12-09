@@ -281,18 +281,6 @@ def ready(here, tech, kind, key, a=None) -> str:
             return f"the fish at {p['name']} are fished out for now"
         if d == "shallows" and p["res"][d]["S"] <= (here.p["refuge"] + 0.02) * p["res"][d]["K"]:   # never "no fish" (u2 §4.6)
             return f"the shallows of {p['name']} are fished out for now, and nothing is running"
-        if y == "sow" and p.get("crop") and p["crop"].get("left", 0) > 1e-9:
-            return f"{p['name']} already has a crop in it"
-        if y in ("crop", "tend"):
-            c = p.get("crop")
-            if not c or c.get("left", 0) <= 1e-9:
-                return f"there is no crop in {p['name']}"
-            if y == "crop" and here.day < int(c.get("ripe_day", 0)):
-                return f"the {c.get('kind', 'crop')} in {p['name']} is not ripe yet"
-            if y == "tend" and here.day >= int(c.get("ripe_day", 0)):
-                return f"the {c.get('kind', 'crop')} in {p['name']} is ripe: past weeding"
-            if y == "tend" and c.get("weeded", 0) >= here.p["farming"]["weed_max"] - 1e-9:
-                return f"the {c.get('kind', 'crop')} in {p['name']} is as clean as weeding makes it"
     if kind == "thing":
         c = here.thing(key)
         if not c or not (c.get("body") or c.get("beast")):                    # a body, or a dead beast (brief 3 §4)
