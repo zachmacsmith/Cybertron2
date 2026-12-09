@@ -4,11 +4,12 @@ import copy
 
 from cybertron2.engine import day as DY
 
-from cybertron2.engine import environment as EV, fuse as FUS, night as N, perceive as PC, prompt as PR, run as RUN, things as TH
+from cybertron2.engine import fuse as FUS, night as N, perceive as PC, prompt as PR, run as RUN, things as TH
 from cybertron2.engine import verbs as V
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
 from cybertron2.engine.owners import people as PE
+from cybertron2.engine.features.weather import api as EV
 
 SPEC = load_spec("cybertron2/specs/valley_s5.yaml")
 

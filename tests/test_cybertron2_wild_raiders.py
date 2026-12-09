@@ -12,6 +12,7 @@ from cybertron2.engine.features.wild import kinds as WK
 
 from tests.test_cybertron2_wild import _do, _ring, _summer_world, _two, build, generated  # noqa: F401
 from cybertron2.engine.features.wild import vermin as WVE
+from cybertron2.engine.features.weather import api as EV
 
 
 def _fields(w, node="s1"):
@@ -176,7 +177,6 @@ def test_a_marker_tells_its_sowing_saying_from_the_lore():
 
 
 def test_cattle_gad_on_a_hot_still_day_far_from_water_and_shade(generated):  # noqa: F811
-    from cybertron2.engine import environment as EV
     from cybertron2.engine.features.herding import herds as HD
     w, _ = _summer_world(generated)
     hid = next(iter(w.s["herds"]), None)

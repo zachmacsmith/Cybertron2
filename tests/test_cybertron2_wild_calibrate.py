@@ -16,6 +16,7 @@ from cybertron2.engine.features.wild import kinds as WK
 from tests.test_cybertron2_wild import _do, _hunters, _summer_world, build, generated  # noqa: F401
 from tests.test_cybertron2_wild_raiders import _ready
 from cybertron2.engine.features.wild import vermin as WVE
+from cybertron2.engine.features.weather import api as EV
 
 
 _CACHE = {}
@@ -106,7 +107,6 @@ def test_levels_are_on_with_the_wild_pack_and_off_without(generated):  # noqa: F
 
 
 def test_a_wattle_house_wears_in_frost_and_a_gale_can_hole_it(generated):  # noqa: F811
-    from cybertron2.engine import environment as EV
     worn = 0
     for k in range(40):
         w = _built(generated)
@@ -142,7 +142,6 @@ def test_a_shut_worn_house_keeps_the_fox_out_and_a_holed_one_does_not():
 
 
 def test_a_camp_is_flattened_by_a_gale_about_half_the_time(generated):  # noqa: F811
-    from cybertron2.engine import environment as EV
     orig = EV.weather
     down = 0
     try:

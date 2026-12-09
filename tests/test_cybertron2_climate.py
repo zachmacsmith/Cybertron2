@@ -7,9 +7,11 @@ import numpy as np
 
 from cybertron2.engine import day as DY
 
-from cybertron2.engine import climate as CL, environment as EV, night as N, run as RUN
+from cybertron2.engine import night as N, run as RUN
+from cybertron2.engine.features.weather import climate as CL   # the scheduler's own steps (its nodes, distances): a white-box test
 from cybertron2.engine.data import WEATHER
 from cybertron2.engine.world import World, load_spec
+from cybertron2.engine.features.weather import api as EV
 
 REGION = load_spec("cybertron2/specs/region_c_s27.yaml")
 
