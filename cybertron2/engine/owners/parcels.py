@@ -9,8 +9,6 @@ those owners meet. A leaf: it knows the store only.
 """
 from __future__ import annotations
 
-from cybertron2.engine.farming import state as HL
-
 
 def _set(w, at, pid, field, value):
     w.apply("set", at, ref=("parcel", pid), field=field, value=value)
@@ -47,10 +45,8 @@ def stock_seeded(s, pid, key, **fields) -> None:
 
 
 # ---------------------------------------------------------------------------------------------------------------------- primitives
-def p_draw(w, parcel, key, qty, holder=None):
-    """Taken from a stock, or from a holding's standing crop (key "crop"): what was there to take."""
-    if key == "crop":                                                          # taken from the standing crop: its ground with it
-        return HL.reaped(w, parcel, holder, qty)
+def p_draw(w, parcel, key, qty):
+    """Taken from a stock: what was there to take. A holding's standing crop is farming's (reap)."""
     r = w.s["parcels"][parcel]["res"][key]
     q = min(qty, r["S"])
     r["S"] = round(r["S"] - q, 4)

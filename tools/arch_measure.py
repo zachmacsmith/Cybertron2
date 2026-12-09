@@ -72,7 +72,7 @@ PRIMS = {
     "transfer": "containers", "create": "containers", "destroy": "containers", "wear": "containers", "new_thing": "containers",
     "set_thing": "containers", "lay": "containers", "unlay": "containers", "gear_night": "containers", "rot": "containers",
     "mend": "containers",
-    "draw": "parcels", "add_res": "parcels", "set_res": "parcels", "set_share": "parcels", "shares": "parcels", "plots": "parcels",
+    "draw": "parcels", "reap": "parcels", "add_res": "parcels", "set_res": "parcels", "set_share": "parcels", "shares": "parcels", "plots": "parcels",
     "raise": "buildings",
     "new_herd": "herds", "split_herd": "herds",
     "admit": "institutions", "leave": "institutions", "found": "institutions", "office": "institutions", "learn": "know",

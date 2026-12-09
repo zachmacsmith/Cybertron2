@@ -1235,7 +1235,7 @@ def spare_units(w, names, order, budget, used, results, replies=None, skip=()) -
 
 
 # ---------------------------------------------------------------------------------------------------------------------- an act that gives nothing
-QUIET_PRIMS = ("learn", "wear", "draw", "harm")                 # practice, a tool's wear, a stock drawn, the body: not what an act gives
+QUIET_PRIMS = ("learn", "wear", "draw", "reap", "harm")         # practice, a tool's wear, a stock or crop drawn, the body: not what an act gives
 QUIET_TODAY = ("worked", "route", "book")                        # where one worked, one's walk, the book's own record
 
 

@@ -311,7 +311,7 @@ def _loads(w, m, st) -> dict:
                         age = w.d - int(c.get("sown", w.d))
                         q = round(float(c.get("left", 0.0)) * share, 4)
                         if c.get("crop") in h["crops"] and h["age"][0] <= age <= h["age"][1] and c.get("area_left", 0) > 1e-6 and q > 1e-9:
-                            w.apply("draw", nd, parcel=pid, key="crop", qty=q, **({"holder": hd} if hd is not None else {}))
+                            w.apply("reap", nd, parcel=pid, qty=q, **({"holder": hd} if hd is not None else {}))
                             was = hits.setdefault(pid, {}).get(k, {}).get("lost", 0.0)
                             hits[pid][k] = {"day": w.d, "share": round(share, 4), "lost": round(q + was, 4)}
             fd = spec.get("feeds")
@@ -868,7 +868,7 @@ def _sites_night(w, m, st) -> dict:
                     age = w.d - int(c.get("sown", w.d))
                     qty = round(float(c.get("left", 0.0)) * min(0.2, float(h["share"]) * float(site["size"])), 4)
                     if c.get("crop") in h["crops"] and h["age"][0] <= age <= h["age"][1] and qty > 1e-9 and c.get("area_left", 0) > 1e-6:
-                        w.apply("draw", node, parcel=q, key="crop", qty=qty, **({"holder": hd} if hd is not None else {}))
+                        w.apply("reap", node, parcel=q, qty=qty, **({"holder": hd} if hd is not None else {}))
                         site["harm_day"], site["harm_at"] = w.d, q
                         out.setdefault(sid, {})["harm"] = round(out.get(sid, {}).get("harm", 0.0) + qty, 4)
         if sp.get("dam") and not site.get("dam") and float(site["size"]) >= 1 and \
@@ -1594,7 +1594,7 @@ def _raid(w, g, np_, kind, t, tgt, parcel, scare, rng) -> dict:
         for hd, _, c in FM.standing(w.s["parcels"][tgt]):
             q = round(float(c.get("left", 0.0)) * share, 4)
             if c.get("area_left", 0) > 1e-6 and q > 1e-9:
-                w.apply("draw", node, parcel=tgt, key="crop", qty=q, **({"holder": hd} if hd is not None else {}))
+                w.apply("reap", node, parcel=tgt, qty=q, **({"holder": hd} if hd is not None else {}))
                 lost += q
         if fb is not None:
             fb["qty"] = max(0.0, fb["qty"] - lost)
@@ -2836,7 +2836,7 @@ def _crops(w, node, share) -> float:
             q = round(left * share, 4)
             if q <= 1e-9:
                 continue
-            w.apply("draw", node, parcel=pid, key="crop", qty=q, **({"holder": hd} if hd is not None else {}))
+            w.apply("reap", node, parcel=pid, qty=q, **({"holder": hd} if hd is not None else {}))
             total += q
     return total
 

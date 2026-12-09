@@ -440,7 +440,7 @@ def dawn(w) -> None:
             tot = sum(float(c["left"]) for _, c in crops)
             for hd, c_ in crops:                                            # every holding's crop, by what stands (D2-172)
                 share = float(inc.get("eats", 2)) * (float(c_["left"]) / tot if tot > 1e-9 else 1.0 / len(crops))
-                w.apply("draw", node, parcel=pid, key="crop", qty=round(min(c_["left"], share), 4), **({"holder": hd} if hd is not None else {}))
+                w.apply("reap", node, parcel=pid, qty=round(min(c_["left"], share), 4), **({"holder": hd} if hd is not None else {}))
             c = FM.main_crop(par)
             holders = [m for m in w.living() if any(cl["claimant"] in (m, w.household_of(m)) for cl in w.claims_on(("parcel", pid)))]
             w.event(node, "stray", f"{h['name']} broke through into {w.s['parcels'][pid]['name']} at dawn and are trampling the "

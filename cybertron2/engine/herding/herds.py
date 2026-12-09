@@ -234,7 +234,7 @@ def trample(w, hid, rec) -> float:
         q = round(float(c["left"]) * min(1.0, float(HERDS["trample"]) * FM.head(h)), 4)
         if q <= 1e-9:
             continue
-        w.apply("draw", h["node"], parcel=pid, key="crop", qty=q, **({"holder": hd} if hd is not None else {}))
+        w.apply("reap", h["node"], parcel=pid, qty=q, **({"holder": hd} if hd is not None else {}))
         c = dict(FM.record(par, hd)["crop"])
         c["trampled"] = {"day": w.d, "by": hid, "holders": holders, "qty": round(float((c.get("trampled") or {}).get("qty", 0.0)) + q, 4)}
         HL.crop_now(w, h["node"], pid, hd, c)

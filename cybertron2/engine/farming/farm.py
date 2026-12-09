@@ -983,7 +983,7 @@ def _reap(here, tech, key, place_name, out, mult, f, y, h=None):
     got = round(left * plots / max(1e-9, c["area_left"]), 2)
     if c.get("progress", 1.0) < 1.0:                                            # reaped green (D4-106): fodder, little food
         here.do(crop_now, key, h, c)
-        here.apply("draw", parcel=key, key="crop", qty=got, **({"holder": h} if h is not None else {}))
+        here.apply("reap", parcel=key, qty=got, **({"holder": h} if h is not None else {}))
         g0, g1 = (float(x) for x in f["green"])
         green = round(got * (g0 + g1 * c["progress"]), 2)
         c = dict(record(here.parcels()[key], h)["crop"])
@@ -994,8 +994,8 @@ def _reap(here, tech, key, place_name, out, mult, f, y, h=None):
         if c["area_left"] <= 1e-6:
             word += f" {the_part(names, par, h)} is cut." if named(par) else f" {place_name} is cut."
         return green, CROPS[c["crop"]]["green"], word, ("parcel", key)
-    here.apply("draw", parcel=key, key="crop", qty=got, **({"holder": h} if h is not None else {}))
-    c = dict(record(here.parcels()[key], h)["crop"])                           # the draw took its ground with it (holdings.reaped)
+    here.apply("reap", parcel=key, qty=got, **({"holder": h} if h is not None else {}))
+    c = dict(record(here.parcels()[key], h)["crop"])                           # the reaping took its ground with it (state.reaped)
     c["left"] = crop_left(f, c)
     here.do(crop_now, key, h, c)
     gives = CROPS[c["crop"]]["gives"]

@@ -204,6 +204,11 @@ def p_shares(w, parcel, carry=False):
     return len(shares(w.s["parcels"][parcel]))
 
 
+def p_reap(w, parcel, qty, holder=None) -> float:
+    """The `reap` primitive: taken from a holding's standing crop (holder None: the unclaimed plots', or the field held whole)."""
+    return reaped(w, parcel, holder, qty)
+
+
 def reaped(w, parcel, holder, qty) -> float:
     """Taken from a holding's standing crop (D2-172; none: the unclaimed plots'), its ground with it: what was there to take."""
     c = record(w.s["parcels"][parcel], holder)["crop"]

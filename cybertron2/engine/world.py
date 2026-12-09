@@ -767,6 +767,7 @@ PRIMITIVES = {
     "create": (GO.p_create, _rc("dst")),
     "destroy": (GO.p_destroy, _rc("src")),
     "draw": (PA.p_draw, _r("parcel", "parcel")),
+    "reap": (HL.p_reap, _r("parcel", "parcel")),
     "add_res": (PA.p_add_res, _r("parcel", "parcel")),
     "wear": (GO.p_wear, _rc("container")),
     "set": (p_set, lambda kw: [tuple(kw["ref"])]),
