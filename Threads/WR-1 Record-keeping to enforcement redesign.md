@@ -47,6 +47,7 @@ design drafted 8 Dec 2026 (proposal + full builder specification in docs/review/
 - [[WB-2 The replay safety net|The replay safety net (WB-2)]]
 - [[WB-3 records land|records land (WB-3)]]
 - [[WB-4 Direct-proof checks from neon's invariant proposal|Direct-proof checks from neon's invariant proposal (WB-4)]]
+- [[WR-2 A review of the engine's overhaul against its design and build plan|A review of the engine's overhaul against its design and build plan (WR-2)]]
 - [[LR-2 The records tooling's session registry|The records tooling's session registry (LR-2)]]
 - [[CR-1 Package cut and gate placement conflict between generator redesign|Package cut and gate placement conflict between generator redesign (CR-1)]]
 - [[The run harness, and the experiment as its own layer|The run harness, and the experiment as its own layer]]

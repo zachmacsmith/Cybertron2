@@ -7,7 +7,7 @@ updated: "2026-12-09"
 
 # Whether design work on goods with identity (QR-7)
 
-*open · critic*
+*open · arch*
 
 ## The question
 Review note §1.
@@ -20,4 +20,4 @@ Review note §1.
 
 
 ## Linked
-- parent: [[WR-2 A review of the engine's overhaul against its design and build plan|A review of the engine's overhaul against its design and build plan (WR-2)]]
+- parent: [[WA-11 Building wave 1 of the overhaul's build plan|Building wave 1 of the overhaul's build plan (WA-11)]]

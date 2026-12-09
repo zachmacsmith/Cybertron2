@@ -7,7 +7,7 @@ updated: "2026-12-09"
 
 # Jobs written several times whose copies disagree, each to be made one… (LR-1)
 
-*open · critic*
+*open · arch*
 
 ## Later
 Review note §3, with file and line for each. Found by a read of the branch at 13e40c60; the three marked checked were confirmed by reading the code.
@@ -16,6 +16,10 @@ Review note §3, with file and line for each. Found by a read of the branch at 1
 
 
 ## Linked
-- parent: [[WR-2 A review of the engine's overhaul against its design and build plan|A review of the engine's overhaul against its design and build plan (WR-2)]]
+- parent: [[WA-11 Building wave 1 of the overhaul's build plan|Building wave 1 of the overhaul's build plan (WA-11)]]
 - bears on: [[WA-11 Building wave 1 of the overhaul's build plan|Building wave 1 of the overhaul's build plan (WA-11)]]
 - bears on: [[WA-10 A person's needs as a registry|A person's needs as a registry (WA-10)]]
+
+
+## Mentioned by
+- [[WR-2 A review of the engine's overhaul against its design and build plan|A review of the engine's overhaul against its design and build plan (WR-2)]]

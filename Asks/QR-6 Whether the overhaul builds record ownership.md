@@ -7,7 +7,7 @@ updated: "2026-12-09"
 
 # Whether the overhaul builds record ownership (QR-6)
 
-*open · critic*
+*open · arch*
 
 ## The question
 Review note §2, §4.1, §4.2.
@@ -20,7 +20,7 @@ Review note §2, §4.1, §4.2.
 
 
 ## Linked
-- parent: [[WR-2 A review of the engine's overhaul against its design and build plan|A review of the engine's overhaul against its design and build plan (WR-2)]]
+- parent: [[WA-11 Building wave 1 of the overhaul's build plan|Building wave 1 of the overhaul's build plan (WA-11)]]
 
 
 ## Mentioned by

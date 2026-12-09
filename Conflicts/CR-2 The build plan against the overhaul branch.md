@@ -14,4 +14,8 @@ Review note §1. The plan is 'Current as of 8 Dec'. Settled by Zach's answer to 
 
 
 ## Linked
-- parent: [[WR-2 A review of the engine's overhaul against its design and build plan|A review of the engine's overhaul against its design and build plan (WR-2)]]
+- parent: [[WA-11 Building wave 1 of the overhaul's build plan|Building wave 1 of the overhaul's build plan (WA-11)]]
+
+
+## Mentioned by
+- [[WR-2 A review of the engine's overhaul against its design and build plan|A review of the engine's overhaul against its design and build plan (WR-2)]]
