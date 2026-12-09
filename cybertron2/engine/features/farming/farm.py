@@ -1005,7 +1005,7 @@ def ready(here, tech, key, a=None) -> str:
                 by = sorted({x for h in hs if h["milked"]["day"] == here.day for x in h["milked"].get("by") or []})
                 return "no cow there is in milk" if not any(h.get("in_milk", 0) >= 0.5 for h in hs) else \
                     "the cows in milk are milked today" + (f": {and_list(by)} milked them" if by else "")
-        if y == "herd" and all(h.get("watched") == here.day and head(h) <= herd_capacity(here.p, h, here.day) for h in hs):
+        if y == "herd" and all(h.get("watched") == here.day and head(h) <= HG.herd_capacity(here.p, h, here.day) for h in hs):
             by = sorted({x for h in hs if (h.get("herders") or {}).get("day") == here.day for x in (h["herders"].get("by") or [])})
             return "the beasts there are watched today" + (f": {and_list(by)} {'is' if len(by) == 1 else 'are'} watching them" if by else "")
     return ""

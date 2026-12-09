@@ -20,7 +20,7 @@ HERDS = ("night", "split", "follow", "accompany", "arrive_with", "drive_stretch"
          "pack_oxen", "feed_pack")     # herding's behaviour, in herds.py
 SIGNS = ("herd_signs", "driven_signs")   # herding's signs, in signs.py (the rows and their contexts)
 ROAD = ("road_finds", "road_splits", "searching_for", "herd_chance", "whose_herd", "register_fuse")   # herds met on the road and their calls, in road.py
-HUSBANDRY = ("KINDS", "act", "drive", "feed", "own_or_free")   # the acts on a herd and the herds' feeding, in husbandry.py
+HUSBANDRY = ("KINDS", "act", "drive", "feed", "own_or_free", "herd_capacity")   # the acts on a herd and the herds' feeding, in husbandry.py
 
 
 def __getattr__(name):
