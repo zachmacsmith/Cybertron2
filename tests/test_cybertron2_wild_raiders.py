@@ -8,7 +8,6 @@ from cybertron2.engine import day as DY
 from cybertron2.engine import night as N
 from cybertron2.engine.features.wild import layer as WL
 from cybertron2.engine.features.wild import groups as WGR
-from cybertron2.engine.data import RESOURCES
 from cybertron2.engine.features.wild import kinds as WK
 
 from tests.test_cybertron2_wild import _do, _ring, _summer_world, _two, build, generated  # noqa: F401
