@@ -186,7 +186,11 @@ READS = {  # per record kind: places that reach it from outside its owner
 # building's interface (9 Dec, DA-24 item 4): the largest cycle 41 -> 42 (building/api.py, one more module in the cycle the core and
 # buildings.py already formed, no new dependency); imports inside functions 316 -> 305 (every inner building import hoisted, the
 # interface being a leaf); the wild 106 -> 105 and 34 -> 33 (mills.py imports building once, not state and buildings).
-OTHER = {"largest import cycle": 42, "imports inside functions": 305, "wild imports out of its folder": 105, "modules wild imports": 33, "wild slot kinds": 19,
+# building's acts into building (9 Dec, DA-24 item 4): the largest cycle 42 -> 43 (building/acts.py, moved from verbs.py, in the
+# same cycle); imports inside functions 305 -> 306 (building's interface loads its acts on first use). Building's names 68 -> 57
+# and reads 347 -> 328: verbs hands build, write, erase and the repair yield to it; core importers 10 -> 11: shapes asks building
+# whether a build reads its own words (build_reads, which verbs answered).
+OTHER = {"largest import cycle": 43, "imports inside functions": 306, "wild imports out of its folder": 105, "modules wild imports": 33, "wild slot kinds": 19,
          "core reads of the packages": 48,
          "woods imports out of its folder": 7, "modules woods imports": 7, "woods slot kinds": 5}
 
@@ -197,7 +201,7 @@ OTHER = {"largest import cycle": 42, "imports inside functions": 305, "wild impo
 FEATURES = {
     "herding": {"core": 10, "features": 4, "outside": 0, "names": 37, "past interface": 0, "reads": 16},
     "farming": {"core": 14, "features": 6, "outside": 6, "names": 42, "past interface": 0, "reads": 0},   # herding's husbandry and signs (item 2); names 45 -> 46: the seed step out of world (seed_soil, seed_field for normalise_crop), seed_soil goes with the state move
-    "building": {"core": 10, "features": 3, "outside": 3, "names": 68, "past interface": 0, "reads": 347},
+    "building": {"core": 11, "features": 3, "outside": 3, "names": 57, "past interface": 0, "reads": 328},
     "wild": {"core": 1, "features": 0, "outside": 3, "names": 21, "past interface": 0, "reads": 0},
     "woods": {"core": 0, "features": 0, "outside": 2, "names": 4, "past interface": 2, "reads": 0},
     "life": {"core": 10, "features": 1, "outside": 3, "names": 23, "past interface": 14, "reads": 0},
