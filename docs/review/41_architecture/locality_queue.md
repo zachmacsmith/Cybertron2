@@ -29,4 +29,35 @@ grazing, fodder, breeding, dung), `herd_capacity`; and the two-sided plough team
 
 ## Item 1: herding
 
-(in progress)
+State on 9 Dec, evening (claude/arch-overhaul; the per-feature measure is tools/arch_measure.feature_use, the ratchet
+tests/test_arch_ownership.py FEATURES).
+
+| measure | before (ef8ccf157) | now (5af24d864) |
+|---|---|---|
+| core modules importing herding | 9 (7 by the baseline script) | 11 (knowledge and layout ask its queries) |
+| other features importing herding | 2 (farming, the wild) | 2 (the same: item 2's pair, the wild's layer) |
+| outside the engine | 0 | 0 |
+| names used from outside | 38 | 48 (the queries, register_fuse, the act rows, not_ready, unready, remember, leading) |
+| modules imported past its interface | 0 (no interface) | 0: everything outside imports `herding.api` only |
+| outside direct reads of `s["herds"]` | 80 | 21 |
+
+What moved into engine/features/herding/ (each move only, behaviour check identical):
+- `api.py`: the one interface; the records at the top, behaviour loaded on first use.
+- `husbandry.py`: the acts on a herd (herd, milk, slaughter), driving, herd capacity, the herds' feeding, the herd readiness checks
+  (from farming's farm.py and knowledge.py).
+- `signs.py`: the herd, fence and slaughter sign rows and contexts, and the driven signs (from engine/signs.py).
+- `road.py`: herds met on the road, groups breaking off a driven herd, their fuse kinds and calls (from roads.py).
+- `rows.py`: the drive act's verb row and act shape (from verbs.py).
+- `state.py`: named queries answering ids, names and places (QA-76), finding a herd by a word (from Here.herd).
+- `herds.py`: remembering one's beasts (from perceive.py), the beasts one leads (from Here.led).
+
+The 21 reads left: the wild's layer 10, renewal 1 and signs 1 (after the wild's split, lane 2); farming's plough team (2) and
+grazing (1), the woods' grazing (1), the night's stray into a crop in day.py (1): item 2's pair; capacity (2) and landgen (2),
+the tools.
+
+Found and fixed on the way: the husbandry move left farm.ready calling `herd_capacity` (NameError when every herd on a field
+was watched today, untested); the sign move made the run record import the wild's signs when the wild is off (the unplug
+test); the road move registered the herd fuse kinds only on the first night on a road (now when the day loads).
+
+Left for item 1: typed fields (rule C, in hand: FIELDS in state.py, checked at load); the demonstration change (rule E.4);
+herding's tests stay in tests/ for now (they share modules with farming and roads).
