@@ -34,6 +34,7 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - under it: [[DV-14 After work, a last stage, minds, writes what each person knows of the…|After work, a last stage, minds, writes what each person knows of the… (DV-14)]] (live)
 - under it: [[DV-15 The minds stage reads its own words in the statement, under…|The minds stage reads its own words in the statement, under… (DV-15)]] (live)
 - under it: [[DV-17 Schema first|Schema first (DV-17)]] (live)
+- under it: [[DV-18 Three versions are always kept and recorded with every built world…|Three versions are always kept and recorded with every built world… (DV-18)]] (live)
 - under it: [[LV-1 Generator caching|Generator caching (LV-1)]] (open)
 - under it: [[LV-2 A lake or river village draws no fisher|A lake or river village draws no fisher (LV-2)]] (open)
 - under it: [[OV-11 Add a cut step to the lean rebuild's plan|Add a cut step to the lean rebuild's plan (OV-11)]] (closed)
@@ -58,7 +59,7 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - under it: [[QV-23 Whether Zach's expectation becomes a rule|Whether Zach's expectation becomes a rule (QV-23)]] (closed)
 - under it: [[QV-24 The world format schema, revised after review|The world format schema, revised after review (QV-24)]] (open)
 - under it: [[QV-25 Whether the world format's schema declares today's file as the engine…|Whether the world format's schema declares today's file as the engine… (QV-25)]] (open)
-- under it: [[QV-26 Whether three versions are a standing rule, each recorded with every…|Whether three versions are a standing rule, each recorded with every… (QV-26)]] (open)
+- under it: [[QV-26 Whether three versions are a standing rule, each recorded with every…|Whether three versions are a standing rule, each recorded with every… (QV-26)]] (closed)
 - under it: [[WV-9 A sweep of about 100 generated worlds, looked over for gaps|A sweep of about 100 generated worlds, looked over for gaps (WV-9)]] (queued)
 - under it: [[WV-10 Design (no build)|Design (no build) (WV-10)]] (queued)
 - under it: [[WV-11 The ensemble tool|The ensemble tool (WV-11)]] (queued)
@@ -77,6 +78,7 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - [[DV-14 After work, a last stage, minds, writes what each person knows of the…|After work, a last stage, minds, writes what each person knows of the… (DV-14)]]
 - [[DV-15 The minds stage reads its own words in the statement, under…|The minds stage reads its own words in the statement, under… (DV-15)]]
 - [[DV-17 Schema first|Schema first (DV-17)]]
+- [[DV-18 Three versions are always kept and recorded with every built world…|Three versions are always kept and recorded with every built world… (DV-18)]]
 - [[QV-14 Whether a generated world whose households fail the run gate is…|Whether a generated world whose households fail the run gate is… (QV-14)]]
 - [[QV-15 Whether every farming household keeps a cow or two on the common, or…|Whether every farming household keeps a cow or two on the common, or… (QV-15)]]
 - [[QV-16 Whether knowledge|Whether knowledge (QV-16)]]
@@ -105,5 +107,4 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - [[OV-19 Propose to 37.4 and arch|Propose to 37.4 and arch (OV-19)]]
 - [[OV-20 Evaluate the two people builds|Evaluate the two people builds (OV-20)]]
 - [[OV-21 Fix the backward people build's two faults found in the comparison|Fix the backward people build's two faults found in the comparison (OV-21)]]
-- [[OV-24 A5 (the engine reads the built world), schema first|A5 (the engine reads the built world), schema first (OV-24)]]
-- … and 7 more
+- … and 8 more

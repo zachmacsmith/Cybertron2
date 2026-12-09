@@ -77,8 +77,10 @@ world format???" (now [[DV-17 Schema first|DV-17]]).
   order (build plan 1.4), so the later cut into packages moves them whole.
 - **The report is output only.** No stage reads anything it needs from the report; a working output a later stage reads is a
   declared field of a layer.
-- **Versioned on change, in the file.** A `format:` key in every world file (absent means 0); additive means an older file still
-  validates; a breaking change moves the version, with a line in the spec.
+- **Versioned on change, in the file ([[DV-18 Three versions are always kept and recorded with every built world…|DV-18]]).** A `format:` key in every world file, hand-made ones included (absent means 0);
+  additive means an older file still validates; a breaking change moves the version, with a line in the spec. The world format
+  is one of three versions recorded with every built world and every run, beside the generator's (its own modules' hash and a
+  release number) and the engine's (its own modules' hash only).
 - **Substitute, don't layer ([[DR-1 Substitute, don't layer|DR-1]]).** A rule that moves to the generator is deleted from the load, never switched off by a key
   (`lore: false` goes). Old worlds are built again or refused whole; old runs are read at their recorded commit.
 
@@ -201,8 +203,9 @@ version to the next, run at `load_spec`; nothing else changes a file's keys.
     report.json, creation.jsonl, picture.png
 ```
 
-`world_format.FORMAT` (3 today) versions the directory and the layers and is hashed into the world id. The world file's version
-(§0) is its own number, in the file; the manifest records both.
+`world_format.FORMAT` (3 today) versions the directory and the layers and is hashed into the world id; the file the engine reads
+has no version today. Under [[DV-18 Three versions are always kept and recorded with every built world…|DV-18]] the world format is one number for what the engine reads, in the world itself; if the target
+shape of [[QV-25 Whether the world format's schema declares today's file as the engine…|QV-25]] is taken (the sections are the world), the directory's number and the file's number are the same number.
 
 #### 2.2 A stage's layer: declared reads and writes
 
@@ -322,8 +325,10 @@ give into every file. [[QV-24 The world format schema, revised after review|QV-2
 A run writes the spec whole into `run.json` and the journal's meta (`run.py:969`, `journal.py:189`); resume rebuilds from it; the
 export carries the land only (`exchange.py:153`); nothing is compared on resume.
 
-- The run records: the world's id, the world file's version, the directory's `FORMAT`, `world_seed`, `run_seed`, and the three
-  parts as given (01 §3.12, 06 §3.14).
+- The run records ([[DV-18 Three versions are always kept and recorded with every built world…|DV-18]]): the world's id, the world format's version, the generator's hash and release, the engine's hash,
+  `world_seed`, `run_seed`, and the three parts as given (01 §3.12, 06 §3.14). Today the engine's `code_sha` covers all of
+  `cybertron2/`, the generator's hash includes `wild/`, and resume only prints a line when the code differs: each is split and
+  compared.
 - Resume and the viewer check the versions and the world id, and read an old run by its own version or refuse it whole (§1.5).
 - A run started from the store's built world records which built world it is; a world file edited after the generator is marked
   in the manifest, as today (`world_format/__init__.py:179-183`).
@@ -407,6 +412,10 @@ S1 to S3 are format work and need nothing from the engine's owners but review. S
   - minds' lore and customs as kept lines ([[DV-15 The minds stage reads its own words in the statement, under…|DV-15]]), not top-level keys; `lore: false` deleted, not kept as a switch;
   - errors of fact fixed: `_society` is never in the finished world file; `wild.land.version`, `ring_km`, `block_km` and `tree` are
     read; the work stage's fields are read by the gate, the founders' lines and the fill.
+
+- **9 Dec 2026:** [[DV-18 Three versions are always kept and recorded with every built world…|DV-18]] (Zach: "Yes definitely"): the world format, the generator and the engine are three versions always kept
+  and recorded with every built world and run (world_as_built.md §2.4, proposed 8 Dec and dropped from the lean build without a
+  decision). Written into §0, §2.1 and §4.
 
 ## Sources
 

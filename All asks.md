@@ -86,7 +86,6 @@
 - [[Q-28 The economy check counts crops that winter will clear|The economy check counts crops that winter will clear (Q-28)]] (open)
 - [[QA-28 Whether the reply schema is held fixed for a whole stretch|Whether the reply schema is held fixed for a whole stretch (QA-28)]] (open)
 - [[QA-27 Landing the overhaul's work|Landing the overhaul's work (QA-27)]] (open)
-- [[QV-26 Whether three versions are a standing rule, each recorded with every…|Whether three versions are a standing rule, each recorded with every… (QV-26)]] (open)
 - [[QA-25 Whether the timeline is always on in one engine|Whether the timeline is always on in one engine (QA-25)]] (open)
 - [[QV-25 Whether the world format's schema declares today's file as the engine…|Whether the world format's schema declares today's file as the engine… (QV-25)]] (open)
 - [[Q-24a Q-24 settled in part by Zach|Q-24 settled in part by Zach (Q-24a)]] (open)
@@ -135,7 +134,7 @@
 - [[Q-RR3 The human player's first interface|The human player's first interface (Q-RR3)]] (open)
 - [[Q-RR5 A replay test with shuffled completion order of model calls|A replay test with shuffled completion order of model calls (Q-RR5)]] (open)
 
-## Closed (127)
+## Closed (128)
 - [[Q-247 Opus heads and Haiku households in Fallowmere andor the Scattering|Opus heads and Haiku households in Fallowmere and/or the Scattering (Q-247)]]
 - [[Q-245 Whether to fix take's matching|Whether to fix take's matching (Q-245)]]
 - [[Q-237 Whether a child raised in the other people's household is played by…|Whether a child raised in the other people's household is played by… (Q-237)]]
@@ -222,6 +221,7 @@
 - [[Q-27 Keep the 38 built verbs, or fold them back to about 22 to 24|Keep the 38 built verbs, or fold them back to about 22 to 24 (Q-27)]]
 - [[Q-26 Built without decisions, found by the 5 Nov sweep of 37.4's proposals|Built without decisions, found by the 5 Nov sweep of 37.4's proposals (Q-26)]]
 - [[QA-26 Whether acts are planned as an order with optional anchors|Whether acts are planned as an order with optional anchors (QA-26)]]
+- [[QV-26 Whether three versions are a standing rule, each recorded with every…|Whether three versions are a standing rule, each recorded with every… (QV-26)]]
 - [[Q-25 Zach's decisions now open, in one list|Zach's decisions now open, in one list (Q-25)]]
 - [[Q-24 Built for the building package|Built for the building package (Q-24)]]
 - [[Q-23 Built for Package F|Built for Package F (Q-23)]]
