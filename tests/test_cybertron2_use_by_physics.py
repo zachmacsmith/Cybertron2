@@ -23,7 +23,7 @@ def test_another_households_ox_can_turn_the_millstones_and_it_is_seen():
     here = Here(w, "Walter")
     hid = next(iter(w.s["herds"]))
     assert not HU.own_or_free(here, hid)                                     # the Crofts' herd
-    assert FM.usable_herds(here, "oxen", 1) == [hid]                          # physics: it is here, so it can be worked
+    assert HU.working(here, "oxen", 1) == [hid]                          # physics: it is here, so it can be worked
     t = {"animals": {"oxen": 1}}
     assert FM.team_shortfall(here, t) == ""
     n = len(w.s["events"]) if isinstance(w.s.get("events"), list) else None
