@@ -131,8 +131,10 @@ TRACE = [
     dict(when=lambda x: x.kind == "fight" and x.age <= 1 and x.snow, sense="sight", p=1.0, tags=["travel", "danger"],
          text=lambda x: "blood trodden into the snow by the road"),
     # tracks
-    dict(when=lambda x: x.kind == "tracks" and not x.snow and not x.heavy, sense="sight", p=1.0, tags=["travel"],
+    dict(when=lambda x: x.kind == "tracks" and not x.snow and not x.heavy and x.terrain != "marsh", sense="sight", p=1.0, tags=["travel"],
          text=lambda x: f"{x.many} tracks going toward {x.toward}, {x.when}"),
+    dict(when=lambda x: x.kind == "tracks" and not x.snow and not x.heavy and x.terrain == "marsh", sense="sight", p=1.0, tags=["travel"],
+         text=lambda x: f"{x.many} tracks sunk deep in the mud, going toward {x.toward}, {x.when}"),   # the marsh holds them
     dict(when=lambda x: x.kind == "tracks" and x.snow and not x.snowed_over, sense="sight", p=1.0, tags=["travel"],
          text=lambda x: f"{x.many} tracks plain in the snow, going toward {x.toward}, {x.when}"),
     dict(when=lambda x: x.kind == "tracks" and x.snowed_over, sense="sight", p=0.6, tags=["travel"],
