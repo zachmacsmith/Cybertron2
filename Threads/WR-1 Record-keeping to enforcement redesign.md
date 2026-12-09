@@ -31,6 +31,7 @@ design drafted 8 Dec 2026 (proposal + full builder specification in docs/review/
 - under it: [[WB-1 Report-only CI for code|Report-only CI for code (WB-1)]] (active)
 - under it: [[WB-2 The replay safety net|The replay safety net (WB-2)]] (active)
 - under it: [[WB-3 records land|records land (WB-3)]] (done)
+- under it: [[WB-4 Direct-proof checks from neon's invariant proposal|Direct-proof checks from neon's invariant proposal (WB-4)]] (queued)
 
 
 ## Mentioned by
@@ -44,6 +45,7 @@ design drafted 8 Dec 2026 (proposal + full builder specification in docs/review/
 - [[WB-1 Report-only CI for code|Report-only CI for code (WB-1)]]
 - [[WB-2 The replay safety net|The replay safety net (WB-2)]]
 - [[WB-3 records land|records land (WB-3)]]
+- [[WB-4 Direct-proof checks from neon's invariant proposal|Direct-proof checks from neon's invariant proposal (WB-4)]]
 - [[CR-1 Package cut and gate placement conflict between generator redesign|Package cut and gate placement conflict between generator redesign (CR-1)]]
 - [[The run harness, and the experiment as its own layer|The run harness, and the experiment as its own layer]]
 - [[The kernel state, the chokepoint, goods, draws and the journal…|The kernel: state, the chokepoint, goods, draws and the journal…]]

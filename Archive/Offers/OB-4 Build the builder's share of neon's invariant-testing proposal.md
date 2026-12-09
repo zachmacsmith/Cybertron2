@@ -1,13 +1,13 @@
 ---
 id: OB-4
 kind: offer
-state: open
+state: closed
 updated: "2026-12-09"
 ---
 
 # Build the builder's share of neon's invariant-testing proposal (OB-4)
 
-*open · builder*
+*closed, by zach · builder*
 
 ## The offer
 
@@ -15,6 +15,8 @@ updated: "2026-12-09"
 **Default:** ask Zach
 
 **Default applies on:** 2026-12-11
+
+**Zach's answer:** Can you build the stuff that makes sense
 
 
 ## Linked
