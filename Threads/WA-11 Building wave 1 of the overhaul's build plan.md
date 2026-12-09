@@ -9,7 +9,7 @@ updated: "2026-12-09"
 
 *queued · arch · touched 9 Dec (today)*
 
-> **Next:** Offered to Zach (9 Dec): switch from the critique's knots to the feature-packages order: (1) the package form and its loader, no code moved; (2) wild moved into it slot by slot; (3) animals as the pilot, then the rest. Waiting on his go; meanwhile commit the wild signs move (wild/signs.py) once its checks pass.
+> **Next:** Zach's go (9 Dec): 'do that next and start moving features over to it'. Building the new spine on claude/arch-overhaul: a package loader and composition root that name no feature, kernel kept (state, apply, draws, journal); then wild moved in as the first package, slot by slot, its old wiring deleted in the same commits; then animals and the rest. Behaviour may change in its own commits ([[DA-18 The engine's restructure is built on one long-lived branch|DA-18]], [[DR-1 Substitute, don't layer|DR-1]]); identical hashes only for pure moves.
 
 ## What it is
 Building wave 1 of the overhaul's build plan: the joins (1.1 per-world context, 1.2 the scheduler of [[DA-16 Time within the day runs on a more general scheduler with clear…|DA-16]], 1.3 seed steps, 1.4 rows by feature), structural, one short branch and pull request per step, each leaving the behaviour check's six worlds and the act tour unchanged

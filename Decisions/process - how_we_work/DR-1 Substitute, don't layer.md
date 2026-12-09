@@ -29,6 +29,7 @@ conversation (8 Dec: "It doesn't matter that much if the worlds are 'byte-identi
 - [[QA-6 Whether worlds off the standard settings|Whether worlds off the standard settings (QA-6)]]
 - [[QA-31 The old prompt and the old learning path|The old prompt and the old learning path (QA-31)]]
 - [[WA-7 The overhaul's build plan|The overhaul's build plan (WA-7)]]
+- [[WA-11 Building wave 1 of the overhaul's build plan|Building wave 1 of the overhaul's build plan (WA-11)]]
 - [[OV-16 Cut the people stage to one build|Cut the people stage to one build (OV-16)]]
 - [[OV-28 Before the world format's design is changed again|Before the world format's design is changed again (OV-28)]]
 - [[The run harness, and the experiment as its own layer|The run harness, and the experiment as its own layer]]
