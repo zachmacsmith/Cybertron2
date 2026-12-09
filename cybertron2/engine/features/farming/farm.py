@@ -1021,7 +1021,8 @@ def ready(here, tech, key, a=None) -> str:
 # ---------------------------------------------------------------------- the night (engine side)
 def grazed_stubble(w) -> None:
     """Grazed stubble and fallow (D4-39), holding by holding: a field beasts grazed tonight (its parcel's "grazed" head, written by
-    herding) comes back toward the grazed level, once a night whatever the number of herds on it."""
+    herding) comes back toward the grazed level, once a night whatever the number of herds on it; a dead crop standing there
+    (D4-106) is eaten and trodden down (QA-88)."""
     r, level = w.p["farming"]["grazed"]
     dd = 1 - (1 - float(r)) ** (1 / grow_days(w.year_days(), "grain"))
     for pid, par in sorted(w.s["parcels"].items()):
@@ -1031,6 +1032,8 @@ def grazed_stubble(w) -> None:
         for hd, rc in records(field(w, pid)):
             if not rc.get("crop") and plots_of(w, pid, hd) > 0:
                 soil_now(w, par["node"], pid, hd, round(rc["fertility"] + dd * max(0.0, float(level) * base(par) - rc["fertility"]), 4))
+                if rc.get("dead"):
+                    dead_now(w, par["node"], pid, hd, None)
 
 
 def night(w, rec=None) -> dict:
