@@ -279,7 +279,7 @@ class Here:
         return HG.names_at(self._w, self.node, living)
 
     def herds_on(self, pid, living=False) -> list:
-        return HG.on_parcel(self._w, self.node, pid, living)
+        return list(HG.names_at(self._w, self.node, living, parcel=pid))
 
     def herd_parcel(self, hid):
         """The parcel of a herd here."""

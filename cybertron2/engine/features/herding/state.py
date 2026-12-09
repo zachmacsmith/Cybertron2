@@ -81,14 +81,10 @@ def at(w, node) -> dict:
     return {hid: h for hid, h in w.s["herds"].items() if h["node"] == node}
 
 
-def names_at(w, node, living=False) -> dict:
-    """{id: name} of the herds at a place."""
-    return {hid: h["name"] for hid, h in w.s["herds"].items() if h["node"] == node and (not living or head(h) > 0)}
-
-
-def on_parcel(w, node, pid, living=False) -> list:
-    """The ids of the herds at a place on this parcel."""
-    return [hid for hid, h in w.s["herds"].items() if h["node"] == node and h["parcel"] == pid and (not living or head(h) > 0)]
+def names_at(w, node, living=False, parcel=None) -> dict:
+    """{id: name} of the herds at a place (on this parcel, if one is given); with a beast in them, if living."""
+    return {hid: h["name"] for hid, h in w.s["herds"].items()
+            if h["node"] == node and (parcel is None or h["parcel"] == parcel) and (not living or head(h) > 0)}
 
 
 def exists(w, hid) -> bool:

@@ -1051,7 +1051,7 @@ def _crops(w, rec_):
         node = par["node"]
         if not turf and layout(w.claims_on(("parcel", pid)), par["size"]) != (whole(par), {r["holder"]: int(r["plots"]) for r in shares(par) if int(r["plots"]) > 0}):
             w.apply("shares", node, parcel=pid)                                # a claim ran out: the holdings follow (D2-163)
-        grazed = bool(HG.on_parcel(w, node, pid, living=True))                # beasts on it now (herding's query)
+        grazed = bool(HG.names_at(w, node, living=True, parcel=pid))          # beasts on it now (herding's query)
         gone = False
         for hd, rec in records(par):                                           # a crop for each holding (D2-172)
             c = rec.get("crop")
