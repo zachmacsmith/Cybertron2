@@ -77,13 +77,13 @@ def _fences(w, rec):
             continue
         fc = dict(fc)
         d = FENCES[fc["kind"]]
-        need = FM.fence_need(par, fc["kind"])["units"]
+        need = PA.fence_need(par, fc["kind"])["units"]
         p = (fc.get("pending") or {}).get(str(w.d))
         if p and p["led"] and not fc.get("built"):
             fc["units"] = round(fc["units"] + p["units"], 3)
             if fc["units"] >= need - 1e-6:
                 fc.update(built=True, level=2, gate="shut", mend=0.0, since=w.d)
-                w.event(par["node"], "fence", f"the {FM.fence_word(fc['kind'])} round {par['name']} is finished", about=[f"parcel:{pid}"],
+                w.event(par["node"], "fence", f"the {PA.fence_word(fc['kind'])} round {par['name']} is finished", about=[f"parcel:{pid}"],
                         salience=0.4, tags=["animals", "farming"])
                 rec["herds"].append(("fence", pid, fc["kind"]))
         fc["pending"] = {}

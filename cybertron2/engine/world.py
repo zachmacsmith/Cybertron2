@@ -860,7 +860,7 @@ def seed_places(w, spec) -> None:
             if p.get("fence"):                                                   # a fence round it (D2-130): {kind, level, gate}
                 fz = p["fence"]
                 from cybertron2.engine.features.farming import farm as FM
-                need = FM.fence_need(par, fz.get("kind", "wood"))["units"]
+                need = PA.fence_need(par, fz.get("kind", "wood"))["units"]
                 par["fence"] = {"kind": fz.get("kind", "wood"), "units": need, "level": int(fz.get("level", 2)), "built": True,
                                 "gate": fz.get("gate", "shut"), "mend": float(fz.get("mended", 0.25)) * need,   # kept this season
                                 "pending": {}, "since": -1}

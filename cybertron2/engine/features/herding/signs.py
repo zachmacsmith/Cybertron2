@@ -9,6 +9,7 @@ from types import SimpleNamespace
 
 from cybertron2.engine.features.farming import farm as FM                     # a crop beasts have been in (item 2's pair)
 from cybertron2.engine.features.herding import state as HG
+from cybertron2.engine.owners import parcels as PA
 from cybertron2.engine.signs import context, event_context, spot_rows
 from cybertron2.engine.world import num_word
 
@@ -259,7 +260,7 @@ def fence_context(w, pid):
     par = w.s["parcels"][pid]
     fc = par.get("fence") or {}
     kind = fc.get("kind", "wood")
-    need = FM.fence_need(par, kind)["units"]
+    need = PA.fence_need(par, kind)["units"]
     built = bool(fc.get("built"))
     lvl = int(fc.get("level", 0))
     frac = min(1.0, float(fc.get("units", 0.0)) / need) if need else 0.0

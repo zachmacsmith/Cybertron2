@@ -26,7 +26,7 @@ from cybertron2.engine.data import CROP_OF, CROPS, FENCES, ITEMS, SEED_CROP, TEC
 from cybertron2.engine.here import Refused, show
 from cybertron2.engine.outcomes import Bern
 
-from cybertron2.engine.features.herding.api import ROLE_WORD, head  # the herds' queries farm reads
+from cybertron2.engine.features.herding.api import ROLE_WORD  # the herds' queries farm reads
 
 
 # ---------------------------------------------------------------------- crops: shared arithmetic
@@ -622,25 +622,13 @@ def _works(here, mind, tech, key, place_name, out, mult, a, y):
     return 0.0, None, f"You worked on the {_works_word(y)} of {place_name}{how}.", ("parcel", key)
 
 
-# ---------------------------------------------------------------------- fences round a parcel and gates (D2-130, D2-132)
-def fence_need(par, kind) -> dict:
-    """What a whole fence of this kind round this parcel takes: work units and materials, x the square root of its size."""
-    d = FENCES[kind]
-    r = math.sqrt(max(1.0, float(par["size"])))
-    return {"units": float(d["units"]) * r, "inputs": {i: q * r for i, q in d["inputs"].items()}}
-
-
-def fence_word(kind) -> str:
-    return FENCES[kind]["words"][0]
-
-
 def _fence(here, mind, tech, key, place_name, out, mult, a, y):
     """Fencing as a field work (D2-130): materials go in with the work, in proportion; a wall's work counts on a day one who knows
     walling works on it. Work on a whole fence is mending (a quarter of the build a year keeps it: D4-114); on a gappy one it restores it."""
     par = here.parcels()[key]
     kind = y["fence"]
     fc = dict(par.get("fence") or {})
-    need = fence_need(par, kind)
+    need = PA.fence_need(par, kind)
     if not fc or fc.get("kind") != kind:
         fc = {"kind": kind, "units": 0.0, "level": 0, "built": False, "gate": "shut", "mend": 0.0, "pending": {}}
     elif fc.get("level", 0) <= 0 and fc.get("built"):                          # fallen: repaired from what stands (D4-114)
@@ -648,7 +636,7 @@ def _fence(here, mind, tech, key, place_name, out, mult, a, y):
               "gate": "shut", "mend": 0.0, "pending": {}}
     from cybertron2.engine import acting as AC
     AC.consume(here, {i: round(q / need["units"] * mult, 3) for i, q in need["inputs"].items()}, extra=AC.source(here, a.get("for") and here.household(), out))
-    word = fence_word(kind)
+    word = PA.fence_word(kind)
     led = FENCES[kind].get("led")
     leads = not led or KN.level(mind, led) in ("capable", "known")
     if fc["built"]:
@@ -971,9 +959,9 @@ def ready(here, tech, key, a=None) -> str:
         fc = p.get("fence") or {}
         kind = t["yield"]["fence"]
         if fc.get("built") and fc.get("level", 0) > 0 and fc.get("kind") != kind:
-            return f"there is already a {fence_word(fc['kind'])} round {p['name']}"
-        if fc.get("built") and fc.get("level", 0) >= 2 and float(fc.get("mend", 0.0)) >= float(FENCES[kind]["mend"]) * fence_need(p, kind)["units"] - 1e-6:
-            return f"the {fence_word(kind)} round {p['name']} is whole and mended this year"
+            return f"there is already a {PA.fence_word(fc['kind'])} round {p['name']}"
+        if fc.get("built") and fc.get("level", 0) >= 2 and float(fc.get("mend", 0.0)) >= float(FENCES[kind]["mend"]) * PA.fence_need(p, kind)["units"] - 1e-6:
+            return f"the {PA.fence_word(kind)} round {p['name']} is whole and mended this year"
     if y == "gate":
         fc = p.get("fence") or {}
         if not fc.get("built") or fc.get("level", 0) <= 0:
@@ -1049,7 +1037,7 @@ def _crops(w, rec_):
         node = par["node"]
         if not turf and layout(w.claims_on(("parcel", pid)), par["size"]) != (whole(par), {r["holder"]: int(r["plots"]) for r in shares(par) if int(r["plots"]) > 0}):
             w.apply("shares", node, parcel=pid)                                # a claim ran out: the holdings follow (D2-163)
-        grazed = any(h["parcel"] == pid and head(h) > 0 for h in w.s["herds"].values())
+        grazed = bool(HG.on_parcel(w, node, pid, living=True))                # beasts on it now (herding's query)
         gone = False
         for hd, rec in records(par):                                           # a crop for each holding (D2-172)
             c = rec.get("crop")

@@ -9,6 +9,10 @@ those owners meet. A leaf: it knows the store only.
 """
 from __future__ import annotations
 
+import math
+
+from cybertron2.engine.data import FENCES
+
 
 def _set(w, at, pid, field, value):
     w.apply("set", at, ref=("parcel", pid), field=field, value=value)
@@ -159,3 +163,15 @@ def slaughtered(w, at, pid, kill) -> None:
 def fought(w, at, pid, fights) -> None:
     """Fights on it tonight (D4-74)."""
     _today(w, at, pid, "fight", "fights", fights)
+
+
+# ---------------------------------------------------------------------- fences round a parcel and gates (D2-130, D2-132)
+def fence_need(par, kind) -> dict:
+    """What a whole fence of this kind round this parcel takes: work units and materials, x the square root of its size."""
+    d = FENCES[kind]
+    r = math.sqrt(max(1.0, float(par["size"])))
+    return {"units": float(d["units"]) * r, "inputs": {i: q * r for i, q in d["inputs"].items()}}
+
+
+def fence_word(kind) -> str:
+    return FENCES[kind]["words"][0]
