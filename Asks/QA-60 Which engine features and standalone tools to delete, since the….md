@@ -12,7 +12,7 @@ updated: "2026-12-09"
 ## The question
 The coverage run found only 48 truly dead statements in the engine. The rest of its ~37,500 lines is working features that the bot runs do not exercise. Standalone pieces with no importer in the package: chronicle.py (149 lines, no tests), variants.py (68, one test), fuel_budget.py (307), infra/privacy.py (335; the old dataset scan). Lightly used features: human play (api.py 189 and play.html 303), the branch arms (branch.py 177), the read views (view.py 228, views.py 231; c2viz reads them), barter (exchange.py 301), converse.py (77), and roads (roads.py 864; landmark stops, gathering on the way, the road network). Each cut removes its tests and any world-file keys that use it. Recommended: delete chronicle, variants and fuel_budget now; keep privacy only if runs still go to the public dataset; Zach to say for each of human play, branch arms, barter and roads whether it stays.
 
-**Recommended:** delete chronicle.py, variants.py and the unused privacy.py now (exchange.publish scans with its own gate); fuel_budget.py stays unless the world makers no longer use it; Zach to say whether human play and branch arms stay
+**Recommended:** delete chronicle.py now; keep variants.py (the package design's one-village filter, feature_packages.md §4.3 seed slot, uses it); delete privacy.py only after checking exchange.scan covers what it scans; Zach to say whether human play and branch arms stay
 
 **Default:** nothing is deleted without Zach's word; the restructure goes on
 
