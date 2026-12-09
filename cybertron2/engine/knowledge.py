@@ -266,11 +266,9 @@ def ready(here, tech, kind, key, a=None) -> str:
             if why is not None:
                 return why
         if d in RESOURCES and d not in p["res"]:                              # any stock the data names (D4-103)
-            return f"there is no {({'plants': 'wild food', 'grass': 'grass to cut', 'dead': 'dead wood', 'young': 'young growth', 'willow': 'willow to cut', 'shallows': 'shallow water to fish'}).get(d, d)} at {p['name']}"
+            return f"there is no {({'plants': 'wild food', 'grass': 'grass to cut', 'willow': 'willow to cut', 'shallows': 'shallow water to fish'}).get(d, d)} at {p['name']}"
         if d == "willow" and p["res"][d]["S"] < 0.5:
             return f"the willow at {p['name']} is cut back: no rods left worth cutting until spring"
-        if d in ("dead", "young") and p["res"][d]["S"] < 0.5:
-            return f"there is no {'dead wood' if d == 'dead' else 'young growth'} left to take at {p['name']}"
         if d == "grass" and p["res"][d]["S"] <= 0.2 * p["res"][d]["K"]:
             return f"{p['name']} is grazed too short to cut"
         if d == "dung" and p["res"][d]["S"] < 1:
@@ -283,8 +281,6 @@ def ready(here, tech, kind, key, a=None) -> str:
             return f"the fish at {p['name']} are fished out for now"
         if d == "shallows" and p["res"][d]["S"] <= (here.p["refuge"] + 0.02) * p["res"][d]["K"]:   # never "no fish" (u2 §4.6)
             return f"the shallows of {p['name']} are fished out for now, and nothing is running"
-        if d == "wood" and p["res"][d]["S"] <= 0.5:
-            return f"there is no standing timber left in {p['name']}"
         if y == "sow" and p.get("crop") and p["crop"].get("left", 0) > 1e-9:
             return f"{p['name']} already has a crop in it"
         if y in ("crop", "tend"):

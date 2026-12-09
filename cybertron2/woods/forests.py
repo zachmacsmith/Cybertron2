@@ -56,6 +56,18 @@ def stocks(cover: str, size: int, state: dict, year: float) -> dict:
 
 
 # ---------------------------------------------------------------------- the work
+CALLED = {"dead": "dead wood", "young": "young growth"}                      # a stock missing, in words (the trees: "wood")
+
+
+def ready(here, tech, t, key, p, d):
+    """The woods' stocks as work meets them (`work.ready`): none on the parcel, or too little left to take (D2-156)."""
+    if d not in ("wood", "young", "dead"):
+        return None
+    if d not in p["res"]:
+        return f"there is no {CALLED.get(d, d)} at {p['name']}"
+    if d == "wood":
+        return f"there is no standing timber left in {p['name']}" if p["res"][d]["S"] <= 0.5 else None
+    return f"there is no {CALLED[d]} left to take at {p['name']}" if p["res"][d]["S"] < 0.5 else None
 def extra(w) -> None:
     """What felling leaves (`work.extra`): its branches as dead wood on the parcel (D2-156), a quarter of the timber got."""
     if w.tech == "fell" and w.got > 0:
