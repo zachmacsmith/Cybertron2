@@ -49,3 +49,20 @@ Zach's instruction (9 Dec), kept here so the run can be re-read after any compac
 ## Log
 
 (Milestones are appended below as they close.)
+
+### Milestone 1 (WA-13): the ratchets, closed 9 Dec
+
+`tools/arch_measure.py` (counts on the syntax tree) and `tests/test_arch_ownership.py` (ceilings that only fall), commit a5ac7d3f5.
+
+| record | writes outside its owner | reads outside its owner |
+|---|---|---|
+| containers (goods) | 175 | 196 |
+| parcels | 105 | 382 |
+| people | 86 | 221 |
+| buildings | 83 | 352 |
+| herds | 42 | 85 |
+
+Largest import cycle 44 modules; imports inside functions 1135; wild into the engine 146 statements naming 27 modules; wild's slot
+kinds 44. What counts as a write: any store, delete or mutating call through `w.s`, an alias of it, a view's live records or a name
+bound to any of these, and every primitive by the kind it changes; a write through a function's parameter is not seen (the
+measure's known blind spot).
