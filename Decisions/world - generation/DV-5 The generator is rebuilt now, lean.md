@@ -22,6 +22,7 @@ conversation (8 Dec: "8 Dec: 'It doesn't matter that much if the worlds are byte
 
 ## Mentioned by
 - [[WV-7 The generator redesign's design package|The generator redesign's design package (WV-7)]]
+- [[WV-12 Design (no build)|Design (no build) (WV-12)]]
 - [[OV-15 Build richness with A4|Build richness with A4 (OV-15)]]
 - [[OV-22 Refuse by name the two place pins the generator accepts and never…|Refuse by name the two place pins the generator accepts and never… (OV-22)]]
 - [[The satellites builders, analyses, players and readers outside the…|The satellites: builders, analyses, players and readers outside the…]]

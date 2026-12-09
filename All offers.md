@@ -13,7 +13,7 @@
 - [[O-206 A separate session that only runs the 200-day monoculture arms|A separate session that only runs the 200-day monoculture arms (O-206)]] (open)
 - [[O-205 A salience test of the fixed prompt|A salience test of the fixed prompt (O-205)]] (open)
 - [[O-203 A pre-generation check in the monoculture maker|A pre-generation check in the monoculture maker (O-203)]] (open)
-- [[OV-23 Scope the broader generator build as one proposal|Scope the broader generator build as one proposal (OV-23)]] (open)
+- [[OV-24 Scope A5 (the engine reads the built world) properly, for arch's seed…|Scope A5 (the engine reads the built world) properly, for arch's seed… (OV-24)]] (open)
 - [[OV-22 Refuse by name the two place pins the generator accepts and never…|Refuse by name the two place pins the generator accepts and never… (OV-22)]] (open)
 - [[OV-21 Fix the backward people build's two faults found in the comparison|Fix the backward people build's two faults found in the comparison (OV-21)]] (open)
 - [[OV-20 Evaluate the two people builds|Evaluate the two people builds (OV-20)]] (open)
@@ -31,7 +31,7 @@
 - [[OA-2 Build the economy atlas as a reader|Build the economy atlas as a reader (OA-2)]] (open)
 - [[O-1 A first wiki generated from the spec as it stands, as a private page…|A first wiki generated from the spec as it stands, as a private page… (O-1)]] (open)
 
-## Closed (39)
+## Closed (40)
 - [[O-221 Rerun the Opus-heads arms on the code their worlds' 5.5 arms ran on|Rerun the Opus-heads arms on the code their worlds' 5.5 arms ran on (O-221)]]
 - [[O-220 Run all-Haiku 5.5 controls of Fallowmere|Run all-Haiku 5.5 controls of Fallowmere (O-220)]]
 - [[O-218 Publish the finished runs not yet on Hugging Face|Publish the finished runs not yet on Hugging Face (O-218)]]
@@ -42,6 +42,7 @@
 - [[O-204 Read World 0b's agents' own reasoning on days they could have tried…|Read World 0b's agents' own reasoning on days they could have tried… (O-204)]]
 - [[O-202 Build the farmer, herder and miller seeded lines|Build the farmer, herder and miller seeded lines (O-202)]]
 - [[O-201 Build World 0's maker|Build World 0's maker (O-201)]]
+- [[OV-23 Scope the broader generator build as one proposal|Scope the broader generator build as one proposal (OV-23)]]
 - [[OV-16 Cut the people stage to one build|Cut the people stage to one build (OV-16)]]
 - [[OV-14 Split the built world into one layer file per stage|Split the built world into one layer file per stage (OV-14)]]
 - [[OA-13 Undo the comparison's carries that are outdated|Undo the comparison's carries that are outdated (OA-13)]]

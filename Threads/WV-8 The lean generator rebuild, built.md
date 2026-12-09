@@ -46,6 +46,7 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - under it: [[OV-19 Propose to 37.4 and arch|Propose to 37.4 and arch (OV-19)]] (open)
 - under it: [[OV-20 Evaluate the two people builds|Evaluate the two people builds (OV-20)]] (open)
 - under it: [[OV-21 Fix the backward people build's two faults found in the comparison|Fix the backward people build's two faults found in the comparison (OV-21)]] (open)
+- under it: [[OV-24 Scope A5 (the engine reads the built world) properly, for arch's seed…|Scope A5 (the engine reads the built world) properly, for arch's seed… (OV-24)]] (open)
 - under it: [[QV-14 Whether a generated world whose households fail the run gate is…|Whether a generated world whose households fail the run gate is… (QV-14)]] (open)
 - under it: [[QV-15 Whether every farming household keeps a cow or two on the common, or…|Whether every farming household keeps a cow or two on the common, or… (QV-15)]] (open)
 - under it: [[QV-16 Whether knowledge|Whether knowledge (QV-16)]] (open)
@@ -54,6 +55,7 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - under it: [[WV-9 A sweep of about 100 generated worlds, looked over for gaps|A sweep of about 100 generated worlds, looked over for gaps (WV-9)]] (queued)
 - under it: [[WV-10 Design (no build)|Design (no build) (WV-10)]] (queued)
 - under it: [[WV-11 The ensemble tool|The ensemble tool (WV-11)]] (queued)
+- under it: [[WV-12 Design (no build)|Design (no build) (WV-12)]] (paused)
 
 
 ## Mentioned by
@@ -76,6 +78,7 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - [[WV-9 A sweep of about 100 generated worlds, looked over for gaps|A sweep of about 100 generated worlds, looked over for gaps (WV-9)]]
 - [[WV-10 Design (no build)|Design (no build) (WV-10)]]
 - [[WV-11 The ensemble tool|The ensemble tool (WV-11)]]
+- [[WV-12 Design (no build)|Design (no build) (WV-12)]]
 - [[LV-1 Generator caching|Generator caching (LV-1)]]
 - [[LV-2 A lake or river village draws no fisher|A lake or river village draws no fisher (LV-2)]]
 - [[LV-3 Make generation fast|Make generation fast (LV-3)]]
@@ -90,6 +93,7 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - [[OV-19 Propose to 37.4 and arch|Propose to 37.4 and arch (OV-19)]]
 - [[OV-20 Evaluate the two people builds|Evaluate the two people builds (OV-20)]]
 - [[OV-21 Fix the backward people build's two faults found in the comparison|Fix the backward people build's two faults found in the comparison (OV-21)]]
+- [[OV-24 Scope A5 (the engine reads the built world) properly, for arch's seed…|Scope A5 (the engine reads the built world) properly, for arch's seed… (OV-24)]]
 - [[Proposal a world as a built artefact what a world is, how it is…|Proposal: a world as a built artefact: what a world is, how it is…]]
 - [[The world record's shape and its version|The world record's shape and its version]]
 - [[07 The build plan (short)|07: The build plan (short)]]

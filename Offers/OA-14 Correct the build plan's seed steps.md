@@ -19,3 +19,7 @@ updated: "2026-12-09"
 
 ## Linked
 - parent: [[WA-11 Building wave 1 of the overhaul's build plan|Building wave 1 of the overhaul's build plan (WA-11)]]
+
+
+## Mentioned by
+- [[OV-24 Scope A5 (the engine reads the built world) properly, for arch's seed…|Scope A5 (the engine reads the built world) properly, for arch's seed… (OV-24)]]

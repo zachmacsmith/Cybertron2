@@ -21,7 +21,7 @@ started
 ## Linked
 - parent: [[WV-8 The lean generator rebuild, built|The lean generator rebuild, built (WV-8)]]
 - under it: [[LV-3 Make generation fast|Make generation fast (LV-3)]] (open)
-- under it: [[OV-23 Scope the broader generator build as one proposal|Scope the broader generator build as one proposal (OV-23)]] (open)
+- under it: [[OV-23 Scope the broader generator build as one proposal|Scope the broader generator build as one proposal (OV-23)]] (closed)
 - under it: [[QV-21 The generator's knobs|The generator's knobs (QV-21)]] (open)
 - under it: [[QV-22 The range tool's scope|The range tool's scope (QV-22)]] (open)
 
