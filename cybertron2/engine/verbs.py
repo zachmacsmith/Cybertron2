@@ -1132,7 +1132,7 @@ def _make(here, mind, a, party):
         b = here.buildings().get(site[1]) if site and site[0] == "building" else None
         fac = WE.factor(here.p, b, fits, here.day, here.year_days()) if fits else 1.0    # a worn fitting works at half (D4-103)
         worn_fac = fac
-        for f in PKG.calls("fitting_rate") if b is not None else ():          # a package's own (`fitting_rate`): a mill's head of water
+        for f in PKG.hook("building.fitting_rate") if b is not None else ():          # a package's own (`building.fitting_rate`): a mill's head of water
             fac *= f(here, b, fits)
         mult = LR.try_row(here, tech, lvl)["inputs"] * (1.0 if fac == 1.0 else fac)
         while k > 1 and KN.shortfall(here, mind, tech, mult * k, extra=extra):   # as many pieces as the materials to hand allow

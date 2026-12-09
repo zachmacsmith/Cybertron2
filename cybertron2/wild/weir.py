@@ -237,7 +237,7 @@ def set_gap(here, mind, a):
     return f"The gap of {b['name']} is now {to}: {what}."
 
 
-# ---------------------------------------------------------------------- as a building is seen (the `building_lines` slot)
+# ---------------------------------------------------------------------- as a building is seen (the `building.line` point)
 def building_line(here, b) -> str:
     """A weir's or a mill's gap as it stands, a weir's sections and its crew (brief 5 §3, §3a; D2-210)."""
     out = ""

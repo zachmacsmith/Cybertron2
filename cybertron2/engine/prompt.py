@@ -250,7 +250,7 @@ def building_line(here, bid) -> str:
         wk = b.get("works")
         if wk:
             head += f"; {V._works_words(wk)} under way"
-    head += "".join(f(here, b) for f in PKG.calls("building_lines"))      # a package's own: a weir's gap and sections
+    head += "".join(f(here, b) for f in PKG.hook("building.line"))      # a package's own: a weir's gap and sections
     desc = (b.get("description") or {}).get("text")
     return head + (f"; held by {held}" if held else "") + (f"; its builders' words: \u201c{BL.cap_text(desc, 'description')}\u201d" if desc else "")
 
