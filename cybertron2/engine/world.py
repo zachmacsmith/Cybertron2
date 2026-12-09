@@ -824,7 +824,7 @@ PRIMITIVES.update({                                                            #
 def seed_places(w, spec) -> None:
     """Places, their parcels and what lies on them; parcels adjoin both ways."""
     s = w.s
-    stocked = PKG.calls("stocked")                                     # a package's switches on what is stocked (`stocked`)
+    stocked = PKG.hook("place.stocked")                                     # a package's switches on what is stocked (`place.stocked`)
     farming = PK.on({"pack": "farming"}, PK.of(w))                   # farming switched off: no field works or crop (W-69)
     for nid, n in spec["nodes"].items():
         s["nodes"][nid] = {"name": n["name"], "text": n.get("text", ""), "unexplored": bool(n.get("unexplored"))}      # D4-47

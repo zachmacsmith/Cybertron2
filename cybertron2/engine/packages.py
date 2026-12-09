@@ -15,19 +15,17 @@ The slots, each built when a feature first needed it (target.md §15 item 6), an
 | `day` | {point: ref or refs}: a package's parts of the day: at dawn, the plans, an act's cost, after the acts, a lesson, a bot's units left |
 | `signs` | {point: ref or refs}: what a package adds to the signs: at a place, on a parcel, a parcel's context, after the facts, how a kill is read, the readings one has |
 | `building` | {point: ref or refs}: a package's parts of buildings: a building's line as seen, a rate at its fittings |
+| `place` | {point: ref or refs}: what a package says of a place's state: water in spate, rats about, a stock stocked at a world's making |
 | `yields` | (kind, ref): a technique's yield kind and its handler (work.Work) | verbs._technique |
 | `renewal` | (name, {rule, context?, after?}): a nightly renewal rule, one record (`RECORDS`) | renewal |
 | `monuments` | (monument, {site?, upgrade?, repair?, sound?, broke_signs?}): a monument kind's own parts, one record (`RECORDS`) | verbs, knowledge, signs (`keyed`) |
 | `when` | (key, ref (here, value) -> bool): a condition a sign row's `when` may name | perceive |
-| `spate` | refs (w, parcel id) -> bool: water in spate or flood on a parcel tonight | process._ground_night |
-| `rats` | refs (w, node) -> rats a km2 about a place | stores.rats_at |
 | `faces` | (verb, ref (argument maker) -> [faces]): faces a package adds to a core act | verbs.VERB |
 | `who` | (name, ref (here) -> bool): a condition a shape may name | iface.allowed |
 | `builds` | modules with reads(what), build(here, mind, a, party, what), left(here, what, a): parts a package builds | verbs._build |
 | `sets` | modules with sets(thing), set_gap(here, mind, a), set_cost(here, a): things a package sets | verbs._set, verbs.cost |
 | `goods_kinds` | (kind, ref () -> goods): goods added to a kind a book's rule may name, or a kind added | book.kind_goods |
 | `seed` | (name, ref (w, spec), after): a step of a world's making, after the named core step | world.seed_steps |
-| `stocked` | refs (spec, stock key) -> bool: whether a parcel's stock is stocked at a world's making | world.seed_places |
 | `bot_policies` | modules registering livelihood policies (bots_livelihood.policy) when read | bots_livelihood |
 """
 from __future__ import annotations
@@ -48,6 +46,7 @@ class Package:
     night: tuple = ()
     here: tuple = ()
     yields: tuple = ()
+    place: dict = field(default_factory=dict)
     building: dict = field(default_factory=dict)
     signs: dict = field(default_factory=dict)
     day: dict = field(default_factory=dict)
@@ -55,15 +54,12 @@ class Package:
     renewal: tuple = ()
     monuments: tuple = ()
     when: tuple = ()
-    spate: tuple = ()
-    rats: tuple = ()
     faces: tuple = ()
     who: tuple = ()
     builds: tuple = ()
     sets: tuple = ()
     goods_kinds: tuple = ()
     seed: tuple = ()
-    stocked: tuple = ()
     bot_policies: tuple = ()
 
 
@@ -105,6 +101,9 @@ HOOKS = {
               "practised": 1},         # (mind) -> set: readings a package gives one (a row's knows)
     "building": {"line": 2,             # (here, building) -> words: added to a building's line as anyone sees it
                  "fitting_rate": 3},    # (here, building, fittings) -> factor: a rate on work at a building's fittings
+    "place": {"spate": 2,       # (w, parcel id) -> bool: water in spate or flood on a parcel tonight
+              "rats": 2,        # (w, node) -> rats a km2 about a place
+              "stocked": 2},    # (spec, stock key) -> bool: whether a parcel's stock is stocked at a world's making
 }
 
 _LOADED: tuple | None = None

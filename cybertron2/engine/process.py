@@ -383,7 +383,7 @@ def night(w, rec) -> None:
 def _ground_night(w, rec, pid, cids) -> None:
     """Retting on a parcel: in water a spate or flood at the river washes a share away (the night not counted); on the grass none."""
     from cybertron2.engine import packages as PKG
-    spate = any(f(w, pid) for f in PKG.calls("spate"))                      # a package's own (`spate`): the river in spate there
+    spate = any(f(w, pid) for f in PKG.hook("place.spate"))                      # a package's own (`place.spate`): the river in spate there
     node = w.s["parcels"][pid]["node"]
     for x in cids:
         c = w.s["containers"][x]

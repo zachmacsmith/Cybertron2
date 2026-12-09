@@ -259,7 +259,7 @@ def illness(w, name) -> float:
 
 def rats_at(w, node) -> float:
     from cybertron2.engine import packages as PKG
-    return sum(f(w, node) for f in PKG.calls("rats")) if node is not None else 0.0   # the packages' rats there (`rats`)
+    return sum(f(w, node) for f in PKG.hook("place.rats")) if node is not None else 0.0   # the packages' rats there (`place.rats`)
 
 
 # ---------------------------------------------------------------------------------------------------------------------- words
