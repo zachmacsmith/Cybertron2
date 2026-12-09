@@ -28,7 +28,7 @@ updated: "2026-12-08"
 ## Mentioned by
 - [[QV-13 The design package's five decisions beyond QV-12|The design package's five decisions beyond QV-12 (QV-13)]]
 - [[WV-6 The generator redesign|The generator redesign (WV-6)]]
-- [[OV-24 Scope A5 (the engine reads the built world) properly, for arch's seed…|Scope A5 (the engine reads the built world) properly, for arch's seed… (OV-24)]]
+- [[OV-24 A5 (the engine reads the built world), schema first|A5 (the engine reads the built world), schema first (OV-24)]]
 - [[00 The frame for the design package (shared conventions)|00: The frame for the design package (shared conventions)]]
 - [[01 The world format the built world on disk, field by field|01: The world format: the built world on disk, field by field]]
 - [[02 The statement the one file an author writes to ask for a world|02: The statement: the one file an author writes to ask for a world]]

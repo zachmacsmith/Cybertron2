@@ -13,7 +13,7 @@
 - [[O-206 A separate session that only runs the 200-day monoculture arms|A separate session that only runs the 200-day monoculture arms (O-206)]] (open)
 - [[O-205 A salience test of the fixed prompt|A salience test of the fixed prompt (O-205)]] (open)
 - [[O-203 A pre-generation check in the monoculture maker|A pre-generation check in the monoculture maker (O-203)]] (open)
-- [[OV-24 Scope A5 (the engine reads the built world) properly, for arch's seed…|Scope A5 (the engine reads the built world) properly, for arch's seed… (OV-24)]] (open)
+- [[OV-24 A5 (the engine reads the built world), schema first|A5 (the engine reads the built world), schema first (OV-24)]] (open)
 - [[OV-22 Refuse by name the two place pins the generator accepts and never…|Refuse by name the two place pins the generator accepts and never… (OV-22)]] (open)
 - [[OV-21 Fix the backward people build's two faults found in the comparison|Fix the backward people build's two faults found in the comparison (OV-21)]] (open)
 - [[OV-20 Evaluate the two people builds|Evaluate the two people builds (OV-20)]] (open)

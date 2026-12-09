@@ -22,4 +22,4 @@ updated: "2026-12-09"
 
 
 ## Mentioned by
-- [[OV-24 Scope A5 (the engine reads the built world) properly, for arch's seed…|Scope A5 (the engine reads the built world) properly, for arch's seed… (OV-24)]]
+- [[OV-24 A5 (the engine reads the built world), schema first|A5 (the engine reads the built world), schema first (OV-24)]]
