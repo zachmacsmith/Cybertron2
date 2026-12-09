@@ -158,6 +158,7 @@
 - [[LA-4 One-off events on the scheduler|One-off events on the scheduler (LA-4)]] (open)
 - [[LA-3 Rewinding or forking a run with an evening or a night's urgent call…|Rewinding or forking a run with an evening or a night's urgent call… (LA-3)]] (open)
 - [[LB-3 The behaviour CI job takes 10 to 15 minutes since 9 Dec|The behaviour CI job takes 10 to 15 minutes since 9 Dec (LB-3)]] (open)
+- [[LR-3 A thread has no log of reports|A thread has no log of reports (LR-3)]] (open)
 - [[LV-3 Make generation fast|Make generation fast (LV-3)]] (open)
 - [[L-2 Scavengers, with wild animals that attack herds and hunters and are…|Scavengers, with wild animals that attack herds and hunters and are… (L-2)]] (open)
 - [[LA-2 Gear's wear is lost at death|Gear's wear is lost at death (LA-2)]] (open)

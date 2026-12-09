@@ -46,5 +46,6 @@ started
 - [[WA-8 Building phase 0 of the overhaul's build plan|Building phase 0 of the overhaul's build plan (WA-8)]]
 - [[WR-2 A review of the engine's overhaul against its design and build plan|A review of the engine's overhaul against its design and build plan (WR-2)]]
 - [[LR-1 Jobs written several times whose copies disagree, each to be made one…|Jobs written several times whose copies disagree, each to be made one… (LR-1)]]
+- [[LR-3 A thread has no log of reports|A thread has no log of reports (LR-3)]]
 - [[OA-14 Correct the build plan's seed steps|Correct the build plan's seed steps (OA-14)]]
 - [[CR-2 The build plan against the overhaul branch|The build plan against the overhaul branch (CR-2)]]
