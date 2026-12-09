@@ -1233,7 +1233,7 @@ def _regime_kills(w, m, st) -> None:
 
 
 def _shares(out, real, m) -> dict:
-    """What share of each home's standing crop and store the wild kinds ate tonight, for the signs (signs._wild_eaten)."""
+    """What share of each home's standing crop and store the wild kinds ate tonight, for the signs (wild/signs.py eaten)."""
     res = {}
     for i, nd in enumerate(m.nodes):
         if not m.home[i]:

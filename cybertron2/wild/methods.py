@@ -2,7 +2,7 @@
 
 Each method is a TECHNIQUES row of the engine's usual shape (verb, label, aliases, `at`, units, `crew`, `gear`, `untaught`,
 `reads_as`, `yield`), with two fields read only here, at load: `needs` (traits a target must have) and `favours` (traits that raise
-the match, by a factor). `build` writes each method's `yield.takes` from them against the kinds' traits (kinds.TRAITS), so
+the match, by a factor). `technique_rows` writes each method's `yield.takes` from them against the kinds' traits (kinds.TRAITS), so
 `wild.take` runs as before on a generated table. No method row names a kind; a kind's own row may carry `taken.calibrate:
 {method: x}` (at most one, with a comment).
 

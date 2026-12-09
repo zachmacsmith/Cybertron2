@@ -243,7 +243,7 @@ def test_a_party_on_the_last_stretch_in_is_seen_from_the_village():
 
 
 def test_fowl_come_back_on_the_thaw_and_fowlers_see_fewer_after_a_great_freeze(monkeypatch):
-    from cybertron2.engine import signs as SG2, wild as WL2
+    from cybertron2.engine import wild as WL2
     w = world()
     w.s["day"] = max(1, w.d)
     monkeypatch.setattr(WL2, "frozen_run", lambda w_, node, day=None, most=6: 0 if day == w.d else 6)
@@ -251,7 +251,8 @@ def test_fowl_come_back_on_the_thaw_and_fowlers_see_fewer_after_a_great_freeze(m
     ri = next(i for i, a in enumerate(m.ids) if land["areas"][a]["kind"] == "ring" and land["areas"][a]["node"] == "Meresby")
     w.s["wild"]["state"]["pop"]["wildfowl"][ri] = 40.0                          # fowl in the ring, water in it
     out = []
-    SG2._wild_thaw(Here(w, "Ralf"), lambda about, text, sal, *a, **k: out.append((text, k)))
+    from cybertron2.wild import signs as WS
+    WS.thaw(Here(w, "Ralf"), lambda about, text, sal, *a, **k: out.append((text, k)))
     assert out
     if True:
         assert any("back on the water" in t and "fewer" not in t and k.get("lay") == "net" for t, k in out)
@@ -259,7 +260,7 @@ def test_fowl_come_back_on_the_thaw_and_fowlers_see_fewer_after_a_great_freeze(m
 
 
 def test_traps_crammed_full_in_a_run_are_seen_by_their_setter(monkeypatch):
-    from cybertron2.engine import signs as SG2, wild as WL2
+    from cybertron2.engine import wild as WL2
     from cybertron2.wild import runs as RU2
     w = World(copy.deepcopy(load_spec("cybertron2/specs/water/river.yaml")))
     w.s["today"] = DY.blank_today()
@@ -270,6 +271,7 @@ def test_traps_crammed_full_in_a_run_are_seen_by_their_setter(monkeypatch):
     w.s["containers"][cid]["goods"]["fish"] = 10.0                             # a trap's hold, 10 kg (D2-258; was 3 food)
     monkeypatch.setattr(RU2, "today", lambda m, st, day: [{"g": f"v:{node}", "k": "eel", "dir": "down", "n": 9.0}])
     out = []
-    SG2._wild_river(Here(w, who), lambda about, text, sal, *a, **k: out.append((text, k)))
+    from cybertron2.wild import signs as WS
+    WS.river(Here(w, who), lambda about, text, sal, *a, **k: out.append((text, k)))
     full = [(t, k) for t, k in out if "crammed full" in t]
     assert full and full[0][1].get("only") == [who]

@@ -392,7 +392,6 @@ def test_the_otter_is_a_kind_of_the_water_taken_at_its_holt():
 
 # ---------------------------------------------------------------------- signs (§3.5, §3a.5)
 def test_the_run_and_the_held_fish_are_seen_at_the_water(river, monkeypatch):
-    from cybertron2.engine import signs as SG
     w = fresh(river)
     pulse(w, "Millham", kind="salmon", n=30.0, dir_="up", to="x")
     st = w.s["wild"]["state"]
@@ -401,7 +400,8 @@ def test_the_run_and_the_held_fish_are_seen_at_the_water(river, monkeypatch):
     who = adults(w, "Millham")[0]
     w.s["people"][who]["at"] = "Millham"
     here = Here(w, who)
-    SG._wild_river(here, lambda *a, **k: lines.append((a, k)))
+    from cybertron2.wild import signs as WS
+    WS.river(here, lambda *a, **k: lines.append((a, k)))
     assert lines
 
 

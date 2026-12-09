@@ -258,12 +258,12 @@ def test_a_shape_or_verb_word_first_in_do_is_read_as_the_shape():
 # ---------------------------------------------------------------------- the river: the carried catch after a weir is emptied
 @pytest.mark.skipif(not (OLD / "run.db").exists(), reason="live run 1's comparison arm is not on this machine")
 def test_day_9s_run_offers_the_run_rows_and_the_weirs_catch_is_seen_carried_home():
-    from cybertron2.engine import signs as SG
     w = at(OLD, "d9.evening")
     rec = w.s["wild"]["river"]["Eelmouth"]
     assert rec["band"] == {"eel": "thick", "salmon": "glut"} and rec["day"] == 8       # last night's run, in its bands
     got = []
-    SG._wild_river(Here(w, "Peter"), lambda about, text, p, tags, sense, **kw: got.append(text))
+    from cybertron2.wild import signs as WS
+    WS.river(Here(w, "Peter"), lambda about, text, p, tags, sense, **kw: got.append(text))
     assert any(t.startswith("dark eels moving in the slack water under the banks of the Isel") for t in got), got
     assert any(t.startswith("an eel run in the Isel") for t in got), got
     w = at(OLD, "d9.talk.0")                                                    # Peter empties the weir (his day 9), then is seen
