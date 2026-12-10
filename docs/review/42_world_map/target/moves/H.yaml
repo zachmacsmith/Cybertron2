@@ -99,7 +99,7 @@ modules:
     - {to: record, part: "the line files and state file, as exports", lines: 40}
     - {to: world_build, part: "the start checks handed in (gate, capacity baseline)", lines: 30}
     - {to: retire, part: "repairing a restored state for waters and gear", lines: 11}
-  cybertron2/engine/scheduler.py: [{to: retire, part: "the queue of timed events; the day is a derived list of steps", lines: 50}]
+  cybertron2/engine/scheduler.py: [{to: kernel, part: "the schedule: events at a day and a time, recurring or once, run as they fall due (DA-16)", lines: 50}]
   cybertron2/engine/schema.py: [{to: kernel, part: "version, fingerprint and the unknown-field check, over a shape generated from type declarations", lines: 40}, {to: retire, part: "the hand-kept lists of keys and fields", lines: 31}]
   cybertron2/engine/shapes.py:
     - {to: acts, part: "the shapes; reading a reply's act into a verb, a face or a craft; crafts by shape; an example; a reply's fields", lines: 330}

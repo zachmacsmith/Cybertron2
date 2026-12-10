@@ -5,7 +5,9 @@ what: "the engine's own record of one run, inside the world's state: the clock, 
 links: []
 fields:
   day:        {level: structure, type: int, unit: "days from the run's start (0 is the first)", what: "the day counter; moved only by kernel.advance_day, asked for by the day's dawn step"}
-  phase:      {level: structure, type: "a phase name", what: "which phase of the day the run is in (tables/steps.yaml: dawn, decide, talk, work, evening, close, settle, nightfall, night, night_end, memory); replaces the minute, which was only an ordering key"}
+  phase:      {level: structure, type: "a phase name", what: "which phase of the day the run is in (tables/steps.yaml: dawn, decide, talk, work, evening, close, settle, nightfall, night, night_end, memory); a phase is a recurring event on the schedule at a time of day"}
+  time:       {level: structure, type: int, unit: "minute of the day", what: "the time of day the schedule has reached (DA-16); a phase is a named time"}
+  schedule:   {level: state, author: kernel, type: "list of {day, time, event, every}", what: "the events waiting on the schedule; written only by kernel.schedule and kernel.take_due; one-offs are journalled (LA-4). Nothing reads it but the kernel"}
   next_id:    {level: structure, type: int, what: "the one counter every id and short tag comes from; moved only by kernel.make and kernel.announce. Replaces seq and tag_seq"}
   seed:       {level: structure, type: int, what: "the world's seed, the first word of every draw"}
   salt:       {level: structure, type: "text or none", what: "a replicate's extra word on every draw after its fork point; set only by kernel.set_salt, asked for by record.fork. Declared, where today it is an undeclared key"}

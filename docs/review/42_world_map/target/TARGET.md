@@ -2,9 +2,9 @@
 
 Rendered by `render_target.py`; do not edit by hand. Design only, in discussion. Read `DESIGN.md` for the principles and rulings; this is the detail, generated from the checked files.
 
-25 types, 40 features, 68 row types. Fields: structure 49, fact 96, state 256, bookkeeping 68. The design is 8056 lines against the engine's 44524.
+25 types, 40 features, 68 row types. Fields: structure 50, fact 96, state 257, bookkeeping 68. The design is 8076 lines against the engine's 44524.
 
-Every item of today's engine has a move: 240 fields, 43 day-record keys, 29 top-level keys, 192 modules, 258 tables, 40 verbs. Of the map's 433 open issues: 397 resolved, 23 gap, 7 for_zach, 6 left_open.
+Every item of today's engine has a move: 240 fields, 43 day-record keys, 29 top-level keys, 192 modules, 258 tables, 40 verbs. Of the map's 433 open issues: 398 resolved, 22 gap, 7 for_zach, 6 left_open.
 
 
 ## Features by layer
@@ -13,7 +13,7 @@ Lines arriving is the sum of the parts of today's modules that the moves send to
 
 | Feature | Role | Realm | Lines arriving | From modules | Records | Operations | Queries | Requires | Verbs |
 |---|---|---|---|---|---|---|---|---|---|
-| **kernel** | kernel |  | 1739 | 27 | 0 | 18 | 16 |  |  |
+| **kernel** | kernel |  | 1789 | 28 | 0 | 20 | 16 |  |  |
 | **access** | floor |  | 125 | 5 | 0 | 1 | 4 | kernel |  |
 | **goods** | floor |  | 1338 | 17 | 2 | 11 | 7 | kernel, marks | move |
 | **land** | floor |  | 748 | 22 | 4 | 9 | 11 | kernel, marks |  |
@@ -60,9 +60,6 @@ Lines arriving is the sum of the parts of today's modules that the moves send to
 the state and the one way to change it; one id and tag service; the life of a thing (make, end, move, change kind, split, join) and its links; the scope check; keyed draws; the calendar and clocks; typed events and forms; the journal; the registry of what features declare, and the checks at load. It names no feature
 
 Comes from: `journal.py` (350); `packages.py` (250); `state.py` (150); `here.py` (130); `outcomes.py` (119); `features/herding/state.py` (110) and others.
-
-Gaps:
-- A one-off happening set for a later day (a thing due in three days) has no kernel service: features keep a due day in their own state and look at it in their night step, as now.
 
 Open:
 - Number words and the two faults (a scope fault, which is the engine's; a refusal, which is the actor's) are kept here as plain helpers though R23's list does not name them: every feature that writes a line or refuses an act needs them and none may import a caller.
@@ -479,12 +476,12 @@ Open:
 
 ### day
 
-the clock and the order: the phases of a day, the derived order of every feature's registered steps inside them, and the two resets of scratch (the day's at dawn, the night's at nightfall). It holds no rule of the world
+the caller that drains the kernel's schedule (DA-16): the phases of a day as recurring events at their times, the derived order of every feature's registered steps inside them, and the two resets of scratch (the day's at dawn, the night's at nightfall). It holds no rule of the world
 
 Comes from: `day.py` (60); `night.py` (20); `view.py` (5).
 
 Gaps:
-- A time of day that rules read (an hour of light, how long a walk leaves for work) does not exist: phases are an order, not a clock. If wanted it is this feature's, as a length each phase declares.
+- A time of day that rules read (an hour of light, how long a walk leaves for work) does not exist as a rule's input: the schedule gives each phase a time, but no rule reads lengths from it yet.
 
 
 ### prompt
@@ -575,7 +572,7 @@ Open:
 | **region** | world | grouping | A stretch of country under one sky: it groups places, and holds what the weather keeps for all of them at once (the run of days it is in, the year's lean toward warm or wet). One region today. | 4 | 0 |  |
 | **remains** | world | body, holder | The dead: what a person's body, or a beast's, becomes when it dies. It lies where the death was, holds what the dead carried (and a beast's meat, offal and hide), and is buried, burnt, eaten or left. | 8 | 2 | person, beast |
 | **road** | world | grouping | A way between two places: it groups its stretches, in order. Not a place itself (people are at a stretch) and not a made thing (nothing builds or wears one). | 2 | 1 | track, path |
-| **run** | run |  | the engine's own record of one run, inside the world's state: the clock, the one id counter, the seed and a branch's salt, which features are loaded, today's announced events, and the cast of who answers for whom | 11 | 0 | event |
+| **run** | run |  | the engine's own record of one run, inside the world's state: the clock, the one id counter, the seed and a branch's salt, which features are loaded, today's announced events, and the cast of who answers for whom | 13 | 0 | event |
 | **stock** | world | stock | One amount of one kind of thing the land bears (trees, grass, fish, clay, a kind of game), at a parcel, a place, a stretch or a water body. Made and owned by the feature that registered its kind (R2). | 3 | 5 |  |
 | **stretch** | world | place | A day's travel of a road, as a place: travellers, their beasts, things lying, landmarks and marks are at it. It has a cover as a parcel has, and the day's weather as a place has (R8). | 15 | 3 |  |
 | **water_body** | world | grouping | A lake, or one reach of a river or brook: the water parcels on it are one water. It holds the water's own state (level, flow, ice) and, once, the fish in it (R9). | 9 | 3 | lake, river, brook |
@@ -740,7 +737,7 @@ Open:
 
 ## The map's issues, answered
 
-Resolved, by the ruling or file that answers them: R23 27, R20 25, R24 19, R18 19, R22 19, P9 13, R16 12, R4 11, R6 11, R12 11, R11 9, R14 9, R21 9, R2 8, R17 8, R15 8, R7 7, R9 7, R5 7, R8 6, tables/items.yaml 6, R1 6, P5 5, P8 5, R3 4, DESIGN.md 4, R19 4, R13 4, R10 4, types/run.yaml 4, mechanisms.yaml 4, P11 3, features/knowledge.yaml 3, types/person.yaml 3, features/talk.yaml 3, features/record.yaml 3, tables/params.yaml 3, tables/operations.yaml 3, types/parcel.yaml 2, features/woods.yaml 2.
+Resolved, by the ruling or file that answers them: R23 27, R20 25, R24 19, R18 19, R22 19, P9 13, R16 12, R4 11, R6 11, R12 11, R21 10, R11 9, R14 9, R2 8, R17 8, R15 8, R7 7, R9 7, R5 7, R8 6, tables/items.yaml 6, R1 6, P5 5, P8 5, R3 4, DESIGN.md 4, R19 4, R13 4, R10 4, types/run.yaml 4, mechanisms.yaml 4, P11 3, features/knowledge.yaml 3, types/person.yaml 3, features/talk.yaml 3, features/record.yaml 3, tables/params.yaml 3, tables/operations.yaml 3, types/parcel.yaml 2, features/woods.yaml 2.
 
 
 ### For Zach to decide
@@ -777,7 +774,6 @@ Resolved, by the ruling or file that answers them: R23 27, R20 25, R24 19, R18 1
 - `web:sickness#2`: the row blight of tables/webs: a level today, a spread along parcel.next_to if built
 - `web:fire#1`: the row fire_spread of tables/webs: exists among the buildings of one parcel; beyond that it would walk parcel.next_to (webs.near_pairs) and act through the forms damage and set_back
 - `web:fire#2`: smoke is a fact of the parcel (fire writes it) that dims sight there; smoke seen from afar or smelt downwind needs sight between places and a wind direction
-- `mechanism:scheduler#1`: the queue goes (the day is a derived list of steps). A one-off happening due on a later day has no kernel service; features keep a due day in their own state. Named in features/kernel.yaml gaps
 - `mechanism:outcomes_as_distributions#1`: the mechanism is offered to every yield kind and recipe (the column dist); giving those owners' rules as distributions is work in each, not designed here
 
 

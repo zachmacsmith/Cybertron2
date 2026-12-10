@@ -1,6 +1,6 @@
 feature: day
 role: caller
-what: "the clock and the order: the phases of a day, the derived order of every feature's registered steps inside them, and the two resets of scratch (the day's at dawn, the night's at nightfall). It holds no rule of the world"
+what: "the caller that drains the kernel's schedule (DA-16): the phases of a day as recurring events at their times, the derived order of every feature's registered steps inside them, and the two resets of scratch (the day's at dawn, the night's at nightfall). It holds no rule of the world"
 size: {lines: 230, note: "the phase list and the two frame steps 60; deriving, printing and checking the order 90; running a phase's steps under a cause 50; the whole day or night at once for tests and tools 30. From day.py's 1,189 and night.py's 830 lines; the rest leaves (moves/H.yaml)"}
 records: {}
 operations:
@@ -13,7 +13,7 @@ queries:
   whole_night:  {of: run, gives: "the three night phases run at once, for tests and tools", askers: [tests, capacity tools]}
 reads: [run.day, run.phase]
 requires:
-  - {of: kernel, need: "advance_day, reset_scratch, set_phase, apply, and the derived order of a registered list", why: "day asks; the kernel writes"}
+  - {of: kernel, need: "advance_day, reset_scratch, set_phase, schedule, take_due, apply, and the derived order of a registered list", why: "day asks; the kernel writes"}
   - {of: row, need: "every loaded feature's steps (tables/steps.yaml): a name, a phase, what it follows, and for a later layer what it comes before", why: "the order is derived from these and from nothing written in day"}
 contributes:
   verbs: []
@@ -24,5 +24,5 @@ contributes:
     - {when: nightfall, name: nightfall, what: "every night scratch is made blank", after: []}
   seed: []
 gaps:
-  - "A time of day that rules read (an hour of light, how long a walk leaves for work) does not exist: phases are an order, not a clock. If wanted it is this feature's, as a length each phase declares."
+  - "A time of day that rules read (an hour of light, how long a walk leaves for work) does not exist as a rule's input: the schedule gives each phase a time, but no rule reads lengths from it yet."
 open: []

@@ -98,6 +98,10 @@ frames leave the engine's `views.py`).
 - **10 Dec 2026, later:** note added on how the declarations get checked (`target/CHECKING.md`), from Zach's question of
   whether the engine can have a compilation layer.
 
+- **10 Dec 2026, corrected:** round one had dropped the scheduler and the time of day, against DA-16 (Zach, 8 Dec: time
+  within the day on a more general scheduler). Zach caught it. The schedule is now the kernel's, with today's phases placed
+  on it as recurring events at their times (`DESIGN.md` R21).
+
 ## Sources
 
 `docs/review/42_world_map/` (the map, its 433 issues, the inventory of the engine at `claude/arch-overhaul` 3cd436f2);

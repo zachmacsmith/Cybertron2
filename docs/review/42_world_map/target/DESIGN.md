@@ -250,8 +250,15 @@ registered yield kind. "Can this craft be done here now" is assembled by `acts` 
 it leaves knowledge. Old verb words and the second reply format go. `take` stops deciding robbery (R12). The crafts table
 becomes four row types: yield craft, recipe, act option, taking method. P9, P13.
 
-**R21. The day is a derived order.** `day` holds the clock, the derived order of registered steps and the dawn reset of each
-feature's scratch. The meal, beds, fires, spoiling, regrowth, talk, model calls and bots leave it for their owners. The
+**R21. The day runs on the schedule (DA-16).** The kernel holds a general schedule: typed events at a day and a time
+within it, run in order as they fall due, behind a border narrow enough that it can be swapped. Today's periods are a special
+case placed on it: each phase is a recurring event at a time of day (`day.yaml` gives the times), and a registered step names
+the phase it runs in and what it follows, so inside one phase the order is still derived. The schedule is general in three
+ways the phases are not: a step may name a time instead of a phase; a feature may place a one-off event at a later day and
+time, announced as its typed event when due (a thing due in three days needs no night step polling for it); and an act can
+be placed at a time within the day, so only the people due are asked. One-off events are the run's state and are journalled,
+so a resume keeps them (LA-4). `day` is the caller that drains the schedule and resets each feature's scratch; it places
+nothing of a feature's. The meal, beds, fires, spoiling, regrowth, talk, model calls and bots leave it for their owners. The
 night's 22 parts and the wild's fifteen steps are each a registered step with `after`. P8, P10.
 
 **R22. The prompt assembles; features speak. Livelihoods are content.** Frame lines, the morning's sections, reply-format
@@ -333,7 +340,8 @@ move or spread web runs its own step.
 
 **R18.** A theft, a fight or a raid is noticed when it happens, through marks and sign rows, not rolled for at night.
 
-**R21, R23.** The scheduler and its minutes go: the day is phases and derived steps. The action record goes: an act is the
+**R21, R23.** (R21 corrected on 10 Dec: round one dropped the scheduler and its minutes, against Zach's decision DA-16. The
+schedule is kept as the kernel's and the phases are placed on it; see R21.) The action record goes: an act is the
 typed event `acted`, and features that need a tally listen. Number words and the two faults stay in the kernel.
 
 **Left open by round one, for Zach.** Whether a stretch should be a place of kind stretch with one coarse parcel, as R7 does

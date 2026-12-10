@@ -16,7 +16,7 @@ issues:
   "feature:day#2": {status: resolved, by: "DESIGN.md section 2", how: "talk is a feature; day.py's 180 lines of speech and meeting go to it (moves/H.yaml). Whether it is society's or the mind's is left to Zach by DESIGN.md section 6"}
   "feature:day#3": {status: resolved, by: R15, how: "the effect is body's (eat, settle_night); the allocation is households' step placed before it; with no society body feeds from access.means"}
   "feature:day#4": {status: resolved, by: P8, how: "each feature declares scratch_day; the kernel assembles and blanks it; `heard` is retired"}
-  "feature:day#5": {status: resolved, by: R21, how: "minutes go: phases are an order (run.phase). A time of day that rules read is named as a gap in features/day.yaml"}
+  "feature:day#5": {status: resolved, by: R21, how: "the time of day stays on the schedule (run.time); a phase is a named time. Lengths that rules read (hours of light, what a walk leaves for work) are still a gap, named in features/day.yaml"}
   "feature:day#6": {status: resolved, by: R21, how: "features/day.yaml keeps phases, order and resets (about 230 lines); calls, bots and stops are play's"}
   "feature:kernel#1": {status: resolved, by: R23, how: "rights and households leave the state class for claims and households (moves: state.py); the world asks only access.may, means and shelter"}
   "feature:kernel#2": {status: resolved, by: R23, how: "set, set_thing and set_wild go. Uses found, by owner, each to become a named operation of that owner: body (missed, ate raw, cold, slept out, tired, units, walked, pregnancy, cared for, stage); roads (arrived, came from, at); play (who answers: recast; the plan for tomorrow: memory's); land (cover, clearing, grazed); structures (level, door, fittings, works, lines, worn fittings, a weir's work and gap, a mill's sections); fire (fire, fire out, warm, smoke tended, fire hit: marks); herding (count, milk, driven, strayed, ill, home: about 28 fields); life (remains: grave, cairn, buried, burnt, eaten); processing (a lot on a holder); conflict (raided, theft: marks); pests (vermin: a mark; guard, hits, loads); game (populations, groups, traces, wounded, legends, carrion, watch, shut); fishing (runs, river, sites, set gear's population); exchange (an offer's lots taken); book (chore carry); talk (a meeting on a building or parcel: the meeting thing)"}
@@ -68,8 +68,8 @@ issues:
   "mechanism:keyed_draws#2": {status: resolved, by: "types/run.yaml", how: "run.salt"}
   "mechanism:calendar_and_clocks#1": {status: resolved, by: R23, how: "the clock is declared where the rate is"}
   "mechanism:calendar_and_clocks#2": {status: resolved, by: "types/run.yaml", how: "the days of a life are a calendar setting (run.calendar) that life reads; the kernel reads no feature"}
-  "mechanism:scheduler#1": {status: gap, where: kernel, how: "the queue goes (the day is a derived list of steps). A one-off happening due on a later day has no kernel service; features keep a due day in their own state. Named in features/kernel.yaml gaps"}
-  "mechanism:scheduler#2": {status: resolved, by: R21, how: "minutes go; phases are an order"}
+  "mechanism:scheduler#1": {status: resolved, by: R21, how: "the schedule is kept as the kernel's (DA-16). A one-off happening due on a later day is placed by kernel.schedule, journalled, and announced as its typed event when due"}
+  "mechanism:scheduler#2": {status: resolved, by: R21, how: "times stay: a phase is a recurring event at a time of day, and steps inside it are ordered by what they follow"}
   "mechanism:journal_and_checkpoints#1": {status: resolved, by: "mechanisms.yaml", how: "the journal freezes the registry's assembled tables and imports none"}
   "mechanism:journal_and_checkpoints#2": {status: resolved, by: R9, how: "see feature:play#1"}
   "mechanism:schema_and_version#1": {status: resolved, by: R23, how: "the schema is generated from the type declarations"}

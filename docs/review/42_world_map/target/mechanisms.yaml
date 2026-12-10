@@ -41,10 +41,16 @@ mechanisms:
     replaces: [calendar_and_clocks]
     rules:
       - "The central list of rates by path goes. The kernel reads no feature's rows: life reads the days of a life from the calendar, not the other way round."
+  schedule:
+    owner: kernel
+    what: "the general schedule (DA-16): typed events at a day and a time within it, run in order as they fall due, behind a narrow border so it can be swapped. Recurring events (the phases) and one-off events (a feature's, due on a later day; an act placed at a time). One-offs are state and are journalled (LA-4)"
+    replaces: [scheduler]
+    rules:
+      - "Only day drains it. A feature places an event by kernel.schedule and hears it as a typed event when due; nothing reads the queue."
   day_order:
     owner: day
     table: tables/steps.yaml
-    what: "the day is a list of phases; inside a phase, the registered steps in an order derived from what each says it follows. No queue and no minutes. See target/day.yaml"
+    what: "today's periods as a special case on the schedule: each phase is a recurring event at a time of day; inside a phase, the registered steps run in an order derived from what each says it follows. See target/day.yaml"
     replaces: [scheduler]
   scratch:
     owner: kernel

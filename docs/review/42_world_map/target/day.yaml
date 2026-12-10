@@ -2,18 +2,21 @@
 # `after` (and `before`, for a later layer placing itself ahead of an earlier one). Area H writes the frame and the constraints the
 # map recovered (../day.yaml order_rules); each feature's file declares its own steps, and where the names here differ from a
 # feature file the feature's file is to be brought to these in round two.
+# The phases are today's periods placed on the kernel's general schedule (DA-16, R21): each is a recurring event at a time of day.
+# The times of dawn, decide, talk, work, evening, settle, night and memory are those now in use (QA-57, still open); the other
+# three are placed between them here. A step may name a time instead of a phase; none does yet.
 phases:      # in order; `commit` is the checkpoint the phase ends in
-  - {name: dawn,      commit: dawn,    what: "the day begins: scratch reset, arrivals, the day's conditions, each person's dawn"}
-  - {name: decide,    commit: decide,  what: "each acting person is asked and their reply read"}
-  - {name: talk,      commit: talk,    what: "speech delivered, those woken answer, the morning meeting"}
-  - {name: work,      commit: work,    what: "the day's acts and what follows from them"}
-  - {name: evening,   commit: evening, what: "the hearth: the day's noticing, late arrivals, the evening's ask and its free acts"}
-  - {name: close,     commit: none,    what: "the day's work counted"}
-  - {name: settle,    commit: settle,  what: "what two had to choose together, and what was seen"}
-  - {name: nightfall, commit: none,    what: "night scratch reset, departures, the roads' night, the night's questions"}
-  - {name: night,     commit: none,    what: "the night's rules"}
-  - {name: night_end, commit: night,   what: "marks fade, the night's noticing, each person's day closed"}
-  - {name: memory,    commit: memory,  what: "memories written at the end of a stretch"}
+  - {name: dawn,      time: "6:00", commit: dawn,    what: "the day begins: scratch reset, arrivals, the day's conditions, each person's dawn"}
+  - {name: decide,    time: "6:10", commit: decide,  what: "each acting person is asked and their reply read"}
+  - {name: talk,      time: "6:20", commit: talk,    what: "speech delivered, those woken answer, the morning meeting"}
+  - {name: work,      time: "7:00", commit: work,    what: "the day's acts and what follows from them"}
+  - {name: evening,   time: "19:00", commit: evening, what: "the hearth: the day's noticing, late arrivals, the evening's ask and its free acts"}
+  - {name: close,     time: "19:50", commit: none,    what: "the day's work counted"}
+  - {name: settle,    time: "20:00", commit: settle,  what: "what two had to choose together, and what was seen"}
+  - {name: nightfall, time: "20:50", commit: none,    what: "night scratch reset, departures, the roads' night, the night's questions"}
+  - {name: night,     time: "21:00", commit: none,    what: "the night's rules"}
+  - {name: night_end, time: "22:50", commit: night,   what: "marks fade, the night's noticing, each person's day closed"}
+  - {name: memory,    time: "23:00", commit: memory,  what: "memories written at the end of a stretch"}
 outside_the_day: "The week's usage stop before dawn and the day's printed line after memory are play's loop, not steps."
 steps:
   dawn:

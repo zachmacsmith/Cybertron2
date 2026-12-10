@@ -17,7 +17,9 @@ operations:
   form:         {"on": run, changes: [], what: "carry an effect to a thing the caller does not own: find the answerer registered for this form and the target's type and kind, run it as that owner's operation, and hand back what was actually done (how much was taken, whether it broke). The caller passes the target, the amount, a registered cause and, if there is one, who did it; it never learns who the owner is"}
   reset_scratch: {"on": run, changes: [], what: "make every loaded feature's day scratch blank (at dawn) or night scratch blank (at nightfall), from the features' own declarations; the only writer of a blank"}
   advance_day:  {"on": run, changes: [run.day, run.phase, run.events], what: "move the day counter on, set the phase, and empty today's events; asked for by day's dawn step and by nothing else"}
-  set_phase:    {"on": run, changes: [run.phase], what: "the day's order has reached a new phase"}
+  set_phase:    {"on": run, changes: [run.phase, run.time], what: "the schedule has reached a new phase and time of day"}
+  schedule:     {"on": run, changes: [run.schedule], what: "place a typed event at a day and a time within it, once or recurring (DA-16); a one-off is journalled so a resume keeps it (LA-4). The phases are recurring events day places at load"}
+  take_due:     {"on": run, changes: [run.schedule, run.time], what: "hand day the next event due and move the time on; asked for by day and by nothing else"}
   set_salt:     {"on": run, changes: [run.salt], what: "a replicate's salt, set at its fork point"}
   load:         {"on": run, changes: [run.loaded, run.schema, run.params, run.calendar, run.seed], what: "before any world is built: read the declarations of the features a world file names, assemble every registered table in its declared order, run the load checks, generate the schema, merge the world's parameter overrides, and freeze all of it for the journal"}
   checkpoint:   {"on": run, changes: [], what: "at a phase's commit, store the whole state (plain data, nothing shared between two records) in the journal; on a replay, compare instead"}
@@ -57,7 +59,6 @@ contributes:
   rows: {operations: 9, events: 7, forms: 0, params: 0}
   steps: []
   seed: []
-gaps:
-  - "A one-off happening set for a later day (a thing due in three days) has no kernel service: features keep a due day in their own state and look at it in their night step, as now."
+gaps: []
 open:
   - "Number words and the two faults (a scope fault, which is the engine's; a refusal, which is the actor's) are kept here as plain helpers though R23's list does not name them: every feature that writes a line or refuses an act needs them and none may import a caller."
