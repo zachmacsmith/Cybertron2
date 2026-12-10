@@ -28,6 +28,7 @@ from cybertron2.engine.data import FITTINGS
 from cybertron2.engine.data import MODIFIERS
 from cybertron2.engine.data import MONUMENTS
 from cybertron2.engine.data import ROOMS
+from cybertron2.engine.data import SPACE
 from cybertron2.engine.data import TECHNIQUES
 from cybertron2.engine.features.life import api as LF
 
@@ -269,7 +270,7 @@ def build_words(tech) -> str:
     if tech in ROOMS:
         r = ROOMS[tech]
         by = []
-        for st in ("wattle", "timber", "stone"):
+        for st in SPACE["order"]:
             if st in r:
                 c = BL.room_cost(tech, st)
                 by.append(f"{st}{' (a mason' + chr(39) + 's)' if st == 'stone' else ''}: " + ", ".join(f"{q:g} {i}" for i, q in c["materials"].items())
