@@ -302,7 +302,11 @@ READS = {  # per record kind: places that reach it from outside its owner
 # the packages, which load the woods); the capacity model's fuel no longer imports renewal or the woods' three night formulas.
 # imports inside functions 254 -> 255 (10 Dec, DA-25 item 4): building's projection (a building's breaks over a run of nights and
 # its repair, for the capacity model's upkeep) is one more lazy branch of its interface, loaded on first use like its others.
-OTHER = {"core modules standing on a feature": 9, "two-way core modules": 3, "imports inside functions": 255,
+# core modules standing on a feature 9 -> 7, imports inside functions 255 -> 246 (10 Dec, DA-25 item 2; the cycle, reported, 57 -> 55):
+# modifiers and five other core files import the act's refusal from errors.py, where it is defined, not through world.py (book's
+# eight inner imports of it hoisted); memory asks minds for a person's store and holds the day's speech prefixes, which perceive,
+# the day, the evening and the prompt read there, so memory no longer imports perceive.
+OTHER = {"core modules standing on a feature": 7, "two-way core modules": 3, "imports inside functions": 246,
          "core reads of the packages": 41}
 
 
