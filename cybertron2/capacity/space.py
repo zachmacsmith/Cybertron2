@@ -48,28 +48,6 @@ def efficiency(d, load) -> float:
     return max(0.0, 1.0 - 2.0 * d * float(PHYSICS["ration"]) / load)
 
 
-def reach_table(w, report, level, reach) -> dict:
-    """{node: {own, people, from: [(node, days, surplus, arrives)], with_reach}} at a level."""
-    D = days_between(w)
-    load = carry(reach)
-    nodes = {k: v for k, v in report["nodes"].items() if k != "(region)"}
-    out = {}
-    for a, ra in nodes.items():
-        own = ra["levels"][level]["supported"]
-        got = []
-        for b, rb in nodes.items():
-            if b == a or b not in D.get(a, {}):
-                continue
-            surplus = rb["levels"][level]["supported"] - rb["people"]
-            if surplus <= 0:
-                continue
-            e = efficiency(D[a][b], load)
-            got.append((b, D[a][b], round(surplus, 1), round(surplus * e, 1)))
-        out[a] = {"own": own, "people": ra["people"], "from": sorted(got, key=lambda x: x[1]),
-                  "with_reach": round(own + sum(x[3] for x in got), 1)}
-    return out
-
-
 def frontier(w, report, level, home=None) -> dict:
     """Expansion outward from a home node, nodes taken in order of road days from it. Two curves of people supported:
     - settle: each node taken is lived in and feeds its own (people move to the land);

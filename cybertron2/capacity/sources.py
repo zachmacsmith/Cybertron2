@@ -49,11 +49,6 @@ class Flow:
         return sum(self.profile)
 
 
-def _daily(ctx, node, by_season) -> list:
-    """A daily flow by the engine's calendar at a place: by_season(season, cold) for each year day."""
-    return [by_season(season, cold) for season, cold in ctx.cal(node)]
-
-
 # ---------------------------------------------------------------------------------------------------------------- fields
 @source("fields")
 def fields(ctx, par):
