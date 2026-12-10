@@ -9,7 +9,7 @@ updated: "2026-12-10"
 
 *queued · arch · touched 10 Dec (today)*
 
-> **Next:** [[DA-25 The second locality queue amends DA-24|DA-25]] at 15:40: item 1 reads 83 -> 80 (tier_words, level_word, stall_share take ids), names default [[QA-105 Tests behind the interfaces and each feature's ceilings in its folder|QA-105]] (14); item 4 herding's projection (beasts) for the economy check and capacity levels, outputs identical; full suite 1044 passed on 47be1bdda. Next: the report section by 19:00; then CI on the last pushes
+> **Next:** [[DA-25 The second locality queue amends DA-24|DA-25]] at 19:20: no code since 15:40; each item's state and what would move it in the 19:20 report section; items 1, 2, 4 and 5b at their stop rules ([[QA-105 Tests behind the interfaces and each feature's ceilings in its folder|QA-105]] (10), (11), (13), (14)). Next: tidy scratch worktrees; the next report by 23:20
 
 ## What it is
 Zach's redirect of 9 Dec ([[DA-24 The restructure's goal is locality|DA-24]]), from a review. Worktree scratchpad/ov, branch claude/arch-overhaul. Notes: docs/review/41_architecture/locality_queue.md (before and after numbers per item).
