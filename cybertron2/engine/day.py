@@ -37,6 +37,7 @@ from cybertron2.engine import labour as LA
 from cybertron2.engine import layout as LY
 from cybertron2.engine import packages as PKG
 from cybertron2.infra import llm
+from cybertron2.engine import workable as WK
 
 MAX_SAY = 3
 MAX_ACTIONS = 10
@@ -76,7 +77,7 @@ def bot_plan(w, name, talk=None, kind="decision") -> dict:
     if BLV.on(w):                                                         # a world's livelihood bots (W-69, D2-256)
         return BLV.plan(w, name, talk, kind)
     here, mind = Here(w, name), Mind(w, name)
-    can = KN.doable(here, mind)                                         # the bots' own candidates; no prompt shows them (D2-286)
+    can = WK.doable(here, mind)                                         # the bots' own candidates; no prompt shows them (D2-286)
     acts = []
     can = sorted(can, key=lambda x: (not x.startswith(("work reap", "work milk")), x))
     if w.spec.get("bot_reap") == "ripe":                                  # a world's test bots leave a green crop standing

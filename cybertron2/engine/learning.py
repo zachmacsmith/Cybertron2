@@ -24,6 +24,8 @@ from __future__ import annotations
 
 import math
 
+from cybertron2.engine.rows.life import lifespan
+
 LEARN_BASE = 64                                   # u9 §4.3: the lifespan the learning numbers are set at (D2-267)
 CLASSES = {                                       # u9 §4.2 (calibrate)
     "simple": {"chance": {"aware": 0.6, "rough": 0.8, "capable": 0.95, "known": 1.0},
@@ -162,7 +164,7 @@ def taught(w, teacher, learner, tech) -> dict:
     """One lesson session (u9 §4.6): score +2 x s; a simple or practised craft to capable at once, a skilled one to rough, then capable
     at the second; skill toward the teacher's peak by f'. Returns {before, after, skill, gain} for the words."""
     from cybertron2.engine.data import LEVELS
-    s = scale(__import__("cybertron2.engine.features.life.api", fromlist=["lifespan"]).lifespan(w))
+    s = scale(lifespan(w))
     k = w.s["know"].setdefault(learner, {})
     lo, hi = curve_range(tech, w.packs)
     r = k.get(tech)
@@ -195,6 +197,5 @@ def taught(w, teacher, learner, tech) -> dict:
 
 def fade_params(w) -> tuple:
     """(after, rate a night) on the life clock (u9 §4.3): 16 days and half of what can be lost each 32, at lifespan 64; / s."""
-    from cybertron2.engine.features.life import api as LF
-    s = scale(LF.lifespan(w))
+    s = scale(lifespan(w))
     return FADE["after"] / s, FADE["rate"] / (FADE["span"] / s)

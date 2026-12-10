@@ -20,6 +20,7 @@ import re
 from cybertron2.engine.features.building import api as BL
 from cybertron2.engine import craft_lines as CLN
 from cybertron2.engine import knowledge as KN
+from cybertron2.engine import workable as WK
 from cybertron2.engine import packages as PKG
 from cybertron2.engine import packs as PK
 from cybertron2.engine import shapes as SH
@@ -309,7 +310,7 @@ def craft_line(here, mind, tech, lvl, uni) -> str:
         t = {k: v for k, v in t.items() if k != "hint"}
     args = t.get("args") or []
     if lvl == "rough":
-        inner = KN.craft_parts(tech, "rough", mind.know.get(tech), here)[1]
+        inner = WK.craft_parts(tech, "rough", mind.know.get(tech), here)[1]
         need = _needs_words(t)
         a = args_words(here, args, required_only=True)
         return (f"- {name}{' ' + a if a else ''}: {does} ({inner}" + (f", needs {need}" if need else "")
@@ -321,7 +322,7 @@ def craft_line(here, mind, tech, lvl, uni) -> str:
         inner = build_words(tech)
         body = "; ".join(x for x in (head, inner, t.get("hint")) if x)
         return f"- {name}: {does}" + (f" ({body})" if body else "")
-    inner = KN.craft_parts(tech, "capable" if lvl == "capable" else "known", rec, here)[1]
+    inner = WK.craft_parts(tech, "capable" if lvl == "capable" else "known", rec, here)[1]
     if uni and not rec:
         inner = inner.replace("known: ", "", 1).replace("known", "", 1).strip(" :") or ""
     extra = [x for x in (_needs_words(t), _tools_words(t), t.get("hint")) if x]          # its hints: know-how (D2-356)

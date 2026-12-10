@@ -16,6 +16,7 @@ from cybertron2.engine.owners import sets as SE
 import math
 from cybertron2.engine import renewal as RN, yields as YD
 from cybertron2.engine import knowledge as KN, minds as MD, modifiers as MOD, perceive as PC, things as TH
+from cybertron2.engine import workable as WK
 from cybertron2.engine.features.farming import api as FM
 from cybertron2.engine.data import ITEMS, TECHNIQUES, THINGS
 from cybertron2.engine.here import Refused, show
@@ -614,9 +615,9 @@ def _site(here, mind, tech, at, a=None):
             names = list(dict.fromkeys(here.parcels()[s[1]]["name"] for s in where if s[1] in here.parcels()))
             raise Refused(f"{KN.label(tech)} is not done at {at}" + (f"; here it is done at {', '.join(names)}" if names else
                                                                    "; there is nowhere here for it"))
-    ok = [s for s in sites if not KN.ready(here, tech, s[0], s[1], a)]
+    ok = [s for s in sites if not WK.ready(here, tech, s[0], s[1], a)]
     if not ok:
-        why = KN.ready(here, tech, sites[0][0], sites[0][1], a) if sites else f"there is nowhere here for {KN.label(tech)}"
+        why = WK.ready(here, tech, sites[0][0], sites[0][1], a) if sites else f"there is nowhere here for {KN.label(tech)}"
         what = PC.land_word(TECHNIQUES[tech].get("draws"))
         if sites and what and sites[0][0] == "parcel" and ("picked bare" in why or "no standing timber" in why):
             MD.remember_land(mind, here.day, sites[0][1], what, "bare", "found")         # found out by trying (D4-50)
@@ -798,7 +799,7 @@ def _technique(here, mind, a, party, verb):
             met = f(here, pid)
             if met:
                 return met
-    why = KN.shortfall(here, mind, tech, 1.0, key, a=a)
+    why = WK.shortfall(here, mind, tech, 1.0, key, a=a)
     if why:
         if kind == "parcel":                                                   # one went and tried: one sees the place (D4-95)
             w_ = here.today()["worked"].setdefault(here.name, [])
@@ -889,7 +890,7 @@ def _load_lot(here, mind, a, party, tech, lvl):
     units = max(1, int(AC.qty(a.get("qty"), 1)))
     sites = KN.where(here, tech)
     if not sites:
-        why = KN.shortfall(here, mind, tech, 1.0, extra=extra)
+        why = WK.shortfall(here, mind, tech, 1.0, extra=extra)
         raise Refused(why)
     if sites[0][0] == "building":
         sites = sorted(sites, key=lambda x: (bool(PROC.refuse_load(here, tech, x[1])), x[1] not in here.homes_here(),
@@ -980,16 +981,16 @@ def _make(here, mind, a, party):
     for i in range(acts):
         k = min(per, qty - i * per) if t.get("hours") else 1
         sites = KN.where(here, tech)                                           # one's own house's fitting first, of those
-        sites = [x for x in sites if not KN.ready(here, tech, x[0], x[1])] or sites   # ready (racks with room: brief 5 §4a)
+        sites = [x for x in sites if not WK.ready(here, tech, x[0], x[1])] or sites   # ready (racks with room: brief 5 §4a)
         site = sorted(sites, key=lambda x: (x[0] != "building" or x[1] not in here.homes_here(),
                                             x[0] != "building" or not here.may_take(BL.store_of(here, x[1]))))[0] if sites else None
         bid = site[1] if site and site[0] == "building" else None
         fac, worn_fac, worn_say = BL.work_at(here, bid, at_fits)              # a worn fitting works at half (D4-103); a mill's head of water
         mult = LR.try_row(here, tech, lvl)["inputs"] * (1.0 if fac == 1.0 else fac)
-        while k > 1 and KN.shortfall(here, mind, tech, mult * k, extra=extra):   # as many pieces as the materials to hand allow
+        while k > 1 and WK.shortfall(here, mind, tech, mult * k, extra=extra):   # as many pieces as the materials to hand allow
             k -= 1
         mult *= k
-        why = KN.shortfall(here, mind, tech, mult, extra=extra)
+        why = WK.shortfall(here, mind, tech, mult, extra=extra)
         if why:
             res.append(f"Refused: make {tech}: {why}")
             break

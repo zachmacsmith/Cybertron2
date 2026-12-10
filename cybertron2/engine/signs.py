@@ -328,7 +328,7 @@ SKY = [
 
 # ---------------------------------------------------------------------- what grows wild on a parcel (forage, game, wood, the seam)
 def _bare(x, key) -> bool:
-    """As bare as the gathering refusal finds it (knowledge.ready)."""
+    """As bare as the gathering refusal finds it (workable.ready)."""
     r = x.p["res"].get(key)
     if not r or r["K"] <= 0:
         return False
