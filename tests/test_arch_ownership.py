@@ -39,7 +39,7 @@ READS = {  # per record kind: places that reach it from outside its owner
     "books": 11,
     "buildings": 318,
     "claims": 6,
-    "containers": 192,
+    "containers": 191,   # 192 -> 191 (10 Dec, gear, DA-25 R1): the wild's bot asks gear's broken pieces by the hands' id, where it fetched their record
     "events": 9,
     "farming": 0,
     "herds": 81,
