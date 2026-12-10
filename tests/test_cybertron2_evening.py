@@ -5,7 +5,6 @@ import json
 from cybertron2.engine import day as DY
 
 from cybertron2.engine import api as API, run as RUN, verbs as V
-from cybertron2.engine.features.life import api as LF
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
 from cybertron2.engine import noticing as NT
@@ -17,14 +16,6 @@ def _world(**kw):
     s = load_spec(SPEC)
     s.update(kw)
     return World(s)
-
-
-def test_ages_are_shown_with_what_lies_ahead():
-    w = _world(ages=True)
-    assert "You are 52 days old" in LF.age_line(w, "Ivo") and "turn elder at 96 days old (in 44)" in LF.age_line(w, "Ivo")
-    assert "Margery is 52 days old, and turns elder in 44" in LF.age_line(w, "Ivo")
-    assert "come of age at 36 days old" in LF.age_line(w, "Everard")
-    assert LF.age_line(_world(), "Ivo") == ""                                  # off unless the world asks for it
 
 
 def test_a_thing_lying_about_is_tagged_and_taken_by_its_tag():

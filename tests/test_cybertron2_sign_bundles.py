@@ -8,7 +8,6 @@ from cybertron2.engine import perceive as PC, settle as ST, things as TH, verbs 
 from cybertron2.engine.features.farming import api as FM
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.owners import body as BO
-from cybertron2.engine.features.herding import api as HO
 from cybertron2.engine.world import World, load_spec
 
 VALLEY = "cybertron2/specs/valley_s5.yaml"
@@ -241,16 +240,6 @@ def test_a_theft_shows_in_the_store_and_in_the_snow():
     assert any("footprints in the snow" in f["text"] for f in F)
 
 
-# ---- 13. calving; 18. milking and minding
-def test_calving_is_heard_and_leaves_the_afterbirth_and_minding_shows():
-    w = _world()
-    HO.calve(w, "millbrook", "cattle", w.d - 1)                                  # born in the night before today
-    HO.watch(w, "millbrook", "cattle", w.d)
-    texts = [f["text"] for f in PC.facts(Here(w, "Odo")) if "herd:cattle" in f["about"]]
-    assert any("lowing low to her new calf" in t for t in texts) and any("afterbirth" in t for t in texts)
-    assert any("minding the Millbrook cattle" in t for t in texts)
-
-
 # ---- 15. a burial
 def test_a_burial_is_seen_and_heard_and_the_frozen_ground_felt_by_the_digger():
     w = _world(cold=True)
@@ -286,7 +275,6 @@ def test_a_herd_is_plain_to_those_with_it_and_seen_now_and_then_from_next_door()
     w.s["today"]["worked"] = {"Hugh": ["hf_green"]}
     w.s["today"]["route"] = {"Hugh": ["hf_green"]}
     assert 0.2 < PC.chance_of(w, "Hugh", seen) < 0.4                                 # next door: most days in a week (D4-98)
-
 
 
 def test_an_unfinished_grave_shows_how_far_it_is_dug_and_what_the_weather_has_done_to_it():

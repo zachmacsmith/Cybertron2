@@ -4,11 +4,12 @@
 # Code outside this folder reaching it (tools/arch_measure.feature_use): the core's modules, other features' and modules
 # outside the engine importing it, the names they use, importers past its interface, reads of its records from outside.
 # its interface (api.py), 9 Dec
+# names 4 -> 2 (10 Dec, DA-25 item 4): the capacity model asks the stand's year (year_take), not three night formulas.
 [reached]
 "core" = 0
 "features" = 0
 "outside" = 2
-"names" = 4
+"names" = 2
 "past interface" = 0
 "reads" = 0
 

@@ -12,6 +12,7 @@ from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.features.herding import api as HO
 from cybertron2.engine.world import World, load_spec
 from cybertron2.engine.owners import people as PE
+from cybertron2.engine.features.farming import state as _FASTATE   # its own module: not an interface name (DA-25 R5)
 
 SPEC = load_spec("cybertron2/specs/valley_s5.yaml")
 
@@ -354,7 +355,7 @@ def test_a_plough_or_hoe_breaks_the_unbroken_ground_before_turning_a_crop_under(
         r = do(w, "Edric", do="work", what="hoe", at="Long Field")
         assert "under" not in r and "beside the" in r, r
     assert abs(par["crop"]["area_left"] - sown) < 1e-9                         # the seed spared
-    par["broken"] = float(FM.plots_of(w, "long_field", None)) - float(par["crop"]["area"])  # every unsown plot broken
+    par["broken"] = float(_FASTATE.plots_of(w, "long_field", None)) - float(par["crop"]["area"])  # every unsown plot broken
     r = do(w, "Edric", do="work", what="hoe", at="Long Field")
     assert "under" in r, r                                                     # only now is the crop turned under
 
@@ -541,7 +542,7 @@ def test_beasts_grazing_a_field_eat_down_a_dead_crop_standing():
     for grazed in (True, False):
         w = world()
         clear(w, "long_field")
-        held = [(h, r) for h, r in FM.records(FM.field(w, "long_field")) if FM.plots_of(w, "long_field", h) > 0]
+        held = [(h, r) for h, r in FM.records(FM.field(w, "long_field")) if _FASTATE.plots_of(w, "long_field", h) > 0]
         assert held
         for _, r in held:
             r["crop"], r["dead"] = None, {"kind": "barley", "day": w.d - 1}

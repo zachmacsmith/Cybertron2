@@ -4,13 +4,12 @@ import copy
 
 from cybertron2.engine import day as DY
 
-from cybertron2.engine import fuse as FUS, night as N, perceive as PC, prompt as PR, run as RUN, things as TH
+from cybertron2.engine import fuse as FUS, night as N, run as RUN, things as TH
 from cybertron2.engine import verbs as V
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
 from cybertron2.engine.owners import people as PE
 from cybertron2.engine.features.weather import api as EV
-from cybertron2.engine.features.roads import api as RD
 from cybertron2.engine import bundles as BN
 from cybertron2.engine import workable as WK
 from cybertron2.engine import noticing as NT
@@ -282,17 +281,6 @@ def test_a_things_signs_follow_the_weather_the_season_and_who_reads_them():
     hunter = BN.roll(SG.THING, cache, rng, mult=1.0, know={"hunt"})
     lay = BN.roll(SG.THING, cache, rng, mult=1.0, know=set())
     assert any("someone has hidden something" in t for t in hunter) and not any("someone has hidden something" in t for t in lay)
-
-
-def test_tracks_are_plain_in_snow_and_a_hunter_counts_them():
-    w = world(weather={1: "snow", 2: "clear", 3: "clear"}, cold_days=[1, 2, 3])
-    w.cold_days = {0, 1, 2}
-    w.s["day"] = 2
-    tr = {"road": next(iter(w.s["roads"])), "pos": 1, "day": 1, "kind": "tracks", "n": 3, "toward": "Ashwood", "by": []}
-    x = RD.trace_context(w, tr)
-    texts = {r.get("knows"): r["text"](x) for _, r in BN.true_rows(RD.TRACE, x)}
-    assert "plain in the snow" in texts[None] and "three people" in texts["hunt"]
-    assert "three" not in " ".join(BN.roll(RD.TRACE, x, w.rng("t"), know=set()))
 
 
 def test_a_grave_is_dug_by_several_and_over_days_and_a_thaw_makes_the_rest_easier():

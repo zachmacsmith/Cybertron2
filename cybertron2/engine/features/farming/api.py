@@ -11,13 +11,13 @@ Two halves, so that reading a field costs no import of the engine:
 from __future__ import annotations
 
 from cybertron2.engine.features.farming.state import (  # noqa: F401  the interface: the holdings' records
-    PRIMITIVES, built_over, field, holdings, plots_of, record, records, trampled,
+    PRIMITIVES, built_over, field, holdings, record, records, trampled,
 )
 
-FARM = ("LAND", "act", "against", "claim_plots", "field_from_clearing", "beasts_note", "crop_words", "fail_chance", "fallow_gain", "fertility", "field_fertility",
-        "grazed_stubble", "grow_days", "held_words", "main_crop", "manure_gain", "named",
+FARM = ("LAND", "act", "against", "claim_plots", "field_from_clearing", "beasts_note", "crop_words", "fail_chance", "fertility", "field_fertility",
+        "grazed_stubble", "grow_days", "held_words", "main_crop", "named",
         "names_of", "night", "normalise_crop", "projected_ripe", "ready", "season_run", "seed_crops", "seed_record",
-        "soil_step", "sowing_times", "soil_word", "standing", "started", "team_shortfall")
+        "sowing_times", "soil_word", "standing", "started", "team_shortfall")
 """Farming's behaviour, in farm.py."""
 
 

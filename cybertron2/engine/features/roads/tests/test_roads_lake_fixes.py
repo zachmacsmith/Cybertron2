@@ -3,6 +3,7 @@
 import copy
 from cybertron2.engine import day as DY
 from cybertron2.engine.world import World, load_spec
+from cybertron2.engine.features.roads import signs as _ROSIGNS   # its own module: not an interface name (DA-25 R5)
 
 
 LAKE = load_spec("cybertron2/specs/water/lake.yaml")
@@ -22,7 +23,7 @@ def test_a_fight_on_the_road_leaves_a_trace_that_day_and_the_next():
     tr = [x for x in w.s["traces"] if x["kind"] == "fight"]
     assert tr and set(tr[0]["by"]) == {"Ralf", "Baldwin"}
     from cybertron2.engine.features.roads import api as RDA                # the road's rows (roads' signs)
-    x = RDA.trace_context(w, tr[0])
-    got = [r["text"](x) for r in RDA.TRACE if r["when"](x)]
+    x = _ROSIGNS.trace_context(w, tr[0])
+    got = [r["text"](x) for r in _ROSIGNS.TRACE if r["when"](x)]
     assert any("trampled and scuffed, dark spots of blood" in g for g in got)
     assert any("two people fought here" in g for g in got)

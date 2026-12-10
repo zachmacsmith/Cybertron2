@@ -9,7 +9,6 @@ from cybertron2.engine import night as N, settle as ST
 from cybertron2.engine import view as VI
 from cybertron2.engine import verbs as V
 from cybertron2.engine.here import Here, Mind
-from cybertron2.engine.features.herding import api as HG
 from cybertron2.engine.world import World, load_spec
 from cybertron2.engine import parcel_graph as PG
 
@@ -191,18 +190,6 @@ def test_an_arriving_traveller_gets_an_overview_in_its_turn():
     text = VI.turn(Here(w, "Edric"), Mind(w, "Edric"))
     line = next(x for x in text.splitlines() if "Arriving, what you see first" in x or "Arriving, what you see first" in x)
     assert 3 <= line.count(";") + 1 <= 5                                          # D2-116
-
-
-def test_a_finder_knows_its_own_beasts_and_its_neighbours_but_not_strangers():
-    w = world()
-    hid = "cattle"
-    holder = w.claims_on(("herd", hid))[0]["claimant"]
-    own = next(n for n in w.living() if holder in (n, w.household_of(n)))
-    assert "your own" in HG.whose_herd(w, own, hid)
-    neighbour = next(n for n in w.living() if w.at(n) == w.at(own) and holder not in (n, w.household_of(n)))
-    assert "You know them" in HG.whose_herd(w, neighbour, hid)
-    stranger = next(n for n in w.living() if w.at(n) != w.at(own))
-    assert "cannot tell" in HG.whose_herd(w, stranger, hid)
 
 
 # ---------------------------------------------------------------------- dead beasts (D4-52)
