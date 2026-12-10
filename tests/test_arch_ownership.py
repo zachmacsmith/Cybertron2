@@ -244,7 +244,12 @@ READS = {  # per record kind: places that reach it from outside its owner
 # use through roads' interface and reading it, as herding's, farming's and building's signs are).
 # roads' seed step into roads (9 Dec, the roads carve): the largest cycle 50 -> 51 (roads/seed.py, moved from world.py, loaded on first
 # use through roads' interface and reading it).
-OTHER = {"largest import cycle": 51, "imports inside functions": 276, "wild imports out of its folder": 108, "modules wild imports": 32, "wild slot kinds": 19,
+# DA-25 (10 Dec): the two-way core modules replace the largest cycle as the number watched. The cycle is still reported (tools/
+# arch_measure.largest_cycle, the end-of-day report) but is no longer a ceiling: splitting a file may grow it. The two-way modules are
+# core files both imported by a feature module and importing one (rule R3: a floor file names no feature, no feature imports a caller
+# file); at 74de9e899, 16: agreements, book, bots_livelihood, here, knowledge, layout, lore, memory, night, perceive, process, renewal,
+# signs, things, verbs, world. The target is 0.
+OTHER = {"two-way core modules": 16, "imports inside functions": 276, "wild imports out of its folder": 108, "modules wild imports": 32, "wild slot kinds": 19,
          "core reads of the packages": 41,
          "woods imports out of its folder": 7, "modules woods imports": 7, "woods slot kinds": 5}
 
@@ -285,7 +290,7 @@ def test_reads_outside_each_owner_only_fall():
 
 def test_the_structure_measures_only_fall():
     s, m = M.package_imports("engine/features/wild")
-    got = {"largest import cycle": M.largest_cycle(), "imports inside functions": M.imports_inside_functions(),
+    got = {"two-way core modules": len(M.two_way()), "imports inside functions": M.imports_inside_functions(),
            "wild imports out of its folder": s, "modules wild imports": m, "wild slot kinds": M.slot_kinds(),
            "core reads of the packages": M.package_reads()}
     ws, wm = M.package_imports("engine/features/woods")

@@ -544,6 +544,17 @@ def private_uses(where="tests") -> dict:
     return dict(out)
 
 
+def two_way() -> list:
+    """The core modules that are both floor and caller (DA-25 rule R3): imported by a feature module and importing one, counting
+    imports inside functions. A floor file names no feature; a caller file is imported by none; the target is none of either kind."""
+    mods, g, _ = import_graph()
+    feat = "cybertron2.engine.features"
+    core = {m for m in mods if m.startswith("cybertron2.engine.") and not m.startswith(feat)}
+    stood_on = {x for m, xs in g.items() if m.startswith(feat + ".") for x in xs if x in core}
+    names = {m for m in core if any(x.startswith(feat + ".") for x in g.get(m, ()))}
+    return sorted(m[len("cybertron2.engine."):] for m in stood_on & names)
+
+
 def core_use() -> dict:
     """How the features reach the core (DA-24's interfaces phase): for each core module (cybertron2.engine.<m>, outside
     engine/features), the feature folders importing it, the feature modules importing it and the distinct names they use (a name
