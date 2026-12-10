@@ -1,25 +1,39 @@
 """Gear's public interface (DA-24, rule A): every name code outside engine/features/gear/ may use. Nothing outside the folder
 imports any other module of it.
 
-- **rows** (rows.py, data only): `ITEMS`, `RECIPES`, `LIVES`, `SET_GEAR` (a set method's gear), `SET_MOST` (one setting lays at
-  most), `plural`; `item_rows`, `technique_rows`: the rows data.py joins into the engine's ITEMS and TECHNIQUES;
+- **rows** (rows/layers/gear.py, data only): `ITEMS`, `RECIPES`, `LIVES`, `SET_GEAR` (a set method's gear), `SET_MOST` (one setting lays at
+  most), `plural` (data.py joins the rows into the engine's ITEMS and TECHNIQUES from the rows registry itself);
 - **a piece and its lives** (gear.py): whether a good is pieced, a new piece's uses, an older tool's wear-map life, the pieces a
   container holds and how many are sound, the making craft of a good, a mending's materials;
 - **the primitives** (world.py's PRIMITIVES): `p_lay`, `p_unlay`, `p_rot`, `p_mend`; and the goods' owner's hooks that move pieces
   with goods (`on_create`, `on_transfer`, `on_destroy`) and wear one (`wear`);
 - **set gear**: what a set thing has laid and its pieces, how many still fish, a night's wear, pieces torn away;
 - **the night**: `rot_night`, once a night after the wild (night.py);
-- **words**: `held_words`, `life_words`, `named`.
+- **words**: `held_words`, `life_words`, `named`;
+- **its act** (acts.py): `mend_gear`, mending the worn gear in one's hands (the make verb's `mend_gear` technique).
 
-Both modules are leaves at import (gear.py reads the engine's data inside its functions), so this module is imported at the top
-of data.py and of every importer.
+gear.py is a leaf at import (it reads the engine's data inside its functions), so this module is imported at the top of every
+importer. The act reads acting and knowledge, which import the engine: it is loaded the first time its
+name is read. `LAZY` maps each such name to "module" (the same name there), a literal table the import measure reads as this
+module's imports.
 """
 from __future__ import annotations
 
-from cybertron2.engine.features.gear.rows import (  # noqa: F401  gear's rows
-    ITEMS, LIVES, RECIPES, SET_GEAR, SET_MOST, item_rows, plural, technique_rows,
+from cybertron2.engine.rows.layers.gear import (  # noqa: F401  gear's rows (the rows registry's, rows/layers/gear.py)
+    ITEMS, LIVES, RECIPES, SET_GEAR, SET_MOST, plural,
 )
 from cybertron2.engine.features.gear.gear import (  # noqa: F401  pieces, their lives, the primitives, set gear, the night, words
     count, craft_of, fishing, full_uses, held_words, laid, laid_pieces, life_of, life_words, mend_cost, named, on_create, on_destroy,
     on_transfer, p_lay, p_mend, p_rot, p_unlay, pieced, pieces, rot_night, sound, sound_count, tear, wear, worn_night,
 )
+
+LAZY = {"mend_gear": "acts"}
+
+
+def __getattr__(name):
+    """A name of gear loaded from its module on first use."""
+    at = LAZY.get(name)
+    if at is None:
+        raise AttributeError(f"gear has no public {name!r} (engine/features/gear/api.py)")
+    import importlib
+    return getattr(importlib.import_module(f"{__package__}.{at}"), name)

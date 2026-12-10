@@ -1,6 +1,7 @@
 """Gear's rows: the wave's goods and gear in real kilograms, each piece's recipe, the lives of what wears and rots, and the rows they
-make of the engine's ITEMS and TECHNIQUES. Data only, a leaf: gear's interface carries it at the top, and data.py joins its rows
-through the interface (item_rows, technique_rows), at the same place in the tables as before."""
+make of the engine's ITEMS and TECHNIQUES. Data only. Gear (engine/features/gear) reads them, and its interface carries them; they
+stay in the rows registry because data.py joins them while it loads, and reaching them through gear's interface would make data.py
+a party to the cycle gear's act (acts.py) sits in (DA-24: the rows' move was conditional on that)."""
 
 # ---------------------------------------------------------------------------------------------------------------------- data
 # Goods and gear of the wave (basis §2; u3 §2.2, §2.3, §10): weight in kg a unit; keeping in real days (D2-289's curve), where it

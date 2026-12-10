@@ -36,7 +36,7 @@ SEASONS = ("spring", "summer", "autumn", "winter")
 
 # The tables of one feature each, in their own row files (build plan 1.4), re-exported: this module stays the one readers import.
 # (roads imports conflict itself: the roads add their fuse events to FUSE)
-from cybertron2.engine.features.gear import api as _GEAR
+from cybertron2.engine.rows.layers import gear as _GEAR
 from cybertron2.engine import packages as _PK
 from cybertron2.engine.rows.layers import process as _PROC
 from cybertron2.engine.rows.layers import stores as _STORES
