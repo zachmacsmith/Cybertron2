@@ -310,7 +310,9 @@ READS = {  # per record kind: places that reach it from outside its owner
 # one more lazy branch of its interface, loaded on first use like its behaviour.
 # imports inside functions 247 -> 246 (10 Dec, DA-25 item 4): the gates import the wild's interface once, for its projection,
 # where they imported it twice to rebuild the first run day.
-OTHER = {"core modules standing on a feature": 7, "two-way core modules": 3, "imports inside functions": 246,
+# imports inside functions 246 -> 211 (10 Dec, WA-21): imports with no load-time cycle moved to the top of stores, farm, gear and
+# four of the wild's modules; every module imports cleanly first in a fresh interpreter.
+OTHER = {"core modules standing on a feature": 7, "two-way core modules": 3, "imports inside functions": 211,
          "core reads of the packages": 41}
 
 
