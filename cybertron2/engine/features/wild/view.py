@@ -34,17 +34,17 @@ class View:
         except Exception:                                                      # a world with no river network: as lowland
             return "lowland"
 
-    def has_gap(self, b) -> bool:
+    def has_gap(self, bid) -> bool:
         """Whether a building is a weir or a water mill with a gap (brief 5 §3, §3a)."""
-        return bool(WMI.has_gap(self.w, b))
+        return bool(WMI.has_gap(self.w, bid))
 
-    def mill_water(self, b):
+    def mill_water(self, bid):
         """The water parcel a mill holds (brief 5 §3a)."""
-        return WMI.mill_water(self.w, b)
+        return WMI.mill_water(self.w, bid)
 
-    def mill_rate(self, b) -> float:
+    def mill_rate(self, bid) -> float:
         """The water wheel's grinding rate by its gap (brief 5 §3a)."""
-        return WMI.mill_rate(self.w, b)
+        return WMI.mill_rate(self.w, bid)
 
     def ice(self, pid) -> str:
         """The ice on a water or fen parcel here today: open, edges or over (u1 §4)."""

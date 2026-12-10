@@ -38,6 +38,7 @@ from cybertron2.engine.features.wild.kinds import WEATHER_LEADS
 from cybertron2.engine.features.wild.kinds import WHEN
 from cybertron2.engine.features.wild import riverside as WRS
 from cybertron2.engine.features.wild import setgear as WSG
+from cybertron2.engine.features.building import api as BL
 from cybertron2.engine.features.wild import mills as WMI
 from cybertron2.engine.features.wild import vermin as WVE
 from cybertron2.engine.data import CROPS, NOTICING, RESOURCES, TECHNIQUES, WATER_WORKS
@@ -170,17 +171,18 @@ def eaten(here, add) -> None:
                 x = event_context(here, p["name"], rec["day"])
                 _emit(here, rows, x, [f"parcel:{pid}"], pid, add, "wildeat", dict(place=p["name"]), age)
         else:
-            for bid, b in sorted(here.buildings().items()):
-                vm = b.get("vermin") or {}
+            for bid in sorted(BL.ids(here)):
+                vm = BL.kept(here, bid, "vermin") or {}
+                nm, pid, st = BL.name_of(here, bid), BL.parcel_of(here, bid), BL.store_of(here, bid)
                 if vm.get("day") is not None and int(vm["day"]) == int(rec["day"]) and EATEN_SIGNS.get(vm.get("where")):   # by where (u5 §5)
-                    x = event_context(here, b["name"], rec["day"])
+                    x = event_context(here, nm, rec["day"])
                     rows_b = [dict(r, own=r["own"] * scale) for r in EATEN_SIGNS[vm["where"]]]
-                    _emit(here, rows_b, x, [f"building:{bid}"], b["parcel"], add, "wildeat",
-                               dict(place=b["name"], what=vm.get("what") or "food"), age)
-                elif b.get("stock") and WVE._store_food(here._w, here.node) > 0 and any(
-                        it in WVE.DRY_STORES and q > 0 for it, q in (here._w.s["containers"].get(b["stock"], {}).get("goods") or {}).items()):
-                    x = event_context(here, b["name"], rec["day"])
-                    _emit(here, rows, x, [f"building:{bid}"], b["parcel"], add, "wildeat", dict(place=b["name"]), age)
+                    _emit(here, rows_b, x, [f"building:{bid}"], pid, add, "wildeat",
+                               dict(place=nm, what=vm.get("what") or "food"), age)
+                elif st and WVE._store_food(here._w, here.node) > 0 and any(
+                        it in WVE.DRY_STORES and q > 0 for it, q in (here._w.s["containers"].get(st, {}).get("goods") or {}).items()):
+                    x = event_context(here, nm, rec["day"])
+                    _emit(here, rows, x, [f"building:{bid}"], pid, add, "wildeat", dict(place=nm), age)
 
 
 def mast(here, add) -> None:
@@ -449,7 +451,7 @@ def river(here, add) -> None:
             continue
         at = spot
         if key == "held":
-            mill = next((b for _, b in WMI.mills(w, here.node) if WMI.gap(b) == "shut"), None)
+            mill = next((bid for bid in WMI.mills(w, here.node) if WMI.gap(w, bid) == "shut"), None)
             at = WMI.mill_water(w, mill) if mill else spot
         _emit(here, RUN_SIGNS[key], x, [f"parcel:{at}"], at, add, f"wildrun{k[:4]}{key}",
                    dict(fmt0, place=here.parcels()[at]["name"], kind=TH._plural(k)), 0, tags=("animals", "food"), key="trap in water")
@@ -466,13 +468,13 @@ def river(here, add) -> None:
         words = "half" if 0.35 <= share < 0.6 else ("a third" if 0.2 <= share < 0.35 else ("hardly any" if share < 0.2 else "two-thirds"))
         _emit(here, rows, x, [f"parcel:{spot}"], spot, add, f"wildrunyear{k[:4]}", dict(fmt0, kind=k, share=words), 0,
                    tags=("animals", "food"), key="trap in water")
-    for bid, b in sorted(here.buildings().items()):                           # a gap set, today and the day after
-        gs = b.get("gap_set") or {}
-        if not gs or not WMI.has_gap(w, b) or here.day - int(gs.get("day", -9)) not in (0, 1):
+    for bid in sorted(BL.ids(here)):                                          # a gap set, today and the day after
+        gs = BL.kept(here, bid, "gap_set") or {}
+        if not gs or not WMI.has_gap(w, bid) or here.day - int(gs.get("day", -9)) not in (0, 1):
             continue
-        at = b["parcel"] if WMI.is_weir(b) else (WMI.mill_water(w, b) or b["parcel"])
-        rows = RUN_SIGNS["gap"]["weir" if WMI.is_weir(b) else "mill"][WMI.gap(b)]
-        _emit(here, rows, x, [f"building:{bid}", f"parcel:{at}"], at, add, f"wildgap{bid}", dict(fmt0, work=b["name"]),
+        at = BL.parcel_of(w, bid) if WMI.is_weir(w, bid) else (WMI.mill_water(w, bid) or BL.parcel_of(w, bid))
+        rows = RUN_SIGNS["gap"]["weir" if WMI.is_weir(w, bid) else "mill"][WMI.gap(w, bid)]
+        _emit(here, rows, x, [f"building:{bid}", f"parcel:{at}"], at, add, f"wildgap{bid}", dict(fmt0, work=BL.name_of(w, bid)),
                    here.day - int(gs["day"]), tags=("food",), key="trap in water")
     for cid, c in sorted(w.s["containers"].items()):                         # a robber at the traps in the water
         rb = c.get("robbed_by") or {}
@@ -491,8 +493,8 @@ def river(here, add) -> None:
         pname = here.parcels()[c["parcel"]]["name"]
         sub = [f"parcel:{c['parcel']}"]
         if sp.get("weir"):
-            b = w.s["buildings"].get(sp["weir"]) or {}
-            hold, keepers = WMI.weir_hold(b) if b else 0.0, list(b.get("crew") or [])
+            wb = sp["weir"] if BL.exists(w, sp["weir"]) else None
+            hold, keepers = WMI.weir_hold(w, wb) if wb else 0.0, list((BL.kept(w, wb, "crew") if wb else None) or [])
         else:
             hold, keepers = float(WATER_WORKS["trap"]["hold"]), [c.get("by")]
         held = WSG.held_kg(c)                                                   # holds in kg (D2-258): full when the
@@ -578,9 +580,9 @@ WEIR_BROKE = [
 ]
 
 
-def broke(b):
+def broke(x, bid):
     """A weir's own signs of a break (the weir's `broke_signs`): (rows, context fields)."""
-    return WEIR_BROKE, {"ice": "ice" in ((b.get("broke") or {}).get("by") or [])}
+    return WEIR_BROKE, {"ice": "ice" in ((BL.kept(x, bid, "broke") or {}).get("by") or [])}
 
 
 def ice(here, pid, p, x) -> None:

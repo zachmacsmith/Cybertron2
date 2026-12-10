@@ -27,7 +27,7 @@ def breaks(w, rec, levelled) -> None:
     s, p = w.s, w.p
     for bid, b in s["buildings"].items():
         if levelled:
-            if not b.get("unfinished") and BL.level(b) > 0 and wear(w, bid, b, p):
+            if not b.get("unfinished") and BL.level(w, bid) > 0 and wear(w, bid, b, p):
                 rec["breaks"].append(bid)
                 _paint_fades(w, bid, b)
             continue
@@ -73,7 +73,7 @@ def wear(w, bid, b, p) -> bool:
         causes.append("flood")
     if b.get("monument") == "weir":                                           # a weir wears by its sections, by the river (D2-210:
         return False                                                           # wild._weir_wear)
-    lv = BL.level(b)
+    lv = BL.level(w, bid)
     if lv in (3, 4) and w.d - int(b.get("level_since", -999) if b.get("level_since") is not None else -999) >= int(W["unmended_days"]) \
             and b.get("level_since") is not None:
         causes.append("unmended")

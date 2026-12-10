@@ -10,42 +10,46 @@ from cybertron2.engine.features.wild import layer as WL
 from cybertron2.engine.data import WATER_WORKS
 
 
-def is_weir(b) -> bool:
-    return (b or {}).get("monument") == "weir"
+# A weir or a mill is a building: asked of building by its id (DA-25 R1), with the wild's own fields on it (its crew, gap and
+# sections: building.kept). `x` is a World or a place view; a mill's water needs the World.
+def is_weir(x, bid) -> bool:
+    return BL.kept(x, bid, "monument") == "weir"
 
 
 def weirs(w, node) -> list:
-    """The finished weirs at a village, [(bid, building)]."""
-    return [(bid, b) for bid, b in sorted(w.s["buildings"].items()) if is_weir(b) and b.get("node") == node and not b.get("unfinished")]
+    """The finished weirs at a village: their ids."""
+    return [bid for bid in sorted(BL.ids(w, node, built=True)) if is_weir(w, bid)]
 
 
-def mill_water(w, b):
+def mill_water(w, bid):
     """A water wheel's water: the river parcel at its building, or beside it (the leat's), the first by name; else the village's own
     river water (a leat brought from it); None off a river."""
-    par = w.s["parcels"].get(b.get("parcel")) or {}
-    for q in [b.get("parcel")] + sorted(par.get("adj") or []):
+    pid = BL.parcel_of(w, bid)
+    par = w.s["parcels"].get(pid) or {}
+    for q in [pid] + sorted(par.get("adj") or []):
         if WRS._river_parcel(w, q):
             return q
-    return next((q for q, p in sorted(w.s["parcels"].items()) if p.get("node") == b.get("node") and WRS._river_parcel(w, q)), None)
+    node = BL.node_of(w, bid)
+    return next((q for q, p in sorted(w.s["parcels"].items()) if p.get("node") == node and WRS._river_parcel(w, q)), None)
 
 
-def has_gap(w, b) -> bool:
+def has_gap(w, bid) -> bool:
     """A weir, or a water wheel on a river that a run passes (brief 5 §3a): a gap, open or shut. A mill elsewhere has none."""
-    if is_weir(b):
+    if is_weir(w, bid):
         return True
-    if not (b.get("fittings") or {}).get("water wheel") or not WL.on(w) or not (w.s.get("wild") or {}).get("state"):
+    if not BL.fitted(w, bid, "water wheel") or not WL.on(w) or not (w.s.get("wild") or {}).get("state"):
         return False
-    return mill_water(w, b) is not None and RU.on_river(WL.model(w), b.get("node"))
+    return mill_water(w, bid) is not None and RU.on_river(WL.model(w), BL.node_of(w, bid))
 
 
-def gap(b) -> str:
+def gap(x, bid) -> str:
     """A gap's state: a new weir's and a new water wheel's are shut (as built to fish, and as a miller builds it)."""
-    return str(b.get("gap") or "shut")
+    return str(BL.kept(x, bid, "gap") or "shut")
 
 
 def mills(w, node) -> list:
-    return [(bid, b) for bid, b in sorted(w.s["buildings"].items()) if b.get("node") == node and not b.get("unfinished")
-            and (b.get("fittings") or {}).get("water wheel") and has_gap(w, b)]
+    """The finished mills with a gap at a village: their ids."""
+    return [bid for bid in sorted(BL.ids(w, node, built=True, fitting="water wheel")) if has_gap(w, bid)]
 
 
 def made(b) -> dict:
@@ -59,24 +63,25 @@ def sections_now(w, at, bid, secs) -> None:
     w.apply("set", at, ref=("building", bid), field="sections", value=secs)
 
 
-def sections(b) -> list:
+def sections(x, bid) -> list:
     """A weir's sections (D2-210) as [{"m": wattle | timber, "foot": a stone footing, "level": 5 to 0}], first to last: position decides
     share and hold, material wear and cost (engine/features/wild/gear.py, W-69). A material's name alone is a sound section of it at the building's
     level (an old world's list); a weir built before the sections is one wattle section, at the building's level."""
-    if b.get("sections"):
-        return GR.normal(b["sections"], BL.level(b))
-    return [{"m": "wattle", "foot": False, "level": BL.level(b)}]
+    secs = BL.kept(x, bid, "sections")
+    if secs:
+        return GR.normal(secs, BL.level(x, bid))
+    return [{"m": "wattle", "foot": False, "level": BL.level(x, bid)}]
 
 
-def weir_share(b) -> float:
+def weir_share(x, bid) -> float:
     """What a weir takes of each run passing tonight (D2-210): each section's share by its place and condition, all of it x `open`
     with the gap open (engine/features/wild/gear.py)."""
-    return GR.share(sections(b), gap(b))
+    return GR.share(sections(x, bid), gap(x, bid))
 
 
-def weir_hold(b) -> float:
+def weir_hold(x, bid) -> float:
     """What a weir's traps hold a night, in kg (D2-210, D2-258): each section's by its place and condition."""
-    return GR.hold(sections(b))
+    return GR.hold(sections(x, bid))
 
 
 def water_kind(w, m, pid) -> str:
@@ -87,17 +92,17 @@ def water_kind(w, m, pid) -> str:
     return "large" if float(RU.net(m).big.get(f"v:{w.s['parcels'][pid]['node']}", 0.0)) > 0 else "lowland"
 
 
-def _weir_wear(w, m, bid, b, flow) -> list:
+def _weir_wear(w, m, bid, flow) -> list:
     """A weir's sections worn tonight (D2-210): each loses Poisson(base x material x water x flow x the gap shut in high water x ice)
     levels; the building's level is its best section's. Returns the levels each lost."""
     W = WATER_WORKS["weir"]
     E = W["wear"]
-    node = b["node"]
+    node = BL.node_of(w, bid)
     ice = float(E["ice"]) if w.cold(node) else (float(E["thaw"]) if w.d >= 2 and w.cold(node, w.d - 1) and w.cold(node, w.d - 2) else 1.0)
     high = flow in ("high", "spate", "flood")
-    x = float(E["base"]) * float(E["water"][water_kind(w, m, b["parcel"])]) * float(E["flow"][flow]) * ice \
-        * (float(E["gap_high"]) if high and gap(b) == "shut" else 1.0)
-    secs = sections(b)
+    x = float(E["base"]) * float(E["water"][water_kind(w, m, BL.parcel_of(w, bid))]) * float(E["flow"][flow]) * ice \
+        * (float(E["gap_high"]) if high and gap(w, bid) == "shut" else 1.0)
+    secs = sections(w, bid)
     lost = []
     for j, sc in enumerate(secs):
         mat = GR.wear_of(sc)                                             # by material (and footing), not position (W-69)
@@ -107,22 +112,22 @@ def _weir_wear(w, m, bid, b, flow) -> list:
     if any(lost):
         sections_now(w, node, bid, secs)
         best = max(int(sc["level"]) for sc in secs)
-        if best != BL.level(b):
+        if best != BL.level(w, bid):
             BL.set_level(w, node, bid, best)
         BL.broke(w, node, bid, level=best, by=[flow] + (["ice"] if ice > 1 else []), sections=lost)
     return lost
 
 
-def mill_rate(w, b) -> float:
+def mill_rate(w, bid) -> float:
     """A water mill's rate by its gap (brief 5 §3a.1): shut, full; open, `open_rate` (the head of water lost)."""
-    return float(WATER_WORKS["mill"]["open_rate"]) if has_gap(w, b) and gap(b) == "open" else 1.0
+    return float(WATER_WORKS["mill"]["open_rate"]) if has_gap(w, bid) and gap(w, bid) == "open" else 1.0
 
 
 def _dam_stops(w, m) -> dict:
     """Each stretch's share of a run going up held below its shut dams tonight: {stretch: share}."""
     out = {}
-    for node in sorted({b.get("node") for b in w.s["buildings"].values()}):
-        n = sum(1 for _, b in mills(w, node) if gap(b) == "shut")
+    for node in sorted({BL.node_of(w, bid) for bid in BL.ids(w)}):
+        n = sum(1 for bid in mills(w, node) if gap(w, bid) == "shut")
         if n:
             out[f"v:{node}"] = 1.0 - (1.0 - float(WATER_WORKS["mill"]["stop"])) ** n
     return out
@@ -134,15 +139,16 @@ def weir_trap(w, bid):
                 None)
 
 
-def _weir_trap_make(w, bid, b) -> str:
+def _weir_trap_make(w, bid) -> str:
     """The weir's traps, made the first night it stands: anyone's set thing by brief 4c's rules, known to its crew."""
     from cybertron2.engine import things as TH
     cid = weir_trap(w, bid)
     if cid is not None:
         return cid
-    crew = list(b.get("crew") or [])
+    crew = list(BL.kept(w, bid, "crew") or [])
     by = crew[0] if crew else None
-    cid = w.apply("new_thing", b["node"], node=b["node"], parcel=b["parcel"], kind="set", by=by, crew=crew,
+    node = BL.node_of(w, bid)
+    cid = w.apply("new_thing", node, node=node, parcel=BL.parcel_of(w, bid), kind="set", by=by, crew=crew,
                   set={"method": "trap in water", "weir": bid, "life": 0, "base": 0.0, "set_day": w.d, "line": 1, "holds": 0})
     for n in crew:
         if n in w.s["people"] and w.s["people"][n].get("alive", True):

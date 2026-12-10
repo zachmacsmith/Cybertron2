@@ -17,7 +17,7 @@ import math
 from cybertron2.engine import renewal as RN, yields as YD
 from cybertron2.engine import knowledge as KN, modifiers as MOD, perceive as PC, things as TH
 from cybertron2.engine.features.farming import api as FM
-from cybertron2.engine.data import FITTINGS, ITEMS, TECHNIQUES, THINGS
+from cybertron2.engine.data import ITEMS, TECHNIQUES, THINGS
 from cybertron2.engine.here import Refused, show
 from cybertron2.engine import clocks as CK
 from cybertron2.engine.features.processing import api as PROC
@@ -390,7 +390,7 @@ def _load_units(here, tech, a) -> int:
     units = max(1, int(AC.qty(a.get("qty"), 1)))
     item, need = next(iter(t["inputs"].items()))
     kg = min(float(need) * units, KN.available(here, item))
-    rooms = [PROC.room(here.at_building(x[1]), here.buildings(), x[1], PROC.process_of(tech)) for x in KN.where(here, tech) if x[0] == "building"]
+    rooms = [PROC.room(here, x[1], PROC.process_of(tech)) for x in KN.where(here, tech) if x[0] == "building"]
     if rooms:
         kg = min(kg, max(rooms))
     return max(1, min(units, int(math.ceil(kg / float(need) - 1e-9))))
@@ -484,7 +484,7 @@ def _thing_site(here, at, graves=False, kinds=("body",)):
             names |= {c["beast"], f"the {c['beast']}", f"the dead {c['beast']}", f"dead {c['beast']}", "the carcass", "carcass"}
         pid = c.get("parcel")
         if pid in here.parcels():                                             # the ground it lies on, or a building on that ground
-            names |= {here.parcels()[pid]["name"].lower()} | {b["name"].lower() for b in here.buildings().values() if b["parcel"] == pid}
+            names |= {here.parcels()[pid]["name"].lower()} | {BL.name_of(here, b).lower() for b in BL.ids(here) if BL.parcel_of(here, b) == pid}
         if not low or low in names or c["of"].lower() in low:
             return cid
     return None
@@ -560,20 +560,14 @@ def _full_note(here, out, item, q) -> str:
     """Into a store that cannot hold it all: what went in, and that the rest lies outside its door (D2-155)."""
     if not out.startswith("stock:"):
         return ""
-    bid = out[len("stock:"):]
-    b = here.buildings()[bid]
-    room = BL.room_for(b, here.stock(bid), item)
-    if room + 1e-9 >= q:
-        return ""
-    return (f" ({show(room)} {item} went into {b['name']}; it is full ({BL.full_words(b, here.stock(bid), item)}), and the rest goes into "
-            "the household's next store here with room, else lies outside its door)")                    # u5 §4; store_rules D3
+    return BL.full_note(here, out[len("stock:"):], item, q)
 
 
 def _store_name(here, cid) -> str:
     if cid.startswith("stock:"):
         return f"{BL.name_of(here, cid[len('stock:'):])}'s store"
     c = here.thing(cid) or {}
-    door = here.buildings().get(c.get("door") or "", {}).get("name")
+    door = BL.name_of(here, c["door"]) if BL.exists(here, c.get("door") or "") else None
     return f"what lies at the door of {door}" if door else "what lies here"
 
 
@@ -641,8 +635,8 @@ def _site(here, mind, tech, at, a=None):
             raise Refused(f"there is no place called {at!r} here")
         where = [s for s in sites if s[0] == "parcel"]
         on = [s for s in sites if s[1] == key]
-        if not on and key in here.buildings():                                # work done on the ground, named by a building on it:
-            on = [s for s in where if s[1] == here.buildings()[key].get("parcel")]   # the parcel it stands on
+        if not on and BL.exists(here, key):                                    # work done on the ground, named by a building on it:
+            on = [s for s in where if s[1] == BL.parcel_of(here, key)]            # the parcel it stands on
         sites = on
         if not sites:                                                          # where here it is done, by the land (D4-95)
             names = list(dict.fromkeys(here.parcels()[s[1]]["name"] for s in where if s[1] in here.parcels()))
@@ -948,7 +942,7 @@ def _load_lot(here, mind, a, party, tech, lvl):
     have = KN.available(here, item, extra=extra)
     kg = min(float(need) * units, have, float(a.get("_kg") or 1e12))         # a chore's load: as much as its spare work (u6 §5)
     if site[0] == "building":
-        kg = min(kg, PROC.room(here.at_building(site[1]), here.buildings(), site[1], proc))
+        kg = min(kg, PROC.room(here, site[1], proc))
     if kg < float(BATCH_LEAST) - 1e-9:
         raise Refused(f"there is no {item} to hand" + AC.short_note(here, item) if have <= 1e-9 else
                       f"there is too little to make a batch ({round(have, 2):g} {item}): it takes at least {BATCH_LEAST:g}")
@@ -970,7 +964,7 @@ def _load_lot(here, mind, a, party, tech, lvl):
         return words[:-1] + f" ({used_units} unit{'s' if used_units != 1 else ''})." + (f" (You are now {rose} at it.)" if rose else "")
     cid, head, tail = PROC.load(here, tech, site[1], gives, site[2])
     rest = max(0.0, min(float(need) * units, have) - kg)
-    more = (f" The rest ({_n1(rest)} kg) is still to hand: the racks have no more room." if rest > 1e-6 and PROC.room(here.at_building(site[1]), here.buildings(), site[1], proc) <= 1e-6 else "")
+    more = (f" The rest ({_n1(rest)} kg) is still to hand: the racks have no more room." if rest > 1e-6 and PROC.room(here, site[1], proc) <= 1e-6 else "")
     work = (f"{round(kg / float(need), 2):g} units of work" if a.get("_kg") else f"{used_units} unit{'s' if used_units != 1 else ''}")
     return (f"You hung {head} ({work}){tail}" + _drew_words(here, start) + more
             + (f" (You are now {rose} at it.)" if rose else ""))
@@ -1008,7 +1002,7 @@ def _make(here, mind, a, party):
     extra = AC.source(here, party, out)
     qty = max(1, int(AC.qty(a.get("qty"), 1)))
     res = []
-    fits = BL.fittings_worked((t.get("at") or {}).get("fittings") or [])
+    at_fits = (t.get("at") or {}).get("fittings") or []
     per = CK.batch_of(t, here) if t.get("hours") else 1                   # pieces an act makes, up to its batch (u3 §2.1)
     acts = math.ceil(qty / per) if t.get("hours") else qty                   # `qty` is pieces for a row with hours, else acts
     for i in range(acts):
@@ -1017,11 +1011,8 @@ def _make(here, mind, a, party):
         sites = [x for x in sites if not KN.ready(here, tech, x[0], x[1])] or sites   # ready (racks with room: brief 5 §4a)
         site = sorted(sites, key=lambda x: (x[0] != "building" or x[1] not in here.homes_here(),
                                             x[0] != "building" or not here.may_take(BL.store_of(here, x[1]))))[0] if sites else None
-        b = here.buildings().get(site[1]) if site and site[0] == "building" else None
-        fac = BL.wear_factor(here.p, b, fits, here.day, here.year_days()) if fits else 1.0    # a worn fitting works at half (D4-103)
-        worn_fac = fac
-        for f in PKG.hook("building.fitting_rate") if b is not None else ():          # a package's own (`building.fitting_rate`): a mill's head of water
-            fac *= f(here, b, fits)
+        bid = site[1] if site and site[0] == "building" else None
+        fac, worn_fac, worn_say = BL.work_at(here, bid, at_fits)              # a worn fitting works at half (D4-103); a mill's head of water
         mult = LR.try_row(here, tech, lvl)["inputs"] * (1.0 if fac == 1.0 else fac)
         while k > 1 and KN.shortfall(here, mind, tech, mult * k, extra=extra):   # as many pieces as the materials to hand allow
             k -= 1
@@ -1038,8 +1029,7 @@ def _make(here, mind, a, party):
                 res.append(f"Refused: make {tech}: there is too little to make a batch ({have}): it takes at least {BATCH_LEAST:g}")
                 break
         AC.consume(here, t.get("inputs") or {}, mult * share, extra)
-        if b is not None and fits and BL.wear_on(here.p):
-            BL.wear_by_use(here, site[1], fits, sum(v for v in (t.get("inputs") or {}).values() if isinstance(v, (int, float))) * fac * share)
+        BL.wore(here, bid, at_fits, sum(v for v in (t.get("inputs") or {}).values() if isinstance(v, (int, float))) * fac * share)
         ok = here.rng("make", here.day, here.name, tech, i).random() < LR.try_row(here, tech, lvl)["chance"]
         rose = KN.tried(here, mind, tech, ok, units=CK.act_units(t, here) if t.get("hours") else t["units"])
         if ok:
@@ -1050,9 +1040,8 @@ def _make(here, mind, a, party):
             for item, q in gives.items():
                 full += _full_note(here, out, item, q)
                 here.apply("create", dst=out, item=item, qty=q, why=tech)
-            if b is not None and any(FITTINGS.get(f, {}).get("spring") for f in fits):   # the pan's rim, for its signs (5 §4b.5)
-                here.do(BL.boiled, site[1])
-            worn = (" (" + BL.worn_words(here.p, b, fits, here.day, here.year_days()) + ")") if worn_fac < 1.0 else ""
+            BL.worked(here, bid, at_fits)                                     # the pan's rim, for its signs (5 §4b.5)
+            worn = (" (" + worn_say + ")") if worn_fac < 1.0 else ""
             if fac < worn_fac:
                 worn += " (the mill's gap is open: the water runs past, and the wheel turns slow)"
             if t.get("animals"):                                               # others' beasts: allowed and seen (D4-114)
@@ -1090,7 +1079,7 @@ def _store_here(here, at=None) -> str:
         if bid is None:
             raise Refused(f"there is no building called {at!r} here")
     else:
-        mine = [b for b in here.homes_here()] or [b for b in here.buildings() if here.may_take(BL.store_of(here, b))]
+        mine = [b for b in here.homes_here()] or [b for b in BL.ids(here) if here.may_take(BL.store_of(here, b))]
         if not mine:
             raise Refused("there is no store here that is yours to use")
         bid = mine[0]
@@ -1139,7 +1128,7 @@ def _from_store(here, a):
     if bid is None:
         return None
     kinds = ("smoke racks", "hearth", "fire ring")
-    if any((here.buildings()[bid].get("fittings") or {}).get(f) for f in kinds):
+    if any(BL.fitted(here, bid, f) for f in kinds):
         done = PROC.lots(here.at_building(bid), bid, done=True)
         it = str(a.get("item") or "").strip().lower()
         if done and (it in ("", "all", "everything", "it") or any(float((c.get("goods") or {}).get(it, 0.0)) > 1e-9
@@ -1160,26 +1149,26 @@ def _move_from_store(here, a, src_bid):
             dst = (here.homes_here() or [None])[0]
         if dst is None:
             raise Refused(f"there is no building called {to!r} here")
-    b = here.buildings()[src_bid]
-    if not here.may_take(b["stock"]):
-        return _take(here, here.mind(), {"item": item, "qty": a.get("qty"), "from": b["name"]}, None)
-    have = here.free(b["stock"], item)
+    st, nm = BL.store_of(here, src_bid), BL.name_of(here, src_bid)
+    if not here.may_take(st):
+        return _take(here, here.mind(), {"item": item, "qty": a.get("qty"), "from": nm}, None)
+    have = here.free(st, item)
     if have <= 1e-9:
-        raise Refused(f"there is no {item} in {b['name']}" + AC.short_note(here, item))
+        raise Refused(f"there is no {item} in {nm}" + AC.short_note(here, item))
     if dst == src_bid:
-        return f"The {item} is already in {b['name']}."
+        return f"The {item} is already in {nm}."
     q = round(min(AC.qty(a.get("qty"), have), have), 6)
     if dst is None:
-        here.apply("transfer", src=b["stock"], dst=here.hands, item=item, qty=q)
-        AC.drawn(here, b["stock"], item, q)
-        return f"You took {show(q)} {item} from {b['name']} (it holds {show(here.stock(src_bid).get(item, 0.0))})."
-    d = here.buildings()[dst]
-    full = _full_note(here, d["stock"], item, q)
-    here.apply("transfer", src=b["stock"], dst=d["stock"], item=item, qty=q)
-    AC.drawn(here, b["stock"], item, q)
-    here.event("store", f"{here.name} carried {item} from {b['name']} to {d['name']}", actor=here.name,
+        here.apply("transfer", src=st, dst=here.hands, item=item, qty=q)
+        AC.drawn(here, st, item, q)
+        return f"You took {show(q)} {item} from {nm} (it holds {show(here.stock(src_bid).get(item, 0.0))})."
+    dst_st, dst_nm = BL.store_of(here, dst), BL.name_of(here, dst)
+    full = _full_note(here, dst_st, item, q)
+    here.apply("transfer", src=st, dst=dst_st, item=item, qty=q)
+    AC.drawn(here, st, item, q)
+    here.event("store", f"{here.name} carried {item} from {nm} to {dst_nm}", actor=here.name,
                about=[f"building:{src_bid}", f"building:{dst}"], salience=0.1, tags=["food"] if ITEMS[item]["food"] else [])
-    return f"You moved {show(q)} {item} from {b['name']} to {d['name']}{full} (it holds {show(here.stock(dst).get(item, 0.0))})."
+    return f"You moved {show(q)} {item} from {nm} to {dst_nm}{full} (it holds {show(here.stock(dst).get(item, 0.0))})."
 
 
 def move_from(here, a):
@@ -1189,8 +1178,7 @@ def move_from(here, a):
         return None
     frm = str(a.get("from")).strip()
     if frm.lower() in RACK_WORDS:                                               # "the rack", "the hearth": one's own here
-        own = [b for b in here.homes_here() if any((here.buildings()[b].get("fittings") or {}).get(f)
-                                                 for f in ("smoke racks", "hearth", "fire ring"))]
+        own = [b for b in here.homes_here() if any(BL.fitted(here, b, f) for f in ("smoke racks", "hearth", "fire ring"))]
         if own:
             a = {**a, "from": BL.name_of(here, sorted(own)[0])}
     elif here.building(frm) is None and frm.lower() not in HOME_WORDS and here.find_thing(frm) is not None:
@@ -1252,11 +1240,11 @@ def _move(here, mind, a, party):
             if src is not None and dst is not None:
                 return _move_from_store(here, {**a, "to": BL.name_of(here, dst)}, src)
     bid = _store_here(here, at)
-    b = here.buildings()[bid]
+    b_st, b_nm = BL.store_of(here, bid), BL.name_of(here, bid)
     if here.own_word(to) == "hands":
-        src, dst, verb, have = b["stock"], here.hands, "took", here.stock(bid).get(item, 0.0)
+        src, dst, verb, have = b_st, here.hands, "took", here.stock(bid).get(item, 0.0)
     else:
-        src, dst, verb, have = here.hands, b["stock"], "put", here.carried().get(item, 0.0)
+        src, dst, verb, have = here.hands, b_st, "put", here.carried().get(item, 0.0)
     if have <= 1e-9:                                                           # where it is, or who took it (D4-95)
         if verb == "put":
             where = [(c, here.contents(c).get(item, 0.0)) for c in here.takeable() if c != here.hands]
@@ -1264,15 +1252,15 @@ def _move(here, mind, a, party):
             raise Refused(f"there is no {item} in your hands" + (
                 "; " + ", ".join(f"{_store_name(here, c)} holds {show(q)}" for c, q in where)
                 + " (work done for your household puts what it gives straight into its store)" if where else AC.short_note(here, item)))
-        raise Refused(f"there is no {item} in {b['name']}" + AC.short_note(here, item))
+        raise Refused(f"there is no {item} in {b_nm}" + AC.short_note(here, item))
     q = round(min(AC.qty(a.get("qty"), have), have), 6)
-    full = _full_note(here, b["stock"], item, q) if verb == "put" else ""      # what does not fit lies at its door (D2-155, D4-94)
+    full = _full_note(here, b_st, item, q) if verb == "put" else ""      # what does not fit lies at its door (D2-155, D4-94)
     here.apply("transfer", src=src, dst=dst, item=item, qty=q)
     if verb == "took":
         AC.drawn(here, src, item, q)
-    here.event("store", f"{here.name} {verb} {item} {'into' if verb == 'put' else 'from'} {b['name']}", actor=here.name,
+    here.event("store", f"{here.name} {verb} {item} {'into' if verb == 'put' else 'from'} {b_nm}", actor=here.name,
                about=[f"building:{bid}"], salience=0.1, tags=["food"] if ITEMS[item]["food"] else [])
-    return (f"You {verb} {show(q)} {item} {'into' if verb == 'put' else 'from'} {b['name']}" + full
+    return (f"You {verb} {show(q)} {item} {'into' if verb == 'put' else 'from'} {b_nm}" + full
             + f" (it holds {show(here.stock(bid).get(item, 0.0))}).")
 
 
@@ -1299,15 +1287,15 @@ def _container_at(here, a, kinds=("smoke racks",)):
         if not x:
             continue
         bid = here.building(x)
-        if bid is not None and any((here.buildings()[bid].get("fittings") or {}).get(f) for f in kinds):
+        if bid is not None and any(BL.fitted(here, bid, f) for f in kinds):
             return bid
         low = x.lower()
-        hit = [b for b, d in here.buildings().items() if any((d.get("fittings") or {}).get(f) for f in kinds)
-               and d["name"].lower().removeprefix("the ") in low]
+        hit = [b for b in BL.ids(here) if any(BL.fitted(here, b, f) for f in kinds)
+               and BL.name_of(here, b).lower().removeprefix("the ") in low]
         if hit:
             return sorted(hit, key=lambda b: -len(BL.name_of(here, b)))[0]
     if any(x.lower() in CONTAINER_WORDS or x.lower().endswith(("'s fire", " fire", " racks", " smokehouse")) for x in words if x):
-        own = [b for b in here.homes_here() if any((here.buildings()[b].get("fittings") or {}).get(f) for f in kinds)]
+        own = [b for b in here.homes_here() if any(BL.fitted(here, b, f) for f in kinds)]
         if own:
             return sorted(own)[0]
     return None
@@ -1386,7 +1374,7 @@ def _take(here, mind, a, party):
             met = f(here, c.get("parcel"))
             if met:
                 return met
-        door = c.get("door") if c.get("door") in here.buildings() else None         # left at a door: the house's (D4-89)
+        door = c.get("door") if BL.exists(here, c.get("door")) else None          # left at a door: the house's (D4-89)
         src, theft = rem, bool(door) and not here.may_take(BL.store_of(here, door))
         bid = door
         label = f"what {c['of']} left" if c.get("body") else f"what lay at {here.spot_name(c)}"
@@ -1402,10 +1390,10 @@ def _take(here, mind, a, party):
         bid = here.building(src_name)
         if bid is None:
             raise Refused(f"there is no building called {src_name!r} here")
-        b = here.buildings()[bid]
+        b_st, b_nm = BL.store_of(here, bid), BL.name_of(here, bid)
         if not here.can_enter(bid):
-            raise Refused(f"{b['name']}'s door is barred")
-        src, label, theft = b["stock"], b["name"], not here.may_take(b["stock"])
+            raise Refused(f"{b_nm}'s door is barred")
+        src, label, theft = b_st, b_nm, not here.may_take(b_st)
         have = here.stock(bid).get(item, 0.0)
     q = round(min(AC.qty(a.get("qty"), have), have), 6)
     if q <= 1e-9:
@@ -1492,26 +1480,25 @@ def _give(here, mind, a, party):
         elif hh:                                                                   # someone not here: left at their door (D2-111)
             bid = here.house_of(hh)
             if bid is not None:
-                return _put_down(here, mind, a, item, q, here.buildings()[bid]["parcel"], door=bid)
+                return _put_down(here, mind, a, item, q, BL.parcel_of(here, bid), door=bid)
         if bid is None:
             raise Refused(f"there is nobody, no household's house and no place called {to_raw!r} here")
-    b = here.buildings()[bid]
-    if here.may_take(b["stock"]) or here.can_enter(bid):
+    if here.may_take(BL.store_of(here, bid)) or here.can_enter(bid):
         return _into_store(here, bid, item, q, party, hh)
-    return _put_down(here, mind, a, item, q, b["parcel"], door=bid)
+    return _put_down(here, mind, a, item, q, BL.parcel_of(here, bid), door=bid)
 
 
 def _into_store(here, bid, item, q, party, hh):
-    b = here.buildings()[bid]
-    full = _full_note(here, b["stock"], item, q)                              # what does not fit lies at its door (D2-155)
-    here.apply("transfer", src=here.hands, dst=b["stock"], item=item, qty=q)
+    b_st, b_nm = BL.store_of(here, bid), BL.name_of(here, bid)
+    full = _full_note(here, b_st, item, q)                              # what does not fit lies at its door (D2-155)
+    here.apply("transfer", src=here.hands, dst=b_st, item=item, qty=q)
     owners = here.households()[hh]["name"] if hh else None
-    here.event("give", f"{here.name} put {q:g} {item} into {b['name']}" + (f", for {owners}" if owners else ""), actor=here.name,
+    here.event("give", f"{here.name} put {q:g} {item} into {b_nm}" + (f", for {owners}" if owners else ""), actor=here.name,
                about=[f"building:{bid}"], salience=0.35, tags=["food"] if ITEMS[item]["food"] else [],
                concerns=list(here.institution(hh)["members"]) if hh else [])
     here.today()["left"].append({"by": here.name, "item": item, "qty": q, "building": bid})   # its household finds it in the morning
     here.record("give", None, party, to=hh or bid, item=item, qty=q)
-    return (f"You gave {q:g} {item} to {owners}: it is in {b['name']}" if owners else f"You left {q:g} {item} at {b['name']}") + full + "."
+    return (f"You gave {q:g} {item} to {owners}: it is in {b_nm}" if owners else f"You left {q:g} {item} at {b_nm}") + full + "."
 
 
 def _put_down(here, mind, a, item, q, pid, door=None):
@@ -1600,10 +1587,10 @@ def _host(here, mind, a, party):
     feed = str(a.get("feed", "")).lower() in ("true", "yes", "1")
     here.apply("claim", thing=("building", bid), claimant=who, rights=["access", "withdrawal"] if feed else ["access"], grounds="granted",
                until=here.day, by=here.name)
-    b = here.buildings()[bid]
-    here.event("host", f"{here.name} took {who} in for the night at {b['name']}" + (", at the household's table" if feed else ""),
+    nm = BL.name_of(here, bid)
+    here.event("host", f"{here.name} took {who} in for the night at {nm}" + (", at the household's table" if feed else ""),
                actor=here.name, target=who, salience=0.4, tags=["shelter"], concerns=[who])
-    return f"You let {who} sleep at {b['name']} tonight" + (" and eat from its store." if feed else " (a bed, if one is free; not its food).")
+    return f"You let {who} sleep at {nm} tonight" + (" and eat from its store." if feed else " (a bed, if one is free; not its food).")
 
 
 def _grant(here, mind, a, party):
@@ -1615,10 +1602,10 @@ def _grant(here, mind, a, party):
     days = a.get("days")
     until = here.day + int(AC.qty(days)) - 1 if days else None
     here.apply("claim", thing=("building", bid), claimant=who, rights=rights, grounds="granted", until=until, by=here.name)
-    b = here.buildings()[bid]
-    here.event("grant", f"{here.name} let {who} use {b['name']}" + (" and its store" if "withdrawal" in rights else ""), actor=here.name,
+    nm = BL.name_of(here, bid)
+    here.event("grant", f"{here.name} let {who} use {nm}" + (" and its store" if "withdrawal" in rights else ""), actor=here.name,
                salience=0.4, tags=["shelter"], concerns=[who] if who in here.people() else [])
-    return f"{who} may now use {b['name']}" + (" and its store" if "withdrawal" in rights else "") + (f" for {days} days." if days else ", until you revoke it.")
+    return f"{who} may now use {nm}" + (" and its store" if "withdrawal" in rights else "") + (f" for {days} days." if days else ", until you revoke it.")
 
 
 def _revoke(here, mind, a, party):
@@ -1775,10 +1762,9 @@ def _set(here, mind, a, party):
     if bid is None:
         raise Refused("say which building")
     if "management" not in here.rights(("building", bid)):                   # who does, by the claims (D4-95)
-        b = here.buildings()[bid]
         who = [x for x in here.people() if "management" in here.rights(("building", bid), x)]
-        hh = here.households().get(b.get("household") or "", {}).get("name") if b.get("household") else None
-        raise Refused(f"only those who manage {b['name']} set its door: its holder's head"
+        hh = here.households().get(BL.kept(here, bid, "household") or "", {}).get("name") if BL.kept(here, bid, "household") else None
+        raise Refused(f"only those who manage {BL.name_of(here, bid)} set its door: its holder's head"
                       + (f" ({hh})" if hh else "") + (f"; here today: {', '.join(who)}" if who else "; none of them is here")
                       + ". A member may use it but not bar or open it")
     to = str(a.get("to") or "").lower()
@@ -1921,7 +1907,7 @@ def _guard(here, mind, a, party):
         bid = here.building(at)
         here.today().setdefault("day_watch", {})[here.name] = {"building": bid}
         w_ = here.today()["worked"].setdefault(here.name, [])
-        pid = here.buildings()[bid]["parcel"]
+        pid = BL.parcel_of(here, bid)
         if pid not in w_:
             w_.append(pid)
         return f"You keep watch over {BL.name_of(here, bid)} by day."

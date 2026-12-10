@@ -82,12 +82,72 @@ def _set(w, at, bid, field, value):
 
 
 # ---------------------------------------------------------------------------------------------------------------------- queries
+# Ids in, answers out (DA-25 R1, R2): each query takes where it is asked from (x) and a building's id, never a record. x is a place
+# view (a Here or a NodeView: only the buildings standing at its node, as its buildings() gives them; another's id is a KeyError),
+# a World (every building) or the state.
+def _view(x) -> bool:
+    return callable(getattr(x, "buildings", None))
+
+
 def _rec(x, bid) -> dict:
-    """A building's record, read through x: a Here or a NodeView (one at its node only, as its buildings() gives them), a World or
-    the state."""
-    if callable(getattr(x, "buildings", None)):
-        return x.buildings()[bid]
+    """A building's record, read through x (a place view: one at its node only)."""
+    if _view(x):
+        if not callable(getattr(x, "table", None)):
+            return x.buildings()[bid]
+        b = x.table("buildings")[bid]
+        if b["node"] != x.node:
+            raise KeyError(bid)
+        return b
     return (x.s if hasattr(x, "s") else x)["buildings"][bid]
+
+
+def _all(x, node=None) -> dict:
+    """The buildings through x, in the record's order: at a node if one is named, else a place view's own, else all."""
+    if _view(x):
+        t = x.table("buildings") if callable(getattr(x, "table", None)) else x.buildings()
+        node = x.node if node is None else node
+    else:
+        t = (x.s if hasattr(x, "s") else x)["buildings"]
+    return t if node is None else {bid: b for bid, b in t.items() if b["node"] == node}
+
+
+def exists(x, key) -> bool:
+    """Whether a key names a building (through a place view: one standing there)."""
+    if _view(x) and callable(getattr(x, "table", None)):
+        t = x.table("buildings")
+        return key in t and t[key]["node"] == x.node
+    return key in _all(x)
+
+
+def ids(x, node=None, built=False, fitting=None) -> list:
+    """The buildings' ids, in the record's order: at a node (a place view's own unless another is named; every one through a World
+    or the state), only those whose build is done (`built`), only those with a fitting (`fitting`)."""
+    return [bid for bid, b in _all(x, node).items() if (not built or not b.get("unfinished"))
+            and (fitting is None or (b.get("fittings") or {}).get(fitting))]
+
+
+def structure_of(x, bid) -> str:
+    """What a building is built of (wattle, timber, stone, camp; a monument's own)."""
+    return _rec(x, bid)["structure"]
+
+
+def lit(x, bid) -> bool:
+    """Whether a fire burned in a building last night."""
+    return bool(_rec(x, bid).get("fire"))
+
+
+def level(x, bid) -> int:
+    """A building's level of condition (brief 4 §3): its own, else read from its coarse condition (2 sound, 1 holed, 0 ruined)."""
+    b = _rec(x, bid)
+    return int(b["level"]) if b.get("level") is not None else LEVEL_OF_COND.get(int(b.get("condition", 2)), 5)
+
+
+def kept(x, bid, field, default=None):
+    """A field beyond a building's core record (FIELDS, which have their own queries): one another feature keeps on it (a weir's
+    work, a smoke fire's night), one the world file gave it (its household), or one it gains as it lives (a monument's kind)."""
+    if field in FIELDS:
+        raise ValueError(f"building's own field {field!r}: ask its query, not kept()")
+    return _rec(x, bid).get(field, default)
 
 
 def name_of(x, bid) -> str:
@@ -98,6 +158,26 @@ def name_of(x, bid) -> str:
 def store_of(x, bid) -> str:
     """A building's store: its container's id."""
     return _rec(x, bid)["stock"]
+
+
+def node_of(x, bid) -> str:
+    """The place (node) a building stands at."""
+    return _rec(x, bid)["node"]
+
+
+def parcel_of(x, bid) -> str:
+    """The parcel a building stands on."""
+    return _rec(x, bid)["parcel"]
+
+
+def fitted(x, bid, fitting):
+    """How many of a fitting a building has (0: none)."""
+    return (_rec(x, bid).get("fittings") or {}).get(fitting) or 0
+
+
+def built(x, bid) -> bool:
+    """Whether a building's build is done (no work left on it)."""
+    return not _rec(x, bid).get("unfinished")
 
 
 # ---------------------------------------------------------------------------------------------------------------------- load

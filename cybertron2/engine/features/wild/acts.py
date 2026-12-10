@@ -2,6 +2,7 @@
 work.Work and leaves on it what came of it; the verb closes the act."""
 from __future__ import annotations
 
+from cybertron2.engine.features.building import api as BL
 from cybertron2.engine.features.wild import hunting as WHU
 from cybertron2.engine.features.wild import groups as WGR
 from cybertron2.engine.features.wild import carrion as WCA
@@ -124,7 +125,7 @@ def check(here, tech, t, a, lead) -> dict:
 
 def gap_here(here) -> bool:
     """A weir's or a mill's gap here (the shape condition "gap")."""
-    return any(not b.get("unfinished") and here.wild.has_gap(b) for b in here.buildings().values())
+    return any(here.wild.has_gap(bid) for bid in BL.ids(here, built=True))
 
 
 def ready(here, tech, t, key, p, d):

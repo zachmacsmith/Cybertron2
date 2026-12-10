@@ -9,6 +9,7 @@ from __future__ import annotations
 import math
 
 from cybertron2.engine.data import RESOURCES, FITTINGS, LEVELS, SKILL, SKILL_WORDS, TECHNIQUES, TRY
+from cybertron2.engine.features.building import api as BL
 from cybertron2.engine.features.farming import api as FM
 from cybertron2.engine import clocks as CK
 from cybertron2.engine.features.gear import api as GE
@@ -299,16 +300,11 @@ def ready(here, tech, kind, key, a=None) -> str:
             return why
     if kind == "building" and any(FITTINGS[f].get("spring") for f in (t.get("at") or {}).get("fittings") or [] if f in FITTINGS):
         sp = next(FITTINGS[f]["spring"] for f in t["at"]["fittings"] if FITTINGS.get(f, {}).get("spring"))   # brine drawn there (5 §4b.3)
-        if not here.near_spring(here.buildings()[key]["parcel"], sp):
-            return f"there is no {sp} spring at or beside {here.buildings()[key]['name']} to draw from"
+        if not here.near_spring(BL.parcel_of(here, key), sp):
+            return f"there is no {sp} spring at or beside {BL.name_of(here, key)} to draw from"
     if kind == "building" and y == "repair":
-        b = here.buildings()[key]
-        fn = PKG.keyed("monuments", b.get("monument")).get("sound")         # a monument's own measure (a weir's sections)
-        sound = fn(b) if fn else None
-        if sound is None:
-            sound = b["level"] >= 5 if b.get("level") is not None else b["condition"] >= 2
-        if sound:
-            return f"{b['name']} is sound"
+        if BL.sound(here, key):                                                # a monument by its own measure (a weir's sections)
+            return f"{BL.name_of(here, key)} is sound"
     if kind == "parcel" and y == "clear_built" and any(c.get("left", 0) > 1e-9 for _, _, c in FM.standing(here, key)):
         return f"{here.parcels()[key]['name']} has a crop standing in it"
     return ""

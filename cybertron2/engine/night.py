@@ -171,7 +171,7 @@ def meals(n: Night) -> None:
         cold = w.cold(b["node"] if b is not None else w.place_of(("person", name)))         # the night where one sleeps (D4-109)
         state = "unsheltered" if b is None or b["condition"] == 0 else ("damaged" if b["condition"] == 1 else "housed")
         if b is not None and n.levelled and b.get("structure") != "camp":     # in levels: worn and gappy cost warmth too (brief 4 §3)
-            state = {5: "housed", 4: "worn", 3: "gappy", 2: "damaged", 1: "unsheltered", 0: "unsheltered"}[BL.level(b)]
+            state = {5: "housed", 4: "worn", 3: "gappy", 2: "damaged", 1: "unsheltered", 0: "unsheltered"}[BL.level(w, bid)]
         if state == "housed" and (name in n.floor or (b.get("works") or {}).get("kind") == "upgrade"):
             state = p["beds"]["floor"]                                          # no bed, or the structure being rebuilt (02zh §2, §5)
         if cold and state == "housed" and not b["fire"]:
@@ -179,7 +179,7 @@ def meals(n: Night) -> None:
         gear = None
         if state == "housed" and b["structure"] == "camp":                     # a camp (D2-68)
             gear = "camp"
-        elif n.levelled and b is not None and b["structure"] == "camp" and BL.level(b) == 2:   # a damaged camp: a bedroll's shelter
+        elif n.levelled and b is not None and b["structure"] == "camp" and BL.level(w, bid) == 2:   # a damaged camp: a bedroll's shelter
             state, gear = "unsheltered", "bedroll"                              # (brief 4 §3)
         elif state == "unsheltered":                                            # out, with what one carries (D2-68)
             gear = _gear(w, name, where, tents)

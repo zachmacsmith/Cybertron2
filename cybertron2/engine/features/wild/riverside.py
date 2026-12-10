@@ -18,6 +18,7 @@ from cybertron2.engine.features.wild.kinds import TAKEN
 from cybertron2.engine.features.wild.kinds import WATER_ROBBERS
 from cybertron2.engine.features.wild import layer as WL
 from cybertron2.engine.features.wild import setgear as WSG
+from cybertron2.engine.features.building import api as BL
 from cybertron2.engine.features.wild import mills as WMI
 from cybertron2.engine.data import ITEMS, RESOURCES, WATER_WORKS
 from cybertron2.engine.features.weather import api as CL
@@ -80,18 +81,19 @@ def _runs_night(w, m) -> dict:
     w._set_run_wants = {}
     worth = {k: WSG._kg_of(k) for k in RU.runners_of(m)}                       # the holds in kg (D2-258)
     gear_at = {}                                                           # the river's gear by village: weirs, the race, set traps
-    for node in sorted({b.get("node") for b in w.s["buildings"].values() if b.get("node") in w.s["nodes"]}):
-        for bid, b in WMI.weirs(w, node):
-            if not _river_parcel(w, b["parcel"]):
+    for node in sorted({BL.node_of(w, bid) for bid in BL.ids(w) if BL.node_of(w, bid) in w.s["nodes"]}):
+        for bid in WMI.weirs(w, node):
+            pid = BL.parcel_of(w, bid)
+            if not _river_parcel(w, pid):
                 continue
-            cid = WMI._weir_trap_make(w, bid, b)
-            gear_at.setdefault(node, []).append({"id": ("weir", bid), "parcel": b["parcel"], "pos": _upstream(w, b["parcel"]),
-                                                 "share": WMI.weir_share(b), "dirs": ("down", "up"), "worth": worth,
-                                                 "room": max(0.0, WMI.weir_hold(b) - WSG.held_kg(w.s["containers"][cid])), "cid": cid})
-        for bid, b in WMI.mills(w, node):                                     # the race (§3a.2)
-            if WMI.gap(b) != "shut":
+            cid = WMI._weir_trap_make(w, bid)
+            gear_at.setdefault(node, []).append({"id": ("weir", bid), "parcel": pid, "pos": _upstream(w, pid),
+                                                 "share": WMI.weir_share(w, bid), "dirs": ("down", "up"), "worth": worth,
+                                                 "room": max(0.0, WMI.weir_hold(w, bid) - WSG.held_kg(w.s["containers"][cid])), "cid": cid})
+        for bid in WMI.mills(w, node):                                        # the race (§3a.2)
+            if WMI.gap(w, bid) != "shut":
                 continue
-            water = WMI.mill_water(w, b)
+            water = WMI.mill_water(w, bid)
             trap = next((cid for cid, c in sorted(w.s["containers"].items()) if c.get("kind") == "set" and c.get("parcel") == water
                          and (c.get("set") or {}).get("method") == "trap in water" and not (c.get("set") or {}).get("weir")
                          and (c.get("set") or {}).get("sprung") is None), None)
@@ -138,14 +140,14 @@ def _runs_night(w, m) -> dict:
     mem = {nd: [float((wx_today.get(nd) or {}).get("rain", 0.0))] + list((st["runs"].get("rain") or {}).get(nd) or [])
            for nd in sorted(set(nodes) | set((st["runs"].get("rain") or {})))}
     flows = {}
-    for node in sorted({b.get("node") for b in w.s["buildings"].values() if b.get("node") in w.s["nodes"]} |
+    for node in sorted({BL.node_of(w, bid) for bid in BL.ids(w) if BL.node_of(w, bid) in w.s["nodes"]} |
                        {c.get("node") for c in w.s["containers"].values() if c.get("kind") == "set"}):
         g = f"v:{node}"
         if g in nt.members:
             flows[node] = RU.flow(nt, g, mem, WATER_WORKS["weir"]["wear"]["flow_at"])
     for node, fl in sorted(flows.items()):
-        for bid, b in WMI.weirs(w, node):                                     # the river wears the weirs (D2-210)
-            lost = WMI._weir_wear(w, m, bid, b, fl)
+        for bid in WMI.weirs(w, node):                                        # the river wears the weirs (D2-210)
+            lost = WMI._weir_wear(w, m, bid, fl)
             if any(lost):
                 out.setdefault("wear", {})[bid] = {"flow": fl, "lost": lost}
         wreck = float((WATER_WORKS["trap"]["wreck"]).get(fl, 0.0))

@@ -87,7 +87,7 @@ def _repair(here, bid, m) -> str:
         return f"You worked on mending {b['name']}: about {show(md['units_left'])} units of work left."
     here.do(BL.mending, bid, None)
     if b.get("level") is not None:
-        here.do(BL.at_level, bid, min(5, BL.level(b) + (3 if b.get("structure") == "camp" and BL.level(b) == 2 else 1)))
+        here.do(BL.at_level, bid, min(5, BL.level(here, bid) + (3 if b.get("structure") == "camp" and BL.level(here, bid) == 2 else 1)))
         return f"You mended {b['name']}: it is now {BL.level_word(here.buildings()[bid])}."
     here.do(BL.repaired, bid)
     return f"You repaired {b['name']}: it is now {('ruined', 'damaged', 'sound')[b['condition']]}."
@@ -335,7 +335,7 @@ def _upgrade(here, mind, a, party):
         here.record("build", "upgrade", party)
         return _works_progress(here, mind, bid, started=True)
     up = PKG.keyed("monuments", b.get("monument")).get("upgrade")            # a monument's own upgrade: a weir's section in timber
-    said = up(here, mind, a, party, b, to) if up else None
+    said = up(here, mind, a, party, bid, to) if up else None
     if said is not None:
         return said
     if b.get("monument"):

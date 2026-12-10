@@ -1082,7 +1082,7 @@ def _aftermath(here, add) -> None:
     for bid, b in here.buildings().items():
         sub, live = [f"building:{bid}"], _dwellers(here, bid)
         fn = PKG.keyed("monuments", b.get("monument")).get("broke_signs")   # a monument's own signs of a break: a weir's
-        broke = fn(b) if fn else (BROKE, {})
+        broke = fn(here, bid) if fn else (BROKE, {})
         for field, rows, most, extra in (("fire_hit", FIRE, 3, {}), ("raided", RAID, 1, {}), ("theft", THEFT, 1, {}),
                                          ("broke", broke[0], 2, broke[1])):
             rec = b.get(field) or {}

@@ -20,6 +20,7 @@ from cybertron2.engine.features.wild.kinds import ROB_SETS
 from cybertron2.engine.features.wild.kinds import RUNS
 from cybertron2.engine.features.wild import riverside as WRS
 from cybertron2.engine.features.wild import setgear as WSG
+from cybertron2.engine.features.building import api as BL
 from cybertron2.engine.features.wild import mills as WMI
 from cybertron2.engine.data import ITEMS, WATER_WORKS
 from cybertron2.engine import signs as SG
@@ -139,14 +140,14 @@ def record(w, m, st, day, before, flows, out) -> None:
         for kind, rows in out.items():
             if kind in ("weir", "trap", "race"):
                 for gid, got in rows.items():
-                    c = w.s["buildings"].get(gid) or w.s["containers"].get(gid) or {}
-                    if c.get("node") == node:
+                    at = BL.node_of(w, gid) if BL.exists(w, gid) else (w.s["containers"].get(gid) or {}).get("node")
+                    if at == node:
                         taken[str(gid)] = {k: int(q) for k, q in got.items()}
         turned = {}
-        for bid, b in WMI.weirs(w, node):                                    # what the weir's traps had no room for (u8 §3.4)
-            if WMI.gap(b) != "shut":
+        for bid in WMI.weirs(w, node):                                       # what the weir's traps had no room for (u8 §3.4)
+            if WMI.gap(w, bid) != "shut":
                 continue
-            share = float(WMI.weir_share(b))
+            share = float(WMI.weir_share(w, bid))
             want = sum(float(n) * share * float(WSG._kg_of(k)) for k, n in passed.items())
             got = sum(float(q) * float(WSG._kg_of(k)) for k, q in (taken.get(bid) or {}).items())
             if want - got > 1.0:
@@ -354,7 +355,7 @@ def dawn_events(w) -> None:
                 fire.append(("spate_traps", "water", who))
             if rain < RU.RAIN_MEAN:
                 fire.append(("upriver", "water", None))
-            if fl in ("high", "spate", "flood") and any(WMI.gap(b) == "shut" for _, b in WMI.weirs(w, node)):
+            if fl in ("high", "spate", "flood") and any(WMI.gap(w, bid) == "shut" for bid in WMI.weirs(w, node)):
                 fire.append(("gap_spate", "water", None))
         if at_least(lb.get("salmon"), "running"):
             fire.append(("splash", "water", None))
@@ -452,7 +453,7 @@ def _was_at(w, today, who) -> list:
     worked in stands on its parcel)."""
     out = []
     for k in list(today["worked"].get(who) or []) + list((today.get("tended") or {}).get(who) or []):
-        pid = k if k in w.s["parcels"] else (w.s["buildings"].get(k) or {}).get("parcel")
+        pid = k if k in w.s["parcels"] else (BL.parcel_of(w, k) if BL.exists(w, k) else None)
         if pid and pid not in out:
             out.append(pid)
     return out
@@ -473,11 +474,10 @@ def carried(here, add) -> None:
         hands = w.s["containers"][w.hands(who)]["goods"]
         fish = sum(float(hands.get(i, 0.0)) * float(ITEMS[i].get("weight", 1.0)) for i in FRESH_FISH if i in ITEMS)
         meat = sum(float(hands.get(i, 0.0)) * float(ITEMS[i].get("weight", 1.0)) for i in FRESH_MEAT if i in ITEMS)
-        house = next((b for b in w.homes(who) if w.s["buildings"][b].get("node") == here.node
-                      and (w.s["buildings"][b].get("fittings") or {}).get("beds")), None)
+        house = next((b for b in w.homes(who) if BL.node_of(w, b) == here.node and BL.fitted(w, b, "beds")), None)
         if house is None:
             continue
-        spot = w.s["buildings"][house]["parcel"]
+        spot = BL.parcel_of(w, house)
         hh = w.household_of(who)
         inside = [m for m in here.people() if m != who and hh and w.household_of(m) == hh]
         others = [m for m in here.people() if m != who]

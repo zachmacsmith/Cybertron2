@@ -209,7 +209,7 @@ def run(world_path, days=None, smokehouse=None, salter=None, glut=40.0, every=8,
                 acts.append({"do": "work", "what": "tend the smoke"})
             elif w.goods(w.hands(who)).get(catch, 0.0) > 1e-6:
                 acts.append({"do": "make", "what": f"smoke {catch}"})
-            if PROC.fuel_have(w.s["containers"], w.s["buildings"], bid) < 4 * max(PROC.fuel_tonight(w.s["containers"], bid), 1.0):
+            if PROC.fuel_have(w, bid) < 4 * max(PROC.fuel_tonight(w.s["containers"], bid), 1.0):
                 acts += [{"do": "gather", "what": "firewood"}, {"do": "gather", "what": "firewood"},
                          {"do": "move", "item": "firewood", "to": "store", "at": name}]
             plans[who] = acts + plans[who]

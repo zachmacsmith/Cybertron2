@@ -8,7 +8,9 @@ turns it off (the engine before phase 2).
 """
 from __future__ import annotations
 
+from cybertron2.engine import packages as PKG
 from cybertron2.engine.data import FITTINGS
+from cybertron2.engine.features.building import state as BD
 
 
 def fittings_worked(fittings) -> list:
@@ -80,3 +82,36 @@ def mend_fitting(here, bid, f) -> str:
     worn[f] = {"used": 0.0, "since": here.day}
     here.apply("set", ref=("building", bid), field="worn", value=worn)
     return "set right" if was else "seen to, though it was not yet worn"
+
+
+# ---------------------------------------------------------------------------------------------------------------------- work at it
+# Work done at a building's fittings, asked by the act in three calls, each where the act's steps put it (DA-25 item 1b): what the
+# work gives before it is done, the wear it puts on them, and what a success leaves on them. `bid` None (work not at a building, or
+# not at one here) and no fittings ask nothing of a building.
+def _here(here, bid):
+    return BD._rec(here, bid) if bid is not None and BD.exists(here, bid) else None
+
+
+def work_at(here, bid, at) -> tuple:
+    """Work at a building's fittings `at` (a technique's row's): (the share it gives, the share a worn fitting leaves, the words
+    for a worn one). Half if any it wears is worn (D4-103), times each package's own rate on work there (`building.fitting_rate`: a
+    mill's head of water)."""
+    b, fits = _here(here, bid), fittings_worked(at)
+    fac = wear_factor(here.p, b, fits, here.day, here.year_days()) if fits else 1.0
+    worn_fac = fac
+    for f in PKG.hook("building.fitting_rate") if b is not None else ():
+        fac *= f(here, bid, fits)
+    return fac, worn_fac, worn_words(here.p, b, fits, here.day, here.year_days()) if worn_fac < 1.0 else ""
+
+
+def wore(here, bid, at, qty) -> None:
+    """The wear of work at a building's fittings `at`, the inputs it worked `qty`: each fitting that wears by use counts it."""
+    fits = fittings_worked(at)
+    if _here(here, bid) is not None and fits and wear_on(here.p):
+        wear_by_use(here, bid, fits, qty)
+
+
+def worked(here, bid, at) -> None:
+    """Work at a building's fittings `at` done: a pan boiled at its spring, for the pan's rim (5 §4b.5)."""
+    if _here(here, bid) is not None and any(FITTINGS.get(f, {}).get("spring") for f in fittings_worked(at)):
+        here.do(BD.boiled, bid)
