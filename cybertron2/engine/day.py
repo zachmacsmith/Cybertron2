@@ -28,7 +28,7 @@ from cybertron2.engine import core as CORE
 from cybertron2.engine import shapes as SHAPES
 from cybertron2.engine.data import EDIBLE, ROADS
 from cybertron2.engine.here import Here, Mind
-from cybertron2.engine.world import Refused
+from cybertron2.engine.errors import Refused
 from cybertron2.engine import book as BK
 from cybertron2.engine.features.bots import api as BLV
 from cybertron2.engine.features.farming import api as FM
@@ -518,7 +518,7 @@ def evening_step(w, names, results, budget, used, talk_log, openings, systems, b
     keys = {n: g[0] for n, g in gather.items()}
     left = {n: max(0, budget.get(n, 0) - used.get(n, 0)) for n in called}
     for n in called:
-        PC.store(w, n)["evening_shown"] = [x for x in results[n] if not x.startswith(PC.SPEECH)]
+        PC.store(w, n)["evening_shown"] = [x for x in results[n] if not x.startswith(MEM.SPEECH)]
     texts = {}
     fold = [n for n in called if conv.ends(n, w.d) and w.d < w.days - 1] \
         if (w.spec or {}).get("memory_at_evening") else []                        # off by default: D4-80 (the evening's acts were lost)

@@ -21,7 +21,8 @@ import re
 from cybertron2.engine.owners import people as PE
 from cybertron2.engine.rows.life import lifespan
 from cybertron2.engine import minds as MD
-from cybertron2.engine import perceive as PC
+
+SPEECH = ("You told ", "You said", "You noted", "You let go of the note")   # the day's lines that are speech or notes, not acts
 
 DEFAULTS = {"lo": 150, "hi": 800, "k": 3.0, "words_per_token": 0.75, "cap": 1.15, "prompt": "keep_change"}
 APPEND_MODELS = ("claude-haiku",)                                          # weak models keep the queue (review 38.36: Haiku rewrites
@@ -95,7 +96,7 @@ def current(mind) -> str:
 def request(w, name, mind, did, night, span, variant=None) -> str:
     """The end of a stretch: what happened last, the memory as it stands, and the instruction."""
     b = budget(w, name)
-    L = ["## The day is over", "You did: " + (" ".join(x for x in did if not x.startswith(PC.SPEECH)) or "nothing")]
+    L = ["## The day is over", "You did: " + (" ".join(x for x in did if not x.startswith(SPEECH)) or "nothing")]
     if night:
         L.append("In the night: " + " ".join(night))
     L.append(f"This is the end of a stretch of days ({span}). Tomorrow you will remember only your memory, your notes, what you "
@@ -119,7 +120,7 @@ def cut(text, words) -> str:
 
 def keep(w, name, text, span) -> dict:
     """The rewritten memory replaces the old (an empty reply keeps the old)."""
-    m = PC.store(w, name)
+    m = MD.of(w, name)
     b = budget(w, name)
     text = str(text or "").strip()
     if not text:
@@ -145,7 +146,7 @@ def kept_settings(w) -> dict:
 
 def kept(w, name) -> dict:
     """One's kept lines and where its places are counted from: {lines: [{text, source, day, fixed}], start, from, shown}."""
-    return PC.store(w, name).setdefault("kept", {"lines": [], "start": None, "from": None, "shown": None, "refused": 0})
+    return MD.of(w, name).setdefault("kept", {"lines": [], "start": None, "from": None, "shown": None, "refused": 0})
 
 
 def line(text, words=None) -> str:

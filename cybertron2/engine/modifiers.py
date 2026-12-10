@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from cybertron2.engine import knowledge as KN
 from cybertron2.engine.data import MODIFIERS, TECHNIQUES
-from cybertron2.engine.world import Refused
+from cybertron2.engine.errors import Refused
 
 
 def _targets(verb, tech=None, place=False) -> set:

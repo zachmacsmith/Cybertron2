@@ -12,9 +12,9 @@ from __future__ import annotations
 
 import re
 
-from cybertron2.engine import perceive as PC, verbs as V
+from cybertron2.engine import memory as MEM, perceive as PC, verbs as V
 from cybertron2.engine.here import Here, Mind
-from cybertron2.engine.world import Refused
+from cybertron2.engine.errors import Refused
 from cybertron2.engine import agreements as AG
 from cybertron2.engine import book as BK
 from cybertron2.engine import core as CORE
@@ -72,7 +72,7 @@ def prompt(w, n, results, left, place, others, arrived, saw=None) -> str:
     L = ["## This evening"]
     L.append(f"You are {place} for the evening" + (f", having come in at nightfall from {arrived}" if arrived else "") + ". "
              + (f"With you: {', '.join(others)}." if others else "Nobody else is with you."))
-    did = [x for x in results if not x.startswith(PC.SPEECH)]
+    did = [x for x in results if not x.startswith(MEM.SPEECH)]
     L.append("## Your day\n" + ("\n".join(f"- {x}" for x in did) if did else "You did nothing today."))
     if saw is not None:                                                        # what one noticed today (D4-82)
         L.append("## What you saw today\n" + ("\n".join(saw) if saw else "Nothing stood out today."))

@@ -7,7 +7,7 @@ from __future__ import annotations
 import copy
 import math
 
-from cybertron2.engine import fuel as FL, knowledge as KN, perceive as PC, verbs as V
+from cybertron2.engine import fuel as FL, knowledge as KN, memory as MEM, perceive as PC, verbs as V
 from cybertron2.engine.features.farming import api as FM
 from cybertron2.engine.features.building import api as BL
 from cybertron2.engine import packs as PK
@@ -602,7 +602,7 @@ def talk_prompt(here, mind, heard, also, offers, opened, cards, sent=0) -> str:
 
 def lighten_prompt(here, mind, a: dict, did: list) -> str:
     goods = ", ".join(f"{show_fine(q)} {i} ({show(q * ITEMS[i]['weight'])} weight)" for i, q in sorted(here.carried().items()) if q > 0.05)   # not "0 stone" (W-111)
-    L = ["## Setting off", "Today so far: " + (" ".join(x for x in did if not x.startswith(PC.SPEECH)) or "nothing"),
+    L = ["## Setting off", "Today so far: " + (" ".join(x for x in did if not x.startswith(MEM.SPEECH)) or "nothing"),
          f"You meant to set off for {a.get('to')} tonight, but you carry {math.ceil(LF.load_here(here) * 10 - 1e-9) / 10:g} weight and you can carry "
          f"{HG.capacity_here(here):g}: set down at least {math.ceil((LF.load_here(here) - HG.capacity_here(here)) * 10 - 1e-9) / 10:g}. You carry: {goods}.",
          f"Before you go you may give things to someone here ({', '.join(here.people(me=False)) or 'nobody is here'}), to a household or "
@@ -615,7 +615,7 @@ def lighten_prompt(here, mind, a: dict, did: list) -> str:
 
 
 def memory_prompt(mind, did: list, night: list, span: str) -> str:
-    L = ["## The day is over", "You did: " + (" ".join(x for x in did if not x.startswith(PC.SPEECH)) or "nothing")]
+    L = ["## The day is over", "You did: " + (" ".join(x for x in did if not x.startswith(MEM.SPEECH)) or "nothing")]
     if night:
         L.append("In the night: " + " ".join(night))
     L.append(f"This is the end of a stretch of days ({span}). Tomorrow you start afresh: you will keep what you write now, your notes, "

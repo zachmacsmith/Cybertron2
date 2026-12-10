@@ -11,7 +11,7 @@ answer does). The roads package adds meetings, finds and crossings the same way;
 from __future__ import annotations
 
 from cybertron2.engine.data import FUSE, ITEMS
-from cybertron2.engine.world import Refused
+from cybertron2.engine.errors import Refused
 from cybertron2.engine import signs as SG
 from cybertron2.engine import verbs as V
 from cybertron2.engine.here import Here

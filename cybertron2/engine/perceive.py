@@ -17,7 +17,7 @@ from types import SimpleNamespace
 
 from cybertron2.engine.owners import people as PE
 from cybertron2.engine.owners import parcels as PA
-from cybertron2.engine import minds as MD
+from cybertron2.engine import memory as MEM, minds as MD
 from cybertron2.engine import knowledge as KN, signs as SG
 from cybertron2.engine.features.herding import api as HG
 from cybertron2.engine.features.farming import api as FM
@@ -77,7 +77,6 @@ def seed_knowledge(w) -> None:
         home = next((BL.node_of(w, b) for b in w.homes(name)), a["at"])
         mine = {name, w.household_of(name)}                                     # one's household's beasts, as one knows them at the
         HG.remember_at_start(w, name, mine)                                     # start (livestock.md "What agents see")
-        from cybertron2.engine import memory as MEM
         for c in w.spec.get("customs") or []:                                   # customs are lines kept for good (D4-64), seeded to
             if c.get("households") and not {w.household_of(name), a.get("born_line")} & set(c["households"]):   # those alive now
                 continue
@@ -686,7 +685,6 @@ def named_in(here, low):
 
 
 # ---------------------------------------------------------------------- memory
-SPEECH = ("You told ", "You said", "You noted", "You let go of the note")
 DIRECT = "(to you) "
 OWN_MAX = 6
 
@@ -702,7 +700,7 @@ def close_day(w, name, did: list, night_lines: list) -> None:
     saw = t["dawn"] + t["concerned"] + t["notice"] + t["felt"] + t["learned"]
     if t["attended"]:
         saw.append(f"(attending to {t['attended']['target']}) " + "; ".join(t["attended"]["lines"]))
-    acts = [x for x in did if not x.startswith(SPEECH)]
+    acts = [x for x in did if not x.startswith(MEM.SPEECH)]
     shown = m.pop("evening_shown", None)
     if shown:                                                                   # already read at the hearth (D4-65)
         seen = set(shown)

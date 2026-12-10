@@ -38,6 +38,7 @@ import re
 from cybertron2.engine.data import SEASONS, SELF_NAMES
 from cybertron2.engine.features.stores.api import GRAINS
 from cybertron2.engine.features.processing import api as PROC
+from cybertron2.engine.errors import Refused
 from cybertron2.engine.owners import goods as GO
 from cybertron2.engine.features.stores import api as SR
 from cybertron2.engine.features.stores.api import DRY
@@ -358,7 +359,6 @@ def _place_ok(here, v) -> bool:
 def _own_place(here, v) -> None:
     """A rule's place is its household's (or one's own house here): else refused, naming whose it is (a rule keeps what is the
     household's; store access between households is out of scope, D2-339)."""
-    from cybertron2.engine.world import Refused
     w = here._w
     if str(v).strip().lower() in SELF_NAMES["hands"]:
         return
@@ -375,7 +375,6 @@ def _own_place(here, v) -> None:
 
 def cond(here, x, field):
     """A `when` or `unless` as one of D2-339's condition objects, checked; None for none. Raises Refused naming the field's form."""
-    from cybertron2.engine.world import Refused
     if x in (None, "", {}):
         return None
     bad = lambda why: Refused(f"could not read \"{field}\": {_wrote(x) if isinstance(x, dict) else repr(x)} ({why}; it is {COND_FORM})")
@@ -512,7 +511,6 @@ def cond_words(c) -> str:
 
 # ---------------------------------------------------------------------------------------------------------------------- reading a rule
 def _goods_field(here, r, f, a, many=False):
-    from cybertron2.engine.world import Refused
     v = r.get(f)
     xs = v if isinstance(v, (list, tuple)) else [v]
     out = []
@@ -525,7 +523,6 @@ def _goods_field(here, r, f, a, many=False):
 
 
 def _people_field(here, r, f, a, many=False):
-    from cybertron2.engine.world import Refused
     v = r.get(f)
     xs = v if isinstance(v, (list, tuple)) else [v]
     for y in xs:
@@ -538,7 +535,6 @@ def _people_field(here, r, f, a, many=False):
 def _act_field(here, act, a):
     """A `do` rule's act: an ordinary act, read as the actions are (the shapes when on); never travel or a free act."""
     from cybertron2.engine import shapes as SH, verbs as V
-    from cybertron2.engine.world import Refused
     if not isinstance(act, dict) or not act.get("do"):
         raise Refused(f"could not read \"act\": an act is {{\"do\": a craft or an act, ...}} as in \"actions\"; you wrote {_wrote(a)}")
     try:
@@ -571,7 +567,6 @@ def _whose(here, x):
 def read(here, a) -> dict:
     """A rule as the book's record (D2-337, D2-339): its kind in "rule", each field read from its own field, a value mapped to its
     canonical name; a condition in words converted. Raises Refused naming the field, its form and what was written."""
-    from cybertron2.engine.world import Refused
     a = {str(k).strip(): v for k, v in dict(a or {}).items() if str(k).strip() != "do"}
     kind = str(a.get("rule") or "").strip().lower()
     if legacy({**a, "rule": kind}):
@@ -767,7 +762,6 @@ def _current(w, key, r) -> dict | None:
 # ---------------------------------------------------------------------------------------------------------------------- the act
 def apply_rules(here, xs) -> list:
     """The reply's "rules" field (D2-339): each record set, changed or dropped, free; one result line each."""
-    from cybertron2.engine.world import Refused
     out = []
     for x in [x for x in (xs or []) if isinstance(x, dict)][:8]:
         try:
@@ -780,7 +774,6 @@ def apply_rules(here, xs) -> list:
 def act(here, a) -> str:
     """A rule set, changed (with `n`) or dropped in one's own book or the household's (the head's; a member's is a proposal to the
     head): free, at any time or in the evening (D2-319). Returns the engine's reading beside their words, or why not."""
-    from cybertron2.engine.world import Refused
     w = here._w
     r = read(here, a)
     kind = r["rule"]
