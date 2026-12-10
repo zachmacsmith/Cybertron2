@@ -314,7 +314,9 @@ READS = {  # per record kind: places that reach it from outside its owner
 # four of the wild's modules; every module imports cleanly first in a fresh interpreter.
 # imports inside functions 211 -> 176 (10 Dec, WA-21): the same in seven core modules (signs, clocks, workable, knowledge, learning,
 # here, world); signs reads data's tables through the module, since its upper-case names are frozen as sign tables.
-OTHER = {"core modules standing on a feature": 7, "two-way core modules": 3, "imports inside functions": 176,
+# imports inside functions 176 -> 148 (10 Dec, WA-21): the same in book, twenty feature modules and five core modules; iface's check
+# (its imports fill in parameters) and woods' forests (renewal resolves the packages while it loads) keep theirs.
+OTHER = {"core modules standing on a feature": 7, "two-way core modules": 3, "imports inside functions": 148,
          "core reads of the packages": 41}
 
 
