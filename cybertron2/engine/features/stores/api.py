@@ -11,6 +11,6 @@ from __future__ import annotations
 
 from cybertron2.engine.features.stores.stores import (  # noqa: F401  the interface
     CONTAINERS, DRY, drew_reset, drew_words, store_name, GRAINS, ILLNESS, SPACE_ORDER, SPACES, VERMIN, WORDS, container_spaces, containers_in, exposed, exposure, factor,
-    illness, in_hand_rate, portions, rate, rates, stacked_weight, store_line, suits, vermin_portions, weight_of,
+    illness, in_hand_rate, portions, rate, rates, stacked_weight, store_line, suits, vermin_portions,
 )
 from cybertron2.engine.features.stores.stores import _cap as space_cap  # noqa: F401  what a space holds, in kilograms
