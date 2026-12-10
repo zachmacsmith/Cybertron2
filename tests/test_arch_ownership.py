@@ -39,18 +39,18 @@ READS = {  # per record kind: places that reach it from outside its owner
     "books": 11,
     "buildings": 188,   # 319 -> 216 -> 196 -> 189 -> 188 (10 Dec, DA-25 item 1): building answers by id (ids, name_of, store_of, fitted, kept, level, space, room) where book, verbs, processing, stores, the wild and knowledge read the record
     "claims": 6,
-    "containers": 191,   # 192 -> 191 (10 Dec, gear, DA-25 R1): the wild's bot asks gear's broken pieces by the hands' id, where it fetched their record
+    "containers": 185,   # 191 -> 185 (10 Dec): fallen with DA-25 item 2's moves;   # 192 -> 191 (10 Dec, gear, DA-25 R1): the wild's bot asks gear's broken pieces by the hands' id, where it fetched their record
     "events": 9,
     "farming": 0,
-    "herds": 81,
+    "herds": 59,   # 81 -> 59 (10 Dec): the wild's groups ask herding (DA-25 3c), and item 2's moves;
     "institutions": 44,
     "know": 18,
     "life": 0,
-    "mind": 4,
+    "mind": 3,   # 4 -> 3 (10 Dec): fallen with DA-25 item 2's moves;
     "nodes": 78,
     "offers": 9,
-    "parcels": 367,
-    "people": 218,
+    "parcels": 368,   # 367 -> 368 (10 Dec, DA-25 3a): farming's act turning a cleared parcel to a field reads the parcel by id (R1), where verbs passed it the soil it computed; verbs still reads it for the work a clearing needs
+    "people": 217,   # 218 -> 217 (10 Dec): whether one is a minor asked of the people's owner (DA-25 3b);
     "roads": 34,          # 33 -> 34: the state checks an event's place is a node or a road itself (state.py names no feature, DA-25 2b)
     "unknown": 0,
     "waters": 0,
@@ -331,7 +331,7 @@ FEATURES = {
     "wild": {"core": 1, "features": 0, "outside": 3, "names": 21, "past interface": 0, "reads": 0},
     "woods": {"core": 0, "features": 0, "outside": 2, "names": 4, "past interface": 0, "reads": 0},   # its interface (api.py), 9 Dec
     "life": {"core": 9, "features": 3, "outside": 4, "names": 23, "past interface": 0, "reads": 0},   # names 20 -> 23, core 10 -> 9 (10 Dec, DA-25 3b): no engine module does its own age arithmetic with life's constants: whether one is a minor (minor, the people's owner's, given by life), the day one came of age (grown_on), an elder failing (failing) and a stage from a birth day (stage_by_birth) are life's answers, where perceive, night, signs and world used MINOR, spans, lifespan, elder_from and stage_of (left to peoplegen, frozen, and landgen's economy, item 4); features 2 -> 3 (DA-25 2c): the livelihood bots, which read it, moved from the core into a feature folder; the load one carries and one's units asked of life, not of the state (DA-25 2b): features 1 -> 2 (roads), outside 3 -> 4 (fuel_budget), names 18 -> 20 (load, units, load_here, units_here; unit_penalty and carried_weight no longer asked from outside); its interface (api.py); DA-25 2a: a person's life asked of life in one status query with the place view, not of here.py: names 23 -> 18, core 10 -> 13 (the prompt, iface and the view ask life where they asked the place view)
-    "roads": {"core": 4, "features": 2, "outside": 0, "names": 18, "past interface": 0, "reads": 34},   # the state checks an event's place is a node or a road itself (DA-25 2b: state.py names no feature): reads 33 -> 34; its interface (api.py), the roads carve: past it 6 -> 0; its seed step in (names 15 -> 14, reads 41 -> 38); named queries (between, days_of, end_of, is_road) for day, night and world (names 14 -> 18, reads 38 -> 33)
+    "roads": {"core": 4, "features": 2, "outside": 0, "names": 16, "past interface": 0, "reads": 34},   # the state checks an event's place is a node or a road itself (DA-25 2b: state.py names no feature): reads 33 -> 34; its interface (api.py), the roads carve: past it 6 -> 0; its seed step in (names 15 -> 14, reads 41 -> 38); named queries (between, days_of, end_of, is_road) for day, night and world (names 14 -> 18, reads 38 -> 33)
     "gear": {"core": 9, "features": 5, "outside": 1, "names": 29, "past interface": 0, "reads": 0},   # one's gear in hand asked of gear with the place view, not of here.py (DA-25 2a): features 4 -> 5 (the wild's acts); gear a package (DA-25 2d): the goods' owner reaches its pieces through the goods hooks, not its interface (core 10 -> 9, names 34 -> 29: on_create, on_destroy, on_transfer, wear and life_of out by R5); core 9 -> 10, names 33 -> 34: run.py checks gear's records when a world is restored (rule C, check); gear into features/gear (QA-94): before, engine/gear.py and rows/layers/gear.py, 15 importers (past interface 15), 34 names; its rows stay in the rows registry (data.py joins them there: core 10 -> 9, names 34 -> 32); its act, mending, in (names 32 -> 31: verbs asks mend_gear, no longer full_uses and mend_cost); reads: a set thing's laid gear (`"gear" in sp`) read outside it 8 -> 0 (arch_measure.field_reads), by its named queries (names 31 -> 33: placed, nothing_laid, broken, broken_laid in; sound and laid_pieces no longer asked from outside)
     "processing": {"core": 10, "features": 7, "outside": 1, "names": 32, "past interface": 0, "reads": 3},   # features 6 -> 7 (DA-25 2c): the livelihood bots, which read it, moved from the core into a feature folder; processing containers into features/processing (QA-94): before, engine/process.py, 14 importers (core 9, features 4, outside 1), 24 names, no interface; founders.py (frozen) asks the api for PROCESSES, so past interface is 0. Named queries (E.2): reads of a lot or a container's holds_kg outside the folder 18 -> 3 (founders' three holds_kg, frozen: OA-14), names 24 -> 32 and core 9 -> 11, features 4 -> 6 (things, shapes, building's buildings and the wild's vermin ask is_lot, lot_words, is_container where they read the field); the names the engine does not use left the interface (DA-25 R5)   # its interface (api.py), the roads carve: past it 6 -> 0; its seed step in (names 15 -> 14, reads 41 -> 38); named queries (between, days_of, end_of, is_road) for day, night and world (names 14 -> 18, reads 38 -> 33)
 }
