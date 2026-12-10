@@ -44,8 +44,8 @@ def test_the_named_queries_answer_what_callers_read_off_a_lot():
     pile = {"kind": "pile", "door": "b1", "goods": {"fish": 3.0}}
     assert PRA.is_lot(hung) and PRA.is_lot(laid) and not PRA.is_lot(pile)
     assert PRA.lot_into(hung) == "smoked meat" and PRA.lot_into(pile) is None
-    assert PRA.done_on({"a": hung, "b": laid, "c": pile}, "keeping smoke", 4) == 5.0
-    assert PRA.done_on({"a": hung}, "keeping smoke", 3) == 0.0
+    assert PROC.done_on({"a": hung, "b": laid, "c": pile}, "keeping smoke", 4) == 5.0
+    assert PROC.done_on({"a": hung}, "keeping smoke", 3) == 0.0
     assert PRA.lot_words(hung, "the Smokehouse", "5 smoked meat") == "5 smoked meat hanging on the smoke racks in the Smokehouse"
     assert PRA.lot_words(laid, "the Mere", "") == "flax laid in the water to ret at the Mere"
     assert PRA.lot_words(pile, "x", "") is None and PRA.lot_words(dict(hung, hidden="buried"), "x", "") is None

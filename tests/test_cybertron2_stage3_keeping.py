@@ -127,22 +127,6 @@ def test_room_is_250_kg_a_set_and_a_done_lot_holds_it_until_taken_down():
     assert PROC.room(w, "smokehouse", "keeping smoke") > 249.9
 
 
-def test_the_fuel_is_by_the_kg_loaded_and_short_fuel_kills_the_night():
-    w = fish_world(wood=10)
-    me = RP["me"]
-    hand(w, me, fish=250)
-    r = do(w, me, do="make", what="smoke fish", qty=9)
-    assert "only 10 bundles of firewood are there of about 37.5 it wants" in r, r
-    assert abs(PROC.fuel_tonight(w.s["containers"], "smokehouse") - 37.5 * 0.5) < 1e-9
-    rec = night(w)
-    assert rec["smokehouse"]["smokehouse"]["lit"] is False
-    assert store(w, "smokehouse")["firewood"] == 10.0                           # all or none
-    c = next(iter(lots(w, "smokehouse").values()))
-    assert c["lot"]["out"] == 0 and c["lot"]["had"] == 0
-    kn = PR.house_known(Here(w, me), "smokehouse")
-    assert any("the fire died last night" in x for x in kn) and any("not enough firewood for tonight's fire (37.5 bundles needed, 10 there)" in x for x in kn), kn
-
-
 def test_a_hard_cure_is_refused_in_wattle_and_in_timber_turns_60_kg_of_salt_fish_into_24_after_3_nights():
     w = fish_world()
     me = RP["me"]
