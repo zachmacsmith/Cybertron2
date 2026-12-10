@@ -332,10 +332,10 @@ def house_known(here, bid, daily=False) -> list:
     else): its containers' lots (u4 §7: what waits and its nights, what is done and waiting to be taken down, a fire's state), goods left at its
     door and the food among them, a new building with no beds where no one can sleep yet; and, with `daily` (the belief-built
     message, which shows the house in full only at the opening), its fire and its cat. Lines in lower case, without a full stop."""
-    b = here.buildings()[bid]
+    hearth = any(BL.fitted(here, bid, f_) for f_ in ("hearth", "fire ring"))
     out = []
-    if daily and here.day and b["fittings"].get("beds") and any(b["fittings"].get(f_) for f_ in ("hearth", "fire ring")):   # lit for sleepers
-        out.append(f"the fire {'lit' if b.get('fire') else 'out'} last night")
+    if daily and here.day and BL.fitted(here, bid, "beds") and hearth:                 # lit for sleepers
+        out.append(f"the fire {'lit' if BL.lit(here, bid) else 'out'} last night")
     if daily and float(here.stock(bid).get("cat", 0.0)) >= 1:
         out.append("a cat in the store")
     door = {}
@@ -349,10 +349,8 @@ def house_known(here, bid, daily=False) -> list:
         food = _meals(door)
         out.append("left at its door: " + ", ".join(f"{show(q)} {i}" for i, q in sorted(door.items(), key=lambda kv: -kv[1]))
                    + (f" (food worth {show(food)} meals)" if food > 0.05 else ""))
-    if (not b["fittings"].get("beds") and b.get("built_day") is not None and not b.get("unfinished") and b.get("structure") != "camp"
-            and not b.get("monument") and not any(b["fittings"].get(f_) for f_ in ("smoke racks", "brine pan"))):   # a work-house (5 §4)
-        hearth = any(b["fittings"].get(f_) for f_ in ("hearth", "fire ring"))
-        out.append(f"{b['name']} has no beds{'' if hearth else ' or hearth'}: no one can sleep there yet")
+    if BL.bedless(here, bid):                                                   # a new house no one can sleep in yet
+        out.append(f"{BL.name_of(here, bid)} has no beds{'' if hearth else ' or hearth'}: no one can sleep there yet")
     return out
 
 

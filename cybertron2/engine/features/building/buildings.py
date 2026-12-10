@@ -582,6 +582,14 @@ def gaps(x, bid) -> str:
     return bg
 
 
+def bedless(x, bid) -> bool:
+    """Whether a house built here has no beds yet, so no one can sleep there: one built in the run, done, not a camp, a monument or
+    a work-house (a smokehouse, a salt house: 5 §4)."""
+    b = BD._rec(x, bid)
+    return (not b["fittings"].get("beds") and b.get("built_day") is not None and not b.get("unfinished") and b.get("structure") != "camp"
+            and not b.get("monument") and not any(b["fittings"].get(f_) for f_ in ("smoke racks", "brine pan")))
+
+
 def stall_share(h, held, head) -> tuple:
     """Beasts housed in winter (D2-45; 02zh §4): the share of a herd its holders' stalls on its parcel take, and the building."""
     best, n = None, 0
