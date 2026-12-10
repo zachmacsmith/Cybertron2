@@ -20,6 +20,9 @@ operations:
   gather:        {"on": place, changes: [senses.scratch_day.facts], what: "the gatherer: for every registered bundle whose feature is loaded, in the table's order, ask the kernel's scope for the bundle's subjects at the place (things, today's events, marks), ask the bundle's context query for each, keep each row whose named condition holds, with its spot, sense and plainness. The same at a stretch for those on the road"}
   dawn:          {"on": place, changes: [senses.scratch_day.delivered], what: "each waking person meets the night's and the dawn's signs at their place, each by the one rule; what happened to one, or in one's own house, with full presence"}
   evening:       {"on": place, changes: [senses.scratch_day.delivered, senses.scratch_day.shown_evening], what: "after work, for each person: what concerned them; up to five noticed lines ordered by how much they matter to that person; the attended subject in detail (up to nine lines, or the place's ambient lines); what one worked on, looked at closely; glimpses of others"}
+  as_it_happens: {"on": place, changes: [senses.scratch_day.delivered], what: "a happening whose bundle says so (a theft, a fight, a break-in) is rolled at once for those who could sense it at the spot, by the same rule, and handed over at once (DESIGN section 7, R18): nothing is rolled for at night in a feature's own loop"}
+  night:         {"on": place, changes: [senses.scratch_day.delivered], what: "the night's noticing, from where each person slept"}
+  close_day:     {"on": person, changes: [], what: "tell each receiver the person's day is closed"}
   search:        {"on": person, changes: [senses.scratch_day.delivered], what: "a person looks over a spot for something lying there (asked by acts for a taking or gathering that says so): each hidden or unnoticed thing by the one rule with the search's attention"}
   look:          {"on": person, changes: [senses.scratch_day.delivered], what: "a close look at one thing a person is at: its bundle's close rows, in full"}
   hand_over:     {"on": person, changes: [], what: "give each line that reached a person to every receiver registered in tables/sense_receivers, in the table's order. This is all senses does about minds"}
@@ -49,8 +52,10 @@ contributes:
   rows: {signs: 2, sign_scopes: 3, noticing: 14, frame_lines: 1, reply_lines: 1, params: 12}
   own_signs: "two rows only, reading senses' own attention: someone spent the day at your side watching how you work; you had the feeling someone was watching you (see open)"
   steps:
-    - {when: dawn, name: dawn, what: "gather at each place; dawn noticing; hand over", after: [day.dawn]}
-    - {when: evening, name: evening, what: "gather; evening noticing and the attended subject; hand over", after: [acts.done]}
+    - {when: dawn, name: dawn, what: "gather at each place; dawn noticing; hand over", after: [play.script_signs]}
+    - {when: evening, name: evening, what: "gather; evening noticing and the attended subject; hand over", after: []}
+    - {when: night_end, name: night, what: "the night's noticing: what the finished night left (marks, the night's events), from where each person slept; kept for the dawn", after: [marks.fade]}
+    - {when: night_end, name: close_day, what: "the last hand-over of the day: each receiver is told the person's day is closed", after: [senses.night]}
   seed: []
 imports_no_feature: "senses names: the kernel (scope, events, draws), the floor (webs; body's sheltered_at link is a kernel link) and the caller acts. Every feature it touches is reached through a row that feature registered: a sign bundle (its context query), a scope, a receiver. Today's imports that go: farming, herding, building, roads, life, processing, weather (signs.py); knowledge, lore, layout, things, tags, minds (perceive.py); the package hooks signs.place, signs.parcel, signs.parcel_context, signs.facts, signs.practised and signs.kill_reading (all become bundles or scopes)."
 gaps:

@@ -23,7 +23,7 @@ fields:
   people.slept_out:    {to: [condition.last_night, body.cold, body.sheltered_at], how: split, note: "where it lay is the link; how it was sheltered is last_night; that it was cold is the fact cold"}
   people.tired:        {to: condition.tired}
   people.walked:       {to: condition.walked}
-  people.guarded:      {to: [conflict, "scratch:body"], how: split, note: "that one stood guard over a building is conflict's own record for its signs; the night awake reaches body through body.exert (scratch_day.awake) for food and tiredness"}
+  people.guarded:      {to: [conflict, "scratch:body"], how: split, note: "that one stood guard over a building is conflict's own record for its signs; the night awake reaches body through body.give_up_sleep (scratch_day.awake) for food and tiredness"}
   # life
   people.pregnant:     {to: body.with_child, note: "a fact with the day due, written only by life"}
   people.father:       {to: vital.sire, note: "life's bookkeeping until the birth; the event born carries it and households writes the family tree"}

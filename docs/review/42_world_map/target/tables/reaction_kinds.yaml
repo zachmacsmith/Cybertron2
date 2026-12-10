@@ -8,19 +8,21 @@ row:
   roles:    {type: "list of {role, who: a query of the registering feature, sense, own, at: inside | by the webs}", required: true, what: "who may detect it and as what. Each role's `own` is its plainness in the one noticing rule; `inside` means always there (no web), otherwise the named sense's web at night from where the person sleeps"}
   acts:     {type: "a number, or a number by a named value of the happening", required: true, what: "how many acts a call allows; 0: over before anyone can answer"}
   choices:  {type: "list of {word, words: what it means as told to the person, does: an operation of the registering feature}", required: true}
+  default:  {type: "an operation of the registering feature", required: false, what: "what is asked when nobody detects or answers"}
+  added_choices: {type: "list of {word, words, does, by: another feature}", required: false, what: "a choice another feature registers on this kind (P14): the kind's owner does not name it"}
   also:     {type: "list of verbs", required: false, what: "ordinary acts allowed in the call, done through acts"}
   signs:    {type: "a bundle of tables/signs", required: true, what: "what a detector senses, by role"}
   on_road:  {type: bool, required: false, what: "it happens to a party on a stretch; those with one are the party"}
 attached: []
-contributors: [conflict, roads, herding, fire]
+contributors: [conflict, roads, herding, fire, exchange, talk, life]
 replaces: ["rows/conflict.py FUSE", "fuse.py SOURCES, DETECT, CHOICES", "the words of each choice in prompt.py's night-call message", "the roads' and herding's fuse rows"]
 order: "happenings by their start, drawn per happening; kinds have no order"
 rows:
   raid:     {by: conflict, label: "a break-in", source: conflict.raids_tonight, acts: "by what the building is built of: camp 0, wattle 0, timber 1, stone 3; at most 1 when the attackers ride", status: exists,
              roles: [{role: watcher, own: 0.9, at: inside}, {role: "inside, with a dog", own: 0.6, at: inside}, {role: inside, own: "0.3; stone 0.5", at: inside}, {role: neighbour, sense: sound, own: 0.3, at: by the webs}],
              choices: [defend, flee, hand over, alarm, stay], also: [move, take, give]}
-  meeting:  {by: roads, label: "a meeting on the road", on_road: true, status: exists, choices: [go on, turn back, change course, attack, flee, accept], note: "those in it may also speak and make offers (talk's and exchange's lines in the call)"}
-  find:     {by: roads, label: "something found on the road", on_road: true, status: exists, choices: [take, bury, go on]}
-  crossing: {by: roads, label: "a crossing in trouble", on_road: true, status: exists, choices: [push on, wait, go round, turn back]}
+  meeting:  {by: roads, label: "a meeting on the road", on_road: true, status: exists, choices: [go on, turn back, change course, flee], added_choices: ["set on (conflict)", "accept, give (exchange)", "say (talk)"], note: "those in it may also speak and make offers (talk's and exchange's lines in the call)"}
+  find:     {by: roads, label: "something found on the road", on_road: true, status: exists, choices: [take, go on], added_choices: ["bury (life)"]}
+  crossing: {by: roads, label: "a crossing in trouble", on_road: true, status: exists, choices: [push on, wait, go round, turn back], default: roads.settle_crossing}
   herd_loose: {by: herding, label: "beasts loose on the road", on_road: true, status: exists, choices: [drive on, drive back, accompany, leave, go after them, let them go], note: "today two kinds, herd (another's beasts met) and split (one's own strayed)"}
-  house_fire: {by: fire, label: "a house on fire", status: gap, choices: [], note: "registered so the kind has a home; it has no source (see features/reactions.yaml gaps)"}
+  house_fire: {by: fire, label: "a house on fire", status: gap, choices: [], source: "fire's event caught_fire", note: "registered by fire (area D); nothing but a smoke room catches today, and that burns without a call (see features/reactions.yaml gaps)"}

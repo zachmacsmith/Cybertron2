@@ -10,7 +10,7 @@ scratch_night:
 operations:
   plan:    {"on": place, changes: [reactions.scratch_night.happenings, reactions.scratch_night.calls], what: "ask each registered kind's source query for tonight's happenings; for each, ask its roles query who might detect it and as what, and roll each through senses' one rule with the role's plainness and sense from the kind's row; give each detector the likeliest line of the kind's sign bundle; one call a person, the acts the longest happening allows"}
   answer:  {"on": person, changes: [reactions.scratch_night.calls], what: "do what a woken person chose, up to their acts: a choice of the kind goes to the operation its row names (the owner's); a verb the row also allows goes through acts as by day; anything else is refused with what can be done now"}
-  let_run: {"on": place, changes: [], what: "a happening nobody detected, or nobody answered, takes its course: nothing is done here; its owner's own night step settles it"}
+  let_run: {"on": place, changes: [], what: "a happening nobody detected, or nobody answered, takes its course: the operation its row names as default is asked (roads.settle_crossing with the party's standing choice); a row with none is settled by its owner's own night step"}
 queries:
   tonight:   {of: place, gives: "tonight's happenings and who was woken by each, for the day's log", askers: [play, record, prompt]}
   call_for:  {of: person, gives: "the call put to one person: what they sensed, how many acts, the choices with each choice's words from its row, who is with them", askers: [prompt, play]}
@@ -28,8 +28,8 @@ contributes:
   faces: []
   rows: {reaction_kinds: 0, morning_sections: 1, params: 2}
   steps:
-    - {when: nightfall, name: plan, what: "gather, detect and call (conflict and play refer to it as reactions.night and reactions.plan: one step)", after: [day.nightfall, marks.fade]}
-    - {when: nightfall, name: answer, what: "the answers are done, in the order of the happenings", after: [play.ask_night]}
+    - {when: night, name: plan, what: "gather, detect and call. The one name is reactions.plan", after: [roads.night]}
+    - {when: night, name: settle, what: "the answers are done, in the order of the happenings; the undetected take their default", after: [play.ask_night]}
   seed: []
 imports_no_feature: "reactions names the kernel, the floor's webs and the callers senses, acts, play and prompt. Conflict, roads, herding and fire are reached only through their rows in tables/reaction_kinds (a source query, a roles query, an operation per choice, a sign bundle). Today's imports that go: signs (the NIGHT rows are conflict's bundle), things (the rule is senses'), verbs, here, night.sleeping_places (body.sheltered_at), data.FUSE."
 gaps:

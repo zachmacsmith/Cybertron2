@@ -6,11 +6,11 @@ records: {}
 scratch_day: {}
 scratch_night: {}
 operations:
-  add:   {"on": mark, changes: [mark.day, mark.plain, mark.lasts, mark.payload], what: "leave a mark of a registered kind at a spot, with how plain it is and its payload. Asks the kernel to make the thing; checks the kind may be at that type of spot and the payload against the kind's row. Where the kind's row says same-day marks join (tracks over tracks, a second kill on one parcel), adds to the day's mark there in the way the row gives (counts add, lists grow, the plainer wins)"}
+  add:   {"on": mark, changes: [mark.day, mark.plain, mark.lasts, mark.payload], what: "leave a mark of a registered kind at a spot, with how plain it is and its payload. Asks the kernel to make the thing; checks the kind may be at that type of spot and the payload against the kind's row. Where the kind's row says same-day marks join (tracks over tracks, a second kill on one parcel), adds to the mark there in the way the row gives (counts add, lists grow, the plainer wins; plainness adds up to the row's cap for a kind that wears in, such as a worn way)"}
   fade:  {"on": mark, changes: [mark.plain], what: "the nightly step, for every mark: lower its plainness by its kind's rule and its age, and ask the kernel to end those past their days. Fading no longer waits for the next mark to be added"}
-  wipe:  {"on": mark, changes: [], what: "remove a mark before its time: a line scratched out or painted over (structures asks), a mark whose bearer ended; asks the kernel to end it"}
+  remove: {"on": mark, changes: [], what: "remove a mark before its time: a line scratched out or painted over (structures asks), a mark whose bearer ended; asks the kernel to end it"}
 queries:
-  at:    {of: "a parcel, stretch, place, building or fixture", gives: "the marks at it, by kind, each with its age in days, how plain it is now and its payload; asked for a place, those on all its parcels, buildings and fixtures", askers: [senses, reactions, prompt, record, roads, game, pests, conflict, structures, fire, goods, herding, farming, life, fishing]}
+  at:    {of: "a parcel, stretch, place, building or fixture", gives: "the marks at it, by kind, each with its age in days, how plain it is now and its payload; asked for a place, those on all its parcels, buildings and fixtures", askers: [senses, reactions, prompt, record, roads, game, pests, conflict, structures, fire, goods, herding, farming, life, fishing, hunting, land, woods, memory]}
   last:  {of: "a spot and a kind", gives: "the latest mark of a kind there within so many days, or none: the question every 'last time this happened' stamp was kept for", askers: [farming, herding, structures, senses, record]}
   kinds: {of: run, gives: "the registered kinds with their rows", askers: [record, tests]}
 reads: [mark.kind, mark.day, mark.plain, mark.lasts, mark.payload, run.day]
@@ -18,8 +18,8 @@ requires:
   - {of: kernel, need: "make and end a thing of type mark at a spot; the scope query for what is at a spot; announce; the rows of tables/mark_kinds", why: "a mark is a thing; the kernel owns its life (P11)"}
 announces: []
 reacts_to:
-  - {event: ended, of: kernel, does: "wipe: the marks on a building or fixture that has ended go with it"}
-  - {event: "split, joined", of: kernel, does: "the marks on a parcel that is split stay with the part the kernel says holds their spot; on a join they are kept"}
+  - {event: ended, of: kernel, does: "remove: the marks on a building or fixture that has ended go with it; a parcel absorbed in a join hands its marks to the parcel it went into"}
+  - {event: made, of: kernel, does: "when a parcel is made by a split (the event says what it came from), the marks on the old parcel stay with the part the kernel says holds their spot"}
 uses_forms: []
 answers_forms: []
 contributes:
@@ -27,7 +27,7 @@ contributes:
   faces: []
   rows: {mark_kinds: 0, params: 0}
   steps:
-    - {when: nightfall, name: fade, what: "every mark fades by its kind's rule; those past their days end. First in the night, so a mark with a life of n days is readable for exactly n days whatever feature's night step left it", after: [day.nightfall]}
+    - {when: night_end, name: fade, what: "every mark fades by its kind's rule; those past their days end. First of the night's end (day.yaml), after every step that leaves a mark and before the night's noticing, so a mark left at any time of day d with a life of n days is read on n mornings", after: []}
   seed: []
 gaps:
   - "weather wearing marks (see types/mark.yaml)"

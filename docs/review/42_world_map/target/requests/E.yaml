@@ -10,7 +10,7 @@ expects:      # not checked: what each other area is expected to declare, in pla
     - "react to died: succession (named heir, else eldest and the days to name a head), the heir cleared, the partner widowed, membership ended; after claims.inherit"
     - "react to came_of_age: nothing but what its own rules read from body.stage"
     - "react to cared: keep the carers' gifts; at the meal the carer with most food gives it into the child's hands (goods.move), and say in what order the carers gave (memory keeps their words in that order)"
-    - "the meal: call body.eat(body, item, amount, cooked) per item; ask body.night_need and body.eaten_tonight; fill the slot between body.need and body.settle_night"
+    - "the meal: call body.eat(body, item, amount, cooked) per item; ask body.night_need and body.eaten_tonight; its step meal declares `before: [body.settle_night]`"
     - "beds: answer access.shelter with body.stage_needs.bed_share; a baby lies where its carrier lies (body.carried_by)"
     - "children's work, feeders of a child, partnerships both chose, who is told of a death in the household: all households'"
     - "queries memory and knowledge read: kin_word(person, other), home_of(person), members(household), children_crafts"
@@ -18,7 +18,7 @@ expects:      # not checked: what each other area is expected to declare, in pla
     - "react to died: inheritance by the household's rule, land in whole parcels; the last of a household dead, its claims end"
     - "react to changed_kind (body to remains): claims on what the dead carried"
   conflict:
-    - "use the forms hurt and kill on a body; on died with a killer, move what the dead carried to the killer through goods; tell body who sits up tonight (body.exert)"
+    - "use the forms hurt and kill on a body; on died with a killer, move what the dead carried to the killer through goods; tell body who sits up tonight (body.give_up_sleep)"
   play:
     - "react to came_of_age and died: seat and unseat (the heir takes the head's answerer, else the cast's youth default, or the mother's); reseat on a headship passing; call memory.set_mode when a seat changes"
   world_build:
@@ -31,15 +31,15 @@ expects:      # not checked: what each other area is expected to declare, in pla
   roads:
     - "the journey is roads' record on body; announce set_off, arrived, crossed, found; call body.start_late on a midday arrival and body.exert for the walk; move a carried infant with its carrier; use form kill for a death on the road"
   pests:
-    - "use form sicken on the bodies sheltered in a house with vermin, each night before life.risk_night (step pests.night)"
+    - "provide rats_about(place) and a house's exposure; body.exposure reads them (round two: pests does not use the form)"
   game:
     - "use forms hurt and kill on bodies, reduce and disturb on remains; call life.leave_carcass for a wild beast killed; its bear's covered find is game's record on remains"
   herding:
     - "call life.leave_carcass for a beast of a herd that dies"
   structures:
-    - "grave and cairn as buildable fixtures with the link over; announce broken on a grave"
+    - "grave (a row life contributes to buildables) and cairn as fixtures with the link over; announce broken on a grave"
   fire:
-    - "write building.warmth and parcel.warmth; fire.burn runs after body.bedded and before body.need"
+    - "write building.warmth; the query or state fire.burning for an open fire at a spot; fire.burn runs after body.bed_down and before body.exposure"
   talk:
     - "announce said, explained and witnessed; own the allowance of private messages a day (people.messages)"
   kernel:

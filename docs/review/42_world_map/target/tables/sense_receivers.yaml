@@ -5,13 +5,15 @@ row:
   receiver: {type: text, required: true}
   takes:    {type: "all | lines whose row `leaves` a given reading | lines of named bundles", required: true}
   does:     {type: "the name of an operation of the registering feature", required: true}
-handed_over: "for each line: the person; the sign id; its subject ids; its sense; its words; how it came (dawn, concerned, noticed, attended, glimpse, worked on, woken, searched, looked); the day; its tags; its `leaves` reading; and once per person per day: where they were, who else was there, what they attended to and whether it was found"
+handed_over: "this hand-over is what areas F and A call the event `noticed`: there is no event, because a feature may not react to a caller; each registers a row here (P14). For each line: the person; the sign id; the row's sighting column if any; its subject ids; its sense; its words; how it came (dawn, concerned, noticed, attended, glimpse, worked on, woken, searched, looked); the day; its tags; its `leaves` reading; and once per person per day: where they were, who else was there, what they attended to and whether it was found"
 attached: []
-contributors: [memory, knowledge, conflict]
+contributors: [memory, knowledge, conflict, book]
 replaces: ["perceive.py writing mind.today, mind.beliefs, mind.land, mind.places, mind.kin and mind.log", "things.remember", "herding's notice_own", "knowledge.saw called from perceive.evening", "building.read (a written line read on entering)", "the theft settlement's own noticing loop"]
 order: "memory.receive first (today's lines), then the others in the order of their names"
 rows:
   today:      {by: memory,    takes: all, does: "memory.receive: the day's lines, for the morning message and the day's digest"}
   known:      {by: memory,    takes: all, does: "memory.know_of: beliefs by subject, things known and as last seen, the land as remembered, the place and kin seen there, a death learnt, a written line read"}
   craft_seen: {by: knowledge, takes: "lines that leave `craft seen`", does: "knowledge.see_done: a sighting of a craft; double when the person attended to the doer through an act that attends (watch)"}
+  sighting:   {by: book, takes: "lines whose row carries the column sighting", does: "book.note_sighting: a member of the household noticed the run, frost, the river rising, rats"}
+  way_learnt: {by: memory, takes: "lines of roads' hidden-way bundle", does: "memory.know_of: a hidden way found is a way known (area A names knowledge; memory holds places and ways, so it is memory's row)"}
   seen_taking: {by: conflict, takes: "lines of conflict's theft bundle", does: "conflict.note_seen: the theft was seen, so the thief's own sign shows"}

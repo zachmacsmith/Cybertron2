@@ -17,7 +17,7 @@ operations:
 queries:
   lets_through: {of: "a parcel or stretch", gives: "how much a spot lets one sense through, now or tonight: the sense's step rule at one spot (see contributes.step_rules for exactly what each reads)", askers: [senses, reactions, roads, game, herding, record]}
   carry:        {of: "a sense, a source spot and a listener's spots", gives: "how much of a sign at one spot reaches someone who was at the given spots: by steps along next_to (parcels in a place, stretches on a road) from the nearest of them, by the web's carry row, with the sign's own plainness deciding whether it is read from next door or from anywhere at the place", askers: [senses, reactions, record]}
-  reaches:      {of: "a sense and a source spot", gives: "the spots within the web's reach of a source and how strongly: who could see, hear or smell it", askers: [senses, reactions, roads, conflict, game, herding]}
+  reaches:      {of: "a sense and a source spot", gives: "the spots within the web's reach of a source and how strongly: who could see, hear or smell it", askers: [senses, reactions, roads, conflict, game, herding, talk]}
   open_air:     {of: place, gives: "what the day's weather and the dark let a sense through anywhere at a place, for a sign open to everyone there (the sky's own signs are not dimmed by the weather they describe)", askers: [senses, reactions]}
   order_along:  {of: "a one-way link and a set of things", gives: "the things in order along leads_to from the top (upstream gear meets a run first), and what lies below a given one: the walk a move web makes", askers: [fishing, waters, game, record]}
   near_pairs:   {of: "a two-way link and a set of things", gives: "pairs of things by nearness class along next_to (same spot, next door, same place, linked places, with the link's weight): the walk a spread web makes", askers: [herding, game, fire, pests, record]}
@@ -29,8 +29,8 @@ requires:
   - {of: place, need: "the day's conditions as stored facts: rain, snowfall, fog, wind, storm, snow lying (and the same on a stretch)", why: "R6: nothing asks weather; the step rules read the facts"}
   - {of: parcel, need: "crop_high and smoke as facts (and smoke on a stretch)", why: "R17: the sight web may not read farming's or fire's state"}
 announces: []
-reacts_to:
-  - {event: "any event whose row carries webs' noise record", of: kernel, does: "hear_noise"}
+reacts_to: []
+listens: "hear_noise is a listener on every event whose row carries webs' noise record: a slot the floor declares and features fill on their own event rows (P14). It names no event and no feature"
 uses_forms: []
 answers_forms: []
 contributes:

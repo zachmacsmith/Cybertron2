@@ -9,7 +9,7 @@ row:
   own:     {type: "a number, or a named value of the context", required: false, what: "how plain it is in itself, 1 unless set; above 1 for what is plain from far off. For a row that reads a mark, the mark's plainness now. The chance comes from the rule, never from the row"}
   base:    {type: "0 to 1", required: false, what: "a base chance, 1 unless set; kept for old rows, not to be set on a new one (the guide)"}
   reach:   {type: "near | around | attended | carried", required: false, what: "near: a close look at the spot; around: the spot and next door; attended: only when one attends to its subject or place (ambient lines, a heap counted, a peek into a house); carried (the default): as far as its sense carries"}
-  time:    {type: "day | night | dawn", required: false, what: "night: sensed in the dark from where one sleeps; dawn: met on waking"}
+  time:    {type: "day | night | dawn | as it happens", required: false, what: "as it happens: rolled at once for those at the spot when its event is announced (a theft seen); night: sensed in the dark from where one sleeps; dawn: met on waking"}
   who:     {type: "list of scope names (tables/sign_scopes)", required: false, what: "who may read it: the doer, others, those inside; one who knows the thing, who set it, a stranger to it; one who knows a craft, one who does not"}
   knack:   {type: "a craft", required: false, what: "read twice as often by one practised at it, half as often by one who is not (a factor of tables/sign_scopes)"}
   eye:     {type: bool, required: false, what: "read through one's eye for the land"}
@@ -24,7 +24,7 @@ bundle:      # senses' record `bundle` on the table (features/senses.yaml): subj
   spot:    "parcel, building, place, or the body. For an event bundle this replaces EVENT_EXTENT (whole place, building, parcel)"
 attached:
   - {by: book, column: sighting, what: "names a row of tables/sightings: noticing this sign is a sighting of the run, frost, the river rising, rats; set by the sign's own feature"}
-contributors: [weather, land, woods, foraging, game, fishing, waters, pests, farming, herding, structures, fire, goods, processing, gear, body, life, roads, conflict, households, talk, senses]
+contributors: [weather, land, woods, foraging, game, fishing, waters, pests, farming, herding, structures, fire, goods, processing, gear, body, life, roads, conflict, households, talk, senses, hunting]
 replaces: ["signs (the central rows)", "the wild's two helper row shapes", "the covers' ambient tuples", "EVENT_EXTENT", "perceive.py ROUTINE", "a row's condition and words as code", "the registry slots signs.place, signs.parcel, signs.parcel_context, signs.facts, signs.kill_reading and when"]
 order: "bundles in the order of their names (feature.bundle), rows in the order written; this fixes each sign's id and the order of the gatherer's draws. A bundle may say `after` another where one context reads what another left; none does today"
 central_rows_moved:      # the 268 rows of the 18 bundles in signs.py, by the feature whose state each reads

@@ -3,7 +3,7 @@ realm: world
 families: [mark]
 what: "Something that happened at a spot and can still be noticed there: tracks, blood on trampled ground, a door forced, ashes, a line cut over a door. One type for every dated happening a later comer may read; it fades by its kind's rule and then ends (R11, P7)."
 links:
-  - {name: at, to: parcel, what: "where it is, by the kernel's one 'where a thing is': a parcel, a stretch, a place (a tract, or a happening that belongs to no one parcel), a building or a fixture (a line on a wall, a break in a weir). A mark on a building or fixture ends when its bearer ends; a mark on a parcel follows the ground through a split or a join"}
+  - {name: at, to: parcel, what: "where it is, by the kernel's one 'where a thing is': a parcel, a stretch, a place (a tract, or a happening that belongs to no one parcel), a water body (a run that passed), a building or a fixture (a line on a wall, a break in a weir). A mark on a building or fixture ends when its bearer ends; a mark on a parcel follows the ground through a split or a join"}
 fields:
   kind:    {level: structure, type: kind, what: "a row of tables/mark_kinds: says where such a mark may be, how long it lasts, how it fades and what its payload holds"}
   day:     {level: fact, type: int, unit: day, writers: [marks.add], default: null, what: "the day it was left, or last added to (a second party over the same tracks the same day adds to the one mark; a later day makes a new one)"}

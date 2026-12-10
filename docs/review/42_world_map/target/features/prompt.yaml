@@ -30,7 +30,9 @@ contributes:
   faces: []
   rows: {frame_lines: 0, morning_sections: 2, reply_lines: 2, shown_to: 1, params: 6}
   own_rows: "the closing line ('Decide what to do. Reply with JSON only.'), the section headings, the `why` reply line, and the shown_to name `never`"
-  steps: []
+  steps:
+    - {when: decide, name: morning, what: "the system text and the morning message made for everyone who will be asked; what each section showed is kept", after: []}
+    - {when: evening, name: evening, what: "the evening's message for those called to a hearth", after: [roads.arrive_evening, memory.close_day]}
   seed: []
 lore: "Lore lines are not the prompt's (R22). A lore row belongs to the feature it is about, in knowledge's registry (tables/lore); world_build decides who is given which and asks prompt.fit to cap the set; knowledge and memory seed the kept lines; the person then meets them as memory's kept-lines section of the morning message at the opening of a stretch. The prompt never reads a lore row's words except to count them."
 imports_no_feature: "prompt names the kernel and the callers acts, senses, reactions. Every feature's words reach it as a row in one of its four tables, filled by that feature's own query. Today's imports that go: book, farming, building, processing, stores, herding, life, weather, gear, fuel, knowledge, perceive, night, agreements, lore, learning, livelihoods, and the eleven data tables founders.py reads to fill other features' lines."
