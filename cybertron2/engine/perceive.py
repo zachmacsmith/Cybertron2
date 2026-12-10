@@ -95,10 +95,10 @@ def seed_knowledge(w) -> None:
                           x.get("tag") if isinstance(x, dict) else None)
         founder = any(isinstance(x, dict) and x.get("source") in ("family lore", "a holding", "a custom")
                       for x in ((w.spec.get("agents") or {}).get(name) or {}).get("kept") or [])
-        if founder and a.get("stage") not in LF.MINOR:                         # a founder's seeded lines (D2-308): the places that
+        if founder and not LF.minor(w, name):                         # a founder's seeded lines (D2-308): the places that
             MEM.come_of_age(w, name, 0)                                         # open each stretch are counted from the start, on top
-        elif a.get("stage") not in LF.MINOR and a.get("born") is not None:      # grown already: places counted from its coming of age
-            MEM.come_of_age(w, name, int(a["born"]) + sum(n for st, n in LF.spans(LF.lifespan(w)) if st in LF.MINOR))
+        elif not LF.minor(w, name) and a.get("born") is not None:      # grown already: places counted from its coming of age
+            MEM.come_of_age(w, name, LF.grown_on(w, name))
         dist = {home: 0}
         todo = [home]
         hidden = {nid for nid, n in w.s["nodes"].items() if n.get("unexplored") and nid != home}     # D4-47

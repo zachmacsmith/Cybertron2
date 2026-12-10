@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from cybertron2.engine.data import CROPS, LORE, SEASONS
 from cybertron2.engine.features.farming import api as FM
-from cybertron2.engine.rows.life import MINOR
+from cybertron2.engine.owners import people as PE
 from cybertron2.engine import packs as PK
 
 
@@ -72,8 +72,7 @@ def seed(w, name) -> None:
     off = w.spec.get("lore")
     if off is False:
         return
-    a = w.s["people"][name]
-    if a.get("stage") in MINOR:
+    if PE.minor(w, name):
         return
     if w.spec.get("skills") and any(isinstance(x, dict) and x.get("source") in ("family lore", "a holding")
                                     for x in ((w.spec.get("agents") or {}).get(name) or {}).get("kept") or []):

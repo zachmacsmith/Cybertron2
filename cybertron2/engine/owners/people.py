@@ -10,6 +10,8 @@ from __future__ import annotations
 
 import copy
 
+from cybertron2.engine.rows.life import MINOR
+
 
 def _set(w, at, name, field, value):
     w.apply("set", at, ref=("person", name), field=field, value=value)
@@ -24,6 +26,11 @@ def days_old(w, name):
     """Days since one's birth; None for one with no birth day (D2-139)."""
     born = w.s["people"][name].get("born")
     return None if born is None else w.d - int(born)
+
+
+def minor(w, name) -> bool:
+    """A child or an infant: one a household minds (D2-139)."""
+    return w.s["people"][name].get("stage") in MINOR
 
 
 def person(s, name, a, hands, stage, born, frailty, attack, defence, messages) -> dict:

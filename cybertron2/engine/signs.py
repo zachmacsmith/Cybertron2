@@ -559,8 +559,7 @@ def person_context(here, who):
     x.led = next((n for _, n, _ in HG.leading(w, who)), None)              # the beasts one leads first (D2-136)
     x.arrived = p.get("arrived") == here.day
     x.weather = EV.weather_here(here)
-    d, L = LF.days_old(w, who), LF.lifespan(w)
-    x.failing = x.stage == "elder" and d is not None and d - LF.elder_from(L) >= L // 4
+    x.failing = x.stage == "elder" and LF.failing(w, who)
     x.ate_raw = p.get("ate_raw") == here.day - 1
     x.partner = a.get("partner") if a.get("partner") in here.people() else None
     x.bloodied = ("butchering a beast" if any((par.get("slaughter") or {}).get("day") == here.day

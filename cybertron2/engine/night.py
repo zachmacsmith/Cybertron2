@@ -160,7 +160,7 @@ def meals(n: Night) -> None:
         if place in s["nodes"]:
             mine = w.takeable(name, place)
             stores += sorted((c for c in mine if c != a["hands"]), key=lambda c: 0 if bid and c == sh["store"] else 1)
-        if a["stage"] in LF.MINOR:                                             # then from its carers' hands (D2-141)
+        if LF.minor(w, name):                                             # then from its carers' hands (D2-141)
             stores += [w.hands(x) for x in LF.feeders(w, name) if w.hands(x) not in stores]
         hearth = bool(bid) and sh["cooks"]                                      # grain boiled at a lit fire (D2-60)
         if state == "unsheltered" and name in n.fires:                        # at a fire in the open (D4-49, D2-159)

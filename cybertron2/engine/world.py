@@ -113,7 +113,7 @@ class World(State):
         born = a.get("born")
         stage = a.get("stage", "adult")
         if born is not None:
-            stage = LF.stage_of(-int(born), LF.lifespan(self))
+            stage = LF.stage_by_birth(self, born)
         PE.person(s, name, a, cid, stage, born, frailty=round(random.Random(f"{self.seed}|frailty|{name}").uniform(lo, hi), 4),
                   attack=round(random.Random(f"{self.seed}|attack|{name}").uniform(blo, bhi), 4),
                   defence=round(random.Random(f"{self.seed}|defence|{name}").uniform(blo, bhi), 4),

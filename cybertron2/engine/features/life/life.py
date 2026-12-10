@@ -19,7 +19,7 @@ from cybertron2.engine.data import LIFE
 from cybertron2.engine.rows.life import MINOR, lifespan  # noqa: F401  (MINOR: life's interface gives it)
 from cybertron2.engine.owners import body as BO
 from cybertron2.engine.owners import people as PE
-from cybertron2.engine.owners.people import days_old  # noqa: F401  (life's interface gives it)
+from cybertron2.engine.owners.people import days_old, minor  # noqa: F401  (minor: life's interface gives it)
 from cybertron2.engine import knowledge as KN
 from cybertron2.engine.features.stores import api as SR
 from cybertron2.engine.data import ITEMS
@@ -71,6 +71,22 @@ def stage_of(days: float, L=None) -> str:
 
 def elder_from(L=None) -> int:
     return sum(span for _, span in spans(L))
+
+
+def stage_by_birth(w, born) -> str:
+    """The stage of one born on day `born` (negative before the run), at the world's start (D2-139, D2-153)."""
+    return stage_of(-int(born), lifespan(w))
+
+
+def grown_on(w, name) -> int:
+    """The day one came of age: one's birth day and the spans of the stages a household minds (D2-139)."""
+    return int(w.s["people"][name]["born"]) + sum(n for st, n in spans(lifespan(w)) if st in MINOR)
+
+
+def failing(w, name) -> bool:
+    """In the last quarter of a lifespan past the elder's start: an old one failing (D2-153)."""
+    d, L = days_old(w, name), lifespan(w)
+    return d is not None and d - elder_from(L) >= L // 4
 
 
 def ages_on(w) -> bool:

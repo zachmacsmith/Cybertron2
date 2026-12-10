@@ -19,7 +19,7 @@ import math
 import re
 
 from cybertron2.engine.owners import people as PE
-from cybertron2.engine.rows.life import MINOR, lifespan
+from cybertron2.engine.rows.life import lifespan
 from cybertron2.engine import minds as MD
 from cybertron2.engine import perceive as PC
 
@@ -186,7 +186,7 @@ def places(w, name) -> int:
     """How many places one has today: the start, then more over adult life by the world's schedule, up to the most."""
     k, s = kept(w, name), kept_settings(w)
     a = w.s["people"][name]
-    if a["stage"] in MINOR:
+    if PE.minor(w, name):
         return len(k["lines"])
     if k["start"] is None:                                                   # grown, with no coming of age on record (an undated world)
         come_of_age(w, name)
