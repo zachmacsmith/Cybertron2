@@ -9,6 +9,6 @@ row:
   before:  {type: "list of step", required: false, what: "steps it must come before; for a later layer placing itself ahead of an earlier one (households.meal before body.settle_night), so that the earlier layer names nothing above it"}
   why:     {type: text, required: true, what: "the dependence in a sentence: what it reads that the other wrote"}
 attached: []
-contributors: [day, acts, play, weather, waters, land, marks, woods, farming, herding, structures, fire, game, fishing, foraging, pests, gear, processing, goods, body, life, roads, claims, households, exchange, agreements, conflict, book, talk, memory, knowledge, senses, reactions, prompt]
+contributors: [day, acts, play, weather, waters, land, marks, woods, farming, herding, structures, fire, game, hunting, fishing, foraging, pests, gear, processing, goods, body, life, roads, claims, households, exchange, agreements, conflict, book, talk, memory, knowledge, senses, reactions, prompt]
 replaces: [day_steps, night_parts, hook_points]
 order: "derived: phases in day's order; inside a phase a topological order of after and before; ties broken by layer (floor, world, society, mind, callers, harness) and then by name, so the order never depends on load order. A cycle, an `after` naming a step of another phase or of a feature that is not loaded and not marked optional, fails at load"

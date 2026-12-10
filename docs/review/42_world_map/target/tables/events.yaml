@@ -8,11 +8,22 @@ row:
   carries:  {type: "{field: type}", required: true, what: "checked on every announce; no free extras"}
   kept:     {type: "today | journal only", required: true, what: "whether it stays in run.events for the day (so senses can read it at its place) or only goes to the journal"}
   cause:    {type: "always", required: true, what: "the kernel adds who, which act or step, and for whom, from the cause in force"}
-attached: []
-contributors: [kernel, acts, play, land, goods, structures, fire, farming, herding, game, fishing, foraging, pests, processing, body, life, roads, weather, waters, woods, claims, households, exchange, agreements, conflict, book, talk, knowledge]
+attached:
+  - {record: noise, by: webs, what: "how loud the happening is, for the sound web; webs' column on any event row"}
+contributors: [kernel, acts, play, land, goods, structures, fire, farming, herding, game, hunting, fishing, foraging, pests, processing, body, life, roads, weather, waters, woods, claims, households, exchange, agreements, conflict, book, talk, knowledge]
 replaces: [hook_points]
 order: "none; looked up by name"
 own_rows:
-  kernel: [made, ended, moved, changed_kind]
+  kernel: [made, ended, moved, changed_kind, split, joined, named]
   acts:   [acted, act_refused]
-  play:   [replied]
+  play:   [replied, seated]
+names_to_use:      # names other areas reacted to in round one that no one announces, and the name that stands
+  craft_done:    "acted (acts): its payload carries the craft, the site and whether it succeeded"
+  worked:        "acted (acts)"
+  looked:        "acted (acts), for a verb whose row attends; acts also calls senses.attend"
+  cover_changed: "changed_kind (kernel), filtered to parcels: cover is the parcel's kind"
+  broken:        "broke (structures)"
+  set:           "set, announced by the feature whose face of the verb set laid the gear (fishing in water, hunting on land), not by gear"
+  joined:        "the kernel's, for two things made one. households' event of a person joining a household is joined_household"
+  seated:        "seated (play), announced by play.recast"
+  way_found:     "land's to announce (features/land.yaml)"

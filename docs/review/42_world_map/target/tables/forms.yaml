@@ -9,7 +9,7 @@ row:
   default:  {type: "the floor's answer when the kind's owner registers none, or `none` (then every kind in the family must have an answerer, checked at load)", required: true}
 attached:
   - {record: answerer, by: "the feature that registered the target's kind", what: "one operation per form and kind (features list them under answers_forms); it runs through apply as that feature's own change"}
-contributors: [kernel, land, goods, structures, body, herding, farming, woods, game, fishing]
+contributors: [kernel, land, goods, structures, body, herding, farming, woods, game, hunting, fishing]
 replaces: [hook_points]
 order: "none"
 rows_now:

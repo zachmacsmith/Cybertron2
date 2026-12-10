@@ -14,6 +14,6 @@ row:
   script:      {type: "a row of tables/bot_scripts", required: false, what: "the bot that can play it"}
 attached:
   - {record: part, by: "each feature with crafts, holdings or lines in it", what: "a feature may add its crafts and line ids to a livelihood from its own file (fishing adds to fisher), so a world without the feature has a shorter row, not a broken one"}
-contributors: [world_build, fishing, game, foraging, farming, herding, processing, structures, woods, gear, exchange, knowledge]
+contributors: [world_build, fishing, game, hunting, foraging, farming, herding, processing, structures, woods, gear, exchange, knowledge]
 replaces: [livelihoods, holdings]
 order: "as listed"

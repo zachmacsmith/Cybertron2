@@ -8,7 +8,7 @@ row:
   clock:   {type: "day | year | life | use | event | capital | none", required: true, what: "kernel.rate converts by it; a rate in a content row declares its clock in the row type's column instead"}
   what:    {type: text, required: true}
 attached: []
-contributors: [access, land, goods, weather, waters, woods, farming, herding, structures, fire, game, fishing, foraging, pests, gear, processing, body, life, roads, claims, households, exchange, agreements, conflict, book, talk, memory, knowledge, senses, reactions, prompt, acts, play]
+contributors: [access, land, goods, weather, waters, woods, farming, herding, structures, fire, game, hunting, fishing, foraging, pests, gear, processing, body, life, roads, claims, households, exchange, agreements, conflict, book, talk, memory, knowledge, senses, reactions, prompt, acts, play]
 replaces: [physics, rate_clocks]
 order: "none. A world file's override of a name no loaded feature declares fails at load"
 from_physics:      # the 40 groups of data.py PHYSICS, each to its feature

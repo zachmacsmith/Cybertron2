@@ -8,12 +8,12 @@ row:
   yields:  {type: "function (work record: person, craft row, site, options, skill, tool, draw) -> typed outcome {gave, took, units, succeeded, showed}", required: true, what: "reports its own cost; replaces the work hooks lead, extra, notices"}
   dist:    {type: "function -> outcome distribution", required: false, what: "where the kind is a plain draw, its outcome as a distribution the act samples and an analysis averages"}
 attached: []
-contributors: [land, game, farming, herding, fishing, foraging, woods, structures, life]
+contributors: [land, game, hunting, farming, herding, fishing, foraging, woods, structures, life]
 replaces: [yield_kinds]
 order: "none; looked up by kind"
 expected_kinds:
   land:       ["stock (a share of a stock)", "fixed (a fixed amount)", "pool (less as it thins)", "clear and clear_built (new ground; announces cleared)"]
-  game:       ["chance (a hunt)", "the party hunt and the other hunting kinds"]
+  hunting:    ["chance (a hunt)", "the party hunt and the other hunting kinds"]
   farming:    ["sow, break, tend, manure, crop, works, select, pull, dig_strip"]
   structures: ["fence and gate (fixtures built by a craft, R4)", "mend (a worn fitting set right)"]
   herding:    ["milk, slaughter, herd"]

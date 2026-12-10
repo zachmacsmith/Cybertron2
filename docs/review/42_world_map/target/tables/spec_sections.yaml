@@ -7,6 +7,6 @@ row:
   shape:   {type: "typed", required: true, what: "checked before any state is made; an undeclared section fails"}
   cut:     {type: "by place | by person | keep | drop", required: true, what: "what world_build.cut_to_places does with it"}
 attached: []
-contributors: [world_build, kernel, play, land, weather, waters, roads, structures, herding, farming, goods, life, households, claims, agreements, book, knowledge, memory, game, fishing, pests]
+contributors: [world_build, kernel, play, land, weather, waters, roads, structures, herding, farming, goods, life, households, claims, agreements, book, knowledge, memory, game, hunting, fishing, pests]
 replaces: []
 order: "none"

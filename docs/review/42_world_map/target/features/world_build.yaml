@@ -16,7 +16,7 @@ reads: [run.loaded, run.params]
 requires:
   - {of: kernel, need: "load, make, apply, the derived order, draws", why: "seeding goes through apply (R23); the order is derived (P10)"}
   - {of: row, need: "every feature's seed steps with what they follow and the section of a world file each reads; its part of each livelihood (crafts with a band, a query for holdings, line ids)", why: "a world is its file made state, one named step a feature; a livelihood is content (R22)"}
-  - {of: knowledge, need: "a seed step that takes the founders' lore lines by id and each person's crafts by band", why: "founders' lore is seeded knowledge; world_build hands over ids, knowledge owns the registry (R22)"}
+  - {of: knowledge, need: "a seed step that takes the founders' lore lines by id and each person's crafts by band", why: "founders' lore is seeded knowledge; world_build hands over ids, knowledge owns the registry (R22); world_build calls knowledge.fit with each lore row's drop rank when it seeds a founder's lore"}
 contributes:
   verbs: []
   faces: []

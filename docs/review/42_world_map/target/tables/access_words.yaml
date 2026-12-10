@@ -7,7 +7,8 @@ row:
   feature: {type: "the feature that asks it", required: true}
   what:    {type: text, required: true}
 attached: []
-contributors: [access, acts, body, fire, herding]
+contributors: [access, acts, body, fire, herding, hunting]
 replaces: []
 order: "none"
-rows_now: {may: [enter, take, use, manage], means: ["eating (body)", "materials (acts)", "putting (acts)", "fuel (fire)"]}
+rows_now: {may: [enter, take, use, manage], means: ["eating (body)", "materials (acts)", "putting (acts)", "fuel (fire)", "carrying (hunting: what one can bring home in; default the hands and a pack in them)", "beasts (herding: the herds one works, in order; the one purpose whose answer is herds, not holders; default the herds at the person's place)"]}
+not_words: "fodder (the link fed_from, R13); work (the use is `use`); whose a thing lying by the road is (a claim on grounds left; roads reads the mark's `by`, or leaves it to society)"

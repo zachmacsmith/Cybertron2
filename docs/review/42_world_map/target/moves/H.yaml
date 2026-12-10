@@ -18,8 +18,8 @@ verbs:
   gather: {to: acts, note: "generic; done by a yield craft (tables/yield_crafts) through its yield kind"}
   work:   {to: acts, note: "generic; as gather. Its faces write, erase and rest leave it: write and erase are structures' verbs"}
   make:   {to: acts, note: "generic; done by a recipe (tables/recipes), run by the recipe's owner"}
-  set:    {to: acts, note: "generic; faces from structures (door), fishing (gap, gear in water), game (gear on land)"}
-  tend:   {to: acts, note: "generic; faces from fishing and game (set gear), fire (a smoke fire or hearth kept)"}
+  set:    {to: acts, note: "generic; faces from structures (door), fishing (gap, gear in water), hunting (gear on land)"}
+  tend:   {to: acts, note: "generic; faces from fishing and hunting (set gear), fire (a smoke fire or hearth kept)"}
   rest:   {to: acts, note: "a row with no face and no effect"}
 modules:
   cybertron2/engine/__init__.py: [{to: kernel, part: "the package line", lines: 1}]
@@ -135,7 +135,7 @@ modules:
     - {to: farming, part: "its yield kinds' adapter; whose strip; turning cleared ground into a field", lines: 60}
     - {to: herding, part: "its yield kinds, drive, guarding a herd, a pack ox on a journey", lines: 25}
     - {to: fishing, part: "set gear laid, lifted and checked; the gap", lines: 45}
-    - {to: game, part: "the hunt's chance; a watch over a place against beasts", lines: 40}
+    - {to: hunting, part: "the hunt's chance; a watch over a place against beasts", lines: 40}
     - {to: structures, part: "a door set, a fitting mended, fittings worn by work, build, write and erase", lines: 41}
     - {to: gear, part: "mending gear, a line's or rod's wear", lines: 25}
     - {to: roads, part: "travel: the way named, the load, morning or nightfall, choices for the road", lines: 60}
@@ -166,7 +166,7 @@ modules:
     - {to: farming, part: "seeding fields", lines: 12}
     - {to: book, part: "seeding the book", lines: 6}
     - {to: retire, part: "set, set_thing, set_wild; the hand-built table of primitives; renamed crafts; moving plots between holders (a strip is a parcel, R3); the header's layout of the state", lines: 124}
-  cybertron2/engine/yields.py: [{to: land, part: "the plain kinds' distributions: a share of a stock, a fixed amount, a thinning pool", lines: 28}, {to: game, part: "a hunt's chance", lines: 10}]
+  cybertron2/engine/yields.py: [{to: land, part: "the plain kinds' distributions: a share of a stock, a fixed amount, a thinning pool", lines: 28}, {to: hunting, part: "a hunt's chance", lines: 10}]
 tables:
   "cybertron2/engine/acting.py:STRUCTURE_WORDS": {to: "row:built_of", note: "words a reply may use for what a building is built of; structures' column on its own rows"}
   "cybertron2/engine/amounts.py:NUM":            {to: kernel, note: "number words, with the kernel's plain helpers"}
@@ -206,4 +206,4 @@ tables:
   "cybertron2/engine/verbs.py:VERB":             {to: ["table:verbs", "table:verb_faces"], how: split, note: "each row to its feature"}
   "cybertron2/engine/world.py:PRIMITIVES":       {to: "table:operations", note: "each registered by its feature, with a scope on every row"}
   "cybertron2/engine/world.py:SEED_STEPS":       {to: "table:seed_steps", note: "each registered by its feature with `after`"}
-  "cybertron2/engine/yields.py:KINDS":           {to: "table:yield_kinds", note: "stock, fixed and pool are land's; chance is game's"}
+  "cybertron2/engine/yields.py:KINDS":           {to: "table:yield_kinds", note: "stock, fixed and pool are land's; chance is hunting's"}

@@ -11,13 +11,13 @@ row:
   act:       {type: "as a verb row's: one resolution, a ready act or a refusal", required: true}
   shown:     {type: "as a verb row's", required: true}
 attached: []
-contributors: [structures, fishing, game, processing, fire, goods, life, exchange, conflict, herding, pests, households, knowledge]
+contributors: [structures, fishing, game, hunting, processing, fire, goods, life, exchange, conflict, herding, pests, households, knowledge]
 replaces: [verbs, act_shapes, wild_gear_words]
 order: "under its verb, by the feature's declared place"
 expected_faces:
-  set:   ["a door (structures)", "a weir's or a mill's gap (fishing; structures for the mill)", "gear laid in water (fishing)", "gear laid on land (game)"]
-  tend:  ["set gear in water: lift, check, empty, bring home (fishing)", "snares and traps on land (game)", "a smoke fire or a hearth kept for the night (fire)"]
-  take:  ["from a store, a heap or a cache (goods)", "from remains (life)", "a done lot down from racks (processing)", "the catch of set gear (fishing, game)"]
+  set:   ["a door (structures)", "a weir's or a mill's gap (fishing; structures for the mill)", "gear laid in water (fishing)", "gear laid on land (hunting)"]
+  tend:  ["set gear in water: lift, check, empty, bring home (fishing)", "snares and traps on land (hunting)", "a smoke fire or a hearth kept for the night (fire)"]
+  take:  ["from a store, a heap or a cache (goods)", "from remains (life)", "a done lot down from racks (processing)", "the catch of set gear (fishing, hunting)"]
   give:  ["into a person's hands or to a household (exchange)", "into a building's store, at its door, or put down, hidden or buried at a spot (goods)"]
-  guard: ["a building by night (conflict)", "a herd by night or day (herding)", "a field or a place against beasts (pests, game)"]
+  guard: ["a building by night (conflict)", "a herd by night or day (herding)", "a field or a place against beasts (pests, hunting)"]
   name:  ["a thing by its tag (knowledge: a name is what those who heard it know)", "an heir or a head (households)"]

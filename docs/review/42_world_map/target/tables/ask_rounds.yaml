@@ -1,0 +1,15 @@
+table: ask_rounds
+owner: play
+what: "an occasion on which people are asked: registered by the feature whose occasion it is; play makes the calls (P14)"
+row:
+  name:    {type: text, required: true}
+  feature: {type: "a feature", required: true}
+  step:    {type: "the step of play that runs it (ask_morning, ask_woken, ask_meeting, ask_evening, ask_night, ask_memory, ask_lighten)", required: true}
+  who:     {type: "function -> the people asked, in groups, and how many waves", required: true}
+  allows:  {type: "which reply fields and which verbs", required: true}
+  message: {type: "the prompt section rows it is assembled from", required: true}
+attached: []
+contributors: [play, talk, reactions, memory, roads]
+replaces: []
+order: "by play's steps"
+expected: ["the morning (play)", "those a message woke, the morning meeting, the hearth in the evening (talk)", "a night happening (reactions)", "the end of a stretch (memory)", "what to leave before a journey (roads)"]

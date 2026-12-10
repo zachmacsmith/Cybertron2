@@ -20,7 +20,8 @@ row:
   tags:     {type: "list of word", required: true}
 attached:
   - {record: learning, by: knowledge, what: "band, whether basic, how it is learnt, and its level words (knowledge's columns on every craft row)"}
+  - {record: presence, by: senses, what: "what doing it shows of the doer to others and of the place to the doer"}
   - {record: livelihood_part, by: world_build, what: "which livelihoods name it and in which band"}
-contributors: [land, woods, farming, herding, game, fishing, foraging, structures, life, processing, gear, roads]
+contributors: [land, woods, farming, herding, game, hunting, fishing, foraging, structures, life, processing, gear, roads]
 replaces: [crafts, wild_crafts, clearing]
 order: "by feature in load order, then as the feature lists them; prompts list crafts in this order"

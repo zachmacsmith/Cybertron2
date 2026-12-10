@@ -11,6 +11,6 @@ row:
   line:     {type: text, required: true}
 attached:
   - {record: learning, by: knowledge, what: "whether it must be known or can be tried untaught, and how it is practised"}
-contributors: [farming, goods, life, roads, game, fishing, structures]
+contributors: [farming, goods, life, roads, game, hunting, fishing, structures]
 replaces: [crafts, wild_methods]
 order: "under what it is on"

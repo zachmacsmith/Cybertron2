@@ -36,10 +36,10 @@ steps:
     - {step: play.ask_woken,   after: [talk.deliver],     why: "one wave of answers from those a message woke"}
     - {step: talk.meeting,     after: [play.ask_woken],   why: "the morning meeting; a plan may still change (the map's rule: only before the day's acts)"}
   work:
-    - {step: game.form_parties,   before: [acts.work],   why: "hunting parties are read from the plans"}
+    - {step: hunting.form_parties,   before: [acts.work],   why: "hunting parties are read from the plans"}
     - {step: acts.work,           after: [],             why: "the acts, one each in turn, in an order drawn for the day; fillers (book, households, bots) are asked inside it; a morning departure must be a person's first act (roads' travel verb checks it)"}
     - {step: play.ask_lighten,    after: [acts.work],    why: "those too heavy to set off are asked what to leave"}
-    - {step: game.settle_parties, after: [acts.work],    why: "each party's hunt once"}
+    - {step: hunting.settle_parties, after: [acts.work],    why: "each party's hunt once"}
     - {step: knowledge.lessons,   after: [acts.work],    why: "the map's rule: lessons matched after the acts and before the evening"}
     - {step: roads.walk_morning,  after: [acts.work, play.ask_lighten], why: "those who set off this morning walk"}
     - {step: land.routes,         after: [roads.walk_morning], why: "each person's day as a chain of parcels, from the day's `acted` events"}

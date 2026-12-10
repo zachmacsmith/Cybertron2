@@ -10,6 +10,6 @@ row:
   announces: {type: "list of event", required: false}
   seed:      {type: bool, required: false, what: "may be applied under the cause `seed`"}
 attached: []
-contributors: [kernel, access, land, goods, marks, weather, waters, woods, farming, herding, structures, fire, game, fishing, foraging, pests, gear, processing, body, life, roads, claims, households, exchange, agreements, conflict, book, talk, memory, knowledge, acts, play]
+contributors: [kernel, access, land, goods, marks, weather, waters, woods, farming, herding, structures, fire, game, hunting, fishing, foraging, pests, gear, processing, body, life, roads, claims, households, exchange, agreements, conflict, book, talk, memory, knowledge, acts, play]
 replaces: [primitives]
 order: "none; looked up by name"

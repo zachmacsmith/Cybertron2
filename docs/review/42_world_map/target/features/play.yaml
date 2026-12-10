@@ -16,7 +16,7 @@ operations:
   resume:     {"on": run, changes: [], what: "go on from the journal: answered requests reused, the first uncommitted phase run live; or from the last finished day"}
   replay:     {"on": run, changes: [], what: "play a run again from its record alone, checking each committed phase's state against its checkpoint"}
   run_loop:   {"on": run, changes: [], what: "for each day, day.run_phase for each phase in order, a checkpoint after each phase that has one; the week's usage stop before dawn, the day's line and 'no one is left alive' after the last"}
-  recast:     {"on": run, changes: [run.cast], what: "change who answers for a person or an institution (a model, a bot script, a human); the only writer of the cast. Asked for at the start, by a fork's settings, and by a listener when a person is born or dies"}
+  recast:     {"on": run, changes: [run.cast], what: "change who answers for a person or an institution (a model, a bot script, a human); the only writer of the cast; announces `seated`. Asked for at the start, by a fork's settings, and by a listener when a person is born or dies"}
   ask:        {"on": run, changes: [conversation.turns, conversation.spend, play.scratch_day.asked], what: "put one request to whoever the cast names: the system text and message prompt assembled, the reply checked against the reply's shape, both written to the journal by key; many at once; announces `replied`"}
   answer:     {"on": run, changes: [conversation.turns], what: "a human's reply stored as the answer to a waiting request, after the same check"}
   run_script: {"on": run, changes: [], what: "apply what the world file or a fork scripts for this day and phase: named operations through kernel.apply (a herd strays, someone dies, a fire catches), an event announced, an act put first in someone's plan. One mechanism for a file's incidents and a fork's interventions"}
@@ -33,16 +33,21 @@ requires:
   - {of: kernel, need: "the journal (start, open a phase, commit, resume, pause), checkpoint and restore", why: "play is the journal's writer; a restored state needs no repair, so play names no feature"}
   - {of: prompt, need: "the system text and the message for a person in a phase, and the reply's shape", why: "every ask is assembled by prompt"}
   - {of: reactions, need: "the night's questions and whom each is put to", why: "play makes the calls; reactions owns what is asked (R19)"}
+  - {of: row, need: "rounds of asking (tables/ask_rounds.yaml) registered by the features that own an occasion: who is asked, in which groups, which reply fields and verbs are allowed", why: "P14: play makes every model call and knows no occasion by name"}
   - {of: row, need: "bot scripts registered by features and by livelihood (the river household's script among them)", why: "a bot is a harness script that returns acts for a person; it reads the world through the same queries the prompt does"}
 announces:
+  - {event: seated, on: person, carries: "who answers for them now and who did before"}
   - {event: replied, on: person, carries: "the phase, and the reply's typed fields: acts, speech, notes, pins and forgets, rules, memory"}
 reacts_to:
   - {event: made, of: kernel, does: "a person born is given an answerer by the cast's rule (the mother's, or the file's default)"}
   - {event: changed_kind, of: kernel, does: "a person who died is taken out of the cast"}
+  - {event: head_changed, of: households, does: "recast by the cast's rule for a household's members"}
+  - {event: founded, of: households, does: "recast for the new household"}
+  - {event: came_of_age, of: life, does: "recast: one who now acts is given an answerer"}
 contributes:
   verbs: []
   faces: []
-  rows: {bot_scripts: 2, params: 3, events: 1}
+  rows: {bot_scripts: 2, ask_rounds: 4, params: 3, events: 2}
   steps:
     - {when: dawn, name: script_incidents, what: "the script's operations for this dawn", after: [day.dawn]}
     - {when: dawn, name: script_signs, what: "the script's announced events for this day", after: [roads.arrive_dawn]}

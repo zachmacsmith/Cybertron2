@@ -11,6 +11,7 @@ row:
   line:      {type: text, required: true, what: "the manual line"}
   shown:     {type: "everyone | by craft | a condition the owner answers (there are roads, herds, children)", required: true}
   act:       {type: "function (scope, person, typed arguments) -> a ready act {units, do} or a refusal with a registered reason", required: true, what: "one resolution gives both the cost and the doing, so they cannot disagree; `do` returns a typed outcome that acts puts on the event `acted`. Empty for a generic verb"}
+  attends:   {type: bool, required: false, what: "doing it is also looking closely: acts calls senses.attend"}
   cost_words: {type: text, required: false, what: "how the cost is said when it is not a fixed number"}
 attached: []
 contributors: [acts, goods, exchange, agreements, claims, households, herding, body, roads, knowledge, conflict, structures, fire, book, life, talk]

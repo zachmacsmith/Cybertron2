@@ -9,8 +9,9 @@ operations:
   end:          {"on": run, changes: [], what: "end a thing: it leaves the state, its links are dropped, what was in it or at it is handed to the place it was at; announces `ended`"}
   move:         {"on": run, changes: [], what: "change where a thing is (its at or in link); announces `moved` with from and to"}
   change_kind:  {"on": run, changes: [], what: "a thing becomes another kind, or another type of the same family set, keeping its id (a body becomes remains, scrub becomes a field, a camp becomes a ruin); the records its old kind's features attached are dropped or handed over as their owners declared; announces `changed_kind`"}
-  split:        {"on": run, changes: [run.next_id], what: "one thing becomes several of the same type; each field of the type says how it divides (a size is shared out, a fact is carried by share, a link is copied); announces `made` for the new ones with what they came from"}
-  join:         {"on": run, changes: [], what: "several things of one type and place become one; each field says how it joins (sizes add, facts are averaged by size); announces `ended` for those absorbed"}
+  split:        {"on": run, changes: [run.next_id], what: "one thing becomes several of the same type; each field of the type says how it divides (a size is shared out, an amount conserved, a fact is carried by share, a link is copied), so an amount can be split off a stock or heads off a herd; announces `split` with the thing, its parts and the shares, after `made` for each new one"}
+  join:         {"on": run, changes: [], what: "several things of one type and place become one; each field says how it joins (sizes and amounts add, facts are averaged by size); announces `joined` with the thing kept and those absorbed, after `ended` for each absorbed"}
+  name:         {"on": run, changes: [], what: "give a thing a name or change it (a child at birth, a household, a herd, a thing named by its tag); the name is structure, so only the kernel writes it, asked by the feature whose verb or rule named it; announces `named`"}
   link:         {"on": run, changes: [], what: "set or clear a declared link from one thing to another (next_to, in, fed_from, housed_at); refused if the type does not declare the link. A feature's own operation asks for it; society sets a standing arrangement this way (R13)"}
   announce:     {"on": run, changes: [run.events, run.next_id], what: "record a typed event (a row of tables/events.yaml) at a place, check its payload against the row, keep it for the day, write it to the journal, and run its listeners in their declared order"}
   form:         {"on": run, changes: [], what: "carry an effect to a thing the caller does not own: find the answerer registered for this form and the target's type and kind, run it as that owner's operation, and hand back what was actually done (how much was taken, whether it broke). The caller passes the target, the amount, a registered cause and, if there is one, who did it; it never learns who the owner is"}
@@ -46,11 +47,14 @@ announces:
   - {event: made, on: any, carries: "type, kind, where, what it came from (a split, a birth), the cause"}
   - {event: ended, on: any, carries: "type, kind, where it was, what it went into (a join), the cause"}
   - {event: moved, on: any, carries: "from, to, the cause"}
-  - {event: changed_kind, on: any, carries: "the old and new kind and type, the cause"}
+  - {event: changed_kind, on: any, carries: "the old and new kind and type, the cause (a parcel's cover changing is this event; there is no separate cover_changed)"}
+  - {event: split, on: any, carries: "the thing split, the new things, the share each took, the cause"}
+  - {event: joined, on: any, carries: "the thing kept, the things absorbed, the cause"}
+  - {event: named, on: any, carries: "the thing, its old and new name, who named it"}
 contributes:
   verbs: []
   faces: []
-  rows: {operations: 8, events: 4, forms: 0, params: 0}
+  rows: {operations: 9, events: 7, forms: 0, params: 0}
   steps: []
   seed: []
 gaps:

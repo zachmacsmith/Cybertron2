@@ -1,0 +1,13 @@
+table: reply_fields
+owner: acts
+what: "the fields of a reply: `actions` is acts' own; every other field (say, tell, notes, pins and forgets, rules, fallback, offers, memory) is registered by the feature that reads it"
+row:
+  field:   {type: text, required: true}
+  feature: {type: "a feature", required: true}
+  shape:   {type: typed, required: true, what: "checked when the reply comes in; prompt writes the reply's format from these rows"}
+  when:    {type: "which rounds of asking allow it (tables/ask_rounds)", required: true}
+  read_by: {type: "a listener to `replied`", required: true, what: "acts.read_reply reads only `actions`"}
+attached: []
+contributors: [acts, talk, memory, book, exchange]
+replaces: []
+order: "as the prompt lists them: by feature layer, then name"

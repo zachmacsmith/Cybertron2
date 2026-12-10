@@ -8,11 +8,11 @@ scratch_day:
   refused:  {what: "acts each person was refused today, so a filler does not try the same act twice"}
   turn:     {what: "the shuffled order drawn for today and whose turn is next, so a resumed work phase goes on where it stopped"}
 operations:
-  read_reply:   {"on": run, changes: [], what: "a reply's acts read into verb rows with typed arguments: a craft name, a shape word or a face word becomes its verb; a reply field written among the acts is moved back. One reply format and one set of words (R20, R24)"}
+  read_reply:   {"on": run, changes: [], what: "a reply's acts read into verb rows with typed arguments: a craft name, a shape word or a face word becomes its verb; a reply field written among the acts is moved back; the reply's other fields are features' (tables/reply_fields.yaml) and reach them by the event `replied`. One reply format and one set of words (R20, R24)"}
   run_plans:    {"on": run, changes: [acts.scratch_day.turn], what: "the work phase's step: draw the day's order, ask body.units for each person's units, then one act each in turn until plans and units are spent; when a person's own plan is done and units are left, ask the registered fillers in order (tables/act_fillers.yaml) for more"}
   run_evening:  {"on": run, changes: [], what: "the evening's acts and answers (accepting, giving, releasing), which cost nothing, done in the evening phase"}
-  do:           {"on": run, changes: [acts.scratch_day.sites, acts.scratch_day.refused], what: "one act: find its verb row, or for a generic verb the face registered for the target's type and kind; resolve it once into a ready act (its cost in units and what it will do) or a refusal; if the units are there, do it, tell body what it cost (body.exert), and announce `acted` with the typed outcome. A refusal costs nothing and says why"}
-  work_craft:   {"on": run, changes: [], what: "gather and work: find the yield craft and its act options, find a site at the person's place that its row allows, ask whether it can be done there now, hand a work record to the craft's registered yield kind, then close the act: goods made through goods, tool wear through gear, the outcome on `acted`"}
+  do:           {"on": run, changes: [acts.scratch_day.sites, acts.scratch_day.refused], what: "one act: find its verb row, or for a generic verb the face registered for the target's type and kind; resolve it once into a ready act (its cost in units and what it will do) or a refusal; if the units are there, do it, tell body what it cost (body.exert), and announce `acted` with the typed outcome; for a verb or craft whose row attends, call senses.attend. A refusal costs nothing and says why. Other callers may ask for one act outside the day's plan (reactions, for an answer in the night)"}
+  work_craft:   {"on": run, changes: [], what: "gather and work: find the yield craft and its act options, find a site at the person's place that its row allows, ask whether it can be done there now, hand a work record (with the units of work already scaled by the person's skill, read from knowledge, so no owner asks knowledge) to the craft's registered yield kind, then close the act: goods made through goods, tool wear through gear, the outcome on `acted`"}
   make_recipe:  {"on": run, changes: [], what: "make: find the recipe, take its inputs all or nothing from access.means(person, materials), ask the recipe's owner to run it (a try that may fail, pieces and batches, a lot laid), put what it gives where access.means(person, putting) says"}
   use_inputs:   {"on": run, changes: [], what: "take an act's inputs all or nothing from the holders access.means names, in order, through goods.move; who drew what from where is goods' to note"}
 queries:
@@ -32,15 +32,15 @@ requires:
   - {of: knowledge, need: "a person's level in a craft or an act option; whether an untaught try is allowed", why: "read when resolving; knowledge practises by listening to `acted`, acts does not call it"}
   - {of: row, need: "verb rows, faces, yield crafts, recipes, act options, taking methods and yield kinds from every feature that has them, each with its one function that resolves to a cost and a doing", why: "dispatch is the registry; acts names no feature"}
 announces:
-  - {event: acted, on: person, carries: "verb, face or craft, options, site, for whom, units spent, what it gave and took (items and amounts), whether it succeeded, what the site showed (thin, good, bare)"}
+  - {event: acted, on: person, carries: "verb, face or craft, options, site, the parcels crossed to reach it, what the work draws on (a stock kind, a herd, plain work), for whom, units spent, what it gave and took (items and amounts), whether it succeeded, what the site showed (thin, good, bare), which filler it came from if any"}
   - {event: act_refused, on: person, carries: "verb, craft, site if one was reached, the registered reason"}
 contributes:
   verbs: [gather, work, make, set, tend, take, give, guard, name, rest]
   faces: []
-  rows: {verbs: 10, shapes: 11, act_fillers: 0, params: 2}
+  rows: {verbs: 10, shapes: 11, act_fillers: 0, reply_fields: 1, access_words: 2, params: 2}
   steps:
     - {when: decide, name: read_replies, what: "the morning's replies read into acts", after: [play.ask_morning]}
-    - {when: work, name: work, what: "the day's acts, one each in turn (the operation run_plans); the step other features place themselves before or after", after: []}
+    - {when: work, name: work, what: "the day's acts, one each in turn (the operation run_plans). A feature's step may not name a caller's step, so acts places itself: after the steps that read the plans, before those that read the acts", after: [hunting.form_parties], before: [hunting.settle_parties, knowledge.lessons, roads.walk_morning]}
     - {when: evening, name: evening_acts, what: "the evening's free acts (the operation run_evening)", after: [play.ask_evening]}
   seed: []
 gaps:
