@@ -286,3 +286,56 @@ a building's keeper, agreement witnesses, a claim's since, the day record's hear
   spreading, water carried downstream, wind direction, senses between places.
 - Goods with identity (paused, DA-21): processing's stage items and the two wear models are noted, and R24 picks the newer
   wear model only because both are already built.
+
+## 7. Revisions after round one
+
+The eight area designs tested the spine. These changes follow from what they found; each replaces the wording above where
+they differ.
+
+**P14 (new). A lower layer declares a slot; a higher layer fills it.** Wherever a lower layer needs something only a higher
+one knows, the lower one owns a registry and asks it, and never names who answers. Round one needed this seven times, so it
+is a principle and not a special case: access answerers (society fills the floor's questions); form answerers, by the kind
+of the target (so set gear and a fence answer damage differently); goods' placers (structures and processing say which
+portion of a holder lies under which keeping conditions); senses' scopes and receivers (memory and knowledge say what a
+person knows and take what senses delivers); acts' fillers (book and households supply acts for spare time and children);
+rounds of asking (talk registers the evening and the meeting with the caller that makes model calls); reaction choices (one
+feature adds a choice to another's kind).
+
+**P10, extended: `before`.** A step says what it follows. A step of a later layer may also say `before` a step of an earlier
+layer (households.meal before body.settle_night), because the earlier layer may not name it. `after` never points at a
+later layer; the checker makes that an error. A step's name in its feature's file and in `day.yaml` must be the same.
+
+**P8, corrected.** Day scratch is blanked at dawn; night scratch at nightfall, because the morning reads last night's.
+
+**R1.** `shelter` also takes where the person wished to sleep and the bed share they take. Fodder is not a purpose of
+`means`: it is the link fed_from (R13). The world asks `may` in four words (enter, take, use, manage); claims maps them to
+rights. Each question folds: it starts from the default and each registered answerer narrows it, in declared order.
+
+**R2.** A stock's capacity is a fact, not the owner's state: the floor needs fullness. The land's own regrowth rule is the
+logistic one only; any other way of growing is its owner's step.
+
+**R3, R6.** Snow lying and frozen ground are facts of the place only. The parcel keeps soil wetness.
+
+**R5.** A building with smoke racks has two fires (hearth and smoke), one record type and one fuel rule.
+
+**R10, R4.** The dead keep no grave fields: a grave and a cairn are fixtures. A landmark that nobody built (a pass, a spring)
+is still a fixture, with no cost and no wear; "fixture" means a fixed thing at a spot, made or not.
+
+**R14.** Five features, not four: `hunting` is split from `game` (the animals' own life, about 2,500 lines, against people
+hunting and trapping them, about 1,200). Game is the one author of every wild animal stock and runs the one food web; the
+flock's raid on crops is game's; willow is woods'; colonies are game's.
+
+**R15.** Overflow: households sets the link overflows_to; structures spills along it when goods arrive. The book's keep rules
+act on arrival by reacting to goods moved. Spare time and children's work are acts' fillers, not society calling acts.
+
+**R17.** `webs` has no step of its own. It answers the senses as queries and offers the walk along links; the owner of each
+move or spread web runs its own step.
+
+**R18.** A theft, a fight or a raid is noticed when it happens, through marks and sign rows, not rolled for at night.
+
+**R21, R23.** The scheduler and its minutes go: the day is phases and derived steps. The action record goes: an act is the
+typed event `acted`, and features that need a tally listen. Number words and the two faults stay in the kernel.
+
+**Left open by round one, for Zach.** Whether a stretch should be a place of kind stretch with one coarse parcel, as R7 does
+for tracts (area A recommends it; it removes a "parcel or stretch" case from every reader). Whether a fitting is a thing.
+Whether hens are goods or a herd.

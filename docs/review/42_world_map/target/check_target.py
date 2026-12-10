@@ -20,7 +20,7 @@ TYPE_LAYER = {"world": 1, "society": 3, "mind": 4, "run": 0}
 EXPECT = {"kernel": "kernel", "land": "floor", "goods": "floor", "access": "floor", "webs": "floor", "marks": "floor",
           "day": "caller", "acts": "caller", "senses": "caller", "reactions": "caller", "prompt": "caller",
           "world_build": "harness", "play": "harness", "record": "harness",
-          **{n: "feature" for n in ("weather waters woods farming herding structures fire game fishing foraging pests gear "
+          **{n: "feature" for n in ("weather waters woods farming herding structures fire game hunting fishing foraging pests gear "
                                     "processing body life roads claims households exchange agreements conflict book talk "
                                     "memory knowledge").split()}}
 MOVE_WORDS = ("retire", "derived", "link:", "mark:", "claim:", "scratch:", "event:", "cast", "stock:", "param:", "row:", "gap")
@@ -175,6 +175,53 @@ def main():
                 warn(where, f"contributor {c!r} is not a target feature")
         if t.get("owner") and t["owner"] not in fl:
             warn(where, f"owner {t['owner']!r} is not a target feature")
+
+    # agreement between areas: events, steps and forms are named the same on both sides
+    ev = (tables.get("tables/events.yaml") or {}).get("own_rows") or {}
+    announced = collections.defaultdict(set)
+    for owner, names in ev.items():
+        for e in L(names):
+            announced[e].add(owner)
+    step_names, seed_names, answered_forms = set(), set(), collections.defaultdict(set)
+    for where, f in feats.items():
+        n = f.get("feature")
+        for a_ in f.get("announces") or []:
+            announced[a_.get("event") if isinstance(a_, dict) else a_].add(n)
+        c = f.get("contributes") or {}
+        step_names |= {f"{n}.{x.get('name')}" for x in c.get("steps") or [] if isinstance(x, dict)}
+        seed_names |= {f"{n}.{x.get('name')}" for x in c.get("seed") or [] if isinstance(x, dict)}
+        for a_ in f.get("answers_forms") or []:
+            answered_forms[a_.get("form")].add(n)
+    forms_tbl = (tables.get("tables/forms.yaml") or {})
+    floor_forms = set(L(forms_tbl.get("floor_defaults")))
+    for where, f in feats.items():
+        n = f.get("feature")
+        for r in f.get("reacts_to") or []:
+            for e in re.split(r",\s*", str(r.get("event"))):
+                if e not in announced:
+                    warn(where, f"reacts to event {e!r}: nobody announces it")
+                elif r.get("of") and r["of"] not in announced[e]:
+                    warn(where, f"reacts to event {e!r} of {r['of']}, but it is announced by {sorted(announced[e])}")
+        c = f.get("contributes") or {}
+        for kind, pool in (("steps", step_names), ("seed", seed_names)):
+            for x in c.get(kind) or []:
+                if not isinstance(x, dict):
+                    warn(where, f"{kind}: each is a mapping with name, what, after"); continue
+                for k in ("after", "before"):
+                    for a_ in L(x.get(k)):
+                        if a_ not in pool:
+                            warn(where, f"{kind} {x.get('name')} {k} {a_!r}: no such {kind[:-1] if kind == 'steps' else 'seed step'}")
+                        elif a_.split(".")[0] in fl and n in fl and k == "after" and fl[n] < 9 and fl[a_.split(".")[0]] > fl[n]:
+                            err(where, f"step {x.get('name')} is `after` {a_}, a later layer's step: the later layer says `before`  [P1]")
+        for u in f.get("uses_forms") or []:
+            if u.get("form") not in answered_forms and u.get("form") not in floor_forms:
+                warn(where, f"uses form {u.get('form')!r}: nobody answers it")
+    dayf = yaml.safe_load(open(os.path.join(HERE, "day.yaml"))) if os.path.exists(os.path.join(HERE, "day.yaml")) else {}
+    in_day = {str(x.get("step")) for ph in (dayf.get("steps") or {}).values() for x in ph or [] if isinstance(x, dict) and x.get("step")}
+    for x in sorted(in_day - step_names):
+        warn("day.yaml", f"step {x} is in the day's order but its feature does not declare it")
+    for x in sorted(step_names - in_day):
+        warn("day.yaml", f"step {x} is declared by its feature but is not in the day's order")
 
     # moves: everything in the engine goes somewhere, once
     got = {k: collections.defaultdict(list) for k in ("fields", "day_keys", "top_level", "modules", "tables", "verbs")}
