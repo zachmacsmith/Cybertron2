@@ -178,14 +178,14 @@ def book_keeps(w, bid) -> list:
 
 def rates(w, bid) -> dict:
     """A store's goods tonight, spoiled by portion (u5 §3): {item: the share lost over all of it}."""
-    from cybertron2.engine import night as N
+    from cybertron2.engine.owners import goods as GO
     b = w.s["buildings"][bid]
     goods = w.goods(b["stock"])
     season, cold = w.calendar()["season"], EV.cold(w, b["node"])
     lv = b.get("level")
     if lv is not None and int(lv) <= 1:                                       # a failing store is the open (brief 4 §3)
         where = "open_wet" if EV.wet(w, b["node"]) else "open_dry"
-        return {i: N.spoil_rate(w.p, i, where, season, cold) for i in goods}
+        return {i: GO.spoil_rate(w.p, i, where, season, cold) for i in goods}
     damp = float(w.p["wear"]["damp"].get(str(int(lv)), 1.0)) if lv is not None else 1.0
     pt = portions(b, goods, book_keeps(w, bid), season, cold)
     lost, have = {}, {}
@@ -202,10 +202,10 @@ def rates(w, bid) -> dict:
 
 def in_hand_rate(w, name, item, season, cold) -> float:
     """In hand (u5 §3): fresh foods x1.5, unless carried in a creel or basket."""
-    from cybertron2.engine import night as N
+    from cybertron2.engine.owners import goods as GO
     from cybertron2.engine.data import ITEMS as I
     from cybertron2.engine.data import KEEP_DAYS
-    r = N.spoil_rate(w.p, item, "hand", season, cold)
+    r = GO.spoil_rate(w.p, item, "hand", season, cold)
     fresh = float(KEEP_DAYS.get(item, 99)) <= 4 and float(I.get(item, {}).get("food", 0.0)) > 0
     if fresh and not any(float(w.goods(w.hands(name)).get(x, 0.0)) >= 1 for x in ("creel", "basket")):
         return _hazard(r, PENALTY["in hand"])

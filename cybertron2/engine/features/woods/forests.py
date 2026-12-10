@@ -120,8 +120,8 @@ def night(w) -> list:
     """Each night: trees grow, young growth regrows where no beasts are, trees shed dead wood and it rots, a gale throws trees; a
     forest thinned under 40% of its trees turns to scrub (and back above it). Returns the parcels whose cover changed."""
     year = float(w.year_days())
-    from cybertron2.engine import night as NI
-    pace = float(w.p["regrow_winter"]) if NI.slow_season(w.calendar()["season"]) else 1.0
+    from cybertron2.engine import renewal as RN
+    pace = float(w.p["regrow_winter"]) if RN.slow_season(w.calendar()["season"]) else 1.0
     gale_at = {}                                                                # the gale where each wood stands (D4-109)
     grazed = {pid for _, _, pid in HG.grazing_at(w)}                           # parcels with beasts on them (herding's query)
     changed = []

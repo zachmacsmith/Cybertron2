@@ -426,7 +426,7 @@ def decay(w, c, item, cond, season, cold) -> tuple | None:
     """A lot's goods tonight (u4 §5 step 4): waiting and its night met, the row's in-process base (0.03; a salted lot its own base);
     a night failed, its input good's base, in the open's penalties outside; done, its output hung (U5: the racks keep off the flies
     and the floor's damp: the good's base and the season), or in the open's outside. None: not a lot's good."""
-    from cybertron2.engine import night as N
+    from cybertron2.engine.owners import goods as GO
     lt = c.get("lot")
     if not lt:
         return None
@@ -434,15 +434,15 @@ def decay(w, c, item, cond, season, cold) -> tuple | None:
     outside = not c.get("in")
     if lt.get("done") is None and item == lt["wait"]:
         if lt.get("out") == w.d:                                              # its fire died, or the hearth was cold
-            return (N.spoil_rate(w.p, lt["item"], cond, season, cold) if outside else N.spoil_rate(w.p, lt["item"], "hand", season, cold)), None
+            return (GO.spoil_rate(w.p, lt["item"], cond, season, cold) if outside else GO.spoil_rate(w.p, lt["item"], "hand", season, cold)), None
         if r.get("in_rate") is None:
-            return N.spoil_rate(w.p, item, "hand", season, cold), None
+            return GO.spoil_rate(w.p, item, "hand", season, cold), None
         return float(r["in_rate"]), None
     if outside and not c.get("door"):                                         # retted flax on the ground: no loss
         return 0.0, None
     if outside:
-        return N.spoil_rate(w.p, item, cond, season, cold), None
-    return N.spoil_rate(w.p, item, "hand", season, cold), None               # hung inside: base and the season
+        return GO.spoil_rate(w.p, item, cond, season, cold), None
+    return GO.spoil_rate(w.p, item, "hand", season, cold), None               # hung inside: base and the season
 
 
 # ---------------------------------------------------------------------------------------------------------------------- fire

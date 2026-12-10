@@ -16,7 +16,6 @@ from cybertron2.engine.data import PHYSICS, TECHNIQUES
 from cybertron2.capacity import rotation as RO
 from cybertron2.capacity import cal as CAL
 from cybertron2.capacity.food import EDIBLE
-from cybertron2.engine import night as NI
 from cybertron2.engine import outcomes as OC
 from cybertron2.engine import renewal as RN
 from cybertron2.engine.features.waters import api as WA
@@ -130,7 +129,7 @@ def _steady(ctx, key, res):
     out, memo = [], {}
     for season in CAL.seasons(ctx.w):                                           # renewal reads the season (its ctx), not the frost
         if season not in memo:
-            c = {"winter": NI.slow_season(season), "season": season}
+            c = {"winter": RN.slow_season(season), "season": season}
             memo[season] = msy(lambda S: RN.step(ctx.w.p, key, {**res, "S": S}, c), top)
         out.append(memo[season])
     return out
