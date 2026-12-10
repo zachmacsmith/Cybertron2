@@ -15,7 +15,7 @@ from cybertron2.engine.owners import sets as SE
 
 import math
 from cybertron2.engine import renewal as RN, yields as YD
-from cybertron2.engine import knowledge as KN, modifiers as MOD, perceive as PC, things as TH
+from cybertron2.engine import knowledge as KN, minds as MD, modifiers as MOD, perceive as PC, things as TH
 from cybertron2.engine.features.farming import api as FM
 from cybertron2.engine.data import FITTINGS, ITEMS, TECHNIQUES, THINGS
 from cybertron2.engine.here import Refused, show
@@ -654,7 +654,7 @@ def _site(here, mind, tech, at, a=None):
         why = KN.ready(here, tech, sites[0][0], sites[0][1], a) if sites else f"there is nowhere here for {KN.label(tech)}"
         what = PC.land_word(TECHNIQUES[tech].get("draws"))
         if sites and what and sites[0][0] == "parcel" and ("picked bare" in why or "no standing timber" in why):
-            PC.remember_land(mind, here.day, sites[0][1], what, "bare", "found")         # found out by trying (D4-50)
+            MD.remember_land(mind, here.day, sites[0][1], what, "bare", "found")         # found out by trying (D4-50)
         if at and sites and sites[0][0] == "parcel":                           # one went and tried: one sees the place (D4-95)
             try:
                 w_ = here.today()["worked"].setdefault(here.name, [])
@@ -867,9 +867,9 @@ def _technique(here, mind, a, party, verb):
     what = PC.land_word(t.get("draws")) if kind == "parcel" and y["kind"] in ("stock", "chance") else None
     if what:                                                                    # what working it showed of the place (D4-50)
         if y["kind"] == "chance":
-            PC.remember_land(mind, here.day, key, what, "good" if got > 0 else "nothing caught", "found")
+            MD.remember_land(mind, here.day, key, what, "good" if got > 0 else "nothing caught", "found")
         else:
-            PC.remember_land(mind, here.day, key, what, "thin" if got < 0.5 * y["base"] else "good", "found")
+            MD.remember_land(mind, here.day, key, what, "thin" if got < 0.5 * y["base"] else "good", "found")
     if got > 0 and gives:
         suffix = _full_note(here, out, gives, got) + suffix
         here.apply("create", dst=out, item=gives, qty=got, why=tech)

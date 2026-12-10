@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import math
 
-from cybertron2.engine.data import RESOURCES, FITTINGS, LEVELS, SKILL, SKILL_WORDS, TECHNIQUES, TRY
+from cybertron2.engine.data import NOTICING, RESOURCES, FITTINGS, LEVELS, SKILL, SKILL_WORDS, TECHNIQUES, TRY
 from cybertron2.engine.features.farming import api as FM
 from cybertron2.engine import clocks as CK
 from cybertron2.engine.features.gear import api as GE
@@ -575,3 +575,23 @@ def saw(here, mind, tech, actor, k=1) -> bool:
     if r["level"] == "aware" and r["seen"] >= 3:
         return bool(here.apply("learn", person=mind.name, tech=tech, level="rough", source=f"from watching {actor}"))
     return False
+
+
+# ---------------------------------------------------------------------- the techniques one reads signs by (senses guide)
+def practised(mind) -> set:
+    """The techniques one reads signs by (a row's `knows`): trades one knows, and basic work long practised, with the work a
+    technique `reads_as` (one who stalks deer reads a hunter's signs)."""
+    out = {"elder"} if (getattr(mind, "person", None) or {}).get("stage") == "elder" else set()   # the old remember (L4)
+    for f in PKG.hook("signs.practised"):                                           # a package's readings (`signs.practised`): one who fishes,
+        out |= f(mind)                                                         # a kind one knows well
+    for t, r in mind.know.items():
+        if t not in TECHNIQUES or not isinstance(r, dict) or r.get("level") != "known":
+            continue
+        if not basic(t, mind.packs) or float(r.get("skill", curve(t, mind.packs)[0])) >= curve(t, mind.packs)[0] + 0.1:
+            out.add(t)
+            out.update(TECHNIQUES[t].get("reads_as") or [])                     # a way of a work reads its signs (the wild hunts: "hunt")
+            lo, hi = curve(t, mind.packs)
+            if float(r.get("skill", lo)) >= lo + float(NOTICING.get("expert_at", 0.8)) * (hi - lo):   # the expert's reading (L3)
+                out.add(f"expert:{t}")
+                out.update(f"expert:{x}" for x in (TECHNIQUES[t].get("reads_as") or []))
+    return out

@@ -49,3 +49,8 @@ def put(w, name, key, value) -> None:
 def new(w, name, record) -> None:
     """A person's record begun (perceive.seed)."""
     w.s["mind"][name] = record
+
+
+def remember_land(mind, day, pid, what, state, how) -> None:
+    """What one knows of how bare a place is: seen as a sign, or found by working it (D4-50)."""
+    mind.store.setdefault("land", {})[f"{pid}|{what}"] = {"day": day, "state": state, "how": how}

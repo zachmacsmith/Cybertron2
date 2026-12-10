@@ -17,7 +17,7 @@ def work_notices(here, mind, tech, key) -> str:
     """What one notices while working a parcel (kinds.WORK_NOTICES): by the technique (any wild hunt reads "hunt"), for a kind about
     the village (in its ring), under a condition; each row by the one rule (D4-75: own x visibility x the eye), read by the practised,
     the expert or anyone; a find picked up. A process of its own, as the road's notices and the hunt's."""
-    from cybertron2.engine import perceive as PC, signs as SG, things as TH
+    from cybertron2.engine import knowledge as KN, signs as SG, things as TH
     from cybertron2.engine.data import NOTICING, TECHNIQUES
     from types import SimpleNamespace
     w = here._w
@@ -35,7 +35,7 @@ def work_notices(here, mind, tech, key) -> str:
     ri = next((i for i, a in enumerate(m.ids) if land["areas"][a]["kind"] == "ring" and land["areas"][a]["node"] == here.node), None)
     rng = here.rng("wild-work-notice", here.day, here.name, tech)
     eye = TH.eye(w, here.name)
-    know = PC.practised(mind)
+    know = KN.practised(mind)
     rows = []
     for n_ in WORK_NOTICES[group]:
         k = n_.get("kind")
