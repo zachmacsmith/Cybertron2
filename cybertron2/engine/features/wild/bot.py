@@ -506,8 +506,7 @@ def _trap_gear(day, p, want, ahead=True) -> None:
     """A fisher's traps kept in repair (u3 §3.4) and made (u3 §2.2): the broken in hand mended when withies are to hand; more traps
     made, up to the batch a unit, while those standing and in hand fall short of `want` and the run is near; withies cut on the
     willow when short (engine/features/wild/willow.py), else from young growth."""
-    hands = day.w.s["containers"][day.here.hands]
-    broken = GE.broken(hands, "wicker trap", day.w)
+    broken = GE.broken(day.w, day.here.hands, "wicker trap")
     withies = day.reach("withies")
     if broken and withies >= 0.05 * broken and day.knows("wicker trap"):
         p.add("b", {"do": "make", "what": "mend", "item": "wicker trap"}, 1)

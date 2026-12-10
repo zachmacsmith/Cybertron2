@@ -238,9 +238,19 @@ def nothing_laid() -> dict:
     return {"gear": {}, "pieces": {}}
 
 
-def broken(c, item, w=None) -> int:
+def broken(w, cid, item) -> int:
     """The broken pieces of a pieced good a container holds (wanting mending)."""
-    return sum(1 for p in pieces(c, item, w) if not sound(p))
+    return sum(1 for p in pieces(w.s["containers"][cid], item, w) if not sound(p))
+
+
+def sound_held(w, cid, item) -> int:
+    """Whole pieces of a good a container holds fit to use (DA-25 R1: by the container's id)."""
+    return sound_count(w.s["containers"][cid], item, w)
+
+
+def held_pieces(w, cid, item) -> list:
+    """The pieces of a pieced good a container holds, the most worn first (a read, by the container's id)."""
+    return pieces(w.s["containers"][cid], item, w)
 
 
 def broken_laid(c, item) -> int:

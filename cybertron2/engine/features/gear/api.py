@@ -3,8 +3,8 @@ imports any other module of it.
 
 - **rows** (rows/layers/gear.py, data only): `ITEMS`, `RECIPES`, `LIVES`, `SET_GEAR` (a set method's gear), `SET_MOST` (one setting lays at
   most), `plural` (data.py joins the rows into the engine's ITEMS and TECHNIQUES from the rows registry itself);
-- **a piece and its lives** (gear.py): whether a good is pieced, a new piece's uses, an older tool's wear-map life, the pieces a
-  container holds and how many are sound, the making craft of a good, a mending's materials;
+- **a piece and its lives** (gear.py): whether a good is pieced, an older tool's wear-map life, the pieces a container holds and how
+  many are sound (`held_pieces`, `sound_held`, by the container's id), the making craft of a good;
 - **the primitives** (world.py's PRIMITIVES): `p_lay`, `p_unlay`, `p_rot`, `p_mend`; and the goods' owner's hooks that move pieces
   with goods (`on_create`, `on_transfer`, `on_destroy`) and wear one (`wear`);
 - **set gear**: whether a set thing is placed gear (`placed`) and its record before laying (`nothing_laid`), what it has laid and
@@ -14,7 +14,7 @@ imports any other module of it.
 - **its act** (acts.py): `mend_gear`, mending the worn gear in one's hands (the make verb's `mend_gear` technique);
 - **its records** (state.py, a leaf): `check`, a world's pieces and laid gear against their declared fields, at load (run.py).
 
-gear.py is a leaf at import (it reads the engine's data inside its functions), so this module is imported at the top of every
+Only names engine code uses are here (DA-25 R5); a test that needs another imports gear's module. gear.py is a leaf at import (it reads the engine's data inside its functions), so this module is imported at the top of every
 importer. The act reads acting and knowledge, which import the engine: it is loaded the first time its
 name is read. `LAZY` maps each such name to "module" (the same name there), a literal table the import measure reads as this
 module's imports.
@@ -25,9 +25,8 @@ from cybertron2.engine.rows.layers.gear import (  # noqa: F401  gear's rows (the
     ITEMS, LIVES, RECIPES, SET_GEAR, SET_MOST, plural,
 )
 from cybertron2.engine.features.gear.gear import (  # noqa: F401  pieces, their lives, the primitives, set gear, the night, words
-    broken, broken_laid, count, craft_of, fishing, full_uses, held_words, laid, laid_pieces, life_of, life_words, mend_cost, named,
-    nothing_laid, on_create, on_destroy, on_transfer, p_lay, p_mend, p_rot, p_unlay, pieced, pieces, placed, rot_night, sound,
-    sound_count, tear, wear, worn_night,
+    broken, broken_laid, count, craft_of, fishing, held_pieces, held_words, laid, life_of, life_words, named, nothing_laid, on_create,
+    on_destroy, on_transfer, p_lay, p_mend, p_rot, p_unlay, pieced, placed, rot_night, sound_held, tear, wear, worn_night,
 )
 from cybertron2.engine.features.gear.state import check  # noqa: F401  its records' fields checked (rule C)
 
