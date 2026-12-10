@@ -6,13 +6,13 @@ when one dies) imports the engine, so it is loaded the first time one of its nam
 module stays a leaf."""
 from __future__ import annotations
 
-LIFE = ("MINOR", "age_line", "care_gifts", "carried_weight", "children_work", "dawn", "days_old", "death_told", "dial", "elder_from",
-        "feeders", "grows_in", "in_gap", "infants_of", "lifespan", "night", "on", "ration_factor", "settle", "showing", "spans",
-        "stage_of", "unit_penalty")
+LIFE = ("MINOR", "age_line", "care_gifts", "children_work", "dawn", "days_old", "death_told", "dial", "elder_from",
+        "feeders", "grows_in", "in_gap", "infants_of", "lifespan", "load", "night", "on", "ration_factor", "settle", "showing", "spans",
+        "stage_of", "units")
 """Life's behaviour, in life.py."""
 
 
-PLACE = ("status",)
+PLACE = ("status", "load_here", "units_here")
 """A person's life where one is, asked with the place view, in place.py (DA-25 item 2a)."""
 
 

@@ -459,6 +459,16 @@ def pack_oxen(w, name) -> int:
     return sum(int(h["oxen"]) for h in w.s["herds"].values() if h.get("with") == name and h.get("pack") and HO.head(h) > 0)
 
 
+def capacity(w, name, track=False, oxen=None) -> float:
+    """What one can carry: on foot, a pack, a cart on a track (the state's), or a pack ox led (transport.md, D2-135, D2-136; the
+    best one counts). `oxen` given, those oxen; else the pack oxen one leads."""
+    cap = w.carry(name, track)
+    oxen = pack_oxen(w, name) if oxen is None else oxen
+    if oxen:
+        cap = max(cap, float(HERDS["pack_ox"]["carry"]) * oxen)
+    return cap
+
+
 def let_go(w, hid, rec=None, why="let go") -> None:
     """A led beast let go (turned out, or its leader gone): an ordinary herd where it stands, known by memory and noticing (D4-56)."""
     h = w.s["herds"][hid]

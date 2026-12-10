@@ -281,21 +281,16 @@ class World:
     def hands(self, name) -> str:
         return self.s["people"][name]["hands"]
 
-    def capacity(self, name, track=False, oxen=None) -> float:
-        """On foot, more with a pack, more again with a cart on a road with a track, a pack ox led (transport.md, D2-135, D2-136; the
-        best one counts)."""
+    def carry(self, name, track=False) -> float:
+        """What one can carry on foot, more with a pack, more again with a cart on a road with a track (transport.md, D2-135; the
+        best one counts). A pack ox led is herding's (herding's capacity)."""
         g = self.goods(self.hands(name))
-        cap = float(self.p["carry"]["foot"]) + max((ITEMS[i].get("carry", 0) for i in g if g[i] >= 1 and ITEMS[i].get("carry")
-                                                    and (track or not ITEMS[i].get("track"))), default=0)
-        if oxen is None:
-            oxen = HG.pack_oxen(self, name)
-        if oxen:
-            from cybertron2.engine.data import HERDS
-            cap = max(cap, float(HERDS["pack_ox"]["carry"]) * oxen)
-        return cap
+        return float(self.p["carry"]["foot"]) + max((ITEMS[i].get("carry", 0) for i in g if g[i] >= 1 and ITEMS[i].get("carry")
+                                                     and (track or not ITEMS[i].get("track"))), default=0)
 
-    def load(self, name) -> float:
-        return sum(ITEMS[i]["weight"] * q for i, q in self.goods(self.hands(name)).items() if q > 1e-9) + LF.carried_weight(self, name)
+    def goods_weight(self, name) -> float:
+        """The weight of the goods in one's hands (a carried infant is life's: life's load)."""
+        return sum(ITEMS[i]["weight"] * q for i, q in self.goods(self.hands(name)).items() if q > 1e-9)
 
     def best_tool(self, name, table):
         """The carried tool with the best multiplier in this table (recipes.md §8), or bare hands."""
@@ -407,7 +402,9 @@ class World:
         return b["node"] == self.at(name) and (b["door"] != "barred" or "access" in self.rights(name, ("building", bid)))
 
     # ------------------------------------------------------------------ the day's budget
-    def units_for(self, name) -> int:
+    def base_units(self, name) -> int:
+        """One's work units a day by the season, one's stage, hunger, wounds, a late arrival and yesterday's tiredness; at least 1. A
+        late pregnancy's unit fewer is life's (life's units)."""
         a = self.s["people"][name]
         base = int(self.p["units"][self.calendar()["season"]])
         if a["stage"] in ("youth", "elder"):
@@ -421,7 +418,7 @@ class World:
         if a.get("arrived") == self.d and a.get("arrived_by") == "midday":     # in at midday from a night on the road (D4-67)
             base = max(1, base // 2)
         base = base - LA.tired_units(self, name) if LA.tired_units(self, name) else base    # tired from yesterday (D4-103 phase 2)
-        return max(1, base - LF.unit_penalty(self, name))                     # late in a pregnancy, a unit fewer (D2-141)
+        return max(1, base)
 
     def yield_mult(self, name) -> float:
         return float(self.p["hunger_yield"][str(self.s["people"][name]["hunger"])])

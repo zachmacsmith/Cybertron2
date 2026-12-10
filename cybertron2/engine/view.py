@@ -16,6 +16,7 @@ from cybertron2.engine.here import STAGES, show
 from cybertron2.engine import core as CORE
 from cybertron2.engine.features.life import api as LF
 from cybertron2.engine.features.weather import api as EV
+from cybertron2.engine.features.herding import api as HG
 
 PRESENT_MAX = 10                                                               # people named here before "and N others"
 
@@ -29,7 +30,7 @@ def _now(here, mind) -> str:
     """The day and the weather, as anyone awake here sees them, and one's own means today."""
     a, cal = mind.person, here.calendar()
     return (f"## Now\n{cal['season'].capitalize()}, day {cal['day']} of the season ({cal['left']} left), day {here.day + 1} of these days"
-            + (", and cold" if EV.cold_here(here) else "") + f": {EV.words_here(here)}. You have {here.units()} units of work today (saying "
+            + (", and cold" if EV.cold_here(here) else "") + f": {EV.words_here(here)}. You have {LF.units_here(here)} units of work today (saying "
             f"something aloud takes one) and {a['messages']} private messages."
             + (f" You are worn out from yesterday's work: {here.tired()} unit{'s' if here.tired() != 1 else ''} fewer than you would have."
                if here.tired() else ""))                                       # yesterday's pushing on, felt (D4-108)
@@ -95,7 +96,7 @@ def _here(here, mind, a) -> str:
 def _self(here, mind, a, full) -> str:
     hold = ", ".join(f"{show(q)} {i}" for i, q in sorted(here.carried().items()) if q > 0.05) or "nothing"
     you = [f"You are {STAGES[a['hunger']]}" + (", and hurt" if a["wounded"] else "") + f". You carry: {hold}"
-           + (f" (weight {show(here.load())} of the {here.capacity():g} you can travel with)" if here.roads() else "") + "."]
+           + (f" (weight {show(LF.load_here(here))} of the {HG.capacity_here(here):g} you can travel with)" if here.roads() else "") + "."]
     you += here.meal_lines()                                                   # what one ate last night, and how well (D2-342)
     if here.gear_line():                                                       # one's own gear and its state, from the one source the
         you.append(here.gear_line())                                           # classic view reads too (W-109: finding 2)

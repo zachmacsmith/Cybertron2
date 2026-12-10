@@ -607,8 +607,8 @@ def talk_prompt(here, mind, heard, also, offers, opened, cards, sent=0) -> str:
 def lighten_prompt(here, mind, a: dict, did: list) -> str:
     goods = ", ".join(f"{show_fine(q)} {i} ({show(q * ITEMS[i]['weight'])} weight)" for i, q in sorted(here.carried().items()) if q > 0.05)   # not "0 stone" (W-111)
     L = ["## Setting off", "Today so far: " + (" ".join(x for x in did if not x.startswith(PC.SPEECH)) or "nothing"),
-         f"You meant to set off for {a.get('to')} tonight, but you carry {math.ceil(here.load() * 10 - 1e-9) / 10:g} weight and you can carry "
-         f"{here.capacity():g}: set down at least {math.ceil((here.load() - here.capacity()) * 10 - 1e-9) / 10:g}. You carry: {goods}.",
+         f"You meant to set off for {a.get('to')} tonight, but you carry {math.ceil(LF.load_here(here) * 10 - 1e-9) / 10:g} weight and you can carry "
+         f"{HG.capacity_here(here):g}: set down at least {math.ceil((LF.load_here(here) - HG.capacity_here(here)) * 10 - 1e-9) / 10:g}. You carry: {goods}.",
          f"Before you go you may give things to someone here ({', '.join(here.people(me=False)) or 'nobody is here'}), to a household or "
          f"a building here ({', '.join(b['name'] for b in here.buildings().values()) or 'none'}), or put them down at a place here: "
          "{\"do\": \"give\", \"item\", \"qty\", \"to\": a person, household, building or place}. What is put into a house's store is "

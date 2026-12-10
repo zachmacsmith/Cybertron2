@@ -123,15 +123,6 @@ class Here:
     def wear(self, cid=None) -> dict:
         return dict(self._w.s["containers"][cid or self.hands]["wear"])
 
-    def load(self) -> float:
-        return self._w.load(self.name)
-
-    def capacity(self, track=False, oxen=None) -> float:
-        return self._w.capacity(self.name, track, oxen)
-
-    def units(self) -> int:
-        return self._w.units_for(self.name)
-
     def tired(self) -> int:
         """Units off today from yesterday's pushing on and walking (labour.py, D4-108)."""
         return LA.tired_units(self._w, self.name)

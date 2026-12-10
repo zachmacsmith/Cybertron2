@@ -41,6 +41,7 @@ from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
 from cybertron2.engine.features.building import api as BL
 from cybertron2.engine import knowledge as KN
+from cybertron2.engine.features.life import api as LF
 
 FUELS = ("firewood", "timber", "charcoal")
 WOOD = ("wood", "young", "dead")
@@ -223,7 +224,7 @@ def run(world_path, days=None, smokehouse=None, salter=None, glut=40.0, every=8,
                                                                         "at": w.s["buildings"][st["bid"]]["name"]}]
             plans[who] = acts + plans[who]
         used = {n: 0 for n in names}
-        budget = {n: w.units_for(n) for n in names}
+        budget = {n: LF.units(w, n) for n in names}
         order = list(names)
         w.rng("order", d).shuffle(order)
         for i in range(max((len(p) for p in plans.values()), default=0)):

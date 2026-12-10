@@ -1818,7 +1818,7 @@ def _travel(here, mind, a, party):
             raise Refused("to lead a pack ox you need an ox here and a harness in your hands")
         if not HG.own_or_free(here, ox):                                       # another's ox: allowed and seen (D4-114)
             FM.beasts_note(here, {"animals": {"oxen": 1}})
-    load, cap = here.load(), here.capacity(track, oxen=1 if ox else None)
+    load, cap = LF.load_here(here), HG.capacity_here(here, track, oxen=1 if ox else None)
     if load > cap + 1e-9:
         cart = any(ITEMS[i].get("track") for i, q in here.carried().items() if q >= 1)
         raise Refused(f"you carry {math.ceil(load * 10 - 1e-9) / 10:g} weight; you can carry {cap:g} on this road, so set down "

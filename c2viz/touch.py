@@ -217,8 +217,9 @@ TOUCHPOINTS = {
                   (_EV, "smoky"), (_EV, "crop_high"), (_EV, "visibility"), (_FM, "soil_word"), (_HG, "head"), (_LF, "showing"), (_TH, "spot_of"),
                   (_TH, "at_node"), (_TH, "body_state"), (_TH, "rotting"), (_TH, "carcass_fresh"), (_TH, "KINDS"), (_RD, "position"), (_RD, "challenge"),
                   (_VB, "verb_units"), (_VB, "VERB"), (_JN, "checkpoint"), (_LY, "route"),
-                  (_EV, "on"), (_EV, "env"), (_EV, "region"), (_EV, "storms"), (_EV, "storm_coming"), (_EV, "frost"), (_EV, "state")],
-    "world": ["apply", "calendar", "cold", "units_for", "agents_acting", "present", "holders", "household_of", "homes"],
+                  (_EV, "on"), (_EV, "env"), (_EV, "region"), (_EV, "storms"), (_EV, "storm_coming"), (_EV, "frost"), (_EV, "state"),
+                  (_EV, "cold"), (_LF, "units")],
+    "world": ["apply", "calendar", "agents_acting", "present", "holders", "household_of", "homes"],
     "state": ["parcels", "buildings", "herds", "containers", "people", "nodes", "roads", "events", "acts", "log", "today"],
 }
 

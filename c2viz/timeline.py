@@ -2,6 +2,7 @@
 chokepoint (c2viz.touch.replay), with what each act changed, the engine's route (D4-62) and the talk.
 """
 from __future__ import annotations
+from cybertron2.engine.features.life import api as LF
 
 import json
 
@@ -55,7 +56,7 @@ def timeline(R, d, rooms: Rooms) -> dict | None:
     """The day's work as it happened (the journal's changes in order, spec/record): the world just before the work step, then
     each act replayed through the engine's own primitives (World.apply), with what it changed. When in the day an act falls is a
     presentation choice (the engine has no clock inside a day): an act starts where the actor's earlier acts' units end, against
-    the units the actor had that day (World.units_for). Where each one went is the engine's route (layout.route, D4-62); for a run made before the engine kept routes, the same rule
+    the units the actor had that day (life's units). Where each one went is the engine's route (layout.route, D4-62); for a run made before the engine kept routes, the same rule
     is applied to the world at the end of the work step (as the engine does there) and the timeline says `routes_derived`."""
     steps = S.day_steps(R, d)
     if f"d{d}.work" not in steps:
@@ -70,7 +71,7 @@ def timeline(R, d, rooms: Rooms) -> dict | None:
         routes = {n: r for n in after.agents_acting() if len(r := E.route(after, n)) > 1}
     acted = [a for a in after.s["acts"] if a.get("day") == d]
     w = S.world_at(R, pre)
-    budget = {n: max(1, w.units_for(n)) for n in w.agents_acting()}
+    budget = {n: max(1, LF.units(w, n)) for n in w.agents_acting()}
     morning = day_record(w, rooms)
     groups, cur = [], None
     for seq, prim, place, args, cause, result in rows:

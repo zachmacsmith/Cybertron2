@@ -330,6 +330,16 @@ def carried_weight(w, name) -> float:
     return float(LIFE["infant"]["weight"]) * len(infants_of(w, name))
 
 
+def load(w, name) -> float:
+    """The weight one carries: the goods in one's hands and a carried infant (D2-141)."""
+    return w.goods_weight(name) + carried_weight(w, name)
+
+
+def units(w, name) -> int:
+    """One's work units today: the state's (season, stage, hunger, wounds, tiredness), late in a pregnancy a unit fewer (D2-141)."""
+    return max(1, w.base_units(name) - unit_penalty(w, name))
+
+
 def showing(w, name) -> bool:
     """A pregnancy shows from LIFE's signs_from (D2-141; the day after conception at 2 days, fertility.md Q5)."""
     a = w.s["people"][name]

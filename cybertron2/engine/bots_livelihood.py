@@ -132,7 +132,7 @@ class Day:
         self.home_b = w.s["buildings"].get(self.home) if self.home else None
         cal = w.calendar()
         self.season, self.cold = cal["season"], EV.cold(w, self.node)
-        self.units = {m: int(w.units_for(m)) for m in self.members}
+        self.units = {m: int(LF.units(w, m)) for m in self.members}
 
     # the household's house and store
     def store(self) -> dict:
