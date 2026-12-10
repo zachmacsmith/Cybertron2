@@ -6,7 +6,8 @@ import pytest
 
 from cybertron2.engine import day as DY
 
-from cybertron2.engine import book as BK, night as N, process as PROC, prompt as PR, verbs as V
+from cybertron2.engine import book as BK, night as N, prompt as PR, verbs as V
+from cybertron2.engine.features.processing import api as PROC
 from cybertron2.engine.features.stores import stores as SR   # monkeypatched below: the module itself
 from cybertron2.engine.features.building import api as BL
 from cybertron2.engine.data import ITEMS, PHYSICS

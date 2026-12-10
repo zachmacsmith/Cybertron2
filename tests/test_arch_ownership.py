@@ -226,6 +226,10 @@ READS = {  # per record kind: places that reach it from outside its owner
 # its lane, 48 -> 51); imports inside functions 285 -> 276 and the core's package reads 42 -> 41, both sides' falls together; the
 # weather's core importers 9 -> 8 and feature importers 10 -> 12 (roads.py and roads/signs.py, feature modules now); waters reads
 # 8 -> 0 (the waters carve's slack: its reads moved into its folder).
+# processing containers into engine/features/processing (10 Dec, QA-94): the largest cycle 52 -> 53 (processing's interface joins it:
+# it imports process.py, which reads the night, verbs and knowledge, and the night, verbs, knowledge and the book read it); core reads
+# of the packages 41 -> 40 (process.py's place.spate hook is a feature module's now); building's, the weather's and stores' core
+# importers fall by one and their feature importers rise by one (process.py, which imports all three, is a feature module now).
 # stores into engine/features/stores (10 Dec, QA-94): the largest cycle 48 -> 49 (stores' interface joins it: stores reads building
 # and the weather, and the night, the book and the prompt read stores); building's and the weather's core importers fall by one and
 # their feature importers rise by one (stores, which imports both, is a feature module now).
@@ -243,8 +247,8 @@ READS = {  # per record kind: places that reach it from outside its owner
 # use through roads' interface and reading it, as herding's, farming's and building's signs are).
 # roads' seed step into roads (9 Dec, the roads carve): the largest cycle 50 -> 51 (roads/seed.py, moved from world.py, loaded on first
 # use through roads' interface and reading it).
-OTHER = {"largest import cycle": 52, "imports inside functions": 276, "wild imports out of its folder": 108, "modules wild imports": 32, "wild slot kinds": 19,
-         "core reads of the packages": 41,
+OTHER = {"largest import cycle": 53, "imports inside functions": 276, "wild imports out of its folder": 108, "modules wild imports": 32, "wild slot kinds": 19,
+         "core reads of the packages": 40,
          "woods imports out of its folder": 7, "modules woods imports": 7, "woods slot kinds": 5}
 
 
@@ -254,14 +258,15 @@ OTHER = {"largest import cycle": 52, "imports inside functions": 276, "wild impo
 FEATURES = {
     "herding": {"core": 9, "features": 6, "outside": 0, "names": 37, "past interface": 0, "reads": 16},   # core 10 -> 9, features 4 -> 5: roads.py, which leads oxen on the road, moved into features/roads (its own folder); features 5 -> 6: roads/signs.py asks herding whether a party leads a pack ox
     "farming": {"core": 13, "features": 8, "outside": 7, "names": 41, "past interface": 0, "reads": 0},   # herding's husbandry and signs (item 2); names 45 -> 46: the seed step out of world (seed_soil, seed_field for normalise_crop), seed_soil goes with the state move
-    "building": {"core": 11, "features": 4, "outside": 3, "names": 52, "past interface": 0, "reads": 281},   # names 46 -> 52: a fitting's wear moved in (QA-94), verbs asks six of its names through the interface where it imported engine/wear.py
+    "building": {"core": 10, "features": 5, "outside": 3, "names": 52, "past interface": 0, "reads": 281},   # names 46 -> 52: a fitting's wear moved in (QA-94), verbs asks six of its names through the interface where it imported engine/wear.py; core 11 -> 10, features 4 -> 5: process.py, which imports building, is a feature module now (processing)
     "waters": {"core": 2, "features": 3, "outside": 1, "names": 6, "past interface": 0, "reads": 0},   # water bodies carved (QA-94): before, engine/waters.py, 9 importers, 5 names, 8 reads of s["waters"] outside it
-    "weather": {"core": 8, "features": 12, "outside": 0, "names": 18, "past interface": 0, "reads": 0},   # climate and environment into features/weather (QA-94): before, 19 importing modules, 18 names, no interface; farming core 14 -> 13, features 7 -> 8 (environment, which asks farming whether a crop stands high, is a feature module now)
-    "stores": {"core": 5, "features": 4, "outside": 0, "names": 22, "past interface": 1, "reads": 0},   # stores into features/stores (QA-94): before, engine/stores.py, 9 importers, 22 names (one underscore: _cap, now space_cap); past interface 1 is founders.py (frozen, OA-14: an import path only)
+    "weather": {"core": 7, "features": 13, "outside": 0, "names": 18, "past interface": 0, "reads": 0},   # climate and environment into features/weather (QA-94): before, 19 importing modules, 18 names, no interface; farming core 14 -> 13, features 7 -> 8 (environment, which asks farming whether a crop stands high, is a feature module now); core 8 -> 7, features 12 -> 13: process.py, which asks the weather for a wet night, is a feature module now (processing)
+    "stores": {"core": 4, "features": 5, "outside": 0, "names": 22, "past interface": 1, "reads": 0},   # stores into features/stores (QA-94): before, engine/stores.py, 9 importers, 22 names (one underscore: _cap, now space_cap); past interface 1 is founders.py (frozen, OA-14: an import path only); core 5 -> 4, features 4 -> 5: process.py, which reads a store's portions, is a feature module now (processing)
     "wild": {"core": 1, "features": 0, "outside": 3, "names": 21, "past interface": 0, "reads": 0},
     "woods": {"core": 0, "features": 0, "outside": 2, "names": 4, "past interface": 0, "reads": 0},   # its interface (api.py), 9 Dec
     "life": {"core": 10, "features": 1, "outside": 3, "names": 23, "past interface": 0, "reads": 0},   # its interface (api.py)
-    "roads": {"core": 4, "features": 2, "outside": 0, "names": 18, "past interface": 0, "reads": 33},   # its interface (api.py), the roads carve: past it 6 -> 0; its seed step in (names 15 -> 14, reads 41 -> 38); named queries (between, days_of, end_of, is_road) for day, night and world (names 14 -> 18, reads 38 -> 33)
+    "roads": {"core": 4, "features": 2, "outside": 0, "names": 18, "past interface": 0, "reads": 33},
+    "processing": {"core": 9, "features": 4, "outside": 1, "names": 24, "past interface": 0, "reads": 0},   # processing containers into features/processing (QA-94): before, engine/process.py, 14 importers (core 9, features 4, outside 1), 24 names, no interface; founders.py (frozen) asks the api for PROCESSES, so past interface is 0   # its interface (api.py), the roads carve: past it 6 -> 0; its seed step in (names 15 -> 14, reads 41 -> 38); named queries (between, days_of, end_of, is_road) for day, night and world (names 14 -> 18, reads 38 -> 33)
 }
 
 

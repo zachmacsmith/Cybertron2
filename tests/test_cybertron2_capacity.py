@@ -25,7 +25,7 @@ def test_every_edible_good_has_a_source_or_a_route():
     made |= {v["item"] for v in PL.PLANTS.values()}      # the wild plant kinds' goods, gathered (D2-200; not yet in the capacity model)
     for t in FD.FOOD_TECHS:
         made |= set(TECHNIQUES[t]["gives"])
-    from cybertron2.engine import process as PROC                    # what the processing containers give after their nights, and
+    from cybertron2.engine.features.processing import api as PROC                    # what the processing containers give after their nights, and
     made |= {x[1] for r in PROC.PROCESSES.values() for x in r["in"].values()}   # salting and the hot smoke (u4 §2, stage 3, W-99)
     assert set(FD.EDIBLE) <= made, f"edible goods no source makes: {set(FD.EDIBLE) - made}"
 

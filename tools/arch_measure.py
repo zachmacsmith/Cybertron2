@@ -46,17 +46,17 @@ OWNERS = {
 
 # Fields of a record that are another owner's, by (kind, field), written by the generic setters (set, set_thing, gear_night) only
 # from that owner: of things (containers other than hands or a stock), the dead's (remains, carcasses), the set things' (snares,
-# traps, nets) and a process's lot (process.py: its lots are written by it alone); of a person, the body's. An owner's own generic
+# traps, nets) and a process's lot (processing/process.py: its lots are written by it alone); of a person, the body's. An owner's own generic
 # setter, its field a variable, is inside it.
 FACETS = {("containers", f): "engine/owners/dead.py" for f in ("cairn", "cairn_day", "cairn_by", "buried", "grave", "depth", "eaten",
                                                                "burnt", "dug", "cached", "birds")} | \
          {("containers", f): "engine/owners/sets.py" for f in ("set", "catch", "caught", "robbed", "robbed_by", "parcel", "gear", "pieces",
                                                                "lost")} | \
-         {("containers", "lot"): "engine/process.py"} | \
+         {("containers", "lot"): "engine/features/processing/process.py"} | \
          {("people", "chore_carry"): "engine/book.py", ("people", "plan_next"): "engine/day.py"} | \
          {("people", f): "engine/owners/body.py" for f in ("walked", "tired", "slept_out", "stage", "pregnant", "father", "gap_until",
                                                            "cared")} | \
-         {("buildings", f): "engine/process.py" for f in ("smoke", "fire_hit")} | {("buildings", "worn"): "engine/features/building/fitting_wear.py"} | \
+         {("buildings", f): "engine/features/processing/process.py" for f in ("smoke", "fire_hit")} | {("buildings", "worn"): "engine/features/building/fitting_wear.py"} | \
          {("buildings", f): "engine/settle.py" for f in ("raided", "theft")} | \
          {("buildings", "vermin"): "engine/features/wild/vermin.py", ("buildings", "sections"): "engine/features/wild/mills.py"} | \
          {("buildings", f): "engine/features/wild/weir.py" for f in ("weir_work", "gap", "gap_set")} | \
@@ -466,8 +466,8 @@ def slot_kinds(module="cybertron2.engine.features.wild.package") -> int:
 # ---------------------------------------------------------------------------------------------------------------------- features
 # The locality queue (DA-24): a feature carved whole has one public interface module; code outside its folder imports only that,
 # and reads none of its records. Counted per feature from the syntax tree.
-FEATURE_RECORDS = {"herding": ("herds",), "farming": ("farming",), "building": ("buildings",), "wild": (), "woods": (), "life": (), "waters": ("waters",), "weather": (), "stores": (), "roads": ("roads",)}
-FEATURE_INTERFACE = {"herding": "api", "farming": "api", "wild": "api", "woods": "api", "life": "api", "building": "api", "waters": "api", "weather": "api", "stores": "api", "roads": "api"}           # feature -> its interface module's name in its folder (e.g. "herding": "api"), once it has one
+FEATURE_RECORDS = {"herding": ("herds",), "farming": ("farming",), "building": ("buildings",), "wild": (), "woods": (), "life": (), "waters": ("waters",), "weather": (), "stores": (), "roads": ("roads",), "processing": ()}
+FEATURE_INTERFACE = {"herding": "api", "farming": "api", "wild": "api", "woods": "api", "life": "api", "building": "api", "waters": "api", "weather": "api", "stores": "api", "roads": "api", "processing": "api"}           # feature -> its interface module's name in its folder (e.g. "herding": "api"), once it has one
 
 
 def feature_use(feat) -> dict:

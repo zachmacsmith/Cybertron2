@@ -66,7 +66,7 @@ def test_the_smokehouse_fire_is_told_and_what_hangs_is_named():
     """wave_regressions findings 6 and 7 (W-111): the racks' description says it can catch; a done smokehouse names what hangs,
     not 'the fish'. (The old prompt's manual line went with that prompt, W-112.)"""
     import inspect
-    from cybertron2.engine import process as PROC
+    from cybertron2.engine.features.processing import process as PROC   # its source read: the module itself
     from cybertron2.engine.data import FITTINGS
     assert "can catch" in FITTINGS["smoke racks"]["does"]
     assert "the fish on the racks" not in inspect.getsource(PROC)

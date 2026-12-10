@@ -5,7 +5,8 @@ import random
 
 from cybertron2.engine import day as DY
 
-from cybertron2.engine import night as N, process as PROC, prompt as PR, verbs as V, view as VI
+from cybertron2.engine import night as N, prompt as PR, verbs as V, view as VI
+from cybertron2.engine.features.processing import api as PROC
 from cybertron2.engine.features.wild import layer as WL
 from cybertron2.engine.features.wild import groups as WGR
 from cybertron2.engine.here import Here, Mind

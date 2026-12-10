@@ -6,7 +6,7 @@ import copy
 
 import pytest
 
-from cybertron2.engine import founders as FDR, gear as GE, livelihoods as LV, process as PROC
+from cybertron2.engine import founders as FDR, gear as GE, livelihoods as LV
 from cybertron2.engine.data import CROPS, FITTINGS, HERDS, ITEMS, PHYSICS, TECHNIQUES as T, WATER_WORKS
 
 
