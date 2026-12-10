@@ -300,7 +300,9 @@ READS = {  # per record kind: places that reach it from outside its owner
 # imports inside functions 253 -> 254, woods imports out of its folder 7 -> 8 (10 Dec, DA-25 item 4): the woods' projection
 # (year_take, in forests.py) asks renewal whether a season is slow, as the woods' night does, inside the function (renewal loads
 # the packages, which load the woods); the capacity model's fuel no longer imports renewal or the woods' three night formulas.
-OTHER = {"core modules standing on a feature": 9, "two-way core modules": 3, "imports inside functions": 254,
+# imports inside functions 254 -> 255 (10 Dec, DA-25 item 4): building's projection (a building's breaks over a run of nights and
+# its repair, for the capacity model's upkeep) is one more lazy branch of its interface, loaded on first use like its others.
+OTHER = {"core modules standing on a feature": 9, "two-way core modules": 3, "imports inside functions": 255,
          "core reads of the packages": 41}
 
 

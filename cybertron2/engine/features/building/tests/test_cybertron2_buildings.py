@@ -314,13 +314,13 @@ def test_stone_breaks_less_than_half_as_often_as_wattle_and_a_hall_takes_seven_t
     w2 = world()
     w2.s["parcels"]["cb_green"]["size"] = 3
     hb = house(w2, "Hall", ["hall"], structure="timber")
-    assert BL.repair_need(w2.s["buildings"][hb]) == {"materials": {"timber": 7}, "units": 7}
+    assert _BUBUILDINGS.repair_need(w2.s["buildings"][hb]) == {"materials": {"timber": 7}, "units": 7}
     w2.s["buildings"][hb]["condition"] = 1
     t0 = w2.goods(w2.hands("Ivo"))["timber"]
     out = finish(w2, "Ivo", do="work", what="repair", at="Hall")
     assert out[0].startswith("You worked on mending Hall: about 5 units") and out[-1].startswith("You repaired Hall"), out
     assert len(out) == 4 and t0 - w2.goods(w2.hands("Ivo"))["timber"] == 7
-    assert BL.repair_need({"structure": "stone", "rooms": [{"kind": "small room", "floor": 6}]}) == {"materials": {"stone": 2}, "units": 2}
+    assert _BUBUILDINGS.repair_need({"structure": "stone", "rooms": [{"kind": "small room", "floor": 6}]}) == {"materials": {"stone": 2}, "units": 2}
 
 
 # ---------------------------------------------------------------------- §8: clearing
