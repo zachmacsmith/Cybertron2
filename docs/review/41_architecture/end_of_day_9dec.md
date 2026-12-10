@@ -4,6 +4,36 @@ Zach's goal (DA-24): "An agent changing one feature should need to read that fea
 nothing else." Detail, commit by commit: `locality_queue.md` in this folder. Measures: `tools/arch_measure.feature_use`; the
 ceilings: `tests/test_arch_ownership.py`. Branch: claude/arch-overhaul.
 
+## Update, 10 Dec, 19:20 UTC: where each item stands
+
+No code since 15:40. The session was idle from about 15:40 to 19:15. CI is green on every code commit pushed today, including
+the last two (6a660c9f9, f2c7a6c82). The records PRs to 178 have merged; PR 179 (a timestamp fix) was rebuilt on main after a
+conflict.
+
+**Each DA-25 item, and what would move it:**
+
+| item | state | what would move it |
+|---|---|---|
+| 1. building's record private | reads from outside 80 (target under 30), names 59 (under 35) | Your call on whether where a building stands and its name are core facts (QA-105 (11)). About 60 of the 80 reads are core files that import no feature. For names, a way to dispatch building's acts other than 12 names (QA-105 (14)). |
+| 2. two-way core files | 3: book, signs, things; 7 core files stand on a feature through them, the night or noticing | Each cut moves a feature's question into the core or adds a name (listed at 12:10 and 15:00). |
+| 3. narrow the wide interfaces | done at 12:10 | - |
+| 4. one projection entry per feature | farming, woods, building, processing, the wild, herding | Tools still ask the engine's own questions directly (QA-104 (7), QA-105 (13)). The capacity model's flows hand herd records to its sources (2 reads). |
+| 5. tests behind the interfaces | 5a, 5c, 5d done; 5b at 31 | Each of the 31 seeds or patches another feature's records (QA-105 (10)). |
+| 6. ceilings in each feature's folder | done | - |
+
+**The numbers now** (in brackets: the first figure measured under DA-25, where there is one):
+
+| measure | now |
+|---|---|
+| two-way core files | 3 (16 at 74de9e899) |
+| core modules standing on a feature | 7 (9 when first counted) |
+| imports inside functions | 246 |
+| largest import cycle | 56 modules; reported only |
+| building | reads from outside 80 (149 at 12:10), names 59 (59) |
+| herding | reads from outside 7 (15 at 12:10) |
+| underscore names used from outside, all features | 0 |
+| tests reaching a feature's modules past its interface | 31 (83 when the ratchet was made) |
+
 ## Update, 10 Dec, 15:40 UTC: items 1 and 4, and the 15:00 evidence
 
 - **The 15:00 work, checked:**
