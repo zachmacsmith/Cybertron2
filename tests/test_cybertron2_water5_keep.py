@@ -7,6 +7,7 @@ from cybertron2.engine import day as DY
 
 from cybertron2.engine import agreements as AG, knowledge as KN, night as N, prompt as PR, verbs as V
 from cybertron2.engine.features.processing import api as PROC
+from cybertron2.engine.features.processing import process as PRP   # its catch, which the engine does not ask from outside (DA-25 R5)
 from cybertron2.engine.data import ITEMS, PHYSICS, TECHNIQUES
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
@@ -205,13 +206,13 @@ def test_a_fire_in_the_smokehouse_burns_its_batch_and_reaches_only_buildings_on_
     hit = set()
     for d in range(12):                                                      # the spread is keyed by the night: try several
         w.s["day"] = d
-        hit |= set(PROC.catch(w, "smokehouse")["burnt"])
+        hit |= set(PRP.catch(w, "smokehouse")["burnt"])
     assert "smokehouse" in hit and hit & {"reed_house", "hale_house"}
     assert sum(c["goods"].get("smoking meat", 0) for c in racks(w).values()) < 30 * 0.2
     w2 = world(VALLEY, smokehouse(parcel="long_field"), calendar=AUTUMN)   # apart, on another parcel: no house reached
     for d in range(12):
         w2.s["day"] = d
-        assert PROC.catch(w2, "smokehouse")["burnt"] == ["smokehouse"]
+        assert PRP.catch(w2, "smokehouse")["burnt"] == ["smokehouse"]
 
 
 # ---------------------------------------------------------------------- §4a.5: whose, by agreement, robbed, seen

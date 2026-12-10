@@ -468,6 +468,26 @@ def slot_kinds(module="cybertron2.engine.features.wild.package") -> int:
 # and reads none of its records. Counted per feature from the syntax tree.
 FEATURE_RECORDS = {"herding": ("herds",), "farming": ("farming",), "building": ("buildings",), "wild": (), "woods": (), "life": (), "waters": ("waters",), "weather": (), "stores": (), "roads": ("roads",), "processing": ()}
 FEATURE_INTERFACE = {"herding": "api", "farming": "api", "wild": "api", "woods": "api", "life": "api", "building": "api", "waters": "api", "weather": "api", "stores": "api", "roads": "api", "processing": "api"}           # feature -> its interface module's name in its folder (e.g. "herding": "api"), once it has one
+# A feature whose records are fields on another's (a facet), not a kind of its own: the fields, each read outside its folder counted
+# as a read of its records (`x["lot"]`, `x.get("lot")`, wherever x came from). A bare "process" key is left out: it names a lot's
+# process, a fitting's and a technique's alike, and is not processing's alone.
+FEATURE_FIELDS = {"processing": ("lot", "holds_kg")}
+
+
+def field_reads(feat) -> int:
+    """Reads of a feature's fields (FEATURE_FIELDS) from code outside its folder, the rows registry excepted."""
+    fields = set(FEATURE_FIELDS.get(feat, ()))
+    n = 0
+    for p, rel in _files():
+        if not fields or rel.startswith(f"engine/features/{feat}/") or rel.startswith("engine/rows/"):
+            continue
+        for x in ast.walk(ast.parse(p.read_text())):
+            if isinstance(x, ast.Subscript) and _const(x.slice) in fields:
+                n += 1
+            elif (isinstance(x, ast.Call) and isinstance(x.func, ast.Attribute) and x.func.attr == "get" and x.args
+                  and _const(x.args[0]) in fields):
+                n += 1
+    return n
 
 
 def feature_use(feat) -> dict:
@@ -506,6 +526,7 @@ def feature_use(feat) -> dict:
             past.add(mod)
     kinds = FEATURE_RECORDS.get(feat, ())
     reads = sum(1 for k, rel, _, how in access_sites() if k in kinds and how == "read" and not rel.startswith(folder))
+    reads += field_reads(feat)
     eng = "cybertron2.engine."
     return {"core": sum(1 for m in importers if m.startswith(eng) and not m.startswith(eng + "features.")),
             "features": sum(1 for m in importers if m.startswith(eng + "features.")),
