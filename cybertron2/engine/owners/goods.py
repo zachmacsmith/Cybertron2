@@ -12,7 +12,7 @@ from __future__ import annotations
 from cybertron2.engine import packages as PK
 from cybertron2.engine import tags as TG
 from cybertron2.engine.amounts import show
-from cybertron2.engine.data import ITEMS
+from cybertron2.engine.data import DECAY, ITEMS
 from cybertron2.engine.errors import Refused
 
 
@@ -189,3 +189,19 @@ def fetch(w, at, stores, dst, item, qty, free=None) -> list:
             took.append((cid, item, take))
             left -= take
     return took
+
+
+# ---------------------------------------------------------------------- how a good keeps a night (D2-87): a rule over the goods' rows
+def spoil_rate(p, item, where, season, cold, fittings=()) -> float:
+    """The share of a good lost a night (D2-87): `where` is "hand", "store" (a building's, kept by its best keeping fitting),
+    "open_dry", "open_wet" or "buried". Pure: the engine and the capacity model both use it."""
+    base = float(ITEMS.get(item, {}).get("spoil", 0.0))
+    table = DECAY.get(ITEMS.get(item, {}).get("decay") or "default", DECAY["default"])
+    s = float(table.get("frozen", 1.0)) if cold else (float(table.get("warm", 1.0)) if season == "summer" else 1.0)
+    if where in ("store", "hand"):                                             # well kept: the base (D2-272); a store's portions are
+        return base * s                                                         # stores.rate's, in hand the creel's (u5 §3)
+    if where == "hand":
+        return base * s
+    if base <= 0:
+        return float((table.get("abs") or {}).get(where, 0.0))
+    return base * float(table.get(where, 1.0)) * s

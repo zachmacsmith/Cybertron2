@@ -15,7 +15,7 @@ from cybertron2.capacity import keeps as CAP
 from cybertron2.engine.data import ITEMS, PHYSICS, TECHNIQUES
 from cybertron2.capacity import cal as CAL
 from cybertron2.engine.features.woods import api as FO
-from cybertron2.engine import night as NI
+from cybertron2.engine import renewal as RN
 
 LEVELS = ("gathered", "cut", "managed")
 HEAT = {"firewood": float(ITEMS["firewood"]["heat"]), "timber": float(ITEMS["timber"]["heat"])}
@@ -46,7 +46,7 @@ def parcel_flows(w, par) -> dict:
     res = par.get("res") or {}
     year = float(w.year_days())
     days = CAL.seasons(w)
-    slow = [float(PHYSICS["regrow_winter"]) if NI.slow_season(s_) else 1.0 for s_ in days]
+    slow = [float(PHYSICS["regrow_winter"]) if RN.slow_season(s_) else 1.0 for s_ in days]
     t, y, d = res.get("wood"), res.get("young"), res.get("dead")
     out = {"dead": 0.0, "young": 0.0, "trees": 0.0, "standing": 0.0}
     if t and float(t["K"]) > 0:

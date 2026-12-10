@@ -447,6 +447,7 @@ from cybertron2.engine.owners import people as PE
 from cybertron2.engine.features.wild import riverside as WRS
 from cybertron2.engine.features.wild import setgear as WSG
 from cybertron2.engine.features.wild import mills as WMI
+from cybertron2.engine.owners import goods as GO
 
 WW = WATER_WORKS["weir"]
 
@@ -677,14 +678,13 @@ def test_a_flood_very_likely_and_a_spate_half_the_time_wrecks_a_trap_in_the_rive
 def test_fresh_fish_keep_worse_than_meat_by_their_base_rates(river):
     """D2-212 within D2-289 (W-97; wave1 §2.3): fresh fish's faster spoiling is in its base rate (keeps 1.5 days against meat's 3),
     the store's x2 dropped; in a store and in hand alike."""
-    from cybertron2.engine import night as NI
     p = river.p
     for fit in ([], ["bins"]):
-        fish = NI.spoil_rate(p, "fish", "store", "autumn", False, fittings=fit)
-        meat = NI.spoil_rate(p, "meat", "store", "autumn", False, fittings=fit)
+        fish = GO.spoil_rate(p, "fish", "store", "autumn", False, fittings=fit)
+        meat = GO.spoil_rate(p, "meat", "store", "autumn", False, fittings=fit)
         assert fish == pytest.approx(meat * 0.37 / 0.2825, rel=0.01)   # D2-336: both go off, half by their days
-    assert NI.spoil_rate(p, "fish", "hand", "autumn", False) > NI.spoil_rate(p, "meat", "hand", "autumn", False)
-    assert NI.spoil_rate(p, "fish", "store", "autumn", False) == pytest.approx(0.37, abs=0.01)   # D2-336
+    assert GO.spoil_rate(p, "fish", "hand", "autumn", False) > GO.spoil_rate(p, "meat", "hand", "autumn", False)
+    assert GO.spoil_rate(p, "fish", "store", "autumn", False) == pytest.approx(0.37, abs=0.01)   # D2-336
 
 
 def test_a_set_trap_holds_about_ten_kg_in_the_river_or_the_race(river, monkeypatch):

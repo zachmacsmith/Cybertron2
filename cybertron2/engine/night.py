@@ -405,23 +405,8 @@ def decay_rate(w, c, item, rates=None) -> tuple:
         got = PROC.decay(w, c, item, cond, season, cold)                        # a lot in its container (u4 §5 step 4); None: no lot
         if got is not None:
             return got
-        return spoil_rate(w.p, item, cond, season, cold), table.get("becomes")
-    return SR.in_hand_rate(w, c["of"], item, season, cold) if c["kind"] == "hands" else spoil_rate(w.p, item, "hand", season, cold), None
-
-
-def spoil_rate(p, item, where, season, cold, fittings=()) -> float:
-    """The share of a good lost a night (D2-87): `where` is "hand", "store" (a building's, kept by its best keeping fitting),
-    "open_dry", "open_wet" or "buried". Pure: the engine and the capacity model both use it."""
-    base = float(ITEMS.get(item, {}).get("spoil", 0.0))
-    table = DECAY.get(ITEMS.get(item, {}).get("decay") or "default", DECAY["default"])
-    s = float(table.get("frozen", 1.0)) if cold else (float(table.get("warm", 1.0)) if season == "summer" else 1.0)
-    if where in ("store", "hand"):                                             # well kept: the base (D2-272); a store's portions are
-        return base * s                                                         # stores.rate's, in hand the creel's (u5 §3)
-    if where == "hand":
-        return base * s
-    if base <= 0:
-        return float((table.get("abs") or {}).get(where, 0.0))
-    return base * float(table.get(where, 1.0)) * s
+        return GO.spoil_rate(w.p, item, cond, season, cold), table.get("becomes")
+    return SR.in_hand_rate(w, c["of"], item, season, cold) if c["kind"] == "hands" else GO.spoil_rate(w.p, item, "hand", season, cold), None
 
 
 def _gear(w, name, where, tents):
@@ -722,25 +707,9 @@ def _eat(w, place, stores, need, hearth=True, first=(), who=None, skip=(), log=N
     return got
 
 
-def slow_season(season) -> bool:
-    """Whether stocks come back slowly in this season (regrow_winter): the winter."""
-    return season == "winter"
-
-
-def regrow(p, reg, S, K, r, winter) -> float:
-    """A night's regrowth of a stock by its renewal rule (D4-7): logistic at its rate (slowed in winter), a fast stock also refilling 1% of
-    its gap, a threshold stock not at all below its threshold share. Pure: the engine and the capacity model both use it."""
-    if K <= 0:
-        return S
-    if reg == "threshold" and S < float(p["game_threshold"]) * K:
-        return S
-    rate = r * (float(p["regrow_winter"]) if winter else 1.0)
-    return round(min(K, S + rate * S * (1 - S / K) + (0.01 * (K - S) if reg == "fast" else 0)), 4)
-
-
 def _grow(w):
     """Resources come back by their renewal rules (D4-7); crops ripen from the sowing day and rot after the window (D2-12)."""
-    winter = slow_season(w.calendar()["season"])
+    winter = RN.slow_season(w.calendar()["season"])
     p = w.p
     season = w.calendar()["season"]
     done = set()                                                                         # a body's stock is renewed once (D2-229)

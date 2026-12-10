@@ -18,6 +18,7 @@ from tests.test_cybertron2_wild_raiders import _ready
 from cybertron2.engine.features.wild import vermin as WVE
 from cybertron2.engine.features.weather import api as EV
 from cybertron2.engine.features.weather import environment as EN    # its cold held fixed: the interface's and the module's own
+from cybertron2.engine.owners import goods as GO
 
 
 def _frost(monkeypatch, cold) -> None:
@@ -256,8 +257,8 @@ def test_meat_hung_on_a_rack_dries_in_three_nights_and_salt_meat_needs_salt(gene
     N.night(w)                                                                # u4 §2 (W-99): a night of the hearth's fire; nobody
     w.s["day"] += 1                                                           # slept by it here, so it was cold and the night does
     assert c["lot"]["had"] == 0 and c["lot"]["out"] == 0 and c["lot"]["done"] is None   # not count: the meat waits as fresh
-    NI = N                                                                     # the cold night spoils it as fresh meat at the decided
-    lost = NI.spoil_rate(w.p, "meat", "hand", w.calendar()["season"], False)  # rate (D2-336: 0.28 a night, the summer's warmth on it)
+                                                                               # the cold night spoils it as fresh meat at the decided
+    lost = GO.spoil_rate(w.p, "meat", "hand", w.calendar()["season"], False)  # rate (D2-336: 0.28 a night, the summer's warmth on it)
     assert c["goods"]["drying meat"] == pytest.approx(8.0 * (1 - lost), rel=0.02)
     assert 8.0 * (1 - 0.5) < c["goods"]["drying meat"] < 8.0
     assert TECHNIQUES["salt meat"]["inputs"] == {"meat": 40, "salt": 5}                   # 40 kg a unit, salt 1 to 8 (D2-283, W-97)

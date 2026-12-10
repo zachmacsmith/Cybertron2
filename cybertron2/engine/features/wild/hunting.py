@@ -438,7 +438,7 @@ def _notices(here, mind, m, st, areas, key, effort) -> list:
     traveller's notices on the road. Each row by the one rule (D4-75): its own plainness x how likely the kind's sign is there (its
     numbers and how easily found) x the place's visibility for the sense x the eye; read by the practised or the rest (`knows`/`lay`).
     What was seen is remembered of the place (perceive.remember_land)."""
-    from cybertron2.engine import perceive as PC, signs as SG, things as TH
+    from cybertron2.engine import knowledge as KN, minds as MD, signs as SG, things as TH
     from types import SimpleNamespace
     rng = here.rng("wild-notice", here.day, here.name)
     eye = TH.eye(here._w, here.name)
@@ -471,11 +471,11 @@ def _notices(here, mind, m, st, areas, key, effort) -> list:
         sense = row.get("sense", "sight")
         vis = EV.visibility(here._w, here.node, parcel=key, sense=sense, cover=par.get("cover"))
         return float(row["own"]) * vis * (eye if sense in NOTICING["eye_senses"] else 1.0)
-    got = SG.roll(rows, SimpleNamespace(), rng, know=PC.practised(mind), rule=rule)[:NOTICE_MOST]
+    got = SG.roll(rows, SimpleNamespace(), rng, know=KN.practised(mind), rule=rule)[:NOTICE_MOST]
     for k in sorted({r["kind"] for r in rows if r["text"](None) in got}):  # a sign noticed while working teaches a little (§5)
         MT.raise_familiar(here, mind, k, MT.FAMILIAR["notice"])
     if got and key in here.parcels():
-        PC.remember_land(mind, here.day, key, "the wild", "; ".join(got), "hunted")
+        MD.remember_land(mind, here.day, key, "the wild", "; ".join(got), "hunted")
     return got
 
 

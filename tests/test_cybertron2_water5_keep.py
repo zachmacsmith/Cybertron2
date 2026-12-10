@@ -11,6 +11,7 @@ from cybertron2.engine.features.processing import process as PRP   # its catch, 
 from cybertron2.engine.data import ITEMS, PHYSICS, TECHNIQUES
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
+from cybertron2.engine.owners import goods as GO
 
 VALLEY = load_spec("cybertron2/specs/valley_s5.yaml")
 RIVER = load_spec("cybertron2/specs/water/river.yaml")
@@ -380,7 +381,7 @@ def test_salted_fish_keep_as_built():
     assert KN.available(Here(w, RP["salter"]), "salt") >= 4 - 1e-9
     hand(w, RP["salter"], fish=4)
     assert "You salted 4 kg of fish with 1 kg of salt" in do(w, RP["salter"], do="make", what="salt fish")
-    r = N.spoil_rate(w.p, "salt fish", "store", "autumn", False)
+    r = GO.spoil_rate(w.p, "salt fish", "store", "autumn", False)
     assert abs(r - ITEMS["salt fish"]["spoil"]) < 1e-12                                   # well kept: its base (D2-272)
 
 

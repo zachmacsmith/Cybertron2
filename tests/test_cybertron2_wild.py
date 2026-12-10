@@ -10,7 +10,7 @@ import numpy as np
 import pytest
 
 from cybertron2.engine import day as DY
-from cybertron2.engine import night as N, schema as SC
+from cybertron2.engine import knowledge as KN, night as N, schema as SC
 from cybertron2.engine.data import RESOURCES
 from cybertron2.engine.world import World
 from cybertron2.engine.features.herding import state as HO
@@ -197,7 +197,7 @@ def test_a_trace_reads_one_way_to_a_practised_hunter_and_another_to_anyone_else(
     w.s["today"] = DY.blank_today()
     read = {}
     for who in ("Ann", "Tom"):
-        pr = PC.practised(HR.Mind(w, who))
+        pr = KN.practised(HR.Mind(w, who))
         read[who] = [f["text"] for f in PC.facts(HR.Here(w, who)) if (f.get("knows") or f.get("lay")) == "hunt" and SG.readable(f, pr)]
     assert any("sounder of about 9" in t for t in read["Ann"]) and not any("turf" in t for t in read["Ann"])
     assert any("turf" in t for t in read["Tom"]) and not any("sounder" in t for t in read["Tom"])
@@ -358,7 +358,7 @@ def test_the_voles_numbers_show_as_signs_read_two_ways(generated):
     w.s["today"] = DY.blank_today()
     read = {}
     for who in ("Ann", "Tom"):
-        pr = PC.practised(HR.Mind(w, who))
+        pr = KN.practised(HR.Mind(w, who))
         read[who] = [f["text"] for f in PC.facts(HR.Here(w, who)) if "#wildp" in (f.get("sign") or "") and SG.readable(f, pr)]
     assert any("thick with voles" in t for t in read["Ann"]) and any("kestrels" in t for t in read["Tom"])
 
@@ -374,7 +374,7 @@ def _two(generated):
 def _read(w, who, mark):
     from cybertron2.engine import here as HR, perceive as PC, signs as SG
     w.s["today"] = DY.blank_today()
-    pr = PC.practised(HR.Mind(w, who))
+    pr = KN.practised(HR.Mind(w, who))
     return [f["text"] for f in PC.facts(HR.Here(w, who)) if mark in (f.get("sign") or "") and SG.readable(f, pr)
             and (not f.get("only") or who in f["only"])]
 

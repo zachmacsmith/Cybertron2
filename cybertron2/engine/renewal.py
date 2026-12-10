@@ -27,6 +27,22 @@ NIGHTLY = ("fast", "threshold", "periodic", "seasonal")          # regrown by ni
 RESPONSES = {"proportional": 1.0, "hyperstable": 0.4, "hyperdepleted": 2.0}     # calibrate
 
 
+def slow_season(season) -> bool:
+    """Whether stocks come back slowly in this season (regrow_winter): the winter."""
+    return season == "winter"
+
+
+def regrow(p, reg, S, K, r, winter) -> float:
+    """A night's regrowth of a stock by its renewal rule (D4-7): logistic at its rate (slowed in winter), a fast stock also refilling 1% of
+    its gap, a threshold stock not at all below its threshold share. Pure: the engine and the capacity model both use it."""
+    if K <= 0:
+        return S
+    if reg == "threshold" and S < float(p["game_threshold"]) * K:
+        return S
+    rate = r * (float(p["regrow_winter"]) if winter else 1.0)
+    return round(min(K, S + rate * S * (1 - S / K) + (0.01 * (K - S) if reg == "fast" else 0)), 4)
+
+
 def rule(name):
     def wrap(fn):
         RULES[name] = fn
@@ -36,14 +52,12 @@ def rule(name):
 
 @rule("fast")
 def fast(p, res, ctx):
-    from cybertron2.engine import night as NI
-    return NI.regrow(p, "fast", res["S"], res["K"], res["r"], ctx.get("winter", False))
+    return regrow(p, "fast", res["S"], res["K"], res["r"], ctx.get("winter", False))
 
 
 @rule("threshold")
 def threshold(p, res, ctx):
-    from cybertron2.engine import night as NI
-    return NI.regrow(p, "threshold", res["S"], res["K"], res["r"], ctx.get("winter", False))
+    return regrow(p, "threshold", res["S"], res["K"], res["r"], ctx.get("winter", False))
 
 
 @rule("periodic")
@@ -51,7 +65,6 @@ def periodic(p, res, ctx):
     """A stock that comes at its time (a fish run, D4-7): in its seasons the stock is drawn toward its run's capacity (`run_K`) at
     `run_r` a night; out of them the run leaves at the same rate, back toward the resident stock, which itself regrows as a fast
     stock toward K."""
-    from cybertron2.engine import night as NI
     S, K = float(res["S"]), float(res["K"])
     if ctx.get("season") in (res.get("run_seasons") or []):
         target = float(res.get("run_K", K))
@@ -62,7 +75,7 @@ def periodic(p, res, ctx):
         return round(max(target, S - rr * (S - target)), 4)
     if target > K:                                         # the run arriving
         return round(min(target, S + rr * (target - S)), 4)
-    return NI.regrow(p, "fast", S, K, float(res.get("r", 0.3)), ctx.get("winter", False))
+    return regrow(p, "fast", S, K, float(res.get("r", 0.3)), ctx.get("winter", False))
 
 
 @rule("seasonal")

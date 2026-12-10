@@ -290,7 +290,11 @@ READS = {  # per record kind: places that reach it from outside its owner
 # two-way core modules 10 -> 9 (DA-25 2c): no feature imports agreements.py (the offers and acceptances of a meeting on the road
 # moved from roads into agreements, which day already calls; agreements stays a caller of farming for land legs).
 # two-way core modules 9 -> 8 (DA-25 2c): the livelihood bots are a feature (engine/features/bots/), not a core module.
-OTHER = {"two-way core modules": 8, "imports inside functions": 260, "wild imports out of its folder": 124, "modules wild imports": 32, "wild slot kinds": 19,
+# two-way core modules 8 -> 7 (DA-25 2d): no feature imports night.py (a good's spoiling a night is the goods' owner's, a stock's
+# slow season and regrowth renewal's: pure rules the features and the capacity model asked night for); inner imports 260 -> 257.
+# two-way core modules 7 -> 6 (DA-25 2d): no feature imports perceive.py (the techniques one reads signs by are knowledge's, built
+# on its curve; remembering how bare a place is, a write to one's mind, is the minds' owner's).
+OTHER = {"two-way core modules": 6, "imports inside functions": 257, "wild imports out of its folder": 124, "modules wild imports": 32, "wild slot kinds": 19,
          "core reads of the packages": 41,
          "woods imports out of its folder": 7, "modules woods imports": 7, "woods slot kinds": 5}
 

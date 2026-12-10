@@ -159,7 +159,7 @@ def forage(here, mind, tech, key, place_name, out, mult, y, a) -> tuple:
     """Gathering wild food (D2-200): what is in season on the parcel, by how much stands and how easy each is, more of what one looks
     for; each kind into its good. Mushrooms gathered by one who does not know them may make one ill (D2-201): by a practised gatherer
     seldom, an expert never."""
-    from cybertron2.engine import perceive as PC
+    from cybertron2.engine import knowledge as KN, minds as MD
     par = here.parcels()[key]
     kinds = {k: r for k, r in sorted(par["res"].items()) if (RESOURCES.get(k) or {}).get("plant")}
     want = _wanted_plants(a.get("looking for"), kinds)
@@ -184,7 +184,7 @@ def forage(here, mind, tech, key, place_name, out, mult, y, a) -> tuple:
         here.apply("create", dst=out, item=item, qty=take, why=tech)
         got[item] = round(got.get(item, 0.0) + take, 2)
         food += take * float(ITEMS[item]["food"])
-    PC.remember_land(mind, here.day, key, "wild food", "good" if total / budget > 0.5 else "thin", "found")
+    MD.remember_land(mind, here.day, key, "wild food", "good" if total / budget > 0.5 else "thin", "found")
     if not got:
         return 0.0, f"You found nothing in season to gather at {place_name}."
     word = f"You gathered {', '.join(f'{v:g} {k}' for k, v in sorted(got.items()))} at {place_name}"
@@ -192,7 +192,7 @@ def forage(here, mind, tech, key, place_name, out, mult, y, a) -> tuple:
     for k, take in ((k, got.get(PL.PLANTS[k]["item"], 0.0)) for k in kinds if PL.PLANTS[k].get("poison")):
         if take <= 0:
             continue
-        know = PC.practised(mind)
+        know = KN.practised(mind)
         p = 0.0 if f"expert:{tech}" in know else float(PL.PLANTS[k]["poison"]) * (0.25 if tech in know else 1.0)
         if rng.random() < p * min(1.0, take):
             here.apply("harm", person=here.name, hunger=max(-2, int(here._w.s["people"][here.name].get("hunger", 0)) - 1))

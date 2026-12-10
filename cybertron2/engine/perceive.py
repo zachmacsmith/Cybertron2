@@ -294,25 +294,6 @@ def knack(mind, f) -> float:
     return 1.0 if KN.basic(k, mind.packs) else 0.5                                        # ordinary hands read basic work's signs as usual
 
 
-def practised(mind) -> set:
-    """The techniques one reads signs by (a row's `knows`): trades one knows, and basic work long practised, with the work a
-    technique `reads_as` (one who stalks deer reads a hunter's signs)."""
-    out = {"elder"} if (getattr(mind, "person", None) or {}).get("stage") == "elder" else set()   # the old remember (L4)
-    for f in PKG.hook("signs.practised"):                                           # a package's readings (`signs.practised`): one who fishes,
-        out |= f(mind)                                                         # a kind one knows well
-    for t, r in mind.know.items():
-        if t not in TECHNIQUES or not isinstance(r, dict) or r.get("level") != "known":
-            continue
-        if not KN.basic(t, mind.packs) or float(r.get("skill", KN.curve(t, mind.packs)[0])) >= KN.curve(t, mind.packs)[0] + 0.1:
-            out.add(t)
-            out.update(TECHNIQUES[t].get("reads_as") or [])                     # a way of a work reads its signs (the wild hunts: "hunt")
-            lo, hi = KN.curve(t, mind.packs)
-            if float(r.get("skill", lo)) >= lo + float(NOTICING.get("expert_at", 0.8)) * (hi - lo):   # the expert's reading (L3)
-                out.add(f"expert:{t}")
-                out.update(f"expert:{x}" for x in (TECHNIQUES[t].get("reads_as") or []))
-    return out
-
-
 def _when_keys() -> dict:
     return {k: PKG.ref(r) for k, r in PKG.slot("when")}
 
@@ -326,11 +307,6 @@ def eye(here, name) -> float:
 def land_word(draws):
     """What working a stock leaves one remembering of the land (D4-50): its row's `remembered`, if it has one."""
     return (RESOURCES.get(draws) or {}).get("remembered")
-
-
-def remember_land(mind, day, pid, what, state, how) -> None:
-    """What one knows of how bare a place is: seen as a sign, or found by working it (D4-50)."""
-    mind.store.setdefault("land", {})[f"{pid}|{what}"] = {"day": day, "state": state, "how": how}
 
 
 def _can_read(mind, f) -> bool:
@@ -351,7 +327,7 @@ def dawn(w) -> None:
             if e.get("only") is not None and name not in e["only"]:
                 continue
             if e.get("knows") or e.get("lay"):                                 # a dawn row read by those who know (u8 §2.2)
-                know = practised(mind) if know is None else know
+                know = KN.practised(mind) if know is None else know
                 if not SG.readable(e, know):
                     continue
             if e["text"] in t["dawn"]:
@@ -426,7 +402,7 @@ def evening(w, attend: dict, today: dict, skip=None) -> dict:
                         continue
                 elif f["text"] in (knows.get(f["thing"]) or {}).get("texts", []):
                     continue                                                    # already known as it is
-                if not SG.readable(f, practised(mind)):
+                if not SG.readable(f, KN.practised(mind)):
                     continue
                 if rng.random() < chance_of(w, name, f, tgt_raw):
                     cand.append((1.0 + f["salience"], f))
@@ -434,7 +410,7 @@ def evening(w, attend: dict, today: dict, skip=None) -> dict:
             if f.get("spot"):                                                  # every sign: the one noticing rule (D4-53, D4-75)
                 if f.get("only") is not None and name not in f["only"]:
                     continue
-                if f["text"] in t["dawn"] or f.get("peek") or not SG.readable(f, practised(mind)) or not _can_read(mind, f):
+                if f["text"] in t["dawn"] or f.get("peek") or not SG.readable(f, KN.practised(mind)) or not _can_read(mind, f):
                     continue
                 if f["about"] and f["about"][0] == f"person:{name}":
                     continue                                                    # oneself
@@ -445,7 +421,7 @@ def evening(w, attend: dict, today: dict, skip=None) -> dict:
                 continue
             if f["id"] in seen or f.get("actor") == name or f.get("peek") or not _can_read(mind, f):
                 continue
-            if (f.get("knows") or f.get("lay")) and not SG.readable(f, practised(mind)):
+            if (f.get("knows") or f.get("lay")) and not SG.readable(f, KN.practised(mind)):
                 continue                                                    # an expert's reading, or a lay one (signs.py)
             if f.get("dawn") and f["text"] in t["dawn"]:
                 continue
@@ -554,7 +530,7 @@ def evening(w, attend: dict, today: dict, skip=None) -> dict:
             if f.get("land"):
                 for sub in f["about"]:
                     if sub.startswith("parcel:"):
-                        remember_land(mind, here.day, sub[7:], f["land"][0], f["land"][1], "saw")
+                        MD.remember_land(mind, here.day, sub[7:], f["land"][0], f["land"][1], "saw")
             for sub in f["about"]:
                 b = mind.store["beliefs"].setdefault(sub, {"day": here.day, "lines": [], "ids": []})
                 if b["day"] != here.day:

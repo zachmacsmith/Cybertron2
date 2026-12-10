@@ -21,7 +21,8 @@ from cybertron2.engine import fuse as FUS, things as TH
 from cybertron2.engine.data import ITEMS, LANDMARKS, ROADS, TERRAIN
 from cybertron2.engine.errors import Refused
 from cybertron2.engine import layout as LY
-from cybertron2.engine import perceive as PC
+from cybertron2.engine import knowledge as KN
+from cybertron2.engine.here import Mind
 from cybertron2.engine import settle as ST
 from cybertron2.engine import signs as SG
 from cybertron2.engine.features.roads import signs as RS
@@ -312,7 +313,7 @@ def _notices(w, members, t, pos, ps):
     cover = stretch(w, road_id, pos)["terrain"] or "plain"
     sight = EV.visibility(w, road_id, sense="sight", cover=cover)
     for n in members:
-        know = PC.practised(PC.Mind(w, n))
+        know = KN.practised(Mind(w, n))
         eye = TH.eye(w, n)
         rng = w.rng("road-notice", w.d, n)
 
