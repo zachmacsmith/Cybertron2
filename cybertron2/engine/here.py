@@ -58,9 +58,6 @@ class Here:
     # ------------------------------------------------------------------ the weather where one is (D4-111)
     # Every weather query names its place; for one acting, the place is where they are (a node, or the road they are on). A call
     # about somewhere else names it (`at`).
-    def cold(self, day=None, at=None):
-        return self._w.cold(at or self.place, day)
-
     def rng(self, *parts):
         return self._w.rng(*parts)
 

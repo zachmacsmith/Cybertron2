@@ -8,6 +8,7 @@ from cybertron2.engine.features.wild import runs as RU
 from cybertron2.engine.features.wild import riverside as WRS
 from cybertron2.engine.features.wild import layer as WL
 from cybertron2.engine.data import WATER_WORKS
+from cybertron2.engine.features.weather import api as EV
 
 
 def is_weir(b) -> bool:
@@ -93,7 +94,7 @@ def _weir_wear(w, m, bid, b, flow) -> list:
     W = WATER_WORKS["weir"]
     E = W["wear"]
     node = b["node"]
-    ice = float(E["ice"]) if w.cold(node) else (float(E["thaw"]) if w.d >= 2 and w.cold(node, w.d - 1) and w.cold(node, w.d - 2) else 1.0)
+    ice = float(E["ice"]) if EV.cold(w, node) else (float(E["thaw"]) if w.d >= 2 and EV.cold(w, node, w.d - 1) and EV.cold(w, node, w.d - 2) else 1.0)
     high = flow in ("high", "spate", "flood")
     x = float(E["base"]) * float(E["water"][water_kind(w, m, b["parcel"])]) * float(E["flow"][flow]) * ice \
         * (float(E["gap_high"]) if high and gap(b) == "shut" else 1.0)

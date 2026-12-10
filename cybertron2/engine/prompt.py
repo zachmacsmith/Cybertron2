@@ -20,6 +20,7 @@ from cybertron2.engine.features.processing import api as PROC
 from cybertron2.engine.features.stores import api as SR
 from cybertron2.engine.features.herding import api as HG
 from cybertron2.engine.features.life import api as LF
+from cybertron2.engine.features.weather import api as EV
 
 SCHEMA = {
     "type": "object",
@@ -436,7 +437,7 @@ def saw_lines(mind) -> list:
 
 def _heat(here, b) -> float:
     """What its fire burns tonight, by the night's own rule (D4-93)."""
-    return N.house_heat(here.p, b, here.cold())
+    return N.house_heat(here.p, b, EV.cold_here(here))
 
 
 def _who(here, x) -> str:

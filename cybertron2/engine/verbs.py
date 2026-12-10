@@ -38,6 +38,7 @@ from cybertron2.engine.data import LIFE
 from cybertron2.engine.data import PHYSICS
 from cybertron2.engine.world import show_fine
 from cybertron2.engine.features.life import api as LF
+from cybertron2.engine.features.weather import api as EV
 
 # The registry (cybertron 1's action_registry): arguments, cost (units, a physics path, or "craft"), the line in the manual, and
 # `when` (only in a world with roads). The prompt's verb list and the reply schema are generated from it.
@@ -434,7 +435,7 @@ def _bury(here, cid, cairn, a) -> str:
     here.do(DE.dug_at, cid, {"done": done, "by": by, "day": here.day, "began": g.get("began", here.day)})
     left = here.grave_left(cid)
     return (f"You dug at the grave of {c['of']} at {spot}: {TH.grave_words(done)} (about {left} more unit{'s' if left != 1 else ''} "
-            f"of digging{' in the frozen ground' if here.cold() else ''}). Anyone can help dig it, and the work keeps for another day.")
+            f"of digging{' in the frozen ground' if EV.cold_here(here) else ''}). Anyone can help dig it, and the work keeps for another day.")
 
 
 def _dead_kinds(tech) -> tuple:

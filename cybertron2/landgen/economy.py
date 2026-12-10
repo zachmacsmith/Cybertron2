@@ -41,6 +41,7 @@ from cybertron2.engine.features.life import api as LF
 from cybertron2.engine.data import LIFE
 from cybertron2.engine.world import World
 from cybertron2.engine.world import load_spec
+from cybertron2.engine.features.weather import api as EV
 
 THRESHOLDS = {
     "region_share_refuse": 1.0,     # people / what the land keeps: above this, the region cannot feed itself in a year
@@ -188,7 +189,7 @@ def check(spec: dict) -> dict:
     hp = w.p["heat"]
 
     def night(nid):                                                            # a hearth's heat a night at the node (D4-111)
-        cold_n = sum(1 for d in range(w.d, w.d + days) if w.cold(nid, d))
+        cold_n = sum(1 for d in range(w.d, w.d + days) if EV.cold(w, nid, d))
         return ((days - cold_n) * float(hp["normal"]) + cold_n * float(hp["cold"])) / max(days, 1)
     timber_weight = float(ITEMS["timber"]["weight"]) / float(ITEMS["timber"]["heat"])
     burdens = {}

@@ -518,7 +518,7 @@ def context(here, pid, h=None, holder=_MAIN):
     Farming fills the crop's and the field's part (farming/signs.py: crop_context)."""
     holder, p = FM.sign_view(here, pid, holder, holder is _MAIN)
     cal = here.calendar()
-    x = SimpleNamespace(here=here, pid=pid, p=p, c=p.get("crop"), h=h, nm=p["name"], day=here.day, season=cal["season"], cold=here.cold(),
+    x = SimpleNamespace(here=here, pid=pid, p=p, c=p.get("crop"), h=h, nm=p["name"], day=here.day, season=cal["season"], cold=EV.cold_here(here),
                         weather=EV.weather_here(here), snow=EV.snow_lying_here(here))
     x.worked = {s.split(":", 1)[1] for e in here.events() if e.get("kind") == "work" for s in e.get("about") or [] if s.startswith("parcel:")}
     x.herds_on = lambda q: HG.herds_on(here, q, living=True)
@@ -550,7 +550,7 @@ def person_context(here, who):
     hh = w.household_of(who)
     bereaved = bool(hh) and any(not q["alive"] and q.get("died") is not None and here.day - int(q["died"]) <= 5 and n != who
                                 and n in w.s["institutions"][hh]["members"] for n, q in w.s["people"].items())
-    x = SimpleNamespace(who=who, a=a, stage=w.s["people"][who].get("stage", "adult"), cold=here.cold(), bereaved=bereaved,
+    x = SimpleNamespace(who=who, a=a, stage=w.s["people"][who].get("stage", "adult"), cold=EV.cold_here(here), bereaved=bereaved,
                         weapon=bool(w.weapon(who)))
     p = w.s["people"][who]
     x.babies = bool(LF.infants_of(w, who)) and p.get("sex") == "f"
@@ -601,7 +601,7 @@ def sky_context(here):
     return SimpleNamespace(climate=on, temp=e.get("temp", 10.0), low=e.get("low", 5.0), rain=e.get("rain", 0.0), wind=e.get("wind", 0.0),
                            turned=round(e.get("temp", 0.0) - e0.get("temp", 0.0), 2) if on else 0.0,
                            gale=float(EV.state(w).P["gale"]) if on else 99.0,
-                           cold=here.cold(), first_cold=here.cold() and (d == 0 or not here.cold(d - 1)), season=cal["season"], left=cal["left"],
+                           cold=EV.cold_here(here), first_cold=EV.cold_here(here) and (d == 0 or not EV.cold_here(here, d - 1)), season=cal["season"], left=cal["left"],
                            weather=EV.weather_here(here), snow=EV.snow_lying_here(here), since_heavy=EV.since_heavy_rain_here(here),
                            tomorrow=EV.weather_here(here, d + 1), storm_coming=_storm_coming(w, here.place, d),
                            dry_before=dry if d >= 5 else 0, wet_days=sum(1 for k in range(max(0, d - 4), d + 1) if EV.wet_here(here, k)),
@@ -947,7 +947,7 @@ def thing_context(w, c):
                         cause=str(person.get("cause") or "") if c.get("body") else "",
                         food=any(ITEMS.get(i, {}).get("food", 0) > 0 for i in items), meat="meat" in items,
                         seed=bool(seed), seed_words=" and ".join(seed[:2]),
-                        weather=wx, snow=EV.snow_lying(w, at), season=w.calendar()["season"], cold=w.cold(at), day=w.d,
+                        weather=wx, snow=EV.snow_lying(w, at), season=w.calendar()["season"], cold=EV.cold(w, at), day=w.d,
                         rained=not indoors and since(w, laid, lambda d: EV.wet(w, at, d) and EV.weather(w, at, d) != "snow"),
                         snowed_over=not indoors and since(w, laid + 1, lambda d: EV.weather(w, at, d) == "snow") and EV.snow_lying(w, at),
                         snow_laid=EV.snow_lying(w, at, laid),
@@ -1007,7 +1007,7 @@ def carcass_context(w, c):
                            bones=bones, starved=c.get("cause") == "starved", killed=c.get("cause") == "killed",
                            sick=c.get("cause") == "sick", kill_reading=_kill_reading(c.get("by"))[0],
                            expert_reading=_kill_reading(c.get("by"))[1], hide=c["goods"].get("hide", 0) > 0,
-                           meat=c["goods"].get("meat", 0) > 0, cold=w.cold(TH.where(w, c)), warm=not w.cold(TH.where(w, c)), weather=EV.weather(w, TH.where(w, c)),
+                           meat=c["goods"].get("meat", 0) > 0, cold=EV.cold(w, TH.where(w, c)), warm=not EV.cold(w, TH.where(w, c)), weather=EV.weather(w, TH.where(w, c)),
                            snow=EV.snow_lying(w, TH.where(w, c)), dogs=not on_road and any(b["node"] == c.get("node") and b["fittings"].get("dog")
                                                                             for b in w.s["buildings"].values()))
 
@@ -1021,7 +1021,7 @@ def event_context(here, nm, day, **kw):
     """The context of an event's bundle (D4-74): its place's name, how many days since, the weather and season on it now."""
     wx = EV.weather_here(here)
     x = SimpleNamespace(nm=nm, age=here.day - int(day), weather=wx, snow=EV.snow_lying_here(here), snowing=wx == "snow",
-                        wet=EV.wet_here(here), cold=here.cold(), warm=not here.cold(), season=here.calendar()["season"])
+                        wet=EV.wet_here(here), cold=EV.cold_here(here), warm=not EV.cold_here(here), season=here.calendar()["season"])
     x.__dict__.update(kw)
     return x
 
@@ -1109,7 +1109,7 @@ def night_context(w, e, role):
     b = w.s["buildings"][e["building"]]
     by = e.get("by")
     return SimpleNamespace(role=role, house=b["name"], structure=b["structure"], camp=b["structure"] == "camp",
-                           dog=bool(b["fittings"].get("dog")), riders=bool(e.get("riders")), weather=EV.weather(w, b["node"]), cold=w.cold(b["node"]),
+                           dog=bool(b["fittings"].get("dog")), riders=bool(e.get("riders")), weather=EV.weather(w, b["node"]), cold=EV.cold(w, b["node"]),
                            season=w.calendar()["season"], snow=EV.snow_lying(w, b["node"]),
                            armed=bool(by in w.s["people"] and w.weapon(by)))
 

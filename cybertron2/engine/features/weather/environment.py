@@ -37,6 +37,18 @@ def scheduled(w, day=None) -> bool:
     return CL.on(w) and not _fixed(w, day) and not any(int(sp["from"]) - 1 <= day <= int(sp["to"]) - 1 for sp in w.spec.get("spells") or [])
 
 
+def cold(w, at, day=None) -> bool:
+    """A cold night at a place (D4-111: the place is required, a node or a road): a spec's cold day; with the weather scheduler
+    (climate.py, D4-109) a night that freezes there; without, every winter night."""
+    place(w, at)
+    day = w.d if day is None else day
+    if day in w.cold_days:
+        return True
+    if CL.on(w):
+        return CL.frost(w, at, day)
+    return w.calendar(day)["season"] == "winter"
+
+
 def place(w, at):
     """Every weather query names its place (D4-111): a node or a road. There is no region-wide default; a caller with a place of its
     own (an agent's Here, a building, a container, a field, a traveller) passes it. Checked with the scheduler on or off."""
@@ -65,7 +77,7 @@ def weather(w, at, day=None) -> str:
         if u < acc:
             kind = k
             break
-    if kind in ("rain", "heavy rain") and w.cold(at, day):
+    if kind in ("rain", "heavy rain") and cold(w, at, day):
         kind = "snow"
     return kind
 
@@ -87,7 +99,7 @@ def snow_lying(w, at, day=None) -> bool:
     for d in range(day, -1, -1):
         if weather(w, at, d) == "snow":
             return thaw < int(ENV["snow_melt"])
-        if not w.cold(at, d):
+        if not cold(w, at, d):
             thaw += 1
             if thaw >= int(ENV["snow_melt"]):
                 return False

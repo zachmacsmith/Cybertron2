@@ -181,7 +181,7 @@ def rates(w, bid) -> dict:
     from cybertron2.engine import night as N
     b = w.s["buildings"][bid]
     goods = w.goods(b["stock"])
-    season, cold = w.calendar()["season"], w.cold(b["node"])
+    season, cold = w.calendar()["season"], EV.cold(w, b["node"])
     lv = b.get("level")
     if lv is not None and int(lv) <= 1:                                       # a failing store is the open (brief 4 §3)
         where = "open_wet" if EV.wet(w, b["node"]) else "open_dry"
@@ -218,7 +218,7 @@ def vermin_portions(w, bid) -> list:
     from cybertron2.engine.features.processing import api as PROC
     b = w.s["buildings"][bid]
     goods = w.goods(b["stock"])
-    pt = portions(b, goods, book_keeps(w, bid), w.calendar()["season"], w.cold(b["node"]))
+    pt = portions(b, goods, book_keeps(w, bid), w.calendar()["season"], EV.cold(w, b["node"]))
     out = [(x["item"], x["qty"], x["kind"]) for x in pt["portions"] if x["item"] in VERMIN]
     out += [(i, q, "floor") for i, q in pt["left"].items() if i in VERMIN]
     for cid, c in PROC.lots(w.s["containers"], bid).items():

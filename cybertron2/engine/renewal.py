@@ -121,7 +121,7 @@ def context(w, par, **base) -> dict:
             anomaly = {"temp": round(float(y["temp_total"]), 3), "wet": round(float(y["wet_total"]), 3), "era": y["era"]}
         if len(cache) > 4096:
             cache.clear()
-        cache[key] = {"place": node, "frost": w.cold(node), "snow": EV.snow_lying(w, node), "wet": EV.wet(w, node),
+        cache[key] = {"place": node, "frost": EV.cold(w, node), "snow": EV.snow_lying(w, node), "wet": EV.wet(w, node),
                       "weather": None if v is None else {k: v[k] for k in ("temp", "low", "rain", "wind", "storm") if k in v},
                       "anomaly": anomaly}
     return {**cache[key], "land": dict(par.get("land") or {}), **base}

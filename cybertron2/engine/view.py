@@ -29,7 +29,7 @@ def _now(here, mind) -> str:
     """The day and the weather, as anyone awake here sees them, and one's own means today."""
     a, cal = mind.person, here.calendar()
     return (f"## Now\n{cal['season'].capitalize()}, day {cal['day']} of the season ({cal['left']} left), day {here.day + 1} of these days"
-            + (", and cold" if here.cold() else "") + f": {EV.words_here(here)}. You have {here.units()} units of work today (saying "
+            + (", and cold" if EV.cold_here(here) else "") + f": {EV.words_here(here)}. You have {here.units()} units of work today (saying "
             f"something aloud takes one) and {a['messages']} private messages."
             + (f" You are worn out from yesterday's work: {here.tired()} unit{'s' if here.tired() != 1 else ''} fewer than you would have."
                if here.tired() else ""))                                       # yesterday's pushing on, felt (D4-108)

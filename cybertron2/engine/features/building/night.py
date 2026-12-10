@@ -31,7 +31,7 @@ def breaks(w, rec, levelled) -> None:
                 rec["breaks"].append(bid)
                 _paint_fades(w, bid, b)
             continue
-        q = float(p["breaks"]["cold" if w.cold(b["node"]) else "p"]) * float(p["breaks"]["structure"].get(b["structure"], 1.0))
+        q = float(p["breaks"]["cold" if EV.cold(w, b["node"]) else "p"]) * float(p["breaks"]["structure"].get(b["structure"], 1.0))
         if not b.get("unfinished") and b["condition"] > 0 and w.rng("break", w.d, bid).random() < q:
             BL.lost_condition(w, b["node"], bid)
             BL.broke(w, b["node"], bid, to=b["condition"])
@@ -59,7 +59,7 @@ def wear(w, bid, b, p) -> bool:
     lab = EV.weather(w, node)
     v = EV.values(w, node) or {}
     causes = []
-    if w.cold(node):
+    if EV.cold(w, node):
         causes.append("frost")
     if lab == "heavy rain":
         causes.append("heavy rain")

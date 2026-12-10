@@ -177,19 +177,6 @@ class World:
     def year_days(self) -> int:
         return 4 * self.season_len
 
-    def cold(self, at, day=None) -> bool:
-        """A cold night at a place (D4-111: the place is required, a node or a road): a spec's cold day; with the weather scheduler
-        (climate.py, D4-109) a night that freezes there; without, every winter night."""
-        from cybertron2.engine.features.weather import api as CL
-        from cybertron2.engine.features.weather import api as EV
-        EV.place(self, at)
-        day = self.d if day is None else day
-        if day in self.cold_days:
-            return True
-        if CL.on(self):
-            return CL.frost(self, at, day)
-        return self.calendar(day)["season"] == "winter"
-
     # ------------------------------------------------------------------ places
     def node_of(self, pid):
         return self.s["parcels"][pid]["node"]
