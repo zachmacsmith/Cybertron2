@@ -294,7 +294,9 @@ READS = {  # per record kind: places that reach it from outside its owner
 # on its curve; remembering how bare a place is, a write to one's mind, is the minds' owner's).
 # two-way core modules 6 -> 5 (DA-25 2d): no feature imports layout.py (the parcel graph's geometry moved down to parcel_graph.py,
 # a leaf; a building's tier in words to building; counting in words to amounts.py).
-OTHER = {"two-way core modules": 5, "imports inside functions": 257, "wild imports out of its folder": 115, "modules wild imports": 32, "wild slot kinds": 19,
+# core modules standing on a feature (DA-25 R3 read through core imports; tools/arch_measure.stands_on_feature), new 10 Dec: 11 (acting,
+# book, fuse, here, knowledge, memory, modifiers, settle, signs, things, verbs), e.g. here -> book -> building.
+OTHER = {"core modules standing on a feature": 11, "two-way core modules": 5, "imports inside functions": 257, "wild imports out of its folder": 115, "modules wild imports": 32, "wild slot kinds": 19,
          "core reads of the packages": 41,
          "woods imports out of its folder": 7, "modules woods imports": 7, "woods slot kinds": 5}
 
@@ -342,7 +344,7 @@ def test_reads_outside_each_owner_only_fall():
 
 def test_the_structure_measures_only_fall():
     s, m = M.package_imports("engine/features/wild")
-    got = {"two-way core modules": len(M.two_way()), "imports inside functions": M.imports_inside_functions(),
+    got = {"core modules standing on a feature": len(M.stands_on_feature()), "two-way core modules": len(M.two_way()), "imports inside functions": M.imports_inside_functions(),
            "wild imports out of its folder": s, "modules wild imports": m, "wild slot kinds": M.slot_kinds(),
            "core reads of the packages": M.package_reads()}
     ws, wm = M.package_imports("engine/features/woods")
