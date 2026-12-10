@@ -275,7 +275,8 @@ READS = {  # per record kind: places that reach it from outside its owner
 # inside functions 278 -> 263 (the lane's 276 -> 261); core reads of the packages 42 -> 41 (the lane's -1); the wild's imports out
 # of its folder 111 -> 112 (its vermin asks processing's is_lot); weather, stores and building: process.py, once core, is a feature
 # module (weather and stores: core -1, features +1; building: core -1).
-OTHER = {"two-way core modules": 15, "imports inside functions": 263, "wild imports out of its folder": 112, "modules wild imports": 32, "wild slot kinds": 19,
+# two-way core modules 15 -> 14 (DA-25 2b): no feature imports world.py (the words it wrote moved down to amounts.py).
+OTHER = {"two-way core modules": 14, "imports inside functions": 263, "wild imports out of its folder": 112, "modules wild imports": 32, "wild slot kinds": 19,
          "core reads of the packages": 41,
          "woods imports out of its folder": 7, "modules woods imports": 7, "woods slot kinds": 5}
 
