@@ -9,7 +9,8 @@ modules:
   cybertron2/engine/features/wild/__init__.py:
     - {lines: 8, part: the package's docstring, to: retire}
   cybertron2/engine/features/wild/acts.py:
-    - {lines: 75, part: 'the hunt''s, den''s, young''s, colony''s, shut''s and watch''s handlers become faces of gather, work and guard; the leader and the led-beast check', to: game}
+    - {lines: 50, part: "the hunt's, den's and young's handlers become faces of gather; the leader and the led-beast check", to: hunting}
+    - {lines: 25, part: "the dam's, shut's and watch's handlers become faces of work and guard; the beast met at its kill", to: game}
     - {lines: 40, part: 'a run adding fish to any water craft''s work; a water parcel''s readiness (ice, a run passing); the gap condition', to: fishing}
     - {lines: 10, part: pest work and guard handlers, to: pests}
     - {lines: 6, part: the gather handler, to: foraging}
@@ -67,7 +68,8 @@ modules:
     - {lines: 5, part: the gaps a structure leaves by its material, to: structures}
     - {lines: 6, part: 'the seasons'' names: the calendar''s', to: kernel}
   cybertron2/engine/features/wild/layer.py:
-    - {lines: 165, part: 'the seed''s ten-year history, the keyed draws, the band at a place, the reach of a hunt, the chance and Poisson helpers', to: game}
+    - {lines: 125, part: "the seed's ten-year history, the keyed draws, the band at a place, the reach of a range", to: game}
+    - {lines: 40, part: "the chance and Poisson helpers of the take rule", to: hunting}
     - {lines: 115, part: 'the night as one function of fifteen steps: each is a registered step with `after` under its feature (R21); the weather fallback to seasonal means (R6); the model cache rebuilt from the land summary; the old hunt renamed', to: retire}
     - {lines: 23, part: turning the food web's eaten crops and stores into shares of the real ones, to: pests}
     - {lines: 8, part: hens seeded in each house, to: herding}
