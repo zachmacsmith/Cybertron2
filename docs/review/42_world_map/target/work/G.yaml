@@ -1,0 +1,201 @@
+map_files:
+- features/perception.yaml
+- features/prompt.yaml
+- features/webs.yaml
+- tables/_internal_G_perception_prompt.yaml
+- tables/founder_lines.yaml
+- tables/given_names.yaml
+- tables/noticing.yaml
+- tables/prompt_core.yaml
+- tables/shown_to.yaml
+- tables/signs.yaml
+- webs.yaml
+fields: []
+top_level: []
+day_keys:
+- day_seen
+- heard
+- watch
+verbs:
+- watch
+- name
+modules:
+- 'cybertron2/engine/core.py  # 136 lines'
+- 'cybertron2/engine/founders.py  # 2029 lines'
+- 'cybertron2/engine/here.py  # 668 lines'
+- 'cybertron2/engine/iface.py  # 448 lines'
+- 'cybertron2/engine/names.py  # 14 lines'
+- 'cybertron2/engine/perceive.py  # 782 lines'
+- 'cybertron2/engine/prompt.py  # 629 lines'
+- 'cybertron2/engine/rows/senses.py  # 37 lines'
+- 'cybertron2/engine/signs.py  # 1171 lines'
+- 'cybertron2/engine/tags.py  # 86 lines'
+- 'cybertron2/engine/view.py  # 231 lines'
+tables:
+- cybertron2/engine/core.py:CORE
+- cybertron2/engine/founders.py:DROP
+- cybertron2/engine/founders.py:NB
+- cybertron2/engine/founders.py:PREFIXES
+- cybertron2/engine/founders.py:SOURCE
+- cybertron2/engine/iface.py:LEVEL_ORDER
+- cybertron2/engine/iface.py:WHO
+- cybertron2/engine/names.py:FEMALE
+- cybertron2/engine/names.py:MALE
+- cybertron2/engine/perceive.py:ROUTINE
+- cybertron2/engine/perceive.py:SPEECH
+- cybertron2/engine/rows/senses.py:NOTICING
+- cybertron2/engine/signs.py:BROKE
+- cybertron2/engine/signs.py:BURIAL
+- cybertron2/engine/signs.py:CARCASS
+- cybertron2/engine/signs.py:FIGHT
+- cybertron2/engine/signs.py:FIRE
+- cybertron2/engine/signs.py:HUNTED
+- cybertron2/engine/signs.py:NIGHT
+- cybertron2/engine/signs.py:PASTURE
+- cybertron2/engine/signs.py:PERSON
+- cybertron2/engine/signs.py:SEED_GOODS
+- cybertron2/engine/signs.py:SKY
+- cybertron2/engine/signs.py:THING
+- cybertron2/engine/signs.py:WAY
+- cybertron2/engine/signs.py:WILD
+issues:
+- id: feature:perception#1
+  text: All 18 sign bundles left in the central signs file read another feature's state (the sky is weather's, a person's look is body's and life's, things and carcasses are things' and the wild's, the
+    night's and a fight's are conflict's). If they move to their features, perception keeps only the gatherer and the roll. Is that the intended end?
+- id: feature:perception#2
+  text: The noticing rule (own x visibility x presence x attention x the eye) lives in the things module, and visibility in weather. Should the rule be perception's, with things and weather only answering
+    their own factor?
+- id: feature:perception#3
+  text: 'Signs are gathered three different ways today: direct calls to five features in a fixed order, named hooks used only by the wild, and rows read from data. One way (every feature registers bundles
+    with a context builder) would remove perception''s imports of other features.'
+- id: feature:perception#4
+  text: Noticing shuts an open gate for a member of the holding household. That is a physical act chosen by the engine, not the person; the senses guide forbids writing acts a person did not choose. Keep,
+    or make it a standing rule of the household?
+- id: feature:perception#5
+  text: A person's given names (names.py) are placed here only because the file was in this share; they belong with life (births) and the people generator.
+- id: feature:perception#6
+  text: The watch verb sets the day's attention, doubles what one learns from seeing a craft done, and is filed in the code under 'learning from others'. Its better home may be knowledge.
+- id: feature:perception#7
+  text: 'The name verb has two faces: naming an heir or head (households) and naming a tagged herd or thing (tags, here). One verb, two features.'
+- id: feature:perception#8
+  text: 'Touch is a fourth sense in the rows (over 40 rows: cold, wet, a blow, the spade''s work) but only sight, sound and smell are named in the design; touch never carries beyond the spot.'
+- id: feature:perception#9
+  text: The day's working record lists a key 'heard' that no code writes; what a person heard is kept in their mind's today instead. The key can be retired.
+- id: feature:perception#10
+  text: The place view (Here) has about 150 methods, most of them one-line passes to things, the book, claims and the wild; it is the engine's permission wall rather than perception. Should it be the kernel's?
+- id: feature:perception#11
+  text: 'From things (dissolved): things.py still holds four matters in one file (noticing, descriptions, the dead, set gear in words); the map places the file here and the dead''s and set gear''s operations
+    and queries with life and the wild.'
+- id: feature:prompt#1
+  text: 'The founders'' file holds lore for every feature: about 1,575 of its 2,029 lines are another feature''s content, filled from that feature''s own tables. A feature added today must edit this file
+    to be known to anyone. Should each feature give its own line templates, with the prompt keeping only the context, the cap and the drop order?'
+- id: feature:prompt#2
+  text: Founders' lines are knowledge seeded into minds at world build, not something told each morning. Is their machinery the prompt's, or knowledge's (lore) and world building's?
+- id: feature:prompt#3
+  text: Salt making, milling, baking and cord making have founders' lines and crafts but no feature of their own in the list; their lines are counted under processing, the wild (where the mill's code sits)
+    and gear. Say if any should be a feature.
+- id: feature:prompt#4
+  text: Some founders' lines wait on mechanics that are not built (retting fouling water, timber seasoning, bone hooks); each checks the code for the mechanic and stays silent. These are a list of promised
+    mechanics kept in the prompt.
+- id: feature:prompt#5
+  text: 'The morning message has no registry: its sections for the house, the beasts, the family and things are written in the prompt''s own files and reach into herding, stores, processing, gear, farming
+    and building directly. The same seam as signs: should each feature give its ''here, as you see it'' lines?'
+- id: feature:prompt#6
+  text: The frame's 12 lines state facts of the body, the hearth, claims, households and knowledge; a world with a pack switched off has only two hand-written variants (no children, no households). Should
+    a frame line belong to the feature it describes, so a world without that feature drops it?
+- id: feature:prompt#7
+  text: 'Two reply formats exist: the reply lines in the frame (core.py) and an older block (REPLY_LINES in prompt.py). The older one looks unused and could be deleted.'
+- id: feature:webs#1
+  text: Which of the 13 are true webs? By the agreed design only four things propagate (water, the senses, adjacency spread, contact); weather is a fact at a place, not a web, and herds wandering is movement
+    of a thing.
+- id: feature:webs#2
+  text: 'Within the day or once a night: the senses must be answered inside the day''s steps, which makes the web a query as much as a step.'
+- id: table:founder_lines#1
+  text: The templates are functions found by their names (two letters and a number), not rows; which feature a line is about is nowhere recorded, and the counts here are estimates by group.
+- id: table:founder_lines#2
+  text: 'Which person gets which line is split: the livelihood rows list line ids by band and specialism (livelihoods), the base, people and head''s sets are written in the founders'' file, and the drop
+    order names single lines by id.'
+- id: table:given_names#1
+  text: Placed with perception only because the file was in this share; it is life's (naming a child at birth) and the people generator's. A world's culture might give its own list.
+- id: table:noticing#1
+  text: 'This is a parameter block, not rows contributed by features: only presence''s cases are open-ended (a craft''s ''draws'' picks the case), so a feature adding a kind of work may need to add a presence
+    case. Is presence a column of the craft instead?'
+- id: table:noticing#2
+  text: 'The rule''s inputs are spread over four places (this block, the weather''s block, the covers, the things table). A sense as a web would gather them: what weakens sight, sound and smell per step
+    and per condition.'
+- id: table:noticing#3
+  text: Smell has no visibility at all (weather, night and cover do not change it; no wind direction). Sound is masked by loudness at the hearer's place, not along the way.
+- id: table:prompt_core#1
+  text: Each frame line states one feature's fact (eating each night is the body's, the fire at the hearth is building's, claims are claims'). They are numbered and fixed in one list; a world without a
+    feature keeps its line unless a variant was written by hand.
+- id: table:prompt_core#2
+  text: The reply format (what each key of a reply means) is a second fixed list beside this one, with one line per channel (acts, tell and say, offers, attend, rules, notes, memory); it is the same kind
+    of table and is not in a registry either.
+- id: table:shown_to#1
+  text: The conditions test life stage, headship and holdings; each is a query on another feature. The table is the right shape (features register a named condition) and only its nine central rows are in
+    the wrong place.
+- id: table:signs#1
+  text: 'Three shapes of sign row exist: the central shape (a condition as code), the wild''s two helper shapes (the condition is the phase the row sits under), and the covers'' ambient tuples. One row
+    type would need conditions to be named, not code.'
+- id: table:signs#2
+  text: A row's condition and words are code that reads a context built elsewhere (the central context reads the parcel, the crop, the herd, the weather and the day's events at once). To move a bundle to
+    its feature, the feature must build its own context; farming, herding and building already do.
+- id: table:signs#3
+  text: The bundle of signs for a person's look (hungry, wounded, with child, carrying a load, bloodied from butchering) reads body, life, herding, the wild and care. Whose is it?
+- id: table:signs#4
+  text: Pasture rows (grass grazed bare, dung lying thick) read the land's grass stock and are gated on a herd being there; land's or herding's?
+- id: table:signs#5
+  text: The journal already lists sign tables by name across the central file and feature folders and refuses two with one name. That is the nearest thing to a registry today; the gatherer does not use
+    it.
+- id: web:sight#1
+  text: A sign plain enough (own at least 0.8) is seen from anywhere at the place, however many parcels away; below that, only from next door. Should sight count steps and what stands between, as sound
+    does?
+- id: web:sight#2
+  text: 'The proposed computed link ''one place can sense another'' (ontology: senses) has no code. A fire''s glow or smoke seen from the next village would need it.'
+- id: web:sound#1
+  text: 'Steps are counted over every neighbour link alike: a wood between does not muffle more than open pasture; only the covers at the two ends matter.'
+- id: web:sound#2
+  text: Loudness masks at the listener's parcel for the whole day, not at the time of the sound.
+- id: web:smell#1
+  text: No wind direction exists, so a smell reaches all sides alike. Weather holds wind strength per place; a direction would be a new fact.
+- id: web:smell#2
+  text: Rain, cold and frost are written into single rows' conditions (dung does not smell in the cold) instead of into the web.
+- id: web:touch_and_traces_at_a_spot#1
+  text: 'Marks at a place are kept three ways: dated records on the parcel or building (one per kind, overwritten), things lying at a spot, and the wild''s own trace store. The mark family in the ontology
+    would be one home for them; only road traces are a record of their own today.'
+- id: web:signs_along_a_road#1
+  text: The road runs its own copy of the noticing roll (0.3 x fade x snow x sight x eye) instead of the one rule. Same web as sight at a place, with stretches as the steps?
+- id: web:night_calls#1
+  text: Only a raid on a house is a source at a place today. A house fire is named as waiting; a beast at the fold, a flood and a birth are not sources.
+- id: web:night_calls#2
+  text: Detection uses the one noticing rule for neighbours but fixed chances from the fuse table for the watcher, the dog and those inside.
+- id: web:weather#1
+  text: A storm does travel, but only inside the weather generator's own map coordinates, not along any link the kernel knows. If fire or smoke are to follow the wind, wind needs a direction and the storm's
+    path a home.
+- id: web:weather#2
+  text: Weather is per place; the wild keeps its own weather memory per area. Two readings of one sky.
+- id: web:water_downstream#1
+  text: 'Water as a quantity is not carried: flow is worked out at each village from rain remembered over its catchment, not passed down the links. Nothing made upstream (fouling from retting, a dam''s
+    holding back, a mill''s hatches other than for fish) reaches downstream; a founders'' line about retting fouling the water waits on this.'
+- id: web:water_downstream#2
+  text: 'What does move along the downhill links is fish (conserved: what a weir takes does not arrive below). That is the one true ''move'' web in the engine; should water, silt and fouling use the same
+    links?'
+- id: web:wild_dispersal#1
+  text: 'This web is private to the wild: its areas are not places in the kernel''s sense and its links are not next_to. A fire or a blight spreading over the land would need the same graph.'
+- id: web:herds_wandering#1
+  text: A herd's walk is its own stepping code over the same neighbour links the senses use; a shared 'move along next_to, checked by what stands on the line' would serve herds, wild groups on parcels and
+    people.
+- id: web:sickness#1
+  text: 'People do not sicken: there is no illness of the body, from another person, bad water or spoiled food beyond hunger and wounds. The ontology''s ''sicken'' form for a body has no user.'
+- id: web:sickness#2
+  text: Crop blight and pests are levels per area or parcel, not a spread along links.
+- id: web:speech_and_news#1
+  text: Speech aloud reaches everyone at the place or in the building with certainty, while a shout in the night goes by the sound web. Should plain speech be a sound too (overheard next door, lost in a
+    gale)?
+- id: web:speech_and_news#2
+  text: Names given to things travel the same way (the namer, those present, the household) and are kept in each mind.
+- id: web:fire#1
+  text: 'Fire does not cross a parcel line, burn a standing crop, a wood or a heath, start from a hearth or lightning, or follow the wind. Each is new: this is the web the ''spread'' kind and the forms
+    (damage, destroy, set back) were proposed for.'
+- id: web:fire#2
+  text: Smoke as its own copy web (seen from far, smelt downwind) does not exist; it is a flag on the parcel and two rows of the fire's bundle.

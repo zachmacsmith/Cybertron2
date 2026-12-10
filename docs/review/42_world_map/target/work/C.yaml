@@ -1,0 +1,233 @@
+map_files:
+- types/wild_area.yaml
+- features/wild.yaml
+- tables/_internal_C_wild.yaml
+- tables/wild_crafts.yaml
+- tables/wild_diseases.yaml
+- tables/wild_foods.yaml
+- tables/wild_gear_words.yaml
+- tables/wild_items.yaml
+- tables/wild_kinds.yaml
+- tables/wild_loads.yaml
+- tables/wild_markers.yaml
+- tables/wild_methods.yaml
+- tables/wild_near_people.yaml
+- tables/wild_plants.yaml
+- tables/wild_scares.yaml
+- tables/wild_signs.yaml
+- tables/wild_weir_parts.yaml
+fields: []
+top_level:
+- wild
+day_keys:
+- parties
+- party_acts
+verbs: []
+modules:
+- 'cybertron2/engine/features/wild/__init__.py  # 8 lines'
+- 'cybertron2/engine/features/wild/acts.py  # 141 lines'
+- 'cybertron2/engine/features/wild/api.py  # 70 lines'
+- 'cybertron2/engine/features/wild/areas.py  # 189 lines'
+- 'cybertron2/engine/features/wild/bot.py  # 540 lines'
+- 'cybertron2/engine/features/wild/carrion.py  # 101 lines'
+- 'cybertron2/engine/features/wild/conditions.py  # 242 lines'
+- 'cybertron2/engine/features/wild/diseases.py  # 52 lines'
+- 'cybertron2/engine/features/wild/ecology.py  # 514 lines'
+- 'cybertron2/engine/features/wild/foraging.py  # 203 lines'
+- 'cybertron2/engine/features/wild/gear.py  # 201 lines'
+- 'cybertron2/engine/features/wild/groups.py  # 713 lines'
+- 'cybertron2/engine/features/wild/herd_sickness.py  # 75 lines'
+- 'cybertron2/engine/features/wild/hunting.py  # 488 lines'
+- 'cybertron2/engine/features/wild/kinds.py  # 926 lines'
+- 'cybertron2/engine/features/wild/layer.py  # 311 lines'
+- 'cybertron2/engine/features/wild/loads.py  # 100 lines'
+- 'cybertron2/engine/features/wild/methods.py  # 382 lines'
+- 'cybertron2/engine/features/wild/mills.py  # 151 lines'
+- 'cybertron2/engine/features/wild/notices.py  # 89 lines'
+- 'cybertron2/engine/features/wild/package.py  # 59 lines'
+- 'cybertron2/engine/features/wild/parties.py  # 203 lines'
+- 'cybertron2/engine/features/wild/pests.py  # 147 lines'
+- 'cybertron2/engine/features/wild/placed.py  # 356 lines'
+- 'cybertron2/engine/features/wild/plants.py  # 134 lines'
+- 'cybertron2/engine/features/wild/renewal.py  # 36 lines'
+- 'cybertron2/engine/features/wild/river.py  # 497 lines'
+- 'cybertron2/engine/features/wild/riverside.py  # 356 lines'
+- 'cybertron2/engine/features/wild/rows.py  # 166 lines'
+- 'cybertron2/engine/features/wild/runs.py  # 428 lines'
+- 'cybertron2/engine/features/wild/seed.py  # 18 lines'
+- 'cybertron2/engine/features/wild/setgear.py  # 234 lines'
+- 'cybertron2/engine/features/wild/signs.py  # 640 lines'
+- 'cybertron2/engine/features/wild/site_acts.py  # 74 lines'
+- 'cybertron2/engine/features/wild/sites.py  # 174 lines'
+- 'cybertron2/engine/features/wild/switches.py  # 99 lines'
+- 'cybertron2/engine/features/wild/vermin.py  # 235 lines'
+- 'cybertron2/engine/features/wild/view.py  # 57 lines'
+- 'cybertron2/engine/features/wild/water.py  # 215 lines'
+- 'cybertron2/engine/features/wild/weir.py  # 263 lines'
+- 'cybertron2/engine/features/wild/willow.py  # 74 lines'
+tables:
+- cybertron2/engine/features/wild/api.py:LAZY
+- cybertron2/engine/features/wild/ecology.py:SEASON_T
+- cybertron2/engine/features/wild/groups.py:SIZE_ORDER
+- cybertron2/engine/features/wild/kinds.py:BODY
+- cybertron2/engine/features/wild/kinds.py:CARCASS_PULL
+- cybertron2/engine/features/wild/kinds.py:CAT
+- cybertron2/engine/features/wild/kinds.py:DISEASES
+- cybertron2/engine/features/wild/kinds.py:DISEASE_SIGNS
+- cybertron2/engine/features/wild/kinds.py:EATEN_SIGNS
+- cybertron2/engine/features/wild/kinds.py:EXPERT_KILL
+- cybertron2/engine/features/wild/kinds.py:EXPERT_SIGNS
+- cybertron2/engine/features/wild/kinds.py:FAT_WORDS
+- cybertron2/engine/features/wild/kinds.py:FOOD
+- cybertron2/engine/features/wild/kinds.py:HUNT
+- cybertron2/engine/features/wild/kinds.py:HUNTED
+- cybertron2/engine/features/wild/kinds.py:HUNT_NOTICES
+- cybertron2/engine/features/wild/kinds.py:KINDS
+- cybertron2/engine/features/wild/kinds.py:KLEIBER
+- cybertron2/engine/features/wild/kinds.py:LEGENDS
+- cybertron2/engine/features/wild/kinds.py:LOADS
+- cybertron2/engine/features/wild/kinds.py:LOAD_READ
+- cybertron2/engine/features/wild/kinds.py:LOAD_SIGNS
+- cybertron2/engine/features/wild/kinds.py:MARKERS
+- cybertron2/engine/features/wild/kinds.py:NEAR_PEOPLE
+- cybertron2/engine/features/wild/kinds.py:OWL
+- cybertron2/engine/features/wild/kinds.py:PRESENCE
+- cybertron2/engine/features/wild/kinds.py:RAID_SIGNS
+- cybertron2/engine/features/wild/kinds.py:ROB_SETS
+- cybertron2/engine/features/wild/kinds.py:RUN_SIGNS
+- cybertron2/engine/features/wild/kinds.py:SCALE
+- cybertron2/engine/features/wild/kinds.py:SCARE_WORDS
+- cybertron2/engine/features/wild/kinds.py:SEASONS
+- cybertron2/engine/features/wild/kinds.py:SIGNS
+- cybertron2/engine/features/wild/kinds.py:SPLIT
+- cybertron2/engine/features/wild/kinds.py:TAKEN
+- cybertron2/engine/features/wild/kinds.py:TRAITS
+- cybertron2/engine/features/wild/kinds.py:WARY
+- cybertron2/engine/features/wild/kinds.py:WHEN
+- cybertron2/engine/features/wild/kinds.py:WORK_NOTICES
+- cybertron2/engine/features/wild/methods.py:BASIC
+- cybertron2/engine/features/wild/methods.py:FAMILIAR
+- cybertron2/engine/features/wild/methods.py:FIELD_COVERS
+- cybertron2/engine/features/wild/methods.py:HUNT_COVERS
+- cybertron2/engine/features/wild/methods.py:LOAD_NAMES
+- cybertron2/engine/features/wild/methods.py:METHODS
+- cybertron2/engine/features/wild/methods.py:SCARES
+- cybertron2/engine/features/wild/methods.py:SETS
+- cybertron2/engine/features/wild/methods.py:SIZES
+- cybertron2/engine/features/wild/methods.py:SWEEP
+- cybertron2/engine/features/wild/methods.py:TAKE_BASE
+- cybertron2/engine/features/wild/placed.py:METHODS
+- cybertron2/engine/features/wild/plants.py:EXPERT
+- cybertron2/engine/features/wild/plants.py:LAYERS
+- cybertron2/engine/features/wild/plants.py:PLANTS
+- cybertron2/engine/features/wild/plants.py:SEASONS
+- cybertron2/engine/features/wild/plants.py:SHARED
+- cybertron2/engine/features/wild/river.py:DAWN
+- cybertron2/engine/features/wild/river.py:DAY
+- cybertron2/engine/features/wild/river.py:ORDER
+- cybertron2/engine/features/wild/river.py:WATER_CRAFTS
+- cybertron2/engine/features/wild/rows.py:ITEMS
+- cybertron2/engine/features/wild/rows.py:NOUN
+- cybertron2/engine/features/wild/rows.py:TECHNIQUES
+- cybertron2/engine/features/wild/rows.py:WORDS
+- cybertron2/engine/features/wild/setgear.py:SNARE_NIGHT
+- cybertron2/engine/features/wild/switches.py:CLASSES
+- cybertron2/engine/features/wild/water.py:PINCH
+- cybertron2/engine/features/wild/weir.py:GAP_WORDS
+- cybertron2/engine/features/wild/weir.py:PARTS
+- cybertron2/engine/features/wild/weir.py:PART_WORDS
+- cybertron2/engine/features/wild/willow.py:BANK_COVERS
+- cybertron2/engine/features/wild/willow.py:WILLOW
+issues:
+- id: type:wild_area#1
+  text: 'The whole wild is one untyped blob in the state: the schema lists no fields for it, and a single write primitive can replace any part. Should it become typed records (areas, groups, sites, the
+    river''s night) like the rest of the world?'
+- id: type:wild_area#2
+  text: The land summary is a copy of the land taken when the world was made. When people clear a wood or drain a fen, the animals' habitat does not change. Should an area's cover be computed from its parcels,
+    at least for home areas?
+- id: type:wild_area#3
+  text: 'Game on a village''s own land is counted twice by design: the area''s numbers here, and the old per-parcel game and fish stocks on parcels. Which is the fact people and other features should read?'
+- id: type:wild_area#4
+  text: The wild keeps its own weather history (soil wetness, frozen nights, degree days) and its own seasonal mean temperatures. Should these be weather's facts that the wild reads?
+- id: type:wild_area#5
+  text: The year's mast is the oaks' and beeches' doing but lives in the wild's state; woods neither writes nor reads it. Whose is it?
+- id: type:wild_area#6
+  text: Areas hold one number per kind per area as parallel lists indexed by the area's position, so an area is not a record with fields today; this file describes it as if it were.
+- id: feature:wild#1
+  text: The wild's night is one fixed sequence of about fifteen steps in one function, and several steps depend on the one before (the flock's share of the crop is kept back for its raid, then grazed if
+    no raid came). Should each be a declared step with its order stated?
+- id: feature:wild#2
+  text: Crops, stores, herds and parcel stocks are changed by the wild calling other features' write functions directly. The design's forms (reduce a stock, kill a body, damage a made thing) would cover
+    every case found; none exists yet as a shared contract.
+- id: feature:wild#3
+  text: A weir's wear is the wild's own (sections with levels), separate from a building's condition and mending. Should a weir be an ordinary building whose kind answers damage and mend in its own way?
+- id: feature:wild#4
+  text: The weir, the water mill's gap, set gear and its nights sit in the wild because they share the runs of fish. They are made things, and would read more naturally under building, gear and things,
+    with the wild supplying only what is in the water.
+- id: feature:wild#5
+  text: A weir's crew, a set thing's household, and the claimants of a killed beast's carcass are read or written inside physical rules. The design says physics never asks whose something is.
+- id: feature:wild#6
+  text: Fields the wild sets on buildings (sections, gap, gap set, crew, part under way) and on herds (ill) are not in the schema's field lists at all, so nothing checks them.
+- id: feature:wild#7
+  text: The river's flow, the ice, the water type and the shallows are facts of water and weather that the wild computes and keeps. Should they move to waters and weather, with the wild reading them?
+- id: feature:wild#8
+  text: Familiarity with kinds of animal is knowledge kept in a person's mind store and written by the wild. Is it the knowledge feature's, with the wild contributing the rule?
+- id: feature:wild#9
+  text: Kept hens, the store cat and eggs are in the wild (hens are seeded and lay here) though hens are stock a household keeps. Farming or herding seems their home.
+- id: feature:wild#10
+  text: The watch over a field is recorded by the core's watch verb straight into the wild's state, and the day record's night watch is written from both sides.
+- id: feature:wild#11
+  text: The founders' lore imports nine of the wild's tables. If lore were rows the wild contributes, the prompt would not need to know the wild's tables.
+- id: feature:wild#12
+  text: 'The bot for river households knows the household book, salt pans, smokehouses and firewood: it is a livelihood (society and several features), not part of the wild.'
+- id: feature:wild#13
+  text: Traces left by raiding animals are kept in the wild's own record, not as traces; whether something lay at a door, or a field was hit, is kept only so a sign can show it. A general mark type would
+    hold all of them.
+- id: feature:wild#14
+  text: 'From things (dissolved): whether taking from set gear is robbery is answered from who set it and which household they were of then. That is a claim in all but name.'
+- id: table:_internal_C_wild#1
+  text: The seasons' names and the order of sizes are each written twice inside the wild; seasons are the calendar's.
+- id: table:_internal_C_wild#2
+  text: About thirty small parameter blocks sit in kinds.py beside the content rows (only those with four or more entries are listed here).
+- id: table:wild_crafts#1
+  text: 'This is not a row type of its own: it is the wild''s contribution to the crafts table, listed here so it is placed once. The crafts table''s file should count these 13 rows (and the 14 methods)
+    as the wild''s.'
+- id: table:wild_crafts#2
+  text: Eight rows use a pseudo-verb, modifier, to carry a hunt's options (range, companions, quarry). They are arguments of an act written as crafts.
+- id: table:wild_diseases#1
+  text: A disease of cattle is a row of the wild's. Herding reads its milk effect. Should herd diseases be herding's rows, with the wild contributing the wild hosts?
+- id: table:wild_foods#1
+  text: Crops, stores and livestock are foods here, modelled at a nominal yield and tied back to the real crop and store by shares each night. A food that is another feature's stock could be read from it
+    directly.
+- id: table:wild_gear_words#1
+  text: These are aliases and say-back words for rows that exist elsewhere (the set methods); they would be columns of those rows.
+- id: table:wild_items#1
+  text: 'Not a row type of its own: the wild''s contribution to the items table, listed here so it is placed once. Meat, hide, fish and offal, which a hunt gives, are the core''s items, not the wild''s.'
+- id: table:wild_items#2
+  text: Hen and egg belong to both the wild and farming packs today.
+- id: table:wild_kinds#1
+  text: A kind's data is spread over five tables keyed by its name (and more for its signs and behaviour near people). One row per kind would be the design's shape.
+- id: table:wild_kinds#2
+  text: The same 18 kinds are also joined into the shared resources table as rows with population fields; kept herd animals are not kinds here at all, though wild boar and pigs, or wolves and dogs, meet
+    in the rules.
+- id: table:wild_loads#1
+  text: Pests are defined by the crops they harm; farming's crop rows do not mention them. Which side should hold the pairing?
+- id: table:wild_markers#1
+  text: 'Markers are phenology: the weather''s year made visible through plants and birds. They are driven only by degree days the wild keeps. Weather''s or the wild''s?'
+- id: table:wild_methods#1
+  text: These 14 rows are craft rows and are joined into the shared crafts table; they are listed apart here only because their take tables are generated from the kinds' traits. They belong in the crafts
+    table as the wild's contribution.
+- id: table:wild_near_people#1
+  text: The conditional layers carry both rule changes and the sign rows that show them; the conditions are a vocabulary (frozen run, rain after dry, mast, pressure) evaluated only by the wild. Should conditions
+    be a kernel mechanism any feature's rows can use?
+- id: table:wild_plants#1
+  text: Wild plants are stocks on parcels, renewed by the kernel's seasonal rule; acorns and beech mast are trees' fruit. Should the tree-borne ones be woods' rows?
+- id: table:wild_signs#1
+  text: rows_today counts keys, not sign rows; there are several hundred rows. These are the wild's contribution to the shared signs table.
+- id: table:wild_signs#2
+  text: Sign rows live in fifteen tables with slightly different shapes (the river's rows carry a function as their condition; presence rows carry lay, knows and expert texts in one row). One row shape
+    would let perception read them without the wild's eleven emitters.
+- id: table:wild_signs#3
+  text: The rows for a watch kept or failed, for mast, for sites, for leaders, for rare regimes and for weather leads are in tables too small to be in the inventory; they are the same row type.
+- id: table:wild_weir_parts#1
+  text: The parts' costs, materials and wear are in a separate small table (the water works, in the wild's gear.py) not in the inventory. Words and data for one part are in two files.

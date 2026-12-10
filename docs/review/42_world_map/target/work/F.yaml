@@ -1,0 +1,267 @@
+map_files:
+- types/agreement.yaml
+- types/book.yaml
+- types/claim.yaml
+- types/institution.yaml
+- types/offer.yaml
+- features/agreements.yaml
+- features/book.yaml
+- features/claims.yaml
+- features/conflict.yaml
+- features/exchange.yaml
+- features/households.yaml
+- features/talk.yaml
+- tables/_internal_F_society.yaml
+- tables/goods_kinds.yaml
+- tables/rule_kinds.yaml
+- tables/sightings.yaml
+fields:
+- institutions.heir
+- institutions.kind
+- institutions.members
+- institutions.model
+- institutions.name
+- institutions.offices
+- institutions.order
+- institutions.rules
+- institutions.succession
+- claims.by
+- claims.claimant
+- claims.grounds
+- claims.joint
+- claims.of
+- claims.over
+- claims.plots
+- claims.rights
+- claims.since
+- claims.thing
+- claims.until
+- offers.by
+- offers.closed
+- offers.for
+- offers.get
+- offers.give
+- offers.lots
+- offers.node
+- offers.open
+- offers.taken
+- offers.to
+- offers.until
+- agreements.day
+- agreements.legs
+- agreements.made_by
+- agreements.node
+- agreements.offer
+- agreements.parties
+- agreements.seeded
+- agreements.status
+- agreements.witnesses
+top_level:
+- agreements
+- books
+- claims
+- institutions
+- offers
+day_keys:
+- book
+- fights
+- guards
+- thefts
+- fuse
+- awake
+- fled
+- night_watch
+- day_watch
+- joins
+- admits
+- partner
+verbs:
+- release
+- rule
+- claim
+- host
+- grant
+- revoke
+- attack
+- guard
+- give
+- accept
+- withdraw
+- join
+- admit
+- leave_household
+- found
+- partner
+- part
+- order
+- meet
+- come
+modules:
+- 'cybertron2/engine/agreements.py  # 466 lines'
+- 'cybertron2/engine/book.py  # 1418 lines'
+- 'cybertron2/engine/converse.py  # 77 lines'
+- 'cybertron2/engine/evening.py  # 227 lines'
+- 'cybertron2/engine/exchange.py  # 301 lines'
+- 'cybertron2/engine/fuse.py  # 217 lines'
+- 'cybertron2/engine/rows/conflict.py  # 14 lines'
+- 'cybertron2/engine/settle.py  # 310 lines'
+tables:
+- cybertron2/engine/book.py:FREE_OR_TRAVEL
+- cybertron2/engine/book.py:GOOD_SYNONYMS
+- cybertron2/engine/book.py:KINDS
+- cybertron2/engine/book.py:KIND_GOODS
+- cybertron2/engine/book.py:NEEDS
+- cybertron2/engine/book.py:PEOPLE_SETS
+- cybertron2/engine/book.py:QUIET_PRIMS
+- cybertron2/engine/book.py:SEEN
+- cybertron2/engine/book.py:SEEN_NAMES
+- cybertron2/engine/exchange.py:ID_VARS
+- cybertron2/engine/exchange.py:PRE_JOURNAL_FILES
+- cybertron2/engine/exchange.py:SQL_TYPES
+- cybertron2/engine/exchange.py:SUMMARIES
+issues:
+- id: type:agreement#1
+  text: Witnesses are recorded on every agreement but nothing reads them (a meeting's witnessing goes to memory instead). Keep, or drop?
+- id: type:agreement#2
+  text: 'An agreement has no way to fail: a leg never paid stays in arrears for ever and the agreement stays open.'
+- id: type:book#1
+  text: A member's proposed rule is stored for the head, but there is no act by which the head takes it up or turns it down; proposals only pile up.
+- id: type:book#2
+  text: The book's inner shape is not in the world schema's field lists, so nothing checks it when a world loads.
+- id: type:claim#1
+  text: 'Other features make claims with their own grounds (building: built; land: cleared; herding: found) by calling the claim primitive directly. Should each ask claims for a named operation instead?'
+- id: type:claim#2
+  text: A claim's claimant can be the word 'anyone' (an open grant); it is a third sort of party beside a person and a household.
+- id: type:claim#3
+  text: The day a claim was made is stored but no rule reads it.
+- id: type:institution#1
+  text: The household's model (which LLM plays its members) is stored on the society record; it is a fact about the run's cast and should move there.
+- id: type:institution#2
+  text: A household's three standing rules (who admits, who may let others in, how the dead's claims pass) can only be set when the world is made; no act changes them. Is that intended?
+- id: type:institution#3
+  text: Members are a list on the household, and a person's household is found by searching every household; the dead are never removed from the list.
+- id: type:offer#1
+  text: The evening's list of things waiting on one's answer looks for the day an offer was made, but an offer does not record its day, so on the second evening wave no offer is ever listed.
+- id: type:offer#2
+  text: Closed offers are kept for ever in the state; nothing prunes them.
+- id: feature:agreements#1
+  text: 'A leg''s shape is not in the world schema, though it is the most structured record society has (five sorts of leg: goods now, a promise by a day, instalments, days of work, plots of land).'
+- id: feature:agreements#2
+  text: A work leg's last day and what the work was 'for' are stored and shown but never enforced; an unpaid promise only grows arrears. There is no breach.
+- id: feature:agreements#3
+  text: 'Physics asks society, in reverse: every move of goods in the world is hooked to see whether it pays a debt. The hook reads who caused the move and which verb, which the kernel must keep providing.'
+- id: feature:agreements#4
+  text: Paying a household means reaching a building it holds at the place; the test scans every building's claims each time.
+- id: feature:agreements#5
+  text: The verb for counting a debt paid (release) writes only agreements; it is listed under exchange by default and is moved here.
+- id: feature:book#1
+  text: 'Physics asks society: the night''s meal asks the book what is eaten first, how big each person''s share is, in what order people are fed, and what may not be eaten (the body''s eating rule calls
+    the book).'
+- id: feature:book#2
+  text: 'Physics asks society: drawing or using goods from a store is limited by the floor a keep rule sets (the goods rule asks the book what is free).'
+- id: feature:book#3
+  text: 'Physics asks society: goods arriving in a store are moved on to another store by a keep rule, inside the goods'' own create step.'
+- id: feature:book#4
+  text: A rule's 'seen' condition (the run, frost, the river rising, rats) is decided by searching the text of what the household noticed today for trigger words, not by reading the state; the trigger words
+    are kept in the book's file though they are the wild's, the weather's and the waters' signs.
+- id: feature:book#5
+  text: The list of acts a rule may not do repeats the verb table's free verbs by hand.
+- id: feature:book#6
+  text: The book needs a small count on the person (a fraction of a unit of chores carried to the next day), kept in the people record.
+- id: feature:book#7
+  text: The rule verb is still read, but rules now come in the reply's own 'rules' field; the verb is a second way in.
+- id: feature:claims#1
+  text: 'Physics asks society: the night''s meal eats from every store the person may take from (the body''s eating rule asks for withdrawal rights).'
+- id: feature:claims#2
+  text: 'Physics asks society: where a person sleeps is their household''s house with beds, else any building they have access to (the night''s shelter rule asks for homes and access).'
+- id: feature:claims#3
+  text: 'Physics asks society: any craft''s materials and tools are drawn from the stores the worker may take from, and building work draws on a building''s store only if the worker may take from it.'
+- id: feature:claims#4
+  text: 'Physics asks society: a field''s holdings (which strips are whose, whose crop is reaped, who gets the soil) are computed from the claims on the parcel; farming keeps a copy and is told on every
+    change.'
+- id: feature:claims#5
+  text: 'Physics asks society: in winter a herd is housed in the stalls of buildings held by the same claimant as the herd; which beasts one milks, leads or drives first is one''s own or unclaimed ones;
+    a dead beast''s carcass carries the herd''s holders.'
+- id: feature:claims#6
+  text: 'Physics asks society: goods that overflow a store go to the same household''s next store at the place before they lie at the door.'
+- id: feature:claims#7
+  text: 'Physics asks society: a weir may be altered only by one with the management right over it, or its crew.'
+- id: feature:claims#8
+  text: 'Physics asks society: saying something into a building needs access to it, and only those with access hear it.'
+- id: feature:claims#9
+  text: 'Physics asks society: whether taking from set snares is robbery depends on the household fixed on the gear when it was set (containers'' household field), not on a claim; a third way of owning
+    beside claims and hands.'
+- id: feature:claims#10
+  text: 'Physics asks society: what a person knows without looking (things in or at their own house, their own racks) is decided by their homes.'
+- id: feature:claims#11
+  text: Rights are computed on every ask by scanning all claims; 'home', 'may take' and 'the party's store' are rules over claims, not fields, and are the main things the physical rules call.
+- id: feature:claims#12
+  text: Host, grant and revoke only make or end a claim on grounds 'granted'; they are listed under households by default and are moved here.
+- id: feature:claims#13
+  text: Inheritance of claims is written by life's code straight into the claims, and building, land and herding each make claims with their own grounds (built, cleared, found).
+- id: feature:conflict#1
+  text: 'The fuse (an event at night that those who detect it may answer before it finishes) is mostly not conflict''s. General, and belonging with perception and the order of the night: the registry of
+    kinds (where tonight''s events come from, who detects each, what each choice does), their ordering, one call a person a night, the number of acts by the fuse''s length, and the call itself into a person''s
+    conversation. Conflict''s own: the raid kind, its row of detection chances, its detector and its five choices. Roads already add meetings, finds and crossings to the same registry.'
+- id: feature:conflict#2
+  text: The one fuse row (the raid) sits in a rows file named conflict and is imported from the central data file; other fuse kinds keep their rows with their own code.
+- id: feature:conflict#3
+  text: 'The settling file mixes three features: the night''s fights and thefts (conflict), the day''s teaching (knowledge) and joining a household (households).'
+- id: feature:conflict#4
+  text: 'Guard is two things under one verb: standing guard over a building against people (conflict) and watching over a field or herd against beasts by night or day (the wild''s and herding''s). The day''s
+    working record keeps three separate keys for it.'
+- id: feature:conflict#5
+  text: 'Physics asks society: in a break-in, those who defend asleep are those present whose home the building is (the fight rule asks claims for homes), and a person cannot raid their own house.'
+- id: feature:conflict#6
+  text: 'Physics asks society: taking from a store is a theft or not by the taker''s right to withdraw; from set snares, by the household marked on the gear.'
+- id: feature:conflict#7
+  text: Combat strength (a person's attack and defence) is a pair of numbers on the body used only here; the harm done is the body's. There is no feature that owns 'a wound' between them.
+- id: feature:conflict#8
+  text: A fight on the road uses this feature's duel from the roads code; it is the same rule in two callers.
+- id: feature:exchange#1
+  text: The file named exchange is the run's export and publishing code, nothing to do with giving or offers; the feature's real code is inside the agreements file and the verbs file. Either the file or
+    the feature should be renamed.
+- id: feature:exchange#2
+  text: Offers and agreements are one file today and share the leg's shape; the line between this feature and agreements is drawn at the moment an offer is taken.
+- id: feature:exchange#3
+  text: Giving is a physical move of goods with a social reading (to whom, for whom, into whose store). Is the verb exchange's, or goods' with exchange only naming the recipient?
+- id: feature:exchange#4
+  text: 'Physics asks society: when goods are given to a household, they go into the store of a building it holds here if the giver can enter, else to its door (the put-down rule asks for the household''s
+    house).'
+- id: feature:households#1
+  text: 'Physics asks society: the night''s meal gives each household an even share of its stores when food is short (the body''s eating rule asks which household a person is in).'
+- id: feature:households#2
+  text: 'Physics asks society: a person''s chance of sudden illness rises with the vermin in their household''s stores (the body''s illness rule asks for the household and its buildings).'
+- id: feature:households#3
+  text: 'Physics asks society: children''s daily work is whatever their household''s head ordered (life''s rule for children reads the household record).'
+- id: feature:households#4
+  text: 'Physics asks society: conception and widowhood read a person''s partner (life''s rules read a society field kept on the person).'
+- id: feature:households#5
+  text: 'Physics asks society: in a break-in, the defenders counted are those whose home the building is; and a river spate asks which of a person''s household are inside.'
+- id: feature:households#6
+  text: 'Physics asks society: a minor is fed from the hands of its carers, found through kin and household (life''s feeders).'
+- id: feature:households#7
+  text: Succession (who heads a household after a death) is written by life's code straight into the household record, not through the household's own operations.
+- id: feature:households#8
+  text: 'The evening at the hearth is mostly not about households: it is a step of the day that carries speech, private words and the free acts. Speech (say, tell, who hears, the daily limit of private
+    messages) has no feature of its own; it is split between the day''s talk step, the evening and perception.'
+- id: feature:households#9
+  text: Meetings (meet, come) are a village matter, not a household one; they sit here only for want of a speech or assembly feature. Their record is a field on the parcel or building where they are held.
+- id: feature:households#10
+  text: The verb for naming a thing (name) also names a household's heir and votes for its head; that half belongs here.
+- id: feature:talk#1
+  text: 'Say and tell are not verbs in the table: speech is a field of a person''s reply, handled in day.py. Should talk own a verb, or stay a part of every reply?'
+- id: feature:talk#2
+  text: A meeting is stored as a field on the parcel or building where it is held. It is talk's state and should be its own record.
+- id: feature:talk#3
+  text: Is talk society's or the mind's? It changes almost nothing in the world; it moves words between minds.
+- id: table:goods_kinds#1
+  text: Packages already add to these kinds through a slot (the wild adds 'wild food' and its fresh goods); grain comes from the stores' list. The kinds are properties of items and could be a column on
+    the items table.
+- id: table:goods_kinds#2
+  text: The loose words for goods are a second synonym list beside the verbs' own item lookup.
+- id: table:rule_kinds#1
+  text: Each kind's meaning is code in the book (how it is read, when it fires); a row is only its name and required fields, so a new kind cannot be added as data.
+- id: table:sightings#1
+  text: These rows match the wording of other features' signs by substring; if a sign's text changes, the rule silently stops firing. Each should be declared by the feature whose sign it is, against the
+    sign's id, not its words.

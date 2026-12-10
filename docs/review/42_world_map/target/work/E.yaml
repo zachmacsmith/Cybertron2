@@ -1,0 +1,206 @@
+map_files:
+- types/body.yaml
+- types/knowledge.yaml
+- types/mind.yaml
+- types/person.yaml
+- features/body.yaml
+- features/knowledge.yaml
+- features/life.yaml
+- features/livelihoods.yaml
+- features/memory.yaml
+- tables/_internal_E_people_minds.yaml
+- tables/craft_classes.yaml
+- tables/holdings.yaml
+- tables/livelihoods.yaml
+fields:
+- people.aim
+- people.alive
+- people.arrived
+- people.arrived_by
+- people.at
+- people.ate_raw
+- people.attack
+- people.born
+- people.born_line
+- people.came_from
+- people.cared
+- people.chore_carry
+- people.cause
+- people.concerns
+- people.crafts_first
+- people.defence
+- people.died
+- people.father
+- people.frailty
+- people.gap_until
+- people.guarded
+- people.hands
+- people.home_seen
+- people.hunger
+- people.interests
+- people.livelihood
+- people.messages
+- people.missed
+- people.model
+- people.notes
+- people.order
+- people.parents
+- people.partner
+- people.pinned
+- people.plan_next
+- people.pregnant
+- people.relations
+- people.role
+- people.sex
+- people.slept_out
+- people.stage
+- people.tired
+- people.trade
+- people.transit
+- people.walked
+- people.widowed_of
+- people.wounded
+top_level:
+- know
+- mind
+- people
+day_keys:
+- sleep
+- _floor
+- units
+- teach
+- learn
+- try
+- care
+- care_by
+- care_gift
+- children_work
+- partners
+- memory_done
+verbs:
+- sleep
+- teach
+- learn
+- try
+modules:
+- 'cybertron2/engine/craft_lines.py  # 36 lines'
+- 'cybertron2/engine/features/bots/__init__.py  # 1 lines'
+- 'cybertron2/engine/features/bots/api.py  # 11 lines'
+- 'cybertron2/engine/features/bots/livelihood.py  # 291 lines'
+- 'cybertron2/engine/features/life/__init__.py  # 2 lines'
+- 'cybertron2/engine/features/life/api.py  # 27 lines'
+- 'cybertron2/engine/features/life/life.py  # 620 lines'
+- 'cybertron2/engine/features/life/package.py  # 10 lines'
+- 'cybertron2/engine/features/life/place.py  # 26 lines'
+- 'cybertron2/engine/knowledge.py  # 597 lines'
+- 'cybertron2/engine/labour.py  # 97 lines'
+- 'cybertron2/engine/learning.py  # 200 lines'
+- 'cybertron2/engine/livelihoods.py  # 521 lines'
+- 'cybertron2/engine/lore.py  # 87 lines'
+- 'cybertron2/engine/memory.py  # 259 lines'
+- 'cybertron2/engine/minds.py  # 56 lines'
+- 'cybertron2/engine/needs.py  # 49 lines'
+- 'cybertron2/engine/owners/__init__.py  # 0 lines'
+- 'cybertron2/engine/owners/body.py  # 67 lines'
+- 'cybertron2/engine/owners/dead.py  # 67 lines'
+- 'cybertron2/engine/owners/people.py  # 179 lines'
+- 'cybertron2/engine/rows/life.py  # 36 lines'
+tables:
+- cybertron2/engine/craft_lines.py:ORDER
+- cybertron2/engine/features/bots/livelihood.py:COMMON
+- cybertron2/engine/features/life/api.py:LIFE
+- cybertron2/engine/learning.py:CLASS_OF
+- cybertron2/engine/livelihoods.py:HOLDINGS
+- cybertron2/engine/livelihoods.py:ROWS
+- cybertron2/engine/memory.py:DEFAULTS
+- cybertron2/engine/memory.py:KEPT
+- cybertron2/engine/memory.py:PROMPTS
+- cybertron2/engine/minds.py:KEYS
+- cybertron2/engine/rows/life.py:LIFE
+issues:
+- id: type:body#1
+  text: 'A wound never heals: three things set it (a fight, a hunt gone wrong, a beast at its kill) and nothing clears it, so a wounded person loses two work units for the rest of their life. Is that meant?'
+- id: type:body#2
+  text: 'Cold and illness are not fields of the body: a cold night is expressed as a fall straight to starving, and illness is a multiplier on an adult''s nightly risk of death asked of the stores. Should
+    the body carry them as facts (cold, sick) that weather and stores write?'
+- id: type:body#3
+  text: The journey record (transit) holds the road and the arrival day (roads' state) together with the lines a traveller noticed on the way (a mind's store). Split it?
+- id: type:body#4
+  text: Strength in a fight (attack, defence) and frailty are fixed numbers drawn at making; are they the body's facts, or private numbers of the fight rule and the starvation rule?
+- id: type:knowledge#1
+  text: 'Two learning rules live side by side: the newer one (score, practice, classes) and the older one (wins, fails) kept for hunting crafts only. Is hunting to move to the newer rule?'
+- id: type:knowledge#2
+  text: A craft's learning class is a separate list of 31 crafts beside the crafts table, with a default for the rest; it should be a column of each craft's row.
+- id: type:mind#1
+  text: 'The mind is in two places: eight fields on the person''s record (notes, the pinned note, tomorrow''s plan, the house as last seen, concerns, interests) and a separate store per person. Should all
+    of it be the one store?'
+- id: type:mind#2
+  text: A registry already says which feature keeps which key of a mind (eight keys), but the older keys (days, memory, kept lines, beliefs, kin, places, land) are outside it and are written directly by
+    several files, including the birth primitive.
+- id: type:mind#3
+  text: Interests are fixed when a person is made from the crafts they know then; learning a craft later does not add its tags. Meant?
+- id: type:person#1
+  text: 'Relations are kept twice: as words on the person (society) and as each mind''s own list of kin with where they live and whether they are alive as far as that mind knows. Should the society copy
+    be only the family tree (parents, partner), with the words derived?'
+- id: type:person#2
+  text: Which model plays a person is not a social fact. Should it move to the run's own record of players?
+- id: type:person#3
+  text: A person's role and trade are words from the world file that nothing reads after the world is made. Keep them as seed data only?
+- id: feature:body#1
+  text: 'The body''s rules are in five places: its record writes (owners/body.py), the pure night''s-need function (needs.py), the meal and starvation (night.py), the day''s work units (state.py) and death
+    (world.py). Which of these move into one body feature, and is the meal the body''s or the stores''?'
+- id: feature:body#2
+  text: The file that costs labour (labour.py) also fades unpractised skills each night, which is knowledge's rule.
+- id: feature:body#3
+  text: The sleep verb only records where one means to sleep; who gets a bed is the building's rule at night. Is sleep the body's verb or the building's?
+- id: feature:body#4
+  text: The people record's owner file (owners/people.py) also holds the road journey's writes, the partner primitive, the house-as-last-seen and the model seat. It is listed here because it makes the person;
+    its parts belong to roads, households, memory and play.
+- id: feature:knowledge#1
+  text: 'Half of the knowledge file is not about knowing: it decides whether a craft can be done at this place now (the site, its state, the inputs to hand). That belongs with acts and with each craft''s
+    own feature.'
+- id: feature:knowledge#2
+  text: The written craft lines (a description of each craft at four levels) are one central data file; in the new design each feature would give the lines for its own crafts.
+- id: feature:knowledge#3
+  text: Lore is one row (sowing times) whose words come from farming's growth rule; is lore knowledge's mechanism with rows contributed by features?
+- id: feature:knowledge#4
+  text: Watching (the watch verb, perception's) is what feeds seeing a craft done; the default home of watch may be knowledge.
+- id: feature:life#1
+  text: 'The try verb (trying for a child) is listed under acts, and partner under households, but both are settled by life: should try be life''s verb?'
+- id: feature:life#2
+  text: Life decides the household's next head and who inherits claims on a death. Those are society's rules (households, claims) living in a world feature; physics here asks whose something is.
+- id: feature:life#3
+  text: Life also chooses which model plays a youth and reseats models when a headship passes; that is the run's concern, not the world's.
+- id: feature:life#4
+  text: The dead's own writes (burial, cairn, burning, being eaten) are a small owner file that life never calls; graves are named under 'things'. Should the dead be life's, things', or a kind registered
+    by life on the container type?
+- id: feature:life#5
+  text: The birth of a person (name, household, kin words, first crafts, a copy of the mother's known places) is one long primitive in world.py that writes the person, the household, two minds and knowledge
+    at once.
+- id: feature:life#6
+  text: The top-level log 'life' is appended at dawn and read by nothing; keep it, or let the journal carry it?
+- id: feature:livelihoods#1
+  text: Livelihoods are placed in the mind realm, but the fill writes society (who keeps what), the world (seeded gear) and the run (which model plays whom) as well as what people know. It is a world-making
+    step; is it its own feature or part of world_build?
+- id: feature:livelihoods#2
+  text: 'Each livelihood row is mostly other features'' content: lists of crafts, kinds of building and gear, ids of written lines. In the new design, would the fisher row be assembled from what waters,
+    wild and processing contribute?'
+- id: feature:livelihoods#3
+  text: How a holding is recognised (a building with a mill's fittings, a herd that makes a plough team) is written here as small functions inside the table; those are queries of building, herding and farming.
+- id: feature:memory#1
+  text: 'Remembering is split between two files: the rewritten memory and kept lines here, and the day''s digest, the append-mode memories and the notes in the perception file. One feature, or is the digest
+    perception''s?'
+- id: feature:memory#2
+  text: A newborn's mind is written directly by the birth primitive (kin, a copy of the mother's places), bypassing the minds' one owner.
+- id: feature:memory#3
+  text: 'The goal is found by a tag on a kept line, or for older worlds by the line starting with the words YOUR GOAL: a legacy path to drop.'
+- id: table:craft_classes#1
+  text: This is a column of the crafts table kept as a separate list of one wave's crafts; fold it into each craft's row as 'class' and drop the list. Contributor counts are approximate.
+- id: table:holdings#1
+  text: 'Two columns are code (how to recognise the holding). They should be queries of the contributing feature (building: is this a mill; herding: is this a plough team), with the row naming the query.'
+- id: table:livelihoods#1
+  text: 'A row belongs to no one feature: the fisher''s crafts are wild''s and processing''s, its capital is building''s and gear''s, its lines are the prompt''s. Either the row stays here and names others''
+    rows (checked when features load), or each feature contributes its part of each livelihood (its crafts by band, its holdings, its lines).'
+- id: table:livelihoods#2
+  text: 'Contributor counts are a rough reading of which feature owns most of each row''s crafts (fisher and salter: waters, wild, processing; farmer and miller: farming, processing; herder: herding; hunter
+    and fowler: wild; smith, cord and basket makers, tanner: gear and processing; builder and woodsman: building, woods; trader: exchange; cottager: none).'

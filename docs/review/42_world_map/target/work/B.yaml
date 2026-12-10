@@ -1,0 +1,181 @@
+map_files:
+- types/herd.yaml
+- features/farming.yaml
+- features/herding.yaml
+- tables/_internal_B_farm_herd.yaml
+- tables/crops.yaml
+- tables/signs_farm_herd.yaml
+fields:
+- herds.ate
+- herds.base_name
+- herds.births
+- herds.bulls
+- herds.count
+- herds.cows
+- herds.driven
+- herds.gone
+- herds.herders
+- herds.home
+- herds.hungry
+- herds.in_milk
+- herds.kind
+- herds.last_calf
+- herds.lost
+- herds.milked
+- herds.name
+- herds.node
+- herds.oxen
+- herds.pack
+- herds.parcel
+- herds.pos
+- herds.split_day
+- herds.split_of
+- herds.strayed_in
+- herds.tag
+- herds.watched
+- herds.with
+- herds.young
+- farming.crops.broken
+- farming.crops.crop
+- farming.crops.dead
+- farming.crops.fallow_since
+- farming.crops.fertility
+- farming.crops.held_whole
+- farming.crops.last_crop
+- farming.crops.last_kind
+- farming.crops.shares
+- farming.crops.strip_dug
+- farming.crops.strips
+- farming.crops.works
+top_level:
+- farming
+- herds
+day_keys:
+- green_cut
+- turned
+verbs:
+- drive
+modules:
+- 'cybertron2/engine/features/farming/__init__.py  # 2 lines'
+- 'cybertron2/engine/features/farming/api.py  # 35 lines'
+- 'cybertron2/engine/features/farming/farm.py  # 1164 lines'
+- 'cybertron2/engine/features/farming/package.py  # 12 lines'
+- 'cybertron2/engine/features/farming/signs.py  # 253 lines'
+- 'cybertron2/engine/features/farming/state.py  # 366 lines'
+- 'cybertron2/engine/features/farming/strips.py  # 224 lines'
+- 'cybertron2/engine/features/herding/__init__.py  # 2 lines'
+- 'cybertron2/engine/features/herding/api.py  # 44 lines'
+- 'cybertron2/engine/features/herding/herds.py  # 572 lines'
+- 'cybertron2/engine/features/herding/husbandry.py  # 274 lines'
+- 'cybertron2/engine/features/herding/place.py  # 74 lines'
+- 'cybertron2/engine/features/herding/road.py  # 196 lines'
+- 'cybertron2/engine/features/herding/rows.py  # 14 lines'
+- 'cybertron2/engine/features/herding/signs.py  # 310 lines'
+- 'cybertron2/engine/features/herding/state.py  # 429 lines'
+- 'cybertron2/engine/rows/animals.py  # 23 lines'
+- 'cybertron2/engine/rows/farming.py  # 35 lines'
+tables:
+- cybertron2/engine/features/farming/api.py:FARM
+- cybertron2/engine/features/farming/signs.py:CROP
+- cybertron2/engine/features/farming/signs.py:FIELD
+- cybertron2/engine/features/farming/signs.py:SEASONS
+- cybertron2/engine/features/farming/state.py:FIELDS
+- cybertron2/engine/features/farming/state.py:LATER
+- cybertron2/engine/features/farming/state.py:REC
+- cybertron2/engine/features/farming/state.py:SPLIT
+- cybertron2/engine/features/herding/api.py:HERDS
+- cybertron2/engine/features/herding/api.py:HUSBANDRY
+- cybertron2/engine/features/herding/api.py:PLACE
+- cybertron2/engine/features/herding/api.py:ROAD
+- cybertron2/engine/features/herding/rows.py:DRIVE_VERB
+- cybertron2/engine/features/herding/signs.py:ASTRAY
+- cybertron2/engine/features/herding/signs.py:DRIVEN
+- cybertron2/engine/features/herding/signs.py:FENCE
+- cybertron2/engine/features/herding/signs.py:HERD
+- cybertron2/engine/features/herding/signs.py:SLAUGHTER
+- cybertron2/engine/features/herding/state.py:FIELDS
+- cybertron2/engine/features/herding/state.py:ROLES
+- cybertron2/engine/features/herding/state.py:ROLE_WORD
+- cybertron2/engine/features/herding/state.py:SPEC
+- cybertron2/engine/rows/animals.py:HERDS
+- cybertron2/engine/rows/farming.py:CROPS
+- cybertron2/engine/rows/farming.py:TURF
+issues:
+- id: type:herd#1
+  text: Head by class is kept as herding's state because every change goes through herding's own operation (the wild calls it to kill a beast); say if it should instead be a fact that herding and the wild
+    both write.
+- id: type:herd#2
+  text: The stored head count duplicates the four class counts and can lag until it is counted again; it could go, replaced by the question 'how many head'.
+- id: type:herd#3
+  text: A herd's sickness record is written and read by the wild but is not in the schema's list of a herd's fields; it needs adding there.
+- id: type:herd#4
+  text: Where a herd is (place, parcel, stretch of road) is changed directly by herding's rules today; under the design moving a thing would be the kernel's, asked for by herding.
+- id: type:herd#5
+  text: Home pasture, the person leading it, and the herd a group split from are relations to other things; they could be links rather than fields.
+- id: type:herd#6
+  text: 'There is no table of kinds of beast: cattle and its four classes are written into the code and one parameter block, so a second kind (sheep, pigs) has nowhere to be declared.'
+- id: type:herd#7
+  text: A herd has no owner field, rightly (claims hold that), but several of herding's rules ask the claims who holds it (fodder from the holders' stores, stalls, trampling blamed on holders, joining herds
+    'held the same way').
+- id: feature:farming#1
+  text: 'Soil fertility is a fact of the ground that the wild, exchange and clearing already read on every parcel, field or not; I would move it to the parcel type. Today only farming writes it: grazing
+    changes it through farming''s own rule reading the parcel''s grazed mark, and weather does not change it at all.'
+- id: feature:farming#2
+  text: Broken ground and turf dug for a strip are two fields for one thing (ground opened for seed); I would move them to the parcel as one soil fact, with farming's operations as writers.
+- id: feature:farming#3
+  text: Field works (ditches, terraces) are a lasting change to the land that only farming reads; the amount done could be a fact of the parcel, with the upkeep counters left in farming.
+- id: feature:farming#4
+  text: The standing crop is one untyped value with about thirty inner keys, mixing what anyone can see (kind, stage, area, what is left) with farming's counters; the schema lists none of them. It is mapped
+    here as a second record with no schema fields; it should become a typed record of its own.
+- id: feature:farming#5
+  text: A field held in parts keeps a full copy of the crop and soil fields for each holder, keyed by who holds them, inside one list. So physics is keyed by a social fact, and soil splits and merges when
+    a claim changes. The design would want plots (or holdings) as things with their own soil and crop, and claims pointing at them.
+- id: feature:farming#6
+  text: The list of who holds a field whole is a copy of the claims kept inside farming's record; it could be asked of the claims each time.
+- id: feature:farming#7
+  text: A trampled crop records the holders of the herd that did it, and a crop records who sowed it and who marked it for seed; those are facts about people stored in the physical world.
+- id: feature:farming#8
+  text: 'Building and mending a fence and opening a gate are run by farming, the fence''s night by herding, the fence record by the parcel: see herding''s note. Neither is the natural owner.'
+- id: feature:farming#9
+  text: Farming answers 'can this craft be done now' for herding, milking and slaughter by passing the question to herding; the caller should ask the feature that owns the craft.
+- id: feature:farming#10
+  text: Farming's own record of the day's work on a parcel is kept inside the works value until the night decides whether it holds; the same pattern is in the fence record. Both are per-day bookkeeping
+    stored inside state.
+- id: feature:farming#11
+  text: The last crop a plot bore is used both as a rule's memory (failure is likelier after the same crop) and as something seen (stubble); the day it went fallow is written and never read.
+- id: feature:herding#1
+  text: 'The brief said herd, milk and slaughter are still dispatched inside farming''s main file; at this checkout they are not: herding''s own file runs them. What remains in farming is the readiness
+    check, which farming answers for cattle work by asking herding.'
+- id: feature:herding#2
+  text: The milking craft is a row of the central crafts table marked as belonging to the farming pack, so a world with farming switched off has herds that cannot be milked; herd and slaughter carry no
+    pack. All three should be herding's rows.
+- id: feature:herding#3
+  text: 'Fences are split three ways: the fence record is the parcel''s, building and mending one and opening the gate are farming''s acts, and the fences'' night (finishing, mending, yearly decay) is run
+    by herding. One feature should own a fence; land or building looks nearer than either.'
+- id: feature:herding#4
+  text: Herding asks the claims who holds a herd in five rules (fodder stores, winter stalls, who is blamed for trampling, joining herds held the same way, whose beasts one may work with unasked). Physics
+    asking whose something is breaks the design's rule; say whether fodder and stalls should instead be given to a herd by a standing arrangement.
+- id: feature:herding#5
+  text: A herd found on the road gives the finder's household a claim on it; that is society's act living in herding's road file.
+- id: feature:herding#6
+  text: What a person carries (pack, cart, pack ox) is answered by herding because of the pack ox; the question belongs to the body or to roads, with herding adding the ox.
+- id: feature:herding#7
+  text: Grass eaten, dung dropped and the head that grazed are three things herding writes on a parcel each night; the first two go into the parcel's one resources field, so the map cannot name them separately
+    until the land mapper splits it.
+- id: feature:herding#8
+  text: The wild reads herd records directly in several places (where herds stand, whether watched, whether led) and writes sickness through herding; herding's interface says nothing outside reads a herd
+    record.
+- id: feature:herding#9
+  text: Cattle is the only kind and its classes, yields and rates are spread over the code, one parameter block, the slaughter craft row and the world's parameters; a kinds-of-beast table would hold them.
+- id: table:crops#1
+  text: Two lookups beside the table (crop by any of its names, crop by its seed) are derived from it and fall under the four-row threshold, as does the one-row sowing lore table; none is in the inventory.
+- id: table:crops#2
+  text: The sowing craft's list of seeds and each standing crop's copy of 'hardy' repeat columns of this table.
+- id: table:signs_farm_herd#1
+  text: This is this area's share of the one signs row type; it should be merged into the perception area's signs table file, which I could not edit.
+- id: table:signs_farm_herd#2
+  text: 'Three more of herding''s sign tables (a trampled crop, an empty pasture, dogs at a slaughter: 7 rows) are under the inventory''s four-row threshold and are counted in the 59.'
+- id: table:signs_farm_herd#3
+  text: A row's condition is code reading a herd's or a crop's fields directly, including herding's bookkeeping (the calving accrual, the day last watched); as data it would name the fields it reads.
+- id: table:signs_farm_herd#4
+  text: The fence rows are in herding's file and the trampled-crop rows too, though a fence and a crop are not herding's things.

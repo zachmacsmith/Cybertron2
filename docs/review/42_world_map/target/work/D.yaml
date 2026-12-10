@@ -1,0 +1,317 @@
+map_files:
+- types/building.yaml
+- types/container.yaml
+- features/building.yaml
+- features/gear.yaml
+- features/goods.yaml
+- features/processing.yaml
+- tables/_internal_D_made.yaml
+- tables/blueprints.yaml
+- tables/crafts.yaml
+- tables/decay.yaml
+- tables/fittings.yaml
+- tables/gear_lives.yaml
+- tables/items.yaml
+- tables/keeping_classes.yaml
+- tables/processes.yaml
+- tables/resources.yaml
+- tables/set_gear.yaml
+- tables/signs_made.yaml
+- tables/store_containers.yaml
+- tables/store_spaces.yaml
+- tables/tiers.yaml
+fields:
+- buildings.boiled
+- buildings.broke
+- buildings.built_day
+- buildings.changes
+- buildings.condition
+- buildings.description
+- buildings.door
+- buildings.fire
+- buildings.fire_hit
+- buildings.fire_out
+- buildings.fitting_work
+- buildings.fittings
+- buildings.keeper
+- buildings.lasts_until
+- buildings.level
+- buildings.level_since
+- buildings.lines
+- buildings.mending
+- buildings.monument
+- buildings.name
+- buildings.node
+- buildings.parcel
+- buildings.raided
+- buildings.rooms
+- buildings.size
+- buildings.smoke
+- buildings.spoilt
+- buildings.stock
+- buildings.structure
+- buildings.theft
+- buildings.tier
+- buildings.unfinished
+- buildings.vermin
+- buildings.warm
+- buildings.works
+- buildings.worn
+- containers.beast
+- containers.birds
+- containers.body
+- containers.buried
+- containers.burnt
+- containers.by
+- containers.cached
+- containers.cairn
+- containers.cairn_by
+- containers.cairn_day
+- containers.catch
+- containers.caught
+- containers.cause
+- containers.crew
+- containers.day
+- containers.depth
+- containers.died
+- containers.door
+- containers.dug
+- containers.eaten
+- containers.goods
+- containers.grave
+- containers.hidden
+- containers.holders
+- containers.household
+- containers.in
+- containers.kind
+- containers.mass0
+- containers.node
+- containers.of
+- containers.on_road
+- containers.parcel
+- containers.pieces
+- containers.lot
+- containers.robbed
+- containers.robbed_by
+- containers.rot
+- containers.set
+- containers.stretch
+- containers.tag
+- containers.thing
+- containers.untaught
+- containers.wear
+top_level:
+- buildings
+- containers
+day_keys:
+- fire
+- drawn
+- left
+verbs:
+- build
+- write
+- erase
+- fire
+- move
+- take
+modules:
+- 'cybertron2/engine/features/building/__init__.py  # 2 lines'
+- 'cybertron2/engine/features/building/acts.py  # 665 lines'
+- 'cybertron2/engine/features/building/api.py  # 61 lines'
+- 'cybertron2/engine/features/building/buildings.py  # 523 lines'
+- 'cybertron2/engine/features/building/fitting_wear.py  # 82 lines'
+- 'cybertron2/engine/features/building/night.py  # 115 lines'
+- 'cybertron2/engine/features/building/seed.py  # 63 lines'
+- 'cybertron2/engine/features/building/signs.py  # 230 lines'
+- 'cybertron2/engine/features/building/state.py  # 295 lines'
+- 'cybertron2/engine/features/building/words.py  # 46 lines'
+- 'cybertron2/engine/features/gear/__init__.py  # 3 lines'
+- 'cybertron2/engine/features/gear/acts.py  # 63 lines'
+- 'cybertron2/engine/features/gear/api.py  # 46 lines'
+- 'cybertron2/engine/features/gear/gear.py  # 520 lines'
+- 'cybertron2/engine/features/gear/package.py  # 14 lines'
+- 'cybertron2/engine/features/gear/place.py  # 26 lines'
+- 'cybertron2/engine/features/gear/state.py  # 89 lines'
+- 'cybertron2/engine/features/processing/__init__.py  # 2 lines'
+- 'cybertron2/engine/features/processing/api.py  # 31 lines'
+- 'cybertron2/engine/features/processing/process.py  # 606 lines'
+- 'cybertron2/engine/features/processing/state.py  # 162 lines'
+- 'cybertron2/engine/features/stores/__init__.py  # 2 lines'
+- 'cybertron2/engine/features/stores/api.py  # 16 lines'
+- 'cybertron2/engine/features/stores/stores.py  # 298 lines'
+- 'cybertron2/engine/owners/goods.py  # 207 lines'
+- 'cybertron2/engine/owners/sets.py  # 143 lines'
+- 'cybertron2/engine/rows/layers/__init__.py  # 2 lines'
+- 'cybertron2/engine/rows/layers/gear.py  # 150 lines'
+- 'cybertron2/engine/rows/layers/process.py  # 95 lines'
+- 'cybertron2/engine/rows/layers/stores.py  # 90 lines'
+- 'cybertron2/engine/rows/things.py  # 37 lines'
+- 'cybertron2/engine/rows/writing.py  # 14 lines'
+- 'cybertron2/engine/things.py  # 776 lines'
+tables:
+- cybertron2/engine/data.py:BLUEPRINTS
+- cybertron2/engine/data.py:CAPITAL
+- cybertron2/engine/data.py:DECAY
+- cybertron2/engine/data.py:FITTINGS
+- cybertron2/engine/data.py:IN_PROCESS_OF
+- cybertron2/engine/data.py:ITEMS
+- cybertron2/engine/data.py:KEEP_DAYS
+- cybertron2/engine/data.py:LEVELS
+- cybertron2/engine/data.py:RESOURCES
+- cybertron2/engine/data.py:SELF_NAMES
+- cybertron2/engine/data.py:SKILL
+- cybertron2/engine/data.py:SKILL_WORDS
+- cybertron2/engine/data.py:SPACE
+- cybertron2/engine/data.py:STORES
+- cybertron2/engine/data.py:TECHNIQUES
+- cybertron2/engine/data.py:TIERS
+- cybertron2/engine/data.py:TIER_ORDER
+- cybertron2/engine/features/building/acts.py:UPGRADE
+- cybertron2/engine/features/building/api.py:ACTS
+- cybertron2/engine/features/building/api.py:BUILDINGS
+- cybertron2/engine/features/building/signs.py:BUILDING
+- cybertron2/engine/features/building/state.py:COND_OF_LEVEL
+- cybertron2/engine/features/building/state.py:FIELDS
+- cybertron2/engine/features/building/state.py:LEVELS
+- cybertron2/engine/features/building/state.py:SPEC
+- cybertron2/engine/features/gear/state.py:PIECE
+- cybertron2/engine/features/processing/api.py:PROCESS
+- cybertron2/engine/features/processing/state.py:LOT
+- cybertron2/engine/rows/layers/gear.py:ITEMS
+- cybertron2/engine/rows/layers/gear.py:LIVES
+- cybertron2/engine/rows/layers/gear.py:RECIPES
+- cybertron2/engine/rows/layers/gear.py:SET_GEAR
+- cybertron2/engine/rows/layers/gear.py:SET_MOST
+- cybertron2/engine/rows/layers/gear.py:TOOL_LIVES
+- cybertron2/engine/rows/layers/process.py:PROCESSES
+- cybertron2/engine/rows/layers/process.py:TECHNIQUES
+- cybertron2/engine/rows/layers/stores.py:CONTAINERS
+- cybertron2/engine/rows/layers/stores.py:CONTAINER_ORDER
+- cybertron2/engine/rows/layers/stores.py:CURED
+- cybertron2/engine/rows/layers/stores.py:FLIES
+- cybertron2/engine/rows/layers/stores.py:NUTS
+- cybertron2/engine/rows/layers/stores.py:PENALTY
+- cybertron2/engine/rows/layers/stores.py:SPACES
+- cybertron2/engine/rows/layers/stores.py:SPACE_ORDER
+- cybertron2/engine/rows/layers/stores.py:WARM
+- cybertron2/engine/rows/layers/stores.py:WORDS
+- cybertron2/engine/rows/things.py:THINGS
+- cybertron2/engine/rows/writing.py:LINES
+- cybertron2/engine/things.py:KINDS
+- cybertron2/engine/things.py:SET_NOUN
+- cybertron2/engine/things.py:SET_WHAT
+issues:
+- id: type:building#1
+  text: A building carries both a coarse condition (0 to 2) and a level (0 to 5) for the same thing; with levels on, condition only follows. Should one go?
+- id: type:building#2
+  text: The stamps of what last happened to a building (broke, burned, raided, robbed, vermin, went off) are six fields kept only so the morning's signs can show them. Should they be one list of recent
+    happenings on the building, or events that signs read?
+- id: type:building#3
+  text: 'Smoke and warmth are not facts anyone else can read today: the field called smoke is the smokehouse''s private fire record, and warmth reaches sleepers through the night''s working record. Should
+    a lit fire give the place real smoke and warmth that weather, perception and bodies read?'
+- id: type:building#4
+  text: A house fire is decided and applied in processing's file (it began as the smokehouse's fire). It damages the building and burns its store, so it reads as building's rule.
+- id: type:building#5
+  text: A weir keeps its own fields on the building (crew, gap, sections); they are not in the schema's list for buildings, so they are not placed here. The wild's mapper should say where they live.
+- id: type:container#1
+  text: One record serves nine kinds of thing, told apart by which optional fields happen to be set (a pile with a lot, a pile with hidden, remains with buried). Should hands, a store, a thing at a spot,
+    the dead and set gear be separate types that share only 'holds goods'?
+- id: type:container#2
+  text: A cairn over a body is two booleans on the remains; a cairn can also be built as a monument (a building). Are these one thing?
+- id: type:container#3
+  text: Who a set or a heap is of is kept on the thing itself (by, household, crew, holders) and read by the take verb to decide what is robbery. That is ownership outside claims; should set gear and caches
+    be claimed like anything else?
+- id: type:container#4
+  text: The field `by` means the person who put a heap down, but on a carcass it means the kind of animal that killed it.
+- id: type:container#5
+  text: A body's flesh is a share eaten while a beast's is goods (meat, offal). The two are read by the same scavenging rule through one query.
+- id: type:container#6
+  text: Tools made before pieces existed wear through one count per kind in a holder (wear); newer gear has a life per piece (pieces). Both paths are live. Design work on goods with identity is paused,
+    so this is only noted.
+- id: feature:building#1
+  text: The fire verb lights a fire in the open for one who sleeps out; it touches no building. Its home is nearer the body's night (with sleep) than building. It is left with building only because fire
+    in a hearth is building's.
+- id: feature:building#2
+  text: The hearth's fire each night is worked out in the core night file, and a house fire in processing's file; both write building's fields. They should move into building.
+- id: feature:building#3
+  text: Overflow asks claims which other store is the same household's. That is physics asking whose something is; the caller (society) could say where the rest goes.
+- id: feature:building#4
+  text: The stalls fitting carries herding's numbers (fodder, dung, ground) and the owl hole is the wild's; a fitting's row can be owned by another feature while building owns putting it in.
+- id: feature:building#5
+  text: Lines and descriptions are marks left for others to read; the map has a mark family (traces). Should writing be its own small feature rather than building's?
+- id: feature:building#6
+  text: 'From stores (dissolved): the sort reads the household''s book and its claims to decide where goods lie. Could society hand the keep rules in, so the physical sort never asks whose the building
+    is?'
+- id: feature:building#7
+  text: 'From stores (dissolved): two generations of store rules are in the tables (the older weights and stacking in data.py, the newer spaces and containers); room_for still uses the older for some goods.'
+- id: feature:gear#1
+  text: 'Two ways of wearing out are live: older tools (crude tool, plough, tent) share one count per kind in a holder and vanish at their life; newer gear has a life per piece and breaks to be mended.
+    A table converts the old lives. Should all tools become pieces?'
+- id: feature:gear#2
+  text: What is laid in a set (gear and its pieces) is kept inside the wild's set record, and gear writes there. Should set gear carry a gear record of its own beside the wild's?
+- id: feature:gear#3
+  text: Sacks, baskets, tubs and barrels are gear by their making and rot, and stores' by what they do. They are counted to stores as items and to gear as recipes.
+- id: feature:goods#1
+  text: Goods are amounts in a holder; only gear has pieces with a life of their own. Design work on goods with identity is paused, so nothing is proposed here.
+- id: feature:goods#2
+  text: 'The take verb does four things by what it is pointed at: takes from a store, takes from a heap or a body (looking for it first), lifts set gear, and decides whether that was robbery. The last three
+    belong to things, the wild and conflict.'
+- id: feature:goods#3
+  text: Food crafts made at a fitting (grinding, milling, baking, cheese, smelting, coin, boiling salt) have no feature of their own; they are counted to goods for want of a home. Should there be a feature
+    for cooking and smithing, or do they go with the fitting's owner?
+- id: feature:goods#4
+  text: Raw materials each feature yields (timber, stone, grain, milk) are rows of the one items table in the core; each should be contributed by the feature that produces it.
+- id: feature:goods#5
+  text: 'From stores (dissolved): the night loop that spoils goods is in the core and treats stores, lots, carcasses and set traps case by case. Spoiling should be goods'' one operation that the others
+    give rates to.'
+- id: feature:processing#1
+  text: 'Each stage of a cure is its own item (fish, smoking fish, smoked fish): 14 of the 55 core items are stages of fish and meat. With goods as amounts this is the only way to say ''half done''; noted,
+    not proposed.'
+- id: feature:processing#2
+  text: A lot records who hung it and their household, and taking down another's is refused here. That is ownership kept on the thing, outside claims.
+- id: feature:processing#3
+  text: The smokehouse's fire (tended, lit, fuel) is a second fire record beside the hearth's on the same building, with its own fuel rule. Should a building have one fire?
+- id: table:_internal_D_made#1
+  text: The things parameter block holds three small row types inside it (a carcass's stages by size, the ways of hiding with their taught and untaught factors, and which beast is which size) that would
+    be rows contributed by life, things and herding.
+- id: table:blueprints#1
+  text: Blueprints, rooms and monuments are three tables for 'a thing one can build'; each becomes a build craft at load. One row type would do.
+- id: table:crafts#1
+  text: 'The pack tag on a row says which pack must be on, and is wrong as a guide to ownership: milking and dung are tagged farming, fishing and salt are tagged water (a pack with no feature), snares are
+    tagged wild though gear makes them.'
+- id: table:crafts#2
+  text: 'About 40 columns, most used by a handful of rows. The row is really four row types sharing a name: a gathering or working craft with a yield rule, a recipe with inputs and outputs, a modifier of
+    an act, and a wild taking method. Should they be separate tables?'
+- id: table:crafts#3
+  text: The yield column names one of about 25 rule kinds; each kind is a function in the verbs file or a feature. The rule kind is the real link from a craft to its feature.
+- id: table:crafts#4
+  text: Food and metal crafts done at a fitting (grind, mill, bread, cheese, smelt, coin, boil salt) have no owning feature and are counted to goods.
+- id: table:decay#1
+  text: This is the rule for goods lying outside a store; inside one, stores' penalties apply instead. Two tables for one question (how fast does this good go, here).
+- id: table:fittings#1
+  text: A fitting is where another feature's rule happens (milling at millstones, curing on racks, storing in bins). The row mixes building's columns (cost, floor, wear) with the other feature's (holds,
+    process, fodder). Should each feature attach its own columns, as stores and processing already do at load?
+- id: table:fittings#2
+  text: The work fittings (oven, anvil, mills, brine pan) have no owning feature for what is made at them; they are counted to building.
+- id: table:gear_lives#1
+  text: 'These are columns of an item (gear''s record on it) kept as two lists: one for pieced gear, one converting the older tools'' lives.'
+- id: table:items#1
+  text: 'Three generations of keeping sit on a row: spoil (a rate), decay (a class of places) and keep_days (real days). Which is the rule?'
+- id: table:items#2
+  text: What a good can do (fuel, fodder, tool, weapon, carrying, shelter) is a column each; a feature that adds a new use adds a column to every reader. Should uses be records a feature attaches to an
+    item, as stores already does with vermin and container?
+- id: table:items#3
+  text: TOOLS and WEAPONS in data.py are lists worked out from these columns, not tables.
+- id: table:items#4
+  text: Meat, hide, offal and tallow come from both herding and the wild; they are counted to goods as shared.
+- id: table:keeping_classes#1
+  text: Each list is a column of an item (what risks it meets). The book has its own lists of kinds of goods; should there be one?
+- id: table:resources#1
+  text: This table is in the made-things share only because it sits in data.py; every row is a stock on a parcel owned by the land, the woods, the waters or the wild. It should be read with types/parcel.yaml's
+    res field.
+- id: table:set_gear#1
+  text: Four small lists in two files for four rows; they are columns of the wild's method rows (which already carry gear, set_noun and set_words).
+- id: table:signs_made#1
+  text: 'Not a row type of its own: listed so that building''s sign rows are placed once.'
+- id: table:store_containers#1
+  text: These are items with a use (holding goods); the row is stores' record on an item. Their making and rot are gear's.

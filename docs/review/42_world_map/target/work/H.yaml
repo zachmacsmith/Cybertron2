@@ -1,0 +1,325 @@
+map_files:
+- types/run.yaml
+- features/acts.yaml
+- features/day.yaml
+- features/kernel.yaml
+- features/play.yaml
+- features/record.yaml
+- features/world_build.yaml
+- tables/_internal_H_kernel_run.yaml
+- tables/act_shapes.yaml
+- tables/day_steps.yaml
+- tables/fences.yaml
+- tables/hook_points.yaml
+- tables/night_parts.yaml
+- tables/physics.yaml
+- tables/primitives.yaml
+- tables/rate_clocks.yaml
+- tables/registries.yaml
+- tables/seed_steps.yaml
+- tables/verbs.yaml
+- tables/yield_kinds.yaml
+- mechanisms.yaml
+- day.yaml
+fields: []
+top_level:
+- acts
+- day
+- events
+- fuse_calls
+- left
+- life
+- log
+- seq
+- tag_seq
+- today
+- world_schema
+day_keys:
+- worked
+- skipped_morning
+verbs:
+- gather
+- work
+- make
+- set
+- tend
+- rest
+modules:
+- 'cybertron2/engine/__init__.py  # 1 lines'
+- 'cybertron2/engine/__main__.py  # 11 lines'
+- 'cybertron2/engine/acting.py  # 152 lines'
+- 'cybertron2/engine/amounts.py  # 37 lines'
+- 'cybertron2/engine/api.py  # 188 lines'
+- 'cybertron2/engine/branch.py  # 178 lines'
+- 'cybertron2/engine/chronicle.py  # 149 lines'
+- 'cybertron2/engine/clocks.py  # 147 lines'
+- 'cybertron2/engine/data.py  # 959 lines'
+- 'cybertron2/engine/day.py  # 1189 lines'
+- 'cybertron2/engine/errors.py  # 9 lines'
+- 'cybertron2/engine/features/__init__.py  # 3 lines'
+- 'cybertron2/engine/journal.py  # 350 lines'
+- 'cybertron2/engine/modifiers.py  # 99 lines'
+- 'cybertron2/engine/night.py  # 830 lines'
+- 'cybertron2/engine/outcomes.py  # 119 lines'
+- 'cybertron2/engine/packages.py  # 349 lines'
+- 'cybertron2/engine/packs.py  # 57 lines'
+- 'cybertron2/engine/rows/__init__.py  # 1 lines'
+- 'cybertron2/engine/run.py  # 411 lines'
+- 'cybertron2/engine/scheduler.py  # 50 lines'
+- 'cybertron2/engine/schema.py  # 71 lines'
+- 'cybertron2/engine/shapes.py  # 521 lines'
+- 'cybertron2/engine/state.py  # 340 lines'
+- 'cybertron2/engine/variants.py  # 68 lines'
+- 'cybertron2/engine/verbs.py  # 2253 lines'
+- 'cybertron2/engine/views.py  # 231 lines'
+- 'cybertron2/engine/work.py  # 57 lines'
+- 'cybertron2/engine/world.py  # 639 lines'
+- 'cybertron2/engine/yields.py  # 38 lines'
+tables:
+- cybertron2/engine/acting.py:STRUCTURE_WORDS
+- cybertron2/engine/amounts.py:NUM
+- cybertron2/engine/clocks.py:RATES
+- cybertron2/engine/data.py:PHYSICS
+- cybertron2/engine/data.py:SEASONS
+- cybertron2/engine/day.py:CARRY
+- cybertron2/engine/day.py:DAY
+- cybertron2/engine/day.py:LIGHTEN
+- cybertron2/engine/journal.py:EVENT_COLS
+- cybertron2/engine/journal.py:TABLES
+- cybertron2/engine/night.py:CORE
+- cybertron2/engine/night.py:HUNGER_WHY
+- cybertron2/engine/night.py:STAGE_ORDER
+- cybertron2/engine/packages.py:HOOKS
+- cybertron2/engine/packages.py:INSTALLED
+- cybertron2/engine/packages.py:REGISTRIES
+- cybertron2/engine/schema.py:FIELDS
+- cybertron2/engine/schema.py:FINGERPRINTS
+- cybertron2/engine/schema.py:TODAY
+- cybertron2/engine/schema.py:TOP
+- cybertron2/engine/shapes.py:BOOK_KINDS
+- cybertron2/engine/shapes.py:CRAFT_KEYS
+- cybertron2/engine/shapes.py:DOOR_TO
+- cybertron2/engine/shapes.py:KEEP
+- cybertron2/engine/shapes.py:LEVEL_ORDER
+- cybertron2/engine/shapes.py:PEOPLE_KEYS
+- cybertron2/engine/shapes.py:SHAPES
+- cybertron2/engine/state.py:ALL_RIGHTS
+- cybertron2/engine/verbs.py:ALIASES
+- cybertron2/engine/verbs.py:CONTAINER_WORDS
+- cybertron2/engine/verbs.py:CORE_YIELDS
+- cybertron2/engine/verbs.py:EVERYONE
+- cybertron2/engine/verbs.py:FM_KINDS
+- cybertron2/engine/verbs.py:HANDLERS
+- cybertron2/engine/verbs.py:RACK_WORDS
+- cybertron2/engine/verbs.py:VERB
+- cybertron2/engine/world.py:PRIMITIVES
+- cybertron2/engine/world.py:SEED_STEPS
+- cybertron2/engine/yields.py:KINDS
+issues:
+- id: type:run#1
+  text: The id counter (seq) is bumped directly by several features when they make a thing; should making an id be one kernel call?
+- id: type:run#2
+  text: The replicate's salt (a branch's extra seed) is read from the state by the draw function but is not a declared top-level key of the schema; should it be a field of run?
+- id: type:run#3
+  text: An event's extra keys (tech, holding, dawn, told) and an act record's extras are free-form; should each feature declare the extras it adds?
+- id: type:run#4
+  text: The night record has about 30 keys written by a dozen features into one dict; it is not in the schema at all. Should each feature declare its part of the night record as it does the day record?
+- id: type:run#5
+  text: The key left (gifts found in the morning) is a top-level key only because the day record is wiped at dawn; it could be a one-day mark on the building, owned by stores or exchange.
+- id: feature:acts#1
+  text: 'Six verbs stay here because no one feature owns them: gather, work and make are the generic craft handlers; set and tend are dispatchers with faces from three features (gear laid: wild; a door:
+    building; a weir''s gap: wild; a smoke fire: processing); rest does nothing. Should a verb be allowed several features'' faces, each registered by its feature?'
+- id: feature:acts#2
+  text: The verb 'try' (for a child) defaults to acts in the ontology but is wholly life's; I have not listed it here.
+- id: feature:acts#3
+  text: 'About 1,650 of verbs.py''s 2,253 lines belong to 20 other features. The largest lumps to move first: goods (move and take), processing (lots), things (the dead), households and claims.'
+- id: feature:acts#4
+  text: The verb table's rows (arguments, cost, manual line, faces) for all 40 verbs are written in verbs.py; in the design each feature contributes its verbs' rows.
+- id: feature:acts#5
+  text: 'The craft handler reaches a feature three ways today: a core yield kind imported by name (farming, herding, building, processing), a package''s yield kind (wild), and hooks. Should all three become
+    one (a registered yield kind)?'
+- id: feature:acts#6
+  text: Shapes are a second naming of the same 40 verbs for the prompt; 36 old verb words are still read so old replies replay. By the no-legacy rule (DR-1), can the kept words go?
+- id: feature:acts#7
+  text: An act's cost is computed before the act by a second pass over the same arguments (75 lines in cost that mirror the handlers), so cost and act can disagree; should a handler report its own cost?
+- id: feature:acts#8
+  text: The day record key 'worked' is appended to by the craft handler, by refusals at a site, by guarding and by building work; it is the nearest thing to a person's position inside a place.
+- id: feature:day#1
+  text: The night's order is one hand-written tuple of 22 parts naming 15 features; packages add a part by naming the core part it follows. Should every feature's night part declare what it must follow,
+    and the order be derived?
+- id: feature:day#2
+  text: Talk (saying, telling, explaining, being woken by a message) is about 125 lines in day.py and has no feature in the ontology; it is neither perception nor exchange. Does it want a feature of its
+    own?
+- id: feature:day#3
+  text: The meal is the largest single rule of the night (about 95 lines) and reads shelter, cold, fire, work, stage, care, the book and stores. It is body's rule, but it lives in the day's file; which
+    feature should hold it?
+- id: feature:day#4
+  text: The day record's 43 keys are written by 14 features, mostly from verbs.py; one key (heard) is declared but never written. Should the blank record be assembled from features' declarations instead
+    of a literal in day.py?
+- id: feature:day#5
+  text: The times of the day's events are ordering keys only (dawn 360, work 420, night parts 1261 on); nothing reads them as times. Is that the intent for now?
+- id: feature:day#6
+  text: Model calls, bots and usage stops live in day.py beside the order of the day; they are the runner's business (play). Should day.py keep only the order?
+- id: feature:kernel#1
+  text: The state class is said to name no feature, yet it holds the reading of rights from claims, households, goods in hand and the day's work units. Should rights and households move to society and be
+    reached by a query, so physics never sees them?
+- id: feature:kernel#2
+  text: A generic 'set any field' primitive lets any feature write any field of five record types. It defeats the rule that a field has named writers; which uses should become named operations first?
+- id: feature:kernel#3
+  text: apply checks place and journals, but two dozen places write the state directly (the day record, the id counter, seeding, owners' helpers reached through here.do). Is the day record exempt from apply
+    by design?
+- id: feature:kernel#4
+  text: The parameter block PHYSICS has 40 groups; about 34 belong to a feature. Should each feature carry its own parameters, with the world file's overrides checked against them?
+- id: feature:kernel#5
+  text: 'data.py is in the kernel''s share only as a module; its content tables are other features''. Where does the joined table live once features contribute rows: a kernel registry, or each table''s
+    owning feature?'
+- id: feature:kernel#6
+  text: The clocks table lists every rate in the data with its clock by a path pattern, so it names farming, cattle, forests and fittings; should each feature declare the clock of its own rates?
+- id: feature:kernel#7
+  text: Five packages are installed (life, gear, farming, woods, wild); the other carved features (building, herding, roads, weather, waters, stores, processing) are imported directly. Is the aim that every
+    feature is a package?
+- id: feature:play#1
+  text: After a state is restored from a checkpoint, run.py must call two features to repair it (shared fish stocks, gear's records). Should a feature declare a 'restored' hook, so the runner names none?
+- id: feature:play#2
+  text: variants.py cuts a spec down by knowing its sections (nodes, buildings, herds, households, claims, debts); it will break as features add sections. Should a feature say how its part of a spec is
+    cut?
+- id: feature:play#3
+  text: The runner writes four jsonl files and state.json beside the journal; are they still inputs to anything but the chronicle?
+- id: feature:play#4
+  text: One model call, bots, the failure tally and the usage stop are in day.py (listed under the day feature's held_for); they are play's.
+- id: feature:record#1
+  text: views.py draws a layout of places from a seeded spring model and one frame a day; the visuals rule says pictures come from c2viz and the engine's state. Should layout and frames leave the engine?
+- id: feature:record#2
+  text: The chronicle reads the run's jsonl files, not the journal; are those files still wanted beside the journal?
+- id: feature:record#3
+  text: branch.py reaches into the people owner to change who answers for a person; that is a society or play field written from the record's code.
+- id: feature:world_build#1
+  text: The primitives table is built by hand in world.py and names 15 features; in the design each feature registers its own. Until then, should the table at least be split by owner in the file?
+- id: feature:world_build#2
+  text: Death and birth are written in world.py as primitives, about 75 lines that are life's; they also write kin into two people's minds. Is writing another person's mind from a physical primitive acceptable,
+    or should society and minds answer a birth through a hook as they do a death?
+- id: feature:world_build#3
+  text: The order of the 17 seed steps is fixed by hand and has real dependences (claims before fields before houses before starting places before heads). Should each step declare what it follows, as packages'
+    steps do?
+- id: feature:world_build#4
+  text: Seeding writes the state directly, not through apply, so a world's making is not in the journal's changes; is that intended?
+- id: feature:world_build#5
+  text: The 'set_wild' primitive lets the wild feature write any path of its state with no place check; it is the wild's equivalent of the generic set.
+- id: table:act_shapes#1
+  text: The faces of a shape repeat each verb's own faces in the verb table; if verbs come from features, a shape's faces are the sum of what features put under it, and only the eleven names and lines are
+    the acts feature's.
+- id: table:day_steps#1
+  text: 12 fixed events and one event a night part (36 at run time). Every step is the day's today; in the design a feature would contribute a step with what it follows (see day.yaml).
+- id: table:hook_points#1
+  text: The contributor counts are who DECLARES each point (the feature whose code calls it); who answers is wild (25 points), woods (3), gear (5), life (1), farming (1).
+- id: table:hook_points#2
+  text: Most points were cut to fit one answerer (wild); they are closer to that feature's private seams than to shared events.
+- id: table:night_parts#1
+  text: 24 at run time (woods after growth, wild after fields). The features each part runs are in day.yaml.
+- id: table:physics#1
+  text: No group is the kernel's own; the kernel only merges a world's overrides. Should a feature declare its parameters with their units and clock, and a world's override of an unknown one fail at load?
+- id: table:physics#2
+  text: The group 'fuel' looks superseded by 'heat'; I did not find which readers remain.
+- id: table:physics#3
+  text: Two groups (messages, say_units) are for talk, which has no feature.
+- id: table:physics#4
+  text: The group 'labour' mixes body (food, tiredness), knowledge (fading) and building (wear switch); it wants splitting.
+- id: table:primitives#1
+  text: 44 at run time (35 in the literal, plus farming's 3, herding's 2, the book's, and gear's 5 added below it). Eleven have no place check (their refs are empty).
+- id: table:primitives#2
+  text: 'The two kernel rows are the generic ones (set, set_thing): write any field of a record. They are the opposite of a named operation.'
+- id: table:primitives#3
+  text: depart, arrive, transit and partner are in the people owner; I counted the first three with roads and partner with households.
+- id: table:rate_clocks#1
+  text: In the design the clock is a column of the row that holds the rate, declared by the feature; this central list then goes. Counts by feature are approximate.
+- id: table:registries#1
+  text: 'Two more slot kinds are declared beside these: hook points (tables/hook_points.yaml) and keyed records (renewal, monuments: RECORDS, too small for the inventory).'
+- id: table:registries#2
+  text: 'The ''rows'' slot is the one that matters for the design: it is how a package''s rows join a shared content table (add, over, fields; late; after a row).'
+- id: table:seed_steps#1
+  text: '19 at run time: wild adds two through the packages'' seed slot. ''houses'' (a house claimed by its household) is counted with building but is a claims step.'
+- id: table:verbs#1
+  text: The contributor counts follow my corrected verb list (try to life; host, grant, revoke to claims; release to agreements; name to households), not the ontology's defaults.
+- id: table:verbs#2
+  text: A verb's row is in three places today (VERB, _IFACE, HANDLERS) and the shapes table names it a fourth time; one row type with all of them is assumed here.
+- id: table:verbs#3
+  text: Cost is a number for 30 verbs and a rule for the rest; the rule lives in a separate 75-line function, not on the row.
+- id: table:yield_kinds#1
+  text: Of the 25 core kinds (34 at run time with wild's 9), 11 are farming's and 3 herding's, imported by name into verbs.py; wild's 9 come through the packages' yields slot. One route for all is the obvious
+    end.
+- id: table:yield_kinds#2
+  text: 'The counts by feature are approximate: herding''s kinds come from its own table at load.'
+- id: mechanism:apply#1
+  text: 'Not every write goes through it: the day record, the id counter, seeding, and owners'' helpers reached through here.do write the state directly.'
+- id: mechanism:apply#2
+  text: A change made inside another primitive is journalled with a mark (within) so a replay does not apply it twice.
+- id: mechanism:primitives_table#1
+  text: 'Two rows (set, set_thing) write any field of a record, and set_wild any path of the wild''s state: generic writers beside the named ones.'
+- id: mechanism:primitives_table#2
+  text: A feature cannot add a primitive without editing world.py (farming and herding hand over a dict; gear and the book are added below the literal).
+- id: mechanism:place_checking#1
+  text: Eleven primitives declare no things (agree, leg, arrive, traces, set_wild, book, end_claim and others), so their place is not checked.
+- id: mechanism:place_checking#2
+  text: place_of knows six kinds of thing by name (person, container, parcel, building, herd, offer); a new type must be added to it by hand.
+- id: mechanism:keyed_draws#1
+  text: A few draws are made with the random module and a hand-built key instead of the draw call (frailty, attack, defence, the message limit).
+- id: mechanism:keyed_draws#2
+  text: The replicate's salt is read from the state but is not a declared key of the schema.
+- id: mechanism:calendar_and_clocks#1
+  text: The clock of a rate is found by a central list of path patterns that names features' tables; in the design it is a column the feature declares.
+- id: mechanism:calendar_and_clocks#2
+  text: 'clocks.py imports life''s rows for the lifespan: the kernel depends on a feature.'
+- id: mechanism:scheduler#1
+  text: Only the fixed daily events use it; no feature schedules an event of its own, and a one-off event would not survive a resume.
+- id: mechanism:scheduler#2
+  text: The minutes are ordering keys, not times anything reads.
+- id: mechanism:journal_and_checkpoints#1
+  text: The journal imports the data and sign tables by name to freeze them; with tables assembled from features it should freeze the assembled tables.
+- id: mechanism:journal_and_checkpoints#2
+  text: 'After a state is restored, two features must repair it (shared fish stocks, gear''s records): the state is not quite plain data.'
+- id: mechanism:schema_and_version#1
+  text: 'It lists names only: no types, units, levels or owners. The type files of this map are the same list with those added and could replace it.'
+- id: mechanism:schema_and_version#2
+  text: mind and know, the events, the action record and the night record are outside it.
+- id: mechanism:schema_and_version#3
+  text: One declared day-record key (heard) is never written.
+- id: mechanism:registries_and_slots#1
+  text: Seven carved features are not packages and are imported by name from the core (building, herding, roads, weather, waters, stores, processing).
+- id: mechanism:registries_and_slots#2
+  text: Most hook points have one answerer, wild.
+- id: mechanism:packs#1
+  text: A pack is a mark on rows, a package is code; they are separate ideas with near names, and wild is both. Does a feature switched off mean its pack off, its package uninstalled, or both?
+- id: mechanism:packs#2
+  text: The older-world guarantee (a new pack leaves old worlds exactly as they were) is the kind of legacy pin the no-legacy rule (DR-1) questions.
+- id: mechanism:registry_check_at_load#1
+  text: 'It checks shapes of functions, not meaning: nothing checks that a row''s references (an item a craft gives, a fitting it needs) exist.'
+- id: mechanism:events#1
+  text: An event carries its finished text in English, written by the emitter; kinds and extra keys are free.
+- id: mechanism:events#2
+  text: The list is emptied at dawn by day.py directly.
+- id: mechanism:action_record#1
+  text: It grows without bound in the state and so in every checkpoint.
+- id: mechanism:action_record#2
+  text: Not every verb records (the declaring verbs such as join, teach, attack write the day record instead).
+- id: mechanism:outcomes_as_distributions#1
+  text: Only gathering's four kinds use it; farming, herding, the wild's hunts and making draw by hand.
+- id: mechanism:tags#1
+  text: Ids and tags are two counters with two styles (seq makes E12, C13, b14, O15; tag_seq makes H4, T7). Should the kernel own one id service?
+- id: mechanism:day_record#1
+  text: It is written directly, never through apply, so its changes are not in the journal's changes (they are in the checkpoints).
+- id: mechanism:requirements_check_at_load#1
+  text: Today a missing requirement shows as an import error or a KeyError in a night part. The nearest thing is the arity check of package functions.
+- id: mechanism:content_tables_from_features#1
+  text: Today the core tables are literals in data.py and only two packages (woods, wild) contribute rows; the verb table has a faces slot only.
+- id: mechanism:content_tables_from_features#2
+  text: Order matters today (a row added after a named row, late layers) because prompts list rows in table order; the assembled table needs a declared order.
+- id: mechanism:may_use#1
+  text: Ownership is also kept on things outside claims (a heap's by, a set's household and crew, a carcass's holders, a lot's by and household); each would become a claim for the one question to be enough.
+- id: day#1
+  text: The order rules above are read off the code and its comments; none is declared, so nothing fails if a part is moved. Which should be declared as 'after' constraints on the parts?
+- id: day#2
+  text: The 'fields' night part runs farming, herding and land's ways in a fixed interleaving inside one function; should it be four parts?
+- id: day#3
+  text: Talk and the morning meeting run inside the talk.0 step but had no feature in code; they are the proposed talk feature here.
+- id: day#4
+  text: Fires in the open and house fires are computed in night.py; listed under building, though a fire in the open is for someone with no building.

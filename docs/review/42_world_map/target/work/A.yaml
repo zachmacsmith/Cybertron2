@@ -1,0 +1,269 @@
+map_files:
+- types/parcel.yaml
+- types/place.yaml
+- types/road.yaml
+- types/trace.yaml
+- types/water_body.yaml
+- features/land.yaml
+- features/roads.yaml
+- features/waters.yaml
+- features/weather.yaml
+- features/woods.yaml
+- tables/_internal_A_land.yaml
+- tables/clearing.yaml
+- tables/forest_kinds.yaml
+- tables/landmarks.yaml
+- tables/signs_roads.yaml
+- tables/spells.yaml
+- tables/terrains.yaml
+- tables/weather_kinds.yaml
+fields:
+- nodes.name
+- nodes.text
+- nodes.unexplored
+- nodes.xy
+- roads.a
+- roads.b
+- roads.days
+- roads.ends
+- roads.stretches
+- roads.terrain
+- roads.track
+- roads.way
+- parcels.adj
+- parcels.clearing
+- parcels.clearing_built
+- parcels.cover
+- parcels.ecosystem
+- parcels.fence
+- parcels.fight
+- parcels.grazed
+- parcels.ground
+- parcels.height
+- parcels.hunted
+- parcels.land
+- parcels.meeting
+- parcels.name
+- parcels.node
+- parcels.res
+- parcels.side
+- parcels.size
+- parcels.slaughter
+- parcels.text
+- parcels.was
+top_level:
+- nodes
+- parcels
+- roads
+- traces
+- waters
+day_keys:
+- route
+- road
+- travel
+- travel_choices
+- travel_morning
+- _departed
+- soaked
+verbs:
+- travel
+modules:
+- 'cybertron2/engine/features/roads/__init__.py  # 2 lines'
+- 'cybertron2/engine/features/roads/api.py  # 43 lines'
+- 'cybertron2/engine/features/roads/roads.py  # 640 lines'
+- 'cybertron2/engine/features/roads/seed.py  # 20 lines'
+- 'cybertron2/engine/features/roads/signs.py  # 308 lines'
+- 'cybertron2/engine/features/roads/state.py  # 70 lines'
+- 'cybertron2/engine/features/waters/__init__.py  # 2 lines'
+- 'cybertron2/engine/features/waters/api.py  # 12 lines'
+- 'cybertron2/engine/features/waters/bodies.py  # 128 lines'
+- 'cybertron2/engine/features/weather/__init__.py  # 3 lines'
+- 'cybertron2/engine/features/weather/api.py  # 22 lines'
+- 'cybertron2/engine/features/weather/climate.py  # 387 lines'
+- 'cybertron2/engine/features/weather/environment.py  # 241 lines'
+- 'cybertron2/engine/features/weather/place.py  # 41 lines'
+- 'cybertron2/engine/features/woods/__init__.py  # 4 lines'
+- 'cybertron2/engine/features/woods/api.py  # 8 lines'
+- 'cybertron2/engine/features/woods/forests.py  # 159 lines'
+- 'cybertron2/engine/features/woods/package.py  # 15 lines'
+- 'cybertron2/engine/features/woods/rows.py  # 27 lines'
+- 'cybertron2/engine/fuel.py  # 29 lines'
+- 'cybertron2/engine/land_grid.py  # 31 lines'
+- 'cybertron2/engine/layout.py  # 339 lines'
+- 'cybertron2/engine/owners/parcels.py  # 185 lines'
+- 'cybertron2/engine/renewal.py  # 150 lines'
+- 'cybertron2/engine/rows/clearing.py  # 8 lines'
+- 'cybertron2/engine/rows/enclosure.py  # 13 lines'
+- 'cybertron2/engine/rows/roads.py  # 56 lines'
+- 'cybertron2/engine/rows/weather.py  # 88 lines'
+- 'cybertron2/engine/rows/woods.py  # 22 lines'
+tables:
+- cybertron2/engine/features/roads/api.py:ROADS
+- cybertron2/engine/features/roads/api.py:SIGNS
+- cybertron2/engine/features/roads/signs.py:PASSING
+- cybertron2/engine/features/roads/signs.py:ROAD
+- cybertron2/engine/features/roads/signs.py:TRACE
+- cybertron2/engine/features/roads/signs.py:TRAVELLER
+- cybertron2/engine/features/roads/state.py:FIELDS
+- cybertron2/engine/features/weather/climate.py:SPELL_OF
+- cybertron2/engine/land_grid.py:N8
+- cybertron2/engine/land_grid.py:TEXTURE
+- cybertron2/engine/layout.py:SIDES
+- cybertron2/engine/renewal.py:NIGHTLY
+- cybertron2/engine/rows/clearing.py:CLEARING
+- cybertron2/engine/rows/roads.py:LANDMARKS
+- cybertron2/engine/rows/roads.py:ROADS
+- cybertron2/engine/rows/roads.py:TERRAIN
+- cybertron2/engine/rows/weather.py:CLIMATE
+- cybertron2/engine/rows/weather.py:ENV
+- cybertron2/engine/rows/weather.py:SPELLS
+- cybertron2/engine/rows/weather.py:WEATHER
+- cybertron2/engine/rows/woods.py:FORESTS
+issues:
+- id: type:parcel#1
+  text: The stocks dict (res) is one field that every feature writes into under its own keys. Should each stock be a thing of its own (family stock) attached to the parcel by its feature, so that trees
+    are the woods', grass is herding's or the land's, fish the waters'? I classed the whole dict as a fact with many writers, which is honest but hides ten owners.
+- id: type:parcel#2
+  text: 'A stock''s record mixes levels: S is a fact, K and r are the land''s fixed capacity and rate, f (a wild plant''s year), run_K and the like are the rule''s own bookkeeping. They are not split today.'
+- id: type:parcel#3
+  text: 'Farming''s record of a parcel (farming.crops) holds things I think are facts of the ground and belong back on the parcel: fertility (the soil''s; dung, crops and fallow all change it) and broken
+    (plots of ground broken, which anyone can see). The field works (drains, terraces; works) are a made thing on the ground like a fence, so they should sit wherever the fence sits. crop, dead, last_crop,
+    last_kind, fallow_since, strips and strip_dug read as farming''s own state or bookkeeping. shares and held_whole are who holds which plots: society, not land.'
+- id: type:parcel#4
+  text: Fertility and broken are kept per holding (a part of a field has its own), so the true unit of soil is the plot or the holding, not the parcel. If soil is a fact of the land, the land needs a finer
+    unit than the parcel, or the fact must be allowed to vary within one.
+- id: type:parcel#5
+  text: The fence is a built thing with a kind, a condition, wear and mending, kept as one field of the parcel and written from three places (farming builds and mends it, herding's night finishes and wears
+    it, perception shuts its gate). Should it be a made thing of its own at the parcel?
+- id: type:parcel#6
+  text: Four fields are marks a day leaves for the signs (hunted, slaughter, fight, and the head grazed). Three name people. Should they become traces at the parcel, which fade, as the road's traces and
+    the wild's traces already are?
+- id: type:parcel#7
+  text: A meeting called at a parcel is stored on the parcel. It is a social arrangement and should live with households.
+- id: type:parcel#8
+  text: The fixed land block exists only on generated worlds; hand-written worlds have none and farming falls back to a fertility of 1. Should every parcel carry the block?
+- id: type:parcel#9
+  text: The previous cover (was) is kept so a thinned forest can grow back. It could be read from the trees' stock instead.
+- id: type:place#1
+  text: A place's height in metres (elevation) is in the world file and the weather reads it from there; it is not in the state. The state holds only each parcel's height rank. Should elevation be a fact
+    of the place?
+- id: type:place#2
+  text: 'The engine holds very little geometry: a place may have a point in km; a parcel has neighbours, one of five sides and one of four height ranks, and no position; a road has a length in days. Anything
+    finer is a presentation choice.'
+- id: type:place#3
+  text: The flag for an unexplored place is about what people know, kept on the place. Should it move to knowledge (nobody starts knowing it) so the place holds only physical facts?
+- id: type:place#4
+  text: There are no kinds of place today; a road is also treated as a place (people and things are at it, weather is read at it).
+- id: type:road#1
+  text: 'A road is not a made thing in the code today: it does not wear, nobody builds or mends one, and its only changing fact is how worn a hidden end is. The ontology lists it under made things; is that
+    intended for later?'
+- id: type:road#2
+  text: A stretch is a place in practice (parties, things, traces and herds are at a road and a stretch number). Should the stretch be the type and the road its grouping?
+- id: type:road#3
+  text: The optional switch for a bare road (bare) is in the record but not in the schema's list of fields; it exists only to keep a comparison arm, which the substitute-don't-layer rule (DR-1) says should
+    be named or deleted.
+- id: type:road#4
+  text: Where a road meets a place (its ends) is built and read by the layout code, not the roads folder.
+- id: type:trace#1
+  text: 'There are two separate stores of traces: this list, for roads only, and the wild''s own (wild animals'' traces by parcel, kept in the wild''s state for three days). The parcel''s day marks (a hunt,
+    a slaughter, a fight) are a third. One type, at a road stretch or a parcel, would cover all.'
+- id: type:trace#2
+  text: Fading is done inside the one primitive that adds traces, so old traces only go when a new one is added.
+- id: type:water_body#1
+  text: The shared fish stock is one object held in two places (the body and every parcel on it), and a saved world writes it out in each; it is joined again on loading. Under the design the body would
+    hold it once and the parcels read up.
+- id: type:water_body#2
+  text: 'Only fish is shared today. Water itself (level, flow, flood) is not a stock anywhere: a ford being high is worked out from recent rain, not from a river.'
+- id: type:water_body#3
+  text: Worlds without a list of waters have no bodies at all and each water parcel keeps its own fish.
+- id: type:water_body#4
+  text: The wild layer's fish in the body's areas are set each night from the body's fullness, one way; what the wild's own fish-eaters take in the layer is not written back.
+- id: feature:land#1
+  text: 'The parcels'' owner module is a set of writers that other features call: it holds herding''s grazed and dung marks, the wild''s hunt mark and capacity changes, conflict''s fight mark. Under the
+    design each of those would be an operation of its own feature on a fact, or a trace; I listed only the land''s own here.'
+- id: feature:land#2
+  text: 'The fence has no home of its own: its numbers are a table here (enclosure), its record a field of the parcel, its building and gate in farming, its nightly finishing and wear in herding, its effect
+    on wild animals in the wild, a gate shut on sight in perception. I gave all of it to the land as the ontology says; it could as well be a made thing under building or herding.'
+- id: feature:land#3
+  text: 'layout.py holds four things: the parcel graph (land), a person''s route through the day (perception or the day), a road''s ends and hidden ways with their wear and regrowth (roads), and words for
+    a place (perception). It also reads buildings, crops, herds and minds. It is placed here whole because a module goes in one feature.'
+- id: feature:land#4
+  text: The nightly regrowth loop is in night.py (another area) and the rules are here; woods run their own night; the wild adds rules through a package slot. One rule (how stocks come back) is in four
+    places.
+- id: feature:land#5
+  text: land_grid.py is the land generator's grid helper and the soil texture codes, kept in the engine only so the generator and the wild's land summary do not import each other; it is not engine behaviour.
+- id: feature:land#6
+  text: Clearing costs are keyed by cover and should be columns of the covers table.
+- id: feature:land#7
+  text: There is no feature for bare ground kinds (rock, heath, moor, fen, saltmarsh); I registered them to the land.
+- id: feature:roads#1
+  text: 'The verb travel is the roads'' by meaning, but none of its code is in the roads folder: the act is in verbs.py, setting off is in night.py, arriving and the morning departure in day.py, a road''s
+    ends in layout.py. The roads folder holds only the night on the road.'
+- id: feature:roads#2
+  text: Four keys of the day's record belong to travelling (who sets off tonight, who set off this morning, the choices for the road, who departed) and are written by the verb and the night outside this
+    folder; I claimed only the two this folder writes.
+- id: feature:roads#3
+  text: What a person knows of the road (landmarks crossed, hidden ways found, the lines noticed on the way) is written straight into that person's mind and journey record from here.
+- id: feature:roads#4
+  text: The roads' urgent-call rows (meeting, find, crossing) are added into conflict's table from the roads' rows file, and that file also carries herding's two (a herd loose, beasts breaking away).
+- id: feature:roads#5
+  text: A landmark's standing trouble (a bridge down) is a field nothing in the engine sets; all live trouble comes from the weather. Is a bridge meant to be a made thing that can fall and be mended?
+- id: feature:roads#6
+  text: Wild food gathered at a stop on the road is created from nothing (no stock is drawn), unlike gathering at a parcel.
+- id: feature:waters#1
+  text: The feature is 128 lines and holds only fish. Fishing crafts, fish runs, the shallows, weirs, mills and the river's spate are all in the wild; a ford being high is in roads, from rain. Is waters
+    meant to grow to hold water itself (level, flow, flood, what lies downstream), or stay a shared-stock helper?
+- id: feature:waters#2
+  text: Sharing is done by making the body's record and each parcel's fish the same object in memory. The design's reading is that the stock is the body's and a water parcel reads up to it.
+- id: feature:weather#1
+  text: Weather has no record in the state. With a climate, each day is drawn in order from day 0 from the seed and the world file, and kept in a cache on the running world object (so it is recomputed after
+    a restore); without a climate, one keyed draw a day for the whole region inside a hand-written spell. The world file can also fix a day's weather or name cold days. A second small cache holds the night's
+    context per place.
+- id: feature:weather#2
+  text: Because nothing is stored, wetness, snow lying and days since heavy rain are recomputed by walking back over past days each time they are asked. Under the design these are facts of a place (the
+    ground is wet, snow lies) that the weather would write once a night.
+- id: feature:weather#3
+  text: 'Should a climate cell be a grouping type? Today the place is already the cell: values are drawn per place, correlated by distance, and a road reads the mean of its two ends. Above it there is exactly
+    one region (the whole world) holding the day''s type, the era, the year''s anomaly and the storms. I would not add a cell type; I would make the place carry the day''s conditions as facts and, if worlds
+    grow to several regions, add a region as a grouping of places.'
+- id: feature:weather#4
+  text: The scheduler reads each place's position and elevation from the world file, not from the state, so a place's elevation is not in the world's record at all.
+- id: feature:weather#5
+  text: Two ways of making weather live side by side (the scheduler, and the older spells with one draw for the region) with a switch per world; the substitute-don't-layer rule (DR-1) says one should go.
+- id: feature:weather#6
+  text: 'Visibility is answered here but is a rule of perception built from land, woods, farming and events: environment.py reads the standing crop, the day''s events (smoke, fights, mills) and the trees''
+    stock.'
+- id: feature:weather#7
+  text: 'Storms have a position, a track and a radius and move across the map: the only moving thing in the weather, and a candidate web (spread) if weather ever damages things directly.'
+- id: feature:woods#1
+  text: Which kind of forest a parcel is (old forest, managed wood, copse, scrub) is kept only as a key inside the trees' stock record. It is a kind of the parcel, or of the wood, and nothing reads it after
+    seeding except one check.
+- id: feature:woods#2
+  text: 'fuel.py (heat of fuels, burning from stores) is in my share and placed here because it was split out of the woods'' file, but it is the hearth''s: it belongs with building (fire) or goods.'
+- id: feature:woods#3
+  text: The items timber, firewood and charcoal are rows of the core items table and the crafts' tool and yield numbers are in the woods' rows; the forest kinds' numbers are in a core rows file read by
+    the package. The woods' content is in three places.
+- id: feature:woods#4
+  text: The woods' stocks use the shared stocks dict and the land's writers, but skip the land's nightly regrowth and run their own night. That is the right shape for a feature owning its stock; the other
+    stocks do not have it.
+- id: feature:woods#5
+  text: Wind throw is the only place weather changes the land directly, and it is written inside the woods' night.
+- id: table:clearing#1
+  text: These are three columns of the covers table kept as a table of their own, laid out by purpose rather than by cover.
+- id: table:forest_kinds#1
+  text: The same table also holds six numbers that are the woods' parameters, not rows (what trees shed, rot, brash left by felling, the share under which a forest is scrub, a gale's throw, firewood to
+    a timber). The inventory counts them as rows.
+- id: table:landmarks#1
+  text: A landmark is a thing at a stretch with a state (a ford high, a bridge down); today it is an entry in the road's list with its kind looked up here. A new kind of trouble needs code as well as a
+    row.
+- id: table:signs_roads#1
+  text: This is the same row type as every other feature's signs; it is a file of its own here only so each mapper places its own tables. It should fold into the one signs table as the roads' contribution.
+- id: table:signs_roads#2
+  text: A fifth bundle of one row (a grand building seen ahead from the last stretch) is below the inventory's threshold; it is about a building, shown on the road.
+- id: table:spells#1
+  text: The chances are the older way of making weather, kept beside the scheduler for worlds without a climate. If the scheduler replaces it, this table shrinks to a name for a run of days.
+- id: table:terrains#1
+  text: A road terrain and a parcel cover answer the same questions (sight, sound) from two tables; visibility looks a name up in covers, then here. Should a stretch simply have a cover?
+- id: table:weather_kinds#1
+  text: With the weather scheduler the six names are labels cut from physical values (temperature, rain, wind, fog); most readers still ask for the name. Should readers move to the values and the names
+    stay for words only?
