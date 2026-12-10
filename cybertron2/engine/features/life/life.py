@@ -26,6 +26,7 @@ from cybertron2.engine.features.building import api as BL
 from cybertron2.engine.data import ITEMS
 from cybertron2.engine.data import TECHNIQUES
 from cybertron2.engine.features.weather import api as EV
+from cybertron2.engine import memory as MEM
 
 STAGES = [s for s, _ in LIFE["shares"]] + ["elder"]
 
@@ -198,7 +199,6 @@ def come_of_age(w, name) -> None:
     if w.spec.get("bots"):
         model = "bot"
     PE.minded_by(w, w.place_of(("person", name)), name, model)
-    from cybertron2.engine import memory as MEM
     MEM.come_of_age(w, name)                                                    # its childhood lines and one place more (D4-64)
     m = MD.of(w, name)
     lines = list(dict.fromkeys((m.get("childhood") or [])))[-6:]
@@ -220,7 +220,6 @@ def care_gifts(w, today) -> dict:
     food (in meals, from what they still carry) gives all of it, into the child's hands, and the child eats it all tonight; every
     sentence passed on is kept as one of the child's lines while it has room (D2-340), the most food's first (a tie by a keyed draw);
     each line adds a place, up to the world's limit. Returns {fed: {child: meals}, passed: [{child, by, text, kept, why}]}."""
-    from cybertron2.engine import memory as MEM
     out = {"fed": {}, "passed": []}
     gifts = today.get("care_gift") or {}
     for child in sorted(gifts):

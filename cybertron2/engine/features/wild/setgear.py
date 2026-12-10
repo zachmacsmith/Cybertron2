@@ -13,6 +13,7 @@ from cybertron2.engine.features.wild import layer as WL
 from cybertron2.engine.data import ITEMS, RESOURCES, TECHNIQUES, WATER_WORKS
 from cybertron2.engine.features.wild import conditions as WCN
 from cybertron2.engine.features.weather import api as EV
+from cybertron2.engine import knowledge as KN
 
 
 SET_HOLD_KG = {"trap in water": None, "gill net": {"run": 15.0, "open": 6.0}, "set line": {"run": 3.0, "open": 1.0}}   # u2 §4.4, §4.5
@@ -78,7 +79,6 @@ def _set_night(w, m, st) -> dict:
     (the fen beside the river half); a gill net and a set line draw the water's own fish too; a snare line's catch is dead by morning
     4 in 5 and is scavenged or breaks free while untended; each night set is a night of its pieces' lives. A set with no gear record
     (a world saved before this) springs by age as before."""
-    from cybertron2.engine import knowledge as KN
     land = w.s["wild"]["land"]
     out = {}
     pop = {k: [float(x) for x in v] for k, v in st["pop"].items()}

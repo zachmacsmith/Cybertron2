@@ -12,6 +12,7 @@ from cybertron2.engine.here import Refused, show
 from cybertron2.engine.features.wild import gear as GR
 from cybertron2.engine.features.wild import mills as WMI
 from cybertron2.engine.data import WATER_WORKS
+from cybertron2.engine.amounts import and_list
 
 # a weir's parts (D2-210; W-69): a further section (timber unless "structure" says wattle; "wattle section" one of wattle), a stone
 # footing under the next section without one, or the first wattle section rebuilt in timber for the difference
@@ -112,7 +113,6 @@ def part(here, mind, a, party, part):
 def river_site(here, mind, a, pid, d) -> dict:
     """A weir begun across a river by a declared crew (brief 5 §3): its crew, its first section's material and cost by its water
     (W-69, D2-302), and the fields it is raised with."""
-    from cybertron2.engine.amounts import and_list
     par = here.parcels()[pid]
     if not here.wild.river_parcel(pid):
         raise Refused(f"{d['label'][2:]} is built across a river: at a place of water on a river here")

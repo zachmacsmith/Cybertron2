@@ -9,6 +9,7 @@ from cybertron2.engine.features.wild import plants as PL
 from cybertron2.engine.features.farming import api as FM                    # the soil the wild plants grow in (farming's record)
 from cybertron2.engine.data import FENCES, ITEMS, RESOURCES
 from cybertron2.engine.features.wild import layer as WL
+from cybertron2.engine import knowledge as KN, minds as MD
 
 
 # ---------------------------------------------------------------------- wild plants (wild_plants.md; D2-200, D2-202)
@@ -159,7 +160,6 @@ def forage(here, mind, tech, key, place_name, out, mult, y, a) -> tuple:
     """Gathering wild food (D2-200): what is in season on the parcel, by how much stands and how easy each is, more of what one looks
     for; each kind into its good. Mushrooms gathered by one who does not know them may make one ill (D2-201): by a practised gatherer
     seldom, an expert never."""
-    from cybertron2.engine import knowledge as KN, minds as MD
     par = here.parcels()[key]
     kinds = {k: r for k, r in sorted(par["res"].items()) if (RESOURCES.get(k) or {}).get("plant")}
     want = _wanted_plants(a.get("looking for"), kinds)

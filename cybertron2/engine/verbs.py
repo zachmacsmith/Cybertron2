@@ -448,7 +448,6 @@ def _dead_kinds(tech) -> tuple:
 
 def _grave_left(here, cid, a) -> int:
     """Units a grave still wants: a shallow one half the whole (brief 3 §4)."""
-    import math
     left = here.grave_left(cid)
     if str((a or {}).get("method", "")).lower() == "shallow":
         c = here.thing(cid)

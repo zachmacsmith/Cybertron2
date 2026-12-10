@@ -9,6 +9,7 @@ from cybertron2.engine.features.wild import riverside as WRS
 from cybertron2.engine.features.wild import layer as WL
 from cybertron2.engine.data import WATER_WORKS
 from cybertron2.engine.features.weather import api as EV
+from cybertron2.engine import things as TH
 
 
 # A weir or a mill is a building: asked of building by its id (DA-25 R1), with the wild's own fields on it (its crew, gap and
@@ -142,7 +143,6 @@ def weir_trap(w, bid):
 
 def _weir_trap_make(w, bid) -> str:
     """The weir's traps, made the first night it stands: anyone's set thing by brief 4c's rules, known to its crew."""
-    from cybertron2.engine import things as TH
     cid = weir_trap(w, bid)
     if cid is not None:
         return cid

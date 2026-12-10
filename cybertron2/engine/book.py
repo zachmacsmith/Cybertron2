@@ -43,6 +43,7 @@ from cybertron2.engine.owners import goods as GO
 from cybertron2.engine.features.stores import api as SR
 from cybertron2.engine.features.stores.api import DRY
 from cybertron2.engine import packages as PKG
+from cybertron2.engine.data import EDIBLE, ITEMS
 
 KINDS = ("set", "keep", "first", "share", "do", "drop")
 ROUNDS = 3                                           # cascades: at most three rounds of the household's rules a day
@@ -121,7 +122,6 @@ def own_rules(w, name) -> list:
 # ---------------------------------------------------------------------------------------------------------------------- reading
 def _goods(x, packs) -> tuple:
     """A good, a kind of goods or everything: the items it names (a list: the union, in order)."""
-    from cybertron2.engine.data import EDIBLE, ITEMS
     from cybertron2.engine.verbs import item_of
     if x is None:
         return ()

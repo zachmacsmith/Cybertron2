@@ -5,6 +5,8 @@ from __future__ import annotations
 from cybertron2.engine.features.herding import api as HG
 import math
 from cybertron2.engine.features.wild.kinds import DISEASES
+from cybertron2.engine import things as TH
+from cybertron2.engine.data import TECHNIQUES
 
 
 def _herds_sick(w, m, st) -> dict:
@@ -12,8 +14,6 @@ def _herds_sick(w, m, st) -> dict:
     the herds on its parcel, beside it and in its village, from the wild hosts' prevalence on its village's land, and now and then
     from beyond; after its course a sick beast dies (a carcass that reads as the disease's) or recovers, immune. A herd carries its
     sickness where it is driven, so it travels between villages with the beasts. All through `set` and the engine's carcasses."""
-    from cybertron2.engine import things as TH
-    from cybertron2.engine.data import TECHNIQUES
     land = w.s["wild"]["land"]
     dis = st.get("dis") or {}
     out = {}

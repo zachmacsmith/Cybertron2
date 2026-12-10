@@ -26,12 +26,13 @@ for the run's way). A weir's or the race's share is its own (`weir_share`, `race
 from __future__ import annotations
 
 import math
+from cybertron2.engine.data import WATER_WORKS
+import copy
 
 MATERIALS = ("wattle", "timber")
 
 
 def _W():
-    from cybertron2.engine.data import WATER_WORKS
     return WATER_WORKS["weir"]
 
 
@@ -180,7 +181,6 @@ def share_run(pulses, gear) -> dict:
     takes, "room": kg it can still hold or None, "worth": {kind: kg a head}}]. Returns {id: {kind: heads}} of whole heads, none
     holding more than its room. Each gear's share is first cut, the same for every kind it takes, until what it would take fits its
     room (as a weir's hold cut its take kind by kind in proportion before); what it does not take passes on down the river."""
-    import copy
     gear = [g for g in gear if g.get("room") is None or float(g["room"]) > 1e-9]
     if not gear or not pulses:
         return {}

@@ -17,6 +17,7 @@ Every value at 0 is the engine before phase 2, and then nothing here writes to t
 from __future__ import annotations
 from cybertron2.engine import learning as LR
 from cybertron2.engine.owners import body as BO
+from cybertron2.engine import knowledge as KN
 
 
 def L(p) -> dict:
@@ -78,7 +79,6 @@ def fade(w) -> None:
     rate = float(lb.get("fade_rate", 0) or 0)
     if not rate:
         return
-    from cybertron2.engine import knowledge as KN
     after, rate = LR.fade_params(w)                                            # on the life clock (u9 §4.3; D2-307)
     keep = float(lb.get("fade_keep", 0.6))
     for name in w.living():

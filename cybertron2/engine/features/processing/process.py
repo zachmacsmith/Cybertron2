@@ -40,6 +40,9 @@ from cybertron2.engine.features.processing.state import check, check_fitting, do
 from cybertron2.engine.features.stores import api as SR
 from cybertron2.engine.features.weather import api as EV
 from cybertron2.engine.rows.layers.process import FIRE_HEAT, PROCESSES, WORK, WORK_FLOOR
+from cybertron2.engine.owners import goods as GO
+from cybertron2.engine import knowledge as KN
+from cybertron2.engine import acting as AC
 
 for _f, _r in FIT.items():                                                     # the containers' fields, checked at load (rule C)
     if "process" in _r or "holds_kg" in _r:
@@ -425,7 +428,6 @@ def decay(w, c, item, cond, season, cold) -> tuple | None:
     """A lot's goods tonight (u4 §5 step 4): waiting and its night met, the row's in-process base (0.03; a salted lot its own base);
     a night failed, its input good's base, in the open's penalties outside; done, its output hung (U5: the racks keep off the flies
     and the floor's damp: the good's base and the season), or in the open's outside. None: not a lot's good."""
-    from cybertron2.engine.owners import goods as GO
     lt = c.get("lot")
     if not lt:
         return None
@@ -563,7 +565,6 @@ def salt(here, tech, bid, kg) -> str:
     """Salting at once (u4 §2, §6; D2-283; Departure 7): fish or meat with salt at 1 to 4 (meat 1 to 8), gutting included, into the
     building's store, where the sort puts it in a salting tub or a barrel if one has room (in brine), else packed in its salt on the
     floor (u5: out of brine it keeps worse). As much as the salt to hand allows."""
-    from cybertron2.engine import knowledge as KN
     r = PROCESSES["salting"]
     item = next(i for i in T[tech]["inputs"] if i != "salt")
     into = r["in"][item][1]
@@ -575,7 +576,6 @@ def salt(here, tech, bid, kg) -> str:
         raise Refused(f"there is no {item} to hand" if have_i <= 1e-9 else f"there is no salt to hand: it takes 1 kg of salt to {1 / per:g} of {item}")
     nm = BL.name_of(here, bid) if bid else None
     start = SR.drew_reset(here)
-    from cybertron2.engine import acting as AC
     AC.consume(here, {item: kg, "salt": round(kg * per, 4)}, 1.0, None)
     dst = BL.store_of(here, bid) if nm is not None else here.hands
     here.apply("create", dst=dst, item=into, qty=kg, why=tech)

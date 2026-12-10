@@ -15,6 +15,8 @@ from cybertron2.engine.owners import parcels as PA
 from cybertron2.engine import tags as TG
 from cybertron2.engine.amounts import and_list
 from cybertron2.engine.features.herding import place as PL
+from cybertron2.engine.data import HERDS
+from cybertron2.engine import things as TH
 
 KINDS = ("herd", "milk", "slaughter")          # the yields of the acts on a herd (data.TECHNIQUES)
 
@@ -46,7 +48,6 @@ YIELDS = dict.fromkeys(KINDS, act)              # herding's yields for the act t
 
 def herd_capacity(p, h, day, drovers=0) -> int:
     """How many head the people with a herd hold together (D2-128): 10 a drover on a road, 30 a herder on pasture, about 6 unherded."""
-    from cybertron2.engine.data import HERDS
     cap = HERDS["capacity"]
     if drovers:
         return int(cap["drover"]) * drovers
@@ -228,7 +229,6 @@ def feed(w, rec):
         if hungry >= int(cp["starve_nights"]):
             role = next(r for r in ("young", "cows", "oxen", "bulls") if int(h.get(r, 0)) > 0)
             HG.lose(w, node, hid, role, recount_=False)
-            from cybertron2.engine import things as TH                         # it lies where it fell (D4-52)
             TH.leave_carcass(w, node, ROLE_WORD[role][0], h["name"], [c["claimant"] for c in w.claims_on(("herd", hid))], "starved",
                              TECHNIQUES["slaughter"]["yield"]["gives"][role], parcel=pid)
             milk = min(milk, float(w.s["herds"][hid]["cows"]))

@@ -9,6 +9,7 @@ from cybertron2.engine.features.wild.kinds import SITES
 from cybertron2.engine.features.wild.methods import LOAD_NAMES
 from cybertron2.engine.data import RESOURCES
 from cybertron2.engine.features.wild import layer as WL
+from cybertron2.engine.errors import Refused
 
 
 def _loads(w, m, st) -> dict:
@@ -115,7 +116,6 @@ def _thin(here, pid, load, share) -> None:
 def pest(here, key, place_name, a) -> str:
     """Pest work (D2-204): the pest named with `looking for`, else the worst on this field's village's land: its guard row (on the
     load: cut, days, what it kills) as the old rows had it."""
-    from cybertron2.engine.here import Refused
     w = here._w
     crop = [k for k, r in LOADS.items() if r.get("on_crop") and r.get("guard")]
     want = str(a.get("looking for") or "").strip().lower()

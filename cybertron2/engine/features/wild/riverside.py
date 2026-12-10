@@ -22,6 +22,8 @@ from cybertron2.engine.features.building import api as BL
 from cybertron2.engine.features.wild import mills as WMI
 from cybertron2.engine.data import ITEMS, RESOURCES, WATER_WORKS
 from cybertron2.engine.features.weather import api as CL
+import copy
+from cybertron2.engine import things as TH
 
 
 # ---------------------------------------------------------------------- the river: runs, weirs, the mill's gap (brief 5 §2, §3, §3a)
@@ -68,7 +70,6 @@ def _runs_night(w, m) -> dict:
     down meets the upstream gear first, one going up the downstream first; the otters rob the unwatched traps in the
     water; the river's flow wears the weirs and a spate wrecks the traps; and the runs move on (with tomorrow's cue, and the dams shut
     tonight holding a run going up as it arrives)."""
-    import copy
     st = w.s["wild"]["state"]
     if not RU.active(m):
         return {}
@@ -329,7 +330,6 @@ def run_take(here, mind, tech, key, units, x=1.0) -> tuple:
     rd = run_density(w, m, st)
     if i is None or not any(v[i] > 0 for v in rd.values()):
         return 0.0, ""
-    import copy
     st2 = {"runs": copy.deepcopy(st["runs"])}
     rng = here.rng("wild-run-take", here.day, here.name, tech)
     ground = min(float(m.km2[i]), 0.2 * float(units))
@@ -353,6 +353,5 @@ def run_take(here, mind, tech, key, units, x=1.0) -> tuple:
             food += float(q) * n * float((ITEMS.get(item) or {}).get("food", 0.0))
         MT.raise_familiar(here, mind, k, MT.FAMILIAR["take"], tech)
     here.apply("set_wild", path=["state", "runs", "pulses"], value=st2["runs"]["pulses"])
-    from cybertron2.engine import things as TH
     words = " and ".join(f"{n} {k if n == 1 else TH._plural(k)}" for k, n in sorted(got.items()))
     return food, f" From the run in the water you took {words}."

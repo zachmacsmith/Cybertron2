@@ -24,6 +24,7 @@ from cybertron2.engine.features.building import api as BL
 from cybertron2.engine.features.wild import mills as WMI
 from cybertron2.engine.data import ITEMS, WATER_WORKS
 from cybertron2.engine import bundles as BN
+from cybertron2.engine import things as TH
 
 BANDS = ((0.02, "trickle"), (0.08, "running"), (0.20, "thick"))      # u8 §1: a share of the station's year of that run; above, a glut
 ORDER = ("none", "trickle", "running", "thick", "glut")
@@ -300,7 +301,6 @@ def _in_window(m, day, kind="eel") -> bool:
 
 def _fishers_with_traps(w, node) -> list:
     """Those with set traps of their own (or their household's) in a river parcel (u8 §2.2's spate reading)."""
-    from cybertron2.engine import things as TH
     out = set()
     for c in w.s["containers"].values():
         sp = c.get("set") or {}

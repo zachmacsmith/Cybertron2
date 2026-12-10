@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from cybertron2.engine.features.roads import api as RD
 from cybertron2.engine.features.roads import state as RST   # a road record checked by its own module (check is not an interface name, DA-25 R5)
+from cybertron2.engine import parcel_graph as PG
 
 
 def seed(w, spec) -> None:
@@ -15,7 +16,6 @@ def seed(w, spec) -> None:
         s["roads"][f"road:{a}-{b}"] = {"a": a, "b": b, "days": k, "track": "track" in e[3:],     # a track lets carts pass
                                        "way": extra.get("way", "an unexplored way"),             # seen from the known end (D4-47)
                                        **RD.build(extra, k)}                                    # terrain, stretches (D2-104)
-        from cybertron2.engine import parcel_graph as PG
         s["roads"][f"road:{a}-{b}"]["ends"] = PG.build_ends(w, extra, a, b)                   # a side and parcels (D2-90)
     for rid, r in s["roads"].items():
         RST.check(rid, r)

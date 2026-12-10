@@ -19,6 +19,7 @@ from cybertron2.engine import knowledge as KN
 from cybertron2.engine import minds as MD
 from cybertron2.engine.data import RESOURCES, TECHNIQUES
 from cybertron2.engine.features.wild import hunting as WHU
+from cybertron2.engine.here import Here, Mind
 
 
 def hunting(a, packs) -> str | None:
@@ -176,7 +177,6 @@ def record(here, mind, tech, key, place_name, out, m_skill, a) -> str:
 def settle(w) -> dict:
     """Each party's hunt, once, after the day's acts (brief 4b §3.1): led by its leader (if the leader's hunt was not done, each
     follower hunts alone as it went out). Returns {person: [lines]} for the day's results."""
-    from cybertron2.engine.here import Here, Mind
     today = w.s["today"]
     out = {}
     for lead, acts in sorted((today.get("party_acts") or {}).items()):

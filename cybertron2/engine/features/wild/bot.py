@@ -21,6 +21,7 @@ from cybertron2.engine.features.wild import mills as WMI
 from cybertron2.engine import things as TH
 from cybertron2.engine.features.wild import foraging as WFO
 from cybertron2.engine.features.life import api as LF
+from cybertron2.engine import book as BK
 
 WATER_WORKS_UNITS = WATER_WORKS["weir"]["units"]                     # a gap shut (2 units) or opened (1)
 
@@ -419,7 +420,6 @@ def book_rules(day, sh) -> list:
 
 def _book(day, p, sh) -> None:
     """The head sets the household's rules once (a free act, u6 §2); a rule already in the book with the same words is left alone."""
-    from cybertron2.engine import book as BK
     if day.role != 0 or not day.hh or day.w.head(day.hh) != day.name:
         return
     have = {r.get("words") for r in BK.household_rules(day.w, day.hh)}

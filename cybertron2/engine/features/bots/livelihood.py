@@ -46,6 +46,7 @@ from cybertron2.engine.features.life import api as LF
 from cybertron2.engine.features.processing import api as PROC
 from cybertron2.engine import packages as PKG
 from cybertron2.engine.features.weather import api as EV
+from cybertron2.engine.here import Here, Mind
 
 POLICIES = {}
 
@@ -119,7 +120,6 @@ class Day:
     """What a person of a household sees this morning, read once from the state (nothing is written)."""
 
     def __init__(self, w, name, s):
-        from cybertron2.engine.here import Here, Mind
         self.w, self.name, self.s = w, name, s
         self.here, self.mind = Here(w, name), Mind(w, name)
         self.node = w.at(name)

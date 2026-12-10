@@ -14,6 +14,8 @@ passes the tuple about sees the switch, and a tuple without the mark (every worl
 may name several packs (`"pack": ["wild", "farming"]`): it is on when all of them are.
 """
 from __future__ import annotations
+from cybertron2.engine.data import ITEMS
+from cybertron2.engine.data import TECHNIQUES
 
 DEFAULT_ON = ("farming",)
 
@@ -48,10 +50,8 @@ def on(row, packs: tuple) -> bool:
 
 
 def items(packs: tuple) -> list:
-    from cybertron2.engine.data import ITEMS
     return [i for i, d in ITEMS.items() if on(d, packs)]
 
 
 def techniques(packs: tuple, verb=None) -> list:
-    from cybertron2.engine.data import TECHNIQUES
     return [t for t, d in TECHNIQUES.items() if on(d, packs) and (verb is None or d.get("verb") == verb)]

@@ -11,6 +11,7 @@ from cybertron2.engine.data import CROPS, LORE, SEASONS
 from cybertron2.engine.features.farming import api as FM
 from cybertron2.engine.owners import people as PE
 from cybertron2.engine import packs as PK
+from cybertron2.engine import memory as MEM
 
 
 def text(key) -> str:
@@ -68,7 +69,6 @@ def fits(w, name, to, holders) -> bool:
 
 
 def seed(w, name) -> None:
-    from cybertron2.engine import memory as MEM
     off = w.spec.get("lore")
     if off is False:
         return

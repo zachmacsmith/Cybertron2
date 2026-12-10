@@ -28,6 +28,8 @@ from cybertron2.engine.features.wild import runs as RU
 from cybertron2.engine.features.wild.ecology import SEASON_T
 from cybertron2.engine.features.wild.kinds import DISEASES
 from cybertron2.engine.features.wild.kinds import WARY
+import copy
+from cybertron2.engine import parcel_graph as PG
 
 KG_PER_FOOD = 10.0             # an engine food (365/Y real person-days, node_ecology.md) as kg of grain or forage (calibrate)
 from cybertron2.engine.features.wild import herd_sickness as WHS
@@ -148,7 +150,6 @@ def night(w, rec) -> None:
     """The ecology's day, then what wild kinds took of the people's crops and stores in each home area."""
     if not on(w) or not (w.s.get("wild") or {}).get("state"):
         return
-    import copy
     m = model(w)
     st = copy.deepcopy(w.s["wild"]["state"])
     real = {"crops": {}, "stores": {}}
@@ -242,7 +243,6 @@ def _wx(w, node, day):
 
 
 def layout_steps(w, a, b):
-    from cybertron2.engine import parcel_graph as PG
     return 0 if a == b else PG.steps(w, a, b)
 
 

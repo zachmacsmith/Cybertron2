@@ -7,11 +7,12 @@ from cybertron2.engine.features.wild import hunting as WHU
 from cybertron2.engine.data import TECHNIQUES
 from cybertron2.engine.features.wild import conditions as WCN
 from cybertron2.engine.features.wild import sites as WSI
+import copy
+from cybertron2.engine import knowledge as KN
 
 
 def site_work(here, key, y, place_name, mult) -> str:
     """Taking from a site (the young from a heronry or rookery, in their season), trapping at a lodge, or breaking a dam."""
-    import copy
     w = here._w
     sid, site = next(((k, v) for k, v in sorted((w.s["wild"].get("sites") or {}).items()) if v["parcel"] == key and v["kind"] == y["site"]
                       and v.get("gone") is None), (None, None))
@@ -60,7 +61,6 @@ def den_work(here, mind, tech, key, place_name, out, m_skill, y, a) -> tuple:
     """Den work (D2-204): at a lodge, the site's trap; elsewhere a take of the den-dwellers (the fox and her cubs in spring)."""
     sid, site = _site_at(here._w, key, ("lodge",))
     if site is not None:
-        from cybertron2.engine import knowledge as KN
         KN.tried(here, mind, tech, True, units=TECHNIQUES[tech]["units"])   # practised here; a take practises in the hunt (4c §3.3)
         return 0.0, site_work(here, key, {"site": site["kind"], "do": "trap"}, place_name, m_skill), ""
     return WHU.take(here, mind, tech, key, place_name, out, m_skill, y, a)

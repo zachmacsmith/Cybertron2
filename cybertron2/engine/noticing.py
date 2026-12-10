@@ -12,6 +12,7 @@ from cybertron2.engine.features.weather import api as EV
 from cybertron2.engine import layout as LY
 from cybertron2.engine.things import (KINDS, SET_NOUN, eye, grave_done, is_trap, is_weir, known_here, own, owns_set, parcel_name,
                                       remember, spot_of, where)
+import math
 
 
 def set_line(w, name, c, r, daystr) -> str:
@@ -216,7 +217,6 @@ def search(w, name, where, item=None):
 
 def grave_left(w, cid) -> int:
     """Units of digging still wanted, by the ground and the cold now (D2-96): a grave begun in frost is easier once it thaws."""
-    import math
     c = w.s["containers"][cid]
     return max(0, math.ceil(round(bury_need(w, c) * (1.0 - grave_done(c)), 3) - 1e-6))
 

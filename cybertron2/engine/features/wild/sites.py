@@ -9,6 +9,7 @@ from cybertron2.engine.features.waters import api as WA
 from cybertron2.engine.features.wild.kinds import REGIMES
 from cybertron2.engine.features.wild.kinds import SITES
 from cybertron2.engine.features.wild import conditions as WCN
+import copy
 
 
 # ---------------------------------------------------------------------- wave 5: sites, individuals, rare regimes
@@ -86,7 +87,6 @@ def _sites_night(w, m, st) -> dict:
     """Each site's night (kinds.SITES): at the start of its season it comes back grown toward its cap, or crashed after a hard winter
     (or a great freeze); worked or hunted on in its season it may leave for good; it eats or harms the land about it; a broken dam
     is rebuilt in days while the family lives."""
-    import copy
     sites = copy.deepcopy(w.s["wild"].get("sites") or {})
     if not sites:
         return {}
