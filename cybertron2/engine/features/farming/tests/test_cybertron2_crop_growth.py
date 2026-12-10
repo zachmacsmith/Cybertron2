@@ -5,9 +5,9 @@ import copy
 from cybertron2.capacity import levels as LVL
 from cybertron2.engine import day as DY
 from cybertron2.engine import lore as LO, perceive as PC, prompt as PR, verbs as V
-from cybertron2.engine.features.farming import api as FM
+from cybertron2.engine.features.farming import api as FM, state as FMS
 from cybertron2.engine import night as NT
-from cybertron2.engine.data import CROPS, ITEMS, PHYSICS
+from cybertron2.engine.data import ITEMS, PHYSICS
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import SEASONS, World, load_spec
 
@@ -53,30 +53,30 @@ def test_when_one_sows_decides_how_well_it_does_and_nothing_is_refused():
     assert 0.3 < run("grain", 24)[1] < 0.7                                     # in winter: the seed lies and is lost a while
     assert run("winter grain", 18)[1] > 0.7 and run("winter grain", 2)[1] < 0.45   # rye wants a winter
     w = world("autumn")
-    FM.field(w.s, "long_field")["crop"] = None
+    FMS.field(w.s, "long_field")["crop"] = None
     w.s["containers"][w.hands("Edric")]["goods"]["grain"] = 10.0
     assert do(w, "Edric", do="work", what="sow", at="Long Field", item="grain").startswith("You sowed")
 
 
 def test_seed_lies_in_cold_ground_and_comes_up_when_it_can():
     w = world("winter")
-    FM.field(w.s, "long_field")["crop"] = None
+    FMS.field(w.s, "long_field")["crop"] = None
     w.s["containers"][w.hands("Edric")]["goods"]["grain"] = 10.0
     r = do(w, "Edric", do="work", what="sow", at="Long Field", item="grain")
     assert "cold and hard" in r                                                 # felt by the sower, not explained
-    base = FM.field(w.s, "long_field")["crop"]["base"]
+    base = FMS.field(w.s, "long_field")["crop"]["base"]
     nights(w, 3)
-    c = FM.field(w.s, "long_field")["crop"]
+    c = FMS.field(w.s, "long_field")["crop"]
     assert c["lying"] and c["base"] < base and any("nothing has come up yet" in t for t in texts(w))
     while w.calendar()["season"] == "winter":
         nights(w, 1)
     nights(w, 1)
-    assert not FM.field(w.s, "long_field")["crop"]["lying"]
+    assert not FMS.field(w.s, "long_field")["crop"]["lying"]
 
 
 def test_reaping_green_gives_fodder_and_frees_the_plot():
     w = world("spring")
-    FM.field(w.s, "long_field")["crop"] = None
+    FMS.field(w.s, "long_field")["crop"] = None
     w.s["containers"][w.hands("Edric")]["goods"].update({"grain": 48.0, "crude tool": 1.0})
     for _ in range(8):
         do(w, "Edric", do="work", what="sow", at="Long Field", item="grain")
@@ -86,38 +86,38 @@ def test_reaping_green_gives_fodder_and_frees_the_plot():
     assert any("cut green" in t for t in texts(w, "Hamo"))
     assert ITEMS["green grain"]["fodder"] > ITEMS["green grain"]["food"]
     for _ in range(60):
-        if not FM.field(w.s, "long_field").get("crop"):
+        if not FMS.field(w.s, "long_field").get("crop"):
             break
         do(w, "Edric", do="work", what="reap", at="Long Field")
         w.s["today"] = DY.blank_today()
         NT.fields_night(w)
-    assert not FM.field(w.s, "long_field").get("crop")                         # all cut: the ground is free
+    assert not FMS.field(w.s, "long_field").get("crop")                         # all cut: the ground is free
     w.s["containers"][w.hands("Edric")]["goods"]["green grain"] = 20.0
     assert do(w, "Edric", do="make", what="dry fodder").startswith("You made")   # dried, it is hay
 
 
 def test_a_crop_is_turned_under_with_the_hoe_and_another_sown():
     w = world("spring")
-    FM.field(w.s, "long_field")["crop"] = None
+    FMS.field(w.s, "long_field")["crop"] = None
     w.s["containers"][w.hands("Edric")]["goods"].update({"grain": 48.0, "beans": 20.0, "crude tool": 1.0})
     for _ in range(8):
         do(w, "Edric", do="work", what="sow", at="Long Field", item="grain")
     nights(w, 2)
     r = do(w, "Edric", do="work", what="sow", at="Long Field", item="beans")
     assert r.startswith("Refused") and "turn it under" in r
-    fert = FM.field(w.s, "long_field")["fertility"]
+    fert = FMS.field(w.s, "long_field")["fertility"]
     for _ in range(120):
-        if not FM.field(w.s, "long_field").get("crop"):
+        if not FMS.field(w.s, "long_field").get("crop"):
             break
         r = do(w, "Edric", do="work", what="hoe", at="Long Field")
         assert "under" in r
-    assert not FM.field(w.s, "long_field").get("crop") and FM.field(w.s, "long_field")["fertility"] > fert
+    assert not FMS.field(w.s, "long_field").get("crop") and FMS.field(w.s, "long_field")["fertility"] > fert
     assert do(w, "Edric", do="work", what="sow", at="Long Field", item="beans").startswith("You sowed")
 
 
 def test_weeding_a_ripe_crop_is_done_and_gains_nothing():
     w = world("spring")
-    FM.field(w.s, "long_field")["crop"] = None
+    FMS.field(w.s, "long_field")["crop"] = None
     w.s["containers"][w.hands("Edric")]["goods"]["grain"] = 16.0
     do(w, "Edric", do="work", what="sow", at="Long Field", item="grain")
     nights(w, 9)
@@ -130,14 +130,14 @@ def test_seed_thrown_on_turf_takes_poorly():
     w.s["containers"][w.hands("Edric")]["goods"]["grain"] = 6.0
     r = do(w, "Edric", do="work", what="sow", at="Brook Meadow", item="grain")
     assert r.startswith("You sowed") and "turf" in r
-    turf = FM.field(w.s, "mb_meadow")["crop"]["base"]
+    turf = FMS.field(w.s, "mb_meadow")["crop"]["base"]
     w2 = world("spring")
-    FM.field(w2.s, "long_field")["crop"] = None
+    FMS.field(w2.s, "long_field")["crop"] = None
     w2.s["containers"][w2.hands("Edric")]["goods"]["grain"] = 6.0
     do(w2, "Edric", do="work", what="sow", at="Long Field", item="grain")
-    assert turf < 0.2 * FM.field(w2.s, "long_field")["crop"]["base"]
+    assert turf < 0.2 * FMS.field(w2.s, "long_field")["crop"]["base"]
     nights(w, 2)
-    assert w.s["parcels"]["mb_meadow"]["cover"] == "meadow" and FM.field(w.s, "mb_meadow")["crop"]
+    assert w.s["parcels"]["mb_meadow"]["cover"] == "meadow" and FMS.field(w.s, "mb_meadow")["crop"]
 
 
 def test_hay_by_the_season_and_beasts_eat_green_fodder():
@@ -151,7 +151,7 @@ def test_hay_by_the_season_and_beasts_eat_green_fodder():
 
 def test_the_cold_shows_on_a_tender_crop_and_a_thin_stand_shows():
     w = world("spring")
-    FM.field(w.s, "long_field")["crop"] = None
+    FMS.field(w.s, "long_field")["crop"] = None
     w.s["containers"][w.hands("Edric")]["goods"]["grain"] = 16.0
     do(w, "Edric", do="work", what="sow", at="Long Field", item="grain")
     nights(w, 2)

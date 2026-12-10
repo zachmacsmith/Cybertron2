@@ -43,8 +43,10 @@ CEILING = {
     "data feature imports": 1,
     "core names wild": 16,
     "engine imports tools": 0,
-    "tests reach feature modules": 83,   # DA-25 item 5b: (test file, module) pairs outside a feature's folder past its interface;
-                                         # the wild's 66 wait on its tests lane, the rest seed or patch another feature (QA-105)
+    "tests reach feature modules": 31,   # DA-25 item 5b: (test file, module) pairs outside a feature's folder past its interface;
+                                         # 83 -> 31 (10 Dec): the wild's tests moved into its folder (its lane); 30 -> 31, the wild's
+                                         # bot-policy test asks the bots' Day and setting of their module, which left the interface (R5).
+                                         # Each left seeds or patches another feature's records (QA-105 (10))
 }
 
 

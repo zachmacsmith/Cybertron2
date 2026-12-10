@@ -30,8 +30,8 @@ def test_a_small_sowing_of_flax_is_a_strip_beside_the_main_crop():
     before = copy.deepcopy(rec["crop"])
     r = V.do(Here(w, who), Mind(w, who), {"do": "work", "what": "sow", "item": "flax seed", "qty": 0.3, "at": par["name"]})
     assert "in a strip of" in r and "of a plot" in r, r
-    rec = FMS.record(FM.field(w, pid), h)
+    rec = FMS.record(FMS.field(w, pid), h)
     assert rec["crop"]["kind"] == before["kind"] and rec["crop"]["seed"] == before["seed"]   # the main crop stands
-    (s,) = STR.strips(FM.field(w, pid), h)
+    (s,) = STR.strips(FMS.field(w, pid), h)
     assert s["crop"] == "flax" and s["area"] == pytest.approx(0.3 / 11, abs=1e-4)
     assert STR.is_strip("flax", 2.75) and not STR.is_strip("flax", 3.0)            # up to a quarter of a plot

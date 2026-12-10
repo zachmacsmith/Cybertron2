@@ -3,7 +3,7 @@
 import copy
 from cybertron2.capacity import levels as LVL
 from cybertron2.engine.features.farming import projection as RO
-from cybertron2.engine.features.farming import api as FM, farm as FMF
+from cybertron2.engine.features.farming import api as FM, farm as FMF, state as FMS
 from cybertron2.engine.data import PHYSICS
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine import day as DY
@@ -15,14 +15,14 @@ def test_a_sowing_gives_what_the_model_expects():
     spec = load_spec("cybertron2/specs/valley_s5.yaml")
     w = World(copy.deepcopy(spec))
     w.s["today"] = DY.blank_today()
-    FM.field(w.s, "long_field")["crop"] = None
+    FMS.field(w.s, "long_field")["crop"] = None
     from cybertron2.engine.world import SEASONS
     w.start = (SEASONS.index("spring"), -w.d)                                       # grain's sowing window
     w.s["containers"][w.hands("Edric")]["goods"]["grain"] = float(PHYSICS["farming"]["plot_seed"])
     V.do(Here(w, "Edric"), Mind(w, "Edric"), {"do": "work", "what": "sow", "at": "Long Field", "item": "grain"})
-    c = FM.field(w.s, "long_field")["crop"]
+    c = FMS.field(w.s, "long_field")["crop"]
     lv = LVL.LEVELS["standing"]
-    fert = FM.field(w.s, "long_field")["fertility"]
+    fert = FMS.field(w.s, "long_field")["fertility"]
     model = RO._sowing("grain", fert, lv, FM.ground_mult(w.p, w, "long_field"), None) / (1 - FMF.fail_chance(PHYSICS["farming"], None, "grain"))
     engine = c["base"] / c["area"]
     assert model <= engine * 1.0001 and engine <= model * (1 + float(PHYSICS["master_yield"])) + 1e-6, (model, engine)
