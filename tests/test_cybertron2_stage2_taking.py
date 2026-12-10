@@ -201,6 +201,31 @@ def test_gears_named_queries_answer_for_a_set_things_laid_gear_and_broken_pieces
     assert GE.broken(_hands(w, who), "wicker trap", w) == 2
 
 
+def test_gears_records_are_checked_against_their_declared_fields(river, monkeypatch):
+    """Gear's records' fields declared once (DA-24 rule C, gear/state.py) and checked when a world is loaded: a piece with a field
+    missing or of the wrong type, pieces of a good that is not pieced, and laid pieces that are not as many as the laid gear are
+    refused, naming the container."""
+    import copy
+    from cybertron2.engine.features.gear import state as GST
+    w, node, who, pid, pn = _setter(river)
+    monkeypatch.setattr(WT, "iced", lambda *a, **k: False)
+    do(w, who, {"do": "set", "what": "wicker traps", "at": pn})
+    (cid, c), = _sets(w, who)
+    GE.check(w.s)                                                                   # as play left it
+    assert GE.check is GST.check and set(GST.PIECE) == {"life", "rot", "of", "barked", "torn"}
+
+    def refused(change, says):
+        s2 = copy.deepcopy(w.s)
+        change(s2["containers"][cid])
+        with pytest.raises(ValueError, match=says):
+            GE.check(s2)
+    refused(lambda c2: c2["set"]["pieces"]["wicker trap"][0].pop("rot"), "has no 'rot'")
+    refused(lambda c2: c2["set"]["pieces"]["wicker trap"][0].update(torn=0), "'torn'.*must be bool")
+    refused(lambda c2: c2["set"]["pieces"]["wicker trap"].pop(), "5 pieces of 'wicker trap' for 6 laid")
+    refused(lambda c2: c2["set"]["pieces"].update(snare=[]), "'snare' has pieces but is not a pieced good")
+    refused(lambda c2: c2["set"].update(gear=None), "field 'gear' of its set")
+
+
 def test_mending_never_gives_back_rot_and_a_rough_failure_spoils_only_the_materials(river):
     w, node, who, pid, pn = _setter(river, traps=1)
     h = _hands(w, who)
