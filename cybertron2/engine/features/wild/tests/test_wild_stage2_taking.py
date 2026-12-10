@@ -74,10 +74,10 @@ def test_ice_by_water_type(river, monkeypatch, run, river_ice, big_ice):
 
 def test_eels_are_held_at_an_iced_stretch_and_salmon_pass_under_edge_ice(river):
     w = fresh(river)
-    from cybertron2.engine.features.wild import api as WL
+    from cybertron2.engine.features.wild import api as WL, layer as WLY   # the wild's day from its layer (not on its interface)
     m = WL.model(w)
     st = copy.deepcopy(w.s["wild"]["state"])
-    d = WL.eco_day(w)
+    d = WLY.eco_day(w)
     g = "v:Saltwell"
     st["runs"]["pulses"] = [{"k": "eel", "g": g, "d": d, "n": 50.0, "dir": "down"},
                             {"k": "salmon", "g": g, "d": d, "n": 20.0, "dir": "up", "to": g}]

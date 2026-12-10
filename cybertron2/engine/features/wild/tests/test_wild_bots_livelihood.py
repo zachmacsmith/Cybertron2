@@ -7,7 +7,7 @@ from cybertron2.engine import day as DY
 from cybertron2.engine import book as BK, verbs as V
 from cybertron2.engine.features.bots import livelihood as BLL
 from cybertron2.engine.features.wild import bot as WB
-from cybertron2.engine.features.wild import api as WL
+from cybertron2.engine.features.wild import layer as WLY   # the wild's day: not on its interface (DA-25 R5)
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
 from cybertron2.engine.features.wild import riverside as WRS
@@ -187,7 +187,7 @@ def test_a_run_is_seen_at_the_water_only_at_three_heads_or_more(arms):
     w = at_day(arms["high"], AUTUMN)
     st = w.s["wild"]["state"]
     day = BLL.Day(w, w.head("Marsh"), BLL.setting(w))
-    d = WL.eco_day(w)
+    d = WLY.eco_day(w)
     st["runs"]["pulses"] = [{"k": "eel", "g": "v:Eelmouth", "d": d, "n": 2.5, "dir": "down"},
                             {"k": "salmon", "g": "v:Eelmouth", "d": d, "n": 4.0, "dir": "up"}]
     assert WB.run_here(day) == {"salmon": 4.0}
