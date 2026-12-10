@@ -12,7 +12,7 @@ python -m cybertron2.engine publish RUN... [--push]
 
 - Models are called through `claude -p` on the subscription (`LLM_BACKEND=claude_code`, the default) or the API
   (`LLM_BACKEND=api`).
-- `--bots` replaces every model with a scripted bot; `--bots POLICY` uses a livelihood's competent bots (`engine/bots_livelihood.py`).
+- `--bots` replaces every model with a scripted bot; `--bots POLICY` uses a livelihood's competent bots (`engine/features/bots/`).
   A smoke test and a check of the engine, not evidence about behaviour.
 - `publish` writes runs to the Hugging Face dataset `zachmacsmith/cybertron2-runs`. It redacts this machine's ids, runs the privacy
   gate, and uploads only with `--push` and a write token in `HF_TOKEN`.

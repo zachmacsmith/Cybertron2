@@ -93,7 +93,7 @@ def test_a_promise_made_in_a_meeting_is_an_open_agreement_settled_later_at_a_nod
     RD.night(w, w.s["today"])
     woke = FUS.plan(w, w.s["today"])
     e = woke["Edric"]["events"][0]
-    _, offers = RD.meeting_talk(w, e, {"Edric": {"offers": [{"to": "Simkin", "give": "1 timber", "get": "2 coin by day 6"}]}})
+    _, offers = AG.meeting_talk(w, e, {"Edric": {"offers": [{"to": "Simkin", "give": "1 timber", "get": "2 coin by day 6"}]}})
     oid = offers[0].split(":")[0]
     assert w.s["offers"][oid]["node"] == "road:millbrook-ashwood"                         # the road is the place (D2-120)
     FUS.answer(w, w.s["today"], "Simkin", woke["Simkin"], {"actions": [{"do": "accept", "offer": oid}, {"do": "go on"}]})

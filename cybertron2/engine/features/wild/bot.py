@@ -1,12 +1,12 @@
 """The wild package's livelihood bots (W-69; D2-256; the `bot_policies` slot and the `day.bot_spare` point): the `runs` policy,
 fishing the river's runs, and what any bot does with units left, wild food near home worth the work (or, with the knob `fallback: hunt`, the
 woods). The bots' framework (the policies' registry, the day's view, the plan, the rules every livelihood shares) is
-engine/bots_livelihood.py."""
+engine/features/bots/."""
 from __future__ import annotations
 
 import math
 
-from cybertron2.engine.bots_livelihood import _gather_wood, _store_moves, _wood_units, policy
+from cybertron2.engine.features.bots.api import gather_wood, policy, store_moves, wood_units
 from cybertron2.engine.data import EDIBLE, ITEMS, RESOURCES, TECHNIQUES, WATER_WORKS
 from cybertron2.engine import clocks as CK
 from cybertron2.engine.features.gear import api as GE
@@ -265,7 +265,7 @@ def phase_a(day, who, search_at=0) -> tuple:
         coming["fish"] = coming.get("fish", 0.0) + sr[1]
         units += 1
     keep = 0.0 if who == day.members[0] else min(coming.get("fish", 0.0), day.ration(who))
-    acts += _store_moves(day, who, coming, keep)
+    acts += store_moves(day, who, coming, keep)
     return acts, {i: q - (keep if i == "fish" else 0.0) for i, q in coming.items()}, units, keep
 
 
@@ -388,7 +388,7 @@ def _keeper(day, p, coming, season, flow, supper) -> None:
             p.add("b", {"do": "move", "item": "salt", "qty": 999, "to": "store", "at": day.bname(home)})
     _set_traps(day, p, season, 0 if _weir(day, day.members[0]) else int(s["keeper_traps"]), flow)
     if len(day.members) == 1:
-        _gather_wood(day, p, _wood_units(day))
+        gather_wood(day, p, wood_units(day))
 
 
 KEPT = ("smoked fish", "smoked meat")
@@ -438,7 +438,7 @@ def _fisher(day, p, season, run, flow) -> None:
     _set_traps(day, p, season, int(s["weir_traps"] if _weir(day, day.members[0]) else s["traps"]), flow)
     _set_net(day, p, season, flow)
     if day.role == 1:
-        _gather_wood(day, p, _wood_units(day))
+        gather_wood(day, p, wood_units(day))
 
 
 def _set_net(day, p, season, flow) -> None:

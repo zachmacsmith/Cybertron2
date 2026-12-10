@@ -1,4 +1,4 @@
-"""Livelihood bots (W-69, D2-256; cybertron2/engine/bots_livelihood.py): the runs bot sets traps through a run window and not out of
+"""Livelihood bots (W-69, D2-256; cybertron2/engine/features/bots/): the runs bot sets traps through a run window and not out of
 it, lifts its own traps (and no one else's), keeps the catch in the house's store where the night eats the most perishable first,
 smokes, dries and salts a surplus, works the weir's gap, and a run without `--bots runs` keeps run.bot_plan's smoke-test bot."""
 import copy
@@ -8,7 +8,8 @@ import pytest
 
 from cybertron2.engine import day as DY
 
-from cybertron2.engine import book as BK, bots_livelihood as BLV, night as N, run as RUN, verbs as V
+from cybertron2.engine import book as BK, night as N, run as RUN, verbs as V
+from cybertron2.engine.features.bots import api as BLV
 from cybertron2.engine.features.processing import api as PROC
 from cybertron2.engine.features.processing import process as PRP, state as PST   # names the engine does not use (DA-25 R5): the modules
 from cybertron2.engine.features.wild import bot as WB, layer as WL

@@ -20,6 +20,12 @@ def _way(w, at, name, **fields):
 
 
 # ---------------------------------------------------------------------------------------------------------------------- load
+def days_old(w, name):
+    """Days since one's birth; None for one with no birth day (D2-139)."""
+    born = w.s["people"][name].get("born")
+    return None if born is None else w.d - int(born)
+
+
 def person(s, name, a, hands, stage, born, frailty, attack, defence, messages) -> dict:
     """A person's record as the world file gives it (D2-139: `born` a day, negative before the run; the stage the caller found from
     it): who one is, one's hands, one's body as at the start, where one is (nowhere yet), one's family; the livelihood line and its

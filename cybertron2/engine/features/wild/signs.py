@@ -269,10 +269,10 @@ def loads(here, add) -> None:
             when2 = "sooner than most years" if off <= -2 else "later than most years" if off >= 2 else "as in most years"
             rows = list(mk["rows"])
             if mk.get("times"):                                             # the saying it times, from the families' lore (brief 2 K1)
-                from cybertron2.engine import lore as LO
                 cal = here.calendar()
                 half = ("early" if int(cal["day"]) <= max(1, w.season_len // 2) else "late", cal["season"])
-                best, good = LO.sowing_times(w.season_len).get(mk["times"], ([], []))
+                from cybertron2.engine.features.farming import api as FM
+                best, good = FM.sowing_times(w.season_len).get(mk["times"], ([], []))
                 if half in best or half in good:
                     rows.append({"read": "knows", "sense": rows[0]["sense"], "own": 0.7, "ages": [0, 0],
                                  "text": mk["say"].format(crop=CROPS[mk["times"]]["names"][0])})

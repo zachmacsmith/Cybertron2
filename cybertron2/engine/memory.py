@@ -18,7 +18,8 @@ from __future__ import annotations
 import math
 import re
 
-from cybertron2.engine.features.life import api as LF
+from cybertron2.engine.owners import people as PE
+from cybertron2.engine.rows.life import MINOR, lifespan
 from cybertron2.engine import minds as MD
 from cybertron2.engine import perceive as PC
 
@@ -69,10 +70,10 @@ def budget_tokens(age_days, lifespan, lo=DEFAULTS["lo"], hi=DEFAULTS["hi"], k=DE
 
 def budget(w, name) -> dict:
     s = settings(w)
-    age = LF.days_old(w, name)
+    age = PE.days_old(w, name)
     if age is None:                                                          # a world not dated in days: a grown adult's
-        age = LF.lifespan(w) * 0.5
-    tokens = budget_tokens(age, LF.lifespan(w), s["lo"], s["hi"], s["k"])
+        age = lifespan(w) * 0.5
+    tokens = budget_tokens(age, lifespan(w), s["lo"], s["hi"], s["k"])
     return {"tokens": tokens, "words": int(round(tokens * s["words_per_token"] / 10.0)) * 10, "age": age}
 
 
@@ -185,12 +186,12 @@ def places(w, name) -> int:
     """How many places one has today: the start, then more over adult life by the world's schedule, up to the most."""
     k, s = kept(w, name), kept_settings(w)
     a = w.s["people"][name]
-    if a["stage"] in LF.MINOR:
+    if a["stage"] in MINOR:
         return len(k["lines"])
     if k["start"] is None:                                                   # grown, with no coming of age on record (an undated world)
         come_of_age(w, name)
     start = int(k["start"])
-    L = LF.lifespan(w)
+    L = lifespan(w)
     most = max(start, int(s["most"]) if s["most"] else start + int(round(L / float(s["per_lifespan"]))))
     since = max(0, w.d - int(k["from"]))
     if s["schedule"] == "none":

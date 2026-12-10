@@ -24,7 +24,7 @@ import math
 
 from cybertron2.engine import knowledge as KN
 from cybertron2.engine import packs as PK
-from cybertron2.engine.data import CROP_OF, CROPS, FENCES, ITEMS, SEED_CROP, TECHNIQUES, TURF
+from cybertron2.engine.data import CROP_OF, CROPS, FENCES, ITEMS, PHYSICS, SEASONS, SEED_CROP, TECHNIQUES, TURF
 from cybertron2.engine.here import Refused, show
 from cybertron2.engine.outcomes import Bern
 
@@ -1138,3 +1138,27 @@ def _crops(w, rec_):
         if gone:
             w.apply("shares", node, parcel=pid)                                # a holding with no plots left and its crop gone
 
+
+# ---------------------------------------------------------------------- the families' sowing lore (D4-114), from the farm's own nights
+HALVES = [(h, s) for s in SEASONS for h in ("early", "late")]
+
+
+def sowing_times(season_days=8, well=0.75) -> dict:
+    """Each crop's best and good times to sow, by halves of the seasons (D4-114): what a sowing then gives by the engine's own nights
+    over a year of `season_days` seasons (farm.season_run). Best: within 5% of its best half; well: at least `well` of a full crop.
+    A family knows more than one window: barley in spring, and well early in summer; beans best early in summer. The lore is the
+    engine, as a family has learnt it."""
+    year = 4 * season_days
+    season_of = lambda d: SEASONS[(d // season_days) % 4]                # noqa: E731
+    out = {}
+    for fam in [f for f in CROPS if not CROPS[f].get("strip")]:          # the field crops; flax's own lore with its growers (u3 §5)
+        g = grow_days(year, fam)
+        mean = {}
+        for i, s in enumerate(SEASONS):
+            for h, ks in (("early", range(0, season_days // 2)), ("late", range(season_days // 2, season_days))):
+                mean[(h, s)] = sum(season_run(fam, i * season_days + k, season_of, g, PHYSICS["farming"],
+                                                 cold_of=lambda d: season_of(d) == "winter")[1] for k in ks) / len(ks)
+        top = max(mean.values())
+        best = [x for x in HALVES if mean[x] >= 0.95 * top]
+        out[fam] = (best, [x for x in HALVES if x not in best and mean[x] >= well])
+    return out

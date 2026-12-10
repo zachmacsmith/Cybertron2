@@ -17,9 +17,10 @@ import re
 
 from cybertron2.engine.here import Refused, show
 from cybertron2.engine import acting as AC
+from cybertron2.engine import fuse as FUS
 from cybertron2.engine.features.farming import api as FM
 from cybertron2.engine import knowledge as KN
-from cybertron2.engine.here import Here
+from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.verbs import item_of
 
 
@@ -434,3 +435,32 @@ def _present_for(w, party, node) -> bool:
     if party in w.s["people"]:
         return w.s["people"][party]["alive"] and w.at(party) == node             # nothing is paid to the dead
     return any(b["node"] == node and any(c["claimant"] == party for c in w.claims_on(("building", bid))) for bid, b in w.s["buildings"].items())
+
+
+# ---------------------------------------------------------------- offers in a meeting on the road (D2-110, D2-120): the road the place
+@FUS.choice("meeting", "accept")
+def _ch_accept(w, today, name, e, a):
+    """Taking an offer made in the meeting: the agreement system as at a node, the road the place (D2-120); a promise stays open and
+    is paid where the two are next at one node (D2-32)."""
+    out = accept(Here(w, name, transit=True), Mind(w, name), a, None)
+    e.setdefault("deals", []).append(out.split(": ", 1)[-1].split(". Agreement")[0].rstrip("."))
+    return out
+
+
+def meeting_talk(w, e, replies) -> tuple:
+    """A wave of a meeting's conversation (D2-110): what each said (to all in the meeting: speech is free in transit) and the offers
+    made, through the agreement system with the road as the place (D2-120). Returns (lines, offers) for the next wave."""
+    said, offers = [], []
+    for n, r in replies.items():
+        for x in [x for x in (r.get("say") or []) + (r.get("tell") or []) if isinstance(x, dict) and str(x.get("text", "")).strip()][:3]:
+            said.append(f"{n}: {str(x['text'])[:400]}")
+        here = Here(w, n, transit=True)
+        for o in [o for o in (r.get("offers") or []) if isinstance(o, dict)][:2]:
+            try:
+                line = make_offer(here, Mind(w, n), o)
+            except Refused as err:
+                e.setdefault("refused", []).append(f"{n}: {err}")
+                continue
+            if line.startswith("You offered "):
+                offers.append(line.removeprefix("You offered ").split(" (open")[0])
+    return said, offers

@@ -467,7 +467,7 @@ def slot_kinds(module="cybertron2.engine.features.wild.package") -> int:
 # The locality queue (DA-24): a feature carved whole has one public interface module; code outside its folder imports only that,
 # and reads none of its records. Counted per feature from the syntax tree.
 FEATURE_RECORDS = {"herding": ("herds",), "farming": ("farming",), "building": ("buildings",), "wild": (), "woods": (), "life": (), "waters": ("waters",), "weather": (), "stores": (), "roads": ("roads",), "gear": (), "processing": ()}
-FEATURE_INTERFACE = {"herding": "api", "farming": "api", "wild": "api", "woods": "api", "life": "api", "building": "api", "waters": "api", "weather": "api", "stores": "api", "roads": "api", "gear": "api", "processing": "api"}
+FEATURE_INTERFACE = {"herding": "api", "farming": "api", "wild": "api", "woods": "api", "life": "api", "building": "api", "waters": "api", "weather": "api", "stores": "api", "roads": "api", "gear": "api", "processing": "api", "bots": "api"}
 # A feature whose records are fields of another kind's record: {field: the record it is read on}, None for any, "set" for a set
 # thing's `set` (a name bound from a `set` access, or the access itself). Reads of them outside the folder and outside the field's
 # FACETS owner are counted with the feature's reads.

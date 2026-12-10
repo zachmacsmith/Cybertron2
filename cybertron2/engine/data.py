@@ -53,7 +53,7 @@ from cybertron2.engine.rows.farming import (  # noqa: F401
     SEED_CROP,
     TURF,
 )
-from cybertron2.engine.rows.life import LIFE  # noqa: F401
+from cybertron2.engine.rows.life import LIFE, MINOR  # noqa: F401
 from cybertron2.engine.rows.roads import LANDMARKS, ROADS, TERRAIN  # noqa: F401
 from cybertron2.engine.rows.senses import EVENT_EXTENT, NOTICING  # noqa: F401
 from cybertron2.engine.rows.things import THINGS  # noqa: F401

@@ -5,7 +5,7 @@ import json
 
 from cybertron2.engine import day as DY
 
-from cybertron2.engine import fuse as FUS, night as N, run as RUN
+from cybertron2.engine import agreements as AG, fuse as FUS, night as N, run as RUN
 from cybertron2.engine.features.roads import roads as RD
 from cybertron2.engine import verbs as V
 from cybertron2.engine.here import Here, Mind
@@ -138,7 +138,7 @@ def test_a_meeting_gives_each_one_call_a_conversation_and_an_offer_settles_from_
     woke = FUS.plan(w, w.s["today"])
     assert set(woke) == {"Edric", "Simkin"} and all(x["acts"] == 3 for x in woke.values())
     e = woke["Edric"]["events"][0]
-    said, offers = RD.meeting_talk(w, e, {"Edric": {"say": [{"to": "everyone", "text": "Good day."}],
+    said, offers = AG.meeting_talk(w, e, {"Edric": {"say": [{"to": "everyone", "text": "Good day."}],
                                                      "offers": [{"to": "Simkin", "give": "3 grain", "get": "2 timber"}]}})
     assert said == ["Edric: Good day."] and offers and "Edric offers 3 grain for 2 timber" in offers[0]
     oid = offers[0].split(":")[0]                                             # an offer of the agreement system (D2-120)
@@ -174,8 +174,8 @@ def test_an_edge_with_no_landmarks_behaves_exactly_as_before(tmp_path, monkeypat
     import yaml
     p = tmp_path / "s.yaml"
     p.write_text(yaml.safe_dump(spec))
-    from cybertron2.engine.world import World                                 # the bots travel unladen (they gather withies and
-    monkeypatch.setattr(World, "capacity", lambda self, name, track=False, oxen=None: 1e9)   # timber first since u3's willow)
+    from cybertron2.engine.features.herding import herds as HDS               # the bots travel unladen (they gather withies and
+    monkeypatch.setattr(HDS, "capacity", lambda w, name, track=False, oxen=None: 1e9)   # timber first since u3's willow)
     RUN.run(str(p), str(tmp_path / "a"), workers=2)
     monkeypatch.setattr(RD, "night", lambda w, today: {"trouble": [], "meetings": [], "finds": [], "good": []})
     RUN.run(str(p), str(tmp_path / "b"), workers=2)

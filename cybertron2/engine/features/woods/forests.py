@@ -120,8 +120,8 @@ def night(w) -> list:
     """Each night: trees grow, young growth regrows where no beasts are, trees shed dead wood and it rots, a gale throws trees; a
     forest thinned under 40% of its trees turns to scrub (and back above it). Returns the parcels whose cover changed."""
     year = float(w.year_days())
-    from cybertron2.engine import night as NI, renewal as RN
-    slow = float(w.p["regrow_winter"]) if NI.slow_season(w.calendar()["season"]) else 1.0
+    from cybertron2.engine import night as NI
+    pace = float(w.p["regrow_winter"]) if NI.slow_season(w.calendar()["season"]) else 1.0
     gale_at = {}                                                                # the gale where each wood stands (D4-109)
     grazed = {pid for _, _, pid in HG.grazing_at(w)}                           # parcels with beasts on them (herding's query)
     changed = []
@@ -131,14 +131,14 @@ def night(w) -> list:
         node = par["node"]
         tS = t["S"] if t else None
         if t and t["K"] > 0:
-            tS = RN.RULES["slow"](w.p, t, RN.context(w, par, slow=slow))
+            tS = slow(w.p, t, EV.stock_context(w, par, slow=pace))
         if y and y["K"] > 0 and pid not in grazed:
-            yS = RN.RULES["young"](w.p, y, RN.context(w, par, slow=slow))
+            yS = young(w.p, y, EV.stock_context(w, par, slow=pace))
             if yS != y["S"]:
                 PA.stands(w, node, pid, "young", yS)
         gale = gale_at.setdefault(node, EV.weather(w, node) == "gale")
         if d is not None:
-            dS = RN.RULES["dead"](w.p, d, RN.context(w, par, trees=tS if t else 0.0, year=year, slow=slow))
+            dS = dead(w.p, d, EV.stock_context(w, par, trees=tS if t else 0.0, year=year, slow=pace))
             if t and gale:
                 down = tS * FORESTS["gale"]
                 tS = round(tS - down, 4)

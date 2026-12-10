@@ -30,7 +30,7 @@ from cybertron2.engine.data import EDIBLE, ROADS
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import Refused
 from cybertron2.engine import book as BK
-from cybertron2.engine import bots_livelihood as BLV
+from cybertron2.engine.features.bots import api as BLV
 from cybertron2.engine.features.farming import api as FM
 from cybertron2.engine.features.processing import api as PS
 from cybertron2.engine import labour as LA
@@ -742,7 +742,7 @@ def fuse_calls(w, today, woke, results, talk_log, openings, systems, backend, co
     for e in meetings.values():
         members = [n for p in e["parties"] for n in p if n in woke]
         for wave in range(1, int(ROADS["waves"])):
-            said, offers = RD.meeting_talk(w, e, {n: replies.get(n) or {} for n in members})
+            said, offers = AG.meeting_talk(w, e, {n: replies.get(n) or {} for n in members})
             if not said and not offers:
                 break
             last = wave == int(ROADS["waves"]) - 1

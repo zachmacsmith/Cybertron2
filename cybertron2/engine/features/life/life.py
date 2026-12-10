@@ -16,9 +16,10 @@ import math
 
 from cybertron2.engine import minds as MD
 from cybertron2.engine.data import LIFE
-from cybertron2.engine.rows.life import lifespan
+from cybertron2.engine.rows.life import MINOR, lifespan  # noqa: F401  (MINOR: life's interface gives it)
 from cybertron2.engine.owners import body as BO
 from cybertron2.engine.owners import people as PE
+from cybertron2.engine.owners.people import days_old  # noqa: F401  (life's interface gives it)
 from cybertron2.engine import knowledge as KN
 from cybertron2.engine.features.stores import api as SR
 from cybertron2.engine import verbs as V
@@ -29,7 +30,6 @@ from cybertron2.engine.here import Mind
 from cybertron2.engine.features.weather import api as EV
 
 STAGES = [s for s, _ in LIFE["shares"]] + ["elder"]
-MINOR = ("infant", "child")
 
 
 # ---------------------------------------------------------------------- settings and stages
@@ -70,11 +70,6 @@ def stage_of(days: float, L=None) -> str:
         if days < t:
             return name
     return "elder"
-
-
-def days_old(w, name):
-    born = w.s["people"][name].get("born")
-    return None if born is None else w.d - int(born)
 
 
 def elder_from(L=None) -> int:
