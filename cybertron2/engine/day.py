@@ -32,7 +32,7 @@ from cybertron2.engine.world import Refused
 from cybertron2.engine import book as BK
 from cybertron2.engine import bots_livelihood as BLV
 from cybertron2.engine.features.farming import api as FM
-from cybertron2.engine import process as PS
+from cybertron2.engine.features.processing import api as PS
 from cybertron2.engine import labour as LA
 from cybertron2.engine import layout as LY
 from cybertron2.engine import packages as PKG

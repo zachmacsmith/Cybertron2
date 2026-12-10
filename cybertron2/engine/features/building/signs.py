@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from types import SimpleNamespace
 
-from cybertron2.engine import process as PROC
+from cybertron2.engine.features.processing import api as PROC
 
 
 def _amt(q) -> str:

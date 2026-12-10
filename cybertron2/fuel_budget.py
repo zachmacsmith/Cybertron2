@@ -34,7 +34,8 @@ import sys
 
 from cybertron2.engine import day as DY
 
-from cybertron2.engine import agreements as AG, labour as LA, night as N, process as PROC, verbs as V
+from cybertron2.engine import agreements as AG, labour as LA, night as N, verbs as V
+from cybertron2.engine.features.processing import api as PROC
 from cybertron2.engine.data import FITTINGS, ITEMS, TECHNIQUES
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec

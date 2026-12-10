@@ -20,7 +20,7 @@ from cybertron2.engine.features.farming import api as FM
 from cybertron2.engine.data import FITTINGS, ITEMS, TECHNIQUES, THINGS, TRY
 from cybertron2.engine.here import Refused, show
 from cybertron2.engine import clocks as CK
-from cybertron2.engine import process as PROC
+from cybertron2.engine.features.processing import api as PROC
 from cybertron2.engine import acting as AC, packages as PKG, work as WRK
 from cybertron2.engine.data import CAPITAL
 from cybertron2.engine.data import LIFE as _LIFE

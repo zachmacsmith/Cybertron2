@@ -14,7 +14,7 @@ from cybertron2.engine import clocks as CK
 from cybertron2.engine import gear as GE
 from cybertron2.engine import learning as LR
 from cybertron2.engine import packs as PK
-from cybertron2.engine import process as PROC
+from cybertron2.engine.features.processing import api as PROC
 from cybertron2.engine import packages as PKG
 
 

@@ -25,7 +25,7 @@ from cybertron2.engine.features.herding import api as HG
 from cybertron2.engine import labour as LA
 from cybertron2.engine import layout as LY
 from cybertron2.engine import packages as PKG
-from cybertron2.engine import process as PROC
+from cybertron2.engine.features.processing import api as PROC
 from cybertron2.engine import renewal as RN
 from cybertron2.engine import settle as ST
 from cybertron2.engine.features.stores import api as SR

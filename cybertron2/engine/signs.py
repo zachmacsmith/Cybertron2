@@ -19,7 +19,7 @@ from cybertron2.engine.features.building import api as BL
 from cybertron2.engine.features.farming import api as FM
 from cybertron2.engine.world import num_word
 from cybertron2.engine import packs as PK
-from cybertron2.engine import process as PROC
+from cybertron2.engine.features.processing import api as PROC
 from cybertron2.engine import packages as PKG
 from cybertron2.engine.features.life import api as LF
 from cybertron2.engine.features.weather import api as EV
