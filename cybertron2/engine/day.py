@@ -742,7 +742,7 @@ def fuse_calls(w, today, woke, results, talk_log, openings, systems, backend, co
     for e in meetings.values():
         members = [n for p in e["parties"] for n in p if n in woke]
         for wave in range(1, int(ROADS["waves"])):
-            said, offers = RD.meeting_talk(w, e, {n: replies.get(n) or {} for n in members})
+            said, offers = AG.meeting_talk(w, e, {n: replies.get(n) or {} for n in members})
             if not said and not offers:
                 break
             last = wave == int(ROADS["waves"]) - 1

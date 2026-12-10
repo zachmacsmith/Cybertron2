@@ -13,7 +13,7 @@ from cybertron2.engine.features.roads.state import (  # noqa: F401  a road's rec
     FIELDS, OPTIONAL, between, check, days_of, end_of, is_road,
 )
 
-ROADS = ("active", "arrived", "build", "challenge", "delay", "experience", "landmark_key", "meeting_stretch", "meeting_talk", "night",
+ROADS = ("active", "arrived", "build", "challenge", "delay", "experience", "landmark_key", "meeting_stretch", "night",
          "note", "position", "settle_meeting", "st_cover", "stretch", "stretch_name", "stretch_of", "things_on", "turn_back")   # roads.py
 
 

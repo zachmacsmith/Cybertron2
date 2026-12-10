@@ -20,15 +20,12 @@ from cybertron2.engine import minds as MD
 from cybertron2.engine import fuse as FUS, things as TH
 from cybertron2.engine.data import ITEMS, LANDMARKS, ROADS, TERRAIN
 from cybertron2.engine.errors import Refused
-from cybertron2.engine import agreements as AG
 from cybertron2.engine import layout as LY
 from cybertron2.engine import perceive as PC
 from cybertron2.engine import settle as ST
 from cybertron2.engine import signs as SG
 from cybertron2.engine.features.roads import signs as RS
 from cybertron2.engine.data import NOTICING
-from cybertron2.engine.here import Here
-from cybertron2.engine.here import Mind
 from cybertron2.engine.features.weather import api as EV
 from cybertron2.engine.features.life import api as LF
 
@@ -598,34 +595,6 @@ def _ch_give(w, today, name, e, a):
         raise Refused(f"you carry only {w.goods(w.hands(name)).get(item, 0.0):g} {item}")
     w.apply("transfer", e["road"], src=w.hands(name), dst=w.hands(to), item=item, qty=q)
     return f"You gave {q:g} {item} to {to}."
-
-
-@FUS.choice("meeting", "accept")
-def _ch_accept(w, today, name, e, a):
-    """Taking an offer made in the meeting: the agreement system as at a node, the road the place (D2-120); a promise stays open and
-    is paid where the two are next at one node (D2-32)."""
-    out = AG.accept(Here(w, name, transit=True), Mind(w, name), a, None)
-    e.setdefault("deals", []).append(out.split(": ", 1)[-1].split(". Agreement")[0].rstrip("."))
-    return out
-
-
-def meeting_talk(w, e, replies) -> tuple:
-    """A wave of a meeting's conversation (D2-110): what each said (to all in the meeting: speech is free in transit) and the offers
-    made, through the agreement system with the road as the place (D2-120). Returns (lines, offers) for the next wave."""
-    said, offers = [], []
-    for n, r in replies.items():
-        for x in [x for x in (r.get("say") or []) + (r.get("tell") or []) if isinstance(x, dict) and str(x.get("text", "")).strip()][:3]:
-            said.append(f"{n}: {str(x['text'])[:400]}")
-        here = Here(w, n, transit=True)
-        for o in [o for o in (r.get("offers") or []) if isinstance(o, dict)][:2]:
-            try:
-                line = AG.make_offer(here, Mind(w, n), o)
-            except Refused as err:
-                e.setdefault("refused", []).append(f"{n}: {err}")
-                continue
-            if line.startswith("You offered "):
-                offers.append(line.removeprefix("You offered ").split(" (open")[0])
-    return said, offers
 
 
 def settle_meeting(w, e) -> list:
