@@ -41,6 +41,7 @@ from __future__ import annotations
 import math
 
 from cybertron2.engine.data import EDIBLE, TECHNIQUES
+from cybertron2.engine.features.building import api as BL
 from cybertron2.engine.features.life import api as LF
 from cybertron2.engine.features.processing import api as PROC
 from cybertron2.engine import packages as PKG
@@ -129,26 +130,26 @@ class Day:
         self.members = sorted(mem, key=lambda m: (m != head, w.s["people"][m]["stage"] != "adult", m))
         self.role = self.members.index(name) if name in self.members else 0
         self.home = next(iter(w.dwellings(name)), None)
-        self.home_b = w.s["buildings"].get(self.home) if self.home else None
+        self.home_b = self.home if self.home and BL.exists(w, self.home) else None   # its house, by id
         cal = w.calendar()
         self.season, self.cold = cal["season"], EV.cold(w, self.node)
         self.units = {m: int(LF.units(w, m)) for m in self.members}
 
     # the household's house and store
     def store(self) -> dict:
-        return dict(self.w.goods(self.home_b["stock"])) if self.home_b else {}
+        return dict(self.w.goods(BL.store_of(self.w, self.home_b))) if self.home_b else {}
 
     def reach(self, item) -> float:
         """What of an item a person can draw on here: hands and the stores they may take from."""
         return sum(float(self.w.goods(c).get(item, 0.0)) for c in self.w.takeable(self.name, self.node))
 
     def fits(self, f) -> int:
-        return int(((self.home_b or {}).get("fittings") or {}).get(f) or 0)
+        return int(BL.fitted(self.w, self.home_b, f)) if self.home_b else 0
 
     def smokehouse(self):
         """The household's smoke racks here: its smokehouse, a building of its own apart from the houses (brief 5 §4a), else racks
         in the house itself (an older world); None without."""
-        own = [b for b in self.w.homes(self.name) if self.w.s["buildings"][b]["node"] == self.node
+        own = [b for b in self.w.homes(self.name) if BL.node_of(self.w, b) == self.node
                and PROC.is_smokehouse(self.w, b)]
         return sorted(own, key=lambda b: (b == self.home, b))[0] if own else None
 
@@ -165,7 +166,7 @@ class Day:
         return self.w.s["parcels"][pid]["name"]
 
     def bname(self, bid) -> str:
-        return self.w.s["buildings"][bid]["name"]
+        return BL.name_of(self.w, bid)
 
     def hearth_fuel(self) -> float:
         n = self.fits("hearth")

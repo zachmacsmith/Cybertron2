@@ -5,6 +5,7 @@ from cybertron2.engine import fuse as FUS, things as TH
 from cybertron2.engine.data import HERDS
 from cybertron2.engine.features.herding import herds as HE, state as HG
 from cybertron2.engine.errors import Refused
+from cybertron2.engine.features.building import api as BL
 from cybertron2.engine.features.weather import api as EV
 from cybertron2.engine.features.roads import api as RD
 
@@ -83,7 +84,7 @@ def whose_herd(w, name, hid) -> str:
     if {name, w.household_of(name)} & set(holders):
         return f" They are your own: {h.get('base_name') or h['name']}."
     home = w.s["parcels"].get(h["home"] or "", {}).get("node")
-    mine = {w.s["buildings"][b]["node"] for b in w.homes(name)}                # the village one lives in
+    mine = {BL.node_of(w, b) for b in w.homes(name)}                # the village one lives in
     if home and home in mine:
         names = sorted({w.s["institutions"].get(c, {}).get("name", c) for c in holders})
         return f" You know them: {h.get('base_name') or h['name']}" + (f", {' and '.join(names)}'s" if names else "") + "."

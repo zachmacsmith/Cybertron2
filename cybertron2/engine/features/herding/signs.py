@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from types import SimpleNamespace
 
+from cybertron2.engine.features.building import api as BL
 from cybertron2.engine.features.farming import api as FM                     # a crop beasts have been in (item 2's pair)
 from cybertron2.engine.features.herding import state as HG
 from cybertron2.engine.owners import parcels as PA
@@ -295,7 +296,7 @@ def slaughter_context(here, pid):
                            bellow=("a calf bawling" if beast == "calf" else f"a {beast} bellowing") if n == 1 else "beasts bellowing",
                            ground="the grass" if p["cover"] in ("pasture", "meadow") else "the ground",
                            herd_here=herd_here, weather=EV.weather_here(here), snow=EV.snow_lying_here(here), warm=not EV.cold_here(here),
-                           dog_houses=sorted(bid for bid, b in here.buildings().items() if b["fittings"].get("dog")))
+                           dog_houses=sorted(BL.ids(here, fitting="dog")))
 
 
 def _slaughtered(here, add) -> None:
@@ -308,5 +309,5 @@ def _slaughtered(here, add) -> None:
             spot_rows(here, SLAUGHTER, x, [f"parcel:{pid}"], here.node, pid, add, who={"others": others, "doer": x.doers},
                       name="slaughter")
             for bid in x.dog_houses:
-                spot_rows(here, SLAUGHTER_DOGS, x, [f"parcel:{pid}", f"building:{bid}"], here.node, here.buildings()[bid]["parcel"], add,
+                spot_rows(here, SLAUGHTER_DOGS, x, [f"parcel:{pid}", f"building:{bid}"], here.node, BL.parcel_of(here, bid), add,
                           name="slaughter_dogs")

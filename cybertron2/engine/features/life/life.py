@@ -22,6 +22,7 @@ from cybertron2.engine.owners import people as PE
 from cybertron2.engine.owners.people import days_old, minor  # noqa: F401  (minor: life's interface gives it)
 from cybertron2.engine import knowledge as KN
 from cybertron2.engine.features.stores import api as SR
+from cybertron2.engine.features.building import api as BL
 from cybertron2.engine.data import ITEMS
 from cybertron2.engine.data import TECHNIQUES
 from cybertron2.engine.features.weather import api as EV
@@ -441,8 +442,8 @@ def _birth(w, mother, where, rec, out):
     a = w.s["people"][mother]
     bid = where.get(mother)
     housed = bid is not None and w.s["buildings"][bid]["condition"] > 0 and mother not in rec["missed"] \
-        and not (EV.cold(w, w.s["buildings"][bid]["node"]) and not w.s["buildings"][bid].get("fire"))
-    camp = housed and w.s["buildings"][bid]["structure"] == "camp"           # a camp is partly housed (D4-97)
+        and not (EV.cold(w, BL.node_of(w, bid)) and not BL.lit(w, bid))
+    camp = housed and BL.structure_of(w, bid) == "camp"           # a camp is partly housed (D4-97)
     risk = b["camp" if camp else "housed" if housed else "out"]
     helped = any(n != mother and where.get(n) == bid and w.s["people"][n]["stage"] in ("adult", "elder") and
                  w.place_of(("person", n)) == w.place_of(("person", mother)) for n in w.living())
@@ -481,10 +482,10 @@ def _young(w, today, rec, where, out):
             if name in rec["missed"]:
                 p *= float(inf["hungry"])
             bid = where.get(name)
-            shelter = "out" if bid is None else ("camp" if w.s["buildings"][bid]["structure"] == "camp" else "house")
+            shelter = "out" if bid is None else ("camp" if BL.structure_of(w, bid) == "camp" else "house")
             p *= float((inf.get("shelter") or {}).get(shelter, 1.0))             # by where it sleeps (D4-97)
-            if EV.cold(w, w.place_of(("person", name))) and (bid is None or not w.s["buildings"][bid].get("fire")
-                                                         or w.s["buildings"][bid].get("fire_out") == w.d):
+            if EV.cold(w, w.place_of(("person", name))) and (bid is None or not BL.lit(w, bid)
+                                                         or BL.kept(w, bid, "fire_out") == w.d):
                 p *= float(inf["cold"])
         else:
             p = float(LIFE["child"]["dies"])
