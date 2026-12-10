@@ -61,7 +61,7 @@ def test_the_body_regrows_once_a_night(lake):
     bid, b, pids = _mere(w)
     b["fish"]["S"] = round(b["fish"]["K"] * 0.5, 4)
     par = w.s["parcels"][pids[0]]
-    ctx = EV.stock_context(w, par, winter=N.slow_season(w.calendar()["season"]), season=w.calendar()["season"])
+    ctx = EV.stock_context(w, par, winter=RN.slow_season(w.calendar()["season"]), season=w.calendar()["season"])
     once = RN.RULES[RN.of("fish", b["fish"])](w.p, dict(b["fish"]), ctx)
     N._grow(w) if hasattr(N, "_grow") else N.night(w)
     assert b["fish"]["S"] == pytest.approx(once)                                        # one step, not one per parcel
