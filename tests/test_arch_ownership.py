@@ -285,7 +285,9 @@ READS = {  # per record kind: places that reach it from outside its owner
 # imports inside functions 261 -> 260.
 # two-way core modules 11 -> 10 (DA-25 2c): renewal.py imports no feature (a stock's night context, the weather where it stands, is
 # asked of the weather: stock_context); the woods call their own rules where they looked them up in renewal's registry.
-OTHER = {"two-way core modules": 10, "imports inside functions": 260, "wild imports out of its folder": 115, "modules wild imports": 32, "wild slot kinds": 19,
+# two-way core modules 10 -> 9 (DA-25 2c): no feature imports agreements.py (the offers and acceptances of a meeting on the road
+# moved from roads into agreements, which day already calls; agreements stays a caller of farming for land legs).
+OTHER = {"two-way core modules": 9, "imports inside functions": 260, "wild imports out of its folder": 115, "modules wild imports": 32, "wild slot kinds": 19,
          "core reads of the packages": 41,
          "woods imports out of its folder": 7, "modules woods imports": 7, "woods slot kinds": 5}
 

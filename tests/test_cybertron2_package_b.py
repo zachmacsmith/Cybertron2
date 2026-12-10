@@ -5,7 +5,7 @@ import json
 
 from cybertron2.engine import day as DY
 
-from cybertron2.engine import fuse as FUS, night as N, run as RUN
+from cybertron2.engine import agreements as AG, fuse as FUS, night as N, run as RUN
 from cybertron2.engine.features.roads import roads as RD
 from cybertron2.engine import verbs as V
 from cybertron2.engine.here import Here, Mind
@@ -138,7 +138,7 @@ def test_a_meeting_gives_each_one_call_a_conversation_and_an_offer_settles_from_
     woke = FUS.plan(w, w.s["today"])
     assert set(woke) == {"Edric", "Simkin"} and all(x["acts"] == 3 for x in woke.values())
     e = woke["Edric"]["events"][0]
-    said, offers = RD.meeting_talk(w, e, {"Edric": {"say": [{"to": "everyone", "text": "Good day."}],
+    said, offers = AG.meeting_talk(w, e, {"Edric": {"say": [{"to": "everyone", "text": "Good day."}],
                                                      "offers": [{"to": "Simkin", "give": "3 grain", "get": "2 timber"}]}})
     assert said == ["Edric: Good day."] and offers and "Edric offers 3 grain for 2 timber" in offers[0]
     oid = offers[0].split(":")[0]                                             # an offer of the agreement system (D2-120)
