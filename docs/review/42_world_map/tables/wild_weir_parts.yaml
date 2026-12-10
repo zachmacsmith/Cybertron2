@@ -1,0 +1,16 @@
+table: wild_weir_parts
+what: "the parts of a weir a builder may name (a section, a timber section, a stone footing, an upgrade) and the words for them and for its gap"
+status: exists
+today:
+  - "cybertron2/engine/features/wild/weir.py:PARTS"
+  - "cybertron2/engine/features/wild/weir.py:PART_WORDS"
+  - "cybertron2/engine/features/wild/weir.py:GAP_WORDS"
+rows_today: 4
+row:
+  part:    {type: "one of section, timber, wattle, footing, upgrade", required: true}
+  aliases: {type: "list of words", required: true, what: "PARTS maps 19 phrases to a part"}
+  words:   {type: text, required: true, what: "PART_WORDS: how it is said back"}
+contributors: {wild: 4}
+consumers: [wild, building, acts]
+open:
+  - "The parts' costs, materials and wear are in a separate small table (the water works, in the wild's gear.py) not in the inventory. Words and data for one part are in two files."

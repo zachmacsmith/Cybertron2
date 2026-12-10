@@ -1,0 +1,16 @@
+table: wild_gear_words
+what: "the words for set gear and for a beast's condition: each set method's singular, plural and loose names, every phrase a person may use for it, and the words for how fat an animal is"
+status: exists
+today:
+  - "cybertron2/engine/features/wild/rows.py:NOUN"
+  - "cybertron2/engine/features/wild/rows.py:WORDS"
+  - "cybertron2/engine/features/wild/kinds.py:FAT_WORDS"
+rows_today: 4
+row:
+  about:  {type: "a set method, or a threshold of condition", required: true}
+  noun:   {type: "singular, plural, loose", required: false}
+  words:  {type: "list of phrases", required: false}
+contributors: {wild: 4}
+consumers: [acts, perception, prompt]
+open:
+  - "These are aliases and say-back words for rows that exist elsewhere (the set methods); they would be columns of those rows."

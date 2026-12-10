@@ -1,0 +1,17 @@
+table: wild_scares
+what: "what a watcher scares with (fire, clappers, horn; and the dog, herders, a bare watch): what it uses and burns, and the words for it"
+status: exists
+today:
+  - "cybertron2/engine/features/wild/methods.py:SCARES"
+  - "cybertron2/engine/features/wild/kinds.py:SCARE_WORDS"
+rows_today: 6
+row:
+  scare:  {type: text, required: true}
+  with:   {type: text, required: false}
+  uses:   {type: "items held", required: false}
+  burns:  {type: "items used up", required: false}
+  names:  {type: "list of words", required: false}
+  word:   {type: text, required: true, what: "SCARE_WORDS: how a sign names it"}
+contributors: {wild: 6}
+consumers: [wild, perception]
+open: []

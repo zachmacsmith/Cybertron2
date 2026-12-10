@@ -1,0 +1,17 @@
+table: wild_markers
+what: "the calendar markers the year's warmth brings (blackthorn, swallows, cuckoo, frogspawn, oak and ash, may, first frost): when each comes, what an ordinary year is, the lore, and its sign rows"
+status: exists
+today:
+  - "cybertron2/engine/features/wild/kinds.py:MARKERS"
+rows_today: 7
+row:
+  name:   {type: text, required: true}
+  gdd:    {type: number, unit: "degree days", required: false, what: "or an after-condition (season, soil, temp)"}
+  usual:  {type: int, required: true, what: "the usual part of the season"}
+  times:  {type: record, required: false, what: "words for early and late"}
+  lore:   {type: text, required: false, what: "with what is said of it and who reads it"}
+  rows:   {type: "list of sign rows", required: true}
+contributors: {wild: 7}
+consumers: [wild, perception, prompt]
+open:
+  - "Markers are phenology: the weather's year made visible through plants and birds. They are driven only by degree days the wild keeps. Weather's or the wild's?"
