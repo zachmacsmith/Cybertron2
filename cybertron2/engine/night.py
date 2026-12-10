@@ -31,7 +31,6 @@ from cybertron2.engine import settle as ST
 from cybertron2.engine.features.stores import api as SR
 from cybertron2.engine import things as TH
 
-FIRE = tuple(f for f, d in FITTINGS.items() if d.get("fire"))
 from cybertron2.engine.world import show_fine
 from cybertron2.engine.world import and_list
 from cybertron2.engine.features.weather import api as EV
@@ -50,7 +49,6 @@ class Night:
     rec: dict
     where: dict = field(default_factory=dict)                                 # who sleeps in which building (None: out)
     floor: set = field(default_factory=set)                                   # in a house without a bed: on its floor (D2-165)
-    levelled: bool = False                                                    # shelter in levels (brief 4 §3)
     fires: set = field(default_factory=set)                                   # who sleeps at a fire in the open (D2-159)
     off: dict = field(default_factory=dict)                                   # store goods going off tonight, by building
     rates: dict = field(default_factory=dict)                                 # each store's portions' rates, read once (u5)
@@ -99,10 +97,9 @@ def sleep(n: Night) -> None:
     w, s = n.w, n.w.s
     n.where = sleeping_places(w, n.today)
     n.floor = set(n.today.get("_floor") or [])
-    n.rec["slept"] = {x: (s["buildings"][b]["name"] if b else "out") for x, b in n.where.items()}
+    n.rec["slept"] = {x: (BL.name_of(w, b) if b else "out") for x, b in n.where.items()}
     if n.floor:
         n.rec["floor"] = sorted(n.floor)
-    n.levelled = BL.levels_on(w)
     for x, b in sorted(n.where.items()):
         if b:
             BL.read(w, x, b, "slept")
@@ -112,35 +109,8 @@ def sleep(n: Night) -> None:
 
 
 def house_fires(n: Night) -> None:
-    """Fires in buildings with sleepers, in heat (D2-157, D2-159): fuelled from the store then the woodpile at the door (D4-89)."""
-    w, s, p, rec = n.w, n.w.s, n.w.p, n.rec
-    hp = p["heat"]
-    for bid, b in s["buildings"].items():
-        sleepers = [x for x, y in n.where.items() if y == bid]
-        lit, warm = False, 0.0
-        if sleepers and any(b["fittings"].get(f_) for f_ in FIRE):
-            hearths, rings = int(b["fittings"].get("hearth") or 0), int(b["fittings"].get("fire ring") or 0)
-            if b["structure"] == "camp":                                      # a camp's fire (D4-49), in the weather (D4-83)
-                heat = float(hp["camp"]) * weather_fuel(w, b["node"]) * (float(p["wear"]["camp_fire"]) if n.levelled else 1.0)
-            else:
-                heat = house_heat(p, b, EV.cold(w, b["node"]))               # one room, one fire (D4-93); the node's night (D4-109)
-            piles = [cid for cid, c in s["containers"].items() if c.get("kind") == "pile" and c.get("door") == bid and not c.get("hidden")]
-            if any(FL.burn(w, b["node"], [cid], heat) for cid in [b["stock"]] + piles):
-                lit = True
-                if b["structure"] == "camp" and fire_goes_out(w, ("camp", bid), rings > 0, b["node"]):
-                    rec.setdefault("fire_out", []).extend(sleepers)              # cooked on, but cold by morning (D4-83)
-                    BL.fire_died(w, b["node"], bid)
-                spaces = float(hp["hearth_spaces"]) * hearths + float(hp["ring_spaces"]) * rings
-                warm = 1.0 if b["structure"] == "camp" else min(1.0, spaces / max(1.0, float(BL.floor(b) or 1)))   # spaces of floor
-                if not hearths and b["structure"] != "camp":
-                    warm = min(warm, 0.5)                                     # a fire ring half-warms a house in the cold
-        if lit and b.get("fire_out") == w.d:
-            warm = 0.0
-        if sleepers and not lit and any(b["fittings"].get(f_) for f_ in FIRE):
-            rec.setdefault("fire_need", {})[bid] = heat                       # what the fire wanted, for the night line (D4-93)
-        BL.fire_tonight(w, b["node"], bid, lit, warm)
-        if sleepers:
-            rec["hearth"][bid] = {"sleepers": len(sleepers), "lit": lit, "warm": round(warm, 2)}
+    """Fires in buildings with sleepers (building's night: its fires)."""
+    BL.fires(n.w, n.where, n.rec)
 
 
 def containers(n: Night) -> None:
@@ -167,21 +137,10 @@ def meals(n: Night) -> None:
     for name in BK.meal_order(w, w.living()):
         a = s["people"][name]
         bid = where.get(name)
-        b = s["buildings"][bid] if bid else None
-        cold = EV.cold(w, b["node"] if b is not None else w.place_of(("person", name)))         # the night where one sleeps (D4-109)
-        state = "unsheltered" if b is None or b["condition"] == 0 else ("damaged" if b["condition"] == 1 else "housed")
-        if b is not None and n.levelled and b.get("structure") != "camp":     # in levels: worn and gappy cost warmth too (brief 4 §3)
-            state = {5: "housed", 4: "worn", 3: "gappy", 2: "damaged", 1: "unsheltered", 0: "unsheltered"}[BL.level(w, bid)]
-        if state == "housed" and (name in n.floor or (b.get("works") or {}).get("kind") == "upgrade"):
-            state = p["beds"]["floor"]                                          # no bed, or the structure being rebuilt (02zh §2, §5)
-        if cold and state == "housed" and not b["fire"]:
-            state = "no_fuel"
-        gear = None
-        if state == "housed" and b["structure"] == "camp":                     # a camp (D2-68)
-            gear = "camp"
-        elif n.levelled and b is not None and b["structure"] == "camp" and BL.level(w, bid) == 2:   # a damaged camp: a bedroll's shelter
-            state, gear = "unsheltered", "bedroll"                              # (brief 4 §3)
-        elif state == "unsheltered":                                            # out, with what one carries (D2-68)
+        sh = BL.shelter(w, bid, name in n.floor) if bid else {"state": "unsheltered", "gear": None, "cold": None}   # building's answer
+        cold = sh["cold"] if bid else EV.cold(w, w.place_of(("person", name)))   # the night where one sleeps (D4-109)
+        state, gear = sh["state"], sh["gear"]
+        if gear is None and state == "unsheltered":                             # out, with what one carries (D2-68)
             gear = _gear(w, name, where, tents)
         road = today.get("road") or {}
         if state == "unsheltered" and name in (road.get("camp") or {}):         # stopped at a good place: as in a camp (D2-109)
@@ -190,10 +149,9 @@ def meals(n: Night) -> None:
             rec.setdefault("camped", {})[name] = gear
         mult, extra = LF.ration_factor(w, name)                                 # an infant, a child, a pregnancy (D2-141, D2-145)
         wk = LA.work_need(p, today, name)                                       # work costs food (D4-103 phase 2)
-        need, fall = NE.food(p, {"state": state, "cold": cold, "structure": b["structure"] if b is not None else None,
-                                 "warm": b.get("warm", 1.0) if b is not None else 1.0,
-                                 "hearth": bool(b["fittings"].get("hearth")) if b is not None else False,
-                                 "fire": bool(b["fire"]) if b is not None else False, "gear": gear,
+        need, fall = NE.food(p, {"state": state, "cold": cold, "inside": bool(bid), "camp": sh.get("camp", False),
+                                 "warm": sh.get("warm", 1.0), "hearth": sh.get("hearth", False), "fire": sh.get("fire", False),
+                                 "gear": gear,
                                  "open_fire": name in n.fires, "fire_gone": name in (rec.get("fire_out") or []),
                                  "fed_on_road": (road.get("fed") or {}).get(name), "mult": mult, "extra": extra,
                                  "care_fed": rec["care"]["fed"].get(name), **({"work": wk} if wk else {})})
@@ -201,10 +159,10 @@ def meals(n: Night) -> None:
         stores = [a["hands"]]
         if place in s["nodes"]:
             mine = w.takeable(name, place)
-            stores += sorted((c for c in mine if c != a["hands"]), key=lambda c: 0 if b is not None and c == b["stock"] else 1)
+            stores += sorted((c for c in mine if c != a["hands"]), key=lambda c: 0 if bid and c == sh["store"] else 1)
         if a["stage"] in LF.MINOR:                                             # then from its carers' hands (D2-141)
             stores += [w.hands(x) for x in LF.feeders(w, name) if w.hands(x) not in stores]
-        hearth = b is not None and any(b["fittings"].get(f_) for f_ in FIRE) and bool(b["fire"])   # grain boiled at a lit fire (D2-60)
+        hearth = bool(bid) and sh["cooks"]                                      # grain boiled at a lit fire (D2-60)
         if state == "unsheltered" and name in n.fires:                        # at a fire in the open (D4-49, D2-159)
             hearth = True
         rawf = sorted({i for cid in stores for i, q in w.goods(cid).items() if q > 1e-9 and ITEMS.get(i, {}).get("cook")}) if not hearth else []
@@ -319,20 +277,15 @@ def lots(n: Night) -> None:
 
 def going_off(n: Night) -> None:
     """What went off in a store, kept for its sign the morning after."""
-    w, s = n.w, n.w.s
+    w = n.w
     for bid, items in n.off.items():
-        if bid in s["buildings"] and sum(items.values()) >= float(GOING_OFF_LEAST):
-            BL.went_off(w, s["buildings"][bid]["node"], bid, {i: round(q, 3) for i, q in sorted(items.items())})
+        if BL.exists(w, bid) and sum(items.values()) >= float(GOING_OFF_LEAST):
+            BL.went_off(w, BL.node_of(w, bid), bid, {i: round(q, 3) for i, q in sorted(items.items())})
 
 
-def camps_fall(n: Night) -> None:
-    """A camp falls in after its nights (building's night)."""
-    BL.camps_fall(n.w, n.levelled)
-
-
-def breaks(n: Night) -> None:
-    """Breaks by structure; in levels, wear and damage by the weather (building's night)."""
-    BL.breaks(n.w, n.rec, n.levelled)
+def buildings(n: Night) -> None:
+    """A camp falls in after its nights; breaks by structure; in levels, wear and damage by the weather (building's night)."""
+    BL.night(n.w, n.rec)
 
 
 def growth(n: Night) -> None:
@@ -389,7 +342,7 @@ def logged(n: Night) -> None:
 CORE = (("weather", weather), ("fights", fights), ("departed", departed), ("sleep", sleep), ("house fires", house_fires),
          ("containers", containers), ("outdoor fires", outdoor_fires), ("care", care), ("meals", meals),
          ("starvation", starvation), ("life", life), ("spoilage", spoilage), ("lots", lots), ("going off", going_off),
-         ("camps fall", camps_fall), ("breaks", breaks), ("growth", growth), ("fading", fading), ("fields", fields),
+         ("buildings", buildings), ("growth", growth), ("fading", fading), ("fields", fields),
          ("gear rot", gear_rot), ("offers lapse", offers_lapse), ("logged", logged))   # the core's parts of the night, in order
 
 
@@ -416,7 +369,7 @@ def departures(w, today) -> list:
             here = a["at"]
             road = RD.between(s, here, to)
             homes = w.homes(name)
-            h = next((b for b in homes if s["buildings"][b]["node"] == here), None)
+            h = next((b for b in homes if BL.node_of(w, b) == here), None)
             if h:                                                            # the house as last seen (D4-35: not watched from afar)
                 PE.saw_home(w, here, name, {"day": w.d, "building": h, "stock": dict(w.goods(s["buildings"][h]["stock"])),
                                             "condition": s["buildings"][h]["condition"], "door": s["buildings"][h]["door"]})
@@ -514,10 +467,10 @@ def sleeping_places(w, today) -> dict:
             continue
         if name in chosen:
             continue
-        home = next((b for b in w.dwellings(name) if s["buildings"][b]["node"] == a["at"]), None)
+        home = next((b for b in w.dwellings(name) if BL.node_of(w, b) == a["at"]), None)
         if home:
             need = bed_share(w, name)
-            if int(s["buildings"][home]["fittings"].get("beds", 0)) - beds_used.get(home, 0.0) + 1e-9 >= need:
+            if int(BL.fitted(w, home, "beds")) - beds_used.get(home, 0.0) + 1e-9 >= need:
                 out[name] = home
                 beds_used[home] = beds_used.get(home, 0.0) + need
             else:
@@ -529,15 +482,14 @@ def sleeping_places(w, today) -> dict:
         cands = []
         if name in chosen:
             cands.append(chosen[name])
-        cands += [bid for bid, b in s["buildings"].items() if b["node"] == a["at"] and not b.get("unfinished")
-                  and "access" in w.rights(name, ("building", bid)) and bid not in cands and bid != homeless.get(name)]
+        cands += [bid for bid in BL.ids(w, a["at"], built=True)
+                  if "access" in w.rights(name, ("building", bid)) and bid not in cands and bid != homeless.get(name)]
         out[name] = None
         need = bed_share(w, name)
         for bid in cands:
-            b = s["buildings"][bid]
-            if b.get("unfinished") or not w.can_enter(name, bid):
+            if not BL.built(w, bid) or not w.can_enter(name, bid):
                 continue
-            free = int(b["fittings"].get("beds", 0)) - beds_used.get(bid, 0.0)
+            free = int(BL.fitted(w, bid, "beds")) - beds_used.get(bid, 0.0)
             if free + 1e-9 >= need and need > 0 or (need == 0 and bid in w.dwellings(name)):
                 out[name] = bid
                 beds_used[bid] = beds_used.get(bid, 0.0) + need
@@ -579,37 +531,14 @@ def open_fires(w, today, where, rec) -> set:
             if not queue or n in warmed:
                 continue
             place = w.place_of(("person", n))
-            if FL.burn(w, place, [w.hands(n)], float(hp["open"]) * weather_fuel(w, place), why="fire"):
+            if FL.burn(w, place, [w.hands(n)], float(hp["open"]) * EV.fire_fuel(w, place), why="fire"):
                 rec.setdefault("open_fire", []).append(n)
                 by = [n] + [x for x in queue if x != n and x not in warmed][: int(hp["share"]) - 1]
                 warmed.update(by)
                 queue = [x for x in queue if x not in warmed]
-                if fire_goes_out(w, ("open", n), False, place):                         # rain or wind took it in the night (D4-83)
+                if EV.fire_out(w, ("open", n), False, place):                         # rain or wind took it in the night (D4-83)
                     rec.setdefault("fire_out", []).extend(by)
     return warmed
-
-
-def house_heat(p, b, cold) -> float:
-    """The heat a house's fire burns tonight (D2-157): one fire for its hearths, 1 a normal night and 4 a cold one for each hearth;
-    a fire ring alone counts as one; a ring beside a hearth adds nothing (D4-93: one room, one fire)."""
-    hp = p["heat"]
-    hearths, rings = int(b["fittings"].get("hearth") or 0), int(b["fittings"].get("fire ring") or 0)
-    return float(hp["cold" if cold else "normal"]) * max(1, hearths if hearths else rings)
-
-
-def weather_fuel(w, at) -> float:
-    """What a fire under no roof burns tonight at a place against the dry night's (D4-83): rain and wind wet it, lying snow wets
-    the wood."""
-    hp = w.p["heat"]
-    x = float((hp.get("weather") or {}).get(EV.weather(w, at), {}).get("fuel", 1.0))
-    return x * (float(hp.get("snow_lying_fuel", 1.0)) if EV.snow_lying(w, at) else 1.0)
-
-
-def fire_goes_out(w, key, ring, at) -> bool:
-    """Whether a fire under no roof goes out in the night (D4-83): a chance in a downpour or a gale, less with a fire ring."""
-    hp = w.p["heat"]
-    q = float((hp.get("weather") or {}).get(EV.weather(w, at), {}).get("out", 0.0)) * (float(hp.get("ring_keeps", 1.0)) if ring else 1.0)
-    return q > 0 and w.rng("fire-out", w.d, *key).random() < q
 
 
 def eaten_worth(item, hearth=True) -> float:
@@ -722,7 +651,7 @@ def meal_lines(w, name, rec) -> list:
     for cid, g in sorted(((rec or {}).get("drawn") or {}).items()):
         c = w.s["containers"].get(cid) or {}
         bid = c.get("of") if c.get("kind") == "stock" else (c.get("door") or c.get("in"))
-        if bid in w.s["buildings"] and BK._holds(w, hh, bid) and g:
+        if bid and BL.exists(w, bid) and BK._holds(w, hh, bid) and g:
             gave.append(f"{store_name(w, cid, name)} gave {_goods_words(sorted(g.items(), key=lambda kv: -kv[1]))}")
     if gave:
         out.append("For the whole household's meal, " + "; ".join(gave) + " in all.")
@@ -732,7 +661,7 @@ def meal_lines(w, name, rec) -> list:
 def store_name(w, cid, who=None) -> str:
     """A store eaten from, in words: what one carried, a house's store, its door or what hangs in it."""
     c = w.s["containers"].get(cid) or {}
-    bname = lambda b: (w.s["buildings"].get(b) or {}).get("name", b)            # noqa: E731
+    bname = lambda b: BL.name_of(w, b) if b and BL.exists(w, b) else b          # noqa: E731
     if c.get("kind") == "hands":
         return "what you carried" if c.get("of") == who else f"what {c.get('of')} carried"
     if c.get("kind") == "stock":
@@ -765,7 +694,7 @@ def even_shares(w, where) -> dict:
         for n, place in ms:
             mult, extra = LF.ration_factor(w, n)
             bid = where.get(n)
-            hearth = bool(bid and w.s["buildings"][bid].get("fire"))
+            hearth = bool(bid and BL.lit(w, bid))
             worth = lambda cid: sum(eaten_worth(i, hearth) * BK.free(w, n, cid, i)
                                     for i, q in w.goods(cid).items() if i in EDIBLE and q > 1e-9)   # noqa: E731
             need += max(0.0, float(w.p["ration"]) * mult + extra - worth(w.hands(n)))

@@ -33,7 +33,8 @@ SIGNS = ("BUILDING", "building_context", "building_signs")   # signs.py: what a 
 
 WORDS = ("building_line", "ground_words")   # words.py: a building and a parcel's ground in the prompt's words
 
-NIGHT = ("breaks", "camps_fall", "wear")   # night.py: a building's night, breaks, wear in levels, a camp falling in
+NIGHT = ("breaks", "camps_fall", "fires", "heat", "night", "shelter", "wear")   # night.py: a building's night (a camp falling in,
+#                    breaks, wear in levels), its fires and their heat, a sleeper's shelter
 
 SEED = ("made", "seed")   # seed.py: a building made from its record (seeding, a raise), the world file's buildings
 
