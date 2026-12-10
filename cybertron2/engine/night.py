@@ -16,7 +16,7 @@ from cybertron2.engine.features.building import api as BL
 from cybertron2.engine.owners import goods as GO
 from cybertron2.engine.owners import parcels as PA
 from cybertron2.engine.owners import people as PE
-from cybertron2.engine.data import DECAY, EDIBLE, FITTINGS, ITEMS, THINGS
+from cybertron2.engine.data import DECAY, EDIBLE, ITEMS, THINGS
 from cybertron2.engine import book as BK
 from cybertron2.engine.features.farming import api as FM
 from cybertron2.engine import fuel as FL
