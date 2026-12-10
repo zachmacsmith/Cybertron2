@@ -1,0 +1,20 @@
+type: book
+realm: society
+families: [record]
+what: "A household's or a person's standing rules for the routine: where goods are kept, what is eaten first, how the meal is shared, what is done with spare time."
+status: exists
+today: {record: books, owner: cybertron2/engine/book.py}
+links:
+  - {link: part_of, to: institution, today: none, note: "by the key 'household:<id>'; a person's own book is keyed 'person:<name>'. The link is in the key, not a field"}
+fields:
+  rules:     {level: state, type: "list of rule records (see the rule record in features/book.yaml)", unit: null, author: book, today: none, conf: high,
+              note: "books[key].rules in cybertron2/engine/book.py; the whole book is rewritten on each change (the book primitive)"}
+  "n":       {level: bookkeeping, type: "next rule number", unit: null, author: book, today: none, conf: high, note: "books[key].n"}
+  proposals: {level: state, type: "list of rule records with by and day", unit: null, author: book, today: none, conf: med,
+              note: "books[key].proposals: a member's rule for the household waits here for the head; nothing takes one up or clears it"}
+kinds:
+  household: {what: "the household's book; only its head writes, members propose", when: "key begins household:", registered_by: book}
+  person:    {what: "one's own book; its rules come before the household's", when: "key begins person:", registered_by: book}
+open:
+  - "A member's proposed rule is stored for the head, but there is no act by which the head takes it up or turns it down; proposals only pile up."
+  - "The book's inner shape is not in the world schema's field lists, so nothing checks it when a world loads."

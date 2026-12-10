@@ -1,0 +1,101 @@
+feature: building
+realm: world
+what: "Buildings: raising and finishing them, rooms and fittings, how sound they are and how they wear and are mended, the door, the fire in the hearth, and the words written on them."
+status: carved
+today:
+  modules:
+    - cybertron2/engine/features/building/__init__.py
+    - cybertron2/engine/features/building/acts.py
+    - cybertron2/engine/features/building/api.py
+    - cybertron2/engine/features/building/buildings.py
+    - cybertron2/engine/features/building/fitting_wear.py
+    - cybertron2/engine/features/building/night.py
+    - cybertron2/engine/features/building/seed.py
+    - cybertron2/engine/features/building/signs.py
+    - cybertron2/engine/features/building/state.py
+    - cybertron2/engine/features/building/words.py
+    - cybertron2/engine/rows/writing.py
+  note: "state.py is the one writer of the record. Rules of building's that still live elsewhere: the hearth's fire each night (engine/night.py), a house fire (features/processing/process.py), the door (the set verb in verbs.py), the open-fire verb (verbs.py)"
+records:
+  room:
+    on: building
+    when: "always; a list on the building (buildings.rooms)"
+    fields:
+      kind:   {level: state, type: "small room | medium room | hall | camp", unit: null, note: "a row of ROOMS: gives its places for lines"}
+      floor:  {level: state, type: int, unit: "spaces of floor", note: "what fittings and loose goods take up"}
+      storey: {level: state, type: "1 | 2 | 3", unit: null, note: "only the ground storey takes ground from the parcel; upper floors hold less weight"}
+  fitting:
+    on: building
+    when: "always; a count by name on the building (buildings.fittings), a row of the fittings table"
+    fields:
+      count:      {level: state, type: int, unit: "how many", note: "all a fitting carries once put in: a kind and a count, no identity"}
+      work_left:  {level: state, type: "{n, units_left}", unit: "units of work", note: "while it is begun and not put in (buildings.fitting_work)"}
+      used:       {level: bookkeeping, type: float, unit: "uses, or kg of inputs", note: "wear by use since it was last set right (buildings.worn)"}
+      since:      {level: bookkeeping, type: int, unit: day, note: "when it was last set right, for wear by years (buildings.worn)"}
+day_record:
+  fire: {level: state, what: "who means to light a fire in the open tonight if they sleep out; set by the fire verb, read by the night. About a person sleeping out, not a building: see open"}
+registers_kinds: [building.house, building.camp, building.monument, container.door_pile]
+operations:
+  seed:          {on: building, changes: [building.name, building.structure, building.rooms, building.size, building.fittings, building.condition, building.door, building.tier, building.monument, building.description, building.lines, building.fitting_work, building.lasts_until, building.level], what: "a building as the world file gives it, its free floor fitted to its parcel"}
+  raise:         {on: building, changes: [building.name, building.structure, building.rooms, building.size, building.tier, building.monument, building.unfinished], what: "a new building, camp or monument begun on a lot, its materials used and its work left"}
+  build_on:      {on: building, changes: [building.unfinished, building.built_day, building.fittings, building.lasts_until], what: "work done on an unfinished building; at the end it is built, fitted as its blueprint comes, and a camp gets its last night"}
+  add_room:      {on: building, changes: [building.works, building.rooms, building.size], what: "a room or a storey added: works under way, then the room"}
+  rebuild:       {on: building, changes: [building.works, building.structure], what: "rebuilt in a stronger structure (wattle to timber, timber to stone)"}
+  refine:        {on: building, changes: [building.works, building.tier], what: "raised to a finer finish"}
+  fit:           {on: building, changes: [building.fitting_work, building.fittings], what: "a fitting begun, worked on and put in"}
+  repair:        {on: building, changes: [building.mending, building.level, building.level_since, building.condition], what: "mending a damaged building, over days if need be, a level or a condition at a time"}
+  wear:          {on: building, changes: [building.level, building.level_since, building.condition, building.broke], what: "a night's wear and breaks by structure and weather; left unmended, worn becomes gappy"}
+  fall_in:       {on: building, changes: [building.condition, building.broke], what: "a camp falls in after its nights"}
+  damage:        {on: building, changes: [building.level, building.level_since, building.condition, building.broke], what: "made worse from outside: a house fire, a flood or ice at a weir. The made-thing form others call"}
+  burn:          {on: building, changes: [building.fire_hit, building.level, building.condition], what: "a fire in the building: its store burnt but for the vault, the roof damaged. Today in processing's file"}
+  hearth_fire:   {on: building, changes: [building.fire, building.warm, building.fire_out], what: "tonight's fire: lit if there is fuel in the store or at the door, how warm it keeps the floor, a camp's fire dying in the weather. Today in the core night"}
+  set_door:      {on: building, changes: [building.door], what: "the door opened, shut or barred by those who manage it"}
+  describe:      {on: building, changes: [building.description, building.changes], what: "its builders' words set or replaced"}
+  write_line:    {on: building, changes: [building.lines, building.changes], what: "a line painted or carved in one of its places, over what was there"}
+  erase_line:    {on: building, changes: [building.lines, building.changes], what: "a line scratched out; a painted line on wattle fading when the wall breaks"}
+  wear_fitting:  {on: building, changes: [building.worn], what: "an act done at a fitting counts toward its being worn"}
+  mend_fitting:  {on: building, changes: [building.worn], what: "a worn fitting set right (millstones dressed, an oven relined, a leat cleared, a pan mended)"}
+  mark_boiled:   {on: building, changes: [building.boiled], what: "a brine pan boiled here today"}
+  overflow:      {on: building, changes: [], what: "goods that do not fit in a store go to the household's next store at the place, else to a heap at the door (through goods.move)"}
+queries:
+  floor:          {of: building, gives: "its floor, footprint, storeys and places for lines", askers: [stores, processing, perception]}
+  room_for:       {of: building, gives: "whether goods fit in its store and how much more of a good it takes", askers: [goods, acts, herding, exchange]}
+  ground_free:    {of: parcel, gives: "built ground on a parcel taken by buildings and left free", askers: [land, acts, prompt]}
+  level:          {of: building, gives: "how sound it is, in a number and in words, whichever scale is on", askers: [body, wild, perception, prompt]}
+  repair_need:    {of: building, gives: "the materials and work its mending wants", askers: [acts, prompt]}
+  cost:           {of: "a room, a fitting, a rebuilding or a finish", gives: "materials, units of work and the trade it wants", askers: [acts, prompt, knowledge]}
+  work_left:      {of: building, gives: "what is under way on it and the units left", askers: [acts, perception]}
+  is_worn:        {of: "a fitting in a building", gives: "whether it is worn, and the factor on what is made at it", askers: [acts, perception]}
+  vaulted:        {of: building, gives: "what of its store a vault keeps from fire", askers: [processing]}
+  stall_share:    {of: building, gives: "how many head its stalls take", askers: [herding]}
+  store_of:       {of: building, gives: "its store's container, and its name", askers: [goods, stores, acts]}
+  read_lines:     {of: building, gives: "the lines one reads on going in or looking it over, and who has gone in today", askers: [perception, memory]}
+  words:          {of: building, gives: "a building and a parcel's ground in the prompt's words; its space in words", askers: [prompt]}
+  signs:          {of: building, gives: "what a building shows today, from its rows", askers: [perception]}
+reads: [parcel.cover, parcel.size, parcel.node, container.goods, container.kind, container.door, container.day, container.hidden, claim.rights]
+requires:
+  - {of: goods, need: "goods.move, goods.make, goods.use_up", why: "materials are used up from stores; overflow is moved"}
+  - {of: stores, need: "where goods lie in a building and what each space holds", why: "room_for is answered from stores' sort"}
+  - {of: weather, need: "whether a place is cold or wet tonight", why: "breaks, wear in levels, paint fading, a camp's fire"}
+  - {of: knowledge, need: "a person's level in a craft and their trade", why: "who may build what, and a mason's work in stone"}
+  - {of: claims, need: "who has rights over a building", why: "overflow looks for the same household's next store: physics asking whose (see open)"}
+  - {of: "the fittings table", need: "materials, units, spaces, wear and what each does", why: "fit, wear_fitting, floor"}
+  - {of: wild, need: "a monument's own repair and upgrade (a weir's sections)", why: "repair and rebuild hand a weir to the wild's rule"}
+contributes:
+  verbs: [build, write, erase, fire]
+  crafts: [repair, "dress millstones", "reline oven", "clear the leat", "mend the brine pan", "how: fine", "how: rich", "how: grand", "one build craft for each blueprint and fitting (made from those tables)"]
+  items: []
+  fittings: [beds, hearth, "fire ring", oven, anvil, "hand mill", millstones, "water wheel", "brine pan"]
+  signs: "62 rows (features/building/signs.py), sight, touch and smell: soundness by level, works under way, a new house, a cold hearth, a full or rotting store, lines"
+  steps:
+    - {when: night, what: "the hearths' fires are set (today in the core night)", after: [weather]}
+    - {when: night, what: "breaks and wear; camps fall in", after: [weather]}
+    - {when: "after any goods arrive in a store", what: "overflow to the next store or the door", after: [goods]}
+  text: ["the lines' places and how they read (rows/writing.py)", "level words, tier words, space and room words"]
+webs: []
+open:
+  - "The fire verb lights a fire in the open for one who sleeps out; it touches no building. Its home is nearer the body's night (with sleep) than building. It is left with building only because fire in a hearth is building's."
+  - "The hearth's fire each night is worked out in the core night file, and a house fire in processing's file; both write building's fields. They should move into building."
+  - "Overflow asks claims which other store is the same household's. That is physics asking whose something is; the caller (society) could say where the rest goes."
+  - "The stalls fitting carries herding's numbers (fodder, dung, ground) and the owl hole is the wild's; a fitting's row can be owned by another feature while building owns putting it in."
+  - "Lines and descriptions are marks left for others to read; the map has a mark family (traces). Should writing be its own small feature rather than building's?"

@@ -1,0 +1,23 @@
+table: signs_roads
+what: "The roads' rows of the shared signs table: what a traveller may notice on a stretch each night, each row a condition, a sense, a chance or plainness, tags and words."
+status: exists
+today:
+  - "cybertron2/engine/features/roads/signs.py:ROAD"
+  - "cybertron2/engine/features/roads/signs.py:TRACE"
+  - "cybertron2/engine/features/roads/signs.py:TRAVELLER"
+  - "cybertron2/engine/features/roads/signs.py:PASSING"
+rows_today: 88
+row:
+  when:  {type: "a condition on the bundle's context", required: true, what: "today a function over a context object built beside the rows"}
+  sense: {type: "sight, sound, touch or smell", required: true}
+  p:     {type: chance, required: false, what: "for rows one is in the middle of"}
+  own:   {type: number, required: false, what: "plainness, for rows read by the noticing rule on the stretch"}
+  tags:  {type: "list of tags", required: true}
+  text:  {type: "words", required: true, what: "today a function of the context"}
+  eye:   {type: bool, required: false}
+  knack: {type: "a craft", required: false, what: "only those who practise it read the row"}
+contributors: {roads: 88}
+consumers: [perception, roads]
+open:
+  - "This is the same row type as every other feature's signs; it is a file of its own here only so each mapper places its own tables. It should fold into the one signs table as the roads' contribution."
+  - "A fifth bundle of one row (a grand building seen ahead from the last stretch) is below the inventory's threshold; it is about a building, shown on the road."

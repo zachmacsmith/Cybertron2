@@ -1,0 +1,16 @@
+table: forest_kinds
+what: "A kind of woodland: how much standing timber, young growth and dead wood a unit of size bears, and how fast trees and young growth come back."
+status: exists
+today: ["cybertron2/engine/rows/woods.py:FORESTS"]
+rows_today: 4
+row:
+  name:   {type: text, required: true, what: "old forest, managed wood, copse, scrub"}
+  trees:  {type: number, required: true, what: "timber a unit of size at full stand"}
+  young:  {type: number, required: true, what: "firewood a unit of size"}
+  dead:   {type: number, required: true, what: "firewood a unit of size"}
+  grow:   {type: "share a year", required: true}
+  regrow: {type: "share a year", required: true}
+contributors: {woods: 4}
+consumers: [woods, world_build, prompt]
+open:
+  - "The same table also holds six numbers that are the woods' parameters, not rows (what trees shed, rot, brash left by felling, the share under which a forest is scrub, a gale's throw, firewood to a timber). The inventory counts them as rows."

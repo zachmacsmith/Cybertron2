@@ -1,0 +1,145 @@
+feature: farming
+realm: world
+what: "Fields: breaking ground, sowing, weeding, reaping, crops growing and failing by the night, soil fertility, field works, strips of flax, and the holdings of a field."
+status: carved
+today:
+  modules:
+    - cybertron2/engine/features/farming/__init__.py
+    - cybertron2/engine/features/farming/api.py
+    - cybertron2/engine/features/farming/farm.py
+    - cybertron2/engine/features/farming/package.py
+    - cybertron2/engine/features/farming/signs.py
+    - cybertron2/engine/features/farming/state.py
+    - cybertron2/engine/features/farming/strips.py
+    - cybertron2/engine/rows/farming.py
+records:
+  crop_plot:
+    on: parcel
+    when: "every parcel has one, whatever its cover (seed can be thrown on turf; the wild reads any ground's soil)"
+    today_table: farming.crops
+    note: "one per parcel for the ground held whole or unclaimed, plus one copy of the six crop and soil fields per part holding inside `shares`"
+    fields:
+      crop:         {level: state, type: "a standing crop (see standing_crop), or none", unit: null, author: farming, today: farming.crops.crop, conf: high, note: "others ask through the query standing"}
+      dead:         {level: state, type: "{kind, day} or none", unit: null, author: farming, today: farming.crops.dead, conf: high, note: "a frost-killed crop standing until the ground is worked or beasts graze it down"}
+      strips:       {level: state, type: "list of standing crops below a plot (flax)", unit: null, author: farming, today: farming.crops.strips, conf: high}
+      fertility:    {level: fact, type: float, unit: "multiplier on yield (1.0 the land's base)", author: farming, writers: [farming.seed, farming.grow, farming.rest, farming.graze_stubble, farming.manure, farming.turn_under, farming.pull_flax, farming.become_field, farming.follow_claims], today: farming.crops.fertility, conf: high, note: "soil; the wild and exchange read it; only farming writes it today, grazing and clearing reach it through farming's operations"}
+      broken:       {level: fact, type: float, unit: plots, author: farming, writers: [farming.seed, farming.break_ground, farming.turn_under, farming.sow, farming.become_field, farming.follow_claims], today: farming.crops.broken, conf: med, note: "ground broken and ready for seed: a visible fact of the ground, though only sowing uses it"}
+      strip_dug:    {level: state, type: float, unit: plots, author: farming, today: farming.crops.strip_dug, conf: med, note: "turf dug for a strip on meadow or pasture: the same kind of thing as broken, kept apart"}
+      works:        {level: state, type: "{ground, done, kept, pending, units, finished_season}", unit: plots, author: farming, today: farming.crops.works, conf: med, note: "ditches or terraces on wet or hill ground; done is a lasting fact of the land, kept and pending are bookkeeping, all in one value"}
+      last_crop:    {level: state, type: "a crop family, or 'fallow'", unit: null, author: farming, today: farming.crops.last_crop, conf: med, note: "what the ground last bore; drives the chance of failure and two signs; could be bookkeeping"}
+      last_kind:    {level: bookkeeping, type: "a crop's name", unit: null, author: farming, today: farming.crops.last_kind, conf: med, note: "only read to name the next sowing of the same family"}
+      fallow_since: {level: bookkeeping, type: int, unit: day, author: farming, today: farming.crops.fallow_since, conf: med, note: "day marker; written when a crop's slot ends, read by nothing found"}
+      shares:       {level: state, type: "list of {holder, plots, crop, fertility, broken, last_crop, last_kind, fallow_since}", unit: null, author: farming, today: farming.crops.shares, conf: low, note: "each part holding's own crop and soil, keyed by who holds it: a record per holding hidden in a list, and society's fact inside physics"}
+      held_whole:   {level: bookkeeping, type: "list of holders", unit: null, author: farming, today: farming.crops.held_whole, conf: med, note: "a copy of the claims that cover the whole field, kept in step with them; realm society"}
+  standing_crop:
+    on: parcel
+    when: "a crop_plot (or a part holding, or a strip) has a crop"
+    note: "the inner keys of today's `crop` value; no schema field of their own, so today is none and the note names the key"
+    fields:
+      kind:        {level: state, type: "a crop's name (barley, rye, beans, flax)", unit: null, author: farming, today: none, conf: high, note: "key kind"}
+      family:      {level: state, type: "a row of the crops table", unit: null, author: farming, today: none, conf: high, note: "key crop"}
+      sown:        {level: state, type: int, unit: day, author: farming, today: none, conf: high, note: "key sown"}
+      ripe_day:    {level: state, type: int, unit: day, author: farming, today: none, conf: high, note: "key ripe_day: a projection while growing, the day once ripe; herding and the wild read it"}
+      progress:    {level: state, type: float, unit: "share grown (1 ripe)", author: farming, today: none, conf: high, note: "key progress"}
+      area:        {level: state, type: float, unit: plots, author: farming, today: none, conf: high, note: "key area"}
+      area_left:   {level: state, type: float, unit: plots, author: farming, today: none, conf: high, note: "key area_left: ground still standing"}
+      left:        {level: state, type: float, unit: "food units", author: farming, today: none, conf: high, note: "key left: what it gives if reaped now; recomputed from the bookkeeping below"}
+      condition:   {level: state, type: "flags", unit: null, author: farming, today: none, conf: high, note: "keys lying (seed not yet up), failed, killed, rotting, reaped: what a person sees of it"}
+      trampled:    {level: state, type: "{day, by, holders, qty}", unit: null, author: farming, today: none, conf: med, note: "key trampled: which herd ate it and how much so far; carries the herd's holders, which is society's"}
+      selected_by: {level: state, type: "a person's name", unit: null, author: farming, today: none, conf: med, note: "key selected_by: the best ears marked for seed"}
+      sower:       {level: bookkeeping, type: "a person's name", unit: null, author: farming, today: none, conf: low, note: "key sower: who sowed it; a fact about a person kept on the crop"}
+      seed:        {level: bookkeeping, type: float, unit: "plot-equivalents of seed", author: farming, today: none, conf: high, note: "keys seed, broken (share on broken soil), weeded, base, quality: what left is worked out from"}
+      growth:      {level: bookkeeping, type: "counters", unit: null, author: farming, today: none, conf: high, note: "keys g, q, n, stand, rot, window, wintered, winter_n, no_winter: how the nights add up"}
+      markers:     {level: bookkeeping, type: "days and flags", unit: null, author: farming, today: none, conf: high, note: "keys up_day, frost_day, shown_failed: for signs and events told once"}
+      hardy:       {level: bookkeeping, type: bool, unit: null, author: farming, today: none, conf: high, note: "key hardy: a copy of the crops table's column; should be read from the table"}
+day_record:
+  green_cut: {level: bookkeeping, what: "parcels where a crop was cut green today, with its kind; for one of farming's signs"}
+  turned:    {level: bookkeeping, what: "parcels where a standing crop was hoed or ploughed under today, with its kind; for one of farming's signs"}
+registers_kinds: [parcel.field]
+operations:
+  seed:          {on: parcel, changes: [crop_plot.crop, crop_plot.fertility, crop_plot.broken, crop_plot.last_crop, crop_plot.last_kind, crop_plot.works], what: "A parcel's soil, works and standing crops from the world file, by holding."}
+  break_ground:  {on: parcel, changes: [crop_plot.broken], what: "Ground hoed or ploughed (the plough needs a yoked pair, a plough and harness) and made ready for seed."}
+  turn_under:    {on: parcel, changes: [crop_plot.crop, crop_plot.fertility, crop_plot.broken], what: "A hoe or plough over a standing crop: it is gone from that ground, the soil gains a little, the ground is broken."}
+  sow:           {on: parcel, changes: [crop_plot.crop, crop_plot.strips, crop_plot.broken, crop_plot.strip_dug], what: "Seed sown on a holding's plots, or on turf; a small sowing of flax becomes a strip beside the main crop."}
+  weed:          {on: parcel, changes: [crop_plot.crop], what: "A growing crop weeded so that it bears more."}
+  select_seed:   {on: parcel, changes: [crop_plot.crop], what: "The best ears of a crop marked to keep for seed."}
+  manure:        {on: parcel, changes: [crop_plot.fertility], what: "Dung spread on a holding's plots."}
+  reap:          {on: parcel, changes: [crop_plot.crop], what: "A crop reaped, ripe or green; the grain and straw go to the reaper."}
+  pull_flax:     {on: parcel, changes: [crop_plot.strips, crop_plot.fertility], what: "A ripe strip of flax pulled by the root, with seed rippled from it; the soil steps by the strip's share."}
+  dig_strip:     {on: parcel, changes: [crop_plot.strip_dug], what: "Turf of a meadow or pasture plot broken for a strip."}
+  lay_works:     {on: parcel, changes: [crop_plot.works], what: "Ditches on wet ground or terraces on a hill dug and kept up; the day's work holds if one who knows how worked on it; unkept works fall in a level each season."}
+  grow:          {on: parcel, changes: [crop_plot.crop, crop_plot.strips, crop_plot.dead, crop_plot.fertility, crop_plot.last_crop, crop_plot.last_kind, crop_plot.fallow_since], what: "The crops' night: seed comes up, grows by the season, blight shows, frost thins or kills, it ripens, rots past its window; when its slot ends the soil takes the crop's cost."}
+  rest:          {on: parcel, changes: [crop_plot.fertility], what: "A bare field with no beasts on it comes back toward the land's base fertility."}
+  graze_stubble: {on: parcel, changes: [crop_plot.fertility, crop_plot.dead], what: "A bare field beasts grazed tonight gains toward the grazed level, and a dead crop on it is eaten down."}
+  trampled:      {on: parcel, changes: [crop_plot.crop], what: "A herd ate and trod down part of a crop; the crop keeps who and how much. Herding calls this."}
+  become_field:  {on: parcel, changes: [crop_plot.crop, crop_plot.last_crop, crop_plot.broken, crop_plot.fertility, crop_plot.shares], what: "Ground cleared to a field starts fallow and unbroken; ground built over loses its crop and holdings. The clearing act calls this."}
+  follow_claims: {on: parcel, changes: [crop_plot.shares, crop_plot.held_whole, crop_plot.crop, crop_plot.fertility, crop_plot.broken, crop_plot.last_crop, crop_plot.last_kind], what: "The holdings of a field brought in line with the claims on it: crop and soil split or merged by plots when a claim is made, changed or runs out."}
+queries:
+  standing:       {of: parcel, gives: "each crop standing on a parcel, by holding, with what is left, its area and ripe day", askers: [herding, wild, perception, knowledge, day]}
+  main_crop:      {of: parcel, gives: "the field's largest standing crop, or the seed sown on other ground", askers: [herding, weather, land, exchange]}
+  soil:           {of: parcel, gives: "a parcel's fertility (one holding's, or averaged over the field's plots), the land's base, and the word for it", askers: [wild, exchange, acts, world_build]}
+  ready:          {of: parcel, gives: "why a field or cattle craft cannot be done on this parcel now, on the holding it would fall on", askers: [knowledge, prompt]}
+  holdings:       {of: parcel, gives: "who holds how many plots of a field, by the claims; whether its holdings are told apart", askers: [acts, agreements, prompt]}
+  field_words:    {of: parcel, gives: "what stands on a field and who holds it, in words ('barley on 4 (Reeds 3, Webbs 1), 1 fallow')", askers: [prompt, acts]}
+  team_shortfall: {of: place, gives: "what is missing for work that needs beasts and gear (a yoked pair, a plough, harness), and the note when the beasts are another's", askers: [knowledge, acts]}
+  ground_yield:   {of: parcel, gives: "how much less wet or hill ground yields until its works are done", askers: [farming]}
+  season_run:     {of: run, gives: "what a sowing on a given day would give by the engine's own nights, and each crop's best times to sow", askers: [world_build, knowledge, wild]}
+  sign_context:   {of: parcel, gives: "one holding's view of a parcel for its signs: its crop, soil, works, today's field work", askers: [perception]}
+reads:
+  - parcel.cover
+  - parcel.size
+  - parcel.ground
+  - parcel.land
+  - parcel.name
+  - parcel.fence
+  - parcel.grazed
+  - herding.herds_at
+  - herding.working_beasts
+  - herding.not_ready
+  - herding.where
+  - institution.name
+  - weather.cold
+  - land.fence_need
+requires:
+  - {of: herding, need: "the question 'are there living beasts on this parcel now'", why: "a bare field with beasts on it does not rest as fallow; its gain comes from grazing instead"}
+  - {of: land, need: "the head that grazed a parcel tonight, as a fact of the parcel", why: "grazed stubble restores the soil; this replaced farming calling herding"}
+  - {of: herding, need: "herds here with enough oxen to work, and whether they are one's own or free to use", why: "the plough needs a yoked pair; working another's oxen is allowed and seen"}
+  - {of: herding, need: "why herding, milking or slaughter cannot be done here now", why: "farming still answers 'can this craft be done' for the cattle crafts and passes the question on"}
+  - {of: herding, need: "a herd's home pasture", why: "the sign of a trampled crop says where the beasts came from"}
+  - {of: land, need: "a parcel's cover, size, ground (wet, hill), the land's base fertility, its fence record and an operation to set a fence", why: "yield, works and fencing are worked out from them"}
+  - {of: claims, need: "the claims on a parcel, with plots", why: "a field's holdings follow its claims; farming is told when they change"}
+  - {of: weather, need: "the season and whether a night is cold at a place, now and projected", why: "growth by season, frost, the projected ripe day"}
+  - {of: knowledge, need: "a person's level and skill in a craft, and what materials are at hand", why: "seed selection, leading field works, yields by skill, seed and timber to hand"}
+  - {of: goods, need: "making and using up goods (seed, grain, straw, flax, timber, stone, dung)", why: "sowing uses seed; reaping gives grain; fencing uses timber or stone"}
+contributes:
+  verbs: []
+  crafts: [sow, hoe, plough, ditch, terrace, select seed, weed, manure, reap, pull flax, dig a strip, "method: dibble"]
+  items: [grain, rye, beans, flax, flax seed, straw, green grain, green rye, green beans, wooden plough]
+  signs: "57 rows in two tables (a crop in a field; the ground of a field with no crop, its soil and works), mostly sight"
+  steps:
+    - {when: night, what: "field works settle; crops grow, fail, freeze, ripen, rot; bare fields rest; strips grow", after: [weather]}
+    - {when: night, what: "grazed stubble gains and dead crops are eaten down", after: [herding]}
+    - {when: "when a claim on a parcel changes", what: "the field's holdings follow the claims", after: [claims]}
+  text: ["the sowing lore in founders (each crop's best times, from farming's own season runs)", "the words for a holding and its crop", "the refusals of the field crafts"]
+  content_today:
+    crops_table: "rows/farming.py (farming's own), re-exported through the central data file"
+    craft_rows: "all twelve are rows of the central crafts table (data.py), marked as the farming pack's"
+    fence_and_gate_acts: "building or mending a fence or wall and opening or shutting a gate (four craft rows with no pack) are dispatched and run in farming's farm.py, and their readiness is checked there; mapped as land's operations work_fence and set_gate, so they are not among farming's operations here"
+    item_rows: "in the central items table; only the three green crops and the wooden plough are marked as farming's"
+    parameters: "yield, weeding, rot, fallow, dung and grazing numbers in the world's parameters under 'farming'"
+    sowing_lore: "the lore row is beside the crops table; its text is made in the central lore file"
+    turf: "the list of covers with turf is beside the crops table; it is a property of covers and belongs with them"
+    related_rows_elsewhere: "clear (clearing ground to a field), hay and dung gathering, dry fodder, cheese and making a wooden plough are marked as the farming pack's but are run by other features"
+webs: []
+open:
+  - "Soil fertility is a fact of the ground that the wild, exchange and clearing already read on every parcel, field or not; I would move it to the parcel type. Today only farming writes it: grazing changes it through farming's own rule reading the parcel's grazed mark, and weather does not change it at all."
+  - "Broken ground and turf dug for a strip are two fields for one thing (ground opened for seed); I would move them to the parcel as one soil fact, with farming's operations as writers."
+  - "Field works (ditches, terraces) are a lasting change to the land that only farming reads; the amount done could be a fact of the parcel, with the upkeep counters left in farming."
+  - "The standing crop is one untyped value with about thirty inner keys, mixing what anyone can see (kind, stage, area, what is left) with farming's counters; the schema lists none of them. It is mapped here as a second record with no schema fields; it should become a typed record of its own."
+  - "A field held in parts keeps a full copy of the crop and soil fields for each holder, keyed by who holds them, inside one list. So physics is keyed by a social fact, and soil splits and merges when a claim changes. The design would want plots (or holdings) as things with their own soil and crop, and claims pointing at them."
+  - "The list of who holds a field whole is a copy of the claims kept inside farming's record; it could be asked of the claims each time."
+  - "A trampled crop records the holders of the herd that did it, and a crop records who sowed it and who marked it for seed; those are facts about people stored in the physical world."
+  - "Building and mending a fence and opening a gate are run by farming, the fence's night by herding, the fence record by the parcel: see herding's note. Neither is the natural owner."
+  - "Farming answers 'can this craft be done now' for herding, milking and slaughter by passing the question to herding; the caller should ask the feature that owns the craft."
+  - "Farming's own record of the day's work on a parcel is kept inside the works value until the night decides whether it holds; the same pattern is in the fence record. Both are per-day bookkeeping stored inside state."
+  - "The last crop a plot bore is used both as a rule's memory (failure is likelier after the same crop) and as something seen (stubble); the day it went fallow is written and never read."

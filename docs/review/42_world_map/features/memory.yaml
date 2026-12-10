@@ -1,0 +1,45 @@
+feature: memory
+realm: mind
+what: "What a person remembers, notes and plans: the rewritten memory and its budget, the lines kept for good, and the store each mind keeps."
+status: core
+today:
+  modules:
+    - cybertron2/engine/minds.py
+    - cybertron2/engine/memory.py
+  note: "The day's digest, the append-mode memories, notes and beliefs are written in perceive.py; tomorrow's plan in day.py and evening.py; the house as last seen in night.py."
+records: {}
+day_record:
+  memory_done: {level: bookkeeping, what: "who already wrote their memory at the evening, so the night does not ask again (set in day.py)"}
+registers_kinds: [mind.rewriting, mind.appending]
+operations:
+  rewrite:      {on: mind, changes: [mind.memory], what: "at the end of a stretch the person's one memory is replaced by what they wrote, cut back only when well over the budget"}
+  keep_lines:   {on: mind, changes: [mind.kept], what: "the reply's lines to forget (never fixed ones) and to keep, into empty places; what found no place is counted"}
+  seed_line:    {on: mind, changes: [mind.kept], what: "a line kept for good given from outside: a goal, a custom, family lore, a founder's line, a carer's sentence"}
+  inherit_goal: {on: mind, changes: [mind.kept], what: "a newborn is given its mother's goal lines, fixed"}
+  open_places:  {on: mind, changes: [mind.kept], what: "at coming of age places are counted from the lines held plus one, then more open over adult life"}
+  note:         {on: mind, changes: [mind.notes, mind.pinned], what: "write, change, drop or pin a note from the reply (in perceive.py)"}
+  plan_ahead:   {on: mind, changes: [mind.plan_next], what: "tomorrow's acts as planned at the hearth (in day.py)"}
+  see_home:     {on: mind, changes: [mind.home_seen], what: "on leaving, one's house as one last saw it (in night.py)"}
+  keep_for:     {on: mind, what: "a feature's own part of a mind, made on first use and written whole (the registry of eight keys in minds.py)"}
+queries:
+  budget:       {of: mind, gives: "the length a memory may be, in tokens and words, rising with age toward a ceiling", askers: [prompt, day]}
+  mode:         {of: mind, gives: "whether this person rewrites one memory or appends (a weak model, or the world says so)", askers: [day, prompt, perception]}
+  request:      {of: mind, gives: "the end-of-stretch message: what happened, the memory as it stands, the instruction, the kept lines and their places", askers: [day]}
+  current:      {of: mind, gives: "the memory text as it stands", askers: [prompt]}
+  kept_lines:   {of: mind, gives: "the lines kept for good, and which are goals", askers: [prompt, life, play]}
+  places:       {of: mind, gives: "how many places for kept lines one has today", askers: [prompt, life]}
+  part:         {of: mind, gives: "a feature's part of a mind, or none", askers: [perception, roads, things, land, life]}
+reads: [body.stage, body.born, person.model, life.lifespan, body.days_old]
+requires:
+  - {of: perception, need: "the day's digest (what one did, said, heard, saw)", why: "the rewrite is asked with the stretch's days in front of the person"}
+  - {of: life, need: "lifespan and the minor stages", why: "the budget and the places follow age"}
+contributes:
+  verbs: []
+  text: ["the seven wordings of the rewrite instruction (one is used)", "the kept-lines question"]
+  steps: [{when: evening_or_night, what: "the memory request at the end of each stretch", after: [perception]}]
+  parameters: "memory settings of a world (mode, rewrite budget, kept places)"
+webs: []
+open:
+  - "Remembering is split between two files: the rewritten memory and kept lines here, and the day's digest, the append-mode memories and the notes in the perception file. One feature, or is the digest perception's?"
+  - "A newborn's mind is written directly by the birth primitive (kin, a copy of the mother's places), bypassing the minds' one owner."
+  - "The goal is found by a tag on a kept line, or for older worlds by the line starting with the words YOUR GOAL: a legacy path to drop."

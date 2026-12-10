@@ -1,0 +1,12 @@
+table: given_names
+what: "A given name a child or a generated person may be given, by sex."
+status: exists
+today: ["cybertron2/engine/names.py:MALE", "cybertron2/engine/names.py:FEMALE"]
+rows_today: 120
+row:
+  name: {type: text, required: true}
+  sex:  {type: "m | f", required: true}
+contributors: {life: 120}
+consumers: [life, world_build]
+open:
+  - "Placed with perception only because the file was in this share; it is life's (naming a child at birth) and the people generator's. A world's culture might give its own list."

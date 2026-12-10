@@ -1,0 +1,27 @@
+table: crops
+what: "A crop family that can be sown: its seed and yield, how it grows by season, what it takes from and gives back to the soil."
+status: exists
+today: ["cybertron2/engine/rows/farming.py:CROPS"]
+rows_today: 4
+row:
+  name:         {type: "a crop family (grain, winter grain, legumes, flax)", required: true, what: "the row's key"}
+  pack:         {type: "a pack", required: true, what: "the pack that switches it on (farming for all four)"}
+  seed:         {type: "an item", required: true, what: "the good it is sown from"}
+  gives:        {type: "an item", required: true, what: "the good reaped when ripe"}
+  green:        {type: "an item", required: true, what: "the good reaped before it is ripe"}
+  names:        {type: "list of words", required: true, what: "what people call it; the first is the default"}
+  share:        {type: float, required: true, what: "share of the year it needs at full growth"}
+  growth:       {type: "rate by season", required: true, what: "its growth in each season as a share of the full rate"}
+  yield:        {type: float, required: true, what: "multiplier on what a sowing gives"}
+  hardy:        {type: bool, required: true, what: "whether it lives through frost"}
+  needs_winter: {type: float, required: false, what: "what a winter crop gives if it met no winter"}
+  takes:        {type: float, required: true, what: "what a crop takes from the soil"}
+  restores:     {type: "[rate, level]", required: true, what: "how the soil comes back after it and toward what level"}
+  straw:        {type: bool, required: true, what: "whether reaping gives straw"}
+  strip:        {type: float, required: false, what: "the most of a plot it may take as a strip beside the main crop"}
+  seed_kg:      {type: float, required: false, what: "kg of seed a plot, for a crop sown by weight"}
+contributors: {farming: 4}
+consumers: [farming, herding, wild, knowledge, world_build, perception]
+open:
+  - "Two lookups beside the table (crop by any of its names, crop by its seed) are derived from it and fall under the four-row threshold, as does the one-row sowing lore table; none is in the inventory."
+  - "The sowing craft's list of seeds and each standing crop's copy of 'hardy' repeat columns of this table."

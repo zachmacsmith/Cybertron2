@@ -1,0 +1,59 @@
+feature: claims
+realm: society
+what: "Claims over parcels, buildings and herds, the rights they carry, and every answer to 'may this person do that with this thing'."
+status: core
+today:
+  modules: []
+  note: >
+    No module of its own. Claims are made and read in state.py (_claim, claims_on, rights, may_grant, holders, homes, dwellings,
+    may_take, takeable), written in world.py (p_claim, p_end_claim, p_plots, seed_claims, seed_houses), asked for in verbs.py
+    (_claim, _claim_plots, _host, _grant, _revoke), passed on at death in features/life/life.py (on_death, plot_heirs), and
+    wrapped for acts in here.py (rights, may_take, takeable, party_container, homes_here).
+records: {}
+day_record: {}
+registers_kinds: [claim.held, claim.granted, claim.disputed, claim.plots]
+operations:
+  claim:       {on: claim, changes: [claim.rights, claim.grounds], what: "a person claims a parcel, building or herd, for themselves or a household; over another's building or herd it is a dispute with no rights"}
+  claim_plots: {on: claim, changes: [claim.plots, claim.of, claim.over], what: "a claim of n plots of a field, pasture or meadow; plots beyond the free ones overlap the largest holder's, recorded as a dispute"}
+  host:        {on: claim, changes: [claim.rights, claim.until, claim.by], what: "a holder lets someone sleep in a house tonight, with or without its food"}
+  grant:       {on: claim, changes: [claim.rights, claim.until, claim.by], what: "a holder lets a person, a household or anyone use a building, or it and its store, for some days or until revoked"}
+  revoke:      {on: claim, changes: [claim.until], what: "a holder ends a grant"}
+  end:         {on: claim, changes: [claim.until], what: "a claim stops standing from today"}
+  move_plots:  {on: claim, changes: [claim.plots, claim.until, claim.by], what: "n plots pass from one party to another (a sale's land leg): the giver's newest claims shrink or end, the getter gains a claim on grounds bought"}
+  inherit:     {on: claim, changes: [claim.until, claim.joint, claim.by], what: "the dead's own claims pass by the household's rule (eldest, partible, or to the household), land in whole plots; a household's claims end with its last member",
+                note: "today in features/life/life.py, writing claims directly"}
+  seed:        {on: claim, changes: [claim.rights, claim.grounds, claim.plots], what: "the claims a world begins with: listed ones, a parcel's or herd's holder, each house to its household"}
+queries:
+  claims_on:    {of: any, gives: "the claims standing on a thing today", askers: [farming, herding, building, stores, agreements, exchange, book, life, perception, prompt]}
+  rights:       {of: person, gives: "what a person may do with a thing: their own claims, their household's (a member: access and withdrawal; the head: all), and grants to anyone", askers: [acts, exchange, herding, wild, body, day, perception]}
+  may_grant:    {of: person, gives: "whether a person may let others into a building (exclusion, or the household lets any member)", askers: [acts]}
+  holders:      {of: any, gives: "the parties who hold a thing with the right to exclude or to sell", askers: [acts, perception, herding]}
+  homes:        {of: person, gives: "the finished buildings one may use by one's own or one's household's claim, not by a grant; dwellings first", askers: [households, conflict, body, things, building, processing, wild, herding, perception, prompt, world_build]}
+  may_take:     {of: person, gives: "whether one may take from a container: one's hands, or a store with withdrawal", askers: [goods, building, wild, conflict]}
+  takeable:     {of: person, gives: "the containers at a place one may take from: hands, stores, what lies at their doors or hangs inside", askers: [body, goods, knowledge, farming, agreements, book]}
+  party_store:  {of: any, gives: "the container an act for a party draws on or fills: a person's hands, or the store of a building here its household holds", askers: [acts, building, wild, exchange, agreements]}
+  plot_heirs:   {of: claim, gives: "how n plots divide among heirs, the last held jointly", askers: [life]}
+reads: [parcel.size, parcel.cover, building.unfinished, building.fittings, building.stock, building.node, container.kind, container.of, container.door, container.in,
+        households.household_of, households.head, households.members, institution.rules]
+requires:
+  - {of: farming, need: "to be told when the claims on a parcel change", why: "a field's holdings, soil and standing crop follow the plots (the parcel.claims hook)"}
+  - {of: households, need: "who belongs to and heads a household", why: "a member's rights are read through the household's claim"}
+  - {of: life, need: "to be told of a death", why: "inheritance"}
+contributes:
+  verbs: [claim, host, grant, revoke]
+  text: ["the holdings and rights lines of the prompt"]
+webs: []
+open:
+  - "Physics asks society: the night's meal eats from every store the person may take from (the body's eating rule asks for withdrawal rights)."
+  - "Physics asks society: where a person sleeps is their household's house with beds, else any building they have access to (the night's shelter rule asks for homes and access)."
+  - "Physics asks society: any craft's materials and tools are drawn from the stores the worker may take from, and building work draws on a building's store only if the worker may take from it."
+  - "Physics asks society: a field's holdings (which strips are whose, whose crop is reaped, who gets the soil) are computed from the claims on the parcel; farming keeps a copy and is told on every change."
+  - "Physics asks society: in winter a herd is housed in the stalls of buildings held by the same claimant as the herd; which beasts one milks, leads or drives first is one's own or unclaimed ones; a dead beast's carcass carries the herd's holders."
+  - "Physics asks society: goods that overflow a store go to the same household's next store at the place before they lie at the door."
+  - "Physics asks society: a weir may be altered only by one with the management right over it, or its crew."
+  - "Physics asks society: saying something into a building needs access to it, and only those with access hear it."
+  - "Physics asks society: whether taking from set snares is robbery depends on the household fixed on the gear when it was set (containers' household field), not on a claim; a third way of owning beside claims and hands."
+  - "Physics asks society: what a person knows without looking (things in or at their own house, their own racks) is decided by their homes."
+  - "Rights are computed on every ask by scanning all claims; 'home', 'may take' and 'the party's store' are rules over claims, not fields, and are the main things the physical rules call."
+  - "Host, grant and revoke only make or end a claim on grounds 'granted'; they are listed under households by default and are moved here."
+  - "Inheritance of claims is written by life's code straight into the claims, and building, land and herding each make claims with their own grounds (built, cleared, found)."

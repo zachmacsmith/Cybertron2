@@ -1,0 +1,70 @@
+feature: conflict
+realm: society
+what: "Setting on a person, breaking into a building, standing guard, taking what is not one's to take, the night's fights, and the urgent calls of the night."
+status: core
+today:
+  modules: [cybertron2/engine/settle.py, cybertron2/engine/fuse.py, cybertron2/engine/rows/conflict.py]
+  note: >
+    The verbs are in verbs.py (_attack, _guard; theft is marked inside _take, and in features/wild/placed.py for set gear).
+    settle.py also holds two things that are not conflict: the day's teaching matched and given (settle_teaching: knowledge's)
+    and joins matched with admits (settle_joins: households'). fuse.py is a general mechanism (see open) that carries one
+    conflict kind, the raid; rows/conflict.py is that kind's one row.
+records: {}
+day_record:
+  fights:      {level: bookkeeping, what: "today's attacks and planned break-ins, settled at night"}
+  guards:      {level: bookkeeping, what: "who stands guard tonight over which building (set by the guard verb, and by a woken person who defends)"}
+  thefts:      {level: bookkeeping, what: "today's takings from a store or set gear not one's to take from; who saw is settled at night"}
+  fuse:        {level: bookkeeping, what: "tonight's events with a fuse, each with who was woken and what they chose"}
+  awake:       {level: bookkeeping, what: "those woken tonight who fight awake, not asleep"}
+  fled:        {level: bookkeeping, what: "those who slipped out and are not counted among the defenders"}
+  night_watch: {level: bookkeeping, what: "who sits up tonight over which parcel or herd (written by the guard verb; read by the wild's night groups and by labour)"}
+  day_watch:   {level: bookkeeping, what: "who keeps watch by day over which parcel, herd or building (written by the guard verb)"}
+registers_kinds: []
+operations:
+  attack:        {on: person, changes: [], what: "one squares up to a person here, to rob or to hurt; settled tonight"}
+  plan_raid:     {on: building, changes: [], what: "one makes ready to break into another's building tonight, to take food or to set on those inside"}
+  guard:         {on: building, changes: [person.guarded], what: "one stands guard over a building tonight", note: "the sign's mark on the person is written through owners/people.py"}
+  watch_over:    {on: parcel, changes: [], what: "one sits up over a field, a place or a herd by night (losing sleep), or gives the day to watching there",
+                  note: "by night it also sets the wild's and herding's own watch marks; it is the same verb as guard"}
+  fight:         {on: person, changes: [parcel.fight], what: "one sets on another: by strength, weapon, guards and helpers, the victim is killed (aim hurt only), wounded and robbed of carried food, or beats the attacker off; weapons wear"}
+  raid:          {on: building, changes: [building.raided], what: "a break-in at night against walls, door, guards and sleepers: a share of the store's food taken, or driven off, or food handed over at the door"}
+  break_in_to_hurt: {on: building, changes: [building.raided, parcel.fight], what: "a break-in to hurt: once in, the attacker sets on each person inside in turn until driven out; nothing is taken"}
+  steal:         {on: container, changes: [container.robbed], what: "taking from a store without the right to, or from another's set gear, is marked as a theft", note: "in verbs.py _take and features/wild/placed.py"}
+  see_thefts:    {on: building, changes: [building.theft], what: "at night each theft is seen or not by those at the place (those at home, those watching, a small chance for the rest); only who saw learns who did it; the thief is told if seen"}
+  call_the_woken: {on: person, changes: [], what: "tonight's events with a fuse are gathered and ordered, each is detected or not by those who could, and each who detects one gets one urgent call with as many acts as the fuse allows"}
+  answer_call:   {on: person, changes: [], what: "a woken person's choices are done: for a raid, defend, flee, raise the alarm, hand food over, or stay; a few ordinary verbs are allowed too"}
+queries:
+  strength:      {of: person, gives: "strength in a fight: base attack or defence by fitness, plus the weapon carried", askers: [roads]}
+  duel:          {of: person, gives: "the outcome of one person setting on another, at a place or on the road", askers: [roads]}
+  acts_allowed:  {of: building, gives: "how many acts a call allows, by the building's structure and whether the attackers ride", askers: [day]}
+  tonight:       {of: place, gives: "what tonight's fuse events were and who was woken, for the day's log", askers: [day, record]}
+reads: [body.alive, body.at, body.stage, body.attack, body.defence, building.structure, building.door, building.fittings, building.stock, building.node, building.parcel, building.name,
+        container.goods, container.node, container.parcel, container.by, container.crew, container.household, parcel.name,
+        claims.homes, claims.may_take, body.fitness, body.sleeping_place, perception.spot_chance, perception.night_signs]
+requires:
+  - {of: body, need: "harm (a wound, hunger) and death with a cause and a killer", why: "a fight's outcome"}
+  - {of: goods, need: "moving goods between containers", why: "food taken in a raid or from the wounded, or handed over"}
+  - {of: gear, need: "wear on a carried weapon", why: "every fight wears the weapons used"}
+  - {of: perception, need: "the chance one person notices something at a spot, by sense, time and attention; and night signs", why: "who sees a theft; who detects a raid and what they sense"}
+  - {of: body, need: "where each person sleeps tonight", why: "who is inside a raided building and who is called with whom"}
+  - {of: claims, need: "whose home a building is, and who may take from a store", why: "defenders, and what counts as theft"}
+  - {of: items, need: "weapon strength and food value per item", why: "strength in a fight; what a raid takes"}
+contributes:
+  verbs: [attack, guard]
+  signs: "the night signs of a raid by role (watcher, inside, neighbour) are rolled from signs.py NIGHT; marks left for signs: parcel.fight, building.raided, building.theft, container.robbed"
+  steps:
+    - {when: night, what: "fuse events are gathered, detected and the woken called", after: [acts]}
+    - {when: night, what: "fights and raids are settled", after: [conflict]}
+    - {when: night, what: "thefts are seen or not"}
+  text: ["the choices offered to the woken (FUSE row: defend, flee, hand over, alarm, stay)"]
+  fuse_kinds: [raid]
+webs: []
+open:
+  - "The fuse (an event at night that those who detect it may answer before it finishes) is mostly not conflict's. General, and belonging with perception and the order of the night: the registry of kinds (where tonight's events come from, who detects each, what each choice does), their ordering, one call a person a night, the number of acts by the fuse's length, and the call itself into a person's conversation. Conflict's own: the raid kind, its row of detection chances, its detector and its five choices. Roads already add meetings, finds and crossings to the same registry."
+  - "The one fuse row (the raid) sits in a rows file named conflict and is imported from the central data file; other fuse kinds keep their rows with their own code."
+  - "The settling file mixes three features: the night's fights and thefts (conflict), the day's teaching (knowledge) and joining a household (households)."
+  - "Guard is two things under one verb: standing guard over a building against people (conflict) and watching over a field or herd against beasts by night or day (the wild's and herding's). The day's working record keeps three separate keys for it."
+  - "Physics asks society: in a break-in, those who defend asleep are those present whose home the building is (the fight rule asks claims for homes), and a person cannot raid their own house."
+  - "Physics asks society: taking from a store is a theft or not by the taker's right to withdraw; from set snares, by the household marked on the gear."
+  - "Combat strength (a person's attack and defence) is a pair of numbers on the body used only here; the harm done is the body's. There is no feature that owns 'a wound' between them."
+  - "A fight on the road uses this feature's duel from the roads code; it is the same rule in two callers."

@@ -1,0 +1,64 @@
+type: building
+realm: world
+families: [made_thing, holder, place]
+what: "A built thing on a lot: its rooms and fittings, how sound it is, the work under way on it, its door, its hearth and the words written on it."
+status: exists
+today: {record: buildings, owner: cybertron2/engine/features/building/state.py, note: "16 fields are declared in state.py FIELDS; the other 20 are gained as it lives or are kept on it by other features"}
+links:
+  - {link: at, to: place, today: buildings.node, note: "the place it stands at; state.py passes it to every write"}
+  - {link: at, to: parcel, today: buildings.parcel, note: "the lot it stands on; its ground is taken from that parcel's built ground"}
+  - {link: in, to: container, today: buildings.stock, note: "the id of the container that is its store (kind stock); the building is a holder through it, as a body is through its hands"}
+fields:
+  # what it is
+  name:         {level: state, type: text, unit: null, author: building, today: buildings.name, conf: med, note: "given at the build or in the world file; nothing renames it, so it could be structure"}
+  structure:    {level: state, type: "wattle | timber | stone | camp", unit: null, author: building, today: buildings.structure, conf: high, note: "what it is built of; camp also acts as a kind; conflict, weather wear and processing read it"}
+  monument:     {level: state, type: "one of MONUMENTS, or absent", unit: null, author: building, today: buildings.monument, conf: med, note: "its kind when it is a monument (carved post, standing stone, cairn, weir); really the kind, so arguably structure"}
+  tier:         {level: state, type: "plain | fine | rich | grand", unit: null, author: building, today: buildings.tier, conf: high, note: "how finely it is finished"}
+  rooms:        {level: state, type: "list of room", unit: null, author: building, today: buildings.rooms, conf: high, note: "nested: see the room record in features/building.yaml"}
+  size:         {level: bookkeeping, type: int, unit: "spaces of floor", author: building, today: buildings.size, conf: med, note: "a cache: the sum of its rooms' floor, rewritten with rooms; only building's night wear reads it"}
+  fittings:     {level: state, type: "{fitting: count}", unit: null, author: building, today: buildings.fittings, conf: high, note: "nested: see the fitting record; read very widely (beds, hearth, racks, stalls, stores)"}
+  built_day:    {level: state, type: int, unit: day, author: building, today: buildings.built_day, conf: high, note: "the day the build was finished; the prompt and fitting wear read it"}
+  lasts_until:  {level: state, type: int, unit: day, author: building, today: buildings.lasts_until, conf: high, note: "a camp only: the night it falls in"}
+  # how sound it is
+  level:        {level: state, type: "0 to 5", unit: "ruined to sound", author: building, today: buildings.level, conf: high, note: "shelter in levels, when that pack is on; others (a house fire, a weir's sections) lower or raise it only through building's operations"}
+  condition:    {level: state, type: "0 | 1 | 2", unit: "ruined, damaged, sound", author: building, today: buildings.condition, conf: high, note: "the older coarse scale; follows level when levels are on. Two fields for one quantity"}
+  level_since:  {level: bookkeeping, type: int, unit: day, author: building, today: buildings.level_since, conf: high, note: "when it came to this level: the timer for wear left unmended"}
+  broke:        {level: state, type: "{day, to, level, by, sections}", unit: null, author: building, today: buildings.broke, conf: med, note: "a stamp of the last break for the morning's signs; the wild's weir sign reads it"}
+  worn:         {level: bookkeeping, type: "{fitting: {used, since}}", unit: "uses, day", author: building, today: buildings.worn, conf: med, note: "the count toward a fitting being worn; others ask whether it is worn (a query), not the count"}
+  # work under way on it
+  unfinished:   {level: state, type: "{blueprint, units_left} or none", unit: "units of work", author: building, today: buildings.unfinished, conf: high, note: "the build's work left; stores, processing and perception skip an unfinished building"}
+  works:        {level: state, type: "{kind, to, units_left, tech, by, storey} or none", unit: "units of work", author: building, today: buildings.works, conf: high, note: "a room being added, a rebuilding, a finer finish"}
+  fitting_work: {level: state, type: "{fitting: {n, units_left}}", unit: "units of work", author: building, today: buildings.fitting_work, conf: high, note: "fittings begun and not yet put in"}
+  mending:      {level: state, type: "{units_left, ...} or none", unit: "units of work", author: building, today: buildings.mending, conf: med, note: "a repair under way; the wild's weir mending uses the same field through building's operation"}
+  # its use
+  door:         {level: state, type: "open | shut | barred", unit: null, author: building, today: buildings.door, conf: med, note: "set by the set verb for those who manage it; conflict reads it for a break-in. Could be a fact, but only one rule changes it"}
+  fire:         {level: fact, type: bool, unit: null, author: building, writers: [building.hearth_fire], today: buildings.fire, conf: high, note: "a fire burned in it last night; life (the cold), processing (a hearth's rack), needs and the layout read it"}
+  warm:         {level: fact, type: "0 to 1", unit: "share of its floor kept warm", author: building, writers: [building.hearth_fire], today: buildings.warm, conf: med, note: "how warm the fire kept it; today only building's own sign reads it (the night passes warmth to bodies through the night's record), so it is a fact in waiting"}
+  fire_out:     {level: state, type: int, unit: day, author: building, today: buildings.fire_out, conf: med, note: "a camp's fire lit but dead by morning; life reads it for the cold, so not bookkeeping"}
+  fire_hit:     {level: state, type: "{day}", unit: null, author: building, today: buildings.fire_hit, conf: med, note: "a stamp of the last house fire for its signs; written today from processing's file"}
+  boiled:       {level: bookkeeping, type: int, unit: day, author: building, today: buildings.boiled, conf: med, note: "the last day a brine pan boiled here, for one sign (the pan's rim); written from the make verb"}
+  # words on it
+  description:  {level: state, type: "{text, by, day} or none", unit: null, author: building, today: buildings.description, conf: high, note: "its builders' words; a mark in the ontology's sense"}
+  lines:        {level: state, type: "list of {slot, text, by, day, how, was}", unit: null, author: building, today: buildings.lines, conf: high, note: "lines painted or carved on it; a mark. `by` is who wrote it"}
+  changes:      {level: bookkeeping, type: "list of {day, text, by}", unit: null, author: building, today: buildings.changes, conf: med, note: "the last twenty changes, kept so its people are told the next time they see it; really a queue for perception"}
+  # kept on it by other features
+  smoke:        {level: bookkeeping, type: "{tended, by, night, lit, had, fuel}", unit: null, author: processing, today: buildings.smoke, conf: med, note: "a smokehouse's fire record: tended today, lit last night, the fuel it wanted. Not smoke in the air: nothing outside processing reads it"}
+  spoilt:       {level: state, type: "{day, items}", unit: "kg by good", author: stores, today: buildings.spoilt, conf: med, note: "what went off in its store last night, for the morning's sign; written by the core night"}
+  vermin:       {level: state, type: "{day, where, lost}", unit: null, author: wild, today: buildings.vermin, conf: high, note: "what vermin took last night and where; the wild's sign reads it"}
+  raided:       {level: state, type: "{day, outcome}", unit: null, author: conflict, today: buildings.raided, conf: high, note: "a stamp of the last break-in for its signs"}
+  theft:        {level: state, type: "{day, item}", unit: null, author: conflict, today: buildings.theft, conf: high, note: "a stamp of the last theft from it for its signs"}
+kinds:
+  house:      {what: "rooms in wattle, timber or stone, with a store; where people sleep if it has beds", when: "structure is wattle, timber or stone and no monument", registered_by: building}
+  camp:       {what: "a shelter put up in a day that falls in after its nights; a small store, a fire ring", when: "structure is camp", registered_by: building}
+  monument:   {what: "a carved post, standing stone or cairn: no rooms or store to speak of, three places for lines", when: "monument is set", registered_by: building}
+  weir:       {what: "a monument across a river with sections, a gap and a crew, and traps of its own", when: "monument is weir", registered_by: wild}
+  smokehouse: {what: "a building whose racks run a smoking process; keeps a work floor free and can catch fire", when: "fittings has smoke racks", registered_by: processing}
+  workplace:  {what: "a building named for the fitting worked in it (mill, oven, forge, salt house); a kind only in livelihoods' words", when: "fittings has millstones, water wheel, oven, anvil or brine pan", registered_by: livelihoods}
+retire:
+  - {today: buildings.keeper, why: "who keeps a workplace: a social fact written into the world file by livelihoods for a report; the engine never reads it. It belongs with claims or livelihoods, not on the building"}
+open:
+  - "A building carries both a coarse condition (0 to 2) and a level (0 to 5) for the same thing; with levels on, condition only follows. Should one go?"
+  - "The stamps of what last happened to a building (broke, burned, raided, robbed, vermin, went off) are six fields kept only so the morning's signs can show them. Should they be one list of recent happenings on the building, or events that signs read?"
+  - "Smoke and warmth are not facts anyone else can read today: the field called smoke is the smokehouse's private fire record, and warmth reaches sleepers through the night's working record. Should a lit fire give the place real smoke and warmth that weather, perception and bodies read?"
+  - "A house fire is decided and applied in processing's file (it began as the smokehouse's fire). It damages the building and burns its store, so it reads as building's rule."
+  - "A weir keeps its own fields on the building (crew, gap, sections); they are not in the schema's list for buildings, so they are not placed here. The wild's mapper should say where they live."

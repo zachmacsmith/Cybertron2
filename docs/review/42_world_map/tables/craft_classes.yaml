@@ -1,0 +1,12 @@
+table: craft_classes
+what: "The learning class of a craft (simple, practised or skilled), which sets its odds untaught, its extra materials, the score a level takes and its range of skill."
+status: exists
+today: ["cybertron2/engine/learning.py:CLASS_OF"]
+rows_today: 31
+row:
+  craft: {type: "a craft", required: true}
+  class: {type: "simple | practised | skilled", required: true, what: "crafts not listed default to simple if basic, else practised"}
+contributors: {wild: 14, processing: 8, gear: 6, waters: 3}
+consumers: [knowledge, livelihoods]
+open:
+  - "This is a column of the crafts table kept as a separate list of one wave's crafts; fold it into each craft's row as 'class' and drop the list. Contributor counts are approximate."

@@ -1,0 +1,24 @@
+type: agreement
+realm: society
+families: [record]
+what: "What two parties agreed when an offer was taken: its legs, paid at once or left owing and settled day by day."
+status: exists
+today: {record: agreements, owner: "cybertron2/engine/agreements.py; written through p_agree, p_leg, p_close_agreement in cybertron2/engine/world.py"}
+links:
+  - {link: party_to, to: agreement, today: agreements.parties, note: "two parties, each a person or a household"}
+  - {link: at, to: place, today: agreements.node, note: "where it was made; none for a seeded debt or one made on the road"}
+fields:
+  legs:      {level: state, type: "list of legs (see the leg record in features/agreements.yaml)", unit: null, author: agreements, today: agreements.legs, conf: high}
+  status:    {level: state, type: "open | done", unit: null, author: agreements, today: agreements.status, conf: high}
+  made_by:   {level: structure, type: "the two persons who struck it", unit: null, today: agreements.made_by, conf: med, note: "differs from parties when one acted for a household; written, not read by a rule"}
+  offer:     {level: structure, type: "the offer it came from", unit: null, today: agreements.offer, conf: high}
+  witnesses: {level: state, type: "list of persons present", unit: null, author: agreements, today: agreements.witnesses, conf: low, note: "written when struck; no rule reads it"}
+  day:       {level: bookkeeping, type: day, unit: day, author: agreements, today: agreements.day, conf: med, note: "orders the crediting of gifts (oldest first); the day's log also reads it"}
+  seeded:    {level: bookkeeping, type: bool, unit: null, author: agreements, today: agreements.seeded, conf: med, note: "marks a debt the world began with, kept out of the day's log"}
+kinds:
+  done_at_once: {what: "every leg paid when struck; kept as a record", when: "status is done from the start", registered_by: agreements}
+  standing:     {what: "has a promise, instalments or work still owing", when: "status is open", registered_by: agreements}
+  seeded_debt:  {what: "a debt in arrears the world begins with", when: "seeded is true", registered_by: agreements}
+open:
+  - "Witnesses are recorded on every agreement but nothing reads them (a meeting's witnessing goes to memory instead). Keep, or drop?"
+  - "An agreement has no way to fail: a leg never paid stays in arrears for ever and the agreement stays open."

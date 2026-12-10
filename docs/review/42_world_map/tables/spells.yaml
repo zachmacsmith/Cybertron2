@@ -1,0 +1,13 @@
+table: spells
+what: "A spell of weather over the region: the chance of each kind of day within it, and which of the scheduler's day types counts as which spell."
+status: exists
+today: ["cybertron2/engine/rows/weather.py:SPELLS", "cybertron2/engine/features/weather/climate.py:SPELL_OF"]
+rows_today: 5
+row:
+  name:    {type: text, required: true, what: "normal, wet, dry, cold snap, storm"}
+  chances: {type: "{weather kind: chance}", required: true, what: "used only where the world has no climate"}
+  types:   {type: "list of day types", required: false, what: "the scheduler's types read as this spell (the second table today)"}
+contributors: {weather: 5}
+consumers: [weather, roads, farming, wild]
+open:
+  - "The chances are the older way of making weather, kept beside the scheduler for worlds without a climate. If the scheduler replaces it, this table shrinks to a name for a run of days."

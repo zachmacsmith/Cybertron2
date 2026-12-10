@@ -1,0 +1,73 @@
+feature: land
+realm: world
+what: "Parcels: their cover, ground, fixed properties, stocks and how stocks come back, fences, clearing, and how a place's parcels lie together."
+status: core
+today:
+  modules:
+    - cybertron2/engine/owners/parcels.py      # the one writer of a parcel's record, called by every feature
+    - cybertron2/engine/renewal.py             # the registry of renewal rules and the take's answer to density
+    - cybertron2/engine/layout.py              # the parcel graph, a person's route of the day, road ends and hidden ways, layout words
+    - cybertron2/engine/land_grid.py           # the generator's grid helpers and soil texture codes
+    - cybertron2/engine/rows/clearing.py
+    - cybertron2/engine/rows/enclosure.py
+records: {}
+day_record:
+  route: {level: bookkeeping, what: "each acting person's day as a chain of parcels (slept, worked in order, night's end); read by noticing, labour and the map"}
+registers_kinds: [parcel.rock, parcel.heath, parcel.moor, parcel.fen, parcel.saltmarsh]
+operations:
+  draw_stock:        {on: parcel, changes: [parcel.res, water_body.fish], what: "an amount is taken from a stock, at most what is there (the primitive draw; called by the gathering acts, herds grazing, the wild)"}
+  add_to_stock:      {on: parcel, changes: [parcel.res, water_body.fish], what: "an amount is added to a stock, raising its capacity if it overflows (brash left as dead wood, a pest's leavings)"}
+  regrow:            {on: parcel, changes: [parcel.res, water_body.fish], what: "each night every stock with a nightly rule comes back by that rule, once a shared stock; the loop is in night.py, the rules here"}
+  cap_stock:         {on: parcel, changes: [parcel.res], what: "the most a stock can bear is set (willow cut or back in spring, ground flooded by a dam); today called by the wild"}
+  clear:             {on: parcel, changes: [parcel.clearing, parcel.clearing_built], what: "a unit of clearing work is added toward a field or toward built ground; the act is in verbs.py"}
+  clear_to_field:    {on: parcel, changes: [parcel.cover, parcel.was, parcel.clearing], what: "the clearing is done: the ground becomes a field; farming then makes its soil record"}
+  clear_for_building: {on: parcel, changes: [parcel.cover, parcel.was, parcel.clearing, parcel.clearing_built, parcel.res], what: "the clearing is done: the ground becomes built ground and its grass is gone"}
+  work_fence:        {on: parcel, changes: [parcel.fence], what: "a fence is begun, worked on or mended with work and materials; today in farming's farm.py"}
+  wear_fence:        {on: parcel, changes: [parcel.fence], what: "each night a day's fence work is taken in, a finished fence stands, mending restores a level, an unmended wood fence loses a level at the year's turn; today in herding's herds.py"}
+  set_gate:          {on: parcel, changes: [parcel.fence], what: "a gate is opened or shut; today in farming's farm.py, and shut by a holder who notices it in perceive.py"}
+  seed_parcel:       {on: parcel, changes: [], what: "(world_build's write) at the world's making a parcel's record is laid down and its stocks seeded; today in world.py seed_places"}
+  record_route:      {on: body, changes: [], what: "the day's routes are worked out and kept in the day's record"}
+queries:
+  steps_between:  {of: parcel, gives: "steps on the parcel graph between two parcels, and a shortest way (ties by a keyed draw)", askers: [perception, herding, wild]}
+  parcels_of:     {of: place, gives: "the parcels of a place", askers: [roads, perception, weather]}
+  side_and_height: {of: parcel, gives: "its side and height rank, and their words", askers: [perception, roads, building]}
+  passed_and_next_door: {of: body, gives: "the parcels a person crossed today and those next to where they worked", askers: [perception]}
+  layout_lines:   {of: place, gives: "how the place fits together in words, and the few things that strike one on arriving", askers: [perception, prompt]}
+  shows_a_way:    {of: parcel, gives: "whether its cover lets sight through or its wood is felled, so a hidden way shows", askers: [roads, perception]}
+  fence_need:     {of: parcel, gives: "work and materials a whole fence of a kind round it takes, scaled by the square root of its size", askers: [farming, herding, world_build]}
+  fence_holds:    {of: parcel, gives: "the chance a herd or wild group gets through its fence today; today worked out separately in herding and in the wild", askers: [herding, wild]}
+  renewal_rule:   {of: parcel, gives: "which rule a stock follows (its own record's, else its resource's), tomorrow's amount under it, and how the take falls as the stock thins", askers: [day, wild, woods, record]}
+reads:
+  - parcel.cover
+  - parcel.size
+  - parcel.side
+  - parcel.height
+  - parcel.res
+  - road.ends
+  - building.tier
+  - building.fittings
+  - body.transit
+  - farming.main_crop
+  - herding.grazing_at
+  - weather.stock_context
+  - weather.felled
+requires:
+  - {of: "the resources table", need: "a renewal rule and a response for each stock key", why: "a stock with no rule cannot be regrown"}
+  - {of: weather, need: "the night's context where a parcel is (frost, snow, wet, the year's anomaly)", why: "renewal rules are given it, though none reads it yet"}
+  - {of: farming, need: "to drop its crop and holdings when ground is built over, and to make a soil record when ground becomes a field", why: "clearing changes the cover only"}
+contributes:
+  verbs: []
+  crafts: ["clear and clear for building (rows in the core crafts table; the work costs are the clearing table)", "the fence and wall field works"]
+  items: []
+  signs: "the parcel's own bundle is in the core signs module, not here"
+  steps: [{when: night, what: "stocks regrow by their rules", after: [weather]}, {when: evening, what: "each person's route of the day is worked out", after: [acts]}]
+  text: ["layout lines and the arrival overview in layout.py"]
+webs: []
+open:
+  - "The parcels' owner module is a set of writers that other features call: it holds herding's grazed and dung marks, the wild's hunt mark and capacity changes, conflict's fight mark. Under the design each of those would be an operation of its own feature on a fact, or a trace; I listed only the land's own here."
+  - "The fence has no home of its own: its numbers are a table here (enclosure), its record a field of the parcel, its building and gate in farming, its nightly finishing and wear in herding, its effect on wild animals in the wild, a gate shut on sight in perception. I gave all of it to the land as the ontology says; it could as well be a made thing under building or herding."
+  - "layout.py holds four things: the parcel graph (land), a person's route through the day (perception or the day), a road's ends and hidden ways with their wear and regrowth (roads), and words for a place (perception). It also reads buildings, crops, herds and minds. It is placed here whole because a module goes in one feature."
+  - "The nightly regrowth loop is in night.py (another area) and the rules are here; woods run their own night; the wild adds rules through a package slot. One rule (how stocks come back) is in four places."
+  - "land_grid.py is the land generator's grid helper and the soil texture codes, kept in the engine only so the generator and the wild's land summary do not import each other; it is not engine behaviour."
+  - "Clearing costs are keyed by cover and should be columns of the covers table."
+  - "There is no feature for bare ground kinds (rock, heath, moor, fen, saltmarsh); I registered them to the land."

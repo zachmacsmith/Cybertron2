@@ -1,0 +1,82 @@
+feature: life
+realm: world
+what: "Birth, growing up, ageing and death: stages by days since birth, conception and pregnancy, the care of the young, old age, and the dead."
+status: carved
+today:
+  modules:
+    - cybertron2/engine/features/life/__init__.py
+    - cybertron2/engine/features/life/api.py
+    - cybertron2/engine/features/life/life.py
+    - cybertron2/engine/features/life/package.py
+    - cybertron2/engine/features/life/place.py
+    - cybertron2/engine/rows/life.py
+    - cybertron2/engine/owners/dead.py
+  note: "The birth primitive (a new person, its name, kin and first knowledge) is in world.py. owners/dead.py writes fields of remains and carcass containers and is called from things.py, verbs.py, roads and wild, never from life."
+records:
+  life_log: {on: run, when: "a dawn at which someone changed stage or a headship was settled", today_table: life, fields: {
+      day:  {level: bookkeeping, type: int, unit: day, today: none, note: "life[n].day"},
+      dawn: {level: bookkeeping, type: "list of (name, old stage, new stage) and (succession, household, head)", today: none, note: "life[n].dawn; a log appended by day.py, read by nothing in the engine"}}}
+day_record:
+  try:           {level: bookkeeping, what: "who spent units trying for a child with whom today (from the try verb); the night pairs them"}
+  care:          {level: bookkeeping, what: "units of care each child was given today (from the work verb's care craft)"}
+  care_by:       {level: bookkeeping, what: "who cared for each child today"}
+  care_gift:     {level: bookkeeping, what: "food and a sentence each carer means to give a child tonight"}
+  children_work: {level: bookkeeping, what: "the result line of each child's standing work today"}
+  partners:      {level: bookkeeping, what: "the partnerships made today, both having chosen it at one place"}
+registers_kinds: [body.infant, body.child, body.youth, body.adult, body.elder]
+operations:
+  grow:          {on: body, changes: [body.stage], what: "each dawn a person's stage follows their days since birth"}
+  come_of_age:   {on: body, changes: [mind.childhood], what: "a child turns youth and becomes a played person: a model is seated, childhood lines become lasting memory, the household's crafts become awareness, places for kept lines open"}
+  conceive:      {on: body, changes: [body.pregnant, body.father], what: "a man and a woman who both tried today, slept together and both ate: a chance by the units spent"}
+  lose_child:    {on: body, changes: [body.pregnant], what: "a late pregnancy lost on the road"}
+  bear:          {on: body, changes: [body.pregnant, body.gap_until, body.father], what: "a birth where the mother sleeps: a new infant (through body.make) in her household, with risk to both by shelter, food and help"}
+  care:          {on: body, changes: [body.cared], what: "the night's record of the care a child had; too little raises an infant's or child's risk of dying"}
+  feed_child:    {on: body, what: "at nightfall the carer with the most food gives it into the child's hands, and carers' sentences become the child's kept lines"}
+  set_to_work:   {on: body, what: "each child does its household's standing order as an ordinary act"}
+  age_to_death:  {on: body, what: "each night an adult's small risk and an elder's rising risk of dying; calls body.kill"}
+  pair:          {on: person, what: "a partnership made when both chose it today at one place (today done here and in owners/people.py; the field is households')"}
+  succeed:       {on: person, what: "life's answer to a death: the household's head by its rule (named heir, else eldest, with days to name one), the dead's claims to heirs, the partner widowed"}
+  seat_models:   {on: person, what: "in a world that says so, each household's head is played by one model and the rest by another, reseated each dawn"}
+  bury:          {on: container, what: "remains buried in a grave, under a cairn or by the road; burnt; eaten; dug open by beasts; cached by a beast (owners/dead.py; fields of the containers record)"}
+queries:
+  status:        {of: body, gives: "whether children come in this world, the cost dial, whether one is with child or cannot conceive yet, days until grown, one's age in words", askers: [acts, prompt, perception]}
+  stage_of:      {of: body, gives: "the stage for a number of days since birth at a lifespan; the spans of each stage", askers: [world_build, livelihoods, record]}
+  units:         {of: body, gives: "one's work units today (a late pregnancy takes one)", askers: [acts, day]}
+  load:          {of: body, gives: "the weight carried: goods and a carried infant", askers: [roads, acts]}
+  ration_factor: {of: body, gives: "the multiplier and addition to the ration for an infant, child, youth or pregnancy", askers: [body, day]}
+  feeders:       {of: body, gives: "who may feed a child from their own hands", askers: [day, book]}
+  infants_of:    {of: body, gives: "the living infants with their mother", askers: [roads, day]}
+  death_told:    {of: body, gives: "who is told of a death in the night: the household and those under the same roof", askers: [day]}
+  lifespan:      {of: run, gives: "days from birth to old age, a world setting", askers: [memory, knowledge, livelihoods, world_build]}
+reads: [body.alive, body.sex, body.born, body.hunger, person.parents, person.partner, person.model, households.members, households.head,
+        institution.heir, institution.order, institution.succession, institution.rules, claim.claimant, building.structure, building.condition,
+        building.fire, building.fire_out, weather.cold, container.goods, stores.illness]
+requires:
+  - {of: body, need: "kill, make", why: "life decides who dies and who is born; the body feature does it"}
+  - {of: goods, need: "a container of kind remains with: of (whose), body, died, cause, node, parcel, in (the house), on_road, stretch, goods", why: "the dead are a container; life needs it to hold the dead's goods and to carry the fields of burial (buried, grave, depth, cairn, cairn_day, cairn_by, burnt, eaten, dug, cached, birds)"}
+  - {of: households, need: "set a household's head and its succession; add a newborn as a member; make and end a partnership", why: "succession and birth change institutions"}
+  - {of: claims, need: "pass a dead person's claims to heirs by the household's inheritance rule, plots whole", why: "inheritance"}
+  - {of: memory, need: "seed a kept line, inherit the mother's goal, open places at coming of age", why: "a child's memories"}
+  - {of: knowledge, need: "seed crafts at birth and at coming of age", why: "children's work and the household's crafts"}
+  - {of: play, need: "seat a model for a person", why: "a youth becomes played; a headship passing may reseat"}
+  - {of: stores, need: "illness (a multiplier from a house's stored food)", why: "an adult's nightly risk"}
+  - {of: acts, need: "run an act for an unplayed person", why: "children's standing work"}
+contributes:
+  verbs: []
+  crafts: [care]
+  signs: "a pregnancy showing; signs on remains and graves are things' and perception's today"
+  steps:
+    - {when: dawn, what: "stages, coming of age, successions due, model seats", after: []}
+    - {when: day_close, what: "partnerships, children's work", after: [acts]}
+    - {when: nightfall, what: "care gifts to children", after: [], before: [body]}
+    - {when: night, what: "conception, pregnancies and births, the young's deaths, old age, childhood lines", after: [body]}
+  hooks: "person.died (life's answer to a death, declared in package.py)"
+  parameters: "the LIFE block in rows/life.py (stage shares, conception, pregnancy, birth risks, infant and child, the dial, old age, succession days, children's work)"
+webs: []
+open:
+  - "The try verb (trying for a child) is listed under acts, and partner under households, but both are settled by life: should try be life's verb?"
+  - "Life decides the household's next head and who inherits claims on a death. Those are society's rules (households, claims) living in a world feature; physics here asks whose something is."
+  - "Life also chooses which model plays a youth and reseats models when a headship passes; that is the run's concern, not the world's."
+  - "The dead's own writes (burial, cairn, burning, being eaten) are a small owner file that life never calls; graves are named under 'things'. Should the dead be life's, things', or a kind registered by life on the container type?"
+  - "The birth of a person (name, household, kin words, first crafts, a copy of the mother's known places) is one long primitive in world.py that writes the person, the household, two minds and knowledge at once."
+  - "The top-level log 'life' is appended at dawn and read by nothing; keep it, or let the journal carry it?"

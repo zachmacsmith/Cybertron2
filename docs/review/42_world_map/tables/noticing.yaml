@@ -1,0 +1,21 @@
+table: noticing
+what: "The factors of the one noticing rule: for each factor (presence, attention, carry by sense, reach, the eye), its named cases and their multipliers."
+status: exists
+today: ["cybertron2/engine/rows/senses.py:NOTICING"]
+rows_today: 18
+row:
+  factor: {type: "one of presence, attention, carry, within, reach, eye, eye_bare, eye_practice, or a single threshold", required: true, what: "which part of the rule the row sets"}
+  case:   {type: text, required: false, what: "the named case: for presence, what one did there (game, plants, herd, work, about, crossing, next door, elsewhere, road); for attention, place, search, close, own house, subject, working; for carry, a sense; for the eye, none, ordinary, keen"}
+  value:  {type: "number, or a list by steps", required: true, what: "the multiplier; for carry, the presence at 0, 1, 2, 3 and more steps in the parcel graph (sound 0.5, 0.45, 0.2, 0.1, 0.05; smell 0.5, 0.3, 0.12, 0.05, 0)"}
+  basis:  {type: "decided | calibrate", required: false, what: "whether the number is decided or to be calibrated (in comments today)"}
+related_today:                           # the rule's other inputs, kept in other tables (other areas' shares or under four rows)
+  event_extent: "rows/senses.py EVENT_EXTENT: by kind of event, whether it reaches the whole place, a building, or (default) its parcel"
+  visibility:   "weather's ENV block (night, smoke, a high crop, felled ground, masking by loudness) and each cover's base sight and sound in data.COVERS"
+  weather:      "each kind of weather's sight and sound, or the climate's values when the scheduler is on"
+  hidden:       "data.THINGS hidden: how much hiding keeps a thing from notice, taught or untaught"
+contributors: {perception: 18}
+consumers: [perception, things, conflict, roads, wild, herding]
+open:
+  - "This is a parameter block, not rows contributed by features: only presence's cases are open-ended (a craft's 'draws' picks the case), so a feature adding a kind of work may need to add a presence case. Is presence a column of the craft instead?"
+  - "The rule's inputs are spread over four places (this block, the weather's block, the covers, the things table). A sense as a web would gather them: what weakens sight, sound and smell per step and per condition."
+  - "Smell has no visibility at all (weather, night and cover do not change it; no wind direction). Sound is masked by loudness at the hearer's place, not along the way."

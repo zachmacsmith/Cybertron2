@@ -1,0 +1,12 @@
+table: rule_kinds
+what: "The kinds of standing rule a book may hold, and the fields each must carry."
+status: exists
+today: ["cybertron2/engine/book.py:KINDS", "cybertron2/engine/book.py:NEEDS"]
+rows_today: 6
+row:
+  kind:     {type: "set | keep | first | share | do | drop", required: true}
+  needs:    {type: "list of field names", required: true, what: "fields a rule of this kind must give"}
+contributors: {book: 6}
+consumers: [book, prompt]
+open:
+  - "Each kind's meaning is code in the book (how it is read, when it fires); a row is only its name and required fields, so a new kind cannot be added as data."

@@ -1,0 +1,57 @@
+feature: knowledge
+realm: mind
+what: "The crafts each person knows: levels and skill, how practice, watching, being told and being taught raise them, how they fade, and family lore."
+status: core
+today:
+  modules:
+    - cybertron2/engine/knowledge.py
+    - cybertron2/engine/learning.py
+    - cybertron2/engine/lore.py
+    - cybertron2/engine/craft_lines.py
+  note: "knowledge.py also holds whether a craft can be done here now (where, ready, shortfall, inputs to hand), which is acts' and each craft's own; fading is in labour.py; a lesson is paired in settle.py."
+records: {}
+day_record:
+  teach: {level: bookkeeping, what: "who set aside time to teach whom which craft today (from the teach verb)"}
+  learn: {level: bookkeeping, what: "who set aside time to learn which craft from whom today (from the learn verb)"}
+registers_kinds: [knowledge.basic, knowledge.simple, knowledge.practised, knowledge.skilled]
+operations:
+  seed:        {on: knowledge, changes: [knowledge.level, knowledge.skill, knowledge.source, knowledge.since], what: "what a person knows at the start, from the world file or at birth and coming of age"}
+  seed_world:  {on: knowledge, changes: [knowledge.level], what: "each craft that must be known somewhere and is not is given to one fitting adult"}
+  learn:       {on: knowledge, changes: [knowledge.level, knowledge.source, knowledge.since], what: "a craft's level set, with how one came by it (the learn primitive; never downward)"}
+  practise:    {on: knowledge, changes: [knowledge.practice, knowledge.skill, knowledge.score, knowledge.tries, knowledge.last_practised, knowledge.peak, knowledge.wins, knowledge.fails, knowledge.level], what: "a try at a craft: skill rises with the units worked, a level rises when the score reaches its class's mark; a failure counts half"}
+  see_done:    {on: knowledge, changes: [knowledge.seen, knowledge.level], what: "seeing a craft done; three sightings (watching counts double) give a rough idea"}
+  hear_of:     {on: knowledge, changes: [knowledge.level], what: "a craft named in speech makes the hearer aware of it"}
+  teach:       {on: knowledge, changes: [knowledge.taught, knowledge.level, knowledge.score, knowledge.skill, knowledge.practice], what: "a lesson both set time aside for: a level at once or at the second, and skill a share of the way to the teacher's best"}
+  fade:        {on: knowledge, changes: [knowledge.skill, knowledge.peak], what: "each night a craft long unpractised loses some skill, never below most of one's best (in labour.py)"}
+  seed_lore:   {on: mind, what: "family lore (when each crop is best sown) given at the start to those who hold a field, as a line kept for good"}
+queries:
+  level:       {of: knowledge, gives: "one's level in a craft (a basic craft is known)", askers: [acts, prompt, perception, exchange]}
+  skill:       {of: knowledge, gives: "the multiplier one's practice gives, and its word", askers: [acts, farming, herding, wild, building, prompt]}
+  practised:   {of: knowledge, gives: "the crafts one reads signs by: trades known and basic work long practised", askers: [perception]}
+  try_row:     {of: knowledge, gives: "the odds and extra materials of a try at a level, by the craft's learning class", askers: [acts, prompt]}
+  card:        {of: knowledge, gives: "what one is told about a craft by one's level: inputs, what it gives, units, where, odds", askers: [prompt, acts]}
+  named:       {of: knowledge, gives: "a craft's name as shown at a level, and the written line for that level where the world turns them on", askers: [prompt, acts]}
+  resolve:     {of: knowledge, gives: "the craft a person's words name, among the world's packs", askers: [acts, book]}
+  can_do_here: {of: knowledge, gives: "where a craft can be done here, whether the site is ready, what is short, which inputs are to hand", askers: [acts, play]}
+  mentions:    {of: knowledge, gives: "the crafts named in a text", askers: [day]}
+  sowing_lore: {of: knowledge, gives: "the lore sentence built from the crops' own growth", askers: [prompt, world_build]}
+reads: [body.stage, person.trade, life.lifespan, parcel.cover, claim.claimant, households.members, container.goods]
+requires:
+  - {of: "the crafts table", need: "per craft: verb, label, requires, hint, basic, curve, trade, class, at, inputs, gives, tags, pack", why: "levels, cards and classes are read off each craft's row"}
+  - {of: farming, need: "sowing_times (best and good halves of seasons per crop)", why: "the sowing lore is computed, not written"}
+  - {of: memory, need: "seed_line", why: "lore is a kept line"}
+  - {of: claims, need: "who holds a field", why: "lore goes to farmers"}
+  - {of: life, need: "lifespan", why: "learning speeds and fading scale with it"}
+contributes:
+  verbs: [teach, learn]
+  text: ["craft_lines.json: each craft's description at four levels of familiarity (a data file beside the code, not in the inventory)", "the LORE rows in data.py"]
+  steps:
+    - {when: day_close, what: "lessons where teacher and learner both set time aside", after: [acts]}
+    - {when: night, what: "skills fade", after: []}
+  parameters: "SKILL, LEVELS, TRY, the learning classes (chance, inputs, mark, range), teaching and fading numbers; PHYSICS teach"
+webs: []
+open:
+  - "Half of the knowledge file is not about knowing: it decides whether a craft can be done at this place now (the site, its state, the inputs to hand). That belongs with acts and with each craft's own feature."
+  - "The written craft lines (a description of each craft at four levels) are one central data file; in the new design each feature would give the lines for its own crafts."
+  - "Lore is one row (sowing times) whose words come from farming's growth rule; is lore knowledge's mechanism with rows contributed by features?"
+  - "Watching (the watch verb, perception's) is what feeds seeing a craft done; the default home of watch may be knowledge."

@@ -1,0 +1,46 @@
+type: mind
+realm: mind
+families: [store]
+what: "What one person remembers, has noted, believes and intends: one store per person."
+status: exists
+today: {record: mind, owner: cybertron2/engine/minds.py, note: "the store is s.mind[name]; eight more fields sit on the people record. Inner fields of the store are not in the schema lists, so they are today: none with the path in the note"}
+links: []
+fields:
+  # on the people record
+  concerns:   {level: state, type: "list of tags", unit: null, author: perception, today: people.concerns, conf: med, note: "seeded from the world file; tags that make an event matter to this person"}
+  interests:  {level: state, type: "list of tags", unit: null, author: perception, today: people.interests, conf: med, note: "seeded from the world file plus the tags of the crafts one knows; never updated as crafts are learnt"}
+  notes:      {level: state, type: "{title: text}", unit: null, author: memory, today: people.notes, conf: high, note: "one's own notes; written from the reply in perceive.py"}
+  pinned:     {level: state, type: "note title", unit: null, author: memory, today: people.pinned, conf: high}
+  plan_next:  {level: state, type: "{day, actions, fallback}", unit: null, author: memory, today: people.plan_next, conf: med, note: "tomorrow's acts as planned at the hearth; written and read by the day's order (day.py)"}
+  home_seen:  {level: state, type: "{day, building, stock, condition, door}", unit: null, author: memory, today: people.home_seen, conf: med, note: "one's house as last seen on leaving; written by the night's departures (night.py)"}
+  messages:   {level: state, type: int, unit: "private messages a day", author: play, today: people.messages, conf: med, note: "a per-person allowance drawn at making; a limit of the interface more than of the mind"}
+  # in the store s.mind[name]
+  days:       {level: state, type: "list of {day, did, said, heard, saw, glimpse}", unit: null, author: perception, today: none, conf: med, note: "written in perceive.py today, though remembering is memory by the ontology; mind.<name>.days: the days of the current stretch"}
+  memory:     {level: state, type: "{text, span, day, budget, written}", unit: null, author: memory, today: none, conf: high, note: "mind.<name>.memory: the one rewritten memory"}
+  own:        {level: state, type: "list of {span, day, text}", unit: null, author: perception, today: none, conf: med, note: "written in perceive.py today, though remembering is memory by the ontology; mind.<name>.own: memories in append mode (weak models)"}
+  lasting:    {level: state, type: "list of text", unit: null, author: perception, today: none, conf: med, note: "written in perceive.py today, though remembering is memory by the ontology; mind.<name>.lasting: the engine's own list of marked events, append mode only"}
+  seeded:     {level: state, type: "list of text", unit: null, author: perception, today: none, conf: med, note: "written in perceive.py today, though remembering is memory by the ontology; mind.<name>.seeded: memories given by the world file"}
+  kept:       {level: state, type: "{lines: [{text, source, day, fixed, tag}], start, from, shown, refused}", unit: null, author: memory, today: none, conf: high, note: "mind.<name>.kept: lines kept for good (goal, customs, lore, a carer's words) and the count of places"}
+  today:      {level: state, type: "{dawn, notice, attended, concerned, glimpse, felt, learned, heard}", unit: null, author: perception, today: none, conf: med, note: "mind.<name>.today: what reached one so far today; the prompt shows it, so state"}
+  log:        {level: bookkeeping, type: "list of {day, ...ids}", unit: null, author: perception, today: none, conf: high, note: "mind.<name>.log: which events were shown on which day"}
+  beliefs:    {level: state, type: "{subject: {day, lines, ids}}", unit: null, author: perception, today: none, conf: high, note: "mind.<name>.beliefs: what one last saw of a thing"}
+  kin:        {level: state, type: "{person: {rel, lives, household, alive, seen}}", unit: null, author: perception, today: none, conf: med, note: "mind.<name>.kin: kin as this mind knows them; also written directly by the birth primitive in world.py"}
+  places:     {level: state, type: "{place: {name, days, ways, text, seen}}", unit: null, author: perception, today: none, conf: med, note: "mind.<name>.places: places known; a newborn is given a copy of its mother's"}
+  land:       {level: state, type: "{parcel|what: {day, state, how}}", unit: null, author: perception, today: none, conf: med, note: "mind.<name>.land: how bare a place is, as seen or found by working it"}
+  beasts:     {level: state, type: map, unit: null, author: perception, today: none, conf: med, note: "mind.<name>.beasts: beasts known by sight (minds.KEYS says perceive; herding fills it at the start)"}
+  names:      {level: state, type: map, unit: null, author: perception, today: none, conf: med, note: "mind.<name>.names: names one has given to things"}
+  things:     {level: state, type: map, unit: null, author: things, today: none, conf: high, note: "mind.<name>.things: things one knows of and where they lie"}
+  ways:       {level: state, type: map, unit: null, author: land, today: none, conf: med, note: "mind.<name>.ways: hidden ways out of a place one knows (layout.py)"}
+  found:      {level: state, type: map, unit: null, author: roads, today: none, conf: high, note: "mind.<name>.found: what one has found on the road"}
+  landmarks:  {level: state, type: map, unit: null, author: roads, today: none, conf: high, note: "mind.<name>.landmarks: landmarks crossed and their words"}
+  on_the_way: {level: bookkeeping, type: list, unit: null, author: roads, today: none, conf: med, note: "mind.<name>.on_the_way: what one saw on the way today"}
+  childhood:  {level: state, type: "list of text, last 12", unit: null, author: life, today: none, conf: high, note: "mind.<name>.childhood: lines a child keeps of its growing up, turned into memory at coming of age"}
+kinds:
+  rewriting: {what: "one memory rewritten each stretch within a budget that grows with age", when: "the model is not a weak one and the world does not say append", registered_by: memory}
+  appending: {what: "a short new memory each stretch, the last six shown, plus the engine's list of marked events", when: "a weak model, or the world says append", registered_by: memory}
+retire:
+  - {today: people.aim, why: "copied from the world file at making and never read again; goals are kept lines tagged goal in the mind's store"}
+open:
+  - "The mind is in two places: eight fields on the person's record (notes, the pinned note, tomorrow's plan, the house as last seen, concerns, interests) and a separate store per person. Should all of it be the one store?"
+  - "A registry already says which feature keeps which key of a mind (eight keys), but the older keys (days, memory, kept lines, beliefs, kin, places, land) are outside it and are written directly by several files, including the birth primitive."
+  - "Interests are fixed when a person is made from the crafts they know then; learning a craft later does not add its tags. Meant?"

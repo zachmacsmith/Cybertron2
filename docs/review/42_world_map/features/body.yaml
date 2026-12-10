@@ -1,0 +1,53 @@
+feature: body
+realm: world
+what: "A person's body: hunger, tiredness, wounds, what it needs each night, and the one way a body is harmed or killed."
+status: core
+today:
+  modules:
+    - cybertron2/engine/owners/body.py
+    - cybertron2/engine/owners/people.py
+    - cybertron2/engine/owners/__init__.py
+    - cybertron2/engine/needs.py
+    - cybertron2/engine/labour.py
+  note: "The meal itself, the fall from cold and starvation are in night.py; the day's work units are in state.py; death is the die primitive in world.py. owners/people.py is the whole people record's owner and also holds roads' journey writes, the partner primitive and the model seat."
+records: {}
+day_record:
+  sleep: {level: bookkeeping, what: "where each person means to sleep tonight, from the sleep verb; a host's guest is added at the evening; the night's bed rule reads it"}
+  units: {level: bookkeeping, what: "each person's units worked today and how many were past the day's, for the night's food need"}
+registers_kinds: []
+operations:      # the shared form 'living body': what other features call to change a body
+  make:      {on: body, status: exists, changes: [body.sex, body.born, body.frailty, body.attack, body.defence], callers: [world_build, life], what: "a person's record as the world file or a birth gives it"}
+  feed:      {on: body, status: exists, changes: [body.hunger, body.missed, body.ate_raw], callers: [day], what: "ate enough tonight: hunger rises a step toward fed and the count of missed nights clears (the meal is in night.py, through the harm primitive)"}
+  starve:    {on: body, status: exists, changes: [body.hunger, body.missed], callers: [day], what: "went short tonight: hunger falls a step and a missed night is counted; three and on, a risk of death by frailty"}
+  chill:     {on: body, status: exists, changes: [body.hunger, body.slept_out], callers: [day, weather, roads], what: "a cold or soaked night without shelter: a chance of falling straight to starving; the night out is recorded. There is no cold field"}
+  hurt:      {on: body, status: exists, changes: [body.wounded, body.hunger], callers: [conflict, wild], what: "wounded in a fight (and left starving), by a hunted beast, or by a beast at its kill"}
+  poison:    {on: body, status: exists, changes: [body.hunger], callers: [wild], what: "ate a poisonous plant: hunger falls a step (a second rule may kill)"}
+  tire:      {on: body, status: exists, changes: [body.tired, body.walked], callers: [day, acts], what: "the day's close: units off tomorrow for work pushed past the day's, a night watch, and legs walked beyond the free ones"}
+  kill:      {on: body, status: exists, changes: [body.alive, body.died, body.cause], callers: [life, conflict, roads, wild, day], what: "death with a cause in words: the body becomes remains where it fell, holding what it carried (or the killer takes it); then features answer (world.py's die primitive)"}
+  sicken:    {on: body, status: proposed, callers: [stores, wild, weather], what: "illness as a fact of the body; today illness is only a multiplier on an adult's nightly risk of death, asked of the stores"}
+  heal:      {on: body, status: proposed, what: "a wound mends; nothing does this today"}
+queries:
+  night_food_need: {of: body, gives: "the food a person needs tonight and the cold's fall, from shelter, warmth, sleeping gear, a fire, age, pregnancy and the day's work", askers: [day, record]}
+  work_need:       {of: body, gives: "the food today's work and watch add to tonight's need", askers: [day]}
+  tired_units:     {of: body, gives: "units off today from yesterday's tiredness", askers: [kernel, life]}
+  days_old:        {of: body, gives: "days since birth, or none in an undated world", askers: [life, memory, knowledge]}
+reads: [body.stage, body.pregnant, building.structure, building.condition, building.fire, weather.cold, container.goods]
+requires:
+  - {of: building, need: "the sleeping place's structure, warmth, hearth and whether its fire is lit", why: "the night's food need depends on shelter"}
+  - {of: weather, need: "whether the night is cold at a place", why: "cold raises the need and can fell an unsheltered person"}
+  - {of: stores, need: "what a person may eat from tonight, in order", why: "the meal draws on hands and the house's store"}
+  - {of: life, need: "ration_factor (an infant's, a child's, a pregnancy's food)", why: "the need is scaled by age and pregnancy"}
+  - {of: goods, need: "a container of kind remains, made at a death, holding what the dead carried", why: "kill leaves a body"}
+contributes:
+  verbs: [sleep]
+  signs: "the PERSON rows in signs.py read hunger, wounds, a night slept out, raw food eaten (perception's file today)"
+  steps:
+    - {when: day_close, what: "units worked, tiredness for tomorrow", after: [acts]}
+    - {when: night, what: "the meal, hunger, cold, starvation", after: [conflict, building]}
+  parameters: "PHYSICS: ration, shelter, shelter_cold, heat, camping, camping_fire, cold_starving, hazard, hunger_yield, units, labour, frailty"
+webs: []
+open:
+  - "The body's rules are in five places: its record writes (owners/body.py), the pure night's-need function (needs.py), the meal and starvation (night.py), the day's work units (state.py) and death (world.py). Which of these move into one body feature, and is the meal the body's or the stores'?"
+  - "The file that costs labour (labour.py) also fades unpractised skills each night, which is knowledge's rule."
+  - "The sleep verb only records where one means to sleep; who gets a bed is the building's rule at night. Is sleep the body's verb or the building's?"
+  - "The people record's owner file (owners/people.py) also holds the road journey's writes, the partner primitive, the house-as-last-seen and the model seat. It is listed here because it makes the person; its parts belong to roads, households, memory and play."

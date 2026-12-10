@@ -1,0 +1,17 @@
+table: holdings
+what: "A piece of working capital a household can hold and keep: which crafts work it, which specialism goes with it, how it is mended, and how to find it in a world."
+status: exists
+today: ["cybertron2/engine/livelihoods.py:HOLDINGS"]
+rows_today: 9
+row:
+  working:     {type: "list of crafts", required: true, what: "the crafts that work it"}
+  band:        {type: "a specialism", required: true}
+  mending:     {type: "a craft or none", required: true}
+  keeper_line: {type: "line id", required: true, what: "the line its keeper is told"}
+  chokepoint:  {type: bool, required: true, what: "whether others depend on the one who holds it"}
+  of:          {type: "a rule over a building", required: true, what: "whether a building is this holding (a function in the row today)"}
+  find:        {type: "a rule over a world and a household", required: false, what: "for holdings that are not buildings: fields, an ox pair, a herd"}
+contributors: {building: 6, farming: 2, herding: 1}
+consumers: [livelihoods, prompt]
+open:
+  - "Two columns are code (how to recognise the holding). They should be queries of the contributing feature (building: is this a mill; herding: is this a plough team), with the row naming the query."

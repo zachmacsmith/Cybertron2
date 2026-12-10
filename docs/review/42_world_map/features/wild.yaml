@@ -1,0 +1,540 @@
+feature: wild
+realm: world
+what: "wild animals and plants as one food web over the land, and everything people do about them: hunting, fishing the river and its runs, set gear and weirs, foraging, pests, vermin, raiders, sites, and the sickness of herds"
+status: carved
+switchable: "yes: one of two features a world can run without (the pack `wild`; farming is the other). A world's `wild:` table can also switch single kinds, classes, runs and resident fish off (switches.py)"
+today:
+  modules:
+    - cybertron2/engine/features/wild/__init__.py
+    - cybertron2/engine/features/wild/acts.py
+    - cybertron2/engine/features/wild/api.py
+    - cybertron2/engine/features/wild/areas.py
+    - cybertron2/engine/features/wild/bot.py
+    - cybertron2/engine/features/wild/carrion.py
+    - cybertron2/engine/features/wild/conditions.py
+    - cybertron2/engine/features/wild/diseases.py
+    - cybertron2/engine/features/wild/ecology.py
+    - cybertron2/engine/features/wild/foraging.py
+    - cybertron2/engine/features/wild/gear.py
+    - cybertron2/engine/features/wild/groups.py
+    - cybertron2/engine/features/wild/herd_sickness.py
+    - cybertron2/engine/features/wild/hunting.py
+    - cybertron2/engine/features/wild/kinds.py
+    - cybertron2/engine/features/wild/layer.py
+    - cybertron2/engine/features/wild/loads.py
+    - cybertron2/engine/features/wild/methods.py
+    - cybertron2/engine/features/wild/mills.py
+    - cybertron2/engine/features/wild/notices.py
+    - cybertron2/engine/features/wild/package.py
+    - cybertron2/engine/features/wild/parties.py
+    - cybertron2/engine/features/wild/pests.py
+    - cybertron2/engine/features/wild/placed.py
+    - cybertron2/engine/features/wild/plants.py
+    - cybertron2/engine/features/wild/renewal.py
+    - cybertron2/engine/features/wild/river.py
+    - cybertron2/engine/features/wild/riverside.py
+    - cybertron2/engine/features/wild/rows.py
+    - cybertron2/engine/features/wild/runs.py
+    - cybertron2/engine/features/wild/seed.py
+    - cybertron2/engine/features/wild/setgear.py
+    - cybertron2/engine/features/wild/signs.py
+    - cybertron2/engine/features/wild/site_acts.py
+    - cybertron2/engine/features/wild/sites.py
+    - cybertron2/engine/features/wild/switches.py
+    - cybertron2/engine/features/wild/vermin.py
+    - cybertron2/engine/features/wild/view.py
+    - cybertron2/engine/features/wild/water.py
+    - cybertron2/engine/features/wild/weir.py
+    - cybertron2/engine/features/wild/willow.py
+
+parts:                         # the feature's sub-areas; every module above is in exactly one
+  frame:
+    what: "How the wild plugs in and runs: its manifest, public interface, world-build steps, the order of its night, its reads at a place, a world's switches, and the tables of kinds."
+    modules: [__init__.py, package.py, api.py, seed.py, layer.py, view.py, switches.py, rows.py, kinds.py]
+    operations: [seed_wild]
+    queries: [on, stocked, switched_off, rats_about]
+  areas_and_ecology:
+    what: "The land cut into areas, and each night one step of the food web on them: foods grow, animals eat, breed, starve, move, sicken; pest levels and the year's warmth; rare regimes."
+    modules: [areas.py, ecology.py, diseases.py, loads.py, conditions.py]
+    operations: [ecology_day, rare_regime]
+    queries: [land_ecology, condition_holds, regimes_on, open_water]
+  animals_near_people:
+    what: "Whole-counted groups (a sounder, a pack, a flock, a fox) that gather near a village, come to a target at night, are met, turned or raid, and leave traces; the dead that draw them."
+    modules: [groups.py, carrion.py]
+    operations: [raid_night, shut_house, watch_field, feed_on_the_dead, beast_at_its_kill]
+    queries: [within_range, group_at, gets_through_gaps]
+  hunting:
+    what: "A hunt as a search over ground by one hunter or a declared party: what is met, taken, lost, carried home; practice and familiarity; what a hunter notices."
+    modules: [hunting.py, parties.py, methods.py, acts.py, notices.py]
+    operations: [hunt, form_parties, settle_parties, practise, pass_on_familiarity, seed_methods_known]
+    queries: [familiar, take_chance, hunting_party_of]
+  fishing_and_the_river:
+    what: "The runs of fish along the river, the river's flow, ice and shallows, taking fish by hand where a run passes, and the river's nightly record for the senses."
+    modules: [runs.py, riverside.py, river.py, water.py, renewal.py]
+    operations: [run_night, fish_a_run, record_river_night, seed_shallows, renew_shallows]
+    queries: [run_here, run_kinds, run_window, flow_tonight, spate, ice, water_type, pinch]
+  set_gear_weirs_and_mills:
+    what: "Gear laid and left (snares, wicker traps, gill nets, set lines) and its night; the weir in sections with its gap and its traps; the water mill's gap."
+    modules: [placed.py, setgear.py, gear.py, weir.py, mills.py]
+    operations: [lay_gear, tend_gear, set_gear_night, rob_set_gear, begin_weir, add_weir_part, mend_weir, wear_weir, set_gap]
+    queries: [held_kg, has_gap, mill_rate, mill_water, weir_water, weir_sound, weir_share]
+  foraging_and_plants:
+    what: "Wild food plants as stocks on parcels, each in its season and swinging between years; gathering them; the foods the animals share with people; wild willow."
+    modules: [plants.py, foraging.py, willow.py]
+    operations: [seed_plants, forage, plant_year, wild_eats_parcel_food, seed_willow, renew_willow]
+    queries: [in_season, plant_niche]
+  pests_and_vermin:
+    what: "What the wild takes from people's food: pest levels harming fields, grazing of standing crops, rats and mice in stores and at doors, the cat and the owl that stop them, kept hens."
+    modules: [pests.py, vermin.py]
+    operations: [pests_harm_fields, pest_work, guard_field, graze_crops, raid_stores, follow_harvest, store_beasts, hens_lay]
+    queries: []
+  sites:
+    what: "Places kinds live that people can work: a heronry, a rookery, a beaver lodge and its dam."
+    modules: [sites.py, site_acts.py]
+    operations: [seed_sites, sites_night, work_site, dam_up_or_down]
+    queries: []
+  sickness_of_herds:
+    what: "Diseases of wild hosts crossing into kept herds, running their course, killing some."
+    modules: [herd_sickness.py]
+    operations: [sicken_herds]
+    queries: []
+  signs:
+    what: "What the wild shows someone at a place: presence, traces, what was eaten, mast, pests, sickness, sites, the river, thaw, wariness, rare events."
+    modules: [signs.py]
+    operations: []
+    queries: [signs_at_place, kill_reading, practised_readings]
+  bot:
+    what: "The scripted livelihood of a river household (fish the runs, keep the weir, keep the catch) and what any bot does with spare work (forage, or hunt)."
+    modules: [bot.py]
+    operations: []
+    queries: []
+
+plugs_in:                      # every slot and hook of engine/packages.py the wild fills (features/wild/package.py), and what it does there
+  registries:
+    rows: "joins its rows onto the shared tables: ITEMS (19 goods), COVERS (a river's sound on water parcels), FITTINGS (owl hole), MONUMENTS (the fish weir), RESOURCES (18 animal kinds and 10 plant kinds), TECHNIQUES (13 crafts and 14 methods; late: the weir build's crew argument and the set methods' gear words)"
+    night: "one part, `wild`, run after the fields' night: the whole of the wild's night in a fixed order (layer.night)"
+    here: "`here.wild`: its reads at a place (river, run, flow, ice, water type, pinch, weir and mill gap)"
+    yields: "nine yield kinds a craft row may name, each with its handler: wild_take, wild_den, wild_young, wild_pest, wild_forage, wild_site, wild_shut, wild_guard, wild_watch"
+    when: "`flow`: a condition a sign row may name (the river's flow at the place today)"
+    faces: "a face added to the set act for a weir's or mill's gap"
+    who: "`gap`: a condition an act shape may name (a weir or mill gap is here)"
+    builds: "weir.py: the parts of a weir the build act can add (a section, a footing, an upgrade)"
+    sets: "weir.py: what the set act does to a gap (open or shut) and its cost"
+    goods_kinds: "two kinds a household book rule may name: fresh food, wild food"
+    seed: "two world-build steps: `wild` after waters (land summary, ten-year history, plants, sites, legends, methods known, hens); `shallows and willow` after it"
+    bot_policies: "bot.py: the `runs` livelihood policy"
+  keyed_records:
+    renewal: "two nightly stock rules on parcels: shallows (rule, context) and willow (rule, context, after)"
+    monuments: "the weir as a monument kind: its site, upgrade, repair, whether it is sound, its signs of a break"
+  hooks:
+    signs.place: "eleven sources: presence, eaten, mast, loads, sick, when, sites, river, thaw, wary, rare"
+    signs.parcel: "traces left on a parcel by groups"
+    signs.parcel_context: "the ice on a parcel"
+    signs.facts: "the catch carried home"
+    signs.kill_reading: "how a beast killed by a wild kind or a disease is read"
+    signs.practised: "the readings fishing gives one"
+    day.dawn: "the river's dawn cues, written as events"
+    day.plans: "reads the day's plans to form hunting parties"
+    day.act_cost: "a follower's cost when hunting in a party"
+    day.after_acts: "each party's hunt settled once"
+    day.taught: "a lesson in a method passes on familiarity with its kinds"
+    day.bot_spare: "what a bot does with units left"
+    work.lead: "the party's leader leads one's hunt"
+    work.check: "a hunt's checks (a beast led to carry the kill)"
+    work.meet: "a beast lying up by its kill meets whoever works the parcel"
+    work.extra: "a run passing adds fish to any water craft's work"
+    work.notices: "what working a parcel showed of the wild"
+    work.ready: "a parcel's readiness: iced edges, a run passing"
+    work.tend: "the tend act on set gear"
+    building.made: "its own fields on a building as it is made: a weir's crew, gap and sections"
+    building.line: "a weir's or mill's gap, sections and crew in the building's line"
+    building.fitting_rate: "a water wheel's rate by its gap"
+    place.spate: "whether water is in spate or flood on a parcel tonight"
+    place.rats: "rats per km2 about a place (read by stores)"
+    place.stocked: "whether a parcel stock (plants, game, fish, a plant kind) is stocked at world build"
+  not_through_a_slot:
+    - "the core's watch verb writes the wild's watch record itself (verbs.py), naming the wild's write primitive"
+    - "founders.py imports nine of the wild's tables directly for the founders' lore"
+    - "the primitive set_wild lives in world.py"
+    - "waters calls into the wild's model (to_wild) and the wild calls waters; herding's owner functions lose and sicken are called directly"
+
+records:
+  wild_group:
+    on: place
+    when: "a whole-counted kind has gathered near a village (or ranges over several)"
+    fields:
+      kind:    {level: structure, type: "a kind of animal", today: none, conf: high, note: "wild.groups[gid].kind; gid is kind@node or a ranging group's id"}
+      node:    {level: structure, type: "a place", today: none, conf: high, note: "wild.groups[gid].node; also area, range and villages for a ranging group"}
+      n:       {level: state, type: int, unit: head, today: none, conf: high, note: "wild.groups[gid].n"}
+      pos:     {level: state, type: "one of home, edge, ready, ...", today: none, conf: high, note: "wild.groups[gid].pos: where it is in its approach"}
+      target:  {level: state, type: "a field, herd, building or thing", today: none, conf: high, note: "wild.groups[gid].target, parcel, what, trow"}
+      leader:  {level: state, type: record, today: none, conf: med, note: "wild.groups[gid].leader: a named beast (the old sow), alive or dead"}
+      memory:  {level: bookkeeping, type: record, today: none, conf: high, note: "wild.groups[gid].t, raid, rest, wary, habit, found, found_at, fed_at, seen_herd: timers and what it remembers"}
+  wild_site:
+    on: parcel
+    when: "a heronry, rookery or beaver lodge stands there"
+    fields:
+      kind:    {level: structure, type: "one of heronry, rookery, lodge", today: none, conf: high, note: "wild.sites[sid].kind, node, parcel"}
+      size:    {level: state, type: number, unit: "nests or beavers", today: none, conf: high, note: "wild.sites[sid].size"}
+      gone:    {level: state, type: day, today: none, conf: high, note: "wild.sites[sid].gone: left for good after being troubled"}
+      dam:     {level: state, type: bool, today: none, conf: high, note: "wild.sites[sid].dam: a beaver's dam standing"}
+      season:  {level: bookkeeping, type: record, today: none, conf: high, note: "wild.sites[sid].last, back: last year's size, the day it came back"}
+      undammed: {level: bookkeeping, type: "capacity by parcel and stock", today: none, conf: med, note: "wild.sites[sid].k0: the grass and fish capacities of nearby parcels before the dam, to put back"}
+  legend:
+    on: wild_area
+    when: "a legendary beast of a kind was drawn at world build"
+    fields:
+      beast:   {level: state, type: record, today: none, conf: high, note: "wild.legends[kind]: name, area, alive, died, by (the person who killed it)"}
+  fish_run:
+    on: wild_area
+    when: "the area is a stretch of a river that a kind runs"
+    fields:
+      pulses:  {level: fact, type: "list of shoals: kind, head, stretch, bound for, direction, held", unit: head, writers: [wild.run_night, wild.fish_a_run, wild.hunt], today: none, conf: med,
+                note: "wild.state.runs.pulses: fish in the water tonight; conserved, taken by gear and hands"}
+      spawned: {level: state, type: "head by kind and stretch", unit: head, today: none, conf: high, note: "wild.state.runs.spawned: spawners that reached their water, which make the return"}
+      year:    {level: bookkeeping, type: record, today: none, conf: high, note: "wild.state.runs.quota, due, rain, year, tally: the year's run still to come, cue memory, counts"}
+  river_night:
+    on: place
+    when: "the place is on a river that runs"
+    fields:
+      flow:    {level: fact, type: "one of low, normal, high, spate, flood", writers: [wild.record_river_night], today: none, conf: med,
+                note: "wild.river[node].flow, flow_was, rain: the river's height; a fact of the water computed from the catchment's rain, kept only here"}
+      ice:     {level: fact, type: "one of open, edges, over", writers: [wild.record_river_night], today: none, conf: med, note: "wild.river[node].ice, held: a copy for the senses; the rule is the query ice"}
+      passed:  {level: state, type: "head by kind, with a band", unit: head, today: none, conf: high, note: "wild.river[node].passed, band, best, first, last: what ran past last night"}
+      catch:   {level: state, type: "head by gear", unit: head, today: none, conf: high, note: "wild.river[node].taken, turned: what each weir, trap and race took, and what a weir had no room for"}
+      stamp:   {level: bookkeeping, type: record, today: none, conf: high, note: "wild.river[node].day, year"}
+  eaten:
+    on: place
+    when: "wild kinds ate of the village's crops or stores last night"
+    fields:
+      shares:  {level: state, type: "share of crops and of stores, with the day", unit: share, today: none, conf: high, note: "wild.eaten[node]: kept for the signs"}
+  raid_trace:
+    on: parcel
+    when: "a group came by in the last three days"
+    fields:
+      marks:   {level: state, type: "list: kind, what (edge, tried, raid, turned), day, head, scare, by", today: none, conf: med,
+                note: "wild.traces[parcel]: a mark left at a place, the same idea as the trace type but kept apart; `by` names the watcher"}
+  pest_hit:
+    on: parcel
+    when: "a pest harmed the field in the last night or two"
+    fields:
+      hits:    {level: state, type: "by pest: day and harm", today: none, conf: high, note: "wild.hits[parcel][load]: kept for the signs"}
+  field_guard:
+    on: parcel
+    when: "someone guarded the field against a pest, for some days"
+    fields:
+      guard:   {level: state, type: "pest, share of harm cut, last day", today: none, conf: high, note: "wild.guard[parcel]"}
+  night_watch_post:
+    on: parcel
+    when: "someone sits up over the field tonight"
+    fields:
+      watch:   {level: state, type: "day, who, scare", today: none, conf: med, note: "wild.watch[parcel]: written by the wild's watch and guard work and by the core's watch verb; names a person"}
+  house_shut:
+    on: building
+    when: "the house was shut up for the night"
+    fields:
+      shut:    {level: state, type: "day, who", today: none, conf: high, note: "wild.shut[building]"}
+  store_visitors:
+    on: building
+    when: "food lay at its door, or an owl nests in its owl hole"
+    fields:
+      food_out: {level: bookkeeping, type: day, today: none, conf: high, note: "wild.food_out[building]: the last night food lay at the door (cats come to it)"}
+      owl_nest: {level: state, type: record, today: none, conf: med, note: "wild.nests[building]: a barn owl settled at the owl hole"}
+  wary_seen:
+    on: parcel
+    when: "a hunt found the game shy there"
+    fields:
+      seen:    {level: bookkeeping, type: "day, kinds", today: none, conf: high, note: "wild.wary_seen[parcel]: so the sign shows once"}
+  weir:
+    on: building
+    when: "the building is a fish weir, or has a water wheel on a river a run passes (gap only)"
+    fields:
+      sections: {level: state, type: "list: material (wattle, timber), stone footing, level 5 to 0", today: none, conf: high,
+                 note: "buildings[b].sections: set on the building but absent from the schema's list of building fields"}
+      gap:      {level: state, type: "one of open, shut", today: none, conf: high, note: "buildings[b].gap and gap_set (day, who, to); absent from the schema's list"}
+      crew:     {level: state, type: "list of people", today: none, conf: low, note: "buildings[b].crew: who built it and may work its traps; a social fact kept on the building; absent from the schema's list"}
+      part_under_way: {level: bookkeeping, type: record, today: none, conf: high, note: "buildings[b].weir_work: a section being added, units left; absent from the schema's list"}
+  herd_sickness:
+    on: herd
+    when: "a disease is or was in the herd"
+    fields:
+      ill:     {level: state, type: "by disease: sick cohorts (day, head), immune head, day of last new case", today: none, conf: med,
+                note: "herds[h].ill: written only by the wild, through herding's own write; read by herding (milk) and signs; absent from the schema's list of herd fields"}
+  familiarity:
+    on: mind
+    realm: mind
+    when: "a person has taken, noticed or been taught a kind"
+    fields:
+      familiar: {level: state, type: "0 to 1 by kind of animal", today: none, conf: med, note: "the person's mind store, key familiar: knowledge, not physics; lives in the mind and is written by the wild"}
+
+day_record:
+  parties:    {level: bookkeeping, what: "who hunts in whose party today (member to leader), read from the day's plans before the acts"}
+  party_acts: {level: bookkeeping, what: "each party member's hunting act, held until the party's hunt is settled after the day's acts"}
+
+registers_kinds:
+  - wild_area.home
+  - wild_area.ring
+  - wild_area.wild
+  - "parcel stock kinds: the ten wild plants, shallows, willow (and it reads the older generic plants, game and fish stocks)"
+  - "thing kinds made by it: set (gear laid, a weir's traps), carcass (what a hunt left)"
+  - "building: the fish weir (a monument), the owl hole (a fitting)"
+
+operations:
+  # frame
+  seed_wild:        {on: wild_area, changes: [wild_area.game, wild_area.wild_food, wild_area.condition, fish_run.spawned, legend.beast],
+                     what: "at world build: take the land summary, run ten years of the food web with no people, then seed plants, sites, legends, methods known and hens"}
+  # areas and ecology
+  ecology_day:      {on: wild_area, changes: [wild_area.game, wild_area.wild_food, wild_area.carrion, wild_area.condition, wild_area.wariness, wild_area.sickness, wild_area.pest_level,
+                                              wild_area.mast_year, wild_area.hunting_pressure, wild_area.young_of_year, wild_area.last_year, wild_area.mast_budget,
+                                              wild_area.weather_memory, wild_area.sickness_memory, wild_area.stepped_day],
+                     what: "one night of the food web in every area: foods grow, animals eat, breed, die, move between areas, sicken; pest levels and the year's warmth move"}
+  rare_regime:      {on: wild_area, changes: [wild_area.game], what: "a great freeze (or the like) kills a share of some kinds where it holds"}
+  # animals near people
+  raid_night:       {on: wild_group, changes: [wild_group.n, wild_group.pos, wild_group.target, wild_group.leader, wild_group.memory, raid_trace.marks, night_watch_post.watch, house_shut.shut],
+                     what: "groups gather from the land around, approach over nights, and at their target are met at the gap, kept out by a fence, turned by a scare, or raid",
+                     effects: ["stock.reduce on a standing crop (farming's reap)", "body.kill on a herd beast (herding's lose), leaving a carcass (things)",
+                               "holder goods destroyed: a store's food or hens, food left at a door", "stock.reduce on a parcel stock (young growth, bark)",
+                               "a carcass eaten, a shallow grave dug open, a carcass cached (things, life)"]}
+  shut_house:       {on: building, changes: [house_shut.shut], what: "the house and store shut up for the night so what comes for the inside must get through the gaps"}
+  watch_field:      {on: parcel, changes: [night_watch_post.watch], what: "a night watch over a field with a scare (fire, clappers, a horn); the night's sleep given up",
+                     effects: ["goods used up: firewood burned (goods)", "writes the day record's night_watch (not the wild's key)"]}
+  feed_on_the_dead: {on: wild_area, changes: [wild_area.carrion], what: "the village's dead lying open are lent to the area's carrion for the night; what was eaten comes off them",
+                     effects: ["a dead body's or carcass's flesh reduced (things)"]}
+  beast_at_its_kill: {on: parcel, changes: [], what: "a beast lying up by a carcass it cached meets whoever takes from or works that parcel",
+                      effects: ["body.hurt or body.kill on a person (body, life)"]}
+  # hunting
+  hunt:             {on: wild_area, changes: [wild_area.game, wild_area.carrion, wild_area.wariness, wild_area.wounded, wild_area.hunting_pressure, wild_group.n, wild_group.leader, legend.beast,
+                                              fish_run.pulses, wary_seen.seen],
+                     what: "a search over the ground a range covers: beasts met by density, cover and skill; taken by method, gear and familiarity; carried home by what the hunters can bear",
+                     effects: ["goods made in hands or pack: meat, hide, antler and the like (goods)", "a carcass left where the kill could not be carried (things)",
+                               "body.hurt or body.kill on a hunter by a dangerous beast (body, life)", "the kill recorded on the parcel (land's parcel.hunted)", "a line remembered about the land (memory)"]}
+  form_parties:     {on: wild_area, changes: [], what: "before the acts, read the day's plans: who named whom to hunt with, who leads (writes the day record's parties)"}
+  settle_parties:   {on: wild_area, changes: [], what: "after the acts, each party's hunt runs once, led by its leader, and each member gets their account (uses hunt)"}
+  practise:         {on: mind, changes: [familiarity.familiar], what: "a hunt, a take and a sign noticed raise familiarity with the kinds, carried at half to like kinds",
+                     effects: ["craft practice raised (knowledge)"]}
+  pass_on_familiarity: {on: mind, changes: [familiarity.familiar], what: "a lesson in a method gives the learner part of the teacher's familiarity with what it takes"}
+  seed_methods_known: {on: mind, changes: [familiarity.familiar], what: "at world build each household knows the methods its land holds a target for",
+                       effects: ["crafts known written into people's knowledge (knowledge)"]}
+  # fishing and the river
+  run_night:        {on: fish_run, changes: [fish_run.pulses, fish_run.spawned, fish_run.year, wild_area.game],
+                     what: "the runs cued by rain or spate; each stretch's shoals shared among the gear standing there in order along the water; the rest move on, are held below a shut weir, spawn or reach the sea",
+                     effects: ["goods made in set gear and weirs' traps: the catch (goods, things)"]}
+  fish_a_run:       {on: fish_run, changes: [fish_run.pulses, wild_area.game], what: "fish taken by hand or with any water craft where a run passes or is held (the pinch)",
+                     effects: ["goods made in hands: fish (goods)"]}
+  record_river_night: {on: place, changes: [river_night.flow, river_night.ice, river_night.passed, river_night.catch, river_night.stamp],
+                       what: "at the end of the night, write what the river did at each village for the morning's senses"}
+  seed_shallows:    {on: parcel, changes: [], what: "at world build every water and fen parcel gets its shallows stock by water type",
+                     effects: ["a stock added to a parcel (land's parcel.res)"]}
+  renew_shallows:   {on: parcel, changes: [], what: "the shallows grow back toward their capacity each night, not under ice", effects: ["stock grows on a parcel (parcel.res), run by the kernel's renewal"]}
+  # set gear, weirs and mills
+  lay_gear:         {on: parcel, changes: [], what: "gear one holds (traps, snares, a net, a line) laid at a place and left",
+                     effects: ["a thing of kind set made at the parcel, and the gear moved into it (things, gear)", "the setter remembers the thing (memory)"]}
+  tend_gear:        {on: parcel, changes: [], what: "one's set gear tended: the catch into hand, sound pieces set again or brought home, broken ones lifted; another's lifted is theft",
+                     effects: ["goods moved from the set thing to hands (goods)", "the set thing's record updated (things)", "a theft noted in the day record (conflict's key)"]}
+  set_gear_night:   {on: wild_area, changes: [wild_area.game], what: "each set thing draws once a night: what it meets by the kinds about, what it holds; an untended snare's catch breaks free or is scavenged; spate, flood and thaw wreck gear in the water",
+                     effects: ["goods made in the set thing (goods)", "stock.reduce on a parcel's resident fish (parcel.res)", "set gear broken or lost (gear, things)"]}
+  rob_set_gear:     {on: wild_area, changes: [], what: "an otter takes from set things in the water at night", effects: ["goods destroyed in a set thing, and the thing marked robbed (things)"]}
+  begin_weir:       {on: building, changes: [weir.sections, weir.gap, weir.crew], what: "a weir begun across a river by a declared crew: its site checked, its first section costed by the water",
+                     effects: ["a building made (building's build)"]}
+  add_weir_part:    {on: building, changes: [weir.sections, weir.part_under_way], what: "a section, a stone footing or a rebuild in timber added, materials first then work two units an act",
+                     effects: ["materials used up (goods)"]}
+  mend_weir:        {on: building, changes: [weir.sections], what: "the worst section mended a level", effects: ["materials used up (goods)"]}
+  wear_weir:        {on: building, changes: [weir.sections], what: "each night sections may lose a level, more in high water and with the gap shut; the weir's own traps are made the first night it stands",
+                     effects: ["made_thing.damage in the weir's own measure, not building's condition", "a set thing made for the weir's traps (things)"]}
+  set_gap:          {on: building, changes: [weir.gap], what: "a weir's or water mill's gap opened or shut (the traps or hatches put in or out)"}
+  # foraging and plants
+  seed_plants:      {on: parcel, changes: [], what: "at world build each parcel's single plant-food capacity becomes the plant kinds that suit its cover, ecosystem and ground",
+                     effects: ["stocks added to and removed from a parcel (parcel.res)"]}
+  forage:           {on: parcel, changes: [], what: "wild food in season gathered: by how much stands and how easy each is; a poisonous find may sicken or kill one who does not know it",
+                     effects: ["stock.reduce on a parcel's plant stocks (parcel.res)", "goods made in hands (goods)", "body.sicken or body.kill by poison (body, life)"]}
+  plant_year:       {on: parcel, changes: [], what: "each plant kind's year at each village (heavy or light) from a keyed draw, the mast, the fungus level or the spring's warmth",
+                     effects: ["a stock's yearly factor set on parcels (parcel.res)"]}
+  wild_eats_parcel_food: {on: parcel, changes: [wild_area.wild_food], what: "on a village's own land the animals eat the parcels' real stocks: the area's foods are scaled to them, and what was eaten is drawn from them",
+                          effects: ["stock.reduce on parcel stocks: plants, grass, young growth (parcel.res)"]}
+  seed_willow:      {on: parcel, changes: [], what: "at world build fen parcels and parcels by water get wild willow", effects: ["a stock added to a parcel (parcel.res)"]}
+  renew_willow:     {on: parcel, changes: [], what: "the rods come back on the first night of spring, less where beasts graze; summer cutting lowers the stools' capacity, which mends slowly",
+                     effects: ["stock grows on a parcel (parcel.res), run by the kernel's renewal"]}
+  # pests and vermin
+  pests_harm_fields: {on: parcel, changes: [pest_hit.hits, field_guard.guard], what: "each night the pest levels harm the crops they suit, less where a field is guarded; some feed a parcel stock",
+                      effects: ["stock.reduce on a standing crop (farming's reap)", "stock.reduce or add on a parcel stock (parcel.res)"]}
+  pest_work:        {on: parcel, changes: [wild_area.pest_level], what: "work against the worst pest on a field's land (trapping moles, picking slugs) thins the village's level"}
+  guard_field:      {on: parcel, changes: [field_guard.guard, wild_area.pest_level], what: "a guard on one field against one pest for some days; burning the stubble is one",
+                     effects: ["goods used up: a tallow light (goods)"]}
+  graze_crops:      {on: wild_area, changes: [eaten.shares], what: "the share of the model's crop the animals ate is drawn from every standing crop in the village",
+                     effects: ["stock.reduce on standing crops (farming's reap)"]}
+  raid_stores:      {on: building, changes: [eaten.shares, store_visitors.food_out], what: "vermin take from each store by where the food lies (floor, sack, chest, hung), less what a dog, cat or owl stops, and from food at the door",
+                     effects: ["holder goods destroyed in a building's store and in things at its door (goods, stores)", "the loss noted on the building (building.vermin)"]}
+  follow_harvest:   {on: wild_area, changes: [wild_area.wild_food], what: "within days of the harvest coming in, rats and mice move from the hedges to the barns"}
+  store_beasts:     {on: building, changes: [store_visitors.owl_nest], what: "at a season's turn a cat settles at a store with prey about, or strays; an owl takes to an owl hole",
+                     effects: ["goods made or destroyed in a store: the cat is an item (goods)"]}
+  hens_lay:         {on: building, changes: [], what: "kept hens lay into the house's store each night", effects: ["goods made in a store: eggs (goods)"]}
+  # sites
+  seed_sites:       {on: parcel, changes: [wild_site.kind, wild_site.size, wild_site.dam], what: "at world build each village's sites where its land suits them, by a keyed draw"}
+  sites_night:      {on: wild_site, changes: [wild_site.size, wild_site.gone, wild_site.season, wild_site.dam], what: "a site comes back in its season grown or crashed, may leave for good if troubled, eats from the land about it, rebuilds a broken dam",
+                     effects: ["stock.reduce on a parcel stock or a standing crop nearby (parcel.res, farming's reap)"]}
+  work_site:        {on: wild_site, changes: [wild_site.size, wild_site.gone, wild_site.season], what: "the young gathered from a colony in season, a beaver trapped at its lodge, a den worked",
+                     effects: ["goods made in hands: young birds, pelt, castoreum (goods)"]}
+  dam_up_or_down:   {on: wild_site, changes: [wild_site.dam, wild_site.undammed], what: "a beaver's dam standing floods the low ground beside it and raises the water's fish; broken, all is as it was",
+                     effects: ["a parcel stock's capacity changed: grass cut, fish raised; dead wood added (parcel.res)"]}
+  # sickness of herds
+  sicken_herds:     {on: herd, changes: [herd_sickness.ill], what: "each night a herd's healthy beasts catch a disease from sick beasts with them, nearby, in the village, or from wild hosts; the sick recover immune or die",
+                     effects: ["body.sicken on a herd (herding's sicken)", "body.kill on herd beasts (herding's lose), each leaving a carcass (things)"]}
+
+queries:
+  on:               {of: run, gives: "whether this world has the wild", askers: [world_build, waters, perception, prompt, play]}
+  stocked:          {of: parcel, gives: "whether a parcel stock (plants, game, fish, a plant kind) is stocked in this world", askers: [world_build, land]}
+  switched_off:     {of: run, gives: "the kinds and runs a world switches off", askers: [world_build, prompt]}
+  rats_about:       {of: place, gives: "rats per km2 about a place", askers: [stores]}
+  land_ecology:     {of: wild_area, gives: "each area's habitat features and food capacities, from the land summary", askers: [world_build]}
+  condition_holds:  {of: place, gives: "whether a named condition holds at a village today (frost run, rain after dry, a season's window, mast, pressure, a wounded beast)", askers: [perception]}
+  regimes_on:       {of: place, gives: "the rare regimes holding at a village today", askers: [perception]}
+  open_water:       {of: wild_area, gives: "how the cold crowds water birds onto what water stays open", askers: [perception]}
+  within_range:     {of: place, gives: "the whole-counted kinds whose range takes a village in, and how many", askers: [world_build]}
+  group_at:         {of: place, gives: "the group of a kind that works a village tonight", askers: [perception]}
+  gets_through_gaps: {of: building, gives: "whether a kind gets into a building by its structure's gaps, damage and climbing", askers: []}
+  familiar:         {of: mind, gives: "how well a person knows a kind, and the kinds they know in words", askers: [prompt, knowledge]}
+  take_chance:      {of: wild_area, gives: "the chance a beast met is taken, from method, gear, skill and familiarity", askers: []}
+  hunting_party_of: {of: body, gives: "the leader of the party one hunts in today", askers: [acts]}
+  run_here:         {of: parcel, gives: "whether a run passes this water today", askers: [acts, perception, play]}
+  run_kinds:        {of: parcel, gives: "which kinds are running past today", askers: [acts, perception]}
+  run_window:       {of: run, gives: "the kinds that run and when in the year", askers: [prompt, world_build]}
+  flow_tonight:     {of: place, gives: "the river's flow tonight: normal, high, spate or flood", askers: [acts, perception, building]}
+  spate:            {of: parcel, gives: "whether water is in spate or flood on a parcel tonight", askers: [gear, things]}
+  ice:              {of: parcel, gives: "the ice on a water or fen parcel: open, edges or over; whether it is thawing", askers: [acts, perception]}
+  water_type:       {of: parcel, gives: "a parcel's water type: brook, pool, river, big river, lake or fen", askers: [acts, waters]}
+  pinch:            {of: parcel, gives: "the share of a passing run that the water's edge gives up here", askers: [acts]}
+  held_kg:          {of: container, gives: "the kg of food a set thing or a weir's traps hold", askers: [perception, things]}
+  has_gap:          {of: building, gives: "whether a building is a weir or a water mill with a gap, and whether it is open", askers: [acts, building, perception]}
+  mill_rate:        {of: building, gives: "a water wheel's grinding rate by its gap", askers: [building]}
+  mill_water:       {of: building, gives: "the water parcel a mill stands on", askers: [building]}
+  weir_water:       {of: parcel, gives: "a weir's water for its cost: beck, lowland or large river", askers: [building]}
+  weir_sound:       {of: building, gives: "whether a weir is sound: no section worn, none being mended", askers: [building]}
+  weir_share:       {of: building, gives: "what a weir takes of each run passing, and what its traps hold, by its sections", askers: []}
+  in_season:        {of: parcel, gives: "whether a parcel has any wild plant worth gathering now", askers: [acts, play]}
+  plant_niche:      {of: parcel, gives: "the plant kinds that suit a parcel and their peak capacities", askers: [world_build]}
+  signs_at_place:   {of: place, gives: "the wild's signs at a place and on each parcel (eleven sources and the traces)", askers: [perception]}
+  kill_reading:     {of: container, gives: "how the practised read a beast a wild kind or a disease killed", askers: [perception]}
+  practised_readings: {of: mind, gives: "the readings fishing gives one", askers: [perception]}
+
+reads:
+  - parcel.cover
+  - parcel.res
+  - parcel.adj
+  - parcel.node
+  - parcel.size
+  - parcel.ecosystem
+  - parcel.fence
+  - parcel.land
+  - parcel.ground
+  - building.fittings
+  - building.structure
+  - building.condition
+  - building.stock
+  - building.node
+  - building.parcel
+  - building.unfinished
+  - building.monument
+  - building.mending
+  - building.broke
+  - container.goods
+  - container.kind
+  - container.parcel
+  - container.node
+  - container.set
+  - container.catch
+  - container.by
+  - container.household
+  - container.crew
+  - container.in
+  - container.door
+  - container.depth
+  - container.dug
+  - container.cached
+  - container.body
+  - herd.kind
+  - herd.node
+  - herd.parcel
+  - herd.count
+  - herd.young
+  - herd.cows
+  - herd.oxen
+  - herd.bulls
+  - herd.watched
+  - herd.name
+  - crop.crop
+  - body.hands
+  - body.hunger
+  - person.alive
+  - person.stage
+  - water_body.stock
+
+requires:
+  - {of: weather, need: "each place's temperature, night low, rain and snow for any day, including days two hundred years ahead (for the history before the run)", why: "the food web, the runs' cues, ice and the pests are driven by it; without the climate the wild falls back on its own seasonal means"}
+  - {of: world_build, need: "the land summary: areas with cover, wetness, soils, rivers; links; where water flows; water bodies", why: "the wild has no land of its own; a hand-made world without it has no animals"}
+  - {of: farming, need: "a standing crop is a stock that can be reduced by a share (per holding), and can be asked what stands", why: "grazing, raids, pests and sites all eat crops"}
+  - {of: herding, need: "a herd answers body.kill (one beast of a role) and body.sicken, and says whether it is watched tonight", why: "predators and diseases"}
+  - {of: stores, need: "where each good lies in a store (floor, upper floor, sack, chest, hung) and how exposed it is", why: "vermin take by exposure; today the wild reads the store's layout itself"}
+  - {of: building, need: "a structure's gaps, whether it is damaged, its fittings (dog, owl hole, water wheel, beds); a monument kind that keeps its own sections and soundness", why: "what gets into a house; the weir"}
+  - {of: things, need: "things left at a spot of kind set and carcass: making them, laying gear in them, eating a carcass's flesh, digging open a shallow grave", why: "set gear and what raiders and scavengers do"}
+  - {of: gear, need: "which goods are gear that can be laid, how many at once, and that laid gear can break", why: "set gear"}
+  - {of: waters, need: "a water body's resident fish as one stock that parcels draw", why: "the wild's fish numbers in its areas are refilled from that stock each night"}
+  - {of: land, need: "parcel stocks that can be drawn, added to, capped and renewed nightly by a rule the wild supplies", why: "wild plants, shallows, willow, the beaver's flood"}
+  - {of: knowledge, need: "a person's skill at a craft, and crafts known by household", why: "the hunt's skill; methods known by the land"}
+  - {of: "kinds of animal", need: "every kind hunted has traits (size, runs, social, home, water) and what it gives when taken", why: "a method's take table is generated from the kinds' traits, never written per kind"}
+
+contributes:
+  verbs: []                    # no verb defaults to the wild; its acts ride on others' verbs, below
+  rides_on:
+    gather: "every taking craft is a gather craft whose row names one of the wild's yield kinds: hunts (hunt the wild, stalk, hunting drive, net), set gear (snare, trap in water, gill net, set line: naming one lays it, or tends it if one's own stands), den work, gather young, gather wild food"
+    work:   "pest work, guard the field, shut, burn the stubble and break a dam are work crafts with the wild's yield kinds"
+    make:   "make clappers, make a horn, leach acorns: plain crafts with no code of the wild's"
+    tend:   "the tend act hands set gear to the wild through the work.tend hook"
+    set:    "a weir's or mill's gap: the set act asks the `sets` slot, and the wild adds a face to the act"
+    build:  "a weir is begun as a monument and added to through the `builds` slot"
+    watch:  "the core's watch verb writes the wild's watch record directly for a field (not through a slot)"
+    teach:  "a lesson passes on familiarity through the day.taught hook"
+    modifiers: "eight rows with the pseudo-verb `modifier` shape a hunt: range near, the wood around, far; hunt with, alone, only with; looking for; lead on the hunt"
+  crafts: [gather wild food, make clappers, make a horn, leach acorns, burn the stubble, hunt the wild, stalk, hunting drive, snare, net, trap in water, gill net, set line, den work, gather young,
+           pest work, break a dam, guard the field, shut]
+  items: [hen, cat, egg, greens, roots, mushrooms, watercress, samphire, berries, hedge fruit, hazel nuts, beech nuts, acorns, acorn meal, antler, beaver pelt, clappers, horn, castoreum]
+  fittings: [owl hole]
+  monuments: [weir]
+  resources: "18 animal kinds and 10 plant kinds as rows of the shared resources table"
+  signs: "several hundred rows in about fifteen tables (tables/wild_signs.yaml), all senses; plus the river's 50 dawn and day rows"
+  steps:
+    - {when: world_build, what: "the wild seeded", after: [waters]}
+    - {when: world_build, what: "shallows and willow seeded", after: [wild]}
+    - {when: dawn, what: "the river's dawn cues", after: [arrivals]}
+    - {when: before_acts, what: "hunting parties formed from the plans", after: []}
+    - {when: after_acts, what: "parties' hunts settled", after: []}
+    - {when: night, what: "the wild's night: ecology, crops and stores eaten, pests, herd sickness, groups, sites, set gear, runs, food left out, store beasts, hens", after: [farming]}
+    - {when: night, what: "shallows and willow renewed with the other parcel stocks", after: []}
+  text: ["the founders' lore reads the wild's tables directly (founders.py: runs, what is taken, near-people rows, diseases, conditions, snares, willow, what stops vermin)"]
+  bots: ["the `runs` livelihood policy and the spare-units fallback (bot.py)"]
+
+webs:
+  - "the runs of fish: moved along leads_to between river stretches (conserved)"
+  - "animals drifting between neighbouring areas: moved along next_to"
+  - "disease among wild hosts: spread along next_to; into herds at the same place"
+
+facts_of_the_land:             # which of its stocks others could read, and which are its own counting
+  facts: ["game per area (wild_area.game)", "wild food per area (wild_area.wild_food)", "carrion (wild_area.carrion)", "fish in the water tonight (fish_run.pulses)",
+          "wild plants, shallows and willow on parcels (already parcel stocks: parcel.res)", "the river's flow and ice (river_night.flow, river_night.ice; really the water's)"]
+  state_others_read: ["condition, wariness, sickness, pest level, the year's mast", "groups near a village, sites, legends", "a weir's sections and gap", "a herd's illness"]
+  bookkeeping: ["hunting pressure, young of the year, last year's numbers, the mast budget, weather memory, disease memory", "a group's timers and memory", "the run's quota and tallies",
+                "eaten, hits, traces, wary seen, food out: kept one or two nights only so the morning's signs can show them"]
+
+open:
+  - "The wild's night is one fixed sequence of about fifteen steps in one function, and several steps depend on the one before (the flock's share of the crop is kept back for its raid, then grazed if no raid came). Should each be a declared step with its order stated?"
+  - "Crops, stores, herds and parcel stocks are changed by the wild calling other features' write functions directly. The design's forms (reduce a stock, kill a body, damage a made thing) would cover every case found; none exists yet as a shared contract."
+  - "A weir's wear is the wild's own (sections with levels), separate from a building's condition and mending. Should a weir be an ordinary building whose kind answers damage and mend in its own way?"
+  - "The weir, the water mill's gap, set gear and its nights sit in the wild because they share the runs of fish. They are made things, and would read more naturally under building, gear and things, with the wild supplying only what is in the water."
+  - "A weir's crew, a set thing's household, and the claimants of a killed beast's carcass are read or written inside physical rules. The design says physics never asks whose something is."
+  - "Fields the wild sets on buildings (sections, gap, gap set, crew, part under way) and on herds (ill) are not in the schema's field lists at all, so nothing checks them."
+  - "The river's flow, the ice, the water type and the shallows are facts of water and weather that the wild computes and keeps. Should they move to waters and weather, with the wild reading them?"
+  - "Familiarity with kinds of animal is knowledge kept in a person's mind store and written by the wild. Is it the knowledge feature's, with the wild contributing the rule?"
+  - "Kept hens, the store cat and eggs are in the wild (hens are seeded and lay here) though hens are stock a household keeps. Farming or herding seems their home."
+  - "The watch over a field is recorded by the core's watch verb straight into the wild's state, and the day record's night watch is written from both sides."
+  - "The founders' lore imports nine of the wild's tables. If lore were rows the wild contributes, the prompt would not need to know the wild's tables."
+  - "The bot for river households knows the household book, salt pans, smokehouses and firewood: it is a livelihood (society and several features), not part of the wild."
+  - "Traces left by raiding animals are kept in the wild's own record, not as traces; whether something lay at a door, or a field was hit, is kept only so a sign can show it. A general mark type would hold all of them."

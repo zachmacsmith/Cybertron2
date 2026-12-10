@@ -1,0 +1,20 @@
+table: landmarks
+what: "A kind of landmark on a road's stretch: what it is called, the trouble it can give and what crossing anyway costs, how likely parties meet there, and whether it is a good place to stop."
+status: exists
+today: ["cybertron2/engine/rows/roads.py:LANDMARKS"]
+rows_today: 8
+row:
+  kind:       {type: text, required: true, what: "ford, bridge, pass, narrows, spring, meadow, fruit trees, hollow"}
+  words:      {type: text, required: true}
+  meet:       {type: "chance", required: false}
+  challenge:  {type: "high, down or snowed", required: false, what: "which trouble it can give; each trouble is one rule in the roads' code"}
+  default:    {type: "wait, go round or turn back", required: false, what: "what a party does if it chose nothing"}
+  push:       {type: "{cart_loss, herd_loss, foot, death}", required: false, what: "what pushing on risks"}
+  cold_night: {type: bool, required: false}
+  sight:      {type: "share 0 to 1", required: false}
+  good:       {type: bool, required: false, what: "a place that feeds or shelters a traveller"}
+  seasons:    {type: "list of seasons", required: false, what: "when a good place gives"}
+contributors: {roads: 8}
+consumers: [roads, herding, perception, memory]
+open:
+  - "A landmark is a thing at a stretch with a state (a ford high, a bridge down); today it is an entry in the road's list with its kind looked up here. A new kind of trouble needs code as well as a row."

@@ -1,0 +1,37 @@
+feature: waters
+realm: world
+what: "Water bodies (a lake, a reach of river) and the fish stock the parcels on each share."
+status: carved
+today:
+  modules:
+    - cybertron2/engine/features/waters/__init__.py
+    - cybertron2/engine/features/waters/api.py
+    - cybertron2/engine/features/waters/bodies.py
+records: {}
+day_record: {}
+registers_kinds: [parcel.water, water_body.lake, water_body.river]
+operations:
+  seed_bodies:  {on: water_body, changes: [], what: "(world_build's write of every field of a body) at the world's making each body is made from the land summary, its fish summed from its parcels' own (the rate weighted by size)"}
+  share_stock:  {on: water_body, changes: [parcel.res], what: "every parcel on a body is made to hold the body's own fish record, at making and again after a world is restored"}
+  fill_wild:    {on: wild_area, changes: [], what: "before the wild's night, the wild layer's fish in a body's areas are set to the body's fullness; writes the wild's store"}
+queries:
+  body_of:  {of: parcel, gives: "which body a parcel is on, and that body's record", askers: [wild, record]}
+  lead:     {of: parcel, gives: "whether this parcel stands for a shared stock where stocks are summed over parcels (so it is counted once)", askers: [wild, record, day]}
+reads:
+  - parcel.land
+  - parcel.res
+  - wild_area.stock
+requires:
+  - {of: world_build, need: "the land summary's list of waters (kind, parcels, areas)", why: "bodies are made only from it"}
+  - {of: land, need: "a stock is regrown once a night even when several parcels hold it", why: "a shared stock would otherwise grow once per parcel"}
+contributes:
+  verbs: []
+  crafts: []
+  items: []
+  signs: "none"
+  steps: [{when: night, what: "the wild layer's fish follow each body's fullness", after: []}]
+  text: []
+webs: []
+open:
+  - "The feature is 128 lines and holds only fish. Fishing crafts, fish runs, the shallows, weirs, mills and the river's spate are all in the wild; a ford being high is in roads, from rain. Is waters meant to grow to hold water itself (level, flow, flood, what lies downstream), or stay a shared-stock helper?"
+  - "Sharing is done by making the body's record and each parcel's fish the same object in memory. The design's reading is that the stock is the body's and a water parcel reads up to it."

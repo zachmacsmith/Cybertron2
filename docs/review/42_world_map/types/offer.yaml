@@ -1,0 +1,24 @@
+type: offer
+realm: society
+families: [record]
+what: "A proposed exchange made face to face: what the offerer gives and wants, to one person or to anyone there, in lots."
+status: exists
+today: {record: offers, owner: "cybertron2/engine/agreements.py (make_offer, accept, withdraw) and cybertron2/engine/world.py (p_offer, p_close_offer)"}
+links:
+  - {link: party_to, to: offer, today: [offers.by, offers.to, offers.for], note: "by: the person offering; to: one person or none (anyone); for: the household or person it is made on behalf of"}
+  - {link: at, to: place, today: offers.node, note: "where it was made; none on the road (a meeting)"}
+fields:
+  give:   {level: state, type: "list of legs (goods now, a promise by a day, instalments, days of work, plots)", unit: null, author: exchange, today: offers.give, conf: high}
+  get:    {level: state, type: "list of legs", unit: null, author: exchange, today: offers.get, conf: high}
+  lots:   {level: state, type: "whole number", unit: lots, author: exchange, today: offers.lots, conf: high}
+  taken:  {level: state, type: "whole number", unit: lots, author: exchange, today: offers.taken, conf: high, note: "shown to others as lots left"}
+  open:   {level: state, type: bool, unit: null, author: exchange, today: offers.open, conf: high}
+  closed: {level: state, type: "why it closed: taken, withdrawn, lapsed", unit: null, author: exchange, today: offers.closed, conf: high}
+  until:  {level: state, type: "last day it stands, or none while the offerer stays", unit: day, author: exchange, today: offers.until, conf: high}
+kinds:
+  to_one:    {what: "to a named person; open for the day", when: "to is a person", registered_by: exchange}
+  to_anyone: {what: "to anyone at the place; open while the offerer stays, or until its day", when: "to is none", registered_by: exchange}
+  on_road:   {what: "made in a meeting on the road; open while the meeting lasts", when: "node is none", registered_by: exchange}
+open:
+  - "The evening's list of things waiting on one's answer looks for the day an offer was made, but an offer does not record its day, so on the second evening wave no offer is ever listed."
+  - "Closed offers are kept for ever in the state; nothing prunes them."

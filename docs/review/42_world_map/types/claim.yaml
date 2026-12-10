@@ -1,0 +1,30 @@
+type: claim
+realm: society
+families: [record]
+what: "One party's claim over a parcel, building or herd, with the rights it carries and the grounds it rests on."
+status: exists
+today: {record: claims, owner: "cybertron2/engine/state.py (_claim, rights, claims_on) and cybertron2/engine/world.py (p_claim, p_end_claim, p_plots)"}
+links:
+  - {link: holds, to: any, today: [claims.claimant, claims.thing], note: "claimant is a person, a household or the word 'anyone'; thing is (parcel|building|herd, id)"}
+fields:
+  rights:  {level: state, type: "subset of access, withdrawal, management, exclusion, alienation", unit: null, author: claims, today: claims.rights, conf: high,
+            note: "a member reads only access and withdrawal of a household's claim; the head reads all (a rule, not stored)"}
+  grounds: {level: state, type: "one of seeded, claimed, built, cleared, found, granted, disputed, inherited, bought", unit: null, author: claims, today: claims.grounds, conf: high,
+            note: "acts as the claim's kind; 'granted' claims are excluded from holding, homes and selling"}
+  until:   {level: state, type: "last day it stands, or none", unit: day, author: claims, today: claims.until, conf: high, note: "ending a claim sets it to yesterday; nothing is deleted"}
+  plots:   {level: state, type: "whole number of plots of the parcel, or absent for all", unit: plots, author: claims, today: claims.plots, conf: high,
+            note: "only on field, pasture, meadow; farming's holdings are recomputed from it on every change"}
+  of:      {level: state, type: "the party whose plots this claim overlaps", unit: null, author: claims, today: claims.of, conf: high, note: "a dispute, recorded not refused"}
+  over:    {level: state, type: "how many plots overlap", unit: plots, author: claims, today: claims.over, conf: high}
+  joint:   {level: structure, type: "list of persons who hold it together", unit: null, today: claims.joint, conf: med, note: "co-heirs of a last plot; each reads the claim's rights as their own"}
+  by:      {level: state, type: "a person: who granted it, who sold it, or the dead it came from", unit: null, author: claims, today: claims.by, conf: med, note: "meaning depends on grounds"}
+  since:   {level: bookkeeping, type: day, unit: day, author: claims, today: claims.since, conf: med, note: "-1 for seeded; written, not read by any rule found (order of claims is by id)"}
+kinds:
+  held:      {what: "a holding claim with all rights", when: "grounds is seeded, claimed, built, cleared, found, inherited or bought", registered_by: claims}
+  granted:   {what: "leave given by a holder: access, or access and withdrawal, for a night, some days or until revoked", when: "grounds is granted", registered_by: claims}
+  disputed:  {what: "a claim on another's building or herd; carries no rights while the holder stands", when: "grounds is disputed", registered_by: claims}
+  plots:     {what: "a claim of some plots of a field, pasture or meadow", when: "plots is set", registered_by: claims}
+open:
+  - "Other features make claims with their own grounds (building: built; land: cleared; herding: found) by calling the claim primitive directly. Should each ask claims for a named operation instead?"
+  - "A claim's claimant can be the word 'anyone' (an open grant); it is a third sort of party beside a person and a household."
+  - "The day a claim was made is stored but no rule reads it."

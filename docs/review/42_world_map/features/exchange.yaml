@@ -1,0 +1,43 @@
+feature: exchange
+realm: society
+what: "Giving goods to a person, a household or a place, and offers: making one, taking one up, withdrawing it, its lapse."
+status: core
+today:
+  modules: [cybertron2/engine/exchange.py]
+  note: >
+    The one module listed is NOT this feature: exchange.py exports, publishes, imports and fetches a run (the run record's
+    exchange format) and belongs to record; it is parked here only because it was in this share. This feature's own code is in
+    agreements.py (make_offer, offer_text, accept, withdraw, meeting_talk and the meeting's accept choice), verbs.py (_give,
+    _into_store, _put_down, _accept, _withdraw), world.py (p_offer, p_close_offer), night.py (offers_lapse) and here.py (offers).
+records: {}
+day_record: {}
+registers_kinds: [offer.to_one, offer.to_anyone, offer.on_road]
+operations:
+  give:     {on: container, changes: [], what: "goods pass from one's hands or one's household's store to a person's hands, a household's store, a door, or a spot",
+             note: "the move itself is goods' (transfer); agreements credits it against a debt"}
+  offer:    {on: offer, changes: [offer.give, offer.get, offer.lots, offer.until, offer.open], what: "an offer is made face to face, if the goods due now are to hand and any land offered is the offerer's to sell"}
+  take_up:  {on: offer, changes: [offer.taken, offer.open, offer.closed], what: "an offer is accepted for some lots: goods due now change hands both ways or not at all, plots move, and an agreement is struck"}
+  withdraw: {on: offer, changes: [offer.open, offer.closed], what: "the offerer closes their own offer"}
+  lapse:    {on: offer, changes: [offer.open, offer.closed], what: "at nightfall an offer closes if the offerer has gone or died, or its day has come", note: "night.py"}
+  deal_in_meeting: {on: offer, changes: [offer.give, offer.get], what: "a wave of talk in a meeting on the road: what each said and the offers made, with the road as the place"}
+queries:
+  offers_here: {of: place, gives: "the open offers at a place that a person may see", askers: [prompt, households, acts]}
+  offer_words: {of: offer, gives: "an offer in words", askers: [prompt, households, roads]}
+  can_cover:   {of: offer, gives: "whether the offerer has the goods due now and may part with the land", askers: [acts]}
+reads: [container.goods, building.stock, parcel.cover, parcel.size, parcel.name, body.at, body.alive, claims.rights, claims.party_store, claims.takeable, claims.may_take,
+        households.acting_for, households.household_of, farming.holdings]
+requires:
+  - {of: goods, need: "moving goods between containers, and what a person has to hand", why: "every give and every leg paid now"}
+  - {of: agreements, need: "to strike an agreement from an accepted offer and read legs from words", why: "taking up an offer"}
+  - {of: claims, need: "moving plots, and the right to sell", why: "land legs"}
+  - {of: roads, need: "meetings on the road", why: "offers made and taken in a meeting"}
+contributes:
+  verbs: [give, accept, withdraw]
+  steps: [{when: night, what: "offers lapse", after: [conflict]}]
+  text: ["the offers lines of the prompt"]
+webs: []
+open:
+  - "The file named exchange is the run's export and publishing code, nothing to do with giving or offers; the feature's real code is inside the agreements file and the verbs file. Either the file or the feature should be renamed."
+  - "Offers and agreements are one file today and share the leg's shape; the line between this feature and agreements is drawn at the moment an offer is taken."
+  - "Giving is a physical move of goods with a social reading (to whom, for whom, into whose store). Is the verb exchange's, or goods' with exchange only naming the recipient?"
+  - "Physics asks society: when goods are given to a household, they go into the store of a building it holds here if the giver can enter, else to its door (the put-down rule asks for the household's house)."

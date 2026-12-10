@@ -1,0 +1,15 @@
+table: prompt_core
+what: "A line of the frame told to everyone: one plain statement of how life goes, with the condition under which a world drops or changes it."
+status: exists
+today: ["cybertron2/engine/core.py:CORE"]
+rows_today: 12
+row:
+  text:    {type: text, required: true, what: "the line as told"}
+  about:   {type: "a feature", required: false, what: "whose fact it states (today implied by position: line 5 is children, line 7 is households)"}
+  when:    {type: "a world setting", required: false, what: "the setting that keeps it (children on, households on, an evening); today three hand-written variants"}
+  variant: {type: text, required: false, what: "the line said instead when the setting is off"}
+contributors: {day: 2, body: 2, building: 1, life: 1, claims: 1, households: 1, knowledge: 1, perception: 1, memory: 1, roads: 1, acts: 1}
+consumers: [prompt]
+open:
+  - "Each frame line states one feature's fact (eating each night is the body's, the fire at the hearth is building's, claims are claims'). They are numbered and fixed in one list; a world without a feature keeps its line unless a variant was written by hand."
+  - "The reply format (what each key of a reply means) is a second fixed list beside this one, with one line per channel (acts, tell and say, offers, attend, rules, notes, memory); it is the same kind of table and is not in a registry either."

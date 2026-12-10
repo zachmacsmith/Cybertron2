@@ -1,0 +1,76 @@
+type: container
+realm: world
+families: [holder]
+what: "Anything that holds goods: a person's hands, a building's store, or a thing lying at a spot (a heap, a cache, a lot on a rack, a body, a carcass, set gear)."
+status: exists
+today: {record: containers, owner: cybertron2/engine/owners/goods.py, note: "one record for nine kinds of thing; owners/dead.py writes the fields of the dead and owners/sets.py those of set gear. Only kind, goods and wear are on every container"}
+links:
+  - {link: at, to: place, today: containers.node, note: "things at a spot only; a road's id when it lies on a road"}
+  - {link: at, to: parcel, today: containers.parcel, note: "things at a spot only: the parcel it lies on; none on a road"}
+  - {link: in, to: building, today: containers.in, note: "a thing inside a building: a lot hung on racks indoors; for remains, the house one died in"}
+  - {link: at, to: building, today: containers.door, note: "a heap at a building's door: what would not fit in its store, its woodpile, a fire ring's rack"}
+fields:
+  # every container
+  kind:       {level: structure, type: "hands | stock | pile | remains | carcass | set", unit: null, author: kernel, today: containers.kind, conf: high, note: "six stored kinds; a pile is further a heap, a cache, a door pile or a lot by its other fields"}
+  of:         {level: structure, type: text, unit: null, author: kernel, today: containers.of, conf: med, note: "overloaded: hands: the person; stock: the building; remains: the dead person's name; carcass: words for the beast ('a cow of the Reeves' herd'). The first two are links, the last is text"}
+  tag:        {level: structure, type: "T1, T2, ...", unit: null, author: kernel, today: containers.tag, conf: high, note: "the short handle people name a thing by; given to things at a spot when made"}
+  goods:      {level: fact, type: "{item: amount}", unit: "the item's own unit (kg for most)", author: goods, writers: [goods.move, goods.make, goods.use_up], today: containers.goods, conf: high, note: "amounts, not things; every feature changes it, only through the three goods operations"}
+  wear:       {level: state, type: "{item: uses}", unit: "standard uses", author: gear, today: containers.wear, conf: med, note: "the older tools' wear: one running count per kind of tool held, the tool gone at its life. Pieced gear uses pieces instead. Written inside the goods owner"}
+  pieces:     {level: state, type: "{item: [piece]}", unit: null, author: gear, today: containers.pieces, conf: high, note: "the pieces of each pieced good held (life left, rot); nested: see the piece record in features/gear.yaml"}
+  # things at a spot (pile, remains, carcass, set)
+  day:        {level: state, type: int, unit: "day (negative if seeded with an age)", author: things, today: containers.day, conf: med, note: "the day it was put there; building's overflow reads it to reuse today's door pile"}
+  stretch:    {level: structure, type: int, unit: "stretch of the road", author: kernel, today: containers.stretch, conf: med, note: "where on a road it lies; with node holding the road, a link to a stretch"}
+  by:         {level: state, type: "person, or a wild kind", unit: null, author: things, today: containers.by, conf: low, note: "overloaded: pile and set: who put it there (ownership: society); carcass: the kind of beast that killed it (the wild's). Should be two fields"}
+  hidden:     {level: state, type: "under brush | buried | off the road | none", unit: null, author: things, today: containers.hidden, conf: high, note: "how it is hidden; processing and building skip hidden piles"}
+  untaught:   {level: bookkeeping, type: bool, unit: null, author: things, today: containers.untaught, conf: high, note: "hidden by one never shown how: only the noticing rule reads it"}
+  # a lot (a pile on a rack or laid to ret)
+  lot:        {level: state, type: "lot record", unit: null, author: processing, today: containers.lot, conf: high, note: "what is waiting to become what, and its nights; nested: see the lot record in features/processing.yaml"}
+  # the dead (remains, carcass)
+  body:       {level: state, type: bool, unit: null, author: life, today: containers.body, conf: high, note: "these are a person's remains; really the kind"}
+  beast:      {level: state, type: "a kind of beast", unit: null, author: life, today: containers.beast, conf: med, note: "a carcass's kind; made by herding and the wild through things' leave-a-carcass"}
+  died:       {level: state, type: int, unit: day, author: life, today: containers.died, conf: high, note: "read for freshness, rot and bones by things, the night and the wild"}
+  cause:      {level: state, type: "starved | killed | sick | road | old age | ...", unit: null, author: life, today: containers.cause, conf: high, note: "how it died; fixes a carcass's meat and its signs"}
+  mass0:      {level: bookkeeping, type: float, unit: "units of flesh", author: life, today: containers.mass0, conf: med, note: "a carcass's first flesh, to tell when only bones are left; things' rule reads it today"}
+  eaten:      {level: fact, type: "0 to 1", unit: "share of a body's flesh", author: life, writers: [things.eat_flesh], today: containers.eaten, conf: med, note: "a body has no meat as goods, so what scavengers ate is kept as a share"}
+  buried:     {level: state, type: int, unit: "day, or none", author: life, today: containers.buried, conf: high, note: "in a grave, under a cairn or by the road; the wild's diggers unset it through life's operation"}
+  grave:      {level: state, type: "{done, by, day, began} or none", unit: "share dug", author: life, today: containers.grave, conf: high, note: "a grave being dug beside the body, kept between days"}
+  depth:      {level: state, type: "shallow | deep | dug", unit: null, author: life, today: containers.depth, conf: high, note: "a shallow grave is open to scavengers"}
+  dug:        {level: state, type: int, unit: day, author: life, today: containers.dug, conf: med, note: "a shallow grave dug open by beasts; written at the wild's call"}
+  burnt:      {level: state, type: int, unit: day, author: life, today: containers.burnt, conf: high, note: "burned where it lay; nothing comes to it after"}
+  cairn:      {level: state, type: bool, unit: null, author: life, today: containers.cairn, conf: high, note: "a cairn of stones over it; a mark"}
+  cairn_by:   {level: state, type: person, unit: null, author: life, today: containers.cairn_by, conf: med, note: "who raised it, for its sign"}
+  cairn_day:  {level: state, type: int, unit: day, author: life, today: containers.cairn_day, conf: med}
+  cached:     {level: state, type: "{kind, until}", unit: null, author: wild, today: containers.cached, conf: high, note: "a beast has covered the carcass and lies up by it until a day"}
+  birds:      {level: state, type: int, unit: day, author: wild, today: containers.birds, conf: high, note: "carrion birds at it that day: makes it easier to see"}
+  holders:    {level: state, type: "list of people or households", unit: null, author: herding, today: containers.holders, conf: low, note: "who held the herd the dead beast was of (society); written when the carcass is left, and nothing reads it"}
+  # set gear (kind set)
+  set:        {level: state, type: "{method, state, base, set_day, tended, line, holds, sprung, night, full, lost, weir, gear, pieces}", unit: null, author: wild, today: containers.set, conf: high, note: "what the set is doing; inside it, gear and pieces (what is laid) are gear's, written by gear's lay and take-up"}
+  catch:      {level: state, type: "list of what was caught, by night", unit: null, author: wild, today: containers.catch, conf: high}
+  caught:     {level: bookkeeping, type: int, unit: head, author: wild, today: containers.caught, conf: med, note: "how many are in it; a count beside catch"}
+  robbed_by:  {level: state, type: "{day, n, kind}", unit: null, author: wild, today: containers.robbed_by, conf: high, note: "a beast emptied it in the night: its mark"}
+  robbed:     {level: state, type: "{day, by}", unit: null, author: conflict, today: containers.robbed, conf: med, note: "a person not of it emptied it: shows to those who know the line"}
+  household:  {level: state, type: "household id", unit: null, author: wild, today: containers.household, conf: low, note: "whose set it is, fixed at the setting (realm: society): ownership kept on the thing, outside claims"}
+  crew:       {level: state, type: "list of people", unit: null, author: wild, today: containers.crew, conf: low, note: "a weir's traps: the weir's crew (realm: society), copied from the building"}
+kinds:
+  hands:    {what: "what one person carries; made with the person, never unmade", when: "kind is hands", registered_by: goods}
+  stock:    {what: "a building's store; where its goods lie inside (bins, sacks, floor) is worked out, not stored", when: "kind is stock", registered_by: goods}
+  heap:     {what: "goods left in the open at a spot: nobody's; a pack if small", when: "kind is pile, not hidden, no lot", registered_by: things}
+  cache:    {what: "goods hidden under brush or buried; adds hidden and untaught", when: "kind is pile and hidden is set", registered_by: things}
+  door_pile: {what: "what would not fit in a store, or a household's woodpile, lying at the door", when: "kind is pile and door is set", registered_by: building}
+  lot:      {what: "one loading waiting on a rack, in a tub or on the ground to become another good; adds the lot record", when: "kind is pile and lot is set", registered_by: processing}
+  remains:  {what: "a dead person's body and what they carried; adds the burial fields", when: "kind is remains (body true)", registered_by: life}
+  grave:    {what: "remains once buried, in a grave or under a cairn", when: "kind is remains and buried is set", registered_by: life}
+  carcass:  {what: "a dead beast: its meat, offal and hide as goods that rot; can be burned, cached by a bear, picked by birds", when: "kind is carcass (beast set)", registered_by: life}
+  set_gear: {what: "snares, traps, a net or a line set at a spot: laid gear apart from the catch; adds set, catch and who it is of", when: "kind is set", registered_by: wild}
+  weir_traps: {what: "a weir's own traps: set gear worked by the weir's crew", when: "kind is set and set.weir is a building", registered_by: wild}
+retire:
+  - {today: containers.on_road, why: "true when a body fell on a road: the same as its node being a road; written once and never read"}
+  - {today: containers.rot, why: "listed in the schema but no code writes or reads it on a container (rot lives on each piece of gear); low confidence"}
+  - {today: containers.thing, why: "listed in the schema but no code writes or reads it on a container; low confidence"}
+open:
+  - "One record serves nine kinds of thing, told apart by which optional fields happen to be set (a pile with a lot, a pile with hidden, remains with buried). Should hands, a store, a thing at a spot, the dead and set gear be separate types that share only 'holds goods'?"
+  - "A cairn over a body is two booleans on the remains; a cairn can also be built as a monument (a building). Are these one thing?"
+  - "Who a set or a heap is of is kept on the thing itself (by, household, crew, holders) and read by the take verb to decide what is robbery. That is ownership outside claims; should set gear and caches be claimed like anything else?"
+  - "The field `by` means the person who put a heap down, but on a carcass it means the kind of animal that killed it."
+  - "A body's flesh is a share eaten while a beast's is goods (meat, offal). The two are read by the same scavenging rule through one query."
+  - "Tools made before pieces existed wear through one count per kind in a holder (wear); newer gear has a life per piece (pieces). Both paths are live. Design work on goods with identity is paused, so this is only noted."

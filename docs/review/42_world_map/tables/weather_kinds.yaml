@@ -1,0 +1,16 @@
+table: weather_kinds
+what: "A kind of day's weather as the rest of the engine knows it: what it lets sight and sound through, whether it wets what lies out, whether it is loud, and its words."
+status: exists
+today: ["cybertron2/engine/rows/weather.py:WEATHER"]
+rows_today: 6
+row:
+  name:  {type: text, required: true, what: "clear, rain, heavy rain, fog, snow, gale"}
+  sight: {type: "share 0 to 1", required: true, what: "used only where the world has no climate; with one, sight comes from the rain in mm"}
+  sound: {type: "share 0 to 1", required: true}
+  wet:   {type: bool, required: true}
+  loud:  {type: "loud or none", required: false}
+  words: {type: text, required: true}
+contributors: {weather: 6}
+consumers: [weather, roads, perception, stores, processing, building, farming, wild]
+open:
+  - "With the weather scheduler the six names are labels cut from physical values (temperature, rain, wind, fog); most readers still ask for the name. Should readers move to the values and the names stay for words only?"

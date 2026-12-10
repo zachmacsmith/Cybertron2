@@ -1,0 +1,23 @@
+table: livelihoods
+what: "A way a household lives: the crafts its members know by band, its specialisms, the capital it is likely to hold, what it needs and gives, and the ids of the lines its founders are told."
+status: exists
+today: ["cybertron2/engine/livelihoods.py:ROWS"]
+rows_today: 15
+row:
+  status:         {type: "built | later", required: true}
+  fits:           {type: "{covers, spring, best}", required: true, what: "the ground a place must have for this living"}
+  words:          {type: "{lives: text}", required: true, what: "the words in 'You live by ...'"}
+  broad:          {type: "list of crafts", required: true, what: "crafts every working member knows"}
+  capable:        {type: "list of crafts", required: true, what: "crafts the capable band is capable in"}
+  specialisms:    {type: "{name: {words, crafts, capital, lines}}", required: true, what: "what an expert is expert in; the holding it goes with"}
+  lines:          {type: "{broad, capable, youth, second: list of line ids}", required: true, what: "founders' lines by band"}
+  capital:        {type: "{likely, sometimes: list of holdings and gear}", required: true}
+  keeper_lines:   {type: "{holding: line id}", required: false}
+  depends:        {type: "{needs, gives: list of items}", required: true, what: "what it buys in and what it sells"}
+  neighbour_line: {type: "line id", required: false}
+  apprentice:     {type: bool, required: false}
+contributors: {livelihoods: 15, waters: 2, wild: 3, farming: 2, herding: 1, processing: 2, building: 2, woods: 2, gear: 2, exchange: 1, prompt: 15}
+consumers: [livelihoods, prompt, world_build, play]
+open:
+  - "A row belongs to no one feature: the fisher's crafts are wild's and processing's, its capital is building's and gear's, its lines are the prompt's. Either the row stays here and names others' rows (checked when features load), or each feature contributes its part of each livelihood (its crafts by band, its holdings, its lines)."
+  - "Contributor counts are a rough reading of which feature owns most of each row's crafts (fisher and salter: waters, wild, processing; farmer and miller: farming, processing; herder: herding; hunter and fowler: wild; smith, cord and basket makers, tanner: gear and processing; builder and woodsman: building, woods; trader: exchange; cottager: none)."

@@ -1,0 +1,101 @@
+feature: prompt
+realm: run
+what: "What a person is told: the frame every person gets, who they are and what they can do (from one registry), the morning message built from what they believe, the talk, night-call and memory messages, and the founders' seeded lines."
+status: core
+today:
+  modules:
+    - cybertron2/engine/core.py       # the frame: 12 lines of how life goes, the reply format, the system prompt's order
+    - cybertron2/engine/iface.py      # "What you can do": acts, crafts and ways rendered from the verb and craft registries; the load check
+    - cybertron2/engine/prompt.py     # the reply schema; lines for place, beasts, house, family, things; talk, night-call, meeting, memory prompts
+    - cybertron2/engine/view.py       # the morning message: now, yesterday, since last evening, here (whole or changes), oneself
+    - cybertron2/engine/founders.py   # about 170 line templates in a founder's voice, filled from the world at build, capped at 20 a person
+records: {}
+day_record: {}
+registers_kinds: []
+operations:
+  remember_shown: {on: mind, changes: [mind.view_next], what: "keep a snapshot of what the morning message showed, so the next morning shows only what changed"}
+  seed_founders:  {on: mind, changes: [], writes_others: [mind.kept], what: "at world build, render each founder's lines, cap them by the drop order, and write them into the world file's people as kept lines with their source (memory's field, seeded into the mind at start)"}
+queries:
+  system_prompt:   {of: person, gives: "who you are, your place, your people, how life goes, the rules grammar, what you can do, other places, the reply format", askers: [play, day]}
+  morning_message: {of: person, gives: "the day's message: the whole of what one believes of here at the opening of a stretch, else what changed", askers: [day, play]}
+  reply_schema:    {of: person, gives: "the JSON shape of a reply, narrowed to the crafts and acts this person knows", askers: [play]}
+  talk_prompt:     {of: person, gives: "the message for a round of talk before work", askers: [day]}
+  night_call:      {of: person, gives: "the urgent message to one woken in the night, with its choices", askers: [conflict]}
+  meeting_prompt:  {of: person, gives: "the message for a round of a meeting", askers: [day]}
+  memory_prompt:   {of: person, gives: "the message asking a person to rewrite their memory", askers: [memory]}
+  interface_lines: {of: person, gives: "the acts, crafts and ways this person is shown, each at the depth their familiarity allows", askers: [knowledge]}
+  registry_check:  {of: run, gives: "whether every act, craft and way has the fields the renderer needs (a build error if not)", askers: [kernel, world_build]}
+  founder_lines:   {of: person, gives: "the lines a founder would be given, before and after the cap, and why any dropped", askers: [livelihoods, world_build]}
+  keeper_line:     {of: any, gives: "the line a holding's keeper is given", askers: [livelihoods]}
+reads:
+  - perception.reached_today
+  - mind.days
+  - mind.memory
+  - mind.kept
+  - mind.beliefs
+  - mind.places
+  - mind.kin
+  - mind.notes
+  - mind.pinned
+  - body.stage
+  - person.livelihood
+  - person.crafts_first
+  - body.hunger
+  - body.tired
+  - body.wounded
+  - building.fittings
+  - building.condition
+  - building.fire
+  - parcel.cover
+  - parcel.fence
+  - herd.count
+  - offer.give
+  - offer.get
+  - perception.place_view
+  - perception.beliefs_lines
+  - knowledge.level
+requires:
+  - {of: acts, need: "each verb's faces: shape, word, arguments, what it does, what it needs, cost, who is shown it", why: "the interface is rendered from the registry alone"}
+  - {of: "every craft", need: "verb, label, does, args, recipe fields by level, tools, ways", why: "a craft line by the person's familiarity"}
+  - {of: "every feature with founders' lines", need: "its templates (id, condition, words filled from the world) and which livelihood and band is given them", why: "founders.py today holds every feature's lore and imports ten data tables to fill it"}
+  - {of: book, need: "the rules grammar and the household's rules block", why: "shown in the system prompt"}
+  - {of: memory, need: "the memory sections and kept lines", why: "opening of a stretch"}
+  - {of: livelihoods, need: "which line ids a livelihood gives by band, specialism and age; the holdings and their keepers", why: "choosing a founder's set"}
+contributes:
+  verbs: []
+  crafts: []
+  items: []
+  signs: "none"
+  steps:
+    - {when: world_build, what: "seed the founders' lines", after: [livelihoods]}
+    - {when: load, what: "check the interface registry", after: [acts]}
+  text: ["the 12 frame lines and their variants", "the reply format", "section headings of the morning message", "the shared words of a founder's line (keeping in nights and seasons, shares, days)"]
+  tables: [prompt_core, shown_to, founder_lines]
+webs: []
+content_held_for:                      # founders.py, 2,029 lines: about how many lines each feature's content accounts for (rough, by template group)
+  prompt:      {lines: 455, what: "its own: the header and the template context (115), shared reads and word helpers (150), the registry, sources, drop order, cap, render and seeding (190)"}
+  wild:        {lines: 400, what: "fishing, eel and salmon runs, weirs, traps (FI, about 170); hunting, snares, wolves (HU, 85); milling and the mill's keeper, today in the wild's folder (MI, 83, and 25 of FA); willow (15 of BA); renewal of worked land (5 of BS); vermin in stores (12 of HH)"}
+  farming:     {lines: 135, what: "sowing, seed kept back, reaping, threshing, fallow, the plough (FA, about 125; HH2's seed line, 10)"}
+  livelihoods: {lines: 230, what: "neighbours' and other villages' livings (NB, NV, 89); the holdings line (HL, 59); the cottager (45 of CT); what villages in reach give and need (38 of TR)"}
+  herding:     {lines: 75,  what: "hay, straying, the wolf at the herds, grazing and murrain, oxen and the bull, fodder, the herd's keeper (HE less milk and cheese)"}
+  processing:  {lines: 150, what: "salt boiling and the salt house (SA, 61); drying racks and the smokehouse (about 50 of FI); milk and cheese at a cellar (25 of HE); retting (15 of CO)"}
+  building:    {lines: 110, what: "wear and repair, structures, hearth and oven stone, the wright's work (BU, 104); the hearth's fuel a night (HH6, 6)"}
+  gear:        {lines: 135, what: "tool grades and lives, the forge, copper (60 of SM); baskets and creels (22 of BA); cord and nets (35 of CO); wear and mending (5 of BS); spinning and baskets in winter (12 of CT)"}
+  woods:       {lines: 80,  what: "felling, firewood, coppice, the woodsman's lines (WO, 64); charcoal (15 of SM)"}
+  stores:      {lines: 45,  what: "what the store holds in nights of food, what keeps and what goes off, bins and the granary, a full store (HH1, HH3, HH4, HH5; BS3)"}
+  households:  {lines: 70,  what: "one store and one hearth, the heir, family history and feuds (PE, 55; HH7; BS6)"}
+  book:        {lines: 15,  what: "chores from rules, the evening's look at the rules (HH8, HH9)"}
+  knowledge:   {lines: 30,  what: "learning by watching and being taught, passing lines to children (BS8, HH10), the skilled class (SM3)"}
+  weather:     {lines: 25,  what: "the four seasons, winter as the hungry time, frost and flood (BS1, BS2, BS7)"}
+  roads:       {lines: 35,  what: "the roads from home, their days and landmarks, carrying on foot (TR3, TR4)"}
+  body:        {lines: 10,  what: "what a person eats a night and a household through a winter (BS5)"}
+  land:        {lines: 30,  what: "the common's grazing (12 of CT); ore and stone at rock in reach (20 of SM)"}
+  note: "Counts are by template group and sum to about 2,030; a line often reads two features' data (the miller's line reads the runs; the salter's reads the smith's copper), so a share is the main subject's. About 78 in 100 lines are content about some other feature."
+open:
+  - "The founders' file holds lore for every feature: about 1,575 of its 2,029 lines are another feature's content, filled from that feature's own tables. A feature added today must edit this file to be known to anyone. Should each feature give its own line templates, with the prompt keeping only the context, the cap and the drop order?"
+  - "Founders' lines are knowledge seeded into minds at world build, not something told each morning. Is their machinery the prompt's, or knowledge's (lore) and world building's?"
+  - "Salt making, milling, baking and cord making have founders' lines and crafts but no feature of their own in the list; their lines are counted under processing, the wild (where the mill's code sits) and gear. Say if any should be a feature."
+  - "Some founders' lines wait on mechanics that are not built (retting fouling water, timber seasoning, bone hooks); each checks the code for the mechanic and stays silent. These are a list of promised mechanics kept in the prompt."
+  - "The morning message has no registry: its sections for the house, the beasts, the family and things are written in the prompt's own files and reach into herding, stores, processing, gear, farming and building directly. The same seam as signs: should each feature give its 'here, as you see it' lines?"
+  - "The frame's 12 lines state facts of the body, the hearth, claims, households and knowledge; a world with a pack switched off has only two hand-written variants (no children, no households). Should a frame line belong to the feature it describes, so a world without that feature drops it?"
+  - "Two reply formats exist: the reply lines in the frame (core.py) and an older block (REPLY_LINES in prompt.py). The older one looks unused and could be deleted."

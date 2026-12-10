@@ -1,0 +1,123 @@
+feature: day
+realm: run
+what: "the order of the day and the night: the day's steps as scheduled events, what one step hands the next, asking each person and delivering talk, and the night's parts in order"
+status: core
+today:
+  modules: [cybertron2/engine/day.py, cybertron2/engine/night.py, cybertron2/engine/scheduler.py]
+records: {}
+day_record:
+  skipped_morning: {level: bookkeeping, what: "the morning message of someone who planned at the hearth last night and was not asked at dawn; shown with the evening's ask"}
+day_record_all:      # all 43 keys of the day's working record: the feature each is really for, where it is written, what it is
+  _departed:       {feature: roads,      written_in: "night.py departures",              what: "who set off at nightfall, kept so the night's record does not send them twice"}
+  _floor:          {feature: body,       written_in: "night.py sleeping_places",         what: "who sleeps on the floor of their home for want of a bed", note: "could be building's (beds)"}
+  admits:          {feature: households, written_in: "verbs.py _admit",                  what: "who agreed today to take whom into a household; matched with joins at the settle step"}
+  awake:           {feature: conflict,   written_in: "fuse.py",                          what: "who was woken by an urgent call in the night and stayed up"}
+  book:            {feature: book,       written_in: "book.py",                          what: "what the household books did today (chores, what was held back, the meal's order)"}
+  care:            {feature: life,       written_in: "verbs.py _care",                   what: "units of care each child was given today"}
+  care_by:         {feature: life,       written_in: "verbs.py _care",                   what: "who cared for each child today"}
+  care_gift:       {feature: life,       written_in: "verbs.py _care",                   what: "food meant for a child tonight and a sentence passed on to it, by carer"}
+  children_work:   {feature: life,       written_in: "day.py settle_step (life's result)", what: "what the households' children did today by the head's standing order"}
+  day_seen:        {feature: perception, written_in: "day.py evening_step_",             what: "the facts shown at the evening by place, so the night's noticing shows only what came after"}
+  day_watch:       {feature: conflict,   written_in: "verbs.py _guard",                  what: "who kept watch by day over which place, building or herd"}
+  drawn:           {feature: goods,      written_in: "acting.py drawn",                  what: "who drew what from which store today, so the next to find it gone is told by whom", note: "stores has an equal case"}
+  fights:          {feature: conflict,   written_in: "verbs.py _attack",                 what: "attacks and raids declared today, settled in the night"}
+  fire:            {feature: building,   written_in: "verbs.py _fire",                   what: "who means to light a fire in the open tonight if they sleep out", note: "not in a building; body (sleeping out) is the other candidate"}
+  fled:            {feature: conflict,   written_in: "fuse.py",                          what: "who chose to flee when woken by an urgent call"}
+  fuse:            {feature: conflict,   written_in: "fuse.py plan",                     what: "tonight's urgent events (a raid, a road meeting, a find) and whom each wakes", note: "the road's kinds are roads' and herding's"}
+  green_cut:       {feature: farming,    written_in: "farming/farm.py",                  what: "fields where a crop was cut green today, for its sign"}
+  guards:          {feature: conflict,   written_in: "verbs.py _guard",                  what: "who stands guard tonight over which building"}
+  heard:           {feature: perception, written_in: "nowhere found",                    what: "declared in the schema's list but no code writes it to the day record; what a person heard today is kept in their own mind store", note: "retire from the schema's list"}
+  joins:           {feature: households, written_in: "verbs.py _join",                   what: "who asked today to join which household"}
+  learn:           {feature: knowledge,  written_in: "verbs.py _learn",                  what: "who set time aside to learn what from whom; matched with teach"}
+  left:            {feature: stores,     written_in: "verbs.py _into_store; building, stores, farming, roads",  what: "goods put into a store or left at a building today, for its household to find at dawn", note: "the giving half is exchange's"}
+  memory_done:     {feature: memory,     written_in: "day.py evening_step",              what: "who already wrote their memory at the evening, so the memory step skips them"}
+  night_watch:     {feature: conflict,   written_in: "verbs.py _guard",                  what: "who sits up tonight over which parcel or herd, losing the night's sleep", note: "read by wild (beasts met) and body (tired tomorrow)"}
+  partner:         {feature: households, written_in: "verbs.py _partner",                what: "who chose whom as partner today; a pair is made if both chose"}
+  partners:        {feature: households, written_in: "day.py settle_step (life's result)", what: "the partnerships made today"}
+  parties:         {feature: wild,       written_in: "wild/parties.py",                  what: "today's hunting parties: each member's leader"}
+  party_acts:      {feature: wild,       written_in: "wild/parties.py",                  what: "the acts each party's leader did, for the followers to share"}
+  road:            {feature: roads,      written_in: "roads/roads.py night",             what: "the roads' night: meetings, camps, who was fed, finds, trouble"}
+  route:           {feature: land,       written_in: "layout.py routes",                 what: "each person's day as a chain of parcels walked", note: "read by body for the walk's cost"}
+  skipped_morning: {feature: day,        written_in: "day.py decide_step",               what: "the morning message not sent to someone who planned at the hearth"}
+  sleep:           {feature: body,       written_in: "verbs.py _sleep",                  what: "the building each chose to sleep at tonight"}
+  soaked:          {feature: roads,      written_in: "roads/roads.py",                   what: "who was soaked at a ford today; the night's cold then falls on them"}
+  teach:           {feature: knowledge,  written_in: "verbs.py _teach",                  what: "who set time aside to teach what to whom"}
+  thefts:          {feature: conflict,   written_in: "verbs.py _take; wild/placed.py",   what: "takings today without the right; seen or not at the settle step"}
+  travel:          {feature: roads,      written_in: "verbs.py _travel",                 what: "who sets off at nightfall and where to; also stops their further acts today"}
+  travel_choices:  {feature: roads,      written_in: "verbs.py _travel",                 what: "each traveller's choices for the road (on trouble, stops, meetings, a pack ox led)"}
+  travel_morning:  {feature: roads,      written_in: "verbs.py _travel",                 what: "who set off this morning, in by nightfall"}
+  try:             {feature: life,       written_in: "verbs.py _try",                    what: "who tried for a child with whom today, and the units given"}
+  turned:          {feature: farming,    written_in: "farming/farm.py",                  what: "fields where a crop or stubble was turned under today, for its sign"}
+  units:           {feature: body,       written_in: "labour.py close_day",              what: "the units each used today and how many past their strength; read by the night's meal"}
+  watch:           {feature: perception, written_in: "verbs.py _watch",                  what: "who spent the day at whose side watching", note: "knowledge learns from it; conflict reads it for seen thefts"}
+  worked:          {feature: acts,       written_in: "verbs.py _technique, _site, _guard; acting.py at_work", what: "the places each worked at today, in order; perception reads it for who was where"}
+registers_kinds: [run.night_record]
+operations:
+  begin_day:      {on: run, changes: [run.day, run.events, run.today], what: "at dawn: set the day, empty the events, make the day record blank"}
+  run_incidents:  {on: run, changes: [], what: "the spec's scripted incidents (a stray herd, a death, a fire) and scripted signs for this day"}
+  bring_in:       {on: body, changes: [], what: "a traveller due comes in, at dawn or at nightfall, with what they noticed on the way, their beasts, and the way learnt"}
+  ask:            {on: mind, changes: [], what: "one model call (or a bot, a recorded answer, or a person's turn): message in, checked reply out, written to the journal by key; many at once"}
+  deliver_talk:   {on: mind, changes: [], what: "what was said, told and explained reaches its hearers; offers are made; a message to one person wakes them for one answer"}
+  hold_meeting:   {on: mind, changes: [], what: "those who come to a called meeting talk for up to three rounds, hear and witness, and may give their plan again"}
+  do_plans:       {on: run, changes: [], what: "the day's acts, one each in turn in a shuffled order, within each one's units; a refused act is not tried twice; spare units go to the book's chores, then rest"}
+  hold_evening:   {on: mind, changes: [], what: "the hearth: those called are shown the day and asked once, then once more if asked something"}
+  settle:         {on: run, changes: [run.left], what: "after the evening: partnerships, children's work, agreements, joins, thefts seen or not; yesterday's gifts kept for dawn"}
+  nightfall:      {on: run, changes: [], what: "those leaving set off, the roads' night runs, urgent calls are made, the night's record is opened"}
+  run_night:      {on: run, changes: [run.log], what: "the night's 24 parts in order, each handed one night's context; the record is appended to the log"}
+  sleep_places:   {on: body, changes: [], what: "where each sleeps: where they chose if they can get in and a bed is free, else home, else a house they are let into, else the floor, else out"}
+  eat:            {on: body, changes: [], what: "each eats in the book's order from hands, then stores they may take from, then a child's carers; need by shelter, cold, work and stage; fed, short or missed"}
+  burn_fires:     {on: building, changes: [], what: "fires in buildings with sleepers and fires in the open: fuel burnt by the night's heat, in the weather; who is warm"}
+  spoil:          {on: container, changes: [], what: "goods lost by their condition in every container tonight, and what they turn into; a dead beast's flesh by its size"}
+  starve:         {on: body, changes: [], what: "after three nights missed, a chance of death by hunger that grows each night"}
+  write_memory:   {on: mind, changes: [], what: "those whose stretch of conversation ends write their memory; the day's files are written"}
+queries:
+  steps:           {of: run, gives: "the day's events in order with their minute and journal step; the time of a step", askers: [play, record]}
+  night_parts:     {of: run, gives: "the night's parts in order, packages' parts placed after the core part they name", askers: [day, tests, tools]}
+  whole_night:     {of: run, gives: "one whole night run at once, for tests and tools", askers: [tests, capacity tools]}
+  decay_rate:      {of: container, gives: "a good's loss tonight in its container by where it is kept, the season and the frost, and what it becomes", askers: [stores, perception, prompt]}
+  night_lines:     {of: person, gives: "each person's lines about their night (where they slept, what they ate and from where, the cold, the fire)", askers: [prompt, memory]}
+  carried:         {of: run, gives: "the fields of the day so far that a checkpoint keeps (27 names)", askers: [play]}
+reads: [body.alive, body.at, body.transit, body.stage, body.hunger, body.missed, body.frailty, body.hands, body.arrived, body.arrived_by,
+        body.came_from, person.parents, person.sex, person.model, mind.plan_next,
+        building.node, building.fittings, building.structure, building.condition, building.fire, building.fire_out, building.warm,
+        building.stock, building.works, building.unfinished, container.kind, container.goods, container.of, container.door,
+        container.hidden, container.beast, container.died, container.set, container.buried, container.burnt, container.mass0,
+        parcel.res, parcel.node, offer.open, offer.by, offer.node, offer.until, agreement.day, agreement.seeded, run.left, run.events]
+requires:
+  - {of: "weather", need: "whether a night is cold at a place; the day's weather there; snow lying", why: "meals, fires, rot and the record's weather"}
+  - {of: "building", need: "its shelter level, floor, whether a fire is lit and how warm; its own night (camps fall, breaks)", why: "the night asks each in a fixed order"}
+  - {of: "life", need: "the day's units of a person, the ration factor, who feeds a minor, care gifts, its dawn and its night", why: "the day and night call life at five points"}
+  - {of: "book", need: "the order of the meal, what is eaten first and held back, chores for spare units, rules in a reply", why: "the household's book steers meals and spare work"}
+  - {of: "roads", need: "between two places, days of a road, a traveller's position, the roads' night, arrivals' notices", why: "departures and arrivals are run from day.py and night.py"}
+  - {of: "conflict", need: "the night's urgent events and their answers; fights settled; thefts seen", why: "nightfall and the night's first parts"}
+  - {of: "perception, prompt, memory", need: "the turn message, the system prompt, the evening's noticing, memory kept", why: "every ask is built from them"}
+  - {of: "packages", need: "night parts naming the core part they follow; the day hooks dawn, plans, act_cost, after_acts", why: "wild and woods join the day without being named"}
+held_for:
+  body:       "night.py about 230 lines: where each sleeps and bed shares; the meal (need, stores in order, fed, short, missed); starvation; what one sleeps out with; meal lines"
+  building:   "night.py about 90 lines: fires in buildings, fuel in the weather, a fire going out, heat of a house; calls to camps fall, breaks, went off"
+  stores:     "night.py about 75 lines: spoilage in every container, decay rate by keeping and season, store names, even shares when short"
+  things:     "night.py about 30 lines: a dead beast's night (fresh, rotting, to bones)"
+  land:       "night.py about 20 lines: resources come back by their renewal rules; day.py calls the day's routes and ways worn"
+  roads:      "night.py about 30 lines: departures at nightfall with the traveller's choices; day.py about 45 lines: arrivals at dawn and nightfall, morning departures"
+  exchange:   "night.py about 10 lines: offers lapse; day.py about 15 lines: offers made in talk and at a meeting"
+  conflict:   "day.py about 40 lines: the urgent calls and a road meeting's waves of talk"
+  households: "day.py about 55 lines: the morning meeting"
+  talk:       "day.py about 125 lines: speech, messages, explanations, mentions of places and crafts; no feature in the ontology owns talk"
+  prompt:     "day.py about 70 lines: night lines; the memory ask's text"
+  play:       "day.py about 190 lines: the scripted bot, one model call with its journal record, parallel calls, the fail-stop tally, the week's usage stop"
+  life:       "day.py about 10 lines: scripted deaths at dawn; growing up recorded in the life log"
+contributes:
+  verbs: []
+  crafts: []
+  items: []
+  signs: none
+  steps: [{when: day, what: "the 13 fixed events of the day (see day.yaml)"}, {when: night, what: "the 22 core parts of the night (see day.yaml)"}]
+  text: ["each person's night lines and the reasons for a short meal (night.py)"]
+webs: []
+open:
+  - "The night's order is one hand-written tuple of 22 parts naming 15 features; packages add a part by naming the core part it follows. Should every feature's night part declare what it must follow, and the order be derived?"
+  - "Talk (saying, telling, explaining, being woken by a message) is about 125 lines in day.py and has no feature in the ontology; it is neither perception nor exchange. Does it want a feature of its own?"
+  - "The meal is the largest single rule of the night (about 95 lines) and reads shelter, cold, fire, work, stage, care, the book and stores. It is body's rule, but it lives in the day's file; which feature should hold it?"
+  - "The day record's 43 keys are written by 14 features, mostly from verbs.py; one key (heard) is declared but never written. Should the blank record be assembled from features' declarations instead of a literal in day.py?"
+  - "The times of the day's events are ordering keys only (dawn 360, work 420, night parts 1261 on); nothing reads them as times. Is that the intent for now?"
+  - "Model calls, bots and usage stops live in day.py beside the order of the day; they are the runner's business (play). Should day.py keep only the order?"

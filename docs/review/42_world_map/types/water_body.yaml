@@ -1,0 +1,25 @@
+type: water_body
+realm: world
+families: [grouping, stock]
+what: "A lake or a reach of river: the water parcels on it share one stock of resident fish."
+status: exists
+today: {record: waters, owner: cybertron2/engine/features/waters/bodies.py}
+links:
+  - {link: part_of, to: parcel, note: "today the body's sorted list of its water parcels (waters[id].parcels); the first stands for the stock where stocks are summed"}
+  - {link: part_of, to: wild_area, note: "today waters[id].areas, {area: share}: the wild layer's areas the body lies in"}
+# The schema lists no fields for waters, so none of these has a `today:` the checker can match; each is in s["waters"][id] as named in its note.
+fields:
+  kind:    {level: structure, type: "lake or river", unit: null, author: kernel, conf: high, note: "in the code as waters[id].kind; given by the land summary"}
+  parcels: {level: structure, type: "list of parcel ids", unit: null, author: kernel, conf: high, note: "in the code as waters[id].parcels"}
+  areas:   {level: structure, type: "{wild area: share}", unit: null, author: kernel, conf: med, note: "in the code as waters[id].areas; read by the wild's night"}
+  fish:    {level: fact, type: "a stock {S, K, r, renewal, ...}", unit: fish, writers: [world_build, land.draw_stock, land.regrow, land.add_to_stock], conf: high,
+            note: "in the code as waters[id].fish; the very same object is each parcel's res.fish, so every draw through a parcel draws the body"}
+kinds:
+  lake:  {what: "one stock for the whole lake", when: "kind is lake", registered_by: waters}
+  river: {what: "one stock a reach", when: "kind is river", registered_by: waters}
+retire: []
+open:
+  - "The shared fish stock is one object held in two places (the body and every parcel on it), and a saved world writes it out in each; it is joined again on loading. Under the design the body would hold it once and the parcels read up."
+  - "Only fish is shared today. Water itself (level, flow, flood) is not a stock anywhere: a ford being high is worked out from recent rain, not from a river."
+  - "Worlds without a list of waters have no bodies at all and each water parcel keeps its own fish."
+  - "The wild layer's fish in the body's areas are set each night from the body's fullness, one way; what the wild's own fish-eaters take in the layer is not written back."

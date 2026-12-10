@@ -1,0 +1,64 @@
+type: wild_area
+realm: world
+families: [grouping, stock]
+what: "one piece of the generated land as the wild sees it: a village's own land (home), the ring round it, or a block of the wild between, with the animals and wild food on it"
+status: exists
+today: {record: wild, owner: cybertron2/engine/features/wild/layer.py,
+        note: "s[\"wild\"] has no owner module of its own: one primitive (set_wild, in world.py) writes any path under it. The schema lists no fields for it; every path below is read from the code"}
+links:
+  - {link: next_to, to: wild_area, note: "wild.land.links: pairs of areas with the km of edge they share"}
+  - {link: leads_to, to: wild_area, note: "wild.land.down: where an area's river water flows to (an area, or out); the runs of fish travel this"}
+  - {link: at, to: place, note: "wild.land.areas[a].node: the place a home or ring area belongs to, or the nearest place (for its weather); wild.land.home is the reverse lookup"}
+  - {link: part_of, to: wild_area, note: "from a parcel: wild.land.areas[a].parcels lists a home area's parcels (the parcels are windows onto it)"}
+fields:
+  # --- the land summary: written once by the generator (areas.build), never changed in a run
+  kind:          {level: structure, type: "one of home, ring, wild", unit: null, today: none, conf: high, note: "wild.land.areas[a].kind"}
+  settled:       {level: structure, type: bool, unit: null, today: none, conf: med, note: "wild.land.areas[a].settled: false for a vacant place's home area; a social fact (whether anyone lives there) frozen at world build"}
+  km2:           {level: fact, type: number, unit: km2, writers: [world_build], today: none, conf: high, note: "wild.land.areas[a].km2"}
+  xy_km:         {level: structure, type: "pair of numbers", unit: km, today: none, conf: high, note: "wild.land.areas[a].xy_km: its centre; ranges and people's presence are measured from it"}
+  cover:         {level: fact, type: "km2 by cover", unit: km2, writers: [world_build], today: none, conf: med, note: "wild.land.areas[a].cover; a copy of the land at world build: clearing a wood later does not change it"}
+  eco:           {level: fact, type: "km2 by ecosystem", unit: km2, writers: [world_build], today: none, conf: med, note: "wild.land.areas[a].eco; same staleness as cover"}
+  old_wood_km2:  {level: fact, type: number, unit: km2, writers: [world_build], today: none, conf: med, note: "wild.land.areas[a].old_wood_km2 and wood_edge_km2 (a wood's core and its edge)"}
+  wet:           {level: fact, type: number, unit: "0 to 1", writers: [world_build], today: none, conf: high, note: "wild.land.areas[a].wet"}
+  elevation:     {level: fact, type: number, unit: m, writers: [world_build], today: none, conf: high, note: "wild.land.areas[a].elevation"}
+  temp:          {level: fact, type: number, unit: "deg C", writers: [world_build], today: none, conf: high, note: "wild.land.areas[a].temp: the generator's mean warmth"}
+  texture:       {level: fact, type: "share by soil texture", unit: share, writers: [world_build], today: none, conf: high, note: "wild.land.areas[a].texture"}
+  rock:          {level: fact, type: number, unit: share, writers: [world_build], today: none, conf: high, note: "wild.land.areas[a].rock: share of steep ground"}
+  river_km:      {level: fact, type: number, unit: km, writers: [world_build], today: none, conf: high, note: "wild.land.areas[a].river_km and big_river_km"}
+  lake_km2:      {level: fact, type: number, unit: km2, writers: [world_build], today: none, conf: high, note: "wild.land.areas[a].lake_km2"}
+  summary_scale: {level: structure, type: "numbers", unit: km, today: none, conf: high, note: "wild.land.version, km, ring_km, block_km: how the land was cut; one value for the whole summary"}
+  water_bodies:  {level: structure, type: "list of water bodies", unit: null, today: none, conf: med, note: "wild.land.waters: the generator's lakes and reaches by area; the engine's waters record is seeded from it, so this copy is a source, not a second truth"}
+  # --- what lives on it: the facts of the land others could read
+  game:          {level: fact, type: "head per km2 by kind of animal", unit: "head/km2", writers: [wild.ecology_day, wild.hunt, wild.set_gear_night, wild.fish_a_run, wild.rare_regime],
+                  today: none, conf: high, note: "wild.state.pop[kind][area]: all 18 kinds, fish and vermin included. For a water body's resident fish the waters record is the truth and this is refilled from it each night"}
+  wild_food:     {level: fact, type: "amount by food (grass, browse, heather, mast, nuts, fruit, seeds, roots, fish, ...)", unit: "kg/km2", writers: [wild.ecology_day],
+                  today: none, conf: med, note: "wild.state.stock and wild.state.pulse. On a village's own land the parcels' stocks are the truth and these are scaled to them each night; elsewhere they are the only record"}
+  carrion:       {level: fact, type: number, unit: kg, writers: [wild.ecology_day, wild.hunt], today: none, conf: med, note: "wild.state.carrion[area]: flesh lying dead; the village's open dead are lent to it for the night"}
+  condition:     {level: state, type: "0 to 1 by kind", unit: null, author: wild, today: none, conf: high, note: "wild.state.cond[kind][area]: how fat the animals are; read by signs and hunters' words"}
+  wariness:      {level: state, type: "number by kind", unit: null, author: wild, today: none, conf: high, note: "wild.state.wary[kind][area]: how shy hunted game has grown; read by signs"}
+  wounded:       {level: state, type: "day by kind and area", unit: day, author: wild, today: none, conf: med, note: "wild.state.wounded['kind@area']: a beast wounded and not taken"}
+  sickness:      {level: state, type: "share sick by disease", unit: share, author: wild, today: none, conf: high, note: "wild.state.dis[disease][area]: read by the sickness of kept herds"}
+  pest_level:    {level: state, type: "level by load (slugs, aphids, ladybirds, moles, leatherjackets, fungi)", unit: "1 is an ordinary year", author: wild, today: none, conf: high,
+                  note: "wild.state.loads.level[load][area]: fast kinds kept as a level, not a count"}
+  mast_year:     {level: state, type: number, unit: "1 is ordinary", author: wild, today: none, conf: med, note: "wild.state.mast_now: this year's mast, one value for the world; the trees' fact, kept by the wild (woods does not read it)"}
+  # --- the ecology's own counts
+  hunting_pressure: {level: bookkeeping, type: "number by kind", author: wild, today: none, conf: high, note: "wild.state.pressure[kind][area]: fades nightly; makes shy kinds leave"}
+  young_of_year:    {level: bookkeeping, type: "head by kind", author: wild, today: none, conf: high, note: "wild.state.young and wild.state.yearling"}
+  last_year:        {level: bookkeeping, type: "head by kind", author: wild, today: none, conf: high, note: "wild.state.lag and lag_acc: last year's numbers, for delayed crowding"}
+  mast_budget:      {level: bookkeeping, type: record, author: wild, today: none, conf: high, note: "wild.state.mast: budget, threshold and each year's level"}
+  weather_memory:   {level: bookkeeping, type: record, author: wild, today: none, conf: med,
+                     note: "wild.state.soil (wet-soil bucket), winter_frozen (frozen nights this winter), flower_frost, loads.gdd (degree days) and loads.marks: weather history the wild keeps for itself because weather keeps none"}
+  sickness_memory:  {level: bookkeeping, type: record, author: wild, today: none, conf: high, note: "wild.state.dis_prev and dis_immune"}
+  stepped_day:      {level: bookkeeping, type: int, unit: day, author: wild, today: none, conf: high, note: "wild.state.day"}
+kinds:
+  home: {what: "a place's own parcels; the only areas whose crops, stores, herds and parcels' stocks the wild touches", when: "kind is home", registered_by: world_build}
+  ring: {what: "unheld land within 2.5 km of a place, given to the nearest place; where groups gather before they come in", when: "kind is ring", registered_by: world_build}
+  wild: {what: "a block of about 8 km of the rest of the land; reached only by a far hunt, by ranging packs and by the runs", when: "kind is wild", registered_by: world_build}
+retire: []
+open:
+  - "The whole wild is one untyped blob in the state: the schema lists no fields for it, and a single write primitive can replace any part. Should it become typed records (areas, groups, sites, the river's night) like the rest of the world?"
+  - "The land summary is a copy of the land taken when the world was made. When people clear a wood or drain a fen, the animals' habitat does not change. Should an area's cover be computed from its parcels, at least for home areas?"
+  - "Game on a village's own land is counted twice by design: the area's numbers here, and the old per-parcel game and fish stocks on parcels. Which is the fact people and other features should read?"
+  - "The wild keeps its own weather history (soil wetness, frozen nights, degree days) and its own seasonal mean temperatures. Should these be weather's facts that the wild reads?"
+  - "The year's mast is the oaks' and beeches' doing but lives in the wild's state; woods neither writes nor reads it. Whose is it?"
+  - "Areas hold one number per kind per area as parallel lists indexed by the area's position, so an area is not a record with fields today; this file describes it as if it were."

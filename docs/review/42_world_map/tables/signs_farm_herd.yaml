@@ -1,0 +1,31 @@
+table: signs
+what: "A thing that can be noticed about a field, a crop, a herd, a fence, a slaughter or a drive: when it holds, by which sense, how plain it is, and the words."
+status: exists
+today:
+  - "cybertron2/engine/features/farming/signs.py:CROP"
+  - "cybertron2/engine/features/farming/signs.py:FIELD"
+  - "cybertron2/engine/features/herding/signs.py:HERD"
+  - "cybertron2/engine/features/herding/signs.py:ASTRAY"
+  - "cybertron2/engine/features/herding/signs.py:FENCE"
+  - "cybertron2/engine/features/herding/signs.py:SLAUGHTER"
+  - "cybertron2/engine/features/herding/signs.py:DRIVEN"
+rows_today: 109
+row:
+  when:    {type: "a condition on the sign's context", required: true, what: "code today, reading the thing's fields and the day"}
+  sense:   {type: "sight | sound | smell | touch", required: true}
+  text:    {type: "words made from the context", required: true}
+  tags:    {type: "list of tags", required: true, what: "what it is about (farming, animals, food, harvest, danger)"}
+  p:       {type: float, required: false, what: "the chance a day it is offered at all"}
+  own:     {type: float, required: false, what: "how plain it is to anyone there"}
+  reach:   {type: "near | around", required: false, what: "how far it carries beyond the parcel"}
+  who:     {type: "doer | others", required: false, what: "whether the one who did it, or the rest, gets it"}
+  knack:   {type: "a craft", required: false, what: "seen more readily by one who knows this craft"}
+  holders: {type: bool, required: false, what: "only to those who hold the thing (an empty pasture)"}
+  gate:    {type: bool, required: false, what: "a row about the gate of a fence"}
+contributors: {farming: 57, herding: 59}
+consumers: [perception]
+open:
+  - "This is this area's share of the one signs row type; it should be merged into the perception area's signs table file, which I could not edit."
+  - "Three more of herding's sign tables (a trampled crop, an empty pasture, dogs at a slaughter: 7 rows) are under the inventory's four-row threshold and are counted in the 59."
+  - "A row's condition is code reading a herd's or a crop's fields directly, including herding's bookkeeping (the calving accrual, the day last watched); as data it would name the fields it reads."
+  - "The fence rows are in herding's file and the trampled-crop rows too, though a fence and a crop are not herding's things."

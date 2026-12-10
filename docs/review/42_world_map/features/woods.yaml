@@ -1,0 +1,55 @@
+feature: woods
+realm: world
+what: "Forest and scrub: trees, young growth and dead wood as three stocks that grow, shed, rot and blow down, and a forest thinning to scrub and back."
+status: carved
+today:
+  modules:
+    - cybertron2/engine/features/woods/__init__.py
+    - cybertron2/engine/features/woods/api.py
+    - cybertron2/engine/features/woods/forests.py
+    - cybertron2/engine/features/woods/package.py
+    - cybertron2/engine/features/woods/rows.py
+    - cybertron2/engine/rows/woods.py
+    - cybertron2/engine/fuel.py                # fuel counted in heat and burning it from stores: the fire's, not the woods' (see open)
+records: {}            # its three stocks are keys of parcel.res (wood, young, dead), not a record of its own
+day_record: {}
+registers_kinds: [parcel.forest, parcel.scrub]
+operations:
+  seed_stocks:     {on: parcel, changes: [], what: "(world_build's write of parcel.res) at the world's making a forest or scrub parcel gets its trees, young growth and dead wood from its forest kind and size"}
+  grow:            {on: parcel, changes: [parcel.res], what: "each night trees grow, young growth regrows where no beasts stand, trees shed dead wood and it rots, a gale throws trees down as dead wood"}
+  leave_brash:     {on: parcel, changes: [parcel.res], what: "felling leaves a share of the timber got as dead wood on the parcel"}
+  thin_or_recover: {on: parcel, changes: [parcel.cover, parcel.was], what: "a forest under two fifths of its trees becomes scrub; scrub that was forest becomes forest again above that"}
+  burn:            {on: container, changes: [], what: "fuel is used up from stores for a given heat, cheapest first, all or nothing (fuel.py; writes goods)"}
+queries:
+  ready:        {of: parcel, gives: "whether there is standing timber, young growth or dead wood left to take, in words when not", askers: [acts]}
+  growth_steps: {of: parcel, gives: "a night's growth of trees and young growth and what the trees shed, as pure rules (also used by the generator and the capacity model)", askers: [record, world_build]}
+  heat_of:      {of: container, gives: "the heat in a set of goods, the fuel order, and a heat in words (fuel.py)", askers: [building, body, perception]}
+reads:
+  - parcel.cover
+  - parcel.size
+  - parcel.res
+  - parcel.was
+  - herding.grazing_at
+  - weather.weather
+  - weather.stock_context
+  - container.goods
+requires:
+  - {of: herding, need: "which parcels have beasts on them tonight", why: "young growth does not regrow under grazing"}
+  - {of: weather, need: "whether there is a gale at a place tonight", why: "a gale throws trees"}
+  - {of: land, need: "stocks on a parcel with draw and add, and the cover", why: "the woods keep their trees there"}
+  - {of: "items", need: "a heat for timber, firewood and charcoal", why: "fuel is counted in heat"}
+contributes:
+  verbs: []
+  crafts: [fell, firewood, cut]
+  items: []
+  resources: [wood, young, dead]
+  signs: "the woods' sight lines (stumps, a thinned wood) are rows in the core signs module"
+  steps: [{when: night, what: "the woods' night", after: [land]}]
+  text: ["forest lore lines in the founders' text (frozen)"]
+webs: []
+open:
+  - "Which kind of forest a parcel is (old forest, managed wood, copse, scrub) is kept only as a key inside the trees' stock record. It is a kind of the parcel, or of the wood, and nothing reads it after seeding except one check."
+  - "fuel.py (heat of fuels, burning from stores) is in my share and placed here because it was split out of the woods' file, but it is the hearth's: it belongs with building (fire) or goods."
+  - "The items timber, firewood and charcoal are rows of the core items table and the crafts' tool and yield numbers are in the woods' rows; the forest kinds' numbers are in a core rows file read by the package. The woods' content is in three places."
+  - "The woods' stocks use the shared stocks dict and the land's writers, but skip the land's nightly regrowth and run their own night. That is the right shape for a feature owning its stock; the other stocks do not have it."
+  - "Wind throw is the only place weather changes the land directly, and it is written inside the woods' night."

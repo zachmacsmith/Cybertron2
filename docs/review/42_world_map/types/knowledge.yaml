@@ -1,0 +1,31 @@
+type: knowledge
+realm: mind
+families: [store]
+what: "The crafts one person knows: for each craft a level, a skill and the counts that move them."
+status: exists
+today: {record: know, owner: cybertron2/engine/knowledge.py, note: "s.know[name][craft]; inner fields are not in the schema lists, so today: none with the path in the note. A basic craft has no record until first practised"}
+links: []
+fields:
+  level:     {level: state, type: "aware | rough | capable | known", unit: null, author: knowledge, today: none, conf: high, note: "know.<name>.<craft>.level; changed only through the learn primitive"}
+  skill:     {level: state, type: float, unit: "multiplier on yield", author: knowledge, today: none, conf: high, note: "know.<name>.<craft>.skill; read by every craft's yield"}
+  source:    {level: state, type: text, unit: null, author: knowledge, today: none, conf: high, note: "know.<name>.<craft>.source: how one came by it ('taught by X', 'from practice')"}
+  since:     {level: state, type: int, unit: day, author: knowledge, today: none, conf: high, note: "know.<name>.<craft>.since"}
+  seen:      {level: bookkeeping, type: int, unit: sightings, author: knowledge, today: none, conf: high, note: "know.<name>.<craft>.seen: three sightings give a rough idea"}
+  practice:  {level: bookkeeping, type: float, unit: "units of practice", author: knowledge, today: none, conf: high, note: "know.<name>.<craft>.practice: where one is on the skill curve"}
+  score:     {level: bookkeeping, type: float, unit: null, author: knowledge, today: none, conf: high, note: "know.<name>.<craft>.score: toward the next level"}
+  tries:     {level: bookkeeping, type: "{ok, failed}", unit: count, author: knowledge, today: none, conf: high, note: "know.<name>.<craft>.tries"}
+  taught:    {level: bookkeeping, type: int, unit: lessons, author: knowledge, today: none, conf: high, note: "know.<name>.<craft>.taught"}
+  last_practised: {level: bookkeeping, type: int, unit: day, author: knowledge, today: none, conf: high, note: "know.<name>.<craft>.practised: day last practised, for fading"}
+  peak:      {level: bookkeeping, type: float, unit: "multiplier", author: knowledge, today: none, conf: med, note: "know.<name>.<craft>.peak: best skill held; teaching reads the teacher's, so arguably state"}
+  wins:      {level: bookkeeping, type: int, unit: count, author: knowledge, today: none, conf: low, note: "know.<name>.<craft>.wins: the older counter, still written for a hard (hunting) craft"}
+  fails:     {level: bookkeeping, type: int, unit: count, author: knowledge, today: none, conf: low, note: "know.<name>.<craft>.fails: as wins"}
+kinds:
+  basic:     {what: "known to everyone without a record; skill within a narrow range", when: "the craft's row says basic and its pack is on", registered_by: knowledge}
+  simple:    {what: "a learning class: quick to learn, likely to succeed untaught", when: "the craft's class", registered_by: knowledge}
+  practised: {what: "a learning class: the default for a trade", when: "the craft's class", registered_by: knowledge}
+  skilled:   {what: "a learning class: slow past half its range without a teacher", when: "the craft's class", registered_by: knowledge}
+  hard:      {what: "the hunt's own curve and counters (the older record)", when: "the craft's row says curve hard", registered_by: wild}
+retire: []
+open:
+  - "Two learning rules live side by side: the newer one (score, practice, classes) and the older one (wins, fails) kept for hunting crafts only. Is hunting to move to the newer rule?"
+  - "A craft's learning class is a separate list of 31 crafts beside the crafts table, with a default for the rest; it should be a column of each craft's row."

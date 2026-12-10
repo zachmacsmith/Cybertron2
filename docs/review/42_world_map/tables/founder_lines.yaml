@@ -1,0 +1,22 @@
+table: founder_lines
+what: "A line of lore a founder starts with: a template in the person's voice, filled from the world as built, dropped where it would be false, at most 40 words."
+status: exists
+today:
+  - "cybertron2/engine/founders.py:NB"        # the neighbour line by the neighbour's livelihood (13 rows)
+  - "cybertron2/engine/founders.py:PREFIXES"  # the 16 template groups (BS base, PE people, HH household, FI fisher, SA salter, FA farmer, HE herder, HU hunter, SM smith, MI miller, BU builder, WO woodsman, BA basket maker, CO cord and nets, TR trader, CT cottager)
+  - "cybertron2/engine/founders.py:SOURCE"    # group -> the source a line is kept under (family lore, a holding)
+rows_today: 185                           # about 170 templates written as functions (not in the inventory, which counts tables), the 13 neighbour rows, the other-village line and the holdings line
+row:
+  id:        {type: "group and number (FA7)", required: true}
+  group:     {type: "a template group", required: true, what: "base, people, household, or a livelihood; decides who is given it"}
+  about:     {type: "a feature", required: false, what: "whose content it is (not recorded today; see features/prompt.yaml content_held_for)"}
+  condition: {type: "a rule on the world as built", required: false, what: "when it would be true and useful; else the line drops, never a stand-in"}
+  words:     {type: "text filled from the world and the feature's tables", required: true, what: "the line; numbers come from the tables it cites (a craft's inputs, an item's keeping, a kind's seasons)"}
+  source:    {type: "family lore | a holding", required: true, what: "how the kept line is marked"}
+  keeper:    {type: bool, required: false, what: "a holding's keeper line (10 today)"}
+  waits_on:  {type: text, required: false, what: "a mechanic not yet built that the line checks for (retting fouling water, timber seasoning, bone)"}
+contributors: {wild: 45, farming: 11, herding: 8, processing: 14, building: 8, gear: 14, woods: 6, stores: 5, households: 6, livelihoods: 22, knowledge: 3, weather: 3, roads: 2, book: 2, body: 1, land: 2}
+consumers: [prompt, livelihoods, memory, world_build]
+open:
+  - "The templates are functions found by their names (two letters and a number), not rows; which feature a line is about is nowhere recorded, and the counts here are estimates by group."
+  - "Which person gets which line is split: the livelihood rows list line ids by band and specialism (livelihoods), the base, people and head's sets are written in the founders' file, and the drop order names single lines by id."

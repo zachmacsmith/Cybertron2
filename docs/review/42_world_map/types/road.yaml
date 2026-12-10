@@ -1,0 +1,29 @@
+type: road
+realm: world
+families: [place, made_thing]
+what: "A way between two places, one stretch a day of its length, each stretch with a terrain and landmarks; a place in its own right while one is on it."
+status: exists
+today: {record: roads, owner: cybertron2/engine/features/roads/state.py}
+links:
+  - {link: leads_to, to: place, today: [roads.a, roads.b], note: "two ends; stretches are counted from a; two-way"}
+  - {link: next_to, to: parcel, note: "where it meets each place: the side and parcels inside roads.ends"}
+fields:
+  days:      {level: structure, type: int, unit: days, author: kernel, today: roads.days, conf: med, note: "its length, the cost of the link; one stretch a day"}
+  track:     {level: fact, type: bool, unit: null, writers: [world_build], today: roads.track, conf: high, note: "a cart can pass; fixed"}
+  way:       {level: structure, type: text, unit: null, author: kernel, today: roads.way, conf: med, note: "how the road is named from its known end while the far place is unknown"}
+  terrain:   {level: fact, type: "one of TERRAIN, or none on a bare road", unit: null, writers: [world_build], today: roads.terrain, conf: high, note: "the default for its stretches"}
+  stretches: {level: fact, type: "[{terrain, landmarks: [{kind, state?}]}]", unit: null, writers: [world_build], today: roads.stretches, conf: med,
+              note: "parts of the road, really things of their own; a landmark's state (a bridge down) can be given by the world file, nothing in the engine changes it"}
+  ends:      {level: fact, type: "{place: {side, parcels, hidden, worn, used}}", unit: null, writers: [world_build, roads.wear_way, roads.grow_back], today: roads.ends, conf: low,
+              note: "mixed: side, parcels and hidden are structure; worn is a fact (a hidden way worn toward a path); used is the day it was last walked, bookkeeping"}
+kinds:
+  track:     {what: "a road a cart can pass", when: "track is true", registered_by: roads}
+  path:      {what: "a road on foot only", when: "track is false", registered_by: roads}
+  bare:      {what: "a road made to hold nothing (no stretches' life, no meetings): a switch for a comparison arm", when: "the optional field bare is set", registered_by: roads}
+  hidden_way: {what: "an end that only those who found it know, until use wears it to a path", when: "an end has hidden", registered_by: roads}
+retire: []
+open:
+  - "A road is not a made thing in the code today: it does not wear, nobody builds or mends one, and its only changing fact is how worn a hidden end is. The ontology lists it under made things; is that intended for later?"
+  - "A stretch is a place in practice (parties, things, traces and herds are at a road and a stretch number). Should the stretch be the type and the road its grouping?"
+  - "The optional switch for a bare road (bare) is in the record but not in the schema's list of fields; it exists only to keep a comparison arm, which the substitute-don't-layer rule (DR-1) says should be named or deleted."
+  - "Where a road meets a place (its ends) is built and read by the layout code, not the roads folder."

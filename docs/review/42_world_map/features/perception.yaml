@@ -1,0 +1,112 @@
+feature: perception
+realm: run
+what: "What reaches a person: the view of the place they stand at, the day's facts there (signs, things, events), and the one noticing rule's roll of who notices what at dawn and in the evening."
+status: core
+today:
+  modules:
+    - cybertron2/engine/here.py          # Here, NodeView, Mind: the only handles verbs, perception and prompts are given
+    - cybertron2/engine/perceive.py      # facts at a place, dawn and evening noticing, attending, beliefs, the day's memory record, notes
+    - cybertron2/engine/signs.py         # the gatherer of signs, plus 18 bundles of rows that belong to other features
+    - cybertron2/engine/rows/senses.py   # NOTICING (the rule's factors) and EVENT_EXTENT (how far a kind of event reaches)
+    - cybertron2/engine/tags.py          # H and T tags for herds and things; names people give them
+    - cybertron2/engine/names.py         # given names for people (really life's and the people generator's)
+records: {}                               # perception keeps nothing in the world; all it stores is in a person's mind (see operations)
+day_record:
+  watch: {level: bookkeeping, what: "who each person spends the day beside (the watch verb); read as the day's attention target, by learning for double sightings, and by the theft settlement"}
+registers_kinds: []
+operations:
+  seed_mind:      {on: mind, changes: [mind.kin, mind.places, mind.today, mind.interests], what: "at world start, give each person what they know of kin, places, roads and customs from their own position"}
+  notice_at_dawn: {on: mind, changes: [mind.today, mind.log], what: "each waking person meets the dawn's events at their place, each by the noticing rule"}
+  notice_in_evening: {on: mind, changes: [mind.today, mind.beliefs, mind.land, mind.log], what: "after work: what concerned one, up to five noticed lines, the attended subject in detail, glimpses of others, being watched, crafts seen done"}
+  learn_place:    {on: mind, changes: [mind.places, mind.kin], what: "being somewhere refreshes what one knows of it, of kin met there, and of a death seen"}
+  # the next three are in perceive.py but write another feature's fields, so `changes` is left empty and the field is named in `writes_others`
+  shut_gate:      {on: parcel, changes: [], writes_others: [parcel.fence], what: "one of the holding household who notices their gate open shuts it; a physical change made inside noticing (land's field)"}
+  close_day:      {on: mind, changes: [mind.today], writes_others: [mind.days, mind.lasting], what: "fold the day's seen, heard, done and said into the mind's day record and its lasting lines (memory's fields)"}
+  keep_notes:     {on: mind, changes: [], writes_others: [mind.notes, mind.pinned], what: "write, pin and forget a person's own notes from their reply (memory's fields)"}
+  give_tag:       {on: run, changes: [run.tag_seq], what: "the next H or T tag for a herd or a thing at a spot"}
+  give_name:      {on: mind, changes: [mind.names], what: "a name for a tagged thing, learnt by the namer, everyone at the place and the namer's household"}
+queries:
+  place_view:     {of: place, gives: "the people, parcels, buildings, herds, things, offers, claims and events at one's place, with one's own body and hands (Here)", askers: [acts, prompt, play, conflict, knowledge]}
+  mind_view:      {of: person, gives: "what a person knows: notes, kin, places, crafts (Mind)", askers: [acts, prompt, knowledge]}
+  facts_at:       {of: place, gives: "every sign, thing line and event true at a place today, each with sense, spot, own plainness and scope", askers: [day, record]}
+  chance_of:      {of: person, gives: "one person's chance of noticing one fact (base x knack x the noticing rule)", askers: [day]}
+  bundle_roll:    {of: any, gives: "the lines of a bundle one observer notices, each row rolled on its own", askers: [conflict, roads, things, wild]}
+  readable:       {of: person, gives: "whether a row marked for those who know a craft (or only those who do not) is read by this person", askers: [wild, roads]}
+  describe_place: {of: place, gives: "a place in words, and the record of it one carries (roads, buildings, parcels, herds)", askers: [prompt, world_build]}
+  resolve_target: {of: place, gives: "what a person's 'attend' or watch names: a person, building, parcel, herd, the place, the village, or nothing", askers: [day]}
+  reached_today:  {of: person, gives: "the lines that reached a person so far today (dawn, noticed, concerned, attended, glimpses, felt, learned, heard)", askers: [prompt, day, memory]}
+  beliefs_lines:  {of: person, gives: "what one last saw of people and buildings not seen today, dated", askers: [prompt]}
+  tag_of:         {of: any, gives: "the tag a text or a known name means, and a message with the names this person knows beside the tags", askers: [acts, herding, things, prompt]}
+reads:
+  - parcel.cover
+  - parcel.res
+  - parcel.fence
+  - parcel.fight
+  - parcel.hunted
+  - parcel.slaughter
+  - building.fire_hit
+  - building.raided
+  - building.theft
+  - building.broke
+  - building.fittings
+  - container.tag
+  - container.hidden
+  - container.body
+  - body.hunger
+  - body.stage
+  - body.guarded
+  - body.slept_out
+  - body.arrived
+  - body.ate_raw
+  - run.events
+  - run.today
+  - weather.visibility
+  - weather.weather_at
+  - things.noticing_chance
+  - knowledge.practised
+requires:
+  - {of: "every feature with signs", need: "its rows (when, sense, text, own, reach, scope) and a context builder for the thing the rows read", why: "signs.py today imports farming, herding, building, roads, life, processing and weather by name and calls each in a fixed order"}
+  - {of: weather, need: "how much a place lets a sense through today (cover, weather, night, masking, smoke, a high crop)", why: "the visibility factor of the noticing rule"}
+  - {of: things, need: "the noticing rule itself: own x visibility x presence x attention x the eye", why: "the rule lives in things.py (spot_chance, presence, steps), not in perception's modules"}
+  - {of: land, need: "the parcel graph (adj) and where each person was today (worked, crossed, next door)", why: "presence, and how far sound and smell carry in steps"}
+  - {of: "kinds of cover", need: "ambient lines (sense, words, salience, a condition) and base sight and sound", why: "read only when attending to the place"}
+  - {of: knowledge, need: "which crafts a person practises; counting a sighting of a craft", why: "knack and expert-only rows; learning by watching"}
+  - {of: mind, need: "a store per person for today's lines, beliefs by subject, kin, places, the log", why: "everything perception writes goes here"}
+contributes:
+  verbs: [watch, name]
+  crafts: []
+  items: []
+  signs: "none of its own by right; today it holds 268 rows in 18 bundles for other features (sky, wild stocks, people, things, carcasses, the night, fights, fires, burials)"
+  steps:
+    - {when: world_start, what: "seed each mind from its own position", after: [world_build]}
+    - {when: dawn, what: "dawn noticing", after: [weather]}
+    - {when: evening, what: "evening noticing and attending", after: [acts]}
+    - {when: night_end, what: "close the day into the mind's record", after: [conflict, body]}
+  text: ["the words of a person's glimpses and of feeling watched (perceive.py)", "age and crowd words (signs.py folk, age_words)"]
+  tables: [signs, noticing]
+webs: [sight, sound, smell, touch_and_traces_at_a_spot]
+sign_gathering_today:                     # how signs.py collects rows, in its fixed order (signs.facts and _aftermath)
+  by_direct_call:
+    weather:  "SKY rows kept in signs.py; context from weather's api (values, cold, snow, storm coming)"
+    farming:  "FM.field_signs, FM.crop_context, FM.sign_view (rows CROP, FIELD in features/farming/signs.py)"
+    herding:  "HG.herd_signs, HG.driven_signs (rows HERD, TRAMPLED, ASTRAY, EMPTY, FENCE, SLAUGHTER, DRIVEN in features/herding/signs.py)"
+    building: "BL.building_signs (rows BUILDING in features/building/signs.py)"
+    roads:    "RD.road_coming (rows ROAD, TRACE, TRAVELLER, PASSING are rolled by roads itself on the road, through bundle_roll)"
+    life:     "status, infants, ages read for PERSON rows kept in signs.py"
+  by_named_hook:
+    wild: "signs.place (11 functions: presence, eaten, mast, loads, sick, when, sites, river, thaw, wary, rare), signs.parcel (traces), signs.parcel_context (ice), signs.facts (the catch carried), signs.practised; a monument's broke_signs (weir)"
+  from_data_rows:
+    land: "each cover's ambient lines (data.COVERS)"
+    things: "THING and CARCASS rows kept in signs.py, read for every thing at the place"
+  from_events: "every event of the day at the place becomes a fact with the event's own sense, salience and tags"
+open:
+  - "All 18 sign bundles left in the central signs file read another feature's state (the sky is weather's, a person's look is body's and life's, things and carcasses are things' and the wild's, the night's and a fight's are conflict's). If they move to their features, perception keeps only the gatherer and the roll. Is that the intended end?"
+  - "The noticing rule (own x visibility x presence x attention x the eye) lives in the things module, and visibility in weather. Should the rule be perception's, with things and weather only answering their own factor?"
+  - "Signs are gathered three different ways today: direct calls to five features in a fixed order, named hooks used only by the wild, and rows read from data. One way (every feature registers bundles with a context builder) would remove perception's imports of other features."
+  - "Noticing shuts an open gate for a member of the holding household. That is a physical act chosen by the engine, not the person; the senses guide forbids writing acts a person did not choose. Keep, or make it a standing rule of the household?"
+  - "A person's given names (names.py) are placed here only because the file was in this share; they belong with life (births) and the people generator."
+  - "The watch verb sets the day's attention, doubles what one learns from seeing a craft done, and is filed in the code under 'learning from others'. Its better home may be knowledge."
+  - "The name verb has two faces: naming an heir or head (households) and naming a tagged herd or thing (tags, here). One verb, two features."
+  - "Touch is a fourth sense in the rows (over 40 rows: cold, wet, a blow, the spade's work) but only sight, sound and smell are named in the design; touch never carries beyond the spot."
+  - "The day's working record lists a key 'heard' that no code writes; what a person heard is kept in their mind's today instead. The key can be retired."
+  - "The place view (Here) has about 150 methods, most of them one-line passes to things, the book, claims and the wild; it is the engine's permission wall rather than perception. Should it be the kernel's?"

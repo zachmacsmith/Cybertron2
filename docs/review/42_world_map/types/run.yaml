@@ -1,0 +1,39 @@
+type: run
+realm: run
+families: []
+what: "the engine's own record of one run inside the world's state: the day counter, the id counter, today's events, the action record, the day's working record and the log of nights"
+status: exists
+today: {record: [day, seq, tag_seq, acts, events, fuse_calls, left, log, today, world_schema], owner: cybertron2/engine/state.py}
+links: []
+fields:      # all are top-level keys of the state, not fields of a record, so each has today: none; the key is the field's name
+  day:          {level: structure, type: int, unit: "days from the run's start (0 is the first)", author: kernel, today: none, conf: high,
+                 note: "top-level key day; set by the dawn step only; every rule reads it"}
+  seq:          {level: bookkeeping, type: int, unit: null, author: kernel, today: none, conf: med,
+                 note: "top-level key seq; one counter for the ids of events, claims, offers, agreements, buildings and remains; bumped in state.py, world.py and by features' own makers, so it has several writers today"}
+  world_schema: {level: structure, type: int, unit: null, author: kernel, today: none, conf: high,
+                 note: "top-level key world_schema; the version of the state's shape (18), written once when the state is made"}
+  events:       {level: state, type: "list of event", unit: null, author: kernel, today: none, conf: high,
+                 note: "top-level key events; today's events, each at a place; emptied at dawn; written only through the event call; read by perception and signs"}
+  acts:         {level: state, type: "list of act record", unit: null, author: kernel, today: none, conf: high,
+                 note: "top-level key acts; the action record (day, actor, verb, craft, for whom, place); grows for the whole run; read by agreements (duties), book, bots, views"}
+  today:        {level: state, type: "map of the 43 day-record keys", unit: null, author: day, today: none, conf: high,
+                 note: "top-level key today; the day's working record, made blank at dawn; each key belongs to a feature (see features/day.yaml day_record_all)"}
+  log:          {level: state, type: "list of night record", unit: null, author: day, today: none, conf: high,
+                 note: "top-level key log; one record a night (who ate, slept where, deaths, weather, fights, farm, life); appended by the night's last part; read by prompt, memory, views, signs"}
+  left:         {level: bookkeeping, type: "list of {by, item, qty, building, day}", unit: null, author: stores, today: none, conf: med,
+                 note: "top-level key left; goods put into another household's store yesterday, told to that household at dawn; written by the settle step in day.py from the day record's key left; really the giving feature's or the stores'"}
+  tag_seq:      {level: bookkeeping, type: "map H|T -> int", unit: null, author: perception, today: none, conf: med,
+                 note: "top-level key tag_seq; the next short tag (H4, T7) for a herd or a thing; written in tags.py; could be the kernel's id service"}
+  fuse_calls:   {level: bookkeeping, type: "map person -> count or day", unit: null, author: conflict, today: none, conf: low,
+                 note: "top-level key fuse_calls; how often each was woken by an urgent call; written in fuse.py only; not read in my modules"}
+kinds:
+  event:        {what: "one thing that happened at a place: id, day, place, kind, actor, target, about, text, salience, tags, sense, concerns, plus free extras", when: "an entry of events", registered_by: kernel}
+  act_record:   {what: "one act done: day, actor, verb, tech, for, node, plus free extras (site, to, item, qty, theft, hidden)", when: "an entry of acts", registered_by: kernel}
+  night_record: {what: "one night: day, cold, weather, ate, short, missed, deaths, slept, hearth, spoiled, fights, departed, care, life, farm, road, fuse, book and what the day's end adds (cost, offers, teaching, thefts)", when: "an entry of log", registered_by: day}
+retire: []
+open:
+  - "The id counter (seq) is bumped directly by several features when they make a thing; should making an id be one kernel call?"
+  - "The replicate's salt (a branch's extra seed) is read from the state by the draw function but is not a declared top-level key of the schema; should it be a field of run?"
+  - "An event's extra keys (tech, holding, dawn, told) and an act record's extras are free-form; should each feature declare the extras it adds?"
+  - "The night record has about 30 keys written by a dozen features into one dict; it is not in the schema at all. Should each feature declare its part of the night record as it does the day record?"
+  - "The key left (gifts found in the morning) is a top-level key only because the day record is wiped at dawn; it could be a one-day mark on the building, owned by stores or exchange."

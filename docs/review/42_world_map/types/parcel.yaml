@@ -1,0 +1,75 @@
+type: parcel
+realm: world
+families: [place]
+what: "A piece of ground inside a place, of one cover and a size in plots, holding stocks; the unit where work is done and things stand."
+status: exists
+today: {record: parcels, owner: cybertron2/engine/owners/parcels.py}
+links:
+  - {link: part_of, to: place, today: parcels.node, note: "its place; fixed when the world is made"}
+  - {link: next_to, to: parcel, today: parcels.adj, note: "two-way list of neighbours; carries no side or cost today: side and height are fields of each parcel, distance is steps"}
+  - {link: part_of, to: water_body, note: "today held twice: the body's list of parcels and the key water_body inside parcels.land; not a field of its own"}
+fields:
+  name:    {level: structure, type: text, unit: null, author: kernel, today: parcels.name, conf: high, note: "people and acts name a parcel by it"}
+  text:    {level: structure, type: text, unit: null, author: kernel, today: parcels.text, conf: low, note: "the world file's words for it; written at seeding, no reader found in the engine"}
+  size:    {level: fact, type: int, unit: plots, writers: [world_build], today: parcels.size, conf: high, note: "fixed; fences, clearing, building ground and holdings all scale by it"}
+  side:    {level: fact, type: "one of centre, north, east, south, west", unit: null, writers: [world_build], today: parcels.side, conf: med, note: "the only position a parcel has inside its place; could be structure"}
+  height:  {level: fact, type: "rank 0 to 3", unit: null, writers: [world_build], today: parcels.height, conf: high, note: "0 river and low wet ground, 1 valley floor, 2 slopes, 3 hilltops; weather turns the mean rank into metres"}
+  ground:  {level: fact, type: "wet, hill or none", unit: null, writers: [world_build], today: parcels.ground, conf: high, note: "what field works it needs (drains, terraces); read by farming only"}
+  land:    {level: fact, type: "block of fixed properties", unit: "elevation m, exposure, texture, held_mm, drain_rate, depth m, base_fertility, river, ford, water_body", writers: [world_build], today: parcels.land, conf: high,
+            note: "only on generated worlds (D4-112); one opaque block today, each key deserves to be a fact of its own; water_body in it is a link"}
+  ecosystem: {level: fact, type: "name of a plant community", unit: null, writers: [world_build], today: parcels.ecosystem, conf: med, note: "fixed; stored only when the wild pack is on; read by the wild's plants only, so it may be the wild's state"}
+  cover:   {level: fact, type: "one of COVERS", unit: null, writers: [land.clear_to_field, land.clear_for_building, woods.thin_or_recover], today: parcels.cover, conf: high, note: "also acts as the parcel's kind"}
+  was:     {level: fact, type: "a cover or none", unit: null, writers: [land.clear_to_field, land.clear_for_building, woods.thin_or_recover], today: parcels.was, conf: low,
+            note: "the cover before the last change; read by woods (scrub that was forest grows back) and one sign; could be derived from the trees' stock and retired"}
+  res:     {level: fact, type: "stocks by key, each {S, K, r, and its rule's own keys}", unit: "per stock (timber, firewood, kg, head)", writers: [world_build, land.draw_stock, land.add_to_stock, land.regrow, land.cap_stock, land.clear_for_building, woods.grow, woods.leave_brash, waters.share_stock, herding.graze, herding.dung, wild.forage, wild.swing_year],
+            today: parcels.res, conf: high, note: "S amount, K the most it bears, r rate a night; one dict for every feature's stocks; see open"}
+  grazed:  {level: fact, type: "{day, head}", unit: head, writers: [herding.graze], today: parcels.grazed, conf: high, note: "head that grazed it tonight; read by farming's stubble; the day inside is bookkeeping"}
+  fence:   {level: state, type: "{kind, level 0 to 2, built, gate, units, mend, pending, since, opened}", unit: "work units", author: land, today: parcels.fence, conf: low,
+            note: "a made thing kept as one field; kind, level and gate are observable, units, mend, pending and since are bookkeeping; today built by farming's code, worn by herding's night, gate shut by perception"}
+  clearing: {level: bookkeeping, type: float, unit: "work units", author: land, today: parcels.clearing, conf: med, note: "work done toward a field; read only by the clearing act; no sign shows half-cleared ground"}
+  clearing_built: {level: bookkeeping, type: float, unit: "work units", author: land, today: parcels.clearing_built, conf: med, note: "work done toward built ground"}
+  hunted:  {level: state, type: "{day, kills: [{by, meat, hide, kind}]}", unit: null, author: wild, today: parcels.hunted, conf: med, note: "a day's mark for signs; names who killed; belongs as a trace, not a parcel field"}
+  slaughter: {level: state, type: "{day, kills: [{beast, herd, by}]}", unit: null, author: herding, today: parcels.slaughter, conf: med, note: "a day's mark for signs; belongs as a trace"}
+  fight:   {level: state, type: "{day, fights: [{by, target, outcome}]}", unit: null, author: conflict, today: parcels.fight, conf: med, note: "a day's mark for signs; belongs as a trace"}
+  meeting: {level: state, type: "{day, by, about, at}", unit: null, author: households, today: parcels.meeting, conf: high, note: "realm society: a meeting called here for tomorrow; written by the verb meet, read by the place view; should leave the parcel"}
+kinds:
+  forest:    {what: "trees, young growth and dead wood as three stocks; hides what is in it", when: "cover is forest", registered_by: woods}
+  scrub:     {what: "young growth and dead wood; a thinned forest, or rough ground", when: "cover is scrub", registered_by: woods}
+  field:     {what: "ground that is sown; farming keeps a crop and soil record for it", when: "cover is field", registered_by: farming}
+  pasture:   {what: "grass stock for grazing", when: "cover is pasture", registered_by: herding}
+  meadow:    {what: "grass stock, cut for hay or grazed", when: "cover is meadow", registered_by: herding}
+  water:     {what: "fish, shallows; may be on a water body", when: "cover is water", registered_by: waters}
+  built:     {what: "ground that buildings stand on; no grass", when: "cover is built", registered_by: building}
+  rock:      {what: "seam and quarry stocks", when: "cover is rock", registered_by: land}
+  heath:     {what: "rough grazing", when: "cover is heath", registered_by: land}
+  moor:      {what: "rough grazing", when: "cover is moor", registered_by: land}
+  fen:       {what: "wet ground, wild plants and fowl", when: "cover is fen", registered_by: land}
+  saltmarsh: {what: "salt and coastal plants", when: "cover is saltmarsh", registered_by: land}
+retire: []
+stocks:      # what parcels.res holds today, by key: what it is and who draws it down
+  plants:  {what: "wild food plants, one pooled stock (older worlds); replaced by the seasonal kinds where the wild pack is on", renewal: fast, drawn_by: "the craft forage; wild animals' foraging"}
+  game:    {what: "huntable game as one pooled stock (worlds without the wild layer)", renewal: threshold, drawn_by: "the craft hunt"}
+  wood:    {what: "standing trees, in timber", renewal: "slow (woods' own night)", drawn_by: "the craft fell; a gale throws some down as dead wood"}
+  young:   {what: "young growth, in firewood", renewal: "young (woods' night; none while beasts are on it)", drawn_by: "the craft cut"}
+  dead:    {what: "dead wood lying, in firewood; fed by shedding, brash and windfall, rots", renewal: "dead (woods' night)", drawn_by: "the craft firewood"}
+  seam:    {what: "ore in the rock; finite", renewal: finite, drawn_by: "the craft mine"}
+  quarry:  {what: "stone; endless", renewal: endless, drawn_by: "the craft quarry"}
+  grass:   {what: "grass, set by cover and size", renewal: fast, drawn_by: "herds grazing; the craft hay; zeroed when cleared for building"}
+  fish:    {what: "fish; on a water body it is the body's one shared record", renewal: "periodic (a run in its seasons)", drawn_by: "the craft angle; set gear; the wild's fish-eaters"}
+  shallows: {what: "fish taken by hand in shallow water", renewal: "shallows (the wild's rule)", drawn_by: "the craft fish by hand"}
+  willow:  {what: "withies on stools", renewal: "willow (the wild's rule; capacity cut and back in spring)", drawn_by: "the craft cut withies"}
+  salt:    {what: "salt at a pan; endless", renewal: endless, drawn_by: "the craft salt pan"}
+  brine:   {what: "brine; endless", renewal: endless, drawn_by: "no craft draws it by this key"}
+  dung:    {what: "dung where beasts stand", renewal: "accrues (herding adds it)", drawn_by: "the craft dung (carting it to a field)"}
+  seasonal_plants: {what: "ten wild plant kinds (wild greens, roots, mushrooms, watercress, samphire, berries, hedge fruit, hazel nuts, acorns, beech mast), each with seasons and a year's factor f", renewal: seasonal, drawn_by: "foraging by people and by wild animals"}
+  wild_kinds: {what: "eighteen wild animal kinds are rows of the resources table but live in the wild layer's store, not on a parcel", renewal: population, drawn_by: "the wild layer"}
+open:
+  - "The stocks dict (res) is one field that every feature writes into under its own keys. Should each stock be a thing of its own (family stock) attached to the parcel by its feature, so that trees are the woods', grass is herding's or the land's, fish the waters'? I classed the whole dict as a fact with many writers, which is honest but hides ten owners."
+  - "A stock's record mixes levels: S is a fact, K and r are the land's fixed capacity and rate, f (a wild plant's year), run_K and the like are the rule's own bookkeeping. They are not split today."
+  - "Farming's record of a parcel (farming.crops) holds things I think are facts of the ground and belong back on the parcel: fertility (the soil's; dung, crops and fallow all change it) and broken (plots of ground broken, which anyone can see). The field works (drains, terraces; works) are a made thing on the ground like a fence, so they should sit wherever the fence sits. crop, dead, last_crop, last_kind, fallow_since, strips and strip_dug read as farming's own state or bookkeeping. shares and held_whole are who holds which plots: society, not land."
+  - "Fertility and broken are kept per holding (a part of a field has its own), so the true unit of soil is the plot or the holding, not the parcel. If soil is a fact of the land, the land needs a finer unit than the parcel, or the fact must be allowed to vary within one."
+  - "The fence is a built thing with a kind, a condition, wear and mending, kept as one field of the parcel and written from three places (farming builds and mends it, herding's night finishes and wears it, perception shuts its gate). Should it be a made thing of its own at the parcel?"
+  - "Four fields are marks a day leaves for the signs (hunted, slaughter, fight, and the head grazed). Three name people. Should they become traces at the parcel, which fade, as the road's traces and the wild's traces already are?"
+  - "A meeting called at a parcel is stored on the parcel. It is a social arrangement and should live with households."
+  - "The fixed land block exists only on generated worlds; hand-written worlds have none and farming falls back to a fertility of 1. Should every parcel carry the block?"
+  - "The previous cover (was) is kept so a thinned forest can grow back. It could be read from the trees' stock instead."

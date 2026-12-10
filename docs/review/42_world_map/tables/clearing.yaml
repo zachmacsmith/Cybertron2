@@ -1,0 +1,14 @@
+table: clearing
+what: "By cover: the work a unit of size takes to clear to a field, the fertility the new field starts at, and the work to clear to built ground."
+status: exists
+today: ["cybertron2/engine/rows/clearing.py:CLEARING"]
+rows_today: 5
+row:
+  cover:     {type: "a cover", required: true, what: "meadow, pasture, scrub for a field; field, pasture, meadow, scrub for building"}
+  to_field:  {type: number, required: false, what: "units of work a unit of size"}
+  fertility: {type: number, required: false, what: "a multiplier on the land's base fertility, unless the land gives its own"}
+  to_built:  {type: number, required: false, what: "units of work a unit of size"}
+contributors: {land: 4}
+consumers: [acts, farming, land]
+open:
+  - "These are three columns of the covers table kept as a table of their own, laid out by purpose rather than by cover."

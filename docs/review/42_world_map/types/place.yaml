@@ -1,0 +1,22 @@
+type: place
+realm: world
+families: [place, grouping]
+what: "A named place (a village, a camp, a wild spot) that groups parcels; people are at a place, roads join places, and weather is drawn for each place."
+status: exists
+today: {record: nodes, owner: "cybertron2/engine/world.py (seed_places); no owner module"}
+links:
+  - {link: leads_to, to: place, note: "through a road (roads.a, roads.b); a place holds no list of its roads"}
+fields:
+  name:       {level: structure, type: text, unit: null, author: kernel, today: nodes.name, conf: high}
+  text:       {level: structure, type: text, unit: null, author: kernel, today: nodes.text, conf: low, note: "the world file's words for the place; written at seeding, no reader found in the engine"}
+  xy:         {level: fact, type: "[x, y]", unit: "km, y north", writers: [world_build], today: nodes.xy, conf: high,
+               note: "present only where the generator gives it; read for a road's heading; the weather reads the same numbers from the world file, not from here"}
+  unexplored: {level: state, type: bool, unit: null, author: world_build, today: nodes.unexplored, conf: low,
+               note: "not physical: marks a place nobody knows until they go or are told; a starting condition of knowledge kept on the place"}
+kinds: {}
+retire: []
+open:
+  - "A place's height in metres (elevation) is in the world file and the weather reads it from there; it is not in the state. The state holds only each parcel's height rank. Should elevation be a fact of the place?"
+  - "The engine holds very little geometry: a place may have a point in km; a parcel has neighbours, one of five sides and one of four height ranks, and no position; a road has a length in days. Anything finer is a presentation choice."
+  - "The flag for an unexplored place is about what people know, kept on the place. Should it move to knowledge (nobody starts knowing it) so the place holds only physical facts?"
+  - "There are no kinds of place today; a road is also treated as a place (people and things are at it, weather is read at it)."

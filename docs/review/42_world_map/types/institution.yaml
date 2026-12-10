@@ -1,0 +1,28 @@
+type: institution
+realm: society
+families: [record, grouping]
+what: "A standing group of people with a head and rules of its own; today only the household."
+status: exists
+today: {record: institutions, owner: "cybertron2/engine/world.py (p_found, p_admit, p_leave, p_office); read through cybertron2/engine/state.py"}
+links:
+  - {link: member_of, to: person, today: institutions.members, note: "a list of names on the institution; the dead stay listed and are filtered on read"}
+fields:
+  kind:       {level: structure, type: "one of: household", unit: null, today: institutions.kind, conf: high, note: "only 'household' is ever written"}
+  name:       {level: structure, type: text, unit: null, today: institutions.name, conf: med, note: "'the Smiths'; set at founding or seeding, never changed; the id is a separate bare name"}
+  offices:    {level: state, type: "map office -> person; only 'head' is used", unit: null, author: households, today: institutions.offices, conf: high,
+               note: "written by p_admit, p_leave, p_found, p_office in world.py, and directly by life.py on a death (bypasses the primitive)"}
+  rules:      {level: state, type: "map: admit (head|members), grant (members|...), inheritance (eldest|partible|household)", unit: null, author: households,
+               today: institutions.rules, conf: high, note: "set at seeding or founding only; no verb changes it. Not the book's rules"}
+  heir:       {level: state, type: "a person, or none", unit: null, author: households, today: institutions.heir, conf: high, note: "named by the head (verb name); cleared by life.py when the heir dies"}
+  succession: {level: state, type: "{until: day, named: {member: choice}} while a naming is under way, else absent", unit: day, author: households,
+               today: institutions.succession, conf: med, note: "opened by life.py on a head's death, votes by verb name, closed by life.py at dawn; shown to members, so state not bookkeeping"}
+  order:      {level: state, type: "{what: a craft, at: place name, node} or none", unit: null, author: households, today: institutions.order, conf: med,
+               note: "the head's standing work for the household's children; read by life (children's work) and the bots"}
+  model:      {level: bookkeeping, type: "an LLM model id", unit: null, author: play, today: institutions.model, conf: low,
+               note: "casting, not society: which model a household's grown members get; read by life.py's casting. Belongs with the run's cast"}
+kinds:
+  household: {what: "people who share stores, homes and a head; the unit rights and meals are read through", when: "kind is household", registered_by: households}
+open:
+  - "The household's model (which LLM plays its members) is stored on the society record; it is a fact about the run's cast and should move there."
+  - "A household's three standing rules (who admits, who may let others in, how the dead's claims pass) can only be set when the world is made; no act changes them. Is that intended?"
+  - "Members are a list on the household, and a person's household is found by searching every household; the dead are never removed from the list."

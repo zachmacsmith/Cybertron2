@@ -1,0 +1,14 @@
+table: terrains
+what: "The terrain of a road's stretch: how much it lets sight and sound through and how likely two parties on it are to meet."
+status: exists
+today: ["cybertron2/engine/rows/roads.py:TERRAIN"]
+rows_today: 7
+row:
+  name:  {type: text, required: true, what: "plain, farmland, woodland, marsh, hills, mountain, river valley"}
+  sight: {type: "share 0 to 1", required: true}
+  sound: {type: "share 0 to 1", required: true}
+  meet:  {type: "chance", required: true, what: "that crossing parties meet on it"}
+contributors: {roads: 7}
+consumers: [roads, weather, perception]
+open:
+  - "A road terrain and a parcel cover answer the same questions (sight, sound) from two tables; visibility looks a name up in covers, then here. Should a stretch simply have a cover?"

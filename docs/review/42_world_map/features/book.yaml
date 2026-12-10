@@ -1,0 +1,79 @@
+feature: book
+realm: society
+what: "The household book and a person's own: standing rules in a fixed grammar that sort arriving goods, hold back a floor, order and share the meal, and spend spare units on chores."
+status: core
+today:
+  modules: [cybertron2/engine/book.py]
+  note: "One file, already written as one unit. Hooked from world.py (seed_book: install; the book primitive), night.py (the meal, shares, floors), day.py (spare units after the plans), evening.py and prompt.py (what each sees), verbs.py (the rule verb, and drawing from a store through free and held)."
+records:
+  rule:
+    on: book
+    when: "always; a book is a numbered list of rules"
+    note: "inner shape of books[key].rules; not in the schema's field lists; cybertron2/engine/book.py (read, set_fallback)"
+    fields:
+      "n":      {level: structure, type: "the rule's number in its book", today: none, conf: high}
+      rule:     {level: structure, type: "one of set, keep, first, share, do", today: none, conf: high, note: "the rule's kind"}
+      for:      {level: structure, type: "household | me", today: none, conf: high}
+      words:    {level: state, type: "the person's own sentence", today: none, conf: high, note: "shown beside the engine's reading, never read by a rule"}
+      name:     {level: state, type: "a set's name", today: none, conf: high}
+      people:   {level: state, type: "list of people or sets", today: none, conf: high}
+      places:   {level: state, type: "list of buildings or places", today: none, conf: high}
+      goods:    {level: state, type: "an item, a kind of goods, a named set, or an ordered list", today: none, conf: high}
+      in:       {level: state, type: "a building or a container in one, in words", today: none, conf: high}
+      at_least: {level: state, type: "a number or all", unit: "the item's unit", today: none, conf: high, note: "stored under the key 'at least'"}
+      order:    {level: state, type: "list of people or sets, fed first when short", today: none, conf: high}
+      who:      {level: state, type: "a person, a set, or whoever has time", today: none, conf: high}
+      qty:      {level: state, type: "a fraction of a full meal", today: none, conf: high}
+      act:      {level: state, type: "an ordinary act, or up to three (acts)", today: none, conf: high, note: "stored as act or acts"}
+      when:     {level: state, type: "a condition object (an amount, a process state, arrives, season, seen, starving, home)", today: none, conf: high}
+      unless:   {level: state, type: "a condition object", today: none, conf: high}
+      standing: {level: state, type: bool, today: none, conf: high, note: "marks one's standing fallback, set from the reply's fallback field"}
+      set_day:  {level: bookkeeping, type: day, unit: day, today: none, conf: high, note: "newer rules come before older"}
+      set_by:   {level: bookkeeping, type: "a person", today: none, conf: high}
+day_record:
+  book: {level: bookkeeping, what: "what the rules did today: fired, partly done, missed, gone against, and each one's units left as rest"}
+registers_kinds: [book.household, book.person]
+operations:
+  set_rule:     {on: book, changes: [book.rules, book.n], what: "a rule is set or changed in one's own book, or by the head in the household's; free, at any time or in the evening"}
+  drop_rule:    {on: book, changes: [book.rules], what: "a rule is dropped by its number"}
+  propose:      {on: book, changes: [book.proposals], what: "a member's rule for the household is put to the head"}
+  set_fallback: {on: book, changes: [book.rules, book.n], what: "the reply's fallback becomes one's standing rule for spare time, until changed"}
+  sort_arrival: {on: container, changes: [], what: "goods coming into a household's store are moved to the store a keep rule names for them", note: "a hook after goods are created in a store"}
+  spend_spare:  {on: person, changes: [person.chore_carry], what: "after everyone's plan, each one's spare units go to their own do rules, then the household's, each an ordinary act; cascades up to three rounds; the day's record is written"}
+  note_against: {on: book, changes: [], what: "an act that goes against a household rule is recorded for the day"}
+queries:
+  rules:        {of: book, gives: "a book's rules as read today (old records converted or dropped)", askers: [households, prompt, body]}
+  keeps:        {of: building, gives: "what a household's keep rules say lives in a building", askers: [stores, prompt]}
+  held:         {of: container, gives: "how much of an item in a container a keep rule holds back from eating, drawing and use; and what is free", askers: [body, goods, acts]}
+  meal:         {of: person, gives: "for tonight's meal: what is eaten first, this person's share of a full meal, what to skip", askers: [body]}
+  meal_order:   {of: institution, gives: "the order in which a household's people are fed when food is short", askers: [body]}
+  holds:        {of: any, gives: "whether a condition holds for a household at a place (an amount, a process state, a season, a sighting, someone starving, someone home)", askers: []}
+  reading:      {of: book, gives: "the engine's reading of a rule in words", askers: [prompt]}
+  rules_shown:  {of: person, gives: "the rules block of the prompt, the morning's lines and the day's record in words", askers: [prompt, households]}
+  goods_kinds:  {of: any, gives: "the kinds of goods a rule may name, with what the packages add", askers: [prompt]}
+  seen:         {of: institution, gives: "whether anyone of the household noticed a named sighting today (the run, frost, the river rising, rats)", askers: []}
+reads: [container.goods, container.kind, container.of, building.stock, building.node, building.fittings, building.fire, body.at, body.alive, body.stage, body.hunger,
+        households.household_of, households.head, households.members, claims.claims_on, claims.takeable, processing.state_of, stores.room_for, mind.today]
+requires:
+  - {of: goods, need: "a hook after goods are created in a container, and moving goods", why: "sorting arrivals by keep rules"}
+  - {of: acts, need: "to run an ordinary act for a person and know its units", why: "do rules"}
+  - {of: processing, need: "the state of a vessel or rack (done, in process, fire out)", why: "conditions on a process"}
+  - {of: stores, need: "room left in a store for an item", why: "keep rules move only what fits"}
+  - {of: perception, need: "what each person noticed today, as text", why: "the 'seen' conditions match words in what was noticed"}
+  - {of: claims, need: "which buildings a household holds", why: "a rule may only name the household's own places"}
+contributes:
+  verbs: [rule]
+  goods_kinds: [fish, meat, grain, fuel, fresh food, keeping food, fodder]
+  steps:
+    - {when: day, what: "spare units are spent by the rules, after every plan", after: [acts]}
+    - {when: night, what: "the meal reads first, share and keep", after: [conflict]}
+  text: ["the rules grammar shown in the prompt (GRAMMAR and the field forms)", "the morning's and evening's lines of what the rules did"]
+webs: []
+open:
+  - "Physics asks society: the night's meal asks the book what is eaten first, how big each person's share is, in what order people are fed, and what may not be eaten (the body's eating rule calls the book)."
+  - "Physics asks society: drawing or using goods from a store is limited by the floor a keep rule sets (the goods rule asks the book what is free)."
+  - "Physics asks society: goods arriving in a store are moved on to another store by a keep rule, inside the goods' own create step."
+  - "A rule's 'seen' condition (the run, frost, the river rising, rats) is decided by searching the text of what the household noticed today for trigger words, not by reading the state; the trigger words are kept in the book's file though they are the wild's, the weather's and the waters' signs."
+  - "The list of acts a rule may not do repeats the verb table's free verbs by hand."
+  - "The book needs a small count on the person (a fraction of a unit of chores carried to the next day), kept in the people record."
+  - "The rule verb is still read, but rules now come in the reply's own 'rules' field; the verb is a second way in."

@@ -1,0 +1,18 @@
+table: fences
+what: "A kind of fence round a parcel: what a whole one takes, the chance a herd gets through it by its condition, whether it decays and what mending keeps it."
+status: exists
+today: []          # cybertron2/engine/rows/enclosure.py:FENCES has two rows, below the inventory's four-row threshold, so it is not keyed there
+rows_today: 2
+row:
+  kind:    {type: text, required: true, what: "wood, stone"}
+  inputs:  {type: "{item: amount}", required: true, what: "materials for a parcel of size 1; scaled by the square root of size"}
+  units:   {type: number, required: true, what: "work for a parcel of size 1"}
+  through: {type: "{level: chance a day}", required: true}
+  decays:  {type: bool, required: true}
+  mend:    {type: "share of the build a year", required: true}
+  kept:    {type: share, required: false, what: "of the build left to repair from when it falls"}
+  led:     {type: "a craft", required: false, what: "the work counts only on a day someone who knows this works on it"}
+  words:   {type: "[short, long]", required: true}
+contributors: {land: 2}
+consumers: [land, farming, herding, wild, world_build]
+open: []

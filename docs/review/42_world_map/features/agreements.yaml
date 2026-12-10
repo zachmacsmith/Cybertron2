@@ -1,0 +1,59 @@
+feature: agreements
+realm: society
+what: "Agreements and their legs: what is owed, settling it each day where payer and payee meet, arrears, release."
+status: core
+today:
+  modules: [cybertron2/engine/agreements.py]
+  note: "The file also holds exchange's offers. Written through p_agree, p_leg, p_close_agreement and seeded in seed_agreements (world.py); the verb release is _release in verbs.py."
+records:
+  leg:
+    on: agreement
+    when: "always; an agreement is a list of legs"
+    note: "inner shape of agreements.legs (and of offers.give and offers.get before they are taken); not in the schema's field lists; cybertron2/engine/agreements.py"
+    fields:
+      from:     {level: structure, type: "a person or household", today: none, conf: high}
+      to:       {level: structure, type: "a person or household", today: none, conf: high}
+      item:     {level: state, type: "an item", today: none, conf: high}
+      qty:      {level: state, type: number, unit: "the item's unit", today: none, conf: high}
+      when:     {level: state, type: "{now} | {by: day} | {every: n, times: k, next: day}", unit: day, today: none, conf: high, note: "next moves on as instalments fall due"}
+      paid:     {level: state, type: "count of instalments paid or fallen due (0 or 1 for a single payment)", today: none, conf: med, note: "also raised when an instalment falls due unpaid; the shortfall is in arrears"}
+      arrears:  {level: state, type: number, unit: "the item's unit", today: none, conf: high, note: "shown to both parties"}
+      prepaid:  {level: bookkeeping, type: number, unit: "the item's unit", today: none, conf: high, note: "gifts credited before a promise's day"}
+      work:     {level: state, type: "days of work owed", unit: days, today: none, conf: high}
+      done:     {level: state, type: "days of work counted", unit: days, today: none, conf: high, note: "recounted each day from the acts done for the payee"}
+      by:       {level: state, type: "last day for the work", unit: day, today: none, conf: med, note: "stored and shown; nothing happens when it passes"}
+      "on":     {level: state, type: "words: what the work is for", today: none, conf: high, note: "a note as agreed; not enforced"}
+      plots:    {level: state, type: "whole number of plots", unit: plots, today: none, conf: high}
+      of:       {level: state, type: "the parcel's name", today: none, conf: high}
+      parcel:   {level: structure, type: "the parcel", today: none, conf: high}
+      released_by: {level: bookkeeping, type: "a person", today: none, conf: med, note: "who counted the debt paid"}
+day_record: {}
+registers_kinds: [agreement.done_at_once, agreement.standing, agreement.seeded_debt]
+operations:
+  strike:   {on: agreement, changes: [agreement.legs, agreement.status], what: "an accepted offer becomes an agreement between giver and getter, witnessed by those present"}
+  settle:   {on: agreement, changes: [agreement.legs, agreement.status], what: "at the end of the day's work each leg due or in arrears is paid where payer and payee are at one place, from what the payer carries or may take; else it goes into arrears; work legs count days worked for the payee"}
+  credit:   {on: agreement, changes: [agreement.legs, agreement.status], what: "goods given or left by a debtor to a creditor are counted against their open legs, oldest agreement first"}
+  release:  {on: agreement, changes: [agreement.legs, agreement.status], what: "whoever is owed counts a debt as paid"}
+  seed_debts: {on: agreement, changes: [agreement.legs, agreement.status], what: "the debts a world begins with"}
+queries:
+  owed_lines: {of: person, gives: "each open leg of the agreements one or one's household is party to, in words", askers: [prompt]}
+  read_legs:  {of: agreement, gives: "legs read from what a person wrote ('2 bread', '1 tool by day 10', 'work 2 days', '2 plots of Long Field')", askers: [exchange]}
+  leg_words:  {of: agreement, gives: "a leg in words, from one party's side", askers: [prompt, exchange]}
+  mine:       {of: person, gives: "the agreements a person, their household or its members are party to", askers: [acts, prompt]}
+reads: [container.goods, container.kind, container.of, building.node, body.alive, body.at, run.acts, claims.claims_on, claims.party_store, claims.takeable,
+        households.household_of, households.members, households.head, farming.holdings]
+requires:
+  - {of: goods, need: "a hook after every move of goods, with who caused it and by which verb", why: "paying a debt is a give; the credit is taken from the move itself"}
+  - {of: acts, need: "the record of each act and whom it was done for", why: "work legs are met by days worked for the payee"}
+  - {of: kernel, need: "the calendar", why: "'by autumn day 8' is read as a run day"}
+contributes:
+  verbs: [release]
+  steps: [{when: evening, what: "legs due are settled after the day's work", after: [acts]}]
+  text: ["the agreements lines of the prompt"]
+webs: []
+open:
+  - "A leg's shape is not in the world schema, though it is the most structured record society has (five sorts of leg: goods now, a promise by a day, instalments, days of work, plots of land)."
+  - "A work leg's last day and what the work was 'for' are stored and shown but never enforced; an unpaid promise only grows arrears. There is no breach."
+  - "Physics asks society, in reverse: every move of goods in the world is hooked to see whether it pays a debt. The hook reads who caused the move and which verb, which the kernel must keep providing."
+  - "Paying a household means reaching a building it holds at the place; the test scans every building's claims each time."
+  - "The verb for counting a debt paid (release) writes only agreements; it is listed under exchange by default and is moved here."

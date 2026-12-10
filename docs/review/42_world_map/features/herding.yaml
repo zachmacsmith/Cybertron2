@@ -1,0 +1,114 @@
+feature: herding
+realm: world
+what: "Herds of kept beasts: watching, milking, slaughter, driving, wandering and straying, splitting, the road, pack oxen, feeding, hunger, calving, dung."
+status: carved
+today:
+  modules:
+    - cybertron2/engine/features/herding/__init__.py
+    - cybertron2/engine/features/herding/api.py
+    - cybertron2/engine/features/herding/herds.py
+    - cybertron2/engine/features/herding/husbandry.py
+    - cybertron2/engine/features/herding/place.py
+    - cybertron2/engine/features/herding/road.py
+    - cybertron2/engine/features/herding/rows.py
+    - cybertron2/engine/features/herding/signs.py
+    - cybertron2/engine/features/herding/state.py
+    - cybertron2/engine/rows/animals.py
+records: {}                    # herding keeps no record of its own: all its fields are on the herd type
+day_record: {}                 # it appends finds and splits to the roads' key `road`, which it does not own
+registers_kinds: [herd.cattle, herd.pack_ox, herd.strays, herd.lost_herd]
+operations:
+  seed:          {on: herd, changes: [herd.kind, herd.name, herd.base_name, herd.tag, herd.cows, herd.oxen, herd.bulls, herd.young, herd.count, herd.in_milk, herd.home], what: "The herds of a world file made, on a parcel or lost on a road, each given its tag."}
+  keep_watch:    {on: herd, changes: [herd.watched, herd.herders], what: "Someone herds it today (the craft herd) or watches it by day or night: it does not wander, and each herder holds about 30 head."}
+  milk:          {on: herd, changes: [herd.milked], what: "Cows in milk milked today, up to six a unit of work; the milk goes to the milker."}
+  slaughter:     {on: herd, changes: [herd.cows, herd.oxen, herd.bulls, herd.young, herd.in_milk, herd.count, parcel.slaughter], what: "One beast killed for meat, hide and tallow; the parcel keeps a mark of it for its signs."}
+  drive:         {on: herd, changes: [herd.home, herd.cows, herd.oxen, herd.bulls, herd.young, herd.in_milk, herd.count, herd.driven, herd.with, herd.pack, herd.name, herd.tag], what: "Beasts moved to another parcel of the place: the whole herd settles there, or part becomes a herd of its own or joins one held the same way."}
+  wander:        {on: herd, changes: [herd.home], what: "An unwatched herd no shut fence holds walks toward better feed, a ripe crop or water, and may walk home at dusk (moves it between parcels)."}
+  trample:       {on: herd, changes: [herd.ate], what: "In a crop each head eats and treads down about a hundredth of it a day; the loss is taken from the crop through farming's operation."}
+  stray_at_dawn: {on: herd, changes: [], what: "A world file's incident: the herd breaks into a named field at dawn and eats a set amount of its crop."}
+  take_road:     {on: herd, changes: [herd.pos, herd.lost], what: "From a parcel where a road leaves, a wandering herd may take the road and is lost on its first stretch."}
+  drift_on_road: {on: herd, changes: [herd.pos, herd.cows, herd.oxen, herd.bulls, herd.young, herd.in_milk, herd.count, herd.gone, herd.lost, herd.strayed_in, herd.with], what: "A loose herd on a road each night: beasts die (leaving carcasses), it moves a stretch, comes off an end home or as a stray, or is gone for good."}
+  split:         {on: herd, changes: [herd.cows, herd.oxen, herd.bulls, herd.young, herd.in_milk, herd.count, herd.split_of, herd.split_day, herd.name, herd.tag, herd.with], what: "A group breaks off a herd with more head than the people with it can hold."}
+  rejoin:        {on: herd, changes: [herd.cows, herd.oxen, herd.bulls, herd.young, herd.in_milk, herd.count], what: "A group that split off is one herd with its parent again (same parcel and holders, or rounded up on the road)."}
+  go_with_party: {on: herd, changes: [herd.with, herd.pos], what: "A found or driven herd goes with a travelling party, is driven a stretch, follows it each morning and arrives with it."}
+  lead_ox:       {on: herd, changes: [herd.pack, herd.with, herd.name, herd.pos, herd.oxen, herd.count, herd.tag], what: "One ox split off its herd and led on the road as a pack beast; it grazes the stretch or eats hay from the load."}
+  let_go:        {on: herd, changes: [herd.with, herd.pack], what: "A led beast turned out, or its leader gone: an ordinary herd where it stands."}
+  feed:          {on: herd, changes: [herd.hungry, herd.in_milk, herd.births, herd.young, herd.last_calf, herd.cows, herd.oxen, herd.bulls, herd.count], what: "The herds' night: what it ate in a crop, grass, then fodder from its holders' stores; then hunger, starving (a carcass left), calving and milk drying off."}
+  graze:         {on: parcel, changes: [parcel.res, parcel.grazed], what: "Part of the night's feeding: grass drawn from the parcel the herd stands on, and the head out on it tonight marked on the parcel (stalled beasts not counted)."}
+  dung:          {on: parcel, changes: [parcel.res], what: "Part of the night's feeding: dung dropped where the herd stands, more of it kept where beasts are stalled."}
+  lose:          {on: herd, changes: [herd.cows, herd.oxen, herd.bulls, herd.young, herd.in_milk, herd.count], what: "Beasts of a class gone (killed by a predator, dead of sickness); the wild calls this."}
+  sicken:        {on: herd, changes: [], what: "Its sickness record set (herd.ill, which is the wild's state); a pass-through the wild calls, since only herding may write a herd."}
+queries:
+  head:           {of: herd, gives: "how many beasts, by class and in all, and the words for it ('6 cows, 1 bull (4 in milk)')", askers: [wild, perception, prompt, world_build]}
+  herds_at:       {of: place, gives: "ids and names of the herds at a place or on one parcel, living only if asked", askers: [farming, acts, perception, prompt, wild]}
+  where:          {of: herd, gives: "its place, parcel and home pasture", askers: [acts, farming, perception]}
+  herd_meant:     {of: place, gives: "the herd here a word means (a tag, a known name, its name, kind, 'the herd')", askers: [acts, perception]}
+  grazing_at:     {of: place, gives: "(head, kind, parcel) of each herd standing on a parcel", askers: [woods, land]}
+  watched_today:  {of: herd, gives: "whether someone herded or watched it today, and how many head the people with it hold", askers: [wild, acts]}
+  working_beasts: {of: place, gives: "herds here with enough beasts of a class to work (a plough team), and whether they are one's own or free to use", askers: [farming]}
+  not_ready:      {of: parcel, gives: "why herding, milking or slaughter cannot be done on this parcel now", askers: [farming, knowledge]}
+  fence_odds:     {of: parcel, gives: "the chance a day a herd gets through the fence round a parcel, in or out", askers: [herding]}
+  parcel_draw:    {of: parcel, gives: "how strongly a parcel draws a herd by day (grass, a standing crop, water when hungry)", askers: [herding]}
+  held_by:        {of: herd, gives: "the herds that given holders have a claim on, at a place or on a parcel", askers: [acts, perception]}
+  carry_capacity: {of: body, gives: "what a person can carry, counting a pack ox led", askers: [roads, acts, prompt, record]}
+  pack_ox_for:    {of: place, gives: "a herd here with an ox one could lead (one must carry a harness), and the beasts one is leading", askers: [acts, wild, roads, perception]}
+  notice_chance:  {of: herd, gives: "the chance a traveller notices a loose herd on a stretch, five times more when searching for it", askers: [roads]}
+reads:
+  - parcel.cover
+  - parcel.name
+  - parcel.res
+  - parcel.fence
+  - parcel.size
+  - farming.standing
+  - farming.main_crop
+  - road.days
+  - road.ends
+  - building.fittings
+  - body.transit
+  - weather.cold
+  - weather.visibility
+  - weather.values
+  - land.steps_between
+  - land.fence_need
+requires:
+  - {of: farming, need: "the question 'what crops stand on this parcel' (each with what is left, its area and its ripe day)", why: "a crop draws a herd and is what it eats and tramples"}
+  - {of: farming, need: "an operation 'a herd ate and trampled this much of this holding's crop', and the crop-reaping primitive for the dawn incident", why: "herding does not write a crop; it still calls farming twice to take from one"}
+  - {of: land, need: "grass and dung as stocks of a parcel; operations to draw grass, add dung, mark the head that grazed, mark a slaughter, and set a fence", why: "feeding, dung and the grazed mark are written on the parcel, not on the herd"}
+  - {of: land, need: "the fence record of a parcel (kind, level, gate, mending) and the table of fence kinds with their odds", why: "a fence holds a herd at its odds; herding runs the fences' night"}
+  - {of: building, need: "the share of a herd that the holders' stalls house in winter", why: "stalled beasts need less fodder, keep more dung and do not graze"}
+  - {of: goods, need: "using up fodder items from stores, most perishable first; making meat, hide and tallow", why: "fodder when grass runs short; the yield of a slaughter"}
+  - {of: claims, need: "who has a claim on a herd and on a building", why: "fodder comes from the holders' stores; trampling is marked with the herd's holders; herds 'held the same way' join"}
+  - {of: things, need: "leaving a carcass at a parcel or by a road", why: "a beast that starves or dies on the road lies where it fell"}
+  - {of: roads, need: "a road's stretches, their cover, and its ends at each place", why: "herds drift, are found and driven along stretches"}
+  - {of: weather, need: "cold, temperature, wind and rain at a place, and how far one can see", why: "gadding on hot still days, calving in the cold, noticing a herd on the road"}
+  - {of: memory, need: "a slot in a person's mind for the beasts they know of", why: "what one knows of one's household's beasts is remembered, not read from the state"}
+contributes:
+  verbs: [drive]
+  crafts: [herd, milk, slaughter]
+  items: [milk, meat, hide, tallow, dung]
+  signs: "59 rows in eight tables of herding's signs file (the herd, a trampled crop, beasts astray, an empty pasture, fences, slaughter, a drive), sight, sound, smell and touch"
+  steps:
+    - {when: night, what: "the fences' night (land's operation wear_fence, run from herding's file); herds split; herds wander, trample, take the road; road herds drift; split groups rejoin", after: [farming]}
+    - {when: night, what: "herds feed, starve, calve, give less milk, drop dung, mark the parcel grazed", after: [land]}
+    - {when: morning, what: "herds with a party follow it; pack oxen graze or eat hay", after: []}
+    - {when: dawn, what: "a world file's incident: a herd breaks into a crop", after: []}
+  text: ["the words for a herd by class", "the refusals of drive, milk, herd and slaughter", "the night calls for a herd found on the road and a group breaking off (drive on, drive back, accompany, leave, go after, let go)"]
+  content_today:
+    drive_verb_row: "herding/rows.py (its own), read into the central verb table"
+    craft_rows: "herd, milk and slaughter are rows of the central crafts table (data.py); milk is tagged as the farming pack's, herd and slaughter have no pack"
+    craft_dispatch: "the acts themselves are herding's own (husbandry.py) and registered with the verb table directly; only 'can it be done now' is still asked through farming"
+    parameters: "wandering, splitting and road numbers in rows/animals.py; breeding, milk, dung and starving numbers in the world's parameters under 'cattle'"
+    fences_night: "the nightly finishing, mending and yearly decay of every fence is in herding's herds.py; mapped as land's operation wear_fence, so it is not among herding's operations here"
+    fence_rows: "the table of fence kinds is in rows/enclosure.py (another area); the fence and gate crafts are dispatched by farming"
+    slaughter_yields: "meat, hide and tallow by class sit inside the slaughter craft row, and the carcass rules read them from there"
+webs: []
+open:
+  - "The brief said herd, milk and slaughter are still dispatched inside farming's main file; at this checkout they are not: herding's own file runs them. What remains in farming is the readiness check, which farming answers for cattle work by asking herding."
+  - "The milking craft is a row of the central crafts table marked as belonging to the farming pack, so a world with farming switched off has herds that cannot be milked; herd and slaughter carry no pack. All three should be herding's rows."
+  - "Fences are split three ways: the fence record is the parcel's, building and mending one and opening the gate are farming's acts, and the fences' night (finishing, mending, yearly decay) is run by herding. One feature should own a fence; land or building looks nearer than either."
+  - "Herding asks the claims who holds a herd in five rules (fodder stores, winter stalls, who is blamed for trampling, joining herds held the same way, whose beasts one may work with unasked). Physics asking whose something is breaks the design's rule; say whether fodder and stalls should instead be given to a herd by a standing arrangement."
+  - "A herd found on the road gives the finder's household a claim on it; that is society's act living in herding's road file."
+  - "What a person carries (pack, cart, pack ox) is answered by herding because of the pack ox; the question belongs to the body or to roads, with herding adding the ox."
+  - "Grass eaten, dung dropped and the head that grazed are three things herding writes on a parcel each night; the first two go into the parcel's one resources field, so the map cannot name them separately until the land mapper splits it."
+  - "The wild reads herd records directly in several places (where herds stand, whether watched, whether led) and writes sickness through herding; herding's interface says nothing outside reads a herd record."
+  - "Cattle is the only kind and its classes, yields and rates are spread over the code, one parameter block, the slaughter craft row and the world's parameters; a kinds-of-beast table would hold them."

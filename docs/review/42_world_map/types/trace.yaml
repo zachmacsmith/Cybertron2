@@ -1,0 +1,26 @@
+type: trace
+realm: world
+families: [mark]
+what: "Something a party leaves on a stretch of road (tracks, ruts, ashes, the marks of a fight) that later travellers may notice until it fades."
+status: exists
+today: {record: traces, owner: "cybertron2/engine/world.py (p_traces); written by cybertron2/engine/features/roads/roads.py"}
+links:
+  - {link: at, to: road, note: "today each trace's road id and pos (its stretch counted from the road's a end)"}
+# The schema lists no fields for traces (a top-level list), so none has a `today:` the checker can match; each is a key of an entry of s["traces"].
+fields:
+  kind:   {level: structure, type: "tracks, ruts, ashes or fight", unit: null, author: kernel, conf: high, note: "entry key kind; sets how many days it lasts"}
+  road:   {level: structure, type: "road id", unit: null, author: kernel, conf: high, note: "entry key road"}
+  pos:    {level: structure, type: int, unit: "stretch from a", author: kernel, conf: high, note: "entry key pos"}
+  day:    {level: fact, type: int, unit: day, writers: [roads.leave_traces, roads.settle_meeting], conf: high, note: "entry key day: when it was left; its age fades it"}
+  n:      {level: fact, type: int, unit: people, writers: [roads.leave_traces, roads.settle_meeting], conf: high, note: "entry key n: how many passed"}
+  toward: {level: fact, type: text, unit: null, writers: [roads.leave_traces, roads.settle_meeting], conf: med, note: "entry key toward: the name of the place they were bound for; a direction kept as words"}
+  by:     {level: bookkeeping, type: "list of names", unit: null, author: roads, conf: med, note: "entry key by: who left it, kept only so they do not notice their own; names people on a physical mark"}
+kinds:
+  tracks: {what: "footprints; three days; plainer in lying snow", when: "kind is tracks", registered_by: roads}
+  ruts:   {what: "a cart's ruts; sixty days", when: "kind is ruts", registered_by: roads}
+  ashes:  {what: "a fire's ashes; ten days", when: "kind is ashes", registered_by: roads}
+  fight:  {what: "the marks of a fight; that day and the next", when: "kind is fight", registered_by: roads}
+retire: []
+open:
+  - "There are two separate stores of traces: this list, for roads only, and the wild's own (wild animals' traces by parcel, kept in the wild's state for three days). The parcel's day marks (a hunt, a slaughter, a fight) are a third. One type, at a road stretch or a parcel, would cover all."
+  - "Fading is done inside the one primitive that adds traces, so old traces only go when a new one is added."

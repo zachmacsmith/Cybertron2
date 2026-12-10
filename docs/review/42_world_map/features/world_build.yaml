@@ -1,0 +1,72 @@
+feature: world_build
+realm: run
+what: "making a world from a spec file: loading the spec, building the state, seeding it step by step, and holding the table of primitives that apply reads"
+status: core
+today:
+  modules: [cybertron2/engine/world.py]
+records: {}
+day_record: {}
+registers_kinds: []
+operations:
+  load_spec:        {on: run, changes: [], what: "read a world file; a file with a base is the base with its own keys merged over; crafts renamed since are read under their new names"}
+  build:            {on: run, changes: [run.day, run.seq, run.world_schema], what: "make the empty state and run the seed steps in order, the core's 17 and each package's after the step it names"}
+  seed_places:      {on: place, changes: [], what: "places and their parcels, each parcel's stocks, grass, fence and farming record; parcels adjoin both ways"}
+  seed_things_made: {on: building, changes: [], what: "roads, buildings, herds, water bodies and things lying at a spot, each by its feature's own seeding"}
+  seed_people:      {on: person, changes: [], what: "people with their hands, frailty and fighting strength drawn from the seed; households, heads, starting places"}
+  seed_society:     {on: claim, changes: [], what: "seeded claims, a holder named on a parcel or herd, a house claimed by its household, field holdings, seeded debts"}
+  seed_minds:       {on: mind, changes: [], what: "what each person knows and notices, and who knows where a seeded thing lies"}
+  install_hooks:    {on: run, changes: [], what: "hang the features' answers on primitives: goods overflowing a store lie at its door, goods arriving go by the book, agreements' own processes"}
+queries:
+  seed_order:  {of: run, gives: "the seed steps in order, with packages' steps placed", askers: [tests, tools]}
+  primitives:  {of: run, gives: "the table of primitives: name, function, and which of its arguments are things whose place is checked", askers: [kernel]}
+reads: []
+requires:
+  - {of: "every feature with a record of its own", need: "a seed step taking (world, spec), and the step it follows", why: "a world is its spec made state, one named step a feature"}
+  - {of: "every feature that changes state", need: "its primitives, each with the things it touches", why: "the table is assembled here by hand today"}
+  - {of: "woods, wild (packages)", need: "the stocks seeded on a parcel from its cover, size and state; whether a stock is stocked", why: "seed_places asks through the place.stocks and place.stocked hooks"}
+features_named:      # every feature world.py imports or calls, and what for
+  goods:      "hands for each person, the listed holdings, a thing lying at a spot (new_thing, lying); the primitives transfer, create, destroy, wear, new_thing; gifts of the dead's goods to a killer"
+  land:       "the parcel record (parcels owner: parcel, joined, fence_need); the primitives draw, add_res, set_res; grass seeded from the cattle parameters"
+  farming:    "its record of each parcel at seeding (seed_record, seed_crops); its primitives reap, set_share, shares; holdings follow claims through the parcel.claims hook"
+  herding:    "seeding herds; its primitives new_herd, split_herd; the cattle parameters for grass on a parcel"
+  building:   "seeding buildings; the 'raise' primitive calls building's maker; the store-overflow hook is installed here"
+  roads:      "seeding roads; a traveller's stretch when someone dies on the road; things seeded on a road; the traces primitive reads the roads' data"
+  waters:     "seeding one fish stock a water body"
+  gear:       "its primitives lay, unlay, rot, mend; gear_night from the set-gear owner"
+  life:       "a person's stage from the day of birth and the lifespan; the die primitive calls life's answer through the person.died hook"
+  body:       "the harm primitive (body owner)"
+  people:     "the person record; the primitives depart, arrive, transit, partner; placing people at the start"
+  households: "the primitives admit, leave, found, office are written here in full (about 60 lines); seeding households and heads"
+  claims:     "the primitives claim, end_claim, plots are written here in full (about 45 lines); seeded claims"
+  exchange:   "the primitives offer, close_offer are written here"
+  agreements: "the primitives agree, leg, close_agreement are written here; seeded debts; agreements' install"
+  knowledge:  "seeding what each knows; the learn primitive; a newborn's starting crafts"
+  perception: "seeding what each notices; a newborn's store"
+  memory:     "a newborn inherits its mother's goal"
+  things:     "where a body lies at death and the house it died in; who knows of a seeded thing"
+  book:       "the book primitive and its install"
+  wild:       "the set_wild primitive (write any path of the wild's own state) is written here; its seed steps come by the seed slot; ecosystem kept on a parcel only with its pack"
+  woods:      "stocks from a parcel's state through the place.stocks hook"
+  weather:    "none directly"
+held_for:
+  life:       "about 75 lines: the die primitive (remains made, goods left or taken) and the born primitive (name from the line, kin both ways, starting knowledge, mother's places)"
+  households: "about 60 lines: admit, leave, found, office"
+  claims:     "about 45 lines: claim, end_claim, moving plots between holders"
+  exchange:   "about 20 lines: offer, close_offer, agree, leg, close_agreement"
+  land:       "about 45 lines inside seed_places: turning a spec's parcel into stocks, grass and a fence"
+  roads:      "about 8 lines: the traces primitive (leave and fade traces on a road)"
+  wild:       "about 12 lines: set_wild"
+contributes:
+  verbs: []
+  crafts: []
+  items: []
+  signs: none
+  steps: []
+  text: []
+webs: []
+open:
+  - "The primitives table is built by hand in world.py and names 15 features; in the design each feature registers its own. Until then, should the table at least be split by owner in the file?"
+  - "Death and birth are written in world.py as primitives, about 75 lines that are life's; they also write kin into two people's minds. Is writing another person's mind from a physical primitive acceptable, or should society and minds answer a birth through a hook as they do a death?"
+  - "The order of the 17 seed steps is fixed by hand and has real dependences (claims before fields before houses before starting places before heads). Should each step declare what it follows, as packages' steps do?"
+  - "Seeding writes the state directly, not through apply, so a world's making is not in the journal's changes; is that intended?"
+  - "The 'set_wild' primitive lets the wild feature write any path of its state with no place check; it is the wild's equivalent of the generic set."

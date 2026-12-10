@@ -1,0 +1,6 @@
+internal:
+  "cybertron2/engine/signs.py:SEED_GOODS": "six goods that count as seed or meal when reading what a pile holds; names used once in the things' sign context (should read the items table)"
+  "cybertron2/engine/perceive.py:ROUTINE": "eight kinds of event too ordinary to be noticed by chance (work, make, store, take, give, trade, teach, build); a filter list used once; arguably a column of the event kinds"
+  "cybertron2/engine/perceive.py:SPEECH": "four openings of result lines that mark a line as speech, to split what one did from what one said; string matching on the engine's own words"
+  "cybertron2/engine/founders.py:DROP": "the order in which a founder's lines are dropped to fit the cap of 20; a parameter block naming single lines by id"
+  "cybertron2/engine/iface.py:LEVEL_ORDER": "sort order of the four familiarity levels when listing crafts; knowledge's levels restated"

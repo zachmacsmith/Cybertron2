@@ -1,0 +1,35 @@
+feature: livelihoods
+realm: mind
+what: "Livelihoods and holdings as data, and the fill that gives a world's founders their crafts, skills, keepers, gear and lines before the world is built."
+status: core
+today:
+  modules:
+    - cybertron2/engine/livelihoods.py
+  note: "Works on the world file as written (the spec), not on the running state; the founders' lines themselves are in founders.py."
+records: {}
+day_record: {}
+registers_kinds: []
+operations:
+  fill:        {on: person, changes: [person.livelihood, person.crafts_first], what: "pin and fill: each household's livelihoods, who is expert, capable or broad in which crafts and at what skill, who keeps each holding, apprentices, seeded gear, neighbours' awareness, the models cast, and the lines each founder is given"}
+queries:
+  holdings_of:     {of: institution, gives: "the working capital a household holds (a weir, a mill, fields, an ox pair, a herd) with a reference to each", askers: [prompt, world_build]}
+  livelihood_line: {of: person, gives: "the sentence 'You live by ...' with a specialism, a holding kept and a second living", askers: [prompt]}
+  band_levels:     {of: person, gives: "the level and skill a band (expert, capable, broad) gives in a craft, by a keyed draw", askers: [world_build]}
+  rows:            {of: run, gives: "the livelihood and holding rows themselves", askers: [prompt, play]}
+reads: [body.born, body.stage, person.role, households.members, building.monument, building.fittings, parcel.cover, parcel.holder,
+        claim.claimant, herd.kind, container.goods, life.lifespan]
+requires:
+  - {of: "the crafts table", need: "every craft a row names, and each craft's learning class", why: "bands are lists of crafts; skill is placed in the class's range"}
+  - {of: prompt, need: "the founders' lines by id (FI1, FA7, ...)", why: "rows name lines, founders.py holds their words"}
+  - {of: building, need: "what makes a building a weir, smokehouse, salt house, mill, oven or forge", why: "holdings are found by a building's monument or fittings"}
+  - {of: herding, need: "which herds make a plough team; a household's herds", why: "the ox pair and herd holdings"}
+  - {of: claims, need: "the parcels of a cover a household holds", why: "the fields holding"}
+contributes:
+  verbs: []
+  text: ["each row's words ('fishing', 'the weir and its nets')"]
+  steps: [{when: world_build, what: "fill a world file's skills block before the world is made", after: []}]
+webs: []
+open:
+  - "Livelihoods are placed in the mind realm, but the fill writes society (who keeps what), the world (seeded gear) and the run (which model plays whom) as well as what people know. It is a world-making step; is it its own feature or part of world_build?"
+  - "Each livelihood row is mostly other features' content: lists of crafts, kinds of building and gear, ids of written lines. In the new design, would the fisher row be assembled from what waters, wild and processing contribute?"
+  - "How a holding is recognised (a building with a mill's fittings, a herd that makes a plough team) is written here as small functions inside the table; those are queries of building, herding and farming."

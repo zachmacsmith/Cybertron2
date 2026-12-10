@@ -1,0 +1,85 @@
+feature: roads
+realm: world
+what: "Roads between places, their stretches and landmarks, the night on the road (trouble at crossings, good places, meetings, finds, notices), hidden ways and the traces travellers leave."
+status: carved
+today:
+  modules:
+    - cybertron2/engine/features/roads/__init__.py
+    - cybertron2/engine/features/roads/api.py
+    - cybertron2/engine/features/roads/roads.py
+    - cybertron2/engine/features/roads/seed.py
+    - cybertron2/engine/features/roads/signs.py
+    - cybertron2/engine/features/roads/state.py
+    - cybertron2/engine/rows/roads.py
+records: {}
+day_record:
+  road:   {level: bookkeeping, what: "tonight's meetings, finds, crossings, who was fed or camped on the way, herds met and split (herding adds the last two); the urgent calls are made from it"}
+  soaked: {level: bookkeeping, what: "who was soaked crossing a high ford on foot; the body's night reads it for the cold"}
+registers_kinds: [road.track, road.path, road.bare, road.hidden_way, trace.tracks, trace.ruts, trace.ashes, trace.fight]
+operations:
+  seed_roads:      {on: road, changes: [], what: "(world_build's write of every road field) at the world's making each road is made from the world file with its stretches, landmarks and ends, and its record checked"}
+  night_on_the_road: {on: road, changes: [], what: "each night every party is placed on its stretch and meets its landmarks; writes the day's record and people's journeys"}
+  settle_crossing: {on: road, changes: [], what: "trouble at a landmark (a high ford, a bridge down, a snowed pass) is settled by the party's choice: wait, go round, turn back, or push on and risk the load, a soaking or death"}
+  stop_at_good_place: {on: road, changes: [], what: "a party passing or stopping at a meadow, fruit trees or a hollow in season is fed or gathers wild food"}
+  meet:            {on: road, changes: [], what: "two parties on one stretch going opposite ways may meet (likelier at a landmark, less in fog); it becomes an urgent call, or each is told what passed"}
+  settle_meeting:  {on: road, changes: [trace.day, trace.n, trace.toward, trace.by], what: "attacks chosen at a meeting are fought as at a place, the fled may get away, and a fight leaves its trace"}
+  find:            {on: road, changes: [], what: "a party may come on something lying by the road (a cache, a body, a beast) and take it, bury it or go on"}
+  leave_traces:    {on: road, changes: [trace.day, trace.n, trace.toward, trace.by], what: "a party leaves tracks, a cart's ruts and a fire's ashes on the stretch it spent the night on; old traces fade"}
+  wear_way:        {on: road, changes: [road.ends], what: "a party coming in by a hidden end wears it toward a path everyone knows; today in layout.py, called on arrival"}
+  grow_back:       {on: road, changes: [road.ends], what: "an unused worn hidden end grows back over about a season in forest or scrub; today in layout.py"}
+  change_course:   {on: body, changes: [], what: "a traveller turns back over the stretches covered, is delayed a day, or goes on with another party"}
+  arrive:          {on: body, changes: [], what: "on arrival the lines noticed on the way become a memory (at most five)"}
+queries:
+  between:        {of: place, gives: "the road joining two places, its length in days, and where it meets a place", askers: [acts, day, world_build, perception]}
+  is_road:        {of: place, gives: "whether a place's id is a road's", askers: [kernel, weather]}
+  stretch:        {of: road, gives: "the stretch a traveller is on tonight, its terrain, landmarks and name in words", askers: [herding, perception, conflict]}
+  challenge:      {of: road, gives: "the trouble a landmark gives tonight, from the weather on the road", askers: [perception]}
+  things_on:      {of: road, gives: "the things lying at a stretch", askers: [herding, things]}
+  road_ends:      {of: place, gives: "the roads leaving a place with the side and parcels each leaves by; today in layout.py", askers: [perception, day, acts]}
+  way_known:      {of: road, gives: "whether a person knows a hidden end, and how plain it is; today in layout.py", askers: [perception, acts]}
+  experience:     {of: body, gives: "how much a person's crossings of a landmark have halved its trouble", askers: []}
+  road_coming:    {of: place, gives: "a party on the last stretch seen from the village, and the road's sign rows and their contexts", askers: [perception]}
+reads:
+  - road.days
+  - road.track
+  - road.stretches
+  - road.ends
+  - place.name
+  - parcel.cover
+  - parcel.side
+  - parcel.res
+  - body.transit
+  - body.alive
+  - container.goods
+  - container.kind
+  - building.tier
+  - building.condition
+  - weather.weather
+  - weather.since_heavy_rain
+  - weather.snow_lying
+  - weather.spell
+  - weather.visibility
+  - land.shows_a_way
+  - land.parcels_of
+requires:
+  - {of: body, need: "a journey record on a traveller (road, from, to, left, arrive, choices, last position, notices)", why: "the road holds no list of who is on it; position is worked out from the day of arrival"}
+  - {of: herding, need: "herds going with their party, pack oxen fed, herds found loose and groups breaking off", why: "the roads' night calls herding at three points"}
+  - {of: conflict, need: "a fight between two people at a place, and the urgent-call machinery (sources, detectors, choices)", why: "meetings, finds and crossings are urgent calls"}
+  - {of: things, need: "the eye of a person, how plain a thing is, and its sign bundle", why: "finds and notices use the noticing rule"}
+  - {of: memory, need: "per-person slots for landmarks known and ways found", why: "experience and hidden ways are what a person knows"}
+contributes:
+  verbs: [travel]
+  crafts: []
+  items: []
+  signs: "about 90 rows: the road underfoot (45), traces (23), a traveller far off (10), a meeting that passes (10), a grand building ahead (1), a party coming in"
+  fuse_kinds: [meeting, find, crossing]
+  steps: [{when: night, what: "the roads tonight, after the departures", after: [day]}, {when: night, what: "hidden ways grow back", after: []}]
+  text: ["trouble words and the urgent calls' lines in roads.py", "the verb travel's arguments and shape in verbs.py"]
+webs: []
+open:
+  - "The verb travel is the roads' by meaning, but none of its code is in the roads folder: the act is in verbs.py, setting off is in night.py, arriving and the morning departure in day.py, a road's ends in layout.py. The roads folder holds only the night on the road."
+  - "Four keys of the day's record belong to travelling (who sets off tonight, who set off this morning, the choices for the road, who departed) and are written by the verb and the night outside this folder; I claimed only the two this folder writes."
+  - "What a person knows of the road (landmarks crossed, hidden ways found, the lines noticed on the way) is written straight into that person's mind and journey record from here."
+  - "The roads' urgent-call rows (meeting, find, crossing) are added into conflict's table from the roads' rows file, and that file also carries herding's two (a herd loose, beasts breaking away)."
+  - "A landmark's standing trouble (a bridge down) is a field nothing in the engine sets; all live trouble comes from the weather. Is a bridge meant to be a made thing that can fall and be mended?"
+  - "Wild food gathered at a stop on the road is created from nothing (no stock is drawn), unlike gathering at a parcel."

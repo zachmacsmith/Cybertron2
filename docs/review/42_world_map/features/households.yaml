@@ -1,0 +1,71 @@
+feature: households
+realm: society
+what: "Households: who belongs, who heads, who is let in, partners, the head's standing orders, and the evening at the hearth and the morning meeting."
+status: core
+today:
+  modules: [cybertron2/engine/evening.py, cybertron2/engine/converse.py]
+  note: >
+    Most of this feature's code is not in its modules: membership and headship are read in state.py (household_of, members, head, _eldest),
+    written in world.py (p_found, p_admit, p_leave, p_office, seed_households, seed_people, seed_heads), asked for in verbs.py
+    (_join, _admit, _leave_household, _found, _partner, _part, _order, _meet, _come, and the heir and head halves of _name),
+    matched in settle.py (settle_joins) and features/life/life.py (settle for partners; on_death and dawn for succession).
+    converse.py is NOT society: it keeps each agent's LLM conversation (sessions, chunks of days); it is parked here only because
+    it was in this share, and belongs to play.
+records: {}
+day_record:
+  joins:   {level: bookkeeping, what: "today's requests to join a household, matched at night with admits"}
+  admits:  {level: bookkeeping, what: "today's agreements to take someone in"}
+  partner: {level: bookkeeping, what: "today's choices of a partner, matched when both chose (the matching is in life.py)"}
+registers_kinds: [institution.household]
+operations:
+  found:          {on: institution, changes: [institution.offices], what: "a person sets up a household of their own and heads it (leaving their old one)"}
+  ask_to_join:    {on: institution, changes: [], what: "a person asks to be taken in; held for the day"}
+  agree_to_admit: {on: institution, changes: [], what: "one who may admit (the head, by the household's rule) agrees for the day"}
+  admit:          {on: institution, changes: [institution.offices], what: "ask and agreement met at one place the same day: the person becomes a member and leaves any old household, whose headship passes to its eldest"}
+  leave:          {on: institution, changes: [institution.offices], what: "a member leaves; a head who leaves is replaced by the eldest adult"}
+  name_heir:      {on: institution, changes: [institution.heir], what: "the head names who heads the household after them"}
+  name_head:      {on: institution, changes: [institution.succession], what: "after a head's death a grown member names their choice"}
+  succeed:        {on: institution, changes: [institution.offices, institution.heir, institution.succession], what: "on a head's death the heir or the eldest takes over and a naming opens; at dawn after its days the most named heads it",
+                   note: "today in features/life/life.py, writing the fields directly"}
+  order_children: {on: institution, changes: [institution.order], what: "the head sets or ends the children's daily work"}
+  pair:           {on: person, changes: [person.partner], what: "two grown people who chose each other the same day at one place become partners", note: "matching in life.py, the write in owners/people.py"}
+  part:           {on: person, changes: [person.partner], what: "one ends a partnership"}
+  call_meeting:   {on: parcel, changes: [parcel.meeting, building.meeting], what: "a meeting is called for tomorrow morning at a building or a place"}
+  spend_evening:  {on: person, changes: [], what: "one evening reply: words to the hearth, private words, and the night's free acts run through the verbs; a hosted guest is put to sleep there"}
+  witness:        {on: person, changes: [], what: "what was offered at a meeting is written into the lasting memory of all present", note: "writes the mind store directly"}
+queries:
+  household_of:   {of: person, gives: "the household a person belongs to, or none", askers: [claims, exchange, agreements, conflict, book, life, body, stores, herding, things, prompt, perception]}
+  members:        {of: institution, gives: "its living members", askers: [life, agreements, herding, building, book, prompt]}
+  head:           {of: institution, gives: "its living head, or none", askers: [claims, book, agreements, day, prompt]}
+  standing:       {of: institution, gives: "a naming under way, the heir, the children's order", askers: [acts, prompt, life]}
+  acting_for:     {of: person, gives: "whom an act is done for: oneself, a person here, or a household by name", askers: [acts, exchange, claims, building]}
+  hearth:         {of: person, gives: "where one spends the evening: the building one will sleep in, one's house here, or the open", askers: [day]}
+  waiting:        {of: person, gives: "what waits on one's answer tonight: a partner asked, a join asked, a child tried for, an offer", askers: [day, prompt]}
+  needs_morning:  {of: person, gives: "whether one planned at the hearth must be asked again at dawn", askers: [day]}
+  meeting_today:  {of: place, gives: "the meeting called here for this morning, if any", askers: [day, prompt, acts]}
+reads: [person.partner, person.role, body.alive, body.stage, body.born, body.at, building.node, building.fittings, building.unfinished, building.meeting, parcel.meeting,
+        claims.homes, book.rules_shown, exchange.offers_here]
+requires:
+  - {of: claims, need: "which buildings a person may call home", why: "the hearth and the default house for hosting"}
+  - {of: life, need: "to be told of a death, and of coming of age", why: "succession and the eldest-adult rule"}
+  - {of: acts, need: "the free verbs and their dispatch", why: "the evening runs night acts through them"}
+  - {of: perception, need: "delivery of what is said to those who hear it", why: "speech at the hearth and at a meeting"}
+contributes:
+  verbs: [join, admit, leave_household, found, partner, part, order, meet, come]
+  steps:
+    - {when: evening, what: "the hearth: everyone at a place is asked once, then those addressed answer", after: [acts]}
+    - {when: night, what: "joins and admits are matched; partners are matched", after: [conflict]}
+    - {when: morning, what: "a meeting called is held before work"}
+  text: ["the evening and meeting prompts in evening.py", "the household lines of the prompt (heir, succession, children's order) in prompt.py"]
+webs: []
+open:
+  - "Physics asks society: the night's meal gives each household an even share of its stores when food is short (the body's eating rule asks which household a person is in)."
+  - "Physics asks society: a person's chance of sudden illness rises with the vermin in their household's stores (the body's illness rule asks for the household and its buildings)."
+  - "Physics asks society: children's daily work is whatever their household's head ordered (life's rule for children reads the household record)."
+  - "Physics asks society: conception and widowhood read a person's partner (life's rules read a society field kept on the person)."
+  - "Physics asks society: in a break-in, the defenders counted are those whose home the building is; and a river spate asks which of a person's household are inside."
+  - "Physics asks society: a minor is fed from the hands of its carers, found through kin and household (life's feeders)."
+  - "Succession (who heads a household after a death) is written by life's code straight into the household record, not through the household's own operations."
+  - "The evening at the hearth is mostly not about households: it is a step of the day that carries speech, private words and the free acts. Speech (say, tell, who hears, the daily limit of private messages) has no feature of its own; it is split between the day's talk step, the evening and perception."
+  - "Meetings (meet, come) are a village matter, not a household one; they sit here only for want of a speech or assembly feature. Their record is a field on the parcel or building where they are held."
+  - "The verb for naming a thing (name) also names a household's heir and votes for its head; that half belongs here."

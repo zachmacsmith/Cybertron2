@@ -1,0 +1,11 @@
+internal:
+  "cybertron2/engine/features/roads/api.py:ROADS": "a list of names the roads' interface loads on first use"
+  "cybertron2/engine/features/roads/api.py:SIGNS": "a list of names the roads' interface loads on first use"
+  "cybertron2/engine/features/roads/state.py:FIELDS": "the declaration of a road's record (field, type, unit, default), checked at seeding: the seed of types/road.yaml, not content"
+  "cybertron2/engine/rows/roads.py:ROADS": "the roads' parameter block (experience, call thresholds, good places, days a trace lasts, hidden ways, default terrain); the days a trace lasts by kind is really a column of trace kinds"
+  "cybertron2/engine/rows/weather.py:CLIMATE": "the weather scheduler's parameter block; it holds two small row types inside it (six day types, six eras) and one shock, which could be tables of the weather's"
+  "cybertron2/engine/rows/weather.py:ENV": "the environment's parameter block (night, snow melt, smoke, felled wood, masking); its lists of loud and smoky crafts and events are content that belongs as a column on crafts and event kinds"
+  "cybertron2/engine/land_grid.py:N8": "the eight neighbours of a grid cell, for the land generator"
+  "cybertron2/engine/land_grid.py:TEXTURE": "the generator's soil texture codes (sand, loam, clay, chalk, peat); a vocabulary for parcel.land.texture, used once"
+  "cybertron2/engine/layout.py:SIDES": "the five sides a parcel can lie on; a vocabulary used for ordering"
+  "cybertron2/engine/renewal.py:NIGHTLY": "the names of the renewal rules the core's night runs; a dispatch list beside the registry of rules"

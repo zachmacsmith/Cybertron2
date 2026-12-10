@@ -1,0 +1,8 @@
+internal:
+  "cybertron2/engine/book.py:FREE_OR_TRAVEL": "names of verbs a rule may not do; repeats the verb table's free verbs by hand (should be a column on verbs)"
+  "cybertron2/engine/book.py:PEOPLE_SETS": "names of the built-in sets of people a rule may name; each is resolved by code"
+  "cybertron2/engine/book.py:QUIET_PRIMS": "primitives ignored when judging whether a rule's act gave anything"
+  "cybertron2/engine/exchange.py:ID_VARS": "run export: names of environment variables whose values are redacted; not the world"
+  "cybertron2/engine/exchange.py:PRE_JOURNAL_FILES": "run export: file names of runs from before the journal"
+  "cybertron2/engine/exchange.py:SQL_TYPES": "run export: SQL to Parquet type names"
+  "cybertron2/engine/exchange.py:SUMMARIES": "run export: a one-line summary per known published run, for the dataset card; data about runs, not the world"

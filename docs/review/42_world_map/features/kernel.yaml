@@ -1,0 +1,84 @@
+feature: kernel
+realm: run
+what: "the state and the one way to change it, place checking, keyed draws, the calendar and clocks, events and the action record, the journal, the schema, and the registries features plug into"
+status: core
+today:
+  modules:
+    - cybertron2/engine/__init__.py
+    - cybertron2/engine/state.py
+    - cybertron2/engine/errors.py
+    - cybertron2/engine/amounts.py
+    - cybertron2/engine/outcomes.py
+    - cybertron2/engine/clocks.py
+    - cybertron2/engine/schema.py
+    - cybertron2/engine/journal.py
+    - cybertron2/engine/packages.py
+    - cybertron2/engine/packs.py
+    - cybertron2/engine/data.py
+    - cybertron2/engine/features/__init__.py
+    - cybertron2/engine/rows/__init__.py
+records: {}
+day_record: {}
+registers_kinds: [run.event, run.act_record]
+operations:
+  apply:        {on: run, changes: [], what: "make one change of state: check every thing named is at the place, run before-hooks, run the primitive, run after-hooks, write it to the journal with its cause"}
+  emit_event:   {on: run, changes: [run.events, run.seq], what: "record something that happened at a place (a node or a road) for perception to read; also written to the journal"}
+  record_act:   {on: run, changes: [run.acts], what: "add a line to the action record: who did what, by which craft, for whom, where"}
+  make_claim:   {on: claim, changes: [run.seq], what: "write a claim record (state.py _claim); society's, but the kernel holds it today"}
+  set_field:    {on: run, changes: [], what: "the generic 'set' primitive (world.py p_set): write any field of a building, parcel, herd, person or offer; used by many features in place of a named operation"}
+  checkpoint:   {on: run, changes: [], what: "at a step's commit, store the whole state and the runner's own in the journal; on a replay, compare instead"}
+  save:         {on: run, changes: [], what: "write the state as one JSON file"}
+queries:
+  draw:           {of: run, gives: "a random stream keyed by the seed, a replicate's salt and the words given (who, what, which day), so a draw never depends on call order", askers: [every feature]}
+  calendar:       {of: run, gives: "the season, the day in it, days left in it and the day of the year, for today or any day", askers: [every feature]}
+  year_days:      {of: run, gives: "days in a year (four seasons of the world's season length)", askers: [farming, herding, woods, building, weather]}
+  per_night:      {of: run, gives: "a rate on its named clock (day, year, life) as a rate a night", askers: [farming, herding, woods, life]}
+  capital_units:  {of: run, gives: "the work units, batch size and life of a made piece from its real hours and uses, by the world's capital factor", askers: [acts, gear, building, knowledge]}
+  place_of:       {of: any, gives: "the place a thing is at: a node, or a road for a traveller and what they carry", askers: [kernel, day, perception, every feature]}
+  present:        {of: place, gives: "the living people at a node; and who is with someone on the road (company)", askers: [day, perception, conflict, exchange]}
+  rights:         {of: person, gives: "what a person may do with a thing, read from the claims on it and their household (also may_grant, holders, homes, dwellings, may_take, takeable, can_enter)", askers: [acts, day, building, stores, goods, exchange, conflict, perception]}
+  household_of:   {of: person, gives: "a person's household, its living members and its head", askers: [every society feature, acts, day, perception]}
+  day_units:      {of: body, gives: "a person's work units today by season, stage, hunger, wounds, a late arrival and yesterday's tiredness (base_units); and the hunger multiplier on yields", askers: [life, day, acts, prompt]}
+  carry:          {of: body, gives: "what one can carry on foot, with a pack or a cart; the weight in hand; the best tool held for a job; the weapon held", askers: [roads, herding, life, acts, conflict]}
+  pack_on:        {of: run, gives: "whether a row of data is switched on for this world (its pack on, no replacing pack on)", askers: [every reader of a content table]}
+  slot:           {of: run, gives: "every installed package's entries in a registry, hook point or keyed record, in load order", askers: [acts, day, world_build, perception, building, book, data tables]}
+  schema_unknown: {of: run, gives: "fields a state holds that the declared shape does not list; the shape's version and fingerprint", askers: [tests, journal]}
+  outcome:        {of: run, gives: "an act's result as a distribution that can be sampled with a draw or averaged for analysis", askers: [acts, capacity tools]}
+  show_amount:    {of: run, gives: "an amount, a count in words, a list or a household's name as the engine writes them", askers: [every module that writes text]}
+reads: [body.alive, body.at, body.transit, body.hands, body.stage, body.hunger, body.wounded, body.arrived, body.arrived_by, body.tired,
+        container.kind, container.of, container.node, container.goods, container.door, container.in, container.hidden,
+        building.node, building.stock, building.door, building.fittings, building.unfinished, parcel.node, herd.node, offer.node,
+        institution.kind, institution.members, institution.offices, institution.rules, claim.thing, claim.claimant, claim.rights,
+        claim.grounds, claim.until, claim.joint, place.unexplored, mind.places]
+requires:
+  - {of: "every feature that changes state", need: "a primitive registered with the things it touches", why: "apply looks the primitive up and checks their place"}
+  - {of: "world_build", need: "the primitives table set on the state's class", why: "state.py holds apply but world.py holds the table it reads"}
+  - {of: "life", need: "the lifespan in days", why: "the life clock converts rates by it (clocks.py imports rows/life.py)"}
+  - {of: "body", need: "yesterday's tiredness in units", why: "the day's work units subtract it (state.py imports labour.py)"}
+  - {of: "mind", need: "the places a person knows", why: "knows_place reads the mind store (state.py imports minds.py)"}
+contributes:
+  verbs: []
+  crafts: []
+  items: []
+  signs: none
+  steps: []
+  text: ["how amounts, counts, lists and household names are written (amounts.py)"]
+held_for:        # what the kernel's modules hold that belongs to a feature
+  claims:     "state.py about 60 lines: the claim record's maker, claims on a thing, rights, may_grant, holders; the names of the five rights (ALL_RIGHTS)"
+  households: "state.py about 25 lines: household of a person, living members, head, the eldest (succession default), homes and dwellings"
+  goods:      "state.py about 45 lines: goods of a container, hands, carry, weight in hand, best tool, weapon, may_take, takeable"
+  body:       "state.py about 25 lines: the day's work units by season, stage, hunger, wounds and tiredness; the hunger multiplier on yields"
+  building:   "state.py about 5 lines: whether one can get in at a door"
+  prompt:     "state.py about 6 lines: each person's message limit a day, drawn once from the seed"
+  roads:      "state.py: company on the road reads the roads' meetings in the day record"
+  content:    "data.py is 959 lines of content tables (items, covers, resources, fittings, rooms, crafts, skills) that belong to features; only PHYSICS (split in tables/physics.yaml), SEASONS, merge and the joining of package rows are the kernel's"
+  journal:    "journal.py imports signs.py to freeze the sign tables with the data at a run's start"
+webs: []
+open:
+  - "The state class is said to name no feature, yet it holds the reading of rights from claims, households, goods in hand and the day's work units. Should rights and households move to society and be reached by a query, so physics never sees them?"
+  - "A generic 'set any field' primitive lets any feature write any field of five record types. It defeats the rule that a field has named writers; which uses should become named operations first?"
+  - "apply checks place and journals, but two dozen places write the state directly (the day record, the id counter, seeding, owners' helpers reached through here.do). Is the day record exempt from apply by design?"
+  - "The parameter block PHYSICS has 40 groups; about 34 belong to a feature. Should each feature carry its own parameters, with the world file's overrides checked against them?"
+  - "data.py is in the kernel's share only as a module; its content tables are other features'. Where does the joined table live once features contribute rows: a kernel registry, or each table's owning feature?"
+  - "The clocks table lists every rate in the data with its clock by a path pattern, so it names farming, cattle, forests and fittings; should each feature declare the clock of its own rates?"
+  - "Five packages are installed (life, gear, farming, woods, wild); the other carved features (building, herding, roads, weather, waters, stores, processing) are imported directly. Is the aim that every feature is a package?"

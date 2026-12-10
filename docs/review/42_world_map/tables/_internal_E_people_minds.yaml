@@ -1,0 +1,9 @@
+internal:
+  "cybertron2/engine/craft_lines.py:ORDER": "which familiarity version of a craft's line to fall back to at each level; a four-entry rule, not content"
+  "cybertron2/engine/features/bots/livelihood.py:COMMON": "parameter block of the scripted bots (ration, fuel to keep, children's work); belongs to play"
+  "cybertron2/engine/features/life/api.py:LIFE": "the list of names life's public interface gives; a dispatch list"
+  "cybertron2/engine/memory.py:DEFAULTS": "parameter block: the memory budget's floor, ceiling and curve, and which instruction wording is used"
+  "cybertron2/engine/memory.py:KEPT": "parameter block: kept lines' length, childhood places, the schedule by which places open"
+  "cybertron2/engine/memory.py:PROMPTS": "seven wordings of the rewrite instruction, compared live; one is chosen by a setting. Prompt text, memory's own"
+  "cybertron2/engine/minds.py:KEYS": "the registry of which feature keeps which key of a mind (eight keys); the new design's attached records replace it"
+  "cybertron2/engine/rows/life.py:LIFE": "life's parameter block (stage shares, conception, pregnancy, birth risks, the care dial, old age); not rows"

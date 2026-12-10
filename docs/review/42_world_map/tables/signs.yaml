@@ -1,0 +1,66 @@
+table: signs
+what: "One possible sign of a state: the sense it reaches, its words, when it holds, how plain it is, and who may read it; each observer meets each row on its own through the one noticing rule."
+status: exists
+today:                                   # the 13 bundles of four or more rows still in the central file (this area's share)
+  - "cybertron2/engine/signs.py:SKY"
+  - "cybertron2/engine/signs.py:WILD"
+  - "cybertron2/engine/signs.py:PASTURE"
+  - "cybertron2/engine/signs.py:PERSON"
+  - "cybertron2/engine/signs.py:THING"
+  - "cybertron2/engine/signs.py:CARCASS"
+  - "cybertron2/engine/signs.py:NIGHT"
+  - "cybertron2/engine/signs.py:FIGHT"
+  - "cybertron2/engine/signs.py:HUNTED"
+  - "cybertron2/engine/signs.py:FIRE"
+  - "cybertron2/engine/signs.py:BROKE"
+  - "cybertron2/engine/signs.py:BURIAL"
+  - "cybertron2/engine/signs.py:WAY"
+rows_today: 258                          # in those 13; the central file holds 268 with five smaller bundles (RAID 3, THEFT 3, GUARD 2, BIRTH 1, DOGS 1)
+same_row_type_elsewhere:                 # sign rows of the same shape in other areas' shares (placed by their mappers, not here)
+  farming:  "features/farming/signs.py: CROP 36, FIELD 21"
+  herding:  "features/herding/signs.py: HERD 19, ASTRAY 10, SLAUGHTER 10, FENCE 9, DRIVEN 4, TRAMPLED 3, EMPTY 3, SLAUGHTER_DOGS 1"
+  building: "features/building/signs.py: BUILDING 62"
+  roads:    "features/roads/signs.py: ROAD 45, TRACE 23, TRAVELLER 10, PASSING 10, GRAND_AHEAD 1"
+  wild:     "about 290 rows written with two helper shapes (R(...) in wild/kinds.py, _row(...) in wild/river.py and others) plus WEIR_BROKE; who/sense/own/words/reach, with the condition given by the phase or layer the row sits under"
+  land:     "each cover's ambient lines in data.COVERS: (sense, words, salience, an optional named condition); a thinner shape of the same thing"
+row:
+  when:   {type: "a condition on the context", required: true, what: "true when the state the sign reads holds (a function of the context today; a named condition in the wild's and the covers' rows)"}
+  sense:  {type: "one of sight, sound, smell, touch", required: false, what: "default sight; sets which visibility applies and how far it carries (sound and smell by steps in the parcel graph; touch only at the spot)"}
+  text:   {type: "words filled from the context", required: true, what: "one sentence in the words of someone who sensed it"}
+  p:      {type: "0 to 1, or a function of the context", required: false, what: "base chance, 1 unless set; multiplied by the noticing rule"}
+  own:    {type: "number, or a function of the context", required: false, what: "how plain the sign is in itself, 1 unless set; above 1 for what is plain from far off"}
+  reach:  {type: "near | around | count", required: false, what: "near: a close look at the spot; around: the spot and next door; count: only when attended to; unset: as far as the sense carries"}
+  night:  {type: bool, required: false, what: "sensed in the dark, from where one sleeps"}
+  who:    {type: "a scope name", required: false, what: "who may read it: doer, others, inside, setter, seen, stranger; scope, not chance"}
+  knows:  {type: "a craft", required: false, what: "read only by one who knows the craft (an expert's reading)"}
+  lay:    {type: "a craft", required: false, what: "read only by one who does not know the craft"}
+  knack:  {type: "a craft", required: false, what: "read twice as often by one practised at it, half as often by one who is not"}
+  tags:   {type: "list of tags", required: false, what: "what it is about (food, danger, animals, travel, season, farming, place); matched to a person's interests and concerns"}
+  eye:    {type: bool, required: false, what: "read through one's eye for how bare the land is"}
+  land:   {type: "(what, state)", required: false, what: "what noticing it leaves in one's memory of the land (wild food, thin)"}
+  peek:   {type: bool, required: false, what: "seen only by one who attends to the building"}
+  gate:   {type: bool, required: false, what: "noticing it lets a holder shut the gate"}
+bundle:                                  # what a contributor gives besides rows; not a column
+  context: "a builder that turns the thing (a parcel, a herd, a building, a person, a thing, the sky, an event with its age) into the values the rows' conditions and words read"
+  subject: "what the rows are about: parcel, herd, building, person, thing, sky"
+  spot:    "where it is sensed from: a parcel; the people inside a house, who are always there; or open to everyone at the place"
+senses: {sight: "about 78 in 100 of the central rows", sound: "about 11", touch: "about 8", smell: "about 5"}
+contributors:                            # which feature would give the rows, counting today's central bundles and the feature folders
+  wild: 320        # its own rows (about 290), HUNTED 5, CARCASS 20; shares the 43 WILD rows with land and woods
+  roads: 93        # its 89 and WAY 4
+  things: 76       # THING
+  building: 73     # BUILDING 62, FIRE 7, BROKE 4
+  herding: 68      # its 59 and PASTURE 9 (grass and dung on grazed ground; arguably land's)
+  farming: 57
+  land: 43         # WILD: how picked-over, hunted-out or cut a parcel's stocks are (split with woods and wild); plus the covers' ambient lines
+  weather: 33      # SKY
+  conflict: 32     # NIGHT 17, FIGHT 6, RAID 3, THEFT 3, GUARD 2, DOGS 1
+  body: 27         # PERSON: hunger, wounds, load, blood on the hands (some rows are life's: with child, babies, failing with age)
+  life: 8          # BURIAL 7, BIRTH 1
+consumers: [perception, conflict, roads, things, record]
+open:
+  - "Three shapes of sign row exist: the central shape (a condition as code), the wild's two helper shapes (the condition is the phase the row sits under), and the covers' ambient tuples. One row type would need conditions to be named, not code."
+  - "A row's condition and words are code that reads a context built elsewhere (the central context reads the parcel, the crop, the herd, the weather and the day's events at once). To move a bundle to its feature, the feature must build its own context; farming, herding and building already do."
+  - "The bundle of signs for a person's look (hungry, wounded, with child, carrying a load, bloodied from butchering) reads body, life, herding, the wild and care. Whose is it?"
+  - "Pasture rows (grass grazed bare, dung lying thick) read the land's grass stock and are gated on a herd being there; land's or herding's?"
+  - "The journal already lists sign tables by name across the central file and feature folders and refuses two with one name. That is the nearest thing to a registry today; the gatherer does not use it."

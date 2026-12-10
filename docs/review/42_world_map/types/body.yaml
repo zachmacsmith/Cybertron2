@@ -1,0 +1,51 @@
+type: body
+realm: world
+families: [body, holder]
+what: "The physical person: where they are, what state their body is in, what they carry, and when they were born and died."
+status: exists
+today: {record: people, owner: cybertron2/engine/owners/body.py, note: "the people record is shared three ways: body (27 fields here), person (12), mind (8); the rest of its owner code is owners/people.py"}
+links: []          # at and hands are links by nature (at a place; in a holder) but are placed as structure fields below so others can refer to them
+fields:
+  at:         {level: structure, type: "place id, or none while on a road", unit: null, author: kernel, today: people.at, conf: high, note: "the link at; changed by setting out and coming in (the depart and arrive primitives), and at birth"}
+  hands:      {level: structure, type: "container id", unit: null, author: kernel, today: people.hands, conf: high, note: "the link in: the container that is one's hands; the body is a holder through it"}
+  # what the body is
+  alive:      {level: fact, type: bool, unit: null, author: body, writers: [body.kill], today: people.alive, conf: high}
+  sex:        {level: fact, type: "m | f | empty", unit: null, author: body, writers: [body.make], today: people.sex, conf: high, note: "fixed at making or birth"}
+  born:       {level: fact, type: int, unit: "day (negative before the run; none in an undated world)", author: life, writers: [body.make], today: people.born, conf: high}
+  stage:      {level: state, type: "infant | child | youth | adult | elder", unit: null, author: life, today: people.stage, conf: high, note: "follows days since birth each dawn; read very widely"}
+  frailty:    {level: fact, type: float, unit: "chance of dying a night once starving", author: body, writers: [body.make], today: people.frailty, conf: med, note: "drawn once per person at making; only the starvation rule reads it, so it could be body's state"}
+  attack:     {level: fact, type: float, unit: "strength", author: body, writers: [body.make], today: people.attack, conf: med, note: "fixed at making; read only by the fight rule (conflict)"}
+  defence:    {level: fact, type: float, unit: "strength", author: body, writers: [body.make], today: people.defence, conf: med, note: "as attack"}
+  # needs and harm
+  hunger:     {level: fact, type: "0 | -1 | -2", unit: "fed, hungry, starving", author: body, writers: [body.feed, body.starve, body.chill, body.hurt, body.poison], today: people.hunger, conf: high}
+  wounded:    {level: fact, type: bool, unit: null, author: body, writers: [body.hurt], today: people.wounded, conf: high, note: "nothing in the code ever clears it"}
+  missed:     {level: bookkeeping, type: int, unit: "nights in a row without enough food", author: body, today: people.missed, conf: high, note: "counts toward death by starvation"}
+  ate_raw:    {level: state, type: int, unit: "day", author: body, today: people.ate_raw, conf: med, note: "a per-day flag, but perception shows it on the person next day, so state"}
+  tired:      {level: state, type: "{day, units}", unit: "work units off on that day", author: body, today: people.tired, conf: high}
+  walked:     {level: bookkeeping, type: float, unit: "share of a unit", author: body, today: people.walked, conf: high, note: "accrual of legs walked toward the next unit of tiredness"}
+  slept_out:  {level: state, type: "{day, cold}", unit: null, author: body, today: people.slept_out, conf: high, note: "read by perception for a sign"}
+  guarded:    {level: state, type: "{day, at}", unit: null, author: conflict, today: people.guarded, conf: med, note: "sat up on guard that night, over which building; a per-night flag read by perception"}
+  # life
+  pregnant:   {level: state, type: int, unit: "day conceived; none if not", author: life, today: people.pregnant, conf: high}
+  father:     {level: bookkeeping, type: "person id", unit: null, author: life, today: people.father, conf: med, note: "the father of the child carried, kept only until the birth; arguably kin (society)"}
+  gap_until:  {level: bookkeeping, type: int, unit: day, author: life, today: people.gap_until, conf: high, note: "cannot conceive before this day"}
+  cared:      {level: state, type: "{day, units, by}", unit: null, author: life, today: people.cared, conf: med, note: "tonight's care of an infant or child; the prompt reads it"}
+  died:       {level: state, type: int, unit: day, author: body, today: people.died, conf: high}
+  cause:      {level: state, type: text, unit: null, author: body, today: people.cause, conf: high, note: "free words given by whoever killed; signs on the remains read it"}
+  # the road
+  transit:    {level: state, type: "{road, from, to, left, arrive, choices, carried_by, by_day, notices, notices_first, stopped, stop_until, turned, last_pos}", unit: null, author: roads, today: people.transit, conf: high, note: "the journey one is on; mixes structure (which road), state (arrive) and a mind's part (notices: lines for 'On the way')"}
+  arrived:    {level: state, type: int, unit: day, author: roads, today: people.arrived, conf: high, note: "the day one last came in; halves the day's units after a midday arrival"}
+  arrived_by: {level: state, type: "midday | nightfall", unit: null, author: roads, today: people.arrived_by, conf: high}
+  came_from:  {level: state, type: "place id", unit: null, author: roads, today: people.came_from, conf: high}
+kinds:
+  infant: {what: "eats half, must be cared for and carried, has its own risks of dying", when: "stage is infant", registered_by: life}
+  child:  {what: "eats by the world's dial, is minded, does the head's standing order, is not played by a model", when: "stage is child", registered_by: life}
+  youth:  {what: "a played person with fewer units and a smaller ration", when: "stage is youth", registered_by: life}
+  adult:  {what: "full units; may partner, try for a child, head a household", when: "stage is adult", registered_by: life}
+  elder:  {what: "fewer units; a risk of dying that doubles with age", when: "stage is elder", registered_by: life}
+retire: []
+open:
+  - "A wound never heals: three things set it (a fight, a hunt gone wrong, a beast at its kill) and nothing clears it, so a wounded person loses two work units for the rest of their life. Is that meant?"
+  - "Cold and illness are not fields of the body: a cold night is expressed as a fall straight to starving, and illness is a multiplier on an adult's nightly risk of death asked of the stores. Should the body carry them as facts (cold, sick) that weather and stores write?"
+  - "The journey record (transit) holds the road and the arrival day (roads' state) together with the lines a traveller noticed on the way (a mind's store). Split it?"
+  - "Strength in a fight (attack, defence) and frailty are fixed numbers drawn at making; are they the body's facts, or private numbers of the fight rule and the starvation rule?"

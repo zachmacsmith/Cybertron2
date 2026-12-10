@@ -1,0 +1,13 @@
+table: shown_to
+what: "A named condition on a person that an act's face cites to say who is shown it (grown, a head, one with set gear standing)."
+status: exists
+today: ["cybertron2/engine/iface.py:WHO"]
+rows_today: 9
+row:
+  name: {type: text, required: true, what: "the condition's name, as an act's face cites it"}
+  test: {type: "a rule on the person at their place", required: true, what: "whether this person meets it now"}
+contributors: {life: 3, households: 3, things: 1, wild: 1, prompt: 1}
+consumers: [prompt, acts]
+note: "Open to packages already: the wild adds one ('gap', for a weir's keeper) through the registry slot 'who'. A matching slot 'when' holds named conditions for ambient lines (the wild adds 'flow')."
+open:
+  - "The conditions test life stage, headship and holdings; each is a query on another feature. The table is the right shape (features register a named condition) and only its nine central rows are in the wrong place."

@@ -1,0 +1,26 @@
+type: person
+realm: society
+families: [record]
+what: "Who a person is among others: their kin, partner, line, livelihood and standing, and which model plays them."
+status: exists
+today: {record: none, owner: cybertron2/engine/owners/people.py, note: "these are 12 fields of the people record (see body); membership and headship live on institutions, not here"}
+links: []          # parents and partner are kin links, placed as fields below so others can refer to them
+fields:
+  parents:      {level: structure, type: "list of person ids, mother first", unit: null, author: kernel, today: people.parents, conf: high, note: "the kin link; written once at making or birth"}
+  partner:      {level: state, type: "person id or none", unit: null, author: households, today: people.partner, conf: high, note: "the kin link, kept on both people; made when both choose it on one day at one place (settled in life.py today), ended by parting or death"}
+  born_line:    {level: state, type: "institution id", unit: null, author: households, today: people.born_line, conf: med, note: "the household one was born into; names a newborn, picks who gets a custom; never changes"}
+  widowed_of:   {level: state, type: "person id", unit: null, author: households, today: people.widowed_of, conf: med, note: "the late partner, kept until one partners again; set from life's answer to a death"}
+  relations:    {level: state, type: "{person: words}", unit: null, author: households, today: people.relations, conf: med, note: "kin and other ties as words ('your mother'); seeded, added to at a birth; a copy also goes into each mind's kin"}
+  role:         {level: state, type: "head | empty", unit: null, author: world_build, today: people.role, conf: low, note: "read only while a world is made (who heads a household, who gets which founder's lines); the live head is institutions.head"}
+  trade:        {level: state, type: text, unit: null, author: world_build, today: people.trade, conf: low, note: "a word from the world file; read once, to pick who is seeded a rare craft"}
+  livelihood:   {level: state, type: text, unit: null, author: livelihoods, today: people.livelihood, conf: high, note: "the sentence 'You live by ...' shown to the person; written when the world is filled, never after"}
+  crafts_first: {level: state, type: "list of crafts", unit: null, author: livelihoods, today: people.crafts_first, conf: med, note: "the order one's crafts are listed in the interface; presentation, not society"}
+  model:        {level: state, type: "model id | bot | human", unit: null, author: play, today: people.model, conf: med, note: "who plays this person; realm run, kept here for want of a better home; set at coming of age and when a headship passes (life), and when a run is branched"}
+  chore_carry:  {level: bookkeeping, type: float, unit: "share of a unit", author: book, today: people.chore_carry, conf: high, note: "the household book's carry of part-units of chores between days"}
+kinds: {}
+retire:
+  - {today: people.order, why: "made empty with every person and never written or read; the children's standing order lives on the household (institutions.order)"}
+open:
+  - "Relations are kept twice: as words on the person (society) and as each mind's own list of kin with where they live and whether they are alive as far as that mind knows. Should the society copy be only the family tree (parents, partner), with the words derived?"
+  - "Which model plays a person is not a social fact. Should it move to the run's own record of players?"
+  - "A person's role and trade are words from the world file that nothing reads after the world is made. Keep them as seed data only?"

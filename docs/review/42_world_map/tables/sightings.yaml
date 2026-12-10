@@ -1,0 +1,13 @@
+table: sightings
+what: "Things a household may have noticed that a rule's condition can name (the run, frost, the river rising, rats), with the words that count as having noticed each."
+status: exists
+today: ["cybertron2/engine/book.py:SEEN", "cybertron2/engine/book.py:SEEN_NAMES"]
+rows_today: 4
+row:
+  sighting: {type: text, required: true, what: "its canonical name"}
+  triggers: {type: "list of phrases", required: true, what: "phrases searched for in what a person noticed today (SEEN)"}
+  names:    {type: "list of phrases", required: false, what: "what a person may call it in a rule (SEEN_NAMES)"}
+contributors: {wild: 2, weather: 1, waters: 1}
+consumers: [book]
+open:
+  - "These rows match the wording of other features' signs by substring; if a sign's text changes, the rule silently stops firing. Each should be declared by the feature whose sign it is, against the sign's id, not its words."
