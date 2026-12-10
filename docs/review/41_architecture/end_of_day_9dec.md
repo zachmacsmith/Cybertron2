@@ -4,6 +4,30 @@ Zach's goal (DA-24): "An agent changing one feature should need to read that fea
 nothing else." Detail, commit by commit: `locality_queue.md` in this folder. Measures: `tools/arch_measure.feature_use`; the
 ceilings: `tests/test_arch_ownership.py`. Branch: claude/arch-overhaul.
 
+## Update, 10 Dec, 16:00 UTC: items 1 and 4, and the 15:00 evidence
+
+- **The 15:00 work, checked:**
+  - The full suite on 47be1bdda: 1044 passed, 16 skipped (as at df5cbc7f1).
+  - CI green through 6909b363e.
+  - c2viz's own test passes (6).
+  - The removed names (`eco_day`, `active`, `runners_of`, `run_window`, `done_on`, `fuel_have`, `fuel_tonight`) and the moved
+    `SPEECH` are read nowhere in c2viz, tools or the specs.
+- **Item 1: building's outside reads 83 -> 80.** `tier_words`, `level_word` and `stall_share` take a building's id instead of its
+  record (R1). Layout, the prompt, the roads and herding's husbandry no longer fetch the record just to hand it back. No name added.
+  Behaviour check identical.
+- **Item 1, names: 59, not cut (default QA-105 (14)).**
+  - 44 of the 60 names read from outside have a single caller module.
+  - 12 of those are verbs.py dispatching building's acts.
+  - Wiring those acts through a package manifest, as the wild's are, would only move the names into strings the measure does not
+    count. The interface would be as wide, so I did not do it.
+- **Item 4: herding has a projection entry.** `beasts` gives the herds' oxen, cows and cows in milk, at a node or overall. The
+  economy check (milk, pack oxen) and the capacity levels (oxen, cows, dung) ask it instead of reading the herd record.
+  - Herding's reads from outside: 10 -> 7.
+  - Cost: names 47 -> 48 (the entry), and two tool modules now import herding's interface.
+  - **Shown:** the economy check on five worlds (two with milking herds) and the capacity outputs on five worlds are
+    byte-identical.
+  - The capacity model's `flows` still hands whole herd records to its sources (2 reads). Left as is.
+
 ## Update, 10 Dec, 15:00 UTC: items 1, 2 and 4
 
 **Per item, done or not, and the evidence:**
