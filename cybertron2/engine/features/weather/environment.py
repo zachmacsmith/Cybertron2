@@ -212,3 +212,30 @@ def ground_factor(w, at) -> float:
 def words(w, at, day=None) -> str:
     wx = weather(w, at, day)
     return WEATHER[wx]["words"] + ("; snow lies on the ground" if wx != "snow" and snow_lying(w, at, day) else "")
+
+
+def stock_context(w, par, **base) -> dict:
+    """The night's context for a stock's rule on a parcel (D4-113): the caller's own keys (winter, slow, trees, year, season), and
+    the weather where the parcel is, through the place's own queries (D4-111):
+      place    the parcel's node
+      frost    the night freezes there (world.cold)
+      snow     snow lies there; wet: the day is wet there
+      weather  the day's values there {temp, low, rain, wind, storm} with the weather scheduler, else None
+      anomaly  the year's {temp, wet, era} (the totals: the era's plus the year's draw plus any shock) with the scheduler, else None
+      land     the parcel's fixed properties (its `land` block, D4-112), {} if none
+    The rules that exist read none of these, so they change nothing; a rule that wants the weather reads it here."""
+    node = par["node"]
+    cache = w.__dict__.setdefault("_renewal_ctx", {})
+    key = (w.d, node)
+    if key not in cache:
+        v = values(w, node)
+        anomaly = None
+        if CL.on(w):
+            y = CL.state(w).year(CL.state(w).day(w.d)["year"])
+            anomaly = {"temp": round(float(y["temp_total"]), 3), "wet": round(float(y["wet_total"]), 3), "era": y["era"]}
+        if len(cache) > 4096:
+            cache.clear()
+        cache[key] = {"place": node, "frost": cold(w, node), "snow": snow_lying(w, node), "wet": wet(w, node),
+                      "weather": None if v is None else {k: v[k] for k in ("temp", "low", "rain", "wind", "storm") if k in v},
+                      "anomaly": anomaly}
+    return {**cache[key], "land": dict(par.get("land") or {}), **base}

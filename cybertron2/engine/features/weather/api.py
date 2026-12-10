@@ -14,7 +14,7 @@ from cybertron2.engine.features.weather.climate import (  # noqa: F401  the weat
     env, frost, label, on, params, region, state, storm_coming, storms, summary, vis,
 )
 from cybertron2.engine.features.weather.environment import (  # noqa: F401  the day's environment
-    WET, cold, crop_high, felled, ground_factor, loudness, open_air, place, scheduled, since_heavy_rain, smoky, snow_lying, spell, values,
+    WET, cold, crop_high, felled, ground_factor, loudness, open_air, place, scheduled, since_heavy_rain, smoky, snow_lying, spell, stock_context, values,
     visibility, weather, weather_lets, wet, words,
 )
 from cybertron2.engine.features.weather.place import (  # noqa: F401  the weather where one is, asked with the place view (DA-25 2a)

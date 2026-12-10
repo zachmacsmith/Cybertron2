@@ -823,7 +823,7 @@ def _grow(w):
                 continue
             done.add(id(r))
             extra = ctx_of[rule](w, pid, season) if rule in ctx_of else {}            # a package rule's context (the shallows' ice)
-            S = RN.RULES[rule](p, r, RN.context(w, par, winter=winter, season=season, **extra))   # with its place's weather (D4-113)
+            S = RN.RULES[rule](p, r, EV.stock_context(w, par, winter=winter, season=season, **extra))   # with its place's weather (D4-113)
             if rule in after_of:                                                         # after it (willow's K back in spring)
                 after_of[rule](w, par, pid, key, r, extra)
             if S != r["S"]:
