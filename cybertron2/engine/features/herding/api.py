@@ -16,11 +16,11 @@ from cybertron2.engine.features.herding.state import (  # noqa: F401  the interf
 )
 from cybertron2.engine.features.herding.rows import DRIVE_VERB, drive_shapes  # noqa: F401  herding's act rows (data)
 
-HERDS = ("night", "stray", "arrive_with", "lead_ox", "pack_ox_for", "pack_oxen", "remember", "leading", "remember_at_start", "notice_own")                       # herding's behaviour, in herds.py
+HERDS = ("capacity", "night", "stray", "arrive_with", "lead_ox", "pack_ox_for", "pack_oxen", "remember", "leading", "remember_at_start", "notice_own")                       # herding's behaviour, in herds.py
 SIGNS = ("herd_signs", "driven_signs")   # herding's signs, in signs.py (the rows and their contexts)
 ROAD = ("searching_for", "herd_chance", "whose_herd", "register_fuse", "road_morning", "on_the_road")   # herds on the road (road.py)
 PLACE = ("herds_here", "herd_names", "herds_on", "herd_parcel", "herd_home", "herd_lines", "herd_meant", "herd_tag", "tagged_here",
-         "pack_ox", "led")   # the herds where one is, asked with the place view (place.py, DA-25 item 2a)
+         "pack_ox", "led", "capacity_here")   # the herds where one is, asked with the place view (place.py, DA-25 item 2a)
 HUSBANDRY = ("YIELDS", "working", "drive", "feed", "own_or_free", "not_ready")   # the acts on a herd, feeding (husbandry.py)
 
 

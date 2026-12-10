@@ -444,7 +444,7 @@ def _fisher(day, p, season, run, flow) -> None:
 def _set_net(day, p, season, flow) -> None:
     """A gill net held is set in the river's water while a run's window is open and the river is not in flood (a flood tears it,
     u2 §4.4); tended with the traps (`_lifts`)."""
-    if not season or flow == "flood" or not day.knows("gill net") or day.here.sound_held("gill net") <= 0:
+    if not season or flow == "flood" or not day.knows("gill net") or GE.sound_here(day.here, "gill net") <= 0:
         return
     ps = river_parcels(day)
     if ps:
@@ -490,7 +490,7 @@ def _set_traps(day, p, season, want, flow) -> None:
     if flow in (day.s.get("trap_stop") or ()):
         return
     have = traps_standing(day)
-    held = day.here.sound_held("wicker trap") + p.made.get("wicker trap", 0)
+    held = GE.sound_here(day.here, "wicker trap") + p.made.get("wicker trap", 0)
     ps = river_parcels(day)
     j = 0
     while have < want and held > 0 and ps:
@@ -513,7 +513,7 @@ def _trap_gear(day, p, want, ahead=True) -> None:
         withies -= 0.045 * broken
     if not ahead or not day.knows("wicker trap"):
         return
-    short = want - traps_standing(day) - day.here.sound_held("wicker trap") - broken
+    short = want - traps_standing(day) - GE.sound_here(day.here, "wicker trap") - broken
     if short <= 0:
         return
     batch = CK.batch_of(TECHNIQUES["wicker trap"], day.here)

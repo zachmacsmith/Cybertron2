@@ -67,3 +67,8 @@ def pack_ox(here, want=None):
 def led(here) -> list:
     """The beasts one is leading, here with one (D2-136): [(id, name, oxen)]."""
     return HD.leading(_w(here), here.name)
+
+
+def capacity_here(here, track=False, oxen=None) -> float:
+    """What one can carry where one is (herding's capacity: a pack ox led counts)."""
+    return HD.capacity(_w(here), here.name, track, oxen)

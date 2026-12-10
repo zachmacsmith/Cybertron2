@@ -10,6 +10,7 @@ from cybertron2.engine.data import TRY
 from cybertron2.engine.errors import Refused
 from cybertron2.engine.features.gear.gear import craft_of, full_uses, mend_cost, pieced
 from cybertron2.engine.rows.layers.gear import LIVES, plural
+from cybertron2.engine.features.gear import place as PL
 
 
 def mend_gear(here, mind, a, item=None):
@@ -30,7 +31,7 @@ def mend_gear(here, mind, a, item=None):
         if not pieced(it) or not (LIVES.get(it) or {}).get("mends") or (item and it != item):
             continue
         full = full_uses(it, here) or 0.0
-        k = sum(1 for p in here.pieces(hands, it) if p.get("life") is not None and float(p["life"]) < full - 1e-9)
+        k = sum(1 for p in PL.pieces_here(here, hands, it) if p.get("life") is not None and float(p["life"]) < full - 1e-9)
         if k:
             worn[it] = k
     if item and item not in worn:

@@ -178,10 +178,10 @@ def building_context(here, bid):
     live = [x for x in here.people() if bid in here.homes_here(x)] if b["fittings"].get("beds") else []   # who lives in it: a dwelling's
     made = {e.get("tech") for e in here.events() if e.get("kind") == "make" and f"building:{bid}" in (e.get("about") or [])}
     mended = any(e.get("kind") == "work" and e.get("tech") == "repair" and f"building:{bid}" in (e.get("about") or []) for e in here.events())
-    x = SimpleNamespace(here=here, b=b, nm=b["name"], day=here.day, cold=here.cold(), stock=st, timber=st.get("timber", 0.0),
+    x = SimpleNamespace(here=here, b=b, nm=b["name"], day=here.day, cold=EV.cold_here(here), stock=st, timber=st.get("timber", 0.0),
                         weather=EV.weather_here(here), snow=EV.snow_lying_here(here), mended=mended,
                         live=live, live_n=len(live), made=made, camp=b["structure"] == "camp",
-                        was_cold=here.cold(here.day - 1 if here.day else 0),
+                        was_cold=EV.cold_here(here, here.day - 1 if here.day else 0),
                         fire_place=any(b["fittings"].get(f) for f in ("hearth", "fire ring")),
                         fits=[FITTINGS[f]["label"] for f in b["fittings"] if f in FITTINGS and f not in ("beds",)])
     from cybertron2.engine.data import ITEMS

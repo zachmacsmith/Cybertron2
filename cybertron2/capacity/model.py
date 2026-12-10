@@ -27,6 +27,7 @@ from cybertron2.capacity import fuel as FU
 from cybertron2.engine.data import CLEARING
 from cybertron2.engine.world import World
 from cybertron2.landgen import economy as E
+from cybertron2.engine.features.weather import api as EV
 
 YEARS = 5
 
@@ -203,7 +204,7 @@ def _day_rate(w, form, store, day, node, nodes) -> float:
     """A form's loss on a day of the run kept at a place, or across the places in scope by who is where (node None)."""
     season = w.calendar(day)["season"]
     if node:
-        return FD.rate(form, store, season, w.cold(node, day))
+        return FD.rate(form, store, season, EV.cold(w, node, day))
     k = CAL.cold_share(w, day, nodes)
     return k * FD.rate(form, store, season, True) + (1 - k) * FD.rate(form, store, season, False)
 
@@ -322,7 +323,7 @@ def first_harvest(w, nodes=None, level=None) -> dict:
     best, lost = None, []
     f = w.p["farming"]
     season_of = lambda d: w.calendar(d)["season"]                              # noqa: E731
-    at = lambda n: (lambda d: w.cold(n, d))                                    # noqa: E731  the cold where the field is (D4-111)
+    at = lambda n: (lambda d: EV.cold(w, n, d))                                    # noqa: E731  the cold where the field is (D4-111)
     for pid, par in w.s["parcels"].items():
         if nodes is not None and par["node"] not in nodes:
             continue
@@ -381,7 +382,7 @@ def run_horizon(w, level, days, nodes=None) -> dict:
         for _, _, c in FM.standing(w, pid):
             c = FM.started(c, w.d)                                             # its own nights from now (D4-106)
             r = w.d if c.get("progress", 0.0) >= 1.0 else FM.projected_ripe(c, lambda d: w.calendar(d)["season"],
-                                                                                 lambda d, n=par["node"]: w.cold(n, d), w.d, w.p["farming"])
+                                                                                 lambda d, n=par["node"]: EV.cold(w, n, d), w.d, w.p["farming"])
             if r is None or r - w.d >= days:
                 continue
             ripe = r - w.d

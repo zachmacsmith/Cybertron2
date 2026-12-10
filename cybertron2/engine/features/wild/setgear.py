@@ -12,6 +12,7 @@ from cybertron2.engine.features.wild import riverside as WRS
 from cybertron2.engine.features.wild import layer as WL
 from cybertron2.engine.data import ITEMS, RESOURCES, TECHNIQUES, WATER_WORKS
 from cybertron2.engine.features.wild import conditions as WCN
+from cybertron2.engine.features.weather import api as EV
 
 
 SET_HOLD_KG = {"trap in water": None, "gill net": {"run": 15.0, "open": 6.0}, "set line": {"run": 3.0, "open": 1.0}}   # u2 §4.4, §4.5
@@ -33,7 +34,7 @@ def _snare_untended(w, cid, c) -> dict:
         return out
     node = c["node"]
     rng = w.rng("snare-night", w.d, cid)
-    frost = w.cold(node)
+    frost = EV.cold(w, node)
     keep = []
     for x in catch:
         if int(x.get("day", w.d)) >= w.d:

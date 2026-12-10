@@ -8,6 +8,7 @@ from cybertron2.engine.features.wild import runs as RU
 from cybertron2.engine.features.wild import riverside as WRS
 from cybertron2.engine.features.wild import layer as WL
 from cybertron2.engine.data import WATER_WORKS
+from cybertron2.engine.features.weather import api as EV
 
 
 # A weir or a mill is a building: asked of building by its id (DA-25 R1), with the wild's own fields on it (its crew, gap and
@@ -98,7 +99,7 @@ def _weir_wear(w, m, bid, flow) -> list:
     W = WATER_WORKS["weir"]
     E = W["wear"]
     node = BL.node_of(w, bid)
-    ice = float(E["ice"]) if w.cold(node) else (float(E["thaw"]) if w.d >= 2 and w.cold(node, w.d - 1) and w.cold(node, w.d - 2) else 1.0)
+    ice = float(E["ice"]) if EV.cold(w, node) else (float(E["thaw"]) if w.d >= 2 and EV.cold(w, node, w.d - 1) and EV.cold(w, node, w.d - 2) else 1.0)
     high = flow in ("high", "spate", "flood")
     x = float(E["base"]) * float(E["water"][water_kind(w, m, BL.parcel_of(w, bid))]) * float(E["flow"][flow]) * ice \
         * (float(E["gap_high"]) if high and gap(w, bid) == "shut" else 1.0)

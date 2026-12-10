@@ -11,7 +11,7 @@ from cybertron2.engine.features.farming import api as FM                     # a
 from cybertron2.engine.features.herding import state as HG
 from cybertron2.engine.owners import parcels as PA
 from cybertron2.engine.signs import context, event_context, spot_rows
-from cybertron2.engine.world import num_word
+from cybertron2.engine.amounts import num_word
 from cybertron2.engine.features.herding import place as PL
 from cybertron2.engine.features.weather import api as EV
 
@@ -292,7 +292,7 @@ def slaughter_context(here, pid):
                            was="was" if n == 1 else "were",
                            bellow=("a calf bawling" if beast == "calf" else f"a {beast} bellowing") if n == 1 else "beasts bellowing",
                            ground="the grass" if p["cover"] in ("pasture", "meadow") else "the ground",
-                           herd_here=herd_here, weather=EV.weather_here(here), snow=EV.snow_lying_here(here), warm=not here.cold(),
+                           herd_here=herd_here, weather=EV.weather_here(here), snow=EV.snow_lying_here(here), warm=not EV.cold_here(here),
                            dog_houses=sorted(bid for bid, b in here.buildings().items() if b["fittings"].get("dog")))
 
 

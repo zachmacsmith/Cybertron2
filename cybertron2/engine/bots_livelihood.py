@@ -44,6 +44,7 @@ from cybertron2.engine.data import EDIBLE, TECHNIQUES
 from cybertron2.engine.features.life import api as LF
 from cybertron2.engine.features.processing import api as PROC
 from cybertron2.engine import packages as PKG
+from cybertron2.engine.features.weather import api as EV
 
 POLICIES = {}
 
@@ -130,8 +131,8 @@ class Day:
         self.home = next(iter(w.dwellings(name)), None)
         self.home_b = w.s["buildings"].get(self.home) if self.home else None
         cal = w.calendar()
-        self.season, self.cold = cal["season"], w.cold(self.node)
-        self.units = {m: int(w.units_for(m)) for m in self.members}
+        self.season, self.cold = cal["season"], EV.cold(w, self.node)
+        self.units = {m: int(LF.units(w, m)) for m in self.members}
 
     # the household's house and store
     def store(self) -> dict:

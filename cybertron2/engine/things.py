@@ -769,7 +769,7 @@ def bury_units(w, cid, cairn=False) -> int:
 def bury_need(w, c) -> int:
     """The units a whole grave wants here today: soft, stony or frozen ground (D2-96)."""
     b = w.p["bury"]
-    if w.cold(where(w, c)):
+    if EV.cold(w, where(w, c)):
         return int(b["frozen"])
     cov = w.s["parcels"].get(c.get("parcel"), {}).get("cover", "field")
     hill = w.s["parcels"].get(c.get("parcel"), {}).get("ground") == "hill"

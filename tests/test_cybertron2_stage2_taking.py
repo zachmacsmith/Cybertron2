@@ -89,7 +89,7 @@ def test_tend_takes_all_of_ones_own_there_and_sets_them_again_and_up_brings_them
     tag = _sets(w, who)[0][1]["tag"]
     r = do(w, who, {"do": "tend", "thing": tag, "up": True})
     assert "You took them up: 6 wicker traps in hand" in r, r
-    assert Here(w, who).sound_held("wicker trap") == 6
+    assert GE.sound_here(Here(w, who), "wicker trap") == 6
     assert _sets(w, who)[0][1]["set"]["state"] == "up" and _sets(w, who)[0][0] not in Here(w, who).sets()
 
 
@@ -175,7 +175,7 @@ def test_a_piece_wears_by_nights_set_breaks_and_is_brought_home_to_mend(river, m
     assert GE.fishing(w.s["containers"][cid]) == 4                                 # a broken piece fishes no more
     r = do(w, who, {"do": "tend", "what": "traps", "at": pn})
     assert "2 are worn past use and want mending: you took them home" in r, r
-    assert Here(w, who).sound_held("wicker trap") == 0 and _hands(w, who)["goods"]["wicker trap"] == pytest.approx(2.0)
+    assert GE.sound_here(Here(w, who), "wicker trap") == 0 and _hands(w, who)["goods"]["wicker trap"] == pytest.approx(2.0)
     _knows(w, who, "wicker trap")
     _give(w, who, "withies", 1)
     r = do(w, who, {"do": "make", "what": "mend"})

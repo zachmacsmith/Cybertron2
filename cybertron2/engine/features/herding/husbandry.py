@@ -13,7 +13,7 @@ from cybertron2.engine.here import Refused
 from cybertron2.engine.owners import goods as GO
 from cybertron2.engine.owners import parcels as PA
 from cybertron2.engine import tags as TG
-from cybertron2.engine.world import and_list
+from cybertron2.engine.amounts import and_list
 from cybertron2.engine.features.herding import place as PL
 
 KINDS = ("herd", "milk", "slaughter")          # the yields of the acts on a herd (data.TECHNIQUES)

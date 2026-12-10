@@ -19,7 +19,7 @@ from types import SimpleNamespace
 from cybertron2.engine import minds as MD
 from cybertron2.engine import fuse as FUS, things as TH
 from cybertron2.engine.data import ITEMS, LANDMARKS, ROADS, TERRAIN
-from cybertron2.engine.world import Refused
+from cybertron2.engine.errors import Refused
 from cybertron2.engine import agreements as AG
 from cybertron2.engine import layout as LY
 from cybertron2.engine import perceive as PC
@@ -30,6 +30,7 @@ from cybertron2.engine.data import NOTICING
 from cybertron2.engine.here import Here
 from cybertron2.engine.here import Mind
 from cybertron2.engine.features.weather import api as EV
+from cybertron2.engine.features.life import api as LF
 
 
 # ---------------------------------------------------------------------- the road's parts
@@ -520,7 +521,7 @@ def _ch_take(w, today, name, e, a):
     c = w.s["containers"].get(e["thing"])
     if not c:
         raise Refused("it is gone")
-    cap = w.capacity(name, w.s["roads"][e["road"]].get("track", False))
+    cap = HG.capacity(w, name, w.s["roads"][e["road"]].get("track", False))
     took = []
     for item, q in sorted(c["goods"].items(), key=lambda kv: ITEMS[kv[0]]["weight"]):
         if q <= 1e-9:
@@ -528,7 +529,7 @@ def _ch_take(w, today, name, e, a):
         want = str(a.get("item") or "").lower()
         if want and want != item:
             continue
-        load = w.load(name)                                                  # a carried infant counts (D2-141)
+        load = LF.load(w, name)                                                  # a carried infant counts (D2-141)
         room = (cap - load) / max(1e-9, ITEMS[item]["weight"]) if ITEMS[item]["weight"] else q
         x = round(min(q, float(a.get("qty") or q), max(0.0, room)), 6)
         if x > 1e-9:

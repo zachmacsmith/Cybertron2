@@ -193,7 +193,7 @@ def rates(w, bid) -> dict:
     """A store's goods tonight, spoiled by portion (u5 §3): {item: the share lost over all of it}."""
     from cybertron2.engine import night as N
     goods, node = w.goods(BL.store_of(w, bid)), BL.node_of(w, bid)
-    season, cold = w.calendar()["season"], w.cold(node)
+    season, cold = w.calendar()["season"], EV.cold(w, node)
     lv = BL.kept(w, bid, "level")                                              # in levels (brief 4 §3), else None
     if lv is not None and int(lv) <= 1:                                       # a failing store is the open (brief 4 §3)
         where = "open_wet" if EV.wet(w, node) else "open_dry"
@@ -229,7 +229,7 @@ def vermin_portions(w, bid) -> list:
     """[(item, qty, kind)] of a building's vermin goods by where they lie, and its lots hung inside (0.3)."""
     from cybertron2.engine.features.processing import api as PROC
     goods = w.goods(BL.store_of(w, bid))
-    pt = portions(BL.space(w, bid), goods, book_keeps(w, bid), w.calendar()["season"], w.cold(BL.node_of(w, bid)))
+    pt = portions(BL.space(w, bid), goods, book_keeps(w, bid), w.calendar()["season"], EV.cold(w, BL.node_of(w, bid)))
     out = [(x["item"], x["qty"], x["kind"]) for x in pt["portions"] if x["item"] in VERMIN]
     out += [(i, q, "floor") for i, q in pt["left"].items() if i in VERMIN]
     for cid, c in PROC.lots(w.s["containers"], bid).items():
@@ -276,7 +276,7 @@ def rats_at(w, node) -> float:
 def store_line(sp, goods, book=None) -> str:
     """The store by portion (u5 §7): '735 grain (400 in the chest, 300 in 6 sacks, 35 loose on the floor), 80 salt fish in brine in
     the salting tub'. Facts, never advice."""
-    from cybertron2.engine.world import show
+    from cybertron2.engine.amounts import show
     pt = portions(sp, goods, book)
     by = {}
     for x in pt["portions"]:

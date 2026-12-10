@@ -15,6 +15,9 @@ from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
 from cybertron2.engine.owners import people as PE
 from cybertron2.engine.owners import body as BO
+from cybertron2.engine.features.weather import api as EV
+from cybertron2.engine.features.life import life as LFM   # life's own module: unit_penalty is not an interface name (DA-25 R5)
+from cybertron2.engine.features.weather import environment as EN
 
 SPEC = load_spec("cybertron2/specs/valley_s5.yaml")
 COUPLES = [("Rohese", "Warin"), ("Sibyl", "Edric"), ("Edith", "Simkin")]
@@ -138,7 +141,7 @@ def test_pregnancy_food_units_birth_on_the_second_night_and_the_gap(monkeypatch)
     pen, shows = [], []
     for d in range(1, 3):
         w.s["day"] = d
-        pen.append(LF.unit_penalty(w, f))
+        pen.append(LFM.unit_penalty(w, f))
         shows.append(LF.showing(w, f))
         assert do(w, f, do="try", **{"with": m}).startswith("Refused")           # with child
     assert pen == [0, 1] and shows == [True, True]                              # its last day; signs from the day after
@@ -200,7 +203,8 @@ def test_an_uncared_infant_dies_at_four_times_and_hunger_and_cold_double_it(monk
         w.s["today"] = DY.blank_today()
         if care:
             w.s["today"]["care"] = {baby: 1}
-        monkeypatch.setattr(w, "cold", lambda day=None: cold)
+        monkeypatch.setattr(EV, "cold", lambda w_, at, day=None: cold)               # the weather's cold, held
+        monkeypatch.setattr(EN, "cold", lambda w_, at, day=None: cold)
         fix_rng(monkeypatch, w, x, {"young"})
         LF._young(w, w.s["today"], {"missed": list(missed)}, where, {"deaths": []})
         return not w.s["people"][baby]["alive"]

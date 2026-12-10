@@ -23,6 +23,7 @@ from cybertron2.engine import acting as AC
 from cybertron2.engine.features.farming import farm as FM
 from cybertron2.engine import knowledge as KN
 from cybertron2.engine.data import TECHNIQUES
+from cybertron2.engine.features.weather import api as EV
 
 PULL = {"plots": 0.05}           # plots pulled a unit (u3 §1.2: 15 to 25 person-days a hectare, a plot read as 0.1 ha)
 DIG = {"plots": 1 / 6}           # plots of turf broken a unit for a strip (u3 §1.3)
@@ -200,7 +201,7 @@ def night(w, rec_) -> None:
             for c in ss:
                 c = FM.started(dict(c), w.d)
                 if c.get("progress", 0.0) < 1.0 and c["area_left"] > 1e-6:
-                    c, what = FM.grow_night(c, season, w.cold(node), f)
+                    c, what = FM.grow_night(c, season, EV.cold(w, node), f)
                     if what == "ripe":
                         c["ripe_day"] = w.d + 1
                     elif what == "killed":

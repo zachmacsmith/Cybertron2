@@ -317,7 +317,7 @@ def talk(w, names, replies, results) -> dict:
         for x in [x for x in (r.get("say") or []) if isinstance(x, dict) and str(x.get("text", "")).strip()][:MAX_SAY]:
             text, to = str(x["text"])[:600], str(x.get("to") or "everyone")
             said = sum(1 for y in results[n] if y.startswith("You said ("))
-            if (said + 1) * int(w.p["say_units"]) > here.units():
+            if (said + 1) * int(w.p["say_units"]) > LF.units_here(here):
                 results[n].append("Refused: say: speaking takes a unit of work, and you have none left for it today")
                 continue
             bid = here.building(to) if to.lower() not in ("everyone", "all", "the town", "town") else None
@@ -933,7 +933,7 @@ def work_step(r: Run, d: Day, day: int):
     order = list(d.names)
     w.rng("order", day).shuffle(order)
     spoke = {n: sum(1 for y in d.results[n] if y.startswith("You said (")) * int(w.p["say_units"]) for n in d.names}
-    d.budget = {n: max(0, w.units_for(n) - spoke[n]) for n in d.names}
+    d.budget = {n: max(0, LF.units(w, n) - spoke[n]) for n in d.names}
     d.used = {n: 0 for n in d.names}
     LB = w.p.get("labour") or {}
     over_ok = {n: max(0, min(int(LB.get("over_units", 0) or 0), int(_num(d.replies[n].get("overwork")))))

@@ -9,7 +9,6 @@ from __future__ import annotations
 
 from cybertron2.engine import minds as MD
 from cybertron2.engine.world import CONDITION, STAGES, Refused, show  # noqa: F401  (re-exported for the agent-facing modules)
-from cybertron2.engine.features.gear import api as GE
 from cybertron2.engine import labour as LA
 from cybertron2.engine import packs as PK
 from cybertron2.engine import tags as TG
@@ -58,9 +57,6 @@ class Here:
     # ------------------------------------------------------------------ the weather where one is (D4-111)
     # Every weather query names its place; for one acting, the place is where they are (a node, or the road they are on). A call
     # about somewhere else names it (`at`).
-    def cold(self, day=None, at=None):
-        return self._w.cold(at or self.place, day)
-
     def rng(self, *parts):
         return self._w.rng(*parts)
 
@@ -125,15 +121,6 @@ class Here:
 
     def wear(self, cid=None) -> dict:
         return dict(self._w.s["containers"][cid or self.hands]["wear"])
-
-    def load(self) -> float:
-        return self._w.load(self.name)
-
-    def capacity(self, track=False, oxen=None) -> float:
-        return self._w.capacity(self.name, track, oxen)
-
-    def units(self) -> int:
-        return self._w.units_for(self.name)
 
     def tired(self) -> int:
         """Units off today from yesterday's pushing on and walking (labour.py, D4-108)."""
@@ -425,11 +412,6 @@ class Here:
         from cybertron2.engine import book as BK
         return BK.morning_lines(self._w, self.name)
 
-    def gear_line(self) -> str:
-        """'Of your gear: ...': one's own gear in hand and its state (u3 §3.5: shown, not sensed), one line for every turn's "You"."""
-        worn = self.gear_words()
-        return ("Of your gear: " + "; ".join(worn) + ".") if worn else ""
-
     def meal_lines(self) -> list:
         """What one ate last night and what one's household's stores gave the meal (D2-342): one's own body and house, known."""
         from cybertron2.engine import night as N
@@ -463,10 +445,6 @@ class Here:
         return {cid: c for cid, c in self._w.s["containers"].items() if c.get("kind") == "set" and c.get("node") == self.node
                 and TH.set_about(self._w, c) and live(c.get("set") or {})}             # be tended and found gone
 
-    def gear_words(self) -> list:
-        """One's own gear in hand and its state: ['6 wicker traps: 2 broken, wanting mending; the rest good for about 8 more nights set']."""
-        return GE.held_words(self._w, self.hands)
-
     def owns_thing(self, c) -> bool:
         """A thing lying somewhere one's own: put there by oneself or one's household (D2-305)."""
         by = c.get("by")
@@ -474,13 +452,6 @@ class Here:
             return False
         hh = self._w.household_of(self.name)
         return by == self.name or (bool(hh) and self._w.household_of(by) == hh)
-
-    def sound_held(self, item) -> int:
-        """Whole pieces of a good in one's hands fit to use (gear worn past use is not; u3 §3.2)."""
-        return GE.sound_held(self._w, self.hands, item)
-
-    def pieces(self, cid, item) -> list:
-        return GE.held_pieces(self._w, cid, item)
 
     def day_words(self, day) -> str:
         c = self._w.calendar(day)

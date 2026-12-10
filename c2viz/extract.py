@@ -2,6 +2,7 @@
 and events. Reads World.s and calls the engine only through c2viz.touch. Nothing here decides a rule.
 """
 from __future__ import annotations
+from cybertron2.engine.features.weather import api as EV
 
 from c2viz import touch as E
 from c2viz.spec_rooms import GROUND, Rooms
@@ -173,7 +174,7 @@ def day_record(w, rooms: Rooms) -> dict:
         if bid:
             slept_in.setdefault(bid, []).append(n)
     views = {nid: node_view(w, nid) for nid in w.s["nodes"]}
-    places = {nid: {"cold": w.cold(nid), "weather": E.weather(w, nid), "words": E.words(w, nid), "wet": E.wet(w, nid),
+    places = {nid: {"cold": EV.cold(w, nid), "weather": E.weather(w, nid), "words": E.words(w, nid), "wet": E.wet(w, nid),
                     "snow": E.snow_lying(w, nid)} for nid in sorted(w.s["nodes"])}       # each place's own weather (D4-111)
     sky = None
     if E.climate_on(w):                                                         # the weather scheduler's values (D4-109, D4-110)

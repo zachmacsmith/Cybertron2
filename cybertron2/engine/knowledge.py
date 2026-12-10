@@ -368,7 +368,7 @@ def shortfall(here, mind, tech, mult=1.0, at=None, extra=None, a=None) -> str:
     for f_ in t.get("home_fittings") or []:                                   # kept at one's home (a dog for a watch)
         if not any((here.buildings()[b].get("fittings") or {}).get(f_) for b in here.homes_here() if b in here.buildings()):
             return f"you keep no {f_} at your home here"
-    if t.get("gear_x") and not any(here.sound_held(g) > 0 for g in t["gear_x"]):   # a line to fish with (u2 §4.5)
+    if t.get("gear_x") and not any(GE.sound_here(here, g) > 0 for g in t["gear_x"]):   # a line to fish with (u2 §4.5)
         return "you have no line to fish with (a hand line, or a rod and line)"
     if t.get("animals") or t.get("uses"):
         why = FM.team_shortfall(here, t)

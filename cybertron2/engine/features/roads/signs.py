@@ -12,7 +12,7 @@ from cybertron2.engine.data import ITEMS, LANDMARKS, WEATHER
 from cybertron2.engine.features.herding import api as HG
 from cybertron2.engine.features.roads import api as RD
 from cybertron2.engine.signs import age_words, event_context, folk, since, spot_rows
-from cybertron2.engine.world import num_word
+from cybertron2.engine.amounts import num_word
 
 
 # A grand building seen from the road's last stretch coming in (D2-171): sight, plain from far off (own 3: clear day certain, fog
@@ -238,7 +238,7 @@ def road_context(w, name, t, pos):
     at = t["road"]                                                             # the road's own weather (D4-111)
     wx = EV.weather(w, at)
     return SimpleNamespace(name=name, terrain=st["terrain"] or "plain", lm=lm, state=state, weather=wx, weather_words=WEATHER[wx]["words"],
-                           snow=EV.snow_lying(w, at), season=w.calendar()["season"], cold=w.cold(at), day=w.d, toward=w.s["nodes"][t["to"]]["name"],
+                           snow=EV.snow_lying(w, at), season=w.calendar()["season"], cold=EV.cold(w, at), day=w.d, toward=w.s["nodes"][t["to"]]["name"],
                            first_night=w.d == t["left"], cart=w.goods(w.hands(name)).get("handcart", 0) >= 1,
                            spell=EV.spell(w), since_heavy=EV.since_heavy_rain(w, at))
 

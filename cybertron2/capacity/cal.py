@@ -6,6 +6,7 @@ lengths or cold days set by its file is read as it is.
 """
 from __future__ import annotations
 from cybertron2.engine.features.farming import api as FM
+from cybertron2.engine.features.weather import api as EV
 
 def _day(w, yd) -> int:
     year = w.year_days()
@@ -14,7 +15,7 @@ def _day(w, yd) -> int:
 
 def table(w, at) -> list:
     """[(season, cold)] for each year day at a place (D4-111: the cold is a place's, as world.cold)."""
-    return [(w.calendar(_day(w, yd))["season"], bool(w.cold(at, _day(w, yd)))) for yd in range(w.year_days())]
+    return [(w.calendar(_day(w, yd))["season"], bool(EV.cold(w, at, _day(w, yd)))) for yd in range(w.year_days())]
 
 
 def seasons(w) -> list:
@@ -33,7 +34,7 @@ def homes(w, nodes=None) -> dict:
 
 def cold_share(w, day, nodes=None) -> float:
     """The share of the people in scope (homes) whose night is cold on a day."""
-    return sum(k for n, k in homes(w, nodes).items() if w.cold(n, day))
+    return sum(k for n, k in homes(w, nodes).items() if EV.cold(w, n, day))
 
 
 def cold_shares(w, nodes=None) -> list:

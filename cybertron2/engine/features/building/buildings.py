@@ -18,7 +18,7 @@ import math
 
 from cybertron2.engine import minds as MD
 from cybertron2.engine import packages as PKG
-from cybertron2.engine.world import show
+from cybertron2.engine.amounts import show
 from cybertron2.engine.data import COVERS, EDIBLE, FITTINGS, ITEMS, LINES, MONUMENTS, ROOMS, SPACE, STORES, TIERS, TIER_ORDER
 from cybertron2.engine.features.stores import api as SR
 from cybertron2.engine.features.processing import api as PROC

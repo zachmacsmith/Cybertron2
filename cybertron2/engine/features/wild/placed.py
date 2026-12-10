@@ -101,7 +101,7 @@ def _iced_words(here, pid, tech) -> str:
 def lay(here, mind, tech, key, place_name, qty=None) -> str:
     """Set: lay gear one holds at a place (u2 §3; fault 12). Refused with none in hand, naming one's gear standing."""
     item = GE.SET_GEAR[tech]
-    have = here.sound_held(item)
+    have = GE.sound_here(here, item)
     mine = standing(here, tech)
     if have <= 0:
         why = f"You have no {noun(tech)} in hand"
@@ -142,7 +142,7 @@ def lay(here, mind, tech, key, place_name, qty=None) -> str:
                                     + (f" ({_tag(here, x)})" if _tag(here, x) else "") for _, x in others) + " still stand."
     if tech in WATER:
         out += water_tonight(here, mind, key)
-    left = here.sound_held(item)
+    left = GE.sound_here(here, item)
     if left:
         out += f" You hold {left} more."
     return out
@@ -350,7 +350,7 @@ def named_alone(here, mind, tech, key, place_name, a) -> str:
     item = GE.SET_GEAR[tech]
     if mine and not a.get("_new_set"):
         out = " ".join(tend_one(here, mind, cid) for cid, _ in mine)
-        if here.sound_held(item):
-            out += f" To lay the {here.sound_held(item)} {noun(tech, here.sound_held(item))} you carry beside them, set {noun(tech)}."
+        if GE.sound_here(here, item):
+            out += f" To lay the {GE.sound_here(here, item)} {noun(tech, GE.sound_here(here, item))} you carry beside them, set {noun(tech)}."
         return out
     return lay(here, mind, tech, key, place_name, a.get("qty"))

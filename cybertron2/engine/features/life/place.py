@@ -14,3 +14,13 @@ def status(here, who=None) -> dict:
     w, who = here._w, who or here.name
     return {"children": L.on(w), "dial": L.dial(w), "gap": L.in_gap(w, who), "with_child": L.showing(w, who),
             "grows": L.grows_in(w, who), "age_line": L.age_line(w, who)}
+
+
+def load_here(here) -> float:
+    """The weight one carries (goods and a carried infant)."""
+    return L.load(here._w, here.name)
+
+
+def units_here(here) -> int:
+    """One's work units today."""
+    return L.units(here._w, here.name)

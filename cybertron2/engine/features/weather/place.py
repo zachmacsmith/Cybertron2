@@ -12,6 +12,10 @@ def _at(here, at):
     return here._w, at or here.place                                            # the world behind the view, and the place asked of
 
 
+def cold_here(here, day=None, at=None) -> bool:
+    return EN.cold(*_at(here, at), day)
+
+
 def weather_here(here, day=None, at=None) -> str:
     return EN.weather(*_at(here, at), day)
 

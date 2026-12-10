@@ -1,6 +1,6 @@
 """The weather's public interface (DA-24, rule A): every name code outside engine/features/weather/ may use.
 
-- **the day's environment** (environment.py): the spell, the weather at a place and its values, wet, snow lying, heavy rain lately,
+- **the day's environment** (environment.py): a cold night at a place, the spell, the weather at a place and its values, wet, snow lying, heavy rain lately,
   what a place lets the senses through (visibility, loudness, open air, the weather's share), a field's crop standing high, smoke,
   felled ground, the ground's going, the weather in words;
 - **the weather scheduler** (climate.py, D4-109): whether a world has one (on), its parameters and state, a node's physical values a
@@ -14,9 +14,9 @@ from cybertron2.engine.features.weather.climate import (  # noqa: F401  the weat
     env, frost, label, on, params, region, state, storm_coming, storms, summary, vis,
 )
 from cybertron2.engine.features.weather.environment import (  # noqa: F401  the day's environment
-    WET, crop_high, felled, ground_factor, loudness, open_air, place, scheduled, since_heavy_rain, smoky, snow_lying, spell, values,
+    WET, cold, crop_high, felled, ground_factor, loudness, open_air, place, scheduled, since_heavy_rain, smoky, snow_lying, spell, values,
     visibility, weather, weather_lets, wet, words,
 )
 from cybertron2.engine.features.weather.place import (  # noqa: F401  the weather where one is, asked with the place view (DA-25 2a)
-    since_heavy_rain_here, snow_lying_here, values_here, weather_here, wet_here, words_here,
+    cold_here, since_heavy_rain_here, snow_lying_here, values_here, weather_here, wet_here, words_here,
 )

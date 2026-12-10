@@ -13,6 +13,7 @@ from cybertron2.engine.features.wild import foraging as WFO
 from cybertron2.engine.features.wild import site_acts as WSA
 from cybertron2.engine.features.wild import pests as WPE
 from cybertron2.engine.features.herding import api as HG
+from cybertron2.engine.features.gear import api as GE
 
 
 def take(w) -> None:
@@ -86,7 +87,7 @@ def extra(w) -> None:
     cut of willow harms its stools (u3 §1.1)."""
     here = w.here
     if w.y["kind"] == "stock" and w.t.get("run"):
-        rx = here.wild.pinch(w.key) * max([float(v) for g, v in (w.t.get("run_gear") or {}).items() if here.sound_held(g) > 0]
+        rx = here.wild.pinch(w.key) * max([float(v) for g, v in (w.t.get("run_gear") or {}).items() if GE.sound_here(here, g) > 0]
                                           or [1.0])
         _, words = WRS.run_take(here, w.mind, w.tech, w.key, int(w.t["units"]), x=rx)
         w.suffix += words

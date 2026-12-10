@@ -12,6 +12,7 @@ from cybertron2.engine.here import Here, Mind
 from cybertron2.engine import day as DY
 from cybertron2.engine import verbs as V
 from cybertron2.engine.world import World, load_spec
+from cybertron2.engine.features.weather import api as EV
 
 WEN = yaml.safe_load(open("cybertron2/specs/wenbridge.yaml"))
 
@@ -70,7 +71,7 @@ def test_spoilage_is_the_engines():
     b["fittings"]["bins"] = 1
     c = w.s["containers"][b["stock"]]
     rate, _ = N.decay_rate(w, c, "grain")
-    season, cold = w.calendar()["season"], w.cold(b["node"])
+    season, cold = w.calendar()["season"], EV.cold(w, b["node"])
     assert abs(rate - FD.rate("grain", "bins", season, cold)) < 1e-12
 
 

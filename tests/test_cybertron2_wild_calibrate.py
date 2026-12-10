@@ -17,6 +17,14 @@ from tests.test_cybertron2_wild import _do, _hunters, _summer_world, build, gene
 from tests.test_cybertron2_wild_raiders import _ready
 from cybertron2.engine.features.wild import vermin as WVE
 from cybertron2.engine.features.weather import api as EV
+from cybertron2.engine.features.weather import environment as EN    # its cold held fixed: the interface's and the module's own
+
+
+def _frost(monkeypatch, cold) -> None:
+    """Every night at every place cold (or none): the weather's cold held, where callers ask it and where the weather asks itself."""
+    f = lambda w_, at, day=None: cold                                                 # noqa: E731
+    monkeypatch.setattr(EV, "cold", f)
+    monkeypatch.setattr(EN, "cold", f)
 
 
 _CACHE = {}
@@ -106,17 +114,18 @@ def test_levels_are_on_with_the_wild_pack_and_off_without(generated):  # noqa: F
     assert not BL.levels_on(w2) and all(b.get("level") is None for b in w2.s["buildings"].values())
 
 
-def test_a_wattle_house_wears_in_frost_and_a_gale_can_hole_it(generated):  # noqa: F811
+def test_a_wattle_house_wears_in_frost_and_a_gale_can_hole_it(generated, monkeypatch):  # noqa: F811
     worn = 0
     for k in range(40):
         w = _built(generated)
         bid = _house(w)
-        w.cold = lambda at, day=None: True
+        _frost(monkeypatch, True)                                               # every night freezes (the weather's cold, held)
         for d in range(8):                                                     # a frosty season
             w.s["day"] = 100 * k + d
             BL.wear(w, bid, w.s["buildings"][bid], w.p)
         worn += BL.level(w, bid) <= 4
     assert worn >= 10                                                          # a frosty season wears most wattle a level or so
+    monkeypatch.undo()
     holed = 0
     orig = EV.weather
     try:

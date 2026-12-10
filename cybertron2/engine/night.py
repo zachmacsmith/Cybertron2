@@ -59,7 +59,7 @@ class Night:
 def begin(w) -> Night:
     """The night's record, opened (D4-111: a cold night somewhere is the record's flag)."""
     s = w.s
-    cold = any(w.cold(nid) for nid in sorted(s["nodes"]))
+    cold = any(EV.cold(w, nid) for nid in sorted(s["nodes"]))
     rec = {"day": w.d, "book": dict((s.get("today") or {}).get("book") or {}), "cold": cold, "ate": {}, "short": [], "missed": [],
            "deaths": [], "cold_falls": [], "breaks": [], "hearth": {}, "spoiled": {}, "fights": [], "departed": [], "slept": {}}
     return Night(w=w, today=s.get("today") or {}, rec=rec)
@@ -108,7 +108,7 @@ def sleep(n: Night) -> None:
             BL.read(w, x, b, "slept")
     for x, b in n.where.items():
         if b is None and s["people"][x]["at"] is not None:
-            BO.slept_out(w, s["people"][x]["at"], x, w.d, w.cold(s["people"][x]["at"]))
+            BO.slept_out(w, s["people"][x]["at"], x, w.d, EV.cold(w, s["people"][x]["at"]))
 
 
 def house_fires(n: Night) -> None:
@@ -123,7 +123,7 @@ def house_fires(n: Night) -> None:
             if b["structure"] == "camp":                                      # a camp's fire (D4-49), in the weather (D4-83)
                 heat = float(hp["camp"]) * weather_fuel(w, b["node"]) * (float(p["wear"]["camp_fire"]) if n.levelled else 1.0)
             else:
-                heat = house_heat(p, b, w.cold(b["node"]))               # one room, one fire (D4-93); the node's night (D4-109)
+                heat = house_heat(p, b, EV.cold(w, b["node"]))               # one room, one fire (D4-93); the node's night (D4-109)
             piles = [cid for cid, c in s["containers"].items() if c.get("kind") == "pile" and c.get("door") == bid and not c.get("hidden")]
             if any(FL.burn(w, b["node"], [cid], heat) for cid in [b["stock"]] + piles):
                 lit = True
@@ -168,7 +168,7 @@ def meals(n: Night) -> None:
         a = s["people"][name]
         bid = where.get(name)
         b = s["buildings"][bid] if bid else None
-        cold = w.cold(b["node"] if b is not None else w.place_of(("person", name)))         # the night where one sleeps (D4-109)
+        cold = EV.cold(w, b["node"] if b is not None else w.place_of(("person", name)))         # the night where one sleeps (D4-109)
         state = "unsheltered" if b is None or b["condition"] == 0 else ("damaged" if b["condition"] == 1 else "housed")
         if b is not None and n.levelled and b.get("structure") != "camp":     # in levels: worn and gappy cost warmth too (brief 4 §3)
             state = {5: "housed", 4: "worn", 3: "gappy", 2: "damaged", 1: "unsheltered", 0: "unsheltered"}[BL.level(w, bid)]
@@ -440,7 +440,7 @@ def decay_rate(w, c, item, rates=None) -> tuple:
     D2-58) in a store, the conditions of a thing at a spot (open, dry or wet; buried) and the season and the frost; and what the lost
     share becomes in the open. Hands keep the rate in hand. Returns (share, becomes)."""
     node = TH.where(w, c)                                                     # where it lies (D4-111)
-    season, cold = w.calendar()["season"], w.cold(node)
+    season, cold = w.calendar()["season"], EV.cold(w, node)
     if c["kind"] == "stock":                                                    # by portion: its space and container (u5 §3)
         rr = (rates or {}).get(c["of"])                                    # read once a store for the night's spoilage
         if rr is None:
@@ -846,7 +846,7 @@ def _carcass_night(w, cid, c) -> None:
     if c.get("buried") is not None:
         return
     at = TH.where(w, c)
-    if w.cold(at) or EV.snow_lying(w, at):
+    if EV.cold(w, at) or EV.snow_lying(w, at):
         return                                                                # frost stalls it; a carcass in the snow keeps
     r = min(1.0, float(size["rot"]) * float(THINGS["carcass_rot_season"].get(w.calendar()["season"], 1.0)))
     for item in ("rotting meat", "offal"):
