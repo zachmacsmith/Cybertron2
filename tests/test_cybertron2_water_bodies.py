@@ -6,6 +6,7 @@ import json
 import pytest
 import yaml
 
+from cybertron2.engine.features.weather import api as EV
 from cybertron2.capacity import model as CM
 from cybertron2.engine import day as DY
 from cybertron2.engine import night as N, renewal as RN, verbs as V
@@ -60,7 +61,7 @@ def test_the_body_regrows_once_a_night(lake):
     bid, b, pids = _mere(w)
     b["fish"]["S"] = round(b["fish"]["K"] * 0.5, 4)
     par = w.s["parcels"][pids[0]]
-    ctx = RN.context(w, par, winter=N.slow_season(w.calendar()["season"]), season=w.calendar()["season"])
+    ctx = EV.stock_context(w, par, winter=N.slow_season(w.calendar()["season"]), season=w.calendar()["season"])
     once = RN.RULES[RN.of("fish", b["fish"])](w.p, dict(b["fish"]), ctx)
     N._grow(w) if hasattr(N, "_grow") else N.night(w)
     assert b["fish"]["S"] == pytest.approx(once)                                        # one step, not one per parcel

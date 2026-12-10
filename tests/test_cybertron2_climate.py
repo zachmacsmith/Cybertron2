@@ -160,7 +160,7 @@ def test_renewal_rules_get_the_weather_where_the_stock_is():
     from cybertron2.engine import renewal as RN
     w = world(days=40)
     pid, par = next((k, p) for k, p in w.s["parcels"].items() if p["res"])
-    c = RN.context(w, par, winter=False, season="spring")
+    c = EV.stock_context(w, par, winter=False, season="spring")
     assert c["place"] == par["node"] and c["frost"] == EV.cold(w, par["node"]) and c["weather"] == {
         k: CL.env(w, par["node"], w.d)[k] for k in ("temp", "low", "rain", "wind", "storm")}
     assert set(c["anomaly"]) == {"temp", "wet", "era"} and c["winter"] is False
@@ -177,4 +177,4 @@ def test_renewal_rules_get_the_weather_where_the_stock_is():
         RN.NIGHTLY = tuple(x for x in RN.NIGHTLY if x != "_probe")
         par["res"][key].pop("renewal")
     off = World(REGION)
-    assert RN.context(off, next(iter(off.s["parcels"].values())))["weather"] is None
+    assert EV.stock_context(off, next(iter(off.s["parcels"].values())))["weather"] is None
