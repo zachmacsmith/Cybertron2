@@ -11,6 +11,7 @@ from cybertron2.engine.features.building import api as BL
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import SEASONS, World, load_spec
 from cybertron2.engine.owners import body as BO
+from cybertron2.engine.features.life import api as LF
 
 SPEC = load_spec("cybertron2/specs/valley_s5.yaml")
 ZERO = {"work_food": 0, "guard_food": 0, "over_units": 0, "fade_rate": 0, "step": 0, "wear": False}
@@ -58,13 +59,13 @@ def test_pushing_on_tires_the_next_day_and_the_walk_adds_up():
     w = world()
     n = "Edric"
     L = PHYSICS["labour"]
-    base = w.units_for(n)
+    base = LF.units(w, n)
     legs = L["free_steps"] + round(1 / L["step"])                               # enough legs past the free ones for a whole unit
     w.s["today"]["route"] = {n: ["p%d" % i for i in range(legs + 1)]}
     LA.close_day(w, w.s["today"], {n: base + 2}, {n: base}, [n])
     assert w.s["people"][n]["tired"] == {"day": w.d + 1, "units": 2 * L["fatigue"] + 1}
     w.s["day"] += 1
-    assert w.units_for(n) == max(1, base - 3)
+    assert LF.units(w, n) == max(1, base - 3)
     w2 = world()
     w2.s["today"]["route"] = {n: ["a", "b", "a"]}                                  # to the next parcel and back: free
     LA.close_day(w2, w2.s["today"], {n: base}, {n: base}, [n])

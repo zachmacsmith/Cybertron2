@@ -9,6 +9,7 @@ from cybertron2.engine import day as DY
 from cybertron2.engine import book as BK, night as N, perceive as PC, prompt as PR, view as VI
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
+from cybertron2.engine.features.life import api as LF
 
 with contextlib.redirect_stdout(io.StringIO()):
     EEL = load_spec("cybertron2/specs/nutrition/eelmouth.yaml")
@@ -86,7 +87,7 @@ def test_a_rule_or_the_book_cannot_be_attended_and_falls_back_as_any_unreadable_
 # ---------------------------------------------------------------------------------------------------------------------- W-104 item 5
 def _spare(w, who, free):
     names = [n for n in w.living() if w.at(n) is not None]
-    budget = {n: w.units_for(n) for n in names}
+    budget = {n: LF.units(w, n) for n in names}
     used = {n: (budget[n] - free if n == who else budget[n]) for n in names}
     results = {n: [] for n in names}
     rec = BK.spare_units(w, names, sorted(names), budget, used, results)

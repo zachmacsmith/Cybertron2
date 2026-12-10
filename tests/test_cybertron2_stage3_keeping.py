@@ -15,6 +15,7 @@ from cybertron2.engine.data import ITEMS, PHYSICS
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
 from cybertron2.engine.features.wild import vermin as WVE
+from cybertron2.engine.features.life import api as LF
 
 VALLEY = load_spec("cybertron2/specs/valley_s5.yaml")
 RIVER = load_spec("cybertron2/specs/water/river.yaml")
@@ -421,7 +422,7 @@ def test_a_rule_is_read_back_refused_where_it_must_be_and_a_members_is_a_proposa
 
 def _day(w, plans_used=None):
     names = [n for n in w.living() if w.at(n) is not None]
-    budget = {n: w.units_for(n) for n in names}
+    budget = {n: LF.units(w, n) for n in names}
     used = {n: (plans_used or {}).get(n, budget[n]) for n in names}
     results = {n: [] for n in names}
     rec = BK.spare_units(w, names, sorted(names), budget, used, results)
@@ -464,7 +465,7 @@ def test_ones_own_standing_fallback_comes_before_the_households_rule_and_unset_u
     joan = next(n for n in RP["mates"] if n != head)
     BK.set_fallback(w, joan, [{"do": "gather", "what": "firewood"}])
     names = [n for n in w.living() if w.at(n) is not None]
-    budget = {n: w.units_for(n) for n in names}
+    budget = {n: LF.units(w, n) for n in names}
     used = {n: (budget[n] if n not in (joan, head) else 0) for n in names}
     results = {n: [] for n in names}
     BK.spare_units(w, names, sorted(names), budget, used, results)
@@ -473,7 +474,7 @@ def test_ones_own_standing_fallback_comes_before_the_households_rule_and_unset_u
     assert not any("tended" in x for x in results[joan])
     w2 = book_world()
     names = [n for n in w2.living() if w2.at(n) is not None]
-    budget = {n: w2.units_for(n) for n in names}
+    budget = {n: LF.units(w2, n) for n in names}
     used = {n: 0 for n in names}
     rec = BK.spare_units(w2, names, sorted(names), budget, used, {n: [] for n in names})
     assert rec["rest"] and all(v == budget[n] for n, v in rec["rest"].items())  # nothing set: all of it rest
@@ -485,7 +486,7 @@ def test_a_rules_act_never_takes_more_than_the_spare_and_the_cascades_stop():
     rule(w, head, rule="do", act=SMOKE, when={"arrives": "fish"})
     store(w, RP["house"])["fish"] = 300.0
     names = [n for n in w.living() if w.at(n) is not None]
-    budget = {n: w.units_for(n) for n in names}
+    budget = {n: LF.units(w, n) for n in names}
     used = {n: (budget[n] - 2 if n == head else budget[n]) for n in names}
     rec = BK.spare_units(w, names, sorted(names), budget, used, {n: [] for n in names})
     assert used[head] <= budget[head] and len([x for x in rec["fired"] if x["rule"] == 1]) <= 2, rec

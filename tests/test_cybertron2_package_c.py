@@ -495,7 +495,7 @@ def test_a_pack_ox_carries_100_goes_with_its_leader_grazes_or_eats_hay_and_comes
     N.departures(w, w.s["today"])
     ox = next(hid for hid, h in w.s["herds"].items() if h.get("pack"))
     assert w.s["herds"]["cattle"]["oxen"] == oxen_before - 1 and w.s["herds"][ox]["with"] == lead
-    assert w.capacity(lead) == 100                                         # a pack ox about 100 kg (basis §5, W-97)
+    assert HG.capacity(w, lead) == 100                                         # a pack ox about 100 kg (basis §5, W-97)
     RD.night(w, w.s["today"])                                                       # woodland: no grass, so 1 hay
     assert abs(w.goods(w.hands(lead))["hay"] - 1.0) < 1e-9
     next_day(w)
@@ -504,7 +504,7 @@ def test_a_pack_ox_carries_100_goes_with_its_leader_grazes_or_eats_hay_and_comes
     assert abs(w.goods(w.hands(lead))["hay"] - 1.0) < 1e-9
     next_day(w)
     assert w.at(lead) == "ashwood" and w.s["herds"][ox]["node"] == "ashwood" and w.s["herds"][ox]["with"] == lead   # still led
-    assert w.capacity(lead) == 100                                         # a pack ox about 100 kg (basis §5, W-97) and any("Leading:" in x for x in VI.turn(Here(w, lead), Mind(w, lead)).split("\n"))
+    assert HG.capacity(w, lead) == 100                                         # a pack ox about 100 kg (basis §5, W-97) and any("Leading:" in x for x in VI.turn(Here(w, lead), Mind(w, lead)).split("\n"))
     rec = {}
     HD.night(w, rec)                                                                # held: it does not wander off
     assert w.s["herds"][ox]["with"] == lead
@@ -525,7 +525,7 @@ def test_a_led_ox_is_let_go_when_turned_out_or_left_behind():
     next_day(w)
     pasture = next(p["name"] for p in w.s["parcels"].values() if p["node"] == "ashwood" and p["cover"] in ("meadow", "pasture"))
     assert do(w, lead, do="drive", thing=w.s["herds"][ox]["name"], to=pasture).startswith("You drove")
-    assert not w.s["herds"][ox].get("with") and w.capacity(lead) < 60                 # turned out: an ordinary herd now
+    assert not w.s["herds"][ox].get("with") and HG.capacity(w, lead) < 60                 # turned out: an ordinary herd now
     w2 = world(roads=[["millbrook", "ashwood", 1, {"terrain": "farmland"}]], herds=oxen(2))
     w2.s["containers"][w2.hands(lead)]["goods"]["harness"] = 1.0
     do(w2, lead, do="travel", to="ashwood", lead="the cattle")
