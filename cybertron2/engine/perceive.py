@@ -33,6 +33,7 @@ from cybertron2.engine.data import EVENT_EXTENT
 from cybertron2.engine.here import NodeView
 from cybertron2.engine.features.life import api as LF
 from cybertron2.engine import bundles as BN
+from cybertron2.engine import noticing as NT
 
 NOTICE_MAX = 5
 ATTEND_MAX = 9
@@ -225,17 +226,17 @@ def _event_at(here, e, about) -> dict:
 
 def chance_of(w, name, f, target=None, mind=None, attending=False, focus=1.0) -> float:
     """One person's chance of noticing a fact, by the one noticing rule (information/noticing.md; D4-53, D4-75): the fact's base
-    chance (its row's p, 1 unless set) x its knack x things.spot_chance (own x visibility x presence x attention x eye), capped at 1
+    chance (its row's p, 1 unless set) x its knack x noticing.spot_chance (own x visibility x presence x attention x eye), capped at 1
     only then. Every line
     about the world goes through here: signs at a spot, things, events, dawn lines, ambient lines, the attended subject."""
     base = f["salience"] * (knack(mind, f) if mind is not None else 1.0)
     reach = f.get("reach") if f.get("reach") in ("near", "around") else ("near" if f.get("reach") == "count" else None)
     if f.get("thing"):
         c = w.s["containers"][f["thing"]]
-        return min(1.0, base * TH.chance(w, name, c, target, f.get("sense", "sight"), own_x=f.get("own"), reach=reach,
+        return min(1.0, base * NT.chance(w, name, c, target, f.get("sense", "sight"), own_x=f.get("own"), reach=reach,
                                          night=f.get("night", False), attending=attending, cap=False))
     sp = f.get("spot") or f.get("at") or {"node": w.at(name), "parcel": None, "own": 1.0, "everyone": True}
-    return min(1.0, base * TH.spot_chance(w, name, sp["node"], sp["parcel"], float(sp.get("own", 1.0)), target, f.get("sense", "sight"),
+    return min(1.0, base * NT.spot_chance(w, name, sp["node"], sp["parcel"], float(sp.get("own", 1.0)), target, f.get("sense", "sight"),
                                           inside=sp.get("inside") or (), everyone=sp.get("everyone", False),
                                           eye_on="bare" if f.get("eye") else "things", reach=reach, night=f.get("night", False),
                                           attending=attending, focus=focus, sky=(f.get("about") or [""])[0] == "sky", cap=False))
@@ -341,7 +342,7 @@ def dawn(w) -> None:
             f = {"concerns": e.get("concerns", []), "about": about or ["sky"], "tags": e["tags"], "salience": e["salience"],
                  "sense": e.get("sense", "sight"), "actor": e.get("actor"), "at": _event_at(here, e, about)}
             if name in f["concerns"] and happened_to(w, name, f):
-                p = TH.spot_chance(w, name, here.node, None, 1.0, inside=[name])  # it happened to one: full presence
+                p = NT.spot_chance(w, name, here.node, None, 1.0, inside=[name])  # it happened to one: full presence
             else:
                 p = chance_of(w, name, f, mind=mind)
             if rng.random() < p:
@@ -380,7 +381,7 @@ def evening(w, attend: dict, today: dict, skip=None) -> dict:
             if f.get("kind") == "theft":                                       # its witnesses: seen when it was settled (D4-81)
                 p = 1.0
             else:
-                p = TH.spot_chance(w, name, here.node, None, 1.0, inside=[name]) if happened_to(w, name, f) else chance_of(w, name, f, tgt_raw, mind)
+                p = NT.spot_chance(w, name, here.node, None, 1.0, inside=[name]) if happened_to(w, name, f) else chance_of(w, name, f, tgt_raw, mind)
             if rng.random() < p:
                 con.append(f)
         t["concerned"] = list(dict.fromkeys(f["text"] for f in con))           # the same line once
@@ -480,7 +481,7 @@ def evening(w, attend: dict, today: dict, skip=None) -> dict:
         rest = [x for x in others if x not in kin]
         rng.shuffle(rest)
         home = [m for m in here.people() if mind.members and m in mind.members]  # one's household: always there (D4-75)
-        seen_people = [x for x in kin + rest if rng.random() < TH.spot_chance(w, name, here.node, TH.spot_of(w, x), float(NOTICING["person"]),
+        seen_people = [x for x in kin + rest if rng.random() < NT.spot_chance(w, name, here.node, TH.spot_of(w, x), float(NOTICING["person"]),
                                                                                inside=home)]
         for x in (seen_people if skip is None else [])[:int(here.p["glimpse"])]:   # glimpses and feeling watched: the day's
             pl = today["worked"].get(x)
@@ -494,7 +495,7 @@ def evening(w, attend: dict, today: dict, skip=None) -> dict:
         for v in (watchers.get(name, []) if skip is None else []):
             mutual = str(today["watch"].get(name) or attend.get(name) or "").lower() == v.lower()
             own = 1.0 if today["watch"].get(v) == name else float(here.p["felt_watched"]) * (2 if mutual else 1)
-            if here.rng("felt", here.day, name, v).random() < TH.spot_chance(w, name, here.node, None, own, inside=[name]):
+            if here.rng("felt", here.day, name, v).random() < NT.spot_chance(w, name, here.node, None, own, inside=[name]):
                 t["felt"].append(f"You had the feeling {v} was watching you today" if today["watch"].get(v) != name
                                  else f"{v} spent the day at your side, watching how you work")
         times = {}

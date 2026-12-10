@@ -239,7 +239,7 @@ def _weir(day, who=None):
 
 def _weir_search(day, who):
     """A lift of the weir's traps by the one who manages it but has not found them yet (a weir whose crew is no one knows no traps):
-    a take of fish from its water, which looks the place over (things.search). Returns (act, qty) or None."""
+    a take of fish from its water, which looks the place over (noticing.search). Returns (act, qty) or None."""
     bid = _weir(day, who)
     if bid is None:
         return None

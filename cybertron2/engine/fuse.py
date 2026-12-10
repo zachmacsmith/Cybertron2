@@ -13,12 +13,12 @@ from __future__ import annotations
 from cybertron2.engine.data import FUSE, ITEMS
 from cybertron2.engine.world import Refused
 from cybertron2.engine import signs as SG
-from cybertron2.engine import things as TH
 from cybertron2.engine import verbs as V
 from cybertron2.engine.here import Here
 from cybertron2.engine.here import Mind
 from cybertron2.engine.night import sleeping_places
 from cybertron2.engine import bundles as BN
+from cybertron2.engine import noticing as NT
 
 SOURCES, DETECT, CHOICES, WORDS = {}, {}, {}, {}
 
@@ -162,12 +162,12 @@ def _detect_raid(w, today, e) -> dict:
         if n == e["by"] or w.s["people"][n]["stage"] == "child" or n in (today.get("travel") or {}):
             continue
         if (today.get("guards") or {}).get(n) == bid:
-            p, role = TH.spot_chance(w, n, node, b["parcel"], float(d["watcher"]), inside=[n]), "watcher"
+            p, role = NT.spot_chance(w, n, node, b["parcel"], float(d["watcher"]), inside=[n]), "watcher"
         elif where.get(n) == bid:
             own = float(d["dog"]) if b["fittings"].get("dog") else float(d["inside"].get(b["structure"], 0.3))
-            p, role = TH.spot_chance(w, n, node, b["parcel"], own, inside=[n]), "inside"
+            p, role = NT.spot_chance(w, n, node, b["parcel"], own, inside=[n]), "inside"
         elif where.get(n) and w.s["buildings"][where[n]]["node"] == node:
-            p, role = TH.spot_chance(w, n, node, b["parcel"], float(d["neighbour"]), sense="sound", night=True, quiet=False,
+            p, role = NT.spot_chance(w, n, node, b["parcel"], float(d["neighbour"]), sense="sound", night=True, quiet=False,
                                      cap=False), "neighbour"
         else:
             continue

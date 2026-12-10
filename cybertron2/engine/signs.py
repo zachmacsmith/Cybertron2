@@ -24,6 +24,7 @@ from cybertron2.engine import packages as PKG
 from cybertron2.engine.features.life import api as LF
 from cybertron2.engine.features.weather import api as EV
 from cybertron2.engine.features.roads import api as RD
+from cybertron2.engine import noticing as NT
 
 
 def _farming(packs) -> bool:
@@ -656,7 +657,7 @@ def facts(here, add) -> None:
 
 # =====================================================================================================================================
 # Things at a spot, the road, traces, travellers far off, and the night (information/noticing.md; D2-85, D2-88, D2-97, D2-81).
-# The same row shape, with these fields. Every row is read by the one noticing rule (things.spot_chance / things.chance; D4-53,
+# The same row shape, with these fields. Every row is read by the one noticing rule (noticing.spot_chance / noticing.chance; D4-53,
 # D4-75): its p (a base chance, 1 unless set) x own x the sense's visibility x presence x attention x the eye.
 #   own:   how plain the sign is in itself; for a thing, the thing's own conspicuousness and hiding unless the row sets its own (a
 #          smell that carries, crows over it, a grave seen across the place). Above 1 for what is plain from far off.
@@ -942,7 +943,7 @@ def thing_context(w, c):
     g = c.get("grave") or {}                                                   # a grave begun (D4-99)
     x.grave_done = TH.grave_done(c) if c.get("body") and c.get("buried") is None else 0.0
     x.grave_words = TH.grave_words(x.grave_done)
-    x.grave_left = max(0, __import__("math").ceil(round(TH.bury_need(w, c) * (1.0 - x.grave_done), 3) - 1e-6)) if x.grave_done else 0
+    x.grave_left = max(0, __import__("math").ceil(round(NT.bury_need(w, c) * (1.0 - x.grave_done), 3) - 1e-6)) if x.grave_done else 0
     x.grave_idle = w.d - int(g.get("day", w.d)) if g else 0
     x.wet_now = EV.wet(w, at)
     x.drying_out = "" if indoors or not PROC.is_lot(c) else " and ".join(            # a rack outside, not yet dry (signs pass; u4 lots)

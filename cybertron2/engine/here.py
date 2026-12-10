@@ -494,8 +494,8 @@ class Here:
 
     def grave_left(self, cid) -> int:
         """Units of digging a grave still wants, by the ground and the cold now (D2-96, D4-99)."""
-        from cybertron2.engine import things as TH
-        return TH.grave_left(self._w, cid)
+        from cybertron2.engine import noticing as NT
+        return NT.grave_left(self._w, cid)
 
     def graves(self) -> dict:
         """Graves here with no cairn yet (D4-99)."""
@@ -507,12 +507,12 @@ class Here:
         return TH.parcel_name(self._w, c)
 
     def bury_units(self, cid, cairn=False) -> int:
-        from cybertron2.engine import things as TH
-        return TH.bury_units(self._w, cid, cairn)
+        from cybertron2.engine import noticing as NT
+        return NT.bury_units(self._w, cid, cairn)
 
     def search_thing(self, where, item=None):
-        from cybertron2.engine import things as TH
-        return TH.search(self._w, self.name, where, item)
+        from cybertron2.engine import noticing as NT
+        return NT.search(self._w, self.name, where, item)
 
     def find_thing(self, where, item=None):
         from cybertron2.engine import things as TH
@@ -529,8 +529,8 @@ class Here:
 
     def set_line(self, c, r, daystr):
         """The remembered line of a set thing one knows (brief 4c §4.3), or None for the plain line."""
-        from cybertron2.engine import things as TH
-        return TH.set_line(self._w, self.name, c, r, daystr)
+        from cybertron2.engine import noticing as NT
+        return NT.set_line(self._w, self.name, c, r, daystr)
 
     def known_things(self) -> dict:
         from cybertron2.engine import things as TH

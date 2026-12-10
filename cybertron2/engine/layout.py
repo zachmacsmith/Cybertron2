@@ -154,7 +154,7 @@ def regrow(w) -> None:
 
 def find_ways(w, name, rng, target=None) -> list:
     """The noticing rule on the hidden ends at one's node (D2-98): found, one learns that a way leaves there, as an unexplored way."""
-    from cybertron2.engine import things as TH
+    from cybertron2.engine import noticing as NT
     node = w.at(name)
     out = []
     for rid, other, end in PG.road_ends(w, node):
@@ -162,7 +162,7 @@ def find_ways(w, name, rng, target=None) -> list:
             continue
         own = way_own(w, rid, node)
         for pid in end.get("parcels") or []:
-            if rng.random() < TH.spot_chance(w, name, node, pid, own, target):
+            if rng.random() < NT.spot_chance(w, name, node, pid, own, target):
                 learn_way(w, name, rid, node, "found")
                 out.append((rid, other, pid, end))
                 break

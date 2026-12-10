@@ -13,6 +13,7 @@ from cybertron2.engine import perceive as PC
 from cybertron2.engine import things as TH
 from cybertron2.engine.data import LEVELS
 from cybertron2.engine.data import NOTICING
+from cybertron2.engine import noticing as NT
 
 
 def _strength(w, n, base) -> float:
@@ -274,7 +275,7 @@ def settle_thefts(w, today, attend) -> None:
                 continue
             tgt = str(today["watch"].get(x) or attend.get(x) or "").lower()
             at_home = st["building"] in w.homes(x) and not today["worked"].get(x) and not today["watch"].get(x)
-            p = TH.spot_chance(w, x, node, b["parcel"], float(NOTICING["theft"]), tgt, inside=[x] if at_home else (),
+            p = NT.spot_chance(w, x, node, b["parcel"], float(NOTICING["theft"]), tgt, inside=[x] if at_home else (),
                                attending=b["name"].lower() in tgt or tgt in ("place", "the place"))
             if w.rng("steal-seen", w.d, x, st["by"]).random() < p:
                 seen.append(x)
@@ -301,7 +302,7 @@ def _set_theft_seen(w, today, attend, st) -> None:
         if x == st["by"] or w.at(x) != node:
             continue
         tgt = str(today["watch"].get(x) or attend.get(x) or "").lower()
-        p = TH.spot_chance(w, x, node, pid, float(NOTICING["theft"]), tgt,
+        p = NT.spot_chance(w, x, node, pid, float(NOTICING["theft"]), tgt,
                            attending=bool(pname) and pname.lower() in tgt or tgt in ("place", "the place"))
         if w.rng("steal-seen", w.d, x, st["by"], st["thing"]).random() < p:
             seen.append(x)
