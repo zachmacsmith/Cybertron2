@@ -49,7 +49,7 @@ queries:
   heat_of:     {of: "goods", gives: "the heat in a set of goods, the fuel order, and a heat in words ('2 firewood or 0.5 timber')", askers: [body, processing, senses, prompt, acts]}
   burning:     {of: "a building, parcel or stretch", gives: "the fires there and whether each is lit", askers: [body, processing, senses, prompt, pests, game]}
   fuel_reach:  {of: fire, gives: "the heat within its reach (the store, the woodpile at the door) against what tonight wants", askers: [senses, prompt, book, processing]}
-reads: [building.fittings, building.rooms, building.built_of, building.kind, building.finished, holder.goods, holder.at_door, holder.in, body.slept_at, place.rain, place.wind, place.snow_lying, place.frozen, structures.floor, structures.fireproof_part, structures.store_of, goods.amount]
+reads: [building.fittings, building.rooms, building.built_of, building.kind, building.finished, holder.goods, holder.at_door, holder.in, body.sheltered_at, place.rain, place.wind, place.snow_lying, place.frozen, structures.floor, structures.fireproof_part, structures.store_of, goods.amount]
 requires:
   - {of: goods, need: "goods.use_up; the form reduce on a store and on vessels", why: "fuel; what a house fire destroys"}
   - {of: structures, need: "the form damage on a building; fitted and the building's end as events; floor and the fireproof part", why: "a fire lives where a fitting holds it; a house fire's harm is the building's owner's to apply (P12)"}

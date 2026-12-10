@@ -1,12 +1,7 @@
 # Area B (farming, herding): facts and links wanted on other areas' types.
 fields:
-  - {type: parcel, field: fertility, level: fact, unit: "multiplier on yield; the parcel's base fertility is its resting level", writers: [world_build, farming.till, farming.manure, farming.crop_draws, farming.rest, herding.dung], default: "the parcel's base fertility", why: "R3: soil is the parcel's. Farming's writers are tillage (a crop turned under), dung spread by hand, a crop's slot ending, and a bare field's rest; herding's is dung on grazed stubble. Land's clearing sets it for new ground and weather may add a writer; area A names those. Carried by area when the kernel splits or joins parcels."}
-  - {type: parcel, field: broken, level: fact, unit: plots, writers: [world_build, farming.till, farming.dig_strip, farming.sow, farming.new_field], default: 0, why: "R3: ground opened for seed is a fact anyone can see. One fact for a field's broken plots and for turf dug on meadow or pasture for a strip (today two fields). Carried by area on a split."}
-  - {type: parcel, field: crop_high, level: fact, unit: "yes or no", writers: [farming.grow, farming.reap, farming.till, farming.crop_draws], default: "no", why: "R17: the sight web takes a crop standing high as a fact of the parcel; webs and land may not read farming's state. Today weather's visibility asks farming for the main crop."}
   - {type: place, field: wild_sickness, level: fact, unit: "by disease: share of wild hosts sick", writers: [game.disease], default: "none", why: "R14: game contributes the wild hosts of a herd disease. Herding reads this fact and never calls game; with no game loaded it is empty."}
-links:
-  - {type: fixture, name: encloses, to: parcel, why: "R4: a fence or wall is a fixture; herding (and game) need to find what stands round a parcel without asking who built it"}
-  - {type: fixture, name: at, to: parcel, why: "R4: field works (ditches and banks, terraces) are fixtures on a parcel; farming reads how much ground they cover"}
+links: []     # fixture.encloses is already land's and structures'; the soil facts fertility, broken and crop_high are declared in types/parcel.yaml with farming's and herding's operations as writers
 wanted:      # not fields or links, said here so that the owners see them
   - {of: parcel, from: land, need: "base_fertility as a fact of the parcel (today inside the parcel's land value); ground (wet, hill) as a fact"}
   - {of: stock, from: land, need: "stock.amount writable by the registering owner's own operations (farming for kind crop, herding for kind dung), beside the forms reduce and set_back; a registered kind may say it is grown by its owner so the land's regrowth skips it; a parcel may hold more than one stock of kind crop"}

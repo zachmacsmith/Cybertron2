@@ -4,24 +4,25 @@ realm: world
 what: "Forest and scrub: trees, young growth, dead wood and mast as stocks the woods grow themselves, what felling leaves, a gale's windfall, and a forest thinning to scrub and coming back."
 size: {lines: 330, note: "seeding by forest kind (50), the night: growth, shedding, rot, windfall (90), thinning and recovery (25), felling's answer and brash (25), the mast year (40, from the wild), its crafts, items, signs, lore and parameters (100)"}
 records:
-  wood:  {on: parcel, when: "kind is forest or scrub", fields: {
+  wood:  {"on": parcel, when: "kind is forest or scrub", fields: {
             forest_kind: {level: state, type: "a row of forest_kinds", what: "old forest, managed wood, copse or scrub: what it bears and how fast it comes back. Scrub that holds a forest's kind is a thinned forest and can recover"}}}
-  stand: {on: stock, when: "kind is trees, young growth, dead wood or mast", fields: {
+  stand: {"on": stock, when: "kind is trees, young growth, dead wood or mast", fields: {
             rate: {level: state, type: number, unit: "share a night", what: "how fast this stand grows or regrows; from its forest kind, as a night's share of the yearly rate"}}}
-  mast_year: {on: place, fields: {
+  mast: {"on": place, fields: {
             level: {level: state, type: "one of failed, poor, fair, good, bumper", what: "how the trees of this place masted this year; drawn once a year, alike between near places"}}}
 scratch_day: {}
 scratch_night: {}
 operations:
-  seed:          {on: parcel, changes: [wood.forest_kind, stand.rate], what: "at the world's making: a forest or scrub parcel gets its kind and, through land, its stocks of trees, young growth and dead wood sized by kind and parcel"}
-  grow:          {on: stock, changes: [stock.amount], what: "each night: trees grow toward their capacity, young growth regrows from at least a twentieth of its capacity except where beasts stand, trees shed dead wood and a share of the dead wood rots; all slower in winter"}
-  windthrow:     {on: stock, changes: [stock.amount, stock.capacity], what: "on a night when the place's wind or storm fact is a gale, a share of the trees comes down as dead wood (whose capacity rises to hold it)"}
-  leave_brash:   {on: stock, changes: [stock.amount, stock.capacity], what: "woods' answer to the form reduce on trees: the timber is taken as land's take does, and a share of its mass is left as dead wood on the parcel"}
-  thin_or_recover: {on: parcel, changes: [], what: "after the night's growth: a forest under two fifths of its trees is changed by the kernel to scrub, keeping its forest kind; such scrub back over that share (with a margin) is changed to forest. Announces thinned or recovered"}
-  set_mast:      {on: place, changes: [mast_year.level, stock.amount], what: "once a year: the mast level is drawn and the mast stocks of the place's woods set by it; what feeds on mast (game, swine) reads the stock"}
+  seed:          {"on": parcel, changes: [wood.forest_kind, stand.rate], what: "at the world's making: a forest or scrub parcel gets its kind and, through land, its stocks of trees, young growth and dead wood sized by kind and parcel"}
+  grow:          {"on": stock, changes: [stock.amount], what: "each night: trees grow toward their capacity, young growth regrows from at least a twentieth of its capacity except where beasts stand, trees shed dead wood and a share of the dead wood rots; all slower in winter"}
+  windthrow:     {"on": stock, changes: [stock.amount, stock.capacity], what: "on a night when the place's wind or storm fact is a gale, a share of the trees comes down as dead wood (whose capacity rises to hold it)"}
+  leave_brash:   {"on": stock, changes: [stock.amount, stock.capacity], what: "woods' answer to the form reduce on trees: the timber is taken as land's take does, and a share of its mass is left as dead wood on the parcel"}
+  thin_or_recover: {"on": parcel, changes: [], what: "after the night's growth: a forest under two fifths of its trees is changed by the kernel to scrub, keeping its forest kind; such scrub back over that share (with a margin) is changed to forest. Announces thinned or recovered"}
+  set_mast:      {"on": place, changes: [mast.level, stock.amount], what: "once a year: the mast level is drawn and the mast stocks of the place's woods set by it; what feeds on mast (game, swine) reads the stock"}
 queries:
   standing:      {of: parcel, gives: "whether there is standing timber, young growth or dead wood left to take here, and in words why not", askers: [acts, prompt]}
   thinned:       {of: parcel, gives: "whether this scrub is a thinned forest, and how far it is from recovering", askers: [senses, prompt, record]}
+  mast_year:     {of: place, gives: "how the trees of a place masted this year", askers: [game, foraging, herding, senses, record]}
   growth_steps:  {of: stock, gives: "a night's growth, shedding and rot as pure rules", askers: [record, world_build]}
 reads: [parcel.cover, parcel.size, parcel.part_of, stock.amount, stock.capacity, stock.kind, place.wind, place.storm, place.position, region.year_warmth, land.stocks_at, land.fullness, herding.beasts_on]
 requires:
@@ -41,10 +42,10 @@ contributes:
   faces: []
   rows: {stock_kinds: 4, forest_kinds: 4, yield_crafts: 3, items: 2, signs: 8, lore: 8, mark_kinds: 1, params: 8}
   steps:
-    - {when: night, name: grow, what: "growth, shedding, rot, then windfall, then thinning or recovery", after: [weather.night, herding.graze]}
+    - {when: night, name: night, what: "growth, shedding, rot, then windfall, then thinning or recovery", after: [weather.night, herding.graze]}
     - {when: night, name: mast, what: "the year's mast, on the night the year turns", after: [weather.night]}
   seed:
-    - {name: woods, what: "forest kinds and the woods' stocks", after: [land.parcels]}
+    - {name: seed, what: "forest kinds and the woods' stocks", after: [land.parcels]}
 gaps:
   - "A wood spreading onto ground beside it, or scrub that was never forest growing into one."
   - "Fire in a wood (the spread web)."

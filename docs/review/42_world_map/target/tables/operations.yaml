@@ -1,0 +1,15 @@
+table: operations
+owner: kernel
+what: "every named change of state: the table kernel.apply reads. Replaces the primitives table; each feature registers its own, and the kernel's eight (make, end, move, change_kind, split, join, link, announce) are the only ones that touch structure"
+row:
+  name:      {type: "feature.operation", required: true}
+  on:        {type: "a type", required: true}
+  arguments: {type: "typed list", required: true}
+  scope:     {type: "which arguments are things that must be at the place given; or `none` with the reason", required: true, what: "no row may leave it out: the eleven primitives with no place check each say here what is checked or why nothing can be"}
+  changes:   {type: "list of field: the feature's own state, scratch or bookkeeping, or a fact that names this operation as a writer", required: true, what: "checked at load against the type declarations; there is no row that may change any field"}
+  announces: {type: "list of event", required: false}
+  seed:      {type: bool, required: false, what: "may be applied under the cause `seed`"}
+attached: []
+contributors: [kernel, access, land, goods, marks, weather, waters, woods, farming, herding, structures, fire, game, fishing, foraging, pests, gear, processing, body, life, roads, claims, households, exchange, agreements, conflict, book, talk, memory, knowledge, acts, play]
+replaces: [primitives]
+order: "none; looked up by name"

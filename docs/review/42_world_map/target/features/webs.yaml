@@ -1,0 +1,55 @@
+feature: webs
+role: floor
+what: "how something gets from one spot to another along the kernel's links: the three senses (sight, sound, smell) as copy webs with one step rule each, fed only by facts of the ground and the day; and the shared walk along links that a feature's own move or spread rule uses. It changes nothing in the world and knows no feature"
+size: {lines: 260, note: "weather/environment.py's visibility, weather_lets, open_air, crop_high, smoky, felled, ground_factor and loudness (about 110), things.py's steps and the carry half of presence (45), the carry, within and reach rows of rows/senses.py (5), the scheduler's sight and sound by rain, snow, fog and wind (climate.vis, about 30), the road's own sight by terrain (15), and the ordering along downhill links that riverside.py and runs.py each do for themselves (about 50)"}
+records:
+  lets:  {"on": row, of: "tables/covers", fields: {
+    sight:      {level: state, type: number, unit: "0 hides to 1 open", what: "how much this cover lets sight through at a spot of it (a wood hides, a field shows); road terrains fold into covers (R8)"},
+    sound:      {level: state, type: number, unit: "0 to 1", what: "how much it lets sound through"},
+    open_below: {level: state, type: "{stock kind, share, sight}", what: "for a cover that hides by what stands on it: the stock kind and the share of its capacity below which it is open ground, and the sight it then lets (a wood felled below three tenths of its timber). Names a stock kind by its row; read through land.fullness"}}}
+  noise: {"on": row, of: "tables/events", fields: {
+    level: {level: state, type: "loud | very loud, fixed or by a column of the event's payload (the craft done)", what: "how loud a happening of this kind is at its spot: a fight, a break-in, a mill grinding, a smith at the anvil. Declared by the feature that registers the event on its own row; webs hears the event from the kernel and never learns whose it is"}}}
+scratch_day:
+  noise: {what: "the loudest thing at each parcel so far today, from the events heard; masks quieter sounds for a listener there. Replaces working loudness out again from the day's events at every ask"}
+scratch_night: {}
+operations:
+  hear_noise: {"on": parcel, changes: [webs.scratch_day.noise], what: "an event whose row carries a noise level has been announced at a spot: keep the loudest for that parcel today"}
+queries:
+  lets_through: {of: "a parcel or stretch", gives: "how much a spot lets one sense through, now or tonight: the sense's step rule at one spot (see contributes.step_rules for exactly what each reads)", askers: [senses, reactions, roads, game, herding, record]}
+  carry:        {of: "a sense, a source spot and a listener's spots", gives: "how much of a sign at one spot reaches someone who was at the given spots: by steps along next_to (parcels in a place, stretches on a road) from the nearest of them, by the web's carry row, with the sign's own plainness deciding whether it is read from next door or from anywhere at the place", askers: [senses, reactions, record]}
+  reaches:      {of: "a sense and a source spot", gives: "the spots within the web's reach of a source and how strongly: who could see, hear or smell it", askers: [senses, reactions, roads, conflict, game, herding]}
+  open_air:     {of: place, gives: "what the day's weather and the dark let a sense through anywhere at a place, for a sign open to everyone there (the sky's own signs are not dimmed by the weather they describe)", askers: [senses, reactions]}
+  order_along:  {of: "a one-way link and a set of things", gives: "the things in order along leads_to from the top (upstream gear meets a run first), and what lies below a given one: the walk a move web makes", askers: [fishing, waters, game, record]}
+  near_pairs:   {of: "a two-way link and a set of things", gives: "pairs of things by nearness class along next_to (same spot, next door, same place, linked places, with the link's weight): the walk a spread web makes", askers: [herding, game, fire, pests, record]}
+  rows:         {of: run, gives: "the registered webs (tables/webs)", askers: [record, tests]}
+reads: [parcel.cover, stretch.cover, parcel.crop_high, parcel.smoke, stretch.smoke, place.rain, place.snowfall, place.fog, place.wind, place.storm, place.snow_lying, stretch.rain, stretch.snowfall, stretch.fog, stretch.wind, stretch.snow_lying, stock.amount, stock.capacity, land.fullness, land.steps_between, parcel.next_to, stretch.next_to, place.next_to, place.leads_to, parcel.leads_to, parcel.part_of]
+requires:
+  - {of: land, need: "steps along next_to between two parcels; a stock's fullness (amount over capacity); the covers table, to which webs attaches what each cover lets through", why: "distance and what stands at a spot"}
+  - {of: kernel, need: "the links next_to, leads_to and part_of on parcel, stretch and place; today's events with their rows, so a row's noise level can be heard; whether it is the day or the night being asked about is the asker's argument", why: "a web runs along one link type; loudness comes from typed events"}
+  - {of: place, need: "the day's conditions as stored facts: rain, snowfall, fog, wind, storm, snow lying (and the same on a stretch)", why: "R6: nothing asks weather; the step rules read the facts"}
+  - {of: parcel, need: "crop_high and smoke as facts (and smoke on a stretch)", why: "R17: the sight web may not read farming's or fire's state"}
+announces: []
+reacts_to:
+  - {event: "any event whose row carries webs' noise record", of: kernel, does: "hear_noise"}
+uses_forms: []
+answers_forms: []
+contributes:
+  verbs: []
+  faces: []
+  rows: {webs: 3, noticing: 4, params: 14}
+  step_rules:
+    sight: "at the source's spot: the cover's sight (lets.sight; lets.open_below read through land.fullness of the named stock); parcel.crop_high; parcel.smoke or stretch.smoke; the place's or stretch's rain, snowfall and fog; the dark, when the asker asks about the night; place.snow_lying, for a sign of something lying on the ground. Between spots: steps along next_to, by the carry row for sight (0 steps: full; 1 step: only what is plain enough to be seen from next door; further: only what is plain enough to be seen across the place). Parameters: high_crop, smoke, night, snow_on_ground, the rain, snow and fog curves, next_door_min, elsewhere_min"
+    sound: "the cover's sound at the source's spot (lets.sound); the place's rain, wind and storm; the night (sound carries further); masking by webs.scratch_day.noise at the listener's parcel, unless the sign's own plainness is at or above `loud`. Between spots: steps along next_to by the carry row for sound (0.5, 0.45, 0.2, 0.1, 0.05)"
+    smell: "steps along next_to only, by the carry row for smell (0.5, 0.3, 0.12, 0.05, 0). No fact of the day or the ground changes it today (see gaps)"
+    touch: "not a web: read at the spot only (reach 0). Kept as a sense on the sign row"
+  steps: []
+  seed: []
+gaps:
+  - "What stands between: a step counts the same through a wood as over open pasture; only the covers at the source (sight, sound) matter. The step rule would read lets.sight and lets.sound of every parcel on land.way_between."
+  - "Between places: nothing is seen, heard or smelt from one place to the next (a glow or smoke over the next village; a party seen two stretches off). The sight web would step along place.next_to and stretch.next_to beyond the one step roads uses today for the last stretch in."
+  - "Wind has no direction: smell and smoke reach all sides alike. A direction would be a fact of the place (weather's) and an input of the smell rule."
+  - "Smell is not weakened by rain, cold or frost in the web; single rows say so in their own conditions (dung does not smell in the cold). The inputs would be place.rain and place.temperature."
+  - "Loudness masks for the whole day at the listener's parcel, not at the time of the sound: events carry no time within the day (day's gap)."
+  - "Water carried downstream (volume, silt, fouling from retting), fire beyond its own parcel, crop blight and sickness between people: each is a row of tables/webs marked gap, with the walk it would use."
+open:
+  - "R17 calls water downstream the one move web. Under R7 the wild's dispersal is the same shape (a conserved amount of a stock passed along place.next_to by a share a night), so it is registered as a second move web, game's. If Zach or the lead would rather it stay game's private step, only the row goes."

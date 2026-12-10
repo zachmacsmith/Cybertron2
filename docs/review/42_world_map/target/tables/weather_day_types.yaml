@@ -1,0 +1,17 @@
+table: weather_day_types
+owner: weather
+what: "A kind of day over the whole region, after Lamb's types: how often it comes, how long it holds, what it does to temperature, rain and wind, and which spell it is called."
+row:
+  name:  {type: text, required: true, what: "settled, westerly, cyclonic, northerly, easterly, storm"}
+  base:  {type: chance, required: true}
+  hold:  {type: chance, required: true, what: "that tomorrow is the same type"}
+  temperature: {type: "{season: degrees}", required: false}
+  rain:  {type: multiplier, required: true}
+  wind:  {type: multiplier, required: true}
+  clear: {type: bool, required: false, what: "clear nights: a wider fall to the night's low"}
+  storms: {type: chance, required: false, what: "that a moving storm is born on such a day"}
+  spell: {type: "one of normal, wet, dry, cold snap, storm", required: true, what: "the name the region's spell fact takes while it holds"}
+attached: []
+contributors: [weather]
+replaces: ["the types block inside the climate parameters", "the table from day type to spell"]
+order: "none"

@@ -1,0 +1,54 @@
+table: params
+owner: kernel
+what: "every number a world file may override: declared by the feature it belongs to, with its unit and its clock. Replaces the PHYSICS block, the central list of rate clocks, and the clocks hidden in content rows"
+row:
+  name:    {type: "feature.parameter (a dotted name inside the feature)", required: true}
+  default: {type: "number | list | map", required: true}
+  unit:    {type: text, required: true}
+  clock:   {type: "day | year | life | use | event | capital | none", required: true, what: "kernel.rate converts by it; a rate in a content row declares its clock in the row type's column instead"}
+  what:    {type: text, required: true}
+attached: []
+contributors: [access, land, goods, weather, waters, woods, farming, herding, structures, fire, game, fishing, foraging, pests, gear, processing, body, life, roads, claims, households, exchange, agreements, conflict, book, talk, memory, knowledge, senses, reactions, prompt, acts, play]
+replaces: [physics, rate_clocks]
+order: "none. A world file's override of a name no loaded feature declares fails at load"
+from_physics:      # the 40 groups of data.py PHYSICS, each to its feature
+  units: body
+  youth_units: body
+  elder_units: body
+  ration: body
+  labour: {body: "work_food, guard_food, push_food, tiredness, walk", knowledge: "fade_rate, fade_keep, relearn", structures: "the wear switch (retired with the older wear model, R24)"}
+  shelter: body
+  shelter_cold: body
+  cold_starving: body
+  fuel: "retire: no reader left in the engine; heat replaced it"
+  camping_fire: body
+  heat: fire
+  land_blind: senses
+  breaks: structures
+  wear: {structures: "wear and damage by what it is built of and the weather, mending, camps", goods: "damp on a store, as a keeping condition", fire: "a camp's open fire"}
+  beds: {body: "the bed each stage takes (body's column on tables/life_stages)", access: "none: the asker passes it"}
+  hunger_yield: body
+  frailty: body
+  hazard: life
+  refuge: land
+  regrow_winter: land
+  game_threshold: game
+  combat: conflict
+  teach: knowledge
+  watch: knowledge
+  notes: memory
+  felt_watched: senses
+  glimpse: senses
+  messages: talk
+  say_units: talk
+  carry: goods
+  ground: farming
+  master_yield: farming
+  seed_selection: farming
+  camping: body
+  farming: farming
+  cattle: herding
+  repair: structures
+  bury: life
+  smokehouse: {processing: "what a smoke fire wants", fire: "the chance it catches and what a loose fire takes"}
+  untaught: knowledge

@@ -1,0 +1,147 @@
+# Area E: where everything about the body, life, the mind and knowledge goes.
+fields:
+  # dead or seed-only
+  people.aim:          {to: retire, note: "R24: copied from the world file and never read; a goal is a kept line tagged goal"}
+  people.order:        {to: retire, note: "R24: never written or read; the children's standing order is the household's"}
+  people.role:         {to: world_build, how: seed_only, note: "a word of the world file read while households are seeded (who heads); not kept in the state"}
+  people.trade:        {to: world_build, how: seed_only, note: "a word of the world file read once by knowledge.seed_somewhere to pick who is given a rare craft; not kept"}
+  # the body: structure
+  people.at:           {to: body.at, note: "never none: on a journey the body is at a stretch (R8)"}
+  people.hands:        {to: body.hands}
+  people.alive:        {to: derived, note: "R10: a living person is a thing of kind body, a dead one of kind remains; 'alive' is the kind, not a field"}
+  # the body: facts
+  people.sex:          {to: body.sex}
+  people.born:         {to: body.born}
+  people.stage:        {to: body.stage, note: "a fact written only by life (make, grow), so body and everyone else read it without requiring life"}
+  people.attack:       {to: body.attack, note: "fact: life writes it at making, conflict's fight rule reads it"}
+  people.defence:      {to: body.defence}
+  people.frailty:      {to: vital.frailty, note: "life's bookkeeping: only life's nightly risk of death by hunger reads it"}
+  people.hunger:       {to: body.hunger}
+  people.wounded:      {to: body.wounded, note: "written only through the form hurt"}
+  people.missed:       {to: condition.missed, note: "body's state; life reads it for death by hunger"}
+  people.ate_raw:      {to: condition.last_night, how: merged, note: "last night's raw food is part of how the body passed the night"}
+  people.slept_out:    {to: [condition.last_night, body.cold, body.sheltered_at], how: split, note: "where it lay is the link; how it was sheltered is last_night; that it was cold is the fact cold"}
+  people.tired:        {to: condition.tired}
+  people.walked:       {to: condition.walked}
+  people.guarded:      {to: [conflict, "scratch:body"], how: split, note: "that one stood guard over a building is conflict's own record for its signs; the night awake reaches body through body.exert (scratch_day.awake) for food and tiredness"}
+  # life
+  people.pregnant:     {to: body.with_child, note: "a fact with the day due, written only by life"}
+  people.father:       {to: vital.sire, note: "life's bookkeeping until the birth; the event born carries it and households writes the family tree"}
+  people.gap_until:    {to: vital.gap_until}
+  people.cared:        {to: vital.care}
+  people.died:         {to: remains.died}
+  people.cause:        {to: [remains.cause, remains.killed_by], how: split}
+  # the road (roads' record on body; area of roads)
+  people.transit:      {to: [roads, body.at, body.carried_by, world_known.on_the_way], how: split, note: "the road, the ends, the days, the choices, stops and turning back are roads' record journey on the body; the position is body.at (a stretch); an infant in arms is the link carried_by; the lines noticed on the way are the mind's key on_the_way, written by memory from roads' signs and events"}
+  people.arrived:      {to: [roads, "event:arrived", "scratch:body"], how: split, note: "roads announces arrived; a midday arrival reaches body as start_late (scratch_day.late_start)"}
+  people.arrived_by:   {to: [roads, "event:arrived"], how: split}
+  people.came_from:    {to: roads, note: "a field of roads' journey record"}
+  # society (area F)
+  people.parents:      {to: "link:person.parents", note: "set from the event born (mother and sire) by households; body keeps only born_of"}
+  people.partner:      {to: "link:person.partner", note: "households'; conception needs no partner, only the other body named in the try verb"}
+  people.born_line:    {to: "link:person.born_into"}
+  people.widowed_of:   {to: households, note: "households' record person_ties, written when it hears died"}
+  people.relations:    {to: [households, world_known.kin], how: split, note: "the tree is the links parents and partner; the words for a tie are households' (kin_word); what a mind knows of its kin (words, where they live, alive, last seen) is the mind's key kin"}
+  people.chore_carry:  {to: book, note: "the book's bookkeeping on a person"}
+  people.livelihood:   {to: notebook.self_line, note: "the sentence is seeded knowledge about oneself, made by world_build from the livelihood row and given through memory.begin"}
+  people.crafts_first: {to: craft_known.listed, note: "the order one's crafts are shown is a column of each craft's record"}
+  # the run
+  people.model:        {to: cast, note: "R22: play's; memory is told only rewriting or appending (recall.mode)"}
+  people.messages:     {to: talk, note: "the allowance of private messages a day is talk's rule on a person"}
+  # the mind
+  people.concerns:     {to: attention.concerns}
+  people.interests:    {to: attention.interests}
+  people.notes:        {to: notebook.notes}
+  people.pinned:       {to: notebook.pinned}
+  people.plan_next:    {to: notebook.plan_next}
+  people.home_seen:    {to: world_known.home_seen, note: "written by memory on roads' event set_off"}
+day_keys:
+  sleep:         {to: "scratch:body", note: "scratch_day.sleep_wish: the argument of access.shelter; a host's guest is added by households"}
+  _floor:        {to: "scratch:body", note: "scratch_night.bedded: bed or floor is part of the shelter answer, not a separate list"}
+  units:         {to: "scratch:body"}
+  teach:         {to: "scratch:knowledge"}
+  learn:         {to: "scratch:knowledge"}
+  try:           {to: "scratch:life"}
+  care:          {to: "scratch:life"}
+  care_by:       {to: "scratch:life", note: "merged into scratch_day.care (units and by whom)"}
+  care_gift:     {to: ["event:cared", "scratch:households"], note: "the food and words a carer offers are carried by life's event cared; households keeps the gifts for the meal, memory keeps the words"}
+  children_work: {to: "scratch:households", note: "R15"}
+  partners:      {to: "scratch:households"}
+  memory_done:   {to: "scratch:memory"}
+top_level:
+  people: {to: [body, person, mind, knowledge, cast], note: "the record splits by realm: the body (world), the person (society: links only), the mind and knowledge (mind), the seat (run)"}
+  mind:   {to: mind, note: "one store; every key registered in table mind_keys and written by memory"}
+  know:   {to: knowledge, note: "knowledge's records craft_known and familiarity"}
+verbs:
+  sleep: {to: body, note: "the body's wish of where to lie; who gets a bed is the access answer (households)"}
+  teach: {to: knowledge}
+  learn: {to: knowledge}
+  try:   {to: life, note: "trying for a child with a named other; settled by life.conceive at night"}
+modules:
+  cybertron2/engine/owners/body.py:
+    - {to: body, part: "harm, walked, tired, slept out", lines: 35}
+    - {to: life, part: "grew, conceived, lost, delivered, cared", lines: 32}
+  cybertron2/engine/owners/people.py:
+    - {to: life, part: "making a person's body; days_old", lines: 30}
+    - {to: roads, part: "depart, arrive, the journey's writes (chose, by day, delayed, stopped, turned back, passed, came in)", lines: 85}
+    - {to: memory, part: "seeded notes and interests; a line noticed on the way; the house as last seen", lines: 30}
+    - {to: households, part: "the partner primitive and widowed", lines: 22}
+    - {to: conflict, part: "guarded", lines: 4}
+    - {to: play, part: "the model seat", lines: 4}
+    - {to: life, part: "an infant carried", lines: 4}
+  cybertron2/engine/owners/dead.py: [{to: life, part: "burial, cairn, burning, eaten, dug open; a bear's cache and the birds are game's (its record and a mark)", lines: 67}]
+  cybertron2/engine/owners/__init__.py: [{to: retire, part: "empty", lines: 0}]
+  cybertron2/engine/needs.py: [{to: body, part: "the night's food need and cold fall (query night_need)", lines: 49}]
+  cybertron2/engine/labour.py:
+    - {to: body, part: "work's food, the day's close, tiredness", lines: 70}
+    - {to: knowledge, part: "skills fade", lines: 27}
+  cybertron2/engine/features/life/life.py:
+    - {to: life, part: "stages, age words, conception, pregnancy, birth, the young's and the old's risks, units and load by pregnancy and infants", lines: 330}
+    - {to: households, part: "succession at dawn and on a death, partnerships settled, children's work, feeders, who is told of a death, the largest care's gift", lines: 140}
+    - {to: claims, part: "inheritance and whole plots among heirs", lines: 65}
+    - {to: play, part: "model seats and the model chosen at coming of age", lines: 40}
+    - {to: memory, part: "childhood lines, carers' words kept, lasting memories at coming of age", lines: 30}
+    - {to: knowledge, part: "the household's crafts as awareness at coming of age", lines: 8}
+    - {to: body, part: "the ration's factor by stage and pregnancy; a unit fewer near term", lines: 7}
+  cybertron2/engine/features/life/__init__.py: [{to: life, part: "package marker", lines: 2}]
+  cybertron2/engine/features/life/api.py: [{to: retire, part: "the hand-kept list of public names: the feature's declared operations and queries replace it", lines: 27}]
+  cybertron2/engine/features/life/package.py: [{to: life, part: "the feature's registration; the died hook becomes the event died", lines: 10}]
+  cybertron2/engine/features/life/place.py: [{to: life, part: "status, load and units through the place view: plain queries", lines: 26}]
+  cybertron2/engine/rows/life.py:
+    - {to: life, part: "life's parameters and the life_stages rows", lines: 28}
+    - {to: body, part: "what each stage and a pregnancy eat", lines: 4}
+    - {to: households, part: "succession days, the crafts children may be set to", lines: 4}
+  cybertron2/engine/knowledge.py:
+    - {to: knowledge, part: "levels, skill and its curves, seeding, the level write, tried, saw, practised, names and cards by level, mentions", lines: 300}
+    - {to: acts, part: "whether a craft can be done here now: where, what it draws, ready, inputs to hand, batch share, shortfall, the resolver of a craft's name, the bots' candidates", lines: 260}
+    - {to: prompt, part: "the words of inputs, places and yields on a card", lines: 37}
+  cybertron2/engine/learning.py: [{to: knowledge, part: "the one learning rule, classes, lessons, fading's numbers", lines: 200}]
+  cybertron2/engine/lore.py:
+    - {to: knowledge, part: "the lore registry and giving a line", lines: 40}
+    - {to: farming, part: "the sowing line's words from the crops' growth, as farming's lore row", lines: 35}
+    - {to: world_build, part: "who a lore line is for (holders of a field)", lines: 12}
+  cybertron2/engine/craft_lines.py: [{to: knowledge, part: "the fall-back between levels; the lines themselves become the column craft_learning.names on each craft's row, given by its feature", lines: 36}]
+  cybertron2/engine/memory.py: [{to: memory, part: "all of it; the model test for appending becomes recall.mode, set by play", lines: 259}]
+  cybertron2/engine/minds.py: [{to: memory, part: "the store's one owner; KEYS becomes table mind_keys", lines: 56}]
+  cybertron2/engine/livelihoods.py:
+    - {to: world_build, part: "the livelihood rows, bands, experts and keepers, the fill, the livelihood sentence", lines: 420}
+    - {to: structures, part: "recognising a building holding (weir, smokehouse, salt house, mill, oven, forge) as a query", lines: 25}
+    - {to: herding, part: "an ox pair and a herd as holdings, as queries", lines: 25}
+    - {to: farming, part: "fields held, as a query", lines: 15}
+    - {to: knowledge, part: "level and skill a band gives in a craft", lines: 30}
+    - {to: play, part: "the default cast by standing", lines: 6}
+  cybertron2/engine/features/bots/__init__.py: [{to: play, part: "package marker", lines: 1}]
+  cybertron2/engine/features/bots/api.py: [{to: play, part: "the bots' interface", lines: 11}]
+  cybertron2/engine/features/bots/livelihood.py: [{to: play, part: "livelihood scripts: a harness bot that plans a household's day; each feature contributes its own script parts", lines: 291}]
+tables:
+  "cybertron2/engine/craft_lines.py:ORDER": {to: knowledge, note: "a four-entry fall-back rule inside the query card, not content"}
+  "cybertron2/engine/features/bots/livelihood.py:COMMON": {to: "param:play", note: "the scripted bots' settings"}
+  "cybertron2/engine/features/life/api.py:LIFE": {to: retire, note: "a dispatch list; the declared feature replaces it"}
+  "cybertron2/engine/learning.py:CLASS_OF": {to: craft_learning.class, note: "a column of each craft's row; the list and its default go"}
+  "cybertron2/engine/livelihoods.py:HOLDINGS": {to: "table:holdings", note: "area H's row type under world_build; the two code columns become the name of a query of structures, herding or farming"}
+  "cybertron2/engine/livelihoods.py:ROWS": {to: "table:livelihoods", note: "area H's seed-time row type; each row names parts features contribute (crafts by band, holdings by query, lore ids), checked at load"}
+  "cybertron2/engine/memory.py:DEFAULTS": {to: "param:memory"}
+  "cybertron2/engine/memory.py:KEPT": {to: "param:memory"}
+  "cybertron2/engine/memory.py:PROMPTS": {to: "param:memory", note: "one wording is used; the other six are kept only if a comparison arm is named (DR-1), else retired"}
+  "cybertron2/engine/minds.py:KEYS": {to: "table:mind_keys"}
+  "cybertron2/engine/rows/life.py:LIFE": {to: ["param:life", "table:life_stages", "param:body", "param:households"], note: "the shares and per-stage blocks are rows; what a stage eats is body's column; succession days and children's work are households'"}

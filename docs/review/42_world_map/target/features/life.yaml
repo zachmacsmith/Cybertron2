@@ -28,14 +28,14 @@ operations:
   name:          {"on": body, changes: [], what: "ask the kernel to give a body its name: by default a given name of its sex not in use here (table given_names). A society feature may call it again on born to name by its own custom"}
   grow:          {"on": body, changes: [body.stage], what: "each dawn a body's stage follows its days since birth; announces grew, and came_of_age when a child turns youth"}
   try_for_child: {"on": body, changes: [], what: "the try verb's handler: units spent trying with a named other body at the same place"}
-  conceive:      {"on": body, changes: [body.with_child, vital.sire], what: "at night: a man and a woman who each tried with the other today, lay in the same place (slept_at) and both ate enough: a chance by the fewer units spent"}
+  conceive:      {"on": body, changes: [body.with_child, vital.sire], what: "at night: a man and a woman who each tried with the other today, lay in the same place (sheltered_at) and both ate enough: a chance by the fewer units spent"}
   lose_child:    {"on": body, changes: [body.with_child, vital.sire], what: "a pregnancy near its term lost on the road, by a draw"}
   bear:          {"on": body, changes: [body.with_child, vital.gap_until, vital.sire], what: "a birth where the mother lies: make the infant at her place with born_of set, carried by her; risk to both by her shelter state, whether she ate and whether another grown body lay under the same roof. Announces born"}
   carry:         {"on": body, changes: [], what: "ask the kernel to set or clear carried_by on an infant; by default its mother carries it. Roads moves a carried infant with its carrier"}
   care:          {"on": body, changes: [vital.care], what: "the care act's handler and the night's record: units of care given a child by a body; announces cared (with the carer's gift and words, which are households' and memory's to use)"}
   risk_night:    {"on": body, changes: [], what: "the one place a body's nightly risk of dying is decided: three nights short of food and on (by frailty, rising each night); an infant's by care, hunger, shelter and cold; a child's by minding; an adult's small risk raised by body.sick; an elder's rising with age. Calls die with the cause"}
-  die:           {"on": body, changes: [remains.died, remains.cause], what: "death: ask the kernel to change the body's kind to remains where it is (at, and within the building it lay in); its hands' goods become the remains' goods. Announces died. Also the answer to the form kill"}
-  leave_carcass: {"on": remains, changes: [remains.died, remains.cause], what: "a beast that died leaves remains of kind beast where it fell: meat by how it died, offal and hide made through goods. Called by game and herding"}
+  die:           {"on": body, changes: [remains.died, remains.cause, remains.killed_by], what: "death: ask the kernel to change the body's kind to remains where it is (at, and within the building it lay in); its hands' goods become the remains' goods. Announces died. Also the answer to the form kill"}
+  leave_carcass: {"on": remains, changes: [remains.died, remains.cause, remains.killed_by], what: "a beast that died leaves remains of kind beast where it fell: meat by how it died, offal and hide made through goods. Called by game and herding"}
   eat_flesh:     {"on": remains, changes: [remains.eaten], what: "the answer to the form reduce on remains: what came to the dead ate some (a beast's meat and offal through goods, a person's share)"}
   bury:          {"on": remains, changes: [remains.laid, cover.grave_work], what: "work at burying: in a grave dug shallow or deep, under a cairn just raised, or by the road; the grave and cairn are fixtures asked of structures, and the remains are put in them"}
   uncover:       {"on": remains, changes: [remains.laid], what: "a shallow grave broken open: what is left lies open again (life hears structures' event broken on a grave)"}
@@ -47,10 +47,10 @@ queries:
   may_conceive: {of: body, gives: "whether this woman could conceive now, else why not", askers: [acts, prompt]}
   infants_with: {of: body, gives: "the living infants this body carries, and their weight", askers: [roads, acts, households, prompt]}
   care_needed:  {of: body, gives: "the care an infant or child needs tonight by the dial, and what it has had", askers: [households, prompt, play]}
-  flesh:        {of: remains, gives: "whether remains are fresh, some days dead or bones; what is left on them to eat; whether they smell", askers: [game, pests, acts, senses, webs]}
+  flesh:        {of: remains, gives: "whether remains are fresh, some days dead or bones; what is left on them to eat; whether they smell", askers: [game, pests, acts, senses]}
   open_dead:    {of: place, gives: "remains lying open or in a shallow grave at a place, for what comes to them", askers: [game, senses]}
   burial_work:  {of: remains, gives: "the work burying these remains still wants, and how", askers: [acts, prompt]}
-reads: [body.stage, body.born, body.sex, body.hunger, body.cold, body.sick, body.with_child, condition.missed, body.slept_at, body.born_of, body.carried_by, body.shelter_state, body.eaten_tonight, holder.goods, run.lifespan]
+reads: [body.stage, body.born, body.sex, body.hunger, body.cold, body.sick, body.with_child, condition.missed, body.sheltered_at, body.born_of, body.carried_by, body.shelter_state, body.eaten_tonight, holder.goods, run.lifespan]
 requires:
   - {of: kernel, need: "make a body with its hands; change a body's kind to remains; set the links born_of and carried_by; name a thing", why: "birth and death are changes of things (R10, R23)"}
   - {of: body, need: "hunger, cold, sick, missed nights, shelter state and what was eaten tonight", why: "the nightly risks read the state body settled; life never recomputes the cold or the meal"}
@@ -71,6 +71,7 @@ uses_forms: []
 answers_forms:
   - {form: kill, "on": body, how: "life.die with the caller's cause: a fight, a drowning at a ford, a beast. The caller never writes the body"}
   - {form: reduce, "on": remains, how: "life.eat_flesh"}
+  - {form: disturb, "on": remains, how: "life.uncover: a shallow grave dug open by beasts. A find covered by a bear is game's own record on the remains, not life's"}
 contributes:
   verbs: [try]
   faces:
@@ -79,7 +80,8 @@ contributes:
     - {verb: take, "on": "remains", what: "take what the dead carried; butcher a carcass (the taking methods are game's and herding's)"}
   rows: {life_stages: 5, given_names: 90, signs: 14, frame_lines: 1, morning: 2, marks: 0, params: 22, buildables: 2}
   steps:
-    - {when: dawn, name: grow, what: "stages follow age; coming of age", after: []}
+    - {when: dawn, name: dawn, what: "stages follow age; coming of age", after: []}
+    - {when: nightfall, name: care, what: "the day's care written to each child's record and announced (cared), before anyone eats", after: []}
     - {when: night, name: conceive, what: "conceptions", after: [body.settle_night]}
     - {when: night, name: births, what: "pregnancies lost and births", after: [life.conceive]}
     - {when: night, name: risk_night, what: "who dies tonight, and of what", after: [life.births, pests.night]}

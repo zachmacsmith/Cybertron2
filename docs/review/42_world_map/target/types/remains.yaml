@@ -11,9 +11,10 @@ fields:
   goods:    {level: structure, type: "the holder's goods", what: "what the dead carried; for a beast its meat, offal and hide. Goods are the floor's; taking from the dead is an ordinary taking"}
   died:     {level: fact, type: int, unit: day, writers: [life.die, life.leave_carcass], default: null, what: "the day of death; how fresh the remains are is derived from it"}
   cause:    {level: fact, type: "a cause of death (a registered word) and, for a kill, what killed", writers: [life.die, life.leave_carcass], default: null, what: "why it died; signs on the remains read it. For a beast this is also what killed it (R10)"}
+  killed_by: {level: fact, type: "a body, a kind of beast, or none", writers: [life.die, life.leave_carcass], default: null, what: "what killed it, where it was killed (R10); claims reads the event, signs read this"}
   eaten:    {level: fact, type: number, unit: "share of the body, 0 to 1", writers: [life.eat_flesh, "form:reduce"], default: 0, what: "how much has been eaten by what came to it"}
   burnt:    {level: fact, type: int, unit: day, writers: [life.burn], default: null, what: "burnt where it lay; nothing comes to it after"}
-  laid:     {level: fact, type: "open | shallow | deep | under a cairn | by the road", writers: [life.bury, life.uncover], default: open, what: "how it lies: read by game (what comes to the open dead), by smell and by signs. The grave's own depth and the work in it are the fixture's"}
+  laid:     {level: fact, type: "open | shallow | deep | under a cairn | by the road", writers: [life.bury, life.uncover, "form:disturb"], default: open, what: "how it lies: read by game (what comes to the open dead), by smell and by signs. The grave's own depth and the work in it are the fixture's"}
 kinds:
   person: {what: "a dead person; a share of it may be eaten by beasts; burying it is work", registered_by: life}
   beast:  {what: "a carcass: meat by how it died, offal, hide; taken by people and by scavengers", registered_by: life}

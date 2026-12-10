@@ -1,0 +1,23 @@
+table: stock_kinds
+owner: land
+what: "A kind of stock the land can bear: its unit, who grows it, how the take answers its thinning, and, for a kind land grows, the numbers of the one regrowth rule."
+row:
+  name:      {type: text, required: true, what: "trees, young growth, dead wood, mast, grass, stone, ore, clay, turf, reeds, salt, brine, dung, fish, the shallows, each wild plant, each kind of game"}
+  unit:      {type: text, required: true, what: "what an amount of it counts (timber, firewood, kg, head, fish)"}
+  registered_by: {type: "a feature", required: true, what: "its owner: the only feature that asks land to make a stock of it"}
+  grown_by:  {type: "land, its owner, or nothing", required: true, what: "land: the one regrowth rule runs it nightly. Its owner: the owner's own step grows it and land skips it (R2). Nothing: it does not come back (ore) or only by being added to (dung)"}
+  answers_reduce: {type: "land or its owner", required: true, what: "who answers the form reduce for it. Land's answer is to take at most what is there; an owner answers when taking has a second effect (felling leaves brash, a kill changes a herd of game)"}
+  rate:      {type: "share a night", required: false, what: "for a kind land grows: the default rate, where the stock is not given its own"}
+  floor:     {type: "share of capacity", required: false, what: "for a kind land grows: under this nothing comes back"}
+  trickle:   {type: "share of the gap a night", required: false, what: "for a kind land grows: this much of what is missing always comes"}
+  winter:    {type: bool, required: false, what: "for a kind land grows: slowed in winter"}
+  response:  {type: number, required: false, what: "how the take falls as the stock thins: 1 in proportion, under 1 it holds up until nearly gone, over 1 the easy ones go first. Default 1"}
+  where:     {type: "list of: parcel, place, stretch, water body", required: true, what: "what it may be at"}
+attached:
+  - {record: "knowledge's remembered", what: "whether one who draws it remembers the place, and under what name"}
+contributors: [land, woods, waters, herding, farming, foraging, game, fishing]
+replaces: [resources, "the renewal rules' registry (fast, threshold, finite, endless, accrues as columns here; slow, young, dead, periodic, seasonal, shallows, willow, population as their owners' own steps)", wild_plants as stocks, wild_kinds as stocks]
+order: "none: looked up by name. Two features registering one name is a load error."
+notes:
+  - "The words for a stock running low or standing thick are sign rows of its owner, not columns."
+  - "A world file's old units (spec_unit) are world_build's business when it reads an old file, or go with the old files (DR-1)."

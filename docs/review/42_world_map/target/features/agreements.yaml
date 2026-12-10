@@ -5,7 +5,7 @@ what: "Agreements and their legs: what is owed, settling it each day where payer
 size: {lines: 340, note: "the agreements half of agreements.py (reading and saying legs 75, settle, credit, due, who pays for a party, release, the owed lines: 175), world.py's agreement primitives and seeded debts (25), here.py's works_for (12), sign and prompt rows (50)"}
 records:
   leg:
-    on: agreement
+    "on": agreement
     when: "always; an agreement is a list of these, each of one kind (tables/leg_kinds), its shape checked at load"
     fields:
       kind:     {level: state, type: "row of tables/leg_kinds", what: "goods_now | promise | instalments | work | land"}
@@ -27,7 +27,7 @@ records:
       plots:    {level: state, type: number, unit: plots, what: "land: how many"}
       released_by: {level: bookkeeping, type: "a person", what: "who counted the debt paid"}
   agreement_ledger:
-    on: agreement
+    "on": agreement
     when: "always"
     fields:
       status: {level: state, type: "open | done", what: "done when every leg is met"}
@@ -35,18 +35,18 @@ scratch_day:
   settled: {what: "what was paid and what went into arrears at today's settling, for the day's log and the morning"}
 scratch_night: {}
 operations:
-  strike:     {on: agreement, changes: [leg.kind, leg.from, leg.to, leg.item, leg.qty, leg.by_day, leg.every, leg.times, leg.next_day, leg.paid, leg.days, leg.done, leg.purpose, leg.parcel, leg.plots, agreement_ledger.status], what: "the legs of a taken offer become an agreement between giver and getter; legs paid at once are marked paid; it is done at once if nothing stays owing"}
-  settle:     {on: agreement, changes: [leg.paid, leg.arrears, leg.next_day, leg.done, agreement_ledger.status, agreements.scratch_day.settled], what: "evening: each leg due or in arrears is paid where the payer (the person, or a member of the household, its head first) and the payee (the person, or a store the household holds there) are at one place, from what the payer may draw on (goods.move); else it goes into arrears; work legs count the days on which the worker did an act for the payee"}
-  credit:     {on: agreement, changes: [leg.arrears, leg.prepaid, leg.paid, agreement_ledger.status], what: "goods given or left by a debtor to a creditor (the person, or a store their household holds) are counted against their open legs of that good, oldest agreement first: arrears first, then a promise before its day"}
-  release:    {on: agreement, changes: [leg.paid, leg.arrears, leg.done, leg.released_by, agreement_ledger.status], what: "whoever is owed, or one of the household owed, counts what is still owed to them on an agreement as paid"}
-  seed_debts: {on: agreement, changes: [leg.kind, leg.from, leg.to, leg.item, leg.qty, leg.arrears, agreement_ledger.status], what: "the debts a world begins with: open legs in arrears"}
+  strike:     {"on": agreement, changes: [leg.kind, leg.from, leg.to, leg.item, leg.qty, leg.by_day, leg.every, leg.times, leg.next_day, leg.paid, leg.days, leg.done, leg.purpose, leg.parcel, leg.plots, agreement_ledger.status], what: "the legs of a taken offer become an agreement between giver and getter; legs paid at once are marked paid; it is done at once if nothing stays owing"}
+  settle:     {"on": agreement, changes: [leg.paid, leg.arrears, leg.next_day, leg.done, agreement_ledger.status, agreements.scratch_day.settled], what: "evening: each leg due or in arrears is paid where the payer (the person, or a member of the household, its head first) and the payee (the person, or a store the household holds there) are at one place, from what the payer may draw on (goods.move); else it goes into arrears; work legs count the days on which the worker did an act for the payee"}
+  credit:     {"on": agreement, changes: [leg.arrears, leg.prepaid, leg.paid, agreement_ledger.status], what: "goods given or left by a debtor to a creditor (the person, or a store their household holds) are counted against their open legs of that good, oldest agreement first: arrears first, then a promise before its day"}
+  release:    {"on": agreement, changes: [leg.paid, leg.arrears, leg.done, leg.released_by, agreement_ledger.status], what: "whoever is owed, or one of the household owed, counts what is still owed to them on an agreement as paid"}
+  seed_debts: {"on": agreement, changes: [leg.kind, leg.from, leg.to, leg.item, leg.qty, leg.arrears, agreement_ledger.status], what: "the debts a world begins with: open legs in arrears"}
 queries:
   owed_lines: {of: person, gives: "each open leg of the agreements one or one's household is party to, in words from one's own side", askers: [prompt, play]}
   read_legs:  {of: agreement, gives: "legs read from what a person wrote, by the forms of tables/leg_kinds; a season's day read as a run day", askers: [exchange, acts]}
   leg_words:  {of: agreement, gives: "a leg in words, short or from one party's side", askers: [exchange, prompt, talk]}
   mine:       {of: person, gives: "the open agreements a person, their household or its members are party to", askers: [acts, prompt, exchange]}
   works_for:  {of: person, gives: "whether a person or their household owes work, not yet done, to a party (so may act for it and draw on its store)", askers: [households, exchange, acts, book]}
-reads: [agreement.made, agreement.parties, claims.store_of, claims.claims_on, households.household_of, households.members, households.head, households.eats_from, book.kept_back, holder.goods, body.alive, run.acts]
+reads: [agreement.made, agreement.parties, claims.store_of, claims.claims_on, households.household_of, households.members, households.head, households.eats_from, book.kept_back, holder.goods, run.acts]
 requires:
   - {of: goods, need: "the event goods moved, carrying who caused it, by which act, for whom, and into which holder; the operation move", why: "R16: paying a debt is a give; agreements reacts to the event instead of hooking every move"}
   - {of: claims, need: "the store a party holds at a place, by the index (not by scanning every building)", why: "paying a household means reaching a store it holds there"}
@@ -54,9 +54,9 @@ requires:
   - {of: run, need: "the action record: who did which act for whom on which day", why: "work legs are met by days worked for the payee"}
   - {of: kernel, need: "the calendar", why: "'by autumn day 8' is read as a run day"}
 announces:
-  - {event: struck, on: agreement, carries: "the parties, who struck it, the legs, those present"}
-  - {event: leg_settled, on: agreement, carries: "the leg, what was paid, what went into arrears"}
-  - {event: released, on: agreement, carries: "who released, whose debt"}
+  - {event: struck, "on": agreement, carries: "the parties, who struck it, the legs, those present"}
+  - {event: leg_settled, "on": agreement, carries: "the leg, what was paid, what went into arrears"}
+  - {event: released, "on": agreement, carries: "who released, whose debt"}
 reacts_to:
   - {event: goods_moved, of: goods, does: "credit, when the cause is a give or a leaving of goods: payer is the one it was done for, else the actor, and their household; payee is the holder's person or the holders of its building and their members"}
 uses_forms: []

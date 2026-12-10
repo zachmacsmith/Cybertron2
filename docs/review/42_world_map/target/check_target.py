@@ -95,6 +95,8 @@ def main():
             err(where, f"a feature's realm is world, society or mind, not {realm!r}"); continue
         fl[n], role[n] = LAYER[key], r
         for rn, rec in (f.get("records") or {}).items():
+            if True in rec:                      # YAML reads a bare `on:` key as the boolean true
+                rec["on"] = rec.pop(True)
             if rec.get("on") not in tlayer and rec.get("on") != "row":
                 err(where, f"record {rn} is on {rec.get('on')!r}, which is not a target type (or 'row')")
             take(where, rn, rec.get("fields"), default_author=n)

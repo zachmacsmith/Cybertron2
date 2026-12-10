@@ -4,7 +4,7 @@ realm: world
 what: "All of travel: roads and their stretches, the act of setting off, moving a stretch a day, the night on the road (trouble at a ford, a bridge or a pass, good places, parties meeting, things found), arriving, hidden ways, and the marks travellers leave (R8)."
 size: {lines: 1000, note: "the verb and setting off (110, from verbs.py, night.py and day.py), moving and arriving (70), landmarks and trouble (170), good places (50), meetings and finds as reaction kinds with the roads' own choices (200), marks and hidden ways (70, part from layout.py), seeding (50), sign rows and their contexts (280)"}
 records:
-  journey: {on: body, when: "it is at a stretch", fields: {
+  journey: {"on": body, when: "it is at a stretch", fields: {
       from:        {level: state, type: "place", what: "where it set off from"},
       toward:      {level: state, type: "place", what: "where it is bound; turning back swaps this with from"},
       set_off:     {level: state, type: int, unit: day, what: "the day it left; those who left one place the same day for the same place are one party"},
@@ -14,8 +14,18 @@ records:
       held_until:  {level: state, type: "day or none", what: "it waits here (trouble ahead, or a stop at a good place) and does not move on until this day"},
       turned_back: {level: state, type: bool, what: "it is going back the way it came"},
       came_from:   {level: bookkeeping, type: "stretch number", what: "the stretch it was on last night, to tell two parties that crossed between nights"}}}
-  road_practice: {on: body, fields: {
-      crossed: {level: state, type: "{landmark: times}", what: "how often this body has passed each landmark. Practice, as a body's own history: trouble there halves after about five crossings, and a good place gives more to one who has been there. What the person knows of the landmark is the mind's, written by knowledge when it hears passed_landmark (P5)"}}}
+  road_practice: {"on": body, fields: {
+      crossed: {level: state, type: "{landmark: times}", what: "how often this body has passed each landmark. Practice, as a body's own history: trouble there halves after about five crossings, and a good place gives more to one who has been there. What the person knows of the landmark is the mind's, written by knowledge when it hears crossed (P5)"}}}
+  crossing: {"on": row, of: "tables/buildables", fields: {
+      trouble:  {level: state, type: "one of high, down, snowed, or none", what: "for a kind of landmark (a ford, a bridge, a pass): which trouble it can give. Each trouble is one rule of the roads reading stored facts"},
+      default:  {level: state, type: "wait, go round or turn back", what: "what a party does that chose nothing"},
+      push:     {level: state, type: "{cart loss, herd loss, on foot, death}", what: "what pushing on risks"},
+      meet:     {level: state, type: chance, what: "how likely crossing parties meet at it"},
+      good:     {level: state, type: "list of seasons, or none", what: "for a good place (a meadow, fruit trees, a hollow): when it feeds or shelters a traveller"}}}
+  haul: {"on": row, of: "tables/items", fields: {
+      needs_track: {level: state, type: bool, what: "it travels only on a road with a cart track (a handcart)"}}}
+  meeting_chance: {"on": row, of: "tables/covers", fields: {
+      meet: {level: state, type: chance, what: "how likely two parties crossing on a stretch of this cover meet"}}}
 scratch_day:
   setting_off: {what: "who chose to travel today: where to, in the morning or at nightfall, and their choices for the way. Written by the verb; read by setting off"}
 scratch_night:
@@ -24,29 +34,30 @@ scratch_night:
   meetings:  {what: "parties that met and stopped, each put to its members as a reaction, with what they chose"}
   finds:     {what: "things lying by the road that a party came upon"}
 operations:
-  plan:            {on: body, changes: [roads.scratch_day.setting_off], what: "the verb travel. Given a road (acts has already settled which ways this person may name, from knowledge) it checks the load against what can be carried on this road (cart only on a track, a pack ox led), and writes the day's setting off. The day's last act, or its first when set off in the morning"}
-  set_off:         {on: body, changes: [journey.from, journey.toward, journey.set_off, journey.by_day, journey.choices, roads.scratch_night.departed], what: "at nightfall, or in the morning for those who chose it: the kernel moves the body to the road's first stretch, the journey begins, the way out is worn, and set_off is announced. Herding moves a led ox and driven beasts, life an infant in arms, memory keeps the house as last seen: each on hearing it"}
-  advance:         {on: body, changes: [journey.came_from], what: "once a day for every traveller not held: the kernel moves it one stretch on toward where it is bound, or, from the last stretch, into the place (arrive)"}
-  arrive:          {on: body, changes: [journey.from, journey.toward, journey.set_off, journey.by_day, journey.choices, journey.with, journey.held_until, journey.turned_back, journey.came_from], what: "the body is moved into the place at the parcel the road opens on, its journey ends, the way in is worn, and arrived is announced (who, from where, by which road and end, at dawn or nightfall)"}
-  pass_landmarks:  {on: stretch, changes: [road_practice.crossed, roads.scratch_night.crossings], what: "each night every party meets the landmarks of its stretch: one with no trouble is passed and counted; one in trouble is either put to the party as a reaction (when the risk is serious, or by a small draw) or settled at once by the party's standing choice"}
-  settle_crossing: {on: stretch, changes: [journey.held_until, journey.turned_back, journey.from, journey.toward, road_practice.crossed, body.soaked], what: "trouble settled by wait, go round, turn back or push on. Pushing on risks part of a cart's load at a high ford (the form reduce on what is carried), a soaking on foot, or death on a snowed pass in falling snow (life's operation)"}
-  use_good_place:  {on: stretch, changes: [journey.held_until, stock.amount], what: "a party at a meadow, fruit trees or a hollow in its season eats there or gathers wild food, more if it has been there before; one that chose to stop stays its days and gathers each. Today the food comes from nothing (gap)"}
-  find_meetings:   {on: stretch, changes: [roads.scratch_night.meetings], what: "two parties bound opposite ways on one stretch, or that crossed since last night, may meet: likelier at a landmark, by the cover's chance otherwise, half as likely in fog. If either chose to pass by, both are only told what passed; else it becomes a reaction"}
-  offer_finds:     {on: stretch, changes: [roads.scratch_night.finds], what: "holders and remains lying at a party's stretch that are worth taking and not its own (asked of access) are offered as a reaction to whoever detects them"}
-  change_course:   {on: body, changes: [journey.from, journey.toward, journey.with, journey.turned_back, journey.held_until], what: "the roads' own choices at a meeting or a crossing: go on, turn back over the stretches covered, wait a day, or go on with the other party to where it is bound"}
-  leave_marks:     {on: stretch, changes: [], what: "each night a party leaves tracks on its stretch, ruts if a cart went, ashes if a fire burned; a party going in or out by a hidden way leaves a worn way mark at the parcel, plainer with each passing. All through marks' leave; fading is marks' nightly step"}
-  seed:            {on: road, changes: [], what: "at the world's making: each road with its stretches (cover from the world file, else the default), its landmarks as fixtures at their stretches, and where its first and last stretch open on a place, hidden or plain"}
+  plan:            {"on": body, changes: [roads.scratch_day.setting_off], what: "the verb travel. Given a road (acts has already settled which ways this person may name, from knowledge) it checks the load against what can be carried on this road (cart only on a track, a pack ox led), and writes the day's setting off. The day's last act, or its first when set off in the morning"}
+  set_off:         {"on": body, changes: [journey.from, journey.toward, journey.set_off, journey.by_day, journey.choices, roads.scratch_night.departed], what: "at nightfall, or in the morning for those who chose it: the kernel moves the body to the road's first stretch, the journey begins, the way out is worn, and set_off is announced. Herding moves a led ox and driven beasts, life an infant in arms, memory keeps the house as last seen: each on hearing it"}
+  advance:         {"on": body, changes: [journey.came_from], what: "once a day for every traveller not held: the kernel moves it one stretch on toward where it is bound, or, from the last stretch, into the place (arrive)"}
+  arrive:          {"on": body, changes: [journey.from, journey.toward, journey.set_off, journey.by_day, journey.choices, journey.with, journey.held_until, journey.turned_back, journey.came_from], what: "the body is moved into the place at the parcel the road opens on, its journey ends, the way in is worn, and arrived is announced (who, from where, by which road and end, at dawn or nightfall)"}
+  pass_landmarks:  {"on": stretch, changes: [road_practice.crossed, roads.scratch_night.crossings], what: "each night every party meets the landmarks of its stretch: one with no trouble is passed and counted; one in trouble is either put to the party as a reaction (when the risk is serious, or by a small draw) or settled at once by the party's standing choice"}
+  settle_crossing: {"on": stretch, changes: [journey.held_until, journey.turned_back, journey.from, journey.toward, road_practice.crossed, body.soaked], what: "trouble settled by wait, go round, turn back or push on. Pushing on risks part of a cart's load at a high ford (the form reduce on what is carried), a soaking on foot, or death on a snowed pass in falling snow (life's operation)"}
+  use_good_place:  {"on": stretch, changes: [journey.held_until, stock.amount], what: "a party at a meadow, fruit trees or a hollow in its season eats there or gathers wild food, more if it has been there before; one that chose to stop stays its days and gathers each. Today the food comes from nothing (gap)"}
+  find_meetings:   {"on": stretch, changes: [roads.scratch_night.meetings], what: "two parties bound opposite ways on one stretch, or that crossed since last night, may meet: likelier at a landmark, by the cover's chance otherwise, half as likely in fog. If either chose to pass by, both are only told what passed; else it becomes a reaction"}
+  offer_finds:     {"on": stretch, changes: [roads.scratch_night.finds], what: "holders and remains lying at a party's stretch that are worth taking and not its own (asked of access) are offered as a reaction to whoever detects them"}
+  change_course:   {"on": body, changes: [journey.from, journey.toward, journey.with, journey.turned_back, journey.held_until], what: "the roads' own choices at a meeting or a crossing, also called by herding for one driving beasts: go on, turn back over the stretches covered, wait a day, go on with the other party to where it is bound, or flee (a chance to get away from one who sets on you; the fight itself is conflict's)"}
+  leave_marks:     {"on": stretch, changes: [], what: "each night a party leaves tracks on its stretch, ruts if a cart went, ashes if a fire burned; a party going in or out by a hidden way leaves a worn way mark at the parcel, plainer with each passing. All through marks' leave; fading is marks' nightly step"}
+  seed:            {"on": road, changes: [], what: "at the world's making: each road with its stretches (cover from the world file, else the default), its landmarks as fixtures at their stretches, and where its first and last stretch open on a place, hidden or plain"}
 queries:
   between:       {of: place, gives: "the road joining two places and how many stretches it has", askers: [acts, prompt, world_build, herding, knowledge]}
   ways_from:     {of: place, gives: "the roads leaving a place, each with the parcels it opens on, whether that way is hidden, and how plain it is now (its own plainness plus the worn way mark; plain at once where the ground around is open to sight)", askers: [acts, prompt, senses, knowledge, herding]}
+  position:      {of: body, gives: "the stretch a travelling body is at and which way it faces along its road", askers: [herding, senses, prompt, conflict, exchange]}
   journey_of:    {of: body, gives: "a traveller's journey: road, stretch, bound for, party, nights left", askers: [prompt, senses, herding, life, conflict, memory, record]}
   parties_at:    {of: stretch, gives: "the parties on a stretch tonight and which way each goes", askers: [senses, reactions, herding, conflict]}
   trouble_at:    {of: stretch, gives: "the trouble a landmark gives tonight: a ford whose water is in spate or over its mark, a bridge whose soundness is down, a pass with snow lying or falling in winter; and the risk of pushing on for a given party", askers: [senses, prompt, reactions, herding]}
   stretch_words: {of: stretch, gives: "a stretch named in words by its landmarks or its cover and its road's two ends", askers: [prompt, senses, reactions]}
   coming_in:     {of: place, gives: "parties on the last stretch into a place, as seen from it", askers: [senses]}
 reads: [road.joins, road.cart_track, road.name, stretch.cover, stretch.number, stretch.part_of, stretch.next_to, stretch.opens_on, stretch.snow_lying, stretch.snowfall, stretch.fog, stretch.days_since_heavy_rain,
-        body.at, body.hands, body.carried_by, parcel.cover, parcel.side, water_body.level, water_body.spate, waters.crossable, fixture.level, fixture.crosses, marks.at, webs.lets_through, access.may,
-        land.parcels_of, goods.in_holder, life.load, herding.carry_capacity, herding.pack_ox, fire.burning_at]
+        body.at, body.hands, body.carried_by, parcel.cover, parcel.side, water_body.level, water_body.spate, waters.crossable, fixture.level, fixture.across, marks.at, webs.lets_through, access.may,
+        land.parcels_of, goods.in_holder, life.load, herding.led_by_body, herding.ox_to_lead, life.infants_with, fire.burning_at]
 requires:
   - {of: kernel, need: "moving a body between a place and a stretch and from stretch to stretch; making roads, stretches and their links", why: "a stretch is a place a body is at (R8); position is no longer worked out from the day of arrival"}
   - {of: structures, need: "landmarks as fixtures at a stretch with a soundness level (a bridge down is a fixture at its lowest level), and a link from a ford or bridge to the water it crosses", why: "a landmark with a state is a thing (R8), and no code of the roads sets that state"}
@@ -59,7 +70,7 @@ requires:
 announces:
   - {event: set_off, on: body, carries: "who, from, toward, road, party, morning or nightfall"}
   - {event: arrived, on: body, carries: "who, from, at which place and parcel, by which road, dawn or nightfall, nights on the way"}
-  - {event: passed_landmark, on: body, carries: "who, the landmark, crossed or turned from"}
+  - {event: crossed, on: body, carries: "who, the landmark, crossed or turned from"}
   - {event: held_up, on: body, carries: "who, where, the trouble, what was done (waited, went round, turned back, pushed on) and what it cost"}
   - {event: stopped, on: body, carries: "who, the good place, fed or gathered how much"}
   - {event: met, on: stretch, carries: "the two parties, where, stopped or passed by"}
@@ -75,17 +86,17 @@ contributes:
   faces: []
   rows: {landmarks: 8, mark_kinds: 4, reaction_kinds: 3, act_options: 6, signs: 88, lore: 6, morning: 1, frame_lines: 1, params: 14}
   steps:
-    - {when: dawn, name: advance, what: "travellers move a stretch on; those due come in", after: [weather.day]}
-    - {when: work, name: morning_set_off, what: "those who set off in the morning leave before the day's other acts; a road of one stretch brings them in by nightfall", after: []}
-    - {when: evening, name: come_in, what: "those walking by day who are due come in", after: []}
-    - {when: nightfall, name: set_off, what: "those leaving tonight move to their first stretch", after: []}
-    - {when: nightfall, name: night_on_the_road, what: "landmarks and trouble, good places, meetings, finds, then marks left", after: [roads.set_off, waters.night]}
+    - {when: dawn, name: arrive_dawn, what: "travellers move a stretch on; those due come in", after: [weather.day]}
+    - {when: work, name: morning, what: "those who set off in the morning leave before the day's other acts; a road of one stretch brings them in by nightfall", after: []}
+    - {when: evening, name: arrive_evening, what: "those walking by day who are due come in", after: []}
+    - {when: nightfall, name: departures, what: "those leaving tonight move to their first stretch", after: []}
+    - {when: nightfall, name: night, what: "landmarks and trouble, good places, meetings, finds, then marks left", after: [roads.departures]}
   seed:
-    - {name: roads, what: "roads, stretches, landmarks, ends", after: [land.parcels, waters.bodies]}
+    - {name: stretches, what: "roads, stretches, landmarks, ends", after: [land.parcels, waters.bodies]}
 gaps:
   - "What a good place gives is made from nothing; it should be drawn from a stock at the stretch (foraging's plants, land's grass)."
   - "A bridge that falls or is mended: the fixture's soundness is structures', but nothing wears or mends a bridge today."
   - "Seeing or hearing from a stretch into the place ahead, beyond the one party seen coming in."
   - "A party overtaking another going the same way never meets it."
 open:
-  - "waters.night is named before the roads' night so a ford reads tonight's river; today the roads' night runs at nightfall before any night part. The order needs choosing when R21 is built."
+  - "The roads' night runs at nightfall, before waters' night, so a ford reads last night's river. That matches today (trouble follows the rain by a day); to read tonight's, the order would be turned when R21 is built."

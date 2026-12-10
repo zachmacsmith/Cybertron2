@@ -1,0 +1,12 @@
+table: spec_sections
+owner: world_build
+what: "a section of a world file: declared by the feature that seeds from it, with its shape and how it is cut when a world is cut down to some places"
+row:
+  section: {type: "a top-level key of a world file", required: true}
+  feature: {type: "a feature", required: true}
+  shape:   {type: "typed", required: true, what: "checked before any state is made; an undeclared section fails"}
+  cut:     {type: "by place | by person | keep | drop", required: true, what: "what world_build.cut_to_places does with it"}
+attached: []
+contributors: [world_build, kernel, play, land, weather, waters, roads, structures, herding, farming, goods, life, households, claims, agreements, book, knowledge, memory, game, fishing, pests]
+replaces: []
+order: "none"

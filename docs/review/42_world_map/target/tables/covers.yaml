@@ -1,0 +1,23 @@
+table: covers
+owner: land
+what: "What covers a piece of ground: a parcel's kind and a stretch's. One row says how it is called, what it lets sight and sound through, what it takes to clear, and what it gives a field made from it. Road terrains are rows here, not a second table."
+row:
+  name:        {type: text, required: true, what: "forest, field, pasture, meadow, water, built, scrub, rock, heath, moor, fen, saltmarsh; and the coarse covers of tracts and stretches: plain, hills, mountain, river valley"}
+  words:       {type: text, required: true, what: "how it is called in a line"}
+  sight:       {type: "share 0 to 1", required: true, what: "how much it lets sight through; the sight web's base for a step across it"}
+  sound:       {type: "share 0 to 1", required: true, what: "the same for sound"}
+  dig:         {type: "soft or stony", required: true, what: "how the ground digs (a grave, a ditch)"}
+  building_ground: {type: number, required: false, what: "spaces for buildings a unit of size; only built ground and scrub give any"}
+  clear_to_field:  {type: number, unit: "work units a unit of size", required: false, what: "the work to make it a field; absent: it cannot be cleared as it stands (a forest must first be felled to scrub)"}
+  field_fertility: {type: number, required: false, what: "what a field cleared from it starts at, as a multiplier on the parcel's base fertility"}
+  clear_to_built:  {type: number, unit: "work units a unit of size", required: false, what: "the work to make it built ground"}
+  coarse:      {type: bool, required: false, what: "a cover of tracts and stretches only; no settlement parcel is made with it"}
+attached:
+  - {record: roads.meeting_chance, what: "how likely two parties crossing on a stretch of this cover meet"}
+  - {record: "herding's grass columns", what: "grass a plot, and whether seed thrown on its turf takes (asked for by area B)"}
+  - {record: "structures' ground", what: "if structures prefers to hold building_ground itself"}
+contributors: [land, woods, farming, waters, structures]
+replaces: [covers, clearing, terrains]
+order: "none: looked up by name. Farmland on a road is field, woodland is forest, marsh is fen: the old terrain rows with the same numbers fold onto the cover of the same ground."
+notes:
+  - "A cover's ambient lines (birdsong from a wood) are sign rows of the feature that registers the cover, in the one signs table (R18), not a column here."

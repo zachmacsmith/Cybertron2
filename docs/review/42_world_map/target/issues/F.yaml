@@ -1,0 +1,67 @@
+issues:
+  "type:agreement#1": {status: resolved, by: R24, how: "dropped as a field; those present are carried by the event struck (features/agreements.yaml) and, in a meeting, by talk's event witnessed, for memory to keep"}
+  "type:agreement#2": {status: gap, where: agreements, how: "breach would be a nightly step of agreements over legs past their day; not designed (society's design is paused)"}
+  "type:book#1": {status: gap, where: book, how: "the head taking up or turning down a proposal would be an operation of book on book_pages.proposals; not designed"}
+  "type:book#2": {status: resolved, by: "features/book.yaml", how: "a rule is a typed record on the book (record rule), each of a kind in tables/rule_kinds with its conditions in tables/rule_conditions; the schema is generated from declarations (R23), so it is checked at load"}
+  "type:claim#1": {status: resolved, by: R16, how: "no feature makes a claim; structures, land, herding, goods, gear, game, processing and farming announce built, cleared, found, left, set, killed, hung, sown, and claims.from_event makes the claim by the grounds' row (tables/claim_grounds.yaml)"}
+  "type:claim#2": {status: resolved, by: R12, how: "an open grant is a kind of claim with no holder (types/claim.yaml, kind open_grant); the word 'anyone' is no longer a party"}
+  "type:claim#3": {status: resolved, by: R24, how: "claims.since is retired"}
+  "type:institution#1": {status: resolved, by: R22, how: "moves to the run's cast, owned by play (moves/F.yaml: institutions.model)"}
+  "type:institution#2": {status: for_zach, how: "whether a household's customs (who admits, whether members may let others in, how the dead's claims pass) should be changeable by an act. The target keeps today's rule (set at seeding or founding) and names it a gap in types/institution.yaml"}
+  "type:institution#3": {status: resolved, by: "types/person.yaml", how: "membership is the link person.member_of, read backwards for members; households ends it at a death (after claims has inherited), so no list is searched and the dead are not listed"}
+  "type:offer#1": {status: resolved, by: "types/offer.yaml", how: "an offer has the structure field made, stamped by the kernel; exchange.waiting lists offers by it"}
+  "type:offer#2": {status: resolved, by: "features/exchange.yaml", how: "an offer exists only while open: take_up (all lots), withdraw and lapse end the thing; why is carried by the event offer_closed and kept by the journal"}
+  "feature:agreements#1": {status: resolved, by: "tables/leg_kinds.yaml", how: "a leg is a typed record on the agreement (record leg in features/agreements.yaml) of one of five kinds, each a row saying the terms it carries; an offer's give and get are checked against the same rows"}
+  "feature:agreements#2": {status: gap, where: agreements, how: "enforcing a work leg's last day, and breach of any leg, would be a nightly step of agreements; not designed"}
+  "feature:agreements#3": {status: resolved, by: R16, how: "goods announces goods_moved with its cause (who, which act, for whom, into which holder) and agreements.credit reacts; nothing hooks the kernel's apply and the kernel keeps no cause for features to read"}
+  "feature:agreements#4": {status: resolved, by: R12, how: "claims.store_of answers from the links of the party's claims (what a party holds at a place), not by scanning every building"}
+  "feature:agreements#5": {status: resolved, by: "features/agreements.yaml", how: "release is agreements' verb and operation"}
+  "feature:book#1": {status: resolved, by: R15, how: "households.serve_meal decides who eats what from where, asking book.meal_plan, book.meal_order and book.kept_back, then calls body.eat; the body never asks the book"}
+  "feature:book#2": {status: resolved, by: R1, how: "book registers an answerer that narrows access.means: a holder's cap for an item is what a keep rule leaves free; goods and acts ask the floor only"}
+  "feature:book#3": {status: resolved, by: R16, how: "book.sort_arrival reacts to goods_moved into a store a household holds and calls goods.move; nothing runs inside goods' own step"}
+  "feature:book#4": {status: resolved, by: R18, how: "a sign row names its sighting (attached column, tables/sightings.yaml); senses announces noticed with the sign's id; book.note_sighting keeps the day's sightings per household in its scratch. No text is searched and the book reads no mind"}
+  "feature:book#5": {status: resolved, by: R20, how: "whether a rule may do a verb is a column of the verb's own row; FREE_OR_TRAVEL is derived"}
+  "feature:book#6": {status: resolved, by: "features/book.yaml", how: "the carry is book's bookkeeping in its own record spare_time on the person, not a field of the people record"}
+  "feature:book#7": {status: resolved, by: P13, how: "one way in: the reply's field rules, registered by book; the verb rule is retired"}
+  "feature:claims#1": {status: resolved, by: R15, how: "households.serve_meal hands the holders to body.eat; with no step, body asks access.means(person, eating), which households answers from claims"}
+  "feature:claims#2": {status: resolved, by: R1, how: "households.allot_beds decides, and answers access.shelter when body.bed_down asks"}
+  "feature:claims#3": {status: resolved, by: R1, how: "acts asks access.means(person, materials, for); households answers with the stores one may draw on and the party's store, book narrows it"}
+  "feature:claims#4": {status: resolved, by: R3, how: "a part of a field is its own parcel with its own soil and crop; claims are on parcels (claims.claim_part, pass_part, inherit split through land); whose crop is reaped is the grounds sown; farming keeps no copy and is told nothing"}
+  "feature:claims#5": {status: resolved, by: R13, how: "households.arrange sets herd.housed_at and herd.fed_from; which beasts one works first is access.may; a beast become remains keeps the herd's claimants by claims.follow on the kernel's changed_kind"}
+  "feature:claims#6": {status: resolved, by: R13, how: "households.arrange sets holder.overflows_to to the household's next store at the place; goods follows the link"}
+  "feature:claims#7": {status: resolved, by: R1, how: "fishing asks access.may(person, weir, manage); claims answers from the builder's claim and the crew's claims (grounds crew)"}
+  "feature:claims#8": {status: resolved, by: "features/talk.yaml", how: "speech is talk's, a society feature, which asks claims directly; no world rule is involved"}
+  "feature:claims#9": {status: resolved, by: R12, how: "set gear's household and setter become a claim on grounds set, made on the event set; theft from it is conflict asking claims like any other taking"}
+  "feature:claims#10": {status: resolved, by: P5, how: "what one knows without looking is the mind's (memory, knowledge), which may ask claims.homes and claims.is_own; no world rule asks"}
+  "feature:claims#11": {status: resolved, by: R12, how: "rights are read by following a thing's claims (the kernel's links both ways); homes are kept as claims' index claim_reach.homes, rebuilt on change; store_of and is_own are queries over the same links"}
+  "feature:claims#12": {status: resolved, by: "features/claims.yaml", how: "host, grant and revoke are claims' verbs and operations (grounds granted)"}
+  "feature:claims#13": {status: resolved, by: R16, how: "claims.inherit reacts to died; built, cleared and found are events claims reacts to"}
+  "feature:conflict#1": {status: resolved, by: R19, how: "the registry, ordering, one call a night, acts by length and the call are the caller reactions'; conflict registers the raid kind with its source, roles and choices"}
+  "feature:conflict#2": {status: resolved, by: P9, how: "the raid's row is contributed by conflict from its own files to reactions' registry"}
+  "feature:conflict#3": {status: resolved, by: "moves/F.yaml", how: "settle.py splits three ways: fights, raids and thefts to conflict; teaching to knowledge; joins to households"}
+  "feature:conflict#4": {status: resolved, by: R20, how: "guard is a generic verb of acts with faces: a building against people (conflict), a field, place or herd against beasts (game, pests, herding). Of the three day keys, guards is conflict's scratch, the night's lost sleep is the body's, and day_watch is retired"}
+  "feature:conflict#5": {status: resolved, by: "features/conflict.yaml", how: "conflict is society and asks claims.homes and households.sleeps_at itself; no world rule asks"}
+  "feature:conflict#6": {status: resolved, by: R12, how: "take moves goods and decides nothing; conflict.note_taking reacts to goods_moved and asks claims whether the taker had the right to withdraw, for stores and set gear alike"}
+  "feature:conflict#7": {status: resolved, by: P12, how: "attack and defence stay facts of the body written at making; conflict decides a fight's outcome and asks the form hurt; the wound is the body's alone. No feature is needed between them"}
+  "feature:conflict#8": {status: resolved, by: R19, how: "conflict registers the choice 'set on' on roads' meeting kind and runs its one operation fight on the stretch; roads no longer calls a society rule"}
+  "feature:exchange#1": {status: resolved, by: "moves/F.yaml", how: "exchange.py goes whole to the harness feature record; the feature exchange gets its real code from agreements.py and verbs.py"}
+  "feature:exchange#2": {status: resolved, by: "features/exchange.yaml", how: "the line stays at the moment an offer is taken: exchange owns the offer and paying now, agreements owns the leg's shape (tables/leg_kinds), strike and all that is owed after"}
+  "feature:exchange#3": {status: resolved, by: R20, how: "give is acts' generic verb; exchange contributes the face towards a person or household and chooses source and destination; the move is goods.move; putting down at a spot is goods' face"}
+  "feature:exchange#4": {status: resolved, by: P4, how: "exchange (a society step) picks the destination holder from claims.store_of and whether the giver may enter, then calls goods.move or goods.lay_down at the door; the put-down rule asks nothing"}
+  "feature:households#1": {status: resolved, by: R15, how: "the even share is part of households.serve_meal"}
+  "feature:households#2": {status: resolved, by: R1, how: "the illness rule asks access.means(person, eating) for the holders a person eats from and reads pests' level in those; households answers; the body asks for no household"}
+  "feature:households#3": {status: resolved, by: R15, how: "households.children_acts turns the head's order into acts, registered as a source of acts with the caller"}
+  "feature:households#4": {status: resolved, by: "types/person.yaml", how: "partner is a kin link changed only by households; households.widow reacts to died; life reads no partner (the default 'with' of try is acts asking households.partner_of)"}
+  "feature:households#5": {status: resolved, by: P5, how: "defenders are conflict's own question to claims; a spate announces its event with the building, and whom it concerns is decided by memory asking claims and households"}
+  "feature:households#6": {status: resolved, by: R15, how: "a minor's carers' hands are among the holders households.serve_meal hands to body.eat (and in its answer to access.means)"}
+  "feature:households#7": {status: resolved, by: R16, how: "households.succeed reacts to died; close_naming is its own dawn step"}
+  "feature:households#8": {status: resolved, by: "features/talk.yaml", how: "speech, private words, their limit, the hearth and the evening round are talk's; running the night's free acts is acts'; households keeps only the matching of joins and partners"}
+  "feature:households#9": {status: resolved, by: "types/meeting.yaml", how: "a meeting is a thing of its own type, owned by talk; meet and come are talk's verbs"}
+  "feature:households#10": {status: resolved, by: R20, how: "name is acts' generic verb; households contributes the face on a household (heir, head)"}
+  "feature:talk#1": {status: resolved, by: "features/talk.yaml", how: "say and tell stay parts of a reply: reply fields registered by talk with acts (as rules and fallback are book's, offers exchange's), not verbs, since they are not steps of a plan"}
+  "feature:talk#2": {status: resolved, by: P6, how: "types/meeting.yaml, with talk's record meeting_sitting"}
+  "feature:talk#3": {status: for_zach, how: "placed in society and argued in features/talk.yaml (open): it has rules between people and a public thing, and writes no mind, announcing said for memory. DESIGN.md section 6 leaves the choice to Zach"}
+  "table:goods_kinds#1": {status: resolved, by: P9, how: "the kinds of goods become a column of the items table, contributed with each item by its feature (moves/F.yaml: KIND_GOODS); book contributes none"}
+  "table:goods_kinds#2": {status: resolved, by: P13, how: "the loose words join the items table's other names, the one lookup acts uses"}
+  "table:rule_kinds#1": {status: left_open, how: "a row now names its fields, its moment and its handler (tables/rule_kinds.yaml), so a kind is registered in one place, but its effect is still code: a kind cannot be added as data alone, by design"}
+  "table:sightings#1": {status: resolved, by: R18, how: "the sign's owner names the sighting on its own sign row, by id; tables/sightings.yaml keeps only the names people may write"}

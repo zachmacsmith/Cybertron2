@@ -1,0 +1,26 @@
+table: yield_crafts
+owner: acts
+what: "a craft of gathering or work done at a site, whose result is worked out by a registered yield kind; one of the four row types the crafts table becomes (with recipes, act options and taking methods)"
+row:
+  name:     {type: "a craft name", required: true}
+  feature:  {type: "a feature", required: true}
+  verb:     {type: "gather | work", required: true}
+  label:    {type: text, required: true, what: "as in 'was cutting timber at'"}
+  words:    {type: "list of word", required: false}
+  site:     {type: "{covers, kinds of thing, fittings, stock kinds}", required: true, what: "where it can be done; acts finds the sites at the person's place from this"}
+  draws:    {type: "a stock kind", required: false}
+  yield:    {type: "{kind: a row of tables/yield_kinds, plus that kind's own numbers}", required: true}
+  units:    {type: number, unit: "work units", clock: "day or capital", required: true}
+  inputs:   {type: "{item: amount}", required: false}
+  tools:    {type: "{tool class: multiplier}", required: false}
+  wear:     {type: number, unit: uses, required: false}
+  by_season: {type: "{season: share}", required: false}
+  gives:    {type: "an item", required: false}
+  crew:     {type: bool, required: false, what: "anyone may join in, led by one who knows it"}
+  tags:     {type: "list of word", required: true}
+attached:
+  - {record: learning, by: knowledge, what: "band, whether basic, how it is learnt, and its level words (knowledge's columns on every craft row)"}
+  - {record: livelihood_part, by: world_build, what: "which livelihoods name it and in which band"}
+contributors: [land, woods, farming, herding, game, fishing, foraging, structures, life, processing, gear, roads]
+replaces: [crafts, wild_crafts, clearing]
+order: "by feature in load order, then as the feature lists them; prompts list crafts in this order"

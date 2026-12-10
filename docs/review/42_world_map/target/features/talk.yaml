@@ -1,0 +1,70 @@
+feature: talk
+role: feature
+realm: society
+what: "What people say to each other and who hears it: speech aloud and private words by day, the evening at the hearth, and meetings called and held. It moves no goods and writes no mind: it announces what was said and to whom, and memory decides what each hearer keeps."
+size: {lines: 400, note: "evening.py's hearth, who is called, speech and private words, the meeting's lines and witnessing (150), day.py's speech and private words (95, less the mentions of places and crafts, which are knowledge's) and the meeting's rounds (55), verbs.py's meet and come (25), state.py's limit of private messages (6), the speech half of the meeting on the road (10), sign and prompt rows (60)"}
+records:
+  meeting_sitting:
+    "on": meeting
+    when: "always"
+    fields:
+      came: {level: state, type: "list of persons", what: "who gave a unit to come, in the order they did"}
+      said: {level: bookkeeping, type: "list of lines", what: "what has been said so far, shown to each in the next round"}
+scratch_day:
+  told:    {what: "how many private messages each has sent today, against their limit"}
+  spoken:  {what: "how many times each has spoken aloud today, for the units speech costs by day"}
+  hearths: {what: "this evening's groups: who is at which hearth (the building each will sleep in, or the open at the place)"}
+  asked:   {what: "who was named or told something this evening, so is asked once more before sleep"}
+scratch_night: {}
+operations:
+  say:           {"on": person, changes: [talk.scratch_day.spoken, talk.scratch_day.asked], what: "words aloud: by day to everyone at the place, or into a building one may enter to those there who may enter it, at a cost in units; at the hearth to everyone at that hearth, free; in a meeting to all who came. Announces said with the hearers; a hearer named in the words is asked to answer"}
+  tell:          {"on": person, changes: [talk.scratch_day.told, talk.scratch_day.asked], what: "a private word to one person at the place, up to one's daily limit (a seeded draw per person); not to a child who takes no part. Announces said to that one hearer"}
+  gather_hearths: {"on": person, changes: [talk.scratch_day.hearths], what: "evening: everyone at a place and not setting off tonight is grouped by where they will sleep (households.sleeps_at), or in the open"}
+  call_meeting:  {"on": meeting, changes: [meeting_sitting.came, meeting_sitting.said], what: "the verb meet: a meeting is made for tomorrow morning at a building or a parcel here, with what it is about; everyone here hears of it"}
+  come:          {"on": meeting, changes: [meeting_sitting.came], what: "the verb come: one gives a unit to go to this morning's meeting"}
+  hold_meeting:  {"on": meeting, changes: [meeting_sitting.said], what: "morning: those who came talk for up to three rounds; what is offered there is announced as witnessed by all present; each may give their plan again; then the meeting ends"}
+  close_meetings: {"on": meeting, changes: [], what: "a meeting whose morning has passed is ended, held or not"}
+queries:
+  hearth:        {of: person, gives: "where one spends the evening and with whom", askers: [prompt, acts, play, day]}
+  meeting_today: {of: meeting, gives: "the meeting called at a place for this morning, if any, and who has come", askers: [prompt, acts, day, play]}
+  message_limit: {of: person, gives: "one's private messages a day: the parameter plus a seeded draw per person; derived, not stored", askers: [prompt, play]}
+  to_answer:     {of: person, gives: "what was said to one this evening that waits on an answer", askers: [prompt, play, day]}
+reads: [meeting.day, meeting.at, meeting.called_by, meeting.about, claims.rights, claims.homes, households.sleeps_at, households.waiting, exchange.waiting, body.stage, body.at, body.units]
+requires:
+  - {of: claims, need: "whether a person may enter a building", why: "saying something into a building needs access to it, and only those with access hear it; a rule between people, asked of claims directly"}
+  - {of: households, need: "where each person will sleep tonight", why: "the evening's talk is by hearth"}
+  - {of: webs, need: "the sound web: who is within hearing of a speaker", why: "today hearing is by place only; the web is where 'heard from next door' would come from"}
+  - {of: body, need: "units left today; who is a child", why: "speech by day costs a unit; a child takes no part in private words"}
+  - {of: kernel, need: "making and ending a meeting; a seeded draw per person", why: "P6: a meeting is a thing; the message limit"}
+announces:
+  - {event: said, "on": person, carries: "the speaker, the words, how (aloud, into a building, at the hearth, in a meeting, private), and the hearers; memory writes it into each hearer's day, knowledge reads mentions of places and crafts"}
+  - {event: meeting_called, "on": meeting, carries: "by whom, where, for which morning, about what"}
+  - {event: witnessed, "on": meeting, carries: "what was offered or agreed in a meeting, and all who were present; memory keeps it as lasting"}
+reacts_to:
+  - {event: offered, of: exchange, does: "in a meeting, announces witnessed"}
+  - {event: struck, of: agreements, does: "in a meeting, announces witnessed"}
+uses_forms: []
+answers_forms: []
+contributes:
+  verbs: [meet, come]
+  faces: []
+  reply_fields:
+    - {field: say, what: "words aloud; operation say"}
+    - {field: tell, what: "private words; operation tell"}
+  rounds:
+    - {name: evening, what: "after the day's work everyone at a place is asked once, by hearth, shown their day; then those named or told something are asked once more. The round names the reply fields and the free verbs allowed; the caller asks and hands each field to its owner", after: [acts.work]}
+    - {name: meeting, what: "before the day's work those who came are asked for up to three rounds", after: [day.dawn]}
+    - {name: "talk by day", what: "after each round of acts, a private word wakes its hearer for one answer", after: [acts.work]}
+  reaction_choices:
+    - {kind: "roads' meeting on the road", choice: "say", what: "speech among both parties, free on the road"}
+  rows: {signs: 4, frame_lines: 2, morning: 2, evening: 4, manual: 2, params: 5}
+  steps:
+    - {when: evening, name: evening, what: "hearths are gathered and the evening round is registered", after: [acts.work, households.beds_wished]}
+    - {when: morning, name: meeting, what: "a meeting called is held", after: [day.dawn]}
+    - {when: night, name: close_meetings, what: "past meetings end", after: []}
+gaps:
+  - "Hearing is by place, not by the sound web: nobody overhears from next door or across a field."
+  - "A meeting decides nothing."
+  - "Speech between places (a message carried) does not exist."
+open:
+  - "Talk is placed in society, not the mind: it has rules between people (who may speak where, who hears, how many private words, who shares a hearth, who came to a meeting) and state of its own (the meeting), and none of that is what one person knows. What a hearer comes to know is memory's, reached by the event said (P5). Put in the mind it could write minds directly, but the mind would then own a public thing (the meeting) and public acts."

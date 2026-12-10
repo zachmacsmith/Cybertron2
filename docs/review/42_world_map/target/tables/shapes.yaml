@@ -1,0 +1,11 @@
+table: shapes
+owner: acts
+what: "the eleven shapes a person's acts are listed under in the prompt (go, gather, set, tend, make, work, build, move, change, agree, force): a name, the arguments as written and one grammar line. What stands under a shape is derived from the verb, face and craft rows that name it"
+row:
+  name:  {type: "a shape word", required: true}
+  args:  {type: text, required: true}
+  line:  {type: text, required: true}
+attached: []
+contributors: [acts]
+replaces: [act_shapes]
+order: "as listed; acts' own"

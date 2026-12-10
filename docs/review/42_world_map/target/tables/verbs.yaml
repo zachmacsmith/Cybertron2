@@ -1,0 +1,18 @@
+table: verbs
+owner: acts
+what: "the acts a person can name in a reply: one row a verb, contributed by the feature the verb is about, with its arguments, its manual line, its one function and its cost together"
+row:
+  name:      {type: "a verb word", required: true}
+  feature:   {type: "a feature", required: true, what: "who contributed it; the row does not exist in a world where that feature is not loaded"}
+  generic:   {type: bool, required: false, what: "true for acts' own nine (gather, work, make, set, tend, take, give, guard, name): the row has no function of its own and is done by a craft or a face"}
+  arguments: {type: "list of {key, type (person | thing | place | item | amount | word | text), what, required, options with what each does, shown_to}", required: true, what: "typed; the reply reader and a front end's form both read these, so there is no second written form of the arguments"}
+  shape:     {type: "a row of tables/shapes", required: true, what: "the shape the verb is listed under in the prompt"}
+  words:     {type: "list of word", required: false, what: "other words a reply may use for it (lift for tend, leave for give); current words only, no retired ones"}
+  line:      {type: text, required: true, what: "the manual line"}
+  shown:     {type: "everyone | by craft | a condition the owner answers (there are roads, herds, children)", required: true}
+  act:       {type: "function (scope, person, typed arguments) -> a ready act {units, do} or a refusal with a registered reason", required: true, what: "one resolution gives both the cost and the doing, so they cannot disagree; `do` returns a typed outcome that acts puts on the event `acted`. Empty for a generic verb"}
+  cost_words: {type: text, required: false, what: "how the cost is said when it is not a fixed number"}
+attached: []
+contributors: [acts, goods, exchange, agreements, claims, households, herding, body, roads, knowledge, conflict, structures, fire, book, life, talk]
+replaces: [verbs]
+order: "by shape (tables/shapes order), then by each feature's declared place under the shape; printed and pinned by a test because prompts list verbs in table order"

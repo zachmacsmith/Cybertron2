@@ -1,0 +1,16 @@
+table: weather_eras
+owner: weather
+what: "A regime of the climate over years: its lean in warmth and wetness, how it shifts the day types, how long it lasts and what follows. Rare shocks (a dark year) are rows of the same shape with a chance and a length in years."
+row:
+  name:    {type: text, required: true, what: "steady, warm, cold, wet, dry, stormy; and shocks"}
+  warmth:  {type: "degrees C", required: true}
+  wetness: {type: number, required: true}
+  spread:  {type: multiplier, required: true, what: "how far years stray from the era's lean"}
+  types:   {type: "{day type: multiplier}", required: false}
+  years:   {type: int, required: true}
+  next:    {type: "{era: chance}", required: false}
+  chance:  {type: "chance a year", required: false, what: "for a shock"}
+attached: []
+contributors: [weather]
+replaces: ["the eras and shocks blocks inside the climate parameters"]
+order: "none"

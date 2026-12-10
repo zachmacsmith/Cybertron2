@@ -48,7 +48,7 @@ operations:
   start_late:   {"on": body, changes: [], what: "this body begins today with half its units (roads calls it on a midday arrival)"}
   close_day:    {"on": body, changes: [condition.tired, condition.walked], what: "after the day's acts: tiredness for tomorrow from pushing on, from a night to be spent awake and from whole units of walking"}
   wish_to_sleep: {"on": body, changes: [], what: "the sleep verb's handler: record where one means to lie tonight"}
-  bed_down:     {"on": body, changes: [], what: "the night's first body step: for each body ask access.shelter(person, wish) and take the answer (a building and whether a bed or the floor, or none); ask the kernel to set slept_at; work out the shelter state from the building's soundness and warmth, the place's cold, a camp, the sleeping gear in hand and a fire in the open; work out the night's need (the query night_need). An infant in arms lies where its carrier lies"}
+  bed_down:     {"on": body, changes: [], what: "the night's first body step: for each body ask access.shelter(person, wish) and take the answer (a building and whether a bed or the floor, or none); ask the kernel to set sheltered_at; work out the shelter state from the building's soundness and warmth, the place's cold, a camp, the sleeping gear in hand and a fire in the open (the step need, after the fires have burnt, works out the shelter state and the night's need). An infant in arms lies where its carrier lies"}
   eat:          {"on": body, changes: [], what: "the effect of eating this much of this item, cooked or raw, on this body tonight (R15): adds its worth in meals to what the body has eaten and notes raw food. Called once per item by whoever allots the meal (households with the book's order and shares); with no allocator loaded, settle_night feeds each body from access.means(person, eating) in the order of worth"}
   settle_night: {"on": body, changes: [body.hunger, body.cold, body.sick, condition.missed, condition.last_night], what: "after the meal: eaten against need moves hunger a step up or down and counts or clears missed nights; a ration eaten but the work's share not is felt; the cold reaches an unsheltered body (the fact cold, and by a draw the fall to starving); tonight's sickness is cleared for the next night's writers. Death is not decided here: life's night reads these"}
   hurt:         {"on": body, changes: [body.wounded, body.hunger], what: "body's answer to the form hurt: a wound; a beating leaves the body starving as well. The caller says how hard, never touches the fields"}
@@ -83,11 +83,13 @@ contributes:
   rows: {signs: 10, frame_lines: 1, morning: 2, params: 14, marks: 0}
   steps:
     - {when: day_close, name: close_day, what: "units worked and tiredness for tomorrow", after: [acts.done]}
-    - {when: night, name: bed_down, what: "where each lay, the shelter state, the night's need", after: [fire.night, structures.night]}
-    - {when: night, name: settle_night, what: "hunger, missed nights, the cold; feeds from what is at hand anyone no allocator fed", after: [body.bed_down, "slot:meal (a point between these two steps that a society feature's meal step fills; see open)"]}
-  seed: []
+    - {when: night, name: bedded, what: "where each body lies tonight (the link sheltered_at, bed or floor), from the access answer or as a society step handed it in", after: [structures.night]}
+    - {when: night, name: need, what: "each body's shelter state and its need for food tonight, once the fires have burnt", after: [body.bedded, fire.burn]}
+    - {when: night, name: settle_night, what: "hunger, missed nights, the cold; feeds from what is at hand anyone no allocator fed", after: [body.need, "slot:meal (a point between these two steps that a society feature's meal step fills; see open)"]}
+  seed:
+    - {name: seed, what: "the founders' condition as the world file gives it (hunger, a wound)", after: [life.bodies]}
 gaps:
   - "heal: a wound mending (see types/body.yaml)"
   - "a course of sickness (see types/body.yaml)"
 open:
-  - "P10 lets a step name only what it follows. The meal (households, society) must run between body.bed_down and body.settle_night, and body may not name it. The target needs either a named slot a lower layer declares and a higher one fills, or `before`. Written here as a slot."
+  - "P10 lets a step name only what it follows. The meal (households, society) must run between body.need and body.settle_night, and body may not name it. The target needs either a named slot a lower layer declares and a higher one fills, or `before`. Written here as a slot."

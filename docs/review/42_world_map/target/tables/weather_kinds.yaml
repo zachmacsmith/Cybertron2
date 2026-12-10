@@ -1,0 +1,14 @@
+table: weather_kinds
+owner: weather
+what: "The six names a day's weather is called by: clear, rain, heavy rain, fog, snow, gale. A name is cut from the stored facts for words and signs; no rule reads the name."
+row:
+  name:   {type: text, required: true}
+  cut:    {type: "a condition on the day's facts", required: true, what: "when a day is called this (rain over so many mm is heavy rain; wind at or over the gale mark is a gale; what falls under the snow mark is snow)"}
+  words:  {type: text, required: true, what: "the day in a line"}
+  script: {type: "{temperature, rain, wind, fog}", required: true, what: "the facts written for a day a world file fixes as this kind"}
+attached: []
+contributors: [weather]
+replaces: [weather_kinds, spells]
+order: "the order the cuts are tried in: gale, snow, heavy rain, rain, fog, clear."
+notes:
+  - "Gone from the row: sight and sound (the sight and sound webs read rain, snowfall, fog and wind), wet (the place's wet fact), loud (a gale's noise is the sound web's, from the wind fact)."

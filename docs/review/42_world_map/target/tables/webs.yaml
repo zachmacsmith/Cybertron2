@@ -1,0 +1,41 @@
+table: webs
+owner: webs
+what: "One way something travels: what is carried, whether it is copied, moved or spread, along which link, what the step rule reads, when it is worked out, and who owns the rule. The three senses are the floor's own rows; a move or spread web is registered by the feature whose rule it is, which calls webs' walk from its own night step."
+row:
+  web:      {type: text, required: true, what: "its name"}
+  carries:  {type: "copy | move | spread", required: true, what: "copy: the source keeps it (a sight, a sound); move: what leaves does not stay (fish, water); spread: the target takes it and becomes a source (fire, sickness)"}
+  what:     {type: text, required: true, what: "what is carried"}
+  along:    {type: "a link: parcel.next_to, stretch.next_to, place.next_to, place.leads_to, parcel.leads_to", required: true}
+  inputs:   {type: "list of facts", required: true, what: "exactly what its step rule reads"}
+  when:     {type: "asked | night", required: true, what: "asked: a query answered inside the day's steps whenever someone asks (the senses); night: stepped once a night by its owner's registered step"}
+  rule_of:  {type: "a feature", required: true, what: "who owns the step rule; for a night web, also who registers the step and applies the result through its own operations and the forms"}
+  status:   {type: "exists | partly | gap", required: true}
+attached: []
+contributors: [webs, fishing, waters, game, herding, fire, farming, body]
+replaces: ["webs.yaml of the map (13 entries)", "NOTICING.carry and NOTICING.within", "the weather block's visibility entries (night, smoke, crop_high, felled, mask, snow_ground)", "the sight and sound columns of covers and of road terrains", "the scheduler's sight and sound by rain, fog, snow and wind"]
+order: "none; a web is asked by name"
+rows:
+  sight:  {carries: copy, what: "what can be seen of a sign", along: "parcel.next_to, stretch.next_to", when: asked, rule_of: webs, status: exists,
+           inputs: [cover (lets.sight, open_below with stock.amount and stock.capacity), parcel.crop_high, parcel.smoke, stretch.smoke, place.rain, place.snowfall, place.fog, place.snow_lying, "night (asker's argument)", steps]}
+  sound:  {carries: copy, what: "what can be heard of a sign", along: "parcel.next_to, stretch.next_to", when: asked, rule_of: webs, status: exists,
+           inputs: [cover (lets.sound), place.rain, place.wind, place.storm, "night (asker's argument)", "webs.scratch_day.noise at the listener", steps]}
+  smell:  {carries: copy, what: "what can be smelt of a sign", along: "parcel.next_to, stretch.next_to", when: asked, rule_of: webs, status: partly, inputs: [steps]}
+  fish_run:        {carries: move, what: "a run of eels or salmon, conserved: what a weir or a trap takes does not arrive below", along: "place.leads_to, parcel.leads_to", when: night, rule_of: fishing, status: exists, inputs: [the run's day and size, water_body.flow, the gear and gaps standing in order along the link]}
+  water_downstream: {carries: move, what: "water itself, silt and fouling", along: "place.leads_to, parcel.leads_to", when: night, rule_of: waters, status: gap, inputs: [water_body.level, water_body.flow]}
+  dispersal:       {carries: move, what: "head of a wild kind moving toward better land; the year's young first", along: place.next_to (with its weight), when: night, rule_of: game, status: exists, inputs: [stock.amount, stock.capacity, the link's weight, the season]}
+  wild_sickness:   {carries: spread, what: "a disease among wild hosts", along: place.next_to, when: night, rule_of: game, status: exists, inputs: [stock.amount of the hosts, the share sick and immune (game's state), the season]}
+  herd_sickness:   {carries: spread, what: "a disease among kept herds, and from wild hosts about the place", along: "parcel.next_to (same parcel, next door, same place); between places only inside a driven herd", when: night, rule_of: herding, status: exists, inputs: [where each herd stands, herd head, the share sick among wild hosts (handed in by game's query)]}
+  fire_spread:     {carries: spread, what: "fire from a burning thing to what will burn beside it", along: "today only among the buildings on one parcel; proposed parcel.next_to", when: night, rule_of: fire, status: partly, inputs: [what each building is built of]}
+  blight:          {carries: spread, what: "a crop blight or a pest from field to field", along: parcel.next_to, when: night, rule_of: farming, status: gap, inputs: []}
+  human_sickness:  {carries: spread, what: "illness from person to person, from bad water or spoiled food", along: "bodies at one spot or under one roof", when: night, rule_of: body, status: gap, inputs: []}
+not_webs:        # the other entries of the map's thirteen, and what each really is
+  touch_and_traces_at_a_spot: "two things, neither a web. Touch is a sense read only at the spot: a column of the sign row. Traces are marks: things at a spot that fade (types/mark.yaml)."
+  signs_along_a_road: "marks at a stretch, read by the sight web with stretches as steps. Not a web of its own; the road's copy of the roll goes."
+  night_calls: "a happening at a spot (a row of tables/reaction_kinds) whose detection goes by the sight and sound webs. The caller reactions, not a web."
+  weather: "facts at a place, written by weather (R6). A storm crossing the map is weather's own state on the region."
+  herds_wandering: "a thing moving: herding asks the kernel to move a herd from parcel to parcel along next_to, and asks land.crossing_chance what stands on the line."
+  speech_and_news: "not physical: talk's delivery to those addressed and present. News leaves a place only in a mind."
+  wild_dispersal: "a true move web: the row dispersal above."
+  sickness: "two true spread webs that exist (wild_sickness, herd_sickness) and two gaps (blight, human_sickness)."
+  fire: "a true spread web, partly built: the row fire_spread."
+  water_downstream: "a true move web: fish_run exists; water_downstream is the gap."

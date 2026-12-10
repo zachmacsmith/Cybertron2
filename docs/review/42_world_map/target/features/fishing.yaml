@@ -6,48 +6,48 @@ size: {lines: 1800, note: "rough, from moves/C.yaml: the runs 600, the night at 
 
 records:
   shoal:
-    on: stock
+    "on": stock
     when: "the stock is fish of a running kind (eel, salmon, lamprey) on its way, at a water body"
     fields:
       bound_for: {level: state, type: "a water body, or the sea", what: "where this shoal is going: its spawning water upstream, or out"}
       direction: {level: state, type: "one of up, down", what: "which way it runs"}
       held:      {level: state, type: bool, what: "held below a shut weir or dam tonight, crowding the gap"}
   run_year:
-    on: water_body
+    "on": water_body
     when: "the water body is a reach of a river that some kind runs"
     fields:
       spawned:  {level: state, type: "head by kind", unit: head, what: "spawners that reached this water, which make the return run"}
       to_come:  {level: bookkeeping, type: "head by kind", what: "this year's run still to leave or arrive, and the night it is due"}
       tally:    {level: bookkeeping, type: "head by kind", what: "what has passed here this year and passed last year, against which a night's run is called thin, fair, heavy or a glut"}
   weir_use:
-    on: fixture
+    "on": fixture
     when: "the fixture is a fish weir"
     fields:
       gap: {level: state, type: "one of open, shut", what: "the weir's gap: shut it fishes and holds the run below; open it lets most by"}
   mill_gap:
-    on: building
+    "on": building
     when: "the building has a water wheel on a river a run passes"
     fields:
       gap: {level: state, type: "one of open, shut", what: "the hatches: shut for a full head of water, open to let the fish by at half the grinding"}
   water_gear:
-    on: fixture
+    "on": fixture
     when: "the fixture is gear set in water (wicker traps, a gill net, a set line)"
     fields:
       set_with: {level: state, type: record, what: "the setter's skill and familiarity at the moment of setting, as the set event carried them"}
       iced:     {level: state, type: bool, what: "frozen in: it does not fish, and may be crushed at the thaw"}
   shallows:
-    on: stock
+    "on": stock
     when: "the stock is the shallows of a water or fen parcel (small fish, crayfish and eels at the edge)"
     fields:
       capacity: {level: state, type: number, what: "by the water's type and the parcel's size"}
   weir_part:
-    on: row
+    "on": row
     of: "tables/buildables (structures')"
     fields:
       share: {level: state, type: number, what: "what a section takes of a run passing, by whether it is the first or an added one and by its material"}
       holds: {level: state, type: number, unit: kg, what: "what a section's traps hold a night"}
   run:
-    on: row
+    "on": row
     of: "tables/wild_kinds (game's)"
     fields:
       direction: {level: state, type: "one of up, down", what: "with its seasons' windows, its weather cue (rain after dry, a spate), the share that goes a night and a year, where it spawns and how the return grows"}
@@ -91,18 +91,21 @@ reads:
   - water_body.flow
   - water_body.ice
   - water_body.water_type
-  - water_body.length_km
+  - water_body.spate
+  - water_body.extent
+  - water_body.fed_by
   - parcel.on_water
-  - parcel.downstream
+  - waters.upstream_order
+  - waters.workable
+  - waters.body_of
   - parcel.cover
   - place.rain
   - place.frozen
   - fixture.level
-  - fixture.at
-  - structures.sections
-  - waters.catchment_rain
-  - waters.thawing
-  - waters.fish
+  - fixture.across
+  - structures.built_at
+  - gear.laid_in
+  - land.stocks_at
   - game.about
 
 requires:

@@ -1,0 +1,240 @@
+# Area C: where each part of today's wild feature goes. Lines are rough.
+
+top_level:
+  wild: {to: [game, fishing, foraging, pests], how: split, note: "the untyped blob goes (R7, R23). land -> places of kind tract with coarse parcels and kernel links; state.pop -> stocks of wild kinds on places; state.cond, wary, wounded, pressure, young, yearling, lag, smooth -> game's wild_population record on each stock; state.dis -> wild_sickness; state.stock, pulse, carrion -> other owners' stocks or game's wild_food stocks; state.mast -> woods; state.soil, winter_frozen, flower_frost, loads.gdd -> weather's facts; state.loads.level -> pests' pest_level; state.runs -> fishing's shoals and run_year; groups -> band; sites -> colony stocks; legends -> legend; river -> waters' facts and fishing's marks; eaten, hits, traces, wary_seen -> marks; guard -> pests' field_guard; watch, shut -> game's scratch_day; food_out, nests -> pests' store_beasts; methods_known -> knowledge"}
+day_keys:
+  parties:    {to: "scratch:game", note: "game.scratch_day.parties"}
+  party_acts: {to: "scratch:game", note: "game.scratch_day.party_acts"}
+modules:
+  cybertron2/engine/features/wild/__init__.py:
+    - {lines: 8, part: the package's docstring, to: retire}
+  cybertron2/engine/features/wild/acts.py:
+    - {lines: 75, part: 'the hunt''s, den''s, young''s, colony''s, shut''s and watch''s handlers become faces of gather, work and guard; the leader and the led-beast check', to: game}
+    - {lines: 40, part: 'a run adding fish to any water craft''s work; a water parcel''s readiness (ice, a run passing); the gap condition', to: fishing}
+    - {lines: 10, part: pest work and guard handlers, to: pests}
+    - {lines: 6, part: the gather handler, to: foraging}
+    - {lines: 10, part: 'what is left of the yields slot: one registry of faces (R20)', to: acts}
+  cybertron2/engine/features/wild/api.py:
+    - {lines: 70, part: the lazy import table and public-name list; the registry and each feature's declared operations and queries replace it (R23), to: retire}
+  cybertron2/engine/features/wild/areas.py:
+    - {lines: 143, part: 'cutting the generated land into a village''s place and the tracts round it and between (R7): these are now places with coarse parcels, made through land''s seed step, not a summary kept beside the land', to: world_build}
+    - {lines: 46, part: the water bodies and reaches by area, to: waters}
+  cybertron2/engine/features/wild/bot.py:
+    - {lines: 540, part: 'the river household''s livelihood script and the spare-units fallback (R14: the river bot is a livelihood script in the harness); it reads fishing''s and foraging''s queries only', to: play}
+  cybertron2/engine/features/wild/carrion.py:
+    - {lines: 80, part: scavenging through form reduce on remains; the pull of the dead on bands; the beast at its covered find, to: game}
+    - {lines: 21, part: 'the stage of the dead and which remains a scavenger can come to (life.flesh, life.open_dead)', to: life}
+  cybertron2/engine/features/wild/conditions.py:
+    - {lines: 150, part: legends seeded; rare regimes and their kills; a kind's conditional layers; the cold's push of fowl to open water, to: game}
+    - {lines: 55, part: 'the weather predicates of the condition vocabulary (a frost run, rain after dry, a season''s window) as registered conditions over weather''s stored facts', to: weather}
+    - {lines: 37, part: how much of a place's water stays open in a frost; whether a parcel is at the water, to: waters}
+  cybertron2/engine/features/wild/diseases.py:
+    - {lines: 52, part: disease among wild hosts (game.disease); the row data is game's record on herding's disease rows, to: game}
+  cybertron2/engine/features/wild/ecology.py:
+    - {lines: 400, part: 'the food web: foods, eating, condition, death, birth, people''s take, movement, the cycle; people''s presence by distance', to: game}
+    - {lines: 40, part: 'a place''s land as shares by cover and ecosystem (a query over its parcels, replacing the copied summary)', to: land}
+    - {lines: 25, part: 'the wild''s own soil-wetness bucket, frozen-night count and seasonal mean temperatures: weather''s facts (R6)', to: weather}
+    - {lines: 30, part: the mast level and the frost at flowering, to: woods}
+    - {lines: 19, part: 'the wild''s own growth curves for grass, browse, mast, nuts, fruit and roots: their owners grow them (R2, R7)', to: retire}
+  cybertron2/engine/features/wild/foraging.py:
+    - {lines: 150, part: 'placing the plant kinds, in season, the plants'' year, gathering and poison', to: foraging}
+    - {lines: 53, part: 'scaling the food web''s foods to the parcels'' stocks before the night and drawing what was eaten after (shared_pre, shared_post): with one land the food web eats the stocks themselves', to: retire}
+  cybertron2/engine/features/wild/gear.py:
+    - {lines: 110, part: a weir's share and hold by its sections; the order gear meets a run; sharing a run among the gear, to: fishing}
+    - {lines: 91, part: 'a weir''s sections as built parts, their materials, wear rates, costs by the water and upgrade cost (rows of buildables)', to: structures}
+  cybertron2/engine/features/wild/groups.py:
+    - {lines: 650, part: 'bands: gathering from the land around, ranges, leaders, targets, the approach, the answer to a scare, the raid through forms, the night watch and shutting the house', to: game}
+    - {lines: 20, part: which gaps a building's structure and damage leave, to: structures}
+    - {lines: 13, part: what a fence round a parcel stops (crossing_chance), to: land}
+    - {lines: 5, part: 'the carcass of a killed herd beast going to the herd''s claimants: claims makes that claim when it hears `killed` (R12)', to: claims}
+    - {lines: 25, part: leaving a trace is marks.add of game's kind animal_traces, to: marks}
+  cybertron2/engine/features/wild/herd_sickness.py:
+    - {lines: 75, part: 'disease in kept herds: herding.sickness_night, reading the fact place.wild_sickness that game writes', to: herding}
+  cybertron2/engine/features/wild/hunting.py:
+    - {lines: 440, part: 'the hunt as a search: ground, meeting, taking, carrying, the remains left, each member''s account, what a hunter notices (sign rows with the context ''hunting here'')', to: game}
+    - {lines: 30, part: 'practice and familiarity raised from a hunt: knowledge reacts to `hunted` (P5)', to: knowledge}
+    - {lines: 8, part: 'the line remembered about the land: memory reacts to `hunted`', to: memory}
+    - {lines: 10, part: the hunt and kill marks (was parcels.hunted), to: marks}
+  cybertron2/engine/features/wild/kinds.py:
+    - {lines: 555, part: 'rows: wild kinds (biology, traits, taken, body, near people, layers, leaders, legends), foods, colonies, regimes, and about 250 sign rows; parameters for the hunt, wariness, pressure, carrion, drift', to: game}
+    - {lines: 150, part: 'rows: pest kinds and their signs; store stops, the cat, the owl, following the harvest, food left out; rats'' and mice''s store columns', to: pests}
+    - {lines: 75, part: 'rows: the three running kinds'' run records, the run''s signs, the run''s speed', to: fishing}
+    - {lines: 50, part: the kept half of the diseases and their herd signs, to: herding}
+    - {lines: 55, part: the calendar markers and weather leads as weather's sign rows, to: weather}
+    - {lines: 30, part: 'the mast''s rhythm, windows and signs', to: woods}
+    - {lines: 5, part: the gaps a structure leaves by its material, to: structures}
+    - {lines: 6, part: 'the seasons'' names: the calendar''s', to: kernel}
+  cybertron2/engine/features/wild/layer.py:
+    - {lines: 165, part: 'the seed''s ten-year history, the keyed draws, the band at a place, the reach of a hunt, the chance and Poisson helpers', to: game}
+    - {lines: 115, part: 'the night as one function of fifteen steps: each is a registered step with `after` under its feature (R21); the weather fallback to seasonal means (R6); the model cache rebuilt from the land summary; the old hunt renamed', to: retire}
+    - {lines: 23, part: turning the food web's eaten crops and stores into shares of the real ones, to: pests}
+    - {lines: 8, part: hens seeded in each house, to: herding}
+  cybertron2/engine/features/wild/loads.py:
+    - {lines: 75, part: a pest's ground and the nightly move of its level, to: pests}
+    - {lines: 25, part: the year's degree days and the day each calendar marker came (place.warmth_sum and weather's marks), to: weather}
+  cybertron2/engine/features/wild/methods.py:
+    - {lines: 200, part: the taking methods' rows and the take table generated from the kinds' traits; what familiarity multiplies, to: game}
+    - {lines: 35, part: the three water set methods' rows, to: fishing}
+    - {lines: 25, part: 'pest work and guard rows, the pests'' names', to: pests}
+    - {lines: 122, part: 'familiarity itself: reading, raising, carrying to like kinds, passing on in a lesson, the line in words, and what each household knows from its land at world build (seeded lore and crafts, R22)', to: knowledge}
+  cybertron2/engine/features/wild/mills.py:
+    - {lines: 70, part: 'the gap, what a weir takes and holds, the share of a run held below a shut gap', to: fishing}
+    - {lines: 55, part: 'a weir''s sections now, its nightly wear, the fields set on a building as it is made', to: structures}
+    - {lines: 15, part: a water mill's rate by its gap (reads fishing.gap_open) and its water, to: processing}
+    - {lines: 11, part: 'the weir''s own traps as a separate set thing: gone, the weir fixture has a holder (R10)', to: gear}
+  cybertron2/engine/features/wild/notices.py:
+    - {lines: 60, part: 'what working a parcel shows of the animals: sign rows with the context ''working here''', to: game}
+    - {lines: 15, part: the same for pests, to: pests}
+    - {lines: 14, part: the same at the water, to: fishing}
+  cybertron2/engine/features/wild/package.py:
+    - {lines: 59, part: 'the manifest of slots and hooks: each feature''s `contributes` and the registry replace it; see `hooks` below', to: retire}
+  cybertron2/engine/features/wild/parties.py:
+    - {lines: 180, part: 'who hunts with whom from the acts handed in, who leads, a follower''s cost, the party''s hunt settled once', to: game}
+    - {lines: 23, part: 'reading the day''s plans and people''s names, and handing skill and familiarity in', to: acts}
+  cybertron2/engine/features/wild/pests.py:
+    - {lines: 147, part: 'harm on fields, the field guard, thinning, pest work', to: pests}
+  cybertron2/engine/features/wild/placed.py:
+    - {lines: 270, part: 'laying set gear, tending one, the tend verb, the words for standing gear', to: gear}
+    - {lines: 50, part: emptying a weir's traps; what the water is doing at a setting; who fishes, to: fishing}
+    - {lines: 20, part: a set method named alone choosing set or tend, to: acts}
+    - {lines: 16, part: 'lifting another''s gear is theft: asked of claims (R12)', to: conflict}
+  cybertron2/engine/features/wild/plants.py:
+    - {lines: 134, part: 'the plant rows, suitability and the niche', to: foraging}
+  cybertron2/engine/features/wild/renewal.py:
+    - {lines: 12, part: the shallows' nightly rule, to: fishing}
+    - {lines: 14, part: wild willow's rule, to: woods}
+    - {lines: 10, part: 'the slot for a rule''s context: the one regrowth rule takes registered rates', to: land}
+  cybertron2/engine/features/wild/river.py:
+    - {lines: 300, part: 'the run''s bands against the water''s year, tonight''s passing, the run''s dawn and day sign rows, the catch carried home, writing what passed as marks', to: fishing}
+    - {lines: 120, part: 'the flow class, and the sign rows of flow, slack water and ice', to: waters}
+    - {lines: 50, part: 'the emitters and who-reads tests: one row shape gathered by senses (R18)', to: senses}
+    - {lines: 27, part: the otter's and the heronry's rows, to: game}
+  cybertron2/engine/features/wild/riverside.py:
+    - {lines: 250, part: 'the runs'' night at the gear, fishing a run by hand, run here, run kinds, run density', to: fishing}
+    - {lines: 45, part: the otter at the gear, to: game}
+    - {lines: 45, part: 'the flow tonight, how far up the water a parcel lies, whether runs go on a weather cue', to: waters}
+    - {lines: 16, part: gear torn by the water (form damage), to: gear}
+  cybertron2/engine/features/wild/rows.py:
+    - {lines: 45, part: 'the plant goods, acorn meal, gather wild food, leach acorns, the book''s two goods kinds', to: foraging}
+    - {lines: 50, part: 'antler, pelt, castoreum, clappers, horn; the hunt''s eight options as act options; joining kinds and methods', to: game}
+    - {lines: 30, part: the gap's face on set; the set methods' gear words, to: fishing}
+    - {lines: 25, part: the weir as a buildable and its crew argument, to: structures}
+    - {lines: 6, part: hen and egg, to: herding}
+    - {lines: 5, part: the cat; burn the stubble, to: pests}
+    - {lines: 5, part: a river's sound on water parcels by its flow, to: waters}
+  cybertron2/engine/features/wild/runs.py:
+    - {lines: 340, part: 'the runs: windows, cues, shoals, moving on, spawning and the return', to: fishing}
+    - {lines: 88, part: 'the river as linked reaches with length and catchment (water_body.flows_to, fed_by); the flow at a reach from its catchment''s rain', to: waters}
+  cybertron2/engine/features/wild/seed.py:
+    - {lines: 18, part: 'two seed steps named in one file; each feature registers its own (game.populations, foraging.plants, fishing.shallows, woods'' willow)', to: retire}
+  cybertron2/engine/features/wild/setgear.py:
+    - {lines: 120, part: a snare line's night and its untended catch, to: game}
+    - {lines: 70, part: 'gear in water''s night, ice, the thaw''s and the spate''s wreck', to: fishing}
+    - {lines: 30, part: what a set thing holds in kg; the pieces' wear by night, to: gear}
+    - {lines: 14, part: 'a stand-in mind for the setter read at night: the skill is kept on the fixture when it is set', to: retire}
+  cybertron2/engine/features/wild/signs.py:
+    - {lines: 330, part: 'sign rows: presence, traces, conditional layers, colonies, wariness, the thaw''s fowl, rare regimes and legends, the kill reading', to: game}
+    - {lines: 110, part: 'sign rows: what was eaten, pest levels; the rats query', to: pests}
+    - {lines: 100, part: 'sign rows: the river''s runs, a weir''s break, fishing''s readings', to: fishing}
+    - {lines: 35, part: 'sign rows: the mast', to: woods}
+    - {lines: 31, part: 'sign rows: sickness in a herd', to: herding}
+    - {lines: 20, part: 'the ice on a parcel, spate, the flow condition', to: waters}
+    - {lines: 14, part: the wild's own emitter for its row shapes, to: senses}
+  cybertron2/engine/features/wild/site_acts.py:
+    - {lines: 74, part: 'working a colony, den work, gathering the young', to: game}
+  cybertron2/engine/features/wild/sites.py:
+    - {lines: 155, part: 'colonies: placing, their night, what they eat beside them; the dam (now the fact parcel.flooded)', to: game}
+    - {lines: 19, part: remembering the grass's and fish's capacities before the dam to put them back, to: retire}
+  cybertron2/engine/features/wild/switches.py:
+    - {lines: 60, part: 'a world leaving rows out by name or class: the registry''s, checked at load (R23)', to: kernel}
+    - {lines: 20, part: the class column of a kind; resident fish off, to: game}
+    - {lines: 19, part: whether a stock kind is stocked at world build, to: land}
+  cybertron2/engine/features/wild/vermin.py:
+    - {lines: 205, part: 'following the harvest, the crop and store as food sources, drawing the crops, what stops vermin, food at doors, the cat and the owl, the stores'' loss', to: pests}
+    - {lines: 15, part: hens lay; hens a house, to: herding}
+    - {lines: 15, part: reading where goods lie in a store and racks in a house (structures.portions), to: structures}
+  cybertron2/engine/features/wild/view.py:
+    - {lines: 57, part: 'the wild''s pass-through reads at a place (R18): handlers ask fishing''s and waters'' queries', to: retire}
+  cybertron2/engine/features/wild/water.py:
+    - {lines: 130, part: 'water type, ice, thaw, whether it froze over, the ice where runs pass', to: waters}
+    - {lines: 85, part: 'the shallows'' capacity, seeding and night; a trap''s reach into a run; the pinch; the thaw''s and the fen''s wreck', to: fishing}
+  cybertron2/engine/features/wild/weir.py:
+    - {lines: 165, part: 'beginning a weir at a river site, adding a part, upgrading, mending, soundness, the building''s line', to: structures}
+    - {lines: 80, part: 'setting a gap: where, its cost, the act; the gap in words', to: fishing}
+    - {lines: 5, part: a water mill's rate, to: processing}
+    - {lines: 13, part: 'who may set a gap or add to a weir: access.may, answered by claims (crew and management are claims, R12)', to: access}
+  cybertron2/engine/features/wild/willow.py:
+    - {lines: 74, part: 'wild willow: the stools'' stock, its yearly rods, summer harm (coppice growth is woods''; not one of R14''s four)', to: woods}
+tables:
+  "cybertron2/engine/features/wild/api.py:LAZY": {note: an import table, to: retire}
+  "cybertron2/engine/features/wild/ecology.py:SEASON_T": {note: a copy of the climate's seasonal means; weather.season_normal (R6), to: retire}
+  "cybertron2/engine/features/wild/groups.py:SIZE_ORDER": {note: 'the order of sizes, once, beside the kinds'' body column', to: 'param:game'}
+  "cybertron2/engine/features/wild/kinds.py:BODY": {note: the body column, to: 'table:wild_kinds'}
+  "cybertron2/engine/features/wild/kinds.py:CARCASS_PULL": {note: how strongly the dead draw scavengers, to: 'param:game'}
+  "cybertron2/engine/features/wild/kinds.py:CAT": {note: the store cat, to: 'param:pests'}
+  "cybertron2/engine/features/wild/kinds.py:DISEASES": {note: kept half is herding's row; the wild half is game's record wild_hosts on it, to: 'table:herd_diseases'}
+  "cybertron2/engine/features/wild/kinds.py:DISEASE_SIGNS": {note: 'sign rows herding contributes (herd, carcass); a wild host''s rows are game''s', to: herding}
+  "cybertron2/engine/features/wild/kinds.py:EATEN_SIGNS": {note: sign rows reading the crop-grazed and store-raided marks, to: pests}
+  "cybertron2/engine/features/wild/kinds.py:EXPERT_KILL": {note: 'sign rows: the expert''s reading of a kill', to: game}
+  "cybertron2/engine/features/wild/kinds.py:EXPERT_SIGNS": {note: sign rows, to: game}
+  "cybertron2/engine/features/wild/kinds.py:FAT_WORDS": {note: the words column, to: 'table:wild_kinds'}
+  "cybertron2/engine/features/wild/kinds.py:FOOD": {to: 'table:wild_foods'}
+  "cybertron2/engine/features/wild/kinds.py:HUNT": {note: a hunt's meeting and taking rates, to: 'param:game'}
+  "cybertron2/engine/features/wild/kinds.py:HUNTED": {note: how hunted kinds leave and pressure fades, to: 'param:game'}
+  "cybertron2/engine/features/wild/kinds.py:HUNT_NOTICES": {note: sign rows with the context 'hunting here', to: game}
+  "cybertron2/engine/features/wild/kinds.py:KINDS": {to: 'table:wild_kinds'}
+  "cybertron2/engine/features/wild/kinds.py:KLEIBER": {note: intake by diet class, to: 'param:game'}
+  "cybertron2/engine/features/wild/kinds.py:LEGENDS": {note: the legend column, to: 'table:wild_kinds'}
+  "cybertron2/engine/features/wild/kinds.py:LOADS": {to: 'table:pest_kinds'}
+  "cybertron2/engine/features/wild/kinds.py:LOAD_READ": {note: the read_by column, to: 'table:pest_kinds'}
+  "cybertron2/engine/features/wild/kinds.py:LOAD_SIGNS": {note: sign rows, to: pests}
+  "cybertron2/engine/features/wild/kinds.py:MARKERS": {note: 'sign rows weather contributes: they read only its fact place.warmth_sum and its conditions', to: weather}
+  "cybertron2/engine/features/wild/kinds.py:NEAR_PEOPLE": {note: the near_people column, to: 'table:wild_kinds'}
+  "cybertron2/engine/features/wild/kinds.py:OWL": {note: the barn owl, to: 'param:pests'}
+  "cybertron2/engine/features/wild/kinds.py:PRESENCE": {note: 'sign rows: one row per reader, not three texts in one row', to: game}
+  "cybertron2/engine/features/wild/kinds.py:RAID_SIGNS": {note: sign rows reading the animal_traces mark, to: game}
+  "cybertron2/engine/features/wild/kinds.py:ROB_SETS": {note: an otter at the gear, to: 'param:game'}
+  "cybertron2/engine/features/wild/kinds.py:RUN_SIGNS": {note: sign rows, to: fishing}
+  "cybertron2/engine/features/wild/kinds.py:SCALE": {note: the calibration column, to: 'table:wild_foods'}
+  "cybertron2/engine/features/wild/kinds.py:SCARE_WORDS": {note: the word column, to: 'table:scares'}
+  "cybertron2/engine/features/wild/kinds.py:SEASONS": {note: the calendar's, to: retire}
+  "cybertron2/engine/features/wild/kinds.py:SIGNS": {note: sign rows reading the animal_traces mark, to: game}
+  "cybertron2/engine/features/wild/kinds.py:SPLIT": {note: the split column, to: 'table:wild_foods'}
+  "cybertron2/engine/features/wild/kinds.py:TAKEN": {note: the taken column, to: 'table:wild_kinds'}
+  "cybertron2/engine/features/wild/kinds.py:TRAITS": {note: the traits column, to: 'table:wild_kinds'}
+  "cybertron2/engine/features/wild/kinds.py:WARY": {note: wariness, to: 'param:game'}
+  "cybertron2/engine/features/wild/kinds.py:WHEN": {note: the `when` layers; their sign rows are game's rows of the signs table; their conditions are registered predicates, to: 'table:wild_kinds'}
+  "cybertron2/engine/features/wild/kinds.py:WORK_NOTICES": {note: sign rows with the context 'working here'; the pests' and the water's among them go to pests and fishing, to: game}
+  "cybertron2/engine/features/wild/methods.py:BASIC": {note: repeats the rows' basic column, to: retire}
+  "cybertron2/engine/features/wild/methods.py:FAMILIAR": {note: familiarity is knowledge's, to: 'param:knowledge'}
+  "cybertron2/engine/features/wild/methods.py:FIELD_COVERS": {note: the where column, to: 'table:taking_methods'}
+  "cybertron2/engine/features/wild/methods.py:HUNT_COVERS": {note: the where column, to: 'table:taking_methods'}
+  "cybertron2/engine/features/wild/methods.py:LOAD_NAMES": {note: the names column, to: 'table:pest_kinds'}
+  "cybertron2/engine/features/wild/methods.py:METHODS": {note: 'pest work, guard the field and shut are not taking methods: faces of work and guard (pests, game)', to: 'table:taking_methods'}
+  "cybertron2/engine/features/wild/methods.py:SCARES": {to: 'table:scares'}
+  "cybertron2/engine/features/wild/methods.py:SETS": {note: the set column, to: 'table:taking_methods'}
+  "cybertron2/engine/features/wild/methods.py:SIZES": {note: the order of sizes a second time, to: retire}
+  "cybertron2/engine/features/wild/methods.py:SWEEP": {note: part of base, to: 'table:taking_methods'}
+  "cybertron2/engine/features/wild/methods.py:TAKE_BASE": {note: part of base, to: 'table:taking_methods'}
+  "cybertron2/engine/features/wild/placed.py:METHODS": {note: repeats the set rows' names, to: retire}
+  "cybertron2/engine/features/wild/plants.py:EXPERT": {note: the words column, to: 'table:wild_plants'}
+  "cybertron2/engine/features/wild/plants.py:LAYERS": {note: share of plant food by layer and cover, to: 'param:foraging'}
+  "cybertron2/engine/features/wild/plants.py:PLANTS": {note: acorns and beech mast contributed by woods, to: 'table:wild_plants'}
+  "cybertron2/engine/features/wild/plants.py:SEASONS": {note: the calendar's, to: retire}
+  "cybertron2/engine/features/wild/plants.py:SHARED": {note: the stock_kinds column, to: 'table:wild_foods'}
+  "cybertron2/engine/features/wild/river.py:DAWN": {note: sign rows; the flow's and the ice's among them are waters', to: fishing}
+  "cybertron2/engine/features/wild/river.py:DAY": {note: 'sign rows; the flow''s, slack water''s and ice''s among them are waters''', to: fishing}
+  "cybertron2/engine/features/wild/river.py:ORDER": {note: the order of a run's bands, to: 'param:fishing'}
+  "cybertron2/engine/features/wild/river.py:WATER_CRAFTS": {note: '''one who fishes'' is a tag on the fishing crafts'' rows', to: retire}
+  "cybertron2/engine/features/wild/rows.py:ITEMS": {note: 'rows by foraging (11), game (5), herding (hen, egg), pests (cat)', to: 'table:items'}
+  "cybertron2/engine/features/wild/rows.py:NOUN": {note: the words column, to: 'table:taking_methods'}
+  "cybertron2/engine/features/wild/rows.py:TECHNIQUES": {note: 'only as far as they are a hunt''s options (act options of game''s gather face); gather wild food is foraging''s yield craft, leach acorns and the two makes are recipes, burn the stubble is pests'' guard face', to: 'table:taking_methods'}
+  "cybertron2/engine/features/wild/rows.py:WORDS": {note: the words column, to: 'table:taking_methods'}
+  "cybertron2/engine/features/wild/setgear.py:SNARE_NIGHT": {note: an untended snare's night, to: 'param:game'}
+  "cybertron2/engine/features/wild/switches.py:CLASSES": {note: the class column, to: 'table:wild_kinds'}
+  "cybertron2/engine/features/wild/water.py:PINCH": {note: the edge's share of a run by water type, to: 'param:fishing'}
+  "cybertron2/engine/features/wild/weir.py:GAP_WORDS": {note: words of the set face for a gap, to: fishing}
+  "cybertron2/engine/features/wild/weir.py:PARTS": {note: 'structures'' rows, with fishing''s weir_part record', to: 'table:buildables'}
+  "cybertron2/engine/features/wild/weir.py:PART_WORDS": {note: the same rows' words, to: 'table:buildables'}
+  "cybertron2/engine/features/wild/willow.py:BANK_COVERS": {note: where willow grows by water, to: 'param:woods'}
+  "cybertron2/engine/features/wild/willow.py:WILLOW": {note: 'willow''s capacity, summer harm, grazing', to: 'param:woods'}

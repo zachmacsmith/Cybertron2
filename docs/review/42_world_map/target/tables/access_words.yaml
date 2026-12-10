@@ -1,0 +1,13 @@
+table: access_words
+owner: access
+what: "the words the access questions are asked in: the four uses of `may` and the purposes of `means`. A feature that asks about a new purpose registers it"
+row:
+  word:    {type: text, required: true}
+  of:      {type: "may | means", required: true}
+  feature: {type: "the feature that asks it", required: true}
+  what:    {type: text, required: true}
+attached: []
+contributors: [access, acts, body, fire, herding]
+replaces: []
+order: "none"
+rows_now: {may: [enter, take, use, manage], means: ["eating (body)", "materials (acts)", "putting (acts)", "fuel (fire)"]}

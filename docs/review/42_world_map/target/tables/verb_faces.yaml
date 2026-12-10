@@ -1,0 +1,23 @@
+table: verb_faces
+owner: acts
+what: "a face of one of acts' generic verbs: what the verb means when aimed at one type and kind of thing, contributed by that kind's feature"
+row:
+  verb:      {type: "set | tend | take | give | guard | name", required: true}
+  target:    {type: "a type and kind (fixture of kind door; holder of kind store; remains; herd; parcel of kind field), or an argument pattern where there is no thing yet (set: gear named in `what`)", required: true, what: "acts finds the target in the scope by tag or name, reads its type and kind, and takes the one face registered for them; two faces for one verb and target fail at load"}
+  feature:   {type: "a feature", required: true}
+  words:     {type: "list of word", required: false, what: "what the face is called under its shape (door, gap, lift, watch over)"}
+  arguments: {type: "as a verb row's", required: true}
+  line:      {type: text, required: true}
+  act:       {type: "as a verb row's: one resolution, a ready act or a refusal", required: true}
+  shown:     {type: "as a verb row's", required: true}
+attached: []
+contributors: [structures, fishing, game, processing, fire, goods, life, exchange, conflict, herding, pests, households, knowledge]
+replaces: [verbs, act_shapes, wild_gear_words]
+order: "under its verb, by the feature's declared place"
+expected_faces:
+  set:   ["a door (structures)", "a weir's or a mill's gap (fishing; structures for the mill)", "gear laid in water (fishing)", "gear laid on land (game)"]
+  tend:  ["set gear in water: lift, check, empty, bring home (fishing)", "snares and traps on land (game)", "a smoke fire or a hearth kept for the night (fire)"]
+  take:  ["from a store, a heap or a cache (goods)", "from remains (life)", "a done lot down from racks (processing)", "the catch of set gear (fishing, game)"]
+  give:  ["into a person's hands or to a household (exchange)", "into a building's store, at its door, or put down, hidden or buried at a spot (goods)"]
+  guard: ["a building by night (conflict)", "a herd by night or day (herding)", "a field or a place against beasts (pests, game)"]
+  name:  ["a thing by its tag (knowledge: a name is what those who heard it know)", "an heir or a head (households)"]

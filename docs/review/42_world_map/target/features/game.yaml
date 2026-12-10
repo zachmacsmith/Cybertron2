@@ -6,7 +6,7 @@ size: {lines: 3700, note: "rough, from moves/C.yaml: the food web and movement 7
 
 records:
   wild_population:
-    on: stock
+    "on": stock
     when: "the stock's kind is a row of tables/wild_kinds that the food web grows (every kind but running fish, which are fishing's shoals)"
     fields:
       condition:   {level: state, type: number, unit: "0 to 1", what: "how fat the animals of this kind are at this place; hunters' words and signs read it"}
@@ -20,50 +20,57 @@ records:
       last_year:   {level: bookkeeping, type: number, unit: head, what: "last year's mean numbers, for a cycling kind's delayed crowding"}
       migrants_came: {level: bookkeeping, type: record, what: "how many of a migrant kind came and what share went back, for next year's flocks"}
   wild_sickness:
-    on: stock
+    "on": stock
     when: "the stock's kind is a wild host of some disease"
     fields:
       sick:   {level: state, type: "share by disease", unit: share, what: "the share of this kind sick with each disease at this place; herding's herd sickness reads it for the wild hosts"}
       immune: {level: bookkeeping, type: "share by disease", what: "the share recovered and still immune, and yesterday's sick share"}
   wild_food:
-    on: stock
+    "on": stock
     when: "the stock's kind is one of the food web's own foods that no other feature grows (heather, seeds, small creatures, water plants, the nominal livestock pulse, carrion)"
     fields:
       capacity: {level: state, type: number, unit: "kg", what: "what this place can hold of the food, from its covers"}
       produced: {level: bookkeeping, type: number, what: "a seasonal food's production this season"}
   band:
-    on: stock
+    "on": stock
     when: "heads of a whole-counted kind (a sounder, a pack, a flock, a fox) have gathered near the people at this place"
     fields:
       head:     {level: state, type: int, unit: head, what: "how many are in the band"}
       approach: {level: state, type: "one of away, edge, ready, at target", what: "how far it has come in over the nights"}
       target:   {level: state, type: "a field, a herd, a building, remains, or goods at a door", what: "what it is coming for tonight, and by which parcel"}
+      fed_at:   {level: state, type: record, what: "the remains it fed at and when"}
       leader:   {level: state, type: record, what: "a named beast that leads it (the old sow), alive or dead, and what it does to the band's boldness"}
       ranges_over: {level: state, type: "list of places", what: "for a ranging band (a wolf pack): the villages its range takes in; the band is at one of them each night"}
       memory:   {level: bookkeeping, type: record, what: "its timers and what it remembers: nights till it sets out, when it last raided and rested, how wary it is, its habit, the dead it found, the herd it saw from them"}
   colony:
-    on: stock
+    "on": stock
     when: "the stock is a colony (kind heronry, rookery or beaver lodge, rows of tables/colonies); its amount is nests or beavers"
     fields:
       gone:       {level: state, type: day, what: "the day it left for good after being troubled"}
       dam:        {level: state, type: bool, what: "a beaver's dam is standing"}
       last_year:  {level: bookkeeping, type: record, what: "last year's size and the day it came back this year, for the expert's reading"}
   legend:
-    on: stock
+    "on": stock
     when: "a legendary beast of this kind was drawn at world build and lives at this place"
     fields:
       name:  {level: state, type: text, what: "the great boar, the grey wolf"}
       alive: {level: state, type: bool, what: "false once it is killed; who killed it and when is the kill mark and the killed event"}
+  cache:
+    "on": remains
+    when: "a bear has covered remains it fed at and lies up near them"
+    fields:
+      by_kind: {level: state, type: "a wild kind", what: "what covered it"}
+      until:   {level: state, type: day, what: "the last day it lies up near it"}
   snare_line:
-    on: fixture
+    "on": fixture
     when: "the fixture is gear set on land (a line of snares)"
     fields:
       set_with:   {level: state, type: record, what: "the setter's skill and familiarity with each kind at the moment of setting, handed in when it was set, so the night never reads a mind"}
       alive:      {level: state, type: "head by kind", what: "a catch still alive in the noose, which may break free if the line is not tended"}
       sprung:     {level: state, type: int, what: "nooses torn or sprung"}
   wild_hosts:
-    on: row
-    of: "tables/diseases (herding's)"
+    "on": row
+    of: "tables/herd_diseases (herding's)"
     fields:
       susceptible: {level: state, type: "weight by wild kind", what: "which wild kinds carry the disease"}
       dynamics:    {level: state, type: record, what: "how it rises, recovers, wanes, kills, mixes between neighbouring places and is seeded in its season among wild hosts"}
@@ -88,12 +95,12 @@ operations:
                      what: "one night at every place: its own foods grow; every kind eats what its body needs from the foods standing there, from prey and from the registered food sources; condition follows; hunger, crowding and age kill; births in season; the day's take by people comes off; migrants come and go"}
   disperse:         {on: place, changes: [wild_population.to_disperse, wild_population.remembered_density, wild_population.hunting_pressure],
                      what: "a share of each kind moves along next_to toward better land; the season's young leave for emptier land; the shy leave a hunted place; a thin immigration keeps nothing empty for ever (the kernel moves the head between stocks, conserved)"}
-  wild_sickness_night: {on: stock, changes: [wild_sickness.sick, wild_sickness.immune], what: "each disease among its wild hosts: rises with crowding, wanes, kills, spreads along next_to, is seeded in its season"}
+  disease:          {on: stock, changes: [wild_sickness.sick, wild_sickness.immune, place.wild_sickness], what: "each disease among its wild hosts: rises with crowding, wanes, kills, spreads along next_to, is seeded in its season; the sick share about each place is written as the fact herding reads"}
   rare_regime:      {on: place, changes: [colony.last_year], what: "a great freeze (or the like) kills a share of some kinds and crashes a colony where it holds"}
   bands_gather:     {on: place, changes: [band.head, band.ranges_over, band.leader, band.memory], what: "whole-counted kinds condense into a band near a place that has something to come for, from the tracts around it; a band with nothing to come for melts back"}
   bands_night:      {on: place, changes: [band.approach, band.target, band.head, band.leader, band.memory, game.scratch_night.flock_budget],
                      what: "each band chooses a target in season, comes in over nights, and at the target is met at the gaps, kept out by a fence, turned by a watcher's scare or a dog, or raids: every harm it does goes through a form"}
-  scavenge:         {on: place, changes: [band.memory], what: "what the carrion eaters ate tonight comes off the remains lying open at the place, in proportion; a bear covers its find and lies up near it"}
+  scavenge:         {on: place, changes: [band.fed_at, cache.by_kind, cache.until], what: "what the carrion eaters ate tonight comes off the remains lying open at the place, in proportion; a bear covers its find and lies up near it"}
   beast_at_its_kill: {on: parcel, changes: [band.memory], what: "one who works or takes at a parcel where a beast lies up by remains it covered meets it first"}
   shut_house:       {on: building, changes: [game.scratch_day.shut], what: "a house and its store shut up for the night (a face of the guard verb)"}
   watch_field:      {on: parcel, changes: [game.scratch_day.watches], what: "a body sits up over a field tonight with a scare (a fire, clappers, a horn, or only itself); the scare's fuel is used up"}
@@ -139,8 +146,9 @@ reads:
   - place.rain
   - place.snow_lying
   - place.frozen
-  - place.frozen_nights
-  - place.soil_wet
+  - place.frost_nights
+  - place.wet
+  - place.area
   - place.position
   - parcel.cover
   - parcel.ecosystem
@@ -149,34 +157,38 @@ reads:
   - water_body.ice
   - water_body.water_type
   - herd.at
-  - remains.flesh
-  - remains.stage
-  - remains.depth
-  - remains.killed_by
+  - remains.cause
+  - remains.laid
+  - life.flesh
   - body.hands
-  - land.cover_shares
-  - land.fence_stops
-  - structures.gaps
-  - structures.level
-  - farming.standing
-  - herding.out_tonight
-  - herding.watched_tonight
-  - woods.mast_year
-  - waters.open_water
-  - life.remains_open_at
+  - land.parcels_of
+  - land.stocks_at
+  - land.steps_between
+  - land.crossing_chance
+  - building.level
+  - farming.crops_at
+  - herding.herds_at
+  - herding.head
+  - herding.watched_today
+  - herding.sickness
+  - mast_year.level
+  - waters.body_of
+  - life.open_dead
+  - gear.laid_in
+  - goods.lying_at
 
 requires:
   - {of: land, need: "a place's land as shares by cover and ecosystem, old wood, wet ground, rock, river and lake, computed from its parcels as they are now (cover_shares)", why: "habitat follows the land: a cleared wood stops being habitat (R7)"}
   - {of: land, need: "the total of a stock kind over a place's parcels, and form reduce spread over them by amount", why: "the food web eats at the grain of the place; stocks stand on parcels"}
-  - {of: land, need: "what a fence round a parcel stops, by the size of the body and whether it leaps (fence_stops)", why: "a band at a fenced field (R4: land says what a fence stops)"}
+  - {of: land, need: "the chance a band gets onto a fenced parcel (crossing_chance), with the kind's size and whether it leaps handed in", why: "a band at a fenced field (R4: land says what a fence stops)"}
   - {of: kernel, need: "move an amount between two stocks of one kind at neighbouring places, conserved; split heads off a stock", why: "dispersal, bands"}
   - {of: weather, need: "each place's temperature, night low, rain, snow lying, frozen, frozen nights this winter and soil wetness as stored facts; and the same for any day far ahead, for the history before the run", why: "the food web's growth, hunger in snow, the cycle's hard winter; R6. The history needs the climate for days not yet lived: a query of weather's, the one place a rule asks weather"}
   - {of: woods, need: "the year's mast as a fact, and mast and young growth as stocks the food web can read and reduce", why: "mast drives boar, pigeons and the vole cycle; mast is woods' (R14)"}
   - {of: farming, need: "what stands on a place's fields (standing), and standing crop answers form reduce by a share", why: "a band's raid on a field; a rookery's harm"}
-  - {of: herding, need: "which herds are out tonight and whether watched (out_tonight, watched_tonight); a herd answers form kill for one beast and leaves its remains", why: "predators"}
+  - {of: herding, need: "which herds are out tonight and whether watched (herds_at, watched_today); a herd answers form kill for one beast and leaves its remains", why: "predators"}
   - {of: structures, need: "the gaps a building's structure and damage leave, by size (gaps); a fixture of kind snare line with a holder for its catch", why: "what gets into a house; snares"}
   - {of: gear, need: "laying and tending set gear (the fixture, its pieces, their wear), announcing `set` with the setter's skill and familiarity as handed in by acts", why: "game only says what a line catches at night"}
-  - {of: life, need: "leave remains of a wild beast at a parcel (flesh, what killed it); remains answer form reduce (flesh eaten), can be dug open and covered; which remains lie open at a place", why: "the kill left behind, scavengers, the bear at its find (R10)"}
+  - {of: life, need: "leave remains of a wild beast at a parcel (leave_carcass: flesh, what killed it); remains answer form reduce (flesh eaten), can be dug open and covered; which remains lie open at a place (open_dead)", why: "the kill left behind, scavengers, the bear at its find (R10)"}
   - {of: body, need: "form hurt and form kill on a person's body", why: "a dangerous beast met in a hunt or at its kill"}
   - {of: marks, need: "leave a mark of a registered kind at a parcel with a small payload", why: "tracks, raids, kills (R11)"}
   - {of: goods, need: "make goods in a holder; form reduce on goods in a holder", why: "what a hunt gives; what a fox takes"}
@@ -218,11 +230,11 @@ contributes:
     - {when: after_acts, name: settle_parties, what: "each party's hunt, once", after: []}
     - {when: night, name: food_web, what: "the food web's night", after: [weather.night, waters.night, woods.night, farming.night, pests.follow_harvest]}
     - {when: night, name: disperse, what: "movement between places", after: [game.food_web]}
-    - {when: night, name: wild_sickness, what: "disease among wild hosts", after: [game.food_web]}
+    - {when: night, name: disease, what: "disease among wild hosts", after: [game.food_web]}
     - {when: night, name: rare_regime, what: "a rare regime's kill", after: [game.food_web]}
     - {when: night, name: scavenge, what: "the dead eaten", after: [game.food_web]}
     - {when: night, name: bands_gather, what: "bands condense", after: [game.disperse]}
-    - {when: night, name: bands_night, what: "bands approach, are turned or raid", after: [game.bands_gather, game.scavenge, pests.graze_crops, herding.sickness]}
+    - {when: night, name: bands_night, what: "bands approach, are turned or raid", after: [game.bands_gather, game.scavenge, pests.graze_crops, herding.sickness_night]}
     - {when: night, name: colonies, what: "the colonies' night", after: [game.bands_night, pests.flocks_graze_rest]}
     - {when: night, name: snares, what: "snares draw", after: [game.colonies]}
     - {when: night, name: otters_rob, what: "otters at the catch", after: [fishing.runs_night]}

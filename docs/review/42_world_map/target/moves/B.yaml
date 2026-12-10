@@ -1,0 +1,132 @@
+# Area B: where every item of farming and herding goes.
+fields:
+  herds.kind:       {to: herd.kind, how: stays, note: "structure; a row of tables/kept_beasts"}
+  herds.base_name:  {to: herd.name, how: renamed, note: "the one stored name"}
+  herds.name:       {to: derived, note: "herding.words: the name with its tag, 'N strays of', 'an ox of'; herding no longer rewrites a stored name"}
+  herds.tag:        {to: herd.tag, how: stays, note: "given by the kernel's tag service"}
+  herds.node:       {to: herd.at, how: merged, note: "place, parcel and position on the road are one link, to a parcel or a stretch (R8); changed only by the kernel's move (P11)"}
+  herds.parcel:     {to: herd.at, how: merged, note: "as node"}
+  herds.pos:        {to: herd.at, how: merged, note: "a stretch is a place (R8)"}
+  herds.cows:       {to: herd.head, how: merged, note: "head by class, the classes from the kind's row; a fact written by herding's operations and its answer to the form kill"}
+  herds.oxen:       {to: herd.head, how: merged}
+  herds.bulls:      {to: herd.head, how: merged}
+  herds.young:      {to: herd.head, how: merged}
+  herds.count:      {to: derived, note: "herding.head; the stored sum could lag"}
+  herds.in_milk:    {to: husbandry.in_milk, how: stays}
+  herds.hungry:     {to: husbandry.hungry, how: stays}
+  herds.pack:       {to: husbandry.pack, how: stays}
+  herds.births:     {to: husbandry.calf_accrual, how: renamed}
+  herds.split_day:  {to: husbandry.split_day, how: stays}
+  herds.home:       {to: herd.home, how: becomes_link, note: "R13"}
+  herds.with:       {to: herd.led_by, how: becomes_link, note: "R13; to the leader's body, not the person"}
+  herds.split_of:   {to: herd.split_from, how: becomes_link, note: "R13"}
+  herds.watched:    {to: "scratch:herding", note: "scratch_day.watched; others ask herding.watched_today"}
+  herds.herders:    {to: "scratch:herding", note: "folded into scratch_day.watched (who is with it, so how many head they hold)"}
+  herds.milked:     {to: "scratch:herding", note: "scratch_day.milked"}
+  herds.ate:        {to: "scratch:herding", note: "scratch_night.ate"}
+  herds.last_calf:  {to: "mark:calving", note: "R11; herding's calving signs read the mark"}
+  herds.driven:     {to: ["mark:drove", "event:driven"], how: split, note: "the trodden way between two parcels is the mark; who drove is carried by the event"}
+  herds.lost:       {to: "event:took_the_road", note: "nothing reads the stored value; the event says from where and onto which road"}
+  herds.strayed_in: {to: "mark:came_in_off_road", note: "for the sign of unknown beasts come in off the road"}
+  herds.gone:       {to: "event:lost_for_good", note: "the kernel ends the herd; no record is kept with no head"}
+  farming.crops.crop:         {to: ["stock:crop", crop.stage, crop.standing, crop.base], how: becomes_thing, note: "a standing crop is a stock of kind crop at the parcel, with farming's typed crop record on it: 14 state fields and 15 bookkeeping fields replace about thirty untyped keys. Dropped keys: hardy (read from the crops row), sower (the event sown), trampled (herding's mark), up_day and frost_day (marks came_up and frost), left (the stock's amount)"}
+  farming.crops.dead:         {to: crop.stage, note: "a crop killed by frost stays as the crop thing in stage dead until the ground is worked or beasts tread it down"}
+  farming.crops.strips:       {to: ["stock:crop", crop.strip], how: becomes_thing, note: "a strip is a second stock of kind crop on the parcel"}
+  farming.crops.fertility:    {to: parcel.fertility, how: moved, note: "R3"}
+  farming.crops.broken:       {to: parcel.broken, how: moved, note: "R3"}
+  farming.crops.strip_dug:    {to: parcel.broken, how: merged, note: "turf dug for a strip is broken ground on a meadow or pasture: one fact"}
+  farming.crops.works:        {to: [fixture, "scratch:structures"], how: becomes_thing, note: "R4: ditches and banks or terraces are a fixture at the parcel, built, kept and decayed by structures; the day's work waiting on a leader is structures' day scratch; farming attaches mends_ground to the row"}
+  farming.crops.last_crop:    {to: field.last_family, how: renamed, note: "state: seen as stubble and the blight rule's memory"}
+  farming.crops.last_kind:    {to: field.last_kind, how: stays, note: "bookkeeping"}
+  farming.crops.fallow_since: {to: retire, note: "written, never read (R24)"}
+  farming.crops.shares:       {to: retire, note: "R3: a field held in parts is several parcels, each with its own soil facts and crop; the kernel's split and join carry them by area"}
+  farming.crops.held_whole:   {to: retire, note: "R3: a copy of the claims; claims answers who holds a parcel"}
+day_keys:
+  turned:    {to: "scratch:farming"}
+  green_cut: {to: "scratch:farming"}
+top_level:
+  farming: {to: [farming, parcel.fertility, parcel.broken], note: "the per-parcel farming record dissolves: soil to the parcel's facts, crops to stocks with farming's crop record, the rest to farming's field record"}
+  herds:   {to: herd, note: "herd things, with herding's husbandry record"}
+verbs:
+  drive: {to: herding, note: "herding's own verb row: arguments, manual line, handler and cost together (R20)"}
+modules:
+  cybertron2/engine/features/farming/__init__.py: [{to: farming, part: "the package", lines: 2}]
+  cybertron2/engine/features/farming/api.py: [{to: retire, part: "the hand-kept interface list; the declared operations and queries are the interface", lines: 35}]
+  cybertron2/engine/features/farming/package.py: [{to: farming, part: "the feature's declaration", lines: 12}]
+  cybertron2/engine/features/farming/farm.py:
+    - {to: farming, part: "crop arithmetic and the pure night rule, soil rules, sowing, tilling and turning under, weeding, marking seed, manuring, reaping, the crops' night, the seed step, the sowing times", lines: 660}
+    - {to: structures, part: "field works (the act, the night, upkeep and decay) and fences and gates (building, mending, opening, their readiness)", lines: 170}
+    - {to: acts, part: "whose ground a work falls on, assembling 'can this be done now', the plough team and gear check, passing cattle crafts on", lines: 190}
+    - {to: claims, part: "the words that name a holder (whose crop, whose part, held by), and noting work on another's ground or with another's beasts, as reactions to events", lines: 110}
+    - {to: retire, part: "the per-holder view of a parcel and its loops", lines: 34}
+  cybertron2/engine/features/farming/state.py:
+    - {to: farming, part: "the crop and field records declared; a crop reduced with its ground (the answer to the form reduce); a crop's slot ended; a crop's quantities carried on a split", lines: 110}
+    - {to: claims, part: "plots held by whom, from the claims", lines: 40}
+    - {to: retire, part: "the holdings kept in step with the claims, soil pooled and shared out by plots (R3: the kernel's split and join)", lines: 216}
+  cybertron2/engine/features/farming/signs.py:
+    - {to: farming, part: "the crop and field sign rows and their context", lines: 215}
+    - {to: structures, part: "the rows about field works", lines: 23}
+    - {to: claims, part: "whose crop and whose part, in a sign's words", lines: 15}
+  cybertron2/engine/features/farming/strips.py:
+    - {to: farming, part: "the small sowing as a second crop, pulling, digging turf, its night (the same night rule as any crop)", lines: 200}
+    - {to: acts, part: "which of one's own ground a strip falls on", lines: 24}
+  cybertron2/engine/rows/farming.py:
+    - {to: farming, part: "the crops rows and the sowing lore row", lines: 30}
+    - {to: land, part: "which covers have turf: a column of the covers rows", lines: 5}
+  cybertron2/engine/features/herding/__init__.py: [{to: herding, part: "the package", lines: 2}]
+  cybertron2/engine/features/herding/api.py: [{to: retire, part: "the hand-kept interface lists", lines: 44}]
+  cybertron2/engine/features/herding/herds.py:
+    - {to: herding, part: "wandering, the draw of a parcel, gadding, home at dusk, trampling, the dawn incident, herds on the road, following a party, splitting and rejoining, the pack beast and its feeding", lines: 425}
+    - {to: structures, part: "the fences' night: finishing, mending, yearly decay", lines: 40}
+    - {to: land, part: "the chance a herd gets through what encloses a parcel", lines: 10}
+    - {to: memory, part: "what a person knows of their household's beasts, written from signs and events", lines: 40}
+    - {to: roads, part: "what a person can carry on the road, with herding's query for a led pack beast", lines: 12}
+    - {to: claims, part: "copying the claims to a group split off or an ox led away; one's own beasts first", lines: 25}
+    - {to: life, part: "leaving the remains of a beast dead on the road", lines: 20}
+  cybertron2/engine/features/herding/husbandry.py:
+    - {to: herding, part: "watching, milking, slaughter, the drive, how many head people hold, the herds' night of feeding, hunger, calving, milk and dung, 'can it be done now'", lines: 205}
+    - {to: acts, part: "which herd an act is done to: named, else one's own by access.may, never another's unasked", lines: 35}
+    - {to: claims, part: "which stores and stalls are the holders': kept as the links fed_from and housed_at through herding.set_keeping; herds held alike joined after a drive", lines: 34}
+  cybertron2/engine/features/herding/place.py:
+    - {to: herding, part: "the queries herds_at, herd_meant, words", lines: 30}
+    - {to: retire, part: "the place view's pass-throughs (R18)", lines: 44}
+  cybertron2/engine/features/herding/road.py:
+    - {to: herding, part: "a herd found loose and a group breaking off as reaction kinds, with their choices; the chance of noticing as the row's plainness and the searching factor", lines: 150}
+    - {to: claims, part: "the finder's claim (on the event found); whose beasts a finder takes them for; searching by the owners' name", lines: 32}
+    - {to: reactions, part: "the registry the two kinds are registered with", lines: 14}
+  cybertron2/engine/features/herding/rows.py: [{to: herding, part: "the drive verb's row", lines: 14}]
+  cybertron2/engine/features/herding/signs.py:
+    - {to: herding, part: "the herd, beasts astray, an empty home pasture, a trampled crop, a slaughter, a drive: rows reading herding's state and marks", lines: 240}
+    - {to: structures, part: "the fence and gate rows and their context", lines: 55}
+    - {to: claims, part: "'whose beasts these are', and showing the empty pasture only to those with a claim (a record claims attaches to the row)", lines: 15}
+  cybertron2/engine/features/herding/state.py:
+    - {to: herding, part: "the herd type and husbandry record declared; the operations that change head, milk, hunger, sickness; words for a herd; the seed step", lines: 290}
+    - {to: kernel, part: "making a herd, splitting one, joining, moving it between parcels and stretches, tags", lines: 110}
+    - {to: retire, part: "the stored count and its recounting; the stored name rewritten", lines: 29}
+  cybertron2/engine/rows/animals.py: [{to: herding, part: "the cattle row of tables/kept_beasts", lines: 23}]
+tables:
+  "cybertron2/engine/features/farming/api.py:FARM": {to: retire, note: "interface list; generated from the declared operations and queries"}
+  "cybertron2/engine/features/farming/signs.py:CROP": {to: "table:signs", note: "farming's rows, registered with senses (R18)"}
+  "cybertron2/engine/features/farming/signs.py:FIELD": {to: "table:signs", note: "farming's rows; the rows about field works are structures'"}
+  "cybertron2/engine/features/farming/signs.py:SEASONS": {to: kernel, note: "the calendar's seasons, held once"}
+  "cybertron2/engine/features/farming/state.py:FIELDS": {to: farming, note: "replaced by the declared crop and field records and the parcel's soil facts"}
+  "cybertron2/engine/features/farming/state.py:LATER": {to: farming, note: "as FIELDS"}
+  "cybertron2/engine/features/farming/state.py:REC": {to: retire, note: "the fields copied per holder (R3)"}
+  "cybertron2/engine/features/farming/state.py:SPLIT": {to: farming, note: "which of a crop's quantities go with its ground: farming.carry_over, on the kernel's split and join"}
+  "cybertron2/engine/rows/farming.py:CROPS": {to: "table:crops"}
+  "cybertron2/engine/rows/farming.py:TURF": {to: "table:covers", note: "a column of land's covers rows"}
+  "cybertron2/engine/features/herding/api.py:HERDS": {to: retire, note: "interface list"}
+  "cybertron2/engine/features/herding/api.py:HUSBANDRY": {to: retire, note: "interface list"}
+  "cybertron2/engine/features/herding/api.py:PLACE": {to: retire, note: "interface list"}
+  "cybertron2/engine/features/herding/api.py:ROAD": {to: retire, note: "interface list"}
+  "cybertron2/engine/features/herding/rows.py:DRIVE_VERB": {to: "table:verbs", note: "herding's row"}
+  "cybertron2/engine/features/herding/signs.py:HERD": {to: "table:signs", note: "herding's rows"}
+  "cybertron2/engine/features/herding/signs.py:ASTRAY": {to: "table:signs", note: "herding's rows; 'whose they are' is claims'"}
+  "cybertron2/engine/features/herding/signs.py:DRIVEN": {to: "table:signs", note: "herding's rows, reading the mark drove"}
+  "cybertron2/engine/features/herding/signs.py:SLAUGHTER": {to: "table:signs", note: "herding's rows, reading the mark slaughter"}
+  "cybertron2/engine/features/herding/signs.py:FENCE": {to: "table:signs", note: "structures' rows: a fence is structures' thing"}
+  "cybertron2/engine/features/herding/state.py:FIELDS": {to: herd, note: "replaced by types/herd.yaml and the husbandry record"}
+  "cybertron2/engine/features/herding/state.py:SPEC": {to: herding, note: "the world file's herd entry, checked from the type's declaration at seeding"}
+  "cybertron2/engine/features/herding/state.py:ROLES": {to: "table:kept_beasts", note: "the classes column of the cattle row"}
+  "cybertron2/engine/features/herding/state.py:ROLE_WORD": {to: "table:kept_beasts", note: "the words in the classes column"}
+  "cybertron2/engine/rows/animals.py:HERDS": {to: "table:kept_beasts", note: "the cattle row's wandering, splitting, road, pack and plainness columns"}

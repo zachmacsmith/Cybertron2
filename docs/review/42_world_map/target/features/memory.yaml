@@ -85,7 +85,7 @@ queries:
   known_thing: {of: mind, gives: "the things one knows of at a place, and finding one by name, tag or place", askers: [acts, prompt]}
   attends:    {of: mind, gives: "the concerns and interests that make a sign matter to this person", askers: [senses]}
   reached_today: {of: mind, gives: "what has reached the person today and what was already shown", askers: [prompt, senses]}
-reads: [body.stage, body.born, life.days_old, life.stage_of, run.lifespan, body.at, body.slept_at, households.kin_word, households.home_of, structures.as_seen, goods.contents_seen]
+reads: [body.stage, body.born, life.days_old, life.stage_of, run.lifespan, body.at, body.sheltered_at, households.kin_word, households.home_of, structures.as_seen, goods.contents_seen]
 requires:
   - {of: life, need: "the events born, came_of_age, died, cared; days_old and the stage spans", why: "a newborn's mind, coming of age, the budget by age"}
   - {of: body, need: "the event went_short", why: "a child's line 'you went hungry to bed'"}

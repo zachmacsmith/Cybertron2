@@ -1,0 +1,21 @@
+table: noticing
+owner: senses
+what: "The factors of the one noticing rule as parameters, each with its named cases: what one's presence at a spot is worth, what attention multiplies, how far each sense carries. A parameter block with decided or calibrate on each value; the open-ended parts are columns elsewhere."
+row:
+  factor: {type: "presence | attention | carry | reach | threshold", required: true}
+  case:   {type: text, required: true}
+  value:  {type: "a number, or a list by steps", required: true}
+  basis:  {type: "decided | calibrate", required: true}
+  owner:  {type: "senses | webs", required: true, what: "carry, reach and the masking thresholds are the webs' (floor); presence and attention are senses'"}
+attached:
+  - {by: senses, "on": "the yield craft and act option rows (acts' tables)", column: presence, what: "what doing this work at a spot is worth for noticing things there: roaming for game 1.0, gathering plants 0.7, with a herd 0.5, plain work 0.5. Was the craft's `draws` picking a presence case; a feature adding a kind of work sets the column on its own row"}
+contributors: [senses, webs]
+replaces: ["rows/senses.py NOTICING", "the noticing entries of the weather block (ENV)", "the fixed chances of the raid's detection row (they are each role's plainness on the reaction kind's row)"]
+order: "none"
+rows:
+  presence:  {owner: senses, cases: {about: 0.5, crossing: 0.3, road: 1.0, "a person at work in the open": 2.0, "inside one's house": 1.0}, note: "the cases by kind of work are the craft rows' column"}
+  attention: {owner: senses, cases: {place: 3.0, search: 5.0, close: 2.0, "own house": 3.0, subject: 5.0, working: 6.0}}
+  thresholds: {owner: senses, cases: {expert_at: 0.8, notice_most: 5, attended_most: 9}}
+  carry:     {owner: webs, cases: {sight: "[1, next door 0.3, elsewhere 0.05]", sound: "[0.5, 0.45, 0.2, 0.1, 0.05]", smell: "[0.5, 0.3, 0.12, 0.05, 0]", touch: "[1]"}}
+  reach:     {owner: webs, cases: {near: 0, around: 1, next_door_min: 0.5, elsewhere_min: 0.8, loud: 1.0}}
+moved_out: "the eye's rows (eye, eye_bare, eye_keen, eye_practice) are knowledge's parameters behind the scope `eye`; the theft's plainness (0.4) is conflict's row; sky_weather is a column of weather's sky bundle"

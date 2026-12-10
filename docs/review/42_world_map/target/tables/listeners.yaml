@@ -1,0 +1,13 @@
+table: listeners
+owner: kernel
+what: "how a feature reacts to an event: a row naming the event, the operation of its own that runs, and what it must follow. The only way society and mind learn what the world did (R16, P5)"
+row:
+  event:   {type: "a row of tables/events", required: true}
+  feature: {type: "a feature that may require the announcer (same or later layer; callers and harness any)", required: true}
+  filter:  {type: "on which types, kinds or causes", required: false}
+  does:    {type: "an operation of the listening feature", required: true, what: "run inside the announcing apply, after the announcing operation has finished, journalled as inside it; it gets the event and may not refuse or undo it"}
+  after:   {type: "list of feature.listener for the same event", required: false}
+attached: []
+contributors: [claims, households, agreements, conflict, book, exchange, memory, knowledge, talk, senses, play, marks, land, herding, farming, goods, life, roads]
+replaces: [hook_points]
+order: "derived per event: by layer (floor, world, society, mind, callers, harness), inside a layer by `after`, ties by feature name; printed and pinned. So on `died`: the world's listeners, then households (succession), claims (inheritance, after households), agreements, then memory and knowledge, then play"

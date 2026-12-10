@@ -4,7 +4,7 @@ realm: world
 what: "The sky: it draws each day's weather for the region and each place from the seed and the climate, and writes it as stored facts on places, stretches and parcels, once at dawn and once at night. Nothing asks it; everything reads the facts (R6)."
 size: {lines: 560, note: "the scheduler: eras, the year, day types, storms, local values alike between near places (390), writing the day's and the night's facts (80), scripted days from a world file (20), its six kinds' words, signs and the record's summary (70). Visibility and loudness (about 130 lines today) leave for webs"}
 records:
-  sky:   {on: region, fields: {
+  sky:   {"on": region, fields: {
             day_type: {level: state, type: "a row of weather_day_types", what: "the kind of day over the whole region (settled, westerly, cyclonic, northerly, easterly, storm), and how long it has held"},
             era:      {level: state, type: "a row of weather_eras", what: "the regime the climate is in over years, and when it began"},
             shock:    {level: state, type: "a name or none", what: "a rare shock in force (a dark year) and when it ends"},
@@ -12,18 +12,18 @@ records:
             tomorrow: {level: state, type: "the next day's draw", what: "the day after this one, already drawn, so that signs of what is coming are read from state"},
             scripted: {level: bookkeeping, type: "{day: weather kind}", what: "days a world file fixes; a fixed day is written from its kind's row in place of the draw"},
             year_draw: {level: bookkeeping, type: "{warmth, wetness}", what: "this year's own draw, part of which carries into the next"}}}
-  carry: {on: place, fields: {
+  carry: {"on": place, fields: {
             lean: {level: bookkeeping, type: "{temperature, rain, wind}", what: "how far yesterday's local values stood from the day type's, part of which carries into today"},
             thaw: {level: bookkeeping, type: int, unit: nights, what: "nights without frost since snow last fell; snow goes when it reaches the melt count"}}}
 scratch_day: {}
 scratch_night: {}
 operations:
-  seed_sky: {on: region, changes: [sky.day_type, sky.era, sky.shock, sky.storms, sky.tomorrow, sky.scripted, sky.year_draw], what: "at the world's making: the first era, year and day are drawn and the world file's fixed days kept"}
-  day:   {on: region, changes: [sky.day_type, sky.era, sky.shock, sky.storms, sky.tomorrow, sky.year_draw, carry.lean, region.spell, region.year_warmth, region.year_wetness,
+  seed_sky: {"on": region, changes: [sky.day_type, sky.era, sky.shock, sky.storms, sky.tomorrow, sky.scripted, sky.year_draw], what: "at the world's making: the first era, year and day are drawn and the world file's fixed days kept"}
+  day:   {"on": region, changes: [sky.day_type, sky.era, sky.shock, sky.storms, sky.tomorrow, sky.year_draw, carry.lean, region.spell, region.year_warmth, region.year_wetness,
                                place.temperature, place.night_low, place.rain, place.snowfall, place.wind, place.storm, place.fog, place.daylight, place.wet, place.frozen,
                                stretch.temperature, stretch.night_low, stretch.rain, stretch.snowfall, stretch.wind, stretch.storm, stretch.fog, stretch.daylight, stretch.wet, stretch.frozen],
           what: "at dawn: tomorrow's draw becomes today, a new tomorrow is drawn (the year and era turned when due, storms born and moved), and the day's conditions are written on every place by its position and elevation, and on every stretch from its road's two ends"}
-  night: {on: place, changes: [carry.thaw, place.snow_lying, place.frost_nights, place.days_since_heavy_rain, place.warmth_sum, stretch.snow_lying, stretch.days_since_heavy_rain, parcel.wetness],
+  night: {"on": place, changes: [carry.thaw, place.snow_lying, place.frost_nights, place.days_since_heavy_rain, place.warmth_sum, stretch.snow_lying, stretch.days_since_heavy_rain, parcel.wetness],
           what: "at night, first of all: the ground's state is brought forward one day from the day's conditions (snow lies or melts, the run of frosts, days since heavy rain, the year's warmth), and each parcel's soil wetness from the rain and its own drainage"}
 queries:
   kind_of:      {of: place, gives: "the day at a place or stretch as one of the six weather kinds (clear, rain, heavy rain, fog, snow, gale), cut from the facts; for words only", askers: [prompt, senses, record]}
@@ -48,7 +48,7 @@ contributes:
     - {when: dawn, name: day, what: "the day's conditions written", after: []}
     - {when: night, name: night, what: "the ground's state brought forward", after: []}
   seed:
-    - {name: sky, what: "the region's first era, year and day; the world file's fixed days", after: [land.places]}
+    - {name: climate, what: "the region's first era, year and day; the world file's fixed days", after: [land.places]}
 gaps:
   - "Wind direction; a storm's path as something others can follow."
   - "Weather harming things directly. It harms nothing: each feature reads the facts in its own step (woods a gale, structures frost and wind, goods the wet)."

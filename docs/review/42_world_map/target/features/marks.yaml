@@ -6,11 +6,11 @@ records: {}
 scratch_day: {}
 scratch_night: {}
 operations:
-  add:   {on: mark, changes: [mark.day, mark.plain, mark.lasts, mark.payload], what: "leave a mark of a registered kind at a spot, with how plain it is and its payload. Asks the kernel to make the thing; checks the kind may be at that type of spot and the payload against the kind's row. Where the kind's row says same-day marks join (tracks over tracks, a second kill on one parcel), adds to the day's mark there in the way the row gives (counts add, lists grow, the plainer wins)"}
-  fade:  {on: mark, changes: [mark.plain], what: "the nightly step, for every mark: lower its plainness by its kind's rule and its age, and ask the kernel to end those past their days. Fading no longer waits for the next mark to be added"}
-  wipe:  {on: mark, changes: [], what: "remove a mark before its time: a line scratched out or painted over (structures asks), a mark whose bearer ended; asks the kernel to end it"}
+  add:   {"on": mark, changes: [mark.day, mark.plain, mark.lasts, mark.payload], what: "leave a mark of a registered kind at a spot, with how plain it is and its payload. Asks the kernel to make the thing; checks the kind may be at that type of spot and the payload against the kind's row. Where the kind's row says same-day marks join (tracks over tracks, a second kill on one parcel), adds to the day's mark there in the way the row gives (counts add, lists grow, the plainer wins)"}
+  fade:  {"on": mark, changes: [mark.plain], what: "the nightly step, for every mark: lower its plainness by its kind's rule and its age, and ask the kernel to end those past their days. Fading no longer waits for the next mark to be added"}
+  wipe:  {"on": mark, changes: [], what: "remove a mark before its time: a line scratched out or painted over (structures asks), a mark whose bearer ended; asks the kernel to end it"}
 queries:
-  here:  {of: "a parcel, stretch, place, building or fixture", gives: "the marks at it, by kind, each with its age in days, how plain it is now and its payload; asked for a place, those on all its parcels, buildings and fixtures", askers: [senses, reactions, prompt, record, roads, game, pests, conflict, structures, fire, goods, herding, farming, life, fishing]}
+  at:    {of: "a parcel, stretch, place, building or fixture", gives: "the marks at it, by kind, each with its age in days, how plain it is now and its payload; asked for a place, those on all its parcels, buildings and fixtures", askers: [senses, reactions, prompt, record, roads, game, pests, conflict, structures, fire, goods, herding, farming, life, fishing]}
   last:  {of: "a spot and a kind", gives: "the latest mark of a kind there within so many days, or none: the question every 'last time this happened' stamp was kept for", askers: [farming, herding, structures, senses, record]}
   kinds: {of: run, gives: "the registered kinds with their rows", askers: [record, tests]}
 reads: [mark.kind, mark.day, mark.plain, mark.lasts, mark.payload, run.day]

@@ -1,0 +1,19 @@
+table: livelihoods
+owner: world_build
+what: "a way a household lives, used only when a world is made: a row that names parts other features contributed (crafts by band, the holdings it is likely to have, founders' lines by id) and is checked against them at load. Nothing reads it after the build"
+row:
+  name:        {type: text, required: true}
+  fits:        {type: "{covers, a stock kind or spring, best}", required: true, what: "the ground a place must have"}
+  words:       {type: "{lives: text}", required: true}
+  broad:       {type: "list of craft (any of the four craft row types)", required: true}
+  capable:     {type: "list of craft", required: true}
+  specialisms: {type: "{name: {words, crafts, holdings, lines}}", required: true}
+  holdings:    {type: "{likely, sometimes: list of buildable or item}", required: true, what: "rows of structures' buildables and of items; which household gets which is asked of the owning feature's query"}
+  lines:       {type: "{broad, capable, youth, second: list of lore id}", required: true, what: "ids in knowledge's lore registry; the words are not here"}
+  depends:     {type: "{needs, gives: list of item}", required: true}
+  script:      {type: "a row of tables/bot_scripts", required: false, what: "the bot that can play it"}
+attached:
+  - {record: part, by: "each feature with crafts, holdings or lines in it", what: "a feature may add its crafts and line ids to a livelihood from its own file (fishing adds to fisher), so a world without the feature has a shorter row, not a broken one"}
+contributors: [world_build, fishing, game, foraging, farming, herding, processing, structures, woods, gear, exchange, knowledge]
+replaces: [livelihoods, holdings]
+order: "as listed"

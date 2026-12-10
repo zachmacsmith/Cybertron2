@@ -1,0 +1,16 @@
+table: act_options
+owner: acts
+what: "a way of doing an act that a person writes on it (hidden, a method such as dibbling or a cairn, on trouble push on): what it changes for the handler and what it adds to the cost"
+row:
+  name:     {type: text, required: true}
+  feature:  {type: "a feature", required: true}
+  on:       {type: "a verb, a face or a craft, or a class of them", required: true}
+  written:  {type: "{key, value}", required: true, what: "how the reply says it"}
+  changes:  {type: "typed fields the act's function reads", required: true}
+  units:    {type: number, unit: "work units added", required: false}
+  line:     {type: text, required: true}
+attached:
+  - {record: learning, by: knowledge, what: "whether it must be known or can be tried untaught, and how it is practised"}
+contributors: [farming, goods, life, roads, game, fishing, structures]
+replaces: [crafts, wild_methods]
+order: "under what it is on"

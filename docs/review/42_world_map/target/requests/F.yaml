@@ -1,0 +1,26 @@
+# Area F (society): facts and links wanted on other areas' types.
+fields: []
+links:
+  - {type: herd, name: housed_at, to: building, why: "R13: set by households.arrange through herding's operation; herding follows it in winter and never asks who holds what (already on the herd's type: confirmed, not new)"}
+  - {type: herd, name: fed_from, to: holder, why: "R13: as housed_at, for fodder"}
+  - {type: holder, name: overflows_to, to: holder, why: "R13: set by households.arrange through goods' operation; goods that do not fit go there before the door"}
+wanted:
+  - {of: access, from: access, need: "the answer to means carries a cap per holder and item (it does: 'an optional cap'); two answerers on one question fold in order (households gives the holders, book narrows by what a keep rule holds back); the purposes fodder and 'beasts' (which herds one works first) beside eating, materials, fuel, putting"}
+  - {of: access, from: access, need: "claims maps the four uses to rights: enter and use to access, take to withdrawal, manage to management. A thing with no claim at all answers yes"}
+  - {of: goods, from: goods, need: "goods_moved carries who caused it, by which act (give, leave, take, lift, settle, a rule), for whom, from and into which holder; an operation that sets overflows_to; 'left' carries who put the heap down and at whose door"}
+  - {of: body, from: body, need: "eat(person, item, amount, cooked) and bed_down as declared; the form hurt taking how hard (wound, beating, killing blow) and by whom, so that a killing reaches life.die with its cause; an operation or argument of exert for a night's sleep given up (guard, watch)"}
+  - {of: life, from: life, need: "died carries the dead person, the cause and the killer; born carries mother, father and child. Life reads no partner: the default 'with' of the verb try is acts asking households.partner_of"}
+  - {of: herding, from: herding, need: "operations that set housed_at and fed_from (set_keeping?); the event found; a split herd is a kernel split so that claims follow it"}
+  - {of: structures, from: structures, need: "the event built with the party acted for and, for a weir, everyone who worked on it"}
+  - {of: land, from: land, need: "split a parcel of field, pasture or meadow by plots and join two again; the event cleared with the party acted for"}
+  - {of: farming, from: farming, need: "the events sown and reaped with the party acted for; reaping asks access.may(person, parcel, take) and nothing else"}
+  - {of: gear, from: "gear, fishing, game", need: "the event set (who set which gear, for which party) and taken up; lifting another's gear is a goods_moved with cause lift; a weapon's strength and wearing a carried piece"}
+  - {of: game, from: game, need: "the event killed with the remains and the hunter"}
+  - {of: processing, from: processing, need: "the event hung with the party acted for, and taken down; a query of a building's lots (done, in process, fire out, room)"}
+  - {of: marks, from: marks, need: "kinds fight, break-in, theft and guard stood registered by conflict, with who and what in the payload"}
+  - {of: senses, from: senses, need: "the event noticed (person, sign id, the sign's sighting column if any, what it is about); a sign row may be noticed 'as it happens' by those at the spot; the column sighting on the sign row"}
+  - {of: acts, from: acts, need: "a registry of sources of acts run after the plans (book's spare time, households' children), asked again after each act; acted carries who, the act, for whom, the units and whether it gave anything; reply fields registered by features (say, tell, rules, fallback, offers); the default 'with' of try from households"}
+  - {of: reactions, from: reactions, need: "a feature may register a choice on another feature's kind (exchange: accept, conflict: set on, talk: say, on roads' meeting on the road); detection rolled by reactions from a feature's roles and base chances"}
+  - {of: day, from: "day or play", need: "rounds of asking registered by a feature (talk's evening, meeting and talk by day): who is asked, in which groups, which reply fields and verbs are allowed; the caller makes the model calls"}
+  - {of: memory, from: "memory, knowledge", need: "reacts to said, witnessed, struck, fought, raided, theft, joined and the rest; decides whom an event concerns (those whose home a building is, holders of a parcel or herd) by asking claims and households, so that no world rule lists 'concerns'"}
+  - {of: play, from: play, need: "the cast: which model plays a household's members and a person; reseated on head_changed, founded, came_of_age"}

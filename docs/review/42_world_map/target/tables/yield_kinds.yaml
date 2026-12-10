@@ -1,0 +1,22 @@
+table: yield_kinds
+owner: acts
+what: "the kinds of yield a yield craft may name: each with the one function that turns a work record into what came of it, and the owner's answer to 'can it be done here now'. The only route by which the craft worker reaches a feature"
+row:
+  kind:    {type: "a yield kind word", required: true}
+  feature: {type: "a feature", required: true}
+  ready:   {type: "function (scope, person, craft row, site) -> ready, or a registered reason (picked bare, no standing timber, not ripe, nothing lies here)", required: true, what: "acts.can_do asks this; it replaces knowledge's `ready` and the work hooks ready, check and meet"}
+  yields:  {type: "function (work record: person, craft row, site, options, skill, tool, draw) -> typed outcome {gave, took, units, succeeded, showed}", required: true, what: "reports its own cost; replaces the work hooks lead, extra, notices"}
+  dist:    {type: "function -> outcome distribution", required: false, what: "where the kind is a plain draw, its outcome as a distribution the act samples and an analysis averages"}
+attached: []
+contributors: [land, game, farming, herding, fishing, foraging, woods, structures, life]
+replaces: [yield_kinds]
+order: "none; looked up by kind"
+expected_kinds:
+  land:       ["stock (a share of a stock)", "fixed (a fixed amount)", "pool (less as it thins)", "clear and clear_built (new ground; announces cleared)"]
+  game:       ["chance (a hunt)", "the party hunt and the other hunting kinds"]
+  farming:    ["sow, break, tend, manure, crop, works, select, pull, dig_strip"]
+  structures: ["fence and gate (fixtures built by a craft, R4)", "mend (a worn fitting set right)"]
+  herding:    ["milk, slaughter, herd"]
+  life:       ["bury, burn (the dead)"]
+  fishing:    ["the shallows, a run, by hand"]
+  foraging:   ["wild plants by kind"]

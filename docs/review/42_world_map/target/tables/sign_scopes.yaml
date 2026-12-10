@@ -1,0 +1,24 @@
+table: sign_scopes
+owner: senses
+what: "A named test or factor on a person and a sign, answered by the feature that knows: who may read a row, and how well. A sign row cites a scope by name; senses asks the answerer and never learns which feature it is."
+row:
+  name:    {type: text, required: true}
+  kind:    {type: "may read (yes or no) | factor (a multiplier in the rule) | weight (orders what one notices, never the chance)", required: true}
+  answer:  {type: "the name of a query of the registering feature, taking the person and the sign", required: true}
+attached: []
+contributors: [senses, memory, knowledge]
+replaces: ["the `who` values of sign rows (doer, others, inside, setter, seen, stranger)", "knows, lay and knack as code in perceive.py and signs.py", "the eye rows of NOTICING", "perceive.relevance", "the hook signs.practised"]
+order: "none"
+rows:
+  doer:      {kind: may read, by: senses, answer: "the context names the person among its doers"}
+  others:    {kind: may read, by: senses, answer: "the context does not"}
+  inside:    {kind: may read, by: senses, answer: "the person sleeps in the sign's building (body.slept_at): always there, no web"}
+  knows_thing:  {kind: may read, by: memory, answer: "the person knows this thing (was `seen`)"}
+  own_thing:    {kind: may read, by: memory, answer: "the person knows it as one they set or left (was `setter`; memory hears the events set and left)"}
+  stranger:     {kind: may read, by: memory, answer: "the person does not know it"}
+  news:         {kind: may read, by: memory, answer: "the person does not already know this thing as it now is (the same sign id with the same values)"}
+  knows_craft:  {kind: may read, by: knowledge, answer: "practised at the craft the row names, or at one that reads as it"}
+  lay:          {kind: may read, by: knowledge, answer: "not practised at it"}
+  knack:        {kind: factor, by: knowledge, answer: "2 for one practised at the row's craft, 0.5 for one who is not, 1 for basic work"}
+  eye:          {kind: factor, by: knowledge, answer: "the person's eye for the land: none, ordinary or keen; raised by roaming work"}
+  matters:      {kind: weight, by: memory, answer: "how much the sign's tags and subject matter to this person: their concerns and interests, their household and house, hunger for food signs, danger"}

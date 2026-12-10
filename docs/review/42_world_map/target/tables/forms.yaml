@@ -1,0 +1,21 @@
+table: forms
+owner: kernel
+what: "the effects one feature may have on a thing it does not own, by the family of the target (P12). The caller names the form; the owner of the target's kind answers in its own way; the caller never learns who that is"
+row:
+  form:     {type: "a form word", required: true}
+  family:   {type: "stock | holder | made_thing | body", required: true}
+  passes:   {type: "{target, amount, cause: a registered cause word, by?: who did it}", required: true, what: "what the caller hands over; nothing else"}
+  returns:  {type: "what was actually done", required: true}
+  default:  {type: "the floor's answer when the kind's owner registers none, or `none` (then every kind in the family must have an answerer, checked at load)", required: true}
+attached:
+  - {record: answerer, by: "the feature that registered the target's kind", what: "one operation per form and kind (features list them under answers_forms); it runs through apply as that feature's own change"}
+contributors: [kernel, land, goods, structures, body, herding, farming, woods, game, fishing]
+replaces: [hook_points]
+order: "none"
+rows_now:
+  reduce_stock:  {family: stock, passes: "amount, cause (gathered, grazed, hunted, burnt, eaten by pests)", returns: "how much was taken", default: "land: the amount goes down, never below the refuge"}
+  set_back:      {family: stock, passes: "a share, cause (frost, fire, flood, trampled)", returns: "the share lost", default: "land: amount and growth set back"}
+  reduce_goods:  {family: holder, passes: "item or class of goods, amount, cause (vermin, fire, damp, raided)", returns: "what was lost, by item", default: "goods: the amounts go down"}
+  damage:        {family: made_thing, passes: "levels, cause (weather, fire, a break-in, beasts, water)", returns: "the new level and whether it broke", default: "none: structures answers for buildings and fixtures"}
+  hurt:          {family: body, passes: "how hard, cause (a fight, a beast, a fall)", returns: "wounded, killed, or head lost for a herd", default: "none: body answers for a person, herding for a herd"}
+  sicken:        {family: body, passes: "what and how hard", returns: "whether it took", default: "none: body and herding answer"}

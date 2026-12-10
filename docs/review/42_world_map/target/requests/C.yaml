@@ -1,0 +1,15 @@
+# Area C (game, fishing, foraging, pests): what these four need on types that are other areas'.
+fields:
+  - {type: parcel, field: flooded, level: fact, unit: "share of the parcel under water, 0 to 1", writers: [game.dam_changes], default: 0,
+     why: "a beaver's dam floods the low ground beside it. Today the wild rewrites the grass's and the fish's capacities and keeps the old ones to put back. As a fact, land's grass rule and waters' fish rule read it and nothing has to be remembered"}
+  - {type: water_body, field: length, level: fact, unit: km, writers: [world_build], default: 0,
+     why: "a run travels about 10 km a day, and a return run's size is per km of spawning water; today read from the wild's own land summary"}
+links:
+  - {type: stock, name: bound_for, to: water_body, why: "a shoal's spawning water (fishing's state would otherwise hold a thing's id as a plain value)"}
+notes:
+  - "stock.amount: the food web is 'the owner's growth' of every wild kind's stock and of game's own food stocks; fishing grows the shallows and moves shoals. types/stock.yaml lists writers by name, so it should add game.seed_populations, game.food_web_night, game.disperse, game.colonies_night, fishing.seed_runs, fishing.runs_cue, fishing.runs_night, fishing.shallows_night, fishing.seed_shallows, foraging.seed_plants. Until it does, these operations do not list stock.amount under `changes` (they say `grows:` instead)."
+  - "stock.at must reach a place and a water body as well as a parcel (the type's prose says so; the link says parcel only)."
+  - "land: a query giving a place's land as shares by cover and ecosystem, old wood, wet ground, rock, river length and lake, from its parcels as they are now; and form reduce on 'this stock kind over the whole place', spread over its parcels by amount."
+  - "weather: the climate for a day not yet lived (the ten-year history before the run uses days two hundred years ahead); and a named-condition registry over its facts (a frost run of n nights, rain after dry)."
+  - "structures: a query for the gaps a building's structure and damage leave, by size; a weir's built sections (material, footing) as a query; R4's one level for the whole weir."
+  - "place.wild_sickness (requested by area B) is written by game.disease."

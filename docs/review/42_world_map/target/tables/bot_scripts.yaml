@@ -1,0 +1,12 @@
+table: bot_scripts
+owner: play
+what: "a script that answers for a person in place of a model: registered by name, by a feature or for a livelihood; it reads the world through the same queries the prompt does and returns acts"
+row:
+  name:    {type: text, required: true}
+  feature: {type: "a feature, or play", required: true}
+  plan:    {type: "function (person, phase, what the prompt would show) -> a reply", required: true}
+  spare:   {type: "function (person, units left) -> acts", required: false, what: "joined in through tables/act_fillers"}
+attached: []
+contributors: [play, fishing, herding, farming]
+replaces: [registries]
+order: "none"

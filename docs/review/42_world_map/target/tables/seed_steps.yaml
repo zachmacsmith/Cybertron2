@@ -1,0 +1,20 @@
+table: seed_steps
+owner: world_build
+what: "a step by which a world file becomes state: registered by the feature whose things it makes, with the section of the file it reads and what it must follow"
+row:
+  name:    {type: "feature.step", required: true}
+  reads:   {type: "list of a row of tables/spec_sections", required: true}
+  does:    {type: "an operation of the same feature marked seed", required: true, what: "applied through kernel.apply under the cause `seed`"}
+  after:   {type: "list of seed step", required: true}
+  before:  {type: "list of seed step", required: false, what: "as for a day step: a later layer placing itself ahead"}
+  why:     {type: text, required: true}
+attached: []
+contributors: [world_build, play, land, weather, waters, woods, farming, herding, structures, fire, game, fishing, foraging, pests, goods, body, life, roads, claims, households, exchange, agreements, book, memory, knowledge, senses]
+replaces: [seed_steps]
+order: "derived as for steps, in one phase"
+frame:
+  - "world_build.livelihoods first: it only rewrites the file's sections."
+  - "land.places, land.parcels, land.stocks; then what stands on land (structures, waters, woods, roads, weather's sky); then stocks other owners put on places (foraging, game, fishing, pests)."
+  - "life.bodies (bodies at places) and goods.holders (hands, stores) before anything of society."
+  - "households.seed, then claims.seed (which needs buildings, herds, parcels and households); farming's fields no longer wait on claims, because a strip is a parcel (R3)."
+  - "minds last: memory.minds, knowledge.knowledge and knowledge.lore, senses' starting notices; play.cast after households.seed."

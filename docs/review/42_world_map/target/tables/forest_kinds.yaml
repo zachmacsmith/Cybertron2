@@ -1,0 +1,16 @@
+table: forest_kinds
+owner: woods
+what: "A kind of woodland: how much standing timber, young growth and dead wood a unit of size bears, and how fast trees and young growth come back."
+row:
+  name:   {type: text, required: true, what: "old forest, managed wood, copse, scrub"}
+  trees:  {type: number, unit: "timber a unit of size at full stand", required: true}
+  young:  {type: number, unit: "firewood a unit of size", required: true}
+  dead:   {type: number, unit: "firewood a unit of size", required: true}
+  grow:   {type: "share a year", required: true, what: "the trees' growth"}
+  regrow: {type: "share a year", required: true, what: "young growth's regrowth"}
+attached: []
+contributors: [woods]
+replaces: [forest_kinds]
+order: "none"
+notes:
+  - "The six numbers kept beside these rows today (what trees shed, rot, brash left by felling, the share under which a forest is scrub, a gale's throw, firewood to a timber) are woods' parameters, each declared with its unit and clock (R23)."

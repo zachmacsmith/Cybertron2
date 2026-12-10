@@ -24,11 +24,11 @@ fields:
   watercourse:    {level: fact, type: "one of none, brook, river", writers: [world_build], default: none, what: "running water crossing it (not a water parcel itself)"}
   base_fertility: {level: fact, type: number, unit: "0 to 2", writers: [world_build], default: 1, what: "what its soil is worth untouched; fertility starts from it and drifts back toward it"}
   # the soil as it is now (R3): one value a parcel, each with named writers
-  fertility: {level: fact, type: number, unit: "0 to 2", writers: [world_build, land.finish_clearing, farming.crop_draws, farming.rest, farming.spread_dung, "form:set_back"], default: 1, what: "how much the soil will bear now. Cropping draws it down, rest and dung bring it back; new-cleared ground starts by what it was cleared from"}
-  broken:    {level: fact, type: number, unit: plots, writers: [farming.till, farming.rest], default: 0, what: "how much of it is broken ground, open to sow; anyone can see it"}
+  fertility: {level: fact, type: number, unit: "0 to 2", writers: [world_build, land.finish_clearing, farming.till, farming.manure, farming.crop_draws, farming.rest, herding.dung, "form:set_back"], default: 1, what: "how much the soil will bear now. Cropping draws it down, rest and dung bring it back; new-cleared ground starts by what it was cleared from"}
+  broken:    {level: fact, type: number, unit: plots, writers: [world_build, farming.till, farming.dig_strip, farming.sow, farming.new_field], default: 0, what: "how much of it is broken ground, open to sow; anyone can see it"}
   wetness:   {level: fact, type: number, unit: "0 dry to 1 sodden", writers: [weather.night], default: 0.3, what: "how wet the soil is tonight, from the place's rain and this parcel's own water_holding and drainage"}
   # what stands or hangs on it that the senses' webs read (R17): facts, so the floor never reads a feature's state
-  crop_height: {level: fact, type: number, unit: m, writers: [farming.grow, farming.reap], default: 0, what: "how tall the crop stands; a high crop hides what is in the field"}
+  crop_high:   {level: fact, type: bool, writers: [farming.grow, farming.reap, farming.till, farming.crop_draws], default: false, what: "a crop stands high on it and hides what is in the field"}
   smoke:       {level: fact, type: number, unit: "0 none to 1 thick", writers: [fire.burn], default: 0, what: "smoke hanging on it today (R5)"}
 kinds:
   field:     {what: "ground that is sown", registered_by: farming, adds: "farming's crop record"}

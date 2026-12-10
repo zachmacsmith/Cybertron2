@@ -1,0 +1,23 @@
+# Area D asks for no new field or link on another area's type. What it reads already exists there:
+# parcel.smoke (writers fire.burn), body.sheltered_at, remains.in, the place's weather facts, water_body's spate.
+fields: []
+links: []
+expects:        # by name, for round two; not checked
+  - {of: marks, need: "marks.add and marks.remove at a building or fixture; kinds break, written_line, burn, gone_off, boiled as in tables/mark_kinds; a kind that never fades and is removed by its owner (written_line)"}
+  - {of: access, need: "may(person, holder, take) asked by acts before goods' and processing's take faces; means(person, purpose) giving the ordered holders for materials, fuel in hand, a meal"}
+  - {of: claims, need: "claims made on the events left (a heap or cache), hung (a lot), built (a building or fixture), set (set gear); nothing in area D stores who"}
+  - {of: book, need: "calls structures.set_stowing with the household's keep rules and structures.set_overflow with its next store, whenever the book or the holdings change (R13, R15)"}
+  - {of: body, need: "body.sheltered_at set by body.bed_down before fire.burn; body reads building.warmth and fire.burning (an open fire at its spot), never fire's record"}
+  - {of: acts, need: "hands a build, mend or recipe act its units of work already scaled by skill (knowledge leaves structures); assembles 'can this be made here' from processing.can_make, structures.cost and knowledge"}
+  - {of: fishing, need: "its record on a fixture of kind set_gear and on the vessel that is its catch; calls gear.lay, gear.take_up, gear.wear_laid; registers the placer 'alive in a trap in water' with goods; uses the form damage on set gear in a spate"}
+  - {of: game, need: "the same for snares; uses the form damage on a grave fixture when beasts dig"}
+  - {of: pests, need: "its exposure record on rows of tables/spaces and on vessel items; reads structures.portions and processing.lots; destroys through the form reduce"}
+  - {of: herding, need: "contributes the stalls fitting row with its own record; follows herd.housed_at instead of asking structures whose stalls"}
+  - {of: life, need: "contributes the grave row to tables/buildables and meat, hide, offal, bone, tallow to tables/items; remains hold their own goods"}
+  - {of: senses, need: "the noticing rule, the search for an unknown thing, and conspicuousness by kind of holder as parameters; goods gives only holder.hidden and words"}
+  - {of: conflict, need: "decides theft on goods_moved with cause taken by asking claims; leaves the theft and break_in marks; attaches weapon to item rows and break_in to tables/built_of"}
+  - {of: exchange, need: "hears goods_moved with cause left to keep what was left for whom"}
+  - {of: weather, need: "place.wet, frozen, rain, wind, snow_lying written before the night's steps"}
+  - {of: waters, need: "a spate at a water body as a fact"}
+  - {of: reactions, need: "a kind 'house fire' registered by fire on the event caught_fire"}
+  - {of: world_build, need: "seeds through structures.seed, fire's seed step and goods.seed; CAPITAL-style calibration as parameters each feature declares"}

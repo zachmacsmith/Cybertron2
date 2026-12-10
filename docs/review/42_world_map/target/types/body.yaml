@@ -5,7 +5,7 @@ what: "A living person as a physical thing: where it is, what it carries, how ol
 links:
   - {name: at, to: place, what: "the place it is at; on a journey this is the stretch of road (R8), so a body is never nowhere. Moved by the kernel when roads asks"}
   - {name: hands, to: holder, what: "the holder that is its hands; what it carries is goods in that holder"}
-  - {name: slept_at, to: building, what: "where it lay last night, or none if it slept out. Set by body.bed_down from the access answer (R15); read by life (a birth's shelter and help, who lay together), by senses and by society"}
+  - {name: sheltered_at, to: building, what: "where it lay last night, or none if it slept out. Set by body.bed_down from the access answer (R15); read by life (a birth's shelter and help, who lay together), by senses and by society"}
   - {name: born_of, to: body, what: "the body that bore it; set once by life.bear. The physical fact only: the family tree (parents, line) is society's and is written by households on the event born"}
   - {name: carried_by, to: body, what: "an infant in arms: the body carrying it, so that it moves when its carrier moves and adds to the carrier's load. Set by life.carry"}
 fields:

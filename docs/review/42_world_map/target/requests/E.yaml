@@ -1,0 +1,49 @@
+# Area E (body, remains, life; mind, knowledge, memory): what it needs on other areas' types.
+# The person type already has what E needs (the links body, parents, partner, member_of, born_into), so nothing is asked of it as a field.
+fields:
+  - {type: place, field: night_cold, level: fact, type_of: bool, writers: [weather.day], default: false, why: "body's night reads one yes or no for 'the night is cold here' (today weather's cold(node)); if area A prefers, body derives it from place.night_low and a body parameter and this request is dropped"}
+  - {type: parcel, field: warmth, level: fact, unit: "0 to 1", writers: [fire.burn], default: 0, why: "R5: the warmth of a fire in the open is written on the spot; a body sleeping out at that parcel reads it, and whether it lasted the night"}
+links:
+  - {type: person, name: mind, to: mind, why: "one mind per person, made by memory on born or at seeding; mind.of is the same link read backwards"}
+  - {type: person, name: knowledge, to: knowledge, why: "as mind"}
+  - {type: fixture, name: over, to: remains, why: "already declared by structures; remains.in is the same link read backwards, kept under one name in round two"}
+expects:      # not checked: what each other area is expected to declare, in plain words
+  households:
+    - "react to born: the child joins its mother's household (member_of, born_into), parents set from the event's mother and sire, kin words (add_kin); may rename the child by its line's custom through life.name"
+    - "react to died: succession (named heir, else eldest and the days to name a head), the heir cleared, the partner widowed, membership ended; after claims.inherit"
+    - "react to came_of_age: nothing but what its own rules read from body.stage"
+    - "react to cared: keep the carers' gifts; at the meal the carer with most food gives it into the child's hands (goods.move), and say in what order the carers gave (memory keeps their words in that order)"
+    - "the meal: call body.eat(body, item, amount, cooked) per item; ask body.night_need and body.eaten_tonight; fill the slot between body.need and body.settle_night"
+    - "beds: answer access.shelter with body.stage_needs.bed_share; a baby lies where its carrier lies (body.carried_by)"
+    - "children's work, feeders of a child, partnerships both chose, who is told of a death in the household: all households'"
+    - "queries memory and knowledge read: kin_word(person, other), home_of(person), members(household), children_crafts"
+  claims:
+    - "react to died: inheritance by the household's rule, land in whole parcels; the last of a household dead, its claims end"
+    - "react to changed_kind (body to remains): claims on what the dead carried"
+  conflict:
+    - "use the forms hurt and kill on a body; on died with a killer, move what the dead carried to the killer through goods; tell body who sits up tonight (body.exert)"
+  play:
+    - "react to came_of_age and died: seat and unseat (the heir takes the head's answerer, else the cast's youth default, or the mother's); reseat on a headship passing; call memory.set_mode when a seat changes"
+  world_build:
+    - "own the livelihood and holding row types; call life.make, body's seed, memory.begin, knowledge.begin and knowledge.give_lore from the expanded livelihood"
+  acts:
+    - "ask knowledge.skill and knowledge.familiar and hand the numbers to each craft's yield rule; ask body.units and body.yield_factor; call body.exert as each act is costed"
+    - "announce a craft done or tried (acted: who, craft, ok, units, site, what it gave) and a hunt with the kinds met; own 'can this craft be done here now'"
+  senses:
+    - "call memory.receive with each sign that reached a person; hand knowledge the signs of a craft seen done (with whether the person was watching)"
+  roads:
+    - "the journey is roads' record on body; announce set_off, arrived, crossed, found; call body.start_late on a midday arrival and body.exert for the walk; move a carried infant with its carrier; use form kill for a death on the road"
+  pests:
+    - "use form sicken on the bodies sheltered in a house with vermin, each night before life.risk_night (step pests.night)"
+  game:
+    - "use forms hurt and kill on bodies, reduce and disturb on remains; call life.leave_carcass for a wild beast killed; its bear's covered find is game's record on remains"
+  herding:
+    - "call life.leave_carcass for a beast of a herd that dies"
+  structures:
+    - "grave and cairn as buildable fixtures with the link over; announce broken on a grave"
+  fire:
+    - "write building.warmth and parcel.warmth; fire.burn runs after body.bedded and before body.need"
+  talk:
+    - "announce said, explained and witnessed; own the allowance of private messages a day (people.messages)"
+  kernel:
+    - "change a body's kind to remains keeping its id; announce named; end a mind and a knowledge with their person"

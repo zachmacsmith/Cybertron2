@@ -1,0 +1,124 @@
+# Area F (society): where every item of the worklist goes.
+fields:
+  institutions.heir:       {to: household_office.heir, how: moves, note: "households' state on the institution"}
+  institutions.kind:       {to: institution.kind, how: moves}
+  institutions.members:    {to: person.member_of, how: becomes_link, note: "the link from each person to their household, read backwards for members; ended at death, so the dead are no longer listed and nobody is searched for"}
+  institutions.model:      {to: cast, note: "which model plays a household's members is the run's cast (R22), owned by play"}
+  institutions.name:       {to: institution.name, how: moves}
+  institutions.offices:    {to: institution.head, how: becomes_link, note: "only the office of head exists; it is a link set by the kernel when households asks"}
+  institutions.order:      {to: household_office.children_order, how: moves}
+  institutions.rules:      {to: [household_office.admit_by, holding_custom.grant_by, holding_custom.inheritance], how: split, note: "who admits is households'; who may let others in and how the dead's claims pass are claims'"}
+  institutions.succession: {to: household_office.naming, how: moves}
+  claims.by:        {to: claim.from, how: becomes_link, note: "who granted or sold it, or the dead it came from"}
+  claims.claimant:  {to: claim.held_by, how: becomes_link, note: "a person or an institution; none for an open grant (the word 'anyone' goes: it is the claim's kind)"}
+  claims.grounds:   {to: claim.grounds, how: moves, note: "a row of table claim_grounds"}
+  claims.joint:     {to: claim.held_by, how: becomes_link, note: "heirs who hold a last strip together are several holders of one claim"}
+  claims.of:        {to: derived, note: "R3: an overlapping claim is a disputed claim on its own parcel; whose plots it overlaps is the other claims on that parcel (claims.claims_on)"}
+  claims.over:      {to: derived, note: "the size of the disputed parcel"}
+  claims.plots:     {to: claim.on, how: becomes_link, note: "R3: a part of a field is its own parcel; a claim is on a whole parcel and carries no count"}
+  claims.rights:    {to: claim_terms.rights, how: moves}
+  claims.since:     {to: retire, note: "R24: nothing reads it"}
+  claims.thing:     {to: claim.on, how: becomes_link}
+  claims.until:     {to: claim_terms.until, how: moves, note: "a claim past its day is ended by claims.lapse, not kept with a day in the past"}
+  offers.by:        {to: offer.by, how: becomes_link}
+  offers.closed:    {to: "event:offer_closed", note: "an offer exists only while open; why it closed is carried by the event"}
+  offers.for:       {to: offer.on_behalf_of, how: becomes_link}
+  offers.get:       {to: offer_terms.get, how: moves, note: "leg terms, shape checked against table leg_kinds"}
+  offers.give:      {to: offer_terms.give, how: moves}
+  offers.lots:      {to: offer_terms.lots, how: moves}
+  offers.node:      {to: offer.at, how: becomes_link, note: "a place, or the stretch of a meeting on the road (R8), never none"}
+  offers.open:      {to: derived, note: "an open offer is one that exists; closing ends the thing"}
+  offers.taken:     {to: offer_terms.taken, how: moves}
+  offers.to:        {to: offer.to, how: becomes_link}
+  offers.until:     {to: offer_terms.until, how: moves}
+  agreements.day:       {to: agreement.made, how: moves}
+  agreements.legs:      {to: [leg.kind, leg.from, leg.to, leg.item, leg.qty, leg.by_day, leg.every, leg.times, leg.next_day, leg.paid, leg.arrears, leg.prepaid, leg.days, leg.done, leg.purpose, leg.parcel, leg.plots, leg.released_by], how: split, note: "a typed record per leg, one kind each (table leg_kinds); the nested 'when' object is flattened; a land leg's 'of' (the parcel's name) is derived from the parcel"}
+  agreements.made_by:   {to: agreement.struck_by, how: becomes_link}
+  agreements.node:      {to: agreement.at, how: becomes_link}
+  agreements.offer:     {to: retire, note: "the offer is ended when taken; nothing reads the pointer; the journal keeps the history"}
+  agreements.parties:   {to: agreement.parties, how: becomes_link}
+  agreements.seeded:    {to: derived, note: "a seeded debt is an agreement made before the first day (agreement.made); its kind"}
+  agreements.status:    {to: agreement_ledger.status, how: moves}
+  agreements.witnesses: {to: "event:struck", note: "R24: retired as a field; those present are carried by the event for memory"}
+day_keys:
+  book:        {to: "scratch:book", note: "fired, missed, against, rest"}
+  fights:      {to: "scratch:conflict", note: "day scratch"}
+  guards:      {to: "scratch:conflict", note: "night scratch; the sleep given up is told to the body"}
+  thefts:      {to: "scratch:conflict", note: "written by conflict.note_taking reacting to goods_moved, no longer by take and placed gear"}
+  fuse:        {to: "scratch:reactions", note: "tonight's happenings and who was woken are the caller's (R19)"}
+  awake:       {to: "scratch:conflict", note: "night scratch"}
+  fled:        {to: "scratch:conflict", note: "night scratch; the road's own 'fled' stays roads'"}
+  night_watch: {to: "scratch:body", note: "a night's sleep given up, written through the body's operation by whichever face of guard asked (game, pests, herding, conflict); read for the night's food and tomorrow's tiredness"}
+  day_watch:   {to: retire, note: "written and never read; where one spent the day is already the place worked at"}
+  joins:       {to: "scratch:households"}
+  admits:      {to: "scratch:households"}
+  partner:     {to: "scratch:households", note: "matched by households.settle_partners, no longer in life"}
+top_level:
+  agreements:   {to: agreement, note: "things of type agreement"}
+  books:        {to: book, note: "things of type book, linked to their household or person"}
+  claims:       {to: claim, note: "things of type claim; the index is the kernel's links"}
+  institutions: {to: institution}
+  offers:       {to: offer, note: "only the open ones"}
+modules:
+  cybertron2/engine/agreements.py:
+    - {to: exchange, part: "offers: making, saying, taking up (paying now, land), withdrawing; the offers made and taken in a meeting on the road", lines: 240}
+    - {to: agreements, part: "reading and saying legs; settle, credit (now a reaction to goods_moved), due, who pays for a party, release, the owed lines", lines: 226}
+  cybertron2/engine/book.py:
+    - {to: book, part: "the grammar, reading and saying rules, conditions, the store moments, the meal's plan and order, spare time (as a source of acts), the lines shown", lines: 1370}
+    - {to: "table:items", part: "the kinds of goods and loose words for goods, as columns of items", lines: 25}
+    - {to: "table:sightings", part: "the names of sightings; the trigger words go (sign rows carry the sighting)", lines: 8}
+    - {to: acts, part: "whether an act 'gave anything' (the watch over primitives) and the list of acts a rule may do", lines: 15}
+  cybertron2/engine/converse.py:
+    - {to: play, part: "each agent's conversation with its model: sessions, stretches of days", lines: 77}
+  cybertron2/engine/evening.py:
+    - {to: talk, part: "the hearth, who is called, speech and private words, the evening's and meeting's lines, witnessing as an event", lines: 150}
+    - {to: acts, part: "running the night's free acts from an evening reply (run_evening); splitting a plan made at the hearth", lines: 35}
+    - {to: households, part: "what waits on one's answer: a partner asked, a join asked", lines: 12}
+    - {to: exchange, part: "offers waiting on one's answer", lines: 5}
+    - {to: memory, part: "keeping what was witnessed; whether something new reached one overnight (needs_morning)", lines: 25}
+  cybertron2/engine/exchange.py:
+    - {to: record, part: "export, import, privacy scan, publish and fetch of a run; nothing of giving or offers", lines: 301}
+  cybertron2/engine/fuse.py:
+    - {to: reactions, part: "the registry of kinds, gathering and ordering, one call a person a night, acts by the fuse's length, doing an answer", lines: 125}
+    - {to: conflict, part: "the raid kind: tonight's break-ins, who may detect and as what, the choices defend, flee, alarm, hand over, stay", lines: 92}
+  cybertron2/engine/rows/conflict.py:
+    - {to: conflict, part: "the raid's row, contributed to reactions' registry of kinds", lines: 14}
+  cybertron2/engine/settle.py:
+    - {to: conflict, part: "strength, fights, raids, the break-in to hurt, the duel; thefts (the two 'who saw' loops become a mark and sign rows)", lines: 190}
+    - {to: knowledge, part: "teaching matched and given", lines: 98}
+    - {to: households, part: "joins matched with admits", lines: 22}
+tables:
+  "cybertron2/engine/book.py:FREE_OR_TRAVEL": {to: derived, note: "a column of the verb row (costs units, so a rule may do it); acts'"}
+  "cybertron2/engine/book.py:GOOD_SYNONYMS":  {to: "table:items", note: "other names of an item or a kind, beside the verbs' own lookup: one list"}
+  "cybertron2/engine/book.py:KINDS":          {to: "table:rule_kinds", note: "drop becomes an operation, not a kind"}
+  "cybertron2/engine/book.py:KIND_GOODS":     {to: "table:items", note: "the kinds of goods are a column of items, contributed with each item by its feature; the same words are the purposes of access.means (fuel, fodder)"}
+  "cybertron2/engine/book.py:NEEDS":          {to: "table:rule_kinds"}
+  "cybertron2/engine/book.py:PEOPLE_SETS":    {to: book, note: "the built-in sets of people a rule may name, each resolved by book's code"}
+  "cybertron2/engine/book.py:QUIET_PRIMS":    {to: "event:acted", note: "whether an act gave anything is said by acts on the event; book stops watching primitives"}
+  "cybertron2/engine/book.py:SEEN":           {to: retire, note: "R18: trigger words go; a sign row names its sighting (table sightings, attached column)"}
+  "cybertron2/engine/book.py:SEEN_NAMES":     {to: "table:sightings"}
+  "cybertron2/engine/exchange.py:ID_VARS":           {to: record}
+  "cybertron2/engine/exchange.py:PRE_JOURNAL_FILES": {to: record}
+  "cybertron2/engine/exchange.py:SQL_TYPES":         {to: record}
+  "cybertron2/engine/exchange.py:SUMMARIES":         {to: record}
+verbs:
+  release:  {to: agreements}
+  rule:     {to: retire, note: "P13: rules come in the reply's field rules (book's reply field); the verb was a second way in"}
+  claim:    {to: claims}
+  host:     {to: claims}
+  grant:    {to: claims}
+  revoke:   {to: claims}
+  attack:   {to: conflict}
+  guard:    {to: acts, note: "generic (R20); faces: a building against people (conflict), a field, place or herd against beasts (game, pests, herding)"}
+  give:     {to: acts, note: "generic (R20); faces: to a person or a household (exchange), put down or hidden at a spot (goods)"}
+  accept:   {to: exchange}
+  withdraw: {to: exchange}
+  join:     {to: households}
+  admit:    {to: households}
+  leave_household: {to: households}
+  found:    {to: households}
+  partner:  {to: households}
+  part:     {to: households}
+  order:    {to: households}
+  meet:     {to: talk}
+  come:     {to: talk}

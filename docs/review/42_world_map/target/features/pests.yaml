@@ -6,30 +6,30 @@ size: {lines: 800, note: "rough, from moves/C.yaml: pest levels 150, harm and fi
 
 records:
   pest_level:
-    on: place
+    "on": place
     when: "always, where the feature is loaded"
     fields:
       level: {level: state, type: "number by pest", unit: "1 is an ordinary year", what: "how thick each pest (slugs, aphids, ladybirds, moles, leatherjackets, fungi) is about this place: a level, never a count"}
   field_guard:
-    on: parcel
+    "on": parcel
     when: "someone guarded this field against a pest, for some days"
     fields:
       against: {level: state, type: "a pest", what: "which pest"}
       cut:     {level: state, type: number, unit: share, what: "the share of its harm kept off"}
       until:   {level: state, type: day, what: "the last day the guard holds"}
   store_beasts:
-    on: building
+    "on": building
     when: "an owl nests at its owl hole, or food lay at its door"
     fields:
       owl:      {level: state, type: bool, what: "a barn owl has taken to the owl hole"}
       food_out: {level: bookkeeping, type: day, what: "the last night food lay at the door; a cat comes to it"}
   harvest_seen:
-    on: place
+    "on": place
     when: "always"
     fields:
       mean_stores: {level: bookkeeping, type: number, what: "the running mean of exposed food in the place's stores, against which a harvest coming in is seen"}
   in_stores:
-    on: row
+    "on": row
     of: "tables/wild_kinds (game's)"
     fields:
       reads_as:   {level: state, type: "one of rats, mice", what: "which column of a store's exposure this kind takes by"}
@@ -63,10 +63,10 @@ reads:
   - stock.amount
   - place.temperature
   - place.night_low
-  - place.soil_wet
+  - place.wet
   - place.frozen
-  - place.degree_days
-  - place.season_mean_temperature
+  - place.warmth_sum
+  - weather.season_normal
   - parcel.cover
   - parcel.soil_texture
   - building.fittings
@@ -74,16 +74,19 @@ reads:
   - game.eaten_tonight
   - game.flock_left
   - game.gets_in
-  - farming.standing
-  - farming.crop_age
-  - goods.exposure
-  - herding.dog_at
+  - farming.crops_at
+  - crop.family
+  - crop.sown_day
+  - crop.standing
+  - structures.portions
+  - goods.lying_at
+  - land.stocks_at
 
 requires:
   - {of: game, need: "the wild kinds' table (pests adds rats, and voles and mice, with the in_stores record); head about a place; what each kind ate of crops and stores tonight; whether a kind gets into a building", why: "the animals are one food web, game's; pests applies what they took of people's food"}
   - {of: game, need: "the food web takes registered food sources: pests registers `crops` and `stores` as rows of tables/wild_foods with the two queries above", why: "the food web reads the real crop and store, and never names farming's or goods' state"}
   - {of: farming, need: "what stands on a field, its crop's family and age; a standing crop answers form reduce by a share; a crop's row carries its family", why: "harm and grazing; the pairing of pest and crop is the pest's row naming crop families"}
-  - {of: goods, need: "where each good lies in a store and how exposed it is to rats and to mice (exposure); goods in a holder answer form reduce", why: "vermin take by exposure; today the wild reads the store's layout itself"}
+  - {of: goods, need: "where each good lies in a store and how exposed it is to rats and to mice (structures.portions, with the exposure of each space); goods in a holder answer form reduce", why: "vermin take by exposure; today the wild reads the store's layout itself"}
   - {of: weather, need: "soil wetness, degree days and the season's mean temperature as facts of the place", why: "the pests' drivers (R6)"}
   - {of: herding, need: "whether a dog is kept at a building", why: "what stops vermin"}
   - {of: structures, need: "the owl hole as a fitting", why: "the owl"}

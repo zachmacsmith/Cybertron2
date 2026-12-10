@@ -5,7 +5,7 @@ what: "The household book and a person's own: standing rules in a fixed grammar 
 size: {lines: 1380, note: "book.py almost whole (1418), less the trigger words of sightings (now ids on sign rows), the kinds of goods (a column of items) and the hand list of free verbs; plus here.py's book wrappers (40)"}
 records:
   rule:
-    on: book
+    "on": book
     when: "always; a book is a numbered list of these, each of one kind (tables/rule_kinds), its shape checked at load"
     fields:
       number:   {level: state, type: "the rule's number in its book", what: "how a person names it to change or drop it"}
@@ -27,13 +27,13 @@ records:
       set_day:  {level: bookkeeping, type: day, unit: day, what: "newer rules come before older"}
       set_by:   {level: bookkeeping, type: "a person", what: "who set it"}
   book_pages:
-    on: book
+    "on": book
     when: "always"
     fields:
       next_number: {level: bookkeeping, type: number, what: "the next rule's number"}
       proposals:   {level: state, type: "list of rules with who proposed and when", what: "a member's rules for the household, waiting for the head"}
   spare_time:
-    on: person
+    "on": person
     when: "always"
     fields:
       carry: {level: bookkeeping, type: number, unit: "share of a unit", what: "the part of a unit of chores carried to the next day"}
@@ -45,15 +45,15 @@ scratch_day:
   sighted:  {what: "the sightings (rows of tables/sightings) each household's members noticed today and last night, by sign id"}
 scratch_night: {}
 operations:
-  set_rule:     {on: book, changes: [rule.number, rule.kind, rule.words, rule.name, rule.people, rule.places, rule.goods, rule.in, rule.at_least, rule.order, rule.who, rule.qty, rule.act, rule.when, rule.unless, rule.set_day, rule.set_by, book_pages.next_number], what: "a rule is set or changed in one's own book, or by the head in the household's; read from the reply's field rules; a missing field or a value that cannot be read is refused naming the field and its form; a rule may name only the household's own places"}
-  drop_rule:    {on: book, changes: [rule.number], what: "a rule is dropped by its number"}
-  propose:      {on: book, changes: [book_pages.proposals], what: "a member's rule for the household is put to the head"}
-  set_fallback: {on: book, changes: [rule.kind, rule.act, rule.standing, rule.set_day, book_pages.next_number], what: "the reply's field fallback becomes one's standing rule for spare time, until changed"}
-  sort_arrival: {on: book, changes: [], what: "when goods come into a store a household holds, a keep rule that names another of its stores moves on what fits there (goods.move)"}
-  note_outcome: {on: book, changes: [book.scratch_day.fired, book.scratch_day.missed, book.scratch_day.rest, spare_time.carry], what: "after acts has run a rule's act: whether it was done, partly done or gave nothing, and the units it took"}
-  note_against: {on: book, changes: [book.scratch_day.against], what: "one's own rule taking what the household keeps back, or an act against a household rule, is recorded for the day"}
-  note_sighting: {on: book, changes: [book.scratch_day.sighted], what: "when a member notices a sign whose row names a sighting, the household has seen it today"}
-  seed:         {on: book, changes: [rule.number, rule.kind, rule.goods, rule.in, rule.at_least, rule.order, rule.who, rule.qty, rule.act, rule.when, rule.unless, book_pages.next_number], what: "the rules a world begins with"}
+  set_rule:     {"on": book, changes: [rule.number, rule.kind, rule.words, rule.name, rule.people, rule.places, rule.goods, rule.in, rule.at_least, rule.order, rule.who, rule.qty, rule.act, rule.when, rule.unless, rule.set_day, rule.set_by, book_pages.next_number], what: "a rule is set or changed in one's own book, or by the head in the household's; read from the reply's field rules; a missing field or a value that cannot be read is refused naming the field and its form; a rule may name only the household's own places"}
+  drop_rule:    {"on": book, changes: [rule.number], what: "a rule is dropped by its number"}
+  propose:      {"on": book, changes: [book_pages.proposals], what: "a member's rule for the household is put to the head"}
+  set_fallback: {"on": book, changes: [rule.kind, rule.act, rule.standing, rule.set_day, book_pages.next_number], what: "the reply's field fallback becomes one's standing rule for spare time, until changed"}
+  sort_arrival: {"on": book, changes: [], what: "when goods come into a store a household holds, a keep rule that names another of its stores moves on what fits there (goods.move)"}
+  note_outcome: {"on": book, changes: [book.scratch_day.fired, book.scratch_day.missed, book.scratch_day.rest, spare_time.carry], what: "after acts has run a rule's act: whether it was done, partly done or gave nothing, and the units it took"}
+  note_against: {"on": book, changes: [book.scratch_day.against], what: "one's own rule taking what the household keeps back, or an act against a household rule, is recorded for the day"}
+  note_sighting: {"on": book, changes: [book.scratch_day.sighted], what: "when a member notices a sign whose row names a sighting, the household has seen it today"}
+  seed:         {"on": book, changes: [rule.number, rule.kind, rule.goods, rule.in, rule.at_least, rule.order, rule.who, rule.qty, rule.act, rule.when, rule.unless, book_pages.next_number], what: "the rules a world begins with"}
 queries:
   rules:        {of: book, gives: "a book's rules, one's own before the household's, a rule naming one person or good before one naming a set, newer before older", askers: [households, prompt, play]}
   meal_plan:    {of: person, gives: "for tonight's meal: the goods eaten first in order, this person's share of a full meal, what to skip because another's share keeps it, and which rules shaped it", askers: [households]}
@@ -65,7 +65,7 @@ queries:
   reading:      {of: book, gives: "the engine's reading of a rule in words", askers: [prompt]}
   told:         {of: person, gives: "the rules as shown, the morning's lines of what they did, the lines for rules that could not run", askers: [prompt, talk]}
   voice:        {of: institution, gives: "whose named sets a household's rules are read through: its head, else its eldest living member", askers: [prompt]}
-reads: [book.of, person.member_of, institution.head, claims.homes, claims.holdings, claims.store_of, claims.rights, holder.goods, holder.kind, goods.room_for, processing.lots_state, body.alive, body.stage, body.hunger, body.born, body.at]
+reads: [book.of, person.member_of, institution.head, claims.homes, claims.holdings, claims.store_of, claims.rights, holder.goods, holder.kind, goods.room_for, processing.lots_state, body.stage, body.hunger, body.born, body.at]
 requires:
   - {of: claims, need: "which buildings and stores a household holds", why: "a rule names only the household's own places; keep rules act on its stores"}
   - {of: goods, need: "the event goods moved (into which holder, by which cause); move; room left in a store for an item; the kinds of goods as a column of items (fish, fuel, keeping food)", why: "sorting arrivals; a rule names goods by kind"}
@@ -73,8 +73,8 @@ requires:
   - {of: access, need: "to narrow the answer to means by what is kept back", why: "R1: drawing and using goods from a store is limited by a keep rule's floor, without goods asking the book"}
   - {of: kernel, need: "the calendar", why: "the season condition"}
 announces:
-  - {event: rule_set, on: book, carries: "who set, changed or dropped which rule, in whose book"}
-  - {event: rule_proposed, on: book, carries: "who proposed what to which head"}
+  - {event: rule_set, "on": book, carries: "who set, changed or dropped which rule, in whose book"}
+  - {event: rule_proposed, "on": book, carries: "who proposed what to which head"}
 reacts_to:
   - {event: goods_moved, of: goods, does: "sort_arrival, when the goods came into a store a household holds and the cause was not this rule"}
   - {event: noticed, of: senses, does: "note_sighting, when the sign's row names a sighting"}

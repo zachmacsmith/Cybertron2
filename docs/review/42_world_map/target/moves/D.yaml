@@ -1,0 +1,227 @@
+fields:
+  buildings.boiled:       {to: "mark:boiled", note: "processing's kind; the pan's rim sign reads the mark"}
+  buildings.broke:        {to: "mark:break", note: "structures' kind, with the level it fell to and the cause"}
+  buildings.built_day:    {to: building.built_day}
+  buildings.changes:      {to: derived, note: "what changed since one last read a building is memory's comparison of written_line and break marks' days with the day one last read it (P5); the building keeps no queue"}
+  buildings.condition:    {to: retire, note: "R24: one scale, building.level"}
+  buildings.description:  {to: "mark:written_line", note: "the builders' words are a written line in the spot 'description'"}
+  buildings.door:         {to: building.door}
+  buildings.fire:         {to: burning.lit, note: "the building's hearth fire is a thing of type fire; body reads building.warmth and fire.burning"}
+  buildings.fire_hit:     {to: "mark:burn", note: "fire's kind"}
+  buildings.fire_out:     {to: burning.went_out, note: "and building.warmth is 0 that night"}
+  buildings.fitting_work: {to: works.fitting_work}
+  buildings.fittings:     {to: building.fittings}
+  buildings.keeper:       {to: retire, note: "R24; never read by the engine"}
+  buildings.lasts_until:  {to: retire, note: "a camp's fixed life belonged to the coarse condition; with one level scale a camp wears like anything else (R24)"}
+  buildings.level:        {to: [building.level, fixture.level], how: split, note: "monuments and weirs are fixtures"}
+  buildings.level_since:  {to: [works.since, fixture_works.since], how: split}
+  buildings.lines:        {to: "mark:written_line", note: "R11; payload: words, how, spot, by"}
+  buildings.mending:      {to: [works.mending, fixture_works.mending], how: split}
+  buildings.monument:     {to: fixture.kind, how: becomes_thing, note: "a monument is a fixture, not a building with a flag"}
+  buildings.name:         {to: [building.name, fixture.name], how: split}
+  buildings.node:         {to: building.at, note: "link"}
+  buildings.parcel:       {to: [building.on, fixture.at], how: split, note: "links"}
+  buildings.raided:       {to: "mark:break_in", note: "conflict's kind"}
+  buildings.rooms:        {to: building.rooms}
+  buildings.size:         {to: derived, note: "structures.floor: the sum of the rooms' floor"}
+  buildings.smoke:        {to: [burning.fed, burning.lit, burning.wants], how: split, note: "R5: the smoke room's fire is a fire of kind smoke; no second fire record on the building"}
+  buildings.spoilt:       {to: "mark:gone_off", note: "goods' kind"}
+  buildings.stock:        {to: holder.in, note: "the store is the holder of kind store whose link in names the building"}
+  buildings.structure:    {to: [building.built_of, building.kind], how: split, note: "camp was both a stuff and a kind"}
+  buildings.theft:        {to: "mark:theft", note: "conflict's kind"}
+  buildings.tier:         {to: building.finish}
+  buildings.unfinished:   {to: [works.unfinished, building.finished, fixture_works.unfinished, fixture.finished], how: split}
+  buildings.vermin:       {to: "mark:vermin", note: "pests' kind"}
+  buildings.warm:         {to: building.warmth}
+  buildings.works:        {to: works.under_way, note: "its `by` goes: who worked on it is carried by the event built"}
+  buildings.worn:         {to: works.fitting_wear}
+  containers.beast:       {to: remains.of, note: "area E: a beast's remains name its kind"}
+  containers.birds:       {to: "mark:animal_traces", note: "game's kind: carrion birds at the dead that day"}
+  containers.body:        {to: remains, note: "the kind person of type remains"}
+  containers.buried:      {to: [remains.laid, remains.in], how: split, note: "buried is lying in a grave fixture"}
+  containers.burnt:       {to: remains.burnt}
+  containers.by:          {to: ["claim:left", remains.cause], how: split, note: "R10, R12: who put a heap down is a claim on the event left; what killed a beast is in the remains' cause"}
+  containers.cached:      {to: game, note: "game's record on remains: a beast has covered it and lies up by it"}
+  containers.cairn:       {to: fixture.kind, how: becomes_thing, note: "a cairn is a fixture with link over to the remains"}
+  containers.cairn_by:    {to: "claim:built", note: "who raised it is carried by the event built"}
+  containers.cairn_day:   {to: fixture, note: "the kernel's day the fixture was made"}
+  containers.catch:       {to: [holder.goods, fishing], how: split, note: "the catch is goods in the set's vessel; which night each was caught is the setter's record (fishing or game)"}
+  containers.caught:      {to: derived, note: "a count of the catch"}
+  containers.cause:       {to: remains.cause}
+  containers.crew:        {to: "claim:set", note: "R12: a weir's crew hold a claim on the weir; its traps follow it"}
+  containers.day:         {to: holder.made_day}
+  containers.depth:       {to: remains.laid, note: "shallow or deep; the grave's digging is the fixture's unfinished work"}
+  containers.died:        {to: remains.died}
+  containers.door:        {to: holder.at_door}
+  containers.dug:         {to: "mark:dug_up", note: "life's kind; the harm reaches the grave through the form damage"}
+  containers.eaten:       {to: remains.eaten}
+  containers.goods:       {to: [holder.goods, remains.goods], how: split}
+  containers.grave:       {to: [fixture_works.unfinished, fixture.finished], how: becomes_thing, note: "a grave being dug is an unfinished fixture of kind grave; who began it is carried by events"}
+  containers.hidden:      {to: holder.hidden}
+  containers.holders:     {to: retire, note: "nothing reads it; if wanted it is a claim on the event killed (R12)"}
+  containers.household:   {to: "claim:set", note: "R12"}
+  containers.in:          {to: [holder.in, remains.within], how: split}
+  containers.kind:        {to: [holder.kind, remains, fixture.kind], how: split, note: "hands, stock and pile stay holders (pile becomes heap, cache or vessel); remains and carcass are remains; set is a fixture of kind set_gear with a vessel"}
+  containers.mass0:       {to: life, note: "life's bookkeeping on remains: a beast's first flesh"}
+  containers.node:        {to: [holder.at, remains.at], how: split, note: "links"}
+  containers.of:          {to: [holder.held_by, holder.in, remains.of], how: split, note: "three meanings become three links or fields"}
+  containers.on_road:     {to: retire, note: "the same as lying at a stretch"}
+  containers.parcel:      {to: [holder.at, fixture.at], how: split}
+  containers.pieces:      {to: pieces.held}
+  containers.lot:         {to: [lot.recipe, lot.item, lot.wait, lot.into, lot.ratio, lot.kg, lot.nights, lot.had, lot.failed, lot.done, lot.got, lot.ground, "claim:hung"], how: split, note: "its by and household become a claim on the event hung; its day is the vessel's made_day"}
+  containers.robbed:      {to: "mark:theft", note: "conflict's; needs the theft kind to lie at a fixture too"}
+  containers.robbed_by:   {to: "mark:animal_traces", note: "game's kind: a beast emptied the set"}
+  containers.rot:         {to: retire, note: "never written or read on a container"}
+  containers.set:         {to: [fixture.kind, laid.gear, laid.pieces, fishing, game], how: split, note: "the set is a fixture; what is laid is gear's record; what it is doing (state, tended, night, full, lost) is the setter's record"}
+  containers.stretch:     {to: holder.on, note: "link to a stretch (R8)"}
+  containers.tag:         {to: holder.tag}
+  containers.thing:       {to: retire, note: "never written or read"}
+  containers.untaught:    {to: holder.hidden, note: "the `well` part of the fact"}
+  containers.wear:        {to: retire, note: "R24: the per-kind wear count goes; every tool is pieces"}
+day_keys:
+  fire:  {to: "scratch:fire", note: "fire.scratch_day.wanted"}
+  drawn: {to: "scratch:acts", note: "what each person drew for the day's acts: acts asks access.means and calls goods.fetch, so the tally is the caller's"}
+  left:  {to: "event:goods_moved", note: "with cause left; exchange keeps what was left for whom"}
+top_level:
+  buildings:  {to: [building, fixture], note: "monuments and weirs become fixtures"}
+  containers: {to: [holder, remains, fixture], note: "R10"}
+verbs:
+  build: {to: structures, note: "one verb over tables/buildables and fittings; fences, weir parts, field works and graves come under it"}
+  write: {to: structures, note: "makes a written_line mark"}
+  erase: {to: structures}
+  fire:  {to: fire}
+  move:  {to: goods, note: "goods' own verb: between one's hands and a store, putting down, hiding. Taking a lot down is no longer a branch of move: it is processing's face of take"}
+  take:  {to: acts, note: "generic (R20). Faces: goods (from a store, heap or cache), processing (a done lot's vessel), gear with fishing or game (lifting set gear), life (from remains). Robbery is conflict's, on goods_moved"}
+modules:
+  cybertron2/engine/features/building/__init__.py: [{to: structures, part: "package file", lines: 2}]
+  cybertron2/engine/features/building/acts.py:
+    - {to: structures, part: "build, add a room, rebuild, refine, fit, mend, write, erase", lines: 640}
+    - {to: acts, part: "which skill a build is worked at (mason, carpenter): acts hands the scaled units in", lines: 25}
+  cybertron2/engine/features/building/api.py: [{to: structures, part: "the interface; the lazy-load name lists go", lines: 61}]
+  cybertron2/engine/features/building/buildings.py:
+    - {to: structures, part: "floor, ground, room for goods, costs, level and its words, seeding rooms, spilling over, the fireproof part, where a line is", lines: 440}
+    - {to: memory, part: "who read a building's lines today and what changed since (read, entered, people_of)", lines: 50}
+    - {to: herding, part: "the share of a herd its stalls take (now by the link housed_at)", lines: 18}
+    - {to: book, part: "which store is the household's next: set as the link overflows_to", lines: 15}
+  cybertron2/engine/features/building/fitting_wear.py: [{to: structures, part: "fitting wear and mending", lines: 82}]
+  cybertron2/engine/features/building/night.py: [{to: structures, part: "the night's wear and breaks; a camp's fixed life is retired", lines: 115}]
+  cybertron2/engine/features/building/seed.py: [{to: structures, part: "seed step", lines: 63}]
+  cybertron2/engine/features/building/signs.py:
+    - {to: structures, part: "sign rows: soundness, works, a new house, room, lines", lines: 165}
+    - {to: goods, part: "sign rows: goods gone off, rotting, a heap at the door", lines: 35}
+    - {to: fire, part: "sign rows: a cold hearth, a fire", lines: 20}
+    - {to: processing, part: "sign rows: the pan's rim", lines: 10}
+  cybertron2/engine/features/building/state.py:
+    - {to: structures, part: "the writers of works, rooms, fittings, level, door", lines: 215}
+    - {to: kernel, part: "the record's declaration and checks: generated from types/building.yaml (R23)", lines: 50}
+    - {to: fire, part: "fire tonight, fire died", lines: 15}
+    - {to: marks, part: "the stamps (broke, went off, boiled) become marks.add calls by their kinds' owners", lines: 15}
+  cybertron2/engine/features/building/words.py: [{to: structures, part: "words", lines: 46}]
+  cybertron2/engine/features/gear/__init__.py: [{to: gear, part: "package file", lines: 3}]
+  cybertron2/engine/features/gear/acts.py: [{to: gear, part: "the mend face", lines: 63}]
+  cybertron2/engine/features/gear/api.py: [{to: gear, part: "the interface", lines: 46}]
+  cybertron2/engine/features/gear/gear.py: [{to: gear, part: "pieces, wear, rot, laying, tearing, mending, words", lines: 520}]
+  cybertron2/engine/features/gear/package.py: [{to: gear, part: "registration (one feature, loaded or not: R23)", lines: 14}]
+  cybertron2/engine/features/gear/place.py: [{to: gear, part: "queries; the place view's pass-throughs go (R18)", lines: 26}]
+  cybertron2/engine/features/gear/state.py: [{to: gear, part: "the piece record and its writers", lines: 89}]
+  cybertron2/engine/features/processing/__init__.py: [{to: processing, part: "package file", lines: 2}]
+  cybertron2/engine/features/processing/api.py: [{to: processing, part: "the interface", lines: 31}]
+  cybertron2/engine/features/processing/process.py:
+    - {to: processing, part: "loading, the lots' night, finishing, taking down, salting, room, words", lines: 430}
+    - {to: fire, part: "the smoke fire's lighting, feeding and fuel; catching; the house fire and its spread", lines: 130}
+    - {to: book, part: "which lots are the household's own, for its lines and rule states (by claims, not by a field on the lot)", lines: 30}
+    - {to: structures, part: "the working floor racks keep free: a column of the fitting's row", lines: 16}
+  cybertron2/engine/features/processing/state.py:
+    - {to: processing, part: "the lot record and its writers", lines: 150}
+    - {to: fire, part: "the smoke fire's record", lines: 12}
+  cybertron2/engine/features/stores/__init__.py: [{to: structures, part: "package file", lines: 2}]
+  cybertron2/engine/features/stores/api.py: [{to: structures, part: "the interface", lines: 16}]
+  cybertron2/engine/features/stores/stores.py:
+    - {to: structures, part: "spaces and vessels, the sort (portions), the store in words", lines: 135}
+    - {to: goods, part: "the keeping rule: hazard, factor, rate, the rate in hand", lines: 65}
+    - {to: pests, part: "exposure to vermin, vermin portions, rats at a place, the factor on illness", lines: 70}
+    - {to: households, part: "a household's exposure summed over its buildings", lines: 15}
+    - {to: book, part: "reading the keep rules: now handed in through structures.set_stowing", lines: 13}
+  cybertron2/engine/owners/goods.py:
+    - {to: goods, part: "seeding, amount, make, move, use up, meeting a need, fetching; the old spoil rate becomes the one keeping rule", lines: 170}
+    - {to: gear, part: "wear on a tool: one path, by piece", lines: 17}
+    - {to: kernel, part: "a new thing at a spot and its tag", lines: 20}
+  cybertron2/engine/owners/sets.py:
+    - {to: fishing, part: "what a set in water is doing: sprung, spent, iced, the night, tended, the catch", lines: 85}
+    - {to: game, part: "the same for snares; robbed by a beast", lines: 20}
+    - {to: gear, part: "the laid gear and pieces", lines: 30}
+    - {to: conflict, part: "robbed by a person: a mark", lines: 8}
+  cybertron2/engine/rows/layers/__init__.py: [{to: kernel, part: "the layers package: rows are registered by features with the kernel's registry (R23)", lines: 2}]
+  cybertron2/engine/rows/layers/gear.py:
+    - {to: gear, part: "item rows, lives, recipes", lines: 130}
+    - {to: fishing, part: "which gear each setting method lays and how many", lines: 20}
+  cybertron2/engine/rows/layers/process.py: [{to: processing, part: "processes and recipes", lines: 95}]
+  cybertron2/engine/rows/layers/stores.py:
+    - {to: structures, part: "spaces, vessels' capacities, the filling order, words", lines: 45}
+    - {to: goods, part: "risks, penalties, the classes of goods as risks an item meets", lines: 35}
+    - {to: pests, part: "exposure columns", lines: 10}
+  cybertron2/engine/rows/things.py:
+    - {to: goods, part: "heap sizes, counting bands", lines: 10}
+    - {to: life, part: "a carcass's stages by size, days to rot and bones", lines: 12}
+    - {to: fishing, part: "how set gear shows", lines: 5}
+    - {to: acts, part: "conspicuousness by kind and the hiding factors: the noticing rule's parameters (to senses when its file exists; placed with the callers)", lines: 10}
+  cybertron2/engine/rows/writing.py: [{to: structures, part: "places for lines, caps, the work of paint and carving", lines: 14}]
+  cybertron2/engine/things.py:
+    - {to: goods, part: "what lies at a spot, where a thing is, goods in words and bands, describing a heap", lines: 115}
+    - {to: life, part: "the dead: freshness, flesh, bones, eating flesh, leaving a carcass, graves and burying", lines: 175}
+    - {to: fishing, part: "set gear: its state, catch, look and remembered line, words", lines: 135}
+    - {to: claims, part: "whose a set is (owns_set)", lines: 20}
+    - {to: memory, part: "things one knows of: remember, look, find", lines: 75}
+    - {to: acts, part: "the one noticing rule, presence, attention, the eye, the search for an unknown thing: senses' (a caller; placed with acts only until senses' file exists)", lines: 256}
+tables:
+  "cybertron2/engine/data.py:BLUEPRINTS":     {to: "table:buildables"}
+  "cybertron2/engine/data.py:CAPITAL":        {to: ["param:structures", "param:gear"], note: "calibration of making hours, declared by each feature that makes capital"}
+  "cybertron2/engine/data.py:DECAY":          {to: "table:keeping_conditions", note: "the open, wet, buried, warm and frozen columns become condition rows; `becomes` moves to the item's keeping record"}
+  "cybertron2/engine/data.py:FITTINGS":       {to: "table:fittings"}
+  "cybertron2/engine/data.py:IN_PROCESS_OF":  {to: "table:items", note: "processing's stage record"}
+  "cybertron2/engine/data.py:ITEMS":          {to: "table:items", note: "each row by the feature that produces it; use columns become attached records"}
+  "cybertron2/engine/data.py:KEEP_DAYS":      {to: "table:items", note: "goods' keeping record: the one base (R24)"}
+  "cybertron2/engine/data.py:LEVELS":         {to: "param:knowledge", note: "knowledge's four levels of knowing; not a made-things table"}
+  "cybertron2/engine/data.py:RESOURCES":      {to: "row:stock_kinds", note: "R2: each kind registered by its owner (land, woods, waters, game, foraging)"}
+  "cybertron2/engine/data.py:SELF_NAMES":     {to: "param:acts", note: "the reader's words for one's hands, home and store"}
+  "cybertron2/engine/data.py:SKILL":          {to: "param:knowledge"}
+  "cybertron2/engine/data.py:SKILL_WORDS":    {to: "param:knowledge"}
+  "cybertron2/engine/data.py:SPACE":          {to: "param:structures"}
+  "cybertron2/engine/data.py:STORES":         {to: [retire, "param:structures"], note: "R24: the older weights and stacking go; floor words stay as parameters"}
+  "cybertron2/engine/data.py:TECHNIQUES":     {to: ["table:recipes", "table:buildables", "row:yield_crafts", "row:act_options", "table:taking_methods"], note: "R20: four row types, and build rows are made from buildables"}
+  "cybertron2/engine/data.py:TIERS":          {to: "table:finishes"}
+  "cybertron2/engine/data.py:TIER_ORDER":     {to: "table:finishes", note: "the `finer` column"}
+  "cybertron2/engine/features/building/acts.py:UPGRADE":       {to: structures, note: "the build verb's words for rebuilding"}
+  "cybertron2/engine/features/building/api.py:ACTS":           {to: retire, note: "lazy-load list; the registry replaces it"}
+  "cybertron2/engine/features/building/api.py:BUILDINGS":      {to: retire, note: "lazy-load list"}
+  "cybertron2/engine/features/building/signs.py:BUILDING":     {to: "row:signs", note: "contributed by structures (about 48), goods, fire and processing, each for the state it reads (R18)"}
+  "cybertron2/engine/features/building/state.py:COND_OF_LEVEL": {to: retire, note: "R24"}
+  "cybertron2/engine/features/building/state.py:FIELDS":       {to: building, note: "the type declaration; the schema is generated (R23)"}
+  "cybertron2/engine/features/building/state.py:LEVELS":       {to: "table:built_of", note: "the words of each level, by stuff"}
+  "cybertron2/engine/features/building/state.py:SPEC":         {to: structures, note: "what a world file may give, checked by the seed step from the type declaration"}
+  "cybertron2/engine/features/gear/state.py:PIECE":            {to: pieces.held}
+  "cybertron2/engine/features/processing/api.py:PROCESS":      {to: retire, note: "lazy-load list"}
+  "cybertron2/engine/features/processing/state.py:LOT":        {to: processing, note: "the lot record"}
+  "cybertron2/engine/rows/layers/gear.py:ITEMS":      {to: "table:items"}
+  "cybertron2/engine/rows/layers/gear.py:LIVES":      {to: "table:gear_lives"}
+  "cybertron2/engine/rows/layers/gear.py:RECIPES":    {to: "table:recipes", note: "contributed by gear"}
+  "cybertron2/engine/rows/layers/gear.py:SET_GEAR":   {to: "table:taking_methods", note: "a column of the setting method (area C)"}
+  "cybertron2/engine/rows/layers/gear.py:SET_MOST":   {to: "table:taking_methods"}
+  "cybertron2/engine/rows/layers/gear.py:TOOL_LIVES": {to: "table:gear_lives", note: "ordinary rows; the conversion goes (R24)"}
+  "cybertron2/engine/rows/layers/process.py:PROCESSES":  {to: "table:processes"}
+  "cybertron2/engine/rows/layers/process.py:TECHNIQUES": {to: "table:recipes"}
+  "cybertron2/engine/rows/layers/stores.py:CONTAINERS":      {to: ["table:items", "table:keeping_conditions"], note: "capacity is structures' stows record on the item; what it does to keeping is a condition row"}
+  "cybertron2/engine/rows/layers/stores.py:CONTAINER_ORDER": {to: "table:spaces", note: "the declared filling order"}
+  "cybertron2/engine/rows/layers/stores.py:CURED":   {to: "table:items", note: "goods' keeping record: classes and risks met"}
+  "cybertron2/engine/rows/layers/stores.py:FLIES":   {to: "table:items"}
+  "cybertron2/engine/rows/layers/stores.py:NUTS":    {to: "table:items"}
+  "cybertron2/engine/rows/layers/stores.py:PENALTY": {to: "table:keeping_conditions", note: "risk_factors"}
+  "cybertron2/engine/rows/layers/stores.py:SPACES":  {to: ["table:spaces", "table:keeping_conditions"]}
+  "cybertron2/engine/rows/layers/stores.py:SPACE_ORDER": {to: "table:spaces"}
+  "cybertron2/engine/rows/layers/stores.py:WARM":    {to: "table:items"}
+  "cybertron2/engine/rows/layers/stores.py:WORDS":   {to: "table:items", note: "a vessel's words are its item's"}
+  "cybertron2/engine/rows/things.py:THINGS":  {to: ["param:senses", "param:goods", "param:life", "param:fishing", "row:act_options"], note: "conspicuousness to senses; heap sizes and bands to goods; a carcass's stages and beast sizes to life; set gear's showing to fishing; the ways of hiding are act options contributed by goods"}
+  "cybertron2/engine/rows/writing.py:LINES":  {to: "param:structures"}
+  "cybertron2/engine/things.py:KINDS":        {to: holder.kind}
+  "cybertron2/engine/things.py:SET_NOUN":     {to: "table:taking_methods"}
+  "cybertron2/engine/things.py:SET_WHAT":     {to: "table:taking_methods"}

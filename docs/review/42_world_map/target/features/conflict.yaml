@@ -3,13 +3,7 @@ role: feature
 realm: society
 what: "Setting on a person, breaking into a building, standing guard over a building against people, taking what is not one's to take, and the fight that settles each. The harm itself is the body's; the call of the woken is reactions'."
 size: {lines: 430, note: "settle.py's fights, raids, the duel and thefts (190, less the two noticing loops that become sign rows), fuse.py's raid kind (source, detector roles, five choices: 90), rows/conflict.py (14), verbs.py's attack and the building half of guard (40), the theft marking now inside take and placed gear (25, as one reaction to goods moved), the choice 'set on' in a meeting on the road from roads.py (15), sign rows for the night of a raid, a fight, a theft seen (60)"}
-records:
-  fighter:
-    on: person
-    when: "always"
-    fields:
-      attack:  {level: state, type: number, what: "base strength when setting on someone; seeded; in a fight it is scaled by the body's fitness and the weapon carried"}
-      defence: {level: state, type: number, what: "base strength when set on; seeded"}
+records: {}
 scratch_day:
   fights: {what: "today's attacks on a person and planned break-ins, settled tonight"}
   thefts: {what: "today's takings by one with no right to withdraw: who, from which holder, what, how much; for the signs of the loss and of the thief seen"}
@@ -21,50 +15,49 @@ scratch_night:
   handed: {what: "food handed out at a door tonight: the break-in it answers does not come to a fight"}
   outcomes: {what: "tonight's fights and raids with their outcomes, for the night's log"}
 operations:
-  threaten:     {on: person, changes: [conflict.scratch_day.fights], what: "the verb attack on a person here: one squares up, to rob or to hurt; settled tonight"}
-  plan_raid:    {on: person, changes: [conflict.scratch_day.fights], what: "the verb attack on a building that is not one's home: one makes ready to break in tonight, to take food or to set on those inside"}
-  stand_guard:  {on: person, changes: [conflict.scratch_night.guards], what: "the face of the verb guard on a building by night: one stands at its door (the body is told the night's sleep is given up; a mark shows who stood there)"}
-  note_taking:  {on: person, changes: [conflict.scratch_day.thefts], what: "after any move of goods caused by a taking: if the taker has no right to withdraw from the holder (claims), it is a theft; a mark of kind theft is left at the holder's spot and the taker is told that whether anyone saw is not yet known"}
-  note_seen:    {on: person, changes: [conflict.scratch_day.seen], what: "when someone notices a theft's sign as it happens, the theft is recorded as seen, so the thief's own sign ('you think you were seen') shows"}
-  fight:        {on: person, changes: [conflict.scratch_night.outcomes], what: "one sets on another, at a place or on a stretch of road: by strength (base by fitness, plus weapon), a guard's bonus and helpers, the victim is killed (only with aim hurt), wounded and robbed of the food they carry, or beats the attacker off; the harm goes through the form hurt, the food through goods.move, weapons wear"}
-  raid:         {on: person, changes: [conflict.scratch_night.outcomes], what: "a break-in at night against the building's walls and door, its guards and those sleeping inside whose home it is (the woken awake, the rest asleep, the fled not counted): a share of the store's food taken, or driven off, or nothing if food was handed out at the door; a mark of kind break-in is left"}
-  raid_to_hurt: {on: person, changes: [conflict.scratch_night.outcomes], what: "a break-in to hurt: once in, the attacker sets on each person inside in turn (operation fight) until driven out; nothing is taken"}
-  settle_night: {on: person, changes: [conflict.scratch_night.outcomes], what: "night: today's planned fights and raids are run in order, each attacker still alive and at the place"}
-  defend:       {on: person, changes: [conflict.scratch_night.guards, conflict.scratch_night.awake], what: "a woken person's choice in a raid: go to the door"}
-  flee:         {on: person, changes: [conflict.scratch_night.fled], what: "a woken person's choice: slip out until it is over"}
-  raise_alarm:  {on: person, changes: [conflict.scratch_night.awake], what: "a woken person's choice: shout; everyone sleeping in the building fights awake; the shout is an event others hear"}
-  hand_over:    {on: person, changes: [conflict.scratch_night.handed], what: "a woken person's choice: hand food from the store to whoever is at the door (goods.move); there is then no fight"}
-  seed:         {on: person, changes: [fighter.attack, fighter.defence], what: "each person's base strengths from the world file"}
+  threaten:     {"on": person, changes: [conflict.scratch_day.fights], what: "the verb attack on a person here: one squares up, to rob or to hurt; settled tonight"}
+  plan_raid:    {"on": person, changes: [conflict.scratch_day.fights], what: "the verb attack on a building that is not one's home: one makes ready to break in tonight, to take food or to set on those inside"}
+  stand_guard:  {"on": person, changes: [conflict.scratch_night.guards], what: "the face of the verb guard on a building by night: one stands at its door (the body is told the night's sleep is given up; a mark shows who stood there)"}
+  note_taking:  {"on": person, changes: [conflict.scratch_day.thefts], what: "after any move of goods caused by a taking: if the taker has no right to withdraw from the holder (claims), it is a theft; a mark of kind theft is left at the holder's spot and the taker is told that whether anyone saw is not yet known"}
+  note_seen:    {"on": person, changes: [conflict.scratch_day.seen], what: "when someone notices a theft's sign as it happens, the theft is recorded as seen, so the thief's own sign ('you think you were seen') shows"}
+  fight:        {"on": person, changes: [conflict.scratch_night.outcomes], what: "one sets on another, at a place or on a stretch of road: by strength (base by fitness, plus weapon), a guard's bonus and helpers, the victim is killed (only with aim hurt), wounded and robbed of the food they carry, or beats the attacker off; the harm goes through the form hurt, the food through goods.move, weapons wear"}
+  raid:         {"on": person, changes: [conflict.scratch_night.outcomes], what: "a break-in at night against the building's walls and door, its guards and those sleeping inside whose home it is (the woken awake, the rest asleep, the fled not counted): a share of the store's food taken, or driven off, or nothing if food was handed out at the door; a mark of kind break-in is left"}
+  raid_to_hurt: {"on": person, changes: [conflict.scratch_night.outcomes], what: "a break-in to hurt: once in, the attacker sets on each person inside in turn (operation fight) until driven out; nothing is taken"}
+  settle_night: {"on": person, changes: [conflict.scratch_night.outcomes], what: "night: today's planned fights and raids are run in order, each attacker still alive and at the place"}
+  defend:       {"on": person, changes: [conflict.scratch_night.guards, conflict.scratch_night.awake], what: "a woken person's choice in a raid: go to the door"}
+  flee:         {"on": person, changes: [conflict.scratch_night.fled], what: "a woken person's choice: slip out until it is over"}
+  raise_alarm:  {"on": person, changes: [conflict.scratch_night.awake], what: "a woken person's choice: shout; everyone sleeping in the building fights awake; the shout is an event others hear"}
+  hand_over:    {"on": person, changes: [conflict.scratch_night.handed], what: "a woken person's choice: hand food from the store to whoever is at the door (goods.move); there is then no fight"}
 queries:
-  strength:     {of: person, gives: "strength in a fight: base attack or defence by the body's fitness, plus the weapon carried", askers: [prompt, play]}
+  strength:     {of: person, gives: "strength in a fight: the body's attack or defence (facts life wrote at making) by the factor hunger puts on it, plus the weapon carried", askers: [prompt, play]}
   raids_tonight: {of: person, gives: "tonight's planned break-ins as happenings for reactions: where, by whom, the building's structure (how many acts a call allows), whether the attackers ride", askers: [reactions]}
   raid_roles:   {of: person, gives: "for one break-in, each person who might detect it and as what: watcher (stands guard there), inside (sleeps there; with a dog), neighbour (sleeps elsewhere at the place); with the base chance of each from the raid's row. Reactions rolls them through the webs", askers: [reactions]}
   is_theft:     {of: person, gives: "whether a taking from a holder by a person is a theft: no right of withdrawal by any claim on the holder or the building it is the store or door of", askers: [acts, prompt, play]}
   night_told:   {of: person, gives: "what tonight's fights and raids were, for the day's log and the record", askers: [prompt, play, record]}
-reads: [fighter.attack, fighter.defence, claims.rights, claims.homes, claims.is_own, claims.holders, households.sleeps_at, households.household_of, body.alive, body.stage, body.fitness, building.structure, building.door, building.dog, holder.goods]
+reads: [body.attack, body.defence, body.hunger, claims.rights, claims.homes, claims.is_own, claims.holders, households.sleeps_at, households.household_of, body.stage, building.built_of, building.door, building.fittings, holder.goods]
 requires:
   - {of: claims, need: "rights over a holder, whose home a building is, whether a thing is one's own", why: "what counts as theft; who defends; one cannot raid one's own house"}
   - {of: households, need: "where each person sleeps tonight", why: "who is inside a raided building"}
-  - {of: body, need: "the form hurt (a wound, a killing blow with its cause and by whom); the fact of fitness; an operation that marks a night's sleep given up", why: "a fight's outcome is the body's to apply; conflict never writes the body"}
+  - {of: body, need: "the form hurt (a wound, a killing blow with its cause and by whom); the facts attack, defence and hunger; an operation that marks a night's sleep given up", why: "a fight's outcome is the body's to apply; conflict never writes the body"}
   - {of: goods, need: "move between holders; the event goods moved with its cause; which items are food and their worth", why: "food taken in a raid or from the wounded, or handed over; theft is read off a move"}
   - {of: gear, need: "which carried item is a weapon and its strength; an operation that wears a carried piece", why: "strength in a fight; every fight wears the weapons used"}
   - {of: marks, need: "to register the kinds fight, break-in, theft, guard stood, and to leave one", why: "R11: the signs of a fight, a raided or robbed store and a guard are read from marks, not from stamps on parcels, buildings and holders"}
 announces:
-  - {event: threatened, on: person, carries: "who squared up to whom"}
-  - {event: fought, on: person, carries: "attacker, target, aim, outcome (killed, wounded, repelled), what was taken, where"}
-  - {event: raided, on: person, carries: "attacker, building, outcome (taken, repelled, handed, broke in), what was taken"}
-  - {event: alarm, on: person, carries: "who shouted, at which building"}
-  - {event: theft, on: person, carries: "who took what from which holder; shown only to those who noticed it"}
+  - {event: threatened, "on": person, carries: "who squared up to whom"}
+  - {event: fought, "on": person, carries: "attacker, target, aim, outcome (killed, wounded, repelled), what was taken, where"}
+  - {event: raided, "on": person, carries: "attacker, building, outcome (taken, repelled, handed, broke in), what was taken"}
+  - {event: alarm, "on": person, carries: "who shouted, at which building"}
+  - {event: theft, "on": person, carries: "who took what from which holder; shown only to those who noticed it"}
 reacts_to:
   - {event: goods_moved, of: goods, does: "note_taking, when the cause is a taking (the verb take, lifting another's set gear)"}
   - {event: noticed, of: senses, does: "note_seen, when the sign noticed is a theft's"}
 uses_forms:
-  - {form: hurt, on: body, why: "a wound (with the hunger it brings) or a killing blow; the body and life answer"}
+  - {form: hurt, "on": body, why: "a wound (with the hunger it brings) or a killing blow; the body and life answer"}
 answers_forms: []
 contributes:
   verbs: [attack]
   faces:
-    - {verb: guard, on: "building", what: "stand guard over a building tonight against people; watching over a field or a herd against beasts is game's, pests' and herding's face of the same verb"}
+    - {verb: guard, "on": "building", what: "stand guard over a building tonight against people; watching over a field or a herd against beasts is game's, pests' and herding's face of the same verb"}
   reaction_kinds:
     - {kind: raid, what: "a break-in at night (R19): source raids_tonight; who may detect and as what, raid_roles; sense sound; acts by the building's structure; choices defend, flee, hand over, alarm, stay; ordinary verbs also allowed: move, take, give"}
   reaction_choices:
@@ -72,8 +65,7 @@ contributes:
   rows: {reaction_kinds: 1, marks: 4, signs: 14, frame_lines: 1, manual: 2, params: 6}
   steps:
     - {when: night, name: fights, what: "fights and raids are settled", after: [reactions.night]}
-  seed:
-    - {name: seed, what: "base strengths", after: [body.seed]}
+  seed: []
 gaps:
   - "Nothing follows a theft or a killing in society: no penalty, no feud, no outlawry; only what people come to know."
   - "A wound never heals (the body's gap); conflict only asks for it."

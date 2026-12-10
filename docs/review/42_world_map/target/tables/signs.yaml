@@ -1,0 +1,50 @@
+table: signs
+owner: senses
+what: "One possible sign of a state, a happening or a mark: its sense, its words, the named condition under which it holds, how plain it is, and who may read it. One row shape for every feature. Rows come in bundles: a feature registers a bundle for a subject, with the query that builds the bundle's context. Each observer meets each row on its own through the one noticing rule."
+row:
+  id:      {type: "bundle.name", required: true, what: "stable and unique (herding.slaughter.bellow). Whatever matches a sign matches this id, never its words: the book's sightings, memory's 'already known as it is', tests"}
+  when:    {type: "a named condition of the bundle's context", required: true, what: "the bundle's feature declares its conditions by name beside its context query (ripe, grazed bare, a break within two days, snow lying); a row cites one or several. No code in a row"}
+  sense:   {type: "sight | sound | smell | touch", required: true, what: "which web carries it; touch is read only at the spot"}
+  words:   {type: "a template over the context's named values", required: true, what: "one sentence in the words of someone who sensed it; reads only what the state holds"}
+  own:     {type: "a number, or a named value of the context", required: false, what: "how plain it is in itself, 1 unless set; above 1 for what is plain from far off. For a row that reads a mark, the mark's plainness now. The chance comes from the rule, never from the row"}
+  base:    {type: "0 to 1", required: false, what: "a base chance, 1 unless set; kept for old rows, not to be set on a new one (the guide)"}
+  reach:   {type: "near | around | attended | carried", required: false, what: "near: a close look at the spot; around: the spot and next door; attended: only when one attends to its subject or place (ambient lines, a heap counted, a peek into a house); carried (the default): as far as its sense carries"}
+  time:    {type: "day | night | dawn", required: false, what: "night: sensed in the dark from where one sleeps; dawn: met on waking"}
+  who:     {type: "list of scope names (tables/sign_scopes)", required: false, what: "who may read it: the doer, others, those inside; one who knows the thing, who set it, a stranger to it; one who knows a craft, one who does not"}
+  knack:   {type: "a craft", required: false, what: "read twice as often by one practised at it, half as often by one who is not (a factor of tables/sign_scopes)"}
+  eye:     {type: bool, required: false, what: "read through one's eye for the land"}
+  tags:    {type: "list of tags", required: false, what: "what it is about (food, danger, animals, travel, season, farming, place); matched to what matters to a person, to order what they notice"}
+  leaves:  {type: "a typed reading: land (what, state) | thing (glimpse or close) | craft seen (craft, doer) | a death", required: false, what: "what noticing it tells a receiver beyond its words; the receiver decides what the person then knows"}
+  on_ground: {type: bool, required: false, what: "a sign of something lying on the ground: lying snow hides it (an input of the sight rule)"}
+  routine: {type: bool, required: false, what: "for a row of an event bundle: too ordinary to be noticed by chance (work, making, storing, giving); read only by one it concerns or who attends to its subject. Was the list ROUTINE"}
+  kind_of_sense: {type: "doer | nearby | lingering | conditional", required: false, what: "which of the guide's four kinds the row is; a check that a bundle covers what it should"}
+bundle:      # senses' record `bundle` on the table (features/senses.yaml): subject, context query, spot
+  subject: "a type and kind (a field parcel, a herd, a building, a body, a heap, remains, the place for the sky), an event name (the event's words are its sign rows: R23), or a mark kind (the lingering rows)"
+  context: "a query of the registering feature. Several features may each register a bundle for one subject (a person's look: body, life, roads, herding, game, gear, conflict, households each give their own rows from their own state)"
+  spot:    "parcel, building, place, or the body. For an event bundle this replaces EVENT_EXTENT (whole place, building, parcel)"
+attached:
+  - {by: book, column: sighting, what: "names a row of tables/sightings: noticing this sign is a sighting of the run, frost, the river rising, rats; set by the sign's own feature"}
+contributors: [weather, land, woods, foraging, game, fishing, waters, pests, farming, herding, structures, fire, goods, processing, gear, body, life, roads, conflict, households, talk, senses]
+replaces: ["signs (the central rows)", "the wild's two helper row shapes", "the covers' ambient tuples", "EVENT_EXTENT", "perceive.py ROUTINE", "a row's condition and words as code", "the registry slots signs.place, signs.parcel, signs.parcel_context, signs.facts, signs.kill_reading and when"]
+order: "bundles in the order of their names (feature.bundle), rows in the order written; this fixes each sign's id and the order of the gatherer's draws. A bundle may say `after` another where one context reads what another left; none does today"
+central_rows_moved:      # the 268 rows of the 18 bundles in signs.py, by the feature whose state each reads
+  SKY:     {rows: 33, to: {weather: 33}}
+  WILD:    {rows: 43, to: {woods: 15, game: 8, foraging: 7, fishing: 6, land: 6, waters: 1}, note: "by the stock kind each row reads: trees, young growth, dead wood, the axe and the charcoal clamp (woods); game; wild plants; fish and the shallows; stone, ore and brine (land); ice"}
+  PASTURE: {rows: 9,  to: {land: 6, herding: 3}, note: "grass grazed bare is the grass stock's (land); dung lying is herding's"}
+  PERSON:  {rows: 27, to: {body: 14, life: 5, roads: 2, gear: 2, herding: 2, game: 1, households: 1}, note: "hunger, wounds, cold, a night out, raw food, the load (body); with child, a baby, childbed, failing with age (life); just arrived, travelling gear (roads); a weapon or tools carried (gear); beasts led, blood from a slaughter (herding); blood from a kill (game); a child minded (households)"}
+  THING:   {rows: 76, to: {life: 33, goods: 25, fishing: 7, game: 7, processing: 4}, note: "bodies, bones and graves (life); heaps, bundles, what weather does to goods, a thing at a door, hidden or buried (goods); wicker traps (fishing); snares (game); meat or fish drying in the open (processing)"}
+  CARCASS: {rows: 20, to: {life: 16, game: 4}, note: "remains are life's; the reading of what killed it is game's"}
+  NIGHT:   {rows: 17, to: {conflict: 17}, note: "what the woken sense of a break-in: the bundle of conflict's reaction kind"}
+  FIGHT:   {rows: 6,  to: {conflict: 6}}
+  RAID:    {rows: 3,  to: {conflict: 3}}
+  THEFT:   {rows: 3,  to: {conflict: 3}}
+  GUARD:   {rows: 2,  to: {conflict: 2}}
+  DOGS:    {rows: 1,  to: {conflict: 1}}
+  HUNTED:  {rows: 5,  to: {game: 5}}
+  FIRE:    {rows: 7,  to: {fire: 7}}
+  BROKE:   {rows: 4,  to: {structures: 4}}
+  BURIAL:  {rows: 7,  to: {life: 7}}
+  BIRTH:   {rows: 1,  to: {life: 1}}
+  WAY:     {rows: 4,  to: {roads: 4}}
+  totals:  {life: 62, weather: 33, conflict: 32, game: 25, goods: 25, woods: 15, body: 14, fishing: 13, land: 12, foraging: 7, fire: 7, roads: 6, herding: 5, structures: 4, processing: 4, gear: 2, waters: 1, households: 1}
+also_moved: "the covers' ambient lines (land, reach attended); glimpses of where someone spent the day (body, from the event acted); every event's words (the event's own feature); the wild's about 290 rows (game, fishing, foraging, pests: area C)"

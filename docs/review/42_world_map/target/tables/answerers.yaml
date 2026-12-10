@@ -1,0 +1,13 @@
+table: answerers
+owner: access
+what: "who answers the three access questions in a world with society loaded: a row a feature, a question and (for means) a purpose"
+row:
+  question: {type: "may | means | shelter", required: true}
+  purpose:  {type: "a row of tables/access_words, for means; a use, for may", required: false, what: "left out: every purpose or use"}
+  feature:  {type: "a society feature", required: true}
+  answer:   {type: "function (the question's arguments, the answer so far) -> an answer", required: true, what: "access starts from its default and folds the answerers over it in order; for `may` an answerer can only turn yes into no"}
+  after:    {type: "list of feature", required: false}
+attached: []
+contributors: [claims, households, book]
+replaces: []
+order: "derived from after; expected: may: claims. means: households (which holders a member draws on and puts into), then book (order, what is held back, shares). shelter: households (allotting beds), then claims (who may be let in)"

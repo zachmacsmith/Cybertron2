@@ -6,7 +6,7 @@ size: {lines: 450, note: "rough, from moves/C.yaml: placing the kinds 150, their
 
 records:
   plant_stand:
-    on: stock
+    "on": stock
     when: "the stock's kind is a row of tables/wild_plants"
     fields:
       peak:      {level: state, type: number, what: "the stand's capacity at the peak of its season, from the parcel's cover, ecosystem, wetness, fertility and the coast"}
@@ -29,17 +29,18 @@ reads:
   - parcel.cover
   - parcel.ecosystem
   - parcel.fertility
-  - parcel.wet
-  - parcel.position
+  - parcel.wetness
+  - parcel.ground
   - parcel.size
-  - place.degree_days
-  - woods.mast_year
+  - place.warmth_sum
+  - mast_year.level
+  - land.stocks_at
   - pests.level
 
 requires:
   - {of: land, need: "the one regrowth rule takes a stock kind's registered rate: a season's share of a peak, a rot, and a yearly factor", why: "wild plants grow by the land's rule (R2); foraging supplies only the numbers"}
   - {of: woods, need: "acorns and beech mast as woods' stocks, with rows in tables/wild_plants that woods contributes; the year's mast", why: "tree-borne food is the trees' (R2, R14); gathering it is the same act"}
-  - {of: weather, need: "degree days since the year's turn as a fact of the place", why: "a spring kind's year (R6)"}
+  - {of: weather, need: "degree days since the year's turn as a fact of the place (place.warmth_sum)", why: "a spring kind's year (R6)"}
   - {of: pests, need: "the fungus level at a place", why: "mushrooms' year follows it"}
   - {of: goods, need: "make goods in hands", why: "what is gathered"}
   - {of: body, need: "form sicken and form kill on a person's body", why: "poison"}
