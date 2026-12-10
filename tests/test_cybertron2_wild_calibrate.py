@@ -143,11 +143,12 @@ def test_a_wattle_house_wears_in_frost_and_a_gale_can_hole_it(generated, monkeyp
 
 def test_a_shut_worn_house_keeps_the_fox_out_and_a_holed_one_does_not():
     b = {"structure": "wattle", "condition": 2, "level": 4}
-    assert not WGR.gaps_pass(b, "fox")
+    s = {"buildings": {"h": b}}
+    assert not WGR.gaps_pass(s, "h", "fox")
     b["level"] = 3
-    assert not WGR.gaps_pass(b, "fox") and WGR.gaps_pass(b, "stoat")             # gappy: the stoat through, not the fox
+    assert not WGR.gaps_pass(s, "h", "fox") and WGR.gaps_pass(s, "h", "stoat")             # gappy: the stoat through, not the fox
     b["level"] = 2
-    assert WGR.gaps_pass(b, "fox")                                              # holed: a hole a fox can use
+    assert WGR.gaps_pass(s, "h", "fox")                                         # holed: a hole a fox can use
 
 
 def test_a_camp_is_flattened_by_a_gale_about_half_the_time(generated):  # noqa: F811

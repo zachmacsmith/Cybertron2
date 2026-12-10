@@ -327,11 +327,9 @@ def test_salt_fish_keeps_at_its_base_in_a_tub_and_worse_out_of_brine():
 
 def test_vermin_take_by_where_the_grain_lies_and_a_cat_cuts_mice_more_than_rats():
     assert SR.exposure("floor", "rats") / SR.exposure("chest", "rats") == pytest.approx(5.0)
-    b = {"stock": "x", "fittings": {}}
-
     class _W:
-        s = {"containers": {"x": {"goods": {"cat": 1}}}, "wild": {}}
-    assert WVE._stops(b, "voles and mice", _W) < WVE._stops(b, "rats", _W)
+        s = {"buildings": {"b": {"stock": "x", "fittings": {}}}, "containers": {"x": {"goods": {"cat": 1}}}, "wild": {}}
+    assert WVE._stops(_W, "b", "voles and mice") < WVE._stops(_W, "b", "rats")
 
 
 def test_a_village_of_chests_shows_less_exposed_store_than_one_of_floors():
