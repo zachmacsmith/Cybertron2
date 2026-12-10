@@ -13,7 +13,6 @@ from dataclasses import dataclass, field
 
 from cybertron2.engine.features.farming import api as FM
 from cybertron2.engine.data import PHYSICS, TECHNIQUES
-from cybertron2.capacity import rotation as RO
 from cybertron2.capacity import cal as CAL
 from cybertron2.capacity.food import EDIBLE
 from cybertron2.engine import outcomes as OC
@@ -67,7 +66,7 @@ def fields(ctx, par):
     ground = 1.0 if lv.name in ("best", "ceiling") else FM.ground_mult(ctx.w.p, ctx.w, par["id"])
     if par["id"] in ctx.as_field:
         ground = float(CLEARING.get("fertility", {}).get(par["cover"], 1.0))
-    yr = RO.best_year(ctx.window, ctx.year, lv, ground=ground, cal=list(ctx.cal(par["node"])), worth=ctx.worth_of, oxen_ok=ctx.reach.oxen >= 2
+    yr = FM.best_year(ctx.window, ctx.year, lv, ground=ground, cal=list(ctx.cal(par["node"])), worth=ctx.worth_of, oxen_ok=ctx.reach.oxen >= 2
                       and ctx.reach.knows("plough"), crops_ok=tuple(ctx.reach.seed) or ("grain",), base=FM.base(par))
     out = {}
     for day, good, q in yr.harvests:
@@ -106,7 +105,7 @@ def _gatherers(key):
 def _per_unit(ctx, t, d, S, K, b=1.0):
     """Food a unit of work at stock S: the mean of the act's own outcome (yields.dist), with the best tool and weapon the level and
     the world reach."""
-    tm = RO.tool_mult(t, ctx.level.tools) if d.get("tools") else 1.0
+    tm = FM.tool_mult(t, ctx.level.tools) if d.get("tools") else 1.0
     wpn = d.get("weapon") or {}
     armed = ctx.reach.tool("crude") and ("crude weapon" in ctx.reach.goods or "timber" in ctx.reach.goods) and ctx.level.tools != "bare"
     weapon = float(wpn.get("armed" if armed else "none", 1.0)) if wpn else 1.0

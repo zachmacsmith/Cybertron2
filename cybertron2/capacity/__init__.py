@@ -12,7 +12,7 @@ numbers change, capacity follows.
 Modules:
 - levels.py    the named levels (bare, as it stands, worked, best, ceiling) as knobs, and what a world can reach (technology)
 - food.py      what a good is worth eaten, by the fittings at hand (a search over the engine's food techniques), and how fast it spoils
-- rotation.py  a field's year under a level: the best sequence of crops and fallow, its steady-state soil, yield and work
+- (rotation)   a field's year under a level is farming's projection (engine/features/farming/projection.py, DA-25 item 4)
 - sources.py   the registry of food sources; each turns a parcel (or herd) into flows with a daily profile and the work they take
 - model.py     the year simulated (stores, spoilage, the lean season), people supported, the labour share, the buffer, a run's horizon
 - space.py     by node, the whole region, and what a short node could draw from a neighbour over the road

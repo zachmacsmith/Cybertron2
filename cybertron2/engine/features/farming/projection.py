@@ -1,4 +1,6 @@
-"""A field's year under a level (D4-102): the sequence of crops and rest, its steady-state soil, harvests and work.
+"""Farming's projection (DA-25 item 4; moved from capacity/rotation.py): a field's year under a level (D4-102), the sequence of crops
+and rest, its steady-state soil, harvests and work. The capacity model asks this (best_year, and the work a crop takes: crop_work,
+tool_mult) and none of farming's formula pieces.
 
 Everything about the year comes from the engine: each sowing is run night by night through farm.grow_night (D4-106) by the
 world's calendar, so when a crop ripens, how much a late sowing gives and whether the cold takes it are the engine's own; a crop's
@@ -14,8 +16,9 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from cybertron2.engine.features.farming import api as FM
+from cybertron2.engine.features.farming import farm as FM
 from cybertron2.engine.data import CROPS, PHYSICS, TECHNIQUES
+from cybertron2.engine.features.weather import api as EV
 
 F = PHYSICS["farming"]
 
@@ -164,3 +167,29 @@ def best_year(window, year, level, ground=1.0, worth=lambda g: 1.0, oxen_ok=Fals
     food, plan, harvests, gross, fert = best
     n = len(harvests)
     return Year(plan=plan, harvests=harvests, gross=gross, work=n * work_crop, fertility=round(fert, 4), dung=n * dung_crop)
+
+
+def ripening(w, pid, node) -> list:
+    """Each crop standing on a parcel, from now (its own nights, D4-106), with the day it ripens, or None if the frost takes it
+    first: [(crop, day)]. The cold is where the field is (D4-111)."""
+    out = []
+    for _, _, c in FM.standing(w, pid):
+        c = FM.started(c, w.d)                                             # its own nights from now (D4-106)
+        r = w.d if c.get("progress", 0.0) >= 1.0 else FM.projected_ripe(c, lambda d: w.calendar(d)["season"],
+                                                                         lambda d, n=node: EV.cold(w, n, d), w.d, w.p["farming"])
+        out.append((c, r))
+    return out
+
+
+def first_sowing(w, node):
+    """Days from now to the first sowing of grain at a place that gives at least half a crop, its growing included; None if none
+    does within two years."""
+    year = w.year_days()
+    f = w.p["farming"]
+    season_of = lambda d: w.calendar(d)["season"]                              # noqa: E731
+    g = FM.grow_days(year, "grain")
+    for k in range(2 * year):                                              # the first sowing that gives at least half a crop
+        days, mult, _ = FM.season_run("grain", w.d + k, season_of, g, f, cold_of=lambda d: EV.cold(w, node, d), horizon=year)
+        if days is not None and mult >= 0.5:
+            return k + days
+    return None

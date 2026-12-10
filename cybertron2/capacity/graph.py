@@ -20,7 +20,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 from cybertron2.engine.data import FITTINGS, ITEMS, ROOMS, TECHNIQUES
-from cybertron2.capacity import rotation as RO
+from cybertron2.engine.features.farming import api as RO
 
 KINDS = ("fixed", "pool", "stock", "chance", "milk", "break")     # yield kinds read here as processes
 ELSEWHERE = {"crop": "rotation.py (a plot's year)", "sow": "rotation.py", "tend": "rotation.py (weeding)",

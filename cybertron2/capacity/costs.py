@@ -17,7 +17,8 @@ import math
 
 from cybertron2.capacity import keeps as CAP
 from cybertron2.engine.data import CLEARING, FITTINGS, ITEMS, PHYSICS, ROOMS, TECHNIQUES
-from cybertron2.capacity import food as FD, rotation as RO
+from cybertron2.capacity import food as FD
+from cybertron2.engine.features.farming import api as RO
 from cybertron2.capacity import cal as CAL
 from cybertron2.capacity import graph as GRA
 from cybertron2.engine.features.building import api as BL

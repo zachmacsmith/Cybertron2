@@ -321,29 +321,21 @@ def first_harvest(w, nodes=None, level=None) -> dict:
     """Days from now to the first crop the people bring in: a standing crop that ripens before the frost, or the next sowing's."""
     year = w.year_days()
     best, lost = None, []
-    f = w.p["farming"]
-    season_of = lambda d: w.calendar(d)["season"]                              # noqa: E731
-    at = lambda n: (lambda d: EV.cold(w, n, d))                                    # noqa: E731  the cold where the field is (D4-111)
     for pid, par in w.s["parcels"].items():
         if nodes is not None and par["node"] not in nodes:
             continue
-        for _, _, c in FM.standing(w, pid):
-            c = FM.started(c, w.d)                                             # its own nights from now (D4-106)
-            ripe = FM.projected_ripe(c, season_of, at(par["node"]), w.d, f) if c.get("progress", 0.0) < 1.0 else w.d
+        for c, ripe in FM.ripening(w, pid, par["node"]):                      # from now, by its own nights (farming's)
             if ripe is None:
                 lost.append({"parcel": pid, "ripe_in": None, "frost_in": None, "left": round(float(c.get("left", 0)), 1)})
                 continue
             if c.get("left", 0) > 0 and (best is None or max(0, ripe - w.d) < best):
                 best = max(0, ripe - w.d)
-    g = FM.grow_days(year, "grain")
     sown = None
     field_nodes = sorted({p_["node"] for p_ in w.s["parcels"].values() if p_["cover"] == "field" and (nodes is None or p_["node"] in nodes)})
     for n in field_nodes or sorted(n for n in w.s["nodes"] if nodes is None or n in nodes):
-        for k in range(2 * year):                                              # the first sowing that gives at least half a crop
-            days, mult, _ = FM.season_run("grain", w.d + k, season_of, g, f, cold_of=at(n), horizon=year)
-            if days is not None and mult >= 0.5:
-                sown = k + days if sown is None else min(sown, k + days)
-                break
+        k = FM.first_sowing(w, n)                                              # the first sowing that gives at least half a crop
+        if k is not None:
+            sown = k if sown is None else min(sown, k)
     sown = sown if sown is not None else 2 * year
     return {"standing": best, "sown": sown, "first": min(x for x in (best, sown) if x is not None), "lost_to_frost": lost}
 
@@ -379,10 +371,7 @@ def run_horizon(w, level, days, nodes=None) -> dict:
     for pid, par in w.s["parcels"].items():
         if nodes is not None and par["node"] not in nodes:
             continue
-        for _, _, c in FM.standing(w, pid):
-            c = FM.started(c, w.d)                                             # its own nights from now (D4-106)
-            r = w.d if c.get("progress", 0.0) >= 1.0 else FM.projected_ripe(c, lambda d: w.calendar(d)["season"],
-                                                                                 lambda d, n=par["node"]: EV.cold(w, n, d), w.d, w.p["farming"])
+        for c, r in FM.ripening(w, pid, par["node"]):                         # from now, by its own nights (farming's)
             if r is None or r - w.d >= days:
                 continue
             ripe = r - w.d
