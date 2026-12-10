@@ -35,14 +35,14 @@ def test_split_herds_get_their_own_tags_and_a_name_is_known_to_the_household():
     new = HO.break_off(w, w.s["herds"][h1]["node"], h1, {"cows": 1})
     assert w.s["herds"][new]["tag"] == "H2" and w.s["herds"][new]["name"].endswith("(H2)")
     here = Here(w, "Ivo")
-    assert here.herd("H2") == new and here.herd("the herd (H1)") == h1
+    assert HG.herd_meant(here, "H2") == new and HG.herd_meant(here, "the herd (H1)") == h1
     out = V.do(here, Mind(w, "Ivo"), {"do": "name", "thing": "H2", "as": "the Brook strays"})
     assert out.startswith("You named H2") and TG.names_of(w, "Margery").get("H2") == "the Brook strays"
-    assert Here(w, "Margery").herd("the Brook strays") == new
+    assert HG.herd_meant(Here(w, "Margery"), "the Brook strays") == new
     assert TG.render(w, "Margery", "cows on the Common (H2)") == "cows on the Common (H2: the Brook strays)"
     h = w.s["herds"][h1]
     HO.part(w, h["node"], h1, new, {r: int(h.get(r, 0)) for r in HO.ROLES}, float(h.get("in_milk", 0.0)))   # all driven into H2
-    assert Here(w, "Ivo").herd("the Hobb cattle") == new                       # by name, the group that has beasts in it
+    assert HG.herd_meant(Here(w, "Ivo"), "the Hobb cattle") == new                      # by name, the group that has beasts in it
 
 
 def test_a_thing_lying_about_is_tagged_and_taken_by_its_tag():

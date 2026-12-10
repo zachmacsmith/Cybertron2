@@ -249,7 +249,10 @@ READS = {  # per record kind: places that reach it from outside its owner
 # core files both imported by a feature module and importing one (rule R3: a floor file names no feature, no feature imports a caller
 # file); at 74de9e899, 16: agreements, book, bots_livelihood, here, knowledge, layout, lore, memory, night, perceive, process, renewal,
 # signs, things, verbs, world. The target is 0.
-OTHER = {"two-way core modules": 16, "imports inside functions": 276, "wild imports out of its folder": 108, "modules wild imports": 32, "wild slot kinds": 19,
+# imports inside functions 276 -> 277 (DA-25 2a): herding's interface loads its new place module on first use, as its other behaviour
+# modules are; the wild's imports out of its folder 108 -> 110: its acts and signs ask herding for the herds where one is
+# (the modules it imports stay 32: herding's interface was already among them).
+OTHER = {"two-way core modules": 16, "imports inside functions": 277, "wild imports out of its folder": 110, "modules wild imports": 32, "wild slot kinds": 19,
          "core reads of the packages": 41,
          "woods imports out of its folder": 7, "modules woods imports": 7, "woods slot kinds": 5}
 
@@ -258,7 +261,7 @@ OTHER = {"two-way core modules": 16, "imports inside functions": 276, "wild impo
 # and modules outside the engine importing it; the names they use; the outside modules importing any module of it but its public
 # interface (every importer, until it has one); reads of its records from outside the folder. Each only falls.
 FEATURES = {
-    "herding": {"core": 9, "features": 6, "outside": 0, "names": 37, "past interface": 0, "reads": 16},   # core 10 -> 9, features 4 -> 5: roads.py, which leads oxen on the road, moved into features/roads (its own folder); features 5 -> 6: roads/signs.py asks herding whether a party leads a pack ox
+    "herding": {"core": 9, "features": 9, "outside": 0, "names": 41, "past interface": 0, "reads": 15},   # DA-25 2a: the herds where one is asked of herding with the place view (place.py), not of here.py: names 37 -> 41 (herds_here, herd_meant, herd_tag, tagged_here, herd_home, pack_ox, led... replace at, find, place, by_tag, tag_of, leading, pack_ox_for read by here.py), features 6 -> 9 (farming's signs, the wild's acts and signs asked the place view before), reads 16 -> 15; core 10 -> 9, features 4 -> 5: roads.py, which leads oxen on the road, moved into features/roads (its own folder); features 5 -> 6: roads/signs.py asks herding whether a party leads a pack ox
     "farming": {"core": 13, "features": 8, "outside": 7, "names": 41, "past interface": 0, "reads": 0},   # herding's husbandry and signs (item 2); names 45 -> 46: the seed step out of world (seed_soil, seed_field for normalise_crop), seed_soil goes with the state move
     "building": {"core": 11, "features": 4, "outside": 3, "names": 52, "past interface": 0, "reads": 281},   # names 46 -> 52: a fitting's wear moved in (QA-94), verbs asks six of its names through the interface where it imported engine/wear.py
     "waters": {"core": 2, "features": 3, "outside": 1, "names": 6, "past interface": 0, "reads": 0},   # water bodies carved (QA-94): before, engine/waters.py, 9 importers, 5 names, 8 reads of s["waters"] outside it
