@@ -25,6 +25,7 @@ updated: "2026-12-09"
 - [[QA-68 Which feature is the second package, and how much of it moves|Which feature is the second package, and how much of it moves (QA-68)]]
 - [[QA-103 Building's record private|Building's record private (QA-103)]]
 - [[QA-104 The wide interfaces narrowed and the tools' projection entries|The wide interfaces narrowed and the tools' projection entries (QA-104)]]
+- [[QA-105 Tests behind the interfaces and each feature's ceilings in its folder|Tests behind the interfaces and each feature's ceilings in its folder (QA-105)]]
 - [[LA-14 The woods cannot be uninstalled yet|The woods cannot be uninstalled yet (LA-14)]]
 - [[LA-16 The woods' table|The woods' table (LA-16)]]
 - [[OV-24 A5 (the engine reads the built world), schema first|A5 (the engine reads the built world), schema first (OV-24)]]
