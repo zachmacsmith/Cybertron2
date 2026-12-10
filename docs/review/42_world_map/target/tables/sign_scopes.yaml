@@ -12,7 +12,7 @@ order: "none"
 rows:
   doer:      {kind: may read, by: senses, answer: "the context names the person among its doers"}
   others:    {kind: may read, by: senses, answer: "the context does not"}
-  inside:    {kind: may read, by: senses, answer: "the person sleeps in the sign's building (body.slept_at): always there, no web"}
+  inside:    {kind: may read, by: senses, answer: "the person sleeps in the sign's building (body.sheltered_at): always there, no web"}
   knows_thing:  {kind: may read, by: memory, answer: "the person knows this thing (was `seen`)"}
   own_thing:    {kind: may read, by: memory, answer: "the person knows it as one they set or left (was `setter`; memory hears the events set and left)"}
   stranger:     {kind: may read, by: memory, answer: "the person does not know it"}

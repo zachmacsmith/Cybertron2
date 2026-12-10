@@ -30,7 +30,7 @@ queries:
   delivered:  {of: person, gives: "what reached a person today, by sign id and how", askers: [reactions, record, play]}
   attending:  {of: person, gives: "what a person attends to today and what it resolved to", askers: [acts, prompt, record]}
   could_sense: {of: "a spot and a sense", gives: "who at a place could sense something at a spot, and how well: webs.reaches joined with where each person was", askers: [reactions, record]}
-reads: [senses.scratch_day.attention, senses.scratch_day.facts, senses.scratch_day.delivered, webs.lets_through, webs.carry, webs.open_air, webs.reaches, body.at, body.slept_at, run.events, run.day]
+reads: [senses.scratch_day.attention, senses.scratch_day.facts, senses.scratch_day.delivered, webs.lets_through, webs.carry, webs.open_air, webs.reaches, body.at, body.sheltered_at, run.events, run.day]
 requires:
   - {of: row, need: "tables/signs: every sign row, in bundles, each bundle with its subject, context query and spot", why: "the only way senses learns of a feature (P2)"}
   - {of: row, need: "tables/sign_scopes: named tests and factors on a person and a sign (doer, others, inside; knows the thing, set it, a stranger to it; knows the craft, does not, practised at it; the eye for the land; what matters to this person)", why: "who may read a row and how well is the mind's or the sign's owner's to say; senses asks by name"}
@@ -38,7 +38,7 @@ requires:
   - {of: kernel, need: "the scope (what is at a place: things by type and kind, who is there), today's events at a place with their typed payloads, keyed draws", why: "replaces the place view (here.py): a context query is handed the scope and asks its own feature"}
   - {of: webs, need: "lets_through, carry, open_air, reaches", why: "the sense's part of the rule (R17)"}
   - {of: acts, need: "the event acted with the site, the craft, what the work draws on (game, plants, a herd, plain work) and the parcels crossed on the way; a call to senses.attend when an act whose row attends is done", why: "presence: where a person was today and what they did there. Senses derives it from today's events; nobody keeps a second whereabouts record"}
-  - {of: body, need: "the link slept_at", why: "those who sleep in a building are always there for its signs; where one senses from in the night"}
+  - {of: body, need: "the link sheltered_at", why: "those who sleep in a building are always there for its signs; where one senses from in the night"}
 announces: []
 reacts_to: []
 uses_forms: []
@@ -52,7 +52,7 @@ contributes:
     - {when: dawn, name: dawn, what: "gather at each place; dawn noticing; hand over", after: [day.dawn]}
     - {when: evening, name: evening, what: "gather; evening noticing and the attended subject; hand over", after: [acts.done]}
   seed: []
-imports_no_feature: "senses names: the kernel (scope, events, draws), the floor (webs; body's slept_at link is a kernel link) and the caller acts. Every feature it touches is reached through a row that feature registered: a sign bundle (its context query), a scope, a receiver. Today's imports that go: farming, herding, building, roads, life, processing, weather (signs.py); knowledge, lore, layout, things, tags, minds (perceive.py); the package hooks signs.place, signs.parcel, signs.parcel_context, signs.facts, signs.practised and signs.kill_reading (all become bundles or scopes)."
+imports_no_feature: "senses names: the kernel (scope, events, draws), the floor (webs; body's sheltered_at link is a kernel link) and the caller acts. Every feature it touches is reached through a row that feature registered: a sign bundle (its context query), a scope, a receiver. Today's imports that go: farming, herding, building, roads, life, processing, weather (signs.py); knowledge, lore, layout, things, tags, minds (perceive.py); the package hooks signs.place, signs.parcel, signs.parcel_context, signs.facts, signs.practised and signs.kill_reading (all become bundles or scopes)."
 gaps:
   - "A sign of a raid as it happens reaches only those reactions wakes; neighbours not woken learn of it from the break-in mark next morning."
   - "Sickness and old age before a death show nothing, because the state holds nothing (body's and life's gaps)."

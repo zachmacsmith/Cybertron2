@@ -2,11 +2,9 @@
 # Almost everything the three sense webs read is already declared by the owners of the types, so it is read, not asked for
 # again: parcel.cover, parcel.crop_high, parcel.smoke, stretch.cover, stretch.smoke, the day's conditions on place and stretch
 # (rain, snowfall, fog, wind, storm, snow_lying), stock.amount and stock.capacity (fullness, for a felled wood), the links
-# next_to and leads_to on parcel, stretch and place, and body.slept_at. Loudness is webs' own day scratch, filled from events.
-fields:
-  - {type: stretch, field: crop_high, level: fact, unit: "yes or no", writers: [world_build], default: false, why: "the sight web's rule is one rule for a parcel and a stretch (R17: the road uses the same rule with stretches as steps); a stretch through farmland has no crop of its own today, so the fact is declared with its default and no writer but the world's making"}
-links:
-  - {type: mark, name: on, to: building, why: "a mark on a made thing (a written line, a break, a break-in) ends with its bearer; declared here beside mark.at so structures can ask what is written on a building. Mine to declare; listed so areas D and F see it"}
+# next_to and leads_to on parcel, stretch and place, and body.sheltered_at. Loudness is webs' own day scratch, filled from events.
+fields: []
+links: []
 needs_not_expressible_as_a_field:      # said in each feature's `requires`; gathered here for the second round
   - {of: acts, need: "the event acted carries the site, the craft, what the work draws on, and the parcels crossed; acts calls senses.attend for an act whose verb row attends; acts' craft rows take senses' column `presence`"}
   - {of: kernel, need: "tables/events rows can carry webs' attached record `noise`; today's events are readable at a place with their payloads"}

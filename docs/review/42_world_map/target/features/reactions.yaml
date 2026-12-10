@@ -14,7 +14,7 @@ operations:
 queries:
   tonight:   {of: place, gives: "tonight's happenings and who was woken by each, for the day's log", askers: [play, record, prompt]}
   call_for:  {of: person, gives: "the call put to one person: what they sensed, how many acts, the choices with each choice's words from its row, who is with them", askers: [prompt, play]}
-reads: [reactions.scratch_night.happenings, reactions.scratch_night.calls, senses.chance, senses.roll, webs.reaches, body.slept_at, body.at]
+reads: [reactions.scratch_night.happenings, reactions.scratch_night.calls, senses.chance, senses.roll, webs.reaches, body.sheltered_at, body.at]
 requires:
   - {of: row, need: "tables/reaction_kinds: each kind with its source query, roles, acts, choices, the verbs also allowed and its sign bundle", why: "the only way reactions learns of a feature (P2)"}
   - {of: senses, need: "chance and roll: the one rule for a named sense, plainness and spot, at night", why: "detection is noticing; there is no second rule"}
@@ -31,7 +31,7 @@ contributes:
     - {when: nightfall, name: plan, what: "gather, detect and call (conflict and play refer to it as reactions.night and reactions.plan: one step)", after: [day.nightfall, marks.fade]}
     - {when: nightfall, name: answer, what: "the answers are done, in the order of the happenings", after: [play.ask_night]}
   seed: []
-imports_no_feature: "reactions names the kernel, the floor's webs and the callers senses, acts, play and prompt. Conflict, roads, herding and fire are reached only through their rows in tables/reaction_kinds (a source query, a roles query, an operation per choice, a sign bundle). Today's imports that go: signs (the NIGHT rows are conflict's bundle), things (the rule is senses'), verbs, here, night.sleeping_places (body.slept_at), data.FUSE."
+imports_no_feature: "reactions names the kernel, the floor's webs and the callers senses, acts, play and prompt. Conflict, roads, herding and fire are reached only through their rows in tables/reaction_kinds (a source query, a roles query, an operation per choice, a sign bundle). Today's imports that go: signs (the NIGHT rows are conflict's bundle), things (the rule is senses'), verbs, here, night.sleeping_places (body.sheltered_at), data.FUSE."
 gaps:
   - "A house fire is a registered kind with no source: no fire breaks out in the night except a smoke room's, which burns without a call. A beast at the fold, a flood and a birth are not kinds."
   - "Events inside one night have an order but no clock: a call allows a number of acts, not a time."

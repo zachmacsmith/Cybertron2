@@ -1,0 +1,97 @@
+issues:
+  "type:run#1": {status: resolved, by: R23, how: "one counter, run.next_id, moved only by kernel.make and kernel.announce (features/kernel.yaml); no feature makes an id"}
+  "type:run#2": {status: resolved, by: "types/run.yaml", how: "run.salt is a declared structure field, written only by kernel.set_salt"}
+  "type:run#3": {status: resolved, by: R23, how: "an event is a row of tables/events.yaml with a typed payload checked on every announce; an act's extras are the typed payload of `acted`. No free keys"}
+  "type:run#4": {status: resolved, by: P8, how: "there is no night record: each feature declares scratch_night, which the kernel blanks at nightfall and the generated schema includes; record.nights assembles a night for a reader"}
+  "type:run#5": {status: resolved, by: R11, how: "the key goes; goods leaves a one-day mark at the building when goods are put into another's store (moves/H.yaml top_level left)"}
+  "feature:acts#1": {status: resolved, by: R20, how: "tables/verb_faces.yaml: a generic verb takes any number of faces, each registered by its feature against a target's type and kind; two for one target fail at load"}
+  "feature:acts#2": {status: resolved, by: R20, how: "try is life's verb row (tables/verbs.yaml contributors); acts holds only the nine generic verbs and rest"}
+  "feature:acts#3": {status: resolved, by: "moves/H.yaml", how: "verbs.py is split among 22 features with rough lines; acts keeps about 400 and no handler of its own"}
+  "feature:acts#4": {status: resolved, by: R20, how: "tables/verbs.yaml: one row a verb, contributed by its feature, with typed arguments, line, and one function"}
+  "feature:acts#5": {status: resolved, by: R20, how: "tables/yield_kinds.yaml is the only route: every kind is registered with `ready` and `yields`; the name imports and the seven work hooks go"}
+  "feature:acts#6": {status: resolved, by: R20, how: "the eleven shapes stay as the prompt's grouping (tables/shapes.yaml, names and lines only); the 36 kept words and the second reply format are retired (R24, DR-1)"}
+  "feature:acts#7": {status: resolved, by: R20, how: "a verb's function resolves once into a ready act carrying its units and its doing; acts.cost reads the same resolution, so the second pass goes"}
+  "feature:acts#8": {status: resolved, by: "features/acts.yaml", how: "acts' day scratch `sites`, written only by acts.do; others learn where someone acted from the event `acted`. A true position inside a place is named as a gap"}
+  "feature:day#1": {status: resolved, by: R21, how: "tables/steps.yaml: every step names its phase and what it follows; target/day.yaml derives the order"}
+  "feature:day#2": {status: resolved, by: "DESIGN.md section 2", how: "talk is a feature; day.py's 180 lines of speech and meeting go to it (moves/H.yaml). Whether it is society's or the mind's is left to Zach by DESIGN.md section 6"}
+  "feature:day#3": {status: resolved, by: R15, how: "the effect is body's (eat, settle_night); the allocation is households' step placed before it; with no society body feeds from access.means"}
+  "feature:day#4": {status: resolved, by: P8, how: "each feature declares scratch_day; the kernel assembles and blanks it; `heard` is retired"}
+  "feature:day#5": {status: resolved, by: R21, how: "minutes go: phases are an order (run.phase). A time of day that rules read is named as a gap in features/day.yaml"}
+  "feature:day#6": {status: resolved, by: R21, how: "features/day.yaml keeps phases, order and resets (about 230 lines); calls, bots and stops are play's"}
+  "feature:kernel#1": {status: resolved, by: R23, how: "rights and households leave the state class for claims and households (moves: state.py); the world asks only access.may, means and shelter"}
+  "feature:kernel#2": {status: resolved, by: R23, how: "set, set_thing and set_wild go. Uses found, by owner, each to become a named operation of that owner: body (missed, ate raw, cold, slept out, tired, units, walked, pregnancy, cared for, stage); roads (arrived, came from, at); play (who answers: recast; the plan for tomorrow: memory's); land (cover, clearing, grazed); structures (level, door, fittings, works, lines, worn fittings, a weir's work and gap, a mill's sections); fire (fire, fire out, warm, smoke tended, fire hit: marks); herding (count, milk, driven, strayed, ill, home: about 28 fields); life (remains: grave, cairn, buried, burnt, eaten); processing (a lot on a holder); conflict (raided, theft: marks); pests (vermin: a mark; guard, hits, loads); game (populations, groups, traces, wounded, legends, carrion, watch, shut); fishing (runs, river, sites, set gear's population); exchange (an offer's lots taken); book (chore carry); talk (a meeting on a building or parcel: the meeting thing)"}
+  "feature:kernel#3": {status: resolved, by: P11, how: "nothing is exempt: scratch is written by its author's operations through apply, ids only by kernel.make, seeding through apply under the cause `seed`; the place view's `do` goes with the place view (R18)"}
+  "feature:kernel#4": {status: resolved, by: R23, how: "tables/params.yaml: each feature declares its parameters with unit and clock; from_physics sends each of the 40 groups to its feature; an unknown override fails at load"}
+  "feature:kernel#5": {status: resolved, by: P9, how: "the row type and its registry belong to the owning feature named in each tables/ file; the kernel holds only the generic registry that assembles, orders, checks and freezes them"}
+  "feature:kernel#6": {status: resolved, by: R23, how: "the clock is a column of the parameter or content row; clocks.py RATES is retired"}
+  "feature:kernel#7": {status: resolved, by: R23, how: "every feature is one unit declared to the registry, loaded or not; nothing is imported by name from a core"}
+  "feature:play#1": {status: resolved, by: R9, how: "no hook: the state is plain data with nothing held twice (fish is one stock on the water body; gear's records are checked at load), so kernel.restore needs no repair and play names no feature"}
+  "feature:play#2": {status: resolved, by: "tables/spec_sections.yaml", how: "each feature declares its section of a world file with a `cut` rule; world_build.cut_to_places follows the rules"}
+  "feature:play#3": {status: resolved, by: "features/record.yaml", how: "the run writes only the journal; the line files and state file are record.export, kept because publishing, the capacity tools and c2viz read them"}
+  "feature:play#4": {status: resolved, by: R21, how: "moved to play (moves/H.yaml: day.py, 520 lines)"}
+  "feature:record#1": {status: resolved, by: "features/record.yaml", how: "layout and frames leave the engine for c2viz (the visuals rule: a position the state does not hold is a presentation choice); record keeps state_at"}
+  "feature:record#2": {status: resolved, by: "features/record.yaml", how: "the chronicle reads the journal; the files are exports for readers outside the engine"}
+  "feature:record#3": {status: resolved, by: R22, how: "who answers is run.cast, written only by play.recast; record.fork hands the change to play"}
+  "feature:world_build#1": {status: resolved, by: R23, how: "tables/operations.yaml: each feature registers its own operations; world.py's table is retired"}
+  "feature:world_build#2": {status: resolved, by: R16, how: "birth and death are life's operations and touch only the body; households, claims, memory and knowledge write their part as listeners to born and died, in the declared order (tables/listeners.yaml)"}
+  "feature:world_build#3": {status: resolved, by: R22, how: "tables/seed_steps.yaml: every seed step declares what it follows; the order is derived and pinned"}
+  "feature:world_build#4": {status: resolved, by: R23, how: "world_build.build runs each seed step through kernel.apply under the cause `seed`"}
+  "feature:world_build#5": {status: resolved, by: R7, how: "set_wild goes with the wild blob; its uses become operations of game, fishing and pests on stocks, marks and their own records"}
+  "table:act_shapes#1": {status: resolved, by: "tables/shapes.yaml", how: "a shape is a name, its arguments and a line; what stands under it is derived from the verb, face and craft rows that name it"}
+  "table:day_steps#1": {status: resolved, by: R21, how: "tables/steps.yaml and target/day.yaml"}
+  "table:hook_points#1": {status: resolved, by: R16, how: "hook points go: each becomes a typed event with listeners, a form, a yield kind's function, a step or a filler (moves/H.yaml: packages.py HOOKS)"}
+  "table:hook_points#2": {status: resolved, by: R14, how: "the wild's private seams disappear when the wild becomes four ordinary features that register rows like any other"}
+  "table:night_parts#1": {status: resolved, by: R21, how: "target/day.yaml, phase night"}
+  "table:physics#1": {status: resolved, by: R23, how: "tables/params.yaml"}
+  "table:physics#2": {status: resolved, by: "tables/params.yaml", how: "no reader of the group fuel was found in the engine (only the capacity baseline's own key of the same name); it is retired"}
+  "table:physics#3": {status: resolved, by: "tables/params.yaml", how: "messages and say_units are talk's"}
+  "table:physics#4": {status: resolved, by: "tables/params.yaml", how: "labour splits: food, tiredness and the walk to body; fading to knowledge; the wear switch retired with the older wear model (R24)"}
+  "table:primitives#1": {status: resolved, by: "tables/operations.yaml", how: "every row declares its scope or says why there is none"}
+  "table:primitives#2": {status: resolved, by: R23, how: "the generic rows go; see feature:kernel#2"}
+  "table:primitives#3": {status: resolved, by: R8, how: "depart, arrive and transit are roads' operations; partner is households'"}
+  "table:rate_clocks#1": {status: resolved, by: R23, how: "tables/params.yaml column `clock`"}
+  "table:registries#1": {status: resolved, by: "mechanisms.yaml", how: "one registry by row type; hook points and keyed records are not separate kinds of slot"}
+  "table:registries#2": {status: resolved, by: P9, how: "every table in tables/ is contributed to in one way (a row with its feature), with a declared order"}
+  "table:seed_steps#1": {status: resolved, by: "tables/seed_steps.yaml", how: "a house claimed by its household is part of claims.seed, which follows structures' and households' steps"}
+  "table:verbs#1": {status: resolved, by: "tables/verbs.yaml", how: "contributors follow the corrected owners; watch goes to knowledge, write and erase to structures, fire to fire, meet and come to talk"}
+  "table:verbs#2": {status: resolved, by: R20, how: "one row type holds arguments, line, shape and function"}
+  "table:verbs#3": {status: resolved, by: R20, how: "cost comes out of the row's own function"}
+  "table:yield_kinds#1": {status: resolved, by: R20, how: "tables/yield_kinds.yaml: one registered route"}
+  "table:yield_kinds#2": {status: resolved, by: "tables/yield_kinds.yaml", how: "each kind names its feature in its row, so counts are exact"}
+  "mechanism:apply#1": {status: resolved, by: P11, how: "mechanisms.yaml apply: nothing is exempt"}
+  "mechanism:apply#2": {status: resolved, by: "mechanisms.yaml", how: "kept as the rule: an operation or listener run inside another is journalled as inside it"}
+  "mechanism:primitives_table#1": {status: resolved, by: R23, how: "see feature:kernel#2"}
+  "mechanism:primitives_table#2": {status: resolved, by: "tables/operations.yaml", how: "a feature registers its operations in its own declaration"}
+  "mechanism:place_checking#1": {status: resolved, by: "tables/operations.yaml", how: "the column scope is required on every row"}
+  "mechanism:place_checking#2": {status: resolved, by: R23, how: "every type declares where it is; kernel.where follows the declaration"}
+  "mechanism:keyed_draws#1": {status: resolved, by: "mechanisms.yaml", how: "kernel.draw is the only source of chance; the hand-keyed draws become draws"}
+  "mechanism:keyed_draws#2": {status: resolved, by: "types/run.yaml", how: "run.salt"}
+  "mechanism:calendar_and_clocks#1": {status: resolved, by: R23, how: "the clock is declared where the rate is"}
+  "mechanism:calendar_and_clocks#2": {status: resolved, by: "types/run.yaml", how: "the days of a life are a calendar setting (run.calendar) that life reads; the kernel reads no feature"}
+  "mechanism:scheduler#1": {status: gap, where: kernel, how: "the queue goes (the day is a derived list of steps). A one-off happening due on a later day has no kernel service; features keep a due day in their own state. Named in features/kernel.yaml gaps"}
+  "mechanism:scheduler#2": {status: resolved, by: R21, how: "minutes go; phases are an order"}
+  "mechanism:journal_and_checkpoints#1": {status: resolved, by: "mechanisms.yaml", how: "the journal freezes the registry's assembled tables and imports none"}
+  "mechanism:journal_and_checkpoints#2": {status: resolved, by: R9, how: "see feature:play#1"}
+  "mechanism:schema_and_version#1": {status: resolved, by: R23, how: "the schema is generated from the type declarations"}
+  "mechanism:schema_and_version#2": {status: resolved, by: R23, how: "minds, knowledge, events and scratch are declared like everything else and so are in the generated shape"}
+  "mechanism:schema_and_version#3": {status: resolved, by: R24, how: "heard is retired"}
+  "mechanism:registries_and_slots#1": {status: resolved, by: R23, how: "see feature:kernel#7"}
+  "mechanism:registries_and_slots#2": {status: resolved, by: R14, how: "see table:hook_points#2"}
+  "mechanism:packs#1": {status: resolved, by: R23, how: "one idea: a feature is loaded or not (run.loaded); its rows, verbs, steps and signs come and go with it"}
+  "mechanism:packs#2": {status: resolved, by: R24, how: "the older-world guarantee is dropped (DR-1)"}
+  "mechanism:registry_check_at_load#1": {status: resolved, by: R23, how: "the load checks include every row's references (mechanisms.yaml registry_and_load_checks)"}
+  "mechanism:events#1": {status: resolved, by: R23, how: "an event is typed data; its words are a sign row's"}
+  "mechanism:events#2": {status: resolved, by: "features/kernel.yaml", how: "kernel.advance_day empties it"}
+  "mechanism:action_record#1": {status: resolved, by: "types/run.yaml", how: "not kept in the state; `acted` events are in the journal"}
+  "mechanism:action_record#2": {status: resolved, by: "features/acts.yaml", how: "acts.do announces `acted` for every verb, declared ones included"}
+  "mechanism:outcomes_as_distributions#1": {status: gap, where: "farming, herding, game, processing", how: "the mechanism is offered to every yield kind and recipe (the column dist); giving those owners' rules as distributions is work in each, not designed here"}
+  "mechanism:tags#1": {status: resolved, by: R23, how: "one service: ids and tags from run.next_id"}
+  "mechanism:day_record#1": {status: resolved, by: P8, how: "see feature:kernel#3"}
+  "mechanism:requirements_check_at_load#1": {status: resolved, by: R23, how: "requires and provides are checked at load, before any world is built"}
+  "mechanism:content_tables_from_features#1": {status: resolved, by: P9, how: "data.py's tables go to their owners' row types (moves/H.yaml: data.py)"}
+  "mechanism:content_tables_from_features#2": {status: resolved, by: P9, how: "each tables/ file states its order; the registry prints it and a test pins it"}
+  "mechanism:may_use#1": {status: resolved, by: R12, how: "every ownership kept on a thing becomes a claim made by claims on the event; access.may is then enough"}
+  "day#1": {status: resolved, by: P10, how: "target/day.yaml declares each of the twelve recovered rules as `after` or `before`, and lists the three orders for which no dependence was found"}
+  "day#2": {status: resolved, by: R21, how: "four steps: farming.grow, herding.wander, herding.graze, farming.rest, with roads.ways apart"}
+  "day#3": {status: resolved, by: "DESIGN.md section 2", how: "talk.deliver and talk.meeting are talk's steps in the talk phase"}
+  "day#4": {status: resolved, by: R5, how: "all fires are fire's: one step fire.burn covers hearths, smoke rooms and fires in the open"}

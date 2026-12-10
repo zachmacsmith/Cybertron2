@@ -1,0 +1,169 @@
+# Area G: where each item of the worklist goes. Lines are rough, read from the modules.
+fields: {}
+top_level: {}
+day_keys:
+  day_seen: {to: "scratch:senses", note: "senses.scratch_day.shown_evening: the sign ids already shown at each place's evening hearth"}
+  heard:    {to: retire, note: "no code writes it; what one heard is memory's (reached.today)"}
+  watch:    {to: "scratch:senses", note: "senses.scratch_day.attention, set when an act whose verb row attends is done. The physical half (who spent the day at whose side) is in the event acted, which conflict's theft settlement and knowledge's double sighting read"}
+verbs:
+  watch: {to: knowledge, note: "knowledge's own verb (learning by being at someone's side; it costs units and doubles see_done). Its row carries senses' attached record `attention: person`, so acts tells senses; it writes nothing of senses'"}
+  name:  {to: acts, note: "generic (R20). Two faces: on a person of one's household, naming an heir or a head (households); on a tagged herd or thing, giving it a name of one's own (memory: a name is something minds hold, learnt by the namer, those present and the household through the event named)"}
+modules:
+  cybertron2/engine/core.py:
+    - {to: prompt, part: "the order of the system text, its header and the text of 'how life goes' assembled from rows", lines: 55}
+    - {to: "table:frame_lines", part: "the twelve lines and their three variants, each to the feature it describes (tables/frame_lines.yaml)", lines: 30}
+    - {to: "table:reply_lines", part: "the reply format, a line per key to the feature that reads it", lines: 30}
+    - {to: memory, part: "the 'you rested n units' line (read from the day's digest) and the memory-append words", lines: 13}
+    - {to: world_build, part: "the livelihood sentence of a person", lines: 4}
+    - {to: talk, part: "the two evening lines", lines: 4}
+  cybertron2/engine/founders.py:
+    - {to: prompt, part: "the reader's context (115) and the cap, the protected set and the drop order (70)", lines: 185}
+    - {to: knowledge, part: "the registry of lines, their sources, rendering with 'a false condition drops the line' (60); its own lore: learning by watching and teaching, passing lines on (30)", lines: 90}
+    - {to: world_build, part: "who is given which line by stage, role, band, specialism and keeper, the seeding and its report (110); the neighbour, other-village, holdings and cottager lines, which are columns of livelihood rows (193)", lines: 303}
+    - {to: kernel, part: "plain wording helpers: numbers, days, shares, lists, seasons in words", lines: 100}
+    - {to: fishing, part: "fishing, the eel and salmon runs, weirs and traps (FI less drying and smoking)", lines: 175}
+    - {to: processing, part: "salt (61), drying racks and the smokehouse (50), milk and cheese (25), retting (15), milling and the mill's keeper (108)", lines: 258}
+    - {to: farming, part: "sowing, seed kept back, reaping, threshing, fallow, the plough", lines: 135}
+    - {to: gear, part: "tool grades and lives, the forge, copper, baskets, cord and nets, mending", lines: 135}
+    - {to: structures, part: "wear and repair, what can be built, the wright's work", lines: 104}
+    - {to: woods, part: "felling, firewood, coppice, charcoal (80); willow (15)", lines: 95}
+    - {to: game, part: "hunting, snares, wolves", lines: 85}
+    - {to: herding, part: "hay, straying, the wolf at the herds, murrain, oxen, fodder, the keeper", lines: 75}
+    - {to: households, part: "one store and one hearth, the heir, family history and feuds", lines: 70}
+    - {to: goods, part: "what the store holds in nights of food, what keeps, bins and the granary", lines: 45}
+    - {to: exchange, part: "what villages in reach give and need", lines: 38}
+    - {to: roads, part: "the roads from home, their days and landmarks, carrying on foot", lines: 35}
+    - {to: land, part: "the common's grazing, ore and stone in reach, worked land coming back", lines: 35}
+    - {to: weather, part: "the seasons, winter as the hungry time, frost and flood", lines: 25}
+    - {to: book, part: "chores from rules, the evening's look at the rules", lines: 15}
+    - {to: pests, part: "vermin in stores", lines: 12}
+    - {to: body, part: "what a person eats a night", lines: 10}
+    - {to: fire, part: "the hearth's fuel a night", lines: 6}
+  cybertron2/engine/here.py:
+    - {to: kernel, part: "the scope a handler is given: who and what is at this place, the day, draws, parameters, names, apply, announce. Replaces the place view (R18)", lines: 130}
+    - {to: retire, part: "pass-through methods that only forward to a feature (weather's dozen, and others): a handler asks the feature's query", lines: 30}
+    - {to: memory, part: "the Mind class, known things, remember, look, find, the NodeView used to seed what people know of places", lines: 75}
+    - {to: households, part: "household, head, members, homes, kept rules, circle, works for, household names", lines: 70}
+    - {to: claims, part: "rights here, may grant, claims, claim records", lines: 40}
+    - {to: access, part: "may take, can enter, takeable", lines: 25}
+    - {to: goods, part: "stock, contents, things at a spot, house things, free", lines: 30}
+    - {to: life, part: "stage, lifespan, bodies, carcasses, graves, burying", lines: 30}
+    - {to: roads, part: "roads from here, headings, the party's pack", lines: 30}
+    - {to: body, part: "me, hands, carried, tired, yield multiplier", lines: 25}
+    - {to: book, part: "held back, the rules block, the book's morning lines", lines: 25}
+    - {to: structures, part: "buildings, fittings, own word, landmarks", lines: 25}
+    - {to: land, part: "parcels, layout, overview, near a spring", lines: 25}
+    - {to: gear, part: "wear, best tool, weapon", lines: 20}
+    - {to: fishing, part: "set gear in water: owns, live, catch words", lines: 20}
+    - {to: game, part: "snares: owns, the set's line", lines: 15}
+    - {to: exchange, part: "offers", lines: 15}
+    - {to: agreements, part: "agreements", lines: 12}
+    - {to: weather, part: "the day's weather in words", lines: 10}
+    - {to: talk, part: "the meeting called for today", lines: 8}
+  cybertron2/engine/iface.py:
+    - {to: prompt, part: "rendering acts, crafts and ways for a reader; argument, tool and need words", lines: 250}
+    - {to: acts, part: "the load check of the verb and craft registries", lines: 65}
+    - {to: knowledge, part: "which crafts at which depth (familiar, way shown, known of)", lines: 60}
+    - {to: structures, part: "the words of what can be built", lines: 35}
+    - {to: "table:shown_to", part: "the nine named conditions, each to the feature that answers it", lines: 38}
+  cybertron2/engine/names.py:
+    - {to: life, part: "the given names, as rows of life's table given_names", lines: 14}
+  cybertron2/engine/perceive.py:
+    - {to: senses, part: "facts at a place, the chance, what matters, dawn, the choosing half of evening, the attended subject, resolving what 'attend' names", lines: 395}
+    - {to: memory, part: "seeding a mind and what it knows of kin and places, the place as known, beliefs, things remembered, the land remembered, being somewhere, closing the day, notes", lines: 266}
+    - {to: knowledge, part: "the knack and the eye, reading by interest, a craft seen done", lines: 51}
+    - {to: roads, part: "ways known from the start, finding a hidden way", lines: 16}
+    - {to: land, part: "when an ambient line of a cover holds", lines: 12}
+    - {to: body, part: "glimpses: where someone spent the day", lines: 8}
+    - {to: structures, part: "a written line read on entering", lines: 6}
+    - {to: retire, part: "shutting a gate on noticing it (R18); splitting what one did from what one said by matching words", lines: 28}
+  cybertron2/engine/prompt.py:
+    - {to: prompt, part: "the reply's shape from rows; assembling a message", lines: 148}
+    - {to: memory, part: "kin and places as known, yesterday, what was seen, things known, the memory sections and request", lines: 107}
+    - {to: households, part: "who someone is to the reader, the family lines", lines: 47}
+    - {to: goods, part: "the house's food and what its store holds", lines: 45}
+    - {to: structures, part: "a building's state, its fence, written lines", lines: 35}
+    - {to: roads, part: "the road opening, lightening a load, the words of the road's choices", lines: 31}
+    - {to: talk, part: "the talk and meeting messages", lines: 31}
+    - {to: land, part: "the place lines for ground", lines: 30}
+    - {to: fire, part: "the hearth and its heat", lines: 20}
+    - {to: herding, part: "the beast lines, the words of the herd's choices", lines: 20}
+    - {to: reactions, part: "the night call's frame", lines: 15}
+    - {to: farming, part: "a field's line", lines: 15}
+    - {to: processing, part: "lots in the house", lines: 15}
+    - {to: book, part: "the book's lines in the house", lines: 15}
+    - {to: life, part: "children's ages and care", lines: 15}
+    - {to: claims, part: "the holders of a thing in words", lines: 10}
+    - {to: conflict, part: "the words of a raid's choices", lines: 8}
+    - {to: retire, part: "REPLY_LINES, the older reply format (R24)", lines: 22}
+  cybertron2/engine/rows/senses.py:
+    - {to: senses, part: "presence, attention and thresholds (tables/noticing)", lines: 18}
+    - {to: webs, part: "carry by steps, within, reach, loud", lines: 7}
+    - {to: knowledge, part: "the eye's rows", lines: 5}
+    - {to: "table:signs", part: "how far an event reaches: the spot of each event's bundle", lines: 7}
+  cybertron2/engine/signs.py:
+    - {to: senses, part: "the gatherer, rolling a bundle, what a row is (the header), the shared age-and-day context of a mark's bundle", lines: 255}
+    - {to: life, part: "bodies, bones, graves, burial, birth, remains; with child, a baby, failing", lines: 216}
+    - {to: conflict, part: "the night's, fights, raids, thefts, guards, dogs", lines: 118}
+    - {to: weather, part: "the sky and its context", lines: 102}
+    - {to: goods, part: "heaps, bundles, weather on goods, hidden and buried things", lines: 92}
+    - {to: game, part: "game stocks, a hunting kill, snares, what killed a beast", lines: 85}
+    - {to: woods, part: "trees, young growth, dead wood, the axe, charcoal", lines: 45}
+    - {to: body, part: "hunger, wounds, cold, a night out, the load", lines: 43}
+    - {to: fishing, part: "fish, the shallows, wicker traps", lines: 41}
+    - {to: land, part: "grass grazed, stone, ore, brine", lines: 40}
+    - {to: fire, part: "a house fire and after", lines: 22}
+    - {to: structures, part: "a break and after", lines: 22}
+    - {to: herding, part: "dung, beasts led, blood from a slaughter", lines: 21}
+    - {to: roads, part: "a hidden way found, just arrived", lines: 18}
+    - {to: foraging, part: "wild plants picked over", lines: 17}
+    - {to: processing, part: "meat and fish drying in the open", lines: 10}
+    - {to: kernel, part: "amounts and crowds in words", lines: 8}
+    - {to: gear, part: "tools and weapons carried", lines: 4}
+    - {to: waters, part: "ice", lines: 4}
+    - {to: households, part: "a child minded", lines: 4}
+  cybertron2/engine/tags.py:
+    - {to: kernel, part: "giving a tag, its label, finding a tag in a text, a thing by its tag (the one id service, R23)", lines: 25}
+    - {to: memory, part: "the names a person knows, learning one, who learns a name given, a name resolved to its tag, a text read with one's names beside the tags", lines: 61}
+  cybertron2/engine/view.py:
+    - {to: prompt, part: "assembling the morning, the snapshot of what was shown, the 'what changed' pass", lines: 120}
+    - {to: memory, part: "last seen, beliefs of elsewhere, notes", lines: 20}
+    - {to: roads, part: "ways from here, arrival", lines: 15}
+    - {to: households, part: "who is here", lines: 10}
+    - {to: goods, part: "what one carries", lines: 10}
+    - {to: structures, part: "the house's state", lines: 10}
+    - {to: weather, part: "the day in words", lines: 8}
+    - {to: body, part: "one's state", lines: 8}
+    - {to: exchange, part: "offers open", lines: 6}
+    - {to: herding, part: "what one can travel with", lines: 5}
+    - {to: life, part: "the age line", lines: 5}
+    - {to: gear, part: "the gear line", lines: 5}
+    - {to: day, part: "the date", lines: 5}
+    - {to: agreements, part: "what is owed", lines: 4}
+tables:
+  "cybertron2/engine/core.py:CORE": {to: "table:frame_lines", note: "twelve rows, each to its feature"}
+  "cybertron2/engine/founders.py:DROP": {to: "param:prompt", note: "the drop order stays the prompt's, but as ranks: each lore row and each livelihood line carries a drop rank and whether it is protected; no line is named by id in a list"}
+  "cybertron2/engine/founders.py:NB": {to: "row:livelihoods", note: "the neighbour line is a column of the livelihood row in world_build"}
+  "cybertron2/engine/founders.py:PREFIXES": {to: "row:lore", note: "the two-letter groups go: a lore row says which feature gives it and whom it is for"}
+  "cybertron2/engine/founders.py:SOURCE": {to: "row:lore", note: "how the kept line is marked (family lore, a holding) is a column of the row"}
+  "cybertron2/engine/iface.py:LEVEL_ORDER": {to: retire, note: "knowledge's levels carry their own order; the prompt asks it"}
+  "cybertron2/engine/iface.py:WHO": {to: "table:shown_to"}
+  "cybertron2/engine/names.py:FEMALE": {to: "table:given_names", note: "life's"}
+  "cybertron2/engine/names.py:MALE": {to: "table:given_names", note: "life's"}
+  "cybertron2/engine/perceive.py:ROUTINE": {to: "row:signs", note: "the column `routine` on the rows of those events' bundles"}
+  "cybertron2/engine/perceive.py:SPEECH": {to: retire, note: "an act's result is typed (the event acted, talk's events); nothing is told apart by matching the engine's own words"}
+  "cybertron2/engine/rows/senses.py:NOTICING": {to: "table:noticing", note: "presence and attention senses'; carry and reach webs'; the eye knowledge's"}
+  "cybertron2/engine/signs.py:BROKE": {to: "row:signs", note: "structures; 4 rows reading the mark break"}
+  "cybertron2/engine/signs.py:BURIAL": {to: "row:signs", note: "life; 7"}
+  "cybertron2/engine/signs.py:CARCASS": {to: "row:signs", note: "life 16, game 4"}
+  "cybertron2/engine/signs.py:FIGHT": {to: "row:signs", note: "conflict; 6, reading the mark fight"}
+  "cybertron2/engine/signs.py:FIRE": {to: "row:signs", note: "fire; 7, reading the mark burn"}
+  "cybertron2/engine/signs.py:HUNTED": {to: "row:signs", note: "game; 5, reading the mark kill"}
+  "cybertron2/engine/signs.py:NIGHT": {to: "row:signs", note: "conflict; 17: the bundle of its reaction kind"}
+  "cybertron2/engine/signs.py:PASTURE": {to: "row:signs", note: "land 6, herding 3"}
+  "cybertron2/engine/signs.py:PERSON": {to: "row:signs", note: "body 14, life 5, roads 2, gear 2, herding 2, game 1, households 1"}
+  "cybertron2/engine/signs.py:SEED_GOODS": {to: retire, note: "which goods count as seed or meal is a column of goods' items table"}
+  "cybertron2/engine/signs.py:SKY": {to: "row:signs", note: "weather; 33"}
+  "cybertron2/engine/signs.py:THING": {to: "row:signs", note: "life 33, goods 25, fishing 7, game 7, processing 4"}
+  "cybertron2/engine/signs.py:WAY": {to: "row:signs", note: "roads; 4"}
+  "cybertron2/engine/signs.py:WILD": {to: "row:signs", note: "woods 15, game 8, foraging 7, fishing 6, land 6, waters 1"}
