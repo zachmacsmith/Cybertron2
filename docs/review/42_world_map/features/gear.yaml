@@ -1,0 +1,63 @@
+feature: gear
+realm: world
+what: "Tools and other made pieces with a life of their own: wear by use, rot by the year, breaking, mending, and gear laid in a set."
+status: carved
+today:
+  modules:
+    - cybertron2/engine/features/gear/__init__.py
+    - cybertron2/engine/features/gear/acts.py
+    - cybertron2/engine/features/gear/api.py
+    - cybertron2/engine/features/gear/gear.py
+    - cybertron2/engine/features/gear/package.py
+    - cybertron2/engine/features/gear/place.py
+    - cybertron2/engine/features/gear/state.py
+    - cybertron2/engine/rows/layers/__init__.py
+    - cybertron2/engine/rows/layers/gear.py
+  note: "gear keeps no table of its own: its record is fields of a container (pieces, wear) and two keys inside the wild's set record (gear, pieces). The wear of older tools is still written inside the goods owner. rows/layers/__init__.py is the shared package file of the three layer row files"
+records:
+  piece:
+    on: container
+    when: "the container holds a whole unit of a pieced good that has been used, moved or made in play (containers.pieces); a good with no piece yet is at full life"
+    fields:
+      life:   {level: state, type: "number or none", unit: "uses left: nights set, or acts; 0 is broken and kept for mending"}
+      rot:    {level: state, type: "0 to 1", unit: "share of its rot life used; gone at 1"}
+      of:     {level: state, type: "text or none", unit: null, note: "what it was made of"}
+      barked: {level: state, type: "number or none", unit: null, note: "barking; always none until tanning exists"}
+      torn:   {level: state, type: bool, unit: null, note: "torn from a set thing in the night"}
+registers_kinds: []
+operations:
+  follow_goods: {on: container, changes: [container.pieces], what: "pieces come to be, go and move with the goods they are: new at full life, the most worn first out"}
+  wear:         {on: container, changes: [container.pieces, container.wear], what: "a use's wear on the piece in use; at 0 it is broken and kept; an older tool at its life is gone"}
+  mend:         {on: container, changes: [container.pieces], what: "worn or broken pieces in one's hands mended: half their uses back, no rot back, for a tenth of the making's materials"}
+  rot:          {on: container, changes: [container.pieces], what: "a night's rot on every piece, in a store, in hand or laid in the wet; rotted through it is gone"}
+  lay:          {on: container, changes: [container.pieces], what: "sound pieces leave one's hands and are laid in a set thing (also writes what is laid, inside the wild's set record)"}
+  take_up:      {on: container, changes: [container.pieces], what: "laid gear taken up into one's hands, the broken with it"}
+  wear_laid:    {on: container, changes: [], what: "a night set: each laid piece takes a use, snares are torn at their rate (writes inside the wild's set record)"}
+  tear:         {on: container, changes: [], what: "laid pieces torn away by a spate, a flood or the ice (writes inside the wild's set record; called by the wild)"}
+queries:
+  is_pieced:   {of: "an item", gives: "whether it has pieces, and the craft that makes and mends it", askers: [goods, acts, wild]}
+  sound:       {of: container, gives: "how many whole pieces of a good it holds fit to use, and how many broken", askers: [acts, wild, farming, prompt]}
+  pieces:      {of: container, gives: "the pieces of a good it holds, most worn first", askers: [perception]}
+  laid:        {of: container, gives: "what gear is laid in a set thing, how many pieces still fish, how many are broken", askers: [wild, things]}
+  life:        {of: "an item", gives: "a new piece's uses in this world, and an older tool's life", askers: [goods, prompt]}
+  mend_cost:   {of: "an item", gives: "the materials mending a piece takes", askers: [acts, prompt]}
+  words:       {of: container, gives: "one's gear in hand and its state in words; what a new piece is good for", askers: [prompt, perception]}
+reads: [container.goods, container.kind, container.set, body.hands]
+requires:
+  - {of: goods, need: "to be called whenever goods are made, moved, used up or worn", why: "pieces must follow the amounts they belong to"}
+  - {of: wild, need: "a set thing's record to hold what is laid in it", why: "lay, take_up, wear_laid and tear write gear and pieces inside it"}
+  - {of: weather, need: "whether a place is wet", why: "rot is faster in the wet"}
+  - {of: kernel, need: "the calendar's nights in a year and the world's capital factor", why: "lives are converted from real uses"}
+contributes:
+  verbs: []
+  crafts: ["mend gear (the make verb's mending)", "twist cord", "dress and spin", "crude tool", "copper tool", "crude weapon", "fishing rod", pack, handcart, bedroll, tent, harness, "the 15 making recipes in rows/layers/gear.py (traps, creel, basket, keep box, hurdle, lines, hooks, snares, nets, sack, salting tub, barrel)"]
+  items: ["crude tool", "copper tool", "crude weapon", "fishing rod", pack, handcart, harness, bedroll, tent, cord, "wicker trap", creel, basket, "keep box", hurdle, "hand line", "set line", "bone hook", "copper hook", snare, "gill net", "dip net"]
+  signs: "none: one's own gear is shown as a line of the prompt, not sensed"
+  steps:
+    - {when: night, what: "rot on all pieces, once, after the wild's night", after: [wild]}
+  text: ["the gear line ('Of your gear: ...') and life words"]
+webs: []
+open:
+  - "Two ways of wearing out are live: older tools (crude tool, plough, tent) share one count per kind in a holder and vanish at their life; newer gear has a life per piece and breaks to be mended. A table converts the old lives. Should all tools become pieces?"
+  - "What is laid in a set (gear and its pieces) is kept inside the wild's set record, and gear writes there. Should set gear carry a gear record of its own beside the wild's?"
+  - "Sacks, baskets, tubs and barrels are gear by their making and rot, and stores' by what they do. They are counted to stores as items and to gear as recipes."

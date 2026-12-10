@@ -81,7 +81,7 @@ parts:                         # the feature's sub-areas; every module above is 
   foraging_and_plants:
     what: "Wild food plants as stocks on parcels, each in its season and swinging between years; gathering them; the foods the animals share with people; wild willow."
     modules: [plants.py, foraging.py, willow.py]
-    operations: [seed_plants, forage, plant_year, wild_eats_parcel_food, seed_willow, renew_willow]
+    operations: [seed_plants, forage, swing_year, wild_eats_parcel_food, seed_willow, renew_willow]
     queries: [in_season, plant_niche]
   pests_and_vermin:
     what: "What the wild takes from people's food: pest levels harming fields, grazing of standing crops, rats and mice in stores and at doors, the cat and the owl that stop them, kept hens."
@@ -304,7 +304,7 @@ operations:
                       effects: ["body.hurt or body.kill on a person (body, life)"]}
   # hunting
   hunt:             {on: wild_area, changes: [wild_area.game, wild_area.carrion, wild_area.wariness, wild_area.wounded, wild_area.hunting_pressure, wild_group.n, wild_group.leader, legend.beast,
-                                              fish_run.pulses, wary_seen.seen],
+                                              fish_run.pulses, wary_seen.seen, parcel.hunted],
                      what: "a search over the ground a range covers: beasts met by density, cover and skill; taken by method, gear and familiarity; carried home by what the hunters can bear",
                      effects: ["goods made in hands or pack: meat, hide, antler and the like (goods)", "a carcass left where the kill could not be carried (things)",
                                "body.hurt or body.kill on a hunter by a dangerous beast (body, life)", "the kill recorded on the parcel (land's parcel.hunted)", "a line remembered about the land (memory)"]}
@@ -347,7 +347,7 @@ operations:
                      effects: ["stocks added to and removed from a parcel (parcel.res)"]}
   forage:           {on: parcel, changes: [], what: "wild food in season gathered: by how much stands and how easy each is; a poisonous find may sicken or kill one who does not know it",
                      effects: ["stock.reduce on a parcel's plant stocks (parcel.res)", "goods made in hands (goods)", "body.sicken or body.kill by poison (body, life)"]}
-  plant_year:       {on: parcel, changes: [], what: "each plant kind's year at each village (heavy or light) from a keyed draw, the mast, the fungus level or the spring's warmth",
+  swing_year:       {on: parcel, changes: [], what: "each plant kind's year at each village (heavy or light) from a keyed draw, the mast, the fungus level or the spring's warmth",
                      effects: ["a stock's yearly factor set on parcels (parcel.res)"]}
   wild_eats_parcel_food: {on: parcel, changes: [wild_area.wild_food], what: "on a village's own land the animals eat the parcels' real stocks: the area's foods are scaled to them, and what was eaten is drawn from them",
                           effects: ["stock.reduce on parcel stocks: plants, grass, young growth (parcel.res)"]}
@@ -362,14 +362,14 @@ operations:
                      effects: ["goods used up: a tallow light (goods)"]}
   graze_crops:      {on: wild_area, changes: [eaten.shares], what: "the share of the model's crop the animals ate is drawn from every standing crop in the village",
                      effects: ["stock.reduce on standing crops (farming's reap)"]}
-  raid_stores:      {on: building, changes: [eaten.shares, store_visitors.food_out], what: "vermin take from each store by where the food lies (floor, sack, chest, hung), less what a dog, cat or owl stops, and from food at the door",
+  raid_stores:      {on: building, changes: [eaten.shares, store_visitors.food_out, building.vermin], what: "vermin take from each store by where the food lies (floor, sack, chest, hung), less what a dog, cat or owl stops, and from food at the door",
                      effects: ["holder goods destroyed in a building's store and in things at its door (goods, stores)", "the loss noted on the building (building.vermin)"]}
-  follow_harvest:   {on: wild_area, changes: [wild_area.last_year], what: "within days of the harvest coming in, rats and mice move from the hedges to the barns (the stores the animals find follow the real stores against their running mean, kept in wild.state.stores_seen)"}
+  follow_harvest:   {on: wild_area, changes: [], what: "within days of the harvest coming in, rats and mice move from the hedges to the barns (the stores the animals find follow the real stores against their running mean, kept in wild.state.stores_seen)"}
   store_beasts:     {on: building, changes: [store_visitors.owl_nest], what: "at a season's turn a cat settles at a store with prey about, or strays; an owl takes to an owl hole",
                      effects: ["goods made or destroyed in a store: the cat is an item (goods)"]}
   hens_lay:         {on: building, changes: [], what: "kept hens lay into the house's store each night", effects: ["goods made in a store: eggs (goods)"]}
   # sites
-  seed_sites:       {on: parcel, changes: [wild_site.kind, wild_site.size, wild_site.dam], what: "at world build each village's sites where its land suits them, by a keyed draw"}
+  seed_sites:       {on: parcel, changes: [wild_site.size, wild_site.dam], what: "at world build each village's sites where its land suits them, by a keyed draw"}
   sites_night:      {on: wild_site, changes: [wild_site.size, wild_site.gone, wild_site.season, wild_site.dam], what: "a site comes back in its season grown or crashed, may leave for good if troubled, eats from the land about it, rebuilds a broken dam",
                      effects: ["stock.reduce on a parcel stock or a standing crop nearby (parcel.res, farming's reap)"]}
   work_site:        {on: wild_site, changes: [wild_site.size, wild_site.gone, wild_site.season], what: "the young gathered from a colony in season, a beaver trapped at its lodge, a den worked",
@@ -419,8 +419,6 @@ queries:
 reads:
   - parcel.cover
   - parcel.res
-  - parcel.adj
-  - parcel.node
   - parcel.size
   - parcel.ecosystem
   - parcel.fence
@@ -429,31 +427,22 @@ reads:
   - building.fittings
   - building.structure
   - building.condition
-  - building.stock
-  - building.node
-  - building.parcel
   - building.unfinished
   - building.monument
   - building.mending
   - building.broke
   - container.goods
   - container.kind
-  - container.parcel
-  - container.node
   - container.set
   - container.catch
   - container.by
   - container.household
   - container.crew
-  - container.in
-  - container.door
   - container.depth
   - container.dug
   - container.cached
   - container.body
   - herd.kind
-  - herd.node
-  - herd.parcel
   - herd.count
   - herd.young
   - herd.cows
@@ -461,12 +450,14 @@ reads:
   - herd.bulls
   - herd.watched
   - herd.name
-  - crop.crop
+  - crop_plot.crop
   - body.hands
   - body.hunger
-  - person.alive
-  - person.stage
-  - water_body.stock
+  - body.alive
+  - body.stage
+  - water_body.fish
+
+reads_links: "where things are and what is beside what: a parcel's place and neighbours; a building's place, parcel and store; a thing's place, parcel, the building it is in or at whose door; a herd's place and parcel"
 
 requires:
   - {of: weather, need: "each place's temperature, night low, rain and snow for any day, including days two hundred years ahead (for the history before the run)", why: "the food web, the runs' cues, ice and the pests are driven by it; without the climate the wild falls back on its own seasonal means"}

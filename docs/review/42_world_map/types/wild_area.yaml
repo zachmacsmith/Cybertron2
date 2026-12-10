@@ -29,11 +29,11 @@ fields:
   summary_scale: {level: structure, type: "numbers", unit: km, today: none, conf: high, note: "wild.land.version, km, ring_km, block_km: how the land was cut; one value for the whole summary"}
   water_bodies:  {level: structure, type: "list of water bodies", unit: null, today: none, conf: med, note: "wild.land.waters: the generator's lakes and reaches by area; the engine's waters record is seeded from it, so this copy is a source, not a second truth"}
   # --- what lives on it: the facts of the land others could read
-  game:          {level: fact, type: "head per km2 by kind of animal", unit: "head/km2", writers: [wild.ecology_day, wild.hunt, wild.set_gear_night, wild.fish_a_run, wild.rare_regime],
+  game:          {level: fact, type: "head per km2 by kind of animal", unit: "head/km2", writers: [wild.seed_wild, wild.ecology_day, wild.hunt, wild.set_gear_night, wild.run_night, wild.fish_a_run, wild.rare_regime, waters.fill_wild],
                   today: none, conf: high, note: "wild.state.pop[kind][area]: all 18 kinds, fish and vermin included. For a water body's resident fish the waters record is the truth and this is refilled from it each night"}
-  wild_food:     {level: fact, type: "amount by food (grass, browse, heather, mast, nuts, fruit, seeds, roots, fish, ...)", unit: "kg/km2", writers: [wild.ecology_day],
+  wild_food:     {level: fact, type: "amount by food (grass, browse, heather, mast, nuts, fruit, seeds, roots, fish, ...)", unit: "kg/km2", writers: [wild.seed_wild, wild.ecology_day, wild.wild_eats_parcel_food],
                   today: none, conf: med, note: "wild.state.stock and wild.state.pulse. On a village's own land the parcels' stocks are the truth and these are scaled to them each night; elsewhere they are the only record"}
-  carrion:       {level: fact, type: number, unit: kg, writers: [wild.ecology_day, wild.hunt], today: none, conf: med, note: "wild.state.carrion[area]: flesh lying dead; the village's open dead are lent to it for the night"}
+  carrion:       {level: fact, type: number, unit: kg, writers: [wild.ecology_day, wild.hunt, wild.feed_on_the_dead], today: none, conf: med, note: "wild.state.carrion[area]: flesh lying dead; the village's open dead are lent to it for the night"}
   condition:     {level: state, type: "0 to 1 by kind", unit: null, author: wild, today: none, conf: high, note: "wild.state.cond[kind][area]: how fat the animals are; read by signs and hunters' words"}
   wariness:      {level: state, type: "number by kind", unit: null, author: wild, today: none, conf: high, note: "wild.state.wary[kind][area]: how shy hunted game has grown; read by signs"}
   wounded:       {level: state, type: "day by kind and area", unit: day, author: wild, today: none, conf: med, note: "wild.state.wounded['kind@area']: a beast wounded and not taken"}

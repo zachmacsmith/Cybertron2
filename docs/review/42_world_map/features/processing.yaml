@@ -1,0 +1,76 @@
+feature: processing
+realm: world
+what: "Goods that become other goods over nights in a vessel or on a rack: smoking, hard curing, drying at a hearth, retting flax, salting; the smokehouse's fire."
+status: carved
+today:
+  modules:
+    - cybertron2/engine/features/processing/__init__.py
+    - cybertron2/engine/features/processing/api.py
+    - cybertron2/engine/features/processing/process.py
+    - cybertron2/engine/features/processing/state.py
+    - cybertron2/engine/rows/layers/process.py
+  note: "loading is reached through the make verb, tending through the tend verb, taking down through the move verb (all in verbs.py). process.py also holds the house fire, which is building's rule"
+records:
+  lot:
+    on: container
+    when: "a pile hung in a building, at its door, or laid on a parcel, with containers.lot set"
+    fields:
+      process:   {level: state, type: "a row of the processes table", unit: null}
+      item:      {level: state, type: item, unit: null, note: "the good that went in"}
+      wait:      {level: state, type: item, unit: null, note: "the good while it waits (smoking fish)"}
+      into:      {level: state, type: item, unit: null, note: "the good it becomes"}
+      ratio:     {level: state, type: float, unit: "kg out per kg waiting"}
+      kg:        {level: state, type: float, unit: "kg loaded: the room it takes"}
+      nights:    {level: state, type: int, unit: "nights it needs"}
+      had:       {level: state, type: int, unit: "nights counted"}
+      out:       {level: state, type: "day or none", unit: null, note: "the last night that failed"}
+      done:      {level: state, type: "day or none", unit: null, note: "the night it was done"}
+      got:       {level: state, type: "float or none", unit: "kg of output when done"}
+      day:       {level: state, type: int, unit: "day hung or laid"}
+      ground:    {level: state, type: "water | dew", unit: null, note: "retting only"}
+      by:        {level: state, type: "person or none", unit: null, note: "who hung it (realm: society)"}
+      household: {level: state, type: "household or none", unit: null, note: "whose it is (realm: society): read to refuse another's taking it down"}
+registers_kinds: [container.lot, building.smokehouse]
+operations:
+  load:        {on: container, changes: [container.lot], what: "goods hung as one lot on a building's racks, or a hearth's or fire ring's rack, the fire lit for tonight if the row wants one"}
+  lay_to_ret:  {on: container, changes: [container.lot], what: "flax laid on a parcel, in its water or on its grass"}
+  tend_fire:   {on: building, changes: [building.smoke], what: "a smokehouse's fire fed and banked for tonight, once a day"}
+  night:       {on: container, changes: [container.lot, building.smoke], what: "each lot's night: counted if its condition held (the fire lit with fuel, a hearth lit, a dry night), failed if not; retting flax washed away in a spate"}
+  finish:      {on: container, changes: [container.lot], what: "a lot that has had its nights becomes its output, in place"}
+  take_down:   {on: container, changes: [container.lot], what: "a done lot's output taken into the store or one's hands; another household's is refused"}
+  salt:        {on: container, changes: [], what: "fish or meat salted at once with salt, into a tub or barrel if there is one (through goods)"}
+  catch_fire:  {on: building, changes: [], what: "a smokehouse's fire catches in the night: it and its lots burn, and it may spread on its parcel (through building.burn)"}
+queries:
+  lots:           {of: "a building or parcel", gives: "the lots there, waiting or done, and the kg each holds", askers: [stores, building, things, perception, book]}
+  room:           {of: building, gives: "kg more its racks take for a process, and why a loading is refused", askers: [acts, prompt]}
+  is_smokehouse:  {of: building, gives: "whether it has racks that run a process; which fittings are containers", askers: [building, acts, perception]}
+  process_of:     {of: "a craft", gives: "the process it loads, whether it hangs in a building, salts at once", askers: [acts]}
+  fuel_tonight:   {of: building, gives: "the heat tonight's fire wants and what fuel is in reach", askers: [perception, prompt, wild]}
+  lot_spoil_rate: {of: container, gives: "the share of a lot's goods lost tonight, waiting or failed", askers: [day, goods]}
+  smoke_last_night: {of: building, gives: "what hung in the smoke last night and whether the fire was lit", askers: [perception]}
+  house_lines:    {of: building, gives: "what a household knows of its own lots there: what waits, its nights, what is done", askers: [prompt]}
+  state_of:       {of: building, gives: "the lasting states of a household's own racks there (waiting, done, the fire unfed), for the book's rules", askers: [book]}
+  lot_words:      {of: container, gives: "a lot as one sees the thing", askers: [things]}
+  work_floor:     {of: building, gives: "the floor a smokehouse keeps free, and how many more racks fit", askers: [building]}
+reads: [building.fittings, building.fire, building.structure, building.unfinished, building.stock, building.parcel, building.node, building.monument, container.goods, container.kind, container.in, container.door, container.parcel, container.hidden]
+requires:
+  - {of: building, need: "building.burn, the vault's share, free floor", why: "a fire in the smokehouse; racks take floor"}
+  - {of: goods, need: "goods.move, goods.make, goods.use_up, a new thing at a spot", why: "a lot is a pile filled by a move; finishing swaps goods"}
+  - {of: weather, need: "whether the night is wet; a spate or flood at a river parcel", why: "a rack outside, retting in water"}
+  - {of: "the fittings table", need: "process and holds_kg on racks", why: "which fittings are containers"}
+  - {of: households, need: "a person's household", why: "whose lot it is (see open)"}
+contributes:
+  verbs: []
+  crafts: ["smoke fish", "smoke meat", "hard cure fish", "hard cure meat", "hot smoke fish", "hot smoke meat", "dry meat", "dry fish", "tend the smoke", "ret flax", "salt fish", "salt meat"]
+  items: ["smoking fish", "smoked fish", "drying fish", "dried fish", "hot-smoked fish", "hard-cured fish", "salt fish", "smoking meat", "smoked meat", "drying meat", "dried meat", "hot-smoked meat", "hard-cured meat", "salt meat", "retting flax", "retted flax"]
+  fittings: ["smoke racks", "adds process and holds_kg to hearth and fire ring"]
+  signs: "none of its own: the smokehouse's rows in the core signs file read its queries"
+  steps:
+    - {when: night, what: "each lot's condition tonight and the fire's fuel", after: [building]}
+    - {when: night, what: "done lots become their output", after: [goods]}
+  text: []
+webs: []
+open:
+  - "Each stage of a cure is its own item (fish, smoking fish, smoked fish): 14 of the 55 core items are stages of fish and meat. With goods as amounts this is the only way to say 'half done'; noted, not proposed."
+  - "A lot records who hung it and their household, and taking down another's is refused here. That is ownership kept on the thing, outside claims."
+  - "The smokehouse's fire (tended, lit, fuel) is a second fire record beside the hearth's on the same building, with its own fuel rule. Should a building have one fire?"

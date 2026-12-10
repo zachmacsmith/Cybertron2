@@ -72,7 +72,7 @@ queries:
   read_lines:     {of: building, gives: "the lines one reads on going in or looking it over, and who has gone in today", askers: [perception, memory]}
   words:          {of: building, gives: "a building and a parcel's ground in the prompt's words; its space in words", askers: [prompt]}
   signs:          {of: building, gives: "what a building shows today, from its rows", askers: [perception]}
-reads: [parcel.cover, parcel.size, parcel.node, container.goods, container.kind, container.door, container.day, container.hidden, claim.rights]
+reads: [parcel.cover, parcel.size, container.goods, container.kind, container.door, container.day, container.hidden, claim.rights]
 requires:
   - {of: goods, need: "goods.move, goods.make, goods.use_up", why: "materials are used up from stores; overflow is moved"}
   - {of: stores, need: "where goods lie in a building and what each space holds", why: "room_for is answered from stores' sort"}

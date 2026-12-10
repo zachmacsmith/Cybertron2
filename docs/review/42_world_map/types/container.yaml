@@ -5,11 +5,16 @@ what: "Anything that holds goods: a person's hands, a building's store, or a thi
 status: exists
 today: {record: containers, owner: cybertron2/engine/owners/goods.py, note: "one record for nine kinds of thing; owners/dead.py writes the fields of the dead and owners/sets.py those of set gear. Only kind, goods and wear are on every container"}
 links:
-  - {link: at, to: place, today: containers.node, note: "things at a spot only; a road's id when it lies on a road"}
-  - {link: at, to: parcel, today: containers.parcel, note: "things at a spot only: the parcel it lies on; none on a road"}
-  - {link: in, to: building, today: containers.in, note: "a thing inside a building: a lot hung on racks indoors; for remains, the house one died in"}
-  - {link: at, to: building, today: containers.door, note: "a heap at a building's door: what would not fit in its store, its woodpile, a fire ring's rack"}
+  - {link: at, to: place, note: "field node"}
+  - {link: at, to: parcel, note: "field parcel"}
+  - {link: in, to: building, note: "field in"}
+  - {link: at, to: building, note: "field door"}
 fields:
+  # links, kept as structure fields so that other files can name them
+  node:       {level: structure, type: "place id, or a road id", unit: null, author: kernel, today: containers.node, conf: high, note: "things at a spot only; a road's id when it lies on a road"}
+  parcel:     {level: structure, type: "parcel id or none", unit: null, author: kernel, today: containers.parcel, conf: high, note: "things at a spot only: the parcel it lies on; none on a road. The one tending set gear may move it to another parcel"}
+  in:         {level: structure, type: "building id", unit: null, author: kernel, today: containers.in, conf: med, note: "a thing inside a building: a lot hung on racks indoors; for remains, the house one died in"}
+  door:       {level: structure, type: "building id", unit: null, author: kernel, today: containers.door, conf: med, note: "a heap at a building's door: what would not fit in its store, its woodpile, a fire ring's rack"}
   # every container
   kind:       {level: structure, type: "hands | stock | pile | remains | carcass | set", unit: null, author: kernel, today: containers.kind, conf: high, note: "six stored kinds; a pile is further a heap, a cache, a door pile or a lot by its other fields"}
   of:         {level: structure, type: text, unit: null, author: kernel, today: containers.of, conf: med, note: "overloaded: hands: the person; stock: the building; remains: the dead person's name; carcass: words for the beast ('a cow of the Reeves' herd'). The first two are links, the last is text"}
@@ -30,7 +35,7 @@ fields:
   beast:      {level: state, type: "a kind of beast", unit: null, author: life, today: containers.beast, conf: med, note: "a carcass's kind; made by herding and the wild through things' leave-a-carcass"}
   died:       {level: state, type: int, unit: day, author: life, today: containers.died, conf: high, note: "read for freshness, rot and bones by things, the night and the wild"}
   cause:      {level: state, type: "starved | killed | sick | road | old age | ...", unit: null, author: life, today: containers.cause, conf: high, note: "how it died; fixes a carcass's meat and its signs"}
-  mass0:      {level: bookkeeping, type: float, unit: "units of flesh", author: life, today: containers.mass0, conf: med, note: "a carcass's first flesh, to tell when only bones are left; things' rule reads it today"}
+  mass0:      {level: state, type: float, unit: "units of flesh", author: life, today: containers.mass0, conf: med, note: "a carcass's first flesh, to tell when only bones are left; things' rule reads it today"}
   eaten:      {level: fact, type: "0 to 1", unit: "share of a body's flesh", author: life, writers: [things.eat_flesh], today: containers.eaten, conf: med, note: "a body has no meat as goods, so what scavengers ate is kept as a share"}
   buried:     {level: state, type: int, unit: "day, or none", author: life, today: containers.buried, conf: high, note: "in a grave, under a cairn or by the road; the wild's diggers unset it through life's operation"}
   grave:      {level: state, type: "{done, by, day, began} or none", unit: "share dug", author: life, today: containers.grave, conf: high, note: "a grave being dug beside the body, kept between days"}

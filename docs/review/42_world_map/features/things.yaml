@@ -20,7 +20,7 @@ operations:
 queries:
   at:            {of: place, gives: "the things lying at a place worth noticing: heaps with goods, bodies, carcasses, set gear", askers: [perception, wild, roads, acts]}
   conspicuous:   {of: container, gives: "how much a thing shows of itself: by bulk, by what it is, by how it is hidden", askers: [perception, conflict]}
-  notice_chance: {of: "a person and a thing or a happening at a spot", gives: "the chance they notice it: its own showing, the day's visibility, where they were, attention, their eye for the land", askers: [perception, conflict, herding, wild]}
+  noticing_chance: {of: "a person and a thing or a happening at a spot", gives: "the chance they notice it: its own showing, the day's visibility, where they were, attention, their eye for the land", askers: [perception, conflict, herding, wild]}
   describe:      {of: container, gives: "the thing as one who notices it sees it, with its tag", askers: [perception]}
   spot_of:       {of: body, gives: "the parcel a person is at today, and where they sleep", askers: [perception, life, conflict]}
   body_state:    {of: container, gives: "a body fresh, some days dead, or bones; whether it or rotting food smells", askers: [perception, life]}
