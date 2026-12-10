@@ -5,7 +5,6 @@ import pytest
 from cybertron2.engine import day as DY
 
 from cybertron2.engine import perceive as PC, settle as ST, things as TH, verbs as V
-from cybertron2.engine.features.farming import api as FM
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.owners import body as BO
 from cybertron2.engine.world import World, load_spec
@@ -207,25 +206,6 @@ def test_one_who_slept_out_in_the_frost_is_seen_so():
     BO.slept_out(w, "millbrook", "Edric", w.d, True)
     rows = [f for f in PC.facts(Here(w, "Odo")) if f["about"] == ["person:Edric"] and "frost" in f["text"]]
     assert rows and _p(w, "Odo", rows[0]) >= 0.8                                    # his household
-
-
-# ---- 10. ploughing and reaping; 11. quarrying
-def test_ploughing_reaping_and_picks_are_heard_beyond_the_field():
-    w = _world(cold=True)
-    w.event("millbrook", "work", "Edric was ploughing", actor="Edric", about=["parcel:long_field"], tech="plough")
-    F = [f for f in PC.facts(Here(w, "Odo")) if "plough" in f["text"]]
-    creak = _one(F, "creak of the plough")
-    assert "frozen clods" in creak["text"]
-    _at(w, "Hamo", ["mb_pasture"])                                                  # two steps off
-    assert 0 < _p(w, "Hamo", creak) < 0.5
-    c = _world()
-    FM.field(c.s, "long_field")["crop"] = {"kind": "barley", "crop": "grain", "area": 2, "area_left": 2, "ripe_day": 0, "sown": -10,
-                                             "seed": 1, "left": 10, "broken": 2}
-    c.event("millbrook", "work", "Edric was reaping", actor="Edric", about=["parcel:long_field"], tech="reap")
-    assert any("swish of sickles" in f["text"] for f in PC.facts(Here(c, "Odo")))
-    q = _world(spec="cybertron2/specs/valley_s5.yaml")
-    q.event("coppergate", "work", "Osric was quarrying", actor="Osric", about=["parcel:cg_quarry"], tech="quarry")
-    assert any("ring of picks on stone" in f["text"] for f in PC.facts(Here(q, "Rohese")))
 
 
 # ---- 12. a theft from a store

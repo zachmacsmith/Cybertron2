@@ -3,11 +3,11 @@
 import copy
 from cybertron2.engine import day as DY
 from cybertron2.engine import night as N
-from cybertron2.engine.features.roads import api as RD
+from cybertron2.engine.features.roads import roads as RDR
 from cybertron2.engine import verbs as V
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.features.herding import state as HO
-from cybertron2.engine.features.herding import api as HG
+from cybertron2.engine.features.herding import api as HG, road as HGR
 from cybertron2.engine.world import World, load_spec
 from cybertron2.engine.owners import parcels as PA
 
@@ -101,8 +101,8 @@ def test_a_herd_on_a_road_drifts_loses_head_and_a_searcher_finds_it_far_more_oft
     depart(w, "Edric", "ashwood", searching="the Millbrook cattle")
     depart(w, "Sibyl", "ashwood")
     N.departures(w, w.s["today"])
-    assert HG.searching_for(w, "Edric", "cattle") and not HG.searching_for(w, "Sibyl", "cattle")
-    assert HG.herd_chance(w, "Edric", "cattle", 2) >= 3 * HG.herd_chance(w, "Sibyl", "cattle", 2)   # x5, capped at 1 (D2-125)
+    assert HGR.searching_for(w, "Edric", "cattle") and not HGR.searching_for(w, "Sibyl", "cattle")
+    assert HGR.herd_chance(w, "Edric", "cattle", 2) >= 3 * HGR.herd_chance(w, "Sibyl", "cattle", 2)   # x5, capped at 1 (D2-125)
 
 
 def FM_head(h):
@@ -129,4 +129,4 @@ def test_beasts_dying_on_the_road_leave_nothing_a_hidden_carcass_or_one_by_the_r
 
 
 def RD_things(w, rid, pos):
-    return list(RD.things_on(w, rid, pos).values())
+    return list(RDR.things_on(w, rid, pos).values())

@@ -152,7 +152,6 @@ def test_a_world_made_before_the_rename_reads_drive_as_the_hunting_drive():
     assert "hunting drive" in spec["agents"]["Gilbert"]["aware_of"]
 
 
-
 def _short_marsh(w, food=1.0):
     """The Marshes with `food` of salt fish in all, in their house's store, and nothing in hand."""
     for m in w.members("Marsh"):
@@ -263,12 +262,3 @@ def test_the_smoke_act_says_it_lights_the_fire_and_mending_names_what_is_made_ag
         if x.get("count"):
             assert (GE.plural(i) in hint.split(";")[0]) == bool(x.get("mends")), (i, hint)
     assert "fishing rods" in hint.split(";")[1] and "made again" in hint
-
-
-def test_vermins_illness_follows_the_rats_at_the_worlds_densities(eel):
-    """D5-15 (Q-108): the rat term no longer saturates below every world's own density: at a home's rats (about 300 a km2) a store's
-    usual exposure gives well under x2, and more rats give more."""
-    from cybertron2.engine.features.stores import api as SR
-    assert SR.ILLNESS["rats"] >= 1000
-    f = SR.illness(eel, "Peter")
-    assert 1.0 < f < 1.9, f

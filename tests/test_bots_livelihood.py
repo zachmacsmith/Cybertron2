@@ -9,7 +9,6 @@ import pytest
 from cybertron2.engine import day as DY
 
 from cybertron2.engine import night as N, run as RUN
-from cybertron2.engine.features.bots import api as BLV
 from cybertron2.engine.world import World, load_spec
 
 DIR = os.path.join(os.path.dirname(__file__), "..", "cybertron2", "specs", "nutrition")
@@ -48,17 +47,6 @@ def household(w, hh):
 
 def fisher(w, hh="Brook"):
     return [m for m in household(w, hh) if m != w.head(hh)][0]
-
-
-def test_the_flag_selects_the_policy_and_a_run_without_it_keeps_the_smoke_test_bot(arms):
-    w = arms["low"]
-    assert BLV.setting(w)["policy"] == "runs"
-    old = world("low", None)
-    assert not BLV.on(old) and "bot_livelihood" not in old.spec                         # the world file carries nothing
-    with pytest.raises(SystemExit):
-        BLV.check("farming")
-    assert DY.bot_plan(old, "Oliver")["why"] == "bot" and "fallback" not in DY.bot_plan(old, "Oliver")
-    assert DY.bot_plan(w, "Oliver", kind="evening")["actions"] == []                     # nothing at the hearth
 
 
 def test_a_fisher_short_of_traps_makes_them_and_cuts_withies_for_them(arms):

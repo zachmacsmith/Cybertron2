@@ -3,7 +3,7 @@
 
 
 def test_the_bots_gather_firewood_by_the_best_way_they_can_and_none_with_no_package_giving_it(monkeypatch):
-    from cybertron2.engine.features.bots import api as BL
+    from cybertron2.engine.features.bots import livelihood as BLV
 
     class Day:
         def __init__(self, knows):
@@ -12,9 +12,9 @@ def test_the_bots_gather_firewood_by_the_best_way_they_can_and_none_with_no_pack
         def knows(self, t):
             return self.k
 
-    assert BL.fuel_way(Day(True), True) == "cut"                              # young growth with a tool, known: 5 a unit
-    assert BL.fuel_way(Day(False), True) == "firewood"                        # not known: dead wood by hand, 3 a unit
-    assert BL.fuel_way(Day(True), False) == "firewood"                        # no tool in hand
+    assert BLV.fuel_way(Day(True), True) == "cut"                              # young growth with a tool, known: 5 a unit
+    assert BLV.fuel_way(Day(False), True) == "firewood"                        # not known: dead wood by hand, 3 a unit
+    assert BLV.fuel_way(Day(True), False) == "firewood"                        # no tool in hand
     from cybertron2.engine.features.bots import livelihood as BLL                # white-box: the techniques the bots read
     monkeypatch.setattr(BLL, "TECHNIQUES", {k: v for k, v in BLL.TECHNIQUES.items() if v.get("gives") != "firewood"})
-    assert BL.fuel_way(Day(True), True) is None                               # the woods not installed: no way to gather it
+    assert BLV.fuel_way(Day(True), True) is None                               # the woods not installed: no way to gather it

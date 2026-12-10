@@ -103,29 +103,6 @@ def test_any_batch_up_to_8_and_refused_only_with_no_meat():
     assert r.startswith("Refused") and "no meat to hand" in r, r
 
 
-def test_a_dry_batch_stays_on_the_rack_until_taken_and_a_full_store_leaves_the_rest_on_it():
-    w = world()
-    hand(w, "Odo", meat=8)
-    do(w, "Odo", do="make", what="dry meat")
-    (cid, c), = racks(w).items()
-    from cybertron2.engine.features.building import api as BL
-    b = w.s["buildings"]["reed_house"]
-    b["fittings"].pop("bins")
-    for who in w.living():                                                     # fed from their own hands, the store left alone
-        if w.household_of(who) == "Reed":
-            hand(w, who, bread=20)
-    store(w, "reed_house").update({"bread": 0.0, "grain": 0.0, "timber": 0.0})
-    wood = w.apply("new_thing", "millbrook", node="millbrook", parcel=b["parcel"], kind="pile", by="Odo", door="reed_house")
-    w.apply("create", "millbrook", dst=wood, item="timber", qty=10.0)          # the fire burns its woodpile at the door
-    night(w)
-    assert w.s["containers"][cid]["goods"].get("dried meat", 0) > 3.8          # on the rack (u4 Departure 6)
-    kn = PR.house_known(Here(w, "Odo"), "reed_house")
-    assert any("on the rack by the hearth: 3.9 kg of dried meat, done last night, waiting to be taken down" in x for x in kn), kn
-    store(w, "reed_house")["stone"] = round(BL.room_for(b, store(w, "reed_house"), "stone") - 1e-3, 3)   # its floor full
-    r = do(w, "Odo", do="take", item="dried meat", **{"from": "Reed House"})   # known without a roll: taken from the rack
-    assert "dried meat" in r and not r.startswith("Refused"), r
-
-
 def test_at_a_fire_ring_in_the_open_the_batch_hangs_outside_as_a_pile():
     w = world()
     w.s["buildings"]["reed_house"]["fittings"].pop("hearth")

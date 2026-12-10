@@ -5,7 +5,7 @@ import os
 import pytest
 from cybertron2.engine import day as DY
 from cybertron2.engine import book as BK, night as N, verbs as V
-from cybertron2.engine.features.bots import api as BLV
+from cybertron2.engine.features.bots import livelihood as BLV
 from cybertron2.engine.features.processing import api as PROC
 from cybertron2.engine.features.processing import process as PRP, state as PST   # names the engine does not use (DA-25 R5): the modules
 from cybertron2.engine.here import Here, Mind

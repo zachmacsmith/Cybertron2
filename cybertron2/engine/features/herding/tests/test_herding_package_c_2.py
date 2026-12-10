@@ -6,10 +6,10 @@ from cybertron2.engine import fuse as FUS, night as N
 from cybertron2.engine.features.roads import roads as RD
 from cybertron2.engine import verbs as V
 from cybertron2.engine.here import Here, Mind
-from cybertron2.engine.features.herding import api as HO
+from cybertron2.engine.features.herding import state as HOS
 from cybertron2.engine.features.herding import api as HG
 from cybertron2.engine.world import World, load_spec
-from cybertron2.engine.features.farming import api as FMA
+from cybertron2.engine.features.farming import state as FMA
 
 
 SPEC = load_spec("cybertron2/specs/valley_s5.yaml")
@@ -101,7 +101,7 @@ def test_a_hungry_unherded_herd_crosses_several_parcels_and_tramples_a_field_whi
     w = barleyfield()
     w.s["day"] = 3                                                                  # the barley in North Field is ripe
     w.s["parcels"]["bf_pasture"]["res"]["grass"]["S"] = 0.0
-    HO.hunger(w, w.s["herds"]["cattle"]["node"], "cattle", 2)
+    HOS.hunger(w, w.s["herds"]["cattle"]["node"], "cattle", 2)
     before = FMA.field(w.s, "north_field")["crop"]["left"]
     way = HD.wander(w, "cattle", {"herds": []})
     assert len(way) >= 2 and w.s["herds"]["cattle"]["parcel"] == "north_field"
@@ -155,7 +155,7 @@ def test_a_trampled_field_shows_it_after_the_beasts_have_gone_home():
     w = barleyfield()
     w.s["day"] = 3
     w.s["parcels"]["bf_pasture"]["res"]["grass"]["S"] = 0.0
-    HO.hunger(w, w.s["herds"]["cattle"]["node"], "cattle", 2)
+    HOS.hunger(w, w.s["herds"]["cattle"]["node"], "cattle", 2)
     HD.wander(w, "cattle", {"herds": []})
     assert FMA.field(w.s, "north_field")["crop"]["trampled"]["day"] == 3
     texts = [f["text"] for f in PC.facts(Here(w, "Ancel"))]

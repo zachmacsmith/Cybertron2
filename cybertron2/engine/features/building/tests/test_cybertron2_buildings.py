@@ -428,18 +428,16 @@ def test_tiers_multiply_materials_and_work_and_a_rich_building_is_named_on_arriv
 
 
 def test_a_camp_keeps_little():
-    from cybertron2.engine.features.building import api as BL
     from cybertron2.engine.data import SPACE
     from cybertron2.engine.world import World, load_spec
     w = World(load_spec("cybertron2/specs/wild_bands.yaml"))
     b = w.s["buildings"]["band_camp"]
     cap = float(SPACE["camp_store"])
     assert _BUBUILDINGS.fits(b, {"grain": cap}) and not _BUBUILDINGS.fits(b, {"grain": cap + 1})
-    assert abs(BL.room_for(b, {"grain": cap - 5}, "grain") - 5) < 1e-6
+    assert abs(_BUBUILDINGS.room_for(b, {"grain": cap - 5}, "grain") - 5) < 1e-6
 
 
 def test_a_seeded_house_has_some_free_floor_by_default():
-    from cybertron2.engine.features.building import api as BL
     from cybertron2.engine.world import World, load_spec
     w = World(load_spec("cybertron2/specs/combe.yaml"))
     b = w.s["buildings"]["hobb_house"]
@@ -468,7 +466,6 @@ def test_a_buildings_fields_are_declared_once_and_checked_at_load():
     """DA-24 rule C: a world file's building entry of the wrong type is refused, naming the building and the field; every seeded
     record has building's declared fields, of their types (a raised one is not checked)."""
     import pytest
-    from cybertron2.engine.features.building import api as BA
     spec = load_spec(SPEC)
     bid = next(iter(spec["buildings"]))
     bad = copy.deepcopy(spec)
