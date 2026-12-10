@@ -60,7 +60,8 @@ announces:
   - {event: hunted, on: place, carries: "who, the method, the units searched, the kinds met and taken, whether a kill was made; knowledge raises practice and familiarity from it, memory keeps a line about the land"}
   - {event: killed, on: stock, carries: "who (bodies), the kind, the method, where, the remains left if any; claims makes the claim on the remains"}
   - {event: snared, on: fixture, carries: "the kinds and head a line took tonight"}
-reacts_to: []
+reacts_to:
+  - {event: set, of: gear, does: "for gear set on land: keep the skill and familiarity the event carries on the fixture (set_snares)"}
 
 uses_forms:
   - {form: reduce, on: stock, why: "every beast taken by a hunt or a snare, and heads taken from a colony (game answers)"}

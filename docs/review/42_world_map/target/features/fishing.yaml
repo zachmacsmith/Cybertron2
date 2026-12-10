@@ -127,6 +127,7 @@ announces:
   - {event: fished, on: parcel, carries: "who, the craft, what was taken; knowledge raises practice from it"}
   - {event: gap_set, on: fixture, carries: "who, open or shut"}
 reacts_to:
+  - {event: set, of: gear, does: "for gear set in water: keep the skill and familiarity the event carries on the fixture (set_gear)"}
   - {event: built, of: structures, does: "a new weir's gap starts shut, a new water wheel's hatches shut"}
 
 uses_forms:
