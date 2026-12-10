@@ -1,0 +1,12 @@
+table: night_parts
+what: "the parts of the night in order, each a function handed one night's context"
+status: exists
+today: ["cybertron2/engine/night.py:CORE"]
+rows_today: 22
+row:
+  name:  {type: text, required: true}
+  part:  {type: "function (night context)", required: true}
+  after: {type: "a part name", required: false, what: "for a package's part, the core part it follows", today: "packages' night slot"}
+contributors: {weather: 1, conflict: 1, roads: 1, body: 3, building: 4, processing: 2, life: 2, stores: 2, land: 1, knowledge: 1, farming: 1, gear: 1, exchange: 1, day: 1, woods: 1, wild: 1}
+consumers: [day]
+open: ["24 at run time (woods after growth, wild after fields). The features each part runs are in day.yaml."]

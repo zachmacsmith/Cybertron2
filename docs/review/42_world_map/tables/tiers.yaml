@@ -1,0 +1,13 @@
+table: tiers
+what: "How finely a building is finished (plain, fine, rich, grand): the factor on materials and work, and its words."
+status: exists
+today: ["cybertron2/engine/data.py:TIERS", "cybertron2/engine/data.py:TIER_ORDER"]
+rows_today: 4
+row:
+  tier:      {type: text, required: true, what: "TIER_ORDER gives the order"}
+  materials: {type: number, required: true, what: "factor on a build's materials"}
+  work:      {type: number, required: true, what: "factor on its work"}
+  words:     {type: text, required: true}
+contributors: {building: 4}
+consumers: [building, perception]
+open: []

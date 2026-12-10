@@ -1,0 +1,25 @@
+table: processes
+what: "One way goods wait and become other goods: what goes in and comes out, how many nights, what must hold each night, the vessel and the fuel."
+status: exists
+today: ["cybertron2/engine/rows/layers/process.py:PROCESSES"]
+rows_today: 6
+row:
+  label:      {type: text, required: true}
+  in:         {type: "{item: [waiting item, output item, ratio]}", required: true}
+  nights:     {type: "int, or by ground", required: true}
+  load:       {type: number, required: false, what: "kg an act loads"}
+  lot:        {type: bool, required: false, what: "it makes a lot that waits (salting and the hot smoke are at once)"}
+  fire:       {type: bool, required: false, what: "needs its own fire tended"}
+  fuel:       {type: number, required: false, what: "heat per kg over the whole cure"}
+  cond:       {type: text, required: false, what: "what must hold each night"}
+  in_rate:    {type: number, required: false, what: "share lost a night while waiting"}
+  word:       {type: text, required: false}
+  fittings:   {type: "list of fittings", required: false}
+  structures: {type: "list of structures", required: false, what: "a hard cure wants timber or stone"}
+  covers:     {type: "list of covers", required: false, what: "retting: the ground"}
+  wash:       {type: number, required: false, what: "retting: the share a spate takes"}
+  salt:       {type: number, required: false, what: "salt per kg"}
+  container:  {type: "list of items", required: false, what: "the tub or barrel salting goes into"}
+contributors: {processing: 6}
+consumers: [processing, stores, perception, book]
+open: []

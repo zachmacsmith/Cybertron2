@@ -18,7 +18,7 @@ operations:
   do:             {on: body, changes: [], what: "one act (its event and action-record line go through kernel.emit_event and kernel.record_act): read it into a verb, check the verb exists in this world, find whom it is for, run its handler under a cause, add what it drew from stores; a refusal costs nothing and says why"}
   work_craft:     {on: parcel, changes: [], what: "a craft of gathering or work at a site: resolve the craft, its ways and its site, check what is short, hand a work record to the handler of its yield kind, then close the act (goods made, tool wear, practice, the event, the action record)"}
   make:           {on: container, changes: [], what: "a recipe: inputs from hands then stores, a try that may fail, goods out; by pieces and batches for made gear; worn fittings work slower"}
-  draw_stock:     {on: parcel, changes: [parcel.res], what: "the four plain yield kinds: a share of a stock, a hunt's chance, a fixed amount, a thinning pool; each a draw from an outcome distribution"}
+  draw_stock:     {on: parcel, changes: [], what: "(draws on parcel.res through the land's draw primitive, not as a writer of its own) the four plain yield kinds: a share of a stock, a hunt's chance, a fixed amount, a thinning pool; each a draw from an outcome distribution"}
   use_inputs:     {on: container, changes: [], what: "take an act's inputs all or nothing from hands, a party's store, then stores one may take from, noting who drew what"}
   normalise:      {on: mind, changes: [], what: "a free reply's act (a craft name, a shape word, an old verb, a face) read as one of the 40 verbs with its arguments; a reply field put among the acts moved back"}
   resolve_ways:   {on: mind, changes: [], what: "the ways of doing an act written on it (hidden, a method): checked as known or tryable untaught, merged into changes the handler reads, practised"}
@@ -33,7 +33,7 @@ queries:
   party_of:       {of: person, gives: "whom an act is done for (a person here or a household) and whose store its goods go into or come from", askers: [building, exchange, herding, wild]}
   item_of:        {of: run, gives: "the good a word names in this world, with common other words read", askers: [book, exchange, building]}
   move_from:      {of: building, gives: "what a move's 'from' names: a store, a thing lying here, or racks", askers: [book]}
-reads: [body.hands, body.at, body.stage, body.partner, body.sex, body.hunger, parcel.res, parcel.cover, parcel.size, parcel.name,
+reads: [body.hands, body.at, body.stage, body.hunger, parcel.res, parcel.cover, parcel.size, parcel.name,
         building.fittings, building.stock, building.parcel, building.name, building.door,
         container.goods, container.kind, container.parcel, container.by, container.door, container.in, container.hidden,
         container.grave, container.buried, container.cairn, container.beast, container.of, container.cached, container.crew,

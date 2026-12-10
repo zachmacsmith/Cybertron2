@@ -1,0 +1,18 @@
+table: store_containers
+what: "A counted container kept in a store (sack, basket, chest, salting tub, barrel): what it holds, the floor it takes, the risks it removes, its exposure to vermin, its words."
+status: exists
+today: ["cybertron2/engine/rows/layers/stores.py:CONTAINERS", "cybertron2/engine/rows/layers/stores.py:CONTAINER_ORDER", "cybertron2/engine/rows/layers/stores.py:WORDS"]
+rows_today: 5
+row:
+  item:      {type: item, required: true, what: "CONTAINER_ORDER is the order the sort fills them"}
+  holds:     {type: number, required: true, unit: kg}
+  per_space: {type: int, required: true, what: "how many to a space of floor"}
+  suits:     {type: "list of items", required: true}
+  removes:   {type: "list of risks", required: true}
+  half:      {type: "list of risks", required: false, what: "risks it only eases"}
+  vermin:    {type: "{rats, mice}", required: true}
+  words:     {type: "[one, many]", required: true, what: "WORDS"}
+contributors: {stores: 5}
+consumers: [stores, building, gear]
+open:
+  - "These are items with a use (holding goods); the row is stores' record on an item. Their making and rot are gear's."

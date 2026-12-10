@@ -1,0 +1,24 @@
+table: blueprints
+what: "What can be raised as a new building: a kind of room in a structure, or a camp, with its materials, work, trade and what it comes fitted with."
+status: exists
+today: ["cybertron2/engine/data.py:BLUEPRINTS"]
+rows_today: 4
+rows_note: "small room, medium room, hall, camp. The rooms' own table (ROOMS: floor, places for lines, cost by structure) and MONUMENTS (4 rows with the wild's weir) are too small for the inventory and belong with this row type"
+row:
+  label:     {type: text, required: true}
+  about:     {type: text, required: true}
+  materials: {type: "{item: amount}", required: true}
+  units:     {type: number, required: true, what: "units of work"}
+  structure: {type: "a structure", required: true}
+  basic:     {type: bool, required: true}
+  capital:   {type: "a capital class", required: true}
+  trade:     {type: "a trade", required: false}
+  hours:     {type: number, required: false}
+  clock:     {type: text, required: false}
+  size:      {type: int, required: false, what: "camp: how many it shelters"}
+  fittings:  {type: "{fitting: count}", required: false, what: "camp: what it comes fitted with"}
+  lasts:     {type: int, required: false, what: "camp: nights before it falls in"}
+contributors: {building: 4}
+consumers: [building, acts, knowledge, prompt]
+open:
+  - "Blueprints, rooms and monuments are three tables for 'a thing one can build'; each becomes a build craft at load. One row type would do."

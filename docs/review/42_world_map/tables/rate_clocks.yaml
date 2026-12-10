@@ -1,0 +1,11 @@
+table: rate_clocks
+what: "every rate in the data with the clock it is on (day, year, life, use, event, capital), matched by a path pattern"
+status: exists
+today: ["cybertron2/engine/clocks.py:RATES"]
+rows_today: 47
+row:
+  path:  {type: "a path pattern into a data table (ITEMS.*.spoil)", required: true}
+  clock: {type: "one of day, year, life, use, event, capital", required: true}
+contributors: {goods: 4, stores: 2, building: 8, farming: 4, herding: 7, woods: 5, land: 2, body: 4, knowledge: 4, processing: 3, wild: 1, gear: 3}
+consumers: [kernel, tests]
+open: ["In the design the clock is a column of the row that holds the rate, declared by the feature; this central list then goes. Counts by feature are approximate."]

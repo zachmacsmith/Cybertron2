@@ -1,0 +1,15 @@
+table: set_gear
+what: "For each way of setting gear at a spot: the item laid, how many one setting lays at most, and its words."
+status: exists
+today: ["cybertron2/engine/rows/layers/gear.py:SET_GEAR", "cybertron2/engine/rows/layers/gear.py:SET_MOST", "cybertron2/engine/things.py:SET_NOUN", "cybertron2/engine/things.py:SET_WHAT"]
+rows_today: 4
+row:
+  method: {type: "a wild taking method", required: true, what: "trap in water, snare, gill net, set line"}
+  item:   {type: item, required: true, what: "SET_GEAR"}
+  most:   {type: int, required: true, what: "SET_MOST (keyed by the item)"}
+  noun:   {type: text, required: true, what: "SET_NOUN"}
+  what:   {type: text, required: true, what: "SET_WHAT: how it reads when seen"}
+contributors: {wild: 4}
+consumers: [wild, gear, things]
+open:
+  - "Four small lists in two files for four rows; they are columns of the wild's method rows (which already carry gear, set_noun and set_words)."

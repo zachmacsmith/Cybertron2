@@ -53,7 +53,7 @@ day_record_all:      # all 43 keys of the day's working record: the feature each
   worked:          {feature: acts,       written_in: "verbs.py _technique, _site, _guard; acting.py at_work", what: "the places each worked at today, in order; perception reads it for who was where"}
 registers_kinds: [run.night_record]
 operations:
-  begin_day:      {on: run, changes: [run.day, run.today], what: "at dawn: set the day, make the day record blank, and empty the kernel's events list (written directly today; it should be a kernel call)"}
+  begin_day:      {on: run, changes: [run.today], what: "at dawn: set the day counter (the kernel's structure, written directly by day.py today), make the day record blank, and empty the kernel's events list (written directly today; it should be a kernel call)"}
   run_incidents:  {on: run, changes: [], what: "the spec's scripted incidents (a stray herd, a death, a fire) and scripted signs for this day"}
   bring_in:       {on: body, changes: [], what: "a traveller due comes in, at dawn or at nightfall, with what they noticed on the way, their beasts, and the way learnt"}
   ask:            {on: mind, changes: [], what: "one model call (or a bot, a recorded answer, or a person's turn): message in, checked reply out, written to the journal by key; many at once"}
@@ -78,11 +78,11 @@ queries:
   night_lines:     {of: person, gives: "each person's lines about their night (where they slept, what they ate and from where, the cold, the fire)", askers: [prompt, memory]}
   carried:         {of: run, gives: "the fields of the day so far that a checkpoint keeps (27 names)", askers: [play]}
 reads: [body.alive, body.at, body.transit, body.stage, body.hunger, body.missed, body.frailty, body.hands, body.arrived, body.arrived_by,
-        body.came_from, person.parents, person.sex, person.model, mind.plan_next,
+        body.came_from, person.parents, person.model, mind.plan_next,
         building.node, building.fittings, building.structure, building.condition, building.fire, building.fire_out, building.warm,
         building.stock, building.works, building.unfinished, container.kind, container.goods, container.of, container.door,
         container.hidden, container.beast, container.died, container.set, container.buried, container.burnt,
-        parcel.res, parcel.node, offer.open, offer.by, offer.node, offer.until, run.events]
+        parcel.res, offer.open, offer.by, offer.node, offer.until, run.events]
 requires:
   - {of: "weather", need: "whether a night is cold at a place; the day's weather there; snow lying", why: "meals, fires, rot and the record's weather"}
   - {of: "building", need: "its shelter level, floor, whether a fire is lit and how warm; its own night (camps fall, breaks)", why: "the night asks each in a fixed order"}

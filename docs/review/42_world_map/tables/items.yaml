@@ -1,0 +1,43 @@
+table: items
+what: "One kind of good: its weight, how much it feeds, how it keeps, and what it can be used as (fuel, fodder, a tool, a weapon, a way to carry, a shelter)."
+status: exists
+today:
+  - "cybertron2/engine/data.py:ITEMS"
+  - "cybertron2/engine/rows/layers/gear.py:ITEMS"
+  - "cybertron2/engine/data.py:KEEP_DAYS"
+  - "cybertron2/engine/data.py:IN_PROCESS_OF"
+rows_today: 75
+rows_note: "55 in data.py and 20 in the gear layer; 2 more in small layer tables (retting flax, chest). KEEP_DAYS (days a good keeps, 29 goods written out) and IN_PROCESS_OF (4 waiting goods and the good each is a stage of) are columns of this row kept as separate lists. The wild's items are in tables/wild_items.yaml"
+row:
+  weight:     {type: number, required: true, what: "kg a unit (older rows: handling weight)"}
+  food:       {type: number, required: true, what: "how much a unit feeds; 0 is not food"}
+  spoil:      {type: number, required: true, what: "older base share lost a night; replaced by keep_days where given"}
+  keep_days:  {type: number, required: false, what: "real days it keeps well stored (KEEP_DAYS); the base rate is worked out from it"}
+  goes_off:   {type: bool, required: false, what: "fresh food that goes off rather than dwindles (a set in data.py)"}
+  decay:      {type: "a row of the decay table", required: false, what: "how its rate changes in the open, wet, buried, warm or frozen"}
+  in_process_of: {type: item, required: false, what: "a waiting good's source (smoking fish is fish) (IN_PROCESS_OF)"}
+  cook:       {type: number, required: false, what: "food value cooked"}
+  raw:        {type: number, required: false, what: "food value eaten raw, and its risk"}
+  fodder:     {type: number, required: false, what: "how much a unit feeds a beast"}
+  heat:       {type: number, required: false, what: "heat a unit gives as fuel"}
+  tool:       {type: "crude | copper", required: false}
+  weapon:     {type: number, required: false, what: "strength added in a fight"}
+  life:       {type: number, required: false, what: "uses before it is worn out (older tools)"}
+  carry:      {type: number, required: false, what: "kg more one can carry with it"}
+  track:      {type: bool, required: false, what: "needs a track to travel (a handcart)"}
+  camp:       {type: "bedroll | tent", required: false, what: "shelter it gives one sleeping out"}
+  rot:        {type: bool, required: false, what: "it smells of rot where it lies"}
+  seen:       {type: text, required: false, what: "how it looks when carried or lying"}
+  keep:       {type: text, required: false, what: "gear layer: how it is kept"}
+  note:       {type: text, required: false}
+  pack:       {type: "a pack's name", required: false}
+  vermin:     {type: bool, required: false, what: "rats and mice take it; set by stores on 22 goods"}
+  container:  {type: "{holds_kg, per_space}", required: false, what: "it is a store container; set by stores on 5 goods"}
+contributors: {gear: 22, processing: 16, goods: 14, farming: 11, woods: 4, stores: 4, land: 2, herding: 2, wild: 2}
+contributors_note: "over the 77 rows. Gear: tools, weapon, rod, pack, handcart, harness, bedroll, tent, cord, traps, lines, hooks, nets, creel, basket, keep box, hurdle. Processing: the 14 stages of cured fish and meat, retting and retted flax. Goods: flour, meal, bread, cheese, salt, tallow, tallow light, copper, coin, meat, hide, offal, rotting meat, bone. Farming: grain, rye, beans, their green forms, straw, hay, flax, flax seed, wooden plough. Woods: timber, firewood, charcoal, withies. Stores: sack, salting tub, barrel, chest. Land: stone, copper ore. Herding: milk, dung. Wild: wild food, fish"
+consumers: [goods, stores, body, acts, exchange, perception, prompt, herding, wild]
+open:
+  - "Three generations of keeping sit on a row: spoil (a rate), decay (a class of places) and keep_days (real days). Which is the rule?"
+  - "What a good can do (fuel, fodder, tool, weapon, carrying, shelter) is a column each; a feature that adds a new use adds a column to every reader. Should uses be records a feature attaches to an item, as stores already does with vermin and container?"
+  - "TOOLS and WEAPONS in data.py are lists worked out from these columns, not tables."
+  - "Meat, hide, offal and tallow come from both herding and the wild; they are counted to goods as shared."

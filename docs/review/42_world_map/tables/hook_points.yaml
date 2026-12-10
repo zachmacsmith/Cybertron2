@@ -1,0 +1,15 @@
+table: hook_points
+what: "the points at which the core calls every installed package: each named, with the arguments it is called with, checked at load against the package's function"
+status: exists
+today: ["cybertron2/engine/packages.py:HOOKS"]
+rows_today: 8
+row:
+  group:  {type: "one of work, day, signs, building, goods, person, parcel, place", required: true}
+  point:  {type: text, required: true, what: "lead, check, meet, extra, notices, ready, tend; dawn, plans, act_cost, after_acts, taught, bot_spare; and so on (33 points in the 8 groups)"}
+  arity:  {type: int, required: true, what: "how many positional arguments the core passes"}
+  returns: {type: text, required: false, what: "what the core does with the answer", today: "a comment only"}
+contributors: {acts: 7, day: 6, perception: 6, building: 3, goods: 5, life: 1, claims: 1, land: 4, kernel: 0}
+consumers: [kernel, acts, day, perception, building, goods, world_build]
+open:
+  - "The contributor counts are who DECLARES each point (the feature whose code calls it); who answers is wild (25 points), woods (3), gear (5), life (1), farming (1)."
+  - "Most points were cut to fit one answerer (wild); they are closer to that feature's private seams than to shared events."

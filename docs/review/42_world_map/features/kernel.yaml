@@ -47,7 +47,7 @@ queries:
   show_amount:    {of: run, gives: "an amount, a count in words, a list or a household's name as the engine writes them", askers: [every module that writes text]}
 reads: [body.alive, body.at, body.transit, body.hands, body.stage, body.hunger, body.wounded, body.arrived, body.arrived_by, body.tired,
         container.kind, container.of, container.node, container.goods, container.door, container.in, container.hidden,
-        building.node, building.stock, building.door, building.fittings, building.unfinished, parcel.node, herd.node, offer.node,
+        building.node, building.stock, building.door, building.fittings, building.unfinished, offer.node,
         institution.kind, institution.members, institution.offices, institution.rules, claim.thing, claim.claimant, claim.rights,
         claim.grounds, claim.until, claim.joint, place.unexplored, mind.places]
 requires:

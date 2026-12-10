@@ -1,0 +1,12 @@
+table: signs_made
+what: "Building's rows of the shared signs table (tables/signs.yaml): what a building shows, each row a condition, a sense, a chance or plainness, tags and words."
+status: exists
+today: ["cybertron2/engine/features/building/signs.py:BUILDING"]
+rows_today: 62
+row:
+  same_as: {type: "a row of tables/signs.yaml", required: true, what: "when, sense, p or own, tags, text; no columns of its own"}
+contributors: {building: 62}
+contributors_note: "by what they show, about a dozen rows are stores' (a full store, goods going off, rotting) and a few processing's (the pan's rim); all sit in building's file. The signs of things, carcasses, burial, house fire and breaks are in the core signs file (tables/signs.yaml)"
+consumers: [perception]
+open:
+  - "Not a row type of its own: listed so that building's sign rows are placed once."

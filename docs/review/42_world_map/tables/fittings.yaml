@@ -1,0 +1,43 @@
+table: fittings
+what: "One kind of fitting put into a building: what it costs to make, the floor it takes, what it holds or lets be done, and how it wears."
+status: exists
+today: ["cybertron2/engine/data.py:FITTINGS"]
+rows_today: 16
+rows_note: "18 at run time: the stores layer adds the smoke loft and the wild pack the owl hole; processing and stores also set columns on existing rows"
+row:
+  label:     {type: text, required: true}
+  materials: {type: "{item: amount}", required: true}
+  units:     {type: number, required: true, what: "units of work to put in"}
+  hours:     {type: number, required: true}
+  capital:   {type: "a capital class", required: true}
+  basic:     {type: bool, required: true}
+  spaces:    {type: int, required: true, what: "spaces of floor it takes"}
+  does:      {type: text, required: true, what: "what the builder is told it is for"}
+  about:     {type: text, required: false}
+  aliases:   {type: "list of words", required: false}
+  per:       {type: text, required: false, what: "what one count of it is (a set, a bed)"}
+  trade:     {type: "a trade", required: false}
+  heavy:     {type: bool, required: false, what: "only on a ground floor"}
+  needs:     {type: "a fitting", required: false, what: "another fitting it must have (a smoke loft a hearth)"}
+  structure: {type: "a structure", required: false, what: "the building it must be in"}
+  site:      {type: text, required: false, what: "the ground it needs (a river)"}
+  spring:    {type: bool, required: false}
+  apart:     {type: bool, required: false}
+  room:      {type: text, required: false}
+  fire:      {type: bool, required: false, what: "it can hold the night's fire (hearth, fire ring)"}
+  fireproof: {type: bool, required: false, what: "what is in it survives a house fire (vault)"}
+  wear:      {type: "{life, count, years}", required: false, what: "how it wears by use or by years and so wants mending"}
+  holds:     {type: "{kg} or by item", required: false, what: "what it stores (set by stores)"}
+  by:        {type: "footprint | space | floor", required: false, what: "what its holding scales with (set by stores)"}
+  process:   {type: "list of processes", required: false, what: "the processes its racks run (set by processing)"}
+  holds_kg:  {type: number, required: false, what: "kg its racks hold (set by processing)"}
+  fodder:    {type: number, required: false, what: "stalls: herding's numbers"}
+  dung:      {type: number, required: false, what: "stalls: herding's numbers"}
+  ground:    {type: number, required: false, what: "stalls: ground taken"}
+  pack:      {type: "a pack's name", required: false}
+contributors: {building: 9, stores: 6, processing: 1, herding: 1, wild: 1}
+contributors_note: "building: beds, hearth, fire ring, oven, anvil, hand mill, millstones, water wheel, brine pan. Stores: bins, granary, cellar, woodshed, vault, smoke loft. Processing: smoke racks. Herding: stalls. Wild: owl hole"
+consumers: [building, stores, processing, acts, herding, livelihoods, prompt]
+open:
+  - "A fitting is where another feature's rule happens (milling at millstones, curing on racks, storing in bins). The row mixes building's columns (cost, floor, wear) with the other feature's (holds, process, fodder). Should each feature attach its own columns, as stores and processing already do at load?"
+  - "The work fittings (oven, anvil, mills, brine pan) have no owning feature for what is made at them; they are counted to building."

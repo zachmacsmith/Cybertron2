@@ -1,0 +1,67 @@
+table: crafts
+what: "One way of doing something with a verb (a craft, a recipe, a way of building or a modifier of an act): where it is done, what it takes, what it gives, and how it is learned."
+status: exists
+today:
+  - "cybertron2/engine/data.py:TECHNIQUES"
+  - "cybertron2/engine/rows/layers/process.py:TECHNIQUES"
+  - "cybertron2/engine/rows/layers/gear.py:RECIPES"
+rows_today: 98
+rows_note: "73 in data.py, 10 processing layer, 15 gear recipes; plus 1 stores layer row (chest) too small for the inventory. At run time the table has 161 rows: these 99, about 22 build rows made from the blueprints and fittings tables, and the installed packs' rows (the wild's 13 plain rows and 14 methods, placed in tables/wild_crafts.yaml and wild_methods.yaml; farming's and herding's by their mapper)"
+row:
+  # every row
+  verb:      {type: "gather | work | make | build | modifier", required: true}
+  label:     {type: text, required: true, what: "how the act is named in words"}
+  units:     {type: number, required: true, what: "units of work an act takes"}
+  gives:     {type: "an item, or {item: amount}, or empty", required: true}
+  tags:      {type: "list of words", required: true, what: "what it is about, for knowledge, interests and signs"}
+  aliases:   {type: "list of words", required: false, what: "other words people use for it"}
+  basic:     {type: bool, required: false, what: "known to everyone from the start"}
+  pack:      {type: "a pack's name", required: false, what: "the pack that must be on; today's tag is the pack that shipped it, not the feature that owns it (milk is tagged farming)"}
+  world:     {type: "a world setting", required: false, what: "only in worlds with that setting on"}
+  hint:      {type: text, required: false, what: "a few words on what it is"}
+  does:      {type: text, required: false, what: "what the person is told it does"}
+  args:      {type: "list of argument shapes", required: false, what: "the act's own arguments, for the interface"}
+  shown_in:  {type: text, required: false, what: "where in the prompt it is listed"}
+  # where and with what
+  at:        {type: "{covers} | {fittings} | {building} | {things} | {children}", required: false, what: "the ground, fitting or thing it needs to be done at"}
+  requires:  {type: text, required: false, what: "what one must have beyond place and materials"}
+  inputs:    {type: "{item: amount}", required: false, what: "goods used up"}
+  tools:     {type: "{tool class: factor}", required: false, what: "tools that help or are needed"}
+  wear:      {type: number, required: false, what: "uses of wear on the tool an act"}
+  animals:   {type: "what beasts", required: false, what: "working beasts it needs (plough)"}
+  crew:      {type: "bool or count", required: false, what: "done by several together"}
+  who:       {type: text, required: false, what: "who may do it"}
+  trade:     {type: "a trade", required: false, what: "the trade whose work it is; sets skill range"}
+  class:     {type: "simple | practised | skilled", required: false, what: "learning class (gear's recipes carry it; others are in craft_classes.yaml)"}
+  untaught:  {type: "tryable", required: false, what: "may be tried without being shown"}
+  hours:     {type: number, required: false, what: "real hours of work a batch"}
+  clock:     {type: text, required: false, what: "which clock its hours are counted on"}
+  batch:     {type: number, required: false, what: "how much one act makes or loads"}
+  # what it yields (gather and work rows)
+  yield:     {type: "{kind, ...}", required: false, what: "which yield rule runs and its numbers: stock, chance, fixed, clear, sow, break, tend, crop, milk, slaughter, mend, repair, bury, burn and others"}
+  draws:     {type: "a parcel resource", required: false, what: "the stock on the parcel it draws down"}
+  draws_else: {type: "a parcel resource", required: false, what: "the stock it falls back to"}
+  by_season: {type: "{season: factor}", required: false}
+  off_with:  {type: "a pack", required: false, what: "dropped when that pack replaces it"}
+  open:      {type: bool, required: false}
+  uses:      {type: text, required: false}
+  units_by:  {type: text, required: false, what: "what the units scale with"}
+  weapon:    {type: number, required: false}
+  # processing
+  process:   {type: "a row of the processes table", required: false, what: "the craft loads a lot into that process"}
+  # modifiers
+  modifies:  {type: "list of verb or verb:craft", required: false, what: "the acts this modifier may be put on"}
+  key:       {type: text, required: false, what: "the argument that names it (hidden, method, how, for)"}
+  value:     {type: text, required: false}
+  values:    {type: "list", required: false}
+  changes:   {type: "{field: value}", required: false, what: "what it changes in the act"}
+  # the wild's methods and set gear only (the wild mapper's rows)
+  wild_only: {type: "takes, reads_as, needs, favours, base, gear, gear_x, run, run_gear, ice, sweep, curve, take_base, set, set_noun, set_words, mend_gear", required: false, what: "17 columns only the wild's taking methods and gear's mending row use"}
+contributors: {farming: 15, gear: 26, building: 8, goods: 10, processing: 12, land: 8, life: 5, wild: 4, herding: 4, woods: 2, things: 2, waters: 1, stores: 1, acts: 1}
+contributors_note: "counted over the 99 rows named above by what each row does, not by its pack tag. Farming: sow, hoe, plough, ditch, terrace, select seed, weed, manure, reap, hay, pull flax, dig a strip, dry fodder, wooden plough, method dibble. Herding: herd, milk, dung, slaughter (milk and dung are tagged farming). Land: clear, clear for building, mine, quarry, fence, wall, open and shut the gate. Life: care, bury, burn, method cairn, method shallow. Wild: forage, hunt, fish by hand, angle. Building also gives the build rows made from blueprints and fittings"
+consumers: [acts, knowledge, prompt, livelihoods, perception]
+open:
+  - "The pack tag on a row says which pack must be on, and is wrong as a guide to ownership: milking and dung are tagged farming, fishing and salt are tagged water (a pack with no feature), snares are tagged wild though gear makes them."
+  - "About 40 columns, most used by a handful of rows. The row is really four row types sharing a name: a gathering or working craft with a yield rule, a recipe with inputs and outputs, a modifier of an act, and a wild taking method. Should they be separate tables?"
+  - "The yield column names one of about 25 rule kinds; each kind is a function in the verbs file or a feature. The rule kind is the real link from a craft to its feature."
+  - "Food and metal crafts done at a fitting (grind, mill, bread, cheese, smelt, coin, boil salt) have no owning feature and are counted to goods."

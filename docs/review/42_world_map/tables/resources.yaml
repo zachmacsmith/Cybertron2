@@ -1,0 +1,19 @@
+table: resources
+what: "A stock that a parcel can hold and a craft can draw down: how it renews, its low and high amounts at seeding, and whether people remember where it was."
+status: exists
+today: ["cybertron2/engine/data.py:RESOURCES"]
+rows_today: 11
+rows_note: "42 at run time with the wild pack's kinds of game and plants, which carry their own columns (population, near_people, taken, presence, body, plant)"
+row:
+  renewal:    {type: "a renewal rule or rate", required: true}
+  low:        {type: number, required: false, what: "seeded amount, low"}
+  high:       {type: number, required: false, what: "seeded amount, high"}
+  remembered: {type: bool, required: false, what: "one who draws it remembers the place"}
+  spec_unit:  {type: text, required: false, what: "the unit a world file gives it in"}
+  off_with:   {type: "a pack", required: false, what: "dropped when that pack replaces it"}
+  pack:       {type: "a pack's name", required: false}
+contributors: {woods: 4, wild: 4, land: 2, waters: 2, herding: 2}
+contributors_note: "woods: wood, young, dead, willow. Wild: plants, game, fish, shallows (the first two dropped when the wild pack is on). Land: seam, quarry. Waters: salt, brine. Herding: grass, dung. Dung and grass could be farming's or land's"
+consumers: [land, acts, world_build, wild, woods, herding]
+open:
+  - "This table is in the made-things share only because it sits in data.py; every row is a stock on a parcel owned by the land, the woods, the waters or the wild. It should be read with types/parcel.yaml's res field."

@@ -1,0 +1,16 @@
+table: primitives
+what: "the named changes of state that apply can make: each with its function and which of its arguments are things whose place is checked"
+status: exists
+today: ["cybertron2/engine/world.py:PRIMITIVES"]
+rows_today: 44
+row:
+  name:  {type: "a primitive word", required: true}
+  fn:    {type: "function (world, **arguments) -> result", required: true}
+  refs:  {type: "function (arguments) -> list of (kind, id)", required: true, what: "the things it touches; apply refuses if any is not at the place given; empty for ones checked by the caller"}
+contributors: {goods: 5, land: 3, farming: 3, herding: 2, households: 4, claims: 3, body: 1, life: 2, roads: 4, knowledge: 1, things: 1, building: 1,
+               exchange: 2, agreements: 3, wild: 1, book: 1, gear: 5, kernel: 2}
+consumers: [kernel]
+open:
+  - "44 at run time (35 in the literal, plus farming's 3, herding's 2, the book's, and gear's 5 added below it). Eleven have no place check (their refs are empty)."
+  - "The two kernel rows are the generic ones (set, set_thing): write any field of a record. They are the opposite of a named operation."
+  - "depart, arrive, transit and partner are in the people owner; I counted the first three with roads and partner with households."

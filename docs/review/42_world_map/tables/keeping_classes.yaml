@@ -1,0 +1,13 @@
+table: keeping_classes
+what: "Goods grouped by what they meet where they lie: cured goods, goods flies come to, goods the warm season spoils, nuts."
+status: exists
+today: ["cybertron2/engine/rows/layers/stores.py:CURED", "cybertron2/engine/rows/layers/stores.py:FLIES", "cybertron2/engine/rows/layers/stores.py:NUTS", "cybertron2/engine/rows/layers/stores.py:WARM"]
+rows_today: 4
+rows_note: "nine such lists exist; the other five (grains, dry, salted, roots, fruit) have fewer than four items. tables/goods_kinds.yaml (the book's kinds of goods) is the same idea"
+row:
+  class: {type: text, required: true}
+  items: {type: "list of items", required: true}
+contributors: {stores: 4}
+consumers: [stores, wild]
+open:
+  - "Each list is a column of an item (what risks it meets). The book has its own lists of kinds of goods; should there be one?"

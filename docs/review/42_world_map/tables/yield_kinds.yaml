@@ -1,0 +1,14 @@
+table: yield_kinds
+what: "the kinds of yield a craft's row may name, each with the handler that turns one act of work into what came of it"
+status: exists
+today: ["cybertron2/engine/verbs.py:CORE_YIELDS", "cybertron2/engine/yields.py:KINDS"]
+rows_today: 25
+row:
+  kind:    {type: "a yield kind word", required: true}
+  handler: {type: "function (work record)", required: true, what: "reads the work record (site, skill, tool, draw) and leaves on it the amount, the goods, the words"}
+  dist:    {type: "function -> outcome distribution", required: false, what: "for the four plain kinds (stock, chance, fixed, pool: yields.py KINDS): the act's outcome as a distribution, so analysis averages what the act samples"}
+contributors: {land: 5, wild: 10, farming: 11, herding: 3, things: 2, building: 2, processing: 1}
+consumers: [acts, capacity tools]
+open:
+  - "Of the 25 core kinds (34 at run time with wild's 9), 11 are farming's and 3 herding's, imported by name into verbs.py; wild's 9 come through the packages' yields slot. One route for all is the obvious end."
+  - "The counts by feature are approximate: herding's kinds come from its own table at load."

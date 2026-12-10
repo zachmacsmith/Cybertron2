@@ -1,0 +1,17 @@
+table: gear_lives
+what: "How a made thing wears out: what its use is counted in, how many uses it has, how fast it rots wet and dry, whether and with what it is mended."
+status: exists
+today: ["cybertron2/engine/rows/layers/gear.py:LIVES", "cybertron2/engine/rows/layers/gear.py:TOOL_LIVES"]
+rows_today: 22
+row:
+  item:   {type: item, required: true}
+  count:  {type: "nights | acts | used | fixed | none", required: true, what: "what a use is; none for things that only rot"}
+  uses:   {type: number, required: false, what: "real uses in its life"}
+  rot:    {type: "[years wet, years dry]", required: false}
+  mends:  {type: bool, required: false}
+  mend:   {type: "{materials, hooks}", required: false, what: "its own mending cost; else a tenth of its making"}
+  torn:   {type: number, required: false, what: "snares: the chance one is torn a night"}
+contributors: {gear: 22}
+consumers: [gear, goods, wild]
+open:
+  - "These are columns of an item (gear's record on it) kept as two lists: one for pieced gear, one converting the older tools' lives."

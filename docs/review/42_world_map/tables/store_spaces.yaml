@@ -1,0 +1,17 @@
+table: store_spaces
+what: "A place goods lie inside a building (a fitting or a floor): how much it holds, what goods it takes, which risks it removes or adds, and how open it is to vermin."
+status: exists
+today: ["cybertron2/engine/rows/layers/stores.py:SPACES", "cybertron2/engine/rows/layers/stores.py:SPACE_ORDER"]
+rows_today: 8
+row:
+  space:   {type: text, required: true, what: "granary, cellar, bins, smoke loft, woodshed, vault, upper floor, floor; SPACE_ORDER is the order the sort fills them"}
+  holds:   {type: number, required: true, unit: kg}
+  by:      {type: "space | footprint | floor | none", required: true, what: "what holds is per"}
+  suits:   {type: "list of items, or any", required: true}
+  removes: {type: "list of risks", required: true, what: "floor damp, warm, frost, flies, rain, fire"}
+  adds:    {type: "list of risks", required: false}
+  vermin:  {type: "factor, or by kind", required: true}
+  words:   {type: text, required: true}
+contributors: {stores: 8}
+consumers: [stores, building, wild]
+open: []

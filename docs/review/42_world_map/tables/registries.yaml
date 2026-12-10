@@ -1,0 +1,15 @@
+table: registries
+what: "the slots a package's manifest may fill with entries the core joins or orders: each slot with whether its key is unique and what an entry must be"
+status: exists
+today: ["cybertron2/engine/packages.py:REGISTRIES"]
+rows_today: 12
+row:
+  slot:   {type: text, required: true, what: "rows, night, here, yields, when, faces, who, goods_kinds, seed, builds, sets, bot_policies"}
+  unique: {type: bool, required: true, what: "whether two packages may give the same key"}
+  ref:    {type: "int or none", required: true, what: "where the reference stands in an entry"}
+  is:     {type: "name | (function, n) | (class, n) | (module, {fn: n})", required: true, what: "what the reference must be, checked from source at load"}
+contributors: {kernel: 12}
+consumers: [kernel, acts, day, world_build, perception, building, book, livelihoods]
+open:
+  - "Two more slot kinds are declared beside these: hook points (tables/hook_points.yaml) and keyed records (renewal, monuments: RECORDS, too small for the inventory)."
+  - "The 'rows' slot is the one that matters for the design: it is how a package's rows join a shared content table (add, over, fields; late; after a row)."

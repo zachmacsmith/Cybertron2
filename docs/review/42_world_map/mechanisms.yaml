@@ -1,0 +1,143 @@
+# Level 5: the kernel's mechanisms and the few shared ones, as they are in the code (status: exists) or as the design wants them (proposed).
+top_level: {}          # top-level keys are covered by types (types/run.yaml and the others)
+mechanisms:
+  apply:
+    what: "every change to the state is meant to go through it: it looks up the primitive, checks that every thing the primitive touches is at the place given, runs before-hooks (which may refuse), runs the change, runs after-hooks, and writes the change with its cause to the journal"
+    status: exists
+    today: ["cybertron2/engine/state.py: State.apply, cause, hook"]
+    used_by: "every feature's operations; verbs reach it through the place view (here.apply)"
+    open:
+      - "Not every write goes through it: the day record, the id counter, seeding, and owners' helpers reached through here.do write the state directly."
+      - "A change made inside another primitive is journalled with a mark (within) so a replay does not apply it twice."
+  primitives_table:
+    what: "the table apply reads: 44 named changes, each with its function and which arguments are things whose place is checked; built by hand in world.py from 15 features' functions and set on the state's class"
+    status: exists
+    today: ["cybertron2/engine/world.py: PRIMITIVES", "tables/primitives.yaml"]
+    used_by: "apply; interventions on a branch name a primitive"
+    open:
+      - "Two rows (set, set_thing) write any field of a record, and set_wild any path of the wild's state: generic writers beside the named ones."
+      - "A feature cannot add a primitive without editing world.py (farming and herding hand over a dict; gear and the book are added below the literal)."
+  place_checking:
+    what: "every thing has one place (a node, or a road for a traveller and what they carry); a primitive whose things are not all at the place it acts in raises an engine fault, never an agent's refusal; an event without a place is refused"
+    status: exists
+    today: ["cybertron2/engine/state.py: place_of, apply, event", "cybertron2/engine/errors.py: PlaceError"]
+    used_by: "apply and emit_event; the place view (here.py) is built on it so a verb reads only its own place"
+    open:
+      - "Eleven primitives declare no things (agree, leg, arrive, traces, set_wild, book, end_claim and others), so their place is not checked."
+      - "place_of knows six kinds of thing by name (person, container, parcel, building, herd, offer); a new type must be added to it by hand."
+  keyed_draws:
+    what: "determinism: every random draw comes from a stream made from the world's seed, a replicate's salt, and the words of the draw (what, the day, who), so a draw does not depend on the order of calls and a replay repeats it"
+    status: exists
+    today: ["cybertron2/engine/state.py: State.rng", "cybertron2/engine/outcomes.py"]
+    used_by: "every feature with chance; the day's order of actors; a person's frailty and strength at seeding"
+    open:
+      - "A few draws are made with the random module and a hand-built key instead of the draw call (frailty, attack, defence, the message limit)."
+      - "The replicate's salt is read from the state but is not a declared key of the schema."
+  calendar_and_clocks:
+    what: "the calendar: seasons of a fixed number of days from a starting season and day, the day of the year; and the clocks: every rate in the data names its clock (day, year, life, use, event, capital) and is converted to a rate a night or to work units by the world's year length, lifespan and capital factor"
+    status: exists
+    today: ["cybertron2/engine/state.py: calendar, year_days", "cybertron2/engine/clocks.py", "cybertron2/engine/data.py: SEASONS", "tables/rate_clocks.yaml"]
+    used_by: "farming, herding, woods, life, building wear, gear life, the cost of making"
+    open:
+      - "The clock of a rate is found by a central list of path patterns that names features' tables; in the design it is a column the feature declares."
+      - "clocks.py imports life's rows for the lifespan: the kernel depends on a feature."
+  scheduler:
+    what: "the day as events on a queue ordered by day, minute and order of entry; a recurring event is put back for the next day when taken; an event names the journal step it runs in"
+    status: exists
+    today: ["cybertron2/engine/scheduler.py", "cybertron2/engine/day.py: DAY", "cybertron2/engine/run.py: run", "day.yaml"]
+    used_by: "the run loop only; nothing else reads its queue, and the queue is not part of the state"
+    open:
+      - "Only the fixed daily events use it; no feature schedules an event of its own, and a one-off event would not survive a resume."
+      - "The minutes are ordering keys, not times anything reads."
+  journal_and_checkpoints:
+    what: "one SQLite file a run: the inputs (code provenance, the data tables frozen at the start, the spec and seed), every request and answer by key, every event and change with its cause, and at each committed step a checkpoint of the whole state and the runner's own; resume reuses answers, replay checks each step's state against its checkpoint"
+    status: exists
+    today: ["cybertron2/engine/journal.py", "cybertron2/engine/run.py: _runner", "cybertron2/engine/branch.py", "cybertron2/engine/views.py"]
+    used_by: "play (start, resume, replay), record (views, branching), a person playing"
+    open:
+      - "The journal imports the data and sign tables by name to freeze them; with tables assembled from features it should freeze the assembled tables."
+      - "After a state is restored, two features must repair it (shared fish stocks, gear's records): the state is not quite plain data."
+  schema_and_version:
+    what: "the declared shape of the state: its top-level keys, the fields of each record, the keys of the day record and one nested table, with a version number stored in every world and a fingerprint of each version; a test fails if a world holds an undeclared field or the lists change without the version moving"
+    status: exists
+    today: ["cybertron2/engine/schema.py"]
+    used_by: "tests, the journal's meta, this map's inventory"
+    open:
+      - "It lists names only: no types, units, levels or owners. The type files of this map are the same list with those added and could replace it."
+      - "mind and know, the events, the action record and the night record are outside it."
+      - "One declared day-record key (heard) is never written."
+  registries_and_slots:
+    what: "a feature that is a package declares in one manifest what it adds; the kernel reads it by slot and names no package: 12 registries (rows joined to shared tables, night parts, seed steps, yield kinds, faces, place views and others), 33 hook points in 8 groups, and 2 keyed records (renewal rules, monument kinds)"
+    status: exists
+    today: ["cybertron2/engine/packages.py", "tables/registries.yaml", "tables/hook_points.yaml"]
+    used_by: "five installed packages (life, gear, farming, woods, wild); read by acts, day, world_build, perception, building, book, the data tables"
+    open:
+      - "Seven carved features are not packages and are imported by name from the core (building, herding, roads, weather, waters, stores, processing)."
+      - "Most hook points have one answerer, wild."
+  packs:
+    what: "switchable bundles of data: a row may name a pack; a world turns packs on in its file (farming is on unless switched off); a row of a pack that is off does not exist for that world; a row may also be switched off by a newer pack that replaces it"
+    status: exists
+    today: ["cybertron2/engine/packs.py"]
+    used_by: "every reader of a content table; a world's null arm is the same world with a pack off"
+    open:
+      - "A pack is a mark on rows, a package is code; they are separate ideas with near names, and wild is both. Does a feature switched off mean its pack off, its package uninstalled, or both?"
+      - "The older-world guarantee (a new pack leaves old worlds exactly as they were) is the kind of legacy pin the no-legacy rule (DR-1) questions."
+  registry_check_at_load:
+    what: "when the manifests are first read, with no import of package code: names are unique, unique slots have no key twice, every hook point is declared, and every function a manifest names is read from its source and checked to take the arguments the core passes; elsewhere at load, every verb must carry its interface faces, and no verb and craft may share a name"
+    status: exists
+    today: ["cybertron2/engine/packages.py: _check, _is, _takes", "cybertron2/engine/verbs.py: _check_names, the iface check, assert HANDLERS == VERB"]
+    used_by: "every import of the engine"
+    open:
+      - "It checks shapes of functions, not meaning: nothing checks that a row's references (an item a craft gives, a fitting it needs) exist."
+  events:
+    what: "something that happened at a place, with who did it, to whom, about what, its text, how salient, its tags and its sense; kept for the day in the state and written to the journal; perception reads the day's events at a person's place"
+    status: exists
+    today: ["cybertron2/engine/state.py: State.event", "types/run.yaml: events"]
+    used_by: "every verb and most night rules emit; perception, signs and the chronicle read"
+    open:
+      - "An event carries its finished text in English, written by the emitter; kinds and extra keys are free."
+      - "The list is emptied at dawn by day.py directly."
+  action_record:
+    what: "one line an act done: day, actor, verb, craft, for whom, where, with free extras; kept for the whole run in the state"
+    status: exists
+    today: ["cybertron2/engine/state.py: State.record", "types/run.yaml: acts"]
+    used_by: "agreements (duties checked against it), the book, bots, views"
+    open:
+      - "It grows without bound in the state and so in every checkpoint."
+      - "Not every verb records (the declaring verbs such as join, teach, attack write the day record instead)."
+  outcomes_as_distributions:
+    what: "what an act can give is one object that the act samples with a keyed draw and an analysis averages, so the model of an act cannot drift from the act; draws are made in a fixed order"
+    status: exists
+    today: ["cybertron2/engine/outcomes.py", "cybertron2/engine/yields.py"]
+    used_by: "the four plain yield kinds; the capacity model"
+    open:
+      - "Only gathering's four kinds use it; farming, herding, the wild's hunts and making draw by hand."
+  tags:
+    what: "short tags (H4 for a herd, T7 for a thing lying at a spot) given from a counter in the state when the thing comes to be, shown wherever it is named and accepted by verbs; a name given to a tag is knowledge of those who heard it"
+    status: exists
+    today: ["cybertron2/engine/tags.py (another mapper's module)", "types/run.yaml: tag_seq"]
+    used_by: "herding, things, goods (take), the prompt's rendering"
+    open:
+      - "Ids and tags are two counters with two styles (seq makes E12, C13, b14, O15; tag_seq makes H4, T7). Should the kernel own one id service?"
+  day_record:
+    what: "one working dict for the day, made blank at dawn, into which verbs write what was declared (who travels, teaches, attacks, sleeps where) for the settle step and the night to read; 43 declared keys owned by 14 features"
+    status: exists
+    today: ["cybertron2/engine/day.py: blank_today", "cybertron2/engine/schema.py: TODAY", "features/day.yaml: day_record_all"]
+    used_by: "verbs write; settle, the night, perception and labour read"
+    open:
+      - "It is written directly, never through apply, so its changes are not in the journal's changes (they are in the checkpoints)."
+  requirements_check_at_load:
+    what: "each feature declares what it requires of others (a kind of stock must give a dry mass; a building must answer whether a fire is lit) and the load fails with the missing requirement named, before any world is built"
+    status: proposed
+    today: []
+    used_by: "every feature's requires list in this map"
+    open:
+      - "Today a missing requirement shows as an import error or a KeyError in a night part. The nearest thing is the arity check of package functions."
+  content_tables_from_features:
+    what: "a shared content table (items, crafts, fittings, signs, verbs) is the sum of the rows each feature contributes, assembled at load, checked for clashes and for references that do not resolve, then frozen into the journal"
+    status: proposed
+    today: ["partly: cybertron2/engine/data.py: _joined, _packages (packages' rows joined onto the core tables by add, over, fields)"]
+    used_by: "every table file in this map with contributors"
+    open:
+      - "Today the core tables are literals in data.py and only two packages (woods, wild) contribute rows; the verb table has a faces slot only."
+      - "Order matters today (a row added after a named row, late layers) because prompts list rows in table order; the assembled table needs a declared order."

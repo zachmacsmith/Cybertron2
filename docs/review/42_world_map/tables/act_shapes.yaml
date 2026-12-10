@@ -1,0 +1,17 @@
+table: act_shapes
+what: "the eleven shapes a person's acts are listed under in the prompt (go, gather, set, tend, make, work, build, move, change, agree, force): each with its grammar line and the verbs or crafts under it"
+status: exists
+today: ["cybertron2/engine/shapes.py:SHAPES"]
+rows_today: 11
+row:
+  name:   {type: "a shape word", required: true}
+  args:   {type: text, required: true, what: "the arguments as the prompt writes them"}
+  line:   {type: text, required: true, what: "the one-line grammar of the shape"}
+  faces:  {type: "map word -> verb", required: false, what: "the words under the shape and the verb each is read as (lift -> tend, door -> set)"}
+  techs:  {type: "list of craft verb", required: false, what: "which craft verbs' crafts are listed under it (gather, make, work, build)"}
+  recipe: {type: text, required: false, what: "what its crafts' recipe is called (build: blueprint)"}
+  ways:   {type: "list of verb", required: false, what: "verbs whose ways are listed with it"}
+contributors: {acts: 11}
+consumers: [prompt, perception, acts]
+open:
+  - "The faces of a shape repeat each verb's own faces in the verb table; if verbs come from features, a shape's faces are the sum of what features put under it, and only the eleven names and lines are the acts feature's."

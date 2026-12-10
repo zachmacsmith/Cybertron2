@@ -1,0 +1,58 @@
+table: physics
+what: "the engine's parameter block: 40 named groups of numbers a world file may override; not content rows but calibration, listed here by the feature that would own each group"
+status: exists
+today: ["cybertron2/engine/data.py:PHYSICS"]
+rows_today: 40
+row:
+  group:  {type: "a parameter group name", required: true}
+  value:  {type: "number | list | map", required: true, what: "the default; a world's spec.physics is merged over it"}
+  owner:  {type: "a feature", required: true, what: "proposed: not in the code"}
+  clock:  {type: "day | year | life | use | event | capital", required: false, what: "for a rate, the clock it is on", today: "clocks.py RATES, by path pattern"}
+groups:      # each of the 40 groups, the feature that would own it, and what it is
+  units:           {owner: body,       what: "work units a day by season"}
+  youth_units:     {owner: body,       what: "a youth's cap on units"}
+  elder_units:     {owner: body,       what: "an elder's cap on units"}
+  ration:          {owner: body,       what: "a full meal a night"}
+  labour:          {owner: body,       what: "food for work, guarding and pushing on; tiredness; the walk's cost", note: "its fade_rate, fade_keep and relearn are knowledge's; its wear switch is building's"}
+  shelter:         {owner: body,       what: "food need by shelter state", note: "the states are building's"}
+  shelter_cold:    {owner: body,       what: "food need by shelter state on a cold night"}
+  cold_starving:   {owner: body,       what: "the chance the cold drops one to starving"}
+  fuel:            {owner: building,   what: "a night's fuel in timber by fire kind; older form of heat", note: "likely dead: heat replaced it; check before keeping"}
+  camping_fire:    {owner: body,       what: "food need in the cold by a fire in the open, by gear"}
+  heat:            {owner: building,   what: "a night's fuel in heat by fire kind, fuel order, spaces warmed, weather on an open fire"}
+  land_blind:      {owner: perception, what: "the share of people with no eye for how bare a place is"}
+  breaks:          {owner: building,   what: "nightly chance a building breaks, by cold and structure"}
+  wear:            {owner: building,   what: "shelter in levels: wear and damage by structure and weather, mending, camps, damp on a store", note: "damp is stores'"}
+  beds:            {owner: building,   what: "beds each stage takes; no bed means the floor", note: "body reads it"}
+  hunger_yield:    {owner: body,       what: "yield multiplier by hunger"}
+  frailty:         {owner: body,       what: "range each person's frailty is drawn from"}
+  hazard:          {owner: body,       what: "death by hunger: the step a night and the most nights", note: "life may claim it"}
+  refuge:          {owner: land,       what: "the share of a stock gathering never takes"}
+  regrow_winter:   {owner: land,       what: "regrowth in the slow season"}
+  game_threshold:  {owner: wild,       what: "the share of capacity below which game does not come back", note: "land's renewal rule reads it"}
+  combat:          {owner: conflict,   what: "strength range, guard and asleep factors, units, a raid's share, weapon wear"}
+  teach:           {owner: knowledge,  what: "units for teacher and learner, the share of skill passed"}
+  watch:           {owner: perception, what: "units a day's watching takes"}
+  notes:           {owner: memory,     what: "how many notes, their length, how many open"}
+  felt_watched:    {owner: perception, what: "the chance one feels watched"}
+  glimpse:         {owner: perception, what: "how many others one glimpses a day"}
+  messages:        {owner: day,        what: "messages a person may be sent a day, with a per-person jitter", note: "talk has no feature; nearest is day"}
+  say_units:       {owner: day,        what: "units speaking aloud takes", note: "talk"}
+  carry:           {owner: goods,      what: "what one carries on foot", note: "roads refuses on it"}
+  ground:          {owner: farming,    what: "yield on wet and hill ground until works are dug", note: "the ground itself is land's"}
+  master_yield:    {owner: farming,    what: "a master farmer's extra yield"}
+  seed_selection:  {owner: farming,    what: "selected seed ripens sooner"}
+  camping:         {owner: body,       what: "food need sleeping out, by gear, cold and the cold's fall"}
+  farming:         {owner: farming,    what: "seed a plot, harvest ratio, weeding, rot, soil gains and losses"}
+  cattle:          {owner: herding,    what: "births, milk, dung, grass a plot, straying, starving, grazing by cover", note: "world_build seeds grass from it"}
+  repair:          {owner: building,   what: "materials and units to repair by floor"}
+  bury:            {owner: things,     what: "units to dig a grave by ground and cold"}
+  smokehouse:      {owner: processing, what: "a smokehouse fire's chance to catch and spread, and what a fire takes", note: "a burning building is building's"}
+  untaught:        {owner: knowledge,  what: "how well an untaught try works"}
+contributors: {body: 12, building: 7, farming: 4, perception: 4, knowledge: 2, land: 2, day: 2, herding: 1, wild: 1, conflict: 1, memory: 1, goods: 1, things: 1, processing: 1}
+consumers: [every feature, world specs (overrides)]
+open:
+  - "No group is the kernel's own; the kernel only merges a world's overrides. Should a feature declare its parameters with their units and clock, and a world's override of an unknown one fail at load?"
+  - "The group 'fuel' looks superseded by 'heat'; I did not find which readers remain."
+  - "Two groups (messages, say_units) are for talk, which has no feature."
+  - "The group 'labour' mixes body (food, tiredness), knowledge (fading) and building (wear switch); it wants splitting."

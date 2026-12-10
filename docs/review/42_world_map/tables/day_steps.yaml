@@ -1,0 +1,13 @@
+table: day_steps
+what: "the day as scheduled events: each with the minute it stands at, the journal step it runs in and its function"
+status: exists
+today: ["cybertron2/engine/day.py:DAY"]
+rows_today: 13
+row:
+  name:    {type: text, required: true}
+  minute:  {type: int, unit: "minute of the day", required: true, what: "an ordering key only, for now"}
+  journal_step: {type: "a step name or none", required: true, what: "events sharing a step share one checkpoint; none is the runner's own business"}
+  fn:      {type: "function (run, day's carried fields, day number) -> stop?", required: true}
+contributors: {day: 13}
+consumers: [play, record, kernel]
+open: ["12 fixed events and one event a night part (36 at run time). Every step is the day's today; in the design a feature would contribute a step with what it follows (see day.yaml)."]
