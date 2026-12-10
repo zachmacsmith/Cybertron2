@@ -339,7 +339,7 @@ def _notices(w, members, t, pos, ps):
         if stretch_of(w, t) >= int(w.s["roads"][road_id]["days"]):        # the last stretch coming in: a grand building ahead (D2-171)
             for bid, b in sorted(w.s["buildings"].items()):
                 if b["node"] == t["to"] and (b.get("tier") or "plain") == "grand" and not b.get("unfinished") and b["condition"] > 0:
-                    x = SimpleNamespace(nm=b["name"], place=w.s["nodes"][t["to"]]["name"], what=BL.tier_words(b).split(", ", 1)[-1])
+                    x = SimpleNamespace(nm=b["name"], place=w.s["nodes"][t["to"]]["name"], what=BL.tier_words(w, bid).split(", ", 1)[-1])
                     for text in BN.roll(RS.GRAND_AHEAD, x, rng, know=know, rule=rule):
                         note(w, n, text)
         for key, others in ps.items():                                  # other travellers seen far off on the same stretch

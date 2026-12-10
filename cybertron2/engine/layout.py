@@ -191,9 +191,10 @@ def layout_lines(w, name) -> list:
         where += [height_words(PG.height(w, pid))] if PG.height(w, pid) != 1 else []      # a world that sets none: no words for them
         out.append(f"{names[pid]} ({what})" + (" lies " + ", ".join(where) if where else "")
                    + (f"; next to {and_list(nb)}" if nb else "; set apart from the rest"))
-    for bid, b in sorted(w.s["buildings"].items()):                          # rich and grand: named in the overview (D2-171)
-        if b["node"] == node and not b.get("unfinished") and BL.tier_words(b):
-            out.append(f"{BL.tier_words(b)} on {names.get(b['parcel'], b['parcel'])}")
+    for bid in sorted(BL.ids(w, node=node, built=True)) if node is not None else ():   # rich and grand: named in the overview (D2-171)
+        rich = BL.tier_words(w, bid)
+        if rich:
+            out.append(f"{rich} on {names.get(BL.parcel_of(w, bid), BL.parcel_of(w, bid))}")
     for rid, other, end in PG.road_ends(w, node):
         if not way_known(w, name, rid, node):
             continue
@@ -213,7 +214,7 @@ def overview(w, node, viewer=None) -> list:
         fit = [f for f in b["fittings"] if f in LAYOUT["seen"]]
         if fit:
             cands.append((3.0, f"{LAYOUT['seen'][fit[0]]} at {w.s['parcels'][b['parcel']]['name']}"))
-        rich = BL.tier_words(b)
+        rich = BL.tier_words(w, bid)
         if rich:                                                               # rich and grand: named on arrival (D2-171)
             cands.append((4.5 if b.get("tier") == "grand" else 4.0, f"{rich} on {w.s['parcels'][b['parcel']]['name']}"))
         if b.get("fire"):

@@ -6,7 +6,7 @@ from __future__ import annotations
 from cybertron2.engine import packages as PKG
 from cybertron2.engine.data import MONUMENTS, TIERS
 from cybertron2.engine.features.building import api as BL
-from cybertron2.engine.features.building import buildings as BLD   # its own module: ground_used, space_words are not interface names (DA-25 R5)
+from cybertron2.engine.features.building import buildings as BLD, state as BD   # its own module: ground_used, space_words are not interface names (DA-25 R5)
 
 
 def ground_words(here, pid, p) -> str:
@@ -47,8 +47,9 @@ def building_line(here, bid, held) -> str:
     return head + (f"; held by {held}" if held else "") + (f"; its builders' words: \u201c{BL.cap_text(desc, 'description')}\u201d" if desc else "")
 
 
-def tier_words(b) -> str:
+def tier_words(x, bid) -> str:
     """A rich or grand building or monument, as it is named on arrival and in the village (D2-171): "" for plain and fine."""
+    b = BD._rec(x, bid)
     t = b.get("tier") or "plain"
     if t not in ("rich", "grand"):
         return ""

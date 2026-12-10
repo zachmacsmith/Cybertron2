@@ -89,7 +89,7 @@ def _repair(here, bid, m) -> str:
     here.do(BL.mending, bid, None)
     if b.get("level") is not None:
         here.do(BL.at_level, bid, min(5, BL.level(here, bid) + (3 if b.get("structure") == "camp" and BL.level(here, bid) == 2 else 1)))
-        return f"You mended {b['name']}: it is now {BL.level_word(here.buildings()[bid])}."
+        return f"You mended {b['name']}: it is now {BL.level_word(here, bid)}."
     here.do(BL.repaired, bid)
     return f"You repaired {b['name']}: it is now {('ruined', 'damaged', 'sound')[b['condition']]}."
 

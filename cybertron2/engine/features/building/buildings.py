@@ -352,7 +352,9 @@ def level_of(b) -> int:
     return int(b["level"]) if b.get("level") is not None else LEVEL_OF_COND.get(int(b.get("condition", 2)), 5)
 
 
-def level_word(b) -> str:
+def level_word(x, bid) -> str:
+    """A building's level in words (a camp's own), by its id."""
+    b = BD._rec(x, bid)
     return (CAMP_LEVELS if b.get("structure") == "camp" else LEVELS).get(level_of(b), "damaged")
 
 
@@ -590,11 +592,13 @@ def bedless(x, bid) -> bool:
             and not b.get("monument") and not any(b["fittings"].get(f_) for f_ in ("smoke racks", "brine pan")))
 
 
-def stall_share(h, held, head) -> tuple:
-    """Beasts housed in winter (D2-45; 02zh §4): the share of a herd its holders' stalls on its parcel take, and the building."""
+def stall_share(x, parcel, held, head) -> tuple:
+    """Beasts housed in winter (D2-45; 02zh §4): the share of a herd of `head` on `parcel` that its holders' stalls there take, and
+    the building; `held` the ids of the buildings its holders hold."""
     best, n = None, 0
-    for bid, b in sorted(held.items()):
-        if b.get("parcel") != h.get("parcel") or b.get("unfinished") or b.get("condition", 2) <= 0:
+    for bid in sorted(held):
+        b = BD._rec(x, bid)
+        if b.get("parcel") != parcel or b.get("unfinished") or b.get("condition", 2) <= 0:
             continue
         k = int((b.get("fittings") or {}).get("stalls", 0))
         if k:

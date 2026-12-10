@@ -132,8 +132,8 @@ def drive(here, a, party) -> str:
         raise Refused(f"beasts cannot be kept on {here.parcels()[to]['name']}")
     if here.calendar()["season"] == "winter":                                  # housed in stalls: not driven off without coming in
         mine = {c["claimant"] for c in here.claims(("herd", hid))}
-        held = {bid: b for bid, b in here.buildings().items() if mine & {c["claimant"] for c in here.claims(("building", bid))}}
-        share, bid = BL.stall_share(h, held, head(h))
+        held = [bid for bid in BL.ids(here) if mine & {c["claimant"] for c in here.claims(("building", bid))}]
+        share, bid = BL.stall_share(here, h.get("parcel"), held, head(h))
         if share > 0 and not here.can_enter(bid):
             raise Refused(f"{h['name']} are in the stalls of {BL.name_of(here, bid)}, behind its barred door")
     word = str(a.get("item") or "").lower().strip()
@@ -202,9 +202,9 @@ def feed(w, rec):
         stalled = 0.0
         if winter:                                                             # housed in stalls in winter (D2-45; 02zh §4)
             mine = {c["claimant"] for c in w.claims_on(("herd", hid))}
-            held = {bid: b for bid, b in w.s["buildings"].items() if b["node"] == node
-                    and mine & {c["claimant"] for c in w.claims_on(("building", bid))}}
-            stalled, _ = BL.stall_share(h, held, n)
+            held = [bid for bid in (BL.ids(w, node=node) if node is not None else ())
+                    if mine & {c["claimant"] for c in w.claims_on(("building", bid))}]
+            stalled, _ = BL.stall_share(w, h.get("parcel"), held, n)
             need *= 1 - stalled * (1 - float(FITTINGS["stalls"]["fodder"]))
         ate = h.get("ate") or {}
         if ate.get("day") == w.d:                                              # what it ate and trampled in a crop (herds.trample)
