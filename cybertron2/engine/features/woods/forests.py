@@ -7,7 +7,7 @@ a forest's cover turns to scrub. Fuel, counted in heat, is the fire's (engine/fu
 """
 from __future__ import annotations
 
-from cybertron2.engine.data import FORESTS
+from cybertron2.engine.data import FORESTS, PHYSICS
 from cybertron2.engine.owners import parcels as PA
 from cybertron2.engine.features.herding import api as HG
 from cybertron2.engine.data import RESOURCES
@@ -157,3 +157,36 @@ def night(w) -> list:
                 changed.append(pid)
     return changed
 
+
+# ---------------------------------------------------------------------- the projection (the tools)
+# What a stand gives a year at its best steady take, by these night rules: the capacity model's fuel asks year_take alone
+# (DA-25 item 4).
+def _msy(step, K):
+    best = 0.0
+    for i in range(1, 200):
+        S = K * i / 200
+        best = max(best, step(S) - S)
+    return best
+
+
+def year_take(res: dict, seasons: list, year: float) -> dict:
+    """A parcel's woods over a year of these seasons, night by night: {dead, young, trees} a year at the best steady take (dead wood
+    as the trees shed it and young growth in firewood, trees in timber), and `standing`, the stocks there now ({trees, young, dead},
+    each only where the parcel has it)."""
+    from cybertron2.engine import renewal as RN   # inside: renewal loads the packages, which load the woods
+    slow = [float(PHYSICS["regrow_winter"]) if RN.slow_season(s_) else 1.0 for s_ in seasons]
+    t, y, d = res.get("wood"), res.get("young"), res.get("dead")
+    out = {"dead": 0.0, "young": 0.0, "trees": 0.0, "standing": {}}
+    if t and float(t["K"]) > 0:
+        trees = float(t["S"])
+        out["dead"] = len(seasons) * shed_a_night(trees, year)
+        K, r = float(t["K"]), float(t["r"])
+        out["trees"] = sum(_msy(lambda S, k=k: trees_step(S, K, r, k), K) for k in slow)
+        out["standing"]["trees"] = trees
+    if y and float(y["K"]) > 0:
+        K, r = float(y["K"]), float(y["r"])
+        out["young"] = sum(_msy(lambda S, k=k: young_step(S, K, r, k), K) for k in slow)
+        out["standing"]["young"] = float(y["S"])
+    if d:
+        out["standing"]["dead"] = float(d["S"])
+    return out

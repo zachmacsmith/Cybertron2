@@ -1,7 +1,7 @@
 """Fuel capacity (D4-102): how many people a world's woods keep warm and cooking, at three levels of woodcraft.
 
 Need: a hearth's heat a year, night by night from the engine's calendar (PHYSICS heat: cold nights by world.cold), shared by
-PEOPLE_A_HEARTH. Supply, from forests.py's own night rules (shed_a_night, young_step, trees_step; slowed by night.slow_season): dead
+PEOPLE_A_HEARTH. Supply, from the woods' projection (year_take, by forests.py's own night rules): dead
 wood as the trees shed it, young growth and trees at their best steady take. Levels:
 - gathered: dead wood only, by hand (TECHNIQUES firewood);
 - cut: and young growth cut with a tool (TECHNIQUES cut);
@@ -15,7 +15,6 @@ from cybertron2.capacity import keeps as CAP
 from cybertron2.engine.data import ITEMS, PHYSICS, TECHNIQUES
 from cybertron2.capacity import cal as CAL
 from cybertron2.engine.features.woods import api as FO
-from cybertron2.engine import renewal as RN
 
 LEVELS = ("gathered", "cut", "managed")
 HEAT = {"firewood": float(ITEMS["firewood"]["heat"]), "timber": float(ITEMS["timber"]["heat"])}
@@ -32,35 +31,17 @@ def need_per_person(w, nodes=None) -> float:
     return hearth_heat(w, nodes) / float(CAP.PEOPLE_A_HEARTH)
 
 
-def _msy(step, K):
-    best = 0.0
-    for i in range(1, 200):
-        S = K * i / 200
-        best = max(best, step(S) - S)
-    return best
-
-
 def parcel_flows(w, par) -> dict:
-    """{dead, young, trees} heat a year at the best steady take (forests.dead_step's inflow, forests.young_step and
-    forests.trees_step at their best stock, by the calendar's slow season), and the standing heat in all three."""
-    res = par.get("res") or {}
-    year = float(w.year_days())
-    days = CAL.seasons(w)
-    slow = [float(PHYSICS["regrow_winter"]) if RN.slow_season(s_) else 1.0 for s_ in days]
-    t, y, d = res.get("wood"), res.get("young"), res.get("dead")
+    """{dead, young, trees} heat a year at the best steady take, and the standing heat in all three: the woods' projection
+    (woods year_take, by the calendar's seasons) in heat."""
+    take = FO.year_take(par.get("res") or {}, CAL.seasons(w), float(w.year_days()))
     out = {"dead": 0.0, "young": 0.0, "trees": 0.0, "standing": 0.0}
-    if t and float(t["K"]) > 0:
-        trees = float(t["S"])
-        out["dead"] = len(days) * FO.shed_a_night(trees, year) * HEAT["firewood"]
-        K, r = float(t["K"]), float(t["r"])
-        out["trees"] = sum(_msy(lambda S, k=k: FO.trees_step(S, K, r, k), K) for k in slow) * HEAT["timber"]
-        out["standing"] += trees * HEAT["timber"]
-    if y and float(y["K"]) > 0:
-        K, r = float(y["K"]), float(y["r"])
-        out["young"] = sum(_msy(lambda S, k=k: FO.young_step(S, K, r, k), K) for k in slow) * HEAT["firewood"]
-        out["standing"] += float(y["S"]) * HEAT["firewood"]
-    if d:
-        out["standing"] += float(d["S"]) * HEAT["firewood"]
+    for k, item in (("dead", "firewood"), ("trees", "timber"), ("young", "firewood")):
+        if take[k]:
+            out[k] = take[k] * HEAT[item]
+    for k, item in (("trees", "timber"), ("young", "firewood"), ("dead", "firewood")):
+        if k in take["standing"]:
+            out["standing"] += take["standing"][k] * HEAT[item]
     return out
 
 
