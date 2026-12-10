@@ -4,6 +4,73 @@ Zach's goal (DA-24): "An agent changing one feature should need to read that fea
 nothing else." Detail, commit by commit: `locality_queue.md` in this folder. Measures: `tools/arch_measure.feature_use`; the
 ceilings: `tests/test_arch_ownership.py`. Branch: claude/arch-overhaul.
 
+## Update, 10 Dec, 12:10 UTC: items 2 to 4
+
+**Per item, done or not, and the evidence:**
+- **Item 1, building's record private: not done; merged as far as it went** (b4de37e21). Outside reads 282 -> 149 (target under
+  30), names 52 -> 59 (target under 35). The two targets pull against each other: each read turned into a named query adds a name,
+  so meeting both needs fewer, broader queries, which is a design choice I have not made. What still names structure types, and
+  the defaults the lane took: QA-103.
+- **Item 2, the two-way core files: 13 -> 3. Not 0; the three left, with why:**
+  - `things`: describing a container reads a processing lot's words (`PROC.lot_words`). The noticing rule and burying moved out
+    to a caller file, `noticing.py` (192c96182), so this is the one edge left.
+  - `signs`: farming's and herding's signs build the parcel context per holder and herd parcel there; roads uses `bundle`. The
+    general helpers moved down to a floor file, `bundles.py` (63d293553).
+  - `book`: `keeps` reaches building and stores; `household_rules` touches no feature but lives beside it.
+  - Done since 09:30: knowledge is a floor file (`ready`, `shortfall`, `doable` and the craft parts moved to a caller file,
+    `workable.py`, beee77360), and verbs is no longer imported by any feature.
+  - The second count, core modules a feature imports that reach a feature through core imports: 11 -> 9.
+- **Item 3, the wide interfaces narrowed: done for 3a to 3d, with leftovers listed.**
+  - 3d stores: founders' import of stores' internals now goes through the interface (an import-path rewrite only, OA-14).
+    Names 25 -> 23, past the interface 1 -> 0.
+  - 3c herding: the wild's groups ask herding (`out_at`, `prey`, `watched`) instead of reading the herd record. Reads 15 -> 10.
+    The 10 left: herd sickness (5), the wild's renewal (1), the capacity model (2), landgen (2).
+  - 3b life: `minor`, `grown_on`, `failing` and `stage_by_birth` asked of life and people. Core importers 10 -> 9.
+  - 3a farming: claiming plots and a clearing becoming a field moved from verbs into farm.py. Eight names left the interface.
+  - R5: 10 names no engine code used left life's, herding's and stores' interfaces. Names only tests use wait for item 5.
+- **Item 4, one projection entry per feature for the tools: farming and the woods done.** The rotation tool is now farming's
+  `projection.py`, and the capacity model's first harvest and run horizon ask it (`ripening`, `first_sowing`). The fuel model asks
+  the woods' `year_take`. Five formula pieces left the interfaces: `shed_a_night`, `trees_step`, `young_step`, `crop_base` and
+  `weed_gain`.
+  - **Outputs unchanged, shown:** the capacity tool's `report.json` and `summary.md`, run before and after each step on combe,
+    world0b, runs_models, w4 and eelmouth, are byte-identical (`diff -r` empty).
+  - **Not done:** the tools still ask life (`ration_factor`), building (`repair_need`) and the weather (`cold`) directly, the same
+    questions the engine asks; I left those as shared questions rather than projection entries (default 7 in QA-104). The rotation
+    tool's command-line entry was not touched.
+- **Items 5 and 6: not started.**
+
+**The numbers now** (at b77ded1f5; the 09:30 figure in brackets):
+
+| measure | now |
+|---|---|
+| two-way core files | 3 (5): book, signs, things |
+| core modules standing on a feature | 9 (11) |
+| imports inside functions | 254 (257) |
+| largest import cycle | 56 modules (57); reported only |
+| names per feature | building 59 (53), herding 47 (43), farming 39 (42), processing 32, gear 29, weather 27 (24), life 23 (20), stores 23 (22), bots 7 |
+| outside reads | building 149 (282), roads 34, herding 10 (15), processing 3 |
+
+Names went up for herding, life and the weather because each read that was turned into a question adds one. They went down for
+farming and stores as unused names left.
+
+**Defaults taken:**
+- QA-102, defaults (10) to (13): verbs, the signs split, knowledge as a floor file, and noticing.
+- QA-103: the building lane.
+- QA-104 (new): items 3 and 4. It covers each narrowing; what still reads the herd record and why; reading item 4 as one entry
+  list per feature rather than one function; and five ceilings raised with cause.
+
+**Harder than expected:**
+- **Two-way files can't simply be cut.** Signs and book each hold a real rule that reads a feature. Moving those rules into the
+  features adds names and importers, so the "names" and "two-way" measures trade against each other, as building's reads and
+  names do.
+- **The woods' projection can't import renewal at its top.** Renewal loads the packages, which load the woods, so that import
+  cycles. It stays inside the function, as the woods' night already has it: one import inside a function, raised with cause.
+
+**Suite:**
+- Local full run at 5c355989a: 1025 passed, 16 skipped, 0 failed.
+- CI green on every pushed commit through e5772513c (the farming projection's check commit).
+- The run at b77ded1f5 is in progress, both on CI and locally.
+
 ## Update, 10 Dec, 09:30 UTC: DA-25 item 2 at 5
 
 **Per item, done or not, and the evidence:**
