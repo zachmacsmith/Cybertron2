@@ -1,10 +1,10 @@
 # Area C: where each part of today's wild feature goes. Lines are rough.
 
 top_level:
-  wild: {to: [game, fishing, foraging, pests], how: split, note: "the untyped blob goes (R7, R23). land -> places of kind tract with coarse parcels and kernel links; state.pop -> stocks of wild kinds on places; state.cond, wary, wounded, pressure, young, yearling, lag, smooth -> game's wild_population record on each stock; state.dis -> wild_sickness; state.stock, pulse, carrion -> other owners' stocks or game's wild_food stocks; state.mast -> woods; state.soil, winter_frozen, flower_frost, loads.gdd -> weather's facts; state.loads.level -> pests' pest_level; state.runs -> fishing's shoals and run_year; groups -> band; sites -> colony stocks; legends -> legend; river -> waters' facts and fishing's marks; eaten, hits, traces, wary_seen -> marks; guard -> pests' field_guard; watch, shut -> game's scratch_day; food_out, nests -> pests' store_beasts; methods_known -> knowledge"}
+  wild: {to: [game, hunting, fishing, foraging, pests], how: split, note: "the untyped blob goes (R7, R23). land -> places of kind tract with coarse parcels and kernel links; state.pop -> stocks of wild kinds on places; state.cond, wary, wounded, pressure, young, yearling, lag, smooth -> game's wild_population record on each stock; state.dis -> wild_sickness; state.stock, pulse, carrion -> other owners' stocks or game's wild_food stocks; state.mast -> woods; state.soil, winter_frozen, flower_frost, loads.gdd -> weather's facts; state.loads.level -> pests' pest_level; state.runs -> fishing's shoals and run_year; groups -> band; sites -> colony stocks; legends -> legend; river -> waters' facts and fishing's marks; eaten, hits, traces, wary_seen -> marks; guard -> pests' field_guard; watch, shut -> game's scratch_day; a snare's state -> hunting's snare_line; food_out, nests -> pests' store_beasts; methods_known -> knowledge"}
 day_keys:
-  parties:    {to: "scratch:game", note: "game.scratch_day.parties"}
-  party_acts: {to: "scratch:game", note: "game.scratch_day.party_acts"}
+  parties:    {to: "scratch:hunting", note: "hunting.scratch_day.parties"}
+  party_acts: {to: "scratch:hunting", note: "hunting.scratch_day.party_acts"}
 modules:
   cybertron2/engine/features/wild/__init__.py:
     - {lines: 8, part: the package's docstring, to: retire}
@@ -51,12 +51,14 @@ modules:
   cybertron2/engine/features/wild/herd_sickness.py:
     - {lines: 75, part: 'disease in kept herds: herding.sickness_night, reading the fact place.wild_sickness that game writes', to: herding}
   cybertron2/engine/features/wild/hunting.py:
-    - {lines: 440, part: 'the hunt as a search: ground, meeting, taking, carrying, the remains left, each member''s account, what a hunter notices (sign rows with the context ''hunting here'')', to: game}
+    - {lines: 425, part: "the hunt as a search: ground, meeting, the take rule, carrying, the remains left, each member's account, what a hunter notices (sign rows with the context 'hunting here')", to: hunting}
+    - {lines: 15, part: "pressure, wariness and a wounded beast noted on the ground hunted (game.note_hunt)", to: game}
     - {lines: 30, part: 'practice and familiarity raised from a hunt: knowledge reacts to `hunted` (P5)', to: knowledge}
     - {lines: 8, part: 'the line remembered about the land: memory reacts to `hunted`', to: memory}
     - {lines: 10, part: the hunt and kill marks (was parcels.hunted), to: marks}
   cybertron2/engine/features/wild/kinds.py:
-    - {lines: 555, part: 'rows: wild kinds (biology, traits, taken, body, near people, layers, leaders, legends), foods, colonies, regimes, and about 250 sign rows; parameters for the hunt, wariness, pressure, carrion, drift', to: game}
+    - {lines: 475, part: "rows: wild kinds (biology, traits, taken, body, near people, layers, leaders, legends), foods, colonies, regimes, and about 200 sign rows; parameters for wariness, pressure, carrion, drift", to: game}
+    - {lines: 80, part: "the hunt's parameters and what a hunter notices (sign rows)", to: hunting}
     - {lines: 150, part: 'rows: pest kinds and their signs; store stops, the cat, the owl, following the harvest, food left out; rats'' and mice''s store columns', to: pests}
     - {lines: 75, part: 'rows: the three running kinds'' run records, the run''s signs, the run''s speed', to: fishing}
     - {lines: 50, part: the kept half of the diseases and their herd signs, to: herding}
@@ -73,7 +75,7 @@ modules:
     - {lines: 75, part: a pest's ground and the nightly move of its level, to: pests}
     - {lines: 25, part: the year's degree days and the day each calendar marker came (place.warmth_sum and weather's marks), to: weather}
   cybertron2/engine/features/wild/methods.py:
-    - {lines: 200, part: the taking methods' rows and the take table generated from the kinds' traits; what familiarity multiplies, to: game}
+    - {lines: 200, part: "the taking methods' rows and the take table generated from the kinds' traits; what familiarity multiplies", to: hunting}
     - {lines: 35, part: the three water set methods' rows, to: fishing}
     - {lines: 25, part: 'pest work and guard rows, the pests'' names', to: pests}
     - {lines: 122, part: 'familiarity itself: reading, raising, carrying to like kinds, passing on in a lesson, the line in words, and what each household knows from its land at world build (seeded lore and crafts, R22)', to: knowledge}
@@ -83,13 +85,13 @@ modules:
     - {lines: 15, part: a water mill's rate by its gap (reads fishing.gap_open) and its water, to: processing}
     - {lines: 11, part: 'the weir''s own traps as a separate set thing: gone, the weir fixture has a holder (R10)', to: gear}
   cybertron2/engine/features/wild/notices.py:
-    - {lines: 60, part: 'what working a parcel shows of the animals: sign rows with the context ''working here''', to: game}
+    - {lines: 60, part: "what working a parcel shows of the animals: sign rows with the context 'working here'", to: game}
     - {lines: 15, part: the same for pests, to: pests}
     - {lines: 14, part: the same at the water, to: fishing}
   cybertron2/engine/features/wild/package.py:
     - {lines: 59, part: 'the manifest of slots and hooks: each feature''s `contributes` and the registry replace it; see `hooks` below', to: retire}
   cybertron2/engine/features/wild/parties.py:
-    - {lines: 180, part: 'who hunts with whom from the acts handed in, who leads, a follower''s cost, the party''s hunt settled once', to: game}
+    - {lines: 180, part: "who hunts with whom from the acts handed in, who leads, a follower's cost, the party's hunt settled once", to: hunting}
     - {lines: 23, part: 'reading the day''s plans and people''s names, and handing skill and familiarity in', to: acts}
   cybertron2/engine/features/wild/pests.py:
     - {lines: 147, part: 'harm on fields, the field guard, thinning, pest work', to: pests}
@@ -116,7 +118,8 @@ modules:
     - {lines: 16, part: gear torn by the water (form damage), to: gear}
   cybertron2/engine/features/wild/rows.py:
     - {lines: 45, part: 'the plant goods, acorn meal, gather wild food, leach acorns, the book''s two goods kinds', to: foraging}
-    - {lines: 50, part: 'antler, pelt, castoreum, clappers, horn; the hunt''s eight options as act options; joining kinds and methods', to: game}
+    - {lines: 35, part: "antler, pelt, castoreum; the hunt's eight options as act options; joining the methods", to: hunting}
+    - {lines: 15, part: "clappers and horn (what a watcher scares with); joining the kinds", to: game}
     - {lines: 30, part: the gap's face on set; the set methods' gear words, to: fishing}
     - {lines: 25, part: the weir as a buildable and its crew argument, to: structures}
     - {lines: 6, part: hen and egg, to: herding}
@@ -128,7 +131,7 @@ modules:
   cybertron2/engine/features/wild/seed.py:
     - {lines: 18, part: 'two seed steps named in one file; each feature registers its own (game.populations, foraging.plants, fishing.shallows, woods'' willow)', to: retire}
   cybertron2/engine/features/wild/setgear.py:
-    - {lines: 120, part: a snare line's night and its untended catch, to: game}
+    - {lines: 120, part: "a snare line's night and its untended catch", to: hunting}
     - {lines: 70, part: 'gear in water''s night, ice, the thaw''s and the spate''s wreck', to: fishing}
     - {lines: 30, part: what a set thing holds in kg; the pieces' wear by night, to: gear}
     - {lines: 14, part: 'a stand-in mind for the setter read at night: the skill is kept on the fixture when it is set', to: retire}
@@ -141,7 +144,8 @@ modules:
     - {lines: 20, part: 'the ice on a parcel, spate, the flow condition', to: waters}
     - {lines: 14, part: the wild's own emitter for its row shapes, to: senses}
   cybertron2/engine/features/wild/site_acts.py:
-    - {lines: 74, part: 'working a colony, den work, gathering the young', to: game}
+    - {lines: 60, part: "taking from a colony: the young, a beaver at its lodge, den work", to: hunting}
+    - {lines: 14, part: "breaking a dam", to: game}
   cybertron2/engine/features/wild/sites.py:
     - {lines: 155, part: 'colonies: placing, their night, what they eat beside them; the dam (now the fact parcel.flooded)', to: game}
     - {lines: 19, part: remembering the grass's and fish's capacities before the dam to put them back, to: retire}
@@ -179,9 +183,9 @@ tables:
   "cybertron2/engine/features/wild/kinds.py:EXPERT_SIGNS": {note: sign rows, to: game}
   "cybertron2/engine/features/wild/kinds.py:FAT_WORDS": {note: the words column, to: 'table:wild_kinds'}
   "cybertron2/engine/features/wild/kinds.py:FOOD": {to: 'table:wild_foods'}
-  "cybertron2/engine/features/wild/kinds.py:HUNT": {note: a hunt's meeting and taking rates, to: 'param:game'}
+  "cybertron2/engine/features/wild/kinds.py:HUNT": {note: a hunt's meeting and taking rates, to: 'param:hunting'}
   "cybertron2/engine/features/wild/kinds.py:HUNTED": {note: how hunted kinds leave and pressure fades, to: 'param:game'}
-  "cybertron2/engine/features/wild/kinds.py:HUNT_NOTICES": {note: sign rows with the context 'hunting here', to: game}
+  "cybertron2/engine/features/wild/kinds.py:HUNT_NOTICES": {note: sign rows with the context 'hunting here', to: hunting}
   "cybertron2/engine/features/wild/kinds.py:KINDS": {to: 'table:wild_kinds'}
   "cybertron2/engine/features/wild/kinds.py:KLEIBER": {note: intake by diet class, to: 'param:game'}
   "cybertron2/engine/features/wild/kinds.py:LEGENDS": {note: the legend column, to: 'table:wild_kinds'}
@@ -230,7 +234,7 @@ tables:
   "cybertron2/engine/features/wild/rows.py:NOUN": {note: the words column, to: 'table:taking_methods'}
   "cybertron2/engine/features/wild/rows.py:TECHNIQUES": {note: 'only as far as they are a hunt''s options (act options of game''s gather face); gather wild food is foraging''s yield craft, leach acorns and the two makes are recipes, burn the stubble is pests'' guard face', to: 'table:taking_methods'}
   "cybertron2/engine/features/wild/rows.py:WORDS": {note: the words column, to: 'table:taking_methods'}
-  "cybertron2/engine/features/wild/setgear.py:SNARE_NIGHT": {note: an untended snare's night, to: 'param:game'}
+  "cybertron2/engine/features/wild/setgear.py:SNARE_NIGHT": {note: an untended snare's night, to: 'param:hunting'}
   "cybertron2/engine/features/wild/switches.py:CLASSES": {note: the class column, to: 'table:wild_kinds'}
   "cybertron2/engine/features/wild/water.py:PINCH": {note: the edge's share of a run by water type, to: 'param:fishing'}
   "cybertron2/engine/features/wild/weir.py:GAP_WORDS": {note: words of the set face for a gap, to: fishing}
@@ -247,19 +251,19 @@ hooks:
   signs.facts:          {becomes: rows, note: "fishing's row for the catch carried home, with the query catch_carried"}
   signs.kill_reading:   {becomes: rows, note: "game's rows on remains.cause; herding's for a disease"}
   signs.practised:      {becomes: rows, note: "a sign row names the craft whose practice reads it; fishing tags its crafts"}
-  day.dawn:             {becomes: rows, note: "the river's dawn cues are sign rows shown at dawn (fishing, waters); no events are written by a feature for the senses"}
-  day.plans:            {becomes: step, note: "game.form_parties, a before_acts step; acts hands in the hunting acts"}
-  day.act_cost:         {becomes: disappears, note: "a handler reports its own cost (R20); a follower's cost is in game's hunt face"}
-  day.after_acts:       {becomes: step, note: "game.settle_parties"}
-  day.taught:           {becomes: event, note: "knowledge's own lesson passes familiarity on; nothing of game's is called"}
+  day.dawn:             {becomes: rows, drop: "day.yaml's step game.dawn", note: "the river's dawn cues are sign rows shown at dawn (fishing, waters); no events are written by a feature for the senses"}
+  day.plans:            {becomes: step, note: "hunting.form_parties, a step of the work phase before acts.work; acts hands in the hunting acts"}
+  day.act_cost:         {becomes: disappears, note: "a handler reports its own cost (R20); a follower's cost is in hunting's hunt face"}
+  day.after_acts:       {becomes: step, note: "hunting.settle_parties"}
+  day.taught:           {becomes: event, note: "knowledge's own lesson passes familiarity on; nothing of hunting's is called"}
   day.bot_spare:        {becomes: disappears, note: "part of the livelihood script in play"}
-  work.lead:            {becomes: disappears, note: "inside game's hunt face"}
-  work.check:           {becomes: disappears, note: "inside game's hunt face (a led beast to carry the kill: access.means)"}
+  work.lead:            {becomes: disappears, note: "inside hunting's hunt face"}
+  work.check:           {becomes: disappears, note: "inside hunting's hunt face (a led beast to carry the kill: access.means)"}
   work.meet:            {becomes: event, note: "reactions-style: acts announces work begun at a parcel; game's beast_at_its_kill is registered against it"}
   work.extra:           {becomes: rows, note: "fishing's face of gather on water adds the run; no hook on every craft"}
   work.notices:         {becomes: rows, note: "sign rows with the context 'working here'"}
-  work.ready:           {becomes: rows, note: "acts assembles 'can this be done here now' from the row and the owner's query (fishing.can_fish, game.hunt_ready)"}
-  work.tend:            {becomes: rows, note: "faces of tend: gear's for set gear, fishing's for a weir"}
+  work.ready:           {becomes: rows, note: "acts assembles 'can this be done here now' from the row and the owner's query (fishing.can_fish, hunting.ready)"}
+  work.tend:            {becomes: rows, note: "faces of tend: gear's for the gear half, hunting's and fishing's for the catch, fishing's for a weir"}
   building.made:        {becomes: event, note: "fishing reacts to `built`: a new gap starts shut. The crew is a claim (R12)"}
   building.line:        {becomes: rows, note: "a prompt line fishing contributes for a fixture with a gap"}
   building.fitting_rate: {becomes: disappears, note: "processing's mill rule reads fishing.gap_open"}
@@ -268,7 +272,7 @@ hooks:
   place.stocked:        {becomes: disappears, note: "a stock kind is registered or it is not; a world leaves rows out through the registry"}
 slots:
   rows: "each feature's contributes.rows"
-  night: "twenty-five registered steps with `after` across game, pests, fishing, foraging, herding, woods"
+  night: "twenty-five registered steps with `after` across game, hunting, pests, fishing, foraging, herding, woods"
   here: "disappears (R18)"
   yields: "faces of gather, work, guard"
   when: "a registered condition (waters: the flow)"
