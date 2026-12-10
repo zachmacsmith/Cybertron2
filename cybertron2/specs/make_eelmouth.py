@@ -5,7 +5,7 @@
 
 Writes `nutrition/eelmouth.yaml`: the core prompt and the eleven shapes (`prompt: core`, D2-314), learning as one record (`learning:
   record`, D2-307, D2-326), the founders' seeded lines in their kept places (D2-268, D2-308, D2-311), 40 days. The bot null arm is
-it run with `--bots runs` (bots_livelihood.py), no model calls. The old-prompt comparison arm (`eelmouth_old.yaml`, D2-331) was
+it run with `--bots runs` (engine/features/bots/), no model calls. The old-prompt comparison arm (`eelmouth_old.yaml`, D2-331) was
 removed with the old prompt (DA-10, 8 Dec 2026); it reproduces at commit 2fa038fa.
 
 What the remaking changes (D2-330): the Salt House and the Fen's spring to the Brooks (C1); a rock source in reach (C2: a rock parcel,

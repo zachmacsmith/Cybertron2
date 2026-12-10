@@ -18,7 +18,7 @@ from cybertron2.engine.converse import Conversations
 from cybertron2.engine.day import Abandoned, HumanTurn, UsageStop
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
-from cybertron2.engine import bots_livelihood as BLV
+from cybertron2.engine.features.bots import api as BLV
 from cybertron2.engine import exchange as EX
 from cybertron2.engine import views as VW
 from cybertron2.engine.features.waters import api as WA
@@ -276,7 +276,7 @@ def main(argv=None, checks=None):
     r.add_argument("--backend")
     r.add_argument("--workers", type=int, default=12)
     r.add_argument("--bots", nargs="?", const=True, default=False, metavar="POLICY",
-                   help="everyone scripted; with a livelihood's POLICY (e.g. runs), its competent bots (bots_livelihood.py)")
+                   help="everyone scripted; with a livelihood's POLICY (e.g. runs), its competent bots (engine/features/bots/)")
     r.add_argument("--seed", type=int)
     r.add_argument("--until", help="pause after this step's commit, e.g. d10.memory")
     r.add_argument("--as", dest="as_", action="append", default=[], help="NAME=human|bot|model:<id>")

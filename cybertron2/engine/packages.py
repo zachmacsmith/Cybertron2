@@ -31,7 +31,7 @@ A manifest fills three kinds of slot (QA-67):
 | `sets` | modules with sets(thing), set_gap(here, mind, a), set_cost(here, a): things it sets | verbs._set, verbs.cost |
 | `goods_kinds` | (kind, ref () -> goods): goods added to a kind a book's rule may name, or a kind added | book.kind_goods |
 | `seed` | (name, ref (w, spec), after): a step of a world's making, after the named core step | world.seed_steps |
-| `bot_policies` | modules registering livelihood policies (bots_livelihood.policy) when read | bots_livelihood |
+| `bot_policies` | modules registering livelihood policies (the bots' policy) when read | features/bots |
 """
 from __future__ import annotations
 

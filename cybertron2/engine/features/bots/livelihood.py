@@ -4,7 +4,7 @@ world's live model runs can be read against what the world allows.
 A run selects one with `--bots POLICY` (`python3 -m cybertron2.engine run WORLD --bots runs ...`): run.run writes the run's spec
 `bot_livelihood` (a policy name, or {"policy": name, ...knobs}), so a resume or a replay keeps it, and every bot then plays by it
 instead of run.bot_plan's smoke-test rules. The world files carry nothing for it. Unit seams (D2-244, feature_packages.md §9):
-this module is the whole feature.
+this module is the whole feature (engine/features/bots/, DA-25 item 2c; outside code imports only its `api`).
   - data: POLICIES (name -> the policy), KNOBS (each policy's defaults); nothing is written to the world;
   - verbs: only the engine's own acts, as a model would send them (gather, take, move, make, work, set, order, rest);
   - signs: none of its own; it reads the state a person there could see (its traps, the stores, the racks, the weir's sections,
@@ -219,7 +219,7 @@ def _common_a(day, p) -> None:
             p.add("a", {"do": "order", "what": want})
 
 
-def _store_moves(day, who, coming: dict, keep: float = 0.0) -> list:
+def store_moves(day, who, coming: dict, keep: float = 0.0) -> list:
     """Into the house's store: the food in a person's hands and what their lifts bring (`coming`), less `keep` of fish left in hand
     for their own supper; firewood and salt in hand too. Moving costs nothing (verbs.VERB move)."""
     if not day.home_b:
@@ -242,14 +242,14 @@ def _firewood_need(day) -> float:
     return max(float(day.s["fuel_least"]), nights * (day.hearth_fuel() + smoke))
 
 
-def _wood_units(day) -> int:
+def wood_units(day) -> int:
     """Units of gathering firewood the household wants today (one person's share), from its store's shortfall."""
     have = float(day.store().get("firewood", 0.0))
     short = _firewood_need(day) - have
     return 0 if short <= 0 else min(4, math.ceil(short / float(day.s["wood_a_unit"])))
 
 
-def _fuel_way(day, tool):
+def fuel_way(day, tool):
     """The best way to gather firewood here: of the techniques that give it and are tagged fuel (the woods': young growth cut with a
     tool, 5 a unit; dead wood by hand, 3), the best yield one can do: one needing a tool only with a tool in hand and known. None if
     no installed package gives firewood."""
@@ -262,13 +262,13 @@ def _fuel_way(day, tool):
     return None
 
 
-def _gather_wood(day, p, units) -> None:
-    """Firewood by the best way to gather it (`_fuel_way`), at the parcel richest in what it draws; then into the store (that move is
+def gather_wood(day, p, units) -> None:
+    """Firewood by the best way to gather it (`fuel_way`), at the parcel richest in what it draws; then into the store (that move is
     in phase b, after the gathering)."""
     if units <= 0 or not day.home_b:
         return
     tool = day.here.carried().get("crude tool", 0.0) >= 1
-    tech = _fuel_way(day, tool)
+    tech = fuel_way(day, tool)
     if tech is None:
         return
     key = TECHNIQUES[tech]["draws"]
