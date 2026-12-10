@@ -14,6 +14,10 @@ from cybertron2.engine.features.wild import site_acts as WSA
 from cybertron2.engine.features.wild import pests as WPE
 from cybertron2.engine.features.herding import api as HG
 from cybertron2.engine.features.gear import api as GE
+from cybertron2.engine.features.wild import placed as PLD
+from cybertron2.engine.features.wild import parties as HP
+from cybertron2.engine.errors import Refused
+from cybertron2.engine import knowledge as KN
 
 
 def take(w) -> None:
@@ -21,14 +25,12 @@ def take(w) -> None:
     (brief 4b §3.1), else one's own hunt; a hunt is practised by how it went (layer.practise, 4c §3.3), placed gear by having done it."""
     w.gives = None
     if w.t.get("set"):
-        from cybertron2.engine.features.wild import placed as PLD
         w.word = PLD.lay(w.here, w.mind, w.tech, w.key, w.place_name, w.a.get("qty")) if w.a.get("_new_set") else \
             PLD.named_alone(w.here, w.mind, w.tech, w.key, w.place_name, w.a)
         w.success = True
         return
     w.self_practised = True
     if w.lead:
-        from cybertron2.engine.features.wild import parties as HP
         w.word = HP.record(w.here, w.mind, w.tech, w.key, w.place_name, w.out, w.m, w.a)
         return
     _, w.word, w.after = WHU.take(w.here, w.mind, w.tech, w.key, w.place_name, w.out, w.m, w.y, w.a)
@@ -102,7 +104,6 @@ def notices(here, mind, tech, key) -> str:
 def lead(here, t, a):
     """Who leads one's hunt (`work.lead`): the party's leader, for a hunting act in a party (brief 4b §3.1)."""
     if a.get("_party") and (t.get("yield") or {}).get("kind") == "wild_take":
-        from cybertron2.engine.features.wild import parties as HP
         return HP.member_of(here)
     return None
 
@@ -110,8 +111,6 @@ def lead(here, t, a):
 def check(here, tech, t, a, lead) -> dict:
     """A hunt's checks once its ways are known (`work.check`): a beast led to carry the kill needs an ox and a harness (brief 4b
     §3.2); crew work needs a party."""
-    from cybertron2.engine.here import Refused
-    from cybertron2.engine import knowledge as KN
     if (t.get("yield") or {}).get("kind") != "wild_take":
         return a
     if a["_mods"].get("lead"):

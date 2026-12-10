@@ -24,6 +24,10 @@ from cybertron2.engine.data import HERDS, ITEMS, NOTICING, PHYSICS, RESOURCES, S
 from cybertron2.engine.features.wild import conditions as WCN
 from cybertron2.engine.features.weather import api as EV
 from cybertron2.engine import bundles as BN
+from cybertron2.engine.errors import Refused
+import copy
+from cybertron2.engine import knowledge as KN, minds as MD, things as TH
+from types import SimpleNamespace
 
 
 RANGE_AREAS = ("near", "the wood around", "far")
@@ -130,7 +134,6 @@ def hunt(here, members, tech, key, place_name, y, a) -> dict:
     takes = dict(y["takes"])
     if a.get("looking for") and str(a.get("looking for")).strip().lower() not in ("anything", "whatever comes", "game", "any") \
             and not _wanted(a.get("looking for"), [k for k, r in RESOURCES.items() if r.get("taken")]):
-        from cybertron2.engine.here import Refused
         raise Refused(f"you know of no beast called {a.get('looking for')!r}")      # a target resolves whether or not it is here (D2-207)
     want = _wanted(a.get("looking for"), takes)
     rng = here.rng("wild-take", here.day, here.name, tech)
@@ -268,7 +271,6 @@ def hunt(here, members, tech, key, place_name, y, a) -> dict:
             pressure[k][i] = round(pressure[k][i] + float(HUNTED["kill"]) * min(1.0, ground[i] / float(m.km2[i])), 4)   # on the ground hunted
             wary[k][i] = round(wary[k][i] + float(WARY["take"]) / max(1.0, pop[i] * float(m.km2[i])), 4)   # the share of them taken
         if of_run:                                                          # one of the run's (brief 5 §2.4; W-69)
-            import copy
             runs = runs if runs is not None else {"runs": copy.deepcopy(st["runs"])}
             if RU.take_one(m, runs, WL.eco_day(w), k, i):
                 run[k][i] = max(0.0, r_ - 1.0 / float(m.km2[i]))
@@ -360,7 +362,6 @@ def practise(members, tech, r) -> None:
     """Practice from a hunt (brief 4c §3.3), for each member who came home: the units they searched, a trip on which a kill was made
     while they were out counting `kill_hard` times; in a party led by a better hunter, x (1 + the leader's lead over them as a share
     of the leader's skill), at most `lead_hard`. The pace by lifespan and a youth's are knowledge.tried's."""
-    from cybertron2.engine import knowledge as KN
     lead = KN.skill(members[0]["mind"], tech)
     for mb in members:
         if mb["name"] in (r.get("dead") or []):
@@ -439,8 +440,6 @@ def _notices(here, mind, m, st, areas, key, effort) -> list:
     traveller's notices on the road. Each row by the one rule (D4-75): its own plainness x how likely the kind's sign is there (its
     numbers and how easily found) x the place's visibility for the sense x the eye; read by the practised or the rest (`knows`/`lay`).
     What was seen is remembered of the place (perceive.remember_land)."""
-    from cybertron2.engine import knowledge as KN, minds as MD, things as TH
-    from types import SimpleNamespace
     rng = here.rng("wild-notice", here.day, here.name)
     eye = TH.eye(here._w, here.name)
     par = here.parcels().get(key) or {}

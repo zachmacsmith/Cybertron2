@@ -19,6 +19,11 @@ from cybertron2.engine.features.wild import vermin as WVE
 from cybertron2.engine.data import FENCES, RESOURCES, TECHNIQUES
 from cybertron2.engine import things as TH
 from cybertron2.engine.features.wild import conditions as WCN
+from cybertron2.engine import parcel_graph as PG
+import copy
+from cybertron2.engine import knowledge as KN
+from cybertron2.engine.errors import Refused
+from cybertron2.engine import acting as AC
 
 
 def _fields(w, node) -> list:
@@ -191,7 +196,6 @@ def _raid(w, g, np_, kind, t, tgt, parcel, scare, rng) -> dict:
         g["fed_at"] = {"node": node, "day": w.d}
         herd_rows = [r for r in (np_.get("targets") or []) if r.get("what") == "herd"]
         if herd_rows and ate > 0:                                         # the herd seen from the dead: remembered (brief 4 §4.5)
-            from cybertron2.engine import parcel_graph as PG
             herds = _targets(w, node, {"what": "herd"})
             if herds:
                 cp = (w.s["containers"].get(tgt) or {}).get("parcel")
@@ -366,7 +370,6 @@ def _groups(w, m, st) -> dict:
     meets them, or a watch or a dog turns them by the kind's answer to scares (D2-198), and remember. A kind that ranges (its group's
     `range_km2`, brief 4c §7.2) condenses its adults over the range of its densest area that takes in a village, one group wherever it
     raids, and sets out for one of the villages in its range by what draws it there, how far it is and what it remembers."""
-    import copy
     wild = w.s["wild"]
     groups = copy.deepcopy(wild.get("groups") or {})
     traces = {pid: [t for t in lst if w.d - int(t["day"]) <= 3] for pid, lst in copy.deepcopy(wild.get("traces") or {}).items()}
@@ -666,8 +669,6 @@ def shut(here) -> str:
 def pick_scare(here, y, a=None) -> dict:
     """A guard's scare (D2-204): the one named with `looking for`, else the first of the method's scares one has (wood for a fire, clappers
     or a horn to hand, a dog at home)."""
-    from cybertron2.engine import knowledge as KN
-    from cybertron2.engine.here import Refused
     want = str((a or {}).get("looking for") or "").strip().lower()
     scares = y.get("scares") or []
     named = [s for s in scares if want and (want in s["names"] or want == s["scare"])]
@@ -695,7 +696,6 @@ def watch(here, pid, y, place_name, a=None) -> str:
     if y.get("scares"):
         y = {**y, **pick_scare(here, y, a)}
     if y.get("burns"):                                                    # a fire burns its wood (one-off 2 in 02zq)
-        from cybertron2.engine import acting as AC
         AC.consume(here, y["burns"])
     here.apply("set_wild", path=["watch", pid], value={"day": here.day, "by": here.name, "scare": y["scare"]})
     here.today().setdefault("night_watch", {})[here.name] = pid           # D2-21: the night given up, more food, tired tomorrow

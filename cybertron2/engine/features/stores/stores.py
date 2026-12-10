@@ -15,13 +15,17 @@ One feature unit (D2-244; feature_packages.md §9.1, §10):
 Moving within a building is free, so the sort costs nothing; taking down a hung lot is u4's quantity work (process.take_down).
 """
 from __future__ import annotations
+import math
+
 from cybertron2.engine.amounts import show
 from cybertron2.engine.features.building import api as BL
 from cybertron2.engine.rows.layers.stores import (CONTAINER_ORDER, CONTAINERS, CURED, DRY, FLIES, ILLNESS, PENALTY, ROOTS, SALTED, SPACE_ORDER,
                                            SPACES, VERMIN, WARM, WORDS)
 from cybertron2.engine.rows.layers.stores import GRAINS  # noqa: F401  (the stores' grains, read through this module by book)
 from cybertron2.engine import packages as PKG
-from cybertron2.engine.data import ITEMS, STORES
+from cybertron2.engine.data import DECAY, ITEMS, KEEP_DAYS, STORES
+from cybertron2.engine.data import FITTINGS as FIT
+from cybertron2.engine.owners import goods as GO
 from cybertron2.engine.features.weather import api as EV
 
 # ---------------------------------------------------------------------------------------------------------------------- the sort
@@ -32,7 +36,6 @@ def suits(row, item) -> bool:
 
 def _cap(name, sp, n) -> float:
     """What n of a store space hold, in kilograms, in a building's floor as building answers it (`sp`: building's space)."""
-    from cybertron2.engine.data import FITTINGS as FIT
     r = SPACES[name]
     if r["by"] == "footprint":
         return float(r["holds"]) * sp["footprint"]
@@ -60,7 +63,6 @@ def containers_in(goods) -> dict:
 
 
 def container_spaces(goods) -> float:
-    import math
     return sum(math.ceil(n / CONTAINERS[k]["per_space"] - 1e-9) for k, n in containers_in(goods).items())
 
 
@@ -106,10 +108,6 @@ def portions(sp, goods, book=None, season=None, cold=False) -> dict:
     then for each good the place with room it keeps best in (fewest penalties, then the least exposure, then a fixed order), the most
     perishable first, then by name; then loose on the free floor (the upper storey first for what the damp spoils); what does not fit
     is `left`."""
-    import math
-
-    from cybertron2.engine.data import FITTINGS as FIT
-    from cybertron2.engine.data import ITEMS as I
     fit = sp["fittings"]                                                      # the building's floor, as building answers it
     room = {}
     for name in SPACE_ORDER:
@@ -140,7 +138,7 @@ def portions(sp, goods, book=None, season=None, cold=False) -> dict:
     for item, kind, q in (book or []):                                        # the book's keep rules (u6 §4 moment 2)
         if item in left and kind in room and (kind in ("floor", "upper floor") or suits(CONTAINERS.get(kind) or SPACES[kind], item)):
             left[item] -= put(item, kind, min(left[item], float(q) if q is not None else left[item]))
-    order = sorted(left, key=lambda i: (-float(I.get(i, {}).get("spoil", 0.0)), i))
+    order = sorted(left, key=lambda i: (-float(ITEMS.get(i, {}).get("spoil", 0.0)), i))
     for item in order:
         cands = [k for k in room if k not in ("floor", "upper floor") and suits(CONTAINERS.get(k) or SPACES[k], item)]
         cands += ["upper floor", "floor"]
@@ -166,12 +164,10 @@ def _hazard(r, k) -> float:
 def rate(p, item, kind, season, cold) -> float:
     """A good's share lost a night in a portion (u5 §3): its base (well kept, D2-272) with the season (the warm and the frost,
     removed by a cellar for the goods they ruin) and every penalty its place leaves."""
-    from cybertron2.engine.data import DECAY
-    from cybertron2.engine.data import ITEMS as I
-    base = float(I.get(item, {}).get("spoil", 0.0))
+    base = float(ITEMS.get(item, {}).get("spoil", 0.0))
     if base <= 0:
         return 0.0
-    table = DECAY.get(I.get(item, {}).get("decay") or "default", DECAY["default"])
+    table = DECAY.get(ITEMS.get(item, {}).get("decay") or "default", DECAY["default"])
     s = 1.0
     cellar = kind == "cellar"
     if cold:
@@ -192,7 +188,6 @@ def book_keeps(w, bid) -> list:
 
 def rates(w, bid) -> dict:
     """A store's goods tonight, spoiled by portion (u5 §3): {item: the share lost over all of it}."""
-    from cybertron2.engine.owners import goods as GO
     goods, node = w.goods(BL.store_of(w, bid)), BL.node_of(w, bid)
     season, cold = w.calendar()["season"], EV.cold(w, node)
     lv = BL.kept(w, bid, "level")                                              # in levels (brief 4 §3), else None
@@ -215,11 +210,8 @@ def rates(w, bid) -> dict:
 
 def in_hand_rate(w, name, item, season, cold) -> float:
     """In hand (u5 §3): fresh foods x1.5, unless carried in a creel or basket."""
-    from cybertron2.engine.owners import goods as GO
-    from cybertron2.engine.data import ITEMS as I
-    from cybertron2.engine.data import KEEP_DAYS
     r = GO.spoil_rate(w.p, item, "hand", season, cold)
-    fresh = float(KEEP_DAYS.get(item, 99)) <= 4 and float(I.get(item, {}).get("food", 0.0)) > 0
+    fresh = float(KEEP_DAYS.get(item, 99)) <= 4 and float(ITEMS.get(item, {}).get("food", 0.0)) > 0
     if fresh and not any(float(w.goods(w.hands(name)).get(x, 0.0)) >= 1 for x in ("creel", "basket")):
         return _hazard(r, PENALTY["in hand"])
     return r
@@ -277,7 +269,6 @@ def rats_at(w, node) -> float:
 def store_line(sp, goods, book=None) -> str:
     """The store by portion (u5 §7): '735 grain (400 in the chest, 300 in 6 sacks, 35 loose on the floor), 80 salt fish in brine in
     the salting tub'. Facts, never advice."""
-    from cybertron2.engine.amounts import show
     pt = portions(sp, goods, book)
     by = {}
     for x in pt["portions"]:

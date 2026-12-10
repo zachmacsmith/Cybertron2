@@ -9,6 +9,9 @@ from cybertron2.engine.features.wild import layer as WL
 from cybertron2.engine.features.wild import conditions as WCN
 from cybertron2.engine.features.weather import api as EV
 from cybertron2.engine import bundles as BN
+from cybertron2.engine import knowledge as KN, things as TH
+from cybertron2.engine.data import NOTICING, TECHNIQUES
+from types import SimpleNamespace
 
 
 WATER_COVERS = ("water", "fen", "saltmarsh")
@@ -18,9 +21,6 @@ def work_notices(here, mind, tech, key) -> str:
     """What one notices while working a parcel (kinds.WORK_NOTICES): by the technique (any wild hunt reads "hunt"), for a kind about
     the village (in its ring), under a condition; each row by the one rule (D4-75: own x visibility x the eye), read by the practised,
     the expert or anyone; a find picked up. A process of its own, as the road's notices and the hunt's."""
-    from cybertron2.engine import knowledge as KN, things as TH
-    from cybertron2.engine.data import NOTICING, TECHNIQUES
-    from types import SimpleNamespace
     w = here._w
     if not WL.on(w) or not (w.s.get("wild") or {}).get("state"):
         return ""

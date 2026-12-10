@@ -24,6 +24,7 @@ map (D2-46) with their lives converted by `life_of` (D2-310); they are not piece
 """
 from __future__ import annotations
 from cybertron2.engine import clocks as CK
+from cybertron2.engine.data import ITEMS, TECHNIQUES
 from cybertron2.engine.errors import Refused
 from cybertron2.engine.rows.layers.gear import LIVES, MEND, PIECED, TOOL_LIVES, plural
 from cybertron2.engine.owners import sets as SE
@@ -32,7 +33,6 @@ from cybertron2.engine.owners import sets as SE
 
 def craft_of(item) -> str | None:
     """The making craft of a pieced good (the mending craft too, u3 §3.4)."""
-    from cybertron2.engine.data import TECHNIQUES
     return item if item in TECHNIQUES and TECHNIQUES[item].get("gives") == {item: 1} else \
         next((t for t, d in TECHNIQUES.items() if d.get("verb") == "make" and isinstance(d.get("gives"), dict)
               and item in d["gives"]), None)
@@ -51,7 +51,6 @@ def full_uses(item, w=None) -> float | None:
 
 def life_of(item, w=None) -> float:
     """The wear-map life of an older tool (D2-46), converted (D2-310); the item's own `life` where it has no row here."""
-    from cybertron2.engine.data import ITEMS as _I
     kind, n = TOOL_LIVES.get(item, (None, None))
     if kind == "acts":
         return float(CK.capital_life(n, w))
@@ -59,7 +58,7 @@ def life_of(item, w=None) -> float:
         return float(CK.night_life(n))
     if kind == "fixed":
         return float(n)
-    return float(_I[item]["life"])
+    return float(ITEMS[item]["life"])
 
 
 def pieced(item) -> bool:
@@ -347,9 +346,6 @@ def tear(w, cid, share_or_rng, why) -> int:
 def rot_night(w) -> dict:
     """Rot, the second life (u3 §3.2; D2-276: real years as world years): each piece's `rot` rises by 1 / (its rot years x the year's
     days), at the wet rate while it is set in water and the dry rate elsewhere; at 1 it is gone. Returns {cid: {item: n gone}}."""
-    from cybertron2.engine.data import (
-        COVERS,  # noqa: F401  (the covers a set thing lies in)
-    )
     Y = float(w.year_days())
     out = {}
     for cid in sorted(w.s["containers"]):
@@ -434,7 +430,6 @@ def p_rot(w, container, nights=1.0):
 # ---------------------------------------------------------------------------------------------------------------------- mending
 def mend_cost(item) -> dict:
     """The mending's materials a piece: the row's own `mend`, else a tenth of the making's inputs (u3 §3.4)."""
-    from cybertron2.engine.data import TECHNIQUES
     lv = LIVES.get(item) or {}
     if lv.get("mend"):
         return dict(lv["mend"])

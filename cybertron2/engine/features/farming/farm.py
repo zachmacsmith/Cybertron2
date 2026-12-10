@@ -22,6 +22,7 @@ from cybertron2.engine.features.farming.state import (  # noqa: F401  the holdin
 
 import math
 
+from cybertron2.engine import acting as AC
 from cybertron2.engine import knowledge as KN
 from cybertron2.engine import packs as PK
 from cybertron2.engine.data import CLEARING, CROP_OF, CROPS, FENCES, ITEMS, PHYSICS, SEASONS, SEED_CROP, TECHNIQUES, TURF
@@ -61,7 +62,6 @@ def normalise_crop(size, c, day, grow) -> dict:
 
 
 def _f_default():
-    from cybertron2.engine.data import PHYSICS
     return PHYSICS["farming"]
 
 
@@ -468,7 +468,6 @@ def names_of(here_or_w) -> dict:
 def _mine(here, a, key=None) -> list:
     """Whose holdings are one's own: the party one acts for, else oneself and one's household, and any share held jointly with one."""
     if a.get("for"):
-        from cybertron2.engine import acting as AC
         return [AC.party_of(here, a["for"])]
     out = [x for x in (here.name, here.household()) if x]
     if key is not None:
@@ -687,7 +686,6 @@ def _works(here, mind, tech, key, place_name, out, mult, a, y):
     leads = KN.level(mind, tech) in ("capable", "known")
     stone = float(y.get("stone", 0.0)) / float(y["units"]) * mult
     if stone > 0:
-        from cybertron2.engine import acting as AC
         AC.consume(here, {"stone": round(stone, 3)}, extra=AC.source(here, a.get("for") and here.household(), out))
     if wk["done"] >= size - 1e-6:                                              # finished: this is upkeep (mending)
         wk["kept"] = round(wk.get("kept", 0.0) + mult, 3)
@@ -716,7 +714,6 @@ def _fence(here, mind, tech, key, place_name, out, mult, a, y):
     elif fc.get("level", 0) <= 0 and fc.get("built"):                          # fallen: repaired from what stands (D4-114)
         fc = {"kind": kind, "units": round(float(FENCES[kind].get("kept", 0.0)) * need["units"], 3), "level": 0, "built": False,
               "gate": "shut", "mend": 0.0, "pending": {}}
-    from cybertron2.engine import acting as AC
     AC.consume(here, {i: round(q / need["units"] * mult, 3) for i, q in need["inputs"].items()}, extra=AC.source(here, a.get("for") and here.household(), out))
     word = PA.fence_word(kind)
     led = FENCES[kind].get("led")
@@ -765,7 +762,6 @@ def _sow(here, mind, tech, key, place_name, out, m, a, f):
     seed_good = CROPS[fam]["seed"]
     if CROPS[fam].get("strip"):                                                # a strip's worth or less: a strip (u3 §1.3; farming/strips.py)
         from cybertron2.engine.features.farming import strips as STR
-        from cybertron2.engine import acting as AC
         amount = float(a["qty"]) if a.get("qty") not in (None, "") else KN.available(here, seed_good, extra=AC.source(here, AC.party_of(here, a["for"]) if a.get("for") else None, out))
         if STR.is_strip(fam, amount):
             return STR.sow(here, mind, tech, key, place_name, out, fam, a, f)
@@ -776,7 +772,6 @@ def _sow(here, mind, tech, key, place_name, out, m, a, f):
     targets = sow_targets(here, key, a)
     phys = float(par["size"]) * ps - sum(float(c["seed"]) for _, _, c in _standing(fr))   # the field's ground, all holdings
     cap = float(a["plots"]) * ps if a.get("plots") not in (None, "") else float("inf")
-    from cybertron2.engine import acting as AC
     extra = AC.source(here, AC.party_of(here, a["for"]) if a.get("for") else None, out)
     have = KN.available(here, seed_good, extra=extra)
     want = min(float(y["seed"]) * m, have)
@@ -804,7 +799,6 @@ def _sow(here, mind, tech, key, place_name, out, m, a, f):
             break
     if not parts:
         raise Refused(why or _sow_why(here, key, a) or f"{par['name']} is sown as thick as it will take")
-    from cybertron2.engine import acting as AC
     AC.consume(here, {seed_good: round(sum(s for _, s in parts), 2)}, extra=extra)
     year = here.year_days()
     words = []
