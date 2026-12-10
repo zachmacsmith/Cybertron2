@@ -19,6 +19,7 @@ from cybertron2.engine import packages as PKG
 from cybertron2.engine import process as PROC
 from cybertron2.engine.features.stores import api as SR
 from cybertron2.engine.features.herding import api as HG
+from cybertron2.engine.features.life import api as LF
 
 SCHEMA = {
     "type": "object",
@@ -441,7 +442,7 @@ def _heat(here, b) -> float:
 def _who(here, x) -> str:
     """A person here as one sees them: a child as a child, a pregnancy once it shows (D2-141)."""
     b = here.body(x)
-    tag = {"infant": "a baby", "child": "a child"}.get(b["stage"]) or ("near her time" if b["with_child"] else "")
+    tag = {"infant": "a baby", "child": "a child"}.get(b["stage"]) or ("near her time" if LF.status(here, x)["with_child"] else "")
     return f"{x} ({tag})" if tag else x
 
 
@@ -454,21 +455,22 @@ def _family_lines(here, mind) -> list:
     partner = me["partner"] or (late if late and (mind.kin().get(late) or {}).get("alive", True) else None)
     if partner:
         out.append(f"Your partner: {partner}.")
-    if me["with_child"]:
+    if LF.status(here)["with_child"]:
         out.append("You are with child, and your time is near: a birth on the road is dangerous, and housed, fed and with someone "
                    "beside you it goes best.")
-    life = here.life()
+    life = here.household_rules()
     young = [x for x in here.people(me=False) if here.body(x)["stage"] in ("infant", "child") and here.household(x) == mind.household]
     for x in young:
         b = here.body(x)
         c = b["cared"]
         cared = (f"looked after yesterday by {', '.join(c['by'])}" if c.get("by") else "not looked after yesterday") if c else ""
         fed = {0: "fed", -1: "hungry", -2: "starving"}.get(b["hunger"], "fed")
-        grows = f"; grown in {b['grows']} day{'s' if b['grows'] != 1 else ''}" if b.get("grows") is not None else ""
+        g = LF.status(here, x)["grows"]
+        grows = f"; grown in {g} day{'s' if g != 1 else ''}" if g is not None else ""
         out.append(f"{x}, {'a baby' if b['stage'] == 'infant' else 'a child'} of your household: {fed}" + (f", {cared}" if cared else "")
                    + f"{grows}.")
     if young:
-        need = life["dial"]["infant_care"]
+        need = LF.status(here)["dial"]["infant_care"]
         out.append(f"Looking after a child is work: work {{what: care, at: <the child>}}, a unit; a baby needs {need} a day or it may "
                    "not live, and it eats from its household's store or the hands of its family beside it.")
         out.append('While caring for a child you may give it food from your hands, "item" and "qty" (whoever gives the most food that '

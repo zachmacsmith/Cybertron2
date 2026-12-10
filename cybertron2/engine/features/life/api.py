@@ -12,9 +12,16 @@ LIFE = ("MINOR", "age_line", "care_gifts", "carried_weight", "children_work", "d
 """Life's behaviour, in life.py."""
 
 
+PLACE = ("status",)
+"""A person's life where one is, asked with the place view, in place.py (DA-25 item 2a)."""
+
+
 def __getattr__(name):
     """Life's behaviour, loaded on first use (a plain import, so the import graph sees it)."""
     if name in LIFE:
         from cybertron2.engine.features.life import life
         return getattr(life, name)
+    if name in PLACE:
+        from cybertron2.engine.features.life import place
+        return getattr(place, name)
     raise AttributeError(f"life has no public {name!r} (engine/features/life/api.py)")

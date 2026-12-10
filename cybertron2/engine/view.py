@@ -14,6 +14,7 @@ from __future__ import annotations
 from cybertron2.engine import agreements as AG, perceive as PC, prompt as PR
 from cybertron2.engine.here import STAGES, show
 from cybertron2.engine import core as CORE
+from cybertron2.engine.features.life import api as LF
 
 PRESENT_MAX = 10                                                               # people named here before "and N others"
 
@@ -97,7 +98,7 @@ def _self(here, mind, a, full) -> str:
     you += here.meal_lines()                                                   # what one ate last night, and how well (D2-342)
     if here.gear_line():                                                       # one's own gear and its state, from the one source the
         you.append(here.gear_line())                                           # classic view reads too (W-109: finding 2)
-    age = here.age_line()                                                      # one's age and what lies ahead (D4-69)
+    age = LF.status(here)["age_line"]                                                      # one's age and what lies ahead (D4-69)
     if age:
         you.append(age)
     rest = CORE.rest_line(mind)                                             # units left yesterday were rest (u9 §1.5; D2-301)

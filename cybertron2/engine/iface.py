@@ -29,6 +29,7 @@ from cybertron2.engine.data import MODIFIERS
 from cybertron2.engine.data import MONUMENTS
 from cybertron2.engine.data import ROOMS
 from cybertron2.engine.data import TECHNIQUES
+from cybertron2.engine.features.life import api as LF
 
 LEVEL_ORDER = {"known": 0, "capable": 1, "rough": 2, "aware": 3}
 
@@ -62,7 +63,7 @@ WHO = {
     "not youth": lambda here: _stage(here) not in ("youth", "child"),
     "head": _head,
     "household": lambda here: here.household() is not None,
-    "children": lambda here: bool(here.children_on()),
+    "children": lambda here: bool(LF.status(here)["children"]),
     "roads": lambda here: bool(here.roads()),
     "herds": lambda here: __import__("cybertron2.engine.verbs", fromlist=["when_holds"]).when_holds(here, "herds"),
     "sets": _sets,

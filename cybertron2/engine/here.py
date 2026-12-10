@@ -15,7 +15,7 @@ from cybertron2.engine import labour as LA
 from cybertron2.engine import packs as PK
 from cybertron2.engine import tags as TG
 from cybertron2.engine import packages as PKG
-from cybertron2.engine.features.life import api as LF
+from cybertron2.engine.rows.life import lifespan
 from cybertron2.engine.features.weather import api as EV
 
 
@@ -192,9 +192,8 @@ class Here:
             raise Refused(f"{x} is not here")
         a = self._w.s["people"][x]
         return {"stage": a["stage"], "hunger": a["hunger"], "wounded": a["wounded"], "carried": dict(self._w.goods(a["hands"])),
-                "sex": a.get("sex", ""), "with_child": LF.showing(self._w, x), "partner": a.get("partner"), "widowed_of": a.get("widowed_of"),
-                "parents": list(a.get("parents") or []), "cared": dict(a.get("cared") or {}),
-                "grows": LF.grows_in(self._w, x)}
+                "sex": a.get("sex", ""), "partner": a.get("partner"), "widowed_of": a.get("widowed_of"),
+                "parents": list(a.get("parents") or []), "cared": dict(a.get("cared") or {})}
 
     def kept_of(self, x) -> dict:
         """What a child here holds to keep for good, as its carers know it (D4-64): {lines: [(text, source)], room}."""
@@ -206,14 +205,15 @@ class Here:
                 "room": max(0, int(MEM.kept_settings(self._w)["childhood"])
                             - sum(1 for l in k["lines"] if str(l.get("source", "")).startswith("from ")))}
 
-    def children_on(self) -> bool:
-        return LF.on(self._w)
-
-    def life(self) -> dict:
-        """The world's life settings, for the verbs: the cost dial, whether children come, the spans (D2-145, D2-153)."""
+    def household_rules(self) -> dict:
+        """One's household's rules for when a head dies, for the verbs and the prompt: a succession under way, the children's daily
+        order, the named heir (D2-145, D2-153; a person's life itself: life's status)."""
         inst = self._w.s["institutions"].get(self.household() or "", {})
-        return {"on": LF.on(self._w), "dial": LF.dial(self._w), "gap": LF.in_gap(self._w, self.name), "succession": inst.get("succession"),
-                "order": inst.get("order"), "heir": inst.get("heir"), "lifespan": LF.lifespan(self._w)}
+        return {"succession": inst.get("succession"), "order": inst.get("order"), "heir": inst.get("heir")}
+
+    def lifespan(self) -> int:
+        """Days from birth to old age in this world, a world setting (D2-153)."""
+        return lifespan(self._w)
 
     def person_stage(self, x) -> str:
         return self._w.s["people"][x]["stage"]
@@ -291,9 +291,6 @@ class Here:
 
     def give_name(self, tag, name) -> list:
         return TG.give_name(self._w, self.name, tag, name)
-
-    def age_line(self) -> str:
-        return LF.age_line(self._w, self.name)
 
     def fittings(self, kind) -> list:
         """Buildings here with this fitting that the agent can get into."""

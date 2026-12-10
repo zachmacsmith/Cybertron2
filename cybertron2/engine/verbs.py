@@ -37,6 +37,7 @@ from cybertron2.engine.data import HERDS
 from cybertron2.engine.data import LIFE
 from cybertron2.engine.data import PHYSICS
 from cybertron2.engine.world import show_fine
+from cybertron2.engine.features.life import api as LF
 
 # The registry (cybertron 1's action_registry): arguments, cost (units, a physics path, or "craft"), the line in the manual, and
 # `when` (only in a world with roads). The prompt's verb list and the reply schema are generated from it.
@@ -291,7 +292,7 @@ def verb_here(here, verb) -> bool:
 def when_holds(here, when) -> bool:
     """Whether a world condition an act's `when` names holds here (roads, herds, children, an evening)."""
     return not when or (when == "roads" and bool(here.roads())) or (when == "herds" and bool(HG.herd_names(here, living=True))) \
-        or (when == "children" and here.children_on())
+        or (when == "children" and LF.status(here)["children"])
 
 
 def verb_units(p, verb):
@@ -2112,9 +2113,9 @@ def _try(here, mind, a, party):
     if me["stage"] != "adult" or them["stage"] != "adult":
         raise Refused("you must both be grown adults")
     woman = here.name if me["sex"] == "f" else who
-    if here.body(woman)["with_child"]:
+    if LF.status(here, woman)["with_child"]:
         raise Refused(f"{'you are' if woman == here.name else woman + ' is'} with child already")
-    if woman == here.name and here.life()["gap"]:
+    if woman == here.name and LF.status(here)["gap"]:
         raise Refused("you gave birth lately and cannot conceive yet")
     units = _units(a.get("units"))
     here.today().setdefault("try", []).append({"by": here.name, "with": who, "units": units})
@@ -2197,7 +2198,7 @@ def _name(here, mind, a, party):
         here.apply("office", inst=hh, field="heir", value=who, by=here.name)
         return f"You named {who} to head {here.institution(hh)['name']} after you."
     if a.get("head"):
-        sc = here.life()["succession"]
+        sc = here.household_rules()["succession"]
         if not sc:
             raise Refused("the household has a head; only when a head has died do its members name the next")
         if not _grown(here, here.name) or here.body(here.name)["stage"] == "youth":

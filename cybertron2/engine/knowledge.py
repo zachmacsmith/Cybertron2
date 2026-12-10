@@ -110,7 +110,7 @@ def practice_x(here, tech) -> float:
     if not hard(tech):
         return 1.0
     from cybertron2.engine.data import LIFE
-    x = float(LIFE["lifespan"]) / float(here.life()["lifespan"])
+    x = float(LIFE["lifespan"]) / float(here.lifespan())
     if here.me.get("stage") == "youth":
         x *= float(SKILL["youth_hard"])
     return x

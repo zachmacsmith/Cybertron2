@@ -128,7 +128,7 @@ def tried(here, mind, tech, ok, units=1) -> str:
         mind.know[tech] = r = {"level": "known", "skill": lo, "seen": 0, "source": "", "since": here.day}
     if r is None:
         return ""
-    s = scale(here.life()["lifespan"])
+    s = scale(here.lifespan())
     t = r.setdefault("tries", {"ok": 0, "failed": 0})
     t["ok" if ok else "failed"] = int(t.get("ok" if ok else "failed", 0)) + 1
     lb = here.p.get("labour") or {}
