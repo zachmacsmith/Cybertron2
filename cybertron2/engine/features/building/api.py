@@ -11,18 +11,18 @@ Two halves, so that reading a building costs no import of the engine:
 from __future__ import annotations
 
 from cybertron2.engine.features.building.state import (  # noqa: F401  the interface: a building's record
-    COND_OF_LEVEL, FIELDS, LEVELS, LEVEL_OF_COND, SPEC, at_level, boiled, broke, building, built, changed, check, check_spec,
-    described, door, exists, fell_in, finer, finished, fire_died, fire_tonight, fitted, fitted_as, fitting_work, fittings, given, ids,
+    COND_OF_LEVEL, FIELDS, LEVELS, LEVEL_OF_COND, SPEC, at_level, boiled, broke, building, built, changed, check_spec,
+    described, door, exists, fell_in, finer, finished, fire_died, fire_tonight, fitted, fitted_as, fitting_work, fittings, ids,
     kept, level, levelled, line_faded, line_gone, line_written, lit, lost_condition, mending, monument, name_of, node_of, parcel_of,
     rebuilt_in, refloored, repaired, rooms_now, seeded, store_of, structure_of, unfinished, went_off, works,
 )
 from cybertron2.engine.features.building.fitting_wear import (  # noqa: F401  a fitting's wear (a leaf: it reads only the rows)
-    fittings_worked, is_worn, mend_fitting, wear_by_use, wear_factor, wear_on, wore, work_at, worked, worn_words,
+    mend_fitting, wear_by_use, wear_on, wore, work_at, worked, worn_words,
 )
 
-BUILDINGS = ("bedless", "cap_text", "entered", "fits", "fitting_spaces", "floor", "footprint", "free_floor", "full_note", "full_words", "gaps", "ground_free",
-             "ground_total", "ground_used", "install", "level_word", "levels_on", "places", "read", "repair_need", "room", "burnt", "room_cost",
-             "room_for", "room_words", "rooms", "seed_rooms", "set_level", "sound", "space", "space_cap", "space_words", "spot_words", "stall_share",
+BUILDINGS = ("bedless", "cap_text", "entered", "floor", "full_note", "full_words", "gaps", "ground_free",
+             "ground_total", "install", "level_word", "levels_on", "places", "read", "repair_need", "room", "burnt", "room_cost",
+             "room_for", "room_words", "rooms", "seed_rooms", "set_level", "sound", "space", "space_cap", "spot_words", "stall_share",
              "storeys", "tier", "tier_cost", "tier_up", "upgrade_cost", "vaulted")   # buildings.py
 
 

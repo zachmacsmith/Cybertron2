@@ -13,6 +13,7 @@ from cybertron2.engine.features.processing import api as PROC
 from cybertron2.engine.data import (BLUEPRINTS, FITTING_ALIAS, FITTINGS, LINES, MONUMENTS, PHYSICS, ROOMS, SPACE, TECHNIQUES, TIERS,
                                     TRY)
 from cybertron2.engine.features.building import api as BL
+from cybertron2.engine.features.building import buildings as BLD   # its own module: fitting_spaces, footprint, free_floor, space_words are not interface names (DA-25 R5)
 from cybertron2.engine.features.building.buildings import levels_here
 from cybertron2.engine.here import Refused, show
 
@@ -443,24 +444,24 @@ def _fitting(here, mind, a, party, what):
     if camp and what not in ("beds", "fire ring"):                             # a lean-to keeps 10 weight: no stores, no hearth (D4-94)
         raise Refused(f"{b['name']} is a camp: it takes only beds and a fire ring (a store or a hearth needs a building)")
     sp = int(f.get("spaces", 0)) - int(f.get("room", 0))                       # a vault brings its own room
-    free = BL.free_floor(b, here.stock(bid)) if not camp else 99
+    free = BLD.free_floor(b, here.stock(bid)) if not camp else 99
     n = max(1, int(AC.qty(a.get("qty"), 1))) if f.get("per") else 1
     if what == "smoke racks":                                                  # the building caps the sets: its work floor kept (u4 §4)
         n = min(n, PROC.sets_fit(b, free))
         if n <= 0:
             raise Refused(f"{b['name']}'s floor takes no more sets of racks: it needs {PROC.work_floor(b)} space"
-                          f"{'s' if PROC.work_floor(b) != 1 else ''} free to work and keep the fire ({BL.space_words(b, here.stock(bid))})")
+                          f"{'s' if PROC.work_floor(b) != 1 else ''} free to work and keep the fire ({BLD.space_words(b, here.stock(bid))})")
     elif f.get("per"):
         n = min(n, free // sp) if sp > 0 else n
         if n <= 0:
             raise Refused(f"{b['name']} has no free floor for {f['label']} ({sp} space{'s' if sp != 1 else ''} a {f['per']}): "
-                          f"{BL.space_words(b, here.stock(bid))}. Add a room, or make room")
+                          f"{BLD.space_words(b, here.stock(bid))}. Add a room, or make room")
     elif b["fittings"].get(what):
         raise Refused(f"{b['name']} already has {f['label']}")
     elif sp > free:
         raise Refused(f"{b['name']} has no free floor for {f['label']} (it takes {sp} space{'s' if sp != 1 else ''}): "
-                      f"{BL.space_words(b, here.stock(bid))}. Add a room, or make room")
-    if f.get("heavy") and not camp and BL.fitting_spaces(b, heavy=True) + int(f.get("spaces", 0)) * n > BL.footprint(b) + int(f.get("room", 0)):
+                      f"{BLD.space_words(b, here.stock(bid))}. Add a room, or make room")
+    if f.get("heavy") and not camp and BLD.fitting_spaces(b, heavy=True) + int(f.get("spaces", 0)) * n > BLD.footprint(b) + int(f.get("room", 0)):
         raise Refused(f"{f['label']} goes on the ground floor, and {b['name']}'s ground floor has no room for it")
     if f.get("ground") or f.get("room"):
         _ground_check(here, b["parcel"], int(f.get("ground", 0)) + int(f.get("room", 0)) * n, f["label"])

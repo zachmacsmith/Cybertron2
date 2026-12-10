@@ -8,6 +8,8 @@ from __future__ import annotations
 from cybertron2.engine import packages as PKG
 from cybertron2.engine.data import FITTING_ALIAS, MONUMENTS, SPACE
 from cybertron2.engine.features.building import api as BL
+from cybertron2.engine.features.building import buildings as BLD   # its own module: ground_used are not interface names (DA-25 R5)
+from cybertron2.engine.features.building import state as BST   # its own module: check, given are not interface names (DA-25 R5)
 from cybertron2.engine.owners import goods as GO
 
 
@@ -25,7 +27,7 @@ def made(w, bid, b) -> None:
             raise ValueError(f"building {bid}: no monument {b['monument']!r} (its package is not installed: packages.INSTALLED)")
         BL.monument(s, bid, b["monument"])
     for f in PKG.hook("building.made"):                                         # a package's own fields (`building.made`): a weir's crew,
-        BL.given(s, bid, f(b))                                                  # a weir's or a mill's gap, a weir's sections
+        BST.given(s, bid, f(b))                                                  # a weir's or a mill's gap, a weir's sections
     BL.seeded(s, bid, description=b.get("description"), by=b.get("household") or "", lines=b.get("lines"),
               fitting_work=b.get("fitting_work"), lasts_until=b.get("lasts_until"))
 
@@ -42,7 +44,7 @@ def _fit_free(w, specs) -> None:
         mine = [bid for bid, x in specs.items() if x.get("parcel") == pid and "free" not in x and bid in s["buildings"]
                 and not x.get("rooms") and x.get("structure") != "camp" and not x.get("monument")]
         for bid in reversed(mine):
-            if BL.ground_used(pid, par, s["buildings"]) <= total - keep:
+            if BLD.ground_used(pid, par, s["buildings"]) <= total - keep:
                 break
             x = specs[bid]
             b = s["buildings"][bid]
@@ -60,4 +62,4 @@ def seed(w, spec) -> None:
     if BL.levels_on(w):                                                  # shelter in levels (brief 4 §3): from the coarse condition
         for bid, b in s["buildings"].items():
             BL.levelled(s, bid, (spec.get("buildings") or {}).get(bid, {}).get("level", BL.LEVEL_OF_COND.get(int(b["condition"]), 5)))
-    BL.check(s)
+    BST.check(s)
