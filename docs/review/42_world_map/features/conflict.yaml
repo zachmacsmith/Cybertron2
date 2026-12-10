@@ -23,7 +23,7 @@ registers_kinds: []
 operations:
   attack:        {on: person, changes: [], what: "one squares up to a person here, to rob or to hurt; settled tonight"}
   plan_raid:     {on: building, changes: [], what: "one makes ready to break into another's building tonight, to take food or to set on those inside"}
-  guard:         {on: building, changes: [person.guarded], what: "one stands guard over a building tonight", note: "the sign's mark on the person is written through owners/people.py"}
+  guard:         {on: building, changes: [body.guarded], what: "one stands guard over a building tonight", note: "the sign's mark on the person is written through owners/people.py"}
   watch_over:    {on: parcel, changes: [], what: "one sits up over a field, a place or a herd by night (losing sleep), or gives the day to watching there",
                   note: "by night it also sets the wild's and herding's own watch marks; it is the same verb as guard"}
   fight:         {on: person, changes: [parcel.fight], what: "one sets on another: by strength, weapon, guards and helpers, the victim is killed (aim hurt only), wounded and robbed of carried food, or beats the attacker off; weapons wear"}
@@ -38,9 +38,9 @@ queries:
   duel:          {of: person, gives: "the outcome of one person setting on another, at a place or on the road", askers: [roads]}
   acts_allowed:  {of: building, gives: "how many acts a call allows, by the building's structure and whether the attackers ride", askers: [day]}
   tonight:       {of: place, gives: "what tonight's fuse events were and who was woken, for the day's log", askers: [day, record]}
-reads: [body.alive, body.at, body.stage, body.attack, body.defence, building.structure, building.door, building.fittings, building.stock, building.node, building.parcel, building.name,
-        container.goods, container.node, container.parcel, container.by, container.crew, container.household, parcel.name,
-        claims.homes, claims.may_take, body.fitness, body.sleeping_place, perception.spot_chance, perception.night_signs]
+reads: [body.alive, body.stage, body.attack, body.defence, building.structure, building.door, building.fittings, building.name,
+        container.goods, container.by, container.crew, container.household, parcel.name,
+        claims.homes, claims.may_take, perception.chance_of, perception.bundle_roll]
 requires:
   - {of: body, need: "harm (a wound, hunger) and death with a cause and a killer", why: "a fight's outcome"}
   - {of: goods, need: "moving goods between containers", why: "food taken in a raid or from the wounded, or handed over"}

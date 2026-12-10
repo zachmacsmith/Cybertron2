@@ -24,7 +24,7 @@ queries:
   offers_here: {of: place, gives: "the open offers at a place that a person may see", askers: [prompt, households, acts]}
   offer_words: {of: offer, gives: "an offer in words", askers: [prompt, households, roads]}
   can_cover:   {of: offer, gives: "whether the offerer has the goods due now and may part with the land", askers: [acts]}
-reads: [container.goods, building.stock, parcel.cover, parcel.size, parcel.name, body.at, body.alive, claims.rights, claims.party_store, claims.takeable, claims.may_take,
+reads: [container.goods, parcel.cover, parcel.size, parcel.name, body.alive, claims.rights, claims.party_store, claims.takeable, claims.may_take,
         households.acting_for, households.household_of, farming.holdings]
 requires:
   - {of: goods, need: "moving goods between containers, and what a person has to hand", why: "every give and every leg paid now"}

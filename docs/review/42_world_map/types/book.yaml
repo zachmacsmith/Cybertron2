@@ -5,7 +5,7 @@ what: "A household's or a person's standing rules for the routine: where goods a
 status: exists
 today: {record: books, owner: cybertron2/engine/book.py}
 links:
-  - {link: part_of, to: institution, today: none, note: "by the key 'household:<id>'; a person's own book is keyed 'person:<name>'. The link is in the key, not a field"}
+  - {link: part_of, to: institution, note: "by the key 'household:<id>'; a person's own book is keyed 'person:<name>'. The link is in the key, not a field"}
 fields:
   rules:     {level: state, type: "list of rule records (see the rule record in features/book.yaml)", unit: null, author: book, today: none, conf: high,
               note: "books[key].rules in cybertron2/engine/book.py; the whole book is rewritten on each change (the book primitive)"}

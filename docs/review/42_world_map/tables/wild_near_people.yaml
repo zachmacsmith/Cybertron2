@@ -1,0 +1,18 @@
+table: wild_near_people
+what: "how a kind behaves near people: what it comes for and when (crops, herds, stores, hens, the dead, food at a door), how bold it is, what answers it, and the conditions that change this (frost, rut, hunger, a wounded beast)"
+status: exists
+today:
+  - "cybertron2/engine/features/wild/kinds.py:NEAR_PEOPLE"
+  - "cybertron2/engine/features/wild/kinds.py:WHEN"
+rows_today: 16
+row:
+  kind:      {type: "a kind of animal", required: true}
+  targets:   {type: "list: what, seasons, attraction, share or head taken, trample, door, sign", required: true}
+  drive:     {type: number, required: true, what: "how readily it comes; with memory days, return odds, lead nights"}
+  answer:    {type: record, required: true, what: "what a scare does: turned or not, rest days, harm, wary after harm"}
+  barriers:  {type: record, required: false, what: "fence, gather, flock, displace: how fences and watching act on it"}
+  when:      {type: "list of conditional layers: if, then drive, bold, danger, flee, detect, targets, sign rows", required: false, what: "WHEN: a small rule language over weather, season, mast, pressure"}
+contributors: {wild: 16}
+consumers: [wild, perception, prompt]
+open:
+  - "The conditional layers carry both rule changes and the sign rows that show them; the conditions are a vocabulary (frozen run, rain after dry, mast, pressure) evaluated only by the wild. Should conditions be a kernel mechanism any feature's rows can use?"

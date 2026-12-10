@@ -1,0 +1,50 @@
+feature: play
+realm: run
+what: "running a world: starting, resuming, continuing and replaying a run from its journal; the loop that puts the day on the scheduler and commits each step; a person playing an agent; variants of a spec"
+status: core
+today:
+  modules: [cybertron2/engine/run.py, cybertron2/engine/api.py, cybertron2/engine/__main__.py, cybertron2/engine/variants.py]
+records: {}
+day_record: {}
+registers_kinds: []
+operations:
+  start:        {on: run, changes: [], what: "a new run from a world file: settings line, the gate check, bots or named responders set, the journal started with spec, seed and capacity baseline"}
+  resume:       {on: run, changes: [], what: "go on from the journal: answered requests reused, the first uncommitted step run live; or from the last finished day; or continue under new code"}
+  replay:       {on: run, changes: [], what: "play a run again from its record alone in a scratch copy, checking every committed step's state against its checkpoint"}
+  run_loop:     {on: run, changes: [], what: "the day's events put on the scheduler as daily events and played in order; a journal step opened at its first event and committed after its last"}
+  stop:         {on: run, changes: [], what: "a pause after a named step, a day abandoned on too many failed calls, a wait for a person's turn, a stop for the week's use"}
+  answer:       {on: mind, changes: [], what: "a person's reply stored as the answer to a waiting request, after checking it against the reply schema"}
+  serve:        {on: run, changes: [], what: "the run served over HTTP for a person to play, or played in a terminal"}
+  make_variant: {on: run, changes: [], what: "a spec cut down to one village, or with every road bare (a comparison arm)"}
+queries:
+  pending:      {of: run, gives: "the requests waiting for a person", askers: [front ends]}
+  status:       {of: run, gives: "where a run stands: last step, ended or not", askers: [front ends, tools]}
+  verbs_form:   {of: run, gives: "the verbs' arguments from the verb table, for a front end's form", askers: [front ends]}
+  runner_state: {of: run, gives: "the runner's own state at a commit: each conversation, the cost so far, what the day's steps carry", askers: [kernel]}
+reads: [person.model, body.alive]
+requires:
+  - {of: "day", need: "the day's events with their journal steps; the stop signals a step may raise", why: "the loop knows nothing of what a day is"}
+  - {of: "kernel", need: "the journal (start, open a step, commit, resume, pause), the scheduler's borders, the state built from a spec", why: "the run is the only user of the scheduler and the journal's writer"}
+  - {of: "livelihoods (bots)", need: "a livelihood's policy checked by name", why: "a run can be played by bots of a livelihood"}
+  - {of: "waters, gear", need: "re-link a water body's shared stock and check gear's records after a state is restored", why: "a restored state loses shared references"}
+  - {of: "the program's entry", need: "the start checks (the gate, the capacity baseline) passed in", why: "the engine imports no tool"}
+features_named:
+  waters:  "run.py: re-link shared fish stocks after restoring a checkpoint"
+  gear:    "run.py: check pieces and laid gear after restoring a checkpoint"
+  bots:    "run.py: the bots' policy name checked (features/bots, another mapper's)"
+  exchange: "run.py imports exchange.py"
+  prompt:  "run.py: each person's system prompt written to run.json at the start"
+  acts:    "api.py: the verb table for a front end's form"
+contributes:
+  verbs: []
+  crafts: []
+  items: []
+  signs: none
+  steps: [{when: "before dawn", what: "the week's usage stop"}, {when: "day's end", what: "the day's line; the run ends when no one is alive"}]
+  text: []
+webs: []
+open:
+  - "After a state is restored from a checkpoint, run.py must call two features to repair it (shared fish stocks, gear's records). Should a feature declare a 'restored' hook, so the runner names none?"
+  - "variants.py cuts a spec down by knowing its sections (nodes, buildings, herds, households, claims, debts); it will break as features add sections. Should a feature say how its part of a spec is cut?"
+  - "The runner writes four jsonl files and state.json beside the journal; are they still inputs to anything but the chronicle?"
+  - "One model call, bots, the failure tally and the usage stop are in day.py (listed under the day feature's held_for); they are play's."

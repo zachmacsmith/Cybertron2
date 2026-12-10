@@ -5,9 +5,13 @@ what: "A proposed exchange made face to face: what the offerer gives and wants, 
 status: exists
 today: {record: offers, owner: "cybertron2/engine/agreements.py (make_offer, accept, withdraw) and cybertron2/engine/world.py (p_offer, p_close_offer)"}
 links:
-  - {link: party_to, to: offer, today: [offers.by, offers.to, offers.for], note: "by: the person offering; to: one person or none (anyone); for: the household or person it is made on behalf of"}
-  - {link: at, to: place, today: offers.node, note: "where it was made; none on the road (a meeting)"}
+  - {link: party_to, to: offer, note: "the by, to and for fields below"}
+  - {link: at, to: place, note: "the node field below"}
 fields:
+  by:     {level: structure, type: "the person offering", unit: null, today: offers.by, conf: high}
+  to:     {level: structure, type: "one person, or none for anyone there", unit: null, today: offers.to, conf: high}
+  for:    {level: structure, type: "the household or person it is made on behalf of, or none", unit: null, today: offers.for, conf: high}
+  node:   {level: structure, type: "the place it was made; none on the road", unit: null, today: offers.node, conf: high}
   give:   {level: state, type: "list of legs (goods now, a promise by a day, instalments, days of work, plots)", unit: null, author: exchange, today: offers.give, conf: high}
   get:    {level: state, type: "list of legs", unit: null, author: exchange, today: offers.get, conf: high}
   lots:   {level: state, type: "whole number", unit: lots, author: exchange, today: offers.lots, conf: high}

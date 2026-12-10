@@ -1,0 +1,41 @@
+feature: goods
+realm: world
+what: "Containers and the amounts of goods in them: making, moving and using up goods, the items there are, and how a good spoils by where it lies."
+status: core
+today:
+  modules:
+    - cybertron2/engine/owners/goods.py
+  note: "the goods' owner is a leaf of 207 lines. The move and take verbs and the make verb's plain crafts are in verbs.py; the night's spoiling loop is in engine/night.py; the item, craft, fitting and decay tables are in engine/data.py"
+records: {}
+registers_kinds: [container.hands, container.stock]
+operations:
+  seed:      {on: container, changes: [], what: "a person's hands and a building's store made with what the world file gives them; a thing lying from the start"}
+  move:      {on: container, changes: [container.goods], what: "an amount of a good from one container to another, refused if it is not there; gear's pieces and a worn tool follow"}
+  make:      {on: container, changes: [container.goods], what: "an amount of a good comes to be in a container (gathered, made, born of a process)"}
+  use_up:    {on: container, changes: [container.goods], what: "an amount of a good is gone (eaten, burnt, spoilt, built in, worn out)"}
+  lay_down:  {on: container, changes: [], what: "a new empty thing at a spot or on a road's stretch, with its tag, to be filled by a move"}
+  meet_need: {on: container, changes: [], what: "a need met from several stores in order, each good at its worth, until enough is used up (through use_up)"}
+  fetch:     {on: container, changes: [], what: "a good drawn from several stores in order into one container (through move)"}
+queries:
+  amount:      {of: container, gives: "how much of a good it holds", askers: [acts, building, stores, processing, herding, farming, body, exchange]}
+  spoil_rate:  {of: "a good where it lies", gives: "the share lost a night by its decay class, the season and cold, in the open, in the wet or buried", askers: [day, stores, processing]}
+  known_items: {of: "a world file's goods", gives: "whether each is an item of an installed pack", askers: [world_build]}
+reads: [body.hands, building.stock]
+requires:
+  - {of: gear, need: "what to do with a pieced good's pieces when goods are made, moved, used up or worn, and a tool's life", why: "the owner calls gear through hooks so that it names no feature"}
+  - {of: "the items table", need: "weight, food, spoil, decay class, life", why: "spoil_rate and the worn-out rule"}
+  - {of: kernel, need: "tags for new things; the journal's apply", why: "every change is a named primitive"}
+contributes:
+  verbs: [move, take]
+  crafts: ["make tallow lights", grind, mill, "water mill", bread, "oven bread", cheese, smelt, coin, "boil salt"]
+  items: [flour, meal, bread, cheese, salt, tallow, "tallow light", copper, coin, meat, hide, offal, "rotting meat", bone]
+  signs: "none of its own"
+  steps:
+    - {when: night, what: "goods spoil where they lie, a carcass's meat goes off (today the core night's loop, asking stores and processing for rates)", after: [weather, processing]}
+  text: ["the words for one's hands, home and store that the move verb accepts (SELF_NAMES)"]
+webs: []
+open:
+  - "Goods are amounts in a holder; only gear has pieces with a life of their own. Design work on goods with identity is paused, so nothing is proposed here."
+  - "The take verb does four things by what it is pointed at: takes from a store, takes from a heap or a body (looking for it first), lifts set gear, and decides whether that was robbery. The last three belong to things, the wild and conflict."
+  - "Food crafts made at a fitting (grinding, milling, baking, cheese, smelting, coin, boiling salt) have no feature of their own; they are counted to goods for want of a home. Should there be a feature for cooking and smithing, or do they go with the fitting's owner?"
+  - "Raw materials each feature yields (timber, stone, grain, milk) are rows of the one items table in the core; each should be contributed by the feature that produces it."

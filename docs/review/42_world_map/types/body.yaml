@@ -19,7 +19,7 @@ fields:
   # needs and harm
   hunger:     {level: fact, type: "0 | -1 | -2", unit: "fed, hungry, starving", author: body, writers: [body.feed, body.starve, body.chill, body.hurt, body.poison], today: people.hunger, conf: high}
   wounded:    {level: fact, type: bool, unit: null, author: body, writers: [body.hurt], today: people.wounded, conf: high, note: "nothing in the code ever clears it"}
-  missed:     {level: bookkeeping, type: int, unit: "nights in a row without enough food", author: body, today: people.missed, conf: high, note: "counts toward death by starvation"}
+  missed:     {level: state, type: int, unit: "nights in a row without enough food", author: body, today: people.missed, conf: med, note: "counts toward death by starvation; by nature the body's bookkeeping, but the starvation rule that reads it is in the night's file (night.py), so state until that rule is the body's"}
   ate_raw:    {level: state, type: int, unit: "day", author: body, today: people.ate_raw, conf: med, note: "a per-day flag, but perception shows it on the person next day, so state"}
   tired:      {level: state, type: "{day, units}", unit: "work units off on that day", author: body, today: people.tired, conf: high}
   walked:     {level: bookkeeping, type: float, unit: "share of a unit", author: body, today: people.walked, conf: high, note: "accrual of legs walked toward the next unit of tiredness"}

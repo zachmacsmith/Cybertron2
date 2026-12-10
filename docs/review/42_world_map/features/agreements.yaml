@@ -40,7 +40,7 @@ queries:
   read_legs:  {of: agreement, gives: "legs read from what a person wrote ('2 bread', '1 tool by day 10', 'work 2 days', '2 plots of Long Field')", askers: [exchange]}
   leg_words:  {of: agreement, gives: "a leg in words, from one party's side", askers: [prompt, exchange]}
   mine:       {of: person, gives: "the agreements a person, their household or its members are party to", askers: [acts, prompt]}
-reads: [container.goods, container.kind, container.of, building.node, body.alive, body.at, run.acts, claims.claims_on, claims.party_store, claims.takeable,
+reads: [container.goods, container.kind, container.of, body.alive, run.acts, claims.claims_on, claims.party_store, claims.takeable,
         households.household_of, households.members, households.head, farming.holdings]
 requires:
   - {of: goods, need: "a hook after every move of goods, with who caused it and by which verb", why: "paying a debt is a give; the credit is taken from the move itself"}

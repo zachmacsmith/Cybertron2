@@ -1,0 +1,32 @@
+table: wild_signs
+what: "what the wild shows people: sign rows (who can read it, sense, strength, how long it lasts, text, condition) grouped by what they are about: a kind's traces and raids, presence, what was eaten, pests, sickness, the runs and the river, what a hunter or worker notices, how a kill is read"
+status: exists
+today:
+  - "cybertron2/engine/features/wild/kinds.py:SIGNS"
+  - "cybertron2/engine/features/wild/kinds.py:EXPERT_SIGNS"
+  - "cybertron2/engine/features/wild/kinds.py:RAID_SIGNS"
+  - "cybertron2/engine/features/wild/kinds.py:EATEN_SIGNS"
+  - "cybertron2/engine/features/wild/kinds.py:PRESENCE"
+  - "cybertron2/engine/features/wild/kinds.py:LOAD_SIGNS"
+  - "cybertron2/engine/features/wild/kinds.py:DISEASE_SIGNS"
+  - "cybertron2/engine/features/wild/kinds.py:RUN_SIGNS"
+  - "cybertron2/engine/features/wild/kinds.py:HUNT_NOTICES"
+  - "cybertron2/engine/features/wild/kinds.py:WORK_NOTICES"
+  - "cybertron2/engine/features/wild/kinds.py:EXPERT_KILL"
+  - "cybertron2/engine/features/wild/river.py:DAWN"
+  - "cybertron2/engine/features/wild/river.py:DAY"
+rows_today: 117
+row:
+  about:  {type: "a kind, pest, disease, site, run, store place or craft", required: true, what: "the table's key; often with a second key for the occasion (edge, raid, turned, tried, level, herd, carcass)"}
+  read:   {type: "one of all, lay, knows, expert, elder", required: true, what: "who can read it"}
+  sense:  {type: "one of sight, sound, smell", required: true}
+  own:    {type: number, required: true, what: "strength"}
+  ages:   {type: "pair of days", required: false, what: "how long after the event it shows"}
+  text:   {type: text, required: true}
+  cond:   {type: text, required: false, what: "night, a flow, a predicate; who (watcher, fisher); reach; a threshold (PRESENCE min, where)"}
+contributors: {wild: 117}
+consumers: [perception]
+open:
+  - "rows_today counts keys, not sign rows; there are several hundred rows. These are the wild's contribution to the shared signs table."
+  - "Sign rows live in fifteen tables with slightly different shapes (the river's rows carry a function as their condition; presence rows carry lay, knows and expert texts in one row). One row shape would let perception read them without the wild's eleven emitters."
+  - "The rows for a watch kept or failed, for mast, for sites, for leaders, for rare regimes and for weather leads are in tables too small to be in the inventory; they are the same row type."

@@ -1,0 +1,30 @@
+table: wild_kinds
+what: "one row per kind of wild animal: its biology for the food web, what it is like to hunt, what it gives when taken, how it gets into buildings, and its legend if it has one"
+status: exists
+today:
+  - "cybertron2/engine/features/wild/kinds.py:KINDS"
+  - "cybertron2/engine/features/wild/kinds.py:TRAITS"
+  - "cybertron2/engine/features/wild/kinds.py:TAKEN"
+  - "cybertron2/engine/features/wild/kinds.py:BODY"
+  - "cybertron2/engine/features/wild/kinds.py:LEGENDS"
+  - "cybertron2/engine/features/wild/switches.py:CLASSES"
+rows_today: 18
+row:
+  name:     {type: text, required: true}
+  mass:     {type: number, unit: kg, required: true}
+  cls:      {type: "one of herb, gran, omni, carn", required: true, what: "diet class; sets intake"}
+  births:   {type: number, unit: "young a head a year", required: true, what: "KINDS b; with deaths m, breeding seasons, litters"}
+  hab:      {type: "weight by land feature", required: true, what: "where it lives"}
+  diet:     {type: "weight by food", required: true, what: "what it eats, other kinds included"}
+  movement: {type: record, required: false, what: "move, fidelity, territory, migrant and arrival, hibernation"}
+  people:   {type: number, required: false, what: "how far it shuns people; shy, vuln"}
+  traits:   {type: record, required: false, what: "TRAITS: size, runs, social, home, water, mover, swims, flies; methods' take tables are generated from these"}
+  taken:    {type: record, required: false, what: "TAKEN: family words, detect, flee, danger, goods given, litter, per-method calibration"}
+  body:     {type: record, required: false, what: "BODY: the gap it gets through, whether it climbs"}
+  legend:   {type: record, required: false, what: "LEGENDS: a named great beast, its odds, its multipliers, its sign rows and tale"}
+  class:    {type: "one of game, fowl, fish, predators, vermin, scavengers", required: false, what: "CLASSES: the groups a world may switch off by name (also lists sites and plants)"}
+contributors: {wild: 18}
+consumers: [wild, world_build, perception, prompt]
+open:
+  - "A kind's data is spread over five tables keyed by its name (and more for its signs and behaviour near people). One row per kind would be the design's shape."
+  - "The same 18 kinds are also joined into the shared resources table as rows with population fields; kept herd animals are not kinds here at all, though wild boar and pigs, or wolves and dogs, meet in the rules."

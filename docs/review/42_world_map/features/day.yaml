@@ -111,7 +111,7 @@ contributes:
   crafts: []
   items: []
   signs: none
-  steps: [{when: day, what: "the 13 fixed events of the day (see day.yaml)"}, {when: night, what: "the 22 core parts of the night (see day.yaml)"}]
+  steps: [{when: day, what: "the 12 fixed events of the day and one event a night part (see day.yaml)"}, {when: night, what: "the 22 core parts of the night (see day.yaml)"}]
   text: ["each person's night lines and the reasons for a short meal (night.py)"]
 webs: []
 open:

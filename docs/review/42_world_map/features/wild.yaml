@@ -364,7 +364,7 @@ operations:
                      effects: ["stock.reduce on standing crops (farming's reap)"]}
   raid_stores:      {on: building, changes: [eaten.shares, store_visitors.food_out], what: "vermin take from each store by where the food lies (floor, sack, chest, hung), less what a dog, cat or owl stops, and from food at the door",
                      effects: ["holder goods destroyed in a building's store and in things at its door (goods, stores)", "the loss noted on the building (building.vermin)"]}
-  follow_harvest:   {on: wild_area, changes: [wild_area.wild_food], what: "within days of the harvest coming in, rats and mice move from the hedges to the barns"}
+  follow_harvest:   {on: wild_area, changes: [wild_area.last_year], what: "within days of the harvest coming in, rats and mice move from the hedges to the barns (the stores the animals find follow the real stores against their running mean, kept in wild.state.stores_seen)"}
   store_beasts:     {on: building, changes: [store_visitors.owl_nest], what: "at a season's turn a cat settles at a store with prey about, or strays; an owl takes to an owl hole",
                      effects: ["goods made or destroyed in a store: the cat is an item (goods)"]}
   hens_lay:         {on: building, changes: [], what: "kept hens lay into the house's store each night", effects: ["goods made in a store: eggs (goods)"]}
@@ -399,7 +399,7 @@ queries:
   run_kinds:        {of: parcel, gives: "which kinds are running past today", askers: [acts, perception]}
   run_window:       {of: run, gives: "the kinds that run and when in the year", askers: [prompt, world_build]}
   flow_tonight:     {of: place, gives: "the river's flow tonight: normal, high, spate or flood", askers: [acts, perception, building]}
-  spate:            {of: parcel, gives: "whether water is in spate or flood on a parcel tonight", askers: [gear, things]}
+  spate:            {of: parcel, gives: "whether water is in spate or flood on a parcel tonight", askers: [processing]}
   ice:              {of: parcel, gives: "the ice on a water or fen parcel: open, edges or over; whether it is thawing", askers: [acts, perception]}
   water_type:       {of: parcel, gives: "a parcel's water type: brook, pool, river, big river, lake or fen", askers: [acts, waters]}
   pinch:            {of: parcel, gives: "the share of a passing run that the water's edge gives up here", askers: [acts]}

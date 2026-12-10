@@ -5,8 +5,10 @@ what: "One party's claim over a parcel, building or herd, with the rights it car
 status: exists
 today: {record: claims, owner: "cybertron2/engine/state.py (_claim, rights, claims_on) and cybertron2/engine/world.py (p_claim, p_end_claim, p_plots)"}
 links:
-  - {link: holds, to: any, today: [claims.claimant, claims.thing], note: "claimant is a person, a household or the word 'anyone'; thing is (parcel|building|herd, id)"}
+  - {link: holds, to: any, note: "from claimant to thing; the two fields below"}
 fields:
+  claimant: {level: structure, type: "a person, a household, or the word anyone", unit: null, today: claims.claimant, conf: high}
+  thing:   {level: structure, type: "(parcel | building | herd, id)", unit: null, today: claims.thing, conf: high}
   rights:  {level: state, type: "subset of access, withdrawal, management, exclusion, alienation", unit: null, author: claims, today: claims.rights, conf: high,
             note: "a member reads only access and withdrawal of a household's claim; the head reads all (a rule, not stored)"}
   grounds: {level: state, type: "one of seeded, claimed, built, cleared, found, granted, disputed, inherited, bought", unit: null, author: claims, today: claims.grounds, conf: high,

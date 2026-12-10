@@ -18,19 +18,19 @@ day_record:
   partner: {level: bookkeeping, what: "today's choices of a partner, matched when both chose (the matching is in life.py)"}
 registers_kinds: [institution.household]
 operations:
-  found:          {on: institution, changes: [institution.offices], what: "a person sets up a household of their own and heads it (leaving their old one)"}
+  found:          {on: institution, changes: [institution.members, institution.offices], what: "a person sets up a household of their own and heads it (leaving their old one)"}
   ask_to_join:    {on: institution, changes: [], what: "a person asks to be taken in; held for the day"}
   agree_to_admit: {on: institution, changes: [], what: "one who may admit (the head, by the household's rule) agrees for the day"}
-  admit:          {on: institution, changes: [institution.offices], what: "ask and agreement met at one place the same day: the person becomes a member and leaves any old household, whose headship passes to its eldest"}
-  leave:          {on: institution, changes: [institution.offices], what: "a member leaves; a head who leaves is replaced by the eldest adult"}
+  admit:          {on: institution, changes: [institution.members, institution.offices], what: "ask and agreement met at one place the same day: the person becomes a member and leaves any old household, whose headship passes to its eldest"}
+  leave:          {on: institution, changes: [institution.members, institution.offices], what: "a member leaves; a head who leaves is replaced by the eldest adult"}
   name_heir:      {on: institution, changes: [institution.heir], what: "the head names who heads the household after them"}
   name_head:      {on: institution, changes: [institution.succession], what: "after a head's death a grown member names their choice"}
   succeed:        {on: institution, changes: [institution.offices, institution.heir, institution.succession], what: "on a head's death the heir or the eldest takes over and a naming opens; at dawn after its days the most named heads it",
                    note: "today in features/life/life.py, writing the fields directly"}
   order_children: {on: institution, changes: [institution.order], what: "the head sets or ends the children's daily work"}
-  pair:           {on: person, changes: [person.partner], what: "two grown people who chose each other the same day at one place become partners", note: "matching in life.py, the write in owners/people.py"}
-  part:           {on: person, changes: [person.partner], what: "one ends a partnership"}
-  call_meeting:   {on: parcel, changes: [parcel.meeting, building.meeting], what: "a meeting is called for tomorrow morning at a building or a place"}
+  pair:           {on: person, changes: [], what: "two grown people who chose each other the same day at one place become partners (the kin link people.partner)", note: "matching in life.py, the write in owners/people.py"}
+  part:           {on: person, changes: [], what: "one ends a partnership (the kin link people.partner)"}
+  call_meeting:   {on: parcel, changes: [parcel.meeting], what: "a meeting is called for tomorrow morning at a building or a place", note: "the verb also sets a meeting field on a building, which the schema does not list"}
   spend_evening:  {on: person, changes: [], what: "one evening reply: words to the hearth, private words, and the night's free acts run through the verbs; a hosted guest is put to sleep there"}
   witness:        {on: person, changes: [], what: "what was offered at a meeting is written into the lasting memory of all present", note: "writes the mind store directly"}
 queries:
@@ -43,7 +43,7 @@ queries:
   waiting:        {of: person, gives: "what waits on one's answer tonight: a partner asked, a join asked, a child tried for, an offer", askers: [day, prompt]}
   needs_morning:  {of: person, gives: "whether one planned at the hearth must be asked again at dawn", askers: [day]}
   meeting_today:  {of: place, gives: "the meeting called here for this morning, if any", askers: [day, prompt, acts]}
-reads: [person.partner, person.role, body.alive, body.stage, body.born, body.at, building.node, building.fittings, building.unfinished, building.meeting, parcel.meeting,
+reads: [person.role, person.relations, body.alive, body.stage, body.born, building.fittings, building.unfinished, parcel.meeting,
         claims.homes, book.rules_shown, exchange.offers_here]
 requires:
   - {of: claims, need: "which buildings a person may call home", why: "the hearth and the default house for hosting"}

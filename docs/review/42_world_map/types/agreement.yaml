@@ -5,9 +5,11 @@ what: "What two parties agreed when an offer was taken: its legs, paid at once o
 status: exists
 today: {record: agreements, owner: "cybertron2/engine/agreements.py; written through p_agree, p_leg, p_close_agreement in cybertron2/engine/world.py"}
 links:
-  - {link: party_to, to: agreement, today: agreements.parties, note: "two parties, each a person or a household"}
-  - {link: at, to: place, today: agreements.node, note: "where it was made; none for a seeded debt or one made on the road"}
+  - {link: party_to, to: agreement, note: "the parties field below"}
+  - {link: at, to: place, note: "the node field below"}
 fields:
+  parties:   {level: structure, type: "two parties, each a person or a household", unit: null, today: agreements.parties, conf: high}
+  node:      {level: structure, type: "the place it was made; none for a seeded debt or one made on the road", unit: null, today: agreements.node, conf: high}
   legs:      {level: state, type: "list of legs (see the leg record in features/agreements.yaml)", unit: null, author: agreements, today: agreements.legs, conf: high}
   status:    {level: state, type: "open | done", unit: null, author: agreements, today: agreements.status, conf: high}
   made_by:   {level: structure, type: "the two persons who struck it", unit: null, today: agreements.made_by, conf: med, note: "differs from parties when one acted for a household; written, not read by a rule"}

@@ -1,0 +1,40 @@
+feature: record
+realm: run
+what: "what people look at of a run, built from the journal and never authoritative: views of state, beliefs and calls; branching a run (rewind, fork, replicates, interventions); the chronicle page"
+status: core
+today:
+  modules: [cybertron2/engine/views.py, cybertron2/engine/branch.py, cybertron2/engine/chronicle.py]
+records: {}
+day_record: {}
+registers_kinds: []
+operations:
+  rewind:        {on: run, changes: [], what: "a new run whose journal holds the parent's record up to a step; the parent is never changed"}
+  fork:          {on: run, changes: [], what: "a rewind that then applies interventions, swaps who answers for a person (model, bot, human) or adds a salt to the draws"}
+  replicates:    {on: run, changes: [], what: "several forks that differ only by a salt on the draws after the fork point"}
+  continue_run:  {on: run, changes: [], what: "a new run that plays on from a day's end checkpoint under the current code"}
+  intervene:     {on: run, changes: [], what: "after a step's commit, apply the interventions due: primitives through apply, or who answers for a person"}
+  build_chronicle: {on: run, changes: [], what: "one self-contained page of a run from its log files: the cast, each day's talk, acts, night and memories"}
+queries:
+  state_at:      {of: run, gives: "the world at a committed step, from its checkpoint", askers: [play, tools, c2viz]}
+  beliefs_at:    {of: person, gives: "what a person knew and believed at a step (their mind and crafts)", askers: [tools]}
+  context_of:    {of: run, gives: "exactly what the answerer of a request was given: system text, schema, conversation so far, the new message", askers: [play, tools]}
+  journal_rows:  {of: run, gives: "the journal's steps, events, changes, requests and calls as rows, with filters", askers: [tools, play]}
+  frames:        {of: run, gives: "one frame a day: where everyone was, with a seeded layout of places for drawing", askers: [c2viz, tools]}
+  branches:      {of: run, gives: "a run's lineage and the runs branched from it", askers: [tools]}
+  step_order:    {of: run, gives: "a step key's place in the run (day, then its time in the day)", askers: [record, play]}
+reads: [body.at, body.transit, body.alive, run.log, run.left]
+requires:
+  - {of: "kernel", need: "the journal's tables, checkpoints and blobs; apply for interventions", why: "every view is rebuilt from the record"}
+  - {of: "day", need: "the day's steps and their times", why: "ordering step keys when cutting a record"}
+contributes:
+  verbs: []
+  crafts: []
+  items: []
+  signs: none
+  steps: [{when: "after each commit", what: "the fork's settings and due interventions applied"}]
+  text: []
+webs: []
+open:
+  - "views.py draws a layout of places from a seeded spring model and one frame a day; the visuals rule says pictures come from c2viz and the engine's state. Should layout and frames leave the engine?"
+  - "The chronicle reads the run's jsonl files, not the journal; are those files still wanted beside the journal?"
+  - "branch.py reaches into the people owner to change who answers for a person; that is a society or play field written from the record's code."

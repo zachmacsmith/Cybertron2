@@ -1,0 +1,23 @@
+table: wild_methods
+what: "the general ways people take or answer wild things (hunt, stalk, drive, net, snare, trap, den work, pest work, guard, shut): craft rows with a method's needs and favours over the kinds' traits, plus each set method's gear numbers"
+status: exists
+today:
+  - "cybertron2/engine/features/wild/methods.py:METHODS"
+  - "cybertron2/engine/features/wild/methods.py:SETS"
+  - "cybertron2/engine/features/wild/methods.py:SWEEP"
+  - "cybertron2/engine/features/wild/methods.py:TAKE_BASE"
+rows_today: 14
+row:
+  name:     {type: text, required: true}
+  craft:    {type: "the columns of a crafts row", required: true, what: "verb, label, aliases, basic, at, units, crew, gear, untaught, reads_as, hint, requires, yield kind"}
+  needs:    {type: "traits a target must have", required: false}
+  favours:  {type: "traits that raise the take, each by a factor", required: false}
+  base:     {type: number, required: false}
+  sweep:    {type: number, required: false, what: "SWEEP: how much ground a unit of work covers"}
+  take_base: {type: number, required: false, what: "TAKE_BASE: a bare-handed novice's chance"}
+  set:      {type: record, required: false, what: "SETS: for gear laid and left: life, base, line, holds, meet"}
+  scares:   {type: "list of scares", required: false, what: "for guarding and watching"}
+contributors: {wild: 14}
+consumers: [acts, knowledge, wild, prompt]
+open:
+  - "These 14 rows are craft rows and are joined into the shared crafts table; they are listed apart here only because their take tables are generated from the kinds' traits. They belong in the crafts table as the wild's contribution."

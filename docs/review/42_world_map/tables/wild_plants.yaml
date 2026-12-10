@@ -1,0 +1,25 @@
+table: wild_plants
+what: "one row per wild food plant: its layer, the good it gives, its seasons, how it grows and rots, where it grows, how its years swing, how easy it is to gather, whether it poisons, and an expert's words for a heavy or light year"
+status: exists
+today:
+  - "cybertron2/engine/features/wild/plants.py:PLANTS"
+  - "cybertron2/engine/features/wild/plants.py:EXPERT"
+rows_today: 10
+row:
+  name:    {type: text, required: true}
+  layer:   {type: "one of ground, shrub, canopy", required: true}
+  item:    {type: "an item", required: true}
+  seasons: {type: "share by season", required: true}
+  r:       {type: number, required: true, what: "regrowth; with rot"}
+  covers:  {type: "weight by cover", required: true, what: "with eco (by ecosystem), needs (wet, coast), fertile"}
+  swing:   {type: record, required: false, what: "what makes its year heavy or light: a draw, the mast, the fungus level, spring warmth"}
+  ease:    {type: number, required: true, what: "how much of what stands a gatherer gets"}
+  kg:      {type: number, unit: kg, required: false}
+  poison:  {type: record, required: false}
+  coppice: {type: bool, required: false}
+  words:   {type: "list of words", required: false, what: "what a gatherer may call it"}
+  expert:  {type: "heavy and light year lines", required: false, what: "EXPERT"}
+contributors: {wild: 10}
+consumers: [wild, land, world_build, perception]
+open:
+  - "Wild plants are stocks on parcels, renewed by the kernel's seasonal rule; acorns and beech mast are trees' fruit. Should the tree-borne ones be woods' rows?"

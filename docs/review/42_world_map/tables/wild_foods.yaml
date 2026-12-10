@@ -1,0 +1,23 @@
+table: wild_foods
+what: "the foods of the food web: each a stock or a seasonal pulse with a capacity, growth by season and quality; and which parcel stocks stand for it on a village's own land"
+status: exists
+today:
+  - "cybertron2/engine/features/wild/kinds.py:FOOD"
+  - "cybertron2/engine/features/wild/kinds.py:SCALE"
+  - "cybertron2/engine/features/wild/kinds.py:SPLIT"
+  - "cybertron2/engine/features/wild/plants.py:SHARED"
+rows_today: 20
+row:
+  name:    {type: text, required: true}
+  type:    {type: "one of stock, pulse", required: true}
+  cap:     {type: number, unit: "kg/km2", required: false}
+  grow:    {type: "rate by season", required: false}
+  prod:    {type: number, required: false, what: "a pulse's yearly production; with its season and rot"}
+  q:       {type: number, required: true, what: "quality"}
+  scale:   {type: number, required: false, what: "SCALE: calibration of the food's amount"}
+  split:   {type: "three numbers", required: false, what: "SPLIT: the fine and coarse parts of a forage"}
+  parcel_stocks: {type: "list of parcel stock names", required: false, what: "SHARED: the real stocks people also draw (acorns, hazel nuts, grass, young growth)"}
+contributors: {wild: 20}
+consumers: [wild]
+open:
+  - "Crops, stores and livestock are foods here, modelled at a nominal yield and tied back to the real crop and store by shares each night. A food that is another feature's stock could be read from it directly."

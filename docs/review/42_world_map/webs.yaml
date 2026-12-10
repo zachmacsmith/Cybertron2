@@ -1,0 +1,201 @@
+# Level 5: webs. Each way something travels in the engine today, or is proposed to; what it carries, along which link, what
+# weakens it at each step, who emits onto it and who receives. Mapped from the restructure branch (see inventory.json).
+# `today:` paths are in cybertron2/engine/. Nothing here is a mechanism the engine has as one thing: each web today is
+# code inside one feature, and the general "web" is the proposal.
+
+summary:
+  - "No web exists as a shared mechanism. Sight, sound and smell are one rule (things.py) with tables in three places; the wild moves animals, fish and disease along its own area graph; herds and house fire each have their own stepping code."
+  - "Two graphs carry things: the parcel graph inside a place (next_to: senses, herds, herd sickness) and the wild's area graph across the land (links and downhill: animals, runs of fish, disease). They do not meet, except where a village's parcels read their home area."
+  - "Nothing is sensed between places. A place and a road stretch are closed rooms for the senses; the one exception is a party seen far off on the last stretch of a road into a village."
+  - "Wind has a strength at each place (weather) but no direction, and carries nothing. Smoke is a flag on a parcel that dims sight there; it does not drift or smell beyond the smell rows' own carry."
+
+webs:
+  sight:
+    status: partial
+    carries: copy
+    along: "within a place only: from a sign's parcel to where the observer was that day (the parcel itself, one crossed, next door, elsewhere at the place). Not by steps: sight has four presence cases, not a distance. Between places: no."
+    step: "the cover's base sight (a wood hides, a field shows); felled ground; a crop grown high; smoke on the parcel; the day's weather (rain, falling snow, fog); night (moon or dark); lying snow hiding things on the ground; hiding of a thing; the observer's eye for the land"
+    emitters: [weather, land, farming, herding, building, roads, wild, things, body, life, conflict]
+    today:
+      - "things.py: spot_chance(...), presence(...), _presence_here(...) (the rule; presence cases in rows/senses.py NOTICING.presence, next_door_min, elsewhere_min)"
+      - "features/weather/environment.py: visibility(...), weather_lets(...), open_air(...), crop_high(...), smoky(...), ground_factor(...)"
+      - "signs.py: facts(...) gathers rows; perceive.py: evening(...), dawn(...) roll each for each person"
+    reaches: "each person at the place, by the noticing rule: base chance x own plainness x visibility x presence x attention x the eye; at most five lines a day plus the attended subject; rows may be scoped (doer, others, inside) or need a craft to read"
+    open:
+      - "A sign plain enough (own at least 0.8) is seen from anywhere at the place, however many parcels away; below that, only from next door. Should sight count steps and what stands between, as sound does?"
+      - "The proposed computed link 'one place can sense another' (ontology: senses) has no code. A fire's glow or smoke seen from the next village would need it."
+
+  sound:
+    status: exists
+    carries: copy
+    along: "the parcel graph inside a place (next_to), by steps from where the hearer was today, or from where they sleep at night. Not between places."
+    step: "falls by steps: 0.5, 0.45, 0.2, 0.1, 0.05 from the fifth step on; times the cover's base sound, the weather (rain and wind when the climate runs), night, and masking by something loud at the hearer's place (very loud 0.3, loud 0.6); a plain loud sound (own at least 1) is not masked"
+    emitters: [conflict, herding, building, farming, wild, roads, life]
+    today:
+      - "rows/senses.py: NOTICING.carry.sound, NOTICING.loud"
+      - "things.py: steps(...), presence(...) (the carry by steps)"
+      - "features/weather/environment.py: visibility(sense='sound', quiet=...), loudness(...)"
+    reaches: "as sight, through the same rule; at night to sleepers, from the parcel of the house they sleep in"
+    open:
+      - "Steps are counted over every neighbour link alike: a wood between does not muffle more than open pasture; only the covers at the two ends matter."
+      - "Loudness masks at the listener's parcel for the whole day, not at the time of the sound."
+
+  smell:
+    status: partial
+    carries: copy
+    along: "the parcel graph inside a place, by steps (0.5, 0.3, 0.12, 0.05, then nothing)"
+    step: "distance in steps only. Weather, night, cover and wind do not change it (visibility returns 1 for smell)."
+    emitters: [herding, building, things, wild, farming, land]
+    today:
+      - "rows/senses.py: NOTICING.carry.smell"
+      - "features/weather/environment.py: visibility(...) returns 1.0 for any sense but sight and sound"
+    reaches: "as sight; remembered things are not learnt from a smell alone (perceive.py skips smell when remembering a thing)"
+    open:
+      - "No wind direction exists, so a smell reaches all sides alike. Weather holds wind strength per place; a direction would be a new fact."
+      - "Rain, cold and frost are written into single rows' conditions (dung does not smell in the cold) instead of into the web."
+
+  touch_and_traces_at_a_spot:
+    status: exists
+    carries: copy
+    along: "none: read only on the spot (touch reaches 0 steps) or by coming to where the thing lies"
+    step: "time: a record on the parcel or building is read for a set number of days (a fight 1, a hunting kill 1, a fire 3, a break 2, a raid or theft 1); a thing left lying stays until it rots, is taken or is buried"
+    emitters: [conflict, wild, herding, building, life, things, processing]
+    today:
+      - "parcels.fight, parcels.hunted, parcels.slaughter; buildings.fire_hit, raided, theft, broke; people.guarded (dated records read by signs.py: _aftermath(...))"
+      - "containers at a spot (piles, packs, carcasses, bodies, graves, set gear): signs.py THING, CARCASS; things.py: chance(...)"
+      - "the wild's marks on a parcel: features/wild/signs.py: traces(...) via the hook signs.parcel"
+    reaches: "those at the place by the rule; a thing once noticed is remembered with the words one noticed"
+    open:
+      - "Marks at a place are kept three ways: dated records on the parcel or building (one per kind, overwritten), things lying at a spot, and the wild's own trace store. The mark family in the ontology would be one home for them; only road traces are a record of their own today."
+
+  signs_along_a_road:
+    status: exists
+    carries: copy
+    along: "a road's stretches (leads_to): tracks, ruts, ashes and the marks of a fight are left at a stretch and read by later parties on that same stretch; a party is seen from the same stretch coming the other way; a party on the last stretch in is seen from the village"
+    step: "fades by days to nothing over the kind's life; tracks three times plainer in lying snow; the stretch's terrain and weather for sight; no reading from one stretch to the next"
+    emitters: [roads, herding, conflict]
+    today:
+      - "features/roads/roads.py: leave_traces(...), and the reading of ROAD, TRACE, TRAVELLER, PASSING rows per stretch (about line 322 on)"
+      - "features/roads/signs.py: road_coming(...) (figures on the road seen from the village, by day and not in rain or snow)"
+      - "world.py: p_traces(...) (the traces record, pruned by age)"
+    reaches: "each traveller on the stretch, rolled by roads itself with the shared bundle roll; noted into the mind's on-the-way lines, shown on arrival"
+    open:
+      - "The road runs its own copy of the noticing roll (0.3 x fade x snow x sight x eye) instead of the one rule. Same web as sight at a place, with stretches as the steps?"
+
+  night_calls:
+    status: exists
+    carries: copy
+    along: "within a place: from the building where it happens to sleepers inside, a watcher, a dog, and neighbours by sound over the parcel graph. A shout of alarm wakes the house. Not between places."
+    step: "the night's sound and sight; distance in steps from where each person sleeps; the event's fuse (how long before it is over) sets how many acts a woken person gets"
+    emitters: [conflict, roads]
+    today:
+      - "fuse.py: gather(...), plan(...), _detect_raid(...) (sound at night through things.spot_chance), _alarm(...)"
+      - "signs.py: NIGHT rows and night_context(...); data.FUSE (detection chances by role)"
+      - "features/roads: meetings, finds and crossings on the road register as fuse kinds the same way"
+    reaches: "at most one urgent call a person a night, to those who detect the event before it ends; the rest read its aftermath at dawn"
+    open:
+      - "Only a raid on a house is a source at a place today. A house fire is named as waiting; a beast at the fold, a flood and a birth are not sources."
+      - "Detection uses the one noticing rule for neighbours but fixed chances from the fuse table for the watcher, the dog and those inside."
+
+  weather:
+    status: exists
+    carries: "none: not a web. A fact of the place, read down by everything at it."
+    along: "none. Each place has its day's values (temperature, the night's low, rain, wind strength, fog, storm) and a label; a parcel reads its place's; a road reads a place's."
+    step: "none"
+    emitters: [weather]
+    today:
+      - "features/weather/climate.py (the generator: values alike between near places by road distance, carried from day to day; storms with a position, a speed and a radius cross the map inside the generator)"
+      - "features/weather/environment.py: weather(...), values(...), cold(...), wet(...), snow_lying(...), since_heavy_rain(...)"
+      - "signs.py: SKY rows and sky_context(...) (what the sky shows, and tomorrow's for one who reads it)"
+    reaches: "everyone awake at the place sees the day's weather in the morning message; SKY rows are open to all at the place and are not dimmed by the weather itself"
+    open:
+      - "A storm does travel, but only inside the weather generator's own map coordinates, not along any link the kernel knows. If fire or smoke are to follow the wind, wind needs a direction and the storm's path a home."
+      - "Weather is per place; the wild keeps its own weather memory per area. Two readings of one sky."
+
+  water_downstream:
+    status: partial
+    carries: move
+    along: "two downhill links exist: each river parcel's 'down' (parcels.land.down) inside a village, and each wild area's 'down' to the next area (wild.land.down)"
+    step: "none for water itself: no volume is passed from link to link"
+    emitters: [weather, wild]
+    today:
+      - "features/wild/riverside.py: _upstream(...) (counts steps along parcels.land.down only to order weirs and traps: upstream gear meets a run going down first)"
+      - "features/wild/runs.py: Net (the river's stretches from wild.land.down) and the runs of eels and salmon moving along it day by day, taken in turn by gear"
+      - "features/wild/river.py: flow_today(...) (a river's flow class at a village from the catchment's remembered rain: rain upstream raises it; floods wreck set gear)"
+    reaches: "fish runs reach each village's water on their day; flow reaches signs ('raining hard upriver') and wrecks traps and nets"
+    open:
+      - "Water as a quantity is not carried: flow is worked out at each village from rain remembered over its catchment, not passed down the links. Nothing made upstream (fouling from retting, a dam's holding back, a mill's hatches other than for fish) reaches downstream; a founders' line about retting fouling the water waits on this."
+      - "What does move along the downhill links is fish (conserved: what a weir takes does not arrive below). That is the one true 'move' web in the engine; should water, silt and fouling use the same links?"
+
+  wild_dispersal:
+    status: exists
+    carries: move
+    along: "the wild's own graph of areas (wild.land.links, each with a weight), across the whole land; not the parcel graph"
+    step: "a share a day moves toward better land (less crowded, more suitable); the season's young disperse to the emptier land first; migrants arrive and leave with their seasons; a thin immigration from beyond the map"
+    emitters: [wild]
+    today:
+      - "features/wild/ecology.py: links(...), step 5 'movement along the links', and the young's dispersal"
+      - "features/wild/areas.py (builds the areas, their links and downhill)"
+      - "features/wild/groups.py, layer.py (a village's parcels read their home area and the ring around: 'near', 'the wood around', 'far')"
+    reaches: "game and predators in the areas a village hunts; from there, groups that come onto parcels, to herds and to kills left lying"
+    open:
+      - "This web is private to the wild: its areas are not places in the kernel's sense and its links are not next_to. A fire or a blight spreading over the land would need the same graph."
+
+  herds_wandering:
+    status: exists
+    carries: move
+    along: "the parcel graph inside a place (next_to); between places only when driven along a road by a person"
+    step: "a fence on the parcel line holds them by its level and gate (gadding cattle in summer heat break through more); grass draws them; at dusk they walk home; a herd on the road can lose beasts"
+    emitters: [herding]
+    today:
+      - "features/herding/herds.py: wander(...), through(...), gadding(...), stray(...), drive_stretch(...)"
+      - "features/herding/signs.py: ASTRAY, TRAMPLED, DRIVEN rows (what others see of it)"
+    reaches: "the parcels crossed: grass eaten, a crop trampled and eaten, dung left"
+    open:
+      - "A herd's walk is its own stepping code over the same neighbour links the senses use; a shared 'move along next_to, checked by what stands on the line' would serve herds, wild groups on parcels and people."
+
+  sickness:
+    status: partial
+    carries: spread
+    along: "among wild hosts: the wild's area links. Among kept herds: herds on the same parcel, the parcel next door, the same village, and the wild hosts on the village's land; between villages only inside a driven herd."
+    step: "crowding among those not immune; a rate for each nearness (same parcel, near, village, wild); recovery with immunity that wanes; season of seeding"
+    emitters: [wild, herding]
+    today:
+      - "features/wild/diseases.py: step(...) (prevalence by host and area, spreading along the land's links)"
+      - "features/wild/herd_sickness.py: _herds_sick(...) (writes herds.ill; dead beasts become carcasses that read as the disease's)"
+      - "features/wild/signs.py: sick(...) (what shows)"
+    reaches: "herds and wild hosts; people only as signs and as lost beasts"
+    open:
+      - "People do not sicken: there is no illness of the body, from another person, bad water or spoiled food beyond hunger and wounds. The ontology's 'sicken' form for a body has no user."
+      - "Crop blight and pests are levels per area or parcel, not a spread along links."
+
+  speech_and_news:
+    status: exists
+    carries: copy
+    along: "not a physical web: society's. Words go from a speaker to one person, to those in a building, or to everyone at the place; news leaves a place only in a person's memory when they travel."
+    step: "being there; a unit of the day for speaking aloud; what the hearer keeps when they rewrite their memory"
+    emitters: [households, exchange, knowledge, memory]
+    today:
+      - "day.py: the talk rounds (tell, say, explain, a meeting) append to each hearer's lines for today (lines about 331 to 430, 628)"
+      - "day.py: hearing of a place, a hidden way or a craft one had not known teaches that it exists"
+      - "perceive.py: close_day(...) (heard lines enter the day record); the frame line 'only what is carried goes between places'"
+    reaches: "those addressed and present; a private word only its hearer; speech is not rolled by the noticing rule and is not overheard from next door"
+    open:
+      - "Speech aloud reaches everyone at the place or in the building with certainty, while a shout in the night goes by the sound web. Should plain speech be a sound too (overheard next door, lost in a gale)?"
+      - "Names given to things travel the same way (the namer, those present, the household) and are kept in each mind."
+
+  fire:
+    status: proposed
+    carries: spread
+    along: "proposed: next_to between parcels and buildings, by what will burn and the wind. Today: only from a smokehouse to the other buildings on its own parcel."
+    step: "today: a chance by the catching building's structure (wattle 0.5, timber 0.35, stone 0.03, a camp 0.6). Proposed: fuel on the ground, dryness, wind strength and direction."
+    emitters: [processing, building]
+    today:
+      - "features/processing/process.py: the smokehouse's nightly chance to catch, burn_building(...), and the spread to each other building on the parcel"
+      - "buildings.fire_hit (the dated record) and signs.py FIRE rows (glow, roar, smoke and the smell of burning, read for three days)"
+      - "features/weather/environment.py: smoky(...) (smoke-making work dims sight on its parcel for the day)"
+      - "fuse.py names a house fire as a night call that is not yet a source"
+    reaches: "today: the goods and fittings of the buildings that catch; those at the place through signs"
+    open:
+      - "Fire does not cross a parcel line, burn a standing crop, a wood or a heath, start from a hearth or lightning, or follow the wind. Each is new: this is the web the 'spread' kind and the forms (damage, destroy, set back) were proposed for."
+      - "Smoke as its own copy web (seen from far, smelt downwind) does not exist; it is a flag on the parcel and two rows of the fire's bundle."

@@ -1,0 +1,89 @@
+feature: acts
+realm: run
+what: "the verbs a person can do: the verb table, reading a free reply into one of 40 verbs (the eleven shapes), the cost of an act, its dispatch to a handler, the one handler for every craft worked at a site, and ways of doing an act"
+status: core
+today:
+  modules:
+    - cybertron2/engine/verbs.py
+    - cybertron2/engine/acting.py
+    - cybertron2/engine/shapes.py
+    - cybertron2/engine/modifiers.py
+    - cybertron2/engine/work.py
+    - cybertron2/engine/yields.py
+records: {}
+day_record:
+  worked: {level: state, what: "the places (parcels, buildings, things) each person worked at today, in order; perception reads it for who was where, the draw of an act is keyed by its length"}
+registers_kinds: []
+operations:
+  do:             {on: body, changes: [run.acts, run.events], what: "one act: read it into a verb, check the verb exists in this world, find whom it is for, run its handler under a cause, add what it drew from stores; a refusal costs nothing and says why"}
+  work_craft:     {on: parcel, changes: [], what: "a craft of gathering or work at a site: resolve the craft, its ways and its site, check what is short, hand a work record to the handler of its yield kind, then close the act (goods made, tool wear, practice, the event, the action record)"}
+  make:           {on: container, changes: [], what: "a recipe: inputs from hands then stores, a try that may fail, goods out; by pieces and batches for made gear; worn fittings work slower"}
+  draw_stock:     {on: parcel, changes: [parcel.res], what: "the four plain yield kinds: a share of a stock, a hunt's chance, a fixed amount, a thinning pool; each a draw from an outcome distribution"}
+  use_inputs:     {on: container, changes: [], what: "take an act's inputs all or nothing from hands, a party's store, then stores one may take from, noting who drew what"}
+  normalise:      {on: mind, changes: [], what: "a free reply's act (a craft name, a shape word, an old verb, a face) read as one of the 40 verbs with its arguments; a reply field put among the acts moved back"}
+  resolve_ways:   {on: mind, changes: [], what: "the ways of doing an act written on it (hidden, a method): checked as known or tryable untaught, merged into changes the handler reads, practised"}
+queries:
+  cost:           {of: body, gives: "the units an act will take before it is done (by verb, craft, hours, quantity, ways, what is left of a work)", askers: [day, book, prompt, play]}
+  verb_here:      {of: run, gives: "whether a verb exists in this world (roads, herds, children)", askers: [prompt, perception, play]}
+  verb_table:     {of: run, gives: "the 40 verbs with arguments, cost, manual line and interface faces", askers: [prompt, perception, play, book]}
+  shape_of:       {of: run, gives: "the shape a verb or craft is listed under; a person's crafts by shape; an example act", askers: [prompt, perception]}
+  craft_in:       {of: mind, gives: "the craft a person's words name, preferring one they know", askers: [knowledge, book, exchange]}
+  ways:           {of: mind, gives: "the ways a person knows or could try for a verb, for its line", askers: [prompt]}
+  yield_dist:     {of: parcel, gives: "what one act of a yield kind gives, as a distribution (sampled by the act, averaged by the capacity model)", askers: [acts, capacity tools, wild]}
+  party_of:       {of: person, gives: "whom an act is done for (a person here or a household) and whose store its goods go into or come from", askers: [building, exchange, herding, wild]}
+  item_of:        {of: run, gives: "the good a word names in this world, with common other words read", askers: [book, exchange, building]}
+  move_from:      {of: building, gives: "what a move's 'from' names: a store, a thing lying here, or racks", askers: [book]}
+reads: [body.hands, body.at, body.stage, body.partner, body.sex, body.hunger, parcel.res, parcel.cover, parcel.size, parcel.name,
+        parcel.clearing, parcel.clearing_built, building.fittings, building.stock, building.parcel, building.name, building.door,
+        container.goods, container.kind, container.parcel, container.by, container.door, container.in, container.hidden,
+        container.grave, container.buried, container.cairn, container.beast, container.of, container.cached, container.crew,
+        container.set, container.tag, claim.claimant, claim.rights, claim.grounds, institution.members, institution.rules,
+        institution.name, knowledge.level, mind.kin]
+requires:
+  - {of: "every feature with a verb", need: "a handler taking (here, mind, act, party) and returning a line or refusing", why: "dispatch is one table of 40"}
+  - {of: "every feature with crafts", need: "craft rows with a verb, units, a yield of a registered kind, a site rule, inputs, tools, tags", why: "one handler works every craft from its row"}
+  - {of: "knowledge", need: "resolve a craft from words; where it can be done here; what is short; whether it is ready; skill; practise", why: "the craft handler asks knowledge at seven points"}
+  - {of: "goods", need: "transfer, create, destroy, wear; fetch and use up across containers in order", why: "every act's goods move through them"}
+  - {of: "packages", need: "yield kinds; the work hooks lead, check, meet, extra, notices, ready, tend; faces; sets", why: "wild and woods join the craft handler without being named"}
+  - {of: "claims", need: "rights of a person on a thing; claims on a thing", why: "using what others hold is allowed, seen and worded"}
+held_for:        # verbs.py (2,253 lines) function by function: about how many lines it holds for each feature, and what
+  acts:        "about 430 lines that are truly its own: the dispatch (do, HANDLERS), cost, verb_here, the craft handler (_technique, _site, _gather, _work), the make loop's frame, aliases, checks at load"
+  perception:  "about 150 lines: the interface faces of every verb (_IFACE: shape, word, arguments with options, what it does, who is shown it), the missing-argument words; watching a person (6); naming a thing by its tag (14)"
+  goods:       "about 260 lines: move between hands and stores (_move, _move_from_store, _from_store, move_from, _store_here), take (_take, less its theft and set-gear parts), a kind of goods named, what an act drew from stores, topping up before giving, item_of, where output goes (_out)"
+  stores:      "about 25 lines: the note when a store is full and the rest lies at its door; a store's name"
+  exchange:    "about 85 lines: give to a person, a household, a building (_give, _into_store), words read as giving; accept and withdraw pass to agreements.py"
+  agreements:  "about 5 lines: release passes to agreements.py"
+  things:      "about 130 lines: the dead (dig a grave by shares over days, a cairn, burn a carcass, find the body or grave named, about 105); goods put down or hidden at a spot (_put_down, 23)"
+  processing:  "about 150 lines: loading a lot onto racks (_load_lot, _load_units), salting, taking a done lot down, finding the smokehouse or racks named, tending a smoke fire, their part of cost"
+  wild:        "about 85 lines: set gear (laying it through the craft handler, lifting and checking read as tend, emptying another's as theft, the tend hook), a night watch over a parcel; the hunt's chance yield"
+  land:        "about 85 lines: clearing ground to a field and for building (46), the plain draws on a parcel's stocks (stock, fixed, pool: about 40)"
+  farming:     "about 60 lines: claiming plots of a field with the overlap as a dispute (_claim_plots, 31), the farming yield kinds' adapter (_y_farm, FM_KINDS), whose plots in a shared field, turning cleared ground into a field with its soil"
+  herding:     "about 25 lines: its yield kinds joined in, drive passed on, guarding a herd, a pack ox led on a journey, a herd in a claim"
+  claims:      "about 100 lines: claim a parcel, building or herd with disputes (_claim), host, grant and revoke as claims with grounds 'granted', the words for using what others hold"
+  households:  "about 120 lines: join, admit, leave, found; naming an heir or a new head; the children's standing order; calling and coming to a meeting; partner and part"
+  life:        "about 65 lines: trying for a child (_try), caring for a child with food and words passed on (_care), the 'children' world condition"
+  body:        "about 16 lines: choosing where to sleep"
+  building:    "about 50 lines: a door set (15), a fitting mended (8), fittings worn by making and working slower (12), a fire in the open (9), build, write and erase passed on, the build cost"
+  gear:        "about 25 lines: mending gear passed on, a line or rod's multiplier and wear, the words for made gear with its life"
+  roads:       "about 60 lines: travel (the way named, the load against what can be carried, morning or nightfall, choices for the road), the carry line added to the manual"
+  knowledge:   "about 25 lines: teach and learn declared for matching; practice after each act"
+  conflict:    "about 65 lines: attack and raid declared, guard by night or day, theft marked when taking without the right"
+  book:        "about 5 lines: rule passed on; kinds of goods read from the book"
+  verb_rows:   "the verb table itself (84 lines) holds every feature's verb rows: arguments, cost and manual line"
+contributes:
+  verbs: [gather, work, make, set, tend, rest]
+  crafts: []
+  items: []
+  signs: none
+  steps: []
+  text: ["the manual line and the interface faces of all 40 verbs (verbs.py VERB, _IFACE)", "the eleven shapes' grammar lines (shapes.py SHAPES)"]
+webs: []
+open:
+  - "Six verbs stay here because no one feature owns them: gather, work and make are the generic craft handlers; set and tend are dispatchers with faces from three features (gear laid: wild; a door: building; a weir's gap: wild; a smoke fire: processing); rest does nothing. Should a verb be allowed several features' faces, each registered by its feature?"
+  - "The verb 'try' (for a child) defaults to acts in the ontology but is wholly life's; I have not listed it here."
+  - "About 1,650 of verbs.py's 2,253 lines belong to 20 other features. The largest lumps to move first: goods (move and take), processing (lots), things (the dead), households and claims."
+  - "The verb table's rows (arguments, cost, manual line, faces) for all 40 verbs are written in verbs.py; in the design each feature contributes its verbs' rows."
+  - "The craft handler reaches a feature three ways today: a core yield kind imported by name (farming, herding, building, processing), a package's yield kind (wild), and hooks. Should all three become one (a registered yield kind)?"
+  - "Shapes are a second naming of the same 40 verbs for the prompt; 36 old verb words are still read so old replies replay. By the no-legacy rule (DR-1), can the kept words go?"
+  - "An act's cost is computed before the act by a second pass over the same arguments (75 lines in cost that mirror the handlers), so cost and act can disagree; should a handler report its own cost?"
+  - "The day record key 'worked' is appended to by the craft handler, by refusals at a site, by guarding and by building work; it is the nearest thing to a person's position inside a place."

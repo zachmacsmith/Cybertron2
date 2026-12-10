@@ -1,0 +1,13 @@
+table: wild_crafts
+what: "the wild's plain rows for the shared crafts table: gathering wild food, making clappers and a horn, leaching acorns, burning the stubble, and eight modifier rows that shape a hunt (range, with whom, looking for, leading a beast)"
+status: exists
+today:
+  - "cybertron2/engine/features/wild/rows.py:TECHNIQUES"
+rows_today: 13
+row:
+  same_as: {type: "a row of tables/crafts.yaml", required: true, what: "no columns of its own"}
+contributors: {wild: 13}
+consumers: [acts, knowledge, prompt]
+open:
+  - "This is not a row type of its own: it is the wild's contribution to the crafts table, listed here so it is placed once. The crafts table's file should count these 13 rows (and the 14 methods) as the wild's."
+  - "Eight rows use a pseudo-verb, modifier, to carry a hunt's options (range, companions, quarry). They are arguments of an act written as crafts."

@@ -20,7 +20,7 @@ operations:
   revoke:      {on: claim, changes: [claim.until], what: "a holder ends a grant"}
   end:         {on: claim, changes: [claim.until], what: "a claim stops standing from today"}
   move_plots:  {on: claim, changes: [claim.plots, claim.until, claim.by], what: "n plots pass from one party to another (a sale's land leg): the giver's newest claims shrink or end, the getter gains a claim on grounds bought"}
-  inherit:     {on: claim, changes: [claim.until, claim.joint, claim.by], what: "the dead's own claims pass by the household's rule (eldest, partible, or to the household), land in whole plots; a household's claims end with its last member",
+  inherit:     {on: claim, changes: [claim.until, claim.by], what: "the dead's own claims pass by the household's rule (eldest, partible, or to the household), land in whole plots; a household's claims end with its last member",
                 note: "today in features/life/life.py, writing claims directly"}
   seed:        {on: claim, changes: [claim.rights, claim.grounds, claim.plots], what: "the claims a world begins with: listed ones, a parcel's or herd's holder, each house to its household"}
 queries:
@@ -33,7 +33,7 @@ queries:
   takeable:     {of: person, gives: "the containers at a place one may take from: hands, stores, what lies at their doors or hangs inside", askers: [body, goods, knowledge, farming, agreements, book]}
   party_store:  {of: any, gives: "the container an act for a party draws on or fills: a person's hands, or the store of a building here its household holds", askers: [acts, building, wild, exchange, agreements]}
   plot_heirs:   {of: claim, gives: "how n plots divide among heirs, the last held jointly", askers: [life]}
-reads: [parcel.size, parcel.cover, building.unfinished, building.fittings, building.stock, building.node, container.kind, container.of, container.door, container.in,
+reads: [parcel.size, parcel.cover, building.unfinished, building.fittings, container.kind, container.of,
         households.household_of, households.head, households.members, institution.rules]
 requires:
   - {of: farming, need: "to be told when the claims on a parcel change", why: "a field's holdings, soil and standing crop follow the plots (the parcel.claims hook)"}

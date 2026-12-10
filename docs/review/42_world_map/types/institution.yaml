@@ -5,8 +5,10 @@ what: "A standing group of people with a head and rules of its own; today only t
 status: exists
 today: {record: institutions, owner: "cybertron2/engine/world.py (p_found, p_admit, p_leave, p_office); read through cybertron2/engine/state.py"}
 links:
-  - {link: member_of, to: person, today: institutions.members, note: "a list of names on the institution; the dead stay listed and are filtered on read"}
+  - {link: member_of, to: person, note: "held as the members field below"}
 fields:
+  members:    {level: structure, type: "list of persons", unit: null, today: institutions.members, conf: high,
+               note: "the member_of link, kept as a list on the institution; changed only through households' admit, leave and found; the dead stay listed and are filtered on read"}
   kind:       {level: structure, type: "one of: household", unit: null, today: institutions.kind, conf: high, note: "only 'household' is ever written"}
   name:       {level: structure, type: text, unit: null, today: institutions.name, conf: med, note: "'the Smiths'; set at founding or seeding, never changed; the id is a separate bare name"}
   offices:    {level: state, type: "map office -> person; only 'head' is used", unit: null, author: households, today: institutions.offices, conf: high,
