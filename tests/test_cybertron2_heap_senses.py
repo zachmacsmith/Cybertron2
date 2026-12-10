@@ -5,6 +5,7 @@ from cybertron2.engine import perceive as PC, signs as SG, things as TH
 from cybertron2.engine.features.building import api as BL
 from cybertron2.engine.here import Here
 from cybertron2.engine.world import World, load_spec
+from cybertron2.engine import bundles as BN
 
 SPEC = "cybertron2/specs/wenbridge.yaml"
 
@@ -34,7 +35,7 @@ def test_band_and_count_words():
 
 def _texts(w, cid):
     rows, x = SG.bundle(w, w.s["containers"][cid])
-    return {r: [row["text"](x) for _, row in SG.true_rows(rows, x) if row.get("reach", "rule") == r] for r in ("rule", "near", "count")}
+    return {r: [row["text"](x) for _, row in BN.true_rows(rows, x) if row.get("reach", "rule") == r] for r in ("rule", "near", "count")}
 
 
 def test_far_a_size_near_a_band_attended_a_count():
@@ -67,12 +68,12 @@ def test_a_large_wet_store_left_out_smells_then_draws_rats():
     cid = _heap(w, 80)
     rows, x = SG.bundle(w, w.s["containers"][cid])
     x.rained, x.age = True, 3
-    texts = [row["text"](x) for _, row in SG.true_rows(rows, x)]
+    texts = [row["text"](x) for _, row in BN.true_rows(rows, x)]
     assert any("musty smell of something wet going bad" in s for s in texts) and any(s.startswith("rats run in and out") for s in texts)
     small = _heap(w, 12)
     rows, x = SG.bundle(w, w.s["containers"][small])
     x.rained, x.age = True, 3
-    assert not any("rats" in row["text"](x) for _, row in SG.true_rows(rows, x))
+    assert not any("rats" in row["text"](x) for _, row in BN.true_rows(rows, x))
 
 
 def test_a_fitting_begun_shows_on_its_building():

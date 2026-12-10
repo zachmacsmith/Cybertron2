@@ -20,6 +20,7 @@ from cybertron2.engine.features.herding import api as HG
 from cybertron2.engine.features.wild import groups as WGR
 from cybertron2.engine.features.wild import conditions as WCN
 from cybertron2.engine.features.wild import sites as WSI
+from cybertron2.engine import bundles as BN
 
 
 @pytest.fixture(scope="module")
@@ -185,7 +186,7 @@ def test_a_trace_reads_one_way_to_a_practised_hunter_and_another_to_anyone_else(
     """wild_layer.md §3.6: the same rooting is 'the turf turned over' to one who has not hunted, and 'fresh rooting: a sounder of
     about n' to one who has (the senses' knows/lay rows)."""
     from cybertron2.engine import day as DY
-    from cybertron2.engine import here as HR, perceive as PC, signs as SG
+    from cybertron2.engine import here as HR, perceive as PC
     world = copy.deepcopy(generated)
     world["agents"] = {"Ann": {"household": "Ash", "stage": "adult", "sex": "f", "at": "s1", "knows": {"hunt": {"level": "known", "skill": 1.6}}},
                        "Tom": {"household": "Ash", "stage": "adult", "sex": "m", "at": "s1", "knows": {}}}
@@ -198,7 +199,7 @@ def test_a_trace_reads_one_way_to_a_practised_hunter_and_another_to_anyone_else(
     read = {}
     for who in ("Ann", "Tom"):
         pr = KN.practised(HR.Mind(w, who))
-        read[who] = [f["text"] for f in PC.facts(HR.Here(w, who)) if (f.get("knows") or f.get("lay")) == "hunt" and SG.readable(f, pr)]
+        read[who] = [f["text"] for f in PC.facts(HR.Here(w, who)) if (f.get("knows") or f.get("lay")) == "hunt" and BN.readable(f, pr)]
     assert any("sounder of about 9" in t for t in read["Ann"]) and not any("turf" in t for t in read["Ann"])
     assert any("turf" in t for t in read["Tom"]) and not any("sounder" in t for t in read["Tom"])
 
@@ -308,7 +309,7 @@ def test_a_hungry_pack_takes_a_beast_from_the_herd_and_leaves_its_carcass(genera
         if c is not None and true is None:                                         # the morning after the kill
             w.s["day"] += 1
             rows, x = SG.bundle(w, c)
-            true = [r["text"](x) for _, r in SG.true_rows(rows, x)]
+            true = [r["text"](x) for _, r in BN.true_rows(rows, x)]
         else:
             w.s["day"] += 1
     assert formed
@@ -348,7 +349,7 @@ def test_kept_hens_lay(generated):
 
 
 def test_the_voles_numbers_show_as_signs_read_two_ways(generated):
-    from cybertron2.engine import here as HR, perceive as PC, signs as SG
+    from cybertron2.engine import here as HR, perceive as PC
     world = copy.deepcopy(generated)
     world["agents"] = {"Ann": {"household": "Ash", "stage": "adult", "sex": "f", "at": "s1", "knows": {"hunt": {"level": "known", "skill": 1.6}}},
                        "Tom": {"household": "Ash", "stage": "adult", "sex": "m", "at": "s1", "knows": {}}}
@@ -359,7 +360,7 @@ def test_the_voles_numbers_show_as_signs_read_two_ways(generated):
     read = {}
     for who in ("Ann", "Tom"):
         pr = KN.practised(HR.Mind(w, who))
-        read[who] = [f["text"] for f in PC.facts(HR.Here(w, who)) if "#wildp" in (f.get("sign") or "") and SG.readable(f, pr)]
+        read[who] = [f["text"] for f in PC.facts(HR.Here(w, who)) if "#wildp" in (f.get("sign") or "") and BN.readable(f, pr)]
     assert any("thick with voles" in t for t in read["Ann"]) and any("kestrels" in t for t in read["Tom"])
 
 
@@ -372,10 +373,10 @@ def _two(generated):
 
 
 def _read(w, who, mark):
-    from cybertron2.engine import here as HR, perceive as PC, signs as SG
+    from cybertron2.engine import here as HR, perceive as PC
     w.s["today"] = DY.blank_today()
     pr = KN.practised(HR.Mind(w, who))
-    return [f["text"] for f in PC.facts(HR.Here(w, who)) if mark in (f.get("sign") or "") and SG.readable(f, pr)
+    return [f["text"] for f in PC.facts(HR.Here(w, who)) if mark in (f.get("sign") or "") and BN.readable(f, pr)
             and (not f.get("only") or who in f["only"])]
 
 
@@ -612,7 +613,7 @@ def test_beasts_dead_of_the_murrain_leave_carcasses_read_as_sickness_and_by_a_he
     cs = [c for c in w.s["containers"].values() if c.get("kind") == "carcass" and c.get("cause") == "sick"]
     assert len(cs) >= 1 and sum(1 for c in w.s["containers"].values() if c.get("kind") == "carcass") > before
     rows, x = SG.bundle(w, cs[0])
-    true = [r["text"](x) for _, r in SG.true_rows(rows, x)]
+    true = [r["text"](x) for _, r in BN.true_rows(rows, x)]
     assert any("a sickness took it" in t for t in true) and any("died of the murrain" in t for t in true)
     assert not any("no mark" in t for t in true)
 
@@ -966,7 +967,7 @@ def test_an_expert_reads_what_a_kill_means_for_the_herd(generated):
     pid = next(p for p, x in w.s["parcels"].items() if x["node"] == "s1" and x["cover"] == "pasture")
     cid = TH.leave_carcass(w, "s1", "cow", "the Ash cattle", [], "killed", {"meat": 4.0, "hide": 1}, parcel=pid, by="wolf")
     rows, x = SG.bundle(w, w.s["containers"][cid])
-    exp = [r for _, r in SG.true_rows(rows, x) if r.get("knows") == "expert:hunt"]
+    exp = [r for _, r in BN.true_rows(rows, x) if r.get("knows") == "expert:hunt"]
     assert exp and "back to this herd" in exp[0]["text"](x)
 
 

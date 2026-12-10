@@ -11,6 +11,7 @@ from cybertron2.engine.world import World, load_spec
 from cybertron2.engine.owners import people as PE
 from cybertron2.engine.features.weather import api as EV
 from cybertron2.engine.features.roads import api as RD
+from cybertron2.engine import bundles as BN
 
 SPEC = load_spec("cybertron2/specs/valley_s5.yaml")
 
@@ -220,12 +221,12 @@ def test_a_thing_is_a_bundle_of_signs_a_glimpse_from_afar_and_its_contents_only_
                                    "wear": {}, "hidden": "under brush", "day": 0}
     x = SG.thing_context(w, w.s["containers"]["pile:x"])
     rng = w.rng("t")
-    far = SG.roll(SG.THING, x, rng, mult=1.0, near=False)
+    far = BN.roll(SG.THING, x, rng, mult=1.0, near=False)
     assert far and not any("coin" in t for t in far)                    # a glimpse: heaped brush, no contents
-    close = [r for _, r in SG.true_rows(SG.THING, x) if r.get("reach") == "near" and "coin" in r["text"](x)]
+    close = [r for _, r in BN.true_rows(SG.THING, x) if r.get("reach") == "near" and "coin" in r["text"](x)]
     assert close                                                          # a close look names what is there ...
     assert abs(TH.hidden_factor(w.s["containers"]["pile:x"]) - 0.2) < 1e-9     # ... found only as hiding allows (perceive: p x this)
-    assert SG.readable({"knows": "hunt"}, set()) is False and SG.readable({"lay": "hunt"}, set()) is True
+    assert BN.readable({"knows": "hunt"}, set()) is False and BN.readable({"lay": "hunt"}, set()) is True
 
 
 def _thing(w, cid, **c):
@@ -252,7 +253,7 @@ def test_no_glimpse_of_a_thing_names_what_it_holds_or_whose_body_it_is():
         w.s["day"] = day
         for k, st in enumerate(states):
             x = _thing(w, f"t{k}", **st)
-            for _, row in SG.true_rows(SG.THING, x):
+            for _, row in BN.true_rows(SG.THING, x):
                 if row.get("reach", "rule") in ("near", "count"):                 # a close look, or counting it (attended)
                     continue
                 text = row["text"](x)
@@ -266,32 +267,31 @@ def test_a_things_signs_follow_the_weather_the_season_and_who_reads_them():
     from cybertron2.engine import signs as SG
     w = world(weather={1: "clear", 2: "clear", 3: "clear", 4: "clear"})
     w.s["day"] = 3
-    warm = [r["text"](x) for x in [_thing(w, "b", kind="remains", of="Odo", body=True, died=0)] for _, r in SG.true_rows(SG.THING, x)]
+    warm = [r["text"](x) for x in [_thing(w, "b", kind="remains", of="Odo", body=True, died=0)] for _, r in BN.true_rows(SG.THING, x)]
     assert any("flies" in t for t in warm) and any("crows" in t for t in warm)
     w.cold_days = {3}
-    cold = [r["text"](x) for x in [_thing(w, "b", kind="remains", of="Odo", body=True, died=0)] for _, r in SG.true_rows(SG.THING, x)]
+    cold = [r["text"](x) for x in [_thing(w, "b", kind="remains", of="Odo", body=True, died=0)] for _, r in BN.true_rows(SG.THING, x)]
     assert not any("flies" in t for t in cold) and any("frozen hard" in t for t in cold)   # flies in the warm, nothing in frost
     x = SG.thing_context(w, w.s["containers"]["b"])
-    crows = [r for _, r in SG.true_rows(SG.THING, x) if "crows" in r["text"](x)]
+    crows = [r for _, r in BN.true_rows(SG.THING, x) if "crows" in r["text"](x)]
     from cybertron2.engine.data import NOTICING
     assert crows and all(r.get("own", 0) >= NOTICING["elsewhere_min"] for r in crows)  # plain enough to be seen from anywhere (D4-75)
     cache = _thing(w, "c", goods={"coin": 5.0}, hidden="under brush")
     rng = w.rng("t")
-    hunter = SG.roll(SG.THING, cache, rng, mult=1.0, know={"hunt"})
-    lay = SG.roll(SG.THING, cache, rng, mult=1.0, know=set())
+    hunter = BN.roll(SG.THING, cache, rng, mult=1.0, know={"hunt"})
+    lay = BN.roll(SG.THING, cache, rng, mult=1.0, know=set())
     assert any("someone has hidden something" in t for t in hunter) and not any("someone has hidden something" in t for t in lay)
 
 
 def test_tracks_are_plain_in_snow_and_a_hunter_counts_them():
-    from cybertron2.engine import signs as SG
     w = world(weather={1: "snow", 2: "clear", 3: "clear"}, cold_days=[1, 2, 3])
     w.cold_days = {0, 1, 2}
     w.s["day"] = 2
     tr = {"road": next(iter(w.s["roads"])), "pos": 1, "day": 1, "kind": "tracks", "n": 3, "toward": "Ashwood", "by": []}
     x = RD.trace_context(w, tr)
-    texts = {r.get("knows"): r["text"](x) for _, r in SG.true_rows(RD.TRACE, x)}
+    texts = {r.get("knows"): r["text"](x) for _, r in BN.true_rows(RD.TRACE, x)}
     assert "plain in the snow" in texts[None] and "three people" in texts["hunt"]
-    assert "three" not in " ".join(SG.roll(RD.TRACE, x, w.rng("t"), know=set()))
+    assert "three" not in " ".join(BN.roll(RD.TRACE, x, w.rng("t"), know=set()))
 
 
 def test_a_grave_is_dug_by_several_and_over_days_and_a_thaw_makes_the_rest_easier():

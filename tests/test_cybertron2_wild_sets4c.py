@@ -15,6 +15,7 @@ from cybertron2.engine.world import World, load_spec
 
 from tests.test_cybertron2_wild import _do, _ring, _summer_world, _two, generated  # noqa: F401
 from cybertron2.engine.features.wild import setgear as WSG
+from cybertron2.engine import bundles as BN
 
 SPEC = "cybertron2/specs/wenbridge.yaml"
 MEAD = "wb_mead"                                       # Mill Mead: the line's parcel
@@ -267,6 +268,6 @@ def test_the_one_rule_unchanged_for_things_that_are_not_set():
     cid = w.apply("new_thing", "wenbridge", node="wenbridge", parcel="wb_green", kind="pile", by=None)
     w.apply("create", "wenbridge", dst=cid, item="grain", qty=3, why="test")
     rows, x = SG.bundle(w, w.s["containers"][cid])
-    assert any(r.get("text")(x).startswith("a bundle lies at the Green") for _, r in SG.true_rows(rows, x))
-    assert all(not r.get("who") for _, r in SG.true_rows(rows, x))
+    assert any(r.get("text")(x).startswith("a bundle lies at the Green") for _, r in BN.true_rows(rows, x))
+    assert all(not r.get("who") for _, r in BN.true_rows(rows, x))
     assert abs(TH.own(w, w.s["containers"][cid]) - (1 - math.exp(-3 / THINGS["heap_k"]))) < 1e-9
