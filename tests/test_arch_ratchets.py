@@ -1,7 +1,8 @@
 """The overhaul's ratchets (W-112, DA-18): counts of the joins the restructure removes. Each may only fall. When a change lowers
 one, lower its number here in the same commit; a change that raises one is refused until it is written another way.
 
-- `._w`: a view (Here, Mind) reaching through to its world outside here.py.
+- `._w`: a view (Here, Mind) reaching through to its world outside here.py and the features' place.py files (the view's
+  queries each feature owns, moved out of here.py by DA-25 item 2a).
 - generic set: writes through the untyped `apply("set", ...)` primitive instead of a named one.
 - mind writers: files that touch `s["mind"]` (the target is one, the Minds owner).
 - world imports: engine modules world.py imports.
@@ -45,7 +46,8 @@ def _py(skip=()):
 
 
 def count_w() -> int:
-    return sum(len(re.findall(r"\._w\b", p.read_text())) for p in _py() if p != PKG / "engine" / "here.py")
+    return sum(len(re.findall(r"\._w\b", p.read_text())) for p in _py()
+               if p != PKG / "engine" / "here.py" and not (p.name == "place.py" and p.parent.parent.name == "features"))
 
 
 def count_set() -> int:
