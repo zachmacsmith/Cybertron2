@@ -1,0 +1,36 @@
+# building's ceilings (DA-25 item 6), read by tests/test_arch_ownership.py: each number may only fall. Lower it here in the
+# commit that lowers the measure; a raise names its cause in a comment here, in a commit typed check.
+
+# Code outside this folder reaching it (tools/arch_measure.feature_use): the core's modules, other features' and modules
+# outside the engine importing it, the names they use, importers past its interface, reads of its records from outside.
+# 10 Dec (DA-25 item 1): with the overhaul's tier_words (core 9 -> 10, features 5 -> 6, names 52 -> 53: a building's tier in words
+# moved from layout into building's words); reads 282 -> 179 -> 159 -> 151 -> 150 -> 149, names 58 -> 56 -> 57 -> 58
+# (raid_context: a house as a night break-in meets it, its walls by building's WALLS, where signs.py tested a structure's name): a
+# sleeper's shelter, the house fires and their heat, and the camps' and breaks' night asked of building's night (shelter, fires,
+# heat, night), where night.py read the record and tested a camp by name; a new house with no beds asked of building (bedless),
+# where prompt.py tested a camp by name; features 11 -> 14 and names 57 -> 58: the wild's raids, vermin and hens ask building
+# (gaps: the largest gap in its walls, with the gaps' table moved from the wild); core 9 -> 11, features 5 -> 11, names 52 -> 57
+# for now: knowledge, the wild's modules and stores ask building by id (ids, kept, level, space, sound) where they read the
+# record, the queries before the names are merged;   # names 46 -> 52: a fitting's wear moved in (QA-94), verbs asks six of its
+# names through the interface where it imported engine/wear.py; core 11 -> 10, features 4 -> 5: process.py, which imports
+# building, is a feature module now (processing); reads 281 -> 282: processing's smoke_last_night reads the smoke facet and the
+# racks building's signs read in its folder (processing, E.2)
+[reached]
+"core" = 12
+"features" = 15
+"outside" = 3
+"names" = 59
+"past interface" = 0
+"reads" = 149
+
+# Its underscore names used by tests outside this folder (tools/arch_measure.private_uses); a test of its internals moves
+# into tests/ here (DA-25 item 5a).
+[private]
+tests = 0
+
+# The records it owns, reached from outside their owner (tools/arch_measure.outside): reads and writes.
+# 319 -> 216 -> 196 -> 189 -> 188 (10 Dec, DA-25 item 1): building answers by id (ids, name_of, store_of, fitted, kept, level,
+# space, room) where book, verbs, processing, stores, the wild and knowledge read the record
+[records]
+"reads buildings" = 188
+"writes buildings" = 3

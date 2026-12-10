@@ -1,0 +1,31 @@
+# life's ceilings (DA-25 item 6), read by tests/test_arch_ownership.py: each number may only fall. Lower it here in the
+# commit that lowers the measure; a raise names its cause in a comment here, in a commit typed check.
+
+# Code outside this folder reaching it (tools/arch_measure.feature_use): the core's modules, other features' and modules
+# outside the engine importing it, the names they use, importers past its interface, reads of its records from outside.
+# names 20 -> 23, core 10 -> 9 (10 Dec, DA-25 3b): no engine module does its own age arithmetic with life's constants: whether one
+# is a minor (minor, the people's owner's, given by life), the day one came of age (grown_on), an elder failing (failing) and a
+# stage from a birth day (stage_by_birth) are life's answers, where perceive, night, signs and world used MINOR, spans, lifespan,
+# elder_from and stage_of (left to peoplegen, frozen, and landgen's economy, item 4); features 2 -> 3 (DA-25 2c): the livelihood
+# bots, which read it, moved from the core into a feature folder; the load one carries and one's units asked of life, not of the
+# state (DA-25 2b): features 1 -> 2 (roads), outside 3 -> 4 (fuel_budget), names 18 -> 20 (load, units, load_here, units_here;
+# unit_penalty and carried_weight no longer asked from outside); its interface (api.py); DA-25 2a: a person's life asked of life
+# in one status query with the place view, not of here.py: names 23 -> 18, core 10 -> 13 (the prompt, iface and the view ask life
+# where they asked the place view)
+[reached]
+"core" = 9
+"features" = 3
+"outside" = 4
+"names" = 23
+"past interface" = 0
+"reads" = 0
+
+# Its underscore names used by tests outside this folder (tools/arch_measure.private_uses); a test of its internals moves
+# into tests/ here (DA-25 item 5a).
+[private]
+tests = 8
+
+# The records it owns, reached from outside their owner (tools/arch_measure.outside): reads and writes.
+[records]
+"reads life" = 0
+"writes life" = 1

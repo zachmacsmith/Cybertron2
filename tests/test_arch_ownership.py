@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import pathlib
 import sys
+import tomllib
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "tools"))
 import arch_measure as M
@@ -14,47 +15,33 @@ WRITES = {  # per record kind: places that change it from outside its owner
     "acts": 1,
     "agreements": 10,
     "books": 1,
-    "buildings": 3,
     "claims": 20,
     "containers": 5,
     "events": 1,
-    "farming": 0,
-    "herds": 0,
     "institutions": 17,
     "know": 35,
-    "life": 1,
     "mind": 4,
     "nodes": 2,
     "offers": 5,
     "parcels": 1,
     "people": 12,
-    "roads": 0,
     "unknown": 5,
-    "waters": 0,
-    "wild": 1,
 }
 READS = {  # per record kind: places that reach it from outside its owner
     "acts": 1,
     "agreements": 7,
     "books": 11,
-    "buildings": 188,   # 319 -> 216 -> 196 -> 189 -> 188 (10 Dec, DA-25 item 1): building answers by id (ids, name_of, store_of, fitted, kept, level, space, room) where book, verbs, processing, stores, the wild and knowledge read the record
     "claims": 6,
     "containers": 185,   # 191 -> 185 (10 Dec): fallen with DA-25 item 2's moves;   # 192 -> 191 (10 Dec, gear, DA-25 R1): the wild's bot asks gear's broken pieces by the hands' id, where it fetched their record
     "events": 9,
-    "farming": 0,
-    "herds": 59,   # 81 -> 59 (10 Dec): the wild's groups ask herding (DA-25 3c), and item 2's moves;
     "institutions": 44,
     "know": 18,
-    "life": 0,
     "mind": 3,   # 4 -> 3 (10 Dec): fallen with DA-25 item 2's moves;
     "nodes": 78,
     "offers": 9,
     "parcels": 368,   # 367 -> 368 (10 Dec, DA-25 3a): farming's act turning a cleared parcel to a field reads the parcel by id (R1), where verbs passed it the soil it computed; verbs still reads it for the work a clearing needs
     "people": 217,   # 218 -> 217 (10 Dec): whether one is a minor asked of the people's owner (DA-25 3b);
-    "roads": 34,          # 33 -> 34: the state checks an event's place is a node or a road itself (state.py names no feature, DA-25 2b)
     "unknown": 0,
-    "waters": 0,
-    "wild": 8,
 }
 # farming's record of each parcel off the parcel (9 Dec, DA-24 item 3, landing B): a new kind, s["farming"], owned by
 # engine/features/farming/state.py, its primitives (reap, shares, set_share) with it; no place outside reaches it, by write or
@@ -313,33 +300,27 @@ READS = {  # per record kind: places that reach it from outside its owner
 # imports inside functions 253 -> 254, woods imports out of its folder 7 -> 8 (10 Dec, DA-25 item 4): the woods' projection
 # (year_take, in forests.py) asks renewal whether a season is slow, as the woods' night does, inside the function (renewal loads
 # the packages, which load the woods); the capacity model's fuel no longer imports renewal or the woods' three night formulas.
-OTHER = {"core modules standing on a feature": 9, "two-way core modules": 3, "imports inside functions": 254, "wild imports out of its folder": 126, "modules wild imports": 32, "wild slot kinds": 19,
-         "core reads of the packages": 41,
-         "woods imports out of its folder": 8, "modules woods imports": 7, "woods slot kinds": 5}
+OTHER = {"core modules standing on a feature": 9, "two-way core modules": 3, "imports inside functions": 254,
+         "core reads of the packages": 41}
 
 
-# Each feature as code outside its folder reaches it (DA-24; tools/arch_measure.feature_use): the core's modules, other features'
-# and modules outside the engine importing it; the names they use; the outside modules importing any module of it but its public
-# interface (every importer, until it has one); reads of its records from outside the folder. Each only falls.
-FEATURES = {
-    "herding": {"core": 10, "features": 9, "outside": 0, "names": 47, "past interface": 0, "reads": 10},   # reads 15 -> 10, names 43 -> 47 (10 Dec, DA-25 3c): the wild's groups ask herding which herds are out at a place (out_at), which beast a raider takes and the herd's name (prey), whether it was watched today (watched) and where a herd is (place), where they read the herd record; what one can carry with a pack ox led asked of herding, not of the state (DA-25 2b): core 9 -> 10, names 41 -> 43 (capacity, capacity_here); DA-25 2a: the herds where one is asked of herding with the place view (place.py), not of here.py: names 37 -> 41 (herds_here, herd_meant, herd_tag, tagged_here, herd_home, pack_ox, led... replace at, find, place, by_tag, tag_of, leading, pack_ox_for read by here.py), features 6 -> 9 (farming's signs, the wild's acts and signs asked the place view before), reads 16 -> 15; core 10 -> 9, features 4 -> 5: roads.py, which leads oxen on the road, moved into features/roads (its own folder); features 5 -> 6: roads/signs.py asks herding whether a party leads a pack ox
-    # the livelihood bots, moved out of the core into their own folder (DA-25 2c; the module said of itself "this module is the whole
-    # feature"): day and run ask for a run's bots, the wild registers its policy and calls the shared rules.
-    "bots": {"core": 2, "features": 1, "outside": 0, "names": 7, "past interface": 0, "reads": 0},
-    # farming features 8 -> 9, names 41 -> 42 (DA-25 2c): the families' sowing lore is computed in farming, so the wild's signs ask
-    # farming for it (sowing_times) where they asked lore.py, which made lore a two-way core file.
-    "farming": {"core": 13, "features": 9, "outside": 8, "names": 39, "past interface": 0, "reads": 0},   # outside 7 -> 8, names 42 -> 39 (10 Dec, DA-25 item 4): the rotation tool became farming's projection (projection.py), so the capacity model's costs and graph, which imported the tool, import farming's interface (one outside importer became two); the model asks ripening and first_sowing, and crop_base and weed_gain leave the interface; herding's husbandry and signs (item 2); names 45 -> 46: the seed step out of world (seed_soil, seed_field for normalise_crop), seed_soil goes with the state move
-    "building": {"core": 12, "features": 15, "outside": 3, "names": 59, "past interface": 0, "reads": 149},   # 10 Dec (DA-25 item 1): with the overhaul's tier_words (core 9 -> 10, features 5 -> 6, names 52 -> 53: a building's tier in words moved from layout into building's words); reads 282 -> 179 -> 159 -> 151 -> 150 -> 149, names 58 -> 56 -> 57 -> 58 (raid_context: a house as a night break-in meets it, its walls by building's WALLS, where signs.py tested a structure's name): a sleeper's shelter, the house fires and their heat, and the camps' and breaks' night asked of building's night (shelter, fires, heat, night), where night.py read the record and tested a camp by name; a new house with no beds asked of building (bedless), where prompt.py tested a camp by name; features 11 -> 14 and names 57 -> 58: the wild's raids, vermin and hens ask building (gaps: the largest gap in its walls, with the gaps' table moved from the wild); core 9 -> 11, features 5 -> 11, names 52 -> 57 for now: knowledge, the wild's modules and stores ask building by id (ids, kept, level, space, sound) where they read the record, the queries before the names are merged;   # names 46 -> 52: a fitting's wear moved in (QA-94), verbs asks six of its names through the interface where it imported engine/wear.py; core 11 -> 10, features 4 -> 5: process.py, which imports building, is a feature module now (processing); reads 281 -> 282: processing's smoke_last_night reads the smoke facet and the racks building's signs read in its folder (processing, E.2)
-    "waters": {"core": 2, "features": 3, "outside": 1, "names": 6, "past interface": 0, "reads": 0},   # water bodies carved (QA-94): before, engine/waters.py, 9 importers, 5 names, 8 reads of s["waters"] outside it
-    "weather": {"core": 7, "features": 23, "outside": 3, "names": 27, "past interface": 0, "reads": 0},   # features 22 -> 23 (10 Dec, DA-25 item 4): the rotation tool, which reads the weather, moved into farming as its projection; features 21 -> 22, names 26 -> 27 (10 Dec, DA-25 2d): an event's place context (event_context: the weather, wet, snow and cold here) asked of the weather's place view, where signs.py built it from the weather; the signs of features that read it now ask the weather; names 24 -> 26 (10 Dec, DA-25 item 1): a fire under no roof in the night's weather (fire_fuel, fire_out) moved from night.py into the weather, asked by night's open fires and building's camp fires; features 20 -> 21 (DA-25 2c): the livelihood bots, which read it, moved from the core into a feature folder; names 23 -> 24 (DA-25 2c): a stock's night context asked of the weather (stock_context), where renewal.py built it and imported the weather; a cold night asked of the weather, not of the state (DA-25 2b): core 7 -> 9, features 15 -> 20, outside 0 -> 3 (who asked world.cold now names the weather, as they always depended on it: farming, life, the wild, the capacity model, landgen, c2viz); DA-25 2a: the weather where one is asked of the weather with the place view (place.py), not of here.py: names 18 -> 23 (weather_here, wet_here, snow_lying_here, since_heavy_rain_here, values_here, words_here), features 12 -> 14 (building's and herding's signs asked the place view before); climate and environment into features/weather (QA-94): before, 19 importing modules, 18 names, no interface; farming core 14 -> 13, features 7 -> 8 (environment, which asks farming whether a crop stands high, is a feature module now)
-    "stores": {"core": 5, "features": 5, "outside": 0, "names": 23, "past interface": 0, "reads": 0},   # names 25 -> 23, past interface 1 -> 0 (10 Dec, DA-25 3d): founders.py asks the interface for CONTAINERS and SPACES (an import path only, OA-14); core 4 -> 5, names 22 -> 25 (DA-25 2d): what an act drew from the stores, in words, moved from verbs into stores (drew_reset, drew_words, store_name), so verbs and processing ask stores; stores into features/stores (QA-94): before, engine/stores.py, 9 importers, 22 names (one underscore: _cap, now space_cap); past interface 1 is founders.py (frozen, OA-14: an import path only)
-    "wild": {"core": 1, "features": 0, "outside": 3, "names": 21, "past interface": 0, "reads": 0},
-    "woods": {"core": 0, "features": 0, "outside": 2, "names": 4, "past interface": 0, "reads": 0},   # its interface (api.py), 9 Dec
-    "life": {"core": 9, "features": 3, "outside": 4, "names": 23, "past interface": 0, "reads": 0},   # names 20 -> 23, core 10 -> 9 (10 Dec, DA-25 3b): no engine module does its own age arithmetic with life's constants: whether one is a minor (minor, the people's owner's, given by life), the day one came of age (grown_on), an elder failing (failing) and a stage from a birth day (stage_by_birth) are life's answers, where perceive, night, signs and world used MINOR, spans, lifespan, elder_from and stage_of (left to peoplegen, frozen, and landgen's economy, item 4); features 2 -> 3 (DA-25 2c): the livelihood bots, which read it, moved from the core into a feature folder; the load one carries and one's units asked of life, not of the state (DA-25 2b): features 1 -> 2 (roads), outside 3 -> 4 (fuel_budget), names 18 -> 20 (load, units, load_here, units_here; unit_penalty and carried_weight no longer asked from outside); its interface (api.py); DA-25 2a: a person's life asked of life in one status query with the place view, not of here.py: names 23 -> 18, core 10 -> 13 (the prompt, iface and the view ask life where they asked the place view)
-    "roads": {"core": 4, "features": 2, "outside": 0, "names": 16, "past interface": 0, "reads": 34},   # the state checks an event's place is a node or a road itself (DA-25 2b: state.py names no feature): reads 33 -> 34; its interface (api.py), the roads carve: past it 6 -> 0; its seed step in (names 15 -> 14, reads 41 -> 38); named queries (between, days_of, end_of, is_road) for day, night and world (names 14 -> 18, reads 38 -> 33)
-    "gear": {"core": 9, "features": 5, "outside": 1, "names": 29, "past interface": 0, "reads": 0},   # one's gear in hand asked of gear with the place view, not of here.py (DA-25 2a): features 4 -> 5 (the wild's acts); gear a package (DA-25 2d): the goods' owner reaches its pieces through the goods hooks, not its interface (core 10 -> 9, names 34 -> 29: on_create, on_destroy, on_transfer, wear and life_of out by R5); core 9 -> 10, names 33 -> 34: run.py checks gear's records when a world is restored (rule C, check); gear into features/gear (QA-94): before, engine/gear.py and rows/layers/gear.py, 15 importers (past interface 15), 34 names; its rows stay in the rows registry (data.py joins them there: core 10 -> 9, names 34 -> 32); its act, mending, in (names 32 -> 31: verbs asks mend_gear, no longer full_uses and mend_cost); reads: a set thing's laid gear (`"gear" in sp`) read outside it 8 -> 0 (arch_measure.field_reads), by its named queries (names 31 -> 33: placed, nothing_laid, broken, broken_laid in; sound and laid_pieces no longer asked from outside)
-    "processing": {"core": 10, "features": 7, "outside": 1, "names": 32, "past interface": 0, "reads": 3},   # features 6 -> 7 (DA-25 2c): the livelihood bots, which read it, moved from the core into a feature folder; processing containers into features/processing (QA-94): before, engine/process.py, 14 importers (core 9, features 4, outside 1), 24 names, no interface; founders.py (frozen) asks the api for PROCESSES, so past interface is 0. Named queries (E.2): reads of a lot or a container's holds_kg outside the folder 18 -> 3 (founders' three holds_kg, frozen: OA-14), names 24 -> 32 and core 9 -> 11, features 4 -> 6 (things, shapes, building's buildings and the wild's vermin ask is_lot, lot_words, is_container where they read the field); the names the engine does not use left the interface (DA-25 R5)   # its interface (api.py), the roads carve: past it 6 -> 0; its seed step in (names 15 -> 14, reads 41 -> 38); named queries (between, days_of, end_of, is_road) for day, night and world (names 14 -> 18, reads 38 -> 33)
-}
+# Each feature's own ceilings, in a small file in its folder (DA-25 item 6: engine/features/<name>/ceilings.toml), so a lane on one
+# feature edits its own file: [reached], code outside its folder reaching it (DA-24; tools/arch_measure.feature_use: the core's modules,
+# other features' and modules outside the engine importing it, the names they use, importers past its public interface, reads of its
+# records from outside the folder); [private], its underscore names the tests outside its folder use; [records], the record kinds it
+# owns, read and written from outside their owner; [structure], the wild's and the woods' own imports and slots. Each only falls.
+FEATURE_DIR = pathlib.Path(__file__).resolve().parent.parent / "cybertron2" / "engine" / "features"
+CEILINGS = {p.parent.name: tomllib.loads(p.read_text()) for p in sorted(FEATURE_DIR.glob("*/ceilings.toml"))}
+FEATURES = {f: c["reached"] for f, c in CEILINGS.items()}
+for _f, _c in CEILINGS.items():
+    for _k, _n in _c.get("records", {}).items():
+        (READS if _k.startswith("reads ") else WRITES)[_k.split(" ", 1)[1]] = _n
+STRUCTURE = {f: c["structure"] for f, c in CEILINGS.items() if "structure" in c}
+
+
+def test_every_feature_has_its_ceilings():
+    have = {p.parent.name for p in FEATURE_DIR.glob("*/api.py")}
+    assert have <= set(CEILINGS), f"features with no ceilings.toml: {sorted(have - set(CEILINGS))}"
 
 
 def test_each_feature_is_reached_less():
@@ -360,14 +341,15 @@ def test_reads_outside_each_owner_only_fall():
 
 
 def test_the_structure_measures_only_fall():
-    s, m = M.package_imports("engine/features/wild")
     got = {"core modules standing on a feature": len(M.stands_on_feature()), "two-way core modules": len(M.two_way()), "imports inside functions": M.imports_inside_functions(),
-           "wild imports out of its folder": s, "modules wild imports": m, "wild slot kinds": M.slot_kinds(),
            "core reads of the packages": M.package_reads()}
-    ws, wm = M.package_imports("engine/features/woods")
-    got.update({"woods imports out of its folder": ws, "modules woods imports": wm,
-                "woods slot kinds": M.slot_kinds("cybertron2.engine.features.woods.package")})
     over = {k: (n, OTHER[k]) for k, n in got.items() if n > OTHER[k]}
+    for f, ceiling in STRUCTURE.items():
+        s, m = M.package_imports(f"engine/features/{f}")
+        slots = M.slot_kinds() if f == "wild" else M.slot_kinds(f"cybertron2.engine.features.{f}.package")
+        for k, n in {"imports out of its folder": s, "modules it imports": m, "slot kinds": slots}.items():
+            if n > ceiling[k]:
+                over[(f, k)] = (n, ceiling[k])
     assert not over, f"rose (now, ceiling): {over}"
 
 
@@ -377,8 +359,7 @@ def test_the_structure_measures_only_fall():
 # had before, counts against farming now that the tool is farming's projection; item 5 moves that test behind the interface.
 # cybertron2's private uses of stores 2 -> 0 (10 Dec, DA-25 3d: founders imports stores' interface); tests' of the weather 11 -> 0
 # (10 Dec, DA-25 item 5a: the climate test moved into the weather's folder).
-PRIVATE = {"cybertron2": {},
-           "tools": {}, "tests": {"wild": 88, "herding": 9, "life": 8, "farming": 2, "roads": 3}}
+PRIVATE = {"cybertron2": {}, "tools": {}, "tests": {f: c["private"]["tests"] for f, c in CEILINGS.items()}}
 
 
 def test_private_uses_only_fall():
