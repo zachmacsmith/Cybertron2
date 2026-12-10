@@ -811,7 +811,6 @@ BODY = {"voles and mice": {"gap": "tiny", "climbs": True}, "rats": {"gap": "tiny
         "fox": {"gap": "medium", "climbs": False}, "stoat": {"gap": "small", "climbs": True}, "wolf": {"gap": "large", "climbs": False},
         "wild boar": {"gap": "large", "climbs": False}, "red deer": {"gap": "large", "climbs": False},
         "brown bear": {"gap": "large", "climbs": True}, "woodpigeon": {"gap": "small", "climbs": True}}
-GAPS = {"structure": {"wattle": "small", "timber": "small", "stone": "tiny", "camp": "large"}, "damaged": 1}   # a building's own gaps
 # What stops which kinds in a store (brief 2 §4): each fitting cuts the share the kinds it stops eat there (keep), by their body
 # what a store's beasts leave of a vermin kind's take, by kind (u5 §5; storage §6 from Elton 1953, est.): the granary and the bins are
 # in the stores' exposures now (stores.SPACES, CONTAINERS), so they are not counted twice

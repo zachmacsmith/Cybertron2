@@ -19,6 +19,7 @@ from cybertron2.engine.owners import parcels as PA
 from cybertron2.engine import packs as PK
 from cybertron2.engine.features.waters import api as WA
 from cybertron2.engine.features.wild import riverside as WRS
+from cybertron2.engine.features.building import api as BL
 from cybertron2.engine.features.wild import mills as WMI
 from cybertron2.engine.features.wild import conditions as WCN
 
@@ -196,11 +197,11 @@ def pinch(w, pid) -> float:
     if (par.get("land") or {}).get("ford"):
         return float(PINCH["ford"])
     node = par.get("node")
-    for _, b in WMI.weirs(w, node):
-        if WMI.gap(b) == "shut" and b.get("parcel") == pid:
+    for bid in WMI.weirs(w, node):
+        if WMI.gap(w, bid) == "shut" and BL.parcel_of(w, bid) == pid:
             return float(PINCH["held"])
-    for _, b in WMI.mills(w, node):
-        if WMI.gap(b) == "shut" and WMI.mill_water(w, b) == pid:
+    for bid in WMI.mills(w, node):
+        if WMI.gap(w, bid) == "shut" and WMI.mill_water(w, bid) == pid:
             return float(PINCH["held"])
     t = water_type(w, pid)
     return float(PINCH.get(t or "river", PINCH["river"]))

@@ -149,7 +149,7 @@ class Day:
         """The household's smoke racks here: its smokehouse, a building of its own apart from the houses (brief 5 §4a), else racks
         in the house itself (an older world); None without."""
         own = [b for b in self.w.homes(self.name) if self.w.s["buildings"][b]["node"] == self.node
-               and PROC.is_smokehouse(self.w.s["buildings"][b])]
+               and PROC.is_smokehouse(self.w, b)]
         return sorted(own, key=lambda b: (b == self.home, b))[0] if own else None
 
     def knows(self, tech, who=None) -> bool:

@@ -108,13 +108,17 @@ def test_a_camps_fire_burns_its_woodpile_at_the_door_when_its_store_has_none():
 
 
 def test_a_hearth_and_a_ring_in_one_room_are_one_fire_and_the_prompt_says_what_it_burns():
-    from cybertron2.engine import night as N, prompt as PR
+    from cybertron2.engine import prompt as PR
+    from cybertron2.engine.features.building import api as BL
     w = _w()
     b = w.s["buildings"]["mason_cottage"]
     b["fittings"] = {**b["fittings"], "hearth": 1, "fire ring": 1}
-    assert N.house_heat(w.p, b, cold=False) == 0.5 and N.house_heat(w.p, b, cold=True) == 1.5     # one room, one fire (D4-93); a
-    assert N.house_heat(w.p, {"fittings": {"fire ring": 1}}, cold=False) == 0.5                    # bundle a night (D2-290, W-97)
-    assert PR._heat(Here(w, "Wat"), b) == 0.5
+    assert BL.heat(w, "mason_cottage", cold=False) == 0.5 and BL.heat(w, "mason_cottage", cold=True) == 1.5     # one room, one fire (D4-93); a
+    both = b["fittings"]
+    b["fittings"] = {"fire ring": 1}
+    assert BL.heat(w, "mason_cottage", cold=False) == 0.5                    # bundle a night (D2-290, W-97)
+    b["fittings"] = both
+    assert PR._heat(Here(w, "Wat"), "mason_cottage") == 0.5
 
 
 def test_an_unlit_fire_names_the_fuel_it_lacked_and_a_theft_at_a_door_is_told_as_one():

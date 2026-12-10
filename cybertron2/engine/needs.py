@@ -5,7 +5,7 @@ analysis calls the same.
 camping, camping_fire) and the person's night `c`:
   state        housed | damaged | unsheltered | no_fuel | the floor state (beds.floor)
   cold         a cold night
-  structure    the sleeping building's structure (camp, wattle, ...), or None
+  inside, camp  sleeping in a building; that building a camp (building's shelter answer)
   warm, hearth, fire     the building's warmth (0..1), whether it has a hearth, whether its fire is lit
   gear         camp | bedroll | tent | out | None (sleeping out with what one has)
   open_fire, fire_gone   warmed by a fire in the open; that fire went out in the night
@@ -22,7 +22,7 @@ def food(p, c) -> tuple:
     hp = p["heat"]
     state, cold = c["state"], c["cold"]
     need = float(p["ration"]) * float((p["shelter_cold"] if cold else p["shelter"]).get(state, 1.0))
-    if cold and state == "housed" and c.get("structure") != "camp" and c.get("warm", 1.0) < 1.0:   # partly warmed (D2-159)
+    if cold and state == "housed" and not c.get("camp") and c.get("warm", 1.0) < 1.0:   # partly warmed (D2-159)
         ww = c.get("warm", 1.0)
         if not c.get("hearth"):
             need = float(p["ration"]) * float(hp["ring_cold"])
@@ -37,7 +37,7 @@ def food(p, c) -> tuple:
         gone = c.get("fire_gone", False)                                     # the fire went out in the night (D4-83)
         if cold and c.get("open_fire") and gear != "camp" and not gone:      # a fire in the open warms (D2-159)
             need, fall = float(p["ration"]) * float(p["camping_fire"].get(gear, out_[1])), 0.0
-        if gear == "camp" and cold and c.get("structure") is not None and (not c.get("fire") or gone):
+        if gear == "camp" and cold and c.get("inside") and (not c.get("fire") or gone):
             need, fall = float(p["ration"]) * float(p["camping"]["out"][1]), 0.0
     if state == "unsheltered" and c.get("fed_on_road") is not None:          # fed on the way at a good place (D2-109)
         need = min(need, float(p["ration"]) * float(c["fed_on_road"]))

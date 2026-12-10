@@ -332,10 +332,10 @@ def house_known(here, bid, daily=False) -> list:
     else): its containers' lots (u4 §7: what waits and its nights, what is done and waiting to be taken down, a fire's state), goods left at its
     door and the food among them, a new building with no beds where no one can sleep yet; and, with `daily` (the belief-built
     message, which shows the house in full only at the opening), its fire and its cat. Lines in lower case, without a full stop."""
-    b = here.buildings()[bid]
+    hearth = any(BL.fitted(here, bid, f_) for f_ in ("hearth", "fire ring"))
     out = []
-    if daily and here.day and b["fittings"].get("beds") and any(b["fittings"].get(f_) for f_ in ("hearth", "fire ring")):   # lit for sleepers
-        out.append(f"the fire {'lit' if b.get('fire') else 'out'} last night")
+    if daily and here.day and BL.fitted(here, bid, "beds") and hearth:                 # lit for sleepers
+        out.append(f"the fire {'lit' if BL.lit(here, bid) else 'out'} last night")
     if daily and float(here.stock(bid).get("cat", 0.0)) >= 1:
         out.append("a cat in the store")
     door = {}
@@ -349,10 +349,8 @@ def house_known(here, bid, daily=False) -> list:
         food = _meals(door)
         out.append("left at its door: " + ", ".join(f"{show(q)} {i}" for i, q in sorted(door.items(), key=lambda kv: -kv[1]))
                    + (f" (food worth {show(food)} meals)" if food > 0.05 else ""))
-    if (not b["fittings"].get("beds") and b.get("built_day") is not None and not b.get("unfinished") and b.get("structure") != "camp"
-            and not b.get("monument") and not any(b["fittings"].get(f_) for f_ in ("smoke racks", "brine pan"))):   # a work-house (5 §4)
-        hearth = any(b["fittings"].get(f_) for f_ in ("hearth", "fire ring"))
-        out.append(f"{b['name']} has no beds{'' if hearth else ' or hearth'}: no one can sleep there yet")
+    if BL.bedless(here, bid):                                                   # a new house no one can sleep in yet
+        out.append(f"{BL.name_of(here, bid)} has no beds{'' if hearth else ' or hearth'}: no one can sleep there yet")
     return out
 
 
@@ -387,7 +385,7 @@ def _house_lines(here, mind) -> list:
         b = here.buildings()[bid]
         st = here.stock(bid)
         who = [x for x in here.people(me=False) if bid in here.homes_here(x)]
-        stock = SR.store_line(b, st) or "empty"
+        stock = SR.store_line(BL.space(here, bid), st) or "empty"
         beds = int(b['fittings'].get('beds', 0))
         need = sum(float(here.p["beds"].get(here.person_stage(x), 1.0)) for x in [here.name] + who)
         out.append(f"{b['name']} is {BL.level_word(b) if b.get('level') is not None else CONDITION[b['condition']]}; door {b['door']}" + ((f"; fire {'lit' if b['fire'] else 'out'} last night" if here.day else "")
@@ -400,8 +398,8 @@ def _house_lines(here, mind) -> list:
         pile = sum(FL.heat_of(c["goods"]) for c in here.things().values() if c.get("door") == bid and not c.get("hidden"))
         heat = FL.heat_of(st) + pile                                             # its store and its woodpile (D4-92)
         out.append(f"Its store: {stock} ({food_words(here, bid)}; those who eat from it eat about {len(who) + 1} a night"
-                   + (f", and the fire takes {_heat(here, b):g} heat ({FL.fuel_words(_heat(here, b))}); fuel for about "
-                      f"{int(heat // max(_heat(here, b), 1e-9))} such nights" + (" with the woodpile at its door" if pile > 1e-9 else "")
+                   + (f", and the fire takes {_heat(here, bid):g} heat ({FL.fuel_words(_heat(here, bid))}); fuel for about "
+                      f"{int(heat // max(_heat(here, bid), 1e-9))} such nights" + (" with the woodpile at its door" if pile > 1e-9 else "")
                       if fire else "") + ").")                                   # fuel shown as food is (D4-97; OPEN L-60)
         out += [_cap(x) + "." for x in house_known(here, bid)]                   # known without a roll (brief 4c §6.4)
     out += here.book_lines()                                                    # what waits by the book, what was missed (u6 §9)
@@ -435,9 +433,9 @@ def saw_lines(mind) -> list:
     return y
 
 
-def _heat(here, b) -> float:
+def _heat(here, bid) -> float:
     """What its fire burns tonight, by the night's own rule (D4-93)."""
-    return N.house_heat(here.p, b, EV.cold_here(here))
+    return BL.heat(here, bid, EV.cold_here(here))
 
 
 def _who(here, x) -> str:

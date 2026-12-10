@@ -18,6 +18,7 @@ import math
 
 
 from cybertron2.engine import packs as PK
+from cybertron2.engine.features.building import api as BL
 from cybertron2.engine.features.wild import switches as SW
 from cybertron2.engine.features.waters import api as WA
 from cybertron2.engine.features.wild import ecology as WEC
@@ -130,11 +131,12 @@ def seed(w) -> None:
         if "hunt" in k:
             k.setdefault("hunt the wild", dict(k["hunt"]))
     MT.seed_by_land(w)                                                     # methods by upbringing and the land (D2-204 §6)
-    for bid, b in w.s["buildings"].items():                               # each household's hens, in its house's store; kept hens
+    for bid in BL.ids(w):                                                  # each household's hens, in its house's store; kept hens
         if not PK.on({"pack": "farming"}, PK.of(w)):                        # are farming's (W-69)
             break
-        if (b.get("fittings") or {}).get("beds") and b.get("stock") and b["stock"] in w.s["containers"]:
-            GO.kept_from_the_start(w, b["stock"], "hen", float(WVE.HENS_A_HOUSE))
+        st = BL.store_of(w, bid)
+        if BL.fitted(w, bid, "beds") and st and st in w.s["containers"]:
+            GO.kept_from_the_start(w, st, "hen", float(WVE.HENS_A_HOUSE))
 
 
 def night_part(n) -> None:

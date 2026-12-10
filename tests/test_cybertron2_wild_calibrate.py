@@ -124,7 +124,7 @@ def test_a_wattle_house_wears_in_frost_and_a_gale_can_hole_it(generated, monkeyp
         for d in range(8):                                                     # a frosty season
             w.s["day"] = 100 * k + d
             BL.wear(w, bid, w.s["buildings"][bid], w.p)
-        worn += BL.level(w.s["buildings"][bid]) <= 4
+        worn += BL.level(w, bid) <= 4
     assert worn >= 10                                                          # a frosty season wears most wattle a level or so
     monkeypatch.undo()
     holed = 0
@@ -136,7 +136,7 @@ def test_a_wattle_house_wears_in_frost_and_a_gale_can_hole_it(generated, monkeyp
             bid = _house(w)
             w.s["day"] = k
             BL.wear(w, bid, w.s["buildings"][bid], w.p)
-            holed += BL.level(w.s["buildings"][bid]) <= 2
+            holed += BL.level(w, bid) <= 2
     finally:
         EV.weather = orig
     assert holed >= 1                                                          # a gale now and then holes sound wattle in a night
@@ -144,11 +144,12 @@ def test_a_wattle_house_wears_in_frost_and_a_gale_can_hole_it(generated, monkeyp
 
 def test_a_shut_worn_house_keeps_the_fox_out_and_a_holed_one_does_not():
     b = {"structure": "wattle", "condition": 2, "level": 4}
-    assert not WGR.gaps_pass(b, "fox")
+    s = {"buildings": {"h": b}}
+    assert not WGR.gaps_pass(s, "h", "fox")
     b["level"] = 3
-    assert not WGR.gaps_pass(b, "fox") and WGR.gaps_pass(b, "stoat")             # gappy: the stoat through, not the fox
+    assert not WGR.gaps_pass(s, "h", "fox") and WGR.gaps_pass(s, "h", "stoat")             # gappy: the stoat through, not the fox
     b["level"] = 2
-    assert WGR.gaps_pass(b, "fox")                                              # holed: a hole a fox can use
+    assert WGR.gaps_pass(s, "h", "fox")                                         # holed: a hole a fox can use
 
 
 def test_a_camp_is_flattened_by_a_gale_about_half_the_time(generated):  # noqa: F811
@@ -163,7 +164,7 @@ def test_a_camp_is_flattened_by_a_gale_about_half_the_time(generated):  # noqa: 
             w.s["buildings"][bid]["level"] = 5
             w.s["day"] = k
             BL.wear(w, bid, w.s["buildings"][bid], w.p)
-            down += BL.level(w.s["buildings"][bid]) == 0
+            down += BL.level(w, bid) == 0
     finally:
         EV.weather = orig
     assert 15 <= down <= 45
@@ -176,10 +177,10 @@ def test_mending_raises_a_level(generated):  # noqa: F811
     BL.set_level(w, "s1", bid, 3)
     r = _do(w, "P0", {"do": "work", "what": "repair", "at": w.s["buildings"][bid]["name"]})
     for _ in range(4):
-        if BL.level(w.s["buildings"][bid]) == 4:
+        if BL.level(w, bid) == 4:
             break
         r = _do(w, "P0", {"do": "work", "what": "repair", "at": w.s["buildings"][bid]["name"]})
-    assert BL.level(w.s["buildings"][bid]) == 4, r
+    assert BL.level(w, bid) == 4, r
 
 
 # ---------------------------------------------------------------------------------------------------------------- stage C

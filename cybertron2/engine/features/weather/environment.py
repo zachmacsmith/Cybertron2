@@ -214,6 +214,21 @@ def words(w, at, day=None) -> str:
     return WEATHER[wx]["words"] + ("; snow lies on the ground" if wx != "snow" and snow_lying(w, at, day) else "")
 
 
+def fire_fuel(w, at) -> float:
+    """What a fire under no roof burns tonight at a place against the dry night's (D4-83): rain and wind wet it, lying snow wets
+    the wood."""
+    hp = w.p["heat"]
+    x = float((hp.get("weather") or {}).get(weather(w, at), {}).get("fuel", 1.0))
+    return x * (float(hp.get("snow_lying_fuel", 1.0)) if snow_lying(w, at) else 1.0)
+
+
+def fire_out(w, key, ring, at) -> bool:
+    """Whether a fire under no roof goes out in the night (D4-83): a chance in a downpour or a gale, less with a fire ring."""
+    hp = w.p["heat"]
+    q = float((hp.get("weather") or {}).get(weather(w, at), {}).get("out", 0.0)) * (float(hp.get("ring_keeps", 1.0)) if ring else 1.0)
+    return q > 0 and w.rng("fire-out", w.d, *key).random() < q
+
+
 def stock_context(w, par, **base) -> dict:
     """The night's context for a stock's rule on a parcel (D4-113): the caller's own keys (winter, slow, trees, year, season), and
     the weather where the parcel is, through the place's own queries (D4-111):

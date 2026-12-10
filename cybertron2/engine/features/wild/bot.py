@@ -16,6 +16,7 @@ from cybertron2.engine.features.wild import plants as PL
 from cybertron2.engine.features.wild import runs as RU
 from cybertron2.engine.features.wild.kinds import TRAITS
 from cybertron2.engine.features.wild import riverside as WRS
+from cybertron2.engine.features.building import api as BL
 from cybertron2.engine.features.wild import mills as WMI
 from cybertron2.engine import things as TH
 from cybertron2.engine.features.wild import foraging as WFO
@@ -225,29 +226,28 @@ def _lifts(day, who) -> list:
 
 def _pan(day):
     """A brine pan in a building of the household's own (its salt house), or None."""
-    return next((bid for bid in day.w.homes(day.name) if (day.w.s["buildings"][bid].get("fittings") or {}).get("brine pan")
-                 and day.w.s["buildings"][bid]["node"] == day.node), None)
+    return next((bid for bid in day.w.homes(day.name) if BL.fitted(day.w, bid, "brine pan") and BL.node_of(day.w, bid) == day.node), None)
 
 
 def _weir(day, who=None):
-    """The finished weir at the village's water whose gap a person may set (its holder's head manages it), or (None, None)."""
-    for bid, b in WMI.weirs(day.w, day.node):
+    """The finished weir at the village's water whose gap a person may set (its holder's head manages it): its id, or None."""
+    for bid in WMI.weirs(day.w, day.node):
         if "management" in day.here.rights(("building", bid), who or day.name):
-            return bid, b
-    return None, None
+            return bid
+    return None
 
 
 def _weir_search(day, who):
     """A lift of the weir's traps by the one who manages it but has not found them yet (a weir whose crew is no one knows no traps):
     a take of fish from its water, which looks the place over (things.search). Returns (act, qty) or None."""
-    bid, b = _weir(day, who)
+    bid = _weir(day, who)
     if bid is None:
         return None
     cid = WMI.weir_trap(day.w, bid)
     if cid is None or cid in TH.known_here(day.w, who, day.node):
         return None
     q = float(day.w.s["containers"][cid]["goods"].get("fish", 0.0))
-    return ({"do": "take", "item": "fish", "from": day.pname(b["parcel"])}, q) if q > 1e-6 else None
+    return ({"do": "take", "item": "fish", "from": day.pname(BL.parcel_of(day.w, bid))}, q) if q > 1e-6 else None
 
 
 def phase_a(day, who, search_at=0) -> tuple:
@@ -325,7 +325,7 @@ def _gap(day, p, season, run, flow) -> None:
     """The weir's gap, by its holder's head: shut when a run is at the water today (the weir takes a share of every run passing,
     a tenth of it with the gap open), and through a window while the river is not high; opened on a high night with no run at the
     water (a shut gap in high water wears the weir half as fast again, D2-210) and outside the windows."""
-    bid, b = _weir(day)
+    bid = _weir(day)
     if bid is None or not day.s.get("gap"):
         return
     if run:
@@ -334,7 +334,7 @@ def _gap(day, p, season, run, flow) -> None:
         want = "open"
     else:
         want = "shut"
-    if WMI.gap(b) != want:
+    if WMI.gap(day.w, bid) != want:
         p.add("b", {"do": "set", "thing": "gap", "to": want, "at": day.bname(bid)}, int(WATER_WORKS_UNITS[want]))
 
 
@@ -365,7 +365,7 @@ def _keeper(day, p, coming, season, flow, supper) -> None:
         _book(day, p, sh)
         work = 0.0
         if sh:
-            room = PROC.room(w.s["containers"], w.s["buildings"], sh, "keeping smoke")
+            room = PROC.room(w, sh, "keeping smoke")
             hang = min(max(0.0, fish), room)
             work += hang / 30.0 + (1.0 if hang > 1e-6 or PROC.lots(w.s["containers"], sh, done=False) else 0.0)
             work += sum(PROC.done_kg(c) for c in PROC.lots(w.s["containers"], sh, done=True).values()) / 120.0
@@ -376,7 +376,7 @@ def _keeper(day, p, coming, season, flow, supper) -> None:
             fish -= min(fish, salt * 4)
         p.reserve = int(math.ceil(work - 1e-9))
         if day.fits("hearth"):
-            room = PROC.room(w.s["containers"], w.s["buildings"], home, "hearth rack")
+            room = PROC.room(w, home, "hearth rack")
             if fish >= float(s["dry_least"]) and room >= float(s["dry_least"]) and day.knows("dry fish"):
                 p.add("b", {"do": "make", "what": "dry fish"}, 1)
                 fish -= min(fish, room)
@@ -386,7 +386,7 @@ def _keeper(day, p, coming, season, flow, supper) -> None:
                 and day.reach("firewood") >= float(s["boil_wood"]):
             p.add("b", {"do": "make", "what": "boil salt"}, 1)               # salt for the run's surplus, at the household's pan
             p.add("b", {"do": "move", "item": "salt", "qty": 999, "to": "store", "at": day.bname(home)})
-    _set_traps(day, p, season, 0 if _weir(day, day.members[0])[0] else int(s["keeper_traps"]), flow)
+    _set_traps(day, p, season, 0 if _weir(day, day.members[0]) else int(s["keeper_traps"]), flow)
     if len(day.members) == 1:
         gather_wood(day, p, wood_units(day))
 
@@ -435,7 +435,7 @@ def _fisher(day, p, season, run, flow) -> None:
     if s.get("net") and day.knows("net") and any(k in run for k in _shoals(day)):
         for pid in river_parcels(day)[:1]:
             p.add("b", {"do": "gather", "what": "net", "at": day.pname(pid)}, 2)
-    _set_traps(day, p, season, int(s["weir_traps"] if _weir(day, day.members[0])[0] else s["traps"]), flow)
+    _set_traps(day, p, season, int(s["weir_traps"] if _weir(day, day.members[0]) else s["traps"]), flow)
     _set_net(day, p, season, flow)
     if day.role == 1:
         gather_wood(day, p, wood_units(day))
@@ -455,11 +455,11 @@ def _mend_weir(day, p, flow) -> None:
     """The weir mended, a level of its worst section an act (2 units and a timber, weir.repair), by the household that holds it,
     on any night the river is not in spate or flood (a mend torn out tonight is work lost): the members after the head first, then
     the head, at most `mend_most` acts each, until it is sound or the timber to hand runs out. Every member reckons the same split."""
-    bid, b = _weir(day, day.members[0])
+    bid = _weir(day, day.members[0])
     if bid is None or flow in ("spate", "flood"):
         return
-    short = sum(5 - int(sc["level"]) for sc in WMI.sections(b))
-    short = min(short, int(day.reach("timber")) + (1 if b.get("mending") else 0))
+    short = sum(5 - int(sc["level"]) for sc in WMI.sections(day.w, bid))
+    short = min(short, int(day.reach("timber")) + (1 if BL.kept(day.w, bid, "mending") else 0))
     if short <= 0:
         return
     most = int(day.s["mend_most"])

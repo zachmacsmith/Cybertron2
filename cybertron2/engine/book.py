@@ -224,8 +224,8 @@ def _state_bare(st) -> str:
 
 # ---------------------------------------------------------------------------------------------------------------------- targets
 def _home(w, hh, node) -> str | None:
-    bs = [b for b in sorted(w.s["buildings"]) if w.s["buildings"][b]["node"] == node and _holds(w, hh, b)]
-    beds = [b for b in bs if (w.s["buildings"][b].get("fittings") or {}).get("beds")]
+    bs = [b for b in sorted(BL.ids(w, node)) if _holds(w, hh, b)]
+    beds = [b for b in bs if BL.fitted(w, b, "beds")]
     return (beds or bs or [None])[0]
 
 
@@ -238,10 +238,8 @@ def _building(w, node, words) -> str | None:
     if not t:
         return None
     best = None
-    for bid, b in sorted(w.s["buildings"].items()):
-        if b["node"] != node:
-            continue
-        nm = b["name"].lower()
+    for bid in sorted(BL.ids(w, node)):
+        nm = BL.name_of(w, bid).lower()
         for v in (nm, nm.removeprefix("the ")):
             if v and v in t and (best is None or len(v) > best[0]):
                 best = (len(v), bid)
@@ -253,9 +251,8 @@ def target(w, hh, node, words, goods=()) -> dict:
     "proc"?}. A smokehouse named alone is its racks; "the salting tub" or "salt" is salting at the house named, or at home."""
     t = str(words or "").strip().lower()
     bid = _building(w, node, t)
-    b = w.s["buildings"].get(bid) if bid else None
-    smoke = [x for x in sorted(w.s["buildings"]) if w.s["buildings"][x]["node"] == node and _holds(w, hh, x)
-             and (w.s["buildings"][x].get("fittings") or {}).get("smoke racks")]
+    racks = bool(bid) and BL.exists(w, bid) and bool(BL.fitted(w, bid, "smoke racks"))
+    smoke = [x for x in sorted(BL.ids(w, node, fitting="smoke racks")) if _holds(w, hh, x)]
     salted = any(g in ("salt fish", "salt meat") for g in goods)
     if any(k in t for k in ("tub", "brine", "salting", "barrel")) or t in ("salt", "salt them", "salt it"):
         return {"bid": bid or _home(w, hh, node), "kind": "tub", "proc": "salting"}
@@ -263,8 +260,8 @@ def target(w, hh, node, words, goods=()) -> dict:
         return {"bid": bid or (smoke[0] if smoke else None), "kind": "racks", "proc": "hard cure"}
     if "hearth" in t or "drying rack" in t:
         return {"bid": bid or _home(w, hh, node), "kind": "hearth", "proc": "hearth rack"}
-    if ("rack" in t or "smoke" in t or (b is not None and (b.get("fittings") or {}).get("smoke racks"))) and "store" not in t:
-        return {"bid": bid if b is not None and (b.get("fittings") or {}).get("smoke racks") else (smoke[0] if smoke else None),
+    if ("rack" in t or "smoke" in t or racks) and "store" not in t:
+        return {"bid": bid if racks else (smoke[0] if smoke else None),
                 "kind": "racks", "proc": "hard cure" if salted else "keeping smoke"}
     if t in SELF_NAMES["hands"]:                                               # one's own words (data.SELF_NAMES, L-189)
         return {"bid": None, "kind": "hands"}
@@ -373,7 +370,7 @@ def _own_place(here, v) -> None:
             raise Refused("your household has no " + {"racks": "smoke racks", "tub": "house to salt in", "hearth": "hearth"}[tg["kind"]] + " here")
         raise Refused(f"could not read the place {v!r} ({PLACE_FORM})")
     if not _holds(w, hh, bid) and bid not in here.homes_here():
-        raise Refused(f"{w.s['buildings'][bid]['name']} is not your household's")
+        raise Refused(f"{BL.name_of(w, bid)} is not your household's")
 
 
 def cond(here, x, field):
@@ -467,7 +464,7 @@ def cond_holds(w, hh, node, c, name, who=None) -> bool:
         return {"done": s["done"] > 1e-6, "in process": s["in process"] > 1e-6, "fire out": bool(s["fire out"])}[c["state"]]
     if "under" in c or "over" in c:
         if bid is not None:
-            q = sum(float(w.goods(w.s["buildings"][bid]["stock"]).get(i, 0.0)) for i in gs)
+            q = sum(float(w.goods(BL.store_of(w, bid)).get(i, 0.0)) for i in gs)
         else:
             q = sum(_store_have(w, hh, node, i) for i in gs)
         return q < float(c["under"]) if "under" in c else q > float(c["over"])
@@ -477,8 +474,7 @@ def cond_holds(w, hh, node, c, name, who=None) -> bool:
         if tg.get("kind") in ("racks", "tub", "hearth") or PROC.states(w, hh, bid).get("room", 0) or PROC.states(w, hh, bid).get("full"):
             s = PROC.states(w, hh, bid)
             return bool(s["full"]) if "full" in c else s["room"] > 1e-6
-        b = w.s["buildings"][bid]
-        room = BL.room_for(b, w.goods(b["stock"]), gs[0] if gs else "firewood")
+        room = BL.room(w, bid, gs[0] if gs else "firewood")
         return room <= 1e-6 if "full" in c else room > 1e-6
     return False
 
@@ -894,10 +890,10 @@ def install(w) -> None:
 
 def _arrive(w, cid, item, q) -> None:
     c = w.s["containers"].get(cid) or {}
-    if c.get("kind") != "stock" or c.get("of") not in w.s["buildings"] or not q or float(q) <= 1e-9 or not w.s.get("books"):
+    if c.get("kind") != "stock" or not BL.exists(w, c.get("of")) or not q or float(q) <= 1e-9 or not w.s.get("books"):
         return
     bid = c["of"]
-    node = w.s["buildings"][bid]["node"]
+    node = BL.node_of(w, bid)
     for cl in w.claims_on(("building", bid)):
         hh = cl["claimant"]
         if hh not in w.s["institutions"] or "withdrawal" not in cl["rights"]:
@@ -911,10 +907,9 @@ def _arrive(w, cid, item, q) -> None:
                 continue
             tg = target(w, hh, node, r.get("in"), (item,))
             if tg["kind"] in ("store", "racks") and tg.get("bid") and tg["bid"] != bid and _holds(w, hh, tg["bid"]):   # its store
-                dst = w.s["buildings"][tg["bid"]]
-                k = min(float(q), float(w.goods(cid).get(item, 0.0)), BL.room_for(dst, w.goods(dst["stock"]), item))
+                k = min(float(q), float(w.goods(cid).get(item, 0.0)), BL.room(w, tg["bid"], item))
                 if k > 1e-6:
-                    w.apply("transfer", node, src=cid, dst=dst["stock"], item=item, qty=round(k, 6))
+                    w.apply("transfer", node, src=cid, dst=BL.store_of(w, tg["bid"]), item=item, qty=round(k, 6))
             return
         return
 
@@ -930,7 +925,7 @@ def keeps(w, bid) -> list:
         for r in household_rules(w, hh):
             if r["rule"] != "keep" or not r.get("in"):
                 continue
-            tg = target(w, hh, w.s["buildings"][bid]["node"], r.get("in"), goods_of(w, head, r.get("goods")))
+            tg = target(w, hh, BL.node_of(w, bid), r.get("in"), goods_of(w, head, r.get("goods")))
             if tg.get("bid") != bid:
                 continue
             if tg["kind"] in ("racks", "tub", "hearth", "hands"):              # a processing container is no part of the sort
@@ -949,7 +944,7 @@ def holding(w, name, cid, item) -> list:
     hh = w.household_of(name)
     if c.get("kind") != "stock" or not hh or not _holds(w, hh, c["of"]):
         return []
-    node = w.s["buildings"][c["of"]]["node"]
+    node = BL.node_of(w, c["of"])
     out = []
     for r in household_rules(w, hh):
         if r["rule"] != "keep" or r.get("at least") in (None, ""):
@@ -987,7 +982,7 @@ def held(w, name, cid, item) -> float:
     hh = w.household_of(name)
     if not hh or not _holds(w, hh, c["of"]):
         return 0.0
-    node = w.s["buildings"][c["of"]]["node"]
+    node = BL.node_of(w, c["of"])
     out = 0.0
     for r in household_rules(w, hh):
         if r["rule"] != "keep" or r.get("at least") in (None, ""):
@@ -1123,8 +1118,8 @@ def seen(w, hh, which) -> bool:
 
 
 def _store_have(w, hh, node, item) -> float:
-    return sum(float(w.goods(b["stock"]).get(item, 0.0)) for bid, b in sorted(w.s["buildings"].items())
-               if b["node"] == node and _holds(w, hh, bid) and b.get("stock") in w.s["containers"])
+    return sum(float(w.goods(BL.store_of(w, bid)).get(item, 0.0)) for bid in sorted(BL.ids(w, node))
+               if _holds(w, hh, bid) and BL.store_of(w, bid) in w.s["containers"])
 
 
 # ---------------------------------------------------------------------------------------------------------------------- the spare units' day

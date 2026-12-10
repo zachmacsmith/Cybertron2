@@ -112,9 +112,10 @@ def test_a_set_snare_catches_with_nobody_there_can_be_robbed_and_ends_after_its_
 def test_doors_and_fences_stop_what_their_gaps_stop(generated):  # noqa: F811
     wattle, stone = {"structure": "wattle", "condition": 2}, {"structure": "stone", "condition": 2}
     damaged = {"structure": "stone", "condition": 1}
-    assert not WGR.gaps_pass(wattle, "fox") and WGR.gaps_pass(wattle, "stoat") and WGR.gaps_pass(wattle, "rats")
-    assert not WGR.gaps_pass(stone, "stoat") and WGR.gaps_pass(stone, "rats")
-    assert WGR.gaps_pass(damaged, "stoat") and not WGR.gaps_pass(damaged, "fox")
+    s = {"buildings": {"wattle": wattle, "stone": stone, "damaged": damaged}}
+    assert not WGR.gaps_pass(s, "wattle", "fox") and WGR.gaps_pass(s, "wattle", "stoat") and WGR.gaps_pass(s, "wattle", "rats")
+    assert not WGR.gaps_pass(s, "stone", "stoat") and WGR.gaps_pass(s, "stone", "rats")
+    assert WGR.gaps_pass(s, "damaged", "stoat") and not WGR.gaps_pass(s, "damaged", "fox")
     import random
     w, _ = _summer_world(generated)
     pid = _fields(w)[0]
@@ -125,10 +126,9 @@ def test_doors_and_fences_stop_what_their_gaps_stop(generated):  # noqa: F811
 def test_stores_keep_out_what_their_fittings_stop():
     # u5 §5 (W-99): what a granary keeps off is its space's exposure now (stores.SPACES), not a stop, so it is not counted twice
     from cybertron2.engine.features.stores import api as SR
-    gran = {"fittings": {"granary": 1}}
-    dog = {"fittings": {"dog": 1}}
-    assert WVE._stops(gran, "rats") == 1.0 and SR.exposure("granary", "rats") < SR.exposure("floor", "rats")
-    assert WVE._stops(dog, "rats") < 1.0 and WVE._stops(dog, "wild boar") < 1.0
+    s = {"buildings": {"gran": {"stock": "s:1", "fittings": {"granary": 1}}, "dog": {"stock": "s:2", "fittings": {"dog": 1}}}}
+    assert WVE._stops(s, "gran", "rats") == 1.0 and SR.exposure("granary", "rats") < SR.exposure("floor", "rats")
+    assert WVE._stops(s, "dog", "rats") < 1.0 and WVE._stops(s, "dog", "wild boar") < 1.0
 
 
 def test_the_stoat_takes_hens_through_a_shut_wattle_door_and_not_a_mended_stone_one(generated):  # noqa: F811
@@ -155,10 +155,9 @@ def test_the_stoat_takes_hens_through_a_shut_wattle_door_and_not_a_mended_stone_
 
 
 def test_a_cat_or_an_owl_keeps_the_mice_off_a_store_and_a_dog_keeps_cats_away():
-    b = {"stock": "s:1", "_id": "b1", "fittings": {}}
     class W:
-        s = {"containers": {"s:1": {"goods": {"cat": 1}}}, "wild": {"nests": {"b1": 3}}}
-    assert WVE._stops(b, "voles and mice", W()) < 0.5 and WVE._stops(b, "wild boar", W()) == 1.0
+        s = {"buildings": {"b1": {"stock": "s:1", "fittings": {}}}, "containers": {"s:1": {"goods": {"cat": 1}}}, "wild": {"nests": {"b1": 3}}}
+    assert WVE._stops(W(), "b1", "voles and mice") < 0.5 and WVE._stops(W(), "b1", "wild boar") == 1.0
     assert WK.STORE_STOPS["cat"]["in_store"] and WK.CAT["settle_p"] > 0
 
 

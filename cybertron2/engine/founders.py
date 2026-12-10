@@ -20,6 +20,7 @@ from cybertron2.engine.features.gear import api as GE
 from cybertron2.engine import learning as LR
 from cybertron2.engine import lore as LO
 from cybertron2.engine.features.processing import api as PROC
+from cybertron2.engine.features.building import api as BL
 from cybertron2.engine.features.stores import stores as SR
 from cybertron2.engine.data import CROPS
 from cybertron2.engine.data import CROP_OF
@@ -284,7 +285,7 @@ def HH4(c):
     for f in ("granary", "bins"):
         n = int((b.get("fittings") or {}).get(f, 0))
         if n:
-            return head + f" The {'granary floor' if f == 'granary' else 'bins'} at {b.get('name', 'home')} hold about {SR._cap(f, b, n):g} kilos."
+            return head + f" The {'granary floor' if f == 'granary' else 'bins'} at {b.get('name', 'home')} hold about {BL.space_cap(f, b, n):g} kilos."
     return head
 
 
@@ -1305,7 +1306,7 @@ def BU3(c):
     for f, n in (b.get("fittings") or {}).items():
         if f in SR.SPACES and f in STORES["order"]:
             try:
-                cap = SR._cap(f, b, int(n))
+                cap = BL.space_cap(f, b, int(n))
             except Exception:
                 continue
             bits.append(f"{STORES['words'][f][0].removeprefix('the ')} about {cap:g} kilos")

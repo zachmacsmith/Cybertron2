@@ -17,6 +17,7 @@ from __future__ import annotations
 import math
 
 from cybertron2.engine import minds as MD
+from cybertron2.engine import packages as PKG
 from cybertron2.engine.amounts import show
 from cybertron2.engine.data import COVERS, EDIBLE, FITTINGS, ITEMS, LINES, MONUMENTS, ROOMS, SPACE, STORES, TIERS, TIER_ORDER
 from cybertron2.engine.features.stores import api as SR
@@ -116,15 +117,23 @@ def ground_free(pid, p, buildings) -> int:
 
 
 # ---------------------------------------------------------------------- storage (D2-155; u5: stores.py)
-def weight_of(item) -> float:
-    return float(ITEMS.get(item, {}).get("weight", 1))
+def space_of(b) -> dict:
+    """A building's floor as the sort reads it (stores.portions, DA-25 item 1b): its fittings, its footprint, its floor, the floor
+    above its ground storey, and the floor its fittings leave open."""
+    return {"fittings": dict(b.get("fittings") or {}), "footprint": footprint(b), "floor": floor(b), "upper": floor(b) - floor(b, 1),
+            "open": floor(b) - fitting_spaces(b)}
 
 
-def stacked_weight(item) -> float:
-    """What a unit of a good takes of free floor, as loose weight: goods stacked by the wall (fuel, straw, hay, stone) take less than
-    their kilograms (STORES `stack`: kg a space stacked, against `floor` loose; D2-288's handling units, W-97)."""
-    st = (STORES.get("stack") or {}).get(item)
-    return weight_of(item) * (float(STORES["floor"]) / float(st) if st else 1.0)
+def space(x, bid) -> dict:
+    """A building's floor as the sort reads it, by its id (space_of)."""
+    return space_of(BD._rec(x, bid))
+
+
+def space_cap(name, b, n) -> float:
+    """What n of a store space hold in a building given as a record (a world file's: the founders' lines), in kilograms: its floor
+    read only as far as the space's row asks."""
+    by = SR.SPACES[name]["by"]
+    return SR.space_cap(name, {"footprint": footprint(b)} if by == "footprint" else {"floor": floor(b)} if by == "floor" else {}, n)
 
 
 def stores(b) -> list:
@@ -132,13 +141,13 @@ def stores(b) -> list:
     if exempt(b):
         return []
     fit = b.get("fittings") or {}
-    return [(name, "kg", SR.space_cap(name, b, int(fit[name]))) for name in SR.SPACE_ORDER if int(fit.get(name, 0) or 0) and name in FITTINGS]
+    return [(name, "kg", SR.space_cap(name, space_of(b), int(fit[name]))) for name in SR.SPACE_ORDER if int(fit.get(name, 0) or 0) and name in FITTINGS]
 
 
 def alloc(b, goods, book=None) -> dict:
     """Where its goods lie (u5 §4: stores.portions): {"stores": {store or container: kg}, "floor_weight": kg loose and what found no
     room, "floor_spaces": the floor that takes (with the containers' own), "on_floor": {item: qty}, "portions": the sort}."""
-    pt = SR.portions(b, goods, book)
+    pt = SR.portions(space_of(b), goods, book)
     used = {k: v for k, v in pt["used"].items() if k not in ("floor", "upper floor")}
     on = {}
     for x in pt["portions"]:
@@ -146,7 +155,7 @@ def alloc(b, goods, book=None) -> dict:
             on[x["item"]] = on.get(x["item"], 0.0) + x["qty"]
     for i, q in pt["left"].items():
         on[i] = on.get(i, 0.0) + q
-    weight = pt["floor_kg"] + sum(q * stacked_weight(i) for i, q in pt["left"].items())
+    weight = pt["floor_kg"] + sum(q * SR.stacked_weight(i) for i, q in pt["left"].items())
     spaces = int(math.ceil(weight / float(STORES["floor"]) - 1e-9)) + int(math.ceil(SR.container_spaces(goods) - 1e-9))
     return {"stores": used, "floor_weight": round(weight, 6), "floor_spaces": spaces, "on_floor": on, "portions": pt,
             "left": pt["left"]}
@@ -160,7 +169,7 @@ def free_floor(b, goods=None) -> int:
 
 
 def camp_weight(goods) -> float:
-    return sum(float(q) * stacked_weight(i) for i, q in (goods or {}).items() if q > 1e-9)
+    return sum(float(q) * SR.stacked_weight(i) for i, q in (goods or {}).items() if q > 1e-9)
 
 
 def fits(b, goods) -> bool:
@@ -174,7 +183,7 @@ def fits(b, goods) -> bool:
 def room_for(b, goods, item) -> float:
     """How much more of a good its stores and free floor can take."""
     if b.get("structure") == "camp":                                        # D4-84
-        wt = stacked_weight(item)
+        wt = SR.stacked_weight(item)
         return max(0.0, float(SPACE["camp_store"]) - camp_weight(goods)) / wt if wt > 0 else float("inf")
     if exempt(b):
         return float("inf")
@@ -215,6 +224,27 @@ def full_words(b, goods, item) -> str:
     else:
         bits.append("no floor is free: the fittings take it all")
     return "; ".join(bits)
+
+
+def _goods(x, bid) -> dict:
+    """What a building's store holds, read through x (a place view, a World)."""
+    return x.stock(bid) if BD._view(x) else x.goods(BD.store_of(x, bid))
+
+
+def room(x, bid, item) -> float:
+    """How much more of a good a building's store and free floor can take (its id: DA-25 R1)."""
+    return room_for(BD._rec(x, bid), _goods(x, bid), item)
+
+
+def full_note(here, bid, item, q) -> str:
+    """Into a building's store that cannot hold all of q: what went in, and that the rest lies outside its door (D2-155); "" when
+    it holds it all."""
+    b = BD._rec(here, bid)
+    left = room_for(b, _goods(here, bid), item)
+    if left + 1e-9 >= q:
+        return ""
+    return (f" ({show(left)} {item} went into {b['name']}; it is full ({full_words(b, _goods(here, bid), item)}), and the rest goes into "
+            "the household's next store here with room, else lies outside its door)")                    # u5 §4; store_rules D3
 
 
 def space_words(b, goods) -> str:
@@ -317,13 +347,13 @@ def _levels(get) -> bool:
     return bool("wild" in (get("packs") or []) if v is None else v)
 
 
-def level(b) -> int:
-    """A building's level of condition: its own, else read from its coarse condition (2 sound, 1 holed, 0 ruined)."""
+def level_of(b) -> int:
+    """A building's level of condition, read off its record (state.level asks it by id)."""
     return int(b["level"]) if b.get("level") is not None else LEVEL_OF_COND.get(int(b.get("condition", 2)), 5)
 
 
 def level_word(b) -> str:
-    return (CAMP_LEVELS if b.get("structure") == "camp" else LEVELS).get(level(b), "damaged")
+    return (CAMP_LEVELS if b.get("structure") == "camp" else LEVELS).get(level_of(b), "damaged")
 
 
 def set_level(w, node, bid, lv, why=None) -> None:
@@ -333,6 +363,16 @@ def set_level(w, node, bid, lv, why=None) -> None:
     if b.get("structure") == "camp":
         lv = 5 if lv >= 5 else (2 if lv >= 1 else 0)
     BD.at_level(w, node, bid, lv)
+
+
+def burnt(w, node, bid, damage) -> None:
+    """A fire in a building (a house fire, a smokehouse's): in levels, to holed or worse (brief 4 §3); else its condition down by the
+    damage (D2-49)."""
+    b = BD._rec(w, bid)
+    if b.get("level") is not None:
+        set_level(w, node, bid, min(level_of(b), 2) - (int(damage) - 1))
+    else:
+        BD.lost_condition(w, node, bid, damage)
 
 
 def repair_need(b) -> dict:
@@ -501,13 +541,53 @@ def entered(w, name) -> set:
     return out
 
 
-def vaulted(b, goods) -> dict:
-    """What lies in its vault: safe from fire (D2-49)."""
+def sound(x, bid) -> bool:
+    """Whether a building is sound, with nothing to mend: a monument by its own measure (its kind's `sound`: a weir's sections),
+    else at the top level."""
+    fn = PKG.keyed("monuments", BD.kept(x, bid, "monument")).get("sound")
+    ok = fn(x, bid) if fn else None
+    return BD.level(x, bid) >= 5 if ok is None else ok
+
+
+def vaulted(w, bid) -> dict:
+    """What lies in a building's vault: safe from fire (D2-49)."""
     out = {}
-    for x in alloc(b, goods)["portions"]["portions"]:
+    for x in alloc(BD._rec(w, bid), _goods(w, bid))["portions"]["portions"]:
         if x["kind"] == "vault":
             out[x["item"]] = out.get(x["item"], 0.0) + x["qty"]
     return out
+
+
+# A building's own gaps (brief 2 §4): by its structure, and a damaged building's one size larger; the sizes from the smallest.
+GAPS = {"structure": {"wattle": "small", "timber": "small", "stone": "tiny", "camp": "large"}, "damaged": 1}
+GAP_SIZES = ("tiny", "small", "medium", "large")
+
+
+def gaps(x, bid) -> str:
+    """The largest gap in a building's walls (brief 2 §4): its structure's (wattle and timber small, stone tiny), in levels (brief 4
+    §3) as built through worn, a size larger gappy (never past small), large holed, "open" failing (anything gets in); without levels
+    a damaged building's a size larger."""
+    b = BD._rec(x, bid)
+    bg = GAPS["structure"].get(b.get("structure"), "small")
+    if b.get("level") is not None:
+        lv = int(b["level"])
+        if lv <= 1:
+            return "open"
+        if lv == 2:
+            bg = "large"
+        elif lv == 3:
+            bg = GAP_SIZES[min(GAP_SIZES.index("small"), GAP_SIZES.index(bg) + 1)]
+    elif int(b.get("condition", 2)) < 2:
+        bg = GAP_SIZES[min(len(GAP_SIZES) - 1, GAP_SIZES.index(bg) + int(GAPS["damaged"]))]
+    return bg
+
+
+def bedless(x, bid) -> bool:
+    """Whether a house built here has no beds yet, so no one can sleep there: one built in the run, done, not a camp, a monument or
+    a work-house (a smokehouse, a salt house: 5 §4)."""
+    b = BD._rec(x, bid)
+    return (not b["fittings"].get("beds") and b.get("built_day") is not None and not b.get("unfinished") and b.get("structure") != "camp"
+            and not b.get("monument") and not any(b["fittings"].get(f_) for f_ in ("smoke racks", "brine pan")))
 
 
 def stall_share(h, held, head) -> tuple:

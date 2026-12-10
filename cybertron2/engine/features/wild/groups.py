@@ -3,12 +3,12 @@
 from __future__ import annotations
 
 from cybertron2.engine.owners import dead as DE
+from cybertron2.engine.features.building import api as BL
 from cybertron2.engine.features.herding import api as HG
 import math
 import numpy as np
 from cybertron2.engine.features.farming import api as FM
 from cybertron2.engine.features.wild.kinds import CARCASS_PULL
-from cybertron2.engine.features.wild.kinds import GAPS
 from cybertron2.engine.features.wild.kinds import LEADERS
 from cybertron2.engine.features.wild.kinds import LEFT_OUT
 from cybertron2.engine.features.wild.kinds import WARY
@@ -49,7 +49,7 @@ def _raid_words(w, t, tgt) -> dict:
     if t.get("what") == "left out":
         c = w.s["containers"].get(tgt) or {}
         bid = c.get("in") or c.get("door")
-        return {"house": (w.s["buildings"].get(bid) or {}).get("name")}
+        return {"house": BL.name_of(w, bid) if bid and BL.exists(w, bid) else None}
     return {}
 
 
@@ -68,13 +68,13 @@ def _targets(w, node, t) -> list:
                 and not h.get("with") and HG.head(h) > 0]
     if what in ("items", "hens"):
         items = _items_of(t.get("items", ["hen"])) if isinstance(t, dict) else ["hen"]
-        return [(bid, b["parcel"]) for bid, b in sorted(w.s["buildings"].items()) if b.get("node") == node and b.get("stock")
-                and any(float((w.s["containers"].get(b["stock"], {}).get("goods") or {}).get(i, 0)) >= 1 for i in items)]
+        return [(bid, BL.parcel_of(w, bid)) for bid in sorted(BL.ids(w, node)) if BL.store_of(w, bid)
+                and any(float((w.s["containers"].get(BL.store_of(w, bid), {}).get("goods") or {}).get(i, 0)) >= 1 for i in items)]
     if what == "res":
         return [(pid, pid) for pid, par in sorted(w.s["parcels"].items()) if par["node"] == node and par["cover"] in (t.get("covers") or [])
                 and float(((par.get("res") or {}).get(t["res"]) or {}).get("S", 0)) > 1.0]
     if what == "left out":                                                # food left out at a house's door (brief 4 §4.1), and
-        return [(cid, w.s["buildings"][c.get("door") or c["in"]]["parcel"])  # a rack inside, reached as the store is (4c §6.2)
+        return [(cid, BL.parcel_of(w, c.get("door") or c["in"]))            # a rack inside, reached as the store is (4c §6.2)
                 for cid, c in WVE._left_out(w, node) + WVE._racks_in(w, node)]
     if what == "carcass":                                                 # the dead lying open, or shallow for a digger (brief 3 §3)
         return [(cid, c["parcel"]) for cid, c in WCA._dead_at(w, node, t if isinstance(t, dict) else {})]
@@ -109,24 +109,14 @@ def _answer(rng, g, np_, scare, bold=0.0):
 SIZE_ORDER = ("tiny", "small", "medium", "large")
 
 
-def gaps_pass(b, kind) -> bool:
-    """Whether a kind gets through a building's own gaps (brief 2 §4): its structure's gaps (wattle and timber small, stone tiny; a
-    damaged building one size larger) against the smallest gap the kind passes."""
+def gaps_pass(x, bid, kind) -> bool:
+    """Whether a kind gets through a building's own gaps (brief 2 §4): the largest gap in its walls (building's answer: by its
+    structure and its state) against the smallest gap the kind passes."""
     kg = ((RESOURCES.get(kind) or {}).get("body") or {}).get("gap")
     if kg not in SIZE_ORDER:
         return False
-    bg = GAPS["structure"].get(b.get("structure"), "small")
-    if b.get("level") is not None:                                         # in levels (brief 4 §3): as built through worn; a size
-        lv = int(b["level"])                                               # larger gappy; large (the fox, a dog) holed; anything
-        if lv <= 1:                                                        # failing
-            return True
-        if lv == 2:
-            bg = "large"
-        elif lv == 3:                                                       # gappy: a size larger, never fox-sized (only holed is)
-            bg = SIZE_ORDER[min(SIZE_ORDER.index("small"), SIZE_ORDER.index(bg) + 1)]
-    elif int(b.get("condition", 2)) < 2:
-        bg = SIZE_ORDER[min(len(SIZE_ORDER) - 1, SIZE_ORDER.index(bg) + int(GAPS["damaged"]))]
-    return SIZE_ORDER.index(kg) <= SIZE_ORDER.index(bg)
+    bg = BL.gaps(x, bid)
+    return bg == "open" or SIZE_ORDER.index(kg) <= SIZE_ORDER.index(bg)
 
 
 def _fenced(w, pid, np_, rng, kind=None) -> bool:
@@ -176,7 +166,7 @@ def _raid(w, g, np_, kind, t, tgt, parcel, scare, rng) -> dict:
     if what == "left out":                                                # food at a door: taken as it lies (brief 4 §4.1)
         c = w.s["containers"].get(tgt) or {}
         took = 0.0
-        if c.get("in") in w.s["buildings"] and not _gets_in(w, c["in"], kind, rng):   # inside: only as into the store (4c §6.2)
+        if c.get("in") and BL.exists(w, c["in"]) and not _gets_in(w, c["in"], kind, rng):   # inside: only as into the store (4c §6.2)
             return {"took": 0}
         for item in LEFT_OUT["items"]:
             q = float((c.get("goods") or {}).get(item, 0.0))
@@ -210,10 +200,10 @@ def _raid(w, g, np_, kind, t, tgt, parcel, scare, rng) -> dict:
                 g["seen_herd"] = {"hid": hid, "parcel": hp, "day": w.d}
         return {"ate": round(ate, 4), **out}
     if what in ("items", "hens"):
-        b = w.s["buildings"][tgt]
+        st = BL.store_of(w, tgt)
         if t.get("door", False) and not _gets_in(w, tgt, kind, rng):
             return {"took": 0}
-        goods = w.s["containers"][b["stock"]].get("goods") or {}
+        goods = w.s["containers"][st].get("goods") or {}
         took = 0.0
         for item in _items_of(t.get("items")):
             have = float(goods.get(item, 0))
@@ -225,7 +215,7 @@ def _raid(w, g, np_, kind, t, tgt, parcel, scare, rng) -> dict:
             else:
                 k = round(have * min(0.5, float(t.get("share", 0.01)) * g["n"] * met), 4)
             if k >= (1 if t.get("heads") else 1e-4):
-                w.apply("destroy", node, src=b["stock"], item=item, qty=k, why=f"taken by {WL._a(kind)}")
+                w.apply("destroy", node, src=st, item=item, qty=k, why=f"taken by {WL._a(kind)}")
                 took += k
         return {"took": round(took, 4), **({"hens": took} if "hen" in _items_of(t.get("items")) else {})}
     if what == "res":
@@ -241,7 +231,7 @@ def _gets_in(w, bid, kind, rng) -> bool:
     """Whether a kind that comes for what is inside a house gets in tonight: through its gaps (a holed house for a fox, brief 4 §3),
     else by the door, seldom when shut up for the night, often when left (D2-207)."""
     shut = int(((w.s["wild"].get("shut") or {}).get(bid) or {}).get("day", -9)) == w.d
-    passes = gaps_pass(w.s["buildings"][bid], kind)                         # the building's own gaps against the kind's (§4)
+    passes = gaps_pass(w, bid, kind)                                         # the building's own gaps against the kind's (§4)
     return rng.random() < (0.9 if passes else (0.02 if shut else 0.6))
 
 
@@ -264,8 +254,8 @@ def _raidable(w, node) -> bool:
         return True
     if _fields(w, node):
         return True
-    if any(b.get("node") == node and b.get("stock") and any(float(q) > 0 for q in ((w.s["containers"].get(b["stock"]) or {}).get("goods")
-                                                                                 or {}).values()) for b in w.s["buildings"].values()):
+    if any(BL.store_of(w, bid) and any(float(q) > 0 for q in ((w.s["containers"].get(BL.store_of(w, bid)) or {}).get("goods")
+                                                               or {}).values()) for bid in BL.ids(w, node)):
         return True
     return bool(TH.open_dead(w, node))
 
@@ -408,7 +398,7 @@ def _groups(w, m, st) -> dict:
                 scare = seen.get("scare") if seen else None
                 if scare is None and t.get("what") == "herd" and w.s["herds"][tgt].get("watched") == w.d:
                     scare = "herding"                                      # people with the herd: a watch of a kind
-                if scare is None and t.get("what") in ("items", "hens") and (w.s["buildings"][tgt].get("fittings") or {}).get("dog"):
+                if scare is None and t.get("what") in ("items", "hens") and BL.fitted(w, tgt, "dog"):
                     scare = "dog"
                 if gap != parcel and watch.get(gap):                       # met at the gap they come through (L3)
                     gw = watch[gap]
@@ -665,12 +655,12 @@ def _groups(w, m, st) -> dict:
 def shut(here) -> str:
     """Shutting up one's house and store for the night (the doors wedged, the gaps stopped): whatever comes for what is inside, a fox
     for the hens or a sounder for the grain, finds it shut (a target row's `door`)."""
-    homes = [b for b in here._w.homes(here.name) if here._w.s["buildings"][b].get("stock")]
+    homes = [b for b in here._w.homes(here.name) if BL.store_of(here._w, b)]
     if not homes:
         return "You have no store to shut up."
     for b in homes:
         here.apply("set_wild", path=["shut", b], value={"day": here.day, "by": here.name})
-    hens = any(float((here._w.s["containers"].get(here._w.s["buildings"][b]["stock"], {}).get("goods") or {}).get("hen", 0)) >= 1 for b in homes)
+    hens = any(float((here._w.s["containers"].get(BL.store_of(here._w, b), {}).get("goods") or {}).get("hen", 0)) >= 1 for b in homes)
     return "You shut " + ("the hens and " if hens else "") + "the store up for the night, the doors wedged and the gaps stopped."
 
 
@@ -685,8 +675,8 @@ def pick_scare(here, y, a=None) -> dict:
 
     def have(s):
         if s.get("home_fittings"):
-            return any(any(here._w.s["buildings"][b]["fittings"].get(f) for f in s["home_fittings"]) for b in here._w.homes(here.name)
-                       if here._w.s["buildings"][b]["node"] == here.node)
+            return any(any(BL.fitted(here._w, b, f) for f in s["home_fittings"]) for b in here._w.homes(here.name)
+                       if BL.node_of(here._w, b) == here.node)
         return all(KN.available(here, i) + 1e-9 >= float(q) for i, q in (s.get("uses") or {}).items())
     if named:                                                             # the scare one named, or why not
         s = named[0]

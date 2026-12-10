@@ -81,10 +81,10 @@ RECORDS = {
                 "after": (6, False),                   # (w, parcel, parcel id, key, res, fields): after the rule's night
                 "nightly": (None, False)},             # a value: False for a rule its package's own night runs (the woods')
     "monuments": {"site": (5, False),                  # (here, mind, a, parcel id, row) -> {materials, units, rec}: its site, checked
-                  "upgrade": (6, False),               # (here, mind, a, party, building, to) -> words or None: its own upgrade
+                  "upgrade": (6, False),               # (here, mind, a, party, building id, to) -> words or None: its own upgrade
                   "repair": (3, False),                # (here, building id, skill) -> words: its own mending
-                  "sound": (1, False),                 # (building) -> bool: sound by its own measure
-                  "broke_signs": (1, False)},          # (building) -> (rows, context fields): its own signs of a break
+                  "sound": (2, False),                 # (here or World, building id) -> bool: sound by its own measure
+                  "broke_signs": (2, False)},          # (here or World, building id) -> (rows, context fields): its own signs of a break
 }
 
 # The hooks (QA-67): a slot that is a mapping {point: ref, or a tuple of refs}, each point declared once here with the positional
@@ -111,8 +111,8 @@ HOOKS = {
               "kill_reading": 1,       # (killer) -> (reading, expert's reading) or None: how a beast killed by it is read
               "practised": 1},         # (mind) -> set: readings a package gives one (a row's knows)
     "building": {"made": 1,             # (building as given) -> {field: value}: a package's own fields on a building made or raised
-                 "line": 2,             # (here, building) -> words: added to a building's line as anyone sees it
-                 "fitting_rate": 3},    # (here, building, fittings) -> factor: a rate on work at a building's fittings
+                 "line": 2,             # (here, building id) -> words: added to a building's line as anyone sees it
+                 "fitting_rate": 3},    # (here, building id, fittings) -> factor: a rate on work at a building's fittings
     "goods": {"created": 5,     # (w, container, item, before, after): goods made in or taken up into a container (the owner's
                                 # own records, lent to the hook inside its primitive)
               "destroyed": 5,   # (w, container, item, before, after): goods gone from a container

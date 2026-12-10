@@ -170,7 +170,7 @@ def test_a_surplus_is_smoked_at_the_racks_and_the_fire_tended_after(arms):
     assert any(r.startswith("By the household's rule 4: You moved") and "firewood" in r for r in out), out
     lots = PROC.lots(w.s["containers"], sh, done=False)
     assert lots and sum(PST.waiting_kg(c) for c in lots.values()) == pytest.approx(30, abs=0.5)
-    assert PROC.fuel_have(w.s["containers"], w.s["buildings"], sh) >= PROC.fuel_tonight(w.s["containers"], sh)
+    assert PROC.fuel_have(w, sh) >= PROC.fuel_tonight(w.s["containers"], sh)
     w.s["buildings"][sh]["smoke"]["tended"] = -1                               # a day on: the fire wants tending again
     out = play(w, [head], chores=True)[head]
     assert any("By the household's rule 2: You tended the fire" in r for r in out), out
@@ -270,7 +270,7 @@ def test_a_run_is_seen_at_the_water_only_at_three_heads_or_more(arms):
 def test_a_worn_weir_is_mended_by_its_household_split_among_them_and_not_on_a_spate_night(arms, monkeypatch):
     w = at_day(arms["high"], AUTUMN)
     b = w.s["buildings"]["marsh_weir"]
-    b["sections"] = [dict(sc, level=3) for sc in WMI.sections(b)]                          # six levels short
+    b["sections"] = [dict(sc, level=3) for sc in WMI.sections(w, "marsh_weir")]                          # six levels short
     monkeypatch.setattr(WB, "river_tonight", lambda day: "normal")
     marsh = household(w, "Marsh")
     mends = {m: sum(a.get("what") == "repair" for a in plan(w, m)) for m in marsh}
@@ -279,7 +279,7 @@ def test_a_worn_weir_is_mended_by_its_household_split_among_them_and_not_on_a_sp
     assert mends[w.head("Marsh")] <= min(mends[m] for m in marsh if m != w.head("Marsh") and w.s["people"][m]["stage"] == "adult")
     assert not any(a.get("what") == "repair" for a in plan(w, fisher(w, "Brook")))        # another household's weir
     play(w, marsh)
-    assert sum(int(sc["level"]) for sc in WMI.sections(w.s["buildings"]["marsh_weir"])) == 9 + sum(mends.values())
+    assert sum(int(sc["level"]) for sc in WMI.sections(w, "marsh_weir")) == 9 + sum(mends.values())
     monkeypatch.setattr(WB, "river_tonight", lambda day: "spate")
     assert not any(a.get("what") == "repair" for m in marsh for a in plan(w, m))
 
@@ -287,7 +287,7 @@ def test_a_worn_weir_is_mended_by_its_household_split_among_them_and_not_on_a_sp
 def test_the_weirs_traps_are_lifted_once_by_its_household(arms):
     from cybertron2.engine import things as TH
     w = at_day(arms["high"], AUTUMN)
-    cid = WMI._weir_trap_make(w, "marsh_weir", w.s["buildings"]["marsh_weir"])       # made the first night the weir stands
+    cid = WMI._weir_trap_make(w, "marsh_weir")       # made the first night the weir stands
     put_fish(w, cid, 2.0)
     marsh = household(w, "Marsh")
     for m in marsh:
