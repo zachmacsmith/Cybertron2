@@ -4,6 +4,40 @@ Zach's goal (DA-24): "An agent changing one feature should need to read that fea
 nothing else." Detail, commit by commit: `locality_queue.md` in this folder. Measures: `tools/arch_measure.feature_use`; the
 ceilings: `tests/test_arch_ownership.py`. Branch: claude/arch-overhaul.
 
+## Update, 10 Dec, 19:40 UTC: imports inside functions 246 -> 148
+
+Not a DA-25 item. Items 1, 2, 4 and 5b are at their recorded stop rules (QA-105), so I took a default (recorded on WA-21): lower the
+imports-inside-functions ceiling where an import closes no load-time cycle. Code moved, nothing else changed.
+
+- **Three batches, each its own build and check commit:**
+  - 246 -> 211: stores, farm, gear, and the wild's acts, groups, hunting and notices.
+  - 211 -> 176: seven core modules (signs, clocks, workable, knowledge, learning, here, world).
+  - 176 -> 148: book, twenty feature modules and five core modules.
+- **Checked for each batch:**
+  - every module imports cleanly as the first import in a fresh interpreter (274 modules);
+  - the behaviour check is identical on four worlds;
+  - no hoisted import rebinds a parameter or a local name.
+  - CI passed the first batch; the other two are running.
+- **Three traps found on the way. Each was reverted or worked around:**
+  - `data` loads the wild's rows and methods while it loads, so their imports of `data` stay inside.
+  - `renewal` resolves the packages' references while it loads, so woods' forests keeps its import inside.
+  - The journal freezes every upper-case table bound in a sign module. signs.py now reads `D.ITEMS` rather than binding `ITEMS`.
+    The first try at this batch changed all four worlds' hashes, and the behaviour check caught it.
+  - iface's `check` fills in parameters left `None` with its imports. Hoisting them would have broken it; reverted before commit.
+- **Why the 148 that remain stay:**
+
+| count | why it stays inside |
+|---|---|
+| 69 | it closes an import cycle |
+| 21 | founders (frozen, OA-14) |
+| 21 | a feature's interface, lazy by design |
+| 16 | tools and generators (landgen, specs, capacity) |
+| 13 | load-time or conditional: the data, renewal and iface cases above (11), stores' processing import and the journal's |
+| 5 | a sign module (the frozen-tables rule) |
+| 3 | in a `try` |
+
+  The 69 are the real coupling. Cutting them means moving a question between modules, not moving an import.
+
 ## Update, 10 Dec, 19:20 UTC: where each item stands
 
 No code since 15:40. The session was idle from about 15:40 to 19:15. CI is green on every code commit pushed today, including
