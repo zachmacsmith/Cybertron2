@@ -1,0 +1,2588 @@
+{
+"commit": "3cd436f260c93966b38728c374e8de93df3f3bff",
+"branch": "claude/arch-overhaul",
+"schema_version": 18,
+"top": [
+"acts",
+"agreements",
+"books",
+"buildings",
+"claims",
+"containers",
+"day",
+"events",
+"farming",
+"fuse_calls",
+"herds",
+"institutions",
+"know",
+"left",
+"life",
+"log",
+"mind",
+"nodes",
+"offers",
+"parcels",
+"people",
+"roads",
+"seq",
+"tag_seq",
+"today",
+"traces",
+"waters",
+"wild",
+"world_schema"
+],
+"today": [
+"_departed",
+"_floor",
+"admits",
+"awake",
+"book",
+"care",
+"care_by",
+"care_gift",
+"children_work",
+"day_seen",
+"day_watch",
+"drawn",
+"fights",
+"fire",
+"fled",
+"fuse",
+"green_cut",
+"guards",
+"heard",
+"joins",
+"learn",
+"left",
+"memory_done",
+"night_watch",
+"partner",
+"partners",
+"parties",
+"party_acts",
+"road",
+"route",
+"skipped_morning",
+"sleep",
+"soaked",
+"teach",
+"thefts",
+"travel",
+"travel_choices",
+"travel_morning",
+"try",
+"turned",
+"units",
+"watch",
+"worked"
+],
+"fields": {
+"nodes": [
+"name",
+"text",
+"unexplored",
+"xy"
+],
+"roads": [
+"a",
+"b",
+"days",
+"ends",
+"stretches",
+"terrain",
+"track",
+"way"
+],
+"parcels": [
+"adj",
+"clearing",
+"clearing_built",
+"cover",
+"ecosystem",
+"fence",
+"fight",
+"grazed",
+"ground",
+"height",
+"hunted",
+"land",
+"meeting",
+"name",
+"node",
+"res",
+"side",
+"size",
+"slaughter",
+"text",
+"was"
+],
+"buildings": [
+"boiled",
+"broke",
+"built_day",
+"changes",
+"condition",
+"description",
+"door",
+"fire",
+"fire_hit",
+"fire_out",
+"fitting_work",
+"fittings",
+"keeper",
+"lasts_until",
+"level",
+"level_since",
+"lines",
+"mending",
+"monument",
+"name",
+"node",
+"parcel",
+"raided",
+"rooms",
+"size",
+"smoke",
+"spoilt",
+"stock",
+"structure",
+"theft",
+"tier",
+"unfinished",
+"vermin",
+"warm",
+"works",
+"worn"
+],
+"herds": [
+"ate",
+"base_name",
+"births",
+"bulls",
+"count",
+"cows",
+"driven",
+"gone",
+"herders",
+"home",
+"hungry",
+"in_milk",
+"kind",
+"last_calf",
+"lost",
+"milked",
+"name",
+"node",
+"oxen",
+"pack",
+"parcel",
+"pos",
+"split_day",
+"split_of",
+"strayed_in",
+"tag",
+"watched",
+"with",
+"young"
+],
+"containers": [
+"beast",
+"birds",
+"body",
+"buried",
+"burnt",
+"by",
+"cached",
+"cairn",
+"cairn_by",
+"cairn_day",
+"catch",
+"caught",
+"cause",
+"crew",
+"day",
+"depth",
+"died",
+"door",
+"dug",
+"eaten",
+"goods",
+"grave",
+"hidden",
+"holders",
+"household",
+"in",
+"kind",
+"mass0",
+"node",
+"of",
+"on_road",
+"parcel",
+"pieces",
+"lot",
+"robbed",
+"robbed_by",
+"rot",
+"set",
+"stretch",
+"tag",
+"thing",
+"untaught",
+"wear"
+],
+"people": [
+"aim",
+"alive",
+"arrived",
+"arrived_by",
+"at",
+"ate_raw",
+"attack",
+"born",
+"born_line",
+"came_from",
+"cared",
+"chore_carry",
+"cause",
+"concerns",
+"crafts_first",
+"defence",
+"died",
+"father",
+"frailty",
+"gap_until",
+"guarded",
+"hands",
+"home_seen",
+"hunger",
+"interests",
+"livelihood",
+"messages",
+"missed",
+"model",
+"notes",
+"order",
+"parents",
+"partner",
+"pinned",
+"plan_next",
+"pregnant",
+"relations",
+"role",
+"sex",
+"slept_out",
+"stage",
+"tired",
+"trade",
+"transit",
+"walked",
+"widowed_of",
+"wounded"
+],
+"institutions": [
+"heir",
+"kind",
+"members",
+"model",
+"name",
+"offices",
+"order",
+"rules",
+"succession"
+],
+"claims": [
+"by",
+"claimant",
+"grounds",
+"joint",
+"of",
+"over",
+"plots",
+"rights",
+"since",
+"thing",
+"until"
+],
+"offers": [
+"by",
+"closed",
+"for",
+"get",
+"give",
+"lots",
+"node",
+"open",
+"taken",
+"to",
+"until"
+],
+"agreements": [
+"day",
+"legs",
+"made_by",
+"node",
+"offer",
+"parties",
+"seeded",
+"status",
+"witnesses"
+]
+},
+"nested": {
+"farming.crops": [
+"broken",
+"crop",
+"dead",
+"fallow_since",
+"fertility",
+"held_whole",
+"last_crop",
+"last_kind",
+"shares",
+"strip_dug",
+"strips",
+"works"
+]
+},
+"modules": {
+"cybertron2/engine/__init__.py": 1,
+"cybertron2/engine/__main__.py": 11,
+"cybertron2/engine/acting.py": 152,
+"cybertron2/engine/agreements.py": 466,
+"cybertron2/engine/amounts.py": 37,
+"cybertron2/engine/api.py": 188,
+"cybertron2/engine/book.py": 1418,
+"cybertron2/engine/branch.py": 178,
+"cybertron2/engine/chronicle.py": 149,
+"cybertron2/engine/clocks.py": 147,
+"cybertron2/engine/converse.py": 77,
+"cybertron2/engine/core.py": 136,
+"cybertron2/engine/craft_lines.py": 36,
+"cybertron2/engine/data.py": 959,
+"cybertron2/engine/day.py": 1189,
+"cybertron2/engine/errors.py": 9,
+"cybertron2/engine/evening.py": 227,
+"cybertron2/engine/exchange.py": 301,
+"cybertron2/engine/features/__init__.py": 3,
+"cybertron2/engine/features/bots/__init__.py": 1,
+"cybertron2/engine/features/bots/api.py": 11,
+"cybertron2/engine/features/bots/livelihood.py": 291,
+"cybertron2/engine/features/building/__init__.py": 2,
+"cybertron2/engine/features/building/acts.py": 665,
+"cybertron2/engine/features/building/api.py": 61,
+"cybertron2/engine/features/building/buildings.py": 523,
+"cybertron2/engine/features/building/fitting_wear.py": 82,
+"cybertron2/engine/features/building/night.py": 115,
+"cybertron2/engine/features/building/seed.py": 63,
+"cybertron2/engine/features/building/signs.py": 230,
+"cybertron2/engine/features/building/state.py": 295,
+"cybertron2/engine/features/building/words.py": 46,
+"cybertron2/engine/features/farming/__init__.py": 2,
+"cybertron2/engine/features/farming/api.py": 35,
+"cybertron2/engine/features/farming/farm.py": 1164,
+"cybertron2/engine/features/farming/package.py": 12,
+"cybertron2/engine/features/farming/signs.py": 253,
+"cybertron2/engine/features/farming/state.py": 366,
+"cybertron2/engine/features/farming/strips.py": 224,
+"cybertron2/engine/features/gear/__init__.py": 3,
+"cybertron2/engine/features/gear/acts.py": 63,
+"cybertron2/engine/features/gear/api.py": 46,
+"cybertron2/engine/features/gear/gear.py": 520,
+"cybertron2/engine/features/gear/package.py": 14,
+"cybertron2/engine/features/gear/place.py": 26,
+"cybertron2/engine/features/gear/state.py": 89,
+"cybertron2/engine/features/herding/__init__.py": 2,
+"cybertron2/engine/features/herding/api.py": 44,
+"cybertron2/engine/features/herding/herds.py": 572,
+"cybertron2/engine/features/herding/husbandry.py": 274,
+"cybertron2/engine/features/herding/place.py": 74,
+"cybertron2/engine/features/herding/road.py": 196,
+"cybertron2/engine/features/herding/rows.py": 14,
+"cybertron2/engine/features/herding/signs.py": 310,
+"cybertron2/engine/features/herding/state.py": 429,
+"cybertron2/engine/features/life/__init__.py": 2,
+"cybertron2/engine/features/life/api.py": 27,
+"cybertron2/engine/features/life/life.py": 620,
+"cybertron2/engine/features/life/package.py": 10,
+"cybertron2/engine/features/life/place.py": 26,
+"cybertron2/engine/features/processing/__init__.py": 2,
+"cybertron2/engine/features/processing/api.py": 31,
+"cybertron2/engine/features/processing/process.py": 606,
+"cybertron2/engine/features/processing/state.py": 162,
+"cybertron2/engine/features/roads/__init__.py": 2,
+"cybertron2/engine/features/roads/api.py": 43,
+"cybertron2/engine/features/roads/roads.py": 640,
+"cybertron2/engine/features/roads/seed.py": 20,
+"cybertron2/engine/features/roads/signs.py": 308,
+"cybertron2/engine/features/roads/state.py": 70,
+"cybertron2/engine/features/stores/__init__.py": 2,
+"cybertron2/engine/features/stores/api.py": 16,
+"cybertron2/engine/features/stores/stores.py": 298,
+"cybertron2/engine/features/waters/__init__.py": 2,
+"cybertron2/engine/features/waters/api.py": 12,
+"cybertron2/engine/features/waters/bodies.py": 128,
+"cybertron2/engine/features/weather/__init__.py": 3,
+"cybertron2/engine/features/weather/api.py": 22,
+"cybertron2/engine/features/weather/climate.py": 387,
+"cybertron2/engine/features/weather/environment.py": 241,
+"cybertron2/engine/features/weather/place.py": 41,
+"cybertron2/engine/features/wild/__init__.py": 8,
+"cybertron2/engine/features/wild/acts.py": 141,
+"cybertron2/engine/features/wild/api.py": 70,
+"cybertron2/engine/features/wild/areas.py": 189,
+"cybertron2/engine/features/wild/bot.py": 540,
+"cybertron2/engine/features/wild/carrion.py": 101,
+"cybertron2/engine/features/wild/conditions.py": 242,
+"cybertron2/engine/features/wild/diseases.py": 52,
+"cybertron2/engine/features/wild/ecology.py": 514,
+"cybertron2/engine/features/wild/foraging.py": 203,
+"cybertron2/engine/features/wild/gear.py": 201,
+"cybertron2/engine/features/wild/groups.py": 713,
+"cybertron2/engine/features/wild/herd_sickness.py": 75,
+"cybertron2/engine/features/wild/hunting.py": 488,
+"cybertron2/engine/features/wild/kinds.py": 926,
+"cybertron2/engine/features/wild/layer.py": 311,
+"cybertron2/engine/features/wild/loads.py": 100,
+"cybertron2/engine/features/wild/methods.py": 382,
+"cybertron2/engine/features/wild/mills.py": 151,
+"cybertron2/engine/features/wild/notices.py": 89,
+"cybertron2/engine/features/wild/package.py": 59,
+"cybertron2/engine/features/wild/parties.py": 203,
+"cybertron2/engine/features/wild/pests.py": 147,
+"cybertron2/engine/features/wild/placed.py": 356,
+"cybertron2/engine/features/wild/plants.py": 134,
+"cybertron2/engine/features/wild/renewal.py": 36,
+"cybertron2/engine/features/wild/river.py": 497,
+"cybertron2/engine/features/wild/riverside.py": 356,
+"cybertron2/engine/features/wild/rows.py": 166,
+"cybertron2/engine/features/wild/runs.py": 428,
+"cybertron2/engine/features/wild/seed.py": 18,
+"cybertron2/engine/features/wild/setgear.py": 234,
+"cybertron2/engine/features/wild/signs.py": 640,
+"cybertron2/engine/features/wild/site_acts.py": 74,
+"cybertron2/engine/features/wild/sites.py": 174,
+"cybertron2/engine/features/wild/switches.py": 99,
+"cybertron2/engine/features/wild/vermin.py": 235,
+"cybertron2/engine/features/wild/view.py": 57,
+"cybertron2/engine/features/wild/water.py": 215,
+"cybertron2/engine/features/wild/weir.py": 263,
+"cybertron2/engine/features/wild/willow.py": 74,
+"cybertron2/engine/features/woods/__init__.py": 4,
+"cybertron2/engine/features/woods/api.py": 8,
+"cybertron2/engine/features/woods/forests.py": 159,
+"cybertron2/engine/features/woods/package.py": 15,
+"cybertron2/engine/features/woods/rows.py": 27,
+"cybertron2/engine/founders.py": 2029,
+"cybertron2/engine/fuel.py": 29,
+"cybertron2/engine/fuse.py": 217,
+"cybertron2/engine/here.py": 668,
+"cybertron2/engine/iface.py": 448,
+"cybertron2/engine/journal.py": 350,
+"cybertron2/engine/knowledge.py": 597,
+"cybertron2/engine/labour.py": 97,
+"cybertron2/engine/land_grid.py": 31,
+"cybertron2/engine/layout.py": 339,
+"cybertron2/engine/learning.py": 200,
+"cybertron2/engine/livelihoods.py": 521,
+"cybertron2/engine/lore.py": 87,
+"cybertron2/engine/memory.py": 259,
+"cybertron2/engine/minds.py": 56,
+"cybertron2/engine/modifiers.py": 99,
+"cybertron2/engine/names.py": 14,
+"cybertron2/engine/needs.py": 49,
+"cybertron2/engine/night.py": 830,
+"cybertron2/engine/outcomes.py": 119,
+"cybertron2/engine/owners/__init__.py": 0,
+"cybertron2/engine/owners/body.py": 67,
+"cybertron2/engine/owners/dead.py": 67,
+"cybertron2/engine/owners/goods.py": 207,
+"cybertron2/engine/owners/parcels.py": 185,
+"cybertron2/engine/owners/people.py": 179,
+"cybertron2/engine/owners/sets.py": 143,
+"cybertron2/engine/packages.py": 349,
+"cybertron2/engine/packs.py": 57,
+"cybertron2/engine/perceive.py": 782,
+"cybertron2/engine/prompt.py": 629,
+"cybertron2/engine/renewal.py": 150,
+"cybertron2/engine/rows/__init__.py": 1,
+"cybertron2/engine/rows/animals.py": 23,
+"cybertron2/engine/rows/clearing.py": 8,
+"cybertron2/engine/rows/conflict.py": 14,
+"cybertron2/engine/rows/enclosure.py": 13,
+"cybertron2/engine/rows/farming.py": 35,
+"cybertron2/engine/rows/layers/__init__.py": 2,
+"cybertron2/engine/rows/layers/gear.py": 150,
+"cybertron2/engine/rows/layers/process.py": 95,
+"cybertron2/engine/rows/layers/stores.py": 90,
+"cybertron2/engine/rows/life.py": 36,
+"cybertron2/engine/rows/roads.py": 56,
+"cybertron2/engine/rows/senses.py": 37,
+"cybertron2/engine/rows/things.py": 37,
+"cybertron2/engine/rows/weather.py": 88,
+"cybertron2/engine/rows/woods.py": 22,
+"cybertron2/engine/rows/writing.py": 14,
+"cybertron2/engine/run.py": 411,
+"cybertron2/engine/scheduler.py": 50,
+"cybertron2/engine/schema.py": 71,
+"cybertron2/engine/settle.py": 310,
+"cybertron2/engine/shapes.py": 521,
+"cybertron2/engine/signs.py": 1171,
+"cybertron2/engine/state.py": 340,
+"cybertron2/engine/tags.py": 86,
+"cybertron2/engine/things.py": 776,
+"cybertron2/engine/variants.py": 68,
+"cybertron2/engine/verbs.py": 2253,
+"cybertron2/engine/view.py": 231,
+"cybertron2/engine/views.py": 231,
+"cybertron2/engine/work.py": 57,
+"cybertron2/engine/world.py": 639,
+"cybertron2/engine/yields.py": 38
+},
+"tables": {
+"cybertron2/engine/acting.py:STRUCTURE_WORDS": {
+"rows": 7,
+"lines": 2,
+"columns": []
+},
+"cybertron2/engine/amounts.py:NUM": {
+"rows": 13,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/book.py:FREE_OR_TRAVEL": {
+"rows": 24,
+"lines": 2,
+"columns": []
+},
+"cybertron2/engine/book.py:GOOD_SYNONYMS": {
+"rows": 15,
+"lines": 3,
+"columns": []
+},
+"cybertron2/engine/book.py:KINDS": {
+"rows": 6,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/book.py:KIND_GOODS": {
+"rows": 7,
+"lines": 5,
+"columns": []
+},
+"cybertron2/engine/book.py:NEEDS": {
+"rows": 6,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/book.py:PEOPLE_SETS": {
+"rows": 6,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/book.py:QUIET_PRIMS": {
+"rows": 5,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/book.py:SEEN": {
+"rows": 4,
+"lines": 3,
+"columns": []
+},
+"cybertron2/engine/book.py:SEEN_NAMES": {
+"rows": 11,
+"lines": 2,
+"columns": []
+},
+"cybertron2/engine/clocks.py:RATES": {
+"rows": 47,
+"lines": 23,
+"columns": []
+},
+"cybertron2/engine/core.py:CORE": {
+"rows": 12,
+"lines": 21,
+"columns": []
+},
+"cybertron2/engine/craft_lines.py:ORDER": {
+"rows": 4,
+"lines": 2,
+"columns": []
+},
+"cybertron2/engine/data.py:BLUEPRINTS": {
+"rows": 4,
+"lines": 10,
+"columns": [
+"label",
+"about",
+"materials",
+"units",
+"structure",
+"basic",
+"capital",
+"trade",
+"size",
+"fittings",
+"lasts",
+"clock",
+"hours"
+]
+},
+"cybertron2/engine/data.py:CAPITAL": {
+"rows": 5,
+"lines": 7,
+"columns": []
+},
+"cybertron2/engine/data.py:DECAY": {
+"rows": 10,
+"lines": 13,
+"columns": [
+"open_dry",
+"open_wet",
+"buried",
+"warm",
+"frozen",
+"becomes",
+"abs"
+]
+},
+"cybertron2/engine/data.py:FITTINGS": {
+"rows": 16,
+"lines": 49,
+"columns": [
+"label",
+"materials",
+"units",
+"basic",
+"spaces",
+"capital",
+"hours",
+"does",
+"trade",
+"heavy",
+"holds",
+"wear",
+"aliases",
+"per",
+"fire",
+"needs",
+"by",
+"about",
+"structure",
+"site",
+"fodder",
+"dung",
+"ground",
+"apart",
+"spring"
+]
+},
+"cybertron2/engine/data.py:IN_PROCESS_OF": {
+"rows": 4,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/data.py:ITEMS": {
+"rows": 55,
+"lines": 81,
+"columns": [
+"weight",
+"food",
+"spoil",
+"decay",
+"cook",
+"raw",
+"pack",
+"seen",
+"life",
+"fodder",
+"heat",
+"tool",
+"carry",
+"camp",
+"weapon",
+"track",
+"rot"
+]
+},
+"cybertron2/engine/data.py:KEEP_DAYS": {
+"rows": 29,
+"lines": 6,
+"columns": []
+},
+"cybertron2/engine/data.py:LEVELS": {
+"rows": 4,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/data.py:PHYSICS": {
+"rows": 40,
+"lines": 95,
+"columns": [
+"cold",
+"camp",
+"open",
+"step",
+"housed",
+"worn",
+"gappy",
+"damaged",
+"unsheltered",
+"normal",
+"out",
+"bedroll",
+"tent",
+"weather",
+"units",
+"max",
+"summer",
+"autumn",
+"winter",
+"spring",
+"work_food",
+"guard_food",
+"over_units",
+"over_food",
+"fatigue"
+]
+},
+"cybertron2/engine/data.py:RESOURCES": {
+"rows": 11,
+"lines": 20,
+"columns": [
+"renewal",
+"low",
+"high",
+"remembered",
+"pack",
+"off_with",
+"spec_unit"
+]
+},
+"cybertron2/engine/data.py:SEASONS": {
+"rows": 4,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/data.py:SELF_NAMES": {
+"rows": 4,
+"lines": 9,
+"columns": []
+},
+"cybertron2/engine/data.py:SKILL": {
+"rows": 10,
+"lines": 10,
+"columns": []
+},
+"cybertron2/engine/data.py:SKILL_WORDS": {
+"rows": 4,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/data.py:SPACE": {
+"rows": 9,
+"lines": 12,
+"columns": [
+"2",
+"3"
+]
+},
+"cybertron2/engine/data.py:STORES": {
+"rows": 5,
+"lines": 11,
+"columns": [
+"timber",
+"firewood",
+"charcoal",
+"hay",
+"straw",
+"stone",
+"granary",
+"cellar",
+"bins",
+"woodshed",
+"vault",
+"smoke loft"
+]
+},
+"cybertron2/engine/data.py:TECHNIQUES": {
+"rows": 73,
+"lines": 260,
+"columns": [
+"verb",
+"label",
+"aliases",
+"units",
+"gives",
+"tags",
+"basic",
+"at",
+"yield",
+"draws",
+"pack",
+"inputs",
+"trade",
+"hint",
+"does",
+"tools",
+"wear",
+"batch",
+"hours",
+"clock",
+"modifies",
+"key",
+"value",
+"changes",
+"args"
+]
+},
+"cybertron2/engine/data.py:TIERS": {
+"rows": 4,
+"lines": 6,
+"columns": [
+"materials",
+"work",
+"words"
+]
+},
+"cybertron2/engine/data.py:TIER_ORDER": {
+"rows": 4,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/day.py:CARRY": {
+"rows": 27,
+"lines": 3,
+"columns": []
+},
+"cybertron2/engine/day.py:DAY": {
+"rows": 13,
+"lines": 13,
+"columns": []
+},
+"cybertron2/engine/day.py:LIGHTEN": {
+"rows": 4,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/exchange.py:ID_VARS": {
+"rows": 6,
+"lines": 2,
+"columns": []
+},
+"cybertron2/engine/exchange.py:PRE_JOURNAL_FILES": {
+"rows": 7,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/exchange.py:SQL_TYPES": {
+"rows": 4,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/exchange.py:SUMMARIES": {
+"rows": 8,
+"lines": 18,
+"columns": []
+},
+"cybertron2/engine/features/bots/livelihood.py:COMMON": {
+"rows": 8,
+"lines": 2,
+"columns": []
+},
+"cybertron2/engine/features/building/acts.py:UPGRADE": {
+"rows": 4,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/features/building/api.py:ACTS": {
+"rows": 8,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/features/building/api.py:BUILDINGS": {
+"rows": 35,
+"lines": 4,
+"columns": []
+},
+"cybertron2/engine/features/building/signs.py:BUILDING": {
+"rows": 62,
+"lines": 135,
+"columns": []
+},
+"cybertron2/engine/features/building/state.py:COND_OF_LEVEL": {
+"rows": 6,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/features/building/state.py:FIELDS": {
+"rows": 16,
+"lines": 18,
+"columns": []
+},
+"cybertron2/engine/features/building/state.py:LEVELS": {
+"rows": 6,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/features/building/state.py:SPEC": {
+"rows": 18,
+"lines": 3,
+"columns": []
+},
+"cybertron2/engine/features/farming/api.py:FARM": {
+"rows": 40,
+"lines": 4,
+"columns": []
+},
+"cybertron2/engine/features/farming/signs.py:CROP": {
+"rows": 36,
+"lines": 84,
+"columns": []
+},
+"cybertron2/engine/features/farming/signs.py:FIELD": {
+"rows": 21,
+"lines": 45,
+"columns": []
+},
+"cybertron2/engine/features/farming/signs.py:SEASONS": {
+"rows": 4,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/features/farming/state.py:FIELDS": {
+"rows": 6,
+"lines": 8,
+"columns": []
+},
+"cybertron2/engine/features/farming/state.py:LATER": {
+"rows": 6,
+"lines": 8,
+"columns": []
+},
+"cybertron2/engine/features/farming/state.py:REC": {
+"rows": 6,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/features/farming/state.py:SPLIT": {
+"rows": 7,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/features/gear/state.py:PIECE": {
+"rows": 5,
+"lines": 7,
+"columns": []
+},
+"cybertron2/engine/features/herding/api.py:HERDS": {
+"rows": 11,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/features/herding/api.py:HUSBANDRY": {
+"rows": 6,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/features/herding/api.py:PLACE": {
+"rows": 12,
+"lines": 2,
+"columns": []
+},
+"cybertron2/engine/features/herding/api.py:ROAD": {
+"rows": 6,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/features/herding/rows.py:DRIVE_VERB": {
+"rows": 4,
+"lines": 2,
+"columns": []
+},
+"cybertron2/engine/features/herding/signs.py:ASTRAY": {
+"rows": 10,
+"lines": 22,
+"columns": []
+},
+"cybertron2/engine/features/herding/signs.py:DRIVEN": {
+"rows": 4,
+"lines": 10,
+"columns": []
+},
+"cybertron2/engine/features/herding/signs.py:FENCE": {
+"rows": 9,
+"lines": 20,
+"columns": []
+},
+"cybertron2/engine/features/herding/signs.py:HERD": {
+"rows": 19,
+"lines": 40,
+"columns": []
+},
+"cybertron2/engine/features/herding/signs.py:SLAUGHTER": {
+"rows": 10,
+"lines": 27,
+"columns": []
+},
+"cybertron2/engine/features/herding/state.py:FIELDS": {
+"rows": 17,
+"lines": 16,
+"columns": []
+},
+"cybertron2/engine/features/herding/state.py:ROLES": {
+"rows": 4,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/features/herding/state.py:ROLE_WORD": {
+"rows": 4,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/features/herding/state.py:SPEC": {
+"rows": 13,
+"lines": 2,
+"columns": []
+},
+"cybertron2/engine/features/life/api.py:LIFE": {
+"rows": 23,
+"lines": 3,
+"columns": []
+},
+"cybertron2/engine/features/processing/api.py:PROCESS": {
+"rows": 25,
+"lines": 3,
+"columns": []
+},
+"cybertron2/engine/features/processing/state.py:LOT": {
+"rows": 14,
+"lines": 16,
+"columns": []
+},
+"cybertron2/engine/features/roads/api.py:ROADS": {
+"rows": 18,
+"lines": 2,
+"columns": []
+},
+"cybertron2/engine/features/roads/api.py:SIGNS": {
+"rows": 10,
+"lines": 2,
+"columns": []
+},
+"cybertron2/engine/features/roads/signs.py:PASSING": {
+"rows": 10,
+"lines": 24,
+"columns": []
+},
+"cybertron2/engine/features/roads/signs.py:ROAD": {
+"rows": 45,
+"lines": 93,
+"columns": []
+},
+"cybertron2/engine/features/roads/signs.py:TRACE": {
+"rows": 23,
+"lines": 54,
+"columns": []
+},
+"cybertron2/engine/features/roads/signs.py:TRAVELLER": {
+"rows": 10,
+"lines": 22,
+"columns": []
+},
+"cybertron2/engine/features/roads/state.py:FIELDS": {
+"rows": 8,
+"lines": 10,
+"columns": []
+},
+"cybertron2/engine/features/weather/climate.py:SPELL_OF": {
+"rows": 6,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/features/wild/api.py:LAZY": {
+"rows": 87,
+"lines": 46,
+"columns": []
+},
+"cybertron2/engine/features/wild/ecology.py:SEASON_T": {
+"rows": 4,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/features/wild/groups.py:SIZE_ORDER": {
+"rows": 4,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/features/wild/kinds.py:BODY": {
+"rows": 9,
+"lines": 4,
+"columns": [
+"gap",
+"climbs"
+]
+},
+"cybertron2/engine/features/wild/kinds.py:CARCASS_PULL": {
+"rows": 4,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/features/wild/kinds.py:CAT": {
+"rows": 7,
+"lines": 2,
+"columns": []
+},
+"cybertron2/engine/features/wild/kinds.py:DISEASES": {
+"rows": 4,
+"lines": 10,
+"columns": [
+"wild",
+"rise",
+"recover",
+"wane",
+"kill",
+"mix",
+"seed",
+"season",
+"kept",
+"beta",
+"near",
+"node",
+"wild_beta",
+"arrive",
+"course",
+"mortality",
+"milk"
+]
+},
+"cybertron2/engine/features/wild/kinds.py:DISEASE_SIGNS": {
+"rows": 4,
+"lines": 20,
+"columns": [
+"wild",
+"least",
+"read",
+"herd",
+"carcass",
+"wild_read"
+]
+},
+"cybertron2/engine/features/wild/kinds.py:EATEN_SIGNS": {
+"rows": 8,
+"lines": 13,
+"columns": []
+},
+"cybertron2/engine/features/wild/kinds.py:EXPERT_KILL": {
+"rows": 4,
+"lines": 4,
+"columns": []
+},
+"cybertron2/engine/features/wild/kinds.py:EXPERT_SIGNS": {
+"rows": 4,
+"lines": 11,
+"columns": [
+"raid",
+"edge",
+"turned"
+]
+},
+"cybertron2/engine/features/wild/kinds.py:FAT_WORDS": {
+"rows": 4,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/features/wild/kinds.py:FOOD": {
+"rows": 16,
+"lines": 18,
+"columns": [
+"type",
+"q",
+"cap",
+"grow",
+"prod",
+"season",
+"rot"
+]
+},
+"cybertron2/engine/features/wild/kinds.py:HUNT": {
+"rows": 7,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/features/wild/kinds.py:HUNTED": {
+"rows": 5,
+"lines": 1,
+"columns": [
+"red deer",
+"roe deer",
+"wild boar"
+]
+},
+"cybertron2/engine/features/wild/kinds.py:HUNT_NOTICES": {
+"rows": 10,
+"lines": 24,
+"columns": []
+},
+"cybertron2/engine/features/wild/kinds.py:KINDS": {
+"rows": 18,
+"lines": 60,
+"columns": []
+},
+"cybertron2/engine/features/wild/kinds.py:KLEIBER": {
+"rows": 4,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/features/wild/kinds.py:LEGENDS": {
+"rows": 4,
+"lines": 12,
+"columns": [
+"name",
+"p",
+"detect",
+"flee",
+"danger",
+"goods",
+"rows",
+"tale"
+]
+},
+"cybertron2/engine/features/wild/kinds.py:LOADS": {
+"rows": 6,
+"lines": 35,
+"columns": [
+"hab",
+"seasons",
+"rest",
+"rate",
+"frost",
+"most",
+"drivers",
+"on_crop",
+"guard",
+"harm",
+"base",
+"flush",
+"flood",
+"eaten_by",
+"follows",
+"cold_stall",
+"harm_res",
+"site_eats",
+"start"
+]
+},
+"cybertron2/engine/features/wild/kinds.py:LOAD_READ": {
+"rows": 6,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/features/wild/kinds.py:LOAD_SIGNS": {
+"rows": 4,
+"lines": 20,
+"columns": [
+"level",
+"least",
+"harm"
+]
+},
+"cybertron2/engine/features/wild/kinds.py:MARKERS": {
+"rows": 7,
+"lines": 23,
+"columns": [
+"rows",
+"read",
+"lore",
+"usual",
+"gdd",
+"times",
+"say",
+"after"
+]
+},
+"cybertron2/engine/features/wild/kinds.py:NEAR_PEOPLE": {
+"rows": 7,
+"lines": 65,
+"columns": [
+"targets",
+"drive",
+"memory_days",
+"return_p",
+"lead_nights",
+"lead_sign_p",
+"answer",
+"harm",
+"wary_after_harm",
+"met_share",
+"displace",
+"fence",
+"gather",
+"flock"
+]
+},
+"cybertron2/engine/features/wild/kinds.py:OWL": {
+"rows": 4,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/features/wild/kinds.py:PRESENCE": {
+"rows": 7,
+"lines": 20,
+"columns": []
+},
+"cybertron2/engine/features/wild/kinds.py:RAID_SIGNS": {
+"rows": 5,
+"lines": 11,
+"columns": [
+"red deer",
+"*",
+"wild boar"
+]
+},
+"cybertron2/engine/features/wild/kinds.py:ROB_SETS": {
+"rows": 4,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/features/wild/kinds.py:RUN_SIGNS": {
+"rows": 7,
+"lines": 16,
+"columns": [
+"weir",
+"mill",
+"otter"
+]
+},
+"cybertron2/engine/features/wild/kinds.py:SCALE": {
+"rows": 9,
+"lines": 2,
+"columns": []
+},
+"cybertron2/engine/features/wild/kinds.py:SCARE_WORDS": {
+"rows": 6,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/features/wild/kinds.py:SEASONS": {
+"rows": 4,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/features/wild/kinds.py:SIGNS": {
+"rows": 4,
+"lines": 52,
+"columns": [
+"edge",
+"raid",
+"turned",
+"tried"
+]
+},
+"cybertron2/engine/features/wild/kinds.py:SPLIT": {
+"rows": 4,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/features/wild/kinds.py:TAKEN": {
+"rows": 14,
+"lines": 27,
+"columns": [
+"family",
+"detect",
+"flee",
+"goods",
+"calibrate",
+"danger",
+"litter"
+]
+},
+"cybertron2/engine/features/wild/kinds.py:TRAITS": {
+"rows": 14,
+"lines": 16,
+"columns": [
+"size",
+"runs",
+"social",
+"home",
+"water",
+"mover",
+"swims",
+"flies"
+]
+},
+"cybertron2/engine/features/wild/kinds.py:WARY": {
+"rows": 7,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/features/wild/kinds.py:WHEN": {
+"rows": 9,
+"lines": 92,
+"columns": []
+},
+"cybertron2/engine/features/wild/kinds.py:WORK_NOTICES": {
+"rows": 4,
+"lines": 23,
+"columns": []
+},
+"cybertron2/engine/features/wild/methods.py:BASIC": {
+"rows": 6,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/features/wild/methods.py:FAMILIAR": {
+"rows": 9,
+"lines": 3,
+"columns": [
+"youth",
+"adult",
+"elder"
+]
+},
+"cybertron2/engine/features/wild/methods.py:FIELD_COVERS": {
+"rows": 5,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/features/wild/methods.py:HUNT_COVERS": {
+"rows": 7,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/features/wild/methods.py:LOAD_NAMES": {
+"rows": 5,
+"lines": 3,
+"columns": []
+},
+"cybertron2/engine/features/wild/methods.py:METHODS": {
+"rows": 9,
+"lines": 53,
+"columns": []
+},
+"cybertron2/engine/features/wild/methods.py:SCARES": {
+"rows": 4,
+"lines": 6,
+"columns": []
+},
+"cybertron2/engine/features/wild/methods.py:SETS": {
+"rows": 4,
+"lines": 4,
+"columns": [
+"life",
+"base",
+"line",
+"holds",
+"meet"
+]
+},
+"cybertron2/engine/features/wild/methods.py:SIZES": {
+"rows": 4,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/features/wild/methods.py:SWEEP": {
+"rows": 5,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/features/wild/methods.py:TAKE_BASE": {
+"rows": 5,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/features/wild/placed.py:METHODS": {
+"rows": 4,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/features/wild/plants.py:EXPERT": {
+"rows": 7,
+"lines": 13,
+"columns": [
+"heavy",
+"light"
+]
+},
+"cybertron2/engine/features/wild/plants.py:LAYERS": {
+"rows": 8,
+"lines": 10,
+"columns": [
+"ground",
+"shrub",
+"canopy"
+]
+},
+"cybertron2/engine/features/wild/plants.py:PLANTS": {
+"rows": 10,
+"lines": 33,
+"columns": [
+"layer",
+"item",
+"seasons",
+"r",
+"rot",
+"covers",
+"swing",
+"ease",
+"words",
+"eco",
+"kg",
+"needs",
+"fertile",
+"poison",
+"coppice"
+]
+},
+"cybertron2/engine/features/wild/plants.py:SEASONS": {
+"rows": 4,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/features/wild/plants.py:SHARED": {
+"rows": 7,
+"lines": 2,
+"columns": []
+},
+"cybertron2/engine/features/wild/river.py:DAWN": {
+"rows": 17,
+"lines": 19,
+"columns": []
+},
+"cybertron2/engine/features/wild/river.py:DAY": {
+"rows": 33,
+"lines": 61,
+"columns": []
+},
+"cybertron2/engine/features/wild/river.py:ORDER": {
+"rows": 5,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/features/wild/river.py:WATER_CRAFTS": {
+"rows": 12,
+"lines": 2,
+"columns": []
+},
+"cybertron2/engine/features/wild/rows.py:ITEMS": {
+"rows": 19,
+"lines": 26,
+"columns": [
+"weight",
+"food",
+"pack",
+"keep_days",
+"spoil",
+"cook",
+"raw",
+"goes_off"
+]
+},
+"cybertron2/engine/features/wild/rows.py:NOUN": {
+"rows": 4,
+"lines": 2,
+"columns": []
+},
+"cybertron2/engine/features/wild/rows.py:TECHNIQUES": {
+"rows": 13,
+"lines": 44,
+"columns": [
+"verb",
+"label",
+"aliases",
+"basic",
+"pack",
+"units",
+"gives",
+"tags",
+"does",
+"modifies",
+"key",
+"value",
+"changes",
+"takes",
+"hint",
+"untaught",
+"at",
+"inputs",
+"world",
+"draws",
+"yield",
+"batch",
+"requires"
+]
+},
+"cybertron2/engine/features/wild/rows.py:WORDS": {
+"rows": 4,
+"lines": 5,
+"columns": []
+},
+"cybertron2/engine/features/wild/setgear.py:SNARE_NIGHT": {
+"rows": 4,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/features/wild/switches.py:CLASSES": {
+"rows": 7,
+"lines": 9,
+"columns": []
+},
+"cybertron2/engine/features/wild/water.py:PINCH": {
+"rows": 5,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/features/wild/weir.py:GAP_WORDS": {
+"rows": 6,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/features/wild/weir.py:PARTS": {
+"rows": 19,
+"lines": 5,
+"columns": []
+},
+"cybertron2/engine/features/wild/weir.py:PART_WORDS": {
+"rows": 4,
+"lines": 2,
+"columns": []
+},
+"cybertron2/engine/features/wild/willow.py:BANK_COVERS": {
+"rows": 4,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/features/wild/willow.py:WILLOW": {
+"rows": 4,
+"lines": 4,
+"columns": [
+"fen",
+"bank"
+]
+},
+"cybertron2/engine/founders.py:DROP": {
+"rows": 13,
+"lines": 14,
+"columns": []
+},
+"cybertron2/engine/founders.py:NB": {
+"rows": 13,
+"lines": 13,
+"columns": []
+},
+"cybertron2/engine/founders.py:PREFIXES": {
+"rows": 16,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/founders.py:SOURCE": {
+"rows": 4,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/iface.py:LEVEL_ORDER": {
+"rows": 4,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/iface.py:WHO": {
+"rows": 9,
+"lines": 11,
+"columns": []
+},
+"cybertron2/engine/journal.py:EVENT_COLS": {
+"rows": 9,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/journal.py:TABLES": {
+"rows": 12,
+"lines": 17,
+"columns": []
+},
+"cybertron2/engine/land_grid.py:N8": {
+"rows": 8,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/land_grid.py:TEXTURE": {
+"rows": 5,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/layout.py:SIDES": {
+"rows": 5,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/learning.py:CLASS_OF": {
+"rows": 31,
+"lines": 9,
+"columns": []
+},
+"cybertron2/engine/livelihoods.py:HOLDINGS": {
+"rows": 9,
+"lines": 25,
+"columns": [
+"working",
+"band",
+"mending",
+"keeper_line",
+"chokepoint",
+"of",
+"find"
+]
+},
+"cybertron2/engine/livelihoods.py:ROWS": {
+"rows": 15,
+"lines": 119,
+"columns": [
+"status",
+"fits",
+"words",
+"broad",
+"capable",
+"specialisms",
+"lines",
+"capital",
+"keeper_lines",
+"depends",
+"neighbour_line",
+"apprentice"
+]
+},
+"cybertron2/engine/memory.py:DEFAULTS": {
+"rows": 6,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/memory.py:KEPT": {
+"rows": 7,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/memory.py:PROMPTS": {
+"rows": 7,
+"lines": 13,
+"columns": []
+},
+"cybertron2/engine/minds.py:KEYS": {
+"rows": 8,
+"lines": 10,
+"columns": []
+},
+"cybertron2/engine/names.py:FEMALE": {
+"rows": 60,
+"lines": 5,
+"columns": []
+},
+"cybertron2/engine/names.py:MALE": {
+"rows": 60,
+"lines": 5,
+"columns": []
+},
+"cybertron2/engine/night.py:CORE": {
+"rows": 22,
+"lines": 5,
+"columns": []
+},
+"cybertron2/engine/night.py:HUNGER_WHY": {
+"rows": 4,
+"lines": 3,
+"columns": []
+},
+"cybertron2/engine/night.py:STAGE_ORDER": {
+"rows": 5,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/packages.py:HOOKS": {
+"rows": 8,
+"lines": 38,
+"columns": [
+"lead",
+"check",
+"meet",
+"extra",
+"notices",
+"ready",
+"tend",
+"dawn",
+"plans",
+"act_cost",
+"after_acts",
+"taught",
+"bot_spare",
+"place",
+"parcel",
+"parcel_context",
+"facts",
+"kill_reading",
+"practised",
+"made",
+"line",
+"fitting_rate",
+"created",
+"destroyed",
+"moved"
+]
+},
+"cybertron2/engine/packages.py:INSTALLED": {
+"rows": 5,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/packages.py:REGISTRIES": {
+"rows": 12,
+"lines": 14,
+"columns": [
+"unique",
+"ref",
+"is"
+]
+},
+"cybertron2/engine/perceive.py:ROUTINE": {
+"rows": 8,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/perceive.py:SPEECH": {
+"rows": 4,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/renewal.py:NIGHTLY": {
+"rows": 4,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/rows/animals.py:HERDS": {
+"rows": 14,
+"lines": 20,
+"columns": [
+"max",
+"temp",
+"wind",
+"rain",
+"through",
+"fed",
+"drawn",
+"ripe",
+"water",
+"milk",
+"dry",
+"fed_here",
+"die",
+"die_winter",
+"gone",
+"search",
+"drover",
+"herder",
+"unherded",
+"under",
+"over",
+"centre",
+"sd",
+"share",
+"head"
+]
+},
+"cybertron2/engine/rows/clearing.py:CLEARING": {
+"rows": 5,
+"lines": 5,
+"columns": [
+"meadow",
+"pasture",
+"scrub",
+"field"
+]
+},
+"cybertron2/engine/rows/farming.py:CROPS": {
+"rows": 4,
+"lines": 16,
+"columns": [
+"pack",
+"seed",
+"gives",
+"share",
+"growth",
+"green",
+"yield",
+"hardy",
+"takes",
+"restores",
+"straw",
+"names",
+"needs_winter",
+"strip",
+"seed_kg"
+]
+},
+"cybertron2/engine/rows/farming.py:TURF": {
+"rows": 4,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/rows/layers/gear.py:ITEMS": {
+"rows": 20,
+"lines": 22,
+"columns": [
+"weight",
+"pack",
+"seen",
+"keep",
+"note",
+"carry"
+]
+},
+"cybertron2/engine/rows/layers/gear.py:LIVES": {
+"rows": 15,
+"lines": 19,
+"columns": [
+"count",
+"rot",
+"uses",
+"mends",
+"mend",
+"torn"
+]
+},
+"cybertron2/engine/rows/layers/gear.py:RECIPES": {
+"rows": 15,
+"lines": 34,
+"columns": [
+"label",
+"aliases",
+"inputs",
+"hours",
+"class",
+"tags",
+"pack",
+"hint",
+"gives",
+"clock",
+"trade",
+"at"
+]
+},
+"cybertron2/engine/rows/layers/gear.py:SET_GEAR": {
+"rows": 4,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/rows/layers/gear.py:SET_MOST": {
+"rows": 4,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/rows/layers/gear.py:TOOL_LIVES": {
+"rows": 7,
+"lines": 2,
+"columns": []
+},
+"cybertron2/engine/rows/layers/process.py:PROCESSES": {
+"rows": 6,
+"lines": 19,
+"columns": [
+"label",
+"in",
+"nights",
+"load",
+"lot",
+"fire",
+"in_rate",
+"word",
+"fuel",
+"fittings",
+"cond",
+"structures",
+"covers",
+"wash",
+"salt",
+"container"
+]
+},
+"cybertron2/engine/rows/layers/process.py:TECHNIQUES": {
+"rows": 10,
+"lines": 40,
+"columns": [
+"verb",
+"label",
+"aliases",
+"basic",
+"at",
+"units",
+"gives",
+"tags",
+"inputs",
+"batch",
+"process",
+"does",
+"pack",
+"hint",
+"world",
+"yield"
+]
+},
+"cybertron2/engine/rows/layers/stores.py:CONTAINERS": {
+"rows": 5,
+"lines": 9,
+"columns": [
+"holds",
+"per_space",
+"suits",
+"removes",
+"vermin",
+"half"
+]
+},
+"cybertron2/engine/rows/layers/stores.py:CONTAINER_ORDER": {
+"rows": 5,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/rows/layers/stores.py:CURED": {
+"rows": 6,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/rows/layers/stores.py:FLIES": {
+"rows": 7,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/rows/layers/stores.py:NUTS": {
+"rows": 4,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/rows/layers/stores.py:PENALTY": {
+"rows": 6,
+"lines": 1,
+"columns": [
+"dry",
+"cured"
+]
+},
+"cybertron2/engine/rows/layers/stores.py:SPACES": {
+"rows": 8,
+"lines": 15,
+"columns": [
+"holds",
+"by",
+"suits",
+"removes",
+"vermin",
+"words",
+"adds"
+]
+},
+"cybertron2/engine/rows/layers/stores.py:SPACE_ORDER": {
+"rows": 6,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/rows/layers/stores.py:WARM": {
+"rows": 5,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/rows/layers/stores.py:WORDS": {
+"rows": 5,
+"lines": 2,
+"columns": []
+},
+"cybertron2/engine/rows/life.py:LIFE": {
+"rows": 14,
+"lines": 23,
+"columns": [
+"eats",
+"dies",
+"base",
+"k",
+"days",
+"food",
+"late",
+"late_units",
+"road_loss",
+"signs_from",
+"housed",
+"camp",
+"out",
+"helped",
+"hungry",
+"cold",
+"weight",
+"shelter",
+"unminded",
+"low",
+"high",
+"adult",
+"elder",
+"doubling"
+]
+},
+"cybertron2/engine/rows/roads.py:LANDMARKS": {
+"rows": 8,
+"lines": 12,
+"columns": [
+"words",
+"meet",
+"challenge",
+"default",
+"good",
+"seasons",
+"push",
+"cold_night",
+"sight"
+]
+},
+"cybertron2/engine/rows/roads.py:ROADS": {
+"rows": 10,
+"lines": 15,
+"columns": [
+"death",
+"loss",
+"minor",
+"fed",
+"gather",
+"known",
+"camp",
+"tracks",
+"ashes",
+"ruts",
+"fight",
+"hides",
+"own",
+"wear",
+"exposed",
+"regrows"
+]
+},
+"cybertron2/engine/rows/roads.py:TERRAIN": {
+"rows": 7,
+"lines": 6,
+"columns": [
+"sight",
+"sound",
+"meet"
+]
+},
+"cybertron2/engine/rows/senses.py:NOTICING": {
+"rows": 18,
+"lines": 27,
+"columns": [
+"none",
+"ordinary",
+"keen",
+"game",
+"plants",
+"herd",
+"work",
+"about",
+"crossing",
+"next door",
+"elsewhere",
+"road",
+"place",
+"search",
+"close",
+"own house",
+"subject",
+"working",
+"sound",
+"smell",
+"touch",
+"near",
+"around",
+"techs",
+"find"
+]
+},
+"cybertron2/engine/rows/things.py:THINGS": {
+"rows": 28,
+"lines": 33,
+"columns": [
+"none",
+"hidden",
+"starved",
+"road",
+"other",
+"killed",
+"sick",
+"cow",
+"ox",
+"bull",
+"calf",
+"body",
+"hen",
+"hare",
+"small",
+"medium",
+"large",
+"spring",
+"summer",
+"autumn",
+"winter",
+"under brush",
+"buried",
+"off the road",
+"own"
+]
+},
+"cybertron2/engine/rows/weather.py:CLIMATE": {
+"rows": 24,
+"lines": 47,
+"columns": [
+"spring",
+"summer",
+"autumn",
+"winter",
+"temp",
+"rain",
+"wind",
+"wet",
+"clear",
+"cloud",
+"settled",
+"westerly",
+"cyclonic",
+"northerly",
+"easterly",
+"storm",
+"p",
+"heading",
+"heading_sd",
+"speed",
+"radius",
+"steady",
+"warm",
+"cold",
+"dry"
+]
+},
+"cybertron2/engine/rows/weather.py:ENV": {
+"rows": 15,
+"lines": 15,
+"columns": [
+"sight",
+"moon",
+"sound",
+"below",
+"very",
+"loud",
+"fight",
+"raid",
+"threat",
+"smithing",
+"mill",
+"water mill",
+"grind"
+]
+},
+"cybertron2/engine/rows/weather.py:SPELLS": {
+"rows": 5,
+"lines": 7,
+"columns": [
+"clear",
+"rain",
+"fog",
+"gale",
+"heavy rain",
+"snow"
+]
+},
+"cybertron2/engine/rows/weather.py:WEATHER": {
+"rows": 6,
+"lines": 8,
+"columns": [
+"sight",
+"sound",
+"wet",
+"words",
+"loud"
+]
+},
+"cybertron2/engine/rows/woods.py:FORESTS": {
+"rows": 7,
+"lines": 16,
+"columns": [
+"old forest",
+"managed wood",
+"copse",
+"scrub"
+]
+},
+"cybertron2/engine/rows/writing.py:LINES": {
+"rows": 9,
+"lines": 10,
+"columns": [
+"monument",
+"paint",
+"carve",
+"stone",
+"description",
+"line",
+"crude",
+"copper",
+"building"
+]
+},
+"cybertron2/engine/schema.py:FIELDS": {
+"rows": 11,
+"lines": 13,
+"columns": []
+},
+"cybertron2/engine/schema.py:FINGERPRINTS": {
+"rows": 18,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/schema.py:TODAY": {
+"rows": 43,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/schema.py:TOP": {
+"rows": 29,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/shapes.py:BOOK_KINDS": {
+"rows": 5,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/shapes.py:CRAFT_KEYS": {
+"rows": 13,
+"lines": 2,
+"columns": []
+},
+"cybertron2/engine/shapes.py:DOOR_TO": {
+"rows": 12,
+"lines": 2,
+"columns": []
+},
+"cybertron2/engine/shapes.py:KEEP": {
+"rows": 36,
+"lines": 3,
+"columns": []
+},
+"cybertron2/engine/shapes.py:LEVEL_ORDER": {
+"rows": 4,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/shapes.py:PEOPLE_KEYS": {
+"rows": 6,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/shapes.py:SHAPES": {
+"rows": 11,
+"lines": 38,
+"columns": [
+"args",
+"line",
+"faces",
+"techs",
+"recipe",
+"ways"
+]
+},
+"cybertron2/engine/signs.py:BROKE": {
+"rows": 4,
+"lines": 10,
+"columns": []
+},
+"cybertron2/engine/signs.py:BURIAL": {
+"rows": 7,
+"lines": 16,
+"columns": []
+},
+"cybertron2/engine/signs.py:CARCASS": {
+"rows": 20,
+"lines": 42,
+"columns": []
+},
+"cybertron2/engine/signs.py:FIGHT": {
+"rows": 6,
+"lines": 14,
+"columns": []
+},
+"cybertron2/engine/signs.py:FIRE": {
+"rows": 7,
+"lines": 16,
+"columns": []
+},
+"cybertron2/engine/signs.py:HUNTED": {
+"rows": 5,
+"lines": 12,
+"columns": []
+},
+"cybertron2/engine/signs.py:NIGHT": {
+"rows": 17,
+"lines": 40,
+"columns": []
+},
+"cybertron2/engine/signs.py:PASTURE": {
+"rows": 9,
+"lines": 21,
+"columns": []
+},
+"cybertron2/engine/signs.py:PERSON": {
+"rows": 27,
+"lines": 53,
+"columns": []
+},
+"cybertron2/engine/signs.py:SEED_GOODS": {
+"rows": 6,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/signs.py:SKY": {
+"rows": 33,
+"lines": 71,
+"columns": []
+},
+"cybertron2/engine/signs.py:THING": {
+"rows": 76,
+"lines": 181,
+"columns": []
+},
+"cybertron2/engine/signs.py:WAY": {
+"rows": 4,
+"lines": 10,
+"columns": []
+},
+"cybertron2/engine/signs.py:WILD": {
+"rows": 43,
+"lines": 105,
+"columns": []
+},
+"cybertron2/engine/state.py:ALL_RIGHTS": {
+"rows": 5,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/things.py:KINDS": {
+"rows": 4,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/things.py:SET_NOUN": {
+"rows": 4,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/things.py:SET_WHAT": {
+"rows": 4,
+"lines": 2,
+"columns": []
+},
+"cybertron2/engine/verbs.py:ALIASES": {
+"rows": 6,
+"lines": 3,
+"columns": []
+},
+"cybertron2/engine/verbs.py:CONTAINER_WORDS": {
+"rows": 12,
+"lines": 2,
+"columns": []
+},
+"cybertron2/engine/verbs.py:CORE_YIELDS": {
+"rows": 13,
+"lines": 4,
+"columns": []
+},
+"cybertron2/engine/verbs.py:EVERYONE": {
+"rows": 36,
+"lines": 3,
+"columns": []
+},
+"cybertron2/engine/verbs.py:FM_KINDS": {
+"rows": 11,
+"lines": 1,
+"columns": []
+},
+"cybertron2/engine/verbs.py:HANDLERS": {
+"rows": 40,
+"lines": 7,
+"columns": []
+},
+"cybertron2/engine/verbs.py:RACK_WORDS": {
+"rows": 13,
+"lines": 2,
+"columns": []
+},
+"cybertron2/engine/verbs.py:VERB": {
+"rows": 40,
+"lines": 84,
+"columns": [
+"args",
+"cost",
+"doc",
+"when"
+]
+},
+"cybertron2/engine/world.py:PRIMITIVES": {
+"rows": 35,
+"lines": 37,
+"columns": []
+},
+"cybertron2/engine/world.py:SEED_STEPS": {
+"rows": 17,
+"lines": 19,
+"columns": []
+},
+"cybertron2/engine/yields.py:KINDS": {
+"rows": 4,
+"lines": 1,
+"columns": []
+}
+},
+"verbs": [
+"gather",
+"work",
+"make",
+"build",
+"move",
+"take",
+"give",
+"accept",
+"withdraw",
+"release",
+"host",
+"grant",
+"revoke",
+"join",
+"admit",
+"leave_household",
+"found",
+"claim",
+"drive",
+"sleep",
+"set",
+"tend",
+"travel",
+"watch",
+"teach",
+"learn",
+"attack",
+"guard",
+"fire",
+"partner",
+"part",
+"try",
+"name",
+"order",
+"meet",
+"come",
+"write",
+"erase",
+"rest",
+"rule"
+]
+}

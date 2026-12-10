@@ -1,273 +1,307 @@
-# The world's skeleton: shared structure in the kernel, state in three bins, typed records per feature
+# The world's skeleton: typed things, three levels of data, features that declare what they need
 
-**Status:** discussion (9 Dec 2026). Nothing here is decided. It does not change the restructure now under way on
-`claude/arch-overhaul`; the parts of this thinking that could be adopted at once went to that session as working instructions
-(one public interface per feature, carve whole, typed fields, no new slots for features that are always present). This file is
-the rest: the general structure that was deliberately held back.
-**Owner:** none yet. Written at Zach's request ("Can u write up the proper proposal now", 9 Dec) by a review session that has
-no session code, so it carries no record ids of its own. It needs an owner: arch (W-112) is the natural one; the critic's
-encapsulation review (WR-2) is its nearest neighbour.
+**Status:** discussion (revised 10 Dec 2026). Nothing here is decided.
+**Owner:** none yet. Written at Zach's request by a review session that has no session code, so it carries no record ids of its
+own. The architecture overhaul (W-112, session arch) is the natural owner.
 **Relates to:** [architecture_overhaul.md](architecture_overhaul.md), [architecture_kernel.md](architecture_kernel.md),
 [architecture_world_rules.md](architecture_world_rules.md), [feature_packages.md](feature_packages.md),
 `docs/review/41_architecture/layered_spine_note.md`, `docs/review/41_architecture/review_9dec_encapsulation.md`.
+**Worked out in full in:** `docs/review/42_world_map/` (the whole engine mapped to this design, as checked data files).
 
 ## Summary
 
 The restructure's aim, in Zach's words, is "to improve encapsulation / locality bc I'm finding that agents are getting involved
-with too much context, alongside extensibility / abstraction." The scoped design answers that with ownership of writes and with
-removable packages. Measured on the branch, neither yet gives locality: an agent changing farming still has to read core
-modules that import farming by name, and the five big records (parcels, people, containers, buildings, herds) still hold every
-feature's fields side by side.
+with too much context, alongside extensibility / abstraction." By 10 Dec the restructure had given twelve features a folder and
+an interface, and moved their rules into them. What it had not done is say what the world is made of. So every feature still
+meets every other at the five big records, a feature's content (its craft rows, verb rows, text) still lives in central files,
+and the one measure that was pushed (reads of a record from outside its owner) punished legitimate reads and produced getters
+that hide nothing.
 
-This proposal says what the kernel should hold so that locality follows from the structure itself:
+This proposal says what should be designed, and in what form, so that locality follows from the structure:
 
-1. **The kernel holds the world's shared structure**: the things that exist and the typed connections between them, plus
-   time and the record of change. It holds no feature's state and names no feature.
-2. **State lives in one of three bins**: structure (kernel), published facts (one owner, a unit, physical meaning, read by
-   anyone), and private feature state (kept by the feature, keyed by a thing's id, read by no one else).
-3. **A feature declares typed records** for the kinds of thing it attaches to; the declaration is checked when a world loads.
-4. **Groupings are things**: a wild area, a water body, a climate cell and a household are parents of other things, in one
-   common form, so maps over the same ground agree.
-5. **Effects that cut across features use a small set of shared forms** (a stock, a made thing, a living body), each with
-   per-kind rows, so a new hazard is written once and not once per feature.
-6. **Society and minds stay outside the physical skeleton** (DA-5): they refer to things by id and keep their own webs.
-
-It is a refinement of the scoped design in most respects and a departure in two, both named in "How this differs" below.
+1. **Typed things.** The kernel holds the world's shared structure: things, each of a type and a kind, and typed links between
+   them. A type declares its fields.
+2. **Three levels of data above structure, divided by who may write.** A *fact* of the world (anyone reads; several features
+   change it through named operations). *State* of a thing (anyone reads; one author). *Bookkeeping* (its author only).
+   Privacy is for bookkeeping. The rest is declared, typed and public.
+3. **Features extend types and declare what they need.** A feature attaches its own typed record to a kind of thing, and
+   states what it requires of other features' kinds. The requirements are checked when the code loads and when a world loads,
+   so a missing piece fails before anything runs.
+4. **Content lives with its feature and joins shared tables when loaded.** The milking craft is declared in herding. The
+   crafts table is the sum of what the features contribute, assembled by one function in a fixed order, viewable from a
+   command line and pinned by tests.
+5. **Facts, webs and forms are three different things.** A fact sits at a place or a region and is read. A web carries
+   something along a kind of link with a step rule. A form says what an arriving effect may do to a stock, a made thing or a
+   living body.
+6. **Society and minds stay outside the physical skeleton** (DA-5). They refer to things by id and keep their own links.
+7. **The design is written as checked data before it is built.** The map in `docs/review/42_world_map/` is that design for
+   the whole engine.
 
 ## The proposal
 
-### 1. What the kernel holds
+### 1. Types, kinds and links: what the kernel holds
 
-Today the kernel is described as state, the chokepoint, goods, draws, the calendar, the journal and a registry
-(`architecture_kernel.md`). That is the machinery of time and change. It does not say what the world is made of, so every
-feature defines that for itself by adding fields to whichever record is nearest. `parcels` has 32 fields, `people` 47,
-`containers` 43, `buildings` 36, `herds` 29 (schema v16); by my sort of the 187, 48 are structure, 7 are facts about the land,
-and 132 are some feature's state.
+The kernel holds three things: the **skeleton** (things and typed links), **time** (the calendar, the order of the day, keyed
+draws) and the **record of change** (the one way to write, and the journal). It names no feature.
 
-The kernel should hold three things and no more:
+A thing has an id, a **type** (parcel, building, herd, body, water body, road) and a **kind** (a field, a wood; a camp, a
+wattle house). A type belongs to one or more **families**, defined by what a thing of that family can do:
 
-- **The skeleton.** Things, each with an id, a family and a kind; and typed connections between things. This is the WHAT that
-  every feature acts on.
-- **Time.** The calendar, the order of the day's phases, keyed draws.
-- **The record of change.** The chokepoint every write goes through, and the journal.
+| Family | What makes it one |
+|---|---|
+| place | has neighbours; things can be at it |
+| grouping | a parent of other things; a fact about the set lives on it once, and members read up |
+| holder | can contain goods |
+| body | lives, ages, has needs, dies |
+| made thing | built from materials; wears; can be mended, damaged, destroyed |
+| stock | an amount at a place or grouping that grows and is drawn down |
+| mark | something left at a place that can be noticed later |
 
-The kernel defines **families** by what a thing of that family can do, not by a list of kinds:
+Features register kinds. The kernel never lists kinds.
 
-| Family | What makes it one | Kinds today (registered by features) |
-|---|---|---|
-| place | has neighbours; things can be at it | parcel, node (village), room |
-| grouping | a parent of other things | wild area, water body, climate cell, village, household, herd |
-| holder | can contain goods | container, building store, a person's pack, a cart |
-| body | lives, ages, has needs, dies | person, beast |
-| made thing | built, wears, can be repaired or destroyed | building, fitting, tool, road |
-| stock | an amount of something at a place that grows or runs down | crop, trees, fish, game, pasture |
+The **links** the kernel knows: next to (place to place), part of (thing to grouping), at (thing to place), in (thing or
+goods to holder), leads to (a directed or weighted way: a road, downhill for water). Three rules found by trying to break
+the model:
 
-A thing may belong to more than one family (a herd is a grouping of bodies; a building is a made thing and a holder). Features
-register kinds. The kernel never lists kinds.
+- A link with state of its own, or more than two ends, is a thing (a road with wear; an agreement).
+- A link that can be worked out from others is computed, not stored (a person's home; whether one place can see another).
+- A feature may register a link type of its own (a beast led by a person). The kernel walks it without understanding it.
 
-**Connections** the kernel knows, by type:
+A thing's kind can change during a run (clearing turns meadow into a field). The kernel therefore announces three events of
+a thing's life, which features subscribe to: made, changed kind, gone. A feature's record on a thing is created, checked
+again, or retired when they fire.
 
-| Connection | Between | Notes |
-|---|---|---|
-| next to | place, place | the parcel graph; carries a cost and a side |
-| part of | any thing, grouping | the common form for every grouping |
-| at | thing, place | where a thing is |
-| in | goods or thing, holder | containment |
-| leads to | place, place | roads, water courses: a directed or weighted variant of "next to" registered by a feature |
+### 2. The line between shared and private: three levels above structure
 
-Three rules for connections, found by trying to break the model:
+The levels differ by who may **write**. They do not differ by who may read, except the last.
 
-- A connection that has state of its own, or more than two ends, is a thing (a road with wear; a contract).
-- A connection that can be worked out from others is computed, not stored (a person's home from use and membership).
-- Rights, membership, kinship and office are **not** kernel connections. They belong to society, which holds its own web over
-  thing ids. Physics never asks whose (DA-5).
+| Level | Who reads | Who writes | Test | Examples from the engine |
+|---|---|---|---|---|
+| **Fact** | anyone | several features, each through a named operation | It would still be true and meaningful if the feature that last wrote it were removed. Someone standing there could observe it. | cover, height, wetness, snow lying, soil fertility, the head that grazed a parcel, smoke from a hearth |
+| **State** | anyone | one feature, its author | It describes the thing in a way others use, but one feature knows how it changes | a standing crop's kind, stage and amount; a herd's head by class; a building's structure, condition, rooms and fittings |
+| **Bookkeeping** | its author | its author | It is how a rule keeps count, not something about the world | calves accrued toward the next birth; the day a herd was last milked; plots dug toward the next strip |
 
-### 2. Where state lives: three bins
+Consequences:
 
-| Bin | Who writes | Who reads | Rule |
-|---|---|---|---|
-| **Structure** | the kernel, through named operations | anyone | ids, families, kinds, connections; nothing a single feature invented |
-| **Published fact** | exactly one owner | anyone | a physical quantity with a unit, about a thing; stays true whichever features are present (slope, soil depth, water present, cover, heat, dung laid, grazing pressure) |
-| **Private state** | the feature | the feature only | kept under the feature's own key, indexed by thing id; others get it only through the feature's public interface |
+- **Privacy buys one thing:** freedom to change a representation without telling anyone. Only bookkeeping needs it.
+- **A fact needs an owner of its definition** (its type, unit and range) even when several features write it. That owner is
+  the type, not a feature. Soil fertility is declared on the parcel; farming, herding and weather change it through `reaped`,
+  `manured`, `dunged`, `leached`.
+- **A query is for a rule, not for a field.** `standing(parcel)` stays a query because it is a rule. A building's name is a
+  field and is read as one. The line between a feature and its callers is who owns the rule, not who may see the data.
+- **What is measured changes.** Count writes from outside an operation, and reads of bookkeeping from outside its author.
+  Do not count reads of facts and state.
+- **Locality comes from the type definition.** An agent reads one small declaration per type, not every reader of a record.
 
-The test for a published fact: could a second feature use it without knowing which feature wrote it? `fertility` passes;
-`crop_stage` does not. A published fact is **additive where more than one feature contributes** (dung from herding and from
-farming both add to one quantity), so features uncouple by writing a physical quantity at the place instead of calling each
-other. This is the way farming and herding should stop importing each other (about 20 names one way and 10 the other on the
-branch).
+"Private" here means no other feature's *rules* read it. Perception, the generators and the visualiser read facts and state
+through the same declarations as everyone else, and never bookkeeping.
 
-Bars for entry differ on purpose. Structure has a **low** bar: a second kind of place or grouping should enter the skeleton
-early, because structure that is private to one feature is invisible to every map, sense and web. State has a **high** bar:
-it stays private until a second feature has a physical reason to read it, and then it is published as a fact, not shared as a
-field. So "promotion" in `architecture_world_rules.md` means two different things, and this proposal separates them:
-promotion of structure (cheap, early) and publication of a fact (deliberate, with a unit and one owner). Promotion of a
-*mechanism* at its second user stays as that document has it.
-
-### 3. Typed records per feature
-
-A feature's manifest declares, for each family or kind it attaches to, a typed record:
+### 3. A feature extends types and declares what it requires
 
 ```python
-# farming/records.py  (illustrative)
-@record(on="parcel", when=lambda p: p.cover == "field")
+# features/farming/types.py  (illustrative)
+@extends("parcel", when=cover_is("field"))
 class Crop:
-    kind: str
-    sown_day: int
-    stage: Literal["sown", "growing", "ripe", "stubble"]
-    yield_est: float = 0.0
+    kind:   State(str)
+    stage:  State(Literal["sown", "growing", "ripe", "stubble", "dead"])
+    amount: State(float, unit="kg standing")
+    _area_left: Bookkeeping(float)
+
+# features/fire/manifest.py  (illustrative; fire is not designed)
+REQUIRES = {
+    "made thing": {"dry_mass": (float, "kg"), "ignites": Literal["never", "slowly", "easily"]},
+    "stock":      {"dry_mass": (float, "kg per plot")},
+    "parcel":     {"wetness": Fact},
+}
 ```
 
-- The record lives in the feature's own state (`s["farming"]["crops"][parcel_id]`), not on the parcel.
-- When a world loads, every declared record is checked: required fields present, types right, the thing it is keyed to
-  exists and is of the declared family. A world that fails is refused with the feature, the thing and the field named.
-- A feature may **require** information from another feature's kinds. Fire needs to know how each made thing and each stock
-  burns. That goes in a per-kind row declared by the feature that owns the kind, against a schema declared by the shared form
-  (section 5), and checked at load. With fire off, the rows are inert data.
+This is a requires-and-provides contract. It is checked twice:
 
-This is where "what data must a thing of this type carry" is finally answered and enforced. Today nothing enforces it; a
-missing field is found when a rule reads it.
+- **When the code loads, with no world.** Every registered kind of made thing must supply the row fire asks for. This runs in
+  the tests, so a missing row fails in CI.
+- **When a world loads.** Every thing in that world must carry the fields its type and its features' records require, with
+  the right types. A world that fails is refused, naming the feature, the thing and the field.
 
-### 4. Groupings in one form
+Two rules keep the cost of a new feature from landing on every other feature: a requirement asks for a **physical property**
+(dry mass), never a response to one hazard (how it burns); and a form may supply a **default by material**.
 
-A wild area, a lake, a climate cell, a village and a household are each a set of things with state that belongs to the set.
-Today each is built its own way: lake fish stock is copied onto every water parcel (`waters.py`), wild areas keep their own
-membership tables, a village is a node. In this proposal each is a **grouping** thing with "part of" connections.
+The check covers data that is present and typed. It does not check that a rule is right.
 
-- A fact about the set lives on the grouping, once. A member reads it by going up; nothing is pushed down ("down is a read,
-  not a push").
-- Several groupings may cover the same places (a parcel is part of a village, a wild area and a climate cell). They do not
-  need to nest. Each is a separate map over the same skeleton, and because they share ids they can be laid over one another.
-- A grouping's kind is registered by a feature; a grouping invented during a run (a new household, a hamlet that agents
-  found) is data, not code.
+### 4. Content lives with its feature and joins shared tables
 
-### 5. Webs, and effects that cut across features
+Today a feature's rules are in its folder and its content is not. Milking is herding's, and on 10 Dec it was still in
+fourteen engine files outside herding: the craft row in the central data file (tagged as farming's), the dispatch inside
+farming, the list of act names in knowledge, the trade in livelihoods, the text in the founders' words.
 
-Something that spreads (fire, sound, smell, disease, a sign) travels along a named type of connection with a step rule:
-which connection, what it costs to cross, what it does on arrival. `layered_spine_note.md` has this as "one anatomy, many
-webs". The kernel supplies the walk; the feature supplies the rule.
+```python
+# features/herding/content.py  (illustrative)
+CRAFTS = {"milk": {"verb": "work", "requires": "a cow in milk", "yield": {"kind": "milk", "cows": 6, "each": 3.0}}}
+ITEMS  = {"milk": {"weight": 1, "food": 0.256, "spoil": 1.0}}
 
-What a spreading effect does when it arrives is the hard part. Without a shared form, fire needs to know how to burn a crop,
-a wood, a house, a store and a person, and each of those features needs to know about fire: the cost is hazards times
-features. With shared forms it is hazards plus features:
+# engine/tables.py
+FEATURES = (land, weather, farming, herding, building, ...)     # one explicit, ordered list
 
-| Shared form | Operations any feature may call | Per-kind row supplies |
-|---|---|---|
-| stock | reduce by a fraction, set back a stage, report the amount | how it burns, floods, is grazed, regrows |
-| made thing | damage, destroy, report condition | materials, how it burns, what is left |
-| living body | hurt, sicken, kill, report state | the body's own rules (DA-14) |
+def crafts(features=FEATURES):
+    return merge_checked("crafts", [f.content.CRAFTS for f in features])
+```
 
-A kind may override the default for its form when its physics really differs. The forms are few on purpose; a fourth is added
-only when a real effect cannot be expressed through the three.
+This is the registry pattern in its declared form: a feature exposes plain data, and one function gathers it from a listed
+set of features. It is not self-registration at import, because the engine's determinism depends on the order of tables.
+`merge_checked` refuses a name given twice and records which feature gave each row, so a command can show any table with the
+contributing feature beside each row, and a test can pin each assembled table.
 
-### 6. What stays outside
+One line is held: **register data, not the order of what happens.** Tables of content are assembled from features. Which
+feature's night step runs before which stays written out in the caller, because that order is a decision about the world.
 
-- **Society** (claims, rights, households as institutions, law, office) refers to things by id and keeps its own connections.
-  It may read the skeleton; the skeleton never reads it (DA-5).
-- **Minds** (memory, beliefs, notes, attention) are keyed by a person's id and are private state of the minds part. A belief
-  about a thing is not a connection in the skeleton.
-- **The generator and the visualiser** are separate tools. They read the skeleton and the published facts through the same
-  interface as a feature and import nothing else from the engine; the engine imports nothing from them (five such imports
-  exist on the branch today).
+The engine already has the mechanism, used for two features: the package manifest, the rows registry and the load check that
+refuses two registries sharing a name (D2-353). This extends it to all features for content.
 
-### 7. How this differs from the scoped design
+### 5. Facts, webs and forms
 
-Mostly it refines it:
+These were blurred in the first version of this proposal and in the layered-spine note.
 
-- One-way imports between the six parts, the manifest, "use what exists, build locally, promote at the second user", and
-  ownership of writes (DA-20, DA-22) all stand.
-- `feature_packages.md` §4.1 already sketches a manifest with fields per record and categories of kind. Section 3 here is
-  that idea made strict and moved off the shared record.
+- **A fact at a place or a region.** Weather is not a web: it is a condition of a region that every place in it reads. Mud,
+  snow, fertility and light are facts on a parcel. Each has a declared owner of its definition and named writers.
+- **A web.** Something travels along a kind of link with a step rule. It carries a *copy* (a sign: smoke seen, a bell heard;
+  the source keeps it), a *move* (conserved: water, a herd, goods; what arrives has left) or a *spread* (it changes what it
+  reaches: fire, blight, sickness). Only four things in the world propagate: water, the senses, spread by adjacency, and
+  contact between bodies. News is not one of them: it moves only with people and objects, which is what keeps ignorance real.
+- **A form.** What an arriving effect may do, by family: reduce or set back a stock; damage or destroy a made thing; hurt,
+  sicken or kill a body. Each kind answers in its own way. With forms, a new hazard costs one feature. Without them it costs
+  one change in every feature it can touch.
 
-It departs in two places, and both should be argued, not assumed:
+Rules for webs: a sign carries an observable ("dark smoke to the west"), never a cause; anything in transit is saved state,
+so a restart keeps it; the salience gate (is it a change, is it strong enough to wake someone) lives once, in perception.
 
-1. **A larger kernel.** The scoped kernel names no world content at all. This one holds families and connection types. The
-   case for it: structure that each feature defines for itself is exactly what forces an agent to read five features to
-   change one. The case against: every family the kernel fixes is a decision that is costly to undo, and the list above is
-   drawn from today's engine and will be wrong somewhere.
-2. **Feature state leaves the shared records.** DA-20 and DA-22 keep the five records and police who writes them. This
-   proposal empties them of feature state over time. That is a behaviour-neutral change to the saved state at each step, but
-   it is a schema change at each step (DA-19: labelled, not a move commit) and it touches c2viz and every saved world.
+### 6. Groupings in one form
 
-### 8. Order, if it is taken up
+A wild area, a water body, a climate cell, a village and the people who use a house are each a set of things with a fact
+that belongs to the set. Each is a grouping with "part of" links. A fact about the set lives on the grouping once, and a
+member reads up; nothing is pushed down. Groupings over the same places need not nest. A grouping made during a run (a new
+household, a hamlet people found) is data.
 
-Nothing here should start before the carving now queued on the branch is done, because carving shows which fields are truly
-one feature's. After that:
+### 7. What stays outside
 
-1. Sort the 187 fields into the three bins, as a table reviewed by each owner. No code.
-2. Groupings in one form, starting with water bodies (removes the copied fish stock) and wild areas.
-3. Typed records and the load check, one feature at a time, each moving its fields into its own state.
-4. Published facts with units, starting with the ones farming and herding exchange.
-5. Shared forms, only when the first cross-cutting hazard (fire) is actually designed.
+- **Society** (claims, rights, households as institutions, agreements) keeps its own records and links over the ids of
+  things. It may read the skeleton; the skeleton never reads it (DA-5). Where physics needs a set that society also cares
+  about (who sleeps in this house tonight), the physical grouping is in the skeleton and the institution is in society.
+- **Minds** are keyed by a person and are not links in the skeleton.
+- **The generators and the visualiser** read types, facts and state through the declarations, and write a world that passes
+  the load check.
 
-Each step is useful if the next never happens.
+### 8. The design is written as checked data first
+
+Most of this can be designed before it is built. The form is one small data file per type, feature and table, in levels
+where each refers only to the levels above, with a checker that enforces the rules of sections 2 to 4 on the design itself
+and requires every field, table, verb and module of the engine to be placed exactly once. That map is
+`docs/review/42_world_map/`. A file that survives review is most of a feature's manifest.
+
+### 9. How this differs from the scoped design, and from what was built on 9 and 10 Dec
+
+It keeps: one-way imports between the parts; the manifest; build locally and promote at the second user; one owner for
+writes (DA-20, DA-22); a folder and one interface for each feature (DA-23, DA-24).
+
+It departs in three places:
+
+1. **A larger kernel.** The scoped kernel names no world content. This one holds types, families and link types. For: a
+   structure each feature defines for itself is what forces an agent to read five features to change one. Against: every
+   family the kernel fixes is costly to undo, and the list is drawn from today's engine.
+2. **Reads are not the fault.** The locality queues (DA-24, DA-25) drove down reads of a record from outside its owner. Under
+   this proposal that is right for bookkeeping and wrong for facts and state. Two things done under those queues would be
+   reversed: soil facts moved into farming's own record go back to the parcel as facts; getters that only wrap a public
+   field are removed.
+3. **Content registers; steps do not.** The instruction "no new slots for a feature that is always present" stands for the
+   order of what happens and is lifted for tables of content.
+
+### 10. Order, if it is taken up
+
+1. Declare every field of every record at a level, with type and unit (the map does this as design).
+2. Re-aim the measures: writes outside operations; reads of bookkeeping from outside its author.
+3. Move content to its feature, one table at a time, with the assembled table pinned by a test first so the move changes
+   nothing.
+4. Add the two load checks.
+5. Groupings in one form, starting with water bodies and wild areas.
+6. Webs and forms only when the first feature that needs one is designed.
 
 ## Why
 
-- **Locality is the stated aim, and import ownership does not deliver it alone.** On the branch the largest import cycle is
-  36 modules and 21.8k of 44.0k engine lines, held open only by 75 imports inside functions; core imports farming from 17
-  modules, building from 10, herding from 7; outside code uses 68 of building's names, 55 of farming's, 38 of herding's.
-  Reads of records from outside their owner: parcels 378, buildings 353, people 218, containers 192, herds 109. Writes are
-  at zero, which is what was targeted. Reads are what an agent has to load into context.
-- **The shared records are where features meet.** Two features that never import each other are still coupled if both keep
-  fields on `parcels` and one reads the other's. Private state keyed by id removes the meeting place.
-- **Untyped things hide requirements.** Nothing says what a field parcel must carry, so each new feature discovers it by
-  failing at run time, and each agent discovers it by reading every reader.
-- **Extensibility was tested by trying to break it.** Roads with wear, rivers, seasons by region, disease, fire, a boat as a
-  moving place, agent-founded hamlets, a second storey: each fits as a new kind, grouping or web without a new family. Three
-  strain it and are listed under open questions.
+- **Measured on 10 Dec, after two days of restructuring:** the number of engine files outside a feature that mention its own
+  concepts had not fallen for any of eight concepts traced (milking 16 to 14 files, a ripe or sown crop 14 to 17, wattle 13
+  to 23), though the lines mentioning them halved for herding, farming, roads and life. Rules had moved; content had not.
+- **The reads measure misled.** Building's outside reads fell from 282 to 179 while the names it exported rose from 52 to
+  57: one getter per field. A text count of mentions of the five big records was flat before and after (parcels 294 and 295).
+- **Untyped things hide requirements.** Farming's typed record declares its crop as "a dict", with the keys in a comment.
+- **Extensibility was tested by trying to break it:** roads with wear, rivers, seasons by region, disease, fire, a boat as a
+  moving place, hamlets people found, a second storey. Each fits as a kind, a grouping, a web or a form.
 
 ## Alternatives considered
 
-- **Keep the scoped design as is** (ownership of writes, removable wild and woods, the folder cut). Cheapest, and already
-  under way. It makes writes safe; it does not shrink what an agent must read, and it leaves "what must a thing carry"
-  unanswered.
-- **An entity-component system** (every thing an id, every feature a component table, systems that query). This proposal is
-  close to it for private state. It differs in keeping typed connections and families in the kernel: a plain ECS has no
-  notion of "next to" or "part of", and the world here is a graph first.
-- **A strict containment hierarchy** (world, region, village, parcel, room). Simple to reason about, and wrong for this
-  world: a climate cell, a wild area and a village overlap without nesting. Hence groupings as parents that need not nest.
-- **Put fire's data in fire** (fire attaches burn rates to other features' kinds). Keeps fire whole, but fire then names
-  every kind and breaks when one is added. Rows declared by the kind's owner against a schema from the shared form keep both
-  sides ignorant of each other.
-- **Everything removable.** Rejected already in the instructions to the branch: only wild and woods are worth switching
-  off; a slot for a feature that is always present is indirection with no payer.
+- **Privatise all feature state** (the first version of this proposal, and the direction of DA-24 and DA-25). It makes
+  writes safe and gives a clean count. It hides data that is properly public, turns every read into a getter, and put soil
+  fertility inside farming.
+- **Keep the five records and police writes only** (DA-20, DA-22 as scoped). Cheapest. It leaves "what must a thing carry"
+  unanswered and content where it is.
+- **A plain entity-component system.** Close to this for a feature's own records. It has no notion of typed links, and this
+  world is a graph first.
+- **A strict containment hierarchy** (region, village, parcel, room). Wrong for this world: a climate cell, a wild area and
+  a village overlap without nesting.
+- **Self-registering content** (a decorator at import). Simpler to write; order then depends on import order, and tables can
+  only be inspected after importing everything.
+- **One general propagation mechanism for every web.** The webs share a shape, not a base class: their links, time scales
+  and what they carry differ.
+- **Four consolidated layers** (ambient and surface, hydrology, ecology, a sensory bus), from the layered-spine discussion.
+  The sensory bus is taken. "Ambient and surface" as one layer would rebuild the overloaded parcel, and "ecology" as one
+  layer would merge features that were just separated; what crops, trees and wild animals share is a form, not a layer.
 
 ## Open questions
 
-1. **Is the larger kernel wanted?** This is the main decision. If no, sections 2 and 3 still stand on their own with the
-   five records kept as the skeleton.
-2. **The family list.** Is "stock" one family or should crops, trees and animals at large differ? Is a herd a grouping of
-   bodies or a body with a count (today it is the second)?
-3. **Three strains found in the stress tests:** a thing that is both a place and movable (a boat, a cart someone rides in);
-   very large groupings whose members change every day (who is in earshot); and a quantity that flows along connections
-   each day (water down a river) where "a read, not a push" costs a walk per reader.
-4. **Where does the load check live,** and does a failed check refuse the world or only the feature?
-5. **Saved worlds.** DR-1 says past runs reproduce at their commit, so no migration is owed; is a one-way converter for the
-   worlds now in use still wanted?
-6. **Who owns this.** It has no session code and no thread.
+1. **Is the larger kernel wanted?** If not, sections 2 to 4 stand on their own over today's records.
+2. **Who owns the definition of a fact two features write,** when it is not obviously the land's (dung, fodder, smoke)?
+3. **The households question:** which physical groupings does physics need (who uses this house, who eats from this store),
+   and where exactly does the institution begin?
+4. **Three strains:** a thing that is both a place and movable (a boat); a grouping whose members change every day (who is
+   in earshot); a conserved flow along links every day (water down a river), where reading up costs a walk per reader.
+5. **Time.** Fire and anything that reacts within the day need a finer step than a day and a night. Design work on reacting
+   within the day is paused (DA-21). Webs that spread wait on it.
+6. **Line of sight.** The engine holds a coarse height per parcel and downhill links, and the wild's areas summarise the
+   land's grid; the full grid is not in the run state. Whether the engine runs on the full world decides whether "can see"
+   is computed when a world is built or during a run.
+7. **Failing a world or a feature** when a load check fails.
+8. **Who owns this.** It has no session code and no thread.
 
 ## Affects
 
-If accepted: `spec/core/architecture.md` (what the kernel holds), the kernel and world-rules proposals above, the state
-schema and its version, `c2viz/ENGINE.md` and every c2viz reader of the five records, `landgen` and `peoplegen` output.
-Nothing in the spec changes while this is in discussion.
+If accepted: `spec/core/architecture.md` and `spec/architecture/kernel.md` (what the kernel holds; DA-24 and DA-25's
+measures), `spec/core/world_schema.md` (fields gain a level, a type and a unit), the kernel and world-rules proposals above,
+`c2viz/ENGINE.md`, the output of `landgen` and `peoplegen`. Nothing in the spec changes while this is in discussion.
 
 ## History
 
-- **9 Dec 2026:** proposed. Came out of a review of the restructure branch (at `adc5e16`) and a long conversation with Zach
-  on what a feature is, what the kernel should hold and where state lives. Zach's framing, which the proposal follows:
-  features "own the specifics and data attached to the skeleton, and what to do about it"; the kernel "is about the shared
-  structure that everything interconnects onto ... the WHAT of the world"; "structure would have a lower bar" than state;
-  and "we don't have types of things, that enforce what they need." The immediately usable parts were sent to the arch
-  session as working instructions the same day; they are not repeated here.
+- **9 Dec 2026:** proposed. From a review of the restructure branch (at `adc5e16`) and a conversation with Zach on what a
+  feature is, what the kernel should hold and where state lives. Zach's framing: features "own the specifics and data
+  attached to the skeleton, and what to do about it"; the kernel "is about the shared structure that everything
+  interconnects onto ... the WHAT of the world"; "structure would have a lower bar" than state; "we don't have types of
+  things, that enforce what they need." That version put state in three bins: structure, published facts, and private
+  feature state read by no one else.
+- **9 Dec 2026, later:** stress-tested. Four breaks: "read by no one else" is false (perception, the generators and the
+  visualiser read feature state); published facts were said to have one writer and several; a kind can change during a
+  run; households appeared on both sides of the line between physics and society.
+- **10 Dec 2026:** revised, after two days of the restructure and Zach's objection: "Why should that not be public? if
+  anything could interact with it? ... I feel like the solution is in design and more clearly defining the required
+  interface / data / interactions of each type of things than JUST privatisation of everything." The three bins became
+  three levels divided by who may write; privacy kept for bookkeeping only. Added: features declare what they require,
+  checked at load (Zach: "so things can fail at 'compile time' so to speak if everything needed by a feature isn't
+  implemented"); content with its feature, joining shared tables when loaded and viewable by tests and a command line
+  (Zach); facts, webs and forms told apart, after the layered-spine discussion; the events of a thing's life; the design
+  as checked data. The four breaks are answered in sections 1, 2 and 7. The whole engine was mapped to this design in
+  `docs/review/42_world_map/` the same night.
 
 ## Sources
 
-- The branch `claude/arch-overhaul` at `adc5e16`: schema v16; `cybertron2/engine/packages.py`; `engine/features/`;
-  `engine/owners/`; `engine/waters.py`; `tools/arch_measure.py`; `tests/test_arch_ownership.py`, `test_arch_unplug.py`.
-- Import and name-use counts: an AST trace of every import (top-level, in-function, dynamic, manifest strings) over the
-  branch and over `main`, made in the review session; not committed.
-- Decisions read: DA-5, DA-14, DA-18 to DA-23, DR-1, D2-353, D2-354.
+- The branch `claude/arch-overhaul` at the commit named in `docs/review/42_world_map/inventory.json` (world schema 18), and
+  at `adc5e16` for the first version; `main` at `3e5a9173` as the state before any restructuring.
+- Counts in "Why": syntax-tree and text traces made in the review session over both commits; not committed.
+- Decisions read: DA-5, DA-14, DA-18 to DA-25, DR-1, D2-353, D2-354.
 - `architecture_overhaul.md` §2 and §8; `architecture_kernel.md`; `architecture_world_rules.md` §4 and §5;
-  `feature_packages.md` §4; `overhaul_build_plan.md`; `docs/review/41_architecture/layered_spine_note.md`,
-  `review_9dec_encapsulation.md`, `wild_split_map.md`.
+  `feature_packages.md` §4; `docs/review/41_architecture/layered_spine_note.md`, `review_9dec_encapsulation.md`.
+- `docs/cybertron2/guides/senses.md` for what a sign must be.

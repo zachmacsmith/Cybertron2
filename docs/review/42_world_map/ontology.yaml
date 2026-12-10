@@ -1,0 +1,126 @@
+# Level 0: the ontology. Everything below refers to this file and to nothing lower.
+# Status of the whole map: design only, discussion. Proposal: docs/cybertron2/proposals/world_skeleton.md
+
+realms:            # which part of the engine a type belongs to; physics never reads society or minds (DA-5)
+  world:   "the physical world: places, things on them, living bodies"
+  society: "who holds what and who has agreed what; refers to world things by id"
+  mind:    "what one person knows, remembers and intends; keyed by a person"
+  run:     "the engine's own record of a run: the day's working record, the log, counters"
+
+families:          # a type belongs to a family by what it can do, not by a list
+  place:      "has neighbours; things can be at it"
+  grouping:   "a parent of other things; a fact about the set lives on it once, and members read up"
+  holder:     "can contain goods"
+  body:       "lives, ages, has needs, dies"
+  made_thing: "built from materials; wears; can be mended, damaged or destroyed"
+  stock:      "an amount of something at a place or grouping that grows and is drawn down"
+  mark:       "something left at a place that can be noticed later (a track, a written line, a cairn)"
+  record:     "a standing social fact between people (a claim, an agreement, a household)"
+  store:      "one person's kept knowledge or memory"
+
+links:             # structure: the kernel knows these; a link with state of its own, or more than two ends, is a thing
+  next_to:   {between: [place, place], what: "the parcel graph; carries a side and a cost"}
+  part_of:   {between: [any, grouping], what: "membership of a grouping; groupings need not nest"}
+  at:        {between: [any, place], what: "where a thing is"}
+  in:        {between: [any, holder], what: "containment"}
+  leads_to:  {between: [place, place], what: "a directed or weighted way: a road, downhill for water"}
+  senses:    {between: [place, place], what: "computed, not stored: one place can see, hear or smell another", status: proposed}
+  # society's own links, over ids of world things; never read by physics
+  member_of: {between: [person, institution], realm: society}
+  holds:     {between: [person or institution, any], realm: society, what: "a claim with rights"}
+  kin:       {between: [person, person], realm: society, what: "parent, partner"}
+  party_to:  {between: [person or institution, agreement or offer], realm: society}
+
+levels:            # every field is at exactly one level; they differ by who may WRITE, not who may read
+  structure:   "id, kind and links. Kernel's. Anyone reads."
+  fact:        "a physical quantity about the thing, true whichever feature last wrote it. Anyone reads. Several features may change it, each through a named operation."
+  state:       "describes the thing, but one feature knows how it changes. Anyone reads. Exactly one author."
+  bookkeeping: "how a rule keeps count. Read and written by its author only."
+
+forms:             # what an effect arriving from elsewhere may do to a thing, by family; each kind answers in its own way
+  stock:      [reduce, set_back, report]
+  made_thing: [damage, destroy, report]
+  body:       [hurt, sicken, kill, report]
+
+carries:           # what a web moves along links
+  copy:   "the source keeps it (a sign, smoke, sound)"
+  move:   "conserved: what arrives has left (water, a herd, goods)"
+  spread: "changes what it reaches (fire, blight, sickness)"
+
+# Level 1 index: the types, and the record each is today. Type names are fixed here; files are types/<type>.yaml.
+types:
+  place:        {realm: world,   families: [place, grouping], today: nodes}
+  parcel:       {realm: world,   families: [place],           today: parcels}
+  road:         {realm: world,   families: [place, made_thing], today: roads}
+  water_body:   {realm: world,   families: [grouping, stock], today: waters}
+  wild_area:    {realm: world,   families: [grouping, stock], today: wild}
+  building:     {realm: world,   families: [made_thing, holder, place], today: buildings}
+  container:    {realm: world,   families: [holder],          today: containers}
+  herd:         {realm: world,   families: [grouping, body, stock], today: herds}
+  body:         {realm: world,   families: [body, holder],    today: "people (the physical fields)"}
+  trace:        {realm: world,   families: [mark],            today: traces}
+  person:       {realm: society, families: [record],          today: "people (identity, kin, standing)"}
+  institution:  {realm: society, families: [record, grouping], today: institutions}
+  claim:        {realm: society, families: [record],          today: claims}
+  offer:        {realm: society, families: [record],          today: offers}
+  agreement:    {realm: society, families: [record],          today: agreements}
+  book:         {realm: society, families: [record],          today: books}
+  mind:         {realm: mind,    families: [store],           today: "mind, and people's mind fields"}
+  knowledge:    {realm: mind,    families: [store],           today: know}
+  run:          {realm: run,     families: [],                today: "day, seq, tag_seq, acts, events, fuse_calls, left, life, log, today, world_schema"}
+
+# Level 3 index: the features. Names are fixed here; files are features/<feature>.yaml.
+features:
+  # world
+  land:        {realm: world, what: "parcels: cover, ground, soil, resources, fences, clearing; the layout of a place"}
+  weather:     {realm: world, what: "climate and the day's weather, and what they make of the ground and the air"}
+  waters:      {realm: world, what: "water bodies and their stocks"}
+  roads:       {realm: world, what: "roads, their stretches, travel along them and what happens on them"}
+  woods:       {realm: world, what: "trees, young growth and dead wood"}
+  farming:     {realm: world, what: "fields, crops, soil work, holdings of a field"}
+  herding:     {realm: world, what: "herds: grazing, wandering, breeding, milk, driving"}
+  wild:        {realm: world, what: "wild animals and plants, hunting, fishing, pests, vermin, sites"}
+  building:    {realm: world, what: "buildings, rooms, fittings, shelter, wear, fire in a hearth"}
+  stores:      {realm: world, what: "what a building's store holds and how goods keep in it"}
+  gear:        {realm: world, what: "tools and other pieces with a life: wear, mending, breaking"}
+  processing:  {realm: world, what: "goods that change over days in a vessel or on a rack"}
+  goods:       {realm: world, what: "containers and the goods in them; items; moving, making, using up"}
+  things:      {realm: world, what: "things left at a spot (caches, graves, cairns, set gear) and noticing them"}
+  body:        {realm: world, what: "a person's body: hunger, tiredness, wounds, needs each night"}
+  life:        {realm: world, what: "birth, growing up, ageing, death and the dead"}
+  # society
+  households:  {realm: society, what: "households and other institutions: members, offices, admitting, partners"}
+  claims:      {realm: society, what: "claims over things and the rights they carry"}
+  exchange:    {realm: society, what: "giving, offers and taking them up"}
+  agreements:  {realm: society, what: "agreements between parties and their legs"}
+  conflict:    {realm: society, what: "attack, guarding, theft, fights and the urgent calls of the night"}
+  book:        {realm: society, what: "the household book and its rules"}
+  # mind
+  memory:      {realm: mind, what: "what a person remembers, notes and plans"}
+  knowledge:   {realm: mind, what: "crafts known, learning, teaching, lore"}
+  livelihoods: {realm: mind, what: "livelihoods and trades as data: what a household of a kind knows and holds"}
+  # the kernel and the callers
+  kernel:      {realm: run, what: "state, the one way to change it, draws, the calendar, the journal, registries"}
+  world_build: {realm: run, what: "making and seeding a world from a spec"}
+  day:         {realm: run, what: "the order of the day and the night"}
+  acts:        {realm: run, what: "verbs, act shapes and their dispatch to features"}
+  perception:  {realm: run, what: "the place view, senses, signs and noticing: what reaches a person"}
+  prompt:      {realm: run, what: "what a person is told: the frame, the founders' words, the morning message"}
+  record:      {realm: run, what: "views of a run, branching, the chronicle"}
+  play:        {realm: run, what: "running a world: the run loop, a person playing, bots"}
+
+# Default home of each verb (the area's mapper confirms against the code and reports any correction).
+verbs:
+  acts:       [gather, work, make, set, tend, try, rest]
+  goods:      [move, take]
+  exchange:   [give, accept, withdraw, release]
+  households: [host, grant, revoke, join, admit, leave_household, found, partner, part, order, meet, come]
+  claims:     [claim]
+  herding:    [drive]
+  body:       [sleep]
+  roads:      [travel]
+  perception: [watch, name]
+  knowledge:  [teach, learn]
+  conflict:   [attack, guard]
+  building:   [build, write, erase, fire]
+  book:       [rule]
