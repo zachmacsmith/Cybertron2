@@ -121,13 +121,13 @@ def test_room_is_250_kg_a_set_and_a_done_lot_holds_it_until_taken_down():
     assert "You hung 250 kg of fish" in r and "(9 units)" in r and "The rest (50 kg) is still to hand" in r, r
     assert V.cost(Here(w, me), {"do": "make", "what": "smoke fish", "qty": 5}) == 1     # the room left takes nothing: the floor
     night(w)
-    assert PROC.room(w.s["containers"], w.s["buildings"], "smokehouse", "keeping smoke") < 1e-6                   # done, still on the racks
+    assert PROC.room(w, "smokehouse", "keeping smoke") < 1e-6                   # done, still on the racks
     r = do(w, me, do="make", what="smoke fish")
     assert r.startswith("Refused") and "the smoke racks in the Smokehouse are full" in r and "waiting to be taken down" in r, r
     assert V.cost(Here(w, me), {"do": "move", "from": "the Smokehouse", "item": "smoked fish"}) == 2   # 121 kg at 120 a unit
     r = do(w, me, do="move", item="smoked fish", **{"from": "the Smokehouse"})
     assert r.startswith("You took down 121.2 kg of smoked fish from the racks in the Smokehouse into its store"), r
-    assert PROC.room(w.s["containers"], w.s["buildings"], "smokehouse", "keeping smoke") > 249.9
+    assert PROC.room(w, "smokehouse", "keeping smoke") > 249.9
 
 
 def test_the_fuel_is_by_the_kg_loaded_and_short_fuel_kills_the_night():
@@ -159,7 +159,7 @@ def test_the_building_caps_the_sets_of_racks_keeping_its_work_floor():
     b["fittings"]["smoke racks"] = 4
     r = do(w, me, do="build", what="smoke racks", at="the Smokehouse")
     assert r.startswith("Refused") and "needs 2 spaces free to work and keep the fire" in r, r
-    assert PRP.capacity(b, "keeping smoke") == 1000
+    assert PRP.capacity(w, "smokehouse", "keeping smoke") == 1000
 
 
 def test_a_hard_cure_is_refused_in_wattle_and_in_timber_turns_60_kg_of_salt_fish_into_24_after_3_nights():
@@ -284,7 +284,9 @@ def house(spec_world, fittings=None, goods=None):
 
 def test_the_sort_puts_grain_in_the_bins_the_chest_the_sacks_and_then_loose_and_nothing_keeps_below_its_base():
     b, g = house(None, {"bins": 1}, {"grain": 1170, "chest": 1, "sack": 4})   # 12 spaces: the bins 1, the chest and sacks 2, 9 free
-    pt = SR.portions(b, g)
+    from cybertron2.engine.features.building import buildings as BB
+    sp = BB.space_of(b)
+    pt = SR.portions(sp, g)
     where = {}
     for x in pt["portions"]:
         if x["item"] == "grain":
@@ -295,9 +297,9 @@ def test_the_sort_puts_grain_in_the_bins_the_chest_the_sacks_and_then_loose_and_
         assert SR.rate(PHYSICS, "grain", k, "autumn", False) >= base - 1e-12
     assert SR.rate(PHYSICS, "grain", "chest", "autumn", False) == pytest.approx(base)
     assert SR.factor("grain", "sack") == 1.5 and SR.factor("grain", "floor") == 2.0
-    assert "1170 grain (400 in the chest, 300 in the bins, 200 in 4 sacks, 270 loose on the floor)" in SR.store_line(b, g), SR.store_line(b, g)
-    assert SR.store_line(b, {"timber": 3}) == "3 timber"
-    assert not SR.portions(b, {**g, "grain": 1200})["left"] == {}                # 30 more find no room
+    assert "1170 grain (400 in the chest, 300 in the bins, 200 in 4 sacks, 270 loose on the floor)" in SR.store_line(sp, g), SR.store_line(sp, g)
+    assert SR.store_line(sp, {"timber": 3}) == "3 timber"
+    assert not SR.portions(sp, {**g, "grain": 1200})["left"] == {}                # 30 more find no room
 
 
 def test_fresh_fish_keeps_at_its_base_in_a_store_worse_in_hand_and_in_a_creel_at_base():

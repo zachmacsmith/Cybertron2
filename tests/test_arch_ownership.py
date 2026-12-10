@@ -37,7 +37,7 @@ READS = {  # per record kind: places that reach it from outside its owner
     "acts": 1,
     "agreements": 7,
     "books": 11,
-    "buildings": 319,   # 318 -> 319: processing's smoke_last_night reads a building's smoke (processing's own facet) and racks, which building's signs read inside building's folder
+    "buildings": 216,   # 319 -> 216 (10 Dec, DA-25 item 1): building answers by id (ids, name_of, store_of, fitted, kept, level, space, room) where book, verbs, processing, stores, the wild and knowledge read the record
     "claims": 6,
     "containers": 191,   # 192 -> 191 (10 Dec, gear, DA-25 R1): the wild's bot asks gear's broken pieces by the hands' id, where it fetched their record
     "events": 9,
@@ -275,7 +275,9 @@ READS = {  # per record kind: places that reach it from outside its owner
 # inside functions 278 -> 263 (the lane's 276 -> 261); core reads of the packages 42 -> 41 (the lane's -1); the wild's imports out
 # of its folder 111 -> 112 (its vermin asks processing's is_lot); weather, stores and building: process.py, once core, is a feature
 # module (weather and stores: core -1, features +1; building: core -1).
-OTHER = {"two-way core modules": 15, "imports inside functions": 263, "wild imports out of its folder": 112, "modules wild imports": 32, "wild slot kinds": 19,
+# wild imports out of its folder 112 -> 118 (10 Dec, DA-25 item 1): six of the wild's modules (river, riverside, water, bot, signs,
+# acts) ask building by id where they read its record.
+OTHER = {"two-way core modules": 15, "imports inside functions": 263, "wild imports out of its folder": 118, "modules wild imports": 32, "wild slot kinds": 19,
          "core reads of the packages": 41,
          "woods imports out of its folder": 7, "modules woods imports": 7, "woods slot kinds": 5}
 
@@ -286,7 +288,7 @@ OTHER = {"two-way core modules": 15, "imports inside functions": 263, "wild impo
 FEATURES = {
     "herding": {"core": 9, "features": 9, "outside": 0, "names": 41, "past interface": 0, "reads": 15},   # DA-25 2a: the herds where one is asked of herding with the place view (place.py), not of here.py: names 37 -> 41 (herds_here, herd_meant, herd_tag, tagged_here, herd_home, pack_ox, led... replace at, find, place, by_tag, tag_of, leading, pack_ox_for read by here.py), features 6 -> 9 (farming's signs, the wild's acts and signs asked the place view before), reads 16 -> 15; core 10 -> 9, features 4 -> 5: roads.py, which leads oxen on the road, moved into features/roads (its own folder); features 5 -> 6: roads/signs.py asks herding whether a party leads a pack ox
     "farming": {"core": 13, "features": 8, "outside": 7, "names": 41, "past interface": 0, "reads": 0},   # herding's husbandry and signs (item 2); names 45 -> 46: the seed step out of world (seed_soil, seed_field for normalise_crop), seed_soil goes with the state move
-    "building": {"core": 9, "features": 5, "outside": 3, "names": 52, "past interface": 0, "reads": 282},   # names 46 -> 52: a fitting's wear moved in (QA-94), verbs asks six of its names through the interface where it imported engine/wear.py; core 11 -> 10, features 4 -> 5: process.py, which imports building, is a feature module now (processing); reads 281 -> 282: processing's smoke_last_night reads the smoke facet and the racks building's signs read in its folder (processing, E.2)
+    "building": {"core": 11, "features": 11, "outside": 3, "names": 57, "past interface": 0, "reads": 179},   # 10 Dec (DA-25 item 1): reads 282 -> 179; core 9 -> 11, features 5 -> 11, names 52 -> 57 for now: knowledge, the wild's modules and stores ask building by id (ids, kept, level, space, sound) where they read the record, the queries before the names are merged;   # names 46 -> 52: a fitting's wear moved in (QA-94), verbs asks six of its names through the interface where it imported engine/wear.py; core 11 -> 10, features 4 -> 5: process.py, which imports building, is a feature module now (processing); reads 281 -> 282: processing's smoke_last_night reads the smoke facet and the racks building's signs read in its folder (processing, E.2)
     "waters": {"core": 2, "features": 3, "outside": 1, "names": 6, "past interface": 0, "reads": 0},   # water bodies carved (QA-94): before, engine/waters.py, 9 importers, 5 names, 8 reads of s["waters"] outside it
     "weather": {"core": 7, "features": 15, "outside": 0, "names": 23, "past interface": 0, "reads": 0},   # DA-25 2a: the weather where one is asked of the weather with the place view (place.py), not of here.py: names 18 -> 23 (weather_here, wet_here, snow_lying_here, since_heavy_rain_here, values_here, words_here), features 12 -> 14 (building's and herding's signs asked the place view before); climate and environment into features/weather (QA-94): before, 19 importing modules, 18 names, no interface; farming core 14 -> 13, features 7 -> 8 (environment, which asks farming whether a crop stands high, is a feature module now)
     "stores": {"core": 4, "features": 5, "outside": 0, "names": 22, "past interface": 1, "reads": 0},   # stores into features/stores (QA-94): before, engine/stores.py, 9 importers, 22 names (one underscore: _cap, now space_cap); past interface 1 is founders.py (frozen, OA-14: an import path only)
