@@ -5,6 +5,7 @@ from __future__ import annotations
 import numpy as np
 from cybertron2.engine.features.farming import api as FM
 from cybertron2.engine.features.stores import api as SR
+from cybertron2.engine.features.processing import api as PROC
 from cybertron2.engine.features.wild.kinds import CAT
 from cybertron2.engine.features.wild.kinds import FOLLOW_HARVEST
 from cybertron2.engine.features.wild.kinds import LEFT_OUT
@@ -122,7 +123,7 @@ def _left_out(w, node, vermin=False) -> list:
     out = []
     for cid, c in sorted(w.s["containers"].items()):
         if c.get("kind") == "pile" and c.get("node") == node and c.get("door") in w.s["buildings"] and not c.get("hidden") \
-                and not c.get("lot") and any(float((c.get("goods") or {}).get(i, 0.0)) > 1e-9 for i in items):
+                and not PROC.is_lot(c) and any(float((c.get("goods") or {}).get(i, 0.0)) > 1e-9 for i in items):
             out.append((cid, c))
     return out
 
@@ -131,7 +132,7 @@ def _racks_in(w, node) -> list:
     """Racks of food hanging inside a node's houses, at a hearth (brief 4c §6.2): [(thing id, thing)]. Part of the house: what comes
     for them comes as for its store."""
     return [(cid, c) for cid, c in sorted(w.s["containers"].items()) if c.get("kind") == "pile" and c.get("node") == node
-            and c.get("in") in w.s["buildings"] and c.get("lot")
+            and c.get("in") in w.s["buildings"] and PROC.is_lot(c)
             and any(float((c.get("goods") or {}).get(i, 0.0)) > 1e-9 for i in LEFT_OUT["items"])]
 
 

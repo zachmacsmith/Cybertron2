@@ -121,7 +121,7 @@ def test_the_killing_frost_sign_does_not_say_the_water_froze():
 def test_fish_go_on_the_hearth_rack_as_a_batch_and_dry_to_half():
     t = TECHNIQUES["dry fish"]
     assert t["at"]["fittings"] == ["hearth", "fire ring"] and t["inputs"] == {"fish": 8} and t["batch"]
-    from cybertron2.engine import process as PROC                              # the hearth rack's row (u4 §2, W-99)
+    from cybertron2.engine.features.processing import api as PROC                              # the hearth rack's row (u4 §2, W-99)
     assert t["process"] == "hearth rack" and PROC.PROCESSES["hearth rack"]["in"]["fish"] == ("drying fish", "dried fish", 0.5)
     w = world()
     b = house(w, "Marsh")

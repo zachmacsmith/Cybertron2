@@ -37,7 +37,7 @@ READS = {  # per record kind: places that reach it from outside its owner
     "acts": 1,
     "agreements": 7,
     "books": 11,
-    "buildings": 318,
+    "buildings": 319,   # 318 -> 319: processing's smoke_last_night reads a building's smoke (processing's own facet) and racks, which building's signs read inside building's folder
     "claims": 6,
     "containers": 191,   # 192 -> 191 (10 Dec, gear, DA-25 R1): the wild's bot asks gear's broken pieces by the hands' id, where it fetched their record
     "events": 9,
@@ -227,6 +227,15 @@ READS = {  # per record kind: places that reach it from outside its owner
 # its lane, 48 -> 51); imports inside functions 285 -> 276 and the core's package reads 42 -> 41, both sides' falls together; the
 # weather's core importers 9 -> 8 and feature importers 10 -> 12 (roads.py and roads/signs.py, feature modules now); waters reads
 # 8 -> 0 (the waters carve's slack: its reads moved into its folder).
+# processing's refusal and words from the floor, not world (10 Dec, DA-25 R3): imports inside functions 265 -> 261.
+# processing's named queries (10 Dec, rule E.2): wild's imports out of its folder 108 -> 109 (the wild's vermin asks processing's
+# interface whether a thing holds a lot, where it read the thing's `lot`).
+# processing's record and its lots in a leaf (state.py, rule C), its behaviour loaded on first use (10 Dec, QA-94): imports inside
+# functions 276 -> 265 (process.py's imports of the data, the fuel and its own reads hoisted; one in the interface's __getattr__).
+# processing containers into engine/features/processing (10 Dec, QA-94): the largest cycle 52 -> 53 (processing's interface joins it:
+# it imports process.py, which reads the night, verbs and knowledge, and the night, verbs, knowledge and the book read it); core reads
+# of the packages 41 -> 40 (process.py's place.spate hook is a feature module's now); building's, the weather's and stores' core
+# importers fall by one and their feature importers rise by one (process.py, which imports all three, is a feature module now).
 # stores into engine/features/stores (10 Dec, QA-94): the largest cycle 48 -> 49 (stores' interface joins it: stores reads building
 # and the weather, and the night, the book and the prompt read stores); building's and the weather's core importers fall by one and
 # their feature importers rise by one (stores, which imports both, is a feature module now).
@@ -262,8 +271,12 @@ READS = {  # per record kind: places that reach it from outside its owner
 # interface, for a pieced good's hooks on create, transfer, destroy and wear) and features import it; to be undone by gear answering
 # those hooks through a slot (DA-25 item 2d); done: 17 -> 16 (gear a package, its goods hooks). The wild's imports out of its folder 110 -> 111: the gear lane's +1 on top of this lane's.
 # core reads of the packages 41 -> 42 (DA-25 2d): the goods' owner reads the goods hooks where it imported gear's interface.
-OTHER = {"two-way core modules": 16, "imports inside functions": 278, "wild imports out of its folder": 111, "modules wild imports": 32, "wild slot kinds": 19,
-         "core reads of the packages": 42,
+# merge of the processing lane (10 Dec): two-way core modules 16 -> 15 (process.py is processing's, a feature module); imports
+# inside functions 278 -> 263 (the lane's 276 -> 261); core reads of the packages 42 -> 41 (the lane's -1); the wild's imports out
+# of its folder 111 -> 112 (its vermin asks processing's is_lot); weather, stores and building: process.py, once core, is a feature
+# module (weather and stores: core -1, features +1; building: core -1).
+OTHER = {"two-way core modules": 15, "imports inside functions": 263, "wild imports out of its folder": 112, "modules wild imports": 32, "wild slot kinds": 19,
+         "core reads of the packages": 41,
          "woods imports out of its folder": 7, "modules woods imports": 7, "woods slot kinds": 5}
 
 
@@ -273,15 +286,16 @@ OTHER = {"two-way core modules": 16, "imports inside functions": 278, "wild impo
 FEATURES = {
     "herding": {"core": 9, "features": 9, "outside": 0, "names": 41, "past interface": 0, "reads": 15},   # DA-25 2a: the herds where one is asked of herding with the place view (place.py), not of here.py: names 37 -> 41 (herds_here, herd_meant, herd_tag, tagged_here, herd_home, pack_ox, led... replace at, find, place, by_tag, tag_of, leading, pack_ox_for read by here.py), features 6 -> 9 (farming's signs, the wild's acts and signs asked the place view before), reads 16 -> 15; core 10 -> 9, features 4 -> 5: roads.py, which leads oxen on the road, moved into features/roads (its own folder); features 5 -> 6: roads/signs.py asks herding whether a party leads a pack ox
     "farming": {"core": 13, "features": 8, "outside": 7, "names": 41, "past interface": 0, "reads": 0},   # herding's husbandry and signs (item 2); names 45 -> 46: the seed step out of world (seed_soil, seed_field for normalise_crop), seed_soil goes with the state move
-    "building": {"core": 11, "features": 4, "outside": 3, "names": 52, "past interface": 0, "reads": 281},   # names 46 -> 52: a fitting's wear moved in (QA-94), verbs asks six of its names through the interface where it imported engine/wear.py
+    "building": {"core": 9, "features": 5, "outside": 3, "names": 52, "past interface": 0, "reads": 282},   # names 46 -> 52: a fitting's wear moved in (QA-94), verbs asks six of its names through the interface where it imported engine/wear.py; core 11 -> 10, features 4 -> 5: process.py, which imports building, is a feature module now (processing); reads 281 -> 282: processing's smoke_last_night reads the smoke facet and the racks building's signs read in its folder (processing, E.2)
     "waters": {"core": 2, "features": 3, "outside": 1, "names": 6, "past interface": 0, "reads": 0},   # water bodies carved (QA-94): before, engine/waters.py, 9 importers, 5 names, 8 reads of s["waters"] outside it
-    "weather": {"core": 8, "features": 14, "outside": 0, "names": 23, "past interface": 0, "reads": 0},   # DA-25 2a: the weather where one is asked of the weather with the place view (place.py), not of here.py: names 18 -> 23 (weather_here, wet_here, snow_lying_here, since_heavy_rain_here, values_here, words_here), features 12 -> 14 (building's and herding's signs asked the place view before); climate and environment into features/weather (QA-94): before, 19 importing modules, 18 names, no interface; farming core 14 -> 13, features 7 -> 8 (environment, which asks farming whether a crop stands high, is a feature module now)
-    "stores": {"core": 5, "features": 4, "outside": 0, "names": 22, "past interface": 1, "reads": 0},   # stores into features/stores (QA-94): before, engine/stores.py, 9 importers, 22 names (one underscore: _cap, now space_cap); past interface 1 is founders.py (frozen, OA-14: an import path only)
+    "weather": {"core": 7, "features": 15, "outside": 0, "names": 23, "past interface": 0, "reads": 0},   # DA-25 2a: the weather where one is asked of the weather with the place view (place.py), not of here.py: names 18 -> 23 (weather_here, wet_here, snow_lying_here, since_heavy_rain_here, values_here, words_here), features 12 -> 14 (building's and herding's signs asked the place view before); climate and environment into features/weather (QA-94): before, 19 importing modules, 18 names, no interface; farming core 14 -> 13, features 7 -> 8 (environment, which asks farming whether a crop stands high, is a feature module now)
+    "stores": {"core": 4, "features": 5, "outside": 0, "names": 22, "past interface": 1, "reads": 0},   # stores into features/stores (QA-94): before, engine/stores.py, 9 importers, 22 names (one underscore: _cap, now space_cap); past interface 1 is founders.py (frozen, OA-14: an import path only)
     "wild": {"core": 1, "features": 0, "outside": 3, "names": 21, "past interface": 0, "reads": 0},
     "woods": {"core": 0, "features": 0, "outside": 2, "names": 4, "past interface": 0, "reads": 0},   # its interface (api.py), 9 Dec
     "life": {"core": 13, "features": 1, "outside": 3, "names": 18, "past interface": 0, "reads": 0},   # its interface (api.py); DA-25 2a: a person's life asked of life in one status query with the place view, not of here.py: names 23 -> 18, core 10 -> 13 (the prompt, iface and the view ask life where they asked the place view)
     "roads": {"core": 4, "features": 2, "outside": 0, "names": 18, "past interface": 0, "reads": 33},   # its interface (api.py), the roads carve: past it 6 -> 0; its seed step in (names 15 -> 14, reads 41 -> 38); named queries (between, days_of, end_of, is_road) for day, night and world (names 14 -> 18, reads 38 -> 33)
     "gear": {"core": 9, "features": 4, "outside": 1, "names": 29, "past interface": 0, "reads": 0},   # gear a package (DA-25 2d): the goods' owner reaches its pieces through the goods hooks, not its interface (core 10 -> 9, names 34 -> 29: on_create, on_destroy, on_transfer, wear and life_of out by R5); core 9 -> 10, names 33 -> 34: run.py checks gear's records when a world is restored (rule C, check); gear into features/gear (QA-94): before, engine/gear.py and rows/layers/gear.py, 15 importers (past interface 15), 34 names; its rows stay in the rows registry (data.py joins them there: core 10 -> 9, names 34 -> 32); its act, mending, in (names 32 -> 31: verbs asks mend_gear, no longer full_uses and mend_cost); reads: a set thing's laid gear (`"gear" in sp`) read outside it 8 -> 0 (arch_measure.field_reads), by its named queries (names 31 -> 33: placed, nothing_laid, broken, broken_laid in; sound and laid_pieces no longer asked from outside)
+    "processing": {"core": 11, "features": 6, "outside": 1, "names": 32, "past interface": 0, "reads": 3},   # processing containers into features/processing (QA-94): before, engine/process.py, 14 importers (core 9, features 4, outside 1), 24 names, no interface; founders.py (frozen) asks the api for PROCESSES, so past interface is 0. Named queries (E.2): reads of a lot or a container's holds_kg outside the folder 18 -> 3 (founders' three holds_kg, frozen: OA-14), names 24 -> 32 and core 9 -> 11, features 4 -> 6 (things, shapes, building's buildings and the wild's vermin ask is_lot, lot_words, is_container where they read the field); the names the engine does not use left the interface (DA-25 R5)   # its interface (api.py), the roads carve: past it 6 -> 0; its seed step in (names 15 -> 14, reads 41 -> 38); named queries (between, days_of, end_of, is_road) for day, night and world (names 14 -> 18, reads 38 -> 33)
 }
 
 

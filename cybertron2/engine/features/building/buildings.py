@@ -20,6 +20,7 @@ from cybertron2.engine import minds as MD
 from cybertron2.engine.world import show
 from cybertron2.engine.data import COVERS, EDIBLE, FITTINGS, ITEMS, LINES, MONUMENTS, ROOMS, SPACE, STORES, TIERS, TIER_ORDER
 from cybertron2.engine.features.stores import api as SR
+from cybertron2.engine.features.processing import api as PROC
 from cybertron2.engine.data import PHYSICS
 from cybertron2.engine.layout import _count
 from cybertron2.engine.features.building import state as BD
@@ -424,7 +425,7 @@ def overflow(w, cid, item) -> float:
     if out <= 1e-6:
         return 0.0
     pile = next((k for k, x in w.s["containers"].items() if x.get("kind") == "pile" and x.get("door") == c["of"] and not x.get("hidden")
-                 and x.get("day") == w.d and not x.get("lot")), None)                 # not onto a rack's lot (u4)
+                 and x.get("day") == w.d and not PROC.is_lot(x)), None)                 # not onto a rack's lot (u4)
     if pile is None:
         pile = w.apply("new_thing", b["node"], node=b["node"], parcel=b["parcel"], kind="pile", by=None, door=c["of"])
     w.apply("transfer", b["node"], src=cid, dst=pile, item=item, qty=out)

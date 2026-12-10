@@ -10,7 +10,7 @@ from cybertron2.engine.bots_livelihood import _gather_wood, _store_moves, _wood_
 from cybertron2.engine.data import EDIBLE, ITEMS, RESOURCES, TECHNIQUES, WATER_WORKS
 from cybertron2.engine import clocks as CK
 from cybertron2.engine.features.gear import api as GE
-from cybertron2.engine import process as PROC
+from cybertron2.engine.features.processing import api as PROC
 from cybertron2.engine.features.wild import layer as WL
 from cybertron2.engine.features.wild import plants as PL
 from cybertron2.engine.features.wild import runs as RU

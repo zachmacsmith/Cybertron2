@@ -8,7 +8,9 @@ import pytest
 
 from cybertron2.engine import day as DY
 
-from cybertron2.engine import book as BK, bots_livelihood as BLV, night as N, process as PROC, run as RUN, verbs as V
+from cybertron2.engine import book as BK, bots_livelihood as BLV, night as N, run as RUN, verbs as V
+from cybertron2.engine.features.processing import api as PROC
+from cybertron2.engine.features.processing import process as PRP, state as PST   # names the engine does not use (DA-25 R5): the modules
 from cybertron2.engine.features.wild import bot as WB, layer as WL
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
@@ -165,7 +167,7 @@ def test_a_surplus_is_smoked_at_the_racks_and_the_fire_tended_after(arms):
     assert any(r.startswith("By the household's rule 1: You hung") for r in out), out
     assert any(r.startswith("By the household's rule 4: You moved") and "firewood" in r for r in out), out
     lots = PROC.lots(w.s["containers"], sh, done=False)
-    assert lots and sum(PROC.waiting_kg(c) for c in lots.values()) == pytest.approx(30, abs=0.5)
+    assert lots and sum(PST.waiting_kg(c) for c in lots.values()) == pytest.approx(30, abs=0.5)
     assert PROC.fuel_have(w.s["containers"], w.s["buildings"], sh) >= PROC.fuel_tonight(w.s["containers"], sh)
     w.s["buildings"][sh]["smoke"]["tended"] = -1                               # a day on: the fire wants tending again
     out = play(w, [head], chores=True)[head]
@@ -180,7 +182,7 @@ def test_a_smokehouse_fire_reaches_no_house_and_its_smoked_fish_is_brought_home(
         assert w.s["buildings"][sh]["parcel"] not in houses
         for d in range(40):
             w.s["day"] = 100 + d
-            burnt = PROC.catch(w, sh)["burnt"]
+            burnt = PRP.catch(w, sh)["burnt"]
             assert all(w.s["buildings"][x]["fittings"].get("smoke racks") for x in burnt)   # only smokehouses: never a house
     w = at_day(arms["high"], AUTUMN)
     head = w.head("Marsh")

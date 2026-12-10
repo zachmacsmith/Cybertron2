@@ -37,7 +37,7 @@ import re
 
 from cybertron2.engine.data import SEASONS, SELF_NAMES
 from cybertron2.engine.features.stores.api import GRAINS
-from cybertron2.engine import process as PROC
+from cybertron2.engine.features.processing import api as PROC
 from cybertron2.engine.owners import goods as GO
 from cybertron2.engine.features.stores import api as SR
 from cybertron2.engine.features.stores.api import DRY

@@ -9,7 +9,7 @@ from cybertron2.engine import acting as AC
 from cybertron2.engine import knowledge as KN
 from cybertron2.engine import modifiers as MOD
 from cybertron2.engine import packages as PKG
-from cybertron2.engine import process as PROC
+from cybertron2.engine.features.processing import api as PROC
 from cybertron2.engine.data import (BLUEPRINTS, FITTING_ALIAS, FITTINGS, LINES, MONUMENTS, PHYSICS, ROOMS, SPACE, TECHNIQUES, TIERS,
                                     TRY)
 from cybertron2.engine.features.building import api as BL

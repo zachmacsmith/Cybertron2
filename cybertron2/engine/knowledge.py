@@ -14,7 +14,7 @@ from cybertron2.engine import clocks as CK
 from cybertron2.engine.features.gear import api as GE
 from cybertron2.engine import learning as LR
 from cybertron2.engine import packs as PK
-from cybertron2.engine import process as PROC
+from cybertron2.engine.features.processing import api as PROC
 from cybertron2.engine import packages as PKG
 
 
@@ -293,7 +293,7 @@ def ready(here, tech, kind, key, a=None) -> str:
             return f"{c['of']} is already buried" + ("" if c.get("cairn") else "; a cairn of stones can still be raised over the grave "
                                                       "(method cairn, 3 stone)")
         return ""
-    if kind == "building" and t.get("process") and t["process"] in ("keeping smoke", "hard cure", "hearth rack"):   # u4: the room,
+    if kind == "building" and PROC.hangs_in_building(tech):                   # u4: the room,
         why = PROC.refuse_load(here, tech, key)
         if why:
             return why

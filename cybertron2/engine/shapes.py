@@ -15,13 +15,13 @@ Every world reads its acts through the shapes (u9 §1; the old system prompt and
 """
 from __future__ import annotations
 from cybertron2.engine.features.building import api as BL
+from cybertron2.engine.features.processing import api as PROC
 
 
 from cybertron2.engine.here import Refused
 from cybertron2.engine.features.gear import api as GE
 from cybertron2.engine import knowledge as KN
 from cybertron2.engine import packs as PK
-from cybertron2.engine.data import FITTINGS
 from cybertron2.engine.data import TECHNIQUES
 
 # Each shape: its arguments, the grammar line, the registry handlers its faces map to (face word -> verb), and which technique verbs
@@ -458,7 +458,7 @@ def crafts_by_shape(here, mind, first=()) -> dict:
 
 def _containers(here) -> bool:
     """Whether one's household holds a processing container here (a smokehouse's racks): tend keeps its fire (B41)."""
-    return any(any((FITTINGS.get(f) or {}).get("process") or f == "smoke racks" for f, n in (here.buildings()[b].get("fittings") or {}).items() if n)
+    return any(any(PROC.is_container(f) or f == "smoke racks" for f, n in (here.buildings()[b].get("fittings") or {}).items() if n)
                for b in here.homes_here())
 
 

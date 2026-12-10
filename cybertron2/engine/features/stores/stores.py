@@ -215,7 +215,7 @@ def in_hand_rate(w, name, item, season, cold) -> float:
 # ---------------------------------------------------------------------------------------------------------------------- vermin
 def vermin_portions(w, bid) -> list:
     """[(item, qty, kind)] of a building's vermin goods by where they lie, and its lots hung inside (0.3)."""
-    from cybertron2.engine import process as PROC
+    from cybertron2.engine.features.processing import api as PROC
     b = w.s["buildings"][bid]
     goods = w.goods(b["stock"])
     pt = portions(b, goods, book_keeps(w, bid), w.calendar()["season"], w.cold(b["node"]))

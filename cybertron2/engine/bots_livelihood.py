@@ -42,7 +42,7 @@ import math
 
 from cybertron2.engine.data import EDIBLE, TECHNIQUES
 from cybertron2.engine.features.life import api as LF
-from cybertron2.engine import process as PROC
+from cybertron2.engine.features.processing import api as PROC
 from cybertron2.engine import packages as PKG
 
 POLICIES = {}

@@ -16,7 +16,7 @@ from cybertron2.engine.here import CONDITION, show
 from cybertron2.engine.world import show_fine
 from cybertron2.engine import night as N
 from cybertron2.engine import packages as PKG
-from cybertron2.engine import process as PROC
+from cybertron2.engine.features.processing import api as PROC
 from cybertron2.engine.features.stores import api as SR
 from cybertron2.engine.features.herding import api as HG
 from cybertron2.engine.features.life import api as LF
@@ -339,7 +339,7 @@ def house_known(here, bid, daily=False) -> list:
         out.append("a cat in the store")
     door = {}
     for cid, c in sorted(here.house_things(bid).items()):
-        if not c.get("lot"):
+        if not PROC.is_lot(c):
             for i, q in c["goods"].items():
                 door[i] = door.get(i, 0.0) + float(q)
     out += PROC.house_lines(here, bid)                                         # and its fuel, the room (u4 §7)

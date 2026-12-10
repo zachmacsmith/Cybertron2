@@ -20,6 +20,7 @@ from cybertron2.engine import layout as LY
 from cybertron2.engine import tags as TG
 from cybertron2.engine.data import RESOURCES
 from cybertron2.engine.features.weather import api as EV
+from cybertron2.engine.features.processing import api as PROC
 
 KINDS = ("pile", "remains", "carcass", "set")                       # a set snare or trap (brief 2 §4, D2-207)
 
@@ -174,14 +175,9 @@ def _describe(w, c) -> str:
         if (c.get("set") or {}).get("sprung") is not None:
             return f"{what} at {where}, spent" + (f", with {cw} in them" if cw else "")
         return f"{what} at {where}" + (f", with {cw} caught in them" if cw else "")
-    if c.get("lot") and not c.get("hidden"):                                   # a lot in a container (u4; brief 4c §6.2)
-        lt = c["lot"]
-        if lt["process"] == "retting":
-            return f"flax {'laid in the water' if lt.get('ground') == 'water' else 'spread on the grass'} to ret at {where}" + (f": {g}" if g else "")
-        if lt["process"] in ("keeping smoke", "hard cure"):
-            return f"{g or 'nothing'} hanging on the smoke racks in {where}"
-        return (f"a rack of {g or 'nothing'} hanging in the smoke of the hearth in {where}" if c.get("in") else
-                f"a rack of {g or 'nothing'} drying by the fire at {where}")
+    lw = PROC.lot_words(c, where, g)                                           # a lot in a container (u4; brief 4c §6.2)
+    if lw is not None:
+        return lw
     if c.get("hidden") == "buried" and not c.get("body"):
         return f"a patch of turned earth at {where}, as if something were buried there"
     if c.get("hidden") == "under brush":

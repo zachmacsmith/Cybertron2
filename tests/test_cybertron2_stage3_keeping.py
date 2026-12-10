@@ -6,7 +6,9 @@ import pytest
 
 from cybertron2.engine import day as DY
 
-from cybertron2.engine import book as BK, night as N, process as PROC, prompt as PR, verbs as V
+from cybertron2.engine import book as BK, night as N, prompt as PR, verbs as V
+from cybertron2.engine.features.processing import api as PROC
+from cybertron2.engine.features.processing import process as PRP, state as PST   # names the engine does not use (DA-25 R5): the modules
 from cybertron2.engine.features.stores import stores as SR   # monkeypatched below: the module itself
 from cybertron2.engine.features.building import api as BL
 from cybertron2.engine.data import ITEMS, PHYSICS
@@ -157,7 +159,7 @@ def test_the_building_caps_the_sets_of_racks_keeping_its_work_floor():
     b["fittings"]["smoke racks"] = 4
     r = do(w, me, do="build", what="smoke racks", at="the Smokehouse")
     assert r.startswith("Refused") and "needs 2 spaces free to work and keep the fire" in r, r
-    assert PROC.capacity(b, "keeping smoke") == 1000
+    assert PRP.capacity(b, "keeping smoke") == 1000
 
 
 def test_a_hard_cure_is_refused_in_wattle_and_in_timber_turns_60_kg_of_salt_fish_into_24_after_3_nights():
@@ -254,6 +256,24 @@ def test_flax_rets_in_water_a_night_and_on_the_grass_three():
     c = next(iter(PROC.lots(w.s["containers"], pid=water).values()))
     assert c["lot"]["done"] == 0 and abs(c["goods"]["retted flax"] - 40.0) < 1e-6 or c["lot"]["out"] == 0
 
+
+
+def test_the_lots_the_acts_make_carry_exactly_their_declared_fields():
+    """Rule C (DA-24): a lot hung on the racks and one laid to ret are checked as they are made, and hold the fields processing
+    declares (LOT; `ground` for retting), nothing else."""
+    w = fish_world()
+    hand(w, RP["me"], fish=30)
+    do(w, RP["me"], do="make", what="smoke fish")
+    (_, c), = lots(w, "smokehouse").items()
+    assert set(c["lot"]) == set(PST.LOT)
+    w = world(RIVER, calendar=AUTUMN)
+    hand(w, RP["me"], flax=50)
+    water = next(p for p, x in sorted(w.s["parcels"].items()) if x["node"] == RP["node"] and x["cover"] == "water")
+    do(w, RP["me"], do="make", what="ret flax", at=w.s["parcels"][water]["name"])
+    c = next(iter(PROC.lots(w.s["containers"], pid=water).values()))
+    assert set(c["lot"]) == set(PST.LOT) | {"ground"}
+    for cid, c in PROC.lots(w.s["containers"]).items():
+        PST.check(cid, c["lot"])
 
 # ---------------------------------------------------------------------------------------------------------------------- u5
 def house(spec_world, fittings=None, goods=None):

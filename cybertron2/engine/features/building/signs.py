@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from types import SimpleNamespace
 
-from cybertron2.engine import process as PROC
+from cybertron2.engine.features.processing import api as PROC
 from cybertron2.engine.features.weather import api as EV
 
 
@@ -207,13 +207,7 @@ def building_context(here, bid):
     sp = b.get("spoilt") or {}
     x.going_off = " and ".join(i for i in (sp.get("items") or {}) if i in st and st.get(i, 0.0) > 0.05) \
         if sp.get("day") is not None and here.day - int(sp["day"]) == 0 else ""
-    sm = b.get("smoke") or {}                                                  # what waited in its smoke last night
-    rs = {k: c for k, c in PROC.lots(here.at_building(bid), bid).items() if c["lot"].get("done") is None or int(c["lot"]["done"]) == here.day - 1} \
-        if b["fittings"].get("smoke racks") else {}
-    what = PROC.what_of([c for c in rs.values() if PROC.waiting_kg(c) + PROC.done_kg(c) > 1e-9]) if rs else ""
-    what = "" if what == "nothing" else what
-    x.smoking = what if what and sm.get("night") == here.day - 1 and sm.get("lit") else ""
-    x.smoke_out = what if what and sm.get("night") == here.day - 1 and not sm.get("lit") else ""
+    x.smoking, x.smoke_out = PROC.smoke_last_night(here, bid)                  # what hung in its smoke last night, lit or dead
     x.salt_n = sum(1 for e in here.events() if e.get("kind") == "make" and f"building:{bid}" in (e.get("about") or [])
                    and any(FITTINGS.get(f, {}).get("spring") for f in ((TECHNIQUES.get(e.get("tech")) or {}).get("at") or {}).get("fittings") or []))
     x.salt_age = here.day - int(b["boiled"]) if b.get("boiled") is not None else None
