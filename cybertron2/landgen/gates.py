@@ -248,22 +248,6 @@ def _source_within(w, nodes, ms, good, depth=0) -> bool:
     return False
 
 
-def _first_run_day(w) -> int | None:
-    """The first ecology day a run's window opens from today (the fisher's year), or None without runs."""
-    from cybertron2.engine.features.wild import api as WL                             # a failure here raises: M3 is never skipped silently (W-111)
-    from cybertron2.engine.features.wild import api as RU
-    if not WL.on(w) or not (w.s.get("wild") or {}).get("state"):
-        return None
-    m = WL.model(w)
-    if not RU.active(m):
-        return None
-    d0 = WL.eco_day(w)
-    for j in range(int(w.year_days()) + 1):
-        if any(RU.run_window(m, d0 + j, r["seasons"])[0] for r in RU.runners_of(m).values()):
-            return j
-    return None
-
-
 def making_gates(w, spec=None) -> list:
     """The making chains' gates (u3 §7) on a built world `w`; changes nothing. Returns [Finding]."""
     spec = spec if spec is not None else (w.spec or {})
@@ -272,6 +256,7 @@ def making_gates(w, spec=None) -> list:
         return []
     on = lambda c: off.get(c) is not False
     reach = _within_a_day(w)
+    from cybertron2.engine.features.wild import api as WL                             # a failure here raises: M3 is never skipped silently (W-111)
     out = []
     for iid, h, ms, node in _households(w):
         if node is None:
@@ -290,7 +275,7 @@ def making_gates(w, spec=None) -> list:
                                        f"{name}: {KN.label(tech)} needs {' or '.join(alts)}, and none is to be had within a day{carried}"))
         if on("M2") and "dress and spin" in crafts and not _source_within(w, nodes, ms, "flax seed"):         # M2
             out.append(Finding("M2", "refuse", village, iid, f"{name} spin flax, and there is no flax seed within a day"))
-        first = _first_run_day(w)
+        first = WL.first_run(w)                                                                     # the first day a run opens, or None
         for tech, want in SEASON_GEAR.items():                                                         # M3
             setters = [m for m in ms if ((w.s["know"].get(m) or {}).get(tech) or {}).get("level") in LEVELS
                        and w.s["people"][m].get("stage") in ("adult", "elder")]
