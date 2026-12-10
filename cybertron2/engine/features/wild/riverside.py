@@ -152,7 +152,7 @@ def _runs_night(w, m) -> dict:
         if wreck > 0:                                                     # placed gear torn away piece by piece, its share of the
             for cid, c in sorted(w.s["containers"].items()):
                 sp = c.get("set") or {}
-                if c.get("kind") != "set" or c.get("node") != node or "gear" not in sp or sp.get("weir") \
+                if c.get("kind") != "set" or c.get("node") != node or not GE.placed(c) or sp.get("weir") \
                         or sp.get("state") in ("up", "spent", "idle") or sp.get("method") not in ("trap in water", "gill net", "set line"):
                     continue
                 cover = (w.s["parcels"].get(c.get("parcel")) or {}).get("cover")
@@ -171,7 +171,7 @@ def _runs_night(w, m) -> dict:
                     out.setdefault("wrecked", []).append(cid)
             for cid, c in sorted(w.s["containers"].items()):
                 sp = c.get("set") or {}
-                if c.get("kind") != "set" or c.get("node") != node or "gear" in sp or sp.get("method") != "trap in water" or sp.get("weir") \
+                if c.get("kind") != "set" or c.get("node") != node or GE.placed(c) or sp.get("method") != "trap in water" or sp.get("weir") \
                         or sp.get("sprung") is not None or not _river_parcel(w, c.get("parcel")):
                     continue                                              # an older world's trap: all or nothing, as before
                 if w.rng("trap-wreck", w.d, cid).random() < wreck:
@@ -183,7 +183,7 @@ def _runs_night(w, m) -> dict:
                     out.setdefault("wrecked", []).append(cid)
     for cid, c in sorted(w.s["containers"].items()):
         sp = c.get("set") or {}
-        if c.get("kind") != "set" or "gear" not in sp or sp.get("weir") or sp.get("state") in ("up", "spent") \
+        if c.get("kind") != "set" or not GE.placed(c) or sp.get("weir") or sp.get("state") in ("up", "spent") \
                 or sp.get("method") not in ("trap in water", "gill net", "set line"):
             continue
         rate = WT.thaw_wreck(w, c.get("parcel"))

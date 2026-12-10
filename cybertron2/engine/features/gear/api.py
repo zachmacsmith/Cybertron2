@@ -7,7 +7,8 @@ imports any other module of it.
   container holds and how many are sound, the making craft of a good, a mending's materials;
 - **the primitives** (world.py's PRIMITIVES): `p_lay`, `p_unlay`, `p_rot`, `p_mend`; and the goods' owner's hooks that move pieces
   with goods (`on_create`, `on_transfer`, `on_destroy`) and wear one (`wear`);
-- **set gear**: what a set thing has laid and its pieces, how many still fish, a night's wear, pieces torn away;
+- **set gear**: whether a set thing is placed gear (`placed`) and its record before laying (`nothing_laid`), what it has laid and
+  its pieces, how many still fish, how many are broken (`broken_laid`; in hand, `broken`), a night's wear, pieces torn away;
 - **the night**: `rot_night`, once a night after the wild (night.py);
 - **words**: `held_words`, `life_words`, `named`;
 - **its act** (acts.py): `mend_gear`, mending the worn gear in one's hands (the make verb's `mend_gear` technique).
@@ -23,8 +24,9 @@ from cybertron2.engine.rows.layers.gear import (  # noqa: F401  gear's rows (the
     ITEMS, LIVES, RECIPES, SET_GEAR, SET_MOST, plural,
 )
 from cybertron2.engine.features.gear.gear import (  # noqa: F401  pieces, their lives, the primitives, set gear, the night, words
-    count, craft_of, fishing, full_uses, held_words, laid, laid_pieces, life_of, life_words, mend_cost, named, on_create, on_destroy,
-    on_transfer, p_lay, p_mend, p_rot, p_unlay, pieced, pieces, rot_night, sound, sound_count, tear, wear, worn_night,
+    broken, broken_laid, count, craft_of, fishing, full_uses, held_words, laid, laid_pieces, life_of, life_words, mend_cost, named,
+    nothing_laid, on_create, on_destroy, on_transfer, p_lay, p_mend, p_rot, p_unlay, pieced, pieces, placed, rot_night, sound,
+    sound_count, tear, wear, worn_night,
 )
 
 LAZY = {"mend_gear": "acts"}

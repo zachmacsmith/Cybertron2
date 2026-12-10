@@ -89,7 +89,7 @@ def _set_night(w, m, st) -> dict:
         if c.get("kind") != "set" or not sp or sp.get("sprung") is not None or sp.get("weir"):   # a weir's traps: its own rule
             continue
         node = c["node"]
-        placed = "gear" in sp
+        placed = GE.placed(c)
         tech = sp["method"]
         if not placed:
             if w.d - int(sp["set_day"]) >= int(sp.get("life", 8)):

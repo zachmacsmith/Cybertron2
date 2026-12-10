@@ -418,7 +418,7 @@ def set_line(w, name, c, r, daystr) -> str:
     tag = c.get("tag")
     where = f"{where} ({tag})" if tag else where              # one's own sets with their tags (u2 §6 fault 8)
     sp = c.get("set") or {}
-    if sp.get("gear") is not None and not is_weir(c):                         # placed gear: its count and whose (u2 §3)
+    if GE.placed(c) and not is_weir(c):                                       # placed gear: its count and whose (u2 §3)
         n = GE.fishing(c)
         noun = SET_NOUN.get(sp.get("method"), "snares")
         hh = c.get("household")

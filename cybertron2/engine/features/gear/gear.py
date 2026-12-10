@@ -226,6 +226,28 @@ def laid_pieces(c, item) -> list:
     return list((((c.get("set") or {}).get("pieces")) or {}).get(item) or [])
 
 
+# Named queries (DA-24 rule E.2): what code outside gear asks of a set thing's laid gear and of pieces, answered with counts.
+def placed(c) -> bool:
+    """Whether a set thing is placed gear (u2 §3): its `set` holds a laid-gear record, even an empty one. An older world's set, and
+    a weir's traps, hold none: they stand as they were set."""
+    return "gear" in (c.get("set") or {})
+
+
+def nothing_laid() -> dict:
+    """A new set thing's laid-gear record before its gear is laid into it (the `lay` primitive fills it)."""
+    return {"gear": {}, "pieces": {}}
+
+
+def broken(c, item, w=None) -> int:
+    """The broken pieces of a pieced good a container holds (wanting mending)."""
+    return sum(1 for p in pieces(c, item, w) if not sound(p))
+
+
+def broken_laid(c, item) -> int:
+    """The broken pieces of a good laid in a set thing."""
+    return sum(1 for p in laid_pieces(c, item) if not sound(p))
+
+
 def fishing(c) -> int:
     """The sound pieces of a set thing still at work (its `line`): sound pieces of its gear; a set with no gear record (an older
     world's, or a weir's traps) its own line."""
