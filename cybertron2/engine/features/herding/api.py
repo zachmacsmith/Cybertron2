@@ -7,6 +7,7 @@ Two halves, so that reading a herd costs no import of the engine:
 - **herding's behaviour** (`herds`: fences, wandering, splitting, herds on the roads, pack oxen; `husbandry`: the acts on a herd
   and the herds' feeding): it imports the engine, so it is
   loaded the first time one of its names is read (`__getattr__`), and importing this module stays a leaf.
+- **its projection** (`projection`, a leaf, DA-25 item 4): the beasts the herds hold, as the tools count them (`beasts`).
 """
 from __future__ import annotations
 
@@ -15,6 +16,7 @@ from cybertron2.engine.features.herding.state import (  # noqa: F401  the interf
     grazing_at, names_at, out_at, place, prey, watched, PRIMITIVES,
 )
 from cybertron2.engine.features.herding.rows import DRIVE_VERB, drive_shapes  # noqa: F401  herding's act rows (data)
+from cybertron2.engine.features.herding.projection import beasts  # noqa: F401  its projection for the tools (DA-25 item 4), a leaf
 
 HERDS = ("capacity", "night", "stray", "arrive_with", "lead_ox", "pack_ox_for", "pack_oxen", "leading", "remember_at_start", "notice_own")                       # herding's behaviour, in herds.py
 SIGNS = ("herd_signs", "driven_signs")   # herding's signs, in signs.py (the rows and their contexts)
