@@ -224,8 +224,7 @@ def test_stalls_house_beasts_in_winter_and_they_are_not_driven_off_without_comin
     bid = house(w, "Byre Two", ["medium room"], structure="timber", parcel=h["parcel"] if w.s["parcels"][h["parcel"]]["cover"] == "built"
                 else "cb_green", fittings={"stalls": 6})
     h["parcel"] = w.s["buildings"][bid]["parcel"]
-    held = {bid: w.s["buildings"][bid]}
-    share, at = BL.stall_share(h, held, 6)
+    share, at = BL.stall_share(w, h["parcel"], [bid], 6)
     assert share == 1.0 and at == bid
     assert _BUBUILDINGS.fitting_spaces(w.s["buildings"][bid]) == 12
 

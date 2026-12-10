@@ -22,14 +22,16 @@
 # and herding's signs and road ask building by id, which adds four feature modules importing its interface. reads 92 -> 83,
 # outside 3 -> 6 (10 Dec, DA-25 item 1): landgen's economy check and writer and capacity's model ask building by id (ids, node_of,
 # store_of, fitted, kept, name_of) where they read the record, which adds three modules outside the engine importing its
-# interface; their outputs are unchanged.
+# interface; their outputs are unchanged. reads 83 -> 80 (10 Dec, DA-25 item 1, R1): tier_words, level_word and stall_share
+# take a building's id (stall_share: the ids its holders hold), not its record; layout, the prompt, the roads and herding's
+# husbandry stop reading the record to hand it back.
 [reached]
 "core" = 12
 "features" = 19
 "outside" = 6
 "names" = 59
 "past interface" = 0
-"reads" = 83
+"reads" = 80
 
 # Its underscore names used by tests outside this folder (tools/arch_measure.private_uses); a test of its internals moves
 # into tests/ here (DA-25 item 5a).
@@ -40,5 +42,5 @@ tests = 0
 # 319 -> 216 -> 196 -> 189 -> 188 (10 Dec, DA-25 item 1): building answers by id (ids, name_of, store_of, fitted, kept, level,
 # space, room) where book, verbs, processing, stores, the wild and knowledge read the record
 [records]
-"reads buildings" = 122   # 131 -> 122 and 142 -> 131 with [reached] reads; 188 -> 142 (10 Dec, DA-25 item 1): with [reached] reads
+"reads buildings" = 118   # 122 -> 118 (ids into tier_words, level_word, stall_share); 131 -> 122 and 142 -> 131 with [reached] reads; 188 -> 142 (10 Dec, DA-25 item 1): with [reached] reads
 "writes buildings" = 3
