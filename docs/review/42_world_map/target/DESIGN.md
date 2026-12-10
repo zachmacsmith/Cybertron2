@@ -132,7 +132,9 @@ each with a default when no society is loaded:
 `may(person, thing, right)` (default yes); `means(person, purpose)`, the holders a person draws on for a purpose such as
 eating, a craft's materials, fodder (default: their hands and any holder at the place they could reach);
 `shelter(person)`, where they sleep (default: any building at the place with room).
-Society features register answerers (claims: may; households and book: means and shelter). Every "physics asks society" in
+Society features register answerers (claims: may; households and book: means and shelter). `may` is answered only by claims
+and only on possession (entering, drawing on a store): no rule of a household or an institution makes the engine refuse
+an act (DA-5, D4-23). Every "physics asks society" in
 the map (about 30) becomes one of: a call to access; an argument handed in by a society step (R15); a link society set on
 the thing (R13); or a society feature reacting to an event (R16). P4.
 
@@ -147,15 +149,17 @@ the land skips it. P6, P12.
 parcel with named writers (farming's tillage and cropping, herding's dung, weather's night). A field held in parts is
 several parcels of cover field, split and joined by the kernel (size conserved, soil carried by area). Claims point at
 parcels. Farming's per-holder copies of crop and soil, its list of who holds a field whole, and soil that splits when a claim
-changes all go. This is the largest change to the land in the target and needs Zach's decision; the alternative (soil varies
+changes all go. This would replace four decisions (D2-163 plot shares within a parcel, D2-172 one crop for each holding on one field,
+D4-23 plots never split, D2-323) and needs Zach's decision; the alternative (soil varies
 inside a parcel by a patch record) keeps physics keyed by a social fact. P3, P4, P6.
 
 **R4. Structures: one owner for every built thing.** `structures` owns building, wearing, mending and breaking of every
 made thing on the land: buildings and fixtures. "A thing one can build" is one row type (today: blueprints, rooms,
 monuments, fences, weir parts, field works). The feature that uses a structure attaches its own record to it: land says what
 a fence stops; fishing holds a weir's gap and catch; farming says what drains do; herding what stalls hold. The fence stops
-being a field of the parcel written from five places. A weir is an ordinary structure with one condition. One soundness
-scale (the level). P6, P9, P13.
+being a field of the parcel written from five places. A weir is an ordinary structure. One soundness
+scale (the level); a structure built in sections (a weir, D2-210; a fence along a border, D2-322) keeps a level for
+each section on that scale. P6, P9, P13.
 
 **R5. Fire is a thing and a feature.** A `fire` is at a hearth, in a smoke room, in the open, or loose in a building. It has
 fuel, heat and whether it is lit. `fire` owns lighting, feeding, burning down and going out, and the heat of fuels. It
@@ -286,6 +290,10 @@ switch, the YOUR GOAL line, the packs' older-world guarantee. Dead fields are re
 a building's keeper, agreement witnesses, a claim's since, the day record's heard, the top-level life log, fallow_since.
 
 ## 6. What the target does not settle
+
+- The target has been read against the decisions log: `DECISIONS_CHECK.md`. Eight rulings or principles would replace
+  a standing decision (R3, R7, R4's camps, R6, R2, R24, and P2, P9 and P14 against DA-24 and DA-25); three decided things
+  are missing (DA-7, DA-14's needs registry, DA-22's person record). None is to be built on until Zach decides.
 
 - R3 and R7 change how the engine holds land and need Zach's decision before anything is built on them.
 - Whether talk is society's or the mind's.

@@ -114,7 +114,7 @@ requires:
   - {of: water_body, need: "reaches of a river as water bodies linked by flows_to, each with its length, water type, flow, ice and catchment (requests/C.yaml)", why: "the runs travel the water; today the wild builds this graph itself from the land summary (R7, R9)"}
   - {of: waters, need: "flow, spate, ice, thaw and the catchment's rain as stored facts and queries; the resident fish as one stock on the water body that answers form reduce", why: "cues, wrecks, taking; R9"}
   - {of: kernel, need: "move a stock from one water body to the next; split and join stocks of one kind", why: "a shoal moving on (the one move web)"}
-  - {of: structures, need: "a weir is a fixture with built sections (material, footing), one level, and a holder for its catch; a mill is a building with a water wheel; building, wearing and mending are structures'", why: "R4"}
+  - {of: structures, need: "a weir is a fixture with built sections (material, footing, a level each, D2-210), and a holder for its catch; a mill is a building with a water wheel; building, wearing and mending are structures'", why: "R4"}
   - {of: gear, need: "laying and tending set gear as fixtures with holders; announcing `set`; pieces that wear and can be torn (form damage)", why: "fishing only says what gear in water catches and when the water wrecks it"}
   - {of: game, need: "the wild kinds' table (fishing adds its three rows and the run record); head of eels about", why: "the fish are kinds of the one food web"}
   - {of: hunting, need: "the taking methods' table (fishing adds its three water rows) and the take rule (take_chance)", why: "one take rule for land and water"}
@@ -161,4 +161,4 @@ gaps:
   - "what a weir or a shut gap holds back is fish only: water, silt and fouling are not carried downstream (waters' move web)"
 open:
   - "The shallows are fish in water and refill from the water body's fish: they could as well be waters' stock. Kept here because R14 names them."
-  - "R4 gives a weir one level. Today each section wears and is mended separately and a section's share depends on its own level. Here the weir's share is its sections' shares times the one level."
+  - "Each section of a weir keeps its own level (D2-210), on structures' one scale; a section's share depends on its own level, as today."

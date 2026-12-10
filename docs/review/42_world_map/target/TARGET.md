@@ -2,7 +2,7 @@
 
 Rendered by `render_target.py`; do not edit by hand. Design only, in discussion. Read `DESIGN.md` for the principles and rulings; this is the detail, generated from the checked files.
 
-25 types, 40 features, 68 row types. Fields: structure 50, fact 96, state 257, bookkeeping 68. The design is 8076 lines against the engine's 44524.
+25 types, 40 features, 68 row types. Fields: structure 50, fact 96, state 257, bookkeeping 68. The design is 8084 lines against the engine's 44524.
 
 Every item of today's engine has a move: 240 fields, 43 day-record keys, 29 top-level keys, 192 modules, 258 tables, 40 verbs. Of the map's 433 open issues: 398 resolved, 22 gap, 7 for_zach, 6 left_open.
 
@@ -178,7 +178,7 @@ Gaps:
 
 Open:
 - The shallows are fish in water and refill from the water body's fish: they could as well be waters' stock. Kept here because R14 names them.
-- R4 gives a weir one level. Today each section wears and is mended separately and a section's share depends on its own level. Here the weir's share is its sections' shares times the one level.
+- Each section of a weir keeps its own level (D2-210), on structures' one scale; a section's share depends on its own level, as today.
 
 
 ### foraging

@@ -102,6 +102,11 @@ frames leave the engine's `views.py`).
   within the day on a more general scheduler). Zach caught it. The schedule is now the kernel's, with today's phases placed
   on it as recurring events at their times (`DESIGN.md` R21).
 
+- **10 Dec 2026, checked against the decisions log** (`target/DECISIONS_CHECK.md`): two more contradictions corrected (a
+  weir's sections keep their own levels, D2-210; only possession can make the engine refuse, DA-5); eight places where the
+  target would replace a standing decision are listed for Zach, the largest being its registries and slots against DA-24
+  and DA-25; three decided things it left out are named (DA-7, DA-14, DA-22).
+
 ## Sources
 
 `docs/review/42_world_map/` (the map, its 433 issues, the inventory of the engine at `claude/arch-overhaul` 3cd436f2);
