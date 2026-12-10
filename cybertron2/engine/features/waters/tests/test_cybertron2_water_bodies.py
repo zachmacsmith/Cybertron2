@@ -13,6 +13,7 @@ from cybertron2.engine import night as N, renewal as RN, verbs as V
 from cybertron2.engine.features.waters import api as WA
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
+from cybertron2.engine.features.waters import bodies as _WABODIES   # its own module: not an interface name (DA-25 R5)
 
 LAKE = "cybertron2/specs/water/lake.yaml"
 
@@ -115,11 +116,11 @@ def test_a_water_body_record_is_checked_when_seeded():
     import pytest
     from cybertron2.engine.features.waters import api as WAI
     good = {"kind": "lake", "parcels": ["p1"], "areas": {}, "fish": {"S": 10.0, "K": 20.0, "r": 0.1}}
-    WAI.check("mere", good)
+    _WABODIES.check("mere", good)
     for bad, field in ((dict(good, kind=None), "kind"), (dict(good, parcels=[]), "parcels"), (dict(good, areas=[]), "areas"),
                        (dict(good, fish={"S": "ten", "K": 20.0}), "'S'")):
         with pytest.raises(ValueError, match=field):
-            WAI.check("mere", bad)
+            _WABODIES.check("mere", bad)
 
 
 def test_a_body_grows_at_its_parcels_rates_weighted_by_size(lake):
