@@ -13,7 +13,7 @@ from cybertron2.engine.data import TECHNIQUES
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.features.wild import ecology as WEC, kinds as WK
 
-from tests.test_cybertron2_wild import _do, _hunters, build, generated  # noqa: F401
+from test_cybertron2_wild import _do, _hunters, build, generated  # noqa: F401
 
 
 _CACHE = {}

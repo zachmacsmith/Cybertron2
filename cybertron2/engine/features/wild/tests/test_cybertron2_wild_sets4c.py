@@ -13,7 +13,7 @@ from cybertron2.engine.data import THINGS
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
 
-from tests.test_cybertron2_wild import _do, _ring, _summer_world, _two, generated  # noqa: F401
+from test_cybertron2_wild import _do, _ring, _summer_world, _two, generated  # noqa: F401
 from cybertron2.engine.features.wild import setgear as WSG
 from cybertron2.engine import bundles as BN
 from cybertron2.engine import noticing as NT

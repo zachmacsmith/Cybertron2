@@ -13,8 +13,8 @@ from cybertron2.engine.features.wild import groups as WGR
 from cybertron2.engine.data import ITEMS, PHYSICS, TECHNIQUES
 from cybertron2.engine.features.wild import kinds as WK
 
-from tests.test_cybertron2_wild import _do, _hunters, _summer_world, build, generated  # noqa: F401
-from tests.test_cybertron2_wild_raiders import _ready
+from test_cybertron2_wild import _do, _hunters, _summer_world, build, generated  # noqa: F401
+from test_cybertron2_wild_raiders import _ready
 from cybertron2.engine.features.wild import vermin as WVE
 from cybertron2.engine.features.weather import api as EV
 from cybertron2.engine.features.weather import environment as EN    # its cold held fixed: the interface's and the module's own

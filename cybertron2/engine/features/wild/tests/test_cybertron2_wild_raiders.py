@@ -10,7 +10,7 @@ from cybertron2.engine.features.wild import api as WL
 from cybertron2.engine.features.wild import groups as WGR
 from cybertron2.engine.features.wild import kinds as WK
 
-from tests.test_cybertron2_wild import _do, _ring, _summer_world, _two, build, generated  # noqa: F401
+from test_cybertron2_wild import _do, _ring, _summer_world, _two, build, generated  # noqa: F401
 from cybertron2.engine.features.wild import vermin as WVE
 from cybertron2.engine.features.weather import api as EV
 

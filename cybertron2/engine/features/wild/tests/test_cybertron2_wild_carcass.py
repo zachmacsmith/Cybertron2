@@ -12,8 +12,8 @@ from cybertron2.engine.features.wild import carrion as WCA
 from cybertron2.engine.data import TECHNIQUES, THINGS
 from cybertron2.engine.features.wild import kinds as WK
 
-from tests.test_cybertron2_wild import _do, _summer_world, build, generated  # noqa: F401
-from tests.test_cybertron2_wild_raiders import _ready
+from test_cybertron2_wild import _do, _summer_world, build, generated  # noqa: F401
+from test_cybertron2_wild_raiders import _ready
 from cybertron2.engine.features.wild import pests as WPE
 from cybertron2.engine.features.weather import api as EV
 from cybertron2.engine.features.weather import environment as EN

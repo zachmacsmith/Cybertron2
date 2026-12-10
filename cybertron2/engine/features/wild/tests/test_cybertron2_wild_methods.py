@@ -9,7 +9,7 @@ from cybertron2.engine.data import RESOURCES, TECHNIQUES
 from cybertron2.engine.features.wild import methods as MT
 from cybertron2.engine.features.wild.kinds import KINDS, TRAITS
 
-from tests.test_cybertron2_wild import _do, build, generated  # noqa: F401  (the generated world fixture)
+from test_cybertron2_wild import _do, build, generated  # noqa: F401  (the generated world fixture)
 
 KIND_WORDS = set(KINDS) | {"deer", "boar", "hare", "hares", "fox", "eel", "eels", "heron", "herons", "rook", "rooks", "beaver",
                            "beavers", "pigeon", "fowl", "wolf", "bear", "slug", "slugs"}

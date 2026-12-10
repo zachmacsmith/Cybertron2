@@ -13,7 +13,7 @@ from cybertron2.engine.features.wild import api as WL
 from cybertron2.engine.data import TECHNIQUES
 from cybertron2.engine.world import World
 from cybertron2.engine.features.wild.kinds import OPEN_WATER, PUSHED, SITES
-from tests.test_cybertron2_wild import _do, build, generated  # noqa: F401
+from test_cybertron2_wild import _do, build, generated  # noqa: F401
 from cybertron2.engine.features.wild import conditions as WCN
 from cybertron2.engine.features.wild import sites as WSI
 
