@@ -184,6 +184,23 @@ def test_a_piece_wears_by_nights_set_breaks_and_is_brought_home_to_mend(river, m
     assert _hands(w, who)["goods"]["withies"] == pytest.approx(1 - 2 * 0.045)       # a tenth of the materials a piece
 
 
+def test_gears_named_queries_answer_for_a_set_things_laid_gear_and_broken_pieces(river, monkeypatch):
+    """Gear's named queries (DA-24 rule E.2): placed gear, its record before laying, its broken pieces laid and in hand."""
+    w, node, who, pid, pn = _setter(river)
+    monkeypatch.setattr(WT, "iced", lambda *a, **k: False)
+    do(w, who, {"do": "set", "what": "wicker traps", "at": pn})
+    (cid, c), = _sets(w, who)
+    c = w.s["containers"][cid]
+    assert GE.placed(c) and GE.broken_laid(c, "wicker trap") == 0
+    assert not GE.placed({"set": {"method": "trap in water"}}) and not GE.placed({})        # an older world's set; no set at all
+    assert GE.nothing_laid() == {"gear": {}, "pieces": {}}
+    ps = [dict(p, life=0.0) if i < 2 else p for i, p in enumerate(GE.laid_pieces(c, "wicker trap"))]
+    w.apply("gear_night", node, cid=cid, field="pieces", value={"wicker trap": ps})
+    assert GE.broken_laid(w.s["containers"][cid], "wicker trap") == 2
+    do(w, who, {"do": "tend", "what": "traps", "at": pn})
+    assert GE.broken(_hands(w, who), "wicker trap", w) == 2
+
+
 def test_mending_never_gives_back_rot_and_a_rough_failure_spoils_only_the_materials(river):
     w, node, who, pid, pn = _setter(river, traps=1)
     h = _hands(w, who)
