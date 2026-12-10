@@ -45,7 +45,7 @@ modules:
   cybertron2/engine/features/wild/groups.py:
     - {lines: 650, part: 'bands: gathering from the land around, ranges, leaders, targets, the approach, the answer to a scare, the raid through forms, the night watch and shutting the house', to: game}
     - {lines: 20, part: which gaps a building's structure and damage leave, to: structures}
-    - {lines: 13, part: what a fence round a parcel stops (crossing_chance), to: land}
+    - {lines: 13, part: what a fence round a parcel stops (fence_stops), to: land}
     - {lines: 5, part: 'the carcass of a killed herd beast going to the herd''s claimants: claims makes that claim when it hears `killed` (R12)', to: claims}
     - {lines: 25, part: leaving a trace is marks.add of game's kind animal_traces, to: marks}
   cybertron2/engine/features/wild/herd_sickness.py:

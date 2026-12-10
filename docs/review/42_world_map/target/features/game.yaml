@@ -164,14 +164,15 @@ reads:
   - land.parcels_of
   - land.stocks_at
   - land.steps_between
-  - land.crossing_chance
+  - land.fence_stops
+  - land.cover_shares
   - building.level
   - farming.crops_at
   - herding.herds_at
   - herding.head
   - herding.watched_today
   - herding.sickness
-  - mast_year.level
+  - mast.level
   - waters.body_of
   - life.open_dead
   - gear.laid_in
@@ -180,7 +181,7 @@ reads:
 requires:
   - {of: land, need: "a place's land as shares by cover and ecosystem, old wood, wet ground, rock, river and lake, computed from its parcels as they are now (cover_shares)", why: "habitat follows the land: a cleared wood stops being habitat (R7)"}
   - {of: land, need: "the total of a stock kind over a place's parcels, and form reduce spread over them by amount", why: "the food web eats at the grain of the place; stocks stand on parcels"}
-  - {of: land, need: "the chance a band gets onto a fenced parcel (crossing_chance), with the kind's size and whether it leaps handed in", why: "a band at a fenced field (R4: land says what a fence stops)"}
+  - {of: land, need: "the chance a band gets onto a fenced parcel (fence_stops), with the kind's size and whether it leaps handed in", why: "a band at a fenced field (R4: land says what a fence stops)"}
   - {of: kernel, need: "move an amount between two stocks of one kind at neighbouring places, conserved; split heads off a stock", why: "dispersal, bands"}
   - {of: weather, need: "each place's temperature, night low, rain, snow lying, frozen, frozen nights this winter and soil wetness as stored facts; and the same for any day far ahead, for the history before the run", why: "the food web's growth, hunger in snow, the cycle's hard winter; R6. The history needs the climate for days not yet lived: a query of weather's, the one place a rule asks weather"}
   - {of: woods, need: "the year's mast as a fact, and mast and young growth as stocks the food web can read and reduce", why: "mast drives boar, pigeons and the vole cycle; mast is woods' (R14)"}

@@ -33,7 +33,7 @@ reads:
   - parcel.ground
   - parcel.size
   - place.warmth_sum
-  - mast_year.level
+  - mast.level
   - land.stocks_at
   - pests.level
 
