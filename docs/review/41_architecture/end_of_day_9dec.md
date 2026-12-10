@@ -4,7 +4,7 @@ Zach's goal (DA-24): "An agent changing one feature should need to read that fea
 nothing else." Detail, commit by commit: `locality_queue.md` in this folder. Measures: `tools/arch_measure.feature_use`; the
 ceilings: `tests/test_arch_ownership.py`. Branch: claude/arch-overhaul.
 
-## Update, 10 Dec, 16:00 UTC: items 1 and 4, and the 15:00 evidence
+## Update, 10 Dec, 15:40 UTC: items 1 and 4, and the 15:00 evidence
 
 - **The 15:00 work, checked:**
   - The full suite on 47be1bdda: 1044 passed, 16 skipped (as at df5cbc7f1).
