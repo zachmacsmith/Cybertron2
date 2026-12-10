@@ -187,7 +187,7 @@ def _new_building(here, mind, a, party, pid, what, owner):
             raise Refused("you cannot camp on water")
         if BL.ground_total(par) > 0 and BL.ground_free(pid, par, here.buildings()) < int(SPACE["camp_floor"]):
             raise Refused(f"there is no room left to camp on {par['name']}")
-        mats = dict(PHYSICS["wear"]["camp_build"]) if here.levels_on() else bp["materials"]   # cheap in levels (brief 4 §3)
+        mats = dict(PHYSICS["wear"]["camp_build"]) if BL.levels_on(here._w) else bp["materials"]   # cheap in levels (brief 4 §3)
         AC.consume(here, mats, TRY[lvl]["inputs"], here.party_container(party) if party else None)
         name = str(a.get("name") or "").strip()[:40] or f"{who}'s camp on {par['name']}"
         bid = here.apply("raise", node=here.node, parcel=pid, rec={"name": name, "structure": "camp", "fittings": {},

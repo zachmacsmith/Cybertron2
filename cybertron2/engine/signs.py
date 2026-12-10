@@ -519,7 +519,7 @@ def context(here, pid, h=None, holder=_MAIN):
     holder, p = FM.sign_view(here, pid, holder, holder is _MAIN)
     cal = here.calendar()
     x = SimpleNamespace(here=here, pid=pid, p=p, c=p.get("crop"), h=h, nm=p["name"], day=here.day, season=cal["season"], cold=here.cold(),
-                        weather=here.weather(), snow=here.snow_lying())
+                        weather=EV.weather_here(here), snow=EV.snow_lying_here(here))
     x.worked = {s.split(":", 1)[1] for e in here.events() if e.get("kind") == "work" for s in e.get("about") or [] if s.startswith("parcel:")}
     x.herds_on = lambda q: HG.herds_on(here, q, living=True)
     x.axes = {s.split(":", 1)[1] for e in here.events() if e.get("kind") == "work" and "fell" in str(e.get("tech") or e.get("text", ""))
@@ -556,7 +556,7 @@ def person_context(here, who):
     x.babies = bool(LF.infants_of(w, who)) and p.get("sex") == "f"
     x.led = next((n for _, n, _ in HG.leading(w, who)), None)              # the beasts one leads first (D2-136)
     x.arrived = p.get("arrived") == here.day
-    x.weather = here.weather()
+    x.weather = EV.weather_here(here)
     d, L = LF.days_old(w, who), LF.lifespan(w)
     x.failing = x.stage == "elder" and d is not None and d - LF.elder_from(L) >= L // 4
     x.ate_raw = p.get("ate_raw") == here.day - 1
@@ -570,7 +570,7 @@ def person_context(here, who):
                                              and 0 <= here.day - int(q["born"]) <= 2 for q in w.s["people"].values())
     x.sat_up = (p.get("guarded") or {}).get("day") == here.day
     x.slept_out = p.get("slept_out") if (p.get("slept_out") or {}).get("day") == here.day else None
-    x.wet = here.wet()
+    x.wet = EV.wet_here(here)
     x.cared = sorted(c for c, by in ((w.s.get("today") or {}).get("care_by") or {}).items() if who in by)
     x.gear = [i for i, q in a["carried"].items() if q >= 1 and ITEMS[i].get("seen") and not ITEMS[i].get("camp")]
     x.load = [(i, q) for i, q in a["carried"].items() if q >= 2 and ITEMS[i]["weight"] > 0]
@@ -589,21 +589,21 @@ def sky_context(here):
     cal = here.calendar()
     dry = 0
     for k in range(d - 1, max(-1, d - 11), -1):
-        if here.wet(k):
+        if EV.wet_here(here, k):
             break
         dry += 1
     names = lambda cover: next((p["name"] for p in here.parcels().values() if p["cover"] == cover), None)   # noqa: E731
-    e = here.weather_values(d)                                                 # the day's values here, if the scheduler gives them
+    e = EV.values_here(here, d)                                                 # the day's values here, if the scheduler gives them
     on = e is not None
     e = e or {}
-    e0 = (here.weather_values(d - 1) or e) if d > 0 else e
+    e0 = (EV.values_here(here, d - 1) or e) if d > 0 else e
     return SimpleNamespace(climate=on, temp=e.get("temp", 10.0), low=e.get("low", 5.0), rain=e.get("rain", 0.0), wind=e.get("wind", 0.0),
                            turned=round(e.get("temp", 0.0) - e0.get("temp", 0.0), 2) if on else 0.0,
                            gale=float(EV.state(w).P["gale"]) if on else 99.0,
                            cold=here.cold(), first_cold=here.cold() and (d == 0 or not here.cold(d - 1)), season=cal["season"], left=cal["left"],
-                           weather=here.weather(), snow=here.snow_lying(), since_heavy=here.since_heavy_rain(),
-                           tomorrow=here.weather(d + 1), storm_coming=_storm_coming(w, here.place, d),
-                           dry_before=dry if d >= 5 else 0, wet_days=sum(1 for k in range(max(0, d - 4), d + 1) if here.wet(k)),
+                           weather=EV.weather_here(here), snow=EV.snow_lying_here(here), since_heavy=EV.since_heavy_rain_here(here),
+                           tomorrow=EV.weather_here(here, d + 1), storm_coming=_storm_coming(w, here.place, d),
+                           dry_before=dry if d >= 5 else 0, wet_days=sum(1 for k in range(max(0, d - 4), d + 1) if EV.wet_here(here, k)),
                            water=names("water"), wood=names("forest"),
                            river=bool((((w.s.get("wild") or {}).get("river")) or {}).get(here.node)))   # u8 §3.1: the river's own rows
 
@@ -1018,9 +1018,9 @@ def _kill_reading(kind):
 
 def event_context(here, nm, day, **kw):
     """The context of an event's bundle (D4-74): its place's name, how many days since, the weather and season on it now."""
-    wx = here.weather()
-    x = SimpleNamespace(nm=nm, age=here.day - int(day), weather=wx, snow=here.snow_lying(), snowing=wx == "snow",
-                        wet=here.wet(), cold=here.cold(), warm=not here.cold(), season=here.calendar()["season"])
+    wx = EV.weather_here(here)
+    x = SimpleNamespace(nm=nm, age=here.day - int(day), weather=wx, snow=EV.snow_lying_here(here), snowing=wx == "snow",
+                        wet=EV.wet_here(here), cold=here.cold(), warm=not here.cold(), season=here.calendar()["season"])
     x.__dict__.update(kw)
     return x
 

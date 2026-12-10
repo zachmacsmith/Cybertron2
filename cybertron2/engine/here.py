@@ -6,7 +6,6 @@ Here acts only through the chokepoint at its own node: `here.apply(primitive, ..
 primitive that touches anything elsewhere fails as an engine fault.
 """
 from __future__ import annotations
-from cybertron2.engine.features.building import api as BL
 
 from cybertron2.engine import minds as MD
 from cybertron2.engine.world import CONDITION, STAGES, Refused, show  # noqa: F401  (re-exported for the agent-facing modules)
@@ -16,7 +15,6 @@ from cybertron2.engine import packs as PK
 from cybertron2.engine import tags as TG
 from cybertron2.engine import packages as PKG
 from cybertron2.engine.rows.life import lifespan
-from cybertron2.engine.features.weather import api as EV
 
 
 class Here:
@@ -62,22 +60,6 @@ class Here:
     # about somewhere else names it (`at`).
     def cold(self, day=None, at=None):
         return self._w.cold(at or self.place, day)
-
-    def weather(self, day=None, at=None) -> str:
-        return EV.weather(self._w, at or self.place, day)
-
-    def wet(self, day=None, at=None) -> bool:
-        return EV.wet(self._w, at or self.place, day)
-
-    def snow_lying(self, day=None, at=None) -> bool:
-        return EV.snow_lying(self._w, at or self.place, day)
-
-    def since_heavy_rain(self, day=None, at=None):
-        return EV.since_heavy_rain(self._w, at or self.place, day)
-
-    def weather_values(self, day=None, at=None) -> dict | None:
-        """The physical weather here (temp, low, rain, wind, fog, storm) where the scheduler gives it, else None."""
-        return EV.values(self._w, at or self.place, day)
 
     def rng(self, *parts):
         return self._w.rng(*parts)
@@ -273,10 +255,6 @@ class Here:
     def setting(self, key):
         return (self._w.spec or {}).get(key)
 
-    def levels_on(self) -> bool:
-        """Shelter in levels in this world (brief 4 §3)."""
-        return BL.levels_on(self._w)
-
     def place_name(self, nid) -> str:
         return self._w.s["nodes"][nid]["name"] if nid in self._w.s["nodes"] else str(nid)
 
@@ -394,9 +372,6 @@ class Here:
         r = next((rid for rid, x in self._w.s["roads"].items() if {x["a"], x["b"]} == {self.node, nid}), None)
         lm = MD.get(self._w, self.name, "landmarks") or {}
         return [f"{v['words']} (crossed {v['crossed']} time{'s' if v['crossed'] != 1 else ''})" for v in lm.values() if v.get("road") == r]
-
-    def weather_words(self, day=None, at=None) -> str:
-        return EV.words(self._w, at or self.place, day)
 
     def house_of(self, party):
         """A person's or a household's house here (where a give that cannot reach them is left at the door: D2-111)."""

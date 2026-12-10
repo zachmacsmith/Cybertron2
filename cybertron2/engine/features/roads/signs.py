@@ -207,7 +207,7 @@ def road_coming(here, add) -> None:
     does not place a road's end within the village; the built ground is where people stand and look out (deterministic: the first
     built parcel)."""
     w = here._w
-    if here.wet() or here.weather() in ("snow", "heavy rain"):
+    if EV.wet_here(here) or EV.weather_here(here) in ("snow", "heavy rain"):
         return
     built = next((pid for pid, p in sorted(here.parcels().items()) if p["cover"] == "built"), None)
     if built is None:

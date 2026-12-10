@@ -8,6 +8,7 @@ from __future__ import annotations
 from types import SimpleNamespace
 
 from cybertron2.engine import process as PROC
+from cybertron2.engine.features.weather import api as EV
 
 
 def _amt(q) -> str:
@@ -178,7 +179,7 @@ def building_context(here, bid):
     made = {e.get("tech") for e in here.events() if e.get("kind") == "make" and f"building:{bid}" in (e.get("about") or [])}
     mended = any(e.get("kind") == "work" and e.get("tech") == "repair" and f"building:{bid}" in (e.get("about") or []) for e in here.events())
     x = SimpleNamespace(here=here, b=b, nm=b["name"], day=here.day, cold=here.cold(), stock=st, timber=st.get("timber", 0.0),
-                        weather=here.weather(), snow=here.snow_lying(), mended=mended,
+                        weather=EV.weather_here(here), snow=EV.snow_lying_here(here), mended=mended,
                         live=live, live_n=len(live), made=made, camp=b["structure"] == "camp",
                         was_cold=here.cold(here.day - 1 if here.day else 0),
                         fire_place=any(b["fittings"].get(f) for f in ("hearth", "fire ring")),
