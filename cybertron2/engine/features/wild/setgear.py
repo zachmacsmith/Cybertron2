@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from cybertron2.engine.owners import sets as SE
 from cybertron2.engine.features.wild import switches as SW
-from cybertron2.engine import gear as GE
+from cybertron2.engine.features.gear import api as GE
 from cybertron2.engine.features.wild import methods as MT
 from cybertron2.engine.features.wild import water as WT
 from cybertron2.engine.features.wild.kinds import HUNT

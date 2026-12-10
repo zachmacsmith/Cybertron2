@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from cybertron2.engine.owners import sets as SE
 import math
-from cybertron2.engine import gear as GE
+from cybertron2.engine.features.gear import api as GE
 from cybertron2.engine.features.wild import gear as GR
 from cybertron2.engine.features.wild import methods as MT
 from cybertron2.engine.features.wild import river as RV

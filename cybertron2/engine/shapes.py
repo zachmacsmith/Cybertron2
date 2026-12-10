@@ -18,7 +18,7 @@ from cybertron2.engine.features.building import api as BL
 
 
 from cybertron2.engine.here import Refused
-from cybertron2.engine import gear as GE
+from cybertron2.engine.features.gear import api as GE
 from cybertron2.engine import knowledge as KN
 from cybertron2.engine import packs as PK
 from cybertron2.engine.data import FITTINGS

@@ -1,4 +1,6 @@
-"""Gear's rows: the wave's goods and gear in real kilograms, each piece's recipe, the lives of what wears and rots, and the rows they make of the engine's ITEMS and TECHNIQUES (moved from gear.py: data.py joins them without importing the feature)."""
+"""Gear's rows: the wave's goods and gear in real kilograms, each piece's recipe, the lives of what wears and rots, and the rows they
+make of the engine's ITEMS and TECHNIQUES. Data only, a leaf: gear's interface carries it at the top, and data.py joins its rows
+through the interface (item_rows, technique_rows), at the same place in the tables as before."""
 
 # ---------------------------------------------------------------------------------------------------------------------- data
 # Goods and gear of the wave (basis §2; u3 §2.2, §2.3, §10): weight in kg a unit; keeping in real days (D2-289's curve), where it

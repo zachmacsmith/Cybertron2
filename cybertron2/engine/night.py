@@ -20,7 +20,7 @@ from cybertron2.engine.data import DECAY, EDIBLE, FITTINGS, ITEMS, THINGS
 from cybertron2.engine import book as BK
 from cybertron2.engine.features.farming import api as FM
 from cybertron2.engine import fuel as FL
-from cybertron2.engine import gear as GE
+from cybertron2.engine.features.gear import api as GE
 from cybertron2.engine.features.herding import api as HG
 from cybertron2.engine import labour as LA
 from cybertron2.engine import layout as LY

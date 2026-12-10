@@ -27,7 +27,7 @@ from cybertron2.engine.data import LIFE as _LIFE
 from cybertron2.engine.data import SELF_NAMES
 from cybertron2.engine import book as BK
 from cybertron2.engine import fuel as FL
-from cybertron2.engine import gear as GE
+from cybertron2.engine.features.gear import api as GE
 from cybertron2.engine import learning as LR
 from cybertron2.engine import packs as PK
 from cybertron2.engine import shapes as SH

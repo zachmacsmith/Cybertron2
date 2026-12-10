@@ -11,7 +11,7 @@ import math
 from cybertron2.engine.data import RESOURCES, FITTINGS, LEVELS, SKILL, SKILL_WORDS, TECHNIQUES, TRY
 from cybertron2.engine.features.farming import api as FM
 from cybertron2.engine import clocks as CK
-from cybertron2.engine import gear as GE
+from cybertron2.engine.features.gear import api as GE
 from cybertron2.engine import learning as LR
 from cybertron2.engine import packs as PK
 from cybertron2.engine import process as PROC

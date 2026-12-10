@@ -57,6 +57,7 @@ from cybertron2.engine.features.waters import api as WA
 from cybertron2.engine.schema import WORLD_SCHEMA
 from cybertron2.engine.features.life import api as LF
 from cybertron2.engine.features.roads import api as RD
+from cybertron2.engine.features.gear import api as GE
 
 STAGES = {0: "fed", -1: "hungry", -2: "starving"}
 CONDITION = {2: "sound", 1: "damaged", 0: "ruined"}
@@ -756,13 +757,12 @@ PRIMITIVES = {
 }
 from cybertron2.engine import book as _BK                                      # noqa: E402  the household book written whole (u6)
 PRIMITIVES["book"] = (_BK.p_book, lambda kw: [])
-from cybertron2.engine import gear as _GE                                      # noqa: E402  gear laid and taken up, worn, rotted and
-PRIMITIVES.update({                                                            # mended (u2 §3, u3 §3; the gear unit, D2-244)
-    "lay": (_GE.p_lay, _rc("src", "dst")),
-    "unlay": (_GE.p_unlay, _rc("src", "dst")),
+PRIMITIVES.update({                                                            # gear laid and taken up, worn, rotted and
+    "lay": (GE.p_lay, _rc("src", "dst")),                                      # mended (u2 §3, u3 §3; the gear unit, D2-244)
+    "unlay": (GE.p_unlay, _rc("src", "dst")),
     "gear_night": (SE.p_gear_night, _rc("cid")),
-    "rot": (_GE.p_rot, _rc("container")),
-    "mend": (_GE.p_mend, _rc("container")),
+    "rot": (GE.p_rot, _rc("container")),
+    "mend": (GE.p_mend, _rc("container")),
 })
 
 
