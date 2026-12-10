@@ -31,7 +31,7 @@ ACTS = ("build", "build_cost", "build_reads", "erase", "works_words", "write", "
 
 SIGNS = ("BUILDING", "building_context", "building_signs")   # signs.py: what a building shows, its rows and context
 
-WORDS = ("building_line", "ground_words")   # words.py: a building and a parcel's ground in the prompt's words
+WORDS = ("building_line", "ground_words", "tier_words")   # words.py: a building and a parcel's ground in the prompt's words
 
 NIGHT = ("breaks", "camps_fall", "wear")   # night.py: a building's night, breaks, wear in levels, a camp falling in
 

@@ -20,7 +20,6 @@ from cybertron2.engine.owners import parcels as PA
 
 import math
 
-from cybertron2.engine import layout as LY
 from cybertron2.engine.features.farming import api as FM
 from cybertron2.engine.features.herding import husbandry as HU
 from cybertron2.engine.data import FENCES, HERDS
@@ -32,6 +31,7 @@ from cybertron2.engine.data import TECHNIQUES
 from cybertron2.engine.data import THINGS
 from cybertron2.engine.features.weather import api as EV
 from cybertron2.engine.features.roads import api as RD
+from cybertron2.engine import parcel_graph as PG
 
 
 def night(w, rec) -> None:
@@ -127,14 +127,14 @@ def value(w, h, pid) -> float:
 
 def drawn(w, h) -> bool:
     """A ripe crop within reach pulls even a fed herd far (D2-123)."""
-    reach = LY._layers(w, h["parcel"])
+    reach = PG.layers(w, h["parcel"])
     return any(d <= int(HERDS["steps"]["drawn"]) and q != h["parcel"] and any(
         c.get("area_left", 0) > 1e-6 and w.d >= int(c["ripe_day"]) for _, _, c in FM.standing(w, q)) for q, d in reach.items())
 
 
 def target(w, h, pid) -> str:
     """The parcel the herd heads for: the best value, falling off with the steps to it and the fences in the way (keyed ties)."""
-    dist = LY._layers(w, pid)
+    dist = PG.layers(w, pid)
     rng = w.rng("herd-target", w.d, h["name"], pid)
     best = max(dist, key=lambda q: (round(value(w, h, q) * 0.8 ** dist[q] * (1.0 if q == pid else through(w, q)), 6), rng.random()))
     return best
@@ -175,7 +175,7 @@ def wander(w, hid, rec) -> list:
     good = bool(g and g["K"] > 0 and g["S"] / g["K"] >= float(HERDS["good_grass"]))
     far = hungry or drawn(w, h) or not good
     n = 1 + int(rng.random() * int(HERDS["steps"]["drawn"])) if far else int(rng.random() * (int(HERDS["steps"]["fed"]) + 1))
-    road_at = {p: (rid, other) for rid, other, end in LY.road_ends(w, node) if not end.get("hidden") for p in end["parcels"]}
+    road_at = {p: (rid, other) for rid, other, end in PG.road_ends(w, node) if not end.get("hidden") for p in end["parcels"]}
     way = []
     for _ in range(n):
         goal = target(w, h, pid)
@@ -186,7 +186,7 @@ def wander(w, hid, rec) -> list:
                 HO.move(w, node, hid, pid)
             onto_road(w, hid, road_at[pid][0], node, rec)
             return way
-        step = LY.path(w, pid, goal, (hid,))[1]
+        step = PG.path(w, pid, goal, (hid,))[1]
         if over(step) < 1.0 and rng.random() >= over(step):
             break                                                             # the fence round it kept them out
         pid = step
@@ -214,7 +214,7 @@ def home_at_dusk(w, hid, rec, rng) -> bool:
     fed_here = min(1.0, value(w, h, h["parcel"]))
     if rng.random() >= base * (1.0 - float(d["fed_here"]) * fed_here):
         return False
-    way = LY.path(w, h["parcel"], home, (hid, "dusk"))
+    way = PG.path(w, h["parcel"], home, (hid, "dusk"))
     if not way or (through(w, home) < 1.0 and rng.random() >= through(w, home)):
         return False
     HO.move(w, h["node"], hid, home)
@@ -274,9 +274,9 @@ def off_road(w, hid, node, rec, why="came"):
     """Off an end of the road onto that node: home if it came from there, else a stray at the far node, on the road's end."""
     h = w.s["herds"][hid]
     rid = h["node"]
-    end = (w.s["roads"][rid].get("ends") or {}).get(node) or LY.default_end(w, node)
+    end = (w.s["roads"][rid].get("ends") or {}).get(node) or PG.default_end(w, node)
     home = h["home"] if h["home"] in w.s["parcels"] and w.s["parcels"][h["home"]]["node"] == node else None
-    pid = home or (end["parcels"] or LY.parcels_of(w, node))[0]
+    pid = home or (end["parcels"] or PG.parcels_of(w, node))[0]
     HO.off_road(w, rid, node, hid, pid, w.d, stray=not home)
     rec["herds"].append((hid, "home" if home else "strayed to", node))
     if not home:
@@ -366,8 +366,8 @@ def arrive_with(w, name, node) -> list:
         if h.get("with") == name and h["node"] in w.s["roads"]:
             if h.get("pack"):                                                   # it stays led: with its leader, where they came in
                 rid = h["node"]
-                end = (w.s["roads"][rid].get("ends") or {}).get(node) or LY.default_end(w, node)
-                HO.in_with(w, rid, node, hid, (end["parcels"] or LY.parcels_of(w, node))[0])
+                end = (w.s["roads"][rid].get("ends") or {}).get(node) or PG.default_end(w, node)
+                HO.in_with(w, rid, node, hid, (end["parcels"] or PG.parcels_of(w, node))[0])
                 w.event(node, "arrive", f"{h['name']} came in, led by {name}", actor=name, about=[f"herd:{hid}"], salience=0.5,
                         tags=["animals", "travel"], dawn=True)
             else:

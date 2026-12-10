@@ -44,3 +44,13 @@ def building_line(here, bid, held) -> str:
     head += "".join(f(here, b) for f in PKG.hook("building.line"))      # a package's own: a weir's gap and sections
     desc = (b.get("description") or {}).get("text")
     return head + (f"; held by {held}" if held else "") + (f"; its builders' words: \u201c{BL.cap_text(desc, 'description')}\u201d" if desc else "")
+
+
+def tier_words(b) -> str:
+    """A rich or grand building or monument, as it is named on arrival and in the village (D2-171): "" for plain and fine."""
+    t = b.get("tier") or "plain"
+    if t not in ("rich", "grand"):
+        return ""
+    what = MONUMENTS[b["monument"]]["label"][2:] if b.get("monument") else ("house" if (b.get("fittings") or {}).get("beds") else "building")
+    return f"{b['name']}, a grand {b['structure'] if not b.get('monument') else ''} {what}".replace("  ", " ") if t == "grand" \
+        else f"{b['name']}, a richly built {what}"

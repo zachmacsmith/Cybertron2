@@ -3,7 +3,7 @@ nothing of the engine.
 
 A road joins two places and is one place with parts: a stretch a day of its length, each with a terrain and its landmarks
 (world/roads.md; D2-104, D2-122). Its ends inside each place (`ends`: the side and the parcels a road meets) are layout's
-(layout.build_ends, D2-90).
+(parcel_graph.build_ends, D2-90).
 """
 from __future__ import annotations
 

@@ -240,8 +240,8 @@ def _wx(w, node, day):
 
 
 def layout_steps(w, a, b):
-    from cybertron2.engine import layout as LY
-    return 0 if a == b else LY.steps(w, a, b)
+    from cybertron2.engine import parcel_graph as PG
+    return 0 if a == b else PG.steps(w, a, b)
 
 
                                 # a village farther off draws it by exp(-distance / the range's radius, sqrt(range_km2 / pi))

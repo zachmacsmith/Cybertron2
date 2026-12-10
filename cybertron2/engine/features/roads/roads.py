@@ -20,7 +20,6 @@ from cybertron2.engine import minds as MD
 from cybertron2.engine import fuse as FUS, things as TH
 from cybertron2.engine.data import ITEMS, LANDMARKS, ROADS, TERRAIN
 from cybertron2.engine.errors import Refused
-from cybertron2.engine import layout as LY
 from cybertron2.engine import knowledge as KN
 from cybertron2.engine.here import Mind
 from cybertron2.engine import settle as ST
@@ -28,6 +27,7 @@ from cybertron2.engine import signs as SG
 from cybertron2.engine.features.roads import signs as RS
 from cybertron2.engine.data import NOTICING
 from cybertron2.engine.features.weather import api as EV
+from cybertron2.engine.features.building import api as BL
 from cybertron2.engine.features.life import api as LF
 
 
@@ -338,7 +338,7 @@ def _notices(w, members, t, pos, ps):
         if stretch_of(w, t) >= int(w.s["roads"][road_id]["days"]):        # the last stretch coming in: a grand building ahead (D2-171)
             for bid, b in sorted(w.s["buildings"].items()):
                 if b["node"] == t["to"] and (b.get("tier") or "plain") == "grand" and not b.get("unfinished") and b["condition"] > 0:
-                    x = SimpleNamespace(nm=b["name"], place=w.s["nodes"][t["to"]]["name"], what=LY.tier_words(b).split(", ", 1)[-1])
+                    x = SimpleNamespace(nm=b["name"], place=w.s["nodes"][t["to"]]["name"], what=BL.tier_words(b).split(", ", 1)[-1])
                     for text in SG.roll(RS.GRAND_AHEAD, x, rng, know=know, rule=rule):
                         note(w, n, text)
         for key, others in ps.items():                                  # other travellers seen far off on the same stretch

@@ -202,11 +202,11 @@ def _raid(w, g, np_, kind, t, tgt, parcel, scare, rng) -> dict:
         g["fed_at"] = {"node": node, "day": w.d}
         herd_rows = [r for r in (np_.get("targets") or []) if r.get("what") == "herd"]
         if herd_rows and ate > 0:                                         # the herd seen from the dead: remembered (brief 4 §4.5)
-            from cybertron2.engine import layout as LY
+            from cybertron2.engine import parcel_graph as PG
             herds = _targets(w, node, {"what": "herd"})
             if herds:
                 cp = (w.s["containers"].get(tgt) or {}).get("parcel")
-                hid, hp = min(herds, key=lambda x: (LY.steps(w, cp, x[1]) if cp and LY.steps(w, cp, x[1]) is not None else 99, x[0]))
+                hid, hp = min(herds, key=lambda x: (PG.steps(w, cp, x[1]) if cp and PG.steps(w, cp, x[1]) is not None else 99, x[0]))
                 g["seen_herd"] = {"hid": hid, "parcel": hp, "day": w.d}
         return {"ate": round(ate, 4), **out}
     if what in ("items", "hens"):

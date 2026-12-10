@@ -10,65 +10,15 @@ Engine side: agents see it only through `Here` (layout lines, the overview).
 """
 from __future__ import annotations
 
-from collections import deque
 
 from cybertron2.engine import minds as MD
 from cybertron2.engine.data import COVERS, LAYOUT, ROADS
-from cybertron2.engine.world import and_list, num_word
+from cybertron2.engine.amounts import and_list, counted
+from cybertron2.engine import parcel_graph as PG
+from cybertron2.engine.features.building import api as BL
 from cybertron2.engine.features.farming import api as FM
 from cybertron2.engine.features.herding import api as HG
-from cybertron2.engine.data import MONUMENTS
 from cybertron2.engine.features.weather import api as EV
-
-SIDES = ("centre", "north", "east", "south", "west")
-
-
-def side(w, pid) -> str:
-    return w.s["parcels"][pid].get("side") or "centre"
-
-
-def height(w, pid) -> int:
-    return int(w.s["parcels"][pid].get("height", 1))
-
-
-def parcels_of(w, node) -> list:
-    return sorted(pid for pid, p in w.s["parcels"].items() if p["node"] == node)
-
-
-# ---------------------------------------------------------------------- distance and the way between (D2-114, D2-115)
-def _layers(w, a) -> dict:
-    """Steps from parcel a to every parcel it reaches."""
-    dist = {a: 0}
-    q = deque([a])
-    while q:
-        x = q.popleft()
-        for y in w.s["parcels"][x]["adj"]:
-            if y not in dist and y in w.s["parcels"]:
-                dist[y] = dist[x] + 1
-                q.append(y)
-    return dist
-
-
-def steps(w, a, b):
-    """The number of steps between two parcels, or None if the land gives no way between them."""
-    return _layers(w, a).get(b)
-
-
-def path(w, a, b, key=()) -> list:
-    """A shortest way from a to b, both ends included ([] if none); ties between shortest ways broken by a keyed draw (D2-70)."""
-    if a == b:
-        return [a]
-    dist = _layers(w, a)
-    if b not in dist:
-        return []
-    out = [b]
-    rng = w.rng("way", w.d, a, b, *key)
-    while out[-1] != a:
-        x = out[-1]
-        prev = sorted(y for y in w.s["parcels"][x]["adj"] if dist.get(y) == dist[x] - 1)
-        out.append(prev[int(rng.random() * len(prev))])
-    return out[::-1]
-
 
 def slept_at(w, name):
     """The parcel one set out from this morning: one's house at this node, else the node's built ground."""
@@ -78,7 +28,7 @@ def slept_at(w, name):
     homes = [b for b in w.homes(name) if w.s["buildings"][b]["node"] == node]
     if homes:
         return w.s["buildings"][homes[0]]["parcel"]
-    built = [pid for pid in parcels_of(w, node) if w.s["parcels"][pid]["cover"] == "built"]
+    built = [pid for pid in PG.parcels_of(w, node) if w.s["parcels"][pid]["cover"] == "built"]
     return built[0] if built else None
 
 
@@ -98,7 +48,7 @@ def night_at(w, name, start):
     node = w.at(name)
     to = (t.get("travel") or {}).get(name)
     if to and node is not None:
-        end = next((e for _, other, e in road_ends(w, node) if other == to), None)
+        end = next((e for _, other, e in PG.road_ends(w, node) if other == to), None)
         if end and end.get("parcels"):
             return end["parcels"][0]
     bid = (t.get("sleep") or {}).get(name)
@@ -122,7 +72,7 @@ def route(w, name) -> list:
         stops.append(end)
     out = [start]
     for i, (a, b) in enumerate(zip(stops, stops[1:])):
-        leg = path(w, a, b, (name, i))
+        leg = PG.path(w, a, b, (name, i))
         out += leg[1:] if leg else [b]
     return out
 
@@ -147,34 +97,6 @@ def next_door(w, name) -> set:
     """The parcels next to where one worked today (D2-115)."""
     work = set(worked_parcels(w, name))
     return {y for pid in work for y in w.s["parcels"][pid]["adj"] if y in w.s["parcels"]} - work
-
-
-# ---------------------------------------------------------------------- road ends (D2-90)
-def road_ends(w, node) -> list:
-    """[(road id, other node, end)] for the roads leaving this node; end = {side, parcels, hidden, ...}."""
-    out = []
-    for rid, r in sorted(w.s["roads"].items()):
-        if node in (r["a"], r["b"]):
-            out.append((rid, r["b"] if r["a"] == node else r["a"], (r.get("ends") or {}).get(node) or default_end(w, node)))
-    return out
-
-
-def default_end(w, node) -> dict:
-    built = [pid for pid in parcels_of(w, node) if w.s["parcels"][pid]["cover"] == "built"] or parcels_of(w, node)[:1]
-    return {"side": side(w, built[0]) if built else "centre", "parcels": built[:1], "hidden": False}
-
-
-def build_ends(w, extra, a, b) -> dict:
-    """A road's two ends from its spec (`ends: {node: {side, parcels, hidden}}`), defaulting to each node's built ground."""
-    given = extra.get("ends") or {}
-    out = {}
-    for node in (a, b):
-        g = given.get(node) or {}
-        d = default_end(w, node)
-        ps = [p for p in (g.get("parcels") or ([g["parcel"]] if g.get("parcel") else d["parcels"])) if p in w.s["parcels"]]
-        out[node] = {"side": g.get("side") or (side(w, ps[0]) if ps else d["side"]), "parcels": ps, "hidden": bool(g.get("hidden")),
-                     "worn": 0.0, "used": None}
-    return out
 
 
 # ---------------------------------------------------------------------- hidden ways (D2-90, D2-92, D2-98)
@@ -235,7 +157,7 @@ def find_ways(w, name, rng, target=None) -> list:
     from cybertron2.engine import things as TH
     node = w.at(name)
     out = []
-    for rid, other, end in road_ends(w, node):
+    for rid, other, end in PG.road_ends(w, node):
         if not end.get("hidden") or way_known(w, name, rid, node):
             continue
         own = way_own(w, rid, node)
@@ -260,35 +182,25 @@ def layout_lines(w, name) -> list:
     """How the village fits together, in words: each parcel with its neighbours, side and height, and where the roads leave."""
     node = w.at(name)
     out = []
-    names = {pid: w.s["parcels"][pid]["name"] for pid in parcels_of(w, node)}
-    for pid in sorted(names, key=lambda p: (height(w, p), SIDES.index(side(w, p)) if side(w, p) in SIDES else 0, names[p])):
+    names = {pid: w.s["parcels"][pid]["name"] for pid in PG.parcels_of(w, node)}
+    for pid in sorted(names, key=lambda p: (PG.height(w, p), PG.SIDES.index(PG.side(w, p)) if PG.side(w, p) in PG.SIDES else 0, names[p])):
         p = w.s["parcels"][pid]
         nb = [names[x] for x in p["adj"] if x in names]
         what = COVERS.get(p["cover"], {}).get("words", p["cover"])
-        where = [side_words(side(w, pid))] if side(w, pid) != "centre" else []
-        where += [height_words(height(w, pid))] if height(w, pid) != 1 else []      # a world that sets none: no words for them
+        where = [side_words(PG.side(w, pid))] if PG.side(w, pid) != "centre" else []
+        where += [height_words(PG.height(w, pid))] if PG.height(w, pid) != 1 else []      # a world that sets none: no words for them
         out.append(f"{names[pid]} ({what})" + (" lies " + ", ".join(where) if where else "")
                    + (f"; next to {and_list(nb)}" if nb else "; set apart from the rest"))
     for bid, b in sorted(w.s["buildings"].items()):                          # rich and grand: named in the overview (D2-171)
-        if b["node"] == node and not b.get("unfinished") and tier_words(b):
-            out.append(f"{tier_words(b)} on {names.get(b['parcel'], b['parcel'])}")
-    for rid, other, end in road_ends(w, node):
+        if b["node"] == node and not b.get("unfinished") and BL.tier_words(b):
+            out.append(f"{BL.tier_words(b)} on {names.get(b['parcel'], b['parcel'])}")
+    for rid, other, end in PG.road_ends(w, node):
         if not way_known(w, name, rid, node):
             continue
         where = and_list([names.get(p, p) for p in end["parcels"]]) or "the village"
         to = w.s["nodes"][other]["name"] if w.knows_place(name, other) else w.s["roads"][rid].get("way", "an unexplored way")
         out.append(f"the way to {to} leaves from {where}" + (f", {side_words(end['side'])}" if end["side"] != "centre" else ""))
     return out
-
-
-def tier_words(b) -> str:
-    """A rich or grand building or monument, as it is named on arrival and in the village (D2-171): "" for plain and fine."""
-    t = b.get("tier") or "plain"
-    if t not in ("rich", "grand"):
-        return ""
-    what = MONUMENTS[b["monument"]]["label"][2:] if b.get("monument") else ("house" if (b.get("fittings") or {}).get("beds") else "building")
-    return f"{b['name']}, a grand {b['structure'] if not b.get('monument') else ''} {what}".replace("  ", " ") if t == "grand" \
-        else f"{b['name']}, a richly built {what}"
 
 
 def overview(w, node, viewer=None) -> list:
@@ -301,16 +213,16 @@ def overview(w, node, viewer=None) -> list:
         fit = [f for f in b["fittings"] if f in LAYOUT["seen"]]
         if fit:
             cands.append((3.0, f"{LAYOUT['seen'][fit[0]]} at {w.s['parcels'][b['parcel']]['name']}"))
-        rich = tier_words(b)
+        rich = BL.tier_words(b)
         if rich:                                                               # rich and grand: named on arrival (D2-171)
             cands.append((4.5 if b.get("tier") == "grand" else 4.0, f"{rich} on {w.s['parcels'][b['parcel']]['name']}"))
         if b.get("fire"):
             cands.append((1.5, f"smoke from {b['name']}"))
-    for pid in parcels_of(w, node):
+    for pid in PG.parcels_of(w, node):
         p = w.s["parcels"][pid]
         houses = [b for b in w.s["buildings"].values() if b["parcel"] == pid and not b.get("unfinished")]
         if p["cover"] == "built" and houses:
-            cands.append((2.5 + 0.1 * len(houses), f"{p['name']}, with {_count(len(houses), 'house')}"))
+            cands.append((2.5 + 0.1 * len(houses), f"{p['name']}, with {counted(len(houses), 'house')}"))
         c = FM.main_crop(w, pid)                                               # the field's largest standing crop (D2-172)
         if c and c.get("area_left", 0) > 1e-6:
             stage = "ripe" if w.d >= int(c.get("ripe_day", 10 ** 9)) else ("green" if w.d - int(c.get("sown", w.d)) > 3 else "new sown")
@@ -321,19 +233,10 @@ def overview(w, node, viewer=None) -> list:
             cands.append((0.3 + 0.05 * p["size"], f"{COVERS.get(p['cover'], {}).get('words', p['cover'])}: {p['name']}"))
     people = [n for n in w.present(node) if w.s["people"][n]["stage"] != "child" and n != viewer]
     if people:
-        cands.append((0.9, f"{_count(len(people), 'person')} about the place" if len(people) > 1 else "one person about the place"))
+        cands.append((0.9, f"{counted(len(people), 'person')} about the place" if len(people) > 1 else "one person about the place"))
     for n, kind, pid in HG.grazing_at(w, node):
-        cands.append((1.2 + 0.05 * n, f"{_count(n, kind)} on {w.s['parcels'][pid]['name']}"))
+        cands.append((1.2 + 0.05 * n, f"{counted(n, kind)} on {w.s['parcels'][pid]['name']}"))
     cands.sort(key=lambda x: -x[0])
     lines = list(dict.fromkeys(t for _, t in cands))
     lo, hi = LAYOUT["overview"]
     return lines[:hi] if len(lines) >= lo else lines
-
-
-def _count(n, word) -> str:
-    num = num_word(n, str(n))
-    if word == "cattle":
-        return f"{num} head of cattle"
-    if word == "person":
-        return f"{num} {'person' if n == 1 else 'people'}"
-    return f"{num} {word}{'s' if n != 1 and not word.endswith('s') else ''}"
