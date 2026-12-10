@@ -244,7 +244,8 @@ def test_a_party_on_the_last_stretch_in_is_seen_from_the_village():
     from cybertron2.engine.features.roads import api as RDA                # a party on the last stretch in (roads' signs)
     out = []
     RDA.road_coming(Here(w, "Ralf"), lambda about, text, sal, *a, **k: out.append((text, k)))
-    if not Here(w, "Ralf").wet():
+    from cybertron2.engine.features.weather import api as EVA
+    if not EVA.wet_here(Here(w, "Ralf")):
         assert out and "coming this way" in out[0][0] and "club or a spear" in out[0][0]
 
 
