@@ -1,0 +1,59 @@
+issues:
+  "type:parcel#1": {status: resolved, by: R2, how: "each stock is a thing of a registered kind, made by land for the kind's owner; types/stock.yaml, tables/stock_kinds.yaml"}
+  "type:parcel#2": {status: resolved, by: "R2, types/stock.yaml", how: "amount and capacity are facts with named writers; the rate is the grower's state (land's renewal record, woods' stand record); the rule is the kind's row; a rule's working values are its owner's own record. Capacity is a fact, not state as R2 worded it, because the floor reads fullness"}
+  "type:parcel#3": {status: resolved, by: "R3, types/parcel.yaml", how: "fertility and broken are facts of the parcel with farming's and herding's operations as writers; field works are fixtures (R4); crop and rotation stay farming's records; who holds which plots is claims on parcels"}
+  "type:parcel#4": {status: for_zach, how: "answered by R3 if it is accepted: a field held in parts is several parcels, so the parcel is the unit of soil. That changes how worlds hold fields and is Zach's to decide; the alternative keeps soil varying inside a parcel by who holds it"}
+  "type:parcel#5": {status: resolved, by: R4, how: "the fence is a fixture enclosing the parcel, structures' to build, wear and mend; land holds what it stops (record on the kind's row) and the gate's open or shut; features/land.yaml fence_stops"}
+  "type:parcel#6": {status: resolved, by: R11, how: "hunted, slaughter, fight and grazed are mark kinds of game, herding and conflict at the parcel; moves/A.yaml"}
+  "type:parcel#7": {status: resolved, by: "DESIGN.md section 3 (meeting, talk's)", how: "a meeting is a thing of talk's at the parcel; the parcel holds nothing of it"}
+  "type:parcel#8": {status: resolved, by: "types/parcel.yaml", how: "the block becomes nine facts and two links that every parcel has, with defaults; a hand-written world is not a special case"}
+  "type:parcel#9": {status: resolved, by: "features/woods.yaml", how: "was goes: scrub that still holds a forest's kind in woods' record is a thinned forest and recovers by its trees' fullness; new-cleared ground is a mark"}
+  "type:place#1":  {status: resolved, by: R6, how: "place.elevation and place.position are facts written by world_build; weather reads them from the state"}
+  "type:place#2":  {status: resolved, by: "types/place.yaml, types/parcel.yaml", how: "the target keeps exactly that geometry and names it: a place has a point, a height and an area; a parcel a side, a rank, a height and neighbours; a road a count of stretches. Nothing finer is added; anything finer stays a presentation choice"}
+  "type:place#3":  {status: resolved, by: P5, how: "unexplored leaves the place: nobody is seeded with knowledge of it (knowledge's); moves/A.yaml"}
+  "type:place#4":  {status: resolved, by: "R7, R8", how: "place has kinds settlement, camp and tract; a road's day of travel is a stretch, a type of the place family that bodies, things and marks are at"}
+  "type:road#1":   {status: for_zach, how: "the target makes a road a grouping of stretches, not a made thing, because nothing builds, wears or mends one. Whether roads should be made and kept up is a mechanic for Zach; it would be a fixture along the stretches"}
+  "type:road#2":   {status: resolved, by: R8, how: "the stretch is the type and the road its grouping; types/stretch.yaml, types/road.yaml"}
+  "type:road#3":   {status: resolved, by: R24, how: "the bare road switch is dropped; no field, no kind"}
+  "type:road#4":   {status: resolved, by: "features/roads.yaml", how: "where a road meets a place is the link stretch.opens_on, seeded by roads and answered by roads.ways_from"}
+  "type:trace#1":  {status: resolved, by: R11, how: "one mark type, marks' (area G); roads, game, herding and conflict register kinds"}
+  "type:trace#2":  {status: resolved, by: R11, how: "fading is marks' nightly step"}
+  "type:water_body#1": {status: resolved, by: R9, how: "one fish stock at the water body; a water parcel reads up through parcel.on_water (land.stocks_at, waters.fish)"}
+  "type:water_body#2": {status: resolved, by: "R9, types/water_body.yaml", how: "level, flow, spate and ice are facts written by waters.night; a ford reads them"}
+  "type:water_body#3": {status: resolved, by: "features/waters.yaml seed", how: "every water parcel is on a body; a lone one gets a body of its own at the world's making"}
+  "type:water_body#4": {status: resolved, by: "R7, R9", how: "there is no second copy of the fish in a wild layer: wild fish-eaters draw the body's one stock through the form reduce"}
+  "feature:land#1": {status: resolved, by: "R11, R2, moves/A.yaml", how: "owners/parcels.py splits: land keeps stocks and clearing; dung and grazed go to herding, the hunt mark to game, the fight mark to conflict, capacity changes are land.set_capacity called by their cause"}
+  "feature:land#2": {status: resolved, by: R4, how: "structures owns the fence as a fixture; land's part is what it stops and the gate; herding and game ask land.fence_stops the same way; the gate shut on sight goes (R18)"}
+  "feature:land#3": {status: resolved, by: "moves/A.yaml", how: "layout.py splits ten ways: the graph to land, the day's path to body, ends and hidden ways to roads, knowing a way to knowledge, the overview's choosing to senses, each line to the feature it is about"}
+  "feature:land#4": {status: resolved, by: R2, how: "one rule in one place: land.regrow, a registered night step, for kinds whose row says land grows them; every other kind is grown by its owner's own step. The registry of named rules goes"}
+  "feature:land#5": {status: resolved, by: "moves/A.yaml", how: "land_grid.py is the generator's and goes to world_build; the texture names are parcel.soil_texture's vocabulary"}
+  "feature:land#6": {status: resolved, by: "tables/covers.yaml", how: "three columns of covers"}
+  "feature:land#7": {status: resolved, by: "types/parcel.yaml", how: "rock, heath, moor, fen, saltmarsh and the coarse covers are registered by land, the floor, which is the right owner for ground no feature works"}
+  "feature:roads#1": {status: resolved, by: R8, how: "the verb, setting off, moving, arriving and a road's ends are all roads' operations; features/roads.yaml"}
+  "feature:roads#2": {status: resolved, by: "P8, features/roads.yaml", how: "all travel keys are roads' own scratch (setting_off by day, departed by night)"}
+  "feature:roads#3": {status: resolved, by: "P5, R16", how: "roads announces crossed, found, set_off, arrived and leaves marks; memory and knowledge write the mind. Lines noticed on the way come through senses like any sign. Roads keeps only a count of crossings as the body's practice, which its own risk rule reads"}
+  "feature:roads#4": {status: resolved, by: R19, how: "roads registers meeting, find and crossing with reactions; herding registers its own two"}
+  "feature:roads#5": {status: for_zach, how: "a bridge is a fixture with a soundness level, so it can be down and mended by structures' ordinary rules, and roads reads the level. But nothing wears a bridge today; whether one falls is a mechanic to decide (gap in features/roads.yaml)"}
+  "feature:roads#6": {status: gap, where: roads, how: "a stretch can hold stocks, so a good place would draw foraging's or land's stock through the form reduce; no such stock is seeded, so the food still comes from nothing"}
+  "feature:waters#1": {status: resolved, by: R9, how: "waters grows to hold water itself: level, flow, spate, ice, from the weather's facts over a catchment; fishing keeps crafts, runs, shallows and weirs"}
+  "feature:waters#2": {status: resolved, by: R9, how: "the stock is the body's, held once"}
+  "feature:weather#1": {status: resolved, by: "R6, features/weather.yaml", how: "weather has state: the sky record on the region (day type, era, storms, tomorrow) and what carries day to day on each place; the day's values are facts. A restored world reads them and redraws nothing"}
+  "feature:weather#2": {status: resolved, by: R6, how: "wet, snow lying, frost nights, days since heavy rain and the year's warmth are stored facts brought forward once a night"}
+  "feature:weather#3": {status: resolved, by: "R6, types/region.yaml", how: "no cell type: the place carries the day's conditions and a region groups places"}
+  "feature:weather#4": {status: resolved, by: R6, how: "position and elevation are facts of the place"}
+  "feature:weather#5": {status: resolved, by: R24, how: "the scheduler is the one way; spells go; a world file's fixed day is written from its kind's row"}
+  "feature:weather#6": {status: resolved, by: R17, how: "visibility, loudness and felled ground leave weather for the sight and sound webs, which read facts (cover, a trees stock's fullness, crop_high, smoke, the day's conditions)"}
+  "feature:weather#7": {status: resolved, by: R6, how: "storms stay weather's state on the region and reach everything else only as the storm fact on a place, so no web is needed while weather harms nothing directly. A path others can follow needs wind direction (gap)"}
+  "feature:woods#1": {status: resolved, by: "features/woods.yaml", how: "the forest's kind is woods' record on the parcel"}
+  "feature:woods#2": {status: resolved, by: R5, how: "fuel.py goes to fire"}
+  "feature:woods#3": {status: resolved, by: P9, how: "woods contributes its stock kinds, forest kinds, crafts, items, signs and parameters from its own unit"}
+  "feature:woods#4": {status: resolved, by: R2, how: "that shape is now the rule: a kind's row says who grows it"}
+  "feature:woods#5": {status: resolved, by: R6, how: "woods.windthrow reads the place's wind and storm facts in woods' own step; weather writes no land"}
+  "table:clearing#1": {status: resolved, by: "tables/covers.yaml", how: "columns clear_to_field, field_fertility, clear_to_built"}
+  "table:forest_kinds#1": {status: resolved, by: R23, how: "the six numbers are woods' declared parameters; the table holds only the four kinds"}
+  "table:landmarks#1": {status: resolved, by: R8, how: "a landmark is a fixture at a stretch; its kind is a buildable row with roads' crossing record. Its state is read, not stored by roads: the water's level, the fixture's soundness, the stretch's snow. A new trouble is still one rule in roads"}
+  "table:signs_roads#1": {status: resolved, by: R18, how: "roads' rows in the one signs table"}
+  "table:signs_roads#2": {status: resolved, by: R18, how: "the grand building ahead is structures' row, shown in the context of a last stretch"}
+  "table:spells#1": {status: resolved, by: R24, how: "the chances go; a spell is a name on the day type's row and a fact of the region for words"}
+  "table:terrains#1": {status: resolved, by: R8, how: "a stretch has a cover; terrains are rows of covers, with meet as roads' record on the row"}
+  "table:weather_kinds#1": {status: resolved, by: "R6, tables/weather_kinds.yaml", how: "readers read the facts; the six names are cut from them for words and for scripting a day"}
