@@ -14,14 +14,17 @@
 # record, the queries before the names are merged;   # names 46 -> 52: a fitting's wear moved in (QA-94), verbs asks six of its
 # names through the interface where it imported engine/wear.py; core 11 -> 10, features 4 -> 5: process.py, which imports
 # building, is a feature module now (processing); reads 281 -> 282: processing's smoke_last_night reads the smoke facet and the
-# racks building's signs read in its folder (processing, E.2)
+# racks building's signs read in its folder (processing, E.2). reads 149 -> 103 (10 Dec, DA-25 item 1): where a building stands, its
+# name, store and fittings, whether it is built, and the buildings at a place asked of building by id (node_of, parcel_of, name_of,
+# store_of, fitted, built, exists, ids) in layout, perceive, signs, prompt, workable, world, night, herding's husbandry, fuel_budget
+# and landgen's gates, where they read the record; no name added.
 [reached]
 "core" = 12
 "features" = 15
 "outside" = 3
 "names" = 59
 "past interface" = 0
-"reads" = 149
+"reads" = 103
 
 # Its underscore names used by tests outside this folder (tools/arch_measure.private_uses); a test of its internals moves
 # into tests/ here (DA-25 item 5a).
@@ -32,5 +35,5 @@ tests = 0
 # 319 -> 216 -> 196 -> 189 -> 188 (10 Dec, DA-25 item 1): building answers by id (ids, name_of, store_of, fitted, kept, level,
 # space, room) where book, verbs, processing, stores, the wild and knowledge read the record
 [records]
-"reads buildings" = 188
+"reads buildings" = 142   # 188 -> 142 (10 Dec, DA-25 item 1): with [reached] reads
 "writes buildings" = 3
