@@ -9,7 +9,7 @@ updated: "2026-12-10"
 
 *queued · arch · touched 10 Dec (today)*
 
-> **Next:** [[DA-25 The second locality queue amends DA-24|DA-25]] item 2 at 3, each left with why ([[QA-102 The two-way core files|QA-102]]): things (a processing lot's words), signs (the parcel context farming and herding read), book (the keep rules stores and the wild's vermin read); knowledge a floor file, the noticing rule in noticing.py; next [[DA-25 The second locality queue amends DA-24|DA-25]] item 3, the wide interfaces
+> **Next:** [[DA-25 The second locality queue amends DA-24|DA-25]]: item 2 at 3 (book, signs, things, with why: [[QA-102 The two-way core files|QA-102]]); items 3a-3d done ([[QA-104 The wide interfaces narrowed and the tools' projection entries|QA-104]]); item 4 done for farming (projection.py) and the woods (year_take), capacity outputs byte-identical; next item 5 (tests behind the interfaces, the test-only names), then item 6 (ceilings per feature folder); report 12:10 in end_of_day_9dec.md, next by 16:10 UTC
 
 ## What it is
 Zach's redirect of 9 Dec ([[DA-24 The restructure's goal is locality|DA-24]]), from a review. Worktree scratchpad/ov, branch claude/arch-overhaul. Notes: docs/review/41_architecture/locality_queue.md (before and after numbers per item).
@@ -69,6 +69,7 @@ started
 - under it: [[QA-101 The place view's queries moved into each feature's place.py|The place view's queries moved into each feature's place.py (QA-101)]] (open)
 - under it: [[QA-102 The two-way core files|The two-way core files (QA-102)]] (open)
 - under it: [[QA-103 Building's record private|Building's record private (QA-103)]] (open)
+- under it: [[QA-104 The wide interfaces narrowed and the tools' projection entries|The wide interfaces narrowed and the tools' projection entries (QA-104)]] (open)
 - under it: [[WA-22 Locality queue item 5, a parallel lane|Locality queue item 5, a parallel lane (WA-22)]] (done)
 - under it: [[WA-23 Locality queue item 6, a parallel lane|Locality queue item 6, a parallel lane (WA-23)]] (done)
 - under it: [[WA-24 Locality queue item 4, a parallel lane|Locality queue item 4, a parallel lane (WA-24)]] (done)
@@ -106,6 +107,7 @@ started
 - [[QA-101 The place view's queries moved into each feature's place.py|The place view's queries moved into each feature's place.py (QA-101)]]
 - [[QA-102 The two-way core files|The two-way core files (QA-102)]]
 - [[QA-103 Building's record private|Building's record private (QA-103)]]
+- [[QA-104 The wide interfaces narrowed and the tools' projection entries|The wide interfaces narrowed and the tools' projection entries (QA-104)]]
 - [[WA-12 Overnight run of 9 to 10 Dec on the restructure|Overnight run of 9 to 10 Dec on the restructure (WA-12)]]
 - [[WA-22 Locality queue item 5, a parallel lane|Locality queue item 5, a parallel lane (WA-22)]]
 - [[WA-23 Locality queue item 6, a parallel lane|Locality queue item 6, a parallel lane (WA-23)]]
@@ -114,5 +116,4 @@ started
 - [[LA-8 Seven of the buildings' owner's operations set one field whose shape…|Seven of the buildings' owner's operations set one field whose shape… (LA-8)]]
 - [[LA-9 Tests set a building's fields straight into the store|Tests set a building's fields straight into the store (LA-9)]]
 - [[LA-10 Plots changing hands|Plots changing hands (LA-10)]]
-- [[LA-11 A building raised in play|A building raised in play (LA-11)]]
-- … and 11 more
+- … and 12 more
