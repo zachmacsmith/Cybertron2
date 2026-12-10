@@ -12,6 +12,8 @@ today:
     - cybertron2/engine/names.py         # given names for people (really life's and the people generator's)
 records: {}                               # perception keeps nothing in the world; all it stores is in a person's mind (see operations)
 day_record:
+  day_seen: {level: bookkeeping, what: "the lines already shown at the evening hearth, by place, so the night's noticing shows only what came after; written by the day's order (day.py) for perception"}
+  heard: {level: bookkeeping, what: "listed in the schema but written by no code (what one heard is kept in the mind's today); to retire"}
   watch: {level: bookkeeping, what: "who each person spends the day beside (the watch verb); read as the day's attention target, by learning for double sightings, and by the theft settlement"}
 registers_kinds: []
 operations:

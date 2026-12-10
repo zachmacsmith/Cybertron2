@@ -20,8 +20,8 @@ fields:      # all are top-level keys of the state, not fields of a record, so e
                  note: "top-level key today; the day's working record, made blank at dawn; each key belongs to a feature (see features/day.yaml day_record_all)"}
   log:          {level: state, type: "list of night record", unit: null, author: day, today: none, conf: high,
                  note: "top-level key log; one record a night (who ate, slept where, deaths, weather, fights, farm, life); appended by the night's last part; read by prompt, memory, views, signs"}
-  left:         {level: bookkeeping, type: "list of {by, item, qty, building, day}", unit: null, author: stores, today: none, conf: med,
-                 note: "top-level key left; goods put into another household's store yesterday, told to that household at dawn; written by the settle step in day.py from the day record's key left; really the giving feature's or the stores'"}
+  left:         {level: bookkeeping, type: "list of {by, item, qty, building, day}", unit: null, author: day, today: none, conf: med,
+                 note: "top-level key left; day is the author only because day.py's settle step is its one writer; goods put into another household's store yesterday, told to that household at dawn; written by the settle step in day.py from the day record's key left; really the giving feature's or the stores'"}
   tag_seq:      {level: bookkeeping, type: "map H|T -> int", unit: null, author: perception, today: none, conf: med,
                  note: "top-level key tag_seq; the next short tag (H4, T7) for a herd or a thing; written in tags.py; could be the kernel's id service"}
   fuse_calls:   {level: bookkeeping, type: "map person -> count or day", unit: null, author: conflict, today: none, conf: low,

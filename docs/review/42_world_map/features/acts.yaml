@@ -15,7 +15,7 @@ day_record:
   worked: {level: state, what: "the places (parcels, buildings, things) each person worked at today, in order; perception reads it for who was where, the draw of an act is keyed by its length"}
 registers_kinds: []
 operations:
-  do:             {on: body, changes: [run.acts, run.events], what: "one act: read it into a verb, check the verb exists in this world, find whom it is for, run its handler under a cause, add what it drew from stores; a refusal costs nothing and says why"}
+  do:             {on: body, changes: [], what: "one act (its event and action-record line go through kernel.emit_event and kernel.record_act): read it into a verb, check the verb exists in this world, find whom it is for, run its handler under a cause, add what it drew from stores; a refusal costs nothing and says why"}
   work_craft:     {on: parcel, changes: [], what: "a craft of gathering or work at a site: resolve the craft, its ways and its site, check what is short, hand a work record to the handler of its yield kind, then close the act (goods made, tool wear, practice, the event, the action record)"}
   make:           {on: container, changes: [], what: "a recipe: inputs from hands then stores, a try that may fail, goods out; by pieces and batches for made gear; worn fittings work slower"}
   draw_stock:     {on: parcel, changes: [parcel.res], what: "the four plain yield kinds: a share of a stock, a hunt's chance, a fixed amount, a thinning pool; each a draw from an outcome distribution"}
@@ -34,7 +34,7 @@ queries:
   item_of:        {of: run, gives: "the good a word names in this world, with common other words read", askers: [book, exchange, building]}
   move_from:      {of: building, gives: "what a move's 'from' names: a store, a thing lying here, or racks", askers: [book]}
 reads: [body.hands, body.at, body.stage, body.partner, body.sex, body.hunger, parcel.res, parcel.cover, parcel.size, parcel.name,
-        parcel.clearing, parcel.clearing_built, building.fittings, building.stock, building.parcel, building.name, building.door,
+        building.fittings, building.stock, building.parcel, building.name, building.door,
         container.goods, container.kind, container.parcel, container.by, container.door, container.in, container.hidden,
         container.grave, container.buried, container.cairn, container.beast, container.of, container.cached, container.crew,
         container.set, container.tag, claim.claimant, claim.rights, claim.grounds, institution.members, institution.rules,
@@ -56,7 +56,7 @@ held_for:        # verbs.py (2,253 lines) function by function: about how many l
   things:      "about 130 lines: the dead (dig a grave by shares over days, a cairn, burn a carcass, find the body or grave named, about 105); goods put down or hidden at a spot (_put_down, 23)"
   processing:  "about 150 lines: loading a lot onto racks (_load_lot, _load_units), salting, taking a done lot down, finding the smokehouse or racks named, tending a smoke fire, their part of cost"
   wild:        "about 85 lines: set gear (laying it through the craft handler, lifting and checking read as tend, emptying another's as theft, the tend hook), a night watch over a parcel; the hunt's chance yield"
-  land:        "about 85 lines: clearing ground to a field and for building (46), the plain draws on a parcel's stocks (stock, fixed, pool: about 40)"
+  land:        "about 85 lines: clearing ground to a field and for building (46; it reads and advances the land's own clearing counters, which only land should), the plain draws on a parcel's stocks (stock, fixed, pool: about 40)"
   farming:     "about 60 lines: claiming plots of a field with the overlap as a dispute (_claim_plots, 31), the farming yield kinds' adapter (_y_farm, FM_KINDS), whose plots in a shared field, turning cleared ground into a field with its soil"
   herding:     "about 25 lines: its yield kinds joined in, drive passed on, guarding a herd, a pack ox led on a journey, a herd in a claim"
   claims:      "about 100 lines: claim a parcel, building or herd with disputes (_claim), host, grant and revoke as claims with grounds 'granted', the words for using what others hold"

@@ -15,8 +15,8 @@ fields:
   made_by:   {level: structure, type: "the two persons who struck it", unit: null, today: agreements.made_by, conf: med, note: "differs from parties when one acted for a household; written, not read by a rule"}
   offer:     {level: structure, type: "the offer it came from", unit: null, today: agreements.offer, conf: high}
   witnesses: {level: state, type: "list of persons present", unit: null, author: agreements, today: agreements.witnesses, conf: low, note: "written when struck; no rule reads it"}
-  day:       {level: bookkeeping, type: day, unit: day, author: agreements, today: agreements.day, conf: med, note: "orders the crediting of gifts (oldest first); the day's log also reads it"}
-  seeded:    {level: bookkeeping, type: bool, unit: null, author: agreements, today: agreements.seeded, conf: med, note: "marks a debt the world began with, kept out of the day's log"}
+  day:       {level: state, type: day, unit: day, author: agreements, today: agreements.day, conf: med, note: "orders the crediting of gifts (oldest first); the day's log also reads it, so state not bookkeeping"}
+  seeded:    {level: state, type: bool, unit: null, author: agreements, today: agreements.seeded, conf: med, note: "marks a debt the world began with, kept out of the day's log (the day reads it)"}
 kinds:
   done_at_once: {what: "every leg paid when struck; kept as a record", when: "status is done from the start", registered_by: agreements}
   standing:     {what: "has a promise, instalments or work still owing", when: "status is open", registered_by: agreements}

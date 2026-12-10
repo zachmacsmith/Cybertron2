@@ -9,7 +9,7 @@ day_record: {}
 registers_kinds: []
 operations:
   load_spec:        {on: run, changes: [], what: "read a world file; a file with a base is the base with its own keys merged over; crafts renamed since are read under their new names"}
-  build:            {on: run, changes: [run.day, run.seq, run.world_schema], what: "make the empty state and run the seed steps in order, the core's 17 and each package's after the step it names"}
+  build:            {on: run, changes: [run.day, run.world_schema], what: "make the empty state and run the seed steps in order, the core's 17 and each package's after the step it names"}
   seed_places:      {on: place, changes: [], what: "places and their parcels, each parcel's stocks, grass, fence and farming record; parcels adjoin both ways"}
   seed_things_made: {on: building, changes: [], what: "roads, buildings, herds, water bodies and things lying at a spot, each by its feature's own seeding"}
   seed_people:      {on: person, changes: [], what: "people with their hands, frailty and fighting strength drawn from the seed; households, heads, starting places"}

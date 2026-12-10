@@ -53,7 +53,7 @@ day_record_all:      # all 43 keys of the day's working record: the feature each
   worked:          {feature: acts,       written_in: "verbs.py _technique, _site, _guard; acting.py at_work", what: "the places each worked at today, in order; perception reads it for who was where"}
 registers_kinds: [run.night_record]
 operations:
-  begin_day:      {on: run, changes: [run.day, run.events, run.today], what: "at dawn: set the day, empty the events, make the day record blank"}
+  begin_day:      {on: run, changes: [run.day, run.today], what: "at dawn: set the day, make the day record blank, and empty the kernel's events list (written directly today; it should be a kernel call)"}
   run_incidents:  {on: run, changes: [], what: "the spec's scripted incidents (a stray herd, a death, a fire) and scripted signs for this day"}
   bring_in:       {on: body, changes: [], what: "a traveller due comes in, at dawn or at nightfall, with what they noticed on the way, their beasts, and the way learnt"}
   ask:            {on: mind, changes: [], what: "one model call (or a bot, a recorded answer, or a person's turn): message in, checked reply out, written to the journal by key; many at once"}
@@ -81,8 +81,8 @@ reads: [body.alive, body.at, body.transit, body.stage, body.hunger, body.missed,
         body.came_from, person.parents, person.sex, person.model, mind.plan_next,
         building.node, building.fittings, building.structure, building.condition, building.fire, building.fire_out, building.warm,
         building.stock, building.works, building.unfinished, container.kind, container.goods, container.of, container.door,
-        container.hidden, container.beast, container.died, container.set, container.buried, container.burnt, container.mass0,
-        parcel.res, parcel.node, offer.open, offer.by, offer.node, offer.until, agreement.day, agreement.seeded, run.left, run.events]
+        container.hidden, container.beast, container.died, container.set, container.buried, container.burnt,
+        parcel.res, parcel.node, offer.open, offer.by, offer.node, offer.until, run.events]
 requires:
   - {of: "weather", need: "whether a night is cold at a place; the day's weather there; snow lying", why: "meals, fires, rot and the record's weather"}
   - {of: "building", need: "its shelter level, floor, whether a fire is lit and how warm; its own night (camps fall, breaks)", why: "the night asks each in a fixed order"}
@@ -96,7 +96,8 @@ held_for:
   body:       "night.py about 230 lines: where each sleeps and bed shares; the meal (need, stores in order, fed, short, missed); starvation; what one sleeps out with; meal lines"
   building:   "night.py about 90 lines: fires in buildings, fuel in the weather, a fire going out, heat of a house; calls to camps fall, breaks, went off"
   stores:     "night.py about 75 lines: spoilage in every container, decay rate by keeping and season, store names, even shares when short"
-  things:     "night.py about 30 lines: a dead beast's night (fresh, rotting, to bones)"
+  things:     "night.py about 30 lines: a dead beast's night (fresh, rotting, to bones); it reads the carcass's first mass, another feature's bookkeeping"
+  agreements: "day.py about 4 lines: the day's end record lists agreements made today by reading their day and seeded marks"
   land:       "night.py about 20 lines: resources come back by their renewal rules; day.py calls the day's routes and ways worn"
   roads:      "night.py about 30 lines: departures at nightfall with the traveller's choices; day.py about 45 lines: arrivals at dawn and nightfall, morning departures"
   exchange:   "night.py about 10 lines: offers lapse; day.py about 15 lines: offers made in talk and at a meeting"

@@ -22,7 +22,7 @@ queries:
   frames:        {of: run, gives: "one frame a day: where everyone was, with a seeded layout of places for drawing", askers: [c2viz, tools]}
   branches:      {of: run, gives: "a run's lineage and the runs branched from it", askers: [tools]}
   step_order:    {of: run, gives: "a step key's place in the run (day, then its time in the day)", askers: [record, play]}
-reads: [body.at, body.transit, body.alive, run.log, run.left]
+reads: [body.at, body.transit, body.alive, run.log]
 requires:
   - {of: "kernel", need: "the journal's tables, checkpoints and blobs; apply for interventions", why: "every view is rebuilt from the record"}
   - {of: "day", need: "the day's steps and their times", why: "ordering step keys when cutting a record"}
