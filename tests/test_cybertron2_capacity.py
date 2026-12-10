@@ -4,7 +4,8 @@ import copy
 
 import yaml
 
-from cybertron2.capacity import food as FD, graph as GRA, levels as LVL, model as MDL, rotation as RO, sources as SO
+from cybertron2.capacity import food as FD, graph as GRA, levels as LVL, model as MDL, sources as SO
+from cybertron2.engine.features.farming import projection as RO
 from cybertron2.engine import night as N
 from cybertron2.engine.features.farming import api as FM
 from cybertron2.engine.data import CROPS, ITEMS, PHYSICS, RESOURCES, TECHNIQUES

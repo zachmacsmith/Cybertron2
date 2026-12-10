@@ -2,7 +2,8 @@
 tender crop, winter grain wanting a winter, reaping green, turning under, sowing turf, hay by the season, and the signs of each."""
 import copy
 
-from cybertron2.capacity import levels as LVL, rotation as RO
+from cybertron2.capacity import levels as LVL
+from cybertron2.engine.features.farming import projection as RO
 from cybertron2.engine import day as DY
 from cybertron2.engine import lore as LO, perceive as PC, prompt as PR, verbs as V
 from cybertron2.engine.features.farming import api as FM
