@@ -251,8 +251,8 @@ READS = {  # per record kind: places that reach it from outside its owner
 # signs, things, verbs, world. The target is 0.
 # imports inside functions 276 -> 277 (DA-25 2a): herding's interface loads its new place module on first use, as its other behaviour
 # modules are; the wild's imports out of its folder 108 -> 110: its acts and signs ask herding for the herds where one is
-# (the modules it imports stay 32: herding's interface was already among them).
-OTHER = {"two-way core modules": 16, "imports inside functions": 277, "wild imports out of its folder": 110, "modules wild imports": 32, "wild slot kinds": 19,
+# (the modules it imports stay 32: herding's interface was already among them). 277 -> 278: life's interface loads its place module.
+OTHER = {"two-way core modules": 16, "imports inside functions": 278, "wild imports out of its folder": 110, "modules wild imports": 32, "wild slot kinds": 19,
          "core reads of the packages": 41,
          "woods imports out of its folder": 7, "modules woods imports": 7, "woods slot kinds": 5}
 
@@ -269,7 +269,7 @@ FEATURES = {
     "stores": {"core": 5, "features": 4, "outside": 0, "names": 22, "past interface": 1, "reads": 0},   # stores into features/stores (QA-94): before, engine/stores.py, 9 importers, 22 names (one underscore: _cap, now space_cap); past interface 1 is founders.py (frozen, OA-14: an import path only)
     "wild": {"core": 1, "features": 0, "outside": 3, "names": 21, "past interface": 0, "reads": 0},
     "woods": {"core": 0, "features": 0, "outside": 2, "names": 4, "past interface": 0, "reads": 0},   # its interface (api.py), 9 Dec
-    "life": {"core": 10, "features": 1, "outside": 3, "names": 23, "past interface": 0, "reads": 0},   # its interface (api.py)
+    "life": {"core": 13, "features": 1, "outside": 3, "names": 18, "past interface": 0, "reads": 0},   # its interface (api.py); DA-25 2a: a person's life asked of life in one status query with the place view, not of here.py: names 23 -> 18, core 10 -> 13 (the prompt, iface and the view ask life where they asked the place view)
     "roads": {"core": 4, "features": 2, "outside": 0, "names": 18, "past interface": 0, "reads": 33},   # its interface (api.py), the roads carve: past it 6 -> 0; its seed step in (names 15 -> 14, reads 41 -> 38); named queries (between, days_of, end_of, is_road) for day, night and world (names 14 -> 18, reads 38 -> 33)
 }
 
