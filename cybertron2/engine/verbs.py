@@ -650,16 +650,6 @@ def _holding_people(here, holder) -> list:
     return list(here.institution(holder)["members"]) if holder in here.households() else [holder]
 
 
-def _holders_people(here, thing) -> list:
-    out = []
-    for c in here.claims(thing):
-        if c["claimant"] in here.households():
-            out += [m for m in here.institution(c["claimant"])["members"]]
-        elif c["claimant"] != "anyone":
-            out.append(c["claimant"])
-    return out
-
-
 # ---------------------------------------------------------------------- gathering and work: one handler, from the data
 def _gather(here, mind, a, party):
     return _technique(here, mind, a, party, "gather")
@@ -848,7 +838,7 @@ def _technique(here, mind, a, party, verb):
     for_txt = f" for {here.households()[party]['name'] if party in here.households() else party}" if party and party != here.name else ""
     text = f"{here.name} was {KN.label(tech)} at {place_name}{for_txt}{note}"
     here.event("work", text, actor=here.name, about=[f"{thing[0]}:{thing[1]}"], salience=0.35 if note else 0.15, tags=t["tags"],
-               tech=tech, concerns=(_holding_people(here, holding) if holding is not None else _holders_people(here, thing)) if note else [],
+               tech=tech, concerns=(_holding_people(here, holding) if holding is not None else here.holders_people(thing)) if note else [],
                **({"holding": holding} if holding is not None else {}))
     here.record(verb, tech, party, site=key)
     if kind == "parcel":                                                      # what the work showed of the place (`work.notices`)
@@ -1648,7 +1638,7 @@ def _claim(here, mind, a, party):
     claimant = party or here.name
     plots = a.get("plots")
     if plots not in (None, "") and kind == "parcel":                          # plots of a field, pasture or meadow (D2-163)
-        return _claim_plots(here, key, claimant, plots)
+        return FM.claim_plots(here, key, claimant, plots)
     if plots not in (None, ""):
         raise Refused("only a field, pasture or meadow is held in plots")
     held = [c for c in here.claims((kind, key)) if kind in ("building", "herd") and c["claimant"] not in (claimant, "anyone")
@@ -1664,44 +1654,11 @@ def _claim(here, mind, a, party):
                      if c["claimant"] not in own and c["grounds"] != "granted"})
     who = hh[claimant]["name"] if claimant in hh else claimant
     here.event("claim", f"{here.name} claimed {name}" + ("" if claimant == here.name else f" for {who}") + (f", which {', '.join(others)} also claim" if others else ""),
-               actor=here.name, about=[f"{kind}:{key}"], salience=0.7 if others else 0.5, tags=["land"], concerns=_holders_people(here, (kind, key)))
+               actor=here.name, about=[f"{kind}:{key}"], salience=0.7 if others else 0.5, tags=["land"], concerns=here.holders_people((kind, key)))
     if held:
         return (f"You claimed {name}" + ("" if claimant == here.name else f" for {who}") + f", which {', '.join(others) or 'your household'} "
                 "hold: a dispute. It gives you no right to it while they hold it: they may grant it, or it passes when they are gone.")
     return f"You claimed {name}" + ("" if claimant == here.name else f" for {who}") + "." + (f" {', '.join(others)} claim it too: a dispute." if others else "")
-
-
-def _claim_plots(here, key, claimant, plots) -> str:
-    """A claim of n plots of a field, pasture or meadow (D2-163): of the unclaimed plots first; any more overlaps what others hold,
-    which is recorded as a dispute, never refused (D4-23). The overlap is counted against the holder with the most plots there."""
-    par = here.parcels()[key]
-    if par["cover"] not in FM.LAND:
-        raise Refused(f"{par['name']} is not held in plots; claim it whole")
-    try:
-        n = int(float(plots))
-    except (TypeError, ValueError):
-        raise Refused("plots must be a whole number")
-    size = int(par["size"])
-    if n < 1:
-        raise Refused("claim at least one plot")
-    n = min(n, size)
-    hold = FM.holdings(here.claims(("parcel", key)), size)
-    free = max(0, size - sum(hold.values()))
-    over = max(0, n - free)
-    mine = {claimant, here.household(), here.name}
-    others = sorted(((h, k) for h, k in hold.items() if h not in mine), key=lambda hk: -hk[1])
-    of = others[0][0] if over and others else None
-    over = min(over, hold.get(of, 0)) if of else 0
-    here.apply("claim", thing=("parcel", key), claimant=claimant, rights="all", grounds="claimed", plots=n,
-               **({"of": of, "over": over} if of else {}))
-    names = FM.names_of(here)
-    who = names.get(claimant, claimant)
-    what = f"{n} plot{'s' if n != 1 else ''} of {par['name']}"
-    clash = f", {over} of them {FM.possessive(names, of)}" if of else ""
-    here.event("claim", f"{here.name} claimed {what}" + ("" if claimant == here.name else f" for {who}") + clash, actor=here.name,
-               about=[f"parcel:{key}"], salience=0.7 if of else 0.5, tags=["land"], concerns=_holders_people(here, ("parcel", key)))
-    return (f"You claimed {what}" + ("" if claimant == here.name else f" for {who}") + "."
-            + (f" {over} of them {'is' if over == 1 else 'are'} {FM.possessive(names, of)}: a dispute." if of else ""))
 
 
 def _sleep(here, mind, a, party):
@@ -1952,10 +1909,7 @@ def _clear(here, pid, name, done, party) -> str:
     if got + 1e-9 < need:
         here.do(PA.clearing, pid, got)
         return f"You cleared ground at {name}: about {max(0, round(need - got))} units of work left before it is a field."
-    fert = FM.fertility(here, pid)                                            # the soil as the clearing leaves it, from the ground it was
-    fert = fert if fert != FM.base(p) else float(CLEARING["fertility"][p["cover"]]) * FM.base(p)
-    here.do(PA.cleared_to_field, pid)
-    here.do(FM.became_field, pid, fert)
+    FM.field_from_clearing(here, pid)                                         # a field, its soil as the clearing leaves it
     who = party or here.household() or here.name
     held = bool(here.claims(("parcel", pid)))
     if not held:

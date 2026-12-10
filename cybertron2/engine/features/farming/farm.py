@@ -17,14 +17,14 @@ from __future__ import annotations
 from cybertron2.engine.features.herding import api as HG
 from cybertron2.engine.owners import parcels as PA
 from cybertron2.engine.features.farming.state import (  # noqa: F401  the holdings' queries and operations
-    REC, _parcels, broken_now, crop_ended, crop_now, dead_now, field, holdings, layout, plots_of, record, records, shares, soil_now, unclaimed, whole,
+    REC, _parcels, became_field, broken_now, crop_ended, crop_now, dead_now, field, holdings, layout, plots_of, record, records, shares, soil_now, unclaimed, whole,
     seeded, works_now)
 
 import math
 
 from cybertron2.engine import knowledge as KN
 from cybertron2.engine import packs as PK
-from cybertron2.engine.data import CROP_OF, CROPS, FENCES, ITEMS, PHYSICS, SEASONS, SEED_CROP, TECHNIQUES, TURF
+from cybertron2.engine.data import CLEARING, CROP_OF, CROPS, FENCES, ITEMS, PHYSICS, SEASONS, SEED_CROP, TECHNIQUES, TURF
 from cybertron2.engine.here import Refused, show
 from cybertron2.engine.outcomes import Bern
 
@@ -412,6 +412,50 @@ def seed_crops(w, pid, rows) -> None:
         area = float(row.get("plots", plots_of(w, pid, h)))
         rec["crop"] = normalise_crop(area, {**row, "area": area}, 0, grow_days(w.year_days(), fam))
         rec["crop"]["sower"] = row.get("sower", h)
+
+
+def claim_plots(here, key, claimant, plots) -> str:
+    """A claim of n plots of a field, pasture or meadow (D2-163): of the unclaimed plots first; any more overlaps what others hold,
+    which is recorded as a dispute, never refused (D4-23). The overlap is counted against the holder with the most plots there.
+    Farming's act (DA-25 3a), where verbs assembled it from LAND, holdings, names_of and possessive."""
+    par = here.parcels()[key]
+    if par["cover"] not in LAND:
+        raise Refused(f"{par['name']} is not held in plots; claim it whole")
+    try:
+        n = int(float(plots))
+    except (TypeError, ValueError):
+        raise Refused("plots must be a whole number")
+    size = int(par["size"])
+    if n < 1:
+        raise Refused("claim at least one plot")
+    n = min(n, size)
+    hold = holdings(here.claims(("parcel", key)), size)
+    free = max(0, size - sum(hold.values()))
+    over = max(0, n - free)
+    mine = {claimant, here.household(), here.name}
+    others = sorted(((h, k) for h, k in hold.items() if h not in mine), key=lambda hk: -hk[1])
+    of = others[0][0] if over and others else None
+    over = min(over, hold.get(of, 0)) if of else 0
+    here.apply("claim", thing=("parcel", key), claimant=claimant, rights="all", grounds="claimed", plots=n,
+               **({"of": of, "over": over} if of else {}))
+    names = names_of(here)
+    who = names.get(claimant, claimant)
+    what = f"{n} plot{'s' if n != 1 else ''} of {par['name']}"
+    clash = f", {over} of them {possessive(names, of)}" if of else ""
+    here.event("claim", f"{here.name} claimed {what}" + ("" if claimant == here.name else f" for {who}") + clash, actor=here.name,
+               about=[f"parcel:{key}"], salience=0.7 if of else 0.5, tags=["land"], concerns=here.holders_people(("parcel", key)))
+    return (f"You claimed {what}" + ("" if claimant == here.name else f" for {who}") + "."
+            + (f" {over} of them {'is' if over == 1 else 'are'} {possessive(names, of)}: a dispute." if of else ""))
+
+
+def field_from_clearing(here, pid) -> None:
+    """A parcel whose clearing is done becomes a field, fallow, its soil as the clearing leaves it, from the ground it was (DA-25 3a:
+    farming's act, where verbs assembled it from fertility, base and became_field)."""
+    p = here.parcels()[pid]
+    fert = fertility(here, pid)
+    fert = fert if fert != base(p) else float(CLEARING["fertility"][p["cover"]]) * base(p)
+    here.do(PA.cleared_to_field, pid)
+    here.do(became_field, pid, fert)
 
 
 def names_of(here_or_w) -> dict:

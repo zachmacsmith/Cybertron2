@@ -331,6 +331,16 @@ class Here:
     def households(self) -> dict:
         return {iid: h for iid, h in self._w.s["institutions"].items() if h["kind"] == "household"}
 
+    def holders_people(self, thing) -> list:
+        """The people who hold a thing: a holding household's members, and anyone holding it in their own name."""
+        out = []
+        for c in self.claims(thing):
+            if c["claimant"] in self.households():
+                out += [m for m in self.institution(c["claimant"])["members"]]
+            elif c["claimant"] != "anyone":
+                out.append(c["claimant"])
+        return out
+
     def head(self, iid):
         return self._w.head(iid)
 
