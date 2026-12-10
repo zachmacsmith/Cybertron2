@@ -2,10 +2,11 @@
 
 Every way of keeping a glut or working a material has one shape: goods go into a container, wait some nights while a condition holds,
 fail a night when it does not, and come out as a different good. This module is that shape as one feature unit (D2-244, the cut into
-packages kept in mind: feature_packages.md §9.1, §10):
+packages kept in mind: feature_packages.md §9.1, §10; carved into engine/features/processing, DA-24: outside code asks `api`):
 
   - data: PROCESSES (the rows, u4 §2), the techniques that load them (`TECHNIQUES`), the fittings' fields (`FITTINGS`: `process`,
-    `holds_kg`), the goods waiting in them (`ITEMS`); each registered into the engine's tables at load (data.py), as gear.py's are;
+    `holds_kg`), the goods waiting in them (`ITEMS`), in rows/layers/process.py and joined into the engine's tables (data.py); a
+    lot's record and the fittings' fields declared and checked in state.py, with the reads of the lots;
   - verbs: loading is the `make` act (verbs._make calls `load`); `tend` keeps a container's fire (basis §6: one act on a placed thing,
     with set gear); `move` with `from` a container takes a done lot down (`take_down`);
   - signs: none of its own here (the smokehouse's rows in signs.py read `lots` and the fire's record);
@@ -29,72 +30,40 @@ from __future__ import annotations
 
 
 import math
-from cybertron2.engine.features.stores import api as SR
-from cybertron2.engine.features.building import api as BL
-from cybertron2.engine.rows.layers.process import FIRE_HEAT, PROCESSES, WORK, WORK_FLOOR
+from cybertron2.engine import fuel as FL
 from cybertron2.engine import packages as PKG
+from cybertron2.engine.data import EDIBLE, FITTINGS as FIT, ITEMS, PHYSICS, TECHNIQUES as T
+from cybertron2.engine.features.building import api as BL
+from cybertron2.engine.features.processing.state import check, check_fitting, done_kg, held_kg, lots, nights_of, waiting_kg, what_of
+from cybertron2.engine.features.stores import api as SR
 from cybertron2.engine.features.weather import api as EV
+from cybertron2.engine.rows.layers.process import FIRE_HEAT, PROCESSES, WORK, WORK_FLOOR
+
+for _f, _r in FIT.items():                                                     # the containers' fields, checked at load (rule C)
+    if "process" in _r or "holds_kg" in _r:
+        check_fitting(_f, _r)
 
 # ---------------------------------------------------------------------------------------------------------------------- reads
-def row(proc) -> dict:
-    return PROCESSES[proc]
 
 
 def process_of(tech) -> str | None:
-    from cybertron2.engine.data import TECHNIQUES as T
     return (T.get(tech) or {}).get("process")
 
 
-def nights_of(proc, kind=None) -> int:
-    n = PROCESSES[proc]["nights"]
-    return int(n[kind] if isinstance(n, dict) else n)
 
 
-def waiting(item) -> bool:
-    """Whether a good is one that only waits in a container (smoking fish, drying meat, retting flax)."""
-    return any(x[0] == item for r in PROCESSES.values() for x in r["in"].values())
 
 
-def lots(cs, bid=None, pid=None, done=None) -> dict:
-    """The lots among some containers (the world's, or a building's here) in or at a building (or on a parcel), not hidden:
-    {thing id: thing}; `done` True or False to choose."""
-    out = {}
-    for cid, c in cs.items():
-        lt = c.get("lot")
-        if not lt or c.get("hidden") or c.get("kind") != "pile":
-            continue
-        if bid is not None and not (c.get("in") == bid or c.get("door") == bid):
-            continue
-        if pid is not None and (c.get("in") or c.get("door") or c.get("parcel") != pid):
-            continue
-        if done is not None and bool(lt.get("done") is not None) != done:
-            continue
-        out[cid] = c
-    return dict(sorted(out.items()))
 
 
-def waiting_kg(c) -> float:
-    lt = c["lot"]
-    return float(c["goods"].get(lt["wait"], 0.0))
 
 
-def done_kg(c) -> float:
-    lt = c["lot"]
-    return float(c["goods"].get(lt["into"], 0.0)) if lt.get("done") is not None else 0.0
 
 
-def held_kg(c) -> float:
-    """What a lot holds of its room: the kg loaded while it waits; once done, that kg in the share of its output still on it."""
-    lt = c["lot"]
-    if lt.get("done") is None:
-        return float(lt["kg"])
-    got = float(lt.get("got") or 0.0)
-    return float(lt["kg"]) * (min(1.0, done_kg(c) / got) if got > 1e-9 else 0.0)
 
 
 def capacity(b, proc) -> float:
     """A building's kg of room for a process: its fittings that run it, `holds_kg` each (u4 §4)."""
-    from cybertron2.engine.data import FITTINGS as FIT
     fit = b.get("fittings") or {}
     return sum(float(FIT[f].get("holds_kg", 0)) * int(fit.get(f) or 0) for f in FIT if proc in (FIT[f].get("process") or []))
 
@@ -106,7 +75,6 @@ def room(cs, bs, bid, proc) -> float:
     cap = capacity(b, proc)
     if cap <= 0:
         return 0.0
-    from cybertron2.engine.data import FITTINGS as FIT
     procs = {p for f in FIT if proc in (FIT[f].get("process") or []) and (b.get("fittings") or {}).get(f) for p in FIT[f]["process"]}
     used = sum(held_kg(c) for c in lots(cs, bid).values() if c["lot"]["process"] in procs)
     return max(0.0, cap - used)
@@ -135,7 +103,6 @@ def fuel_tonight(cs, bid) -> float:
 
 
 def fuel_have(cs, bs, bid) -> float:
-    from cybertron2.engine import fuel as FL
     return sum(FL.heat_of(cs[cid]["goods"]) for cid in fuel_cids(cs, bs, bid))
 
 
@@ -158,9 +125,6 @@ def _left_words(c) -> str:
     return "done tomorrow" if left == 1 else f"{left} nights left"
 
 
-def what_of(cs) -> str:
-    """What waits in some lots, as people say it ('fish', 'fish and meat')."""
-    return " and ".join(sorted({c["lot"]["item"] for c in cs})) or "nothing"
 
 
 # ---------------------------------------------------------------------------------------------------------------------- acts
@@ -203,10 +167,11 @@ def load(here, tech, bid, gives, site_name) -> tuple:
     kg = round(float(gives[wait]), 4)
     inside = bool(r.get("fire")) or bool((b.get("fittings") or {}).get("hearth"))   # a fire ring's rack hangs outside the door
     nights = nights_of(proc)
+    lot = {"process": proc, "item": item, "wait": wait, "into": into, "ratio": ratio, "by": here.name, "household": here.household(),
+           "day": here.day, "kg": kg, "nights": nights, "had": 0, "out": None, "done": None, "got": None}
+    check(f"{bid}'s {proc}", lot)                                               # its record, checked as it is made (rule C)
     dst = here.apply("new_thing", node=here.node, parcel=b["parcel"], kind="pile", by=here.name, **({"in": bid} if inside else {"door": bid}),
-                     lot={"process": proc, "item": item, "wait": wait, "into": into, "ratio": ratio, "by": here.name,
-                          "household": here.household(), "day": here.day, "kg": kg, "nights": nights, "had": 0, "out": None,
-                          "done": None, "got": None})
+                     lot=lot)
     if bid not in here.homes_here():                                           # one's own house is known without it (4c §6.4)
         here.remember_thing(dst, "put")
     here.apply("create", dst=dst, item=wait, qty=kg, why=tech)
@@ -237,10 +202,10 @@ def lay_ground(here, tech, pid, gives) -> str:
     wait, into, ratio = r["in"][item]
     kg = round(float(gives[wait]), 4)
     nights = nights_of(proc, kind)
-    dst = here.apply("new_thing", node=here.node, parcel=pid, kind="pile", by=here.name,
-                     lot={"process": proc, "item": item, "wait": wait, "into": into, "ratio": ratio, "by": here.name, "ground": kind,
-                          "household": here.household(), "day": here.day, "kg": kg, "nights": nights, "had": 0, "out": None,
-                          "done": None, "got": None})
+    lot = {"process": proc, "item": item, "wait": wait, "into": into, "ratio": ratio, "by": here.name, "ground": kind,
+           "household": here.household(), "day": here.day, "kg": kg, "nights": nights, "had": 0, "out": None, "done": None, "got": None}
+    check(f"{pid}'s {proc}", lot)                                               # its record, checked as it is made (rule C)
+    dst = here.apply("new_thing", node=here.node, parcel=pid, kind="pile", by=here.name, lot=lot)
     here.remember_thing(dst, "put")
     here.apply("create", dst=dst, item=wait, qty=kg, why=tech)
     how = "laid in the water of" if kind == "water" else "spread on the grass of"
@@ -257,7 +222,6 @@ def light(here, bid) -> None:
 def tend(here, bid) -> str:
     """Keeping a container's fire (`tend` on a smokehouse; `work tend the smoke`): fed and banked for tonight. One who carries fuel
     and finds too little there for tonight puts what is short in from their hands (u4 §6)."""
-    from cybertron2.engine import fuel as FL
     from cybertron2.engine.world import Refused
     b = here.buildings()[bid]
     wait = [c for c in lots(here.at_building(bid), bid, done=False).values() if PROCESSES[c["lot"]["process"]].get("fire")]
@@ -272,12 +236,11 @@ def tend(here, bid) -> str:
     if short > 1e-9:
         for item in FL.fuel_order():
             have = float(here.carried().get(item, 0.0))
-            from cybertron2.engine.data import ITEMS as I
-            q = round(min(have, short / float(I[item]["heat"])), 4)
+            q = round(min(have, short / float(ITEMS[item]["heat"])), 4)
             if q > 1e-9:
                 here.apply("transfer", src=here.hands, dst=b["stock"], item=item, qty=q)
                 fed += f"; you put {_n(q)} {item} from your hands on it"
-                short -= q * float(I[item]["heat"])
+                short -= q * float(ITEMS[item]["heat"])
                 if short <= 1e-9:
                     break
     light(here, bid)
@@ -341,8 +304,6 @@ def night(w, rec) -> None:
     fire row's lots count a night when the fire was tended today and its fuel burns (all or none), and the building's keyed chance
     that it catches is rolled; a hearth's rack when the hearth was lit tonight (outside, a dry night); retting in water unless a spate
     washes a share away. A night not met is marked `out` (the lot spoils at its input's base: `decay`)."""
-    from cybertron2.engine import fuel as FL
-    from cybertron2.engine.data import PHYSICS
     P = PHYSICS["smokehouse"]
     by_b = {}
     for cid, c in lots(w.s["containers"], done=False).items():
@@ -455,7 +416,6 @@ def decay(w, c, item, cond, season, cold) -> tuple | None:
 def catch(w, bid) -> dict:
     """A smokehouse's fire catches in the night (brief 5 §4a.1): it burns, its lots with it, and each other building on its parcel
     catches by its structure's `spread` chance."""
-    from cybertron2.engine.data import PHYSICS
     P = PHYSICS["smokehouse"]
     b = w.s["buildings"][bid]
     burnt = [bid]
@@ -471,7 +431,6 @@ def catch(w, bid) -> dict:
 def burn_building(w, node, bid, food, other, damage, day, racks=False) -> None:
     """A fire in a building (run.py's fire incident, and a smokehouse's): its store burnt but for its vault (D2-49), its condition or
     level down, the record for its signs (D4-74), the event; with `racks`, what hangs inside it too."""
-    from cybertron2.engine.data import EDIBLE
     b = w.s["buildings"][bid]
     safe = BL.vaulted(b, w.goods(b["stock"]))
     for item, q in list(w.goods(b["stock"]).items()):
@@ -506,7 +465,6 @@ def work_floor(b) -> int:
 
 def sets_fit(b, free) -> int:
     """How many more sets of racks a building's free floor takes, keeping its work floor (u4 §4)."""
-    from cybertron2.engine.data import FITTINGS as FIT
     keep = work_floor(b)
     return max(0, (int(free) - keep) // max(1, int(FIT["smoke racks"]["spaces"])))
 
@@ -565,7 +523,7 @@ def states(w, household, bid) -> dict:
     on = lots(w.s["containers"], bid)
     wait = sum(waiting_kg(c) for c in on.values() if c["lot"].get("done") is None)
     done = sum(done_kg(c) for c in on.values() if c["lot"].get("done") is not None and c["lot"].get("household") == household)
-    procs = sorted({p for f, d in __import__("cybertron2.engine.data", fromlist=["FITTINGS"]).FITTINGS.items()
+    procs = sorted({p for f, d in FIT.items()
                     if (b.get("fittings") or {}).get(f) for p in (d.get("process") or [])})
     rm = max([room(w.s["containers"], w.s["buildings"], bid, p) for p in procs] or [0.0])
     sm = b.get("smoke") or {}
@@ -580,7 +538,6 @@ def salt(here, tech, bid, kg) -> str:
     floor (u5: out of brine it keeps worse). As much as the salt to hand allows."""
     from cybertron2.engine import knowledge as KN
     from cybertron2.engine import verbs as V
-    from cybertron2.engine.data import TECHNIQUES as T
     from cybertron2.engine.world import Refused
     r = PROCESSES["salting"]
     item = next(i for i in T[tech]["inputs"] if i != "salt")
@@ -608,7 +565,7 @@ def salt(here, tech, bid, kg) -> str:
     if tub > 1e-6:
         cs = SR.containers_in(here.stock(bid))
         cap = sum(SR.CONTAINERS[k]["holds"] * n for k, n in cs.items() if k in ("salting tub", "barrel"))
-        used = sum(x["qty"] * float(__import__("cybertron2.engine.data", fromlist=["ITEMS"]).ITEMS.get(x["item"], {}).get("weight", 1))
+        used = sum(x["qty"] * float(ITEMS.get(x["item"], {}).get("weight", 1))
                    for x in pt["portions"] if x["kind"] in ("salting tub", "barrel"))
         where = f", in brine in the salting tub at {b['name']} (room there for {_n(max(0.0, cap - used))} kg more)"
     else:
