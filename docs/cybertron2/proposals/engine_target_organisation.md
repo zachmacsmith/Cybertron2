@@ -80,6 +80,10 @@ Limits of the work: eight designers wrote the areas from the map and the code, u
 proves coverage and the layer rules; it does not prove each placement is right. Line counts are estimates. Design on society
 is paused (DA-21): society's existing rules are moved, none added.
 
+Also open: what checks the engine against these declarations. The target says "checked at load" without designing the
+checker; a note on a linter, a load check and a world check reading one set of declarations is in
+`docs/review/42_world_map/target/CHECKING.md`.
+
 ## Affects
 
 Every part of the engine; the overhaul's build plan; the world schema (generated from type declarations); c2viz (layout and
@@ -90,6 +94,9 @@ frames leave the engine's `views.py`).
 - **10 Dec 2026:** proposed. The spine was written first, then tested by eight area designs; round one changed it (P14,
   `before` on steps, five wild features, the scheduler and the action record dropped; `DESIGN.md` section 7). Round two made
   the areas agree with each other.
+
+- **10 Dec 2026, later:** note added on how the declarations get checked (`target/CHECKING.md`), from Zach's question of
+  whether the engine can have a compilation layer.
 
 ## Sources
 
