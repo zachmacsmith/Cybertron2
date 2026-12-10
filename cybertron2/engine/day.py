@@ -961,7 +961,7 @@ def work_step(r: Run, d: Day, day: int):
             c = V.cost(here, a)
             for f in PKG.hook("day.act_cost"):                           # a package's own cost (`day.act_cost`): a follower turns back early
                 c2 = f(here, a, c, d.budget[n] + over_ok[n] - d.used[n])
-                a = {**a, "_units": c2} if c2 != c else a
+                a = {**a, "_units": c2, "_full": c} if c2 != c else a        # the full cost kept: a follower's hunt reads it
                 c = c2
             if d.used[n] + c > d.budget[n] + over_ok[n]:
                 if c and d.used[n] < d.budget[n] + over_ok[n]:
@@ -1039,7 +1039,7 @@ def settle_step(r: Run, d: Day, day: int):
     """The day's settle step."""
     w = r.w
     d.today["partners"] = LF.settle(w, d.today)                             # partnerships both chose (D2-140)
-    d.today["children_work"] = LF.children_work(w)                        # the head's standing order (D2-148)
+    d.today["children_work"] = {n: V.do(Here(w, n), Mind(w, n), act) for n, act in LF.children_orders(w).items()}   # the head's standing order (D2-148)
     d.settled = AG.settle(w)
     for n, lines in ST.settle_joins(w, d.today).items():                 # joins and partnerships after the evening (D2-343)
         d.results.setdefault(n, []).extend(lines)

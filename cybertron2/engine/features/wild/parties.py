@@ -161,21 +161,16 @@ def record(here, mind, tech, key, place_name, out, m_skill, a) -> str:
     lead = member_of(here)
     full = int(TECHNIQUES[tech]["units"])
     spent = a.get("_units")
-    t = full if spent is None else max(1, full - max(0, int(_cost_full(here, a)) - int(spent)))
+    t = full if spent is None else max(1, full - max(0, int(a["_full"]) - int(spent)))
     ox = (a.get("_mods") or {}).get("_ox")
     acts = here.today().setdefault("party_acts", {}).setdefault(lead, {})
     acts[here.name] = {"tech": tech, "key": key, "place": place_name, "out": out, "skill": round(float(m_skill), 4), "t": t, "ox": ox,
-                       "node": here.node, "a": {k: v for k, v in a.items() if k != "_own"}}
+                       "node": here.node, "a": {k: v for k, v in a.items() if k not in ("_own", "_full")}}
     who = [n for n, l in sorted((here.today().get("parties") or {}).items()) if l == lead and n != here.name]
     with_ = ", ".join(who)
     return (f"You set out {KN.label(tech)} with {with_}" + ("" if lead == here.name else f", {lead} leading")
             + (f", for the {t} unit{'s' if t != 1 else ''} you had before turning back" if t < full else "")
             + "; how the hunt went is told at the day's end.")
-
-
-def _cost_full(here, a) -> int:
-    from cybertron2.engine import verbs as V
-    return V.cost(here, {k: v for k, v in a.items() if k != "_units"})
 
 
 def settle(w) -> dict:

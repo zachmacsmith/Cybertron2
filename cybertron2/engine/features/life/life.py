@@ -22,11 +22,8 @@ from cybertron2.engine.owners import people as PE
 from cybertron2.engine.owners.people import days_old  # noqa: F401  (life's interface gives it)
 from cybertron2.engine import knowledge as KN
 from cybertron2.engine.features.stores import api as SR
-from cybertron2.engine import verbs as V
 from cybertron2.engine.data import ITEMS
 from cybertron2.engine.data import TECHNIQUES
-from cybertron2.engine.here import Here
-from cybertron2.engine.here import Mind
 from cybertron2.engine.features.weather import api as EV
 
 STAGES = [s for s, _ in LIFE["shares"]] + ["elder"]
@@ -257,9 +254,9 @@ def settle(w, today) -> list:
     return out
 
 
-def children_work(w) -> dict:
-    """Each child does its household's standing order (D2-148), up to the dial's units: at the high setting half a unit, so every
-    other day. Returns {child: result line}."""
+def children_orders(w) -> dict:
+    """The act each child does today on its household's standing order (D2-148), up to the dial's units: at the high setting half a
+    unit, so every other day. Returns {child: act}; the day does them."""
     out = {}
     share = float(dial(w)["child_works"])
     for name in w.living():
@@ -275,7 +272,7 @@ def children_work(w) -> dict:
         act = {"do": TECHNIQUES[order["what"]]["verb"], "what": order["what"], "for": "my household"}
         if order.get("at"):
             act["at"] = order["at"]
-        out[name] = V.do(Here(w, name), Mind(w, name), act)
+        out[name] = act
     return out
 
 

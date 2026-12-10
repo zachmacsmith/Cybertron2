@@ -6,7 +6,7 @@ when one dies) imports the engine, so it is loaded the first time one of its nam
 module stays a leaf."""
 from __future__ import annotations
 
-LIFE = ("MINOR", "age_line", "care_gifts", "children_work", "dawn", "days_old", "death_told", "dial", "elder_from",
+LIFE = ("MINOR", "age_line", "care_gifts", "children_orders", "dawn", "days_old", "death_told", "dial", "elder_from",
         "feeders", "grows_in", "in_gap", "infants_of", "lifespan", "load", "night", "on", "ration_factor", "settle", "showing", "spans",
         "stage_of", "units")
 """Life's behaviour, in life.py."""

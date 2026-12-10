@@ -20,6 +20,7 @@ from cybertron2.engine.features.farming import api as FM
 from cybertron2.engine.data import ITEMS, TECHNIQUES, THINGS
 from cybertron2.engine.here import Refused, show
 from cybertron2.engine import clocks as CK
+from cybertron2.engine.features.stores import api as SR
 from cybertron2.engine.features.processing import api as PROC
 from cybertron2.engine import acting as AC, packages as PKG, work as WRK
 from cybertron2.engine.data import CAPITAL
@@ -508,10 +509,10 @@ def do(here, mind, a) -> str:
         if not verb_here(here, v):
             raise Refused(f"there is no {v} in this world")
         party = AC.party_of(here, a.get("for")) if a.get("for") and v in ("gather", "work", "make", "build", "give", "accept", "claim") else None
-        drew = _drew_reset(here)
+        drew = SR.drew_reset(here)
         with here.cause(v, party):
             out = HANDLERS[v](here, mind, a, party)
-        return out + _drew_words(here, drew)                                   # what it took from the stores (D4-96)
+        return out + SR.drew_words(here, drew)                                   # what it took from the stores (D4-96)
     except Refused as e:
         miss = _missing(here, v, a) if "None" in str(e) else None              # the gap read as a value: say what is missing
         return f"Refused: {v or 'action'}: {miss or e}"
@@ -562,36 +563,6 @@ def _full_note(here, out, item, q) -> str:
     if not out.startswith("stock:"):
         return ""
     return BL.full_note(here, out[len("stock:"):], item, q)
-
-
-def _store_name(here, cid) -> str:
-    if cid.startswith("stock:"):
-        return f"{BL.name_of(here, cid[len('stock:'):])}'s store"
-    c = here.thing(cid) or {}
-    door = BL.name_of(here, c["door"]) if BL.exists(here, c.get("door") or "") else None
-    return f"what lies at the door of {door}" if door else "what lies here"
-
-
-def _drew_reset(here) -> int:
-    """The mark in today's draws where this act starts."""
-    try:
-        return len(here.today().get("drawn") or [])
-    except KeyError:
-        return -1
-
-
-def _drew_words(here, start) -> str:
-    """' (from the Hearne hut's store: 10 flour, 1 timber)': what an act took from the stores rather than one's hands (D4-96)."""
-    if start < 0:
-        return ""
-    got = {}
-    for d in (here.today().get("drawn") or [])[start:]:
-        if d["by"] == here.name and not d.get("taken"):
-            got.setdefault(d["cid"], {}).setdefault(d["item"], 0.0)
-            got[d["cid"]][d["item"]] += d["qty"]
-    if not got:
-        return ""
-    return " (from " + "; ".join(f"{_store_name(here, c)}: " + ", ".join(f"{show(q)} {i}" for i, q in g.items()) for c, g in got.items()) + ")"
 
 
 def _top_up(here, item, q) -> None:
@@ -949,7 +920,7 @@ def _load_lot(here, mind, a, party, tech, lvl):
                       f"there is too little to make a batch ({round(have, 2):g} {item}): it takes at least {BATCH_LEAST:g}")
     used_units = max(1, int(math.ceil(kg / float(need) - 1e-9)))
     mult = LR.try_row(here, tech, lvl)["inputs"]
-    start = _drew_reset(here)
+    start = SR.drew_reset(here)
     AC.consume(here, {item: kg}, 1.0, extra)
     ok = here.rng("make", here.day, here.name, tech, 0).random() < LR.try_row(here, tech, lvl)["chance"]
     rose = KN.tried(here, mind, tech, ok, units=used_units)
@@ -967,7 +938,7 @@ def _load_lot(here, mind, a, party, tech, lvl):
     rest = max(0.0, min(float(need) * units, have) - kg)
     more = (f" The rest ({_n1(rest)} kg) is still to hand: the racks have no more room." if rest > 1e-6 and PROC.room(here, site[1], proc) <= 1e-6 else "")
     work = (f"{round(kg / float(need), 2):g} units of work" if a.get("_kg") else f"{used_units} unit{'s' if used_units != 1 else ''}")
-    return (f"You hung {head} ({work}){tail}" + _drew_words(here, start) + more
+    return (f"You hung {head} ({work}){tail}" + SR.drew_words(here, start) + more
             + (f" (You are now {rose} at it.)" if rose else ""))
 
 
@@ -1251,7 +1222,7 @@ def _move(here, mind, a, party):
             where = [(c, here.contents(c).get(item, 0.0)) for c in here.takeable() if c != here.hands]
             where = [(c, q) for c, q in where if q > 1e-9]
             raise Refused(f"there is no {item} in your hands" + (
-                "; " + ", ".join(f"{_store_name(here, c)} holds {show(q)}" for c, q in where)
+                "; " + ", ".join(f"{SR.store_name(here, c)} holds {show(q)}" for c, q in where)
                 + " (work done for your household puts what it gives straight into its store)" if where else AC.short_note(here, item)))
         raise Refused(f"there is no {item} in {b_nm}" + AC.short_note(here, item))
     q = round(min(AC.qty(a.get("qty"), have), have), 6)
@@ -2076,7 +2047,7 @@ def _care(here, mind, a):
             where = [(c, here.contents(c).get(item, 0.0)) for c in here.takeable() if c != here.hands]   # check, 16 such refusals)
             where = [(c, q) for c, q in where if q > 1e-9]
             raise Refused(f"you carry no {item}: a child is fed from your hands" + (
-                "; " + ", ".join(f"{_store_name(here, c)} holds {show(q)}" for c, q in where)
+                "; " + ", ".join(f"{SR.store_name(here, c)} holds {show(q)}" for c, q in where)
                 + f" (take it into your hands first: move {item} to your hands)" if where else ""))
         qty = min(have, float(a.get("qty") or have))
         gift.update(item=item, qty=qty)

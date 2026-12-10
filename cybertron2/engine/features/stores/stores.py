@@ -15,6 +15,7 @@ One feature unit (D2-244; feature_packages.md §9.1, §10):
 Moving within a building is free, so the sort costs nothing; taking down a hung lot is u4's quantity work (process.take_down).
 """
 from __future__ import annotations
+from cybertron2.engine.amounts import show
 from cybertron2.engine.features.building import api as BL
 from cybertron2.engine.rows.layers.stores import (CONTAINER_ORDER, CONTAINERS, CURED, DRY, FLIES, ILLNESS, PENALTY, ROOTS, SALTED, SPACE_ORDER,
                                            SPACES, VERMIN, WARM, WORDS)
@@ -307,3 +308,34 @@ def store_line(sp, goods, book=None) -> str:
         else:
             bits.append(f"{show(round(tot, 1))} {item} (" + ", ".join(f"{show(round(q, 1))} {wh}" for q, wh in parts) + ")")
     return ", ".join(bits)
+
+
+# ---------------------------------------------------------------------- what an act drew from the stores, in words (D4-96)
+def store_name(here, cid) -> str:
+    if cid.startswith("stock:"):
+        return f"{BL.name_of(here, cid[len('stock:'):])}'s store"
+    c = here.thing(cid) or {}
+    door = BL.name_of(here, c["door"]) if BL.exists(here, c.get("door") or "") else None
+    return f"what lies at the door of {door}" if door else "what lies here"
+
+
+def drew_reset(here) -> int:
+    """The mark in today's draws where this act starts."""
+    try:
+        return len(here.today().get("drawn") or [])
+    except KeyError:
+        return -1
+
+
+def drew_words(here, start) -> str:
+    """' (from the Hearne hut's store: 10 flour, 1 timber)': what an act took from the stores rather than one's hands (D4-96)."""
+    if start < 0:
+        return ""
+    got = {}
+    for d in (here.today().get("drawn") or [])[start:]:
+        if d["by"] == here.name and not d.get("taken"):
+            got.setdefault(d["cid"], {}).setdefault(d["item"], 0.0)
+            got[d["cid"]][d["item"]] += d["qty"]
+    if not got:
+        return ""
+    return " (from " + "; ".join(f"{store_name(here, c)}: " + ", ".join(f"{show(q)} {i}" for i, q in g.items()) for c, g in got.items()) + ")"

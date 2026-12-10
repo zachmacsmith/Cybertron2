@@ -564,7 +564,6 @@ def salt(here, tech, bid, kg) -> str:
     building's store, where the sort puts it in a salting tub or a barrel if one has room (in brine), else packed in its salt on the
     floor (u5: out of brine it keeps worse). As much as the salt to hand allows."""
     from cybertron2.engine import knowledge as KN
-    from cybertron2.engine import verbs as V
     r = PROCESSES["salting"]
     item = next(i for i in T[tech]["inputs"] if i != "salt")
     into = r["in"][item][1]
@@ -575,7 +574,7 @@ def salt(here, tech, bid, kg) -> str:
     if kg <= 1e-6:
         raise Refused(f"there is no {item} to hand" if have_i <= 1e-9 else f"there is no salt to hand: it takes 1 kg of salt to {1 / per:g} of {item}")
     nm = BL.name_of(here, bid) if bid else None
-    start = V._drew_reset(here)
+    start = SR.drew_reset(here)
     from cybertron2.engine import acting as AC
     AC.consume(here, {item: kg, "salt": round(kg * per, 4)}, 1.0, None)
     dst = BL.store_of(here, bid) if nm is not None else here.hands
@@ -585,7 +584,7 @@ def salt(here, tech, bid, kg) -> str:
     short = f" with the {_n(kg * per)} kg of salt you had" if kg + 1e-6 < min(want, have_i) else f" with {_n(kg * per)} kg of salt"
     head = f"You salted {_n(kg)} kg of {item}{short} ({work}): {_n(kg)} kg of {into}"
     if nm is None:
-        return head + ", in your hands, packed in its salt." + V._drew_words(here, start)
+        return head + ", in your hands, packed in its salt." + SR.drew_words(here, start)
     pt = SR.portions(BL.space(here, bid), here.stock(bid))
     tub = sum(x["qty"] for x in pt["portions"] if x["item"] == into and x["kind"] in ("salting tub", "barrel"))
     if tub > 1e-6:
@@ -597,4 +596,4 @@ def salt(here, tech, bid, kg) -> str:
     else:
         where = f", packed in its salt in {nm}'s store"
     tail = f" It takes 1 kg of salt to {1 / per:g} of {item}." if "you had" in short else ""
-    return head + where + "." + tail + V._drew_words(here, start)
+    return head + where + "." + tail + SR.drew_words(here, start)
