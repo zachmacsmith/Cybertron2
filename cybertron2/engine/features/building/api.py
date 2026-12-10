@@ -33,7 +33,7 @@ SIGNS = ("building_context", "building_signs", "raid_context")   # signs.py: wha
 
 WORDS = ("building_line", "ground_words", "tier_words")   # words.py: a building and a parcel's ground in the prompt's words
 
-NIGHT = ("fires", "heat", "night", "shelter", "wear")   # night.py: a building's night (a camp falling in,
+NIGHT = ("fires", "heat", "night", "shelter")   # night.py: a building's night (a camp falling in,
 #                    breaks, wear in levels), its fires and their heat, a sleeper's shelter
 
 PROJECTION = ("year_upkeep",)   # projection.py: a building's breaks over a run of nights and its repair, for the tools (DA-25 item 4)
