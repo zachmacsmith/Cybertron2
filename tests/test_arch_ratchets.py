@@ -29,11 +29,12 @@ PKG = ROOT / "cybertron2"
 
 CEILING = {
     "._w": 65,
-    "._w place": 5,      # 3 -> 5 (DA-25 2b): life's place module answers the load one carries and one's units with the view
+    "._w place": 8,      # 3 -> 5 (DA-25 2b): life's place module answers the load one carries and one's units with the view;
+                         # 5 -> 8 (DA-25 2a): gear's place module answers one's gear in hand
     "generic set": 28,
     "mind writers": 2,
     "world imports": 36,
-    "here imports": 44,
+    "here imports": 43,
     "data layers": 15,
     "data feature imports": 1,
     "core names wild": 16,
