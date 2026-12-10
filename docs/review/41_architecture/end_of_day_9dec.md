@@ -4,6 +4,65 @@ Zach's goal (DA-24): "An agent changing one feature should need to read that fea
 nothing else." Detail, commit by commit: `locality_queue.md` in this folder. Measures: `tools/arch_measure.feature_use`; the
 ceilings: `tests/test_arch_ownership.py`. Branch: claude/arch-overhaul.
 
+## Update, 10 Dec, 09:30 UTC: DA-25 item 2 at 5
+
+**Per item, done or not, and the evidence:**
+- **Item 1, building's record private: not done.** Its lane has made building answer by id in book, verbs, processing, stores,
+  the wild and knowledge, and a night break-in's house context is asked of building (lane head 61f5260d0; building's outside reads
+  282 on the main lane). It stopped at 08:55 on the usage limit while its full suite ran, and resumed at 09:20. Not merged; its
+  numbers and defaults come when it reports.
+- **Item 2, the two-way core files: 13 -> 5. Not done; the five left are listed below with why.** Each move was a build commit
+  with the behaviour check identical on w0b, runs, w4 and eel, and a check commit for tests and ceilings:
+  - memory and lore name no feature (d86a97d5e): a person's age to the people's owner, the minor stages a life row, the sowing
+    lore computed in farming;
+  - renewal (b09cecade): a stock's night context asked of the weather (`stock_context`); the woods call their own rules;
+  - agreements (65f53d9e3): no feature imports it; a meeting's offers and acceptances moved from roads into agreements;
+  - the livelihood bots (2e7c03df0): moved out of the core to `engine/features/bots/`, with an interface;
+  - night (95eb5851c): spoiling a night to the goods' owner, the slow season and regrowth to renewal;
+  - perceive (ff688d6ba): what one reads signs by to knowledge, remembering a place's bareness to the minds' owner;
+  - layout (9fa1ea7d7): the parcel graph's geometry to a new leaf, `parcel_graph.py`; a building's tier words to building.
+- **Left two-way, and why:**
+  - `book`, `knowledge`, `signs`, `verbs`: the building lane is rewriting parts of all four. Moving functions out of them before
+    it merges would drop its edits silently, so they wait for its merge.
+  - `things`: the noticing rule (`spot_chance`, `chance`, `search_chance`) reads the weather's visibility and snow, a grave's
+    digging reads the cold, a set's line reads gear and a container's description reads processing's lot words. The view's
+    wrappers for search, find, burying and the set line are called from verbs (in the lane) and two features (`find_thing`). The
+    cut is a caller module for noticing and burying, the wrappers removed, and one hook for a thing's words (two items need it:
+    `describe` and the signs). Not started.
+- **A second count, because two-way undercounts.** Two-way counts direct imports only: a floor file that imports a caller that
+  imports a feature reads as clean. A new measure with a ceiling (9fb2624c2, `arch_measure.stands_on_feature`) counts the core
+  modules features import that reach a feature through core imports alone: **11** (acting, book, fuse, here, knowledge, memory,
+  modifiers, settle, signs, things, verbs). Among them `here -> book -> building`, `fuse -> night -> building` and
+  `acting, modifiers, settle -> knowledge -> farming`. Item 2 is not met in substance until this falls as well; `here.py` is on it.
+- **Items 3 to 6: not started.**
+
+**The numbers now** (at 9fb2624c2; the 05:15 figure in brackets):
+
+| measure | now |
+|---|---|
+| two-way core files | 5 (15): book, knowledge, signs, things, verbs |
+| core modules standing on a feature (new) | 11 |
+| imports inside functions | 257 (263) |
+| largest import cycle | 57 modules (57); reported only |
+| names per feature | building 53 (52), farming 42 (41), herding 43 (41), processing 32, gear 29, weather 24 (23), stores 22, life 20 (18), bots 7 (new) |
+| building's outside reads | 282 (main lane; the lane's own figure comes with its report) |
+
+The rises in names are the cost of moving a function into the feature that owns what it reads: the sowing lore (farming), a
+stock's night context (weather), a building's tier words (building), a person's load and units (life, before 05:15).
+
+**Defaults taken:** QA-102 (every route above, with alternatives for the agreements and bots moves; the bots folder is a route
+DA-25's text did not name).
+
+**Harder than expected:**
+- **Three CI failures this hour came from tests my local subsets missed:** a test patching the removed `World.capacity`, the new
+  life row `MINOR` not given through `data.py`, and (caught locally) a name clash in the woods where a local variable hid the
+  rule it called. My subset runs pick files by grep; CI's full suite caught the rest. All three fixed; the tip is green.
+- **The session and the lane both hit the usage limit** between about 07:00 and 09:00 UTC; nothing was pushed in that window.
+
+**Suite:** CI at 27b3e2b1a (the layout move; the measure commit after it changes only a tool and a test): 1008 passed, 17 skipped,
+0 failed across the four shards, and the checks and behaviour jobs green. The earlier figure (1023 passed, 16 skipped) was a local
+full run that also counts tests CI runs in its checks job; I have not reconciled the two counts test by test.
+
 ## Update, 10 Dec, 05:15 UTC: DA-25's queue (the fable review's redirect)
 
 **Per item, done or not, and the evidence:**
