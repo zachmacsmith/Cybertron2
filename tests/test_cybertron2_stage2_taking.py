@@ -20,7 +20,7 @@ from cybertron2.engine.world import World, load_spec
 from cybertron2.engine.features.wild import runs as RU, water as WT
 from cybertron2.engine.owners import people as PE
 from cybertron2.engine.features.herding import api as HG
-from tests.test_cybertron2_water5_river import adults, do, fresh, morning, pulse, river, water   # noqa: F401
+from cybertron2.engine.features.wild.tests.test_cybertron2_water5_river import adults, do, fresh, morning, pulse, river, water   # noqa: F401
 from cybertron2.engine.features.wild import riverside as WRS
 from cybertron2.engine.features.wild import conditions as WCN
 from cybertron2.engine import workable as WK
@@ -356,7 +356,7 @@ def test_the_pinch_by_water(river):
     w = fresh(river)
     pid = water(w, "Saltwell")
     assert WT.pinch(w, pid) in (0.3, 0.1)
-    from tests.test_cybertron2_water5_river import put_weir
+    from cybertron2.engine.features.wild.tests.test_cybertron2_water5_river import put_weir
     put_weir(w, "Saltwell", gap="shut")
     assert WT.pinch(w, pid) == 1.0                                                 # below a shut weir the fish crowd the gap
 

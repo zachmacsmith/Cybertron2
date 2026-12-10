@@ -50,9 +50,7 @@
   "tests/test_cybertron2_use_by_physics.py": 0.0,
   "tests/test_cybertron2_view.py": 15.3,
   "tests/test_cybertron2_w102_live1_acts.py": 0.0,
-  "tests/test_cybertron2_water5_river.py": 54.4,
   "tests/test_cybertron2_water_bodies.py": 28.5,
-  "tests/test_cybertron2_water_fixes.py": 8.3,
   "tests/test_cybertron2_wide.py": 0.0,
   "tests/test_cybertron2_world_checks.py": 0.0,
   "tests/test_records.py": 0.0,
@@ -78,6 +76,8 @@
   "cybertron2/engine/features/wild/tests/test_cybertron2_wild_hunt4c.py": 38.4,
   "cybertron2/engine/features/wild/tests/test_cybertron2_wild_methods.py": 26.5,
   "cybertron2/engine/features/wild/tests/test_cybertron2_wild_sets4c.py": 17.7,
-  "cybertron2/engine/features/wild/tests/test_cybertron2_wild_range4c.py": 110.9
+  "cybertron2/engine/features/wild/tests/test_cybertron2_wild_range4c.py": 110.9,
+  "cybertron2/engine/features/wild/tests/test_cybertron2_water5_river.py": 54.4,
+  "cybertron2/engine/features/wild/tests/test_cybertron2_water_fixes.py": 8.3
  }
 }

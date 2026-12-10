@@ -14,13 +14,13 @@ from cybertron2.engine.data import MONUMENTS, WATER_WORKS
 from cybertron2.engine.here import Here
 from cybertron2.engine.features.wild import gear as GR, runs as RU
 
-from tests.test_cybertron2_water5_river import (adults, do, fresh, no_new_runs, no_robbers, pulse, put_weir, refused, river,  # noqa: F401
+from test_cybertron2_water5_river import (adults, do, fresh, no_new_runs, no_robbers, pulse, put_weir, refused, river,  # noqa: F401
                                                 water)
 from cybertron2.engine.features.wild import mills as WMI
 from cybertron2.engine.features.weather import api as EV
 
 WW = WATER_WORKS["weir"]
-RUNS_HIGH = os.path.join(os.path.dirname(__file__), "..", "cybertron2", "specs", "nutrition", "runs_high.yaml")
+RUNS_HIGH = os.path.join(os.path.dirname(__file__), *[".."] * 5, "cybertron2", "specs", "nutrition", "runs_high.yaml")
 
 
 # ---------------------------------------------------------------------- 1. position decides share and hold, material wear and cost
