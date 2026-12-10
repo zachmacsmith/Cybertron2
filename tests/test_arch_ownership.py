@@ -312,7 +312,9 @@ READS = {  # per record kind: places that reach it from outside its owner
 # where they imported it twice to rebuild the first run day.
 # imports inside functions 246 -> 211 (10 Dec, WA-21): imports with no load-time cycle moved to the top of stores, farm, gear and
 # four of the wild's modules; every module imports cleanly first in a fresh interpreter.
-OTHER = {"core modules standing on a feature": 7, "two-way core modules": 3, "imports inside functions": 211,
+# imports inside functions 211 -> 176 (10 Dec, WA-21): the same in seven core modules (signs, clocks, workable, knowledge, learning,
+# here, world); signs reads data's tables through the module, since its upper-case names are frozen as sign tables.
+OTHER = {"core modules standing on a feature": 7, "two-way core modules": 3, "imports inside functions": 176,
          "core reads of the packages": 41}
 
 
