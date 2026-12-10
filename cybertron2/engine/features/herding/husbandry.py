@@ -14,6 +14,7 @@ from cybertron2.engine.owners import goods as GO
 from cybertron2.engine.owners import parcels as PA
 from cybertron2.engine import tags as TG
 from cybertron2.engine.world import and_list
+from cybertron2.engine.features.herding import place as PL
 
 KINDS = ("herd", "milk", "slaughter")          # the yields of the acts on a herd (data.TECHNIQUES)
 
@@ -27,10 +28,10 @@ def act(here, mind, tech, key, place_name, out, m, tm, a) -> tuple:
         hid = _herd_on(here, key, a)
         here.do(HG.watch, hid, here.day)
         here.do(HG.tend, hid, here.day, here.name)                # herders today: each holds about 30 head (D2-128)
-        return 0.0, None, f"You watched {here.herds()[hid]['name']} on {place_name} today.", ("herd", hid)
+        return 0.0, None, f"You watched {PL.herds_here(here)[hid]['name']} on {place_name} today.", ("herd", hid)
     if k == "milk":
         hid = _herd_on(here, key, a, role="cows")
-        h = here.herds()[hid]
+        h = PL.herds_here(here)[hid]
         mk = h["milked"] if h["milked"]["day"] == here.day else {"day": here.day, "n": 0}
         n = min(int(y["cows"]), int(round(h["in_milk"])) - mk["n"])
         here.do(HG.milk, hid, here.day, n, here.name)
@@ -57,7 +58,7 @@ def herd_capacity(p, h, day, drovers=0) -> int:
 def working(here, role, n=1) -> list:
     """Herds here with at least n of a role, to work (a plough team, D4-114): any beast that is here can be worked, as any land can
     (D4-23); a claim does not stop it, it makes it seen (farming's beasts_note). One's own, or nobody's, first."""
-    out = [hid for hid, h in here.herds().items() if int(h.get(role, 0)) >= n]
+    out = [hid for hid, h in PL.herds_here(here).items() if int(h.get(role, 0)) >= n]
     return sorted(out, key=lambda hid: (not own_or_free(here, hid), hid))
 
 
@@ -70,13 +71,13 @@ def _herd_on(here, key, a, role=None, consume=False):
     called what it is; unnamed, a kill (slaughter) is refused, listing the herds and tags, since it uses a beast up (D2-304);
     unnamed, herding and milking touch only one's own or one's household's, never another's (D2-305). W-202: the fallback to
     anyone's herd killed a neighbour's calf in World 0b."""
-    hs = [hid for hid, h in here.herds().items() if h["parcel"] == key and head(h) > 0 and (role is None or int(h.get(role, 0)) > 0)]
+    hs = [hid for hid, h in PL.herds_here(here).items() if h["parcel"] == key and head(h) > 0 and (role is None or int(h.get(role, 0)) > 0)]
     want = str(a.get("thing") or "").strip().lower()
     named = TG.resolve(here._w, here.name, want) if want else None             # by its tag, or a name one gave it (D4-68)
     plain = TG.strip(want).strip()                                             # or by its name, with or without the tag
-    pick = next((hid for hid in hs if want and (want == hid.lower() or plain in (TG.strip(here.herds()[hid]["name"]).lower(),
-                                                                               str(here.herds()[hid].get("base_name") or "").lower())
-                                                or (named and named == here.herds()[hid].get("tag")))), None)
+    pick = next((hid for hid in hs if want and (want == hid.lower() or plain in (TG.strip(PL.herds_here(here)[hid]["name"]).lower(),
+                                                                               str(PL.herds_here(here)[hid].get("base_name") or "").lower())
+                                                or (named and named == PL.herds_here(here)[hid].get("tag")))), None)
     if not hs:
         raise Refused("there are no beasts there")
     if pick:
@@ -84,7 +85,7 @@ def _herd_on(here, key, a, role=None, consume=False):
     def listed(ids):
         out = []
         for x in ids:
-            nm, tg = here.herds()[x]["name"], here.herds()[x].get("tag")
+            nm, tg = PL.herds_here(here)[x]["name"], PL.herds_here(here)[x].get("tag")
             out.append(nm if not tg or f"({tg})" in nm else f"{nm} ({tg})")
         return ", ".join(out)
     mine = here.household()
@@ -103,7 +104,7 @@ def _herd_on(here, key, a, role=None, consume=False):
 
 def _slaughter(here, key, out, a, y):
     hid = _herd_on(here, key, a, consume=True)
-    h = here.herds()[hid]
+    h = PL.herds_here(here)[hid]
     want = ROLE_OF.get(str(a.get("item") or "").lower().strip()) or ROLE_OF.get(str(a.get("thing") or "").lower().strip())
     role = want or next(r for r in ("young", "cows", "oxen", "bulls") if int(h.get(r, 0)) > 0)
     if int(h.get(role, 0)) <= 0:
@@ -120,10 +121,10 @@ def _slaughter(here, key, out, a, y):
 def drive(here, a, party) -> str:
     """Move beasts to another parcel here (D4-44: a bull kept apart does not breed). Moving part of a herd makes a herd of its own,
     held as the first was; beasts brought to a herd held the same way join it."""
-    hid = here.herd(a.get("thing") or a.get("what") or "")
+    hid = PL.herd_meant(here, a.get("thing") or a.get("what") or "")
     if hid is None:
         raise Refused("there is no herd here by that name")
-    h = here.herds()[hid]
+    h = PL.herds_here(here)[hid]
     to = here.parcel(a.get("to") or a.get("at") or "")
     if to is None:
         raise Refused(f"there is no place called {a.get('to')!r} here to drive them to")
@@ -145,7 +146,7 @@ def drive(here, a, party) -> str:
         raise Refused(f"{h['name']} has none of those ({herd_words(h)})")
     claims = [(c["claimant"], c["rights"], c["grounds"]) for c in here.claims(("herd", hid))]
     whole = all(moving.get(r, 0) == int(h.get(r, 0)) for r in ROLES)
-    dest = next((x for x, g in here.herds().items() if x != hid and g["parcel"] == to and g["kind"] == h["kind"]
+    dest = next((x for x, g in PL.herds_here(here).items() if x != hid and g["parcel"] == to and g["kind"] == h["kind"]
                  and sorted((c["claimant"], tuple(c["rights"])) for c in here.claims(("herd", x)))
                  == sorted((c[0], tuple(c[1])) for c in claims)), None)
     milk = min(float(h["in_milk"]), float(moving.get("cows", 0)))
@@ -258,7 +259,7 @@ def feed(w, rec):
 
 def not_ready(here, y, key, p) -> str:
     """Why one cannot herd, milk or slaughter on this parcel now (farm.ready), or "" if one can."""
-    hs = [h for h in here.herds().values() if h["parcel"] == key and head(h) > 0]
+    hs = [h for h in PL.herds_here(here).values() if h["parcel"] == key and head(h) > 0]
     if not hs:
         return f"there are no beasts on {p['name']}"
     if y == "milk":

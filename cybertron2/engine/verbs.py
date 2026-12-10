@@ -290,7 +290,7 @@ def verb_here(here, verb) -> bool:
 
 def when_holds(here, when) -> bool:
     """Whether a world condition an act's `when` names holds here (roads, herds, children, an evening)."""
-    return not when or (when == "roads" and bool(here.roads())) or (when == "herds" and bool(here.herd_names(living=True))) \
+    return not when or (when == "roads" and bool(here.roads())) or (when == "herds" and bool(HG.herd_names(here, living=True))) \
         or (when == "children" and here.children_on())
 
 
@@ -1414,7 +1414,7 @@ def _take(here, mind, a, party):
     rem = a.get("_thing") or here.find_thing(src_name, item)    # what one knows lies here (D2-87: nobody's)
     tag = TG.tag_in(src_name)
     if rem is None and tag and here.building(src_name) is None:              # a thing named by its tag: say why not (D4-94)
-        if not here.tagged_here(tag):
+        if not (HG.tagged_here(here, tag) or here.tagged_here(tag)):
             raise Refused(f"you know of nothing called {tag} here")
         raise Refused(f"{tag} holds no {item}" if item else f"{tag} holds nothing")
     pid = _parcel_named(here, src_name) if rem is None else None
@@ -1732,7 +1732,7 @@ def _claim(here, mind, a, party):
     if key is None:
         key, kind = here.building(x), "building"
     if key is None:
-        key, kind = here.herd(x) if x else None, "herd"
+        key, kind = HG.herd_meant(here, x) if x else None, "herd"
     if key is None:
         raise Refused(f"there is no field, building or herd called {x!r} here")
     claimant = party or here.name
@@ -1747,7 +1747,7 @@ def _claim(here, mind, a, party):
         here.apply("claim", thing=(kind, key), claimant=claimant, rights=[], grounds="disputed")   # a member's own claim on the
     else:                                                                     # household's, the same)
         here.apply("claim", thing=(kind, key), claimant=claimant, rights="all", grounds="claimed")
-    name = here.herd_names()[key] if kind == "herd" else {"parcel": here.parcels, "building": here.buildings}[kind]()[key]["name"]
+    name = HG.herd_names(here)[key] if kind == "herd" else {"parcel": here.parcels, "building": here.buildings}[kind]()[key]["name"]
     own = {claimant, here.household(), "anyone"}
     hh = here.households()
     others = sorted({hh[c["claimant"]]["name"] if c["claimant"] in hh else c["claimant"] for c in here.claims((kind, key))
@@ -1862,7 +1862,7 @@ def _travel(here, mind, a, party):
     to, days, track = r
     ox = None
     if a.get("lead") not in (None, "", False):                                # a pack ox (D2-136)
-        ox = here.pack_ox(a.get("lead"))
+        ox = HG.pack_ox(here, a.get("lead"))
         if ox is None:
             raise Refused("to lead a pack ox you need an ox here and a harness in your hands")
         if not HG.own_or_free(here, ox):                                       # another's ox: allowed and seen (D4-114)
@@ -1950,11 +1950,11 @@ def _guard(here, mind, a, party):
     at = a.get("at") or a.get("thing")
     when = str(a.get("when") or "night").strip().lower()
     if at and not here.building(at):
-        hid = here.herd(at)
-        pid = _parcel_named(here, at) if hid is None else here.herd_parcel(hid)
+        hid = HG.herd_meant(here, at)
+        pid = _parcel_named(here, at) if hid is None else HG.herd_parcel(here, hid)
         if pid is None:
             raise Refused(f"there is no building, place or herd called {at!r} here to watch over")
-        name = here.herd_names()[hid] if hid else here.parcels()[pid]["name"]
+        name = HG.herd_names(here)[hid] if hid else here.parcels()[pid]["name"]
         if when == "day":
             w_ = here.today()["worked"].setdefault(here.name, [])
             if pid not in w_:
@@ -2167,7 +2167,8 @@ def _name_thing(here, a):
         raise Refused('say the name in "as"')
     x = a.get("thing") or a.get("what") or a.get("at")
     tag = here.tag_of(x)
-    if not tag or not here.tagged_here(tag):
+    tag = HG.herd_tag(here, x) if tag is None else tag                         # a herd here meant by its name
+    if not tag or not (HG.tagged_here(here, tag) or here.tagged_here(tag)):
         raise Refused(f"there is nothing here tagged or called {x!r} that you know of; name a group of beasts or a thing here by its tag")
     who = here.give_name(tag, new)
     here.event("name", f"{here.name} named {tag} {new}", actor=here.name, salience=0.2, sense="sound")

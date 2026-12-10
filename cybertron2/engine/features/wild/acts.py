@@ -11,6 +11,7 @@ from cybertron2.engine.features.wild import riverside as WRS
 from cybertron2.engine.features.wild import foraging as WFO
 from cybertron2.engine.features.wild import site_acts as WSA
 from cybertron2.engine.features.wild import pests as WPE
+from cybertron2.engine.features.herding import api as HG
 
 
 def take(w) -> None:
@@ -112,7 +113,7 @@ def check(here, tech, t, a, lead) -> dict:
     if (t.get("yield") or {}).get("kind") != "wild_take":
         return a
     if a["_mods"].get("lead"):
-        ox = here.pack_ox(a.get("lead"))
+        ox = HG.pack_ox(here, a.get("lead"))
         if ox is None:
             raise Refused("to lead a pack ox on the hunt you need an ox here and a harness in your hands")
         a = {**a, "_mods": {**a["_mods"], "_ox": ox}}

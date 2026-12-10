@@ -15,7 +15,6 @@ from cybertron2.engine import labour as LA
 from cybertron2.engine import packs as PK
 from cybertron2.engine import tags as TG
 from cybertron2.engine import packages as PKG
-from cybertron2.engine.features.herding import api as HG
 from cybertron2.engine.features.life import api as LF
 from cybertron2.engine.features.weather import api as EV
 
@@ -151,14 +150,6 @@ class Here:
     def capacity(self, track=False, oxen=None) -> float:
         return self._w.capacity(self.name, track, oxen)
 
-    def pack_ox(self, want=None):
-        """A herd of one's household here with an ox one could lead as a pack ox (one must carry a harness), else None (D2-136)."""
-        return HG.pack_ox_for(self._w, self.name, want)
-
-    def led(self) -> list:
-        """The beasts one is leading, here with one (D2-136): [(id, name, oxen)]."""
-        return HG.leading(self._w, self.name)
-
     def units(self) -> int:
         return self._w.units_for(self.name)
 
@@ -270,28 +261,6 @@ class Here:
                 return pid
         return None
 
-    def herds(self) -> dict:
-        """The herds here, {id: record}: herding's own modules read these (DA-24); the rest asks herd_names and herds_on."""
-        return HG.at(self._w, self.node)
-
-    def herd_names(self, living=False) -> dict:
-        return HG.names_at(self._w, self.node, living)
-
-    def herds_on(self, pid, living=False) -> list:
-        return list(HG.names_at(self._w, self.node, living, parcel=pid))
-
-    def herd_parcel(self, hid):
-        """The parcel of a herd here."""
-        return HG.place(self._w, hid)[1]
-
-    def herd_home(self, hid):
-        """The home pasture of a herd here, else None."""
-        p = HG.place(self._w, hid)
-        return p[2] if p and p[0] == self.node else None
-
-    def herd_lines(self) -> list:
-        return HG.counted_at(self._w, self.node)
-
     # ------------------------------------------------------------------ settings, tags and names, age (D4-65 to D4-69)
     def meeting_today(self):
         """The meeting called for this morning at this place, if any (D4-77): {day, by, about, at}."""
@@ -312,26 +281,19 @@ class Here:
         return self._w.s["nodes"][nid]["name"] if nid in self._w.s["nodes"] else str(nid)
 
     def tag_of(self, x):
-        """The tag meant by a tag, a name one knows, or a herd here."""
-        t = TG.resolve(self._w, self.name, x)
-        if t is None:
-            hid = self.herd(x)
-            t = HG.tag_of(self._w, hid) if hid else None
-        return t
+        """The tag meant by a tag or a name one knows (a herd here meant by its name: herding's herd_tag)."""
+        return TG.resolve(self._w, self.name, x)
 
     def tagged_here(self, tag) -> bool:
-        """A group of beasts here, or a thing here one knows of, with this tag."""
+        """A thing here one knows of with this tag (a group of beasts here: herding's tagged_here)."""
         from cybertron2.engine import things as TH
-        return HG.by_tag(self._w, tag) in self.herd_names() or TG.thing_by_tag(self._w, tag) in TH.known_here(self._w, self.name, self.node)
+        return TG.thing_by_tag(self._w, tag) in TH.known_here(self._w, self.name, self.node)
 
     def give_name(self, tag, name) -> list:
         return TG.give_name(self._w, self.name, tag, name)
 
     def age_line(self) -> str:
         return LF.age_line(self._w, self.name)
-
-    def herd(self, x=None):
-        return HG.find(self._w, self.name, self.node, x)
 
     def fittings(self, kind) -> list:
         """Buildings here with this fitting that the agent can get into."""
@@ -717,12 +679,6 @@ class NodeView:
 
     def buildings(self):
         return {k: v for k, v in self._w.s["buildings"].items() if v["node"] == self.node}
-
-    def herd_names(self, living=False) -> dict:
-        return HG.names_at(self._w, self.node, living)
-
-    def herd_lines(self) -> list:
-        return HG.counted_at(self._w, self.node)
 
     def household_name(self, bid):
         return _household_name(self._w, bid)

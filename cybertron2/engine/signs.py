@@ -521,7 +521,7 @@ def context(here, pid, h=None, holder=_MAIN):
     x = SimpleNamespace(here=here, pid=pid, p=p, c=p.get("crop"), h=h, nm=p["name"], day=here.day, season=cal["season"], cold=here.cold(),
                         weather=here.weather(), snow=here.snow_lying())
     x.worked = {s.split(":", 1)[1] for e in here.events() if e.get("kind") == "work" for s in e.get("about") or [] if s.startswith("parcel:")}
-    x.herds_on = lambda q: here.herds_on(q, living=True)
+    x.herds_on = lambda q: HG.herds_on(here, q, living=True)
     x.axes = {s.split(":", 1)[1] for e in here.events() if e.get("kind") == "work" and "fell" in str(e.get("tech") or e.get("text", ""))
               for s in e.get("about") or [] if s.startswith("parcel:")}
     x.charcoal = {s.split(":", 1)[1] for e in here.events() if e.get("kind") == "make" and e.get("tech") == "charcoal"

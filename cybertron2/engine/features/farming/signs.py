@@ -13,6 +13,7 @@ from __future__ import annotations
 from cybertron2.engine.data import CROPS as CROPS_
 from cybertron2.engine.features.farming import farm as FA
 from cybertron2.engine.signs import context
+from cybertron2.engine.features.herding import api as HG
 
 SEASONS = ("spring", "summer", "autumn", "winter")
 HOLDING_ROWS = frozenset(range(3, 10))           # FIELD rows about a holding's own ground and soil (the rest: the whole parcel)
@@ -85,7 +86,7 @@ def crop_context(here, pid, p, holder, x) -> None:
         tr = c.get("trampled") or {}
         x.trampled_days = here.day - int(tr["day"]) if tr.get("day") is not None else None
         x.trampled_qty = float(tr.get("qty", 0.0))
-        x.trampled_from = here.parcels().get(here.herd_home(tr.get("by")), {}).get("name", "the pastures")
+        x.trampled_from = here.parcels().get(HG.herd_home(here, tr.get("by")), {}).get("name", "the pastures")
     else:
         x.trampled_days, x.trampled_qty, x.trampled_from = None, 0.0, ""
         x.growing = x.ripe = x.rotting = x.failed = x.weeds = x.frost_first = False

@@ -545,7 +545,7 @@ def beasts_note(here, t) -> str:
         holders = [c["claimant"] for c in here.claims(("herd", hid)) if c["claimant"] not in (here.name, here.household(), "anyone")]
         names = " and ".join(hh[x]["name"] if x in hh else x for x in holders)
         people = sorted({m for x in holders for m in (hh[x]["members"] if x in hh else [x])})
-        herd = here.herd_names()[hid]
+        herd = HG.herd_names(here)[hid]
         here.event("use", f"{here.name} worked {herd}'s beasts, which {names} hold", actor=here.name, about=[f"herd:{hid}"],
                    salience=0.45, tags=["animals"], concerns=people)
         notes.append(f"with {herd}'s beasts, which {names} hold{'s' if len(holders) == 1 else ''}")

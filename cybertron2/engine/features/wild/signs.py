@@ -43,6 +43,7 @@ from cybertron2.engine.features.wild import vermin as WVE
 from cybertron2.engine.data import CROPS, NOTICING, RESOURCES, TECHNIQUES, WATER_WORKS
 from cybertron2.engine import things as TH
 from cybertron2.engine.features.wild import conditions as WCN
+from cybertron2.engine.features.herding import api as HG
 
 
 def presence(here, add) -> None:
@@ -539,7 +540,7 @@ def sick(here, add) -> None:
     """Disease (engine/features/wild/diseases.py): a herd's new sick beasts the day they fall ill and the next, read by the practised in herding and
     by anyone; a disease rising past its mark among the wild hosts on the village's land, read by its practice (kinds.DISEASE_SIGNS)."""
     w = here._w
-    for hid, h in sorted(here.herds().items()):
+    for hid, h in sorted(HG.herds_here(here).items()):
         for name, rec in sorted((h.get("ill") or {}).items()):
             sg = DISEASE_SIGNS.get(name) or {}
             if not sg.get("herd") or rec.get("new") is None or not rec.get("sick") or not 0 <= here.day - int(rec["new"]) <= 1:

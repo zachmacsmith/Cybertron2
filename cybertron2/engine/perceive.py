@@ -124,7 +124,7 @@ def place_record(w, view, nid, days, text, seen, hidden=()) -> dict:
     return {"name": w.s["nodes"][nid]["name"], "days": days, "ways": ways, "text": text, "seen": seen,
             "buildings": sorted(b["name"] for b in view.buildings().values()),
             "parcels": sorted(p["name"] for p in view.parcels().values()),
-            "herds": sorted(view.herd_names().values())}
+            "herds": sorted(HG.herd_names(view).values())}
 
 
 def describe(view) -> str:
@@ -148,7 +148,7 @@ def describe(view) -> str:
     fits = sorted({f for b in bs.values() for f in b["fittings"] if f in ("anvil", "cellar")})
     if fits:
         bits.append(", ".join(FITTINGS[f]["label"] for f in fits))
-    herds = view.herd_lines()
+    herds = HG.herd_lines(view)
     if herds:
         bits.append(", ".join(f"{kind} ({words})" for kind, words in herds))
     trades = view.born_trades()
@@ -600,7 +600,7 @@ def _update_known(here, mind, F) -> None:
     if pl is not None:
         pl["ways"] = sorted((n, d, t) for _, n, d, t in here.roads())
         pl.update(text=describe(here), seen=here.day, buildings=sorted(b["name"] for b in here.buildings().values()),
-                  parcels=sorted(p["name"] for p in here.parcels().values()), herds=sorted(here.herd_names().values()))
+                  parcels=sorted(p["name"] for p in here.parcels().values()), herds=sorted(HG.herd_names(here).values()))
     for x in here.people(me=False):
         k = mind.store["kin"].get(x)
         if k:
@@ -669,11 +669,11 @@ def resolve_target(here, x):
     pid = here.parcel(s)
     if pid:
         return f"parcel:{pid}", here.parcels()[pid]["name"]
-    hid = here.herd(s)
+    hid = HG.herd_meant(here, s)
     if hid and s:
-        return f"herd:{hid}", here.herd_names()[hid]
+        return f"herd:{hid}", HG.herd_names(here)[hid]
     cid = TG.thing_by_tag(here._w, s.split()[-1].strip("()"))
-    if cid and here.tagged_here(s.split()[-1].strip("()")):
+    if cid and (HG.tagged_here(here, s.split()[-1].strip("()")) or here.tagged_here(s.split()[-1].strip("()"))):
         return f"thing:{cid}", f"what lies there ({here._w.s['containers'][cid].get('tag')})"
     found = named_in(here, low)                                                 # a name inside the sentence (D2-346)
     if found:
@@ -696,7 +696,7 @@ def named_in(here, low):
     kinds = [("person", {n: n for n in here.people(me=False)}),
              ("building", {bid: b["name"] for bid, b in here.buildings().items()}),
              ("parcel", {pid: p["name"] for pid, p in here.parcels().items()}),
-             ("herd", here.herd_names())]
+             ("herd", HG.herd_names(here))]
     for kind, names in kinds:
         hits = [(_named(low, nm), -len(nm), key, nm) for key, nm in names.items()]
         hits = sorted(h for h in hits if h[0] >= 0)

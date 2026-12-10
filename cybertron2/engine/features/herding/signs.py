@@ -12,12 +12,13 @@ from cybertron2.engine.features.herding import state as HG
 from cybertron2.engine.owners import parcels as PA
 from cybertron2.engine.signs import context, event_context, spot_rows
 from cybertron2.engine.world import num_word
+from cybertron2.engine.features.herding import place as PL
 
 
 def herd_signs(here, emit, add) -> None:
     """A herd as anyone at the place sees it (HERD, by signs.facts' emitter, table "herd"); herds off their home ground and empty
     home pastures, fences and gates, a crop beasts have been in; a slaughter and its aftermath. Where signs.facts emitted them."""
-    for hid, h in here.herds().items():
+    for hid, h in PL.herds_here(here).items():
         if HG.head(h) > 0:
             emit(HERD, context(here, h["parcel"], h), [f"herd:{hid}", f"parcel:{h['parcel']}"], parcel=h["parcel"], table="herd")
     _herds_out(here, add)
@@ -26,7 +27,7 @@ def herd_signs(here, emit, add) -> None:
 
 def driven_signs(here, add, people, rec_age) -> None:
     """Beasts driven from one parcel to another in the last two days (DRIVEN): where signs' aftermath emitted them."""
-    for hid, h in here.herds().items():
+    for hid, h in PL.herds_here(here).items():
         rec = h.get("driven") or {}
         if rec_age(rec, 2) and rec.get("to") in here.parcels() and rec.get("from") in here.parcels() and HG.head(h) > 0:
             x = event_context(here, here.parcels()[rec["to"]]["name"], rec["day"], herd=h["name"], by=rec.get("by", "someone"),
@@ -214,7 +215,7 @@ DRIVEN = [
 def _herds_out(here, add) -> None:
     """Herds off their home ground and empty home pastures, fences and gates: by the noticing rule (D2-117, D2-130, D2-132)."""
     w = here._w
-    for hid, h in here.herds().items():
+    for hid, h in PL.herds_here(here).items():
         if HG.head(h) <= 0 or h["parcel"] is None:
             continue
         if h["parcel"] != h["home"]:
@@ -283,7 +284,7 @@ def slaughter_context(here, pid):
     beast = kills[-1]["beast"] if kills else "beast"
     herds = list(dict.fromkeys(k["herd"] for k in kills))
     of = (f"a {beast}" if n == 1 else f"{num_word(n)} beasts") + (f" of {herds[0]}" if len(herds) == 1 else "")
-    herd_here = next((h["name"] for h in here.herds().values() if h["parcel"] == pid and HG.head(h) > 0), "")
+    herd_here = next((h["name"] for h in PL.herds_here(here).values() if h["parcel"] == pid and HG.head(h) > 0), "")
     return SimpleNamespace(nm=p["name"], n=n, beast=beast, of=of, by=" and ".join(dict.fromkeys(k["by"] for k in kills)),
                            doers=sorted({k["by"] for k in kills}), today=age == 0, yesterday=age == 1,
                            it=f"the {beast}" if n == 1 else "the beasts", they="it" if n == 1 else "they", its="its" if n == 1 else "their",
