@@ -10,6 +10,7 @@ from dataclasses import dataclass, field, replace
 
 from cybertron2.engine.data import FITTINGS, RESOURCES, TECHNIQUES
 from cybertron2.engine.features.farming import api as FM
+from cybertron2.engine.features.herding import api as HG
 from cybertron2.engine import packs as PK
 
 COOK = ("raw", "boiled", "ground", "milled")          # fittings allowed for food: none; a hearth; + a hand mill; + mills and an oven
@@ -164,9 +165,8 @@ def reach(w) -> Reach:
             goods.add(d["gives"])
     if "copper ore" in goods:
         goods.add("copper")
-    herds = list(w.s["herds"].values())
-    oxen = sum(int(h.get("oxen", 0) or 0) for h in herds)
-    cows = sum(int(h.get("cows", 0) or 0) for h in herds)
+    bs = HG.beasts(w)
+    herds, oxen, cows = bs["herds"], bs["oxen"], bs["cows"]
     if herds:
         goods.add("hide")
     known = {t for n, k in (w.s.get("know") or {}).items() if (w.s["people"].get(n) or {}).get("alive", True)

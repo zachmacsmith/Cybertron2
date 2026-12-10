@@ -11,13 +11,16 @@
 # by_tag, tag_of, leading, pack_ox_for read by here.py), features 6 -> 9 (farming's signs, the wild's acts and signs asked the
 # place view before), reads 16 -> 15; core 10 -> 9, features 4 -> 5: roads.py, which leads oxen on the road, moved into
 # features/roads (its own folder); features 5 -> 6: roads/signs.py asks herding whether a party leads a pack ox
+# reads 10 -> 7, names 47 -> 48, outside 0 -> 2 (10 Dec, DA-25 item 4): herding's projection (beasts: the herds' oxen, cows and
+# cows in milk at a node or in all) is asked by landgen's economy check and the capacity model's levels where they read the herd
+# record; one name added (the entry), two tool modules import the interface. Their outputs are unchanged.
 [reached]
 "core" = 10
 "features" = 9
-"outside" = 0
-"names" = 47
+"outside" = 2
+"names" = 48
 "past interface" = 0
-"reads" = 10
+"reads" = 7
 
 # Its underscore names used by tests outside this folder (tools/arch_measure.private_uses); a test of its internals moves
 # into tests/ here (DA-25 item 5a). 9 -> 0 (10 Dec, DA-25 item 5a): the tests using them moved into tests/ here.
@@ -27,5 +30,5 @@ tests = 0
 # The records it owns, reached from outside their owner (tools/arch_measure.outside): reads and writes.
 # 81 -> 59 (10 Dec): the wild's groups ask herding (DA-25 3c), and item 2's moves;
 [records]
-"reads herds" = 59
+"reads herds" = 57   # 59 -> 57 (10 Dec, DA-25 item 4): the economy check asks herding's projection
 "writes herds" = 0

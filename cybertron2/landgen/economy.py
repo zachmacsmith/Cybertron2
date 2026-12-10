@@ -36,6 +36,7 @@ import sys
 from cybertron2.capacity import keeps as CAP
 from cybertron2.engine.features.building import api as BL
 from cybertron2.engine.features.farming import api as FM
+from cybertron2.engine.features.herding import api as HG
 from cybertron2.engine.data import ITEMS, TECHNIQUES
 from cybertron2.capacity import cal as CAL
 from cybertron2.engine.features.life import api as LF
@@ -79,10 +80,6 @@ def _eaters(w, folk) -> float:
     return len(folk) - young + 0.6 * young
 
 
-def _herd_node(w, h):
-    return h.get("node") or (w.s["parcels"].get(h.get("parcel")) or {}).get("node")
-
-
 def _container_node(w, c):
     if c.get("kind") == "hands":
         return (w.s["people"].get(c.get("of")) or {}).get("at")
@@ -118,8 +115,7 @@ def run_balance(w, days: int, nid=None, folk=None) -> dict:
     wild = sum(float((p["res"].get("plants") or {}).get("S", 0)) * float(ITEMS["wild food"]["food"])
                + float((p["res"].get("game") or {}).get("S", 0)) * float(ITEMS["meat"]["food"])
                for p in pars if isinstance(p.get("res"), dict))
-    herds = [h for h in w.s["herds"].values() if nid is None or _herd_node(w, h) == nid]
-    milk = sum(int(h.get("in_milk", 0)) for h in herds) * float(TECHNIQUES["milk"]["yield"]["each"]) * float(ITEMS["milk"]["food"]) * days
+    milk = HG.beasts(w, nid)["in_milk"] * float(TECHNIQUES["milk"]["yield"]["each"]) * float(ITEMS["milk"]["food"]) * days
     have_food = _stock(w, "food", nid) + crops * grain + wild + milk + woods * CAP.WILD * days / year \
         + fields * (CAP.PLOT["grain"] - CAP.PLOT["seed"]) * grain * max(0, days - year) / year
     hearths = max(1, -(-len(folk) // int(CAP.PEOPLE_A_HEARTH)))                # households keep a fire each; about 4.5 to a hearth
@@ -176,10 +172,6 @@ def check(spec: dict) -> dict:
     # is the yearly shortfall (the land's flow against its people: r1, w3, v3, Hollins); fuel is the run's (store, the woods' flow
     # and the woods standing in the village against its hearths: wb2, where the region's woods were a day off and 11 of 14 died,
     # 38.49), carried as timber, the lightest heat to carry
-    def node_of_herd(h):
-        par = w.s["parcels"].get(h.get("parcel")) or {}
-        return h.get("node") or par.get("node")
-
     def node_heat(nid):
         pars = [p for p in w.s["parcels"].values() if p["node"] == nid]
         store = sum(float(q) * float((ITEMS.get(i) or {}).get("heat", 0.0) or 0.0)
@@ -217,7 +209,7 @@ def check(spec: dict) -> dict:
         if not roads:
             burdens[nid] = (float("inf"), deficit, fuel_short, None, in_run)
             continue
-        oxen = sum(int(h.get("oxen", 0)) for h in w.s["herds"].values() if node_of_herd(h) == nid)
+        oxen = HG.beasts(w, nid)["oxen"]
         carry = CARRY["pack ox"] if oxen else CARRY["pack"] if any(
             (w.s["people"][n].get("holdings") or {}).get("pack") for n in folk) else CARRY["foot"]
         grain = 1.0 / float(ITEMS["grain"]["food"])                         # a ration as grain
