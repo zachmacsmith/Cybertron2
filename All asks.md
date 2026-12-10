@@ -43,6 +43,7 @@
 - [[Q-106 The lamprey's second fault|The lamprey's second fault (Q-106)]] (open)
 - [[Q-105 Whether World 0b is reworked before it is the benchmark world|Whether World 0b is reworked before it is the benchmark world (Q-105)]] (open)
 - [[Q-103 The interface rebuild's defaults|The interface rebuild's defaults (Q-103)]] (open)
+- [[QA-103 Building's record private|Building's record private (QA-103)]] (open)
 - [[Q-102 The interface's size|The interface's size (Q-102)]] (open)
 - [[QA-102 The two-way core files|The two-way core files (QA-102)]] (open)
 - [[Q-101 The two priority threads' scope|The two priority threads' scope (Q-101)]] (open)
