@@ -17,6 +17,7 @@ from cybertron2.engine import core as CORE
 from cybertron2.engine.features.life import api as LF
 from cybertron2.engine.features.weather import api as EV
 from cybertron2.engine.features.herding import api as HG
+from cybertron2.engine.features.gear import api as GE
 
 PRESENT_MAX = 10                                                               # people named here before "and N others"
 
@@ -98,8 +99,8 @@ def _self(here, mind, a, full) -> str:
     you = [f"You are {STAGES[a['hunger']]}" + (", and hurt" if a["wounded"] else "") + f". You carry: {hold}"
            + (f" (weight {show(LF.load_here(here))} of the {HG.capacity_here(here):g} you can travel with)" if here.roads() else "") + "."]
     you += here.meal_lines()                                                   # what one ate last night, and how well (D2-342)
-    if here.gear_line():                                                       # one's own gear and its state, from the one source the
-        you.append(here.gear_line())                                           # classic view reads too (W-109: finding 2)
+    if GE.gear_line(here):                                                       # one's own gear and its state, from the one source the
+        you.append(GE.gear_line(here))                                           # classic view reads too (W-109: finding 2)
     age = LF.status(here)["age_line"]                                                      # one's age and what lies ahead (D4-69)
     if age:
         you.append(age)

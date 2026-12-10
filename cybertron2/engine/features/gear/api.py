@@ -12,6 +12,7 @@ imports any other module of it.
 - **the night**: `rot_night`, once a night after the wild (night.py);
 - **words**: `held_words`, `life_words`, `named`;
 - **its act** (acts.py): `mend_gear`, mending the worn gear in one's hands (the make verb's `mend_gear` technique);
+- **one's own gear where one is** (place.py): the gear line, its words, how many sound pieces one holds, with the place view;
 - **its records** (state.py, a leaf): `check`, a world's pieces and laid gear against their declared fields, at load (run.py).
 
 Only names engine code uses are here (DA-25 R5); a test that needs another imports gear's module. gear.py is a leaf at import (it reads the engine's data inside its functions), so this module is imported at the top of every
@@ -29,6 +30,9 @@ from cybertron2.engine.features.gear.gear import (  # noqa: F401  pieces, their 
     p_unlay, pieced, placed, rot_night, sound_held, tear, worn_night,
 )
 from cybertron2.engine.features.gear.state import check  # noqa: F401  its records' fields checked (rule C)
+from cybertron2.engine.features.gear.place import (  # noqa: F401  one's own gear, asked with the place view (DA-25 2a)
+    gear_line, gear_words, sound_here,
+)
 
 LAZY = {"mend_gear": "acts"}
 

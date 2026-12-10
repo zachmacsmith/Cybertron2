@@ -846,7 +846,7 @@ def _technique(here, mind, a, party, verb):
     tool, tm = here.best_tool(t["tools"]) if t.get("tools") else (None, 1.0)
     line = None
     if t.get("gear_x"):                                                         # a line, or a rod and line (u2 §4.5): the best held
-        line = max((g for g in t["gear_x"] if here.sound_held(g) > 0), key=lambda g: (float(t["gear_x"][g]), g), default=None)
+        line = max((g for g in t["gear_x"] if GE.sound_here(here, g) > 0), key=lambda g: (float(t["gear_x"][g]), g), default=None)
         tm *= float(t["gear_x"].get(line, 1.0)) if line else 1.0
     rng = here.rng("act", here.day, here.name, len(here.today()["worked"].get(here.name, [])))
     here.today()["worked"].setdefault(here.name, []).append(key)

@@ -234,7 +234,7 @@ def _rule(a, kind=None) -> dict:
 
 def _set_gear(here, a) -> dict:
     """`set` with no gear named, at a place: the one kind of set gear one holds (the set shape's own reading)."""
-    held = [tech for tech, item in (getattr(GE, "SET_GEAR", {}) or {}).items() if here.sound_held(item) > 0]
+    held = [tech for tech, item in (getattr(GE, "SET_GEAR", {}) or {}).items() if GE.sound_here(here, item) > 0]
     if len(held) == 1 and a.get("at") and not a.get("thing") and here.building(a.get("at")) is None:
         return {**a, "do": "set", "what": held[0]}
     return {**a, "do": "set"}
@@ -426,7 +426,7 @@ def _universal(tech, stage, packs) -> bool:
 
 def _holds_gear(here, tech) -> bool:
     item = (getattr(GE, "SET_GEAR", {}) or {}).get(tech)
-    return bool(item) and here.sound_held(item) > 0
+    return bool(item) and GE.sound_here(here, item) > 0
 
 
 def crafts_by_shape(here, mind, first=()) -> dict:
