@@ -16,7 +16,7 @@ fields:
   parcels.clearing: {to: clearing.toward_field, how: same, note: "land's record on the parcel"}
   parcels.clearing_built: {to: clearing.toward_built, how: same}
   parcels.cover:    {to: parcel.cover, how: same, note: "structure: the parcel's kind, changed by the kernel when land or woods asks"}
-  parcels.ecosystem: {to: foraging, note: "the plant community is read by wild plants only: foraging's record on the parcel"}
+  parcels.ecosystem: {to: parcel.ecosystem, how: same, note: "a fixed fact of the ground, on every parcel with a default"}
   parcels.fence:    {to: [fixture, way_through.open, barrier.passes], how: becomes_thing, note: "R4: the fence is a fixture that encloses the parcel, structures' to build, wear and mend (kind, level, work pending); its gate is a fixture whose open or shut is land's record; what it stops is land's record on the kind's row"}
   parcels.fight:    {to: "mark:fight", note: "conflict's kind (R11)"}
   parcels.grazed:   {to: "mark:grazed", note: "herding's kind; farming's stubble rule reads the mark"}

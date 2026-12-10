@@ -22,6 +22,7 @@ fields:
   drainage:       {level: fact, type: number, unit: "share a day", writers: [world_build], default: 0.3, what: "how fast held water drains away"}
   ground:         {level: fact, type: "one of plain, wet, hill", writers: [world_build], default: plain, what: "whether it wants drains or terraces before it farms well"}
   watercourse:    {level: fact, type: "one of none, brook, river", writers: [world_build], default: none, what: "running water crossing it (not a water parcel itself)"}
+  ecosystem:      {level: fact, type: "the name of a plant community", writers: [world_build], default: none, what: "what grows wild here by the lie of the land; foraging and game read it"}
   base_fertility: {level: fact, type: number, unit: "0 to 2", writers: [world_build], default: 1, what: "what its soil is worth untouched; fertility starts from it and drifts back toward it"}
   # the soil as it is now (R3): one value a parcel, each with named writers
   fertility: {level: fact, type: number, unit: "0 to 2", writers: [world_build, land.finish_clearing, farming.till, farming.manure, farming.crop_draws, farming.rest, herding.dung, "form:set_back"], default: 1, what: "how much the soil will bear now. Cropping draws it down, rest and dung bring it back; new-cleared ground starts by what it was cleared from"}

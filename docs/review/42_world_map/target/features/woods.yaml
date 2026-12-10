@@ -24,7 +24,7 @@ queries:
   thinned:       {of: parcel, gives: "whether this scrub is a thinned forest, and how far it is from recovering", askers: [senses, prompt, record]}
   mast_year:     {of: place, gives: "how the trees of a place masted this year", askers: [game, foraging, herding, senses, record]}
   growth_steps:  {of: stock, gives: "a night's growth, shedding and rot as pure rules", askers: [record, world_build]}
-reads: [parcel.cover, parcel.size, parcel.part_of, stock.amount, stock.capacity, stock.kind, place.wind, place.storm, place.position, region.year_warmth, land.stocks_at, land.fullness, herding.beasts_on]
+reads: [parcel.cover, parcel.size, parcel.part_of, stock.amount, stock.capacity, stock.kind, place.wind, place.storm, place.position, region.year_warmth, land.stocks_at, land.fullness, herding.herds_at]
 requires:
   - {of: land, need: "make_stock for its four kinds, with the kind's row saying woods grows them and woods answers reduce on trees", why: "the woods' stocks are things land makes and woods owns (R2)"}
   - {of: kernel, need: "changing a parcel's kind between forest and scrub", why: "cover is structure"}

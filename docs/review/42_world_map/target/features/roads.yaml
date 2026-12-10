@@ -57,7 +57,7 @@ queries:
   coming_in:     {of: place, gives: "parties on the last stretch into a place, as seen from it", askers: [senses]}
 reads: [road.joins, road.cart_track, road.name, stretch.cover, stretch.number, stretch.part_of, stretch.next_to, stretch.opens_on, stretch.snow_lying, stretch.snowfall, stretch.fog, stretch.days_since_heavy_rain,
         body.at, body.hands, body.carried_by, parcel.cover, parcel.side, water_body.level, water_body.spate, waters.crossable, fixture.level, fixture.across, marks.at, webs.lets_through, access.may,
-        land.parcels_of, goods.in_holder, life.load, herding.led_by_body, herding.ox_to_lead, life.infants_with, fire.burning_at]
+        land.parcels_of, goods.amount, goods.weight, goods.lying_at, herding.led_by_body, herding.ox_to_lead, life.infants_with, fire.burning]
 requires:
   - {of: kernel, need: "moving a body between a place and a stretch and from stretch to stretch; making roads, stretches and their links", why: "a stretch is a place a body is at (R8); position is no longer worked out from the day of arrival"}
   - {of: structures, need: "landmarks as fixtures at a stretch with a soundness level (a bridge down is a fixture at its lowest level), and a link from a ford or bridge to the water it crosses", why: "a landmark with a state is a thing (R8), and no code of the roads sets that state"}
