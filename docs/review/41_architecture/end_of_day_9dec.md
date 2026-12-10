@@ -106,8 +106,18 @@ has not achieved what it was for."
     a ratchet; they wait on whether white-box tests move into the features (QA-93).
   - Inner imports: life's and building's are hoisted, 316 -> 298.
   - Ratchets: every ceiling equals the measure (herds reads 109 -> 81, the core's package reads 48 -> 42 were slack).
-- **Next, by DA-24's order:** the remaining physical features, smallest import count first (QA-94): wear (into building), keeping,
-  fuel, waters, roads, climate, stores, gear, process, things. Then the interfaces on society, minds, the day and the body.
+- **The physical features, by DA-24's order (QA-94), 10 Dec:**
+  - Done:
+    - wear: into building;
+    - keeping: removed;
+    - waters: rule E met, with E.4 as QA-95;
+    - weather: climate and environment behind one interface;
+    - stores;
+    - roads: lane 5, merged. E.2 is not met (33 reads) and B is partial (LA-22); its defaults are QA-96.
+  - Left: gear, process, things, and fuel with fire (night's and house fires).
+  - The largest import cycle has grown 48 -> 52 over these: each feature's new modules join it through the core (LA-21).
+  - Then the interfaces on society, minds, the day and the body.
+  - Notes: `locality_queue.md`, "The remaining physical features".
 - **World schema numbering:** this branch is at 18. The spec lists 18 as the grazing field and 19 as farming's record, pending
   WV-8's 17 reaching main.
 - **The hourly scheduled task** still fires with the old WA-11 overnight prompt. It is left running and ignored until you say to delete
