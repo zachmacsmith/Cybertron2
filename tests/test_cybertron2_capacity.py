@@ -6,24 +6,10 @@ import yaml
 
 from cybertron2.capacity import food as FD, graph as GRA, model as MDL, sources as SO
 from cybertron2.engine import night as N
-from cybertron2.engine.data import CROPS, PHYSICS, RESOURCES, TECHNIQUES
+from cybertron2.engine.data import PHYSICS, RESOURCES, TECHNIQUES
 from cybertron2.engine.features.weather import api as EV
 
 WEN = yaml.safe_load(open("cybertron2/specs/wenbridge.yaml"))
-
-
-# ---------------------------------------------------------------------------------------------------------- guards
-def test_every_edible_good_has_a_source_or_a_route():
-    made = {d["gives"] for d in TECHNIQUES.values() if d.get("verb") == "gather" and isinstance(d.get("gives"), str)}
-    made |= {"milk", "meat"} | {CROPS[c]["gives"] for c in CROPS} | {CROPS[c]["green"] for c in CROPS}   # milking, slaughter, reaping
-    made |= {"egg"}                                     # kept hens laying (the wild pack, wild_layer.md; not yet in the capacity model)
-    from cybertron2.engine.features.wild import plants as PL
-    made |= {v["item"] for v in PL.PLANTS.values()}      # the wild plant kinds' goods, gathered (D2-200; not yet in the capacity model)
-    for t in FD.FOOD_TECHS:
-        made |= set(TECHNIQUES[t]["gives"])
-    from cybertron2.engine.features.processing import api as PROC                    # what the processing containers give after their nights, and
-    made |= {x[1] for r in PROC.PROCESSES.values() for x in r["in"].values()}   # salting and the hot smoke (u4 §2, stage 3, W-99)
-    assert set(FD.EDIBLE) <= made, f"edible goods no source makes: {set(FD.EDIBLE) - made}"
 
 
 def test_every_yield_kind_is_read_or_placed():

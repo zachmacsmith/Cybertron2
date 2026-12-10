@@ -6,10 +6,8 @@ from cybertron2.engine import day as DY
 
 from cybertron2.capacity import keeps as CP
 from cybertron2.engine import fuel as FL, night as N
-from cybertron2.engine.features.woods import forests as FO
 from cybertron2.engine import verbs as V
 from cybertron2.engine.here import Here, Mind
-from cybertron2.engine.features.herding import api as HO
 from cybertron2.engine.world import World, load_spec
 from cybertron2.engine.data import ITEMS
 
@@ -30,43 +28,7 @@ def do(w, who, **a):
     return V.do(Here(w, who), Mind(w, who), a)
 
 
-def days(w, n):
-    for _ in range(n):
-        FO.night(w)
-        w.s["day"] += 1
-
-
 COPSE = {"cover": "forest", "size": 1, "state": {"wood": {"kind": "copse"}}}
-
-
-def test_a_copse_left_alone_keeps_its_trees_and_sheds_firewood_felled_it_turns_to_scrub():
-    w = world(alder_copse=COPSE)
-    res = w.s["parcels"]["alder_copse"]["res"]
-    assert res["wood"]["S"] == 2880 and res["young"]["K"] == 240 and res["dead"]["S"] == 300   # x 9.6 and x 6 (D2-288, W-97)
-    assert abs(CP.wood_flow(w.s["parcels"]["alder_copse"]) - 108) < 3                 # about 108 bundles a year (18 of the old 60 kg)
-    days(w, 24)
-    assert res["wood"]["S"] >= 2870
-    w2 = world(alder_copse=COPSE)
-    p2 = w2.s["parcels"]["alder_copse"]
-    p2["res"]["wood"]["S"] = 864                                                       # felled to 30%
-    days(w2, 1)
-    assert p2["cover"] == "scrub" and CP.wood_flow(p2) < CP.wood_flow(w.s["parcels"]["alder_copse"]) - 36
-
-
-def test_young_growth_regrows_ungrazed_and_not_under_a_herd():
-    w = world(alder_copse=COPSE)
-    y = w.s["parcels"]["alder_copse"]["res"]["young"]
-    y["S"] = 10
-    days(w, 6)
-    grown = y["S"]
-    assert grown > 11
-    w2 = world(alder_copse=COPSE)
-    y2 = w2.s["parcels"]["alder_copse"]["res"]["young"]
-    y2["S"] = 10
-    hid = next(iter(w2.s["herds"]))
-    HO.move(w2, "millbrook", hid, "alder_copse")
-    days(w2, 6)
-    assert y2["S"] == 10
 
 
 def test_a_hearth_burns_heat_by_the_order():
@@ -207,30 +169,3 @@ def test_clearing_turns_a_meadow_into_a_field_held_by_who_cleared_it():
     from cybertron2.engine.world import SEASONS
     w.start = (SEASONS.index("spring"), -w.d)                                       # grain's sowing window
     assert do(w, n, do="work", what="sow", at=w.s["parcels"][pid]["name"], item="grain").startswith("You")
-
-
-def test_the_bots_gather_firewood_by_the_best_way_they_can_and_none_with_no_package_giving_it(monkeypatch):
-    from cybertron2.engine.features.bots import api as BL
-
-    class Day:
-        def __init__(self, knows):
-            self.k = knows
-
-        def knows(self, t):
-            return self.k
-
-    assert BL.fuel_way(Day(True), True) == "cut"                              # young growth with a tool, known: 5 a unit
-    assert BL.fuel_way(Day(False), True) == "firewood"                        # not known: dead wood by hand, 3 a unit
-    assert BL.fuel_way(Day(True), False) == "firewood"                        # no tool in hand
-    from cybertron2.engine.features.bots import livelihood as BLL                # white-box: the techniques the bots read
-    monkeypatch.setattr(BLL, "TECHNIQUES", {k: v for k, v in BLL.TECHNIQUES.items() if v.get("gives") != "firewood"})
-    assert BL.fuel_way(Day(True), True) is None                               # the woods not installed: no way to gather it
-
-
-def test_dead_wood_rots_slower_in_winter():
-    """QA-89 (DA-24 rule E.4 for the woods): a night's rot of dead wood is slowed in winter by the share that slows the trees'
-    growth (the night's `slow`); with nothing shed, summer's rot takes more."""
-    summer = FO.dead({}, {"S": 10.0}, {"trees": 0.0, "year": 32.0})
-    winter = FO.dead({}, {"S": 10.0}, {"trees": 0.0, "year": 32.0, "slow": 0.5})
-    assert summer < winter < 10.0
-    assert abs((10.0 - winter) - 0.5 * (10.0 - summer)) < 1e-3

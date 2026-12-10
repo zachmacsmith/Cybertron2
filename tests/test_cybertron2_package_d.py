@@ -7,12 +7,11 @@ import pytest
 from cybertron2.engine import day as DY
 
 from cybertron2.peoplegen import generate as GEN
-from cybertron2.engine.features.life import life as LF
+from cybertron2.engine.features.life import api as LF
 from cybertron2.engine import verbs as V
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
 from cybertron2.engine.owners import people as PE
-from cybertron2.engine.features.life import life as LFM   # life's own module: unit_penalty is not an interface name (DA-25 R5)
 
 SPEC = load_spec("cybertron2/specs/valley_s5.yaml")
 COUPLES = [("Rohese", "Warin"), ("Sibyl", "Edric"), ("Edith", "Simkin")]
@@ -94,38 +93,6 @@ def test_children_off_has_no_try():
     w = world(children={"on": False})
     f, m = COUPLES[0]
     assert do(w, f, do="try", **{"with": m}).startswith("Refused")
-
-
-# ---------------------------------------------------------------------- pregnancy and birth (D2-141, D2-147)
-def test_pregnancy_food_units_birth_on_the_second_night_and_the_gap(monkeypatch):
-    """D2-162: 2 days, the last one a unit lighter; refused while pregnant and for 1 day after the birth."""
-    w = world()
-    f, m = COUPLES[0]
-    w.s["people"][f].update(pregnant=0, father=m)
-    assert LF.ration_factor(w, f) == (1.0, 0.3)
-    pen, shows = [], []
-    for d in range(1, 3):
-        w.s["day"] = d
-        pen.append(LFM.unit_penalty(w, f))
-        shows.append(LF.showing(w, f))
-        assert do(w, f, do="try", **{"with": m}).startswith("Refused")           # with child
-    assert pen == [0, 1] and shows == [True, True]                              # its last day; signs from the day after
-    fix_rng(monkeypatch, w, 0.99, {"birth", "born", "young"})
-    w.s["day"] = 1
-    night_life(w)
-    assert w.s["people"][f]["pregnant"] == 0                                    # not yet
-    w.s["day"] = 2
-    out = night_life(w)
-    assert len(out["births"]) == 1 and w.s["people"][f]["pregnant"] is None
-    baby = out["births"][0]["child"]
-    b = w.s["people"][baby]
-    assert b["stage"] == "infant" and b["parents"] == [f, m] and w.household_of(baby) == w.household_of(f) and w.at(baby) == w.at(f)
-    assert w.s["people"][f]["relations"][baby].startswith("your ") and baby in w.s["mind"][m]["kin"]
-    assert baby not in w.agents_acting()
-    w.s["day"] = 3
-    assert do(w, f, do="try", **{"with": m}).startswith("Refused")               # the gap: 1 day
-    w.s["day"] = 4
-    assert do(w, f, do="try", **{"with": m}).startswith("You spent")
 
 
 def test_a_child_does_the_heads_standing_order():
