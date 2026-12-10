@@ -1,0 +1,31 @@
+feature: webs
+realm: run
+role: mechanism
+what: "The one shared way something travels: a link type, a step rule and what is carried (copied, moved or spread). Features register a web or emit onto one; receivers answer through their family's forms."
+status: proposed
+today:
+  modules: []
+  note: "Nothing in code. Each of the 13 ways something travels today is code inside one feature (webs.yaml lists them with their files). The noticing rule in things.py is the nearest thing to a shared step rule."
+records: {}
+day_record: {}
+registers_kinds: []
+operations:
+  emit:       {on: place, changes: [], what: "a feature puts something onto a web at a place, with a strength"}
+  step:       {on: place, changes: [], what: "the web carries it one link on, weakened by the web's step rule; a move leaves the source, a copy does not"}
+  arrive:     {on: place, changes: [], what: "what reaches a place is handed to the things there through their family's forms (reduce, damage, hurt, report); the web changes nothing itself"}
+queries:
+  reaches:    {of: place, gives: "what of a web's load reaches this place from where, and how strongly", askers: [perception, talk, conflict, wild, waters, farming, herding, building]}
+  within:     {of: place, gives: "the places within a web's reach of this one (who can see, hear or smell it)", askers: [perception, talk, conflict]}
+reads: []
+requires:
+  - {of: kernel, need: "the links next_to, leads_to and part_of, and the computed link senses", why: "a web runs along one link type"}
+  - {of: weather, need: "visibility, wind and wet at a place", why: "step rules weaken by the day's weather"}
+  - {of: land, need: "cover and height of a parcel", why: "step rules weaken by what stands between"}
+contributes:
+  steps:
+    - {when: "after any step that emits", what: "webs that carry within the day (the senses) are stepped", after: []}
+    - {when: night, what: "webs that carry by the day (water, spread, dispersal) are stepped once", after: [weather]}
+webs: [sight, sound, smell, touch_and_traces_at_a_spot, signs_along_a_road, night_calls, weather, water_downstream, wild_dispersal, herds_wandering, sickness, speech_and_news, fire]
+open:
+  - "Which of the 13 are true webs? By the agreed design only four things propagate (water, the senses, adjacency spread, contact); weather is a fact at a place, not a web, and herds wandering is movement of a thing."
+  - "Within the day or once a night: the senses must be answered inside the day's steps, which makes the web a query as much as a step."

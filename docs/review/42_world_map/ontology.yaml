@@ -69,58 +69,64 @@ types:
   knowledge:    {realm: mind,    families: [store],           today: know}
   run:          {realm: run,     families: [],                today: "day, seq, tag_seq, acts, events, fuse_calls, left, life, log, today, world_schema"}
 
-# Level 3 index: the features. Names are fixed here; files are features/<feature>.yaml.
+# Level 3 index: the features, by role. Files are features/<feature>.yaml; this index is checked against them.
+# kernel: knows no feature. mechanism: every feature stands on it or registers rows into it; little content of its own;
+# the world cannot run without it. harness: starts, saves, replays and drives a run; outside the world. feature: has
+# content of its own and declares what it requires.
 features:
-  # world
-  land:        {realm: world, what: "parcels: cover, ground, soil, resources, fences, clearing; the layout of a place"}
-  weather:     {realm: world, what: "climate and the day's weather, and what they make of the ground and the air"}
-  waters:      {realm: world, what: "water bodies and their stocks"}
-  roads:       {realm: world, what: "roads, their stretches, travel along them and what happens on them"}
-  woods:       {realm: world, what: "trees, young growth and dead wood"}
-  farming:     {realm: world, what: "fields, crops, soil work, holdings of a field"}
-  herding:     {realm: world, what: "herds: grazing, wandering, breeding, milk, driving"}
-  wild:        {realm: world, what: "wild animals and plants, hunting, fishing, pests, vermin, sites"}
-  building:    {realm: world, what: "buildings, rooms, fittings, shelter, wear, fire in a hearth"}
-  stores:      {realm: world, what: "what a building's store holds and how goods keep in it"}
-  gear:        {realm: world, what: "tools and other pieces with a life: wear, mending, breaking"}
-  processing:  {realm: world, what: "goods that change over days in a vessel or on a rack"}
-  goods:       {realm: world, what: "containers and the goods in them; items; moving, making, using up"}
-  things:      {realm: world, what: "things left at a spot (caches, graves, cairns, set gear) and noticing them"}
-  body:        {realm: world, what: "a person's body: hunger, tiredness, wounds, needs each night"}
-  life:        {realm: world, what: "birth, growing up, ageing, death and the dead"}
-  # society
-  households:  {realm: society, what: "households and other institutions: members, offices, admitting, partners"}
-  claims:      {realm: society, what: "claims over things and the rights they carry"}
-  exchange:    {realm: society, what: "giving, offers and taking them up"}
-  agreements:  {realm: society, what: "agreements between parties and their legs"}
-  conflict:    {realm: society, what: "attack, guarding, theft, fights and the urgent calls of the night"}
-  book:        {realm: society, what: "the household book and its rules"}
-  # mind
-  memory:      {realm: mind, what: "what a person remembers, notes and plans"}
-  knowledge:   {realm: mind, what: "crafts known, learning, teaching, lore"}
-  livelihoods: {realm: mind, what: "livelihoods and trades as data: what a household of a kind knows and holds"}
-  # the kernel and the callers
-  kernel:      {realm: run, what: "state, the one way to change it, draws, the calendar, the journal, registries"}
-  world_build: {realm: run, what: "making and seeding a world from a spec"}
-  day:         {realm: run, what: "the order of the day and the night"}
-  acts:        {realm: run, what: "verbs, act shapes and their dispatch to features"}
-  perception:  {realm: run, what: "the place view, senses, signs and noticing: what reaches a person"}
-  prompt:      {realm: run, what: "what a person is told: the frame, the founders' words, the morning message"}
-  record:      {realm: run, what: "views of a run, branching, the chronicle"}
-  play:        {realm: run, what: "running a world: the run loop, a person playing, bots"}
+  # kernel
+  kernel:      {role: kernel, realm: run, status: core}
+  # mechanism
+  goods:       {role: mechanism, realm: world, status: core}
+  land:        {role: mechanism, realm: world, status: core}
+  acts:        {role: mechanism, realm: run, status: core}
+  day:         {role: mechanism, realm: run, status: core}
+  perception:  {role: mechanism, realm: run, status: core}
+  prompt:      {role: mechanism, realm: run, status: core}
+  webs:        {role: mechanism, realm: run, status: proposed}
+  # harness
+  play:        {role: harness, realm: run, status: core}
+  record:      {role: harness, realm: run, status: core}
+  world_build: {role: harness, realm: run, status: core}
+  # feature
+  body:        {role: feature, realm: world, status: core}
+  building:    {role: feature, realm: world, status: carved}
+  farming:     {role: feature, realm: world, status: carved}
+  gear:        {role: feature, realm: world, status: carved}
+  herding:     {role: feature, realm: world, status: carved}
+  life:        {role: feature, realm: world, status: carved}
+  processing:  {role: feature, realm: world, status: carved}
+  roads:       {role: feature, realm: world, status: carved}
+  waters:      {role: feature, realm: world, status: carved}
+  weather:     {role: feature, realm: world, status: carved}
+  wild:        {role: feature, realm: world, status: carved}
+  woods:       {role: feature, realm: world, status: carved}
+  agreements:  {role: feature, realm: society, status: core}
+  book:        {role: feature, realm: society, status: core}
+  claims:      {role: feature, realm: society, status: core}
+  conflict:    {role: feature, realm: society, status: core}
+  exchange:    {role: feature, realm: society, status: core}
+  households:  {role: feature, realm: society, status: core}
+  talk:        {role: feature, realm: society, status: proposed}
+  knowledge:   {role: feature, realm: mind, status: core}
+  livelihoods: {role: feature, realm: mind, status: core}
+  memory:      {role: feature, realm: mind, status: core}
 
-# Default home of each verb (the area's mapper confirms against the code and reports any correction).
+# The feature each verb belongs to, as the feature files list it (checked).
 verbs:
-  acts:       [gather, work, make, set, tend, try, rest]
-  goods:      [move, take]
-  exchange:   [give, accept, withdraw, release]
-  households: [host, grant, revoke, join, admit, leave_household, found, partner, part, order, meet, come]
-  claims:     [claim]
-  herding:    [drive]
+  acts:       [gather, work, make, set, tend, rest]
+  agreements: [release]
   body:       [sleep]
-  roads:      [travel]
-  perception: [watch, name]
-  knowledge:  [teach, learn]
-  conflict:   [attack, guard]
-  building:   [build, write, erase, fire]
   book:       [rule]
+  building:   [build, write, erase, fire]
+  claims:     [claim, host, grant, revoke]
+  conflict:   [attack, guard]
+  exchange:   [give, accept, withdraw]
+  goods:      [move, take]
+  herding:    [drive]
+  households: [join, admit, leave_household, found, partner, part, order]
+  knowledge:  [teach, learn]
+  life:       [try]
+  perception: [watch, name]
+  roads:      [travel]
+  talk:       [meet, come]

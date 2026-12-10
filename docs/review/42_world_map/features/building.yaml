@@ -1,9 +1,15 @@
 feature: building
 realm: world
+role: feature
 what: "Buildings: raising and finishing them, rooms and fittings, how sound they are and how they wear and are mended, the door, the fire in the hearth, and the words written on them."
 status: carved
 today:
   modules:
+    - cybertron2/engine/features/stores/__init__.py    # stores dissolved: where goods lie is building's, how they keep is goods'
+    - cybertron2/engine/features/stores/api.py
+    - cybertron2/engine/features/stores/stores.py
+    - cybertron2/engine/rows/layers/stores.py
+    - cybertron2/engine/fuel.py                        # the hearth's fuel; moved from woods at integration
     - cybertron2/engine/features/building/__init__.py
     - cybertron2/engine/features/building/acts.py
     - cybertron2/engine/features/building/api.py
@@ -57,8 +63,9 @@ operations:
   mend_fitting:  {on: building, changes: [building.worn], what: "a worn fitting set right (millstones dressed, an oven relined, a leat cleared, a pan mended)"}
   mark_boiled:   {on: building, changes: [building.boiled], what: "a brine pan boiled here today"}
   overflow:      {on: building, changes: [], what: "goods that do not fit in a store go to the household's next store at the place, else to a heap at the door (through goods.move)"}
+  burn_fuel:       {on: container, changes: [], what: "fuel is used up from stores for a given heat, cheapest first, all or nothing (fuel.py; writes goods)"}
 queries:
-  floor:          {of: building, gives: "its floor, footprint, storeys and places for lines", askers: [stores, processing, perception]}
+  floor:          {of: building, gives: "its floor, footprint, storeys and places for lines", askers: [processing, perception]}
   room_for:       {of: building, gives: "whether goods fit in its store and how much more of a good it takes", askers: [goods, acts, herding, exchange]}
   ground_free:    {of: parcel, gives: "built ground on a parcel taken by buildings and left free", askers: [land, acts, prompt]}
   level:          {of: building, gives: "how sound it is, in a number and in words, whichever scale is on", askers: [body, wild, perception, prompt]}
@@ -68,24 +75,31 @@ queries:
   is_worn:        {of: "a fitting in a building", gives: "whether it is worn, and the factor on what is made at it", askers: [acts, perception]}
   vaulted:        {of: building, gives: "what of its store a vault keeps from fire", askers: [processing]}
   stall_share:    {of: building, gives: "how many head its stalls take", askers: [herding]}
-  store_of:       {of: building, gives: "its store's container, and its name", askers: [goods, stores, acts]}
+  store_of:       {of: building, gives: "its store's container, and its name", askers: [goods, acts]}
   read_lines:     {of: building, gives: "the lines one reads on going in or looking it over, and who has gone in today", askers: [perception, memory]}
   words:          {of: building, gives: "a building and a parcel's ground in the prompt's words; its space in words", askers: [prompt]}
   signs:          {of: building, gives: "what a building shows today, from its rows", askers: [perception]}
+  portions:     {of: building, gives: "where every good lies: in which space, in which container or loose, and what is left over", askers: [wild, day, prompt]}
+  space_holds:  {of: "a space in a building", gives: "the kg it holds and whether it suits a good; containers counted and the floor they take", askers: []}
+  store_line:   {of: building, gives: "the store by portion in words", askers: [prompt]}
+  exposure:     {of: building, gives: "how exposed its goods are to rats and mice, portion by portion; a household's exposure", askers: [wild, life]}
+  heat_of:      {of: container, gives: "the heat in a set of goods, the fuel order, and a heat in words (fuel.py)", askers: [body, perception]}
 reads: [parcel.cover, parcel.size, container.goods, container.kind, container.door, container.day, container.hidden, claim.rights]
 requires:
   - {of: goods, need: "goods.move, goods.make, goods.use_up", why: "materials are used up from stores; overflow is moved"}
-  - {of: stores, need: "where goods lie in a building and what each space holds", why: "room_for is answered from stores' sort"}
   - {of: weather, need: "whether a place is cold or wet tonight", why: "breaks, wear in levels, paint fading, a camp's fire"}
   - {of: knowledge, need: "a person's level in a craft and their trade", why: "who may build what, and a mason's work in stone"}
   - {of: claims, need: "who has rights over a building", why: "overflow looks for the same household's next store: physics asking whose (see open)"}
   - {of: "the fittings table", need: "materials, units, spaces, wear and what each does", why: "fit, wear_fitting, floor"}
   - {of: wild, need: "a monument's own repair and upgrade (a weir's sections)", why: "repair and rebuild hand a weir to the wild's rule"}
+  - {of: processing, need: "the lots hung inside a building", why: "where goods lie: vermin reach hung lots at a lower rate (from stores)"}
+  - {of: book, need: "the household's keep rules", why: "the sort honours what the household says goes where (a society input to a physical sort; from stores)"}
+  - {of: claims, need: "which household holds a building", why: "to find that book (from stores)"}
 contributes:
   verbs: [build, write, erase, fire]
   crafts: [repair, "dress millstones", "reline oven", "clear the leat", "mend the brine pan", "how: fine", "how: rich", "how: grand", "one build craft for each blueprint and fitting (made from those tables)"]
   items: []
-  fittings: [beds, hearth, "fire ring", oven, anvil, "hand mill", millstones, "water wheel", "brine pan"]
+  fittings: [bins, granary, cellar, woodshed, vault, "smoke loft", beds, hearth, "fire ring", oven, anvil, "hand mill", millstones, "water wheel", "brine pan"]
   signs: "62 rows (features/building/signs.py), sight, touch and smell: soundness by level, works under way, a new house, a cold hearth, a full or rotting store, lines"
   steps:
     - {when: night, what: "the hearths' fires are set (today in the core night)", after: [weather]}
@@ -99,3 +113,5 @@ open:
   - "Overflow asks claims which other store is the same household's. That is physics asking whose something is; the caller (society) could say where the rest goes."
   - "The stalls fitting carries herding's numbers (fodder, dung, ground) and the owl hole is the wild's; a fitting's row can be owned by another feature while building owns putting it in."
   - "Lines and descriptions are marks left for others to read; the map has a mark family (traces). Should writing be its own small feature rather than building's?"
+  - "From stores (dissolved): the sort reads the household's book and its claims to decide where goods lie. Could society hand the keep rules in, so the physical sort never asks whose the building is?"
+  - "From stores (dissolved): two generations of store rules are in the tables (the older weights and stacking in data.py, the newer spaces and containers); room_for still uses the older for some goods."

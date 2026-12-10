@@ -1,5 +1,6 @@
 feature: world_build
 realm: run
+role: harness
 what: "making a world from a spec file: loading the spec, building the state, seeding it step by step, and holding the table of primitives that apply reads"
 status: core
 today:

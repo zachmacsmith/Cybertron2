@@ -75,6 +75,7 @@ list if several, or `none` if proposed), `conf` (`high` | `med` | `low`: how sur
 feature: farming
 realm: world
 what: "one sentence"
+role: feature                  # kernel | mechanism (floor: features stand on it or register into it) | harness (runs a world from outside) | feature
 status: carved                 # carved (has a folder) | core (its code is still in core files) | proposed
 today:
   modules: [cybertron2/engine/features/farming/farm.py, ...]     # every engine module is listed by exactly one feature

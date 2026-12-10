@@ -15,7 +15,7 @@ webs:
     carries: copy
     along: "within a place only: from a sign's parcel to where the observer was that day (the parcel itself, one crossed, next door, elsewhere at the place). Not by steps: sight has four presence cases, not a distance. Between places: no."
     step: "the cover's base sight (a wood hides, a field shows); felled ground; a crop grown high; smoke on the parcel; the day's weather (rain, falling snow, fog); night (moon or dark); lying snow hiding things on the ground; hiding of a thing; the observer's eye for the land"
-    emitters: [weather, land, farming, herding, building, roads, wild, things, body, life, conflict]
+    emitters: [weather, land, farming, herding, building, roads, wild, goods, body, life, conflict]
     today:
       - "things.py: spot_chance(...), presence(...), _presence_here(...) (the rule; presence cases in rows/senses.py NOTICING.presence, next_door_min, elsewhere_min)"
       - "features/weather/environment.py: visibility(...), weather_lets(...), open_air(...), crop_high(...), smoky(...), ground_factor(...)"
@@ -45,7 +45,7 @@ webs:
     carries: copy
     along: "the parcel graph inside a place, by steps (0.5, 0.3, 0.12, 0.05, then nothing)"
     step: "distance in steps only. Weather, night, cover and wind do not change it (visibility returns 1 for smell)."
-    emitters: [herding, building, things, wild, farming, land]
+    emitters: [herding, building, goods, wild, farming, land]
     today:
       - "rows/senses.py: NOTICING.carry.smell"
       - "features/weather/environment.py: visibility(...) returns 1.0 for any sense but sight and sound"
@@ -59,7 +59,7 @@ webs:
     carries: copy
     along: "none: read only on the spot (touch reaches 0 steps) or by coming to where the thing lies"
     step: "time: a record on the parcel or building is read for a set number of days (a fight 1, a hunting kill 1, a fire 3, a break 2, a raid or theft 1); a thing left lying stays until it rots, is taken or is buried"
-    emitters: [conflict, wild, herding, building, life, things, processing]
+    emitters: [conflict, wild, herding, building, life, goods, processing]
     today:
       - "parcels.fight, parcels.hunted, parcels.slaughter; buildings.fire_hit, raided, theft, broke; people.guarded (dated records read by signs.py: _aftermath(...))"
       - "containers at a spot (piles, packs, carcasses, bodies, graves, set gear): signs.py THING, CARCASS; things.py: chance(...)"

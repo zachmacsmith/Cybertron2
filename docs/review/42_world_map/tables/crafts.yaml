@@ -57,7 +57,7 @@ row:
   changes:   {type: "{field: value}", required: false, what: "what it changes in the act"}
   # the wild's methods and set gear only (the wild mapper's rows)
   wild_only: {type: "takes, reads_as, needs, favours, base, gear, gear_x, run, run_gear, ice, sweep, curve, take_base, set, set_noun, set_words, mend_gear", required: false, what: "17 columns only the wild's taking methods and gear's mending row use"}
-contributors: {farming: 15, gear: 26, building: 8, goods: 10, processing: 12, land: 8, life: 5, wild: 4, herding: 4, woods: 2, things: 2, waters: 1, stores: 1, acts: 1}
+contributors: {farming: 15, gear: 26, building: 8, goods: 11, processing: 12, land: 8, life: 5, wild: 4, herding: 4, woods: 2, perception: 2, waters: 1, acts: 1}
 contributors_note: "counted over the 99 rows named above by what each row does, not by its pack tag. Farming: sow, hoe, plough, ditch, terrace, select seed, weed, manure, reap, hay, pull flax, dig a strip, dry fodder, wooden plough, method dibble. Herding: herd, milk, dung, slaughter (milk and dung are tagged farming). Land: clear, clear for building, mine, quarry, fence, wall, open and shut the gate. Life: care, bury, burn, method cairn, method shallow. Wild: forage, hunt, fish by hand, angle. Building also gives the build rows made from blueprints and fittings"
 consumers: [acts, knowledge, prompt, livelihoods, perception]
 open:

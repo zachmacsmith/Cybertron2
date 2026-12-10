@@ -12,6 +12,6 @@ row:
   adds:    {type: "list of risks", required: false}
   vermin:  {type: "factor, or by kind", required: true}
   words:   {type: text, required: true}
-contributors: {stores: 8}
-consumers: [stores, building, wild]
+contributors: {building: 8}
+consumers: [building, wild]
 open: []

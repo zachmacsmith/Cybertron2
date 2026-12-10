@@ -88,6 +88,31 @@ def main():
         if name not in records:
             warn("types/", f"no file yet for type {name}")
 
+    # roles: the index in ontology.yaml and the feature files must agree; the floor (kernel, mechanisms) may not
+    # require a feature, or it stops being a floor
+    ROLES = ("kernel", "mechanism", "harness", "feature")
+    role_of = {f.get("feature"): f.get("role") for f in feats.values()}
+    for where, f in feats.items():
+        n, r = f.get("feature"), f.get("role")
+        if r not in ROLES:
+            err(where, f"role {r!r} is not one of {ROLES}")
+        idx = (onto.get("features") or {}).get(n)
+        if idx is None:
+            err(where, f"feature {n!r} is not in ontology.yaml's features")
+        elif idx.get("role") != r:
+            err(where, f"role {r!r} differs from ontology.yaml's {idx.get('role')!r}")
+        if r in ("kernel", "mechanism"):
+            for q in f.get("requires") or []:
+                if role_of.get(q.get("of")) in ("feature", "harness"):
+                    warn(where, f"the {r} {n} requires the {role_of[q.get('of')]} {q.get('of')}: a floor may not stand on a feature")
+    for n in onto.get("features") or {}:
+        if n not in role_of:
+            err("ontology.yaml", f"feature {n!r} has no file")
+    for n, vs in (onto.get("verbs") or {}).items():
+        mine = ((next((f for f in feats.values() if f.get("feature") == n), {}).get("contributes") or {}).get("verbs") or [])
+        if sorted(vs) != sorted(mine):
+            err("ontology.yaml", f"verbs of {n} differ from features/{n}.yaml")
+
     module_of, verb_of, day_of, top_of = collections.defaultdict(list), collections.defaultdict(list), \
         collections.defaultdict(list), collections.defaultdict(list)
     for where, f in feats.items():

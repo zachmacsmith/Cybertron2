@@ -33,9 +33,9 @@ row:
   pack:       {type: "a pack's name", required: false}
   vermin:     {type: bool, required: false, what: "rats and mice take it; set by stores on 22 goods"}
   container:  {type: "{holds_kg, per_space}", required: false, what: "it is a store container; set by stores on 5 goods"}
-contributors: {gear: 22, processing: 16, goods: 14, farming: 11, woods: 4, stores: 4, land: 2, herding: 2, wild: 2}
+contributors: {gear: 22, processing: 16, goods: 18, farming: 11, woods: 4, land: 2, herding: 2, wild: 2}
 contributors_note: "over the 77 rows. Gear: tools, weapon, rod, pack, handcart, harness, bedroll, tent, cord, traps, lines, hooks, nets, creel, basket, keep box, hurdle. Processing: the 14 stages of cured fish and meat, retting and retted flax. Goods: flour, meal, bread, cheese, salt, tallow, tallow light, copper, coin, meat, hide, offal, rotting meat, bone. Farming: grain, rye, beans, their green forms, straw, hay, flax, flax seed, wooden plough. Woods: timber, firewood, charcoal, withies. Stores: sack, salting tub, barrel, chest. Land: stone, copper ore. Herding: milk, dung. Wild: wild food, fish"
-consumers: [goods, stores, body, acts, exchange, perception, prompt, herding, wild]
+consumers: [goods, body, acts, exchange, perception, prompt, herding, wild]
 open:
   - "Three generations of keeping sit on a row: spoil (a rate), decay (a class of places) and keep_days (real days). Which is the rule?"
   - "What a good can do (fuel, fodder, tool, weapon, carrying, shelter) is a column each; a feature that adds a new use adds a column to every reader. Should uses be records a feature attaches to an item, as stores already does with vermin and container?"

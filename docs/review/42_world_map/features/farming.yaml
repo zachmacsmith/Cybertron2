@@ -1,5 +1,6 @@
 feature: farming
 realm: world
+role: feature
 what: "Fields: breaking ground, sowing, weeding, reaping, crops growing and failing by the night, soil fertility, field works, strips of flax, and the holdings of a field."
 status: carved
 today:

@@ -1,0 +1,39 @@
+feature: talk
+realm: society
+role: feature
+what: "What people say to each other and how it reaches hearers: speech and messages in the day, the evening at the hearth, and meetings called and held."
+status: proposed
+today:
+  modules: [cybertron2/engine/evening.py]
+  note: "No such unit exists in code. Its parts are evening.py (placed with households until integration), about 125 lines of day.py (speech, messages, explanations, mentions of places and crafts), the meet and come handlers in verbs.py, and two parameter groups (messages, say_units). Made at integration from what the households and day mappers flagged as having no home."
+records: {}
+day_record: {}
+registers_kinds: []
+operations:
+  call_meeting:   {on: parcel, changes: [parcel.meeting], what: "a meeting is called for tomorrow morning at a building or a place", note: "the verb also sets a meeting field on a building, which the schema does not list"}
+  spend_evening:  {on: person, changes: [], what: "one evening reply: words to the hearth, private words, and the night's free acts run through the verbs; a hosted guest is put to sleep there"}
+  witness:        {on: person, changes: [], what: "what was offered at a meeting is written into the lasting memory of all present", note: "writes the mind store directly"}
+  deliver_talk:   {on: mind, changes: [], what: "what was said, told and explained reaches its hearers; offers are made; a message to one person wakes them for one answer"}
+  hold_meeting:   {on: mind, changes: [], what: "those who come to a called meeting talk for up to three rounds, hear and witness, and may give their plan again"}
+queries:
+  hearth:         {of: person, gives: "where one spends the evening: the building one will sleep in, one's house here, or the open", askers: [day]}
+  meeting_today:  {of: place, gives: "the meeting called here for this morning, if any", askers: [day, prompt, acts]}
+reads: [body.at, body.alive, building.fittings, parcel.meeting]
+requires:
+  - {of: webs, need: "the sound web: who is within hearing of a speaker", why: "what is said reaches those who can hear it; today delivery is by place only"}
+  - {of: memory, need: "writing what was heard and witnessed into a mind", why: "talk changes no world state except a meeting called; everything else lands in minds"}
+  - {of: households, need: "who shares a hearth", why: "the evening's talk is by house"}
+  - {of: acts, need: "the free verbs and their dispatch", why: "the evening runs night acts through them"}
+contributes:
+  verbs: [meet, come]
+  steps:
+    - {when: day, what: "what was said and told is delivered after each round of acts", after: [acts]}
+    - {when: morning, what: "a meeting called is held before work", after: []}
+    - {when: evening, what: "the hearth: everyone at a place is asked once, then those addressed answer", after: [acts]}
+  text: ["the evening and meeting prompts in evening.py"]
+  parameters: "messages, say_units"
+webs: [speech_and_news]
+open:
+  - "Say and tell are not verbs in the table: speech is a field of a person's reply, handled in day.py. Should talk own a verb, or stay a part of every reply?"
+  - "A meeting is stored as a field on the parcel or building where it is held. It is talk's state and should be its own record."
+  - "Is talk society's or the mind's? It changes almost nothing in the world; it moves words between minds."

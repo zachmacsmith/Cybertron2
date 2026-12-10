@@ -1,9 +1,12 @@
 feature: perception
 realm: run
+role: mechanism
 what: "What reaches a person: the view of the place they stand at, the day's facts there (signs, things, events), and the one noticing rule's roll of who notices what at dawn and in the evening."
 status: core
 today:
   modules:
+    - cybertron2/engine/things.py        # things dissolved: the noticing rule and descriptions are perception's; its dead are life's, its set gear the wild's
+    - cybertron2/engine/rows/things.py
     - cybertron2/engine/here.py          # Here, NodeView, Mind: the only handles verbs, perception and prompts are given
     - cybertron2/engine/perceive.py      # facts at a place, dawn and evening noticing, attending, beliefs, the day's memory record, notes
     - cybertron2/engine/signs.py         # the gatherer of signs, plus 18 bundles of rows that belong to other features
@@ -26,6 +29,8 @@ operations:
   keep_notes:     {on: mind, changes: [], writes_others: [mind.notes, mind.pinned], what: "write, pin and forget a person's own notes from their reply (memory's fields)"}
   give_tag:       {on: run, changes: [run.tag_seq], what: "the next H or T tag for a herd or a thing at a spot"}
   give_name:      {on: mind, changes: [mind.names], what: "a name for a tagged thing, learnt by the namer, everyone at the place and the namer's household"}
+  look:          {on: mind, changes: [], what: "a close look at a thing one knows: what it holds, counted or judged in bands"}
+  search:        {on: mind, changes: [], what: "looking over a place for something lying there, found by the noticing rule"}
 queries:
   place_view:     {of: place, gives: "the people, parcels, buildings, herds, things, offers, claims and events at one's place, with one's own body and hands (Here)", askers: [acts, prompt, play, conflict, knowledge]}
   mind_view:      {of: person, gives: "what a person knows: notes, kin, places, crafts (Mind)", askers: [acts, prompt, knowledge]}
@@ -38,6 +43,11 @@ queries:
   reached_today:  {of: person, gives: "the lines that reached a person so far today (dawn, noticed, concerned, attended, glimpses, felt, learned, heard)", askers: [prompt, day, memory]}
   beliefs_lines:  {of: person, gives: "what one last saw of people and buildings not seen today, dated", askers: [prompt]}
   tag_of:         {of: any, gives: "the tag a text or a known name means, and a message with the names this person knows beside the tags", askers: [acts, herding, things, prompt]}
+  at:            {of: place, gives: "the things lying at a place worth noticing: heaps with goods, bodies, carcasses, set gear", askers: [wild, roads, acts]}
+  conspicuous:   {of: container, gives: "how much a thing shows of itself: by bulk, by what it is, by how it is hidden", askers: [conflict]}
+  noticing_chance: {of: "a person and a thing or a happening at a spot", gives: "the chance they notice it: its own showing, the day's visibility, where they were, attention, their eye for the land", askers: [conflict, herding, wild]}
+  describe:      {of: container, gives: "the thing as one who notices it sees it, with its tag", askers: []}
+  spot_of:       {of: body, gives: "the parcel a person is at today, and where they sleep", askers: [life, conflict]}
 reads:
   - parcel.cover
   - parcel.res
@@ -62,17 +72,17 @@ reads:
   - run.events
   - run.today
   - weather.visibility
-  - weather.weather_at
-  - things.noticing_chance
+  - weather.weather
   - knowledge.practised
 requires:
   - {of: "every feature with signs", need: "its rows (when, sense, text, own, reach, scope) and a context builder for the thing the rows read", why: "signs.py today imports farming, herding, building, roads, life, processing and weather by name and calls each in a fixed order"}
   - {of: weather, need: "how much a place lets a sense through today (cover, weather, night, masking, smoke, a high crop)", why: "the visibility factor of the noticing rule"}
-  - {of: things, need: "the noticing rule itself: own x visibility x presence x attention x the eye", why: "the rule lives in things.py (spot_chance, presence, steps), not in perception's modules"}
   - {of: land, need: "the parcel graph (adj) and where each person was today (worked, crossed, next door)", why: "presence, and how far sound and smell carry in steps"}
   - {of: "kinds of cover", need: "ambient lines (sense, words, salience, a condition) and base sight and sound", why: "read only when attending to the place"}
   - {of: knowledge, need: "which crafts a person practises; counting a sighting of a craft", why: "knack and expert-only rows; learning by watching"}
   - {of: mind, need: "a store per person for today's lines, beliefs by subject, kin, places, the log", why: "everything perception writes goes here"}
+  - {of: land, need: "steps between parcels of a place", why: "nearness in the noticing rule (from things)"}
+  - {of: processing, need: "a lot in words", why: "describing a heap that is a lot (from things)"}
 contributes:
   verbs: [watch, name]
   crafts: []
@@ -111,3 +121,4 @@ open:
   - "Touch is a fourth sense in the rows (over 40 rows: cold, wet, a blow, the spade's work) but only sight, sound and smell are named in the design; touch never carries beyond the spot."
   - "The day's working record lists a key 'heard' that no code writes; what a person heard is kept in their mind's today instead. The key can be retired."
   - "The place view (Here) has about 150 methods, most of them one-line passes to things, the book, claims and the wild; it is the engine's permission wall rather than perception. Should it be the kernel's?"
+  - "From things (dissolved): things.py still holds four matters in one file (noticing, descriptions, the dead, set gear in words); the map places the file here and the dead's and set gear's operations and queries with life and the wild."

@@ -14,7 +14,7 @@ related_today:                           # the rule's other inputs, kept in othe
   weather:      "each kind of weather's sight and sound, or the climate's values when the scheduler is on"
   hidden:       "data.THINGS hidden: how much hiding keeps a thing from notice, taught or untaught"
 contributors: {perception: 18}
-consumers: [perception, things, conflict, roads, wild, herding]
+consumers: [perception, conflict, roads, wild, herding]
 open:
   - "This is a parameter block, not rows contributed by features: only presence's cases are open-ended (a craft's 'draws' picks the case), so a feature adding a kind of work may need to add a presence case. Is presence a column of the craft instead?"
   - "The rule's inputs are spread over four places (this block, the weather's block, the covers, the things table). A sense as a web would gather them: what weakens sight, sound and smell per step and per condition."

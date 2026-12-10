@@ -23,11 +23,11 @@ fields:
   wear:       {level: state, type: "{item: uses}", unit: "standard uses", author: gear, today: containers.wear, conf: med, note: "the older tools' wear: one running count per kind of tool held, the tool gone at its life. Pieced gear uses pieces instead. Written inside the goods owner"}
   pieces:     {level: state, type: "{item: [piece]}", unit: null, author: gear, today: containers.pieces, conf: high, note: "the pieces of each pieced good held (life left, rot); nested: see the piece record in features/gear.yaml"}
   # things at a spot (pile, remains, carcass, set)
-  day:        {level: state, type: int, unit: "day (negative if seeded with an age)", author: things, today: containers.day, conf: med, note: "the day it was put there; building's overflow reads it to reuse today's door pile"}
+  day:        {level: state, type: int, unit: "day (negative if seeded with an age)", author: goods, today: containers.day, conf: med, note: "the day it was put there; building's overflow reads it to reuse today's door pile"}
   stretch:    {level: structure, type: int, unit: "stretch of the road", author: kernel, today: containers.stretch, conf: med, note: "where on a road it lies; with node holding the road, a link to a stretch"}
-  by:         {level: state, type: "person, or a wild kind", unit: null, author: things, today: containers.by, conf: low, note: "overloaded: pile and set: who put it there (ownership: society); carcass: the kind of beast that killed it (the wild's). Should be two fields"}
-  hidden:     {level: state, type: "under brush | buried | off the road | none", unit: null, author: things, today: containers.hidden, conf: high, note: "how it is hidden; processing and building skip hidden piles"}
-  untaught:   {level: bookkeeping, type: bool, unit: null, author: things, today: containers.untaught, conf: high, note: "hidden by one never shown how: only the noticing rule reads it"}
+  by:         {level: state, type: "person, or a wild kind", unit: null, author: goods, today: containers.by, conf: low, note: "overloaded: pile and set: who put it there (ownership: society); carcass: the kind of beast that killed it (the wild's). Should be two fields"}
+  hidden:     {level: state, type: "under brush | buried | off the road | none", unit: null, author: goods, today: containers.hidden, conf: high, note: "how it is hidden; processing and building skip hidden piles"}
+  untaught:   {level: bookkeeping, type: bool, unit: null, author: goods, today: containers.untaught, conf: high, note: "hidden by one never shown how: only the noticing rule reads it"}
   # a lot (a pile on a rack or laid to ret)
   lot:        {level: state, type: "lot record", unit: null, author: processing, today: containers.lot, conf: high, note: "what is waiting to become what, and its nights; nested: see the lot record in features/processing.yaml"}
   # the dead (remains, carcass)
@@ -36,7 +36,7 @@ fields:
   died:       {level: state, type: int, unit: day, author: life, today: containers.died, conf: high, note: "read for freshness, rot and bones by things, the night and the wild"}
   cause:      {level: state, type: "starved | killed | sick | road | old age | ...", unit: null, author: life, today: containers.cause, conf: high, note: "how it died; fixes a carcass's meat and its signs"}
   mass0:      {level: state, type: float, unit: "units of flesh", author: life, today: containers.mass0, conf: med, note: "a carcass's first flesh, to tell when only bones are left; things' rule reads it today"}
-  eaten:      {level: fact, type: "0 to 1", unit: "share of a body's flesh", author: life, writers: [things.eat_flesh], today: containers.eaten, conf: med, note: "a body has no meat as goods, so what scavengers ate is kept as a share"}
+  eaten:      {level: fact, type: "0 to 1", unit: "share of a body's flesh", author: life, writers: [life.eat_flesh], today: containers.eaten, conf: med, note: "a body has no meat as goods, so what scavengers ate is kept as a share"}
   buried:     {level: state, type: int, unit: "day, or none", author: life, today: containers.buried, conf: high, note: "in a grave, under a cairn or by the road; the wild's diggers unset it through life's operation"}
   grave:      {level: state, type: "{done, by, day, began} or none", unit: "share dug", author: life, today: containers.grave, conf: high, note: "a grave being dug beside the body, kept between days"}
   depth:      {level: state, type: "shallow | deep | dug", unit: null, author: life, today: containers.depth, conf: high, note: "a shallow grave is open to scavengers"}
@@ -59,8 +59,8 @@ fields:
 kinds:
   hands:    {what: "what one person carries; made with the person, never unmade", when: "kind is hands", registered_by: goods}
   stock:    {what: "a building's store; where its goods lie inside (bins, sacks, floor) is worked out, not stored", when: "kind is stock", registered_by: goods}
-  heap:     {what: "goods left in the open at a spot: nobody's; a pack if small", when: "kind is pile, not hidden, no lot", registered_by: things}
-  cache:    {what: "goods hidden under brush or buried; adds hidden and untaught", when: "kind is pile and hidden is set", registered_by: things}
+  heap:     {what: "goods left in the open at a spot: nobody's; a pack if small", when: "kind is pile, not hidden, no lot", registered_by: goods}
+  cache:    {what: "goods hidden under brush or buried; adds hidden and untaught", when: "kind is pile and hidden is set", registered_by: goods}
   door_pile: {what: "what would not fit in a store, or a household's woodpile, lying at the door", when: "kind is pile and door is set", registered_by: building}
   lot:      {what: "one loading waiting on a rack, in a tub or on the ground to become another good; adds the lot record", when: "kind is pile and lot is set", registered_by: processing}
   remains:  {what: "a dead person's body and what they carried; adds the burial fields", when: "kind is remains (body true)", registered_by: life}

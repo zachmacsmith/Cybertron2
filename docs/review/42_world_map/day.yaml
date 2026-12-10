@@ -8,7 +8,7 @@ steps:
             {feature: herding, what: "a scripted incident: a herd strays into a crop"},
             {feature: life, what: "a scripted death in the night"},
             {feature: processing, what: "a scripted fire in a building"},
-            {feature: stores, what: "goods left at a house yesterday are found by its household"},
+            {feature: goods, what: "goods left at a house yesterday are found by its household"},
             {feature: life, what: "growing up, coming of age, succession"},
             {feature: roads, what: "travellers due come in (with herding: their beasts; land: the way learnt and worn)"},
             {feature: wild, what: "the packages' dawn hook"},
@@ -16,20 +16,20 @@ steps:
             {feature: perception, what: "each person's dawn"}]}
   - {name: decide, minute: 370, journal_step: decide, today: "cybertron2/engine/day.py: decide_step",
      runs: [{feature: prompt, what: "each acting person's system prompt and turn message"},
-            {feature: households, what: "a meeting called for this morning is added to the message"},
+            {feature: talk, what: "a meeting called for this morning is added to the message"},
             {feature: prompt, what: "those who planned at the hearth are not asked unless something new has come"},
             {feature: play, what: "everyone asked at once (model, bot, record or person)"},
             {feature: acts, what: "a reply field put among the acts is moved back"},
             {feature: memory, what: "notes, pins and forgets in the reply"},
             {feature: book, what: "rules in the reply"}]}
   - {name: talk.0, minute: 380, journal_step: talk.0, today: "cybertron2/engine/day.py: talk_step, talk, meeting_step",
-     runs: [{feature: day, what: "speech, messages and explanations delivered (talk has no feature)"},
+     runs: [{feature: talk, what: "speech, messages and explanations delivered"},
             {feature: exchange, what: "offers made"},
             {feature: knowledge, what: "a craft explained; a place or craft first heard of"},
             {feature: play, what: "one wave of answers from those woken"},
             {feature: memory, what: "notes in the answers"},
             {feature: book, what: "rules in the answers"},
-            {feature: households, what: "the morning meeting: up to three rounds, offers witnessed, plans given again"}]}
+            {feature: talk, what: "the morning meeting: up to three rounds, offers witnessed, plans given again"}]}
   - {name: work, minute: 420, journal_step: work, today: "cybertron2/engine/day.py: work_step",
      runs: [{feature: day, what: "scripted acts first; a shuffled order drawn for the day"},
             {feature: wild, what: "the plans read for hunting parties (day.plans hook)"},
@@ -56,7 +56,7 @@ steps:
             {feature: agreements, what: "agreements settled"},
             {feature: households, what: "joins matched with admits"},
             {feature: conflict, what: "thefts seen or not"},
-            {feature: stores, what: "today's gifts kept to be found at dawn"}]}
+            {feature: goods, what: "today's gifts kept to be found at dawn"}]}
   - {name: nightfall, minute: 1260, journal_step: night, today: "cybertron2/engine/day.py: nightfall_step",
      runs: [{feature: roads, what: "those leaving set off on their first stretch (herding: a pack ox; life: infants carried)"},
             {feature: roads, what: "the roads' night"},
@@ -90,10 +90,10 @@ night_parts:
                          {feature: life, what: "a child's or a pregnancy's ration"}]}
   - {name: starvation, runs: [{feature: body, what: "a chance of death after three nights missed"}, {feature: life, what: "the death and who is told"}]}
   - {name: life, runs: [{feature: life, what: "conception, births, the young, old age"}]}
-  - {name: spoilage, runs: [{feature: stores, what: "each store's keeping rates"}, {feature: things, what: "a dead beast's flesh by its size"},
+  - {name: spoilage, runs: [{feature: goods, what: "each store's keeping rates"}, {feature: life, what: "a dead beast's flesh by its size"},
                             {feature: goods, what: "goods lost by condition in every container, and what they become"}]}
   - {name: lots, runs: [{feature: processing, what: "lots done after their nights"}]}
-  - {name: going off, runs: [{feature: stores, what: "what went off in a store, kept for its smell in the morning"}]}
+  - {name: going off, runs: [{feature: goods, what: "what went off in a store, kept for its smell in the morning"}]}
   - {name: camps fall, runs: [{feature: building, what: "a camp falls in after its nights"}]}
   - {name: breaks, runs: [{feature: building, what: "breaks by structure; wear and damage by the weather"}]}
   - {name: growth, runs: [{feature: land, what: "stocks come back by their renewal rules, with the place's weather"}]}
@@ -122,5 +122,5 @@ order_rules:
 open:
   - "The order rules above are read off the code and its comments; none is declared, so nothing fails if a part is moved. Which should be declared as 'after' constraints on the parts?"
   - "The 'fields' night part runs farming, herding and land's ways in a fixed interleaving inside one function; should it be four parts?"
-  - "Talk and the morning meeting run inside the talk.0 step but have no feature; listed under day and households here."
+  - "Talk and the morning meeting run inside the talk.0 step but had no feature in code; they are the proposed talk feature here."
   - "Fires in the open and house fires are computed in night.py; listed under building, though a fire in the open is for someone with no building."

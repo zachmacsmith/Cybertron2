@@ -7,7 +7,7 @@ rows_today: 19
 row:
   same_as: {type: "a row of the shared items table", required: true, what: "weight, food, pack, keep_days, spoil, cook, raw, goes_off"}
 contributors: {wild: 19}
-consumers: [goods, stores, prompt]
+consumers: [goods, prompt]
 open:
   - "Not a row type of its own: the wild's contribution to the items table, listed here so it is placed once. Meat, hide, fish and offal, which a hunt gives, are the core's items, not the wild's."
   - "Hen and egg belong to both the wild and farming packs today."

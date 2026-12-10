@@ -10,6 +10,6 @@ row:
   noun:   {type: text, required: true, what: "SET_NOUN"}
   what:   {type: text, required: true, what: "SET_WHAT: how it reads when seen"}
 contributors: {wild: 4}
-consumers: [wild, gear, things]
+consumers: [wild, gear, perception]
 open:
   - "Four small lists in two files for four rows; they are columns of the wild's method rows (which already carry gear, set_noun and set_words)."

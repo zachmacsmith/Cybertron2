@@ -46,10 +46,10 @@ groups:      # each of the 40 groups, the feature that would own it, and what it
   farming:         {owner: farming,    what: "seed a plot, harvest ratio, weeding, rot, soil gains and losses"}
   cattle:          {owner: herding,    what: "births, milk, dung, grass a plot, straying, starving, grazing by cover", note: "world_build seeds grass from it"}
   repair:          {owner: building,   what: "materials and units to repair by floor"}
-  bury:            {owner: things,     what: "units to dig a grave by ground and cold"}
+  bury:            {owner: life,     what: "units to dig a grave by ground and cold"}
   smokehouse:      {owner: processing, what: "a smokehouse fire's chance to catch and spread, and what a fire takes", note: "a burning building is building's"}
   untaught:        {owner: knowledge,  what: "how well an untaught try works"}
-contributors: {body: 12, building: 7, farming: 4, perception: 4, knowledge: 2, land: 2, day: 2, herding: 1, wild: 1, conflict: 1, memory: 1, goods: 1, things: 1, processing: 1}
+contributors: {body: 12, building: 7, farming: 4, perception: 5, knowledge: 2, land: 2, day: 2, herding: 1, wild: 1, conflict: 1, memory: 1, goods: 1, processing: 1}
 consumers: [every feature, world specs (overrides)]
 open:
   - "No group is the kernel's own; the kernel only merges a world's overrides. Should a feature declare its parameters with their units and clock, and a world's override of an unknown one fail at load?"

@@ -6,7 +6,7 @@ rows_today: 9
 row:
   name: {type: text, required: true, what: "the condition's name, as an act's face cites it"}
   test: {type: "a rule on the person at their place", required: true, what: "whether this person meets it now"}
-contributors: {life: 3, households: 3, things: 1, wild: 1, prompt: 1}
+contributors: {life: 3, households: 3, perception: 1, wild: 1, prompt: 1}
 consumers: [prompt, acts]
 note: "Open to packages already: the wild adds one ('gap', for a weir's keeper) through the registry slot 'who'. A matching slot 'when' holds named conditions for ambient lines (the wild adds 'flow')."
 open:

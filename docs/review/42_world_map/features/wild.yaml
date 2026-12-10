@@ -1,10 +1,12 @@
 feature: wild
 realm: world
+role: feature
 what: "wild animals and plants as one food web over the land, and everything people do about them: hunting, fishing the river and its runs, set gear and weirs, foraging, pests, vermin, raiders, sites, and the sickness of herds"
 status: carved
 switchable: "yes: one of two features a world can run without (the pack `wild`; farming is the other). A world's `wild:` table can also switch single kinds, classes, runs and resident fish off (switches.py)"
 today:
   modules:
+    - cybertron2/engine/owners/sets.py   # the writer of set gear's state; moved from things at integration
     - cybertron2/engine/features/wild/__init__.py
     - cybertron2/engine/features/wild/acts.py
     - cybertron2/engine/features/wild/api.py
@@ -384,7 +386,7 @@ queries:
   on:               {of: run, gives: "whether this world has the wild", askers: [world_build, waters, perception, prompt, play]}
   stocked:          {of: parcel, gives: "whether a parcel stock (plants, game, fish, a plant kind) is stocked in this world", askers: [world_build, land]}
   switched_off:     {of: run, gives: "the kinds and runs a world switches off", askers: [world_build, prompt]}
-  rats_about:       {of: place, gives: "rats per km2 about a place", askers: [stores]}
+  rats_about:       {of: place, gives: "rats per km2 about a place", askers: [life, building]}
   land_ecology:     {of: wild_area, gives: "each area's habitat features and food capacities, from the land summary", askers: [world_build]}
   condition_holds:  {of: place, gives: "whether a named condition holds at a village today (frost run, rain after dry, a season's window, mast, pressure, a wounded beast)", askers: [perception]}
   regimes_on:       {of: place, gives: "the rare regimes holding at a village today", askers: [perception]}
@@ -415,6 +417,8 @@ queries:
   signs_at_place:   {of: place, gives: "the wild's signs at a place and on each parcel (eleven sources and the traces)", askers: [perception]}
   kill_reading:     {of: container, gives: "how the practised read a beast a wild kind or a disease killed", askers: [perception]}
   practised_readings: {of: mind, gives: "the readings fishing gives one", askers: [perception]}
+  set_state:     {of: container, gives: "set gear's catch and whether it is fresh, has birds at it, or was robbed; in words for one who looks", askers: [perception, prompt]}
+  owns_set:      {of: container, gives: "whether set gear is one's own or one's household's (a society question answered from fields on the thing)", askers: [acts, conflict]}
 
 reads:
   - parcel.cover
@@ -464,14 +468,15 @@ requires:
   - {of: world_build, need: "the land summary: areas with cover, wetness, soils, rivers; links; where water flows; water bodies", why: "the wild has no land of its own; a hand-made world without it has no animals"}
   - {of: farming, need: "a standing crop is a stock that can be reduced by a share (per holding), and can be asked what stands", why: "grazing, raids, pests and sites all eat crops"}
   - {of: herding, need: "a herd answers body.kill (one beast of a role) and body.sicken, and says whether it is watched tonight", why: "predators and diseases"}
-  - {of: stores, need: "where each good lies in a store (floor, upper floor, sack, chest, hung) and how exposed it is", why: "vermin take by exposure; today the wild reads the store's layout itself"}
+  - {of: building, need: "where each good lies in a store (floor, upper floor, sack, chest, hung) and how exposed it is", why: "vermin take by exposure; today the wild reads the store's layout itself"}
   - {of: building, need: "a structure's gaps, whether it is damaged, its fittings (dog, owl hole, water wheel, beds); a monument kind that keeps its own sections and soundness", why: "what gets into a house; the weir"}
-  - {of: things, need: "things left at a spot of kind set and carcass: making them, laying gear in them, eating a carcass's flesh, digging open a shallow grave", why: "set gear and what raiders and scavengers do"}
+  - {of: life, need: "things left at a spot of kind set and carcass: making them, laying gear in them, eating a carcass's flesh, digging open a shallow grave", why: "set gear and what raiders and scavengers do"}
   - {of: gear, need: "which goods are gear that can be laid, how many at once, and that laid gear can break", why: "set gear"}
   - {of: waters, need: "a water body's resident fish as one stock that parcels draw", why: "the wild's fish numbers in its areas are refilled from that stock each night"}
   - {of: land, need: "parcel stocks that can be drawn, added to, capped and renewed nightly by a rule the wild supplies", why: "wild plants, shallows, willow, the beaver's flood"}
   - {of: knowledge, need: "a person's skill at a craft, and crafts known by household", why: "the hunt's skill; methods known by the land"}
   - {of: "kinds of animal", need: "every kind hunted has traits (size, runs, social, home, water) and what it gives when taken", why: "a method's take table is generated from the kinds' traits, never written per kind"}
+  - {of: gear, need: "what is laid in set gear and how many pieces still fish", why: "set_state (from things)"}
 
 contributes:
   verbs: []                    # no verb defaults to the wild; its acts ride on others' verbs, below
@@ -529,3 +534,4 @@ open:
   - "The founders' lore imports nine of the wild's tables. If lore were rows the wild contributes, the prompt would not need to know the wild's tables."
   - "The bot for river households knows the household book, salt pans, smokehouses and firewood: it is a livelihood (society and several features), not part of the wild."
   - "Traces left by raiding animals are kept in the wild's own record, not as traces; whether something lay at a door, or a field was hit, is kept only so a sign can show it. A general mark type would hold all of them."
+  - "From things (dissolved): whether taking from set gear is robbery is answered from who set it and which household they were of then. That is a claim in all but name."

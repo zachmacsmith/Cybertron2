@@ -7,7 +7,7 @@ row:
   kind:    {type: "a yield kind word", required: true}
   handler: {type: "function (work record)", required: true, what: "reads the work record (site, skill, tool, draw) and leaves on it the amount, the goods, the words"}
   dist:    {type: "function -> outcome distribution", required: false, what: "for the four plain kinds (stock, chance, fixed, pool: yields.py KINDS): the act's outcome as a distribution, so analysis averages what the act samples"}
-contributors: {land: 5, wild: 10, farming: 11, herding: 3, things: 2, building: 2, processing: 1}
+contributors: {land: 5, wild: 10, farming: 11, herding: 3, perception: 2, building: 2, processing: 1}
 consumers: [acts, capacity tools]
 open:
   - "Of the 25 core kinds (34 at run time with wild's 9), 11 are farming's and 3 herding's, imported by name into verbs.py; wild's 9 come through the packages' yields slot. One route for all is the obvious end."

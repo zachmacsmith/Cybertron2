@@ -1,5 +1,6 @@
 feature: prompt
 realm: run
+role: mechanism
 what: "What a person is told: the frame every person gets, who they are and what they can do (from one registry), the morning message built from what they believe, the talk, night-call and memory messages, and the founders' seeded lines."
 status: core
 today:

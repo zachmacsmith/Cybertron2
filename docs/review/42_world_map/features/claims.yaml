@@ -1,5 +1,6 @@
 feature: claims
 realm: society
+role: feature
 what: "Claims over parcels, buildings and herds, the rights they carry, and every answer to 'may this person do that with this thing'."
 status: core
 today:

@@ -1,5 +1,6 @@
 feature: play
 realm: run
+role: harness
 what: "running a world: starting, resuming, continuing and replaying a run from its journal; the loop that puts the day on the scheduler and commits each step; a person playing an agent; variants of a spec"
 status: core
 today:

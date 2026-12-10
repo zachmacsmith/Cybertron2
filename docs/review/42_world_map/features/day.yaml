@@ -1,5 +1,6 @@
 feature: day
 realm: run
+role: mechanism
 what: "the order of the day and the night: the day's steps as scheduled events, what one step hands the next, asking each person and delivering talk, and the night's parts in order"
 status: core
 today:
@@ -57,8 +58,6 @@ operations:
   run_incidents:  {on: run, changes: [], what: "the spec's scripted incidents (a stray herd, a death, a fire) and scripted signs for this day"}
   bring_in:       {on: body, changes: [], what: "a traveller due comes in, at dawn or at nightfall, with what they noticed on the way, their beasts, and the way learnt"}
   ask:            {on: mind, changes: [], what: "one model call (or a bot, a recorded answer, or a person's turn): message in, checked reply out, written to the journal by key; many at once"}
-  deliver_talk:   {on: mind, changes: [], what: "what was said, told and explained reaches its hearers; offers are made; a message to one person wakes them for one answer"}
-  hold_meeting:   {on: mind, changes: [], what: "those who come to a called meeting talk for up to three rounds, hear and witness, and may give their plan again"}
   do_plans:       {on: run, changes: [], what: "the day's acts, one each in turn in a shuffled order, within each one's units; a refused act is not tried twice; spare units go to the book's chores, then rest"}
   hold_evening:   {on: mind, changes: [], what: "the hearth: those called are shown the day and asked once, then once more if asked something"}
   settle:         {on: run, changes: [run.left], what: "after the evening: partnerships, children's work, agreements, joins, thefts seen or not; yesterday's gifts kept for dawn"}
@@ -74,7 +73,7 @@ queries:
   steps:           {of: run, gives: "the day's events in order with their minute and journal step; the time of a step", askers: [play, record]}
   night_parts:     {of: run, gives: "the night's parts in order, packages' parts placed after the core part they name", askers: [day, tests, tools]}
   whole_night:     {of: run, gives: "one whole night run at once, for tests and tools", askers: [tests, capacity tools]}
-  decay_rate:      {of: container, gives: "a good's loss tonight in its container by where it is kept, the season and the frost, and what it becomes", askers: [stores, perception, prompt]}
+  decay_rate:      {of: container, gives: "a good's loss tonight in its container by where it is kept, the season and the frost, and what it becomes", askers: [goods, perception, prompt]}
   night_lines:     {of: person, gives: "each person's lines about their night (where they slept, what they ate and from where, the cold, the fire)", askers: [prompt, memory]}
   carried:         {of: run, gives: "the fields of the day so far that a checkpoint keeps (27 names)", askers: [play]}
 reads: [body.alive, body.at, body.transit, body.stage, body.hunger, body.missed, body.frailty, body.hands, body.arrived, body.arrived_by,

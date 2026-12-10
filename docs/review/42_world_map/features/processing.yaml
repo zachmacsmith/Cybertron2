@@ -1,5 +1,6 @@
 feature: processing
 realm: world
+role: feature
 what: "Goods that become other goods over nights in a vessel or on a rack: smoking, hard curing, drying at a hearth, retting flax, salting; the smokehouse's fire."
 status: carved
 today:
@@ -41,7 +42,7 @@ operations:
   salt:        {on: container, changes: [], what: "fish or meat salted at once with salt, into a tub or barrel if there is one (through goods)"}
   catch_fire:  {on: building, changes: [], what: "a smokehouse's fire catches in the night: it and its lots burn, and it may spread on its parcel (through building.burn)"}
 queries:
-  lots:           {of: "a building or parcel", gives: "the lots there, waiting or done, and the kg each holds", askers: [stores, building, things, perception, book]}
+  lots:           {of: "a building or parcel", gives: "the lots there, waiting or done, and the kg each holds", askers: [building, perception, book]}
   room:           {of: building, gives: "kg more its racks take for a process, and why a loading is refused", askers: [acts, prompt]}
   is_smokehouse:  {of: building, gives: "whether it has racks that run a process; which fittings are containers", askers: [building, acts, perception]}
   process_of:     {of: "a craft", gives: "the process it loads, whether it hangs in a building, salts at once", askers: [acts]}
@@ -50,7 +51,7 @@ queries:
   smoke_last_night: {of: building, gives: "what hung in the smoke last night and whether the fire was lit", askers: [perception]}
   house_lines:    {of: building, gives: "what a household knows of its own lots there: what waits, its nights, what is done", askers: [prompt]}
   state_of:       {of: building, gives: "the lasting states of a household's own racks there (waiting, done, the fire unfed), for the book's rules", askers: [book]}
-  lot_words:      {of: container, gives: "a lot as one sees the thing", askers: [things]}
+  lot_words:      {of: container, gives: "a lot as one sees the thing", askers: [perception]}
   work_floor:     {of: building, gives: "the floor a smokehouse keeps free, and how many more racks fit", askers: [building]}
 reads: [building.fittings, building.fire, building.structure, building.unfinished, building.stock, building.parcel, building.node, building.monument, container.goods, container.kind, container.in, container.door, container.parcel, container.hidden]
 requires:

@@ -8,15 +8,15 @@ Mapped against `claude/arch-overhaul` at `3cd436f2`, world schema 18.
 
 | Part | Lines | Share of the engine's lines |
 |---|---|---|
-| level 0, the ontology | 126 | 0.3% |
+| level 0, the ontology | 132 | 0.3% |
 | level 1 and 2, types and kinds | 776 | 1.7% |
-| level 3, features | 2821 | 6.3% |
-| level 4, tables | 1398 | 3.1% |
-| level 5, webs, mechanisms, the day | 470 | 1.1% |
-| **the whole map** | 5591 | **12.6%** |
+| level 3, features | 2855 | 6.4% |
+| level 4, tables | 1396 | 3.1% |
+| level 5, webs, mechanisms, the day | 477 | 1.1% |
+| **the whole map** | 5636 | **12.7%** |
 | the engine | 44524 |  |
 
-19 types, 33 features, 61 row types, 437 fields (61 structure, 50 fact, 249 state, 77 bookkeeping), 325 operations, 292 queries, 13 webs, 18 mechanisms. Confidence in a field's level: 280 high, 137 medium, 20 low.
+19 types, 33 features, 61 row types, 437 fields (61 structure, 50 fact, 249 state, 77 bookkeeping), 328 operations, 294 queries, 13 webs, 19 mechanisms. Confidence in a field's level: 280 high, 137 medium, 20 low.
 
 ## Level 1: types
 
@@ -68,8 +68,8 @@ Mapped against `claude/arch-overhaul` at `3cd436f2`, world schema 18.
 | claim | plots | a claim of some plots of a field, pasture or meadow | claims |
 | container | hands | what one person carries; made with the person, never unmade | goods |
 | container | stock | a building's store; where its goods lie inside (bins, sacks, floor) is worked out, not stored | goods |
-| container | heap | goods left in the open at a spot: nobody's; a pack if small | things |
-| container | cache | goods hidden under brush or buried; adds hidden and untaught | things |
+| container | heap | goods left in the open at a spot: nobody's; a pack if small | goods |
+| container | cache | goods hidden under brush or buried; adds hidden and untaught | goods |
 | container | door_pile | what would not fit in a store, or a household's woodpile, lying at the door | building |
 | container | lot | one loading waiting on a rack, in a tub or on the ground to become another good; adds the lot record | processing |
 | container | remains | a dead person's body and what they carried; adds the burial fields | life |
@@ -125,7 +125,7 @@ Mapped against `claude/arch-overhaul` at `3cd436f2`, world schema 18.
 
 | Fact | Type | Unit | Changed by | Read by | Sure? |
 |---|---|---|---|---|---|
-| body.alive | bool |  | body.kill | agreements, book, conflict, day, exchange, households, kernel, life, play, record, roads, wild | high |
+| body.alive | bool |  | body.kill | agreements, book, conflict, day, exchange, households, kernel, life, play, record, roads, talk, wild | high |
 | body.attack | float | strength | body.make | conflict | med |
 | body.born | int | day (negative before the run; none in an undated world) | body.make | households, life, livelihoods, memory | high |
 | body.defence | float | strength | body.make | conflict | med |
@@ -135,12 +135,12 @@ Mapped against `claude/arch-overhaul` at `3cd436f2`, world schema 18.
 | body.wounded | bool |  | body.hurt | kernel, prompt | high |
 | building.fire | bool |  | building.hearth_fire | body, book, day, life, processing, prompt | high |
 | building.warm | 0 to 1 | share of its floor kept warm | building.hearth_fire | day | med |
-| container.eaten | 0 to 1 | share of a body's flesh | things.eat_flesh |  | med |
-| container.goods | {item: amount} | the item's own unit (kg for most) | goods.move, goods.make, goods.use_up | acts, agreements, body, book, building, conflict, day, exchange, gear, kernel, knowledge, life, livelihoods, processing, roads, stores, things, wild, woods | high |
+| container.eaten | 0 to 1 | share of a body's flesh | life.eat_flesh |  | med |
+| container.goods | {item: amount} | the item's own unit (kg for most) | goods.move, goods.make, goods.use_up | acts, agreements, body, book, building, conflict, day, exchange, gear, kernel, knowledge, life, livelihoods, processing, roads, wild, woods | high |
 | crop_plot.broken | float | plots | farming.seed, farming.break_ground, farming.turn_under, farming.sow, farming.become_field, farming.follow_claims |  | med |
 | crop_plot.fertility | float | multiplier on yield (1.0 the land's base) | farming.seed, farming.grow, farming.rest, farming.graze_stubble, farming.manure, farming.turn_under, farming.pull_flax, farming.become_field, farming.follow_claims |  | high |
 | fish_run.pulses | list of shoals: kind, head, stretch, bound for, direction, held | head | wild.run_night, wild.fish_a_run, wild.hunt |  | med |
-| parcel.cover | one of COVERS |  | land.clear_to_field, land.clear_for_building, woods.thin_or_recover | acts, building, claims, exchange, farming, herding, knowledge, land, livelihoods, perception, prompt, roads, things, weather, wild, woods | high |
+| parcel.cover | one of COVERS |  | land.clear_to_field, land.clear_for_building, woods.thin_or_recover | acts, building, claims, exchange, farming, herding, knowledge, land, livelihoods, perception, prompt, roads, weather, wild, woods | high |
 | parcel.ecosystem | name of a plant community |  | world_build | wild | med |
 | parcel.grazed | {day, head} | head | herding.graze | farming | high |
 | parcel.ground | wet, hill or none |  | world_build | farming, wild | high |
@@ -165,7 +165,7 @@ Mapped against `claude/arch-overhaul` at `3cd436f2`, world schema 18.
 | wild_area.cover | km2 by cover | km2 | world_build |  | med |
 | wild_area.eco | km2 by ecosystem | km2 | world_build |  | med |
 | wild_area.elevation | number | m | world_build |  | high |
-| wild_area.game | head per km2 by kind of animal | head/km2 | wild.seed_wild, wild.ecology_day, wild.hunt, wild.set_gear_night, wild.run_night, wild.fish_a_run, wild.rare_regime, waters.fill_wild |  | high |
+| wild_area.game | head per km2 by kind of animal | head/km2 | wild.seed_wild, wild.ecology_day, wild.hunt, wild.set_gear_night, wild.run_night, wild.fish_a_run, wild.rare_regime, waters.fill_wild | waters | high |
 | wild_area.km2 | number | km2 | world_build |  | high |
 | wild_area.lake_km2 | number | km2 | world_build |  | high |
 | wild_area.old_wood_km2 | number | km2 | world_build |  | med |
@@ -188,15 +188,15 @@ State and bookkeeping declared on a kernel type, by the feature that authors it.
 | life | 19 |
 | perception | 15 |
 | knowledge | 13 |
-| households | 10 |
+| households | 9 |
 | roads | 8 |
 | claims | 8 |
 | body | 7 |
+| memory | 7 |
 | exchange | 7 |
 | conflict | 6 |
-| memory | 6 |
 | agreements | 5 |
-| things | 5 |
+| goods | 5 |
 | book | 4 |
 | land | 4 |
 | play | 3 |
@@ -207,45 +207,47 @@ State and bookkeeping declared on a kernel type, by the feature that authors it.
 | gear | 2 |
 | prompt | 2 |
 | livelihoods | 2 |
-| stores | 1 |
+| talk | 1 |
 
 ## Level 3: features
 
-| Feature | Realm | Status | Modules | Lines today | Records | Operations | Queries | Reads | Requires | Verbs | Open |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| **acts** | run | core | 6 | 3120 | 0 | 7 | 10 | 37 | 6 | gather, work, make, set, tend, rest | 8 |
-| **agreements** | society | core | 1 | 466 | 1 | 5 | 4 | 12 | 3 | release | 5 |
-| **body** | world | core | 5 | 392 | 0 | 10 | 4 | 7 | 5 | sleep | 4 |
-| **book** | society | core | 1 | 1418 | 1 | 7 | 10 | 16 | 6 | rule | 7 |
-| **building** | world | carved | 11 | 2096 | 2 | 21 | 14 | 8 | 7 | build, write, erase, fire | 5 |
-| **claims** | society | core | 0 | 0 | 0 | 9 | 9 | 10 | 3 | claim, host, grant, revoke | 13 |
-| **conflict** | society | core | 3 | 541 | 0 | 11 | 4 | 17 | 7 | attack, guard | 8 |
-| **day** | run | core | 3 | 2069 | 0 | 17 | 6 | 40 | 8 |  | 6 |
-| **exchange** | society | core | 0 | 0 | 0 | 6 | 3 | 12 | 4 | give, accept, withdraw | 4 |
-| **farming** | world | carved | 8 | 2091 | 2 | 17 | 10 | 14 | 10 |  | 11 |
-| **gear** | world | carved | 9 | 913 | 1 | 8 | 7 | 4 | 4 |  | 3 |
-| **goods** | world | core | 1 | 207 | 0 | 7 | 3 | 2 | 3 | move, take | 4 |
-| **herding** | world | carved | 10 | 1938 | 0 | 20 | 14 | 16 | 11 | drive | 9 |
-| **households** | society | core | 1 | 227 | 0 | 14 | 9 | 11 | 4 | join, admit, leave_household, found, partner, part, order, meet, come | 10 |
-| **kernel** | run | core | 13 | 2443 | 0 | 7 | 16 | 35 | 5 |  | 7 |
-| **knowledge** | mind | core | 4 | 920 | 0 | 9 | 10 | 7 | 5 | teach, learn | 4 |
-| **land** | world | core | 6 | 726 | 0 | 12 | 9 | 13 | 3 |  | 7 |
-| **life** | world | carved | 8 | 802 | 1 | 13 | 9 | 21 | 9 | try | 6 |
-| **livelihoods** | mind | core | 1 | 521 | 0 | 1 | 4 | 12 | 5 |  | 3 |
-| **memory** | mind | core | 2 | 315 | 0 | 9 | 7 | 5 | 2 |  | 3 |
-| **perception** | run | core | 5 | 2744 | 0 | 9 | 11 | 26 | 7 | watch, name | 10 |
-| **play** | run | core | 8 | 1058 | 0 | 8 | 4 | 2 | 5 |  | 4 |
-| **processing** | world | carved | 5 | 896 | 1 | 8 | 11 | 14 | 5 |  | 3 |
-| **prompt** | run | core | 5 | 3473 | 0 | 2 | 11 | 26 | 6 |  | 7 |
-| **record** | run | core | 4 | 859 | 0 | 6 | 7 | 4 | 2 |  | 3 |
-| **roads** | world | carved | 7 | 1139 | 0 | 12 | 9 | 21 | 5 | travel | 6 |
-| **stores** | world | carved | 4 | 406 | 0 | 1 | 7 | 10 | 6 |  | 4 |
-| **things** | world | core | 3 | 956 | 0 | 6 | 12 | 26 | 7 |  | 5 |
-| **waters** | world | carved | 3 | 142 | 0 | 3 | 2 | 3 | 2 |  | 2 |
-| **weather** | world | carved | 6 | 782 | 0 | 0 | 17 | 8 | 3 |  | 7 |
-| **wild** | world | carved | 41 | 9961 | 16 | 47 | 34 | 39 | 12 |  | 13 |
-| **woods** | world | carved | 7 | 264 | 0 | 5 | 3 | 8 | 4 |  | 5 |
-| **world_build** | run | core | 1 | 639 | 0 | 8 | 2 | 0 | 3 |  | 5 |
+Roles: the kernel knows no feature; a mechanism is floor every feature stands on or registers into; the harness runs a world from outside it; a feature has content of its own.
+
+| Feature | Role | Realm | Status | Modules | Lines today | Records | Operations | Queries | Reads | Requires | Verbs | Open |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| **kernel** | kernel | run | core | 13 | 2443 | 0 | 7 | 16 | 35 | 5 |  | 7 |
+| **acts** | mechanism | run | core | 6 | 3120 | 0 | 7 | 10 | 37 | 6 | gather, work, make, set, tend, rest | 8 |
+| **day** | mechanism | run | core | 3 | 2069 | 0 | 15 | 6 | 40 | 8 |  | 6 |
+| **perception** | mechanism | run | core | 7 | 3557 | 0 | 11 | 16 | 25 | 8 | watch, name | 11 |
+| **prompt** | mechanism | run | core | 5 | 3473 | 0 | 2 | 11 | 26 | 6 |  | 7 |
+| **webs** | mechanism | run | proposed | 0 | 0 | 0 | 3 | 2 | 0 | 3 |  | 2 |
+| **goods** | mechanism | world | core | 1 | 207 | 0 | 9 | 5 | 2 | 3 | move, take | 5 |
+| **land** | mechanism | world | core | 6 | 726 | 0 | 12 | 9 | 13 | 3 |  | 7 |
+| **play** | harness | run | core | 8 | 1058 | 0 | 8 | 4 | 2 | 5 |  | 4 |
+| **record** | harness | run | core | 4 | 859 | 0 | 6 | 7 | 4 | 2 |  | 3 |
+| **world_build** | harness | run | core | 1 | 639 | 0 | 8 | 2 | 0 | 3 |  | 5 |
+| **knowledge** | feature | mind | core | 4 | 920 | 0 | 9 | 10 | 7 | 5 | teach, learn | 4 |
+| **livelihoods** | feature | mind | core | 1 | 521 | 0 | 1 | 4 | 12 | 5 |  | 3 |
+| **memory** | feature | mind | core | 2 | 315 | 0 | 10 | 8 | 5 | 2 |  | 3 |
+| **agreements** | feature | society | core | 1 | 466 | 1 | 5 | 4 | 12 | 3 | release | 5 |
+| **book** | feature | society | core | 1 | 1418 | 1 | 7 | 10 | 16 | 6 | rule | 7 |
+| **claims** | feature | society | core | 0 | 0 | 0 | 9 | 9 | 10 | 3 | claim, host, grant, revoke | 13 |
+| **conflict** | feature | society | core | 3 | 541 | 0 | 11 | 4 | 17 | 7 | attack, guard | 8 |
+| **exchange** | feature | society | core | 0 | 0 | 0 | 6 | 3 | 12 | 4 | give, accept, withdraw | 4 |
+| **households** | feature | society | core | 0 | 0 | 0 | 11 | 7 | 11 | 4 | join, admit, leave_household, found, partner, part, order | 10 |
+| **talk** | feature | society | proposed | 1 | 227 | 0 | 5 | 2 | 4 | 4 | meet, come | 3 |
+| **body** | feature | world | core | 5 | 392 | 0 | 10 | 4 | 7 | 5 | sleep | 4 |
+| **building** | feature | world | carved | 16 | 2531 | 2 | 22 | 19 | 8 | 9 | build, write, erase, fire | 7 |
+| **farming** | feature | world | carved | 8 | 2091 | 2 | 17 | 10 | 14 | 10 |  | 11 |
+| **gear** | feature | world | carved | 9 | 913 | 1 | 8 | 7 | 4 | 4 |  | 3 |
+| **herding** | feature | world | carved | 10 | 1938 | 0 | 20 | 14 | 16 | 11 | drive | 9 |
+| **life** | feature | world | carved | 8 | 802 | 1 | 15 | 14 | 21 | 10 | try | 6 |
+| **processing** | feature | world | carved | 5 | 896 | 1 | 8 | 11 | 14 | 5 |  | 3 |
+| **roads** | feature | world | carved | 7 | 1139 | 0 | 12 | 9 | 21 | 5 | travel | 6 |
+| **waters** | feature | world | carved | 3 | 142 | 0 | 3 | 2 | 3 | 2 |  | 2 |
+| **weather** | feature | world | carved | 6 | 782 | 0 | 0 | 17 | 8 | 3 |  | 7 |
+| **wild** | feature | world | carved | 42 | 10104 | 16 | 47 | 36 | 39 | 13 |  | 14 |
+| **woods** | feature | world | carved | 6 | 235 | 0 | 4 | 2 | 8 | 4 |  | 5 |
 
 ### What each feature reads of others
 
@@ -268,18 +270,17 @@ State and bookkeeping declared on a kernel type, by the feature that authors it.
 | kernel | body: alive, at, transit, hands, stage, hunger, wounded, arrived, arrived_by, tired; building: node, stock, door, fittings, unfinished; claim: thing, claimant, rights, grounds, until, joint; container: kind, of, node, goods, door, in, hidden; institution: kind, members, offices, rules; mind: places; offer: node; place: unexplored |
 | knowledge | body: stage; claim: claimant; container: goods; households: members; life: lifespan; parcel: cover; person: trade |
 | land | body: transit; building: tier, fittings; farming: main_crop; herding: grazing_at; parcel: cover, size, side, height, res; road: ends; weather: stock_context, felled |
-| life | body: alive, sex, born, hunger; building: structure, condition, fire, fire_out; claim: claimant; container: goods; households: members, head; institution: heir, order, succession, rules; person: parents, partner, model; stores: illness; weather: cold |
-| livelihoods | body: born, stage; building: monument, fittings; claim: claimant; container: goods; herd: kind; households: members; life: lifespan; parcel: cover, holder; person: role |
+| life | body: alive, sex, born, hunger; building: structure, condition, fire, fire_out, exposure; claim: claimant; container: goods; households: members, head; institution: heir, order, succession, rules; person: parents, partner, model; weather: cold |
+| livelihoods | body: born, stage; building: monument, fittings; claim: claimant; claims: holders; container: goods; herd: kind; households: members; life: lifespan; parcel: cover; person: role |
 | memory | body: stage, born, days_old; life: lifespan; person: model |
-| perception | body: hunger, stage, guarded, slept_out, arrived, ate_raw; building: fire_hit, raided, theft, broke, fittings; container: tag, hidden, body; knowledge: practised; parcel: cover, res, fence, fight, hunted, slaughter; run: events, today; things: noticing_chance; weather: visibility, weather_at |
+| perception | body: hunger, stage, guarded, slept_out, arrived, ate_raw; building: fire_hit, raided, theft, broke, fittings; container: tag, hidden, body; knowledge: practised; parcel: cover, res, fence, fight, hunted, slaughter; run: events, today; weather: visibility, weather |
 | play | body: alive; person: model |
 | processing | building: fittings, fire, structure, unfinished, stock, parcel, node, monument; container: goods, kind, in, door, parcel, hidden |
 | prompt | body: stage, hunger, tired, wounded; building: fittings, condition, fire; herd: count; knowledge: level; mind: days, memory, kept, beliefs, places, kin, notes, pinned; offer: give, get; parcel: cover, fence; perception: reached_today, place_view, beliefs_lines; person: livelihood, crafts_first |
 | record | body: at, transit, alive; run: log |
 | roads | body: transit, alive; building: tier, condition; container: goods, kind; land: shows_a_way, parcels_of; parcel: cover, side, res; place: name; road: days, track, stretches, ends; weather: weather, since_heavy_rain, snow_lying, spell, visibility |
-| stores | book: rules; building: fittings, rooms, stock, monument, structure; claim: rights; container: goods, lot, in |
-| things | body: at; building: parcel, node, name; container: kind, goods, body, beast, died, buried, burnt, cairn, depth, grave, birds, set, catch, robbed, robbed_by, household, crew, lot, in, door; parcel: cover, name |
-| waters | parcel: land, res; wild_area: stock |
+| talk | body: at, alive; building: fittings; parcel: meeting |
+| waters | parcel: land, res; wild_area: game |
 | weather | farming: main_crop; parcel: height, cover, res, land; place: xy; road: days; run: events |
 | wild | body: hands, hunger, alive, stage; building: fittings, structure, condition, unfinished, monument, mending, broke; container: goods, kind, set, catch, by, household, crew, depth, dug, cached, body; crop_plot: crop; herd: kind, count, young, cows, oxen, bulls, watched, name; parcel: cover, res, size, ecosystem, fence, land, ground; water_body: fish |
 | woods | container: goods; herding: grazing_at; parcel: cover, size, res, was; weather: weather, stock_context |
@@ -299,22 +300,24 @@ State and bookkeeping declared on a kernel type, by the feature that authors it.
 | agreements | kernel | the calendar | 'by autumn day 8' is read as a run day |
 | body | building | the sleeping place's structure, warmth, hearth and whether its fire is lit | the night's food need depends on shelter |
 | body | weather | whether the night is cold at a place | cold raises the need and can fell an unsheltered person |
-| body | stores | what a person may eat from tonight, in order | the meal draws on hands and the house's store |
+| body | goods | what a person may eat from tonight, in order | the meal draws on hands and the house's store |
 | body | life | ration_factor (an infant's, a child's, a pregnancy's food) | the need is scaled by age and pregnancy |
 | body | goods | a container of kind remains, made at a death, holding what the dead carried | kill leaves a body |
 | book | goods | a hook after goods are created in a container, and moving goods | sorting arrivals by keep rules |
 | book | acts | to run an ordinary act for a person and know its units | do rules |
 | book | processing | the state of a vessel or rack (done, in process, fire out) | conditions on a process |
-| book | stores | room left in a store for an item | keep rules move only what fits |
+| book | building | room left in a store for an item | keep rules move only what fits |
 | book | perception | what each person noticed today, as text | the 'seen' conditions match words in what was noticed |
 | book | claims | which buildings a household holds | a rule may only name the household's own places |
 | building | goods | goods.move, goods.make, goods.use_up | materials are used up from stores; overflow is moved |
-| building | stores | where goods lie in a building and what each space holds | room_for is answered from stores' sort |
 | building | weather | whether a place is cold or wet tonight | breaks, wear in levels, paint fading, a camp's fire |
 | building | knowledge | a person's level in a craft and their trade | who may build what, and a mason's work in stone |
 | building | claims | who has rights over a building | overflow looks for the same household's next store: physics asking whose (see open) |
 | building | the fittings table | materials, units, spaces, wear and what each does | fit, wear_fitting, floor |
 | building | wild | a monument's own repair and upgrade (a weir's sections) | repair and rebuild hand a weir to the wild's rule |
+| building | processing | the lots hung inside a building | where goods lie: vermin reach hung lots at a lower rate (from stores) |
+| building | book | the household's keep rules | the sort honours what the household says goes where (a society input to a physical sort; from stores) |
+| building | claims | which household holds a building | to find that book (from stores) |
 | claims | farming | to be told when the claims on a parcel change | a field's holdings, soil and standing crop follow the plots (the parcel.claims hook) |
 | claims | households | who belongs to and heads a household | a member's rights are read through the household's claim |
 | claims | life | to be told of a death | inheritance |
@@ -361,7 +364,7 @@ State and bookkeeping declared on a kernel type, by the feature that authors it.
 | herding | building | the share of a herd that the holders' stalls house in winter | stalled beasts need less fodder, keep more dung and do not graze |
 | herding | goods | using up fodder items from stores, most perishable first; making meat, hide and tallow | fodder when grass runs short; the yield of a slaughter |
 | herding | claims | who has a claim on a herd and on a building | fodder comes from the holders' stores; trampling is marked with the herd's holders; herds 'held the same way' join |
-| herding | things | leaving a carcass at a parcel or by a road | a beast that starves or dies on the road lies where it fell |
+| herding | life | leaving a carcass at a parcel or by a road | a beast that starves or dies on the road lies where it fell |
 | herding | roads | a road's stretches, their cover, and its ends at each place | herds drift, are found and driven along stretches |
 | herding | weather | cold, temperature, wind and rain at a place, and how far one can see | gadding on hot still days, calving in the cold, noticing a herd on the road |
 | herding | memory | a slot in a person's mind for the beasts they know of | what one knows of one's household's beasts is remembered, not read from the state |
@@ -389,8 +392,9 @@ State and bookkeeping declared on a kernel type, by the feature that authors it.
 | life | memory | seed a kept line, inherit the mother's goal, open places at coming of age | a child's memories |
 | life | knowledge | seed crafts at birth and at coming of age | children's work and the household's crafts |
 | life | play | seat a model for a person | a youth becomes played; a headship passing may reseat |
-| life | stores | illness (a multiplier from a house's stored food) | an adult's nightly risk |
+| life | building | exposure of a house's stored food to vermin, for illness (a multiplier from a house's stored food) | an adult's nightly risk |
 | life | acts | run an act for an unplayed person | children's standing work |
+| life | wild | rats a square km at a place | vermin's factor on illness (from stores) |
 | livelihoods | the crafts table | every craft a row names, and each craft's learning class | bands are lists of crafts; skill is placed in the class's range |
 | livelihoods | prompt | the founders' lines by id (FI1, FA7, ...) | rows name lines, founders.py holds their words |
 | livelihoods | building | what makes a building a weir, smokehouse, salt house, mill, oven or forge | holdings are found by a building's monument or fittings |
@@ -400,11 +404,12 @@ State and bookkeeping declared on a kernel type, by the feature that authors it.
 | memory | life | lifespan and the minor stages | the budget and the places follow age |
 | perception | every feature with signs | its rows (when, sense, text, own, reach, scope) and a context builder for the thing the rows read | signs.py today imports farming, herding, building, roads, life, processing and weather by name and calls each in a fixed order |
 | perception | weather | how much a place lets a sense through today (cover, weather, night, masking, smoke, a high crop) | the visibility factor of the noticing rule |
-| perception | things | the noticing rule itself: own x visibility x presence x attention x the eye | the rule lives in things.py (spot_chance, presence, steps), not in perception's modules |
 | perception | land | the parcel graph (adj) and where each person was today (worked, crossed, next door) | presence, and how far sound and smell carry in steps |
 | perception | kinds of cover | ambient lines (sense, words, salience, a condition) and base sight and sound | read only when attending to the place |
 | perception | knowledge | which crafts a person practises; counting a sighting of a craft | knack and expert-only rows; learning by watching |
 | perception | mind | a store per person for today's lines, beliefs by subject, kin, places, the log | everything perception writes goes here |
+| perception | land | steps between parcels of a place | nearness in the noticing rule (from things) |
+| perception | processing | a lot in words | describing a heap that is a lot (from things) |
 | play | day | the day's events with their journal steps; the stop signals a step may raise | the loop knows nothing of what a day is |
 | play | kernel | the journal (start, open a step, commit, resume, pause), the scheduler's borders, the state built from a spec | the run is the only user of the scheduler and the journal's writer |
 | play | livelihoods (bots) | a livelihood's policy checked by name | a run can be played by bots of a livelihood |
@@ -426,38 +431,33 @@ State and bookkeeping declared on a kernel type, by the feature that authors it.
 | roads | body | a journey record on a traveller (road, from, to, left, arrive, choices, last position, notices) | the road holds no list of who is on it; position is worked out from the day of arrival |
 | roads | herding | herds going with their party, pack oxen fed, herds found loose and groups breaking off | the roads' night calls herding at three points |
 | roads | conflict | a fight between two people at a place, and the urgent-call machinery (sources, detectors, choices) | meetings, finds and crossings are urgent calls |
-| roads | things | the eye of a person, how plain a thing is, and its sign bundle | finds and notices use the noticing rule |
+| roads | perception | the eye of a person, how plain a thing is, and its sign bundle | finds and notices use the noticing rule |
 | roads | memory | per-person slots for landmarks known and ways found | experience and hidden ways are what a person knows |
-| stores | building | floor, footprint and storeys | a space's size |
-| stores | processing | the lots hung inside a building | vermin reach hung lots at a lower rate |
-| stores | book | the household's keep rules | the sort honours what the household says goes where (a society input to a physical sort) |
-| stores | claims | which household holds a building | to find that book, and a household's buildings for its exposure |
-| stores | wild | rats a square km at a place | illness |
-| stores | the items table | spoil, decay class, weight, vermin, container | rates and what vermin take |
-| things | weather | the visibility of a place that day | the noticing rule |
-| things | land | steps between parcels of a place | nearness in the noticing rule |
-| things | life | the operations that bury, burn and dig a body or carcass | eat_flesh and the burial queries read and change the dead's fields |
-| things | processing | a lot in words | describing a heap that is a lot |
-| things | gear | what is laid in set gear and how many pieces still fish | set_state |
-| things | knowledge | a person's eye for the land (a craft level) | the noticing rule |
-| things | memory | a person's store of things known | remember, look, search write to the mind |
+| talk | webs | the sound web: who is within hearing of a speaker | what is said reaches those who can hear it; today delivery is by place only |
+| talk | memory | writing what was heard and witnessed into a mind | talk changes no world state except a meeting called; everything else lands in minds |
+| talk | households | who shares a hearth | the evening's talk is by house |
+| talk | acts | the free verbs and their dispatch | the evening runs night acts through them |
 | waters | world_build | the land summary's list of waters (kind, parcels, areas) | bodies are made only from it |
 | waters | land | a stock is regrown once a night even when several parcels hold it | a shared stock would otherwise grow once per parcel |
 | weather | place | a position (km) and a height (m), or roads to work distances out from | weather is alike between near places and colder and wetter higher up |
 | weather | covers and road terrains | a sight and a sound share for each | visibility starts from the cover's or terrain's base |
 | weather | kernel | the seed and the calendar (season, year) | everything is drawn from them |
+| webs | kernel | the links next_to, leads_to and part_of, and the computed link senses | a web runs along one link type |
+| webs | weather | visibility, wind and wet at a place | step rules weaken by the day's weather |
+| webs | land | cover and height of a parcel | step rules weaken by what stands between |
 | wild | weather | each place's temperature, night low, rain and snow for any day, including days two hundred years ahead (for the history before the run) | the food web, the runs' cues, ice and the pests are driven by it; without the climate the wild falls back on its own seasonal means |
 | wild | world_build | the land summary: areas with cover, wetness, soils, rivers; links; where water flows; water bodies | the wild has no land of its own; a hand-made world without it has no animals |
 | wild | farming | a standing crop is a stock that can be reduced by a share (per holding), and can be asked what stands | grazing, raids, pests and sites all eat crops |
 | wild | herding | a herd answers body.kill (one beast of a role) and body.sicken, and says whether it is watched tonight | predators and diseases |
-| wild | stores | where each good lies in a store (floor, upper floor, sack, chest, hung) and how exposed it is | vermin take by exposure; today the wild reads the store's layout itself |
+| wild | building | where each good lies in a store (floor, upper floor, sack, chest, hung) and how exposed it is | vermin take by exposure; today the wild reads the store's layout itself |
 | wild | building | a structure's gaps, whether it is damaged, its fittings (dog, owl hole, water wheel, beds); a monument kind that keeps its own sections and soundness | what gets into a house; the weir |
-| wild | things | things left at a spot of kind set and carcass: making them, laying gear in them, eating a carcass's flesh, digging open a shallow grave | set gear and what raiders and scavengers do |
+| wild | life | things left at a spot of kind set and carcass: making them, laying gear in them, eating a carcass's flesh, digging open a shallow grave | set gear and what raiders and scavengers do |
 | wild | gear | which goods are gear that can be laid, how many at once, and that laid gear can break | set gear |
 | wild | waters | a water body's resident fish as one stock that parcels draw | the wild's fish numbers in its areas are refilled from that stock each night |
 | wild | land | parcel stocks that can be drawn, added to, capped and renewed nightly by a rule the wild supplies | wild plants, shallows, willow, the beaver's flood |
 | wild | knowledge | a person's skill at a craft, and crafts known by household | the hunt's skill; methods known by the land |
 | wild | kinds of animal | every kind hunted has traits (size, runs, social, home, water) and what it gives when taken | a method's take table is generated from the kinds' traits, never written per kind |
+| wild | gear | what is laid in set gear and how many pieces still fish | set_state (from things) |
 | woods | herding | which parcels have beasts on them tonight | young growth does not regrow under grazing |
 | woods | weather | whether there is a gale at a place tonight | a gale throws trees |
 | woods | land | stocks on a parcel with draw and add, and the cover | the woods keep their trees there |
@@ -475,52 +475,52 @@ State and bookkeeping declared on a kernel type, by the feature that authors it.
 | **blueprints** | What can be raised as a new building: a kind of room in a structure, or a camp, with its materials, work, trade and what it comes fitted with. | 4 | 13 | building 4 | building, acts, knowledge, prompt |
 | **clearing** | By cover: the work a unit of size takes to clear to a field, the fertility the new field starts at, and the work to clear to built ground. | 5 | 4 | land 4 | acts, farming, land |
 | **craft_classes** | The learning class of a craft (simple, practised or skilled), which sets its odds untaught, its extra materials, the score a level takes and its range of skill. | 31 | 2 | wild 14, processing 8, gear 6, waters 3 | knowledge, livelihoods |
-| **crafts** | One way of doing something with a verb (a craft, a recipe, a way of building or a modifier of an act): where it is done, what it takes, what it gives, and how it is learned. | 98 | 43 | farming 15, gear 26, building 8, goods 10, processing 12, land 8, life 5, wild 4, herding 4, woods 2, things 2, waters 1, stores 1, acts 1 | acts, knowledge, prompt, livelihoods, perception |
+| **crafts** | One way of doing something with a verb (a craft, a recipe, a way of building or a modifier of an act): where it is done, what it takes, what it gives, and how it is learned. | 98 | 43 | farming 15, gear 26, building 8, goods 11, processing 12, land 8, life 5, wild 4, herding 4, woods 2, perception 2, waters 1, acts 1 | acts, knowledge, prompt, livelihoods, perception |
 | **crops** | A crop family that can be sown: its seed and yield, how it grows by season, what it takes from and gives back to the soil. | 4 | 16 | farming 4 | farming, herding, wild, knowledge, world_build, perception |
 | **day_steps** | the day as scheduled events: each with the minute it stands at, the journal step it runs in and its function | 13 | 4 | day 13 | play, record, kernel |
-| **decay** | A class of goods by how they keep: the factor on spoiling in the open dry, in the open wet, buried, in the warm season and frozen, and what it turns into. | 10 | 8 | goods 10 | goods, stores, day |
+| **decay** | A class of goods by how they keep: the factor on spoiling in the open dry, in the open wet, buried, in the warm season and frozen, and what it turns into. | 10 | 8 | goods 10 | goods, day |
 | **fences** | A kind of fence round a parcel: what a whole one takes, the chance a herd gets through it by its condition, whether it decays and what mending keeps it. | 2 | 9 | land 2 | land, farming, herding, wild, world_build |
-| **fittings** | One kind of fitting put into a building: what it costs to make, the floor it takes, what it holds or lets be done, and how it wears. | 16 | 30 | building 9, stores 6, processing 1, herding 1, wild 1 | building, stores, processing, acts, herding, livelihoods, prompt |
+| **fittings** | One kind of fitting put into a building: what it costs to make, the floor it takes, what it holds or lets be done, and how it wears. | 16 | 30 | building 9, goods 6, processing 1, herding 1, wild 1 | building, goods, processing, acts, herding, livelihoods, prompt |
 | **forest_kinds** | A kind of woodland: how much standing timber, young growth and dead wood a unit of size bears, and how fast trees and young growth come back. | 4 | 6 | woods 4 | woods, world_build, prompt |
-| **founder_lines** | A line of lore a founder starts with: a template in the person's voice, filled from the world as built, dropped where it would be false, at most 40 words. | 185 | 8 | wild 45, farming 11, herding 8, processing 14, building 8, gear 14, woods 6, stores 5, households 6, livelihoods 22, knowledge 3, weather 3, roads 2, book 2, body 1, land 2 | prompt, livelihoods, memory, world_build |
+| **founder_lines** | A line of lore a founder starts with: a template in the person's voice, filled from the world as built, dropped where it would be false, at most 40 words. | 185 | 8 | wild 45, farming 11, herding 8, processing 14, building 8, gear 14, woods 6, goods 5, households 6, livelihoods 22, knowledge 3, weather 3, roads 2, book 2, body 1, land 2 | prompt, livelihoods, memory, world_build |
 | **gear_lives** | How a made thing wears out: what its use is counted in, how many uses it has, how fast it rots wet and dry, whether and with what it is mended. | 22 | 7 | gear 22 | gear, goods, wild |
 | **given_names** | A given name a child or a generated person may be given, by sex. | 120 | 2 | life 120 | life, world_build |
-| **goods_kinds** | Named kinds of goods a rule may speak of (fish, fuel, keeping food), each a list of items, and the other words people use for goods. | 22 | 3 | book 7, goods 15, wild 2, stores 1 | book, prompt |
+| **goods_kinds** | Named kinds of goods a rule may speak of (fish, fuel, keeping food), each a list of items, and the other words people use for goods. | 22 | 3 | book 7, goods 16, wild 2 | book, prompt |
 | **holdings** | A piece of working capital a household can hold and keep: which crafts work it, which specialism goes with it, how it is mended, and how to find it in a world. | 9 | 7 | building 6, farming 2, herding 1 | livelihoods, prompt |
 | **hook_points** | the points at which the core calls every installed package: each named, with the arguments it is called with, checked at load against the package's function | 8 | 4 | acts 7, day 6, perception 6, building 3, goods 5, life 1, claims 1, land 4, kernel 0 | kernel, acts, day, perception, building, goods, world_build |
-| **items** | One kind of good: its weight, how much it feeds, how it keeps, and what it can be used as (fuel, fodder, a tool, a weapon, a way to carry, a shelter). | 75 | 24 | gear 22, processing 16, goods 14, farming 11, woods 4, stores 4, land 2, herding 2, wild 2 | goods, stores, body, acts, exchange, perception, prompt, herding, wild |
-| **keeping_classes** | Goods grouped by what they meet where they lie: cured goods, goods flies come to, goods the warm season spoils, nuts. | 4 | 2 | stores 4 | stores, wild |
+| **items** | One kind of good: its weight, how much it feeds, how it keeps, and what it can be used as (fuel, fodder, a tool, a weapon, a way to carry, a shelter). | 75 | 24 | gear 22, processing 16, goods 18, farming 11, woods 4, land 2, herding 2, wild 2 | goods, body, acts, exchange, perception, prompt, herding, wild |
+| **keeping_classes** | Goods grouped by what they meet where they lie: cured goods, goods flies come to, goods the warm season spoils, nuts. | 4 | 2 | goods 4 | goods, wild |
 | **landmarks** | A kind of landmark on a road's stretch: what it is called, the trouble it can give and what crossing anyway costs, how likely parties meet there, and whether it is a good place to stop. | 8 | 10 | roads 8 | roads, herding, perception, memory |
 | **livelihoods** | A way a household lives: the crafts its members know by band, its specialisms, the capital it is likely to hold, what it needs and gives, and the ids of the lines its founders are told. | 15 | 12 | livelihoods 15, waters 2, wild 3, farming 2, herding 1, processing 2, building 2, woods 2, gear 2, exchange 1, prompt 15 | livelihoods, prompt, world_build, play |
-| **night_parts** | the parts of the night in order, each a function handed one night's context | 22 | 3 | weather 1, conflict 1, roads 1, body 3, building 4, processing 2, life 2, stores 2, land 1, knowledge 1, farming 1, gear 1, exchange 1, day 1, woods 1, wild 1 | day |
-| **noticing** | The factors of the one noticing rule: for each factor (presence, attention, carry by sense, reach, the eye), its named cases and their multipliers. | 18 | 4 | perception 18 | perception, things, conflict, roads, wild, herding |
-| **physics** | the engine's parameter block: 40 named groups of numbers a world file may override; not content rows but calibration, listed here by the feature that would own each group | 40 | 4 | body 12, building 7, farming 4, perception 4, knowledge 2, land 2, day 2, herding 1, wild 1, conflict 1, memory 1, goods 1, things 1, processing 1 | every feature, world specs (overrides) |
-| **primitives** | the named changes of state that apply can make: each with its function and which of its arguments are things whose place is checked | 44 | 3 | goods 5, land 3, farming 3, herding 2, households 4, claims 3, body 1, life 2, roads 4, knowledge 1, things 1, building 1, exchange 2, agreements 3, wild 1, book 1, gear 5, kernel 2 | kernel |
-| **processes** | One way goods wait and become other goods: what goes in and comes out, how many nights, what must hold each night, the vessel and the fuel. | 6 | 16 | processing 6 | processing, stores, perception, book |
+| **night_parts** | the parts of the night in order, each a function handed one night's context | 22 | 3 | weather 1, conflict 1, roads 1, body 3, building 4, processing 2, life 2, goods 2, land 1, knowledge 1, farming 1, gear 1, exchange 1, day 1, woods 1, wild 1 | day |
+| **noticing** | The factors of the one noticing rule: for each factor (presence, attention, carry by sense, reach, the eye), its named cases and their multipliers. | 18 | 4 | perception 18 | perception, conflict, roads, wild, herding |
+| **physics** | the engine's parameter block: 40 named groups of numbers a world file may override; not content rows but calibration, listed here by the feature that would own each group | 40 | 4 | body 12, building 7, farming 4, perception 5, knowledge 2, land 2, day 2, herding 1, wild 1, conflict 1, memory 1, goods 1, processing 1 | every feature, world specs (overrides) |
+| **primitives** | the named changes of state that apply can make: each with its function and which of its arguments are things whose place is checked | 44 | 3 | goods 5, land 3, farming 3, herding 2, households 4, claims 3, body 1, life 2, roads 4, knowledge 1, perception 1, building 1, exchange 2, agreements 3, wild 1, book 1, gear 5, kernel 2 | kernel |
+| **processes** | One way goods wait and become other goods: what goes in and comes out, how many nights, what must hold each night, the vessel and the fuel. | 6 | 16 | processing 6 | processing, goods, perception, book |
 | **prompt_core** | A line of the frame told to everyone: one plain statement of how life goes, with the condition under which a world drops or changes it. | 12 | 4 | day 2, body 2, building 1, life 1, claims 1, households 1, knowledge 1, perception 1, memory 1, roads 1, acts 1 | prompt |
-| **rate_clocks** | every rate in the data with the clock it is on (day, year, life, use, event, capital), matched by a path pattern | 47 | 2 | goods 4, stores 2, building 8, farming 4, herding 7, woods 5, land 2, body 4, knowledge 4, processing 3, wild 1, gear 3 | kernel, tests |
+| **rate_clocks** | every rate in the data with the clock it is on (day, year, life, use, event, capital), matched by a path pattern | 47 | 2 | goods 6, building 8, farming 4, herding 7, woods 5, land 2, body 4, knowledge 4, processing 3, wild 1, gear 3 | kernel, tests |
 | **registries** | the slots a package's manifest may fill with entries the core joins or orders: each slot with whether its key is unique and what an entry must be | 12 | 4 | kernel 12 | kernel, acts, day, world_build, perception, building, book, livelihoods |
 | **resources** | A stock that a parcel can hold and a craft can draw down: how it renews, its low and high amounts at seeding, and whether people remember where it was. | 11 | 7 | woods 4, wild 4, land 2, waters 2, herding 2 | land, acts, world_build, wild, woods, herding |
 | **rule_kinds** | The kinds of standing rule a book may hold, and the fields each must carry. | 6 | 2 | book 6 | book, prompt |
-| **seed_steps** | the steps by which a spec becomes a world's state, in order | 17 | 3 | land 1, roads 1, building 2, herding 1, households 3, body 2, claims 1, farming 1, things 1, agreements 1, knowledge 1, stores 1, book 1, waters 1, wild 2 | world_build |
-| **set_gear** | For each way of setting gear at a spot: the item laid, how many one setting lays at most, and its words. | 4 | 5 | wild 4 | wild, gear, things |
-| **shown_to** | A named condition on a person that an act's face cites to say who is shown it (grown, a head, one with set gear standing). | 9 | 2 | life 3, households 3, things 1, wild 1, prompt 1 | prompt, acts |
+| **seed_steps** | the steps by which a spec becomes a world's state, in order | 17 | 3 | land 1, roads 1, building 2, herding 1, households 3, body 2, claims 1, farming 1, perception 1, agreements 1, knowledge 1, goods 1, book 1, waters 1, wild 2 | world_build |
+| **set_gear** | For each way of setting gear at a spot: the item laid, how many one setting lays at most, and its words. | 4 | 5 | wild 4 | wild, gear, perception |
+| **shown_to** | A named condition on a person that an act's face cites to say who is shown it (grown, a head, one with set gear standing). | 9 | 2 | life 3, households 3, perception 1, wild 1, prompt 1 | prompt, acts |
 | **sightings** | Things a household may have noticed that a rule's condition can name (the run, frost, the river rising, rats), with the words that count as having noticed each. | 4 | 3 | wild 2, weather 1, waters 1 | book |
 | **signs** | A thing that can be noticed about a field, a crop, a herd, a fence, a slaughter or a drive: when it holds, by which sense, how plain it is, and the words. | 109 | 11 | farming 57, herding 59 | perception |
 | **signs_made** | Building's rows of the shared signs table (tables/signs.yaml): what a building shows, each row a condition, a sense, a chance or plainness, tags and words. | 62 | 1 | building 62 | perception |
 | **signs_roads** | The roads' rows of the shared signs table: what a traveller may notice on a stretch each night, each row a condition, a sense, a chance or plainness, tags and words. | 88 | 8 | roads 88 | perception, roads |
 | **spells** | A spell of weather over the region: the chance of each kind of day within it, and which of the scheduler's day types counts as which spell. | 5 | 3 | weather 5 | weather, roads, farming, wild |
-| **store_containers** | A counted container kept in a store (sack, basket, chest, salting tub, barrel): what it holds, the floor it takes, the risks it removes, its exposure to vermin, its words. | 5 | 8 | stores 5 | stores, building, gear |
-| **store_spaces** | A place goods lie inside a building (a fitting or a floor): how much it holds, what goods it takes, which risks it removes or adds, and how open it is to vermin. | 8 | 8 | stores 8 | stores, building, wild |
+| **store_containers** | A counted container kept in a store (sack, basket, chest, salting tub, barrel): what it holds, the floor it takes, the risks it removes, its exposure to vermin, its words. | 5 | 8 | building 5 | building, gear |
+| **store_spaces** | A place goods lie inside a building (a fitting or a floor): how much it holds, what goods it takes, which risks it removes or adds, and how open it is to vermin. | 8 | 8 | building 8 | building, wild |
 | **terrains** | The terrain of a road's stretch: how much it lets sight and sound through and how likely two parties on it are to meet. | 7 | 4 | roads 7 | roads, weather, perception |
 | **tiers** | How finely a building is finished (plain, fine, rich, grand): the factor on materials and work, and its words. | 4 | 4 | building 4 | building, perception |
 | **verbs** | the acts a person can name in a reply: one row a verb, with its arguments, cost, manual line, the world condition it needs, its interface faces and its handler | 40 | 8 | acts 6, goods 2, exchange 3, agreements 1, claims 4, households 10, herding 1, body 1, roads 1, perception 1, knowledge 2, conflict 2, building 4, book 1, life 1 | acts, prompt, perception, play, book, day |
-| **weather_kinds** | A kind of day's weather as the rest of the engine knows it: what it lets sight and sound through, whether it wets what lies out, whether it is loud, and its words. | 6 | 6 | weather 6 | weather, roads, perception, stores, processing, building, farming, wild |
+| **weather_kinds** | A kind of day's weather as the rest of the engine knows it: what it lets sight and sound through, whether it wets what lies out, whether it is loud, and its words. | 6 | 6 | weather 6 | weather, roads, perception, goods, processing, building, farming, wild |
 | **wild_crafts** | the wild's plain rows for the shared crafts table: gathering wild food, making clappers and a horn, leaching acorns, burning the stubble, and eight modifier rows that shape a hunt (range, with whom, looking for, leading a beast) | 13 | 1 | wild 13 | acts, knowledge, prompt |
 | **wild_diseases** | one row per disease: its wild hosts and how it rises and wanes among them, the kept herds it crosses to, its course, deaths and effect on milk | 4 | 5 | wild 4 | wild, herding, perception, prompt |
 | **wild_foods** | the foods of the food web: each a stock or a seasonal pulse with a capacity, growth by season and quality; and which parcel stocks stand for it on a village's own land | 20 | 9 | wild 20 | wild |
 | **wild_gear_words** | the words for set gear and for a beast's condition: each set method's singular, plural and loose names, every phrase a person may use for it, and the words for how fat an animal is | 4 | 3 | wild 4 | acts, perception, prompt |
-| **wild_items** | the wild's rows for the shared items table: hen, cat, egg, the wild plant foods, acorn meal, antler, beaver pelt, castoreum, clappers, horn | 19 | 1 | wild 19 | goods, stores, prompt |
+| **wild_items** | the wild's rows for the shared items table: hen, cat, egg, the wild plant foods, acorn meal, antler, beaver pelt, castoreum, clappers, horn | 19 | 1 | wild 19 | goods, prompt |
 | **wild_kinds** | one row per kind of wild animal: its biology for the food web, what it is like to hunt, what it gives when taken, how it gets into buildings, and its legend if it has one | 18 | 13 | wild 18 | wild, world_build, perception, prompt |
 | **wild_loads** | one row per pest or other fast kind kept as a level, not a count (slugs, aphids, ladybirds, moles, leatherjackets, fungi): its ground, weather drivers, what it harms or feeds, and the words for it | 6 | 10 | wild 6 | wild, farming, perception |
 | **wild_markers** | the calendar markers the year's warmth brings (blackthorn, swallows, cuckoo, frogspawn, oak and ash, may, first frost): when each comes, what an ordinary year is, the lore, and its sign rows | 7 | 6 | wild 7 | wild, perception, prompt |
@@ -530,16 +530,16 @@ State and bookkeeping declared on a kernel type, by the feature that authors it.
 | **wild_scares** | what a watcher scares with (fire, clappers, horn; and the dog, herders, a bare watch): what it uses and burns, and the words for it | 6 | 6 | wild 6 | wild, perception |
 | **wild_signs** | what the wild shows people: sign rows (who can read it, sense, strength, how long it lasts, text, condition) grouped by what they are about: a kind's traces and raids, presence, what was eaten, pests, sickness, the runs and the river, what a hunter or worker notices, how a kill is read | 117 | 7 | wild 117 | perception |
 | **wild_weir_parts** | the parts of a weir a builder may name (a section, a timber section, a stone footing, an upgrade) and the words for them and for its gap | 4 | 3 | wild 4 | wild, building, acts |
-| **yield_kinds** | the kinds of yield a craft's row may name, each with the handler that turns one act of work into what came of it | 25 | 3 | land 5, wild 10, farming 11, herding 3, things 2, building 2, processing 1 | acts, capacity tools |
+| **yield_kinds** | the kinds of yield a craft's row may name, each with the handler that turns one act of work into what came of it | 25 | 3 | land 5, wild 10, farming 11, herding 3, perception 2, building 2, processing 1 | acts, capacity tools |
 
 ## Level 5: webs
 
 | Web | Status | Carries | Along | Step | Emitters |
 |---|---|---|---|---|---|
-| **sight** | partial | copy | within a place only: from a sign's parcel to where the observer was that day (the parcel itself, one crossed, next door, elsewhere at the place). Not by steps: sight has four presence cases, not a distance. Between places: no. | the cover's base sight (a wood hides, a field shows); felled ground; a crop grown high; smoke on the parcel; the day's weather (rain, falling snow, fog); night (moon or dark); lying snow hiding things on the ground; hiding of a thing; the observer's eye for the land | weather, land, farming, herding, building, roads, wild, things, body, life, conflict |
+| **sight** | partial | copy | within a place only: from a sign's parcel to where the observer was that day (the parcel itself, one crossed, next door, elsewhere at the place). Not by steps: sight has four presence cases, not a distance. Between places: no. | the cover's base sight (a wood hides, a field shows); felled ground; a crop grown high; smoke on the parcel; the day's weather (rain, falling snow, fog); night (moon or dark); lying snow hiding things on the ground; hiding of a thing; the observer's eye for the land | weather, land, farming, herding, building, roads, wild, goods, body, life, conflict |
 | **sound** | exists | copy | the parcel graph inside a place (next_to), by steps from where the hearer was today, or from where they sleep at night. Not between places. | falls by steps: 0.5, 0.45, 0.2, 0.1, 0.05 from the fifth step on; times the cover's base sound, the weather (rain and wind when the climate runs), night, and masking by something loud at the hearer's place (very loud 0.3, loud 0.6); a plain loud sound (own at least 1) is not masked | conflict, herding, building, farming, wild, roads, life |
-| **smell** | partial | copy | the parcel graph inside a place, by steps (0.5, 0.3, 0.12, 0.05, then nothing) | distance in steps only. Weather, night, cover and wind do not change it (visibility returns 1 for smell). | herding, building, things, wild, farming, land |
-| **touch_and_traces_at_a_spot** | exists | copy | none: read only on the spot (touch reaches 0 steps) or by coming to where the thing lies | time: a record on the parcel or building is read for a set number of days (a fight 1, a hunting kill 1, a fire 3, a break 2, a raid or theft 1); a thing left lying stays until it rots, is taken or is buried | conflict, wild, herding, building, life, things, processing |
+| **smell** | partial | copy | the parcel graph inside a place, by steps (0.5, 0.3, 0.12, 0.05, then nothing) | distance in steps only. Weather, night, cover and wind do not change it (visibility returns 1 for smell). | herding, building, goods, wild, farming, land |
+| **touch_and_traces_at_a_spot** | exists | copy | none: read only on the spot (touch reaches 0 steps) or by coming to where the thing lies | time: a record on the parcel or building is read for a set number of days (a fight 1, a hunting kill 1, a fire 3, a break 2, a raid or theft 1); a thing left lying stays until it rots, is taken or is buried | conflict, wild, herding, building, life, goods, processing |
 | **signs_along_a_road** | exists | copy | a road's stretches (leads_to): tracks, ruts, ashes and the marks of a fight are left at a stretch and read by later parties on that same stretch; a party is seen from the same stretch coming the other way; a party on the last stretch in is seen from the village | fades by days to nothing over the kind's life; tracks three times plainer in lying snow; the stretch's terrain and weather for sight; no reading from one stretch to the next | roads, herding, conflict |
 | **night_calls** | exists | copy | within a place: from the building where it happens to sleepers inside, a watcher, a dog, and neighbours by sound over the parcel graph. A shout of alarm wakes the house. Not between places. | the night's sound and sight; distance in steps from where each person sleeps; the event's fuse (how long before it is over) sets how many acts a woken person gets | conflict, roads |
 | **weather** | exists | none: not a web. A fact of the place, read down by everything at it. | none. Each place has its day's values (temperature, the night's low, rain, wind strength, fog, storm) and a label; a parcel reads its place's; a road reads a place's. | none | weather |
@@ -572,19 +572,20 @@ State and bookkeeping declared on a kernel type, by the feature that authors it.
 | **day_record** | exists | one working dict for the day, made blank at dawn, into which verbs write what was declared (who travels, teaches, attacks, sleeps where) for the settle step and the night to read; 43 declared keys owned by 14 features | verbs write; settle, the night, perception and labour read |
 | **requirements_check_at_load** | proposed | each feature declares what it requires of others (a kind of stock must give a dry mass; a building must answer whether a fire is lit) and the load fails with the missing requirement named, before any world is built | every feature's requires list in this map |
 | **content_tables_from_features** | proposed | a shared content table (items, crafts, fittings, signs, verbs) is the sum of the rows each feature contributes, assembled at load, checked for clashes and for references that do not resolve, then frozen into the journal | every table file in this map with contributors |
+| **may_use** | proposed | the one question the floor may ask about ownership: may this person use, enter or take from this thing. Society answers it when loaded (claims, households); with no society loaded the answer is yes. Physics asks nothing else of society (DA-5). | acts (take, move, work on a thing), building (overflow, the sort), herding, wild (set gear), processing |
 
 ## Level 5: the order of the day
 
 | Step | Minute | Runs, in order |
 |---|---|---|
 | week's stop | 0 | play: stop the run before dawn if the week's model use is spent (not on a replay) |
-| dawn | 360 | day: set the day, empty the events, make the day record blank; herding: a scripted incident: a herd strays into a crop; life: a scripted death in the night; processing: a scripted fire in a building; stores: goods left at a house yesterday are found by its household; life: growing up, coming of age, succession; roads: travellers due come in (with herding: their beasts; land: the way learnt and worn); wild: the packages' dawn hook; weather: the spec's scripted signs for the day; perception: each person's dawn |
-| decide | 370 | prompt: each acting person's system prompt and turn message; households: a meeting called for this morning is added to the message; prompt: those who planned at the hearth are not asked unless something new has come; play: everyone asked at once (model, bot, record or person); acts: a reply field put among the acts is moved back; memory: notes, pins and forgets in the reply; book: rules in the reply |
-| talk.0 | 380 | day: speech, messages and explanations delivered (talk has no feature); exchange: offers made; knowledge: a craft explained; a place or craft first heard of; play: one wave of answers from those woken; memory: notes in the answers; book: rules in the answers; households: the morning meeting: up to three rounds, offers witnessed, plans given again |
+| dawn | 360 | day: set the day, empty the events, make the day record blank; herding: a scripted incident: a herd strays into a crop; life: a scripted death in the night; processing: a scripted fire in a building; goods: goods left at a house yesterday are found by its household; life: growing up, coming of age, succession; roads: travellers due come in (with herding: their beasts; land: the way learnt and worn); wild: the packages' dawn hook; weather: the spec's scripted signs for the day; perception: each person's dawn |
+| decide | 370 | prompt: each acting person's system prompt and turn message; talk: a meeting called for this morning is added to the message; prompt: those who planned at the hearth are not asked unless something new has come; play: everyone asked at once (model, bot, record or person); acts: a reply field put among the acts is moved back; memory: notes, pins and forgets in the reply; book: rules in the reply |
+| talk.0 | 380 | talk: speech, messages and explanations delivered; exchange: offers made; knowledge: a craft explained; a place or craft first heard of; play: one wave of answers from those woken; memory: notes in the answers; book: rules in the answers; talk: the morning meeting: up to three rounds, offers witnessed, plans given again |
 | work | 420 | day: scripted acts first; a shuffled order drawn for the day; wild: the plans read for hunting parties (day.plans hook); life: each one's units for the day; acts: each act's cost, then the act, one each in turn; wild: a package's own cost of an act (day.act_cost hook); book: spare units: own rules, the fallback, the household's chores; prompt: those too heavy to set off are asked what to leave; wild: the parties' hunts settled (day.after_acts hook); knowledge: lessons matched and given; roads: those who set off this morning walk; a one-day road brings them in; land: each one's day as a chain of parcels |
 | evening | 1140 | perception: the day's noticing, shown at the hearth; roads: those due by nightfall come in; prompt: the evening's message for those called to a hearth; play: one call each, then one more for those asked something; exchange: the evening's acts and answers applied; memory: memory folded into the evening where the world asks for it |
 | work closed | 1170 | body: the day's work counted: its food, tiredness, the walk |
-| settle | 1200 | life: partnerships both chose; the children's work; agreements: agreements settled; households: joins matched with admits; conflict: thefts seen or not; stores: today's gifts kept to be found at dawn |
+| settle | 1200 | life: partnerships both chose; the children's work; agreements: agreements settled; households: joins matched with admits; conflict: thefts seen or not; goods: today's gifts kept to be found at dawn |
 | nightfall | 1260 | roads: those leaving set off on their first stretch (herding: a pack ox; life: infants carried); roads: the roads' night; conflict: the urgent events planned and their calls made; day: the night's record opened |
 | night: <part> | 1261 to 1284 | day: the 24 night parts below, one event each, in order |
 | night's record | 1300 | conflict: the urgent events kept on the record; roads: the roads' night kept on the record; perception: what was noticed since the evening; prompt: each person's night lines; record: the day's turns written to the run's files; perception: each person's day closed in their store |
@@ -604,9 +605,9 @@ State and bookkeeping declared on a kernel type, by the feature that authors it.
 | meals | book: the order of the meal, what first, what held back; body: each eats by need from hands, stores, carers; fed, short or missed; the cold's fall; life: a child's or a pregnancy's ration |
 | starvation | body: a chance of death after three nights missed; life: the death and who is told |
 | life | life: conception, births, the young, old age |
-| spoilage | stores: each store's keeping rates; things: a dead beast's flesh by its size; goods: goods lost by condition in every container, and what they become |
+| spoilage | goods: each store's keeping rates; life: a dead beast's flesh by its size; goods: goods lost by condition in every container, and what they become |
 | lots | processing: lots done after their nights |
-| going off | stores: what went off in a store, kept for its smell in the morning |
+| going off | goods: what went off in a store, kept for its smell in the morning |
 | camps fall | building: a camp falls in after its nights |
 | breaks | building: breaks by structure; wear and damage by the weather |
 | growth | land: stocks come back by their renewal rules, with the place's weather |
@@ -982,6 +983,8 @@ State and bookkeeping declared on a kernel type, by the feature that authors it.
 - Overflow asks claims which other store is the same household's. That is physics asking whose something is; the caller (society) could say where the rest goes.
 - The stalls fitting carries herding's numbers (fodder, dung, ground) and the owl hole is the wild's; a fitting's row can be owned by another feature while building owns putting it in.
 - Lines and descriptions are marks left for others to read; the map has a mark family (traces). Should writing be its own small feature rather than building's?
+- From stores (dissolved): the sort reads the household's book and its claims to decide where goods lie. Could society hand the keep rules in, so the physical sort never asks whose the building is?
+- From stores (dissolved): two generations of store rules are in the tables (the older weights and stacking in data.py, the newer spaces and containers); room_for still uses the older for some goods.
 
 **feature claims**
 
@@ -1052,6 +1055,7 @@ State and bookkeeping declared on a kernel type, by the feature that authors it.
 - The take verb does four things by what it is pointed at: takes from a store, takes from a heap or a body (looking for it first), lifts set gear, and decides whether that was robbery. The last three belong to things, the wild and conflict.
 - Food crafts made at a fitting (grinding, milling, baking, cheese, smelting, coin, boiling salt) have no feature of their own; they are counted to goods for want of a home. Should there be a feature for cooking and smithing, or do they go with the fitting's owner?
 - Raw materials each feature yields (timber, stone, grain, milk) are rows of the one items table in the core; each should be contributed by the feature that produces it.
+- From stores (dissolved): the night loop that spoils goods is in the core and treats stores, lots, carcasses and set traps case by case. Spoiling should be goods' one operation that the others give rates to.
 
 **feature herding**
 
@@ -1138,6 +1142,7 @@ State and bookkeeping declared on a kernel type, by the feature that authors it.
 - Touch is a fourth sense in the rows (over 40 rows: cold, wet, a blow, the spade's work) but only sight, sound and smell are named in the design; touch never carries beyond the spot.
 - The day's working record lists a key 'heard' that no code writes; what a person heard is kept in their mind's today instead. The key can be retired.
 - The place view (Here) has about 150 methods, most of them one-line passes to things, the book, claims and the wild; it is the engine's permission wall rather than perception. Should it be the kernel's?
+- From things (dissolved): things.py still holds four matters in one file (noticing, descriptions, the dead, set gear in words); the map places the file here and the dead's and set gear's operations and queries with life and the wild.
 
 **feature play**
 
@@ -1177,20 +1182,11 @@ State and bookkeeping declared on a kernel type, by the feature that authors it.
 - A landmark's standing trouble (a bridge down) is a field nothing in the engine sets; all live trouble comes from the weather. Is a bridge meant to be a made thing that can fall and be mended?
 - Wild food gathered at a stop on the road is created from nothing (no stock is drawn), unlike gathering at a parcel.
 
-**feature stores**
+**feature talk**
 
-- Stores answers questions but changes nothing itself: the night loop that spoils goods is in the core and treats stores, lots, carcasses and set traps case by case. Should spoiling be one operation of stores (or goods) that the others give rates to?
-- The sort reads the household's book and its claims to decide where goods lie. Could society hand the keep rules in, so that the physical sort never asks whose the building is?
-- Two generations of store rules are in the tables: the older weights and stacking (STORES, SPACE in data.py) and the newer spaces and containers. Building's room_for still uses the older for some goods.
-- Vermin's effect on illness is answered here but is the wild's quantity and life's rule.
-
-**feature things**
-
-- The noticing rule (how likely one person is to see something at a spot) is used for thefts, herds and wild animals as well as things. It reads as perception's, not as a rule about things.
-- Everything about the dead in this file (freshness, flesh, bones, graves, burial work) would move to life, which already owns the dead's fields; things would keep only heaps and caches.
-- The file that writes set gear's state (sprung, iced, caught, robbed) sits in the core beside goods, but every caller is the wild. It is placed under things only because it must be placed once; it should go to the wild, with gear writing its own part (what is laid).
-- Whether taking from set gear is robbery is answered here from who set it and which household they were of then. That is a claim in all but name.
-- Knowing of a thing is written to a person's mind by this feature (remember, look, search). By the realm rule that write is memory's.
+- Say and tell are not verbs in the table: speech is a field of a person's reply, handled in day.py. Should talk own a verb, or stay a part of every reply?
+- A meeting is stored as a field on the parcel or building where it is held. It is talk's state and should be its own record.
+- Is talk society's or the mind's? It changes almost nothing in the world; it moves words between minds.
 
 **feature waters**
 
@@ -1207,6 +1203,11 @@ State and bookkeeping declared on a kernel type, by the feature that authors it.
 - Visibility is answered here but is a rule of perception built from land, woods, farming and events: environment.py reads the standing crop, the day's events (smoke, fights, mills) and the trees' stock.
 - Storms have a position, a track and a radius and move across the map: the only moving thing in the weather, and a candidate web (spread) if weather ever damages things directly.
 
+**feature webs**
+
+- Which of the 13 are true webs? By the agreed design only four things propagate (water, the senses, adjacency spread, contact); weather is a fact at a place, not a web, and herds wandering is movement of a thing.
+- Within the day or once a night: the senses must be answered inside the day's steps, which makes the web a query as much as a step.
+
 **feature wild**
 
 - The wild's night is one fixed sequence of about fifteen steps in one function, and several steps depend on the one before (the flock's share of the crop is kept back for its raid, then grazed if no raid came). Should each be a declared step with its order stated?
@@ -1222,6 +1223,7 @@ State and bookkeeping declared on a kernel type, by the feature that authors it.
 - The founders' lore imports nine of the wild's tables. If lore were rows the wild contributes, the prompt would not need to know the wild's tables.
 - The bot for river households knows the household book, salt pans, smokehouses and firewood: it is a livelihood (society and several features), not part of the wild.
 - Traces left by raiding animals are kept in the wild's own record, not as traces; whether something lay at a door, or a field was hit, is kept only so a sign can show it. A general mark type would hold all of them.
+- From things (dissolved): whether taking from set gear is robbery is answered from who set it and which household they were of then. That is a claim in all but name.
 
 **feature woods**
 
@@ -1642,7 +1644,11 @@ State and bookkeeping declared on a kernel type, by the feature that authors it.
 
 - Today the core tables are literals in data.py and only two packages (woods, wild) contribute rows; the verb table has a faces slot only.
 - Order matters today (a row added after a named row, late layers) because prompts list rows in table order; the assembled table needs a declared order.
+
+**mechanism may_use**
+
+- Ownership is also kept on things outside claims (a heap's by, a set's household and crew, a carcass's holders, a lot's by and household); each would become a claim for the one question to be enough.
 - (the day) The order rules above are read off the code and its comments; none is declared, so nothing fails if a part is moved. Which should be declared as 'after' constraints on the parts?
 - (the day) The 'fields' night part runs farming, herding and land's ways in a fixed interleaving inside one function; should it be four parts?
-- (the day) Talk and the morning meeting run inside the talk.0 step but have no feature; listed under day and households here.
+- (the day) Talk and the morning meeting run inside the talk.0 step but had no feature in code; they are the proposed talk feature here.
 - (the day) Fires in the open and house fires are computed in night.py; listed under building, though a fire in the open is for someone with no building.

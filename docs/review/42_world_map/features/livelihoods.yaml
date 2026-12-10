@@ -1,5 +1,6 @@
 feature: livelihoods
 realm: mind
+role: feature
 what: "Livelihoods and holdings as data, and the fill that gives a world's founders their crafts, skills, keepers, gear and lines before the world is built."
 status: core
 today:
@@ -16,7 +17,7 @@ queries:
   livelihood_line: {of: person, gives: "the sentence 'You live by ...' with a specialism, a holding kept and a second living", askers: [prompt]}
   band_levels:     {of: person, gives: "the level and skill a band (expert, capable, broad) gives in a craft, by a keyed draw", askers: [world_build]}
   rows:            {of: run, gives: "the livelihood and holding rows themselves", askers: [prompt, play]}
-reads: [body.born, body.stage, person.role, households.members, building.monument, building.fittings, parcel.cover, parcel.holder,
+reads: [body.born, body.stage, person.role, households.members, building.monument, building.fittings, parcel.cover, claims.holders,
         claim.claimant, herd.kind, container.goods, life.lifespan]
 requires:
   - {of: "the crafts table", need: "every craft a row names, and each craft's learning class", why: "bands are lists of crafts; skill is placed in the class's range"}

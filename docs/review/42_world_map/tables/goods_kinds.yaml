@@ -7,7 +7,7 @@ row:
   kind:     {type: text, required: true, what: "the kind's name, or a word people write"}
   items:    {type: "list of items", required: false, what: "the items of the kind (KIND_GOODS)"}
   means:    {type: "an item or a kind", required: false, what: "what a loose word stands for (GOOD_SYNONYMS: 'eels' is fish, 'wood' is firewood)"}
-contributors: {book: 7, goods: 15, wild: 2, stores: 1}
+contributors: {book: 7, goods: 16, wild: 2}
 consumers: [book, prompt]
 open:
   - "Packages already add to these kinds through a slot (the wild adds 'wild food' and its fresh goods); grain comes from the stores' list. The kinds are properties of items and could be a column on the items table."

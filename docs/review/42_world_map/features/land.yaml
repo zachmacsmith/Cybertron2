@@ -1,5 +1,6 @@
 feature: land
 realm: world
+role: mechanism
 what: "Parcels: their cover, ground, fixed properties, stocks and how stocks come back, fences, clearing, and how a place's parcels lie together."
 status: core
 today:

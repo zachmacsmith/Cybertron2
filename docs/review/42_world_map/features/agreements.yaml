@@ -1,5 +1,6 @@
 feature: agreements
 realm: society
+role: feature
 what: "Agreements and their legs: what is owed, settling it each day where payer and payee meet, arrears, release."
 status: core
 today:

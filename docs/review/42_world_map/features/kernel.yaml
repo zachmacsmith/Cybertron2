@@ -1,5 +1,6 @@
 feature: kernel
 realm: run
+role: kernel
 what: "the state and the one way to change it, place checking, keyed draws, the calendar and clocks, events and the action record, the journal, the schema, and the registries features plug into"
 status: core
 today:

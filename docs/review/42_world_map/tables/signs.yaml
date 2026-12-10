@@ -48,7 +48,7 @@ senses: {sight: "about 78 in 100 of the central rows", sound: "about 11", touch:
 contributors:                            # which feature would give the rows, counting today's central bundles and the feature folders
   wild: 320        # its own rows (about 290), HUNTED 5, CARCASS 20; shares the 43 WILD rows with land and woods
   roads: 93        # its 89 and WAY 4
-  things: 76       # THING
+  perception: 76   # THING (things dissolved; by what they show these rows are goods', life's and the wild's)
   building: 73     # BUILDING 62, FIRE 7, BROKE 4
   herding: 68      # its 59 and PASTURE 9 (grass and dung on grazed ground; arguably land's)
   farming: 57
@@ -57,7 +57,7 @@ contributors:                            # which feature would give the rows, co
   conflict: 32     # NIGHT 17, FIGHT 6, RAID 3, THEFT 3, GUARD 2, DOGS 1
   body: 27         # PERSON: hunger, wounds, load, blood on the hands (some rows are life's: with child, babies, failing with age)
   life: 8          # BURIAL 7, BIRTH 1
-consumers: [perception, conflict, roads, things, record]
+consumers: [perception, conflict, roads, record]
 open:
   - "Three shapes of sign row exist: the central shape (a condition as code), the wild's two helper shapes (the condition is the phase the row sits under), and the covers' ambient tuples. One row type would need conditions to be named, not code."
   - "A row's condition and words are code that reads a context built elsewhere (the central context reads the parcel, the crop, the herd, the weather and the day's events at once). To move a bundle to its feature, the feature must build its own context; farming, herding and building already do."

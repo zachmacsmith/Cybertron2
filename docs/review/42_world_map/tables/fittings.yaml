@@ -35,9 +35,9 @@ row:
   dung:      {type: number, required: false, what: "stalls: herding's numbers"}
   ground:    {type: number, required: false, what: "stalls: ground taken"}
   pack:      {type: "a pack's name", required: false}
-contributors: {building: 9, stores: 6, processing: 1, herding: 1, wild: 1}
+contributors: {building: 9, goods: 6, processing: 1, herding: 1, wild: 1}
 contributors_note: "building: beds, hearth, fire ring, oven, anvil, hand mill, millstones, water wheel, brine pan. Stores: bins, granary, cellar, woodshed, vault, smoke loft. Processing: smoke racks. Herding: stalls. Wild: owl hole"
-consumers: [building, stores, processing, acts, herding, livelihoods, prompt]
+consumers: [building, goods, processing, acts, herding, livelihoods, prompt]
 open:
   - "A fitting is where another feature's rule happens (milling at millstones, curing on racks, storing in bins). The row mixes building's columns (cost, floor, wear) with the other feature's (holds, process, fodder). Should each feature attach its own columns, as stores and processing already do at load?"
   - "The work fittings (oven, anvil, mills, brine pan) have no owning feature for what is made at them; they are counted to building."

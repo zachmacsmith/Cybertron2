@@ -1,5 +1,6 @@
 feature: exchange
 realm: society
+role: feature
 what: "Giving goods to a person, a household or a place, and offers: making one, taking one up, withdrawing it, its lapse."
 status: core
 today:

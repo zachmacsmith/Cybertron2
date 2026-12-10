@@ -13,6 +13,6 @@ row:
   becomes:  {type: item, required: false, what: "what the lost share turns into (fresh meat becomes rotting meat)"}
   abs:      {type: number, required: false, what: "a fixed share a night in place of a factor"}
 contributors: {goods: 10}
-consumers: [goods, stores, day]
+consumers: [goods, day]
 open:
   - "This is the rule for goods lying outside a store; inside one, stores' penalties apply instead. Two tables for one question (how fast does this good go, here)."

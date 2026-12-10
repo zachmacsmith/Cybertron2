@@ -21,5 +21,5 @@ row:
   salt:       {type: number, required: false, what: "salt per kg"}
   container:  {type: "list of items", required: false, what: "the tub or barrel salting goes into"}
 contributors: {processing: 6}
-consumers: [processing, stores, perception, book]
+consumers: [processing, goods, perception, book]
 open: []

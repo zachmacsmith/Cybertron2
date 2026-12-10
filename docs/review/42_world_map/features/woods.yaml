@@ -1,5 +1,6 @@
 feature: woods
 realm: world
+role: feature
 what: "Forest and scrub: trees, young growth and dead wood as three stocks that grow, shed, rot and blow down, and a forest thinning to scrub and back."
 status: carved
 today:
@@ -10,7 +11,6 @@ today:
     - cybertron2/engine/features/woods/package.py
     - cybertron2/engine/features/woods/rows.py
     - cybertron2/engine/rows/woods.py
-    - cybertron2/engine/fuel.py                # fuel counted in heat and burning it from stores: the fire's, not the woods' (see open)
 records: {}            # its three stocks are keys of parcel.res (wood, young, dead), not a record of its own
 day_record: {}
 registers_kinds: [parcel.forest, parcel.scrub]
@@ -19,11 +19,9 @@ operations:
   grow:            {on: parcel, changes: [parcel.res], what: "each night trees grow, young growth regrows where no beasts stand, trees shed dead wood and it rots, a gale throws trees down as dead wood"}
   leave_brash:     {on: parcel, changes: [parcel.res], what: "felling leaves a share of the timber got as dead wood on the parcel"}
   thin_or_recover: {on: parcel, changes: [parcel.cover, parcel.was], what: "a forest under two fifths of its trees becomes scrub; scrub that was forest becomes forest again above that"}
-  burn:            {on: container, changes: [], what: "fuel is used up from stores for a given heat, cheapest first, all or nothing (fuel.py; writes goods)"}
 queries:
   ready:        {of: parcel, gives: "whether there is standing timber, young growth or dead wood left to take, in words when not", askers: [acts]}
   growth_steps: {of: parcel, gives: "a night's growth of trees and young growth and what the trees shed, as pure rules (also used by the generator and the capacity model)", askers: [record, world_build]}
-  heat_of:      {of: container, gives: "the heat in a set of goods, the fuel order, and a heat in words (fuel.py)", askers: [building, body, perception]}
 reads:
   - parcel.cover
   - parcel.size

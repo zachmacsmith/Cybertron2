@@ -1,5 +1,6 @@
 feature: book
 realm: society
+role: feature
 what: "The household book and a person's own: standing rules in a fixed grammar that sort arriving goods, hold back a floor, order and share the meal, and spend spare units on chores."
 status: core
 today:
@@ -43,7 +44,7 @@ operations:
   note_against: {on: book, changes: [], what: "an act that goes against a household rule is recorded for the day"}
 queries:
   rules:        {of: book, gives: "a book's rules as read today (old records converted or dropped)", askers: [households, prompt, body]}
-  keeps:        {of: building, gives: "what a household's keep rules say lives in a building", askers: [stores, prompt]}
+  keeps:        {of: building, gives: "what a household's keep rules say lives in a building", askers: [building, prompt]}
   held:         {of: container, gives: "how much of an item in a container a keep rule holds back from eating, drawing and use; and what is free", askers: [body, goods, acts]}
   meal:         {of: person, gives: "for tonight's meal: what is eaten first, this person's share of a full meal, what to skip", askers: [body]}
   meal_order:   {of: institution, gives: "the order in which a household's people are fed when food is short", askers: [body]}
@@ -58,7 +59,7 @@ requires:
   - {of: goods, need: "a hook after goods are created in a container, and moving goods", why: "sorting arrivals by keep rules"}
   - {of: acts, need: "to run an ordinary act for a person and know its units", why: "do rules"}
   - {of: processing, need: "the state of a vessel or rack (done, in process, fire out)", why: "conditions on a process"}
-  - {of: stores, need: "room left in a store for an item", why: "keep rules move only what fits"}
+  - {of: building, need: "room left in a store for an item", why: "keep rules move only what fits"}
   - {of: perception, need: "what each person noticed today, as text", why: "the 'seen' conditions match words in what was noticed"}
   - {of: claims, need: "which buildings a household holds", why: "a rule may only name the household's own places"}
 contributes:

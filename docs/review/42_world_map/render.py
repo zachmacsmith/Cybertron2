@@ -128,10 +128,12 @@ def render(m):
     rows = []
     for n, f in m.feats.items():
         c = f.get("contributes") or {}
-        rows.append([f"**{n}**", f.get("realm", ""), f.get("status", ""), len((f.get("today") or {}).get("modules") or []), m.feature_lines(f),
+        rows.append([f"**{n}**", f.get("role", ""), f.get("realm", ""), f.get("status", ""), len((f.get("today") or {}).get("modules") or []), m.feature_lines(f),
                      len(f.get("records") or {}), len(f.get("operations") or {}), len(f.get("queries") or {}), len(f.get("reads") or []),
                      len(f.get("requires") or []), ", ".join(c.get("verbs") or []), len(f.get("open") or [])])
-    o.append(md_table(["Feature", "Realm", "Status", "Modules", "Lines today", "Records", "Operations", "Queries", "Reads", "Requires",
+    rows.sort(key=lambda r: (["kernel", "mechanism", "harness", "feature"].index(r[1]), r[2], r[0]))
+    o.append("Roles: the kernel knows no feature; a mechanism is floor every feature stands on or registers into; the harness runs a world from outside it; a feature has content of its own.\n")
+    o.append(md_table(["Feature", "Role", "Realm", "Status", "Modules", "Lines today", "Records", "Operations", "Queries", "Reads", "Requires",
                        "Verbs", "Open"], rows))
 
     o.append("\n### What each feature reads of others\n")

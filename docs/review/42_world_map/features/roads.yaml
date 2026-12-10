@@ -1,5 +1,6 @@
 feature: roads
 realm: world
+role: feature
 what: "Roads between places, their stretches and landmarks, the night on the road (trouble at crossings, good places, meetings, finds, notices), hidden ways and the traces travellers leave."
 status: carved
 today:
@@ -69,7 +70,7 @@ requires:
   - {of: body, need: "a journey record on a traveller (road, from, to, left, arrive, choices, last position, notices)", why: "the road holds no list of who is on it; position is worked out from the day of arrival"}
   - {of: herding, need: "herds going with their party, pack oxen fed, herds found loose and groups breaking off", why: "the roads' night calls herding at three points"}
   - {of: conflict, need: "a fight between two people at a place, and the urgent-call machinery (sources, detectors, choices)", why: "meetings, finds and crossings are urgent calls"}
-  - {of: things, need: "the eye of a person, how plain a thing is, and its sign bundle", why: "finds and notices use the noticing rule"}
+  - {of: perception, need: "the eye of a person, how plain a thing is, and its sign bundle", why: "finds and notices use the noticing rule"}
   - {of: memory, need: "per-person slots for landmarks known and ways found", why: "experience and hidden ways are what a person knows"}
 contributes:
   verbs: [travel]

@@ -1,5 +1,6 @@
 feature: weather
 realm: world
+role: feature
 what: "The climate and each day's weather at each place, and what the weather and the land's state let the senses through."
 status: carved
 today:
@@ -18,7 +19,7 @@ queries:
   weather:          {of: place, gives: "the day's weather at a place or road, as one of six names (clear, rain, heavy rain, fog, snow, gale), for any day", askers: [roads, woods, building, farming, herding, wild, stores, processing, perception, body]}
   values:           {of: place, gives: "the day's physical values there (temperature, night low, rain mm, wind, fog, storm strength), only where the world has a climate", askers: [wild, farming, record]}
   cold:             {of: place, gives: "whether the night freezes there", askers: [body, wild, farming, stores, roads]}
-  wet:              {of: place, gives: "whether the day wets what lies out", askers: [stores, processing, building, farming]}
+  wet:              {of: place, gives: "whether the day wets what lies out", askers: [goods, processing, building, farming]}
   snow_lying:       {of: place, gives: "whether snow lies there (after a snow day until three days without frost)", askers: [roads, wild, perception]}
   since_heavy_rain: {of: place, gives: "days since heavy rain there, within ten", askers: [roads]}
   spell:            {of: place, gives: "the region's spell (normal, wet, dry, cold snap, storm) for a day; not per place despite the name", askers: [roads, farming, wild]}
@@ -28,7 +29,7 @@ queries:
   open_air:         {of: place, gives: "what the weather and the dark alone let a sense through anywhere at a place", askers: [perception]}
   loudness:         {of: place, gives: "whether something loud is going on there today (a gale, a fight, a mill, smithing)", askers: [perception, conflict]}
   felled:           {of: parcel, gives: "whether a wood is cut so low that one sees through it", askers: [land, roads, perception]}
-  ground_factor:    {of: place, gives: "how much lying snow hides things on the ground", askers: [things, perception]}
+  ground_factor:    {of: place, gives: "how much lying snow hides things on the ground", askers: [perception]}
   words:            {of: place, gives: "the day's weather in words", askers: [perception, prompt]}
   stock_context:    {of: parcel, gives: "the night's weather where a stock is, with the parcel's fixed land properties, for a renewal rule", askers: [land, woods, wild]}
   summary:          {of: place, gives: "a run's weather per place per day, for analysis", askers: [record]}

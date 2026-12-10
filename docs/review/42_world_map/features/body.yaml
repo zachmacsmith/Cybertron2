@@ -1,5 +1,6 @@
 feature: body
 realm: world
+role: feature
 what: "A person's body: hunger, tiredness, wounds, what it needs each night, and the one way a body is harmed or killed."
 status: core
 today:
@@ -36,7 +37,7 @@ reads: [body.stage, body.pregnant, building.structure, building.condition, build
 requires:
   - {of: building, need: "the sleeping place's structure, warmth, hearth and whether its fire is lit", why: "the night's food need depends on shelter"}
   - {of: weather, need: "whether the night is cold at a place", why: "cold raises the need and can fell an unsheltered person"}
-  - {of: stores, need: "what a person may eat from tonight, in order", why: "the meal draws on hands and the house's store"}
+  - {of: goods, need: "what a person may eat from tonight, in order", why: "the meal draws on hands and the house's store"}
   - {of: life, need: "ration_factor (an infant's, a child's, a pregnancy's food)", why: "the need is scaled by age and pregnancy"}
   - {of: goods, need: "a container of kind remains, made at a death, holding what the dead carried", why: "kill leaves a body"}
 contributes:

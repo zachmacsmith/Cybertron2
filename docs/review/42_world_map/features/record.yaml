@@ -1,5 +1,6 @@
 feature: record
 realm: run
+role: harness
 what: "what people look at of a run, built from the journal and never authoritative: views of state, beliefs and calls; branching a run (rewind, fork, replicates, interventions); the chronicle page"
 status: core
 today:

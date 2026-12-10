@@ -15,7 +15,7 @@ row:
   source:    {type: "family lore | a holding", required: true, what: "how the kept line is marked"}
   keeper:    {type: bool, required: false, what: "a holding's keeper line (10 today)"}
   waits_on:  {type: text, required: false, what: "a mechanic not yet built that the line checks for (retting fouling water, timber seasoning, bone)"}
-contributors: {wild: 45, farming: 11, herding: 8, processing: 14, building: 8, gear: 14, woods: 6, stores: 5, households: 6, livelihoods: 22, knowledge: 3, weather: 3, roads: 2, book: 2, body: 1, land: 2}
+contributors: {wild: 45, farming: 11, herding: 8, processing: 14, building: 8, gear: 14, woods: 6, goods: 5, households: 6, livelihoods: 22, knowledge: 3, weather: 3, roads: 2, book: 2, body: 1, land: 2}
 consumers: [prompt, livelihoods, memory, world_build]
 open:
   - "The templates are functions found by their names (two letters and a number), not rows; which feature a line is about is nowhere recorded, and the counts here are estimates by group."

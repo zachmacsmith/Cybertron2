@@ -1,5 +1,6 @@
 feature: gear
 realm: world
+role: feature
 what: "Tools and other made pieces with a life of their own: wear by use, rot by the year, breaking, mending, and gear laid in a set."
 status: carved
 today:
@@ -38,7 +39,7 @@ queries:
   is_pieced:   {of: "an item", gives: "whether it has pieces, and the craft that makes and mends it", askers: [goods, acts, wild]}
   sound:       {of: container, gives: "how many whole pieces of a good it holds fit to use, and how many broken", askers: [acts, wild, farming, prompt]}
   pieces:      {of: container, gives: "the pieces of a good it holds, most worn first", askers: [perception]}
-  laid:        {of: container, gives: "what gear is laid in a set thing, how many pieces still fish, how many are broken", askers: [wild, things]}
+  laid:        {of: container, gives: "what gear is laid in a set thing, how many pieces still fish, how many are broken", askers: [wild]}
   life:        {of: "an item", gives: "a new piece's uses in this world, and an older tool's life", askers: [goods, prompt]}
   mend_cost:   {of: "an item", gives: "the materials mending a piece takes", askers: [acts, prompt]}
   words:       {of: container, gives: "one's gear in hand and its state in words; what a new piece is good for", askers: [prompt, perception]}

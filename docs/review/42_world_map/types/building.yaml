@@ -47,7 +47,7 @@ fields:
   changes:      {level: bookkeeping, type: "list of {day, text, by}", unit: null, author: building, today: buildings.changes, conf: med, note: "the last twenty changes, kept so its people are told the next time they see it; really a queue for perception"}
   # kept on it by other features
   smoke:        {level: bookkeeping, type: "{tended, by, night, lit, had, fuel}", unit: null, author: processing, today: buildings.smoke, conf: med, note: "a smokehouse's fire record: tended today, lit last night, the fuel it wanted. Not smoke in the air: nothing outside processing reads it"}
-  spoilt:       {level: state, type: "{day, items}", unit: "kg by good", author: stores, today: buildings.spoilt, conf: med, note: "what went off in its store last night, for the morning's sign; written by the core night"}
+  spoilt:       {level: state, type: "{day, items}", unit: "kg by good", author: goods, today: buildings.spoilt, conf: med, note: "what went off in its store last night, for the morning's sign; written by the core night"}
   vermin:       {level: state, type: "{day, where, lost}", unit: null, author: wild, today: buildings.vermin, conf: high, note: "what vermin took last night and where; the wild's sign reads it"}
   raided:       {level: state, type: "{day, outcome}", unit: null, author: conflict, today: buildings.raided, conf: high, note: "a stamp of the last break-in for its signs"}
   theft:        {level: state, type: "{day, item}", unit: null, author: conflict, today: buildings.theft, conf: high, note: "a stamp of the last theft from it for its signs"}

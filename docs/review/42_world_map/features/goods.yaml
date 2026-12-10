@@ -1,5 +1,6 @@
 feature: goods
 realm: world
+role: mechanism
 what: "Containers and the amounts of goods in them: making, moving and using up goods, the items there are, and how a good spoils by where it lies."
 status: core
 today:
@@ -7,7 +8,7 @@ today:
     - cybertron2/engine/owners/goods.py
   note: "the goods' owner is a leaf of 207 lines. The move and take verbs and the make verb's plain crafts are in verbs.py; the night's spoiling loop is in engine/night.py; the item, craft, fitting and decay tables are in engine/data.py"
 records: {}
-registers_kinds: [container.hands, container.stock]
+registers_kinds: [container.hands, container.stock, container.heap, container.cache]
 operations:
   seed:      {on: container, changes: [], what: "a person's hands and a building's store made with what the world file gives them; a thing lying from the start"}
   move:      {on: container, changes: [container.goods], what: "an amount of a good from one container to another, refused if it is not there; gear's pieces and a worn tool follow"}
@@ -16,10 +17,14 @@ operations:
   lay_down:  {on: container, changes: [], what: "a new empty thing at a spot or on a road's stretch, with its tag, to be filled by a move"}
   meet_need: {on: container, changes: [], what: "a need met from several stores in order, each good at its worth, until enough is used up (through use_up)"}
   fetch:     {on: container, changes: [], what: "a good drawn from several stores in order into one container (through move)"}
+  spoil: {on: building, changes: [building.spoilt], what: "a store's goods lose their share for the night by where each portion lies, and what went off is stamped for the morning's sign. Today the core night applies it (through goods.use_up) from stores' rates"}
+  put_down:      {on: container, changes: [container.day, container.by, container.hidden, container.untaught], what: "goods left at a spot in the open, or hidden under brush or buried, well or badly by whether one was taught"}
 queries:
   amount:      {of: container, gives: "how much of a good it holds", askers: [acts, building, stores, processing, herding, farming, body, exchange]}
-  spoil_rate:  {of: "a good where it lies", gives: "the share lost a night by its decay class, the season and cold, in the open, in the wet or buried", askers: [day, stores, processing]}
+  spoil_rate:  {of: "a good where it lies", gives: "the share lost a night by its decay class, the season and cold, in the open, in the wet or buried", askers: [day, processing]}
   known_items: {of: "a world file's goods", gives: "whether each is an item of an installed pack", askers: [world_build]}
+  keep_rate:    {of: "a good in a portion", gives: "the share lost a night: its base times the penalties its place leaves; a store's rates by good", askers: [day]}
+  in_hand_rate: {of: "a good carried", gives: "fresh food keeps worse in hand unless in a creel or basket", askers: [day]}
 reads: [body.hands, building.stock]
 requires:
   - {of: gear, need: "what to do with a pieced good's pieces when goods are made, moved, used up or worn, and a tool's life", why: "the owner calls gear through hooks so that it names no feature"}
@@ -27,10 +32,11 @@ requires:
   - {of: kernel, need: "tags for new things; the journal's apply", why: "every change is a named primitive"}
 day_record:
   drawn: {level: bookkeeping, what: "what each person drew from stock today (written by acts' draw; goods' by content)"}
+  left: {level: bookkeeping, what: "goods left for someone at a store today (the giving half is exchange's; written by the day's core)"}
 contributes:
   verbs: [move, take]
-  crafts: ["make tallow lights", grind, mill, "water mill", bread, "oven bread", cheese, smelt, coin, "boil salt"]
-  items: [flour, meal, bread, cheese, salt, tallow, "tallow light", copper, coin, meat, hide, offal, "rotting meat", bone]
+  crafts: [chest, "hidden: under brush", "hidden: buried", "make tallow lights", grind, mill, "water mill", bread, "oven bread", cheese, smelt, coin, "boil salt"]
+  items: [sack, "salting tub", barrel, chest, flour, meal, bread, cheese, salt, tallow, "tallow light", copper, coin, meat, hide, offal, "rotting meat", bone]
   signs: "none of its own"
   steps:
     - {when: night, what: "goods spoil where they lie, a carcass's meat goes off (today the core night's loop, asking stores and processing for rates)", after: [weather, processing]}
@@ -41,3 +47,4 @@ open:
   - "The take verb does four things by what it is pointed at: takes from a store, takes from a heap or a body (looking for it first), lifts set gear, and decides whether that was robbery. The last three belong to things, the wild and conflict."
   - "Food crafts made at a fitting (grinding, milling, baking, cheese, smelting, coin, boiling salt) have no feature of their own; they are counted to goods for want of a home. Should there be a feature for cooking and smithing, or do they go with the fitting's owner?"
   - "Raw materials each feature yields (timber, stone, grain, milk) are rows of the one items table in the core; each should be contributed by the feature that produces it."
+  - "From stores (dissolved): the night loop that spoils goods is in the core and treats stores, lots, carcasses and set traps case by case. Spoiling should be goods' one operation that the others give rates to."

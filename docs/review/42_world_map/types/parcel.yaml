@@ -31,7 +31,7 @@ fields:
   hunted:  {level: state, type: "{day, kills: [{by, meat, hide, kind}]}", unit: null, author: wild, today: parcels.hunted, conf: med, note: "a day's mark for signs; names who killed; belongs as a trace, not a parcel field"}
   slaughter: {level: state, type: "{day, kills: [{beast, herd, by}]}", unit: null, author: herding, today: parcels.slaughter, conf: med, note: "a day's mark for signs; belongs as a trace"}
   fight:   {level: state, type: "{day, fights: [{by, target, outcome}]}", unit: null, author: conflict, today: parcels.fight, conf: med, note: "a day's mark for signs; belongs as a trace"}
-  meeting: {level: state, type: "{day, by, about, at}", unit: null, author: households, today: parcels.meeting, conf: high, note: "realm society: a meeting called here for tomorrow; written by the verb meet, read by the place view; should leave the parcel"}
+  meeting: {level: state, type: "{day, by, about, at}", unit: null, author: talk, today: parcels.meeting, conf: high, note: "realm society: a meeting called here for tomorrow; written by the verb meet, read by the place view; should leave the parcel"}
 kinds:
   forest:    {what: "trees, young growth and dead wood as three stocks; hides what is in it", when: "cover is forest", registered_by: woods}
   scrub:     {what: "young growth and dead wood; a thinned forest, or rough ground", when: "cover is scrub", registered_by: woods}

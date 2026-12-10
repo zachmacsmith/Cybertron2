@@ -1,5 +1,6 @@
 feature: herding
 realm: world
+role: feature
 what: "Herds of kept beasts: watching, milking, slaughter, driving, wandering and straying, splitting, the road, pack oxen, feeding, hunger, calving, dung."
 status: carved
 today:
@@ -78,7 +79,7 @@ requires:
   - {of: building, need: "the share of a herd that the holders' stalls house in winter", why: "stalled beasts need less fodder, keep more dung and do not graze"}
   - {of: goods, need: "using up fodder items from stores, most perishable first; making meat, hide and tallow", why: "fodder when grass runs short; the yield of a slaughter"}
   - {of: claims, need: "who has a claim on a herd and on a building", why: "fodder comes from the holders' stores; trampling is marked with the herd's holders; herds 'held the same way' join"}
-  - {of: things, need: "leaving a carcass at a parcel or by a road", why: "a beast that starves or dies on the road lies where it fell"}
+  - {of: life, need: "leaving a carcass at a parcel or by a road", why: "a beast that starves or dies on the road lies where it fell"}
   - {of: roads, need: "a road's stretches, their cover, and its ends at each place", why: "herds drift, are found and driven along stretches"}
   - {of: weather, need: "cold, temperature, wind and rain at a place, and how far one can see", why: "gadding on hot still days, calving in the cold, noticing a herd on the road"}
   - {of: memory, need: "a slot in a person's mind for the beasts they know of", why: "what one knows of one's household's beasts is remembered, not read from the state"}

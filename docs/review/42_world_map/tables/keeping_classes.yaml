@@ -7,7 +7,7 @@ rows_note: "nine such lists exist; the other five (grains, dry, salted, roots, f
 row:
   class: {type: text, required: true}
   items: {type: "list of items", required: true}
-contributors: {stores: 4}
-consumers: [stores, wild]
+contributors: {goods: 4}
+consumers: [goods, wild]
 open:
   - "Each list is a column of an item (what risks it meets). The book has its own lists of kinds of goods; should there be one?"

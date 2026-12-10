@@ -1,9 +1,10 @@
 feature: households
 realm: society
+role: feature
 what: "Households: who belongs, who heads, who is let in, partners, the head's standing orders, and the evening at the hearth and the morning meeting."
 status: core
 today:
-  modules: [cybertron2/engine/evening.py]
+  modules: []
   note: >
     Most of this feature's code is not in its modules: membership and headship are read in state.py (household_of, members, head, _eldest),
     written in world.py (p_found, p_admit, p_leave, p_office, seed_households, seed_people, seed_heads), asked for in verbs.py
@@ -30,19 +31,14 @@ operations:
   order_children: {on: institution, changes: [institution.order], what: "the head sets or ends the children's daily work"}
   pair:           {on: person, changes: [], what: "two grown people who chose each other the same day at one place become partners (the kin link people.partner)", note: "matching in life.py, the write in owners/people.py"}
   part:           {on: person, changes: [], what: "one ends a partnership (the kin link people.partner)"}
-  call_meeting:   {on: parcel, changes: [parcel.meeting], what: "a meeting is called for tomorrow morning at a building or a place", note: "the verb also sets a meeting field on a building, which the schema does not list"}
-  spend_evening:  {on: person, changes: [], what: "one evening reply: words to the hearth, private words, and the night's free acts run through the verbs; a hosted guest is put to sleep there"}
-  witness:        {on: person, changes: [], what: "what was offered at a meeting is written into the lasting memory of all present", note: "writes the mind store directly"}
 queries:
   household_of:   {of: person, gives: "the household a person belongs to, or none", askers: [claims, exchange, agreements, conflict, book, life, body, stores, herding, things, prompt, perception]}
   members:        {of: institution, gives: "its living members", askers: [life, agreements, herding, building, book, prompt]}
   head:           {of: institution, gives: "its living head, or none", askers: [claims, book, agreements, day, prompt]}
   standing:       {of: institution, gives: "a naming under way, the heir, the children's order", askers: [acts, prompt, life]}
   acting_for:     {of: person, gives: "whom an act is done for: oneself, a person here, or a household by name", askers: [acts, exchange, claims, building]}
-  hearth:         {of: person, gives: "where one spends the evening: the building one will sleep in, one's house here, or the open", askers: [day]}
   waiting:        {of: person, gives: "what waits on one's answer tonight: a partner asked, a join asked, a child tried for, an offer", askers: [day, prompt]}
   needs_morning:  {of: person, gives: "whether one planned at the hearth must be asked again at dawn", askers: [day]}
-  meeting_today:  {of: place, gives: "the meeting called here for this morning, if any", askers: [day, prompt, acts]}
 reads: [person.role, person.relations, body.alive, body.stage, body.born, building.fittings, building.unfinished, parcel.meeting,
         claims.homes, book.rules_shown, exchange.offers_here]
 requires:
@@ -51,7 +47,7 @@ requires:
   - {of: acts, need: "the free verbs and their dispatch", why: "the evening runs night acts through them"}
   - {of: perception, need: "delivery of what is said to those who hear it", why: "speech at the hearth and at a meeting"}
 contributes:
-  verbs: [join, admit, leave_household, found, partner, part, order, meet, come]
+  verbs: [join, admit, leave_household, found, partner, part, order]
   steps:
     - {when: evening, what: "the hearth: everyone at a place is asked once, then those addressed answer", after: [acts]}
     - {when: night, what: "joins and admits are matched; partners are matched", after: [conflict]}

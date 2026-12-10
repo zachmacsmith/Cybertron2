@@ -141,3 +141,10 @@ mechanisms:
     open:
       - "Today the core tables are literals in data.py and only two packages (woods, wild) contribute rows; the verb table has a faces slot only."
       - "Order matters today (a row added after a named row, late layers) because prompts list rows in table order; the assembled table needs a declared order."
+  may_use:
+    what: "the one question the floor may ask about ownership: may this person use, enter or take from this thing. Society answers it when loaded (claims, households); with no society loaded the answer is yes. Physics asks nothing else of society (DA-5)."
+    status: proposed
+    today: ["cybertron2/engine/state.py: rights, household_of, homes (the state class answers from claims and households itself)", "about a dozen direct reads of claims and households in physical features (herding, stores, building, wild, processing, the take verb)"]
+    used_by: "acts (take, move, work on a thing), building (overflow, the sort), herding, wild (set gear), processing"
+    open:
+      - "Ownership is also kept on things outside claims (a heap's by, a set's household and crew, a carcass's holders, a lot's by and household); each would become a claim for the one question to be enough."

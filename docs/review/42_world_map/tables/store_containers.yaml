@@ -12,7 +12,7 @@ row:
   half:      {type: "list of risks", required: false, what: "risks it only eases"}
   vermin:    {type: "{rats, mice}", required: true}
   words:     {type: "[one, many]", required: true, what: "WORDS"}
-contributors: {stores: 5}
-consumers: [stores, building, gear]
+contributors: {building: 5}
+consumers: [building, gear]
 open:
   - "These are items with a use (holding goods); the row is stores' record on an item. Their making and rot are gear's."

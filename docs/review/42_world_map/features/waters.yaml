@@ -1,5 +1,6 @@
 feature: waters
 realm: world
+role: feature
 what: "Water bodies (a lake, a reach of river) and the fish stock the parcels on each share."
 status: carved
 today:
@@ -20,7 +21,7 @@ queries:
 reads:
   - parcel.land
   - parcel.res
-  - wild_area.stock
+  - wild_area.game
 requires:
   - {of: world_build, need: "the land summary's list of waters (kind, parcels, areas)", why: "bodies are made only from it"}
   - {of: land, need: "a stock is regrown once a night even when several parcels hold it", why: "a shared stock would otherwise grow once per parcel"}

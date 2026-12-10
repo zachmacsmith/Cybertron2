@@ -7,6 +7,6 @@ row:
   name:  {type: text, required: true}
   step:  {type: "function (world, spec)", required: true}
   after: {type: "a step name", required: false, what: "for a package's step, the step it follows; core steps are ordered by position", today: "packages' seed slot"}
-contributors: {land: 1, roads: 1, building: 2, herding: 1, households: 3, body: 2, claims: 1, farming: 1, things: 1, agreements: 1, knowledge: 1, stores: 1, book: 1, waters: 1, wild: 2}
+contributors: {land: 1, roads: 1, building: 2, herding: 1, households: 3, body: 2, claims: 1, farming: 1, perception: 1, agreements: 1, knowledge: 1, goods: 1, book: 1, waters: 1, wild: 2}
 consumers: [world_build]
 open: ["19 at run time: wild adds two through the packages' seed slot. 'houses' (a house claimed by its household) is counted with building but is a claims step."]

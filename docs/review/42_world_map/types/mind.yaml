@@ -31,7 +31,7 @@ fields:
   land:       {level: state, type: "{parcel|what: {day, state, how}}", unit: null, author: perception, today: none, conf: med, note: "mind.<name>.land: how bare a place is, as seen or found by working it"}
   beasts:     {level: state, type: map, unit: null, author: perception, today: none, conf: med, note: "mind.<name>.beasts: beasts known by sight (minds.KEYS says perceive; herding fills it at the start)"}
   names:      {level: state, type: map, unit: null, author: perception, today: none, conf: med, note: "mind.<name>.names: names one has given to things"}
-  things:     {level: state, type: map, unit: null, author: things, today: none, conf: high, note: "mind.<name>.things: things one knows of and where they lie"}
+  things:     {level: state, type: map, unit: null, author: memory, today: none, conf: high, note: "mind.<name>.things: things one knows of and where they lie"}
   ways:       {level: state, type: map, unit: null, author: land, today: none, conf: med, note: "mind.<name>.ways: hidden ways out of a place one knows (layout.py)"}
   found:      {level: state, type: map, unit: null, author: roads, today: none, conf: high, note: "mind.<name>.found: what one has found on the road"}
   landmarks:  {level: state, type: map, unit: null, author: roads, today: none, conf: high, note: "mind.<name>.landmarks: landmarks crossed and their words"}

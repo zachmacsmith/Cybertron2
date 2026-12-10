@@ -12,8 +12,7 @@ row:
   iface:   {type: "list of face", required: true, what: "its interface faces: shape, word, 'what', arguments (key, what it is, required, options, who sees it), what it does, what it needs, cost words, who is shown it; or 'via: techniques' for a craft verb; or 'retired'", today: "verbs.py _IFACE, joined onto VERB at load; packages add faces through the faces slot"}
   handler: {type: "function (here, mind, act, party) -> line", required: true, what: "what does it", today: "verbs.py HANDLERS, a separate dict checked equal in keys to VERB"}
   everyone: {type: bool, required: false, what: "shown to every person their conditions allow, not through their crafts", today: "verbs.py EVERYONE"}
-contributors: {acts: 6, goods: 2, exchange: 3, agreements: 1, claims: 4, households: 10, herding: 1, body: 1, roads: 1, perception: 1, knowledge: 2,
-               conflict: 2, building: 4, book: 1, life: 1}
+contributors: {acts: 6, goods: 2, exchange: 3, agreements: 1, claims: 4, households: 10, herding: 1, body: 1, roads: 1, perception: 1, knowledge: 2, conflict: 2, building: 4, book: 1, life: 1}
 consumers: [acts, prompt, perception, play, book, day]
 open:
   - "The contributor counts follow my corrected verb list (try to life; host, grant, revoke to claims; release to agreements; name to households), not the ontology's defaults."

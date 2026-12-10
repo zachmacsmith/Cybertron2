@@ -1,5 +1,6 @@
 feature: acts
 realm: run
+role: mechanism
 what: "the verbs a person can do: the verb table, reading a free reply into one of 40 verbs (the eleven shapes), the cost of an act, its dispatch to a handler, the one handler for every craft worked at a site, and ways of doing an act"
 status: core
 today:
