@@ -4,6 +4,24 @@ Zach's goal (DA-24): "An agent changing one feature should need to read that fea
 nothing else." Detail, commit by commit: `locality_queue.md` in this folder. Measures: `tools/arch_measure.feature_use`; the
 ceilings: `tests/test_arch_ownership.py`. Branch: claude/arch-overhaul.
 
+## Update, 10 Dec, 22:20 UTC: two leftovers closed; the queue still waits
+
+- **DA-25:** no change. Items 1, 2, 4 and 5b wait on the four questions in QA-105 (10), (11), (13) and (14). The imports pass is
+  QA-105 (15).
+- **Leftover 19 fixed (3de7c864a):** gear's `plural` listed eleven words, ten of them a plain "s". It now lists only "keep box". It
+  gives the same word as before for every item in the data. `named` lost a branch that never ran. Gear's tests pass (39).
+- **Leftover 23 done (73ad2749e):** two capacity functions nothing calls (`_daily`, `reach_table`) were removed. Capacity's
+  outputs on five worlds are byte-identical.
+- **Leftovers 31 to 33 logged:**
+  - the journal takes a sign module's tables by namespace;
+  - `data` and `renewal` load modules while they load, which the static import graph does not show.
+- **CI:** green on both code commits; records pull requests to 187 merged.
+- **Left open in the leftovers log, not mine to do alone:**
+  - the checkpoint-property writes (24 to 28), which are the build plan's later waves;
+  - the act tour's gaps (29);
+  - other sessions' scripts that break at merge (30);
+  - the one-hour prompt cache (21), a cost question for you.
+
 ## Update, 10 Dec, 19:40 UTC: imports inside functions 246 -> 148
 
 Not a DA-25 item. Items 1, 2, 4 and 5b are at their recorded stop rules (QA-105), so I took a default (recorded on WA-21): lower the
