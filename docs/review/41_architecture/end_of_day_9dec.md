@@ -4,6 +4,84 @@ Zach's goal (DA-24): "An agent changing one feature should need to read that fea
 nothing else." Detail, commit by commit: `locality_queue.md` in this folder. Measures: `tools/arch_measure.feature_use`; the
 ceilings: `tests/test_arch_ownership.py`. Branch: claude/arch-overhaul.
 
+## Update, 10 Dec, 14:30 UTC: items 1, 4, 5 and 6
+
+**Per item, done or not, and the evidence:**
+- **Item 1, building's record private: not done.** Outside reads 149 -> 92 (target under 30); names 59, unchanged (target
+  under 35). No name was added.
+  - What moved: where a building stands, its name, its store, a fitting, whether it is built, whether an id is a building, and
+    the buildings at a place are now asked of building by id (`node_of`, `parcel_of`, `name_of`, `store_of`, `fitted`, `built`,
+    `exists`, `ids`). That covers layout, perceive, signs, prompt, workable, world, night, fuel_budget, landgen's gates, and
+    herding's husbandry, signs and road, plus life's births and illness and the bots' day.
+  - Four feature modules now import building's interface to do it: features importing building 15 -> 19, raised with that cause.
+  - What is left, and why I stopped:
+    - About 60 of the 92 are core files that import no feature: here (12), things (10), view (8), day, state, evening, fuse,
+      settle, knowledge, noticing, agreements. Making them ask building would make them stand on a feature, and here.py would
+      become two-way, which undoes item 2.
+    - About 15 are tools: landgen's economy (7), the settle probe (6), capacity (2).
+    - The rest are reads with no query (a house's condition and door), or loops that hand the record to building's own
+      record-taking functions (`tier_words`, `stall_share`, `level_word`, which break R1 inside building's interface).
+  - Under 30 needs one decision first: whether where a building stands and its name are a core fact (a thing at a place) or
+    building's record. Default taken: stop where a further cut adds a name or a core import (QA-105 (11)).
+- **Item 4, one projection entry per feature: building added; farming and the woods as at 12:10.**
+  - Building's `projection.year_upkeep` gives a building's expected breaks over a run of nights and the repair one break takes,
+    from the night's own `break_chance`, which the night now calls too.
+  - The capacity model's upkeep no longer rebuilds the breaks formula from the physics table, and `repair_need` left the
+    interface.
+  - **Outputs unchanged, shown:** `report.json` and `summary.md` on combe, world0b, runs_models, w4 and eelmouth are
+    byte-identical to the baseline (`diff -rq`). The behaviour check is identical too.
+  - Still asked directly, as the engine asks them (QA-104 (7)): life's `ration_factor`, the weather's `cold`, waters' `lead`.
+  - The rotation tool has no command-line entry of its own. Only `capacity/__main__.py` and `retro.py` have one, and the capacity
+    reports above cover the rotation's outputs.
+- **Item 5, tests behind the interfaces:**
+  - **5a, done.** A feature's internal tests are in `engine/features/<name>/tests/`. The wild's lane moved 19 files (merged);
+    this lane moved the rest by function, with their helpers. Collected tests: 1060.
+  - **5b, at 31, not 0.**
+    - The ratchet (new) counts tests outside a feature's folder that import its modules past the interface: 31, down from 83 when
+      it was made.
+    - Each of the 31 seeds or patches another feature's records. Examples: herding's tests set a field's crop, woods' tests
+      move a herd onto a copse, life's tests patch the weather, the wild's raids use herding's gadding. stage1's test reads three
+      features' sources.
+    - A seed or a patch has no interface to go through without putting back the names R5 removes. Default taken: QA-105 (10).
+  - **5c, done.** A test reads every name each interface lists.
+  - **5d, done.** Underscore names used from outside a feature's folder are 0 for every feature, in tests and in engine code (the
+    wild 88 -> 0).
+  - **R5.** In this period, 60 names no engine code, tool or c2viz reads left eleven interfaces (55 in 18af2426f, whose message
+    says 57, and 5 more after the wild's lane merged). The wild's 94 listed names stay: its package manifest names them as
+    strings.
+- **Item 6, done** (ae74fe0f6): each feature's ceilings are in `ceilings.toml` in its own folder, and a test holds that every
+  feature has one.
+- **Item 2:** unchanged at three (book, signs, things), each listed with why at 12:10. **Item 3:** done at 12:10.
+
+**The numbers now** (12:10 in brackets):
+
+| measure | now |
+|---|---|
+| two-way core files | 3 (3): book, signs, things |
+| core modules standing on a feature | 9 (9) |
+| imports inside functions | 255 (254): building's projection is one more lazy branch |
+| largest import cycle | 57 modules (56); reported only |
+| building | reads from outside 92 (149), names 59 (59), features importing it 19 (15) |
+| underscore names used from outside, all features | 0 (wild 78) |
+| tests reaching a feature's modules past its interface | 31 (new) |
+
+**Defaults taken:**
+- QA-105 (9) to (12): R5's second pass; tests that seed another feature's records; where item 1 stops; and building's
+  projection. Building's projection replaces QA-104 (7) for building, since its upkeep rebuilt a formula rather than asking a
+  question.
+
+**Harder than expected, and two mistakes:**
+- **Removing names broke a test on main.** Taking a name off an interface broke a test in a file the wild's lane was moving
+  (`attend_found`). CI was red on that one test from 18af2426f until the merge.
+- **One commit went in out of order.** A ceilings commit (f7d8ceaaa) landed before the code it counts, so it is red alone. The
+  next two commits make it green. History was not rewritten.
+- **The behaviour check caught a crash.** perceive's `describe` reused the buildings' records further down, and swapping in the
+  fitting query there was not exact: a fitting kept at 0 is still a key. That read was put back.
+
+**Suite:**
+- Full local run on the merged tree (df5cbc7f1, the wild's lane merged): 1044 passed, 16 skipped, 0 failed (12m39s).
+- CI: green through ebfe9b3b9. From 18af2426f to the merge, one test fails (`attend_found`, above).
+
 ## Update, 10 Dec, 12:10 UTC: items 2 to 4
 
 **Per item, done or not, and the evidence:**
