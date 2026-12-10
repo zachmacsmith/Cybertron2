@@ -32,6 +32,8 @@ from __future__ import annotations
 import math
 from cybertron2.engine import fuel as FL
 from cybertron2.engine import packages as PKG
+from cybertron2.engine.amounts import show
+from cybertron2.engine.errors import Refused
 from cybertron2.engine.data import EDIBLE, FITTINGS as FIT, ITEMS, PHYSICS, TECHNIQUES as T
 from cybertron2.engine.features.building import api as BL
 from cybertron2.engine.features.processing.state import check, check_fitting, done_kg, held_kg, lots, nights_of, waiting_kg, what_of
@@ -145,7 +147,6 @@ def bundles(heat) -> float:
 
 
 def _n(q) -> str:
-    from cybertron2.engine.world import show
     return show(round(float(q), 1))
 
 
@@ -256,7 +257,6 @@ def light(here, bid) -> None:
 def tend(here, bid) -> str:
     """Keeping a container's fire (`tend` on a smokehouse; `work tend the smoke`): fed and banked for tonight. One who carries fuel
     and finds too little there for tonight puts what is short in from their hands (u4 §6)."""
-    from cybertron2.engine.world import Refused
     b = here.buildings()[bid]
     wait = [c for c in lots(here.at_building(bid), bid, done=False).values() if PROCESSES[c["lot"]["process"]].get("fire")]
     if not wait:
@@ -290,7 +290,6 @@ def take_down(here, bid, item=None, qty=None, to=None, units=None) -> tuple:
     """Taking a done lot down (u4 §6): its output from the container into the building's store (or one's hands, or another of one's
     household's buildings here), at 120 kg a unit. Only one's household's lots, unless named (Q-80: then it is taking).
     Returns (kg taken down, words). `units`: at most so much work (a chore's spare), else all."""
-    from cybertron2.engine.world import Refused
     b = here.buildings()[bid]
     mine = here.household()
     on = [(cid, c) for cid, c in lots(here.at_building(bid), bid, done=True).items() if done_kg(c) > 1e-6 and (item is None or c["lot"]["into"] == item)]
@@ -572,7 +571,6 @@ def salt(here, tech, bid, kg) -> str:
     floor (u5: out of brine it keeps worse). As much as the salt to hand allows."""
     from cybertron2.engine import knowledge as KN
     from cybertron2.engine import verbs as V
-    from cybertron2.engine.world import Refused
     r = PROCESSES["salting"]
     item = next(i for i in T[tech]["inputs"] if i != "salt")
     into = r["in"][item][1]
