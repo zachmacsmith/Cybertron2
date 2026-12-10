@@ -375,8 +375,10 @@ def test_the_structure_measures_only_fall():
 # uses are counted per feature and may only fall (QA-93: they move to the public path or into the feature's own tests).
 # tests' private uses of farming 1 -> 2 (10 Dec, DA-25 item 4): the capacity test's use of the rotation tool's _sowing, which it
 # had before, counts against farming now that the tool is farming's projection; item 5 moves that test behind the interface.
-PRIVATE = {"cybertron2": {"stores": 2},   # founders.py's stores._cap, twice: founders is frozen (OA-14); stores' interface names it space_cap
-           "tools": {}, "tests": {"wild": 88, "weather": 11, "herding": 9, "life": 8, "farming": 2, "roads": 3}}
+# cybertron2's private uses of stores 2 -> 0 (10 Dec, DA-25 3d: founders imports stores' interface); tests' of the weather 11 -> 0
+# (10 Dec, DA-25 item 5a: the climate test moved into the weather's folder).
+PRIVATE = {"cybertron2": {},
+           "tools": {}, "tests": {"wild": 88, "herding": 9, "life": 8, "farming": 2, "roads": 3}}
 
 
 def test_private_uses_only_fall():
