@@ -17,7 +17,7 @@ from cybertron2.engine.features.herding import api as HG
 from cybertron2.engine.features.building import api as BL
 
 from cybertron2.engine.features.farming import api as FM
-from cybertron2.engine.world import num_word
+from cybertron2.engine.bundles import age_words, folk, readable, roll, since, spot_rows, true_rows  # noqa: F401  (its own rows use them)
 from cybertron2.engine import packs as PK
 from cybertron2.engine.features.processing import api as PROC
 from cybertron2.engine import packages as PKG
@@ -667,15 +667,6 @@ def facts(here, add) -> None:
 # A thing is known once any of its rows is noticed; what one remembers is the text one noticed (a glimpse or a close look).
 # =====================================================================================================================================
 
-def folk(n) -> str:
-    return "one person" if n == 1 else f"{num_word(n)} people"
-
-
-def age_words(age) -> str:
-    """How old a trace or a thing looks to one who can read it."""
-    return "fresh" if age <= 0 else ("a day old" if age == 1 else (f"{num_word(age)} days old" if age <= 10 else "a month or more old"))
-
-
 # A thing at a spot: a body (fresh, dead some days, bones; buried), goods in the open (a heap, a bundle, at a door), goods hidden
 # (under brush, buried). Glimpses never name what a cache holds or whose a body is: that is for a close look (reach "near"), and a
 # close look at a hidden thing is as unlikely as its hiding makes it (perceive: a near row's p times things.hidden_factor).
@@ -906,11 +897,6 @@ NIGHT = [
 
 
 # ---------------------------------------------------------------------- contexts (engine side: things, roads and nights)
-def since(w, day, test) -> bool:
-    """Whether `test(d)` holds for any day from `day` to today."""
-    return any(test(d) for d in range(max(0, int(day)), w.d + 1))
-
-
 SEED_GOODS = ("grain", "rye", "beans", "flour", "bread", "wild food")
 
 
@@ -974,22 +960,6 @@ def thing_context(w, c):
     return x
 
 
-def spot_rows(here, rows, x, about, node, parcel, add, concerns=(), only=None, who=None, name="spot", inside=(), **extra) -> None:
-    """Emit a bundle read by the one noticing rule at a spot (D4-53, D4-75): each true row as a fact carrying its own
-    conspicuousness (`own`, a number or a function of the context), its sense, its reach and whether it is sensed at night; the
-    rule gives the chance. `who` maps a row's `who` to the only people who read it (else `only`): scope, not chance. `inside`: those
-    always there (a house's sleepers)."""
-    for i, row in true_rows(rows, x):
-        p = row.get("p", 1.0)
-        p = p(x) if callable(p) else p
-        own = row.get("own", 1.0)
-        own = own(x) if callable(own) else own
-        opt = {k: row[k] for k in ("reach", "night") if row.get(k)}
-        add(about, row["text"](x), p, row.get("tags", []), row.get("sense", "sight"), concerns=list(concerns), knack=row.get("knack"),
-            spot={"node": node, "parcel": parcel, "own": float(own), "inside": list(inside)}, only=(who or {}).get(row.get("who"), only),
-            gate=parcel if row.get("gate") else None, sign=f"{about[0]}#{name}{i}", **opt, **extra)
-
-
 def carcass_context(w, c):
     """A dead beast at a spot (D4-52): how long dead, whether still fit to eat, how it died, the weather on it."""
     from cybertron2.engine import things as TH
@@ -1017,15 +987,6 @@ def _kill_reading(kind):
     return next((r for f in PKG.hook("signs.kill_reading") if (r := f(kind))), (None, None)) if kind else (None, None)
 
 
-def event_context(here, nm, day, **kw):
-    """The context of an event's bundle (D4-74): its place's name, how many days since, the weather and season on it now."""
-    wx = EV.weather_here(here)
-    x = SimpleNamespace(nm=nm, age=here.day - int(day), weather=wx, snow=EV.snow_lying_here(here), snowing=wx == "snow",
-                        wet=EV.wet_here(here), cold=EV.cold_here(here), warm=not EV.cold_here(here), season=here.calendar()["season"])
-    x.__dict__.update(kw)
-    return x
-
-
 def _dwellers(here, bid) -> list:
     b = here.buildings()[bid]
     return [m for m in here.people() if bid in here.homes_here(m)] if b["fittings"].get("beds") else []
@@ -1047,17 +1008,17 @@ def _aftermath(here, add) -> None:
         if rec_age(rec, 1) and rec.get("fights"):
             fs = rec["fights"]
             doers = sorted({f_["by"] for f_ in fs})
-            x = event_context(here, p["name"], rec["day"], blood=any(f_["outcome"] in ("wounded", "killed") for f_ in fs))
+            x = EV.event_context(here, p["name"], rec["day"], blood=any(f_["outcome"] in ("wounded", "killed") for f_ in fs))
             spot_rows(here, FIGHT, x, sub, here.node, pid, add, name="fight",
                       who={"others": [m for m in people if m not in doers and m not in {f_["target"] for f_ in fs}], "doer": doers})
             for bid in dog_houses:
-                y = event_context(here, p["name"], rec["day"], house=here.buildings()[bid]["name"])
+                y = EV.event_context(here, p["name"], rec["day"], house=here.buildings()[bid]["name"])
                 spot_rows(here, DOGS, y, sub + [f"building:{bid}"], here.node, here.buildings()[bid]["parcel"], add, name="dogs",
                           inside=_dwellers(here, bid))
         rec = p.get("hunted") or {}
         if rec_age(rec, 1) and rec.get("kills"):
             doers = sorted({k["by"] for k in rec["kills"]})
-            x = event_context(here, p["name"], rec["day"], by=" and ".join(doers))
+            x = EV.event_context(here, p["name"], rec["day"], by=" and ".join(doers))
             spot_rows(here, HUNTED, x, sub, here.node, pid, add, name="hunted",
                       who={"others": [m for m in people if m not in doers], "doer": doers})
         for f in PKG.hook("signs.parcel"):                                   # the packages' signs on a parcel (wild traces)
@@ -1069,7 +1030,7 @@ def _aftermath(here, add) -> None:
             here_bodies = [c for c in TH.at_node(here._w, here.node).values() if c.get("body") and c.get("parcel") == pid]
             cairned = any(c.get("cairn_day") == here.day for c in here_bodies)
             raisers = sorted({c.get("cairn_by") for c in here_bodies if c.get("cairn_day") == here.day and c.get("cairn_by")})
-            x = event_context(here, p["name"], here.day, by=" and ".join([d for d in diggers if d not in raisers] or diggers), cairned=cairned,
+            x = EV.event_context(here, p["name"], here.day, by=" and ".join([d for d in diggers if d not in raisers] or diggers), cairned=cairned,
                               raisers=" and ".join(raisers) or " and ".join(diggers),
                               finished=any(c.get("buried") == here.day and c.get("cairn_day") != here.day for c in here_bodies),
                               dug=any((c.get("grave") or {}).get("day") == here.day or (c.get("buried") == here.day
@@ -1087,19 +1048,19 @@ def _aftermath(here, add) -> None:
                                          ("broke", broke[0], 2, broke[1])):
             rec = b.get(field) or {}
             if rec_age(rec, most):
-                x = event_context(here, b["name"], rec["day"], outcome=rec.get("outcome"), item=rec.get("item", "food"),
+                x = EV.event_context(here, b["name"], rec["day"], outcome=rec.get("outcome"), item=rec.get("item", "food"),
                                   to=int(rec.get("to", 0) or 0), **extra)
                 spot_rows(here, rows, x, sub, here.node, b["parcel"], add, name=field, inside=live, who={"inside": live})
         for e in here.events():
             if e.get("kind") == "birth" and f"building:{bid}" in (e.get("about") or []):
-                x = event_context(here, b["name"], here.day)
+                x = EV.event_context(here, b["name"], here.day)
                 spot_rows(here, BIRTH, x, sub, here.node, b["parcel"], add, name="birth", inside=live,
                           who={"others": [m for m in people if m != e.get("actor")]})
     for g in people:
         rec = w.s["people"][g].get("guarded") or {}
         if rec_age(rec, 0) and rec.get("at") in here.buildings():
             b = here.buildings()[rec["at"]]
-            x = event_context(here, b["name"], rec["day"], by=g, armed=bool(w.weapon(g)))
+            x = EV.event_context(here, b["name"], rec["day"], by=g, armed=bool(w.weapon(g)))
             spot_rows(here, GUARD, x, [f"building:{rec['at']}", f"person:{g}"], here.node, b["parcel"], add, name="guard",
                       inside=_dwellers(here, rec["at"]), who={"others": [m for m in people if m != g], "doer": [g]})
     HG.driven_signs(here, add, people, rec_age)                                 # beasts driven (herding/signs.py)
@@ -1113,57 +1074,6 @@ def night_context(w, e, role):
 
 
 # ---------------------------------------------------------------------- rolling a bundle for one observer
-def readable(row, know) -> bool:
-    """`knows`: only one who knows the technique reads the row; `lay`: only one who does not."""
-    if row.get("knows") and row["knows"] not in know:
-        return False
-    if row.get("lay") and row["lay"] in know:
-        return False
-    return True
-
-
-def true_rows(rows, x) -> list:
-    out = []
-    for i, row in enumerate(rows):
-        try:
-            ok = row["when"](x)
-        except (KeyError, TypeError, ZeroDivisionError, AttributeError):
-            ok = False
-        if ok:
-            out.append((i, row))
-    return out
-
-
 def bundle(w, c):
     """The bundle and context for a thing at a spot: a dead beast reads CARCASS, everything else THING."""
     return (CARCASS, carcass_context(w, c)) if c.get("kind") == "carcass" else (THING, thing_context(w, c))
-
-
-def roll(rows, x, rng, mult=1.0, know=(), near=False, at_node=True, least=False, rule=None) -> list:
-    """The texts of a bundle one observer notices: each true row it can read, at its p times the noticing rule's chance, rolled on
-    its own. `rule(row)`, if given, is that chance for each row (D4-75: by its own sense and own); else `mult` for every row. "near"
-    rows (a close look) only with `near` (a find already made). With `least`, the likeliest true row if none came up (an event
-    already detected)."""
-    got, best = [], None
-    for i, row in true_rows(rows, x):
-        if not readable(row, know):
-            continue
-        reach = row.get("reach", "rule")
-        p = row.get("p", 1.0)
-        p = p(x) if callable(p) else p
-        if reach == "near":
-            p = p if near else 0.0
-        elif reach == "count":                                                 # counted only by one attending to it (perceive)
-            p = 0.0
-        elif rule is not None:
-            p = p * rule(row)
-        else:
-            p = p * mult
-        if best is None or p > best[0]:
-            best = (p, row)
-        if p > 0 and rng.random() < min(1.0, p):
-            got.append(row["text"](x))
-    if least and not got and best is not None:
-        got.append(best[1]["text"](x))
-    return list(dict.fromkeys(got))
-

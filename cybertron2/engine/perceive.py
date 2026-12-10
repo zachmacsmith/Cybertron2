@@ -32,6 +32,7 @@ from cybertron2.engine import things as TH
 from cybertron2.engine.data import EVENT_EXTENT
 from cybertron2.engine.here import NodeView
 from cybertron2.engine.features.life import api as LF
+from cybertron2.engine import bundles as BN
 
 NOTICE_MAX = 5
 ATTEND_MAX = 9
@@ -182,7 +183,7 @@ def facts(here) -> list:
     for cid, c in TH.at_node(here._w, here.node).items():
         about = ([f"parcel:{c['parcel']}"] if c.get("parcel") else []) + [f"thing:{cid}"]
         rows, x = SG.bundle(here._w, c)
-        for i, row in SG.true_rows(rows, x):
+        for i, row in BN.true_rows(rows, x):
             p = row.get("p", 1.0)
             p = p(x) if callable(p) else p
             add(about, row["text"](x), p, row.get("tags", []), row.get("sense", "sight"), thing=cid, reach=row.get("reach", "rule"),
@@ -328,7 +329,7 @@ def dawn(w) -> None:
                 continue
             if e.get("knows") or e.get("lay"):                                 # a dawn row read by those who know (u8 §2.2)
                 know = KN.practised(mind) if know is None else know
-                if not SG.readable(e, know):
+                if not BN.readable(e, know):
                     continue
             if e["text"] in t["dawn"]:
                 continue
@@ -402,7 +403,7 @@ def evening(w, attend: dict, today: dict, skip=None) -> dict:
                         continue
                 elif f["text"] in (knows.get(f["thing"]) or {}).get("texts", []):
                     continue                                                    # already known as it is
-                if not SG.readable(f, KN.practised(mind)):
+                if not BN.readable(f, KN.practised(mind)):
                     continue
                 if rng.random() < chance_of(w, name, f, tgt_raw):
                     cand.append((1.0 + f["salience"], f))
@@ -410,7 +411,7 @@ def evening(w, attend: dict, today: dict, skip=None) -> dict:
             if f.get("spot"):                                                  # every sign: the one noticing rule (D4-53, D4-75)
                 if f.get("only") is not None and name not in f["only"]:
                     continue
-                if f["text"] in t["dawn"] or f.get("peek") or not SG.readable(f, KN.practised(mind)) or not _can_read(mind, f):
+                if f["text"] in t["dawn"] or f.get("peek") or not BN.readable(f, KN.practised(mind)) or not _can_read(mind, f):
                     continue
                 if f["about"] and f["about"][0] == f"person:{name}":
                     continue                                                    # oneself
@@ -421,7 +422,7 @@ def evening(w, attend: dict, today: dict, skip=None) -> dict:
                 continue
             if f["id"] in seen or f.get("actor") == name or f.get("peek") or not _can_read(mind, f):
                 continue
-            if (f.get("knows") or f.get("lay")) and not SG.readable(f, KN.practised(mind)):
+            if (f.get("knows") or f.get("lay")) and not BN.readable(f, KN.practised(mind)):
                 continue                                                    # an expert's reading, or a lay one (signs.py)
             if f.get("dawn") and f["text"] in t["dawn"]:
                 continue
@@ -442,7 +443,7 @@ def evening(w, attend: dict, today: dict, skip=None) -> dict:
         for rid, other, pid, end in LY.find_ways(w, name, rng, tgt_raw):
             x = SimpleNamespace(nm=w.s["parcels"][pid]["name"], side=LY.side_words(end["side"]), opened=LY.opened(w, pid),
                                 worn=float(end.get("worn", 0.0)) >= 0.1, way=w.s["roads"][rid].get("way", "an unexplored way"))
-            t["notice"] += SG.roll(SG.WAY, x, rng, least=True)[:1]
+            t["notice"] += BN.roll(SG.WAY, x, rng, least=True)[:1]
         for f in notice:                                                       # one of the holding household shuts an open gate (D2-132)
             if f.get("gate") and _shut_gate(w, name, f["gate"]):
                 t["notice"].append(f"you shut the gate of {w.s['parcels'][f['gate']]['name']}")

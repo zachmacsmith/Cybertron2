@@ -29,6 +29,7 @@ from cybertron2.engine.data import NOTICING
 from cybertron2.engine.features.weather import api as EV
 from cybertron2.engine.features.building import api as BL
 from cybertron2.engine.features.life import api as LF
+from cybertron2.engine import bundles as BN
 
 
 # ---------------------------------------------------------------------- the road's parts
@@ -322,24 +323,24 @@ def _notices(w, members, t, pos, ps):
             o = row.get("own")                                          # the eye for sight
             o = own if o is None else o
             return float(o) * EV.visibility(w, road_id, sense=sense, cover=cover) * (eye if sense in NOTICING["eye_senses"] else 1.0)
-        for text in SG.roll(RS.ROAD, RS.road_context(w, n, t, pos), rng, know=know):   # the road underfoot: one is in it
+        for text in BN.roll(RS.ROAD, RS.road_context(w, n, t, pos), rng, know=know):   # the road underfoot: one is in it
             note(w, n, text)
         for c in things_on(w, road_id, pos).values():
             rows, x = SG.bundle(w, c)
-            for text in SG.roll(rows, x, rng, know=know, rule=lambda row, c=c: rule(row, TH.own(w, c))):
+            for text in BN.roll(rows, x, rng, know=know, rule=lambda row, c=c: rule(row, TH.own(w, c))):
                 note(w, n, text)
         for x in w.s.get("traces", []):                                 # traces of others who passed (D2-88): fading
             if x["road"] != road_id or x["pos"] != pos or n in x["by"] or (w.d - x["day"] < 1 and x["kind"] != "fight"):
                 continue                                                # a fight's: seen the same day too (signs pass)
             fade = 1 - (w.d - x["day"]) / float(ROADS["trace_days"][x["kind"]])
             snow = 3.0 if EV.snow_lying(w, road_id) and x["kind"] == "tracks" else 1.0
-            for text in SG.roll(RS.TRACE, RS.trace_context(w, x), rng, mult=0.3 * fade * snow * sight * eye, know=know):
+            for text in BN.roll(RS.TRACE, RS.trace_context(w, x), rng, mult=0.3 * fade * snow * sight * eye, know=know):
                 note(w, n, text)
         if stretch_of(w, t) >= int(w.s["roads"][road_id]["days"]):        # the last stretch coming in: a grand building ahead (D2-171)
             for bid, b in sorted(w.s["buildings"].items()):
                 if b["node"] == t["to"] and (b.get("tier") or "plain") == "grand" and not b.get("unfinished") and b["condition"] > 0:
                     x = SimpleNamespace(nm=b["name"], place=w.s["nodes"][t["to"]]["name"], what=BL.tier_words(b).split(", ", 1)[-1])
-                    for text in SG.roll(RS.GRAND_AHEAD, x, rng, know=know, rule=rule):
+                    for text in BN.roll(RS.GRAND_AHEAD, x, rng, know=know, rule=rule):
                         note(w, n, text)
         for key, others in ps.items():                                  # other travellers seen far off on the same stretch
             if others == members or key[0] != road_id:
@@ -347,7 +348,7 @@ def _notices(w, members, t, pos, ps):
             o = w.s["people"][others[0]]["transit"]
             if position(w, o) != pos or (o["from"], o["to"]) == (t["from"], t["to"]):
                 continue
-            for text in SG.roll(RS.TRAVELLER, RS.traveller_context(w, others, o, pos), rng, know=know, rule=rule):
+            for text in BN.roll(RS.TRAVELLER, RS.traveller_context(w, others, o, pos), rng, know=know, rule=rule):
                 note(w, n, text)
 
 
@@ -370,7 +371,7 @@ def _finds(w, today, rec, members, t, pos):
         finder = next((n for n in members if w.rng("road-find", w.d, n, cid).random() < min(1.0, TH.own(w, c) * sight * TH.eye(w, n))), None)
         if finder:
             rows, x = SG.bundle(w, c)
-            look = SG.roll(rows, x, w.rng("road-find-look", w.d, finder, cid), mult=0.0, near=True, at_node=False,
+            look = BN.roll(rows, x, w.rng("road-find-look", w.d, finder, cid), mult=0.0, near=True, at_node=False,
                            least=True)                                       # the finder's close look, not the glimpse again
             today["road"]["finds"].append({"id": f"find:{cid}:{finder}:{w.d}", "kind": "find", "road": road_id, "pos": pos, "thing": cid,
                                            "members": members, "finder": finder, "label": "; ".join(look) or TH.describe(w, c)})
@@ -439,7 +440,7 @@ def pass_by(w, m, passing):
         other = m["parties"][1 - i]
         x = RS.passing_context(w, party, other, m, we_passed=i in passing, they_passed=(1 - i) in passing)
         for n in party:
-            for text in SG.roll(RS.PASSING, x, w.rng("pass", w.d, n, m["id"]), least=True)[:2]:
+            for text in BN.roll(RS.PASSING, x, w.rng("pass", w.d, n, m["id"]), least=True)[:2]:
                 note(w, n, text, first=True)
 
 

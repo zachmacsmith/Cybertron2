@@ -19,5 +19,5 @@ from cybertron2.engine.features.weather.environment import (  # noqa: F401  the 
     visibility, weather, weather_lets, wet, words,
 )
 from cybertron2.engine.features.weather.place import (  # noqa: F401  the weather where one is, asked with the place view (DA-25 2a)
-    cold_here, since_heavy_rain_here, snow_lying_here, values_here, weather_here, wet_here, words_here,
+    cold_here, event_context, since_heavy_rain_here, snow_lying_here, values_here, weather_here, wet_here, words_here,
 )

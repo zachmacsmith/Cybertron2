@@ -1,7 +1,7 @@
 """What the road shows (roads' own sign rows and contexts, moved from engine/signs.py: DA-24, the roads carve): the road underfoot
 (ROAD), tracks left on it (TRACE), a party seen far off (TRAVELLER), a meeting that passes (PASSING), a grand building ahead from the
 last stretch in (GRAND_AHEAD), and a party on the last stretch seen from the village (road_coming). Rolled by the engine's signs
-(signs.roll, signs.bundle); roads.py rolls them each night on the road.
+(BN.roll, signs.bundle); roads.py rolls them each night on the road.
 """
 from __future__ import annotations
 
@@ -11,7 +11,8 @@ from cybertron2.engine.features.weather import api as EV
 from cybertron2.engine.data import ITEMS, LANDMARKS, WEATHER
 from cybertron2.engine.features.herding import api as HG
 from cybertron2.engine.features.roads import api as RD
-from cybertron2.engine.signs import age_words, event_context, folk, since, spot_rows
+from cybertron2.engine.bundles import age_words, folk, since, spot_rows
+from cybertron2.engine.features.weather.api import event_context
 from cybertron2.engine.amounts import num_word
 
 

@@ -18,6 +18,7 @@ from cybertron2.engine import verbs as V
 from cybertron2.engine.here import Here
 from cybertron2.engine.here import Mind
 from cybertron2.engine.night import sleeping_places
+from cybertron2.engine import bundles as BN
 
 SOURCES, DETECT, CHOICES, WORDS = {}, {}, {}, {}
 
@@ -171,7 +172,7 @@ def _detect_raid(w, today, e) -> dict:
         else:
             continue
         if w.rng("fuse-detect", w.d, e["id"], n).random() < min(1.0, p * riders):    # what it senses: signs.NIGHT (D4-48)
-            out[n] = "; ".join(SG.roll(SG.NIGHT, SG.night_context(w, e, role), w.rng("fuse-sign", w.d, e["id"], n), least=True))
+            out[n] = "; ".join(BN.roll(SG.NIGHT, SG.night_context(w, e, role), w.rng("fuse-sign", w.d, e["id"], n), least=True))
     return out
 
 

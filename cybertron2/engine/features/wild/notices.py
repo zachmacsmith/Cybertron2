@@ -8,6 +8,7 @@ from cybertron2.engine.features.wild.plants import EXPERT as PEX
 from cybertron2.engine.features.wild import layer as WL
 from cybertron2.engine.features.wild import conditions as WCN
 from cybertron2.engine.features.weather import api as EV
+from cybertron2.engine import bundles as BN
 
 
 WATER_COVERS = ("water", "fen", "saltmarsh")
@@ -17,7 +18,7 @@ def work_notices(here, mind, tech, key) -> str:
     """What one notices while working a parcel (kinds.WORK_NOTICES): by the technique (any wild hunt reads "hunt"), for a kind about
     the village (in its ring), under a condition; each row by the one rule (D4-75: own x visibility x the eye), read by the practised,
     the expert or anyone; a find picked up. A process of its own, as the road's notices and the hunt's."""
-    from cybertron2.engine import knowledge as KN, signs as SG, things as TH
+    from cybertron2.engine import knowledge as KN, things as TH
     from cybertron2.engine.data import NOTICING, TECHNIQUES
     from types import SimpleNamespace
     w = here._w
@@ -78,7 +79,7 @@ def work_notices(here, mind, tech, key) -> str:
         return float(row["own"]) * EV.visibility(w, here.node, parcel=key, sense=sense, cover=par.get("cover")) * (eye if sense in NOTICING["eye_senses"] else 1.0)
     seen = []
     for row, find in rows:
-        got = SG.roll([row], SimpleNamespace(), rng, know=know, rule=rule)
+        got = BN.roll([row], SimpleNamespace(), rng, know=know, rule=rule)
         if got:
             seen += got
             if find and rng.random() < float(find["p"]):

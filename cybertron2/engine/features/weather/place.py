@@ -5,6 +5,8 @@ Every query names its place (D4-111): for one acting, where they are (a node, or
 else names it (`at`). Each takes the place view, never a record (DA-25 R1)."""
 from __future__ import annotations
 
+from types import SimpleNamespace
+
 from cybertron2.engine.features.weather import environment as EN
 
 
@@ -39,3 +41,12 @@ def values_here(here, day=None, at=None) -> dict | None:
 
 def words_here(here, day=None, at=None) -> str:
     return EN.words(*_at(here, at), day)
+
+
+def event_context(here, nm, day, **kw):
+    """The context of an event's bundle of signs (D4-74), asked of the weather with the place view (DA-25 item 2d): its place's name, how many days since, the weather and season on it now."""
+    wx = weather_here(here)
+    x = SimpleNamespace(nm=nm, age=here.day - int(day), weather=wx, snow=snow_lying_here(here), snowing=wx == "snow",
+                        wet=wet_here(here), cold=cold_here(here), warm=not cold_here(here), season=here.calendar()["season"])
+    x.__dict__.update(kw)
+    return x

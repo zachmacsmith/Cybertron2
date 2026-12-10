@@ -4,7 +4,8 @@ source `(here, add)` the place's signs call in order (signs.facts and its parcel
 Moved whole from engine/signs.py (W-112): the feature's signs live with the feature."""
 from __future__ import annotations
 
-from cybertron2.engine.signs import event_context, spot_rows
+from cybertron2.engine.bundles import spot_rows
+from cybertron2.engine.features.weather.api import event_context
 from cybertron2.engine.features.wild import layer as WL
 from cybertron2.engine.features.wild import groups as WGR
 from cybertron2.engine.features.wild import methods as MT

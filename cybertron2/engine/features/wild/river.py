@@ -23,7 +23,7 @@ from cybertron2.engine.features.wild import setgear as WSG
 from cybertron2.engine.features.building import api as BL
 from cybertron2.engine.features.wild import mills as WMI
 from cybertron2.engine.data import ITEMS, WATER_WORKS
-from cybertron2.engine import signs as SG
+from cybertron2.engine import bundles as BN
 
 BANDS = ((0.02, "trickle"), (0.08, "running"), (0.20, "thick"))      # u8 §1: a share of the station's year of that run; above, a glut
 ORDER = ("none", "trickle", "running", "thick", "glut")
@@ -444,7 +444,7 @@ def day_signs(here, add) -> None:
             row["reach"] = r["reach"]
         if r["night"]:
             row["night"] = True
-        SG.spot_rows(here, [row], x, [f"parcel:{spot}"], here.node, spot, add, name=f"river{j}",
+        BN.spot_rows(here, [row], x, [f"parcel:{spot}"], here.node, spot, add, name=f"river{j}",
                      only=doers if r["who"] == "doer" else None, **_knows(r["read"]))
 
 
@@ -494,4 +494,4 @@ def carried(here, add) -> None:
         t = texts[2] if kg >= CARRIED_FULL else (texts[0] if creel and texts[0] else texts[1])
         row = dict(when=lambda x: True, own=1.0, sense="sight", tags=["fishing" if kind == "fish" else "hunting", "food"],
                    text=lambda x, s=t.format(who=who, water=wname, place=place): s)
-        SG.spot_rows(here, [row], None, [f"person:{who}"], here.node, spot, add, name=f"carried{who}", only=others, inside=inside)
+        BN.spot_rows(here, [row], None, [f"person:{who}"], here.node, spot, add, name=f"carried{who}", only=others, inside=inside)
