@@ -23,6 +23,10 @@ from __future__ import annotations
 import ast
 import pathlib
 import re
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "tools"))
+import arch_measure as AM  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PKG = ROOT / "cybertron2"
@@ -39,6 +43,8 @@ CEILING = {
     "data feature imports": 1,
     "core names wild": 16,
     "engine imports tools": 0,
+    "tests reach feature modules": 83,   # DA-25 item 5b: (test file, module) pairs outside a feature's folder past its interface;
+                                         # the wild's 66 wait on its tests lane, the rest seed or patch another feature (QA-105)
 }
 
 
@@ -148,6 +154,7 @@ COUNTS = {
     "data feature imports": count_data_feature_imports,
     "core names wild": count_core_names_wild,
     "engine imports tools": count_engine_imports_tools,
+    "tests reach feature modules": lambda: sum(AM.test_module_reaches().values()),
 }
 
 

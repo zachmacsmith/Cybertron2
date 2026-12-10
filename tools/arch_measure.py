@@ -595,6 +595,31 @@ def private_uses(where="tests") -> dict:
     return dict(out)
 
 
+def test_module_reaches() -> dict:
+    """Per feature, the tests outside its folder that import one of its modules other than its interface (DA-25 item 5b), as
+    (test file, module) pairs: a test of another feature that seeds or patches this one's records, or a test in tests/ not yet
+    moved. Each pair counts once, however often the module is read."""
+    pre = "cybertron2.engine.features."
+    feats = {q.parent.name for q in (ROOT / "cybertron2/engine/features").glob("*/api.py")}
+    out = collections.Counter()
+    files = sorted((ROOT / "tests").glob("test_*.py")) + sorted((ROOT / "cybertron2/engine/features").glob("*/tests/*.py"))
+    for p in files:
+        rel = p.relative_to(ROOT).parts
+        own = rel[3] if rel[0] == "cybertron2" else None
+        hits = set()
+        for n in ast.walk(ast.parse(p.read_text())):
+            mods = []
+            if isinstance(n, ast.ImportFrom) and n.module and n.module.startswith(pre):
+                rest = n.module[len(pre):].split(".")
+                mods = [(rest[0], a.name) for a in n.names] if len(rest) == 1 else [(rest[0], rest[1])]
+            elif isinstance(n, ast.Import):
+                mods = [tuple(a.name[len(pre):].split(".")[:2]) for a in n.names if a.name.count(".") > 3 and a.name.startswith(pre)]
+            hits |= {(f, m) for f, m in mods if f in feats and f != own and m != "api"}
+        for f, _ in hits:
+            out[f] += 1
+    return dict(out)
+
+
 def two_way() -> list:
     """The core modules that are both floor and caller (DA-25 rule R3): imported by a feature module and importing one, counting
     imports inside functions. A floor file names no feature; a caller file is imported by none; the target is none of either kind."""
