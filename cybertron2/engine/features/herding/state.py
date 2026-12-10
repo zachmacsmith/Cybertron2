@@ -105,6 +105,28 @@ def place(w, hid):
     return (h["node"], h.get("parcel"), h["home"]) if h else None
 
 
+def out_at(w, node) -> list:
+    """The herds out at a place, [(id, parcel)] by id: on a parcel, not led, with a beast in them (what a raiding group could come
+    for: the wild's groups, DA-25 3c)."""
+    return [(hid, h["parcel"]) for hid, h in sorted(w.s["herds"].items()) if h.get("node") == node and h.get("parcel")
+            and not h.get("with") and head(h) > 0]
+
+
+PREY = ("young", "cows", "oxen", "bulls")                                    # the beast a raider takes first
+
+
+def prey(w, hid):
+    """The beast a raider takes from a herd, and the herd's name: (role, name), or None with no beast in it (DA-25 3c)."""
+    h = w.s["herds"][hid]
+    role = next((r for r in PREY if int(h.get(r, 0)) > 0), None)
+    return (role, h["name"]) if role else None
+
+
+def watched(w, hid):
+    """The day someone last kept watch over a herd, or None (D2-128)."""
+    return w.s["herds"][hid].get("watched")
+
+
 def by_tag(w, tag) -> str | None:
     return next((hid for hid, h in w.s["herds"].items() if h["tag"] == tag), None)
 

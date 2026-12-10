@@ -64,8 +64,7 @@ def _targets(w, node, t) -> list:
     if what == "crop":
         return [(pid, pid) for pid in _fields(w, node)]
     if what == "herd":
-        return [(hid, h["parcel"]) for hid, h in sorted(w.s["herds"].items()) if h.get("node") == node and h.get("parcel")
-                and not h.get("with") and HG.head(h) > 0]
+        return HG.out_at(w, node)
     if what in ("items", "hens"):
         items = _items_of(t.get("items", ["hen"])) if isinstance(t, dict) else ["hen"]
         return [(bid, BL.parcel_of(w, bid)) for bid in sorted(BL.ids(w, node)) if BL.store_of(w, bid)
@@ -153,14 +152,14 @@ def _raid(w, g, np_, kind, t, tgt, parcel, scare, rng) -> dict:
             fb["qty"] = max(0.0, fb["qty"] - lost)
         return {"lost": round(lost, 4)}
     if what == "herd":
-        h = w.s["herds"][tgt]
-        role = next((r for r in ("young", "cows", "oxen", "bulls") if int(h.get(r, 0)) > 0), None)
-        if role is None:
+        pr = HG.prey(w, tgt)
+        if pr is None:
             return {"killed": None}
+        role, hname = pr
         HG.lose(w, node, tgt, role)
-        TH.leave_carcass(w, node, HG.ROLE_WORD[role][0], h["name"], [c["claimant"] for c in w.claims_on(("herd", tgt))], "killed",
+        TH.leave_carcass(w, node, HG.ROLE_WORD[role][0], hname, [c["claimant"] for c in w.claims_on(("herd", tgt))], "killed",
                          TECHNIQUES["slaughter"]["yield"]["gives"][role], parcel=parcel, by=kind)
-        w.event(node, "herd", f"a {HG.ROLE_WORD[role][0]} of {h['name']} was killed in the night", about=[f"herd:{tgt}"], salience=0.6,
+        w.event(node, "herd", f"a {HG.ROLE_WORD[role][0]} of {hname} was killed in the night", about=[f"herd:{tgt}"], salience=0.6,
                 tags=["animals", "danger"])
         return {"killed": role}
     if what == "left out":                                                # food at a door: taken as it lies (brief 4 §4.1)
@@ -250,7 +249,7 @@ RANGE_PICK = {"memory": 3.0}    # a ranging group's pull to the village it remem
 def _raidable(w, node) -> bool:
     """Whether a node has anything a group could come for (brief 4c §7.2): a herd out, a field with a standing crop, a store with
     goods in it, the dead lying open. Only such a node is a village to a ranging group, and to the generator's check."""
-    if any(h.get("node") == node and h.get("parcel") and not h.get("with") and HG.head(h) > 0 for h in w.s["herds"].values()):
+    if HG.out_at(w, node):
         return True
     if _fields(w, node):
         return True
@@ -396,7 +395,7 @@ def _groups(w, m, st) -> dict:
                 gap = _edge_of(w, parcel)
                 seen = watch.get(parcel)
                 scare = seen.get("scare") if seen else None
-                if scare is None and t.get("what") == "herd" and w.s["herds"][tgt].get("watched") == w.d:
+                if scare is None and t.get("what") == "herd" and HG.watched(w, tgt) == w.d:
                     scare = "herding"                                      # people with the herd: a watch of a kind
                 if scare is None and t.get("what") in ("items", "hens") and BL.fitted(w, tgt, "dog"):
                     scare = "dog"
@@ -613,7 +612,7 @@ def _groups(w, m, st) -> dict:
                     a = max(t["attr"] for t in rows)
                     sh = g.get("seen_herd") or {}
                     mem = (g.get("found_at") == v and 1 <= w.d - int(g["found"]) <= int(np_["memory_days"])) or (
-                        sh and w.d - int(sh["day"]) <= int(np_["memory_days"]) and (w.s["herds"].get(sh["hid"]) or {}).get("node") == v)
+                        sh and w.d - int(sh["day"]) <= int(np_["memory_days"]) and (HG.place(w, sh["hid"]) or (None,))[0] == v)
                     cands.append((v, a * math.exp(-float(D[c, homes[v]]) / R) * (float(RANGE_PICK["memory"]) if mem else 1.0), rows, a))
                 if not cands:
                     continue
