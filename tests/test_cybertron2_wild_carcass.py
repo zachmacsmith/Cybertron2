@@ -15,6 +15,8 @@ from cybertron2.engine.features.wild import kinds as WK
 from tests.test_cybertron2_wild import _do, _summer_world, build, generated  # noqa: F401
 from tests.test_cybertron2_wild_raiders import _ready
 from cybertron2.engine.features.wild import pests as WPE
+from cybertron2.engine.features.weather import api as EV
+from cybertron2.engine.features.weather import environment as EN
 
 
 def _with_people(generated, n=3):
@@ -42,11 +44,13 @@ def _nights(w, k, cold=False):
         w.s["day"] += 1
 
 
-def test_a_carcass_lasts_by_its_size_faster_in_summer_and_stalled_by_frost(generated):  # noqa: F811
+def test_a_carcass_lasts_by_its_size_faster_in_summer_and_stalled_by_frost(generated, monkeypatch):  # noqa: F811
     def days_to_bones(beast, role, season_day, cold=False):
         w = build(generated)
         w.s["day"] = season_day
-        w.cold = lambda at, day=None: cold                                        # the night's frost held fixed
+        f = lambda w_, at, day=None: cold                                         # noqa: E731  the night's frost held fixed
+        monkeypatch.setattr(EV, "cold", f)                                           # the weather's cold, where callers ask it
+        monkeypatch.setattr(EN, "cold", f)                                           # and where the weather asks itself
         cid = _dead(w, beast, role)
         for k in range(40):
             if TH.carcass_bones(w, w.s["containers"][cid]):

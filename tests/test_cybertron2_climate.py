@@ -49,7 +49,7 @@ def test_labels_are_the_engines_and_off_is_the_old_weather():
     s.pop("climate", None)
     old = World(s)
     assert not CL.on(old) and EV.spell(old, 3) == "normal"
-    assert all(old.cold(n, 0) == (old.calendar(0)["season"] == "winter") for n in old.s["nodes"])
+    assert all(EV.cold(old, n, 0) == (old.calendar(0)["season"] == "winter") for n in old.s["nodes"])
 
 
 def test_near_places_share_weather_more_than_far_ones():
@@ -99,7 +99,7 @@ def test_the_night_reads_each_places_own_weather_and_records_it():
     assert days                                                                   # some nights freeze in one place and not another
     d = days[0]
     a, b = [n for n in CL._nodes(w) if CL.frost(w, n, d)][0], [n for n in CL._nodes(w) if not CL.frost(w, n, d)][0]
-    assert w.cold(a, d) and not w.cold(b, d)
+    assert EV.cold(w, a, d) and not EV.cold(w, b, d)
 
 
 def test_what_the_senses_get_follows_the_days_values():
@@ -130,7 +130,7 @@ def test_every_weather_query_names_its_place():
     """D4-111: no region-wide default and no reference node; a road reads the mean of its ends; on or off the same rule."""
     import pytest
     for w in (world(days=40), World(REGION)):
-        for call in (lambda: EV.weather(w, None), lambda: EV.wet(w, 3), lambda: w.cold(None), lambda: w.cold(0),
+        for call in (lambda: EV.weather(w, None), lambda: EV.wet(w, 3), lambda: EV.cold(w, None), lambda: EV.cold(w, 0),
                      lambda: EV.snow_lying(w, None), lambda: EV.words(w, None)):
             with pytest.raises(ValueError):
                 call()
@@ -161,7 +161,7 @@ def test_renewal_rules_get_the_weather_where_the_stock_is():
     w = world(days=40)
     pid, par = next((k, p) for k, p in w.s["parcels"].items() if p["res"])
     c = RN.context(w, par, winter=False, season="spring")
-    assert c["place"] == par["node"] and c["frost"] == w.cold(par["node"]) and c["weather"] == {
+    assert c["place"] == par["node"] and c["frost"] == EV.cold(w, par["node"]) and c["weather"] == {
         k: CL.env(w, par["node"], w.d)[k] for k in ("temp", "low", "rain", "wind", "storm")}
     assert set(c["anomaly"]) == {"temp", "wet", "era"} and c["winter"] is False
     seen = []

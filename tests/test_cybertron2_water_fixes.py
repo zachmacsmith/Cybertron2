@@ -17,6 +17,7 @@ from cybertron2.engine.features.wild import gear as GR, runs as RU
 from tests.test_cybertron2_water5_river import (adults, do, fresh, no_new_runs, no_robbers, pulse, put_weir, refused, river,  # noqa: F401
                                                 water)
 from cybertron2.engine.features.wild import mills as WMI
+from cybertron2.engine.features.weather import api as EV
 
 WW = WATER_WORKS["weir"]
 RUNS_HIGH = os.path.join(os.path.dirname(__file__), "..", "cybertron2", "specs", "nutrition", "runs_high.yaml")
@@ -216,7 +217,7 @@ def test_a_full_weirs_yearly_upkeep_on_the_runs_world_is_in_d2_210s_band(runs_wo
         tot = 0.0
         for d in range(1, yrs * Y + 1):
             fl = RU.flow(nt, "v:Eelmouth", {nd: [wx[d][nd]["rain"], wx[d - 1][nd]["rain"]] for nd in nodes}, E["flow_at"])
-            ice = E["ice"] if w.cold("Eelmouth", d) else (E["thaw"] if w.cold("Eelmouth", d - 1) and d >= 2 and w.cold("Eelmouth", d - 2) else 1.0)
+            ice = E["ice"] if EV.cold(w, "Eelmouth", d) else (E["thaw"] if EV.cold(w, "Eelmouth", d - 1) and d >= 2 and EV.cold(w, "Eelmouth", d - 2) else 1.0)
             high = fl in ("high", "spate", "flood")
             tot += _emin(E["base"] * E["water"][kind] * E["flow"][fl] * ice * mat * (E["gap_high"] if high and shut_high else 1.0))
         return tot / yrs * WW["mend"]

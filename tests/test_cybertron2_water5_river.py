@@ -14,6 +14,8 @@ from cybertron2.engine.features.wild import layer as WL
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World
 from cybertron2.engine.features.wild import kinds as WK, runs as RU
+from cybertron2.engine.features.weather import api as EV
+from cybertron2.engine.features.weather import environment as EN
 
 RIVER = os.path.join(os.path.dirname(__file__), "..", "cybertron2", "specs", "water", "river.yaml")
 
@@ -536,7 +538,8 @@ def _mean_lost(w, m, b, bid, flow, n=600):
 
 def test_the_river_wears_a_weir_by_flow_and_material(river, monkeypatch):
     """D2-210: Poisson(base x material x water x flow x the gap shut in high water) levels a night; ice left out (a mild spell)."""
-    monkeypatch.setattr(type(river), "cold", lambda self, at, day=None: False)
+    monkeypatch.setattr(EV, "cold", lambda w_, at, day=None: False)             # no frost: the weather's cold, held
+    monkeypatch.setattr(EN, "cold", lambda w_, at, day=None: False)
     w = fresh(river)
     m = WL.model(w)
     monkeypatch.setattr(WMI, "water_kind", lambda w_, m_, pid: "lowland")
@@ -559,7 +562,8 @@ def test_a_flood_with_the_gap_shut_wears_a_section_clearly_more_than_with_it_ope
     year (W-69, 20 Nov; 02zzw_water_fixes.md): a flood night took a wattle section on a large river with the gap open or shut
     (0.5 and more of the nights), which put a weir's yearly upkeep at three times D2-210's band; now a flood costs a wattle section
     about 1.7 levels shut and 0.9 open, and rarely takes it whole."""
-    monkeypatch.setattr(type(river), "cold", lambda self, at, day=None: False)
+    monkeypatch.setattr(EV, "cold", lambda w_, at, day=None: False)             # no frost: the weather's cold, held
+    monkeypatch.setattr(EN, "cold", lambda w_, at, day=None: False)
     w = fresh(river)
     m = WL.model(w)
     monkeypatch.setattr(WMI, "water_kind", lambda w_, m_, pid: "large")
@@ -597,7 +601,7 @@ def test_a_full_weirs_upkeep_on_a_lowland_river_is_a_quarter_to_a_third_of_its_c
     x = 0.0
     for d in range(1, 5 * Y + 1):
         mem = {nd: [wx[d][nd]["rain"], wx[d - 1][nd]["rain"]] for nd in nodes}
-        ice = E["ice"] if w.cold("Saltwell", d) else (E["thaw"] if d >= 2 and w.cold("Saltwell", d - 1) and w.cold("Saltwell", d - 2) else 1.0)
+        ice = E["ice"] if EV.cold(w, "Saltwell", d) else (E["thaw"] if d >= 2 and EV.cold(w, "Saltwell", d - 1) and EV.cold(w, "Saltwell", d - 2) else 1.0)
         x += E["flow"][RU.flow(nt, "v:Saltwell", mem, E["flow_at"])] * ice
     x /= 5.0
     share = {mat: E["base"] * f * x * WW["mend"] for mat, f in (("wattle", 1.0), ("timber", 0.5), ("foot", 0.1))}
