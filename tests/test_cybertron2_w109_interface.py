@@ -12,6 +12,7 @@ import pytest
 
 from cybertron2.engine import day as DY
 
+from cybertron2.engine import workable as WK
 from cybertron2.engine import iface as IF, knowledge as KN, perceive as PC, prompt as PR, shapes as SH, verbs as V
 from cybertron2.engine.data import MODIFIERS, TECHNIQUES
 from cybertron2.engine.here import Here, Mind
@@ -282,10 +283,10 @@ def test_the_gear_line_reaches_the_beliefs_view_from_the_one_source():
 
 
 def test_craft_lines_keep_where_they_came_from():
-    milk = KN.craft_parts("milk", "rough", {"source": "from your upbringing"})
+    milk = WK.craft_parts("milk", "rough", {"source": "from your upbringing"})
     assert milk[0] == "milking" and milk[1].startswith("from your upbringing; a rough idea")
-    assert KN.craft_parts("hunting drive", "known", {})[0] == KN.doing("hunting drive")
-    assert "Brook" in KN.craft_parts("stalk", "capable", {"source": "taught by Hamon Brook"})[1]
+    assert WK.craft_parts("hunting drive", "known", {})[0] == KN.doing("hunting drive")
+    assert "Brook" in WK.craft_parts("stalk", "capable", {"source": "taught by Hamon Brook"})[1]
 
 
 def test_waiting_today_is_shown_each_morning_in_a_beliefs_world(eel, monkeypatch):

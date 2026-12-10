@@ -304,7 +304,11 @@ READS = {  # per record kind: places that reach it from outside its owner
 # two-way core modules 5 -> 4, standing on a feature 11 -> 10 (DA-25 2d): no feature imports verbs.py (life answers which act each
 # child does and the day does them; what an act drew from the stores is told by stores; a follower's hunt reads its full cost from
 # the act, set by the day beside the units the party cut it to); imports inside functions 257 -> 255.
-OTHER = {"core modules standing on a feature": 10, "two-way core modules": 4, "imports inside functions": 255, "wild imports out of its folder": 126, "modules wild imports": 32, "wild slot kinds": 19,
+# two-way core modules 4 -> 3, standing on a feature 10 -> 9, inner imports 255 -> 254 (10 Dec, DA-25 2c): knowledge.py asks no
+# feature. Whether a technique can be done here now (ready, shortfall, the bots' candidates) and a craft's parts by level, the
+# parts that asked farming, building, processing and gear, moved up to workable.py, a caller file no feature imports; learning
+# reads the lifespan from rows/life.py, where it is defined, not through life's interface. The largest cycle 57 -> 54.
+OTHER = {"core modules standing on a feature": 9, "two-way core modules": 3, "imports inside functions": 254, "wild imports out of its folder": 126, "modules wild imports": 32, "wild slot kinds": 19,
          "core reads of the packages": 41,
          "woods imports out of its folder": 7, "modules woods imports": 7, "woods slot kinds": 5}
 

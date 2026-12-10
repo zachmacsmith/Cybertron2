@@ -12,6 +12,7 @@ from cybertron2.engine.data import ITEMS, PHYSICS, TECHNIQUES
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
 from cybertron2.engine.owners import goods as GO
+from cybertron2.engine import workable as WK
 
 VALLEY = load_spec("cybertron2/specs/valley_s5.yaml")
 RIVER = load_spec("cybertron2/specs/water/river.yaml")
@@ -363,8 +364,8 @@ def test_an_inland_village_without_a_spring_has_no_salt():
     who = next(n for n, a in w.s["people"].items() if a["at"] == "Millham" and a["stage"] == "adult")
     salter(w, who)
     here, mind = Here(w, who), Mind(w, who)
-    assert KN.shortfall(here, mind, "boil salt").startswith("there is no brine pan")
-    assert KN.shortfall(here, mind, "salt pan").startswith("there is no saltmarsh")
+    assert WK.shortfall(here, mind, "boil salt").startswith("there is no brine pan")
+    assert WK.shortfall(here, mind, "salt pan").startswith("there is no saltmarsh")
     assert KN.available(here, "salt") < 1e-9
     hand(w, who, fish=8)
     r = do(w, who, do="make", what="salt fish")

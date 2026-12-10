@@ -23,6 +23,7 @@ from cybertron2.engine.features.herding import api as HG
 from tests.test_cybertron2_water5_river import adults, do, fresh, morning, pulse, river, water   # noqa: F401
 from cybertron2.engine.features.wild import riverside as WRS
 from cybertron2.engine.features.wild import conditions as WCN
+from cybertron2.engine import workable as WK
 
 
 def _knows(w, who, tech, level="known"):
@@ -302,13 +303,13 @@ def test_a_make_of_n_pieces_costs_units_by_its_batch(river):
 
 # ---------------------------------------------------------------------- what each level is shown (D2-263; u3 §4)
 def test_a_craft_line_renders_at_each_level():
-    known = KN.craft_parts("wicker trap", "known", {"skill": 1.0})[1]
+    known = WK.craft_parts("wicker trap", "known", {"skill": 1.0})[1]
     assert "up to 5 wicker traps a unit, each from 0.45 withies" in known and "20 nights set" in known
-    capable = KN.craft_parts("wicker trap", "capable", {"skill": 1.0})[1]
+    capable = WK.craft_parts("wicker trap", "capable", {"skill": 1.0})[1]
     assert "up to 5 wicker traps a unit" in capable and "times in 4" in capable and "20 nights" not in capable
-    assert KN.craft_parts("gill nets", "rough", {}) == ("making a gill net", "a rough idea: 1 cord and 0.1 stone, at a house")
-    assert KN.craft_parts("gill nets", "aware", {"source": "you have seen one at the Marshs'"})[1] == "you have seen one at the Marshs'"
-    assert "up to 40 fish and 10 salt" in KN.craft_parts("salt fish", "known", {"skill": 1.0})[1]
+    assert WK.craft_parts("gill nets", "rough", {}) == ("making a gill net", "a rough idea: 1 cord and 0.1 stone, at a house")
+    assert WK.craft_parts("gill nets", "aware", {"source": "you have seen one at the Marshs'"})[1] == "you have seen one at the Marshs'"
+    assert "up to 40 fish and 10 salt" in WK.craft_parts("salt fish", "known", {"skill": 1.0})[1]
 
 
 # ---------------------------------------------------------------------- the shallows (u1 §2; D2-316, D2-317)
