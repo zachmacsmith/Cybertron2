@@ -46,7 +46,7 @@ modules:
     - {to: goods, part: "items, how long goods keep, what goes off, the decay classes folded into one keeping rule; store spaces and containers", lines: 215}
     - {to: land, part: "covers, stock kinds and their renewal", lines: 50}
     - {to: structures, part: "fittings, rooms, blueprints, monuments, finishes, a weir's and a mill's parts as buildables", lines: 150}
-    - {to: "table:yield_crafts", part: "the crafts whose row has a yield, each to its feature (land, woods, farming, herding, game, fishing, foraging, life)", lines: 120}
+    - {to: "table:yield_crafts", part: "the crafts whose row has a yield, each to its feature (land, woods, farming, herding, hunting, fishing, foraging, life)", lines: 120}
     - {to: "table:recipes", part: "the crafts that turn goods into goods, each to its feature (processing, gear, goods)", lines: 110}
     - {to: "table:act_options", part: "the rows that modify another act", lines: 20}
     - {to: "table:buildables", part: "build crafts made from blueprints", lines: 10}

@@ -50,6 +50,7 @@ operations:
   flocks_graze_rest: {on: place, changes: [pests.scratch_night.lost], what: "after the bands' night: the flocks' part that no raid took is grazed as the rest was"}
   raid_stores:      {on: building, changes: [pests.scratch_night.lost], what: "what rats and mice ate tonight (asked of game) is taken from each store by where the food lies (floor, sack, chest, hung) and how exposed, less what a dog, a cat or an owl stops, and from food at the door"}
   food_at_doors:    {on: building, changes: [store_beasts.food_out], what: "note which houses had food lying at the door tonight"}
+  vermin_illness:   {on: building, changes: [], what: "each night the bodies that slept in a house whose store vermin raided may sicken, by how much was taken (the form; body answers)"}
   store_beasts_turn: {on: building, changes: [store_beasts.owl], what: "at a season's turn a cat settles at a store with dry food and prey about, or strays; an owl takes to an owl hole or leaves"}
 
 queries:
@@ -90,6 +91,7 @@ requires:
   - {of: weather, need: "soil wetness, degree days and the season's mean temperature as facts of the place", why: "the pests' drivers (R6)"}
   - {of: herding, need: "whether a dog is kept at a building", why: "what stops vermin"}
   - {of: structures, need: "the owl hole as a fitting", why: "the owl"}
+  - {of: body, need: "which building each body slept in tonight; body answers form sicken", why: "vermin and illness (area E expects pests to use the form)"}
   - {of: marks, need: "leave a mark of a registered kind at a parcel or a building", why: "a field hit, a crop grazed, a store raided"}
 
 announces:
@@ -100,6 +102,7 @@ uses_forms:
   - {form: reduce, on: "standing crop (farming's)", why: "pest harm, grazing, the flocks' rest"}
   - {form: reduce, on: "goods in a holder", why: "vermin in a store, food at a door; a light burned on guard"}
   - {form: reduce, on: stock, why: "moles and fungi on a parcel's grass or dead wood"}
+  - {form: sicken, on: body, why: "vermin in the store of the house one slept in"}
   - {form: set_back, on: stock, why: "a pest that feeds a stock (fungi on dead wood) adds to it"}
 answers_forms: []
 
@@ -111,19 +114,20 @@ contributes:
   rows: {pest_kinds: 6, wild_kinds: 2, wild_foods: 2, yield_crafts: 3, items: 2, signs: 70, marks: 3, lore: 10, params: 30}
   mark_kinds: ["a field hit by a pest (payload: pest, harm)", "a crop grazed (payload: share)", "a store raided by vermin (payload: share, kinds)"]
   steps:
-    - {when: night, name: follow_harvest, what: "the vermin turn to full stores", after: [farming.night]}
+    - {when: night, name: follow_harvest, what: "the vermin turn to full stores", after: [farming.rest]}
     - {when: night, name: pest_levels, what: "the levels move", after: [weather.night]}
     - {when: night, name: graze_crops, what: "crops grazed", after: [game.food_web]}
     - {when: night, name: raid_stores, what: "stores raided", after: [game.food_web]}
+    - {when: night, name: vermin_illness, what: "sickness from vermin, before life's night risks", after: [pests.raid_stores]}
     - {when: night, name: harm_fields, what: "pests harm fields", after: [pests.pest_levels, pests.graze_crops]}
-    - {when: night, name: flocks_graze_rest, what: "the flocks' rest", after: [game.bands_night]}
-    - {when: night, name: food_at_doors, what: "food at the doors noted", after: [game.bands_night]}
+    - {when: night, name: flocks_graze_rest, what: "the flocks' rest", after: [game.raids]}
+    - {when: night, name: food_at_doors, what: "food at the doors noted", after: [game.raids]}
     - {when: night, name: store_beasts_turn, what: "cat and owl", after: [pests.raid_stores, pests.food_at_doors]}
   seed:
     - {name: levels, what: "the pests' starting levels", after: [land.parcels]}
 
 gaps:
   - "blight and pests do not spread from field to field: a level is one number for the place (the spread web)"
-  - "rats and people's illness: body's illness rule reads rats_about and the vermin mark; the sickness of people itself is not designed"
+  - "the sickness of people itself (its course, recovery) is body's and not designed; pests only uses the form"
 open:
   - "R14 gives pests 'flocks on crops'. A flock's raid is run by the one band rule (gather, approach, scare, raid), which is game's; pests has the grazing every night and the flocks' part no raid took."

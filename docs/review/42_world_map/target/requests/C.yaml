@@ -1,9 +1,5 @@
 # Area C (game, fishing, foraging, pests): what these four need on types that are other areas'.
-fields:
-  - {type: parcel, field: flooded, level: fact, unit: "share of the parcel under water, 0 to 1", writers: [game.dam_changes], default: 0,
-     why: "a beaver's dam floods the low ground beside it. Today the wild rewrites the grass's and the fish's capacities and keeps the old ones to put back. As a fact, land's grass rule and waters' fish rule read it and nothing has to be remembered"}
-  - {type: water_body, field: length, level: fact, unit: km, writers: [world_build], default: 0,
-     why: "a run travels about 10 km a day, and a return run's size is per km of spawning water; today read from the wild's own land summary"}
+fields: []      # parcel.flooded and water_body.length were taken into area A's type files in round two
 links:
   - {type: stock, name: bound_for, to: water_body, why: "a shoal's spawning water (fishing's state would otherwise hold a thing's id as a plain value)"}
 notes:

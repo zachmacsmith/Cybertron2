@@ -1,5 +1,5 @@
 table: taking_methods
-owner: game
+owner: hunting
 what: "one row per general way of taking wild animals (hunt, stalk, drive, net, snare, den work, gather young; trap in water, gill net, set line): what a target must be like, what raises the take, the gear that helps, and for a method that is set and left, its gear's numbers and words"
 row:
   name:      {type: text, required: true}
@@ -14,6 +14,6 @@ row:
   words:     {type: record, required: false, what: "label, aliases, hint, what it needs in words; for a set method its singular, plural and loose nouns and every phrase a person may use"}
   basic:     {type: bool, required: false, what: "known to everyone"}
 attached: {}
-contributors: [game, fishing]
+contributors: [hunting, fishing]
 replaces: [wild_methods, "wild_gear_words (the set methods' nouns and phrases)", "the taking-method part of the shared crafts table (R20)"]
 order: "by name; a set row's fixture kind must be a row of structures' buildables or gear's set kinds, checked at load"

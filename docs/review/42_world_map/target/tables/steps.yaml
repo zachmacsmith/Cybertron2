@@ -5,10 +5,10 @@ row:
   name:    {type: "feature.step", required: true}
   phase:   {type: "dawn | decide | talk | work | evening | close | settle | nightfall | night | night_end | memory", required: true, what: "written `when` in a feature file; phases are day's and run in this order"}
   does:    {type: "an operation of the same feature", required: true, what: "run through kernel.apply under the step's name as cause"}
-  after:   {type: "list of step", required: true, what: "steps of the same phase it must follow; may name only features its own feature may require (P1)"}
+  after:   {type: "list of step", required: true, what: "steps of the same phase it must follow; may name only steps of features its own feature may require (P1), so never a caller's: acts and play place their own steps with `after` and `before`"}
   before:  {type: "list of step", required: false, what: "steps it must come before; for a later layer placing itself ahead of an earlier one (households.meal before body.settle_night), so that the earlier layer names nothing above it"}
   why:     {type: text, required: true, what: "the dependence in a sentence: what it reads that the other wrote"}
 attached: []
 contributors: [day, acts, play, weather, waters, land, marks, woods, farming, herding, structures, fire, game, hunting, fishing, foraging, pests, gear, processing, goods, body, life, roads, claims, households, exchange, agreements, conflict, book, talk, memory, knowledge, senses, reactions, prompt]
 replaces: [day_steps, night_parts, hook_points]
-order: "derived: phases in day's order; inside a phase a topological order of after and before; ties broken by layer (floor, world, society, mind, callers, harness) and then by name, so the order never depends on load order. A cycle, an `after` naming a step of another phase or of a feature that is not loaded and not marked optional, fails at load"
+order: "derived: phases in day's order; day's two frame steps (dawn, nightfall) are first in their phase by rule, so no feature names them; inside a phase a topological order of after and before; ties broken by layer (floor, world, society, mind, callers, harness) and then by name, so the order never depends on load order. A cycle, an `after` naming a step of another phase or of a feature that is not loaded and not marked optional, fails at load"

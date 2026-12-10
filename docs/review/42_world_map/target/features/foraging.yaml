@@ -14,6 +14,7 @@ records:
 
 operations:
   seed_plants: {on: parcel, changes: [plant_stand.peak, plant_stand.year], what: "at world build each parcel gets the plant kinds that suit it: its plant food split by layer (canopy, shrub, ground) and among the kinds by suitability"}
+  grow:        {on: stock, changes: [], grows: "stock.amount of every wild plant stand", what: "each stand moves toward its season's share of its peak times the year's factor, and rots out of season: foraging's own growth step, since land grows only by the logistic rule (section 7, R2)"}
   plant_year:  {on: place, changes: [plant_stand.year], what: "each kind's year at each place: a keyed draw, or the trees' mast, the fungus level, or the spring's warmth, as its row says"}
   gather:      {on: parcel, changes: [], what: "wild food in season gathered into the hands: by how much stands, how easy each kind is and what one looks for; a poisonous find may sicken or kill one who does not know it (whether they know it is handed in)"}
   leach:       {on: parcel, changes: [], what: "acorns leached into meal (a recipe; no rule of its own)"}
@@ -21,7 +22,7 @@ operations:
 queries:
   in_season:   {of: parcel, gives: "whether a parcel has any wild plant worth gathering now, and which", askers: [acts, senses, prompt, play]}
   niche:       {of: parcel, gives: "the plant kinds that suit a parcel and their peak capacities", askers: [world_build]}
-  season_share: {of: stock, gives: "the share of a stand's peak that the season allows today (the land's regrowth rule asks through the stock kind's registered rate)", askers: [world_build, prompt]}
+  season_share: {of: stock, gives: "the share of a stand's peak that the season allows today (used by foraging.grow)", askers: [world_build, prompt]}
 
 reads:
   - stock.amount
@@ -38,7 +39,7 @@ reads:
   - pests.level
 
 requires:
-  - {of: land, need: "the one regrowth rule takes a stock kind's registered rate: a season's share of a peak, a rot, and a yearly factor", why: "wild plants grow by the land's rule (R2); foraging supplies only the numbers"}
+  - {of: land, need: "make a stock of a registered kind at a parcel with its capacity; land's regrowth skips kinds whose owner grows them", why: "the seasonal rule is foraging's own step (section 7, R2)"}
   - {of: woods, need: "acorns and beech mast as woods' stocks, with rows in tables/wild_plants that woods contributes; the year's mast", why: "tree-borne food is the trees' (R2, R14); gathering it is the same act"}
   - {of: weather, need: "degree days since the year's turn as a fact of the place (place.warmth_sum)", why: "a spring kind's year (R6)"}
   - {of: pests, need: "the fungus level at a place", why: "mushrooms' year follows it"}
@@ -62,7 +63,8 @@ contributes:
     - {verb: gather, on: "a parcel with a wild plant in season", what: "gather wild food; looking for a kind, a good, or a word (nuts, berries, mushrooms)"}
   rows: {wild_plants: 8, yield_crafts: 1, recipes: 1, items: 11, stock_kinds: 8, signs: 20, lore: 8, params: 12, goods_kinds: 2}
   steps:
-    - {when: night, name: plant_year, what: "the plants' year, on the year's turning days", after: [woods.night, pests.pest_levels]}
+    - {when: night, name: plant_year, what: "the plants' year, on the year's turning days", after: [woods.night, woods.mast, pests.pest_levels]}
+    - {when: night, name: grow, what: "the stands grow and rot", after: [foraging.plant_year, game.food_web]}
   seed:
     - {name: plants, what: "the plant kinds placed", after: [land.parcels, woods.seed]}
 

@@ -11,11 +11,11 @@ queries:
   may:
     of: person
     gives: "yes or no: may(person, thing, use). `use` is one of four registered words: enter (go into a building), take (take goods out of a holder), use (work at or with a thing: a field, a fitting, a herd, set gear), manage (change how a thing is set: a door, a gap, where a herd is driven). Default with no answerer: yes, for every thing and use. An answerer may only turn a yes into a no"
-    askers: [structures, goods, processing, fishing, game, herding, farming, fire, roads, acts, senses, prompt]
+    askers: [structures, goods, processing, fishing, hunting, herding, farming, fire, roads, acts, senses, prompt]
   means:
     of: person
-    gives: "an ordered list of holders, each with an optional cap: means(person, purpose, for?). `purpose` is a registered word: eating, materials (a craft's inputs and tools), fuel, putting (where what an act yields goes). `for` is the name the actor gave ('for my household'), which only an answerer understands. Default with no answerer: the person's hands, then every holder at the person's place that is not hidden and not in a building they may not enter, nearest first by id; no caps; `for` is ignored and putting is the hands. Answerers refine the list in their declared order (drop, reorder, cap, add)"
-    askers: [acts, body, fire, processing, herding, prompt]
+    gives: "an ordered list of holders, each with an optional cap: means(person, purpose, for?). `purpose` is a registered word (tables/access_words.yaml): eating, materials (a craft's inputs and tools), fuel, putting (where what an act yields goes), carrying (what one can bring home in), beasts (the herds one works; the one purpose answered with herds). Fodder is not one: it is the link fed_from. `for` is the name the actor gave ('for my household'), which only an answerer understands. Default with no answerer: the person's hands, then every holder at the person's place that is not hidden and not in a building they may not enter, nearest first by id; no caps; `for` is ignored and putting is the hands. Answerers refine the list in their declared order (drop, reorder, cap, add)"
+    askers: [acts, body, fire, processing, herding, hunting, prompt]
   shelter:
     of: person
     gives: "where the person sleeps tonight: shelter(person, wish?, takes) gives a building and bed or floor, or none (out). `wish` is where they said they would sleep; `takes` is how much of a bed this sleeper takes, which the asker (body) knows and passes, so the floor reads no stage. Default with no answerer: the wished building if it is at their place, finished, not ruined and has that much bed free, else any such building at their place, else one of them on the floor, else none"

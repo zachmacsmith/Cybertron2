@@ -36,7 +36,7 @@ issues:
   "feature:world_build#2": {status: resolved, by: R16, how: "birth and death are life's operations and touch only the body; households, claims, memory and knowledge write their part as listeners to born and died, in the declared order (tables/listeners.yaml)"}
   "feature:world_build#3": {status: resolved, by: R22, how: "tables/seed_steps.yaml: every seed step declares what it follows; the order is derived and pinned"}
   "feature:world_build#4": {status: resolved, by: R23, how: "world_build.build runs each seed step through kernel.apply under the cause `seed`"}
-  "feature:world_build#5": {status: resolved, by: R7, how: "set_wild goes with the wild blob; its uses become operations of game, fishing and pests on stocks, marks and their own records"}
+  "feature:world_build#5": {status: resolved, by: R7, how: "set_wild goes with the wild blob; its uses become operations of game, hunting, fishing and pests on stocks, marks and their own records"}
   "table:act_shapes#1": {status: resolved, by: "tables/shapes.yaml", how: "a shape is a name, its arguments and a line; what stands under it is derived from the verb, face and craft rows that name it"}
   "table:day_steps#1": {status: resolved, by: R21, how: "tables/steps.yaml and target/day.yaml"}
   "table:hook_points#1": {status: resolved, by: R16, how: "hook points go: each becomes a typed event with listeners, a form, a yield kind's function, a step or a filler (moves/H.yaml: packages.py HOOKS)"}
@@ -84,7 +84,7 @@ issues:
   "mechanism:events#2": {status: resolved, by: "features/kernel.yaml", how: "kernel.advance_day empties it"}
   "mechanism:action_record#1": {status: resolved, by: "types/run.yaml", how: "not kept in the state; `acted` events are in the journal"}
   "mechanism:action_record#2": {status: resolved, by: "features/acts.yaml", how: "acts.do announces `acted` for every verb, declared ones included"}
-  "mechanism:outcomes_as_distributions#1": {status: gap, where: "farming, herding, game, processing", how: "the mechanism is offered to every yield kind and recipe (the column dist); giving those owners' rules as distributions is work in each, not designed here"}
+  "mechanism:outcomes_as_distributions#1": {status: gap, where: "farming, herding, hunting, processing", how: "the mechanism is offered to every yield kind and recipe (the column dist); giving those owners' rules as distributions is work in each, not designed here"}
   "mechanism:tags#1": {status: resolved, by: R23, how: "one service: ids and tags from run.next_id"}
   "mechanism:day_record#1": {status: resolved, by: P8, how: "see feature:kernel#3"}
   "mechanism:requirements_check_at_load#1": {status: resolved, by: R23, how: "requires and provides are checked at load, before any world is built"}

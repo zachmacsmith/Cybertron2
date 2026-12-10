@@ -18,12 +18,11 @@ scratch_day:
 scratch_night: {}
 operations:
   say:           {"on": person, changes: [talk.scratch_day.spoken, talk.scratch_day.asked], what: "words aloud: by day to everyone at the place, or into a building one may enter to those there who may enter it, at a cost in units; at the hearth to everyone at that hearth, free; in a meeting to all who came. Announces said with the hearers; a hearer named in the words is asked to answer"}
-  tell:          {"on": person, changes: [talk.scratch_day.told, talk.scratch_day.asked], what: "a private word to one person at the place, up to one's daily limit (a seeded draw per person); not to a child who takes no part. Announces said to that one hearer"}
+  tell:          {"on": person, changes: [talk.scratch_day.told, talk.scratch_day.asked], what: "a private word to one person at the place, up to one's daily limit (a seeded draw per person); not to a child who takes no part. Announces told"}
   gather_hearths: {"on": person, changes: [talk.scratch_day.hearths], what: "evening: everyone at a place and not setting off tonight is grouped by where they will sleep (households.sleeps_at), or in the open"}
   call_meeting:  {"on": meeting, changes: [meeting_sitting.came, meeting_sitting.said], what: "the verb meet: a meeting is made for tomorrow morning at a building or a parcel here, with what it is about; everyone here hears of it"}
   come:          {"on": meeting, changes: [meeting_sitting.came], what: "the verb come: one gives a unit to go to this morning's meeting"}
-  hold_meeting:  {"on": meeting, changes: [meeting_sitting.said], what: "morning: those who came talk for up to three rounds; what is offered there is announced as witnessed by all present; each may give their plan again; then the meeting ends"}
-  close_meetings: {"on": meeting, changes: [], what: "a meeting whose morning has passed is ended, held or not"}
+  hold_meeting:  {"on": meeting, changes: [meeting_sitting.said], what: "morning: those who came talk for up to three rounds; what is offered there is announced as witnessed by all present; each may give their plan again; then the meeting ends, held or not"}
 queries:
   hearth:        {of: person, gives: "where one spends the evening and with whom", askers: [prompt, acts, play, day]}
   meeting_today: {of: meeting, gives: "the meeting called at a place for this morning, if any, and who has come", askers: [prompt, acts, day, play]}
@@ -37,7 +36,8 @@ requires:
   - {of: body, need: "units left today; who is a child", why: "speech by day costs a unit; a child takes no part in private words"}
   - {of: kernel, need: "making and ending a meeting; a seeded draw per person", why: "P6: a meeting is a thing; the message limit"}
 announces:
-  - {event: said, "on": person, carries: "the speaker, the words, how (aloud, into a building, at the hearth, in a meeting, private), and the hearers; memory writes it into each hearer's day, knowledge reads mentions of places and crafts"}
+  - {event: told, "on": person, carries: "the speaker, the one hearer, the words: a private word (kept apart from said because only one mind may learn of it)"}
+  - {event: said, "on": person, carries: "the speaker, the words, how (aloud, into a building, at the hearth, in a meeting), and the hearers; memory writes it into each hearer's day, knowledge reads mentions of places and crafts"}
   - {event: meeting_called, "on": meeting, carries: "by whom, where, for which morning, about what"}
   - {event: witnessed, "on": meeting, carries: "what was offered or agreed in a meeting, and all who were present; memory keeps it as lasting"}
 reacts_to:
@@ -52,16 +52,15 @@ contributes:
     - {field: say, what: "words aloud; operation say"}
     - {field: tell, what: "private words; operation tell"}
   rounds:
-    - {name: evening, what: "after the day's work everyone at a place is asked once, by hearth, shown their day; then those named or told something are asked once more. The round names the reply fields and the free verbs allowed; the caller asks and hands each field to its owner", after: [acts.work]}
-    - {name: meeting, what: "before the day's work those who came are asked for up to three rounds", after: [day.dawn]}
-    - {name: "talk by day", what: "after each round of acts, a private word wakes its hearer for one answer", after: [acts.work]}
+    - {name: evening, what: "after the day's work everyone at a place is asked once, by hearth, shown their day; then those named or told something are asked once more. The round names the reply fields and the free verbs allowed; the caller asks and hands each field to its owner", after: []}
+    - {name: meeting, what: "before the day's work those who came are asked for up to three rounds", after: []}
+    - {name: "talk by day", what: "after each round of acts, a private word wakes its hearer for one answer", after: []}
   reaction_choices:
-    - {kind: "roads' meeting on the road", choice: "say", what: "speech among both parties, free on the road"}
+    - {kind: "meeting (roads')", choice: "say", what: "speech among both parties, free on the road"}
   rows: {signs: 4, frame_lines: 2, morning: 2, evening: 4, manual: 2, params: 5}
   steps:
-    - {when: evening, name: evening, what: "hearths are gathered and the evening round is registered", after: [acts.work, households.beds_wished]}
-    - {when: morning, name: meeting, what: "a meeting called is held", after: [day.dawn]}
-    - {when: night, name: close_meetings, what: "past meetings end", after: []}
+    - {when: talk, name: deliver, what: "what was said and told in the replies is delivered (say, tell)", after: []}
+    - {when: talk, name: meeting, what: "a meeting called is held, then ended", after: [talk.deliver]}
 gaps:
   - "Hearing is by place, not by the sound web: nobody overhears from next door or across a field."
   - "A meeting decides nothing."

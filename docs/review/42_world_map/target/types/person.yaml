@@ -7,6 +7,8 @@ links:
   - {name: parents, to: person, what: "mother first, then father; set once at making or birth by the kernel; the family tree is these links and nothing else"}
   - {name: partner, to: person, what: "the one partner, kept both ways by the kernel; made and ended only when households asks (pair, part, and at a death)"}
   - {name: member_of, to: institution, what: "the one household a person belongs to, or none; changed only when households asks (found, admit, leave) and ended at death; read backwards it is a household's members, so no list is kept and nobody is searched for"}
+  - {name: mind, to: mind, what: "the one mind of this person, made by memory at seeding or on born (asked for by area E; mind.of is the same link read backwards)"}
+  - {name: knowledge, to: knowledge, what: "this person's knowledge, as mind"}
   - {name: born_into, to: institution, what: "the household one was born or seeded into; never changes; names a newborn's line and says which customs one was raised in"}
 fields:
   name: {level: structure, type: text, what: "the name others know them by; also the id people write in acts"}

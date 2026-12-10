@@ -49,10 +49,11 @@ contributes:
   reply_fields:
     - {field: offers, what: "offers made in a reply (by day, at the hearth, in a meeting); each is the operation offer"}
   reaction_choices:
-    - {kind: "roads' meeting on the road", choice: accept, what: "take_up, with the stretch as the place"}
+    - {kind: "meeting (roads')", choice: accept, what: "take_up, with the stretch as the place"}
+    - {kind: "meeting (roads')", choice: give, what: "the operation give, hand to hand on the road"}
   rows: {signs: 5, morning: 1, frame_lines: 1, manual: 3, params: 0}
   steps:
-    - {when: night, name: lapse, what: "offers lapse", after: [roads.departures]}
+    - {when: night, name: lapse, what: "offers lapse", after: []}
 gaps:
   - "An offer cannot be answered with a counter-offer; one makes a new offer."
 open: []

@@ -61,7 +61,6 @@ contributes:
   faces:
     - {verb: make, "on": "holder of kind hands with worn or broken pieces", what: "mend gear"}
     - {verb: take, "on": "fixture of kind set gear", what: "the gear half of lifting a set: take_up. The catch half is fishing's or hunting's face; lifting another's is a goods_moved with cause lift"}
-    - {verb: set, "on": "a taking method that lays gear", what: "lay it; the method's row (tables/taking_methods) says which gear and how many"}
   rows: {items: 22, recipes: 17, gear_lives: 22, keeping_conditions: 0, signs: 0, morning: 1, params: 8}
   steps:
     - {when: night, name: rot, what: "rot on all pieces, once", after: [weather.night]}   # the setters call wear_laid and the form damage from their own night steps; rot needs only the night's wet

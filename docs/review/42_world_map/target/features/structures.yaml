@@ -78,7 +78,7 @@ requires:
 announces:
   - {event: built, "on": building, carries: "the party acted for, everyone who worked on it, what it is, where (R16: claims makes the claim; also announced on a fixture: a weir, a cairn, a grave)"}
   - {event: fitted, "on": building, carries: "the fitting put in (fire makes a hearth's fire; herding hears of stalls)"}
-  - {event: broke, "on": building, carries: "from and to which soundness, by what cause (also for a fixture)"}
+  - {event: broken, "on": building, carries: "from and to which level, by what cause; also announced on a fixture (a grave broken open, a fence down)"}
   - {event: works_done, "on": building, carries: "a room added, rebuilt, a finer finish"}
 reacts_to:
   - {event: goods_moved, of: goods, does: "spill, when the holder moved into is a store"}

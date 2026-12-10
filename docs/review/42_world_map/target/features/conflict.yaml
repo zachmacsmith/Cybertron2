@@ -19,7 +19,7 @@ operations:
   plan_raid:    {"on": person, changes: [conflict.scratch_day.fights], what: "the verb attack on a building that is not one's home: one makes ready to break in tonight, to take food or to set on those inside"}
   stand_guard:  {"on": person, changes: [conflict.scratch_night.guards], what: "the face of the verb guard on a building by night: one stands at its door (the body is told the night's sleep is given up; a mark shows who stood there)"}
   note_taking:  {"on": person, changes: [conflict.scratch_day.thefts], what: "after any move of goods caused by a taking: if the taker has no right to withdraw from the holder (claims), it is a theft; a mark of kind theft is left at the holder's spot and the taker is told that whether anyone saw is not yet known"}
-  note_seen:    {"on": person, changes: [conflict.scratch_day.seen], what: "when someone notices a theft's sign as it happens, the theft is recorded as seen, so the thief's own sign ('you think you were seen') shows"}
+  note_seen:    {"on": person, changes: [conflict.scratch_day.seen], what: "called by senses for each delivered line of the theft bundle (tables/sense_receivers): the theft is recorded as seen, so the thief's own sign ('you think you were seen') shows"}
   fight:        {"on": person, changes: [conflict.scratch_night.outcomes], what: "one sets on another, at a place or on a stretch of road: by strength (base by fitness, plus weapon), a guard's bonus and helpers, the victim is killed (only with aim hurt), wounded and robbed of the food they carry, or beats the attacker off; the harm goes through the form hurt, the food through goods.move, weapons wear"}
   raid:         {"on": person, changes: [conflict.scratch_night.outcomes], what: "a break-in at night against the building's walls and door, its guards and those sleeping inside whose home it is (the woken awake, the rest asleep, the fled not counted): a share of the store's food taken, or driven off, or nothing if food was handed out at the door; a mark of kind break-in is left"}
   raid_to_hurt: {"on": person, changes: [conflict.scratch_night.outcomes], what: "a break-in to hurt: once in, the attacker sets on each person inside in turn (operation fight) until driven out; nothing is taken"}
@@ -38,8 +38,9 @@ reads: [body.attack, body.defence, body.hunger, claims.rights, claims.homes, cla
 requires:
   - {of: claims, need: "rights over a holder, whose home a building is, whether a thing is one's own", why: "what counts as theft; who defends; one cannot raid one's own house"}
   - {of: households, need: "where each person sleeps tonight", why: "who is inside a raided building"}
-  - {of: body, need: "the form hurt (a wound, a killing blow with its cause and by whom); the facts attack, defence and hunger; an operation that marks a night's sleep given up", why: "a fight's outcome is the body's to apply; conflict never writes the body"}
+  - {of: body, need: "the form hurt (a wound, a beating); the facts attack, defence and hunger; body.exert told of a night to be spent awake", why: "a fight's outcome is the body's to apply; conflict never writes the body"}
   - {of: goods, need: "move between holders; the event goods moved with its cause; which items are food and their worth", why: "food taken in a raid or from the wounded, or handed over; theft is read off a move"}
+  - {of: life, need: "the form kill on a body", why: "a killing is life's to apply"}
   - {of: gear, need: "which carried item is a weapon and its strength; an operation that wears a carried piece", why: "strength in a fight; every fight wears the weapons used"}
   - {of: marks, need: "to register the kinds fight, break-in, theft, guard stood, and to leave one", why: "R11: the signs of a fight, a raided or robbed store and a guard are read from marks, not from stamps on parcels, buildings and holders"}
 announces:
@@ -50,9 +51,9 @@ announces:
   - {event: theft, "on": person, carries: "who took what from which holder; shown only to those who noticed it"}
 reacts_to:
   - {event: goods_moved, of: goods, does: "note_taking, when the cause is a taking (the verb take, lifting another's set gear)"}
-  - {event: noticed, of: senses, does: "note_seen, when the sign noticed is a theft's"}
 uses_forms:
-  - {form: hurt, "on": body, why: "a wound (with the hunger it brings) or a killing blow; the body and life answer"}
+  - {form: hurt, "on": body, why: "a wound, or a beating that leaves the body starving; the body answers"}
+  - {form: kill, "on": body, why: "a killing blow, with its cause and who struck; life answers"}
 answers_forms: []
 contributes:
   verbs: [attack]
@@ -61,14 +62,15 @@ contributes:
   reaction_kinds:
     - {kind: raid, what: "a break-in at night (R19): source raids_tonight; who may detect and as what, raid_roles; sense sound; acts by the building's structure; choices defend, flee, hand over, alarm, stay; ordinary verbs also allowed: move, take, give"}
   reaction_choices:
-    - {kind: "roads' meeting on the road", choice: "set on", what: "operation fight on the stretch, after the round of talk; the other's fleeing is roads'"}
+    - {kind: "meeting (roads')", choice: "set on", what: "operation fight on the stretch, after the round of talk; the other's fleeing is roads'"}
+  sense_receivers:
+    - {row: seen_taking, takes: "lines of conflict's theft bundle", does: "conflict.note_seen (a row of senses' tables/sense_receivers, P14)"}
   rows: {reaction_kinds: 1, marks: 4, signs: 14, frame_lines: 1, manual: 2, params: 6}
   steps:
-    - {when: night, name: fights, what: "fights and raids are settled", after: [reactions.night]}
+    - {when: night, name: fights, what: "fights and raids are settled", after: []}
   seed: []
 gaps:
   - "Nothing follows a theft or a killing in society: no penalty, no feud, no outlawry; only what people come to know."
   - "A wound never heals (the body's gap); conflict only asks for it."
   - "Guarding a building by day has no effect on anything."
-open:
-  - "Who saw a theft is no longer rolled here at night: the theft leaves a mark and a sign that those at the place notice by senses' one rule as it happens. The chance row (noticing: theft) and its attention bonus stay; the timing moves from the night's settling to the moment. If Zach wants the night's settling kept, it needs a query of senses that a feature may ask, which P2 forbids."
+open: []

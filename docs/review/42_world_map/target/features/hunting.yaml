@@ -1,0 +1,87 @@
+feature: hunting
+role: feature
+realm: world
+what: "people taking wild animals on land: the hunt as a search over ground, hunting parties, the one take rule and its methods, snares set and left, and taking from a colony"
+size: {lines: 1250, note: "rough, from moves/C.yaml: the hunt 450, parties 180, methods and the take rule 200, snares 120, taking at a colony 75, handlers 50, rows and sign rows 175"}
+
+records:
+  snare_line:
+    "on": fixture
+    when: "the fixture is gear set on land (a line of snares)"
+    fields:
+      set_with:   {level: state, type: record, what: "the setter's skill and familiarity with each kind at the moment of setting, handed in by acts, so the night never reads a mind"}
+      alive:      {level: state, type: "head by kind", what: "a catch still alive in the noose, which may break free if the line is not tended"}
+      sprung:     {level: state, type: int, what: "nooses torn or sprung"}
+
+scratch_day:
+  parties:    {what: "who hunts in whose party today (member to leader), worked out before the acts from the hunting acts handed in"}
+  party_acts: {what: "each party member's hunting act, held until the party's hunt is settled after the day's acts"}
+
+operations:
+  form_parties:   {on: place, changes: [hunting.scratch_day.parties], what: "before the acts: from the day's hunting acts (handed in with each hunter's skill and familiarity) work out who hunts in whose party and who leads"}
+  hunt:           {on: place, changes: [hunting.scratch_day.party_acts],
+                   what: "a search over the ground a range covers (asked of game: this place, the tracts beside it, the tracts beyond): beasts met by their density, the cover and the hunters' skill; taken by the take rule; carried home by what the hunters and a led beast can bear; the rest left as remains; game is told the ground was hunted"}
+  settle_parties: {on: place, changes: [hunting.scratch_day.party_acts], what: "after the day's acts each party's hunt runs once, led by its leader, and each member gets their own account"}
+  set_snares:     {on: fixture, changes: [snare_line.set_with, snare_line.alive, snare_line.sprung], what: "a set method on land named: snares one holds are laid (gear.lay makes the fixture and moves the pieces) and the setter's skill and familiarity are kept on it; or one's own line standing there is tended"}
+  tend_snares:    {on: fixture, changes: [snare_line.alive, snare_line.sprung], what: "the catch into hand, sound nooses set again or brought home (gear.take_up)"}
+  snares_night:   {on: fixture, changes: [snare_line.alive, snare_line.sprung], what: "each line draws once a night by the take rule against the kinds about; a catch left untended breaks free or is scavenged"}
+  take_at_colony: {on: stock, changes: [], what: "the young gathered from the nests in season, a beaver trapped at its lodge, a den worked: heads come off the colony through the form, which game answers"}
+
+queries:
+  take_chance:  {of: place, gives: "the chance a beast met is taken: the method's base, its favours met by the kind's traits, the gear held, the skill and the familiarity handed in, the kind's flight", askers: [acts, prompt, fishing]}
+  ready:        {of: parcel, gives: "whether a taking method on land can be used here now, and why not", askers: [acts]}
+  party_of:     {of: body, gives: "the leader of the party one hunts in today, and a follower's cost", askers: [acts]}
+  snares_here:  {of: parcel, gives: "the snare lines standing here and what each holds, in the setter's own count", askers: [acts, senses, prompt, play]}
+
+reads:
+  - stock.amount
+  - stock.kind
+  - parcel.cover
+  - place.snow_lying
+  - body.hands
+  - game.about
+  - game.reach
+  - game.density
+  - game.colony_here
+  - gear.laid_in
+  - gear.sound
+  - herding.ox_to_lead
+
+requires:
+  - {of: game, need: "the wild kinds' table (traits, taken, danger); density, wariness and flight over a reach; note_hunt; its answer to form reduce on a wild kind's stock and on a colony", why: "the animals are game's; hunting is what people do to them. Game never requires hunting"}
+  - {of: gear, need: "lay and take_up for set gear as a fixture with a holder; announcing `set`; pieces that wear", why: "hunting says only what a line catches and keeps the setter's skill on it"}
+  - {of: life, need: "leave_carcass: remains of a wild beast where the kill could not be carried", why: "R10"}
+  - {of: body, need: "form hurt and form kill on a person's body", why: "a dangerous beast met in a hunt"}
+  - {of: goods, need: "make goods in hands, a pack or a holder", why: "what a hunt and a snare give"}
+  - {of: access, need: "means(body, 'carrying')", why: "what a hunter can bring home by hands, pack and a led beast, without asking whose the beast is (R1)"}
+  - {of: marks, need: "leave a mark of a registered kind at a parcel", why: "a hunt, a kill"}
+
+announces:
+  - {event: hunted, on: place, carries: "who, the method, the units searched, the kinds met and taken, whether a kill was made; knowledge raises practice and familiarity from it, memory keeps a line about the land"}
+  - {event: killed, on: stock, carries: "who (bodies), the kind, the method, where, the remains left if any; claims makes the claim on the remains"}
+  - {event: snared, on: fixture, carries: "the kinds and head a line took tonight"}
+reacts_to: []
+
+uses_forms:
+  - {form: reduce, on: stock, why: "every beast taken by a hunt or a snare, and heads taken from a colony (game answers)"}
+  - {form: hurt, on: body, why: "a hunter met by a dangerous beast"}
+  - {form: kill, on: body, why: "the same, when it kills"}
+answers_forms: []
+
+contributes:
+  verbs: []
+  faces:
+    - {verb: gather, on: "a place, with a taking method on land (hunt the wild, stalk, hunting drive, net, den work, gather young)", what: "the hunt; its options (range, with whom, alone, only with, looking for, leading a beast) are act options"}
+    - {verb: set, on: "a parcel, with a set method on land (snare)", what: "lay snares, or tend one's own standing there"}
+    - {verb: tend, on: "a fixture that is a snare line", what: "the catch half of tending; gear's face is the gear half"}
+  rows: {taking_methods: 7, act_options: 8, items: 3, signs: 60, marks: 2, lore: 10, params: 25}
+  mark_kinds: ["a hunt", "a kill (payload: kind, method, by what)"]
+  steps:
+    - {when: work, name: form_parties, what: "parties from the day's hunting acts", after: []}
+    - {when: work, name: settle_parties, what: "each party's hunt, once", after: [hunting.form_parties]}
+    - {when: night, name: snares, what: "snares draw", after: [game.raids, game.colonies]}
+  seed: []
+
+gaps:
+  - "a wound from a beast never heals (body's)"
+open: []

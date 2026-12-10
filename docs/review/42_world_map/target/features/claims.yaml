@@ -51,7 +51,7 @@ queries:
   heirs:       {of: person, gives: "who would take a person's claims by their household's custom, and how n plots divide among them", askers: [prompt]}
 reads: [person.member_of, institution.head, person.parents, institution.kind, claim.grounds, parcel.cover, parcel.size, building.finished, building.fittings, body.stage, body.born]
 requires:
-  - {of: access, need: "to register the answerer for may(person, thing, right), and the list of the five rights", why: "R1: every world rule that needs a permission asks the floor, and claims answers from query rights"}
+  - {of: access, need: "to register the answerer for may(person, thing, use) in the floor's four words", why: "R1: every world rule that needs a permission asks the floor, and claims answers from query rights"}
   - {of: land, need: "an operation that splits a parcel of field, pasture or meadow in two by plots (and joins two again), soil carried by area", why: "R3: a part of a field claimed, sold or inherited is its own parcel"}
   - {of: kernel, need: "links read both ways (a thing's claims, a party's claims); the events made, split, changed kind and ended for any thing", why: "the index of rights is the kernel's links; claims follow and end with their things"}
 announces:
@@ -63,12 +63,12 @@ reacts_to:
   - {event: found, of: herding, does: "from_event: grounds found for the finder's household, unless it already has a claim"}
   - {event: left, of: goods, does: "from_event: grounds left for the one who put the goods down; a heap left at a door goes to the house's holders"}
   - {event: set, of: gear, does: "from_event: grounds set for the setter's household, else the setter"}
-  - {event: killed, of: game, does: "from_event: grounds killed for the hunter, on the remains lying up"}
+  - {event: killed, of: hunting, does: "from_event: grounds killed for the hunter, on the remains lying up"}
   - {event: hung, of: processing, does: "from_event: grounds hung for the party acted for"}
   - {event: sown, of: farming, does: "from_event: grounds sown, withdrawal over the standing crop"}
   - {event: reaped, of: farming, does: "release_with: the sown claim ends"}
-  - {event: split, of: kernel, does: "follow"}
-  - {event: changed_kind, of: kernel, does: "follow (a beast of a claimed herd become remains keeps the herd's claimants)"}
+  - {event: made, of: kernel, does: "follow, when the thing came from a split (a herd split off, a parcel split): the kernel's made carries what it came from"}
+  - {event: changed_kind, of: kernel, does: "follow (a beast of a claimed herd become remains keeps the herd's claimants; a person become remains: what the dead carried goes with the inheritance)"}
   - {event: ended, of: kernel, does: "release_with"}
   - {event: died, of: life, does: "inherit; runs before households ends the dead's membership"}
   - {event: joined, of: households, does: "reindex"}
@@ -79,10 +79,10 @@ contributes:
   verbs: [claim, host, grant, revoke]
   faces: []
   answerers:
-    - {question: "access.may(person, thing, right)", how: "query rights; a thing with no claim on it at all is anyone's (the floor's default), except a building, where a barred door needs the right of access"}
+    - {question: "access.may(person, thing, right)", how: "query rights; maps the world's four words to rights: enter and use to access, take to withdrawal, manage to management; exclusion and alienation are never asked by the world. A thing with no claim on it at all is anyone's (the floor's default stands); a barred door needs the right of access"}
   rows: {claim_grounds: 16, signs: 6, frame_lines: 1, morning: 2, params: 0}
   steps:
-    - {when: night, name: lapse, what: "claims past their last day end", after: [households.beds]}
+    - {when: night, name: lapse, what: "claims past their last day end", after: []}
   seed:
     - {name: seed, what: "seeded claims, holders named on parcels and herds, each house to its household, each household's customs", after: [households.seed, structures.seed, herding.seed, land.parcels]}
 gaps:

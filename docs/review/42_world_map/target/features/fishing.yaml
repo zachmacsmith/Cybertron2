@@ -69,12 +69,13 @@ operations:
   set_gap:         {on: fixture, changes: [weir_use.gap], what: "a weir's gap opened or shut: the work of putting the traps in or out"}
   set_mill_gap:    {on: building, changes: [mill_gap.gap], what: "a water mill's hatches opened or shut"}
   empty_weir:      {on: fixture, changes: [fishing.scratch_day.at_the_water], what: "a weir's catch taken out of its holder, one unit for all its traps (a face of tend)"}
-  note_set:        {on: fixture, changes: [water_gear.set_with], what: "when gear is set in water, keep the setter's skill and familiarity that the set event carries"}
+  set_gear:        {on: fixture, changes: [water_gear.set_with, water_gear.iced], what: "a set method in water named: traps, a net or a line one holds are laid (gear.lay makes the fixture and moves the pieces) and the setter's skill and familiarity, handed in by acts, are kept on it; or one's own standing there is tended"}
+  simple_run_night: {on: stock, changes: [], grows: "stock.amount of a simple run stock", what: "a world's simple seasonal run of fish (the periodic rule): the stock is there in its seasons and gone outside them; fishing's own growth step, since land grows only by the logistic rule"}
   shallows_night:  {on: stock, changes: [shallows.capacity], grows: "stock.amount of the shallows (owner's growth, R2)", what: "the shallows grow back toward their capacity by the season, not under ice, and a stripped margin refills from the body's fish"}
   seed_shallows:   {on: parcel, changes: [shallows.capacity], what: "at world build every water and fen parcel gets its shallows, full"}
 
 queries:
-  run_here:      {of: parcel, gives: "whether a run passes or is held at this water today, which kinds and how many", askers: [acts, senses, play, game]}
+  run_here:      {of: parcel, gives: "whether a run passes or is held at this water today, which kinds and how many", askers: [acts, senses, play, game, hunting]}
   run_band:      {of: water_body, gives: "tonight's run against this water's year: thin, fair, heavy, a glut", askers: [senses]}
   run_windows:   {of: water_body, gives: "the kinds that run here and when in the year", askers: [prompt, world_build, play, knowledge]}
   pinch:         {of: parcel, gives: "the share of a passing run the edge gives up here: full below a shut gap or at a ford", askers: [acts]}
@@ -92,7 +93,7 @@ reads:
   - water_body.ice
   - water_body.water_type
   - water_body.spate
-  - water_body.extent
+  - water_body.length
   - water_body.fed_by
   - parcel.on_water
   - waters.upstream_order
@@ -107,6 +108,7 @@ reads:
   - gear.laid_in
   - land.stocks_at
   - game.about
+  - hunting.take_chance
 
 requires:
   - {of: water_body, need: "reaches of a river as water bodies linked by flows_to, each with its length, water type, flow, ice and catchment (requests/C.yaml)", why: "the runs travel the water; today the wild builds this graph itself from the land summary (R7, R9)"}
@@ -114,7 +116,8 @@ requires:
   - {of: kernel, need: "move a stock from one water body to the next; split and join stocks of one kind", why: "a shoal moving on (the one move web)"}
   - {of: structures, need: "a weir is a fixture with built sections (material, footing), one level, and a holder for its catch; a mill is a building with a water wheel; building, wearing and mending are structures'", why: "R4"}
   - {of: gear, need: "laying and tending set gear as fixtures with holders; announcing `set`; pieces that wear and can be torn (form damage)", why: "fishing only says what gear in water catches and when the water wrecks it"}
-  - {of: game, need: "the wild kinds' table (fishing adds its three rows and the run record), the taking methods' table and its take rule; head of eels about", why: "one take rule for land and water"}
+  - {of: game, need: "the wild kinds' table (fishing adds its three rows and the run record); head of eels about", why: "the fish are kinds of the one food web"}
+  - {of: hunting, need: "the taking methods' table (fishing adds its three water rows) and the take rule (take_chance)", why: "one take rule for land and water"}
   - {of: goods, need: "make goods in a holder or in hands", why: "the catch"}
   - {of: access, need: "may(body, fixture, 'work') before a gap is set or a weir emptied", why: "today the rule reads the weir's crew and the management right (R1, R12)"}
   - {of: marks, need: "leave a mark of a registered kind at a parcel or water body", why: "what ran past in the night, a gap set, a catch taken"}
@@ -124,7 +127,6 @@ announces:
   - {event: fished, on: parcel, carries: "who, the craft, what was taken; knowledge raises practice from it"}
   - {event: gap_set, on: fixture, carries: "who, open or shut"}
 reacts_to:
-  - {event: set, of: gear, does: "for gear set in water, note_set keeps the skill and familiarity the event carries"}
   - {event: built, of: structures, does: "a new weir's gap starts shut, a new water wheel's hatches shut"}
 
 uses_forms:
@@ -138,13 +140,16 @@ contributes:
   faces:
     - {verb: gather, on: "a water or fen parcel, with a fishing craft", what: "fishing by hand, line, net and spear; a run passing adds its fish to the same work"}
     - {verb: set, on: "a fixture of kind weir, or a building with a mill gap", what: "open or shut the gap"}
+    - {verb: set, on: "a water or fen parcel, with a set method in water", what: "lay traps, a net or a line, or tend one's own standing there"}
+    - {verb: tend, on: "a fixture that is gear set in water", what: "the catch half of tending; gear's face is the gear half"}
     - {verb: tend, on: "a fixture of kind weir", what: "empty the weir's traps"}
   rows: {wild_kinds: 3, taking_methods: 3, yield_crafts: 6, stock_kinds: 4, signs: 90, marks: 3, lore: 15, params: 40, morning: 1}
   mark_kinds: ["a run passed (payload: kind, band)", "a catch taken (payload: by which gear, kinds)", "a gap set (payload: open or shut)"]
   steps:
     - {when: night, name: shallows, what: "the shallows grow back", after: [waters.night]}
+    - {when: night, name: simple_run, what: "a simple seasonal run stock", after: [waters.night]}
     - {when: night, name: runs_cue, what: "runs set off", after: [waters.night, game.food_web]}
-    - {when: night, name: set_gear_night, what: "gear in water draws", after: [game.snares]}
+    - {when: night, name: set_gear_night, what: "gear in water draws", after: [hunting.snares]}
     - {when: night, name: runs_night, what: "the runs at the gear, then on", after: [fishing.runs_cue, fishing.set_gear_night]}
     - {when: night, name: weir_strain, what: "the water's strain on weirs", after: [fishing.runs_night, structures.wear]}
   seed:

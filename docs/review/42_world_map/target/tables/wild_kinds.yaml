@@ -25,6 +25,7 @@ attached:
   run:        {by: fishing, what: "a running kind's direction, windows, weather cue, nightly and yearly share, spawning water and return"}
   in_stores:  {by: pests, what: "which store exposure it takes by, what a dog, a cat and an owl stop, how it follows the harvest"}
 contributors: [game, fishing, pests]
+readers_note: "hunting reads traits and taken for its take rule; it adds no rows"
 replaces: [wild_kinds, wild_near_people, "wild_gear_words (the words for a beast's condition)", "the 18 animal rows of the shared resources table"]
 order: "by name; a row's diet may name only rows and foods that are loaded, checked at load; a world leaves kinds out by name or class through the registry, not by a switch read inside the rules"
 open:

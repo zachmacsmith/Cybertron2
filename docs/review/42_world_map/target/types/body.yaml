@@ -5,7 +5,7 @@ what: "A living person as a physical thing: where it is, what it carries, how ol
 links:
   - {name: at, to: place, what: "the place it is at; on a journey this is the stretch of road (R8), so a body is never nowhere. Moved by the kernel when roads asks"}
   - {name: hands, to: holder, what: "the holder that is its hands; what it carries is goods in that holder"}
-  - {name: sheltered_at, to: building, what: "where it lay last night, or none if it slept out. Set by body.bed_down from the access answer (R15); read by life (a birth's shelter and help, who lay together), by senses and by society"}
+  - {name: sheltered_at, to: building, what: "where it lay last night, or none if it slept out. Set by body.bed_down, before the fires burn, from the access answer or as households handed it in (R15); read by life (a birth's shelter and help, who lay together), by senses and by society"}
   - {name: born_of, to: body, what: "the body that bore it; set once by life.bear. The physical fact only: the family tree (parents, line) is society's and is written by households on the event born"}
   - {name: carried_by, to: body, what: "an infant in arms: the body carrying it, so that it moves when its carrier moves and adds to the carrier's load. Set by life.carry"}
 fields:
@@ -23,7 +23,8 @@ fields:
   hunger:     {level: fact, type: "0 | -1 | -2", unit: "fed, hungry, starving", writers: [body.settle_night, body.hurt, body.sicken, "form:hurt", "form:sicken"], default: 0, what: "how fed the body is"}
   wounded:    {level: fact, type: bool, writers: [body.hurt, "form:hurt"], default: false, what: "carrying a wound; costs two work units. Nothing clears it (gap: healing)"}
   cold:       {level: fact, type: "none | cold | chilled", writers: [body.settle_night], default: none, what: "how last night's cold reached this body: none (warm enough), cold (a cold night met with too little shelter or fire, paid for in food), chilled (it fell to starving from exposure). Replaces the cold fall that had no field"}
-  sick:       {level: fact, type: number, unit: "0 to 1", writers: [body.sicken, body.settle_night, "form:sicken"], default: 0, what: "the illness pressing on this body tonight. Written through the form sicken (today only by pests, from vermin in the house slept in); cleared at the start of each night's settling. Life's nightly risk for an adult reads it. Catching, lasting and recovering are a gap"}
+  soaked:     {level: fact, type: bool, writers: [roads.settle_crossing, body.settle_night], default: false, what: "soaked through today (pushed through a high ford on foot); the night reads it for the cold and clears it. Asked for by area A, taken in here"}
+  sick:       {level: fact, type: number, unit: "0 to 1", writers: [body.exposure, body.sicken, "form:sicken"], default: 0, what: "the illness pressing on this body tonight. Set each night by body.exposure from the rats about the place and how exposed the house slept in is (pests' queries), or through the form sicken. Life's nightly risk for an adult reads it. Catching, lasting and recovering are a gap"}
 kinds: {}
 gaps:
   - "Healing: a wound never mends. It would be an operation of body (heal) run from its night step, with rest, food and shelter as inputs."

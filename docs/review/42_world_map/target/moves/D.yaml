@@ -38,14 +38,14 @@ fields:
   containers.beast:       {to: remains.of, note: "area E: a beast's remains name its kind"}
   containers.birds:       {to: "mark:animal_traces", note: "game's kind: carrion birds at the dead that day"}
   containers.body:        {to: remains, note: "the kind person of type remains"}
-  containers.buried:      {to: [remains.laid, remains.in], how: split, note: "buried is lying in a grave fixture"}
+  containers.buried:      {to: [remains.laid, fixture.over], how: split, note: "buried is lying under a grave fixture: the link fixture.over"}
   containers.burnt:       {to: remains.burnt}
   containers.by:          {to: ["claim:left", remains.cause], how: split, note: "R10, R12: who put a heap down is a claim on the event left; what killed a beast is in the remains' cause"}
   containers.cached:      {to: game, note: "game's record on remains: a beast has covered it and lies up by it"}
   containers.cairn:       {to: fixture.kind, how: becomes_thing, note: "a cairn is a fixture with link over to the remains"}
   containers.cairn_by:    {to: "claim:built", note: "who raised it is carried by the event built"}
   containers.cairn_day:   {to: fixture, note: "the kernel's day the fixture was made"}
-  containers.catch:       {to: [holder.goods, fishing], how: split, note: "the catch is goods in the set's vessel; which night each was caught is the setter's record (fishing or game)"}
+  containers.catch:       {to: [holder.goods, fishing, hunting], how: split, note: "the catch is goods in the set's vessel; which night each was caught is the setter's record (fishing in water, hunting on land)"}
   containers.caught:      {to: derived, note: "a count of the catch"}
   containers.cause:       {to: remains.cause}
   containers.crew:        {to: "claim:set", note: "R12: a weir's crew hold a claim on the weir; its traps follow it"}
@@ -72,7 +72,7 @@ fields:
   containers.robbed:      {to: "mark:theft", note: "conflict's; needs the theft kind to lie at a fixture too"}
   containers.robbed_by:   {to: "mark:animal_traces", note: "game's kind: a beast emptied the set"}
   containers.rot:         {to: retire, note: "never written or read on a container"}
-  containers.set:         {to: [fixture.kind, laid.gear, laid.pieces, fishing, game], how: split, note: "the set is a fixture; what is laid is gear's record; what it is doing (state, tended, night, full, lost) is the setter's record"}
+  containers.set:         {to: [fixture.kind, laid.gear, laid.pieces, fishing, hunting], how: split, note: "the set is a fixture; what is laid is gear's record; what it is doing (state, tended, night, full, lost) is the setter's record"}
   containers.stretch:     {to: holder.on, note: "link to a stretch (R8)"}
   containers.tag:         {to: holder.tag}
   containers.thing:       {to: retire, note: "never written or read"}
@@ -102,7 +102,7 @@ modules:
     - {to: structures, part: "floor, ground, room for goods, costs, level and its words, seeding rooms, spilling over, the fireproof part, where a line is", lines: 440}
     - {to: memory, part: "who read a building's lines today and what changed since (read, entered, people_of)", lines: 50}
     - {to: herding, part: "the share of a herd its stalls take (now by the link housed_at)", lines: 18}
-    - {to: book, part: "which store is the household's next: set as the link overflows_to", lines: 15}
+    - {to: households, part: "which store is the household's next: set as the link overflows_to", lines: 15}
   cybertron2/engine/features/building/fitting_wear.py: [{to: structures, part: "fitting wear and mending", lines: 82}]
   cybertron2/engine/features/building/night.py: [{to: structures, part: "the night's wear and breaks; a camp's fixed life is retired", lines: 115}]
   cybertron2/engine/features/building/seed.py: [{to: structures, part: "seed step", lines: 63}]
@@ -148,7 +148,8 @@ modules:
     - {to: kernel, part: "a new thing at a spot and its tag", lines: 20}
   cybertron2/engine/owners/sets.py:
     - {to: fishing, part: "what a set in water is doing: sprung, spent, iced, the night, tended, the catch", lines: 85}
-    - {to: game, part: "the same for snares; robbed by a beast", lines: 20}
+    - {to: hunting, part: "the same for snares", lines: 14}
+    - {to: game, part: "robbed by a beast", lines: 6}
     - {to: gear, part: "the laid gear and pieces", lines: 30}
     - {to: conflict, part: "robbed by a person: a mark", lines: 8}
   cybertron2/engine/rows/layers/__init__.py: [{to: kernel, part: "the layers package: rows are registered by features with the kernel's registry (R23)", lines: 2}]
@@ -164,15 +165,16 @@ modules:
     - {to: goods, part: "heap sizes, counting bands", lines: 10}
     - {to: life, part: "a carcass's stages by size, days to rot and bones", lines: 12}
     - {to: fishing, part: "how set gear shows", lines: 5}
-    - {to: acts, part: "conspicuousness by kind and the hiding factors: the noticing rule's parameters (to senses when its file exists; placed with the callers)", lines: 10}
+    - {to: senses, part: "conspicuousness by kind and the hiding factors: the noticing rule's parameters", lines: 10}
   cybertron2/engine/rows/writing.py: [{to: structures, part: "places for lines, caps, the work of paint and carving", lines: 14}]
   cybertron2/engine/things.py:
     - {to: goods, part: "what lies at a spot, where a thing is, goods in words and bands, describing a heap", lines: 115}
     - {to: life, part: "the dead: freshness, flesh, bones, eating flesh, leaving a carcass, graves and burying", lines: 175}
-    - {to: fishing, part: "set gear: its state, catch, look and remembered line, words", lines: 135}
+    - {to: fishing, part: "set gear in water: its state, catch, look and remembered line, words", lines: 100}
+    - {to: hunting, part: "the same for snares on land", lines: 35}
     - {to: claims, part: "whose a set is (owns_set)", lines: 20}
     - {to: memory, part: "things one knows of: remember, look, find", lines: 75}
-    - {to: acts, part: "the one noticing rule, presence, attention, the eye, the search for an unknown thing: senses' (a caller; placed with acts only until senses' file exists)", lines: 256}
+    - {to: senses, part: "the one noticing rule, presence, attention, the eye, the search for an unknown thing", lines: 256}
 tables:
   "cybertron2/engine/data.py:BLUEPRINTS":     {to: "table:buildables"}
   "cybertron2/engine/data.py:CAPITAL":        {to: ["param:structures", "param:gear"], note: "calibration of making hours, declared by each feature that makes capital"}
@@ -220,7 +222,7 @@ tables:
   "cybertron2/engine/rows/layers/stores.py:SPACE_ORDER": {to: "table:spaces"}
   "cybertron2/engine/rows/layers/stores.py:WARM":    {to: "table:items"}
   "cybertron2/engine/rows/layers/stores.py:WORDS":   {to: "table:items", note: "a vessel's words are its item's"}
-  "cybertron2/engine/rows/things.py:THINGS":  {to: ["param:senses", "param:goods", "param:life", "param:fishing", "row:act_options"], note: "conspicuousness to senses; heap sizes and bands to goods; a carcass's stages and beast sizes to life; set gear's showing to fishing; the ways of hiding are act options contributed by goods"}
+  "cybertron2/engine/rows/things.py:THINGS":  {to: ["param:senses", "param:goods", "param:life", "param:gear", "row:act_options"], note: "conspicuousness to senses; heap sizes and bands to goods; a carcass's stages and beast sizes to life; set gear's showing to gear (it registers the kind); the ways of hiding are act options contributed by goods"}
   "cybertron2/engine/rows/writing.py:LINES":  {to: "param:structures"}
   "cybertron2/engine/things.py:KINDS":        {to: holder.kind}
   "cybertron2/engine/things.py:SET_NOUN":     {to: "table:taking_methods"}

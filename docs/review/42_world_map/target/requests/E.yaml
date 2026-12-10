@@ -1,12 +1,9 @@
 # Area E (body, remains, life; mind, knowledge, memory): what it needs on other areas' types.
 # The person type already has what E needs (the links body, parents, partner, member_of, born_into), so nothing is asked of it as a field.
-fields:
-  - {type: place, field: night_cold, level: fact, type_of: bool, writers: [weather.day], default: false, why: "body's night reads one yes or no for 'the night is cold here' (today weather's cold(node)); if area A prefers, body derives it from place.night_low and a body parameter and this request is dropped"}
-  - {type: parcel, field: warmth, level: fact, unit: "0 to 1", writers: [fire.burn], default: 0, why: "R5: the warmth of a fire in the open is written on the spot; a body sleeping out at that parcel reads it, and whether it lasted the night"}
+fields: []      # round two: body reads place.night_low and fire.burning; nothing is asked
 links:
   - {type: person, name: mind, to: mind, why: "one mind per person, made by memory on born or at seeding; mind.of is the same link read backwards"}
   - {type: person, name: knowledge, to: knowledge, why: "as mind"}
-  - {type: fixture, name: over, to: remains, why: "already declared by structures; remains.in is the same link read backwards, kept under one name in round two"}
 expects:      # not checked: what each other area is expected to declare, in plain words
   households:
     - "react to born: the child joins its mother's household (member_of, born_into), parents set from the event's mother and sire, kin words (add_kin); may rename the child by its line's custom through life.name"

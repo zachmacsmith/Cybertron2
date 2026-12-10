@@ -26,6 +26,7 @@ scratch_night:
   beds:   {what: "tonight's allotment: who sleeps in which building, in a bed or on the floor, and who is out"}
   shares: {what: "tonight's share of a full meal for each household whose food will not reach"}
   meals:  {what: "what each was served from where and which rule shaped it, for the morning's meal line"}
+  carers: {what: "tonight's carers of each minor and what each gave (from the event cared)"}
 operations:
   found:          {"on": institution, changes: [household_office.admit_by], what: "a person sets up a household of their own and heads it, leaving their old one (whose headship passes to its eldest adult)"}
   ask_to_join:    {"on": institution, changes: [households.scratch_day.joins], what: "a person asks to be taken in; held for the day"}
@@ -55,20 +56,23 @@ queries:
   waiting:        {of: person, gives: "what waits on one's answer tonight: a partner asked, a join asked", askers: [prompt, talk]}
   partner_of:     {of: person, gives: "one's partner, and one's late partner", askers: [acts, prompt, memory, knowledge]}
   carers:         {of: person, gives: "who may feed a minor from their own hands: its parents and its household's grown members, where it is", askers: [prompt, memory]}
-  children_acts:  {of: institution, gives: "the acts a household's children do today by the head's order, each an ordinary act for the household", askers: [acts]}
+  children_acts:  {of: institution, gives: "the filler acts registers (tables/act_fillers): for a child with units left, the act its household's head ordered, an ordinary act for the household", askers: [acts]}
+  children_crafts: {of: institution, gives: "the crafts children may be set to (a parameter list), and the one this household's are set to", askers: [knowledge, acts, prompt]}
+  kin_word:       {of: person, gives: "the words for one person's tie to another, from the tree (parents, partner) and the seeded words", askers: [memory, knowledge, prompt]}
+  home_of:        {of: person, gives: "the place and building a person lives at: the first of claims.homes", askers: [memory, knowledge, prompt, play]}
   eats_from:      {of: person, gives: "the holders a person draws on for a purpose at a place, in order (the answer registered for access.means)", askers: [book, agreements, exchange, acts, prompt, knowledge]}
   sleeps_at:      {of: person, gives: "where a person would sleep tonight (the answer registered for access.shelter); after allot_beds, where they do", askers: [talk, conflict, reactions, prompt, senses]}
   meal_told:      {of: person, gives: "last night's meal in words: what was eaten from where, which rule gave a share or kept goods back", askers: [prompt]}
 reads: [person.member_of, person.parents, person.partner, institution.head, claims.rights, claims.homes, claims.claims_on, claims.store_of, claims.holdings, book.meal_plan, book.meal_order, book.kept_back,
-        body.stage, body.born, body.sex, body.hunger, building.fittings, building.finished, building.door, herd.housed_at, herd.fed_from, holder.overflows_to, life.ration_factor]
+        body.stage, body.born, body.sex, body.hunger, building.fittings, building.finished, building.door, herd.housed_at, herd.fed_from, holder.overflows_to, body.night_need, body.eaten_tonight, body.carried_by]
 requires:
   - {of: claims, need: "rights, homes, holdings, the store of a party at a place", why: "every allocation is read off what the household holds"}
   - {of: book, need: "the meal's plan for a person (first, share, skip), the order of feeding, what is kept back", why: "R15: households decides the meal with the book's order and shares"}
   - {of: access, need: "to register the answerers for means(person, purpose) and shelter(person)", why: "R1"}
   - {of: body, need: "an operation eat(person, plan) that takes the holders in order, what goes first, what to skip and how much is wanted, and applies eating; an operation bed_down(person, where) from which the night's exposure follows", why: "R15: the allocation is society's, the effect is the body's"}
   - {of: life, need: "the events born, died, came of age; the factor a person's stage and pregnancy put on a ration", why: "succession, widowhood, kin words; the size of a meal"}
-  - {of: herding, need: "operations that set a herd's housed_at and fed_from links", why: "R13"}
-  - {of: goods, need: "an operation that sets a holder's overflows_to link", why: "R13"}
+  - {of: herding, need: "set_keeping: sets a herd's housed_at and fed_from links to what is handed in", why: "R13"}
+  - {of: structures, need: "set_overflow: sets a store's overflows_to link", why: "R13, R15 as revised: households sets the link, structures spills along it"}
   - {of: kernel, need: "to set and end the links member_of, head, partner when asked", why: "P11: links are structure"}
 announces:
   - {event: joined, "on": institution, carries: "who, which household, the household left, who agreed"}
@@ -79,7 +83,8 @@ announces:
   - {event: parted, "on": person, carries: "the two, who ended it"}
 reacts_to:
   - {event: died, of: life, does: "succeed and widow; after claims.inherit, then the dead's membership ends"}
-  - {event: born, of: life, does: "add_kin; the child joins its mother's household (member_of, born_into)"}
+  - {event: born, of: life, does: "add_kin; the child joins its mother's household (member_of, born_into); parents set from the event"}
+  - {event: cared, of: life, does: "keeps the night's carers and what each gave, so serve_meal puts the carer with most food first among a minor's holders and can say in what order they gave"}
   - {event: claim_made, of: claims, does: "arrange, when the claim is on a herd or a building"}
   - {event: claim_ended, of: claims, does: "arrange"}
 uses_forms: []
@@ -89,21 +94,20 @@ contributes:
   faces:
     - {verb: name, "on": "institution of kind household", what: "the head names the heir; a grown member names the next head during a naming"}
   answerers:
-    - {question: "access.means(person, purpose)", how: "eating: hands, then the stores at the place one may draw on, the house slept in first, then what lies at their doors or hangs inside, a minor's carers' hands last. Materials and tools: hands, the party's store when acting for a party, then the same stores. Fodder and fuel: the same stores. The book narrows each by what it keeps back"}
+    - {question: "access.means(person, purpose)", how: "eating: hands, then the stores at the place one may draw on, the house slept in first, then what lies at their doors or hangs inside, a minor's carers' hands last. Materials and tools: hands, the party's store when acting for a party, then the same stores. Fuel and putting: the same stores (fodder is the link fed_from, not a purpose). The book narrows each by what it keeps back"}
     - {question: "access.shelter(person)", how: "one's household's dwelling at the place, else the building one chose or was hosted in, else any building there one may enter with room"}
-  act_sources:
-    - {name: children, what: "after the plans, acts asks children_acts and runs each as an ordinary act for the household (R15)"}
+  act_fillers:
+    - {row: households, fill: "households.children_acts", after: [book], what: "a child's acts by the head's standing order; a row of acts' tables/act_fillers (P14)"}
   rows: {signs: 8, frame_lines: 1, morning: 3, params: 2}
   steps:
-    - {when: dawn, name: close_naming, what: "namings past their day end", after: [life.dawn]}
-    - {when: evening, name: settle, what: "joins and partners are matched", after: [talk.evening]}
-    - {when: night, name: beds, what: "who sleeps where; handed to the body", after: [roads.departures, conflict.fights]}
-    - {when: night, name: meal, what: "who eats what from where; handed to the body", after: [households.beds, fire.night, life.care]}
+    - {when: dawn, name: close_naming, what: "namings past their day end", after: [life.grow]}
+    - {when: settle, name: settle, what: "joins and partners are matched", after: []}
+    - {when: night, name: beds, what: "who sleeps where; the body asks access.shelter and gets it", after: [conflict.fights], before: [body.bed_down]}
+    - {when: night, name: meal, what: "who eats what from where; calls body.eat", after: [life.care, body.exposure], before: [body.settle_night]}
   seed:
-    - {name: seed, what: "households, members, heads, partners, kin words", after: [body.seed]}
+    - {name: seed, what: "households, members, heads, partners, kin words", after: [life.bodies]}
     - {name: arrange, what: "the standing links of herds and stores", after: [claims.seed]}
 gaps:
   - "The customs of a household (who admits) cannot be changed by any act."
   - "A partnership has no effect on membership: partners may sit in two households."
-open:
-  - "R15 gives the overflow link to book. Here it is households' (operation arrange), because where goods that do not fit go is read off what the household holds and no rule of the book is involved; the book only moves goods on arrival by a keep rule. Said in the report."
+open: []
