@@ -303,7 +303,17 @@ def tier_up(a, b) -> bool:
 def levels_on(w) -> bool:
     """Shelter in levels (brief 4 §3): worlds with the wild pack, or a world's `shelter_levels`; older worlds as before."""
     sp = getattr(w, "spec", None) or {}
-    return bool(sp.get("shelter_levels", "wild" in (sp.get("packs") or [])))
+    return _levels(sp.get)
+
+
+def levels_here(here) -> bool:
+    """Shelter in levels, asked of the place view (its world's settings)."""
+    return _levels(here.setting)
+
+
+def _levels(get) -> bool:
+    v = get("shelter_levels")
+    return bool("wild" in (get("packs") or []) if v is None else v)
 
 
 def level(b) -> int:
