@@ -306,7 +306,9 @@ READS = {  # per record kind: places that reach it from outside its owner
 # modifiers and five other core files import the act's refusal from errors.py, where it is defined, not through world.py (book's
 # eight inner imports of it hoisted); memory asks minds for a person's store and holds the day's speech prefixes, which perceive,
 # the day, the evening and the prompt read there, so memory no longer imports perceive.
-OTHER = {"core modules standing on a feature": 7, "two-way core modules": 3, "imports inside functions": 246,
+# imports inside functions 246 -> 247 (10 Dec, DA-25 item 4): processing's projection (a day of smoking, for the fuel budget) is
+# one more lazy branch of its interface, loaded on first use like its behaviour.
+OTHER = {"core modules standing on a feature": 7, "two-way core modules": 3, "imports inside functions": 247,
          "core reads of the packages": 41}
 
 

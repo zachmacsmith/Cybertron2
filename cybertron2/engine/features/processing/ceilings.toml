@@ -11,11 +11,13 @@
 # the field); the names the engine does not use left the interface (DA-25 R5)   # its interface (api.py), the roads carve: past it
 # 6 -> 0; its seed step in (names 15 -> 14, reads 41 -> 38); named queries (between, days_of, end_of, is_road) for day, night and
 # world (names 14 -> 18, reads 38 -> 33)
+# names 32 -> 30 (10 Dec, DA-25 item 4): the fuel budget asks processing's projection (smoking) for a day of smoking, where it
+# asked done_on, fuel_have, fuel_tonight and lots; the three only it used left the interface.
 [reached]
 "core" = 10
 "features" = 7
 "outside" = 1
-"names" = 32
+"names" = 30
 "past interface" = 0
 "reads" = 3
 
