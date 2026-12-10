@@ -1,8 +1,9 @@
 """The overhaul's ratchets (W-112, DA-18): counts of the joins the restructure removes. Each may only fall. When a change lowers
 one, lower its number here in the same commit; a change that raises one is refused until it is written another way.
 
-- `._w`: a view (Here, Mind) reaching through to its world outside here.py and the features' place.py files (the view's
-  queries each feature owns, moved out of here.py by DA-25 item 2a).
+- `._w`: a view (Here, Mind) reaching through to its world outside here.py and the features' place.py files.
+- `._w place`: the same in the features' place.py files (the view's queries each feature owns, moved out of here.py by DA-25 item
+  2a; QA-101), counted on their own so a new one shows.
 - generic set: writes through the untyped `apply("set", ...)` primitive instead of a named one.
 - mind writers: files that touch `s["mind"]` (the target is one, the Minds owner).
 - world imports: engine modules world.py imports.
@@ -28,6 +29,7 @@ PKG = ROOT / "cybertron2"
 
 CEILING = {
     "._w": 65,
+    "._w place": 3,
     "generic set": 31,
     "mind writers": 2,
     "world imports": 45,
@@ -45,9 +47,16 @@ def _py(skip=()):
             yield p
 
 
+def _place(p) -> bool:
+    return p.name == "place.py" and p.parent.parent.name == "features"
+
+
 def count_w() -> int:
-    return sum(len(re.findall(r"\._w\b", p.read_text())) for p in _py()
-               if p != PKG / "engine" / "here.py" and not (p.name == "place.py" and p.parent.parent.name == "features"))
+    return sum(len(re.findall(r"\._w\b", p.read_text())) for p in _py() if p != PKG / "engine" / "here.py" and not _place(p))
+
+
+def count_w_place() -> int:
+    return sum(len(re.findall(r"\._w\b", p.read_text())) for p in _py() if _place(p))
 
 
 def count_set() -> int:
@@ -127,6 +136,7 @@ def count_engine_imports_tools() -> int:
 
 COUNTS = {
     "._w": count_w,
+    "._w place": count_w_place,
     "generic set": count_set,
     "mind writers": count_mind_writers,
     "world imports": count_world_imports,
