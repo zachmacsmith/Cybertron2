@@ -154,14 +154,14 @@ contributes:
   rows_note: "yield crafts: herd, milk, slaughter, gather dung. Items: milk, meat, hide, tallow, dung, hen, egg. Act options of travel: lead (a pack beast), searching (for a herd). Reaction kinds (R19): a herd found loose by the road (drive on, drive back, take along, leave) and a group breaking off a driven herd (go after, let go). Signs: the herd, beasts astray, an empty home pasture, a trampled crop, a slaughter, a drive, sickness in a herd and in a beast's remains; less the fence and gate rows (structures') and 'whose beasts these are' (claims')."
   steps:
     - {when: dawn, name: break_in, what: "a world file's incident", after: []}
-    - {when: morning, name: follow, what: "led herds go where their leaders are; pack beasts fed", after: [roads.arrive_dawn]}
+    - {when: dawn, name: follow, what: "led herds go where their leaders are; pack beasts fed", after: [roads.arrive_dawn]}
     - {when: night, name: wander, what: "one step, in this order: groups break off (split); unwatched herds wander and may take the road (wander); herds standing in crops eat and tread (trample); loose herds on the road (road_night); split groups back with their herds (join)", after: [farming.grow, structures.wear, roads.night]}
     - {when: night, name: graze, what: "herds feed (operation feed): grass, fodder, hunger, starving, calving; then dung, the grazed mark and grazed stubble (operation dung); hens lay (operation lay)", after: [land.regrow, woods.grow, herding.wander]}
     - {when: night, name: sickness_night, what: "sickness in herds", after: [herding.graze, game.disease]}
   seed:
     - {name: seed, what: "the world file's herds, their homes and tags", after: [land.parcels, roads.stretches]}
-    - {name: hens, what: "each household's hens where the world file gives none", after: [structures.buildings]}
-    - {name: keeping_default, what: "with no society loaded, each herd's fed_from and housed_at are set to the stores and stalled buildings at hand on its home parcel's place (P4's default); a society's own seed step replaces them", after: [herding.seed, structures.buildings]}
+    - {name: hens, what: "each household's hens where the world file gives none", after: [structures.seed]}
+    - {name: keeping_default, what: "with no society loaded, each herd's fed_from and housed_at are set to the stores and stalled buildings at hand on its home parcel's place (P4's default); a society's own seed step replaces them", after: [herding.seed, structures.seed]}
 gaps:
   - "Hens are not fed, do not die of age, hunger or sickness and are not housed; only a predator takes them (through goods' form on the store)."
   - "A herd on the road has no grass, water or weather of its own beyond the pack beast's rule."

@@ -14,7 +14,7 @@ queries:
     askers: [structures, goods, processing, fishing, hunting, herding, farming, fire, roads, acts, senses, prompt]
   means:
     of: person
-    gives: "an ordered list of holders, each with an optional cap: means(person, purpose, for?). `purpose` is a registered word (tables/access_words.yaml): eating, materials (a craft's inputs and tools), fuel, putting (where what an act yields goes), carrying (what one can bring home in), beasts (the herds one works; the one purpose answered with herds). Fodder is not one: it is the link fed_from. `for` is the name the actor gave ('for my household'), which only an answerer understands. Default with no answerer: the person's hands, then every holder at the person's place that is not hidden and not in a building they may not enter, nearest first by id; no caps; `for` is ignored and putting is the hands. Answerers refine the list in their declared order (drop, reorder, cap, add)"
+    gives: "an ordered list of holders, each with an optional cap: means(person, purpose, for?). `purpose` is a registered word (tables/access_words.yaml): eating, materials (a craft's inputs and tools), fuel, putting (where what an act yields goes), carrying (what one can bring home in). Fodder is not one: it is the link fed_from. `for` is the name the actor gave ('for my household'), which only an answerer understands. Default with no answerer: the person's hands, then every holder at the person's place that is not hidden and not in a building they may not enter, nearest first by id; no caps; `for` is ignored and putting is the hands. Answerers refine the list in their declared order (drop, reorder, cap, add)"
     askers: [acts, body, fire, processing, herding, hunting, prompt]
   shelter:
     of: person

@@ -75,7 +75,7 @@ requires:
   - {of: structures, need: "set_overflow: sets a store's overflows_to link", why: "R13, R15 as revised: households sets the link, structures spills along it"}
   - {of: kernel, need: "to set and end the links member_of, head, partner when asked", why: "P11: links are structure"}
 announces:
-  - {event: joined, "on": institution, carries: "who, which household, the household left, who agreed"}
+  - {event: joined_household, "on": institution, carries: "who, which household, the household left, who agreed"}
   - {event: left_household, "on": institution, carries: "who, which household"}
   - {event: founded, "on": institution, carries: "who, the household left"}
   - {event: head_changed, "on": institution, carries: "the new head, why (death, named, left, founded)"}

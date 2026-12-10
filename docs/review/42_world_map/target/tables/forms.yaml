@@ -18,4 +18,5 @@ rows_now:
   reduce_goods:  {family: holder, passes: "item or class of goods, amount, cause (vermin, fire, damp, raided)", returns: "what was lost, by item", default: "goods: the amounts go down"}
   damage:        {family: made_thing, passes: "levels, cause (weather, fire, a break-in, beasts, water)", returns: "the new level and whether it broke", default: "none: structures answers for buildings and fixtures"}
   hurt:          {family: body, passes: "how hard, cause (a fight, a beast, a fall)", returns: "wounded, killed, or head lost for a herd", default: "none: body answers for a person, herding for a herd"}
+  kill:          {family: body, passes: "cause, and who or what did it", returns: "the remains left", default: "none: life answers for a person (life.die), herding for a beast of a herd"}
   sicken:        {family: body, passes: "what and how hard", returns: "whether it took", default: "none: body and herding answer"}

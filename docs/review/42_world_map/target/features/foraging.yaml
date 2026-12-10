@@ -14,7 +14,7 @@ records:
 
 operations:
   seed_plants: {on: parcel, changes: [stock.amount, plant_stand.peak, plant_stand.year], what: "at world build each parcel gets the plant kinds that suit it: its plant food split by layer (canopy, shrub, ground) and among the kinds by suitability"}
-  grow:        {on: stock, changes: [], grows: "stock.amount of every wild plant stand", what: "each stand moves toward its season's share of its peak times the year's factor, and rots out of season: foraging's own growth step, since land grows only by the logistic rule (section 7, R2)"}
+  grow:        {on: stock, changes: [stock.amount], what: "each stand moves toward its season's share of its peak times the year's factor, and rots out of season: foraging's own growth step, since land grows only by the logistic rule (section 7, R2)"}
   plant_year:  {on: place, changes: [stock.amount, plant_stand.year], what: "each kind's year at each place: a keyed draw, or the trees' mast, the fungus level, or the spring's warmth, as its row says"}
   gather:      {on: parcel, changes: [], what: "wild food in season gathered into the hands: by how much stands, how easy each kind is and what one looks for; a poisonous find may sicken or kill one who does not know it (whether they know it is handed in)"}
   leach:       {on: parcel, changes: [], what: "acorns leached into meal (a recipe; no rule of its own)"}

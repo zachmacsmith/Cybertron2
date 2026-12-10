@@ -70,7 +70,7 @@ operations:
   set_mill_gap:    {on: building, changes: [mill_gap.gap], what: "a water mill's hatches opened or shut"}
   empty_weir:      {on: fixture, changes: [fishing.scratch_day.at_the_water], what: "a weir's catch taken out of its holder, one unit for all its traps (a face of tend)"}
   set_gear:        {on: fixture, changes: [water_gear.set_with, water_gear.iced], what: "a set method in water named: traps, a net or a line one holds are laid (gear.lay makes the fixture and moves the pieces) and the setter's skill and familiarity, handed in by acts, are kept on it; or one's own standing there is tended"}
-  simple_run_night: {on: stock, changes: [], grows: "stock.amount of a simple run stock", what: "a world's simple seasonal run of fish (the periodic rule): the stock is there in its seasons and gone outside them; fishing's own growth step, since land grows only by the logistic rule"}
+  simple_run_night: {on: stock, changes: [stock.amount], what: "a world's simple seasonal run of fish (the periodic rule): the stock is there in its seasons and gone outside them; fishing's own growth step, since land grows only by the logistic rule"}
   shallows_night:  {on: stock, changes: [stock.amount, shallows.capacity], grows: "stock.amount of the shallows (owner's growth, R2)", what: "the shallows grow back toward their capacity by the season, not under ice, and a stripped margin refills from the body's fish"}
   seed_shallows:   {on: parcel, changes: [stock.amount, shallows.capacity], what: "at world build every water and fen parcel gets its shallows, full"}
 

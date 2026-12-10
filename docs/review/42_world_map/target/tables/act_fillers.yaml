@@ -3,9 +3,9 @@ owner: acts
 what: "who may add acts for a person whose own plan is done with units left: asked in order by the turn loop"
 row:
   feature: {type: "a feature", required: true}
-  fill:    {type: "function (person, units left, acts refused today) -> acts", required: true, what: "acts costs and does them like any other; the filler never asks acts anything"}
+  fill:    {type: "function (person, units left, acts refused today) -> acts", required: true, what: "asked again after each act it supplied; acts costs and does them like any other; the filler never asks acts anything"}
   after:   {type: "list of feature", required: false}
 attached: []
 contributors: [book, households, play]
 replaces: [hook_points]
-order: "derived; expected: book (a person's own rules, the fallback, the household's chores), households (children's work from the head's order), play (a bot's spare-time script)"
+order: "derived; expected: book (a person's own rules, the fallback, the household's chores), households (children's work from the head's order: households.children_acts; the book's is book.next_spare_act), play (a bot's spare-time script)"

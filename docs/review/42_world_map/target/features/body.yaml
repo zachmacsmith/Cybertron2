@@ -88,10 +88,10 @@ contributes:
   faces: []
   rows: {signs: 10, frame_lines: 1, morning: 2, params: 14, marks: 0}
   steps:
-    - {when: day_close, name: close_day, what: "units worked and tiredness for tomorrow", after: []}
+    - {when: close, name: close_day, what: "units worked and tiredness for tomorrow", after: []}
     - {when: night, name: bed_down, what: "where each body lies tonight (the link sheltered_at, bed or floor)", after: [weather.night]}
     - {when: night, name: exposure, what: "shelter state, the night's need, tonight's sickness, once the fires have burnt", after: [fire.burn]}
-    - {when: night, name: settle_night, what: "feeds from what is at hand anyone no allocator fed; hunger, missed nights, the cold. Households' meal declares itself before this step", after: [life.care, body.exposure]}
+    - {when: night, name: settle_night, what: "feeds from what is at hand anyone no allocator fed; hunger, missed nights, the cold. Households' meal declares itself before this step", after: [life.care, body.exposure], before: [goods.keep]}
   seed:
     - {name: seed, what: "the founders' condition as the world file gives it (hunger, a wound)", after: [life.bodies]}
 gaps:

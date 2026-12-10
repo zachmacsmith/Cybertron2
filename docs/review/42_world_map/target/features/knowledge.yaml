@@ -88,7 +88,7 @@ contributes:
   faces: []
   rows: {learning_classes: 4, lore: 0, sense_receivers: 1, sign_scopes: 4, signs: 2, frame_lines: 1, morning: 2, params: 18}
   steps:
-    - {when: day_close, name: lessons, what: "lessons where both set time aside", after: []}
+    - {when: work, name: lessons, what: "lessons where both set time aside", after: []}
     - {when: night, name: fade, what: "skills fade", after: []}
   seed:
     - {name: knowledge, what: "each founder's crafts and familiarity", after: [life.bodies]}

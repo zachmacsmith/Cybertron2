@@ -23,8 +23,9 @@ steps:
     - {step: life.grow,             after: [day.dawn],               why: "stages by age; succession follows by listening to came_of_age"}
     - {step: households.close_naming, after: [life.grow],            why: "namings past their day"}
     - {step: roads.arrive_dawn,     after: [life.grow, weather.day], why: "travellers due come in; their beasts and the wear of the way follow by listening to `arrived`"}
-    - {step: game.dawn,             after: [roads.arrive_dawn],      why: "the map's rule: arrivals come before the wild's dawn"}
-    - {step: play.script_signs,     after: [roads.arrive_dawn, game.dawn], why: "the map's rule: scripted signs after arrivals"}
+    - {step: play.script_signs,     after: [roads.arrive_dawn], why: "the map's rule: scripted signs after arrivals"}
+    - {step: herding.break_in,      after: [],                       why: "a world file's incident for a herd; applied by play's script, declared by herding"}
+    - {step: herding.follow,        after: [roads.arrive_dawn],      why: "led herds go where their leaders went; pack beasts fed"}
     - {step: senses.dawn,           after: [play.script_signs],      why: "each person's dawn reads everything above"}
   decide:
     - {step: prompt.morning,     after: [],                    why: "the system text and the morning message"}
@@ -33,16 +34,15 @@ steps:
     - {note: "memory's notes and the book's rules in a reply are listeners to `replied`, not steps."}
   talk:
     - {step: talk.deliver,     after: [],                 why: "speech, messages, explanations; offers and things first heard of follow by listening to `said`"}
-    - {step: play.ask_woken,   after: [talk.deliver],     why: "one wave of answers from those a message woke"}
-    - {step: talk.meeting,     after: [play.ask_woken],   why: "the morning meeting; a plan may still change (the map's rule: only before the day's acts)"}
+    - {step: play.ask_woken,   after: [talk.deliver], before: [talk.meeting], why: "one wave of answers from those a message woke"}
+    - {step: talk.meeting,     after: [talk.deliver],   why: "the morning meeting; a plan may still change (the map's rule: only before the day's acts)"}
   work:
-    - {step: hunting.form_parties,   before: [acts.work],   why: "hunting parties are read from the plans"}
-    - {step: acts.work,           after: [],             why: "the acts, one each in turn, in an order drawn for the day; fillers (book, households, bots) are asked inside it; a morning departure must be a person's first act (roads' travel verb checks it)"}
+    - {step: hunting.form_parties,   after: [],   why: "hunting parties are read from the plans"}
+    - {step: acts.work,           after: [hunting.form_parties], before: [hunting.settle_parties, knowledge.lessons, roads.walk_morning],             why: "the acts, one each in turn, in an order drawn for the day; fillers (book, households, bots) are asked inside it; a morning departure must be a person's first act (roads' travel verb checks it)"}
     - {step: play.ask_lighten,    after: [acts.work],    why: "those too heavy to set off are asked what to leave"}
-    - {step: hunting.settle_parties, after: [acts.work],    why: "each party's hunt once"}
-    - {step: knowledge.lessons,   after: [acts.work],    why: "the map's rule: lessons matched after the acts and before the evening"}
-    - {step: roads.walk_morning,  after: [acts.work, play.ask_lighten], why: "those who set off this morning walk"}
-    - {step: land.routes,         after: [roads.walk_morning], why: "each person's day as a chain of parcels, from the day's `acted` events"}
+    - {step: hunting.settle_parties, after: [hunting.form_parties],    why: "each party's hunt once"}
+    - {step: knowledge.lessons,   after: [],    why: "the map's rule: lessons matched after the acts and before the evening"}
+    - {step: roads.walk_morning,  after: [], why: "those who set off this morning walk; play.ask_lighten comes before it by acts.work's and play's own placing"}
   evening:
     - {step: senses.evening,       after: [],                                     why: "the day's noticing"}
     - {step: roads.arrive_evening, after: [senses.evening],                       why: "those due by nightfall come in after the day's noticing is taken"}
@@ -54,9 +54,7 @@ steps:
     - {step: body.close_day,  after: [], why: "the map's rule: work is closed after the evening and before the night's meal, which reads it"}
   settle:
     - {step: households.settle,  after: [],                   why: "joins matched with admits, partnerships both chose"}
-    - {step: households.children_work, after: [],             why: "the head's standing order turned into acts (R15)"}
-    - {step: agreements.settle,  after: [households.children_work], why: "legs due are settled against the whole day's `acted`"}
-    - {step: conflict.thefts,    after: [],                   why: "takings seen or not"}
+    - {step: agreements.settle,  after: [],                   why: "legs due are settled against the whole day's `acted`; children's work is a filler inside acts.work (R15 as revised), and a theft is noticed when it happens (R18 as revised), so neither is a step here"}
   nightfall:
     - {step: day.nightfall,    after: [],                 why: "resets night scratch before anything writes it"}
     - {step: roads.departures, after: [day.nightfall],    why: "the map's rule: departures before the roads' night and before the calls, so those leaving are on their first stretch"}
@@ -65,7 +63,7 @@ steps:
     - {step: play.ask_night,   after: [reactions.plan],   why: "one call a person"}
     - {step: reactions.settle, after: [play.ask_night],   why: "the answers applied"}
   night:
-    - {step: weather.night,      after: [],                              why: "the ground's facts for the night; nearly every step below reads them"}
+    - {step: weather.night,      after: [], before: [land.regrow, goods.keep],                              why: "the ground's facts for the night; nearly every step below reads them"}
     - {step: waters.night,       after: [weather.night],                 why: "level, flow, ice"}
     - {step: conflict.fights,    after: [],                              why: "the map's rule: fights before sleep (the wounded and the dead)"}
     - {step: households.beds,    after: [conflict.fights], before: [body.bed_down], why: "allotting; body takes the exposure (R15). With no society this step is absent and body asks access.shelter's default"}
@@ -79,19 +77,46 @@ steps:
     - {step: body.settle_night,  after: [life.care, body.exposure],      why: "feeds whoever is not yet fed from access.means(person, eating); then hunger, missed nights, the cold's fall"}
     - {step: life.conceive,      after: [body.settle_night],             why: "the map's rule: deaths by hunger are settled before births and old age"}
     - {step: life.births,        after: [life.conceive],                 why: "as above"}
-    - {step: life.risk_night,    after: [life.births],                   why: "who dies tonight"}
+    - {step: life.risk_night,    after: [life.births, pests.vermin_illness],                   why: "who dies tonight"}
     - {step: processing.lots_night, after: [fire.loose],                 why: "each lot's condition from its fire"}
     - {step: structures.wear,    after: [weather.night, fire.loose],     why: "wear and breaks, camps fall"}
-    - {step: goods.keep,         after: [body.settle_night, processing.lots_night, structures.wear], why: "the map's rule: spoilage after the meal (what was eaten does not spoil); a store's damp reads tonight's level"}
+    - {step: goods.keep,         after: [], placed_by_others: "weather.night, fire.loose, processing.lots_night, structures.wear and body.settle_night each say before: goods.keep (goods is floor and names none of them)", why: "the map's rule: spoilage after the meal (what was eaten does not spoil); a store's damp reads tonight's level"}
     - {step: processing.finish,  after: [goods.keep],                    why: "the map's rule: spoilage before lots finish"}
-    - {step: land.regrow,        after: [weather.night],                 why: "stocks the land grows"}
+    - {step: land.regrow,        after: [],                 why: "stocks the land grows"}
     - {step: woods.grow,         after: [land.regrow],                   why: "the map's rule: growth, then the woods"}
     - {step: farming.grow,       after: [weather.night],                 why: "crops, soil, works"}
-    - {step: herding.wander,     after: [farming.grow, structures.wear], why: "herds split, wander and stray: they read tonight's fences and standing crops"}
+    - {step: herding.wander,     after: [farming.grow, structures.wear, roads.night], why: "herds split, wander and stray: they read tonight's fences and standing crops"}
     - {step: herding.graze,      after: [land.regrow, woods.grow, herding.wander], why: "the map's rule: herds feed on grass after it has grown; calving and dung with it"}
-    - {step: farming.rest,       after: [herding.graze],                 why: "the map's rule: grazed stubble and fallow after herds feed"}
-    - {step: roads.ways,         after: [],                              why: "hidden ways grow back unused"}
-    - {group: "game.*, fishing.*, foraging.*, pests.* (the wild's fifteen)", after: [farming.rest, herding.graze, waters.night], why: "the map's rule: the wild after the fields and herds; their order among themselves is those features' to declare"}
+    - {step: farming.rest,       after: [herding.graze, farming.grow],                 why: "the map's rule: grazed stubble and fallow after herds feed"}
+    - {step: woods.mast,            after: [weather.night],                 why: "the year's mast, on the night the year turns"}
+    - {step: herding.sickness_night, after: [herding.graze, game.disease],  why: "sickness in herds, with the wild hosts"}
+    - {step: pests.pest_levels,     after: [weather.night],                 why: "the levels move with the weather"}
+    - {step: pests.follow_harvest,  after: [farming.rest],                  why: "vermin turn to full stores after the fields' night"}
+    - {step: game.food_web,         after: [weather.night, waters.night, woods.grow, woods.mast, farming.rest, pests.follow_harvest], why: "the map's rule: the wild after growth, the woods, the fields and the herds"}
+    - {step: game.disperse,         after: [game.food_web],                 why: "movement between places"}
+    - {step: game.disease,          after: [game.food_web],                 why: "disease among wild hosts"}
+    - {step: game.rare_regime,      after: [game.food_web],                 why: "a rare regime's kill"}
+    - {step: game.scavenge,         after: [game.food_web],                 why: "the dead eaten"}
+    - {step: game.bands_gather,     after: [game.disperse],                 why: "bands condense"}
+    - {step: pests.graze_crops,     after: [game.food_web],                 why: "crops grazed"}
+    - {step: pests.raid_stores,     after: [game.food_web],                 why: "stores raided"}
+    - {step: pests.vermin_illness,  after: [pests.raid_stores], before: [], why: "sickness from vermin; life.risk_night must follow it (life's file should say after: pests.vermin_illness)"}
+    - {step: pests.harm_fields,     after: [pests.pest_levels, pests.graze_crops], why: "pests harm fields"}
+    - {step: game.raids,            after: [game.bands_gather, game.scavenge, pests.graze_crops, herding.sickness_night], why: "bands approach, are turned or raid"}
+    - {step: pests.flocks_graze_rest, after: [game.raids],                  why: "the flocks' rest"}
+    - {step: pests.food_at_doors,   after: [game.raids],                    why: "food at the doors noted"}
+    - {step: pests.store_beasts_turn, after: [pests.raid_stores, pests.food_at_doors], why: "cat and owl"}
+    - {step: game.colonies,         after: [game.raids, pests.flocks_graze_rest], why: "the colonies' night"}
+    - {step: hunting.snares,        after: [game.raids, game.colonies],     why: "snares draw"}
+    - {step: fishing.shallows,      after: [waters.night],                  why: "the shallows grow back"}
+    - {step: fishing.simple_run,    after: [waters.night],                  why: "a simple seasonal run stock"}
+    - {step: fishing.runs_cue,      after: [waters.night, game.food_web],   why: "runs set off"}
+    - {step: fishing.set_gear_night, after: [hunting.snares],               why: "gear in water draws"}
+    - {step: fishing.runs_night,    after: [fishing.runs_cue, fishing.set_gear_night], why: "the runs at the gear, then on"}
+    - {step: fishing.weir_strain,   after: [fishing.runs_night, structures.wear], why: "the water's strain on weirs"}
+    - {step: game.otters_rob,       after: [fishing.runs_night],            why: "otters at the catch"}
+    - {step: foraging.plant_year,   after: [woods.grow, woods.mast, pests.pest_levels], why: "the plants' year"}
+    - {step: foraging.grow,         after: [foraging.plant_year, game.food_web], why: "the stands grow and rot"}
     - {step: gear.rot,           after: [weather.night],                 why: "rot by time and condition; after the wild's steps only if gear set out is sprung by them (gear's file says so)"}
     - {step: knowledge.fade,     after: [],                              why: "skill unpractised fades; reads nothing of the night"}
     - {step: exchange.lapse,     after: [],                              why: "offers lapse when the offerer has gone (reads nightfall's departures, an earlier phase)"}
@@ -121,9 +146,4 @@ not_declared_because_no_dependence_was_found:
   - "weather before fights (today only the record's order)."
   - "the order among the four settle steps beyond agreements after children's work."
   - "knowledge.fade, exchange.lapse, claims.lapse and roads.ways against the rest of the night."
-differences_to_reconcile:      # names other areas' files use today that differ from this frame
-  - "agreements, body and knowledge say `acts.done` and a `when` of day_close or after_acts: the step is acts.work and the phases are work and close."
-  - "body places bed_down after fire.night and structures.night while fire places burn after body.bedded: this frame splits body's step in two (bed_down before the fires, exposure after) and puts structures.wear after the fires."
-  - "body names a `slot:meal`: it is households.meal with `before: [body.settle_night]`."
-  - "goods.keep is placed after structures.wear_night and fire.burn in goods' file; here also after the meal."
-  - "game's when of before_acts and after_acts: phase work, before and after acts.work."
+layer_rule: "`after` names only steps of features one may require. A floor step (goods.keep, land.regrow, marks.fade) names no world step: the world step says `before`. No feature names a caller's step: acts and play place their own, and day's two frame steps are first in their phase by rule."

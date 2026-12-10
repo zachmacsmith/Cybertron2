@@ -93,7 +93,7 @@ requires:
   - {of: life, need: "the events born, came_of_age, died, cared; days_old and the stage spans", why: "a newborn's mind, coming of age, the budget by age"}
   - {of: body, need: "the event went_short", why: "a child's line 'you went hungry to bed'"}
   - {of: roads, need: "the events crossed (a landmark), found (a thing on the road), set_off and arrived; the signs noticed on the way with an order (happened before seen)", why: "landmarks, things found, 'On the way', the house as last seen on leaving"}
-  - {of: households, need: "the words for each tie (its record person_ties) and the tree's links; the events partnered and joined", why: "kin as a mind knows them is written from the tree, which is society's"}
+  - {of: households, need: "the words for each tie (its record person_ties) and the tree's links; the events partnered and joined_household", why: "kin as a mind knows them is written from the tree, which is society's"}
   - {of: goods, need: "the event goods_moved with who put what where; the look of a store as seen", why: "things known of and where they lie"}
   - {of: structures, need: "a building as seen from outside (soundness, door)", why: "the house as last seen"}
   - {of: herding, need: "signs of a herd seen or worked with, and of a pasture found empty", why: "one's household's beasts and where last seen"}
@@ -118,7 +118,7 @@ reacts_to:
   - {event: struck, of: agreements, does: "know_of: world_known.beliefs for the parties"}
   - {event: fought, of: conflict, does: "a child's childhood line; whom it concerns is the query concerned"}
   - {event: raided, of: conflict, does: "likewise"}
-  - {event: joined, of: households, does: "know_of: world_known.kin for the household's members"}
+  - {event: joined_household, of: households, does: "know_of: world_known.kin for the household's members"}
   - {event: witnessed, of: talk, does: "know_of: world_known.beliefs about the agreement or meeting for each one present"}
 uses_forms: []
 answers_forms: []
@@ -128,8 +128,8 @@ contributes:
   rows: {mind_keys: 12, sense_receivers: 2, sign_scopes: 5, frame_lines: 2, morning: 6, reply_lines: 4, params: 14, signs: 0}
   steps:
     - {when: evening, name: close_day, what: "the day's digest", after: []}
-    - {when: evening_or_night, name: ask_rewrite, what: "the memory request at the end of a stretch (the model call is the caller's)", after: [memory.close_day]}
-    - {when: night, name: childhood_night, what: "children's lines", after: [life.risk_night]}
+    - {when: memory, name: ask_rewrite, what: "the memory request at the end of a stretch (the model call is the caller's)", after: [memory.close_day]}
+    - {when: memory, name: childhood_night, what: "children's lines", after: []}
   seed:
     - {name: minds, what: "each founder's mind from the world file", after: [life.bodies, households.seed]}
 callers_note: "Memory requires no caller (P2). It registers two rows in senses' table sense_receivers (today: memory.receive; known: memory.know_of) and five scopes in sign_scopes (knows_thing, own_thing, stranger, news, matters), so senses never names it and is no asker of its queries. play calls memory.set_mode when it recasts. acts announces worked (who, what craft, where, what it gave) and looked; day and prompt ask memory's queries and make the model calls. Memory reacts to events, it does not call them."

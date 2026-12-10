@@ -192,6 +192,8 @@ def main():
         seed_names |= {f"{n}.{x.get('name')}" for x in c.get("seed") or [] if isinstance(x, dict)}
         for a_ in f.get("answers_forms") or []:
             answered_forms[a_.get("form")].add(n)
+    _dayf = yaml.safe_load(open(os.path.join(HERE, "day.yaml"))) if os.path.exists(os.path.join(HERE, "day.yaml")) else {}
+    phases = {p.get("name") for p in _dayf.get("phases") or []}
     forms_tbl = (tables.get("tables/forms.yaml") or {})
     floor_forms = set(L(forms_tbl.get("floor_defaults")))
     for where, f in feats.items():
@@ -207,6 +209,8 @@ def main():
             for x in c.get(kind) or []:
                 if not isinstance(x, dict):
                     warn(where, f"{kind}: each is a mapping with name, what, after"); continue
+                if kind == "steps" and phases and x.get("when") not in phases:
+                    warn(where, f"step {x.get('name')}: `when` is {x.get('when')!r}, not one of the day's phases")
                 for k in ("after", "before"):
                     for a_ in L(x.get(k)):
                         if a_ not in pool:

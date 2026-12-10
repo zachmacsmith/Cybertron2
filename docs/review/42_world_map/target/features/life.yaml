@@ -87,7 +87,7 @@ contributes:
     - {when: night, name: care, what: "the day's care written to each child's record and announced (cared), before anyone eats", after: [body.bed_down]}
     - {when: night, name: conceive, what: "conceptions", after: [body.settle_night]}
     - {when: night, name: births, what: "pregnancies lost and births", after: [life.conceive]}
-    - {when: night, name: risk_night, what: "who dies tonight, and of what", after: [life.births]}
+    - {when: night, name: risk_night, what: "who dies tonight, and of what", after: [life.births, pests.vermin_illness]}
   seed:
     - {name: bodies, what: "the founders' bodies from the world file", after: [land.places]}
 gaps:

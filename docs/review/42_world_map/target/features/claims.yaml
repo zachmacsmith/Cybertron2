@@ -71,7 +71,7 @@ reacts_to:
   - {event: changed_kind, of: kernel, does: "follow (a beast of a claimed herd become remains keeps the herd's claimants; a person become remains: what the dead carried goes with the inheritance)"}
   - {event: ended, of: kernel, does: "release_with"}
   - {event: died, of: life, does: "inherit; runs before households ends the dead's membership"}
-  - {event: joined, of: households, does: "reindex"}
+  - {event: joined_household, of: households, does: "reindex"}
   - {event: head_changed, of: households, does: "reindex"}
 uses_forms: []
 answers_forms: []

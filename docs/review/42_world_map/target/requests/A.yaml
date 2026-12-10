@@ -1,6 +1,5 @@
 # Area A (land, weather, waters, woods, roads): facts and links wanted on other areas' types.
 fields:
-  - {type: body, field: soaked, level: fact, unit: "yes or no", writers: [roads.settle_crossing, body.settle_night], default: false, why: "one who pushes through a high ford on foot is soaked; the body's night reads it for the cold and clears it. Today a key of the shared day record (soaked). Roads may not write the body's own state"}
 links: []
 wanted:      # not fields or links on a type; said here so the owners see them
   - {of: buildables, from: structures, need: "rows for landmarks that are not built (pass, narrows, spring, meadow, fruit trees, hollow) beside bridge and ford, each with no build cost and no wear, so that every landmark is a fixture at a stretch with one identity; roads attaches its crossing record to each. If structures will not hold unbuilt things, they become a small type of their own (roads' landmark)"}

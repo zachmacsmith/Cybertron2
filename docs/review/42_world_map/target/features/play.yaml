@@ -52,8 +52,8 @@ contributes:
     - {when: dawn, name: script_incidents, what: "the script's operations for this dawn", after: [day.dawn]}
     - {when: dawn, name: script_signs, what: "the script's announced events for this day", after: [roads.arrive_dawn]}
     - {when: decide, name: ask_morning, what: "everyone who acts is asked at once; those who planned at the hearth are not, unless something new has come", after: [senses.dawn]}
-    - {when: talk, name: ask_woken, what: "one wave of answers from those a message woke", after: [talk.deliver]}
-    - {when: work, name: ask_lighten, what: "those too heavy to set off are asked what to leave", after: [acts.work]}
+    - {when: talk, name: ask_woken, what: "one wave of answers from those a message woke", after: [talk.deliver], before: [talk.meeting]}
+    - {when: work, name: ask_lighten, what: "those too heavy to set off are asked what to leave", after: [acts.work], before: [roads.walk_morning]}
     - {when: evening, name: ask_evening, what: "those called to a hearth are asked once, then once more if asked something", after: [senses.evening, roads.arrive_evening]}
     - {when: nightfall, name: ask_night, what: "the night's questions put to those reactions names, one call a person", after: [reactions.plan]}
     - {when: memory, name: ask_memory, what: "those whose stretch ends are asked to write their memory", after: [memory.ask_rewrite]}

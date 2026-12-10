@@ -339,3 +339,47 @@ typed event `acted`, and features that need a tally listen. Number words and the
 **Left open by round one, for Zach.** Whether a stretch should be a place of kind stretch with one coarse parcel, as R7 does
 for tracts (area A recommends it; it removes a "parcel or stretch" case from every reader). Whether a fitting is a thing.
 Whether hens are goods or a herd.
+
+## 8. The order to restructure in
+
+The target is reached in six stages. The first three change no behaviour and can keep the byte-identity guard the
+restructure already uses for pure moves (DR-1 allows it for structural refactors). The last three change what the engine
+holds or does; each needs its own decision and new golden snapshots, and none should be pinned to old output.
+
+**Stage 0. Decide and guard.** Zach decides R3 (a strip is a parcel), R7 (one land) and the stretch question, because they
+fix the shape of the land everything else stands on. The layer table becomes an import test in the code (a world module
+imports no society or mind module; a floor module imports no feature; no feature imports a caller), started as a ratchet
+at today's count and only allowed to fall.
+
+**Stage 1. The kernel's mechanisms, with the old paths deleted as each lands.** Named operations with a scope on every row
+(the primitives table, `set`, `set_thing` and `set_wild` go); events and listeners (the 33 hook points go); forms with
+answerers by kind; declared steps with `after` and `before`, the derived order pinned to equal today's; each feature's own
+day and night scratch (the shared day record goes); parameters declared by feature; content tables assembled from
+features' rows. Nothing moves between files yet except what these mechanisms own.
+
+**Stage 2. The floor.** `access` (rights, homes and households leave the state class; default answerers; society's
+answerers registered from where the code is today). `marks` (road traces, the parcel's day marks, the building's stamps and
+the wild's traces become one type). `goods`' one keeping pass. `land`'s stocks (the stocks dict becomes stock things: a
+schema change, same numbers). After this stage the floor requires no feature and the test says so.
+
+**Stage 3. Empty the shared files by owner.** `verbs.py`, `night.py`, `day.py`, `world.py`, `state.py`, `here.py`,
+`founders.py`, `signs.py`, `things.py`, `data.py`, `layout.py`: each part goes to the feature `moves/` names. These are pure
+moves once stages 1 and 2 exist, they do not depend on each other, and they are the bulk of the work, so this is the stage
+to run in parallel, one feature a lane. Society's seven features get folders here. The wild splits into five, building
+into structures, and senses out of perception here too.
+
+**Stage 4. Turn the world's questions round.** The thirty places where a world rule asks society become access calls,
+handed-in allocations, links and reactions (the table is in area F's report and `features/claims.yaml`). Birth and death
+shrink to the body; the others react. World features stop writing minds. Behaviour is meant to stay the same, but order of
+effects can shift, so each is verified by invariants and a read of the output, not by byte-identity.
+
+**Stage 5. One rule where two are live (R24).** Each is a small behaviour change with its own snapshot: spells, the old
+wear count, condition, the old learning counters, the three keeping rules, the old store weights, old verb words.
+
+**Stage 6. The redesigns of what the world holds.** Each a decision of its own: weather as stored facts (R6); fire as a
+thing (R5); structures owning fences, weirs and landmarks (R4); ownership as claims (R12); travel by stretch (R8); strips as
+parcels (R3); one land, with the animals recalibrated (R7). R7 is last because it is the largest and forces recalibration.
+
+What this buys, measured on the target: no feature receives more than about 3,300 lines (structures); today the wild alone
+is about 10,100 and five shared files hold about 9,600 lines that belong to twenty other features. The floor requires no
+feature. No world feature requires society or the mind.

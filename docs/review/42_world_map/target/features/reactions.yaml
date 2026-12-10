@@ -28,8 +28,8 @@ contributes:
   faces: []
   rows: {reaction_kinds: 0, morning_sections: 1, params: 2}
   steps:
-    - {when: night, name: plan, what: "gather, detect and call. The one name is reactions.plan", after: [roads.night]}
-    - {when: night, name: settle, what: "the answers are done, in the order of the happenings; the undetected take their default", after: [play.ask_night]}
+    - {when: nightfall, name: plan, what: "gather, detect and call. The one name is reactions.plan", after: [roads.night]}
+    - {when: nightfall, name: settle, what: "the answers are done, in the order of the happenings; the undetected take their default", after: [play.ask_night]}
   seed: []
 imports_no_feature: "reactions names the kernel, the floor's webs and the callers senses, acts, play and prompt. Conflict, roads, herding and fire are reached only through their rows in tables/reaction_kinds (a source query, a roles query, an operation per choice, a sign bundle). Today's imports that go: signs (the NIGHT rows are conflict's bundle), things (the rule is senses'), verbs, here, night.sleeping_places (body.sheltered_at), data.FUSE."
 gaps:
