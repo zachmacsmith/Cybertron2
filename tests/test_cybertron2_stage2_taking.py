@@ -158,7 +158,7 @@ def test_a_kill_on_several_of_ones_own_needs_its_target():
 def test_lives_in_nights_at_the_calendar_and_in_acts_at_the_factor():
     assert GEM.full_uses("wicker trap") == 20 and GEM.full_uses("gill net") == 25 and GEM.full_uses("set line") == 6
     assert GEM.full_uses("fishing rod") == 14                                       # 210 real acts at 1/15
-    assert GE.life_of("crude tool") == 19 and GE.life_of("copper tool") == 65 and GE.life_of("bedroll") == 30
+    assert GEM.life_of("crude tool") == 19 and GEM.life_of("copper tool") == 65 and GEM.life_of("bedroll") == 30
     assert GE.LIVES["gill net"]["rot"][0] == 0.5                                   # about 16 nights in the water (D2-329)
 
 
@@ -230,13 +230,13 @@ def test_gears_records_are_checked_against_their_declared_fields(river, monkeypa
 def test_mending_never_gives_back_rot_and_a_rough_failure_spoils_only_the_materials(river):
     w, node, who, pid, pn = _setter(river, traps=1)
     h = _hands(w, who)
-    GE.wear(w, h, "wicker trap", 20)
+    GEM.wear(w, h, "wicker trap", 20)
     h["pieces"]["wicker trap"][0]["rot"] = 0.4
     _knows(w, who, "wicker trap")
     _give(w, who, "withies", 1)
     do(w, who, {"do": "make", "what": "mend"})
     assert h["pieces"]["wicker trap"][0]["rot"] == 0.4 and h["pieces"]["wicker trap"][0]["life"] == 10.0
-    GE.wear(w, h, "wicker trap", 10)
+    GEM.wear(w, h, "wicker trap", 10)
     _knows(w, who, "wicker trap", "rough")
     outs = set()
     for d in range(12):                                                            # at rough, the class's odds
@@ -267,7 +267,7 @@ def test_gear_rots_wet_in_the_water_and_a_rotten_piece_is_gone(river):
 def test_pieces_move_with_the_goods_most_worn_first(river):
     w, node, who, pid, pn = _setter(river, traps=3)
     h = _hands(w, who)
-    GE.wear(w, h, "wicker trap", 5)
+    GEM.wear(w, h, "wicker trap", 5)
     other = adults(w, node)[1]
     w.apply("transfer", node, src=h and w.s["people"][who]["hands"], dst=w.s["people"][other]["hands"], item="wicker trap", qty=1)
     assert GEM.pieces(_hands(w, other), "wicker trap", w)[0]["life"] == 15.0         # the most worn left first

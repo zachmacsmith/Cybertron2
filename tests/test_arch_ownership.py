@@ -260,9 +260,10 @@ READS = {  # per record kind: places that reach it from outside its owner
 # (the modules it imports stay 32: herding's interface was already among them). 277 -> 278: life's interface loads its place module.
 # merge of the gear lane (10 Dec): two-way core modules 16 -> 17, the goods' owner (owners/goods.py) now imports a feature (gear's
 # interface, for a pieced good's hooks on create, transfer, destroy and wear) and features import it; to be undone by gear answering
-# those hooks through a slot (DA-25 item 2d). The wild's imports out of its folder 110 -> 111: the gear lane's +1 on top of this lane's.
-OTHER = {"two-way core modules": 17, "imports inside functions": 278, "wild imports out of its folder": 111, "modules wild imports": 32, "wild slot kinds": 19,
-         "core reads of the packages": 41,
+# those hooks through a slot (DA-25 item 2d); done: 17 -> 16 (gear a package, its goods hooks). The wild's imports out of its folder 110 -> 111: the gear lane's +1 on top of this lane's.
+# core reads of the packages 41 -> 42 (DA-25 2d): the goods' owner reads the goods hooks where it imported gear's interface.
+OTHER = {"two-way core modules": 16, "imports inside functions": 278, "wild imports out of its folder": 111, "modules wild imports": 32, "wild slot kinds": 19,
+         "core reads of the packages": 42,
          "woods imports out of its folder": 7, "modules woods imports": 7, "woods slot kinds": 5}
 
 
@@ -280,7 +281,7 @@ FEATURES = {
     "woods": {"core": 0, "features": 0, "outside": 2, "names": 4, "past interface": 0, "reads": 0},   # its interface (api.py), 9 Dec
     "life": {"core": 13, "features": 1, "outside": 3, "names": 18, "past interface": 0, "reads": 0},   # its interface (api.py); DA-25 2a: a person's life asked of life in one status query with the place view, not of here.py: names 23 -> 18, core 10 -> 13 (the prompt, iface and the view ask life where they asked the place view)
     "roads": {"core": 4, "features": 2, "outside": 0, "names": 18, "past interface": 0, "reads": 33},   # its interface (api.py), the roads carve: past it 6 -> 0; its seed step in (names 15 -> 14, reads 41 -> 38); named queries (between, days_of, end_of, is_road) for day, night and world (names 14 -> 18, reads 38 -> 33)
-    "gear": {"core": 10, "features": 4, "outside": 1, "names": 34, "past interface": 0, "reads": 0},   # core 9 -> 10, names 33 -> 34: run.py checks gear's records when a world is restored (rule C, check); gear into features/gear (QA-94): before, engine/gear.py and rows/layers/gear.py, 15 importers (past interface 15), 34 names; its rows stay in the rows registry (data.py joins them there: core 10 -> 9, names 34 -> 32); its act, mending, in (names 32 -> 31: verbs asks mend_gear, no longer full_uses and mend_cost); reads: a set thing's laid gear (`"gear" in sp`) read outside it 8 -> 0 (arch_measure.field_reads), by its named queries (names 31 -> 33: placed, nothing_laid, broken, broken_laid in; sound and laid_pieces no longer asked from outside)
+    "gear": {"core": 9, "features": 4, "outside": 1, "names": 29, "past interface": 0, "reads": 0},   # gear a package (DA-25 2d): the goods' owner reaches its pieces through the goods hooks, not its interface (core 10 -> 9, names 34 -> 29: on_create, on_destroy, on_transfer, wear and life_of out by R5); core 9 -> 10, names 33 -> 34: run.py checks gear's records when a world is restored (rule C, check); gear into features/gear (QA-94): before, engine/gear.py and rows/layers/gear.py, 15 importers (past interface 15), 34 names; its rows stay in the rows registry (data.py joins them there: core 10 -> 9, names 34 -> 32); its act, mending, in (names 32 -> 31: verbs asks mend_gear, no longer full_uses and mend_cost); reads: a set thing's laid gear (`"gear" in sp`) read outside it 8 -> 0 (arch_measure.field_reads), by its named queries (names 31 -> 33: placed, nothing_laid, broken, broken_laid in; sound and laid_pieces no longer asked from outside)
 }
 
 
