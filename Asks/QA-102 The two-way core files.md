@@ -19,9 +19,17 @@ default taken ([[DA-25 The second locality queue amends DA-24|DA-25]] item 2, 10
 6. Night: a good's spoiling a night (spoil_rate) to the goods' owner; a stock's slow season and regrowth to renewal.
 7. Perceive: the techniques one reads signs by (practised) to knowledge, remembering a place's bareness to the minds' owner.
 8. Layout: the parcel graph's geometry to a new leaf, parcel_graph.py (layers made public); a building's tier in words to building (building core, features, names +1); a word counter to amounts.py.
-9. A new measure with a ceiling, core modules features import that reach a feature through core imports alone: 11 (here -> book -> building among them), since two-way counts direct imports only. Left two-way: book, knowledge, signs, things, verbs (four of them are in the building lane's diff; things' noticing rule reads the weather's visibility and its Here wrappers are called from verbs). To decide: whether any route is wrong,
-5. above all.
+9. A new measure with a ceiling, core modules features import that reach a feature through core imports alone: 11 (here -> book -> building among them), since two-way counts direct imports only. (10, 10 Dec, 09:30 to 11:30 UTC) Verbs: no feature imports it (life answers which act each child does, the day does them; stores tells what an act drew).
+11. Signs' general helpers (folk, age_words, since, spot_rows, readable, true_rows, roll) moved down to bundles.py, a floor file; an event's place context to the weather's place view (event_context): weather features and names +1, the wild's imports out of its folder 124 -> 126.
+12. Knowledge: a technique's readiness here (ready, shortfall, the bots' candidates) and a craft's parts by level moved up to workable.py, a caller file; knowledge is a floor file. craft_parts sits in workable to keep gear asked from one core file, not because workable owns a craft's words: the alternative is iface.py, its only engine caller, at gear core 9 -> 10. learning reads the lifespan from rows/life.py.
+13. Things: the noticing rule, searching, a set thing's remembered line and a grave's units moved up to noticing.py, a caller file; Here's wrappers import it. Left two-way, each with why: things (a thing's description includes a processing lot's words, lot_words; moving the words into things would have a floor file test processing's process names; the cure is processing describing its own lot where it is made, a state change); signs (a parcel's sign context, built from farming's, herding's and the weather's state, is what farming's and herding's signs read, per holder and per herd parcel; passing them the builder is a callback, which R1 rules out; roads also reads bundle in two places); book (stores' sort and the wild's vermin read the household's keep rules, keeps, which resolve a building and the goods' kinds through building and stores; household_rules, which the wild's bot reads, touches no feature and can go to a floor file). Not done for lack of time against items 3 to 6: roads composing a found thing's label in the core, and household_rules down. To decide: whether any route is wrong,
+5. and
+12. above all; whether the three left are acceptable as listed.
 
 
 ## Linked
 - parent: [[WA-21 The locality queue|The locality queue (WA-21)]]
+
+
+## Mentioned by
+- [[WA-21 The locality queue|The locality queue (WA-21)]]

@@ -9,7 +9,7 @@ updated: "2026-12-10"
 
 *queued · arch · touched 10 Dec (today)*
 
-> **Next:** [[DA-25 The second locality queue amends DA-24|DA-25]]: item 2a under way on the main lane (herd lookups off the place view: suite running; life's next, as one status query); lanes for gear and processing finishing (no E.4); then merge them, then item 1 (building's record private) on a lane
+> **Next:** [[DA-25 The second locality queue amends DA-24|DA-25]] item 2 at 3, each left with why ([[QA-102 The two-way core files|QA-102]]): things (a processing lot's words), signs (the parcel context farming and herding read), book (the keep rules stores and the wild's vermin read); knowledge a floor file, the noticing rule in noticing.py; next [[DA-25 The second locality queue amends DA-24|DA-25]] item 3, the wide interfaces
 
 ## What it is
 Zach's redirect of 9 Dec ([[DA-24 The restructure's goal is locality|DA-24]]), from a review. Worktree scratchpad/ov, branch claude/arch-overhaul. Notes: docs/review/41_architecture/locality_queue.md (before and after numbers per item).
