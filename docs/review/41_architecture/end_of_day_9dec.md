@@ -4,6 +4,66 @@ Zach's goal (DA-24): "An agent changing one feature should need to read that fea
 nothing else." Detail, commit by commit: `locality_queue.md` in this folder. Measures: `tools/arch_measure.feature_use`; the
 ceilings: `tests/test_arch_ownership.py`. Branch: claude/arch-overhaul.
 
+## Update, 10 Dec, 15:00 UTC: items 1, 2 and 4
+
+**Per item, done or not, and the evidence:**
+- **Item 1, building's record private: not done; outside reads 92 -> 83.** No name added.
+  - The tools' reads went the same way as the engine's at 14:30: landgen's economy check, landgen's writer and the capacity
+    model now ask building's existing queries by id (`ids`, `node_of`, `store_of`, `fitted`, `kept`, `name_of`).
+  - Cost: three more tool modules import building's interface (outside importers 3 -> 6, raised with that cause).
+  - **Outputs unchanged, shown:** the economy check on combe, frontier_camps, barleyfield_a, hamlet and hollins2, and the
+    capacity tool's `report.json` and `summary.md` on combe, world0b, runs_models, w4 and eelmouth, are byte-identical before
+    and after.
+  - Left: the settle probe (6 reads, not converted) and the core files listed at 14:30. The stop rule is unchanged (QA-105 (11)).
+- **Item 2: two-way still 3 (book, signs, things); core files standing on a feature 9 -> 7.**
+  - modifiers and five other core files imported the act's refusal (`Refused`) through world.py, which imports building. They
+    now import it from errors.py, where it is defined. That also hoisted book's eight inner imports of it.
+  - memory imported perceive only for a person's store (which is `minds.of`) and the day's speech prefixes. memory now holds
+    the prefixes, and perceive, the day, the evening and the prompt read them there.
+  - Behaviour check identical on the four worlds.
+  - The 7 left, each with its chain:
+    - book, signs, things: two-way, as listed at 12:10.
+    - here and acting: through book (what the household's book holds back of a store).
+    - fuse: through the night (where everyone sleeps, which reads beds).
+    - settle: through noticing (the weather's visibility, and gear's count on a set line).
+    - Cutting any of these moves a feature's question into the core or adds a name.
+- **Item 4: projection entries for processing and the wild.** Seven names left two interfaces.
+  - processing's `projection.smoking`: a day of smoking as the fuel budget's scripted smoker reads it (a done lot hanging,
+    one still smoking, the fuel there, what tonight's fire wants, the kg smoked on a night). Before, the fuel budget asked
+    four pieces. `done_on`, `fuel_have` and `fuel_tonight` left the interface (names 32 -> 30).
+    - **Shown:** fuel_budget, 30 days on the river world with a smokehouse at Millham (16 batches, 109.9 kg smoked), JSON and
+      text byte-identical.
+  - The wild's `projection.first_run`: the first day a run of fish opens. Before, the gates rebuilt it from six pieces.
+    `eco_day`, `active`, `runners_of` and `run_window` left the interface (names used from outside 21 -> 17).
+    - **Shown:** the gates' making report and the first run day on river, eelmouth, w4, runs_models and combe, byte-identical.
+      The first run days were 5, 5, 0, 5 and none, so the path was exercised.
+  - Still asked directly by tools, as the engine asks them (QA-104 (7)): building's id queries above, life's `ration_factor`,
+    `lifespan` and `elder_from`, the weather's `cold`, waters' `lead`, gear's `sound_held`, and building's `fitted_as`, which is
+    a probe's setter in the gates.
+- **Item 5:** 5b still 31. Seven of the 31 are other features' tests importing the wild's river-world helpers. Those helpers
+  seed the wild's runs, so moving them to a shared file would hide the reach from the measure, not remove it. Left as is.
+- **Tidy:** unused imports removed from the prompt (the night, the packages), buildings and the night. Behaviour identical.
+- **A process slip:** commit 17e36cc6b (the tidy, a build commit) also carries the thread's record file. The commit helper
+  picked it up. Records belong in their own commits (DR-2). It is pushed, so I left it.
+
+**The numbers now** (14:30 in brackets):
+
+| measure | now |
+|---|---|
+| two-way core files | 3 (3): book, signs, things |
+| core modules standing on a feature | 7 (9) |
+| imports inside functions | 246 (255) |
+| largest import cycle | 56 modules (57); reported only |
+| building | reads from outside 83 (92), names 59 (59), outside importers 6 (3) |
+| processing | names 30 (32) |
+| the wild | names used from outside 17 (21) |
+| tests reaching a feature's modules past its interface | 31 (31) |
+
+**Tests:** each step ran its touched modules' tests and the arch tests: 96, 289 and 148 passed; processing's folder 68 of 70, then the two in-folder tests that
+read the removed names were pointed at the modules and passed (26 rerun). CI was green on each pushed
+commit checked (to 127b057f7; later commits' CI was running at the time of writing). The full suite has not been rerun since
+df5cbc7f1 (1044 passed).
+
 ## Update, 10 Dec, 14:30 UTC: items 1, 4, 5 and 6
 
 **Per item, done or not, and the evidence:**
