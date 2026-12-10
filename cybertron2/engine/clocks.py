@@ -18,6 +18,7 @@ import fnmatch
 import math
 
 from cybertron2.engine.rows.life import lifespan
+from cybertron2.engine.data import CAPITAL, PHYSICS
 
 RATES = [
     # the day clock: a night's share or chance
@@ -82,7 +83,6 @@ def _fraction(x) -> float:
 def capital_factor(w=None) -> float:
     """The world's capital factor: a world spec's `capital_factor`, else CAPITAL's; "world" is units a year x 2 hours over a real
     working year (1/7.03 in a 32-day world with PHYSICS' units)."""
-    from cybertron2.engine.data import CAPITAL, PHYSICS
     if w is None:
         f = None
     elif hasattr(w, "setting"):                                           # a Here: the world's setting, read through it (D4-35)
@@ -99,7 +99,6 @@ def capital_factor(w=None) -> float:
 
 def held(row) -> bool:
     """A capital row whose class is held at today's units (D2-309), or one with no real hours yet."""
-    from cybertron2.engine.data import CAPITAL
     return not row.get("hours") or row.get("capital") in CAPITAL["hold"]
 
 
@@ -112,7 +111,6 @@ def piece_units(row, w=None) -> float:
 def capital_units(row, w=None, n=1) -> float:
     """The units of work a capital row takes for n pieces (u7 §1): a held class its `units` x n; else at least the floor,
     hours x n x factor / 2, rounded to a tenth."""
-    from cybertron2.engine.data import CAPITAL
     if held(row):
         return float(row.get("units", 0)) * n
     return max(float(CAPITAL["floor"]), round(piece_units(row, w) * n, 1))
@@ -129,7 +127,6 @@ def batch_of(row, w=None) -> int:
 
 def act_units(row, w=None) -> int:
     """The units one act takes: at least the floor; round(u) for a piece of u at or over 1 (u3 §2.1)."""
-    from cybertron2.engine.data import CAPITAL
     if not row.get("hours"):
         return max(int(CAPITAL["floor"]), int(row.get("units", 1)))
     u = piece_units(row, w)
@@ -143,5 +140,4 @@ def capital_life(uses, w=None) -> int:
 
 def night_life(nights) -> int:
     """A life counted in nights (D2-310): real nights x the calendar's 32 / 365, at least 1."""
-    from cybertron2.engine.data import CAPITAL
     return max(1, int(round(float(nights) * float(CAPITAL["night"]))))

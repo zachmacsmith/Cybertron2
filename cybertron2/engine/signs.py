@@ -25,6 +25,8 @@ from cybertron2.engine.features.life import api as LF
 from cybertron2.engine.features.weather import api as EV
 from cybertron2.engine.features.roads import api as RD
 from cybertron2.engine import noticing as NT
+from cybertron2.engine import things as TH
+from cybertron2.engine import data as D                                   # its tables read through the module: a name here is a sign table
 
 
 def _farming(packs) -> bool:
@@ -545,7 +547,6 @@ def context(here, pid, h=None, holder=_MAIN):
 
 
 def person_context(here, who):
-    from cybertron2.engine.data import ITEMS
     a = here.body(who)
     w = here._w
     hh = w.household_of(who)
@@ -573,9 +574,9 @@ def person_context(here, who):
     x.slept_out = p.get("slept_out") if (p.get("slept_out") or {}).get("day") == here.day else None
     x.wet = EV.wet_here(here)
     x.cared = sorted(c for c, by in ((w.s.get("today") or {}).get("care_by") or {}).items() if who in by)
-    x.gear = [i for i, q in a["carried"].items() if q >= 1 and ITEMS[i].get("seen") and not ITEMS[i].get("camp")]
-    x.load = [(i, q) for i, q in a["carried"].items() if q >= 2 and ITEMS[i]["weight"] > 0]
-    x.travel_gear = next((i for i, q in a["carried"].items() if q >= 1 and ITEMS[i].get("camp")), None)
+    x.gear = [i for i, q in a["carried"].items() if q >= 1 and D.ITEMS[i].get("seen") and not D.ITEMS[i].get("camp")]
+    x.load = [(i, q) for i, q in a["carried"].items() if q >= 2 and D.ITEMS[i]["weight"] > 0]
+    x.travel_gear = next((i for i, q in a["carried"].items() if q >= 1 and D.ITEMS[i].get("camp")), None)
     return x
 
 
@@ -613,7 +614,6 @@ def facts(here, add) -> None:
     """Add every sign whose condition holds, for each field, pasture, herd, building, person and the sky here. Every sign is read by
     the one noticing rule (information/noticing.md, D4-53): each carries its spot (a parcel; the people inside a house or a household,
     who are always there; the sky, open to everyone at the node) and its own conspicuousness (`own`, 1 unless a row sets it)."""
-    from cybertron2.engine import things as TH
     w = here._w
     names = {id(SKY): "sky", id(WILD): "wild", id(PASTURE): "pasture", id(PERSON): "person"}
 
@@ -901,10 +901,8 @@ SEED_GOODS = ("grain", "rye", "beans", "flour", "bread", "wild food")
 
 
 def thing_context(w, c):
-    from cybertron2.engine import things as TH
-    from cybertron2.engine.data import ITEMS, THINGS
     st = TH.body_state(w, c)
-    qty = sum(q * max(1, ITEMS.get(i, {}).get("weight", 1)) for i, q in c["goods"].items() if q > 1e-9)
+    qty = sum(q * max(1, D.ITEMS.get(i, {}).get("weight", 1)) for i, q in c["goods"].items() if q > 1e-9)
     door = c.get("door")
     where = TH.parcel_name(w, c)
     on_road = c.get("node") not in w.s["nodes"]
@@ -920,18 +918,18 @@ def thing_context(w, c):
                         grave=bool(c.get("body")) and c.get("buried") is not None, cairn=bool(c.get("cairn")),
                         buried_age=w.d - int(c["buried"]) if c.get("buried") is not None else 0,
                         hidden=c.get("hidden"), untaught=bool(c.get("untaught")), goods=dict(c["goods"]),
-                        goods_words=TH.goods_words(c["goods"]), qty=qty, heap=qty >= float(THINGS["heap_min"]),
-                        size=("a great heap" if qty >= float(THINGS["heap_great"]) else "a large heap"
-                              if qty >= float(THINGS["heap_large"]) else "a heap"),          # by its bulk (heap-sizes proposal)
+                        goods_words=TH.goods_words(c["goods"]), qty=qty, heap=qty >= float(D.THINGS["heap_min"]),
+                        size=("a great heap" if qty >= float(D.THINGS["heap_great"]) else "a large heap"
+                              if qty >= float(D.THINGS["heap_large"]) else "a heap"),          # by its bulk (heap-sizes proposal)
                         goods_est=TH.goods_est(c["goods"]), goods_count=TH.goods_count(c["goods"]),
                         seed_qty=sum(q for i, q in c["goods"].items() if i in SEED_GOODS),
-                        rot_qty=sum(q for i, q in c["goods"].items() if ITEMS.get(i, {}).get("rot")),
-                        pack=0 < qty < float(THINGS["heap_min"]), rot=TH.rotting(w, c),
-                        rotting_food=any(ITEMS.get(i, {}).get("rot") and q > 0.2 for i, q in c["goods"].items()),
+                        rot_qty=sum(q for i, q in c["goods"].items() if D.ITEMS.get(i, {}).get("rot")),
+                        pack=0 < qty < float(D.THINGS["heap_min"]), rot=TH.rotting(w, c),
+                        rotting_food=any(D.ITEMS.get(i, {}).get("rot") and q > 0.2 for i, q in c["goods"].items()),
                         at_door=bool(door) and qty > 0, door_name=BL.name_of(w, door) if BL.exists(w, door) else "",
                         age=w.d - laid, on_road=on_road, indoors=indoors, outside=not indoors,
                         cause=str(person.get("cause") or "") if c.get("body") else "",
-                        food=any(ITEMS.get(i, {}).get("food", 0) > 0 for i in items), meat="meat" in items,
+                        food=any(D.ITEMS.get(i, {}).get("food", 0) > 0 for i in items), meat="meat" in items,
                         seed=bool(seed), seed_words=" and ".join(seed[:2]),
                         weather=wx, snow=EV.snow_lying(w, at), season=w.calendar()["season"], cold=EV.cold(w, at), day=w.d,
                         rained=not indoors and since(w, laid, lambda d: EV.wet(w, at, d) and EV.weather(w, at, d) != "snow"),
@@ -946,14 +944,14 @@ def thing_context(w, c):
     x.grave_idle = w.d - int(g.get("day", w.d)) if g else 0
     x.wet_now = EV.wet(w, at)
     x.drying_out = "" if indoors or not PROC.is_lot(c) else " and ".join(            # a rack outside, not yet dry (signs pass; u4 lots)
-        i.replace("drying ", "") for i in sorted(items) if i.startswith("drying ") and ITEMS.get(i, {}).get("decay") == "drying meat")
+        i.replace("drying ", "") for i in sorted(items) if i.startswith("drying ") and D.ITEMS.get(i, {}).get("decay") == "drying meat")
     x.cairn_age = w.d - int(c["cairn_day"]) if c.get("cairn_day") is not None else 99
     x.set_line = c["kind"] == "set" and bool(c.get("set"))                    # a set snare line or traps (brief 4c §4)
     if x.set_line:
         st = TH.set_state(w, c)
         x.set_catch, x.set_trap, x.set_spent, x.set_robbed, x.set_birds = (TH.catch_words(w, c), TH.is_trap(c), st["spent"],
                                                                               st["robbed"], st["birds"])
-        x.set_night, x.set_knows = st["night"], float(THINGS["set"]["knows"])
+        x.set_night, x.set_knows = st["night"], float(D.THINGS["set"]["knows"])
         x.set_look_yours, x.set_look_the = TH.look_text(w, c, "your"), TH.look_text(w, c, "the")
         if st["catch"]:                                                        # the catch's meat by the days since it was caught
             x.age = max(0, w.d - min(int(k["day"]) for k in st["catch"]) - 1)
@@ -962,7 +960,6 @@ def thing_context(w, c):
 
 def carcass_context(w, c):
     """A dead beast at a spot (D4-52): how long dead, whether still fit to eat, how it died, the weather on it."""
-    from cybertron2.engine import things as TH
     where = TH.parcel_name(w, c)
     on_road = c.get("node") not in w.s["nodes"]
     age = w.d - int(c.get("died", w.d))
@@ -1029,7 +1026,6 @@ def _aftermath(here, add) -> None:
         diggers = sorted({e["actor"] for e in here.events() if e.get("kind") == "work" and e.get("tech") == "bury"
                           and f"parcel:{pid}" in (e.get("about") or []) and e.get("actor")})
         if diggers:
-            from cybertron2.engine import things as TH
             here_bodies = [c for c in TH.at_node(here._w, here.node).values() if c.get("body") and c.get("parcel") == pid]
             cairned = any(c.get("cairn_day") == here.day for c in here_bodies)
             raisers = sorted({c.get("cairn_by") for c in here_bodies if c.get("cairn_day") == here.day and c.get("cairn_by")})

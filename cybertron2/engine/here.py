@@ -14,6 +14,12 @@ from cybertron2.engine import packs as PK
 from cybertron2.engine import tags as TG
 from cybertron2.engine import packages as PKG
 from cybertron2.engine.rows.life import lifespan
+import math
+
+from cybertron2.engine import book as BK
+from cybertron2.engine import layout as LY
+from cybertron2.engine import memory as MEM
+from cybertron2.engine.data import SELF_NAMES, TECHNIQUES
 
 
 class Here:
@@ -79,7 +85,6 @@ class Here:
     def roads(self) -> list:
         """[(node id, name, days, track)] from here; a place one does not know is named by its way (D4-47)."""
         out = []
-        from cybertron2.engine import layout as LY
         for rid, r in self._w.s["roads"].items():
             if self.node in (r["a"], r["b"]) and LY.way_known(self._w, self.name, rid, self.node):   # a hidden end: only if known (D2-90)
                 other = r["b"] if r["a"] == self.node else r["a"]
@@ -100,7 +105,6 @@ class Here:
         a, b = (self._w.s["nodes"].get(self.node) or {}).get("xy"), (self._w.s["nodes"].get(other) or {}).get("xy")
         if not a or not b:
             return ""
-        import math
         dx, dy = float(b[0]) - float(a[0]), float(b[1]) - float(a[1])
         if abs(dx) + abs(dy) < 1e-9:
             return ""
@@ -168,7 +172,6 @@ class Here:
         """What a child here holds to keep for good, as its carers know it (D4-64): {lines: [(text, source)], room}."""
         if x not in self.people():
             raise Refused(f"{x} is not here")
-        from cybertron2.engine import memory as MEM
         k = MEM.kept(self._w, x)
         return {"lines": [(l["text"], l["source"]) for l in k["lines"]],
                 "room": max(0, int(MEM.kept_settings(self._w)["childhood"])
@@ -192,7 +195,6 @@ class Here:
 
     def own_word(self, x):
         """What a person's own word in an act names (data.SELF_NAMES, L-189): "hands" | "home" | "store" | None."""
-        from cybertron2.engine.data import SELF_NAMES
         x = str(x or "").strip().lower()
         return next((k for k, ws in SELF_NAMES.items() if x in ws), None)
 
@@ -356,12 +358,10 @@ class Here:
 
     def layout(self) -> list:
         """How the village fits together, in words (D2-116): parcels with neighbours, side and height; where the roads leave."""
-        from cybertron2.engine import layout as LY
         return LY.layout_lines(self._w, self.name)
 
     def overview(self) -> list:
         """What strikes one first here: 3 to 5 lines (D2-116)."""
-        from cybertron2.engine import layout as LY
         return LY.overview(self._w, self.node, viewer=self.name)
 
     def landmarks_known(self, nid) -> list:
@@ -394,7 +394,6 @@ class Here:
         """What the household's book holds back of a good in a store, from this person's drawing (u6 §4)."""
         if not self._w.s.get("books"):
             return 0.0
-        from cybertron2.engine import book as BK
         return BK.held(self._w, self.name, cid, item)
 
     def free(self, cid, item) -> float:
@@ -402,14 +401,12 @@ class Here:
         return max(0.0, self.contents(cid).get(item, 0.0) - self.held_back(cid, item))
 
     def rules_block(self) -> list:
-        from cybertron2.engine import book as BK
         return BK.rules_block(self._w, self.name)
 
     def book_empty_lines(self) -> list:
         """Yesterday's chores and fallbacks that gave nothing and stopped after one try (W-104)."""
         if not self._w.s.get("books"):
             return []
-        from cybertron2.engine import book as BK
         log = self._w.s.get("log") or []
         rec = (log[-1].get("book") if log else None) or {}
         hh = self._w.household_of(self.name)
@@ -419,7 +416,6 @@ class Here:
         """What waits today by the book (u6 §9), each morning (W-109: wave_regressions finding 10)."""
         if not self._w.s.get("books"):
             return []
-        from cybertron2.engine import book as BK
         return BK.morning_lines(self._w, self.name)
 
     def meal_lines(self) -> list:
@@ -435,7 +431,6 @@ class Here:
         """What waits today by the book, and what was missed or gone against yesterday (u6 §9)."""
         if not self._w.s.get("books"):
             return []
-        from cybertron2.engine import book as BK
         log = self._w.s.get("log") or []
         return BK.morning_lines(self._w, self.name) + BK.day_lines(self._w, (log[-1].get("book") if log else None) or {}, self.name)
 
@@ -605,7 +600,6 @@ def _household_name(w, bid):
 
 def _born_trades(w, node) -> set:
     """The trades of the lines born at a node (D4-33: its repute), from those whose home is there."""
-    from cybertron2.engine.data import TECHNIQUES
     out = set()
     for x, a in w.s["people"].items():
         hh = w.household_of(x)
@@ -653,7 +647,6 @@ class Mind:
         self._cal = w.calendar
         self.day = w.d
         self.p = w.p
-        from cybertron2.engine import memory as MEM
         self.memory_mode = MEM.mode_for(w, name)                               # D4-61: rewrite, or append for weak models
         self.household = w.household_of(name)
         h = w.s["institutions"].get(self.household) if self.household else None

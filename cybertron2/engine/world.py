@@ -48,7 +48,9 @@ from cybertron2.engine.features.farming import api as FM
 from cybertron2.engine.owners import parcels as PA
 from cybertron2.engine.owners import people as PE
 from cybertron2.engine.owners import sets as SE
-from cybertron2.engine.data import RESOURCES, SEASONS  # noqa: F401  (SEASONS read through world)
+from cybertron2.engine.data import LIFE, RESOURCES, ROADS, SEASONS  # noqa: F401  (SEASONS read through world)
+from cybertron2.engine import knowledge as KN
+from cybertron2.engine import memory as MEM
 from cybertron2.engine.data import merge  # noqa: F401  (read through world by landgen and herding)
 from cybertron2.engine import packages as PKG
 from cybertron2.engine import packs as PK
@@ -243,7 +245,6 @@ def p_die(w, person, cause, to=None):
 
 def p_traces(w, add, day):
     """Traces left on a road (D2-88), and those older than they last faded."""
-    from cybertron2.engine.data import ROADS
     w.s.setdefault("traces", []).extend(dict(x) for x in add)
     w.s["traces"] = [x for x in w.s["traces"] if day - x["day"] <= int(ROADS["trace_days"][x["kind"]])]
     return len(w.s["traces"])
@@ -269,10 +270,8 @@ def p_born(w, mother, father=None):
     a["at"], a["transit"] = m["at"], (dict(m["transit"]) if m.get("transit") else None)
     if hh:
         w.s["institutions"][hh]["members"].append(name)
-    from cybertron2.engine.data import LIFE
     KN.seed(w, name, {"knows": {t: {"level": "known", "skill": LIFE["child_skill"]} for t in LIFE["children_work"]}})
     PC.seed(w, name, {})
-    from cybertron2.engine import memory as MEM
     MEM.inherit_goal(w, name, mother)                                           # its mother's goal, kept for good (D5-22)
     w.s["mind"][name]["places"] = copy.deepcopy(w.s["mind"][mother]["places"])   # it grows up knowing the places its mother knows
     sib = [x for x, y in w.s["people"].items() if x != name and y["alive"] and set(y.get("parents") or []) & {mother}]
@@ -318,7 +317,6 @@ def p_set_thing(w, cid, field, value):
 
 
 def p_learn(w, person, tech, level, source):
-    from cybertron2.engine import knowledge as KN
     return KN._set(w, person, tech, level, source)
 
 
@@ -598,8 +596,7 @@ def seed_stores(w, spec) -> None:
 
 def seed_book(w, spec) -> None:
     """Goods arriving go by the household's book."""
-    from cybertron2.engine import book as BK
-    BK.install(w)                                                       # goods arriving go by the household's book (u6 §4)
+    _BK.install(w)                                                       # goods arriving go by the household's book (u6 §4)
 
 
 def seed_waters(w, spec) -> None:

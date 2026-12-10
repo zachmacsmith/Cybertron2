@@ -5,7 +5,7 @@ own `work.ready`), the shortfall a refusal names, the scripted bots' candidates,
 """
 from __future__ import annotations
 
-from cybertron2.engine.data import FITTINGS, RESOURCES, TECHNIQUES, TRY
+from cybertron2.engine.data import FITTINGS, RESOURCES, TECHNIQUES, TOOLS, TRY
 from cybertron2.engine import clocks as CK
 from cybertron2.engine.features.building import api as BL
 from cybertron2.engine.features.farming import api as FM
@@ -14,6 +14,7 @@ from cybertron2.engine.features.processing import api as PROC
 from cybertron2.engine import packages as PKG
 from cybertron2.engine import packs as PK
 from cybertron2.engine.knowledge import available, doing, draws_at, label, level, skill_word, where
+from cybertron2.engine import acting as AC
 
 
 def ready(here, tech, kind, key, a=None) -> str:
@@ -92,7 +93,6 @@ def shortfall(here, mind, tech, mult=1.0, at=None, extra=None, a=None) -> str:
     if t.get("tools"):
         tool, m = here.best_tool(t["tools"])
         if m is None:
-            from cybertron2.engine.data import TOOLS
             near = next((cid for cid in here.takeable() if cid != here.hands and any(here.contents(cid).get(x, 0) >= 1 for x in TOOLS)), None)
             return f"you need a tool in your hands for {label(tech)}" + (
                 f"; there is one in {BL.name_of(here, near[len('stock:'):])}'s store: take it into your hands (move)" if near else "; you have none")
@@ -109,14 +109,12 @@ def shortfall(here, mind, tech, mult=1.0, at=None, extra=None, a=None) -> str:
         alts = q if isinstance(q, dict) else {item: q}
         if t.get("batch") and not any(available(here, i, extra=extra) > 1e-6 for i in alts):    # any amount, up to the batch (4c §6.1)
             i, n = next(iter(alts.items()))
-            from cybertron2.engine import acting as AC
             return f"it takes up to {round(n * mult, 2):g} {i}, and you have none to hand" + AC.short_note(here, i)
         if t.get("batch"):
             continue
         if not any(available(here, i, extra=extra) + 1e-9 >= round(n * mult, 2) for i, n in alts.items()):
             i, n = next(iter(alts.items()))
             more = "".join(f" or {round(n2 * mult, 2):g} {i2}" for i2, n2 in list(alts.items())[1:])
-            from cybertron2.engine import acting as AC                         # who took it today; where it comes from (D4-95)
             return f"it needs {round(n * mult, 2):g} {i}{more}; you have " + " and ".join(
                 f"{available(here, i2, extra=extra):.1f} {i2}" if len(alts) > 1 else f"{available(here, i2, extra=extra):.1f}" for i2 in alts) \
                 + " to hand" + AC.short_note(here, i)

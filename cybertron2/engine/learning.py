@@ -25,6 +25,7 @@ from __future__ import annotations
 import math
 
 from cybertron2.engine.rows.life import lifespan
+from cybertron2.engine.data import LEVELS, TECHNIQUES
 
 LEARN_BASE = 64                                   # u9 §4.3: the lifespan the learning numbers are set at (D2-267)
 CLASSES = {                                       # u9 §4.2 (calibrate)
@@ -66,7 +67,6 @@ def share(f, s) -> float:
 
 
 def cls(tech, packs) -> str:
-    from cybertron2.engine.data import TECHNIQUES
     from cybertron2.engine import knowledge as KN
     t = TECHNIQUES.get(tech) or {}
     if t.get("class") in CLASSES:
@@ -163,7 +163,6 @@ def tried(here, mind, tech, ok, units=1) -> str:
 def taught(w, teacher, learner, tech) -> dict:
     """One lesson session (u9 §4.6): score +2 x s; a simple or practised craft to capable at once, a skilled one to rough, then capable
     at the second; skill toward the teacher's peak by f'. Returns {before, after, skill, gain} for the words."""
-    from cybertron2.engine.data import LEVELS
     s = scale(lifespan(w))
     k = w.s["know"].setdefault(learner, {})
     lo, hi = curve_range(tech, w.packs)

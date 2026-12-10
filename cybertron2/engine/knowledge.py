@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import math
 
-from cybertron2.engine.data import NOTICING, LEVELS, SKILL, SKILL_WORDS, TECHNIQUES, TRY
+from cybertron2.engine.data import KNOWN_SOMEWHERE, LIFE, NOTICING, LEVELS, SKILL, SKILL_WORDS, TECHNIQUES, TRY
 from cybertron2.engine import learning as LR
 from cybertron2.engine import packs as PK
 from cybertron2.engine import packages as PKG
@@ -106,7 +106,6 @@ def practice_x(here, tech) -> float:
     with the world's (D2-153), and a youth learns it `youth_hard` times as fast; other work counts as it is."""
     if not hard(tech):
         return 1.0
-    from cybertron2.engine.data import LIFE
     x = float(LIFE["lifespan"]) / float(here.lifespan())
     if here.me.get("stage") == "youth":
         x *= float(SKILL["youth_hard"])
@@ -135,7 +134,6 @@ def seed(w, name, spec_agent) -> None:
 def seed_world(w) -> list:
     """D2-129: each technique in KNOWN_SOMEWHERE that nobody knows is given to one person, chosen by a keyed draw among the adults whose
     trade fits (else any adult). Returns [(tech, person)] seeded."""
-    from cybertron2.engine.data import KNOWN_SOMEWHERE
     out = []
     for tech, words in KNOWN_SOMEWHERE.items():
         if not PK.on(TECHNIQUES[tech], PK.of(w)):                              # a craft of a pack off (W-69: dibbling, with farming)
