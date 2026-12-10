@@ -16,6 +16,7 @@ from cybertron2.engine.world import World, load_spec
 from cybertron2.engine.owners import people as PE
 from cybertron2.engine.owners import parcels as PA
 from cybertron2.engine.features.farming import api as FMA
+from cybertron2.engine import parcel_graph as PG
 
 SPEC = load_spec("cybertron2/specs/valley_s5.yaml")
 
@@ -143,7 +144,7 @@ def test_a_farmer_working_a_far_field_passes_through_the_parcels_between_and_not
     from cybertron2.engine import layout as LY, things as TH
     w = barleyfield()
     name = next(n for n in w.living() if LY.slept_at(w, n) == "bf_green")
-    assert LY.path(w, "bf_green", "south_field") == ["bf_green", "north_field", "east_field", "south_field"]
+    assert PG.path(w, "bf_green", "south_field") == ["bf_green", "north_field", "east_field", "south_field"]
     w.s["today"]["worked"][name] = ["south_field"]
     assert {"north_field", "east_field"} <= LY.passed(w, name) and "south_field" not in LY.passed(w, name)
     assert TH.presence(w, name, "east_field", 0.4) == 0.3                                  # a pack on the way (D2-115)
@@ -157,12 +158,12 @@ def test_ties_between_shortest_ways_are_broken_by_a_keyed_draw():
     w = barleyfield()
     w.s["parcels"]["bf_green"]["adj"].append("east_field")                                # two ways of 2 steps to south_field? no:
     w.s["parcels"]["east_field"]["adj"].append("bf_green")                                # green-east-south is now the only shortest
-    assert LY.path(w, "bf_green", "south_field") == ["bf_green", "east_field", "south_field"]
+    assert PG.path(w, "bf_green", "south_field") == ["bf_green", "east_field", "south_field"]
     w.s["parcels"]["north_field"]["adj"].append("south_field")
     w.s["parcels"]["south_field"]["adj"].append("north_field")
-    ways = {tuple(LY.path(w, "bf_green", "south_field", (k,))) for k in range(40)}
+    ways = {tuple(PG.path(w, "bf_green", "south_field", (k,))) for k in range(40)}
     assert ways == {("bf_green", "east_field", "south_field"), ("bf_green", "north_field", "south_field")}
-    assert LY.path(w, "bf_green", "south_field", ("x",)) == LY.path(w, "bf_green", "south_field", ("x",))
+    assert PG.path(w, "bf_green", "south_field", ("x",)) == PG.path(w, "bf_green", "south_field", ("x",))
 
 
 def test_attending_to_the_village_lists_neighbours_sides_and_road_ends_and_an_arrival_gets_an_overview():
@@ -572,7 +573,7 @@ def test_a_day_is_a_chain_of_parcels_in_the_order_of_ones_acts():
     assert all(b in w.s["parcels"][a]["adj"] for a, b in zip(r, r[1:]))    # every step to a neighbour
     t["travel"][name] = "stannick"                                          # setting off tonight: the day ends at the road's end
     r2 = _LY.route(w, name)
-    end = next(e for _, other, e in _LY.road_ends(w, "wynford") if other == "stannick")["parcels"][0]
+    end = next(e for _, other, e in PG.road_ends(w, "wynford") if other == "stannick")["parcels"][0]
     assert r2[-1] == end
     _LY.routes(w, t)
     assert t["route"][name] == r2 and _LY.passed(w, name) == set(r2) - {"wy_copse", "wy_meadow"}

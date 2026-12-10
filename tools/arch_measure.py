@@ -599,6 +599,34 @@ def two_way() -> list:
     return sorted(m[len("cybertron2.engine."):] for m in stood_on & names)
 
 
+def stands_on_feature() -> dict:
+    """The core modules a feature imports that reach a feature through core imports alone (DA-25 rule R3, read transitively): {module:
+    the first such chain}. two_way counts direct imports only; a floor file importing a caller that imports a feature is on this list."""
+    mods, g, _ = import_graph()
+    feat = "cybertron2.engine.features"
+    core = {m for m in mods if m.startswith("cybertron2.engine.") and not m.startswith(feat)}
+    stood_on = {x for m, xs in g.items() if m.startswith(feat + ".") for x in xs if x in core}
+    out = {}
+    for m in sorted(stood_on):
+        seen, q, hit = {m: None}, [m], None
+        while q and not hit:
+            x = q.pop(0)
+            for y in sorted(g.get(x, ())):
+                if y.startswith(feat + "."):
+                    hit = (x, y)
+                    break
+                if y in core and y not in seen:
+                    seen[y] = x
+                    q.append(y)
+        if hit:
+            path = [hit[0]]
+            while seen[path[-1]] is not None:
+                path.append(seen[path[-1]])
+            short = [x[len("cybertron2.engine."):] for x in reversed(path)]
+            out[short[0]] = " -> ".join(short + [hit[1][len(feat) + 1:]])
+    return out
+
+
 def core_use() -> dict:
     """How the features reach the core (DA-24's interfaces phase): for each core module (cybertron2.engine.<m>, outside
     engine/features), the feature folders importing it, the feature modules importing it and the distinct names they use (a name

@@ -23,7 +23,7 @@ from cybertron2.engine.data import COVERS, EDIBLE, FITTINGS, ITEMS, LINES, MONUM
 from cybertron2.engine.features.stores import api as SR
 from cybertron2.engine.features.processing import api as PROC
 from cybertron2.engine.data import PHYSICS
-from cybertron2.engine.layout import _count
+from cybertron2.engine.amounts import counted
 from cybertron2.engine.features.building import state as BD
 from cybertron2.engine.features.building.state import CAMP_LEVELS, LEVEL_OF_COND, LEVELS   # the owner's (DA-20)
 
@@ -87,7 +87,7 @@ def room_words(b) -> str:
         if r["kind"] in ROOMS:
             key = r["kind"] + (f" on storey {r['storey']}" if int(r.get("storey", 1)) > 1 else "")
             kinds[key] = kinds.get(key, 0) + 1
-    return ", ".join(_count(n, k) for k, n in kinds.items())
+    return ", ".join(counted(n, k) for k, n in kinds.items())
 
 
 # ---------------------------------------------------------------------- ground (D2-154, D2-164)

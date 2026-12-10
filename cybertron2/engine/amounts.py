@@ -35,3 +35,13 @@ NUM = ("no", "one", "two", "three", "four", "five", "six", "seven", "eight", "ni
 def num_word(n, more="a dozen or more") -> str:
     """'no', 'one' ... 'twelve'; past twelve, `more` (a dozen or more, or the digits)."""
     return NUM[n] if 0 <= n < len(NUM) else more
+
+
+def counted(n, word) -> str:
+    """n of a kind in words: 'two houses', 'one person', 'five head of cattle'."""
+    num = num_word(n, str(n))
+    if word == "cattle":
+        return f"{num} head of cattle"
+    if word == "person":
+        return f"{num} {'person' if n == 1 else 'people'}"
+    return f"{num} {word}{'s' if n != 1 and not word.endswith('s') else ''}"
