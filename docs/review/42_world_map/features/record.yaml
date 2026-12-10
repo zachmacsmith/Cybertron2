@@ -3,7 +3,7 @@ realm: run
 what: "what people look at of a run, built from the journal and never authoritative: views of state, beliefs and calls; branching a run (rewind, fork, replicates, interventions); the chronicle page"
 status: core
 today:
-  modules: [cybertron2/engine/views.py, cybertron2/engine/branch.py, cybertron2/engine/chronicle.py]
+  modules: [cybertron2/engine/views.py, cybertron2/engine/branch.py, cybertron2/engine/chronicle.py, cybertron2/engine/exchange.py]
 records: {}
 day_record: {}
 registers_kinds: []

@@ -25,6 +25,8 @@ requires:
   - {of: gear, need: "what to do with a pieced good's pieces when goods are made, moved, used up or worn, and a tool's life", why: "the owner calls gear through hooks so that it names no feature"}
   - {of: "the items table", need: "weight, food, spoil, decay class, life", why: "spoil_rate and the worn-out rule"}
   - {of: kernel, need: "tags for new things; the journal's apply", why: "every change is a named primitive"}
+day_record:
+  drawn: {level: bookkeeping, what: "what each person drew from stock today (written by acts' draw; goods' by content)"}
 contributes:
   verbs: [move, take]
   crafts: ["make tallow lights", grind, mill, "water mill", bread, "oven bread", cheese, smelt, coin, "boil salt"]

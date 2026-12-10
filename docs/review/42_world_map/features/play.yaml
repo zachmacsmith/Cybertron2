@@ -3,7 +3,7 @@ realm: run
 what: "running a world: starting, resuming, continuing and replaying a run from its journal; the loop that puts the day on the scheduler and commits each step; a person playing an agent; variants of a spec"
 status: core
 today:
-  modules: [cybertron2/engine/run.py, cybertron2/engine/api.py, cybertron2/engine/__main__.py, cybertron2/engine/variants.py]
+  modules: [cybertron2/engine/run.py, cybertron2/engine/api.py, cybertron2/engine/__main__.py, cybertron2/engine/variants.py, cybertron2/engine/converse.py, cybertron2/engine/features/bots/__init__.py, cybertron2/engine/features/bots/api.py, cybertron2/engine/features/bots/livelihood.py]
 records: {}
 day_record: {}
 registers_kinds: []

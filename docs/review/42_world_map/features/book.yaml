@@ -53,7 +53,7 @@ queries:
   goods_kinds:  {of: any, gives: "the kinds of goods a rule may name, with what the packages add", askers: [prompt]}
   seen:         {of: institution, gives: "whether anyone of the household noticed a named sighting today (the run, frost, the river rising, rats)", askers: []}
 reads: [container.goods, container.kind, container.of, building.fittings, building.fire, body.alive, body.stage, body.hunger,
-        households.household_of, households.head, households.members, claims.claims_on, claims.takeable, processing.state_of, stores.room_for, mind.today]
+        households.household_of, households.head, households.members, claims.claims_on, claims.takeable, processing.state_of, building.room_for, mind.today]
 requires:
   - {of: goods, need: "a hook after goods are created in a container, and moving goods", why: "sorting arrivals by keep rules"}
   - {of: acts, need: "to run an ordinary act for a person and know its units", why: "do rules"}

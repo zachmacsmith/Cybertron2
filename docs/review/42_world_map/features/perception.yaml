@@ -9,7 +9,6 @@ today:
     - cybertron2/engine/signs.py         # the gatherer of signs, plus 18 bundles of rows that belong to other features
     - cybertron2/engine/rows/senses.py   # NOTICING (the rule's factors) and EVENT_EXTENT (how far a kind of event reaches)
     - cybertron2/engine/tags.py          # H and T tags for herds and things; names people give them
-    - cybertron2/engine/names.py         # given names for people (really life's and the people generator's)
 records: {}                               # perception keeps nothing in the world; all it stores is in a person's mind (see operations)
 day_record:
   day_seen: {level: bookkeeping, what: "the lines already shown at the evening hearth, by place, so the night's noticing shows only what came after; written by the day's order (day.py) for perception"}

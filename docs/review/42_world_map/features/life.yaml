@@ -4,6 +4,7 @@ what: "Birth, growing up, ageing and death: stages by days since birth, concepti
 status: carved
 today:
   modules:
+    - cybertron2/engine/names.py   # given names for people; moved here from perception at integration
     - cybertron2/engine/features/life/__init__.py
     - cybertron2/engine/features/life/api.py
     - cybertron2/engine/features/life/life.py
@@ -62,7 +63,7 @@ requires:
   - {of: stores, need: "illness (a multiplier from a house's stored food)", why: "an adult's nightly risk"}
   - {of: acts, need: "run an act for an unplayed person", why: "children's standing work"}
 contributes:
-  verbs: []
+  verbs: [try]
   crafts: [care]
   signs: "a pregnancy showing; signs on remains and graves are things' and perception's today"
   steps:

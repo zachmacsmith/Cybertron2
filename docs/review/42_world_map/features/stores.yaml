@@ -29,6 +29,8 @@ requires:
   - {of: claims, need: "which household holds a building", why: "to find that book, and a household's buildings for its exposure"}
   - {of: wild, need: "rats a square km at a place", why: "illness"}
   - {of: "the items table", need: "spoil, decay class, weight, vermin, container", why: "rates and what vermin take"}
+day_record:
+  left: {level: bookkeeping, what: "goods left for someone at a store today (the giving half is exchange's; written by the day's core)"}
 contributes:
   verbs: []
   crafts: [chest]

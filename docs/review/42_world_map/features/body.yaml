@@ -13,6 +13,7 @@ today:
 records: {}
 day_record:
   sleep: {level: bookkeeping, what: "where each person means to sleep tonight, from the sleep verb; a host's guest is added at the evening; the night's bed rule reads it"}
+  _floor: {level: bookkeeping, what: "the least each person must be left with tonight; written by the day's core"}
   units: {level: bookkeeping, what: "each person's units worked today and how many were past the day's, for the night's food need"}
 registers_kinds: []
 operations:      # the shared form 'living body': what other features call to change a body

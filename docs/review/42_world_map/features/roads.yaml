@@ -14,6 +14,10 @@ today:
 records: {}
 day_record:
   road:   {level: bookkeeping, what: "tonight's meetings, finds, crossings, who was fed or camped on the way, herds met and split (herding adds the last two); the urgent calls are made from it"}
+  travel: {level: bookkeeping, what: "who is on the road today and where to (from the travel verb)"}
+  travel_choices: {level: bookkeeping, what: "the choices a traveller made for the way (route, pace, company)"}
+  travel_morning: {level: bookkeeping, what: "journeys begun this morning, moved before the day's acts"}
+  _departed: {level: bookkeeping, what: "who has already left today, so they are not moved twice"}
   soaked: {level: bookkeeping, what: "who was soaked crossing a high ford on foot; the body's night reads it for the cold"}
 registers_kinds: [road.track, road.path, road.bare, road.hidden_way, trace.tracks, trace.ruts, trace.ashes, trace.fight]
 operations:

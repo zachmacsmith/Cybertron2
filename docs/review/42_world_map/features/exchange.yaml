@@ -3,7 +3,7 @@ realm: society
 what: "Giving goods to a person, a household or a place, and offers: making one, taking one up, withdrawing it, its lapse."
 status: core
 today:
-  modules: [cybertron2/engine/exchange.py]
+  modules: []
   note: >
     The one module listed is NOT this feature: exchange.py exports, publishes, imports and fetches a run (the run record's
     exchange format) and belongs to record; it is parked here only because it was in this share. This feature's own code is in

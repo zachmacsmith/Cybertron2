@@ -3,7 +3,7 @@ realm: society
 what: "Households: who belongs, who heads, who is let in, partners, the head's standing orders, and the evening at the hearth and the morning meeting."
 status: core
 today:
-  modules: [cybertron2/engine/evening.py, cybertron2/engine/converse.py]
+  modules: [cybertron2/engine/evening.py]
   note: >
     Most of this feature's code is not in its modules: membership and headship are read in state.py (household_of, members, head, _eldest),
     written in world.py (p_found, p_admit, p_leave, p_office, seed_households, seed_people, seed_heads), asked for in verbs.py
