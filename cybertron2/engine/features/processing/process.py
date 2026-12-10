@@ -62,6 +62,40 @@ def process_of(tech) -> str | None:
 
 
 
+def loads_lot(tech) -> bool:
+    """Whether a technique loads a lot into a container (hangs it, or lays it to ret), not salting or the hot smoke at once."""
+    proc = process_of(tech)
+    return bool(proc and PROCESSES[proc].get("lot"))
+
+
+def salts(tech) -> bool:
+    """Whether a technique is salting at once (u4 §6)."""
+    return process_of(tech) == "salting"
+
+
+def hangs_in_building(tech) -> bool:
+    """Whether a technique hangs its lot on a building's racks (a smokehouse's, a hearth's or a fire ring's), whose room it needs."""
+    return process_of(tech) in ("keeping smoke", "hard cure", "hearth rack")
+
+
+def is_container(fitting) -> bool:
+    """Whether a fitting is a processing container (it runs a process)."""
+    return bool((FIT.get(fitting) or {}).get("process"))
+
+
+def smoke_last_night(here, bid) -> tuple:
+    """What hung in a smokehouse's smoke last night, as people say it ('fish and meat'): (what smoked, the fire lit), (what waited, the
+    fire dead), each '' if not so; ('', '') for a building without smoke racks."""
+    b = here.buildings()[bid]
+    sm = b.get("smoke") or {}                                                  # what waited in its smoke last night
+    rs = {k: c for k, c in lots(here.at_building(bid), bid).items() if c["lot"].get("done") is None or int(c["lot"]["done"]) == here.day - 1} \
+        if b["fittings"].get("smoke racks") else {}
+    what = what_of([c for c in rs.values() if waiting_kg(c) + done_kg(c) > 1e-9]) if rs else ""
+    what = "" if what == "nothing" else what
+    return (what if what and sm.get("night") == here.day - 1 and sm.get("lit") else "",
+            what if what and sm.get("night") == here.day - 1 and not sm.get("lit") else "")
+
+
 def capacity(b, proc) -> float:
     """A building's kg of room for a process: its fittings that run it, `holds_kg` each (u4 §4)."""
     fit = b.get("fittings") or {}

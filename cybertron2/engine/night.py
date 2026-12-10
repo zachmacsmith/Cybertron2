@@ -449,10 +449,9 @@ def decay_rate(w, c, item, rates=None) -> tuple:
     if c["kind"] in TH.KINDS:
         cond = "buried" if c.get("hidden") == "buried" or c.get("buried") is not None else ("open_wet" if EV.wet(w, node) else "open_dry")
         table = DECAY.get(ITEMS.get(item, {}).get("decay") or "default", DECAY["default"])
-        if c.get("lot"):                                                        # a lot in its container (u4 §5 step 4)
-            got = PROC.decay(w, c, item, cond, season, cold)
-            if got is not None:
-                return got
+        got = PROC.decay(w, c, item, cond, season, cold)                        # a lot in its container (u4 §5 step 4); None: no lot
+        if got is not None:
+            return got
         return spoil_rate(w.p, item, cond, season, cold), table.get("becomes")
     return SR.in_hand_rate(w, c["of"], item, season, cold) if c["kind"] == "hands" else spoil_rate(w.p, item, "hand", season, cold), None
 

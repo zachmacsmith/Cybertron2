@@ -369,7 +369,7 @@ def cost(here, a) -> int:
         cid = _thing_site(here, a.get("at"), kinds=_dead_kinds(tech))
         if cid:
             n = int(THINGS["carcass_sizes"][here.carcass_size(cid)]["burn"]["units"])
-    elif v == "make" and t_.get("process") and PROC.PROCESSES[t_["process"]].get("lot"):   # a loading: the units of what will hang
+    elif v == "make" and PROC.loads_lot(tech):                                 # a loading: the units of what will hang
         try:                                                                   # (u4 §6), at least 1
             n = _load_units(here, tech, a)
         except Refused:
@@ -389,7 +389,7 @@ def _load_units(here, tech, a) -> int:
     units = max(1, int(AC.qty(a.get("qty"), 1)))
     item, need = next(iter(t["inputs"].items()))
     kg = min(float(need) * units, KN.available(here, item))
-    rooms = [PROC.room(here.at_building(x[1]), here.buildings(), x[1], t["process"]) for x in KN.where(here, tech) if x[0] == "building"]
+    rooms = [PROC.room(here.at_building(x[1]), here.buildings(), x[1], PROC.process_of(tech)) for x in KN.where(here, tech) if x[0] == "building"]
     if rooms:
         kg = min(kg, max(rooms))
     return max(1, min(units, int(math.ceil(kg / float(need) - 1e-9))))
@@ -966,7 +966,7 @@ def _load_lot(here, mind, a, party, tech, lvl):
     a hearth's rack 8, retting 50), as much as one has and the container has room for, as one lot; a part batch still costs its
     unit (the floor, O-2). Refused by the row: the structure a hard cure needs (D2-271), no room, nothing to hang."""
     t = TECHNIQUES[tech]
-    proc = t["process"]
+    proc = PROC.process_of(tech)
     r = PROC.PROCESSES[proc]
     out = _out(here, party)
     extra = AC.source(here, party, out)
@@ -1039,9 +1039,9 @@ def _make(here, mind, a, party):
         return _mend_gear(here, mind, a)
     lvl = AC.need_craft(mind, tech)
     t = TECHNIQUES[tech]
-    if t.get("process") and PROC.PROCESSES[t["process"]].get("lot"):          # a loading of a processing container (u4 §6)
+    if PROC.loads_lot(tech):                                                  # a loading of a processing container (u4 §6)
         return _load_lot(here, mind, a, party, tech, lvl)
-    if t.get("process") == "salting":                                         # salting at once, into a tub or the store (u4 §6)
+    if PROC.salts(tech):                                                      # salting at once, into a tub or the store (u4 §6)
         out = _out(here, party)
         bid = out[len("stock:"):] if out.startswith("stock:") else next(iter(here.homes_here()), None)
         if bid is not None and not here.may_take(BL.store_of(here, bid)):
@@ -1193,7 +1193,7 @@ def _from_store(here, a):
         done = PROC.lots(here.at_building(bid), bid, done=True)
         it = str(a.get("item") or "").strip().lower()
         if done and (it in ("", "all", "everything", "it") or any(float((c.get("goods") or {}).get(it, 0.0)) > 1e-9
-                                                                  or (c.get("lot") or {}).get("into") == it for c in done.values())):
+                                                                  or PROC.lot_into(c) == it for c in done.values())):
             return None                                                         # a done lot there of that good: taken down
     return bid
 

@@ -128,3 +128,35 @@ def held_kg(c) -> float:
 def what_of(cs) -> str:
     """What waits in some lots, as people say it ('fish', 'fish and meat')."""
     return " and ".join(sorted({c["lot"]["item"] for c in cs})) or "nothing"
+
+
+# ---------------------------------------------------------------------------------------------------------------------- named queries
+# What code outside the folder asks of a thing that may hold a lot (DA-24 rule E.2), answered without the record's fields.
+def is_lot(c) -> bool:
+    """Whether a thing holds a lot (a loading in a container, or flax laid to ret)."""
+    return bool(c.get("lot"))
+
+
+def lot_into(c) -> str | None:
+    """The good a thing's lot becomes, or None: not a lot."""
+    return (c.get("lot") or {}).get("into")
+
+
+def done_on(cs, proc, day) -> float:
+    """kg of output the lots of a process among some containers gave on the night of `day`."""
+    return sum(float(c["lot"].get("got") or 0.0) for c in cs.values()
+               if (c.get("lot") or {}).get("process") == proc and c["lot"].get("done") == day)
+
+
+def lot_words(c, where, g) -> str | None:
+    """A lot as one sees the thing (u4; brief 4c §6.2): flax laid to ret, what hangs on the smoke racks or on a hearth's or a fire's
+    rack, with `g` its goods in words, at `where`; None for a thing that is no lot, or a hidden one."""
+    if not c.get("lot") or c.get("hidden"):
+        return None
+    lt = c["lot"]
+    if lt["process"] == "retting":
+        return f"flax {'laid in the water' if lt.get('ground') == 'water' else 'spread on the grass'} to ret at {where}" + (f": {g}" if g else "")
+    if lt["process"] in ("keeping smoke", "hard cure"):
+        return f"{g or 'nothing'} hanging on the smoke racks in {where}"
+    return (f"a rack of {g or 'nothing'} hanging in the smoke of the hearth in {where}" if c.get("in") else
+            f"a rack of {g or 'nothing'} drying by the fire at {where}")

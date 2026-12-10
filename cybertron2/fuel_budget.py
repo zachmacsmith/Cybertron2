@@ -101,7 +101,7 @@ def _woods(w) -> dict:
 def _house_fuel(w, bid) -> float:
     """A house's fuel, in firewood, in its store and its woodpile at the door."""
     b = w.s["buildings"][bid]
-    cids = [b["stock"]] + [cid for cid, c in w.s["containers"].items() if c.get("kind") == "pile" and c.get("door") == bid and not c.get("lot")]
+    cids = [b["stock"]] + [cid for cid, c in w.s["containers"].items() if c.get("kind") == "pile" and c.get("door") == bid and not PROC.is_lot(c)]
     return sum(_fw(i, w.goods(cid).get(i, 0.0)) for cid in cids for i in FUELS)
 
 
@@ -250,10 +250,7 @@ def run(world_path, days=None, smokehouse=None, salter=None, glut=40.0, every=8,
         for bid_, x in (rec.get("smokehouse") or {}).items():
             made["fire_out"] += 0 if x["lit"] else 1
         made["fires"] += len(rec.get("smokehouse_fires") or [])
-        for c in w.s["containers"].values():
-            lt = c.get("lot") or {}
-            if lt.get("process") == "keeping smoke" and lt.get("done") == d:
-                made["smoked"] += float(lt.get("got") or 0.0)
+        made["smoked"] += PROC.done_on(w.s["containers"], "keeping smoke", d)
         log.append({"day": d, **{k: round(v, 2) for k, v in burned.items()}})
     for actor, xs in pending.items():                                          # a make that failed: its goods spoilt
         for item, q in xs:

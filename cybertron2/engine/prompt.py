@@ -337,7 +337,7 @@ def house_known(here, bid, daily=False) -> list:
         out.append("a cat in the store")
     door = {}
     for cid, c in sorted(here.house_things(bid).items()):
-        if not c.get("lot"):
+        if not PROC.is_lot(c):
             for i, q in c["goods"].items():
                 door[i] = door.get(i, 0.0) + float(q)
     out += PROC.house_lines(here, bid)                                         # and its fuel, the room (u4 §7)
