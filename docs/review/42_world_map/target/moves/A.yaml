@@ -1,0 +1,150 @@
+# Area A: where everything of land, weather, waters, woods and roads goes.
+fields:
+  nodes.name:       {to: place.name, how: same}
+  nodes.text:       {to: retire, note: "the world file's words for a place; nothing in the engine reads it. If a line is wanted it is a lore row"}
+  nodes.unexplored: {to: knowledge, how: becomes_seeded_knowledge, note: "not a fact of the place: nobody starts out knowing it. world_build seeds no one with it; the flag goes"}
+  nodes.xy:         {to: place.position, how: same, note: "always present in the target; elevation joins it as place.elevation (today only in the world file)"}
+  roads.a:          {to: road.joins, how: becomes_link, note: "the first end"}
+  roads.b:          {to: road.joins, how: becomes_link, note: "the second end"}
+  roads.days:       {to: derived, note: "the number of its stretches"}
+  roads.ends:       {to: [stretch.opens_on, "mark:worn_way", derived], how: split, note: "parcels and hidden: the link from the first or last stretch to the place's parcels, with its hidden flag. side: derived from those parcels' side. worn and used: a mark at the parcel that each passing adds to and that fades (requests/A.yaml)"}
+  roads.stretches:  {to: [stretch, fixture], how: becomes_thing, note: "each entry is a stretch (a place, R8); each landmark in it is a fixture at that stretch. A landmark's state is not stored by roads: high is the water body's level, down the fixture's soundness, snowed the stretch's snow facts"}
+  roads.terrain:    {to: stretch.cover, how: same, note: "the road's default is applied once by world_build; terrains are rows of covers"}
+  roads.track:      {to: road.cart_track, how: same}
+  roads.way:        {to: road.name, how: same}
+  parcels.adj:      {to: parcel.next_to, how: becomes_link}
+  parcels.clearing: {to: clearing.toward_field, how: same, note: "land's record on the parcel"}
+  parcels.clearing_built: {to: clearing.toward_built, how: same}
+  parcels.cover:    {to: parcel.cover, how: same, note: "structure: the parcel's kind, changed by the kernel when land or woods asks"}
+  parcels.ecosystem: {to: foraging, note: "the plant community is read by wild plants only: foraging's record on the parcel"}
+  parcels.fence:    {to: [fixture, way_through.open, barrier.passes], how: becomes_thing, note: "R4: the fence is a fixture that encloses the parcel, structures' to build, wear and mend (kind, level, work pending); its gate is a fixture whose open or shut is land's record; what it stops is land's record on the kind's row"}
+  parcels.fight:    {to: "mark:fight", note: "conflict's kind (R11)"}
+  parcels.grazed:   {to: "mark:grazed", note: "herding's kind; farming's stubble rule reads the mark"}
+  parcels.ground:   {to: parcel.ground, how: same}
+  parcels.height:   {to: parcel.height, how: same}
+  parcels.hunted:   {to: "mark:kill", note: "game's kind"}
+  parcels.land:     {to: [parcel.elevation, parcel.exposure, parcel.soil_texture, parcel.soil_depth, parcel.water_holding, parcel.drainage, parcel.base_fertility, parcel.watercourse, parcel.leads_to, parcel.on_water], how: split,
+                     note: "each key a fact of its own with a default, on every parcel (generated or hand-written); down and water_body become links; a ford on a parcel is a fixture"}
+  parcels.meeting:  {to: meeting, how: becomes_thing, note: "talk's type; it is at the parcel"}
+  parcels.name:     {to: parcel.name, how: same}
+  parcels.node:     {to: parcel.part_of, how: becomes_link}
+  parcels.res:      {to: [stock, stock.amount, stock.capacity, renewal.rate, stand.rate], how: becomes_thing, note: "R2: each key is a stock thing of a registered kind. S is amount, K capacity (both facts), r the grower's state (land's renewal, woods' stand, or its owner's own record); the rule's name is the kind's row; f, run_K, seasons and the like are the owner's bookkeeping in its own record. Fish on a water body is one stock at the body"}
+  parcels.side:     {to: parcel.side, how: same}
+  parcels.size:     {to: parcel.size, how: same, note: "structure: conserved by the kernel's split and join"}
+  parcels.slaughter: {to: "mark:slaughter", note: "herding's kind"}
+  parcels.text:     {to: retire, note: "no reader in the engine"}
+  parcels.was:      {to: [derived, "mark:cleared"], how: split, note: "a scrub parcel that holds a forest's kind in woods' record is a thinned forest (woods.thinned); new-cleared ground is a mark for its sign"}
+day_keys:
+  route:          {to: "scratch:body", note: "the day's path of each body; land gives the path between parcels"}
+  road:           {to: "scratch:roads", note: "meetings, finds, crossings in roads' night scratch. fed and camp: roads calls body's eating and the body reads shelter at the stretch. herds and splits: scratch of herding"}
+  travel:         {to: "scratch:roads", note: "scratch_day.setting_off"}
+  travel_choices: {to: "scratch:roads", note: "scratch_day.setting_off, then journey.choices"}
+  travel_morning: {to: "scratch:roads", note: "scratch_day.setting_off with its when"}
+  _departed:      {to: "scratch:roads", note: "scratch_night.departed; the record takes it from the event set_off"}
+  soaked:         {to: body.soaked, note: "a fact on the body, written by roads.settle_crossing (requests/A.yaml)"}
+top_level:
+  nodes:   {to: place}
+  parcels: {to: parcel}
+  roads:   {to: [road, stretch]}
+  traces:  {to: mark, note: "R11"}
+  waters:  {to: water_body}
+verbs:
+  travel:  {to: roads, note: "roads.plan; its six choices are act options roads contributes"}
+modules:
+  cybertron2/engine/features/roads/__init__.py: [{to: roads, part: "all", lines: 2}]
+  cybertron2/engine/features/roads/api.py:      [{to: retire, part: "the list of public names and the lazy loader: a feature is one unit with declared operations and queries (R23)", lines: 43}]
+  cybertron2/engine/features/roads/roads.py:
+    - {to: roads, part: "stretches, landmarks and trouble, parties, good places, crossings and their choices, meetings, finds, turning back and going with another party", lines: 430}
+    - {to: senses, part: "the road's own noticing roll over road, thing, trace and traveller rows: the one gatherer does it at a stretch as at a parcel", lines: 45}
+    - {to: reactions, part: "sources and detectors of meeting, find and crossing as registered kinds: who detects is the webs' answer", lines: 45}
+    - {to: conflict, part: "the attack choice, the fight on the road and its mark", lines: 40}
+    - {to: exchange, part: "the give choice at a meeting", lines: 12}
+    - {to: life, part: "burying a body found by the road", lines: 8}
+    - {to: acts, part: "taking from a find: the generic take, by load", lines: 25}
+    - {to: memory, part: "landmarks learnt, things found, the lines noted for 'On the way' and their folding on arrival", lines: 35}
+  cybertron2/engine/features/roads/seed.py:     [{to: roads, part: "the seed step stretches", lines: 20}]
+  cybertron2/engine/features/roads/signs.py:    [{to: roads, part: "sign rows and their contexts (underfoot, marks, a traveller far off, a meeting that passes, a party coming in)", lines: 295}, {to: structures, part: "the grand building seen ahead: structures' row, shown on the last stretch", lines: 13}]
+  cybertron2/engine/features/roads/state.py:    [{to: kernel, part: "the record's declaration and check: generated from types/road.yaml and types/stretch.yaml", lines: 45}, {to: roads, part: "the queries between and is on a road", lines: 25}]
+  cybertron2/engine/features/waters/__init__.py: [{to: waters, part: "all", lines: 2}]
+  cybertron2/engine/features/waters/api.py:      [{to: retire, part: "the list of public names", lines: 12}]
+  cybertron2/engine/features/waters/bodies.py:
+    - {to: waters, part: "making bodies and their one fish stock", lines: 60}
+    - {to: kernel, part: "the record's check (generated from the type)", lines: 25}
+    - {to: retire, part: "sharing one object between body and parcels, the lead parcel, and copying fullness into the wild's fish: one stock at the body answers all three (R9, R7)", lines: 43}
+  cybertron2/engine/features/weather/__init__.py: [{to: weather, part: "all", lines: 3}]
+  cybertron2/engine/features/weather/api.py:      [{to: retire, part: "the list of public names: nothing asks weather (R6)", lines: 22}]
+  cybertron2/engine/features/weather/climate.py:
+    - {to: weather, part: "the scheduler: eras, years, day types, storms, local values, the label, the summary", lines: 350}
+    - {to: webs, part: "what the day's values let sight and sound through", lines: 22}
+    - {to: world_build, part: "positions worked out from roads where a world gives none; heights from parcels' ranks", lines: 15}
+  cybertron2/engine/features/weather/environment.py:
+    - {to: weather, part: "the day's kind and words; cold, wet, snow lying and days since heavy rain, now written once as facts", lines: 70}
+    - {to: webs, part: "visibility, what the weather lets through, open air, loudness and masking, smoke, a high crop, felled ground, lying snow hiding the ground", lines: 110}
+    - {to: retire, part: "spells and the draw within a spell (R24); the per-place cache of the night's context (rules read facts)", lines: 61}
+  cybertron2/engine/features/weather/place.py:    [{to: retire, part: "the same questions asked with the place view: readers read the facts where they are", lines: 41}]
+  cybertron2/engine/features/woods/__init__.py:   [{to: woods, part: "all", lines: 4}]
+  cybertron2/engine/features/woods/api.py:        [{to: retire, part: "the list of public names", lines: 8}]
+  cybertron2/engine/features/woods/forests.py:    [{to: woods, part: "seeding, the craft's ready answer, brash, the night, thinning", lines: 150}, {to: retire, part: "reading an older world's wood stock", lines: 9}]
+  cybertron2/engine/features/woods/package.py:    [{to: woods, part: "what it contributes, as the feature's own declaration (packs as a second idea go, R23)", lines: 15}]
+  cybertron2/engine/features/woods/rows.py:       [{to: woods, part: "its stock kinds and its three yield crafts", lines: 27}]
+  cybertron2/engine/fuel.py:                      [{to: fire, part: "the heat of fuels and burning from stores (R5)", lines: 29}]
+  cybertron2/engine/land_grid.py:                 [{to: world_build, part: "the land generator's grid helpers; the soil texture names are the vocabulary of parcel.soil_texture", lines: 31}]
+  cybertron2/engine/layout.py:
+    - {to: land, part: "the parcel graph: side, height, parcels of a place, steps, a shortest path; the parcel lines of the place's layout", lines: 85}
+    - {to: body, part: "a person's day as a chain of parcels (where it slept, worked, ends the day), passed and next door", lines: 80}
+    - {to: roads, part: "where a road meets a place, hidden ways, their plainness and wear; the line saying where each way leaves", lines: 75}
+    - {to: knowledge, part: "whether a person knows a way, and learning one", lines: 20}
+    - {to: senses, part: "finding a hidden way (a sign row of roads' through the one noticing rule); the arrival overview's choosing of 3 to 5 lines", lines: 30}
+    - {to: structures, part: "words for a rich or grand building, and its arrival and layout rows", lines: 25}
+    - {to: farming, part: "the arrival row for a standing crop", lines: 6}
+    - {to: herding, part: "the arrival row for beasts grazing", lines: 4}
+    - {to: fire, part: "the arrival row for smoke from a house", lines: 2}
+    - {to: retire, part: "regrowing a hidden way (marks' fading does it)", lines: 12}
+  cybertron2/engine/owners/parcels.py:
+    - {to: land, part: "stocks drawn, added to, set and capped; clearing and its two endings", lines: 85}
+    - {to: kernel, part: "laying down a parcel and its neighbours; changing its cover (the change of kind)", lines: 25}
+    - {to: woods, part: "dead wood's amount and capacity", lines: 5}
+    - {to: herding, part: "dung, and the grazed mark", lines: 15}
+    - {to: foraging, part: "a wild plant's year", lines: 5}
+    - {to: marks, part: "the day's list of a mark on a parcel", lines: 10}
+    - {to: game, part: "the hunt mark", lines: 5}
+    - {to: conflict, part: "the fight mark", lines: 5}
+    - {to: structures, part: "the fence's record, what a fence takes, its word; and the slaughter mark's writer to herding", lines: 30}
+  cybertron2/engine/renewal.py:
+    - {to: land, part: "the one regrowth rule (fast and threshold), finite, endless and accruing kinds as columns, the take's answer to thinning", lines: 75}
+    - {to: fishing, part: "a run of fish in its seasons (periodic)", lines: 18}
+    - {to: foraging, part: "a wild plant's seasonal crop", lines: 12}
+    - {to: retire, part: "the registry of rules by name, the packages' slot, the population rule that never runs: each owner grows its own in its own step", lines: 45}
+  cybertron2/engine/rows/clearing.py:  [{to: land, part: "columns of the covers table", lines: 8}]
+  cybertron2/engine/rows/enclosure.py: [{to: structures, part: "fence and wall as buildable rows (cost, materials, wear, mending)", lines: 9}, {to: land, part: "what each lets through by its level: land's record on the row", lines: 4}]
+  cybertron2/engine/rows/roads.py:
+    - {to: roads, part: "landmark rows (as roads' record on buildable rows), parameters, the three reaction kinds' rows", lines: 44}
+    - {to: land, part: "terrains, as covers", lines: 7}
+    - {to: herding, part: "the two reaction kinds for beasts on the road", lines: 5}
+  cybertron2/engine/rows/weather.py:
+    - {to: weather, part: "the six kinds, the climate's parameters, day types and eras", lines: 60}
+    - {to: webs, part: "what night, smoke, a high crop, felled ground, snow and loud things do to sight and sound", lines: 14}
+    - {to: retire, part: "the spells' chances; the ford high after rain", lines: 14}
+  cybertron2/engine/rows/woods.py:     [{to: woods, part: "forest kinds and the woods' six parameters", lines: 22}]
+tables:
+  "cybertron2/engine/features/roads/api.py:ROADS":   {to: retire, note: "a list of names for the lazy loader"}
+  "cybertron2/engine/features/roads/api.py:SIGNS":   {to: retire, note: "a list of names for the lazy loader"}
+  "cybertron2/engine/features/roads/signs.py:PASSING":   {to: "row:signs", note: "roads' rows, bundle: a meeting that passes"}
+  "cybertron2/engine/features/roads/signs.py:ROAD":      {to: "row:signs", note: "roads' rows, bundle: the stretch underfoot"}
+  "cybertron2/engine/features/roads/signs.py:TRACE":     {to: "row:signs", note: "roads' rows reading its mark kinds; the rows for a fight's marks are conflict's"}
+  "cybertron2/engine/features/roads/signs.py:TRAVELLER": {to: "row:signs", note: "roads' rows, bundle: a traveller far off"}
+  "cybertron2/engine/features/roads/state.py:FIELDS":    {to: [road, stretch], note: "the schema is generated from the type declarations (R23)"}
+  "cybertron2/engine/features/weather/climate.py:SPELL_OF": {to: "table:weather_day_types", note: "the spell column"}
+  "cybertron2/engine/land_grid.py:N8":      {to: world_build, note: "the generator's"}
+  "cybertron2/engine/land_grid.py:TEXTURE": {to: parcel.soil_texture, note: "the fact's vocabulary"}
+  "cybertron2/engine/layout.py:SIDES":      {to: parcel.side, note: "the field's vocabulary"}
+  "cybertron2/engine/renewal.py:NIGHTLY":   {to: "table:stock_kinds", note: "the column grown_by says what land's night runs"}
+  "cybertron2/engine/rows/clearing.py:CLEARING": {to: "table:covers", note: "three columns of covers"}
+  "cybertron2/engine/rows/roads.py:LANDMARKS":   {to: "table:buildables", note: "each landmark kind a row, with roads' crossing record attached (requests/A.yaml for the unbuilt ones)"}
+  "cybertron2/engine/rows/roads.py:ROADS":       {to: ["param:roads", "row:mark_kinds"], note: "parameters; the days a trace lasts are the lasts column of roads' mark kinds; the default terrain is world_build's"}
+  "cybertron2/engine/rows/roads.py:TERRAIN":     {to: "table:covers", note: "sight and sound fold onto covers; meet is roads' record on the row"}
+  "cybertron2/engine/rows/weather.py:CLIMATE":   {to: ["param:weather", "table:weather_day_types", "table:weather_eras", "param:webs"], note: "the block's vis numbers are the sight and sound webs'"}
+  "cybertron2/engine/rows/weather.py:ENV":       {to: ["param:webs", "param:weather", retire], note: "night, snow on the ground, a high crop, smoke, felled ground, masking and walls: webs. Snow melt: weather. Lists of smoky and loud crafts: a column on those crafts' rows, read by fire and by the sound web. Ford high after rain: gone (R9)"}
+  "cybertron2/engine/rows/weather.py:SPELLS":    {to: retire, note: "R24: spells dropped"}
+  "cybertron2/engine/rows/weather.py:WEATHER":   {to: "table:weather_kinds"}
+  "cybertron2/engine/rows/woods.py:FORESTS":     {to: ["table:forest_kinds", "param:woods"]}

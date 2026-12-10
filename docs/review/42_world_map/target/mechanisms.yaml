@@ -1,0 +1,97 @@
+# The kernel's and the floor's mechanisms as they should be. One entry each: what it is, who owns it, and what it replaces from
+# the map's mechanisms.yaml (../mechanisms.yaml). Detail is in features/kernel.yaml, features/access.yaml and the tables named.
+mechanisms:
+  apply:
+    owner: kernel
+    what: "the one way to change the state. A feature asks kernel.apply for a registered operation at a place; the kernel checks scope, runs it under the cause in force, runs the listeners of what it announced, and journals the call. Nothing is exempt: seeding, scratch, counters and a step of the day are all operations"
+    replaces: [apply]
+    rules:
+      - "No before-hook and no refusal from outside: an operation refuses by its own check or by asking access; listeners run after and cannot undo."
+      - "An operation run inside another is journalled as inside it, so a replay applies only the outer one."
+  operations:
+    owner: kernel
+    table: tables/operations.yaml
+    what: "the registry of named changes, each declared by its feature with its typed arguments, its scope, the fields it changes and the events it announces. The kernel's own eight are the only ones that make, end, move, re-kind, split, join or link a thing"
+    replaces: [primitives_table]
+    rules:
+      - "There is no `set`, `set_thing` or `set_wild`. Their uses become named operations of the owners (moves/H.yaml, modules, world.py; issues/H.yaml feature:kernel#2 lists them by owner)."
+      - "`changes` is checked at load: own state, own scratch, or a fact that names the operation as a writer."
+  thing_life_and_ids:
+    owner: kernel
+    what: "one counter (run.next_id) gives every id and every short tag; kernel.make is the only caller. Making, ending, moving, changing kind, splitting and joining are kernel operations a feature asks for; each type's declaration says how its fields divide and join"
+    replaces: [tags]
+  links:
+    owner: kernel
+    what: "a declared, typed pointer from one thing to another (next_to, at, in, fed_from, housed_at, overflows_to). Structure: only kernel.link writes one, asked by the operation of the feature that declared it"
+    replaces: []
+  scope:
+    owner: kernel
+    what: "every type declares where it is (an `at` or `in` link, followed up to a place or a stretch). The kernel answers `where` and `at` from the declarations, so a new type needs no line in the kernel; apply refuses an operation whose scoped things are not at its place (an engine fault, never an actor's refusal); an event without a place is refused"
+    replaces: [place_checking]
+  draws:
+    owner: kernel
+    what: "every chance comes from kernel.draw: a stream keyed by the seed, the declared salt, and the words of the draw. An act's result can be given as a distribution (kernel.outcome) that the act samples and an analysis averages"
+    replaces: [keyed_draws, outcomes_as_distributions]
+    rules:
+      - "No feature builds a random stream of its own (frailty, strength and the message limit are draws like any other)."
+      - "A distribution is offered to every yield kind and recipe; using it is the owner's choice, so 'only gathering uses it' is a gap in those owners, not in the mechanism."
+  calendar_and_clocks:
+    owner: kernel
+    what: "the calendar (seasons, day of the year) and the six clocks. The world's clock settings are the kernel's own (run.calendar: season length, start, days of a life, the capital factor). A parameter or a content column declares its clock; kernel.rate converts"
+    replaces: [calendar_and_clocks]
+    rules:
+      - "The central list of rates by path goes. The kernel reads no feature's rows: life reads the days of a life from the calendar, not the other way round."
+  day_order:
+    owner: day
+    table: tables/steps.yaml
+    what: "the day is a list of phases; inside a phase, the registered steps in an order derived from what each says it follows. No queue and no minutes. See target/day.yaml"
+    replaces: [scheduler]
+  scratch:
+    owner: kernel
+    what: "each feature declares its working record for the day and for the night. The kernel makes the day's blank at dawn and the night's blank at nightfall (so the morning can still read last night). Scratch is its author's bookkeeping, written by its author's operations; anyone else learns of it by a query or an event"
+    replaces: [day_record]
+    rules:
+      - "The shared day record's 43 keys and the night record's thirty are each one feature's scratch (moves: day_keys)."
+      - "The log of nights is not kept in the state: record.nights assembles it from the checkpoints."
+  events:
+    owner: kernel
+    table: tables/events.yaml
+    what: "typed events. The kernel announces the life of a thing (made, ended, moved, changed_kind); a feature announces what it did, by a row it declared, with a checked payload and no words. Today's events stay in run.events for senses; all go to the journal"
+    replaces: [events, action_record]
+    rules:
+      - "An act done is the event `acted`. There is no action record in the state; a feature that needs a tally over days keeps it by listening."
+  listeners:
+    owner: kernel
+    table: tables/listeners.yaml
+    what: "a feature reacts to an event by a declared row. Listeners run inside the announcing apply, after the operation, in an order derived by layer and then by declared `after`; printed and pinned"
+    replaces: [registries_and_slots]
+  forms:
+    owner: kernel
+    table: tables/forms.yaml
+    what: "an effect on a thing one does not own is a form of the target's family (reduce a stock, set it back, reduce goods, damage a made thing, hurt or sicken a body). kernel.form finds the answerer the kind's owner registered and runs it as that owner's operation"
+    replaces: [registries_and_slots]
+  registry_and_load_checks:
+    owner: kernel
+    what: "one registry holds everything features declare, by row type. A feature is one unit: loaded for a world or not (run.loaded). At load, before any state: requires and provides resolve; no feature requires a later layer or a caller; every row's references exist (an item a craft gives, a fitting it needs, a line id a livelihood names); every list with `after` has an order; every parameter override names a declared parameter; every kind in a family with a form has an answerer"
+    replaces: [registries_and_slots, packs, registry_check_at_load, requirements_check_at_load, content_tables_from_features]
+    rules:
+      - "A row belongs to the feature that contributed it, so 'this feature off' removes its rows, steps, verbs and signs at once. No row carries a pack mark."
+      - "The assembled tables, in their declared order, are what the journal freezes."
+  schema:
+    owner: kernel
+    what: "the shape of the state is generated from the type declarations, the records features attach, and their scratch: every field with level, type, unit and author. Its fingerprint is stored in the run; a state holding an undeclared field fails a test"
+    replaces: [schema_and_version]
+  journal_and_checkpoints:
+    owner: kernel
+    what: "one file a run: inputs (code, the frozen assembled tables, the world file, the seed), every request and answer by key, every event and change with its cause, and a checkpoint of the whole state at each committed phase. The state is plain data with nothing held twice, so a restored state needs no repair"
+    replaces: [journal_and_checkpoints]
+  access:
+    owner: access
+    tables: [tables/answerers.yaml, tables/access_words.yaml]
+    what: "the three questions the world may ask about allocation: may(person, thing, use), means(person, purpose, for?), shelter(person, wish?, takes). Each has a default for a world with no society, and is folded over the answerers society registered"
+    replaces: [may_use]
+    who_asks:
+      may:     "structures (enter at a barred door; manage a door, write on a wall), fishing (manage a gap; use set gear), herding (use and manage a herd), farming (use a field), processing (use racks and fittings), goods (take, where the world refuses outright), roads (use a ford's or a bridge's fixture), acts (use a site)"
+      means:   "acts (materials, putting), body (eating, for whoever a society step did not feed), fire (fuel for a fire in the open), processing (materials for a lot)"
+      shelter: "body, once a person a night"
+    not_asked: "which store feeds a herd, where a herd is housed, where overflow goes: links society sets (R13). Whether a taking was theft: conflict asks claims after the event (R12)."

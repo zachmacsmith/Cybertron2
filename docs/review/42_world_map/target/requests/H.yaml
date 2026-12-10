@@ -1,0 +1,5 @@
+# Area H asks for no new field on another area's type. access reads facts that already stand on building (fittings, level,
+# finished, door) and holder (kind, hidden, its links); body passes the bed a sleeper takes as an argument, so the floor
+# reads no stage. What H needs from other areas is operations, steps and rows, listed in its features' `requires`.
+fields: []
+links: []

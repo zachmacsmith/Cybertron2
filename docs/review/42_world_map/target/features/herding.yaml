@@ -54,7 +54,7 @@ operations:
   lead:           {"on": herd, changes: [herd.head, husbandry.pack], what: "A herd goes with a person: a found herd taken along the road, or one ox split off its herd (by the kernel) and led as a pack beast by one who carries a harness. Sets the link led_by."}
   let_go:         {"on": herd, changes: [husbandry.pack], what: "A led beast turned out, or its leader gone or dead: an ordinary herd where it stands. Clears led_by."}
   follow:         {"on": herd, changes: [husbandry.hungry], what: "Each morning a led herd is moved (by the kernel) to where its leader is; a pack beast on the road grazes the stretch if its cover has grass, else eats hay from its leader's hands, else goes hungry. On arrival it comes onto the place with its leader."}
-  wander:         {"on": herd, changes: [], what: "An unwatched, unled herd's day: if what encloses its parcel lets it through (land's crossing chance; raised to herding's own gadding odds on a hot, still summer day with no water or wood near), it takes steps toward the parcel that draws it most (grass, a crop, water when hungry), each fence on the way crossed at its odds; from a parcel where a road leaves it may take the road; at dusk it may walk home. Every step is the kernel's move. Announces took_the_road."}
+  wander:         {"on": herd, changes: [], what: "An unwatched, unled herd's day: if what encloses its parcel lets it through (land.fence_stops; raised to herding's own gadding odds on a hot, still summer day with no water or wood near), it takes steps toward the parcel that draws it most (grass, a crop, water when hungry), each fence on the way crossed at its odds; from a parcel where a road leaves it may take the road; at dusk it may walk home. Every step is the kernel's move. Announces took_the_road."}
   trample:        {"on": herd, changes: [herding.scratch_night.ate], what: "A herd standing in a crop eats and treads down about a hundredth of it a head: taken by the form reduce on the crop stock, counted as eaten. Leaves the mark trampled (which herd, how much so far); announces trampled."}
   break_in:       {"on": herd, changes: [], what: "A world file's dawn incident: a herd is moved into a named field and eats a set amount of its crop, by the same form and mark as trample."}
   road_night:     {"on": herd, changes: [herd.head], what: "A loose herd on a stretch each night: beasts die (their remains left by life, on the road, off it out of sight, or nowhere); it drifts a stretch either way; off an end it comes home, or onto the far place as strays (the mark came_in_off_road); or it is gone for good and the kernel ends it (announces lost_for_good)."}
@@ -94,10 +94,10 @@ reads:
   - stock.kind
   - crop.stage
   - crop.ripe_day
-  - land.crossing_chance
+  - land.fence_stops
   - fixture.encloses
   - fixture.level
-  - fixture.open
+  - way_through.open
   - building.level
   - building.fittings
   - place.temperature
@@ -112,12 +112,12 @@ reads:
   - roads.position
 requires:
   - {of: kernel, need: "make, end, move, split and join a herd, announcing each; tags; keyed draws; the calendar", why: "P11: where a herd is and how many herds there are change only through the kernel, asked for by herding"}
-  - {of: land, need: "grass as a stock on parcels and stretches (its amount, its best, the share that cannot be bitten); the parcel graph (steps between, a path, where roads leave); land's crossing chance between parcels; a parcel's soil facts with herding.dung as a writer of fertility", why: "grazing, wandering, dung on stubble (R2, R3)"}
+  - {of: land, need: "grass as a stock on parcels and stretches (its amount, its best, the share that cannot be bitten); the parcel graph (steps between, a path, where roads leave); land.fence_stops between parcels; a parcel's soil facts with herding.dung as a writer of fertility", why: "grazing, wandering, dung on stubble (R2, R3)"}
   - {of: stock, need: "a stock kind dung registered by herding as grown by its owner; herding's dung operation adds to it", why: "dung where beasts stand, more where they are stalled; gathered by a yield craft of herding's"}
   - {of: marks, need: "leaving marks of the kinds herding registers: grazed, trampled, slaughter, drove, calving, came_in_off_road", why: "R11: each replaces a stamp field kept for a sign"}
   - {of: goods, need: "using up goods from named holders by a worth, most perishable first; making goods in a holder", why: "fodder, a pack beast's hay, milk, meat, hide, tallow, eggs"}
   - {of: access, need: "may(person, building, enter) for the housed herd behind a barred door", why: "the one place a herding act needs a permission"}
-  - {of: structures, need: "for a building, its soundness and how many sets of stalls it has. Structures builds, wears, mends, finishes and decays fences, and owns opening and shutting a gate", why: "R4: stalls house a herd; what a fence stops is land's crossing chance; herding's signs of a gap or an open gate round an empty home pasture read the fixture's facts"}
+  - {of: structures, need: "for a building, its soundness and how many sets of stalls it has. Structures builds, wears, mends, finishes and decays fences, and owns opening and shutting a gate", why: "R4: stalls house a herd; what a fence stops is land.fence_stops; herding's signs of a gap or an open gate round an empty home pasture read the fixture's facts"}
   - {of: farming, need: "nothing called. Where farming is loaded herding reads a crop stock's stage and ripe day; without it a herd simply meets no crop", why: "a ripe crop pulls a herd far; the words of herding's signs of beasts in a crop"}
   - {of: life, need: "leave the remains of a beast of a kind and class at a parcel or a stretch (seen, hidden, or none), with what killed it", why: "starved, dead on the road, dead of sickness, killed by a predator (R10: remains are life's)"}
   - {of: roads, need: "a road's stretches as places with covers; where a travelling body is; delaying a party and turning it back; a party's note", why: "herds drift, are found, driven and led along stretches (R8)"}

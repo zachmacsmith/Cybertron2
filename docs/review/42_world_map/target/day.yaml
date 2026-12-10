@@ -1,0 +1,129 @@
+# The order of the day and the night as it should be: phases (day's own), and inside each the steps features register with
+# `after` (and `before`, for a later layer placing itself ahead of an earlier one). Area H writes the frame and the constraints the
+# map recovered (../day.yaml order_rules); each feature's file declares its own steps, and where the names here differ from a
+# feature file the feature's file is to be brought to these in round two.
+phases:      # in order; `commit` is the checkpoint the phase ends in
+  - {name: dawn,      commit: dawn,    what: "the day begins: scratch reset, arrivals, the day's conditions, each person's dawn"}
+  - {name: decide,    commit: decide,  what: "each acting person is asked and their reply read"}
+  - {name: talk,      commit: talk,    what: "speech delivered, those woken answer, the morning meeting"}
+  - {name: work,      commit: work,    what: "the day's acts and what follows from them"}
+  - {name: evening,   commit: evening, what: "the hearth: the day's noticing, late arrivals, the evening's ask and its free acts"}
+  - {name: close,     commit: none,    what: "the day's work counted"}
+  - {name: settle,    commit: settle,  what: "what two had to choose together, and what was seen"}
+  - {name: nightfall, commit: none,    what: "night scratch reset, departures, the roads' night, the night's questions"}
+  - {name: night,     commit: none,    what: "the night's rules"}
+  - {name: night_end, commit: night,   what: "marks fade, the night's noticing, each person's day closed"}
+  - {name: memory,    commit: memory,  what: "memories written at the end of a stretch"}
+outside_the_day: "The week's usage stop before dawn and the day's printed line after memory are play's loop, not steps."
+steps:
+  dawn:
+    - {step: day.dawn,              after: [],                       why: "resets day scratch and today's events before anything writes them"}
+    - {step: play.script_incidents, after: [day.dawn],               why: "a scripted operation is part of today"}
+    - {step: weather.day,           after: [day.dawn],               why: "the day's conditions are facts everything else reads (R6)"}
+    - {step: life.grow,             after: [day.dawn],               why: "stages by age; succession follows by listening to came_of_age"}
+    - {step: households.close_naming, after: [life.grow],            why: "namings past their day"}
+    - {step: roads.arrive_dawn,     after: [life.grow, weather.day], why: "travellers due come in; their beasts and the wear of the way follow by listening to `arrived`"}
+    - {step: game.dawn,             after: [roads.arrive_dawn],      why: "the map's rule: arrivals come before the wild's dawn"}
+    - {step: play.script_signs,     after: [roads.arrive_dawn, game.dawn], why: "the map's rule: scripted signs after arrivals"}
+    - {step: senses.dawn,           after: [play.script_signs],      why: "each person's dawn reads everything above"}
+  decide:
+    - {step: prompt.morning,     after: [],                    why: "the system text and the morning message"}
+    - {step: play.ask_morning,   after: [prompt.morning],      why: "everyone asked at once"}
+    - {step: acts.read_replies,  after: [play.ask_morning],    why: "replies read into acts"}
+    - {note: "memory's notes and the book's rules in a reply are listeners to `replied`, not steps."}
+  talk:
+    - {step: talk.deliver,     after: [],                 why: "speech, messages, explanations; offers and things first heard of follow by listening to `said`"}
+    - {step: play.ask_woken,   after: [talk.deliver],     why: "one wave of answers from those a message woke"}
+    - {step: talk.meeting,     after: [play.ask_woken],   why: "the morning meeting; a plan may still change (the map's rule: only before the day's acts)"}
+  work:
+    - {step: game.form_parties,   before: [acts.work],   why: "hunting parties are read from the plans"}
+    - {step: acts.work,           after: [],             why: "the acts, one each in turn, in an order drawn for the day; fillers (book, households, bots) are asked inside it; a morning departure must be a person's first act (roads' travel verb checks it)"}
+    - {step: play.ask_lighten,    after: [acts.work],    why: "those too heavy to set off are asked what to leave"}
+    - {step: game.settle_parties, after: [acts.work],    why: "each party's hunt once"}
+    - {step: knowledge.lessons,   after: [acts.work],    why: "the map's rule: lessons matched after the acts and before the evening"}
+    - {step: roads.walk_morning,  after: [acts.work, play.ask_lighten], why: "those who set off this morning walk"}
+    - {step: land.routes,         after: [roads.walk_morning], why: "each person's day as a chain of parcels, from the day's `acted` events"}
+  evening:
+    - {step: senses.evening,       after: [],                                     why: "the day's noticing"}
+    - {step: roads.arrive_evening, after: [senses.evening],                       why: "those due by nightfall come in after the day's noticing is taken"}
+    - {step: memory.close_day,     after: [senses.evening],                       why: "the day's digest"}
+    - {step: prompt.evening,       after: [roads.arrive_evening, memory.close_day], why: "the evening's message"}
+    - {step: play.ask_evening,     after: [prompt.evening],                       why: "one call each, then one more"}
+    - {step: acts.evening_acts,    after: [play.ask_evening],                     why: "the evening's free acts"}
+  close:
+    - {step: body.close_day,  after: [], why: "the map's rule: work is closed after the evening and before the night's meal, which reads it"}
+  settle:
+    - {step: households.settle,  after: [],                   why: "joins matched with admits, partnerships both chose"}
+    - {step: households.children_work, after: [],             why: "the head's standing order turned into acts (R15)"}
+    - {step: agreements.settle,  after: [households.children_work], why: "legs due are settled against the whole day's `acted`"}
+    - {step: conflict.thefts,    after: [],                   why: "takings seen or not"}
+  nightfall:
+    - {step: day.nightfall,    after: [],                 why: "resets night scratch before anything writes it"}
+    - {step: roads.departures, after: [day.nightfall],    why: "the map's rule: departures before the roads' night and before the calls, so those leaving are on their first stretch"}
+    - {step: roads.night,      after: [roads.departures], why: "the roads' night"}
+    - {step: reactions.plan,   after: [roads.night],      why: "tonight's happenings and who detects each"}
+    - {step: play.ask_night,   after: [reactions.plan],   why: "one call a person"}
+    - {step: reactions.settle, after: [play.ask_night],   why: "the answers applied"}
+  night:
+    - {step: weather.night,      after: [],                              why: "the ground's facts for the night; nearly every step below reads them"}
+    - {step: waters.night,       after: [weather.night],                 why: "level, flow, ice"}
+    - {step: conflict.fights,    after: [],                              why: "the map's rule: fights before sleep (the wounded and the dead)"}
+    - {step: households.beds,    after: [conflict.fights], before: [body.bed_down], why: "allotting; body takes the exposure (R15). With no society this step is absent and body asks access.shelter's default"}
+    - {step: body.bed_down,      after: [conflict.fights, weather.night], why: "where each lies; asks access.shelter"}
+    - {step: processing.demands, after: [weather.night],                 why: "what each smoke fire wants tonight"}
+    - {step: fire.burn,          after: [body.bed_down, processing.demands], why: "the map's rules: fires after sleep (a house fire burns where people sleep); smoke rooms after hearths and before fires in the open is fire's own order inside the step"}
+    - {step: fire.loose,         after: [fire.burn],                     why: "fires that catch"}
+    - {step: body.exposure,      after: [fire.burn],                     why: "the shelter state and the night's need read warmth, which fire wrote; body.bed_down cannot do this itself because fire.burn needs to know where people lie"}
+    - {step: life.care,          after: [body.bed_down],                 why: "the map's rule: care before meals"}
+    - {step: households.meal,    after: [life.care, body.exposure], before: [body.settle_night], why: "who eats what from where, in the book's order; calls body.eat (R15)"}
+    - {step: body.settle_night,  after: [life.care, body.exposure],      why: "feeds whoever is not yet fed from access.means(person, eating); then hunger, missed nights, the cold's fall"}
+    - {step: life.conceive,      after: [body.settle_night],             why: "the map's rule: deaths by hunger are settled before births and old age"}
+    - {step: life.births,        after: [life.conceive],                 why: "as above"}
+    - {step: life.risk_night,    after: [life.births],                   why: "who dies tonight"}
+    - {step: processing.lots_night, after: [fire.loose],                 why: "each lot's condition from its fire"}
+    - {step: structures.wear,    after: [weather.night, fire.loose],     why: "wear and breaks, camps fall"}
+    - {step: goods.keep,         after: [body.settle_night, processing.lots_night, structures.wear], why: "the map's rule: spoilage after the meal (what was eaten does not spoil); a store's damp reads tonight's level"}
+    - {step: processing.finish,  after: [goods.keep],                    why: "the map's rule: spoilage before lots finish"}
+    - {step: land.regrow,        after: [weather.night],                 why: "stocks the land grows"}
+    - {step: woods.grow,         after: [land.regrow],                   why: "the map's rule: growth, then the woods"}
+    - {step: farming.grow,       after: [weather.night],                 why: "crops, soil, works"}
+    - {step: herding.wander,     after: [farming.grow, structures.wear], why: "herds split, wander and stray: they read tonight's fences and standing crops"}
+    - {step: herding.graze,      after: [land.regrow, woods.grow, herding.wander], why: "the map's rule: herds feed on grass after it has grown; calving and dung with it"}
+    - {step: farming.rest,       after: [herding.graze],                 why: "the map's rule: grazed stubble and fallow after herds feed"}
+    - {step: roads.ways,         after: [],                              why: "hidden ways grow back unused"}
+    - {group: "game.*, fishing.*, foraging.*, pests.* (the wild's fifteen)", after: [farming.rest, herding.graze, waters.night], why: "the map's rule: the wild after the fields and herds; their order among themselves is those features' to declare"}
+    - {step: gear.rot,           after: [weather.night],                 why: "rot by time and condition; after the wild's steps only if gear set out is sprung by them (gear's file says so)"}
+    - {step: knowledge.fade,     after: [],                              why: "skill unpractised fades; reads nothing of the night"}
+    - {step: exchange.lapse,     after: [],                              why: "offers lapse when the offerer has gone (reads nightfall's departures, an earlier phase)"}
+    - {step: claims.lapse,       after: [],                              why: "claims past their last day"}
+  night_end:
+    - {step: marks.fade,        after: [],             why: "fading is a step, not a side effect of adding (R11)"}
+    - {step: senses.night,      after: [marks.fade],   why: "the map's rule: the night's noticing reads the finished night"}
+    - {step: senses.close_day,  after: [senses.night], why: "each person's day closed"}
+  memory:
+    - {step: memory.ask_rewrite, after: [],                    why: "who is at the end of a stretch"}
+    - {step: play.ask_memory,    after: [memory.ask_rewrite],  why: "the call"}
+    - {step: memory.childhood_night, after: [],                why: "children's lines"}
+rules_kept:          # the map's twelve order rules and where each now stands
+  - "Dawn resets before anything writes: day.dawn is first in its phase by being what every dawn step follows."
+  - "Decide, talk, work: three phases."
+  - "Acts one each in turn in a drawn order: inside acts.work; the first-act rule for a morning departure is roads' own check."
+  - "Lessons after acts and before the evening; joins and partnerships after the evening: knowledge.lessons in work, households.settle in settle."
+  - "Work closed after the evening and before the meal: the close phase."
+  - "Departures before the roads' night and the calls: nightfall's chain."
+  - "Weather, fights, sleep, fires, care, meals, starvation, life: the `after` chain from weather.night to life.risk_night."
+  - "Smoke rooms after hearths, before open fires: inside fire.burn, one feature's own order."
+  - "Spoilage after the meal and before lots finish; going off needs spoilage: goods.keep and processing.finish; going off is a mark goods.keep leaves."
+  - "Growth, woods, fields and herds, then the wild: land.regrow to farming.rest, then the group."
+  - "The log last; the night's noticing reads the finished record: the night_end phase; there is no log step."
+  - "A commit when the next phase begins; all of the night shares one: the `commit` column."
+not_declared_because_no_dependence_was_found:
+  - "weather before fights (today only the record's order)."
+  - "the order among the four settle steps beyond agreements after children's work."
+  - "knowledge.fade, exchange.lapse, claims.lapse and roads.ways against the rest of the night."
+differences_to_reconcile:      # names other areas' files use today that differ from this frame
+  - "agreements, body and knowledge say `acts.done` and a `when` of day_close or after_acts: the step is acts.work and the phases are work and close."
+  - "body places bed_down after fire.night and structures.night while fire places burn after body.bedded: this frame splits body's step in two (bed_down before the fires, exposure after) and puts structures.wear after the fires."
+  - "body names a `slot:meal`: it is households.meal with `before: [body.settle_night]`."
+  - "goods.keep is placed after structures.wear_night and fire.burn in goods' file; here also after the meal."
+  - "game's when of before_acts and after_acts: phase work, before and after acts.work."

@@ -238,3 +238,43 @@ tables:
   "cybertron2/engine/features/wild/weir.py:PART_WORDS": {note: the same rows' words, to: 'table:buildables'}
   "cybertron2/engine/features/wild/willow.py:BANK_COVERS": {note: where willow grows by water, to: 'param:woods'}
   "cybertron2/engine/features/wild/willow.py:WILLOW": {note: 'willow''s capacity, summer harm, grazing', to: 'param:woods'}
+
+# The wild's 25 hook points and its slots today (package.py), and what each becomes. Not checked; for areas G and H.
+hooks:
+  signs.place:          {becomes: rows, note: "eleven emitters go; each is sign rows of game, pests, fishing, woods, herding, weather or waters in the one row shape (R18)"}
+  signs.parcel:         {becomes: rows, note: "game's rows reading the animal_traces mark"}
+  signs.parcel_context: {becomes: disappears, note: "ice is the fact water_body.ice; any row may read it"}
+  signs.facts:          {becomes: rows, note: "fishing's row for the catch carried home, with the query catch_carried"}
+  signs.kill_reading:   {becomes: rows, note: "game's rows on remains.cause; herding's for a disease"}
+  signs.practised:      {becomes: rows, note: "a sign row names the craft whose practice reads it; fishing tags its crafts"}
+  day.dawn:             {becomes: rows, note: "the river's dawn cues are sign rows shown at dawn (fishing, waters); no events are written by a feature for the senses"}
+  day.plans:            {becomes: step, note: "game.form_parties, a before_acts step; acts hands in the hunting acts"}
+  day.act_cost:         {becomes: disappears, note: "a handler reports its own cost (R20); a follower's cost is in game's hunt face"}
+  day.after_acts:       {becomes: step, note: "game.settle_parties"}
+  day.taught:           {becomes: event, note: "knowledge's own lesson passes familiarity on; nothing of game's is called"}
+  day.bot_spare:        {becomes: disappears, note: "part of the livelihood script in play"}
+  work.lead:            {becomes: disappears, note: "inside game's hunt face"}
+  work.check:           {becomes: disappears, note: "inside game's hunt face (a led beast to carry the kill: access.means)"}
+  work.meet:            {becomes: event, note: "reactions-style: acts announces work begun at a parcel; game's beast_at_its_kill is registered against it"}
+  work.extra:           {becomes: rows, note: "fishing's face of gather on water adds the run; no hook on every craft"}
+  work.notices:         {becomes: rows, note: "sign rows with the context 'working here'"}
+  work.ready:           {becomes: rows, note: "acts assembles 'can this be done here now' from the row and the owner's query (fishing.can_fish, game.hunt_ready)"}
+  work.tend:            {becomes: rows, note: "faces of tend: gear's for set gear, fishing's for a weir"}
+  building.made:        {becomes: event, note: "fishing reacts to `built`: a new gap starts shut. The crew is a claim (R12)"}
+  building.line:        {becomes: rows, note: "a prompt line fishing contributes for a fixture with a gap"}
+  building.fitting_rate: {becomes: disappears, note: "processing's mill rule reads fishing.gap_open"}
+  place.spate:          {becomes: disappears, note: "the fact water_body.spate"}
+  place.rats:           {becomes: disappears, note: "the query pests.rats_about"}
+  place.stocked:        {becomes: disappears, note: "a stock kind is registered or it is not; a world leaves rows out through the registry"}
+slots:
+  rows: "each feature's contributes.rows"
+  night: "twenty-five registered steps with `after` across game, pests, fishing, foraging, herding, woods"
+  here: "disappears (R18)"
+  yields: "faces of gather, work, guard"
+  when: "a registered condition (waters: the flow)"
+  faces_who_builds_sets: "faces of set; structures' buildables"
+  goods_kinds: "a column of the items table (foraging: wild food, fresh food)"
+  seed: "each feature's contributes.seed"
+  bot_policies: "play"
+  renewal: "a stock kind's registered rate (land), or an owner that grows its own (fishing's shallows, woods' willow)"
+  monuments: "a buildables row (structures) with fishing's weir_part record"
