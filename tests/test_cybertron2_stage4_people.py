@@ -6,7 +6,7 @@ import copy
 
 import pytest
 
-from cybertron2.engine import core as CORE, founders as FDR, learning as LR, livelihoods as LV, perceive as PC, prompt as PR
+from cybertron2.engine import core as CORE, founders as FDR, learning as LR, livelihoods as LV, knowledge as KN, perceive as PC, prompt as PR
 from cybertron2.engine import day as DY
 from cybertron2.engine import shapes as SH, verbs as V, view as VI
 from cybertron2.engine.data import WATER_WORKS
@@ -195,8 +195,8 @@ def test_dawn_rows_reach_the_houses_by_the_rule_and_only_those_who_read_them():
             assert 0.15 <= p <= 0.35                                            # u8 §6: the roar from the Street about 0.25
         else:
             assert 0.2 <= p <= 0.4                                              # everyone at the place, 0.3
-    assert "expert:fish" in PC.practised(Mind(w, "Peter")) and "fish" in PC.practised(Mind(w, "Gunnild"))
-    assert "fish" not in PC.practised(Mind(w, "Petronel"))                     # a broad salter's youth: no water craft past basic
+    assert "expert:fish" in KN.practised(Mind(w, "Peter")) and "fish" in KN.practised(Mind(w, "Gunnild"))
+    assert "fish" not in KN.practised(Mind(w, "Petronel"))                     # a broad salter's youth: no water craft past basic
     PC.dawn(w)
     t = {n: w.s["mind"][n]["today"]["dawn"] for n in ("Petronel", "Peter")}
     assert not any("eel night" in x for x in t["Petronel"])
