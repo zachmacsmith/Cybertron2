@@ -181,9 +181,9 @@ def test_ones_own_sets_are_listed_with_their_tags(river):
     cid = _trap_at(w, who, water(w, node))
     tag = w.s["containers"][cid].get("tag")
     assert tag
-    from cybertron2.engine import things as TH
+    from cybertron2.engine import noticing as NT
     r = (w.s["mind"][who].get("things") or {}).get(cid) or {"day": w.d}
-    assert f"({tag})" in TH.set_line(w, who, w.s["containers"][cid], r, lambda d: f"day {d}")
+    assert f"({tag})" in NT.set_line(w, who, w.s["containers"][cid], r, lambda d: f"day {d}")
 
 
 def test_a_trap_set_turns_up_no_antler(river):

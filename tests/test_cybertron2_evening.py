@@ -10,6 +10,7 @@ from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.features.herding import state as HO
 from cybertron2.engine.features.herding import api as HG
 from cybertron2.engine.world import World, load_spec
+from cybertron2.engine import noticing as NT
 
 SPEC = "cybertron2/specs/combe.yaml"
 
@@ -152,12 +153,12 @@ def test_slaughter_says_where_the_meat_went_and_taking_from_a_place_searches_it(
     V.do(Here(w, "Ivo"), Mind(w, "Ivo"), {"do": "give", "to": pname, "item": "meat", "qty": 10})   # put down in the open
     cid = next(k for k, c in w.s["containers"].items() if c.get("kind") == "pile")
     assert cid not in TH.known_here(w, "Margery", "combe")
-    assert TH.search_chance(w, "Margery", w.s["containers"][cid]) >= 0.99           # a fresh heap in the open: found
+    assert NT.search_chance(w, "Margery", w.s["containers"][cid]) >= 0.99           # a fresh heap in the open: found
     got = V.do(Here(w, "Margery"), Mind(w, "Margery"), {"do": "take", "item": "meat", "qty": 5, "from": pname})
     assert got.startswith("You took"), got
     assert cid in TH.known_here(w, "Margery", "combe")
     buried = dict(w.s["containers"][cid], hidden="buried")
-    assert TH.search_chance(w, "Margery", buried) < 0.3                             # well buried: seldom found
+    assert NT.search_chance(w, "Margery", buried) < 0.3                             # well buried: seldom found
     nothing = V.do(Here(w, "Margery"), Mind(w, "Margery"), {"do": "take", "item": "stone", "qty": 1, "from": pname})
     assert nothing.startswith("Refused: take: you looked over") and "found no stone" in nothing
 

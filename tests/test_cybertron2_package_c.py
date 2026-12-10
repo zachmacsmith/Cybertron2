@@ -141,16 +141,16 @@ def barleyfield(**patch):
 
 
 def test_a_farmer_working_a_far_field_passes_through_the_parcels_between_and_notices_from_next_door():
-    from cybertron2.engine import layout as LY, things as TH
+    from cybertron2.engine import layout as LY, noticing as NT
     w = barleyfield()
     name = next(n for n in w.living() if LY.slept_at(w, n) == "bf_green")
     assert PG.path(w, "bf_green", "south_field") == ["bf_green", "north_field", "east_field", "south_field"]
     w.s["today"]["worked"][name] = ["south_field"]
     assert {"north_field", "east_field"} <= LY.passed(w, name) and "south_field" not in LY.passed(w, name)
-    assert TH.presence(w, name, "east_field", 0.4) == 0.3                                  # a pack on the way (D2-115)
-    assert TH.presence(w, name, "brook_field", 0.95) == 0.3                                # a herd next door (D4-98)
-    assert TH.presence(w, name, "brook_field", 0.4) == 0.0                                 # a pack next door: not seen from there
-    assert TH.presence(w, name, "barley_wood", 0.4) == 0.0
+    assert NT.presence(w, name, "east_field", 0.4) == 0.3                                  # a pack on the way (D2-115)
+    assert NT.presence(w, name, "brook_field", 0.95) == 0.3                                # a herd next door (D4-98)
+    assert NT.presence(w, name, "brook_field", 0.4) == 0.0                                 # a pack next door: not seen from there
+    assert NT.presence(w, name, "barley_wood", 0.4) == 0.0
 
 
 def test_ties_between_shortest_ways_are_broken_by_a_keyed_draw():

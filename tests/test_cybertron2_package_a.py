@@ -13,6 +13,7 @@ from cybertron2.engine.features.weather import api as EV
 from cybertron2.engine.features.roads import api as RD
 from cybertron2.engine import bundles as BN
 from cybertron2.engine import workable as WK
+from cybertron2.engine import noticing as NT
 
 SPEC = load_spec("cybertron2/specs/valley_s5.yaml")
 
@@ -65,8 +66,8 @@ def _body(w, parcel, who="Odo"):
 def test_a_body_in_the_open_is_seen_by_one_working_there_far_more_than_one_in_the_wood():
     w = world(weather={1: "clear"})
     assert do(w, "Edric", do="work", what="weed", at="Long Field").startswith("You weeded")
-    open_ = TH.chance(w, "Edric", w.s["containers"][_body(w, "long_field")])
-    wood = TH.chance(w, "Edric", w.s["containers"][_body(w, "alder_copse")])
+    open_ = NT.chance(w, "Edric", w.s["containers"][_body(w, "long_field")])
+    wood = NT.chance(w, "Edric", w.s["containers"][_body(w, "alder_copse")])
     assert open_ > 2 * wood                     # (the barley standing high halves the field's sight; next door 0.3, D4-98)
 
 
@@ -81,7 +82,7 @@ def test_hiding_untaught_is_twice_as_easy_to_see_and_a_buried_pack_is_almost_nev
     assert pile["untaught"] and abs(TH.own(w, pile) - bare * 0.4) < 1e-9          # untaught x0.4, not x0.2
     do(w, "Edric", do="give", item="coin", qty=10, to="Alder Copse", hidden="buried")
     cache = [c for c in w.s["containers"].values() if c["kind"] == "pile" and c.get("hidden") == "buried"][0]
-    assert TH.chance(w, "Sibyl", cache) < 0.01
+    assert NT.chance(w, "Sibyl", cache) < 0.01
     for cid in [c for c in w.takeable("Edric") if c != w.hands("Edric")]:          # at home the stores count too (D4-96): empty them
         g = w.goods(cid).get("grain", 0.0)
         if g > 0:
@@ -114,7 +115,7 @@ def test_bury_is_offered_only_where_a_body_lies_and_frozen_ground_takes_six_shar
         WK.shortfall(Here(w, "Edric"), Mind(w, "Edric"), "bury", 1.0) == ""
     assert V.cost(Here(w, "Edric"), {"do": "work", "what": "bury", "at": "Hamo"}) == 2
     w.cold_days = {w.d}
-    assert TH.grave_left(w, cid) == 6                                             # frozen ground: 6 units in all (D2-96)
+    assert NT.grave_left(w, cid) == 6                                             # frozen ground: 6 units in all (D2-96)
     assert V.cost(Here(w, "Edric"), {"do": "work", "what": "bury", "at": "Hamo"}) == 2   # an act puts in up to 2 (D4-99)
     for _ in range(3):
         out = do(w, "Edric", do="work", what="bury", at="Hamo")
@@ -305,12 +306,12 @@ def test_a_grave_is_dug_by_several_and_over_days_and_a_thaw_makes_the_rest_easie
     assert do(w, b, do="work", what="bury", at="Hamo").startswith("You dug at the grave of Hamo")
     c = w.s["containers"][cid]
     assert c.get("buried") is None and abs(TH.grave_done(c) - 4 / 6) < 1e-6 and set(c["grave"]["by"]) == {a, b}
-    assert TH.grave_left(w, cid) == 2
+    assert NT.grave_left(w, cid) == 2
     w.s["day"] += 1                                                               # the next day, still frozen: the work kept
     w.s["today"] = DY.blank_today()
-    assert TH.grave_left(w, cid) == 2
+    assert NT.grave_left(w, cid) == 2
     w.cold_days = set()                                                           # a thaw: a third of a soft grave is left
-    assert TH.grave_left(w, cid) == 1 and V.cost(Here(w, a), {"do": "work", "what": "bury", "at": "Hamo"}) == 1
+    assert NT.grave_left(w, cid) == 1 and V.cost(Here(w, a), {"do": "work", "what": "bury", "at": "Hamo"}) == 1
     out = do(w, a, do="work", what="bury", at="Hamo")
     assert out.startswith("You finished the grave and buried Hamo") and b in out, out
     assert do(w, a, do="work", what="bury", at="Hamo").startswith("Refused")

@@ -16,6 +16,7 @@ from cybertron2.engine.world import World, load_spec
 from tests.test_cybertron2_wild import _do, _ring, _summer_world, _two, generated  # noqa: F401
 from cybertron2.engine.features.wild import setgear as WSG
 from cybertron2.engine import bundles as BN
+from cybertron2.engine import noticing as NT
 
 SPEC = "cybertron2/specs/wenbridge.yaml"
 MEAD = "wb_mead"                                       # Mill Mead: the line's parcel
@@ -76,7 +77,7 @@ def test_the_setter_working_its_parcel_sees_the_catch_the_morning_after_at_the_c
     assert look["text"] == "a brown hare hangs in your snares at Mill Mead" and look["reach"] == "near"
     _day(w, w.d, {SETTER: MEAD})
     p = PC.chance_of(w, SETTER, look)
-    assert abs(p - THINGS["set"]["knows"] * 0.5 * 2.0 * TH.EV.visibility(w, "wenbridge", MEAD, "sight")) < 1e-6
+    assert abs(p - THINGS["set"]["knows"] * 0.5 * 2.0 * NT.EV.visibility(w, "wenbridge", MEAD, "sight")) < 1e-6
     seen = 0
     for d in range(20):                                                         # the morning after the catch, many days
         w2 = _w()
@@ -125,7 +126,7 @@ def test_a_stranger_finds_a_line_with_a_catch_more_often_than_an_empty_one_and_t
     _catch(w, birds, day=5 - THINGS["set"]["birds_after"])
     own = [TH.own(w, w.s["containers"][c]) for c in (empty, fresh, birds)]
     assert own[0] < own[1] < own[2] and abs(own[1] - THINGS["set"]["caught"]) < 0.05
-    ch = [TH.chance(w, STRANGER, w.s["containers"][c]) for c in (empty, fresh, birds)]
+    ch = [NT.chance(w, STRANGER, w.s["containers"][c]) for c in (empty, fresh, birds)]
     assert ch[0] < ch[1] < ch[2]
     rows = {c: [f for f in _facts(w, c, STRANGER)] for c in (empty, fresh, birds)}
     assert all(f.get("who") in (None, "stranger") for fs in rows.values() for f in fs)

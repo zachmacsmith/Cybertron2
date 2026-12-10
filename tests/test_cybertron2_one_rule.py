@@ -9,6 +9,7 @@ from cybertron2.engine import perceive as PC, things as TH
 from cybertron2.engine.data import NOTICING
 from cybertron2.engine.here import Here
 from cybertron2.engine.world import World, load_spec
+from cybertron2.engine import noticing as NT
 
 SPEC = "cybertron2/specs/combe.yaml"
 
@@ -34,32 +35,32 @@ def _at(w, name, parcels):
 def test_sound_and_smell_carry_by_steps_sight_does_not():
     w = _world()
     _at(w, "Everard", ["cb_copse"])                                                  # the Common is two steps off
-    assert TH.steps(w, "Everard", "cb_common") == 2 and TH.steps(w, "Everard", "cb_copse") == 0
-    sound = TH.spot_chance(w, "Everard", "combe", "cb_common", 1.0, sense="sound")
-    smell = TH.spot_chance(w, "Everard", "combe", "cb_common", 1.0, sense="smell")
-    sight = TH.spot_chance(w, "Everard", "combe", "cb_common", 1.0, sense="sight")
+    assert NT.steps(w, "Everard", "cb_common") == 2 and NT.steps(w, "Everard", "cb_copse") == 0
+    sound = NT.spot_chance(w, "Everard", "combe", "cb_common", 1.0, sense="sound")
+    smell = NT.spot_chance(w, "Everard", "combe", "cb_common", 1.0, sense="smell")
+    sight = NT.spot_chance(w, "Everard", "combe", "cb_common", 1.0, sense="sight")
     assert sound == NOTICING["carry"]["sound"][2] and smell == NOTICING["carry"]["smell"][2]
     assert sight == NOTICING["presence"]["elsewhere"]
-    assert TH.spot_chance(w, "Everard", "combe", "cb_common", 1.0, sense="touch") == 0.0   # touch: only where one is
+    assert NT.spot_chance(w, "Everard", "combe", "cb_common", 1.0, sense="touch") == 0.0   # touch: only where one is
 
 
 def test_night_and_fog_lower_sight_and_leave_sound():
     w, fog = _world(), _world("fog")
     _at(w, "Ivo", ["cb_common"])
     _at(fog, "Ivo", ["cb_common"])
-    day = TH.spot_chance(w, "Ivo", "combe", "cb_common", 1.0, sense="sight")
-    assert TH.spot_chance(w, "Ivo", "combe", "cb_common", 1.0, sense="sight", night=True) < 0.2 * day
-    assert TH.spot_chance(fog, "Ivo", "combe", "cb_common", 1.0, sense="sight") < 0.5 * day
-    snd = TH.spot_chance(w, "Ivo", "combe", "cb_common", 1.0, sense="sound")
-    assert TH.spot_chance(fog, "Ivo", "combe", "cb_common", 1.0, sense="sound") == snd
-    assert TH.spot_chance(w, "Ivo", "combe", "cb_common", 1.0, sense="sound", night=True) >= snd
+    day = NT.spot_chance(w, "Ivo", "combe", "cb_common", 1.0, sense="sight")
+    assert NT.spot_chance(w, "Ivo", "combe", "cb_common", 1.0, sense="sight", night=True) < 0.2 * day
+    assert NT.spot_chance(fog, "Ivo", "combe", "cb_common", 1.0, sense="sight") < 0.5 * day
+    snd = NT.spot_chance(w, "Ivo", "combe", "cb_common", 1.0, sense="sound")
+    assert NT.spot_chance(fog, "Ivo", "combe", "cb_common", 1.0, sense="sound") == snd
+    assert NT.spot_chance(w, "Ivo", "combe", "cb_common", 1.0, sense="sound", night=True) >= snd
 
 
 def test_a_body_in_ones_own_house_is_still_found_and_a_frost_felt_by_everyone():
     w = _world()
     cid = w.apply("new_thing", "combe", node="combe", parcel="cb_green", kind="remains", of="Odo", body=True, died=w.d,
                   **{"in": "hobb_house"})
-    assert TH.chance(w, "Margery", w.s["containers"][cid]) == 1.0
+    assert NT.chance(w, "Margery", w.s["containers"][cid]) == 1.0
     frost = {"about": ["sky"], "salience": 0.85, "sense": "touch", "spot": {"node": "combe", "parcel": None, "own": 1.0, "everyone": True}}
     assert PC.chance_of(w, "Everard", frost) == 0.85
 
@@ -86,9 +87,9 @@ def test_an_attended_subject_is_mostly_seen():
 def test_a_sign_in_the_night_is_read_from_where_one_sleeps_and_a_break_in_heard_as_before():
     w = _world()
     _at(w, "Everard", ["cb_copse"])                                                 # by day two steps from the Common
-    assert TH.steps(w, "Everard", "cb_common") == 2
-    assert TH.steps(w, "Everard", "cb_common", night=True) == 1                     # asleep in Hobb House, on the Green
+    assert NT.steps(w, "Everard", "cb_common") == 2
+    assert NT.steps(w, "Everard", "cb_common", night=True) == 1                     # asleep in Hobb House, on the Green
     from cybertron2.engine.data import FUSE
-    p = TH.spot_chance(w, "Everard", "combe", "cb_green", float(FUSE["raid"]["detect"]["neighbour"]), sense="sound", night=True,
+    p = NT.spot_chance(w, "Everard", "combe", "cb_green", float(FUSE["raid"]["detect"]["neighbour"]), sense="sound", night=True,
                        quiet=False)
     assert abs(p - 0.18) < 1e-9                                                     # as D2-81's 0.15 x the night's sound was
