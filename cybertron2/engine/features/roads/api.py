@@ -10,14 +10,14 @@ crossing) are registered by `register_fuse`, which the day calls once at load, b
 from __future__ import annotations
 
 from cybertron2.engine.features.roads.state import (  # noqa: F401  a road's record (a leaf) and its queries
-    OPTIONAL, between, days_of, end_of, is_road,
+    between, days_of, end_of,
 )
 
-ROADS = ("active", "arrived", "build", "challenge", "delay", "experience", "landmark_key", "meeting_stretch", "night",
-         "note", "position", "settle_meeting", "st_cover", "stretch", "stretch_name", "stretch_of", "things_on", "turn_back")   # roads.py
+ROADS = ("arrived", "build", "challenge", "delay", "night",
+         "note", "position", "settle_meeting", "st_cover", "stretch", "stretch_name", "stretch_of", "turn_back")   # roads.py
 
 
-SIGNS = ("GRAND_AHEAD", "PASSING", "ROAD", "TRAVELLER", "passing_context", "road_coming", "road_context", "traveller_context")   # signs.py: what the road shows, its rows and contexts
+SIGNS = ("road_coming",)   # signs.py: what the road shows, its rows and contexts
 
 
 SEED = ("seed",)   # seed.py: the roads between places, each record checked
