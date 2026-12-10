@@ -12,8 +12,8 @@ from cybertron2.engine.features.wild import groups as WGR
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
 
-from tests.test_cybertron2_wild import build, generated  # noqa: F401
-from tests.test_cybertron2_wild_calibrate import _with_people
+from test_cybertron2_wild import build, generated  # noqa: F401
+from test_cybertron2_wild_calibrate import _with_people
 from cybertron2.engine.features.wild import vermin as WVE
 
 SPEC = load_spec("cybertron2/specs/valley_s5.yaml")

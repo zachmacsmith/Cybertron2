@@ -2,7 +2,7 @@
 
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.features.wild import notices as WNO
-from tests.test_cybertron2_water5_river import adults, do, fresh, no_new_runs, pulse, river, water   # noqa: E402,F401
+from test_cybertron2_water5_river import adults, do, fresh, no_new_runs, pulse, river, water   # noqa: E402,F401
 from cybertron2.engine.features.wild import riverside as WRS
 
 

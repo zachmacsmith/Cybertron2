@@ -8,7 +8,7 @@ from cybertron2.engine.features.gear import api as GE
 from cybertron2.engine.features.gear import gear as GEM   # gear's own module: names its interface does not give (DA-25 R5)
 from cybertron2.engine.here import Here
 from cybertron2.engine.features.wild import water as WT
-from tests.test_cybertron2_water5_river import adults, do, fresh, morning, pulse, river, water   # noqa: F401
+from cybertron2.engine.features.wild.tests.test_cybertron2_water5_river import adults, do, fresh, morning, pulse, river, water   # noqa: F401
 
 
 def _knows(w, who, tech, level="known"):

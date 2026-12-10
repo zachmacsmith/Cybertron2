@@ -2,7 +2,7 @@
 
 from cybertron2.engine.here import Here
 from cybertron2.engine import verbs as V                                     # noqa: E402
-from tests.test_cybertron2_water5_river import adults, do, fresh, no_new_runs, pulse, river, water   # noqa: E402,F401
+from cybertron2.engine.features.wild.tests.test_cybertron2_water5_river import adults, do, fresh, no_new_runs, pulse, river, water   # noqa: E402,F401
 
 
 # ---------------------------------------------------------------------- a build act costs what is left; practice for every act

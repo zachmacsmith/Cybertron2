@@ -13,7 +13,7 @@ from cybertron2.engine.features.gear import api as GE
 from cybertron2.engine.data import ITEMS, TECHNIQUES
 from cybertron2.engine.here import Here
 from cybertron2.engine.world import World, load_spec
-from tests.test_cybertron2_water5_river import adults, do, fresh, morning, pulse, river, water   # noqa: F401
+from cybertron2.engine.features.wild.tests.test_cybertron2_water5_river import adults, do, fresh, morning, pulse, river, water   # noqa: F401
 from cybertron2.engine import workable as WK
 
 

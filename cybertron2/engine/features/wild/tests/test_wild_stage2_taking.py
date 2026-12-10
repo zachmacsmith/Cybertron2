@@ -5,7 +5,7 @@ import pytest
 from cybertron2.engine import knowledge as KN
 from cybertron2.engine.world import World, load_spec
 from cybertron2.engine.features.wild import runs as RU, water as WT
-from tests.test_cybertron2_water5_river import adults, do, fresh, morning, pulse, river, water   # noqa: F401
+from test_cybertron2_water5_river import adults, do, fresh, morning, pulse, river, water   # noqa: F401
 from cybertron2.engine.features.wild import riverside as WRS
 from cybertron2.engine.features.wild import conditions as WCN
 
@@ -54,7 +54,7 @@ def test_the_pinch_by_water(river):
     w = fresh(river)
     pid = water(w, "Saltwell")
     assert WT.pinch(w, pid) in (0.3, 0.1)
-    from tests.test_cybertron2_water5_river import put_weir
+    from test_cybertron2_water5_river import put_weir
     put_weir(w, "Saltwell", gap="shut")
     assert WT.pinch(w, pid) == 1.0                                                 # below a shut weir the fish crowd the gap
 

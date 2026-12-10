@@ -12,6 +12,7 @@ import pytest
 
 from cybertron2.engine import night as N
 from cybertron2.engine.features.farming import api as FM
+from cybertron2.engine.features.farming import state as FMS   # a field seeded and read: farming's own module (DA-25 R5)
 from cybertron2.engine.features.wild import layer as WL
 from cybertron2.engine.features.wild import groups as WGR
 from cybertron2.engine.world import World
@@ -150,7 +151,7 @@ def _scenario(monkeypatch):
         st["pop"][kind][ri], st["cond"][kind][ri] = d, c
     for pid, par in sorted(w.s["parcels"].items()):
         if par["node"] == "s1" and par["cover"] == "field" and not FM.standing(w, pid):
-            FM.field(w, pid)["crop"] = {"kind": "barley", "crop": "grain", "sown": -10, "ripe_day": 40, "window": 20, "seed": 1, "area": par["size"],
+            FMS.field(w, pid)["crop"] = {"kind": "barley", "crop": "grain", "sown": -10, "ripe_day": 40, "window": 20, "seed": 1, "area": par["size"],
                            "area_left": par["size"], "broken": 0, "weeded": 0, "base": 10.0 * par["size"], "rot": 1.0, "left": 10.0 * par["size"]}
     log = []
     for _ in range(12):
@@ -267,7 +268,7 @@ def test_a_node_with_nothing_to_come_for_is_no_village(neighbours, monkeypatch):
         del w.s["herds"][hid]
     for pid, par in w.s["parcels"].items():
         if par["node"] == other:
-            for _, r in FM.records(FM.field(w, pid)):
+            for _, r in FMS.records(FMS.field(w, pid)):
                 r.pop("crop", None)
     for b in w.s["buildings"].values():
         if b.get("node") == other and b.get("stock") in w.s["containers"]:

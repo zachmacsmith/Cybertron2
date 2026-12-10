@@ -6,7 +6,7 @@ from cybertron2.engine import night as N, prompt as PR, verbs as V
 from cybertron2.engine.features.processing import api as PROC
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
-from tests.test_cybertron2_wild import build, generated  # noqa: F401
+from cybertron2.engine.features.wild.tests.test_cybertron2_wild import build, generated  # noqa: F401
 
 
 SPEC = load_spec("cybertron2/specs/valley_s5.yaml")

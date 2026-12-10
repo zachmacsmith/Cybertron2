@@ -7,7 +7,7 @@ from cybertron2.engine.features.herding import api as HO
 from cybertron2.engine.world import World, load_spec
 from cybertron2.engine.owners import people as PE
 from cybertron2.engine.features.herding import api as HG
-from tests.test_cybertron2_water5_river import adults, do, fresh, morning, pulse, river, water   # noqa: F401
+from cybertron2.engine.features.wild.tests.test_cybertron2_water5_river import adults, do, fresh, morning, pulse, river, water   # noqa: F401
 from cybertron2.engine.features.herding import state as _HESTATE   # its own module: not an interface name (DA-25 R5)
 
 
