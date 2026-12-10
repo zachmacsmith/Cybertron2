@@ -46,8 +46,9 @@ ceilings: `tests/test_arch_ownership.py`. Branch: claude/arch-overhaul.
   - **5c, done.** A test reads every name each interface lists.
   - **5d, done.** Underscore names used from outside a feature's folder are 0 for every feature, in tests and in engine code (the
     wild 88 -> 0).
-  - **R5.** In this period, 60 names no engine code, tool or c2viz reads left eleven interfaces (55 in 18af2426f, whose message
-    says 57, and 5 more after the wild's lane merged). The wild's 94 listed names stay: its package manifest names them as
+  - **R5.** In this period, 60 names no engine code, tool or c2viz reads left ten interfaces (55 in 18af2426f, whose message
+    says 57, and 5 more after the wild's lane merged). A grep of every removed name over cybertron2/, tools/ and c2viz/ (manifest
+    strings and every import form included) finds no reader; c2viz's own test, outside the suite, passes (6). The wild's 94 listed names stay: its package manifest names them as
     strings.
 - **Item 6, done** (ae74fe0f6): each feature's ceilings are in `ceilings.toml` in its own folder, and a test holds that every
   feature has one.
@@ -77,6 +78,9 @@ ceilings: `tests/test_arch_ownership.py`. Branch: claude/arch-overhaul.
   next two commits make it green. History was not rewritten.
 - **The behaviour check caught a crash.** perceive's `describe` reused the buildings' records further down, and swapping in the
   fitting query there was not exact: a fitting kept at 0 is still a key. That read was put back.
+
+**Tools checked outside the suite:** fuel_budget, whose building reads were rewritten, gives byte-identical output over 30
+days on the river world before (9175bdb47) and after; landgen's gates changed only where a home stands (node_of).
 
 **Suite:**
 - Full local run on the merged tree (df5cbc7f1, the wild's lane merged): 1044 passed, 16 skipped, 0 failed (12m39s).
