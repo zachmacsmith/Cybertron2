@@ -35,5 +35,6 @@ conversation (10 Dec: "Redirect for the restructure ([[WA-21 The locality queue|
 - [[QA-102 The two-way core files|The two-way core files (QA-102)]]
 - [[QA-103 Building's record private|Building's record private (QA-103)]]
 - [[QA-104 The wide interfaces narrowed and the tools' projection entries|The wide interfaces narrowed and the tools' projection entries (QA-104)]]
+- [[QA-105 Tests behind the interfaces and each feature's ceilings in its folder|Tests behind the interfaces and each feature's ceilings in its folder (QA-105)]]
 - [[WA-21 The locality queue|The locality queue (WA-21)]]
 - [[The kernel|The kernel]]

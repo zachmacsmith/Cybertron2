@@ -9,7 +9,7 @@ updated: "2026-12-10"
 
 *queued · arch · touched 10 Dec (today)*
 
-> **Next:** [[DA-25 The second locality queue amends DA-24|DA-25]]: item 2 at 3 (book, signs, things, with why: [[QA-102 The two-way core files|QA-102]]); items 3a-3d done ([[QA-104 The wide interfaces narrowed and the tools' projection entries|QA-104]]); item 4 done for farming (projection.py) and the woods (year_take), capacity outputs byte-identical; next item 5 (tests behind the interfaces, the test-only names), then item 6 (ceilings per feature folder); report 12:10 in end_of_day_9dec.md, next by 16:10 UTC
+> **Next:** [[DA-25 The second locality queue amends DA-24|DA-25]]: item 2 at 3 ([[QA-102 The two-way core files|QA-102]]); 3a-3d done ([[QA-104 The wide interfaces narrowed and the tools' projection entries|QA-104]]); item 4 done for farming and the woods, capacity outputs byte-identical ([[QA-104 The wide interfaces narrowed and the tools' projection entries|QA-104]]); item 5: 5c test, 5b repoints, 5a feature tests folders, 5d tests' underscore uses 0 for all but the wild, R5 26 names out ([[QA-105 Tests behind the interfaces and each feature's ceilings in its folder|QA-105]]); the wild's tests on a lane (claude/arch-wild-tests, its own worktree), merge when it reports; item 6 done (ceilings.toml per feature, [[QA-105 Tests behind the interfaces and each feature's ceilings in its folder|QA-105]]); report 12:10, next by 16:10 UTC
 
 ## What it is
 Zach's redirect of 9 Dec ([[DA-24 The restructure's goal is locality|DA-24]]), from a review. Worktree scratchpad/ov, branch claude/arch-overhaul. Notes: docs/review/41_architecture/locality_queue.md (before and after numbers per item).
@@ -70,6 +70,7 @@ started
 - under it: [[QA-102 The two-way core files|The two-way core files (QA-102)]] (open)
 - under it: [[QA-103 Building's record private|Building's record private (QA-103)]] (open)
 - under it: [[QA-104 The wide interfaces narrowed and the tools' projection entries|The wide interfaces narrowed and the tools' projection entries (QA-104)]] (open)
+- under it: [[QA-105 Tests behind the interfaces and each feature's ceilings in its folder|Tests behind the interfaces and each feature's ceilings in its folder (QA-105)]] (open)
 - under it: [[WA-22 Locality queue item 5, a parallel lane|Locality queue item 5, a parallel lane (WA-22)]] (done)
 - under it: [[WA-23 Locality queue item 6, a parallel lane|Locality queue item 6, a parallel lane (WA-23)]] (done)
 - under it: [[WA-24 Locality queue item 4, a parallel lane|Locality queue item 4, a parallel lane (WA-24)]] (done)
@@ -108,6 +109,7 @@ started
 - [[QA-102 The two-way core files|The two-way core files (QA-102)]]
 - [[QA-103 Building's record private|Building's record private (QA-103)]]
 - [[QA-104 The wide interfaces narrowed and the tools' projection entries|The wide interfaces narrowed and the tools' projection entries (QA-104)]]
+- [[QA-105 Tests behind the interfaces and each feature's ceilings in its folder|Tests behind the interfaces and each feature's ceilings in its folder (QA-105)]]
 - [[WA-12 Overnight run of 9 to 10 Dec on the restructure|Overnight run of 9 to 10 Dec on the restructure (WA-12)]]
 - [[WA-22 Locality queue item 5, a parallel lane|Locality queue item 5, a parallel lane (WA-22)]]
 - [[WA-23 Locality queue item 6, a parallel lane|Locality queue item 6, a parallel lane (WA-23)]]
@@ -115,5 +117,4 @@ started
 - [[LA-6 Death and birth|Death and birth (LA-6)]]
 - [[LA-8 Seven of the buildings' owner's operations set one field whose shape…|Seven of the buildings' owner's operations set one field whose shape… (LA-8)]]
 - [[LA-9 Tests set a building's fields straight into the store|Tests set a building's fields straight into the store (LA-9)]]
-- [[LA-10 Plots changing hands|Plots changing hands (LA-10)]]
-- … and 12 more
+- … and 13 more

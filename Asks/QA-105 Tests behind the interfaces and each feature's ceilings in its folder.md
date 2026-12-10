@@ -1,0 +1,29 @@
+---
+id: QA-105
+kind: ask
+state: open
+updated: "2026-12-10"
+---
+
+# Tests behind the interfaces and each feature's ceilings in its folder (QA-105)
+
+*open · arch*
+
+## The question
+**Tests behind the interfaces and each feature's ceilings in its folder ([[DA-25 The second locality queue amends DA-24|DA-25]] items 5 and 6): the defaults taken**: default taken (10 Dec, 12:15 to 13:10 UTC; behaviour check identical on the four hash worlds at each engine step; collected tests 1055 -> 1059, the four added being two that every test file is in a shard, one that every feature has its ceilings file, and one from splitting a test in two).
+1. A feature's own tests live in engine/features/<name>/tests/ (5a's wording); the CI shards, pyproject's testpaths and the root conftest reach them, and a new test holds that every test file is in exactly one shard. c2viz's own test and a session note's model stay outside the suite, as before (named in the test).
+2. The measures, the import-first test and the ratchets do not count a feature's tests as engine code; private_uses('tests') counts tests/ and every feature's tests folder, so a feature's test using another feature's underscore names still counts.
+3. Tests were moved by function with the helpers they need, not by file, where a file held tests of several features. A function reaching two features went to its subject's folder and its other reach is left, listed: package_b's edge with no landmarks (herding), package_c's herd taken along and pack ox (roads), plot_shares' trampling (herding), stage2's gear with the wild's sets (wild), stage3's sort into bins (building) and its vermin (wild), and life's package_d tests patching the weather's environment module (a patch must reach the real module). stage1_basis' five signs, a reading of three features' sources, stays in tests/.
+4. use_by_physics' fences test, which read herding's _fences and farming's _fence, was split in two along that line; each half asserts what the whole did.
+5. R5: 26 names only tests used left the interfaces of farming, herding, life, the roads, waters and building; the features' own code that read them through its own interface (the roads' seeding; building's acts, seeding and words) asks its own modules. Kept: names a tool outside the engine reads (c2viz: the roads' challenge, building's building_context), and reads by id that tests in other features' folders observe through (farming's field and records, the bots' setting, building's BUILDING, floor, levels_on, room_for, wear). Alternative: every such test asks a core query instead.
+6. Item 6: each feature's ceilings in engine/features/<name>/ceilings.toml ([reached], [private], the record kinds it owns in [records], the wild's and woods' [structure]), with its history comments; the core's numbers stay in tests/test_arch_ownership.py.
+7. The wild's tests are on a lane (claude/arch-wild-tests), since they are half of item 5's reaches and share helper modules.
+8. The commit moving 88 functions (33ff68fc0) says 81 in its message; the number is 88.
+
+
+## Linked
+- parent: [[WA-21 The locality queue|The locality queue (WA-21)]]
+
+
+## Mentioned by
+- [[WA-21 The locality queue|The locality queue (WA-21)]]
