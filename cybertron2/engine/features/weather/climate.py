@@ -25,8 +25,7 @@ import math
 
 import numpy as np
 
-from cybertron2.engine.data import CLIMATE
-from cybertron2.engine.world import merge
+from cybertron2.engine.data import CLIMATE, merge
 
 
 def on(w) -> bool:

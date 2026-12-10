@@ -32,6 +32,8 @@ rows/weather.py, and so on) and is read through this module as before.
 """
 from __future__ import annotations
 
+import copy
+
 SEASONS = ("spring", "summer", "autumn", "winter")
 
 # The tables of one feature each, in their own row files (build plan 1.4), re-exported: this module stays the one readers import.
@@ -58,6 +60,15 @@ from cybertron2.engine.rows.things import THINGS  # noqa: F401
 from cybertron2.engine.rows.weather import CLIMATE, ENV, SPELLS, WEATHER  # noqa: F401
 from cybertron2.engine.rows.woods import FORESTS  # noqa: F401
 from cybertron2.engine.rows.writing import LINES  # noqa: F401
+
+
+def merge(base, over):
+    """A deep copy of `base` with `over` written on it, dicts merged key by key (a world's spec on its base, a climate's own on the
+    defaults). Here, below the world, so the weather's climate reads it without importing the world."""
+    out = copy.deepcopy(base)
+    for k, v in (over or {}).items():
+        out[k] = merge(out[k], v) if isinstance(v, dict) and isinstance(out.get(k), dict) else copy.deepcopy(v)
+    return out
 
 
 # The composition (W-112, knot 1): each shared table is one statement, its own rows joined with the layers on it, in order. A

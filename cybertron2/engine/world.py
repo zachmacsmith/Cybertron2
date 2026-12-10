@@ -50,6 +50,7 @@ from cybertron2.engine.owners import parcels as PA
 from cybertron2.engine.owners import people as PE
 from cybertron2.engine.owners import sets as SE
 from cybertron2.engine.data import ITEMS, PHYSICS, RESOURCES, SEASONS, TOOLS, WEAPONS
+from cybertron2.engine.data import merge  # noqa: F401  (read through world by landgen and herding)
 from cybertron2.engine import labour as LA
 from cybertron2.engine import packages as PKG
 from cybertron2.engine import packs as PK
@@ -83,13 +84,6 @@ NUM = ("no", "one", "two", "three", "four", "five", "six", "seven", "eight", "ni
 def num_word(n, more="a dozen or more") -> str:
     """'no', 'one' ... 'twelve'; past twelve, `more` (a dozen or more, or the digits)."""
     return NUM[n] if 0 <= n < len(NUM) else more
-
-
-def merge(base, over):
-    out = copy.deepcopy(base)
-    for k, v in (over or {}).items():
-        out[k] = merge(out[k], v) if isinstance(v, dict) and isinstance(out.get(k), dict) else copy.deepcopy(v)
-    return out
 
 
 def _unit(key) -> float:

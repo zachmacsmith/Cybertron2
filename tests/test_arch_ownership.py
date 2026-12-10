@@ -222,6 +222,7 @@ READS = {  # per record kind: places that reach it from outside its owner
 # through building's interface and reading it).
 # building's prompt words into building (9 Dec, DA-24 item 4): the largest cycle 46 -> 47 (building/words.py, loaded on first use
 # through building's interface and reading it); imports inside functions 307 -> 308 (that first use).
+# the climate off the world (10 Dec): world.merge moved to data, so climate no longer imports the world; the largest cycle 52 -> 51.
 # roads merged onto the physical features (10 Dec, lane 5): the largest cycle 49 -> 52 (roads' api, signs and seed, each counted as on
 # its lane, 48 -> 51); imports inside functions 285 -> 276 and the core's package reads 42 -> 41, both sides' falls together; the
 # weather's core importers 9 -> 8 and feature importers 10 -> 12 (roads.py and roads/signs.py, feature modules now); waters reads
@@ -243,7 +244,7 @@ READS = {  # per record kind: places that reach it from outside its owner
 # use through roads' interface and reading it, as herding's, farming's and building's signs are).
 # roads' seed step into roads (9 Dec, the roads carve): the largest cycle 50 -> 51 (roads/seed.py, moved from world.py, loaded on first
 # use through roads' interface and reading it).
-OTHER = {"largest import cycle": 52, "imports inside functions": 276, "wild imports out of its folder": 108, "modules wild imports": 32, "wild slot kinds": 19,
+OTHER = {"largest import cycle": 51, "imports inside functions": 276, "wild imports out of its folder": 108, "modules wild imports": 32, "wild slot kinds": 19,
          "core reads of the packages": 41,
          "woods imports out of its folder": 7, "modules woods imports": 7, "woods slot kinds": 5}
 
