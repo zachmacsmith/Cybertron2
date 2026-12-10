@@ -265,7 +265,7 @@ def rats_at(w, node) -> float:
 def store_line(b, goods, book=None) -> str:
     """The store by portion (u5 §7): '735 grain (400 in the chest, 300 in 6 sacks, 35 loose on the floor), 80 salt fish in brine in
     the salting tub'. Facts, never advice."""
-    from cybertron2.engine.world import show
+    from cybertron2.engine.amounts import show
     pt = portions(b, goods, book)
     by = {}
     for x in pt["portions"]:

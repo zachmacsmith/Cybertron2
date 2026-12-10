@@ -4,7 +4,7 @@ from __future__ import annotations
 from cybertron2.engine import fuse as FUS, things as TH
 from cybertron2.engine.data import HERDS
 from cybertron2.engine.features.herding import herds as HE, state as HG
-from cybertron2.engine.world import Refused
+from cybertron2.engine.errors import Refused
 from cybertron2.engine.features.weather import api as EV
 from cybertron2.engine.features.roads import api as RD
 

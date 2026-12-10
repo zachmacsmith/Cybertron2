@@ -40,6 +40,7 @@ import yaml
 
 from cybertron2.engine.errors import PlaceError, Refused  # noqa: F401  (read through world by most modules)
 from cybertron2.engine.amounts import show, show_fine  # noqa: F401  (read through world by most modules)
+from cybertron2.engine.amounts import NUM, and_list, num_word, plural  # noqa: F401  (read through world by most modules)
 from cybertron2.engine.owners import body as BO
 from cybertron2.engine.features.building import api as BL
 from cybertron2.engine.owners import goods as GO
@@ -65,26 +66,6 @@ CONDITION = {2: "sound", 1: "damaged", 0: "ruined"}
 ALL_RIGHTS = ("access", "withdrawal", "management", "exclusion", "alienation")
 MEMBER_RIGHTS = ("access", "withdrawal")                        # holding.md: members work it; the head manages it
 
-
-
-def plural(surname) -> str:
-    """A household's name from its surname: the Fenns, the Marshes (L-178, W-111: "the Marshs")."""
-    s = str(surname)
-    return s + ("es" if s.lower().endswith(("s", "x", "z", "ch", "sh")) else "s")
-
-
-def and_list(xs, word="and") -> str:
-    """'a', 'a and b', 'a, b and c' ('or' with word="or"); '' for none."""
-    xs = [str(x) for x in xs]
-    return "" if not xs else xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + f" {word} " + xs[-1]
-
-
-NUM = ("no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve")
-
-
-def num_word(n, more="a dozen or more") -> str:
-    """'no', 'one' ... 'twelve'; past twelve, `more` (a dozen or more, or the digits)."""
-    return NUM[n] if 0 <= n < len(NUM) else more
 
 
 def _unit(key) -> float:

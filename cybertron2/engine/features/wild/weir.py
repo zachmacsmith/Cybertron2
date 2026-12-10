@@ -112,7 +112,7 @@ def part(here, mind, a, party, part):
 def river_site(here, mind, a, pid, d) -> dict:
     """A weir begun across a river by a declared crew (brief 5 §3): its crew, its first section's material and cost by its water
     (W-69, D2-302), and the fields it is raised with."""
-    from cybertron2.engine.world import and_list
+    from cybertron2.engine.amounts import and_list
     par = here.parcels()[pid]
     if not here.wild.river_parcel(pid):
         raise Refused(f"{d['label'][2:]} is built across a river: at a place of water on a river here")
