@@ -1,6 +1,6 @@
 """What each person knows how to do (proposals/knowledge.md; D4-24, D4-33): technique records with four levels, how they rise,
-and cards by level. Whether a technique can be done here now, and the refusal that names the shortfall, is workable.py's; a
-craft's line by level is iface.py's (DA-25 2c: a floor file, asking no feature).
+and cards by level. Whether a technique can be done here now, the refusal that names the shortfall, and a craft's parts by level
+are workable.py's (DA-25 2c: this is a floor file, asking no feature).
 
 Mind.know[tech] = {level: aware|rough|capable|known, skill, seen, wins, fails, source, since}. Basic techniques need no record.
 The views take `Here` and `Mind` only (D4-35); changing a level goes through the `learn` primitive.
